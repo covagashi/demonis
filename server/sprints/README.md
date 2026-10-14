@@ -1,0 +1,98 @@
+# Sprints del servidor Kotlin
+
+Lee antes `../../AGENTS.md` (reglas comunes del monorepo), `../MIGRATION.md`
+(playbook de la conversión y sus trampas) y `../README.md`. La convención de
+sprints es la misma que la del cliente (`../../client/sprints/README.md` y su
+`_PLANTILLA.md`), con numeración `S00`, `S01`... para no confundirla con la del
+cliente.
+
+## Punto de partida (medido el 14-oct-2026)
+
+La conversión mecánica Java a Kotlin ha terminado. Lo que hay:
+
+| Medida                                         | Valor                      |
+| ---------------------------------------------- | -------------------------- |
+| Ficheros Kotlin (game + login)                 | 587 (150.382 líneas)       |
+| Ficheros Java restantes                        | 0                          |
+| Tests unitarios                                | 0                          |
+| Smoke tests (Python, socket real)              | 20 Demonis + 10 StarLoco   |
+| `!!` (el playbook dice "nunca")                | 10.016                     |
+| `println` / `printStackTrace` (sin logger)     | 673                        |
+| `internal` (manglea nombres, playbook lo veta) | 115                        |
+| `TODO` / `FIXME` heredados del Java            | 59                         |
+| Casts `as Int/Float/Long...` (crash potencial) | 18                         |
+| `lateinit`                                     | 15                         |
+
+Ficheros más grandes: `game/src/game/GameClient.kt` (9.897 líneas, 2.201 `!!`),
+`client/Player.kt` (8.110), `fight/Fight.kt` (6.712), `command/CommandAdmin.kt`
+(6.262). Hay una ruta de Windows incrustada como fallback en
+`game/src/kernel/GameplayOptions.kt:34`.
+
+No existe ningún roadmap previo: Devin dejó el playbook y los smokes, nada más.
+El `docker-compose.yml` solo levanta MariaDB; login y game se arrancan con
+Gradle en el host.
+
+## Por qué el servidor va antes que el cliente
+
+El cliente tiene los sprints 01, 02, 03, 04, 11, 12 y 13 en `PARCIAL` y en
+todos los casos lo pendiente es lo mismo: los e2e contra un Demonis levantado
+en Docker. Ese Docker no existe en esta máquina. El sprint S00 lo crea con el
+servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
+
+## Carriles
+
+- **Carril S (servidor):** S00 → S01 → S02 → S03 → S04 → S05 → S06, en serie.
+- **Cliente:** cuando S00 y S01 tengan informe `HECHO`, se cierran los
+  `PARCIAL` del cliente (01 a 04, 11 a 13) y se sigue con el 14 en adelante.
+  El cliente puede avanzar en paralelo con S02 en adelante porque el protocolo
+  no cambia (la auditoría corrige bugs de conversión, no reinterpreta el wire).
+
+## Tabla de sprints
+
+| #   | Sprint                                                        | Ejecutor principal                                | Desbloquea              |
+| --- | ------------------------------------------------------------- | ------------------------------------------------- | ----------------------- |
+| S00 | Entorno Docker completo: MariaDB + login + game, dumps, cuentas, smokes verdes | SONNET (hay que probarlo en esta máquina con Docker real) | Cliente 01 a 04, 11 a 13 |
+| S01 | Red de seguridad: tests unitarios de lo puro con los goldens del cliente como oráculo, CI | DEVIN (oráculo determinista) + OPUS decide qué es "puro" | S02 en adelante        |
+| S02 | Auditoría de la conversión: diff dirigido Java a Kotlin por las trampas del playbook | OPUS (criterio; un error se propaga a todo) | Confianza en el servidor |
+| S03 | Nulabilidad: retirar los 10.016 `!!` paquete a paquete, sin cambiar firmas | SONNET por paquete, OPUS en `game`, `fight`, `common` | S05 |
+| S04 | Logging y errores: `println` a slf4j/logback, errores de red no tumban el servidor, `internal` a `public` o privado real | SONNET | Operación |
+| S05 | Idiomatización por paquete: partir `GameClient` en handlers por prefijo, `Player` y `Fight` en servicios, StarLoco como referencia | OPUS (contrato) + SONNET (mecánico) | Mantenibilidad |
+| S06 | `management-web`: textos al español, versiones exactas con pnpm como el cliente, tests mínimos | SONNET | Operación |
+
+Cada sprint tiene su fichero `sprint-SNN-titulo.md` con la plantilla del
+cliente. Se escribe el siguiente cuando el anterior tiene informe `HECHO`,
+nunca antes: la auditoría S02 cambiará lo que S03 tiene que tocar.
+
+## Reglas específicas del servidor
+
+1. **El protocolo 1.43.7 no se toca.** Framing `ù`, `GI` cirílico, `HS`,
+   `YHT|`/`YHQ|`: todo eso es contrato con el cliente (ver `MIGRATION.md`).
+   Si un smoke o un golden del cliente cambia de resultado, el cambio es un bug.
+2. **El Java original es la referencia**, en `../../Demonis/02-game/src` y
+   `../../Demonis/01-login/src`. Toda corrección de conversión cita
+   `archivo:línea` del Java.
+3. **Firmas públicas intactas hasta S05.** S02, S03 y S04 no renombran nada
+   público; el cliente y los smokes dependen de los nombres de paquete, no de
+   las clases, pero StarLoco y `management-web` sí leen clases por nombre.
+4. **Un `.kt` nunca queda roto.** `./gradlew compileKotlin compileTestKotlin`
+   en verde al cerrar cada tarea.
+5. **Smokes verdes al cerrar cada sprint** desde S00:
+   `tools/smoke/run_all_demonis.sh` con `fail=0`.
+
+## Ejecutores
+
+Mismo reparto que el cliente (`../../client/AGENTS.md`): DEVIN para lo
+mecánico con spec cerrada, SONNET para revisiones por paquete, OPUS para
+contratos y criterio. Orquestador Opus 5.5 en `medium`; Fable 5.1 solo como
+escalado tras un fallo de Opus, y se anota en el informe.
+
+## Definición de HECHO (todo sprint)
+
+- [ ] Todos los entregables existen en las rutas indicadas.
+- [ ] `./gradlew build` en verde (incluye tests desde S01).
+- [ ] `tools/smoke/run_all_demonis.sh` con `fail=0` (desde S00).
+- [ ] Informe en `reports/sprint-SNN.md`: qué se hizo, comandos y salida
+      resumida, desviaciones y dudas abiertas.
+- [ ] Ningún `TODO` nuevo sin línea en `../../client/docs/backlog.md` (backlog
+      único del monorepo).
+- [ ] Commit con mensaje que empiece por `server: sprint-SNN:`.

@@ -64,6 +64,14 @@ Los dos repos antiguos tenían un único commit cada uno; sus `.git` están
 guardados como bundles en `~/codigo/_backup-git-demonis-2026-10-14/` y
 siguen en GitHub.
 
+## Hoja de ruta
+
+El servidor va primero: `server/sprints/README.md` tiene la tabla S00 a S06 y
+el porqué. El primer sprint, `server/sprints/sprint-S00-entorno-docker.md`,
+monta el Docker completo con el servidor Kotlin y desbloquea los sprints del
+cliente que están en `PARCIAL` por falta de servidor (01 a 04, 11 a 13).
+Después se sigue con el cliente desde el sprint 14 (`client/sprints/README.md`).
+
 ## Cabos sueltos detectados al unir
 
 - `client/AGENTS.md` y varios sprints dicen que el servidor es el Java de

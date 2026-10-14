@@ -4,7 +4,7 @@ Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
 
 | Carpeta                   | Reglas                                   | Herramientas                     |
 | ------------------------- | ---------------------------------------- | -------------------------------- |
-| `server/` (game, login)   | `server/MIGRATION.md`                    | Gradle, Java 21, `./gradlew`     |
+| `server/` (game, login)   | `server/MIGRATION.md` y `server/sprints/README.md` | Gradle, Java 21, `./gradlew` |
 | `server/management-web/`  | `server/management-web/README.md`        | Node 24, `npm run check`         |
 | `client/`                 | `client/AGENTS.md` (manda sobre todo)    | pnpm 10, Node 24, `pnpm check`   |
 | `Demonis/`                | Solo lectura. Es la distribución original | No se toca sin permiso del usuario |
