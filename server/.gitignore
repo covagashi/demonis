@@ -1,0 +1,34 @@
+.gradle/
+build/
+out/
+*.iml
+.idea/
+.vscode/
+*.class
+
+# Local config — never commit real credentials
+config.properties
+*.local.properties
+
+# Data dumps / production material — never commit
+*.sql
+*.dump
+/data/
+db/
+dumps/
+
+# Extracted client assets — big binaries live outside the repo
+assets/
+clips/
+*.swf
+
+# OS / noise
+.DS_Store
+
+# Runtime output
+**/Logs/
+**/logs/
+__pycache__/
+
+# El panel web sí versiona sus assets estáticos
+!management-web/public/assets/

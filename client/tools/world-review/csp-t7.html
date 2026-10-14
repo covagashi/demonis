@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- CSP propuesta para T7: la de la app más worker-src blob: (workers de Pixi) y connect-src dca: (fetch de assets). -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: dca:; script-src 'self'; worker-src 'self' blob:; connect-src 'self' dca:"
+    />
+    <title>Revisión del mundo (CSP propuesta para T7)</title>
+    <link rel="stylesheet" href="./src/page.css" />
+  </head>
+  <body>
+    <div id="world"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+
+import { DEFAULT_PARSE_CONTEXT } from "../../src/context";
+import { out } from "../../src/emit/index";
+import { parseServer, type ServerPacket } from "../../src/registry";
+
+const parse = (line: string): ServerPacket =>
+  parseServer(line, DEFAULT_PARSE_CONTEXT);
+
+describe("basic packets", () => {
+  it("parses BN", () => {
+    expect(parse("BN")).toEqual({ kind: "basic.noop", text: "" });
+    expect(parse("BNChangement de Classe - Classe invalide")).toEqual({
+      kind: "basic.noop",
+      text: "Changement de Classe - Classe invalide",
+    });
+  });
+
+  it("parses pong", () => {
+    expect(parse("pong")).toEqual({ kind: "basic.pong", quick: false });
+  });
+
+  it("parses qpong", () => {
+    expect(parse("qpong")).toEqual({ kind: "basic.pong", quick: true });
+  });
+
+  it("parses rping", () => {
+    expect(parse("rping123")).toEqual({ kind: "basic.rping", payload: "123" });
+  });
+
+  it("parses BAT", () => {
+    expect(parse("BAT0|0||Le joueur Dcuno a ete teleporte.")).toEqual({
+      kind: "basic.console",
+      level: 0,
+      text: "Le joueur Dcuno a ete teleporte.",
+    });
+    expect(parse("BAT2|0||ok")).toMatchObject({ level: 2, text: "ok" });
+    expect(parse("BAT1|1||x").kind).toBe("malformed");
+  });
+
+  it("parses BAT message containing a pipe", () => {
+    expect(parse("BAT0|0||a|b||c")).toEqual({
+      kind: "basic.console",
+      level: 0,
+      text: "a|b||c",
+    });
+  });
+
+  it("emits ping and qping", () => {
+    expect(out.basic.ping()).toBe("ping");
+    expect(out.basic.qping()).toBe("qping");
+  });
+
+  it("emits rpong", () => {
+    expect(out.basic.rpong("123")).toBe("rpong123");
+    expect(out.basic.rpong("")).toBe("rpong");
+  });
+
+  it("emits adminCommand", () => {
+    expect(out.basic.adminCommand("BATP 8954 145")).toBe("BABATP 8954 145");
+    expect(out.basic.adminCommand("")).toBe("BA");
+  });
+});

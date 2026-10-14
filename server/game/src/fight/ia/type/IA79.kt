@@ -1,0 +1,56 @@
+package fight.ia.type
+
+import fight.Fight
+import fight.Fighter
+import fight.ia.AbstractNeedSpell
+import fight.ia.util.Function
+
+/**
+ * Creado por Locos el 04/10/2015.
+ */
+class IA79(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(fight, fighter, count, "IA79") {
+
+    private var boost = false
+    private var heal = false
+
+    override fun apply() {
+        if (!this.isStop && this.fighter.canPlay() && this.count > 0) {
+            var time = 100
+            var maxPo = 1
+            var action = false
+
+            val A = Function.getInstance().getNearestFriendNoInvok(this.fight, this.fighter)
+
+            maxPo = Function.getInstance().getMaxPoUsableSpell(this.fighter, this.highests)
+
+            var L = Function.getInstance().getNearestinvocateurnbrcasemax(this.fight, this.fighter, 1, maxPo + 1)// pomax +1;
+
+            if (L != null) if (L.isHide()) L = null
+
+            if (this.fighter.getCurPm(this.fight) > 0 && !action && this.boost) {
+                val value = Function.getInstance().moveFarIfPossible(this.fight, this.fighter)
+                if (value != 0) {
+                    time = value
+                    action = true
+                }
+            }
+            if (this.fighter.getCurPa(this.fight) > 0 && !action && L != null && !this.boost) {
+                if (Function.getInstance().buffIfPossible(this.fight, this.fighter, (L ?: A), this.buffs)) {
+                    time = 1000
+                    action = true
+                    this.boost = true
+                }
+            }
+
+            if (this.fighter.getCurPm(this.fight) > 0 && !action) {
+                val value = Function.getInstance().moveFarIfPossible(this.fight, this.fighter)
+                if (value != 0) time = value
+            }
+
+            if (this.fighter.getCurPa(this.fight) == 0 && this.fighter.getCurPm(this.fight) == 0 || heal && boost && this.fighter.getCurPm(this.fight) == 0) this.isStop = true
+            addNext(this::decrementCount, time)
+        } else {
+            this.isStop = true
+        }
+    }
+}

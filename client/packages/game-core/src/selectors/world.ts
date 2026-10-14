@@ -1,0 +1,300 @@
+/**
+ * Selectores del mundo (contrato C7, sprints 12 y 13). Firmas congeladas por T1; semántica en
+ * `packages/world/README.md`, §4 «Selectores» y «Valores efectivos», y §15 «Actores». La parte de
+ * actores (`selectWorldActors`, `actors` del modelo y sus diferencias) es del sprint 13, T3.
+ */
+
+import { selectActorLabel } from "../actors/label";
+import { selectActorFollowers, selectActorLook } from "../actors/look";
+import type { Actor, ActorLang } from "../actors/types";
+import { selectMapGrid } from "../state/selectors";
+import type { SessionState } from "../state/types";
+import type { SessionId } from "../transport";
+import type {
+  WorldActorModel,
+  WorldDiff,
+  WorldMapModel,
+  WorldModel,
+} from "../world/types";
+
+/** Sin actores (compartido; no se muta). */
+const NO_WORLD_ACTORS: ReadonlyMap<number, WorldActorModel> = new Map();
+
+interface ActorModelEntry {
+  lang: ActorLang;
+  fighting: boolean;
+  model: WorldActorModel;
+}
+
+/** `WorldActorModel` por identidad de `Actor` (con el mismo lang y el mismo booleano de pelea). */
+const actorModels = new WeakMap<Actor, ActorModelEntry>();
+
+interface ActorsEntry {
+  lang: ActorLang;
+  fighting: boolean;
+  actors: ReadonlyMap<number, WorldActorModel>;
+}
+
+/** Resultado por identidad del `Map` de actores del estado. */
+const actorMaps = new WeakMap<ReadonlyMap<number, Actor>, ActorsEntry>();
+
+function worldActorOf(
+  actor: Actor,
+  state: SessionState,
+  lang: ActorLang,
+  fighting: boolean,
+): WorldActorModel {
+  const hit = actorModels.get(actor);
+  if (hit !== undefined && hit.lang === lang && hit.fighting === fighting) {
+    return hit.model;
+  }
+  const model: WorldActorModel = {
+    id: actor.id,
+    cell: actor.cell,
+    dir: actor.dir,
+    look: selectActorLook(actor, lang),
+    followers: selectActorFollowers(actor, lang),
+    anim: "static",
+    label: selectActorLabel(actor, state, lang),
+    addedSeq: actor.addedSeq,
+  };
+  actorModels.set(actor, { lang, fighting, model });
+  return model;
+}
+
+/**
+ * Actores del mundo de la sesión: un `WorldActorModel` por actor con `cell >= 0` (los de celda
+ * `-1` se omiten), con `look`, `followers` y `label` de los selectores de `actors/` y
+ * `anim: "static"`. Referencialmente estable: con el mismo `state.actors`, el mismo `lang` y el
+ * mismo booleano de pelea devuelve el mismo `Map`; un actor cuyo `Actor` no cambió conserva su
+ * `WorldActorModel`.
+ */
+export function selectWorldActors(
+  state: SessionState,
+  lang: ActorLang,
+): ReadonlyMap<number, WorldActorModel> {
+  const fighting = state.fight !== null;
+  const hit = actorMaps.get(state.actors);
+  if (hit !== undefined && hit.lang === lang && hit.fighting === fighting) {
+    return hit.actors;
+  }
+  const out = new Map<number, WorldActorModel>();
+  for (const actor of state.actors.values()) {
+    if (actor.cell < 0) continue;
+    out.set(actor.id, worldActorOf(actor, state, lang, fighting));
+  }
+  const actors = out.size === 0 ? NO_WORLD_ACTORS : out;
+  actorMaps.set(state.actors, { lang, fighting, actors });
+  return actors;
+}
+
+/** Mismas entradas, con los mismos objetos: se reutiliza el `Map` anterior. */
+function sameActors(
+  a: ReadonlyMap<number, WorldActorModel>,
+  b: ReadonlyMap<number, WorldActorModel>,
+): boolean {
+  if (a === b) return true;
+  if (a.size !== b.size) return false;
+  for (const [id, model] of a) if (b.get(id) !== model) return false;
+  return true;
+}
+
+/** Sesiones con modelo en caché (como mucho 8 héroes a la vez). */
+const CACHE_LIMIT = 8;
+
+interface CacheEntry {
+  /** Objeto `state.map` del que salió el modelo (la identidad es la clave de la caché). */
+  source: SessionState["map"];
+  /** `state.actors`, `lang` y booleano de pelea de los que salieron los actores del modelo. */
+  actorsSource: SessionState["actors"];
+  lang: ActorLang | undefined;
+  fighting: boolean;
+  model: WorldModel;
+}
+
+const cache = new Map<SessionId, CacheEntry>();
+
+function sameWorldMap(a: WorldMapModel, b: WorldMapModel): boolean {
+  return (
+    a.mapId === b.mapId &&
+    a.width === b.width &&
+    a.height === b.height &&
+    a.cellCount === b.cellCount &&
+    a.backgroundId === b.backgroundId &&
+    a.cells === b.cells &&
+    a.objectFrames === b.objectFrames &&
+    a.objectInteractive === b.objectInteractive
+  );
+}
+
+function buildWorldMap(state: SessionState): WorldMapModel | null {
+  const grid = selectMapGrid(state);
+  if (grid === null || grid.error !== undefined) return null;
+  return {
+    mapId: grid.id,
+    width: grid.width,
+    height: grid.height,
+    cellCount: grid.cellCount,
+    backgroundId: grid.backgroundId,
+    cells: grid.cells,
+    objectFrames: grid.objectFrames,
+    objectInteractive: grid.objectInteractive,
+  };
+}
+
+/**
+ * `{ sessionId, map }` con `map` construido desde `selectMapGrid(state)`. Referencialmente
+ * estable: si `state.sessionId` y `state.map` son los mismos objetos que en la llamada anterior,
+ * devuelve el mismo `WorldModel` (misma identidad), para que el renderer no reconstruya nada.
+ * Si `state.map` es un objeto nuevo (p. ej. tras `GDK`) pero el modelo resultante comparte todas
+ * las referencias, también se devuelve el anterior.
+ *
+ * Sprint 13 (T3): `actors = selectWorldActors(state, lang)` con `lang`, y vacío sin él (bot,
+ * tests del mapa). La caché pasa a depender también de `state.actors`, de `lang` y del booleano
+ * de pelea; la regla de estabilidad se extiende: mismo mapa y mismo `Map` de actores, mismo
+ * `WorldModel`.
+ */
+export function selectWorldModel(
+  state: SessionState,
+  lang?: ActorLang,
+): WorldModel {
+  const fighting = state.fight !== null;
+  const cached = cache.get(state.sessionId);
+  if (
+    cached !== undefined &&
+    cached.source === state.map &&
+    cached.actorsSource === state.actors &&
+    cached.lang === lang &&
+    (lang === undefined || cached.fighting === fighting)
+  ) {
+    return cached.model;
+  }
+  const map = buildWorldMap(state);
+  const prev = cached?.model;
+  const fresh =
+    lang === undefined ? NO_WORLD_ACTORS : selectWorldActors(state, lang);
+  const actors =
+    prev !== undefined && sameActors(prev.actors, fresh) ? prev.actors : fresh;
+  const sameMap =
+    prev !== undefined &&
+    (map === null
+      ? prev.map === null
+      : prev.map !== null && sameWorldMap(prev.map, map));
+  const model: WorldModel =
+    prev !== undefined && sameMap && actors === prev.actors
+      ? prev
+      : {
+          sessionId: state.sessionId,
+          map: prev !== undefined && sameMap ? prev.map : map,
+          actors,
+        };
+  cache.delete(state.sessionId);
+  cache.set(state.sessionId, {
+    source: state.map,
+    actorsSource: state.actors,
+    lang,
+    fighting,
+    model,
+  });
+  if (cache.size > CACHE_LIMIT) {
+    const oldest = cache.keys().next();
+    if (!oldest.done) cache.delete(oldest.value);
+  }
+  return model;
+}
+
+function effectiveFrame(map: WorldMapModel, cell: number): number {
+  return map.objectFrames.get(cell) ?? 1;
+}
+
+function effectiveInteractive(map: WorldMapModel, cell: number): boolean {
+  return (
+    map.objectInteractive.get(cell) ??
+    map.cells[cell]?.layerObject2Interactive === 1
+  );
+}
+
+function bySeq(a: WorldActorModel, b: WorldActorModel): number {
+  return a.addedSeq - b.addedSeq || a.id - b.id;
+}
+
+/** Diferencias de actores (sin `map.replaced`): removed por id, changed y added por `addedSeq`. */
+function diffActors(prev: WorldModel, next: WorldModel): WorldDiff[] {
+  const removed: number[] = [];
+  const changed: WorldActorModel[] = [];
+  const added: WorldActorModel[] = [];
+  for (const id of prev.actors.keys()) {
+    if (!next.actors.has(id)) removed.push(id);
+  }
+  for (const [id, actor] of next.actors) {
+    const before = prev.actors.get(id);
+    if (before === undefined) added.push(actor);
+    else if (before !== actor) changed.push(actor);
+  }
+  return [
+    ...removed
+      .sort((x, y) => x - y)
+      .map((id): WorldDiff => ({ kind: "actor.removed", id })),
+    ...changed
+      .sort(bySeq)
+      .map((actor): WorldDiff => ({ kind: "actor.changed", actor })),
+    ...added
+      .sort(bySeq)
+      .map((actor): WorldDiff => ({ kind: "actor.added", actor })),
+  ];
+}
+
+function replaced(next: WorldModel): WorldDiff[] {
+  return [
+    { kind: "map.replaced", map: next.map },
+    ...[...next.actors.values()]
+      .sort(bySeq)
+      .map((actor): WorldDiff => ({ kind: "actor.added", actor })),
+  ];
+}
+
+/**
+ * Diferencias de `prev` a `next`. `[]` si son el mismo objeto. `[map.replaced]` si cambia la
+ * sesión, si uno de los dos `map` es `null` y el otro no, o si cambia `mapId` o la referencia de
+ * `cells`; detrás, un `actor.added` por cada actor del modelo nuevo en orden de `addedSeq` (el
+ * `map.replaced` quita todos los actores de la escena). Si no, un `map.objectFrame` por celda cuya
+ * entrada de `GDF` (presencia o valor) o interactividad efectiva cambian, en orden de id de celda
+ * creciente, y después los de actores: `actor.removed` (id creciente), `actor.changed` y
+ * `actor.added` (por `addedSeq`). La presencia cuenta: una entrada nueva con frame 1 hace
+ * `gotoAndStop(1)` y fija el frame de un `random_variant` o un `anim_loop` (README de
+ * `@dc/world`, §4, §5 y §15.2).
+ */
+export function diffWorld(prev: WorldModel, next: WorldModel): WorldDiff[] {
+  if (prev === next) return [];
+  const a = prev.map;
+  const b = next.map;
+  if (prev.sessionId !== next.sessionId || (a === null) !== (b === null)) {
+    return replaced(next);
+  }
+  if (a === null || b === null) return diffActors(prev, next);
+  if (a.mapId !== b.mapId || a.cells !== b.cells) return replaced(next);
+  const cells = new Set<number>([
+    ...a.objectFrames.keys(),
+    ...a.objectInteractive.keys(),
+    ...b.objectFrames.keys(),
+    ...b.objectInteractive.keys(),
+  ]);
+  const diffs: WorldDiff[] = [];
+  for (const cell of [...cells].sort((x, y) => x - y)) {
+    const frame = effectiveFrame(b, cell);
+    const interactive = effectiveInteractive(b, cell);
+    if (
+      a.objectFrames.get(cell) === b.objectFrames.get(cell) &&
+      interactive === effectiveInteractive(a, cell)
+    ) {
+      continue;
+    }
+    const known = b.objectInteractive.get(cell);
+    diffs.push(
+      known === undefined
+        ? { kind: "map.objectFrame", cell, frame }
+        : { kind: "map.objectFrame", cell, frame, interactive: known },
+    );
+  }
+  return [...diffs, ...diffActors(prev, next)];
+}

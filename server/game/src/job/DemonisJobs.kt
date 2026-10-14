@@ -1,0 +1,101 @@
+package job
+
+import area.map.GameCase
+import client.Player
+import common.PathFinding
+import common.SocketManager
+import game.action.GameAction
+import game.world.World
+import `object`.ObjectTemplate
+
+/** Audited 1.8.52 catálogo: playable oficios with native skills and cliente icons.  */
+object DemonisJobs {
+    @JvmField
+    val TOOLLESS = true
+    private val IDS = intArrayOf(2, 11, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26, 27, 28, 31, 36, 41, 43, 44, 45, 46, 47, 48, 49, 50, 56, 58, 60, 62, 63, 64, 65)
+
+    @JvmStatic
+    fun ids(): IntArray {
+        return IDS.clone()
+    }
+
+    @JvmStatic
+    fun playable(id: Int): Boolean {
+        return java.util.Arrays.binarySearch(IDS, id) >= 0
+    }
+
+    @JvmStatic
+    fun ensureAll(player: Player) {
+        for (id in IDS) if (World.world.getMetier(id) == null)
+            throw IllegalStateException("Incomplete Demonis jobs catalogue: $id")
+        for (id in IDS) if (player.getMetierByID(id) == null) player.learnJob(World.world.getMetier(id)!!)
+    }
+
+    @JvmStatic
+    fun fishingRange(level: Int): Int {
+        var range = 2
+        for (id in intArrayOf(8541, 6661, 596, 1866, 1865, 1864, 1867, 2188, 1863, 1862, 1868, 1861, 1860, 2366)) {
+            val tool = World.world.getObjTemplate(id)
+            if (tool != null && tool.level <= level) range = Math.max(range, JobConstant.getDistCanne(id))
+        }
+        return Math.min(9, range)
+    }
+
+    @JvmStatic
+    fun refuse(player: Player, action: GameAction, message: String) {
+        if (player.gameClient != null) {
+            player.gameClient.removeAction(action)
+            SocketManager.GAME_SEND_GA_PACKET(player.gameClient, "", "0", "", "")
+            SocketManager.GAME_SEND_MESSAGE(player, message)
+        }
+        // A rejected request must not cancel another acción already in progress.
+        if (player.curJobAction == null) {
+            player.doAction = false
+            if (player.gameAction === action) player.gameAction = null
+        }
+    }
+
+    @JvmStatic
+    fun allowed(player: Player, action: GameAction, cell: GameCase?, skill: Int): Boolean {
+        if (player.fight != null || player.isDead().toInt() != 0 || player.isBusyForJob()
+            || player.exchangeAction != null || player.curJobAction != null || player.doAction
+        ) {
+            refuse(player, action, "Imposible ejercer un oficio en tu estado actual."); return false
+        }
+        if (cell == null || cell.`object` == null || !cell.canDoAction(skill)) {
+            refuse(player, action, "Este recurso o taller no permite esta acción."); return false
+        }
+        val job = player.getMetierBySkill(skill)
+        val technical = skill == 22 || skill == 110 || skill == 121 || skill == 151
+        if (job == null && !technical) {
+            refuse(player, action, "Oficio ausente o nivel de oficio insuficiente para esta acción."); return false
+        }
+        val work = job?.getJobActionBySkill(skill)
+        val range =
+            if (work == null || work.isCraft()) 3 else if (job.template.id == 36) fishingRange(job.get_lvl()) else 1
+        if (player.curCell == null || PathFinding.getDistanceBetween(player.getCurMap(), player.getCurCell()!!.id, cell!!.id) > range) {
+            refuse(player, action, "Estás demasiado lejos del recurso o del taller."); return false
+        }
+        if (work != null && !work.isCraft() && (!cell.`object`!!.isInteractive || cell.`object`!!.state != JobConstant.IOBJECT_STATE_FULL)) {
+            refuse(player, action, "Este recurso no está disponible actualmente."); return false
+        }
+        if (player.podUsed > player.maxPod
+            || (player.mount != null && player.mount!!.getActualPods() > player.mount!!.getMaxPods())
+        ) {
+            refuse(player, action, "Tu inventario o tu montura están demasiado cargados para ejercer este oficio."); return false
+        }
+        return true
+    }
+
+    @JvmStatic
+    fun atWorkshop(player: Player?, skill: Int): Boolean {
+        if (player == null || player.curMap == null || player.curCell == null
+            || player.fight != null || player.isDead().toInt() != 0
+        ) return false
+        for (cell in player.getCurMap().cases)
+            if (cell.`object` != null && cell.canDoAction(skill)
+                && PathFinding.getDistanceBetween(player.getCurMap(), player.getCurCell()!!.id, cell.id) < 4
+            ) return true
+        return false
+    }
+}

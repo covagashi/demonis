@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://demonis-cliente.local/schemas/accessory-meta.schema.json",
+  "title": "AccessoryMeta",
+  "description": "meta.json de accessories/<tipo>_<gfx>/ (sprint 08 T1). Una textura por etiqueta de frame (primer frame de cada etiqueta) más la del frame 0 como reserva. origin = posición del (0,0) del símbolo dentro de la textura, en px de Flash.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "symbol",
+    "type",
+    "gfx",
+    "inChain",
+    "source",
+    "sourceSha1",
+    "atlases",
+    "default",
+    "sides"
+  ],
+  "properties": {
+    "schema": { "const": 1 },
+    "symbol": { "type": "string", "pattern": "^[0-9]+_[0-9]+$" },
+    "type": { "type": "integer", "minimum": 0 },
+    "gfx": { "type": "integer", "minimum": 0 },
+    "inChain": { "type": "boolean" },
+    "source": { "type": "string", "pattern": "^[A-Za-z0-9_]+\\.swf$" },
+    "sourceSha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "atlases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^atlas-[0-9]+\\.json$" }
+    },
+    "default": { "$ref": "#/$defs/sideTex" },
+    "sides": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[A-Z]+[0-9]*$": { "$ref": "#/$defs/sideTex" }
+      }
+    }
+  },
+  "$defs": {
+    "sideTex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tex", "origin"],
+      "properties": {
+        "tex": { "type": "string", "pattern": "^(_0|[A-Z]+[0-9]*)$" },
+        "origin": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" }
+        }
+      }
+    }
+  }
+}

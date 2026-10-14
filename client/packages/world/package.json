@@ -1,0 +1,14 @@
+{
+  "name": "@dc/world",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dc/assets-runtime": "workspace:*",
+    "@dc/game-core": "workspace:*",
+    "pixi.js": "8.21.0"
+  }
+}

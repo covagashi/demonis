@@ -1,0 +1,14 @@
+{
+  "name": "@dc/game-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./transport": "./src/transport.ts",
+    "./rules": "./src/rules/index.ts"
+  },
+  "dependencies": {
+    "@dc/protocol": "workspace:*"
+  }
+}

@@ -1,0 +1,65 @@
+/**
+ * Intención `adminCommand` (sprint 04): comandos `BA<comando>` de una cuenta MJ en el mundo
+ * (02-game/src/game/GameClient.java:2180-2181,2210-2223).
+ */
+
+import { out } from "@dc/protocol";
+
+import type { SessionState } from "../state/types";
+import { refuse } from "./login";
+import type {
+  AdminCommandIntent,
+  IntentOutcome,
+  RequestMapIntent,
+} from "./types";
+
+export function adminCommandIntent(
+  state: SessionState,
+  intent: AdminCommandIntent,
+  _now: number,
+): IntentOutcome {
+  if (state.phase !== "world" || state.account === null) {
+    return refuse(state, "phase");
+  }
+  if (!state.account.isGm) return refuse(state, "notGm");
+  const { command } = intent;
+  if (
+    typeof command !== "string" ||
+    command.length < 1 ||
+    command.length > 200 ||
+    /[\n\r\0]/.test(command)
+  ) {
+    return refuse(state, "invalid");
+  }
+  return {
+    result: { ok: true },
+    state,
+    effects: [{ type: "send", line: out.basic.adminCommand(command) }],
+  };
+}
+
+/**
+ * Intención `requestMap` (sprint 12, T7): reenvía `GD` (`02-game/src/game/GameClient.java:6326-6328`)
+ * cuando el `GDM` completo no se pudo decodificar. Quita el `error` de la cabecera para que la
+ * pantalla vuelva a "cargando" hasta que llegue la respuesta.
+ */
+export function requestMapIntent(
+  state: SessionState,
+  _intent: RequestMapIntent,
+  _now: number,
+): IntentOutcome {
+  const map = state.map;
+  if ((state.phase !== "entering" && state.phase !== "world") || map === null) {
+    return refuse(state, "phase");
+  }
+  const effects = [{ type: "send" as const, line: out.game.mapFull() }];
+  if (!("error" in map) || map.error === undefined) {
+    return { result: { ok: true }, state, effects };
+  }
+  const { error: _error, ...header } = map;
+  return {
+    result: { ok: true },
+    state: { ...state, map: header },
+    effects,
+  };
+}

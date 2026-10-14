@@ -1,0 +1,5250 @@
+{
+  "schema": 1,
+  "enemies": [
+    {
+      "id": 226,
+      "source": 226,
+      "name": "Moon",
+      "gfx": 1129,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 32,
+      "statsInfo": "0;0;0;1",
+      "grades": [
+        {
+          "rank": 1,
+          "level": 200,
+          "hp": 9000,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 950,
+          "resists": [
+            50,
+            0,
+            50,
+            50,
+            50,
+            62,
+            62
+          ],
+          "attributes": [
+            80,
+            0,
+            80,
+            80,
+            0
+          ]
+        },
+        {
+          "rank": 2,
+          "level": 200,
+          "hp": 9000,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 950,
+          "resists": [
+            50,
+            50,
+            0,
+            50,
+            50,
+            62,
+            62
+          ],
+          "attributes": [
+            85,
+            0,
+            85,
+            85,
+            0
+          ]
+        },
+        {
+          "rank": 3,
+          "level": 200,
+          "hp": 9000,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 950,
+          "resists": [
+            50,
+            50,
+            50,
+            0,
+            50,
+            62,
+            62
+          ],
+          "attributes": [
+            90,
+            0,
+            90,
+            90,
+            0
+          ]
+        },
+        {
+          "rank": 4,
+          "level": 200,
+          "hp": 9000,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 950,
+          "resists": [
+            50,
+            50,
+            50,
+            50,
+            0,
+            62,
+            62
+          ],
+          "attributes": [
+            95,
+            0,
+            95,
+            95,
+            0
+          ]
+        },
+        {
+          "rank": 5,
+          "level": 200,
+          "hp": 9000,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 950,
+          "resists": [
+            0,
+            50,
+            50,
+            50,
+            50,
+            62,
+            62
+          ],
+          "attributes": [
+            100,
+            0,
+            100,
+            100,
+            0
+          ]
+        }
+      ],
+      "provenance": "Ankama 612 : HP/PA/PM/résistances ; attributs/IA/GFX/sorts de base Demonis conservés, non certifiés officiels. Correction ciblée arène uniquement."
+    },
+    {
+      "id": 1072,
+      "source": 1072,
+      "name": "Tynril Consterné",
+      "gfx": 1616,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 19,
+      "statsInfo": "0;0;0;1",
+      "grades": [
+        {
+          "rank": 1,
+          "level": 200,
+          "hp": 4000,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1600,
+          "resists": [
+            200,
+            200,
+            200,
+            200,
+            0,
+            100,
+            100
+          ],
+          "attributes": [
+            80,
+            0,
+            80,
+            80,
+            0
+          ]
+        },
+        {
+          "rank": 2,
+          "level": 210,
+          "hp": 4300,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1720,
+          "resists": [
+            200,
+            200,
+            200,
+            200,
+            0,
+            107,
+            107
+          ],
+          "attributes": [
+            85,
+            0,
+            85,
+            85,
+            0
+          ]
+        },
+        {
+          "rank": 3,
+          "level": 220,
+          "hp": 4600,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1840,
+          "resists": [
+            200,
+            200,
+            200,
+            200,
+            0,
+            115,
+            115
+          ],
+          "attributes": [
+            90,
+            0,
+            90,
+            90,
+            0
+          ]
+        },
+        {
+          "rank": 4,
+          "level": 230,
+          "hp": 4900,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1960,
+          "resists": [
+            200,
+            200,
+            200,
+            200,
+            0,
+            122,
+            122
+          ],
+          "attributes": [
+            95,
+            0,
+            95,
+            95,
+            0
+          ]
+        },
+        {
+          "rank": 5,
+          "level": 240,
+          "hp": 5200,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 2080,
+          "resists": [
+            200,
+            200,
+            200,
+            200,
+            0,
+            130,
+            130
+          ],
+          "attributes": [
+            100,
+            0,
+            100,
+            100,
+            0
+          ]
+        }
+      ],
+      "provenance": "Ankama 612 : HP/PA/PM/résistances ; attributs/IA/GFX/sorts de base Demonis conservés, non certifiés officiels. Correction ciblée arène uniquement."
+    },
+    {
+      "id": 1085,
+      "source": 1085,
+      "name": "Tynril Déconcerté",
+      "gfx": 1616,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 19,
+      "statsInfo": "0;0;0;1",
+      "grades": [
+        {
+          "rank": 1,
+          "level": 200,
+          "hp": 4000,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1600,
+          "resists": [
+            200,
+            200,
+            200,
+            0,
+            200,
+            100,
+            100
+          ],
+          "attributes": [
+            80,
+            0,
+            80,
+            80,
+            0
+          ]
+        },
+        {
+          "rank": 2,
+          "level": 210,
+          "hp": 4300,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1720,
+          "resists": [
+            200,
+            200,
+            200,
+            0,
+            200,
+            107,
+            107
+          ],
+          "attributes": [
+            85,
+            0,
+            85,
+            85,
+            0
+          ]
+        },
+        {
+          "rank": 3,
+          "level": 220,
+          "hp": 4600,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1840,
+          "resists": [
+            200,
+            200,
+            200,
+            0,
+            200,
+            115,
+            115
+          ],
+          "attributes": [
+            90,
+            0,
+            90,
+            90,
+            0
+          ]
+        },
+        {
+          "rank": 4,
+          "level": 230,
+          "hp": 4900,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1960,
+          "resists": [
+            200,
+            200,
+            200,
+            0,
+            200,
+            122,
+            122
+          ],
+          "attributes": [
+            95,
+            0,
+            95,
+            95,
+            0
+          ]
+        },
+        {
+          "rank": 5,
+          "level": 240,
+          "hp": 5200,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 2080,
+          "resists": [
+            200,
+            200,
+            200,
+            0,
+            200,
+            130,
+            130
+          ],
+          "attributes": [
+            100,
+            0,
+            100,
+            100,
+            0
+          ]
+        }
+      ],
+      "provenance": "Ankama 612 : HP/PA/PM/résistances ; attributs/IA/GFX/sorts de base Demonis conservés, non certifiés officiels. Correction ciblée arène uniquement."
+    },
+    {
+      "id": 1086,
+      "source": 1086,
+      "name": "Tynril Perfide",
+      "gfx": 1616,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 19,
+      "statsInfo": "0;0;0;1",
+      "grades": [
+        {
+          "rank": 1,
+          "level": 200,
+          "hp": 4000,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1600,
+          "resists": [
+            200,
+            200,
+            0,
+            200,
+            200,
+            100,
+            100
+          ],
+          "attributes": [
+            80,
+            0,
+            80,
+            80,
+            0
+          ]
+        },
+        {
+          "rank": 2,
+          "level": 210,
+          "hp": 4300,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1720,
+          "resists": [
+            200,
+            200,
+            0,
+            200,
+            200,
+            107,
+            107
+          ],
+          "attributes": [
+            85,
+            0,
+            85,
+            85,
+            0
+          ]
+        },
+        {
+          "rank": 3,
+          "level": 220,
+          "hp": 4600,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1840,
+          "resists": [
+            200,
+            200,
+            0,
+            200,
+            200,
+            115,
+            115
+          ],
+          "attributes": [
+            90,
+            0,
+            90,
+            90,
+            0
+          ]
+        },
+        {
+          "rank": 4,
+          "level": 230,
+          "hp": 4900,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1960,
+          "resists": [
+            200,
+            200,
+            0,
+            200,
+            200,
+            122,
+            122
+          ],
+          "attributes": [
+            95,
+            0,
+            95,
+            95,
+            0
+          ]
+        },
+        {
+          "rank": 5,
+          "level": 240,
+          "hp": 5200,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 2080,
+          "resists": [
+            200,
+            200,
+            0,
+            200,
+            200,
+            130,
+            130
+          ],
+          "attributes": [
+            100,
+            0,
+            100,
+            100,
+            0
+          ]
+        }
+      ],
+      "provenance": "Ankama 612 : HP/PA/PM/résistances ; attributs/IA/GFX/sorts de base Demonis conservés, non certifiés officiels. Correction ciblée arène uniquement."
+    },
+    {
+      "id": 1087,
+      "source": 1087,
+      "name": "Tynril Ahuri",
+      "gfx": 1616,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 19,
+      "statsInfo": "0;0;0;1",
+      "grades": [
+        {
+          "rank": 1,
+          "level": 200,
+          "hp": 4000,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1600,
+          "resists": [
+            200,
+            0,
+            200,
+            200,
+            200,
+            100,
+            100
+          ],
+          "attributes": [
+            80,
+            0,
+            80,
+            80,
+            0
+          ]
+        },
+        {
+          "rank": 2,
+          "level": 210,
+          "hp": 4300,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1720,
+          "resists": [
+            200,
+            0,
+            200,
+            200,
+            200,
+            107,
+            107
+          ],
+          "attributes": [
+            85,
+            0,
+            85,
+            85,
+            0
+          ]
+        },
+        {
+          "rank": 3,
+          "level": 220,
+          "hp": 4600,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1840,
+          "resists": [
+            200,
+            0,
+            200,
+            200,
+            200,
+            115,
+            115
+          ],
+          "attributes": [
+            90,
+            0,
+            90,
+            90,
+            0
+          ]
+        },
+        {
+          "rank": 4,
+          "level": 230,
+          "hp": 4900,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 1960,
+          "resists": [
+            200,
+            0,
+            200,
+            200,
+            200,
+            122,
+            122
+          ],
+          "attributes": [
+            95,
+            0,
+            95,
+            95,
+            0
+          ]
+        },
+        {
+          "rank": 5,
+          "level": 240,
+          "hp": 5200,
+          "ap": 10,
+          "mp": 3,
+          "initiative": 2080,
+          "resists": [
+            200,
+            0,
+            200,
+            200,
+            200,
+            130,
+            130
+          ],
+          "attributes": [
+            100,
+            0,
+            100,
+            100,
+            0
+          ]
+        }
+      ],
+      "provenance": "Ankama 612 : HP/PA/PM/résistances ; attributs/IA/GFX/sorts de base Demonis conservés, non certifiés officiels. Correction ciblée arène uniquement."
+    },
+    {
+      "id": 1159,
+      "source": 1159,
+      "name": "Ougah",
+      "gfx": 1258,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 27,
+      "statsInfo": "0;0;0;5",
+      "grades": [
+        {
+          "rank": 1,
+          "level": 900,
+          "hp": 16000,
+          "ap": 18,
+          "mp": 6,
+          "initiative": 3200,
+          "resists": [
+            10,
+            5,
+            3,
+            33,
+            10,
+            200,
+            200
+          ],
+          "attributes": [
+            800,
+            0,
+            800,
+            800,
+            800
+          ]
+        },
+        {
+          "rank": 2,
+          "level": 910,
+          "hp": 16500,
+          "ap": 18,
+          "mp": 6,
+          "initiative": 3400,
+          "resists": [
+            12,
+            7,
+            6,
+            35,
+            12,
+            212,
+            212
+          ],
+          "attributes": [
+            850,
+            0,
+            850,
+            850,
+            850
+          ]
+        },
+        {
+          "rank": 3,
+          "level": 920,
+          "hp": 17000,
+          "ap": 18,
+          "mp": 6,
+          "initiative": 3600,
+          "resists": [
+            14,
+            9,
+            9,
+            37,
+            14,
+            225,
+            225
+          ],
+          "attributes": [
+            900,
+            0,
+            900,
+            900,
+            900
+          ]
+        },
+        {
+          "rank": 4,
+          "level": 930,
+          "hp": 17500,
+          "ap": 18,
+          "mp": 6,
+          "initiative": 3800,
+          "resists": [
+            16,
+            11,
+            12,
+            39,
+            16,
+            237,
+            237
+          ],
+          "attributes": [
+            950,
+            0,
+            950,
+            950,
+            950
+          ]
+        },
+        {
+          "rank": 5,
+          "level": 940,
+          "hp": 18000,
+          "ap": 18,
+          "mp": 6,
+          "initiative": 4000,
+          "resists": [
+            18,
+            13,
+            15,
+            41,
+            18,
+            250,
+            250
+          ],
+          "attributes": [
+            1000,
+            0,
+            1000,
+            1000,
+            1000
+          ]
+        }
+      ],
+      "provenance": "Ankama 612 : HP/PA/PM/résistances ; attributs/IA/GFX/sorts de base Demonis conservés, non certifiés officiels. Correction ciblée arène uniquement."
+    },
+    {
+      "id": 1195,
+      "source": 1195,
+      "name": "Qu'Tan",
+      "gfx": 1665,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;4",
+      "grades": [
+        {
+          "rank": 1,
+          "level": 555,
+          "hp": 13000,
+          "ap": 9,
+          "mp": 4,
+          "initiative": 2700,
+          "resists": [
+            35,
+            35,
+            50,
+            20,
+            25,
+            250,
+            200
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ]
+        },
+        {
+          "rank": 2,
+          "level": 666,
+          "hp": 14000,
+          "ap": 9,
+          "mp": 4,
+          "initiative": 2900,
+          "resists": [
+            35,
+            35,
+            50,
+            20,
+            25,
+            250,
+            200
+          ],
+          "attributes": [
+            350,
+            0,
+            350,
+            350,
+            350
+          ]
+        },
+        {
+          "rank": 3,
+          "level": 777,
+          "hp": 15000,
+          "ap": 9,
+          "mp": 4,
+          "initiative": 3100,
+          "resists": [
+            35,
+            35,
+            50,
+            20,
+            25,
+            250,
+            200
+          ],
+          "attributes": [
+            400,
+            0,
+            400,
+            400,
+            400
+          ]
+        },
+        {
+          "rank": 4,
+          "level": 888,
+          "hp": 16000,
+          "ap": 9,
+          "mp": 4,
+          "initiative": 3300,
+          "resists": [
+            35,
+            35,
+            50,
+            20,
+            25,
+            250,
+            200
+          ],
+          "attributes": [
+            450,
+            0,
+            450,
+            450,
+            450
+          ]
+        },
+        {
+          "rank": 5,
+          "level": 999,
+          "hp": 17000,
+          "ap": 9,
+          "mp": 4,
+          "initiative": 3500,
+          "resists": [
+            35,
+            35,
+            50,
+            20,
+            25,
+            250,
+            200
+          ],
+          "attributes": [
+            500,
+            0,
+            500,
+            500,
+            500
+          ]
+        }
+      ],
+      "provenance": "Ankama 612 : HP/PA/PM/résistances ; attributs/IA/GFX/sorts de base Demonis conservés, non certifiés officiels. Correction ciblée arène uniquement."
+    },
+    {
+      "id": 929,
+      "source": 2997,
+      "name": "Péki Garou",
+      "gfx": 1478,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "50;50;50;1",
+      "grades": [
+        {
+          "rank": 1,
+          "level": 158,
+          "hp": 20000,
+          "ap": 8,
+          "mp": 5,
+          "initiative": 0,
+          "resists": [
+            50,
+            -32,
+            30,
+            -38,
+            30,
+            95,
+            85
+          ],
+          "attributes": [
+            400,
+            400,
+            400,
+            400,
+            400
+          ]
+        },
+        {
+          "rank": 2,
+          "level": 168,
+          "hp": 22000,
+          "ap": 8,
+          "mp": 5,
+          "initiative": 0,
+          "resists": [
+            51,
+            -34,
+            32,
+            -36,
+            33,
+            104,
+            95
+          ],
+          "attributes": [
+            450,
+            450,
+            450,
+            450,
+            450
+          ]
+        },
+        {
+          "rank": 3,
+          "level": 178,
+          "hp": 24000,
+          "ap": 9,
+          "mp": 5,
+          "initiative": 0,
+          "resists": [
+            52,
+            -36,
+            34,
+            -34,
+            36,
+            114,
+            106
+          ],
+          "attributes": [
+            500,
+            500,
+            500,
+            500,
+            500
+          ]
+        },
+        {
+          "rank": 4,
+          "level": 188,
+          "hp": 26000,
+          "ap": 9,
+          "mp": 5,
+          "initiative": 0,
+          "resists": [
+            53,
+            -38,
+            36,
+            -32,
+            39,
+            123,
+            116
+          ],
+          "attributes": [
+            550,
+            550,
+            550,
+            550,
+            550
+          ]
+        },
+        {
+          "rank": 5,
+          "level": 198,
+          "hp": 28000,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 0,
+          "resists": [
+            54,
+            -40,
+            38,
+            -30,
+            42,
+            133,
+            127
+          ],
+          "attributes": [
+            600,
+            600,
+            600,
+            600,
+            600
+          ]
+        }
+      ],
+      "provenance": "LOCAL_ADAPTATION : Péki Garou 929 Demonis, grades/kit conservés ; Acuité canine et déclencheur 3064/3063 issus du Fantôme Péki Garou 2997 catalogue 612, pertes PA/PM finales PDF. Pas identité de grades officiels."
+    },
+    {
+      "id": 4101,
+      "source": 2927,
+      "name": "Boufmouth",
+      "gfx": 2614,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "grades": [
+        {
+          "rank": 1,
+          "level": 94,
+          "hp": 7600,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 880,
+          "resists": [
+            23,
+            15,
+            5,
+            -32,
+            45,
+            20,
+            20
+          ],
+          "attributes": [
+            200,
+            0,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "rank": 2,
+          "level": 99,
+          "hp": 7800,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 880,
+          "resists": [
+            24,
+            17,
+            6,
+            -30,
+            47,
+            22,
+            22
+          ],
+          "attributes": [
+            220,
+            0,
+            220,
+            220,
+            220
+          ]
+        },
+        {
+          "rank": 3,
+          "level": 104,
+          "hp": 8000,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 880,
+          "resists": [
+            25,
+            19,
+            7,
+            -28,
+            49,
+            24,
+            24
+          ],
+          "attributes": [
+            240,
+            0,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "rank": 4,
+          "level": 109,
+          "hp": 8200,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 880,
+          "resists": [
+            26,
+            21,
+            8,
+            -26,
+            51,
+            26,
+            26
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ]
+        },
+        {
+          "rank": 5,
+          "level": 114,
+          "hp": 8200,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 880,
+          "resists": [
+            27,
+            23,
+            9,
+            -24,
+            53,
+            28,
+            28
+          ],
+          "attributes": [
+            280,
+            0,
+            280,
+            280,
+            280
+          ]
+        }
+      ],
+      "provenance": "LOCAL_ADAPTATION : Boufmouth Frigost 4101 Demonis, grades/kit conservés ; Manteau de laine 4016 remplacé uniquement en arène par Moumouth 2437 du Boufmouth 2927 catalogue 612. Aucun remplacement de 844 ni des templates du monde."
+    },
+    {
+      "id": 52928,
+      "source": 2928,
+      "name": "Boufmouth Royal",
+      "gfx": 1090,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 150,
+          "hp": 4000,
+          "ap": 15,
+          "mp": 5,
+          "initiative": 12400,
+          "resists": [
+            23,
+            33,
+            26,
+            -11,
+            48,
+            150,
+            150
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 2441,
+              "id": 30263,
+              "rank": 1
+            },
+            {
+              "source": 2442,
+              "id": 30264,
+              "rank": 1
+            },
+            {
+              "source": 2443,
+              "id": 30265,
+              "rank": 1
+            },
+            {
+              "source": 2444,
+              "id": 30266,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 155,
+          "hp": 4400,
+          "ap": 15,
+          "mp": 5,
+          "initiative": 12400,
+          "resists": [
+            23,
+            33,
+            26,
+            -11,
+            48,
+            150,
+            150
+          ],
+          "attributes": [
+            310,
+            0,
+            310,
+            310,
+            310
+          ],
+          "spells": [
+            {
+              "source": 2441,
+              "id": 30263,
+              "rank": 1
+            },
+            {
+              "source": 2442,
+              "id": 30264,
+              "rank": 1
+            },
+            {
+              "source": 2443,
+              "id": 30265,
+              "rank": 1
+            },
+            {
+              "source": 2444,
+              "id": 30266,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 160,
+          "hp": 4900,
+          "ap": 15,
+          "mp": 5,
+          "initiative": 12400,
+          "resists": [
+            23,
+            33,
+            26,
+            -11,
+            48,
+            150,
+            150
+          ],
+          "attributes": [
+            320,
+            0,
+            320,
+            320,
+            320
+          ],
+          "spells": [
+            {
+              "source": 2441,
+              "id": 30263,
+              "rank": 1
+            },
+            {
+              "source": 2442,
+              "id": 30264,
+              "rank": 1
+            },
+            {
+              "source": 2443,
+              "id": 30265,
+              "rank": 1
+            },
+            {
+              "source": 2444,
+              "id": 30266,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 165,
+          "hp": 5400,
+          "ap": 15,
+          "mp": 5,
+          "initiative": 12400,
+          "resists": [
+            23,
+            33,
+            26,
+            -11,
+            48,
+            150,
+            150
+          ],
+          "attributes": [
+            330,
+            0,
+            330,
+            330,
+            330
+          ],
+          "spells": [
+            {
+              "source": 2441,
+              "id": 30263,
+              "rank": 1
+            },
+            {
+              "source": 2442,
+              "id": 30264,
+              "rank": 1
+            },
+            {
+              "source": 2443,
+              "id": 30265,
+              "rank": 1
+            },
+            {
+              "source": 2444,
+              "id": 30266,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 170,
+          "hp": 5800,
+          "ap": 15,
+          "mp": 5,
+          "initiative": 12400,
+          "resists": [
+            23,
+            33,
+            26,
+            -11,
+            48,
+            150,
+            150
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2441,
+              "id": 30263,
+              "rank": 1
+            },
+            {
+              "source": 2442,
+              "id": 30264,
+              "rank": 1
+            },
+            {
+              "source": 2443,
+              "id": 30265,
+              "rank": 1
+            },
+            {
+              "source": 2444,
+              "id": 30266,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52929,
+      "source": 2929,
+      "name": "Chef de Guerre Boufmouth",
+      "gfx": 1091,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 102,
+          "hp": 2000,
+          "ap": 10,
+          "mp": 4,
+          "initiative": 1600,
+          "resists": [
+            50,
+            20,
+            -38,
+            30,
+            15,
+            50,
+            50
+          ],
+          "attributes": [
+            204,
+            0,
+            204,
+            204,
+            204
+          ],
+          "spells": [
+            {
+              "source": 2438,
+              "id": 30260,
+              "rank": 1
+            },
+            {
+              "source": 2439,
+              "id": 30261,
+              "rank": 1
+            },
+            {
+              "source": 2440,
+              "id": 30262,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 107,
+          "hp": 2200,
+          "ap": 10,
+          "mp": 4,
+          "initiative": 1760,
+          "resists": [
+            52,
+            22,
+            -36,
+            31,
+            16,
+            55,
+            55
+          ],
+          "attributes": [
+            214,
+            0,
+            214,
+            214,
+            214
+          ],
+          "spells": [
+            {
+              "source": 2438,
+              "id": 30260,
+              "rank": 1
+            },
+            {
+              "source": 2439,
+              "id": 30261,
+              "rank": 1
+            },
+            {
+              "source": 2440,
+              "id": 30262,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 112,
+          "hp": 2300,
+          "ap": 10,
+          "mp": 4,
+          "initiative": 1920,
+          "resists": [
+            54,
+            24,
+            -34,
+            32,
+            17,
+            60,
+            60
+          ],
+          "attributes": [
+            224,
+            0,
+            224,
+            224,
+            224
+          ],
+          "spells": [
+            {
+              "source": 2438,
+              "id": 30260,
+              "rank": 1
+            },
+            {
+              "source": 2439,
+              "id": 30261,
+              "rank": 1
+            },
+            {
+              "source": 2440,
+              "id": 30262,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 117,
+          "hp": 2500,
+          "ap": 10,
+          "mp": 4,
+          "initiative": 2080,
+          "resists": [
+            56,
+            26,
+            -32,
+            33,
+            18,
+            65,
+            65
+          ],
+          "attributes": [
+            234,
+            0,
+            234,
+            234,
+            234
+          ],
+          "spells": [
+            {
+              "source": 2438,
+              "id": 30260,
+              "rank": 1
+            },
+            {
+              "source": 2439,
+              "id": 30261,
+              "rank": 1
+            },
+            {
+              "source": 2440,
+              "id": 30262,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 122,
+          "hp": 2700,
+          "ap": 10,
+          "mp": 4,
+          "initiative": 2240,
+          "resists": [
+            58,
+            28,
+            -30,
+            34,
+            19,
+            70,
+            70
+          ],
+          "attributes": [
+            244,
+            0,
+            244,
+            244,
+            244
+          ],
+          "spells": [
+            {
+              "source": 2438,
+              "id": 30260,
+              "rank": 1
+            },
+            {
+              "source": 2439,
+              "id": 30261,
+              "rank": 1
+            },
+            {
+              "source": 2440,
+              "id": 30262,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52930,
+      "source": 2930,
+      "name": "Jiva la Sage",
+      "gfx": 8023,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 12350,
+          "resists": [
+            23,
+            23,
+            23,
+            33,
+            23,
+            150,
+            150
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2491,
+              "id": 30277,
+              "rank": 3
+            },
+            {
+              "source": 2492,
+              "id": 30278,
+              "rank": 3
+            },
+            {
+              "source": 2493,
+              "id": 30279,
+              "rank": 3
+            },
+            {
+              "source": 2494,
+              "id": 30280,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 12350,
+          "resists": [
+            26,
+            26,
+            26,
+            36,
+            26,
+            150,
+            150
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2491,
+              "id": 30277,
+              "rank": 3
+            },
+            {
+              "source": 2492,
+              "id": 30278,
+              "rank": 3
+            },
+            {
+              "source": 2493,
+              "id": 30279,
+              "rank": 3
+            },
+            {
+              "source": 2494,
+              "id": 30280,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 12350,
+          "resists": [
+            29,
+            29,
+            29,
+            39,
+            29,
+            150,
+            150
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2491,
+              "id": 30277,
+              "rank": 3
+            },
+            {
+              "source": 2492,
+              "id": 30278,
+              "rank": 3
+            },
+            {
+              "source": 2493,
+              "id": 30279,
+              "rank": 3
+            },
+            {
+              "source": 2494,
+              "id": 30280,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 12350,
+          "resists": [
+            32,
+            32,
+            32,
+            42,
+            32,
+            150,
+            150
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2491,
+              "id": 30277,
+              "rank": 3
+            },
+            {
+              "source": 2492,
+              "id": 30278,
+              "rank": 3
+            },
+            {
+              "source": 2493,
+              "id": 30279,
+              "rank": 3
+            },
+            {
+              "source": 2494,
+              "id": 30280,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 12350,
+          "resists": [
+            35,
+            35,
+            35,
+            45,
+            35,
+            150,
+            150
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2491,
+              "id": 30277,
+              "rank": 3
+            },
+            {
+              "source": 2492,
+              "id": 30278,
+              "rank": 3
+            },
+            {
+              "source": 2493,
+              "id": 30279,
+              "rank": 3
+            },
+            {
+              "source": 2494,
+              "id": 30280,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52931,
+      "source": 2931,
+      "name": "Silvosse",
+      "gfx": 8022,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 3350,
+          "resists": [
+            35,
+            70,
+            30,
+            20,
+            25,
+            225,
+            175
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2495,
+              "id": 30281,
+              "rank": 3
+            },
+            {
+              "source": 2496,
+              "id": 30282,
+              "rank": 3
+            },
+            {
+              "source": 2497,
+              "id": 30283,
+              "rank": 3
+            },
+            {
+              "source": 2498,
+              "id": 30284,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 3350,
+          "resists": [
+            35,
+            70,
+            30,
+            20,
+            25,
+            225,
+            175
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2495,
+              "id": 30281,
+              "rank": 3
+            },
+            {
+              "source": 2496,
+              "id": 30282,
+              "rank": 3
+            },
+            {
+              "source": 2497,
+              "id": 30283,
+              "rank": 3
+            },
+            {
+              "source": 2498,
+              "id": 30284,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 3350,
+          "resists": [
+            35,
+            70,
+            30,
+            20,
+            25,
+            225,
+            175
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2495,
+              "id": 30281,
+              "rank": 3
+            },
+            {
+              "source": 2496,
+              "id": 30282,
+              "rank": 3
+            },
+            {
+              "source": 2497,
+              "id": 30283,
+              "rank": 3
+            },
+            {
+              "source": 2498,
+              "id": 30284,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 3350,
+          "resists": [
+            35,
+            70,
+            30,
+            20,
+            25,
+            225,
+            175
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2495,
+              "id": 30281,
+              "rank": 3
+            },
+            {
+              "source": 2496,
+              "id": 30282,
+              "rank": 3
+            },
+            {
+              "source": 2497,
+              "id": 30283,
+              "rank": 3
+            },
+            {
+              "source": 2498,
+              "id": 30284,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 180,
+          "hp": 5200,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 3350,
+          "resists": [
+            35,
+            70,
+            30,
+            20,
+            25,
+            225,
+            175
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 2495,
+              "id": 30281,
+              "rank": 3
+            },
+            {
+              "source": 2496,
+              "id": 30282,
+              "rank": 3
+            },
+            {
+              "source": 2497,
+              "id": 30283,
+              "rank": 3
+            },
+            {
+              "source": 2498,
+              "id": 30284,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52932,
+      "source": 2932,
+      "name": "Ulgrude du Tonnerre",
+      "gfx": 8018,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2500,
+          "resists": [
+            20,
+            5,
+            20,
+            20,
+            90,
+            75,
+            175
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 2249,
+              "id": 30256,
+              "rank": 3
+            },
+            {
+              "source": 2325,
+              "id": 30257,
+              "rank": 3
+            },
+            {
+              "source": 2457,
+              "id": 30272,
+              "rank": 3
+            },
+            {
+              "source": 2458,
+              "id": 30273,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2500,
+          "resists": [
+            20,
+            5,
+            20,
+            20,
+            90,
+            75,
+            175
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 2249,
+              "id": 30256,
+              "rank": 3
+            },
+            {
+              "source": 2325,
+              "id": 30257,
+              "rank": 3
+            },
+            {
+              "source": 2457,
+              "id": 30272,
+              "rank": 3
+            },
+            {
+              "source": 2458,
+              "id": 30273,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2500,
+          "resists": [
+            20,
+            5,
+            20,
+            20,
+            90,
+            75,
+            175
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 2249,
+              "id": 30256,
+              "rank": 3
+            },
+            {
+              "source": 2325,
+              "id": 30257,
+              "rank": 3
+            },
+            {
+              "source": 2457,
+              "id": 30272,
+              "rank": 3
+            },
+            {
+              "source": 2458,
+              "id": 30273,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2500,
+          "resists": [
+            20,
+            5,
+            20,
+            20,
+            90,
+            75,
+            175
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 2249,
+              "id": 30256,
+              "rank": 3
+            },
+            {
+              "source": 2325,
+              "id": 30257,
+              "rank": 3
+            },
+            {
+              "source": 2457,
+              "id": 30272,
+              "rank": 3
+            },
+            {
+              "source": 2458,
+              "id": 30273,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2500,
+          "resists": [
+            20,
+            5,
+            20,
+            20,
+            90,
+            75,
+            175
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 2249,
+              "id": 30256,
+              "rank": 3
+            },
+            {
+              "source": 2325,
+              "id": 30257,
+              "rank": 3
+            },
+            {
+              "source": 2457,
+              "id": 30272,
+              "rank": 3
+            },
+            {
+              "source": 2458,
+              "id": 30273,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52933,
+      "source": 2933,
+      "name": "Silouate",
+      "gfx": 8014,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 130,
+          "hp": 2800,
+          "ap": 9,
+          "mp": 6,
+          "initiative": 3900,
+          "resists": [
+            25,
+            90,
+            25,
+            25,
+            5,
+            125,
+            125
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 1373,
+              "id": 30224,
+              "rank": 3
+            },
+            {
+              "source": 1374,
+              "id": 30225,
+              "rank": 3
+            },
+            {
+              "source": 1376,
+              "id": 30226,
+              "rank": 3
+            },
+            {
+              "source": 1377,
+              "id": 30227,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 130,
+          "hp": 2800,
+          "ap": 9,
+          "mp": 6,
+          "initiative": 3900,
+          "resists": [
+            25,
+            90,
+            25,
+            25,
+            5,
+            125,
+            125
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 1373,
+              "id": 30224,
+              "rank": 3
+            },
+            {
+              "source": 1374,
+              "id": 30225,
+              "rank": 3
+            },
+            {
+              "source": 1376,
+              "id": 30226,
+              "rank": 3
+            },
+            {
+              "source": 1377,
+              "id": 30227,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 130,
+          "hp": 2800,
+          "ap": 9,
+          "mp": 6,
+          "initiative": 3900,
+          "resists": [
+            25,
+            90,
+            25,
+            25,
+            5,
+            125,
+            125
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 1373,
+              "id": 30224,
+              "rank": 3
+            },
+            {
+              "source": 1374,
+              "id": 30225,
+              "rank": 3
+            },
+            {
+              "source": 1376,
+              "id": 30226,
+              "rank": 3
+            },
+            {
+              "source": 1377,
+              "id": 30227,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 130,
+          "hp": 2800,
+          "ap": 9,
+          "mp": 6,
+          "initiative": 3900,
+          "resists": [
+            25,
+            90,
+            25,
+            25,
+            5,
+            125,
+            125
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 1373,
+              "id": 30224,
+              "rank": 3
+            },
+            {
+              "source": 1374,
+              "id": 30225,
+              "rank": 3
+            },
+            {
+              "source": 1376,
+              "id": 30226,
+              "rank": 3
+            },
+            {
+              "source": 1377,
+              "id": 30227,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 130,
+          "hp": 2800,
+          "ap": 9,
+          "mp": 6,
+          "initiative": 3900,
+          "resists": [
+            25,
+            90,
+            25,
+            25,
+            5,
+            125,
+            125
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 1373,
+              "id": 30224,
+              "rank": 3
+            },
+            {
+              "source": 1374,
+              "id": 30225,
+              "rank": 3
+            },
+            {
+              "source": 1376,
+              "id": 30226,
+              "rank": 3
+            },
+            {
+              "source": 1377,
+              "id": 30227,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52934,
+      "source": 2934,
+      "name": "Rosal",
+      "gfx": 8020,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2900,
+          "resists": [
+            40,
+            90,
+            5,
+            20,
+            20,
+            145,
+            135
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 124,
+              "id": 30171,
+              "rank": 6
+            },
+            {
+              "source": 135,
+              "id": 30172,
+              "rank": 6
+            },
+            {
+              "source": 2459,
+              "id": 30274,
+              "rank": 3
+            },
+            {
+              "source": 2461,
+              "id": 30275,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2900,
+          "resists": [
+            40,
+            90,
+            5,
+            20,
+            20,
+            145,
+            135
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 124,
+              "id": 30171,
+              "rank": 6
+            },
+            {
+              "source": 135,
+              "id": 30172,
+              "rank": 6
+            },
+            {
+              "source": 2459,
+              "id": 30274,
+              "rank": 3
+            },
+            {
+              "source": 2461,
+              "id": 30275,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2900,
+          "resists": [
+            40,
+            90,
+            5,
+            20,
+            20,
+            145,
+            135
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 124,
+              "id": 30171,
+              "rank": 6
+            },
+            {
+              "source": 135,
+              "id": 30172,
+              "rank": 6
+            },
+            {
+              "source": 2459,
+              "id": 30274,
+              "rank": 3
+            },
+            {
+              "source": 2461,
+              "id": 30275,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2900,
+          "resists": [
+            40,
+            90,
+            5,
+            20,
+            20,
+            145,
+            135
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 124,
+              "id": 30171,
+              "rank": 6
+            },
+            {
+              "source": 135,
+              "id": 30172,
+              "rank": 6
+            },
+            {
+              "source": 2459,
+              "id": 30274,
+              "rank": 3
+            },
+            {
+              "source": 2461,
+              "id": 30275,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 130,
+          "hp": 2800,
+          "ap": 10,
+          "mp": 6,
+          "initiative": 2900,
+          "resists": [
+            40,
+            90,
+            5,
+            20,
+            20,
+            145,
+            135
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 124,
+              "id": 30171,
+              "rank": 6
+            },
+            {
+              "source": 135,
+              "id": 30172,
+              "rank": 6
+            },
+            {
+              "source": 2459,
+              "id": 30274,
+              "rank": 3
+            },
+            {
+              "source": 2461,
+              "id": 30275,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52935,
+      "source": 2935,
+      "name": "Sumens",
+      "gfx": 8012,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 700,
+          "resists": [
+            30,
+            15,
+            10,
+            15,
+            50,
+            100,
+            100
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1380,
+              "id": 30228,
+              "rank": 5
+            },
+            {
+              "source": 1381,
+              "id": 30229,
+              "rank": 5
+            },
+            {
+              "source": 1382,
+              "id": 30230,
+              "rank": 5
+            },
+            {
+              "source": 1383,
+              "id": 30231,
+              "rank": 5
+            },
+            {
+              "source": 1384,
+              "id": 30232,
+              "rank": 5
+            },
+            {
+              "source": 1385,
+              "id": 30233,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 750,
+          "resists": [
+            32,
+            17,
+            12,
+            17,
+            52,
+            102,
+            102
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1380,
+              "id": 30228,
+              "rank": 5
+            },
+            {
+              "source": 1381,
+              "id": 30229,
+              "rank": 5
+            },
+            {
+              "source": 1382,
+              "id": 30230,
+              "rank": 5
+            },
+            {
+              "source": 1383,
+              "id": 30231,
+              "rank": 5
+            },
+            {
+              "source": 1384,
+              "id": 30232,
+              "rank": 5
+            },
+            {
+              "source": 1385,
+              "id": 30233,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 800,
+          "resists": [
+            34,
+            19,
+            14,
+            19,
+            54,
+            105,
+            105
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1380,
+              "id": 30228,
+              "rank": 5
+            },
+            {
+              "source": 1381,
+              "id": 30229,
+              "rank": 5
+            },
+            {
+              "source": 1382,
+              "id": 30230,
+              "rank": 5
+            },
+            {
+              "source": 1383,
+              "id": 30231,
+              "rank": 5
+            },
+            {
+              "source": 1384,
+              "id": 30232,
+              "rank": 5
+            },
+            {
+              "source": 1385,
+              "id": 30233,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 850,
+          "resists": [
+            36,
+            21,
+            16,
+            21,
+            56,
+            107,
+            107
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1380,
+              "id": 30228,
+              "rank": 5
+            },
+            {
+              "source": 1381,
+              "id": 30229,
+              "rank": 5
+            },
+            {
+              "source": 1382,
+              "id": 30230,
+              "rank": 5
+            },
+            {
+              "source": 1383,
+              "id": 30231,
+              "rank": 5
+            },
+            {
+              "source": 1384,
+              "id": 30232,
+              "rank": 5
+            },
+            {
+              "source": 1385,
+              "id": 30233,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 8,
+          "initiative": 900,
+          "resists": [
+            38,
+            23,
+            18,
+            23,
+            58,
+            110,
+            110
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1380,
+              "id": 30228,
+              "rank": 5
+            },
+            {
+              "source": 1381,
+              "id": 30229,
+              "rank": 5
+            },
+            {
+              "source": 1382,
+              "id": 30230,
+              "rank": 5
+            },
+            {
+              "source": 1383,
+              "id": 30231,
+              "rank": 5
+            },
+            {
+              "source": 1384,
+              "id": 30232,
+              "rank": 5
+            },
+            {
+              "source": 1385,
+              "id": 30233,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52936,
+      "source": 2936,
+      "name": "Hécate La Mystificatrice",
+      "gfx": 8013,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 4100,
+          "resists": [
+            23,
+            23,
+            23,
+            23,
+            23,
+            275,
+            275
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1395,
+              "id": 30241,
+              "rank": 5
+            },
+            {
+              "source": 1396,
+              "id": 30242,
+              "rank": 5
+            },
+            {
+              "source": 1397,
+              "id": 30243,
+              "rank": 5
+            },
+            {
+              "source": 1398,
+              "id": 30244,
+              "rank": 5
+            },
+            {
+              "source": 1399,
+              "id": 30245,
+              "rank": 5
+            },
+            {
+              "source": 1400,
+              "id": 30246,
+              "rank": 5
+            },
+            {
+              "source": 1401,
+              "id": 30247,
+              "rank": 5
+            },
+            {
+              "source": 1402,
+              "id": 30248,
+              "rank": 5
+            },
+            {
+              "source": 1403,
+              "id": 30249,
+              "rank": 5
+            },
+            {
+              "source": 1404,
+              "id": 30250,
+              "rank": 5
+            },
+            {
+              "source": 1405,
+              "id": 30251,
+              "rank": 5
+            },
+            {
+              "source": 1406,
+              "id": 30252,
+              "rank": 5
+            },
+            {
+              "source": 1407,
+              "id": 30253,
+              "rank": 5
+            },
+            {
+              "source": 1408,
+              "id": 30254,
+              "rank": 5
+            },
+            {
+              "source": 1409,
+              "id": 30255,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 4100,
+          "resists": [
+            26,
+            26,
+            26,
+            26,
+            26,
+            275,
+            275
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1395,
+              "id": 30241,
+              "rank": 5
+            },
+            {
+              "source": 1396,
+              "id": 30242,
+              "rank": 5
+            },
+            {
+              "source": 1397,
+              "id": 30243,
+              "rank": 5
+            },
+            {
+              "source": 1398,
+              "id": 30244,
+              "rank": 5
+            },
+            {
+              "source": 1399,
+              "id": 30245,
+              "rank": 5
+            },
+            {
+              "source": 1400,
+              "id": 30246,
+              "rank": 5
+            },
+            {
+              "source": 1401,
+              "id": 30247,
+              "rank": 5
+            },
+            {
+              "source": 1402,
+              "id": 30248,
+              "rank": 5
+            },
+            {
+              "source": 1403,
+              "id": 30249,
+              "rank": 5
+            },
+            {
+              "source": 1404,
+              "id": 30250,
+              "rank": 5
+            },
+            {
+              "source": 1405,
+              "id": 30251,
+              "rank": 5
+            },
+            {
+              "source": 1406,
+              "id": 30252,
+              "rank": 5
+            },
+            {
+              "source": 1407,
+              "id": 30253,
+              "rank": 5
+            },
+            {
+              "source": 1408,
+              "id": 30254,
+              "rank": 5
+            },
+            {
+              "source": 1409,
+              "id": 30255,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 4100,
+          "resists": [
+            29,
+            29,
+            29,
+            29,
+            29,
+            275,
+            275
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1395,
+              "id": 30241,
+              "rank": 5
+            },
+            {
+              "source": 1396,
+              "id": 30242,
+              "rank": 5
+            },
+            {
+              "source": 1397,
+              "id": 30243,
+              "rank": 5
+            },
+            {
+              "source": 1398,
+              "id": 30244,
+              "rank": 5
+            },
+            {
+              "source": 1399,
+              "id": 30245,
+              "rank": 5
+            },
+            {
+              "source": 1400,
+              "id": 30246,
+              "rank": 5
+            },
+            {
+              "source": 1401,
+              "id": 30247,
+              "rank": 5
+            },
+            {
+              "source": 1402,
+              "id": 30248,
+              "rank": 5
+            },
+            {
+              "source": 1403,
+              "id": 30249,
+              "rank": 5
+            },
+            {
+              "source": 1404,
+              "id": 30250,
+              "rank": 5
+            },
+            {
+              "source": 1405,
+              "id": 30251,
+              "rank": 5
+            },
+            {
+              "source": 1406,
+              "id": 30252,
+              "rank": 5
+            },
+            {
+              "source": 1407,
+              "id": 30253,
+              "rank": 5
+            },
+            {
+              "source": 1408,
+              "id": 30254,
+              "rank": 5
+            },
+            {
+              "source": 1409,
+              "id": 30255,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 4100,
+          "resists": [
+            22,
+            22,
+            22,
+            22,
+            22,
+            275,
+            275
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1395,
+              "id": 30241,
+              "rank": 5
+            },
+            {
+              "source": 1396,
+              "id": 30242,
+              "rank": 5
+            },
+            {
+              "source": 1397,
+              "id": 30243,
+              "rank": 5
+            },
+            {
+              "source": 1398,
+              "id": 30244,
+              "rank": 5
+            },
+            {
+              "source": 1399,
+              "id": 30245,
+              "rank": 5
+            },
+            {
+              "source": 1400,
+              "id": 30246,
+              "rank": 5
+            },
+            {
+              "source": 1401,
+              "id": 30247,
+              "rank": 5
+            },
+            {
+              "source": 1402,
+              "id": 30248,
+              "rank": 5
+            },
+            {
+              "source": 1403,
+              "id": 30249,
+              "rank": 5
+            },
+            {
+              "source": 1404,
+              "id": 30250,
+              "rank": 5
+            },
+            {
+              "source": 1405,
+              "id": 30251,
+              "rank": 5
+            },
+            {
+              "source": 1406,
+              "id": 30252,
+              "rank": 5
+            },
+            {
+              "source": 1407,
+              "id": 30253,
+              "rank": 5
+            },
+            {
+              "source": 1408,
+              "id": 30254,
+              "rank": 5
+            },
+            {
+              "source": 1409,
+              "id": 30255,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 6,
+          "initiative": 4100,
+          "resists": [
+            25,
+            25,
+            25,
+            25,
+            25,
+            275,
+            275
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1395,
+              "id": 30241,
+              "rank": 5
+            },
+            {
+              "source": 1396,
+              "id": 30242,
+              "rank": 5
+            },
+            {
+              "source": 1397,
+              "id": 30243,
+              "rank": 5
+            },
+            {
+              "source": 1398,
+              "id": 30244,
+              "rank": 5
+            },
+            {
+              "source": 1399,
+              "id": 30245,
+              "rank": 5
+            },
+            {
+              "source": 1400,
+              "id": 30246,
+              "rank": 5
+            },
+            {
+              "source": 1401,
+              "id": 30247,
+              "rank": 5
+            },
+            {
+              "source": 1402,
+              "id": 30248,
+              "rank": 5
+            },
+            {
+              "source": 1403,
+              "id": 30249,
+              "rank": 5
+            },
+            {
+              "source": 1404,
+              "id": 30250,
+              "rank": 5
+            },
+            {
+              "source": 1405,
+              "id": 30251,
+              "rank": 5
+            },
+            {
+              "source": 1406,
+              "id": 30252,
+              "rank": 5
+            },
+            {
+              "source": 1407,
+              "id": 30253,
+              "rank": 5
+            },
+            {
+              "source": 1408,
+              "id": 30254,
+              "rank": 5
+            },
+            {
+              "source": 1409,
+              "id": 30255,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52937,
+      "source": 2937,
+      "name": "Pouchecot le Grand Fruité",
+      "gfx": 8019,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 3,
+          "initiative": 2500,
+          "resists": [
+            50,
+            50,
+            50,
+            -25,
+            -25,
+            95,
+            90
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1390,
+              "id": 30236,
+              "rank": 5
+            },
+            {
+              "source": 1391,
+              "id": 30237,
+              "rank": 5
+            },
+            {
+              "source": 1392,
+              "id": 30238,
+              "rank": 5
+            },
+            {
+              "source": 1393,
+              "id": 30239,
+              "rank": 5
+            },
+            {
+              "source": 1394,
+              "id": 30240,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 3,
+          "initiative": 2500,
+          "resists": [
+            52,
+            52,
+            52,
+            -23,
+            -23,
+            100,
+            92
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1390,
+              "id": 30236,
+              "rank": 5
+            },
+            {
+              "source": 1391,
+              "id": 30237,
+              "rank": 5
+            },
+            {
+              "source": 1392,
+              "id": 30238,
+              "rank": 5
+            },
+            {
+              "source": 1393,
+              "id": 30239,
+              "rank": 5
+            },
+            {
+              "source": 1394,
+              "id": 30240,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 3,
+          "initiative": 2500,
+          "resists": [
+            54,
+            54,
+            54,
+            -21,
+            -21,
+            105,
+            94
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1390,
+              "id": 30236,
+              "rank": 5
+            },
+            {
+              "source": 1391,
+              "id": 30237,
+              "rank": 5
+            },
+            {
+              "source": 1392,
+              "id": 30238,
+              "rank": 5
+            },
+            {
+              "source": 1393,
+              "id": 30239,
+              "rank": 5
+            },
+            {
+              "source": 1394,
+              "id": 30240,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 3,
+          "initiative": 2500,
+          "resists": [
+            56,
+            56,
+            56,
+            -19,
+            -19,
+            110,
+            96
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1390,
+              "id": 30236,
+              "rank": 5
+            },
+            {
+              "source": 1391,
+              "id": 30237,
+              "rank": 5
+            },
+            {
+              "source": 1392,
+              "id": 30238,
+              "rank": 5
+            },
+            {
+              "source": 1393,
+              "id": 30239,
+              "rank": 5
+            },
+            {
+              "source": 1394,
+              "id": 30240,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 150,
+          "hp": 3700,
+          "ap": 12,
+          "mp": 3,
+          "initiative": 2500,
+          "resists": [
+            58,
+            58,
+            58,
+            -17,
+            -17,
+            115,
+            98
+          ],
+          "attributes": [
+            300,
+            0,
+            300,
+            300,
+            300
+          ],
+          "spells": [
+            {
+              "source": 1390,
+              "id": 30236,
+              "rank": 5
+            },
+            {
+              "source": 1391,
+              "id": 30237,
+              "rank": 5
+            },
+            {
+              "source": 1392,
+              "id": 30238,
+              "rank": 5
+            },
+            {
+              "source": 1393,
+              "id": 30239,
+              "rank": 5
+            },
+            {
+              "source": 1394,
+              "id": 30240,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52938,
+      "source": 2938,
+      "name": "Raval le Terrible",
+      "gfx": 8021,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 170,
+          "hp": 4700,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 1700,
+          "resists": [
+            0,
+            38,
+            38,
+            -8,
+            -8,
+            125,
+            125
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2499,
+              "id": 30285,
+              "rank": 3
+            },
+            {
+              "source": 2500,
+              "id": 30286,
+              "rank": 3
+            },
+            {
+              "source": 2510,
+              "id": 30291,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 170,
+          "hp": 4700,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 1700,
+          "resists": [
+            0,
+            30,
+            30,
+            -16,
+            -16,
+            125,
+            125
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2499,
+              "id": 30285,
+              "rank": 3
+            },
+            {
+              "source": 2500,
+              "id": 30286,
+              "rank": 3
+            },
+            {
+              "source": 2510,
+              "id": 30291,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 170,
+          "hp": 4700,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 1700,
+          "resists": [
+            0,
+            32,
+            32,
+            -14,
+            -14,
+            125,
+            125
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2499,
+              "id": 30285,
+              "rank": 3
+            },
+            {
+              "source": 2500,
+              "id": 30286,
+              "rank": 3
+            },
+            {
+              "source": 2510,
+              "id": 30291,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 170,
+          "hp": 4700,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 1700,
+          "resists": [
+            0,
+            34,
+            34,
+            -12,
+            -12,
+            125,
+            125
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2499,
+              "id": 30285,
+              "rank": 3
+            },
+            {
+              "source": 2500,
+              "id": 30286,
+              "rank": 3
+            },
+            {
+              "source": 2510,
+              "id": 30291,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 170,
+          "hp": 4700,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 1700,
+          "resists": [
+            0,
+            36,
+            36,
+            -10,
+            -10,
+            125,
+            125
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2499,
+              "id": 30285,
+              "rank": 3
+            },
+            {
+              "source": 2500,
+              "id": 30286,
+              "rank": 3
+            },
+            {
+              "source": 2510,
+              "id": 30291,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52939,
+      "source": 2939,
+      "name": "Maïmane le Stabilisateur",
+      "gfx": 8015,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 170,
+          "hp": 4700,
+          "ap": 14,
+          "mp": 4,
+          "initiative": 11200,
+          "resists": [
+            21,
+            26,
+            10,
+            10,
+            28,
+            95,
+            105
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2509,
+              "id": 30290,
+              "rank": 3
+            },
+            {
+              "source": 2511,
+              "id": 30292,
+              "rank": 3
+            },
+            {
+              "source": 2512,
+              "id": 30293,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 170,
+          "hp": 4700,
+          "ap": 14,
+          "mp": 4,
+          "initiative": 11200,
+          "resists": [
+            21,
+            26,
+            10,
+            10,
+            28,
+            95,
+            105
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2509,
+              "id": 30290,
+              "rank": 3
+            },
+            {
+              "source": 2511,
+              "id": 30292,
+              "rank": 3
+            },
+            {
+              "source": 2512,
+              "id": 30293,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 170,
+          "hp": 4700,
+          "ap": 14,
+          "mp": 4,
+          "initiative": 11200,
+          "resists": [
+            21,
+            26,
+            10,
+            10,
+            28,
+            95,
+            105
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2509,
+              "id": 30290,
+              "rank": 3
+            },
+            {
+              "source": 2511,
+              "id": 30292,
+              "rank": 3
+            },
+            {
+              "source": 2512,
+              "id": 30293,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 170,
+          "hp": 4700,
+          "ap": 14,
+          "mp": 4,
+          "initiative": 11200,
+          "resists": [
+            21,
+            26,
+            10,
+            10,
+            28,
+            95,
+            105
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2509,
+              "id": 30290,
+              "rank": 3
+            },
+            {
+              "source": 2511,
+              "id": 30292,
+              "rank": 3
+            },
+            {
+              "source": 2512,
+              "id": 30293,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 170,
+          "hp": 4700,
+          "ap": 14,
+          "mp": 4,
+          "initiative": 11200,
+          "resists": [
+            21,
+            26,
+            10,
+            10,
+            28,
+            95,
+            105
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2509,
+              "id": 30290,
+              "rank": 3
+            },
+            {
+              "source": 2511,
+              "id": 30292,
+              "rank": 3
+            },
+            {
+              "source": 2512,
+              "id": 30293,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52940,
+      "source": 2940,
+      "name": "Brumaire le Saigneur Macabre",
+      "gfx": 8016,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 170,
+          "hp": 4700,
+          "ap": 12,
+          "mp": 7,
+          "initiative": 4272,
+          "resists": [
+            -5,
+            16,
+            -12,
+            63,
+            13,
+            170,
+            160
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2502,
+              "id": 30287,
+              "rank": 3
+            },
+            {
+              "source": 2503,
+              "id": 30288,
+              "rank": 3
+            },
+            {
+              "source": 2505,
+              "id": 30289,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 170,
+          "hp": 4700,
+          "ap": 12,
+          "mp": 7,
+          "initiative": 4272,
+          "resists": [
+            -5,
+            16,
+            -12,
+            63,
+            13,
+            170,
+            160
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2502,
+              "id": 30287,
+              "rank": 3
+            },
+            {
+              "source": 2503,
+              "id": 30288,
+              "rank": 3
+            },
+            {
+              "source": 2505,
+              "id": 30289,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 170,
+          "hp": 4700,
+          "ap": 12,
+          "mp": 7,
+          "initiative": 4272,
+          "resists": [
+            -5,
+            16,
+            -12,
+            63,
+            13,
+            170,
+            160
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2502,
+              "id": 30287,
+              "rank": 3
+            },
+            {
+              "source": 2503,
+              "id": 30288,
+              "rank": 3
+            },
+            {
+              "source": 2505,
+              "id": 30289,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 170,
+          "hp": 4700,
+          "ap": 12,
+          "mp": 7,
+          "initiative": 4272,
+          "resists": [
+            -5,
+            16,
+            -12,
+            63,
+            13,
+            170,
+            160
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2502,
+              "id": 30287,
+              "rank": 3
+            },
+            {
+              "source": 2503,
+              "id": 30288,
+              "rank": 3
+            },
+            {
+              "source": 2505,
+              "id": 30289,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 170,
+          "hp": 4700,
+          "ap": 12,
+          "mp": 7,
+          "initiative": 4272,
+          "resists": [
+            -5,
+            16,
+            -12,
+            63,
+            13,
+            170,
+            160
+          ],
+          "attributes": [
+            340,
+            0,
+            340,
+            340,
+            340
+          ],
+          "spells": [
+            {
+              "source": 2502,
+              "id": 30287,
+              "rank": 3
+            },
+            {
+              "source": 2503,
+              "id": 30288,
+              "rank": 3
+            },
+            {
+              "source": 2505,
+              "id": 30289,
+              "rank": 3
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 52941,
+      "source": 2941,
+      "name": "Djaul le Grand Pataugeur",
+      "gfx": 8017,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 180,
+          "hp": 5200,
+          "ap": 18,
+          "mp": 4,
+          "initiative": 3700,
+          "resists": [
+            10,
+            5,
+            3,
+            33,
+            10,
+            200,
+            200
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 1192,
+              "id": 30206,
+              "rank": 5
+            },
+            {
+              "source": 1367,
+              "id": 30218,
+              "rank": 5
+            },
+            {
+              "source": 1368,
+              "id": 30219,
+              "rank": 5
+            },
+            {
+              "source": 1369,
+              "id": 30220,
+              "rank": 5
+            },
+            {
+              "source": 1370,
+              "id": 30221,
+              "rank": 5
+            },
+            {
+              "source": 1371,
+              "id": 30222,
+              "rank": 5
+            },
+            {
+              "source": 1372,
+              "id": 30223,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 180,
+          "hp": 5200,
+          "ap": 18,
+          "mp": 4,
+          "initiative": 3900,
+          "resists": [
+            12,
+            7,
+            6,
+            35,
+            12,
+            212,
+            212
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 1192,
+              "id": 30206,
+              "rank": 5
+            },
+            {
+              "source": 1367,
+              "id": 30218,
+              "rank": 5
+            },
+            {
+              "source": 1368,
+              "id": 30219,
+              "rank": 5
+            },
+            {
+              "source": 1369,
+              "id": 30220,
+              "rank": 5
+            },
+            {
+              "source": 1370,
+              "id": 30221,
+              "rank": 5
+            },
+            {
+              "source": 1371,
+              "id": 30222,
+              "rank": 5
+            },
+            {
+              "source": 1372,
+              "id": 30223,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 180,
+          "hp": 5200,
+          "ap": 18,
+          "mp": 4,
+          "initiative": 4100,
+          "resists": [
+            14,
+            9,
+            9,
+            37,
+            14,
+            225,
+            225
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 1192,
+              "id": 30206,
+              "rank": 5
+            },
+            {
+              "source": 1367,
+              "id": 30218,
+              "rank": 5
+            },
+            {
+              "source": 1368,
+              "id": 30219,
+              "rank": 5
+            },
+            {
+              "source": 1369,
+              "id": 30220,
+              "rank": 5
+            },
+            {
+              "source": 1370,
+              "id": 30221,
+              "rank": 5
+            },
+            {
+              "source": 1371,
+              "id": 30222,
+              "rank": 5
+            },
+            {
+              "source": 1372,
+              "id": 30223,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 180,
+          "hp": 5200,
+          "ap": 18,
+          "mp": 4,
+          "initiative": 4300,
+          "resists": [
+            16,
+            11,
+            12,
+            39,
+            16,
+            237,
+            237
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 1192,
+              "id": 30206,
+              "rank": 5
+            },
+            {
+              "source": 1367,
+              "id": 30218,
+              "rank": 5
+            },
+            {
+              "source": 1368,
+              "id": 30219,
+              "rank": 5
+            },
+            {
+              "source": 1369,
+              "id": 30220,
+              "rank": 5
+            },
+            {
+              "source": 1370,
+              "id": 30221,
+              "rank": 5
+            },
+            {
+              "source": 1371,
+              "id": 30222,
+              "rank": 5
+            },
+            {
+              "source": 1372,
+              "id": 30223,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 180,
+          "hp": 5200,
+          "ap": 18,
+          "mp": 4,
+          "initiative": 4500,
+          "resists": [
+            18,
+            13,
+            15,
+            41,
+            18,
+            250,
+            250
+          ],
+          "attributes": [
+            360,
+            0,
+            360,
+            360,
+            360
+          ],
+          "spells": [
+            {
+              "source": 1192,
+              "id": 30206,
+              "rank": 5
+            },
+            {
+              "source": 1367,
+              "id": 30218,
+              "rank": 5
+            },
+            {
+              "source": 1368,
+              "id": 30219,
+              "rank": 5
+            },
+            {
+              "source": 1369,
+              "id": 30220,
+              "rank": 5
+            },
+            {
+              "source": 1370,
+              "id": 30221,
+              "rank": 5
+            },
+            {
+              "source": 1371,
+              "id": 30222,
+              "rank": 5
+            },
+            {
+              "source": 1372,
+              "id": 30223,
+              "rank": 5
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; LOCAL_PROVISIONAL attributs 2×niveau par élément, sagesse 0, IA native polyvalente 1 ; arène uniquement"
+    },
+    {
+      "id": 4102,
+      "source": 2947,
+      "name": "Boufmouth légendaire",
+      "gfx": 2525,
+      "align": -1,
+      "colors": "-1,-1,-1",
+      "ai": 1,
+      "statsInfo": "0;0;0;1",
+      "type": 0,
+      "grades": [
+        {
+          "rank": 1,
+          "level": 108,
+          "hp": 2000,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 1600,
+          "resists": [
+            15,
+            -35,
+            51,
+            10,
+            19,
+            50,
+            50
+          ],
+          "attributes": [
+            200,
+            0,
+            200,
+            200,
+            200
+          ],
+          "spells": [
+            {
+              "source": 2450,
+              "id": 30269,
+              "rank": 1
+            },
+            {
+              "source": 2451,
+              "id": 30270,
+              "rank": 1
+            },
+            {
+              "source": 2452,
+              "id": 30271,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 2,
+          "level": 113,
+          "hp": 2200,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 1760,
+          "resists": [
+            16,
+            -33,
+            53,
+            11,
+            21,
+            55,
+            55
+          ],
+          "attributes": [
+            220,
+            0,
+            220,
+            220,
+            220
+          ],
+          "spells": [
+            {
+              "source": 2450,
+              "id": 30269,
+              "rank": 1
+            },
+            {
+              "source": 2451,
+              "id": 30270,
+              "rank": 1
+            },
+            {
+              "source": 2452,
+              "id": 30271,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 3,
+          "level": 118,
+          "hp": 2300,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 1920,
+          "resists": [
+            17,
+            -31,
+            55,
+            12,
+            23,
+            60,
+            60
+          ],
+          "attributes": [
+            240,
+            0,
+            240,
+            240,
+            240
+          ],
+          "spells": [
+            {
+              "source": 2450,
+              "id": 30269,
+              "rank": 1
+            },
+            {
+              "source": 2451,
+              "id": 30270,
+              "rank": 1
+            },
+            {
+              "source": 2452,
+              "id": 30271,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 4,
+          "level": 123,
+          "hp": 2500,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 2080,
+          "resists": [
+            18,
+            -29,
+            57,
+            13,
+            25,
+            65,
+            65
+          ],
+          "attributes": [
+            260,
+            0,
+            260,
+            260,
+            260
+          ],
+          "spells": [
+            {
+              "source": 2450,
+              "id": 30269,
+              "rank": 1
+            },
+            {
+              "source": 2451,
+              "id": 30270,
+              "rank": 1
+            },
+            {
+              "source": 2452,
+              "id": 30271,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        },
+        {
+          "rank": 5,
+          "level": 128,
+          "hp": 2700,
+          "ap": 10,
+          "mp": 5,
+          "initiative": 2240,
+          "resists": [
+            19,
+            -27,
+            59,
+            14,
+            27,
+            70,
+            70
+          ],
+          "attributes": [
+            280,
+            0,
+            280,
+            280,
+            280
+          ],
+          "spells": [
+            {
+              "source": 2450,
+              "id": 30269,
+              "rank": 1
+            },
+            {
+              "source": 2451,
+              "id": 30270,
+              "rank": 1
+            },
+            {
+              "source": 2452,
+              "id": 30271,
+              "rank": 1
+            }
+          ],
+          "metadataFallback": null
+        }
+      ],
+      "enemyExtension": true,
+      "provenance": "Ankama 612 : nom, cinq grades HP/PA/PM/résistances/sorts ; attributs/IA/GFX Demonis 4102 conservés ; arène uniquement"
+    }
+  ]
+}

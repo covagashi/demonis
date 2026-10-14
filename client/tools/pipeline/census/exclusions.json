@@ -1,0 +1,63 @@
+[
+  {
+    "id": "sprites-sin-exports",
+    "match": "clips/sprites/*.swf",
+    "when": "noExports",
+    "reason": "Sprite vacío o roto: el cliente Flash no dibuja nada",
+    "sprint": "ninguno"
+  },
+  {
+    "id": "challenge-clips",
+    "match": "clips/sprites/[0-8].swf",
+    "reason": "Clips de reto (CHALLENGE_CLIP_FILE_*), no son actores",
+    "sprint": "18"
+  },
+  {
+    "id": "cinematics",
+    "match": "clips/cinematics/*.swf",
+    "reason": "Se graban a vídeo, prioridad baja (A §8.3)",
+    "sprint": "docs/backlog.md"
+  },
+  {
+    "id": "world-maps",
+    "match": "clips/maps/*.swf",
+    "reason": "Mapa del mundo y pistas",
+    "sprint": "docs/backlog.md"
+  },
+  {
+    "id": "docs",
+    "match": "data/docs/**/*.swf",
+    "reason": "No son datos en DoAction plano (el evaluador de datos no devuelve variables); formato por estudiar",
+    "sprint": "docs/backlog.md"
+  },
+  {
+    "id": "tutorials",
+    "match": "data/tutorials/*.swf",
+    "reason": "No son datos en DoAction plano (el evaluador de datos no devuelve variables); formato por estudiar",
+    "sprint": "docs/backlog.md"
+  },
+  {
+    "id": "demonis-ui-swf",
+    "match": "demonis/ui/*.swf",
+    "reason": "Existe el SVG equivalente en la misma carpeta",
+    "sprint": "ninguno"
+  },
+  {
+    "id": "rsl",
+    "match": "clips/{ground,objects}.swf",
+    "reason": "Solo importan librerías (RSL), sin contenido propio",
+    "sprint": "ninguno"
+  },
+  {
+    "id": "code-preloader",
+    "match": "preloader.swf",
+    "reason": "Código, sin assets",
+    "sprint": "ninguno"
+  },
+  {
+    "id": "code-modules",
+    "match": "modules/*.swf",
+    "reason": "Código, sin assets",
+    "sprint": "ninguno"
+  }
+]

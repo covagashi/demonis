@@ -1,0 +1,12 @@
+dependencies {
+    implementation 'commons-cli:commons-cli:1.2'
+    // Login DB pool uses com.mysql.cj.jdbc.MysqlDataSource
+    implementation 'com.mysql:mysql-connector-j:8.4.0'
+}
+
+tasks.register('runLogin', JavaExec) {
+    group = 'application'
+    mainClass = 'org.starloco.locos.kernel.Main'
+    classpath = sourceSets.main.runtimeClasspath
+    workingDir = projectDir
+}

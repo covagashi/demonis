@@ -1,0 +1,2399 @@
+{
+  "schema": 1,
+  "sourceSha256": "55358de871ab1f6b5e3674be93614621c47b56b57b813721fc560af5def39533",
+  "quests": [
+    {
+      "sourceQuest": 530,
+      "name": "Les Douze Gladiatrools",
+      "stages": [
+        {
+          "sourceStage": 1103,
+          "n": "Porte, monstre, trésor",
+          "d": "Notend Less vous mets au défi de venir à bout de son Gladiatrool.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1250
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        },
+        {
+          "sourceStage": 1104,
+          "n": "Porte, monstre, trésor... mais douze fois !",
+          "d": "Vous avez surmonté l'épreuve du Gladiatrool, serez-vous capable de réitérer l'exploit avec les douze armes ?",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16001,
+                10
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 531,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1150,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 532,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1151,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 533,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1152,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 534,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1153,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 535,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1154,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 536,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1155,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 537,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1156,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 538,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1157,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 539,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1158,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 540,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1159,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 541,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1160,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 542,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1161,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                16001,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 564,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1269,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 565,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1268,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 566,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1267,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 567,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1266,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 568,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1265,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 569,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1264,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 570,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1263,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 571,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1262,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 572,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1261,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 573,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1260,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 574,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1259,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 575,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1280,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 576,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1279,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 577,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1278,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 578,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1277,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 579,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1276,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 580,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1275,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 581,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1274,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 582,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1273,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 583,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1272,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 584,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1271,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 585,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1270,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 586,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1291,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 587,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1290,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 588,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1289,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 589,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1288,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 590,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1287,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 591,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1286,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 592,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1285,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 593,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1284,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 594,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1283,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 595,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1282,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 596,
+      "name": "Un sacheur chassant saché",
+      "stages": [
+        {
+          "sourceStage": 1281,
+          "n": "Un sacheur chassant saché",
+          "d": "Notend Less à besoin de vous pour réapprovisionner les monstres du Gladiatrool",
+          "r": [
+            null,
+            null,
+            [
+              [
+                13223,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 597,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1292,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 598,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1293,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 599,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1294,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 600,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1295,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 601,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1296,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 602,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1297,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 603,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1298,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 604,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1299,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 605,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1300,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 606,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1301,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 607,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1302,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    },
+    {
+      "sourceQuest": 608,
+      "name": "Marathon quotidien",
+      "stages": [
+        {
+          "sourceStage": 1303,
+          "n": "Marathon quotidien",
+          "d": "Timmy vous a demandé de remporter le Gladiatrool avec l'arme qu'il a envie de vous voir utiliser.",
+          "r": [
+            null,
+            null,
+            [
+              [
+                16000,
+                1000
+              ],
+              [
+                13217,
+                1
+              ]
+            ],
+            null,
+            null,
+            null
+          ],
+          "rbl": []
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "sourceObjective": 3654,
+      "t": 0,
+      "p": [
+        "Venez à bout des 10 salles du Gladiatrool."
+      ]
+    },
+    {
+      "sourceObjective": 3655,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant que Feca"
+      ]
+    },
+    {
+      "sourceObjective": 3656,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant qu'Osamodas"
+      ]
+    },
+    {
+      "sourceObjective": 3657,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant qu'Enutrof"
+      ]
+    },
+    {
+      "sourceObjective": 3658,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant que Sram"
+      ]
+    },
+    {
+      "sourceObjective": 3659,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant que Xelor"
+      ]
+    },
+    {
+      "sourceObjective": 3660,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant qu'Ecaflip"
+      ]
+    },
+    {
+      "sourceObjective": 3661,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant qu'Eniripsa"
+      ]
+    },
+    {
+      "sourceObjective": 3662,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant que Iop"
+      ]
+    },
+    {
+      "sourceObjective": 3663,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant que Crâ"
+      ]
+    },
+    {
+      "sourceObjective": 3664,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant que Sadida"
+      ]
+    },
+    {
+      "sourceObjective": 3665,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant que Sacrieur"
+      ]
+    },
+    {
+      "sourceObjective": 3666,
+      "t": 0,
+      "p": [
+        "Gladiatrool terminé en tant que Pandawa"
+      ]
+    },
+    {
+      "sourceObjective": 3667,
+      "t": 0,
+      "p": [
+        "Aller voir Notend Less"
+      ]
+    },
+    {
+      "sourceObjective": 3717,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Feca."
+      ]
+    },
+    {
+      "sourceObjective": 3719,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Osamodas."
+      ]
+    },
+    {
+      "sourceObjective": 3720,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3721,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Enutrof."
+      ]
+    },
+    {
+      "sourceObjective": 3722,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3723,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Sram."
+      ]
+    },
+    {
+      "sourceObjective": 3724,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3725,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Xelor."
+      ]
+    },
+    {
+      "sourceObjective": 3726,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3727,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Ecaflip."
+      ]
+    },
+    {
+      "sourceObjective": 3728,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3729,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Eniripsa."
+      ]
+    },
+    {
+      "sourceObjective": 3730,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3731,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Iop."
+      ]
+    },
+    {
+      "sourceObjective": 3732,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3733,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Crâ."
+      ]
+    },
+    {
+      "sourceObjective": 3734,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3735,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Sadida."
+      ]
+    },
+    {
+      "sourceObjective": 3736,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3737,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Sacrieur."
+      ]
+    },
+    {
+      "sourceObjective": 3738,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3739,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Pandawa."
+      ]
+    },
+    {
+      "sourceObjective": 3740,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 3790,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4110,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Feca."
+      ]
+    },
+    {
+      "sourceObjective": 4111,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4112,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Osamodas."
+      ]
+    },
+    {
+      "sourceObjective": 4113,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4114,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Enutrof."
+      ]
+    },
+    {
+      "sourceObjective": 4115,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4116,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Sram."
+      ]
+    },
+    {
+      "sourceObjective": 4117,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4118,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Xelor."
+      ]
+    },
+    {
+      "sourceObjective": 4119,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4120,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Ecaflip."
+      ]
+    },
+    {
+      "sourceObjective": 4121,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4122,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Eniripsa."
+      ]
+    },
+    {
+      "sourceObjective": 4123,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4124,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Iop."
+      ]
+    },
+    {
+      "sourceObjective": 4125,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4126,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Crâ."
+      ]
+    },
+    {
+      "sourceObjective": 4127,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4128,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Sadida."
+      ]
+    },
+    {
+      "sourceObjective": 4129,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4130,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Sacrieur."
+      ]
+    },
+    {
+      "sourceObjective": 4131,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    },
+    {
+      "sourceObjective": 4132,
+      "t": 0,
+      "p": [
+        "Terminer le Gladiatrool en tant que Pandawa."
+      ]
+    },
+    {
+      "sourceObjective": 4133,
+      "t": 0,
+      "p": [
+        "Parler à Timmy Leuphann."
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "source": 13217,
+      "n": "Médaille du Gladiatrool Valeureuse",
+      "nn": "MEDAILLE DU GLADIATROOL VALEUREUSE",
+      "t": 24,
+      "d": "Encore plus prestigieuse que la précédente, cette médaille témoigne de vos exploits dans l'arène. Portez-la fièrement pour prouver à tous que vous n'êtes pas un rigolo... ",
+      "ep": 1,
+      "g": 887,
+      "l": 1,
+      "wd": true,
+      "fm": true,
+      "es": false,
+      "w": 0,
+      "a": true,
+      "ef": {},
+      "p": 2,
+      "enabled": false,
+      "price": "UNKNOWN",
+      "reason": "Correspondance de template et coût vérifiés avant activation"
+    },
+    {
+      "source": 13218,
+      "n": "Galeapagos",
+      "nn": "GALEAPAGOS",
+      "t": 18,
+      "d": "Le Galeapagos est un familier réputé pour ses multiples trahisons. Il forme volontiers des alliances temporaires avec d'autres convives, mais n'hésite pas à les trahir dès que l'occasion lui est favorable.",
+      "ep": 0,
+      "g": 101,
+      "l": 1,
+      "wd": true,
+      "fm": false,
+      "es": true,
+      "w": 0,
+      "ce": true,
+      "ef": {},
+      "p": 1,
+      "enabled": false,
+      "price": "UNKNOWN",
+      "reason": "Correspondance de template et coût vérifiés avant activation"
+    },
+    {
+      "source": 13219,
+      "n": "Sagum Troolex",
+      "nn": "SAGUM TROOLEX",
+      "t": 17,
+      "d": "Le Sagum Troolex est une cape confectionnée à partir des armes abandonnées lors des combats par des aventuriers tombés sous les coups de leurs adversaires dans l'arène du Gladiatrool. Faite d'un filet finement tissé et d'un trident astucieusement intégré, elle mêle style et bravoure. Toutefois, ne comptez pas sur elle pour vous tenir au chaud !",
+      "ep": 0,
+      "g": 254,
+      "l": 1,
+      "wd": false,
+      "fm": false,
+      "es": true,
+      "w": 0,
+      "ce": true,
+      "ef": {},
+      "p": 0,
+      "enabled": false,
+      "price": "UNKNOWN",
+      "reason": "Correspondance de template et coût vérifiés avant activation"
+    },
+    {
+      "source": 13220,
+      "n": "Galea Troolex",
+      "nn": "GALEA TROOLEX",
+      "t": 16,
+      "d": "Le Galea Troolex, créé par Notend Less lui même, est bien plus qu'une simple coiffe. Elle confère à son porteur une classe incomparable, aussi bien dans l'arène du Gladiatrool qu'au-delà. Cette pièce d'armure n'est accessible qu'à ceux qui triomphent après de nombreux combats dans l'arène du Gladiatrool.",
+      "ep": 0,
+      "g": 367,
+      "l": 1,
+      "wd": false,
+      "fm": false,
+      "es": true,
+      "w": 0,
+      "ce": true,
+      "ef": {},
+      "p": 0,
+      "enabled": false,
+      "price": "UNKNOWN",
+      "reason": "Correspondance de template et coût vérifiés avant activation"
+    },
+    {
+      "source": 13221,
+      "n": "Cadeau Bouftea Maur",
+      "nn": "CADEAU BOUFTEA MAUR",
+      "t": 89,
+      "d": "En approchant ce cadeau de votre nez, une odeur familière vous chatouillera les narines, évoquant celle des puissants toniques qu'on trouve dans le Gladiatrool. Si vous osez passer le bout de votre langue sur l'emballage, vous pourriez ressentir un goût si intriguant qu'il vous sera difficile de résister à l'envie de l'ouvrir sur-le-champ.",
+      "ep": 0,
+      "g": 42,
+      "l": 1,
+      "wd": false,
+      "fm": true,
+      "es": false,
+      "w": 1,
+      "u": true,
+      "ef": {},
+      "p": 1,
+      "enabled": false,
+      "price": "UNKNOWN",
+      "reason": "Correspondance de template et coût vérifiés avant activation"
+    },
+    {
+      "source": 13222,
+      "n": "Bouftea Maur",
+      "nn": "BOUFTEA MAUR",
+      "t": 97,
+      "d": "Ce certificat vous permet d'aller reprendre votre monture dans une étable. \nAttention, ce certificat n'est valide que 20 jours, une fois ce délai dépassé, votre monture sera relâchée dans la nature et votre certificat ne sera plus valide, vous ne pourrez plus récupérer votre monture. Pensez à laisser votre monture dans une étable si vous devez vous absenter longtemps.",
+      "ep": 0,
+      "g": 98,
+      "l": 1,
+      "wd": false,
+      "fm": true,
+      "es": true,
+      "w": 1,
+      "c": "PL>59",
+      "ef": {
+        "c37": 5,
+        "c35": 5,
+        "c34": 5,
+        "c33": 5,
+        "c36": 5
+      },
+      "p": 1,
+      "enabled": false,
+      "price": "UNKNOWN",
+      "reason": "Correspondance de template et coût vérifiés avant activation"
+    },
+    {
+      "source": 13223,
+      "n": "Jeton d'entrée gratuite au Gladiatrool",
+      "nn": "JETON D'ENTREE GRATUITE AU GLADIATROOL",
+      "t": 24,
+      "d": "Ce jeton d'entrée au Gladiatrool vous a été offert par Notend Less en récompense pour lui avoir apporté l'âme des monstres du monde des Douze. Alors profitez-en pleinement... ce n'est pas tous les jours qu'il fait preuve d'une telle générosité !",
+      "ep": 13,
+      "g": 888,
+      "l": 50,
+      "wd": true,
+      "fm": true,
+      "es": false,
+      "w": 0,
+      "a": true,
+      "ef": {},
+      "p": 100,
+      "enabled": false,
+      "price": "UNKNOWN",
+      "reason": "Correspondance de template et coût vérifiés avant activation"
+    }
+  ],
+  "marathonVariants": [
+    {
+      "incarnation": 1,
+      "sourceQuest": 531,
+      "valiantQuest": 597,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 2,
+      "sourceQuest": 532,
+      "valiantQuest": 598,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 3,
+      "sourceQuest": 533,
+      "valiantQuest": 599,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 4,
+      "sourceQuest": 534,
+      "valiantQuest": 600,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 5,
+      "sourceQuest": 535,
+      "valiantQuest": 601,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 6,
+      "sourceQuest": 536,
+      "valiantQuest": 602,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 7,
+      "sourceQuest": 537,
+      "valiantQuest": 603,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 8,
+      "sourceQuest": 538,
+      "valiantQuest": 604,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 9,
+      "sourceQuest": 539,
+      "valiantQuest": 605,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 10,
+      "sourceQuest": 540,
+      "valiantQuest": 606,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 11,
+      "sourceQuest": 541,
+      "valiantQuest": 607,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    },
+    {
+      "incarnation": 12,
+      "sourceQuest": 542,
+      "valiantQuest": 608,
+      "gladiatons": 1000,
+      "oldMedals": 1,
+      "valiantMedals": 1,
+      "provenance": "Étapes 1150–1161 et 1292–1303 ; correspondance des incarnations par ordre explicite des variantes, à recetter Féca"
+    }
+  ],
+  "reset": {
+    "timezone": "Europe/Paris",
+    "hour": 7,
+    "incarnationSelection": "rotation-12-classes-depuis-2026-10-01; surcharge date explicite prioritaire",
+    "status": "LOCAL_PROVISIONAL",
+    "provenance": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs"
+  },
+  "sacheur": {
+    "enabled": true,
+    "pools": [
+      {
+        "id": 1,
+        "provenance": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs;catalogue-cartes-SELECT-2026-10-01T07:29:47.762101200Z",
+        "status": "LOCAL_PROVISIONAL",
+        "objectives": [
+          {
+            "monster": 31,
+            "name": "Larve Bleue",
+            "quota": 8,
+            "exampleMap": 165,
+            "coordinates": "8,-2"
+          },
+          {
+            "monster": 34,
+            "name": "Larve Verte",
+            "quota": 5,
+            "exampleMap": 206,
+            "coordinates": "7,5"
+          },
+          {
+            "monster": 46,
+            "name": "Larve Orange",
+            "quota": 3,
+            "exampleMap": 206,
+            "coordinates": "7,5"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "provenance": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs;catalogue-cartes-SELECT-2026-10-01T07:29:47.762101200Z",
+        "status": "LOCAL_PROVISIONAL",
+        "objectives": [
+          {
+            "monster": 101,
+            "name": "Bouftou",
+            "quota": 8,
+            "exampleMap": 177,
+            "coordinates": "12,5"
+          },
+          {
+            "monster": 134,
+            "name": "Boufton Blanc",
+            "quota": 5,
+            "exampleMap": 177,
+            "coordinates": "12,5"
+          },
+          {
+            "monster": 149,
+            "name": "Boufton Noir",
+            "quota": 3,
+            "exampleMap": 177,
+            "coordinates": "12,5"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "provenance": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs;catalogue-cartes-SELECT-2026-10-01T07:29:47.762101200Z",
+        "status": "LOCAL_PROVISIONAL",
+        "objectives": [
+          {
+            "monster": 98,
+            "name": "Tofu",
+            "quota": 8,
+            "exampleMap": 206,
+            "coordinates": "7,5"
+          },
+          {
+            "monster": 52,
+            "name": "Arakne",
+            "quota": 5,
+            "exampleMap": 266,
+            "coordinates": "8,19"
+          },
+          {
+            "monster": 59,
+            "name": "Champ Champ",
+            "quota": 3,
+            "exampleMap": 54,
+            "coordinates": "5,0"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "provenance": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs;catalogue-cartes-SELECT-2026-10-01T07:29:47.762101200Z",
+        "status": "LOCAL_PROVISIONAL",
+        "objectives": [
+          {
+            "monster": 103,
+            "name": "Prespic",
+            "quota": 8,
+            "exampleMap": 271,
+            "coordinates": "11,12"
+          },
+          {
+            "monster": 104,
+            "name": "Sanglier",
+            "quota": 5,
+            "exampleMap": 54,
+            "coordinates": "5,0"
+          },
+          {
+            "monster": 59,
+            "name": "Champ Champ",
+            "quota": 3,
+            "exampleMap": 54,
+            "coordinates": "5,0"
+          }
+        ]
+      }
+    ],
+    "reason": "Adaptation Demonis : quatre listes de monstres ordinaires dont grades et présence en cartes ont été vérifiés par SELECT. Aucun Sakai/Firefoux ; une entrée gratuite après validation."
+  },
+  "sharing": [
+    "Gladiatons",
+    "Médaille historique",
+    "Médaille Valeureuse",
+    "Promesse de Timmy",
+    "Entrée gratuite",
+    "Liste de Notend"
+  ],
+  "provenance": "Ankama databank 612 quests 1379 / items 1392 ; texte/catalogue != graphe serveur officiel"
+}

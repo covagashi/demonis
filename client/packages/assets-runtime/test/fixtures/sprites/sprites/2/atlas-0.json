@@ -1,0 +1,82 @@
+{
+  "frames": {
+    "f1": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frame": {
+        "h": 18,
+        "w": 18,
+        "x": 1,
+        "y": 1
+      },
+      "sourceSize": {
+        "h": 18,
+        "w": 18
+      },
+      "spriteSourceSize": {
+        "h": 18,
+        "w": 18,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    "f2": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frame": {
+        "h": 18,
+        "w": 18,
+        "x": 21,
+        "y": 1
+      },
+      "sourceSize": {
+        "h": 18,
+        "w": 18
+      },
+      "spriteSourceSize": {
+        "h": 18,
+        "w": 18,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    "f3": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frame": {
+        "h": 18,
+        "w": 18,
+        "x": 41,
+        "y": 1
+      },
+      "sourceSize": {
+        "h": 18,
+        "w": 18
+      },
+      "spriteSourceSize": {
+        "h": 18,
+        "w": 18,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    }
+  },
+  "meta": {
+    "format": "RGBA8888",
+    "image": "atlas-0.webp",
+    "scale": "2",
+    "size": {
+      "w": 128,
+      "h": 64
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "dc/pipeline-php",
+  "description": "Herramientas PHP del pipeline de assets (arakne/swf como proceso externo, sprint 07)",
+  "license": "proprietary",
+  "require": {
+    "arakne/swf": "0.5.3"
+  }
+}

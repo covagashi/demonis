@@ -1,0 +1,58 @@
+{
+  "schema": 2,
+  "gfxId": 3,
+  "kind": "rider",
+  "sourceSha1": "0000000000000000000000000000000000000000",
+  "authorFps": 12,
+  "playFps": 60,
+  "mode": "parts",
+  "special": false,
+  "atlases": ["atlas-0.json"],
+  "parts": {
+    "1": {
+      "tex": "p1"
+    },
+    "c9": {
+      "chevauchor": true
+    }
+  },
+  "subs": {},
+  "anims": {
+    "staticR_Back": {
+      "frames": 1,
+      "deadFrames": 0,
+      "loops": {},
+      "boundsPx": [-10, 10, -20, 0],
+      "events": [],
+      "track": [0],
+      "next": null
+    },
+    "staticR_Front": {
+      "frames": 1,
+      "deadFrames": 0,
+      "loops": {},
+      "boundsPx": [-10, 10, -20, 0],
+      "events": [],
+      "track": [1],
+      "next": null
+    }
+  },
+  "dirs": {
+    "static": "R"
+  },
+  "mats": [1, 0, 0, 1, 0, 0],
+  "cxs": [],
+  "places": [
+    {
+      "d": "1",
+      "part": "1",
+      "m": 0
+    },
+    {
+      "d": "2",
+      "part": "c9",
+      "m": 0
+    }
+  ],
+  "poses": [[0, 1], [0]]
+}

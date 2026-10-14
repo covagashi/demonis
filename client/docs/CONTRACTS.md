@@ -1,0 +1,786 @@
+# Contratos congelados entre fases
+
+Este documento fija las interfaces que comparten los sprints. Un sprint puede **ampliarlas**
+(añadir campos, kinds o métodos), pero no puede **cambiar ni quitar** nada sin una decisión
+del usuario registrada en `docs/decisions.md`. Los nombres de este fichero son los nombres
+reales del código.
+
+Fuentes: `docs/research/01-protocolo.md` (P), `02-funciones-demonis.md` (D),
+`03-pipeline-assets.md` (A), `04-reglas-cliente.md` (R).
+
+## C1. Transporte de líneas
+
+- Servidor → cliente: mensajes terminados en `\0`; puede llegar más de uno por trozo TCP, y
+  uno puede llegar partido en varios trozos. Codificación UTF-8 (P §1.2).
+- Cliente → servidor: `<línea>\n\0`. Lo añade **solo** la capa de transporte; el resto del
+  código trabaja con líneas sin terminador.
+- Lo primero que llega al conectar es la política XML de Flash. El transporte la descarta
+  (P §1.3).
+- Sin cifrado de paquetes (`ATK0`). El cliente no usa el formato `ù`, y el texto del chat que
+  envía no puede contener `ù` (P §1.5).
+
+```ts
+// packages/game-core/src/transport.ts
+export type SessionId = string;            // estable por héroe: "h1".."h8"
+export type Endpoint = { host: string; port: number; role: "login" | "game" };
+export type LinkStatus = "connecting" | "open" | "closed" | "error";
+export interface Transport {
+  open(sessionId: SessionId, endpoint: Endpoint): Promise<void>;
+  send(sessionId: SessionId, line: string): void;
+  close(sessionId: SessionId): void;
+  onLine(cb: (sessionId: SessionId, line: string) => void): () => void;
+  onStatus(cb: (sessionId: SessionId, status: LinkStatus, detail?: string) => void): () => void;
+}
+```
+
+Implementaciones: `ElectronTransport` (renderer, sobre `window.dc.net`), `NodeTcpTransport`
+(`tools/bot` y tests) y `ReplayTransport` (reproduce `.jsonl`).
+
+**Antiflood (R §8.5).** Más de 16 conexiones desde una IP en 1 s (game) o en 8 s (login)
+banean la IP. Toda implementación con TCP real espacia sus `open()` al mismo `host:port`
+como mínimo `CONNECT_SPACING_MS = 750` ms, con una cola FIFO.
+
+### Ampliaciones (sprint 03)
+
+Añaden, no cambian. Semántica completa (reglas S1-S12) en `docs/ipc.md`.
+
+```ts
+// packages/game-core/src/transport.ts (también como subruta pura `@dc/game-core/transport`)
+export const CONNECT_SPACING_MS = 750;      // antiflood, cola por host:port compartida por proceso
+export const CONNECT_TIMEOUT_MS = 10_000;
+export const MAX_SESSIONS = 8;              // enlaces vivos a la vez por transporte
+export const MAX_LINE_LENGTH = 8192;        // C2
+export const SESSION_ID_RE = /^h[1-8]$/;
+export type TransportOpenErrorCode = "invalid" | "busy" | "limit" | "forbidden" | "refused" | "timeout" | "closed";
+export const TRANSPORT_OPEN_ERROR_CODES: readonly TransportOpenErrorCode[];
+export class TransportOpenError extends Error { readonly code: TransportOpenErrorCode } // message === code
+export type LinkClosedDetail = "remote" | "local" | "cancelled" | "error";             // detalle de "closed"
+export function isTransportOpenErrorCode(x: unknown): x is TransportOpenErrorCode;
+export function isValidSessionId(x: unknown): x is SessionId;  // SESSION_ID_RE
+export function isValidEndpoint(e: unknown): e is Endpoint;    // host 1..255 sin espacios ni control, port entero 1..65535, role válido
+export function isValidLine(line: unknown): line is string;    // string de 1..MAX_LINE_LENGTH sin "\0"
+export function endpointKey(e: Pick<Endpoint, "host" | "port">): string; // "host:port", host en minúsculas
+```
+
+- `Transport.open` rechaza siempre con `TransportOpenError`.
+- Paquete `@dc/net-node` (`createNodeTcpTransport`): implementación TCP de Node para el `main` y
+  `tools/**`. `ReplayTransport` en `packages/game-core/src/transport/replay.ts`; cola antiflood en
+  `packages/game-core/src/transport/connectQueue.ts`.
+
+## C2. Puente de Electron (`window.dc`)
+
+```ts
+// apps/desktop/src/preload/api.ts  (único puente; contextIsolation + sandbox)
+export interface DcBridge {
+  version: string;
+  net: Transport;                                   // la mitad renderer de C1
+  store: {                                          // JSON en userData; solo claves de la lista blanca
+    get<T>(key: StoreKey): Promise<T | undefined>;
+    set<T>(key: StoreKey, value: T): Promise<void>;
+  };
+  secrets: {                                        // safeStorage de Electron, una entrada por perfil
+    get(profileKey: string): Promise<string | undefined>;
+    set(profileKey: string, secret: string): Promise<void>;
+    delete(profileKey: string): Promise<void>;
+  };
+  window: { setTitle(t: string): void; flashFrame(on: boolean): void; isFocused(): boolean };
+  assetsBaseUrl: string;                            // "dca://assets/"
+}
+export type StoreKey = "settings" | "heroes.roster" | "heroes.controls" | "heroes.preferences" | "ui.layout";
+```
+
+Canales IPC: `dc:net:*`, `dc:store:*`, `dc:secrets:*`, `dc:window:*`. El `main` valida cada
+argumento (tipo y longitud de línea ≤ 8192) y nunca evalúa contenido.
+
+### Ampliaciones (sprint 03)
+
+Añaden, no cambian. Tipos en `apps/desktop/src/shared/ipc.ts`; semántica en `docs/ipc.md`.
+
+- Canal único de eventos `dc:net:events` (main → renderer) con `NetEvent[]`, para conservar el
+  orden entre líneas y estados:
+  ```ts
+  export type NetEvent =
+    | { type: "lines"; sessionId: SessionId; lines: string[] }
+    | { type: "status"; sessionId: SessionId; status: LinkStatus; detail?: string };
+  export type OpenResult = { ok: true } | { ok: false; code: TransportOpenErrorCode }; // dc:net:open
+  ```
+- Todo `invoke` contesta `{ ok: true, ... } | { ok: false, code }` y el `main` nunca lanza al
+  renderer. El preload rechaza con un `Error` cuyo `message` es el código, porque `contextBridge`
+  no conserva clases; `ElectronTransport` reconstruye `TransportOpenError`.
+- Argumentos de línea de órdenes del `main`: `--login-endpoint=<host:port>` (por defecto
+  `127.0.0.1:1135`), `--game-endpoint=<host:port>` (repetible, por defecto ninguno),
+  `--replay=<ruta.jsonl>`, `--replay-speed=<n>` (por defecto 1) y `--dc-user-data=<dir>` (tests).
+
+## C3. Paquetes (`@dc/protocol`)
+
+```ts
+// Parseo: una línea del servidor -> un objeto tipado. Nunca lanza excepciones.
+export function parseServer(line: string, ctx: ParseContext): ServerPacket;
+export type ServerPacket =
+  | { kind: "login.hello"; key: string }                 // HC
+  | { kind: "game.hello" }                               // HG
+  | { kind: "map.data"; mapId: number; date: string; key: string } // GDM corto
+  | { kind: "map.dataFull"; /* GDM largo, respuesta a GD */ ... }
+  // ... un kind por paquete, nombre "<familia>.<nombre>" en lowerCamelCase
+  | { kind: "unknown"; raw: string }
+  | { kind: "malformed"; raw: string; prefix: string; error: string };
+
+// Emisión: funciones puras que devuelven la línea sin terminador.
+export const out: {
+  login: { version(v: string): string; credentials(user: string, pass: string, key: string): string; /*...*/ };
+  game:  { ticket(accountId: number): string; /*...*/ };
+  // ...
+};
+```
+
+- **Familias de `kind`:** `login`, `account`, `char`, `map`, `actor`, `move`, `fight`,
+  `chat`, `item`, `stats`, `spell`, `exchange`, `dialog`, `party`, `friends`, `guild`,
+  `quest`, `game`, `job`, `mount`, `house`, `zaap`, `conquest`, `info`, `basic`, `demonis`, `heroes`.
+- **Despacho por prefijo más largo:** el registro `PACKET_TABLE` es una lista ordenada de
+  `{ prefix, kind, parse }`. `parseServer` busca la coincidencia de prefijo más larga.
+- **Cada entrada** cita su origen Java en un comentario (`// SocketManager.java:338`) y tiene
+  al menos un caso golden.
+- `ParseContext` lleva lo que algunos parsers necesitan (por ejemplo `fighting: boolean`,
+  porque `GM` cambia de formato en pelea, R §6.3).
+
+### Ampliaciones (sprint 02)
+
+Añaden, no cambian:
+
+1. `PacketEntry.source: string` (por ejemplo `"common/SocketManager.java:257-279"`), además del
+   comentario. Lo usa el informe de cobertura.
+2. `PacketEntry.also?: readonly ServerPacket["kind"][]`: kinds adicionales que puede devolver la
+   misma entrada (caso `GDM`: corto `map.data` y largo `map.dataFull`).
+3. `out.login.version(v: string, lang?: string)`: `lang` por defecto `"es"`.
+4. `ParseContext = { fighting: boolean }` en este sprint (se ampliará).
+
+### Ampliaciones (sprint 04)
+
+Añaden, no cambian:
+
+- `out.login.nickname(nickname: string): string` devuelve el apodo en bruto, sin prefijo
+  (`01-login/.../login/packet/ChooseNickName.java:10-45`; AS2 `Account.as:71-74`). Lanza
+  `RangeError` si está vacío o contiene `|`, `\n`, `\r` o `\0`.
+
+### Ampliaciones (sprint 11)
+
+Añaden, no cambian:
+
+- Kind `account.restrictions` (`AR<base 36>`): `{ kind: "account.restrictions"; value: number }`
+  (`SocketManager.java:299-303`, `Player.java:1754-1760, 2391, 2427`). Acepta letras en mayúscula.
+- `map.dataFull` (ya registrado en el sprint 02) no cambia. El emisor de `GD` es
+  `out.game.mapFull()`; no hay `out.map.requestFull`.
+
+### Ampliaciones (sprint 12)
+
+Añaden, no cambian:
+
+- Kind `map.objectFrames` (`GDF`): `{ kind: "map.objectFrames"; entries: { cell: number; frame: number; interactive?: boolean }[] }`
+  (`SocketManager.java:1780-1797, 2604-2607, 2829-2893`, `GameMap.java:1662-1667`,
+  `InteractiveDoor.java:178-201`). `GDF` solo da `entries: []`; las entradas vacías (`|` final de
+  pelea) se ignoran; `interactive = (tercer campo === "1")` y sin tercer campo la clave no aparece;
+  `cell` no entero o negativo, `frame < 1` o menos de dos campos dan `malformed`.
+
+### Ampliaciones (sprint 13)
+
+Añaden, no cambian. Tipos y registro en `packages/protocol/src/packets/actor.ts` (T1); parsers de T2.
+
+- Kinds `actor.list` (`GM`) y `actor.direction` (`eD`):
+  `{ kind: "actor.list"; entries: GmEntry[] }` en el orden recibido (el reducer las aplica de la última
+  a la primera), `GmEntry = { op: "add" | "alter"; actor: ActorWire } | { op: "remove"; id }`, y
+  `{ kind: "actor.direction"; id; dir }`.
+- `ActorWire` es una unión por `type` (`player`, `npc`, `monsterGroup`, `monster`, `creature`,
+  `merchant`, `collector`, `parkMount`, `prism`, `mutant`, `fighterPlayer`, `fighterMonster`,
+  `fighterCollector`) con `cell`, `dir`, `id`, `raw` y los campos ya tipados: `Hex = number | null`,
+  `GfxField`, `AccessoriesWire` (siempre 5 huecos), `AlignmentWire`, `GuildWire`, `MountWire`.
+  `ParseContext.fighting` elige los formatos de pelea de jugador, monstruo y recaudador.
+- El campo 18 del jugador es `speed` (Demonis manda `Player.getSpeed()`, con `-1` delante si está
+  muerto), no los bits de restricción que lee el AS2.
+
+## C4. Núcleo de sesión (`@dc/game-core`)
+
+```ts
+export interface SessionState {
+  sessionId: SessionId;
+  phase: "idle" | "login" | "queue" | "serverPick" | "charPick" | "entering" | "world" | "closed";
+  account: AccountState | null;
+  character: CharacterState | null;      // id, nombre, clase, nivel, colores, accesorios...
+  map: MapState | null;                  // id, ancho, alto, celdas decodificadas, fondo, capabilities
+  actors: ReadonlyMap<number, Actor>;    // por id de actor (negativos = mobs/PNJ)
+  fight: FightState | null;
+  stats: StatsState | null;
+  inventory: InventoryState;
+  spells: SpellsState;
+  party: PartyState | null;
+  chat: ChatState;
+  exchange: ExchangeState | null;
+  dialog: DialogState | null;
+  demonis: DemonisState;                 // funciones propias (YH*, ZHA, ZPR, YFM...)
+  pending: PendingState;                 // GA en curso, GKK pendientes, timeouts
+}
+export function reduce(state: SessionState, packet: ServerPacket, now: number): SessionState; // puro
+export interface Session {
+  readonly id: SessionId;
+  getState(): SessionState;
+  subscribe(listener: (s: SessionState) => void): () => void;
+  do(intent: Intent): IntentResult;      // única puerta de salida de paquetes
+}
+export function createSession(opts: { id: SessionId; transport: Transport; lang: LangData; clock: Clock }): Session;
+```
+
+- **Intenciones:** objetos `{ type: "moveTo", cell }`, `{ type: "castSpell", spellId, cell }`,
+  `{ type: "passTurn" }`, `{ type: "say", channel, text }`... Cada sprint añade las suyas en
+  `game-core/src/intents/<familia>.ts`. `IntentResult = { ok: true } | { ok: false; reason }`;
+  si la regla local dice que no, la intención no se envía.
+- **Reloj inyectado** (`Clock`): los reducers nunca llaman a `Date.now()`; así los
+  escenarios grabados son deterministas.
+- **Héroes:** `game-core/src/heroes/` contiene `HeroesManager` (reglas de D §2.3) sobre
+  `Map<SessionId, Session>`. Ninguna otra parte del código asume una sola sesión.
+
+### Ampliaciones (sprint 03)
+
+Añaden, no cambian. `packages/game-core/src/clock.ts` define el `Clock` que se inyecta:
+
+```ts
+export type TimerHandle = { readonly id: number };
+export interface Clock { now(): number; setTimeout(fn: () => void, ms: number): TimerHandle; clearTimeout(h: TimerHandle): void }
+export const systemClock: Clock;
+export interface FakeClock extends Clock { advance(ms: number): void; runUntilIdle(): Promise<void>; pending(): number }
+export function createFakeClock(startMs?: number): FakeClock;
+```
+
+### Ampliaciones (sprint 04)
+
+Añaden, no cambian. Código en `packages/game-core/src/{state,reducers,session,intents,lang}`.
+
+```ts
+// state/types.ts
+export interface ServerEntry { id: number; state: number; completion: number; canLog: boolean }
+export type CharacterSummary = PacketOf<"char.list">["characters"][number];
+export interface LoginErrorInfo { code: string; version?: string; ban?: { days: number; hours: number; minutes: number } }
+export interface AccountState {
+  name: string; language: "es" | "fr" | "en"; nickname: string | null; community: number | null;
+  isGm: boolean; secretQuestion: string | null; queuePosition: number | null; needsNickname: boolean;
+  servers: readonly ServerEntry[]; serverCharacters: readonly { id: number; characters: number }[];
+  subscriptionMs: number | null; selectedServerId: number | null;
+  gameEndpoint: { host: string; port: number } | null; ticket: string | null;
+  characters: readonly CharacterSummary[] | null;
+  autoSelect: { serverId: number | null; characterId: number | null };
+  lastError: LoginErrorInfo | null; serverError: { code: string; servers: readonly number[] } | null;
+  lastCreateError: string | null; lastDeleteError: boolean; lastSelectError: boolean;
+}
+export interface CharacterState { id: number; name: string; level: number; classId: number; sex: number; gfx: number; colors: readonly [number, number, number]; itemsWire: readonly ItemWire[] }
+export interface MapState { id: number; date: string; keyHex: string; loaded: boolean }  // el sprint 11 lo amplía y conserva keyHex y loaded
+export interface LinkState { role: "login" | "game" | null; status: LinkStatus | "idle"; detail: string | null }
+export interface LinkEvent { role: "login" | "game"; status: LinkStatus; detail?: string; expected: boolean }
+export function reduceLink(state: SessionState, ev: LinkEvent, now: number): SessionState;   // pura
+// SessionState gana `link: LinkState`; Session gana `dispose(): void`;
+// createSession({ id, transport, lang, clock, loginEndpoint? }), loginEndpoint por defecto 127.0.0.1:1135.
+export type IntentFailure = "phase" | "invalid" | "notFound" | "dead" | "limit" | "notGm" | "unavailable";
+// IntentResult = { ok: true } | { ok: false; reason: IntentFailure }
+```
+
+Máquina de fases (`idle` -> `login` -> `queue` -> `serverPick` -> `charPick` -> `entering` -> `world`, y
+`closed`), respuestas automáticas (`autoReplies(prev, next, packet): Effect[]`) e intenciones del
+sprint: ver `sprints/sprint-04-login-entrada.md`. Los campos de `SessionState` que aún no rellena nadie
+llevan un tipo provisional con el comentario `// lo detalla el sprint N` (`actors`, `fight`, `stats`,
+`inventory`, `spells`, `party`, `chat`, `exchange`, `dialog`, `demonis`, `pending`).
+
+Reglas del runtime que no dependen del transporte (revisión final del sprint 04):
+
+- `LinkEvent.expected` solo es `true` para el `closed` del enlace de login con
+  `account.gameEndpoint !== null` (traspaso tras `AYK`, lo inicie quien lo inicie). Cualquier otro
+  cierre, también los que pide la propia sesión (`ATK1`, sin credenciales), deja la fase en
+  `closed` con su `lastError`: ninguna fase previa al mundo queda sin enlace.
+- La sesión no supone que `close` emita `closed` de forma síncrona (en `ElectronTransport` llega
+  por IPC). Atribuye cada evento al enlace al recibirlo y descarta las líneas de un enlace que ya
+  pidió cerrar y todo lo de un enlace abierto por una intención `login` anterior.
+- `dispose()` cierra también un enlace que sigue en la cola antiflood sin haber emitido `connecting`.
+
+### Ampliaciones (sprint 11)
+
+Añaden, no cambian. Código en `packages/game-core/src/{state,map,reducers}`.
+
+```ts
+export interface MapHeader { id: number; date: string; keyHex: string; loaded: boolean; error?: string }
+export interface MapGridData {
+  width: number; height: number; cellCount: number; irregular: boolean;   // cellCount = cells.length
+  backgroundId: number; musicId: number; ambianceId: number; outdoor: boolean; capabilities: number;
+  cells: ReadonlyArray<CellData>;
+}
+export type MapState = MapHeader | (MapHeader & MapGridData);   // solo cabecera entre el GDM corto y el completo
+export function selectMapGrid(state: SessionState): (MapHeader & MapGridData) | null;
+// CharacterState gana `restrictions: number` (0 hasta el primer AR)
+export function selectCanMoveAllDirections(state: SessionState): boolean;   // (restrictions & 0x2000) != 0
+export function buildMapState(packet: PacketOf<"map.dataFull">, fallbackKey?: string):
+  { ok: true; grid: MapGridData } | { ok: false; error: string };            // no lanza MapDataError
+```
+
+Tras cada `GDM` corto la sesión envía `GD` y después `GI` (orden fijo). Un `GDM` completo de otro
+mapa, o fuera de `entering`/`world`, se ignora; si no se puede decodificar (tampoco con la clave del
+`GDM` corto) la cabecera conserva `error` y no hay rejilla. Un `mapData` de longitud par y solo
+hexadecimal se trata como cifrado (el servidor lo deja así si su descifrado lanza,
+`GameMap.java:150-160`).
+
+### Ampliaciones (sprint 12)
+
+Añaden, no cambian (semántica en `packages/world/README.md` §4):
+
+```ts
+// MapHeader gana (obligatorios en las dos variantes de MapState):
+objectFrames: ReadonlyMap<number, number>;          // GDF: frame 1-based por celda
+objectInteractive: ReadonlyMap<number, boolean>;    // GDF: interactividad por celda
+// packages/game-core/src/selectors/world.ts
+export function selectWorldModel(state: SessionState): WorldModel;           // referencialmente estable
+export function diffWorld(prev: WorldModel, next: WorldModel): WorldDiff[];
+```
+
+Todo `GDM` corto deja los dos mapas vacíos y el completo los conserva; un `GDF` con `map === null`
+se ignora y uno que no cambia nada devuelve el mismo estado. `WorldMapModel`, `WorldModel` y
+`WorldDiff` están en `packages/game-core/src/world/types.ts` (ver C7). `diffWorld` emite un
+`map.objectFrame` cuando cambia la entrada de `GDF` de la celda (su valor o su presencia: una entrada
+nueva con frame 1 cuenta, porque fija el frame de un `random_variant` o un `anim_loop`) o su
+interactividad efectiva (revisión final del sprint 12; antes comparaba el frame efectivo `?? 1`).
+
+Intención `{ type: "requestMap" }` (T7, `packages/game-core/src/intents/basic.ts`): en fase
+`entering` o `world` con `map !== null`, efecto `send GD` (`02-game/src/game/GameClient.java:6326-6327`)
+y, si la cabecera tiene `error`, lo quita para que la pantalla vuelva a «cargando»; en otro caso,
+`{ ok: false, reason: "phase" }`. La usa el botón «Reintentar» del área del juego.
+
+### Ampliaciones (sprint 13)
+
+Añaden, no cambian. Tipos en `packages/game-core/src/actors/types.ts` (T1); reducer, lang y
+selectores de T3. Semántica en `packages/world/README.md` §15.
+
+```ts
+export interface Actor { id: number; cell: number; dir: number; kind: ActorKind; wire: ActorWire; addedSeq: number }
+export interface ActorLook { gfxId; scaleX; scaleY; colors: LookColors; accessories: readonly (ResolvedAccessory | null)[]; mount: MountLook | null; noFlip }
+export interface ResolvedAccessory { templateId: number; symbol: string; frame: number | null }
+export interface MountLook { modelId: number; gfxId: number; colors: LookColors; riderGfxId: number }
+export interface FollowerLook { look: ActorLook; childIndex: number; linkedTo: "actor" | "previous"; role: "follower" | "groupMember" }
+export interface ActorLabel { lines: readonly string[]; title?: string; stars?: number; color: number }
+export interface ActorLang { itemLook; npcName; monster; mountModel; collectorName; text }   // adaptador sobre LangData
+createActorLang(lang): ActorLang; selectActorLook(actor, lang, warn?); selectActorFollowers(actor, lang);
+selectActorLabel(actor, state, lang); clearActorsOnNewMap(prev, next); selectWorldActors(state, lang)
+selectWorldModel(state, lang?)   // lang opcional: sin él, actors vacío
+```
+
+- `SessionState.actors` guarda `Actor`. `addedSeq = 1 +` el mayor de los actores presentes (0 si no hay):
+  no hace falta un contador en el estado. Un `GDM` corto de otro mapa vacía `actors`; del mismo mapa
+  los conserva (`Game.as:543-557`).
+- `ActorLang.text` sustituye `%1`, `%2`... (`DofusTranslator.getText`), no `#1`.
+
+## C5. Rejilla y reglas (`@dc/game-core/rules`)
+
+Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
+`w*h + (w-1)*(h-1)`. Funciones con estos nombres exactos:
+
+```ts
+cellToScreen(cellId, mapWidth, groundLevel): { x: number; y: number }   // px Flash
+cellToXY(cellId, mapWidth): { x: number; y: number }                     // coordenadas lógicas
+distance(a, b, mapWidth): number                                         // Manhattan lógica
+neighbor(cellId, dir, mapWidth, cellCount = Infinity): number | null    // dir 0..7; filtro de borde del cliente
+decodeCell(chars10: string): CellData                                    // P §7.3 / A §4.2
+decryptMapData(hex: string, key: string): string                         // P §7.2
+encodePath(cells: number[], mapWidth): string; decodePath(s: string): PathStep[]  // R §2.2
+findPath(map: PathMap, from, to, opts: { fight: boolean; diagonals: boolean; maxSteps?: number; blockers?: ReadonlySet<number> }): number[] | null
+lineOfSight(map, from, to, occupied: ReadonlySet<number>): boolean       // algoritmo del SERVIDOR (R §4.6)
+zoneCells(zone: string, center, origin, mapWidth): number[]              // R §4.7
+```
+
+### Ampliaciones (sprint 11)
+
+Añaden, no cambian:
+
+```ts
+// PathMap = { width; cellCount; cells: ReadonlyArray<CellData> }   (MapState con rejilla lo cumple)
+xyToCell, cellToCode, codeToCell, expandPath(steps, mapWidth, cellCount): number[] | null,
+directionBetween, directionFromPixels, opposite, to4, directionDeltas, spriteYOffset(cell: { height }),
+rootY(cellId, mapWidth, groundLevel), cellCountFor(w, h), decodeMapData(plain): CellData[], MapDataError
+```
+
+Semántica de `findPath` (A* del cliente Flash, `sprints/sprint-11-nucleo-mapa.md` «A* del cliente»,
+comprobado contra el bytecode de `Pathfinding.pathFind` en la revisión final del sprint 11):
+
+- Devuelve las celdas **sin** la de origen; `from == to` da `[]`; origen o destino fuera de
+  `[0, cellCount)`, o sin camino, dan `null`.
+- `maxSteps` limita el coste base acumulado (`g`: 1.5 los pasos `a, c, e, g`, 1 el resto); por
+  defecto 500. En pelea se pasa `maxSteps = PM`.
+- `fight: true` exige `diagonals: false`: el servidor invalida `a, c, e, g` en pelea
+  (`PathFinding.java:706-729`). Fuera de pelea, `diagonals = selectCanMoveAllDirections(state)`.
+- Las celdas `movement 0` no se descartan (cuestan +1000) y la reconstrucción corta antes de la
+  primera: con destino `movement 0` o detrás de una barrera puede devolver un tramo parcial. Quien
+  llama decide si lo envía (el Flash no calcula caminos hacia destinos `movement 0`).
+- `blockers` los calcula quien llama: en pelea, toda celda con luchador; fuera, solo otros
+  jugadores. Fuera de pelea el destino ocupado sí se alcanza.
+
+### Ampliaciones (sprint 12)
+
+Añaden, no cambian (`packages/game-core/src/rules/picking.ts`):
+
+```ts
+export interface PickMap { width: number; cells: ReadonlyArray<Pick<CellData, "active" | "groundLevel" | "groundSlope">> }
+export type CellPolygon = readonly [Point, Point, Point, Point];   // [izquierda, arriba, derecha, abajo]
+cellPolygon(map: PickMap, cellId): CellPolygon     // CELL_COORD[groundSlope] + cellToScreen(cellId, width, groundLevel)
+pickCell(map: PickMap, x, y): number | null        // celdas activas de id mayor a menor; borde = dentro; sin máscara
+```
+
+## C6. Assets (`assets-out/`)
+
+```
+assets-out/
+  manifest.json                   { version, pipelineVersion, sources:{<swf>:sha1}, files:{<ruta>:sha1}, scales:[2] }
+  lang/<idioma>/manifest.json     A §5.3
+  lang/<idioma>/<familia>.json
+  maps/<id>_<date>.json           A §4.2 (mapData tal cual; se descifra en runtime)
+  tiles/tiles.json                A §3.4
+  tiles/atlas/{ground,object}-<n>.webp + .json
+  backgrounds/<id>.webp
+  sprites/<gfxId>/meta.json.gz    A §1.6 (modo "parts" o "baked"; schema 2, ver ampliaciones)
+  sprites/<gfxId>/atlas-<n>.webp + .json
+  accessories/<tipo>_<gfxId>/meta.json + atlas
+  spells/<gfx>/meta.json + atlas  (+ program.json si es procedural o needsProgram, ver sprint 09)
+  tiles/programs/<id>/            objetos procedurales de mapa: meta.json + program.json + atlas (sprint 09 T3)
+  tiles/composed/<id>/            objetos animados de mapa por piezas: meta.json.gz + atlas (sprint 13 T9); índice tiles/composed/index.json
+  items/<tipo>.webp + .json       iconos a 64 y 128 px
+  icons/<nombre>.svg              iconos de UI (svgo)
+  artworks/<grupo>/<id>.webp
+  audio/index.json + audio/fx/<id>.mp3 + audio/music/<nombre>.mp3
+  demonis/...                     contenido propio de Demonis convertido (JSON + WebP)
+```
+
+- Los atlas usan el **formato spritesheet de PixiJS** (`frames`, `meta.image`, `meta.scale`).
+  `meta.scale = 2` hace que una unidad del mundo sea un px de Flash.
+  Excepción: los atlas de iconos (`items/`, `spellicons/`, `demonis/bestiary/portraits-<n>`) llevan
+  `meta.scale = "1"` (sus píxeles son los del icono).
+- `backgrounds/index.json`: si un id está en la biblioteca de suelos y en `frigost_backgrounds`, el de
+  `frigost_backgrounds` conserva la clave `<id>` y el de la biblioteca pasa a `ground/<id>`.
+- **Las coordenadas de los JSON van en px de Flash** (twips / 20).
+- **Línea de tiempo a 60 fps** para sprites, objetos y hechizos (A §0, `TRIPLEFRAMERATE`).
+- **Zonas de color:** cada pieza con zona 1-3 se exporta como máscara blanca con su alfa; en
+  runtime se pinta con `tint = color` (color plano). Con color `-1` se usa la textura
+  original (A §1.4).
+- El runtime solo lee `assets-out/` a través de `@dc/assets-runtime`, nunca directamente.
+
+### Ampliaciones (sprint 08)
+
+Añaden; la revisión T8 cambia además `sprites/<gfx>/meta.json` por `meta.json.gz` (schema 2). Fuente
+de verdad: `tools/pipeline/schemas/{sprite-meta,accessory-meta}.schema.json`
+(JSON Schema 2020-12); tipos en `tools/pipeline/src/sprites/types.ts`, validador con invariantes en
+`src/sprites/schema.ts`, ejemplos en `src/sprites/examples.ts` y semántica completa (aplanado,
+alcanzabilidad y runtime) en `tools/pipeline/src/sprites/README.md`.
+
+```
+  sprites/<gfx>/   riders/<gfx>/   creatures/<gfx>/   auras/<id>/     meta.json.gz + atlas-<n>.{webp,json}
+  accessories/<tipo>_<gfx>/                                        meta.json + atlas-<n>.{webp,json}
+```
+
+- `meta.json.gz` = gzip del JSON `SpriteMeta` (schema 2 desde la revisión T8; lo lee `readSpriteMeta`
+  en el pipeline y, en runtime, `DecompressionStream("gzip")` o zlib). El directorio de salida conserva
+  el nombre del SWF (`sprites/2720a/`) y `gfxId` son sus dígitos.
+- `SpriteMeta` = `{schema: 2, gfxId, kind: "sprite"|"rider"|"creature"|"aura", sourceSha1, authorFps,
+  playFps: 60, mode: "parts"|"baked", special, specialReasons?, atlases, parts, subs, anims, dirs, mats, cxs, places, poses}`.
+  Las auras (`clips/auras`, sin exports) tienen una sola animación `_root`.
+- `parts` por clave: `<id>[r<ratio>]` pieza (`tex`, `res?`); `<id>[r<ratio>]z<1-3>[m]` pieza con zona
+  (`tex`, `mask`, `zone`, `zoneSource`, `res?`; `m` = color de la montura). `res` (1,5..4) = la
+  textura se rasterizó a escala `2 * res` porque una colocación la amplía: el runtime escala el
+  sprite por `1 / res`; `h<id>` hueco (`accessorySlot`
+  0-4, `side`, `hide?`, `fix?`); `c<id>` anclaje del jinete; `k<id>` anclaje del personaje llevado.
+- Modo `parts`: cada animación y cada sub es una línea de tiempo `{frames, deadFrames, loops, boundsPx,
+  events, track}` (+ `next` en animaciones). `frames` = último frame alcanzable + 1 (índices de
+  Flash). `track[f]` = índice en `poses`; `poses[k]` = índices en `places` en orden de pintado;
+  `places[k]` = pieza `{d, part, m, cx?, clip?, blend?, mf?, ml?}` o sublínea animada
+  `{d, sub, i, m, cx?, clip?, blend?, name?, zone?, zoneSource?}` con su propia cabeza lectora
+  (`subs[<charId>]`), donde `m`, `mf`, `ml` son índices en `mats` (6 números por matriz; a-d con 4
+  decimales, tx y ty con 2) y `cx` es índice en `cxs`. `clip` = máscara de Flash (`clipDepth`).
+- Todo sale en modo `parts` salvo los ficheros que no exigen piezas y en piezas perderían filtros
+  (de colocación o del envoltorio del export), necesitarían más de 1.000 texturas, piezas de más de
+  4.096 px o piezas que arakne no exporta (horneados, aviso `bakedFallback`). La máscara de una pieza es `<tex>m`: existe para toda pieza
+  con zona propia y para toda pieza que dibuje una sublínea con `zone` heredada.
+- Eventos: `sound`, `end`, `anim` (nombre en minúsculas), `goto {frame, label?, play, span?, draw?}`,
+  `stop`, `play`, cada uno con `cond?` = conjunción de átomos `lastAnim`, `random` u `opaque`.
+- Modo `baked`: `{frames, loopFrom, loops: {}, next, boundsPx, events, bakedFrames: [{tex, origin}]}`,
+  reproducción grabada por ticks; `parts` y `subs` vacíos y `mats`, `cxs`, `places`, `poses` = `[]`.
+- `AccessoryMeta` = `{schema: 1, symbol, type, gfx, inChain, source, sourceSha1, atlases, default,
+  sides: {<etiqueta>: {tex, origin}}}` en `meta.json` sin comprimir. `default` es la etiqueta que
+  cubre el frame 0, o `_0`.
+- `@dc/assets-runtime` no puede importar `tools/pipeline` (dependency-cruiser): el sprint 13 copia los
+  tipos o los adapta en `adapters/sprint08.ts`.
+
+### Ampliaciones (sprint 09, T1)
+
+Fuente de verdad: `tools/pipeline/schemas/effect-program.schema.json` (JSON Schema 2020-12); tipos en
+`tools/pipeline/src/spells/ir.ts` (desde T3; `spike/ir.ts` lo reexporta); semántica de la máquina en
+`docs/adr/0001-maquina-de-efectos.md`.
+
+- `spells/<gfx>/program.json` (procedurales) = `EffectProgram` schema 1: `{schema: 1, gfx, swfVersion,
+  caseInsensitive, fps, root, sprites, leaves, exports, blocks, functions}`. Líneas de tiempo con
+  etiquetas `place`/`modify`/`remove`/`do` por frame (0-based, en orden de etiqueta; `pid` identifica
+  la colocación), código con el pool de constantes resuelto y saltos como índices.
+- Las hojas del programa (formas, morph por ratio, textos) se publican como piezas en el atlas del
+  hechizo con los nombres del modo `parts` del sprint 08: `p<id>` y `p<id>r<ratio>`.
+- `packages/effects-vm`: `createEffect(program, {level, angle, displayType, seed, params?, cellFrom?,
+  cellTo?, x?, y?})`, ganchos `setOnInit`/`setOnEnterFrame` (`setProp`, `getProp`, `call`) y
+  `step() -> {clips, events, done}` con `VisibleClip = {piece, m, cx?, mask?, masks?}` (matriz de mundo
+  en el espacio del contenedor del efecto, orden de pintado) y eventos `end`, `remove`, `sound`,
+  `timeout` (1.200 pasos).
+
+### Ampliaciones (sprint 09, T2)
+
+- `spells/<gfx>/meta.json` sigue `tools/pipeline/schemas/spell-meta.schema.json`; símbolos horneados
+  `root`, `shoot`, `move`, `duplicate`, `effect` y `effet` (los iguales como `{alias}`); `gfx` entero
+  o nombre del SWF; `leadIn`, `loopFrom`, `boundsPx` y `anchorOffset` por símbolo; `remove` con
+  `scope: "clip"`; `needsProgram`, `randomized` y `special` por efecto. Detalle en
+  `tools/pipeline/src/spells/README.md`.
+
+### Ampliaciones (sprint 09, T3 y T5)
+
+Fuente de verdad: `tools/pipeline/schemas/spell-meta.schema.json` (tipo `ProgramSymbol` en
+`src/spells/types.ts`) y `tools/pipeline/src/spells/README.md` §8.
+
+- `spells/<gfx>/meta.json` de un **procedural**: `program: "program.json"` y `symbols` con un
+  `ProgramSymbol` `{program: true, frames}` por la raíz y por cada export de `shoot`, `move`,
+  `duplicate`, `effect` y `effet` que exista; sin `bakedFrames`, `events` ni `loopFrom` (`end`,
+  `remove` y `sound` los emite la máquina). Un procedural solo lleva símbolos de programa. Sus hojas
+  son las piezas `p<id>` y `p<id>r<ratio>` del atlas, a escala 2 y sin `res`.
+- **`needsProgram: true`** marca los efectos no procedurales que llevan también `program.json` y sus
+  piezas en el mismo atlas: los 9 paramétricos desviados y los 76 horneados aproximados (`special` o
+  `randomized`). Es compatible con `anchor`: el ancla describe solo el horneado. **Un efecto con
+  `needsProgram` se reproduce con su `program.json`; su horneado es solo el escenario por defecto.**
+  `program` aparece si y solo si el efecto es procedural o tiene `needsProgram`; `index.json` marca
+  `hasProgram: true` en los 230.
+- Los botones del SWF van en `program.json` como sprites de un frame con los registros de su estado
+  *up*, no como hojas.
+- `tiles/programs/<id>/{meta.json, program.json, atlas-<n>.{webp,json}}`: los 7 objetos procedurales
+  de mapa (389 y 390 de `o1`; 2000, 6554, 7546 y 7547 de `o4`; 6566 de `o6`), con el mismo formato y
+  el programa recortado al subárbol que alcanza el export del objeto. Los sprites `special` no
+  publican programa (pendiente del sprint 13).
+- **Regla de pintado de `cx`** (sprints 13 y 18, piezas de sprites y hojas de `VisibleClip`): la
+  suma de alfa se pliega en el multiplicador, `a' = a * (am + aa / 255)`, porque en Flash solo afecta
+  a lo que cubre la forma; sumada a toda la textura pinta su rectángulo. Es exacta con rellenos
+  opacos y aproximada con semitransparentes. Las `cx` anidadas se concatenan antes (README de sprites
+  §9).
+- **Tiempos:** el horneado descarta el primer tick vacío (`leadIn`) y el programa no (el paso 0 es el
+  frame anterior a `onLoadInit`): el mismo `end` sale un paso después en el programa (`2068`: 33
+  frente a 34). Un consumidor no mezcla tiempos de los dos caminos.
+
+### Ampliaciones (sprint 12, lectura en `@dc/assets-runtime`)
+
+Añaden, no cambian. Tipos en `packages/assets-runtime/src/tileTypes.ts`; formatos medidos, traducción y
+regla de fondos en `packages/world/README.md` §8. `@dc/assets-runtime` depende de `pixi.js`.
+
+```ts
+export type TileLayer = "ground" | "object";
+export type TileKind = "static" | "random_variant" | "random_child" | "stop_multi" | "anim_loop" | "anim_child" | "procedural";
+export interface TileInfo { kind: TileKind; frames: number; variants?: number; fps?: number;
+  originPx: readonly [number, number]; sizePx: readonly [number, number]; isBackground?: boolean }
+export interface BackgroundTexture { key: string; texture: Texture; originPx: readonly [number, number]; sizePx: readonly [number, number] }
+export interface TileLoader { json(url): Promise<unknown>; atlas(imageUrl, data): Promise<Record<string, Texture>>; image(url): Promise<Texture>;
+  release?(url: string): void }                                    // revisión final: libera la memoria de vídeo
+export interface TileLibrary {
+  ready(): Promise<void>;                                          // tiles.json, backgrounds/index.json y los .json de las páginas
+  info(layer: TileLayer, id: number): TileInfo | undefined;
+  load(layer: TileLayer, ids: Iterable<number>, owner?: object): Promise<void>;    // imágenes de página bajo demanda; nunca rechaza
+  loadBackground(mapId: number, backgroundId: number, owner?: object): Promise<void>;
+  release(owner: object): void;                                    // revisión final: suelta lo retenido por `owner`
+  memory(): TileMemory;                                            // { bytes, pinnedBytes, pages, images }
+  texture(layer: TileLayer, id: number, frameOrVariant: number): Texture | undefined;   // 1-based, síncrona
+  background(mapId: number, backgroundId: number): BackgroundTexture | undefined;
+}
+export function createTileLibrary(baseUrl: string, options?: { loader?: TileLoader; warn?: (m: string) => void;
+  cacheBudgetBytes?: number }): TileLibrary;                       // por defecto DEFAULT_TILE_CACHE_BYTES = 256 MiB
+export function backgroundKeys(mapId: number, backgroundId: number): string[];
+```
+
+- En `tiles/tiles.json` las clases `random_child` y `anim_child` son `kind` + `child: true`;
+  `frames = tex.length`. El ancla de cada textura es la del atlas (`texture.defaultAnchor`), distinta
+  por frame en 1.786 texturas; `originPx` y `sizePx` son la caja del frame 1.
+- La biblioteca es dueña de las texturas: `@dc/world` nunca las destruye.
+- **Memoria de vídeo (revisión final del sprint 12, pregunta 23).** `load` y `loadBackground` con
+  `owner` retienen las páginas e imágenes a su nombre (al llamar, antes de cargar) hasta
+  `release(owner)`. Lo que no retiene nadie queda en una caché de como mucho `cacheBudgetBytes`; al
+  pasarse se descarga lo usado hace más tiempo (`TileLoader.release`, que en producción es
+  `Assets.unload`) y una petición posterior lo vuelve a leer, JSON incluido. Lo retenido nunca se
+  descarga. Una página se pide una sola vez **mientras esté cargada**. `WorldView` retiene a nombre
+  de cada escena y suelta la anterior cuando la nueva ya retiene las suyas.
+- **Páginas de tiles de 2.048 (revisión final del sprint 12).** `tiles/atlas/{ground,object}-<n>`
+  miden como mucho 2.048x2.048 y se llenan de una en una en orden natural de nombre (`openPages: 1`
+  en `tools/pipeline/src/atlas/pack.ts`): los frames de un símbolo quedan en páginas consecutivas.
+  Una textura de más de 2.046 px va sola en una página a su medida (como mucho 4.096). El resto de
+  atlas (sprites, hechizos, iconos) sigue con páginas de 4.096 y todas abiertas.
+
+### Ampliaciones (sprint 13, lectura de sprites en `@dc/assets-runtime`)
+
+Añaden, no cambian. Tipos en `packages/assets-runtime/src/spriteTypes.ts` (T1); biblioteca y
+adaptador de T5. Semántica en `packages/world/README.md` §15.5 y §15.6.
+
+```ts
+export type SpriteKind = "sprite" | "rider" | "creature" | "aura" | "object";   // "object" = tiles/composed (T9)
+export interface SpriteLibrary {
+  load(kind, gfxId): Promise<SpriteMeta | null>;             // meta.json.gz + .json de páginas; 404 = null recordado
+  meta(kind, gfxId): SpriteMeta | null | undefined;
+  loadAnims(kind, gfxId, anims: readonly string[], owner: object): Promise<void>;   // páginas de esas animaciones
+  texture(kind, gfxId, tex: string): Texture | undefined;
+  accessory(symbol, owner: object): Promise<AccessoryMeta | null>;
+  accessoryTexture(symbol, tex: string): Texture | undefined;
+  release(owner: object): void;
+  memory(): SpriteMemory;
+}
+createSpriteLibrary(baseUrl, options?: { loader?; warn?; cacheBudgetBytes?; mipmaps? }): SpriteLibrary
+spriteFolder(kind, gfxId); findAnim(meta, name); animTextureNames(meta, anim); matrixAt(meta, k)
+adaptSpriteMeta(json); adaptAccessoryMeta(json)               // única conversión desde el JSON del sprint 08
+DEFAULT_SPRITE_CACHE_BYTES = 128 MiB; SPRITE_META_CACHE_COUNT = 64; DEFAULT_SPRITE_MIPMAPS = false
+```
+
+- La vista de runtime (`SpriteMeta`) no expande las pistas: `track[f] -> poses -> places -> mats/cxs`
+  se resuelve al dibujar; `mats` es `Float32Array`; `animKeys` busca sin mayúsculas.
+- Memoria de vídeo como `TileLibrary`: lo pedido con dueño queda retenido hasta `release`; lo que no
+  retiene nadie va a una caché LRU de 128 MiB. La granularidad es la página por animación.
+- `TileInfo.composed?: true` y `tiles/composed/<id>/` + `tiles/composed/index.json` para los objetos
+  de mapa animados compuestos por piezas (T9 publica, T10 lee).
+
+### Ampliaciones (sprint 13, T9: objetos de mapa compuestos)
+
+Formato y reglas en `packages/world/README.md` §15.14; etapa `pnpm pipeline tiles-composed`
+(`tools/pipeline/src/shapes/tiles-composed.ts`).
+
+- `tiles/composed/<id>/meta.json.gz` = `SpriteMeta` schema 2 con `kind: "object"` (añadido al enum del
+  esquema), `gfxId = id`, `mode: "parts"`, una sola animación `_root` (el export `<id>` de su `o<n>.swf`) y
+  `dirs: {}`; atlas como los sprites. El (0,0) de `_root` es el ancla de las texturas horneadas y el tick
+  `n` es el frame horneado `n + 1`.
+- `tiles/composed/index.json` = `{ "objects": [<id>, ...] }` en orden creciente: los objetos `anim_loop`
+  de capa objeto con más de 16 MiB de texturas horneadas (`COMPOSE_MIN_BYTES`) que pasan la paridad
+  (1 % con pixelmatch 0,2 o firma `object/<id>` en `tools/pipeline/sprites/known-issues.json`) y pesan
+  menos en piezas. Hoy 17 de 18 (el 85 se queda horneado). Los frames horneados siguen en `tiles/atlas/`.
+- Las piezas que solo son máscara (`clip`) de un objeto compuesto se publican con sus rellenos
+  opacos y sin trazos, como enmascara Flash.
+
+## C7. Mundo (`@dc/world`)
+
+```ts
+export interface WorldView {
+  mount(canvasParent: HTMLElement): Promise<void>;
+  showSession(model: WorldModel): void;          // reconstruye la escena (al cambiar de héroe)
+  apply(diff: WorldDiff): void;                  // cambios incrementales
+  on(event: "cellClick" | "cellHover" | "actorClick" | "actorHover" | "objectClick", cb: (e: WorldEvent) => void): () => void;
+  destroy(): void;
+}
+```
+
+- `WorldModel` y `WorldDiff` los producen **selectores de `game-core`**
+  (`selectWorldModel(state)`, `diffWorld(prev, next)`). `world` no ve `SessionState` entero
+  ni paquetes.
+- Profundidad de pintado según R §5: suelo, capa de objetos 1, y después una capa ordenada
+  por `celda*100` (objeto de capa 2 en `+0`, actores en `+30..129`).
+
+### Ampliaciones (sprint 12)
+
+Añaden, no cambian. Contrato completo (capas, unidades, `zIndex`, colocación, variantes, picking,
+eventos, cámara y destrucción) en `packages/world/README.md`.
+
+```ts
+// packages/game-core/src/world/types.ts (reexportado por @dc/world)
+export interface WorldMapModel { mapId: number; width: number; height: number; cellCount: number; backgroundId: number;
+  cells: ReadonlyArray<CellData>; objectFrames: ReadonlyMap<number, number>; objectInteractive: ReadonlyMap<number, boolean> }
+export interface WorldModel { sessionId: SessionId; map: WorldMapModel | null }      // actores: sprint 13
+export type WorldDiff =
+  | { kind: "map.replaced"; map: WorldMapModel | null }
+  | { kind: "map.objectFrame"; cell: number; frame: number; interactive?: boolean };
+// packages/world/src/types.ts
+export interface WorldViewOptions { animate: boolean; showGrid: boolean; assets: TileLibrary }
+export interface WorldEvent { cellId: number | null; gfxId?: number; actorId?: number; button: 0 | 1 | 2;
+  shift: boolean; ctrl: boolean; screen: { x: number; y: number }; world: { x: number; y: number } }
+// WorldView gana: setGridVisible(on: boolean); setZoom(z: number); sceneReady(): Promise<void>
+// packages/world/src/variant.ts
+export function variantIndex(mapId: number, cellId: number, layer: "ground" | "object1" | "object2", n: number): number;   // FNV-1a 32
+```
+
+- Capas de abajo arriba: `ground`, `object1`, `grid`, `zone`, `select`, `pointer`, `object2`
+  (bajo la máscara del mapa) y `overlay` (sin máscara). Constantes y `object2ZIndex`,
+  `externalZIndex`, `spriteZIndex` en `packages/world/src/layers.ts`.
+- `showSession` y `map.replaced` destruyen la escena anterior sin destruir texturas; la construcción
+  es asíncrona (`sceneReady`).
+- Fábrica (T5 y T6): `createWorldView(options: WorldViewOptions, hooks?: WorldViewHooks): WorldView`,
+  con `WorldViewHooks = { onSceneBuilt?(s: SceneStats): void; warn?(m: string): void }` y
+  `SceneStats = { mapId, loadMs, buildMs, animated, textureBytes, pinnedBytes }` (diagnóstico,
+  opcional; la memoria es la de la biblioteca tras construir, revisión final). Se exportan también
+  `clientFrame(w, h)` y `fitStage(W, H)` (encuadre del Flash y ajuste al lienzo, README §11).
+
+### Ampliaciones (sprint 13)
+
+Añaden, no cambian (salvo `WorldModel`, que gana un campo obligatorio). Contrato completo en
+`packages/world/README.md` §15.
+
+```ts
+// packages/game-core/src/world/types.ts (reexportado por @dc/world)
+export interface WorldActorModel { id; cell; dir; look: ActorLook; followers: readonly FollowerLook[]; anim: string; label: ActorLabel | null; addedSeq }
+export interface WorldModel { sessionId; map: WorldMapModel | null; actors: ReadonlyMap<number, WorldActorModel> }
+// WorldDiff gana: { kind: "actor.added"; actor } | { kind: "actor.removed"; id } | { kind: "actor.changed"; actor }
+// packages/world/src/types.ts
+// WorldViewOptions gana: sprites?: SpriteLibrary; showAllNames?: boolean; viewAllMonstersInGroup?: boolean
+// WorldView gana: setActorOptions(o: Partial<ActorOptions>); onActorAnimEvent(cb: (e: ActorAnimEvent) => void): () => void
+export interface ActorAnimEvent { actorId: number; anim: string; type: "end" | "sound"; soundId?: string }
+```
+
+- `diffWorld` con `map.replaced`: detrás, un `actor.added` por actor del modelo nuevo. Sin él: objetos,
+  `actor.removed`, `actor.changed` y `actor.added`.
+- `actorClick` y `actorHover` se emiten con `actorId` y tienen prioridad sobre `objectClick` y
+  `cellClick`. Los eventos de animación van por `onActorAnimEvent` y no por `on` (otro tipo de evento).
+
+## C8. Interfaz (`@dc/ui`)
+
+- `useSession(sessionId, selector)` y `useActiveSession(selector)` sobre
+  `useSyncExternalStore`. Ningún componente guarda una copia del estado del juego.
+- `useHeroes()` devuelve el estado de `HeroesManager` (filas, cola, sesión activa).
+- **Escala:** toda la UI usa la variable CSS `--ui-scale`, calculada sobre un lienzo lógico
+  de 1280×800.
+- Sistema de diseño (sprint 15): tokens en `packages/ui/src/tokens.css`. Las ventanas usan
+  `<Window id title onClose>`. Ningún panel define colores o tamaños fuera de los tokens.
+
+## Ampliaciones aceptadas (registro)
+
+| Fecha | Contrato | Ampliación | Sprint que la introduce |
+|---|---|---|---|
+| 10-oct-2026 | C4 | `LocalEvent` y `reduceLocal(state, event)` para registrar envíos y acuses del cliente | 14 |
+| 10-oct-2026 | C4 | `IntentResult.reason = "gladiatroolPending"`: `Session.do` rechaza intenciones mientras hay una transacción de Gladiatrool pendiente | 29 |
+| 10-oct-2026 | C6 | `riders/<gfx>/`, `creatures/<gfx>/` y `tools/pipeline/schemas/{sprite-meta,accessory-meta}.schema.json` | 08 |
+| 11-oct-2026 | C6 | `auras/<id>/` (`kind: "aura"`), `SpriteMeta` con `subs` (sublíneas animadas), `cond` en eventos y `bakedFrames` grabados por tick; `AccessoryMeta.default` (sprint 08 T1, provisional) | 08 |
+| 11-oct-2026 | C6 | `SpriteMeta` schema 2 en `meta.json.gz`: tablas `mats`, `cxs`, `places`, `poses` y `track` por índice; todo en modo `parts` salvo filtros de colocación o del envoltorio, más de 1.000 piezas, piezas de más de 4.096 px o que arakne no exporta (`bakedFallback`); `res` por pieza; máscara `<tex>m` también bajo subs con zona (revisión T8 del sprint 08, provisional del orquestador) | 08 |
+| 10-oct-2026 | C6 | `backgrounds/index.json` con `originPx`, `sizePx` y `bitmapPx` | 07 |
+| 11-oct-2026 | C6 | `backgrounds/index.json` con clave `ground/<id>` cuando el id choca con `frigost_backgrounds`; atlas de iconos con `meta.scale = "1"` (revisión T8) | 07 |
+| 10-oct-2026 | C6 | `spells/<gfx>/{meta.json, program.json}` y `schemas/{spell-meta,effect-program}.schema.json` | 09 |
+| 10-oct-2026 | C6 | `_build/` (informes del pipeline, no se distribuye) | 05 |
+| 10-oct-2026 | Paquetes | `packages/effects-vm` (TS puro; sin DOM, Pixi, React ni Electron); opción A del sprint 09, firmada el 10-oct-2026 | 09 |
+| 11-oct-2026 | C6 | `program.json` = `EffectProgram` schema 1 (`schemas/effect-program.schema.json`), piezas `p<id>[r<ratio>]` en el atlas de los procedurales y API de `effects-vm` con `VisibleClip = {piece, m, cx?, mask?, masks?}` (sprint 09 T1, ADR 0001, provisional del orquestador) | 09 |
+| 11-oct-2026 | C6 | `spell-meta` de T2: `{alias}`, `leadIn`, `loopFrom`, `boundsPx`, `anchorOffset`, `remove` con `scope: "clip"`, `needsProgram`, `randomized`, `special`, `gfx` entero o nombre (provisional del orquestador) | 09 T2 |
+| 11-oct-2026 | Paquetes | `packages/effects-vm` implementado: `createEffect(program, inputs) -> Effect`, `step()`, ganchos `setOnInit`/`setOnEnterFrame`, `VisibleClip`, eventos `end`/`remove`/`sound`/`timeout`; proyecto de tests `effects-vm-rc`; `world` puede importarlo (sprint 18) | 09 T4 |
+| 11-oct-2026 | C6 | `ProgramSymbol` `{program: true, frames}` en el `meta.json` de los procedurales (sin frames horneados); `program` también en los paramétricos con `needsProgram`; `tiles/programs/<id>/` para los 7 objetos procedurales de mapa; tipos del IR en `src/spells/ir.ts` (sprint 09 T3, provisional del orquestador) | 09 T3 |
+| 11-oct-2026 | C6 | `spells/<gfx>/meta.json`: `needsProgram` también en los horneados aproximados (`special` o `randomized`, 76 efectos), compatible con `anchor` (el ancla describe solo el horneado); los botones del SWF van en `program.json` como sprites de un frame (estado *up*), no como hojas; la suma de alfa de `cx` se pinta plegada en el multiplicador, `a' = a * (am + aa / 255)`, regla de los sprints 13 y 18 (sprint 09 T5, provisional del orquestador) | 09 T5 |
+| 11-oct-2026 | C3 | Kind `account.restrictions` (`AR`) | 11 |
+| 11-oct-2026 | C4 | `MapState = MapHeader \| (MapHeader & MapGridData)`, `CharacterState.restrictions`, `selectMapGrid`, `selectCanMoveAllDirections`, `buildMapState` | 11 |
+| 11-oct-2026 | C5 | `neighbor(..., cellCount)`, `findPath(..., { blockers })`, `PathMap`, `xyToCell`, `cellToCode`, `codeToCell`, `expandPath`, `directionBetween`, `directionFromPixels`, `opposite`, `to4`, `directionDeltas`, `spriteYOffset`, `rootY`, `cellCountFor`, `decodeMapData` | 11 |
+| 12-oct-2026 | C3 | Kind `map.objectFrames` (`GDF`) | 12 |
+| 12-oct-2026 | C4 | `MapHeader.objectFrames` y `objectInteractive`; `selectWorldModel` y `diffWorld` | 12 |
+| 12-oct-2026 | C5 | `PickMap`, `CellPolygon`, `cellPolygon`, `pickCell` | 12 |
+| 12-oct-2026 | C6 | `TileLibrary` (`ready`, `info`, `load`, `loadBackground`, `texture`, `background(mapId, bg)`), `TileInfo`, `TileLoader`, `BackgroundTexture`, `createTileLibrary`, `backgroundKeys`; `pixi.js` en `@dc/assets-runtime` (provisional del orquestador) | 12 T1 |
+| 12-oct-2026 | C7 | `WorldMapModel`, `WorldModel`, `WorldDiff` en `game-core`; `WorldViewOptions`, `WorldEvent` (con `world`), `setGridVisible`, `setZoom`, `sceneReady`, `variantIndex`, capas y `zIndex` de `layers.ts` (provisional del orquestador) | 12 T1 |
+| 12-oct-2026 | C7 | `createWorldView(options, hooks?)` con `WorldViewHooks` y `SceneStats`; `clientFrame` y `fitStage`; `MANUAL_HIT_POLYGON` en `layers.ts` (provisional del orquestador) | 12 T5, T6 |
+| 12-oct-2026 | C4 | Intención `requestMap` (reenvía `GD`, quita `map.error`) | 12 T7 |
+| 12-oct-2026 | C4 | `diffWorld` compara la entrada de `GDF` (valor y presencia) en lugar del frame efectivo (provisional del orquestador) | 12 revisión final |
+| 12-oct-2026 | C6 | `TileLibrary`: `owner` en `load` y `loadBackground`, `release`, `memory`, `cacheBudgetBytes`, `TileLoader.release`, `TileMemory`, `DEFAULT_TILE_CACHE_BYTES`; páginas de tiles de 2.048 llenadas de una en una (provisional del orquestador) | 12 revisión final |
+| 12-oct-2026 | C7 | `SceneStats.textureBytes` y `pinnedBytes` | 12 revisión final |
+| 12-oct-2026 | C3 | Kinds `actor.list` (`GM`) y `actor.direction` (`eD`), `ActorWire` por tipo con `speed` en el campo 18 (provisional del orquestador) | 13 T1 |
+| 12-oct-2026 | C4 | `Actor`, `ActorLook`, `ResolvedAccessory`, `MountLook`, `FollowerLook` (con `role`), `ActorLabel`, `ActorLang`, selectores de actores, `clearActorsOnNewMap`; `addedSeq` sin contador en el estado; `selectWorldModel(state, lang?)` (provisional del orquestador) | 13 T1 |
+| 12-oct-2026 | C6 | `SpriteLibrary` con dueños, caché LRU de 128 MiB y páginas por animación; `SpriteKind` `"object"`; vista de runtime `SpriteMeta` sin expandir; `TileInfo.composed` y `tiles/composed/` (provisional del orquestador) | 13 T1 |
+| 12-oct-2026 | C7 | `WorldActorModel`, `WorldModel.actors` (obligatorio), diferencias `actor.*`, `WorldViewOptions.sprites`/`showAllNames`/`viewAllMonstersInGroup`, `setActorOptions`, `onActorAnimEvent` (provisional del orquestador) | 13 T1 |
+| 12-oct-2026 | C6 | `tiles/composed/<id>/` (`SpriteMeta` `kind: "object"`, `_root`, `dirs` vacío) e índice `tiles/composed/index.json` con los objetos que pasan la paridad y pesan menos en piezas; máscaras de objetos compuestos con rellenos opacos y sin trazos (provisional del orquestador) | 13 T9 |
+| 12-oct-2026 | C7 | `SceneStats.actors`, `spriteBytes`, `spritePinnedBytes`; README §15 corregido: suma RGB de las `cx` en el lote (`CxBatcher`), reserva del anclaje del jinete, base de la etiqueta montado, eventos de las subs (provisional del orquestador, preguntas 13-26 a 13-29) | 13 T6 |
+
+## C9. Fixtures
+
+- `fixtures/golden/<familia>/<caso>.jsonl`: una línea JSON por paquete,
+  `{"t":<ms relativos>,"dir":"in"|"out","s":"<sessionId>","line":"..."}`.
+- `fixtures/scenarios/<nombre>.jsonl`: mismo formato, una sesión completa. Lo produce el
+  oráculo (sprint 01) o el bot (sprint 04).
+- Antes de guardar se anonimizan: las contraseñas y el campo `#1...` se sustituyen por
+  `#1<REDACTED>`.

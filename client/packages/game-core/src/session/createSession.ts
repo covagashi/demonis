@@ -1,0 +1,376 @@
+/**
+ * Runtime de la sesión (C4, sprint 04): une el transporte, el reducer, las respuestas
+ * automáticas y las intenciones. Una sesión es un objeto independiente por `sessionId` sobre un
+ * transporte que puede ser compartido por hasta 8 (modo Héroes).
+ *
+ * - Se suscribe a `onLine` y `onStatus` y filtra por su `sessionId`.
+ * - Cola interna de eventos con una bandera `processing`: un evento que llega mientras se procesa
+ *   otro (el `closed` síncrono que provoca su propio `close`) se encola y se procesa después.
+ * - Por cada línea: `parseServer` -> `reduce` -> `autoReplies` -> asigna el estado -> ejecuta los
+ *   efectos -> avisa a los suscriptores solo si el estado cambió (comparación por referencia).
+ * - La contraseña vive solo en una variable privada del cierre, desde la intención `login` hasta
+ *   el `HC`; nunca entra en el estado, en los efectos ni en los errores.
+ * - Cada estado y cada línea del transporte se atribuye, al recibirlo, al enlace al que pertenece
+ *   (`LinkRef`). No se supone que `close` emita `closed` de forma síncrona: en
+ *   `ElectronTransport` llega por IPC después. Por eso se descartan las líneas de un enlace que la
+ *   sesión ya pidió cerrar y todo lo de un enlace de un intento `login` anterior (`epoch`).
+ * - Solo el cierre del login tras `AYK` (traspaso al game) es esperado; cualquier otro cierre, lo
+ *   pida quien lo pida, deja la sesión en `closed` con su `lastError` (nunca en una fase sin
+ *   enlace que ya no puede avanzar).
+ */
+
+import { DEFAULT_PARSE_CONTEXT, out, parseServer } from "@dc/protocol";
+
+import type { Clock } from "../clock";
+import { handleIntent, type Intent, type IntentResult } from "../intents/index";
+import type { LangData } from "../lang/types";
+import { reduce } from "../reduce";
+import { createInitialState } from "../state/initial";
+import type { LoginErrorInfo, SessionState } from "../state/types";
+import type {
+  Endpoint,
+  LinkStatus,
+  SessionId,
+  Transport,
+  TransportOpenError,
+} from "../transport";
+import { autoReplies, type Effect } from "./autoReplies";
+import { reduceLink } from "./link";
+
+type Role = Endpoint["role"];
+
+export interface Session {
+  readonly id: SessionId;
+  getState(): SessionState;
+  /** Avisa solo cuando el estado cambia (por referencia). Devuelve la baja. */
+  subscribe(listener: (s: SessionState) => void): () => void;
+  /** Única puerta de salida de paquetes. */
+  do(intent: Intent): IntentResult;
+  /** Baja del transporte, cierra el enlace y no procesa nada más. */
+  dispose(): void;
+}
+
+export interface CreateSessionOptions {
+  id: SessionId;
+  transport: Transport;
+  lang: LangData;
+  clock: Clock;
+  /** Destino del login; por defecto `127.0.0.1:1135`. */
+  loginEndpoint?: { host: string; port: number };
+}
+
+const DEFAULT_LOGIN_ENDPOINT = Object.freeze({
+  host: "127.0.0.1",
+  port: 1135,
+});
+
+/** Rechazos de `open` que no emiten ningún estado (S2 y política de destinos). */
+const SILENT_OPEN_FAILURES: readonly string[] = [
+  "invalid",
+  "busy",
+  "limit",
+  "forbidden",
+];
+
+/**
+ * Un enlace del transporte visto por la sesión. `epoch` es el del intento `login` que lo abrió;
+ * `closing` se pone cuando la sesión pide cerrarlo (sus líneas ya no cuentan).
+ */
+interface LinkRef {
+  role: Role;
+  epoch: number;
+  closing: boolean;
+}
+
+type QueuedEvent =
+  | { kind: "line"; line: string; ref: LinkRef | null }
+  | { kind: "link"; ref: LinkRef; status: LinkStatus; detail?: string };
+
+interface PendingOpen {
+  ref: LinkRef;
+  consumed: boolean;
+}
+
+export function createSession(opts: CreateSessionOptions): Session {
+  const { id, transport, clock } = opts;
+  const loginEndpoint = opts.loginEndpoint ?? DEFAULT_LOGIN_ENDPOINT;
+
+  let state: SessionState = createInitialState(id);
+  let notified: SessionState = state;
+  let disposed = false;
+  let processing = false;
+  const queue: QueuedEvent[] = [];
+  const listeners: Array<(s: SessionState) => void> = [];
+
+  // Credenciales: memoria privada, nunca en el estado.
+  let credentials: { account: string; password: string } | null = null;
+
+  // Atribución de los eventos del transporte al enlace al que pertenecen, al recibirlos (no al
+  // procesarlos): `openGame` se ejecuta antes de que se procese el `closed` del login que lo
+  // precede, y con `ElectronTransport` ese `closed` llega incluso después de volver de `close`.
+  // `pendingOpens` es FIFO por S9: un enlace no emite nada antes de que acabe el anterior de la
+  // misma sesión.
+  let epoch = 0;
+  const pendingOpens: PendingOpen[] = [];
+  let current: LinkRef | null = null;
+
+  /** Eventos de un enlace de un intento `login` anterior: ya no cuentan. */
+  const isStale = (ref: LinkRef): boolean => ref.epoch !== epoch;
+  /** Hay un enlace vivo o en cola en el transporte (según lo recibido hasta ahora). */
+  const hasLink = (): boolean => current !== null || pendingOpens.length > 0;
+
+  function setLastError(lastError: LoginErrorInfo): void {
+    if (state.account === null) return;
+    state = { ...state, account: { ...state.account, lastError } };
+  }
+
+  function closeLink(): void {
+    if (!hasLink()) return;
+    if (current !== null) current.closing = true;
+    transport.close(id);
+  }
+
+  function enqueue(event: QueuedEvent): void {
+    if (disposed) return;
+    queue.push(event);
+    if (processing) return;
+    processing = true;
+    try {
+      pump();
+    } finally {
+      processing = false;
+    }
+  }
+
+  function notify(): void {
+    while (notified !== state) {
+      notified = state;
+      for (const listener of [...listeners]) {
+        try {
+          listener(state);
+        } catch (err) {
+          console.error(
+            "session: listener threw",
+            err instanceof Error ? err.name : typeof err,
+          );
+        }
+      }
+    }
+  }
+
+  function pump(): void {
+    for (let event = queue.shift(); event; event = queue.shift()) {
+      if (disposed) {
+        queue.length = 0;
+        return;
+      }
+      try {
+        handle(event);
+      } catch (err) {
+        console.error(
+          "session: event failed",
+          err instanceof Error ? err.name : typeof err,
+        );
+      }
+      notify();
+    }
+  }
+
+  function handle(event: QueuedEvent): void {
+    const now = clock.now();
+    if (event.kind === "line") {
+      // No cuenta nada de un enlace que la sesión ya cerró ni de un intento anterior; fuera de
+      // una conexión se descarta.
+      if (event.ref !== null && (event.ref.closing || isStale(event.ref))) {
+        return;
+      }
+      if (state.phase === "idle" || state.phase === "closed") return;
+      const packet = parseServer(event.line, {
+        ...DEFAULT_PARSE_CONTEXT,
+        fighting: state.fight !== null,
+      });
+      const prev = state;
+      const next = reduce(prev, packet, now);
+      const effects = autoReplies(prev, next, packet);
+      state = next;
+      runEffects(effects);
+      return;
+    }
+    if (isStale(event.ref)) return;
+    const role = event.ref.role;
+    // Solo el cierre del login tras `AYK` es un traspaso, lo inicie quien lo inicie
+    // (01-login/.../login/packet/ServerSelected.java:70-82: el login no cierra). Cualquier
+    // otro deja la sesión sin enlace: fase `closed` con su `lastError`.
+    const expected =
+      event.status === "closed" &&
+      role === "login" &&
+      state.account?.gameEndpoint != null;
+    state = reduceLink(
+      state,
+      {
+        role,
+        status: event.status,
+        ...(event.detail === undefined ? {} : { detail: event.detail }),
+        expected,
+      },
+      now,
+    );
+    if (state.phase === "closed" || state.phase === "idle") credentials = null;
+  }
+
+  function open(role: Role, endpoint: { host: string; port: number }): void {
+    const ref: LinkRef = { role, epoch, closing: false };
+    const entry: PendingOpen = { ref, consumed: false };
+    pendingOpens.push(entry);
+    let attempt: Promise<void>;
+    try {
+      attempt = transport.open(id, { ...endpoint, role });
+    } catch (err) {
+      attempt = Promise.reject(err);
+    }
+    attempt.catch((err: unknown) => {
+      // Los estados `error` y `closed` de un intento fallido ya los emitió el transporte; solo
+      // los rechazos de S2 y de la política de destinos no emiten nada: se simulan para que la
+      // sesión no se quede en `connecting`.
+      if (disposed || entry.consumed) return;
+      const code = (err as Partial<TransportOpenError> | null)?.message;
+      if (code === undefined || !SILENT_OPEN_FAILURES.includes(code)) return;
+      const at = pendingOpens.indexOf(entry);
+      if (at !== -1) pendingOpens.splice(at, 1);
+      if (isStale(ref)) return;
+      enqueue({ kind: "link", ref, status: "error", detail: code });
+      enqueue({ kind: "link", ref, status: "closed", detail: "error" });
+    });
+  }
+
+  function runEffects(effects: readonly Effect[]): void {
+    for (const effect of effects) {
+      if (disposed) return;
+      switch (effect.type) {
+        case "send":
+          transport.send(id, effect.line);
+          break;
+        case "sendCredentials": {
+          const creds = credentials;
+          // La contraseña se borra tras el primer `HC`, haya o no cifrado.
+          credentials = null;
+          if (creds === null) {
+            closeLink();
+            setLastError({ code: "noCredentials" });
+            break;
+          }
+          let line: string;
+          try {
+            line = out.login.credentials(
+              creds.account,
+              creds.password,
+              effect.key,
+            );
+          } catch {
+            // El mensaje del error podría llevar datos de la contraseña: no se propaga.
+            closeLink();
+            setLastError({ code: "cryptError" });
+            break;
+          }
+          transport.send(id, line);
+          break;
+        }
+        case "openLogin":
+          open("login", loginEndpoint);
+          break;
+        case "openGame":
+          open("game", { host: effect.host, port: effect.port });
+          break;
+        case "closeLink":
+          closeLink();
+          break;
+      }
+    }
+  }
+
+  function applyIntent(intent: Intent): IntentResult {
+    const outcome = handleIntent(state, intent, clock.now());
+    if (!outcome.result.ok) return outcome.result;
+    if (intent.type === "login") {
+      credentials = { account: intent.account, password: intent.password };
+      // Lo que aún llegue del enlace anterior (su `closed` por IPC, líneas en vuelo) se descarta.
+      epoch += 1;
+    }
+    state = outcome.state;
+    if (intent.type === "disconnect") credentials = null;
+    runEffects(outcome.effects);
+    return outcome.result;
+  }
+
+  const offLine = transport.onLine((sessionId, line) => {
+    if (sessionId !== id || disposed) return;
+    const ref = current;
+    if (ref !== null && (ref.closing || isStale(ref))) return;
+    enqueue({ kind: "line", line, ref });
+  });
+
+  const offStatus = transport.onStatus((sessionId, status, detail) => {
+    if (sessionId !== id || disposed) return;
+    let ref: LinkRef | null;
+    if (status === "connecting") {
+      const entry = pendingOpens.shift();
+      if (entry !== undefined) entry.consumed = true;
+      const role = state.link.role;
+      ref =
+        entry?.ref ?? (role === null ? null : { role, epoch, closing: false });
+      current = ref;
+    } else if (current !== null) {
+      ref = current;
+    } else {
+      // `closed(cancelled)` de un enlace que seguía en cola: no llegó a `connecting`.
+      const entry = pendingOpens.shift();
+      if (entry !== undefined) entry.consumed = true;
+      ref = entry?.ref ?? null;
+    }
+    if (status === "closed") current = null;
+    if (ref === null || isStale(ref)) return;
+    enqueue({
+      kind: "link",
+      ref,
+      status,
+      ...(detail === undefined ? {} : { detail }),
+    });
+  });
+
+  return {
+    id,
+    getState: () => state,
+    subscribe(listener) {
+      listeners.push(listener);
+      return () => {
+        const at = listeners.indexOf(listener);
+        if (at !== -1) listeners.splice(at, 1);
+      };
+    },
+    do(intent) {
+      if (disposed) return { ok: false, reason: "phase" };
+      if (processing) return applyIntent(intent);
+      processing = true;
+      try {
+        const result = applyIntent(intent);
+        notify();
+        pump();
+        return result;
+      } finally {
+        processing = false;
+      }
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      offLine();
+      offStatus();
+      queue.length = 0;
+      credentials = null;
+      listeners.length = 0;
+      // También un enlace aún en la cola antiflood (traspaso al game sin `connecting`): si no, se
+      // abriría sin nadie que lo escuche y el servidor vería la cuenta conectada (`AlEd`).
+      if (hasLink()) transport.close(id);
+    },
+  };
+}

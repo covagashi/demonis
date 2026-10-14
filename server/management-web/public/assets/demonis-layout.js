@@ -1,0 +1,504 @@
+/*
+
+
+
+
+
+
+Version: 1.0.118-r33
+
+
+
+
+
+
+Author: Demonis contributor
+
+
+
+
+
+
+Script/File: demonis-layout.js
+
+
+
+
+
+
+Description: Centralise le menu principal et le pied de page de l'administration Demonis.
+
+
+
+
+
+
+Run as: Browser
+
+
+
+
+
+
+Context: Navigateur moderne / Demonis Admin 1.8.0
+
+
+
+
+
+
+*/
+
+
+
+
+
+
+(function () {
+
+
+
+
+
+
+    'use strict';
+
+
+
+
+
+
+
+
+
+
+
+
+
+    const script = document.currentScript;
+
+
+
+
+
+
+    const rootUrl = script ? new URL('../', script.src) : new URL('./', window.location.href);
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function resolveTarget(target) {
+
+
+
+
+
+
+        return new URL(target, rootUrl).href;
+
+
+
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function normalizeComparable(url) {
+
+
+
+
+
+
+        const value = new URL(url, window.location.href);
+
+
+
+
+
+
+        const pathname = value.pathname.replace(/\/index\.(php|html)$/i, '/');
+
+
+
+
+
+
+        return pathname + value.search + value.hash;
+
+
+
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function renderNavigation(nav) {
+
+
+
+
+
+
+        const accountsTarget = nav.dataset.demonisAccountsHref || '/accounts';
+
+
+
+
+
+
+        const items = [
+
+
+
+
+
+
+            ['administration', 'Administration', './'],
+
+
+
+
+
+
+            ['settings', 'Paramètres', '/settings'],
+
+
+
+
+
+
+            ['accounts', 'Comptes', accountsTarget],
+
+
+
+
+
+
+            ['dualclass', 'Double classe', '/dualclass'],
+
+
+
+
+
+
+            ['bestiary', 'Bestiaire', '/bestiary'],
+
+
+
+
+
+
+            ['docs', 'Documentation', 'docs/'],
+
+
+
+
+
+
+            ['changelog', 'Changelog', 'changelog/']
+
+
+
+
+
+
+        ];
+
+
+
+
+
+
+
+
+
+
+
+
+
+        const current = normalizeComparable(window.location.href);
+
+
+
+
+
+
+        let activeKey = nav.dataset.demonisActive || '';
+
+
+
+
+
+
+        for (const [key, , target] of items) {
+
+
+
+
+
+
+            if (normalizeComparable(resolveTarget(target)) === current) {
+
+
+
+
+
+
+                activeKey = key;
+
+
+
+
+
+
+                break;
+
+
+
+
+
+
+            }
+
+
+
+
+
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+        nav.replaceChildren();
+
+
+
+
+
+
+        for (const [key, label, target] of items) {
+
+
+
+
+
+
+            const link = document.createElement('a');
+
+
+
+
+
+
+            link.href = resolveTarget(target);
+
+
+
+
+
+
+            link.textContent = label;
+
+
+
+
+
+
+            if (key === activeKey) {
+
+
+
+
+
+
+                link.classList.add('active');
+
+
+
+
+
+
+            }
+
+
+
+
+
+
+            nav.appendChild(link);
+
+
+
+
+
+
+        }
+
+
+
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function renderFooter(footer) {
+
+
+
+
+
+
+        footer.textContent = 'Demonis Admin 1.8.0 · DOFUS Retro 1.43.7 · Administration LAN uniquement';
+
+
+
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function initialize() {
+
+
+
+
+
+
+        document.querySelectorAll('[data-demonis-main-nav]').forEach(renderNavigation);
+
+
+
+
+
+
+        document.querySelectorAll('[data-demonis-footer]').forEach(renderFooter);
+
+
+
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if (document.readyState === 'loading') {
+
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', initialize, { once: true });
+
+
+
+
+
+
+    } else {
+
+
+
+
+
+
+        initialize();
+
+
+
+
+
+
+    }
+
+
+
+
+
+
+}());
+
+
+
+
+
+

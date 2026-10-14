@@ -1,0 +1,46 @@
+# Raíz del monorepo. Cada parte tiene su propio .gitignore:
+#   server/.gitignore, client/.gitignore, server/management-web/.gitignore
+
+# Ruido de sistema y editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+**/.kotlin/
+
+# ---------------------------------------------------------------------------
+# Demonis/ : distribución original Java + Flash + PHP (1.8.60, 2026-10-06).
+# Pesa 4,7 GB (cliente Electron con SWF, dumps SQL, instaladores). Solo se
+# versiona la parte de código fuente que sirve de referencia al port:
+#   - Java del login y del game (fuente de verdad del protocolo, citado por
+#     archivo:línea desde client/)
+#   - SQL de migraciones
+#   - PHP del panel y scripts PowerShell (origen de server/management-web)
+# El resto se ignora y debe copiarse a mano (ver README.md).
+# ---------------------------------------------------------------------------
+/Demonis/*
+!/Demonis/README.md
+!/Demonis/LISEZ-MOI-DISTRIBUTION.txt
+!/Demonis/01-login/
+/Demonis/01-login/*
+!/Demonis/01-login/src/
+!/Demonis/01-login/sql/
+!/Demonis/01-login/README.md
+!/Demonis/01-login/config.properties.example
+!/Demonis/02-game/
+/Demonis/02-game/*
+!/Demonis/02-game/src/
+!/Demonis/02-game/sql/
+!/Demonis/02-game/README.md
+!/Demonis/02-game/config.properties.example
+!/Demonis/04-Management/
+/Demonis/04-Management/*
+!/Demonis/04-Management/*.ps1
+!/Demonis/04-Management/*.bat
+!/Demonis/04-Management/*.md
+!/Demonis/04-Management/Web/
+/Demonis/04-Management/Web/*
+!/Demonis/04-Management/Web/public/
+/Demonis/04-Management/Web/public/*
+!/Demonis/04-Management/Web/public/*.php

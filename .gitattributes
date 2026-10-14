@@ -1,0 +1,25 @@
+# Normaliza finales de línea a LF en todo el monorepo (el servidor venía con CRLF de Windows).
+* text=auto eol=lf
+
+# Scripts de Windows se quedan con CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.swf binary
+*.ico binary
+*.icns binary
+*.mp3 binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.jar binary
+*.zip binary
+*.exe binary
+*.dll binary

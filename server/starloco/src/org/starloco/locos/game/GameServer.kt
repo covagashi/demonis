@@ -1,0 +1,125 @@
+package org.starloco.locos.game
+
+import ch.qos.logback.classic.Level
+import org.apache.mina.core.service.IoAcceptor
+import org.apache.mina.core.session.IdleStatus
+import org.apache.mina.filter.codec.ProtocolCodecFilter
+import org.apache.mina.filter.codec.textline.LineDelimiter
+import org.apache.mina.filter.codec.textline.TextLineCodecFactory
+import org.apache.mina.transport.socket.nio.NioSocketAcceptor
+import org.slf4j.LoggerFactory
+import org.starloco.locos.client.Account
+import org.starloco.locos.client.Player
+import org.starloco.locos.game.world.World
+import org.starloco.locos.kernel.Config
+import org.starloco.locos.kernel.Main
+
+import java.io.IOException
+import java.net.InetSocketAddress
+import java.nio.charset.StandardCharsets
+import java.util.ArrayList
+import ch.qos.logback.classic.Logger
+import java.util.stream.Collectors
+
+class GameServer {
+
+    private val waitingClients = ArrayList<Account>()
+    private val acceptor: IoAcceptor
+
+    init {
+        Config.gameServer = this
+        this.acceptor = NioSocketAcceptor()
+        this.acceptor.filterChain.addLast("codec", ProtocolCodecFilter(TextLineCodecFactory(StandardCharsets.UTF_8, LineDelimiter.NUL, LineDelimiter("\n\u0000"))))
+        this.acceptor.sessionConfig.setIdleTime(IdleStatus.BOTH_IDLE, 60 * 10 /*10 Minutes*/)
+        this.acceptor.handler = GameHandler()
+
+        (LoggerFactory.getLogger("org.apache.mina.filter.codec.ProtocolCodecFilter") as Logger).level = Level.OFF
+    }
+
+    fun initialize() {
+        if (this.acceptor.isActive)
+            return
+
+        try {
+            this.acceptor.bind(InetSocketAddress(Config.gamePort))
+        } catch (e: IOException) {
+            Main.logger.error("The address '" + Config.gamePort + "' is already in use..")
+            this.close()
+            try {
+                Thread.sleep(3000)
+            } catch (ignored: Exception) {
+            }
+            this.initialize()
+        } finally {
+            Main.logger.info("The game server started on address : " + Config.gamePort)
+        }
+    }
+
+    fun close() {
+        if (!this.acceptor.isActive)
+            return
+
+        this.acceptor.managedSessions.values.stream().filter { session -> session.isConnected || !session.isClosing }
+            .forEach { session -> session.close(true) }
+        this.acceptor.dispose()
+        this.acceptor.unbind()
+        Main.logger.error("The game server was stopped.")
+    }
+
+    fun getClients(): ArrayList<GameClient> {
+        return acceptor.managedSessions.values.stream().filter { session -> session.getAttribute("client") != null }
+            .map { session -> session.getAttribute("client") as GameClient }
+            .collect(Collectors.toCollection { ArrayList() })
+    }
+
+    fun getPlayersNumberByIp(): Int {
+        val IPS = ArrayList<String>()
+        this.getClients().stream().filter { client -> client != null && client.account != null }.forEach { client ->
+            val IP = client.account.currentIp
+            if (!IP.equals("", ignoreCase = true) && !IPS.contains(IP)) IPS.add(IP)
+        }
+        return IPS.size
+    }
+
+    fun getWaitingAccount(id: Int): Account? {
+        for (account in this.waitingClients)
+            if (account.id == id)
+                return account
+        return null
+    }
+
+    fun deleteWaitingAccount(account: Account) {
+        this.waitingClients.remove(account)
+    }
+
+    fun addWaitingAccount(account: Account) {
+        if (!this.waitingClients.contains(account)) this.waitingClients.add(account)
+    }
+
+    fun kickAll(kickGm: Boolean) {
+        for (player in ArrayList(World.world.onlinePlayers)) {
+            if (player != null && player.gameClient != null) {
+                if (player.getGroup() != null && !player.getGroup()!!.isPlayer && kickGm)
+                    continue
+                player.send("M04")
+                (player.gameClient!!.session.handler as GameHandler).kick(player.gameClient!!.session)
+            }
+        }
+    }
+
+    companion object {
+        @JvmField
+        var MAX_PLAYERS: Short = 10000
+
+        @JvmStatic
+        fun setState(state: Int) {
+            val future = Config.exchangeClient?.connectFuture
+            if (future != null && !future.isCanceled && future.isConnected)
+                Config.exchangeClient?.send("SS$state")
+        }
+
+        @JvmStatic
+        fun a() {
+        }
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@dc/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "tsx src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0",
+    "tsx": "4.23.15"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "ajv": "8.20.0",
+    "fast-xml-parser": "5.11.1",
+    "maxrects-packer": "2.7.3",
+    "pixelmatch": "7.2.0",
+    "sharp": "0.35.4",
+    "svgo": "4.1.0"
+  }
+}

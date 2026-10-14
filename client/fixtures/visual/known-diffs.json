@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "threshold": 0.15,
+  "maxDiffRatio": 0.04,
+  "maps": {}
+}

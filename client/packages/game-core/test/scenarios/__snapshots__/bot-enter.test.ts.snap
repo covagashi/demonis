@@ -1,0 +1,133 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches snapshot 1`] = `
+{
+  "account": {
+    "autoSelect": {
+      "characterId": null,
+      "serverId": null,
+    },
+    "characters": [
+      {
+        "accessories": [
+          "",
+          "",
+          "",
+          "",
+          "",
+        ],
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "dead": false,
+        "deathCount": null,
+        "gfx": 80,
+        "id": 38,
+        "level": 1,
+        "merchant": false,
+        "name": "Dcuno",
+        "serverId": 2,
+      },
+    ],
+    "community": 0,
+    "gameEndpoint": {
+      "host": "127.0.0.1",
+      "port": 15555,
+    },
+    "isGm": true,
+    "language": "es",
+    "lastCreateError": null,
+    "lastDeleteError": false,
+    "lastError": null,
+    "lastSelectError": false,
+    "name": "dctest1",
+    "needsNickname": false,
+    "nickname": "Dcuno",
+    "queuePosition": null,
+    "secretQuestion": "DOFUS?",
+    "selectedServerId": 2,
+    "serverCharacters": [
+      {
+        "characters": 1,
+        "id": 2,
+      },
+    ],
+    "serverError": null,
+    "servers": [
+      {
+        "canLog": true,
+        "completion": 110,
+        "id": 1,
+        "state": 0,
+      },
+      {
+        "canLog": true,
+        "completion": 110,
+        "id": 2,
+        "state": 1,
+      },
+    ],
+    "subscriptionMs": 86400000,
+    "ticket": "17",
+  },
+  "actors": [],
+  "character": {
+    "classId": 8,
+    "colors": [
+      -1,
+      -1,
+      -1,
+    ],
+    "gfx": 80,
+    "id": 38,
+    "itemsWire": [],
+    "level": 1,
+    "name": "Dcuno",
+    "restrictions": 0,
+    "sex": 0,
+  },
+  "chat": {
+    "channels": "",
+    "lastSendAt": {},
+    "lines": [],
+  },
+  "demonis": {},
+  "dialog": null,
+  "exchange": null,
+  "fight": null,
+  "inventory": {
+    "items": [],
+    "kamas": 0,
+    "lastError": null,
+    "pods": {
+      "max": 0,
+      "used": 0,
+    },
+    "setBonuses": [],
+    "tool": null,
+  },
+  "link": {
+    "detail": null,
+    "role": "game",
+    "status": "open",
+  },
+  "map": {
+    "date": "0802221745",
+    "id": 10298,
+    "keyHex": "3a045c1f",
+    "loaded": true,
+    "objectFrames": [],
+    "objectInteractive": [],
+  },
+  "party": null,
+  "pending": {},
+  "phase": "world",
+  "sessionId": "h1",
+  "spells": {
+    "byId": [],
+  },
+  "stats": null,
+}
+`;

@@ -1,0 +1,22 @@
+{
+  "name": "@dc/world-review",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "tsx capture.ts",
+    "compare": "tsx compare.ts"
+  },
+  "dependencies": {
+    "@dc/assets-runtime": "workspace:*",
+    "@dc/game-core": "workspace:*",
+    "@dc/world": "workspace:*",
+    "pixi.js": "8.21.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.19.0",
+    "pixelmatch": "7.2.0",
+    "vite": "7.3.6"
+  }
+}

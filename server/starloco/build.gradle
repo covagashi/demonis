@@ -1,0 +1,91 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.kotlin.jvm' version '2.1.21'
+}
+
+group 'org.starloco.locos'
+// Get version from git tag, fallback to git commit hash
+version 'git rev-parse --abbrev-ref HEAD'.execute().getText().trim()
+if (version == 'HEAD') {
+    version 'git rev-parse --short HEAD'.execute().getText().trim()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+kotlin {
+    jvmToolchain(21)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions {
+        freeCompilerArgs.add('-Xjvm-default=all')
+
+    }
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src']
+        kotlin.srcDirs = ['src']
+        resources.srcDirs = ['src/resources']
+    }
+    test {
+        kotlin.srcDirs = ['test']
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Lua 5.3 VM — last published release of kroepke/luna (repo used a hand-built 0.4.2-SNAPSHOT)
+    implementation 'org.classdump.luna:luna-all-shaded:0.4.1'
+
+    implementation 'org.reflections:reflections:0.10.2'
+    implementation 'com.zaxxer:HikariCP:6.2.1'
+    implementation 'org.apache.mina:mina-core:2.2.8'
+    implementation 'org.mariadb.jdbc:mariadb-java-client:3.5.2'
+
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+    implementation 'ch.qos.logback:logback-classic:1.2.13'
+    implementation 'org.slf4j:slf4j-api:1.7.36'
+
+    implementation 'joda-time:joda-time:2.12.7'
+    implementation 'commons-lang:commons-lang:2.6'
+    implementation 'org.yaml:snakeyaml:1.33'
+    implementation 'org.fusesource.jansi:jansi:2.4.1'
+    implementation 'org.mariuszgromada.math:MathParser.org-mXparser:5.2.1'
+
+    testImplementation 'org.jetbrains.kotlin:kotlin-test-junit5:2.1.21'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    archiveFileName = "game.jar"
+
+    manifest {
+        attributes(
+            'Main-Class': 'org.starloco.locos.kernel.Main'
+        )
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}

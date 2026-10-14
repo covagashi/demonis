@@ -1,0 +1,138 @@
+/**
+ * Contrato del IPC de Electron (C2 + ampliación del sprint 03). Lo comparten el `main` y el
+ * preload: nombres de canal, forma de cada carga y validadores. Semántica en docs/ipc.md.
+ *
+ * Reglas:
+ * 1. El preload solo importa `electron` y este fichero; este fichero solo importa la subruta
+ *    pura `@dc/game-core/transport` (valores) y tipos. Así el preload empaquetado en CommonJS
+ *    para `sandbox: true` no arrastra nada más.
+ * 2. Un canal `invoke` siempre contesta con un objeto `{ ok: true, ... } | { ok: false, code }`;
+ *    el `main` nunca lanza hacia el renderer. Los canales `send` no contestan.
+ * 3. El `main` vuelve a validar todo lo que llega (tipo, longitud, remitente) aunque el preload
+ *    ya lo haya hecho.
+ */
+
+import type {
+  LinkStatus,
+  SessionId,
+  TransportOpenErrorCode,
+} from "@dc/game-core/transport";
+
+import type { StoreKey } from "../preload/api";
+
+export {
+  isTransportOpenErrorCode,
+  isValidEndpoint,
+  isValidLine,
+  isValidSessionId,
+  MAX_LINE_LENGTH,
+  TransportOpenError,
+} from "@dc/game-core/transport";
+
+/** Canales IPC. `invoke` = petición con respuesta; `send` = sin respuesta. */
+export const IPC = Object.freeze({
+  netOpen: "dc:net:open", // invoke(sessionId, endpoint) -> OpenResult
+  netSend: "dc:net:send", // send(sessionId, line)
+  netClose: "dc:net:close", // send(sessionId)
+  netEvents: "dc:net:events", // main -> renderer: NetEvent[]
+  storeGet: "dc:store:get", // invoke(key) -> StoreGetResult
+  storeSet: "dc:store:set", // invoke(key, value) -> StoreSetResult
+  secretsGet: "dc:secrets:get", // invoke(profileKey) -> SecretsGetResult
+  secretsSet: "dc:secrets:set", // invoke(profileKey, secret) -> SecretsSetResult
+  secretsDelete: "dc:secrets:delete", // invoke(profileKey) -> SecretsDeleteResult
+  windowSetTitle: "dc:window:setTitle", // send(title)
+  windowFlashFrame: "dc:window:flashFrame", // send(on)
+} as const);
+
+export type IpcChannel = (typeof IPC)[keyof typeof IPC];
+
+/** Respuesta de `dc:net:open`. */
+export type OpenResult =
+  | { ok: true }
+  | { ok: false; code: TransportOpenErrorCode };
+
+/**
+ * Evento de `dc:net:events`. Un lote (`NetEvent[]`) conserva el orden en que el backend produjo
+ * líneas y estados (S9); las líneas consecutivas de una misma sesión van juntas en un `lines`.
+ */
+export type NetEvent =
+  | { type: "lines"; sessionId: SessionId; lines: string[] }
+  | {
+      type: "status";
+      sessionId: SessionId;
+      status: LinkStatus;
+      detail?: string;
+    };
+
+// ---------------------------------------------------------------------------------------------
+// store, secrets y window
+// ---------------------------------------------------------------------------------------------
+
+/** Lista blanca de claves de `store` (C2). */
+export const STORE_KEYS: readonly StoreKey[] = Object.freeze([
+  "settings",
+  "heroes.roster",
+  "heroes.controls",
+  "heroes.preferences",
+  "ui.layout",
+] as const satisfies readonly StoreKey[]);
+
+/** Clave de perfil de `secrets`: minúsculas, dígitos y guiones, de 1 a 64. */
+export const PROFILE_KEY_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+export const MAX_SECRET_LENGTH = 4096;
+/** Tamaño máximo de `JSON.stringify(value)` en bytes UTF-8 para `store.set`. */
+export const MAX_STORE_VALUE_BYTES = 1_048_576;
+export const MAX_TITLE_LENGTH = 200;
+/** `DcBridge.assetsBaseUrl`: lo sirve el `main` con `protocol.handle` (`src/main/assetsPath.ts`, sprint 12). */
+export const ASSETS_BASE_URL = "dca://assets/";
+
+export function isStoreKey(x: unknown): x is StoreKey {
+  return typeof x === "string" && (STORE_KEYS as readonly string[]).includes(x);
+}
+
+export function isProfileKey(x: unknown): x is string {
+  return typeof x === "string" && PROFILE_KEY_RE.test(x);
+}
+
+/**
+ * Códigos comunes a todos los `invoke`: `forbidden` (remitente que no es la ventana) e
+ * `invalid` (argumento de tipo o forma incorrectos).
+ */
+export type IpcCommonErrorCode = "forbidden" | "invalid";
+/** Rechazos de `store` (sprint 03, T6). */
+export type StoreErrorCode =
+  | IpcCommonErrorCode
+  | "invalidKey"
+  | "tooLarge"
+  | "notSerializable"
+  | "corrupt";
+/** Rechazos de `secrets` (sprint 03, T6). */
+export type SecretsErrorCode =
+  | IpcCommonErrorCode
+  | "invalidKey"
+  | "tooLong"
+  | "unavailable";
+
+/** Respuesta de un `invoke` con valor. */
+export type IpcReply<T, C extends string> =
+  | { ok: true; value: T }
+  | { ok: false; code: C };
+/** Respuesta de un `invoke` sin valor. */
+export type IpcVoidReply<C extends string> =
+  | { ok: true }
+  | { ok: false; code: C };
+
+/** `value` ausente en el store = `undefined`. */
+export type StoreGetResult = IpcReply<
+  unknown,
+  IpcCommonErrorCode | "invalidKey"
+>;
+export type StoreSetResult = IpcVoidReply<StoreErrorCode>;
+export type SecretsGetResult = IpcReply<
+  string | undefined,
+  IpcCommonErrorCode | "invalidKey"
+>;
+export type SecretsSetResult = IpcVoidReply<SecretsErrorCode>;
+export type SecretsDeleteResult = IpcVoidReply<
+  IpcCommonErrorCode | "invalidKey"
+>;

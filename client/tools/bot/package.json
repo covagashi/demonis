@@ -1,0 +1,17 @@
+{
+  "name": "@dc/bot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dc/game-core": "workspace:*",
+    "@dc/net-node": "workspace:*",
+    "@dc/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0"
+  }
+}

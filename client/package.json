@@ -1,0 +1,30 @@
+{
+  "name": "demonis-cliente",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.14.0",
+  "engines": {
+    "node": "24.18.0",
+    "pnpm": "10.14.0"
+  },
+  "scripts": {
+    "check": "biome check . && pnpm -r exec tsc --noEmit && depcruise packages tools apps --config .dependency-cruiser.cjs && vitest run --project '!*-rc' --exclude '**/*.golden.test.ts' --exclude '**/e2e/**'",
+    "test": "vitest run",
+    "test:e2e": "vitest run --project e2e --passWithNoTests",
+    "test:golden": "vitest run --project protocol-golden --project transport-golden",
+    "test:pipeline": "vitest run --project pipeline-rc",
+    "test:ui": "pnpm --filter @dc/desktop test:ui",
+    "dev": "pnpm --filter @dc/desktop dev",
+    "pipeline": "pnpm --filter @dc/pipeline start",
+    "db:test-accounts": "tsx tools/bot/scripts/db-apply.ts tools/bot/sql/test-accounts.sql",
+    "bot": "tsx tools/bot/src/cli.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.14",
+    "dependency-cruiser": "18.4.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

@@ -1,0 +1,68 @@
+/**
+ * `reduce` raíz de la sesión (C4): delega por familia de paquete en `reducers/*`. Puro; nunca
+ * muta y devuelve el mismo objeto si el paquete no cambia nada (`unknown`, `malformed` y todo
+ * lo que no esté en la tabla del sprint 04 incluidos). Las respuestas automáticas están en
+ * `session/autoReplies.ts` y los eventos del enlace en `session/link.ts`.
+ */
+
+import type { ServerPacket } from "@dc/protocol";
+
+import {
+  clearActorsOnNewMap,
+  reduceActorDirection,
+  reduceActorList,
+} from "./actors/reducer";
+import { reduceAccount } from "./reducers/account";
+import { reduceCharacter, reduceRestrictions } from "./reducers/character";
+import {
+  reduceMapData,
+  reduceMapDataFull,
+  reduceMapLoaded,
+  reduceMapObjectFrames,
+} from "./reducers/map";
+import type { SessionState } from "./state/types";
+
+export function reduce(
+  state: SessionState,
+  packet: ServerPacket,
+  _now: number,
+): SessionState {
+  switch (packet.kind) {
+    case "login.queue":
+    case "login.error":
+    case "login.ok":
+    case "login.servers":
+    case "login.serverCharacters":
+    case "login.serverError":
+    case "login.gameServer":
+    case "account.nickname":
+    case "account.community":
+    case "account.secretQuestion":
+    case "account.ticketAccepted":
+    case "account.ticketRejected":
+    case "char.list":
+    case "char.created":
+    case "char.createError":
+    case "char.deleteError":
+    case "char.selectError":
+      return reduceAccount(state, packet);
+    case "char.selected":
+      return reduceCharacter(state, packet);
+    case "account.restrictions":
+      return reduceRestrictions(state, packet);
+    case "map.data":
+      return clearActorsOnNewMap(state, reduceMapData(state, packet));
+    case "map.dataFull":
+      return reduceMapDataFull(state, packet);
+    case "map.objectFrames":
+      return reduceMapObjectFrames(state, packet);
+    case "map.loaded":
+      return reduceMapLoaded(state);
+    case "actor.list":
+      return reduceActorList(state, packet);
+    case "actor.direction":
+      return reduceActorDirection(state, packet);
+    default:
+      return state;
+  }
+}

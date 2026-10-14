@@ -1,0 +1,204 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Anciens lots et décisions conservés pour comprendre, pas pour réinstaller."><title>Historique technique — Demonis</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../assets/extension.css?v=1.3.7.1"><link rel="stylesheet" href="../assets/video-docs.css?v=1.4.0.1"><link rel="stylesheet" href="../assets/docs-guide.css?v=20260904"><script src="../assets/demonis-layout.js?v=1.8.10" defer></script><script src="docs-index.js?v=20260906-frigost-1810" defer></script><script src="../assets/docs.js?v=20260904" defer></script></head>
+<body class="documentation" data-doc-page="historique"><a class="skip-link" href="#guide-content">Aller au contenu</a><header class="site-hero"><div class="hero-inner"><p class="eyebrow">DEMONIS 1.8.10 · DOFUS RETRO 1.43.7</p><h1>Historique technique</h1><p>Anciens lots et décisions conservés pour comprendre, pas pour réinstaller.</p></div></header><nav class="topnav demonis-main-nav" data-demonis-main-nav data-demonis-active="docs" data-demonis-accounts-href="/accounts" aria-label="Administration Demonis"></nav><nav class="doc-categories" aria-label="Guides de documentation"><a href="index.html">Accueil</a><a href="utilisation.html">Jouer</a><a href="administration.html">Administrer</a><a href="creation.html">Créer du contenu</a><a href="technique.html">Technique</a><a href="maintenance.html">Maintenir</a><a href="videos.html">Vidéos</a><a href="historique.html" aria-current="page">Historique</a></nav>
+<main class="docs doc-shell"><aside class="doc-sidebar"><details open><summary>Sommaire du guide</summary><nav aria-label="Sommaire local"><h2>Dans ce guide</h2><a href="#frigost-remap-v186">Frigost 1.8.6 — remappage officiel complet</a><a href="#interface-items-v165">Correctif 1.6.5 — Effets de classe visibles et netteté</a><a href="#interface-items-v164">Correctifs 1.6.4 — Interface, équipements de classe et rachat</a><a href="#gaps">Écarts entre documentation amont et environnement fonctionnel</a><a href="#ux-134">Interface 1.3.4 : Paramètres, Smart Loot et Bestiaire</a><a href="#smartloot-grades-135">Smart Loot actif et Bestiaire par niveau 1.3.5</a><a href="#smart-loot-namefix-1351">Correctif 1.3.5.1 — résolution des noms Smart Loot</a><a href="#bestiary-item-search-1364">Correctif 1.3.6.4 — résolution des noms d'objets</a><a href="#gameplay137">Réglages gameplay 1.3.7</a><a href="#settings-cleanup-1371">Correctif 1.3.7.1 — Paramètres unifiés</a><a href="#maintenance-1393">Maintenance 1.3.9.3 — Kit, sauvegardes, traductions et sources historiques</a><a href="#features-v150">Demonis 1.5.0 — Features</a><a href="#fixes-v151">Demonis 1.5.1 — Correctifs / UI / Monde</a><a href="#world-ui-v1543">Demonis 1.5.1 — Maisons, archimonstres et interfaces</a><a href="#DEMONIS_V152_BUGS_QOL_COMMANDS">Demonis 1.5.2 — Bugs, QOL et commandes</a></nav></details><p class="doc-review">Relu le 06/09/2026<br>Jeu : 1.8.10</p><a href="index.html#plan-complet">Voir tout le sommaire</a></aside><div class="doc-main"><div class="doc-search"><label for="docSearch">Rechercher dans tous les guides</label><div class="doc-search-row"><input id="docSearch" type="search" autocomplete="off" placeholder="Ex. : zaap, sauvegarde, haut fait…" aria-controls="docResults"><button type="button" id="docReset" hidden>Effacer</button></div><label class="doc-history-option"><input type="checkbox" id="docHistory"> Inclure l'historique technique</label><p id="docSearchStatus" role="status" aria-live="polite"></p></div><div id="docResults" hidden></div><article class="docs-card" id="guide-content" tabindex="-1"><div class="callout"><strong>Archives de référence.</strong> Ces descriptions concernent leur version d’origine. Elles ne remplacent pas les guides actuels et ne doivent pas être rejouées comme des étapes d’installation.</div><section id="frigost-remap-v186" data-doc-section><h2>Frigost 1.8.6 — remappage officiel complet</h2><table><tbody><tr><th>Périmètre</th><td>155 maps Frigost déjà présentes dans Demonis, sans import aveugle des 1 625 maps modernes disponibles dans le client 2.68.</td></tr><tr><th>Sources</th><td>Client Dofus 2.68 local comme vérité principale, Giny.NETCore pour le parsing, puis comparaison visuelle avec les références géographiques externes.</td></tr><tr><th>Résultat</th><td>30 tuiles de carte du monde, 27 masques de sous-zone, coordonnées entières, zaap de la Bourgade en [-78,-41] et cohérence SQL / langue / client.</td></tr><tr><th>Sécurité</th><td>Migration gardée par anciennes valeurs ; sept divergences de sous-zone détectées et corrigées avant production. Sauvegarde complète des SWF, de la version, du loader témoin et des 155 lignes SQL.</td></tr><tr><th>Réserve</th><td>Les validations hors ligne sont conformes. Une recette dans le client reste obligatoire, en priorité sur les 18 extérieurs Frigost III associés visuellement, les minimaps, les auras et le Ctrl + double-clic MJ.</td></tr></tbody></table></section><section id="interface-items-v165" data-doc-section><h2>Correctif 1.6.5 — Effets de classe visibles et netteté</h2><table><tbody>
+<tr><th>Effets de classe</th><td>Le client masquait encore les modificateurs 281 à 294 : les définitions n'ont pas le marqueur de visibilité utilisé par Item.visibleEffects. L'affichage des objets autorise maintenant ces lignes et remplace les IDs par les noms de sorts. Les valeurs et règles de combat restent inchangées. Test du code natif Item / Effect avec les ressources installées : 240 lignes visibles pour 60 équipements, dont les quatre effets de l'Anneau Raille. Les effets ordinaires conservent leur filtrage natif.</td></tr>
+<tr><th>Netteté</th><td>La réduction à la taille logique en 1.6.4 créait du flou lorsque Flash agrandissait l'interface. Les images utilisent désormais une réserve de résolution ×4 ; dualclass retrouve son raster original redimensionné à l'affichage. Dimensions, espacement et fichiers PNG utilisateur conservés.</td></tr>
+<tr><th>Boutons</th><td>Dans le détail des hauts faits, Retour, + et − utilisent les images précédent, plus et moins. Le fichier bouton_precedant.png a été renommé bouton_precedent.png et les références actives sont corrigées. Actions de navigation, défilement, fermeture et réduction de sorts préservées.</td></tr>
+<tr><th>Protection et recette</th><td>Lot client uniquement : aucune nouvelle modification SQL ou serveur, tarif de rachat ×10 conservé. Sauvegarde avec renommage réversible, vérification du SWF enregistré et tests AVM1 à densité ×2 ; recette en jeu confirmée par l’utilisateur pour les effets affichés, la netteté et les boutons. Le lot 1.6.4 reste historique et ses limites sur les équipements modernes ne changent pas.</td></tr></tbody></table></section>
+<section id="interface-items-v164" data-doc-section><h2>Correctifs 1.6.4 — Interface, équipements de classe et rachat</h2>
+<table><tbody><tr><th>Interface</th><td>La fenêtre s'intitule « Hauts faits ». Ses huit catégories disposent des images fournies dans demonis/commands/success, réduites avec lissage à l'affichage sans modifier les PNG originaux. Chargement des boutons moins / pagination repris avec une racine d'assets stable et un rappel autonome ; le compteur Page de dualclass est supprimé. Les actions natives et limites de page sont conservées.</td></tr>
+<tr><th>Équipements</th><td>60 équipements des 12 classes Retro audités : 240 lignes de modification de sorts. Les effets ne sont plus perdus dans le tri ou la sauvegarde ; les objets déjà possédés sont reconstruits depuis leur modèle à la sérialisation. Les autres jets restent conservés. Dix modèles sont corrigés selon les références DofuX fournies. Le fichier de références client itemstats_fr passe à 1154.</td></tr>
+<tr><th>Limites</th><td>Les 10 équipements des panoplies Explosive (Roublard) et Lunatique (Zobal) sont absents du catalogue installé : ils ne sont pas créés par ce lot. La référence Glyphe de Répulsion de Gaine Hage est incompatible avec le Féca Retro ; son modèle reste inchangé. Ces points restent à traiter séparément avec des sorts et assets compatibles.</td></tr>
+<tr><th>Rachet &amp; B(l)ank</th><td>Les sommes payées par ce PNJ pour les objets éligibles sont multipliées par 10, à l'aperçu et au paiement. Les arrondis antérieurs sont conservés avant multiplication. Aucun prix global d'objet, autre PNJ ou HDV n'est modifié.</td></tr>
+<tr><th>Vérification / retour arrière</th><td>Tests Java sur 60 équipements, persistance et non-duplication ; sept tests de tarif et trois tests de relance. Test AVM1 du fichier client enregistré, des 60 références et des clics. Le retour utilisateur a ensuite signalé des effets encore invisibles et du flou ; ces deux points ont été corrigés et validés en 1.6.5. Sauvegarde ciblée fichiers + 10 modèles SQL dans 04-Management/Rollback/Interface-1.6.4-… ; restauration protégée par empreintes et valeurs attendues, client et serveur arrêtés. Aucune progression de succès ni inventaire SQL modifié en masse.</td></tr></tbody></table></section>
+<section id="gaps" data-doc-section>
+<h2>Écarts entre documentation amont et environnement fonctionnel</h2>
+<table><thead><tr><th>Sujet</th><th>Documentation officielle / amont</th><th>Réalité observée</th><th>Cause</th><th>Correction appliquée</th><th>État final</th></tr></thead><tbody>
+<tr><td>Arborescence</td><td>Anciens noms dans certains README amont.</td><td><code>00-kit</code>, <code>01-login</code>, <code>02-game</code>, <code>03-retro</code>, <code>04-Management</code>.</td><td>Organisation locale stabilisée.</td><td>Documentation locale basée uniquement sur l’arborescence actuelle.</td><td>Validé.</td></tr>
+<tr><td>Cache Laravel</td><td>Cache fourni.</td><td>Valeurs obsolètes observées après déploiement.</td><td>Cache pré-généré.</td><td>Nettoyage/regénération après configuration locale.</td><td>Azuriom optionnel.</td></tr>
+<tr><td>MariaDB Azuriom</td><td>3306 initialement.</td><td>MariaDB fonctionne sur 3307.</td><td>Configuration WampServer locale.</td><td>Port 3307 appliqué.</td><td>Validé.</td></tr>
+<tr><td>Plugin dofus129</td><td>Connexion mysqli générique.</td><td>Le port pouvait être ignoré.</td><td>Construction incomplète.</td><td>Port explicite.</td><td>Corrigé localement.</td></tr>
+<tr><td><code>testConnection()</code></td><td>Connexion fournie par le plugin.</td><td>Ancienne IP codée en dur.</td><td>Valeur historique.</td><td>Adresse configurée utilisée.</td><td>Corrigé.</td></tr>
+<tr><td>Apache</td><td>Racine du projet Web.</td><td>Azuriom exige <code>public/</code>.</td><td>Front controller Laravel.</td><td>Alias vers <code>D:/wamp64/www/demonis/public/</code>.</td><td>Validé.</td></tr>
+<tr><td>Sous-chemin</td><td>Installation racine possible.</td><td>Azuriom est sous <code>/demonis/</code>.</td><td>Coexistence avec demonis-admin.</td><td>Alias + redirection + <code>RewriteBase /demonis/</code> si requis.</td><td>Documenté.</td></tr>
+<tr><td>Socket Azuriom</td><td>Configuration générique.</td><td>Une écoute large serait inutile.</td><td>Valeur trop permissive.</td><td>Loopback lorsque la fonction est utilisée.</td><td>Optionnel.</td></tr>
+<tr><td>Java</td><td>Sources compatibles Java moderne.</td><td>Temurin 11 est l’environnement validé.</td><td>Stabilité du build local.</td><td>Java 11 retenu pour Login/Game/Management.</td><td>Validé.</td></tr>
+<tr><td>PowerShell 5.1</td><td>Collections .NET génériques.</td><td>Conversion de List&lt;object&gt; en erreur en 1.2.0.</td><td>Compatibilité PowerShell 5.1.</td><td>Conversion explicite en 1.2.1.</td><td>Corrigé.</td></tr>
+<tr><td>PDO MariaDB</td><td><code>SHOW TABLES LIKE ?</code>.</td><td>HTTP 500 avec préparations natives.</td><td>Placeholder non accepté par cette commande SHOW.</td><td><code>information_schema.tables</code> en 1.2.2.</td><td>3 API HTTP 200.</td></tr>
+<tr><td>Xdebug</td><td>Extension facultative.</td><td>PHP 8.5 chargeait une DLL Xdebug 8.4.</td><td>Directive obsolète.</td><td>Désactivation ciblée et sauvegardée en 1.3.0.</td><td>PHP propre.</td></tr>
+<tr><td>Bestiaire GFX</td><td>Extraction SWF générique.</td><td>1.2.0 parcourait 2161 SWF numériques.</td><td>Cible trop large.</td><td>1.3.0 cible les GFX de <code>monsters</code> et les animations prioritaires.</td><td>Optimisé.</td></tr>
+</tbody></table>
+</section>
+<section id="ux-134" data-doc-section>
+<h2>Interface 1.3.4 : Paramètres, Smart Loot et Bestiaire</h2>
+<p>La version 1.3.4 ne modifie pas le Game. Elle améliore uniquement la présentation des données déjà exposées par Demonis Admin.</p>
+<h3>Paramètres serveur</h3>
+<p>Chaque propriété réelle de <code>config.properties</code> reçoit une explication. La priorité est : commentaire du fichier, description connue, description déduite par famille de clés, puis avertissement « paramètre avancé » si aucune sémantique précise ne peut être démontrée.</p>
+<h3>Smart Loot</h3>
+<p>Les règles affichent désormais <strong>Nom du monstre → Nom de l'objet</strong>. Les IDs restent visibles comme références techniques. La recherche accepte également les noms. Les règles existantes conservent leur état ; aucune activation automatique n'est effectuée.</p>
+<h3>Bestiaire</h3>
+<p>La fiche monstre utilise des onglets : Vue d'ensemble, Caractéristiques, Drops natifs, Smart Loot et Technique. Les objets des drops sont résolus via la table <code>item_template</code>. La vue Technique conserve les colonnes brutes pour le diagnostic.</p>
+<h3>Assets</h3>
+<p>La passe 1.3.4 ne lance ni JPEXS ni FFDec et ne touche pas au dossier <code>assets/bestiary-images</code>. Les assets déjà validés restent la référence.</p>
+</section>
+<section id="smartloot-grades-135" data-doc-section>
+<h2>Smart Loot actif et Bestiaire par niveau 1.3.5</h2>
+<h3>Génération du Smart Loot</h3>
+<p>Le système ne recopie plus un drop natif comme Smart Loot. Pour chaque objet craftable, il analyse les quantités de la recette, les ressources qui disposent d'une provenance monstre et la spécificité de chaque source. Les dix provenances les plus pertinentes peuvent être retenues. Une relation déjà native pour le même monstre/objet n'est pas dupliquée.</p>
+<p>Les règles générées portent le préfixe <code>AUTO-CRAFT-1.3.5</code>. Les associations imposées portent <code>OVERRIDE-1.3.5</code>. Cette distinction rend la régénération idempotente et permet de conserver les règles créées manuellement.</p>
+<h3>Taux générés</h3>
+<p>Le taux est calculé à partir du niveau de l'objet et du score de provenance, puis borné à un faible pourcentage. Il s'agit d'un réglage local Demonis, pas d'un taux officiel DOFUS. Le multiplicateur <code>loot.global.rate</code> continue de s'appliquer au runtime.</p>
+<h3>Bestiaire par grade</h3>
+<p>Les champs <code>grades</code>, <code>stats</code>, <code>spells</code>, <code>pdvs</code>, <code>points</code>, <code>inits</code> et <code>exps</code> sont alignés par index. L'onglet d'un niveau affiche donc ses PV, PA, PM, initiative, expérience, caractéristiques, résistances, sorts et le taux de drop natif correspondant à ce grade.</p>
+<h3>Assets</h3>
+<p>La version 1.3.5 ne contient aucun PNG Bestiaire et ne lance aucun traitement JPEXS/FFDec. Les assets présents avant le déploiement sont conservés tels quels.</p>
+</section>
+<section id="smart-loot-namefix-1351" data-doc-section>
+<h2>Correctif 1.3.5.1 — résolution des noms Smart Loot</h2>
+<p>Les overrides métier ne dépendent plus d'une égalité textuelle stricte. Les articles français, accents et variantes courantes sont normalisés avant rapprochement.</p>
+<p>Exemples gérés : <code>Ouassingue</code> ↔ <code>Le Ouassingue</code>, <code>Kralamoure</code> ↔ <code>Kralamoure Géant</code>, <code>Tanukoui</code> ↔ <code>Tanukouï</code>.</p>
+</section>
+<section id="bestiary-item-search-1364" data-doc-section>
+<h2>Correctif 1.3.6.4 — résolution des noms d'objets</h2>
+<p>La recherche d'objet du Bestiaire est indépendante de la casse et de la collation MariaDB. Si la recherche SQL classique ne retourne rien, un repli normalisé compare les noms en minuscules, sans accents et avec ponctuation homogénéisée.</p>
+<p>Le filtre fusionne ensuite les monstres provenant des drops natifs et des règles Smart Loot actives.</p>
+</section>
+<section id="gameplay137" data-doc-section>
+<h2>Réglages gameplay 1.3.7</h2>
+<p>Les options gameplay ajoutées en 1.3.7 sont exposées dans la page <code>Paramètres</code> au même titre que les autres propriétés Game réellement présentes.</p>
+<table><thead><tr><th>Option</th><th>Clé</th><th>Défaut</th><th>Implémentation</th></tr></thead><tbody>
+<tr><td>Durée maximale d'un tour</td><td><code>gameplay.combat.turnSeconds</code></td><td>60 s</td><td>Alimente <code>Constant.TIME_BY_TURN</code> via <code>GameplayOptions</code>.</td></tr>
+<tr><td>Soin complet après victoire PvM</td><td><code>gameplay.player.fullHealAfterPvm</code></td><td>false</td><td>Étend le soin de montée de niveau uniquement après validation d'une ancre unique dans <code>Fight.java</code>.</td></tr>
+</tbody></table>
+<p>Les anciens réglages sans point d'ancrage certifié dans Demonis 1.43.7 ne sont pas inventés.</p>
+<p>Azuriom n'est plus présenté comme une application active dans la navigation Administration, Paramètres, Double classe, Bestiaire, Documentation ou Changelog. La procédure d'installation reste conservée dans cette documentation technique.</p>
+<p><strong>Assets :</strong> la 1.3.7 ne lance aucun traitement GFX/JPEXS/FFDec et ne modifie aucun PNG du Bestiaire.</p>
+</section>
+<section id="settings-cleanup-1371" data-doc-section>
+<h2>Correctif 1.3.7.1 — Paramètres unifiés</h2>
+<p>La vue séparée <strong>Réglages de jeu</strong> est supprimée afin d'éviter d'afficher deux fois certaines propriétés. La page conserve un seul onglet <strong>Paramètres serveur</strong> : toutes les propriétés Login et Game sont affichées une seule fois, classées par composant et catégorie.</p>
+<p>Les options de gameplay restent disponibles dans la catégorie <strong>Gameplay / options</strong>. Ce correctif ne modifie ni <code>config.properties</code>, ni le Game, ni les règles Smart Loot, ni le runtime, ni les assets du Bestiaire.</p>
+</section>
+<section id="maintenance-1393" data-doc-section data-demonis-version="1.3.9">
+<h2>Maintenance 1.3.9.3 — Kit, sauvegardes, traductions et sources historiques</h2>
+<div class="callout"><strong>Historique :</strong> organisation et chiffres relevés lors du lot 1.3.9.3, non photographie de l'installation actuelle. Les sources et rollbacks mentionnés ont ensuite été archivés ; consulter <a href="maintenance.html#cleanup">l'état après nettoyage du 03/09/2026</a>. Le snapshot SQL du kit n'est pas actualisé automatiquement.</div>
+
+<h3>Organisation de <code>00-kit</code> lors de ce lot</h3>
+<pre>D:\Programs\Dofus1.43.7\00-kit\
+├── outils\
+├── patches\
+├── cms-azuriom\
+└── db-1.43.7\</pre>
+<p>Le chemin source Azuriom de référence est désormais
+<code>D:\Programs\Dofus1.43.7\00-kit\cms-azuriom</code>. L'ancienne arborescence
+imbriquée sous le dossier CMS n'est plus utilisée.</p>
+
+<h3>Ancien dossier <code>swf-patch</code></h3>
+<p>Ce dossier était un <strong>atelier de développement du loader Flash</strong>, pas un composant
+runtime du serveur. Il contenait un <code>loader.swf</code> original, un build patché,
+<code>frame1-patch.as</code> et une copie décompilée des scripts ActionScript.</p>
+<p>Les principaux travaux historiques qu'il documentait étaient : configuration JSON du client,
+chargement local des fichiers de langue, sélection automatique du serveur et correctifs
+d'interface. Les scripts décompilés peuvent être régénérés avec JPEXS/FFDec ; le dossier actif
+est donc retiré après archivage dans le rollback de maintenance.</p>
+
+<h3>Snapshot SQL du kit</h3>
+<p><code>db-1.43.7</code> est désormais reconstruit à partir des trois bases réellement utilisées
+par le serveur au moment du lot de maintenance. Le dump est réalisé serveur Demonis arrêté afin
+d'éviter un snapshot incohérent pendant des écritures de jeu.</p>
+<p>Le dossier contient les dumps SQL ainsi qu'un manifeste SHA-256. Une archive
+<code>db-1.43.7.zip</code> est générée au même niveau.</p>
+
+<h3>Anciens fichiers de configuration</h3>
+<p>Les fichiers <code>config.example</code>, <code>config.properties.local-backup</code> et
+<code>config.properties.before-azuriom-enable</code> ne font plus partie de l'arborescence active.
+Le projet dispose de configurations réelles, de sauvegardes Management et de rollbacks par lot.
+Ils sont déplacés dans le rollback 1.3.9 avant suppression de leur emplacement d'origine.</p>
+
+<h3>Documentation historique du kit</h3>
+<p>Les anciens tutoriels d'installation Mac/Windows provenaient de l'arborescence amont
+<code>Kit-1.43.7 / login / game / Retro-1.43.7</code> et ne correspondent plus à l'installation
+actuelle. Les informations encore utiles ont été consolidées ici ; les fichiers sont archivés
+dans le rollback puis retirés de <code>00-kit</code>.</p>
+<p>Le fichier historique contenant des identifiants de démarrage n'est volontairement
+<strong>pas recopié dans la documentation Web</strong> afin de ne pas publier de secrets.</p>
+
+<h3>Sources amont historiques</h3>
+<ul>
+<li>Login : <code>https://github.com/jguyet/login-1.43.7.git</code></li>
+<li>Game : <code>https://github.com/jguyet/server-1.43.7.git</code></li>
+</ul>
+<p>Ces dépôts servent de référence historique. Les sources locales modifiées sous
+<code>01-login</code> et <code>02-game</code> restent la référence opérationnelle.</p>
+
+<h3>Paramètres serveur — audit 1.3.8.3</h3>
+<p>L'audit post-correctif a recensé <strong>85 propriétés</strong> :
+<strong>84</strong> possèdent une référence Java directe et
+<code>loot.global.respectNativeDrops</code> est traité comme invariant de sécurité du moteur
+Smart Loot additif. Aucun paramètre de configuration actif n'est resté sans référence Java
+exacte.</p>
+
+<h3>QOL client 1.3.9.3</h3>
+<p>La traduction <code>CLICK_TO_CAST_SPELL_ON_SELF</code> ne dépend plus du nom d'une touche
+absente : le texte reste compréhensible même lorsque le client ne renvoie aucun raccourci.</p>
+<p>Les clés réellement utilisées par le client sont complétées en FR et EN :
+<code>NOT_DISPELLABLE</code> pour les capacités non désenvoûtables,
+<code>STAT_DETAILS</code> pour le détail des caractéristiques et
+<code>UPGRADABLE</code> pour le tri des sorts améliorables dans le grimoire.</p>
+<p>La clé erronée <code>NO_DISPELLABLE</code>, ajoutée lors du lot 1.3.8.3, est retirée.</p>
+</section>
+<section id="features-v150" data-doc-section>
+<h2>Demonis 1.5.0 — Features</h2>
+<p>Le lot 1.5.0 ajoute navigation inter-map, Autopilot, bots monde vivant, HDV automatique, double classe et persistance des étoiles. La corrective v1.0.34 renforce particulièrement la sûreté du calcul de routes et la compatibilité combat.</p>
+<h3>Navigation et Autopilot</h3>
+<ul><li>Autopilot depuis carte du monde et minimap : validé.</li><li>Clic sur les quatre bords : validé.</li><li>Interruption au premier clic : validée.</li><li>Les coordonnées monde qui correspondent à plusieurs maps sont résolues en une seule recherche ; les maps outdoor sont prioritaires.</li><li>La recherche est exécutée hors thread réseau, avec budget de temps, d'états et de pathfinding.</li><li>Depuis une map marquée donjon, l'Autopilot par carte/minimap est refusé immédiatement : les sorties conditionnelles de donjon restent volontairement hors du graphe sûr.</li></ul>
+<h3>Validation client FFDec</h3>
+<p>La validation du garde minimap combat ne dépend plus du nom local <code>_locN_</code> choisi par FFDec ; elle analyse structurellement <code>applyDemonisCombatUiState(bFight)</code> et vérifie masquage/restauration de la minimap.</p>
+<h3>Combat</h3>
+<p data-demonis-corrective="1.0.35"><strong>Corrective v1.0.35 :</strong> le contrôle serveur des actions n'utilise plus un plafond fixe de 30 secondes. La durée mémorisée dans le tour est la source de vérité pour les déplacements, sorts et corps-à-corps.</p>
+<ul><li>Le hook Autopilot ne force jamais le mode déplacement en combat.</li><li><code>gameplay.combat.turnSeconds</code> est relu à chaque nouveau tour.</li><li>La minimap du replacement panel est masquée pendant le combat afin de laisser les panneaux et overlays de combat s'afficher, puis restaurée à la sortie si elle était sélectionnée.</li></ul>
+<h3>Grille</h3>
+<p>La restauration post-changement de map consulte <code>gridHandler.bGridVisible</code> et ne double plus le toggle natif.</p>
+<h3>Double classe</h3>
+<ul><li>Bouton image dédié, masqué pendant les combats.</li><li>Fenêtre brun/parchemin de sélection ou suppression.</li><li>La suppression retire les sorts de la seconde classe du grimoire et des raccourcis puis rembourse les points investis.</li></ul>
+<h3>HDV automatique</h3>
+<ul><li>Familiers sans données Pet exclus.</li><li>Templates dont <code>createNewItem()</code> échoue rejetés proprement.</li><li>Cycle suivant planifié avant génération.</li></ul>
+<h3>Runtime</h3>
+<p>Les fonctionnalités Demonis sont isolées et le calcul de route par coordonnées est lui-même isolé sur un worker daemon. Un trajet introuvable ne doit plus empêcher l'arrêt propre du Game.</p>
+<h3>Management</h3>
+<p>Les fichiers source restent dans <code>04-Management\Web\public</code>, puis sont synchronisés et validés dans <code>D:\wamp64\www\demonis-admin</code>.</p>
+</section>
+<section id="fixes-v151" data-doc-section>
+<h2>Demonis 1.5.1 — Correctifs / UI / Monde</h2>
+<p>Le lot 1.5.1 corrige les deux anomalies HDV, sécurise le système de maisons, neutralise la purge automatique d'inactivité, ajoute les indicateurs d'archimonstres, améliore la double classe et ajoute le nettoyage sécurisé des logs.</p>
+<h3>Messages automatiques</h3>
+<ul><li><strong>Contenu :</strong> table <code>pubs</code> de la base Login, champ <code>data</code>.</li><li><strong>Chargement :</strong> <code>PubData.java</code>.</li><li><strong>Fréquence :</strong> <code>WorldPub.java</code>, 1 200 000 ms (20 minutes).</li><li><strong>Désactivation :</strong> retirer les publications concernées ; l'annonce historique de purge est également filtrée par le serveur.</li></ul>
+<h3>Nettoyage automatique</h3><p>Le code historique utilisait <code>AUTO_CLEAN_MONTH = 9</code>. Il ne correspondait donc pas à l'annonce « 6 mois ». Le lot force <code>mode.autoClean=false</code> et ne lance plus la purge d'inactivité au démarrage du Game.</p>
+</section>
+<section id="world-ui-v1543" data-doc-section>
+<h2>Demonis 1.5.1 — Maisons, archimonstres et interfaces</h2>
+<h3>Maisons</h3><p>Le cycle maison est validé : achat, rafraîchissement immédiat de l'état de vente/propriétaire, fermeture/réouverture, changement de map, reconnexion, mise en vente et annulation de la vente.</p>
+<h3>Archimonstres</h3><p>Le marqueur est visible à la bonne taille et à la bonne position, suit le groupe, est nettoyé lors des changements de map et hors jeu, puis réapparaît correctement au retour. Il se masque derrière les grandes interfaces natives ainsi que derrière l'interface « Choisir une seconde classe ».</p>
+<h3>Double classe</h3><p>Le bouton, son image, sa hitbox et sa profondeur sont validés. Le sélecteur se ferme par X ou Annuler. Les niveaux des sorts secondaires sont conservés après reconnexion ; le retrait de la seconde classe rembourse les points investis et supprime les sorts secondaires.</p>
+<h3>Grimoire</h3><p>Le Grimoire reste une unique interface native. Le filtre « Classe secondaire » apparaît sous « Classe » et avant les filtres élémentaires. Les niveaux, verrouillages, améliorations, points de sorts, glisser-déposer et cycles de fermeture/réouverture restent natifs et sont validés.</p>
+<h3>État de validation</h3><p><strong>Features 1.5.1 est entièrement validé en recette fonctionnelle au 19/08/2026.</strong> Baseline client finale : corrective v1.0.78. Correctif serveur de remboursement : v1.0.77, conservé dans la baseline finale.</p>
+</section>
+<section id="DEMONIS_V152_BUGS_QOL_COMMANDS" data-doc-section>
+<h2>Demonis 1.5.2 — Bugs, QOL et commandes</h2>
+<p>Le lot 1.5.2 corrige des anomalies gameplay et ajoute des outils InGame sans modifier l’architecture OneWindows ni introduire le système d’onglets multi-personnages, qui reste reporté.</p>
+<h3>Objets vivants et équipement</h3>
+<ul><li>Les effets spécifiques des objets vivants, l’expérience, le niveau, l’état, le dernier repas et les apparences sont sérialisés dans le format attendu par le client.</li><li>La nourriture n’est supprimée qu’après validation effective du repas par le serveur.</li><li>Le remplacement direct d’un équipement déjà porté est validé côté serveur avant permutation.</li></ul>
+<h3>HDV</h3>
+<p>L’ouverture de la recherche reste immédiate : aucun catalogue n’est indexé à l’ouverture. Lors de la première saisie d’au moins deux caractères, la corrective reconstruit l’index avec le filtrage natif 1.43.7 (types, visibilité, version régionale, niveau maximal et pierres d’âme pleines), sans cache global persistant susceptible de conserver un index vide.</p>
+<h3>Agression et attaque manuelle</h3>
+<ul><li><code>monster.aggression.enabled</code> est l’interrupteur global.</li><li><code>monsters.aggroDistance</code> reste la seule source de vérité pour l’agression automatique ; une valeur <code>0</code> signifie aucune agression automatique.</li><li>La matrice d’agression 1.29 fournie est stockée en base.</li><li>Les archimonstres héritent de la distance du monstre de base correspondant grâce à une table de correspondance explicite.</li><li>Une attaque volontaire transmet désormais explicitement l’ID du groupe ciblé au Game ; le combat démarre uniquement lorsque le personnage est adjacent, indépendamment de la distance d’agression automatique.</li></ul>
+<h3>Archimonstres et interfaces</h3>
+<p>L’indicateur d’archimonstre reste attaché au groupe. Son affichage respecte en priorité le mécanisme natif GAPI qui masque les sprites lorsqu’une interface comme l’HDV les recouvre ; les contrôles explicites achat, vente et recherche HDV restent présents en secours.</p>
+<h3>Commandes InGame</h3>
+<p>Deux boutons utilisent les assets locaux <code>demonis/commands</code>. Ils sont positionnés directement à côté du bouton de seconde classe créé par le Banner, avec un repli sur le bouton Sorts uniquement si cette ancre n’est pas encore disponible. Les panneaux réutilisent les commandes serveur existantes ; <code>.all</code> conserve une saisie dédiée.</p>
+<h3>Autopilot</h3>
+<p>Le routing longue distance utilise la recherche A* bornée déjà validée. Les sécurités donjon, l’interruption manuelle et le délai d’acquittement adapté à la longueur du déplacement sont conservés sans nouvelle modification dans cette corrective.</p>
+<h3>Administration des comptes</h3>
+<p>Azuriom n’est plus nécessaire au workflow actif. <code>demonis-admin</code> assure la liste, la recherche, la création, la modification et le changement de mot de passe des comptes en respectant le schéma réel <code>demonis_login</code>.</p>
+<p><strong>Version de ce lot historique :</strong> Demonis 1.5.2, package v1.0.83 · World/UI v1.0.69. Ce n'est plus la baseline courante. Les révisions <code>v1.0.x</code> sont des numéros de package, pas des versions fonctionnelles distinctes.</p>
+</section><p class="doc-back"><a href="index.html">← Accueil de la documentation</a> · <a href="#guide-content">Haut du guide ↑</a></p></article></div></main><footer data-demonis-footer></footer></body></html>

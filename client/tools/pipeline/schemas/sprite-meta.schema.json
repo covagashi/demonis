@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://demonis-cliente.local/schemas/sprite-meta.schema.json",
+  "title": "SpriteMeta",
+  "description": "Contenido de meta.json.gz (gzip de este JSON) en sprites/<gfx>/, riders/<gfx>/, creatures/<gfx>/ y auras/<id>/ (sprint 08; schema 2 desde la revisión T8: pistas empaquetadas en las tablas mats, cxs, places y poses). Semántica en tools/pipeline/src/sprites/README.md. Coordenadas en px de Flash; matrices [a, b, c, d, tx, ty].",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "gfxId",
+    "kind",
+    "sourceSha1",
+    "authorFps",
+    "playFps",
+    "mode",
+    "special",
+    "atlases",
+    "parts",
+    "subs",
+    "anims",
+    "dirs",
+    "mats",
+    "cxs",
+    "places",
+    "poses"
+  ],
+  "properties": {
+    "schema": { "const": 2 },
+    "gfxId": { "type": "integer", "minimum": 0 },
+    "kind": { "enum": ["sprite", "rider", "creature", "aura", "object"] },
+    "sourceSha1": { "$ref": "#/$defs/sha1" },
+    "authorFps": { "type": "number", "exclusiveMinimum": 0 },
+    "playFps": { "const": 60 },
+    "mode": { "enum": ["parts", "baked"] },
+    "special": { "type": "boolean" },
+    "specialReasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/specialReason" }
+    },
+    "atlases": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^atlas-[0-9]+\\.json$" }
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[0-9]+(r[0-9]+)?$": { "$ref": "#/$defs/plainPiece" },
+        "^[0-9]+(r[0-9]+)?z[123]m?$": { "$ref": "#/$defs/zonedPiece" },
+        "^h[0-9]+$": { "$ref": "#/$defs/hole" },
+        "^c[0-9]+$": { "$ref": "#/$defs/chevauchorAnchor" },
+        "^k[0-9]+$": { "$ref": "#/$defs/carriedAnchor" }
+      }
+    },
+    "subs": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[0-9]+$": { "$ref": "#/$defs/subTimeline" }
+      }
+    },
+    "anims": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "oneOf": [
+          { "$ref": "#/$defs/partsAnim" },
+          { "$ref": "#/$defs/bakedAnim" }
+        ]
+      }
+    },
+    "dirs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^S?R?F?L?B?$"
+      }
+    },
+    "mats": {
+      "description": "Matrices únicas del fichero, 6 números por matriz [a, b, c, d, tx, ty]: a-d con 4 decimales, tx y ty con 2. La matriz k es mats[6k .. 6k+5].",
+      "type": "array",
+      "items": { "type": "number" }
+    },
+    "cxs": {
+      "description": "Transformaciones de color únicas del fichero.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/cx" }
+    },
+    "places": {
+      "description": "Colocaciones únicas del fichero; m, mf, ml y cx son índices en mats y cxs.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/placement" }
+    },
+    "poses": {
+      "description": "Frames únicos: índices en places en orden de pintado.",
+      "type": "array",
+      "items": { "type": "array", "items": { "$ref": "#/$defs/tableIndex" } }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "parts" } } },
+      "then": {
+        "properties": {
+          "anims": { "additionalProperties": { "$ref": "#/$defs/partsAnim" } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "baked" } } },
+      "then": {
+        "properties": {
+          "parts": { "maxProperties": 0 },
+          "subs": { "maxProperties": 0 },
+          "mats": { "maxItems": 0 },
+          "cxs": { "maxItems": 0 },
+          "places": { "maxItems": 0 },
+          "poses": { "maxItems": 0 },
+          "anims": { "additionalProperties": { "$ref": "#/$defs/bakedAnim" } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "special": { "const": false } } },
+      "then": {
+        "properties": { "specialReasons": { "maxItems": 0 } }
+      },
+      "else": {
+        "required": ["specialReasons"],
+        "properties": { "specialReasons": { "minItems": 1 } }
+      }
+    }
+  ],
+  "$defs": {
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "specialReason": {
+      "enum": [
+        "opaqueCondition",
+        "computedGoto",
+        "pathLimit",
+        "clipAction",
+        "script",
+        "zoneVariable",
+        "nonLiteralSound"
+      ]
+    },
+    "tableIndex": { "type": "integer", "minimum": 0 },
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number" }
+    },
+    "bounds": {
+      "description": "[xMin, xMax, yMin, yMax] en px de Flash",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number" }
+    },
+    "cx": {
+      "description": "Transformación de color compuesta hasta la raíz de la línea de tiempo: canal' = canal * mul + add (RGBA). mul es factor (1 = identidad), add en unidades de canal. Las colocaciones la citan por índice en cxs y la omiten si es identidad.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mul", "add"],
+      "properties": {
+        "mul": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "number" }
+        },
+        "add": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "integer", "minimum": -255, "maximum": 255 }
+        }
+      }
+    },
+    "pieceTex": { "type": "string", "pattern": "^p[0-9]+(r[0-9]+)?$" },
+    "maskTex": { "type": "string", "pattern": "^p[0-9]+(r[0-9]+)?m$" },
+    "zone": { "enum": [1, 2, 3] },
+    "texRes": {
+      "description": "Resolución de la textura respecto a la escala 2 del atlas (revisión T8): se rasterizó a escala 2 * res y el runtime escala el sprite por 1 / res.",
+      "enum": [1.5, 2, 2.5, 3, 3.5, 4]
+    },
+    "zoneSource": { "enum": ["self", "mount"] },
+    "plainPiece": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tex"],
+      "properties": {
+        "tex": { "$ref": "#/$defs/pieceTex" },
+        "res": { "$ref": "#/$defs/texRes" }
+      }
+    },
+    "zonedPiece": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tex", "mask", "zone", "zoneSource"],
+      "properties": {
+        "tex": { "$ref": "#/$defs/pieceTex" },
+        "mask": { "$ref": "#/$defs/maskTex" },
+        "zone": { "$ref": "#/$defs/zone" },
+        "zoneSource": { "$ref": "#/$defs/zoneSource" },
+        "res": { "$ref": "#/$defs/texRes" }
+      }
+    },
+    "hole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accessorySlot", "side"],
+      "properties": {
+        "accessorySlot": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "side": { "type": "string", "pattern": "^[A-Z]+$" },
+        "hide": { "type": "string", "minLength": 1 },
+        "fix": { "const": true }
+      }
+    },
+    "chevauchorAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chevauchor"],
+      "properties": { "chevauchor": { "const": true } }
+    },
+    "carriedAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["carried"],
+      "properties": { "carried": { "const": true } }
+    },
+    "depthPath": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*$" },
+    "partKey": {
+      "type": "string",
+      "pattern": "^([0-9]+(r[0-9]+)?(z[123]m?)?|[hck][0-9]+)$"
+    },
+    "piecePlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["d", "part", "m"],
+      "properties": {
+        "d": { "$ref": "#/$defs/depthPath" },
+        "part": { "$ref": "#/$defs/partKey" },
+        "m": { "$ref": "#/$defs/tableIndex" },
+        "cx": { "$ref": "#/$defs/tableIndex" },
+        "clip": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "blend": { "type": "integer", "minimum": 2, "maximum": 14 },
+        "mf": { "$ref": "#/$defs/tableIndex" },
+        "ml": { "$ref": "#/$defs/tableIndex" }
+      }
+    },
+    "subPlacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["d", "sub", "i", "m"],
+      "properties": {
+        "d": { "$ref": "#/$defs/depthPath" },
+        "sub": { "type": "string", "pattern": "^[0-9]+$" },
+        "i": { "type": "integer", "minimum": 0 },
+        "m": { "$ref": "#/$defs/tableIndex" },
+        "cx": { "$ref": "#/$defs/tableIndex" },
+        "clip": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "blend": { "type": "integer", "minimum": 2, "maximum": 14 },
+        "name": { "type": "string", "minLength": 1 },
+        "zone": { "$ref": "#/$defs/zone" },
+        "zoneSource": { "$ref": "#/$defs/zoneSource" }
+      },
+      "dependentRequired": {
+        "zone": ["zoneSource"],
+        "zoneSource": ["zone"]
+      }
+    },
+    "placement": {
+      "oneOf": [
+        { "$ref": "#/$defs/piecePlacement" },
+        { "$ref": "#/$defs/subPlacement" }
+      ]
+    },
+    "condAtom": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["k", "eq"],
+          "properties": {
+            "k": { "const": "lastAnim" },
+            "eq": { "type": "string" },
+            "not": { "const": true }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["k", "draw", "n", "op", "v"],
+          "properties": {
+            "k": { "const": "random" },
+            "draw": { "type": "integer", "minimum": 0 },
+            "n": { "type": "integer", "minimum": 1 },
+            "op": { "enum": ["==", "<", ">"] },
+            "v": { "type": "number" },
+            "not": { "const": true }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["k"],
+          "properties": {
+            "k": { "const": "opaque" },
+            "not": { "const": true }
+          }
+        }
+      ]
+    },
+    "cond": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/condAtom" }
+    },
+    "frameIndex": { "type": "integer", "minimum": 0 },
+    "soundEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["f", "type", "id"],
+      "properties": {
+        "f": { "$ref": "#/$defs/frameIndex" },
+        "type": { "const": "sound" },
+        "id": { "type": "string", "minLength": 1 },
+        "cond": { "$ref": "#/$defs/cond" }
+      }
+    },
+    "endEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["f", "type"],
+      "properties": {
+        "f": { "$ref": "#/$defs/frameIndex" },
+        "type": { "const": "end" },
+        "cond": { "$ref": "#/$defs/cond" }
+      }
+    },
+    "animEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["f", "type", "name"],
+      "properties": {
+        "f": { "$ref": "#/$defs/frameIndex" },
+        "type": { "const": "anim" },
+        "name": { "type": "string", "minLength": 1, "pattern": "^[^A-Z]+$" },
+        "cond": { "$ref": "#/$defs/cond" }
+      }
+    },
+    "gotoEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["f", "type", "frame", "play"],
+      "properties": {
+        "f": { "$ref": "#/$defs/frameIndex" },
+        "type": { "const": "goto" },
+        "frame": { "$ref": "#/$defs/frameIndex" },
+        "label": { "type": "string", "minLength": 1 },
+        "play": { "type": "boolean" },
+        "span": { "type": "integer", "minimum": 2 },
+        "draw": { "type": "integer", "minimum": 0 },
+        "cond": { "$ref": "#/$defs/cond" }
+      },
+      "dependentRequired": {
+        "span": ["draw"],
+        "draw": ["span"]
+      }
+    },
+    "stopEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["f", "type"],
+      "properties": {
+        "f": { "$ref": "#/$defs/frameIndex" },
+        "type": { "const": "stop" },
+        "cond": { "$ref": "#/$defs/cond" }
+      }
+    },
+    "playEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["f", "type"],
+      "properties": {
+        "f": { "$ref": "#/$defs/frameIndex" },
+        "type": { "const": "play" },
+        "cond": { "$ref": "#/$defs/cond" }
+      }
+    },
+    "timelineEvent": {
+      "oneOf": [
+        { "$ref": "#/$defs/soundEvent" },
+        { "$ref": "#/$defs/endEvent" },
+        { "$ref": "#/$defs/animEvent" },
+        { "$ref": "#/$defs/gotoEvent" },
+        { "$ref": "#/$defs/stopEvent" },
+        { "$ref": "#/$defs/playEvent" }
+      ]
+    },
+    "bakedEvent": {
+      "description": "Evento de un tick grabado: sin cond, goto, stop ni play.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["f", "type", "id"],
+          "properties": {
+            "f": { "$ref": "#/$defs/frameIndex" },
+            "type": { "const": "sound" },
+            "id": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["f", "type"],
+          "properties": {
+            "f": { "$ref": "#/$defs/frameIndex" },
+            "type": { "const": "end" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["f", "type", "name"],
+          "properties": {
+            "f": { "$ref": "#/$defs/frameIndex" },
+            "type": { "const": "anim" },
+            "name": { "type": "string", "minLength": 1, "pattern": "^[^A-Z]+$" }
+          }
+        }
+      ]
+    },
+    "loops": {
+      "description": "Etiqueta de frame -> índice (0-based), solo las de índice < frames.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/frameIndex" }
+    },
+    "partsTimelineCore": {
+      "type": "object",
+      "required": [
+        "frames",
+        "deadFrames",
+        "loops",
+        "boundsPx",
+        "events",
+        "track"
+      ],
+      "properties": {
+        "frames": { "type": "integer", "minimum": 1 },
+        "deadFrames": { "type": "integer", "minimum": 0 },
+        "loops": { "$ref": "#/$defs/loops" },
+        "boundsPx": { "$ref": "#/$defs/bounds" },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/timelineEvent" }
+        },
+        "track": {
+          "description": "track[f] = índice en poses del frame f",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/tableIndex" }
+        }
+      }
+    },
+    "subTimeline": {
+      "$ref": "#/$defs/partsTimelineCore",
+      "unevaluatedProperties": false
+    },
+    "partsAnim": {
+      "$ref": "#/$defs/partsTimelineCore",
+      "required": ["next"],
+      "properties": {
+        "next": { "type": ["string", "null"], "pattern": "^[^A-Z]+$" }
+      },
+      "unevaluatedProperties": false
+    },
+    "bakedFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tex", "origin"],
+      "properties": {
+        "tex": { "type": "string", "pattern": "^f[0-9]+$" },
+        "origin": { "$ref": "#/$defs/point" }
+      }
+    },
+    "bakedAnim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frames",
+        "loopFrom",
+        "loops",
+        "next",
+        "boundsPx",
+        "events",
+        "bakedFrames"
+      ],
+      "properties": {
+        "frames": { "type": "integer", "minimum": 1 },
+        "loopFrom": {
+          "oneOf": [{ "$ref": "#/$defs/frameIndex" }, { "type": "null" }]
+        },
+        "loops": { "$ref": "#/$defs/loops" },
+        "next": { "type": ["string", "null"], "pattern": "^[^A-Z]+$" },
+        "boundsPx": { "$ref": "#/$defs/bounds" },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/bakedEvent" }
+        },
+        "bakedFrames": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/bakedFrame" }
+        }
+      }
+    }
+  }
+}

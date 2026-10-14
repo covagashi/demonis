@@ -1,0 +1,1472 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Guide avancé du loader et exemples XML complets à copier."><title>Personnaliser le Menu Admin — Demonis</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../assets/extension.css?v=1.3.7.1"><link rel="stylesheet" href="../assets/video-docs.css?v=1.4.0.1"><link rel="stylesheet" href="../assets/docs-guide.css?v=20260904"><script src="../assets/demonis-layout.js?v=1.8.10" defer></script><script src="docs-index.js?v=20260906-frigost-1810" defer></script><script src="../assets/docs.js?v=20260904" defer></script><style>
+.menu-admin-intro{display:grid;gap:14px;margin:16px 0}
+.menu-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0}
+.menu-admin-card{border:1px solid rgba(127,127,127,.28);border-radius:12px;padding:14px;background:rgba(127,127,127,.06)}
+.menu-admin-card h4{margin:0 0 8px}
+.menu-admin-code-card{position:relative;margin:14px 0 18px}
+.menu-admin-code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid rgba(127,127,127,.28);border-bottom:0;border-radius:10px 10px 0 0;background:rgba(127,127,127,.08)}
+.menu-admin-code-head strong{font-size:.95rem}
+.menu-admin-copy{appearance:none;border:1px solid rgba(127,127,127,.36);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;background:transparent;color:inherit}
+.menu-admin-copy:hover{background:rgba(127,127,127,.12)}
+.menu-admin-code-card pre{margin:0;max-height:520px;overflow:auto;border-radius:0 0 10px 10px}
+.menu-admin-code-card code{display:block;min-width:max-content}
+.menu-admin-xml details{margin:12px 0;border:1px solid rgba(127,127,127,.28);border-radius:12px;overflow:hidden}
+.menu-admin-xml summary{cursor:pointer;padding:12px 14px;font-weight:700;background:rgba(127,127,127,.06)}
+.menu-admin-xml details .menu-admin-code-card{margin:0}
+.menu-admin-xml details .menu-admin-code-head{border-left:0;border-right:0;border-radius:0}
+.menu-admin-xml details pre{border-radius:0;border-left:0;border-right:0;border-bottom:0;max-height:680px}
+.menu-admin-note{font-size:.95rem}
+.menu-admin-figure{margin:18px 0 22px;border:1px solid rgba(127,127,127,.22);border-radius:14px;padding:12px;background:rgba(127,127,127,.04)}
+.menu-admin-figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(127,127,127,.18);background:#111}
+.menu-admin-figure figcaption{margin-top:10px;font-size:.95rem;line-height:1.55;color:inherit;opacity:.92}
+.menu-admin-figure-grid{display:grid;gap:18px}
+@media (min-width:1100px){.menu-admin-figure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.menu-admin-code-head{align-items:flex-start;flex-direction:column}.menu-admin-copy{width:100%}}
+
+
+.docs td, .docs th { overflow-wrap: anywhere; }
+.docs-toolbar .version-pill { white-space: normal; }
+@media (max-width: 900px) { .docs section { scroll-margin-top: 120px; } }
+</style><script src="../assets/docs-copy.js?v=20260904" defer></script></head>
+<body class="documentation" data-doc-page="menu-admin"><a class="skip-link" href="#guide-content">Aller au contenu</a><header class="site-hero"><div class="hero-inner"><p class="eyebrow">DEMONIS 1.8.10 · DOFUS RETRO 1.43.7</p><h1>Personnaliser le Menu Admin</h1><p>Guide avancé du loader et exemples XML complets à copier.</p></div></header><nav class="topnav demonis-main-nav" data-demonis-main-nav data-demonis-active="docs" data-demonis-accounts-href="/accounts" aria-label="Administration Demonis"></nav><nav class="doc-categories" aria-label="Guides de documentation"><a href="index.html">Accueil</a><a href="utilisation.html">Jouer</a><a href="administration.html">Administrer</a><a href="creation.html">Créer du contenu</a><a href="technique.html">Technique</a><a href="maintenance.html">Maintenir</a><a href="videos.html">Vidéos</a><a href="historique.html">Historique</a></nav>
+<main class="docs doc-shell"><aside class="doc-sidebar"><details open><summary>Sommaire du guide</summary><nav aria-label="Sommaire local"><h2>Dans ce guide</h2><a href="#menu-admin-loader">Personnaliser le Menu Admin du loader 1.43.7</a></nav></details><p class="doc-review">Relu le 06/09/2026<br>Jeu : 1.8.10</p><a href="index.html#plan-complet">Voir tout le sommaire</a></aside><div class="doc-main"><div class="doc-search"><label for="docSearch">Rechercher dans tous les guides</label><div class="doc-search-row"><input id="docSearch" type="search" autocomplete="off" placeholder="Ex. : zaap, sauvegarde, haut fait…" aria-controls="docResults"><button type="button" id="docReset" hidden>Effacer</button></div><label class="doc-history-option"><input type="checkbox" id="docHistory"> Inclure l'historique technique</label><p id="docSearchStatus" role="status" aria-live="polite"></p></div><div id="docResults" hidden></div><article class="docs-card" id="guide-content" tabindex="-1"><section id="menu-admin-loader" data-doc-section>
+<h2>Personnaliser le Menu Admin du loader 1.43.7</h2><div class="callout"><strong>Dimensionnement 1.8.38 :</strong> la création et les styles nommés de 1.8.37 restent utilisés. Les libellés admin sont mesurés avec leur police finale dans un TextField (Arial 10, gras pour les catégories), puis les lignes sont disposées : largeur de texte 260, marges latérales 8, hauteur au moins 22, augmentée pour les libellés longs. Cela remplace le Label dont le style différé et l’ellipse invalidaient les mesures. Le fond de survol conserve les callbacks natifs. Cette adaptation ne touche que <code>DemonisAdminPopup1837</code>, pas les menus joueurs. Source complémentaire : <code>00-kit/patches/Client-Heroes-Progress-v1.8.38/sources/fixes.as</code> (drawItem / arrangeItem). Pour modifier la palette, conserver setStyle et le passage au constructeur décrits ci-dessous ; pour les dimensions, modifier le correctif 1.8.38 et recompiler depuis le checkpoint actif. Vérifier les longues entrées et les sous-menus sans exécuter de commande destructive.</div><div class="callout"><strong>Méthode corrigée en Demonis 1.8.37 :</strong> enregistrer les styles avec <code>ank.gapi.styles.StylesManager.setStyle</code>, puis fournir <code>DemonisAdminPopup1837</code> au constructeur <code>ank.gapi.Gapi.createPopupMenu(style, bIsAdmin)</code> lorsque <code>bIsAdmin</code> vaut vrai. Appliquer un style après construction dans <code>AdminManager</code> ne colore pas correctement les éléments déjà créés : l’approche 1.8.36 a été remplacée. Source : <code>00-kit/patches/Client-Team-Fixes-v1.8.37/sources/fixes.as</code>. Fond beige #D5CAAD, texte brun #514C3B, en-têtes orange-brun et sélection orange ; libellés Arial non incorporés. Le rendu d’un menu racine natif a été contrôlé dans Flash. Commandes XML et permissions inchangées ; vérifier également vos sous-menus en jeu. Recompiler additivement les loaders actuels, ne pas réinstaller un ancien loader. Les exemples historiques ci-dessous ne doivent pas écraser cette palette.</div>
+
+<div class="menu-admin-intro">
+<p>Ce guide reprend et remet en forme la documentation fournie pour transformer le menu d’administration du client 1.43.7 en menu hiérarchisé, coloré et multilingue. Le principe repose sur trois éléments : un <strong>PopupMenu personnalisé</strong> dans <code>AdminManager.as</code>, un <strong>style dédié</strong> dans <code>DofusStylePackage.as</code> et un <strong>fichier XML de commandes</strong> sélectionné depuis <code>Constants.as</code>.</p>
+<div class="callout"><strong>Périmètre de la source :</strong> le tutoriel d’origine indique un <code>loader.swf</code> 1.43.7 désobfusqué et un menu XML conçu pour Starloco-Fun. Dans Demonis, valider les commandes administrateur réellement disponibles côté serveur avant de considérer le menu comme compatible à 100 %.</div>
+<div class="callout"><strong>Avant toute modification :</strong> conserver une copie du <code>loader.swf</code> fonctionnel et enregistrer/exporter le SWF après chaque changement dans JPEXS/FFDec.</div>
+</div>
+
+<figure class="menu-admin-figure">
+  <img src="../assets/images/menu-admin-apercu.png" alt="Aperçu du menu admin coloré en plusieurs langues" loading="lazy">
+  <figcaption><strong>Aperçu général du rendu.</strong> Cette capture illustre le principe du tutoriel&nbsp;: un même menu d’administration peut être décliné avec une palette personnalisée et des libellés traduits, ici en français, portugais et espagnol.</figcaption>
+</figure>
+
+<h3>1. Modifier <code>AdminManager.as</code></h3>
+<p>Ouvrir :</p>
+<pre>scripts/__Packages/dofus/managers/AdminManager.as</pre>
+<p>Dans la fonction <code>createPopupMenu</code>, remplacer la création du menu sans style par la variante utilisant <code>CustomAdminPopupMenu</code>.</p>
+<div class="menu-admin-code-card">
+  <div class="menu-admin-code-head"><strong>Avant</strong><button type="button" class="menu-admin-copy" data-copy-code>Copier le code</button></div>
+  <pre><code class="language-actionscript">var _loc4_ = this.api.ui.createPopupMenu(undefined,true);</code></pre>
+</div>
+<div class="menu-admin-code-card">
+  <div class="menu-admin-code-head"><strong>Après</strong><button type="button" class="menu-admin-copy" data-copy-code>Copier le code</button></div>
+  <pre><code class="language-actionscript">var _loc4_ = this.api.ui.createPopupMenu("CustomAdminPopupMenu",true);</code></pre>
+</div>
+<figure class="menu-admin-figure">
+  <img src="../assets/images/menu-admin-etape-adminmanager.png" alt="Capture de JPEXS montrant la modification de AdminManager.as" loading="lazy">
+  <figcaption><strong>Repérage dans JPEXS / FFDec.</strong> La capture montre l’arborescence <code>dofus.managers</code>, la classe <code>AdminManager</code> ouverte et la ligne modifiée dans <code>createPopupMenu</code>. Elle rappelle également qu’il faut enregistrer le fichier SWF après édition.</figcaption>
+</figure>
+
+<h3>2. Déclarer le style du menu</h3>
+<p>Ouvrir :</p>
+<pre>scripts/__Packages/dofus/graphics/gapi/styles/DofusStylePackage.as</pre>
+<p>Ajouter l’une des palettes suivantes parmi les déclarations de styles. Les deux variantes utilisent les mêmes styles de libellés ; seule la couleur de sélection et la couleur du texte actif changent.</p>
+
+<h4>Palette bleutée</h4>
+<div class="menu-admin-code-card">
+  <div class="menu-admin-code-head"><strong>DofusStylePackage.as — palette bleutée</strong><button type="button" class="menu-admin-copy" data-copy-code>Copier le code</button></div>
+  <pre><code class="language-actionscript">static var CustomAdminStaticLabel = {labelfont:"Font3",labelembedfonts:true,labelalign:"left",labelsize:8,labelcolor:6749952,labelbold:false,labelitalic:false};
+static var CustomAdminEnabledLabel = {labelfont:"Font3",labelembedfonts:true,labelalign:"left",labelsize:8,labelcolor:52945,labelbold:false,labelitalic:false};
+static var CustomAdminDisabledLabel = {labelfont:"Font3",labelembedfonts:true,labelalign:"left",labelsize:8,labelcolor:255,labelbold:false,labelitalic:false};
+static var CustomAdminPopupMenu = {bordercolor:16777215,backgroundcolor:0,foregroundcolor:14012330,itembgcolor:3355443,itemovercolor:1710618,itemstaticbgcolor:0,labelstaticstyle:"CustomAdminStaticLabel",labelenabledstyle:"CustomAdminEnabledLabel",labeldisabledstyle:"CustomAdminDisabledLabel"};</code></pre>
+</div>
+
+<h4>Palette jaune</h4>
+<div class="menu-admin-code-card">
+  <div class="menu-admin-code-head"><strong>DofusStylePackage.as — palette jaune</strong><button type="button" class="menu-admin-copy" data-copy-code>Copier le code</button></div>
+  <pre><code class="language-actionscript">static var CustomAdminStaticLabel = {labelfont:"Font3",labelembedfonts:true,labelalign:"left",labelsize:8,labelcolor:6749952,labelbold:false,labelitalic:false};
+static var CustomAdminEnabledLabel = {labelfont:"Font3",labelembedfonts:true,labelalign:"left",labelsize:8,labelcolor:16776064,labelbold:false,labelitalic:false};
+static var CustomAdminDisabledLabel = {labelfont:"Font3",labelembedfonts:true,labelalign:"left",labelsize:8,labelcolor:255,labelbold:false,labelitalic:false};
+static var CustomAdminPopupMenu = {bordercolor:16777215,backgroundcolor:0,foregroundcolor:14012330,itembgcolor:3355443,itemovercolor:4210752,itemstaticbgcolor:0,labelstaticstyle:"CustomAdminStaticLabel",labelenabledstyle:"CustomAdminEnabledLabel",labeldisabledstyle:"CustomAdminDisabledLabel"};</code></pre>
+</div>
+
+<h4>Valeurs de couleur</h4>
+<p>Les couleurs ActionScript sont enregistrées ici sous forme d’entiers décimaux. La table ci-dessous recalcule leur équivalent hexadécimal à partir des valeurs réellement utilisées dans le code.</p>
+<table>
+<thead><tr><th>Décimal</th><th>Hexadécimal</th><th>Usage dans les exemples</th></tr></thead>
+<tbody>
+<tr><td><code>16777215</code></td><td><code>#FFFFFF</code></td><td>Bordure blanche</td></tr>
+<tr><td><code>6749952</code></td><td><code>#66FF00</code></td><td>Libellé statique</td></tr>
+<tr><td><code>52945</code></td><td><code>#00CED1</code></td><td>Libellé actif de la palette bleutée</td></tr>
+<tr><td><code>16776064</code></td><td><code>#FFFB80</code></td><td>Libellé actif de la palette jaune</td></tr>
+<tr><td><code>255</code></td><td><code>#0000FF</code></td><td>Libellé désactivé</td></tr>
+<tr><td><code>3355443</code></td><td><code>#333333</code></td><td>Fond d’un élément</td></tr>
+<tr><td><code>1710618</code></td><td><code>#1A1A1A</code></td><td>Survol de la palette bleutée</td></tr>
+<tr><td><code>4210752</code></td><td><code>#404040</code></td><td>Survol de la palette jaune</td></tr>
+<tr><td><code>14012330</code></td><td><code>#D5CFAA</code></td><td>Couleur de premier plan</td></tr>
+</tbody>
+</table>
+<div class="callout menu-admin-note"><strong>Correction de relecture :</strong> le document d’origine associait <code>16737792</code> à <code>0xFF9900</code> et <code>5327420</code> à <code>0x51423C</code>. Ces deux conversions ne correspondent pas aux valeurs décimales indiquées : <code>16737792 = #FF6600</code>, <code>#FF9900 = 16750848</code>, <code>5327420 = #514A3C</code> et <code>#51423C = 5325372</code>.</div>
+<figure class="menu-admin-figure">
+  <img src="../assets/images/menu-admin-etape-style.png" alt="Capture de JPEXS montrant les styles CustomAdmin dans DofusStylePackage.as" loading="lazy">
+  <figcaption><strong>Ajout des styles dans <code>DofusStylePackage.as</code>.</strong> Cette vue met en évidence l’emplacement de la classe <code>DofusStylePackage</code> dans l’arborescence et la zone où insérer les déclarations <code>CustomAdminStaticLabel</code>, <code>CustomAdminEnabledLabel</code>, <code>CustomAdminDisabledLabel</code> et <code>CustomAdminPopupMenu</code>.</figcaption>
+</figure>
+
+<h3>3. Choisir la langue du menu dans <code>Constants.as</code></h3>
+<p>Ouvrir :</p>
+<pre>scripts/__Packages/dofus/Constants.as</pre>
+<p>Pour utiliser la version française, définir les deux chemins sur le même fichier :</p>
+<div class="menu-admin-code-card">
+  <div class="menu-admin-code-head"><strong>Constants.as — français</strong><button type="button" class="menu-admin-copy" data-copy-code>Copier le code</button></div>
+  <pre><code class="language-actionscript">static var XML_ADMIN_MENU_PATH = "onesv_menu_fr.xml";
+static var XML_ADMIN_RIGHT_CLICK_MENU_PATH = "onesv_menu_fr.xml";</code></pre>
+</div>
+<p>Les trois variantes fournies sont <code>onesv_menu_fr.xml</code>, <code>onesv_menu_es.xml</code> et <code>onesv_menu_pt.xml</code>. Le document source ne précise pas le répertoire physique exact dans lequel le loader attend ces XML : conserver le mécanisme de chargement déjà utilisé par votre client 1.43.7 et vérifier le chemin réellement résolu avant déploiement.</p>
+<figure class="menu-admin-figure">
+  <img src="../assets/images/menu-admin-etape-constants.png" alt="Capture de JPEXS montrant la configuration des chemins XML dans Constants.as" loading="lazy">
+  <figcaption><strong>Sélection du fichier XML dans <code>Constants.as</code>.</strong> La capture met en avant les deux constantes <code>XML_ADMIN_MENU_PATH</code> et <code>XML_ADMIN_RIGHT_CLICK_MENU_PATH</code>. Il suffit d’y renseigner le fichier souhaité, par exemple <code>onesv_menu_fr.xml</code>, <code>onesv_menu_es.xml</code> ou <code>onesv_menu_pt.xml</code>.</figcaption>
+</figure>
+
+<h3>4. Comprendre et personnaliser la structure XML</h3>
+<div class="menu-admin-grid">
+<div class="menu-admin-card"><h4><code>static</code></h4><p>Affiche un séparateur ou une information non interactive.</p></div>
+<div class="menu-admin-card"><h4><code>menu</code></h4><p>Crée un menu ou un sous-menu contenant d’autres entrées.</p></div>
+<div class="menu-admin-card"><h4><code>sendCommand</code></h4><p>Envoie la commande administrateur définie dans l’attribut <code>command</code>.</p></div>
+<div class="menu-admin-card"><h4><code>sendChat</code></h4><p>Envoie le texte configuré par le menu via le mécanisme prévu par le loader.</p></div>
+<div class="menu-admin-card"><h4><code>loadXML</code> / <code>summoner</code></h4><p>Ces types sont présents dans les fichiers fournis, mais leur comportement exact n’est pas décrit dans la documentation source. Leur prise en charge dépend donc du loader utilisé.</p></div>
+</div>
+
+<p>Les variables visibles dans les menus fournis sont :</p>
+<table>
+<thead><tr><th>Variable</th><th>Valeur affichée d’après le menu fourni</th></tr></thead>
+<tbody>
+<tr><td><code>%p</code></td><td>Nom du joueur ciblé</td></tr>
+<tr><td><code>%g</code></td><td>Nom de la guilde</td></tr>
+<tr><td><code>%m</code></td><td>ID de la map</td></tr>
+<tr><td><code>%c</code></td><td>ID de la cellule</td></tr>
+<tr><td><code>%d</code></td><td>Date</td></tr>
+<tr><td><code>%h</code></td><td>Heure</td></tr>
+<tr><td><code>%n</code></td><td>Nom de l’administrateur connecté</td></tr>
+<tr><td><code>%v</code></td><td>Informations de version</td></tr>
+</tbody>
+</table>
+
+<p>Exemple minimal de personnalisation :</p>
+<div class="menu-admin-code-card">
+  <div class="menu-admin-code-head"><strong>Exemple XML</strong><button type="button" class="menu-admin-copy" data-copy-code>Copier le code</button></div>
+  <pre><code class="language-xml">&lt;item type="static" label="-- MODÉRATION --" /&gt;
+&lt;item type="sendCommand" label="Expulser le joueur" command="KICK %p" /&gt;
+&lt;item type="sendCommand" label="Envoyer en prison" command="TP 666 359 %p" /&gt;</code></pre>
+</div>
+<p>Vous pouvez ensuite réorganiser les rubriques, traduire les libellés, ajouter ou retirer des commandes et adapter les couleurs selon le workflow de l’équipe de modération.</p>
+
+<h3>5. XML complets intégrés à la documentation</h3>
+<p>Les fichiers XML du ZIP ne sont pas ajoutés comme pièces séparées. Leur contenu est directement intégré ci-dessous afin de pouvoir le consulter et le copier depuis la documentation.</p>
+<div class="callout menu-admin-note"><strong>Normalisation appliquée avant intégration :</strong> les trois XML fournis contenaient quatre attributs <code>command</code> accolés au guillemet précédent, une balise <code>&lt;/item&gt;</code> surnuméraire avant <code>&lt;/commands&gt;</code> et quatre occurrences de <code>type="sendcommand"</code>. Les blocs ci-dessous corrigent uniquement ces défauts structurels et normalisent la casse en <code>sendCommand</code> ; les commandes, IDs, libellés et valeurs métier restent ceux du pack fourni.</div>
+
+<div class="menu-admin-xml">
+<details open>
+  <summary>Français — <code>onesv_menu_fr.xml</code></summary>
+  <div class="menu-admin-code-card">
+  <div class="menu-admin-code-head"><strong>onesv_menu_fr.xml — contenu complet prêt à copier</strong><button type="button" class="menu-admin-copy" data-copy-code>Copier le code</button></div>
+  <pre><code class="language-xml">&lt;commands&gt;
+  &lt;!--Partie Utile--&gt;
+  &lt;item type="static" label="MENU-COULEUR"/&gt;
+  &lt;item type="loadXML" label="By Onesv.fun"/&gt;
+  &lt;!--Section Informations--&gt;
+  &lt;item type="static" label="Favoris"/&gt;
+  &lt;item type="sendCommand" label="INVISIBLE" command="MORPH 9999 %p"/&gt;
+  &lt;item type="sendCommand" label="VISIBLE" command="MORPH -1 %p"/&gt;
+  &lt;!--Section Informations--&gt;
+  &lt;item type="static" label="Serveur"/&gt;
+  &lt;item type="menu" label="Informations"&gt;
+    &lt;item type="menu" label="Informations Joueur cible"&gt;
+      &lt;item type="static" label="Nom du joueur: %p" command="%p"/&gt;
+      &lt;item type="static" label="Nom de la guilde: %g" command="%g"/&gt;
+      &lt;item type="static" label="MapId: %m" command="%m"/&gt;
+      &lt;item type="static" label="CellId: %c" command="%c"/&gt;
+      &lt;item type="static" label="Date: %d" command="%d"/&gt;
+      &lt;item type="static" label="Heure: %h" command="%h"/&gt;
+      &lt;item type="static" label="MyName: %n" command="%n"/&gt;
+      &lt;item type="static" label="Infos version: %v" command="%v"/&gt;
+    &lt;/item&gt;
+    &lt;item type="sendCommand" label="Informations Serveur" command="infos"/&gt;
+    &lt;item type="sendCommand" label="Informations Map" command="mapinfo"/&gt;
+  &lt;/item&gt;
+  &lt;!--Serveur--&gt;
+  &lt;item type="menu" label="Serveur"&gt;
+    &lt;item type="static" label="Save"/&gt;
+    &lt;item type="sendCommand" label="Sauvegarde du serveur" command="save"/&gt;
+    &lt;item type="sendCommand" label="Bloquer les fights pour tous" command="blockfight 1"/&gt;
+    &lt;item type="sendCommand" label="Restaurer les fights pour tous" command="blockfight 0"/&gt;
+  &lt;/item&gt;
+  &lt;item type="sendChat" label="Signaler sa presence au staff" command="/q El Famoso %p viens de se connecter et vous salue !"/&gt;
+  &lt;item type="sendCommand" label="VOTEZ bande de tchouins" command="A Pensez à voter ! La communauté ne sera que plus grande par la suite."/&gt;
+  &lt;!--Partie Personnalisation et Ajout--&gt;
+  &lt;item type="static" label="Player"/&gt;
+  &lt;item type="sendCommand" label="Soigner le joueur" command="life 100"/&gt;
+  &lt;item type="sendCommand" label="Bloquer les agros" command="noagro %p"/&gt;
+  &lt;item type="menu" label="Les Livio sanctions"&gt;
+    &lt;item type="static" label="Spank"/&gt;
+    &lt;item type="sendCommand" label="Kick" command="kick %p"/&gt;
+    &lt;item type="sendCommand" label="Ban" command="ban %p"/&gt;
+    &lt;item type="sendCommand" label="Ban IP" command="banip %p"/&gt;
+    &lt;item type="static" label="Mute"/&gt;
+    &lt;item type="sendCommand" label="Mute 3mn" command="mute %p 3"/&gt;
+    &lt;item type="sendCommand" label="Mute 5mn" command="mute %p 5"/&gt;
+    &lt;item type="sendCommand" label="Mute 10mn" command="mute %p 10"/&gt;
+    &lt;item type="sendCommand" label="Mute 30mn" command="mute %p 30"/&gt;
+    &lt;item type="sendCommand" label="Mute 1h" command="mute %p 60"/&gt;
+    &lt;item type="sendCommand" label="Mute 2h" command="mute %p 120"/&gt;
+    &lt;item type="sendCommand" label="Mute Inf" command="mute %p 0"/&gt;
+    &lt;item type="static" label="Les jeremy cancel"/&gt;
+    &lt;item type="sendCommand" label="Rendre la parole" command="unmute %p"/&gt;
+    &lt;item type="sendCommand" label="Debannir le joueur" command="deban %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--teleportation--&gt;
+  &lt;item type="menu" label="Teleporter"&gt;
+    &lt;item type="static" label="Teleportation"/&gt;
+    &lt;item type="sendCommand" label="Aller au joueur" command="gon %p"/&gt;
+    &lt;item type="sendCommand" label="Faire venir le joueur" command="ngo %p"/&gt;
+    &lt;item type="sendCommand" label="Marche instantanee" command="walkfast %p"/&gt;
+    &lt;item type="static" label="Zones Officielles"/&gt;
+    &lt;item type="sendCommand" label="Dutty Free" command="TP 10114 163 %p"/&gt;
+    &lt;item type="menu" label="Incarnam"&gt;
+      &lt;item type="sendCommand" label="Temple [1, 3] (10297)" command="TP 10297 229 %p"/&gt;
+      &lt;item type="sendCommand" label="Foret [2, 6] (10349)" command="TP 10349 312 %p"/&gt;
+      &lt;item type="sendCommand" label="Champs [5, 0] (10304)" command="TP 10304 138 %p"/&gt;
+      &lt;item type="sendCommand" label="Lac [6, 4] (10317)" command="TP 10317 195 %p"/&gt;
+      &lt;item type="static" label="Autres"/&gt;
+      &lt;item type="sendCommand" label="Taverne [3, 3] (10354)" command="TP 10354 297 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Otomai"&gt;
+      &lt;item type="sendCommand" label="Ile d'Otomai - Le village Cotier [-46, 18] (10643)" command="TP 10643 269 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Contours de Bonta"&gt;
+      &lt;item type="sendCommand" label="Bonta [-32, -58] (4263)" command="TP 4263 170 %p"/&gt;
+      &lt;item type="sendCommand" label="Villages des brigandins [-18, -26] (6855)" command="TP 6855 253 %p"/&gt;
+      &lt;item type="sendCommand" label="Plaines de Cania - Plaines Rocheuses [-14, -47] (3250)" command="TP 3250 165 %p"/&gt;
+      &lt;item type="sendCommand" label="Plaines de Cania - Massif de Cania [-20, -20] (3022)" command="TP 3022 186 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Montagnes des Koalaks"&gt;
+      &lt;item type="sendCommand" label="Montagnes des Koalaks - Villages des eleveurs [-16, 1] (8785)" command="TP 8785 281 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Contours de Brakmar"&gt;
+      &lt;item type="sendCommand" label="Brakmar [-25, 40] (5295)" command="TP 5295 561 %p"/&gt;
+      &lt;item type="sendCommand" label="Landes de Sidimote [-24, 12]  (4739)" command="TP 4739 354 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Amakna"&gt;
+      &lt;item type="sendCommand" label="La montagne des Craqueleurs [-5, -8] (2191)" command="TP 2191 200 %p"/&gt;
+      &lt;item type="sendCommand" label="Le chateau d'Amakna [3, -5] (9454)" command="TP 9454 268 %p"/&gt;
+      &lt;item type="sendCommand" label="Port de Madrestam [7, -4] (164)" command="TP 164 193 %p"/&gt;
+      &lt;item type="sendCommand" label="Le village [-2, 0] (951)" command="TP 951 156 %p"/&gt;
+      &lt;item type="sendCommand" label="La Milifutaie [5, 7](528)" command="TP 528 186 %p"/&gt;
+      &lt;item type="sendCommand" label="Bord de la foret malefique [-1, 13] (10354)" command="TP 10354 220 %p"/&gt;
+      &lt;item type="sendCommand" label="Porte de Sufokia [10, 22] (10354)" command="TP 1158 340 %p"/&gt;
+      &lt;item type="sendCommand" label="Plaine des scarafeuilles [-1, 24] (1242)" command="TP 1242 323 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Contours d'Astrub"&gt;
+      &lt;item type="sendCommand" label="Astrub - Cite d'Astrub [4, -19] (7411)" command="TP 7411 311 %p"/&gt;
+      &lt;item type="sendCommand" label="Tainelia - Le berceau [1, -32] (6954)" command="TP 6954 268 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Pandala"&gt;
+      &lt;item type="sendCommand" label="Pandala Neutre - Village de Pandala [26, -37] (8037)" command="TP 8037 249 %p"/&gt;
+      &lt;item type="static" label="Villages elementaires"/&gt;
+      &lt;item type="sendCommand" label="Pandala Air - Village d'Aerdala [17, -31] (8163)" command="TP 8163 207 %p"/&gt;
+      &lt;item type="sendCommand" label="Pandala Eau - Village d'Akwadala [23, -22] (8125)" command="TP 8125 358 %p"/&gt;
+      &lt;item type="sendCommand" label="Pandala Terre - Village de Terrdala [30, -38] (8088)" command="TP 8088 221 %p"/&gt;
+      &lt;item type="sendCommand" label="Pandala Feu - Village de Feudala [29, -49] (8437)" command="TP 8437 310 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Ile des Wabbits"&gt;
+      &lt;item type="sendCommand" label="L'ile des Wabbits - Ile des Wabbits [25, -4] (844)" command="TP 844 212 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Ile de Moon"&gt;
+      &lt;item type="sendCommand" label="L'ile de Moon - La plage de Moon [35, 12] (1841)" command="TP 1841 150 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="static" label="Donjons"/&gt;
+    &lt;item type="sendCommand" label="Bouftou Royal (2083)" command="TP 2083 381 %p"/&gt;
+    &lt;item type="sendCommand" label="Wa Wabbit (1774)" command="TP 1774 394 %p"/&gt;
+    &lt;item type="sendCommand" label="Nowel (100020)" command="TP 100020 443 %p"/&gt;
+    &lt;item type="sendCommand" label="Meulou (9648)" command="TP 9648 268 %p"/&gt;
+    &lt;item type="sendCommand" label="Chene Mou (8721)" command="TP 8721 395 %p"/&gt;
+    &lt;item type="sendCommand" label="Bworker (9760)" command="TP 9760 425 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Métier--&gt;
+  &lt;item type="menu" label="Metier"&gt;
+    &lt;item type="menu" label="Apprendre un metier"&gt;
+      &lt;item type="sendCommand" label="Alchimiste" command="LJOB 26 %p"/&gt;
+      &lt;item type="menu" label="Recolte"&gt;
+        &lt;item type="sendCommand" label="Bucheron" command="LJOB 2 %p"/&gt;
+        &lt;item type="sendCommand" label="Mineur" command="LJOB 24 %p"/&gt;
+        &lt;item type="sendCommand" label="Paysan" command="LJOB 28 %p"/&gt;
+        &lt;item type="sendCommand" label="Pecheur" command="LJOB 36 %p"/&gt;
+        &lt;item type="sendCommand" label="Chasseur" command="LJOB 41 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Craft"&gt;
+        &lt;item type="sendCommand" label="Boulanger" command="LJOB 25 %p"/&gt;
+        &lt;item type="sendCommand" label="Boucher" command="LJOB 56 %p"/&gt;
+        &lt;item type="sendCommand" label="Poissonnier" command="LJOB 58 %p"/&gt;
+        &lt;item type="static" label="Equipement"/&gt;
+        &lt;item type="sendCommand" label="Cordonnier" command="LJOB 15 %p"/&gt;
+        &lt;item type="sendCommand" label="Bijoutier" command="LJOB 16 %p"/&gt;
+        &lt;item type="sendCommand" label="Tailleur" command="LJOB 27 %p"/&gt;
+        &lt;item type="static" label="Autre"/&gt;
+        &lt;item type="sendCommand" label="Bricoleur" command="LJOB 65 %p"/&gt;
+        &lt;item type="static" label="Forgeur"/&gt;
+        &lt;item type="sendCommand" label="Epee" command="LJOB 11 %p"/&gt;
+        &lt;item type="sendCommand" label="Marteau" command="LJOB 14 %p"/&gt;
+        &lt;item type="sendCommand" label="Dague" command="LJOB 17 %p"/&gt;
+        &lt;item type="sendCommand" label="Pelle" command="LJOB 20 %p"/&gt;
+        &lt;item type="sendCommand" label="Hache" command="LJOB 31 %p"/&gt;
+        &lt;item type="static" label="Tailleur"/&gt;
+        &lt;item type="sendCommand" label="Arc" command="LJOB 13 %p"/&gt;
+        &lt;item type="sendCommand" label="Baton" command="LJOB 18 %p"/&gt;
+        &lt;item type="sendCommand" label="Baguette" command="LJOB 19 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="ForgeMagie"&gt;
+        &lt;item type="static" label="Equipement"/&gt;
+        &lt;item type="sendCommand" label="Cordomage" command="LJOB 62 %p"/&gt;
+        &lt;item type="sendCommand" label="Joaillomage" command="LJOB 63 %p"/&gt;
+        &lt;item type="sendCommand" label="Costumage " command="LJOB 64 %p"/&gt;
+        &lt;item type="static" label="Forgemage"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Dague" command="LJOB 43 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage d'Epee " command="LJOB 44 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Marteau" command="LJOB 45 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Pelle" command="LJOB 46 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Hache" command="LJOB 47 %p"/&gt;
+        &lt;item type="static" label="Sculptemage"/&gt;
+        &lt;item type="sendCommand" label="Sculptemage d'Arc" command="LJOB 48 %p"/&gt;
+        &lt;item type="sendCommand" label="Sculptemage de Baguette" command="LJOB 49 %p"/&gt;
+        &lt;item type="sendCommand" label="Sculptemage de Baton" command="LJOB 50 %p"/&gt;
+      &lt;/item&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Supprimer un metier"&gt;
+      &lt;item type="sendCommand" label="Alchimiste" command="Deljob 26 %p"/&gt;
+      &lt;item type="menu" label="Recolte"&gt;
+        &lt;item type="sendCommand" label="Bucheron" command="Deljob 2 %p"/&gt;
+        &lt;item type="sendCommand" label="Mineur" command="Deljob 24 %p"/&gt;
+        &lt;item type="sendCommand" label="Paysan" command="Deljob 28 %p"/&gt;
+        &lt;item type="sendCommand" label="Pecheur" command="Deljob 36 %p"/&gt;
+        &lt;item type="sendCommand" label="Chasseur" command="Deljob 41 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Craft"&gt;
+        &lt;item type="sendCommand" label="Boulanger" command="Deljob 25 %p"/&gt;
+        &lt;item type="sendCommand" label="Boucher" command="Deljob 56 %p"/&gt;
+        &lt;item type="sendCommand" label="Poissonnier" command="Deljob 58 %p"/&gt;
+        &lt;item type="static" label="Equipement"/&gt;
+        &lt;item type="sendCommand" label="Cordonnier" command="Deljob 15 %p"/&gt;
+        &lt;item type="sendCommand" label="Bijoutier" command="Deljob 16 %p"/&gt;
+        &lt;item type="sendCommand" label="Tailleur" command="Deljob 27 %p"/&gt;
+        &lt;item type="static" label="Autre"/&gt;
+        &lt;item type="sendCommand" label="Bricoleur" command="Deljob 65 %p"/&gt;
+        &lt;item type="static" label="Forgeur"/&gt;
+        &lt;item type="sendCommand" label="Epee" command="Deljob 11 %p"/&gt;
+        &lt;item type="sendCommand" label="Marteau" command="Deljob 14 %p"/&gt;
+        &lt;item type="sendCommand" label="Dague" command="Deljob 17 %p"/&gt;
+        &lt;item type="sendCommand" label="Pelle" command="Deljob 20 %p"/&gt;
+        &lt;item type="sendCommand" label="Hache" command="Deljob 31 %p"/&gt;
+        &lt;item type="static" label="Tailleur"/&gt;
+        &lt;item type="sendCommand" label="Arc" command="Deljob 13 %p"/&gt;
+        &lt;item type="sendCommand" label="Baton" command="Deljob 18 %p"/&gt;
+        &lt;item type="sendCommand" label="Baguette" command="Deljob 19 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="ForgeMagie"&gt;
+        &lt;item type="static" label="Equipement"/&gt;
+        &lt;item type="sendCommand" label="Cordomage" command="Deljob 62 %p"/&gt;
+        &lt;item type="sendCommand" label="Joaillomage" command="Deljob 63 %p"/&gt;
+        &lt;item type="sendCommand" label="Costumage " command="Deljob 64 %p"/&gt;
+        &lt;item type="static" label="Forgemage"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Dague" command="Deljob 43 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage d'Epee " command="Deljob 44 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Marteau" command="Deljob 45 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Pelle" command="Deljob 46 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Hache" command="Deljob 47 %p"/&gt;
+        &lt;item type="static" label="Sculptemage"/&gt;
+        &lt;item type="sendCommand" label="Sculptemage d'Arc" command="Deljob 48 %p"/&gt;
+        &lt;item type="sendCommand" label="Sculptemage de Baguette" command="Deljob 49 %p"/&gt;
+        &lt;item type="sendCommand" label="Sculptemage de Baton" command="Deljob 50 %p"/&gt;
+      &lt;/item&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Monter un metier niv100"&gt;
+      &lt;item type="sendCommand" label="Alchimiste" command="xpjob 26 581687 %p"/&gt;
+      &lt;item type="menu" label="Recolte"&gt;
+        &lt;item type="sendCommand" label="Bucheron" command="xpjob 2 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Mineur" command="xpjob 24 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Paysan" command="xpjob 28 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Pecheur" command="xpjob 36 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Chasseur" command="xpjob 41 581687 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Craft"&gt;
+        &lt;item type="sendCommand" label="Boulanger" command="xpjob 25 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Boucher" command="xpjob 56 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Poissonnier" command="xpjob 58 581687 %p"/&gt;
+        &lt;item type="static" label="Equipement"/&gt;
+        &lt;item type="sendCommand" label="Cordonnier" command="xpjob 15 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Bijoutier" command="xpjob 16 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Tailleur" command="xpjob 27 581687 %p"/&gt;
+        &lt;item type="static" label="Autre"/&gt;
+        &lt;item type="sendCommand" label="Bricoleur" command="xpjob 65 581687 %p"/&gt;
+        &lt;item type="static" label="Forgeur"/&gt;
+        &lt;item type="sendCommand" label="Epee" command="xpjob 11 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Marteau" command="xpjob 14 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Dague" command="xpjob 17 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Pelle" command="xpjob 20 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Hache" command="xpjob 31 581687 %p"/&gt;
+        &lt;item type="static" label="Tailleur"/&gt;
+        &lt;item type="sendCommand" label="Arc" command="xpjob 13 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Baton" command="xpjob 18 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Baguette" command="xpjob 19 581687 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="ForgeMagie"&gt;
+        &lt;item type="static" label="Equipement"/&gt;
+        &lt;item type="sendCommand" label="Cordomage" command="xpjob 62 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Joaillomage" command="xpjob 63 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Costumage " command="xpjob 64 581687 %p"/&gt;
+        &lt;item type="static" label="Forgemage"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Dague" command="xpjob 43 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage d'Epee " command="xpjob 44 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Marteau" command="xpjob 45 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Pelle" command="xpjob 46 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forgemage de Hache" command="xpjob 47 581687 %p"/&gt;
+        &lt;item type="static" label="Sculptemage"/&gt;
+        &lt;item type="sendCommand" label="Sculptemage d'Arc" command="xpjob 48 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Sculptemage de Baguette" command="xpjob 49 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Sculptemage de Baton" command="xpjob 50 581687 %p"/&gt;
+      &lt;/item&gt;
+    &lt;/item&gt;
+  &lt;/item&gt;
+  &lt;!--Section Apparence--&gt;
+  &lt;item type="menu" label="MORPH"&gt;
+    &lt;item type="static" label="Morph"/&gt;
+    &lt;item type="sendCommand" label="Gestionnaire de looks" command="morph #look %p"/&gt;
+    &lt;item type="sendCommand" label="Moderateur Lion" command="morph 1010 %p"/&gt;
+    &lt;item type="sendCommand" label="Moderateur Aigle" command="morph 9059 %p"/&gt;
+    &lt;item type="sendCommand" label="Ulgrude" command="morph 8018 %p"/&gt;
+    &lt;item type="sendCommand" label="Ilyzaelle" command="morph 8036 %p"/&gt;
+    &lt;item type="sendCommand" label="Rendre son apparence" command="morph -1 %p"/&gt;
+    &lt;item type="sendCommand" label="Rendre invisible" command="inv %p"/&gt;
+    &lt;item type="static" label="Taille"/&gt;
+    &lt;item type="sendCommand" label="1%" command="size 1 %p"/&gt;
+    &lt;item type="sendCommand" label="25%" command="size 25 %p"/&gt;
+    &lt;item type="sendCommand" label="50%" command="size 50 %p"/&gt;
+    &lt;item type="sendCommand" label="75%" command="size 75 %p"/&gt;
+    &lt;item type="sendCommand" label="100%" command="size 100 %p"/&gt;
+    &lt;item type="sendCommand" label="150%" command="size 150 %p"/&gt;
+    &lt;item type="sendCommand" label="200%" command="size 200 %p"/&gt;
+    &lt;item type="sendCommand" label="500%" command="size 500 %p"/&gt;
+    &lt;item type="sendCommand" label="1000%" command="size 1000 %p"/&gt;
+    &lt;item type="sendCommand" label="5000%" command="size 5000 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Rangs--&gt;
+  &lt;item type="menu" label="Rangs"&gt;
+    &lt;item type="static" label="Faire devenir"/&gt;
+    &lt;item type="sendCommand" label="Joueur normal GM0" command="setgroupe 0 %p"/&gt;
+    &lt;item type="sendCommand" label="Animateur GM1" command="setgroupe 1 %p"/&gt;
+    &lt;item type="sendCommand" label="Moderateur GM2" command="setgroupe 2 %p"/&gt;
+    &lt;item type="sendCommand" label="Maitre de Jeu GM3" command="setgroupe 3 %p"/&gt;
+    &lt;item type="sendCommand" label="Administrateur GM4" command="setgroupe 4 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Ajout/Modifications--&gt;
+  &lt;item type="menu" label="Personnalisation"&gt;
+    &lt;item type="static" label="Ajout de points"/&gt;
+    &lt;item type="sendCommand" label="Parcho Pack" command="item 60038 %p"/&gt;
+    &lt;item type="sendCommand" label="Pts Capital 100" command="capital 100 %p"/&gt;
+    &lt;item type="sendCommand" label="Pts Capital 500" command="Capital 500 %p"/&gt;
+    &lt;item type="sendCommand" label="Pts Capital 5000" command="Capital 5000 %p"/&gt;
+    &lt;item type="sendCommand" label="Pts Capital 10000" command="Capital 10000 %p"/&gt;
+    &lt;item type="sendCommand" label="Pts Sort 100" command="spellpoint 100 %p"/&gt;
+    &lt;item type="static" label="Ajout de niveau"/&gt;
+    &lt;item type="sendCommand" label="Passer Lvl 50" command="level 50 %p"/&gt;
+    &lt;item type="sendCommand" label="Passer Lvl 80" command="level 80 %p"/&gt;
+    &lt;item type="sendCommand" label="Passer Lvl 100" command="level 100 %p"/&gt;
+    &lt;item type="sendCommand" label="Passer Lvl 120" command="level 120 %p"/&gt;
+    &lt;item type="sendCommand" label="Passer Lvl 150" command="level 150 %p"/&gt;
+    &lt;item type="sendCommand" label="Passer Lvl 170" command="level 170 %p"/&gt;
+    &lt;item type="sendCommand" label="Passer Lvl 199" command="level 199 %p"/&gt;
+    &lt;item type="sendCommand" label="Passer Lvl 200" command="level 200 %p"/&gt;
+    &lt;item type="static" label="Apprendre le sort"/&gt;
+    &lt;item type="sendCommand" label="Doom" command="lspell 415 %p"/&gt;
+    &lt;item type="sendCommand" label="Tuerie" command="lspell 411 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Alignement--&gt;
+  &lt;item type="menu" label="Alignement"&gt;
+    &lt;item type="static" label="Devenir"/&gt;
+    &lt;item type="sendCommand" label="Neutre" command="align 0 %p"/&gt;
+    &lt;item type="sendCommand" label="Bontarien" command="align 1 %p"/&gt;
+    &lt;item type="sendCommand" label="Brakmarien" command="align 2 %p"/&gt;
+    &lt;item type="sendCommand" label="Mercenaire" command="align 3 %p"/&gt;
+    &lt;item type="sendCommand" label="Grade 8" command="honor 13000 %p"/&gt;
+    &lt;item type="sendCommand" label="Grade 9" command="honor 16000 %p"/&gt;
+    &lt;item type="sendCommand" label="Grade 10" command="honor 18000 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Creation Objets--&gt;
+  &lt;item type="static" label="Creation Objets"/&gt;
+  &lt;item type="menu" label="Generation d'items"&gt;
+    &lt;item type="sendCommand" label="Jets Parfaits" command="ITEM #item MAX"/&gt;
+    &lt;item type="sendCommand" label="Jets Aleatoires" command="!getitem #item"/&gt;
+    &lt;item type="summoner" label="/ui itemsummoner"/&gt;
+    &lt;item type="sendCommand" label="Gift to" command="Gifts #item %p"/&gt;
+  &lt;/item&gt;
+  &lt;item type="menu" label="Objets de metiers"&gt;
+    &lt;item type="sendCommand" label="Alchimiste" command="item 1473 max %p"/&gt;
+    &lt;item type="menu" label="Recolte"&gt;
+      &lt;item type="sendCommand" label="Bucheron" command="item 454 max %p"/&gt;
+      &lt;item type="sendCommand" label="Mineur" command="item 497 max %p"/&gt;
+      &lt;item type="sendCommand" label="Paysan" command="item 577 max %p"/&gt;
+      &lt;item type="sendCommand" label="Pecheur" command="item 596 max %p"/&gt;
+      &lt;item type="sendCommand" label="Chasseur" command="item 494 max %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Craft"&gt;
+      &lt;item type="sendCommand" label="Boulanger" command="item 492 max %p"/&gt;
+      &lt;item type="sendCommand" label="Boucher" command="item 1645 max %p"/&gt;
+      &lt;item type="sendCommand" label="Poissonnier" command="item 1646 max %p"/&gt;
+      &lt;item type="static" label="Equipement"/&gt;
+      &lt;item type="sendCommand" label="Cordonnier" command="item 579 max %p"/&gt;
+      &lt;item type="sendCommand" label="Bijoutier" command="item 491 max %p"/&gt;
+      &lt;item type="sendCommand" label="Tailleur" command="item 951 max %p"/&gt;
+      &lt;item type="static" label="Autre"/&gt;
+      &lt;item type="sendCommand" label="Bricoleur" command="item 7650 max %p"/&gt;
+      &lt;item type="static" label="Forgeur"/&gt;
+      &lt;item type="sendCommand" label="Epee" command="item 494 max %p"/&gt;
+      &lt;item type="sendCommand" label="Marteau" command="item 493 max %p"/&gt;
+      &lt;item type="sendCommand" label="Dague" command="item 495 max %p"/&gt;
+      &lt;item type="sendCommand" label="Pelle" command="item 496 max %p"/&gt;
+      &lt;item type="sendCommand" label="Hache" command="item 922 max %p"/&gt;
+      &lt;item type="static" label="Tailleur"/&gt;
+      &lt;item type="sendCommand" label="Arc" command="item 500 max %p"/&gt;
+      &lt;item type="sendCommand" label="Baton" command="item 498 max %p"/&gt;
+      &lt;item type="sendCommand" label="Baguette" command="item 499 max %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="ForgeMagie"&gt;
+      &lt;item type="static" label="Equipement"/&gt;
+      &lt;item type="sendCommand" label="Cordomage" command="item 7495 max %p"/&gt;
+      &lt;item type="sendCommand" label="Joaillomage" command="item 7493 max %p"/&gt;
+      &lt;item type="sendCommand" label="Costumage " command="item 7494 max %p"/&gt;
+      &lt;item type="static" label="Forgemage"/&gt;
+      &lt;item type="sendCommand" label="Forgemage de Dague" command="item 1520 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forgemage d'Epee " command="item 1339 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forgemage de Marteau" command="item 1561 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forgemage de Pelle" command="item 1560 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forgemage de Hache" command="item 1562 max %p"/&gt;
+      &lt;item type="static" label="Sculptemage"/&gt;
+      &lt;item type="sendCommand" label="Sculptemage d'Arc" command="item 1563 max %p"/&gt;
+      &lt;item type="sendCommand" label="Sculptemage de Baguette" command="item 1564 max %p"/&gt;
+      &lt;item type="sendCommand" label="Sculptemage de Baton" command="item 1565 max %p"/&gt;
+    &lt;/item&gt;
+  &lt;/item&gt;
+  &lt;item type="static" label="Map / Mobs"/&gt;
+  &lt;!--Section Monstres--&gt;
+  &lt;item type="menu" label="Monstres/Environnement"&gt;
+    &lt;item type="static" label="Faire apparaitre"/&gt;
+    &lt;item type="static" label="Groupe Officiel"/&gt;
+    &lt;item type="sendCommand" label="Abraknyde Ancestral" command="spawn 173,200,240;651,80,92;651,80,92;651,80,92;917,40,48;917,40,48;917,40,48;917,40,48"/&gt;
+    &lt;item type="sendCommand" label="Bandits de Cania" command="spawn 374,100,120;375,100,120;377,100,120"/&gt;
+    &lt;item type="sendCommand" label="Blop Multicolore" command="spawn 1184,100,120;1185,100,120;1186,100,120;1187,100,120;1188,150,170"/&gt;
+    &lt;item type="sendCommand" label="Bworker" command="spawn 478,400,440;488,165,185;488,165,185;488,165,185;479,90,98;479,90,98;484,125,133"/&gt;
+    &lt;item type="sendCommand" label="Crocobulia" command="spawn 854,400,480;862,80,96;862,80,96;855,70,78;858,100,108;878,100,108;879,100,108;905,100,108"/&gt;
+    &lt;item type="sendCommand" label="Chene Mou" command="spawn 257,800,980;258,100,140;260,100,140"/&gt;
+    &lt;item type="sendCommand" label="Dark Vlad" command="spawn 107,120,140;110,25,37;110,25,37;110,25,37;291,40,48;291,40,48;54,32,40;54,32,40"/&gt;
+    &lt;item type="sendCommand" label="Grozilla et Grasmera" command="spawn 865,800,920;866,800,920"/&gt;
+    &lt;item type="sendCommand" label="Kralamour Geant" command="spawn 423,1600,1640"/&gt;
+    &lt;item type="sendCommand" label="Maitre Corbac" command="spawn 289,120,200;819,60,68;820,60,68;824,80,88"/&gt;
+    &lt;item type="sendCommand" label="Maitre Pandore" command="spawn 514,200,200;612,200,240;607,100,100;566,40,52;578,45,53;579,55,55;580,85,85;537,200,240"/&gt;
+    &lt;item type="sendCommand" label="Meulou" command="spawn 232,158,198;159,18,26;159,18,26;102,60,80;102,60,80;287,60,105;287,60,105;301,45,57"/&gt;
+    &lt;item type="sendCommand" label="Minotot" command="spawn 827,400,440;121,125,133;831,100,120;832,100,120;668,40,48;829,50,58;830,30,38;830,30,38"/&gt;
+    &lt;item type="sendCommand" label="Moon" command="spawn 226,200,200"/&gt;
+    &lt;item type="sendCommand" label="Ougah" command="spawn 1159,900,940;1158,149,201;1154,113,169;1157,144,204;1156,152,224;1155,134,190;1153,125,181;1153,125,181"/&gt;
+    &lt;item type="sendCommand" label="Peki Peki" command="spawn 605,800,840"/&gt;
+    &lt;item type="sendCommand" label="Skeunk" command="spawn 780,200,220;677,100,120;673,100,120;675,100,120;681,100,120"/&gt;
+    &lt;item type="sendCommand" label="Sphincter Cell" command="spawn 943,400,440;939,100,140;940,100,140;936,80,100;941,80,100;935,70,110;942,70,110;442,42,58"/&gt;
+    &lt;item type="sendCommand" label="Tynril" command="spawn 1072,200,240;1085,200,240;1086,200,240;1087,200,240"/&gt;
+    &lt;item type="sendCommand" label="Wa Wabbit" command="spawn 180,160,200;181,45,53;181,45,53"/&gt;
+    &lt;item type="static" label="Monstre"/&gt;
+    &lt;item type="sendCommand" label="Roissingue" command="spawn 1057,203,239;1058,1,300;1058,1,300;1058,1,300;1058,1,300;1059,1,200;1059,1,200;1058,1;200"/&gt;
+    &lt;item type="static" label="Interactions"/&gt;
+    &lt;item type="sendCommand" label="Rafraichir les groupes" command="rmobs"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Cellules de combats--&gt;
+  &lt;item type="menu" label="Cellules de combats"&gt;
+    &lt;item type="sendCommand" label="Voir les cellules" command="showfightpos"/&gt;
+    &lt;item type="static" label="Ajouter"/&gt;
+    &lt;item type="sendCommand" label="Plot Equipe Bleu" command="addfightpos 1"/&gt;
+    &lt;item type="sendCommand" label="Plot Equipe Rouge" command="addfightpos 0"/&gt;
+    &lt;item type="static" label="Retirer"/&gt;
+    &lt;item type="sendCommand" label="Plot Equipe Bleu" command="delfightpos 1"/&gt;
+    &lt;item type="sendCommand" label="Plot Equipe Rouge" command="delfightpos 0"/&gt;
+  &lt;/item&gt;
+&lt;/commands&gt;
+</code></pre>
+</div>
+</details>
+<details>
+  <summary>Español — <code>onesv_menu_es.xml</code></summary>
+  <div class="menu-admin-code-card">
+  <div class="menu-admin-code-head"><strong>onesv_menu_es.xml — contenu complet prêt à copier</strong><button type="button" class="menu-admin-copy" data-copy-code>Copier le code</button></div>
+  <pre><code class="language-xml">&lt;commands&gt;
+  &lt;!--Partie Utile--&gt;
+  &lt;item type="static" label="MENU-COLOR"/&gt;
+  &lt;item type="loadXML" label="Por Onesv.fun"/&gt;
+  &lt;!--Section Informations--&gt;
+  &lt;item type="static" label="Favoritos"/&gt;
+  &lt;item type="sendCommand" label="INVISIBLE" command="MORPH 9999 %p"/&gt;
+  &lt;item type="sendCommand" label="VISIBLE" command="MORPH -1 %p"/&gt;
+  &lt;!--Section Informations--&gt;
+  &lt;item type="static" label="Servidor"/&gt;
+  &lt;item type="menu" label="Informacion"&gt;
+    &lt;item type="menu" label="Informacion del Jugador Objetivo"&gt;
+      &lt;item type="static" label="Nombre del jugador: %p" command="%p"/&gt;
+      &lt;item type="static" label="Nombre del gremio: %g" command="%g"/&gt;
+      &lt;item type="static" label="MapId: %m" command="%m"/&gt;
+      &lt;item type="static" label="CellId: %c" command="%c"/&gt;
+      &lt;item type="static" label="Fecha: %d" command="%d"/&gt;
+      &lt;item type="static" label="Hora: %h" command="%h"/&gt;
+      &lt;item type="static" label="Mi Nombre: %n" command="%n"/&gt;
+      &lt;item type="static" label="Info de Version: %v" command="%v"/&gt;
+    &lt;/item&gt;
+    &lt;item type="sendCommand" label="Informacion del Servidor" command="infos"/&gt;
+    &lt;item type="sendCommand" label="Informacion del Mapa" command="mapinfo"/&gt;
+  &lt;/item&gt;
+  &lt;!--Serveur--&gt;
+  &lt;item type="menu" label="Servidor"&gt;
+    &lt;item type="static" label="Guardar"/&gt;
+    &lt;item type="sendCommand" label="Guardado del servidor" command="save"/&gt;
+    &lt;item type="sendCommand" label="Bloquear combates para todos" command="blockfight 1"/&gt;
+    &lt;item type="sendCommand" label="Restaurar combates para todos" command="blockfight 0"/&gt;
+  &lt;/item&gt;
+  &lt;item type="sendChat" label="Informar presencia al staff" command="/q El Famoso %p viens de se connecter et vous salue !"/&gt;
+  &lt;item type="sendCommand" label="A VOTAR panda de inutiles" command="A Pensez à voter ! La communauté ne sera que plus grande par la suite."/&gt;
+  &lt;!--Partie Personnalisation et Ajout--&gt;
+  &lt;item type="static" label="Jugador"/&gt;
+  &lt;item type="sendCommand" label="Curar al jugador" command="life 100"/&gt;
+  &lt;item type="sendCommand" label="Bloquear agresiones" command="noagro %p"/&gt;
+  &lt;item type="menu" label="Sanciones de Livio"&gt;
+    &lt;item type="static" label="Castigos"/&gt;
+    &lt;item type="sendCommand" label="Expulsar" command="kick %p"/&gt;
+    &lt;item type="sendCommand" label="Banear" command="ban %p"/&gt;
+    &lt;item type="sendCommand" label="Banear IP" command="banip %p"/&gt;
+    &lt;item type="static" label="Silenciar"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 3min" command="mute %p 3"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 5min" command="mute %p 5"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 10min" command="mute %p 10"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 30min" command="mute %p 30"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 1h" command="mute %p 60"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 2h" command="mute %p 120"/&gt;
+    &lt;item type="sendCommand" label="Silenciar Infinito" command="mute %p 0"/&gt;
+    &lt;item type="static" label="Anular Sanciones"/&gt;
+    &lt;item type="sendCommand" label="Quitar Silencio" command="unmute %p"/&gt;
+    &lt;item type="sendCommand" label="Desbanear al jugador" command="deban %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--teleportation--&gt;
+  &lt;item type="menu" label="Teletransportar"&gt;
+    &lt;item type="static" label="Teletransportacion"/&gt;
+    &lt;item type="sendCommand" label="Ir al jugador" command="gon %p"/&gt;
+    &lt;item type="sendCommand" label="Traer al jugador" command="ngo %p"/&gt;
+    &lt;item type="sendCommand" label="Caminata instantanea" command="walkfast %p"/&gt;
+    &lt;item type="static" label="Zonas Oficiales"/&gt;
+    &lt;item type="sendCommand" label="Dutty Free" command="TP 10114 163 %p"/&gt;
+    &lt;item type="menu" label="Incarnam"&gt;
+      &lt;item type="sendCommand" label="Templo (10297)" command="TP 10297 229 %p"/&gt;
+      &lt;item type="sendCommand" label="Bosque (10349)" command="TP 10349 312 %p"/&gt;
+      &lt;item type="sendCommand" label="Campos (10304)" command="TP 10304 138 %p"/&gt;
+      &lt;item type="sendCommand" label="Lago (10317)" command="TP 10317 195 %p"/&gt;
+      &lt;item type="static" label="Otros"/&gt;
+      &lt;item type="sendCommand" label="Taberna (10354)" command="TP 10354 297 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Otomai"&gt;
+      &lt;item type="sendCommand" label="Isla de Otomai - El Pueblo Costero [-46, 18] (10643)" command="TP 10643 269 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Alrededores de Bonta"&gt;
+      &lt;item type="sendCommand" label="Bonta [-32, -58] (4263)" command="TP 4263 170 %p"/&gt;
+      &lt;item type="sendCommand" label="Pueblo de los bandidos [-18, -26] (6855)" command="TP 6855 253 %p"/&gt;
+      &lt;item type="sendCommand" label="Llanuras de Cania - Llanuras Rocosas [-14, -47] (3250)" command="TP 3250 165 %p"/&gt;
+      &lt;item type="sendCommand" label="Llanuras de Cania - Macizo de Cania [-20, -20] (3022)" command="TP 3022 186 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Montanas de los Koalaks"&gt;
+      &lt;item type="sendCommand" label="Montanas de los Koalaks - Pueblo de los Criadores [-16, 1] (8785)" command="TP 8785 281 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Alrededores de Brakmar"&gt;
+      &lt;item type="sendCommand" label="Brakmar [-25, 40] (5295)" command="TP 5295 561 %p"/&gt;
+      &lt;item type="sendCommand" label="Landas de Sidimote [-24, 12] (4739)" command="TP 4739 354 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Amakna"&gt;
+      &lt;item type="sendCommand" label="La montana de los Crujidores [-5, -8] (2191)" command="TP 2191 200 %p"/&gt;
+      &lt;item type="sendCommand" label="El castillo de Amakna [3, -5] (9454)" command="TP 9454 268 %p"/&gt;
+      &lt;item type="sendCommand" label="Puerto de Madrestam [7, -4] (164)" command="TP 164 193 %p"/&gt;
+      &lt;item type="sendCommand" label="El pueblo [-2, 0] (951)" command="TP 951 156 %p"/&gt;
+      &lt;item type="sendCommand" label="La Miliforesta(528)" command="TP 528 186 %p"/&gt;
+      &lt;item type="sendCommand" label="Borde del bosque malefico [-1, 13] (10354)" command="TP 10354 220 %p"/&gt;
+      &lt;item type="sendCommand" label="Puerta de Sufokia (10354)" command="TP 1158 340 %p"/&gt;
+      &lt;item type="sendCommand" label="Llanura de los Escarahojas [-1, 24] (1242)" command="TP 1242 323 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Alrededores de Astrub"&gt;
+      &lt;item type="sendCommand" label="Astrub - Ciudad de Astrub [4, -19] (7411)" command="TP 7411 311 %p"/&gt;
+      &lt;item type="sendCommand" label="Tainela - La cuna [1, -32] (6954)" command="TP 6954 268 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Pandala"&gt;
+      &lt;item type="sendCommand" label="Pandala Neutral - Pueblo de Pandala [26, -37] (8037)" command="TP 8037 249 %p"/&gt;
+      &lt;item type="static" label="Pueblos elementales"/&gt;
+      &lt;item type="sendCommand" label="Pandala Aire - Pueblo de Airedala [17, -31] (8163)" command="TP 8163 207 %p"/&gt;
+      &lt;item type="sendCommand" label="Pandala Agua - Pueblo de Akwadala [23, -22] (8125)" command="TP 8125 358 %p"/&gt;
+      &lt;item type="sendCommand" label="Pandala Tierra - Pueblo de Tierradala [30, -38] (8088)" command="TP 8088 221 %p"/&gt;
+      &lt;item type="sendCommand" label="Pandala Fuego - Pueblo de Fuegodala [29, -49] (8437)" command="TP 8437 310 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Isla de los Wabbits"&gt;
+      &lt;item type="sendCommand" label="La isla de los Wabbits - Isla de los Wabbits [25, -4] (844)" command="TP 844 212 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Isla de Moon"&gt;
+      &lt;item type="sendCommand" label="La isla de Moon - La playa de Moon (1841)" command="TP 1841 150 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="static" label="Mazmorras"/&gt;
+    &lt;item type="sendCommand" label="Jalato Real (2083)" command="TP 2083 381 %p"/&gt;
+    &lt;item type="sendCommand" label="Wa Wabbit (1774)" command="TP 1774 394 %p"/&gt;
+    &lt;item type="sendCommand" label="Nawidad (100020)" command="TP 100020 443 %p"/&gt;
+    &lt;item type="sendCommand" label="Mulobo (9648)" command="TP 9648 268 %p"/&gt;
+    &lt;item type="sendCommand" label="Roble Blando (8721)" command="TP 8721 395 %p"/&gt;
+    &lt;item type="sendCommand" label="Bworker (9760)" command="TP 9760 425 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Métier--&gt;
+  &lt;item type="menu" label="Oficio"&gt;
+    &lt;item type="menu" label="Aprender un oficio"&gt;
+      &lt;item type="sendCommand" label="Alquimista" command="LJOB 26 %p"/&gt;
+      &lt;item type="menu" label="Recoleccion"&gt;
+        &lt;item type="sendCommand" label="Lenador" command="LJOB 2 %p"/&gt;
+        &lt;item type="sendCommand" label="Minero" command="LJOB 24 %p"/&gt;
+        &lt;item type="sendCommand" label="Campesino" command="LJOB 28 %p"/&gt;
+        &lt;item type="sendCommand" label="Pescador" command="LJOB 36 %p"/&gt;
+        &lt;item type="sendCommand" label="Cazador" command="LJOB 41 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Artesania"&gt;
+        &lt;item type="sendCommand" label="Panadero" command="LJOB 25 %p"/&gt;
+        &lt;item type="sendCommand" label="Carnicero" command="LJOB 56 %p"/&gt;
+        &lt;item type="sendCommand" label="Pescadero" command="LJOB 58 %p"/&gt;
+        &lt;item type="static" label="Equipamiento"/&gt;
+        &lt;item type="sendCommand" label="Zapatero" command="LJOB 15 %p"/&gt;
+        &lt;item type="sendCommand" label="Joyero" command="LJOB 16 %p"/&gt;
+        &lt;item type="sendCommand" label="Sastre" command="LJOB 27 %p"/&gt;
+        &lt;item type="static" label="Otro"/&gt;
+        &lt;item type="sendCommand" label="Manitas" command="LJOB 65 %p"/&gt;
+        &lt;item type="static" label="Forjador"/&gt;
+        &lt;item type="sendCommand" label="Espada" command="LJOB 11 %p"/&gt;
+        &lt;item type="sendCommand" label="Martillo" command="LJOB 14 %p"/&gt;
+        &lt;item type="sendCommand" label="Daga" command="LJOB 17 %p"/&gt;
+        &lt;item type="sendCommand" label="Pala" command="LJOB 20 %p"/&gt;
+        &lt;item type="sendCommand" label="Hacha" command="LJOB 31 %p"/&gt;
+        &lt;item type="static" label="Sastre"/&gt;
+        &lt;item type="sendCommand" label="Arco" command="LJOB 13 %p"/&gt;
+        &lt;item type="sendCommand" label="Baston" command="LJOB 18 %p"/&gt;
+        &lt;item type="sendCommand" label="Varita" command="LJOB 19 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Forjamagia"&gt;
+        &lt;item type="static" label="Equipamiento"/&gt;
+        &lt;item type="sendCommand" label="Zapateromago" command="LJOB 62 %p"/&gt;
+        &lt;item type="sendCommand" label="Joyeromago" command="LJOB 63 %p"/&gt;
+        &lt;item type="sendCommand" label="Sastremago" command="LJOB 64 %p"/&gt;
+        &lt;item type="static" label="Forjamago"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Dagas" command="LJOB 43 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Espadas" command="LJOB 44 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Martillos" command="LJOB 45 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Palas" command="LJOB 46 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Hachas" command="LJOB 47 %p"/&gt;
+        &lt;item type="static" label="Escultomago"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Arcos" command="LJOB 48 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Varitas" command="LJOB 49 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Bastones" command="LJOB 50 %p"/&gt;
+      &lt;/item&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Olvidar un oficio"&gt;
+      &lt;item type="sendCommand" label="Alquimista" command="Deljob 26 %p"/&gt;
+      &lt;item type="menu" label="Recoleccion"&gt;
+        &lt;item type="sendCommand" label="Lenador" command="Deljob 2 %p"/&gt;
+        &lt;item type="sendCommand" label="Minero" command="Deljob 24 %p"/&gt;
+        &lt;item type="sendCommand" label="Campesino" command="Deljob 28 %p"/&gt;
+        &lt;item type="sendCommand" label="Pescador" command="Deljob 36 %p"/&gt;
+        &lt;item type="sendCommand" label="Cazador" command="Deljob 41 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Artesania"&gt;
+        &lt;item type="sendCommand" label="Panadero" command="Deljob 25 %p"/&gt;
+        &lt;item type="sendCommand" label="Carnicero" command="Deljob 56 %p"/&gt;
+        &lt;item type="sendCommand" label="Pescadero" command="Deljob 58 %p"/&gt;
+        &lt;item type="static" label="Equipamiento"/&gt;
+        &lt;item type="sendCommand" label="Zapatero" command="Deljob 15 %p"/&gt;
+        &lt;item type="sendCommand" label="Joyero" command="Deljob 16 %p"/&gt;
+        &lt;item type="sendCommand" label="Sastre" command="Deljob 27 %p"/&gt;
+        &lt;item type="static" label="Otro"/&gt;
+        &lt;item type="sendCommand" label="Manitas" command="Deljob 65 %p"/&gt;
+        &lt;item type="static" label="Forjador"/&gt;
+        &lt;item type="sendCommand" label="Espada" command="Deljob 11 %p"/&gt;
+        &lt;item type="sendCommand" label="Martillo" command="Deljob 14 %p"/&gt;
+        &lt;item type="sendCommand" label="Daga" command="Deljob 17 %p"/&gt;
+        &lt;item type="sendCommand" label="Pala" command="Deljob 20 %p"/&gt;
+        &lt;item type="sendCommand" label="Hacha" command="Deljob 31 %p"/&gt;
+        &lt;item type="static" label="Sastre"/&gt;
+        &lt;item type="sendCommand" label="Arco" command="Deljob 13 %p"/&gt;
+        &lt;item type="sendCommand" label="Baston" command="Deljob 18 %p"/&gt;
+        &lt;item type="sendCommand" label="Varita" command="Deljob 19 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Forjamagia"&gt;
+        &lt;item type="static" label="Equipamiento"/&gt;
+        &lt;item type="sendCommand" label="Zapateromago" command="Deljob 62 %p"/&gt;
+        &lt;item type="sendCommand" label="Joyeromago" command="Deljob 63 %p"/&gt;
+        &lt;item type="sendCommand" label="Sastremago" command="Deljob 64 %p"/&gt;
+        &lt;item type="static" label="Forjamago"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Dagas" command="Deljob 43 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Espadas" command="Deljob 44 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Martillos" command="Deljob 45 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Palas" command="Deljob 46 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Hachas" command="Deljob 47 %p"/&gt;
+        &lt;item type="static" label="Escultomago"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Arcos" command="Deljob 48 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Varitas" command="Deljob 49 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Bastones" command="Deljob 50 %p"/&gt;
+      &lt;/item&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Subir oficio a Nivel 100"&gt;
+      &lt;item type="sendCommand" label="Alquimista" command="xpjob 26 581687 %p"/&gt;
+      &lt;item type="menu" label="Recoleccion"&gt;
+        &lt;item type="sendCommand" label="Lenador" command="xpjob 2 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Minero" command="xpjob 24 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Campesino" command="xpjob 28 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Pescador" command="xpjob 36 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Cazador" command="xpjob 41 581687 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Artesania"&gt;
+        &lt;item type="sendCommand" label="Panadero" command="xpjob 25 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Carnicero" command="xpjob 56 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Pescadero" command="xpjob 58 581687 %p"/&gt;
+        &lt;item type="static" label="Equipamiento"/&gt;
+        &lt;item type="sendCommand" label="Zapatero" command="xpjob 15 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Joyero" command="xpjob 16 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Sastre" command="xpjob 27 581687 %p"/&gt;
+        &lt;item type="static" label="Otro"/&gt;
+        &lt;item type="sendCommand" label="Manitas" command="xpjob 65 581687 %p"/&gt;
+        &lt;item type="static" label="Forjador"/&gt;
+        &lt;item type="sendCommand" label="Espada" command="xpjob 11 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Martillo" command="xpjob 14 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Daga" command="xpjob 17 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Pala" command="xpjob 20 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Hacha" command="xpjob 31 581687 %p"/&gt;
+        &lt;item type="static" label="Sastre"/&gt;
+        &lt;item type="sendCommand" label="Arco" command="xpjob 13 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Baston" command="xpjob 18 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Varita" command="xpjob 19 581687 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Forjamagia"&gt;
+        &lt;item type="static" label="Equipamiento"/&gt;
+        &lt;item type="sendCommand" label="Zapateromago" command="xpjob 62 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Joyeromago" command="xpjob 63 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Sastremago" command="xpjob 64 581687 %p"/&gt;
+        &lt;item type="static" label="Forjamago"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Dagas" command="xpjob 43 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Espadas" command="xpjob 44 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Martillos" command="xpjob 45 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Palas" command="xpjob 46 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Hachas" command="xpjob 47 581687 %p"/&gt;
+        &lt;item type="static" label="Escultomago"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Arcos" command="xpjob 48 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Varitas" command="xpjob 49 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Bastones" command="xpjob 50 581687 %p"/&gt;
+      &lt;/item&gt;
+    &lt;/item&gt;
+  &lt;/item&gt;
+  &lt;!--Section Apparence--&gt;
+  &lt;item type="menu" label="APARIENCIA"&gt;
+    &lt;item type="static" label="Cambiar Apariencia"/&gt;
+    &lt;item type="sendCommand" label="Gestor de apariencias" command="morph #look %p"/&gt;
+    &lt;item type="sendCommand" label="Moderador Leon" command="morph 1010 %p"/&gt;
+    &lt;item type="sendCommand" label="Moderador Aguila" command="morph 9059 %p"/&gt;
+    &lt;item type="sendCommand" label="Ulgrude" command="morph 8018 %p"/&gt;
+    &lt;item type="sendCommand" label="Ilyzaelle" command="morph 8036 %p"/&gt;
+    &lt;item type="sendCommand" label="Restaurar apariencia" command="morph -1 %p"/&gt;
+    &lt;item type="sendCommand" label="Hacer invisible" command="inv %p"/&gt;
+    &lt;item type="static" label="Tamano"/&gt;
+    &lt;item type="sendCommand" label="1%" command="size 1 %p"/&gt;
+    &lt;item type="sendCommand" label="25%" command="size 25 %p"/&gt;
+    &lt;item type="sendCommand" label="50%" command="size 50 %p"/&gt;
+    &lt;item type="sendCommand" label="75%" command="size 75 %p"/&gt;
+    &lt;item type="sendCommand" label="100%" command="size 100 %p"/&gt;
+    &lt;item type="sendCommand" label="150%" command="size 150 %p"/&gt;
+    &lt;item type="sendCommand" label="200%" command="size 200 %p"/&gt;
+    &lt;item type="sendCommand" label="500%" command="size 500 %p"/&gt;
+    &lt;item type="sendCommand" label="1000%" command="size 1000 %p"/&gt;
+    &lt;item type="sendCommand" label="5000%" command="size 5000 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Rangs--&gt;
+  &lt;item type="menu" label="Rangos"&gt;
+    &lt;item type="static" label="Asignar Rango"/&gt;
+    &lt;item type="sendCommand" label="Jugador normal GM0" command="setgroupe 0 %p"/&gt;
+    &lt;item type="sendCommand" label="Animador GM1" command="setgroupe 1 %p"/&gt;
+    &lt;item type="sendCommand" label="Moderador GM2" command="setgroupe 2 %p"/&gt;
+    &lt;item type="sendCommand" label="Maestro de Juego GM3" command="setgroupe 3 %p"/&gt;
+    &lt;item type="sendCommand" label="Administrador GM4" command="setgroupe 4 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Ajout/Modifications--&gt;
+  &lt;item type="menu" label="Personalizacion"&gt;
+    &lt;item type="static" label="Anadir Puntos"/&gt;
+    &lt;item type="sendCommand" label="Pack de Pergaminos" command="item 60038 %p"/&gt;
+    &lt;item type="sendCommand" label="Puntos de Caracteristica 100" command="capital 100 %p"/&gt;
+    &lt;item type="sendCommand" label="Puntos de Caracteristica 500" command="Capital 500 %p"/&gt;
+    &lt;item type="sendCommand" label="Puntos de Caracteristica 5000" command="Capital 5000 %p"/&gt;
+    &lt;item type="sendCommand" label="Puntos de Caracteristica 10000" command="Capital 10000 %p"/&gt;
+    &lt;item type="sendCommand" label="Puntos de Hechizo 100" command="spellpoint 100 %p"/&gt;
+    &lt;item type="static" label="Subir Nivel"/&gt;
+    &lt;item type="sendCommand" label="Subir a Nvl 50" command="level 50 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir a Nvl 80" command="level 80 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir a Nvl 100" command="level 100 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir a Nvl 120" command="level 120 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir a Nvl 150" command="level 150 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir a Nvl 170" command="level 170 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir a Nvl 199" command="level 199 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir a Nvl 200" command="level 200 %p"/&gt;
+    &lt;item type="static" label="Aprender hechizo"/&gt;
+    &lt;item type="sendCommand" label="Doom" command="lspell 415 %p"/&gt;
+    &lt;item type="sendCommand" label="Matanza" command="lspell 411 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Alignement--&gt;
+  &lt;item type="menu" label="Alineamiento"&gt;
+    &lt;item type="static" label="Convertirse en"/&gt;
+    &lt;item type="sendCommand" label="Neutral" command="align 0 %p"/&gt;
+    &lt;item type="sendCommand" label="Bontariano" command="align 1 %p"/&gt;
+    &lt;item type="sendCommand" label="Brakmariano" command="align 2 %p"/&gt;
+    &lt;item type="sendCommand" label="Mercenario" command="align 3 %p"/&gt;
+    &lt;item type="sendCommand" label="Grado 8" command="honor 13000 %p"/&gt;
+    &lt;item type="sendCommand" label="Grado 9" command="honor 16000 %p"/&gt;
+    &lt;item type="sendCommand" label="Grado 10" command="honor 18000 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Creation Objets--&gt;
+  &lt;item type="static" label="Creacion de Objetos"/&gt;
+  &lt;item type="menu" label="Generar Items"&gt;
+    &lt;item type="sendCommand" label="Stats Perfectos" command="ITEM #item MAX"/&gt;
+    &lt;item type="sendCommand" label="Stats Aleatorios" command="!getitem #item"/&gt;
+    &lt;item type="summoner" label="/ui itemsummoner"/&gt;
+    &lt;item type="sendCommand" label="Regalar a" command="Gifts #item %p"/&gt;
+  &lt;/item&gt;
+  &lt;item type="menu" label="Objetos de Oficio"&gt;
+    &lt;item type="sendCommand" label="Alquimista" command="item 1473 max %p"/&gt;
+    &lt;item type="menu" label="Recoleccion"&gt;
+      &lt;item type="sendCommand" label="Lenador" command="item 454 max %p"/&gt;
+      &lt;item type="sendCommand" label="Minero" command="item 497 max %p"/&gt;
+      &lt;item type="sendCommand" label="Campesino" command="item 577 max %p"/&gt;
+      &lt;item type="sendCommand" label="Pescador" command="item 596 max %p"/&gt;
+      &lt;item type="sendCommand" label="Cazador" command="item 494 max %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Artesania"&gt;
+      &lt;item type="sendCommand" label="Panadero" command="item 492 max %p"/&gt;
+      &lt;item type="sendCommand" label="Carnicero" command="item 1645 max %p"/&gt;
+      &lt;item type="sendCommand" label="Pescadero" command="item 1646 max %p"/&gt;
+      &lt;item type="static" label="Equipamiento"/&gt;
+      &lt;item type="sendCommand" label="Zapatero" command="item 579 max %p"/&gt;
+      &lt;item type="sendCommand" label="Joyero" command="item 491 max %p"/&gt;
+      &lt;item type="sendCommand" label="Sastre" command="item 951 max %p"/&gt;
+      &lt;item type="static" label="Otro"/&gt;
+      &lt;item type="sendCommand" label="Manitas" command="item 7650 max %p"/&gt;
+      &lt;item type="static" label="Forjador"/&gt;
+      &lt;item type="sendCommand" label="Espada" command="item 494 max %p"/&gt;
+      &lt;item type="sendCommand" label="Martillo" command="item 493 max %p"/&gt;
+      &lt;item type="sendCommand" label="Daga" command="item 495 max %p"/&gt;
+      &lt;item type="sendCommand" label="Pala" command="item 496 max %p"/&gt;
+      &lt;item type="sendCommand" label="Hacha" command="item 922 max %p"/&gt;
+      &lt;item type="static" label="Sastre"/&gt;
+      &lt;item type="sendCommand" label="Arco" command="item 500 max %p"/&gt;
+      &lt;item type="sendCommand" label="Baston" command="item 498 max %p"/&gt;
+      &lt;item type="sendCommand" label="Varita" command="item 499 max %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Forjamagia"&gt;
+      &lt;item type="static" label="Equipamiento"/&gt;
+      &lt;item type="sendCommand" label="Zapateromago" command="item 7495 max %p"/&gt;
+      &lt;item type="sendCommand" label="Joyeromago" command="item 7493 max %p"/&gt;
+      &lt;item type="sendCommand" label="Sastremago" command="item 7494 max %p"/&gt;
+      &lt;item type="static" label="Forjamago"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Dagas" command="item 1520 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Espadas" command="item 1339 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Martillos" command="item 1561 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Palas" command="item 1560 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Hachas" command="item 1562 max %p"/&gt;
+      &lt;item type="static" label="Escultomago"/&gt;
+      &lt;item type="sendCommand" label="Escultomago de Arcos" command="item 1563 max %p"/&gt;
+      &lt;item type="sendCommand" label="Escultomago de Varitas" command="item 1564 max %p"/&gt;
+      &lt;item type="sendCommand" label="Escultomago de Bastones" command="item 1565 max %p"/&gt;
+    &lt;/item&gt;
+  &lt;/item&gt;
+  &lt;item type="static" label="Mapa / Mobs"/&gt;
+  &lt;!--Section Monstres--&gt;
+  &lt;item type="menu" label="Monstruos/Entorno"&gt;
+    &lt;item type="static" label="Hacer aparecer"/&gt;
+    &lt;item type="static" label="Grupo Oficial"/&gt;
+    &lt;item type="sendCommand" label="Abraknyde Ancestral" command="spawn 173,200,240;651,80,92;651,80,92;651,80,92;917,40,48;917,40,48;917,40,48;917,40,48"/&gt;
+    &lt;item type="sendCommand" label="Bandidos de Cania" command="spawn 374,100,120;375,100,120;377,100,120"/&gt;
+    &lt;item type="sendCommand" label="Blop Multicolor" command="spawn 1184,100,120;1185,100,120;1186,100,120;1187,100,120;1188,150,170"/&gt;
+    &lt;item type="sendCommand" label="Bworker" command="spawn 478,400,440;488,165,185;488,165,185;488,165,185;479,90,98;479,90,98;484,125,133"/&gt;
+    &lt;item type="sendCommand" label="Crocabulia" command="spawn 854,400,480;862,80,96;862,80,96;855,70,78;858,100,108;878,100,108;879,100,108;905,100,108"/&gt;
+    &lt;item type="sendCommand" label="Roble Blando" command="spawn 257,800,980;258,100,140;260,100,140"/&gt;
+    &lt;item type="sendCommand" label="Dark Vlad" command="spawn 107,120,140;110,25,37;110,25,37;110,25,37;291,40,48;291,40,48;54,32,40;54,32,40"/&gt;
+    &lt;item type="sendCommand" label="Grozilla y Grasmera" command="spawn 865,800,920;866,800,920"/&gt;
+    &lt;item type="sendCommand" label="Kralamar Gigante" command="spawn 423,1600,1640"/&gt;
+    &lt;item type="sendCommand" label="Maestro Cuervok" command="spawn 289,120,200;819,60,68;820,60,68;824,80,88"/&gt;
+    &lt;item type="sendCommand" label="Maestro Pandora" command="spawn 514,200,200;612,200,240;607,100,100;566,40,52;578,45,53;579,55,55;580,85,85;537,200,240"/&gt;
+    &lt;item type="sendCommand" label="Mulobo" command="spawn 232,158,198;159,18,26;159,18,26;102,60,80;102,60,80;287,60,105;287,60,105;301,45,57"/&gt;
+    &lt;item type="sendCommand" label="Minotot" command="spawn 827,400,440;121,125,133;831,100,120;832,100,120;668,40,48;829,50,58;830,30,38;830,30,38"/&gt;
+    &lt;item type="sendCommand" label="Moon" command="spawn 226,200,200"/&gt;
+    &lt;item type="sendCommand" label="Ugah" command="spawn 1159,900,940;1158,149,201;1154,113,169;1157,144,204;1156,152,224;1155,134,190;1153,125,181;1153,125,181"/&gt;
+    &lt;item type="sendCommand" label="Peki Peki" command="spawn 605,800,840"/&gt;
+    &lt;item type="sendCommand" label="Skeunk" command="spawn 780,200,220;677,100,120;673,100,120;675,100,120;681,100,120"/&gt;
+    &lt;item type="sendCommand" label="Sphincter Cell" command="spawn 943,400,440;939,100,140;940,100,140;936,80,100;941,80,100;935,70,110;942,70,110;442,42,58"/&gt;
+    &lt;item type="sendCommand" label="Tynril" command="spawn 1072,200,240;1085,200,240;1086,200,240;1087,200,240"/&gt;
+    &lt;item type="sendCommand" label="Wa Wabbit" command="spawn 180,160,200;181,45,53;181,45,53"/&gt;
+    &lt;item type="static" label="Monstruo"/&gt;
+    &lt;item type="sendCommand" label="Rey Estropajo" command="spawn 1057,203,239;1058,1,300;1058,1,300;1058,1,300;1058,1,300;1059,1,200;1059,1,200;1058,1;200"/&gt;
+    &lt;item type="static" label="Interacciones"/&gt;
+    &lt;item type="sendCommand" label="Actualizar grupos de mobs" command="rmobs"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Cellules de combats--&gt;
+  &lt;item type="menu" label="Celdas de combate"&gt;
+    &lt;item type="sendCommand" label="Ver celdas de combate" command="showfightpos"/&gt;
+    &lt;item type="static" label="Anadir"/&gt;
+    &lt;item type="sendCommand" label="Posicion Equipo Azul" command="addfightpos 1"/&gt;
+    &lt;item type="sendCommand" label="Posicion Equipo Rojo" command="addfightpos 0"/&gt;
+    &lt;item type="static" label="Quitar"/&gt;
+    &lt;item type="sendCommand" label="Posicion Equipo Azul" command="delfightpos 1"/&gt;
+    &lt;item type="sendCommand" label="Posicion Equipo Rojo" command="delfightpos 0"/&gt;
+  &lt;/item&gt;
+&lt;/commands&gt;
+</code></pre>
+</div>
+</details>
+<details>
+  <summary>Português — <code>onesv_menu_pt.xml</code></summary>
+  <div class="menu-admin-code-card">
+  <div class="menu-admin-code-head"><strong>onesv_menu_pt.xml — contenu complet prêt à copier</strong><button type="button" class="menu-admin-copy" data-copy-code>Copier le code</button></div>
+  <pre><code class="language-xml">&lt;commands&gt;
+  &lt;!--Partie Utile--&gt;
+  &lt;item type="static" label="MENU-COLOR"/&gt;
+  &lt;item type="loadXML" label="Por Onesv.fun"/&gt;
+  &lt;!--Section Informations--&gt;
+  &lt;item type="static" label="Favoritos"/&gt;
+  &lt;item type="sendCommand" label="INVISIVEL" command="MORPH 9999 %p"/&gt;
+  &lt;item type="sendCommand" label="VISIVEL" command="MORPH -1 %p"/&gt;
+  &lt;!--Section Informations--&gt;
+  &lt;item type="static" label="Servidor"/&gt;
+  &lt;item type="menu" label="Informacoes"&gt;
+    &lt;item type="menu" label="Informacoes do Jogador Alvo"&gt;
+      &lt;item type="static" label="Nome do jogador: %p" command="%p"/&gt;
+      &lt;item type="static" label="Nome da guilda: %g" command="%g"/&gt;
+      &lt;item type="static" label="MapId: %m" command="%m"/&gt;
+      &lt;item type="static" label="CellId: %c" command="%c"/&gt;
+      &lt;item type="static" label="Data: %d" command="%d"/&gt;
+      &lt;item type="static" label="Hora: %h" command="%h"/&gt;
+      &lt;item type="static" label="Meu Nome: %n" command="%n"/&gt;
+      &lt;item type="static" label="Info de Versao: %v" command="%v"/&gt;
+    &lt;/item&gt;
+    &lt;item type="sendCommand" label="Informacoes do Servidor" command="infos"/&gt;
+    &lt;item type="sendCommand" label="Informacoes do Mapa" command="mapinfo"/&gt;
+  &lt;/item&gt;
+  &lt;!--Serveur--&gt;
+  &lt;item type="menu" label="Servidor"&gt;
+    &lt;item type="static" label="Salvar"/&gt;
+    &lt;item type="sendCommand" label="Salvamento do servidor" command="save"/&gt;
+    &lt;item type="sendCommand" label="Bloquear combates para todos" command="blockfight 1"/&gt;
+    &lt;item type="sendCommand" label="Restaurar combates para todos" command="blockfight 0"/&gt;
+  &lt;/item&gt;
+  &lt;item type="sendChat" label="Informar presenca ao staff" command="/q El Famoso %p viens de se connecter et vous salue !"/&gt;
+  &lt;item type="sendCommand" label="A VOTAR bando de inuteis" command="A Pensez à voter ! La communauté ne sera que plus grande par la suite."/&gt;
+  &lt;!--Partie Personnalisation et Ajout--&gt;
+  &lt;item type="static" label="Jogador"/&gt;
+  &lt;item type="sendCommand" label="Curar o jogador" command="life 100"/&gt;
+  &lt;item type="sendCommand" label="Bloquear agressoes" command="noagro %p"/&gt;
+  &lt;item type="menu" label="Sancoes de Livio"&gt;
+    &lt;item type="static" label="Castigos"/&gt;
+    &lt;item type="sendCommand" label="Expulsar" command="kick %p"/&gt;
+    &lt;item type="sendCommand" label="Banir" command="ban %p"/&gt;
+    &lt;item type="sendCommand" label="Banir IP" command="banip %p"/&gt;
+    &lt;item type="static" label="Silenciar"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 3min" command="mute %p 3"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 5min" command="mute %p 5"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 10min" command="mute %p 10"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 30min" command="mute %p 30"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 1h" command="mute %p 60"/&gt;
+    &lt;item type="sendCommand" label="Silenciar 2h" command="mute %p 120"/&gt;
+    &lt;item type="sendCommand" label="Silenciar Infinito" command="mute %p 0"/&gt;
+    &lt;item type="static" label="Anular Sancoes"/&gt;
+    &lt;item type="sendCommand" label="Remover Silencio" command="unmute %p"/&gt;
+    &lt;item type="sendCommand" label="Desbanir o jogador" command="deban %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--teleportation--&gt;
+  &lt;item type="menu" label="Teletransportar"&gt;
+    &lt;item type="static" label="Teletransportacao"/&gt;
+    &lt;item type="sendCommand" label="Ir ate o jogador" command="gon %p"/&gt;
+    &lt;item type="sendCommand" label="Trazer o jogador" command="ngo %p"/&gt;
+    &lt;item type="sendCommand" label="Caminhada instantanea" command="walkfast %p"/&gt;
+    &lt;item type="static" label="Zonas Oficiais"/&gt;
+    &lt;item type="sendCommand" label="Dutty Free" command="TP 10114 163 %p"/&gt;
+    &lt;item type="menu" label="Incarnam"&gt;
+      &lt;item type="sendCommand" label="Templo (10297)" command="TP 10297 229 %p"/&gt;
+      &lt;item type="sendCommand" label="Floresta (10349)" command="TP 10349 312 %p"/&gt;
+      &lt;item type="sendCommand" label="Campos (10304)" command="TP 10304 138 %p"/&gt;
+      &lt;item type="sendCommand" label="Lago (10317)" command="TP 10317 195 %p"/&gt;
+      &lt;item type="static" label="Outros"/&gt;
+      &lt;item type="sendCommand" label="Taberna (10354)" command="TP 10354 297 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Otomai"&gt;
+      &lt;item type="sendCommand" label="Ilha de Otomai - A Vila Costeira [-46, 18] (10643)" command="TP 10643 269 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Arredores de Bonta"&gt;
+      &lt;item type="sendCommand" label="Bonta [-32, -58] (4263)" command="TP 4263 170 %p"/&gt;
+      &lt;item type="sendCommand" label="Vila dos bandidos [-18, -26] (6855)" command="TP 6855 253 %p"/&gt;
+      &lt;item type="sendCommand" label="Planicies de Cania - Planicies Rochosas [-14, -47] (3250)" command="TP 3250 165 %p"/&gt;
+      &lt;item type="sendCommand" label="Planicies de Cania - Macico de Cania [-20, -20] (3022)" command="TP 3022 186 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Montanhas dos Koalaks"&gt;
+      &lt;item type="sendCommand" label="Montanhas dos Koalaks - Vila dos Criadores [-16, 1] (8785)" command="TP 8785 281 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Arredores de Brakmar"&gt;
+      &lt;item type="sendCommand" label="Brakmar [-25, 40] (5295)" command="TP 5295 561 %p"/&gt;
+      &lt;item type="sendCommand" label="Landas de Sidimote [-24, 12] (4739)" command="TP 4739 354 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Amakna"&gt;
+      &lt;item type="sendCommand" label="A montanha dos Crujidores [-5, -8] (2191)" command="TP 2191 200 %p"/&gt;
+      &lt;item type="sendCommand" label="O castelo de Amakna [3, -5] (9454)" command="TP 9454 268 %p"/&gt;
+      &lt;item type="sendCommand" label="Porto de Madrestam [7, -4] (164)" command="TP 164 193 %p"/&gt;
+      &lt;item type="sendCommand" label="A vila [-2, 0] (951)" command="TP 951 156 %p"/&gt;
+      &lt;item type="sendCommand" label="A Milifloresta(528)" command="TP 528 186 %p"/&gt;
+      &lt;item type="sendCommand" label="Borda da floresta malefica [-1, 13] (10354)" command="TP 10354 220 %p"/&gt;
+      &lt;item type="sendCommand" label="Portao de Sufokia (10354)" command="TP 1158 340 %p"/&gt;
+      &lt;item type="sendCommand" label="Planicie dos Escarahojas [-1, 24] (1242)" command="TP 1242 323 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Arredores de Astrub"&gt;
+      &lt;item type="sendCommand" label="Astrub - Cidade de Astrub [4, -19] (7411)" command="TP 7411 311 %p"/&gt;
+      &lt;item type="sendCommand" label="Tainela - O berco [1, -32] (6954)" command="TP 6954 268 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Pandala"&gt;
+      &lt;item type="sendCommand" label="Pandala Neutra - Vila de Pandala [26, -37] (8037)" command="TP 8037 249 %p"/&gt;
+      &lt;item type="static" label="Vilas elementais"/&gt;
+      &lt;item type="sendCommand" label="Pandala Ar - Vila de Airedala [17, -31] (8163)" command="TP 8163 207 %p"/&gt;
+      &lt;item type="sendCommand" label="Pandala Agua - Vila de Akwadala [23, -22] (8125)" command="TP 8125 358 %p"/&gt;
+      &lt;item type="sendCommand" label="Pandala Terra - Vila de Terradala [30, -38] (8088)" command="TP 8088 221 %p"/&gt;
+      &lt;item type="sendCommand" label="Pandala Fogo - Vila de Fogodala [29, -49] (8437)" command="TP 8437 310 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Ilha dos Wabbits"&gt;
+      &lt;item type="sendCommand" label="A ilha dos Wabbits - Ilha dos Wabbits [25, -4] (844)" command="TP 844 212 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Ilha de Moon"&gt;
+      &lt;item type="sendCommand" label="A ilha de Moon - A praia de Moon (1841)" command="TP 1841 150 %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="static" label="Masmorras"/&gt;
+    &lt;item type="sendCommand" label="Jalato Real (2083)" command="TP 2083 381 %p"/&gt;
+    &lt;item type="sendCommand" label="Wa Wabbit (1774)" command="TP 1774 394 %p"/&gt;
+    &lt;item type="sendCommand" label="Nawidade (100020)" command="TP 100020 443 %p"/&gt;
+    &lt;item type="sendCommand" label="Mulobo (9648)" command="TP 9648 268 %p"/&gt;
+    &lt;item type="sendCommand" label="Carvalho Mole (8721)" command="TP 8721 395 %p"/&gt;
+    &lt;item type="sendCommand" label="Bworker (9760)" command="TP 9760 425 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Métier--&gt;
+  &lt;item type="menu" label="Profissao"&gt;
+    &lt;item type="menu" label="Aprender uma profissao"&gt;
+      &lt;item type="sendCommand" label="Alquimista" command="LJOB 26 %p"/&gt;
+      &lt;item type="menu" label="Coleta"&gt;
+        &lt;item type="sendCommand" label="Lenhador" command="LJOB 2 %p"/&gt;
+        &lt;item type="sendCommand" label="Mineiro" command="LJOB 24 %p"/&gt;
+        &lt;item type="sendCommand" label="Campones" command="LJOB 28 %p"/&gt;
+        &lt;item type="sendCommand" label="Pescador" command="LJOB 36 %p"/&gt;
+        &lt;item type="sendCommand" label="Cacador" command="LJOB 41 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Artesanato"&gt;
+        &lt;item type="sendCommand" label="Padeiro" command="LJOB 25 %p"/&gt;
+        &lt;item type="sendCommand" label="Carniceiro" command="LJOB 56 %p"/&gt;
+        &lt;item type="sendCommand" label="Peixeiro" command="LJOB 58 %p"/&gt;
+        &lt;item type="static" label="Equipamento"/&gt;
+        &lt;item type="sendCommand" label="Sapateiro" command="LJOB 15 %p"/&gt;
+        &lt;item type="sendCommand" label="Joalheiro" command="LJOB 16 %p"/&gt;
+        &lt;item type="sendCommand" label="Alfaiate" command="LJOB 27 %p"/&gt;
+        &lt;item type="static" label="Outro"/&gt;
+        &lt;item type="sendCommand" label="Faz-tudo" command="LJOB 65 %p"/&gt;
+        &lt;item type="static" label="Forjador"/&gt;
+        &lt;item type="sendCommand" label="Espada" command="LJOB 11 %p"/&gt;
+        &lt;item type="sendCommand" label="Martelo" command="LJOB 14 %p"/&gt;
+        &lt;item type="sendCommand" label="Adaga" command="LJOB 17 %p"/&gt;
+        &lt;item type="sendCommand" label="Pazinha" command="LJOB 20 %p"/&gt;
+        &lt;item type="sendCommand" label="Machado" command="LJOB 31 %p"/&gt;
+        &lt;item type="static" label="Alfaiate"/&gt;
+        &lt;item type="sendCommand" label="Arco" command="LJOB 13 %p"/&gt;
+        &lt;item type="sendCommand" label="Cajado" command="LJOB 18 %p"/&gt;
+        &lt;item type="sendCommand" label="Varinha" command="LJOB 19 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Forjamagia"&gt;
+        &lt;item type="static" label="Equipamento"/&gt;
+        &lt;item type="sendCommand" label="Sapateiromago" command="LJOB 62 %p"/&gt;
+        &lt;item type="sendCommand" label="Joalheiromago" command="LJOB 63 %p"/&gt;
+        &lt;item type="sendCommand" label="Alfaiatemago" command="LJOB 64 %p"/&gt;
+        &lt;item type="static" label="Forjamago"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Adagas" command="LJOB 43 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Espadas" command="LJOB 44 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Martelos" command="LJOB 45 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Pazinhas" command="LJOB 46 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Machados" command="LJOB 47 %p"/&gt;
+        &lt;item type="static" label="Escultomago"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Arcos" command="LJOB 48 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Varinhas" command="LJOB 49 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Cajados" command="LJOB 50 %p"/&gt;
+      &lt;/item&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Esquecer uma profissao"&gt;
+      &lt;item type="sendCommand" label="Alquimista" command="Deljob 26 %p"/&gt;
+      &lt;item type="menu" label="Coleta"&gt;
+        &lt;item type="sendCommand" label="Lenhador" command="Deljob 2 %p"/&gt;
+        &lt;item type="sendCommand" label="Mineiro" command="Deljob 24 %p"/&gt;
+        &lt;item type="sendCommand" label="Campones" command="Deljob 28 %p"/&gt;
+        &lt;item type="sendCommand" label="Pescador" command="Deljob 36 %p"/&gt;
+        &lt;item type="sendCommand" label="Cacador" command="Deljob 41 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Artesanato"&gt;
+        &lt;item type="sendCommand" label="Padeiro" command="Deljob 25 %p"/&gt;
+        &lt;item type="sendCommand" label="Carniceiro" command="Deljob 56 %p"/&gt;
+        &lt;item type="sendCommand" label="Peixeiro" command="Deljob 58 %p"/&gt;
+        &lt;item type="static" label="Equipamento"/&gt;
+        &lt;item type="sendCommand" label="Sapateiro" command="Deljob 15 %p"/&gt;
+        &lt;item type="sendCommand" label="Joalheiro" command="Deljob 16 %p"/&gt;
+        &lt;item type="sendCommand" label="Alfaiate" command="Deljob 27 %p"/&gt;
+        &lt;item type="static" label="Outro"/&gt;
+        &lt;item type="sendCommand" label="Faz-tudo" command="Deljob 65 %p"/&gt;
+        &lt;item type="static" label="Forjador"/&gt;
+        &lt;item type="sendCommand" label="Espada" command="Deljob 11 %p"/&gt;
+        &lt;item type="sendCommand" label="Martelo" command="Deljob 14 %p"/&gt;
+        &lt;item type="sendCommand" label="Adaga" command="Deljob 17 %p"/&gt;
+        &lt;item type="sendCommand" label="Pazinha" command="Deljob 20 %p"/&gt;
+        &lt;item type="sendCommand" label="Machado" command="Deljob 31 %p"/&gt;
+        &lt;item type="static" label="Alfaiate"/&gt;
+        &lt;item type="sendCommand" label="Arco" command="Deljob 13 %p"/&gt;
+        &lt;item type="sendCommand" label="Cajado" command="Deljob 18 %p"/&gt;
+        &lt;item type="sendCommand" label="Varinha" command="Deljob 19 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Forjamagia"&gt;
+        &lt;item type="static" label="Equipamento"/&gt;
+        &lt;item type="sendCommand" label="Sapateiromago" command="Deljob 62 %p"/&gt;
+        &lt;item type="sendCommand" label="Joalheiromago" command="Deljob 63 %p"/&gt;
+        &lt;item type="sendCommand" label="Alfaiatemago" command="Deljob 64 %p"/&gt;
+        &lt;item type="static" label="Forjamago"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Adagas" command="Deljob 43 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Espadas" command="Deljob 44 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Martelos" command="Deljob 45 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Pazinhas" command="Deljob 46 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Machados" command="Deljob 47 %p"/&gt;
+        &lt;item type="static" label="Escultomago"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Arcos" command="Deljob 48 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Varinhas" command="Deljob 49 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Cajados" command="Deljob 50 %p"/&gt;
+      &lt;/item&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Subir profissao ao Nivel 100"&gt;
+      &lt;item type="sendCommand" label="Alquimista" command="xpjob 26 581687 %p"/&gt;
+      &lt;item type="menu" label="Coleta"&gt;
+        &lt;item type="sendCommand" label="Lenhador" command="xpjob 2 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Mineiro" command="xpjob 24 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Campones" command="xpjob 28 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Pescador" command="xpjob 36 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Cacador" command="xpjob 41 581687 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Artesanato"&gt;
+        &lt;item type="sendCommand" label="Padeiro" command="xpjob 25 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Carniceiro" command="xpjob 56 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Peixeiro" command="xpjob 58 581687 %p"/&gt;
+        &lt;item type="static" label="Equipamento"/&gt;
+        &lt;item type="sendCommand" label="Sapateiro" command="xpjob 15 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Joalheiro" command="xpjob 16 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Alfaiate" command="xpjob 27 581687 %p"/&gt;
+        &lt;item type="static" label="Outro"/&gt;
+        &lt;item type="sendCommand" label="Faz-tudo" command="xpjob 65 581687 %p"/&gt;
+        &lt;item type="static" label="Forjador"/&gt;
+        &lt;item type="sendCommand" label="Espada" command="xpjob 11 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Martelo" command="xpjob 14 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Adaga" command="xpjob 17 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Pazinha" command="xpjob 20 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Machado" command="xpjob 31 581687 %p"/&gt;
+        &lt;item type="static" label="Alfaiate"/&gt;
+        &lt;item type="sendCommand" label="Arco" command="xpjob 13 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Cajado" command="xpjob 18 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Varinha" command="xpjob 19 581687 %p"/&gt;
+      &lt;/item&gt;
+      &lt;item type="menu" label="Forjamagia"&gt;
+        &lt;item type="static" label="Equipamento"/&gt;
+        &lt;item type="sendCommand" label="Sapateiromago" command="xpjob 62 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Joalheiromago" command="xpjob 63 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Alfaiatemago" command="xpjob 64 581687 %p"/&gt;
+        &lt;item type="static" label="Forjamago"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Adagas" command="xpjob 43 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Espadas" command="xpjob 44 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Martelos" command="xpjob 45 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Pazinhas" command="xpjob 46 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Forjamago de Machados" command="xpjob 47 581687 %p"/&gt;
+        &lt;item type="static" label="Escultomago"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Arcos" command="xpjob 48 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Varinhas" command="xpjob 49 581687 %p"/&gt;
+        &lt;item type="sendCommand" label="Escultomago de Cajados" command="xpjob 50 581687 %p"/&gt;
+      &lt;/item&gt;
+    &lt;/item&gt;
+  &lt;/item&gt;
+  &lt;!--Section Apparence--&gt;
+  &lt;item type="menu" label="APARENCIA"&gt;
+    &lt;item type="static" label="Mudar Aparencia"/&gt;
+    &lt;item type="sendCommand" label="Gerenciador de aparencias" command="morph #look %p"/&gt;
+    &lt;item type="sendCommand" label="Moderador Leao" command="morph 1010 %p"/&gt;
+    &lt;item type="sendCommand" label="Moderador Aguia" command="morph 9059 %p"/&gt;
+    &lt;item type="sendCommand" label="Ulgrude" command="morph 8018 %p"/&gt;
+    &lt;item type="sendCommand" label="Ilyzaelle" command="morph 8036 %p"/&gt;
+    &lt;item type="sendCommand" label="Restaurar aparencia" command="morph -1 %p"/&gt;
+    &lt;item type="sendCommand" label="Ficar invisivel" command="inv %p"/&gt;
+    &lt;item type="static" label="Tamanho"/&gt;
+    &lt;item type="sendCommand" label="1%" command="size 1 %p"/&gt;
+    &lt;item type="sendCommand" label="25%" command="size 25 %p"/&gt;
+    &lt;item type="sendCommand" label="50%" command="size 50 %p"/&gt;
+    &lt;item type="sendCommand" label="75%" command="size 75 %p"/&gt;
+    &lt;item type="sendCommand" label="100%" command="size 100 %p"/&gt;
+    &lt;item type="sendCommand" label="150%" command="size 150 %p"/&gt;
+    &lt;item type="sendCommand" label="200%" command="size 200 %p"/&gt;
+    &lt;item type="sendCommand" label="500%" command="size 500 %p"/&gt;
+    &lt;item type="sendCommand" label="1000%" command="size 1000 %p"/&gt;
+    &lt;item type="sendCommand" label="5000%" command="size 5000 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Rangs--&gt;
+  &lt;item type="menu" label="Cargos"&gt;
+    &lt;item type="static" label="Atribuir Cargo"/&gt;
+    &lt;item type="sendCommand" label="Jogador normal GM0" command="setgroupe 0 %p"/&gt;
+    &lt;item type="sendCommand" label="Animador GM1" command="setgroupe 1 %p"/&gt;
+    &lt;item type="sendCommand" label="Moderador GM2" command="setgroupe 2 %p"/&gt;
+    &lt;item type="sendCommand" label="Mestre de Jogo GM3" command="setgroupe 3 %p"/&gt;
+    &lt;item type="sendCommand" label="Administrador GM4" command="setgroupe 4 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Ajout/Modifications--&gt;
+  &lt;item type="menu" label="Personalizacao"&gt;
+    &lt;item type="static" label="Adicionar Pontos"/&gt;
+    &lt;item type="sendCommand" label="Pacote de Pergaminhos" command="item 60038 %p"/&gt;
+    &lt;item type="sendCommand" label="Pontos de Caracteristica 100" command="capital 100 %p"/&gt;
+    &lt;item type="sendCommand" label="Pontos de Caracteristica 500" command="Capital 500 %p"/&gt;
+    &lt;item type="sendCommand" label="Pontos de Caracteristica 5000" command="Capital 5000 %p"/&gt;
+    &lt;item type="sendCommand" label="Pontos de Caracteristica 10000" command="Capital 10000 %p"/&gt;
+    &lt;item type="sendCommand" label="Pontos de Feitico 100" command="spellpoint 100 %p"/&gt;
+    &lt;item type="static" label="Subir Nivel"/&gt;
+    &lt;item type="sendCommand" label="Subir ao Nvl 50" command="level 50 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir ao Nvl 80" command="level 80 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir ao Nvl 100" command="level 100 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir ao Nvl 120" command="level 120 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir ao Nvl 150" command="level 150 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir ao Nvl 170" command="level 170 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir ao Nvl 199" command="level 199 %p"/&gt;
+    &lt;item type="sendCommand" label="Subir ao Nvl 200" command="level 200 %p"/&gt;
+    &lt;item type="static" label="Aprender feitico"/&gt;
+    &lt;item type="sendCommand" label="Doom" command="lspell 415 %p"/&gt;
+    &lt;item type="sendCommand" label="Matanca" command="lspell 411 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Alignement--&gt;
+  &lt;item type="menu" label="Alinhamento"&gt;
+    &lt;item type="static" label="Tornar-se"/&gt;
+    &lt;item type="sendCommand" label="Neutro" command="align 0 %p"/&gt;
+    &lt;item type="sendCommand" label="Bontariano" command="align 1 %p"/&gt;
+    &lt;item type="sendCommand" label="Brakmariano" command="align 2 %p"/&gt;
+    &lt;item type="sendCommand" label="Mercenario" command="align 3 %p"/&gt;
+    &lt;item type="sendCommand" label="Grau 8" command="honor 13000 %p"/&gt;
+    &lt;item type="sendCommand" label="Grau 9" command="honor 16000 %p"/&gt;
+    &lt;item type="sendCommand" label="Grau 10" command="honor 18000 %p"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Creation Objets--&gt;
+  &lt;item type="static" label="Criacao de Itens"/&gt;
+  &lt;item type="menu" label="Gerar Itens"&gt;
+    &lt;item type="sendCommand" label="Stats Perfeitos" command="ITEM #item MAX"/&gt;
+    &lt;item type="sendCommand" label="Stats Aleatorios" command="!getitem #item"/&gt;
+    &lt;item type="summoner" label="/ui itemsummoner"/&gt;
+    &lt;item type="sendCommand" label="Dar para" command="Gifts #item %p"/&gt;
+  &lt;/item&gt;
+  &lt;item type="menu" label="Itens de Profissao"&gt;
+    &lt;item type="sendCommand" label="Alquimista" command="item 1473 max %p"/&gt;
+    &lt;item type="menu" label="Coleta"&gt;
+      &lt;item type="sendCommand" label="Lenhador" command="item 454 max %p"/&gt;
+      &lt;item type="sendCommand" label="Mineiro" command="item 497 max %p"/&gt;
+      &lt;item type="sendCommand" label="Campones" command="item 577 max %p"/&gt;
+      &lt;item type="sendCommand" label="Pescador" command="item 596 max %p"/&gt;
+      &lt;item type="sendCommand" label="Cacador" command="item 494 max %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Artesanato"&gt;
+      &lt;item type="sendCommand" label="Padeiro" command="item 492 max %p"/&gt;
+      &lt;item type="sendCommand" label="Carniceiro" command="item 1645 max %p"/&gt;
+      &lt;item type="sendCommand" label="Peixeiro" command="item 1646 max %p"/&gt;
+      &lt;item type="static" label="Equipamento"/&gt;
+      &lt;item type="sendCommand" label="Sapateiro" command="item 579 max %p"/&gt;
+      &lt;item type="sendCommand" label="Joalheiro" command="item 491 max %p"/&gt;
+      &lt;item type="sendCommand" label="Alfaiate" command="item 951 max %p"/&gt;
+      &lt;item type="static" label="Outro"/&gt;
+      &lt;item type="sendCommand" label="Faz-tudo" command="item 7650 max %p"/&gt;
+      &lt;item type="static" label="Forjador"/&gt;
+      &lt;item type="sendCommand" label="Espada" command="item 494 max %p"/&gt;
+      &lt;item type="sendCommand" label="Martelo" command="item 493 max %p"/&gt;
+      &lt;item type="sendCommand" label="Adaga" command="item 495 max %p"/&gt;
+      &lt;item type="sendCommand" label="Pazinha" command="item 496 max %p"/&gt;
+      &lt;item type="sendCommand" label="Machado" command="item 922 max %p"/&gt;
+      &lt;item type="static" label="Alfaiate"/&gt;
+      &lt;item type="sendCommand" label="Arco" command="item 500 max %p"/&gt;
+      &lt;item type="sendCommand" label="Cajado" command="item 498 max %p"/&gt;
+      &lt;item type="sendCommand" label="Varinha" command="item 499 max %p"/&gt;
+    &lt;/item&gt;
+    &lt;item type="menu" label="Forjamagia"&gt;
+      &lt;item type="static" label="Equipamento"/&gt;
+      &lt;item type="sendCommand" label="Sapateiromago" command="item 7495 max %p"/&gt;
+      &lt;item type="sendCommand" label="Joalheiromago" command="item 7493 max %p"/&gt;
+      &lt;item type="sendCommand" label="Alfaiatemago" command="item 7494 max %p"/&gt;
+      &lt;item type="static" label="Forjamago"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Adagas" command="item 1520 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Espadas" command="item 1339 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Martelos" command="item 1561 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Pazinhas" command="item 1560 max %p"/&gt;
+      &lt;item type="sendCommand" label="Forjamago de Machados" command="item 1562 max %p"/&gt;
+      &lt;item type="static" label="Escultomago"/&gt;
+      &lt;item type="sendCommand" label="Escultomago de Arcos" command="item 1563 max %p"/&gt;
+      &lt;item type="sendCommand" label="Escultomago de Varinhas" command="item 1564 max %p"/&gt;
+      &lt;item type="sendCommand" label="Escultomago de Cajados" command="item 1565 max %p"/&gt;
+    &lt;/item&gt;
+  &lt;/item&gt;
+  &lt;item type="static" label="Mapa / Mobs"/&gt;
+  &lt;!--Section Monstres--&gt;
+  &lt;item type="menu" label="Monstros/Ambiente"&gt;
+    &lt;item type="static" label="Fazer aparecer"/&gt;
+    &lt;item type="static" label="Grupo Oficial"/&gt;
+    &lt;item type="sendCommand" label="Abraknyde Ancestral" command="spawn 173,200,240;651,80,92;651,80,92;651,80,92;917,40,48;917,40,48;917,40,48;917,40,48"/&gt;
+    &lt;item type="sendCommand" label="Bandidos de Cania" command="spawn 374,100,120;375,100,120;377,100,120"/&gt;
+    &lt;item type="sendCommand" label="Blop Multicor" command="spawn 1184,100,120;1185,100,120;1186,100,120;1187,100,120;1188,150,170"/&gt;
+    &lt;item type="sendCommand" label="Bworker" command="spawn 478,400,440;488,165,185;488,165,185;488,165,185;479,90,98;479,90,98;484,125,133"/&gt;
+    &lt;item type="sendCommand" label="Crocabulia" command="spawn 854,400,480;862,80,96;862,80,96;855,70,78;858,100,108;878,100,108;879,100,108;905,100,108"/&gt;
+    &lt;item type="sendCommand" label="Carvalho Mole" command="spawn 257,800,980;258,100,140;260,100,140"/&gt;
+    &lt;item type="sendCommand" label="Dark Vlad" command="spawn 107,120,140;110,25,37;110,25,37;110,25,37;291,40,48;291,40,48;54,32,40;54,32,40"/&gt;
+    &lt;item type="sendCommand" label="Grozilla e Grasmera" command="spawn 865,800,920;866,800,920"/&gt;
+    &lt;item type="sendCommand" label="Kralamar Gigante" command="spawn 423,1600,1640"/&gt;
+    &lt;item type="sendCommand" label="Mestre Corvok" command="spawn 289,120,200;819,60,68;820,60,68;824,80,88"/&gt;
+    &lt;item type="sendCommand" label="Mestre Pandora" command="spawn 514,200,200;612,200,240;607,100,100;566,40,52;578,45,53;579,55,55;580,85,85;537,200,240"/&gt;
+    &lt;item type="sendCommand" label="Mulobo" command="spawn 232,158,198;159,18,26;159,18,26;102,60,80;102,60,80;287,60,105;287,60,105;301,45,57"/&gt;
+    &lt;item type="sendCommand" label="Minotot" command="spawn 827,400,440;121,125,133;831,100,120;832,100,120;668,40,48;829,50,58;830,30,38;830,30,38"/&gt;
+    &lt;item type="sendCommand" label="Moon" command="spawn 226,200,200"/&gt;
+    &lt;item type="sendCommand" label="Ugah" command="spawn 1159,900,940;1158,149,201;1154,113,169;1157,144,204;1156,152,224;1155,134,190;1153,125,181;1153,125,181"/&gt;
+    &lt;item type="sendCommand" label="Peki Peki" command="spawn 605,800,840"/&gt;
+    &lt;item type="sendCommand" label="Skeunk" command="spawn 780,200,220;677,100,120;673,100,120;675,100,120;681,100,120"/&gt;
+    &lt;item type="sendCommand" label="Sphincter Cell" command="spawn 943,400,440;939,100,140;940,100,140;936,80,100;941,80,100;935,70,110;942,70,110;442,42,58"/&gt;
+    &lt;item type="sendCommand" label="Tynril" command="spawn 1072,200,240;1085,200,240;1086,200,240;1087,200,240"/&gt;
+    &lt;item type="sendCommand" label="Wa Wabbit" command="spawn 180,160,200;181,45,53;181,45,53"/&gt;
+    &lt;item type="static" label="Monstro"/&gt;
+    &lt;item type="sendCommand" label="Rei Estropajo" command="spawn 1057,203,239;1058,1,300;1058,1,300;1058,1,300;1058,1,300;1059,1,200;1059,1,200;1058,1;200"/&gt;
+    &lt;item type="static" label="Interacoes"/&gt;
+    &lt;item type="sendCommand" label="Atualizar grupos de mobs" command="rmobs"/&gt;
+  &lt;/item&gt;
+  &lt;!--Section Cellules de combats--&gt;
+  &lt;item type="menu" label="Celulas de combate"&gt;
+    &lt;item type="sendCommand" label="Ver celulas de combate" command="showfightpos"/&gt;
+    &lt;item type="static" label="Adicionar"/&gt;
+    &lt;item type="sendCommand" label="Posicao Equipe Azul" command="addfightpos 1"/&gt;
+    &lt;item type="sendCommand" label="Posicao Equipe Vermelha" command="addfightpos 0"/&gt;
+    &lt;item type="static" label="Remover"/&gt;
+    &lt;item type="sendCommand" label="Posicao Equipe Azul" command="delfightpos 1"/&gt;
+    &lt;item type="sendCommand" label="Posicao Equipe Vermelha" command="delfightpos 0"/&gt;
+  &lt;/item&gt;
+&lt;/commands&gt;
+</code></pre>
+</div>
+</details>
+</div>
+
+<h3>6. Contrôle final</h3>
+<ol>
+<li>Enregistrer le <code>loader.swf</code> modifié.</li>
+<li>Vérifier que <code>CustomAdminPopupMenu</code> est bien déclaré et utilisé par <code>AdminManager.as</code>.</li>
+<li>Vérifier que les deux constantes XML pointent vers la langue souhaitée.</li>
+<li>Ouvrir le menu administrateur en jeu et contrôler les sous-menus, couleurs et commandes sur un environnement de test.</li>
+<li>Ne déployer en production que les commandes réellement supportées et autorisées par le serveur Demonis.</li>
+</ol>
+
+<p class="muted">Crédits de la documentation source : Maestro-YacoOP / Onesv.fun, avec remerciements à Jeremy pour la base du menu-admin.</p>
+</section><p class="doc-back"><a href="index.html">← Accueil de la documentation</a> · <a href="#guide-content">Haut du guide ↑</a></p></article></div></main><footer data-demonis-footer></footer></body></html>

@@ -1,0 +1,36 @@
+{
+  "frames": {
+    "p4": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frame": {
+        "h": 18,
+        "w": 18,
+        "x": 1,
+        "y": 1
+      },
+      "sourceSize": {
+        "h": 18,
+        "w": 18
+      },
+      "spriteSourceSize": {
+        "h": 18,
+        "w": 18,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    }
+  },
+  "meta": {
+    "format": "RGBA8888",
+    "image": "atlas-1.webp",
+    "scale": "2",
+    "size": {
+      "w": 64,
+      "h": 64
+    }
+  }
+}

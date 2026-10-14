@@ -1,0 +1,72 @@
+{
+  "schema": 2,
+  "gfxId": 2,
+  "kind": "sprite",
+  "sourceSha1": "0000000000000000000000000000000000000000",
+  "authorFps": 12,
+  "playFps": 60,
+  "mode": "baked",
+  "special": true,
+  "specialReasons": ["script"],
+  "atlases": ["atlas-0.json"],
+  "parts": {},
+  "subs": {},
+  "mats": [],
+  "cxs": [],
+  "places": [],
+  "poses": [],
+  "anims": {
+    "staticR": {
+      "frames": 2,
+      "loopFrom": 1,
+      "loops": {},
+      "next": null,
+      "boundsPx": [-5, 5, -9, 0],
+      "events": [
+        {
+          "f": 1,
+          "type": "end"
+        }
+      ],
+      "bakedFrames": [
+        {
+          "tex": "f1",
+          "origin": [4.5, 9]
+        },
+        {
+          "tex": "f2",
+          "origin": [4.5, 9.5]
+        }
+      ]
+    },
+    "hitR": {
+      "frames": 1,
+      "loopFrom": null,
+      "loops": {},
+      "next": "staticr",
+      "boundsPx": [-5, 5, -9, 0],
+      "events": [
+        {
+          "f": 0,
+          "type": "sound",
+          "id": "golpe"
+        },
+        {
+          "f": 0,
+          "type": "anim",
+          "name": "staticr"
+        }
+      ],
+      "bakedFrames": [
+        {
+          "tex": "f3",
+          "origin": [4, 8]
+        }
+      ]
+    }
+  },
+  "dirs": {
+    "static": "R",
+    "hit": "R"
+  }
+}

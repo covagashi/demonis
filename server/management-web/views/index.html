@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Demonis Admin — DOFUS Retro 1.43.7</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="assets/styles.css?v=1.5.1">
+    <link rel="stylesheet" href="assets/extension.css?v=1.0.111">
+<script src="assets/demonis-layout.js?v=1.0.118-r25" defer></script></head>
+<body data-csrf="{{CSRF}}">
+<header class="hero">
+    <div>
+        <p class="eyebrow">DEMONIS ADMIN · DOFUS RETRO 1.43.7</p>
+        <h1>Administration du serveur</h1>
+        <p class="lead">Supervision, sauvegarde et contrôle local de MariaDB, Login, Exchange et Game.</p>
+    </div>
+    <div class="hero-meta">
+        <span>WAN <strong>127.0.0.1</strong></span>
+        <span>LAN <strong>127.0.0.1</strong></span>
+        <span>Java <strong>Temurin 11</strong></span>
+    </div>
+</header>
+<nav class="topnav demonis-main-nav" data-demonis-main-nav data-demonis-active="administration" data-demonis-accounts-href="/accounts"></nav>
+
+<main class="shell">
+    <section class="toolbar card">
+        <div>
+            <strong>État du serveur</strong>
+            <span id="lastRefresh">Chargement…</span>
+        </div>
+        <div class="actions main-actions">
+            <button id="refreshButton" class="button secondary" type="button">Actualiser</button>
+            <button id="startButton" disabled class="button primary" type="button">Démarrer Demonis</button>
+            <button id="saveButton" disabled class="button secondary" type="button">Sauvegarder</button>
+            <button id="backupButton" disabled class="button secondary" type="button">Backup SQL</button>
+        </div>
+    </section>
+
+    <section id="statusGrid" class="status-grid" aria-live="polite">
+        <article class="status-card" data-service="MariaDB">
+            <span class="status-dot"></span>
+            <div><small>Base de données</small><strong>MariaDB :3307</strong><p>Chargement…</p></div>
+        </article>
+        <article class="status-card" data-service="Login">
+            <span class="status-dot"></span>
+            <div><small>Client</small><strong>Login :1135</strong><p>Chargement…</p></div>
+        </article>
+        <article class="status-card" data-service="Exchange">
+            <span class="status-dot"></span>
+            <div><small>Interne</small><strong>Exchange :6667</strong><p>Chargement…</p></div>
+        </article>
+        <article class="status-card" data-service="Game">
+            <span class="status-dot"></span>
+            <div><small>Client</small><strong>Game :5555</strong><p>Chargement…</p></div>
+        </article>
+    </section>
+
+    <section class="card control-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">CONTRÔLE</p>
+                <h2>Actions serveur</h2>
+            </div>
+            <span id="controlBadge" class="badge pending">Contrôle à vérifier</span>
+        </div>
+
+        <div class="control-actions">
+            <button id="startGameButton" disabled class="button secondary" type="button">Démarrer Game</button>
+            <button id="restartGameButton" disabled class="button warning" type="button">Redémarrer Game</button>
+            <button id="stopGameButton" disabled class="button danger-outline" type="button">Arrêter Game</button>
+            <button id="restartButton" disabled class="button warning" type="button">Redémarrer Demonis</button>
+            <button id="stopButton" disabled class="button danger" type="button">Arrêter Demonis</button>
+        </div>
+        <p class="control-note">Les arrêts utilisent le canal local validé : Game sauvegarde son monde avant fermeture, puis Login/Exchange sont arrêtés proprement.</p>
+    </section>
+
+    <section class="card control-card" id="hdvBotMaintenance">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">HDV AUTOMATIQUE</p>
+                <h2>Offres générées par Demonis</h2>
+            </div>
+            <span id="hdvBotCount" class="badge pending">Chargement…</span>
+        </div>
+        <div class="control-actions">
+            <button id="refreshHdvBotButton" class="button secondary" type="button">Actualiser le compteur</button>
+            <button id="clearHdvBotButton" class="button danger-outline" type="button">Nettoyer les offres HDV du bot</button>
+        </div>
+        <p class="control-note">Le nettoyage ne cible que les offres possédant le propriétaire système <code>-1</code> et la métadonnée Demonis correspondante. Les offres joueurs ne sont jamais sélectionnées par cette action.</p>
+    </section>
+    <section class="two-columns">
+        <article class="card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RÉSEAU</p>
+                    <h2>Accès public</h2>
+                </div>
+                <span id="publicReadyBadge" class="badge pending">À vérifier</span>
+            </div>
+
+            <dl class="network-list">
+                <div><dt>IP publique</dt><dd>127.0.0.1</dd></div>
+                <div><dt>Serveur LAN</dt><dd>127.0.0.1</dd></div>
+                <div><dt>Login public</dt><dd>TCP 1135</dd></div>
+                <div><dt>Game public</dt><dd>TCP 5555</dd></div>
+                <div><dt>Exchange</dt><dd>127.0.0.1:6667</dd></div>
+                <div><dt>MariaDB</dt><dd>127.0.0.1:3307</dd></div>
+            </dl>
+
+            <div class="notice">
+                <strong>Important</strong>
+                <p>Les ports 6667 et 3307 restent internes. Aucun port supplémentaire n'est requis pour 04-Management.</p>
+            </div>
+
+            <div id="networkConfig" class="config-box">Lecture de la configuration…</div>
+        </article>
+
+        <article class="card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GESTION</p>
+                    <h2>Contrôle & sauvegardes</h2>
+                </div>
+            </div>
+
+            <div class="feature-list">
+                <div><strong>Contrôle Login</strong><span id="loginControlStatus">Chargement…</span></div>
+                <div><strong>Contrôle Game</strong><span id="gameControlStatus">Chargement…</span></div>
+                <div><strong>Dernier backup</strong><span id="lastBackupStatus">Chargement…</span></div>
+                <div><strong>Rétention</strong><span>30 jours</span></div>
+            </div>
+        </article>
+    </section>
+
+    <section class="card logs-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">JOURNAUX</p>
+                <h2>Console serveur</h2>
+            </div>
+            <div class="log-tools">
+                <span id="logStorage" class="badge pending">Calcul…</span>
+                <button id="clearLogsButton" class="button danger-outline" type="button">Vider les logs</button>
+            </div>
+            <select id="logSelect">
+                <option value="game">Game</option>
+                <option value="login">Login</option>
+                <option value="gameError">Erreurs Game</option>
+                <option value="loginError">Erreurs Login</option>
+            </select>
+        </div>
+        <p id="logPath" class="log-path"></p>
+        <pre id="logOutput">Chargement…</pre>
+    </section>
+
+    <div id="message" class="toast" hidden></div>
+</main>
+
+<footer data-demonis-footer></footer>
+
+<script src="assets/app.js?v=1.0.117-r2"></script>
+</body>
+</html>

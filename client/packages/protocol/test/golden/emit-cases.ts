@@ -1,0 +1,160 @@
+import type { GameLanguage } from "../../src/emit/index";
+import { out } from "../../src/emit/index";
+
+/**
+ * Casos de reemision del test golden (convenciones en `README.md`). Un caso por emisor de T4 y
+ * T5. `match` es una RegExp anclada; `build` reconstruye la linea con `out.*`. Las
+ * credenciales no se reemiten (llegan redactadas: `#1<REDACTED>`).
+ */
+export interface EmitCase {
+  /** Nombre del emisor, por ejemplo `out.game.selectCharacter`. */
+  name: string;
+  match: RegExp;
+  build(m: RegExpExecArray): string;
+  /** Linea de ejemplo que `match` reconoce y `build` reproduce (la usa el test del harness). */
+  sample: string;
+}
+
+const g = (m: RegExpExecArray, i: number): string => m[i] ?? "";
+
+// `Af` lo emiten igual login y game: un solo caso que comprueba que los dos coinciden.
+function queuePosition(): string {
+  const line = out.login.queuePosition();
+  if (line !== out.game.queuePosition()) {
+    throw new Error(
+      "out.login.queuePosition y out.game.queuePosition difieren",
+    );
+  }
+  return line;
+}
+
+export const EMIT_CASES: readonly EmitCase[] = [
+  {
+    name: "out.login.version",
+    // Regex estricta a proposito: una generica casaria con otras lineas.
+    match: /^(1\.43\.7e?)\|([a-z]{2})$/,
+    build: (m) => out.login.version(g(m, 1), g(m, 2)),
+    sample: "1.43.7e|es",
+  },
+  {
+    name: "out.login.queuePosition+out.game.queuePosition",
+    match: /^Af$/,
+    build: queuePosition,
+    sample: "Af",
+  },
+  {
+    name: "out.login.serverList",
+    match: /^Ax$/,
+    build: () => out.login.serverList(),
+    sample: "Ax",
+  },
+  {
+    name: "out.login.selectServer",
+    match: /^AX(-?\d+)$/,
+    build: (m) => out.login.selectServer(Number(g(m, 1))),
+    sample: "AX2",
+  },
+  {
+    name: "out.game.ticket",
+    match: /^AT(-?\d+)$/,
+    build: (m) => out.game.ticket(Number(g(m, 1))),
+    sample: "AT17",
+  },
+  {
+    name: "out.game.regionalVersion",
+    match: /^AV$/,
+    build: () => out.game.regionalVersion(),
+    sample: "AV",
+  },
+  {
+    name: "out.game.language",
+    match: /^Ag(es|fr|en)$/,
+    build: (m) => out.game.language(g(m, 1) as GameLanguage),
+    sample: "Ages",
+  },
+  {
+    name: "out.game.characterList",
+    match: /^AL$/,
+    build: () => out.game.characterList(),
+    sample: "AL",
+  },
+  {
+    name: "out.game.createCharacter",
+    match: /^AA([^|]+)\|(\d+)\|(\d+)\|(-?\d+)\|(-?\d+)\|(-?\d+)$/,
+    build: (m) =>
+      out.game.createCharacter({
+        name: g(m, 1),
+        classId: Number(g(m, 2)),
+        sex: Number(g(m, 3)),
+        colors: [Number(g(m, 4)), Number(g(m, 5)), Number(g(m, 6))],
+      }),
+    sample: "AADcuno|8|0|-1|-1|-1",
+  },
+  {
+    name: "out.game.deleteCharacter",
+    // La respuesta ya viaja escapada (`%20`); el emisor no la toca si no hay espacios.
+    match: /^AD(\d+)\|(.*)$/,
+    build: (m) => out.game.deleteCharacter(Number(g(m, 1)), g(m, 2)),
+    sample: "AD38|<REDACTED>",
+  },
+  {
+    name: "out.game.selectCharacter",
+    match: /^AS(\d+)$/,
+    build: (m) => out.game.selectCharacter(Number(g(m, 1))),
+    sample: "AS38",
+  },
+  {
+    name: "out.game.gameCreate",
+    match: /^GC1$/,
+    build: () => out.game.gameCreate(),
+    sample: "GC1",
+  },
+  {
+    name: "out.game.extraInfo",
+    match: /^GI$/,
+    build: () => out.game.extraInfo(),
+    sample: "GI",
+  },
+  {
+    name: "out.game.mapFull",
+    match: /^GD$/,
+    build: () => out.game.mapFull(),
+    sample: "GD",
+  },
+  {
+    name: "out.basic.ping",
+    match: /^ping$/,
+    build: () => out.basic.ping(),
+    sample: "ping",
+  },
+  {
+    name: "out.basic.qping",
+    match: /^qping$/,
+    build: () => out.basic.qping(),
+    sample: "qping",
+  },
+  {
+    name: "out.basic.rpong",
+    match: /^rpong(.*)$/,
+    build: (m) => out.basic.rpong(g(m, 1)),
+    sample: "rpong123",
+  },
+  {
+    name: "out.basic.adminCommand",
+    match: /^BA(.*)$/,
+    build: (m) => out.basic.adminCommand(g(m, 1)),
+    sample: "BABATP 8954 145",
+  },
+];
+
+/** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */
+export function matchEmitCases(
+  line: string,
+): { emitCase: EmitCase; match: RegExpExecArray }[] {
+  const found: { emitCase: EmitCase; match: RegExpExecArray }[] = [];
+  for (const emitCase of EMIT_CASES) {
+    const match = emitCase.match.exec(line);
+    if (match !== null) found.push({ emitCase, match });
+  }
+  return found;
+}

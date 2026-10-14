@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+
+import { handleIntent } from "../../src/intents/index";
+import type { SessionState } from "../../src/state/types";
+import { charPickState, worldState } from "../helpers";
+
+const cmd = (command: string) => ({ type: "adminCommand" as const, command });
+
+describe("adminCommand intent", () => {
+  it("adminCommand: requires gm and world", () => {
+    const world = worldState();
+    expect(world.account?.isGm).toBe(true);
+    const ok = handleIntent(world, cmd("WHO"), 0);
+    expect(ok.result).toEqual({ ok: true });
+    expect(ok.effects).toEqual([{ type: "send", line: "BAWHO" }]);
+    expect(ok.state).toBe(world);
+
+    const player: SessionState = {
+      ...world,
+      account: world.account && { ...world.account, isGm: false },
+    };
+    const refused = handleIntent(player, cmd("WHO"), 0);
+    expect(refused.result).toEqual({ ok: false, reason: "notGm" });
+    expect(refused.effects).toEqual([]);
+
+    const notWorld = handleIntent(charPickState(), cmd("WHO"), 0);
+    expect(notWorld.result).toEqual({ ok: false, reason: "phase" });
+    expect(notWorld.effects).toEqual([]);
+  });
+
+  it("adminCommand: validates the command text", () => {
+    const world = worldState();
+    for (const command of ["", "x".repeat(201), "TP 1\n2", "TP 1\r", "A\0B"]) {
+      const out = handleIntent(world, cmd(command), 0);
+      expect(out.result, JSON.stringify(command)).toEqual({
+        ok: false,
+        reason: "invalid",
+      });
+      expect(out.effects).toEqual([]);
+    }
+    expect(handleIntent(world, cmd("x".repeat(200)), 0).result).toEqual({
+      ok: true,
+    });
+  });
+});
+
+describe("requestMap intent", () => {
+  const withMap = (map: SessionState["map"]): SessionState => ({
+    ...worldState(),
+    map,
+  });
+  const header = {
+    id: 7411,
+    date: "0711291819",
+    keyHex: "3a045c1f",
+    loaded: true,
+    objectFrames: new Map<number, number>(),
+    objectInteractive: new Map<number, boolean>(),
+  };
+
+  it("requestMap: resends GD and clears the map error", () => {
+    const failed = withMap({ ...header, error: "mapData inválido" });
+    const out = handleIntent(failed, { type: "requestMap" }, 0);
+    expect(out.result).toEqual({ ok: true });
+    expect(out.effects).toEqual([{ type: "send", line: "GD" }]);
+    expect(out.state.map).toEqual(header);
+    expect(out.state.map).not.toHaveProperty("error");
+  });
+
+  it("requestMap: keeps the state when there is no error", () => {
+    const loaded = withMap(header);
+    const out = handleIntent(loaded, { type: "requestMap" }, 0);
+    expect(out.result).toEqual({ ok: true });
+    expect(out.effects).toEqual([{ type: "send", line: "GD" }]);
+    expect(out.state).toBe(loaded);
+  });
+
+  it("requestMap: needs a map in the world", () => {
+    const none = handleIntent(withMap(null), { type: "requestMap" }, 0);
+    expect(none.result).toEqual({ ok: false, reason: "phase" });
+    expect(none.effects).toEqual([]);
+    const pick = handleIntent(charPickState(), { type: "requestMap" }, 0);
+    expect(pick.result).toEqual({ ok: false, reason: "phase" });
+  });
+});

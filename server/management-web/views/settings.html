@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Paramètres — Demonis Admin</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/extension.css?v=1.3.9">
+<script src="assets/demonis-layout.js?v=1.0.118-r25" defer></script></head>
+<body data-csrf="{{CSRF}}">
+<header class="site-hero"><div class="hero-inner"><p class="eyebrow">DEMONIS ADMIN · DOFUS RETRO 1.43.7</p><h1>Configuration du serveur</h1><p>Options réelles Login/Game, gestion lisible du Smart Loot, et réglage du pity qui garantit un Smart Loot après un nombre configurable de combats éligibles sans succès.</p></div></header>
+<nav class="topnav demonis-main-nav" data-demonis-main-nav data-demonis-active="settings" data-demonis-accounts-href="/accounts"></nav>
+<main class="shell">
+<section id="engineNotice" class="notice"></section>
+
+<div class="game-tabs page-tabs" role="tablist" aria-label="Rubriques de configuration">
+    <button type="button" class="game-tab active" data-page-tab="server">Paramètres serveur</button>
+    <button type="button" class="game-tab" data-page-tab="loot">Smart Loot <span id="tabLootCount" class="tab-count"></span></button>
+    <button type="button" class="game-tab" data-page-tab="exclusions">Exclusions</button>
+</div>
+
+<div data-page-panel="server">
+<section class="panel settings-toolbar">
+    <div class="panel-title"><div><p class="eyebrow">CONFIGURATION</p><h2>Paramètres Login & Game</h2></div><span id="settingsCount" class="count-badge">Chargement…</span></div>
+    <div class="toolbar-fields">
+        <label><span>Recherche</span><input id="settingsSearch" type="search" placeholder="Nom technique, fonction ou description"></label>
+        <label><span>Composant</span><select id="componentFilter"><option value="">Login + Game</option><option>Login</option><option>Game</option></select></label>
+        <label><span>Catégorie</span><select id="categoryFilter"><option value="">Toutes les catégories</option></select></label>
+        <button id="reloadSettings" type="button" class="button secondary">Recharger</button>
+        <button id="restartGame" type="button" class="button warning">Redémarrer Game</button>
+    </div>
+    <p class="muted">Chaque option est affichée une seule fois et classée par composant puis par catégorie. Les réglages gameplay se trouvent dans <strong>Gameplay / options</strong>. Le badge <strong>Déduite</strong> indique qu'aucun commentaire précis n'existait dans le fichier et que l'explication est déduite du nom technique. Les secrets restent masqués.</p>
+</section>
+<section id="settings" class="settings-groups"><p class="muted">Chargement des paramètres…</p></section>
+</div>
+
+<div data-page-panel="loot" hidden>
+<section class="panel">
+    <div class="panel-title"><div><p class="eyebrow">SMART LOOT</p><h2>Règles de provenance</h2></div><div class="panel-actions"><button id="newRule" type="button" class="button primary">Nouvelle règle</button></div></div>
+    <div id="lootPresetStatus" class="loot-preset-status">Chargement de l'état du preset…</div>
+    <p>Le Smart Loot est <strong>additif</strong> : les drops natifs restent intacts. Le preset automatique relie les objets craftables aux monstres qui fournissent les ressources de leurs recettes. Les règles manuelles restent modifiables séparément, et le pity garantit un Smart Loot après un nombre configurable de combats éligibles sans succès.</p>
+    <div class="loot-toolbar"><input id="lootSearch" type="search" placeholder="Nom ou ID de monstre/objet, note…"><select id="lootEnabled"><option value="">Toutes les règles</option><option value="1">Actives</option><option value="0">Désactivées</option></select><span id="lootCount" class="count-badge"></span></div>
+    <div id="lootRules" class="loot-card-list"></div><div id="lootPager" class="pager"></div>
+</section>
+</div>
+
+<div data-page-panel="exclusions" hidden>
+<section class="panel">
+    <div class="panel-title"><div><p class="eyebrow">EXCLUSIONS</p><h2>Exclusions Smart Loot</h2></div><button id="newExclusion" type="button" class="button secondary">Nouvelle exclusion</button></div>
+    <p>Une exclusion neutralise uniquement la couche Smart Loot ; elle ne modifie jamais la table native <code>drops</code>. Le nom correspondant à l'ID est affiché lorsqu'il existe.</p>
+    <div id="lootExclusions" class="loot-card-list"></div>
+</section>
+</div>
+
+<div id="message" class="toast" hidden></div>
+</main><script src="assets/settings.js?v=1.3.7.1"></script>
+
+<footer data-demonis-footer></footer>
+</body></html>

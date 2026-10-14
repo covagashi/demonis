@@ -1,0 +1,42 @@
+[
+  {
+    "match": "2116",
+    "reason": "Procedural SWF 8 con filtros en 90 colocaciones (aviso programFilters): la máquina los marca y el pintado no los aplica; los anillos del tornado salen sin resplandor. Forma, movimiento, tiempos y fundido coherentes con el código.",
+    "firma": "s09_visual (Opus 5.5), revisión T5, 11-oct-2026"
+  },
+  {
+    "match": "911",
+    "reason": "attachMovie(\"cercle\") sin ese export en el SWF (aviso unresolvedAttach): en Flash tampoco hace nada. La bola, el destello y el anillo se ven completos.",
+    "firma": "s09_visual (Opus 5.5), revisión T5, 11-oct-2026"
+  },
+  {
+    "match": "601",
+    "reason": "Nunca llama a removeMovieClip: la máquina emite timeout a los 1.200 pasos (igual que el corte de 20 s de Flash) tras llamar a end en el paso 19. Mismo caso en 611, 902 y 2070; el sprint 18 sigue el combate con end o con el corte.",
+    "firma": "s09_visual (Opus 5.5), revisión T5, 11-oct-2026"
+  },
+  {
+    "match": "213",
+    "reason": "Llama a math.sin(0) en un SWF 7 y descarta el resultado: da undefined como en Flash Player (ADR 0001) y no cambia nada visible. Las chispas usan Math bien escrito y se ven completas.",
+    "firma": "s09_visual (Opus 5.5), revisión T5, 11-oct-2026"
+  },
+  {
+    "match": "511",
+    "reason": "El horneado por defecto no ejecuta el onClipEvent que funde las zarzas (_alpha 150 menos 1,3 por frame) ni ve el RemoveSprite de _parent del frame 147: sale sin fundido y en bucle (207 ticks). El programa (needsProgram, T5) lo hace bien: fundido y remove en el paso 147. En la tira de la revisión las zarzas se ven punteadas por la reducción (piezas a escala 0,07), no por la máquina.",
+    "firma": "s09_visual (Opus 5.5), revisión T5, 11-oct-2026"
+  },
+  {
+    "match": "1001",
+    "reason": "El horneado por defecto no funde la raíz al final (onClipEvent) y queda opaco hasta el remove; el programa (needsProgram, T5) funde entre los pasos 118 y 137. Por lo demás, frame a frame igual.",
+    "firma": "s09_visual (Opus 5.5), revisión T5, 11-oct-2026"
+  },
+  {
+    "match": "1056",
+    "reason": "Sprite de personaje huérfano en clips/spells (etiquetas StaticR, WalkR..., GAC.applyAnim): ningún hechizo lo usa y el bueno está en clips/sprites/1056.swf. El horneado recorre la raíz entera (237 frames); no lleva programa (ORPHAN_SPRITES).",
+    "firma": "s09_visual (Opus 5.5), revisión T5, 11-oct-2026"
+  },
+  {
+    "match": "1481",
+    "reason": "Sprite de personaje huérfano en clips/spells (18 exports staticR, walkR...; raíz vacía, aviso ignoredExport): ningún hechizo lo usa y el bueno está en clips/sprites/1481.swf. Se publica la raíz vacía; no lleva programa (ORPHAN_SPRITES).",
+    "firma": "s09_visual (Opus 5.5), revisión T5, 11-oct-2026"
+  }
+]

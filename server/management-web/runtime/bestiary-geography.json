@@ -1,0 +1,4915 @@
+{
+  "areas": [
+    {
+      "id": 0,
+      "name": "Amakna"
+    },
+    {
+      "id": 1,
+      "name": "L'?le des Wabbits"
+    },
+    {
+      "id": 2,
+      "name": "L'?le de Moon"
+    },
+    {
+      "id": 4,
+      "name": "Tain?la"
+    },
+    {
+      "id": 6,
+      "name": "For?t des Abraknydes"
+    },
+    {
+      "id": 7,
+      "name": "Bonta"
+    },
+    {
+      "id": 8,
+      "name": "Plaine de Cania"
+    },
+    {
+      "id": 11,
+      "name": "Br?kmar"
+    },
+    {
+      "id": 12,
+      "name": "Lande de Sidimote"
+    },
+    {
+      "id": 14,
+      "name": "Village des Brigandins"
+    },
+    {
+      "id": 18,
+      "name": "Astrub"
+    },
+    {
+      "id": 22,
+      "name": "Pandala Feu"
+    },
+    {
+      "id": 24,
+      "name": "Pandala Donjon"
+    },
+    {
+      "id": 27,
+      "name": "Donjon Abraknyde"
+    },
+    {
+      "id": 29,
+      "name": "Donjon des Tofus"
+    },
+    {
+      "id": 31,
+      "name": "Le labyrinthe du Minotoror"
+    },
+    {
+      "id": 32,
+      "name": "La biblioth?que du Ma?tre Corbac"
+    },
+    {
+      "id": 33,
+      "name": "Donjon des Canid"
+    },
+    {
+      "id": 34,
+      "name": "Caverne du Koulosse"
+    },
+    {
+      "id": 35,
+      "name": "Repaire de Skeunk"
+    },
+    {
+      "id": 36,
+      "name": "Sanctuaire des Familiers"
+    },
+    {
+      "id": 37,
+      "name": "Donjon des Craqueleurs"
+    },
+    {
+      "id": 39,
+      "name": "Donjon des Bworks"
+    },
+    {
+      "id": 40,
+      "name": "Donjon des Scarafeuilles"
+    },
+    {
+      "id": 41,
+      "name": "Donjon des Champs"
+    },
+    {
+      "id": 42,
+      "name": "Zone arctique"
+    },
+    {
+      "id": 43,
+      "name": "Donjon du Dragon Cochon"
+    },
+    {
+      "id": 44,
+      "name": "Donjon des Dragoeufs"
+    },
+    {
+      "id": 45,
+      "name": "Incarnam"
+    },
+    {
+      "id": 46,
+      "name": "Ile d'Otoma"
+    },
+    {
+      "id": 48,
+      "name": "Ile de Frigost"
+    }
+  ],
+  "zones": [
+    {
+      "id": 3,
+      "name": "le champ des Ingalsses",
+      "area": 0
+    },
+    {
+      "id": 4,
+      "name": "la forêt d'Amakna",
+      "area": 0
+    },
+    {
+      "id": 5,
+      "name": "le coin des Bouftous",
+      "area": 0
+    },
+    {
+      "id": 6,
+      "name": "le cimetiére",
+      "area": 0
+    },
+    {
+      "id": 9,
+      "name": "la forêt maléfique",
+      "area": 0
+    },
+    {
+      "id": 10,
+      "name": "le village",
+      "area": 0
+    },
+    {
+      "id": 11,
+      "name": "le territoire des Porcos",
+      "area": 0
+    },
+    {
+      "id": 29,
+      "name": "le souterrain",
+      "area": 0
+    },
+    {
+      "id": 33,
+      "name": "la forêt des Abraknydes",
+      "area": 6
+    },
+    {
+      "id": 77,
+      "name": "la gelaxième dimension",
+      "area": 0
+    },
+    {
+      "id": 78,
+      "name": "la gelaxième dimension (royale)",
+      "area": 0
+    },
+    {
+      "id": 80,
+      "name": "la seconde plate-forme",
+      "area": 14
+    },
+    {
+      "id": 82,
+      "name": "le donjon des Bouftous",
+      "area": 4
+    },
+    {
+      "id": 91,
+      "name": "le souterrain mystérieux",
+      "area": 0
+    },
+    {
+      "id": 94,
+      "name": "le donjon du Bworker",
+      "area": 12
+    },
+    {
+      "id": 95,
+      "name": "la cité d'Astrub",
+      "area": 18
+    },
+    {
+      "id": 96,
+      "name": "l'exploitation minière d'Astrub",
+      "area": 18
+    },
+    {
+      "id": 97,
+      "name": "la forêt d'Astrub",
+      "area": 18
+    },
+    {
+      "id": 116,
+      "name": "le village de Feudala",
+      "area": 22
+    },
+    {
+      "id": 124,
+      "name": "la caverne des Bulbes",
+      "area": 24
+    },
+    {
+      "id": 125,
+      "name": "le repaire des Pandikazes - Première plate-forme",
+      "area": 24
+    },
+    {
+      "id": 126,
+      "name": "le repaire des Pandikazes - Seconde plate-forme",
+      "area": 24
+    },
+    {
+      "id": 127,
+      "name": "le repaire des Pandikazes - Troisième plate-forme",
+      "area": 24
+    },
+    {
+      "id": 128,
+      "name": "le repaire des Pandikazes - Quatrième plate-forme",
+      "area": 24
+    },
+    {
+      "id": 129,
+      "name": "le repaire des Pandikazes - Cinquième plate-forme",
+      "area": 24
+    },
+    {
+      "id": 130,
+      "name": "le repaire des Pandikazes - Sixième plate-forme",
+      "area": 24
+    },
+    {
+      "id": 131,
+      "name": "le repaire des Pandikazes - Septième plate-forme",
+      "area": 24
+    },
+    {
+      "id": 132,
+      "name": "le repaire des Pandikazes - Huitième plate-forme",
+      "area": 24
+    },
+    {
+      "id": 133,
+      "name": "le donjon des Kitsounes - Salle 1",
+      "area": 24
+    },
+    {
+      "id": 134,
+      "name": "le donjon des Kitsounes - Salle 2",
+      "area": 24
+    },
+    {
+      "id": 136,
+      "name": "le donjon des Kitsounes - Salle 4",
+      "area": 24
+    },
+    {
+      "id": 137,
+      "name": "le donjon des Kitsounes - Salle 4",
+      "area": 24
+    },
+    {
+      "id": 138,
+      "name": "le donjon des Kitsounes - Salle 4",
+      "area": 24
+    },
+    {
+      "id": 139,
+      "name": "le donjon des Kitsounes - Salle 5",
+      "area": 24
+    },
+    {
+      "id": 140,
+      "name": "le donjon des Kitsounes - Salle 6",
+      "area": 24
+    },
+    {
+      "id": 141,
+      "name": "le donjon des Kitsounes - Repaire du Tanukou",
+      "area": 24
+    },
+    {
+      "id": 151,
+      "name": "le donjon des Firefoux - Salle 7",
+      "area": 24
+    },
+    {
+      "id": 153,
+      "name": "le repaire des Pandikazes - Plate-forme finale",
+      "area": 24
+    },
+    {
+      "id": 154,
+      "name": "le donjon Cochon - Salle 1",
+      "area": 43
+    },
+    {
+      "id": 155,
+      "name": "le donjon Cochon - Salle 2",
+      "area": 43
+    },
+    {
+      "id": 156,
+      "name": "le donjon Cochon - Salle 3",
+      "area": 43
+    },
+    {
+      "id": 157,
+      "name": "le donjon Cochon - Salle 4",
+      "area": 43
+    },
+    {
+      "id": 158,
+      "name": "le donjon Cochon - Salle 5",
+      "area": 43
+    },
+    {
+      "id": 159,
+      "name": "le donjon Cochon - Salle 6",
+      "area": 43
+    },
+    {
+      "id": 164,
+      "name": "l'île du château des Wabbits",
+      "area": 1
+    },
+    {
+      "id": 165,
+      "name": "la jungle profonde de Moon",
+      "area": 2
+    },
+    {
+      "id": 167,
+      "name": "le bateau pirate",
+      "area": 2
+    },
+    {
+      "id": 168,
+      "name": "la forêt des Abraknydes Sombres",
+      "area": 6
+    },
+    {
+      "id": 175,
+      "name": "le donjon Abraknyde - Salle 1",
+      "area": 27
+    },
+    {
+      "id": 201,
+      "name": "le donjon des Tofus - Salle 1",
+      "area": 29
+    },
+    {
+      "id": 202,
+      "name": "le donjon des Tofus - Salle 2",
+      "area": 29
+    },
+    {
+      "id": 203,
+      "name": "le donjon des Tofus - Salle 3",
+      "area": 29
+    },
+    {
+      "id": 204,
+      "name": "le donjon des Tofus - Salle 4",
+      "area": 29
+    },
+    {
+      "id": 207,
+      "name": "le donjon des Tofus - Salle 7",
+      "area": 29
+    },
+    {
+      "id": 208,
+      "name": "le donjon des Tofus - Salle 8",
+      "area": 29
+    },
+    {
+      "id": 210,
+      "name": "le labyrinthe du Minotoror",
+      "area": 31
+    },
+    {
+      "id": 211,
+      "name": "la bibliothèque du Maître Corbac",
+      "area": 32
+    },
+    {
+      "id": 214,
+      "name": "le donjon des Canidés - Salle 2",
+      "area": 33
+    },
+    {
+      "id": 215,
+      "name": "le donjon des Canidés - Salle 3",
+      "area": 33
+    },
+    {
+      "id": 216,
+      "name": "le donjon des Canidés - Salle 4",
+      "area": 33
+    },
+    {
+      "id": 217,
+      "name": "le donjon des Canidés - Salle 5",
+      "area": 33
+    },
+    {
+      "id": 218,
+      "name": "le donjon des Canidés - Salle 6",
+      "area": 33
+    },
+    {
+      "id": 219,
+      "name": "le donjon des Canidés - Salle 7",
+      "area": 33
+    },
+    {
+      "id": 220,
+      "name": "le donjon des Canidés - Salle 8",
+      "area": 33
+    },
+    {
+      "id": 221,
+      "name": "le donjon des Canidés - Salle 9",
+      "area": 33
+    },
+    {
+      "id": 222,
+      "name": "le donjon des Canidés - Salle 10",
+      "area": 33
+    },
+    {
+      "id": 223,
+      "name": "la caverne du Koulosse - Salle 1",
+      "area": 34
+    },
+    {
+      "id": 224,
+      "name": "la caverne du Koulosse - Salle 2",
+      "area": 34
+    },
+    {
+      "id": 225,
+      "name": "la caverne du Koulosse - Salle 3",
+      "area": 34
+    },
+    {
+      "id": 226,
+      "name": "la caverne du Koulosse - Salle 4",
+      "area": 34
+    },
+    {
+      "id": 227,
+      "name": "la caverne du Koulosse - Salle 5",
+      "area": 34
+    },
+    {
+      "id": 228,
+      "name": "la caverne du Koulosse - Salle 6",
+      "area": 34
+    },
+    {
+      "id": 229,
+      "name": "la caverne du Koulosse - L'antre",
+      "area": 34
+    },
+    {
+      "id": 236,
+      "name": "le sanctuaire des Familiers",
+      "area": 36
+    },
+    {
+      "id": 243,
+      "name": "le donjon des Craqueleurs - Salle 1",
+      "area": 37
+    },
+    {
+      "id": 244,
+      "name": "le donjon des Craqueleurs - Salle 2",
+      "area": 37
+    },
+    {
+      "id": 245,
+      "name": "le donjon des Craqueleurs - Salle 3",
+      "area": 37
+    },
+    {
+      "id": 246,
+      "name": "le donjon des Craqueleurs - Salle 4",
+      "area": 37
+    },
+    {
+      "id": 247,
+      "name": "le donjon des Craqueleurs - Salle 5",
+      "area": 37
+    },
+    {
+      "id": 248,
+      "name": "le donjon des Craqueleurs - Salle 6",
+      "area": 37
+    },
+    {
+      "id": 249,
+      "name": "le donjon des Craqueleurs - Salle 7",
+      "area": 37
+    },
+    {
+      "id": 250,
+      "name": "le donjon des Craqueleurs - Salle 8",
+      "area": 37
+    },
+    {
+      "id": 252,
+      "name": "le donjon des Craqueleurs - Salle 11",
+      "area": 37
+    },
+    {
+      "id": 254,
+      "name": "le repaire de Skeunk - Salle 1",
+      "area": 35
+    },
+    {
+      "id": 255,
+      "name": "le repaire de Skeunk - Salle 2",
+      "area": 35
+    },
+    {
+      "id": 256,
+      "name": "le repaire de Skeunk - Salle 3",
+      "area": 35
+    },
+    {
+      "id": 257,
+      "name": "le repaire de Skeunk - Emeraude",
+      "area": 35
+    },
+    {
+      "id": 258,
+      "name": "le repaire de Skeunk - Rubise",
+      "area": 35
+    },
+    {
+      "id": 259,
+      "name": "le repaire de Skeunk - Saphira",
+      "area": 35
+    },
+    {
+      "id": 260,
+      "name": "le repaire de Skeunk - Diamantine",
+      "area": 35
+    },
+    {
+      "id": 266,
+      "name": "le repaire de Skeunk - Salle 4",
+      "area": 35
+    },
+    {
+      "id": 268,
+      "name": "le donjon des Tofus - Salle 9",
+      "area": 29
+    },
+    {
+      "id": 269,
+      "name": "le donjon des Tofus - Salle 10",
+      "area": 29
+    },
+    {
+      "id": 270,
+      "name": "le donjon des Tofus - Salle 11",
+      "area": 29
+    },
+    {
+      "id": 271,
+      "name": "le donjon des Tofus - Salle 12",
+      "area": 29
+    },
+    {
+      "id": 272,
+      "name": "le donjon des Tofus - Salle 13",
+      "area": 29
+    },
+    {
+      "id": 273,
+      "name": "le donjon des Tofus - Salle 14",
+      "area": 29
+    },
+    {
+      "id": 274,
+      "name": "le donjon des Tofus - Salle 15",
+      "area": 29
+    },
+    {
+      "id": 284,
+      "name": "le donjon des Bworks - Salle 1",
+      "area": 39
+    },
+    {
+      "id": 285,
+      "name": "le donjon des Bworks - Salle 2",
+      "area": 39
+    },
+    {
+      "id": 286,
+      "name": "le donjon des Bworks - Salle 3",
+      "area": 39
+    },
+    {
+      "id": 287,
+      "name": "le donjon des Bworks - Cachot",
+      "area": 39
+    },
+    {
+      "id": 288,
+      "name": "le donjon des Bworks - Salle 4",
+      "area": 39
+    },
+    {
+      "id": 289,
+      "name": "le donjon des Bworks - Salle 5",
+      "area": 39
+    },
+    {
+      "id": 290,
+      "name": "le donjon des Bworks - Salle 6",
+      "area": 39
+    },
+    {
+      "id": 291,
+      "name": "le donjon des Bworks - Salle 7",
+      "area": 39
+    },
+    {
+      "id": 292,
+      "name": "le donjon des Canidés - Salle 11",
+      "area": 33
+    },
+    {
+      "id": 294,
+      "name": "le donjon des Canidés - Salle 13",
+      "area": 33
+    },
+    {
+      "id": 295,
+      "name": "le donjon des Canidés - Salle 14",
+      "area": 33
+    },
+    {
+      "id": 297,
+      "name": "le donjon des Scarafeuilles - Salle 1",
+      "area": 40
+    },
+    {
+      "id": 299,
+      "name": "le donjon des Scarafeuilles - Salle 3",
+      "area": 40
+    },
+    {
+      "id": 300,
+      "name": "le donjon des Scarafeuilles - Salle 4",
+      "area": 40
+    },
+    {
+      "id": 301,
+      "name": "le donjon des Scarafeuilles - Salle 5",
+      "area": 40
+    },
+    {
+      "id": 302,
+      "name": "le donjon des Scarafeuilles - Salle 6",
+      "area": 40
+    },
+    {
+      "id": 303,
+      "name": "le donjon des Scarafeuilles - Salle 7",
+      "area": 40
+    },
+    {
+      "id": 304,
+      "name": "le donjon des Scarafeuilles - Salle 8",
+      "area": 40
+    },
+    {
+      "id": 306,
+      "name": "le donjon des Champs - Salle 1",
+      "area": 41
+    },
+    {
+      "id": 307,
+      "name": "le donjon des Champs - Salle 2",
+      "area": 41
+    },
+    {
+      "id": 308,
+      "name": "le donjon des Champs - Salle 3",
+      "area": 41
+    },
+    {
+      "id": 309,
+      "name": "le donjon des Champs - Salle 4",
+      "area": 41
+    },
+    {
+      "id": 310,
+      "name": "le donjon des Champs - Salle 5",
+      "area": 41
+    },
+    {
+      "id": 311,
+      "name": "le donjon des Champs - Salle 6",
+      "area": 41
+    },
+    {
+      "id": 312,
+      "name": "le donjon des Champs - Salle 7",
+      "area": 41
+    },
+    {
+      "id": 313,
+      "name": "le donjon des Tofus - Salle 16",
+      "area": 29
+    },
+    {
+      "id": 317,
+      "name": "le donjon des Craqueleurs - Salle 9",
+      "area": 37
+    },
+    {
+      "id": 321,
+      "name": "le donjon de Nowel",
+      "area": 42
+    },
+    {
+      "id": 322,
+      "name": "le donjon Cochon - Salle 7",
+      "area": 43
+    },
+    {
+      "id": 323,
+      "name": "le donjon Cochon - Salle 8",
+      "area": 43
+    },
+    {
+      "id": 324,
+      "name": "le donjon Cochon - Salle 9",
+      "area": 43
+    },
+    {
+      "id": 325,
+      "name": "le donjon Dragoeuf - Salle 1",
+      "area": 44
+    },
+    {
+      "id": 326,
+      "name": "le donjon Dragoeuf - Salle 2",
+      "area": 44
+    },
+    {
+      "id": 327,
+      "name": "le donjon Dragoeuf - Salle 3",
+      "area": 44
+    },
+    {
+      "id": 328,
+      "name": "le donjon Dragoeuf - Salle 4",
+      "area": 44
+    },
+    {
+      "id": 329,
+      "name": "le donjon Dragoeuf - Salle 5",
+      "area": 44
+    },
+    {
+      "id": 330,
+      "name": "le donjon Dragoeuf - Salle 6",
+      "area": 44
+    },
+    {
+      "id": 331,
+      "name": "le donjon Dragoeuf - Salle 7",
+      "area": 44
+    },
+    {
+      "id": 332,
+      "name": "le donjon Dragoeuf - Salle 8",
+      "area": 44
+    },
+    {
+      "id": 333,
+      "name": "le donjon Dragoeuf - Salle 9",
+      "area": 44
+    },
+    {
+      "id": 336,
+      "name": "le donjon Ensablé",
+      "area": 18
+    },
+    {
+      "id": 337,
+      "name": "le donjon des Rats de Bonta",
+      "area": 7
+    },
+    {
+      "id": 338,
+      "name": "le donjon des Rats de Brâkmar",
+      "area": 11
+    },
+    {
+      "id": 339,
+      "name": "le donjon des Rats du Château d'Amakna",
+      "area": 0
+    },
+    {
+      "id": 440,
+      "name": "les pitons rocheux",
+      "area": 45
+    },
+    {
+      "id": 447,
+      "name": "le donjon",
+      "area": 45
+    },
+    {
+      "id": 448,
+      "name": "un térritoire inconnu",
+      "area": 45
+    },
+    {
+      "id": 452,
+      "name": "la mer",
+      "area": 46
+    },
+    {
+      "id": 459,
+      "name": "le canopée du Kimbo",
+      "area": 46
+    },
+    {
+      "id": 460,
+      "name": "la grotte Hesque",
+      "area": 46
+    },
+    {
+      "id": 463,
+      "name": "le laboratoire du Tynril",
+      "area": 46
+    },
+    {
+      "id": 470,
+      "name": "le goulet du Rasboul",
+      "area": 46
+    },
+    {
+      "id": 471,
+      "name": "Tourbière nauséabonde",
+      "area": 46
+    },
+    {
+      "id": 474,
+      "name": "la cale de l'arche d'Otomaï",
+      "area": 46
+    },
+    {
+      "id": 484,
+      "name": "l'Orée de la Millifutaie",
+      "area": 0
+    },
+    {
+      "id": 491,
+      "name": "le donjondes Larves",
+      "area": 0
+    },
+    {
+      "id": 493,
+      "name": "le donjon des Blops",
+      "area": 8
+    },
+    {
+      "id": 494,
+      "name": "le donjon Fungus",
+      "area": 12
+    },
+    {
+      "id": 496,
+      "name": "le donjon de Ku'tan",
+      "area": 12
+    },
+    {
+      "id": 497,
+      "name": "le donjon d'Ilyzaelle",
+      "area": 8
+    },
+    {
+      "id": 800,
+      "name": "La Bourgade",
+      "area": 48
+    },
+    {
+      "id": 801,
+      "name": "Le Port de givre",
+      "area": 48
+    },
+    {
+      "id": 802,
+      "name": "Les Champs de glace",
+      "area": 48
+    },
+    {
+      "id": 803,
+      "name": "La Forêt des Pins Perdus",
+      "area": 48
+    },
+    {
+      "id": 804,
+      "name": "Le Lac gelé",
+      "area": 48
+    },
+    {
+      "id": 805,
+      "name": "Le Berceau d'Alma",
+      "area": 48
+    },
+    {
+      "id": 806,
+      "name": "Les Larmes d'Ouronigride",
+      "area": 48
+    },
+    {
+      "id": 807,
+      "name": "La Crevasse Perge",
+      "area": 48
+    },
+    {
+      "id": 808,
+      "name": "La Forêt pétrifiée",
+      "area": 48
+    },
+    {
+      "id": 809,
+      "name": "Le Mont Torride",
+      "area": 48
+    },
+    {
+      "id": 810,
+      "name": "Les Crocs de verre",
+      "area": 48
+    },
+    {
+      "id": 811,
+      "name": "Entrée du château de Harebourg",
+      "area": 48
+    },
+    {
+      "id": 813,
+      "name": "Serre du Royalmouth - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 814,
+      "name": "Excavation du Mansot Royal - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 815,
+      "name": "Épave du Grolandais violent - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 816,
+      "name": "Hypogée de l'Obsidiantre - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 817,
+      "name": "Tanière Givrefoux - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 818,
+      "name": "Antre du Korriandre - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 819,
+      "name": "Cavernes du Kolosso - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 820,
+      "name": "Antichambre des Gloursons - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 821,
+      "name": "Transporteur de Sylargh - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 822,
+      "name": "Salons privés de Klime - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 823,
+      "name": "Laboratoire de Nileza - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 824,
+      "name": "Forgefroide de Missiz Frizz - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 825,
+      "name": "Château du Comte Harebourg - Salle finale",
+      "area": 48
+    },
+    {
+      "id": 826,
+      "name": "Mine de Sakaï - Salle finale",
+      "area": 48
+    }
+  ],
+  "monsters": {
+    "78": {
+      "zones": [
+        5,
+        310,
+        311,
+        312
+      ],
+      "areas": [
+        0,
+        41
+      ]
+    },
+    "59": {
+      "zones": [
+        5,
+        306,
+        307,
+        308,
+        310
+      ],
+      "areas": [
+        0,
+        41
+      ]
+    },
+    "47": {
+      "zones": [
+        4,
+        175
+      ],
+      "areas": [
+        0,
+        27
+      ]
+    },
+    "134": {
+      "zones": [
+        4,
+        82
+      ],
+      "areas": [
+        0,
+        4
+      ]
+    },
+    "55": {
+      "zones": [
+        77
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "85": {
+      "zones": [
+        78
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "98": {
+      "zones": [
+        204,
+        269
+      ],
+      "areas": [
+        29
+      ]
+    },
+    "887": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "841": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "1180": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "849": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "1229": {
+      "zones": [
+        452
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1231": {
+      "zones": [
+        452
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1230": {
+      "zones": [
+        452
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1155": {
+      "zones": [
+        494
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "843": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "839": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "868": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "851": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "867": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "869": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "891": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "287": {
+      "zones": [
+        116,
+        214,
+        216,
+        217,
+        218,
+        219,
+        220,
+        292,
+        295
+      ],
+      "areas": [
+        22,
+        33
+      ]
+    },
+    "4096": {
+      "zones": [
+        800,
+        801
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4100": {
+      "zones": [
+        800,
+        802,
+        803,
+        804,
+        813
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4105": {
+      "zones": [
+        803,
+        804,
+        814
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4111": {
+      "zones": [
+        803
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4116": {
+      "zones": [
+        805,
+        815
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4124": {
+      "zones": [
+        806,
+        816
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4130": {
+      "zones": [
+        807,
+        817
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4137": {
+      "zones": [
+        808,
+        818
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4153": {
+      "zones": [
+        809,
+        820
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4144": {
+      "zones": [
+        810,
+        819
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4160": {
+      "zones": [
+        811,
+        826
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "651": {
+      "zones": [
+        33
+      ],
+      "areas": [
+        6
+      ]
+    },
+    "253": {
+      "zones": [
+        33,
+        175
+      ],
+      "areas": [
+        6,
+        27
+      ]
+    },
+    "254": {
+      "zones": [
+        33
+      ],
+      "areas": [
+        6
+      ]
+    },
+    "291": {
+      "zones": [
+        9,
+        97
+      ],
+      "areas": [
+        0,
+        18
+      ]
+    },
+    "110": {
+      "zones": [
+        6,
+        9,
+        97
+      ],
+      "areas": [
+        0,
+        18
+      ]
+    },
+    "107": {
+      "zones": [
+        9
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "54": {
+      "zones": [
+        6,
+        9,
+        97
+      ],
+      "areas": [
+        0,
+        18
+      ]
+    },
+    "494": {
+      "zones": [
+        10,
+        484
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "177": {
+      "zones": [
+        11
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "52": {
+      "zones": [
+        3
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "157": {
+      "zones": [
+        3
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "118": {
+      "zones": [
+        29,
+        96
+      ],
+      "areas": [
+        0,
+        18
+      ]
+    },
+    "72": {
+      "zones": [
+        164
+      ],
+      "areas": [
+        1
+      ]
+    },
+    "68": {
+      "zones": [
+        164
+      ],
+      "areas": [
+        1
+      ]
+    },
+    "96": {
+      "zones": [
+        164
+      ],
+      "areas": [
+        1
+      ]
+    },
+    "64": {
+      "zones": [
+        164
+      ],
+      "areas": [
+        1
+      ]
+    },
+    "65": {
+      "zones": [
+        164
+      ],
+      "areas": [
+        1
+      ]
+    },
+    "99": {
+      "zones": [
+        164
+      ],
+      "areas": [
+        1
+      ]
+    },
+    "97": {
+      "zones": [
+        164
+      ],
+      "areas": [
+        1
+      ]
+    },
+    "181": {
+      "zones": [
+        164
+      ],
+      "areas": [
+        1
+      ]
+    },
+    "180": {
+      "zones": [
+        164
+      ],
+      "areas": [
+        1
+      ]
+    },
+    "226": {
+      "zones": [
+        165
+      ],
+      "areas": [
+        2
+      ]
+    },
+    "228": {
+      "zones": [
+        167,
+        474
+      ],
+      "areas": [
+        2,
+        46
+      ]
+    },
+    "229": {
+      "zones": [
+        167,
+        474
+      ],
+      "areas": [
+        2,
+        46
+      ]
+    },
+    "230": {
+      "zones": [
+        167
+      ],
+      "areas": [
+        2
+      ]
+    },
+    "231": {
+      "zones": [
+        167,
+        474
+      ],
+      "areas": [
+        2,
+        46
+      ]
+    },
+    "232": {
+      "zones": [
+        91,
+        295
+      ],
+      "areas": [
+        0,
+        33
+      ]
+    },
+    "149": {
+      "zones": [
+        82
+      ],
+      "areas": [
+        4
+      ]
+    },
+    "101": {
+      "zones": [
+        82
+      ],
+      "areas": [
+        4
+      ]
+    },
+    "148": {
+      "zones": [
+        82
+      ],
+      "areas": [
+        4
+      ]
+    },
+    "147": {
+      "zones": [
+        82
+      ],
+      "areas": [
+        4
+      ]
+    },
+    "153": {
+      "zones": [
+        29
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "155": {
+      "zones": [
+        29
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "119": {
+      "zones": [
+        29
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "111": {
+      "zones": [
+        6
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "108": {
+      "zones": [
+        6
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "396": {
+      "zones": [
+        6
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "252": {
+      "zones": [
+        29
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "46": {
+      "zones": [
+        309,
+        491
+      ],
+      "areas": [
+        0,
+        41
+      ]
+    },
+    "34": {
+      "zones": [
+        308,
+        491
+      ],
+      "areas": [
+        0,
+        41
+      ]
+    },
+    "414": {
+      "zones": [
+        491
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "31": {
+      "zones": [
+        307,
+        308,
+        491
+      ],
+      "areas": [
+        0,
+        41
+      ]
+    },
+    "412": {
+      "zones": [
+        491
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "413": {
+      "zones": [
+        491
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "58": {
+      "zones": [
+        78
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "430": {
+      "zones": [
+        78
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "86": {
+      "zones": [
+        78
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "2641": {
+      "zones": [
+        80
+      ],
+      "areas": [
+        14
+      ]
+    },
+    "443": {
+      "zones": [
+        80
+      ],
+      "areas": [
+        14
+      ]
+    },
+    "445": {
+      "zones": [
+        80
+      ],
+      "areas": [
+        14
+      ]
+    },
+    "453": {
+      "zones": [
+        97
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "236": {
+      "zones": [
+        95
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "74": {
+      "zones": [
+        94,
+        284,
+        286,
+        287,
+        288,
+        290,
+        291
+      ],
+      "areas": [
+        12,
+        39
+      ]
+    },
+    "876": {
+      "zones": [
+        94,
+        284,
+        285,
+        287,
+        288,
+        290,
+        291
+      ],
+      "areas": [
+        12,
+        39
+      ]
+    },
+    "53": {
+      "zones": [
+        94,
+        288,
+        289,
+        290,
+        291
+      ],
+      "areas": [
+        12,
+        39
+      ]
+    },
+    "479": {
+      "zones": [
+        94
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "484": {
+      "zones": [
+        94
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "487": {
+      "zones": [
+        94
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "485": {
+      "zones": [
+        94
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "486": {
+      "zones": [
+        94
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "488": {
+      "zones": [
+        94
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "478": {
+      "zones": [
+        94
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "457": {
+      "zones": [
+        491
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "411": {
+      "zones": [
+        491
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "566": {
+      "zones": [
+        125,
+        127
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "520": {
+      "zones": [
+        124
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "515": {
+      "zones": [
+        124
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "548": {
+      "zones": [
+        124
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "518": {
+      "zones": [
+        124
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "112": {
+      "zones": [
+        124
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "522": {
+      "zones": [
+        124
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "519": {
+      "zones": [
+        124
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "530": {
+      "zones": [
+        133,
+        134,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "523": {
+      "zones": [
+        133,
+        134,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "531": {
+      "zones": [
+        134,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "532": {
+      "zones": [
+        136,
+        137,
+        138,
+        139,
+        140,
+        141
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "568": {
+      "zones": [
+        141
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "578": {
+      "zones": [
+        126,
+        127,
+        128,
+        130,
+        131,
+        153
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "579": {
+      "zones": [
+        128,
+        129,
+        131,
+        153
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "581": {
+      "zones": [
+        129,
+        131,
+        153
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "580": {
+      "zones": [
+        130,
+        131,
+        153
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "607": {
+      "zones": [
+        132
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "612": {
+      "zones": [
+        153
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "605": {
+      "zones": [
+        151
+      ],
+      "areas": [
+        24
+      ]
+    },
+    "123": {
+      "zones": [
+        154,
+        156,
+        157,
+        159,
+        322,
+        323,
+        324
+      ],
+      "areas": [
+        43
+      ]
+    },
+    "603": {
+      "zones": [
+        155,
+        156,
+        158,
+        159,
+        323,
+        324
+      ],
+      "areas": [
+        43
+      ]
+    },
+    "601": {
+      "zones": [
+        157,
+        158,
+        159,
+        323,
+        324
+      ],
+      "areas": [
+        43
+      ]
+    },
+    "600": {
+      "zones": [
+        322,
+        323,
+        324
+      ],
+      "areas": [
+        43
+      ]
+    },
+    "113": {
+      "zones": [
+        324
+      ],
+      "areas": [
+        43
+      ]
+    },
+    "290": {
+      "zones": [
+        97
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "649": {
+      "zones": [
+        168
+      ],
+      "areas": [
+        6
+      ]
+    },
+    "256": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "652": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "653": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "992": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "260": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "991": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "917": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "650": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "747": {
+      "zones": [
+        223,
+        224,
+        225,
+        226,
+        227,
+        229
+      ],
+      "areas": [
+        34
+      ]
+    },
+    "748": {
+      "zones": [
+        223,
+        224
+      ],
+      "areas": [
+        34
+      ]
+    },
+    "681": {
+      "zones": [
+        260,
+        266
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "752": {
+      "zones": [
+        224,
+        225,
+        255
+      ],
+      "areas": [
+        34,
+        35
+      ]
+    },
+    "753": {
+      "zones": [
+        224,
+        225,
+        226,
+        255
+      ],
+      "areas": [
+        34,
+        35
+      ]
+    },
+    "746": {
+      "zones": [
+        225,
+        226,
+        227
+      ],
+      "areas": [
+        34
+      ]
+    },
+    "672": {
+      "zones": [
+        229
+      ],
+      "areas": [
+        34
+      ]
+    },
+    "671": {
+      "zones": [
+        228,
+        229
+      ],
+      "areas": [
+        34
+      ]
+    },
+    "754": {
+      "zones": [
+        226,
+        254
+      ],
+      "areas": [
+        34,
+        35
+      ]
+    },
+    "755": {
+      "zones": [
+        226
+      ],
+      "areas": [
+        34
+      ]
+    },
+    "763": {
+      "zones": [
+        227
+      ],
+      "areas": [
+        34
+      ]
+    },
+    "670": {
+      "zones": [
+        228
+      ],
+      "areas": [
+        34
+      ]
+    },
+    "744": {
+      "zones": [
+        254,
+        255,
+        256
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "756": {
+      "zones": [
+        255,
+        256
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "783": {
+      "zones": [
+        255,
+        256
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "751": {
+      "zones": [
+        255
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "673": {
+      "zones": [
+        257,
+        266
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "674": {
+      "zones": [
+        257
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "677": {
+      "zones": [
+        258,
+        266
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "675": {
+      "zones": [
+        259,
+        266
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "676": {
+      "zones": [
+        259
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "780": {
+      "zones": [
+        266
+      ],
+      "areas": [
+        35
+      ]
+    },
+    "626": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "619": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "620": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "621": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "622": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "624": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "618": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "616": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "623": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "617": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "665": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "635": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "660": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "663": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "631": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "770": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "659": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "765": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "634": {
+      "zones": [
+        236
+      ],
+      "areas": [
+        36
+      ]
+    },
+    "258": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "257": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "43": {
+      "zones": [
+        201,
+        202,
+        203,
+        268,
+        272,
+        273
+      ],
+      "areas": [
+        29
+      ]
+    },
+    "796": {
+      "zones": [
+        202,
+        271,
+        273,
+        313
+      ],
+      "areas": [
+        29
+      ]
+    },
+    "806": {
+      "zones": [
+        203,
+        268,
+        269,
+        271,
+        273,
+        274,
+        313
+      ],
+      "areas": [
+        29
+      ]
+    },
+    "804": {
+      "zones": [
+        207,
+        269,
+        270,
+        272,
+        273,
+        274,
+        313
+      ],
+      "areas": [
+        29
+      ]
+    },
+    "808": {
+      "zones": [
+        208,
+        270,
+        273,
+        274,
+        313
+      ],
+      "areas": [
+        29
+      ]
+    },
+    "807": {
+      "zones": [
+        208,
+        274
+      ],
+      "areas": [
+        29
+      ]
+    },
+    "382": {
+      "zones": [
+        313
+      ],
+      "areas": [
+        29
+      ]
+    },
+    "832": {
+      "zones": [
+        210
+      ],
+      "areas": [
+        31
+      ]
+    },
+    "668": {
+      "zones": [
+        210
+      ],
+      "areas": [
+        31
+      ]
+    },
+    "828": {
+      "zones": [
+        210
+      ],
+      "areas": [
+        31
+      ]
+    },
+    "831": {
+      "zones": [
+        210
+      ],
+      "areas": [
+        31
+      ]
+    },
+    "106": {
+      "zones": [
+        243,
+        244,
+        245,
+        246,
+        250
+      ],
+      "areas": [
+        37
+      ]
+    },
+    "483": {
+      "zones": [
+        243,
+        244,
+        245,
+        247,
+        248,
+        249,
+        252
+      ],
+      "areas": [
+        37
+      ]
+    },
+    "293": {
+      "zones": [
+        246,
+        248,
+        249,
+        250,
+        252
+      ],
+      "areas": [
+        37
+      ]
+    },
+    "669": {
+      "zones": [
+        252
+      ],
+      "areas": [
+        37
+      ]
+    },
+    "281": {
+      "zones": [
+        211
+      ],
+      "areas": [
+        32
+      ]
+    },
+    "818": {
+      "zones": [
+        211
+      ],
+      "areas": [
+        32
+      ]
+    },
+    "820": {
+      "zones": [
+        211
+      ],
+      "areas": [
+        32
+      ]
+    },
+    "819": {
+      "zones": [
+        211
+      ],
+      "areas": [
+        32
+      ]
+    },
+    "102": {
+      "zones": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        292,
+        294,
+        295
+      ],
+      "areas": [
+        33
+      ]
+    },
+    "159": {
+      "zones": [
+        216,
+        217,
+        220,
+        294,
+        295
+      ],
+      "areas": [
+        33
+      ]
+    },
+    "301": {
+      "zones": [
+        218,
+        219,
+        220,
+        221,
+        295
+      ],
+      "areas": [
+        33
+      ]
+    },
+    "299": {
+      "zones": [
+        215,
+        321
+      ],
+      "areas": [
+        33,
+        42
+      ]
+    },
+    "792": {
+      "zones": [
+        291
+      ],
+      "areas": [
+        39
+      ]
+    },
+    "800": {
+      "zones": [
+        273
+      ],
+      "areas": [
+        29
+      ]
+    },
+    "61": {
+      "zones": [
+        306,
+        307,
+        311
+      ],
+      "areas": [
+        41
+      ]
+    },
+    "79": {
+      "zones": [
+        306,
+        311,
+        312
+      ],
+      "areas": [
+        41
+      ]
+    },
+    "48": {
+      "zones": [
+        309,
+        310,
+        312
+      ],
+      "areas": [
+        41
+      ]
+    },
+    "799": {
+      "zones": [
+        312
+      ],
+      "areas": [
+        41
+      ]
+    },
+    "240": {
+      "zones": [
+        297,
+        300,
+        303,
+        304
+      ],
+      "areas": [
+        40
+      ]
+    },
+    "241": {
+      "zones": [
+        297,
+        299,
+        302,
+        303,
+        304
+      ],
+      "areas": [
+        40
+      ]
+    },
+    "198": {
+      "zones": [
+        297,
+        299,
+        301,
+        302,
+        304
+      ],
+      "areas": [
+        40
+      ]
+    },
+    "194": {
+      "zones": [
+        300,
+        301,
+        304
+      ],
+      "areas": [
+        40
+      ]
+    },
+    "795": {
+      "zones": [
+        301,
+        303,
+        304
+      ],
+      "areas": [
+        40
+      ]
+    },
+    "797": {
+      "zones": [
+        304
+      ],
+      "areas": [
+        40
+      ]
+    },
+    "826": {
+      "zones": [
+        317
+      ],
+      "areas": [
+        37
+      ]
+    },
+    "121": {
+      "zones": [
+        210
+      ],
+      "areas": [
+        31
+      ]
+    },
+    "827": {
+      "zones": [
+        210
+      ],
+      "areas": [
+        31
+      ]
+    },
+    "830": {
+      "zones": [
+        210
+      ],
+      "areas": [
+        31
+      ]
+    },
+    "829": {
+      "zones": [
+        210
+      ],
+      "areas": [
+        31
+      ]
+    },
+    "906": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "870": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "1179": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "848": {
+      "zones": [
+        325,
+        326,
+        327
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "884": {
+      "zones": [
+        325,
+        330
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "886": {
+      "zones": [
+        325,
+        327,
+        328,
+        330
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "855": {
+      "zones": [
+        326,
+        329,
+        332,
+        333
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "885": {
+      "zones": [
+        327,
+        328,
+        330
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "862": {
+      "zones": [
+        327,
+        329,
+        332,
+        333
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "853": {
+      "zones": [
+        328,
+        329
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "905": {
+      "zones": [
+        330,
+        331,
+        333
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "91": {
+      "zones": [
+        330
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "858": {
+      "zones": [
+        331,
+        333
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "878": {
+      "zones": [
+        331,
+        332,
+        333
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "879": {
+      "zones": [
+        331,
+        332,
+        333
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "854": {
+      "zones": [
+        333
+      ],
+      "areas": [
+        44
+      ]
+    },
+    "937": {
+      "zones": [
+        338,
+        339
+      ],
+      "areas": [
+        0,
+        11
+      ]
+    },
+    "938": {
+      "zones": [
+        337,
+        339
+      ],
+      "areas": [
+        0,
+        7
+      ]
+    },
+    "465": {
+      "zones": [
+        339
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "447": {
+      "zones": [
+        337,
+        338,
+        339
+      ],
+      "areas": [
+        0,
+        7,
+        11
+      ]
+    },
+    "942": {
+      "zones": [
+        337,
+        339
+      ],
+      "areas": [
+        0,
+        7
+      ]
+    },
+    "935": {
+      "zones": [
+        338,
+        339
+      ],
+      "areas": [
+        0,
+        11
+      ]
+    },
+    "936": {
+      "zones": [
+        338,
+        339
+      ],
+      "areas": [
+        0,
+        11
+      ]
+    },
+    "941": {
+      "zones": [
+        337,
+        339
+      ],
+      "areas": [
+        0,
+        7
+      ]
+    },
+    "939": {
+      "zones": [
+        338,
+        339
+      ],
+      "areas": [
+        0,
+        11
+      ]
+    },
+    "940": {
+      "zones": [
+        337,
+        339
+      ],
+      "areas": [
+        0,
+        7
+      ]
+    },
+    "943": {
+      "zones": [
+        339
+      ],
+      "areas": [
+        0
+      ]
+    },
+    "63": {
+      "zones": [
+        336
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "927": {
+      "zones": [
+        336
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "921": {
+      "zones": [
+        336
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "922": {
+      "zones": [
+        336
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "920": {
+      "zones": [
+        336
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "923": {
+      "zones": [
+        336
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "924": {
+      "zones": [
+        336
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "928": {
+      "zones": [
+        336
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "926": {
+      "zones": [
+        336
+      ],
+      "areas": [
+        18
+      ]
+    },
+    "442": {
+      "zones": [
+        337,
+        338
+      ],
+      "areas": [
+        7,
+        11
+      ]
+    },
+    "173": {
+      "zones": [
+        175
+      ],
+      "areas": [
+        27
+      ]
+    },
+    "999": {
+      "zones": [
+        440
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "475": {
+      "zones": [
+        448
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "978": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "974": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "982": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "975": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "998": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "970": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "971": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "979": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "980": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "981": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "972": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "976": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "977": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "983": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "984": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "986": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "996": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "1001": {
+      "zones": [
+        447
+      ],
+      "areas": [
+        45
+      ]
+    },
+    "1058": {
+      "zones": [
+        471
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1041": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1074": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1076": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1073": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1029": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1075": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1077": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1072": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1085": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1086": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1087": {
+      "zones": [
+        463
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1060": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1061": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1062": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1063": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1064": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1065": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1066": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1067": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1022": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1048": {
+      "zones": [
+        474
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1049": {
+      "zones": [
+        474
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1050": {
+      "zones": [
+        474
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1027": {
+      "zones": [
+        460
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "423": {
+      "zones": [
+        471
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1057": {
+      "zones": [
+        471
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1059": {
+      "zones": [
+        471
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1020": {
+      "zones": [
+        459
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1043": {
+      "zones": [
+        459
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1044": {
+      "zones": [
+        459
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1047": {
+      "zones": [
+        459
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1046": {
+      "zones": [
+        459
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1045": {
+      "zones": [
+        459
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1080": {
+      "zones": [
+        474
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1051": {
+      "zones": [
+        474
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1026": {
+      "zones": [
+        470
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1019": {
+      "zones": [
+        470
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1070": {
+      "zones": [
+        470
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1068": {
+      "zones": [
+        470
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1069": {
+      "zones": [
+        470
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1025": {
+      "zones": [
+        470
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "1071": {
+      "zones": [
+        470
+      ],
+      "areas": [
+        46
+      ]
+    },
+    "275": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "276": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1182": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1183": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "273": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "274": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1181": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1184": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1185": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1186": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1187": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1188": {
+      "zones": [
+        493
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1153": {
+      "zones": [
+        494
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1154": {
+      "zones": [
+        494
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1156": {
+      "zones": [
+        494
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1157": {
+      "zones": [
+        494
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1158": {
+      "zones": [
+        494
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1159": {
+      "zones": [
+        494
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "845": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "70": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "907": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "840": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "842": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "864": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "888": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "1194": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "871": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "872": {
+      "zones": [
+        321
+      ],
+      "areas": [
+        42
+      ]
+    },
+    "1209": {
+      "zones": [
+        496
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1210": {
+      "zones": [
+        496
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1217": {
+      "zones": [
+        496
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1218": {
+      "zones": [
+        496
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1219": {
+      "zones": [
+        496
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1220": {
+      "zones": [
+        496
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1211": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1212": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1216": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1215": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1214": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1213": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1195": {
+      "zones": [
+        496
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1197": {
+      "zones": [
+        496
+      ],
+      "areas": [
+        12
+      ]
+    },
+    "1170": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1204": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1205": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1206": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "1207": {
+      "zones": [
+        497
+      ],
+      "areas": [
+        8
+      ]
+    },
+    "4101": {
+      "zones": [
+        813
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4102": {
+      "zones": [
+        813
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4103": {
+      "zones": [
+        813
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4104": {
+      "zones": [
+        813
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4106": {
+      "zones": [
+        814
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4107": {
+      "zones": [
+        814
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4108": {
+      "zones": [
+        814
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4109": {
+      "zones": [
+        814
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4110": {
+      "zones": [
+        814
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4117": {
+      "zones": [
+        815
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4118": {
+      "zones": [
+        815
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4119": {
+      "zones": [
+        815
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4120": {
+      "zones": [
+        815
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4121": {
+      "zones": [
+        815
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4122": {
+      "zones": [
+        815
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4123": {
+      "zones": [
+        815
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4128": {
+      "zones": [
+        816
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4129": {
+      "zones": [
+        816
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4125": {
+      "zones": [
+        816
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4126": {
+      "zones": [
+        816
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4127": {
+      "zones": [
+        816
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4131": {
+      "zones": [
+        817
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4132": {
+      "zones": [
+        817
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4133": {
+      "zones": [
+        817
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4134": {
+      "zones": [
+        817
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4135": {
+      "zones": [
+        817
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4136": {
+      "zones": [
+        817
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4138": {
+      "zones": [
+        818
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4139": {
+      "zones": [
+        818
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4140": {
+      "zones": [
+        818
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4141": {
+      "zones": [
+        818
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4142": {
+      "zones": [
+        818
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4143": {
+      "zones": [
+        818
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4145": {
+      "zones": [
+        819
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4146": {
+      "zones": [
+        819
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4147": {
+      "zones": [
+        819
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4148": {
+      "zones": [
+        819
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4149": {
+      "zones": [
+        819
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4150": {
+      "zones": [
+        819
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4151": {
+      "zones": [
+        819
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4154": {
+      "zones": [
+        820
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4155": {
+      "zones": [
+        820
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4156": {
+      "zones": [
+        820
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4157": {
+      "zones": [
+        820
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4158": {
+      "zones": [
+        820
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4159": {
+      "zones": [
+        820
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4161": {
+      "zones": [
+        826
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4162": {
+      "zones": [
+        826
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4163": {
+      "zones": [
+        826
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4164": {
+      "zones": [
+        826
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4165": {
+      "zones": [
+        826
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4166": {
+      "zones": [
+        826
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4168": {
+      "zones": [
+        823
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4169": {
+      "zones": [
+        823
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4170": {
+      "zones": [
+        823
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4167": {
+      "zones": [
+        823
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4171": {
+      "zones": [
+        823
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4176": {
+      "zones": [
+        822
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4173": {
+      "zones": [
+        822
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4174": {
+      "zones": [
+        822
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4175": {
+      "zones": [
+        822
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4177": {
+      "zones": [
+        822
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4179": {
+      "zones": [
+        821
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4180": {
+      "zones": [
+        821
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4181": {
+      "zones": [
+        821
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4182": {
+      "zones": [
+        821
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4183": {
+      "zones": [
+        821
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4184": {
+      "zones": [
+        821
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4186": {
+      "zones": [
+        824
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4187": {
+      "zones": [
+        824
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4188": {
+      "zones": [
+        824
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4189": {
+      "zones": [
+        824
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4190": {
+      "zones": [
+        824
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4192": {
+      "zones": [
+        825
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4193": {
+      "zones": [
+        825
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4194": {
+      "zones": [
+        825
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4195": {
+      "zones": [
+        825
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4196": {
+      "zones": [
+        825
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4178": {
+      "zones": [
+        822
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4191": {
+      "zones": [
+        824
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4172": {
+      "zones": [
+        823
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4185": {
+      "zones": [
+        821
+      ],
+      "areas": [
+        48
+      ]
+    },
+    "4197": {
+      "zones": [
+        825
+      ],
+      "areas": [
+        48
+      ]
+    }
+  }
+}

@@ -1,0 +1,183 @@
+/*
+Version: 1.4.0.1
+Author: Demonis contributor
+Script/File: video-docs.css
+Description: Présente les tutoriels vidéo dans la documentation Demonis sans modifier le style global.
+Run as: Navigateur
+Context: HTML5 / CSS3 / documentation locale Demonis
+*/
+
+.tutorial-reference {
+    margin: 14px 0 0;
+    padding: 11px 13px;
+    border: 1px solid #c9dadd;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    background: #f6fbfb;
+}
+.tutorial-reference a { font-weight: 800; }
+
+.tutorial-group {
+    margin: 18px 0;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #fbfdfd;
+    overflow: hidden;
+}
+.tutorial-group > summary {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    color: var(--teal-dark);
+    background: #f3f8f9;
+    font-weight: 850;
+}
+.tutorial-group > summary::-webkit-details-marker { display: none; }
+.tutorial-group > summary small {
+    color: var(--muted);
+    font-weight: 650;
+}
+.tutorial-group > p { margin: 14px 16px 0; }
+
+.tutorial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+    padding: 16px;
+}
+.tutorial-grid-compact {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.tutorial-card {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #d8e3e6;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 13px rgba(23, 48, 56, .05);
+}
+.tutorial-card h4 {
+    margin: 10px 0 7px;
+    color: var(--teal-dark);
+    font-size: 1rem;
+}
+.tutorial-card p {
+    margin: 7px 0;
+    color: var(--text);
+}
+.tutorial-goal {
+    color: var(--muted) !important;
+    font-size: .9rem;
+}
+.tutorial-card-head {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+}
+.tutorial-category,
+.tutorial-source {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 850;
+}
+.tutorial-category {
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+}
+.tutorial-source.local {
+    color: #34585f;
+    background: #edf5f6;
+    border: 1px solid #d0e1e4;
+}
+.tutorial-source.youtube {
+    color: #6a4c22;
+    background: #fff4e6;
+    border: 1px solid #f0d5ac;
+}
+
+.tutorial-player-shell {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 12px 0;
+    overflow: hidden;
+    border: 1px solid #cedcdf;
+    border-radius: 9px;
+    background: #eef4f5;
+}
+.tutorial-player-shell video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #111;
+}
+.tutorial-player-placeholder {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    max-width: 90%;
+    color: var(--teal-dark);
+    text-align: left;
+}
+.tutorial-player-placeholder small {
+    display: block;
+    margin-top: 3px;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+}
+.tutorial-play-symbol {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--teal);
+    font-size: 1rem;
+}
+.tutorial-player-error {
+    max-width: 88%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    color: #744d1b;
+    background: #fff4e6;
+    text-align: center;
+}
+.tutorial-player-error strong { display: block; margin-bottom: 4px; }
+
+.tutorial-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.tutorial-actions .btn {
+    min-height: 36px;
+    padding: 8px 11px;
+    text-decoration: none;
+}
+.tutorial-local-button[disabled] {
+    cursor: default;
+    opacity: .65;
+}
+
+@media (max-width: 760px) {
+    .tutorial-grid,
+    .tutorial-grid-compact { grid-template-columns: 1fr; padding: 12px; }
+    .tutorial-card-head { align-items: flex-start; flex-direction: column; }
+    .tutorial-actions { align-items: stretch; flex-direction: column; }
+    .tutorial-actions .btn { width: 100%; text-align: center; }
+}

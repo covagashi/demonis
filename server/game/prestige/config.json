@@ -1,0 +1,15 @@
+{
+ "schema":1,"enabled":true,"maximum":10,"nativeCapXp":7407232000,"referenceXp":3703616000,
+ "tiers":[
+  {"rank":1,"multiplierQuarters":4,"vitality":100,"attributes":10},
+  {"rank":2,"multiplierQuarters":5,"vitality":150,"attributes":20},
+  {"rank":3,"multiplierQuarters":6,"vitality":200,"attributes":30,"damage":5},
+  {"rank":4,"multiplierQuarters":8,"vitality":250,"attributes":40,"damage":5},
+  {"rank":5,"multiplierQuarters":10,"vitality":300,"attributes":50,"damage":10,"range":1},
+  {"rank":6,"multiplierQuarters":12,"vitality":350,"attributes":60,"damage":10,"range":1},
+  {"rank":7,"multiplierQuarters":16,"vitality":400,"attributes":70,"damage":15,"range":1},
+  {"rank":8,"multiplierQuarters":20,"vitality":450,"attributes":80,"damage":15,"resistancePercent":2,"range":1},
+  {"rank":9,"multiplierQuarters":28,"vitality":500,"attributes":90,"damage":20,"percentDamage":10,"resistancePercent":2,"range":1},
+  {"rank":10,"multiplierQuarters":40,"vitality":600,"attributes":100,"damage":20,"percentDamage":20,"resistancePercent":3,"range":1}
+ ]
+}

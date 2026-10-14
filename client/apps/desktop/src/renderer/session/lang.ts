@@ -1,0 +1,45 @@
+/**
+ * Lang del cliente (sprint 13, T6; pregunta 13-23): las familias que leen los actores, del idioma
+ * de la cuenta (`es` por defecto), desde `<assetsBaseUrl>lang/<idioma>/<familia>.json` (salida del
+ * sprint 06). Una familia que falta o no se puede leer se omite con un aviso: los actores se
+ * dibujan igual, con los nombres y accesorios que falten en `null`.
+ */
+
+import type { LangData } from "@dc/game-core";
+
+/** Familias de `createActorLang` (`packages/game-core/src/actors/lang.ts`). */
+export const ACTOR_LANG_FAMILIES: readonly string[] = [
+  "items",
+  "npc",
+  "monsters",
+  "rides",
+  "names",
+  "lang",
+];
+
+export const DEFAULT_LOCALE = "es";
+
+export async function loadLang(
+  assetsBaseUrl: string,
+  locale: string = DEFAULT_LOCALE,
+  families: readonly string[] = ACTOR_LANG_FAMILIES,
+  fetcher: (url: string) => Promise<Response> = (url) => fetch(url),
+  warn: (message: string) => void = (m) => console.warn(m),
+): Promise<LangData> {
+  const data: Record<string, unknown> = {};
+  await Promise.all(
+    families.map(async (family) => {
+      const url = `${assetsBaseUrl}lang/${locale}/${family}.json`;
+      try {
+        const res = await fetcher(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data[family] = (await res.json()) as unknown;
+      } catch (error) {
+        warn(
+          `lang: no se pudo leer ${url}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }),
+  );
+  return Object.freeze(data);
+}

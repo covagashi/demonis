@@ -1,0 +1,141 @@
+{
+  "schema": 2,
+  "gfxId": 1,
+  "kind": "sprite",
+  "sourceSha1": "0000000000000000000000000000000000000000",
+  "authorFps": 12,
+  "playFps": 60,
+  "mode": "parts",
+  "special": false,
+  "atlases": ["atlas-0.json", "atlas-1.json"],
+  "parts": {
+    "1": {
+      "tex": "p1"
+    },
+    "3": {
+      "tex": "p3",
+      "res": 3
+    },
+    "4": {
+      "tex": "p4"
+    },
+    "2z1": {
+      "tex": "p2",
+      "mask": "p2m",
+      "zone": 1,
+      "zoneSource": "self"
+    },
+    "h5": {
+      "accessorySlot": 1,
+      "side": "R",
+      "hide": "cabeza"
+    }
+  },
+  "subs": {
+    "7": {
+      "frames": 1,
+      "deadFrames": 0,
+      "loops": {},
+      "boundsPx": [-10, 10, -20, 0],
+      "events": [],
+      "track": [1]
+    }
+  },
+  "anims": {
+    "staticR": {
+      "frames": 1,
+      "deadFrames": 0,
+      "loops": {},
+      "boundsPx": [-10, 10, -20, 0],
+      "events": [],
+      "track": [0],
+      "next": null
+    },
+    "walkR": {
+      "frames": 2,
+      "deadFrames": 0,
+      "loops": {
+        "loop": 0
+      },
+      "boundsPx": [-10, 10, -20, 0],
+      "events": [
+        {
+          "f": 1,
+          "type": "end"
+        },
+        {
+          "f": 1,
+          "type": "sound",
+          "id": "paso",
+          "cond": [
+            {
+              "k": "random",
+              "draw": 0,
+              "n": 2,
+              "op": "==",
+              "v": 0
+            }
+          ]
+        }
+      ],
+      "track": [2, 2],
+      "next": "staticr"
+    },
+    "DieR": {
+      "frames": 1,
+      "deadFrames": 3,
+      "loops": {},
+      "boundsPx": [-10, 10, -20, 0],
+      "events": [],
+      "track": [2],
+      "next": null
+    }
+  },
+  "dirs": {
+    "static": "R",
+    "walk": "R",
+    "Die": "R"
+  },
+  "mats": [1, 0, 0, 1, 0, 0, 0.5, 0, 0, 0.5, 3, 4],
+  "cxs": [
+    {
+      "mul": [1, 1, 1, 1],
+      "add": [10, 0, 0, 0]
+    }
+  ],
+  "places": [
+    {
+      "d": "1",
+      "part": "1",
+      "m": 0
+    },
+    {
+      "d": "2",
+      "part": "2z1",
+      "m": 1,
+      "cx": 0
+    },
+    {
+      "d": "3",
+      "sub": "7",
+      "i": 0,
+      "m": 0
+    },
+    {
+      "d": "1",
+      "part": "3",
+      "m": 0
+    },
+    {
+      "d": "1",
+      "part": "4",
+      "m": 0
+    },
+    {
+      "d": "2",
+      "part": "h5",
+      "m": 1
+    }
+  ],
+  "poses": [[0, 1, 2], [3], [4, 5]]
+}

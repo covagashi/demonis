@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Bestiaire — Demonis Admin</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/extension.css?v=smartloot-frigost-v2">
+<script src="assets/demonis-layout.js?v=1.0.118-r25" defer></script></head>
+<body>
+<header class="site-hero"><div class="hero-inner"><p class="eyebrow">CODEX 1.43.7</p><h1>Bestiaire Demonis</h1><p>Un codex orienté jeu : chaque niveau réel du monstre possède sa fiche de caractéristiques, ses sorts, ses taux de loot natifs et sa couche Smart Loot.</p></div></header>
+<nav class="topnav demonis-main-nav" data-demonis-main-nav data-demonis-active="bestiary" data-demonis-accounts-href="/accounts"></nav>
+<main class="shell">
+<section class="panel bestiary-search-panel">
+<div class="searchbar bestiary-filters">
+<label class="filter-field"><span>Monstre</span><input id="query" type="search" placeholder="Nom ou ID du monstre"></label>
+<label class="filter-field"><span>Région</span><select id="region"><option value="">Toutes les régions</option></select></label>
+<label class="filter-field"><span>Zone</span><select id="zone"><option value="">Toutes les zones</option></select></label>
+<label class="filter-field" id="gfxFilter"><span>GFX</span><input id="gfxId" type="number" min="0" placeholder="ID GFX"></label>
+<label class="filter-field"><span>Niveau min.</span><input id="levelMin" type="number" min="0" placeholder="0"></label>
+<label class="filter-field"><span>Niveau max.</span><input id="levelMax" type="number" min="0" placeholder="200"></label>
+<label class="filter-field entity-filter" id="dropFilter"><span>Objet droppable (natif + Smart Loot)</span><input id="dropItem" type="search" placeholder="Nom ou ID de l'objet" autocomplete="off"><div id="dropSuggestions" class="entity-suggestions" hidden></div></label>
+<label class="filter-field" id="lootSourceFilter"><span>Source de loot</span><select id="lootSource"><option value="">Tous les monstres</option></select></label>
+<button id="search" type="button" class="button primary">Rechercher</button>
+</div>
+<div id="schemaNote" class="muted schema-note"></div><p id="resultCount" role="status" class="muted"></p><div id="results" class="monster-list"></div>
+</section>
+<section id="detail" class="panel monster-detail" hidden></section>
+</main><script src="assets/bestiary.js?v=smartloot-frigost-v2"></script>
+
+<footer data-demonis-footer></footer>
+</body></html>

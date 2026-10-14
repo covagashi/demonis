@@ -1,0 +1,77 @@
+[
+  {
+    "match": "30",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Estructura idéntica en el mosaico. Máximo 1,6 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "70",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Escala de colocación 0,7-0,9. Estructura idéntica en el mosaico. Máximo 1,02 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "1075",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Monstruo que el censo hornea y sale en piezas. Estructura idéntica en el mosaico. Máximo 2,99 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "1108",
+    "reason": "Sublínea del ojo con stop en el frame 0 y 8 frames muertos: arakne (--full-animation) la dibuja en el frame min(f, n-1), que es un frame muerto (ojo cerrado); Flash y el runtime se quedan en el frame 0 (ojo abierto). El resto del frame coincide. Diferencia solo de la comparación. Máximo 8,76 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "1302",
+    "reason": "Suma de color (cx add 46,23,0 del envoltorio) sobre una pieza con capas internas semitransparentes (la cola, carácter 32): se aplica a la textura ya compuesta y no forma a forma como en Flash, así que el gris de la sombra interna sale beige. arakne y FFDec 26.2.1 la dejan gris. El resto coincide. Máximo 3,08 % (pixelmatch 0,2). Mismo efecto en runtime: anotado en docs/backlog.md.",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "1341",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Estructura idéntica en el mosaico. Máximo 1 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "1374",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Estructura idéntica en el mosaico. Máximo 0,47 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "1515",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Monstruo que el censo hornea y sale en piezas. Estructura idéntica en el mosaico. Máximo 1,9 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "1619",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Comprobado: comparado con el frame de arakne sin fixHairlines baja de 9,9 % a 2,3 %. Estructura idéntica en el mosaico. Máximo 10,33 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "7002",
+    "reason": "Sublínea del ojo con stop en el frame 0 y 8 frames muertos: arakne (--full-animation) la dibuja en el frame min(f, n-1), que es un frame muerto (ojo cerrado); Flash y el runtime se quedan en el frame 0 (ojo abierto). El resto del frame coincide. Diferencia solo de la comparación. Máximo 5,79 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "7006",
+    "reason": "Sublínea del ojo con stop en el frame 0 y 8 frames muertos: arakne (--full-animation) la dibuja en el frame min(f, n-1), que es un frame muerto (ojo cerrado); Flash y el runtime se quedan en el frame 0 (ojo abierto). El resto del frame coincide. Diferencia solo de la comparación. Máximo 3,18 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "7009",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Montura. Estructura idéntica en el mosaico. Máximo 1,57 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "9023",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Los ojos son piezas a escala 0,06. Estructura idéntica en el mosaico. Máximo 2,48 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "9259",
+    "reason": "Resplandor en el envoltorio del export (filtro en la colocación del carácter 238 dentro de 239, staticR): el modo piezas no representa filtros (aviso filterIgnored \"filtros o mezcla en el envoltorio del export\", 96 ficheros, sobre todo las variantes de clase 9224-9263) y el halo gris alrededor de la silueta no sale; además, trazos finos como en 1619. Máximo 19,31 % (pixelmatch 0,2). Pendiente del sprint 13 o de una ampliación del contrato (docs/backlog.md).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  },
+  {
+    "match": "9335",
+    "reason": "Trazos finos: cada pieza se rasteriza con fixHairlines a su escala de rasterizado (2, o 2 * res) y no a la escala final de colocación, mientras arakne corrige los trazos sobre el frame compuesto; los contornos de menos de 1 px salen más claros o más finos. Estructura idéntica en el mosaico. Máximo 5,8 % (pixelmatch 0,2).",
+    "firma": "s08_review (Opus 5.5), revisión T8, 11-oct-2026"
+  }
+]

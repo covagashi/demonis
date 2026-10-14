@@ -1,0 +1,406 @@
+/*
+Version: 1.1.0
+Author: Demonis contributor
+Script/File: styles.css
+Description: Styles du tableau de bord Demonis Admin 1.43.7.
+Run as: Navigateur
+Context: CSS3 / navigateur moderne
+*/
+
+:root {
+    color-scheme: dark;
+    --bg: #07111f;
+    --panel: #0e1c2d;
+    --panel-2: #11243a;
+    --border: rgba(151, 175, 205, 0.18);
+    --text: #f3f7fc;
+    --muted: #94a8c1;
+    --accent: #e9b949;
+    --good: #57d18c;
+    --bad: #ff6b72;
+    --pending: #f4b95e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 20% -10%, rgba(63, 110, 153, 0.2), transparent 36rem),
+        var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 42px max(32px, calc((100vw - 1240px) / 2));
+    border-bottom: 1px solid var(--border);
+    background: rgba(5, 14, 26, 0.74);
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+}
+
+h1, h2, p { margin-top: 0; }
+
+h1 {
+    margin-bottom: 10px;
+    font-size: clamp(2rem, 4vw, 3.15rem);
+}
+
+h2 { margin-bottom: 0; }
+
+.lead, .status-card p, .toolbar span, .feature-list span, .notice p, footer {
+    color: var(--muted);
+}
+
+.hero-meta {
+    display: grid;
+    align-content: center;
+    gap: 7px;
+    min-width: 245px;
+}
+
+.hero-meta span {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    color: var(--muted);
+}
+
+.hero-meta strong { color: var(--text); }
+
+.shell {
+    width: min(1240px, calc(100% - 48px));
+    margin: 28px auto 60px;
+}
+
+.card,
+.status-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(17, 36, 58, .96), rgba(11, 25, 42, .96));
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .18);
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 20px;
+}
+
+.toolbar > div:first-child {
+    display: grid;
+    gap: 4px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.button {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.button.primary {
+    background: var(--accent);
+    color: #172033;
+}
+
+.button.secondary {
+    border-color: var(--border);
+    background: rgba(255,255,255,.04);
+    color: var(--text);
+}
+
+.button:disabled {
+    cursor: wait;
+    opacity: .55;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.status-card {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    gap: 12px;
+    min-height: 120px;
+    padding: 18px;
+}
+
+.status-card small {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--muted);
+}
+
+.status-card strong {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.status-card p {
+    margin: 8px 0 0;
+    font-size: .84rem;
+}
+
+.status-dot {
+    width: 11px;
+    height: 11px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--pending);
+    box-shadow: 0 0 0 4px rgba(244, 185, 94, .1);
+}
+
+.status-card.ok .status-dot {
+    background: var(--good);
+    box-shadow: 0 0 0 4px rgba(87, 209, 140, .1);
+}
+
+.status-card.down .status-dot {
+    background: var(--bad);
+    box-shadow: 0 0 0 4px rgba(255, 107, 114, .1);
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.two-columns > .card,
+.logs-card {
+    padding: 22px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.badge {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: .74rem;
+    font-weight: 800;
+}
+
+.badge.good { color: var(--good); background: rgba(87,209,140,.1); }
+.badge.pending { color: var(--pending); background: rgba(244,185,94,.1); }
+
+.network-list {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.network-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 11px 13px;
+    background: rgba(4, 13, 24, .38);
+}
+
+.network-list dt { color: var(--muted); }
+.network-list dd { margin: 0; font-weight: 700; }
+
+.notice,
+.config-box {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(4, 13, 24, .45);
+}
+
+.notice.warning {
+    border-color: rgba(244,185,94,.28);
+    background: rgba(117, 76, 13, .12);
+}
+
+.notice p {
+    margin: 5px 0 0;
+    line-height: 1.5;
+}
+
+.config-box {
+    color: var(--muted);
+    font-family: Consolas, monospace;
+    font-size: .83rem;
+    line-height: 1.6;
+}
+
+.feature-list {
+    display: grid;
+    gap: 10px;
+}
+
+.feature-list div {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: rgba(4, 13, 24, .34);
+}
+
+.logs-card {
+    margin-top: 16px;
+}
+
+select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #091827;
+    color: var(--text);
+}
+
+.log-path {
+    margin-bottom: 9px;
+    color: var(--muted);
+    font-family: Consolas, monospace;
+    font-size: .78rem;
+}
+
+pre {
+    min-height: 260px;
+    max-height: 520px;
+    margin: 0;
+    overflow: auto;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #050d17;
+    color: #d9e7f6;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .78rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    max-width: 480px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #13263b;
+    box-shadow: 0 18px 50px rgba(0,0,0,.38);
+}
+
+.toast.error {
+    border-color: rgba(255,107,114,.4);
+}
+
+footer {
+    padding: 22px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: .8rem;
+}
+
+@media (max-width: 900px) {
+    .hero,
+    .toolbar,
+    .section-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero { display: flex; }
+    .hero-meta { min-width: 0; }
+    .status-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-columns { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+    .shell { width: min(100% - 24px, 1240px); }
+    .hero { padding: 28px 18px; }
+    .status-grid { grid-template-columns: 1fr; }
+    .actions { flex-direction: column; }
+}
+
+
+/* 1.1.0 — contrôles serveur */
+.control-card {
+    margin-top: 16px;
+    padding: 22px;
+}
+
+.control-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.control-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: .86rem;
+    line-height: 1.5;
+}
+
+.button.warning {
+    border-color: rgba(244, 185, 94, .38);
+    background: rgba(244, 185, 94, .12);
+    color: var(--pending);
+}
+
+.button.danger {
+    background: var(--bad);
+    color: #fff;
+}
+
+.button.danger-outline {
+    border-color: rgba(255, 107, 114, .42);
+    background: rgba(255, 107, 114, .08);
+    color: var(--bad);
+}
+
+@media (max-width: 700px) {
+    .main-actions,
+    .control-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+}
+
+
+/* Gestion des journaux Demonis 1.5.1 */
+.log-tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.logs-card .section-heading { flex-wrap: wrap; }
+@media (max-width: 720px) { .log-tools { width: 100%; margin-left: 0; } }

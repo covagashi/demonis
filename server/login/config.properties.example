@@ -1,0 +1,21 @@
+﻿# Demonis Login â€” config 1.43.7
+
+#System
+system.server.exchange.ip 127.0.0.1
+system.server.exchange.port 6667
+
+#Login server
+system.server.login.ip YOUR_SERVER_LAN_IP
+system.server.login.port 1135
+system.server.login.version 1.43.7
+system.server.onlyadmin false
+
+#Database
+database.login.host 127.0.0.1
+database.login.port 3307
+database.login.user YOUR_DATABASE_USER
+database.login.pass CHANGE_ME
+database.login.name demonis_login
+
+#Web
+web.url http://127.0.0.1/ip.txt

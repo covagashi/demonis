@@ -1,0 +1,18 @@
+{
+  "atlases": ["atlas-0.json"],
+  "default": { "origin": [10.8, 13.55], "tex": "R" },
+  "gfx": 1,
+  "inChain": true,
+  "schema": 1,
+  "sides": {
+    "B": { "origin": [10.8, 13.55], "tex": "B" },
+    "F": { "origin": [10.8, 13.55], "tex": "F" },
+    "L": { "origin": [10.8, 13.55], "tex": "L" },
+    "R": { "origin": [10.8, 13.55], "tex": "R" },
+    "S": { "origin": [10.8, 13.55], "tex": "S" }
+  },
+  "source": "a1.swf",
+  "sourceSha1": "56dae743d60deeb6943b5fa918511201579c58ed",
+  "symbol": "16_1",
+  "type": 16
+}

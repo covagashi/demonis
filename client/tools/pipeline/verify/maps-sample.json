@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "note": "20 mapas fijos de la paridad disco/red (A §9.7). `group`: fijo = los tres del sprint, frigost = mapas de Frigost con X, sinX = mapas sin X (el servidor no manda clave), x = otros con X; 7787 es el irregular (8x12 con 180 celdas). `disk` = ficheros de assets-out/maps con ese id. El comando de teletransporte es TP <id> -1 (celda libre al azar, CommandAdmin.java:440-500).",
+  "maps": [
+    {
+      "id": 10000,
+      "group": "fijo",
+      "disk": ["10000_0706131721X"]
+    },
+    {
+      "id": 7411,
+      "group": "fijo",
+      "disk": ["7411_0711291819X"]
+    },
+    {
+      "id": 21000,
+      "group": "fijo",
+      "disk": ["21000_2609061800X", "21000_2609062100", "21000_2609062100X"]
+    },
+    {
+      "id": 14000,
+      "group": "frigost",
+      "disk": ["14000_2112221623X", "14000_Serre du Royalmouth - Salle finale"]
+    },
+    {
+      "id": 20600,
+      "group": "frigost",
+      "disk": ["20600_2406071459X", "20600_Frigost - Carte 20600"]
+    },
+    {
+      "id": 20615,
+      "group": "frigost",
+      "disk": ["20615_Frigost - Carte 20615"]
+    },
+    {
+      "id": 20630,
+      "group": "frigost",
+      "disk": ["20630_Frigost - Carte 20630"]
+    },
+    {
+      "id": 14003,
+      "group": "sinX",
+      "disk": ["14003_Hypogée de l’Obsidiantre - Salle finale"]
+    },
+    {
+      "id": 14013,
+      "group": "sinX",
+      "disk": [
+        "14013_0706131721X",
+        "14013_Excavation du Mansot Royal - Salle 1"
+      ]
+    },
+    {
+      "id": 14025,
+      "group": "sinX",
+      "disk": ["14025_Tanière Givrefoux - Salle 1"]
+    },
+    {
+      "id": 14036,
+      "group": "sinX",
+      "disk": ["14036_Cavernes du Kolosso - Salle 4"]
+    },
+    {
+      "id": 14047,
+      "group": "sinX",
+      "disk": ["14047_Laboratoire de Nileza - Salle 3"]
+    },
+    {
+      "id": 14059,
+      "group": "sinX",
+      "disk": ["14059_Forgefroide de Missiz Frizz - Salle 3"]
+    },
+    {
+      "id": 1052,
+      "group": "x",
+      "disk": ["1052_0706131721X"]
+    },
+    {
+      "id": 3058,
+      "group": "x",
+      "disk": ["3058_0706131721X"]
+    },
+    {
+      "id": 4731,
+      "group": "x",
+      "disk": ["4731_0706131721X"]
+    },
+    {
+      "id": 6058,
+      "group": "x",
+      "disk": ["6058_0706131721X"]
+    },
+    {
+      "id": 7898,
+      "group": "x",
+      "disk": ["7898_0706191126X"]
+    },
+    {
+      "id": 7787,
+      "group": "x",
+      "disk": ["7787_0706131721X"]
+    },
+    {
+      "id": 11913,
+      "group": "x",
+      "disk": ["11913_0907071359X"]
+    }
+  ]
+}

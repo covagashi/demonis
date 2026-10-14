@@ -1,0 +1,19 @@
+node_modules/
+dist/
+out/
+assets-out/
+fixtures/raw/
+*.log
+.env*
+!.env.example
+test-results/
+playwright-report/
+*.tsbuildinfo
+.devin/config.local.json
+.pipeline-cache/
+tools/pipeline/vendor/
+tools/pipeline/php/vendor/
+
+# Python
+__pycache__/
+*.pyc

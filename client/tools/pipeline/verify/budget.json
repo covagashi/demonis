@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "unit": "MiB",
+  "tolerance": 0.1,
+  "note": "target = A §9.9 (inicial, INFERIDO). provisional = presupuestos fijados por informes de sprint. adjusted = objetivo vigente tras la revisión T5 del sprint 10, con su justificación medida; si existe, verify compara con él. Total medido 1.885 MiB frente a 1.706 de la suma de A §9.9 (+10,5 %; iconos y artworks pasan de 102,7 a 115,9 MiB al dibujarse los 86 artworks que salían vacíos): lo que sobra en sprites, suelos, hechizos y mapas lo compensan fondos, iconos, Demonis e idiomas.",
+  "categories": [
+    {
+      "id": "sprites",
+      "name": "Sprites, jinetes, criaturas, auras y accesorios",
+      "paths": ["sprites", "riders", "creatures", "auras", "accessories"],
+      "target": 400,
+      "provisional": {
+        "value": 750,
+        "source": "sprint 08, revisión T8"
+      },
+      "adjusted": {
+        "value": 750,
+        "reason": "T5 (12-oct-2026): medido 739,0 MiB (meta.json.gz 363 + WebP 376). Palancas medidas sin aplicar: brotli en las metas -142,5, pistas compartidas -55,8, q85 -58,8 (no aditivas; juntas, unos 400). Brotli y pistas compartidas cambian el formato que lee el sprint 13 y q85 baja la nitidez; subir res de las piezas a 2 duplica el WebP (x2,03-2,14 medido en 1003, 1195 y 1629) y empeora el SSIM (0,916 a 0,808 en 1003). Se fija el provisional del sprint 08; la reducción la decide el sprint 31 con el tamaño de distribución."
+      }
+    },
+    {
+      "id": "tiles",
+      "name": "Suelos y objetos",
+      "paths": ["tiles"],
+      "target": 250,
+      "provisional": {
+        "value": 298,
+        "source": "sprint 07, medido"
+      },
+      "adjusted": {
+        "value": 300,
+        "reason": "T5 (12-oct-2026): medido 298,0 MiB (116 páginas de objetos, sobre todo o1:242 y animaciones largas). q85 ahorraría 73,8 MiB (estimado) a costa de nitidez en los suelos, la categoría que mejor puntúa en el oráculo (95 %); no se toca hasta el sprint 31."
+      }
+    },
+    {
+      "id": "backgrounds",
+      "name": "Fondos",
+      "paths": ["backgrounds"],
+      "target": 400
+    },
+    {
+      "id": "spells",
+      "name": "Hechizos",
+      "paths": ["spells"],
+      "target": 150,
+      "provisional": {
+        "value": 272,
+        "source": "sprint 09, T5, medido"
+      },
+      "adjusted": {
+        "value": 272,
+        "reason": "T5 (12-oct-2026): medido 267,4 MiB (atlas 252,4 tras los programas del sprint 09 T3). q85 -39,9, q80 + alfa 90 -46,7, escala 1 -100,6 (estimados, no aditivos). Se fija el provisional del sprint 09 T5; la calidad la decide el sprint 31."
+      }
+    },
+    {
+      "id": "icons",
+      "name": "Iconos, objetos y artworks",
+      "paths": ["items", "spellicons", "artworks", "icons"],
+      "target": 150
+    },
+    {
+      "id": "audio",
+      "name": "Audio",
+      "paths": ["audio"],
+      "target": 121
+    },
+    {
+      "id": "lang",
+      "name": "Idiomas (gzip nivel 9, por fichero)",
+      "paths": ["lang"],
+      "target": 25,
+      "gzip": true
+    },
+    {
+      "id": "maps",
+      "name": "Mapas",
+      "paths": ["maps"],
+      "target": 60,
+      "adjusted": {
+        "value": 105,
+        "reason": "T5 (12-oct-2026): medido 101,2 MiB de JSON sin comprimir. Publicar gzip los dejaría en 24,6 MiB y brotli en unos 17,6, pero cambia el formato que leen los sprints 11 y 12; se anota para el sprint 31 (distribución). 896 mapas con X idénticos a su gemelo sin X (4,3 MiB)."
+      }
+    },
+    {
+      "id": "demonis",
+      "name": "Demonis",
+      "paths": ["demonis"],
+      "target": 150
+    }
+  ]
+}

@@ -1,0 +1,2454 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "source": 16269,
+      "name": "Tonique Lucrum",
+      "family": "LUCRUM",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2161,
+          "args": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16270,
+      "name": "Tonique Lucrum II",
+      "family": "LUCRUM",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2161,
+          "args": [
+            0,
+            0,
+            2
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16271,
+      "name": "Tonique Lucrum III",
+      "family": "LUCRUM",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2161,
+          "args": [
+            0,
+            0,
+            3
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16275,
+      "name": "Tonique Evolutionis",
+      "family": "EVOLUTIONIS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2163,
+          "args": [
+            0,
+            4,
+            1
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Compteur acquis pendant possession ; lots de quatre consommés à la victoire, reliquat conservé/fusionné"
+      }
+    },
+    {
+      "source": 16276,
+      "name": "Tonique Evolutionis II",
+      "family": "EVOLUTIONIS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2163,
+          "args": [
+            0,
+            4,
+            2
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Compteur acquis pendant possession ; lots de quatre consommés à la victoire, reliquat conservé/fusionné"
+      }
+    },
+    {
+      "source": 16277,
+      "name": "Tonique Evolutionis III",
+      "family": "EVOLUTIONIS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2163,
+          "args": [
+            0,
+            4,
+            3
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Compteur acquis pendant possession ; lots de quatre consommés à la victoire, reliquat conservé/fusionné"
+      }
+    },
+    {
+      "source": 16278,
+      "name": "Tonique Divitae",
+      "family": "DIVITAE",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2164,
+          "args": [
+            0,
+            4,
+            1
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Compteur acquis pendant possession ; lots de quatre consommés à la victoire, reliquat conservé/fusionné"
+      }
+    },
+    {
+      "source": 16279,
+      "name": "Tonique Divitae II",
+      "family": "DIVITAE",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2164,
+          "args": [
+            0,
+            4,
+            2
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Compteur acquis pendant possession ; lots de quatre consommés à la victoire, reliquat conservé/fusionné"
+      }
+    },
+    {
+      "source": 16280,
+      "name": "Tonique Divitae III",
+      "family": "DIVITAE",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2164,
+          "args": [
+            0,
+            4,
+            3
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Compteur acquis pendant possession ; lots de quatre consommés à la victoire, reliquat conservé/fusionné"
+      }
+    },
+    {
+      "source": 16281,
+      "name": "Tonique Ignis",
+      "family": "IGNIS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "126": 100
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16282,
+      "name": "Tonique Ignis II",
+      "family": "IGNIS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "126": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16283,
+      "name": "Tonique Ignis III",
+      "family": "IGNIS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "126": 225
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16284,
+      "name": "Tonique Aqua",
+      "family": "AQUA",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "123": 100
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16285,
+      "name": "Tonique Aqua II",
+      "family": "AQUA",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "123": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16286,
+      "name": "Tonique Aqua III",
+      "family": "AQUA",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "123": 225
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16287,
+      "name": "Tonique Terra",
+      "family": "TERRA",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "118": 100
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16288,
+      "name": "Tonique Terra II",
+      "family": "TERRA",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "118": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16289,
+      "name": "Tonique Terra III",
+      "family": "TERRA",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "118": 225
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16290,
+      "name": "Tonique Aer",
+      "family": "AER",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "119": 100
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16291,
+      "name": "Tonique Aer II",
+      "family": "AER",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "119": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16292,
+      "name": "Tonique Aer III",
+      "family": "AER",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "119": 225
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16293,
+      "name": "Tonique Vitale",
+      "family": "VITALE",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "125": 200
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16294,
+      "name": "Tonique Vitale II",
+      "family": "VITALE",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "125": 350
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16295,
+      "name": "Tonique Vitale III",
+      "family": "VITALE",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "125": 500
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16296,
+      "name": "Tonique Fortis",
+      "family": "FORTIS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "112": 20
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16297,
+      "name": "Tonique Fortis II",
+      "family": "FORTIS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "112": 30
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16298,
+      "name": "Tonique Fortis III",
+      "family": "FORTIS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "112": 45
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16299,
+      "name": "Tonique Ignis Magnus",
+      "family": "IGNIS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {
+        "126": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16300,
+      "name": "Tonique Ignis Magnus II",
+      "family": "IGNIS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {
+        "126": 225
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16301,
+      "name": "Tonique Ignis Magnus III",
+      "family": "IGNIS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {
+        "126": 330
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16302,
+      "name": "Tonique Aqua Magnus",
+      "family": "AQUA",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {
+        "123": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16303,
+      "name": "Tonique Aqua Magnus II",
+      "family": "AQUA",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {
+        "123": 225
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16304,
+      "name": "Tonique Aqua Magnus III",
+      "family": "AQUA",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {
+        "123": 330
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16305,
+      "name": "Tonique Terra Magnus",
+      "family": "TERRA",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {
+        "118": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16306,
+      "name": "Tonique Terra Magnus II",
+      "family": "TERRA",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {
+        "118": 225
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16307,
+      "name": "Tonique Terra Magnus III",
+      "family": "TERRA",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {
+        "118": 330
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16308,
+      "name": "Tonique Aer Magnus",
+      "family": "AER",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {
+        "119": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16309,
+      "name": "Tonique Aer Magnus II",
+      "family": "AER",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {
+        "119": 225
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16310,
+      "name": "Tonique Aer Magnus III",
+      "family": "AER",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {
+        "119": 330
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16311,
+      "name": "Tonique Vitale Magnus",
+      "family": "VITALE",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {
+        "125": 300,
+        "210": 10,
+        "211": 10,
+        "212": 10,
+        "213": 10,
+        "214": 10
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16312,
+      "name": "Tonique Vitale Magnus II",
+      "family": "VITALE",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {
+        "125": 450,
+        "210": 12,
+        "211": 12,
+        "212": 12,
+        "213": 12,
+        "214": 12
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16313,
+      "name": "Tonique Vitale Magnus III",
+      "family": "VITALE",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {
+        "125": 600,
+        "210": 15,
+        "211": 15,
+        "212": 15,
+        "213": 15,
+        "214": 15
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16314,
+      "name": "Tonique Potentia Magnus",
+      "family": "POTENTIA",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {
+        "115": 10,
+        "138": 100
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16315,
+      "name": "Tonique Potentia Magnus II",
+      "family": "POTENTIA",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {
+        "115": 20,
+        "138": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16316,
+      "name": "Tonique Potentia Magnus III",
+      "family": "POTENTIA",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {
+        "115": 30,
+        "138": 230
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16317,
+      "name": "Tonique Ignis Perfectum",
+      "family": "IGNIS",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 1,
+      "stats": {
+        "126": 225,
+        "2008": 5
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16318,
+      "name": "Tonique Ignis Perfectum II",
+      "family": "IGNIS",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 2,
+      "stats": {
+        "126": 330,
+        "2008": 8
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16319,
+      "name": "Tonique Ignis Perfectum III",
+      "family": "IGNIS",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 3,
+      "stats": {
+        "126": 550,
+        "2008": 12
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16320,
+      "name": "Tonique Aqua Perfectum",
+      "family": "AQUA",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 1,
+      "stats": {
+        "123": 225,
+        "2008": 5
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16321,
+      "name": "Tonique Aqua Perfectum II",
+      "family": "AQUA",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 2,
+      "stats": {
+        "123": 330,
+        "2008": 8
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16322,
+      "name": "Tonique Aqua Perfectum III",
+      "family": "AQUA",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 3,
+      "stats": {
+        "123": 550,
+        "2008": 12
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16323,
+      "name": "Tonique Terra Perfectum",
+      "family": "TERRA",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 1,
+      "stats": {
+        "118": 225,
+        "2008": 5
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16324,
+      "name": "Tonique Terra Perfectum II",
+      "family": "TERRA",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 2,
+      "stats": {
+        "118": 330,
+        "2008": 8
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16325,
+      "name": "Tonique Terra Perfectum III",
+      "family": "TERRA",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 3,
+      "stats": {
+        "118": 550,
+        "2008": 12
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16326,
+      "name": "Tonique Aer Perfectum",
+      "family": "AER",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 1,
+      "stats": {
+        "119": 225,
+        "2008": 5
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16327,
+      "name": "Tonique Aer Perfectum II",
+      "family": "AER",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 2,
+      "stats": {
+        "119": 330,
+        "2008": 8
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16328,
+      "name": "Tonique Aer Perfectum III",
+      "family": "AER",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 3,
+      "stats": {
+        "119": 550,
+        "2008": 12
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16329,
+      "name": "Tonique Vitale Perfectum",
+      "family": "VITALE",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 1,
+      "stats": {
+        "125": 450,
+        "210": 10,
+        "211": 10,
+        "212": 10,
+        "213": 10,
+        "214": 10
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16330,
+      "name": "Tonique Vitale Perfectum II",
+      "family": "VITALE",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 2,
+      "stats": {
+        "125": 600,
+        "210": 15,
+        "211": 15,
+        "212": 15,
+        "213": 15,
+        "214": 15
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16331,
+      "name": "Tonique Vitale Perfectum III",
+      "family": "VITALE",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 3,
+      "stats": {
+        "125": 750,
+        "210": 20,
+        "211": 20,
+        "212": 20,
+        "213": 20,
+        "214": 20
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16332,
+      "name": "Tonique Potentia Perfectum",
+      "family": "POTENTIA",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 1,
+      "stats": {
+        "115": 15,
+        "138": 150
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16333,
+      "name": "Tonique Potentia Perfectum II",
+      "family": "POTENTIA",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 2,
+      "stats": {
+        "115": 17,
+        "138": 230
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16334,
+      "name": "Tonique Potentia Perfectum III",
+      "family": "POTENTIA",
+      "kind": "STAT",
+      "grade": "PERFECTUM",
+      "tier": 3,
+      "stats": {
+        "115": 20,
+        "138": 350
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16335,
+      "name": "Tonique Criticus",
+      "family": "CRITICUS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "115": 10
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16336,
+      "name": "Tonique Criticus II",
+      "family": "CRITICUS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "115": 20
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16337,
+      "name": "Tonique Criticus III",
+      "family": "CRITICUS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "115": 30
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16338,
+      "name": "Tonique Actio",
+      "family": "ACTIO",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "111": 1
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16339,
+      "name": "Tonique Actio II",
+      "family": "ACTIO",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "111": 2
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16340,
+      "name": "Tonique Actio III",
+      "family": "ACTIO",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "111": 3
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16341,
+      "name": "Tonique Motio",
+      "family": "MOTIO",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "128": 1
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16342,
+      "name": "Tonique Motio II",
+      "family": "MOTIO",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "128": 2
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16343,
+      "name": "Tonique Motio III",
+      "family": "MOTIO",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "128": 3
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16344,
+      "name": "Tonique Potentia",
+      "family": "POTENTIA",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "138": 75
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16345,
+      "name": "Tonique Potentia II",
+      "family": "POTENTIA",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "138": 120
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16346,
+      "name": "Tonique Potentia III",
+      "family": "POTENTIA",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "138": 180
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16347,
+      "name": "Tonique Tenacitas",
+      "family": "TENACITAS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {
+        "210": 15,
+        "211": 15,
+        "212": 15,
+        "213": 15,
+        "214": 15
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16348,
+      "name": "Tonique Tenacitas II",
+      "family": "TENACITAS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {
+        "210": 20,
+        "211": 20,
+        "212": 20,
+        "213": 20,
+        "214": 20
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16349,
+      "name": "Tonique Tenacitas III",
+      "family": "TENACITAS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {
+        "210": 25,
+        "211": 25,
+        "212": 25,
+        "213": 25,
+        "214": 25
+      },
+      "triggers": [],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16350,
+      "name": "Tonique Ardens",
+      "family": "ARDENS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            15,
+            0,
+            30
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16351,
+      "name": "Tonique Ardens II",
+      "family": "ARDENS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            15,
+            0,
+            45
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16352,
+      "name": "Tonique Ardens III",
+      "family": "ARDENS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            15,
+            0,
+            60
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16353,
+      "name": "Tonique Udo",
+      "family": "UDO",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            13,
+            0,
+            30
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16354,
+      "name": "Tonique Udo II",
+      "family": "UDO",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            13,
+            0,
+            45
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16355,
+      "name": "Tonique Udo III",
+      "family": "UDO",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            13,
+            0,
+            60
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16356,
+      "name": "Tonique Terrarius",
+      "family": "TERRARIUS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            10,
+            0,
+            30
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16357,
+      "name": "Tonique Terrarius II",
+      "family": "TERRARIUS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            10,
+            0,
+            45
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16358,
+      "name": "Tonique Terrarius III",
+      "family": "TERRARIUS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            10,
+            0,
+            60
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16359,
+      "name": "Tonique Ventus",
+      "family": "VENTUS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            14,
+            0,
+            30
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16360,
+      "name": "Tonique Ventus II",
+      "family": "VENTUS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            14,
+            0,
+            45
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16361,
+      "name": "Tonique Ventus III",
+      "family": "VENTUS",
+      "kind": "STAT",
+      "grade": "SIMPLE",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2165,
+          "args": [
+            14,
+            0,
+            60
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16362,
+      "name": "Tonique Ardens Magnus",
+      "family": "ARDENS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            15,
+            0,
+            50
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16363,
+      "name": "Tonique Ardens Magnus II",
+      "family": "ARDENS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            15,
+            0,
+            100
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16364,
+      "name": "Tonique Ardens Magnus III",
+      "family": "ARDENS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            15,
+            0,
+            200
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16365,
+      "name": "Tonique Udo Magnus",
+      "family": "UDO",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            13,
+            0,
+            50
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16366,
+      "name": "Tonique Udo Magnus II",
+      "family": "UDO",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            13,
+            0,
+            100
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16367,
+      "name": "Tonique Udo Magnus III",
+      "family": "UDO",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            13,
+            0,
+            200
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16368,
+      "name": "Tonique Terrarius Magnus",
+      "family": "TERRARIUS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            10,
+            0,
+            50
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16369,
+      "name": "Tonique Terrarius Magnus II",
+      "family": "TERRARIUS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            10,
+            0,
+            100
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16370,
+      "name": "Tonique Terrarius Magnus III",
+      "family": "TERRARIUS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            10,
+            0,
+            200
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16371,
+      "name": "Tonique Ventus Magnus",
+      "family": "VENTUS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            14,
+            0,
+            50
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16372,
+      "name": "Tonique Ventus Magnus II",
+      "family": "VENTUS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 2,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            14,
+            0,
+            100
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16373,
+      "name": "Tonique Ventus Magnus III",
+      "family": "VENTUS",
+      "kind": "STAT",
+      "grade": "MAGNUS",
+      "tier": 3,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2166,
+          "args": [
+            14,
+            0,
+            200
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Pourcentage additionnel sur gain de base Demonis de la caractéristique, non sur le gain des toniques simples"
+      }
+    },
+    {
+      "source": 16374,
+      "name": "Tonique Favor Féca",
+      "family": "FECA",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15241
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16375,
+      "name": "Tonique Favor Divinus Féca",
+      "family": "FECA",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15242
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16376,
+      "name": "Tonique Favor Osamodas",
+      "family": "OSAMODAS",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15181
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16377,
+      "name": "Tonique Favor Divinus Osamodas",
+      "family": "OSAMODAS",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15182
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16378,
+      "name": "Tonique Favor Enutrof",
+      "family": "ENUTROF",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2161,
+          "args": [
+            0,
+            0,
+            2
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16379,
+      "name": "Tonique Favor Divinus Enutrof",
+      "family": "ENUTROF",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2161,
+          "args": [
+            0,
+            0,
+            5
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16380,
+      "name": "Tonique Favor Sram",
+      "family": "SRAM",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2162,
+          "args": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Par ennemi non invoqué réellement vaincu par le groupe, victoire uniquement"
+      }
+    },
+    {
+      "source": 16381,
+      "name": "Tonique Favor Divinus Sram",
+      "family": "SRAM",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 2162,
+          "args": [
+            0,
+            0,
+            2
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique",
+      "adaptation": {
+        "status": "LOCAL_PROVISIONAL",
+        "source": "Demonis-20261001-adaptation-autorisee-Tools/adaptations.cjs",
+        "rule": "Par ennemi non invoqué réellement vaincu par le groupe, victoire uniquement"
+      }
+    },
+    {
+      "source": 16382,
+      "name": "Tonique Favor Xelor",
+      "family": "XELOR",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15235
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16383,
+      "name": "Tonique Favor Divinus Xelor",
+      "family": "XELOR",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15236
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16384,
+      "name": "Tonique Favor Ecaflip",
+      "family": "ECAFLIP",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15225
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16385,
+      "name": "Tonique Favor Divinus Ecaflip",
+      "family": "ECAFLIP",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15226
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16386,
+      "name": "Tonique Favor Eniripsa",
+      "family": "ENIRIPSA",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15229
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16387,
+      "name": "Tonique Favor Divinus Eniripsa",
+      "family": "ENIRIPSA",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15230
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16388,
+      "name": "Tonique Favor Iop",
+      "family": "IOP",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15215
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16389,
+      "name": "Tonique Favor Divinus Iop",
+      "family": "IOP",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15216
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16390,
+      "name": "Tonique Favor Cra",
+      "family": "CRA",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15217
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16391,
+      "name": "Tonique Favor Divinus Cra",
+      "family": "CRA",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15218
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16392,
+      "name": "Tonique Favor Sadida",
+      "family": "SADIDA",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15231
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16393,
+      "name": "Tonique Favor Divinus Sadida",
+      "family": "SADIDA",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15232
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16394,
+      "name": "Tonique Favor Sacrieur",
+      "family": "SACRIEUR",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15233
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16395,
+      "name": "Tonique Favor Divinus Sacrieur",
+      "family": "SACRIEUR",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15234
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16396,
+      "name": "Tonique Favor Pandawa",
+      "family": "PANDAWA",
+      "kind": "PASSIVE",
+      "grade": "SIMPLE",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15227
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    },
+    {
+      "source": 16397,
+      "name": "Tonique Favor Divinus Pandawa",
+      "family": "PANDAWA",
+      "kind": "PASSIVE",
+      "grade": "DIVINUS",
+      "tier": 1,
+      "stats": {},
+      "triggers": [
+        {
+          "effect": 722,
+          "args": [
+            0,
+            1,
+            15228
+          ]
+        }
+      ],
+      "supported": true,
+      "unavailableReason": "Prix et salle minimum UNKNOWN",
+      "provenance": "Ankama databank 612 items 1392 / itemstats 1391 ; effets numériques, pas un barème de boutique"
+    }
+  ]
+}

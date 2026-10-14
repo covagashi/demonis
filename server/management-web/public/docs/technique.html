@@ -1,0 +1,180 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Architecture, installation, réseau, bases, client et persistance."><title>Installation et technique — Demonis</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../assets/extension.css?v=1.3.7.1"><link rel="stylesheet" href="../assets/video-docs.css?v=1.4.0.1"><link rel="stylesheet" href="../assets/docs-guide.css?v=20260904"><script src="../assets/demonis-layout.js?v=1.8.10" defer></script><script src="docs-index.js?v=20260906-frigost-1810" defer></script><script src="../assets/docs.js?v=20260904" defer></script></head>
+<body class="documentation" data-doc-page="technique"><a class="skip-link" href="#guide-content">Aller au contenu</a><header class="site-hero"><div class="hero-inner"><p class="eyebrow">DEMONIS 1.8.10 · DOFUS RETRO 1.43.7</p><h1>Installation et technique</h1><p>Architecture, installation, réseau, bases, client et persistance.</p></div></header><nav class="topnav demonis-main-nav" data-demonis-main-nav data-demonis-active="docs" data-demonis-accounts-href="/accounts" aria-label="Administration Demonis"></nav><nav class="doc-categories" aria-label="Guides de documentation"><a href="index.html">Accueil</a><a href="utilisation.html">Jouer</a><a href="administration.html">Administrer</a><a href="creation.html">Créer du contenu</a><a href="technique.html" aria-current="page">Technique</a><a href="maintenance.html">Maintenir</a><a href="videos.html">Vidéos</a><a href="historique.html">Historique</a></nav>
+<main class="docs doc-shell"><aside class="doc-sidebar"><details open><summary>Sommaire du guide</summary><nav aria-label="Sommaire local"><h2>Dans ce guide</h2><a href="#architecture">Architecture et flux</a><a href="#prerequis">Prérequis et arborescence</a><a href="#installation">Installation initiale pas à pas</a><a href="#apache">Apache / VHost — configuration complète</a><a href="#mariadb">MariaDB</a><a href="#login">Login et Exchange</a><a href="#game">Game</a><a href="#network">Réseau, pare-feu et NAT</a><a href="#client">Client 1.43.7</a><a href="#frigost-remap-technique">Frigost 1.8.9 : affichage et téléportation</a><a href="#frigost-harvest-technique">Ressources Frigost : conversion et cycle natif</a><a href="#achievements-technique">Hauts faits : persistance et intégration serveur</a></nav></details><p class="doc-review">Relu le 06/09/2026<br>Jeu : 1.8.10</p><a href="index.html#plan-complet">Voir tout le sommaire</a></aside><div class="doc-main"><div class="doc-search"><label for="docSearch">Rechercher dans tous les guides</label><div class="doc-search-row"><input id="docSearch" type="search" autocomplete="off" placeholder="Ex. : zaap, sauvegarde, haut fait…" aria-controls="docResults"><button type="button" id="docReset" hidden>Effacer</button></div><label class="doc-history-option"><input type="checkbox" id="docHistory"> Inclure l'historique technique</label><p id="docSearchStatus" role="status" aria-live="polite"></p></div><div id="docResults" hidden></div><article class="docs-card" id="guide-content" tabindex="-1"><section id="architecture" data-doc-section>
+<h2>Architecture et flux</h2>
+<table><thead><tr><th>Composant</th><th>Chemin / rôle</th><th>Version / port</th><th>Exposition</th></tr></thead><tbody>
+<tr><td>00-kit</td><td><code>D:\Programs\Dofus1.43.7\00-kit</code> · outils, dumps, patches et archives techniques</td><td>Projet 1.43.7</td><td>Local</td></tr>
+<tr><td>Login</td><td><code>01-login</code> · authentification et sélection du serveur</td><td>Java 11 · TCP 1135</td><td>Public via NAT</td></tr>
+<tr><td>Exchange</td><td>Canal Login ↔ Game</td><td>TCP 6667</td><td>Local uniquement</td></tr>
+<tr><td>Game</td><td><code>02-game</code> · monde, personnages, combats et données</td><td>Java 11 · TCP 5555</td><td>Public via NAT</td></tr>
+<tr><td>Client</td><td><code>03-retro</code> · client 1.43.7 patché</td><td>Electron / Flash</td><td>Postes joueurs</td></tr>
+<tr><td>Management</td><td><code>04-Management</code> · démarrage, arrêt, backup et Web</td><td>PowerShell 5.1+</td><td>LAN</td></tr>
+<tr><td>MariaDB</td><td><code>demonis_login</code> et <code>demonis_game</code> ; <code>demonis_web</code> concerne Azuriom historique et reste ciblée par le script de backup existant.</td><td>TCP 3307</td><td>Local uniquement</td></tr>
+<tr><td>Apache</td><td>WampServer, demonis-admin et Azuriom optionnel</td><td>HTTP 80</td><td>LAN</td></tr>
+</tbody></table>
+<pre>Client 1.43.7
+   │ 127.0.0.1:1135
+   ▼
+Login ── 127.0.0.1:6667 ── Game ── 127.0.0.1:3307 ── MariaDB
+                              ▲
+                              │ 127.0.0.1:5555
+                              └──────── Client</pre>
+<!-- DEMONIS VIDEO REF START -->
+<div class="tutorial-reference"><strong>Tutoriel video associe :</strong> <a href="videos.html#video-dofus-retro-fonctionnement">Fonctionnement de Dofus Retro</a></div>
+<!-- DEMONIS VIDEO REF END --></section>
+<section id="prerequis" data-doc-section>
+<h2>Prérequis et arborescence</h2>
+<div class="step"><strong>Étape 1 — Vérifier l’arborescence locale.</strong><pre>D:\Programs\Dofus1.43.7\
+├── 00-kit\
+├── 01-login\
+├── 02-game\
+├── 03-retro\
+└── 04-Management\</pre></div>
+<div class="step"><strong>Étape 2 — Vérifier WampServer.</strong><pre>D:\wamp64\
+D:\wamp64\www\demonis-admin\
+D:\wamp64\www\demonis\        (Azuriom optionnel)</pre></div>
+<div class="step"><strong>Étape 3 — Vérifier Java 11.</strong><pre>"C:\Program Files\Eclipse Adoptium\jdk-11.0.32.9-hotspot\bin\java.exe" -version</pre></div>
+<div class="step"><strong>Étape 4 — Vérifier PHP.</strong><pre>D:\wamp64\bin\php\php8.5.0\php.exe -v
+D:\wamp64\bin\php\php8.5.0\php.exe -m | findstr /I "PDO pdo_mysql mysqli"</pre></div>
+</section>
+<section id="installation" data-doc-section>
+<h2>Installation initiale pas à pas</h2><p>Pour le pack partagé, suivre aussi le <code>README.md</code> à la racine : configurations .example à créer, import des bases et migration Prestige conditionnelle. Les chemins ci-dessous utilisent <code>D:\Demonis</code> comme exemple : les remplacer par votre dossier d'extraction.</p>
+<div class="callout"><strong>Installation neuve uniquement :</strong> ne pas réimporter les dumps du kit ni recompiler par réflexe une production fonctionnelle. <strong>Le pack distribué ne fournit pas les classes Java compilées : compiler Login et Game avec build.bat sous JDK 11 avant le premier démarrage.</strong> Les classes d'une production déjà installée incluent les correctifs successifs. Avant toute reconstruction, sauvegarder la baseline et restaurer les sources et outils archivés dont elle dépend. Un ancien dump du kit n'est pas une sauvegarde actuelle des joueurs.</div>
+<div class="step"><strong>Étape 1 — Installer les dépendances.</strong> Les installateurs sont fournis dans <code>00-kit/outils/WampServer</code> et <code>00-kit/outils/Java</code>. Installer WampServer x64 et le MSI Temurin <strong>JDK 11</strong> (le JRE 8 ne permet pas de compiler). Après installation, rouvrir le terminal et vérifier <code>java -version</code> et <code>javac -version</code>. Voir <code>00-kit/outils/INSTALLATEURS-LISEZ-MOI.txt</code>. Les outils JPEXS/FFDec ne sont nécessaires que pour modifier les SWF.</div>
+<div class="step"><strong>Étape 2 — Déployer les sources.</strong> Login sous <code>01-login</code>, Game sous <code>02-game</code>, client sous <code>03-retro</code>. Ne pas recréer les anciens noms de dossiers.</div>
+<div class="step"><strong>Étape 3 — Préparer les bases adaptées au lot.</strong> Utiliser des dumps 1.43.7 cohérents avec les correctifs, sur MariaDB <code>3307</code>. Login et Game sont nécessaires ; Azuriom est optionnel. Le script de sauvegarde actuel cible aussi la base Web configurée : vérifier sa présence si ce script est utilisé. Ne pas importer de base StarLoco 1.39.8.</div>
+<div class="step"><strong>Étape 4 — Compiler Login et Game du pack avec JDK 11.</strong> <strong>Compilation nécessaire pour une installation neuve du pack, sans JAR IntelliJ.</strong> Vérifier la réussite des deux scripts : ils créent <code>build/classes</code>. Ces commandes ne reconstruisent pas les SWF et ne remplacent pas une procédure de restauration de production. Ne pas écraser les classes actives par une compilation générale sur le serveur en service.<pre>cd /d D:\Demonis\01-login
+build.bat
+
+cd /d D:\Demonis\02-game
+build.bat</pre></div>
+<div class="step"><strong>Étape 5 — Déployer l’administration.</strong><pre>cd /d D:\Demonis\04-Management
+Install-WebUI.bat</pre></div>
+<div class="step"><strong>Étape 6 — Démarrer et contrôler.</strong><pre>Start-Demonis.bat
+Status-Demonis.bat</pre></div>
+</section>
+<section id="apache" data-doc-section>
+<h2>Apache / VHost — configuration complète</h2>
+<p>Fichier utilisé sur l’installation actuelle :</p>
+<pre>D:\wamp64\bin\apache\apache2.4.65\conf\extra\httpd-vhosts.conf</pre>
+<div class="step"><strong>Étape 1 — Sauvegarder le VHost.</strong><pre>copy "D:\wamp64\bin\apache\apache2.4.65\conf\extra\httpd-vhosts.conf" "D:\wamp64\bin\apache\apache2.4.65\conf\extra\httpd-vhosts.conf.before-demonis"</pre></div>
+<div class="step"><strong>Étape 2 — Vérifier le conteneur VirtualHost HTTP.</strong> WampServer possède généralement déjà un <code>&lt;VirtualHost *:80&gt;</code>. Ne crée pas un second bloc concurrent si celui-ci existe déjà : ajoute les directives Demonis dans le VirtualHost actif. Exemple de structure complète si un VirtualHost dédié est nécessaire :</div>
+<pre>&lt;VirtualHost *:80&gt;
+    ServerName 127.0.0.1
+    DocumentRoot "D:/wamp64/www"
+
+    &lt;Directory "D:/wamp64/www/demonis-admin/"&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        &lt;RequireAny&gt;
+            Require local
+            Require ip 192.168.1.0/24
+        &lt;/RequireAny&gt;
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;</pre>
+<div class="callout"><strong>Important :</strong> si le VirtualHost WAMP existant contient déjà <code>ServerName localhost</code> ou d’autres Alias, conserve-les. L’objectif est d’ajouter l’accès Demonis, pas de remplacer la configuration WAMP globale.</div>
+<div class="step"><strong>Étape 3 — Autoriser demonis-admin depuis localhost et le LAN.</strong></div>
+<pre>&lt;Directory "D:/wamp64/www/demonis-admin/"&gt;
+    Options -Indexes +FollowSymLinks
+    AllowOverride All
+    &lt;RequireAny&gt;
+        Require local
+        Require ip 192.168.1.0/24
+    &lt;/RequireAny&gt;
+&lt;/Directory&gt;</pre>
+<div class="step"><strong>Étape 4 — Si Azuriom est conservé, pointer obligatoirement vers <code>public/</code>.</strong></div>
+<pre>RedirectMatch 301 ^/demonis$ /demonis/
+Alias /demonis/ "D:/wamp64/www/demonis/public/"
+
+&lt;Directory "D:/wamp64/www/demonis/public/"&gt;
+    Options -Indexes +FollowSymLinks
+    AllowOverride All
+    &lt;RequireAny&gt;
+        Require local
+        Require ip 192.168.1.0/24
+    &lt;/RequireAny&gt;
+&lt;/Directory&gt;</pre>
+<p>Sous le sous-chemin <code>/demonis/</code>, garder les règles de réécriture cohérentes. Utiliser <code>RewriteBase /demonis/</code> si le <code>.htaccess</code> final le nécessite.</p>
+<div class="step">
+<h3>Azuriom — accès administrateur local</h3>
+<p><strong>Statut actuel : optionnel / non utilisé.</strong> L'intégration Game est désactivée par <code>mode.azuriom=false</code> et la base <code>demonis_web</code> n'est plus requise au démarrage. La procédure ci-dessous est conservée uniquement pour une éventuelle réinstallation ou consultation historique.</p>
+<dl class="credential-card">
+<dt>URL</dt><dd><code>http://127.0.0.1/demonis/</code></dd>
+</dl>
+<p>Les anciens identifiants d'exemple ne sont plus publiés dans cette page. Utiliser les accès conservés dans un emplacement privé ou une réinitialisation administrateur si Azuriom est réactivé. Ce retrait documentaire ne change aucun mot de passe.</p>
+</div>
+<div class="step"><strong>Étape 5 — Valider la syntaxe Apache.</strong><pre>D:\wamp64\bin\apache\apache2.4.65\bin\httpd.exe -t</pre></div>
+<div class="step"><strong>Étape 6 — Redémarrer Apache et tester.</strong><pre>net stop wampapache64
+net start wampapache64
+curl http://127.0.0.1/demonis-admin/</pre></div>
+<div class="callout"><strong>À ne jamais réintroduire :</strong> les anciens blocs <code>dofus1398</code> et <code>starloco-admin</code>.</div>
+</section>
+<section id="mariadb" data-doc-section>
+<h2>MariaDB</h2>
+<div class="step"><strong>Étape 1 — Vérifier le service et le port.</strong><pre>Get-Service wampmariadb64
+Test-NetConnection 127.0.0.1 -Port 3307</pre></div>
+<div class="step"><strong>Étape 2 — Ouvrir le client MariaDB.</strong><pre>D:\wamp64\bin\mariadb\mariadb11.4.9\bin\mariadb.exe -h 127.0.0.1 -P 3307 -u demonis -p</pre></div>
+<div class="step"><strong>Étape 3 — Contrôler les bases.</strong><pre>SHOW DATABASES;
+USE demonis_game;
+SHOW TABLES;</pre></div>
+<p>Les identifiants SQL utilisés par le Game viennent de <code>02-game\config.properties</code>. Ils ne doivent pas être recopiés dans le navigateur.</p>
+<p>Depuis 1.2.2, les API utilisent <code>information_schema.tables</code> pour vérifier les tables avec PDO natif.</p>
+<!-- DEMONIS VIDEO REF START -->
+<div class="tutorial-reference"><strong>Tutoriel video associe :</strong> <a href="videos.html#video-sql-monstres-zone">Implantation SQL de monstres dans une zone</a></div>
+<!-- DEMONIS VIDEO REF END --></section>
+<section id="login" data-doc-section>
+<h2>Login et Exchange</h2>
+<div class="step"><strong>Étape 1 — Ouvrir <code>01-login\config.properties</code>.</strong> Vérifier le bind LAN et le port Login <code>1135</code>.</div>
+<div class="step"><strong>Étape 2 — Vérifier Exchange.</strong> Le canal Login ↔ Game doit rester sur <code>127.0.0.1:6667</code>.</div>
+<div class="step"><strong>Compilation en développement uniquement.</strong><pre>cd /d D:\Programs\Dofus1.43.7\01-login
+build.bat</pre></div>
+<div class="step"><strong>Étape 4 — Lancer par Management.</strong> Préférer <code>Start-Demonis.bat</code> afin de respecter l’ordre des composants et les contrôles de port.</div>
+</section>
+<section id="game" data-doc-section>
+<h2>Game</h2>
+<div id="starter-pack-h4"><h3>Pack de départ et clé Exchange — correctif du 23/09/2026</h3>
+<p><code>server.key</code> est la clé technique transmise par Game et comparée à <code>demonis_login.servers.key</code> pour le même <code>server.id</code>. Elle n’est ni le nom affiché ni un interrupteur de fonctionnalités : un changement de marque ne justifie pas sa modification. Les valeurs actives du serveur 2 ont été vérifiées concordantes et conservées.</p>
+<p>Après création réussie, Demonis remet systématiquement les six objets de l’ItemSet 5 (Panoplie du Jeune Aventurier) et une instance neuve du Trousseau de Clefs 10207. La fabrique native initialise ses clefs et sa date ; le parcours natif conserve les GUID dans <code>players.objets</code> et les instances dans <code>world.entity.objects</code>. Aucun rattrapage automatique des anciens personnages.</p>
+<p>Validation : deux personnages créés via le véritable protocole Login/Game, reconnexion, quatorze objets persistés et 52 clefs par trousseau contrôlés. Les données de test ont été retirées après sauvegarde et arrêt propre. Pas de recette visuelle Flash. Le lot <code>00-kit/patches/Server-StarterPack-v1.8.42-h4</code> contient source, classe Java 11, preuves, installation et retour ciblés ; aucune migration de la table <code>servers</code> ni modification des configurations.</p></div>
+<div class="step"><strong>Étape 1 — Ouvrir <code>02-game\config.properties</code>.</strong> Vérifier l’hôte Game public, <code>5555</code>, Exchange <code>127.0.0.1:6667</code> et MariaDB <code>127.0.0.1:3307</code>.</div>
+<div class="step"><strong>Compilation en développement uniquement.</strong><pre>cd /d D:\Programs\Dofus1.43.7\02-game
+build.bat</pre></div>
+<div class="step"><strong>Étape 3 — Vérifier le contrôle local.</strong><pre>D:\Programs\Dofus1.43.7\02-game\management-control\</pre></div>
+<p>Le canal Management utilise des fichiers locaux <code>save.request</code> et <code>stop.request</code>. Aucun port de contrôle supplémentaire n’est ouvert.</p>
+<div id="game-stop-1843h1" class="step"><strong>Arrêt Game fiabilisé — 1.8.43-h1.</strong><p>Utiliser les boutons Management ou les scripts d’arrêt, pas un fichier vide créé manuellement. La demande est publiée atomiquement avec un identifiant unique, le PID visé et une expiration. Un verrou local empêche deux opérateurs de remplacer leurs demandes respectives. Le contrôle est initialisé avant l’ouverture du port ; la détection de l’arrêt ne reste plus bloquée derrière un calcul HDV.</p><p><code>stop.accepted</code> confirme la réception avant consommation de la demande ; <code>stop.done</code> est écrit à la fin du chemin d’arrêt natif. Management attend aussi la disparition du processus initial et la fermeture du port. L’enveloppe habituelle est de 120 secondes pour l’ensemble, sans limite séparée de 10 secondes pour l’accusé. Les marqueurs d’une autre demande ne sont jamais acceptés.</p><p>En cas d’échec : lire <code>stop.error</code> et les journaux Game. Une demande encore non consommée est annulée à l’expiration ; les réponses restent disponibles pour diagnostic. Un arrêt déjà accepté peut continuer après le délai : ne pas relancer ni tuer le processus sans vérifier son état. Les sauvegardes sont sérialisées et une exception de sauvegarde remontée ne produit pas de confirmation de réussite. Aucun arrêt forcé de secours. Installer ou restaurer ensemble <code>Demonis-Common.ps1</code> et les classes du lot ; le protocole Login reste inchangé.</p></div>
+</section>
+<section id="network" data-doc-section>
+<h2>Réseau, pare-feu et NAT</h2>
+<table><thead><tr><th>Flux</th><th>Cible LAN</th><th>Règle</th></tr></thead><tbody>
+<tr><td>Joueurs → Login</td><td><code>127.0.0.1:1135</code></td><td><code>127.0.0.1:1135 → 127.0.0.1:1135</code></td></tr>
+<tr><td>Joueurs → Game</td><td><code>127.0.0.1:5555</code></td><td><code>127.0.0.1:5555 → 127.0.0.1:5555</code></td></tr>
+<tr><td>Login ↔ Game</td><td><code>127.0.0.1:6667</code></td><td>Aucune redirection Internet</td></tr>
+<tr><td>Game → MariaDB</td><td><code>127.0.0.1:3307</code></td><td>Aucune redirection Internet</td></tr>
+<tr><td>demonis-admin</td><td>HTTP 80 LAN</td><td>LAN uniquement</td></tr>
+</tbody></table>
+<pre>Test-NetConnection 127.0.0.1 -Port 1135
+Test-NetConnection 127.0.0.1 -Port 5555
+Test-NetConnection 127.0.0.1 -Port 6667
+Test-NetConnection 127.0.0.1 -Port 3307</pre>
+</section>
+<section id="client" data-doc-section>
+<h2>Client 1.43.7</h2>
+<p>Fichier de configuration :</p><pre>D:\Programs\Dofus1.43.7\03-retro\resources\app\retroclient\config.json</pre>
+<table><thead><tr><th>Besoin</th><th>Clé</th><th>Valeur de référence</th></tr></thead><tbody>
+<tr><td>IP Login</td><td><code>login.host</code></td><td><code>127.0.0.1</code></td></tr>
+<tr><td>Port Login</td><td><code>login.port</code></td><td><code>1135</code></td></tr>
+<tr><td>IP Game</td><td><code>server.host</code></td><td><code>127.0.0.1</code></td></tr>
+<tr><td>Port Game</td><td><code>server.ports</code></td><td><code>5555</code></td></tr>
+<tr><td>Ressources</td><td><code>lang.url</code></td><td>URL réellement déployée ; ne pas l’inventer</td></tr>
+</tbody></table>
+<p><code>Prepare-Demonis-Client.ps1</code> prépare un profil public sous <code>04-Management\Client-Distribution</code>.</p>
+<!-- DEMONIS VIDEO REF START -->
+<div class="tutorial-reference"><strong>Tutoriel video associe :</strong> <a href="videos.html#video-dofus-retro-fonctionnement">Fonctionnement de Dofus Retro</a></div>
+<!-- DEMONIS VIDEO REF END --></section>
+<section id="frigost-remap-technique" data-doc-section><h2>Frigost 1.8.10 : cartes jouables, fonds HD et téléportation MJ</h2><p>La source de vérité est le client Dofus 2.68 local, recroisé avec le SQL du serveur Giny.NETCore 2.68. Le lot couvre 896 cartes projetées, IDs 21000 à 21895, sans déplacer l'atlas ni modifier les coordonnées officielles.</p><table><tbody><tr><th>Carte du monde</th><td>L'atlas reste strictement inchangé : Frigost, Nowel, Minotoror et le monde principal conservent leurs empreintes validées.</td></tr><tr><th>Cellules</th><td>Le <code>mapData</code> projeté était déjà en clair mais sa clé valait <code>0</code> : le client le redéchiffrait et rendait la couche jouable incohérente. Les 896 clés sont vides et les 896 fichiers sans suffixe <code>X</code> sont installés.</td></tr><tr><th>Décors</th><td>Les DLM et GFX officiels sont rendus en <code>1247 × 881</code> puis encapsulés dans une scène logique <code>743 × 434</code> avec une matrice d'échelle contrôlée, supprimant le flou sans décaler les cellules.</td></tr><tr><th>Entités</th><td>Le throttle <code>GI</code> ne peut plus supprimer le premier chargement d'une nouvelle map : le personnage et les entités sont renvoyés à chaque changement.</td></tr><tr><th>TP MJ</th><td>Nowel <code>[-61,-98]</code> et Sakaï <code>[-48,-78]</code> ont un repli direct côté serveur pour couvrir la perte de la touche Ctrl par un contrôle distant. Les surfaces et cellules libres restent obligatoires.</td></tr><tr><th>Retour arrière</th><td><code>00-kit/backups/Frigost-Playability-HD-TP-v1.8.10-20260906-220034</code>.</td></tr></tbody></table><p>Paquet reproductible : <code>00-kit/patches/Frigost-Playability-HD-TP-v1.8.10</code>. Build complet, 32 auto-tests serveur, validation des 896 SWF et contrôle d'installation passent. La recette dans le client réel reste nécessaire.</p></section>
+<section id="frigost-harvest-technique" data-doc-section><h2>Ressources Frigost : état technique après retrait 1.8.3</h2>
+<p>Le convertisseur du lot <code>Frigost-Harvest-v1.8.0</code> est conservé uniquement comme historique d'incident. Il permutait les coordonnées Retro pour chercher une référence 2.68 ; cette hypothèse associait des décors à de mauvaises maps et ne doit pas être rejouée.</p>
+<ul><li>Les sept lignes <code>mapData</code> et les sept SWF modifiés par ce lot ont été restaurés depuis la sauvegarde antérieure.</li><li>Les 12 images de masquage et le rapport d'exécution actifs ont été mis en quarantaine dans la sauvegarde de récupération.</li><li>Les déclarations génériques de ressources, actions et métiers restent disponibles ; elles ne créent aucun point de récolte tant qu'aucun objet interactif n'est placé dans une map.</li><li>La prochaine certification doit partir des identifiants et fonds exacts d'Demonis. Les coordonnées ne sont qu'une métadonnée et ne sont pas une clé unique.</li></ul>
+<p>Référence de récupération : <code>00-kit/patches/Frigost-InvalidHarvest-Rollback-v1.8.3</code>. Toute nouvelle tentative devra produire un rapport map par map avec preuve visuelle avant installation.</p></section><section id="achievements-technique" data-doc-section><h2>Hauts faits : persistance et intégration serveur</h2><p>Le système est installé depuis la 1.6.0. Les paquets d'origine sont des références historiques, pas une procédure à rejouer sur la production actuelle.</p><table><tbody><tr><th>Persistance</th><td>Cinq tables <code>demonis_achievement_*</code> dans la base Login et table <code>players</code> en InnoDB. Événements en attente : <code>02-game/achievements/outbox</code>. La sauvegarde habituelle inclut désormais le catalogue et ces événements avant l'export SQL. Lors d'une restauration, remettre aussi le dossier <code>achievements</code> dans <code>02-game</code> avec le même instantané SQL ; les doublons rejoués ne recréditent rien. Ne jamais nettoyer l'outbox comme des fichiers temporaires.</td></tr>
+<tr><th>Administration</th><td>Source et génération dans <code>00-kit/outils/Achievements-v160</code> ; catalogue actif dans <code>02-game/achievements/catalog.json</code>. Toute évolution nécessite de régénérer, valider et redémarrer proprement. Ne pas changer les identifiants ou les récompenses d'un succès déjà publié. Les scripts ne font aucun effacement de progression.</td></tr>
+<tr><th>Installation / retour arrière</th><td><code>00-kit/patches/Demonis-1.6.0-Achievements-v1/Run-Patch.cmd</code> : PreCheck, sauvegarde, Apply, PostCheck. Le retour arrière exige client et serveur arrêtés, refuse les fichiers modifiés depuis et les crédits non réconciliés. Il conserve les tables de succès et les gains déjà récupérés. Les anciennes versions de changelog restent historiques.</td></tr></tbody></table><p>Le moteur valide côté serveur, conserve les états personnage / compte et les reçus de récompense. Préserver ensemble l'instantané SQL et les événements persistants. Pour les évolutions, consulter <a href="creation.html#creation-succes">Créer des hauts faits</a>.</p></section><p class="doc-back"><a href="index.html">← Accueil de la documentation</a> · <a href="#guide-content">Haut du guide ↑</a></p></article></div></main><footer data-demonis-footer></footer></body></html>

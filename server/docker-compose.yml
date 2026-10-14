@@ -1,0 +1,26 @@
+# Demonis 1.43.7 stack — MariaDB + login + game
+# DB dumps live OUTSIDE the repo (never committed). Import once:
+#   docker compose up -d mariadb && sleep 10
+#   docker exec -i demonis-mariadb mariadb -udemonis -pdemonis demonis_login < dumps/demonis_login.sql
+#   docker exec -i demonis-mariadb mariadb -udemonis -pdemonis demonis_web   < dumps/demonis_web.sql
+#   docker exec -i demonis-mariadb mariadb -udemonis -pdemonis demonis_game  < dumps/demonis_game.sql
+#   docker exec -i demonis-mariadb mariadb -udemonis -pdemonis < game/sql/Prestige-1.8.58.sql
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: demonis-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: demonis
+      MARIADB_USER: demonis
+      MARIADB_PASSWORD: demonis
+    command: --max_allowed_packet=256M --character-set-server=utf8mb4
+    ports: ["3307:3306"]
+    volumes:
+      - demonis-db:/var/lib/mysql
+
+  # login + game run via Gradle on the host (./gradlew :login:runLogin / :game:runGame)
+  # or packaged jars. Containerized runs come later — the DB is the piece worth
+  # always having up.
+
+volumes:
+  demonis-db:

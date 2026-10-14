@@ -1,0 +1,891 @@
+[
+  {
+    "ruta": "artworks/big/1261.webp",
+    "test": "9.2",
+    "motivo": "Detalle fino del contorno y del suavizado; mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.91
+  },
+  {
+    "ruta": "artworks/big/1311.webp",
+    "test": "9.2",
+    "motivo": "Detalle fino del contorno y del suavizado; mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.92
+  },
+  {
+    "ruta": "artworks/big/1433.webp",
+    "test": "9.2",
+    "motivo": "Detalle fino del contorno y del suavizado; mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.89
+  },
+  {
+    "ruta": "artworks/big/1515.webp",
+    "test": "9.2",
+    "motivo": "Detalle fino del contorno y del suavizado; mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.92
+  },
+  {
+    "ruta": "artworks/big/2573.webp",
+    "test": "9.2",
+    "motivo": "Artwork sin ShowFrame (lo arregla T5, shapes/swf-patch.ts) con un dibujo enorme que el juego encaja en _mcMask por código: el nuestro se rasteriza entero a menos de 2.048 px y FFDec recorta el fotograma raíz al escenario ampliado. Mirado: es el mismo monstruo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.73
+  },
+  {
+    "ruta": "artworks/big/2669.webp",
+    "test": "9.2",
+    "motivo": "Artwork sin ShowFrame (lo arregla T5, shapes/swf-patch.ts) con un dibujo enorme que el juego encaja en _mcMask por código: el nuestro se rasteriza entero a menos de 2.048 px y FFDec recorta el fotograma raíz al escenario ampliado. Mirado: es el mismo monstruo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.7
+  },
+  {
+    "ruta": "artworks/big/2720.webp",
+    "test": "9.2",
+    "motivo": "Falta la sombra del suelo: relleno de bitmap llegado en un NewStyles que arakne 0.5.3 no pinta (como g2_frigost1y2); el ave coincide.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.9
+  },
+  {
+    "ruta": "artworks/big/8032.webp",
+    "test": "9.2",
+    "motivo": "Falta el brillo amarillo del costado derecho (una capa con modo de mezcla o filtro que arakne no aplica); la figura coincide.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.93
+  },
+  {
+    "ruta": "artworks/big/9099.webp",
+    "test": "9.2",
+    "motivo": "Detalle fino del contorno y del suavizado; mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "artworks/big/9249.webp",
+    "test": "9.2",
+    "motivo": "El dibujo sale un 3 % más ancho que en FFDec (caja de 621 frente a 602 px) y los bordes no casan; a ojo, mismo contenido. Sin causa localizada (backlog del sprint 10).",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.44
+  },
+  {
+    "ruta": "icons/alignments/feats/3.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.91
+  },
+  {
+    "ruta": "icons/challenges/6.svg",
+    "test": "9.2",
+    "motivo": "Sombra interior del marco más suave (InnerFilters.php) y resplandor exterior más corto que en FFDec (caja de 77 frente a 80 px); mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.85
+  },
+  {
+    "ruta": "icons/challenges/10.svg",
+    "test": "9.2",
+    "motivo": "Sombra interior del marco más suave (InnerFilters.php) y resplandor exterior más corto que en FFDec (caja de 77 frente a 80 px); mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.84
+  },
+  {
+    "ruta": "icons/challenges/33.svg",
+    "test": "9.2",
+    "motivo": "Sombra interior del marco más suave (InnerFilters.php) y resplandor exterior más corto que en FFDec (caja de 77 frente a 79-80 px); mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.82
+  },
+  {
+    "ruta": "icons/emblems/customset/28.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.92
+  },
+  {
+    "ruta": "icons/emblems/up/49.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "icons/emblems/up/67.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.93
+  },
+  {
+    "ruta": "icons/emblems/up/86.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.9
+  },
+  {
+    "ruta": "icons/evenementials/temporis/2/tower/illus/15.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.93
+  },
+  {
+    "ruta": "icons/evenementials/temporis/2/tower/illus/34.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.86
+  },
+  {
+    "ruta": "icons/evenementials/temporis/3/ui/1.svg",
+    "test": "9.2",
+    "motivo": "El SVG publicado recorta al escenario el resplandor rojo que sobresale de él; FFDec se compara con el lienzo ampliado (expandRootCanvas). Los personajes coinciden.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.58
+  },
+  {
+    "ruta": "icons/jobs/18.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.89
+  },
+  {
+    "ruta": "icons/jobs/37.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.87
+  },
+  {
+    "ruta": "icons/loader/FilterIcon7.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.91
+  },
+  {
+    "ruta": "icons/loader/Flag_de.svg",
+    "test": "9.2",
+    "motivo": "Viñeteado del filtro interior más suave que en FFDec (php/overrides/InnerFilters.php, decisión del sprint 07).",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.74
+  },
+  {
+    "ruta": "icons/loader/Flag_it.svg",
+    "test": "9.2",
+    "motivo": "Viñeteado del filtro interior más suave que en FFDec (php/overrides/InnerFilters.php, decisión del sprint 07).",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.91
+  },
+  {
+    "ruta": "icons/loader/Flag_us.svg",
+    "test": "9.2",
+    "motivo": "Viñeteado del filtro interior más suave que en FFDec (php/overrides/InnerFilters.php, decisión del sprint 07).",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.93
+  },
+  {
+    "ruta": "icons/loader/FlagDirection.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.93
+  },
+  {
+    "ruta": "icons/loader/IconWaterDommage.svg",
+    "test": "9.2",
+    "motivo": "Detalle fino: trazos finos, desenfoques o sombras algo más suaves o más duros que en FFDec. Mirado el par, mismo dibujo.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "sprites/1003",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.89
+  },
+  {
+    "ruta": "sprites/1040",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.88
+  },
+  {
+    "ruta": "sprites/1058",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.73
+  },
+  {
+    "ruta": "sprites/1133",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.86
+  },
+  {
+    "ruta": "sprites/1175",
+    "test": "9.2",
+    "motivo": "arakne y FFDec discrepan en este frame (ours~arakne alto, arakne~ffdec bajo): FFDec exporta las sublíneas sincronizadas con el frame del padre (-sublength) y el pipeline sigue el modelo de edad de Flash, como arakne (sprint 08). Mirado el par: la misma figura con otra pose de una sublínea o partículas en otra fase.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.82
+  },
+  {
+    "ruta": "sprites/1361",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.9
+  },
+  {
+    "ruta": "sprites/1434",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP. En walkR/25 además una sublínea en otra fase (modelo de edad, arakne~ffdec 0,756).",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.81
+  },
+  {
+    "ruta": "sprites/1580",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.89
+  },
+  {
+    "ruta": "sprites/1609",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.81
+  },
+  {
+    "ruta": "sprites/1629",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.82
+  },
+  {
+    "ruta": "sprites/2529",
+    "test": "9.2",
+    "motivo": "arakne y FFDec discrepan en este frame (ours~arakne alto, arakne~ffdec bajo): FFDec exporta las sublíneas sincronizadas con el frame del padre (-sublength) y el pipeline sigue el modelo de edad de Flash, como arakne (sprint 08). Mirado el par: la misma figura con otra pose de una sublínea o partículas en otra fase.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.21
+  },
+  {
+    "ruta": "sprites/2624",
+    "test": "9.2",
+    "motivo": "arakne y FFDec discrepan en este frame (ours~arakne alto, arakne~ffdec bajo): FFDec exporta las sublíneas sincronizadas con el frame del padre (-sublength) y el pipeline sigue el modelo de edad de Flash, como arakne (sprint 08). Mirado el par: la misma figura con otra pose de una sublínea o partículas en otra fase.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.25
+  },
+  {
+    "ruta": "sprites/2667",
+    "test": "9.2",
+    "motivo": "Cuerpo de bitmap de baja resolución (82x100 px de Flash) que arakne dejaba vacío y ahora sale de sprites/bitmap-pieces.ts (T5): la figura coincide con FFDec; queda la diferencia de suavizado del bitmap escalado (lanczos frente a FFDec).",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.76
+  },
+  {
+    "ruta": "sprites/2718",
+    "test": "9.2",
+    "motivo": "Cuerpo de bitmap de baja resolución (82x100 px de Flash) que arakne dejaba vacío y ahora sale de sprites/bitmap-pieces.ts (T5): la figura coincide con FFDec; queda la diferencia de suavizado del bitmap escalado (lanczos frente a FFDec).",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.79
+  },
+  {
+    "ruta": "sprites/6001",
+    "test": "9.2",
+    "motivo": "arakne y FFDec discrepan en este frame (ours~arakne alto, arakne~ffdec bajo): FFDec exporta las sublíneas sincronizadas con el frame del padre (-sublength) y el pipeline sigue el modelo de edad de Flash, como arakne (sprint 08). Mirado el par: la misma figura con otra pose de una sublínea o partículas en otra fase.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.63
+  },
+  {
+    "ruta": "sprites/9241",
+    "test": "9.2",
+    "motivo": "Filtro (resplandor o sombra) en la colocación del envoltorio del export: el modo piezas no lo representa (aviso filterIgnored, backlog del sprint 08) y FFDec sí lo pinta; la figura coincide.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.68
+  },
+  {
+    "ruta": "sprites/9259",
+    "test": "9.2",
+    "motivo": "Filtro (resplandor o sombra) en la colocación del envoltorio del export: el modo piezas no lo representa (aviso filterIgnored, backlog del sprint 08) y FFDec sí lo pinta; la figura coincide.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.6
+  },
+  {
+    "ruta": "sprites/9337",
+    "test": "9.2",
+    "motivo": "Recomposición de piezas: el frame vectorial de arakne coincide con FFDec (arakne~ffdec >= 0,99) y el nuestro, mirado el par, es la misma figura algo más suave; las piezas finas o muy reducidas pierden más SSIM al remuestrearse que los 0,04 que cubre el umbral de sprites (0,93). Subir res a 2 no lo arregla (medido en 1003: 0,916 a 0,808) y duplica el WebP.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.87
+  },
+  {
+    "ruta": "tiles/g50",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.84
+  },
+  {
+    "ruta": "tiles/g79",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.83
+  },
+  {
+    "ruta": "tiles/g123",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.92
+  },
+  {
+    "ruta": "tiles/g151",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "tiles/g162",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.91
+  },
+  {
+    "ruta": "tiles/g170",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.83
+  },
+  {
+    "ruta": "tiles/g325",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "tiles/g578",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.93
+  },
+  {
+    "ruta": "tiles/g628",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.82
+  },
+  {
+    "ruta": "tiles/g629",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.82
+  },
+  {
+    "ruta": "tiles/o16",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "tiles/o323",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "tiles/o693",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "tiles/o727",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.89
+  },
+  {
+    "ruta": "tiles/o777",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "tiles/o810",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.92
+  },
+  {
+    "ruta": "tiles/o842",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.87
+  },
+  {
+    "ruta": "tiles/o1183",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.83
+  },
+  {
+    "ruta": "tiles/o1721",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.84
+  },
+  {
+    "ruta": "tiles/o1829",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.9
+  },
+  {
+    "ruta": "tiles/o1906",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.91
+  },
+  {
+    "ruta": "tiles/o3388",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.9
+  },
+  {
+    "ruta": "tiles/o3419",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "tiles/o3650",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "tiles/o4015",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.89
+  },
+  {
+    "ruta": "tiles/o4150",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.92
+  },
+  {
+    "ruta": "tiles/o4320",
+    "test": "9.2",
+    "motivo": "El resplandor del orbe sale más tenue que en FFDec (mezcla o filtro de una sublínea que arakne no aplica); el resto coincide.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.9
+  },
+  {
+    "ruta": "tiles/o4514",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.92
+  },
+  {
+    "ruta": "tiles/o4578",
+    "test": "9.2",
+    "motivo": "Una mancha clara del tejado que FFDec pinta y arakne no (detalle de una sublínea); el resto coincide.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.9
+  },
+  {
+    "ruta": "tiles/o7527",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.81
+  },
+  {
+    "ruta": "tiles/g156",
+    "test": "9.2",
+    "motivo": "Reempaquetado de la revisión final del sprint 12 (páginas de tiles de 2.048 llenadas de una en una): la compresión WebP con pérdida depende de las texturas vecinas en la página y el SSIM bajó de 0,985 a 0,963. Mirado el par (BUILD/review/verify): mismo dibujo y misma posición, solo ruido de compresión en una textura pequeña.",
+    "revisadoPor": "s12_final (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.94
+  },
+  {
+    "ruta": "tiles/g145",
+    "test": "9.2",
+    "motivo": "Reempaquetado de la revisión final del sprint 12 (páginas de tiles de 2.048 llenadas de una en una): la compresión WebP con pérdida depende de las texturas vecinas en la página y el SSIM bajó de 0,987 a 0,968. Mirado el par (BUILD/review/verify): mismo dibujo y misma posición, solo ruido de compresión en una textura pequeña.",
+    "revisadoPor": "s12_final (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.95
+  },
+  {
+    "ruta": "tiles/o6772",
+    "test": "9.2",
+    "motivo": "Reempaquetado de la revisión final del sprint 12 (páginas de tiles de 2.048 llenadas de una en una): la compresión WebP con pérdida depende de las texturas vecinas en la página y el SSIM bajó de 0,975 a 0,970. Mirado el par (BUILD/review/verify): mismo dibujo y misma posición, solo ruido de compresión en una textura pequeña.",
+    "revisadoPor": "s12_final (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.95
+  },
+  {
+    "ruta": "tiles/o12230",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.93
+  },
+  {
+    "ruta": "tiles/o20469",
+    "test": "9.2",
+    "motivo": "Detalle fino: bordes, trazos finos, desenfoques o rellenos de bitmap algo más suaves o más duros que en FFDec. Mirado el par (BUILD/review/verify), mismo contenido y misma posición.",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026",
+    "ssimMin": 0.89
+  },
+  {
+    "ruta": "artworks/big/9058.webp",
+    "test": "9.4",
+    "regla": "empty",
+    "motivo": "El SWF solo contiene trazos con alfa 0 (un marcador invisible de 381x381): FFDec tampoco pinta nada. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "spells/911",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Frame o pieza de hechizo de más de 1.024 px de Flash (efectos que cruzan el mapa y rayos): cabe en la página de atlas de 4.096 px. Se publica tal cual. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "spells/912",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Frame o pieza de hechizo de más de 1.024 px de Flash (efectos que cruzan el mapa y rayos): cabe en la página de atlas de 4.096 px. Se publica tal cual. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "spells/2021",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Frame o pieza de hechizo de más de 1.024 px de Flash (efectos que cruzan el mapa y rayos): cabe en la página de atlas de 4.096 px. Se publica tal cual. (5 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "spells/32222",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Frame o pieza de hechizo de más de 1.024 px de Flash (efectos que cruzan el mapa y rayos): cabe en la página de atlas de 4.096 px. Se publica tal cual. (3 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "spells/37161",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Frame o pieza de hechizo de más de 1.024 px de Flash (efectos que cruzan el mapa y rayos): cabe en la página de atlas de 4.096 px. Se publica tal cual. (5 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/1626",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/1999",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (2 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2519",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (4 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2520",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (9 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2536",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (6 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2590",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (3 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2613",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (6 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2620",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (4 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2627",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (5 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2640",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2650",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (6 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2658",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (12 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2684",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (2 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2720",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (8 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2724",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (26 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2727",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (12 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2728",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (8 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2729",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (13 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/2735",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (2 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/3220",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (18 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/8036",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (2 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/9330",
+    "test": "9.4",
+    "regla": "origin",
+    "motivo": "Frame horneado recortado a su contenido: cuando lo visible del frame se aleja del (0,0) del sprite (saltos, proyectiles, polvo, piezas que se separan), el origen cae fuera del lienzo ampliado un 50 %. La posición sale de los límites del frame de arakne (tick.php), como el resto de frames horneados; los frames de hechizo, por la misma razón, ya son informativos. (150 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/13452",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/31437",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (7 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/31438",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (7 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/31519",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/31561",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (2 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/31562",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (2 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/31563",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (2 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/31663",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (7 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/31664",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (7 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/32865",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (2 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/33179",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (11 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/33180",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (11 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/33221",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/33285",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (17 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/33286",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (17 texturas)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/33633",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  },
+  {
+    "ruta": "sprites/37139",
+    "test": "9.4",
+    "regla": "size",
+    "motivo": "Pieza o frame de más de 1.024 px de Flash (lado >= 2.048 a escala 2) en efectos grandes de jefes: cabe en la página de atlas de 4.096 px (MAX_TEXTURE de los sprites) y las GPU de escritorio admiten 8.192 o más. Se publica tal cual. (1 textura)",
+    "revisadoPor": "s10_t5 (Opus 5.5), 12-oct-2026"
+  }
+]

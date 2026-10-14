@@ -1,0 +1,111 @@
+/**
+ * Respuestas automáticas: lo que el cliente contesta solo a cada paquete (sprint 04, tabla
+ * «Respuestas automáticas»). Función pura que no ejecuta nada: devuelve `Effect[]` y el runtime
+ * (`createSession`) los ejecuta en orden.
+ *
+ * No se manda `Ak0` ni el `Af` del game (el servidor los ignora o no los necesita) ni se
+ * responde a prefijos desconocidos (el Flash contesta `<2 letras>50`, `DataProcessor.as:16-19`,
+ * y el servidor lo tomaría como un paquete).
+ */
+
+import { out, type ServerPacket } from "@dc/protocol";
+
+import type { SessionState } from "../state/types";
+
+export type Effect =
+  | { type: "send"; line: string }
+  /** El runtime pone cuenta y contraseña (nunca están en el estado). */
+  | { type: "sendCredentials"; key: string }
+  /** El runtime usa `opts.loginEndpoint`. */
+  | { type: "openLogin" }
+  | { type: "openGame"; host: string; port: number }
+  /** Cierre esperado del enlace actual. */
+  | { type: "closeLink" };
+
+const send = (line: string): Effect => ({ type: "send", line });
+
+/** Versión del cliente que anuncia al login (`01-login/.../login/packet/Version.java:11-20`). */
+const CLIENT_VERSION = "1.43.7e";
+
+export function autoReplies(
+  prev: SessionState,
+  next: SessionState,
+  packet: ServerPacket,
+): Effect[] {
+  switch (packet.kind) {
+    // 01-login/.../login/LoginClient.java:39
+    case "login.hello":
+      if (next.phase !== "login" || next.account === null) return [];
+      return [
+        send(out.login.version(CLIENT_VERSION, next.account.language)),
+        { type: "sendCredentials", key: packet.key },
+        send(out.login.queuePosition()),
+      ];
+
+    // 01-login/.../login/packet/AccountQueue.java:134
+    case "login.ok":
+      return [send(out.login.serverList())];
+
+    // 01-login/.../login/packet/ServerList.java:11-28
+    case "login.serverCharacters": {
+      const id = next.account?.selectedServerId ?? null;
+      if (prev.account?.selectedServerId == null && id !== null) {
+        return [send(out.login.selectServer(id))];
+      }
+      return [];
+    }
+
+    // 01-login/.../login/packet/ServerSelected.java:70-82: el login no cierra, lo cierra el cliente
+    case "login.gameServer":
+      return [
+        { type: "closeLink" },
+        { type: "openGame", host: packet.host, port: packet.port },
+      ];
+
+    // 02-game/src/game/GameClient.java:132,2132-2168
+    case "game.hello": {
+      const ticket = next.account?.ticket ?? null;
+      if (ticket === null) return [];
+      const id = Number(ticket);
+      // Nunca debería pasar (en Demonis el ticket es el id de cuenta); sin id no hay `AT`.
+      if (!Number.isSafeInteger(id) || id < 0) return [{ type: "closeLink" }];
+      return [send(out.game.ticket(id))];
+    }
+
+    // 02-game/src/game/GameClient.java:2155-2161
+    case "account.ticketAccepted":
+      if (packet.encrypted) return [{ type: "closeLink" }];
+      return [
+        send(out.game.regionalVersion()),
+        send(out.game.language(next.account?.language ?? "es")),
+        send(out.game.characterList()),
+      ];
+
+    // 02-game/src/common/SocketManager.java:151-163; GameClient.java:2090-2102
+    case "char.list": {
+      if (prev.phase === "entering" || next.phase !== "entering") return [];
+      const wanted = prev.account?.autoSelect.characterId ?? null;
+      const chosen = packet.characters.find((c) => c.id === wanted);
+      return chosen === undefined
+        ? []
+        : [send(out.game.selectCharacter(chosen.id))];
+    }
+
+    // 02-game/src/common/SocketManager.java:257-279; fight/Fight.java:1983-2008 (ASK en el mundo)
+    case "char.selected":
+      return prev.phase === "world" ? [] : [send(out.game.gameCreate())];
+
+    // `GD` pide el mapa completo y descifrado (02-game/src/game/GameClient.java:6326-6328) y va
+    // antes del `GI`. Un `GI` por `GDM`: el servidor ignora el segundo en menos de 800 ms
+    // (02-game/src/game/GameClient.java:6340-6366).
+    case "map.data":
+      return [send(out.game.mapFull()), send(out.game.extraInfo())];
+
+    // 02-game/src/game/GameHandler.java:129-139 (comentado en el servidor; defensivo)
+    case "basic.rping":
+      return [send(out.basic.rpong(packet.payload))];
+
+    default:
+      return [];
+  }
+}

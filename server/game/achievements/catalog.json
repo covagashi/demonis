@@ -1,0 +1,7232 @@
+{
+  "schema": 1,
+  "version": "1.6.0",
+  "entries": [
+    {
+      "id": 3,
+      "sourceId": 3,
+      "name": "Débutant",
+      "description": "Atteindre le niveau 10.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 10,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 10,
+          "label": "Atteindre le niveau 10.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 500,
+        "kamas": 30,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 4,
+      "sourceId": 4,
+      "name": "Novice",
+      "description": "Atteindre le niveau 20.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 20,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 20,
+          "label": "Atteindre le niveau 20.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 5,
+      "sourceId": 5,
+      "name": "Initié",
+      "description": "Atteindre le niveau 40.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 40,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 40,
+          "label": "Atteindre le niveau 40.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 8000,
+        "kamas": 120,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 6,
+      "sourceId": 6,
+      "name": "Poussin",
+      "description": "Atteindre le niveau 60.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 60,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 60,
+          "label": "Atteindre le niveau 60.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 7,
+      "sourceId": 7,
+      "name": "Benjamin",
+      "description": "Atteindre le niveau 80.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 80,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 80,
+          "label": "Atteindre le niveau 80.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 32000,
+        "kamas": 240,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 8,
+      "sourceId": 8,
+      "name": "Minime",
+      "description": "Atteindre le niveau 100.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 100,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 100,
+          "label": "Atteindre le niveau 100.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 9,
+      "sourceId": 9,
+      "name": "Cadet",
+      "description": "Atteindre le niveau 120.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 120,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 120,
+          "label": "Atteindre le niveau 120.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 360,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 10,
+      "sourceId": 10,
+      "name": "Junior",
+      "description": "Atteindre le niveau 140.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 140,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 140,
+          "label": "Atteindre le niveau 140.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 420,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 11,
+      "sourceId": 11,
+      "name": "Espoir",
+      "description": "Atteindre le niveau 160.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 160,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 160,
+          "label": "Atteindre le niveau 160.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 480,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 12,
+      "sourceId": 12,
+      "name": "Senior",
+      "description": "Atteindre le niveau 180.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 180,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 180,
+          "label": "Atteindre le niveau 180.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 540,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 13,
+      "sourceId": 13,
+      "name": "Vétéran",
+      "description": "Atteindre le niveau 200.",
+      "category": "Progression",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 1,
+      "objectives": [
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 200,
+          "label": "Atteindre le niveau 200.",
+          "key": "1"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 37,
+      "sourceId": 37,
+      "name": "Cour du Bouftou Royal",
+      "description": "Vaincre le Bouftou Royal dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 30,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 147,
+          "count": 1,
+          "label": "Bouftou Royal — vaincre dans sa salle finale",
+          "mapIds": [
+            2083
+          ],
+          "sourceTarget": 147,
+          "sourceObjective": 2,
+          "sourceCriterion": "(EM>147,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 30,
+          "label": "Atteindre le niveau 30",
+          "sourceObjective": 198,
+          "sourceCriterion": "PL>29",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 4500,
+        "kamas": 90,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 38,
+      "sourceId": 38,
+      "name": "Donjon des Bworks",
+      "description": "Vaincre la Bworkette dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 50,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 792,
+          "count": 1,
+          "label": "Bworkette — vaincre dans sa salle finale",
+          "mapIds": [
+            9760
+          ],
+          "sourceTarget": 792,
+          "sourceObjective": 199,
+          "sourceCriterion": "(EM>792,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 50,
+          "label": "Atteindre le niveau 50",
+          "sourceObjective": 200,
+          "sourceCriterion": "PL>49",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 39,
+      "sourceId": 39,
+      "name": "Tanière du Meulou",
+      "description": "Vaincre le Meulou dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 100,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 232,
+          "count": 1,
+          "label": "Meulou — vaincre dans sa salle finale",
+          "mapIds": [
+            9648
+          ],
+          "sourceTarget": 232,
+          "sourceObjective": 232,
+          "sourceCriterion": "(EM>232,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 100,
+          "label": "Atteindre le niveau 100",
+          "sourceObjective": 233,
+          "sourceCriterion": "PL>99",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 41,
+      "sourceId": 41,
+      "name": "Pitons Rocheux des Craqueleurs",
+      "description": "Vaincre le Craqueleur Légendaire dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 70,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 669,
+          "count": 1,
+          "label": "Craqueleur Légendaire — vaincre dans sa salle finale",
+          "mapIds": [
+            9580
+          ],
+          "sourceTarget": 669,
+          "sourceObjective": 234,
+          "sourceCriterion": "(EM>669,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 70,
+          "label": "Atteindre le niveau 70",
+          "sourceObjective": 235,
+          "sourceCriterion": "PL>69",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 24500,
+        "kamas": 210,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 52,
+      "sourceId": 52,
+      "name": "Grotte du Bworker",
+      "description": "Vaincre le Bworker dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 180,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 478,
+          "count": 1,
+          "label": "Bworker — vaincre dans sa salle finale",
+          "mapIds": [
+            7526
+          ],
+          "sourceTarget": 478,
+          "sourceObjective": 301,
+          "sourceCriterion": "(EM>478,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 180,
+          "label": "Atteindre le niveau 180",
+          "sourceObjective": 302,
+          "sourceCriterion": "PL>179",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 540,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 63,
+      "sourceId": 63,
+      "name": "Hypogée de l'Obsidiantre",
+      "description": "Vaincre l'Obsidiantre dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 160,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 4129,
+          "count": 1,
+          "label": "Obsidiantre — vaincre dans sa salle finale",
+          "mapIds": [
+            14003
+          ],
+          "sourceTarget": 2924,
+          "sourceObjective": 305,
+          "sourceCriterion": "(EM>2924,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 160,
+          "label": "Atteindre le niveau 160",
+          "sourceObjective": 306,
+          "sourceCriterion": "PL>159",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 480,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 72,
+      "sourceId": 72,
+      "name": "Serre du Royalmouth",
+      "description": "Vaincre le Royalmouth dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 120,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 4104,
+          "count": 1,
+          "label": "Royalmouth — vaincre dans sa salle finale",
+          "mapIds": [
+            14000
+          ],
+          "sourceTarget": 2854,
+          "sourceObjective": 281,
+          "sourceCriterion": "(EM>2854,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 120,
+          "label": "Atteindre le niveau 120",
+          "sourceObjective": 282,
+          "sourceCriterion": "PL>119",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 360,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 73,
+      "sourceId": 73,
+      "name": "Tofulailler Royal",
+      "description": "Vaincre le Tofu Royal dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 120,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 382,
+          "count": 1,
+          "label": "Tofu Royal — vaincre dans sa salle finale",
+          "mapIds": [
+            9535
+          ],
+          "sourceTarget": 382,
+          "sourceObjective": 283,
+          "sourceCriterion": "(EM>382,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 120,
+          "label": "Atteindre le niveau 120",
+          "sourceObjective": 284,
+          "sourceCriterion": "PL>119",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 360,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 136,
+      "sourceId": 136,
+      "name": "Bestioles de la Bourgade",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 80,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4098,
+          "count": 1,
+          "label": "Chachachovage — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2913,
+          "sourceObjective": 324,
+          "sourceCriterion": "(Ef>2913,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4097,
+          "count": 1,
+          "label": "Crabe Hijacob — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2893,
+          "sourceObjective": 325,
+          "sourceCriterion": "(Ef>2893,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4096,
+          "count": 1,
+          "label": "Gélikan — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2914,
+          "sourceObjective": 326,
+          "sourceCriterion": "(Ef>2914,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4099,
+          "count": 1,
+          "label": "Rat Bougri — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2892,
+          "sourceObjective": 327,
+          "sourceCriterion": "(Ef>2892,0)",
+          "key": "4"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 80,
+          "label": "Atteindre le niveau 80",
+          "sourceObjective": 1969,
+          "sourceCriterion": "PL>79",
+          "key": "5"
+        }
+      ],
+      "reward": {
+        "xp": 32000,
+        "kamas": 240,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 137,
+      "sourceId": 137,
+      "name": "Givrefoux",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 170,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4131,
+          "count": 1,
+          "label": "Kami Givrefoux — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2982,
+          "sourceObjective": 328,
+          "sourceCriterion": "(Ef>2982,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4133,
+          "count": 1,
+          "label": "Maho Givrefoux — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2889,
+          "sourceObjective": 329,
+          "sourceCriterion": "(Ef>2889,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4130,
+          "count": 1,
+          "label": "Soryo Givrefoux — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2890,
+          "sourceObjective": 330,
+          "sourceCriterion": "(Ef>2890,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4132,
+          "count": 1,
+          "label": "Yokaï Givrefoux — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2888,
+          "sourceObjective": 331,
+          "sourceCriterion": "(Ef>2888,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4134,
+          "count": 1,
+          "label": "Yomi Givrefoux — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2891,
+          "sourceObjective": 332,
+          "sourceCriterion": "(Ef>2891,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 170,
+          "label": "Atteindre le niveau 170",
+          "sourceObjective": 1975,
+          "sourceCriterion": "PL>169",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 510,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 138,
+      "sourceId": 138,
+      "name": "Faune des Pins Perdus",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 140,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4111,
+          "count": 1,
+          "label": "Écumouth — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2859,
+          "sourceObjective": 333,
+          "sourceCriterion": "(Ef>2859,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4113,
+          "count": 1,
+          "label": "Fricochère — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2846,
+          "sourceObjective": 334,
+          "sourceCriterion": "(Ef>2846,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4115,
+          "count": 1,
+          "label": "Kaniglou — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2847,
+          "sourceObjective": 335,
+          "sourceCriterion": "(Ef>2847,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4114,
+          "count": 1,
+          "label": "Sanglacier — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2845,
+          "sourceObjective": 336,
+          "sourceCriterion": "(Ef>2845,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4112,
+          "count": 1,
+          "label": "Smilomouth — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2860,
+          "sourceObjective": 337,
+          "sourceCriterion": "(Ef>2860,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 140,
+          "label": "Atteindre le niveau 140",
+          "sourceObjective": 1972,
+          "sourceCriterion": "PL>139",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 420,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 154,
+      "sourceId": 154,
+      "name": "Sylvesprits",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 180,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4141,
+          "count": 1,
+          "label": "Abrazif — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2898,
+          "sourceObjective": 383,
+          "sourceCriterion": "(Ef>2898,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4138,
+          "count": 1,
+          "label": "Dramanite — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2895,
+          "sourceObjective": 384,
+          "sourceCriterion": "(Ef>2895,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4140,
+          "count": 1,
+          "label": "Fistulor — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2896,
+          "sourceObjective": 385,
+          "sourceCriterion": "(Ef>2896,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4139,
+          "count": 1,
+          "label": "Fongeur — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2897,
+          "sourceObjective": 386,
+          "sourceCriterion": "(Ef>2897,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4137,
+          "count": 1,
+          "label": "Mérulette — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2900,
+          "sourceObjective": 389,
+          "sourceCriterion": "(Ef>2900,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 180,
+          "label": "Atteindre le niveau 180",
+          "sourceObjective": 1976,
+          "sourceCriterion": "PL>179",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 540,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 157,
+      "sourceId": 157,
+      "name": "Bléros",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 190,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4144,
+          "count": 1,
+          "label": "Blérauve — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2883,
+          "sourceObjective": 402,
+          "sourceCriterion": "(Ef>2883,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4146,
+          "count": 1,
+          "label": "Blérice — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2966,
+          "sourceObjective": 403,
+          "sourceCriterion": "(Ef>2966,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4145,
+          "count": 1,
+          "label": "Blérom — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2884,
+          "sourceObjective": 404,
+          "sourceCriterion": "(Ef>2884,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4148,
+          "count": 1,
+          "label": "Croleur — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2886,
+          "sourceObjective": 405,
+          "sourceCriterion": "(Ef>2886,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4147,
+          "count": 1,
+          "label": "Fleuro — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2965,
+          "sourceObjective": 406,
+          "sourceCriterion": "(Ef>2965,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4149,
+          "count": 1,
+          "label": "Wolvero — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2885,
+          "sourceObjective": 407,
+          "sourceCriterion": "(Ef>2885,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 1978,
+          "sourceCriterion": "PL>189",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 570,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 158,
+      "sourceId": 158,
+      "name": "Sulfurieux",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 160,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4126,
+          "count": 1,
+          "label": "Atomystique — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2866,
+          "sourceObjective": 408,
+          "sourceCriterion": "(Ef>2866,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4127,
+          "count": 1,
+          "label": "Crapeur — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2865,
+          "sourceObjective": 409,
+          "sourceCriterion": "(Ef>2865,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4124,
+          "count": 1,
+          "label": "Fumrirolle — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2868,
+          "sourceObjective": 410,
+          "sourceCriterion": "(Ef>2868,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4128,
+          "count": 1,
+          "label": "Mofette — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2867,
+          "sourceObjective": 411,
+          "sourceCriterion": "(Ef>2867,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4125,
+          "count": 1,
+          "label": "Solfataré — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2869,
+          "sourceObjective": 412,
+          "sourceCriterion": "(Ef>2869,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 160,
+          "label": "Atteindre le niveau 160",
+          "sourceObjective": 1974,
+          "sourceCriterion": "PL>159",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 480,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 159,
+      "sourceId": 159,
+      "name": "Équipage du Grolandais",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 150,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4116,
+          "count": 1,
+          "label": "Fancrôme — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2874,
+          "sourceObjective": 413,
+          "sourceCriterion": "(Ef>2874,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4120,
+          "count": 1,
+          "label": "Fantimonier — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2881,
+          "sourceObjective": 414,
+          "sourceCriterion": "(Ef>2881,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4117,
+          "count": 1,
+          "label": "Fantomalamère — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2875,
+          "sourceObjective": 415,
+          "sourceCriterion": "(Ef>2875,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4119,
+          "count": 1,
+          "label": "Fantômat — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2880,
+          "sourceObjective": 416,
+          "sourceCriterion": "(Ef>2880,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4121,
+          "count": 1,
+          "label": "Harpirate — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2878,
+          "sourceObjective": 417,
+          "sourceCriterion": "(Ef>2878,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4118,
+          "count": 1,
+          "label": "Vigie Pirate — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2876,
+          "sourceObjective": 419,
+          "sourceCriterion": "(Ef>2876,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 150,
+          "label": "Atteindre le niveau 150",
+          "sourceObjective": 1973,
+          "sourceCriterion": "PL>149",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 450,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 160,
+      "sourceId": 160,
+      "name": "Mansots",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 140,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4109,
+          "count": 1,
+          "label": "Fu Mansot — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2858,
+          "sourceObjective": 420,
+          "sourceCriterion": "(Ef>2858,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4106,
+          "count": 1,
+          "label": "Mamansot — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2857,
+          "sourceObjective": 421,
+          "sourceCriterion": "(Ef>2857,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4107,
+          "count": 1,
+          "label": "Mansobèse — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2856,
+          "sourceObjective": 422,
+          "sourceCriterion": "(Ef>2856,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4108,
+          "count": 1,
+          "label": "Shamansot — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2855,
+          "sourceObjective": 423,
+          "sourceCriterion": "(Ef>2855,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4105,
+          "count": 1,
+          "label": "Timansot — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2849,
+          "sourceObjective": 424,
+          "sourceCriterion": "(Ef>2849,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 140,
+          "label": "Atteindre le niveau 140",
+          "sourceObjective": 1971,
+          "sourceCriterion": "PL>139",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 420,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 161,
+      "sourceId": 161,
+      "name": "Gloursons",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 190,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4153,
+          "count": 1,
+          "label": "Apériglours — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2861,
+          "sourceObjective": 425,
+          "sourceCriterion": "(Ef>2861,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4154,
+          "count": 1,
+          "label": "Boulglours — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2862,
+          "sourceObjective": 426,
+          "sourceCriterion": "(Ef>2862,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4155,
+          "count": 1,
+          "label": "Glouragan — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2988,
+          "sourceObjective": 427,
+          "sourceCriterion": "(Ef>2988,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4156,
+          "count": 1,
+          "label": "Glourmand — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2987,
+          "sourceObjective": 428,
+          "sourceCriterion": "(Ef>2987,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4157,
+          "count": 1,
+          "label": "Gloursaya — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2863,
+          "sourceObjective": 429,
+          "sourceCriterion": "(Ef>2863,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4158,
+          "count": 1,
+          "label": "Méliglours — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 2989,
+          "sourceObjective": 430,
+          "sourceCriterion": "(Ef>2989,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 1979,
+          "sourceCriterion": "PL>189",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 570,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 162,
+      "sourceId": 162,
+      "name": "Peuple de l'Arbre",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 160,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1047,
+          "count": 1,
+          "label": "Abrakleur Clair — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1047,
+          "sourceObjective": 431,
+          "sourceCriterion": "(Ef>1047,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1020,
+          "count": 1,
+          "label": "Bitouf Aérien — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1020,
+          "sourceObjective": 432,
+          "sourceCriterion": "(Ef>1020,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1044,
+          "count": 1,
+          "label": "Kaskargo — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1044,
+          "sourceObjective": 433,
+          "sourceCriterion": "(Ef>1044,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1046,
+          "count": 1,
+          "label": "Meupette — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1046,
+          "sourceObjective": 434,
+          "sourceCriterion": "(Ef>1046,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1043,
+          "count": 1,
+          "label": "Poolay — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1043,
+          "sourceObjective": 435,
+          "sourceCriterion": "(Ef>1043,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 160,
+          "label": "Atteindre le niveau 160",
+          "sourceObjective": 1968,
+          "sourceCriterion": "PL>159",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 480,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 163,
+      "sourceId": 163,
+      "name": "Pirates de l'Arche d'Otomaï",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 70,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1049,
+          "count": 1,
+          "label": "Barbroussa — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1049,
+          "sourceObjective": 436,
+          "sourceCriterion": "(Ef>1049,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1050,
+          "count": 1,
+          "label": "Le Flib — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1050,
+          "sourceObjective": 438,
+          "sourceCriterion": "(Ef>1050,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1048,
+          "count": 1,
+          "label": "Sparo — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1048,
+          "sourceObjective": 439,
+          "sourceCriterion": "(Ef>1048,0)",
+          "key": "3"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 70,
+          "label": "Atteindre le niveau 70",
+          "sourceObjective": 1965,
+          "sourceCriterion": "PL>69",
+          "key": "4"
+        }
+      ],
+      "reward": {
+        "xp": 24500,
+        "kamas": 210,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 164,
+      "sourceId": 164,
+      "name": "Florifaune obscure",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 140,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1077,
+          "count": 1,
+          "label": "Abrakleur Sombre — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1077,
+          "sourceObjective": 441,
+          "sourceCriterion": "(Ef>1077,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1041,
+          "count": 1,
+          "label": "Bitouf Sombre — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1041,
+          "sourceObjective": 442,
+          "sourceCriterion": "(Ef>1041,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1073,
+          "count": 1,
+          "label": "Brouture — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1073,
+          "sourceObjective": 443,
+          "sourceCriterion": "(Ef>1073,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1076,
+          "count": 1,
+          "label": "Chiendent — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1076,
+          "sourceObjective": 444,
+          "sourceCriterion": "(Ef>1076,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1029,
+          "count": 1,
+          "label": "Floribonde — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1029,
+          "sourceObjective": 445,
+          "sourceCriterion": "(Ef>1029,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1075,
+          "count": 1,
+          "label": "Fécorce — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1075,
+          "sourceObjective": 446,
+          "sourceCriterion": "(Ef>1075,0)",
+          "key": "6"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1074,
+          "count": 1,
+          "label": "Nerbe — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1074,
+          "sourceObjective": 447,
+          "sourceCriterion": "(Ef>1074,0)",
+          "key": "7"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 140,
+          "label": "Atteindre le niveau 140",
+          "sourceObjective": 1967,
+          "sourceCriterion": "PL>139",
+          "key": "8"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 420,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 165,
+      "sourceId": 165,
+      "name": "Colonie du Magistral",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 50,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1022,
+          "count": 1,
+          "label": "Corailleur — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1022,
+          "sourceObjective": 448,
+          "sourceCriterion": "(Ef>1022,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1060,
+          "count": 1,
+          "label": "Crustorail Kouraçao — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1060,
+          "sourceObjective": 449,
+          "sourceCriterion": "(Ef>1060,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1061,
+          "count": 1,
+          "label": "Crustorail Malibout — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1061,
+          "sourceObjective": 450,
+          "sourceCriterion": "(Ef>1061,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1063,
+          "count": 1,
+          "label": "Crustorail Morito — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1063,
+          "sourceObjective": 451,
+          "sourceCriterion": "(Ef>1063,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1062,
+          "count": 1,
+          "label": "Crustorail Passaoh — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1062,
+          "sourceObjective": 452,
+          "sourceCriterion": "(Ef>1062,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1064,
+          "count": 1,
+          "label": "Palmifleur Kouraçao — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1064,
+          "sourceObjective": 453,
+          "sourceCriterion": "(Ef>1064,0)",
+          "key": "6"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1065,
+          "count": 1,
+          "label": "Palmifleur Malibout — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1065,
+          "sourceObjective": 454,
+          "sourceCriterion": "(Ef>1065,0)",
+          "key": "7"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1067,
+          "count": 1,
+          "label": "Palmifleur Morito — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1067,
+          "sourceObjective": 455,
+          "sourceCriterion": "(Ef>1067,0)",
+          "key": "8"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1066,
+          "count": 1,
+          "label": "Palmifleur Passaoh — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1066,
+          "sourceObjective": 456,
+          "sourceCriterion": "(Ef>1066,0)",
+          "key": "9"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 50,
+          "label": "Atteindre le niveau 50",
+          "sourceObjective": 1964,
+          "sourceCriterion": "PL>49",
+          "key": "10"
+        }
+      ],
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 166,
+      "sourceId": 166,
+      "name": "Herboricoles",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 110,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1019,
+          "count": 1,
+          "label": "Bitouf des Plaines — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1019,
+          "sourceObjective": 457,
+          "sourceCriterion": "(Ef>1019,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1026,
+          "count": 1,
+          "label": "Craqueboule Poli — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1026,
+          "sourceObjective": 458,
+          "sourceCriterion": "(Ef>1026,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1025,
+          "count": 1,
+          "label": "Craqueleur Poli — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1025,
+          "sourceObjective": 459,
+          "sourceCriterion": "(Ef>1025,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1069,
+          "count": 1,
+          "label": "Kido — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1069,
+          "sourceObjective": 460,
+          "sourceCriterion": "(Ef>1069,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1070,
+          "count": 1,
+          "label": "Kilibriss — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1070,
+          "sourceObjective": 461,
+          "sourceCriterion": "(Ef>1070,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1068,
+          "count": 1,
+          "label": "Mufafah — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1068,
+          "sourceObjective": 462,
+          "sourceCriterion": "(Ef>1068,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 110,
+          "label": "Atteindre le niveau 110",
+          "sourceObjective": 1963,
+          "sourceCriterion": "PL>109",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 330,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 171,
+      "sourceId": 171,
+      "name": "Tortues de Moon",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 50,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 221,
+          "count": 1,
+          "label": "Tortue Bleue — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 221,
+          "sourceObjective": 481,
+          "sourceCriterion": "(Ef>221,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 223,
+          "count": 1,
+          "label": "Tortue Jaune — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 223,
+          "sourceObjective": 482,
+          "sourceCriterion": "(Ef>223,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 220,
+          "count": 1,
+          "label": "Tortue Rouge — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 220,
+          "sourceObjective": 483,
+          "sourceCriterion": "(Ef>220,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 222,
+          "count": 1,
+          "label": "Tortue Verte — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 222,
+          "sourceObjective": 484,
+          "sourceCriterion": "(Ef>222,0)",
+          "key": "4"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 50,
+          "label": "Atteindre le niveau 50",
+          "sourceObjective": 1955,
+          "sourceCriterion": "PL>49",
+          "key": "5"
+        }
+      ],
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 173,
+      "sourceId": 173,
+      "name": "Minos",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 120,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 668,
+          "count": 1,
+          "label": "Gamino — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 668,
+          "sourceObjective": 495,
+          "sourceCriterion": "(Ef>668,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 832,
+          "count": 1,
+          "label": "Déminoboule — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 832,
+          "sourceObjective": 496,
+          "sourceCriterion": "(Ef>832,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 836,
+          "count": 1,
+          "label": "Kraméléhon — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 836,
+          "sourceObjective": 497,
+          "sourceCriterion": "(Ef>836,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 835,
+          "count": 1,
+          "label": "Mandrine — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 835,
+          "sourceObjective": 498,
+          "sourceCriterion": "(Ef>835,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 834,
+          "count": 1,
+          "label": "Minoskito — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 834,
+          "sourceObjective": 499,
+          "sourceCriterion": "(Ef>834,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 831,
+          "count": 1,
+          "label": "Mominotor — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 831,
+          "sourceObjective": 500,
+          "sourceCriterion": "(Ef>831,0)",
+          "key": "6"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 830,
+          "count": 1,
+          "label": "Scaratos — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 830,
+          "sourceObjective": 501,
+          "sourceCriterion": "(Ef>830,0)",
+          "key": "7"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 829,
+          "count": 1,
+          "label": "Serpiplume — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 829,
+          "sourceObjective": 502,
+          "sourceCriterion": "(Ef>829,0)",
+          "key": "8"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 120,
+          "label": "Atteindre le niveau 120",
+          "sourceObjective": 1952,
+          "sourceCriterion": "PL>119",
+          "key": "9"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 360,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 174,
+      "sourceId": 174,
+      "name": "Abraknydiens",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 50,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 650,
+          "count": 1,
+          "label": "Abrakne — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 650,
+          "sourceObjective": 503,
+          "sourceCriterion": "(Ef>650,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 47,
+          "count": 1,
+          "label": "Abraknyde — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 47,
+          "sourceObjective": 506,
+          "sourceCriterion": "(Ef>47,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 256,
+          "count": 1,
+          "label": "Tronknyde — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 256,
+          "sourceObjective": 513,
+          "sourceCriterion": "(Ef>256,0)",
+          "key": "3"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 50,
+          "label": "Atteindre le niveau 50",
+          "sourceObjective": 1910,
+          "sourceCriterion": "PL>49",
+          "key": "4"
+        }
+      ],
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 181,
+      "sourceId": 181,
+      "name": "Scarafeuilles",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 40,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 241,
+          "count": 1,
+          "label": "Scarafeuille Blanc — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 241,
+          "sourceObjective": 572,
+          "sourceCriterion": "(Ef>241,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 198,
+          "count": 1,
+          "label": "Scarafeuille Bleu — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 198,
+          "sourceObjective": 573,
+          "sourceCriterion": "(Ef>198,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 798,
+          "count": 1,
+          "label": "Scarafeuille Immature — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 798,
+          "sourceObjective": 574,
+          "sourceCriterion": "(Ef>798,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 795,
+          "count": 1,
+          "label": "Scarafeuille Noir — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 795,
+          "sourceObjective": 575,
+          "sourceCriterion": "(Ef>795,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 194,
+          "count": 1,
+          "label": "Scarafeuille Rouge — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 194,
+          "sourceObjective": 576,
+          "sourceCriterion": "(Ef>194,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 240,
+          "count": 1,
+          "label": "Scarafeuille Vert — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 240,
+          "sourceObjective": 577,
+          "sourceCriterion": "(Ef>240,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 40,
+          "label": "Atteindre le niveau 40",
+          "sourceObjective": 1945,
+          "sourceCriterion": "PL>39",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 8000,
+        "kamas": 120,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 184,
+      "sourceId": 184,
+      "name": "Bworks de Gisgoul",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 180,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 486,
+          "count": 1,
+          "label": "Bwork Elémental d'Air — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 486,
+          "sourceObjective": 582,
+          "sourceCriterion": "(Ef>486,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 485,
+          "count": 1,
+          "label": "Bwork Elémental d'Eau — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 485,
+          "sourceObjective": 583,
+          "sourceCriterion": "(Ef>485,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 484,
+          "count": 1,
+          "label": "Bwork Elémental de Feu — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 484,
+          "sourceObjective": 584,
+          "sourceCriterion": "(Ef>484,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 487,
+          "count": 1,
+          "label": "Bwork Elémental de Terre — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 487,
+          "sourceObjective": 585,
+          "sourceCriterion": "(Ef>487,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 488,
+          "count": 1,
+          "label": "Cybwork — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 488,
+          "sourceObjective": 586,
+          "sourceCriterion": "(Ef>488,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 479,
+          "count": 1,
+          "label": "Mama Bwork — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 479,
+          "sourceObjective": 587,
+          "sourceCriterion": "(Ef>479,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 180,
+          "label": "Atteindre le niveau 180",
+          "sourceObjective": 1943,
+          "sourceCriterion": "PL>179",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 540,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 193,
+      "sourceId": 193,
+      "name": "Bêtes de la nuit",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 40,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 154,
+          "count": 1,
+          "label": "Kwoan — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 154,
+          "sourceObjective": 631,
+          "sourceCriterion": "(Ef>154,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 124,
+          "count": 1,
+          "label": "Maître Vampire — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 124,
+          "sourceObjective": 634,
+          "sourceCriterion": "(Ef>124,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 150,
+          "count": 1,
+          "label": "Noeul — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 150,
+          "sourceObjective": 635,
+          "sourceCriterion": "(Ef>150,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 126,
+          "count": 1,
+          "label": "Souris Grise — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 126,
+          "sourceObjective": 637,
+          "sourceCriterion": "(Ef>126,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 111,
+          "count": 1,
+          "label": "Tofu Maléfique — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 111,
+          "sourceObjective": 639,
+          "sourceCriterion": "(Ef>111,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 127,
+          "count": 1,
+          "label": "Vampire — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 127,
+          "sourceObjective": 640,
+          "sourceCriterion": "(Ef>127,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 40,
+          "label": "Atteindre le niveau 40",
+          "sourceObjective": 1932,
+          "sourceCriterion": "PL>39",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 8000,
+        "kamas": 120,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 201,
+      "sourceId": 201,
+      "name": "Champas",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 40,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 654,
+          "count": 1,
+          "label": "Champa Bleu — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 654,
+          "sourceObjective": 678,
+          "sourceCriterion": "(Ef>654,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 655,
+          "count": 1,
+          "label": "Champa Marron — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 655,
+          "sourceObjective": 679,
+          "sourceCriterion": "(Ef>655,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 653,
+          "count": 1,
+          "label": "Champa Rouge — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 653,
+          "sourceObjective": 680,
+          "sourceCriterion": "(Ef>653,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 652,
+          "count": 1,
+          "label": "Champa Vert — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 652,
+          "sourceObjective": 681,
+          "sourceCriterion": "(Ef>652,0)",
+          "key": "4"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 40,
+          "label": "Atteindre le niveau 40",
+          "sourceObjective": 1933,
+          "sourceCriterion": "PL>39",
+          "key": "5"
+        }
+      ],
+      "reward": {
+        "xp": 8000,
+        "kamas": 120,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 202,
+      "sourceId": 202,
+      "name": "Fungus",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 180,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1158,
+          "count": 1,
+          "label": "Champ à Gnons — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1158,
+          "sourceObjective": 683,
+          "sourceCriterion": "(Ef>1158,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1154,
+          "count": 1,
+          "label": "Champaknyde — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1154,
+          "sourceObjective": 685,
+          "sourceCriterion": "(Ef>1154,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1157,
+          "count": 1,
+          "label": "Champbis — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1157,
+          "sourceObjective": 686,
+          "sourceCriterion": "(Ef>1157,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1156,
+          "count": 1,
+          "label": "Champmane — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1156,
+          "sourceObjective": 687,
+          "sourceCriterion": "(Ef>1156,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1155,
+          "count": 1,
+          "label": "Champodonte — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1155,
+          "sourceObjective": 688,
+          "sourceCriterion": "(Ef>1155,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1153,
+          "count": 1,
+          "label": "Tromperelle — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1153,
+          "sourceObjective": 689,
+          "sourceCriterion": "(Ef>1153,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 180,
+          "label": "Atteindre le niveau 180",
+          "sourceObjective": 1931,
+          "sourceCriterion": "PL>179",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 540,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 209,
+      "sourceId": 209,
+      "name": "Pichons",
+      "description": "Vaincre les monstres suivants en réussissant un challenge",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 20,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 922,
+          "count": 1,
+          "label": "Pichon Blanc — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 922,
+          "sourceObjective": 724,
+          "sourceCriterion": "(Ef>922,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 921,
+          "count": 1,
+          "label": "Pichon Bleu — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 921,
+          "sourceObjective": 725,
+          "sourceCriterion": "(Ef>921,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 924,
+          "count": 1,
+          "label": "Pichon Kloune — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 924,
+          "sourceObjective": 726,
+          "sourceCriterion": "(Ef>924,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 920,
+          "count": 1,
+          "label": "Pichon Orange — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 920,
+          "sourceObjective": 727,
+          "sourceCriterion": "(Ef>920,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 923,
+          "count": 1,
+          "label": "Pichon Vert — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 923,
+          "sourceObjective": 728,
+          "sourceCriterion": "(Ef>923,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 20,
+          "label": "Atteindre le niveau 20",
+          "sourceObjective": 1924,
+          "sourceCriterion": "PL>19",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 210,
+      "sourceId": 210,
+      "name": "Blops",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 60,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 278,
+          "count": 1,
+          "label": "Biblop Coco — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 278,
+          "sourceObjective": 731,
+          "sourceCriterion": "(Ef>278,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 279,
+          "count": 1,
+          "label": "Biblop Griotte — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 279,
+          "sourceObjective": 732,
+          "sourceCriterion": "(Ef>279,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 277,
+          "count": 1,
+          "label": "Biblop Indigo — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 277,
+          "sourceObjective": 733,
+          "sourceCriterion": "(Ef>277,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 280,
+          "count": 1,
+          "label": "Biblop Reinette — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 280,
+          "sourceObjective": 734,
+          "sourceCriterion": "(Ef>280,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 273,
+          "count": 1,
+          "label": "Blop Coco — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 273,
+          "sourceObjective": 735,
+          "sourceCriterion": "(Ef>273,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 275,
+          "count": 1,
+          "label": "Blop Griotte — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 275,
+          "sourceObjective": 736,
+          "sourceCriterion": "(Ef>275,0)",
+          "key": "6"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 274,
+          "count": 1,
+          "label": "Blop Indigo — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 274,
+          "sourceObjective": 737,
+          "sourceCriterion": "(Ef>274,0)",
+          "key": "7"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 276,
+          "count": 1,
+          "label": "Blop Reinette — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 276,
+          "sourceObjective": 738,
+          "sourceCriterion": "(Ef>276,0)",
+          "key": "8"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1182,
+          "count": 1,
+          "label": "Blopignon — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1182,
+          "sourceObjective": 739,
+          "sourceCriterion": "(Ef>1182,0)",
+          "key": "9"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1181,
+          "count": 1,
+          "label": "Gloutoblop — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1181,
+          "sourceObjective": 740,
+          "sourceCriterion": "(Ef>1181,0)",
+          "key": "10"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 1183,
+          "count": 1,
+          "label": "Tronkoblop — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 1183,
+          "sourceObjective": 741,
+          "sourceCriterion": "(Ef>1183,0)",
+          "key": "11"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 60,
+          "label": "Atteindre le niveau 60",
+          "sourceObjective": 1923,
+          "sourceCriterion": "PL>59",
+          "key": "12"
+        }
+      ],
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 212,
+      "sourceId": 212,
+      "name": "Dragodindes",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 70,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 171,
+          "count": 1,
+          "label": "Dragodinde Amande Sauvage — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 171,
+          "sourceObjective": 749,
+          "sourceCriterion": "(Ef>171,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 666,
+          "count": 1,
+          "label": "Dragodinde Dorée Sauvage — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 666,
+          "sourceObjective": 750,
+          "sourceCriterion": "(Ef>666,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 200,
+          "count": 1,
+          "label": "Dragodinde Rousse Sauvage — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 200,
+          "sourceObjective": 751,
+          "sourceCriterion": "(Ef>200,0)",
+          "key": "3"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 70,
+          "label": "Atteindre le niveau 70",
+          "sourceObjective": 1921,
+          "sourceCriterion": "PL>69",
+          "key": "4"
+        }
+      ],
+      "reward": {
+        "xp": 24500,
+        "kamas": 210,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 214,
+      "sourceId": 214,
+      "name": "Porkass",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 50,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 344,
+          "count": 1,
+          "label": "Berger Porkass — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 344,
+          "sourceObjective": 756,
+          "sourceCriterion": "(Ef>344,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 343,
+          "count": 1,
+          "label": "Cavalier Porkass — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 343,
+          "sourceObjective": 757,
+          "sourceCriterion": "(Ef>343,0)",
+          "key": "2"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 50,
+          "label": "Atteindre le niveau 50",
+          "sourceObjective": 1919,
+          "sourceCriterion": "PL>49",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 297,
+          "count": 1,
+          "label": "Sanglier Des Plaines — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 297,
+          "sourceObjective": 4765,
+          "sourceCriterion": "(Ef>297,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 123,
+          "count": 1,
+          "label": "Cochon de Lait — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 123,
+          "sourceObjective": 4766,
+          "sourceCriterion": "(Ef>123,0)",
+          "key": "5"
+        }
+      ],
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 217,
+      "sourceId": 217,
+      "name": "Pious",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 15,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 491,
+          "count": 1,
+          "label": "Piou Bleu — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 491,
+          "sourceObjective": 772,
+          "sourceCriterion": "(Ef>491,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 493,
+          "count": 1,
+          "label": "Piou Jaune — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 493,
+          "sourceObjective": 773,
+          "sourceCriterion": "(Ef>493,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 492,
+          "count": 1,
+          "label": "Piou Rose — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 492,
+          "sourceObjective": 774,
+          "sourceCriterion": "(Ef>492,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 489,
+          "count": 1,
+          "label": "Piou Rouge — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 489,
+          "sourceObjective": 775,
+          "sourceCriterion": "(Ef>489,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 490,
+          "count": 1,
+          "label": "Piou Vert — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 490,
+          "sourceObjective": 776,
+          "sourceCriterion": "(Ef>490,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 236,
+          "count": 1,
+          "label": "Piou Violet — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 236,
+          "sourceObjective": 777,
+          "sourceCriterion": "(Ef>236,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 15,
+          "label": "Atteindre le niveau 15",
+          "sourceObjective": 1915,
+          "sourceCriterion": "PL>14",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 1125,
+        "kamas": 45,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 218,
+      "sourceId": 218,
+      "name": "Koalaks primitifs",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 120,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 759,
+          "count": 1,
+          "label": "Chevaucheur Koalak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 759,
+          "sourceObjective": 778,
+          "sourceCriterion": "(Ef>759,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 761,
+          "count": 1,
+          "label": "Fossoyeur Koalak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 761,
+          "sourceObjective": 779,
+          "sourceCriterion": "(Ef>761,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 758,
+          "count": 1,
+          "label": "Maître Koalak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 758,
+          "sourceObjective": 780,
+          "sourceCriterion": "(Ef>758,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 760,
+          "count": 1,
+          "label": "Momie Koalak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 760,
+          "sourceObjective": 781,
+          "sourceCriterion": "(Ef>760,0)",
+          "key": "4"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 120,
+          "label": "Atteindre le niveau 120",
+          "sourceObjective": 1916,
+          "sourceCriterion": "PL>119",
+          "key": "5"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 360,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 219,
+      "sourceId": 219,
+      "name": "Koalaks",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 80,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 747,
+          "count": 1,
+          "label": "DoK Alako — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 747,
+          "sourceObjective": 782,
+          "sourceCriterion": "(Ef>747,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 748,
+          "count": 1,
+          "label": "Koalak Immature — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 748,
+          "sourceObjective": 783,
+          "sourceCriterion": "(Ef>748,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 785,
+          "count": 1,
+          "label": "Koalak Forestier — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 785,
+          "sourceObjective": 784,
+          "sourceCriterion": "(Ef>785,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 784,
+          "count": 1,
+          "label": "Piralak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 784,
+          "sourceObjective": 785,
+          "sourceCriterion": "(Ef>784,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 786,
+          "count": 1,
+          "label": "Pékeualak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 786,
+          "sourceObjective": 786,
+          "sourceCriterion": "(Ef>786,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 746,
+          "count": 1,
+          "label": "Warko Marron — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 746,
+          "sourceObjective": 789,
+          "sourceCriterion": "(Ef>746,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 80,
+          "label": "Atteindre le niveau 80",
+          "sourceObjective": 1913,
+          "sourceCriterion": "PL>79",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 32000,
+        "kamas": 240,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 220,
+      "sourceId": 220,
+      "name": "Koalaks mortels",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 120,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 783,
+          "count": 1,
+          "label": "Fauchalak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 783,
+          "sourceObjective": 790,
+          "sourceCriterion": "(Ef>783,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 749,
+          "count": 1,
+          "label": "Guerrier Koalak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 749,
+          "sourceObjective": 791,
+          "sourceCriterion": "(Ef>749,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 756,
+          "count": 1,
+          "label": "Koalak Farouche — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 756,
+          "sourceObjective": 792,
+          "sourceCriterion": "(Ef>756,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 744,
+          "count": 1,
+          "label": "Koalak Sanguin — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 744,
+          "sourceObjective": 795,
+          "sourceCriterion": "(Ef>744,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 745,
+          "count": 1,
+          "label": "Warko Violet — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 745,
+          "sourceObjective": 798,
+          "sourceCriterion": "(Ef>745,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 120,
+          "label": "Atteindre le niveau 120",
+          "sourceObjective": 1912,
+          "sourceCriterion": "PL>119",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 360,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 221,
+      "sourceId": 221,
+      "name": "Boufcools",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 60,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 672,
+          "count": 1,
+          "label": "Boufcoul — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 672,
+          "sourceObjective": 799,
+          "sourceCriterion": "(Ef>672,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 671,
+          "count": 1,
+          "label": "Bouftou des Cavernes — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 671,
+          "sourceObjective": 800,
+          "sourceCriterion": "(Ef>671,0)",
+          "key": "2"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 60,
+          "label": "Atteindre le niveau 60",
+          "sourceObjective": 1914,
+          "sourceCriterion": "PL>59",
+          "key": "3"
+        }
+      ],
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 222,
+      "sourceId": 222,
+      "name": "Bandits d'Amakna",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 50,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 155,
+          "count": 1,
+          "label": "Bandit du clan des Roublards — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 155,
+          "sourceObjective": 801,
+          "sourceCriterion": "(Ef>155,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 466,
+          "count": 1,
+          "label": "Bandit Manchot — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 466,
+          "sourceObjective": 802,
+          "sourceCriterion": "(Ef>466,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 153,
+          "count": 1,
+          "label": "Boulanger Sombre — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 153,
+          "sourceObjective": 803,
+          "sourceCriterion": "(Ef>153,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 119,
+          "count": 1,
+          "label": "Forgeron Sombre — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 119,
+          "sourceObjective": 804,
+          "sourceCriterion": "(Ef>119,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 118,
+          "count": 1,
+          "label": "Mineur Sombre — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 118,
+          "sourceObjective": 805,
+          "sourceCriterion": "(Ef>118,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 50,
+          "label": "Atteindre le niveau 50",
+          "sourceObjective": 1911,
+          "sourceCriterion": "PL>49",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 872,
+      "sourceId": 872,
+      "name": "Forgefroide de Missiz Frizz",
+      "description": "Vaincre Missiz Frizz dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 4191,
+          "count": 1,
+          "label": "Missiz Frizz — vaincre dans sa salle finale",
+          "mapIds": [
+            31423
+          ],
+          "sourceTarget": 3391,
+          "sourceObjective": 2603,
+          "sourceCriterion": "(EM>3391,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2604,
+          "sourceCriterion": "PL>189",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 877,
+      "sourceId": 877,
+      "name": "Transporteur de Sylargh",
+      "description": "Vaincre Sylargh dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 4185,
+          "count": 1,
+          "label": "Sylargh — vaincre dans sa salle finale",
+          "mapIds": [
+            31429
+          ],
+          "sourceTarget": 3409,
+          "sourceObjective": 2614,
+          "sourceCriterion": "(EM>3409,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2615,
+          "sourceCriterion": "PL>189",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 882,
+      "sourceId": 882,
+      "name": "Salons privés de Klime",
+      "description": "Vaincre Klime dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 4178,
+          "count": 1,
+          "label": "Klime — vaincre dans sa salle finale",
+          "mapIds": [
+            31420
+          ],
+          "sourceTarget": 3384,
+          "sourceObjective": 2625,
+          "sourceCriterion": "(EM>3384,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2626,
+          "sourceCriterion": "PL>189",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 887,
+      "sourceId": 887,
+      "name": "Laboratoire de Nileza",
+      "description": "Vaincre Nileza dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 4172,
+          "count": 1,
+          "label": "Nileza — vaincre dans sa salle finale",
+          "mapIds": [
+            31426
+          ],
+          "sourceTarget": 3397,
+          "sourceObjective": 2636,
+          "sourceCriterion": "(EM>3397,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2637,
+          "sourceCriterion": "PL>189",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 892,
+      "sourceId": 892,
+      "name": "Donjon du Comte",
+      "description": "Vaincre le Comte Harebourg dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 4197,
+          "count": 1,
+          "label": "Comte Harebourg — vaincre dans sa salle finale",
+          "mapIds": [
+            31432
+          ],
+          "sourceTarget": 3416,
+          "sourceObjective": 2647,
+          "sourceCriterion": "(EM>3416,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2648,
+          "sourceCriterion": "PL>189",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 897,
+      "sourceId": 897,
+      "name": "Apocalypse Snow",
+      "description": "Obtenir les Succès suivants.",
+      "category": "Méta-succès",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 20,
+      "objectives": [
+        {
+          "type": "META",
+          "target": 872,
+          "count": 1,
+          "label": "Forgefroide de Missiz Frizz",
+          "sourceObjective": 2658,
+          "sourceCriterion": "(OA=872)",
+          "key": "1"
+        },
+        {
+          "type": "META",
+          "target": 877,
+          "count": 1,
+          "label": "Transporteur de Sylargh",
+          "sourceObjective": 2659,
+          "sourceCriterion": "(OA=877)",
+          "key": "2"
+        },
+        {
+          "type": "META",
+          "target": 882,
+          "count": 1,
+          "label": "Salons privés de Klime",
+          "sourceObjective": 2660,
+          "sourceCriterion": "(OA=882)",
+          "key": "3"
+        },
+        {
+          "type": "META",
+          "target": 887,
+          "count": 1,
+          "label": "Laboratoire de Nileza",
+          "sourceObjective": 2661,
+          "sourceCriterion": "(OA=887)",
+          "key": "4"
+        },
+        {
+          "type": "META",
+          "target": 892,
+          "count": 1,
+          "label": "Donjon du Comte",
+          "sourceObjective": 2662,
+          "sourceCriterion": "(OA=892)",
+          "key": "5"
+        }
+      ],
+      "reward": {
+        "xp": 0,
+        "kamas": 0,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 911,
+      "sourceId": 911,
+      "name": "Alchillusions",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4170,
+          "count": 1,
+          "label": "Dodox — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3394,
+          "sourceObjective": 2692,
+          "sourceCriterion": "(Ef>3394,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4171,
+          "count": 1,
+          "label": "Drosérâle — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3396,
+          "sourceObjective": 2693,
+          "sourceCriterion": "(Ef>3396,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4169,
+          "count": 1,
+          "label": "Krakal — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3393,
+          "sourceObjective": 2694,
+          "sourceCriterion": "(Ef>3393,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4168,
+          "count": 1,
+          "label": "Nessil — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3392,
+          "sourceObjective": 2695,
+          "sourceCriterion": "(Ef>3392,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4167,
+          "count": 1,
+          "label": "Termystique — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3395,
+          "sourceObjective": 2696,
+          "sourceCriterion": "(Ef>3395,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2697,
+          "sourceCriterion": "PL>189",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 912,
+      "sourceId": 912,
+      "name": "Armutins",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4190,
+          "count": 1,
+          "label": "Frimar — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3390,
+          "sourceObjective": 2698,
+          "sourceCriterion": "(Ef>3390,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4188,
+          "count": 1,
+          "label": "Karkanik — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3387,
+          "sourceObjective": 2699,
+          "sourceCriterion": "(Ef>3387,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4186,
+          "count": 1,
+          "label": "Stalak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3386,
+          "sourceObjective": 2700,
+          "sourceCriterion": "(Ef>3386,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4187,
+          "count": 1,
+          "label": "Ventrublion — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3385,
+          "sourceObjective": 2701,
+          "sourceCriterion": "(Ef>3385,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4189,
+          "count": 1,
+          "label": "Verglasseur — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3389,
+          "sourceObjective": 2702,
+          "sourceCriterion": "(Ef>3389,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2703,
+          "sourceCriterion": "PL>189",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 913,
+      "sourceId": 913,
+      "name": "Brikoléreux",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4182,
+          "count": 1,
+          "label": "Brikoglours — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3405,
+          "sourceObjective": 2704,
+          "sourceCriterion": "(Ef>3405,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4180,
+          "count": 1,
+          "label": "Kanimate — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3404,
+          "sourceObjective": 2705,
+          "sourceCriterion": "(Ef>3404,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4181,
+          "count": 1,
+          "label": "Mansordide — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3406,
+          "sourceObjective": 2706,
+          "sourceCriterion": "(Ef>3406,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4183,
+          "count": 1,
+          "label": "Mécanofoux — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3407,
+          "sourceObjective": 2707,
+          "sourceCriterion": "(Ef>3407,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4184,
+          "count": 1,
+          "label": "Mérulor — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3408,
+          "sourceObjective": 2708,
+          "sourceCriterion": "(Ef>3408,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2709,
+          "sourceCriterion": "PL>189",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 914,
+      "sourceId": 914,
+      "name": "Cuirassés",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4173,
+          "count": 1,
+          "label": "Cuirboule — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3383,
+          "sourceObjective": 2710,
+          "sourceCriterion": "(Ef>3383,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4176,
+          "count": 1,
+          "label": "Empaillé — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3382,
+          "sourceObjective": 2711,
+          "sourceCriterion": "(Ef>3382,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4175,
+          "count": 1,
+          "label": "Grodruche — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3380,
+          "sourceObjective": 2712,
+          "sourceCriterion": "(Ef>3380,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4174,
+          "count": 1,
+          "label": "Harrogant — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3379,
+          "sourceObjective": 2713,
+          "sourceCriterion": "(Ef>3379,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4177,
+          "count": 1,
+          "label": "Peunch — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3381,
+          "sourceObjective": 2714,
+          "sourceCriterion": "(Ef>3381,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2715,
+          "sourceCriterion": "PL>189",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 915,
+      "sourceId": 915,
+      "name": "Sinistros",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 200,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4194,
+          "count": 1,
+          "label": "Cycloïde — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3412,
+          "sourceObjective": 2716,
+          "sourceCriterion": "(Ef>3412,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4192,
+          "count": 1,
+          "label": "Granduk — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3410,
+          "sourceObjective": 2717,
+          "sourceCriterion": "(Ef>3410,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4196,
+          "count": 1,
+          "label": "Nocturlabe — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3415,
+          "sourceObjective": 2718,
+          "sourceCriterion": "(Ef>3415,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4195,
+          "count": 1,
+          "label": "Sinistrofu — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3414,
+          "sourceObjective": 2719,
+          "sourceCriterion": "(Ef>3414,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 4193,
+          "count": 1,
+          "label": "Strigide — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 3411,
+          "sourceObjective": 2720,
+          "sourceCriterion": "(Ef>3411,0)",
+          "key": "5"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 190,
+          "label": "Atteindre le niveau 190",
+          "sourceObjective": 2721,
+          "sourceCriterion": "PL>189",
+          "key": "6"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 600,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 1201,
+      "sourceId": 1201,
+      "name": "Abraknydiens Sombres",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 90,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 651,
+          "count": 1,
+          "label": "Abrakne Sombre — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 651,
+          "sourceObjective": 3733,
+          "sourceCriterion": "(Ef>651,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 253,
+          "count": 1,
+          "label": "Abraknyde Sombre — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 253,
+          "sourceObjective": 3734,
+          "sourceCriterion": "(Ef>253,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 254,
+          "count": 1,
+          "label": "Abraknyde Venerable — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 254,
+          "sourceObjective": 3735,
+          "sourceCriterion": "(Ef>254,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 917,
+          "count": 1,
+          "label": "Araknotron — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 917,
+          "sourceObjective": 3736,
+          "sourceCriterion": "(Ef>917,0)",
+          "key": "4"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 90,
+          "label": "Atteindre le niveau 90",
+          "sourceObjective": 3737,
+          "sourceCriterion": "PL>89",
+          "key": "5"
+        }
+      ],
+      "reward": {
+        "xp": 40500,
+        "kamas": 270,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 3004,
+      "sourceId": 3004,
+      "name": "Atelier du Tanukouï San",
+      "description": "Vaincre le Tanukouï San dans son donjon.",
+      "category": "Donjons / Boss",
+      "scope": "CHARACTER",
+      "level": 130,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "BOSS",
+          "target": 568,
+          "count": 1,
+          "label": "Tanukouï San — vaincre dans sa salle finale",
+          "mapIds": [
+            8314
+          ],
+          "sourceTarget": 6218,
+          "sourceObjective": 8692,
+          "sourceCriterion": "(EM>6218,0,d)",
+          "key": "1"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 130,
+          "label": "Atteindre le niveau 130",
+          "sourceObjective": 8693,
+          "sourceCriterion": "PL>129",
+          "key": "2"
+        }
+      ],
+      "reward": {
+        "xp": 50000,
+        "kamas": 390,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 5803,
+      "sourceId": 5803,
+      "name": "Koalaks sauvages",
+      "description": "Vaincre les monstres suivants en réussissant un challenge.",
+      "category": "Monstres",
+      "scope": "CHARACTER",
+      "level": 90,
+      "points": 10,
+      "objectives": [
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 763,
+          "count": 1,
+          "label": "Drakoalak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 763,
+          "sourceObjective": 12748,
+          "sourceCriterion": "(Ef>763,0)",
+          "key": "1"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 752,
+          "count": 1,
+          "label": "Koalak Coco — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 752,
+          "sourceObjective": 12749,
+          "sourceCriterion": "(Ef>752,0)",
+          "key": "2"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 753,
+          "count": 1,
+          "label": "Koalak Griotte — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 753,
+          "sourceObjective": 12750,
+          "sourceCriterion": "(Ef>753,0)",
+          "key": "3"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 751,
+          "count": 1,
+          "label": "Koalak Indigo — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 751,
+          "sourceObjective": 12751,
+          "sourceCriterion": "(Ef>751,0)",
+          "key": "4"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 754,
+          "count": 1,
+          "label": "Koalak Reinette — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 754,
+          "sourceObjective": 12752,
+          "sourceCriterion": "(Ef>754,0)",
+          "key": "5"
+        },
+        {
+          "type": "CHALLENGE_MONSTER",
+          "target": 755,
+          "count": 1,
+          "label": "Mama Koalak — gagner avec un challenge réussi",
+          "mapIds": [],
+          "sourceTarget": 755,
+          "sourceObjective": 12753,
+          "sourceCriterion": "(Ef>755,0)",
+          "key": "6"
+        },
+        {
+          "type": "LEVEL",
+          "target": 0,
+          "count": 100,
+          "label": "Atteindre le niveau 100",
+          "sourceObjective": 12754,
+          "sourceCriterion": "PL>99",
+          "key": "7"
+        }
+      ],
+      "reward": {
+        "xp": 40500,
+        "kamas": 270,
+        "items": []
+      },
+      "enabled": true
+    },
+    {
+      "id": 100020,
+      "name": "Bûcheron — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Bûcheron sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 2,
+          "count": 20,
+          "label": "Bûcheron : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100021,
+      "name": "Bûcheron — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Bûcheron sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 2,
+          "count": 60,
+          "label": "Bûcheron : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100022,
+      "name": "Bûcheron — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Bûcheron sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 2,
+          "count": 100,
+          "label": "Bûcheron : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100110,
+      "name": "Forgeur d'Epées — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgeur d'Epées sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 11,
+          "count": 20,
+          "label": "Forgeur d'Epées : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100111,
+      "name": "Forgeur d'Epées — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgeur d'Epées sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 11,
+          "count": 60,
+          "label": "Forgeur d'Epées : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100112,
+      "name": "Forgeur d'Epées — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgeur d'Epées sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 11,
+          "count": 100,
+          "label": "Forgeur d'Epées : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100130,
+      "name": "Sculpteur d'Arcs — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Sculpteur d'Arcs sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 13,
+          "count": 20,
+          "label": "Sculpteur d'Arcs : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100131,
+      "name": "Sculpteur d'Arcs — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Sculpteur d'Arcs sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 13,
+          "count": 60,
+          "label": "Sculpteur d'Arcs : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100132,
+      "name": "Sculpteur d'Arcs — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Sculpteur d'Arcs sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 13,
+          "count": 100,
+          "label": "Sculpteur d'Arcs : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100140,
+      "name": "Forgeur de Marteaux — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgeur de Marteaux sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 14,
+          "count": 20,
+          "label": "Forgeur de Marteaux : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100141,
+      "name": "Forgeur de Marteaux — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgeur de Marteaux sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 14,
+          "count": 60,
+          "label": "Forgeur de Marteaux : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100142,
+      "name": "Forgeur de Marteaux — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgeur de Marteaux sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 14,
+          "count": 100,
+          "label": "Forgeur de Marteaux : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100150,
+      "name": "Cordonnier — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Cordonnier sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 15,
+          "count": 20,
+          "label": "Cordonnier : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100151,
+      "name": "Cordonnier — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Cordonnier sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 15,
+          "count": 60,
+          "label": "Cordonnier : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100152,
+      "name": "Cordonnier — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Cordonnier sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 15,
+          "count": 100,
+          "label": "Cordonnier : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100160,
+      "name": "Bijoutier — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Bijoutier sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 16,
+          "count": 20,
+          "label": "Bijoutier : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100161,
+      "name": "Bijoutier — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Bijoutier sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 16,
+          "count": 60,
+          "label": "Bijoutier : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100162,
+      "name": "Bijoutier — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Bijoutier sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 16,
+          "count": 100,
+          "label": "Bijoutier : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100170,
+      "name": "Forgeur de Dagues — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgeur de Dagues sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 17,
+          "count": 20,
+          "label": "Forgeur de Dagues : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100171,
+      "name": "Forgeur de Dagues — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgeur de Dagues sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 17,
+          "count": 60,
+          "label": "Forgeur de Dagues : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100172,
+      "name": "Forgeur de Dagues — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgeur de Dagues sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 17,
+          "count": 100,
+          "label": "Forgeur de Dagues : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100180,
+      "name": "Sculpteur de Bâtons — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Sculpteur de Bâtons sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 18,
+          "count": 20,
+          "label": "Sculpteur de Bâtons : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100181,
+      "name": "Sculpteur de Bâtons — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Sculpteur de Bâtons sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 18,
+          "count": 60,
+          "label": "Sculpteur de Bâtons : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100182,
+      "name": "Sculpteur de Bâtons — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Sculpteur de Bâtons sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 18,
+          "count": 100,
+          "label": "Sculpteur de Bâtons : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100190,
+      "name": "Sculpteur de Baguettes — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Sculpteur de Baguettes sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 19,
+          "count": 20,
+          "label": "Sculpteur de Baguettes : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100191,
+      "name": "Sculpteur de Baguettes — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Sculpteur de Baguettes sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 19,
+          "count": 60,
+          "label": "Sculpteur de Baguettes : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100192,
+      "name": "Sculpteur de Baguettes — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Sculpteur de Baguettes sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 19,
+          "count": 100,
+          "label": "Sculpteur de Baguettes : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100200,
+      "name": "Forgeur de Pelles — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgeur de Pelles sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 20,
+          "count": 20,
+          "label": "Forgeur de Pelles : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100201,
+      "name": "Forgeur de Pelles — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgeur de Pelles sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 20,
+          "count": 60,
+          "label": "Forgeur de Pelles : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100202,
+      "name": "Forgeur de Pelles — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgeur de Pelles sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 20,
+          "count": 100,
+          "label": "Forgeur de Pelles : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100240,
+      "name": "Mineur — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Mineur sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 24,
+          "count": 20,
+          "label": "Mineur : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100241,
+      "name": "Mineur — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Mineur sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 24,
+          "count": 60,
+          "label": "Mineur : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100242,
+      "name": "Mineur — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Mineur sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 24,
+          "count": 100,
+          "label": "Mineur : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100250,
+      "name": "Boulanger — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Boulanger sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 25,
+          "count": 20,
+          "label": "Boulanger : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100251,
+      "name": "Boulanger — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Boulanger sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 25,
+          "count": 60,
+          "label": "Boulanger : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100252,
+      "name": "Boulanger — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Boulanger sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 25,
+          "count": 100,
+          "label": "Boulanger : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100260,
+      "name": "Alchimiste — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Alchimiste sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 26,
+          "count": 20,
+          "label": "Alchimiste : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100261,
+      "name": "Alchimiste — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Alchimiste sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 26,
+          "count": 60,
+          "label": "Alchimiste : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100262,
+      "name": "Alchimiste — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Alchimiste sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 26,
+          "count": 100,
+          "label": "Alchimiste : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100270,
+      "name": "Tailleur — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Tailleur sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 27,
+          "count": 20,
+          "label": "Tailleur : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100271,
+      "name": "Tailleur — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Tailleur sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 27,
+          "count": 60,
+          "label": "Tailleur : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100272,
+      "name": "Tailleur — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Tailleur sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 27,
+          "count": 100,
+          "label": "Tailleur : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100280,
+      "name": "Paysan — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Paysan sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 28,
+          "count": 20,
+          "label": "Paysan : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100281,
+      "name": "Paysan — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Paysan sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 28,
+          "count": 60,
+          "label": "Paysan : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100282,
+      "name": "Paysan — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Paysan sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 28,
+          "count": 100,
+          "label": "Paysan : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100310,
+      "name": "Forgeur de Haches — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgeur de Haches sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 31,
+          "count": 20,
+          "label": "Forgeur de Haches : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100311,
+      "name": "Forgeur de Haches — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgeur de Haches sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 31,
+          "count": 60,
+          "label": "Forgeur de Haches : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100312,
+      "name": "Forgeur de Haches — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgeur de Haches sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 31,
+          "count": 100,
+          "label": "Forgeur de Haches : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100360,
+      "name": "Pêcheur — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Pêcheur sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 36,
+          "count": 20,
+          "label": "Pêcheur : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100361,
+      "name": "Pêcheur — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Pêcheur sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 36,
+          "count": 60,
+          "label": "Pêcheur : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100362,
+      "name": "Pêcheur — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Pêcheur sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 36,
+          "count": 100,
+          "label": "Pêcheur : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100410,
+      "name": "Chasseur — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Chasseur sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 41,
+          "count": 20,
+          "label": "Chasseur : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100411,
+      "name": "Chasseur — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Chasseur sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 41,
+          "count": 60,
+          "label": "Chasseur : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100412,
+      "name": "Chasseur — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Chasseur sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 41,
+          "count": 100,
+          "label": "Chasseur : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100430,
+      "name": "Forgemage de Dagues — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgemage de Dagues sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 43,
+          "count": 20,
+          "label": "Forgemage de Dagues : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100431,
+      "name": "Forgemage de Dagues — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgemage de Dagues sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 43,
+          "count": 60,
+          "label": "Forgemage de Dagues : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100432,
+      "name": "Forgemage de Dagues — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgemage de Dagues sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 43,
+          "count": 100,
+          "label": "Forgemage de Dagues : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100440,
+      "name": "Forgemage d'Epées — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgemage d'Epées sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 44,
+          "count": 20,
+          "label": "Forgemage d'Epées : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100441,
+      "name": "Forgemage d'Epées — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgemage d'Epées sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 44,
+          "count": 60,
+          "label": "Forgemage d'Epées : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100442,
+      "name": "Forgemage d'Epées — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgemage d'Epées sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 44,
+          "count": 100,
+          "label": "Forgemage d'Epées : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100450,
+      "name": "Forgemage de Marteaux — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgemage de Marteaux sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 45,
+          "count": 20,
+          "label": "Forgemage de Marteaux : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100451,
+      "name": "Forgemage de Marteaux — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgemage de Marteaux sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 45,
+          "count": 60,
+          "label": "Forgemage de Marteaux : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100452,
+      "name": "Forgemage de Marteaux — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgemage de Marteaux sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 45,
+          "count": 100,
+          "label": "Forgemage de Marteaux : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100460,
+      "name": "Forgemage de Pelles — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgemage de Pelles sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 46,
+          "count": 20,
+          "label": "Forgemage de Pelles : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100461,
+      "name": "Forgemage de Pelles — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgemage de Pelles sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 46,
+          "count": 60,
+          "label": "Forgemage de Pelles : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100462,
+      "name": "Forgemage de Pelles — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgemage de Pelles sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 46,
+          "count": 100,
+          "label": "Forgemage de Pelles : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100470,
+      "name": "Forgemage de Haches — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgemage de Haches sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 47,
+          "count": 20,
+          "label": "Forgemage de Haches : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100471,
+      "name": "Forgemage de Haches — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgemage de Haches sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 47,
+          "count": 60,
+          "label": "Forgemage de Haches : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100472,
+      "name": "Forgemage de Haches — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgemage de Haches sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 47,
+          "count": 100,
+          "label": "Forgemage de Haches : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100480,
+      "name": "Sculptemage d'Arcs — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Sculptemage d'Arcs sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 48,
+          "count": 20,
+          "label": "Sculptemage d'Arcs : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100481,
+      "name": "Sculptemage d'Arcs — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Sculptemage d'Arcs sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 48,
+          "count": 60,
+          "label": "Sculptemage d'Arcs : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100482,
+      "name": "Sculptemage d'Arcs — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Sculptemage d'Arcs sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 48,
+          "count": 100,
+          "label": "Sculptemage d'Arcs : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100490,
+      "name": "Sculptemage de Baguettes — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Sculptemage de Baguettes sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 49,
+          "count": 20,
+          "label": "Sculptemage de Baguettes : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100491,
+      "name": "Sculptemage de Baguettes — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Sculptemage de Baguettes sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 49,
+          "count": 60,
+          "label": "Sculptemage de Baguettes : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100492,
+      "name": "Sculptemage de Baguettes — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Sculptemage de Baguettes sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 49,
+          "count": 100,
+          "label": "Sculptemage de Baguettes : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100500,
+      "name": "Sculptemage de Bâtons — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Sculptemage de Bâtons sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 50,
+          "count": 20,
+          "label": "Sculptemage de Bâtons : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100501,
+      "name": "Sculptemage de Bâtons — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Sculptemage de Bâtons sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 50,
+          "count": 60,
+          "label": "Sculptemage de Bâtons : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100502,
+      "name": "Sculptemage de Bâtons — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Sculptemage de Bâtons sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 50,
+          "count": 100,
+          "label": "Sculptemage de Bâtons : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100560,
+      "name": "Boucher — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Boucher sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 56,
+          "count": 20,
+          "label": "Boucher : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100561,
+      "name": "Boucher — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Boucher sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 56,
+          "count": 60,
+          "label": "Boucher : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100562,
+      "name": "Boucher — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Boucher sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 56,
+          "count": 100,
+          "label": "Boucher : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100580,
+      "name": "Poissonier — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Poissonier sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 58,
+          "count": 20,
+          "label": "Poissonier : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100581,
+      "name": "Poissonier — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Poissonier sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 58,
+          "count": 60,
+          "label": "Poissonier : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100582,
+      "name": "Poissonier — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Poissonier sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 58,
+          "count": 100,
+          "label": "Poissonier : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100600,
+      "name": "Forgeur de Boucliers — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Forgeur de Boucliers sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 60,
+          "count": 20,
+          "label": "Forgeur de Boucliers : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100601,
+      "name": "Forgeur de Boucliers — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Forgeur de Boucliers sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 60,
+          "count": 60,
+          "label": "Forgeur de Boucliers : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100602,
+      "name": "Forgeur de Boucliers — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Forgeur de Boucliers sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 60,
+          "count": 100,
+          "label": "Forgeur de Boucliers : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100620,
+      "name": "Cordomage — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Cordomage sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 62,
+          "count": 20,
+          "label": "Cordomage : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100621,
+      "name": "Cordomage — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Cordomage sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 62,
+          "count": 60,
+          "label": "Cordomage : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100622,
+      "name": "Cordomage — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Cordomage sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 62,
+          "count": 100,
+          "label": "Cordomage : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100630,
+      "name": "Joaillomage — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Joaillomage sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 63,
+          "count": 20,
+          "label": "Joaillomage : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100631,
+      "name": "Joaillomage — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Joaillomage sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 63,
+          "count": 60,
+          "label": "Joaillomage : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100632,
+      "name": "Joaillomage — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Joaillomage sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 63,
+          "count": 100,
+          "label": "Joaillomage : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100640,
+      "name": "Costumage — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Costumage sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 64,
+          "count": 20,
+          "label": "Costumage : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100641,
+      "name": "Costumage — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Costumage sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 64,
+          "count": 60,
+          "label": "Costumage : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100642,
+      "name": "Costumage — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Costumage sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 64,
+          "count": 100,
+          "label": "Costumage : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 100650,
+      "name": "Bricoleur — niveau 20",
+      "description": "Atteindre le niveau 20 dans le métier Bricoleur sur Demonis.",
+      "category": "Métiers",
+      "level": 20,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 65,
+          "count": 20,
+          "label": "Bricoleur : niveau 20",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 2000,
+        "kamas": 60,
+        "items": []
+      }
+    },
+    {
+      "id": 100651,
+      "name": "Bricoleur — niveau 60",
+      "description": "Atteindre le niveau 60 dans le métier Bricoleur sur Demonis.",
+      "category": "Métiers",
+      "level": 60,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 65,
+          "count": 60,
+          "label": "Bricoleur : niveau 60",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 18000,
+        "kamas": 180,
+        "items": []
+      }
+    },
+    {
+      "id": 100652,
+      "name": "Bricoleur — niveau 100",
+      "description": "Atteindre le niveau 100 dans le métier Bricoleur sur Demonis.",
+      "category": "Métiers",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "JOB",
+          "target": 65,
+          "count": 100,
+          "label": "Bricoleur : niveau 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    },
+    {
+      "id": 200800,
+      "name": "Découverte : La Bourgade",
+      "description": "Entrer sur une carte extérieure accessible de La Bourgade. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 800,
+          "count": 1,
+          "label": "Visiter La Bourgade",
+          "mapIds": [
+            20602,
+            20605,
+            20606,
+            20607,
+            20608,
+            20610,
+            20611,
+            20612,
+            20613,
+            20616,
+            20617,
+            20618,
+            20619,
+            20623,
+            20625,
+            20698
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200801,
+      "name": "Découverte : Le Port de givre",
+      "description": "Entrer sur une carte extérieure accessible de Le Port de givre. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 801,
+          "count": 1,
+          "label": "Visiter Le Port de givre",
+          "mapIds": [
+            20600,
+            20601,
+            20614,
+            20615,
+            20620,
+            20621
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200802,
+      "name": "Découverte : Les Champs de glace",
+      "description": "Entrer sur une carte extérieure accessible de Les Champs de glace. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 802,
+          "count": 1,
+          "label": "Visiter Les Champs de glace",
+          "mapIds": [
+            20603,
+            20622,
+            20624,
+            20626,
+            20628,
+            20629,
+            20630
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200803,
+      "name": "Découverte : La Forêt des Pins Perdus",
+      "description": "Entrer sur une carte extérieure accessible de La Forêt des Pins Perdus. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 803,
+          "count": 1,
+          "label": "Visiter La Forêt des Pins Perdus",
+          "mapIds": [
+            20627,
+            20631,
+            20636,
+            20640,
+            20641,
+            20642,
+            20643,
+            20644,
+            20645
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200804,
+      "name": "Découverte : Le Lac gelé",
+      "description": "Entrer sur une carte extérieure accessible de Le Lac gelé. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 804,
+          "count": 1,
+          "label": "Visiter Le Lac gelé",
+          "mapIds": [
+            20604,
+            20632,
+            20633,
+            20634,
+            20635,
+            20637,
+            20638,
+            20639
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200805,
+      "name": "Découverte : Le Berceau d'Alma",
+      "description": "Entrer sur une carte extérieure accessible de Le Berceau d'Alma. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 805,
+          "count": 1,
+          "label": "Visiter Le Berceau d'Alma",
+          "mapIds": [
+            20646,
+            20647,
+            20648,
+            20649
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200806,
+      "name": "Découverte : Les Larmes d'Ouronigride",
+      "description": "Entrer sur une carte extérieure accessible de Les Larmes d'Ouronigride. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 806,
+          "count": 1,
+          "label": "Visiter Les Larmes d'Ouronigride",
+          "mapIds": [
+            20650,
+            20651,
+            20652,
+            20653,
+            20655
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200807,
+      "name": "Découverte : La Crevasse Perge",
+      "description": "Entrer sur une carte extérieure accessible de La Crevasse Perge. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 807,
+          "count": 1,
+          "label": "Visiter La Crevasse Perge",
+          "mapIds": [
+            20654,
+            20656,
+            20657,
+            20658
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200808,
+      "name": "Découverte : La Forêt pétrifiée",
+      "description": "Entrer sur une carte extérieure accessible de La Forêt pétrifiée. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 808,
+          "count": 1,
+          "label": "Visiter La Forêt pétrifiée",
+          "mapIds": [
+            20659,
+            20660,
+            20661,
+            20662,
+            20663,
+            20664
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200809,
+      "name": "Découverte : Le Mont Torride",
+      "description": "Entrer sur une carte extérieure accessible de Le Mont Torride. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 809,
+          "count": 1,
+          "label": "Visiter Le Mont Torride",
+          "mapIds": [
+            20665,
+            20666,
+            20667,
+            20668,
+            20669,
+            20670
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200810,
+      "name": "Découverte : Les Crocs de verre",
+      "description": "Entrer sur une carte extérieure accessible de Les Crocs de verre. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 810,
+          "count": 1,
+          "label": "Visiter Les Crocs de verre",
+          "mapIds": [
+            20673,
+            20674,
+            20675,
+            20676
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 200811,
+      "name": "Découverte : Entrée du château de Harebourg",
+      "description": "Entrer sur une carte extérieure accessible de Entrée du château de Harebourg. Succès spécifique Demonis, sans historique antérieur supposé.",
+      "category": "Exploration",
+      "level": 50,
+      "objectives": [
+        {
+          "type": "EXPLORE",
+          "target": 811,
+          "count": 1,
+          "label": "Visiter Entrée du château de Harebourg",
+          "mapIds": [
+            20677,
+            20694,
+            20695,
+            20696,
+            20697,
+            31368,
+            31369,
+            31370,
+            31371,
+            31372,
+            31373,
+            31374,
+            31375,
+            31376,
+            31377,
+            31378,
+            31379,
+            31380,
+            31381,
+            31382,
+            31383,
+            31384,
+            31385,
+            31386,
+            31387,
+            31388,
+            31389,
+            31390,
+            31391,
+            31392,
+            31393,
+            31394,
+            31395,
+            31396,
+            31397,
+            31398,
+            31399,
+            31400,
+            31401,
+            31402,
+            31403,
+            31404,
+            31405,
+            31406,
+            31407,
+            31408,
+            31409,
+            31410,
+            31411,
+            31412,
+            31413,
+            31414,
+            31415,
+            31416,
+            31417
+          ],
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 12500,
+        "kamas": 150,
+        "items": []
+      }
+    },
+    {
+      "id": 300001,
+      "name": "Demonis — 1 victoire",
+      "description": "Remporter 1 combat JcE après l'installation des succès. Les invocations, défis et personnages ayant quitté le combat ne comptent pas.",
+      "category": "Demonis",
+      "level": 1,
+      "objectives": [
+        {
+          "type": "PVM_WIN",
+          "target": 0,
+          "count": 1,
+          "label": "Victoires JcE : 1",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 100,
+        "kamas": 20,
+        "items": []
+      }
+    },
+    {
+      "id": 300010,
+      "name": "Demonis — 10 victoires",
+      "description": "Remporter 10 combats JcE après l'installation des succès. Les invocations, défis et personnages ayant quitté le combat ne comptent pas.",
+      "category": "Demonis",
+      "level": 10,
+      "objectives": [
+        {
+          "type": "PVM_WIN",
+          "target": 0,
+          "count": 10,
+          "label": "Victoires JcE : 10",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 500,
+        "kamas": 30,
+        "items": []
+      }
+    },
+    {
+      "id": 300100,
+      "name": "Demonis — 100 victoires",
+      "description": "Remporter 100 combats JcE après l'installation des succès. Les invocations, défis et personnages ayant quitté le combat ne comptent pas.",
+      "category": "Demonis",
+      "level": 100,
+      "objectives": [
+        {
+          "type": "PVM_WIN",
+          "target": 0,
+          "count": 100,
+          "label": "Victoires JcE : 100",
+          "key": "1"
+        }
+      ],
+      "sourceId": 0,
+      "scope": "CHARACTER",
+      "points": 5,
+      "enabled": true,
+      "reward": {
+        "xp": 50000,
+        "kamas": 300,
+        "items": []
+      }
+    }
+    ,{"id":300101,"name":"Prestige I","description":"Atteindre le Prestige I au niveau 200.","category":"Demonis","level":200,"objectives":[{"type":"PRESTIGE","target":0,"count":1,"label":"Prestige I atteint","key":"1"}],"sourceId":0,"scope":"CHARACTER","points":5,"enabled":true,"reward":{"xp":0,"kamas":0,"items":[]}}
+    ,{"id":300102,"name":"Prestige III","description":"Atteindre le Prestige III au niveau 200.","category":"Demonis","level":200,"objectives":[{"type":"PRESTIGE","target":0,"count":3,"label":"Prestige III atteint","key":"1"}],"sourceId":0,"scope":"CHARACTER","points":10,"enabled":true,"reward":{"xp":0,"kamas":0,"items":[]}}
+    ,{"id":300103,"name":"Prestige V","description":"Atteindre le Prestige V au niveau 200.","category":"Demonis","level":200,"objectives":[{"type":"PRESTIGE","target":0,"count":5,"label":"Prestige V atteint","key":"1"}],"sourceId":0,"scope":"CHARACTER","points":15,"enabled":true,"reward":{"xp":0,"kamas":0,"items":[]}}
+    ,{"id":300104,"name":"Prestige VII","description":"Atteindre le Prestige VII au niveau 200.","category":"Demonis","level":200,"objectives":[{"type":"PRESTIGE","target":0,"count":7,"label":"Prestige VII atteint","key":"1"}],"sourceId":0,"scope":"CHARACTER","points":20,"enabled":true,"reward":{"xp":0,"kamas":0,"items":[]}}
+    ,{"id":300105,"name":"Prestige X","description":"Atteindre le Prestige X au niveau 200.","category":"Demonis","level":200,"objectives":[{"type":"PRESTIGE","target":0,"count":10,"label":"Prestige X atteint","key":"1"}],"sourceId":0,"scope":"CHARACTER","points":30,"enabled":true,"reward":{"xp":0,"kamas":0,"items":[]}}
+  ]
+}

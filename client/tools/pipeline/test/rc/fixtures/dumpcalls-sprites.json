@@ -1,0 +1,4191 @@
+{
+  "0.swf": { "GAC.applyColor": 1 },
+  "1.swf": { "GAC.applyColor": 2 },
+  "10.swf": {
+    "GAC.applyAccessory": 38,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 68,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 68
+  },
+  "100.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 69,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 64
+  },
+  "10000.swf": { "GAC.applyAnim": 3, "GAC.applyEnd": 1, "SOMA.playSound": 7 },
+  "10001.swf": {},
+  "10002.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "Math.random": 18,
+    "SOMA.playSound": 10
+  },
+  "10003.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 8, "SOMA.playSound": 12 },
+  "10004.swf": {},
+  "1001.swf": { "GAC.applyAnim": 25, "GAC.applyEnd": 2, "SOMA.playSound": 21 },
+  "1002.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6
+  },
+  "1003.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1004.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1005.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1006.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 8,
+    "SOMA.playSound": 6
+  },
+  "1007.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 10 },
+  "1008.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1009.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "101.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 76,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 67
+  },
+  "1010.swf": {},
+  "1011.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1012.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 7 },
+  "1013.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 11,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8
+  },
+  "1014.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 11
+  },
+  "1015.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 13,
+    "this.gotoAndStop": 2
+  },
+  "1016.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6,
+    "this.gotoAndStop": 1
+  },
+  "1017.swf": { "GAC.applyAnim": 7, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1018.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1019.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "102.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 27 },
+  "1020.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6,
+    "this.gotoAndStop": 1
+  },
+  "1021.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6,
+    "this.gotoAndStop": 1
+  },
+  "1022.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "1023.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "1024.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "1025.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1026.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1027.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1028.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1029.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "103.swf": {},
+  "1030.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 17 },
+  "1031.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 18 },
+  "1032.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 19 },
+  "1033.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 12 },
+  "1034.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 12 },
+  "1035.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 12 },
+  "1036.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 12 },
+  "1037.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 10
+  },
+  "1038.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 27
+  },
+  "1039.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 22 },
+  "1040.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 10,
+    "SOMA.playSound": 22
+  },
+  "1041.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 8,
+    "SOMA.playSound": 12
+  },
+  "1042.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 8,
+    "SOMA.playSound": 12
+  },
+  "1043.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 8,
+    "SOMA.playSound": 12
+  },
+  "1044.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6
+  },
+  "1045.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1046.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 16 },
+  "1047.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 10
+  },
+  "1048.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 10
+  },
+  "1049.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 29 },
+  "1050.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1051.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 8,
+    "SOMA.playSound": 14
+  },
+  "1052.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1053.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 7 },
+  "1054.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 13 },
+  "1055.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 9 },
+  "1056.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 16 },
+  "1057.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 1,
+    "SOMA.playSound": 10
+  },
+  "1058.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "Math.cos": 2,
+    "Math.random": 3,
+    "Math.sin": 2,
+    "SOMA.playSound": 24,
+    "_parent.gotoAndStop": 14,
+    "this.gotoAndStop": 14
+  },
+  "1059.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 8 },
+  "1060.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 7 },
+  "1061.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12,
+    "this.gotoAndStop": 1
+  },
+  "1062.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1063.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12,
+    "this.gotoAndStop": 1
+  },
+  "1064.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1065.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12,
+    "this.gotoAndStop": 1
+  },
+  "1066.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1067.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1068.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 2,
+    "GotoFrame2": 6,
+    "SOMA.playSound": 8
+  },
+  "1069.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1070.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 24 },
+  "1071.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "GotoFrame": 2,
+    "SOMA.playSound": 25,
+    "cColors.applyColor": 18
+  },
+  "1072.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1073.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1074.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1075.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1076.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1077.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1078.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 12 },
+  "1079.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 4 },
+  "1080.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1081.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1082.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 8 },
+  "1083.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 14 },
+  "1084.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1085.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1086.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1087.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 6
+  },
+  "1088.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1089.swf": { "GAC.applyAnim": 2, "SOMA.playSound": 2 },
+  "1090.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 14,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12
+  },
+  "1091.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 14,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "1092.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1093.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1095.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 17,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "1096.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 1, "SOMA.playSound": 8 },
+  "1097.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1098.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1099.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "11.swf": {
+    "GAC.applyAccessory": 38,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 73,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 67
+  },
+  "110.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 57,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "1100.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "11005.swf": { "GAC.applyAnim": 14, "Object.registerClass": 96 },
+  "1101.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1102.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1103.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1104.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1105.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1106.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1107.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1108.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 26,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 1,
+    "SOMA.playSound": 8
+  },
+  "1109.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 16 },
+  "111.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 58,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "1110.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 2,
+    "SOMA.playSound": 8
+  },
+  "1111.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1112.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 14 },
+  "1113.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 16 },
+  "1114.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 14 },
+  "1115.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 12 },
+  "1116.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 3,
+    "GotoFrame": 1,
+    "SOMA.playSound": 18
+  },
+  "1117.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 8 },
+  "1118.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GotoFrame": 1,
+    "SOMA.playSound": 10
+  },
+  "1119.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "112.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 27 },
+  "1120.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 10 },
+  "1121.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "GotoFrame": 2,
+    "Math.random": 3,
+    "SOMA.playSound": 7
+  },
+  "1122.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 18,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "Math.random": 3,
+    "SOMA.playSound": 8
+  },
+  "1123.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 12 },
+  "1124.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 7,
+    "SOMA.playSound": 8
+  },
+  "1125.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "SOMA.playSound": 11
+  },
+  "1126.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "SOMA.playSound": 14
+  },
+  "1127.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "SOMA.playSound": 12
+  },
+  "1128.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "SOMA.playSound": 12
+  },
+  "1129.swf": { "GAC.applyAnim": 16, "GAC.applyEnd": 10, "SOMA.playSound": 34 },
+  "113.swf": {},
+  "1130.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 14 },
+  "1131.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 29,
+    "_parent.gotoAndStop": 1
+  },
+  "1132.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 15,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12
+  },
+  "1133.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 12,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "1134.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1135.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyEnd": 8,
+    "GoToLabel": 6,
+    "SOMA.playSound": 17
+  },
+  "1136.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyEnd": 8,
+    "GoToLabel": 6,
+    "SOMA.playSound": 17
+  },
+  "1137.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyEnd": 8,
+    "GoToLabel": 6,
+    "SOMA.playSound": 17
+  },
+  "1138.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyEnd": 8,
+    "GoToLabel": 6,
+    "SOMA.playSound": 17
+  },
+  "1139.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 10,
+    "SOMA.playSound": 4
+  },
+  "1140.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 10,
+    "SOMA.playSound": 4
+  },
+  "1143.swf": {
+    "GAC.applyAnim": 4,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "SOMA.playSound": 14
+  },
+  "1144.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 10 },
+  "1145.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1146.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1147.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1148.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1149.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 8,
+    "SOMA.playSound": 12
+  },
+  "1150.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 13,
+    "GAC.applyEnd": 8,
+    "GotoFrame": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndPlay": 2,
+    "this.play": 2,
+    "this.stop": 2
+  },
+  "1151.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 33 },
+  "1152.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 31 },
+  "1153.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 31
+  },
+  "1154.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "Math.sin": 4,
+    "SOMA.playSound": 2
+  },
+  "1155.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 20,
+    "GAC.applyEnd": 8,
+    "SOMA.playSound": 2
+  },
+  "1156.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 30 },
+  "1157.swf": {
+    "GAC.applyAnim": 9,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 14,
+    "this.play": 2,
+    "this.stop": 2
+  },
+  "1158.swf": { "GAC.applyAnim": 25, "GAC.applyEnd": 2, "SOMA.playSound": 21 },
+  "1159.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 22
+  },
+  "1160.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "SOMA.playSound": 16
+  },
+  "1161.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1162.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1163.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 5 },
+  "1164.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "Math.random": 2,
+    "SOMA.playSound": 6
+  },
+  "1165.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 12 },
+  "1166.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "1167.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "1168.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "1169.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "1170.swf": { "GAC.applyAnim": 5, "GAC.applyEnd": 2, "SOMA.playSound": 3 },
+  "1171.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1172.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1173.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1174.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1175.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 12 },
+  "1176.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 12 },
+  "1177.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 12 },
+  "1178.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 12 },
+  "1179.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 10,
+    "SOMA.playSound": 22
+  },
+  "1180.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 4
+  },
+  "1181.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 4
+  },
+  "1182.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 4
+  },
+  "1183.swf": { "GAC.applyAnim": 2, "GAC.applyColor": 6, "SOMA.playSound": 4 },
+  "1184.swf": { "GAC.applyAnim": 6, "SOMA.playSound": 2 },
+  "1185.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "SOMA.playSound": 2
+  },
+  "1186.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 16
+  },
+  "1187.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1188.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 18,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1189.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 10
+  },
+  "1190.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 10
+  },
+  "1191.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 18,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 14
+  },
+  "1192.swf": {
+    "GAC.applyAccessory": 17,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 37,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 18
+  },
+  "1193.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1194.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1195.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1196.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 29,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "SOMA.playSound": 20
+  },
+  "1197.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 20,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 10,
+    "SOMA.playSound": 12
+  },
+  "1198.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 70 },
+  "1199.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 29,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "SOMA.playSound": 20
+  },
+  "12.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 27 },
+  "120.swf": {
+    "GAC.applyAccessory": 43,
+    "GAC.applyAnim": 67,
+    "GAC.applyColor": 120,
+    "GAC.applyEnd": 34,
+    "GAC.registerCarried": 3,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 85
+  },
+  "1200.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 1, "SOMA.playSound": 11 },
+  "1201.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 11 },
+  "1202.swf": {
+    "GAC.applyAccessory": 23,
+    "GAC.applyAnim": 52,
+    "GAC.applyColor": 25,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 34
+  },
+  "1203.swf": {
+    "GAC.applyAccessory": 22,
+    "GAC.applyAnim": 52,
+    "GAC.applyColor": 35,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 38
+  },
+  "1204.swf": {
+    "GAC.applyAccessory": 22,
+    "GAC.applyAnim": 44,
+    "GAC.applyColor": 25,
+    "GAC.applyEnd": 22,
+    "GoToLabel": 2,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 29
+  },
+  "1205.swf": {
+    "GAC.applyAccessory": 17,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 34,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 18
+  },
+  "1206.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 18,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 10,
+    "SOMA.playSound": 12
+  },
+  "1207.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6
+  },
+  "1208.swf": { "SOMA.playSound": 2 },
+  "1209.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "121.swf": {
+    "GAC.applyAccessory": 37,
+    "GAC.applyAnim": 67,
+    "GAC.applyColor": 89,
+    "GAC.applyEnd": 34,
+    "GAC.registerCarried": 2,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 85
+  },
+  "1210.swf": { "GAC.applyColor": 2 },
+  "1211.swf": {
+    "GAC.applyAccessory": 6,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 18,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 18
+  },
+  "1212.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 20,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "SOMA.playSound": 11
+  },
+  "1213.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 14 },
+  "1214.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "1215.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 1 },
+  "1216.swf": { "GAC.applyAnim": 5, "GAC.applyEnd": 3, "SOMA.playSound": 1 },
+  "1217.swf": { "GAC.applyAnim": 3, "GAC.applyEnd": 1, "SOMA.playSound": 1 },
+  "1218.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "1219.swf": {
+    "GAC.applyAnim": 3,
+    "GAC.applyEnd": 1,
+    "GoToLabel": 2,
+    "SOMA.playSound": 4
+  },
+  "122.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 27 },
+  "1220.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1221.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1222.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12,
+    "this.gotoAndStop": 1
+  },
+  "1223.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 12,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 2
+  },
+  "1224.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 12,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 2
+  },
+  "1225.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1226.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 25,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 18
+  },
+  "1227.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 21,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 20
+  },
+  "1228.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 14,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 18
+  },
+  "1229.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GotoFrame": 3,
+    "Math.sin": 4,
+    "SOMA.playSound": 2
+  },
+  "123.swf": {},
+  "1230.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "Math.sin": 4,
+    "SOMA.playSound": 2
+  },
+  "1231.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 26
+  },
+  "1232.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 19,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 80
+  },
+  "1233.swf": {},
+  "1234.swf": {},
+  "1235.swf": {},
+  "1236.swf": {},
+  "1237.swf": { "GAC.applyColor": 1, "GotoFrame2": 1, "SOMA.playSound": 1 },
+  "1238.swf": { "GAC.applyColor": 13 },
+  "1239.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 22 },
+  "1240.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1241.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 12,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 22
+  },
+  "1242.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 30 },
+  "1243.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 42 },
+  "1244.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 30,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 26
+  },
+  "1245.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 20
+  },
+  "1246.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 18 },
+  "1247.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 13,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 20
+  },
+  "1248.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 13 },
+  "1249.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 16 },
+  "1250.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 42 },
+  "1251.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 12
+  },
+  "1252.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 10
+  },
+  "1253.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 3 },
+  "1254.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1255.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 4
+  },
+  "1256.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 18 },
+  "1257.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 10
+  },
+  "1258.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 7,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 20
+  },
+  "1259.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 16
+  },
+  "1260.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 32,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 10
+  },
+  "1261.swf": {
+    "GAC.applyAnim": 9,
+    "GAC.applyEnd": 5,
+    "GoToLabel": 2,
+    "Math.random": 2,
+    "SOMA.playSound": 17,
+    "_parent.removeMovieClip": 1,
+    "bulle.play": 1,
+    "r:1.attachMovie": 1,
+    "this.end": 1
+  },
+  "1262.swf": {
+    "GAC.applyAnim": 9,
+    "GAC.applyEnd": 5,
+    "GoToLabel": 2,
+    "Math.random": 2,
+    "SOMA.playSound": 13,
+    "_parent.removeMovieClip": 1,
+    "bulle.play": 1
+  },
+  "1263.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 8 },
+  "1264.swf": {
+    "GAC.applyAccessory": 4,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12
+  },
+  "1265.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1266.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1267.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1268.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1269.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1270.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1271.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1273.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1274.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 7,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 16
+  },
+  "1275.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 26
+  },
+  "1276.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 16
+  },
+  "1277.swf": { "GAC.applyAnim": 1, "GoToLabel": 2, "SOMA.playSound": 3 },
+  "1278.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 28
+  },
+  "1279.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 16
+  },
+  "1280.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6,
+    "this.gotoAndStop": 1
+  },
+  "1281.swf": {
+    "GAC.applyAccessory": 17,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 34,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 18
+  },
+  "1282.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 20
+  },
+  "1283.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 7,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "SOMA.playSound": 16
+  },
+  "1284.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 9,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 14
+  },
+  "1285.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 3,
+    "GotoFrame": 1,
+    "Math.random": 5,
+    "SOMA.playSound": 16
+  },
+  "1286.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 3,
+    "GotoFrame": 1,
+    "Math.random": 5,
+    "SOMA.playSound": 16
+  },
+  "1287.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 11,
+    "GAC.applyEnd": 6,
+    "Math.random": 99,
+    "SOMA.playSound": 16
+  },
+  "1288.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 26
+  },
+  "1289.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 16
+  },
+  "1290.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 28
+  },
+  "1291.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 16
+  },
+  "1292.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 7,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "SOMA.playSound": 16
+  },
+  "1293.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 14
+  },
+  "1294.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 7,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 16
+  },
+  "1295.swf": {
+    "GAC.applyAnim": 4,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 16
+  },
+  "1296.swf": {
+    "GAC.applyAnim": 4,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 16
+  },
+  "1297.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 4 },
+  "1298.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 14 },
+  "13.swf": {},
+  "1300.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "1301.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1302.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 6
+  },
+  "1303.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 18 },
+  "1304.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 10
+  },
+  "1305.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "SOMA.playSound": 11
+  },
+  "1306.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 12
+  },
+  "1307.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1308.swf": { "GAC.applyAnim": 16, "GAC.applyEnd": 10, "SOMA.playSound": 34 },
+  "1309.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 7
+  },
+  "1310.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 6
+  },
+  "1311.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 4,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 9
+  },
+  "1312.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 6
+  },
+  "1313.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 5,
+    "Math.sin": 10,
+    "SOMA.playSound": 6
+  },
+  "1314.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 5,
+    "SOMA.playSound": 8
+  },
+  "1315.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 5,
+    "Math.cos": 10,
+    "SOMA.playSound": 9
+  },
+  "1316.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1317.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 5,
+    "SOMA.playSound": 16,
+    "r:1.play": 1
+  },
+  "1318.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 10
+  },
+  "1319.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 26
+  },
+  "1320.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 10
+  },
+  "1321.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2 },
+  "1322.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1323.swf": { "GAC.applyAnim": 4, "GAC.applyColor": 26, "SOMA.playSound": 6 },
+  "1324.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1325.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1326.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "1327.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 5,
+    "SOMA.playSound": 4
+  },
+  "1328.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1329.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 2
+  },
+  "1330.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2 },
+  "1331.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1332.swf": { "GAC.applyAnim": 6 },
+  "1333.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 12,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 20
+  },
+  "1334.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 13,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 20
+  },
+  "1335.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 16,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 22
+  },
+  "1336.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 16,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 22
+  },
+  "1337.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "1338.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 23,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 8
+  },
+  "1339.swf": {
+    "GAC.applyAnim": 11,
+    "GAC.applyColor": 26,
+    "GAC.applyEnd": 7,
+    "SOMA.playSound": 14
+  },
+  "1340.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 25,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 14
+  },
+  "1341.swf": {
+    "GAC.applyAnim": 11,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 7,
+    "SOMA.playSound": 4
+  },
+  "1342.swf": {
+    "GAC.applyAnim": 11,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 7,
+    "SOMA.playSound": 4
+  },
+  "1343.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 23,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "1344.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 24,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "1345.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 23,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "13450.swf": {},
+  "13451.swf": {},
+  "13452.swf": {},
+  "13453.swf": {},
+  "13454.swf": {},
+  "1346.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 23,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "1347.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 8,
+    "SOMA.playSound": 6
+  },
+  "13470.swf": {},
+  "1348.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 14,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 4
+  },
+  "1349.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 11
+  },
+  "13490.swf": {},
+  "13491.swf": {},
+  "13492.swf": {},
+  "13493.swf": {},
+  "1351.swf": {
+    "GAC.applyAnim": 11,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 7,
+    "SOMA.playSound": 4
+  },
+  "1354.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 9,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 10
+  },
+  "1355.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 8 },
+  "1356.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 8 },
+  "1357.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 34,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 14
+  },
+  "1358.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 9
+  },
+  "1359.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 13,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 20
+  },
+  "1360.swf": {
+    "GAC.applyAnim": 18,
+    "GAC.applyEnd": 5,
+    "GAC.registerCarried": 1,
+    "SOMA.playSound": 29
+  },
+  "1361.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 16
+  },
+  "1362.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 20 },
+  "1363.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 20 },
+  "1364.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1365.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 13 },
+  "1366.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 14,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 26
+  },
+  "1367.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 11 },
+  "1368.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 22 },
+  "1369.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 14,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 10
+  },
+  "1370.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 24,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6
+  },
+  "1371.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 4,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 12
+  },
+  "1372.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 4,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 12
+  },
+  "1373.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1374.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 4
+  },
+  "1375.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "1376.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1377.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "1378.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "1379.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "1380.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 6,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "1381.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 4,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 14
+  },
+  "1382.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 15,
+    "GAC.applyEnd": 5,
+    "SOMA.playSound": 13
+  },
+  "1383.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 13,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 12
+  },
+  "1384.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4 },
+  "1385.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2
+  },
+  "1386.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2
+  },
+  "1387.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 33,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 8
+  },
+  "1388.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 3
+  },
+  "1389.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 23,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 13
+  },
+  "1390.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1391.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1392.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1393.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1394.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1395.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1396.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1397.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1398.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1399.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1400.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1401.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1402.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1403.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1404.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1405.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1406.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6 },
+  "1407.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "GoToLabel": 2 },
+  "1408.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6 },
+  "1409.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6 },
+  "1410.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1411.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1412.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1413.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1414.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1415.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1416.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1417.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1418.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1419.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1420.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1421.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1422.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1423.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1424.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1425.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1426.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1427.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1428.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1429.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1430.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1431.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1432.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1433.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1434.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndStop": 1
+  },
+  "1435.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 4
+  },
+  "1436.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 10
+  },
+  "1437.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1438.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1439.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1440.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 13
+  },
+  "1441.swf": { "GAC.applyAnim": 9, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1442.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1443.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 4 },
+  "1444.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1445.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1446.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 11 },
+  "1447.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1448.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 16
+  },
+  "1449.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 9 },
+  "1450.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1451.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 14 },
+  "1452.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 13 },
+  "1453.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyEnd": 8,
+    "GoToLabel": 6,
+    "SOMA.playSound": 17
+  },
+  "1454.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyEnd": 8,
+    "GoToLabel": 6,
+    "SOMA.playSound": 14
+  },
+  "1455.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyEnd": 8,
+    "GoToLabel": 6,
+    "SOMA.playSound": 14
+  },
+  "1456.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "1457.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 16 },
+  "1458.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1459.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "1460.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 68,
+    "GAC.applyColor": 79,
+    "GAC.applyEnd": 34,
+    "GoToLabel": 10,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 83
+  },
+  "1461.swf": {
+    "GAC.applyAccessory": 5,
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 43,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 8
+  },
+  "1462.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "1463.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1464.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "1465.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "1466.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "1467.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "1468.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "1469.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1470.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1471.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 9 },
+  "1472.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 11 },
+  "1474.swf": { "GAC.applyAnim": 7, "GAC.applyEnd": 3, "SOMA.playSound": 8 },
+  "1475.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1476.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1477.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1478.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1480.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 10
+  },
+  "1481.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 4 },
+  "1482.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1483.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1484.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1485.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1486.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2 },
+  "1487.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1488.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1489.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1490.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1491.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1492.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1493.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1494.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1495.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1497.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 22 },
+  "1498.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 11 },
+  "1499.swf": { "GAC.applyAnim": 11, "GAC.applyEnd": 7, "SOMA.playSound": 14 },
+  "1500.swf": { "GAC.applyAnim": 5, "GAC.applyEnd": 3, "SOMA.playSound": 4 },
+  "1501.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 11
+  },
+  "1502.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 14
+  },
+  "1503.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 12 },
+  "1504.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1505.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "1506.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12,
+    "_parent.removeMovieClip": 4
+  },
+  "1507.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 29 },
+  "1508.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1509.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 4 },
+  "1510.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1511.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1513.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1514.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1515.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 4 },
+  "1516.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 5 },
+  "1517.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 8 },
+  "1518.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 13 },
+  "1519.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1520.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1521.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1522.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 4,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 4
+  },
+  "1523.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 4
+  },
+  "1524.swf": {
+    "GAC.applyAccessory": 4,
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 10
+  },
+  "1525.swf": { "GAC.applyAnim": 18, "GAC.applyEnd": 14, "SOMA.playSound": 2 },
+  "1526.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "1528.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1529.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 11,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 8
+  },
+  "1531.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1532.swf": {},
+  "1534.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 7 },
+  "1535.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1536.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 12 },
+  "1537.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 12 },
+  "1538.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 8, "SOMA.playSound": 9 },
+  "1539.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1540.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "1541.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1542.swf": { "GAC.applyAnim": 3, "GAC.applyEnd": 1 },
+  "1543.swf": { "GAC.applyAnim": 2 },
+  "1544.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 9 },
+  "1545.swf": {
+    "GAC.applyAccessory": 6,
+    "GAC.applyAnim": 4,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 2
+  },
+  "1546.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 6
+  },
+  "1547.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 8
+  },
+  "1550.swf": { "GAC.applyAnim": 4 },
+  "1551.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1556.swf": {},
+  "1557.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 4 },
+  "1558.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "1560.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1561.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 3,
+    "SOMA.playSound": 7
+  },
+  "1562.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1563.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 6
+  },
+  "1564.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 19,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 80
+  },
+  "1565.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 7 },
+  "1566.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 9,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6
+  },
+  "1567.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 6
+  },
+  "1568.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 6
+  },
+  "1569.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 3, "SOMA.playSound": 7 },
+  "1570.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1571.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1572.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 6,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 6
+  },
+  "1573.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1574.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 12 },
+  "1575.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 8,
+    "SOMA.playSound": 6
+  },
+  "1576.swf": {
+    "GAC.applyAccessory": 19,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 38,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "GotoFrame2": 4,
+    "SOMA.playSound": 18
+  },
+  "1577.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 10,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "1578.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 6
+  },
+  "1579.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 6
+  },
+  "1580.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 6
+  },
+  "1581.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 6 },
+  "1584.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6 },
+  "1585.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1586.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1587.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 38 },
+  "1588.swf": { "GAC.applyColor": 6, "GoToLabel": 2, "SOMA.playSound": 4 },
+  "1589.swf": {},
+  "1590.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6 },
+  "1591.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4 },
+  "1592.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 8 },
+  "1593.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 8 },
+  "1594.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 8 },
+  "1595.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 9 },
+  "1596.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6 },
+  "1597.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6 },
+  "1598.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1599.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1600.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 6
+  },
+  "1601.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 9 },
+  "1602.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1603.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1604.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1605.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 8
+  },
+  "1606.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1607.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1608.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1609.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1610.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1611.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1612.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1613.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1614.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1615.swf": {
+    "GAC.applyAnim": 18,
+    "GAC.applyEnd": 14,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "1616.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1617.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 38 },
+  "1618.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1619.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "1620.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1621.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 7,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 8
+  },
+  "1622.swf": {
+    "GAC.applyAnim": 4,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 6,
+    "SOMA.playSound": 6
+  },
+  "1623.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1624.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1625.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "GoToLabel": 2 },
+  "1626.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1627.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1628.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1629.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1630.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "1631.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 4,
+    "SOMA.playSound": 11
+  },
+  "1632.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 7 },
+  "1633.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 12
+  },
+  "1634.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 12
+  },
+  "1635.swf": {
+    "GAC.applyAnim": 3,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 5
+  },
+  "1636.swf": { "GAC.applyAnim": 4, "GAC.applyColor": 1, "GAC.applyEnd": 4 },
+  "1637.swf": {
+    "GAC.applyAnim": 3,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 1,
+    "SOMA.playSound": 1
+  },
+  "1638.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1639.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 10,
+    "SOMA.playSound": 8
+  },
+  "1640.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 9 },
+  "1641.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1642.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 8 },
+  "1643.swf": { "GAC.applyAnim": 6, "SOMA.playSound": 8 },
+  "1644.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "1645.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "1647.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1648.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1649.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1650.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1651.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1652.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 3,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "Math.random": 3,
+    "SOMA.playSound": 8
+  },
+  "1653.swf": { "GAC.applyAnim": 3, "GAC.applyEnd": 2 },
+  "1654.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1655.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1656.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1657.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4 },
+  "1660.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "1661.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 5 },
+  "1662.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 8 },
+  "1663.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 9,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6
+  },
+  "1664.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 54,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "1665.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6 },
+  "1666.swf": { "GAC.applyAnim": 7, "GAC.applyEnd": 3 },
+  "1667.swf": { "GAC.applyAnim": 7, "GAC.applyEnd": 3 },
+  "1668.swf": { "GAC.applyAnim": 1, "GAC.applyColor": 8 },
+  "1700.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 18
+  },
+  "1701.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 18 },
+  "1702.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 16 },
+  "1703.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 18
+  },
+  "1704.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 18 },
+  "1705.swf": { "GAC.applyAnim": 2 },
+  "1706.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2 },
+  "1710.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 4 },
+  "1711.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 9 },
+  "1712.swf": { "GAC.applyAnim": 2, "GAC.applyColor": 1 },
+  "1713.swf": { "GAC.applyAnim": 4 },
+  "1714.swf": { "GAC.applyAnim": 2, "SOMA.playSound": 4 },
+  "1715.swf": { "GAC.applyAnim": 2, "SOMA.playSound": 4 },
+  "1716.swf": { "GAC.applyAnim": 2, "SOMA.playSound": 4 },
+  "1717.swf": { "GAC.applyAnim": 2, "SOMA.playSound": 4 },
+  "1718.swf": {
+    "GAC.applyAccessory": 6,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 21,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 18
+  },
+  "1719.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 38,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "SOMA.playSound": 22
+  },
+  "1720.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 10
+  },
+  "1721.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 9
+  },
+  "1722.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "SOMA.playSound": 11
+  },
+  "1723.swf": {
+    "GAC.applyAccessory": 12,
+    "GAC.applyAnim": 9,
+    "GAC.applyColor": 25,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 1,
+    "SOMA.playSound": 18
+  },
+  "1724.swf": {
+    "GAC.applyAccessory": 8,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 18,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 10,
+    "SOMA.playSound": 12
+  },
+  "1725.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 23,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 12
+  },
+  "1726.swf": {
+    "GAC.applyAccessory": 7,
+    "GAC.applyAnim": 18,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 12,
+    "GoToLabel": 2,
+    "SOMA.playSound": 14
+  },
+  "1727.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 44,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 12
+  },
+  "1728.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 13
+  },
+  "1729.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 11
+  },
+  "1730.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 8,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 10
+  },
+  "1800.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 1, "SOMA.playSound": 11 },
+  "1987.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 3,
+    "SOMA.playSound": 32
+  },
+  "1999.swf": { "GAC.applyAnim": 7, "GAC.applyEnd": 4, "GoToLabel": 15 },
+  "2.swf": { "GAC.applyColor": 2 },
+  "20.swf": {
+    "GAC.applyAccessory": 31,
+    "GAC.applyAnim": 60,
+    "GAC.applyColor": 100,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "2000.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "GoToLabel": 3 },
+  "2001.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 4, "GoToLabel": 6 },
+  "2048.swf": {},
+  "21.swf": {
+    "GAC.applyAccessory": 31,
+    "GAC.applyAnim": 60,
+    "GAC.applyColor": 98,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "22.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 27 },
+  "23.swf": {},
+  "2516.swf": { "GAC.applyAnim": 6 },
+  "2517.swf": { "GAC.applyAnim": 6 },
+  "2518.swf": { "GAC.applyAnim": 6 },
+  "2519.swf": { "GAC.applyAnim": 6 },
+  "2520.swf": { "GAC.applyAnim": 6 },
+  "2524.swf": {},
+  "2525.swf": {},
+  "2526.swf": { "GAC.applyAnim": 8, "Object.registerClass": 20 },
+  "2527.swf": { "GAC.applyAnim": 11 },
+  "2528.swf": { "GAC.applyAnim": 15 },
+  "2529.swf": { "GAC.applyAnim": 6 },
+  "2530.swf": { "GAC.applyAnim": 4 },
+  "2531.swf": { "GAC.applyAnim": 13 },
+  "2532.swf": { "GAC.applyAnim": 8, "Object.registerClass": 135 },
+  "2533.swf": { "GAC.applyAnim": 8, "Object.registerClass": 182 },
+  "2534.swf": { "GAC.applyAnim": 6 },
+  "2535.swf": { "GAC.applyAnim": 20, "Object.registerClass": 291 },
+  "2536.swf": { "GAC.applyAnim": 2 },
+  "2537.swf": {},
+  "2546.swf": { "GAC.applyAnim": 9 },
+  "2547.swf": { "GAC.applyAnim": 13 },
+  "2548.swf": { "GAC.applyAnim": 13 },
+  "2549.swf": { "GAC.applyAnim": 11 },
+  "2573.swf": { "GAC.applyAnim": 6, "Object.registerClass": 15 },
+  "2590.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 12 },
+  "2613.swf": {},
+  "2614.swf": { "GAC.applyAnim": 8, "Object.registerClass": 64 },
+  "2616.swf": { "GAC.applyAnim": 8, "Object.registerClass": 362 },
+  "2618.swf": { "GAC.applyAnim": 20, "Object.registerClass": 252 },
+  "2619.swf": { "GAC.applyAnim": 4, "Object.registerClass": 24 },
+  "2620.swf": { "GAC.applyAnim": 6, "Object.registerClass": 48 },
+  "2621.swf": { "GAC.applyAnim": 8, "Object.registerClass": 146 },
+  "2622.swf": { "GAC.applyAnim": 8, "Object.registerClass": 168 },
+  "2623.swf": { "GAC.applyAnim": 9, "Object.registerClass": 17 },
+  "2624.swf": { "GAC.applyAnim": 9 },
+  "2625.swf": {},
+  "2626.swf": {},
+  "2627.swf": {},
+  "2628.swf": {},
+  "2629.swf": {},
+  "2630.swf": {},
+  "2631.swf": {},
+  "2632.swf": { "GAC.applyAnim": 8, "Object.registerClass": 258 },
+  "2633.swf": { "GAC.applyAnim": 8, "Object.registerClass": 293 },
+  "2634.swf": { "GAC.applyAnim": 8, "Object.registerClass": 293 },
+  "2635.swf": { "GAC.applyAnim": 8, "Object.registerClass": 335 },
+  "2636.swf": { "GAC.applyAnim": 2, "Object.registerClass": 335 },
+  "2637.swf": { "GAC.applyAnim": 8, "Object.registerClass": 349 },
+  "2638.swf": { "GAC.applyAnim": 4 },
+  "2639.swf": { "GAC.applyAnim": 3 },
+  "2640.swf": { "GAC.applyAnim": 4 },
+  "2641.swf": { "GAC.applyAnim": 4 },
+  "2642.swf": { "GAC.applyAnim": 4 },
+  "2643.swf": {},
+  "2644.swf": {},
+  "2645.swf": {},
+  "2646.swf": { "GAC.applyAnim": 4 },
+  "2647.swf": {},
+  "2648.swf": { "GAC.applyAnim": 4 },
+  "2649.swf": { "GAC.applyAnim": 4 },
+  "2650.swf": {},
+  "2651.swf": {},
+  "2652.swf": {},
+  "2655.swf": { "GAC.applyAnim": 4 },
+  "2657.swf": {},
+  "2658.swf": {},
+  "2659.swf": {},
+  "2661.swf": { "GAC.applyAnim": 6, "Object.registerClass": 230 },
+  "2662.swf": {
+    "GAC.applyAccessory": 8,
+    "GAC.applyAnim": 11,
+    "GAC.applyColor": 23,
+    "Object.registerClass": 26,
+    "SOMA.playSound": 2
+  },
+  "2663.swf": {
+    "GAC.applyAccessory": 8,
+    "GAC.applyAnim": 11,
+    "GAC.applyColor": 23,
+    "GoToLabel": 1,
+    "Object.registerClass": 164
+  },
+  "2664.swf": { "GAC.applyAnim": 4, "Object.registerClass": 194 },
+  "2665.swf": { "GAC.applyAnim": 4, "Object.registerClass": 216 },
+  "2666.swf": { "GAC.applyAnim": 4, "Object.registerClass": 26 },
+  "2667.swf": { "GAC.applyAnim": 4, "Object.registerClass": 25 },
+  "2668.swf": { "GAC.applyAnim": 4, "Object.registerClass": 180 },
+  "2669.swf": { "GAC.applyAnim": 4, "Object.registerClass": 48 },
+  "2670.swf": { "GAC.applyAnim": 4, "Object.registerClass": 288 },
+  "2671.swf": { "GAC.applyAnim": 4, "Object.registerClass": 24 },
+  "2672.swf": { "GAC.applyAnim": 4, "Object.registerClass": 24 },
+  "2673.swf": { "GAC.applyAnim": 4, "Object.registerClass": 24 },
+  "2674.swf": { "GAC.applyAnim": 4, "Object.registerClass": 348 },
+  "2675.swf": { "GAC.applyAnim": 4, "Object.registerClass": 216 },
+  "2676.swf": { "GAC.applyAnim": 4, "Object.registerClass": 24 },
+  "2677.swf": { "GAC.applyAnim": 4, "Object.registerClass": 338 },
+  "2678.swf": { "GAC.applyAnim": 3, "Object.registerClass": 44 },
+  "2680.swf": { "GAC.applyAnim": 4, "Object.registerClass": 24 },
+  "2681.swf": { "GAC.applyAnim": 4, "Object.registerClass": 186 },
+  "2684.swf": {},
+  "2685.swf": {},
+  "2686.swf": {},
+  "2687.swf": { "GAC.applyAnim": 4, "Object.registerClass": 24 },
+  "2688.swf": { "GAC.applyAnim": 4, "Object.registerClass": 160 },
+  "2706.swf": { "GAC.applyAnim": 6, "Object.registerClass": 14 },
+  "2714.swf": { "GAC.applyAnim": 18 },
+  "2718.swf": { "Object.registerClass": 24 },
+  "2719.swf": { "Object.registerClass": 24 },
+  "2720.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "2720a.swf": { "Object.registerClass": 58 },
+  "2721.swf": { "Object.registerClass": 24 },
+  "2722.swf": { "Object.registerClass": 160 },
+  "2723.swf": { "Object.registerClass": 24 },
+  "2724.swf": { "Object.registerClass": 394 },
+  "2725.swf": { "Object.registerClass": 24 },
+  "2726.swf": { "Object.registerClass": 34 },
+  "2727.swf": { "Object.registerClass": 33 },
+  "2728.swf": { "Object.registerClass": 242 },
+  "2729.swf": { "Object.registerClass": 28 },
+  "2732.swf": { "Object.registerClass": 24 },
+  "2733.swf": { "Object.registerClass": 24 },
+  "2734.swf": { "Object.registerClass": 24 },
+  "2735.swf": { "Object.registerClass": 24 },
+  "2736.swf": { "Object.registerClass": 24 },
+  "2737.swf": { "Object.registerClass": 22 },
+  "2761.swf": { "GAC.applyAnim": 9, "GAC.applyEnd": 7, "SOMA.playSound": 15 },
+  "2947.swf": { "GAC.applyAnim": 4, "Object.registerClass": 2 },
+  "2949.swf": { "GAC.applyAnim": 6, "Object.registerClass": 14 },
+  "3.swf": { "GAC.applyColor": 1 },
+  "30.swf": {
+    "GAC.applyAccessory": 36,
+    "GAC.applyAnim": 61,
+    "GAC.applyColor": 102,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 65
+  },
+  "31.swf": {
+    "GAC.applyAccessory": 46,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 52,
+    "GAC.applyEnd": 26,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "31405.swf": {
+    "GAC.applyAccessory": 25,
+    "GAC.applyAnim": 14,
+    "GAC.applyColor": 420,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "31407.swf": {
+    "GAC.applyAccessory": 25,
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 221,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "31437.swf": { "GAC.applyColor": 122 },
+  "31438.swf": { "GAC.applyColor": 137 },
+  "31519.swf": {},
+  "31561.swf": {},
+  "31562.swf": {},
+  "31563.swf": {},
+  "31663.swf": { "GAC.applyColor": 161 },
+  "31664.swf": { "GAC.applyColor": 170 },
+  "31926.swf": {},
+  "31928.swf": {},
+  "31930.swf": {},
+  "32.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 27 },
+  "3220.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "3223.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "32865.swf": {},
+  "33.swf": {},
+  "33179.swf": { "GAC.applyColor": 249 },
+  "33180.swf": { "GAC.applyColor": 214 },
+  "33221.swf": { "GAC.applyColor": 231 },
+  "33285.swf": { "GAC.applyColor": 247 },
+  "33286.swf": { "GAC.applyColor": 208 },
+  "33498.swf": { "GAC.applyColor": 194 },
+  "33499.swf": { "GAC.applyColor": 193 },
+  "33633.swf": { "GAC.applyColor": 252 },
+  "33907.swf": {},
+  "34754.swf": {},
+  "37139.swf": { "GAC.applyColor": 1 },
+  "4.swf": { "GAC.applyColor": 1 },
+  "40.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 61,
+    "GAC.applyColor": 64,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 68
+  },
+  "41.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 81,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 67
+  },
+  "4124.swf": {},
+  "4125.swf": {},
+  "4126.swf": {},
+  "4135.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 2 },
+  "42.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 27 },
+  "43.swf": {},
+  "5.swf": { "GAC.applyColor": 1 },
+  "50.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 35,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "5001.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "5002.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "51.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 39,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "52.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 26 },
+  "53.swf": {},
+  "6.swf": { "GAC.applyColor": 1 },
+  "60.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 81,
+    "GAC.applyEnd": 34,
+    "GoToLabel": 6,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 93
+  },
+  "6000.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 35,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "6001.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 15,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "6003.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 20,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "61.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 68,
+    "GAC.applyColor": 91,
+    "GAC.applyEnd": 34,
+    "GoToLabel": 10,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 89
+  },
+  "62.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 26 },
+  "63.swf": {},
+  "679.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 24,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6
+  },
+  "7.swf": { "GAC.applyColor": 1 },
+  "70.swf": {
+    "GAC.applyAccessory": 37,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 87,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 73
+  },
+  "7000.swf": {},
+  "7001.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 87,
+    "GAC.applyEnd": 4,
+    "GotoFrame": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 12
+  },
+  "7002.swf": {
+    "GAC.applyAnim": 22,
+    "GAC.applyColor": 50,
+    "GAC.applyEnd": 2,
+    "GAC.registerChevauchor": 5,
+    "GotoFrame": 2,
+    "GotoFrame2": 1,
+    "Math.atan2": 1,
+    "Math.random": 5,
+    "Math.sin": 1,
+    "SOMA.playSound": 23,
+    "r:1.removeMovieClip": 2,
+    "this.attachMovie": 6
+  },
+  "7003.swf": {
+    "GAC.applyAnim": 16,
+    "GAC.applyColor": 8,
+    "GAC.registerChevauchor": 5,
+    "GotoFrame": 2,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 8,
+    "this.attachMovie": 6
+  },
+  "7005.swf": {
+    "GAC.applyAnim": 22,
+    "GAC.applyColor": 49,
+    "GAC.applyEnd": 2,
+    "GAC.registerChevauchor": 5,
+    "GotoFrame": 2,
+    "GotoFrame2": 1,
+    "Math.atan2": 1,
+    "Math.random": 5,
+    "Math.sin": 1,
+    "SOMA.playSound": 23,
+    "r:1.removeMovieClip": 2,
+    "this.attachMovie": 6
+  },
+  "7006.swf": {
+    "GAC.applyAnim": 14,
+    "GAC.applyEnd": 2,
+    "GAC.registerChevauchor": 5,
+    "GotoFrame": 1,
+    "GotoFrame2": 1,
+    "Math.atan2": 1,
+    "Math.random": 5,
+    "Math.sin": 1,
+    "SOMA.playSound": 14,
+    "r:1.removeMovieClip": 2
+  },
+  "7007.swf": {
+    "GAC.applyAnim": 14,
+    "GAC.applyEnd": 2,
+    "GAC.registerChevauchor": 10,
+    "GotoFrame2": 1,
+    "Math.random": 3,
+    "Math.sin": 1,
+    "SOMA.playSound": 14,
+    "r:1.removeMovieClip": 1
+  },
+  "7008.swf": {
+    "GAC.applyAnim": 14,
+    "GAC.applyEnd": 2,
+    "GAC.registerChevauchor": 10,
+    "GotoFrame2": 1,
+    "Math.random": 3,
+    "Math.sin": 1,
+    "SOMA.playSound": 14,
+    "r:1.removeMovieClip": 1
+  },
+  "7009.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 4,
+    "GAC.registerChevauchor": 8,
+    "SOMA.playSound": 8
+  },
+  "7010.swf": {},
+  "7011.swf": {},
+  "7012.swf": {},
+  "7013.swf": {},
+  "7014.swf": {},
+  "7015.swf": {},
+  "7016.swf": {},
+  "7017.swf": {},
+  "7018.swf": {},
+  "7019.swf": {},
+  "7020.swf": {},
+  "7021.swf": {},
+  "7022.swf": { "GotoFrame2": 3 },
+  "7023.swf": {},
+  "7024.swf": {},
+  "7025.swf": {},
+  "7026.swf": {},
+  "7027.swf": {},
+  "7028.swf": {},
+  "7029.swf": { "GAC.applyAnim": 3, "GAC.applyEnd": 1 },
+  "7030.swf": {
+    "GAC.applyAccessory": 4,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12
+  },
+  "7031.swf": {
+    "GAC.applyAccessory": 12,
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 9,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 12
+  },
+  "7032.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2 },
+  "71.swf": {
+    "GAC.applyAccessory": 37,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 90,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "72.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 26 },
+  "73.swf": {},
+  "8.swf": { "GAC.applyColor": 1 },
+  "80.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 53,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 73
+  },
+  "8000.swf": {
+    "GAC.applyAccessory": 13,
+    "GAC.applyAnim": 56,
+    "GAC.applyColor": 10,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 53
+  },
+  "8001.swf": {
+    "GAC.applyAccessory": 13,
+    "GAC.applyAnim": 56,
+    "GAC.applyColor": 16,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 53
+  },
+  "8002.swf": {
+    "GAC.applyAccessory": 7,
+    "GAC.applyAnim": 28,
+    "GAC.applyColor": 17,
+    "GAC.applyEnd": 24,
+    "SOMA.playSound": 26
+  },
+  "8003.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 42,
+    "GAC.applyColor": 44,
+    "GAC.applyEnd": 22,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 37
+  },
+  "8004.swf": {},
+  "8005.swf": {
+    "GAC.applyAnim": 2,
+    "GAC.applyColor": 3,
+    "GotoFrame2": 11,
+    "SOMA.playSound": 4
+  },
+  "8006.swf": {
+    "GAC.applyAccessory": 33,
+    "GAC.applyAnim": 67,
+    "GAC.applyColor": 88,
+    "GAC.applyEnd": 34,
+    "GAC.registerCarried": 3,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 85
+  },
+  "8007.swf": {
+    "GAC.applyAccessory": 19,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 48,
+    "GAC.applyEnd": 34,
+    "GAC.registerCarried": 1,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 79
+  },
+  "8008.swf": {
+    "GAC.applyAccessory": 14,
+    "GAC.applyAnim": 32,
+    "GAC.applyColor": 13,
+    "GAC.applyEnd": 22,
+    "GoToLabel": 4,
+    "SOMA.playSound": 6
+  },
+  "8009.swf": {
+    "GAC.applyAccessory": 19,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 48,
+    "GAC.applyEnd": 34,
+    "GAC.registerCarried": 1,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 79
+  },
+  "8010.swf": {
+    "GAC.applyAccessory": 16,
+    "GAC.applyAnim": 34,
+    "GAC.applyColor": 35,
+    "GAC.applyEnd": 30,
+    "SOMA.playSound": 54
+  },
+  "8011.swf": {
+    "GAC.applyAccessory": 16,
+    "GAC.applyAnim": 38,
+    "GAC.applyColor": 31,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 2,
+    "SOMA.playSound": 56
+  },
+  "8012.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 4
+  },
+  "8013.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "GoToLabel": 15 },
+  "8014.swf": { "GAC.applyAnim": 8, "GAC.applyColor": 18, "GAC.applyEnd": 4 },
+  "8015.swf": {
+    "GAC.applyAccessory": 18,
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 49,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "SOMA.playSound": 4
+  },
+  "8016.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 15,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 15
+  },
+  "8017.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "GoToLabel": 15 },
+  "8018.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "GoToLabel": 15 },
+  "8019.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 64,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 2,
+    "SOMA.playSound": 7
+  },
+  "8020.swf": {
+    "GAC.applyAccessory": 9,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 32,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 5
+  },
+  "8021.swf": {
+    "GAC.applyAccessory": 14,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 33,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 6
+  },
+  "8022.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "GoToLabel": 5 },
+  "8023.swf": {
+    "GAC.applyAccessory": 4,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 72,
+    "GAC.applyEnd": 3,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "8024.swf": {
+    "GAC.applyAccessory": 4,
+    "GAC.applyAnim": 9,
+    "GAC.applyColor": 72,
+    "GAC.applyEnd": 3,
+    "GoToLabel": 2,
+    "SOMA.playSound": 6
+  },
+  "8025.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 15,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 17
+  },
+  "8026.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 72,
+    "GAC.applyColor": 55,
+    "GAC.applyEnd": 34,
+    "GoToLabel": 9,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 72
+  },
+  "8027.swf": {
+    "GAC.applyAccessory": 14,
+    "GAC.applyAnim": 2,
+    "GAC.applyColor": 33,
+    "GoToLabel": 2
+  },
+  "8028.swf": { "GAC.applyAccessory": 10, "GAC.applyColor": 32 },
+  "8029.swf": {
+    "GAC.applyAccessory": 12,
+    "GAC.applyAnim": 2,
+    "GAC.applyColor": 36,
+    "GoToLabel": 2
+  },
+  "8030.swf": {
+    "GAC.applyAccessory": 12,
+    "GAC.applyAnim": 2,
+    "GAC.applyColor": 31,
+    "GoToLabel": 2
+  },
+  "8031.swf": {},
+  "8032.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 8,
+    "SOMA.playSound": 6
+  },
+  "8033.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 6
+  },
+  "8034.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 25,
+    "SOMA.playSound": 10
+  },
+  "8035.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 10,
+    "GAC.applyEnd": 8,
+    "SOMA.playSound": 12
+  },
+  "8036.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 10
+  },
+  "8037.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 2,
+    "GAC.applyColor": 53,
+    "GoToLabel": 2
+  },
+  "8038.swf": {
+    "GAC.applyAccessory": 36,
+    "GAC.applyAnim": 61,
+    "GAC.applyColor": 103,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 65
+  },
+  "81.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 56,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "8100.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 1, "SOMA.playSound": 11 },
+  "8101.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 1, "SOMA.playSound": 11 },
+  "8102.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 1, "SOMA.playSound": 11 },
+  "8155.swf": {},
+  "82.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 27 },
+  "83.swf": {},
+  "8520.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "8521.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 3,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 4
+  },
+  "90.swf": {
+    "GAC.applyAccessory": 33,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 58,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9000.swf": { "GAC.applyColor": 12 },
+  "9001.swf": { "GAC.applyColor": 19, "SOMA.playSound": 2 },
+  "9002.swf": { "GAC.applyColor": 3 },
+  "9003.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 20,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 6
+  },
+  "9004.swf": { "GAC.applyAccessory": 6, "GAC.applyColor": 20 },
+  "9005.swf": { "GAC.applyColor": 29 },
+  "9006.swf": { "GAC.applyColor": 5, "cColors.applyColor": 6 },
+  "9007.swf": { "GAC.applyColor": 9, "cColors.applyColor": 6 },
+  "9008.swf": { "GAC.applyColor": 12 },
+  "9009.swf": {},
+  "9010.swf": { "GAC.applyColor": 11 },
+  "9011.swf": {
+    "GAC.applyColor": 16,
+    "SOMA.playSound": 4,
+    "cColors.applyColor": 14
+  },
+  "9012.swf": { "GAC.applyAccessory": 9, "GAC.applyColor": 24 },
+  "9013.swf": { "GAC.applyAccessory": 9, "GAC.applyColor": 21 },
+  "9014.swf": {},
+  "9015.swf": {},
+  "9016.swf": { "GAC.applyColor": 18 },
+  "9017.swf": {},
+  "9018.swf": {},
+  "9019.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2 },
+  "9020.swf": { "cColors.applyColor": 12 },
+  "9021.swf": {},
+  "9022.swf": {},
+  "9023.swf": { "GAC.applyColor": 6, "cColors.applyColor": 7 },
+  "9024.swf": { "cColors.applyColor": 9 },
+  "9025.swf": { "cColors.applyColor": 12 },
+  "9026.swf": { "cColors.applyColor": 15 },
+  "9027.swf": { "cColors.applyColor": 16 },
+  "9028.swf": { "cColors.applyColor": 10 },
+  "9029.swf": { "cColors.applyColor": 14 },
+  "9030.swf": { "GAC.applyColor": 10 },
+  "9031.swf": {},
+  "9032.swf": {},
+  "9033.swf": {},
+  "9034.swf": {},
+  "9035.swf": {},
+  "9036.swf": {},
+  "9037.swf": {},
+  "9038.swf": { "GAC.applyAccessory": 9, "GAC.applyColor": 19 },
+  "9039.swf": {},
+  "9040.swf": { "GAC.applyColor": 10 },
+  "9041.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 21,
+    "GAC.applyEnd": 2,
+    "SOMA.playSound": 2
+  },
+  "9042.swf": { "GAC.applyAccessory": 1, "GAC.applyColor": 21 },
+  "9043.swf": { "GAC.applyAccessory": 1, "GAC.applyColor": 20 },
+  "9044.swf": {},
+  "9045.swf": { "GAC.applyAccessory": 10, "GAC.applyColor": 27 },
+  "9046.swf": { "GAC.applyAccessory": 1, "GAC.applyColor": 19 },
+  "9047.swf": { "GAC.applyColor": 2 },
+  "9048.swf": { "GAC.applyColor": 12 },
+  "9049.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 22,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 6,
+    "SOMA.playSound": 18
+  },
+  "9050.swf": { "GAC.applyAccessory": 1, "GAC.applyColor": 14 },
+  "9051.swf": {},
+  "9052.swf": {},
+  "9053.swf": { "cColors.applyColor": 10 },
+  "9054.swf": { "GAC.applyAnim": 2 },
+  "9055.swf": {},
+  "9056.swf": { "GAC.applyColor": 14 },
+  "9057.swf": { "_parent.play": 6 },
+  "9058.swf": { "GAC.applyColor": 11 },
+  "9059.swf": {
+    "GAC.applyAnim": 5,
+    "GAC.applyColor": 37,
+    "SOMA.playSound": 13
+  },
+  "9060.swf": {},
+  "9061.swf": { "GAC.applyColor": 2 },
+  "9062.swf": {},
+  "9063.swf": {},
+  "9064.swf": {},
+  "9065.swf": {},
+  "9066.swf": {
+    "GAC.applyAccessory": 11,
+    "GAC.applyAnim": 30,
+    "GAC.applyColor": 56,
+    "GAC.applyEnd": 26,
+    "SOMA.playSound": 34
+  },
+  "9067.swf": { "GAC.applyColor": 15 },
+  "9068.swf": {},
+  "9069.swf": { "GAC.applyAccessory": 9, "GAC.applyColor": 27 },
+  "9070.swf": { "GAC.applyAccessory": 9, "GAC.applyColor": 27 },
+  "9071.swf": {
+    "GAC.applyAccessory": 1,
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 13,
+    "GAC.applyEnd": 8,
+    "GotoFrame": 2,
+    "SOMA.playSound": 8,
+    "this.gotoAndPlay": 2,
+    "this.play": 2,
+    "this.stop": 2
+  },
+  "9072.swf": { "Math.abs": 2 },
+  "9073.swf": { "GAC.applyAccessory": 1, "GAC.applyColor": 5 },
+  "9074.swf": {},
+  "9075.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 6, "SOMA.playSound": 16 },
+  "9076.swf": {},
+  "9077.swf": { "GAC.applyAccessory": 5, "GAC.applyColor": 23 },
+  "9078.swf": { "GAC.applyAccessory": 9, "GAC.applyColor": 22 },
+  "9079.swf": { "GAC.applyAccessory": 9, "GAC.applyColor": 23 },
+  "9080.swf": {},
+  "9081.swf": { "GAC.applyColor": 13 },
+  "9082.swf": { "GAC.applyAccessory": 5, "GAC.applyColor": 28, "GotoFrame": 2 },
+  "9083.swf": { "GAC.applyColor": 33 },
+  "9084.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 4 },
+  "9085.swf": { "GAC.applyAccessory": 1, "GAC.applyColor": 19 },
+  "9086.swf": { "GAC.applyColor": 16 },
+  "9087.swf": { "GAC.applyColor": 6 },
+  "9088.swf": { "GAC.applyColor": 9 },
+  "9089.swf": { "GAC.applyAnim": 3 },
+  "9090.swf": { "GAC.applyColor": 15 },
+  "9091.swf": {},
+  "9092.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 2,
+    "GAC.applyColor": 36,
+    "GoToLabel": 2
+  },
+  "9093.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 7
+  },
+  "9094.swf": {},
+  "9095.swf": {
+    "GAC.applyAccessory": 11,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 28,
+    "GoToLabel": 2,
+    "SOMA.playSound": 7
+  },
+  "9096.swf": {
+    "GAC.applyAccessory": 11,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 21,
+    "GoToLabel": 2,
+    "SOMA.playSound": 7
+  },
+  "9097.swf": { "GAC.applyColor": 32, "GAC.registerChevauchor": 2 },
+  "9098.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 7 },
+  "9099.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 18 },
+  "91.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 42,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9100.swf": { "GAC.applyAccessory": 4, "GAC.applyColor": 13 },
+  "9101.swf": {
+    "GAC.applyAccessory": 11,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 47,
+    "GoToLabel": 2,
+    "SOMA.playSound": 7
+  },
+  "9102.swf": {
+    "GAC.applyAccessory": 11,
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 41,
+    "GoToLabel": 2,
+    "SOMA.playSound": 7
+  },
+  "9103.swf": {
+    "GAC.applyAccessory": 6,
+    "GAC.applyAnim": 1,
+    "GAC.applyColor": 16,
+    "GoToLabel": 1
+  },
+  "9104.swf": {},
+  "9105.swf": {},
+  "9106.swf": {
+    "GAC.applyAccessory": 9,
+    "GAC.applyAnim": 1,
+    "GAC.applyColor": 42,
+    "GoToLabel": 1
+  },
+  "9107.swf": { "GAC.applyAccessory": 9, "GAC.applyColor": 36 },
+  "9108.swf": { "GAC.applyColor": 9 },
+  "9109.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 2,
+    "GAC.applyColor": 38,
+    "GoToLabel": 2
+  },
+  "9110.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 2,
+    "GAC.applyColor": 22,
+    "GoToLabel": 2
+  },
+  "9111.swf": { "GAC.applyColor": 24 },
+  "92.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 2, "this.gotoAndStop": 27 },
+  "9200.swf": { "GAC.applyAnim": 3 },
+  "9201.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 4 },
+  "9202.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 19,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "SOMA.playSound": 11
+  },
+  "9203.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 19,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "SOMA.playSound": 11
+  },
+  "9204.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 19,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "SOMA.playSound": 11
+  },
+  "9205.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 19,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "SOMA.playSound": 11
+  },
+  "9206.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyColor": 19,
+    "GAC.applyEnd": 2,
+    "GoToLabel": 4,
+    "SOMA.playSound": 11
+  },
+  "9210.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 14 },
+  "9211.swf": { "GAC.applyAnim": 1, "GAC.applyColor": 14 },
+  "9212.swf": {
+    "GAC.applyAccessory": 11,
+    "GAC.applyAnim": 16,
+    "GAC.applyEnd": 8,
+    "GoToLabel": 2,
+    "SOMA.playSound": 30
+  },
+  "9213.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "9214.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "9215.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 6, "SOMA.playSound": 10 },
+  "9216.swf": { "GAC.applyAccessory": 4, "GAC.applyColor": 22 },
+  "9217.swf": {},
+  "9218.swf": { "GAC.applyColor": 4, "GotoFrame": 1 },
+  "9219.swf": { "GAC.applyColor": 4, "GotoFrame": 1 },
+  "9220.swf": { "GAC.applyColor": 4, "GotoFrame": 1 },
+  "9221.swf": { "GAC.applyColor": 4, "GotoFrame": 1 },
+  "9222.swf": {},
+  "9223.swf": {},
+  "9224.swf": {
+    "GAC.applyAccessory": 38,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 68,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 68
+  },
+  "9225.swf": {
+    "GAC.applyAccessory": 38,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 73,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 67
+  },
+  "9226.swf": {
+    "GAC.applyAccessory": 31,
+    "GAC.applyAnim": 60,
+    "GAC.applyColor": 100,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9227.swf": {
+    "GAC.applyAccessory": 31,
+    "GAC.applyAnim": 60,
+    "GAC.applyColor": 98,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9228.swf": {
+    "GAC.applyAccessory": 36,
+    "GAC.applyAnim": 61,
+    "GAC.applyColor": 102,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 65
+  },
+  "9229.swf": {
+    "GAC.applyAccessory": 46,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 52,
+    "GAC.applyEnd": 26,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "9230.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 61,
+    "GAC.applyColor": 64,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 68
+  },
+  "9231.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 79,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 67
+  },
+  "9232.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 35,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "9233.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 39,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "9234.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 81,
+    "GAC.applyEnd": 34,
+    "GoToLabel": 6,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 93
+  },
+  "9235.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 68,
+    "GAC.applyColor": 91,
+    "GAC.applyEnd": 34,
+    "GoToLabel": 10,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 89
+  },
+  "9236.swf": {
+    "GAC.applyAccessory": 37,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 87,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 73
+  },
+  "9237.swf": {
+    "GAC.applyAccessory": 37,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 90,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "9238.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 53,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 73
+  },
+  "9239.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 56,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "9240.swf": {
+    "GAC.applyAccessory": 33,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 58,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9241.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 42,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9242.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 69,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 64
+  },
+  "9243.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 76,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 67
+  },
+  "9244.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 57,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "9245.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 58,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "9246.swf": {
+    "GAC.applyAccessory": 43,
+    "GAC.applyAnim": 67,
+    "GAC.applyColor": 120,
+    "GAC.applyEnd": 34,
+    "GAC.registerCarried": 3,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 85
+  },
+  "9247.swf": {
+    "GAC.applyAccessory": 37,
+    "GAC.applyAnim": 67,
+    "GAC.applyColor": 89,
+    "GAC.applyEnd": 34,
+    "GAC.registerCarried": 2,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 85
+  },
+  "9248.swf": {
+    "GAC.applyAccessory": 38,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 68,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 68
+  },
+  "9249.swf": {
+    "GAC.applyAccessory": 38,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 73,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 67
+  },
+  "9250.swf": {
+    "GAC.applyAccessory": 31,
+    "GAC.applyAnim": 60,
+    "GAC.applyColor": 100,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9251.swf": {
+    "GAC.applyAccessory": 31,
+    "GAC.applyAnim": 60,
+    "GAC.applyColor": 98,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9252.swf": {
+    "GAC.applyAccessory": 36,
+    "GAC.applyAnim": 61,
+    "GAC.applyColor": 102,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 65
+  },
+  "9253.swf": {
+    "GAC.applyAccessory": 46,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 52,
+    "GAC.applyEnd": 26,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "9254.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 61,
+    "GAC.applyColor": 64,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 68
+  },
+  "9255.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 80,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 67
+  },
+  "9256.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 35,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "9257.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 39,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "9258.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 81,
+    "GAC.applyEnd": 34,
+    "GoToLabel": 6,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 93
+  },
+  "9259.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 68,
+    "GAC.applyColor": 91,
+    "GAC.applyEnd": 34,
+    "GoToLabel": 10,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 89
+  },
+  "9260.swf": {
+    "GAC.applyAccessory": 37,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 87,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 73
+  },
+  "9261.swf": {
+    "GAC.applyAccessory": 37,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 90,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "9262.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 53,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 73
+  },
+  "9263.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 56,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "9264.swf": {
+    "GAC.applyAccessory": 33,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 58,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9265.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 42,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9266.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 69,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 64
+  },
+  "9267.swf": {
+    "GAC.applyAccessory": 30,
+    "GAC.applyAnim": 64,
+    "GAC.applyColor": 76,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 8,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 67
+  },
+  "9268.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 63,
+    "GAC.applyColor": 57,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "9269.swf": {
+    "GAC.applyAccessory": 29,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 58,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "9270.swf": {
+    "GAC.applyAccessory": 43,
+    "GAC.applyAnim": 67,
+    "GAC.applyColor": 120,
+    "GAC.applyEnd": 34,
+    "GAC.registerCarried": 3,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 85
+  },
+  "9271.swf": {
+    "GAC.applyAccessory": 37,
+    "GAC.applyAnim": 67,
+    "GAC.applyColor": 89,
+    "GAC.applyEnd": 34,
+    "GAC.registerCarried": 2,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 85
+  },
+  "9272.swf": {
+    "GAC.applyAccessory": 11,
+    "GAC.applyAnim": 16,
+    "GAC.applyEnd": 8,
+    "GoToLabel": 2,
+    "SOMA.playSound": 30
+  },
+  "9273.swf": { "GAC.applyAccessory": 4, "GAC.applyColor": 15 },
+  "9274.swf": {
+    "GAC.applyAccessory": 3,
+    "GAC.applyColor": 17,
+    "GAC.applyHeadColor": 1
+  },
+  "9275.swf": { "GAC.applyAccessory": 4, "GAC.applyColor": 11 },
+  "9276.swf": { "GAC.applyColor": 18 },
+  "9277.swf": { "GAC.applyAccessory": 4, "GAC.applyColor": 16 },
+  "9278.swf": { "GAC.applyAccessory": 4, "GAC.applyColor": 14 },
+  "9279.swf": { "GAC.applyAccessory": 4, "GAC.applyColor": 12 },
+  "9280.swf": {
+    "GAC.applyAccessory": 16,
+    "GAC.applyAnim": 61,
+    "GAC.applyBodyColor": 3,
+    "GAC.applyBottomColor": 3,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9282.swf": {},
+  "9283.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 12
+  },
+  "9284.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 4
+  },
+  "9285.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 7,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "GotoFrame": 2,
+    "SOMA.playSound": 16
+  },
+  "9286.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 6,
+    "SOMA.playSound": 10
+  },
+  "9287.swf": {},
+  "9288.swf": {},
+  "9289.swf": {},
+  "9290.swf": {},
+  "9292.swf": {
+    "GAC.applyAccessory": 21,
+    "GAC.applyAnim": 65,
+    "GAC.applyColor": 6,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "9293.swf": { "GAC.applyColor": 14 },
+  "9294.swf": {
+    "GAC.applyAccessory": 4,
+    "GAC.applyColor": 14,
+    "GAC.applyHeadColor": 1
+  },
+  "9295.swf": { "GAC.applyColor": 2 },
+  "9296.swf": { "GAC.registerChevauchor": 1 },
+  "9297.swf": {},
+  "9298.swf": {},
+  "93.swf": {},
+  "9301.swf": {
+    "GAC.applyAnim": 63,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 68
+  },
+  "9303.swf": {
+    "GAC.applyAccessory": 6,
+    "GAC.applyAnim": 61,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 65
+  },
+  "9309.swf": {
+    "GAC.applyAccessory": 6,
+    "GAC.applyAnim": 62,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 71
+  },
+  "9310.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "9311.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 6
+  },
+  "9312.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "9313.swf": {
+    "GAC.applyAccessory": 7,
+    "GAC.applyAnim": 65,
+    "GAC.applyEnd": 32,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 75
+  },
+  "9314.swf": { "cColors.applyColor": 12 },
+  "9315.swf": {},
+  "9316.swf": {},
+  "9317.swf": {},
+  "9318.swf": {},
+  "9319.swf": {},
+  "9320.swf": {},
+  "9321.swf": {},
+  "9322.swf": {
+    "GAC.applyAccessory": 6,
+    "GAC.applyAnim": 61,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 65
+  },
+  "9323.swf": {
+    "GAC.applyAccessory": 9,
+    "GAC.applyAnim": 36,
+    "GAC.applyColor": 21,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9324.swf": {
+    "GAC.applyAnim": 10,
+    "GAC.applyColor": 1,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 6
+  },
+  "9325.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 26 },
+  "9326.swf": { "GAC.applyAnim": 2, "SOMA.playSound": 7 },
+  "9327.swf": {
+    "GAC.applyAnim": 63,
+    "GAC.applyEnd": 30,
+    "GoToLabel": 5,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 68
+  },
+  "9328.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 2, "SOMA.playSound": 14 },
+  "9329.swf": {
+    "GAC.applyAccessory": 10,
+    "GAC.applyAnim": 56,
+    "GAC.applyColor": 10,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 53
+  },
+  "9330.swf": {},
+  "9331.swf": { "GotoFrame": 1 },
+  "9332.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 1, "SOMA.playSound": 11 },
+  "9333.swf": {
+    "GAC.applyAccessory": 26,
+    "GAC.applyAnim": 60,
+    "GAC.applyEnd": 28,
+    "GoToLabel": 4,
+    "GotoFrame2": 1,
+    "SOMA.playSound": 69
+  },
+  "9334.swf": { "GAC.applyAnim": 2, "GAC.applyEnd": 4, "SOMA.playSound": 10 },
+  "9335.swf": {
+    "GAC.applyAnim": 12,
+    "GAC.applyColor": 2,
+    "GAC.applyEnd": 6,
+    "GoToLabel": 2,
+    "SOMA.playSound": 14
+  },
+  "9336.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 17,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "9337.swf": {
+    "GAC.applyAccessory": 2,
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 17,
+    "GAC.applyEnd": 4,
+    "SOMA.playSound": 8
+  },
+  "9338.swf": {
+    "GAC.applyAnim": 4,
+    "GAC.applyColor": 5,
+    "GAC.applyEnd": 1,
+    "Math.random": 8,
+    "SOMA.playSound": 17
+  },
+  "9339.swf": { "GAC.applyAnim": 2 },
+  "9340.swf": { "GAC.applyAnim": 1, "GAC.applyEnd": 1, "GotoFrame2": 2 },
+  "9341.swf": { "GAC.applyAnim": 1, "GAC.applyEnd": 1, "GotoFrame2": 2 },
+  "9342.swf": { "GAC.applyAnim": 1, "GAC.applyEnd": 1, "GotoFrame2": 2 },
+  "9343.swf": { "GAC.applyAnim": 1, "GAC.applyEnd": 1, "GotoFrame2": 2 },
+  "9344.swf": { "GAC.applyAnim": 4, "GAC.applyEnd": 2, "SOMA.playSound": 2 },
+  "9345.swf": { "GAC.applyAnim": 12, "GAC.applyEnd": 6, "SOMA.playSound": 26 },
+  "9346.swf": {
+    "GAC.applyAnim": 6,
+    "GAC.applyEnd": 2,
+    "GotoFrame2": 2,
+    "SOMA.playSound": 12
+  },
+  "9347.swf": {
+    "GAC.applyAnim": 1,
+    "GAC.applyEnd": 1,
+    "Math.random": 45,
+    "SOMA.playSound": 3
+  },
+  "9348.swf": { "GAC.applyAnim": 25, "GAC.applyEnd": 2, "SOMA.playSound": 21 },
+  "9349.swf": { "GAC.applyAnim": 10, "GAC.applyEnd": 4, "SOMA.playSound": 6 },
+  "9350.swf": { "GAC.applyAnim": 6, "GAC.applyEnd": 2, "SOMA.playSound": 6 },
+  "9351.swf": { "GAC.applyAnim": 8, "GAC.applyEnd": 4, "SOMA.playSound": 2 },
+  "9352.swf": {
+    "GAC.applyAnim": 8,
+    "GAC.applyColor": 16,
+    "GAC.applyEnd": 4,
+    "GoToLabel": 6,
+    "SOMA.playSound": 12
+  },
+  "9570.swf": {}
+}

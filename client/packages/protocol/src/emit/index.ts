@@ -1,0 +1,36 @@
+/**
+ * `out`: emisores de líneas cliente -> servidor (contrato C3).
+ *
+ * Reglas fijadas en el sprint 02 (T1):
+ *
+ * 1. Objeto congelado con un subobjeto congelado por familia: `out.login`, `out.game`,
+ *    `out.basic`. Los sprints siguientes añaden familias (`out.move`, `out.fight`...) o
+ *    emisores, nunca los cambian.
+ * 2. Cada emisor es una función pura que devuelve la línea **sin terminador**: el `\n\0` lo
+ *    añade solo el transporte (C1, `encodeClientLine`). La única línea con `\n` interno es
+ *    `out.login.credentials`.
+ * 3. Los emisores no validan reglas de juego (eso es de las intenciones de game-core, C4).
+ *    Números: se escriben con `String(n)` en decimal; un número que no sea entero seguro
+ *    (`Number.isSafeInteger`) lanza `RangeError`. Textos: se escriben tal cual salvo lo que
+ *    diga la tabla del emisor (por ejemplo `deleteCharacter`).
+ * 4. Ningún emisor genera `ù` (el game trocea por `ù`, `game/GameHandler.java:41-48`).
+ * 5. Cada emisor cita en su comentario la fuente Java que consume la línea.
+ *
+ * Carpeta `emit/` y no `out/`: `.gitignore`, Biome y dependency-cruiser excluyen cualquier
+ * ruta `out/` (salida de Electron), así que `src/out/` no se versionaría ni se comprobaría.
+ */
+import { type BasicOut, basic } from "./basic";
+import { type GameOut, game } from "./game";
+import { type LoginOut, login } from "./login";
+
+export type { BasicOut } from "./basic";
+export type { CreateCharacterArgs, GameLanguage, GameOut } from "./game";
+export type { LoginOut } from "./login";
+
+export interface Out {
+  readonly login: LoginOut;
+  readonly game: GameOut;
+  readonly basic: BasicOut;
+}
+
+export const out: Out = Object.freeze({ login, game, basic });

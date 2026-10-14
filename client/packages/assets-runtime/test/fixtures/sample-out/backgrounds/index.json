@@ -1,0 +1,26 @@
+{
+  "341": {
+    "bitmapPx": [907, 507],
+    "file": "backgrounds/341.webp",
+    "originPx": [56, 20],
+    "sizePx": [907, 507]
+  },
+  "20694": {
+    "bitmapPx": [1247, 881],
+    "file": "backgrounds/frigost/20694.webp",
+    "originPx": [0, 0],
+    "sizePx": [743, 434]
+  },
+  "21000": {
+    "bitmapPx": [1247, 881],
+    "file": "backgrounds/frigost/21000.webp",
+    "originPx": [0, 0],
+    "sizePx": [743, 434]
+  },
+  "ground/20694": {
+    "bitmapPx": [1202, 857],
+    "file": "backgrounds/20694.webp",
+    "originPx": [0, -0.05],
+    "sizePx": [742, 432]
+  }
+}

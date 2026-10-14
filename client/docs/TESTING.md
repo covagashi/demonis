@@ -1,0 +1,79 @@
+# Estrategia de tests
+
+Pirámide de tests: la mayoría son rápidos y sin servidor; unos pocos e2e van contra Demonis
+real. **Cada sprint indica qué tests concretos tiene que añadir.**
+
+| Nivel | Herramienta | Dónde | Qué prueba | ¿Servidor? |
+|---|---|---|---|---|
+| Unitario | Vitest | `packages/*/test` | Parsers, emisores, reducers, matemáticas (rejilla, caminos, LdV) | No |
+| Golden | Vitest + `fixtures/golden/*.jsonl` | `packages/protocol/test/golden` | Parsear cada línea capturada del oráculo y volver a emitirla sin cambios | No |
+| Escenario | Vitest + `fixtures/scenarios/*.jsonl` | `packages/game-core/test/scenarios` | Reproducir una sesión grabada en el reducer y comparar el estado final con un snapshot. Los que leen un fichero real van en `*.golden.test.ts` (`pnpm test:golden`) | No |
+| Pipeline | Vitest + muestras SWF | `tools/pipeline/test` | Cobertura del censo, bounds, determinismo, diferencia con JPEXS | No (necesita los SWF de `../Demonis`) |
+
+Los tests del pipeline que leen los SWF de `../Demonis` forman el proyecto Vitest `pipeline-rc`: van solo en `pnpm test:pipeline` y `pnpm check` los excluye (tardan más de un minuto y necesitan `../Demonis`).
+
+Los tests de `pipeline-rc` leen además las salidas de `assets-out/` y de `tools/pipeline/reference/out/` (ignoradas por git): en un worktree nuevo hay que copiarlas de `main` o regenerarlas con las etapas del pipeline antes de `pnpm test:pipeline`. Los de sprites (sprint 08) leen `meta.json.gz` con `readSpriteMetaFile` (`tools/pipeline/src/sprites/packed.ts`).
+
+Los tests `verify-*` de `pipeline-rc` (sprint 10) leen `assets-out/` completo, incluidos `sprites/`, `riders/`, `creatures/`, `auras/`, `accessories/` y `spells/`, que no vienen en git; `verify-repro` lanza dos pasadas de `all --limit 8` (unos 10 minutos) y se ejecuta aparte con `npx vitest run --project pipeline-rc verify-repro`. `verify-oracle` y `verify-sanity` se apoyan en `tools/pipeline/verify/known-issues.json` (`{ruta, test, motivo, revisadoPor}`, más `ssimMin` en las firmas del 9.2): todo caso fuera de umbral tiene que estar firmado ahí, y una firma con `ssimMin` deja de cubrir el caso si baja de ese mínimo.
+
+Los tests de `packages/effects-vm/test/rc/` forman el proyecto `effects-vm-rc` (`npx vitest run --project effects-vm-rc`, en torno a un minuto): leen los `program.json` de la etapa `spells` (`OUT/spells/<gfx>/program.json`, T3; si no existe `OUT/spells/index.json`, el test genera los de los procedurales con `tools/pipeline/src/spells/spike/run.ts programs`, y `DC_PROGRAMS_DIR` fuerza ese formato) y el golden `tools/pipeline/test/rc/fixtures/spells-spike-golden.json`. El tercer test (T5) recorre los 85 efectos no procedurales con `needsProgram` y necesita `OUT/spells/`. Van en `pnpm test` y fuera de `pnpm check`, que excluye todo proyecto `*-rc` con el filtro `--project '!*-rc'`.
+
+La revisión visual de los efectos (sprint 09 T5) es `pnpm pipeline spells-review`: tiras de 30 efectos en `assets-out/_build/review/spells/t5/` (lo horneado con el atlas, lo que tiene programa ejecutado con `packages/effects-vm` en un proceso aparte) y WebP en `sprints/reports/sprint-09/`. Lo aceptado va en `tools/pipeline/spells/known-issues.json` (`match` = gfx, `reason`, `firma`); para comparar con Flash sin ejecutar AS, FFDec exporta los frames de un sprite (`java -Xmx1536m -jar tools/pipeline/vendor/ffdec/ffdec.jar -format sprite:png -selectid <id> -export sprite <dir> <swf>`).
+
+Los tests que leen capturas reales del oráculo (`fixtures/golden/`, `fixtures/scenarios/`) van en ficheros `*.golden.test.ts` y los e2e contra Demonis en `**/e2e/**`: `pnpm check` excluye ambos; se ejecutan con `pnpm test:golden` y `pnpm test:e2e`. El test de cobertura de goldens del sprint 02 forma el proyecto `protocol-golden` y los de transporte y bot el `transport-golden`. La misma lógica se cubre con datos sintéticos en los tests normales.
+| Componente | Vitest + Testing Library | `packages/ui/test` | Comportamiento de los componentes React | No |
+| Visual | Playwright (screenshots) | `apps/desktop/e2e/` (`world-host`) y `tools/world-review` (mapas contra el Flash, `compare`) | Escenas y paneles comparados con capturas aprobadas | Sí (o modo réplica) |
+| E2E bot | Vitest + `tools/bot` | `tools/bot/e2e` | Login → personaje → mapa → mover → pelea, sin UI | **Sí** |
+| E2E app | Playwright `_electron` | `apps/desktop/e2e` | Flujos reales en la app | **Sí** |
+
+## Servidor de pruebas
+
+```bash
+cd ../Demonis
+docker compose up -d          # mariadb (127.0.0.1:3307), login :1135, game :15555
+docker compose logs -f game   # esperar a que el game se registre en el login
+```
+
+- Cuentas: el sprint 01 crea `dctest1`…`dctest8` con un script SQL idempotente
+  (`tools/bot/sql/test-accounts.sql`). La contraseña se guarda en claro en `accounts.pass`
+  (`01-login/.../Password.java:8-19`); todas las cuentas de test usan `dctest`.
+- Personajes: `dctest1` `Dcuno` (MJ), `dctest2` `Dcdos`, `dctest3` `Dctres`, `dctest4` `Dccuatro`,
+  `dctest5` `Dccinco`, `dctest6` `Dcseis`, `dctest7` `Dcsiete`, `dctest8` `Dcocho`
+  (`pnpm bot setup` los crea; pregunta abierta 4 del sprint 04).
+- Cada e2e **deja el mundo como lo encontró**: mismo mapa, sin pelea abierta y con el
+  personaje vivo. El helper `resetCharacter()` (sprint 04) usa los comandos admin del
+  servidor.
+- Los e2e se ejecutan **en serie** (`--pool=forks --poolOptions.forks.singleFork`): el
+  servidor es un recurso compartido.
+
+## Modo réplica (sin servidor)
+
+`tools/bot` y la app aceptan `--replay fixtures/scenarios/<x>.jsonl`. Reproducen los paquetes
+del servidor con sus tiempos y aceptan cualquier envío del cliente, así que sirven para los
+tests visuales en CI sin docker. Es un test de render, no de protocolo.
+
+En la app (sprint 12, T7): `pnpm dev -- --replay fixtures/scenarios/map-7411.jsonl`. `--replay` y
+`--assets <dir>` aceptan `=` o un espacio, y una ruta relativa se resuelve contra el directorio desde
+el que se lanzó la orden (`INIT_CWD`). Un escenario que llega a elegir personaje (`AS<id>`) abre esa
+sesión en el renderer y la lleva al mundo sin pantallas de login; uno de solo login no abre nada.
+`DC_PERF=1` muestra el panel de rendimiento (fps, tiempos de la escena y memoria de vídeo de la
+biblioteca de tiles). Escenarios de un mapa de `fixtures/maps/`:
+`pnpm exec tsx tools/bot/scripts/make-map-scenario.ts <mapa> --bg <fondo> --gdf <celda;frame;interactivo> [--animated <n>]`.
+
+Comparación visual de los mapas con el cliente Flash (sprint 12, T8):
+`pnpm --filter @dc/world-review compare`, con las capturas de `docs/visual-capture.md` en
+`fixtures/visual/flash/maps/` y lo esperado en `fixtures/visual/known-diffs.json`.
+
+Rendimiento del mundo: `pnpm --filter @dc/desktop exec playwright test --project=ui world-perf`
+(ventana real y GPU). El criterio de fps es relativo: la escena tiene que dar al menos el 95 % de los
+fps de la app vacía en la misma ventana, porque el techo lo pone el sistema (en el PC de desarrollo,
+Chromium con ventana da unos 56 fps con una página en negro y un monitor a 74 Hz).
+
+## Reglas para los tests
+
+- Nombre de test = comportamiento: `parses GM player with mount colors`.
+- Nada de `sleep` fijos: usar `waitForPacket(pred, {timeoutMs})` del bot o `expect.poll`.
+- Los tests de pantalla tienen un umbral de diferencia documentado. Las capturas aprobadas
+  solo se actualizan con `--update` y con una justificación en el informe del sprint.
+- Un bug encontrado en el juego real se convierte en un test (golden o escenario) **antes**
+  de corregirlo.
