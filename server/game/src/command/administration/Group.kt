@@ -46,7 +46,7 @@ class Group(val id: Int, val name: String, isPlayerParam: Boolean, commands: Str
         @JvmStatic
         fun reload() {
             groups.clear()
-            Database.getStatics().groupData!!.load(null)
+            Database.getStatics().groupData.load(null)
         }
 
         @JvmStatic

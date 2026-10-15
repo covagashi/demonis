@@ -112,7 +112,7 @@ class PetEntry(var objectId: Long, val template: Int, var lastEatDate: Long, var
             SocketManager.GAME_SEND_Im_PACKET(player, "154")
         }
         SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(player, obj)
-        Database.getStatics().petData!!.update(this)
+        Database.getStatics().petData.update(this)
     }
 
     fun eat(p: Player, min: Int, max: Int, statsID: Int, feed: GameObject) {
@@ -170,8 +170,8 @@ class PetEntry(var objectId: Long, val template: Int, var lastEatDate: Long, var
             obj.txtStat[Constant.STATS_PETS_REPAS] = Integer.toHexString(feed.template.id)
         }
         SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(p, obj)
-        Database.getStatics().objectData!!.update(obj)
-        Database.getStatics().petData!!.update(this)
+        Database.getStatics().objectData.update(obj)
+        Database.getStatics().petData.update(this)
     }
 
     fun eatSouls(p: Player, souls: Map<Int, Int>) {
@@ -230,8 +230,8 @@ class PetEntry(var objectId: Long, val template: Int, var lastEatDate: Long, var
             //System.out.println("Error : " + e.getMessage());
         }
         SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(p, obj)
-        Database.getStatics().objectData!!.update(obj)
-        Database.getStatics().petData!!.update(this)
+        Database.getStatics().objectData.update(obj)
+        Database.getStatics().petData.update(this)
     }
 
     fun updatePets(p: Player, max: Int) {
@@ -276,8 +276,8 @@ class PetEntry(var objectId: Long, val template: Int, var lastEatDate: Long, var
 
         SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(p, obj)
 
-        Database.getStatics().objectData!!.update(obj)
-        Database.getStatics().petData!!.update(this)
+        Database.getStatics().objectData.update(obj)
+        Database.getStatics().petData.update(this)
     }
 
     fun resurrection() {
@@ -292,8 +292,8 @@ class PetEntry(var objectId: Long, val template: Int, var lastEatDate: Long, var
 
         obj.txtStat.remove(Constant.STATS_PETS_PDV)
         obj.txtStat[Constant.STATS_PETS_PDV] = Integer.toHexString(this.pdv)
-        Database.getStatics().objectData!!.update(obj)
-        Database.getStatics().petData!!.update(this)
+        Database.getStatics().objectData.update(obj)
+        Database.getStatics().petData.update(this)
     }
 
     fun restoreLife(p: Player) {
@@ -314,8 +314,8 @@ class PetEntry(var objectId: Long, val template: Int, var lastEatDate: Long, var
         } else {
             return
         }
-        Database.getStatics().objectData!!.update(obj)
-        Database.getStatics().petData!!.update(this)
+        Database.getStatics().objectData.update(obj)
+        Database.getStatics().petData.update(this)
     }
 
     fun giveEpo(p: Player) {
@@ -328,7 +328,7 @@ class PetEntry(var objectId: Long, val template: Int, var lastEatDate: Long, var
         obj.txtStat[Constant.STATS_PETS_EPO] = Integer.toHexString(1)
         SocketManager.GAME_SEND_Im_PACKET(p, "032")
         SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(p, obj)
-        Database.getStatics().petData!!.update(this)
+        Database.getStatics().petData.update(this)
     }
 }
 

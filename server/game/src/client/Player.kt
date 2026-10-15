@@ -92,7 +92,7 @@ class Player {
             return null
         var startMap = Config.INSTANCE.START_MAP
         var startCell = Config.INSTANCE.START_CELL
-        var perso = Player(Database.getStatics().playerData!!.getNextId(), name, -1, sexe, classe, color1, color2, color3, Config.INSTANCE.startKamas, ((Config.INSTANCE.startLevel - 1)), ((Config.INSTANCE.startLevel - 1) * 5), 10000, Config.INSTANCE.startLevel, World.world.getPersoXpMin(Config.INSTANCE.startLevel), 100, ModernClassRegistry.getPlayerGfxId(classe, sexe), (0).toByte(), compte.id, HashMap<Int, Int>(), (1).toByte(), (0).toByte(), (0).toByte(), "*#%!pi$:?", if (startMap != 0) (startMap).toShort() else Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(classe)), if (startCell != 0) startCell else Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(classe)),
+        var perso = Player(Database.getStatics().playerData.getNextId(), name, -1, sexe, classe, color1, color2, color3, Config.INSTANCE.startKamas, ((Config.INSTANCE.startLevel - 1)), ((Config.INSTANCE.startLevel - 1) * 5), 10000, Config.INSTANCE.startLevel, World.world.getPersoXpMin(Config.INSTANCE.startLevel), 100, ModernClassRegistry.getPlayerGfxId(classe, sexe), (0).toByte(), compte.id, HashMap<Int, Int>(), (1).toByte(), (0).toByte(), (0).toByte(), "*#%!pi$:?", if (startMap != 0) (startMap).toShort() else Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(classe)), if (startCell != 0) startCell else Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(classe)),
                 //(6824).toShort(),
                 //224,
                 "", "", 100, "",(if (startMap != 0) (startMap).toShort() else Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(classe))).toString()+ "," + if (startCell != 0) (startCell).toShort() else Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(classe)), "", 0, -1, 0, 0, 0, z, (0).toByte(), 0, "0;0", "",if (Config.INSTANCE.ALL_EMOTE) "0;1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21" else "0", 0, true, "118,0;119,0;123,0;124,0;125,0;126,0", 0, false, "0,0,0,0", (0).toByte(), 0, 0)
@@ -103,7 +103,7 @@ class Player {
             Constant.onLevelUpSpells(perso, a)
         perso._sortsPlaces = Constant.getStartSortsPlaces(classe)
         SocketManager.GAME_SEND_WELCOME(perso)
-        if (!Database.getStatics().playerData!!.add(perso))
+        if (!Database.getStatics().playerData.add(perso))
             return null
         World.world.addPlayer(perso)
         // Starter pack Demonis : independiente de la clave técnica Login/Exchange.
@@ -580,7 +580,7 @@ return (i2).toString()+ "|0"
             if (!stuff.equals("")) {
                 if (stuff[stuff.length - 1] == '|')
                     stuff = stuff.substring(0, stuff.length - 1)
-                Database.getStatics().objectData!!.load(stuff.replace("|", ","))
+                Database.getStatics().objectData.load(stuff.replace("|", ","))
             }
             for (item in java.util.regex.Pattern.compile("\\|").split(stuff)) {
                 if (item.equals(""))
@@ -1035,9 +1035,9 @@ return (i2).toString()+ "|0"
     fun setName(name: String) {
         this.name = name
         this.changeName = false
-        Database.getStatics().playerData!!.updateInfos(this)
+        Database.getStatics().playerData.updateInfos(this)
         if (this.getGuildMember() != null)
-            Database.getDynamics().guildMemberData!!.update(this)
+            Database.getDynamics().guildMemberData.update(this)
     }
 
     fun getGroupe(): Group? {
@@ -1047,7 +1047,7 @@ return (i2).toString()+ "|0"
     fun setGroupe(groupe: Group?, reload: Boolean) {
         this.groupe = groupe
         if (reload)
-            Database.getStatics().playerData!!.updateGroupe(this)
+            Database.getStatics().playerData.updateGroupe(this)
     }
 
     fun isInvisible(): Boolean {
@@ -1211,7 +1211,7 @@ return (i2).toString()+ "|0"
         SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
         SocketManager.GAME_SEND_Ow_PACKET(this)
         SocketManager.GAME_SEND_STATS_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun setBenediction(id: Int) {
@@ -1240,7 +1240,7 @@ return (i2).toString()+ "|0"
         SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
         SocketManager.GAME_SEND_Ow_PACKET(this)
         SocketManager.GAME_SEND_STATS_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun setMalediction(id: Int) {
@@ -1270,7 +1270,7 @@ return (i2).toString()+ "|0"
             SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
             SocketManager.GAME_SEND_Ow_PACKET(this)
             SocketManager.GAME_SEND_STATS_PACKET(this)
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
         }
     }
 
@@ -1294,7 +1294,7 @@ return (i2).toString()+ "|0"
         SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
         SocketManager.GAME_SEND_Ow_PACKET(this)
         SocketManager.GAME_SEND_STATS_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun setCandy(id: Int) {
@@ -1321,7 +1321,7 @@ return (i2).toString()+ "|0"
         World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_Ow_PACKET(this)
         SocketManager.GAME_SEND_STATS_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun calculTurnCandy() {
@@ -1334,7 +1334,7 @@ return (i2).toString()+ "|0"
             } else {
                 SocketManager.GAME_SEND_UPDATE_ITEM(this, obj)
             }
-            Database.getStatics().objectData!!.update(obj)
+            Database.getStatics().objectData.update(obj)
         }
         obj = getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)
         if (obj != null) {
@@ -1345,7 +1345,7 @@ return (i2).toString()+ "|0"
             } else {
                 SocketManager.GAME_SEND_UPDATE_ITEM(this, obj)
             }
-            Database.getStatics().objectData!!.update(obj)
+            Database.getStatics().objectData.update(obj)
         }
         obj = getObjetByPos(Constant.ITEM_POS_BENEDICTION)
         if (obj != null) {
@@ -1356,7 +1356,7 @@ return (i2).toString()+ "|0"
             } else {
                 SocketManager.GAME_SEND_UPDATE_ITEM(this, obj)
             }
-            Database.getStatics().objectData!!.update(obj)
+            Database.getStatics().objectData.update(obj)
         }
         obj = getObjetByPos(Constant.ITEM_POS_MALEDICTION)
         if (obj != null) {
@@ -1376,7 +1376,7 @@ return (i2).toString()+ "|0"
             } else {
                 SocketManager.GAME_SEND_UPDATE_ITEM(this, obj)
             }
-            Database.getStatics().objectData!!.update(obj)
+            Database.getStatics().objectData.update(obj)
         }
         obj = getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)
         if (obj != null) {
@@ -1389,7 +1389,7 @@ return (i2).toString()+ "|0"
             } else {
                 SocketManager.GAME_SEND_UPDATE_ITEM(this, obj)
             }
-            Database.getStatics().objectData!!.update(obj)
+            Database.getStatics().objectData.update(obj)
         }
     }
 
@@ -1402,7 +1402,7 @@ return (i2).toString()+ "|0"
     }
 
     fun getAllTitle(): String? {
-        _allTitle = Database.getStatics().playerData!!.loadTitles(this.getId())
+        _allTitle = Database.getStatics().playerData.loadTitles(this.getId())
         return World.uncheckedCast(_allTitle)
     }
 
@@ -1450,7 +1450,7 @@ return (i2).toString()+ "|0"
             _allTitle = title
         else if (!erreur)
             _allTitle += "," + title
-        Database.getStatics().playerData!!.updateTitles(this.getId(), _allTitle!!)
+        Database.getStatics().playerData.updateTitles(this.getId(), _allTitle!!)
     }
 
     fun setSpells(spells: MutableMap<Int, SpellGrade>) {
@@ -1893,7 +1893,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                 SocketManager.GAME_SEND_Im_PACKET(this, "03;" + spellID)
             }
             if (save)
-                Database.getStatics().playerData!!.update(this)
+                Database.getStatics().playerData.update(this)
             return true
         }
     }
@@ -1922,7 +1922,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         this._sortsPlaces.remove(spell)
         SocketManager.GAME_SEND_SPELL_LIST(this)
         SocketManager.GAME_SEND_STATS_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
         return true
     }
 
@@ -1968,7 +1968,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
 
         addSpellPoint(refunded)
         if (save) {
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
         }
 
         return refunded
@@ -2001,7 +2001,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             SocketManager.GAME_SEND_STATS_PACKET(perso)
         }
         if (save)
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
         return true
     }
 
@@ -2017,7 +2017,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (_spellPts >= AncLevel && World.world.getSort(spellID)!!.getStatsByLevel(AncLevel + 1)!!.reqLevel <= this.getLevel()) {
             if (learnSpell(spellID, AncLevel + 1, true, false, false)) {
                 _spellPts -= AncLevel
-                Database.getStatics().playerData!!.update(this)
+                Database.getStatics().playerData.update(this)
                 return true
             } else {
                 return false
@@ -2049,7 +2049,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         var refund = currentLevel - 1
         this._sorts.put(spellID, previous)
         this._spellPts += refund
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
         return true
     }
 
@@ -2058,7 +2058,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             if (getSortStatBySortIfHas(i.value.spell.spellID) == null)
                 continue
             if (learnSpell(i.value.spell.spellID, i.value.level + 1, true, false, false))
-                Database.getStatics().playerData!!.update(this)
+                Database.getStatics().playerData.update(this)
         }
     }
 
@@ -2074,7 +2074,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             return false
         if (learnSpell(spellID, 1, true, false, false)) {
             _spellPts += Formulas.spellCost(AncLevel)
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
             return true
         } else {
             return false
@@ -2206,7 +2206,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
 
         if (this.fight == null) SocketManager.GAME_SEND_STATS_PACKET(this)
         if (!join)
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
     }
 
     fun isMorph(): Boolean {
@@ -2220,7 +2220,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     fun unsetMorph() {
         this.setGfxId(ModernClassRegistry.getPlayerGfxId(this.getClasse(), this.getSexe()))
         SocketManager.GAME_SEND_ALTER_GM_PACKET(this.curMap!!, this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun unsetFullMorph() {
@@ -2246,7 +2246,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             SocketManager.GAME_SEND_STATS_PACKET(this)
             SocketManager.GAME_SEND_ALTER_GM_PACKET(this.curMap!!, this)
         }
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun parseSpellList(): String {
@@ -2269,7 +2269,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         _sortsPlaces.put(SpellID, Place)
         var source = ModernSpellProgressionPolicy.resolveSourceSpellId(SpellID)
         if (source != null) _modernSourceSpellPlaces.put(source, Place)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun remove_SpellPlace(Place: Char): Boolean {
@@ -2292,7 +2292,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         _sortsPlaces.remove(spellId)
         var source = ModernSpellProgressionPolicy.resolveSourceSpellId(spellId)
         if (source != null) _modernSourceSpellPlaces.put(source, '_')
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
         return true
     }
 
@@ -2367,7 +2367,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     fun removeFromDDB() {
-        Database.getStatics().playerData!!.delete(this)
+        Database.getStatics().playerData.delete(this)
     }
 
     fun OnJoinGame() {
@@ -2447,7 +2447,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         //Cartelería de prismas
         World.world.showPrismes(this)
         //Actualisation en la DB
-        Database.getStatics().accountData!!.updateLastConnection(account!!)
+        Database.getStatics().accountData.updateLastConnection(account!!)
         if (!Config.INSTANCE.startMessage.equals(""))//Si el motd es notifié
             SocketManager.GAME_SEND_MESSAGE(this, Config.INSTANCE.startMessage!!)
         for (`object` in this.objects.values) {
@@ -2492,7 +2492,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if(this.needRestat.toInt() ==1){
             this.Restat_Stats(true)
             this.needRestat = 0
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
             SocketManager.GAME_SEND_MESSAGE(this, "Tras una actualización, tus características han sido reiniciadas. No olvides recolocarlas", "2997F1")
         }
 
@@ -2532,7 +2532,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         synchronized (this) {
             // Recompensa recovery may have committed native XP before a crash. Resume once from the persisted ledger.
             feature.prestige.PrestigeRuntime.reconcile(this)
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
         }
         feature.prestige.PrestigeRuntime.send(this, true)
     }
@@ -2575,7 +2575,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                 client.send(p)
             }
         }
-        Database.getStatics().playerData!!.updateLogged(this.id, 1)
+        Database.getStatics().playerData.updateLogged(this.id, 1)
         this.verifEquiped()
         if (this.needEndFight() == -1) {
             SocketManager.GAME_SEND_MAPDATA(client, this.curMap!!.getId().toInt(), this.curMap!!.getDate(), this.curMap!!.key)
@@ -3183,7 +3183,7 @@ return (1).toString()+ c + 1 + c + 1
             }
         }
         SocketManager.GAME_SEND_STATS_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun isMuted(): Boolean {
@@ -3216,7 +3216,7 @@ return (1).toString()+ c + 1 + c + 1
                     obj.setQuantity(obj.getQuantity() + newObj.getQuantity()) //Se añade QUA objeto a la quantitê de el objeto existant
                     if (isOnline)
                         SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this, obj)
-                    Database.getStatics().objectData!!.update(obj)
+                    Database.getStatics().objectData.update(obj)
                     return false
                 }
             }
@@ -3225,7 +3225,7 @@ return (1).toString()+ c + 1 + c + 1
         if(newObj.getGuid() == -1.toLong())
             newObj.setId()
         objects.put(newObj.getGuid(), newObj)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
         SocketManager.GAME_SEND_OAKO_PACKET(this, newObj)
         return true
     }
@@ -3233,7 +3233,7 @@ return (1).toString()+ c + 1 + c + 1
     @Synchronized
         fun addObjet(newObj: GameObject) {
         objects.put(newObj.getGuid(), newObj)
-        Database.getStatics().playerData!!.updateInventory(this)
+        Database.getStatics().playerData.updateInventory(this)
         SocketManager.GAME_SEND_OAKO_PACKET(this, newObj)
     }
 
@@ -3314,7 +3314,7 @@ return (1).toString()+ c + 1 + c + 1
         {
             objects.remove(guid)
             World.world.removeGameObject(guid)
-            Database.getStatics().objectData!!.delete(guid)
+            Database.getStatics().objectData.delete(guid)
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
         } else
         //Se queda de objetos después la venta
@@ -3454,7 +3454,7 @@ return (1).toString()+ c + 1 + c + 1
             for (i in (antNivel-1) until antNivel)
                 total += i
             _spellPts += total
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
             SocketManager.GAME_SEND_STATS_PACKET(this)
             SocketManager.GAME_SEND_SPELL_LIST(this)
             return true
@@ -3585,7 +3585,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         }
 
         if (this.getAccount() == null)
-            Database.getStatics().accountData!!.load(this.getAccID())
+            Database.getStatics().accountData.load(this.getAccID())
         if (this.getAccount() == null) {
             if (Logging.USE_LOG) {
                 Logging.getInstance().write("BanFail", "La cuenta del jugador no ha sido encontrada para ban UseFaille")
@@ -3594,7 +3594,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         }
 
         this.getAccount().banned = true
-        Database.getStatics().accountData!!.updateBannedTime(this.getAccount(), (System.currentTimeMillis() + 86400000) * days)
+        Database.getStatics().accountData.updateBannedTime(this.getAccount(), (System.currentTimeMillis() + 86400000) * days)
         if (this.getGameClient() != null)
             this.getGameClient().kick()
     }
@@ -4065,7 +4065,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         cancelHarvest()
         this.curMap = World.world.getMap(newMapID)
         this.curCell = World.world.getMap(newMapID)!!.getCase(newCellID)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun teleportLaby(newMapID: Short, newCellID: Int) {
@@ -4346,7 +4346,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         if (getParty() != null)
             getParty()?.leave(this)
         resetVars()
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
         set_isClone(true)
         World.world.unloadPerso(this.getId())
     }
@@ -4371,7 +4371,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         }
 
         var cost = this.getBankCost()
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
         if (cost > 0) {
             var kamas = this.getKamas()
             var remaining = kamas - cost
@@ -4454,7 +4454,7 @@ return (GameServer.getClients().size).toString()+ ""
         }
         else{
             account!!.bankKamas = i
-            Database.getDynamics().bankData!!.update(account!!)
+            Database.getDynamics().bankData.update(account!!)
         }
     }
 
@@ -4569,8 +4569,8 @@ return (GameServer.getClients().size).toString()+ ""
             }
         }
         SocketManager.GAME_SEND_Ow_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
-        Database.getDynamics().bankData!!.update(account!!)
+        Database.getStatics().playerData.update(this)
+        Database.getDynamics().bankData.update(account!!)
         }
     }
 
@@ -4652,8 +4652,8 @@ return (GameServer.getClients().size).toString()+ ""
         }
 
         SocketManager.GAME_SEND_Ow_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
-        Database.getDynamics().bankData!!.update(account!!)
+        Database.getStatics().playerData.update(this)
+        Database.getDynamics().bankData.update(account!!)
         }
     }
 
@@ -4940,6 +4940,7 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun toogleOnMount() {
+        val _mount = this._mount ?: return
         if (_mount == null || this.isMorph() || this.getLevel() < 60)
             return
         if (Config.INSTANCE.subscription) {
@@ -4952,20 +4953,20 @@ return (GameServer.getClients().size).toString()+ ""
             SocketManager.GAME_SEND_Im_PACKET(this, "1117")
             return
         }
-        if (!_onMount && _mount!!.isMontable() == 0) {
+        if (!_onMount && _mount.isMontable() == 0) {
             SocketManager.GAME_SEND_Re_PACKET(this, "Er", null)
             return
         }
 
-        if (!_onMount && _mount!!.getEnergy() < Formulas.calculEnergieLooseForToogleMount(_mount!!.getFatigue())) {
+        if (!_onMount && _mount.getEnergy() < Formulas.calculEnergieLooseForToogleMount(_mount.getFatigue())) {
             SocketManager.GAME_SEND_Im_PACKET(this, "1113")
             return
         }
 
         if (!_onMount) {
-            var EnergyoLose = _mount!!.getEnergy()
-                    - Formulas.calculEnergieLooseForToogleMount(_mount!!.getFatigue())
-            _mount!!.setEnergy(EnergyoLose)
+            var EnergyoLose = _mount.getEnergy()
+                    - Formulas.calculEnergieLooseForToogleMount(_mount.getFatigue())
+            _mount.setEnergy(EnergyoLose)
         }
 
         _onMount = !_onMount
@@ -4975,8 +4976,8 @@ return (GameServer.getClients().size).toString()+ ""
             SocketManager.GAME_SEND_OBJET_MOVE_PACKET(this, obj)
         }
 
-        if (_mount!!.getEnergy() <= 0) {
-            _mount!!.setEnergy(0)
+        if (_mount.getEnergy() <= 0) {
+            _mount.setEnergy(0)
             SocketManager.GAME_SEND_Im_PACKET(this, "1114")
             return
         }
@@ -4990,10 +4991,10 @@ return (GameServer.getClients().size).toString()+ ""
         } else {
             SocketManager.GAME_SEND_ALTER_GM_PACKET(curMap!!, this)
         }
-        SocketManager.GAME_SEND_Re_PACKET(this, "+", _mount!!)
+        SocketManager.GAME_SEND_Re_PACKET(this, "+", _mount)
         SocketManager.GAME_SEND_Rr_PACKET(this,if (_onMount) "+" else "-")
         SocketManager.GAME_SEND_STATS_PACKET(this)
-        if(_mount!!.getColor()==92)SocketManager.GAME_SEND_SPELL_LIST(this)
+        if(_mount.getColor()==92)SocketManager.GAME_SEND_SPELL_LIST(this)
     }
 
     fun getMountXpGive(): Int {
@@ -5063,7 +5064,7 @@ return (GameServer.getClients().size).toString()+ ""
         SocketManager.GAME_SEND_ZC_PACKET(this, i)
         SocketManager.GAME_SEND_STATS_PACKET(this)
         if (getGuild() != null)
-            Database.getDynamics().guildMemberData!!.update(this)
+            Database.getDynamics().guildMemberData.update(this)
     }
 
     fun getDeshonor(): Int {
@@ -5106,13 +5107,13 @@ return (GameServer.getClients().size).toString()+ ""
             '+' -> {
                 setShowWings(true)
                 SocketManager.GAME_SEND_ALTER_GM_PACKET(this.curMap!!, this)
-                Database.getStatics().playerData!!.update(this)
+                Database.getStatics().playerData.update(this)
                 }
             '-' -> {
                 setShowWings(false)
                 _honor -= hloose
                 SocketManager.GAME_SEND_ALTER_GM_PACKET(this.curMap!!, this)
-                Database.getStatics().playerData!!.update(this)
+                Database.getStatics().playerData.update(this)
             }
         }
         SocketManager.GAME_SEND_STATS_PACKET(this)
@@ -5232,7 +5233,7 @@ return (GameServer.getClients().size).toString()+ ""
         if (!_zaaps.contains(mapId)) {
             _zaaps.add(mapId)
             SocketManager.GAME_SEND_Im_PACKET(this, "024")
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
         }
     }
 
@@ -5844,7 +5845,7 @@ return (GameServer.getClients().size).toString()+ ""
 
     fun setWife(id: Int) {
         this.wife = id
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun get_wife_friendlist(): String {
@@ -5916,7 +5917,7 @@ return (curMap!!.getId()).toString()+ "|" + this.getLevel() + "|" + f
         if (isOnline())
             SocketManager.GAME_SEND_Im_PACKET(this, "047;" + World.world.getPlayer(wife)!!.getName())
         wife = 0
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun getWife(): Int {
@@ -6010,7 +6011,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun revive() {
-        var revive = Database.getStatics().playerData!!.canRevive(this)
+        var revive = Database.getStatics().playerData.canRevive(this)
         if(revive.toInt() == 1) {
             this.curMap = World.world.getMap(7411.toShort())
             this.curCell = World.world.getMap((7411).toShort())!!.getCase(311)
@@ -6050,7 +6051,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         this.setCanAggro(true)
         this.setAway(false)
         this.setSpeed(0)
-        Database.getStatics().playerData!!.setRevive(this)
+        Database.getStatics().playerData.setRevive(this)
     }
 
     /** Fin heroic **/
@@ -6259,7 +6260,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             }
         }
         SocketManager.GAME_SEND_Ow_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     private fun getSimilarStoreItem(exGameObject: GameObject): GameObject? {
@@ -6308,7 +6309,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             }
         }
         SocketManager.GAME_SEND_Ow_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun removeStoreItem(guid: Int) {
@@ -6473,7 +6474,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 }
             }
         }
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun leaveEnnemyFactionAndPay(perso: Player) {
@@ -6613,7 +6614,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 }
             }
         }
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
         SocketManager.GAME_SEND_STATS_PACKET(perso)
     }
 
@@ -6716,7 +6717,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             setSpeed(-40)
         }
         teleportWithoutBlocked(mapID.toShort(), cellID)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun parsecolortomount(): String {
@@ -6850,9 +6851,9 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 getCurMap().RemoveNpc(collector.id)
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(getCurMap(), collector.id.toLong())
                 collector.delCollector(collector.id)
-                Database.getDynamics().collectorData!!.delete(collector.id)
+                Database.getDynamics().collectorData.delete(collector.id)
             }
-            Database.getStatics().playerData!!.update(getAccount().currentPlayer!!)
+            Database.getStatics().playerData.update(getAccount().currentPlayer!!)
             SocketManager.GAME_SEND_EV_PACKET(getGameClient())
             setAway(false)
         }, 5, TimeUnit.MINUTES)
@@ -6864,7 +6865,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
     fun setTimeTaverne(timeTaverne: Long) {
         this.timeTaverne = timeTaverne
-        Database.getStatics().playerData!!.updateTimeTaverne(this)
+        Database.getStatics().playerData.updateTimeTaverne(this)
     }
 
     fun getGameAction(): GameAction {
@@ -7171,7 +7172,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             }
             _capital -= cout
             SocketManager.GAME_SEND_STATS_PACKET(this)
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
         }
     }
 
@@ -7214,7 +7215,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         if (statID == EffectConstant.STATS_ADD_VITA) refreshLife(true)
         if (mod) {
             SocketManager.GAME_SEND_STATS_PACKET(this)
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
         }
     }
 
@@ -7266,7 +7267,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             return
         }
 
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
         parseSpells(parseSpellToDB())
         for (id in _sorts.keys) {
             var AncLevel = getSortStatBySortIfHas(id)!!.level
@@ -7326,7 +7327,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
         //if (this.fight == null) SocketManager.GAME_SEND_STATS_PACKET(this)
         //parseSpells(parseSpellToDB())
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun changeClasse(clase: Int): Boolean {
@@ -7409,8 +7410,8 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         }
         SocketManager.GAME_SEND_STATS_PACKET(this)
         refreshToMap()
-        Database.getStatics().playerData!!.updateInfos(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.updateInfos(this)
+        Database.getStatics().playerData.update(this)
         this.sendMessage("Guardado del Personaje terminado")
         this.sendMessage("¡Bravo! has cambiado de clase")
         this.getGameClient().kick()
@@ -7492,7 +7493,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         this.color1 = color1
         this.color2 = color2
         this.color3 = color3
-        Database.getStatics().playerData!!.UPDATE_PLAYER_COLORS(this)
+        Database.getStatics().playerData.UPDATE_PLAYER_COLORS(this)
     }
 
     fun changePlayerName(packet: String) {
@@ -7558,7 +7559,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         //this.equipItem(obj)
         SocketManager.GAME_SEND_Ow_PACKET(this)
         SocketManager.GAME_SEND_STATS_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
         //SocketManager.GAME_SEND_ASK(this.getGameClient(), this)
     }
 
@@ -7570,7 +7571,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         //this.getGameClient().onMovementItemClass(obj, Constant.ITEM_POS_TONIQUE_EQUILIBRAGE)
         SocketManager.GAME_SEND_Ow_PACKET(this)
         SocketManager.GAME_SEND_STATS_PACKET(this)
-        Database.getStatics().playerData!!.update(this)
+        Database.getStatics().playerData.update(this)
     }
 
     fun removeAllsToniques() {
@@ -7588,7 +7589,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             this.deleteItem(obj.getGuid())
             SocketManager.GAME_SEND_Im_PACKET(this, "022;" + 1 + "~" + obj.getTemplate().getId())
             SocketManager.GAME_SEND_STATS_PACKET(this)
-            Database.getStatics().playerData!!.update(this)
+            Database.getStatics().playerData.update(this)
             //SocketManager.GAME_SEND_ASK(this.getGameClient(), this)
         }
     }

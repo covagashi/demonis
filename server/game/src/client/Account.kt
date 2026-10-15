@@ -37,7 +37,7 @@ class Account(guid: Int, name: String, pseudo: String,
         get() = _oldpoints
         set(i) {
             _oldpoints = i
-            Database.getStatics().accountData!!.updatePoints(id, _oldpoints)
+            Database.getStatics().accountData.updatePoints(id, _oldpoints)
         }
     private var _muteTime: Long = muteTime
     private var _mutePseudo: String? = mutePseudo
@@ -89,9 +89,9 @@ class Account(guid: Int, name: String, pseudo: String,
             }
         }
         //Carga de la banco
-        val bank = Database.getDynamics().bankData!!.get(guid)
+        val bank = Database.getDynamics().bankData.get(guid)
         if (bank == null) {
-            Database.getDynamics().bankData!!.add(guid)
+            Database.getDynamics().bankData.add(guid)
         } else {
             this._bankKamas = bank.javaSplit("@")[0].toLong()
             var allItem = ""
@@ -109,8 +109,8 @@ class Account(guid: Int, name: String, pseudo: String,
                 }
             }
         }
-        if (!Database.getDynamics().giftData!!.existByAccount(guid))
-            Database.getDynamics().giftData!!.create(guid)
+        if (!Database.getDynamics().giftData.existByAccount(guid))
+            Database.getDynamics().giftData.create(guid)
     }
 
 
@@ -142,7 +142,7 @@ class Account(guid: Int, name: String, pseudo: String,
         get() {
             if (accountweb == null && Config.INSTANCE.AZURIOM) {
                 try {
-                    Database.getSites().accountWebData!!.loadWebAccountFromGameAccount(this)
+                    Database.getSites().accountWebData.loadWebAccountFromGameAccount(this)
                 } catch (e: Exception) {
                     // Log and handle the excepción appropriately
                     e.printStackTrace()
@@ -160,7 +160,7 @@ class Account(guid: Int, name: String, pseudo: String,
         if (minutes <= 0) return
         _muteTime = System.currentTimeMillis() + minutes * 60000
         _mutePseudo = pseudo
-        Database.getStatics().accountData!!.update(this)
+        Database.getStatics().accountData.update(this)
         if (this.currentPlayer != null) this.currentPlayer!!.send("Im117;" + pseudo + "~" + minutes)
     }
 
@@ -168,7 +168,7 @@ class Account(guid: Int, name: String, pseudo: String,
         if (_muteTime == 0L) return
         _muteTime = 0
         _mutePseudo = ""
-        Database.getStatics().accountData!!.update(this)
+        Database.getStatics().accountData.update(this)
     }
 
     fun isMuted(): Boolean {
@@ -178,7 +178,7 @@ class Account(guid: Int, name: String, pseudo: String,
             return true
         _muteTime = 0
         _mutePseudo = ""
-        Database.getStatics().accountData!!.update(this)
+        Database.getStatics().accountData.update(this)
         return false
     }
 
@@ -217,7 +217,7 @@ class Account(guid: Int, name: String, pseudo: String,
         @Synchronized set(i) {
             feature.hdv.HdvSaleRuntime.requireBankAvailable(this)
             _bankKamas = i
-            Database.getDynamics().bankData!!.update(this)
+            Database.getDynamics().bankData.update(this)
         }
 
     @Synchronized
@@ -252,7 +252,7 @@ class Account(guid: Int, name: String, pseudo: String,
 
     fun setState(state: Int) {
         this.state = state.toByte()
-        Database.getStatics().accountData!!.update(this)
+        Database.getStatics().accountData.update(this)
     }
 
     fun getState(): Byte {
@@ -260,7 +260,7 @@ class Account(guid: Int, name: String, pseudo: String,
     }
 
     fun setSubscribe() {
-        this.subscriber = Database.getStatics().accountData!!.getSubscribe(this.id)
+        this.subscriber = Database.getStatics().accountData.getSubscribe(this.id)
     }
 
     fun getSubscribeRemaining(): Long {
@@ -345,7 +345,7 @@ class Account(guid: Int, name: String, pseudo: String,
         if (!this.friends.contains(id)) {
             this.friends.add(id)
             SocketManager.GAME_SEND_FA_PACKET(this.currentPlayer!!, "K" + account.pseudo + player.parseToFriendList(id))
-            Database.getStatics().accountData!!.update(this)
+            Database.getStatics().accountData.update(this)
         } else {
             SocketManager.GAME_SEND_FA_PACKET(this.currentPlayer!!, "Ea")
         }
@@ -357,7 +357,7 @@ class Account(guid: Int, name: String, pseudo: String,
             while (iterator.hasNext())
                 if (iterator.next() == id)
                     iterator.remove()
-            Database.getStatics().accountData!!.update(this)
+            Database.getStatics().accountData.update(this)
         }
         SocketManager.GAME_SEND_FD_PACKET(this.currentPlayer!!, "K")
     }
@@ -405,7 +405,7 @@ class Account(guid: Int, name: String, pseudo: String,
             this.enemys.add(guid)
             val Pr = World.world.getPlayerByName(packet)
             SocketManager.GAME_SEND_ADD_ENEMY(this.currentPlayer!!, Pr!!)
-            Database.getStatics().accountData!!.update(this)
+            Database.getStatics().accountData.update(this)
         } else
             SocketManager.GAME_SEND_iAEA_PACKET(this.currentPlayer!!)
     }
@@ -416,7 +416,7 @@ class Account(guid: Int, name: String, pseudo: String,
             while (iterator.hasNext())
                 if (iterator.next() == id)
                     iterator.remove()
-            Database.getStatics().accountData!!.update(this)
+            Database.getStatics().accountData.update(this)
         }
         SocketManager.GAME_SEND_iD_COMMANDE(this.currentPlayer!!, "K")
     }
@@ -500,10 +500,10 @@ class Account(guid: Int, name: String, pseudo: String,
         } else {
             this.currentPlayer!!.addObjet(obj)       // Se añade el objeto al jugador
         }
-        Database.getDynamics().hdvObjectData!!.delete(entry.gameObject!!.guid)
+        Database.getDynamics().hdvObjectData.delete(entry.gameObject!!.guid)
         World.world.getHdv(hdvID)?.delEntry(entry)//Quita el objeto de el HDV
 
-        Database.getStatics().playerData!!.update(this.currentPlayer!!)
+        Database.getStatics().playerData.update(this.currentPlayer!!)
         return true
     }
 
@@ -552,20 +552,20 @@ class Account(guid: Int, name: String, pseudo: String,
 
     fun disconnect(player: Player) {
         if (this.gameClient != null) this.gameClient!!.cancelHarvest()
-        Database.getStatics().accountData!!.setLogged(this.id, 0)
-        Database.getStatics().playerData!!.updateAllLogged(this.id, 0)
-        Database.getStatics().playerData!!.update(player)
+        Database.getStatics().accountData.setLogged(this.id, 0)
+        Database.getStatics().playerData.updateAllLogged(this.id, 0)
+        Database.getStatics().playerData.update(player)
 
         if (player.getExchangeAction() != null)
             GameClient.leaveExchange(player)
         if (player.getParty() != null)
             player.getParty()!!.leave(player)
         if (player.getMount() != null)
-            Database.getStatics().mountData!!.update(player.getMount()!!)
+            Database.getStatics().mountData.update(player.getMount()!!)
 
         if (player.getFight() != null) {
             if (player.getFight().playerDisconnect(player, false)) {
-                Database.getStatics().playerData!!.update(player)
+                Database.getStatics().playerData.update(player)
                 return
             }
         } else {
@@ -601,11 +601,11 @@ class Account(guid: Int, name: String, pseudo: String,
         this.currentIp = ""
 
         for (character in this.players.values)
-            Database.getStatics().playerData!!.update(character)
+            Database.getStatics().playerData.update(character)
 
         player.resetVars()
         this.resetAllChars()
-        Database.getStatics().accountData!!.update(this)
+        Database.getStatics().accountData.update(this)
         World.world.logger.info("El jugador " + player.getName() + " se ha desconectado.")
     }
 

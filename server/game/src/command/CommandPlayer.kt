@@ -449,7 +449,7 @@ class CommandPlayer {
                                 (-entry.value).toString() + "~" + entry.key.getTemplate().getId())
                     }
                     player.setKamas(player.getKamas() + kamastoGive)
-                    Database.getStatics().playerData!!.update(player)
+                    Database.getStatics().playerData.update(player)
                     SocketManager.GAME_SEND_STATS_PACKET(player)
                     SocketManager.GAME_SEND_MESSAGE(player, "¡Tu inventario ha sido vaciado! ¡Has ganado $kamastoGive kamas!")
 
@@ -894,7 +894,7 @@ class CommandPlayer {
                     player.teleport(10295.toShort(), 340)
                     return true
                 } else if (command(msg, "save")) {
-                    Database.getStatics().playerData!!.update(player)
+                    Database.getStatics().playerData.update(player)
                     val message = "Guardado del inventario terminado"
                     SocketManager.GAME_SEND_MESSAGE(player, message)
                     return true
@@ -1134,7 +1134,7 @@ class CommandPlayer {
                             } else {
                                 player.getAccount().oldpoints = points
                             }
-                            Database.getStatics().accountData!!.update(player.getAccount())
+                            Database.getStatics().accountData.update(player.getAccount())
                             player.sendMessage("¡Ahora eres VIP! Te quedan <b>" + player.getAccount().webAccount!!.getPoints() + "</b> tras esta compra")
                         }
                     } else {

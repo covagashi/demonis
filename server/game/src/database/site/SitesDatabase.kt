@@ -12,15 +12,15 @@ import org.slf4j.LoggerFactory
 
 class SitesDatabase {
     //connection
-    var dataSource: HikariDataSource? = null
+    lateinit var dataSource: HikariDataSource
         private set
 
     //data
-    var accountWebData: AccountWebData? = null
+    lateinit var accountWebData: AccountWebData
         private set
 
     private fun initializeData() {
-        this.accountWebData = AccountWebData(this.dataSource!!)
+        this.accountWebData = AccountWebData(this.dataSource)
 
     }
 
@@ -42,7 +42,7 @@ class SitesDatabase {
 
             this.dataSource = HikariDataSource(config)
 
-            if (!Database.tryConnection(this.dataSource!!)) {
+            if (!Database.tryConnection(this.dataSource)) {
                 logger.error("Verifica tu usuario, contraseña y conexión a la base de datos")
                 Main.INSTANCE.stop("intento de conexión de site fallido")
                 return false

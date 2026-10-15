@@ -54,7 +54,7 @@ open class GameObject {
                     quantity = 99999
                 }
                 _quantity = quantity
-                Database.getStatics().objectData!!.update(this)
+                Database.getStatics().objectData.update(this)
                 this.setModification()
             }
         }
@@ -69,7 +69,7 @@ open class GameObject {
             feature.frigost.quests.QuestPersistenceFence.nativeWrite().use {
                 if (!feature.frigost.quests.QuestPersistenceFence.objectAllowed(this.guid, this) && !feature.maging.ModernFmRuntime.allowMemoryMutation(this)) throw IllegalStateException("Object reconciliation pending")
                 _position = position
-                Database.getStatics().objectData!!.update(this)
+                Database.getStatics().objectData.update(this)
                 this.setModification()
             }
         }
@@ -231,7 +231,7 @@ open class GameObject {
     }
 
     fun setId(): Long {
-        this.guid = Database.getStatics().objectData!!.getNextId()
+        this.guid = Database.getStatics().objectData.getNextId()
         return this.getGuid()
     }
 
@@ -601,7 +601,7 @@ open class GameObject {
 
         if (save) {
             this.setModification()
-            Database.getStatics().objectData!!.update(this)
+            Database.getStatics().objectData.update(this)
         }
     }
 
@@ -678,7 +678,7 @@ open class GameObject {
 
     fun setTemplate(Tid: Int) {
         this.template = World.world.getObjTemplate(Tid)!!
-        Database.getStatics().objectData!!.update(this)
+        Database.getStatics().objectData.update(this)
         this.setModification()
     }
 
@@ -769,14 +769,14 @@ open class GameObject {
         this.getTxtStat().put(Constant.STATS_OWNER_1, player.getName())
         SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(player, this)
         this.setModification()
-        Database.getStatics().objectData!!.update(this)
+        Database.getStatics().objectData.update(this)
     }
 
     fun dettachToPlayer(player: Player) {
         this.getTxtStat().remove(Constant.STATS_OWNER_1)
         SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(player, this)
         this.setModification()
-        Database.getStatics().objectData!!.update(this)
+        Database.getStatics().objectData.update(this)
     }
 
     fun isAttach(): Boolean {
@@ -1967,8 +1967,8 @@ open class GameObject {
             when (obj.getTemplate().getType()) {
                 Constant.ITEM_TYPE_PIERRE_AME_PLEINE_ARCHI,
                 Constant.ITEM_TYPE_PIERRE_AME_PLEINE,
-                Constant.ITEM_TYPE_PIERRE_AME_PLEINE_BOSS -> ob = SoulStone(Database.getStatics().objectData!!.getNextId(), qua, obj.getTemplate().getId(), Constant.ITEM_POS_NO_EQUIPED, obj.parseStatsString())
-                else -> ob = GameObject(Database.getStatics().objectData!!.getNextId(), obj.getTemplate().getId(), qua, Constant.ITEM_POS_NO_EQUIPED, newStats, statsCAC, obj.getSoulStat(), statsTXT, obj.getPuit(), obj.getRarity(), obj.getMimibiote())
+                Constant.ITEM_TYPE_PIERRE_AME_PLEINE_BOSS -> ob = SoulStone(Database.getStatics().objectData.getNextId(), qua, obj.getTemplate().getId(), Constant.ITEM_POS_NO_EQUIPED, obj.parseStatsString())
+                else -> ob = GameObject(Database.getStatics().objectData.getNextId(), obj.getTemplate().getId(), qua, Constant.ITEM_POS_NO_EQUIPED, newStats, statsCAC, obj.getSoulStat(), statsTXT, obj.getPuit(), obj.getRarity(), obj.getMimibiote())
             }
             ob.modification = 0
             return ob

@@ -91,8 +91,8 @@ class GuildMember(val player: Player, val guild: Guild, rank: Int, xpGave: Long,
             this.parseIntToRight(right)
         this.rights = right
 
-        Database.getDynamics().guildMemberData!!.update(perso)
-        Database.getDynamics().guildMemberData!!.update(this.player)
+        Database.getDynamics().guildMemberData.update(perso)
+        Database.getDynamics().guildMemberData.update(this.player)
     }
 
 

@@ -88,14 +88,14 @@ class GameServer private constructor() {
         this.kickAll(false)
         WorldSave.cast(0)
         this.setState(0)
-        Database.getStatics().serverData!!.loggedZero()
+        Database.getStatics().serverData.loggedZero()
     }
 
     fun openServerForPlayers() {
         this.kickAll(false)
         WorldSave.cast(0)
         this.setState(1)
-        Database.getStatics().serverData!!.loggedZero()
+        Database.getStatics().serverData.loggedZero()
     }
 
     fun kickAll(kickGm: Boolean) {
@@ -103,7 +103,7 @@ class GameServer private constructor() {
             if (player != null && player.getGameClient() != null) {
                 if (player.getGroupe()?.isPlayer() == false && kickGm)
                     continue
-                Database.getStatics().playerData!!.update(player)
+                Database.getStatics().playerData.update(player)
                 player.send("M04")
                 player.getGameClient().kick()
             }

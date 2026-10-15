@@ -243,7 +243,7 @@ class Monster {
             val statsInfoBase = s[6]
             val statsAction = s[5]
             val statInit = s[7]
-            Database.getDynamics().monsterData!!.updateMonsterStats(id, statsStringBase, s[1], s[2], split[3], split[4], statsInfoBase, statsAction, statInit)
+            Database.getDynamics().monsterData.updateMonsterStats(id, statsStringBase, s[1], s[2], split[3], split[4], statsInfoBase, statsAction, statInit)
             return true
         } catch (ignored: Exception) {
         }

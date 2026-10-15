@@ -33,7 +33,7 @@ class Guild {
     val delayCollectors = HashMap<Short, Long>()
 
     constructor(name: String, emblem: String) {
-        this.id = Database.getStatics().guildData!!.getNextId()
+        this.id = Database.getStatics().guildData.getNextId()
         this.name = name
         this.emblem = emblem
         this.lvl = 1
@@ -149,7 +149,7 @@ class Guild {
     fun getMember(id: Int): GuildMember? {
         val guildMember = this.memberMap[id]
         if (guildMember == null)
-            Database.getDynamics().guildMemberData!!.load(id)
+            Database.getDynamics().guildMemberData.load(id)
         return if (this.memberMap[id] == null) this.memberMap[id] else guildMember
     }
 
@@ -157,10 +157,10 @@ class Guild {
         val house = World.world.houseManager.getHouseByPerso(player)
         if (house != null)
             if (World.world.houseManager.houseOnGuild(this.id) > 0)
-                Database.getDynamics().houseData!!.updateGuild(house, 0, 0)
+                Database.getDynamics().houseData.updateGuild(house, 0, 0)
 
         this.memberMap.remove(player.id)
-        Database.getDynamics().guildMemberData!!.delete(player.id)
+        Database.getDynamics().guildMemberData.delete(player.id)
     }
 
     fun addXp(xp: Long) {

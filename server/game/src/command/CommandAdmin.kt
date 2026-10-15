@@ -200,10 +200,10 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     perso!!.getGameClient().kick()
                 perso!!.setOnline(false)
                 perso!!.resetVars()
-                Database.getStatics().playerData!!.update(perso!!)
+                Database.getStatics().playerData.update(perso!!)
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(perso!!.getCurMap(), perso!!.getId().toLong())
                 World.world.unloadPerso(perso!!)
-                Database.getStatics().playerData!!.load(perso!!.getId())
+                Database.getStatics().playerData.load(perso!!.getId())
                 World.world.ReassignAccountToChar(perso!!.getAccount())
                 var str = "El jugador " + perso!!.getName() + " a ete reinitialise de ces variables."
                 this.sendMessage(str)
@@ -888,14 +888,14 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 return
             }
             if (player.getAccount() == null)
-                Database.getStatics().accountData!!.load(player.getAccID())
+                Database.getStatics().accountData.load(player.getAccID())
             if (player.getAccount() == null) {
                 this.sendErrorMessage("No se ha encontrado la cuenta del jugador, contacta con un supervisor.")
                 return
             }
 
             player.getAccount().banned = true
-            Database.getStatics().accountData!!.updateBannedTime(player.getAccount(), System.currentTimeMillis() + 86400000 * days)
+            Database.getStatics().accountData.updateBannedTime(player.getAccount(), System.currentTimeMillis() + 86400000 * days)
             if (player.getFight() == null) {
                 if (player.getGameClient() != null)
                     player.getGameClient().kick()
@@ -923,7 +923,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 if (!account.name.equals(A, ignoreCase = true))
                     continue
                 account.banned = true
-                Database.getStatics().accountData!!.update(account)
+                Database.getStatics().accountData.update(account)
                 mess = "Has baneado la cuenta " + A
                 var p = account.currentPlayer
                 if (p != null) {
@@ -959,7 +959,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     continue
                 if (player.getId() == ID) {
                     if (player.getAccount() == null)
-                        Database.getStatics().accountData!!.load(player.getAccID())
+                        Database.getStatics().accountData.load(player.getAccID())
                     if (player.getAccount() == null) {
                         this.sendMessage("El personaje no tiene cuenta.")
                         if (player.getGameClient() != null)
@@ -967,7 +967,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                         return
                     }
                     player.getAccount().banned = true
-                    Database.getStatics().accountData!!.update(player.getAccount())
+                    Database.getStatics().accountData.update(player.getAccount())
                     if (player.getFight() == null) {
                         if (player.getGameClient() != null)
                             player.getGameClient().kick()
@@ -999,7 +999,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 if (!a.lastIP.equals(IP, ignoreCase = true))
                     continue
                 a.banned = true
-                Database.getStatics().accountData!!.update(a)
+                Database.getStatics().accountData.update(a)
                 this.sendMessage("La cuenta " + a.name!! + " a ete banni.")
                 if (a.isOnline()) {
                     var gc = a.gameClient
@@ -1010,7 +1010,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 }
             }
             ExchangeClient.INSTANCE!!.send("SB" + IP)
-            if (Database.getStatics().banIpData!!.add(IP))
+            if (Database.getStatics().banIpData.add(IP))
                 this.sendMessage("La IP " + IP + " a ete banni.")
             return
         } else if (command.equals("BANIP", ignoreCase = true))
@@ -1031,8 +1031,8 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 this.sendMessage("La IP es inválida.")
                 return
             }
-            Database.getStatics().banIpData!!.delete(IP)
-            Database.getStatics().banIpData!!.add(IP)
+            Database.getStatics().banIpData.delete(IP)
+            Database.getStatics().banIpData.add(IP)
             for (entry in World.world.getAccountsByIp(IP).entries) {
                 var a = entry.value
                 if (a == null)
@@ -1040,7 +1040,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 if (!a.lastIP.equals(IP, ignoreCase = true))
                     continue
                 a.banned = true
-                Database.getStatics().accountData!!.update(a)
+                Database.getStatics().accountData.update(a)
                 this.sendMessage("La cuenta " + a.name!! + " a ete banni.")
                 if (a.isOnline()) {
                     var gc = a.gameClient
@@ -1051,7 +1051,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 }
             }
             ExchangeClient.INSTANCE!!.send("SB" + IP)
-            if (Database.getStatics().banIpData!!.add(IP))
+            if (Database.getStatics().banIpData.add(IP))
                 this.sendMessage("La IP " + IP + " a ete banni.")
             return
         } else if (command.equals("SHOWITEM", ignoreCase = true))
@@ -1280,7 +1280,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             for (sg in target!!.sortsStats.values) {
                sg.setTypeSwitchSpellEffects()
             }
-            Database.getDynamics().spellData!!.updateType(target)
+            Database.getDynamics().spellData.updateType(target)
             return
         }
         else if (command.equals("ERASEMAP", ignoreCase = true))
@@ -1624,7 +1624,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 return
             perso.unlearnJob(jobStats.id)
             SocketManager.GAME_SEND_STATS_PACKET(perso)
-            Database.getStatics().playerData!!.update(perso)
+            Database.getStatics().playerData.update(perso)
             SocketManager.GAME_SEND_MESSAGE(perso, "Acabas de desaprender un oficio, por favor reconéctate.")
             this.sendMessage("Has eliminado el oficio " + job + " en el personaje " + perso.getName() + ".")
             return
@@ -1644,7 +1644,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             }
 
             this.getPlayer().getCurCell()!!.addOnCellStopAction(0, args, "-1", uncheckedCast<GameMap>(null))
-            var success = Database.getDynamics().scriptedCellData!!.update(this.getPlayer().getCurMap().getId().toInt(), this.getPlayer().getCurCell()!!.getId(), 0, 1, args, "-1")
+            var success = Database.getDynamics().scriptedCellData.update(this.getPlayer().getCurMap().getId().toInt(), this.getPlayer().getCurCell()!!.getId(), 0, 1, args, "-1")
             var str = ""
             if (success)
                 str = "Le trigger a ete ajoute."
@@ -1668,7 +1668,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 return
             }
             this.getPlayer().getCurMap().getCase(cellID)!!.clearOnCellAction()
-            var success = Database.getDynamics().scriptedCellData!!.delete(this.getPlayer().getCurMap().getId().toInt(), cellID)
+            var success = Database.getDynamics().scriptedCellData.delete(this.getPlayer().getCurMap().getId().toInt(), cellID)
             var str = ""
             if (success)
                 str = "Le trigger a ete retire."
@@ -1689,7 +1689,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 return
             }
             this.getPlayer().getCurCell()!!.addOnCellStopAction(0, this.getPlayer().thatMap.toString() + "," + this.getPlayer().thatCell, "-1", null)
-            Database.getDynamics().scriptedCellData!!.update(this.getPlayer().getCurMap().getId().toInt(), this.getPlayer().getCurCell()!!.getId(), 0, 1, this.getPlayer().thatMap.toString() + "," + this.getPlayer().thatCell, "-1")
+            Database.getDynamics().scriptedCellData.update(this.getPlayer().getCurMap().getId().toInt(), this.getPlayer().getCurCell()!!.getId(), 0, 1, this.getPlayer().thatMap.toString() + "," + this.getPlayer().thatCell, "-1")
             this.sendMessage("REPLACE INTO `scripted_cells` VALUES ('" + this.getPlayer().getCurMap().getId() + "', '" + this.getPlayer().getCurCell()!!.getId() + "','0','1','" + this.getPlayer().thatMap + "," + this.getPlayer().thatCell + "','-1');" +
                     "\nHas aplicado el trigger.")
             this.getPlayer().thatMap = -1
@@ -1709,7 +1709,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 return
             }
             World.world.getMap(this.getPlayer().thatMap.toShort())!!.getCase(this.getPlayer().thatCell)!!.addOnCellStopAction(0, this.getPlayer().getCurMap().getId().toString() + "," + this.getPlayer().getCurCell()!!.getId(), "-1", null)
-            Database.getDynamics().scriptedCellData!!.update(this.getPlayer().thatMap, this.getPlayer().thatCell, 0, 1, this.getPlayer().getCurMap().getId().toString() + "," + this.getPlayer().getCurCell()!!.getId(), "-1")
+            Database.getDynamics().scriptedCellData.update(this.getPlayer().thatMap, this.getPlayer().thatCell, 0, 1, this.getPlayer().getCurMap().getId().toString() + "," + this.getPlayer().getCurCell()!!.getId(), "-1")
             this.getPlayer().thatMap = -1
             this.getPlayer().thatCell = -1
             this.sendMessage("Has aplicado el trigger.")
@@ -1858,12 +1858,12 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 this.sendMessage("El nombre del personaje no es correcto.")
                 return
             }
-            if (Database.getStatics().banIpData!!.delete(perso.getAccount().currentIp)) {
+            if (Database.getStatics().banIpData.delete(perso.getAccount().currentIp)) {
                 var ip = perso.getAccount().currentIp
                 for (a in World.world.getAccounts()) {
                     if(a.lastIP.equals(ip)){
                         a.banned = false
-                        Database.getStatics().accountData!!.update(a)
+                        Database.getStatics().accountData.update(a)
                         this.sendMessage("La cuenta '"+a.name+"' ha sido desbaneado.")
                     }
                 }
@@ -1883,7 +1883,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 // ok
             }
 
-            if (Database.getStatics().banIpData!!.delete(uncheckedCast(ip))){
+            if (Database.getStatics().banIpData.delete(uncheckedCast(ip))){
                 for (a in World.world.getAccounts()) {
                     if(a.lastIP.equals(ip)){
                         a.banned = false
@@ -1904,13 +1904,13 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 return
             }
             if (P.getAccount() == null)
-                Database.getStatics().accountData!!.load(P.getAccID())
+                Database.getStatics().accountData.load(P.getAccID())
             if (P.getAccount() == null) {
                 this.sendMessage("El personaje no tiene cuenta.")
                 return
             }
             P.getAccount().banned = false
-            Database.getStatics().accountData!!.update(P.getAccount())
+            Database.getStatics().accountData.update(P.getAccount())
             this.sendMessage("Has desbaneado " + P.getName() + ".")
             return
         } else if (command.equals("EXIT", ignoreCase = true))
@@ -1967,7 +1967,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
 
                 var oldIA = mob.getIa()
                 mob.setIA(IA)
-                Database.getDynamics().monsterData!!.updateMonsterIA(mob.getId(),IA)
+                Database.getDynamics().monsterData.updateMonsterIA(mob.getId(),IA)
                 this.sendMessage("La IA del monstruo '"+ mob.getName()+"' ha cambiado de '"+ oldIA+ "' a '" +IA+"'")
             }
             catch (e: Exception) {
@@ -2630,7 +2630,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             }
             var name = perso.getName()
             perso.setName(infos[2])
-            Database.getStatics().playerData!!.update(perso)
+            Database.getStatics().playerData.update(perso)
             SocketManager.GAME_SEND_STATS_PACKET(perso)
             SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(perso.getCurMap(), perso.getId().toLong())
             SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(perso.getCurMap(), perso)
@@ -2731,11 +2731,11 @@ class CommandAdmin(player: Player) : AdminUser(player) {
 
             var gift = template.toString() + "," + quantity + "," + jp
             for (account in World.world.getAccounts()) {
-                var gifts = Database.getDynamics().giftData!!.getByAccount(account.id)
+                var gifts = Database.getDynamics().giftData.getByAccount(account.id)
                 if (gifts!!.isEmpty()) {
-                    Database.getDynamics().giftData!!.update(account.id, gift)
+                    Database.getDynamics().giftData.update(account.id, gift)
                 } else {
-                    Database.getDynamics().giftData!!.update(account.id, gifts + ";" + gift)
+                    Database.getDynamics().giftData.update(account.id, gifts + ";" + gift)
                 }
             }
             this.sendMessage(World.world.getAccounts().size.toString() + " han recibido el regalo : " + gift + ".")
@@ -2765,11 +2765,11 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             }
 
             var gift = template.toString() + "," + quantity + "," + jp
-            var gifts = Database.getDynamics().giftData!!.getByAccount(player.getAccount().id)
+            var gifts = Database.getDynamics().giftData.getByAccount(player.getAccount().id)
             if (gifts!!.isEmpty()) {
-                Database.getDynamics().giftData!!.update(player.getAccount().id, gift)
+                Database.getDynamics().giftData.update(player.getAccount().id, gift)
             } else {
-                Database.getDynamics().giftData!!.update(player.getAccount().id, gifts + ";" + gift)
+                Database.getDynamics().giftData.update(player.getAccount().id, gifts + ";" + gift)
             }
             this.sendMessage(name + " a reeu le cadeau : " + gift + ".")
             return
@@ -2829,7 +2829,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     || this.getPlayer().get_orientation() == 6)
                 str += " pero es invisible (orientación diagonal inválida)"
             str += "."
-            if (Database.getDynamics().npcData!!.addOnMap(this.getPlayer().getCurMap().getId().toInt(), id, this.getPlayer().getCurCell()!!.getId(), this.getPlayer().get_orientation(), false))
+            if (Database.getDynamics().npcData.addOnMap(this.getPlayer().getCurMap().getId().toInt(), id, this.getPlayer().getCurCell()!!.getId(), this.getPlayer().get_orientation(), false))
                 this.sendMessage(str)
             else
                 this.sendMessage("Error al guardar la posición.")
@@ -2854,7 +2854,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.getPlayer().getCurMap(), id.toLong())
             this.getPlayer().getCurMap().removeNpcOrMobGroup(id)
             var str = "Le PNJ a ete supprime."
-            if (Database.getDynamics().npcData!!.delete(this.getPlayer().getCurMap().getId().toInt(), exC))
+            if (Database.getDynamics().npcData.delete(this.getPlayer().getCurMap().getId().toInt(), exC))
                 this.sendMessage(str)
             else
                 this.sendMessage("Error al guardar la posición.")
@@ -2908,7 +2908,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 return
             }
             spell.type = type
-            Database.getDynamics().spellData!!.updateType(spell)
+            Database.getDynamics().spellData.updateType(spell)
             this.sendMessage("El hechizo ha sido modificado con éxito.")
             return
         }
@@ -2972,7 +2972,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 }
             }
 
-            Database.getDynamics().spellData!!.updateOnHitEffect(spell,effetType,oHtrigger,effectid)
+            Database.getDynamics().spellData.updateOnHitEffect(spell,effetType,oHtrigger,effectid)
             this.sendMessage("El hechizo ha sido modificado con éxito.")
             return
         }
@@ -3015,7 +3015,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     }
                 }
             }
-            Database.getDynamics().spellData!!.updateTargetEffect(spell,targetid,effectid)
+            Database.getDynamics().spellData.updateTargetEffect(spell,targetid,effectid)
             this.sendMessage("El hechizo ha sido modificado con éxito.")
             return
         }
@@ -3056,7 +3056,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 return
             }
             this.getPlayer().getCurMap().getMountPark()!!.addCellObject(this.getPlayer().getCurCell()!!.getId())
-            Database.getStatics().mountParkData!!.update(this.getPlayer().getCurMap().getMountPark()!!)
+            Database.getStatics().mountParkData.update(this.getPlayer().getCurMap().getMountPark()!!)
             this.sendMessage("Has añadido la celda al cercado.")
             return
         } else if (command.equals("O", ignoreCase = true))
@@ -3087,7 +3087,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             this.getPlayer().getCases = false
             this.getPlayer().getCurMap().getMountPark()!!.setCellObject(this.getPlayer().thisCases)
             this.getPlayer().thisCases.clear()
-            Database.getStatics().mountParkData!!.update(this.getPlayer().getCurMap().getMountPark()!!)
+            Database.getStatics().mountParkData.update(this.getPlayer().getCurMap().getMountPark()!!)
             this.sendMessage("Has aplicado las nuevas casillas al cercado.")
         } else if (command.equals("RELOADDROP", ignoreCase = true))
         {
@@ -3229,7 +3229,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             else
                 str = "El objeto no ha sido retirado."
             this.sendMessage(str)
-            Database.getDynamics().npcTemplateData!!.update(npcTemplate)
+            Database.getDynamics().npcTemplateData.update(npcTemplate)
             return
         } else if (command.equals("ADDNPCITEM", ignoreCase = true))
         {
@@ -3262,7 +3262,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             else
                 str = "El objeto no ha sido añadido."
             this.sendMessage(str)
-            Database.getDynamics().npcTemplateData!!.update(npcTemplate)
+            Database.getDynamics().npcTemplateData.update(npcTemplate)
             return
         } else if (command.equals("LISTEXTRA", ignoreCase = true))
         {
@@ -3345,7 +3345,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             }
 
             this.sendMessage("Has modificado el título de " + perso.getName() + ".")
-            Database.getStatics().playerData!!.update(perso)
+            Database.getStatics().playerData.update(perso)
             if (perso.getFight() == null)
                 SocketManager.GAME_SEND_ALTER_GM_PACKET(perso.getCurMap(), perso)
             return
@@ -3465,7 +3465,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     if (player != null) {
                         player.setGroupe(uncheckedCast<Group>(null), true)
                         player.send("BAIC")
-                        Database.getStatics().playerData!!.updateGroupe(id, infos[2])
+                        Database.getStatics().playerData.updateGroupe(id, infos[2])
                         this.sendMessage("El jugador " + infos[2] + " ha sido quitado de su grupo admin correctamente.")
                     }
                 } else {
@@ -3483,7 +3483,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     if (player != null) {
                         player.setGroupe(group, true)
                         player.send("BAIO")
-                        Database.getStatics().playerData!!.updateGroupe(id, infos[2])
+                        Database.getStatics().playerData.updateGroupe(id, infos[2])
                         this.sendMessage("El jugador " + infos[2] + " ha sido asignado al grupo " + group.name + " correctamente.")
                     }
                 } else {
@@ -3596,7 +3596,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             }
             p.delQuestPerso(qp.id)
             if (qp.removeQuestPlayer()) {
-                Database.getStatics().playerData!!.update(p)
+                Database.getStatics().playerData.update(p)
                 this.sendMessage("La misión ha sido eliminada en el personaje " + perso + ".")
             } else
                 this.sendMessage("Se ha producido un problema.")
@@ -3664,7 +3664,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             for (e in q.questSteps) {
                 q.updateQuestData(p, true, e.validationType)
             }
-            Database.getStatics().playerData!!.update(p)
+            Database.getStatics().playerData.update(p)
             this.sendMessage("La misión ha sido terminada en el personaje " + perso + ".")
             return
         } else if (command.equals("SKIPQUEST", ignoreCase = true))
@@ -3698,7 +3698,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     continue
                 q.updateQuestData(p, true, e.validationType)
             }
-            Database.getStatics().playerData!!.update(p)
+            Database.getStatics().playerData.update(p)
             this.sendMessage("La misión pasó a la etapa siguiente en el personaje " + perso + ".")
             return
         } else if (command.equals("ITEMQUEST", ignoreCase = true))
@@ -3835,7 +3835,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 team1 += World.world.getCryptManager().cellID_To_Code(cell)
             var newPlaces = team0 + "|" + team1
             this.getPlayer().getCurMap().setPlaces(newPlaces)
-            if (!Database.getDynamics().mapData!!.update(this.getPlayer().getCurMap()))
+            if (!Database.getDynamics().mapData.update(this.getPlayer().getCurMap()))
                 return
             SocketManager.send(getPlayer(), "GDZ|-" + cell + ";0;4|-\$celdaID;0;11")
             var numb = 0
@@ -3892,13 +3892,13 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 newPlaces += c
             }
             this.getPlayer().getCurMap().setPlaces(newPlaces)
-            if (!Database.getDynamics().mapData!!.update(this.getPlayer().getCurMap()))
+            if (!Database.getDynamics().mapData.update(this.getPlayer().getCurMap()))
                 return
             this.sendMessage("Las posiciones han sido modificadas (" + newPlaces + ")")
         } else if (command.equals("DELALLFIGHTPOS", ignoreCase = true))
         {
             this.getPlayer().getCurMap().setPlaces("")
-            if (!Database.getDynamics().mapData!!.update(this.getPlayer().getCurMap()))
+            if (!Database.getDynamics().mapData.update(this.getPlayer().getCurMap()))
                 return
             this.sendMessage("¡Las posiciones han sido puestas a cero!")
         } else if (command.equals("ADDMOBSUBAREA", ignoreCase = true))
@@ -3924,11 +3924,11 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                         || m.getPlaces().equals("|", ignoreCase = true)) {
 
                     m.setMobPossibles("")
-                    Database.getDynamics().mapData!!.updateMonster(m, "")
+                    Database.getDynamics().mapData.updateMonster(m, "")
                     y++
                 } else {
                     m.setMobPossibles(monsters)
-                    Database.getDynamics().mapData!!.updateMonster(m, monsters)
+                    Database.getDynamics().mapData.updateMonster(m, monsters)
                     i++
                 }
                 m.refreshSpawns()
@@ -3965,11 +3965,11 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 if (m.getPlaces().equals("", ignoreCase = true)
                         || m.getPlaces().equals("|", ignoreCase = true)) {
                     m.setGs(def, def, def, def)
-                    Database.getDynamics().mapData!!.updateGs(m)
+                    Database.getDynamics().mapData.updateGs(m)
                     y++
                 } else {
                     m.setGs(maxGroup, minSize, fixSize, maxSize)
-                    Database.getDynamics().mapData!!.updateGs(m)
+                    Database.getDynamics().mapData.updateGs(m)
                     i++
                 }
                 m.refreshSpawns()
@@ -4018,12 +4018,12 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             }
 
             getPlayer().getCurMap().setCapabilities((cantShort).toShort())
-            Database.getDynamics().mapData!!.updateCapabilities(getPlayer().getCurMap())
+            Database.getDynamics().mapData.updateCapabilities(getPlayer().getCurMap())
             SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "Los parámetros del mapa han sido bien modificados")
         } else if (command.equals("ELIMINAR_POSICIONES", ignoreCase = true))
         {
             getPlayer().getCurMap().SuppFightCell()
-            if (!Database.getDynamics().mapData!!.updateFightCells(getPlayer().getCurMap())) {
+            if (!Database.getDynamics().mapData.updateFightCells(getPlayer().getCurMap())) {
                     SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "¡Se ha producido un error al guardar en la BDD!")
             } else {
                 SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "Las posiciones de combate han sido eliminadas.")
@@ -4049,7 +4049,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     return
                 }
                 getPlayer().getCurMap().setMaxGroupLimit(limite.toByte())
-                if (!Database.getDynamics().mapData!!.updateMaxSizeGroup(getPlayer().getCurMap(), limite.toByte())) {
+                if (!Database.getDynamics().mapData.updateMaxSizeGroup(getPlayer().getCurMap(), limite.toByte())) {
                     SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "Se ha producido un error al actualizar la BDD")
                     return
                 }
@@ -4117,7 +4117,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
 
                 mapa.addEndFightAction(tipo, Action(accionID, args, "", mapa))
                 strB.append("La acción de combate final ha sido añadida, mapID: ").append(mapa.getId()).append(", type: ").append(tipo).append(", actionID: ").append(accionID).append(", args: ").append(args).append(" condition: ").append(condicion)
-                if (Database.getDynamics().endFightActionData!!.add(mapa.getId().toInt(), tipo, accionID, args, condicion)) {
+                if (Database.getDynamics().endFightActionData.add(mapa.getId().toInt(), tipo, accionID, args, condicion)) {
                     strB.append(" en la BDD")
                 }
                 SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), strB.toString())
@@ -4210,7 +4210,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 }
                 npcMod!!.ModifyNPC(sexo, escalaX, escalaY, gfxID, color1, color2, color3)
                 npcMod!!.setAccesories(arma, sombrero, capa, mascota, escudo)
-                Database.getDynamics().npcTemplateData!!.updateNPCSkin(npcMod)
+                Database.getDynamics().npcTemplateData.updateNPCSkin(npcMod)
                 SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "La modificación del NPC " + id + " ha funcionado. características, GFX: " + gfxID + " SEX: " + sexo + " TAILLE X: " + escalaX + " TAILLE Y: " + escalaY + " COLOR1: " + color1 + " COLOR2: " + color2 + " COLOR3: " + color3 + " ACCES: " + npcMod!!.accessories)
                 SocketManager.ENVIAR_M145_MENSAJE_PANEL_INFORMACION(getPlayer(), "¡¡MODIFICADOR DE NPC!! :D")
             } catch (e: Exception) {
@@ -4297,7 +4297,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 /*grupoMob.condUnirsePelea = condUnirse*/
                 //grupoMob.setCondition(java.lang.String.valueOf(segundosRespawn))
                 if (sql) {
-                    Database.getDynamics().mapData!!.replaceMobFix((getPlayer().getCurMap().getId()).toInt(), getPlayer().getCurCell()!!.getId(), grupoData, segundosRespawn)
+                    Database.getDynamics().mapData.replaceMobFix((getPlayer().getCurMap().getId()).toInt(), getPlayer().getCurCell()!!.getId(), grupoData, segundosRespawn)
                 }
                 SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "El grupo de monstruos ha aparecido.")
             } catch (e: Exception) {
@@ -4347,7 +4347,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     return
                 }
                 mobModelo.deleteDrop(objModID)
-                Database.getDynamics().dropData!!.deleteDrop(objModID, mobID)
+                Database.getDynamics().dropData.deleteDrop(objModID, mobID)
                 SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "El objeto " + objModelo.getName() + " eliminado del drop del monstruo " + mobModelo.getId())
             } catch (e: Exception) {
             SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "Se ha producido una excepción")
@@ -4400,7 +4400,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 percentage.add(porcentaje.toDouble())
                 percentage.add(porcentaje.toDouble())
                 mobModelo.addDrop(World.Drop(objModID, percentage, prospecc,action,-1,condition,false,false,false))
-                Database.getDynamics().dropData!!.insertDrop(mobID, objModID, prospecc.toInt(), (porcentaje).toDouble(), cdtString, objModelo.getName(), uncheckedCast(mobModelo.getName()))
+                Database.getDynamics().dropData.insertDrop(mobID, objModID, prospecc.toInt(), (porcentaje).toDouble(), cdtString, objModelo.getName(), uncheckedCast(mobModelo.getName()))
                 SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "Añadido el drop al monstruo "+ mobModelo.getName() +" (" + mobModelo.getId() + ") del objeto " + objModelo.getName() + " (" + objModelo.getId() + ") Seuil: " + prospecc + ", " + porcentaje + "%, Action: " + cdtString)
             } catch (e: Exception) {
             SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "Se ha producido un error")
@@ -4441,7 +4441,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 } catch (ignored: Exception) {
                 }
 
-                if (Database!!.getDynamics().scriptedCellData!!.update((mapa!!.getId()).toInt(), (celda!!.getId()).toInt(), accionID, 1, args, condicion)) {
+                if (Database!!.getDynamics().scriptedCellData.update((mapa!!.getId()).toInt(), (celda!!.getId()).toInt(), accionID, 1, args, condicion)) {
                     if ((mapa.getId()).toInt() == getPlayer().getCurCell()!!.getId()) {
                         SocketManager.send(getPlayer(), "GDZ|+" + celda!!.getId() + ";0;11") // color
                         // azul
@@ -4522,7 +4522,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             // }
             SocketManager.send(getPlayer(), "GDZ|-"+ celdaID +";0;4|-"+ celdaID +";0;11|-"+ celdaID +";0;5")
             getPlayer().getCurMap().deleteFightCell(celdaID)
-            if (Database.getDynamics().mapData!!.updateFightCells(getPlayer().getCurMap())) {
+            if (Database.getDynamics().mapData.updateFightCells(getPlayer().getCurMap())) {
                 SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "¡Se ha producido un error al guardar en la BDD!")
             }
         } else if(command.equals("HIDE_TRIGGERS", ignoreCase = true))
@@ -4546,7 +4546,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             }
             SocketManager.send(getPlayer(), "GDZ|-"+ celdaID +";0;11")
             celda!!.deleteOnCellStopAction(0)
-            var exito = Database.getDynamics().scriptedCellData!!.delete(getPlayer().getCurMap().getId().toInt(), celdaID)
+            var exito = Database.getDynamics().scriptedCellData.delete(getPlayer().getCurMap().getId().toInt(), celdaID)
             if (exito) {
                 SocketManager.GAME_SEND_MESSAGE_CONSOLE(getPlayer(), "Le Trigger de la cellule "+ celdaID +" ha sido eliminado")
             } else {
@@ -4621,10 +4621,10 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     perso!!.getGameClient().kick()
                 perso!!.setOnline(false)
                 perso!!.resetVars()
-                Database.getStatics().playerData!!.update(perso!!)
+                Database.getStatics().playerData.update(perso!!)
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(perso!!.getCurMap(), perso!!.getId().toLong())
                 World.world.unloadPerso(perso!!)
-                Database.getStatics().playerData!!.load(perso!!.getId())
+                Database.getStatics().playerData.load(perso!!.getId())
                 World.world.ReassignAccountToChar(perso!!.getAccount())
                 var str = "El jugador " + perso!!.getName() + " a ete reinitialise de ces variables."
                 this.sendMessage(str)
@@ -5392,14 +5392,14 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     return
                 }
                 if (player.getAccount() == null)
-                    Database.getStatics()!!.accountData!!.load(player.getAccID())
+                    Database.getStatics()!!.accountData.load(player.getAccID())
                 if (player.getAccount() == null) {
                     this.sendErrorMessage("No se ha encontrado la cuenta del jugador, contacta con un supervisor.")
                     return
                 }
 
                 player.getAccount().banned = true
-                Database.getStatics()!!.accountData!!.updateBannedTime(player.getAccount(), System.currentTimeMillis() + 86400000 * days)
+                Database.getStatics()!!.accountData.updateBannedTime(player.getAccount(), System.currentTimeMillis() + 86400000 * days)
                 if (player.getFight() == null) {
                     if (player.getGameClient() != null)
                         player.getGameClient().kick()
@@ -5458,7 +5458,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                         }
                         Main.INSTANCE.fightAsBlocked = true
                     }
-                    this!!.setTimer(createTimer(time))
+                    this.setTimer(createTimer(time))
                     this.getTimer()!!.start()
                     this.setTimerStart(true)
                     var timeMSG = "minutes"
@@ -5592,13 +5592,13 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     return
                 }
                 if (P.getAccount() == null)
-                    Database.getStatics()!!.accountData!!.load(P.getAccID())
+                    Database.getStatics()!!.accountData.load(P.getAccID())
                 if (P.getAccount() == null) {
                     this.sendMessage("El personaje no tiene cuenta.")
                     return
                 }
                 P.getAccount().banned = false
-                Database.getStatics()!!.accountData!!.update(P.getAccount())
+                Database.getStatics()!!.accountData.update(P.getAccount())
                 this.sendMessage("Has desbaneado " + P.getName() + ".")
             }
             44 -> {
@@ -5614,12 +5614,12 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     this.sendMessage("El nombre del personaje no es correcto.")
                     return
                 }
-                if (Database.getStatics()!!.banIpData!!.delete(perso.getAccount().currentIp)) {
+                if (Database.getStatics()!!.banIpData.delete(perso.getAccount().currentIp)) {
                     var ip = perso.getAccount().currentIp
                     for (a in World.world.getAccounts()) {
                         if(a.lastIP.equals(ip)){
                             a.banned = false
-                            Database.getStatics()!!.accountData!!.update(a)
+                            Database.getStatics()!!.accountData.update(a)
                             this.sendMessage("La cuenta '"+a.name+"' ha sido desbaneado.")
                         }
                     }
@@ -5647,7 +5647,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 }
                 var name = perso.getName()
                 perso.setName(infos[2])
-                Database.getStatics()!!.playerData!!.update(perso)
+                Database.getStatics()!!.playerData.update(perso)
                 SocketManager.GAME_SEND_STATS_PACKET(perso)
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(perso.getCurMap(), perso.getId().toLong())
                 SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(perso.getCurMap(), perso)
@@ -5700,7 +5700,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     return
                 perso.unlearnJob(jobStats.id)
                 SocketManager.GAME_SEND_STATS_PACKET(perso)
-                Database.getStatics()!!.playerData!!.update(perso)
+                Database.getStatics()!!.playerData.update(perso)
                 SocketManager.GAME_SEND_MESSAGE(perso, "Acabas de desaprender un oficio, por favor reconéctate.")
                 this.sendMessage("Has eliminado el oficio " + job + " en el personaje " + perso.getName() + ".")
             }
@@ -5879,7 +5879,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 }
 
                 this.getPlayer().getCurCell()!!.addOnCellStopAction(0, args, "-1", uncheckedCast<GameMap>(null))
-                var success = Database.getDynamics()!!.scriptedCellData!!.update(this.getPlayer().getCurMap().getId().toInt(), this.getPlayer().getCurCell()!!.getId(), 0, 1, args, "-1")
+                var success = Database.getDynamics()!!.scriptedCellData.update(this.getPlayer().getCurMap().getId().toInt(), this.getPlayer().getCurCell()!!.getId(), 0, 1, args, "-1")
                 var str = ""
                 if (success)
                     str = "Le trigger a ete ajoute."
@@ -5904,7 +5904,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     return
                 }
                 this.getPlayer().getCurMap().getCase(cellID)!!.clearOnCellAction()
-                var success = Database.getDynamics()!!.scriptedCellData!!.delete(this.getPlayer().getCurMap().getId().toInt(), cellID)
+                var success = Database.getDynamics()!!.scriptedCellData.delete(this.getPlayer().getCurMap().getId().toInt(), cellID)
                 var str = ""
                 if (success)
                     str = "Le trigger a ete retire."
@@ -5928,7 +5928,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     return
                 }
                 World.world.getMap(this.getPlayer().thatMap.toShort())!!.getCase(this.getPlayer().thatCell)!!.addOnCellStopAction(0, this.getPlayer().getCurMap().getId().toString() + "," + this.getPlayer().getCurCell()!!.getId(), "-1", null)
-                Database.getDynamics()!!.scriptedCellData!!.update(this.getPlayer().thatMap, this.getPlayer().thatCell, 0, 1, this.getPlayer().getCurMap().getId().toString() + "," + this.getPlayer().getCurCell()!!.getId(), "-1")
+                Database.getDynamics()!!.scriptedCellData.update(this.getPlayer().thatMap, this.getPlayer().thatCell, 0, 1, this.getPlayer().getCurMap().getId().toString() + "," + this.getPlayer().getCurCell()!!.getId(), "-1")
                 this.getPlayer().thatMap = -1
                 this.getPlayer().thatCell = -1
                 this.sendMessage("Has aplicado el trigger.")
@@ -5954,7 +5954,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     if (!a.lastIP.equals(IP, ignoreCase = true))
                         continue
                     a.banned = true
-                    Database.getStatics()!!.accountData!!.update(a)
+                    Database.getStatics()!!.accountData.update(a)
                     this.sendMessage("La cuenta " + a.name!! + " a ete banni.")
                     if (a.isOnline()) {
                         var gc = a.gameClient
@@ -5965,7 +5965,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     }
                 }
                 ExchangeClient.INSTANCE!!.send("SB" + IP)
-                if (Database.getStatics()!!.banIpData!!.add(IP))
+                if (Database.getStatics()!!.banIpData.add(IP))
                     this.sendMessage("La IP " + IP + " a ete banni.")
             }
             66 -> {
@@ -6128,7 +6128,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                         || this.getPlayer().get_orientation() == 6)
                     str += " pero es invisible (orientación diagonal inválida)"
                 str += "."
-                if (Database.getDynamics()!!.npcData!!.addOnMap(this.getPlayer().getCurMap().getId().toInt(), id, this.getPlayer().getCurCell()!!.getId(), this.getPlayer().get_orientation(), false))
+                if (Database.getDynamics()!!.npcData.addOnMap(this.getPlayer().getCurMap().getId().toInt(), id, this.getPlayer().getCurCell()!!.getId(), this.getPlayer().get_orientation(), false))
                     this.sendMessage(str)
                 else
                     this.sendMessage("Error al guardar la posición.")
@@ -6154,7 +6154,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.getPlayer().getCurMap(), id.toLong())
                 this.getPlayer().getCurMap().removeNpcOrMobGroup(id)
                 var str = "Le PNJ a ete supprime."
-                if (Database.getDynamics()!!.npcData!!.delete(this.getPlayer().getCurMap().getId().toInt(), exC))
+                if (Database.getDynamics()!!.npcData.delete(this.getPlayer().getCurMap().getId().toInt(), exC))
                     this.sendMessage(str)
                 else
                     this.sendMessage("Error al guardar la posición.")
@@ -6189,7 +6189,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 else
                     str = "El objeto no ha sido retirado."
                 this.sendMessage(str)
-                Database.getDynamics()!!.npcTemplateData!!.update(npcTemplate)
+                Database.getDynamics()!!.npcTemplateData.update(npcTemplate)
             }
             92 -> {
             {
@@ -6223,7 +6223,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 else
                     str = "El objeto no ha sido añadido."
                 this.sendMessage(str)
-                Database.getDynamics()!!.npcTemplateData!!.update(npcTemplate)
+                Database.getDynamics()!!.npcTemplateData.update(npcTemplate)
             }
             93 -> {
             {

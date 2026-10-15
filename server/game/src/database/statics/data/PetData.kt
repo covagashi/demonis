@@ -110,6 +110,6 @@ class PetData(dataSource: HikariDataSource) : AbstractDAO<PetEntry>(dataSource) 
     }
 
     fun getNextId(): Long {
-        return Database.getStatics().worldEntityData!!.getNextPetId()
+        return Database.getStatics().worldEntityData.getNextPetId()
     }
 }

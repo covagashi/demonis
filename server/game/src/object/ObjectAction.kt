@@ -447,7 +447,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                                 }
                                 isOk = true
                                 send = true
-                                Database.getStatics().guildData!!.update(guild)
+                                Database.getStatics().guildData.update(guild)
                                 SocketManager.GAME_SEND_gIB_PACKET(player0, guild.parseCollectorToGuild())
                             } else {
                                 isOk = false
@@ -489,7 +489,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                             player.sexe = 0
 
                         SocketManager.GAME_SEND_ALTER_GM_PACKET(player.getCurMap(), player)
-                        Database.getStatics().playerData!!.updateInfos(player)
+                        Database.getStatics().playerData.updateInfos(player)
                     }
 
                     12 -> {
@@ -668,9 +668,9 @@ class ObjectAction(private val type: String, private val args: String, private v
                             Prisme.conquestArea = area.id
                         }
                         World.world.addPrisme(Prisme)
-                        Database.getDynamics().prismData!!.add(Prisme)
+                        Database.getDynamics().prismData.add(Prisme)
                         player.curMap!!.subArea!!.setAlignement(player.get_align().toInt())
-                        Database.getDynamics().subAreaData!!.update(player.curMap!!.subArea!!)
+                        Database.getDynamics().subAreaData.update(player.curMap!!.subArea!!)
                         SocketManager.GAME_SEND_PRISME_TO_MAP(map0, Prisme)
                     }
 

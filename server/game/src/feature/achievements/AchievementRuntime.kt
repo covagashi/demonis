@@ -40,7 +40,7 @@ object AchievementRuntime {
         retryAt = System.currentTimeMillis() + 10000
         if (!Files.isRegularFile(ROOT.resolve("enabled"))) return null
         val catalog = AchievementCatalog.load(ROOT.resolve("catalog.json"))
-        engine = AchievementEngine(Database.getStatics().dataSource!!, catalog)
+        engine = AchievementEngine(Database.getStatics().dataSource, catalog)
         Files.createDirectories(ROOT.resolve("outbox"))
         val retry = Executors.newSingleThreadScheduledExecutor { r -> val t = Thread(r, "Demonis-Achievement-Replay"); t.isDaemon = true; t }
         retry.scheduleWithFixedDelay({ replay() }, 10, 10, TimeUnit.SECONDS)
@@ -140,8 +140,8 @@ object AchievementRuntime {
 
     @Throws(Exception::class)
     private fun saved(p: Player) {
-        SAVING.set(true); try { Database.getStatics().playerData!!.update(p) } finally { SAVING.remove() }
-        Database.getStatics().dataSource!!.connection.use { c -> c.prepareStatement("SELECT xp,kamas,level,capital,spellboost,prestige,prestige_xp,prestige_accounted_xp FROM players WHERE id=? AND account=?").use { s ->
+        SAVING.set(true); try { Database.getStatics().playerData.update(p) } finally { SAVING.remove() }
+        Database.getStatics().dataSource.connection.use { c -> c.prepareStatement("SELECT xp,kamas,level,capital,spellboost,prestige,prestige_xp,prestige_accounted_xp FROM players WHERE id=? AND account=?").use { s ->
             val v = p.getPrestigeProgress()
             s.setInt(1, p.getId()); s.setInt(2, p.getAccID()); s.executeQuery().use { r -> if (!r.next() || r.getLong(1) != p.getExp() || r.getLong(2) != p.getKamas() || r.getInt(3) != p.getLevel() || r.getInt(4) != p.get_capital() || r.getInt(5) != p.get_spellPts() || r.getInt(6) != v.rank || r.getLong(7) != v.xp || r.getLong(8) != v.accountedXp) throw SQLException("character/Prestige save unconfirmed") }
         } }
@@ -150,17 +150,17 @@ object AchievementRuntime {
     @Throws(Exception::class)
     private fun reconcile(p: Player) {
         val pending: Boolean
-        Database.getStatics().dataSource!!.connection.use { c -> c.prepareStatement("SELECT 1 FROM demonis_achievement_reward WHERE character_id=? AND pending_reconcile=1 LIMIT 1").use { s ->
+        Database.getStatics().dataSource.connection.use { c -> c.prepareStatement("SELECT 1 FROM demonis_achievement_reward WHERE character_id=? AND pending_reconcile=1 LIMIT 1").use { s ->
             s.setInt(1, p.getId()); s.executeQuery().use { r -> pending = r.next() }
         } }
         if (!pending) { UNSAFE.remove(p.getId()); return }
         UNSAFE.add(p.getId())
         // Reload only the committed credit. addXp(0) resumes level-up after a crash without regranting XP.
-        Database.getStatics().dataSource!!.connection.use { c -> c.prepareStatement("SELECT xp,kamas FROM players WHERE id=? AND account=?").use { s ->
+        Database.getStatics().dataSource.connection.use { c -> c.prepareStatement("SELECT xp,kamas FROM players WHERE id=? AND account=?").use { s ->
             s.setInt(1, p.getId()); s.setInt(2, p.getAccID()); s.executeQuery().use { r -> if (!r.next()) throw SQLException("reward owner missing"); p.setExp(r.getLong(1)); p.setKamas(r.getLong(2)) }
         } }
         p.addXp(0L); saved(p)
-        Database.getStatics().dataSource!!.connection.use { c -> c.prepareStatement("UPDATE demonis_achievement_reward SET pending_reconcile=0 WHERE character_id=?").use { s -> s.setInt(1, p.getId()); s.executeUpdate() } }
+        Database.getStatics().dataSource.connection.use { c -> c.prepareStatement("UPDATE demonis_achievement_reward SET pending_reconcile=0 WHERE character_id=?").use { s -> s.setInt(1, p.getId()); s.executeUpdate() } }
         UNSAFE.remove(p.getId())
     }
 
@@ -188,14 +188,16 @@ object AchievementRuntime {
 
     @Throws(Exception::class)
     private fun available(p: Player) {
-        val count = engine!!.progress(p.getId(), p.getAccID()).count { v -> v.state == AchievementEngine.State.COMPLETED }
+        val engine = this.engine ?: return
+        val count = engine.progress(p.getId(), p.getAccID()).count { v -> v.state == AchievementEngine.State.COMPLETED }
         p.send("ZHA|N|" + p.getId() + "|" + count)
     }
 
     @Throws(Exception::class)
     private fun rewards(p: Player, summary: String) {
-        val all = engine!!.progress(p.getId(), p.getAccID()); val packet = StringBuilder("ZHA|R|").append(p.getId()).append('|').append(enc(summary)); var count = 0
-        for (v in all) if (v.state == AchievementEngine.State.COMPLETED) { val d = engine!!.catalog.get(v.id)!!; packet.append('|').append(d.id).append(';').append(enc(d.name!!)).append(';').append(enc(reward(d))); count++ }
+        val engine = this.engine ?: return
+        val all = engine.progress(p.getId(), p.getAccID()); val packet = StringBuilder("ZHA|R|").append(p.getId()).append('|').append(enc(summary)); var count = 0
+        for (v in all) if (v.state == AchievementEngine.State.COMPLETED) { val d = engine.catalog.get(v.id)!!; packet.append('|').append(d.id).append(';').append(enc(d.name!!)).append(';').append(enc(reward(d))); count++ }
         p.send("ZHA|N|" + p.getId() + "|" + count); p.send(packet.toString())
     }
 
@@ -267,8 +269,9 @@ object AchievementRuntime {
 
     @Throws(Exception::class)
     private fun detail(p: Player, id: Int) {
-        val d = engine!!.catalog.get(id); if (d == null || !d.enabled) throw IllegalArgumentException("unknown definition")
-        val v = engine!!.progress(p.getId(), p.getAccID()).first { x -> x.id == id }; val lines = ArrayList<String>()
+        val engine = this.engine ?: return
+        val d = engine.catalog.get(id); if (d == null || !d.enabled) throw IllegalArgumentException("unknown definition")
+        val v = engine.progress(p.getId(), p.getAccID()).first { x -> x.id == id }; val lines = ArrayList<String>()
         for (o in d.objectives) lines.add(o.label + " : " + v.values.getOrDefault(o.key, 0L) + " / " + o.count)
         p.send("ZHA|D|" + p.getId() + "|" + id + "|" + enc(d.name!!) + "|" + v.state.ordinal + "|" + enc(d.description!!) + "|" + enc(lines.joinToString("\n")) + "|" + enc(reward(d)) + "|" + enc(if ("ACCOUNT" == d.scope) "Vinculado a la cuenta" else "Vinculado al personaje") + "|" + enc(AchievementPresentation.conditions(d, v)))
     }

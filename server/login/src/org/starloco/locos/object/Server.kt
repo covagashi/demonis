@@ -21,15 +21,17 @@ class Server(val id: Int, val key: String, val sub: Int) {
     }
 
     fun setFreePlaces() {
-        this.client!!.send("F?#")
+        val client = this.client ?: return
+        client.send("F?#")
     }
 
     fun send(arg0: Any) {
+        val client = this.client ?: return
         if (this.client == null) return
         if (arg0 is String) {
-            this.client!!.send(arg0)
+            client.send(arg0)
         } else {
-            this.client!!.ioSession.write(arg0)
+            client.ioSession.write(arg0)
         }
     }
 

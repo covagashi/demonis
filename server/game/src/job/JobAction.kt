@@ -1688,7 +1688,7 @@ class JobAction {
             }
         }
 
-        Database.getStatics().playerData!!.update(this.player)
+        Database.getStatics().playerData.update(this.player)
         this.ingredients.clear() // SE REFRESCA LOS INGREDIENTS (quita)
 
         if (nbRunes > 0) // Se remet la runa

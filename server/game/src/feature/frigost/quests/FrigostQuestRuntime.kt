@@ -45,7 +45,7 @@ class FrigostQuestRuntime @Throws(Exception::class) private constructor(
     /** Dependency seam for isolated native/SQL integration; not a network API. */
     init {
         catalog.validate(); store.verifyStorage()
-        bridge = QuestNativeBridge(store, Database.getStatics().dataSource!!)
+        bridge = QuestNativeBridge(store, Database.getStatics().dataSource)
         for (d in catalog.quests) {
             if (Quest.getQuestById(d.id) == null || World.world.getMap(d.startMap.toShort()) == null) throw IllegalStateException("Native quest/map installation incomplete")
             for (s in d.steps) for (o in s.objectives) if (quest.QuestStep.getQuestStepById(o.id) == null) throw IllegalStateException("Native objective installation incomplete")
@@ -63,7 +63,7 @@ class FrigostQuestRuntime @Throws(Exception::class) private constructor(
     }
 
     @Throws(Exception::class)
-    private constructor() : this(QuestCatalog.load(ROOT.resolve("catalog.json")), QuestTransactionStore(Database.getStatics().dataSource!!), QuestOutbox(ROOT.resolve("outbox")), java.util.concurrent.Callable { QuestNativeIds.nextQuestRow() })
+    private constructor() : this(QuestCatalog.load(ROOT.resolve("catalog.json")), QuestTransactionStore(Database.getStatics().dataSource), QuestOutbox(ROOT.resolve("outbox")), java.util.concurrent.Callable { QuestNativeIds.nextQuestRow() })
 
     companion object {
         private val ROOT: Path = Paths.get("frigost-quests").toAbsolutePath().normalize()

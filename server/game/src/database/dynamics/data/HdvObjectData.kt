@@ -31,7 +31,7 @@ class HdvObjectData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource)
                 if (tempHdv == null)
                     continue
                 if (World.world.getGameObject(RS.getLong("itemID")) == null) {
-                    Database.getDynamics().hdvObjectData!!.delete(RS.getLong("id"))
+                    Database.getDynamics().hdvObjectData.delete(RS.getLong("id"))
                     continue
                 }
                 val entry = HdvEntry(
@@ -62,7 +62,7 @@ class HdvObjectData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource)
             p.setInt(6, toAdd.sellerPlayer)
             p.setString(7, toAdd.saleKey)
             execute(p)
-            Database.getDynamics().objectTemplateData!!.saveAvgprice(toAdd.gameObject.template)
+            Database.getDynamics().objectTemplateData.saveAvgprice(toAdd.gameObject.template)
             return true
         } catch (e: SQLException) {
             super.sendError("Hdvs_itemsData add", e)
@@ -105,7 +105,7 @@ class HdvObjectData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource)
                         return false
                     }
                     if (`object` != null && `object`.template != null) {
-                        Database.getDynamics().objectTemplateData!!.saveAvgprice(`object`.template)
+                        Database.getDynamics().objectTemplateData.saveAvgprice(`object`.template)
                     }
                     return true
                 }
@@ -123,7 +123,7 @@ class HdvObjectData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource)
             p!!.setLong(1, id)
             execute(p)
             if (World.world.getGameObject(id) != null)
-                Database.getDynamics().objectTemplateData!!.saveAvgprice(World.world.getGameObject(id)!!.template)
+                Database.getDynamics().objectTemplateData.saveAvgprice(World.world.getGameObject(id)!!.template)
         } catch (e: SQLException) {
             super.sendError("Hdvs_itemsData delete", e)
         } finally {

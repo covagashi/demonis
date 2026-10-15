@@ -70,7 +70,7 @@ open class Mount {
     @get:JvmName("getCapacitysProp") @set:JvmName("setCapacitysProp") var capacitys: MutableList<Int> = ArrayList(2)
 
     constructor(color: Int, owner: Int, savage: Boolean) {
-        this.id = Database.getStatics().mountData!!.getNextId()
+        this.id = Database.getStatics().mountData.getNextId()
         this.color = color
         if(color == 75 || color == 88 || color == 90 || color == 91 || color == 92){
             this.sex = 0
@@ -96,11 +96,11 @@ open class Mount {
         this.savage = (if (savage) 1 else 0)
         this.setToMax()
         World.world.addMount(this)
-        Database.getStatics().mountData!!.add(this)
+        Database.getStatics().mountData.add(this)
     }
 
     constructor(color: Int, mother: Mount, father: Mount) {
-        this.id = Database.getStatics().mountData!!.getNextId()
+        this.id = Database.getStatics().mountData.getNextId()
         this.color = color
         this.sex = Formulas.getRandomValue(0, 1)
         this.level = 5
@@ -149,7 +149,7 @@ open class Mount {
         this.couple = -1
         this.savage = 0
         World.world.addMount(this)
-        Database.getStatics().mountData!!.add(this)
+        Database.getStatics().mountData.add(this)
     }
 
     constructor(id: Int, color: Int, sexe: Int, amour: Int, endurance: Int, level: Int, exp: Long, name: String, fatigue: Int,
@@ -299,11 +299,11 @@ open class Mount {
             if (player.getCurMap().getMountPark()!!.hasEtableFull(player.getId()))
 				player.send("Im1105")
 			if(father != null && father.getSavage() == 1) {
-                Database.getStatics().mountData!!.delete(father.getId())
+                Database.getStatics().mountData.delete(father.getId())
 				World.world.removeMount(father.getId().toLong())
 			}
 			if(this.getSavage() == 1) {
-                Database.getStatics().mountData!!.delete(this.getId())
+                Database.getStatics().mountData.delete(this.getId())
 				World.world.removeMount(this.getId().toLong())
 				(player.getExchangeAction().value as MountPark).delRaising(this.getId())
                	player.send("Im0112; " + this.getName())
@@ -527,7 +527,7 @@ open class Mount {
 		this.exp += amount
 		while(this.exp >= World.world.getExpLevel(this.level+1)!!.mount && this.level < 150)
 			this.addLvl()
-        Database.getStatics().mountData!!.update(this)
+        Database.getStatics().mountData.update(this)
 	}
 
 	private fun addLvl() {
@@ -547,7 +547,7 @@ open class Mount {
 
 	private fun setMaxEnergy() {
 		this.energy = this.getMaxEnergy()
-        Database.getStatics().mountData!!.update(this)
+        Database.getStatics().mountData.update(this)
 	}
 
 	private fun getMaxEnergy(): Int {
@@ -565,14 +565,14 @@ open class Mount {
 	private fun aumFatige() {
 		this.fatigue += 9
 		if(this.fatigue > 239) this.fatigue = 239
-        Database.getStatics().mountData!!.update(this)
+        Database.getStatics().mountData.update(this)
 	}
 
 	private fun aumEndurance(endurance: Int) {
 		this.endurance += ((endurance / 10) * this.getBonusFatigue()).toInt() ;// * Generation.getLearningRate(Constant.getGeneration(this.color))
 		if(this.capacitys.contains(5)) this.endurance += 1
 		if(this.endurance > 10000) this.endurance = 10000
-        Database.getStatics().mountData!!.update(this)
+        Database.getStatics().mountData.update(this)
 	}
 
 	private fun aumMaturity(Resist: Int) {

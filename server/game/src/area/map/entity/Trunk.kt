@@ -167,8 +167,8 @@ class Trunk(var id: Int, var houseId: Int, var mapId: Short, var cellId: Int) {
                 SocketManager.GAME_SEND_EsK_PACKET(perso, str)
 
         SocketManager.GAME_SEND_Ow_PACKET(P)
-        Database.getDynamics().trunkData!!.update(this)
-        Database.getStatics().playerData!!.update(P)
+        Database.getDynamics().trunkData.update(this)
+        Database.getStatics().playerData.update(P)
     }
 
     fun removeFromTrunk(guid: Long, qua: Int, P: Player) {
@@ -250,8 +250,8 @@ class Trunk(var id: Int, var houseId: Int, var mapId: Short, var cellId: Int) {
                 SocketManager.GAME_SEND_EsK_PACKET(perso, str)
 
         SocketManager.GAME_SEND_Ow_PACKET(P)
-        Database.getDynamics().trunkData!!.update(this)
-        Database.getStatics().playerData!!.update(P)
+        Database.getDynamics().trunkData.update(this)
+        Database.getStatics().playerData.update(P)
     }
 
     private fun getSimilarTrunkItem(obj: GameObject): GameObject? {
@@ -273,8 +273,8 @@ class Trunk(var id: Int, var houseId: Int, var mapId: Short, var cellId: Int) {
         for ((_, obj) in this.`object`)
             Cbank.bank.add(obj)
         this.`object`.clear()
-        Database.getDynamics().trunkData!!.update(this)
-        Database.getDynamics().bankData!!.update(Cbank)
+        Database.getDynamics().trunkData.update(this)
+        Database.getDynamics().bankData.update(Cbank)
     }
 
     companion object {
@@ -295,7 +295,7 @@ class Trunk(var id: Int, var houseId: Int, var mapId: Short, var cellId: Int) {
         fun lock(P: Player, packet: String) {
             val t = P.exchangeAction!!.value as? Trunk ?: return
             if (t.isTrunk(P, t)) {
-                Database.getDynamics().trunkData!!.updateCode(P, t, packet) //Cambio el código
+                Database.getDynamics().trunkData.updateCode(P, t, packet) //Cambio el código
                 t.key = packet
                 closeCode(P)
             } else {

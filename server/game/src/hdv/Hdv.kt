@@ -73,7 +73,7 @@ class Hdv(val hdvId: Int, val taxe: Float, sellTime: Short, val maxAccountItem: 
         this.categorys[categoryId]!!.addEntry(toAdd)
         this.path[toAdd.lineId] = Couple(categoryId, templateId)
         if (!load) {
-            Database.getDynamics().hdvObjectData!!.add(toAdd)
+            Database.getDynamics().hdvObjectData.add(toAdd)
         }
         World.world.addHdvItem(toAdd.owner, this.hdvId, toAdd)
     }

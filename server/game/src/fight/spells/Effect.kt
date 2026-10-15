@@ -843,7 +843,8 @@ open class Effect {
     // Llevar
     private fun applyEffect_50(fight: Fight) {
         //Llevar
-        val target = cell!!.getFirstFighter() ?: return
+        val cell = this.cell ?: return
+        val target = cell.getFirstFighter() ?: return
         if (feature.modernclass.combat.ModernMovementPolicy.immovable(target)) return
         if (feature.modernclass.combat.ForgelanceSpearManager.INSTANCE.isSpear(target)) return
         if (target.mob != null)
@@ -874,7 +875,8 @@ open class Effect {
     // Jeter
     private fun applyEffect_51(fight: Fight) {
         //Si casilla no libre
-        if (!cell!!.isWalkable(true) || cell!!.getFighters().size > 0) return
+        val cell = this.cell ?: return
+        if (!cell.isWalkable(true) || cell.getFighters().size > 0) return
         val target = caster!!.isHolding ?: return
         val fromCellId = target.cell!!.getId()
 
@@ -890,7 +892,7 @@ open class Effect {
         target.setHoldedBy(null)
         caster!!.setIsHolding(null)
 
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 51, caster!!.id.toString() + "", cell!!.getId().toString() + "")
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 51, caster!!.id.toString() + "", cell.getId().toString() + "")
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 950, target.id.toString() + "", target.id.toString() + "," + EffectConstant.ETAT_PORTE + ",0")
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 950, caster!!.id.toString() + "", caster!!.id.toString() + "," + EffectConstant.ETAT_PORTEUR + ",0")
         FrigostRuntime.INSTANCE.onForcedMoveResolved(
@@ -1872,14 +1874,15 @@ open class Effect {
 
     //Crear un  trampa
     private fun applyEffect_400(fight: Fight) {
-        if (!cell!!.isWalkable(true))
+        val cell = this.cell ?: return
+        if (!cell.isWalkable(true))
             return//Si casilla no transitable
-        if (cell!!.getFirstFighter() != null && !cell!!.getFirstFighter()!!.isHide())
+        if (cell.getFirstFighter() != null && !cell.getFirstFighter()!!.isHide())
             return//Si la casilla es toma por un jugador
 
         //Si la casilla es toma por el centro de un piege
         for (p in fight.getAllTraps()) {
-            if (p.cell.getId() == cell!!.getId())
+            if (p.cell.getId() == cell.getId())
                 return
         }
 
@@ -1889,18 +1892,19 @@ open class Effect {
         val size = World.world.getCryptManager().getIntByHashedValue(po!![1]).toByte()
         val TS = World.world.getSort(spellID)!!.getStatsByLevel(level)
 
-        val g = Trap(fight, caster!!, cell!!, size, TS!!, spellID, level.toByte(), args3)
+        val g = Trap(fight, caster!!, cell, size, TS!!, spellID, level.toByte(), args3)
         fight.getAllTraps().add(g)
         val team = caster!!.team + 1
-        var str = "GDZ+" + cell!!.getId() + ";" + size + ";" + args3
+        var str = "GDZ+" + cell.getId() + ";" + size + ";" + args3
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, team, 999, caster!!.id.toString() + "", str, this.effectID)
-        str = "GDC" + cell!!.getId() + ";Haaaaaaaaz3005;"
+        str = "GDC" + cell.getId() + ";Haaaaaaaaz3005;"
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, team, 999, caster!!.id.toString() + "", str, this.effectID)
     }
 
     // Añadido de una glifo
     private fun applyEffect_402(fight: Fight) {
-        if (!cell!!.isWalkable(true))
+        val cell = this.cell ?: return
+        if (!cell.isWalkable(true))
             return//Si casilla no transitable
 
         val spellID = this.args1
@@ -1909,7 +1913,7 @@ open class Effect {
         val duration = this.turn.toByte()
         val TS = World.world.getSort(spellID)!!.getStatsByLevel(level)
 
-        val g = Glyph(fight, caster!!, cell!!, this.areaEffect!!, TS!!, duration, this.spellID, color)
+        val g = Glyph(fight, caster!!, cell, this.areaEffect!!, TS!!, duration, this.spellID, color)
         fight.getAllGlyphs().add(g)
         g.appear()
     }
@@ -2073,7 +2077,8 @@ open class Effect {
     private fun applyEffect_783(fight: Fight) {
 
 
-        val ccase = caster!!.cell
+        val caster = this.caster ?: return
+        val ccase = caster.cell
         //Se calcula el orientación entra los 2 casillas
         val dir = PathFinding.getDirBetweenTwoCase(ccase!!.getId(), cell!!.getId(), fight.getMap(), true)
         //Se calcula el id de la casilla a lado del lanzador en la dirección obtenue
@@ -2116,9 +2121,9 @@ open class Effect {
         target.setCell(cell)
         target.cell!!.addFighter(target)
 
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 5, caster!!.id.toString() + "", target.id.toString() + "," + cell!!.getId(), this.effectID)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 5, caster.id.toString() + "", target.id.toString() + "," + cell!!.getId(), this.effectID)
         FrigostRuntime.INSTANCE.onForcedMoveResolved(
-                fight, caster!!, target, fromCellId, cell!!.getId(), this.effectID, spellID)
+                fight, caster, target, fromCellId, cell!!.getId(), this.effectID, spellID)
         Trap.doTraps(fight, target)
     }
 

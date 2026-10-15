@@ -4458,7 +4458,7 @@ class Fight {
                         feature.frigost.quests.FrigostQuestRuntime.afterFight(player)
                         feature.gladiatrool.GladiaRuntime.afterHuntFight(player)
                         SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.getMap(), fighter.getId().toLong())
-                        Database.getStatics().playerData!!.update(player)
+                        Database.getStatics().playerData.update(player)
                     }
 
                 }
@@ -4534,7 +4534,7 @@ class Fight {
                         SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(getMapOld(), fighter.getCollector()!!.id.toLong())
                         fighter.getCollector()!!.reloadTimer()
                         this.getCollector()!!.delCollector(fighter.getCollector()!!.id)
-                        Database.getDynamics().collectorData!!.delete(fighter.getCollector()!!.id)
+                        Database.getDynamics().collectorData.delete(fighter.getCollector()!!.id)
                     }
 
                     if (fighter.getPrism() != null) {
@@ -4563,7 +4563,7 @@ class Fight {
                         this.getMapOld().RemoveNpc(id)
                         SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(getMapOld(), id.toLong())
                         World.world.removePrisme(id)
-                        Database.getDynamics().prismData!!.delete(id)
+                        Database.getDynamics().prismData.delete(id)
                     }
 
                     if (fighter.getMob() != null)
@@ -5123,13 +5123,13 @@ class Fight {
                 }
                 stats = Formulas.removeLastChar(stats!!)
                 if(isBossSoulStone) {
-                    this.setFullSoul(SoulStone(Database.getStatics().objectData!!.getNextId(), 1, 10417, Constant.ITEM_POS_NO_EQUIPED, stats)) // Crea la piedra de éme
+                    this.setFullSoul(SoulStone(Database.getStatics().objectData.getNextId(), 1, 10417, Constant.ITEM_POS_NO_EQUIPED, stats)) // Crea la piedra de éme
                 }
                 else if(isArchiSoulStone) {
-                    this.setFullSoul(SoulStone(Database.getStatics().objectData!!.getNextId(), 1, 10418, Constant.ITEM_POS_NO_EQUIPED, stats)) // Crea la piedra de éme
+                    this.setFullSoul(SoulStone(Database.getStatics().objectData.getNextId(), 1, 10418, Constant.ITEM_POS_NO_EQUIPED, stats)) // Crea la piedra de éme
                 }
                 else{
-                    this.setFullSoul(SoulStone(Database.getStatics().objectData!!.getNextId(), 1, 7010, Constant.ITEM_POS_NO_EQUIPED, stats)) // Crea la piedra de éme
+                    this.setFullSoul(SoulStone(Database.getStatics().objectData.getNextId(), 1, 7010, Constant.ITEM_POS_NO_EQUIPED, stats)) // Crea la piedra de éme
                 }
                 winners.stream().filter { F -> !F.isInvocation() && F.haveState(EffectConstant.ETAT_CAPT_AME) }.forEach { F -> getCapturer().add(F) }
                 if (this.getCapturer().size > 0 && !SoulStone.isInArenaMap(this.getMapOld().getId().toInt()) && !this.getMapOld().isArena()) // Se hay de captureurs
@@ -5506,12 +5506,12 @@ class Fight {
                                         GameMap.fixMobGroupObjects.put(infos, objects)
                                     } else {
                                         GameMap.fixMobGroupObjects.put(infos, objects)
-                                        Database.getDynamics().heroicMobsGroups!!.insertFix(this.getMapOld().getId(), group, objects)
+                                        Database.getDynamics().heroicMobsGroups.insertFix(this.getMapOld().getId(), group, objects)
                                     }
                                 } else {
                                     group.getObjects().addAll(objects)
                                     this.getMapOld().respawnGroup(group)
-                                    Database.getDynamics().heroicMobsGroups!!.insert(this.getMapOld().getId(), group, objects)
+                                    Database.getDynamics().heroicMobsGroups.insert(this.getMapOld().getId(), group, objects)
                                 }
                             } else { // mob loose..
                                 list = Fight.give(if (group.isFix()) GameMap.fixMobGroupObjects.get(this.getMapOld().getId().toString() + "," + group.getCellId())!! else group.getObjects(), winners)
@@ -6482,7 +6482,7 @@ class Fight {
                 }
                 packet.append(drops).append(";") // Drop
                 packet.append(winkamas).append("|")
-                Database.getDynamics().collectorData!!.update(collector)
+                Database.getDynamics().collectorData.update(collector)
             }
             return packet.toString()
         } catch (e: Exception) {

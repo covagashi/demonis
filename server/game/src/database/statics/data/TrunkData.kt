@@ -28,7 +28,7 @@ class TrunkData(dataSource: HikariDataSource) : AbstractDAO<Trunk>(dataSource) {
                     while (RS.next()) {
                         val trunk = Trunk(RS.getInt("id"), RS.getInt("id_house"), RS.getShort("mapid"), RS.getInt("cellid"))
                         World.world.addTrunk(trunk)
-                        Database.getDynamics().trunkData!!.exist(trunk)
+                        Database.getDynamics().trunkData.exist(trunk)
                         nbr++
                     }
                 }
@@ -50,7 +50,7 @@ class TrunkData(dataSource: HikariDataSource) : AbstractDAO<Trunk>(dataSource) {
                     statement.setInt(4, trunk.cellId)
                     executeUpdate(statement)
 
-                    Database.getDynamics().trunkData!!.insert(trunk)
+                    Database.getDynamics().trunkData.insert(trunk)
                 }
             }
         } catch (e: SQLException) {

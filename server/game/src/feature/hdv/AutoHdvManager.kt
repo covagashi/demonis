@@ -174,7 +174,7 @@ class AutoHdvManager private constructor() {
                 hdv.addEntry(entry, false)
                 if (template.getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
                     if (!registerSystemMountCertificateEntry(entry)) {
-                        Database.getDynamics().hdvObjectData!!.deleteSafe(`object`.getGuid())
+                        Database.getDynamics().hdvObjectData.deleteSafe(`object`.getGuid())
                         hdv.delEntry(entry)
                         cleanupFailedSystemOfferObject(`object`)
                         System.err.println("[v1.5.4] Automatic HDV: certificado no publicado porque el metadato de expiración no pudo persistirse.")
@@ -304,7 +304,7 @@ class AutoHdvManager private constructor() {
         if (AutoHdvRules.fullSoul(template.getType())) {
             if (AutoHdvRules.rejection(template) != null) return null
             // Same proven gem grupo and grados, pero native boss capture category (124).
-            return AutoHdvRules.createBossCapture(Database.getStatics().objectData!!.getNextId(), template, quantity)
+            return AutoHdvRules.createBossCapture(Database.getStatics().objectData.getNextId(), template, quantity)
         }
         if (template.getType() == Constant.ITEM_TYPE_FAMILIER)
             return AutoHdvRules.createPet(template, random, Config.INSTANCE.AUTO_HDV_PET_MIN_PERCENT, Config.INSTANCE.AUTO_HDV_PET_MAX_PERCENT)
@@ -436,7 +436,7 @@ class AutoHdvManager private constructor() {
                 "WHERE `TABLE_SCHEMA` = DATABASE() AND `TABLE_NAME`='hdvs_items' AND `COLUMN_NAME`='id'"
 
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.createStatement().use { statement ->
                     statement.executeQuery(inspect).use { result ->
                         if (!result.next()) {
@@ -491,7 +491,7 @@ class AutoHdvManager private constructor() {
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
 
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.createStatement().use { statement ->
                     statement.execute(sql)
                 }
@@ -509,7 +509,7 @@ class AutoHdvManager private constructor() {
                 "ON DUPLICATE KEY UPDATE `item_id`=VALUES(`item_id`), `expires_at`=VALUES(`expires_at`)"
 
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.prepareStatement(sql).use { statement ->
                     statement.setInt(1, entry.id)
                     statement.setLong(2, entry.gameObject!!.getGuid())
@@ -525,7 +525,7 @@ class AutoHdvManager private constructor() {
     private fun countSystemEntries(): Int {
         val sql = "SELECT COUNT(*) FROM `demonis_system_hdv_entries`"
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.createStatement().use { statement ->
                     statement.executeQuery(sql).use { result ->
                         return if (result.next()) result.getInt(1) else 0
@@ -552,10 +552,10 @@ class AutoHdvManager private constructor() {
             }
 
             if (managed != null && managed.hdv.delEntry(memoryEntry)) {
-                Database.getDynamics().hdvObjectData!!.delete(memoryEntry!!.gameObject!!.getGuid())
+                Database.getDynamics().hdvObjectData.delete(memoryEntry!!.gameObject!!.getGuid())
 
                 if (World.world.getGameObject(systemEntry.itemId) != null) {
-                    Database.getStatics().objectData!!.delete(systemEntry.itemId)
+                    Database.getStatics().objectData.delete(systemEntry.itemId)
                     World.world.removeGameObject(systemEntry.itemId)
                 }
             }
@@ -592,7 +592,7 @@ class AutoHdvManager private constructor() {
 
     private fun deleteMetadataByItemId(itemId: Long) {
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.prepareStatement(
                         "DELETE FROM `demonis_system_hdv_entries` WHERE `item_id`=?").use { statement ->
                     statement.setLong(1, itemId)
@@ -613,7 +613,7 @@ class AutoHdvManager private constructor() {
         }
 
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.createStatement().use { statement ->
                     statement.executeQuery(
                             "SELECT `item_id` FROM `demonis_system_hdv_entries`").use { result ->
@@ -674,9 +674,9 @@ class AutoHdvManager private constructor() {
             if (!managed.hdv.delEntry(memoryEntry))
                 continue
 
-            Database.getDynamics().hdvObjectData!!.delete(memoryEntry.gameObject!!.getGuid())
+            Database.getDynamics().hdvObjectData.delete(memoryEntry.gameObject!!.getGuid())
             if (World.world.getGameObject(systemEntry.itemId) != null) {
-                Database.getStatics().objectData!!.delete(systemEntry.itemId)
+                Database.getStatics().objectData.delete(systemEntry.itemId)
                 World.world.removeGameObject(systemEntry.itemId)
             }
             deleteMetadataByItemId(systemEntry.itemId)
@@ -690,7 +690,7 @@ class AutoHdvManager private constructor() {
     private fun hasMetadata(itemId: Long): Boolean {
         val sql = "SELECT 1 FROM `demonis_system_hdv_entries` WHERE `item_id`=? LIMIT 1"
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.prepareStatement(sql).use { statement ->
                     statement.setLong(1, itemId)
                     statement.executeQuery().use { result ->
@@ -708,7 +708,7 @@ class AutoHdvManager private constructor() {
                 (if (expiredOnly) " WHERE `expires_at` <= NOW()" else "")
         val entries = ArrayList<SystemEntry>()
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.createStatement().use { statement ->
                     statement.executeQuery(sql).use { result ->
                         while (result.next())
@@ -741,7 +741,7 @@ class AutoHdvManager private constructor() {
         val expiredIds = ArrayList<Int>()
         val select = "SELECT `hdv_entry_id` FROM `demonis_system_hdv_entries` WHERE `expires_at` <= NOW()"
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.createStatement().use { statement ->
                     statement.executeQuery(select).use { result ->
                         while (result.next()) {
@@ -777,14 +777,14 @@ class AutoHdvManager private constructor() {
             val hdv = World.world.getHdv(entry.hdvId) ?: continue
 
             // La línea HDV desaparece antes de el objeto a fin que un fallo ultérieur nunca rende el certificado a nuevo achetable.
-            if (!Database.getDynamics().hdvObjectData!!.deleteSafe(`object`.getGuid())) {
+            if (!Database.getDynamics().hdvObjectData.deleteSafe(`object`.getGuid())) {
                 System.err.println("[v1.5.4] Automatic HDV: certificado de sistema expirado " + `object`.getGuid()
                         + " conservado porque la línea hdvs_items no pudo eliminarse.")
                 continue
             }
             hdv.delEntry(entry)
 
-            val objectDeleted = Database.getStatics().objectData!!.deleteSafe(`object`.getGuid())
+            val objectDeleted = Database.getStatics().objectData.deleteSafe(`object`.getGuid())
             if (objectDeleted) {
                 World.world.removeGameObject(`object`.getGuid())
                 deleteSystemMountCertificate(`object`)
@@ -839,7 +839,7 @@ class AutoHdvManager private constructor() {
         val sql = "INSERT INTO `demonis_system_hdv_entries` (`hdv_entry_id`,`item_id`,`expires_at`) VALUES (?,?,?) " +
                 "ON DUPLICATE KEY UPDATE `item_id`=VALUES(`item_id`), `expires_at`=VALUES(`expires_at`)"
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.prepareStatement(sql).use { statement ->
                     statement.setInt(1, entry.id)
                     statement.setLong(2, entry.gameObject!!.getGuid())
@@ -888,7 +888,7 @@ class AutoHdvManager private constructor() {
 
             // Las monturas synthétiques su castrées para no e transformar el stock automático HDV en fuente de élevage ilimitada.
             mount.setCastrated()
-            Database.getStatics().mountData!!.update(mount)
+            Database.getStatics().mountData.update(mount)
             if (!isSystemMountPersisted(mount)) {
                 throw IllegalStateException("Mount de sistema no persistida : " + mount.getId())
             }
@@ -921,7 +921,7 @@ class AutoHdvManager private constructor() {
         }
         val sql = "SELECT `owner`,`reproductions` FROM `world.entity.mounts` WHERE `id`=?"
         try {
-            Database.getStatics().dataSource!!.connection.use { connection ->
+            Database.getStatics().dataSource.connection.use { connection ->
                 connection.prepareStatement(sql).use { statement ->
                     statement.setInt(1, mount.getId())
                     statement.executeQuery().use { result ->
@@ -960,7 +960,7 @@ class AutoHdvManager private constructor() {
         }
         val sql = "DELETE FROM `world.entity.mounts` WHERE `id`=? AND `owner`=?"
         try {
-            Database.getStatics().dataSource!!.connection.use { connection ->
+            Database.getStatics().dataSource.connection.use { connection ->
                 connection.prepareStatement(sql).use { statement ->
                     statement.setInt(1, mountId)
                     statement.setInt(2, SYSTEM_MOUNT_OWNER)
@@ -999,8 +999,8 @@ class AutoHdvManager private constructor() {
         if (`object` == null) {
             return
         }
-        Database.getDynamics().hdvObjectData!!.deleteSafe(`object`.getGuid())
-        if (Database.getStatics().objectData!!.deleteSafe(`object`.getGuid())) {
+        Database.getDynamics().hdvObjectData.deleteSafe(`object`.getGuid())
+        if (Database.getStatics().objectData.deleteSafe(`object`.getGuid())) {
             World.world.removeGameObject(`object`.getGuid())
         }
         if (`object`.getTemplate() != null && `object`.getTemplate().getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
@@ -1013,7 +1013,7 @@ class AutoHdvManager private constructor() {
      */
     private fun cleanupManagedMountCertificateMetadata(entryId: Int) {
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.prepareStatement(
                         "DELETE FROM `demonis_system_hdv_entries` WHERE `hdv_entry_id`=?").use { statement ->
                     statement.setInt(1, entryId)
@@ -1054,14 +1054,14 @@ class AutoHdvManager private constructor() {
             }
 
             val hdv = World.world.getHdv(memoryEntry.hdvId) ?: continue
-            if (!Database.getDynamics().hdvObjectData!!.deleteSafe(`object`.getGuid())) {
+            if (!Database.getDynamics().hdvObjectData.deleteSafe(`object`.getGuid())) {
                 System.err.println("[v1.5.4] Automatic HDV: certificado de sistema inválido " + `object`.getGuid()
                         + " no retirado porque la línea hdvs_items no pudo eliminarse.")
                 continue
             }
 
             hdv.delEntry(memoryEntry)
-            if (Database.getStatics().objectData!!.deleteSafe(`object`.getGuid())) {
+            if (Database.getStatics().objectData.deleteSafe(`object`.getGuid())) {
                 World.world.removeGameObject(`object`.getGuid())
             }
             if (mount != null && mount.getOwner() == SYSTEM_MOUNT_OWNER) {

@@ -257,7 +257,7 @@ class Action {
                 if (player.hasItemTemplate(Templateid, 1)) {
                     player.removeByTemplateID(Templateid, 1);
                     player.setMascotte(idMascotte);
-                    Database.getStatics().playerData!!.update(player);
+                    Database.getStatics().playerData.update(player);
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~"
                             + itemID);
                     SocketManager.GAME_SEND_ALTER_GM_PACKET(player.getCurMap(), player);
@@ -512,7 +512,7 @@ class Action {
                     }
                     player.setPdv(player.getMaxPdv());
                     SocketManager.GAME_SEND_STATS_PACKET(player);
-                    Database.getStatics().playerData!!.update(player);
+                    Database.getStatics().playerData.update(player);
                 } catch (e: Exception) {
                     e.printStackTrace();
                     return true;
@@ -1063,7 +1063,7 @@ class Action {
                     return true;
                 player.unlearnJob(m2.id);
                 SocketManager.GAME_SEND_STATS_PACKET(player);
-                Database.getStatics().playerData!!.update(player);
+                Database.getStatics().playerData.update(player);
 
             }
             24 -> {
@@ -1263,7 +1263,7 @@ class Action {
                         if (random == 100)
                             tutorial = 31;
                         else
-                            Database.getDynamics().npcQuestionData!!.updateLot();
+                            Database.getDynamics().npcQuestionData.updateLot();
                     }
                     val tuto = World.world.getTutorial(tutorial)
                     if (tuto == null)
@@ -1744,7 +1744,7 @@ class Action {
                     target!!.set_title(title1);
                     SocketManager.GAME_SEND_MESSAGE(player, "Ahora tienes un nuevo título.");
                     SocketManager.GAME_SEND_STATS_PACKET(player);
-                    Database.getStatics().playerData!!.update(player);
+                    Database.getStatics().playerData.update(player);
                     if (target.getFight() == null)
                         SocketManager.GAME_SEND_ALTER_GM_PACKET(player.getCurMap(), player);
                 } catch (e: Exception) {
@@ -2410,7 +2410,7 @@ class Action {
                         World.world.addGameObject(obj, true);
                     obj.refreshStatsObjet("325#0#0#"
                             + System.currentTimeMillis());
-                    Database.getStatics().playerData!!.update(player);
+                    Database.getStatics().playerData.update(player);
                     SocketManager.GAME_SEND_Ow_PACKET(player);
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 6653);
@@ -4026,7 +4026,7 @@ class Action {
                         }
 
                         player.learnJob(World.world.getMetier(metierId)!!);
-                        Database.getStatics().playerData!!.update(player);
+                        Database.getStatics().playerData.update(player);
                         SocketManager.GAME_SEND_Ow_PACKET(player);
                     }
                 } catch (e: Exception) {
@@ -4068,7 +4068,7 @@ class Action {
                                 SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                         + 1 + "~" + obj.getTemplate().id);
                                 World.world.addGameObject(obj, true);
-                                Database.getStatics().playerData!!.update(player);
+                                Database.getStatics().playerData.update(player);
                                 SocketManager.GAME_SEND_Ow_PACKET(player);
                                 return false;
                             }
@@ -4116,7 +4116,7 @@ class Action {
                                 SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                         + 1 + "~" + obj.getTemplate().id);
                                 World.world.addGameObject(obj, true);
-                                Database.getStatics().playerData!!.update(player);
+                                Database.getStatics().playerData.update(player);
                                 SocketManager.GAME_SEND_Ow_PACKET(player);
                                 return false;
                             }
@@ -4161,7 +4161,7 @@ class Action {
                             
 
                             player.learnJob(World.world.getMetier(36)!!);
-                            Database.getStatics().playerData!!.update(player);
+                            Database.getStatics().playerData.update(player);
                             SocketManager.GAME_SEND_Ow_PACKET(player);
                         }
 
@@ -4203,7 +4203,7 @@ class Action {
                                 SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                         + 1 + "~" + obj.getTemplate().id);
                                 World.world.addGameObject(obj, true);
-                                Database.getStatics().playerData!!.update(player);
+                                Database.getStatics().playerData.update(player);
                                 SocketManager.GAME_SEND_Ow_PACKET(player);
                                 return false;
                             }
@@ -4251,7 +4251,7 @@ class Action {
                                 
 
                                 player.learnJob(World.world.getMetier(41)!!);
-                                Database.getStatics().playerData!!.update(player);
+                                Database.getStatics().playerData.update(player);
                                 SocketManager.GAME_SEND_Ow_PACKET(player);
                             }
 
@@ -4314,7 +4314,7 @@ class Action {
                         
 
                         player.learnJob(World.world.getMetier(mId)!!);
-                        Database.getStatics().playerData!!.update(player);
+                        Database.getStatics().playerData.update(player);
                         SocketManager.GAME_SEND_Ow_PACKET(player);
                         return true;
                     }
@@ -4336,7 +4336,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + item2);
                         player.removeByTemplateID(item2, 1);
                     }
-                    Database.getStatics().playerData!!.update(player);
+                    Database.getStatics().playerData.update(player);
                     SocketManager.GAME_SEND_Ow_PACKET(player);
                     return true;
                 } catch (e: Exception) {
@@ -4376,7 +4376,7 @@ class Action {
                                             + 1 + "~"
                                             + obj.getTemplate().id);
                                     World.world.addGameObject(obj, true);
-                                    Database.getStatics().playerData!!.update(player);
+                                    Database.getStatics().playerData.update(player);
                                     SocketManager.GAME_SEND_Ow_PACKET(player);
                                     return true;
                                 }

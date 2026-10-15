@@ -200,10 +200,10 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
             }
         }
 
-        val questPlayer = QuestPlayer(Database.getStatics().questPlayerData!!.getNextId(), id, false, player.id, "")
+        val questPlayer = QuestPlayer(Database.getStatics().questPlayerData.getNextId(), id, false, player.id, "")
         player.addQuestPerso(questPlayer)
         SocketManager.GAME_SEND_Im_PACKET(player, "054;" + this.id)
-        Database.getStatics().questPlayerData!!.add(questPlayer)
+        Database.getStatics().questPlayerData.add(questPlayer)
         SocketManager.GAME_SEND_MAP_NPCS_GMS_PACKETS(player.gameClient, player.curMap!!)
 
         if (!this.actions.isEmpty()) {
@@ -212,7 +212,7 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
             }
         }
 
-        Database.getStatics().playerData!!.update(player)
+        Database.getStatics().playerData.update(player)
     }
 
     fun updateQuestData(player: Player, validation: Boolean, type: Int) {
@@ -287,7 +287,7 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
                             applyButinOfQuest(player, ansObjectif)
                     }
                 }
-                Database.getStatics().playerData!!.update(player)
+                Database.getStatics().playerData.update(player)
             }
         }
     }

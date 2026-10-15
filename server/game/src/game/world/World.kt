@@ -458,7 +458,7 @@ class World {
             // Si se creado el objeto porque él existía no se el rajoute a los objetos del mundo
             if (toCreate) {
                 addGameObjectInWorld(gameObject)
-                Database.getStatics().objectData!!.insert(gameObject)
+                Database.getStatics().objectData.insert(gameObject)
             }
         }
     }
@@ -469,9 +469,9 @@ class World {
         // Reparación de objeto négatif
         if(Obj != null) {
             if (guid < 0 && Obj.getTemplate().getType() != Constant.ITEM_TYPE_DRAGODINDE) {
-                var newID = Database.getStatics().objectData!!.getNextId()
+                var newID = Database.getStatics().objectData.getNextId()
                 Obj.setGuid(newID)
-                Database.getStatics().objectData!!.updateID(Obj,guid)
+                Database.getStatics().objectData.updateID(Obj,guid)
                 objects.remove(guid)
                 objects.put(newID,Obj)
                 if(Obj.getTemplate().getType() == Constant.ITEM_TYPE_FAMILIER){
@@ -480,7 +480,7 @@ class World {
                     if(petTochange != null){
                         petTochange.objectId = newID
                         println("" + guid + " : corrección de ID : " + newID)
-                        Database.getStatics().petData!!.updateID(petTochange,guid)
+                        Database.getStatics().petData.updateID(petTochange,guid)
                         PetsEntry.remove(guid)
                         PetsEntry.put(newID,petTochange)
                     }
@@ -499,7 +499,7 @@ class World {
     fun removeGameObject(id: Long) {
         if(objects.containsKey(id))
             objects.remove(id)
-        Database.getStatics().objectData!!.delete(id)
+        Database.getStatics().objectData.delete(id)
     }
     //endregion
 
@@ -567,7 +567,7 @@ class World {
             minaLogger.setLevel(Level.ERROR)
         }
 
-        Database.getStatics().serverData!!.loggedZero()
+        Database.getStatics().serverData.loggedZero()
         logger.debug("El reinicio de los jugadores conectados realizado correctamente.")
         var hikariLogger = LoggerFactory.getLogger("com.zaxxer.hikari") as Logger
         if(hikariLogger!=null)
@@ -575,40 +575,40 @@ class World {
             hikariLogger.setLevel(Level.ERROR)
         }
 
-        Database.getStatics().worldEntityData!!.load(null)
+        Database.getStatics().worldEntityData.load(null)
         logger.debug("El id máximo de todas las entidades calculado correctamente.")
         logger.debug("Cargando plantilla de mascotas...")
-        Database.getDynamics().petTemplateData!!.load()
+        Database.getDynamics().petTemplateData.load()
         logger.debug("... " + Pets.size +" plantillas de mascotas cargadas correctamente.")
         logger.debug("Cargando comandos de administración...")
-        Database.getStatics().commandData!!.load(null)
+        Database.getStatics().commandData.load(null)
         logger.debug("... " + Command.commands.size +" comandos de administración cargados correctamente.")
         logger.debug("Cargando grupos de administración...")
-        Database.getStatics().groupData!!.load(null)
+        Database.getStatics().groupData.load(null)
         logger.debug("... " + Group.getGroups().size +" grupos de administración cargados correctamente.")
         logger.debug("Cargando mensajes informativos ...")
-        Database.getStatics().pubData!!.load(null)
+        Database.getStatics().pubData.load(null)
         logger.debug("... " + WorldPub.pubs.size +" mensajes informativos cargados correctamente.")
         logger.debug("Cargando encarnaciones ...")
-        Database.getDynamics().fullMorphData!!.load()
+        Database.getDynamics().fullMorphData.load()
         logger.debug("... " + fullmorphs.size +" encarnaciones cargadas correctamente.")
         logger.debug("Cargando monstruos extra ...")
-        Database.getDynamics().extraMonsterData!!.load()
+        Database.getDynamics().extraMonsterData.load()
         logger.debug("... " + extraMonstre.size +" monstruos extra cargados correctamente.")
         logger.debug("Cargando experiencias de niveles ...")
-        Database.getDynamics().experienceData!!.load()
+        Database.getDynamics().experienceData.load()
         logger.debug("... " + experiences.size +" experiencias de niveles cargadas correctamente.")
         logger.debug("Cargando plantillas de hechizos (valor Retro) ...")
-        Database.getDynamics().spellData!!.load()
+        Database.getDynamics().spellData.load()
         logger.debug("... "+ spells.size + " plantillas de hechizos cargadas correctamente.")
         logger.debug("Cargando grados de hechizos (valor Retro) ...")
-        Database.getDynamics().spellGradeData!!.load()
+        Database.getDynamics().spellGradeData.load()
         logger.debug("... "+ spellsgrades.size + " grados de hechizos cargados correctamente.")
         logger.debug("Cargando plantillas de disparadores de hechizos (valor Retro) ...")
-        Database.getDynamics().triggerSpellEffectData!!.load()
+        Database.getDynamics().triggerSpellEffectData.load()
         logger.debug("... "+ spellstriggers.size + " plantillas de disparadores de hechizos cargadas correctamente.")
         logger.debug("Cargando efectos de hechizos (valor Retro) ...")
-        Database.getDynamics().spellEffectData!!.load()
+        Database.getDynamics().spellEffectData.load()
         logger.debug("... Todos los efectos de hechizos cargados correctamente.")
         logger.debug("Affecting Type to SpellGrade ...")
         for (Sg in spellsgrades.values) {
@@ -617,147 +617,147 @@ class World {
 
         logger.debug("... Todos los SpellGrade han sido tipados correctamente.")
         logger.debug("Cargando plantillas de monstruos ...")
-        Database.getDynamics().monsterData!!.load()
+        Database.getDynamics().monsterData.load()
         logger.debug("... "+ MobTemplates.size +" plantillas de monstruos cargadas correctamente.")
         logger.debug("Cargando plantillas de objetos ...")
-        Database.getDynamics().objectTemplateData!!.load()
+        Database.getDynamics().objectTemplateData.load()
         logger.debug("... "+ ObjTemplates.size +" plantillas de objetos cargadas correctamente.")
         logger.debug("... "+Boutique.items.size+" objetos de tienda cargados correctamente.")
         logger.debug("Cargando objetos ya generados...")
-        Database.getStatics().objectData!!.load()
+        Database.getStatics().objectData.load()
         logger.debug("... "+ objects.size +" objetos generados cargados correctamente.")
         logger.debug("Cargando plantillas de NPC ...")
-        Database.getDynamics().npcTemplateData!!.load()
+        Database.getDynamics().npcTemplateData.load()
         logger.debug("... "+ npcsTemplate.size+ " plantillas de NPC cargadas correctamente.")
         logger.debug("Cargando preguntas de los NPC ...")
-        Database.getDynamics().npcQuestionData!!.load()
+        Database.getDynamics().npcQuestionData.load()
         logger.debug("... "+ questions.size +" Preguntas de los NPC cargadas correctamente.")
         logger.debug("Cargando respuestas de los NPC ...")
-        Database.getDynamics().npcAnswerData!!.load()
+        Database.getDynamics().npcAnswerData.load()
         logger.debug("... "+ answers.size +" Respuestas de los NPC cargadas correctamente.")
         logger.debug("Cargando objetivos de misión ...")
-        Database.getDynamics().questObjectiveData!!.load()
+        Database.getDynamics().questObjectiveData.load()
         logger.debug("... "+ QuestObjectif.getQuestObjectifList().size +" objetivos de misión cargados correctamente.")
         logger.debug("Cargando pasos de misión ...")
-        Database.getDynamics().questStepData!!.load()
+        Database.getDynamics().questStepData.load()
         logger.debug("... "+ QuestStep.getQuestStepList().size +" pasos de misión cargados correctamente.")
         logger.debug("Cargando datos de misiones ...")
-        Database.getDynamics().questData!!.load()
+        Database.getDynamics().questData.load()
         logger.debug("... "+ Quest.getQuestList().size +" datos de misiones cargados correctamente.")
         logger.debug("Adding Quest data to NPC ...")
-        Database.getDynamics().npcTemplateData!!.loadQuest()
+        Database.getDynamics().npcTemplateData.loadQuest()
         logger.debug("... Todas las misiones han sido añadidas a los PNJ.")
-        Database.getDynamics().prismData!!.load()
+        Database.getDynamics().prismData.load()
         logger.debug("Los prismas cargados correctamente.")
-        var modernClassCount = Database.getStatics().modernClassRegistryData!!.load()
+        var modernClassCount = Database.getStatics().modernClassRegistryData.load()
         logger.debug("El registro de clases modernas cargado correctamente: " + modernClassCount + " classes.")
-        var modernSpellSourceCount = Database.getStatics().modernSpellSourceData!!.load()
+        var modernSpellSourceCount = Database.getStatics().modernSpellSourceData.load()
         logger.debug("El catálogo fuente moderno cargado correctamente: " + modernSpellSourceCount + " spells (132 Portal + 22 Roublard).")
-        var modernSpellRankCount = Database.getStatics().modernSpellRankData!!.load()
+        var modernSpellRankCount = Database.getStatics().modernSpellRankData.load()
         logger.debug("El catálogo de rangos moderno cargado correctamente: " + modernSpellRankCount + " physical ranks.")
-        var modernSpellLegacyBridgeCount = Database.getStatics().modernSpellLegacyBridgeData!!.load()
+        var modernSpellLegacyBridgeCount = Database.getStatics().modernSpellLegacyBridgeData.load()
         logger.debug("El puente de hechizos legacy moderno cargado correctamente: " + modernSpellLegacyBridgeCount + " aliases.")
-        Database.getStatics().classeData!!.load()
+        Database.getStatics().classeData.load()
         logger.debug("Las clases estáticas cargadas correctamente.")
-        Database.getStatics().areaData!!.load()
+        Database.getStatics().areaData.load()
         logger.debug("Los datos de áreas estáticas cargados correctamente.")
-        Database.getDynamics().areaData!!.load()
+        Database.getDynamics().areaData.load()
         logger.debug("Los datos de áreas dinámicas cargados correctamente.")
-        Database.getStatics().subAreaData!!.load()
+        Database.getStatics().subAreaData.load()
         logger.debug("Los datos de subáreas estáticas cargados correctamente.")
-        Database.getDynamics().subAreaData!!.load()
+        Database.getDynamics().subAreaData.load()
         logger.debug("Los datos de subáreas dinámicas cargados correctamente.")
-        Database.getDynamics().interactiveDoorData!!.load()
+        Database.getDynamics().interactiveDoorData.load()
         logger.debug("Las plantillas de puertas interactivas cargadas correctamente.")
-        Database.getDynamics().interactiveObjectData!!.load()
+        Database.getDynamics().interactiveObjectData.load()
         logger.debug("Las plantillas de objetos interactivos cargados correctamente.")
-        Database.getDynamics().craftData!!.load()
+        Database.getDynamics().craftData.load()
         logger.debug("Los crafteos cargados correctamente.")
-        Database.getDynamics().jobData!!.load()
+        Database.getDynamics().jobData.load()
         logger.debug("Los oficios cargados correctamente.")
-        Database.getDynamics().objectSetData!!.load()
+        Database.getDynamics().objectSetData.load()
         logger.debug("Las panoplias cargadas correctamente.")
-        Database.getDynamics().mapData!!.load()
+        Database.getDynamics().mapData.load()
         logger.debug("Los mapas cargados correctamente.")
-        Database.getDynamics().scriptedCellData!!.load()
+        Database.getDynamics().scriptedCellData.load()
         logger.debug("Las celdas scripteadas cargadas correctamente.")
-        Database.getDynamics().endFightActionData!!.load()
+        Database.getDynamics().endFightActionData.load()
         logger.debug("Las acciones de fin de combate cargadas correctamente.")
-        Database.getDynamics().npcData!!.load()
+        Database.getDynamics().npcData.load()
         logger.debug("La colocación de personajes no jugadores realizada correctamente.")
-        Database.getStatics().petData!!.load()
+        Database.getStatics().petData.load()
         logger.debug("Las mascotas cargadas correctamente.")
-        Database.getDynamics().objectActionData!!.load()
+        Database.getDynamics().objectActionData.load()
         logger.debug("Las acciones de objetos cargadas correctamente.")
-        Database.getDynamics().dropData!!.load()
+        Database.getDynamics().dropData.load()
         logger.debug("Los drops cargados correctamente.")
         logger.debug("Las monturas cargadas correctamente.")
-        Database.getDynamics().animationData!!.load()
+        Database.getDynamics().animationData.load()
         logger.debug("Las animaciones cargadas correctamente.")
         if(Config.INSTANCE.AZURIOM) {
             logger.debug("Cargando cuentas web ...")
-            Database.getSites().accountWebData!!.load()
+            Database.getSites().accountWebData.load()
             logger.debug("... "+ accountsWeb.size+ " cuentas web cargadas correctamente.")
         }
 
         logger.debug("Cargando cuentas de juego ...")
-        Database.getStatics().accountData!!.load()
+        Database.getStatics().accountData.load()
         logger.debug("... "+accounts.size+" cuentas de juego cargadas correctamente.")
         if(Config.INSTANCE.AZURIOM) {
-            Database.getSites().accountWebData!!.syncGameAccountWithWebAccount()
+            Database.getSites().accountWebData.syncGameAccountWithWebAccount()
             logger.debug("Vinculación entre GameAccount y WebAccount realizada correctamente.")
         }
 
         logger.debug("Cargando jugadores ...")
-        Database.getStatics().playerData!!.load()
+        Database.getStatics().playerData.load()
         logger.debug(""+ players.size+" jugadores cargados correctamente.")
         logger.debug("Cargando misiones de jugadores ...")
-        Database.getStatics().questPlayerData!!.loadAll()
+        Database.getStatics().questPlayerData.loadAll()
         logger.debug("Las misiones de jugadores cargadas correctamente.")
-        Database.getDynamics().guildMemberData!!.load()
+        Database.getDynamics().guildMemberData.load()
         logger.debug("Los gremios y sus miembros cargados correctamente.")
-        Database.getStatics().titleData!!.load()
+        Database.getStatics().titleData.load()
         logger.debug("Los títulos cargados correctamente.")
         Database.getStatics().getSetsData()!!.load()
         logger.debug("Los sets cargados correctamente.")
-        Database.getDynamics().tutorialData!!.load()
+        Database.getDynamics().tutorialData.load()
         logger.debug("Los tutoriales cargados correctamente.")
-        Database.getStatics().mountParkData!!.load()
+        Database.getStatics().mountParkData.load()
         logger.debug("Los cercados estáticos de monturas cargados correctamente.")
-        Database.getDynamics().mountParkData!!.load()
+        Database.getDynamics().mountParkData.load()
         logger.debug("Los cercados dinámicos de monturas cargados correctamente.")
-        Database.getDynamics().collectorData!!.load()
+        Database.getDynamics().collectorData.load()
         logger.debug("Los recaudadores cargados correctamente.")
-        Database.getStatics().houseData!!.load()
+        Database.getStatics().houseData.load()
         logger.debug("Las casas estáticas cargadas correctamente.")
-        Database.getDynamics().houseData!!.load()
+        Database.getDynamics().houseData.load()
         logger.debug("Las casas dinámicas cargadas correctamente.")
-        Database.getStatics().trunkData!!.load()
+        Database.getStatics().trunkData.load()
         logger.debug("Los cofres estáticos cargados correctamente.")
-        Database.getDynamics().trunkData!!.load()
+        Database.getDynamics().trunkData.load()
         logger.debug("Los cofres dinámicos cargados correctamente.")
         // El démarrage del mundo ya no elimina automáticamente las cuentas o gremios inactivos.
         // El limpieza de referencias orphelines casas/cofres es conservado porque él no repose sobria el antigüedad de un jugador.
         clearInactiveHousesTrunk()
-        Database.getDynamics().zaapData!!.load()
+        Database.getDynamics().zaapData.load()
         logger.debug("Los zaaps cargados correctamente.")
-        Database.getDynamics().zaapiData!!.load()
+        Database.getDynamics().zaapiData.load()
         logger.debug("Los zappys cargados correctamente.")
-        Database.getDynamics().challengeData!!.load()
+        Database.getDynamics().challengeData.load()
         logger.debug("Los desafíos cargados correctamente.")
-        Database.getDynamics().hdvData!!.load()
+        Database.getDynamics().hdvData.load()
         logger.debug("Los mercadillos cargados correctamente.")
-        Database.getDynamics().hdvObjectData!!.load()
+        Database.getDynamics().hdvObjectData.load()
         logger.debug("Los objetos de mercadillos cargados correctamente.")
-        Database.getDynamics().dungeonData!!.load()
+        Database.getDynamics().dungeonData.load()
         logger.debug("Las mazmorras cargadas correctamente.")
-        Database.getDynamics().runeData!!.load(null)
+        Database.getDynamics().runeData.load(null)
         logger.debug("Las runas cargadas correctamente.")
         loadExtraMonster()
         logger.debug("Los monstruos extra añadidos a los mapas correctamente.")
         loadMonsterOnMap()
         logger.debug("Los grupos de monstruos añadidos a los mapas correctamente.")
-        Database.getDynamics().gangsterData!!.load()
+        Database.getDynamics().gangsterData.load()
         logger.debug("Los gangsters añadidos a los mapas correctamente.")
         logger.debug("Initialization of the dungeon : Dragon Pig.")
         PigDragon.initialize()
@@ -770,7 +770,7 @@ class World {
         Gladiatrool.initialize()
         logger.debug("Initialisation de la boutique IG.")
         Boutique.initPacket()
-        Database.getStatics().serverData!!.updateTime(time)
+        Database.getStatics().serverData.updateTime(time)
         logger.info("Todos los datos cargados correctamente a las " + SimpleDateFormat("dd/MM/yyyy - HH:mm:ss", Locale.FRANCE).format(Date()) + " in " + SimpleDateFormat("mm", Locale.FRANCE).format((System.currentTimeMillis() - time)) + " min " + SimpleDateFormat("ss", Locale.FRANCE).format((System.currentTimeMillis() - time)) + " s.")
         if(Config.INSTANCE.AZURIOM) {
             logger.debug("Inicializando conexión con Azuriom.")
@@ -884,7 +884,7 @@ class World {
                     trunk.kamas = 0 //Retirada kamas
                     trunk.key = "-" //ResetPass
                     trunk.ownerId = 0 //ResetOwner
-                    Database.getDynamics().trunkData!!.update(trunk)
+                    Database.getDynamics().trunkData.update(trunk)
                 }
             }
         }
@@ -991,11 +991,11 @@ class World {
         clearance.put("BankObj",nb)
         // Se elimina el enlace con el site Web
         if (Config.INSTANCE.AZURIOM && account.webAccount != null) {
-            Database.getSites().accountWebData!!.delete(account.id)
+            Database.getSites().accountWebData.delete(account.id)
         }
 
         // En very last se elimina en bdd
-        Database.getStatics().accountData!!.delete(account)
+        Database.getStatics().accountData.delete(account)
         // Se elimina también de la lista mundo
         accounts.remove(account.id)
         return clearance
@@ -1030,7 +1030,7 @@ class World {
         }
 
         // Se elimina la banco
-        Database.getDynamics().bankData!!.remove(account.id)
+        Database.getDynamics().bankData.remove(account.id)
         return nbObj
     }
 
@@ -1142,7 +1142,7 @@ class World {
 
     fun loadMonsterOnMap() {
         if(Config.INSTANCE.HEROIC) {
-            Database.getDynamics().heroicMobsGroups!!.load()
+            Database.getDynamics().heroicMobsGroups.load()
         }
         maps.values.stream().filter { map -> map != null }.forEach { map ->
             try {
@@ -1366,7 +1366,7 @@ class World {
                 }
 
                 // Elimina la montura en la base de dadas
-                Database.getStatics().mountData!!.delete(mount.getId())
+                Database.getStatics().mountData.delete(mount.getId())
                 // Elimina la montura de la collection en usando el iterator
                 (mountIterator as MutableIterator<Mount>).remove()
                 // Desconecta la montura del jugador
@@ -1517,7 +1517,7 @@ class World {
     fun getMountById(id: Int): Mount {
         var mount = Dragodindes.get(id)
         if(mount == null) {
-            Database.getStatics().mountData!!.load(id)
+            Database.getStatics().mountData.load(id)
             mount = Dragodindes.get(id)
         }
         return uncheckedCast(mount)
@@ -1664,7 +1664,7 @@ class World {
     fun addGuild(g: Guild, save: Boolean) {
         Guildes.put(g.id, g)
         if (save)
-            Database.getStatics().guildData!!.add(g)
+            Database.getStatics().guildData.add(g)
     }
 
     fun guildNameIsUsed(name: String): Boolean {
@@ -1685,7 +1685,7 @@ class World {
     fun getGuild(i: Int): Guild {
         var guild = Guildes.get(i)
         if(guild == null) {
-            Database.getStatics().guildData!!.load(i)
+            Database.getStatics().guildData.load(i)
             guild = Guildes.get(i)
         }
         return uncheckedCast(guild)
@@ -1709,7 +1709,7 @@ class World {
     }
 
     fun ReassignAccountToChar(account: Account) {
-        Database.getStatics().playerData!!.loadByAccountId(account.id)
+        Database.getStatics().playerData.loadByAccountId(account.id)
         players.values.stream().filter { player -> player.getAccID() == account.id }.forEach { player -> player.setAccount(account) }
     }
 
@@ -1742,8 +1742,8 @@ class World {
         GameMap.removeMountPark(id)
         Collector.removeCollector(id)
         Guildes.remove(id)
-        Database.getDynamics().guildMemberData!!.deleteAll(id)
-        Database.getStatics().guildData!!.delete(id)
+        Database.getDynamics().guildMemberData.deleteAll(id)
+        Database.getStatics().guildData.delete(id)
     }
 
     fun unloadPerso(g: Int) {
@@ -2227,7 +2227,7 @@ fun getNextIDPrisme(): Int {
         var pet = World.world.getPetsEntry(guid)
         if(pet != null) {
             World.world.removePetsEntry(guid)
-            Database.getStatics().petData!!.delete(guid)
+            Database.getStatics().petData.delete(guid)
         }
     }
 
@@ -2355,11 +2355,11 @@ fun getNextIDPrisme(): Int {
         if (p.getCurCell() != null && p.getFight() == null) {
             if (p.getCurCell()!!.getPlayers().contains(p)) {
                 p.getCurCell()!!.removePlayer(p)
-                Database.getStatics().playerData!!.update(p)
+                Database.getStatics().playerData.update(p)
             }
         }
         if (p.isOnline())
-            Database.getStatics().playerData!!.update(p)
+            Database.getStatics().playerData.update(p)
     }
 
     fun getRandomChallenge(nombreChal: Int, challenges: String): ArrayList<String> {
@@ -2442,12 +2442,12 @@ fun getNextIDPrisme(): Int {
     fun reloadPlayerGroup() {
         GameServer.getClients().stream()
                 .filter { client -> client != null && client.getPlayer() != null }
-                .forEach { client -> Database.getStatics().playerData!!.reloadGroup(client.getPlayer()) }
+                .forEach { client -> Database.getStatics().playerData.reloadGroup(client.getPlayer()) }
     }
 
     fun reloadDrops() {
         try{
-            Database.getDynamics().dropData!!.reload()
+            Database.getDynamics().dropData.reload()
         }
        catch (e: Exception){
             //println("IciBase" + e)
@@ -2572,61 +2572,61 @@ fun getNextIDPrisme(): Int {
     }
 
     fun reloadEndFightActions() {
-        Database.getDynamics().endFightActionData!!.reload()
+        Database.getDynamics().endFightActionData.reload()
     }
 
     fun reloadNpcs() {
-        Database.getDynamics().npcTemplateData!!.reload()
+        Database.getDynamics().npcTemplateData.reload()
         questions.clear()
-        Database.getDynamics().npcQuestionData!!.load()
+        Database.getDynamics().npcQuestionData.load()
         answers.clear()
-        Database.getDynamics().npcAnswerData!!.load()
+        Database.getDynamics().npcAnswerData.load()
     }
 
     fun reloadHouses() {
         Houses.clear()
-        Database.getStatics().houseData!!.load()
-        Database.getDynamics().houseData!!.load()
+        Database.getStatics().houseData.load()
+        Database.getDynamics().houseData.load()
     }
 
     fun reloadTrunks() {
         trunks.clear()
-        Database.getStatics().trunkData!!.load()
-        Database.getDynamics().trunkData!!.load()
+        Database.getStatics().trunkData.load()
+        Database.getDynamics().trunkData.load()
     }
 
     fun reloadTitres() {
         titres.clear()
-        Database.getStatics().titleData!!.load()
+        Database.getStatics().titleData.load()
     }
 
     fun reloadMaps() {
-        Database.getDynamics().mapData!!.reload()
+        Database.getDynamics().mapData.reload()
     }
 
     fun reloadMountParks(i: Int) {
-        Database.getStatics().mountParkData!!.reload(i)
-        Database.getDynamics().mountParkData!!.reload(i)
+        Database.getStatics().mountParkData.reload(i)
+        Database.getDynamics().mountParkData.reload(i)
     }
 
     fun reloadMonsters() {
-        Database.getDynamics().monsterData!!.reload()
+        Database.getDynamics().monsterData.reload()
     }
 
     fun reloadQuests() {
-        Database.getDynamics().questData!!.load()
+        Database.getDynamics().questData.load()
     }
 
     fun reloadObjectsActions() {
-        Database.getDynamics().objectActionData!!.reload()
+        Database.getDynamics().objectActionData.reload()
     }
 
     fun reloadSpells() {
-        Database.getDynamics().spellData!!.load()
+        Database.getDynamics().spellData.load()
     }
 
     fun reloadItems() {
-        Database.getDynamics().objectTemplateData!!.load()
+        Database.getDynamics().objectTemplateData.load()
     }
 
     fun addSeller(player: Player) {

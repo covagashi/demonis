@@ -227,7 +227,7 @@ class EventManager private constructor(private val events: Array<Event?>) : Upda
         const val TOKEN = 50007
         const val NPC = 16000
 
-        private val singleton = EventManager(Database.getStatics().eventData!!.load())
+        private val singleton = EventManager(Database.getStatics().eventData.load())
 
         @JvmStatic
         fun getInstance(): EventManager {

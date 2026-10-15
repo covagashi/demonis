@@ -113,7 +113,7 @@ class DiscordBot : ListenerAdapter() {
                     val look: client.Player? = World.world.getPlayerByName(commandParts[1])
                     if (look != null) {
                         look.account!!.banned = false
-                        Database.getStatics().banIpData!!.delete(look.account!!.currentIp)
+                        Database.getStatics().banIpData.delete(look.account!!.currentIp)
                         mess = "El jugador **" + look.name + "** ha sido desbaneado con éxito."
                     } else {
                         mess = "¡No se ha encontrado ningún personaje con ese nombre!"
@@ -135,7 +135,7 @@ class DiscordBot : ListenerAdapter() {
                     val look: client.Player? = World.world.getPlayerByName(commandParts[1])
                     if (look != null) {
                         look.account!!.banned = true
-                        Database.getStatics().accountData!!.updateBannedTime(look.account!!, System.currentTimeMillis() + 86400000 * days)
+                        Database.getStatics().accountData.updateBannedTime(look.account!!, System.currentTimeMillis() + 86400000 * days)
 
                         mess = "El jugador **" + look.name + "** ha sido baneado permanentemente y desconectado del juego si estaba conectado !"
                         if (look.fight == null) {
@@ -176,11 +176,11 @@ class DiscordBot : ListenerAdapter() {
                     if (receiver == null) {
                         mess = "¡No se ha encontrado ningún personaje con el nombre **$name** !"
                     } else {
-                        val gifts = Database.getDynamics().giftData!!.getByAccount(receiver.account!!.id)
+                        val gifts = Database.getDynamics().giftData.getByAccount(receiver.account!!.id)
                         if (gifts.isNullOrEmpty()) {
-                            Database.getDynamics().giftData!!.update(receiver.account!!.id, gift)
+                            Database.getDynamics().giftData.update(receiver.account!!.id, gift)
                         } else {
-                            Database.getDynamics().giftData!!.update(receiver.account!!.id, "$gifts;$gift")
+                            Database.getDynamics().giftData.update(receiver.account!!.id, "$gifts;$gift")
                         }
                         mess = "El jugador **$name (" + receiver.account!!.pseudo + ")** ha recibido el regalo **$template** x **$quantity**."
                     }
@@ -204,11 +204,11 @@ class DiscordBot : ListenerAdapter() {
                     val gift = "$template,$quantity,$jp"
 
                     for (account in World.world.getAccounts()) {
-                        val gifts = Database.getDynamics().giftData!!.getByAccount(account.id)
+                        val gifts = Database.getDynamics().giftData.getByAccount(account.id)
                         if (gifts.isNullOrEmpty()) {
-                            Database.getDynamics().giftData!!.update(account.id, gift)
+                            Database.getDynamics().giftData.update(account.id, gift)
                         } else {
-                            Database.getDynamics().giftData!!.update(account.id, "$gifts;$gift")
+                            Database.getDynamics().giftData.update(account.id, "$gifts;$gift")
                         }
                     }
                     mess = World.world.getAccounts().size.toString() + " cuentas han recibido el regalo : **" + template + "** x **" + quantity + "**."

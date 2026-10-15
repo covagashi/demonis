@@ -49,8 +49,8 @@ class DualClassManager private constructor() {
 
         player.setSecondaryClass(secondaryClass)
         ensureSpells(player, false)
-        Database.getStatics().playerData!!.updateSecondaryClass(player)
-        Database.getStatics().playerData!!.update(player)
+        Database.getStatics().playerData.updateSecondaryClass(player)
+        Database.getStatics().playerData.update(player)
         SocketManager.GAME_SEND_SPELL_LIST(player)
         player.sendMessage("<b>Double classe active :</b> " + player.getClasse() + " / " + secondaryClass + ".")
         return true
@@ -85,8 +85,8 @@ class DualClassManager private constructor() {
         val refunded = player.removeSpellsAndRefund(secondarySpells, false)
         player.setSecondaryClass(0)
 
-        Database.getStatics().playerData!!.updateSecondaryClass(player)
-        Database.getStatics().playerData!!.update(player)
+        Database.getStatics().playerData.updateSecondaryClass(player)
+        Database.getStatics().playerData.update(player)
         SocketManager.GAME_SEND_SPELL_LIST(player)
         SocketManager.GAME_SEND_STATS_PACKET(player)
 
@@ -114,7 +114,7 @@ class DualClassManager private constructor() {
         }
 
         if (save) {
-            Database.getStatics().playerData!!.update(player)
+            Database.getStatics().playerData.update(player)
         }
     }
 

@@ -287,7 +287,7 @@ open class ObjectTemplate {
     }
 
     fun createNewCertificat(obj: GameObject): GameObject? {
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         if (getType() == Constant.ITEM_TYPE_CERTIFICAT_CHANIL) {
             var myPets: PetEntry = World.world.getPetsEntry(obj.getGuid())!!
@@ -305,13 +305,13 @@ open class ObjectTemplate {
                 txtStat.put(Constant.STATS_PETS_REPAS, actualStat.get(Constant.STATS_PETS_REPAS)!!)
           item = GameObject(id, getId(), 1, Constant.ITEM_POS_NO_EQUIPED, obj.getStats(), ArrayList<Effect>(), HashMap<Int, Int>(), txtStat, 0, 0, -1)
             World.world.removePetsEntry(obj.getGuid())
-            Database.getStatics().petData!!.delete(obj.getGuid())
+            Database.getStatics().petData.delete(obj.getGuid())
         }
         return item
     }
 
     fun createNewFamilier(obj: GameObject): GameObject? {
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var stats: MutableMap<Int, String> = LinkedHashMap<Int, String>()
         stats.putAll(obj.getTxtStat())
 
@@ -319,7 +319,7 @@ open class ObjectTemplate {
 
         var time: Long = System.currentTimeMillis()
         World.world.addPetsEntry(PetEntry(id, getId(), time, 0, Integer.parseInt(stats.get(Constant.STATS_PETS_PDV)!!, 16), Integer.parseInt(stats.get(Constant.STATS_PETS_POIDS)!!, 16), !stats.containsKey(Constant.STATS_PETS_EPO)))
-        Database.getStatics().petData!!.add(id, time, getId())
+        Database.getStatics().petData.add(id, time, getId())
         return `object`
     }
 
@@ -337,12 +337,12 @@ open class ObjectTemplate {
         catch (e: Exception){
             World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
         }
-        Database.getStatics().petData!!.add(id, time, getId())
+        Database.getStatics().petData.add(id, time, getId())
         //return `objeto`
     }
 
     fun createNewBenediction(turn: Int): GameObject? {
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, turn)
@@ -351,21 +351,21 @@ open class ObjectTemplate {
     }
 
     fun createNewMalediction(): GameObject? {
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, 1)
         return GameObject(id, getId(), 1, Constant.ITEM_POS_MALEDICTION, stats, ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(), 0, 0, -1)
     }
 
     fun createNewRoleplayBuff(): GameObject? {
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, 1)
         return GameObject(id, getId(), 1, Constant.ITEM_POS_ROLEPLAY_BUFF, stats, ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(), 0, 0, -1)
     }
 
     fun createNewCandy(turn: Int): GameObject? {
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, turn)
@@ -374,7 +374,7 @@ open class ObjectTemplate {
     }
 
     fun createNewFollowPnj(turn: Int): GameObject? {
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, turn)
@@ -386,7 +386,7 @@ open class ObjectTemplate {
 
     fun createNewItem(qua: Int, useMax: Boolean, rarity: Int): GameObject? {
         var rarity: Int = rarity
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         var verif: MutableList<Int> = ItemsRarityAllowed.toMutableList()
         if(!verif.contains(getType()))
@@ -406,7 +406,7 @@ open class ObjectTemplate {
             //Añadir del Pets_data SQL y Mundo
             var time: Long = System.currentTimeMillis()
             World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
-            Database.getStatics().petData!!.add(id, time, getId())
+            Database.getStatics().petData.add(id, time, getId())
 
         } else if(getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
           item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(getStrTemplate(), useMax, 0), getEffectTemplate(getStrTemplate()), HashMap<Int, Int>(), HashMap<Int, String>(), 0,0,-1)
@@ -472,7 +472,7 @@ open class ObjectTemplate {
                 //Añadir del Pets_data SQL y Mundo
                 var time: Long = System.currentTimeMillis()
                 World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
-                Database.getStatics().petData!!.add(id, time, this.getId())
+                Database.getStatics().petData.add(id, time, this.getId())
             } else if(this.getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
               item = GameObject(id, this.getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(this.getStrTemplate(), useMax,0), getEffectTemplate(this.getStrTemplate()), HashMap<Int, Int>() , HashMap<Int, String>(), 0,0,-1)
             } else {
@@ -524,7 +524,7 @@ open class ObjectTemplate {
     }
 
     fun createNewItemWithoutDuplication(objects: Collection<GameObject>, qua: Int, useMax: Boolean): GameObject? {
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         try{
 
@@ -540,7 +540,7 @@ open class ObjectTemplate {
             //Añadir del Pets_data SQL y Mundo
             var time: Long = System.currentTimeMillis()
             World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
-            Database.getStatics().petData!!.add(id, time, getId())
+            Database.getStatics().petData.add(id, time, getId())
         } else if(getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
           item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(getStrTemplate(), useMax, 0), getEffectTemplate(getStrTemplate()), HashMap<Int, Int>(), HashMap<Int, String>(), 0,0,-1)
 
@@ -600,7 +600,7 @@ open class ObjectTemplate {
     }
 
     fun createNewItemWithoutDuplicationAndRarityBoost(objects: Collection<GameObject>, qua: Int, useMax: Boolean, difficulty: Int): GameObject? {
-        var id: Long = Database.getStatics().objectData!!.getNextId()
+        var id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         try{
 
@@ -617,7 +617,7 @@ open class ObjectTemplate {
                 var time: Long = System.currentTimeMillis()
                 World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
                 //System.out.println("id objeto creado + "+ id + " itemasset + " + getId() + "without rarity " )
-                Database.getStatics().petData!!.add(id, time, getId())
+                Database.getStatics().petData.add(id, time, getId())
             } else if(getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
               item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(getStrTemplate(), useMax, 0), getEffectTemplate(getStrTemplate()), HashMap<Int, Int>(), HashMap<Int, String>(), 0,0,-1)
             } else {
@@ -1077,7 +1077,7 @@ open class ObjectTemplate {
                 var time: Long = System.currentTimeMillis()
                 World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
                 //System.out.println("id objeto creado + "+ id + " itemasset + " + getId() + "with rarity " )
-                Database.getStatics().petData!!.add(id, time, this.getId())
+                Database.getStatics().petData.add(id, time, this.getId())
             } else if(this.getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
               item = GameObject(id, this.getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(this.getStrTemplate(), useMax,0), getEffectTemplate(this.getStrTemplate()), HashMap<Int, Int>(), HashMap<Int, String>(), 0,0,-1)
             } else {

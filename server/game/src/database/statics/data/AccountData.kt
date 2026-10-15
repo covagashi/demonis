@@ -44,7 +44,7 @@ class AccountData(source: HikariDataSource) : AbstractDAO<Account>(source) {
                         World.world.ReassignAccountToChar(account)
                         if (Config.INSTANCE.AZURIOM) {
                             if (Config.INSTANCE.AZURIOM) {
-                                Database.getSites().accountWebData!!.loadWebAccountFromGameAccount(account)
+                                Database.getSites().accountWebData.loadWebAccountFromGameAccount(account)
                             }
                         }
                     }
@@ -203,11 +203,11 @@ class AccountData(source: HikariDataSource) : AbstractDAO<Account>(source) {
 
     /** Puntos  */
     fun loadPoints(user: String): Int {
-        return Database.getStatics().accountData!!.loadPointsWithoutUsersDb(user)
+        return Database.getStatics().accountData.loadPointsWithoutUsersDb(user)
     }
 
     fun updatePoints(id: Int, points: Int) {
-        Database.getStatics().accountData!!.updatePointsWithoutUsersDb(id, points)
+        Database.getStatics().accountData.updatePointsWithoutUsersDb(id, points)
     }
 
     fun loadPointsWithoutUsersDb(user: String): Int {

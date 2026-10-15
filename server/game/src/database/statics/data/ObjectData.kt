@@ -108,7 +108,7 @@ class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSo
                         p.setLong(1, `object`.guid)
                         p.setLong(2, oldID)
                         executeUpdate(p)
-                        Database.getDynamics().hdvObjectData!!.updateHDVID(`object`, oldID)
+                        Database.getDynamics().hdvObjectData.updateHDVID(`object`, oldID)
                         return true
                     }
                 }
@@ -237,6 +237,6 @@ class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSo
 
     // TODO : cambiar esta gestión de mierda de Ids que sobrescribe ciertos objetos
     fun getNextId(): Long {
-        return Database.getStatics().worldEntityData!!.getNextObjectId()
+        return Database.getStatics().worldEntityData.getNextObjectId()
     }
 }

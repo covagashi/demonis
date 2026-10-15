@@ -202,7 +202,7 @@ class MountData(dataSource: HikariDataSource) : AbstractDAO<Mount>(dataSource) {
         World.world.delDragoByID(player.mount!!.id.toLong())
         player.setMountGiveXp(0)
         player.mount = null
-        Database.getStatics().playerData!!.update(player)
+        Database.getStatics().playerData.update(player)
     }
 
     fun add(mount: Mount) {
@@ -245,7 +245,7 @@ class MountData(dataSource: HikariDataSource) : AbstractDAO<Mount>(dataSource) {
     }
 
     fun getNextId(): Int {
-        return Database.getStatics().worldEntityData!!.getNextMountId()
+        return Database.getStatics().worldEntityData.getNextMountId()
     }
 }
 

@@ -22,24 +22,24 @@ class AccountWeb(var id: Int, mail: String, var name: String, is_banned: Int,
     }
 
     fun getRole(): Int {
-        role = Database.getSites().accountWebData!!.loadRole(id)
+        role = Database.getSites().accountWebData.loadRole(id)
         return role
     }
 
     fun getPoints(): Int {
-        money = Database.getSites().accountWebData!!.loadPoints(id)
+        money = Database.getSites().accountWebData.loadPoints(id)
         return money
     }
 
     fun setPoints(i: Int) {
         money = i
-        Database.getSites().accountWebData!!.updatePoints(id, money)
+        Database.getSites().accountWebData.updatePoints(id, money)
     }
 
     fun addPoints(i: Int) {
         this.getPoints()
         money += i
-        Database.getSites().accountWebData!!.updatePoints(id, money)
+        Database.getSites().accountWebData.updatePoints(id, money)
     }
 
     fun addAccount(account: Account) {

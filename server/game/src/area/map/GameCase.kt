@@ -1215,12 +1215,12 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
 
                 if (trunk == null) {
                     if(player.getInHouse() != null) {
-                      trunk = Trunk(Database.getStatics().trunkData!!.getNextId(), player.getInHouse()!!.id, player.getCurMap().getId(), CcellID.toInt())
+                      trunk = Trunk(Database.getStatics().trunkData.getNextId(), player.getInHouse()!!.id, player.getCurMap().getId(), CcellID.toInt())
                         trunk.ownerId = player.getInHouse()!!.ownerId
                         trunk.key = "-"
                         trunk.kamas = 0
                         World.world.addTrunk(trunk)
-                        Database.getStatics().trunkData!!.insert(trunk)
+                        Database.getStatics().trunkData.insert(trunk)
                     }
                 }
                 if(trunk != null && player.getInHouse() != null && trunk.ownerId != player.getAccID()
@@ -1228,7 +1228,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                         && player.getAccID() == player.getInHouse()!!.ownerId) {
                     // Casa y cofre usan todos dos el identificador del cuenta propietario.
                     trunk.ownerId = player.getAccID()
-                    Database.getDynamics().trunkData!!.update(player, player.getInHouse()!!)
+                    Database.getDynamics().trunkData.update(player, player.getInHouse()!!)
                 }
 
               trunk = Trunk.getTrunkIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())

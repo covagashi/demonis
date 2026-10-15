@@ -57,7 +57,7 @@ object ExchangePacketHandler {
                             var account = World.world.getAccount(id)
 
                             if (account == null) {
-                                Database.getStatics().accountData!!.load(id)
+                                Database.getStatics().accountData.load(id)
                                 account = World.world.getAccount(id)
                             }
 
@@ -70,8 +70,8 @@ object ExchangePacketHandler {
                         }
                         'K' -> {
                             val id = Integer.parseInt(packet.substring(2))
-                            Database.getStatics().playerData!!.updateAllLogged(id, 0)
-                            Database.getStatics().accountData!!.setLogged(id, 0)
+                            Database.getStatics().playerData.updateAllLogged(id, 0)
+                            Database.getStatics().accountData.setLogged(id, 0)
                             val account = World.world.getAccount(id)
 
                             if (account != null)

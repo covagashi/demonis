@@ -241,8 +241,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
         SocketManager.GAME_SEND_STATS_PACKET(this.player2)
         SocketManager.GAME_SEND_EXCHANGE_VALID(this.player1.getGameClient(), 'a')
         SocketManager.GAME_SEND_EXCHANGE_VALID(this.player2.getGameClient(), 'a')
-        Database.getStatics().playerData!!.update(this.player1)
-        Database.getStatics().playerData!!.update(this.player2)
+        Database.getStatics().playerData.update(this.player1)
+        Database.getStatics().playerData.update(this.player2)
     }
 
     fun giveObject(couple: Couple<Long, Int>, `object`: GameObject) {
@@ -504,7 +504,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 
 	            this.player.setExchangeAction(null)
 	            SocketManager.GAME_SEND_EXCHANGE_VALID(this.player.getGameClient(), 'a')
-	            Database.getStatics().playerData!!.update(this.player)
+	            Database.getStatics().playerData.update(this.player)
 	        }
 
 	    @Synchronized
@@ -734,7 +734,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	            this.player.setExchangeAction(null)
 	            SocketManager.GAME_SEND_EXCHANGE_VALID(this.player.getGameClient(), 'a')
 	            SocketManager.GAME_SEND_Ow_PACKET(this.player)
-	            Database.getStatics().playerData!!.update(this.player)
+	            Database.getStatics().playerData.update(this.player)
 	        }
 
 	    @Synchronized
@@ -979,7 +979,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	            this.perso.setExchangeAction(null)
 	            SocketManager.GAME_SEND_EXCHANGE_VALID(this.perso.getGameClient(), 'a')
 	            SocketManager.GAME_SEND_Ow_PACKET(this.perso)
-	            Database.getStatics().playerData!!.update(this.perso)
+	            Database.getStatics().playerData.update(this.perso)
 	        }
 
 	    @Synchronized
@@ -1275,7 +1275,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 
 	            this.player.setExchangeAction(null)
 	            SocketManager.GAME_SEND_EXCHANGE_VALID(this.player.getGameClient(), 'a')
-	            Database.getStatics().playerData!!.update(this.player)
+	            Database.getStatics().playerData.update(this.player)
 	        }
 
 	    @Synchronized
@@ -1519,7 +1519,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 
 	            this.player.setExchangeAction(null)
 	            SocketManager.GAME_SEND_EXCHANGE_VALID(this.player.getGameClient(), 'a')
-	            Database.getStatics().playerData!!.update(this.player)
+	            Database.getStatics().playerData.update(this.player)
 	        }
 
 	    @Synchronized

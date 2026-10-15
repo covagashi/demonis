@@ -12,161 +12,161 @@ import kernel.Main
 
 class DynamicsDatabase {
     //connection
-    var dataSource: HikariDataSource? = null
+    lateinit var dataSource: HikariDataSource
         private set
 
     //data
-    var areaData: AreaData? = null
+    lateinit var areaData: AreaData
         private set
-    var gangsterData: GangsterData? = null
+    lateinit var gangsterData: GangsterData
         private set
-    var bankData: BankData? = null
+    lateinit var bankData: BankData
         private set
-    var trunkData: TrunkData? = null
+    lateinit var trunkData: TrunkData
         private set
-    var guildMemberData: GuildMemberData? = null
+    lateinit var guildMemberData: GuildMemberData
         private set
-    var hdvObjectData: HdvObjectData? = null
+    lateinit var hdvObjectData: HdvObjectData
         private set
-    var houseData: HouseData? = null
+    lateinit var houseData: HouseData
         private set
-    var mountParkData: MountParkData? = null
+    lateinit var mountParkData: MountParkData
         private set
-    var collectorData: CollectorData? = null
+    lateinit var collectorData: CollectorData
         private set
-    var prismData: PrismData? = null
+    lateinit var prismData: PrismData
         private set
-    var subAreaData: SubAreaData? = null
+    lateinit var subAreaData: SubAreaData
         private set
-    var animationData: AnimationData? = null
+    lateinit var animationData: AnimationData
         private set
-    var challengeData: ChallengeData? = null
+    lateinit var challengeData: ChallengeData
         private set
-    var craftData: CraftData? = null
+    lateinit var craftData: CraftData
         private set
-    var dungeonData: DungeonData? = null
+    lateinit var dungeonData: DungeonData
         private set
-    var dropData: DropData? = null
+    lateinit var dropData: DropData
         private set
-    var endFightActionData: EndFightActionData? = null
+    lateinit var endFightActionData: EndFightActionData
         private set
-    var experienceData: ExperienceData? = null
+    lateinit var experienceData: ExperienceData
         private set
-    var extraMonsterData: ExtraMonsterData? = null
+    lateinit var extraMonsterData: ExtraMonsterData
         private set
-    var fullMorphData: FullMorphData? = null
+    lateinit var fullMorphData: FullMorphData
         private set
-    var giftData: GiftData? = null
+    lateinit var giftData: GiftData
         private set
-    var hdvData: HdvData? = null
+    lateinit var hdvData: HdvData
         private set
-    var interactiveDoorData: InteractiveDoorData? = null
+    lateinit var interactiveDoorData: InteractiveDoorData
         private set
-    var interactiveObjectData: InteractiveObjectData? = null
+    lateinit var interactiveObjectData: InteractiveObjectData
         private set
-    var objectTemplateData: ObjectTemplateData? = null
+    lateinit var objectTemplateData: ObjectTemplateData
         private set
-    var objectSetData: ObjectSetData? = null
+    lateinit var objectSetData: ObjectSetData
         private set
-    var jobData: JobData? = null
+    lateinit var jobData: JobData
         private set
-    var mapData: MapData? = null
+    lateinit var mapData: MapData
         private set
-    var monsterData: MonsterData? = null
+    lateinit var monsterData: MonsterData
         private set
-    var npcQuestionData: NpcQuestionData? = null
+    lateinit var npcQuestionData: NpcQuestionData
         private set
-    var npcAnswerData: NpcAnswerData? = null
+    lateinit var npcAnswerData: NpcAnswerData
         private set
-    var npcTemplateData: NpcTemplateData? = null
+    lateinit var npcTemplateData: NpcTemplateData
         private set
-    var npcData: NpcData? = null
+    lateinit var npcData: NpcData
         private set
-    var objectActionData: ObjectActionData? = null
+    lateinit var objectActionData: ObjectActionData
         private set
-    var petTemplateData: PetTemplateData? = null
+    lateinit var petTemplateData: PetTemplateData
         private set
-    var questData: QuestData? = null
+    lateinit var questData: QuestData
         private set
-    var questStepData: QuestStepData? = null
+    lateinit var questStepData: QuestStepData
         private set
-    var questObjectiveData: QuestObjectiveData? = null
+    lateinit var questObjectiveData: QuestObjectiveData
         private set
-    var runeData: RuneData? = null
+    lateinit var runeData: RuneData
         private set
-    var scriptedCellData: ScriptedCellData? = null
+    lateinit var scriptedCellData: ScriptedCellData
         private set
-    var spellData: SpellData? = null
+    lateinit var spellData: SpellData
         private set
-    var spellGradeData: SpellGradeData? = null
+    lateinit var spellGradeData: SpellGradeData
         private set
-    var spellEffectData: SpellEffectData? = null
+    lateinit var spellEffectData: SpellEffectData
         private set
-    var triggerSpellEffectData: TriggerSpellEffectData? = null
+    lateinit var triggerSpellEffectData: TriggerSpellEffectData
         private set
-    var tutorialData: TutorialData? = null
+    lateinit var tutorialData: TutorialData
         private set
-    var zaapData: ZaapData? = null
+    lateinit var zaapData: ZaapData
         private set
-    var zaapiData: ZaapiData? = null
+    lateinit var zaapiData: ZaapiData
         private set
-    var heroicMobsGroups: HeroicMobsGroups? = null
+    lateinit var heroicMobsGroups: HeroicMobsGroups
         private set
 
     private fun initializeData() {
-        this.areaData = AreaData(dataSource!!)
-        this.gangsterData = GangsterData(this.dataSource!!)
-        this.bankData = BankData(this.dataSource!!)
-        this.trunkData = TrunkData(this.dataSource!!)
-        this.guildMemberData = GuildMemberData(this.dataSource!!)
-        this.hdvObjectData = HdvObjectData(this.dataSource!!)
-        this.houseData = HouseData(this.dataSource!!)
-        this.mountParkData = MountParkData(this.dataSource!!)
-        this.collectorData = CollectorData(this.dataSource!!)
-        this.prismData = PrismData(this.dataSource!!)
-        this.subAreaData = SubAreaData(this.dataSource!!)
-        this.animationData = AnimationData(this.dataSource!!)
-        this.areaData = AreaData(this.dataSource!!)
-        this.challengeData = ChallengeData(this.dataSource!!)
-        this.trunkData = TrunkData(this.dataSource!!)
-        this.craftData = CraftData(this.dataSource!!)
-        this.dungeonData = DungeonData(this.dataSource!!)
-        this.dropData = DropData(this.dataSource!!)
-        this.endFightActionData = EndFightActionData(this.dataSource!!)
-        this.experienceData = ExperienceData(this.dataSource!!)
-        this.extraMonsterData = ExtraMonsterData(this.dataSource!!)
-        this.fullMorphData = FullMorphData(this.dataSource!!)
-        this.giftData = GiftData(this.dataSource!!)
-        this.hdvData = HdvData(this.dataSource!!)
-        this.houseData = HouseData(this.dataSource!!)
-        this.interactiveDoorData = InteractiveDoorData(this.dataSource!!)
-        this.interactiveObjectData = InteractiveObjectData(this.dataSource!!)
-        this.objectTemplateData = ObjectTemplateData(this.dataSource!!)
-        this.objectSetData = ObjectSetData(this.dataSource!!)
-        this.jobData = JobData(this.dataSource!!)
-        this.mapData = MapData(this.dataSource!!)
-        this.monsterData = MonsterData(this.dataSource!!)
-        this.mountParkData = MountParkData(this.dataSource!!)
-        this.npcQuestionData = NpcQuestionData(this.dataSource!!)
-        this.npcAnswerData = NpcAnswerData(this.dataSource!!)
-        this.npcTemplateData = NpcTemplateData(this.dataSource!!)
-        this.npcData = NpcData(this.dataSource!!)
-        this.objectActionData = ObjectActionData(this.dataSource!!)
-        this.petTemplateData = PetTemplateData(this.dataSource!!)
-        this.questData = QuestData(this.dataSource!!)
-        this.questStepData = QuestStepData(this.dataSource!!)
-        this.questObjectiveData = QuestObjectiveData(this.dataSource!!)
-        this.runeData = RuneData(this.dataSource!!)
-        this.scriptedCellData = ScriptedCellData(this.dataSource!!)
-        this.subAreaData = SubAreaData(this.dataSource!!)
-        this.spellData = SpellData(this.dataSource!!)
-        this.spellGradeData = SpellGradeData(this.dataSource!!)
-        this.spellEffectData = SpellEffectData(this.dataSource!!)
-        this.triggerSpellEffectData = TriggerSpellEffectData(this.dataSource!!)
-        this.tutorialData = TutorialData(this.dataSource!!)
-        this.zaapData = ZaapData(this.dataSource!!)
-        this.zaapiData = ZaapiData(this.dataSource!!)
-        this.heroicMobsGroups = HeroicMobsGroups(this.dataSource!!)
+        this.areaData = AreaData(dataSource)
+        this.gangsterData = GangsterData(this.dataSource)
+        this.bankData = BankData(this.dataSource)
+        this.trunkData = TrunkData(this.dataSource)
+        this.guildMemberData = GuildMemberData(this.dataSource)
+        this.hdvObjectData = HdvObjectData(this.dataSource)
+        this.houseData = HouseData(this.dataSource)
+        this.mountParkData = MountParkData(this.dataSource)
+        this.collectorData = CollectorData(this.dataSource)
+        this.prismData = PrismData(this.dataSource)
+        this.subAreaData = SubAreaData(this.dataSource)
+        this.animationData = AnimationData(this.dataSource)
+        this.areaData = AreaData(this.dataSource)
+        this.challengeData = ChallengeData(this.dataSource)
+        this.trunkData = TrunkData(this.dataSource)
+        this.craftData = CraftData(this.dataSource)
+        this.dungeonData = DungeonData(this.dataSource)
+        this.dropData = DropData(this.dataSource)
+        this.endFightActionData = EndFightActionData(this.dataSource)
+        this.experienceData = ExperienceData(this.dataSource)
+        this.extraMonsterData = ExtraMonsterData(this.dataSource)
+        this.fullMorphData = FullMorphData(this.dataSource)
+        this.giftData = GiftData(this.dataSource)
+        this.hdvData = HdvData(this.dataSource)
+        this.houseData = HouseData(this.dataSource)
+        this.interactiveDoorData = InteractiveDoorData(this.dataSource)
+        this.interactiveObjectData = InteractiveObjectData(this.dataSource)
+        this.objectTemplateData = ObjectTemplateData(this.dataSource)
+        this.objectSetData = ObjectSetData(this.dataSource)
+        this.jobData = JobData(this.dataSource)
+        this.mapData = MapData(this.dataSource)
+        this.monsterData = MonsterData(this.dataSource)
+        this.mountParkData = MountParkData(this.dataSource)
+        this.npcQuestionData = NpcQuestionData(this.dataSource)
+        this.npcAnswerData = NpcAnswerData(this.dataSource)
+        this.npcTemplateData = NpcTemplateData(this.dataSource)
+        this.npcData = NpcData(this.dataSource)
+        this.objectActionData = ObjectActionData(this.dataSource)
+        this.petTemplateData = PetTemplateData(this.dataSource)
+        this.questData = QuestData(this.dataSource)
+        this.questStepData = QuestStepData(this.dataSource)
+        this.questObjectiveData = QuestObjectiveData(this.dataSource)
+        this.runeData = RuneData(this.dataSource)
+        this.scriptedCellData = ScriptedCellData(this.dataSource)
+        this.subAreaData = SubAreaData(this.dataSource)
+        this.spellData = SpellData(this.dataSource)
+        this.spellGradeData = SpellGradeData(this.dataSource)
+        this.spellEffectData = SpellEffectData(this.dataSource)
+        this.triggerSpellEffectData = TriggerSpellEffectData(this.dataSource)
+        this.tutorialData = TutorialData(this.dataSource)
+        this.zaapData = ZaapData(this.dataSource)
+        this.zaapiData = ZaapiData(this.dataSource)
+        this.heroicMobsGroups = HeroicMobsGroups(this.dataSource)
     }
 
     fun initializeConnection(): Boolean {
@@ -186,7 +186,7 @@ class DynamicsDatabase {
             config.minimumIdle = 2
             this.dataSource = HikariDataSource(config)
 
-            if (!Database.tryConnection(this.dataSource!!)) {
+            if (!Database.tryConnection(this.dataSource)) {
                 logger.error("Verifica tu usuario, contraseña y conexión a la base de datos")
                 Main.INSTANCE.stop("intento de conexión a la base de datos fallido")
                 return false

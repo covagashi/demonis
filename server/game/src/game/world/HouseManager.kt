@@ -58,7 +58,7 @@ class HouseManager {
                     val Gemblem = G.emblem
                     if (G.getPlayers().size < 10 && G.id > 2)//Ya no es una casa de gremio
                     {
-                        Database.getDynamics().houseData!!.updateGuild(house.value, 0, 0)
+                        Database.getDynamics().houseData.updateGuild(house.value, 0, 0)
                     } else {
                         //Muestra el blason para los miembro de gremio O Muestra el blason para los no miembro de gremio
                         if (player.getGuild() != null
@@ -127,7 +127,7 @@ class HouseManager {
                     trunk.kamas = 0L//Retirada kamas
                     trunk.key = "-"//ResetPass
                     trunk.ownerId = player.getAccID()//ResetOwner
-                    Database.getDynamics().trunkData!!.update(trunk)
+                    Database.getDynamics().trunkData.update(trunk)
                 }
 
                 //Añade de kamas en la banco del vendeur
@@ -137,19 +137,19 @@ class HouseManager {
 
                     if (seller.currentPlayer != null)//FIXME: cambio the paquete (Im)
                         SocketManager.GAME_SEND_MESSAGE(seller.currentPlayer!!, "Una casa que te pertenecía ha sido vendida " + house.sale + " kamas.")
-                    Database.getStatics().accountData!!.update(seller)
+                    Database.getStatics().accountData.update(seller)
                 }
 
                 closeBuy(player)
                 SocketManager.GAME_SEND_STATS_PACKET(player)
-                Database.getDynamics().houseData!!.buy(player, house)
+                Database.getDynamics().houseData.buy(player, house)
 
                 for (viewer in player.getCurMap().getPlayers())
                     World.world.getHouseManager().load(viewer, viewer.getCurMap().getId().toInt())
             }
         }
 
-        Database.getStatics().playerData!!.update(player)
+        Database.getStatics().playerData.update(player)
     }
 
     fun sell(P: Player, packet: String)//Vender una casa
@@ -165,7 +165,7 @@ class HouseManager {
             SocketManager.GAME_SEND_hOUSE(P, "V")
             SocketManager.GAME_SEND_hOUSE(P, "SK" + h.id + "|" + price)
             //Venta de la casa
-            Database.getDynamics().houseData!!.sell(h, price)
+            Database.getDynamics().houseData.sell(h, price)
             //Refrescar el mapa aprés la posta en venta
             for (z in P.getCurMap().getPlayers())
                 load(z, z.getCurMap().getId().toInt())
@@ -184,7 +184,7 @@ class HouseManager {
     fun lockIt(P: Player, packet: String) {
         val h = P.getInHouse()
         if (h != null && h.isHouse(P, h)) {
-            Database.getDynamics().houseData!!.updateCode(P, h, packet)//Cambio el código
+            Database.getDynamics().houseData.updateCode(P, h, packet)//Cambio el código
             closeCode(P)
         } else {
             closeCode(P)
@@ -256,14 +256,14 @@ class HouseManager {
                 if (P.getGuild()!!.getPlayers().size < 10 && P.getGuild()!!.id > 2) {
                     return
                 }
-                Database.getDynamics().houseData!!.updateGuild(h, P.getGuild()!!.id, 0)
+                Database.getDynamics().houseData.updateGuild(h, P.getGuild()!!.id, 0)
                 parseHG(P, null)
             } else if (packet[0] == '-') {
                 //Quita de la gremio
-                Database.getDynamics().houseData!!.updateGuild(h, 0, 0)
+                Database.getDynamics().houseData.updateGuild(h, 0, 0)
                 parseHG(P, null)
             } else {
-                Database.getDynamics().houseData!!.updateGuild(h, h.guildId, packet.toInt())
+                Database.getDynamics().houseData.updateGuild(h, h.guildId, packet.toInt())
                 h.parseIntToRight(packet.toInt())
             }
         } else {
@@ -310,6 +310,6 @@ class HouseManager {
             h.value.guildRights = 0
             h.value.guildId = 0
         }
-        Database.getDynamics().houseData!!.removeGuild(guildId) //Elimina las casas de gremio
+        Database.getDynamics().houseData.removeGuild(guildId) //Elimina las casas de gremio
     }
 }

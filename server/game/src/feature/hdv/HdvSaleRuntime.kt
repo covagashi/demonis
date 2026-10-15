@@ -21,12 +21,12 @@ object HdvSaleRuntime {
     private val PENDING: MutableMap<Int, Pending> = ConcurrentHashMap()
 
     @JvmStatic
-    fun store(): HdvSaleStore = HdvSaleStore(Database.getDynamics().dataSource!!, Config.INSTANCE.nameDB, Config.INSTANCE.loginNameDB)
+    fun store(): HdvSaleStore = HdvSaleStore(Database.getDynamics().dataSource, Config.INSTANCE.nameDB, Config.INSTANCE.loginNameDB)
 
     @JvmStatic
     fun validateStorage() {
         try {
-            Database.getDynamics().dataSource!!.connection.use { c ->
+            Database.getDynamics().dataSource.connection.use { c ->
                 c.prepareStatement("SELECT COUNT(*) FROM information_schema.TABLES WHERE ENGINE='InnoDB' AND ((TABLE_SCHEMA=? AND TABLE_NAME IN ('banks','hdvs_items','demonis_hdv_sales','demonis_hdv_history_meta')) OR (TABLE_SCHEMA=? AND TABLE_NAME IN ('players','world.entity.objects')))").use { p ->
                     p.setString(1, Config.INSTANCE.nameDB); p.setString(2, Config.INSTANCE.loginNameDB)
                     p.executeQuery().use { r -> if (!r.next() || r.getInt(1) != 6) throw java.sql.SQLException("HDV transactional storage migration missing") }
@@ -76,9 +76,9 @@ object HdvSaleRuntime {
                     if (feature.rarity.ItemRarity.tier(pending.offered!!.rarity) == 0) for (obj in buyer.getItems().values) if (World.world.getConditionManager().stackIfSimilar2(obj, pending.offered!!, true)) { pending.stack = obj; break }
                     // Native saves are verified again by the transaction's snapshots;
                     // their historical boolean resultado alone is not trusted.
-                    Database.getStatics().playerData!!.update(buyer)
-                    Database.getStatics().objectData!!.update(pending.offered)
-                    if (pending.stack != null) Database.getStatics().objectData!!.update(pending.stack)
+                    Database.getStatics().playerData.update(buyer)
+                    Database.getStatics().objectData.update(pending.offered)
+                    if (pending.stack != null) Database.getStatics().objectData.update(pending.stack)
                     val v = HdvSaleStore.Sale(); pending.sale = v
                     v.key = entry.saleKey; v.buyer = buyer.getId(); v.buyerAccount = buyer.getAccID(); v.seller = entry.sellerPlayer; v.sellerAccount = entry.owner; v.map = entry.hdvId; v.price = entry.price; v.amount = entry.getAmount(false).toInt()
                     v.buyerBefore = buyer.getKamas(); v.bankBefore = seller?.bankKamas ?: 0; v.offered = snapshot(pending.offered!!); v.stack = if (pending.stack == null) null else snapshot(pending.stack!!)
@@ -131,7 +131,7 @@ object HdvSaleRuntime {
     private fun notifySale(buyer: Player, p: Pending) {
         try {
             p.offered!!.template.newSold(p.sale!!.offered!!.quantity, p.sale!!.price)
-            Database.getDynamics().objectTemplateData!!.saveAvgprice(p.offered!!.template)
+            Database.getDynamics().objectTemplateData.saveAvgprice(p.offered!!.template)
             kernel.Logging.getInstance().write("Object", "BuyHdv : " + buyer.getName() + " : compra de " + p.sale!!.name + " x" + p.sale!!.offered!!.quantity + " proveniente de la cuenta " + (p.seller?.name ?: "undefined"))
             SocketManager.GAME_SEND_STATS_PACKET(buyer)
             if (p.stack == null) SocketManager.GAME_SEND_OAKO_PACKET(buyer, p.offered!!) else SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(buyer, p.stack!!)

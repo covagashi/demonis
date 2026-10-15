@@ -129,7 +129,7 @@ class AccountWebData(source: HikariDataSource) : AbstractDAO<AccountWeb>(source)
 
                         var a = World.world.getAccount(RS.getInt("dofus_id"))
                         if (a == null) {
-                            Database.getStatics().accountData!!.load(RS.getInt("dofus_id"))
+                            Database.getStatics().accountData.load(RS.getInt("dofus_id"))
                             a = World.world.getAccount(RS.getInt("dofus_id"))
                             if (a == null) {
                                 System.out.println("Cuenta Game no encontrada o eliminada para cuenta azuriom :" + RS.getInt("azuriom_id"))
@@ -161,15 +161,15 @@ class AccountWebData(source: HikariDataSource) : AbstractDAO<AccountWeb>(source)
 
     /** Puntos  */
     fun loadPoints(user: Int): Int {
-        return Database.getSites().accountWebData!!.loadPointsWithUsersDb(user)
+        return Database.getSites().accountWebData.loadPointsWithUsersDb(user)
     }
 
     fun loadRole(user: Int): Int {
-        return Database.getSites().accountWebData!!.loadRoleWithUsersDb(user)
+        return Database.getSites().accountWebData.loadRoleWithUsersDb(user)
     }
 
     fun updatePoints(id: Int, points: Int) {
-        Database.getSites().accountWebData!!.updatePointsWithoutUsersDb(id, points)
+        Database.getSites().accountWebData.updatePointsWithoutUsersDb(id, points)
     }
 
     fun updatePointsWithoutUsersDb(id: Int, points: Int) {

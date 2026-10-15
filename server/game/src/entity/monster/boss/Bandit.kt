@@ -120,7 +120,7 @@ class Bandit(mobs: String, maps: String, time: Long) {
                 }
                 map.nextObjectId++
                 map.spawnNewGroup(false, map.getRandomFreeCellId(), groupData, "")
-                Database.getDynamics().gangsterData!!.update(bandit)
+                Database.getDynamics().gangsterData.update(bandit)
             } catch (e: Exception) {
                 e.printStackTrace()
                 TimerWaiter.addNext(Runnable { pop(bandit, actuel) }, 60000, TimeUnit.MILLISECONDS)

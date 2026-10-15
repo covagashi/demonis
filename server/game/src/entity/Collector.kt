@@ -219,7 +219,7 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
             }
         }
         SocketManager.GAME_SEND_Ow_PACKET(P)
-        Database.getStatics().playerData!!.update(P)
+        Database.getStatics().playerData.update(P)
     }
 
     @Synchronized
@@ -283,7 +283,7 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
                     val G = World.world.getGuild(c.guildId)
                     if (G == null) {
                         c.reloadTimer()
-                        Database.getDynamics().collectorData!!.delete(c.id)
+                        Database.getDynamics().collectorData.delete(c.id)
                         World.world.collectors.remove(c.id)
                         continue
                     }
@@ -492,7 +492,7 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
 
                     // Se para el temporizador, luego se elimina en base
                     collector.reloadTimer()
-                    Database.getDynamics().collectorData!!.delete(entry.key)
+                    Database.getDynamics().collectorData.delete(entry.key)
                 }
             }
         }

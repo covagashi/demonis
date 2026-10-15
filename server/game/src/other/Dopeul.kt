@@ -119,7 +119,7 @@ object Dopeul {
                 SocketManager.GAME_SEND_MESSAGE(player, "Prochainement..")
         }
         SocketManager.GAME_SEND_Ow_PACKET(player)
-        Database.getStatics().playerData!!.update(player)
+        Database.getStatics().playerData.update(player)
     }
 
     @JvmStatic

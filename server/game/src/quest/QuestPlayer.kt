@@ -80,7 +80,7 @@ class QuestPlayer(val id: Int, quest: Int, finish: Boolean, player: Int, steps: 
     }
 
     fun removeQuestPlayer(): Boolean {
-        return Database.getStatics().questPlayerData!!.delete(this.id)
+        return Database.getStatics().questPlayerData.delete(this.id)
     }
 }
 

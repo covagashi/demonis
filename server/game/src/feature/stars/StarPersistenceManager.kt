@@ -68,7 +68,7 @@ object StarPersistenceManager {
             ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
 
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.createStatement().use { statement ->
                     statement.execute(sql)
                 }
@@ -175,7 +175,7 @@ object StarPersistenceManager {
         val sql = "SELECT `map_id`,`group_id`,`cell_id`,`is_fixed`,`group_data`,`signature`,`star_bonus`,`saved_at` FROM `demonis_mob_group_stars`"
 
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 connection.createStatement().use { statement ->
                     statement.executeQuery(sql).use { rs ->
                         while (rs.next()) {
@@ -208,7 +208,7 @@ object StarPersistenceManager {
             "(`map_id`,`group_id`,`cell_id`,`is_fixed`,`group_data`,`signature`,`star_bonus`,`saved_at`) VALUES (?,?,?,?,?,?,?,NOW())"
 
         try {
-            Database.getDynamics().dataSource!!.connection.use { connection ->
+            Database.getDynamics().dataSource.connection.use { connection ->
                 val previousAutoCommit = connection.autoCommit
                 connection.autoCommit = false
 

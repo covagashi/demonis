@@ -129,8 +129,8 @@ object ModernFmRuntime {
         val inventory = HashMap(p.getItems()); val bankBefore = ArrayList(p.getAccount().bank); val ingredients = TreeMap(j.ingredients); val lastCraft = TreeMap(j.lastCraft); val jobData = j.data
         val ids = TreeSet(original.keys); ids.add(stage.clone!!.guid); if (bankUnit != null) ids.add(bankUnit.guid)
         // Flush the pre-attempt native snapshots; the SQL transaction rechecks every relevant value.
-        Database.getStatics().playerData!!.update(p); Database.getDynamics().bankData!!.update(p.getAccount()); for (o in original.values) Database.getStatics().objectData!!.update(o)
-        val store = ModernFmStore(Database.getDynamics().dataSource!!, Config.INSTANCE.loginNameDB!!, Config.INSTANCE.nameDB!!)
+        Database.getStatics().playerData.update(p); Database.getDynamics().bankData.update(p.getAccount()); for (o in original.values) Database.getStatics().objectData.update(o)
+        val store = ModernFmStore(Database.getDynamics().dataSource, Config.INSTANCE.loginNameDB!!, Config.INSTANCE.nameDB!!)
         try { if (store.resolve(change.key!!) != null) throw IllegalArgumentException("Intento ya registrado ; vuelve a abrir el taller.") } catch (unavailable: java.sql.SQLException) { throw IllegalArgumentException("Almacenamiento FM no disponible; ningún intento realizado.") }
         var committed = false; var uncertain = false; var response: MutableMap<String, Any?>? = null
         QuestPersistenceFence.exclusive().use {

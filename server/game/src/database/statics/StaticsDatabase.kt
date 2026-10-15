@@ -20,94 +20,94 @@ import org.slf4j.LoggerFactory
 
 class StaticsDatabase {
     //connection
-    var dataSource: HikariDataSource? = null
+    lateinit var dataSource: HikariDataSource
         private set
 
     //data
-    var accountData: AccountData? = null
+    lateinit var accountData: AccountData
         private set
-    var areaData: AreaData? = null
+    lateinit var areaData: AreaData
         private set
-    var classeData: ClasseData? = null
+    lateinit var classeData: ClasseData
         private set
-    var modernClassRegistryData: ModernClassRegistryData? = null
+    lateinit var modernClassRegistryData: ModernClassRegistryData
         private set
-    var modernSpellSourceData: ModernSpellSourceData? = null
+    lateinit var modernSpellSourceData: ModernSpellSourceData
         private set
-    var modernSpellRankData: ModernSpellRankData? = null
+    lateinit var modernSpellRankData: ModernSpellRankData
         private set
-    var modernSpellLegacyBridgeData: ModernSpellLegacyBridgeData? = null
+    lateinit var modernSpellLegacyBridgeData: ModernSpellLegacyBridgeData
         private set
-    var banIpData: BanIpData? = null
+    lateinit var banIpData: BanIpData
         private set
-    var commandData: CommandData? = null
+    lateinit var commandData: CommandData
         private set
-    var eventData: EventData? = null
+    lateinit var eventData: EventData
         private set
-    var groupData: GroupData? = null
+    lateinit var groupData: GroupData
         private set
-    var guildData: GuildData? = null
+    lateinit var guildData: GuildData
         private set
-    var houseData: HouseData? = null
+    lateinit var houseData: HouseData
         private set
-    var mountData: MountData? = null
+    lateinit var mountData: MountData
         private set
-    var mountParkData: MountParkData? = null
+    lateinit var mountParkData: MountParkData
         private set
-    var objectData: ObjectData? = null
+    lateinit var objectData: ObjectData
         private set
-    var obvejivanData: ObvejivanData? = null
+    lateinit var obvejivanData: ObvejivanData
         private set
-    var petData: PetData? = null
+    lateinit var petData: PetData
         private set
-    var playerData: PlayerData? = null
+    lateinit var playerData: PlayerData
         private set
-    var pubData: PubData? = null
+    lateinit var pubData: PubData
         private set
-    var questPlayerData: QuestPlayerData? = null
+    lateinit var questPlayerData: QuestPlayerData
         private set
-    var serverData: ServerData? = null
+    lateinit var serverData: ServerData
         private set
-    var subAreaData: SubAreaData? = null
+    lateinit var subAreaData: SubAreaData
         private set
-    var trunkData: TrunkData? = null
+    lateinit var trunkData: TrunkData
         private set
-    var worldEntityData: WorldEntityData? = null
+    lateinit var worldEntityData: WorldEntityData
         private set
-    var titleData: TitleData? = null
+    lateinit var titleData: TitleData
         private set
-    var quickSetsData: QuickSetsData? = null
+    lateinit var quickSetsData: QuickSetsData
         private set
 
 
     private fun initializeData() {
-        this.accountData = AccountData(this.dataSource!!)
-        this.commandData = CommandData(this.dataSource!!)
-        this.eventData = EventData(this.dataSource!!)
-        this.playerData = PlayerData(this.dataSource!!)
-        this.classeData = ClasseData(this.dataSource!!)
-        this.modernClassRegistryData = ModernClassRegistryData(this.dataSource!!)
-        this.modernSpellSourceData = ModernSpellSourceData(this.dataSource!!)
-        this.modernSpellRankData = ModernSpellRankData(this.dataSource!!)
-        this.modernSpellLegacyBridgeData = ModernSpellLegacyBridgeData(this.dataSource!!)
-        this.serverData = ServerData(this.dataSource!!)
-        this.banIpData = BanIpData(this.dataSource!!)
-        this.areaData = AreaData(this.dataSource!!)
-        this.subAreaData = SubAreaData(this.dataSource!!)
-        this.guildData = GuildData(this.dataSource!!)
-        this.groupData = GroupData(this.dataSource!!)
-        this.houseData = HouseData(this.dataSource!!)
-        this.trunkData = TrunkData(this.dataSource!!)
-        this.mountData = MountData(this.dataSource!!)
-        this.mountParkData = MountParkData(this.dataSource!!)
-        this.objectData = ObjectData(this.dataSource!!)
-        this.obvejivanData = ObvejivanData(this.dataSource!!)
-        this.pubData = PubData(this.dataSource!!)
-        this.petData = PetData(this.dataSource!!)
-        this.questPlayerData = QuestPlayerData(this.dataSource!!)
-        this.worldEntityData = WorldEntityData(this.dataSource!!)
-        this.titleData = TitleData(this.dataSource!!)
-        this.quickSetsData = QuickSetsData(this.dataSource!!)
+        this.accountData = AccountData(this.dataSource)
+        this.commandData = CommandData(this.dataSource)
+        this.eventData = EventData(this.dataSource)
+        this.playerData = PlayerData(this.dataSource)
+        this.classeData = ClasseData(this.dataSource)
+        this.modernClassRegistryData = ModernClassRegistryData(this.dataSource)
+        this.modernSpellSourceData = ModernSpellSourceData(this.dataSource)
+        this.modernSpellRankData = ModernSpellRankData(this.dataSource)
+        this.modernSpellLegacyBridgeData = ModernSpellLegacyBridgeData(this.dataSource)
+        this.serverData = ServerData(this.dataSource)
+        this.banIpData = BanIpData(this.dataSource)
+        this.areaData = AreaData(this.dataSource)
+        this.subAreaData = SubAreaData(this.dataSource)
+        this.guildData = GuildData(this.dataSource)
+        this.groupData = GroupData(this.dataSource)
+        this.houseData = HouseData(this.dataSource)
+        this.trunkData = TrunkData(this.dataSource)
+        this.mountData = MountData(this.dataSource)
+        this.mountParkData = MountParkData(this.dataSource)
+        this.objectData = ObjectData(this.dataSource)
+        this.obvejivanData = ObvejivanData(this.dataSource)
+        this.pubData = PubData(this.dataSource)
+        this.petData = PetData(this.dataSource)
+        this.questPlayerData = QuestPlayerData(this.dataSource)
+        this.worldEntityData = WorldEntityData(this.dataSource)
+        this.titleData = TitleData(this.dataSource)
+        this.quickSetsData = QuickSetsData(this.dataSource)
     }
 
     fun initializeConnection(): Boolean {
@@ -128,7 +128,7 @@ class StaticsDatabase {
 
             this.dataSource = HikariDataSource(config)
 
-            if (!Database.tryConnection(this.dataSource!!)) {
+            if (!Database.tryConnection(this.dataSource)) {
                 logger.error("Verifica tu usuario, contraseña y conexión a la base de datos")
                 Main.INSTANCE.stop("intento de conexión de estáticas fallido")
                 return false

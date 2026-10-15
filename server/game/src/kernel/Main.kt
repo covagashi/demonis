@@ -99,12 +99,12 @@ class Main {
             GameServer.INSTANCE.kickAll(true)
             WorldSave.cast(0)
             if (!Config.INSTANCE.HEROIC) {
-                Database.getDynamics().heroicMobsGroups!!.deleteAll()
+                Database.getDynamics().heroicMobsGroups.deleteAll()
                 /*for (map in World.world.maps) {
                     map.mobGroups.values.filterNot { it.isFix }.forEach { Database.getDynamics().heroicMobsGroups.insert(map.id, it, null) }
                 }*/
             }
-            Database.getStatics().serverData!!.loggedZero()
+            Database.getStatics().serverData.loggedZero()
             //Config.isRunning = false
         }
         GameServer.INSTANCE.stop()
@@ -118,7 +118,7 @@ class Main {
             Config.INSTANCE.isRunning = true
             GameServer.INSTANCE.kickAll(true)
             WorldSave.cast(0)
-            Database.getStatics().serverData!!.loggedZero()
+            Database.getStatics().serverData.loggedZero()
         }
 
         logger.info("El servidor ahora está cerrado para los jugadores.")

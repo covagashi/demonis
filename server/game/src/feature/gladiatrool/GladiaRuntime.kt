@@ -128,9 +128,9 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
             try {
                 val policy = GladiaTonics.defaults(directory.resolve("tonics.json"))
                 Files.newInputStream(directory.resolve("policy.properties")).use { `in` -> policy.load(`in`) }
-                val store = GladiaStore(Database.getDynamics().dataSource!!)
+                val store = GladiaStore(Database.getDynamics().dataSource)
                 store.validateSchema()
-                validateEntrySchema(Database.getDynamics().dataSource!!)
+                validateEntrySchema(Database.getDynamics().dataSource)
                 val summons = GladiaSummons.read(directory.resolve("summons.json"))
                 val spells = GladiaSpells.read(directory.resolve("spells.json"), summons.mapping())
                 summons.prepare(spells)
@@ -329,8 +329,8 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
                     if (QuestPersistenceFence.unsafe(p.getId()) || !feature.achievements.AchievementRuntime.allowSave(p)) throw IllegalStateException("Personaje en curso de reconciliación")
                     var result: GladiaStore.Result? = null
                     QuestPersistenceFence.exclusive().use {
-                        if (!Database.getStatics().playerData!!.update(p)) throw SQLException("Guardado previo del personaje no confirmado")
-                        if (`object` != null && !Database.getStatics().objectData!!.update(`object`)) throw SQLException("Guardado previo de la ficha no confirmado")
+                        if (!Database.getStatics().playerData.update(p)) throw SQLException("Guardado previo del personaje no confirmado")
+                        if (`object` != null && !Database.getStatics().objectData.update(`object`)) throw SQLException("Guardado previo de la ficha no confirmado")
                         QuestPersistenceFence.begin(p.getId(), ids)
                         try {
                             result = runtime.mutate(p, request, payload, before.revision) { c, s -> runtime.engine.enter(s, p.getId(), p.getClasse(), clazz, normal, runtime.spells.kit(clazz), request) { debitEntry(c, p, `object`, normal) } }
@@ -1033,7 +1033,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
             QuestPersistenceFence.assertExclusive()
             var `object`: GameObject? = null
             var pet: entity.pet.PetEntry? = null
-            Database.getDynamics().dataSource!!.connection.use { c ->
+            Database.getDynamics().dataSource.connection.use { c ->
                 val d = state!!.deliveries[delivery]
                 `object` = GladiaLegacyShop.committed(c, rewardTables(), d, p.getAccID(), server(), p.getId())
                 if (d!!.template == 30402 || d.template == 11781) pet = GladiaLegacyShop.committedPet(c, rewardTables(), d)
@@ -1047,7 +1047,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         }
         QuestPersistenceFence.assertExclusive()
         var assets: GladiaRewards.Assets? = null
-        Database.getDynamics().dataSource!!.connection.use { c ->
+        Database.getDynamics().dataSource.connection.use { c ->
             assets = GladiaRewards.committed(c, rewardTables(), state!!.deliveries[delivery], p.getAccID(), server(), p.getId())
         }
         val old = World.world.getGameObject(assets!!.certificate.getGuid())
@@ -1061,13 +1061,13 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
     @Throws(Exception::class)
     private fun claimKarnage(p: Player) {
         if (p.isGladiaRun() || p.fight != null || QuestPersistenceFence.unsafe(p.getId()) || !feature.achievements.AchievementRuntime.allowSave(p) || pending.containsKey(p.getId())) throw IllegalStateException("Personaje ocupado o en reconciliación")
-        Database.getDynamics().dataSource!!.connection.use { c -> GladiaRewards.validateStorage(c, rewardTables()) }
+        Database.getDynamics().dataSource.connection.use { c -> GladiaRewards.validateStorage(c, rewardTables()) }
         if (World.world.getObjTemplate(12827) == null) throw IllegalStateException("Certificat Karnage natif absent")
         drainOutcomes(p)
         val before = read(p)
         if (before.karnageUnlocked || before.oldMedals < 80) throw IllegalStateException("Karnage ya desbloqueado o se requieren 80 antiguas Medallas")
-        val `object` = Database.getStatics().worldEntityData!!.getNextObjectId()
-        val mount = Database.getStatics().worldEntityData!!.getNextMountId()
+        val `object` = Database.getStatics().worldEntityData.getNextObjectId()
+        val mount = Database.getStatics().worldEntityData.getNextMountId()
         val prepared = GladiaRewards.prepareMount(mount, p.getId())
         val certificate = GladiaRewards.prepareCertificate(`object`, "", 0, 0, -1)
         certificate.setMountStats(p, prepared, false)
@@ -1081,7 +1081,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         blocked.reward = true
         var published: GameObject? = null
         QuestPersistenceFence.exclusive().use {
-            if (!Database.getStatics().playerData!!.update(p)) throw SQLException("Guardado previo de entrega no confirmado")
+            if (!Database.getStatics().playerData.update(p)) throw SQLException("Guardado previo de entrega no confirmado")
             val inventory = p.parseObjetsToDB()
             QuestPersistenceFence.begin(p.getId(), blocked.objects!!)
             var result: GladiaStore.Result? = null
@@ -1120,7 +1120,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         drainOutcomes(p)
         val before = read(p)
         if (before.oldMedals < offer[1]) throw IllegalStateException("Antiguas Medallas compartidas insuficientes")
-        val `object` = Database.getStatics().worldEntityData!!.getNextObjectId()
+        val `object` = Database.getStatics().worldEntityData.getNextObjectId()
         val prepared = GladiaLegacyShop.prepareNative(`object`, offer[0])
         val stats = prepared.parseToSave() ?: ""
         val request = "legacy-" + UUID.randomUUID()
@@ -1133,7 +1133,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         blocked.delivery = request
         var published: GameObject? = null
         QuestPersistenceFence.exclusive().use {
-            if (!Database.getStatics().playerData!!.update(p)) throw SQLException("Guardado previo no confirmado")
+            if (!Database.getStatics().playerData.update(p)) throw SQLException("Guardado previo no confirmado")
             val inventory = p.parseObjetsToDB()
             QuestPersistenceFence.begin(p.getId(), blocked.objects!!)
             var result: GladiaStore.Result? = null
@@ -1164,7 +1164,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         if (before.revision != revision) throw IllegalStateException("Vista obsoleta : actualiza antes de comprar")
         val offer = walletShop!!.offer(key)
         if ((if (offer.currency == "GLADIATONS") before.gladiatons else before.oldMedals) < offer.price) throw IllegalStateException("Saldo compartido insuficiente")
-        val `object` = Database.getStatics().worldEntityData!!.getNextObjectId()
+        val `object` = Database.getStatics().worldEntityData.getNextObjectId()
         val prepared = GladiaLegacyShop.prepareNative(`object`, offer.template)
         val stats = prepared.parseToSave() ?: ""
         val operation = (if (offer.currency == "GLADIATONS") "wallet-" else "legacy-") + request
@@ -1176,7 +1176,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         blocked.delivery = operation
         var published: GameObject? = null
         QuestPersistenceFence.exclusive().use {
-            if (!Database.getStatics().playerData!!.update(p)) throw SQLException("Guardado previo no confirmado")
+            if (!Database.getStatics().playerData.update(p)) throw SQLException("Guardado previo no confirmado")
             val inventory = p.parseObjetsToDB()
             QuestPersistenceFence.begin(p.getId(), blocked.objects!!)
             var result: GladiaStore.Result? = null
@@ -1207,8 +1207,8 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         if (before.revision != revision) throw IllegalStateException("Vista obsoleta : actualiza antes de comprar")
         val offer = rewardCatalog!!.offer(key)
         if (!before.karnageUnlocked || before.valiantMedals < offer.price || offer.color == 92 && before.boufteaUnlocked) throw IllegalStateException("Recorrido Karnage requerido, medallas insuficientes o montura ya adquirida")
-        val `object` = Database.getStatics().worldEntityData!!.getNextObjectId()
-        val mount = if (offer.color == 92) Database.getStatics().worldEntityData!!.getNextMountId() else 0
+        val `object` = Database.getStatics().worldEntityData.getNextObjectId()
+        val mount = if (offer.color == 92) Database.getStatics().worldEntityData.getNextMountId() else 0
         val prepared = if (offer.color == 92) GladiaRewards.prepareCertificate(`object`, 30403, "", 0, 0, -1) else GladiaLegacyShop.prepare(`object`, offer.template, "")
         if (mount != 0) prepared.setMountStats(p, GladiaRewards.prepareMount(mount, p.getId(), 92), false)
         val stats = prepared.parseToSave() ?: ""
@@ -1221,7 +1221,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         blocked.delivery = if (mount == 0) operation else "bouftea"
         var published: GameObject? = null
         QuestPersistenceFence.exclusive().use {
-            if (!Database.getStatics().playerData!!.update(p)) throw SQLException("Guardado previo no confirmado")
+            if (!Database.getStatics().playerData.update(p)) throw SQLException("Guardado previo no confirmado")
             val inventory = p.parseObjetsToDB()
             QuestPersistenceFence.begin(p.getId(), blocked.objects!!)
             var result: GladiaStore.Result? = null

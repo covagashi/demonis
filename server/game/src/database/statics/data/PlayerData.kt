@@ -149,7 +149,7 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
                         } catch (ignored: SQLException) {
                         }
                         World.world.addPlayer(player)
-                        val guild = Database.getDynamics().guildMemberData!!.isPersoInGuild(RS.getInt("id"))
+                        val guild = Database.getDynamics().guildMemberData.isPersoInGuild(RS.getInt("id"))
 
                         if (guild >= 0)
                             player.setGuildMember(World.world.getGuild(guild).getMember(RS.getInt("id")))
@@ -223,7 +223,7 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
                         } catch (ignored: SQLException) {
                         }
                         World.world.addPlayer(player)
-                        val guild = Database.getDynamics().guildMemberData!!.isPersoInGuild(RS.getInt("id"))
+                        val guild = Database.getDynamics().guildMemberData.isPersoInGuild(RS.getInt("id"))
                         if (guild >= 0)
                             player.setGuildMember(World.world.getGuild(guild).getMember(RS.getInt("id")))
                     }
@@ -312,16 +312,16 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
 
                     if (perso.getItemsIDSplitByChar(",").isNotEmpty()) {
                         for (id in java.util.regex.Pattern.compile(",").split(perso.getItemsIDSplitByChar(","))) {
-                            Database.getStatics().objectData!!.delete(id.toLong())
+                            Database.getStatics().objectData.delete(id.toLong())
                         }
                     }
                     if (perso.getStoreItemsIDSplitByChar(",").isNotEmpty()) {
                         for (id in java.util.regex.Pattern.compile(",").split(perso.getStoreItemsIDSplitByChar(","))) {
-                            Database.getStatics().objectData!!.delete(id.toLong())
+                            Database.getStatics().objectData.delete(id.toLong())
                         }
                     }
                     if (perso.mount != null) {
-                        Database.getStatics().mountData!!.delete(perso.mount!!.id)
+                        Database.getStatics().mountData.delete(perso.mount!!.id)
                     }
                     return true
                 }
@@ -410,9 +410,9 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
                         if (prestige.rank > 0) AchievementRuntime.snapshot(player)
 
                         if (player.guildMember != null)
-                            Database.getDynamics().guildMemberData!!.update(player)
+                            Database.getDynamics().guildMemberData.update(player)
                         if (player.mount != null)
-                            Database.getStatics().mountData!!.update(player.mount!!)
+                            Database.getStatics().mountData.update(player.mount!!)
                     }
                 }
             } catch (e: SQLException) {
@@ -422,7 +422,7 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
 
             if (player.questPerso != null && player.questPerso.isNotEmpty())
                 player.questPerso.values.stream().filter { QP -> QP != null }
-                    .forEach { QP -> Database.getStatics().questPlayerData!!.update(QP, player) }
+                    .forEach { QP -> Database.getStatics().questPlayerData.update(QP, player) }
 
             return true
         }

@@ -127,7 +127,7 @@ class HouseData(dataSource: HikariDataSource) : AbstractDAO<House>(dataSource) {
             h.key = "-"
             h.guildRights = 0
 
-            Database.getDynamics().trunkData!!.update(P, h)
+            Database.getDynamics().trunkData.update(P, h)
         } catch (e: SQLException) {
             super.sendError("HouseData buy", e)
         } finally {

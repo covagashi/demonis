@@ -410,7 +410,7 @@ class GameMap {
                                 continue
                             }
                             World.world.removeMount(id.toLong())
-                            Database.getStatics().mountData!!.delete(id)
+                            Database.getStatics().mountData.delete(id)
                         }
                         park.getListOfRaising().clear()
                     }
@@ -418,7 +418,7 @@ class GameMap {
                         for (mount in ArrayList(park.etable)) {
                             if (mount == null) continue
                             World.world.removeMount(mount.getId().toLong())
-                            Database.getStatics().mountData!!.delete(mount.getId())
+                            Database.getStatics().mountData.delete(mount.getId())
                         }
                         park.etable.clear()
                     }
@@ -426,7 +426,7 @@ class GameMap {
                     park.owner = 0
                     park.guild = null
                     park.price = 3000000
-                    Database.getDynamics().mountParkData!!.update(park)
+                    Database.getDynamics().mountParkData.update(park)
 
                     for (p in park.map.getPlayers())
                         SocketManager.GAME_SEND_Rp_PACKET(p, park)
@@ -545,7 +545,7 @@ class GameMap {
         for (id in idsBorrar) {
             getMobGroups().remove(id)
         }
-        Database.getDynamics().mapData!!.updateMobsNormal(this, "")
+        Database.getDynamics().mapData.updateMobsNormal(this, "")
     }
 
     fun deleteMobsFixOnMap() {
@@ -562,7 +562,7 @@ class GameMap {
         for (id in idsBorrar) {
             getMobGroups().remove(id)
         }
-        Database.getDynamics().mapData!!.deleteMobGroupFix(this)
+        Database.getDynamics().mapData.deleteMobGroupFix(this)
     }
 
     fun setRestriction(forbidden: String) {

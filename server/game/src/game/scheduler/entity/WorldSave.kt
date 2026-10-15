@@ -49,43 +49,43 @@ class WorldSave private constructor(wait: Int) : Updatable(wait) {
                 /** Guardar of data **/
                 World.world.logger.info("-> of accounts.")
 
-                World.world.getAccounts().stream().filter { account -> account != null }.forEach { account -> Database.getStatics().accountData!!.update(account!!) }
+                World.world.getAccounts().stream().filter { account -> account != null }.forEach { account -> Database.getStatics().accountData.update(account!!) }
                 World.world.logger.info("-> of players.")
                 World.world.logger.info("-> of members of guilds.")
                 World.world.getPlayers().stream().filter { player -> player != null }.filter { player -> player!!.isOnline }.forEach { player ->
-                    Database.getStatics().playerData!!.update(player!!)
+                    Database.getStatics().playerData.update(player!!)
                     if (player.getGuildMember() != null)
-                        Database.getDynamics().guildMemberData!!.update(player)
+                        Database.getDynamics().guildMemberData.update(player)
                 }
                 World.world.logger.info("-> of prisms.")
                 for (prism in World.world.getPrisms().values)
                     if (World.world.getMap(prism.map)!!.getSubArea()!!.prismId != prism.id)
-                        Database.getDynamics().prismData!!.delete(prism.id)
+                        Database.getDynamics().prismData.delete(prism.id)
                     else
-                        Database.getDynamics().prismData!!.update(prism)
+                        Database.getDynamics().prismData.update(prism)
                 World.world.logger.info("-> of guilds.")
-                World.world.getGuilds().values.forEach { guild -> Database.getStatics().guildData!!.update(guild) }
+                World.world.getGuilds().values.forEach { guild -> Database.getStatics().guildData.update(guild) }
                 World.world.logger.info("-> of collectors.")
-                World.world.getCollectors().values.stream().filter { collector -> collector.inFight.toInt() <= 0 }.forEach { collector -> Database.getDynamics().collectorData!!.update(collector) }
+                World.world.getCollectors().values.stream().filter { collector -> collector.inFight.toInt() <= 0 }.forEach { collector -> Database.getDynamics().collectorData.update(collector) }
                 World.world.logger.info("-> of houses.")
-                World.world.getHouses().values.stream().filter { house -> house.ownerId > 0 }.forEach { house -> Database.getDynamics().houseData!!.update(house) }
+                World.world.getHouses().values.stream().filter { house -> house.ownerId > 0 }.forEach { house -> Database.getDynamics().houseData.update(house) }
                 World.world.logger.info("-> of trunks.")
-                World.world.getTrunks().values.forEach { trunk -> Database.getDynamics().trunkData!!.update(trunk) }
+                World.world.getTrunks().values.forEach { trunk -> Database.getDynamics().trunkData.update(trunk) }
                 World.world.logger.info("-> of parks.")
-                World.world.getMountparks().values.stream().filter { mp -> mp.owner > 0 || mp.owner == -1 }.forEach { mp -> Database.getDynamics().mountParkData!!.update(mp) }
+                World.world.getMountparks().values.stream().filter { mp -> mp.owner > 0 || mp.owner == -1 }.forEach { mp -> Database.getDynamics().mountParkData.update(mp) }
                 World.world.logger.info("-> of mounts.")
-                World.world.getMounts().values.forEach { mount -> Database.getStatics().mountData!!.update(mount) }
+                World.world.getMounts().values.forEach { mount -> Database.getStatics().mountData.update(mount) }
                 World.world.logger.info("-> of areas.")
-                World.world.getAreas().values.forEach { area -> Database.getDynamics().areaData!!.update(area) }
-                World.world.getSubAreas().values.forEach { subArea -> Database.getDynamics().subAreaData!!.update(subArea) }
+                World.world.getAreas().values.forEach { area -> Database.getDynamics().areaData.update(area) }
+                World.world.getSubAreas().values.forEach { subArea -> Database.getDynamics().subAreaData.update(subArea) }
                 World.world.logger.info("-> of objects.")
                 try {
                     for (`object` in ArrayList(World.world.getGameObjects())) {
                         if (`object` == null) continue
                         if (`object`.modification == 0.toByte())
-                            Database.getStatics().objectData!!.insert(`object`)
+                            Database.getStatics().objectData.insert(`object`)
                         else if (`object`.modification == 1.toByte())
-                            Database.getStatics().objectData!!.update(`object`)
+                            Database.getStatics().objectData.update(`object`)
                         `object`.modification = (-1).toByte()
                     }
                 } catch (e: Exception) {

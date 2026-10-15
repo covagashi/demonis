@@ -49,7 +49,7 @@ class Command(val id: Int, command: String, args: String?, description: String?)
         @JvmStatic
         fun reload() {
             commands.clear()
-            Database.getStatics().commandData!!.load(null)
+            Database.getStatics().commandData.load(null)
         }
     }
 }

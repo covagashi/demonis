@@ -48,7 +48,7 @@ class MountParkData(dataSource: HikariDataSource) : AbstractDAO<MountPark>(dataS
                             RS.getInt("cellMount"), RS.getInt("cellporte"), RS.getString("cellEnclos"), RS.getInt("sizeObj")
                         )
                         World.world.addMountPark(MP)
-                        Database.getDynamics().mountParkData!!.exist(MP)
+                        Database.getDynamics().mountParkData.exist(MP)
                         nbr++
                     }
                 }

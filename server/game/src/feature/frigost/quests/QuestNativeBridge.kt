@@ -47,7 +47,7 @@ class QuestNativeBridge(private val store: QuestTransactionStore, private val so
     fun saveBefore(p: Player) {
         requirePlayerLock(p)
         if (QuestPersistenceFence.unsafe(p.getId()) || !feature.achievements.AchievementRuntime.allowSave(p)) throw IllegalStateException("Unreconciled character")
-        Database.getStatics().playerData!!.update(p); verifyPlayer(p)
+        Database.getStatics().playerData.update(p); verifyPlayer(p)
     }
 
     @Throws(Exception::class)
@@ -130,7 +130,7 @@ class QuestNativeBridge(private val store: QuestTransactionStore, private val so
         if (r.quest > 0) reloadJournal(p, r.quest)
         p.setExp(xp); p.setKamas(kamas); p.addXp(0)
         QuestPersistenceFence.reconciling(true)
-        try { Database.getStatics().playerData!!.update(p); verifyPlayer(p) } finally { QuestPersistenceFence.reconciling(false) }
+        try { Database.getStatics().playerData.update(p); verifyPlayer(p) } finally { QuestPersistenceFence.reconciling(false) }
         verifyItems(r.items!!, false); store.reconciled(p.getId(), r.key!!)
     }
 
