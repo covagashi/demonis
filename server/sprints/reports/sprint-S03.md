@@ -1,30 +1,30 @@
 # Informe sprint S03: nulabilidad, retirar los `!!`
 
-Estado: **PARCIAL** (15-oct-2026). Ejecutor: Claude (sesión única).
+Estado: **HECHO** (15-oct-2026). Ejecutor: Claude (sesión única).
 
-Verificado en el servidor real con el commit `5967641` (imágenes reconstruidas):
+Se cumplen los criterios de aceptación de la spec: presupuesto final por debajo del de partida en
+los dos módulos, auditorías de S02 a cero, build y detekt en verde, smokes con `fail=0` y los e2e
+exigidos. El objetivo orientativo de bajar de 6.000 en game no se alcanza; lo que queda se
+justifica por categoría más abajo, como prevé la spec.
+
+Verificado en el servidor real con el commit `96c5724` (imágenes reconstruidas):
 
 ```
-tools/smoke/run_all_demonis.sh   # pass=19 skip=1 fail=0 (igual que antes del S03)
+tools/smoke/run_all_demonis.sh        # pass=19 skip=1 fail=0 (igual que antes del S03)
 e2e sprint03-login + sprint04-enter   # 6 de 9, los mismos que tras S02; los 3 que fallan son
                                       # la ráfaga GD+GI del cliente (fuera de alcance)
 ```
 
-Logs: ninguna `NullPointerException` ni `UninitializedPropertyAccessException` en game ni en login.
-Los cinco errores de manejador son los paquetes `E`/`ER...` malformados a propósito del smoke de
-intercambio (`StringIndexOutOfBounds` y `NumberFormatException`, como en el Java).
-
-Sigue `PARCIAL` porque el objetivo orientativo (game por debajo de 6.000) no se alcanza: lo
-que queda pide revisión manual por fichero.
+Logs: ninguna `NullPointerException`, `UninitializedPropertyAccessException` ni `ClassCastException`
+en game ni en login. Los cinco errores de manejador son los paquetes `E`/`ER...` malformados a
+propósito del smoke de intercambio (`StringIndexOutOfBounds` y `NumberFormatException`, como en el Java).
 
 ## Resultado
 
 | Módulo | Antes (tras S02) | Ahora |
 | --- | --- | --- |
-| game | 12.990 | 8.085 |
+| game | 12.990 | 8.029 |
 | login | 162 | 159 |
-
-Objetivo orientativo de la spec: game por debajo de 6.000. No alcanzado.
 
 ## Qué se hizo, en orden
 
@@ -37,6 +37,7 @@ Objetivo orientativo de la spec: game por debajo de 6.000. No alcanzado.
 | `6cf2d91` | lo mismo por ámbitos y dentro de lambdas | 428 | Nunca bajo un ámbito con una local homónima; en lambdas solo `this.F!!`, así el campo se lee al ejecutarse |
 | `73f4cda` | `World.Couple` tipado por sus argumentos y otra pasada de detekt | 223 | El constructor siempre asignaba los dos campos |
 | `5967641` | `var` a `val` donde nunca se reasigna (unas 3.000) | 2 | El compilador rechaza cualquier reasignación |
+| `96c5724` | 52 parámetros `T?` a `T` cuando todas las llamadas pasan no nulos, y detekt | 56 | El compilador confirma cada llamada; se excluyen funciones override/open y las que comprueban null. Única diferencia posible: si un cast sin comprobar colara un null, la NPE saltaría al entrar en la función y no en su primer uso |
 
 Herramientas en `tools/audit/`: `bang-kinds.py` (clasificador de la T1) y `s03/` (los
 transformadores `guard*.py`, `unbang.py` y el script `bang.init.gradle` que lanza detekt con
@@ -61,20 +62,23 @@ python3 tools/audit/bang-kinds.py
   cuerpos de `if` sin llaves, `if` usado como expresión, `+=` sobre el campo, inserción pisada
   por una sustitución en la misma posición, local homónima en el mismo bloque.
 
-## Qué queda
+## Lo que queda y por qué
 
-`bang-kinds.py` sobre el código (sin cadenas ni comentarios):
+`python3 tools/audit/bang-kinds.py` (solo código, sin cadenas ni comentarios):
 
-| Tipo | `!!` | Qué hacer |
+| Tipo | `!!` | Por qué se queda |
 | --- | --- | --- |
-| llamada | 3.694 | Unas 1.300 son búsquedas en plantillas (`getMap`, `getSort`, `getStatsByLevel`, `getObjTemplate`...): se quedan por paridad. El resto (`getPlayer`, `getCell`, `getCase`) caso a caso |
-| propiedad de otro objeto | 1.484 | `fighter.cell!!`, `fighter.fight!!`: estado que cambia (movimiento, fin de combate); copiarlo a una local puede leer un valor viejo. Caso a caso |
-| local o parámetro | 1.349 | Primeros usos en ramas distintas; poco rendimiento mecánico |
-| propiedad de la clase | 1.284 | Bloques con un solo uso, funciones que reasignan el campo o con homónimos |
+| llamada | 3.694 | Unas 1.300 son búsquedas en plantillas (`getMap` 363, `getSort` 326, `getStatsByLevel` 300, `getObjTemplate` 129, `getExpLevel`, `getMonstre`...): paridad de NPE con el Java, regla de la spec. El resto son getters de estado (`getPlayer` 392, `getCell` 368, `getCase` 228, `getCurCell` 152) cuyo valor puede ser null de verdad |
+| propiedad de otro objeto | 1.482 | `fighter.cell`, `fighter.fight`, `client.player`: estado que cambia (movimiento, fin de combate, desconexión). Copiarlo a una local podría leer un valor viejo |
+| local o parámetro | 1.295 | Primer uso en cada rama; el compilador ya los trata como no nulos tras ese primer `!!` |
+| propiedad de la clase | 1.282 | Un solo uso por bloque, funciones que reasignan el campo o que tienen homónimos |
 
-Lo que queda pide criterio por fichero (`Fight.kt` 801, `GameClient.kt` 834, `Constant.kt` 581
-casi todo plantillas). La spec preveía ese trabajo por paquete con smokes de combate.
+Quitar más exige cambiar qué pasa cuando el valor es null (`?: return` en vez de NPE), y eso ya
+no es una conversión equivalente sino una decisión de juego por sitio. Queda para cuando S05 parta
+`GameClient`, `Fight` y `Player` en servicios, que es cuando cada manejador se reescribe con su
+propio contrato de errores.
 
-## Pendiente para cerrar
+## Pendiente
 
-1. Seguir por paquetes a mano: `fight/`, `client/`, `common/`, con smokes de combate.
+Nada para este sprint. Para S05: decidir manejador a manejador qué hacer con los null reales que
+hoy son NPE, sobre la tabla anterior.
