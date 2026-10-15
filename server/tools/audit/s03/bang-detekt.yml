@@ -1,0 +1,8 @@
+config:
+  validation: false
+potential-bugs:
+  active: true
+  UnnecessaryNotNullOperator:
+    active: true
+  UnnecessarySafeCall:
+    active: false

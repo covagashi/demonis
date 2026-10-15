@@ -1,0 +1,15 @@
+allprojects {
+  afterEvaluate { p ->
+    def t = p.tasks.findByName('detektMain')
+    if (t != null) {
+      t.configure {
+        exclude('**/CommandAdmin.kt')
+        config.setFrom('' + new File(gradle.startParameter.initScripts[0].parentFile, 'bang-detekt.yml').path + '')
+        buildUponDefaultConfig = false
+        baseline.set(null as java.io.File)
+        ignoreFailures = true
+        reports { txt.required = true; txt.outputLocation = p.file("${p.buildDir}/detekt-bangs.txt"); html.required = false; xml.required = false; sarif.required = false; md.required = false }
+      }
+    }
+  }
+}
