@@ -1,6 +1,6 @@
 /**
  * E2E del sprint 11 contra Demonis REAL en docker. PENDIENTE-SERVIDOR: necesita el servidor
- * levantado (`cd ../Demonis && docker compose -p demonis up -d`) y `pnpm bot setup` ejecutado una
+ * levantado (`cd ../server && docker compose up -d`) y `pnpm bot setup` ejecutado una
  * vez (cuenta `dctest1` con `Dcuno` como MJ). Proyecto Vitest `e2e` (`pnpm test:e2e -- sprint11`);
  * `pnpm check` no lo ejecuta (excluye `**\/e2e/**`).
  *

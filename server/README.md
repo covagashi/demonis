@@ -29,13 +29,61 @@ starloco/        — referencia StarLoco 1.39 Kotlin (excluida del build)
 docker-compose.yml — MariaDB (:3307); los dumps viven fuera del repo
 ```
 
-## Build & run
+## Docker (recomendado)
 
-Todo desde esta carpeta (`cd server`):
+Todo desde esta carpeta (`cd server`). Necesita Docker con Compose v2 y los dumps en
+`../Demonis/00-kit/db-1.43.7/` (fuera de git).
+
+```bash
+printf 'DEMONIS_UID=%s\nDEMONIS_GID=%s\n' "$(id -u)" "$(id -g)" > .env   # una vez
+docker compose up -d --build       # mariadb (importa los dumps la primera vez) + login + game
+docker compose ps                  # los tres "healthy"
+docker compose logs -f game        # "Server is ready ! Waiting for connection.."
+tools/smoke/run_all_demonis.sh     # smokes: ===> pass=N skip=M fail=0
+```
+
+Qué hace:
+
+- `mariadb` (`demonis-mariadb`, `127.0.0.1:3307`, usuario `demonis`/`demonis`, root `demonis`).
+  Con el volumen vacío importa los tres dumps y aplica `docker/db-init/` (columnas Prestige,
+  `inventory_shortcuts`, contraseñas en claro, cuentas `sl1..sl8` y `dctest1..8`, Mully y Ougi
+  en el mapa 4). Para reimportar: `docker compose down -v && docker compose up -d`.
+- `login` (`demonis-login`) y `game` (`demonis-game`) van en red de host: `127.0.0.1:1135`
+  y `:6667` el login, `:15555` el game. Es el puerto que el login anuncia al cliente, así que
+  tiene que ser el mismo dentro y fuera. Montan `login/` y `game/` en `/app`: ahí se crea
+  `config.properties` desde `docker/*.config.properties` la primera vez (editable, se conserva),
+  y ahí escriben `Logs/` y `management-control/`, igual que con `./gradlew :game:runGame`.
+- Para un cliente en otra máquina de la LAN, pon `DEMONIS_SERVER_HOST=<IP de este PC>` en
+  `.env` antes del primer arranque (o edita `server.host` en `game/config.properties`).
+- Las imágenes se construyen con `docker/Dockerfile` (Gradle `installDist`, JDK 21). Tras
+  cambiar código: `docker compose up -d --build game`.
+
+El cliente (`../client`) usa estos mismos contenedores: `pnpm bot setup` aplica sus cuentas
+por `docker exec demonis-mariadb` y reinicia `demonis-game` cuando hace falta.
+
+## Sin Docker
 
 ```bash
 ./gradlew build                 # java+kotlin joint, Java 21 toolchain
 docker compose up -d mariadb
+cp docker/login.config.properties login/config.properties   # o el .example
+cp docker/game.config.properties game/config.properties     # y sustituye __SERVER_HOST__
 ./gradlew :login:runLogin
 ./gradlew :game:runGame
 ```
+
+## Calidad
+
+```bash
+./gradlew build            # compila game y login y ejecuta los tests unitarios (game/test, login/test)
+./gradlew detekt           # análisis estático; falla con cualquier incidencia nueva respecto a la línea base
+./gradlew detektBaseline   # regenera <módulo>/detekt-baseline.xml (solo al cerrar un sprint que reduce incidencias)
+tools/unsafe-calls-ratchet.sh            # cuenta los `!!` por módulo y falla si superan config/unsafe-calls.budget
+tools/unsafe-calls-ratchet.sh --update   # baja el presupuesto tras quitar `!!` (S03)
+./gradlew ktlintCheck      # estilo; solo informa hasta S05
+```
+
+Los tests usan como oráculo los mapas del cliente (`../client/fixtures/maps/*.json`) y los
+vectores del oráculo Python de `tools/smoke/dofus_proto.py`. Sin el cliente al lado, el test de
+mapas se salta con un aviso. CI: `.github/workflows/server-check.yml` (sin smokes: no hay dumps).
+

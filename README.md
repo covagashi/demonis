@@ -42,11 +42,11 @@ Origen: ZIP `Demonis-Sources-Client-1.8.60-2026-10-06.zip` en
 ## Arranque rápido
 
 ```bash
-# Servidor
+# Servidor (MariaDB con los dumps + login :1135 + game :15555), ver server/README.md
 cd server
-docker compose up -d mariadb          # MariaDB en :3307; importar dumps (ver docker-compose.yml)
-./gradlew :login:runLogin             # :1135 + :6667
-./gradlew :game:runGame               # :5555
+printf 'DEMONIS_UID=%s\nDEMONIS_GID=%s\n' "$(id -u)" "$(id -g)" > .env
+docker compose up -d --build
+tools/smoke/run_all_demonis.sh
 
 # Panel de administración
 cd server/management-web && npm install && npm run dev   # :8080
@@ -74,15 +74,12 @@ Después se sigue con el cliente desde el sprint 14 (`client/sprints/README.md`)
 
 ## Cabos sueltos detectados al unir
 
-- `client/AGENTS.md` y varios sprints dicen que el servidor es el Java de
-  `../Demonis` y que se arranca con `cd ../Demonis && docker compose up`. En
-  esta copia `Demonis/` no tiene ningún `docker-compose.yml`; el que existe
-  es `server/docker-compose.yml` y solo levanta MariaDB. Hay que decidir si el
-  cliente se prueba contra el Java original o contra el Kotlin de `server/`
-  (el port es mecánico y conserva el protocolo, así que debería dar igual).
+- Decidido en el sprint S00: el cliente se prueba contra el Kotlin de `server/`
+  en Docker. El Java de `Demonis/` queda solo como referencia para citar.
 - `client/docs/server-issues.md` apunta a líneas del Java original. Siguen
   siendo válidas porque el Java está versionado en `Demonis/`.
 - `server/management-web` usa `npm` con rangos `^`; `client/` usa `pnpm` con
   versiones exactas. No se ha unificado.
-- Puertos: `server/README.demonis.md` habla del game en :5557 (dev) y
-  `client/AGENTS.md` del game en :15555. El `config.properties.example` manda.
+- Puertos: en Docker el game va en :15555 (lo que espera el cliente). El
+  `config.properties.example` del game sigue diciendo :5555 y
+  `server/README.demonis.md` habla de :5557 en dev; valen para arranques sin Docker.

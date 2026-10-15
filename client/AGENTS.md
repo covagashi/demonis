@@ -16,7 +16,7 @@ Este fichero manda sobre cualquier costumbre propia del agente.
 
 1. **Nada de Flash al ejecutar**: ni SWF, ni PepperFlash, ni AS2, ni Ruffle. Los SWF solo se leen en `tools/pipeline` (offline) y en el oráculo de tests.
 2. **No reciclar experimentos**: no leer ni copiar `../web-client-experimento`, `../nuevo-cliente` ni `../servidor`. El repo de Hetwan (`dofuspixiclient`) no tiene licencia: solo puede servir de inspiración, nunca copiar su código.
-3. **El servidor es Demonis tal cual** (`../Demonis/01-login`, `../Demonis/02-game`). El cliente se adapta al servidor. Un posible bug del servidor se documenta en `docs/server-issues.md`; el Java no se toca sin permiso del usuario.
+3. **El servidor es Demonis en Kotlin** (`../server/game`, `../server/login`), conversión mecánica del Java original (`../Demonis/01-login`, `../Demonis/02-game`), que sigue siendo la referencia que se cita. El cliente se adapta al servidor. Un posible bug del servidor se documenta en `docs/server-issues.md` con `archivo:línea` del Java original; el servidor no se toca desde el cliente sin permiso del usuario (sus sprints están en `../server/sprints/`).
 4. **Fuente de verdad del protocolo**: el código Java de Demonis y las capturas del oráculo (`fixtures/golden/`). Cada paquete implementado cita `archivo:línea` del Java en un comentario.
 5. **Un sprint a la vez**, en el orden de `sprints/README.md`. No empieces un sprint si sus dependencias no tienen informe con estado `HECHO`.
 6. **Capas** (ver `docs/ARCHITECTURE.md`): `protocol` y `game-core` no importan DOM, React, Pixi ni Electron. El renderer no conoce prefijos de paquete. Lo comprueba `dependency-cruiser` en `pnpm check`.
@@ -73,7 +73,7 @@ pnpm pipeline <etapa> # tools/pipeline (ver sprints de assets)
 uv run <script.py>    # cualquier script Python auxiliar
 ```
 
-Servidor de pruebas: `cd ../Demonis && docker compose up -d`. Login en `127.0.0.1:1135`, game en `127.0.0.1:15555`, MariaDB en `127.0.0.1:3307`. Cuentas de test en `docs/TESTING.md`.
+Servidor de pruebas: `cd ../server && docker compose up -d` (ver `../server/README.md`). Login en `127.0.0.1:1135`, game en `127.0.0.1:15555`, MariaDB en `127.0.0.1:3307`. Cuentas de test en `docs/TESTING.md`.
 
 ## Herramientas CLI disponibles en este PC
 
@@ -82,7 +82,7 @@ Comprobado el 9-oct-2026: `uv`, `docker`, `pnpm`, `php`, `composer`, `node` (v24
 ## Sesiones en la nube (Claude Code on the web)
 
 Este proyecto se trabaja **en local**, en el PC del usuario. Una sesión en la nube clona solo este repo
-y **no tiene**: `../Demonis` (servidor, BD y retrocliente con los SWF), `assets-out/` (no versionado),
+y **no tiene**: `../server` ni `../Demonis` (servidor, BD y retrocliente con los SWF), `assets-out/` (no versionado),
 GPU, Docker en marcha, Electron con ventana ni las capturas del Flash. Además usa Node 22, no la 24.18
 fijada.
 

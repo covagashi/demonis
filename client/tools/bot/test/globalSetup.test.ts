@@ -50,7 +50,7 @@ describe("e2e global setup", () => {
       "127.0.0.1:15555",
     ]);
     expect(DEMONIS_DOWN_MESSAGE).toBe(
-      "Demonis no responde: cd ../Demonis && docker compose -p demonis up -d",
+      "Demonis no responde: cd ../server && docker compose up -d",
     );
   });
 

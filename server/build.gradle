@@ -6,6 +6,7 @@ plugins {
 subprojects {
     apply plugin: 'java'
     apply plugin: 'org.jetbrains.kotlin.jvm'
+    apply plugin: 'application'
 
     java {
         toolchain {
@@ -61,4 +62,8 @@ subprojects {
             events 'passed', 'failed', 'skipped'
         }
     }
+
+    // La imagen Docker usa `installDist` (bin/<proyecto> + lib/). Los zip/tar no hacen falta.
+    tasks.named('distZip') { enabled = false }
+    tasks.named('distTar') { enabled = false }
 }

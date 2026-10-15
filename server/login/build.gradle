@@ -4,6 +4,10 @@ dependencies {
     implementation 'com.mysql:mysql-connector-j:8.4.0'
 }
 
+application {
+    mainClass = 'org.starloco.locos.kernel.Main'
+}
+
 tasks.register('runLogin', JavaExec) {
     group = 'application'
     mainClass = 'org.starloco.locos.kernel.Main'

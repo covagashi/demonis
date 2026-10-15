@@ -56,7 +56,7 @@ class Main {
         }
 
         GameServer.INSTANCE.setState(1)
-        logger.info("¡Servidor listo! Esperando conexiones..\n")
+        logger.info("Server is ready ! Waiting for connection..\n")
 
         while (Config.INSTANCE.isRunning) {
             try {

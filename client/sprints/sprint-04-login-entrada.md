@@ -478,7 +478,7 @@ así que `AlK1` aparece antes de que el game lo sepa.
   1. `tools/bot/e2e/global-setup.ts` como `globalSetup` del proyecto `e2e` en `vitest.workspace.ts`:
      comprueba con `node:net` que `127.0.0.1:1135` y `127.0.0.1:15555` aceptan conexión en 2 s
      (cierra sin enviar nada: cuenta para el antiflood, son 2 conexiones); si no, falla con
-     `Demonis no responde: cd ../Demonis && docker compose -p demonis up -d`.
+     `Demonis no responde: cd ../server && docker compose up -d`.
   2. `tools/bot/e2e/sprint04-enter.e2e.ts` (en serie; contraseña de `DC_TEST_PASSWORD` o `dctest`;
      cada test termina con `resetCharacter` de los personajes que movió y `harness.close()`):
      - `sprint04: dctest1 enters the world`: fase `world`, `map.loaded`; los 13 primeros `out` de `h1`
@@ -533,7 +533,7 @@ así que `AlK1` aparece antes de que el game lo sepa.
 pnpm check                                               # verde
 pnpm vitest run --project game-core                      # incluye reduce, session, intents y scenarios
 pnpm vitest run --project bot                            # unitarios del bot
-cd ../Demonis && docker compose -p demonis ps            # login, game y mariadb Up
+cd ../server && docker compose ps            # login, game y mariadb Up
 pnpm bot setup                                           # tabla de 8 cuentas y OK setup
 pnpm test:e2e -- sprint04                                # 5 passed
 pnpm bot enter --account dctest1                         # OK enter dctest1 character=Dcuno(<id>) map=<mapa> phase=world

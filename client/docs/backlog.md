@@ -131,7 +131,7 @@ línea aquí con contexto.
 - **Presupuesto (9.9): OK con `adjusted`** (pregunta 5 del sprint 10): sprites 740,6 MiB (objetivo 750), suelos y objetos 297,7 (300), hechizos 267,4 (272), mapas 101,2 (105); iconos y artworks suben a 115,9 (150) al dibujarse los artworks. Total 1.885 MiB frente a 1.706 de A §9.9. Para el sprint 31 (distribución): brotli en `meta.json` de sprites (-142 MiB) y en mapas (101 a unos 18), pistas compartidas (-56), WebP q85 (-59 sprites, -74 suelos, -40 hechizos), medidos y no aditivos.
 - **Reproducibilidad (9.8):** dos pasadas completas en limpio idénticas antes de T5; los cambios de T5 se comprobaron con la muestra (`pnpm pipeline verify --tests 9.8 --repro --limit 8`). Una pasada completa nueva en limpio queda para la próxima regeneración completa.
 - **Firmas que caducan:** el informe de `verify` lista las firmas del 9.2 que ya no cubren ningún caso (el caso mejoró); borrarlas al verlas.
-- **Paridad de mapas (T4):** PENDIENTE-SERVIDOR. Comando: `cd ../Demonis && docker compose -p demonis up -d && cd ../demonis-cliente && pnpm bot setup && pnpm test:e2e -- map-parity`. El e2e usa `TP <id> -1` y compara con `decryptMapData`; los ids de `maps-sample.json` son todos <= 32767 (`Short.parseShort`). Los mapas sin X que el servidor manda con clave vacía no los parsea el protocolo (`nonEmpty` de `GDM.key`); el e2e lee las líneas crudas.
+- **Paridad de mapas (T4):** PENDIENTE-SERVIDOR. Comando: `cd ../server && docker compose up -d && cd ../client && pnpm bot setup && pnpm test:e2e -- map-parity`. El e2e usa `TP <id> -1` y compara con `decryptMapData`; los ids de `maps-sample.json` son todos <= 32767 (`Short.parseShort`). Los mapas sin X que el servidor manda con clave vacía no los parsea el protocolo (`nonEmpty` de `GDM.key`); el e2e lee las líneas crudas.
 
 ## Sprint 12: pendientes y observaciones (T1, contrato del mundo)
 
@@ -188,3 +188,16 @@ línea aquí con contexto.
 - **`CxSprite` depende de un detalle interno de Pixi 8.21** (`_gpuData` y `BatchableSprite.batcherName`, `packages/world/src/sprite/cxBatcher.ts`): el `SpritePipe` no deja elegir el lote de un `Sprite`. Al subir de versión de Pixi, comprobar que los actores siguen en un solo lote (o usar la API oficial si aparece) y que la suma RGB sigue dibujándose (la prueba es visual: `pnpm --filter @dc/world-review capture s13-`).
 - **Posición de las etiquetas** (T8): base a `yMin` de la unión de capas más 10 px; con los `boundsPx` de toda la animación algunas etiquetas (recaudador `6000`, prisma `8101`) quedan altas. Ajustar con las capturas del Flash.
 - **Sonidos y `end` de las subs:** `PartsClip` entrega también los eventos `sound` y `end` de las subs y un `anim` dentro de una sub cambia la animación de la capa (en el Flash un `GAC.applyAnim` de una sub actúa sobre el sprite). Revisar con el sprint 18 (`end` de los golpes) si algún sprite emite un `end` doble.
+
+## Hallazgos del sprint S00 del servidor (14-oct-2026, primer e2e contra servidor real)
+
+- **Ráfaga perdida tras `GD`+`GI`:** el servidor Kotlin responde con el `GDM` completo (4.834
+  bytes) seguido de `GM`, `GDF`, `GDK`, `fC0`, `EW`, `GDD` en el mismo envío; el bot solo ve el
+  `GDM` corto y `fC0` y espera `GDK` 30 s. Reproducido con socket crudo (llega todo): es del
+  cliente, probablemente el framing al recibir un paquete largo
+  (`packages/net-node/src/nodeTcpTransport.ts`, `packages/protocol/src/framing.ts`). Rompe 4 de
+  los 5 e2e del sprint 04 y el del sprint 11. Ver `../../server/sprints/reports/sprint-S00.md`.
+- **`AlEf` no llega con contraseña incorrecta:** es del servidor (cierre inmediato tras el
+  envío). Documentado en `docs/server-issues.md`; lo arregla la auditoría S02. Hasta entonces los
+  tests `wrong password ends with AlEf` (sprints 03 y 04) fallan con enlace cerrado.
+

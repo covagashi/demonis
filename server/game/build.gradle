@@ -21,6 +21,11 @@ dependencies {
     annotationProcessor 'org.projectlombok:lombok:1.18.34'
 }
 
+application {
+    mainClass = 'kernel.Main'
+    applicationDefaultJvmArgs = ['-Xmx3g']
+}
+
 tasks.register('runGame', JavaExec) {
     group = 'application'
     mainClass = 'kernel.Main'

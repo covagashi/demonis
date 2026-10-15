@@ -1,6 +1,6 @@
 /**
  * E2E del sprint 03 contra Demonis REAL en docker. PENDIENTE-SERVIDOR: necesitan el servidor
- * levantado (`cd ../Demonis && docker compose up -d`) y las cuentas `dctest1`..`dctest8`
+ * levantado (`cd ../server && docker compose up -d`) y las cuentas `dctest1`..`dctest8`
  * (`pnpm db:test-accounts`, sprint 01). Proyecto Vitest `e2e` (`pnpm test:e2e -- sprint03`);
  * `pnpm check` no los ejecuta. Sin `sleep` fijos: todo con `waitFor*`.
  *

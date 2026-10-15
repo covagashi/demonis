@@ -32,3 +32,4 @@ __pycache__/
 
 # El panel web sí versiona sus assets estáticos
 !management-web/public/assets/
+.env

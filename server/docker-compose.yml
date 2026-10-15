@@ -1,26 +1,93 @@
-# Demonis 1.43.7 stack — MariaDB + login + game
-# DB dumps live OUTSIDE the repo (never committed). Import once:
-#   docker compose up -d mariadb && sleep 10
-#   docker exec -i demonis-mariadb mariadb -udemonis -pdemonis demonis_login < dumps/demonis_login.sql
-#   docker exec -i demonis-mariadb mariadb -udemonis -pdemonis demonis_web   < dumps/demonis_web.sql
-#   docker exec -i demonis-mariadb mariadb -udemonis -pdemonis demonis_game  < dumps/demonis_game.sql
-#   docker exec -i demonis-mariadb mariadb -udemonis -pdemonis < game/sql/Prestige-1.8.58.sql
+# Demonis 1.43.7 en Docker: MariaDB + login + game (servidor Kotlin).
+#
+#   printf 'DEMONIS_UID=%s\nDEMONIS_GID=%s\n' "$(id -u)" "$(id -g)" > .env   # una vez
+#   docker compose up -d --build
+#   docker compose ps                      # mariadb healthy, login healthy, game running
+#   docker compose logs -f game            # "Server is ready ! Waiting for connection.."
+#
+# Primera vez: MariaDB importa los dumps de ../Demonis/00-kit/db-1.43.7 (249 MB; varios minutos)
+# y aplica docker/db-init/*. Para reimportar desde cero: docker compose down -v.
+#
+# Los tres servicios van en red de host (este daemon tiene iptables e ip-forward desactivados:
+# los puertos publicados en bridge no llegan al contenedor y el builder no tiene salida):
+# MariaDB en 127.0.0.1:3307, login en :1135 (+6667) y game en :15555, los mismos puertos que
+# anuncia el login al cliente (AYK). login/ y game/ se montan en /app: config.properties, Logs/ y
+# management-control/ viven ahí, igual que con ./gradlew :game:runGame.
+name: demonis
+
 services:
   mariadb:
     image: mariadb:10.11
     container_name: demonis-mariadb
+    restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: demonis
       MARIADB_USER: demonis
       MARIADB_PASSWORD: demonis
-    command: --max_allowed_packet=256M --character-set-server=utf8mb4
-    ports: ["3307:3306"]
+    network_mode: host
+    command: --port=3307 --max_allowed_packet=256M --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
     volumes:
       - demonis-db:/var/lib/mysql
+      - ./docker/db-init:/docker-entrypoint-initdb.d:ro
+      - ${DEMONIS_DUMPS_DIR:-../Demonis/00-kit/db-1.43.7}:/dumps:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 600s
 
-  # login + game run via Gradle on the host (./gradlew :login:runLogin / :game:runGame)
-  # or packaged jars. Containerized runs come later — the DB is the piece worth
-  # always having up.
+  login:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: login
+      network: host
+    image: demonis/login:local
+    container_name: demonis-login
+    restart: unless-stopped
+    network_mode: host
+    user: "${DEMONIS_UID:-1000}:${DEMONIS_GID:-1000}"
+    environment:
+      DEMONIS_SERVER_HOST: ${DEMONIS_SERVER_HOST:-127.0.0.1}
+    volumes:
+      - ./login:/app
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/1135 && exec 3<>/dev/tcp/127.0.0.1/6667"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+
+  game:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: game
+      network: host
+    image: demonis/game:local
+    container_name: demonis-game
+    restart: unless-stopped
+    network_mode: host
+    user: "${DEMONIS_UID:-1000}:${DEMONIS_GID:-1000}"
+    environment:
+      DEMONIS_SERVER_HOST: ${DEMONIS_SERVER_HOST:-127.0.0.1}
+    volumes:
+      - ./game:/app
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      login:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/15555"]
+      interval: 10s
+      timeout: 3s
+      retries: 60
+      start_period: 120s
 
 volumes:
   demonis-db:

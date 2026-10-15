@@ -33,3 +33,15 @@ que el servidor valida los caminos de ese mapa contra el doble de celdas basura.
 descifra con la clave del `GDM` corto y ve la rejilla real (decisión 11-6 de
 `docs/decisions.md`), pero el servidor puede cortar o anular caminos válidos. Con los 7 mapas de
 los fixtures no ocurre.
+
+## `AlEf` se pierde al expulsar con `close(true)` (sprint S00 del servidor)
+
+Con contraseña incorrecta el login hace `client.send("AlEf"); client.kick();`
+(`01-login/src/org/starloco/locos/login/packet/PacketHandler.java:137-145` y el `Password` del
+Kotlin, `server/login/src/org/starloco/locos/login/packet/Password.kt:14-15`), y `kick()` es
+`ioSession.close(true)` (`LoginClient.java:51-55`): MINA descarta la escritura pendiente y el
+cliente ve el socket cerrado sin `AlEf`. Observado contra el servidor Kotlin (MINA 2.2.8) en
+los e2e `wrong password ends with AlEf` de los sprints 03 y 04; el original usa MINA 2.0.7 y
+puede comportarse distinto por tiempos. Lo corrige la auditoría S02 del servidor
+(`closeOnFlush()`); el cliente no cambia.
+

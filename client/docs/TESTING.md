@@ -29,8 +29,8 @@ Los tests que leen capturas reales del oráculo (`fixtures/golden/`, `fixtures/s
 ## Servidor de pruebas
 
 ```bash
-cd ../Demonis
-docker compose up -d          # mariadb (127.0.0.1:3307), login :1135, game :15555
+cd ../server
+docker compose up -d          # mariadb (127.0.0.1:3307), login :1135, game :15555 (servidor Kotlin)
 docker compose logs -f game   # esperar a que el game se registre en el login
 ```
 

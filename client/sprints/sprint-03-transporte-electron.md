@@ -550,7 +550,7 @@ pnpm check                                         # verde (depcruise incluye @d
 pnpm vitest run --project game-core -t "connect queue|replay|transport contract"
 pnpm vitest run --project net-node                 # 15 passed
 pnpm test:ui -- sprint03                           # 8 passed (más el smoke con pnpm test:ui)
-cd ../Demonis && docker compose -p demonis ps      # login, game y mariadb Up
+cd ../server && docker compose ps      # login, game y mariadb Up
 pnpm test:e2e -- sprint03                          # 4 passed
 pnpm bot login --account dctest1                   # OK login dctest1 gm=... server=2 characters=...
 pnpm bot replay fixtures/golden/login/ok.jsonl     # ... OK <n> lines unknown=<u> malformed=0
@@ -574,7 +574,7 @@ pnpm bot replay fixtures/golden/login/ok.jsonl     # ... OK <n> lines unknown=<u
 - **Cola por proceso, no por instancia**: dos `NodeTcpTransport` en el mismo proceso (por ejemplo,
   dos arneses del bot en un test) comparten `sharedConnectQueues`. Varios procesos a la vez (Flash,
   proxy, bot y tests) no se coordinan: no lanzarlos juntos. Si hay baneo (conexiones cerradas al
-  abrir, sin `HC`/`HG`), `cd ../Demonis && docker compose -p demonis restart login game`.
+  abrir, sin `HC`/`HG`), `cd ../server && docker compose restart login game`.
 - `docker compose ps` sin `-p demonis` desde otra carpeta sale vacío: no significa que esté caído.
 - `contextBridge` copia los objetos: no pasar clases (como `TransportOpenError`) por IPC; viaja
   `{ ok:false, code }` y el preload construye el error.

@@ -1,6 +1,6 @@
 /**
  * E2E del sprint 10 (T4, test 9.7 de A §9): paridad del mapa de disco con el mapa de red.
- * PENDIENTE-SERVIDOR: necesita Demonis levantado (`cd ../Demonis && docker compose -p demonis up -d`)
+ * PENDIENTE-SERVIDOR: necesita Demonis levantado (`cd ../server && docker compose up -d`)
  * y `pnpm bot setup` ejecutado una vez (cuenta `dctest1` con `Dcuno` como MJ). Proyecto Vitest `e2e`
  * (`pnpm test:e2e -- map-parity`); `pnpm check` no lo ejecuta (excluye `**\/e2e/**`).
  *

@@ -7,7 +7,7 @@ que la app (`@dc/game-core`: `createSession`, el reducer y las respuestas autom�
 
 ## Requisitos
 
-1. Demonis en docker: `cd ../Demonis && docker compose -p demonis up -d`. Login en
+1. Demonis en docker (servidor Kotlin, ver `../../server/README.md`): `cd ../server && docker compose up -d`. Login en
    `127.0.0.1:1135`, game en `127.0.0.1:15555`, MariaDB en `127.0.0.1:3307`.
 2. Una vez, `pnpm bot setup`: aplica `tools/bot/sql/test-accounts.sql` (cuentas `dctest1`..`dctest8`),
    crea los personajes que falten y comprueba que `Dcuno` es MJ en el game (si no, reinicia
@@ -102,7 +102,7 @@ await h.close();                                 // cierra los enlaces y espera 
   Demonis falso (`test/fakeServer.ts` sin red y `test/fakeDemonis.test.ts` por TCP) cubre la
   lógica sin Docker.
 - `globalSetup` (`e2e/global-setup.ts`) falla con
-  `Demonis no responde: cd ../Demonis && docker compose -p demonis up -d` si el login o el game
+  `Demonis no responde: cd ../server && docker compose up -d` si el login o el game
   no aceptan conexión.
 
 ## Grabar un escenario

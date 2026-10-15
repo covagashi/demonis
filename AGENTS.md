@@ -4,7 +4,7 @@ Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
 
 | Carpeta                   | Reglas                                   | Herramientas                     |
 | ------------------------- | ---------------------------------------- | -------------------------------- |
-| `server/` (game, login)   | `server/MIGRATION.md` y `server/sprints/README.md` | Gradle, Java 21, `./gradlew` |
+| `server/` (game, login)   | `server/MIGRATION.md` y `server/sprints/README.md` | Gradle, Java 21, `./gradlew build detekt`; Docker con `docker compose up -d` |
 | `server/management-web/`  | `server/management-web/README.md`        | Node 24, `npm run check`         |
 | `client/`                 | `client/AGENTS.md` (manda sobre todo)    | pnpm 10, Node 24, `pnpm check`   |
 | `Demonis/`                | Solo lectura. Es la distribución original | No se toca sin permiso del usuario |
@@ -15,6 +15,8 @@ Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
   ni emojis.
 - Cada parte se ejecuta desde su propia carpeta (`cd server`, `cd client`). No
   hay build ni tests a nivel raíz.
+- El servidor de pruebas es el Docker de `server/` (`docker compose up -d`): MariaDB en
+  `127.0.0.1:3307`, login en `:1135`, game en `:15555`. Ver `server/README.md`.
 - Las rutas `../Demonis/...` que aparecen en `client/` se resuelven desde
   `client/` y siguen funcionando: `Demonis/` está en la raíz del monorepo.
 - `Demonis/` está casi todo fuera de git (ver `README.md`). Si falta

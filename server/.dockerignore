@@ -1,0 +1,13 @@
+# Contexto de build de docker/Dockerfile: solo lo que compila game y login.
+.git
+.gradle
+.kotlin
+**/build
+**/Logs
+starloco
+management-web
+tools
+sprints
+docker/db-init
+*.md
+.env

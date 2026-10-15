@@ -19,7 +19,7 @@ export const DEMONIS_TARGETS: readonly DemonisTarget[] = [
 ];
 
 export const DEMONIS_DOWN_MESSAGE =
-  "Demonis no responde: cd ../Demonis && docker compose -p demonis up -d";
+  "Demonis no responde: cd ../server && docker compose up -d";
 
 /** `true` si `host:port` acepta una conexión en `timeoutMs`; la cierra sin enviar nada. */
 export function canConnect(

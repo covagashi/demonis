@@ -1,6 +1,6 @@
 /**
  * E2E del sprint 04 contra Demonis REAL en docker. PENDIENTE-SERVIDOR: necesitan el servidor
- * levantado (`cd ../Demonis && docker compose -p demonis up -d`) y `pnpm bot setup` ejecutado
+ * levantado (`cd ../server && docker compose up -d`) y `pnpm bot setup` ejecutado
  * una vez (cuentas `dctest1`..`dctest8`, sus personajes y `Dcuno` como MJ en el game).
  * Proyecto Vitest `e2e` (`pnpm test:e2e -- sprint04`); `pnpm check` no los ejecuta. Se ejecutan
  * en serie, sin `sleep` fijos (todo con `waitFor*`), y cada test deja el mundo como lo encontró.

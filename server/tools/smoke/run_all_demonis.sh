@@ -1,21 +1,50 @@
 #!/usr/bin/env bash
-# Demonis Kotlin smoke suite — run from tools/smoke/.
+# Smoke suite del servidor Demonis Kotlin contra el Docker de server/ (docker compose up -d).
 #
-# Order matters: the exchange test needs both chars free on map 4, and the
-# fight test needs Mully adjacent to map 4's fixed mob group.
+#   tools/smoke/run_all_demonis.sh            # recoloca a Mully y Ougi, reinicia el game y corre todo
+#   tools/smoke/run_all_demonis.sh --no-reset # solo corre los smokes
 #
-# For a full green run, position both chars before the server boots:
-#   UPDATE demonis_login.players SET map=4, cell=281 WHERE id=30;  -- Mully
-#   UPDATE demonis_login.players SET map=4, cell=282 WHERE id=36;  -- Ougi
-# (players stay cached in World after disconnect — a DB UPDATE only takes
-# effect on a fresh boot).
+# Orden: el smoke de intercambio necesita a los dos personajes libres en el mapa 4 y el de
+# combate necesita a Mully junto al grupo fijo de monstruos del mapa 4. Los jugadores se
+# cachean en memoria, así que el UPDATE solo cuenta tras reiniciar el contenedor del game.
+# Un fallo posicional cuenta como SKIP, no como FAIL.
 #
-# Positional misses report SKIP, not FAIL.
+# Variables: DLOGIN_HOST (127.0.0.1), DLOGIN_PORT (1135), DGAME_PORT (15555),
+#            DEMONIS_MARIADB (demonis-mariadb), DEMONIS_GAME (demonis-game).
+set -u
 cd "$(dirname "$0")"
-pass=0; skip=0; fail=0
-# npc runs twice: early pass is usually a positional SKIP, but the post-fight
-# pass lands on respawn map 7411 (the fight smoke surrenders at the end),
-# which carries real NPCs.
+export DLOGIN_HOST="${DLOGIN_HOST:-127.0.0.1}" DLOGIN_PORT="${DLOGIN_PORT:-1135}"
+GAME_PORT="${DGAME_PORT:-15555}"
+MARIADB="${DEMONIS_MARIADB:-demonis-mariadb}"
+GAME="${DEMONIS_GAME:-demonis-game}"
+
+wait_port() { # host puerto segundos
+  local i
+  for ((i = 0; i < $3; i++)); do
+    (exec 3<>"/dev/tcp/$1/$2") 2>/dev/null && return 0
+    sleep 1
+  done
+  return 1
+}
+
+if [ "${1:-}" != "--no-reset" ]; then
+  echo "=== reset: Mully (30) y Ougi (36) al mapa 4, reinicio de $GAME"
+  docker exec -i "$MARIADB" sh -c 'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" demonis_login' <<'SQL' || { echo "no se pudo recolocar (¿está $MARIADB arriba?)"; exit 2; }
+UPDATE players SET map=4, cell=281, logged=0 WHERE id=30;
+UPDATE players SET map=4, cell=282, logged=0 WHERE id=36;
+UPDATE players SET groupe=-1 WHERE id=37;
+UPDATE accounts SET logged=0 WHERE account IN ('sl1','sl2');
+SQL
+  docker restart "$GAME" > /dev/null || { echo "no se pudo reiniciar $GAME"; exit 2; }
+  echo -n "esperando a $DLOGIN_HOST:$GAME_PORT "
+  wait_port "$DLOGIN_HOST" "$GAME_PORT" 300 || { echo "el game no abre el puerto $GAME_PORT en 300 s"; exit 2; }
+  sleep 5
+  echo "listo"
+fi
+
+pass=0; skip=0; fail=0; failed=()
+# npc corre dos veces: la primera suele ser un SKIP posicional; tras el combate (que se rinde al
+# final) el personaje reaparece en el mapa 7411, que sí tiene PNJ.
 for t in demonis_smoke.py demonis_move_smoke.py demonis_npc_smoke.py \
          demonis_heroes_smoke.py demonis_quest_smoke.py demonis_friend_smoke.py \
          demonis_misc_smoke.py demonis_exchange_smoke.py demonis_party_smoke.py \
@@ -28,7 +57,7 @@ for t in demonis_smoke.py demonis_move_smoke.py demonis_npc_smoke.py \
   echo "$out"
   if echo "$out" | grep -q "^PASS"; then pass=$((pass+1));
   elif echo "$out" | grep -q "^SKIP"; then skip=$((skip+1));
-  else fail=$((fail+1)); fi
+  else fail=$((fail+1)); failed+=("$t"); fi
 done
 echo "===> pass=$pass skip=$skip fail=$fail"
-[ "$fail" -eq 0 ]
+[ "$fail" -eq 0 ] || { echo "fallidos: ${failed[*]}"; exit 1; }

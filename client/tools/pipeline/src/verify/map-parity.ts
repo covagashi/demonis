@@ -102,7 +102,7 @@ export async function probeServer(timeoutMs = 2000): Promise<Probe> {
 }
 
 export const MAP_PARITY_COMMAND =
-  "cd ../Demonis && docker compose -p demonis up -d && cd ../demonis-cliente && pnpm bot setup && pnpm test:e2e -- map-parity";
+  "cd ../server && docker compose up -d && cd ../client && pnpm bot setup && pnpm test:e2e -- map-parity";
 
 export interface MapParityResult {
   status: "OK" | "FALLO" | "PENDIENTE";
