@@ -1,7 +1,8 @@
 # Demonis — monorepo
 
-Port de **Demonis** (servidor privado de Dofus Retro 1.43.7, versión 1.8.60) a
-una pila moderna:
+Port de **Demonis** (servidor privado de Dofus Retro 1.43.7) a una pila moderna.
+El port de `server/` parte de la versión 1.8.60; la referencia de `Demonis/` es
+ya la 1.8.102 y el delta Java entre ambas aún no está portado:
 
 | Original (`Demonis/`)                      | Nuevo                        | Estado                                   |
 | ------------------------------------------ | ---------------------------- | ---------------------------------------- |
@@ -16,8 +17,8 @@ server/           Servidor Kotlin (game + login), panel de administración y smo
                   Lee server/README.md y server/MIGRATION.md.
 client/           Cliente de escritorio sin Flash. pnpm workspace propio.
                   Lee client/AGENTS.md y client/sprints/README.md.
-Demonis/          Distribución original 1.8.60 tal cual (Java, Flash, PHP, dumps).
-                  Casi todo está fuera de git (4,7 GB); ver abajo.
+Demonis/          Distribución original 1.8.102 tal cual (Java, Flash, PHP, dumps,
+                  Demonis Studio). Casi todo está fuera de git (27 GB); ver abajo.
 .github/          CI: client-check.yml (pnpm check del cliente).
 ```
 
@@ -26,17 +27,20 @@ Demonis/          Distribución original 1.8.60 tal cual (Java, Flash, PHP, dump
 Solo se versiona el código fuente que sirve de referencia: el Java de
 `01-login/src` y `02-game/src` (fuente de verdad del protocolo, el cliente lo
 cita por `archivo:línea`), el SQL de migraciones, el PHP de
-`04-Management/Web/public` y los scripts PowerShell. El resto se ignora y hay
+`04-Management/Web/public`, los scripts PowerShell y los changelogs
+`CHANGEMENTS-*.md`. El resto se ignora y hay
 que copiarlo a mano en un clon nuevo:
 
-- `Demonis/03-retro/` (3,1 GB): cliente Electron con los SWF. Lo necesita
+- `Demonis/03-retro/` (14 GB): cliente Electron con los SWF. Lo necesita
   `client/tools/pipeline` como entrada (ruta por defecto
   `../Demonis/03-retro/resources/app/retroclient`, relativa a `client/`).
-- `Demonis/00-kit/db-1.43.7/` (269 MB): dumps de referencia de MariaDB.
-- `Demonis/00-kit/outils/` (624 MB): instaladores de Java y WampServer.
-- `Demonis/04-Management/Web/public/assets/` (676 MB): vídeos e imágenes del panel.
+- `Demonis/00-kit/db-1.43.7/` (279 MB): dumps de referencia de MariaDB.
+- `Demonis/00-kit/outils/` (731 MB): instaladores de Java y WampServer.
+- `Demonis/04-Management/Web/public/assets/` (693 MB): vídeos e imágenes del panel.
+- `Demonis/04-Management/Tools/` (11 GB): Demonis Studio y sus dependencias.
 
-Origen: ZIP `Demonis-Sources-Client-1.8.60-2026-10-06.zip` en
+Origen: ZIP `Demonis-Client-Serveur-Studio-1.8.102-2026-10-15.zip`. La
+versión anterior venía de `Demonis-Sources-Client-1.8.60-2026-10-06.zip` en
 `una carpeta compartida de la LAN`.
 
 ## Arranque rápido
