@@ -25,7 +25,7 @@ class GladiaRewardCatalog {
     fun offer(key: String): Offer {
         val offer = offers[key]
         require(offer != null && offer.enabled) { "Récompense indisponible" }
-        return offer!!
+        return offer
     }
 
     fun validateNative() {

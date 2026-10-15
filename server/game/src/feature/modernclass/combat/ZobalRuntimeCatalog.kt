@@ -641,7 +641,7 @@ object ZobalRuntimeCatalog {
         if (!canLand(fight, destination, fighter) || fighter.getCell() == null || fighter.getCell()!!.getId() == destination!!.getId()) return
         fighter.getCell()!!.removeFighter(fighter)
         fighter.setCell(destination)
-        destination!!.addFighter(fighter)
+        destination.addFighter(fighter)
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, fighter.getId().toString() + "", fighter.getId().toString() + "," + destination.getId())
     }
 

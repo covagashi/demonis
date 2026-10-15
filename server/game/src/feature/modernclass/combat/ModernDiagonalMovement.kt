@@ -24,9 +24,9 @@ object ModernDiagonalMovement {
         var collision = false
         var destination = target.getCell()
         for (n in 0 until steps) {
-            val next = at(fight, destination!!.getModernCoordX() + dx, destination!!.getModernCoordY() + dy)
-            val sideA = at(fight, destination!!.getModernCoordX() + dx, destination!!.getModernCoordY())
-            val sideB = at(fight, destination!!.getModernCoordX(), destination!!.getModernCoordY() + dy)
+            val next = at(fight, destination!!.getModernCoordX() + dx, destination.getModernCoordY() + dy)
+            val sideA = at(fight, destination.getModernCoordX() + dx, destination.getModernCoordY())
+            val sideB = at(fight, destination.getModernCoordX(), destination.getModernCoordY() + dy)
             if (!free(next) || !free(sideA) || !free(sideB)) {
                 collision = true
                 if (push && !noDamage) {
@@ -46,10 +46,10 @@ object ModernDiagonalMovement {
             target.getCell()!!.removeFighter(target)
             target.setCell(destination)
             destination!!.addFighter(target)
-            SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 5, "" + caster.getId(), target.getId().toString() + "," + destination!!.getId())
-            if (push) FrigostRuntime.INSTANCE.onPushResolved(fight, caster, target, from, destination!!.getId(), collision)
-            else FrigostRuntime.INSTANCE.onForcedMoveResolved(fight, caster, target, from, destination!!.getId(), 6, spell)
-            if (push) feature.gladiatrool.GladiaRoyalmouth.pushed(fight, caster, target, from, destination!!.getId(), collision)
+            SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 5, "" + caster.getId(), target.getId().toString() + "," + destination.getId())
+            if (push) FrigostRuntime.INSTANCE.onPushResolved(fight, caster, target, from, destination.getId(), collision)
+            else FrigostRuntime.INSTANCE.onForcedMoveResolved(fight, caster, target, from, destination.getId(), 6, spell)
+            if (push) feature.gladiatrool.GladiaRoyalmouth.pushed(fight, caster, target, from, destination.getId(), collision)
             ForgelanceSpearManager.INSTANCE.refresh(fight)
             Trap.doTraps(fight, target)
         }

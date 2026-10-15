@@ -48,10 +48,10 @@ class DeathMatch {
 
         FightManager.scheduler!!.schedule({
             first!!.teleport(map!!, 0)
-            second!!.teleport(map!!, 0)
+            second!!.teleport(map, 0)
         }, 1, TimeUnit.SECONDS)
 
-        FightManager.scheduler!!.schedule(Runnable { map!!.newDeathmatch(first!!, second!!, this@DeathMatch) }, 4, TimeUnit.SECONDS)
+        FightManager.scheduler.schedule(Runnable { map!!.newDeathmatch(first!!, second!!, this@DeathMatch) }, 4, TimeUnit.SECONDS)
     }
 
     fun finish(winner: Player) {

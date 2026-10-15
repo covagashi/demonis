@@ -118,8 +118,8 @@ class Fighter : Comparable<Fighter> {
         this.type = 5
         setCollector(collector)
         setId(-1)
-        this.pdvMax = (World.world.getGuild(collector.guildId)!!.lvl * 100)
-        this.pdv = (World.world.getGuild(collector.guildId)!!.lvl * 100)
+        this.pdvMax = (World.world.getGuild(collector.guildId).lvl * 100)
+        this.pdv = (World.world.getGuild(collector.guildId).lvl * 100)
         this.gfxId = 6000
     }
 
@@ -1444,7 +1444,7 @@ class Fighter : Comparable<Fighter> {
         var valueCC = porcCC
 
         if (this.getType() == 1 && perso!!.getObjectsClassSpell().containsKey(sSort.spellID)) {
-            val value = perso!!.getValueOfClassObject(sSort.spellID, EffectConstant.STATS_SPELL_ADD_CRIT)
+            val value = perso.getValueOfClassObject(sSort.spellID, EffectConstant.STATS_SPELL_ADD_CRIT)
             valueCC -= value
         }
 
@@ -1470,7 +1470,7 @@ class Fighter : Comparable<Fighter> {
         if (this.type == 2)
             return this.mob!!.init
         if (this.type == 5)
-            return World.world.getGuild(collector!!.guildId)!!.lvl
+            return World.world.getGuild(collector!!.guildId).lvl
         if (this.type == 7)
             return 0
         if (this.type == 10)
@@ -1622,7 +1622,7 @@ class Fighter : Comparable<Fighter> {
         if (this.type == 2)
             return this.mob!!.level
         if (this.type == 5)
-            return World.world.getGuild(collector!!.guildId)!!.lvl
+            return World.world.getGuild(collector!!.guildId).lvl
         if (this.type == 7)
             return prism!!.level
         if (this.type == 10)
@@ -1731,7 +1731,7 @@ class Fighter : Comparable<Fighter> {
             5 -> {//Recaudador
                 str.append("-6;")//Recaudador
                 str.append("6000^100;")//GFXID^Size
-                val G = World.world.getGuild(this.collector!!.guildId)!!
+                val G = World.world.getGuild(this.collector!!.guildId)
                 str.append(G.lvl).append(";")
                 str.append("1;")
                 str.append("2;4;")

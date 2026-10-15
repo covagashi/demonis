@@ -161,10 +161,10 @@ class SteamerTurretSpellGrade private constructor(
             val center = c.getCell()
             for (target in f.getFighters(3)) if (target !== c && !target.isDead()) {
                 val dx = Math.abs(target.getCell()!!.getModernCoordX() - center!!.getModernCoordX())
-                val dy = Math.abs(target.getCell()!!.getModernCoordY() - center!!.getModernCoordY())
+                val dy = Math.abs(target.getCell()!!.getModernCoordY() - center.getModernCoordY())
                 if ((dx == 0 || dy == 0) && dx + dy <= stage * 2 || dx == dy && dx <= stage) targets.add(target)
             }
-            targets.sortWith { a, b -> Integer.compare(distance(f, center!!, b), distance(f, center!!, a)) }
+            targets.sortWith { a, b -> Integer.compare(distance(f, center!!, b), distance(f, center, a)) }
             for (target in targets) Effect.applyDemonisDirectEffect(f, c, target, center, spell, rank, 5, stage * 2, stage * 2, -1, 0, false)
         }
 
@@ -180,9 +180,9 @@ class SteamerTurretSpellGrade private constructor(
                 if (target === caster || visited.contains(target.getId()) || !SteamerPortalSpecials.movable(target)) continue
                 val source = target.getCell()
                 val dx = source!!.getModernCoordX() - center!!.getModernCoordX()
-                val dy = source!!.getModernCoordY() - center!!.getModernCoordY()
+                val dy = source.getModernCoordY() - center.getModernCoordY()
                 if (Math.abs(dx) > 1 || Math.abs(dy) > 1) continue
-                val end = at(f, center!!.getModernCoordX() - dx, center!!.getModernCoordY() - dy)
+                val end = at(f, center.getModernCoordX() - dx, center.getModernCoordY() - dy)
                 if (end == null || !end.isWalkable(true)) continue
                 val other = end.getFirstFighter()
                 visited.add(target.getId())

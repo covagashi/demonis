@@ -40,9 +40,9 @@
     <ID>EmptyElseBlock:Action.kt$Action$if (((player.getLevel() + 20) &gt;= victime.getLevel()) &amp;&amp; ((player.getLevel() - 20) &lt;= victime.getLevel())) victimes.add(victime)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if ((key).toInt(16) == 8073) key0 = true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (AncLevel &lt;= 1) return true</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (Constant.isIncarnationWeapon(obj!!.getTemplate().id)) player.unsetFullMorph()</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (Constant.isIncarnationWeapon(obj.getTemplate().id)) player.unsetFullMorph()</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (EPO == null) return true</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (EPO!!.getTemplate().getConditions().contains("" + pets.getTemplate().id)) MyPets.giveEpo(player)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (EPO.getTemplate().getConditions().contains("" + pets.getTemplate().id)) MyPets.giveEpo(player)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (EnergyTotal &gt; 10000) EnergyTotal = 10000</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (Job &lt; 1) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (MyPets == null) return true</ID>
@@ -76,7 +76,7 @@
     <ID>EmptyElseBlock:Action.kt$Action$if (metierArgs == null) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (mg == null) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (morphID &lt; 0) return true</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (obj1 != null) if (player.addObjet(obj1, true)) World.world.addGameObject(obj1!!, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (obj1 != null) if (player.addObjet(obj1, true)) World.world.addGameObject(obj1, true)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (pNewKamas &lt; 0) pNewKamas = 0</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (pNewKamas2 &lt; 0) pNewKamas2 = 0</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (pNewKamas3 &lt; 0) pNewKamas3 = 0</ID>
@@ -85,12 +85,12 @@
     <ID>EmptyElseBlock:Action.kt$Action$if (pets == null) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player == null) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(Jetons, true)) World.world.addGameObject(Jetons, true)</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(O!!, true)) World.world.addGameObject(O, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(O, true)) World.world.addGameObject(O, true)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(medals, true)) World.world.addGameObject(medals, true)</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(newObj!!, true)) World.world.addGameObject(newObj!!, true)</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(obj!!, true)) World.world.addGameObject(obj!!,true)</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(obj!!, true))//Si el jugador no tenía de objeto similar World.world.addGameObject(obj!!, true)</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(obj1!!, true)) World.world.addGameObject(obj1!!, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(newObj, true)) World.world.addGameObject(newObj, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(obj, true)) World.world.addGameObject(obj,true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(obj, true))//Si el jugador no tenía de objeto similar World.world.addGameObject(obj, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(obj1!!, true)) World.world.addGameObject(obj1, true)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurCell()!!.id != 268 || player.get_orientation() != 7) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 10165) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 10255) return true</ID>
@@ -118,7 +118,7 @@
     <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != mapsecu) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() == verifMapID) player.teleport(newMapID.toShort(), newCellID)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurPdv() + valeur &gt; player.getMaxPdv()) valeur = player.getMaxPdv() - player.getCurPdv()</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (player.getExchangeAction() != null &amp;&amp; player.getExchangeAction()!!.type == ExchangeAction.IN_BANK) return false</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getExchangeAction() != null &amp;&amp; player.getExchangeAction().type == ExchangeAction.IN_BANK) return false</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.getFight() != null || player.getCurMap().getId().toInt() != verifMapId) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.getFight() != null) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (player.getObjetByPos(Constant.ITEM_POS_ARME) == null) SocketManager.GAME_SEND_OT_PACKET(player.getGameClient(), -1)</ID>
@@ -140,8 +140,8 @@
     <ID>EmptyElseBlock:Action.kt$Action$if (questt == null || !questt.isFinish) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (rK &lt; 0) rK = 0</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (t == null) return true</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if (target!!.getFight() == null) SocketManager.GAME_SEND_ALTER_GM_PACKET(player.getCurMap(), player)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (target.getCurPdv() + valeur &gt; target.getMaxPdv()) valeur = target.getMaxPdv() - target.getCurPdv()</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (target.getFight() == null) SocketManager.GAME_SEND_ALTER_GM_PACKET(player.getCurMap(), player)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (tuto == null) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (victime == null || victime == player) continue</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if (victime.getAccount().currentIp.compareTo(player.getAccount().currentIp) == 0) continue</ID>
@@ -149,7 +149,7 @@
     <ID>EmptyElseBlock:Action.kt$Action$if(client == null) return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if(feature.gladiatrool.GladiaRuntime.choose(player,newCacID))return true</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if(feature.gladiatrool.GladiaRuntime.enter(player,newMapID,newCellID,ObjetNeed,MapNeed))return true</ID>
-    <ID>EmptyElseBlock:Action.kt$Action$if(obj != null) player.removeItem(obj!!.getGuid(), player.getNbItemTemplate(10085), true, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if(obj != null) player.removeItem(obj.getGuid(), player.getNbItemTemplate(10085), true, true)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if(player.restriction!!.aggros.containsKey(victime.getAccount().currentIp)) continue</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if(slave != null &amp;&amp; slave.usesHeroWorldFollowing())continue</ID>
     <ID>EmptyElseBlock:Fight.kt$Fight$if (drops.length &gt; 0) drops += ","</ID>

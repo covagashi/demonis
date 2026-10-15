@@ -59,7 +59,7 @@ object GladiaKarnageMigration {
         require(state.historicalKarnages.values.stream().filter { x -> !x.rolledBack }.count() == 1L && !state.deliveries.containsKey("karnage") && !state.boufteaUnlocked, "Otro desbloqueo tras la reconciliación")
         for (run in state.runs.values) require(!run.active() && !run.restorePending, "Retorno durante una partida prohibido")
         state.karnageUnlocked = r!!.before
-        r!!.rolledBack = true
+        r.rolledBack = true
     }
 
     private fun autoCommit(c: Connection): Boolean {

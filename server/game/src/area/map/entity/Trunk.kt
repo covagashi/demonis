@@ -53,10 +53,10 @@ class Trunk(var id: Int, var houseId: Int, var mapId: Short, var cellId: Int) {
 
         if (house!!.ownerId == player.accID && this.ownerId != player.accID)
             this.ownerId = player.accID
-        if (this.ownerId == player.accID || (player.getGuild() != null && player.getGuild()!!.id == house!!.guildId && house!!.canDo(Constant.C_GNOCODE)) || (player.groupe != null && player.groupe!!.id > 0)) {
+        if (this.ownerId == player.accID || (player.getGuild() != null && player.getGuild()!!.id == house.guildId && house.canDo(Constant.C_GNOCODE)) || (player.groupe != null && player.groupe!!.id > 0)) {
             player.exchangeAction = ExchangeAction(ExchangeAction.IN_TRUNK, this)
             open(player, "-", true)
-        } else if (player.getGuild() == null && house!!.canDo(Constant.C_OCANTOPEN))
+        } else if (player.getGuild() == null && house.canDo(Constant.C_OCANTOPEN))
             SocketManager.GAME_SEND_MESSAGE(player, "¡Este cofre solo puede abrirse por miembros del gremio!")
         else if (this.ownerId > 0)
             SocketManager.GAME_SEND_KODE(player, "CK0|8")
@@ -124,7 +124,7 @@ class Trunk(var id: Int, var houseId: Int, var mapId: Short, var cellId: Int) {
                 //Se añade el objeto al cofre y al mundo
                 TrunkObj = GameObject.getCloneObjet(PersoObj, qua)
                 World.world.addGameObject(TrunkObj, true)
-                this.`object`[TrunkObj!!.guid] = TrunkObj
+                this.`object`[TrunkObj.guid] = TrunkObj
                 //Envía de paquetes
                 str = ("O+" + TrunkObj.guid + "|" + TrunkObj.quantity
                         + "|" + TrunkObj.template.id + "|"
@@ -208,7 +208,7 @@ class Trunk(var id: Int, var houseId: Int, var mapId: Short, var cellId: Int) {
                 //Se quita X objeto del cofre
                 TrunkObj.quantity = newQua
                 //Se añade al jugador
-                P.items[PersoObj!!.guid] = PersoObj
+                P.items[PersoObj.guid] = PersoObj
 
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OAKO_PACKET(P, PersoObj)

@@ -43,7 +43,7 @@ class TeamMatch {
 
         val map = World.world.getMap(FightManager.maps[Random().nextInt(FightManager.maps.size)])
 
-        FightManager.scheduler!!.schedule({
+        FightManager.scheduler.schedule({
             if (firstTeam.size + secondTeam.size != PER_TEAM * 2) {
                 sendToAll("Búsqueda de nuevos jugadores en curso...")
             } else {
@@ -52,7 +52,7 @@ class TeamMatch {
                     player.setOldPosition()
                     player.teleport(map!!, 0)
                 }
-                FightManager.scheduler!!.schedule(Runnable { map!!.newKolizeum(this@TeamMatch) }, 4, TimeUnit.SECONDS)
+                FightManager.scheduler.schedule(Runnable { map!!.newKolizeum(this@TeamMatch) }, 4, TimeUnit.SECONDS)
             }
         }, 10, TimeUnit.SECONDS)
 

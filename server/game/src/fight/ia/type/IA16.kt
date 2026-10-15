@@ -23,7 +23,7 @@ class IA16(fight: Fight, fighter: Fighter, count: Byte) : AbstractIA(fight, figh
 
             if (cellId != -1) {
                 if (this.fight.canCastSpell1(this.fighter, spellStats!!, this.fighter.cell!!, cellId)) {
-                    this.fight.tryCastSpell(this.fighter, spellStats!!, cellId)
+                    this.fight.tryCastSpell(this.fighter, spellStats, cellId)
                 } else {
                     if (!Function.getInstance().moveNearIfPossible(this.fight, this.fighter, target))
                         if (!Function.getInstance().invocIfPossible(this.fight, this.fighter))

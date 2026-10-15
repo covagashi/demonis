@@ -715,7 +715,7 @@ class RoublardBombManager private constructor() {
     fun applyKaboom(fight: Fight?, caster: Fighter?, center: GameCase?, spellId: Int, grade: Int) {
         if (fight == null || caster == null || center == null || caster.getCell() == null) return
         val cells = RoublardRuntimeCatalog.resolveAreaCellIds(fight.getMap(), caster.getCell()!!.getId(), center.getId(), "Xc")
-        cells.removeIf { id -> !ModernZones.contains(caster.getCell()!!, center, fight.getMap()!!.getCase(id)!!, 'X', 2, 0, false) }
+        cells.removeIf { id -> !ModernZones.contains(caster.getCell()!!, center, fight.getMap().getCase(id)!!, 'X', 2, 0, false) }
         for (target in getFightersOnCells(fight, cells)) {
             if (target == null || target.isDead()) continue
             if (isOwnedBomb(caster, target)) {
@@ -784,7 +784,7 @@ class RoublardBombManager private constructor() {
         val remission = state.remissions[target.getId()]
         if (remission == null || !live(target, remission.marker) || isBomb(fight!!, target.getId()) || attacker == null
                 || attacker.isDead() || attacker.getCell() == null || target.getCell() == null) return
-        val distance = PathFinding.getDistanceBetween(fight!!.getMap(), attacker.getCell()!!.getId(), target.getCell()!!.getId())
+        val distance = PathFinding.getDistanceBetween(fight.getMap(), attacker.getCell()!!.getId(), target.getCell()!!.getId())
         if (distance <= 1 && attacker.getId() != target.getId()) {
             Effect.applyDemonisDirectEffect(fight, target, attacker, attacker.getCell(), ROUBLARD_REMISSION_ALIAS, 1,
                     5, remission.pushDistance, remission.pushDistance, -1, 0, false)
@@ -928,7 +928,7 @@ class RoublardBombManager private constructor() {
                     continue
                 }
                 val comboSum = RoublardBombData.comboPercent(effectiveCombo(fight, state, a)) + RoublardBombData.comboPercent(effectiveCombo(fight, state, b))
-                if (best == null || comboSum > best!!.comboSum) {
+                if (best == null || comboSum > best.comboSum) {
                     best = WallHit(a.ownerId, comboSum, a.damageEffectId, a.sourceSpellId, a.rank, fighterA)
                 }
             }

@@ -20,7 +20,7 @@ class IA14(fight: Fight, fighter: Fighter, count: Byte) : AbstractIA(fight, figh
                     val cellId = value - (value / 1000) * 1000
                     val spellStats = this.fighter.mob!!.spells[value / 1000]
 
-                    if (this.fight.canCastSpell1(this.fighter, spellStats!!, this.fighter.cell!!, cellId)) this.fight.tryCastSpell(this.fighter, spellStats!!, cellId)
+                    if (this.fight.canCastSpell1(this.fighter, spellStats!!, this.fighter.cell!!, cellId)) this.fight.tryCastSpell(this.fighter, spellStats, cellId)
                     else Function.getInstance().moveNearIfPossible(fight, this.fighter, target)
                 }
             } else {
@@ -29,7 +29,7 @@ class IA14(fight: Fight, fighter: Fighter, count: Byte) : AbstractIA(fight, figh
                 val cellId = value - (value / 1000) * 1000
                 val spellStats = this.fighter.mob!!.spells[value / 1000]
 
-                if (this.fight.canCastSpell1(this.fighter, spellStats!!, this.fighter.cell!!, cellId)) this.fight.tryCastSpell(this.fighter, spellStats!!, cellId)
+                if (this.fight.canCastSpell1(this.fighter, spellStats!!, this.fighter.cell!!, cellId)) this.fight.tryCastSpell(this.fighter, spellStats, cellId)
                 else Function.getInstance().moveNearIfPossible(this.fight, this.fighter, target)
             }
 

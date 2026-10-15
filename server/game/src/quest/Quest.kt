@@ -100,14 +100,14 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
 
     fun getGmQuestDataPacket(player: Player): String {
         val questPlayer = player.getQuestPersoByQuest(this)!!
-        var loc1 = (getObjectifCurrent(questPlayer))!!
+        var loc1 = (getObjectifCurrent(questPlayer))
         // Completed misiones still need a real catálogo paso for the native
         // diario. Un vacío campo becomes paso 0 and displays "undefined".
         if (loc1 <= 0 && !questObjectifList.isEmpty()) {
             loc1 = questObjectifList[questObjectifList.size - 1].id
         }
-        val loc2 = (getObjectifPrevious(questPlayer))!!
-        val loc3 = (getNextObjectif(QuestObjectif.getQuestObjectifById(getObjectifCurrent(questPlayer))))!!
+        val loc2 = (getObjectifPrevious(questPlayer))
+        val loc3 = (getNextObjectif(QuestObjectif.getQuestObjectifById(getObjectifCurrent(questPlayer))))
         val str = StringBuilder()
         str.append(id).append("|")
         str.append(if (loc1 > 0) loc1 else "")
@@ -204,7 +204,7 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
         player.addQuestPerso(questPlayer)
         SocketManager.GAME_SEND_Im_PACKET(player, "054;" + this.id)
         Database.getStatics().questPlayerData!!.add(questPlayer)
-        SocketManager.GAME_SEND_MAP_NPCS_GMS_PACKETS(player.gameClient!!, player.curMap!!)
+        SocketManager.GAME_SEND_MAP_NPCS_GMS_PACKETS(player.gameClient, player.curMap!!)
 
         if (!this.actions.isEmpty()) {
             for (aAction in this.actions) {
@@ -284,7 +284,7 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
                 } else {
                     if (getNextObjectif(ansObjectif) != 0) {
                         if (questPlayer.overQuestStep(ansObjectif!!))
-                            applyButinOfQuest(player, ansObjectif!!)
+                            applyButinOfQuest(player, ansObjectif)
                     }
                 }
                 Database.getStatics().playerData!!.update(player)
@@ -313,9 +313,9 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
                 val `object` = template!!.createNewItem(quantity, false, 0)
 
                 if (player.addObjet(`object`!!, true)) {
-                    World.world.addGameObject(`object`!!, true)
+                    World.world.addGameObject(`object`, true)
                 }
-                SocketManager.GAME_SEND_Im_PACKET(player, "021;" + quantity + "~" + template!!.id)
+                SocketManager.GAME_SEND_Im_PACKET(player, "021;" + quantity + "~" + template.id)
             }
         }
 

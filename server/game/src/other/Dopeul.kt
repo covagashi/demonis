@@ -60,11 +60,11 @@ object Dopeul {
             3 -> {//Resetea hechizo
                 doplons = hasQuaDoplon(player, 7)
 
-                if (doplons!!.contains(Dopeul.getDoplonByClasse(player.classe))) {
+                if (doplons.contains(Dopeul.getDoplonByClasse(player.classe))) {
                     removeObject(player, Dopeul.getDoplonByClasse(player.classe), 7)
                 } else {
                     doplons = Dopeul.hasQuaDoplon(player, 1)
-                    if (doplons!!.size == 12) {
+                    if (doplons.size == 12) {
                         for (id in doplons) removeObject(player, id, 1)
                     } else {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14")
@@ -87,12 +87,12 @@ object Dopeul {
                     SocketManager.GAME_SEND_MESSAGE(player, "¡No puedes reconstituirte varias veces!")
                     return
                 }
-                player.stats!!.addOneStat(125, -player!!.stats!!.getEffect(125))
-                player.stats!!.addOneStat(124, -player!!.stats!!.getEffect(124))
-                player.stats!!.addOneStat(118, -player!!.stats!!.getEffect(118))
-                player.stats!!.addOneStat(123, -player!!.stats!!.getEffect(123))
-                player.stats!!.addOneStat(119, -player!!.stats!!.getEffect(119))
-                player.stats!!.addOneStat(126, -player!!.stats!!.getEffect(126))
+                player.stats!!.addOneStat(125, -player.stats!!.getEffect(125))
+                player.stats!!.addOneStat(124, -player.stats!!.getEffect(124))
+                player.stats!!.addOneStat(118, -player.stats!!.getEffect(118))
+                player.stats!!.addOneStat(123, -player.stats!!.getEffect(123))
+                player.stats!!.addOneStat(119, -player.stats!!.getEffect(119))
+                player.stats!!.addOneStat(126, -player.stats!!.getEffect(126))
                 player.addCapital((player.level - 1) * 5 - player.get_capital())
 
                 val OT = World.world.getObjTemplate(10601) // Se lui da un certificado de restat

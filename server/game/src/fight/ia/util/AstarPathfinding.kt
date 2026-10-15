@@ -115,7 +115,7 @@ class AstarPathfinding(var map: GameMap?, var fight: Fight?, var cellStart: Int,
         var node: Node? = node0
         var costG = 0
         while (node!!.cellId == cellStart) {
-            node = node!!.parent
+            node = node.parent
             costG += 10
         }
         return costG

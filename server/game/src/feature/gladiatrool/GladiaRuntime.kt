@@ -1001,7 +1001,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         val result = mutate(p, outcome.request(), outcome.payload(), before.revision) { _, s ->
             if ("HUNT" == outcome.kind) {
                 val killed = TreeMap<Int?, Int?>()
-                for (monster in outcome.defeated!!) killed.merge(Integer.parseInt(monster), 1) { a, b -> Math.addExact(a!!, b!!) }
+                for (monster in outcome.defeated) killed.merge(Integer.parseInt(monster), 1) { a, b -> Math.addExact(a, b) }
                 quests!!.killsForCycle(s, outcome.run, outcome.request(), killed, outcome.won)
                 return@mutate
             }
@@ -1097,7 +1097,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
             // La transacción es confirmada. Un fallo de publicación RAM guarda
             // la clôture et le reçu ; une consultation reprend sans redébit.
             pending[p.getId()] = blocked
-            published = reconcileRewardRam(p, result!!.state)
+            published = reconcileRewardRam(p, result.state)
             QuestPersistenceFence.end(p.getId(), blocked.objects!!)
             pending.remove(p.getId())
         }
@@ -1147,7 +1147,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
                 throw rejected
             }
             pending[p.getId()] = blocked
-            published = reconcileRewardRam(p, result!!.state, request)
+            published = reconcileRewardRam(p, result.state, request)
             QuestPersistenceFence.end(p.getId(), blocked.objects!!)
             pending.remove(p.getId())
         }
@@ -1190,7 +1190,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
                 throw rejected
             }
             pending[p.getId()] = blocked
-            published = reconcileRewardRam(p, result!!.state, operation)
+            published = reconcileRewardRam(p, result.state, operation)
             QuestPersistenceFence.end(p.getId(), blocked.objects!!)
             pending.remove(p.getId())
         }
@@ -1238,7 +1238,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
                 throw rejected
             }
             pending[p.getId()] = blocked
-            published = reconcileRewardRam(p, result!!.state, blocked.delivery)
+            published = reconcileRewardRam(p, result.state, blocked.delivery)
             QuestPersistenceFence.end(p.getId(), blocked.objects!!)
             pending.remove(p.getId())
         }

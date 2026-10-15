@@ -1884,7 +1884,7 @@ class GameMap {
                                 //Se duplique la game acción del maestro para los slaves
                                 // slave.getAccount().getGameClient().gameParseDeplacementPacket(GA);
                                 try {
-                                    fight!!.joinFight(slave, guid)
+                                    fight.joinFight(slave, guid)
                                 } catch (e: Exception) {
                                     e.printStackTrace()
                                 }

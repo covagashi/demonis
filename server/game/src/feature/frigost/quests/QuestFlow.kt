@@ -18,7 +18,7 @@ object QuestFlow {
         @JvmField var quantity = 1
         @JvmField var encounter = 0
         fun key(objective: Int): String = objective.toString() + ":" + monster + ":" + map + if (encounter > 0) ":" + encounter else ""
-        fun accepts(e: Event): Boolean = e.kind == Kind.KILL && e.won && e.eligibleParticipant && e.map == map && (encounter == 0 || e.encounter == encounter) && (if (e.kills.isEmpty()) (if (e.target == monster) e.quantity else 0) else e.kills.getOrDefault(monster, 0L)!!) >= quantity
+        fun accepts(e: Event): Boolean = e.kind == Kind.KILL && e.won && e.eligibleParticipant && e.map == map && (encounter == 0 || e.encounter == encounter) && (if (e.kills.isEmpty()) (if (e.target == monster) e.quantity else 0) else e.kills.getOrDefault(monster, 0L)) >= quantity
     }
 
     class Objective {
@@ -328,7 +328,7 @@ object QuestFlow {
             if (!drop.accepts(event) || !drop.prerequisiteMet(step, current) || !drop.pending(step, current)) continue
             if (drop.supplyOffer > 0 && step.objectives.any { o -> o.id == drop.objective && actor.itemCount(o.target) > 0 }) continue
             val missing = Math.max(0, drop.limit - actor.itemCount(drop.item) - t.giveItems.getOrDefault(drop.item, 0L))
-            val killed = if (event.kills.isEmpty()) event.quantity else event.kills.getOrDefault(drop.monster, 0L)!!; val give = Math.min(missing, rolledDrops(drop, d, current, event, killed))
+            val killed = if (event.kills.isEmpty()) event.quantity else event.kills.getOrDefault(drop.monster, 0L); val give = Math.min(missing, rolledDrops(drop, d, current, event, killed))
             if (give > 0) { t.giveItems.merge(drop.item, give) { a, b -> Math.addExact(a, b) }; t.changed = true }
         }
         for (o in step.objectives) if (current.progress.getOrDefault(o.id, 0L) < o.quantity && (o.attemptEncounter == 0 || event.fightRun != null && !event.fightRun.isEmpty() && event.fightRun == current.attemptRuns[o.id])) for (v in o.requiredVictories) if (v.accepts(event) && t.state.victoryProofs.add(v.key(o.id))) t.changed = true
@@ -351,7 +351,7 @@ object QuestFlow {
                     Kind.SHOW_ITEM -> if (available >= o.quantity) after = o.quantity
                     Kind.KILL -> {
                         if (event.won && event.eligibleParticipant) {
-                            val killed = if (event.kills.isEmpty()) event.quantity else event.kills.getOrDefault(o.target, 0L)!!
+                            val killed = if (event.kills.isEmpty()) event.quantity else event.kills.getOrDefault(o.target, 0L)
                             if (o.singleFight) { if (killed >= o.quantity) after = o.quantity }
                             else after = before + Math.min(o.quantity - before, killed)
                         }

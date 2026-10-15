@@ -66,7 +66,7 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
 
         if (path != null) {
             this.cell = cell
-            for (player in map!!.players) {
+            for (player in map.players) {
                 SocketManager.GAME_SEND_GA_PACKET(player.gameClient, "0", "1", this.id.toString() + "", path)
             }
         }
@@ -156,7 +156,7 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
             return
         val CollectorObj = World.world.getGameObject(id)
         var PersoObj = P.getSimilarItem(CollectorObj!!)
-        val newQua = CollectorObj!!.quantity - qua
+        val newQua = CollectorObj.quantity - qua
         if (PersoObj == null)//Si el jugador no tenía ningún objeto similar
         {
             //Se no queda nada
@@ -176,15 +176,15 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
                 //Se el añade al mundo
                 World.world.addGameObject(PersoObj, true)
                 //Se quita X objeto
-                CollectorObj!!.quantity = newQua
+                CollectorObj.quantity = newQua
                 //Se añade al jugador
                 P.addObjet(PersoObj)
 
                 //Se envían los paquetes
-                val str = ("O+" + CollectorObj!!.guid + "|"
-                        + CollectorObj!!.quantity + "|"
-                        + CollectorObj!!.template.id + "|"
-                        + CollectorObj!!.parseStatsString())
+                val str = ("O+" + CollectorObj.guid + "|"
+                        + CollectorObj.quantity + "|"
+                        + CollectorObj.template.id + "|"
+                        + CollectorObj.parseStatsString())
                 SocketManager.GAME_SEND_EsK_PACKET(P, str)
             }
         } else {
@@ -192,10 +192,10 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
             if (newQua <= 0) {
                 //Se quita el objeto
                 this.removeObjet(id)
-                World.world.removeGameObject(CollectorObj!!.guid)
+                World.world.removeGameObject(CollectorObj.guid)
                 //Se Modifica la cantidad de el objeto de la mochila del jugador
                 PersoObj.quantity = (PersoObj.quantity
-                        + CollectorObj!!.quantity)
+                        + CollectorObj.quantity)
 
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(P, PersoObj)
@@ -205,16 +205,16 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
             //S'il reste des this.objects
             {
                 //Se quita X objeto
-                CollectorObj!!.quantity = newQua
+                CollectorObj.quantity = newQua
                 //On ajoute X this.objects
                 PersoObj.quantity = PersoObj.quantity + qua
 
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(P, PersoObj)
-                val str = ("O+" + CollectorObj!!.guid + "|"
-                        + CollectorObj!!.quantity + "|"
-                        + CollectorObj!!.template.id + "|"
-                        + CollectorObj!!.parseStatsString())
+                val str = ("O+" + CollectorObj.guid + "|"
+                        + CollectorObj.quantity + "|"
+                        + CollectorObj.template.id + "|"
+                        + CollectorObj.parseStatsString())
                 SocketManager.GAME_SEND_EsK_PACKET(P, str)
             }
         }
@@ -355,20 +355,20 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
 
                     packet.append(Integer.toString(map!!.id.toInt(), 36))
                     packet.append(",")
-                    packet.append(map!!.x)
+                    packet.append(map.x)
                     packet.append(",")
-                    packet.append(map!!.y)
+                    packet.append(map.y)
                     packet.append(";")
 
                     packet.append(inFight)
                     packet.append(";")
 
                     if (inFight == 1) {
-                        if (map!!.getFight(Collector.value.inFightId) == null) {
+                        if (map.getFight(Collector.value.inFightId) == null) {
                             packet.append("45000")//TimerActuel
                             packet.append(";")
                         } else {
-                            val fight = map!!.getFight(Collector.value.inFightId)
+                            val fight = map.getFight(Collector.value.inFightId)
                             var start = System.currentTimeMillis() - fight.getLaunchTime()
                             if (start > 45000) start = 45000
                             packet.append(45000L - start)//TimerActuel si combate

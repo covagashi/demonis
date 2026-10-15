@@ -745,24 +745,24 @@ open class GameObject {
         var mount = mount
         if (mount == null)
             mount = Mount(Constant.getMountColorByParchoTemplate(this.getTemplate().getId()), player.getId(), false)
-        if (castrated) mount!!.setCastrated()
+        if (castrated) mount.setCastrated()
 
         this.clearStats()
 
         // El certificado refleja los características réelles de la Mount al moment de su création.
         // Los bonus su copiés antes del enlace STATS_DD_ID a fin de conservar un cartelería cohérent en el inventario y en HDV.
-        if (mount!!.getStats() != null) {
-            for (stat in mount!!.getStats().getMap().entries) {
+        if (mount.getStats() != null) {
+            for (stat in mount.getStats().getMap().entries) {
                 if (stat.value != 0)
                     this.getStats().addOneStat(stat.key, stat.value)
             }
         }
 
-        this.getStats().addOneStat(Constant.STATS_DD_ID, -mount!!.getId())
+        this.getStats().addOneStat(Constant.STATS_DD_ID, -mount.getId())
         this.getTxtStat().put(Constant.STATS_DD_OWNER, player.getName())
-        this.getTxtStat().put(Constant.STATS_DD_NAME, mount!!.getName())
+        this.getTxtStat().put(Constant.STATS_DD_NAME, mount.getName())
         this.setModification()
-        return mount!!
+        return mount
     }
 
     fun attachToPlayer(player: Player) {
@@ -958,9 +958,9 @@ open class GameObject {
                             stats.append(Integer.toHexString(entry.key)).append("#").append("0").append("#0#0")
                     } else {
                         if (entry.key == Constant.STATS_PETS_PDV)
-                            stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toHexString(p!!.pdv)).append("#0#").append(Integer.toHexString(p!!.pdv))
+                            stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toHexString(p!!.pdv)).append("#0#").append(Integer.toHexString(p.pdv))
                         if (entry.key == Constant.STATS_PETS_POIDS)
-                            stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toString(p!!.parseCorpulence())).append("#").append(if (p!!.corpulence > 0) p!!.parseCorpulence() else 0).append("#").append(Integer.toString(p!!.parseCorpulence()))
+                            stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toString(p!!.parseCorpulence())).append("#").append(if (p.corpulence > 0) p.parseCorpulence() else 0).append("#").append(Integer.toString(p.parseCorpulence()))
                         if (entry.key == Constant.STATS_PETS_DATE) {
                             stats.append(Integer.toHexString(entry.key)).append(p!!.parseLastEatDate())
                         }
@@ -968,7 +968,7 @@ open class GameObject {
                             stats.append(Integer.toHexString(entry.key)).append("#").append(entry.value).append("#0#").append(entry.value)
                         if (p!!.isEupeoh
                                 && entry.key == Constant.STATS_PETS_EPO)
-                            stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toHexString(if (p!!.isEupeoh) 1 else 0)).append("#0#").append(Integer.toHexString(if (p!!.isEupeoh) 1 else 0))
+                            stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toHexString(if (p.isEupeoh) 1 else 0)).append("#0#").append(Integer.toHexString(if (p.isEupeoh) 1 else 0))
                     }
                 } else if (entry.key == Constant.STATS_RESIST && getTemplate().getType() == 93) {
                     stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toHexString(getResistanceMax(getTemplate().getStrTemplate()))).append("#").append(entry.value).append("#").append(Integer.toHexString(getResistanceMax(getTemplate().getStrTemplate())))
@@ -1131,15 +1131,15 @@ open class GameObject {
                     }
                 } else {
                     if (entry.key == Constant.STATS_PETS_PDV)
-                        stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toHexString(p!!.pdv)).append("#0#").append(Integer.toHexString(p!!.pdv))
+                        stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toHexString(p!!.pdv)).append("#0#").append(Integer.toHexString(p.pdv))
                     if (entry.key == Constant.STATS_PETS_POIDS)
-                        stats.append(Integer.toHexString(entry.key)).append("#").append(p!!.parseCorpulence()).append("#").append(if (p!!.corpulence > 0) p!!.parseCorpulence() else 0).append("#").append(p!!.parseCorpulence())
+                        stats.append(Integer.toHexString(entry.key)).append("#").append(p!!.parseCorpulence()).append("#").append(if (p.corpulence > 0) p.parseCorpulence() else 0).append("#").append(p.parseCorpulence())
                     if (entry.key == Constant.STATS_PETS_DATE) {
                         stats.append(Integer.toHexString(entry.key)).append(p!!.parseLastEatDate())
                     }
                     if (p!!.isEupeoh
                             && entry.key == Constant.STATS_PETS_EPO)
-                        stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toHexString(if (p!!.isEupeoh) 1 else 0)).append("#0#").append(Integer.toHexString(if (p!!.isEupeoh) 1 else 0))
+                        stats.append(Integer.toHexString(entry.key)).append("#").append(Integer.toHexString(if (p.isEupeoh) 1 else 0)).append("#0#").append(Integer.toHexString(if (p.isEupeoh) 1 else 0))
                 }
             } else {
                 stats.append(Integer.toHexString(entry.key)).append("#0#0#0#").append(entry.value)
@@ -1970,7 +1970,7 @@ open class GameObject {
                 Constant.ITEM_TYPE_PIERRE_AME_PLEINE_BOSS -> ob = SoulStone(Database.getStatics().objectData!!.getNextId(), qua, obj.getTemplate().getId(), Constant.ITEM_POS_NO_EQUIPED, obj.parseStatsString())
                 else -> ob = GameObject(Database.getStatics().objectData!!.getNextId(), obj.getTemplate().getId(), qua, Constant.ITEM_POS_NO_EQUIPED, newStats, statsCAC, obj.getSoulStat(), statsTXT, obj.getPuit(), obj.getRarity(), obj.getMimibiote())
             }
-            ob!!.modification = 0
+            ob.modification = 0
             return ob
         }
 

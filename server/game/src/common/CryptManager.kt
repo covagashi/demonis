@@ -183,7 +183,7 @@ class CryptManager {
         try {
             key = prepareKey(key!!)
             val encrypted = Encryptador()
-            data = encrypted.decypherData(preData, key!!, checksum(key!!).toString() + "")
+            data = encrypted.decypherData(preData, key!!, checksum(key).toString() + "")
         } catch (ignored: Exception) {
         }
         return data
@@ -232,7 +232,7 @@ class CryptManager {
             key = prepareKey(key!!)
             val strsum = checksumKey(key!!)
             val checksum = strsum.toInt(16) * 2
-            mapData = decypherData(mapData, key!!, checksum)
+            mapData = decypherData(mapData, key, checksum)
             return mapData
         }
 

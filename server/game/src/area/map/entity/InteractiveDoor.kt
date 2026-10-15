@@ -85,7 +85,7 @@ class InteractiveDoor(maps: String, doorsEnable: String, doorsDisable: String, c
         var ok = true
 
         for (requiredCells in this.requiredCells.entries) {
-            val gameMap = World.world.getMap(requiredCells.key!!) ?: continue
+            val gameMap = World.world.getMap(requiredCells.key) ?: continue
             var loc = false
             for (couple in requiredCells.value) {
                 val gameCase = gameMap.getCase(couple.first!!.toInt()) ?: continue

@@ -34,7 +34,7 @@ class IA28(fight: Fight, fighter: Fighter, count: Byte) : AbstractIA(fight, figh
 
             if (dist == 1000) {
                 if (target != null) {
-                    dist = PathFinding.getDistanceBetweenTwoCase(this.fight.getMap(), this.fighter.cell, target!!.cell)
+                    dist = PathFinding.getDistanceBetweenTwoCase(this.fight.getMap(), this.fighter.cell, target.cell)
                 } else {
                     target = Function.getInstance().getNearestEnnemynbrcasemax(this.fight, this.fighter, 0, 50)
                     dist = PathFinding.getDistanceBetweenTwoCase(this.fight.getMap(), this.fighter.cell, target!!.cell)

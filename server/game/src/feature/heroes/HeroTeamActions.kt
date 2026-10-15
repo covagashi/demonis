@@ -124,7 +124,7 @@ object HeroTeamActions {
             if ("travel" == action) {
                 if (p.getCurMap() === master.getCurMap()) return result(p, "already", "Ya en el mapa del maestro")
                 if (p.cantTP() || master.cantTP() || GameMap.IsInDj(master.getCurMap()) || master.getCurMap().isDungeon() || GameMap.IsInDj(p.getCurMap()) || p.getCurMap().isDungeon()) return result(p, "refused", "Teletransporte prohibido en estos mapas")
-                val map = master.getCurMap(); val cell = master.getCurCell()!!.getId(); if (map.getCase(cell) == null || !map.getCase(cell!!)!!.isWalkable(false)) return result(p, "refused", "Destination non praticable")
+                val map = master.getCurMap(); val cell = master.getCurCell()!!.getId(); if (map.getCase(cell) == null || !map.getCase(cell)!!.isWalkable(false)) return result(p, "refused", "Destination non praticable")
                 p.teleport(map.id, cell); return result(p, if (p.getCurMap() === map) "confirmed" else "uncertain", if (p.getCurMap() === map) "Mapa del maestro alcanzado (regla nativa .tp, sin coste)" else "Teletransporte no confirmado")
             }
             if (p.getCurMap() !== master.getCurMap()) return result(p, "refused", "Mismo mapa requerido para el seguimiento")

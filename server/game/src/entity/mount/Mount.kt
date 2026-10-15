@@ -217,10 +217,10 @@ open class Mount {
 							mount.aumReproduction()
 							if (mount.getSavage() == 1) {
 								park.getListOfRaising().remove(mount.id)
-								park.map!!.send("GM|-" + mount.getId())
+								park.map.send("GM|-" + mount.getId())
 								var player: Player? = World.world.getPlayer(mount.getOwner())
 								if (player != null && player.isOnline()) {
-									player.send("Im0111;~" + park.map!!.getX() + "," + park.map!!.getY())
+									player.send("Im0111;~" + park.map.getX() + "," + park.map.getY())
 									SocketManager.GAME_SEND_Ee_PACKET(player, '-', mount.getId().toString())
 								}
 								mount.setMapId((-1).toShort())
@@ -238,10 +238,10 @@ open class Mount {
 							mountArg.aumReproduction()
 							if (mountArg.getSavage() == 1) {
 								park.getListOfRaising().remove(mountArg.id)
-								park.map!!.send("GM|-" + mountArg.getId())
+								park.map.send("GM|-" + mountArg.getId())
 								var player: Player? = World.world.getPlayer(mountArg.getOwner())
 								if (player != null && player.isOnline()) {
-									player.send("Im0111;~" + park.map!!.getX() + "," + park.map!!.getY())
+									player.send("Im0111;~" + park.map.getX() + "," + park.map.getY())
 									SocketManager.GAME_SEND_Ee_PACKET(player, '-', mountArg.getId().toString())
 								}
 								mountArg.setMapId((-1).toShort())

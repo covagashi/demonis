@@ -135,8 +135,8 @@ class HouseManager {
                     val seller = World.world.getAccount(house.ownerId)
                     seller!!.addBankKamas(house.sale.toLong() + kamas)
 
-                    if (seller!!.currentPlayer != null)//FIXME: cambio the paquete (Im)
-                        SocketManager.GAME_SEND_MESSAGE(seller!!.currentPlayer!!, "Una casa que te pertenecía ha sido vendida " + house.sale + " kamas.")
+                    if (seller.currentPlayer != null)//FIXME: cambio the paquete (Im)
+                        SocketManager.GAME_SEND_MESSAGE(seller.currentPlayer!!, "Una casa que te pertenecía ha sido vendida " + house.sale + " kamas.")
                     Database.getStatics().accountData!!.update(seller)
                 }
 

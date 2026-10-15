@@ -1032,7 +1032,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     var qua: Int = Formulas.getRandomValue(1, 5);//Se a entra 1 y 10 aguas
                     var obj: GameObject? = World.world.getObjTemplate(537)!!.createNewItem(qua, false,0)
                     if(player.addObjet(obj!!, true))
-                        World.world.addGameObject(obj!!, true)
+                        World.world.addGameObject(obj, true)
                     SocketManager.GAME_SEND_IQ_PACKET(player, player.getId(), qua)
                 }, this.getObject()!!.getUseDuration().toLong(), TimeUnit.MILLISECONDS)
             }
@@ -1065,7 +1065,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     var qua: Int = Formulas.getRandomValue(1, 10);//Se a entra 1 y 10 aguas
                     var obj: GameObject? = World.world.getObjTemplate(311)!!.createNewItem(qua, false,0)
                     if(player.addObjet(obj!!, true))
-                        World.world.addGameObject(obj!!, true)
+                        World.world.addGameObject(obj, true)
                     SocketManager.GAME_SEND_IQ_PACKET(player, player.getId(), qua)
                 }, this.getObject()!!.getUseDuration().toLong(), TimeUnit.MILLISECONDS)
             }
@@ -1149,7 +1149,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     SocketManager.GAME_SEND_Im_PACKET(player, "198")
                     return
                 }
-                SocketManager.GAME_SEND_R_PACKET(player, "D" + MP.map!!.id + "|" + MP.price + "|0")
+                SocketManager.GAME_SEND_R_PACKET(player, "D" + MP.map.id + "|" + MP.price + "|0")
             }
             177, 178 -> {
                 var MP1: MountPark? = player.getCurMap().getMountPark()
@@ -1161,7 +1161,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     SocketManager.GAME_SEND_Im_PACKET(player, "195")
                     return
                 }
-                SocketManager.GAME_SEND_R_PACKET(player, "D" + MP1.map!!.id + "|" + MP1.price + "|0")
+                SocketManager.GAME_SEND_R_PACKET(player, "D" + MP1.map.id + "|" + MP1.price + "|0")
             }
             183 -> {  //Devolver sobria Incarnam
                 if (player.getLevel() > 15) {
@@ -1178,8 +1178,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 var house: House? = World.world.getHouseManager().getHouseIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
                 if (house == null)
                     return
-                player.setInHouse(house!!)
-                house!!.lock(player)
+                player.setInHouse(house)
+                house.lock(player)
             }
             84 -> {  //Volver en una casa
               house = World.world.getHouseManager().getHouseIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
@@ -1191,7 +1191,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     SocketManager.GAME_SEND_MESSAGE(player, "La casa está rota.. Contacta con un administrador en el foro.")
                     return
                 }
-                var caseHouse: GameCase? = mapHouse!!.getCase(house.houseCellId)
+                var caseHouse: GameCase? = mapHouse.getCase(house.houseCellId)
                 if (caseHouse == null || !caseHouse.isWalkable(true)) {
                     SocketManager.GAME_SEND_MESSAGE(player, "La casa está rota.. Contacta con un administrador en el foro.")
                     return
@@ -1200,15 +1200,15 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     SocketManager.GAME_SEND_Im_PACKET(player, "1118")
                     return
                 }
-                house!!.enter(player)
-                player.setInHouse(house!!)
+                house.enter(player)
+                player.setInHouse(house)
             }
             97 -> {  //Comprar casa
               house = World.world.getHouseManager().getHouseIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
                 if (house == null)
                     return
-                player.setInHouse(house!!)
-                house!!.buyIt(player)
+                player.setInHouse(house)
+                house.buyIt(player)
             }
             104 -> {  //Abrir cofre privado
                 var trunk: Trunk? = Trunk.getTrunkIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
@@ -1216,9 +1216,9 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 if (trunk == null) {
                     if(player.getInHouse() != null) {
                       trunk = Trunk(Database.getStatics().trunkData!!.getNextId(), player.getInHouse()!!.id, player.getCurMap().getId(), CcellID.toInt())
-                        trunk!!.ownerId = player.getInHouse()!!.ownerId
-                        trunk!!.key = "-"
-                        trunk!!.kamas = 0
+                        trunk.ownerId = player.getInHouse()!!.ownerId
+                        trunk.key = "-"
+                        trunk.kamas = 0
                         World.world.addTrunk(trunk)
                         Database.getStatics().trunkData!!.insert(trunk)
                     }
@@ -1227,21 +1227,21 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                         && trunk.houseId == player.getInHouse()!!.id
                         && player.getAccID() == player.getInHouse()!!.ownerId) {
                     // Casa y cofre usan todos dos el identificador del cuenta propietario.
-                    trunk!!.ownerId = player.getAccID()
+                    trunk.ownerId = player.getAccID()
                     Database.getDynamics().trunkData!!.update(player, player.getInHouse()!!)
                 }
 
               trunk = Trunk.getTrunkIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
 
                 if(trunk != null)
-                    trunk!!.enter(player)
+                    trunk.enter(player)
             }
             105 -> {  //Vérouiller cofre
                 var t: Trunk? = Trunk.getTrunkIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
 
                 if (t == null)
                     return
-                t!!.Lock(player)
+                t.Lock(player)
             }
             153 -> {
               trunk = Trunk.getTrunkIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
@@ -1251,7 +1251,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                         player.send("Im120")
                         return
                     }
-                    player.setExchangeAction(ExchangeAction(ExchangeAction.IN_TRUNK, trunk!!))
+                    player.setExchangeAction(ExchangeAction(ExchangeAction.IN_TRUNK, trunk))
                     Trunk.open(player, "-", true)
                 }
             }
@@ -1259,8 +1259,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 var h4: House? = World.world.getHouseManager().getHouseIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
                 if (h4 == null)
                     return
-                player.setInHouse(h4!!)
-                h4!!.sellIt(player)
+                player.setInHouse(h4)
+                h4.sellIt(player)
             }
             170 -> {  // Entrega de artesanos
                 player.setLivreArtisant(true)
@@ -1309,7 +1309,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 qua = Formulas.getRandomValue(1, 5);//Se a entra 1 y 5 patates
                 obj = World.world.getObjTemplate(537)!!.createNewItem(qua, false,0)
                 if(perso.addObjet(obj!!, true))
-                    World.world.addGameObject(obj!!, true)
+                    World.world.addGameObject(obj, true)
                 SocketManager.GAME_SEND_IQ_PACKET(perso, perso.getId(), qua)
             }
             102 -> {  //Puiser
@@ -1323,7 +1323,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 qua = Formulas.getRandomValue(1, 10);//Se a entra 1 y 10 aguas
                 obj = World.world.getObjTemplate(311)!!.createNewItem(qua, false,0)
                 if(perso.addObjet(obj!!, true))
-                    World.world.addGameObject(obj!!, true)
+                    World.world.addGameObject(obj, true)
                 SocketManager.GAME_SEND_IQ_PACKET(perso, perso.getId(), qua)
             }
         }

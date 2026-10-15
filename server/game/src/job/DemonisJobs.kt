@@ -73,7 +73,7 @@ object DemonisJobs {
         val work = job?.getJobActionBySkill(skill)
         val range =
             if (work == null || work.isCraft()) 3 else if (job.template.id == 36) fishingRange(job.get_lvl()) else 1
-        if (player.curCell == null || PathFinding.getDistanceBetween(player.getCurMap(), player.getCurCell()!!.id, cell!!.id) > range) {
+        if (player.curCell == null || PathFinding.getDistanceBetween(player.getCurMap(), player.getCurCell()!!.id, cell.id) > range) {
             refuse(player, action, "Estás demasiado lejos del recurso o del taller."); return false
         }
         if (work != null && !work.isCraft() && (!cell.`object`!!.isInteractive || cell.`object`!!.state != JobConstant.IOBJECT_STATE_FULL)) {

@@ -145,9 +145,9 @@ class Prism(val id: Int, val alignement: Int, var level: Int, var map: Short, va
                             if (fighter.player == null)
                                 continue
                             str += "|"
-                            str += Integer.toString(fighter.player!!.id!!, 36) + ";"
+                            str += Integer.toString(fighter.player!!.id, 36) + ";"
                             str += fighter.player!!.name!! + ";"
-                            str += fighter.player!!.level.toString()!! + ";"
+                            str += fighter.player!!.level.toString() + ";"
                             str += "0;"
                         }
                     }
@@ -169,13 +169,13 @@ class Prism(val id: Int, val alignement: Int, var level: Int, var map: Short, va
                             if (fighter.player == null)
                                 continue
                             str += "|"
-                            str += Integer.toString(fighter.player!!.id!!, 36) + ";"
+                            str += Integer.toString(fighter.player!!.id, 36) + ";"
                             str += fighter.player!!.name!! + ";"
-                            str += fighter.player!!.gfxId.toString()!! + ";"
-                            str += fighter.player!!.level.toString()!! + ";"
-                            str += Integer.toString(fighter.player!!.color1!!, 36) + ";"
-                            str += Integer.toString(fighter.player!!.color2!!, 36) + ";"
-                            str += Integer.toString(fighter.player!!.color3!!, 36) + ";"
+                            str += fighter.player!!.gfxId.toString() + ";"
+                            str += fighter.player!!.level.toString() + ";"
+                            str += Integer.toString(fighter.player!!.color1, 36) + ";"
+                            str += Integer.toString(fighter.player!!.color2, 36) + ";"
+                            str += Integer.toString(fighter.player!!.color3, 36) + ";"
                             if (fight.getFighters(2).size > 7)
                                 str += "1;"
                             else

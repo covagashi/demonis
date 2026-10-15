@@ -228,7 +228,7 @@ open class SpellGrade(spellid: Int, gradeid: Int, paCost: Int, poMin: Int, poMax
                         " rang " + this.level + " : " + exception.toString()
                 GameServer.a(message)
                 if (perso != null && perso.player != null) {
-                    perso.player!!.sendMessage("<b>Roublard :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")!!
+                    perso.player!!.sendMessage("<b>Roublard :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")
                 }
             }
             return
@@ -244,7 +244,7 @@ open class SpellGrade(spellid: Int, gradeid: Int, paCost: Int, poMin: Int, poMax
                         " rang " + this.level + " : " + exception.toString()
                 GameServer.a(message)
                 if (perso != null && perso.player != null) {
-                    perso.player!!.sendMessage("<b>Eliotrope :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")!!
+                    perso.player!!.sendMessage("<b>Eliotrope :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")
                 }
             }
             return
@@ -260,7 +260,7 @@ open class SpellGrade(spellid: Int, gradeid: Int, paCost: Int, poMin: Int, poMax
                         " rang " + this.level + " : " + exception.toString()
                 GameServer.a(message)
                 if (perso != null && perso.player != null) {
-                    perso.player!!.sendMessage("<b>Huppermage :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")!!
+                    perso.player!!.sendMessage("<b>Huppermage :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")
                 }
             }
             return
@@ -276,7 +276,7 @@ open class SpellGrade(spellid: Int, gradeid: Int, paCost: Int, poMin: Int, poMax
                         " rang " + this.level + " : " + exception.toString()
                 GameServer.a(message)
                 if (perso != null && perso.player != null) {
-                    perso.player!!.sendMessage("<b>Ouginak :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")!!
+                    perso.player!!.sendMessage("<b>Ouginak :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")
                 }
             }
             return
@@ -292,7 +292,7 @@ open class SpellGrade(spellid: Int, gradeid: Int, paCost: Int, poMin: Int, poMax
                         " rang " + this.level + " : " + exception.toString()
                 GameServer.a(message)
                 if (perso != null && perso.player != null) {
-                    perso.player!!.sendMessage("<b>Forgelance :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")!!
+                    perso.player!!.sendMessage("<b>Forgelance :</b> error de runtime en el hechizo " + this.spellID + ". Consulta el log del juego.")
                 }
             }
             return
@@ -308,7 +308,7 @@ open class SpellGrade(spellid: Int, gradeid: Int, paCost: Int, poMin: Int, poMax
                         " : " + exception.toString()
                 GameServer.a(message)
                 if (perso != null && perso.player != null) {
-                    perso.player!!.sendMessage("<b>Steamer :</b> error de runtime en Compás. Consulta el log del juego.")!!
+                    perso.player!!.sendMessage("<b>Steamer :</b> error de runtime en Compás. Consulta el log del juego.")
                 }
             }
             return
@@ -326,7 +326,7 @@ open class SpellGrade(spellid: Int, gradeid: Int, paCost: Int, poMin: Int, poMax
                         " rang " + this.level + " : " + exception.toString()
                 GameServer.a(message)
                 if (perso != null && perso.player != null) {
-                    perso.player!!.sendMessage("<b>Clase moderna :</b> error de runtime Portal en el hechizo " + this.spellID + ". Consulta el log del juego.")!!
+                    perso.player!!.sendMessage("<b>Clase moderna :</b> error de runtime Portal en el hechizo " + this.spellID + ". Consulta el log del juego.")
                 }
             }
             return

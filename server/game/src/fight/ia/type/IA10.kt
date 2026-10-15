@@ -23,7 +23,7 @@ class IA10(fight: Fight, fighter: Fighter, count: Byte) : AbstractIA(fight, figh
 
             if (cellId != -1) {
                 if (fight.canCastSpell1(this.fighter, spellStats!!, this.fighter.cell!!, cellId))
-                    fight.tryCastSpell(this.fighter, spellStats!!, cellId)
+                    fight.tryCastSpell(this.fighter, spellStats, cellId)
             } else if (this.fighter.haveState(EffectConstant.ETAT_PORTE)) {
                 if (!Function.getInstance().HealIfPossible(fight, this.fighter, true))
                     if (!Function.getInstance().HealIfPossible(fight, this.fighter, false))

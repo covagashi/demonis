@@ -29,20 +29,20 @@ class IA70(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(figh
             if (!this.fighter.haveInvocation()) {
                 val cell = PathFinding.getAvailableCellArround(this.fight, this.fighter.cell!!.id, null)
                 if (this.fight.canCastSpell1(this.fighter, invocation!!, this.fighter.cell!!, cell)) {
-                    this.fight.tryCastSpell(this.fighter, invocation!!, cell)
+                    this.fight.tryCastSpell(this.fighter, invocation, cell)
                     time = 1500
                     action = true
                 }
             }
 
             if (this.fight.canCastSpell1(this.fighter, lien!!, this.fighter.cell!!, this.fighter.cell!!.id) && !action) {
-                this.fight.tryCastSpell(this.fighter, lien!!, this.fighter.cell!!.id)
+                this.fight.tryCastSpell(this.fighter, lien, this.fighter.cell!!.id)
                 time = 1000
                 action = true
             }
 
             if (this.fight.canCastSpell1(this.fighter, carapce!!, this.fighter.cell!!, this.fighter.cell!!.id) && !action) {
-                this.fight.tryCastSpell(this.fighter, carapce!!, this.fighter.cell!!.id)
+                this.fight.tryCastSpell(this.fighter, carapce, this.fighter.cell!!.id)
                 time = 1500
                 action = true
             }

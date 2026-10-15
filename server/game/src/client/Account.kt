@@ -496,9 +496,9 @@ class Account(guid: Int, name: String, pseudo: String,
         val obj = entry.gameObject
 
         if (this.currentPlayer!!.addObjetSimiler(obj!!, true, -1)) {
-            World.world.removeGameObject(obj!!.guid) // Se elimina el id porque fusionné con aquellos ya presente
+            World.world.removeGameObject(obj.guid) // Se elimina el id porque fusionné con aquellos ya presente
         } else {
-            this.currentPlayer!!.addObjet(obj!!)       // Se añade el objeto al jugador
+            this.currentPlayer!!.addObjet(obj)       // Se añade el objeto al jugador
         }
         Database.getDynamics().hdvObjectData!!.delete(entry.gameObject!!.guid)
         World.world.getHdv(hdvID)?.delEntry(entry)//Quita el objeto de el HDV

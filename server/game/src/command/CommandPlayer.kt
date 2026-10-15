@@ -393,10 +393,10 @@ class CommandPlayer {
                                         player.sendMessage("Le Percepteur " + playerFight.getFighterByOrdreJeu()!!.getCollector()!!.getFullName() + " pasa su turno")
                                     }
                                     if (monstrequijoue!!.getPlayer() != null) {
-                                        monstrequijoue!!.getPlayer()!!.sendMessage("$player ha pasado turno porque parecía bugueado, si es un abuso publica este mensaje en discord")
+                                        monstrequijoue.getPlayer()!!.sendMessage("$player ha pasado turno porque parecía bugueado, si es un abuso publica este mensaje en discord")
                                     }
                                     playerFight.setCurAction("")
-                                    playerFight.endTurn(false, monstrequijoue!!)
+                                    playerFight.endTurn(false, monstrequijoue)
                                 } else {
                                     player.sendMessage("El combate no estaba bloqueado " + Turn + "/" + playerFight.getTurnTotal())
 

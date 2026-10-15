@@ -78,7 +78,7 @@ class GiftData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource) {
             p = getPreparedStatement("UPDATE `gifts` SET `objects` = ? WHERE `id` = ?")
             p!!.setString(1, objects)
             p.setInt(2, acc)
-            execute(p!!)
+            execute(p)
         } catch (e: SQLException) {
             super.sendError("GiftData update", e)
         } finally {

@@ -115,7 +115,7 @@ object SteamerPortalSupport {
         if (!canControl(caster, target)) return
         if (SteamerTurretManager.INSTANCE.isTurret(target)) SteamerTurretManager.INSTANCE.controlWithCompas(fight, target!!)
         else target!!.setControllable(true)
-        target!!.getFightBuff().removeIf { e -> e.getSpell() == 23012 && e.effectID == 98002 && e.caster === caster }
+        target.getFightBuff().removeIf { e -> e.getSpell() == 23012 && e.effectID == 98002 && e.caster === caster }
         target.addBuff(98002, 1, -1, 1, -1, 0, false, 23012, caster, true)
     }
 

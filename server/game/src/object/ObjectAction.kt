@@ -592,11 +592,11 @@ class ObjectAction(private val type: String, private val args: String, private v
                         val `object` = World.world.getGameObject(objet)
                         id0 = `object`!!.template.id
 
-                        val resist = `object`!!.getResistance(`object`!!.parseStatsString())
-                        val resistMax = `object`!!.getResistanceMax(`object`!!.template.strTemplate)
+                        val resist = `object`.getResistance(`object`.parseStatsString())
+                        val resistMax = `object`.getResistanceMax(`object`.template.strTemplate)
                         if (map0!!.mountPark == null)
                             return
-                        val MP = map0!!.mountPark
+                        val MP = map0.mountPark
                         if (player.guild == null) {
                             SocketManager.GAME_SEND_BN(player)
                             return
@@ -605,12 +605,12 @@ class ObjectAction(private val type: String, private val args: String, private v
                             SocketManager.GAME_SEND_Im_PACKET(player, "193")
                             return
                         }
-                        if (MP!!.cellOfObject.size == 0 || !MP!!.cellOfObject.contains(cellid) || MP!!.cellAndObject.containsKey(cellid)) {
+                        if (MP!!.cellOfObject.size == 0 || !MP.cellOfObject.contains(cellid) || MP.cellAndObject.containsKey(cellid)) {
                             SocketManager.GAME_SEND_BN(player)
                             return
                         }
-                        if (MP!!.breedingObject.size < MP!!.maxObject) {
-                            MP!!.addObject(cellid, id0, player.id, resistMax, resist)
+                        if (MP.breedingObject.size < MP.maxObject) {
+                            MP.addObject(cellid, id0, player.id, resistMax, resist)
                             SocketManager.SEND_GDO_PUT_OBJECT_MOUNT(map0, "$cellid;$id0;1;$resist;$resistMax")
                         } else {
                             SocketManager.GAME_SEND_Im_PACKET(player, "1107")
@@ -636,27 +636,27 @@ class ObjectAction(private val type: String, private val args: String, private v
                             SocketManager.GAME_SEND_MESSAGE(player, "Tus alas deben estar activadas para colocar un prisma.")
                             return
                         }
-                        if (map0!!.mapNoPrism() || (subArea != null && (subArea.id == 9 || subArea!!.id == 95)) || map0!!.haveMobFix() || map0.mobGroups.isEmpty()) {
+                        if (map0.mapNoPrism() || (subArea != null && (subArea.id == 9 || subArea.id == 95)) || map0.haveMobFix() || map0.mobGroups.isEmpty()) {
                             SocketManager.GAME_SEND_MESSAGE(player, "No puedes colocar prisma en este mapa.")
                             return
                         }
-                        if (subArea!!.alignement != 0 || !subArea!!.conquistable) {
+                        if (subArea.alignement != 0 || !subArea.conquistable) {
                             SocketManager.GAME_SEND_MESSAGE(player, "¡La alineación de esta subzona está en conquista o no es neutral!")
                             return
                         }
-                        val Prisme = Prism(World.world.getNextIDPrisme(), alignement, 1, map0!!.id, cellId1, player.get_honor(), -1)
-                        subArea!!.setAlignement(alignement)
-                        subArea!!.prismId = Prisme.id
+                        val Prisme = Prism(World.world.getNextIDPrisme(), alignement, 1, map0.id, cellId1, player.get_honor(), -1)
+                        subArea.setAlignement(alignement)
+                        subArea.prismId = Prisme.id
                         for (z in World.world.getOnlinePlayers()) {
                             if (z == null)
                                 continue
                             if (z.get_align().toInt() == 0) {
-                                SocketManager.GAME_SEND_am_ALIGN_PACKET_TO_SUBAREA(z, subArea!!.id.toString() + "|" + alignement + "|1")
+                                SocketManager.GAME_SEND_am_ALIGN_PACKET_TO_SUBAREA(z, subArea.id.toString() + "|" + alignement + "|1")
                                 if (area!!.getAlignement() == 0)
                                     SocketManager.GAME_SEND_aM_ALIGN_PACKET_TO_AREA(z, area.id.toString() + "|" + alignement)
                                 continue
                             }
-                            SocketManager.GAME_SEND_am_ALIGN_PACKET_TO_SUBAREA(z, subArea!!.id.toString() +
+                            SocketManager.GAME_SEND_am_ALIGN_PACKET_TO_SUBAREA(z, subArea.id.toString() +
                                     "|" + alignement + "|0")
                             if (area!!.getAlignement() == 0)
                                 SocketManager.GAME_SEND_aM_ALIGN_PACKET_TO_AREA(z, area.id.toString() +
@@ -721,7 +721,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                             groupData = soulStone.parseGroupData()
                         }
                         val condition = "MiS = " + player.id
-                        player.curMap!!.spawnNewGroup(true, player!!.curCell!!.id, groupData, condition)
+                        player.curMap!!.spawnNewGroup(true, player.curCell!!.id, groupData, condition)
                     }
 
                     26 -> {
@@ -732,7 +732,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                             for (i in arg.javaSplit(";")) {
                                 obj = World.world.getObjTemplate(Integer.parseInt(i.javaSplit(",")[0]))!!.createNewItem(Integer.parseInt(i.javaSplit(",")[1]), false, 0)
                                 if (player.addObjet(obj!!, true))
-                                    World.world.addGameObject(obj!!, true)
+                                    World.world.addGameObject(obj, true)
                             }
                             SocketManager.GAME_SEND_Ow_PACKET(player)
                         } else {
@@ -741,7 +741,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                                 for (i in arg.javaSplit(";")) {
                                     obj = World.world.getObjTemplate(Integer.parseInt(i.javaSplit(",")[0]))!!.createNewItem(Integer.parseInt(i.javaSplit(",")[1]), false, 0)
                                     if (player.addObjet(obj!!, true))
-                                        World.world.addGameObject(obj!!, true)
+                                        World.world.addGameObject(obj, true)
                                 }
                                 qtyuse--
                             }
@@ -828,7 +828,7 @@ class ObjectAction(private val type: String, private val args: String, private v
 
                         var containNeutre = false
 
-                        for (effect in gameObject!!.effects)
+                        for (effect in gameObject.effects)
                             if (effect.effectID == 100 || effect.effectID == 95)
                                 containNeutre = true
 
@@ -886,7 +886,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                         }
                         val object1 = World.world.getObjTemplate(4)!!.createNewItem(1, false, 0)
                         if (player.addObjet(object1!!, true))
-                            World.world.addGameObject(object1!!, true)
+                            World.world.addGameObject(object1, true)
 
                         SocketManager.GAME_SEND_Ow_PACKET(player)
                         SocketManager.send(player, "XM")
@@ -969,14 +969,14 @@ class ObjectAction(private val type: String, private val args: String, private v
             10832 -> {
                 //Craqueloroche
                 if (player.fight != null || player.curMap!!.haveMobFix()) return 0
-                player.curMap!!.spawnNewGroup(true, player!!.curCell!!.id, "483,1,1000", "MiS=" +
+                player.curMap!!.spawnNewGroup(true, player.curCell!!.id, "483,1,1000", "MiS=" +
                         player.id)
                 return 1
             }
             10664 -> {
                 //Abragland
                 if (player.fight != null || player.curMap!!.haveMobFix()) return 0
-                player.curMap!!.spawnNewGroup(true, player!!.curCell!!.id, "47,1,1000", "MiS=" +
+                player.curMap!!.spawnNewGroup(true, player.curCell!!.id, "47,1,1000", "MiS=" +
                         player.id)
                 return 1
             }
@@ -1049,7 +1049,7 @@ class ObjectAction(private val type: String, private val args: String, private v
             10839 -> {
                 //Monstruo Pan
                 if (player.fight != null || player.curMap!!.haveMobFix()) return 0
-                player.curMap!!.spawnNewGroup(true, player!!.curCell!!.id, "2787,1,1000", "MiS=" +
+                player.curMap!!.spawnNewGroup(true, player.curCell!!.id, "2787,1,1000", "MiS=" +
                         player.id)
                 return 1
             }
@@ -1093,7 +1093,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                     val templateid = Constant.getRandomGemmesSpritiuels()
                     val obj = World.world.getObjTemplate(templateid)!!.createNewItem(1, false, 0)
                     if (player.addObjet(obj!!, true))
-                        World.world.addGameObject(obj!!, true)
+                        World.world.addGameObject(obj, true)
                     SocketManager.GAME_SEND_Ow_PACKET(player)
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;1~$templateid")
                 }

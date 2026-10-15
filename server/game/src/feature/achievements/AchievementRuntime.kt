@@ -57,7 +57,7 @@ object AchievementRuntime {
         if (!actor(p) || events.isEmpty()) return
         try {
             val e = engine() ?: return
-            val pending = LinkedHashMap<String, Any?>(); pending.put("character", p!!.getId()); pending.put("account", p!!.getAccID()); pending.put("events", events)
+            val pending = LinkedHashMap<String, Any?>(); pending.put("character", p!!.getId()); pending.put("account", p.getAccID()); pending.put("events", events)
             val file = ROOT.resolve("outbox").resolve(UUID.randomUUID().toString() + ".json")
             val temp = file.resolveSibling(file.fileName.toString() + ".tmp"); val bytes = JSON.writeValueAsBytes(pending)
             FileChannel.open(temp, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use { ch -> val b = ByteBuffer.wrap(bytes); while (b.hasRemaining()) ch.write(b); ch.force(true) }
@@ -77,7 +77,7 @@ object AchievementRuntime {
         try { unlocked = engine!!.accept(player, account, events) } catch (ex: AchievementEngine.OutboxOwnerException) { quarantine(file, ex.message); return }
         Files.delete(file)
         val p = World.world.getPlayer(player)
-        if (actor(p) && p!!.getAccID() == account && p.isOnline()) for (id in unlocked) { val d = engine!!.catalog.get(id); p.sendMessage("<b>Logro desbloqueado :</b> " + text(d!!.name!!) + " — " + d!!.points + " puntos. Abre .succes para la recompensa.") }
+        if (actor(p) && p!!.getAccID() == account && p.isOnline()) for (id in unlocked) { val d = engine!!.catalog.get(id); p.sendMessage("<b>Logro desbloqueado :</b> " + text(d!!.name!!) + " — " + d.points + " puntos. Abre .succes para la recompensa.") }
         if (!unlocked.isEmpty() && actor(p) && p!!.getAccID() == account && p.isOnline()) available(p)
     }
 
@@ -104,13 +104,13 @@ object AchievementRuntime {
         events.add(AchievementEngine.Event(key, "LEVEL", 0, p.getLevel().toLong(), 0))
         events.add(AchievementEngine.Event(key, "PRESTIGE", 0, (if (p.getLevel() == 200) p.getPrestigeProgress().rank else 0).toLong(), 0))
         for (job in ArrayList(p.getMetiers().values)) if (job != null) events.add(AchievementEngine.Event(key, "JOB", job.template.id, job.get_lvl().toLong(), 0))
-        for (q in ArrayList(p.getQuestPerso().values)) if (q != null && q.isFinish && q.quest != null) events.add(AchievementEngine.Event(key, "QUEST", q.quest!!.id, 1, 0))
+        for (q in ArrayList(p.getQuestPerso().values)) if (q != null && q.isFinish && q.quest != null) events.add(AchievementEngine.Event(key, "QUEST", q.quest.id, 1, 0))
         if (p.getCurMap() != null && p.getCurMap().subArea != null) events.add(AchievementEngine.Event(key, "EXPLORE", p.getCurMap().subArea!!.id, 1, p.getCurMap().id.toInt()))
         emit(p, events)
     }
 
     @JvmStatic
-    fun quest(q: QuestPlayer?) { try { if (q != null && q.isFinish && q.quest != null) emit(q.player, Collections.singletonList(AchievementEngine.Event("quest-" + q.id, "QUEST", q.quest!!.id, 1, 0))) } catch (e: Exception) { failure(e) } }
+    fun quest(q: QuestPlayer?) { try { if (q != null && q.isFinish && q.quest != null) emit(q.player, Collections.singletonList(AchievementEngine.Event("quest-" + q.id, "QUEST", q.quest.id, 1, 0))) } catch (e: Exception) { failure(e) } }
 
     @JvmStatic
     fun victory(f: Fight?, win: Int) {

@@ -131,8 +131,8 @@ class InteractiveObject(val id: Int, val map: GameMap, val cell: GameCase) {
                             for (i in stats!!.javaSplit(","))
                                 if (i != statsReplace)
                                     newStats += (if (newStats.isEmpty()) i else ",$i")
-                            `object`!!.txtStat.remove(Constant.STATS_NAME_DJ)
-                            `object`!!.txtStat[Constant.STATS_NAME_DJ] = newStats
+                            `object`.txtStat.remove(Constant.STATS_NAME_DJ)
+                            `object`.txtStat[Constant.STATS_NAME_DJ] = newStats
                             SocketManager.GAME_SEND_UPDATE_ITEM(player, player.getItemTemplate(10207)!!)
                             return
                         }

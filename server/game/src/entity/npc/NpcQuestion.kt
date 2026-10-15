@@ -75,7 +75,7 @@ class NpcQuestion(val id: Int, val anwsers: String, var args: String,
                         for (QP in player.questPerso.values) {
                             if (QP.isFinish || QP.quest == null)
                                 continue
-                            for (q in QP.quest!!.questSteps) {
+                            for (q in QP.quest.questSteps) {
                                 if (q == null)
                                     continue
                                 if (QP.isQuestStepIsValidate(q))
@@ -239,7 +239,7 @@ class NpcQuestion(val id: Int, val anwsers: String, var args: String,
                                 ok = false
                             1509 -> {// Entrainerse con un dopeul
                                 if (dopeuls.containsKey(map!!.id.toInt())) {
-                                    mobId = dopeuls[map!!.id.toInt()]!!.first!!
+                                    mobId = dopeuls[map.id.toInt()]!!.first!!
                                     certificat = Constant.getCertificatByDopeuls(mobId)
                                     if (certificat != -1) {
                                         if (player.hasItemTemplate(certificat, 1)) {
@@ -255,7 +255,7 @@ class NpcQuestion(val id: Int, val anwsers: String, var args: String,
 
                             1419 -> {// renseignerse con un dopeul
                                 if (dopeuls.containsKey(map!!.id.toInt())) {
-                                    mobId = dopeuls[map!!.id.toInt()]!!.first!!
+                                    mobId = dopeuls[map.id.toInt()]!!.first!!
                                     certificat = Constant.getCertificatByDopeuls(mobId)
                                     if (certificat != -1) {
                                         if (player.hasItemTemplate(certificat, 1)) {

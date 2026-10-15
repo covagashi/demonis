@@ -27,12 +27,12 @@ object PortalRuntimeDataSelfTest {
         require(longView3 != null && longView3.unlockLevel == 132 && longView3.rangeMax == 6,
                 "Longue-vue rango 3 inválido")
         require(longView1!!.normalEffects.contains("15 à 17 dommages Eau")
-                        && longView1!!.normalEffects.contains("Marée Basse :")
-                        && longView1!!.normalEffects.contains("3 Portée")
-                        && longView1!!.normalEffects.contains("Marée Haute :")
-                        && longView1!!.normalEffects.contains("-2 PM"),
+                        && longView1.normalEffects.contains("Marée Basse :")
+                        && longView1.normalEffects.contains("3 Portée")
+                        && longView1.normalEffects.contains("Marée Haute :")
+                        && longView1.normalEffects.contains("-2 PM"),
                 "Longue-vue rango 1 no reproduce la centinela Portal")
-        require(!containsAnyLongViewForbidden(longView1!!) && !containsAnyLongViewForbidden(longView2!!) && !containsAnyLongViewForbidden(longView3!!),
+        require(!containsAnyLongViewForbidden(longView1) && !containsAnyLongViewForbidden(longView2!!) && !containsAnyLongViewForbidden(longView3!!),
                 "Catalejo contiene una mecánica histórica prohibida")
         println("PASS PortalRuntimeDataSelfTest spells=132 grades=366 classes=6 longue-vue=OK")
     }

@@ -100,7 +100,7 @@ class AzuriomCommands(port: Int) : Runnable {
                 val b = StringBuilder()
                 s = ""
                 while (s != null) {
-                    if (s!!.contains("END PRIVATE KEY")) {
+                    if (s.contains("END PRIVATE KEY")) {
                         break
                     }
                     b.append(s)
@@ -127,14 +127,14 @@ class AzuriomCommands(port: Int) : Runnable {
 
                 var b = StringBuilder()
                 while (s != null) {
-                    if (s!!.contains("END CERTIFICATE")) {
+                    if (s.contains("END CERTIFICATE")) {
                         val hexString = b.toString()
                         val bytes = DatatypeConverter.parseBase64Binary(hexString)
                         val cert = generateCertificateFromDER(bytes)
                         result.add(cert)
                         b = StringBuilder()
                     } else {
-                        if (!s!!.startsWith("----")) {
+                        if (!s.startsWith("----")) {
                             b.append(s)
                         }
                     }

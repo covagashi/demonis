@@ -91,15 +91,15 @@ class Fight {
     fun FightStateAddFlag(map: GameMap, player: Player) {
         map.getFights().stream().filter { fight -> fight.state == Constant.FIGHT_STATE_PLACE }.forEach { fight -> 
             if (fight.type == Constant.FIGHT_TYPE_CHALLENGE) {
-                SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 0, fight.init0!!.getId(), fight!!.init1!!.getId(), fight!!.init0!!.getPlayer()!!.getCurCell()!!.getId(), "0;-1", fight!!.init1!!.getPlayer()!!.getCurCell()!!.getId(), "0;-1")
+                SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 0, fight.init0!!.getId(), fight!!.init1!!.getId(), fight.init0!!.getPlayer()!!.getCurCell()!!.getId(), "0;-1", fight.init1!!.getPlayer()!!.getCurCell()!!.getId(), "0;-1")
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), fight.init0!!.getId(), fight.init0!!)
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init1!!.getPlayer()!!.getCurMap(), fight.init1!!.getId(), fight.init1!!)
             } else if (fight.type == Constant.FIGHT_TYPE_AGRESSION) {
-                SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 0, fight.init0!!.getId(), fight!!.init1!!.getId(), fight!!.init0!!.getPlayer()!!.getCurCell()!!.getId(), "0;" + fight!!.init0!!.getPlayer()!!.get_align().toInt(), fight!!.init1!!.getPlayer()!!.getCurCell()!!.getId(), "0;" + fight.init1!!.getPlayer()!!.get_align().toInt())
+                SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 0, fight.init0!!.getId(), fight!!.init1!!.getId(), fight.init0!!.getPlayer()!!.getCurCell()!!.getId(), "0;" + fight.init0!!.getPlayer()!!.get_align().toInt(), fight.init1!!.getPlayer()!!.getCurCell()!!.getId(), "0;" + fight.init1!!.getPlayer()!!.get_align().toInt())
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), fight.init0!!.getId(), fight.init0!!)
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init1!!.getPlayer()!!.getCurMap(), fight.init1!!.getId(), fight.init1!!)
             } else if (fight.type == Constant.FIGHT_TYPE_PVM) {
-                SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 4, fight.init0!!.getId(), fight!!.mobGroup!!.getId(), (fight!!.init0!!.getPlayer()!!.getCurCell()!!.getId() + 1), "0;-1", fight!!.mobGroup!!.getCellId(), "1;-1")
+                SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 4, fight.init0!!.getId(), fight!!.mobGroup!!.getId(), (fight.init0!!.getPlayer()!!.getCurCell()!!.getId() + 1), "0;-1", fight.mobGroup!!.getCellId(), "1;-1")
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), fight.init0!!.getId(), fight.init0!!)
                 for (F in fight.team1.entries)
                     SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.map!!, fight.getMobGroup().getId(), F.value)
@@ -559,7 +559,7 @@ class Fight {
         var cell = getRandomCell(getStart0())
         //getInit0().getCell().getFighters().clear()
         //SI MISMO MAPA SE GUARDA LOS POS (para el farm)
-        if(getInit0().getPlayer()!!.lastfightmap == getInit0().getPlayer()!!.getCurMap().getId().toInt().toInt() && getMap().getCase(getInit0().getPlayer()!!.lastfightcell!!.getId()!!)!!.getFighters().isEmpty() ){
+        if(getInit0().getPlayer()!!.lastfightmap == getInit0().getPlayer()!!.getCurMap().getId().toInt().toInt() && getMap().getCase(getInit0().getPlayer()!!.lastfightcell!!.getId())!!.getFighters().isEmpty() ){
             if(getInit0().getCell() != getInit0().getPlayer()!!.lastfightcell ){
                 getInit0().setCell(getMap().getCase(getInit0().getPlayer()!!.lastfightcell!!.getId()))
             }
@@ -651,7 +651,7 @@ class Fight {
         var cell = getRandomCell(getStart0())
         //getInit0().getCell().getFighters().clear()
         //SI MISMO MAPA SE GUARDA LOS POS (para el farm)
-        if(getInit0().getPlayer()!!.lastfightmap == getInit0().getPlayer()!!.getCurMap().getId().toInt().toInt() && getMap().getCase(getInit0().getPlayer()!!.lastfightcell!!.getId()!!)!!.getFighters().isEmpty() ){
+        if(getInit0().getPlayer()!!.lastfightmap == getInit0().getPlayer()!!.getCurMap().getId().toInt().toInt() && getMap().getCase(getInit0().getPlayer()!!.lastfightcell!!.getId())!!.getFighters().isEmpty() ){
             if(getInit0().getCell() != getInit0().getPlayer()!!.lastfightcell ){
                 getInit0().setCell(getMap().getCase(getInit0().getPlayer()!!.lastfightcell!!.getId()))
             }
@@ -1448,24 +1448,24 @@ class Fight {
             for (f in getTeam0().values) {
                 var player = f.getPlayer()
                 if (f.getPlayer() != null) {
-                    when (if (player!!.isGladiaRun()) player!!.getGladiaRun().incarnation else player!!.getClasse()) {
+                    when (if (player!!.isGladiaRun()) player.getGladiaRun().incarnation else player.getClasse()) {
                         Constant.CLASS_OSAMODAS, Constant.CLASS_FECA, Constant.CLASS_SADIDA, Constant.CLASS_XELOR, Constant.CLASS_SRAM -> {
                             hasDisciple = true
                         }
                     }
 
-                    player!!.setOldPosition()
-                    if (feature.gladiatrool.GladiaRuntime.hasChallengeSpell(player!!,367))
+                    player.setOldPosition()
+                    if (feature.gladiatrool.GladiaRuntime.hasChallengeSpell(player,367))
                         hasCawotte = true
-                    if (feature.gladiatrool.GladiaRuntime.hasChallengeSpell(player!!,373))
+                    if (feature.gladiatrool.GladiaRuntime.hasChallengeSpell(player,373))
                         hasChafer = true
-                    if (feature.gladiatrool.GladiaRuntime.hasChallengeSpell(player!!,101))
+                    if (feature.gladiatrool.GladiaRuntime.hasChallengeSpell(player,101))
                         hasRoulette = true
-                    if (feature.gladiatrool.GladiaRuntime.hasChallengeSpell(player!!,370))
+                    if (feature.gladiatrool.GladiaRuntime.hasChallengeSpell(player,370))
                         hasArakne = true
-                    if (player!!.getSexe() == 0)
+                    if (player.getSexe() == 0)
                         hasMale = true
-                    if (player!!.getSexe() == 1)
+                    if (player.getSexe() == 1)
                         hasFemale = true
                 }
             }
@@ -1565,7 +1565,7 @@ class Fight {
             return
 
         var caster = this.getFighterByPerso(playerCaster)
-        var target = (if (playerTarget != null) this.getFighterByPerso(playerTarget!!) else null)
+        var target = (if (playerTarget != null) this.getFighterByPerso(playerTarget) else null)
         var gladiatroolParticipants: MutableList<Player> = ArrayList()
         if(getType()==Constant.FIGHT_TYPE_GLADIATROOL&&feature.gladiatrool.GladiaRuntime.ready())
             for (f in getTeam0().values)if(f.getPlayer()!=null&&!f.isInvocation())gladiatroolParticipants.add(f.getPlayer()!!)
@@ -1591,9 +1591,9 @@ class Fight {
                         var player = caster.getPlayer()
                         //initOneWindow(false)
                         player!!.setDuelId(-1)
-                        player!!.setReady(false)
-                        player!!.fight = null
-                        player!!.setAway(false)
+                        player.setReady(false)
+                        player.fight = null
+                        player.setAway(false)
                         this.verifIfTeamAllDead()
                         if(!this.finish) {
                             this.onPlayerLoose(caster)
@@ -1609,24 +1609,24 @@ class Fight {
                         }
 
                         if (isValid) {// Aquel que hace la acción a lanzar el combate y leave un otro personaje
-                            if ((target!!.getTeam() == caster.getTeam()) && (target!!.getId() != caster.getId())) {
-                                SocketManager.GAME_SEND_ON_FIGHTER_KICK(this, target!!.getPlayer()!!.getId(), getTeamId(target!!.getId()))
+                            if ((target!!.getTeam() == caster.getTeam()) && (target.getId() != caster.getId())) {
+                                SocketManager.GAME_SEND_ON_FIGHTER_KICK(this, target.getPlayer()!!.getId(), getTeamId(target.getId()))
                                 if (getType() == Constant.FIGHT_TYPE_AGRESSION || getType() == Constant.FIGHT_TYPE_CHALLENGE || getType() == Constant.FIGHT_TYPE_PVT || getType() == Constant.FIGHT_TYPE_CONQUETE || getType() == Constant.FIGHT_TYPE_DOPEUL)
-                                    SocketManager.GAME_SEND_ON_FIGHTER_KICK(this, target!!.getPlayer()!!.getId(), getOtherTeamId(target!!.getId()))
-                                var player = target!!.getPlayer()
+                                    SocketManager.GAME_SEND_ON_FIGHTER_KICK(this, target.getPlayer()!!.getId(), getOtherTeamId(target.getId()))
+                                var player = target.getPlayer()
                                 player!!.setDuelId(-1)
-                                player!!.setReady(false)
-                                player!!.fight = null
-                                player!!.setAway(false)
-                                if (player!!.isOnline())
-                                    SocketManager.GAME_SEND_GV_PACKET(player!!)
+                                player.setReady(false)
+                                player.fight = null
+                                player.setAway(false)
+                                if (player.isOnline())
+                                    SocketManager.GAME_SEND_GV_PACKET(player)
                                 // Se el elimina de la equipo
-                                if (this.getTeam0().containsKey(target!!.getId())) {
-                                    target!!.getCell()!!.removeFighter(target)
-                                    this.getTeam0().remove(target!!.getId())
-                                } else if (this.getTeam1().containsKey(target!!.getId())) {
-                                    target!!.getCell()!!.removeFighter(target)
-                                    this.getTeam1().remove(target!!.getId())
+                                if (this.getTeam0().containsKey(target.getId())) {
+                                    target.getCell()!!.removeFighter(target)
+                                    this.getTeam0().remove(target.getId())
+                                } else if (this.getTeam1().containsKey(target.getId())) {
+                                    target.getCell()!!.removeFighter(target)
+                                    this.getTeam1().remove(target.getId())
                                 }
 
                                 for (player1 in this.getMapOld().getPlayers())
@@ -1642,22 +1642,22 @@ class Fight {
                                 for (fighter in this.getFighters(caster.getTeam2())) {
                                     var player = fighter.getPlayer()
                                     player!!.setDuelId(-1)
-                                    player!!.setReady(false)
-                                    player!!.fight = null
-                                    player!!.setAway(false)
+                                    player.setReady(false)
+                                    player.fight = null
+                                    player.setAway(false)
                                     fighter.setLeft(true)
                                     if (caster.getPlayer()!!.getId() != fighter.getPlayer()!!.getId()) {// Aquel que a join el pelea vuelve en el mapa
-                                        if (player!!.isOnline())
-                                            SocketManager.GAME_SEND_GV_PACKET(player!!)
+                                        if (player.isOnline())
+                                            SocketManager.GAME_SEND_GV_PACKET(player)
                                     } else {// Aquel que a hace el pelea muere + pérdida honor
                                         if (this.getType() == Constant.FIGHT_TYPE_AGRESSION || getType() == Constant.FIGHT_TYPE_PVM || getType() == Constant.FIGHT_TYPE_PVT || getType() == Constant.FIGHT_TYPE_CONQUETE) {
-                                            var looseEnergy = Formulas.getLoosEnergy(player!!.getLevel(), getType() == 1, getType() == 5)
-                                            var totalEnergy = player!!.getEnergy() - looseEnergy
+                                            var looseEnergy = Formulas.getLoosEnergy(player.getLevel(), getType() == 1, getType() == 5)
+                                            var totalEnergy = player.getEnergy() - looseEnergy
                                             if (totalEnergy < 0) totalEnergy = 0
-                                            player!!.setEnergy(totalEnergy)
-                                            player!!.setMascotte(0)
-                                            if (player!!.isOnline())
-                                                SocketManager.GAME_SEND_Im_PACKET(player!!, "034;" + looseEnergy)
+                                            player.setEnergy(totalEnergy)
+                                            player.setMascotte(0)
+                                            if (player.isOnline())
+                                                SocketManager.GAME_SEND_Im_PACKET(player, "034;" + looseEnergy)
                                             if (caster.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_FAMILIER) != null) {
                                                 var obj = caster.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_FAMILIER)
                                                 if (obj != null) {
@@ -1668,11 +1668,11 @@ class Fight {
                                             }
 
                                             if (this.getType() == Constant.FIGHT_TYPE_AGRESSION || getType() == Constant.FIGHT_TYPE_CONQUETE) {
-                                                var honor = player!!.get_honor() - 500
+                                                var honor = player.get_honor() - 500
                                                 if (honor < 0) honor = 0
-                                                player!!.set_honor(honor)
-                                                if (player!!.isOnline())
-                                                    SocketManager.GAME_SEND_Im_PACKET(player!!, "076;" + honor)
+                                                player.set_honor(honor)
+                                                if (player.isOnline())
+                                                    SocketManager.GAME_SEND_Im_PACKET(player, "076;" + honor)
                                             }
 
                                             var energy = totalEnergy
@@ -1681,39 +1681,39 @@ class Fight {
                                                     for (enemy in (if (this.getTeam1().containsValue(caster)) this.getTeam0() else this.getTeam1()).values) {
                                                         if (enemy.getPlayer() != null) {
                                                             if (enemy.getPlayer()!!.get_traque()!!.getTraque() == caster.getPlayer()) {
-                                                                player!!.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
+                                                                player.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
                                                                 break
                                                             }
                                                         }
                                                     }
-                                                    player!!.setFuneral()
+                                                    player.setFuneral()
                                                 } else {
-                                                    player!!.setFuneral()
+                                                    player.setFuneral()
                                                 }
                                             } else {
                                                 if (getType() == Constant.FIGHT_TYPE_AGRESSION) {
                                                     for (enemy in (if (this.getTeam1().containsValue(caster)) this.getTeam0() else this.getTeam1()).values) {
                                                         if (enemy.getPlayer() != null) {
                                                             if (enemy.getPlayer()!!.get_traque()!!.getTraque() == caster.getPlayer()) {
-                                                                player!!.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
+                                                                player.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
                                                                 break
                                                             }
                                                         }
                                                     }
                                                 } else {
-                                                    if (player!!.isOnline()) {
-                                                        var split = java.util.regex.Pattern.compile(",").split(player!!.getSavePosition())
-                                                        player!!.teleport((split[0]).toShort(), (split[1]).toInt())
+                                                    if (player.isOnline()) {
+                                                        var split = java.util.regex.Pattern.compile(",").split(player.getSavePosition())
+                                                        player.teleport((split[0]).toShort(), (split[1]).toInt())
                                                     } else {
-                                                        player!!.setNeededEndFightAction(Action(1001, player!!.getSavePosition(), "", null))
+                                                        player.setNeededEndFightAction(Action(1001, player.getSavePosition(), "", null))
                                                     }
                                                 }
-                                                player!!.setPdv(1)
+                                                player.setPdv(1)
                                             }
                                         }
 
-                                        if (player!!.isOnline())
-                                            SocketManager.GAME_SEND_GV_PACKET(player!!)
+                                        if (player.isOnline())
+                                            SocketManager.GAME_SEND_GV_PACKET(player)
                                     }
                                 }
 
@@ -1723,11 +1723,11 @@ class Fight {
                                             continue
                                         var player = f.getPlayer()
                                         player!!.setDuelId(-1)
-                                        player!!.setReady(false)
-                                        player!!.fight = null
-                                        player!!.setAway(false)
-                                        if (player!!.isOnline())
-                                            SocketManager.GAME_SEND_GV_PACKET(player!!)
+                                        player.setReady(false)
+                                        player.fight = null
+                                        player.setAway(false)
+                                        if (player.isOnline())
+                                            SocketManager.GAME_SEND_GV_PACKET(player)
                                     }
                                 }
 
@@ -1753,19 +1753,19 @@ class Fight {
                                     SocketManager.GAME_SEND_ON_FIGHTER_KICK(this, caster.getPlayer()!!.getId(), getOtherTeamId(caster.getId()))
                                 var player = caster.getPlayer()
                                 player!!.setDuelId(-1)
-                                player!!.setReady(false)
-                                player!!.fight = null
-                                player!!.setAway(false)
+                                player.setReady(false)
+                                player.fight = null
+                                player.setAway(false)
                                 caster.setLeft(true)
                                 caster.hasLeft()
                                 if (getType() == Constant.FIGHT_TYPE_AGRESSION || getType() == Constant.FIGHT_TYPE_PVM || getType() == Constant.FIGHT_TYPE_PVT || getType() == Constant.FIGHT_TYPE_CONQUETE || getType() == Constant.FIGHT_TYPE_DOPEUL) {
-                                    var loosEnergy = Formulas.getLoosEnergy(player!!.getLevel(), getType() == 1, getType() == 5)
-                                    var totalEnergy = player!!.getEnergy() - loosEnergy
+                                    var loosEnergy = Formulas.getLoosEnergy(player.getLevel(), getType() == 1, getType() == 5)
+                                    var totalEnergy = player.getEnergy() - loosEnergy
                                     if (totalEnergy < 0) totalEnergy = 0
-                                    player!!.setEnergy(totalEnergy)
-                                    player!!.setMascotte(0)
-                                    if (player!!.isOnline())
-                                        SocketManager.GAME_SEND_Im_PACKET(player!!, "034;" + loosEnergy)
+                                    player.setEnergy(totalEnergy)
+                                    player.setMascotte(0)
+                                    if (player.isOnline())
+                                        SocketManager.GAME_SEND_Im_PACKET(player, "034;" + loosEnergy)
                                     if (caster.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_FAMILIER) != null) {
                                         var obj = caster.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_FAMILIER)
                                         if (obj != null) {
@@ -1776,12 +1776,12 @@ class Fight {
                                     }
 
                                     if (getType() == Constant.FIGHT_TYPE_AGRESSION || getType() == Constant.FIGHT_TYPE_CONQUETE) {
-                                        var honor = player!!.get_honor() - 500
+                                        var honor = player.get_honor() - 500
                                         if (honor < 0)
                                             honor = 0
-                                        player!!.set_honor(honor)
-                                        if (player!!.isOnline())
-                                            SocketManager.GAME_SEND_Im_PACKET(player!!, "076;" + honor)
+                                        player.set_honor(honor)
+                                        if (player.isOnline())
+                                            SocketManager.GAME_SEND_Im_PACKET(player, "076;" + honor)
                                     }
 
                                     var energy = totalEnergy
@@ -1790,37 +1790,37 @@ class Fight {
                                             for (enemy in (if (this.getTeam1().containsValue(caster)) this.getTeam0() else this.getTeam1()).values) {
                                                 if (enemy.getPlayer() != null) {
                                                     if (enemy.getPlayer()!!.get_traque()!!.getTraque() == caster.getPlayer()) {
-                                                        player!!.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
+                                                        player.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
                                                         break
                                                     }
                                                 }
                                             }
-                                            player!!.setFuneral()
+                                            player.setFuneral()
                                         } else {
-                                            player!!.setFuneral()
+                                            player.setFuneral()
                                         }
                                     } else {
                                         if (getType() == Constant.FIGHT_TYPE_AGRESSION) {
                                             for (enemy in (if (this.getTeam1().containsValue(caster)) this.getTeam0() else this.getTeam1()).values) {
                                                 if (enemy.getPlayer() != null) {
                                                     if (enemy.getPlayer()!!.get_traque()!!.getTraque() == caster.getPlayer()) {
-                                                        player!!.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
+                                                        player.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
                                                         break
                                                     }
                                                 }
                                             }
                                         } else {
                                             if (getType() != Constant.FIGHT_TYPE_PVT)
-                                                player!!.setNeededEndFightAction(Action(1001, player!!.getSavePosition(), "", null))
-                                            else if (!player!!.getCurMap().hasEndFightAction(0))
-                                                player!!.setNeededEndFightAction(Action(1001, player!!.getSavePosition(), "", null))
+                                                player.setNeededEndFightAction(Action(1001, player.getSavePosition(), "", null))
+                                            else if (!player.getCurMap().hasEndFightAction(0))
+                                                player.setNeededEndFightAction(Action(1001, player.getSavePosition(), "", null))
                                         }
-                                        player!!.setPdv(1)
+                                        player.setPdv(1)
                                     }
                                 }
 
-                                if (player!!.isOnline())
-                                    SocketManager.GAME_SEND_GV_PACKET(player!!)
+                                if (player.isOnline())
+                                    SocketManager.GAME_SEND_GV_PACKET(player)
                                 // Se el elimina de la equipo
                                 if (this.getTeam0().containsKey(caster.getId())) {
                                     caster.getCell()!!.removeFighter(caster)
@@ -1909,7 +1909,7 @@ class Fight {
         if(master != null && master != current.getPlayer() && master.getFight() == this && current.getPlayer()!!.getFight() == this && masterFighter != null && !masterFighter.hasLeft() && masterFighter.getTeam() == current.getTeam() && master.PlayerList1.contains(current.getPlayer())) {
             if(master.oneWindows) {
                 if (master.getCurrentCompagnon() != null) {
-                    master!!.deleteCurrentCompagnon()
+                    master.deleteCurrentCompagnon()
                 }
                 master.setCurrentCompagnon(current)
                 SocketManager.send(master, "SC")
@@ -1951,11 +1951,11 @@ class Fight {
 
     private fun initControlInvoc() {
         var invocation = getFighterByOrdreJeu()
-        if (!invocation!!.isControllable() || invocation!!.getInvocator() == null){
+        if (!invocation!!.isControllable() || invocation.getInvocator() == null){
             return
         }
 
-        var invocator = invocation!!.getInvocator()!!.getPlayer()
+        var invocator = invocation.getInvocator()!!.getPlayer()
         if (invocator == null) {
             return
         }
@@ -1971,23 +1971,23 @@ class Fight {
         // El cliente Retro debe recibir el mismo juego de paquetes que el pipeline OneWindow
         // a fin de bascula réellement la barra de hechizos y las acciones sobria el invocación.
         if (controller.getCurrentCompagnon() != null) {
-            controller!!.deleteCurrentCompagnon()
+            controller.deleteCurrentCompagnon()
         }
-        controller!!.setCurrentCompagnon(invocation)
+        controller.setCurrentCompagnon(invocation)
         SocketManager.send(controller, "SC")
-        SocketManager.SEND_AB_LEADER_OPTI(invocation!!.getPlayer()!!, controller)
+        SocketManager.SEND_AB_LEADER_OPTI(invocation.getPlayer()!!, controller)
         // The old GM helper targets the cuenta-less proxy and silently drops the paquete.
         // Register the modern sprite se the real connection before HE/Aa cambios identity.
         if (mandatory) SocketManager.send(controller, this.map!!.getFighterGMPacket(invocation))
-        SocketManager.ENVIAR_AI_CAMBIAR_ID(controller, invocation!!.getId())
-        SocketManager.GAME_SEND_STATS_PACKET_TO_LEADER(invocation!!.getPlayer()!!, controller)
+        SocketManager.ENVIAR_AI_CAMBIAR_ID(controller, invocation.getId())
+        SocketManager.GAME_SEND_STATS_PACKET_TO_LEADER(invocation.getPlayer()!!, controller)
         if (!mandatory) SocketManager.ENVIAR_GM_LUCHADORES_A_PERSO2(this.map!!, invocation)
-        SocketManager.GAME_SEND_ITEM_CLASSE_ON_LEADER(invocation!!.getPlayer()!!, controller)
+        SocketManager.GAME_SEND_ITEM_CLASSE_ON_LEADER(invocation.getPlayer()!!, controller)
         SocketManager.GAME_SEND_SL_LISTE_FROM_INVO(invocation, controller)
         // Aa designa explícitamente el entité jugada por el cliente 1.43.7.
         // Sin este paquete, la lista de hechizos del Roublabot es recibida pero el cliente
         // sigue pilotar el Roublard y ya pasar el turno de el invocación.
-        SocketManager.GAME_SEND_Aa_TURN_LIDER(controller, invocation!!.getPlayer()!!)
+        SocketManager.GAME_SEND_Aa_TURN_LIDER(controller, invocation.getPlayer()!!)
         // Réémettre la lista después del cambio de identité evita que el cliente
         // conserva el provider de hechizos del propietario.
         SocketManager.GAME_SEND_SL_LISTE_FROM_INVO(invocation, controller)
@@ -2033,7 +2033,7 @@ class Fight {
             if(!current!!.isDead()) {
                 var glyphs: ArrayList<Glyph> = ArrayList(this.getAllGlyphs()) // Copia del tabla
                 for (glyph in glyphs) {
-                    if (glyph.caster.getId() == current!!.getId()) {
+                    if (glyph.caster.getId() == current.getId()) {
                         if (glyph.decrementDuration() == 0) {
                             getAllGlyphs().remove(glyph)
                             glyph.disappear()
@@ -2041,18 +2041,18 @@ class Fight {
                         }
                     }
 
-                    if (ArrayUtils.contains(glyph.cellsZone?.toTypedArray(), current!!.getCell()))
+                    if (ArrayUtils.contains(glyph.cellsZone?.toTypedArray(), current.getCell()))
                         glyph.onTrapped(current)
                 }
             }
 
-            if(!current!!.isDead()) {
-                setCurFighterPa(current!!.getPa())
-                setCurFighterPm(current!!.getPm())
+            if(!current.isDead()) {
+                setCurFighterPa(current.getPa())
+                setCurFighterPm(current.getPm())
                 setCurFighterUsedPa()
                 setCurFighterUsedPm()
-                current!!.setCurRemovedPa(0)
-                current!!.setCurRemovedPm(0)
+                current.setCurRemovedPa(0)
+                current.setCurRemovedPm(0)
                 RoublardBombManager.INSTANCE.onTurnStart(this, current)
                 SteamerTurretManager.INSTANCE.onTurnStart(this, current)
                 PortalModernRuntimeCatalog.onTurnStart(this, current)
@@ -2062,14 +2062,14 @@ class Fight {
                 feature.gladiatrool.GladiaFightRules.turnStart(this,current)
             }
 
-            if(!current!!.isDead())
-                current!!.applyBeginningTurnBuff(this)
-            if (current!!.hasLeft() || current!!.isDead() && !(current!!.isInvocation()) ) {
-                this.endTurn(false, current!!)
+            if(!current.isDead())
+                current.applyBeginningTurnBuff(this)
+            if (current.hasLeft() || current.isDead() && !(current.isInvocation()) ) {
+                this.endTurn(false, current)
                 return
             }
 
-            if (current!!.isDead()) {
+            if (current.isDead()) {
                 endTurn(false, current)
                 return
             }
@@ -2077,21 +2077,21 @@ class Fight {
             if (getState() == Constant.FIGHT_STATE_FINISHED)
                 return
 
-            if (current!!.getPdv() <= 0) {
+            if (current.getPdv() <= 0) {
                 onFighterDie(current, getInit0())
                 return
             }
 
             // resetea de Máx de Chatis
-            current!!.chatiValue.clear()
-            if (current!!.hasBuff(Constant.EFFECT_PASS_TURN)) {
+            current.chatiValue.clear()
+            if (current.hasBuff(Constant.EFFECT_PASS_TURN)) {
                 endTurn(false, current)
                 return
             }
 
             // SI .pass
-            if (current!!.getPlayer() != null) {
-                if (current!!.getPlayer()!!.passturn) {
+            if (current.getPlayer() != null) {
+                if (current.getPlayer()!!.passturn) {
                     endTurn(false, current)
                     return
                 }
@@ -2099,52 +2099,52 @@ class Fight {
 
 
 
-            if (current!!.getPlayer() != null && !(current!!.hasLeft() || current!!.isDead() || current!!.getPlayer()!!.passturn || current!!.hasBuff(Constant.EFFECT_PASS_TURN) )) {
-                if (current!!.isInvocation()) {// Control de invocación
+            if (current.getPlayer() != null && !(current.hasLeft() || current.isDead() || current.getPlayer()!!.passturn || current.hasBuff(Constant.EFFECT_PASS_TURN) )) {
+                if (current.isInvocation()) {// Control de invocación
                     initControlInvoc()
                 }
-                else if (current!!.getPlayer()!!.getSlaveLeader() != null) {  //OneWindow
+                else if (current.getPlayer()!!.getSlaveLeader() != null) {  //OneWindow
                     initOneWindow()
                 }
             }
 
 
-            current!!.refreshLaunchedSort()
+            current.refreshLaunchedSort()
             feature.frigost.quests.QuestCompanionSupport.turnStart(current)
             // La duree es relue a cada nuevo turno. Una modificación de
             // gameplay.combat.turnSeconds s'applique donc sans recharger Constant.
             var turnDuration = GameplayOptions.getTurnDurationMillis()
-            SocketManager.GAME_SEND_GAMETURNSTART_PACKET_TO_FIGHT(this, 7, current!!.getId(), turnDuration, turnTotal)
-            current!!.setCanPlay(true)
+            SocketManager.GAME_SEND_GAMETURNSTART_PACKET_TO_FIGHT(this, 7, current.getId(), turnDuration, turnTotal)
+            current.setCanPlay(true)
             // El temporizador servidor usa exactement la mismo duree que aquella annoncee al cliente.
             this.turn = Turn(this, current, turnDuration)
-            if ((getType() == Constant.FIGHT_TYPE_PVM) && (getAllChallenges().size > 0) && !current!!.isInvocation() && !current!!.isDouble() && !current!!.isCollector() || getType() == Constant.FIGHT_TYPE_DOPEUL && (getAllChallenges().size > 0) && !current!!.isInvocation() && !current!!.isDouble() && !current!!.isCollector())
+            if ((getType() == Constant.FIGHT_TYPE_PVM) && (getAllChallenges().size > 0) && !current.isInvocation() && !current.isDouble() && !current.isCollector() || getType() == Constant.FIGHT_TYPE_DOPEUL && (getAllChallenges().size > 0) && !current.isInvocation() && !current.isDouble() && !current.isCollector())
                 for (challenge in this.getAllChallenges().values)
                     if (challenge != null)
                         challenge.onPlayerStartTurn(current)
-            if (current!!.isDeconnected()) {
-                current!!.setTurnRemaining()
-                if (current!!.getTurnRemaining() <= 0) {
-                    if (current!!.getPlayer() != null) {
-                        leftFight(current!!.getPlayer(), null)
-                        current!!.getPlayer()!!.disconnectInFight()
+            if (current.isDeconnected()) {
+                current.setTurnRemaining()
+                if (current.getTurnRemaining() <= 0) {
+                    if (current.getPlayer() != null) {
+                        leftFight(current.getPlayer(), null)
+                        current.getPlayer()!!.disconnectInFight()
                     } else {
                         onFighterDie(current, current)
-                        current!!.setLeft(true)
+                        current.setLeft(true)
                     }
                 } else {
-                    SocketManager.GAME_SEND_Im_PACKET_TO_FIGHT(this, 7, "0162;" + current!!.getPacketsName().toString() + "~" + current!!.getTurnRemaining())
-                    this.endTurn(false, current!!)
+                    SocketManager.GAME_SEND_Im_PACKET_TO_FIGHT(this, 7, "0162;" + current.getPacketsName().toString() + "~" + current.getTurnRemaining())
+                    this.endTurn(false, current)
                     return
                 }
             }
 
-            if (SteamerTurretManager.INSTANCE.isTurret(current) && !current!!.isControllable()) {
+            if (SteamerTurretManager.INSTANCE.isTurret(current) && !current.isControllable()) {
                 feature.modernclass.combat.SteamerTurretSpellGrade.runAutonomousTurn(this,current)
-                this.endTurn(false,current!!)
+                this.endTurn(false,current)
                 return
             }
-            if (current!!.getPlayer() == null || current!!.getDouble() != null || current!!.getCollector() != null)
+            if (current.getPlayer() == null || current.getDouble() != null || current.getCollector() != null)
                 IAHandler.select(this, current)
         }
         catch (e: Exception){
@@ -2321,21 +2321,21 @@ class Fight {
                     var Invocateur = current.getInvocator()!!.getPlayer()
                     // Si el invocateur es lui mismo controllé por un maestro
                     if (Invocateur!!.getSlaveLeader() != null) {
-                        if ((current.isControllable() || Invocateur!!.getSlaveLeader()!!.controleinvo || Invocateur!!.controleinvo) && Invocateur!!.getSlaveLeader()!!.getFight() != null) {
+                        if ((current.isControllable() || Invocateur.getSlaveLeader()!!.controleinvo || Invocateur.controleinvo) && Invocateur.getSlaveLeader()!!.getFight() != null) {
                             //RAF porque por el control
-                            MasterFighter = this.getFighterByPerso(Invocateur!!.getSlaveLeader()!!)
+                            MasterFighter = this.getFighterByPerso(Invocateur.getSlaveLeader()!!)
                             if(MasterFighter!= null) {
-                                ResetOneWindow(MasterFighter, Invocateur!!.getSlaveLeader()!!, false)
-                                restoreControllableInvocationOwner(Invocateur!!.getSlaveLeader(), MasterFighter)
+                                ResetOneWindow(MasterFighter, Invocateur.getSlaveLeader()!!, false)
+                                restoreControllableInvocationOwner(Invocateur.getSlaveLeader(), MasterFighter)
                             }
                         }
                     } else {
                         // Si no Se procède a el envía de stats de el invocateur
-                        if ((current.isControllable() || Invocateur!!.controleinvo) && Invocateur!!.getFight() != null) {
+                        if ((current.isControllable() || Invocateur.controleinvo) && Invocateur.getFight() != null) {
                             //RAF porque por el control
-                            MasterFighter = this.getFighterByPerso(Invocateur!!)
+                            MasterFighter = this.getFighterByPerso(Invocateur)
                             if(MasterFighter!= null) {
-                                ResetOneWindow(MasterFighter, Invocateur!!, false)
+                                ResetOneWindow(MasterFighter, Invocateur, false)
                                 restoreControllableInvocationOwner(Invocateur, MasterFighter)
                             }
                         }
@@ -2344,12 +2344,12 @@ class Fight {
                 } else {
                     // Se resetea un jugador controllé por un maestro
                     if (ToEndTrun!!.getSlaveLeader() != null) {
-                        if (ToEndTrun!!.getSlaveLeader()!!.oneWindows && ToEndTrun!!.getSlaveLeader()!!.getFight() != null) {
+                        if (ToEndTrun.getSlaveLeader()!!.oneWindows && ToEndTrun.getSlaveLeader()!!.getFight() != null) {
                             //RAF porque por el control
-                            MasterFighter = this.getFighterByPerso(ToEndTrun!!.getSlaveLeader()!!)
+                            MasterFighter = this.getFighterByPerso(ToEndTrun.getSlaveLeader()!!)
                             if(MasterFighter!= null) {
-                                ResetOneWindow(MasterFighter, ToEndTrun!!.getSlaveLeader()!!, false)
-                                restoreControllableInvocationOwner(ToEndTrun!!.getSlaveLeader(), MasterFighter)
+                                ResetOneWindow(MasterFighter, ToEndTrun.getSlaveLeader()!!, false)
+                                restoreControllableInvocationOwner(ToEndTrun.getSlaveLeader(), MasterFighter)
                             }
                         }
                     }
@@ -2388,7 +2388,7 @@ class Fight {
             // Entonces sí pero no a gestionado en una función a parte (Veneno PA a la fin del turno)
             // Faudrait hacer una lista de EndTurnBuff mismo si je no sé si y'en a de otro
             for (SE in current!!.getBuffsByEffectID(131)) {
-                SE.applyEffect_EndingTurnBuff(this,current!!)
+                SE.applyEffect_EndingTurnBuff(this,current)
             }
 
             // De mismo los Glyph deberé ser gestionado en una función (además los glyph no es al inicio de turno ? ah salvo la blyphe de mierda de blops)
@@ -2989,7 +2989,7 @@ class Fight {
             // Piedra de émes = EC
             if (arme.getTemplate().getType() == 83) {
                 SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 7, 305, perso.getId().toString() + "", "") // Fallo Critique Cac
-                this.endTurn(false, current!!)
+                this.endTurn(false, current)
                 return
             }
 
@@ -3033,7 +3033,7 @@ class Fight {
                     SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this,7,102,perso.getId().toString()+"",perso.getId().toString()+",-"+PACost)
                 }
                 feature.gladiatrool.GladiaFightRules.action(this,caster,null,false,true)
-                TimerWaiter.addNext({ this.endTurn(false, current!!) }, 200, TimeUnit.MILLISECONDS)
+                TimerWaiter.addNext({ this.endTurn(false, current) }, 200, TimeUnit.MILLISECONDS)
             } else {
                 SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 7, 303, perso.getId().toString().toString() + "", cellID.toString() + "")
                 var isCC = caster.testIfCC(arme.getTemplate().getTauxCC())
@@ -3054,7 +3054,7 @@ class Fight {
                 effets2.addAll(effets)
                 var weaponTarget = if (getMap().getCase(cellID) == null)
                         null else getMap().getCase(cellID)!!.getFirstFighter()
-                Effect.applyAllEffectFromList(this,effets2,isCC,caster,getMap()!!.getCase(cellID)!!)
+                Effect.applyAllEffectFromList(this,effets2,isCC,caster,getMap().getCase(cellID)!!)
                 FrigostRuntime.INSTANCE.onWeaponHitResolved(this, caster, weaponTarget!!, cellID)
                 feature.gladiatrool.GladiaFightRules.action(this,caster,weaponTarget,isCC,false)
                 /* Los armas Cura ya no su gestionadas aquí * 7172 Varita Rhon * 7156 Martillo Ronton * 1355 Arco Hidsad * 7182 Raíz Hécouanone * 7040 Arco de Kuri * 6539 Pala Gicque * 6519 Varita de Kouartz * 8118 Varita del Scarabosse Dorado
@@ -3124,7 +3124,7 @@ class Fight {
             var valuePA = spell.getPACost()
             // Si se a de stuff que réduise el PA
             if (fighter.getType() == 1 && player!!.getObjectsClassSpell().containsKey(spell.getSpellID())) {
-                var value = player!!.getValueOfClassObject(spell.getSpellID(), EffectConstant.STATS_SPELL_REM_PA)
+                var value = player.getValueOfClassObject(spell.getSpellID(), EffectConstant.STATS_SPELL_REM_PA)
                 valuePA -= value
             }
 
@@ -3173,7 +3173,7 @@ class Fight {
                     else
                         showCaseToAll(fighter.getId(), fighter.getCell()!!.getId())
                 }
-                spell.applySpellEffectToFight(this, fighter, Cell!!, isCC, false) // se aplica los efectos del hechizo
+                spell.applySpellEffectToFight(this, fighter, Cell, isCC, false) // se aplica los efectos del hechizo
                 var spellTarget = if (Cell == null) null else Cell.getFirstFighter()
                 FrigostRuntime.INSTANCE.onSpellHitResolved(this, fighter, spellTarget)
                 feature.gladiatrool.GladiaFightRules.action(this,fighter,spellTarget,isCC,false)
@@ -3181,7 +3181,7 @@ class Fight {
             // el cliente  puede continuar sin el envío de este paquete que anuncio el coét en PA
                 SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 7, 102, fighter.getId().toString() + "", fighter.getId().toString() + ",-" + paidPA)
             if (!isEc && !steamerTideSwitch)
-                fighter.addLaunchedSort(if (modernTargetTracking) modernOriginalTarget else Cell!!.getFirstFighter(), spell, fighter)
+                fighter.addLaunchedSort(if (modernTargetTracking) modernOriginalTarget else Cell.getFirstFighter(), spell, fighter)
             if ((isEc && spell.isEcEndTurn)) {
                 TimerWaiter.addNext({ this.setCurAction("") }, 300, TimeUnit.MILLISECONDS)
                 if (fighter.getMob() != null || (fighter.isInvocation() && fighter.getPlayer() == null) ) {
@@ -3248,7 +3248,7 @@ class Fight {
         }
         var usedPA: Int = 0
         if (caster.getType() == 1 && player!!.getObjectsClassSpell().containsKey(spell.getSpellID())) {
-            var modi = player!!.getValueOfClassObject(spell.getSpellID(), EffectConstant.STATS_SPELL_REM_PA)
+            var modi = player.getValueOfClassObject(spell.getSpellID(), EffectConstant.STATS_SPELL_REM_PA)
             usedPA = spell.getPACost() - modi
         } else {
             usedPA = spell.getPACost()
@@ -3314,10 +3314,10 @@ class Fight {
 
         if(!feature.modernclass.ModernCastPolicy.allows(this,caster,spell,cell,casterCell))return false
         if (caster.getType() == 1 && player!!.getObjectsClassSpell().containsKey(spell.getSpellID())) {
-            var modi = player!!.getValueOfClassObject(spell.getSpellID(), EffectConstant.STATS_SPELL_LINE_LAUNCH)
+            var modi = player.getValueOfClassObject(spell.getSpellID(), EffectConstant.STATS_SPELL_LINE_LAUNCH)
             var modif = modi >= 1
             if (spell.isLineLaunch && !modif && !feature.modernclass.ModernCastPolicy.acceptsNativeLine(spell,getMap().getCase(casterCell),cell) && !PathFinding.casesAreInSameLine(getMap(), casterCell, cell.getId(), 'z', 70)) {
-                SocketManager.GAME_SEND_Im_PACKET(player!!, "1173")
+                SocketManager.GAME_SEND_Im_PACKET(player, "1173")
                 return false
             }
 
@@ -3375,8 +3375,8 @@ class Fight {
         }
 
         var dist = PathFinding.getDistanceBetween(getMap(), casterCell, cell.getId())
-        dist=feature.modernclass.ModernCastPolicy.distance(spell,getMap()!!.getCase(casterCell)!!,cell,dist)
-        var maxAlc = feature.modernclass.ModernCastPolicy.maximum(caster,spell,resolvedTargetCell!!)
+        dist=feature.modernclass.ModernCastPolicy.distance(spell,getMap().getCase(casterCell)!!,cell,dist)
+        var maxAlc = feature.modernclass.ModernCastPolicy.maximum(caster,spell,resolvedTargetCell)
         var minAlc = spell.minPO
         // + llevado
         if (caster.getType() == 1 && player != null) {
@@ -3412,7 +3412,7 @@ class Fight {
 
         // A cast through the placed Lanza uses a fixed mapwide fuente branch,
         // not the normal alcance modified by equipment or alcance-derrota efectos.
-        if (feature.modernclass.ModernCastPolicy.isFixedRemoteRange(caster,spell,resolvedTargetCell!!)) maxAlc=63
+        if (feature.modernclass.ModernCastPolicy.isFixedRemoteRange(caster,spell,resolvedTargetCell)) maxAlc=63
         if (maxAlc < minAlc)
             maxAlc = minAlc
         if (dist < minAlc || dist > maxAlc) {
@@ -3440,7 +3440,7 @@ class Fight {
         if (!LaunchedSpell.hasRemainingLaunches(numLunch, LaunchedSpell.getNbLaunch(caster, spell.getSpellID()))) {
             return false
         }
-        var t = resolvedTargetCell!!.getFirstFighter()
+        var t = resolvedTargetCell.getFirstFighter()
         var numLunchT = spell.getMaxLaunchByTarget()
         if (caster.getType() == 1 && player != null)
             if(player.getObjectsClassSpell().containsKey(spell.getSpellID()))
@@ -3643,7 +3643,7 @@ class Fight {
 
             if(deadPlayer != null) {
                 var type: Byte = if (caster.isMob()) 2.toByte() else if (player === deadPlayer) (-1).toByte() else 1.toByte()
-                var id: Long = if (type.toInt() == 1) player!!.getId().toLong() else if (type.toInt() == 2) caster.getMob()!!.template!!.getId().toLong() else 0
+                var id: Long = if (type.toInt() == 1) player!!.getId().toLong() else if (type.toInt() == 2) caster.getMob()!!.template.getId().toLong() else 0
                 target.killedBy = Couple<Byte, Long>(type, id)
             }
             if (player != null && target != caster && deadPlayer != null)
@@ -3677,13 +3677,13 @@ class Fight {
         target.getCell()!!.getFighters().clear() // Elimina todo causait bug si llevado/porteur
         if (target.haveState(EffectConstant.ETAT_PORTEUR)) {
             var f = target.getIsHolding()
-            f!!.setCell(f!!.getCell())
-            f!!.getCell()!!.addFighter(f) // El bug venía por falta de esto, él ni tenía más de firstFighter
-            f!!.setState(EffectConstant.ETAT_PORTE, 0) // Yo añade esto cuando méme para señalar que ellos ya no su en estado llevado/porteur
+            f!!.setCell(f.getCell())
+            f.getCell()!!.addFighter(f) // El bug venía por falta de esto, él ni tenía más de firstFighter
+            f.setState(EffectConstant.ETAT_PORTE, 0) // Yo añade esto cuando méme para señalar que ellos ya no su en estado llevado/porteur
             target.setState(EffectConstant.ETAT_PORTEUR, 0)
-            f!!.setHoldedBy(null)
+            f.setHoldedBy(null)
             target.setIsHolding(null)
-            SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 7, 950, f!!.getId().toString() + "", f!!.getId().toString() + "," + EffectConstant.ETAT_PORTE + ",0")
+            SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 7, 950, f.getId().toString() + "", f.getId().toString() + "," + EffectConstant.ETAT_PORTE + ",0")
             SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 7, 950, target.getId().toString() + "", target.getId().toString() + "," + EffectConstant.ETAT_PORTEUR + ",0")
         }
         if ((this.getType() == Constant.FIGHT_TYPE_PVM) && (this.getAllChallenges().size > 0) || this.getType() == Constant.FIGHT_TYPE_DOPEUL && this.getAllChallenges().size > 0)
@@ -3754,14 +3754,14 @@ class Fight {
                     if (!target.canPlay() && current.getId() == target.getId()) {
                         //this.setCurPlayer(getCurPlayer() - 1)
                         this.setCurAction("")
-                        this.endTurn(false, current!!)
+                        this.endTurn(false, current)
                     }
                     // Él puede jugar, y es muerte entonces se pasada su turno
                     // para que el otro juega, luego se el elimina de el índice
                     // sin problémes
                     if (target.canPlay() && current.getId() == target.getId()) {
                         this.setCurAction("")
-                        this.endTurn(false, current!!)
+                        this.endTurn(false, current)
                     }
                     if (this.getOrderPlaying() != null && !this.getOrderPlaying().isEmpty()) {
                         var index = this.getOrderPlaying().indexOf(target)
@@ -3993,21 +3993,21 @@ class Fight {
             var leader = if (actor.getSlaveLeader() == null) actor else actor.getSlaveLeader()
             if (leader != controlled && controlled!!.getSlaveLeader() != leader) return
             if (actor.getParty() == null || controlled!!.getParty() != actor.getParty()) return
-            if (!actor.isOnline() || !controlled!!.isOnline() || actor.getAccount() == null || controlled!!.getAccount() == null || actor.getAccount().currentIp == null || actor.getAccount().currentIp.isEmpty() || !java.util.Objects.equals(actor.getAccount().currentIp, controlled!!.getAccount().currentIp)) return
+            if (!actor.isOnline() || !controlled.isOnline() || actor.getAccount() == null || controlled.getAccount() == null || actor.getAccount().currentIp == null || actor.getAccount().currentIp.isEmpty() || !java.util.Objects.equals(actor.getAccount().currentIp, controlled.getAccount().currentIp)) return
         }
         // Reuse the native swap verificaciones (party, equipo, listo estado and arranque celdas).
         // The actor's authority over the dragged luchador was verificado above.
-        if (controlled!!.getFight() != this || controlled!!.isReady() || target.getCell() == null) return
+        if (controlled.getFight() != this || controlled.isReady() || target.getCell() == null) return
         if (getMap().getCase(cell) == null) return
         if (isOccuped(cell)) {
             if (getMap().getCase(cell)!!.getFighters().size != 1) return
             var occupant = getMap().getCase(cell)!!.getFighters().get(0)
-            if (occupant == target || occupant.getPlayer() == null || controlled!!.getParty() == null || occupant.getPlayer()!!.getParty() != controlled!!.getParty()) return
+            if (occupant == target || occupant.getPlayer() == null || controlled.getParty() == null || occupant.getPlayer()!!.getParty() != controlled.getParty()) return
             var starts = if (target.getTeam() == 0) getStart0() else getStart1()
             var sourceCell = target.getCell()!!.getId()
             if (starts.stream().noneMatch { start -> start.getId() == sourceCell }) return
-            exchangePlace2(controlled!!, occupant.getId())
-        } else exchangePlace(controlled!!, cell)
+            exchangePlace2(controlled, occupant.getId())
+        } else exchangePlace(controlled, cell)
     }
 
     fun getFighterByID(teams: Int, ID: Int): Fighter? {
@@ -4023,7 +4023,7 @@ class Fight {
 
             if(ok.getId() == ID){
                 fighter = ok
-                return fighter!!
+                return fighter
             }
 
         }
@@ -4054,7 +4054,7 @@ class Fight {
                 continue
             if (getTeam1().size > getTeam0().size)
                 continue
-            groupData = groupData + "394," + Constant.getLevelForChevalier(F.getPlayer()!!) + "," + Constant.getLevelForChevalier(F.getPlayer()!!)!!
+            groupData = groupData + "394," + Constant.getLevelForChevalier(F.getPlayer()!!) + "," + Constant.getLevelForChevalier(F.getPlayer()!!)
             if (a < getTeam0().size - 1)
                 groupData = groupData + ";"
             a++
@@ -4229,8 +4229,8 @@ class Fight {
                 var perso = f.getPlayer()
                 if (!perso!!.isReady())
                     `val` = false
-                perso!!.lastfightmap = perso!!.getCurMap().getId().toInt().toInt()
-                perso!!.lastfightcell = f.getCell()
+                perso.lastfightmap = perso.getCurMap().getId().toInt().toInt()
+                perso.lastfightcell = f.getCell()
             }
         }
 
@@ -4551,15 +4551,15 @@ class Fight {
                                 SocketManager.SEND_CD_MORT_MESSAGE_PRISME(player, str)
                             SocketManager.GAME_SEND_am_ALIGN_PACKET_TO_SUBAREA(player, subarea!!.id.toString() + "|-1|0")
                             if (getPrism()!!.conquestArea != -1) {
-                                SocketManager.GAME_SEND_aM_ALIGN_PACKET_TO_AREA(player, subarea!!.area!!.id.toString() + "|-1")
-                                subarea!!.area!!.prismId = 0
-                                subarea!!.area!!.setAlignement(0)
+                                SocketManager.GAME_SEND_aM_ALIGN_PACKET_TO_AREA(player, subarea.area!!.id.toString() + "|-1")
+                                subarea.area!!.prismId = 0
+                                subarea.area!!.setAlignement(0)
                             }
-                            SocketManager.GAME_SEND_am_ALIGN_PACKET_TO_SUBAREA(player, subarea!!.id.toString() + "|0|1")
+                            SocketManager.GAME_SEND_am_ALIGN_PACKET_TO_SUBAREA(player, subarea.id.toString() + "|0|1")
                         }
                         var id = fighter.getPrism()!!.id
                         subarea!!.prismId = 0
-                        subarea!!.setAlignement(0)
+                        subarea.setAlignement(0)
                         this.getMapOld().RemoveNpc(id)
                         SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(getMapOld(), id.toLong())
                         World.world.removePrisme(id)
@@ -5220,27 +5220,27 @@ class Fight {
                             var player = f.getPlayer()
                             var boostChance = 0
                             var appriChance = 0
-                            if (player!!.getObjetByPos(Constant.ITEM_POS_ARME) == null || !(player!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getType() == Constant.ITEM_TYPE_FILET_CAPTURE)) {
+                            if (player!!.getObjetByPos(Constant.ITEM_POS_ARME) == null || !(player.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getType() == Constant.ITEM_TYPE_FILET_CAPTURE)) {
                                 appriChance = 5
                             }
                             else{
                                 appriChance = 33
                                 if( f.haveState(EffectConstant.ETAT_APPRIVOISEMENT) ){
-                                    appriChance += Formulas.totalAppriChance(amande, rousse, doree, player!!) 
+                                    appriChance += Formulas.totalAppriChance(amande, rousse, doree, player) 
                                 }
                             }
                             var chance = Formulas.getRandomValue(1, 100)
                             //appriChance = Formulas.totalAppriChance(amande, rousse, doree, player)
                             if (chance <= appriChance) {
-                                if (player!!.getObjetByPos(Constant.ITEM_POS_ARME) == null || !(player!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getType() == Constant.ITEM_TYPE_FILET_CAPTURE)) {
+                                if (player.getObjetByPos(Constant.ITEM_POS_ARME) == null || !(player.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getType() == Constant.ITEM_TYPE_FILET_CAPTURE)) {
                                     // getTrainer().remove(f)
                                     // continúa
                                 }
                                 else {
                                     // Quita el filet al personaje y lui envía este cambio
-                                    var filet = player!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getGuid()
-                                    player!!.deleteItem(filet)
-                                    SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(player!!, filet)
+                                    var filet = player.getObjetByPos(Constant.ITEM_POS_ARME)!!.getGuid()
+                                    player.deleteItem(filet)
+                                    SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(player, filet)
                                 }
                                 setTrainerWinner(f.getId())
                                 break
@@ -5293,9 +5293,9 @@ class Fight {
             var mobs: MutableMap<Int, Int> = HashMap()
             loosers.stream().filter { mob -> mob.getMob() != null }.forEach { mob -> 
                 if (mobs.get(mob.getMob()!!.template.getId()) != null)
-                    mobs.put(mob.getMob()!!.template!!.getId(), mobs.get(mob.getMob()!!.template!!.getId())!! + 1) // cantidad
+                    mobs.put(mob.getMob()!!.template.getId(), mobs.get(mob.getMob()!!.template.getId())!! + 1) // cantidad
                 else
-                    mobs.put(mob.getMob()!!.template!!.getId(), 1) }
+                    mobs.put(mob.getMob()!!.template.getId(), 1) }
             Collections.sort(winners)
             var gains: MutableMap<Int, StringBuilder> = HashMap()
             /**********************/
@@ -5442,7 +5442,7 @@ class Fight {
                                     quantity = 4
                             var `object` = World.world.getObjTemplate(10275)!!.createNewItem(quantity, false,0)
                             if (curPlayer.addObjet(`object`!!, true))
-                                World.world.addGameObject(`object`!!, true)
+                                World.world.addGameObject(`object`, true)
                             kamas = Couple(1000 * quantity, 1000 * quantity)
                             curPlayer.addKamas(1000L * quantity)
                         }
@@ -5465,7 +5465,7 @@ class Fight {
                         curPlayer.addKamas(1000L * quantity)
                         var `object` = World.world.getObjTemplate(10275)!!.createNewItem(quantity, false,0)
                         if (curPlayer.addObjet(`object`!!, true))
-                            World.world.addGameObject(`object`!!, true)
+                            World.world.addGameObject(`object`, true)
                         stalk = true
                     }
                 }
@@ -5628,7 +5628,7 @@ class Fight {
 
 
                     winKamas = if ((this.getType()).toInt() == Constant.FIGHT_TYPE_PVT && win == 1)
-                            Math.floor((kamas!!.first!! / winners.size).toDouble()).toInt() else Formulas.getKamasWin(i, winners, kamas!!.first!!, kamas!!.second!!)
+                            Math.floor((kamas!!.first!! / winners.size).toDouble()).toInt() else Formulas.getKamasWin(i, winners, kamas!!.first!!, kamas.second!!)
                     /** Xp,kamas **/
                     /**********************/
                     /**       Drop       **/
@@ -5637,9 +5637,9 @@ class Fight {
                     var itemWon2: MutableMap<Int, Int> = HashMap()
                     var nativeWon: MutableMap<Int, Int> = HashMap()
                     if (this.getType() == Constant.FIGHT_TYPE_PVT && win == 1 && dropsCollector != null) {
-                        var objectPerPlayer = (Math.floor(dropsCollector!!.size.toDouble()).toInt() / winners.size)
+                        var objectPerPlayer = (Math.floor(dropsCollector.size.toDouble()).toInt() / winners.size)
                         var counter = 0
-                        var temporary2: ArrayList<GameObject> = ArrayList(dropsCollector!!)
+                        var temporary2: ArrayList<GameObject> = ArrayList(dropsCollector)
                         Collections.shuffle(temporary2)
                         for (`object` in temporary2) {
                             if (counter <= objectPerPlayer) {
@@ -5860,7 +5860,7 @@ class Fight {
                                                 }
                                             }
                                         }
-                                        if (target!!.noblackitems) {
+                                        if (target.noblackitems) {
                                             if (drop.isBlackitem()) {
                                                 continue
                                             }
@@ -5947,7 +5947,7 @@ class Fight {
                                 }
                             }
 
-                            if(target!!.noitems){ // Si la objetivo a noitem
+                            if(target.noitems){ // Si la objetivo a noitem
                                 if(ArrayUtils.contains( Constant.ITEM_TYPE_WITH_RARITY, objectTemplate.getType() ) && objectTemplate.getType() != Constant.ITEM_TYPE_DOFUS ){
                                     //target.sendMessage("El objeto " + objectTemplate.getName().toString() + " ignorado del drop porque " + target.getName().toString() + " Ha lanzado .noitems")
                                     continue
@@ -5961,7 +5961,7 @@ class Fight {
                             try{
 
                                 if(chief != null ){
-                                    if(target!!.redirectHeroLootTo(chief)){
+                                    if(target.redirectHeroLootTo(chief)){
                                         if(objectTemplate.getType() != Constant.ITEM_TYPE_CLEFS && objectTemplate.getType() != Constant.ITEM_TYPE_OBJET_MISSION && objectTemplate.getType() != Constant.ITEM_TYPE_QUETES){
                                             target = chief
                                         }
@@ -5969,7 +5969,7 @@ class Fight {
                                 }
                             }
                             catch (e: Exception){
-                                target!!.sendMessage("Error :"+ e.toString())
+                                target.sendMessage("Error :"+ e.toString())
                                 if (Logging.USE_LOG)
                                     Logging.getInstance().write("getGE", "drop error" + e.message + " " + e.localizedMessage)
                             }
@@ -5984,24 +5984,24 @@ class Fight {
                                     for (unit in 0 until entry.value){
                                         var origin =if (unit < nativeQuantity) feature.rarity.ItemRarity.Origin.DROP_PVM_NATIVE else feature.rarity.ItemRarity.Origin.DROP_PVM_SMARTLOOT
                                         var awarded =feature.rarity.ItemRarity.createPvm(objectTemplate,origin)
-                                        if(target!!.addObjet(awarded!!,true))World.world.addGameObject(awarded!!,true)
+                                        if(target!!.addObjet(awarded!!,true))World.world.addGameObject(awarded,true)
                                         if(drops.length>0)drops+=","
-                                        drops+=objectTemplate.getId().toString()+"~1~"+awarded!!.getRarity()
+                                        drops+=objectTemplate.getId().toString()+"~1~"+awarded.getRarity()
                                     }
                                     continue
                                 }
                                 var newObj = World.world.getObjTemplate(objectTemplate.getId())!!.createNewItemWithoutDuplicationAndRarityBoost(target!!.getItems().values, entry.value, false,fightdifficulty)
                                 if (newObj != null) {
-                                    if (target!!.addObjet(newObj, true))
+                                    if (target.addObjet(newObj, true))
                                         World.world.addGameObject(newObj, true)
                                 }
 
-                                if(newObj!!.getTemplate().getType() == Constant.ITEM_TYPE_CERTIF_MONTURE && newObj!!.getTemplate().getId() != 7807 && newObj!!.getTemplate().getId() != 7809 && newObj!!.getTemplate().getId() != 7864 && player!= null){
-                                    var mount = Mount(Constant.getMountColorByParchoTemplate(newObj!!.getTemplate().getId()), player.getId(), false)
-                                    newObj!!.clearStats()
-                                    newObj!!.getStats().addOneStat(995, - (mount.getId()))
-                                    newObj!!.getTxtStat().put(996, player.getName())
-                                    newObj!!.getTxtStat().put(997, mount.getName())
+                                if(newObj!!.getTemplate().getType() == Constant.ITEM_TYPE_CERTIF_MONTURE && newObj.getTemplate().getId() != 7807 && newObj.getTemplate().getId() != 7809 && newObj.getTemplate().getId() != 7864 && player!= null){
+                                    var mount = Mount(Constant.getMountColorByParchoTemplate(newObj.getTemplate().getId()), player.getId(), false)
+                                    newObj.clearStats()
+                                    newObj.getStats().addOneStat(995, - (mount.getId()))
+                                    newObj.getTxtStat().put(996, player.getName())
+                                    newObj.getTxtStat().put(997, mount.getName())
                                     mount.setCastrated()
                                 }
                             }
@@ -6017,7 +6017,7 @@ class Fight {
                             var target = if (player != null) player else i.getInvocator()!!.getPlayer()
                             var newObj = World.world.getObjTemplate(objectTemplate.getId())!!.createNewItemWithoutDuplication(target!!.getItems().values, entry.value, false)
                             if (newObj != null) {
-                                if (target!!.addObjet(newObj, true))
+                                if (target.addObjet(newObj, true))
                                     World.world.addGameObject(newObj, true)
                             }
 
@@ -6038,9 +6038,9 @@ class Fight {
                                 if(OT2 != null) {
                                     var obj2 = OT2.createNewItem(1, false,0)
                                     if (player!!.addObjet(obj2!!, true))// Si el jugador no tenía de objeto similar
-                                        World.world.addGameObject(obj2!!, true)
-                                    obj2!!.refreshStatsObjet("325#0#0#" + System.currentTimeMillis())
-                                    SocketManager.GAME_SEND_Ow_PACKET(player!!)
+                                        World.world.addGameObject(obj2, true)
+                                    obj2.refreshStatsObjet("325#0#0#" + System.currentTimeMillis())
+                                    SocketManager.GAME_SEND_Ow_PACKET(player)
                                 }
                             }
                         }
@@ -6097,7 +6097,7 @@ class Fight {
                                     8984 -> {
                                         var obj = World.world.getObjTemplate(8012)!!.createNewItem(1, false, 0)
                                         if (player.addObjet(obj!!, true))
-                                            World.world.addGameObject(obj!!, true)
+                                            World.world.addGameObject(obj, true)
                                         drops += (if (drops.length > 0) "," else "") + "8012~1"
                                     }
                                 }
@@ -6162,22 +6162,22 @@ class Fight {
                         } else if (this.getType() == Constant.FIGHT_TYPE_CONQUETE)
                             winH = Formulas.calculHonorWin(winners, loosers, i)
                         if (player!!.get_align().toInt() != 0) {
-                            if (player!!.get_honor() + winH < 0)
-                                winH = -player!!.get_honor()
-                            player!!.addHonor(winH)
-                            player!!.setDeshonor(player!!.getDeshonor() + winD)
+                            if (player.get_honor() + winH < 0)
+                                winH = -player.get_honor()
+                            player.addHonor(winH)
+                            player.setDeshonor(player.getDeshonor() + winD)
                         }
 
-                        var maxHonor = World.world.getExpLevel(player!!.getGrade() + 1)!!.pvp
-                        if (maxHonor == -1) maxHonor = World.world.getExpLevel(player!!.getGrade())!!.pvp
+                        var maxHonor = World.world.getExpLevel(player.getGrade() + 1)!!.pvp
+                        if (maxHonor == -1) maxHonor = World.world.getExpLevel(player.getGrade())!!.pvp
                         var temporary = StringBuilder()
                         temporary.append("2;").append(i.getId()).append(";").append(i.getPacketsName()).append(";").append(i.getLvl()).append(";0;").append((if (i.isDead()) "1" else "0")).append(";")
-                        temporary.append(if (player!!.get_align().toInt() != Constant.ALIGNEMENT_NEUTRE) World.world.getExpLevel(player!!.getGrade())!!.pvp else 0).append(";")
-                        temporary.append(player!!.get_honor()).append(";")
-                        temporary.append(if (player!!.get_align().toInt() != Constant.ALIGNEMENT_NEUTRE) maxHonor else 0).append(";")
+                        temporary.append(if (player.get_align().toInt() != Constant.ALIGNEMENT_NEUTRE) World.world.getExpLevel(player.getGrade())!!.pvp else 0).append(";")
+                        temporary.append(player.get_honor()).append(";")
+                        temporary.append(if (player.get_align().toInt() != Constant.ALIGNEMENT_NEUTRE) maxHonor else 0).append(";")
                         temporary.append(winH).append(";")
-                        temporary.append(player!!.getGrade()).append(";")
-                        temporary.append(player!!.getDeshonor()).append(";")
+                        temporary.append(player.getGrade()).append(";")
+                        temporary.append(player.getDeshonor()).append(";")
                         temporary.append(winD)
                         temporary.append(";")
                         temporary.append(if (stalk) "10275~" + quantity else "")
@@ -6188,7 +6188,7 @@ class Fight {
                                 if(!value.isEmpty())
                                     temporary.append(if (stalk) "," else "").append(value)
                         }
-                        temporary.append(";").append(Formulas.getRandomValue(kamas!!.first!!, kamas!!.second!!)).append(";0;0;0;0|")
+                        temporary.append(";").append(Formulas.getRandomValue(kamas!!.first!!, kamas.second!!)).append(";0;0;0;0|")
                         temporary.append(";;0;0;0;0;0|")
                         gains.put(i.getId(), temporary)
                     } else if(this.getType() == Constant.FIGHT_TYPE_PVT) {
@@ -6221,19 +6221,19 @@ class Fight {
                         } else {
                             var prism = i.getPrism()
                             winH = winH * 5
-                            if (prism!!.honor + winH < 0) winH = -prism!!.honor
+                            if (prism!!.honor + winH < 0) winH = -prism.honor
                             winH *= 3
-                            prism!!.addHonor(winH)
-                            var maxHonor = World.world.getExpLevel(prism!!.level + 1)!!.pvp
+                            prism.addHonor(winH)
+                            var maxHonor = World.world.getExpLevel(prism.level + 1)!!.pvp
                             if (maxHonor == -1)
-                                maxHonor = World.world.getExpLevel(prism!!.level)!!.pvp
+                                maxHonor = World.world.getExpLevel(prism.level)!!.pvp
                             var temporary = StringBuilder()
                             temporary.append("2;").append(i.getId()).append(";").append(i.getPacketsName()).append(";").append(i.getLvl()).append(";0;").append((if (i.isDead()) "1" else "0")).append(";")
-                            temporary.append(World.world.getExpLevel(prism!!.level)!!.pvp).append(";")
-                            temporary.append(prism!!.honor).append(";")
+                            temporary.append(World.world.getExpLevel(prism.level)!!.pvp).append(";")
+                            temporary.append(prism.honor).append(";")
                             temporary.append(maxHonor).append(";")
                             temporary.append(winH).append(";")
-                            temporary.append(prism!!.level).append(";")
+                            temporary.append(prism.level).append(";")
                             temporary.append("0;0;;0;0;0;0;0|")
                             gains.put(i.getId(), temporary)
                         }
@@ -6322,17 +6322,17 @@ class Fight {
                         } else {
                             var prism = i.getPrism()
                             if (prism!!.honor + winH < 0)
-                                winH = -prism!!.honor
-                            var maxHonor = World.world.getExpLevel(prism!!.level + 1)!!.pvp
+                                winH = -prism.honor
+                            var maxHonor = World.world.getExpLevel(prism.level + 1)!!.pvp
                             if (maxHonor == -1)
-                                maxHonor = World.world.getExpLevel(prism!!.level)!!.pvp
-                            prism!!.addHonor(winH)
+                                maxHonor = World.world.getExpLevel(prism.level)!!.pvp
+                            prism.addHonor(winH)
                             packet.append("0;").append(i.getId()).append(";").append(i.getPacketsName()).append(";").append(i.getLvl()).append(";0;").append((if (i.isDead()) "1" else "0")).append(";")
-                            packet.append(World.world.getExpLevel(prism!!.level)!!.pvp).append(";")
-                            packet.append(prism!!.honor).append(";")
+                            packet.append(World.world.getExpLevel(prism.level)!!.pvp).append(";")
+                            packet.append(prism.honor).append(";")
                             packet.append(maxHonor).append(";")
                             packet.append(winH).append(";")
-                            packet.append(prism!!.level).append(";")
+                            packet.append(prism.level).append(";")
                             packet.append("0;0;;0;0;0;0;0|")
                         }
                     }
@@ -6374,12 +6374,12 @@ class Fight {
 
             if (Collector.getCollectorByMapId(getMap().getId()) != null && getType() == Constant.FIGHT_TYPE_PVM) {
                 var collector = Collector.getCollectorByMapId(getMap().getId())!!
-                var winxp = FormuleOfficiel.getXp(collector!!, winners, totalXP, nbbonus.toByte(), (if (getMobGroup() != null) getMobGroup().getStarBonus() else 0), challXp, lvlMax, lvlMin, lvlLoosers, lvlWinners) / 10
-                var winkamas = Math.floor(Formulas.getKamasWinPerco(kamas!!.first!!, kamas!!.second!!).toDouble()).toLong()
-                collector!!.xp = collector!!.xp + winxp
-                collector!!.kamas = collector!!.kamas + winkamas
+                var winxp = FormuleOfficiel.getXp(collector, winners, totalXP, nbbonus.toByte(), (if (getMobGroup() != null) getMobGroup().getStarBonus() else 0), challXp, lvlMax, lvlMin, lvlLoosers, lvlWinners) / 10
+                var winkamas = Math.floor(Formulas.getKamasWinPerco(kamas!!.first!!, kamas.second!!).toDouble()).toLong()
+                collector.xp = collector.xp + winxp
+                collector.kamas = collector.kamas + winkamas
                 var guild = World.world.getGuild(collector.guildId)
-                packet.append("5;").append(collector.id).append(";").append(collector.getFullName()).append(";").append(World.world.getGuild(collector.guildId)!!.lvl).append(";0;")
+                packet.append("5;").append(collector.id).append(";").append(collector.getFullName()).append(";").append(World.world.getGuild(collector.guildId).lvl).append(";0;")
                 packet.append(guild.lvl).append(";")
                 packet.append(guild.xp).append(";")
                 packet.append("0").append(";")
@@ -6474,7 +6474,7 @@ class Fight {
                         if (drops.length > 0) drops += ","
                         drops += entry.key.toString() + "~" + entry.value
                         var newObj = World.world.getObjTemplate(objectTemplate.getId())!!.createNewItemWithoutDuplication(collector.objects.values, entry.value, false)
-                        if (newObj != null && collector.objects.get(newObj!!.getGuid()) == null) {
+                        if (newObj != null && collector.objects.get(newObj.getGuid()) == null) {
                             if (collector.addObjet(newObj))
                                 World.world.addGameObject(newObj,true)
                         }
@@ -6527,7 +6527,7 @@ class Fight {
             }
             k++
         }
-        TEAM1.set(p + 1, invok!!)
+        TEAM1.set(p + 1, invok)
         return TEAM1
     }
 

@@ -44,13 +44,13 @@ class ComteHarebourgMechanic : AbstractInvulnerableBossMechanic() {
         val round = Math.max(1, context.getFight().getTurnTotal())
         if ((round and 1) == 1) {
             val destinationId = FrigostTemporalGeometry.rotateAround(context.getFight().getMap(),
-                target!!.getCell()!!.getId(), caster.getCell()!!.getId(), 180)
+                target.getCell()!!.getId(), caster.getCell()!!.getId(), 180)
             moveIfFree(context, caster, destinationId)
             return 0
         }
 
         val bossDestinationId = FrigostTemporalGeometry.rotateAround(context.getFight().getMap(),
-            caster.getCell()!!.getId(), target!!.getCell()!!.getId(), 180)
+            caster.getCell()!!.getId(), target.getCell()!!.getId(), 180)
         val destination = context.getFight().getMap().getCase(bossDestinationId)
         if (destination != null && destination.getFirstFighter() != null
             && destination.getFirstFighter()!!.getPlayer() != null

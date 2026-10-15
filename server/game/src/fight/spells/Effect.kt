@@ -454,7 +454,7 @@ open class Effect {
                             if (damageDone < 1) {
                                 return@loop
                             }
-                            val taux = if (caster!!.player == null) 1 else 2
+                            val taux = if (caster.player == null) 1 else 2
                             var gain = damageDone / taux
                             var max = 0
                             val stat = toApply.effectID
@@ -571,7 +571,7 @@ open class Effect {
         if (cell!!.isWalkable(true) && !fight.isOccuped(cell!!.getId()))//Si la casilla es toma, vaviterse que los jugadores se montent encima *-*
         {
             val fromCellId = caster!!.cell!!.getId()
-            caster!!.cell!!.getFighters()!!.clear()
+            caster!!.cell!!.getFighters().clear()
             caster!!.setCell(cell)
             caster!!.cell!!.addFighter(caster!!)
             this.sendClientAction(fight, caster!!.id, caster!!.id, cell!!.getId(), this.effectID)
@@ -651,9 +651,9 @@ open class Effect {
                 }
             }
             a = args1 - a
-            newCellId = PathFinding.newCaseAfterPush(fight, cell!!, target.cell!!, a)
+            newCellId = PathFinding.newCaseAfterPush(fight, cell, target.cell!!, a)
 
-            val dir = PathFinding.getDirBetweenTwoCase(cell!!.getId(), target.cell!!.getId(), fight.getMap(), true)
+            val dir = PathFinding.getDirBetweenTwoCase(cell.getId(), target.cell!!.getId(), fight.getMap(), true)
             val nextCase = fight.getMap().getCase(PathFinding.GetCaseIDFromDirrection(target.cell!!.getId(), dir, fight.getMap(), true))
 
             if (!demonisNoCollisionDamage && nextCase != null && nextCase.getFirstFighter() != null) {
@@ -679,8 +679,8 @@ open class Effect {
                 return
         }
 
-        target.cell!!.getFighters()!!.clear()
-        target.cell = fight.getMap()!!.getCase(newCellId)!!
+        target.cell!!.getFighters().clear()
+        target.cell = fight.getMap().getCase(newCellId)!!
         target.cell!!.addFighter(target)
 
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 5, caster!!.id.toString() + "", target.id.toString() + "," + newCellId)
@@ -725,8 +725,8 @@ open class Effect {
         }
 
         val fromCellId = target.cell!!.getId()
-        target.cell!!.getFighters()!!.clear()
-        target.cell = fight.getMap()!!.getCase(newCellID)!!
+        target.cell!!.getFighters().clear()
+        target.cell = fight.getMap().getCase(newCellID)!!
         target.cell!!.addFighter(target)
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 5, caster!!.id.toString() + "", target.id.toString() + "," + newCellID)
         FrigostRuntime.INSTANCE.onForcedMoveResolved(
@@ -761,7 +761,7 @@ open class Effect {
         val destination = fight.getMap().getCase(newCellId)
         if (destination == null || destination.getFirstFighter() != null)
             return
-        caster!!.cell!!.getFighters()!!.clear()
+        caster!!.cell!!.getFighters().clear()
         caster!!.cell = destination
         caster!!.cell!!.addFighter(caster!!)
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 423, caster!!.id.toString() + "", caster!!.id.toString() + "," + newCellId)
@@ -808,8 +808,8 @@ open class Effect {
         }
 
         //se quita los personajes de casillas
-        target.cell!!.getFighters()!!.clear()
-        caster!!.cell!!.getFighters()!!.clear()
+        target.cell!!.getFighters().clear()
+        caster!!.cell!!.getFighters().clear()
         //se retiene las casillas
         val exTarget = target.cell
         val exCaster = caster!!.cell
@@ -822,8 +822,8 @@ open class Effect {
         target.cell!!.addFighter(target)
         caster!!.cell!!.addFighter(caster!!)
 
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, caster!!.id.toString() + "", target.id.toString() + "," + exCaster!!.getId())
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, caster!!.id.toString() + "", caster!!.id.toString() + "," + exTarget!!.getId())
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, caster!!.id.toString() + "", target.id.toString() + "," + exCaster.getId())
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, caster!!.id.toString() + "", caster!!.id.toString() + "," + exTarget.getId())
         FrigostRuntime.INSTANCE.onForcedMoveResolved(
                 fight, caster!!, target, targetFromCellId, target.cell!!.getId(), this.effectID, spellID)
         FrigostRuntime.INSTANCE.onForcedMoveResolved(
@@ -853,7 +853,7 @@ open class Effect {
         if (target.haveState(6)) return//Estabilización
 
         //se quita el llevado de su casilla
-        target.cell!!.getFighters()!!.clear()
+        target.cell!!.getFighters().clear()
         //se lui definida su nueva casilla
         target.cell = caster!!.cell
 
@@ -874,7 +874,7 @@ open class Effect {
     // Jeter
     private fun applyEffect_51(fight: Fight) {
         //Si casilla no libre
-        if (!cell!!.isWalkable(true) || cell!!.getFighters()!!.size > 0) return
+        if (!cell!!.isWalkable(true) || cell!!.getFighters().size > 0) return
         val target = caster!!.isHolding ?: return
         val fromCellId = target.cell!!.getId()
 
@@ -1475,8 +1475,8 @@ open class Effect {
         if (caster!!.player == null) return
 
         if (target.player != null) {
-            target.player!!.addKamas(-kamas.toLong())!!
-            if (target.player!!.kamas!! < 0)
+            target.player!!.addKamas(-kamas.toLong())
+            if (target.player!!.kamas < 0)
                 target.player!!.kamas = 0
         } else {
             if (target.mob != null) {
@@ -1528,7 +1528,7 @@ open class Effect {
         }
         if (spellID == 686) {
             if (target.player != null
-                    && target.player!!.sexe!! == 1
+                    && target.player!!.sexe == 1
                     || target.mob != null
                     && target.mob!!.template.id == 547)
                 id = 8011
@@ -1577,7 +1577,7 @@ open class Effect {
     // Doble/Clone
     private fun applyEffect_180(fight: Fight) {
         val cell = this.cell!!.getId()
-        if (!this.cell!!.getFighters()!!.isEmpty())
+        if (!this.cell!!.getFighters().isEmpty())
             return
 
         val id = fight.nextLowerFighterGuid
@@ -1590,7 +1590,7 @@ open class Effect {
         fighter.setInvocator(caster)
 
         fight.getMap().getCase(cell)!!.addFighter(fighter)
-        fighter.cell = fight.getMap()!!.getCase(cell)!!
+        fighter.cell = fight.getMap().getCase(cell)!!
 
         fight.getOrderPlaying().add((fight.getOrderPlaying().indexOf(caster) + 1), fighter)
         fight.addFighterInTeam(fighter, caster!!.team)
@@ -1658,7 +1658,7 @@ open class Effect {
                 MG = monster.getRandomGrade()
                 if (MG == null) return
             }
-            MG = MG!!.getCopy()
+            MG = MG.getCopy()
         } catch (e1: Exception) {
             e1.printStackTrace()
         }
@@ -1699,7 +1699,7 @@ open class Effect {
 
         F.setInvocator(caster)
         fight.getMap().getCase(cell)!!.addFighter(F)
-        F.cell = fight.getMap()!!.getCase(cell)!!
+        F.cell = fight.getMap().getCase(cell)!!
         F.fullPdv()
         fight.getOrderPlaying().add((fight.getOrderPlaying().indexOf(caster) + 1), F)
         fight.addFighterInTeam(F, caster!!.team)
@@ -1761,7 +1761,7 @@ open class Effect {
         fighter.setInvocator(this.caster)
 
         fight.getMap().getCase(this.cell!!.getId())!!.addFighter(fighter)
-        fighter.cell = fight.getMap()!!.getCase(this.cell!!.getId())!!
+        fighter.cell = fight.getMap().getCase(this.cell!!.getId())!!
         fight.addFighterInTeam(fighter, this.caster!!.team)
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 181, this.caster!!.id.toString() + "", fighter.getGmPacket('+', true).substring(3), this.effectID)
         FrigostRuntime.INSTANCE.onSummonCreated(fight, fighter, this.caster!!)
@@ -1997,8 +1997,8 @@ open class Effect {
         val cell1 = sacrified.cell
         val cell2 = target.cell
 
-        sacrified.cell!!.getFighters()!!.clear()
-        target.cell!!.getFighters()!!.clear()
+        sacrified.cell!!.getFighters().clear()
+        target.cell!!.getFighters().clear()
         sacrified.cell = cell2
         sacrified.cell!!.addFighter(sacrified)
         target.cell = cell1
@@ -2020,7 +2020,7 @@ open class Effect {
         for (fighter in fight.getDeadList().values) {
             if (!fighter.hasLeft() && fighter.team == caster!!.team) {
                 if (fighter.player != null) {
-                    if (fighter.player!!.isInvocControlable!!) {
+                    if (fighter.player!!.isInvocControlable) {
                         lastinvo = fighter
                     } else {
                         lastplayer = fighter
@@ -2028,7 +2028,7 @@ open class Effect {
                 } else {
                     val invocator = fighter.invocator
 
-                    if (!(invocator!!.isInvocation() || invocator!!.isControllable()))
+                    if (!(invocator!!.isInvocation() || invocator.isControllable()))
                         lastinvo = fighter
                 }
             }
@@ -2077,14 +2077,14 @@ open class Effect {
         //Se calcula el orientación entra los 2 casillas
         val dir = PathFinding.getDirBetweenTwoCase(ccase!!.getId(), cell!!.getId(), fight.getMap(), true)
         //Se calcula el id de la casilla a lado del lanzador en la dirección obtenue
-        val tcellID = PathFinding.GetCaseIDFromDirrection(ccase!!.getId(), dir, fight.getMap(), true)
+        val tcellID = PathFinding.GetCaseIDFromDirrection(ccase.getId(), dir, fight.getMap(), true)
         //se toma la casilla corespondante
         val tcase = fight.getMap().getCase(tcellID)
 
         if (tcase == null)
             return
         //Si no y a nadie sobria la casilla, se para
-        if (tcase.getFighters()!!.isEmpty())
+        if (tcase.getFighters().isEmpty())
             return
         //Se toma el Luchador ciblé
         val target = tcase.getFirstFighter()!!
@@ -2107,12 +2107,12 @@ open class Effect {
             if (limite > 50)
                 return
         }
-        val newCell = PathFinding.checkIfCanPushEntity(fight, ccase!!.getId(), cell!!.getId(), dir)
+        val newCell = PathFinding.checkIfCanPushEntity(fight, ccase.getId(), cell!!.getId(), dir)
 
         if (newCell != null)
             cell = newCell
 
-        target.cell!!.getFighters()!!.clear()
+        target.cell!!.getFighters().clear()
         target.setCell(cell)
         target.cell!!.addFighter(target)
 
@@ -2378,9 +2378,9 @@ open class Effect {
                 val rSBuff = target.getBuff(EffectConstant.EFFECTID_RETURNSPELL)
                 if (rSBuff!!.args2 >= this.gradeSpell) {
                     // Se rajoute la notion de suerte de renvoi
-                    if (rSBuff!!.args3 != 0 && rSBuff!!.args3 != 100) {
+                    if (rSBuff.args3 != 0 && rSBuff.args3 != 100) {
                         val jet = Formulas.getRandomValue(0, 99)
-                        if (jet >= rSBuff!!.args3)
+                        if (jet >= rSBuff.args3)
                             return target
                     }
                     //el lanzador se convierte así que la objetivo
@@ -2407,8 +2407,8 @@ open class Effect {
                 return
 
             this.effectID = 5
-            this.chanceToLaunch = buff!!.args1
-            this.args1 = buff!!.args2
+            this.chanceToLaunch = buff.args1
+            this.args1 = buff.args2
         }
 
 
@@ -2603,7 +2603,7 @@ open class Effect {
 
         // Si él no es en un red
         if (!isPushing) {
-            Trap.doTraps(fight, fighter!!)
+            Trap.doTraps(fight, fighter)
             return
         }
 
@@ -2611,7 +2611,7 @@ open class Effect {
         fight.setTraped(true)
 
         TimerWaiter.addNext(Runnable {
-            Trap.doTraps(fight, fighter!!)
+            Trap.doTraps(fight, fighter)
             fight.removeTraped()
         }, time.toLong(), TimeUnit.MILLISECONDS)
     }
@@ -2684,7 +2684,7 @@ open class Effect {
                     val EA = EffectApplication(SE)
                     AllImpactedFighter.add(EA)
                 } else {
-                    if (!ImpactedFighterForThisEffect!!.isEmpty()) {
+                    if (!ImpactedFighterForThisEffect.isEmpty()) {
                         val EA = EffectApplication(SE)
                         for (cible in ImpactedFighterForThisEffect) {
                             EA.addTarget(cible)
@@ -2761,7 +2761,7 @@ open class Effect {
             effect.applyEffectOnTarget(fight, target, damage)
             if (target.pdv <= 0 && !target.isDead()) {
                 target.pdv = 0
-                fight.onFighterDie(target, caster!!)
+                fight.onFighterDie(target, caster)
             }
         }
 
@@ -2792,7 +2792,7 @@ open class Effect {
             effect.applyEffectOnTarget(fight, target, value)
             if (target.pdv <= 0 && !target.isDead()) {
                 target.pdv = 0
-                fight.onFighterDie(target, caster!!)
+                fight.onFighterDie(target, caster)
             }
         }
 
@@ -2817,8 +2817,8 @@ open class Effect {
                     && PathFinding.getDistanceBetween(fight.getMap(), center.id, target.cell!!.getId()) <= radius)
                 target.unHide(spellId)
             for (trap in fight.getAllTrapsinAera(center.id, "C" + ('a' + radius))) {
-                trap.setIsUnHide(caster!!)
-                trap.appear(caster!!)
+                trap.setIsUnHide(caster)
+                trap.appear(caster)
             }
         }
 

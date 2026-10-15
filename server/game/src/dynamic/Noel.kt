@@ -33,7 +33,7 @@ object Noel {
         }
         val obj = World.world.getObjTemplate(template)!!.createNewItem(1, false, 0)
         if (player.addObjet(obj!!, true))
-            World.world.addGameObject(obj!!, true)
+            World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_Ow_PACKET(player)
         SocketManager.GAME_SEND_Im_PACKET(player, "021;1~$template")
     }
@@ -51,7 +51,7 @@ object Noel {
         }
         val obj = World.world.getObjTemplate(template)!!.createNewItem(1, false, 0)
         if (player.addObjet(obj!!, true))
-            World.world.addGameObject(obj!!, true)
+            World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_Ow_PACKET(player)
         SocketManager.GAME_SEND_Im_PACKET(player, "021;1~$template")
     }
@@ -69,7 +69,7 @@ object Noel {
         }
         val obj = World.world.getObjTemplate(template)!!.createNewItem(1, false, 0)
         if (player.addObjet(obj!!, true))
-            World.world.addGameObject(obj!!, true)
+            World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_Ow_PACKET(player)
         SocketManager.GAME_SEND_Im_PACKET(player, "021;1~$template")
     }
@@ -87,7 +87,7 @@ object Noel {
         }
         val obj = World.world.getObjTemplate(template)!!.createNewItem(1, false, 0)
         if (player.addObjet(obj!!, true))
-            World.world.addGameObject(obj!!, true)
+            World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_Ow_PACKET(player)
         SocketManager.GAME_SEND_Im_PACKET(player, "021;1~$template")
     }
@@ -105,7 +105,7 @@ object Noel {
         }
         val obj = World.world.getObjTemplate(template)!!.createNewItem(1, false, 0)
         if (player.addObjet(obj!!, true))
-            World.world.addGameObject(obj!!, true)
+            World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_Ow_PACKET(player)
         SocketManager.GAME_SEND_Im_PACKET(player, "021;1~$template")
     }

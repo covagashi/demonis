@@ -50,7 +50,7 @@ object GladiaLegacyShop {
         if (template == 11781) {
             val pet = game.world.World.world.getPets(template)
             `object`.setStats(t.generateNewStatsFromTemplate(pet!!.getJet(), false, 0))
-            `object`.getTxtStat().putAll(pet!!.generateNewtxtStatsForPets())
+            `object`.getTxtStat().putAll(pet.generateNewtxtStatsForPets())
         } else `object`.setStats(t.generateNewStatsFromTemplate(t.getStrTemplate(), true, 0))
         return `object`
     }

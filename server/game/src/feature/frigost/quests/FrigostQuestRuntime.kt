@@ -96,7 +96,7 @@ class FrigostQuestRuntime @Throws(Exception::class) private constructor(
                     val p = owner.player
                     try {
                         synchronized(p!!) {
-                            if (!QuestPersistenceFence.unsafe(p!!.getId())) {
+                            if (!QuestPersistenceFence.unsafe(p.getId())) {
                                 val selected = QuestCompanionSelection.selected(r.catalog.companions, inventory(p))
                                 if (selected != null) QuestCompanionCombat.spawn(fight, owner, selected as QuestCompanionProfile.Definition)
                             }
@@ -402,8 +402,8 @@ class FrigostQuestRuntime @Throws(Exception::class) private constructor(
     }
 
     private fun scope(p: Player, d: QuestCatalog.Dialogue) {
-        if (!actor(p) || p.fight != null || !p.getIsCraftingType().isEmpty() || p.getCurMap() == null || p.getCurMap().id.toInt() != d.map || p.getExchangeAction() == null || p.getExchangeAction()!!.type != ExchangeAction.TALKING_WITH) throw IllegalStateException("Dialogue context required")
-        val value = p.getExchangeAction()!!.value; if (value !is Int) throw IllegalStateException("Invalid NPC context")
+        if (!actor(p) || p.fight != null || !p.getIsCraftingType().isEmpty() || p.getCurMap() == null || p.getCurMap().id.toInt() != d.map || p.getExchangeAction() == null || p.getExchangeAction().type != ExchangeAction.TALKING_WITH) throw IllegalStateException("Dialogue context required")
+        val value = p.getExchangeAction().value; if (value !is Int) throw IllegalStateException("Invalid NPC context")
         val npc = p.getCurMap().getNpc(value); if (npc == null || npc.template.id != d.npc) throw IllegalStateException("Wrong NPC")
     }
 

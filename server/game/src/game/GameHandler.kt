@@ -52,7 +52,7 @@ class GameHandler : IoHandler {
                 if (Logging.USE_LOG)
                     Logging.getInstance().write("Error", "packet error to decrypt -" + arg1 + " - " + e.message + " - " + (if (client.getSession() == null) "No session" else client.getSession().getId()) + " - " + (if (client.getPlayer() == null) "" else client.getPlayer().getName()))
             }
-            if (packet != null) packet = packet!!.replace("\n", "")
+            if (packet != null) packet = packet.replace("\n", "")
             else packet = arg1 as String?
         }
 
@@ -91,7 +91,7 @@ class GameHandler : IoHandler {
             if (Logging.USE_LOG) {
                 var packet = arg1 as String?
                 if (Config.INSTANCE.ENCRYPT_PACKET && !packet!!.startsWith("AT") && !packet.startsWith("HG"))
-                    packet = World.world.getCryptManager().decryptMessage(packet, client.getPreparedKeys())!!.replace("\n", "")
+                    packet = World.world.getCryptManager().decryptMessage(packet, client.getPreparedKeys()).replace("\n", "")
                 if (packet!!.startsWith("am") || packet.startsWith("GDM") || packet.startsWith("ASK") || packet.startsWith("AB")) {
                     //if(packet.length() > 16) {
                     //World.world.logger.trace((client.getPlayer() == null ? "" : client.getPlayer().getName()) + " --> " + packet.substring(0, 15) + "...");

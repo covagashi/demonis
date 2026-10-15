@@ -478,9 +478,9 @@ class PathFinding {
                         return "stop:$lastPos"
                     val cell = map.getCase(dirCaseID)
                     if (map.getId().toInt() == 2019) {
-                        if (cell!!.getId() == 297 && ((cell!!.getPlayers() != null && cell!!.getPlayers().size > 0) || perso!!.getSexe() == 0))
+                        if (cell!!.getId() == 297 && ((cell.getPlayers() != null && cell.getPlayers().size > 0) || perso!!.getSexe() == 0))
                             return "stop:$oldPos"
-                        if (cell!!.getId() == 282 && ((cell!!.getPlayers() != null && cell!!.getPlayers().size > 0) || perso!!.getSexe() == 1))
+                        if (cell.getId() == 282 && ((cell.getPlayers() != null && cell.getPlayers().size > 0) || perso!!.getSexe() == 1))
                             return "stop:$oldPos"
                     }
                     if (cell!!.isWalkable(true, fight != null, targetCell)) {
@@ -730,7 +730,7 @@ class PathFinding {
                     if (getDistanceBetween(fight.getMap(), trap.cell.id, nextCell!!.getId()) <= trap.size.toInt())
                         b = true
                 }
-                if (map.getCase(nextCase) != null && map.getCase(nextCase)!!.isWalkable(true) && map.getCase(nextCase!!)!!.getFirstFighter() == null) {
+                if (map.getCase(nextCase) != null && map.getCase(nextCase)!!.isWalkable(true) && map.getCase(nextCase)!!.getFirstFighter() == null) {
                     id = nextCase
                     if (b) break
                 } else return -(value - a)
@@ -864,7 +864,7 @@ class PathFinding {
                 if (c === hd) {
                     if (!c.isWalkable(false) && bg != null || c.getFirstFighter() != null && bg != null) {
                         // Se busca la distancia entra
-                        val dis = getDistanceBetween(map, endCell, bg!!.getId())
+                        val dis = getDistanceBetween(map, endCell, bg.getId())
                         // Si la distancia es estrictamente inferior a 1000 y la casilla
                         // es transitable y que nadie
                         // se encuentra encima y que la casilla no es prohibida
@@ -878,7 +878,7 @@ class PathFinding {
                 } else if (c === bg) {
                     if (!c.isWalkable(false) && hd != null || c.getFirstFighter() != null && hd != null) {
                         // Se busca la distancia entra
-                        val dis = getDistanceBetween(map, endCell, hd!!.getId())
+                        val dis = getDistanceBetween(map, endCell, hd.getId())
                         // Si la distancia es estrictamente inferior a 1000 y la casilla
                         // es transitable y que nadie
                         // se encuentra encima y que la casilla no es prohibida
@@ -892,7 +892,7 @@ class PathFinding {
                 } else if (c === bd) {
                     if (!c.isWalkable(false) && hg != null || c.getFirstFighter() != null && hg != null) {
                         // Se busca la distancia entra
-                        val dis = getDistanceBetween(map, endCell, hg!!.getId())
+                        val dis = getDistanceBetween(map, endCell, hg.getId())
                         // Si la distancia es estrictamente inferior a 1000 y la casilla
                         // es transitable y que nadie
                         // se encuentra encima y que la casilla no es prohibida
@@ -906,7 +906,7 @@ class PathFinding {
                 } else if (c === hg) {
                     if (!c.isWalkable(false) && bd != null || c.getFirstFighter() != null && bd != null) {
                         // Se busca la distancia entra
-                        val dis = getDistanceBetween(map, endCell, bd!!.getId())
+                        val dis = getDistanceBetween(map, endCell, bd.getId())
                         // Si la distancia es estrictamente inferior a 1000 y la casilla
                         // es transitable y que nadie
                         // se encuentra encima y que la casilla no es prohibida
@@ -1183,7 +1183,7 @@ class PathFinding {
                 if (getOpositeDirection(perso) == d) {
                     val c = GetCaseIDFromDirrection(startCell, d, map, true)
                     if (map.getCase(c) == null) continue
-                    if (!map.getCase(c)!!.isWalkable(false) || map.getCase(c!!)!!.getFirstFighter() != null) {
+                    if (!map.getCase(c)!!.isWalkable(false) || map.getCase(c)!!.getFirstFighter() != null) {
                         val dis = getDistanceBetween(map, endCell, map.getCase(c)!!.getId())
                         if (dis < dist && !forbidens.contains(map.getCase(c)) && F.getCell() !== map.getCase(c)) {
                             // Se crea la distancia
@@ -1474,7 +1474,7 @@ class PathFinding {
                     continue
                 if (c === hd)//Arriba a la derecha.
                 {
-                    if (hd!!.getFirstFighter() == null && hd.blockLoS() == true) {
+                    if (hd.getFirstFighter() == null && hd.blockLoS() == true) {
                         val p = GetCaseIDFromDirrection(c.getId(), 'b', map, true)
                         if (map.getCase(p) == null)
                             continue
@@ -1527,7 +1527,7 @@ class PathFinding {
                     }
                 } else if (c === bg)//Abajo a la izquierda.
                 {
-                    if (bg!!.getFirstFighter() == null && bg.blockLoS() == true) {
+                    if (bg.getFirstFighter() == null && bg.blockLoS() == true) {
                         val p = GetCaseIDFromDirrection(c.getId(), 'f', map, true)
                         if (map.getCase(p) == null)
                             continue
@@ -1580,7 +1580,7 @@ class PathFinding {
                     }
                 } else if (c === hg)//Arriba a la izquierda.
                 {
-                    if (hg!!.getFirstFighter() == null && hg.blockLoS() == true) {
+                    if (hg.getFirstFighter() == null && hg.blockLoS() == true) {
                         val p = GetCaseIDFromDirrection(c.getId(), 'd', map, true)
                         if (map.getCase(p) == null)
                             continue
@@ -1600,7 +1600,7 @@ class PathFinding {
                     }
                 } else if (c === bd)//Arriba a la izquierda.
                 {
-                    if (bd!!.getFirstFighter() == null && bd.blockLoS() == true) {
+                    if (bd.getFirstFighter() == null && bd.blockLoS() == true) {
                         val p = GetCaseIDFromDirrection(c.getId(), 'h', map, true)
                         if (map.getCase(p) == null)
                             continue
@@ -1882,7 +1882,7 @@ class PathFinding {
 
             val b = getCoordByDir(dir)
             for (x2 in distance downTo 0) {
-                val CellId = getCaseByPos(mapI, (x + (b!![0] * x2)), (y + (b!![1] * x2)))
+                val CellId = getCaseByPos(mapI, (x + (b!![0] * x2)), (y + (b[1] * x2)))
                 val cell = mapI.getCase(CellId)
                 if (cell != null) {
                     // Java: ArrayList<Short>.contains(int) autoboxed Integer → always false → duplicates kept
@@ -2198,7 +2198,7 @@ class PathFinding {
                 stepNum++
                 val nearestCell = getNearestCellAround(map, curCase!!.getId(), dest, closeCells)
                 if (nearestCell == -1) {
-                    closeCells.add(curCase!!)
+                    closeCells.add(curCase)
                     if (curPath.size > 0) {
                         curPath.removeAt(curPath.size - 1)
                         if (curPath.size > 0)
@@ -2219,7 +2219,7 @@ class PathFinding {
                 {
                     curCase = map.getCase(nearestCell)
                     closeCells.add(curCase!!)
-                    curPath.add(curCase!!)
+                    curPath.add(curCase)
                 }
             }
 
@@ -2233,7 +2233,7 @@ class PathFinding {
                 stepNum++
                 val nearestCell = getNearestCellAround(map, curCase!!.getId(), dest, closeCells)
                 if (nearestCell == -1) {
-                    closeCells.add(curCase!!)
+                    closeCells.add(curCase)
                     if (curPath2.size > 0) {
                         curPath2.removeAt(curPath2.size - 1)
                         if (curPath2.size > 0)
@@ -2256,7 +2256,7 @@ class PathFinding {
                 {
                     curCase = map.getCase(nearestCell)
                     closeCells.add(curCase!!)
-                    curPath2.add(curCase!!)
+                    curPath2.add(curCase)
                 }
             }
 
@@ -2344,10 +2344,10 @@ class PathFinding {
 
             var startHeightModifier = if (startCellData!!.isLoS()) 1.5 else 0.0
             var endHeightModifier = if (endCellData!!.isLoS()) 1.5 else 0.0
-            startHeightModifier += if (startCellData!!.blockLoS()) 1.5 else 0.0
-            endHeightModifier += if (endCellData!!.blockLoS()) 1.5 else 0.0
-            startCoord.z = (startCellData!!.getHeight() + startHeightModifier).toInt()
-            endCoord.z = (endCellData!!.getHeight() + endHeightModifier).toInt()
+            startHeightModifier += if (startCellData.blockLoS()) 1.5 else 0.0
+            endHeightModifier += if (endCellData.blockLoS()) 1.5 else 0.0
+            startCoord.z = (startCellData.getHeight() + startHeightModifier).toInt()
+            endCoord.z = (endCellData.getHeight() + endHeightModifier).toInt()
 
             val heightDifference = (endCoord.z - startCoord.z).toDouble()
             val maxDistance = Math.max(Math.abs(startCoord.y - endCoord.y), Math.abs(startCoord.x - endCoord.x))
@@ -2425,8 +2425,8 @@ class PathFinding {
             }
             val cellHeight = cellData!!.getHeight()
 
-            val isBlocked = !(cellData!!.isEmpty() == null || (maxCoordDifference == 0 || (hasSpriteOnId || endCoord.x == x.toInt() && endCoord.y == y.toInt())))
-            if (cellData!!.isLoS() && cellData!!.isActivate() && (cellHeight <= coordRatio && !isBlocked)) {
+            val isBlocked = !(cellData.isEmpty() == null || (maxCoordDifference == 0 || (hasSpriteOnId || endCoord.x == x.toInt() && endCoord.y == y.toInt())))
+            if (cellData.isLoS() && cellData.isActivate() && (cellHeight <= coordRatio && !isBlocked)) {
                 return true
             }
 
@@ -2639,14 +2639,14 @@ class PathFinding {
             var actualCell = cell
 
             while (actualCell!!.getId() != endCell) {
-                actualCell = map.getCase(getCellArroundByDir(actualCell!!.getId(), direction, map))
+                actualCell = map.getCase(getCellArroundByDir(actualCell.getId(), direction, map))
                 if (!actualCell!!.getFighters().isEmpty()
-                        || !actualCell!!.isWalkable(true))
+                        || !actualCell.isWalkable(true))
                     return oldCell
 
                 for (trap in fight.getAllTraps()) {
 
-                    if (getDistanceBetween(fight.getMap(), trap.cell.id, actualCell!!.getId()) <= trap.size.toInt())
+                    if (getDistanceBetween(fight.getMap(), trap.cell.id, actualCell.getId()) <= trap.size.toInt())
                         return actualCell
                 }
 
@@ -2731,7 +2731,7 @@ class PathFinding {
         val cInicio = mapa.getCase(celdaInicio)
         val cDestino = mapa.getCase(celdaDestino)
         val difX = cDestino!!.getCoordX() - cInicio!!.getCoordX()
-        val difY = cDestino!!.getCoordY() - cInicio!!.getCoordY()
+        val difY = cDestino.getCoordY() - cInicio.getCoordY()
         if (Math.abs(difY) == Math.abs(difX) && celdaAnterior > 0) {
             return listaDirEntreDosCeldas2(mapa, celdaAnterior, celdaDestino, -1)
         } else if (Math.abs(difY) > Math.abs(difX)) {

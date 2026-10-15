@@ -61,14 +61,14 @@ object QuestCompanionSupport {
     fun nearestAlignedAllies(fight: Fight?, caster: Fighter?): List<Fighter> {
         val targets = ArrayList<Fighter>(); if (!caster(fight, caster)) return targets
         val c = caster!!
-        val cx = PathFinding.getCellXCoord(fight!!.getMap(), c.cell!!.id); val cy = PathFinding.getCellYCoord(fight!!.getMap(), c.cell!!.id)
+        val cx = PathFinding.getCellXCoord(fight!!.getMap(), c.cell!!.id); val cy = PathFinding.getCellYCoord(fight.getMap(), c.cell!!.id)
         val rays = TreeMap<Int, Fighter>()
-        for (f in fight!!.getFighters(3)) if (f !== c && live(fight, f) && f.team == c.team) {
-            val x = PathFinding.getCellXCoord(fight!!.getMap(), f.cell!!.id) - cx; val y = PathFinding.getCellYCoord(fight!!.getMap(), f.cell!!.id) - cy
+        for (f in fight.getFighters(3)) if (f !== c && live(fight, f) && f.team == c.team) {
+            val x = PathFinding.getCellXCoord(fight.getMap(), f.cell!!.id) - cx; val y = PathFinding.getCellYCoord(fight.getMap(), f.cell!!.id) - cy
             if ((x == 0) == (y == 0)) continue
             val ray = if (x == 0) (if (y < 0) 0 else 1) else (if (x < 0) 2 else 3)
             val previous = rays[ray]
-            if (previous == null || distance(fight!!, c, f) < distance(fight!!, c, previous) || distance(fight!!, c, f) == distance(fight!!, c, previous) && f.getId() < previous.getId()) rays[ray] = f
+            if (previous == null || distance(fight, c, f) < distance(fight, c, previous) || distance(fight, c, f) == distance(fight, c, previous) && f.getId() < previous.getId()) rays[ray] = f
         }
         targets.addAll(rays.values); return targets
     }

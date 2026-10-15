@@ -38,7 +38,7 @@ class PortalMechanicStateManager private constructor() {
         val state = state(fight, false) ?: return amount
         cleanup(fight!!, state)
         val value = state.finalHeal[caster.getId()]
-        if (!valid(value, fight!!)) return amount
+        if (!valid(value, fight)) return amount
         return Math.max(0, Math.round(amount * Math.max(0.0, 1.0 + value!!.value / 100.0)).toInt())
     }
 
@@ -144,8 +144,8 @@ class PortalMechanicStateManager private constructor() {
         val fight = target.getFight()
         val state = state(fight, false) ?: return damage
         cleanup(fight!!, state)
-        val resistance = value(state.pushResistance[target.getId()], fight!!)
-        val bonus = if (caster == null) 0 else value(state.pushDamageBonus[caster.getId()], fight!!)
+        val resistance = value(state.pushResistance[target.getId()], fight)
+        val bonus = if (caster == null) 0 else value(state.pushDamageBonus[caster.getId()], fight)
         return Math.max(0, damage + bonus - resistance)
     }
 
@@ -160,17 +160,17 @@ class PortalMechanicStateManager private constructor() {
         var result = result2.toDouble()
         if (caster != null) {
             val finalDamage = state.outgoingFinal[caster.getId()]
-            if (valid(finalDamage, fight!!)) result *= Math.max(0.0, 1.0 + finalDamage!!.value / 100.0)
+            if (valid(finalDamage, fight)) result *= Math.max(0.0, 1.0 + finalDamage!!.value / 100.0)
             if (isMelee(fight, caster, target)) {
                 val melee = state.meleeDamage[caster.getId()]
-                if (valid(melee, fight!!)) result *= Math.max(0.0, 1.0 + melee!!.value / 100.0)
+                if (valid(melee, fight)) result *= Math.max(0.0, 1.0 + melee!!.value / 100.0)
             }
         }
         val incoming = state.incomingMultiplier[target.getId()]
-        if (valid(incoming, fight!!)) result *= Math.max(0.0, incoming!!.value / 100.0)
+        if (valid(incoming, fight)) result *= Math.max(0.0, incoming!!.value / 100.0)
         if (caster != null && isMelee(fight, caster, target)) {
             val resist = state.meleeResistance[target.getId()]
-            if (valid(resist, fight!!)) result *= Math.max(0.0, 1.0 - resist!!.value / 100.0)
+            if (valid(resist, fight)) result *= Math.max(0.0, 1.0 - resist!!.value / 100.0)
         }
         val rage = rage(fight, target)
         for (i in 0 until rage) result *= 0.90
@@ -183,22 +183,22 @@ class PortalMechanicStateManager private constructor() {
         val state = state(fight, false) ?: return
         cleanup(fight!!, state)
 
-        val percent = value(state.healOnDamage[attacker.getId()], fight!!)
-        val prey = if (isPrey(fight, target)) value(state.preyHeal[target.getId()], fight!!) else 0
+        val percent = value(state.healOnDamage[attacker.getId()], fight)
+        val prey = if (isPrey(fight, target)) value(state.preyHeal[target.getId()], fight) else 0
         val totalPercent = Math.max(0, percent) + Math.max(0, prey)
         if (totalPercent > 0 && !attacker.isDead()) {
             var heal = Math.max(1, Math.round(appliedDamage * (totalPercent / 100.0)).toInt())
             heal = adjustHealing(attacker, heal)
-            EliotropePortalEffects.rawHeal(fight!!, attacker, attacker, 26037, heal)
+            EliotropePortalEffects.rawHeal(fight, attacker, attacker, 26037, heal)
         }
 
         val aboiementOwner = state.aboiementOwnerByTarget[target.getId()]
         if (aboiementOwner != null && target.haveState(4145) && hasLiveMarker(target, 26002, 4145)
                 && isMelee(fight, attacker, target)) {
             val owner = findFighter(fight, aboiementOwner)
-            OuginakPortalRuntime.removeTemporaryEffects(fight!!, target, 26002)
-            ModernStateProtocol.remove(fight!!, owner, target, 26002, 157)
-            ModernStateProtocol.remove(fight!!, owner, target, 26002, DofusDbFallbackCatalog.OUGINAK_ABOIEMENT_STATE)
+            OuginakPortalRuntime.removeTemporaryEffects(fight, target, 26002)
+            ModernStateProtocol.remove(fight, owner, target, 26002, 157)
+            ModernStateProtocol.remove(fight, owner, target, 26002, DofusDbFallbackCatalog.OUGINAK_ABOIEMENT_STATE)
             state.aboiementOwnerByTarget.remove(target.getId())
             if (owner != null && !owner.isDead()) OuginakRuntimeCatalog.addRage(fight, owner, 1)
         }

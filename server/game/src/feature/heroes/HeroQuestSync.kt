@@ -22,7 +22,7 @@ object HeroQuestSync {
     fun snapshot(p: Player): Map<Int, Boolean> {
         val result = HashMap<Int, Boolean>()
         for (q in ArrayList(p.getQuestPerso().values))
-            if (q.quest != null) result.put(q.quest!!.id, q.isFinish)
+            if (q.quest != null) result.put(q.quest.id, q.isFinish)
         return result
     }
 
@@ -34,7 +34,7 @@ object HeroQuestSync {
     private fun steps(p: Player): Map<Int, String> {
         val result = HashMap<Int, String>()
         for (q in ArrayList(p.getQuestPerso().values)) if (q.quest != null) {
-            val ids = q.getQuestStepString().javaSplit(";").toTypedArray(); Arrays.sort(ids); result.put(q.quest!!.id, ids.joinToString(";"))
+            val ids = q.getQuestStepString().javaSplit(";").toTypedArray(); Arrays.sort(ids); result.put(q.quest.id, ids.joinToString(";"))
         }
         return result
     }
@@ -43,13 +43,13 @@ object HeroQuestSync {
     fun perform(p: Player, packet: String, action: Runnable) {
         if (!p.getGameClient().isHeroQuestClient()) { action.run(); return }
         val npc: Int
-        try { npc = if (packet.startsWith("DC")) Integer.parseInt(packet.substring(2).trim()) else p.getExchangeAction()!!.value as Int }
+        try { npc = if (packet.startsWith("DC")) Integer.parseInt(packet.substring(2).trim()) else p.getExchangeAction().value as Int }
         catch (e: RuntimeException) { action.run(); return }
         val map = p.getCurMap().id.toInt(); val before = snapshot(p)
         val beforeSteps = steps(p)
         val oldQuests = ArrayList(p.getQuestPerso().values)
         action.run()
-        val completedDeleted = oldQuests.any { q -> q.quest != null && before[q.quest!!.id] == false && q.isFinish }
+        val completedDeleted = oldQuests.any { q -> q.quest != null && before[q.quest.id] == false && q.isFinish }
         val afterSteps = steps(p)
         val stepAdvanced = afterSteps.entries.any { e -> beforeSteps.containsKey(e.key) && beforeSteps[e.key] != e.value }
         if (!changed(before, snapshot(p)) && !completedDeleted && !stepAdvanced) return
@@ -58,7 +58,7 @@ object HeroQuestSync {
         for (quest in after.keys) if (!before.containsKey(quest)) ticket.started.add(quest)
         for (quest in before.keys) if ((before[quest] == false && after[quest] == true)
                 || (afterSteps.containsKey(quest) && beforeSteps[quest] != afterSteps[quest])) ticket.progressed.add(quest)
-        for (q in oldQuests) if (q.quest != null && before[q.quest!!.id] == false && q.isFinish) ticket.progressed.add(q.quest!!.id)
+        for (q in oldQuests) if (q.quest != null && before[q.quest.id] == false && q.isFinish) ticket.progressed.add(q.quest.id)
         synchronized(RECENT) {
             val queue = RECENT.getOrPut(p) { ArrayDeque() }
             queue.removeIf { t -> t.expires < System.currentTimeMillis() }

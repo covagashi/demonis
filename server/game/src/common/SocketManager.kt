@@ -214,7 +214,7 @@ class SocketManager {
         //String packet = perso.getAsPacket()
         var packet = perso.SetsPacket()
         if(packet!!.contains("|")) {
-            send(perso, packet)!!
+            send(perso, packet)
         }
     }
 
@@ -1762,7 +1762,7 @@ class SocketManager {
     fun GAME_SEND_GDF_PACKET_TO_MAP(map: GameMap, cell: GameCase) {
         var cellID = cell.getId()
         var `object` = cell.getObject()
-        var packet = "GDF|" + cellID + ";" + `object`!!.state.toString() + ";" + (if (`object`!!.isInteractive) "1" else "0")
+        var packet = "GDF|" + cellID + ";" + `object`!!.state.toString() + ";" + (if (`object`.isInteractive) "1" else "0")
         for (z in map.getPlayers())
             send(z, packet)
     }
@@ -1933,7 +1933,7 @@ class SocketManager {
             return
 
         var packet = StringBuilder("Rp")
-                .append(MP.map!!.id).append("|")
+                .append(MP.map.id).append("|")
                 .append(MP.owner).append(";")
                 .append(MP.price).append(";")
                 .append(MP.size).append(";")

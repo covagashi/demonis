@@ -16,7 +16,7 @@ class QuestPlayerData(dataSource: HikariDataSource) : AbstractDAO<QuestPlayer>(d
     }
 
     override fun update(qp: QuestPlayer): Boolean {
-        if (qp != null && qp.quest != null && feature.frigost.quests.FrigostQuestRuntime.managed(qp.quest!!.id)) return true
+        if (qp != null && qp.quest != null && feature.frigost.quests.FrigostQuestRuntime.managed(qp.quest.id)) return true
 
         val query = "UPDATE `world.entity.players.quests` SET `finish` = ?, `stepsValidation` = ? WHERE `id` = ?"
         try {
@@ -37,13 +37,13 @@ class QuestPlayerData(dataSource: HikariDataSource) : AbstractDAO<QuestPlayer>(d
     }
 
     fun update(questPlayer: QuestPlayer, player: Player) {
-        if (questPlayer != null && questPlayer.quest != null && feature.frigost.quests.FrigostQuestRuntime.managed(questPlayer.quest!!.id)) return
+        if (questPlayer != null && questPlayer.quest != null && feature.frigost.quests.FrigostQuestRuntime.managed(questPlayer.quest.id)) return
 
         val query = "UPDATE `world.entity.players.quests` SET `quest`= ?, `finish`= ?, `player` = ?, `stepsValidation` = ? WHERE `id` = ?"
         try {
             dataSource.connection.use { conn ->
                 conn.prepareStatement(query).use { p ->
-                    p.setInt(1, questPlayer!!.quest!!.id)
+                    p.setInt(1, questPlayer.quest!!.id)
                     p.setInt(2, if (questPlayer.isFinish) 1 else 0)
                     p.setInt(3, player.id)
                     p.setString(4, questPlayer.getQuestStepString())

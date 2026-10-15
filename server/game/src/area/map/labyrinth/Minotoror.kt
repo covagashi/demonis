@@ -68,7 +68,7 @@ object Minotoror {
     @JvmStatic
     fun ouvrirHaut(map: GameMap): Unit {
         closeAll();
-        when (map!!.id.toInt()) {
+        when (map.id.toInt()) {
             9555 -> { // 11º
                 openTimer(World.world.getMap(9574.toShort())!!, 51); // 6º
                 openTimer(World.world.getMap(9553.toShort())!!, 428); // 1ére
@@ -659,188 +659,188 @@ object Minotoror {
         var c4: GameCase? = null // alto
         when (map!!.id.toInt()) {
             9553 -> {
-                c1 = map!!.getCase(428);
-                c3 = map!!.getCase(288);
+                c1 = map.getCase(428);
+                c3 = map.getCase(288);
                 
             }
             9554 -> {
-                c1 = map!!.getCase(431);
-                c2 = map!!.getCase(306);
-                c4 = map!!.getCase(138);
+                c1 = map.getCase(431);
+                c2 = map.getCase(306);
+                c4 = map.getCase(138);
                 
             }
             9555 -> {
-                c1 = map!!.getCase(440);
-                c3 = map!!.getCase(332);
-                c4 = map!!.getCase(79);
+                c1 = map.getCase(440);
+                c3 = map.getCase(332);
+                c4 = map.getCase(79);
                 
             }
             9556 -> {
-                c1 = map!!.getCase(428);
-                c2 = map!!.getCase(306);
-                c3 = map!!.getCase(332);
-                c4 = map!!.getCase(64);
+                c1 = map.getCase(428);
+                c2 = map.getCase(306);
+                c3 = map.getCase(332);
+                c4 = map.getCase(64);
                 
             }
             9557 -> {
-                c1 = map!!.getCase(413);
-                c2 = map!!.getCase(306);
-                c3 = map!!.getCase(230);
-                c4 = map!!.getCase(51);
+                c1 = map.getCase(413);
+                c2 = map.getCase(306);
+                c3 = map.getCase(230);
+                c4 = map.getCase(51);
                 
             }
             9558 -> {
-                c1 = map!!.getCase(427);
-                c2 = map!!.getCase(277);
-                c3 = map!!.getCase(361);
-                c4 = map!!.getCase(77);
+                c1 = map.getCase(427);
+                c2 = map.getCase(277);
+                c3 = map.getCase(361);
+                c4 = map.getCase(77);
                 
             }
             9559 -> {
-                c1 = map!!.getCase(427);
-                c2 = map!!.getCase(277);
-                c4 = map!!.getCase(65);
+                c1 = map.getCase(427);
+                c2 = map.getCase(277);
+                c4 = map.getCase(65);
                 
             }
             9560 -> {
-                c1 = map!!.getCase(428);
-                c3 = map!!.getCase(302);
-                c4 = map!!.getCase(52);
+                c1 = map.getCase(428);
+                c3 = map.getCase(302);
+                c4 = map.getCase(52);
                 
             }
             9561 -> {
-                c1 = map!!.getCase(441);
-                c2 = map!!.getCase(306);
-                c3 = map!!.getCase(317);
-                c4 = map!!.getCase(80);
+                c1 = map.getCase(441);
+                c2 = map.getCase(306);
+                c3 = map.getCase(317);
+                c4 = map.getCase(80);
                 
             }
             9562 -> {
-                c1 = map!!.getCase(429);
-                c2 = map!!.getCase(320);
-                c3 = map!!.getCase(303);
-                c4 = map!!.getCase(52);
+                c1 = map.getCase(429);
+                c2 = map.getCase(320);
+                c3 = map.getCase(303);
+                c4 = map.getCase(52);
                 
             }
             9563 -> {
-                c1 = map!!.getCase(429);
-                c2 = map!!.getCase(292);
-                c3 = map!!.getCase(288);
-                c4 = map!!.getCase(52);
+                c1 = map.getCase(429);
+                c2 = map.getCase(292);
+                c3 = map.getCase(288);
+                c4 = map.getCase(52);
                 
             }
             9564 -> {
-                c1 = map!!.getCase(429);
-                c2 = map!!.getCase(335);
-                c3 = map!!.getCase(259);
+                c1 = map.getCase(429);
+                c2 = map.getCase(335);
+                c3 = map.getCase(259);
                 
             }
             9565 -> {
-                c1 = map!!.getCase(414);
-                c2 = map!!.getCase(262);
-                c4 = map!!.getCase(51);
+                c1 = map.getCase(414);
+                c2 = map.getCase(262);
+                c4 = map.getCase(51);
                 
             }
             9566 -> {
-                c3 = map!!.getCase(332);
-                c4 = map!!.getCase(51);
+                c3 = map.getCase(332);
+                c4 = map.getCase(51);
                 
             }
             9567 -> {
-                c2 = map!!.getCase(277);
-                c3 = map!!.getCase(346);
-                c4 = map!!.getCase(37);
+                c2 = map.getCase(277);
+                c3 = map.getCase(346);
+                c4 = map.getCase(37);
                 
             }
             9568 -> {
-                c2 = map!!.getCase(277);
-                c3 = map!!.getCase(346);
-                c4 = map!!.getCase(51);
+                c2 = map.getCase(277);
+                c3 = map.getCase(346);
+                c4 = map.getCase(51);
                 
             }
             9569 -> {
-                c2 = map!!.getCase(291);
-                c3 = map!!.getCase(317);
-                c4 = map!!.getCase(64);
+                c2 = map.getCase(291);
+                c3 = map.getCase(317);
+                c4 = map.getCase(64);
                 
             }
             9570 -> {
-                c2 = map!!.getCase(306);
-                c4 = map!!.getCase(51);
+                c2 = map.getCase(306);
+                c4 = map.getCase(51);
                 
             }
             9571 -> {
-                c1 = map!!.getCase(428);
-                c2 = map!!.getCase(277);
-                c3 = map!!.getCase(331);
+                c1 = map.getCase(428);
+                c2 = map.getCase(277);
+                c3 = map.getCase(331);
                 
             }
             9572 -> {
-                c1 = map!!.getCase(443);
-                c2 = map!!.getCase(263);
-                c3 = map!!.getCase(346);
+                c1 = map.getCase(443);
+                c2 = map.getCase(263);
+                c3 = map.getCase(346);
                 
             }
             9573 -> {
-                c1 = map!!.getCase(440);
-                c2 = map!!.getCase(219);
+                c1 = map.getCase(440);
+                c2 = map.getCase(219);
                 
             }
             9574 -> {
-                c1 = map!!.getCase(425);
-                c3 = map!!.getCase(273);
-                c4 = map!!.getCase(51);
+                c1 = map.getCase(425);
+                c3 = map.getCase(273);
+                c4 = map.getCase(51);
                 
             }
             9575 -> {
-                c1 = map!!.getCase(427);
-                c2 = map!!.getCase(335);
-                c3 = map!!.getCase(331);
-                c4 = map!!.getCase(94);
+                c1 = map.getCase(427);
+                c2 = map.getCase(335);
+                c3 = map.getCase(331);
+                c4 = map.getCase(94);
                 
             }
             9576 -> {
-                c1 = map!!.getCase(441);
-                c2 = map!!.getCase(306);
-                c3 = map!!.getCase(317);
-                c4 = map!!.getCase(67);
+                c1 = map.getCase(441);
+                c2 = map.getCase(306);
+                c3 = map.getCase(317);
+                c4 = map.getCase(67);
                 
             }
             9577 -> {
-                c1 = map!!.getCase(426);
-                c2 = map!!.getCase(364);
-                c3 = map!!.getCase(390);
-                c4 = map!!.getCase(50);
+                c1 = map.getCase(426);
+                c2 = map.getCase(364);
+                c3 = map.getCase(390);
+                c4 = map.getCase(50);
                 
             }
         }
 
         if (c1 != null) {
-            if (c1!!.isWalkable(false))
-                sendOpen(perso, c1!!.id);
+            if (c1.isWalkable(false))
+                sendOpen(perso, c1.id);
             else
-                sendClose(perso, c1!!.id);
+                sendClose(perso, c1.id);
         }
 
         if (c2 != null) {
-            if (c2!!.isWalkable(false))
-                sendOpen(perso, c2!!.id);
+            if (c2.isWalkable(false))
+                sendOpen(perso, c2.id);
             else
-                sendClose(perso, c2!!.id);
+                sendClose(perso, c2.id);
         }
 
         if (c3 != null) {
-            if (c3!!.isWalkable(false))
-                sendOpen(perso, c3!!.id);
+            if (c3.isWalkable(false))
+                sendOpen(perso, c3.id);
             else
-                sendClose(perso, c3!!.id);
+                sendClose(perso, c3.id);
         }
 
         if (c4 != null) {
-            if (c4!!.isWalkable(false))
-                sendOpen(perso, c4!!.id);
+            if (c4.isWalkable(false))
+                sendOpen(perso, c4.id);
             else
-                sendClose(perso, c4!!.id);
+                sendClose(perso, c4.id);
         }
     }
 

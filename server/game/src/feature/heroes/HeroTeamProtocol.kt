@@ -39,7 +39,7 @@ object HeroTeamProtocol {
     private fun fightKey(f: Fight): String { synchronized(FIGHTS) { return FIGHTS.getOrPut(f) { UUID.randomUUID().toString() } } }
 
     private fun actor(f: Fighter): Map<String, Any?> {
-        val name = if (f.player != null) f.player!!.getName()!! else if (f.mob != null) f.mob!!.template.getName() else f.packetsName
+        val name = if (f.player != null) f.player!!.getName() else if (f.mob != null) f.mob!!.template.getName() else f.packetsName
         return mapOf("id" to f.id, "name" to (if (name == null || name.isEmpty()) "Entidad " + f.id else name), "summon" to f.isInvocation, "dead" to f.isDead)
     }
 

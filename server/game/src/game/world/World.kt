@@ -920,7 +920,7 @@ class World {
                                     var dateactuelle = account.lastConnectionDate
                                     var datecreation = LocalDate.parse(account.creationDate!!)
                                     if(!dateactuelle.isEmpty()) {
-                                        var table = dateactuelle!!.javaSplit("~")
+                                        var table = dateactuelle.javaSplit("~")
                                         var lastConnection = LocalDate.parse(table[0] + "-" + table[1] + "-" + table[2])
                                         if (lastConnection.isBefore(UnUsedDate3)) {
                                             println("La cuenta " + account.name + " va a ser eliminado por llevar sin conectarse más de " + Constant.AUTO_CLEAN_MONTH + " mois :" + zonedDateTimeFromMysql + " / Última conexión al juego " + lastConnection)
@@ -938,7 +938,7 @@ class World {
                                 }
                             }
                         } else {
-                            println("Extrañamente no hay última conexión a la cuenta Web " + wA!!.name)
+                            println("Extrañamente no hay última conexión a la cuenta Web " + wA.name)
                         }
                     } else {
 
@@ -949,7 +949,7 @@ class World {
                             var dateactuelle = account.lastConnectionDate
                             var datecreation = LocalDate.parse(account.creationDate!!)
                             if(!dateactuelle.isEmpty()) {
-                                var table = dateactuelle!!.javaSplit("~")
+                                var table = dateactuelle.javaSplit("~")
                                 var lastConnection = LocalDate.parse(table[0] + "-" + table[1] + "-" + table[2])
                                 //println("Sin cuenta Web asociada a la cuenta " + account.name + " última conexión en juego " + lastConnection)
                                 if (lastConnection.isBefore(UnUsedDate3)) {
@@ -1332,7 +1332,7 @@ class World {
 
                 player.getGuild()!!.removeMember(player)
                 if(leader != null) {
-                    var toChange = leader!!.getGuildMember()
+                    var toChange = leader.getGuildMember()
                     toChange!!.setAllRights(1,(-1).toByte(),1,leader)
                 }
             } else {
@@ -1749,14 +1749,14 @@ class World {
     fun unloadPerso(g: Int) {
         var toRem = players.get(g)
         if (!toRem!!.getItems().isEmpty())
-            for (curObj in toRem!!.getItems().entries)
+            for (curObj in toRem.getItems().entries)
                 objects.remove(curObj.key)
     }
 
     fun SuppressPerso(g: Int) {
         var toRem = players.get(g)
         if (!toRem!!.getItems().isEmpty()) {
-            for (curObj in toRem!!.getItems().entries) {
+            for (curObj in toRem.getItems().entries) {
                 if(curObj.value.getTemplate().getType() == Constant.ITEM_TYPE_FAMILIER){
                     World.world.removePets(curObj.key)
                 }
@@ -1764,8 +1764,8 @@ class World {
             }
         }
 
-        if(!toRem!!.getStoreItems().isEmpty()){
-            for (curObj in toRem!!.getStoreItems().entries) {
+        if(!toRem.getStoreItems().isEmpty()){
+            for (curObj in toRem.getStoreItems().entries) {
                 World.world.removeGameObject(curObj.key)
             }
         }
@@ -2021,9 +2021,9 @@ fun getNextLineHdvId(): Int {
                             hasMeneur = true
                     }
 
-                    if(test!!.rank != 1 && test!!.rights == 1){
-                        test!!.setAllRights(test!!.rank, (test!!.getXpGive()).toByte(), 29694, test!!.player) //1 => Meneur (Todos derechos)
-                        println("Se resetean los derechos de "+test!!.player.getName()+" porque derecho 1 pero no es líder")
+                    if(test!!.rank != 1 && test.rights == 1){
+                        test.setAllRights(test.rank, (test.getXpGive()).toByte(), 29694, test.player) //1 => Meneur (Todos derechos)
+                        println("Se resetean los derechos de "+test.player.getName()+" porque derecho 1 pero no es líder")
                     }
 
 
@@ -2212,7 +2212,7 @@ fun getNextIDPrisme(): Int {
     }
 
     fun addPetsEntry(pets: PetEntry) {
-        PetsEntry.put(pets.objectId!!, pets)
+        PetsEntry.put(pets.objectId, pets)
     }
 
     fun getPetsEntry(guid: Long): PetEntry? {

@@ -110,7 +110,7 @@ class Player {
         for (t in World.world.getItemSet(5)!!.getItemTemplates()) {
             var obj = t.createNewItem(1, true,5)
             if (perso.addObjet(obj!!, true))
-                World.world.addGameObject(obj!!, true)
+                World.world.addGameObject(obj, true)
         }
         var template = World.world.getObjTemplate(10207)
         if(template != null) {
@@ -161,21 +161,21 @@ return (i2).toString()+ "|0"
     @JvmStatic
     fun ClonePerso(P: Player, id: Int, pdv: Int): Player {
         var stats: HashMap<Int, Int> = HashMap()
-        stats!!.put(EffectConstant.STATS_ADD_VITA, pdv)
-        stats!!.put(EffectConstant.STATS_ADD_FORC, P.getStats().getEffect(EffectConstant.STATS_ADD_FORC))
-        stats!!.put(EffectConstant.STATS_ADD_SAGE, P.getStats().getEffect(EffectConstant.STATS_ADD_SAGE))
-        stats!!.put(EffectConstant.STATS_ADD_INTE, P.getStats().getEffect(EffectConstant.STATS_ADD_INTE))
-        stats!!.put(EffectConstant.STATS_ADD_CHAN, P.getStats().getEffect(EffectConstant.STATS_ADD_CHAN))
-        stats!!.put(EffectConstant.STATS_ADD_AGIL, P.getStats().getEffect(EffectConstant.STATS_ADD_AGIL))
-        stats!!.put(EffectConstant.STATS_ADD_PA, P.getStats().getEffect(EffectConstant.STATS_ADD_PA))
-        stats!!.put(EffectConstant.STATS_ADD_PM, P.getStats().getEffect(EffectConstant.STATS_ADD_PM))
-        stats!!.put(EffectConstant.STATS_ADD_RP_NEU, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_NEU))
-        stats!!.put(EffectConstant.STATS_ADD_RP_TER, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_TER))
-        stats!!.put(EffectConstant.STATS_ADD_RP_FEU, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_FEU))
-        stats!!.put(EffectConstant.STATS_ADD_RP_EAU, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_EAU))
-        stats!!.put(EffectConstant.STATS_ADD_RP_AIR, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_AIR))
-        stats!!.put(EffectConstant.STATS_ADD_AFLEE, P.getStats().getEffect(EffectConstant.STATS_ADD_AFLEE))
-        stats!!.put(EffectConstant.STATS_ADD_MFLEE, P.getStats().getEffect(EffectConstant.STATS_ADD_MFLEE))
+        stats.put(EffectConstant.STATS_ADD_VITA, pdv)
+        stats.put(EffectConstant.STATS_ADD_FORC, P.getStats().getEffect(EffectConstant.STATS_ADD_FORC))
+        stats.put(EffectConstant.STATS_ADD_SAGE, P.getStats().getEffect(EffectConstant.STATS_ADD_SAGE))
+        stats.put(EffectConstant.STATS_ADD_INTE, P.getStats().getEffect(EffectConstant.STATS_ADD_INTE))
+        stats.put(EffectConstant.STATS_ADD_CHAN, P.getStats().getEffect(EffectConstant.STATS_ADD_CHAN))
+        stats.put(EffectConstant.STATS_ADD_AGIL, P.getStats().getEffect(EffectConstant.STATS_ADD_AGIL))
+        stats.put(EffectConstant.STATS_ADD_PA, P.getStats().getEffect(EffectConstant.STATS_ADD_PA))
+        stats.put(EffectConstant.STATS_ADD_PM, P.getStats().getEffect(EffectConstant.STATS_ADD_PM))
+        stats.put(EffectConstant.STATS_ADD_RP_NEU, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_NEU))
+        stats.put(EffectConstant.STATS_ADD_RP_TER, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_TER))
+        stats.put(EffectConstant.STATS_ADD_RP_FEU, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_FEU))
+        stats.put(EffectConstant.STATS_ADD_RP_EAU, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_EAU))
+        stats.put(EffectConstant.STATS_ADD_RP_AIR, P.getStats().getEffect(EffectConstant.STATS_ADD_RP_AIR))
+        stats.put(EffectConstant.STATS_ADD_AFLEE, P.getStats().getEffect(EffectConstant.STATS_ADD_AFLEE))
+        stats.put(EffectConstant.STATS_ADD_MFLEE, P.getStats().getEffect(EffectConstant.STATS_ADD_MFLEE))
         var showWings = 0
         var alvl = 0
         if ((P.get_align()).toInt() != 0 && P._showWings) {
@@ -951,7 +951,7 @@ return (i2).toString()+ "|0"
         }
 
         var force3 = (this.stats!!.get(EffectConstant.STATS_ADD_FORC) * tauxlvl) 
-        var intel3 =  (this!!.stats!!.get(EffectConstant.STATS_ADD_INTE) * tauxlvl) 
+        var intel3 =  (this.stats!!.get(EffectConstant.STATS_ADD_INTE) * tauxlvl) 
         var agili3 = (this.stats!!.get(EffectConstant.STATS_ADD_AGIL) * tauxlvl) 
         var sages3 =  (this.stats!!.get(EffectConstant.STATS_ADD_SAGE) * tauxlvl) 
         var chanc3 =  (this.stats!!.get(EffectConstant.STATS_ADD_CHAN) * tauxlvl) 
@@ -963,10 +963,10 @@ return (i2).toString()+ "|0"
         var agili = Math.round( agili3 + agili2 )
         var sages = Math.round( sages3 + sages2 )
         var chanc = Math.round( chanc3 + chanc2 )
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_FORC, -(this!!.stats!!.get(EffectConstant.STATS_ADD_FORC)))
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_INTE, -(this!!.stats!!.get(EffectConstant.STATS_ADD_INTE)))
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_AGIL, -(this!!.stats!!.get(EffectConstant.STATS_ADD_AGIL)))
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_SAGE, -(this!!.stats!!.get(EffectConstant.STATS_ADD_SAGE)))
+        this.stats!!.addOneStat(EffectConstant.STATS_ADD_FORC, -(this.stats!!.get(EffectConstant.STATS_ADD_FORC)))
+        this.stats!!.addOneStat(EffectConstant.STATS_ADD_INTE, -(this.stats!!.get(EffectConstant.STATS_ADD_INTE)))
+        this.stats!!.addOneStat(EffectConstant.STATS_ADD_AGIL, -(this.stats!!.get(EffectConstant.STATS_ADD_AGIL)))
+        this.stats!!.addOneStat(EffectConstant.STATS_ADD_SAGE, -(this.stats!!.get(EffectConstant.STATS_ADD_SAGE)))
         this.stats!!.addOneStat(EffectConstant.STATS_ADD_CHAN, -(this.stats!!.get(EffectConstant.STATS_ADD_CHAN)))
         this.stats!!.addOneStat(EffectConstant.STATS_ADD_FORC, force)
         this.stats!!.addOneStat(EffectConstant.STATS_ADD_INTE, intel)
@@ -1199,14 +1199,14 @@ return (i2).toString()+ "|0"
         }
         if (objTemplate == 0)
             return
-        if (getObjetByPos(Constant!!.ITEM_POS_ROLEPLAY_BUFF) != null) {
+        if (getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF) != null) {
             var guid = getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
         }
 
         var obj = (World.world.getObjTemplate(objTemplate)!!.createNewRoleplayBuff())!!
-        this.addObjet(obj, false)!!
+        this.addObjet(obj, false)
         World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
         SocketManager.GAME_SEND_Ow_PACKET(this)
@@ -1215,7 +1215,7 @@ return (i2).toString()+ "|0"
     }
 
     fun setBenediction(id: Int) {
-        if (getObjetByPos(Constant!!.ITEM_POS_BENEDICTION) != null) {
+        if (getObjetByPos(Constant.ITEM_POS_BENEDICTION) != null) {
             var guid = getObjetByPos(Constant.ITEM_POS_BENEDICTION)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
@@ -1235,7 +1235,7 @@ return (i2).toString()+ "|0"
         }
 
         var obj = (World.world.getObjTemplate(id)!!.createNewBenediction(turn))!!
-        this.addObjet(obj, false)!!
+        this.addObjet(obj, false)
         World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
         SocketManager.GAME_SEND_Ow_PACKET(this)
@@ -1257,14 +1257,14 @@ return (i2).toString()+ "|0"
             SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
             return
         }
-        if (getObjetByPos(Constant!!.ITEM_POS_MALEDICTION) != null) {
+        if (getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null) {
             var guid = getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
         }
 
         var obj = (World.world.getObjTemplate(objTemplate)!!.createNewMalediction())!!
-        this.addObjet(obj, false)!!
+        this.addObjet(obj, false)
         World.world.addGameObject(obj, true)
         if (this.getFight() != null) {
             SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
@@ -1277,7 +1277,7 @@ return (i2).toString()+ "|0"
     fun setMascotte(id: Int) {
         var currentFollower =getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)
         if(currentFollower!=null&&feature.frigost.quests.QuestFollowerTemplates.gfx(currentFollower.getTemplate().getId())>0)return
-        if (getObjetByPos(Constant!!.ITEM_POS_PNJ_SUIVEUR) != null) {
+        if (getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR) != null) {
             var guid = getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
@@ -1298,7 +1298,7 @@ return (i2).toString()+ "|0"
     }
 
     fun setCandy(id: Int) {
-        if (getObjetByPos(Constant!!.ITEM_POS_BONBON) != null) {
+        if (getObjetByPos(Constant.ITEM_POS_BONBON) != null) {
             var guid = getObjetByPos(Constant.ITEM_POS_BONBON)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
@@ -1317,7 +1317,7 @@ return (i2).toString()+ "|0"
         }
 
         var obj = (World.world.getObjTemplate(id)!!.createNewCandy(turn))!!
-        this.addObjet(obj, false)!!
+        this.addObjet(obj, false)
         World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_Ow_PACKET(this)
         SocketManager.GAME_SEND_STATS_PACKET(this)
@@ -1465,7 +1465,7 @@ return (i2).toString()+ "|0"
     }
 
     fun setCurrentPositionToOldPosition() {
-        this.curMap = World.world!!.getMap(this.oldMap)
+        this.curMap = World.world.getMap(this.oldMap)
         this.curCell = this.curMap!!.getCase(this.oldCell)
     }
 
@@ -2159,8 +2159,8 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             parseSpellsFullMorph(fullMorph.get("spells")!!)
         }
         setMorphId(morphid)
-        if (this.getObjetByPos(Constant!!.ITEM_POS_ARME) != null)
-            if (Constant.isIncarnationWeapon(this!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId()))
+        if (this.getObjetByPos(Constant.ITEM_POS_ARME) != null)
+            if (Constant.isIncarnationWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId()))
                 for (i in 0..this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!)
                     if (i == 10 || i == 20 || i == 30 || i == 40 || i == 50)
                         boostSpellIncarnation()
@@ -2170,7 +2170,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             SocketManager.GAME_SEND_SPELL_LIST(this)
         }
 
-        if (this.getObjetByPos(Constant!!.ITEM_POS_ARME) != null) {
+        if (this.getObjetByPos(Constant.ITEM_POS_ARME) != null) {
             if (Constant.isGladiatroolWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId())) {
                 this.useStats = false
                 this.donjon = fullMorph.get("donjon").equals("1")
@@ -2179,12 +2179,12 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                 if (fullMorph.get("vie") != null) {
                     try {
                         this.maxPdv = (fullMorph.get("vie"))!!.toInt()
-                        this.setPdv(this!!.getMaxPdv())
+                        this.setPdv(this.getMaxPdv())
                         this.pa = (fullMorph.get("pa"))!!.toInt()
                         this.pm = (fullMorph.get("pm"))!!.toInt()
-                        this.vitalite = (fullMorph!!.get("vitalite"))!!.toInt()
-                        this.sagesse = (fullMorph!!.get("sagesse"))!!.toInt()
-                        this.terre = (fullMorph!!.get("terre"))!!.toInt()
+                        this.vitalite = (fullMorph.get("vitalite"))!!.toInt()
+                        this.sagesse = (fullMorph.get("sagesse"))!!.toInt()
+                        this.terre = (fullMorph.get("terre"))!!.toInt()
                         this.feu = (fullMorph.get("feu"))!!.toInt()
                         this.eau = (fullMorph.get("eau"))!!.toInt()
                         this.air = (fullMorph.get("air"))!!.toInt()
@@ -2198,7 +2198,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                 }
             }
         }
-        if (this!!.fight == null) {
+        if (this.fight == null) {
             if (!Constant.isGladiatroolWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId())) {
                 SocketManager.GAME_SEND_STATS_PACKET(this)
             }
@@ -2254,7 +2254,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         packet.append("SL")
         var i = _sorts.values.iterator()
         while (i.hasNext()) {
-            var SS = (i.next())!!
+            var SS = (i.next())
             packet.append(SS.spellID).append("~").append(SS.level).append("~").append(_hashedPositionToHex(_sortsPlaces.get(SS.spellID))).append(";")
         }
         if(feature.gladiatrool.GladiaRuntime.boufteaCharge(this)!=null&&!_sorts.containsKey(30165))packet.append("30165~1~").append(_hashedPositionToHex(_sortsPlaces.get(30165))).append(";")
@@ -2302,7 +2302,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         // mémorisée nunca debe duplicar aquella de un hechizo ordinario.
         if(_sortsPlaces.get(30165)!=null&&_sortsPlaces.get(30165)!!.equals(Place))_sortsPlaces.remove(30165)
         for (key in _sorts.keys)
-            if (_sortsPlaces!!.get(key) != null)
+            if (_sortsPlaces.get(key) != null)
                 if (_sortsPlaces.get(key)!!.equals(Place))
                     _sortsPlaces.remove(key)
     }
@@ -2339,14 +2339,14 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         perso.append(this.getName()).append(";")
         perso.append(this.getLevel()).append(";")
         var gfx = this.gfxId
-        if (this.getObjetByPos(Constant!!.ITEM_POS_ROLEPLAY_BUFF) != null)
+        if (this.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF) != null)
             if (this.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getTemplate().getId() == 10681)
                 gfx = 8037
         perso.append(gfx).append(";")
         var color1 = this.getColor1()
         var color2 = this.getColor2()
         var color3 = this.getColor3()
-        if (this.getObjetByPos(Constant!!.ITEM_POS_MALEDICTION) != null)
+        if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null)
             if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getTemplate().getId() == 10838) {
                 color1 = 16342021
                 color2 = 16342021
@@ -2412,15 +2412,15 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                         SocketManager.GAME_SEND_OT_PACKET(account!!.gameClient!!, sm.template.id)
         }
 
-        SocketManager.GAME_SEND_ALIGNEMENT(client!!, _align.toInt())
-        SocketManager.GAME_SEND_ADD_CANAL(client!!, _canaux + "^" + (if (this.getGroupe() != null) "@" else ""))
+        SocketManager.GAME_SEND_ALIGNEMENT(client, _align.toInt())
+        SocketManager.GAME_SEND_ADD_CANAL(client, _canaux + "^" + (if (this.getGroupe() != null) "@" else ""))
         if (_guildMember != null)
             SocketManager.GAME_SEND_gS_PACKET(this, _guildMember!!)
-        SocketManager.GAME_SEND_ZONE_ALLIGN_STATUT(client!!)
+        SocketManager.GAME_SEND_ZONE_ALLIGN_STATUT(client)
         SocketManager.GAME_SEND_EMOTE_LIST(this, getCompiledEmote(this.emotes))
-        SocketManager.GAME_SEND_RESTRICTIONS(client!!)
+        SocketManager.GAME_SEND_RESTRICTIONS(client)
         SocketManager.GAME_SEND_Ow_PACKET(this)
-        SocketManager.GAME_SEND_SEE_FRIEND_CONNEXION(client!!, _showFriendConnection)
+        SocketManager.GAME_SEND_SEE_FRIEND_CONNEXION(client, _showFriendConnection)
         SocketManager.GAME_SEND_SPELL_LIST(this)
         this.account!!.sendOnline()
         //Mensajes de bienvenida
@@ -2542,9 +2542,9 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         var now = System.currentTimeMillis() / 1000
         var vote = true
         for (account in World.world.getAccounts()) {
-            if (account != null && account!!.lastVoteIP != null && !account!!.lastVoteIP.equals("", ignoreCase = true)) {
-                if (account!!.lastVoteIP.equals(IP, ignoreCase = true)) {
-                    if ((account!!.heureVote + 3600 * 3) > now) {
+            if (account != null && account.lastVoteIP != null && !account.lastVoteIP.equals("", ignoreCase = true)) {
+                if (account.lastVoteIP.equals(IP, ignoreCase = true)) {
+                    if ((account.heureVote + 3600 * 3) > now) {
                         vote = false
                         break
                     }
@@ -2572,18 +2572,18 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         var shortcutsPacket = this.parseInventoryShortcutsListPacket()
         if (shortcutsPacket.length > 0) {
             for (p in java.util.regex.Pattern.compile("\\|").split(shortcutsPacket)) {
-                client!!.send(p)
+                client.send(p)
             }
         }
         Database.getStatics().playerData!!.updateLogged(this.id, 1)
         this.verifEquiped()
-        if (this!!.needEndFight() == -1) {
-            SocketManager.GAME_SEND_MAPDATA(client!!, this.curMap!!.getId().toInt(), this.curMap!!.getDate(), this.curMap!!.key)
-            SocketManager!!.GAME_SEND_MAP_FIGHT_COUNT(client!!, this.getCurMap())
+        if (this.needEndFight() == -1) {
+            SocketManager.GAME_SEND_MAPDATA(client, this.curMap!!.getId().toInt(), this.curMap!!.getDate(), this.curMap!!.key)
+            SocketManager.GAME_SEND_MAP_FIGHT_COUNT(client, this.getCurMap())
             if (this.getFight() == null) this.curMap!!.addPlayer(this)
         } else {
             try {
-                client!!.parsePacket("GI")
+                client.parsePacket("GI")
             } catch (e: InterruptedException) {
                 e.printStackTrace()
             }
@@ -2604,13 +2604,13 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             var frigostWornTitle =feature.frigost.quests.QuestEquipment.displayedTitle(this)
             str.append(if (frigostWornTitle > 0) ("," + frigostWornTitle + ";") else ";")
             var gfx = gfxId
-            if (this.getObjetByPos(Constant!!.ITEM_POS_ROLEPLAY_BUFF) != null)
+            if (this.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF) != null)
                 if (this.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getTemplate().getId() == 10681)
                     gfx = 8037
             gfx=feature.frigost.quests.FrigostQuestRuntime.mapAppearance(this,gfx)
             str.append(gfx).append("^").append(_size) //gfxID^size
             str.append(feature.frigost.quests.FrigostQuestRuntime.escortAppearance(this))
-            if (this.getObjetByPos(Constant!!.ITEM_POS_PNJ_SUIVEUR) != null)
+            if (this.getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR) != null)
                 str.append(",").append(Constant.getItemIdByMascotteId(this.getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)!!.getTemplate().getId())).append("^100")
             str.append(";").append(this.getSexe()).append(";")
             str.append(_align).append(",")
@@ -2626,7 +2626,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             var color1 = this.getColor1()
             var color2 = this.getColor2()
             var color3 = this.getColor3()
-            if (this.getObjetByPos(Constant!!.ITEM_POS_MALEDICTION) != null)
+            if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null)
                 if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getTemplate().getId() == 10838) {
                     color1 = 16342021
                     color2 = 16342021
@@ -2677,7 +2677,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         var color1 = this.getColor1()
         var color2 = this.getColor2()
         var color3 = this.getColor3()
-        if (this.getObjetByPos(Constant!!.ITEM_POS_MALEDICTION) != null)
+        if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null)
             if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getTemplate().getId() == 10838) {
                 color1 = 16342021
                 color2 = 16342021
@@ -2789,49 +2789,49 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         ASData.append(pdv).append(",").append(pdvMax).append("|")
         ASData.append(this.getEnergy()).append(",10000|")
         ASData.append(getInitiative()).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_PROS) + sutffStats.getEffect(EffectConstant.STATS_ADD_PROS) + ((Math.ceil(((totalStats.getEffect(EffectConstant.STATS_ADD_CHAN) - getPrestigeStats().getEffect(EffectConstant.STATS_ADD_CHAN)) / 10).toDouble()).toInt())) + buffStats.getEffect(EffectConstant.STATS_ADD_PROS) + ((Math.ceil((buffStats.getEffect(EffectConstant.STATS_ADD_CHAN) / 10).toDouble()).toInt()))).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_PA)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PA)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PA)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PA)).append(",").append(totalStats.getEffect(EffectConstant.STATS_ADD_PA)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_PM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PM)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PM)).append(",").append(totalStats.getEffect(EffectConstant.STATS_ADD_PM)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_FORC)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_FORC)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_FORC)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_FORC)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_VITA)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_VITA)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_VITA)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_VITA)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_SAGE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_SAGE)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_SAGE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_SAGE)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_CHAN)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_CHAN)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_CHAN)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_CHAN)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_AGIL)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_AGIL)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_AGIL)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_AGIL)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_INTE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_INTE)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_INTE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_INTE)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_PO)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PO)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PO)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PO)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_CREATURE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_CREATURE)).append(",").append(donStats.getEffect(EffectConstant.STATS_CREATURE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_CREATURE)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_DOMA)+stats!!.getEffect(EffectConstant.STATS_ADD_DOMA2)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_DOMA)+sutffStats.getEffect(EffectConstant.STATS_ADD_DOMA2)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_DOMA)+donStats.getEffect(EffectConstant.STATS_ADD_DOMA2)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_DOMA)+buffStats.getEffect(EffectConstant.STATS_ADD_DOMA2)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_PDOM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PDOM)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PDOM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PDOM)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_MAITRISE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_MAITRISE)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_MAITRISE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_MAITRISE)).append("|") //ASData.append("0,0,0,0|");//Maitrise ?
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_PERDOM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PERDOM)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PERDOM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PERDOM)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_TRAPDOM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_TRAPDOM)).append(",").append(donStats.getEffect(EffectConstant.STATS_TRAPDOM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_TRAPDOM)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_TRAPPER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_TRAPPER)).append(",").append(donStats.getEffect(EffectConstant.STATS_TRAPPER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_TRAPPER)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_SOIN)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_SOIN)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_SOIN)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_SOIN)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_RETDOM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_RETDOM)).append(",").append(donStats.getEffect(EffectConstant.STATS_RETDOM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_RETDOM)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_CC)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_CC)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_CC)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_CC)).append(",").append(totalStats.getEffect(EffectConstant.STATS_ADD_CC)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_EC)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_EC)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_EC)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_EC)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_AFLEE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_AFLEE)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_AFLEE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_AFLEE)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_MFLEE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_MFLEE)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_MFLEE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_MFLEE)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_NEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_NEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_NEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_NEU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_NEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_NEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_NEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_NEU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_PVP_NEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_NEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_NEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_NEU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_PVP_NEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_NEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_NEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_NEU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_TER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_TER)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_TER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_TER)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_TER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_TER)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_TER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_TER)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_PVP_TER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_TER)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_TER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_TER)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_PVP_TER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_TER)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_TER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_TER)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_EAU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_EAU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_EAU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_EAU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_EAU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_EAU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_EAU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_EAU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_PVP_EAU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_EAU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_EAU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_EAU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_PVP_EAU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_EAU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_EAU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_EAU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_AIR)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_AIR)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_AIR)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_AIR)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_AIR)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_AIR)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_AIR)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_AIR)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_PVP_AIR)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_AIR)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_AIR)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_AIR)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_PVP_AIR)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_AIR)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_AIR)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_AIR)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_FEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_FEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_FEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_FEU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_FEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_FEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_FEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_FEU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_R_PVP_FEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_FEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_FEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_FEU)).append("|")
-        ASData.append(stats!!.getEffect(EffectConstant.STATS_ADD_RP_PVP_FEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_FEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_FEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_FEU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_PROS) + sutffStats.getEffect(EffectConstant.STATS_ADD_PROS) + ((Math.ceil(((totalStats.getEffect(EffectConstant.STATS_ADD_CHAN) - getPrestigeStats().getEffect(EffectConstant.STATS_ADD_CHAN)) / 10).toDouble()).toInt())) + buffStats.getEffect(EffectConstant.STATS_ADD_PROS) + ((Math.ceil((buffStats.getEffect(EffectConstant.STATS_ADD_CHAN) / 10).toDouble()).toInt()))).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_PA)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PA)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PA)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PA)).append(",").append(totalStats.getEffect(EffectConstant.STATS_ADD_PA)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_PM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PM)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PM)).append(",").append(totalStats.getEffect(EffectConstant.STATS_ADD_PM)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_FORC)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_FORC)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_FORC)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_FORC)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_VITA)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_VITA)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_VITA)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_VITA)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_SAGE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_SAGE)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_SAGE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_SAGE)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_CHAN)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_CHAN)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_CHAN)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_CHAN)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_AGIL)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_AGIL)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_AGIL)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_AGIL)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_INTE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_INTE)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_INTE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_INTE)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_PO)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PO)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PO)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PO)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_CREATURE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_CREATURE)).append(",").append(donStats.getEffect(EffectConstant.STATS_CREATURE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_CREATURE)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_DOMA)+stats.getEffect(EffectConstant.STATS_ADD_DOMA2)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_DOMA)+sutffStats.getEffect(EffectConstant.STATS_ADD_DOMA2)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_DOMA)+donStats.getEffect(EffectConstant.STATS_ADD_DOMA2)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_DOMA)+buffStats.getEffect(EffectConstant.STATS_ADD_DOMA2)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_PDOM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PDOM)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PDOM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PDOM)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_MAITRISE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_MAITRISE)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_MAITRISE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_MAITRISE)).append("|") //ASData.append("0,0,0,0|");//Maitrise ?
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_PERDOM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_PERDOM)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_PERDOM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_PERDOM)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_TRAPDOM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_TRAPDOM)).append(",").append(donStats.getEffect(EffectConstant.STATS_TRAPDOM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_TRAPDOM)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_TRAPPER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_TRAPPER)).append(",").append(donStats.getEffect(EffectConstant.STATS_TRAPPER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_TRAPPER)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_SOIN)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_SOIN)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_SOIN)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_SOIN)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_RETDOM)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_RETDOM)).append(",").append(donStats.getEffect(EffectConstant.STATS_RETDOM)).append(",").append(buffStats.getEffect(EffectConstant.STATS_RETDOM)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_CC)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_CC)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_CC)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_CC)).append(",").append(totalStats.getEffect(EffectConstant.STATS_ADD_CC)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_EC)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_EC)).append(",").append(donStats.getEffect(EffectConstant.STATS_ADD_EC)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_EC)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_AFLEE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_AFLEE)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_AFLEE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_AFLEE)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_MFLEE)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_MFLEE)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_MFLEE)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_MFLEE)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_NEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_NEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_NEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_NEU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_NEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_NEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_NEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_NEU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_PVP_NEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_NEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_NEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_NEU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_PVP_NEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_NEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_NEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_NEU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_TER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_TER)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_TER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_TER)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_TER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_TER)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_TER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_TER)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_PVP_TER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_TER)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_TER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_TER)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_PVP_TER)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_TER)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_TER)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_TER)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_EAU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_EAU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_EAU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_EAU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_EAU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_EAU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_EAU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_EAU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_PVP_EAU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_EAU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_EAU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_EAU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_PVP_EAU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_EAU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_EAU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_EAU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_AIR)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_AIR)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_AIR)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_AIR)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_AIR)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_AIR)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_AIR)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_AIR)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_PVP_AIR)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_AIR)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_AIR)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_AIR)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_PVP_AIR)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_AIR)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_AIR)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_AIR)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_FEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_FEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_FEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_FEU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_FEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_FEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_FEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_FEU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_R_PVP_FEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_FEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_FEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_R_PVP_FEU)).append("|")
+        ASData.append(stats.getEffect(EffectConstant.STATS_ADD_RP_PVP_FEU)).append(",").append(sutffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_FEU)).append(",").append(0).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_FEU)).append(",").append(buffStats.getEffect(EffectConstant.STATS_ADD_RP_PVP_FEU)).append("|")
         return ASData.toString()
     }
 
@@ -2882,13 +2882,13 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         var donStats = this.getDonsStats()
         var buffStats = this.getBuffsStats()
         var totalStats = this.getTotalStats()
-        total = (stats!!.getEffect(EffectConstant.STATS_ADD_PROS) + this.getStuffStats().getEffect(EffectConstant.STATS_ADD_PROS) + ((Math.ceil(((totalStats.getEffect(EffectConstant.STATS_ADD_CHAN) - getPrestigeStats().getEffect(EffectConstant.STATS_ADD_CHAN)) / 10).toDouble()).toInt())) + buffStats.getEffect(EffectConstant.STATS_ADD_PROS) + (Math.ceil((buffStats.getEffect(EffectConstant.STATS_ADD_CHAN) / 10).toDouble()).toInt())).toInt()
+        total = (stats.getEffect(EffectConstant.STATS_ADD_PROS) + this.getStuffStats().getEffect(EffectConstant.STATS_ADD_PROS) + ((Math.ceil(((totalStats.getEffect(EffectConstant.STATS_ADD_CHAN) - getPrestigeStats().getEffect(EffectConstant.STATS_ADD_CHAN)) / 10).toDouble()).toInt())) + buffStats.getEffect(EffectConstant.STATS_ADD_PROS) + (Math.ceil((buffStats.getEffect(EffectConstant.STATS_ADD_CHAN) / 10).toDouble()).toInt())).toInt()
         // prospeccion
         str.append(total).append("|")
         var statsArray = intArrayOf(111, 128, 118, 125, 124, 123, 119, 126, 117, 182, 112, 142, 165, 138, 178, 225, 226, 220, 115,
                 122, 160, 161, 244, 214, 264, 254, 240, 210, 260, 250, 241, 211, 261, 251, 242, 212, 262, 252, 243, 213, 263, 253)
         for (s in statsArray) {
-                base = stats!!.getEffect(s)
+                base = stats.getEffect(s)
                 equipement = stuffStats.getEffect(s)
                 bendMald = donStats.getEffect(s)
                 buff = buffStats.getEffect(s)
@@ -2902,9 +2902,9 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (!_morphMode) {
 return (this.getDisplayedNativeXp()).toString()+ c + World.world.getPersoXpMin(this.getLevel()) + c + World.world.getPersoXpMax(this.getLevel())
         } else {
-            if (this.getObjetByPos(Constant!!.ITEM_POS_ARME) != null)
-                if (Constant.isIncarnationWeapon(this!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId()))
-                    if (this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant!!.ERR_STATS_XP) != null)
+            if (this.getObjetByPos(Constant.ITEM_POS_ARME) != null)
+                if (Constant.isIncarnationWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId()))
+                    if (this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.ERR_STATS_XP) != null)
 return (this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.ERR_STATS_XP)).toString()+ c + World.world.getBanditsXpMin(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!) + c + World.world.getBanditsXpMax(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!)
         }
 return (1).toString()+ c + 1 + c + 1
@@ -2944,9 +2944,9 @@ return (1).toString()+ c + 1 + c + 1
                                 }
                             }
                             if(NumOfPrimal >= 3){
-                                stats!!.addOneStat(EffectConstant.STATS_ADD_PM,1)
+                                stats.addOneStat(EffectConstant.STATS_ADD_PM,1)
                                 if(NumOfPrimal >= 6){
-                                    stats!!.addOneStat(EffectConstant.STATS_ADD_PA,1)
+                                    stats.addOneStat(EffectConstant.STATS_ADD_PA,1)
                                 }
                             }
                         }
@@ -2966,9 +2966,9 @@ return (1).toString()+ c + 1 + c + 1
         if (this.fight != null)
             if (this.fight!!.getFighterByPerso(this) != null)
                 for (entry in this.fight!!.getFighterByPerso(this)!!.getFightBuff())
-                    stats!!.addOneStat(entry.effectID, entry.fixvalue)
+                    stats.addOneStat(entry.effectID, entry.fixvalue)
         for (entry in buffs.entries)
-            stats!!.addOneStat(entry.value.effectID, entry.value.fixvalue)
+            stats.addOneStat(entry.value.effectID, entry.value.fixvalue)
         return stats
     }
 
@@ -3042,17 +3042,17 @@ return (1).toString()+ c + 1 + c + 1
 
     fun newStatsMorph(): Stats {
         var stats = Stats()
-        stats!!.addOneStat(EffectConstant.STATS_ADD_PA, this.pa)
-        stats!!.addOneStat(EffectConstant.STATS_ADD_PM, this.pm)
-        stats!!.addOneStat(EffectConstant.STATS_ADD_VITA, this.vitalite)
-        stats!!.addOneStat(EffectConstant.STATS_ADD_SAGE, this.sagesse)
-        stats!!.addOneStat(EffectConstant.STATS_ADD_FORC, this.terre)
-        stats!!.addOneStat(EffectConstant.STATS_ADD_INTE, this.feu)
-        stats!!.addOneStat(EffectConstant.STATS_ADD_CHAN, this.eau)
-        stats!!.addOneStat(EffectConstant.STATS_ADD_AGIL, this.air)
-        stats!!.addOneStat(EffectConstant.STATS_ADD_INIT, this.initiative)
-        stats!!.addOneStat(EffectConstant.STATS_ADD_PROS, 100)
-        stats!!.addOneStat(EffectConstant.STATS_CREATURE, 1)
+        stats.addOneStat(EffectConstant.STATS_ADD_PA, this.pa)
+        stats.addOneStat(EffectConstant.STATS_ADD_PM, this.pm)
+        stats.addOneStat(EffectConstant.STATS_ADD_VITA, this.vitalite)
+        stats.addOneStat(EffectConstant.STATS_ADD_SAGE, this.sagesse)
+        stats.addOneStat(EffectConstant.STATS_ADD_FORC, this.terre)
+        stats.addOneStat(EffectConstant.STATS_ADD_INTE, this.feu)
+        stats.addOneStat(EffectConstant.STATS_ADD_CHAN, this.eau)
+        stats.addOneStat(EffectConstant.STATS_ADD_AGIL, this.air)
+        stats.addOneStat(EffectConstant.STATS_ADD_INIT, this.initiative)
+        stats.addOneStat(EffectConstant.STATS_ADD_PROS, 100)
+        stats.addOneStat(EffectConstant.STATS_CREATURE, 1)
         this.useCac = false
         return stats
     }
@@ -3308,7 +3308,7 @@ return (1).toString()+ c + 1 + c + 1
 
         if (objects.get(guid)!!.getQuantity() < qua)//Si él a menos de objeto que este que se quiere Del
             qua = objects.get(guid)!!.getQuantity()
-        var prix = qua * (objects!!.get(guid)!!.getTemplate().getPrice() / 10) //Cálculo del precio de venta (precio de compra/10)
+        var prix = qua * (objects.get(guid)!!.getTemplate().getPrice() / 10) //Cálculo del precio de venta (precio de compra/10)
         var newQua = objects.get(guid)!!.getQuantity() - qua
         if (newQua <= 0)//No debería ser <0, se ya no hay objeto después la venta
         {
@@ -3406,7 +3406,7 @@ return (1).toString()+ c + 1 + c + 1
         if (gladiaRun != null) { maxPdv=Math.max(1,gladiaStats!!.getEffect(EffectConstant.STATS_ADD_VITA));curPdv=Math.min(curPdv,maxPdv);return; }
         var actPdvPer = (100 * (this.curPdv)).toDouble() / (this.maxPdv).toDouble()
         if (!useStats)
-            this.maxPdv = (this.getLevel() - 1) * 5 + (50)!!.toInt() + (getTotalStats().getEffect(EffectConstant.STATS_ADD_VITA)).toInt()
+            this.maxPdv = (this.getLevel() - 1) * 5 + (50).toInt() + (getTotalStats().getEffect(EffectConstant.STATS_ADD_VITA)).toInt()
         if(_morphMode && (Constant.isInGladiatorDonjon(this.curMap!!.getId().toInt()) || this.getCurMap().getId().toInt() == 12277))
             this.maxPdv = getTotalStats().getEffect(EffectConstant.STATS_ADD_VITA)
         this.curPdv = (Math.round(maxPdv * actPdvPer / 100)).toInt()
@@ -3526,7 +3526,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
     }
 
     fun levelUpIncarnations(send: Boolean, addXp: Boolean): Boolean {
-        var level = this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat()!!.get(Constant.STATS_NIVEAU)!!
+        var level = this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!
         if (level == 50)
             return false
         level++
@@ -3552,25 +3552,25 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
 
     fun addXpIncarnations(winxp: Long): Boolean {
         var up = false
-        var level = this.getObjetByPos(Constant!!.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!
+        var level = this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!
         var exp = this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.ERR_STATS_XP)!!
         exp += winxp.toInt()
         if ((Constant.isBanditsWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId()))){
-            while (exp >= World.world.getBanditsXpMax(level!!) && level!! < 50) {
+            while (exp >= World.world.getBanditsXpMax(level) && level < 50) {
                 up = levelUpIncarnations(true, false)
                 level = this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!
             }
         } else if ((Constant.isTourmenteurWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId()))){
-            while (exp >= World.world.getTourmenteursXpMax(level!!) && level!! < 50) {
+            while (exp >= World.world.getTourmenteursXpMax(level) && level < 50) {
                 up = levelUpIncarnations(true, false)
                 level = this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!
             }
         }
         if (isOnline)
-            SocketManager!!.GAME_SEND_STATS_PACKET(this)
-        level = this.getObjetByPos(Constant!!.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!
+            SocketManager.GAME_SEND_STATS_PACKET(this)
+        level = this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().get(Constant.STATS_NIVEAU)!!
         this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().clear()
-        this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().put(Constant!!.STATS_NIVEAU, level)
+        this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().put(Constant.STATS_NIVEAU, level)
         this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getSoulStat().put(Constant.ERR_STATS_XP, (exp))!!.toInt()
         return up
     }
@@ -3990,7 +3990,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         var color1 = this.getColor1()
         var color2 = this.getColor2()
         var color3 = this.getColor3()
-        if (this.getObjetByPos(Constant!!.ITEM_POS_MALEDICTION) != null)
+        if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null)
             if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getTemplate().getId() == 10838) {
                 color1 = 16342021
                 color2 = 16342021
@@ -4034,7 +4034,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             return
         //Si casilla inválido
 
-        if (job.JobConstant!!.isJobAction(action)) {
+        if (job.JobConstant.isJobAction(action)) {
             var cell = this.curMap!!.getCase(cellID)
             if (cell == null) { job.DemonisJobs.refuse(this, GA, "Casilla de oficio inválida."); return; }
             synchronized (cell) {
@@ -4082,14 +4082,14 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             return
 
         cancelHarvest()
-        SocketManager.GAME_SEND_GA2_PACKET(client, (this.getId()))!!
+        SocketManager.GAME_SEND_GA2_PACKET(client, (this.getId()))
         SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.curMap!!, this.getId().toLong())
         if (this.getMount() != null)
             if (this.getMount()!!.getFatigue() >= 220)
-                this!!.getMount()!!.setEnergy(this.getMount()!!.getEnergy() - 1)
+                this.getMount()!!.setEnergy(this.getMount()!!.getEnergy() - 1)
         if (this.curCell!!.getPlayers().contains(this))
             this.curCell!!.removePlayer(this)
-        this.curMap = World.world!!.getMap(newMapID)
+        this.curMap = World.world.getMap(newMapID)
         this.curCell = this.curMap!!.getCase(newCellID)
         SocketManager.GAME_SEND_MAPDATA(client, newMapID.toInt(), this.curMap!!.getDate(), this.curMap!!.key)
         this.curMap!!.addPlayer(this)
@@ -4130,7 +4130,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
                 cancelHarvest()
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.curMap!!, this.getId().toLong())
                 this.curCell!!.removePlayer(this)
-                this!!.curCell = curMap!!.getCase(newCellID)
+                this.curCell = curMap!!.getCase(newCellID)
                 this.curMap!!.addPlayer(this)
                 SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(this.curMap!!, this)
                 return
@@ -4156,14 +4156,14 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
                 }
             }
 
-            SocketManager.GAME_SEND_GA2_PACKET(client, (this.getId()))!!
+            SocketManager.GAME_SEND_GA2_PACKET(client, (this.getId()))
             SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.curMap!!, this.getId().toLong())
             if (this.getMount() != null)
                 if (this.getMount()!!.getFatigue() >= 220)
-                    this!!.getMount()!!.setEnergy(this.getMount()!!.getEnergy() - 1)
+                    this.getMount()!!.setEnergy(this.getMount()!!.getEnergy() - 1)
             if (this.curCell!!.getPlayers().contains(this))
                 this.curCell!!.removePlayer(this)
-            this!!.curMap = map
+            this.curMap = map
             this.curCell = this.curMap!!.getCase(newCellID)
             // Verification del mapa
             // Verificar la validité del mountpark
@@ -4200,7 +4200,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             if (fullmorph)
                 this.unsetFullMorph()
             if(deleteGladiaWeapon) {
-                if ( Constant.isGladiatroolWeapon(this.getObjetByPos(Constant!!.ITEM_POS_ARME)!!.getTemplate().getId()) ) {
+                if ( Constant.isGladiatroolWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId()) ) {
                     this.removeByTemplateID(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId(),1)
                 }
                 for (i in Constant.ITEM_POS_TONIQUE_EQUILIBRAGE..Constant.ITEM_POS_TONIQUE9){
@@ -4218,7 +4218,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
                 }
             }
 
-            if (this!!.getInHouse() != null)
+            if (this.getInHouse() != null)
                 if (this.getInHouse()?.mapId == this.curMap!!.getId())
                     this.setInHouse(null)
             if (map.getSubArea() != null) {
@@ -4285,7 +4285,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
                 return
             }
             if (PW != null) {
-                SocketManager.GAME_SEND_GA2_PACKET(PW, (this.getId()))!!
+                SocketManager.GAME_SEND_GA2_PACKET(PW, (this.getId()))
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(curMap!!, this.getId().toLong())
             }
 
@@ -4310,7 +4310,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             if (Collector.getCollectorByMapId(curMap!!.getId()) != null) {
                 if (World.world.getGuild(Collector.getCollectorByMapId(curMap!!.getId())!!.guildId) == null)// No debería llegar
                 {
-                    GameServer.a("El gremio " + Collector!!.getCollectorByMapId(curMap!!.getId())!!.guildId + " semble ne pas exister")
+                    GameServer.a("El gremio " + Collector.getCollectorByMapId(curMap!!.getId())!!.guildId + " semble ne pas exister")
                     Collector.removeCollector(Collector.getCollectorByMapId(curMap!!.getId())!!.guildId)
                 }
             }
@@ -4425,7 +4425,7 @@ return (GameServer.getClients().size).toString()+ ""
 
     fun refreshMapAfterFight() {
         SocketManager.send(this, "ILS" + 500)
-        this!!.regenRate = 500
+        this.regenRate = 500
         this.curMap!!.addPlayer(this)
         if (this.account!!.gameClient != null)
             SocketManager.GAME_SEND_STATS_PACKET(this)
@@ -4526,20 +4526,20 @@ return (GameServer.getClients().size).toString()+ ""
             return
 
         var BankObj = getSimilarBankItem(PersoObj)
-        var newQua = PersoObj!!.getQuantity() - qua
+        var newQua = PersoObj.getQuantity() - qua
         if (BankObj == null) // Añadido de un nouvel objeto en la banco
         {
             if (newQua <= 0) // Añadido de toda la cantidad disponible
             {
-                removeItem(PersoObj!!.getGuid()) // Se quita el objeto de la mochila del jugador
+                removeItem(PersoObj.getGuid()) // Se quita el objeto de la mochila del jugador
                 account!!.bank.add(PersoObj) // Se pone el objeto de la mochila en la banco, con la mismo cantidad
-                var str = "O+" + PersoObj!!.getGuid() + "|" + PersoObj!!.getQuantity() + "|" + PersoObj!!.getTemplate().getId() + "|" + PersoObj!!.parseStatsString()
+                var str = "O+" + PersoObj.getGuid() + "|" + PersoObj.getQuantity() + "|" + PersoObj.getTemplate().getId() + "|" + PersoObj.parseStatsString()
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
                 SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             } else
             //Se queda de objetos al jugador
             {
-                PersoObj!!.setQuantity(newQua) //se modifica la cantidad de objetos de la mochila
+                PersoObj.setQuantity(newQua) //se modifica la cantidad de objetos de la mochila
                 BankObj = GameObject.getCloneObjet(PersoObj, qua) //Se añade el objeto a la banco y al mundo
                 World.world.addGameObject(BankObj, true)
                 account!!.bank.add(BankObj)
@@ -4552,16 +4552,16 @@ return (GameServer.getClients().size).toString()+ ""
         {
             if (newQua <= 0) //Se no queda objeto en la mochila
             {
-                removeItem(PersoObj!!.getGuid()) //Se quita el objeto de la mochila del jugador
-                World.world.removeGameObject(PersoObj!!.getGuid()) //Se quita el objeto del mundo
-                BankObj.setQuantity(BankObj.getQuantity() + PersoObj!!.getQuantity()) //Se añade la cantidad a el objeto en banco
+                removeItem(PersoObj.getGuid()) //Se quita el objeto de la mochila del jugador
+                World.world.removeGameObject(PersoObj.getGuid()) //Se quita el objeto del mundo
+                BankObj.setQuantity(BankObj.getQuantity() + PersoObj.getQuantity()) //Se añade la cantidad a el objeto en banco
                 var str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString() //se envía el añadido a la banco de el objeto
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
                 SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid) //se envía la eliminación de el objeto de la mochila al jugador
             } else
             //Si quedaba de objetos
             {
-                PersoObj!!.setQuantity(newQua) //se modifica la cantidad de objetos de la mochila
+                PersoObj.setQuantity(newQua) //se modifica la cantidad de objetos de la mochila
                 BankObj.setQuantity(BankObj.getQuantity() + qua)
                 var str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
@@ -4594,7 +4594,7 @@ return (GameServer.getClients().size).toString()+ ""
             return
 
         var PersoObj = getSimilarItem(BankObj!!)
-        var newQua = BankObj!!.getQuantity() - qua
+        var newQua = BankObj.getQuantity() - qua
         if (PersoObj == null)//Si el jugador no tenía ningún objeto similar
         {
             //Se no queda nada en banco
@@ -4616,13 +4616,13 @@ return (GameServer.getClients().size).toString()+ ""
                 //Se el añade al mundo
                 World.world.addGameObject(PersoObj, true)
                 //Se quita X objeto de la banco
-                BankObj!!.setQuantity(newQua)
+                BankObj.setQuantity(newQua)
                 //Se añade al jugador
 
                 objects.put(PersoObj.getGuid(), PersoObj)
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OAKO_PACKET(this, PersoObj)
-                var str = "O+" + BankObj!!.getGuid() + "|" + BankObj!!.getQuantity() + "|" + BankObj!!.getTemplate().getId() + "|" + BankObj!!.parseStatsString()
+                var str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
             }
         } else {
@@ -4630,9 +4630,9 @@ return (GameServer.getClients().size).toString()+ ""
             if (newQua <= 0) {
                 //Se quita el objeto de la banco
                 account!!.bank.removeAt(index)
-                World.world.removeGameObject(BankObj!!.getGuid())
+                World.world.removeGameObject(BankObj.getGuid())
                 //Se Modifica la cantidad de el objeto de la mochila del jugador
-                PersoObj.setQuantity(PersoObj.getQuantity() + BankObj!!.getQuantity())
+                PersoObj.setQuantity(PersoObj.getQuantity() + BankObj.getQuantity())
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this, PersoObj)
                 var str = "O-" + guid
@@ -4641,12 +4641,12 @@ return (GameServer.getClients().size).toString()+ ""
             //Se queda de objetos en banco
             {
                 //Se quita X objeto de la banco
-                BankObj!!.setQuantity(newQua)
+                BankObj.setQuantity(newQua)
                 //Se añade X objetos al jugadores
                 PersoObj.setQuantity(PersoObj.getQuantity() + qua)
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this, PersoObj)
-                var str = "O+" + BankObj!!.getGuid() + "|" + BankObj!!.getQuantity() + "|" + BankObj!!.getTemplate().getId() + "|" + BankObj!!.parseStatsString()
+                var str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
             }
         }
@@ -4665,7 +4665,7 @@ return (GameServer.getClients().size).toString()+ ""
             SocketManager.GAME_SEND_Im_PACKET(this, "183")
             return
         }
-        if (this!!.getGuildMember() != null && this.curMap!!.getMountPark()!!.guild != null) {
+        if (this.getGuildMember() != null && this.curMap!!.getMountPark()!!.guild != null) {
             if (this.curMap!!.getMountPark()!!.guild!!.id == this.getGuildMember()?.guild?.id) {
                 if (this.getGuildMember()?.canDo(Constant.G_USEENCLOS) != true) {
                     SocketManager.GAME_SEND_Im_PACKET(this, "1101")
@@ -4679,7 +4679,7 @@ return (GameServer.getClients().size).toString()+ ""
         this.away = true
         var packet = StringBuilder()
         if (mountPark!!.etable.size > 0) {
-            for (mount in mountPark!!.etable) {
+            for (mount in mountPark.etable) {
                 if (mount == null || mount.getSize() == 50) continue
                 if (!packet.toString().isEmpty()) packet.append(";")
                 if (mount.getOwner() == this.getId()) packet.append(mount.parse())
@@ -4687,9 +4687,9 @@ return (GameServer.getClients().size).toString()+ ""
         }
 
         packet.append("~")
-        if (mountPark!!.getListOfRaising().size > 0) {
+        if (mountPark.getListOfRaising().size > 0) {
             var first1 = false
-            for (id in mountPark!!.getListOfRaising()) {
+            for (id in mountPark.getListOfRaising()) {
                 var mount = World.world.getMountById(id)
                 if (mount == null) continue
                 if (mount.getOwner() == this.getId()) {
@@ -4700,8 +4700,8 @@ return (GameServer.getClients().size).toString()+ ""
                     continue
                 }
                 if (getGuildMember() != null) {
-                    if (getGuildMember()?.canDo(Constant.G_OTHDINDE) == true && mountPark!!.owner != -1 && mountPark!!.guild != null) {
-                        if (mountPark!!.guild!!.id == this.getGuild()!!.id) {
+                    if (getGuildMember()?.canDo(Constant.G_OTHDINDE) == true && mountPark.owner != -1 && mountPark.guild != null) {
+                        if (mountPark.guild!!.id == this.getGuild()!!.id) {
                             if (first1) packet.append(";")
                             packet.append(mount.parse())
                             first1 = true
@@ -4712,7 +4712,7 @@ return (GameServer.getClients().size).toString()+ ""
         }
 
         SocketManager.GAME_SEND_ECK_PACKET(this, 16, packet.toString())
-        TimerWaiter.addNext({ mountPark!!.etable.stream().filter { mount -> mount != null && mount.getSize() == 50 && mount.getOwner() == this.getId() }.forEach { mount -> SocketManager.GAME_SEND_Ee_PACKET_WAIT(this, '~', mount.parse()) } }, 500, TimeUnit.MILLISECONDS)
+        TimerWaiter.addNext({ mountPark.etable.stream().filter { mount -> mount != null && mount.getSize() == 50 && mount.getOwner() == this.getId() }.forEach { mount -> SocketManager.GAME_SEND_Ee_PACKET_WAIT(this, '~', mount.parse()) } }, 500, TimeUnit.MILLISECONDS)
     }
 
     fun fullPDV() {
@@ -4896,7 +4896,7 @@ return (GameServer.getClients().size).toString()+ ""
         var str = StringBuilder()
         str.append(";")
         str.append("?;")
-        str!!.append(this.getName()).append(";")
+        str.append(this.getName()).append(";")
         if (account!!.isFriendWith(guid)) {
             str.append(this.getLevel()).append(";")
             str.append(_align).append(";")
@@ -4914,7 +4914,7 @@ return (GameServer.getClients().size).toString()+ ""
         var str = StringBuilder()
         str.append(";")
         str.append("?;")
-        str!!.append(this.getName()).append(";")
+        str.append(this.getName()).append(";")
         if (account!!.isFriendWith(guid)) {
             str.append(this.getLevel()).append(";")
             str.append(_align).append(";")
@@ -5015,8 +5015,8 @@ return (GameServer.getClients().size).toString()+ ""
     fun resetVars() {
         cancelHarvest()
         if (this.getExchangeAction() != null) {
-            if (this.getExchangeAction().value is JobAction && ((this.getExchangeAction()!!.value as JobAction)).getJobCraft() != null)
-                ((this.getExchangeAction()!!.value as JobAction)).getJobCraft().jobAction.broke = true
+            if (this.getExchangeAction().value is JobAction && ((this.getExchangeAction().value as JobAction)).getJobCraft() != null)
+                ((this.getExchangeAction().value as JobAction)).getJobCraft().jobAction.broke = true
             this.setExchangeAction(null)
         }
         this._curJobAction = null
@@ -5110,7 +5110,7 @@ return (GameServer.getClients().size).toString()+ ""
                 }
             '-' -> {
                 setShowWings(false)
-                _honor -= hloose!!
+                _honor -= hloose
                 SocketManager.GAME_SEND_ALTER_GM_PACKET(this.curMap!!, this)
                 Database.getStatics().playerData!!.update(this)
             }
@@ -5164,7 +5164,7 @@ return (GameServer.getClients().size).toString()+ ""
         }
 
         var str = StringBuilder()
-        str!!.append(map)
+        str.append(map)
         var SubAreaID = curMap!!.getSubArea()!!.area!!.superArea
         for (i in _zaaps) {
             if (World.world.getMap(i) == null)
@@ -5854,7 +5854,7 @@ return (GameServer.getClients().size).toString()+ ""
             var color1 = wife.getColor1()
             var color2 = wife.getColor2()
             var color3 = wife.getColor3()
-            if (wife.getObjetByPos(Constant!!.ITEM_POS_MALEDICTION) != null)
+            if (wife.getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null)
                 if (wife.getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getTemplate().getId() == 10838) {
                     color1 = 16342021
                     color2 = 16342021
@@ -6027,7 +6027,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             this._sortsPlaces = Constant.getStartSortsPlaces(classe)
             this.level = 1
             this.exp = 0
-            this.curMap = World.world!!.getMap(Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(this.classe)))
+            this.curMap = World.world.getMap(Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(this.classe)))
             this.curCell = this.curMap!!.getCase(Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(this.classe)))
         }
         this._honor = 0
@@ -6201,26 +6201,26 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         }
 
         //Si es un objeto equipado ...
-        if (PersoObj!!.getPosition() != Constant.ITEM_POS_NO_EQUIPED)
+        if (PersoObj.getPosition() != Constant.ITEM_POS_NO_EQUIPED)
             return
 
         var SimilarObj = getSimilarStoreItem(PersoObj)
-        var newQua = PersoObj!!.getQuantity() - qua
+        var newQua = PersoObj.getQuantity() - qua
         if (SimilarObj == null)//Si no y de objeto del mismo Template
         {
             //Se no queda objeto en la mochila
             if (newQua <= 0) {
                 //Se quita el objeto de la mochila del jugador
-                removeItem(PersoObj!!.getGuid())
+                removeItem(PersoObj.getGuid())
                 //Se pone el objeto de la mochila en el store, con la mismo cantidad
-                _storeItems.put(PersoObj!!.getGuid(), price)
-                SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, PersoObj!!.getGuid())
+                _storeItems.put(PersoObj.getGuid(), price)
+                SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, PersoObj.getGuid())
                 SocketManager.GAME_SEND_ITEM_LIST_PACKET_SELLER(this, this)
             } else
             //Se queda de objetos al jugador
             {
                 //se modifica la cantidad de objetos de la mochila
-                PersoObj!!.setQuantity(newQua)
+                PersoObj.setQuantity(newQua)
                 //Se añade el objeto a la banco y al mundo
                 SimilarObj = GameObject.getCloneObjet(PersoObj, qua)
                 World.world.addGameObject(SimilarObj, true)
@@ -6235,22 +6235,22 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             //Se no queda objeto en la mochila
             if (newQua <= 0) {
                 //Se quita el objeto de la mochila del jugador
-                removeItem(PersoObj!!.getGuid())
+                removeItem(PersoObj.getGuid())
                 //Se quita el objeto del mundo
-                World.world.removeGameObject(PersoObj!!.getGuid())
+                World.world.removeGameObject(PersoObj.getGuid())
                 //Se añade la cantidad a el objeto en banco
-                SimilarObj.setQuantity(SimilarObj.getQuantity() + PersoObj!!.getQuantity())
+                SimilarObj.setQuantity(SimilarObj.getQuantity() + PersoObj.getQuantity())
                 _storeItems.remove(SimilarObj.getGuid())
                 _storeItems.put(SimilarObj.getGuid(), price)
                 //se envía el añadido a la banco de el objeto
                 SocketManager.GAME_SEND_ITEM_LIST_PACKET_SELLER(this, this)
                 //se envía la eliminación de el objeto de la mochila al jugador
-                SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, PersoObj!!.getGuid())
+                SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, PersoObj.getGuid())
             } else
             //Si quedaba de objetos
             {
                 //se modifica la cantidad de objetos de la mochila
-                PersoObj!!.setQuantity(newQua)
+                PersoObj.setQuantity(newQua)
                 SimilarObj.setQuantity(SimilarObj.getQuantity() + qua)
                 _storeItems.remove(SimilarObj.getGuid())
                 _storeItems.put(SimilarObj.getGuid(), price)
@@ -6281,7 +6281,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         }
 
         var PersoObj = getSimilarItem(SimilarObj!!)
-        var newQua = SimilarObj!!.getQuantity() - qua
+        var newQua = SimilarObj.getQuantity() - qua
         if (PersoObj == null)//Si el jugador no tenía ningún objeto similar
         {
             //Se no queda nada en store
@@ -6298,10 +6298,10 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             //Se no queda nada en store
             if (newQua <= 0) {
                 //Se quita el objeto de la banco
-                _storeItems.remove(SimilarObj!!.getGuid())
-                World.world.removeGameObject(SimilarObj!!.getGuid())
+                _storeItems.remove(SimilarObj.getGuid())
+                World.world.removeGameObject(SimilarObj.getGuid())
                 //Se Modifica la cantidad de el objeto de la mochila del jugador
-                PersoObj.setQuantity(PersoObj.getQuantity() + SimilarObj!!.getQuantity())
+                PersoObj.setQuantity(PersoObj.getQuantity() + SimilarObj.getQuantity())
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this, PersoObj)
                 SocketManager.GAME_SEND_ITEM_LIST_PACKET_SELLER(this, this)
@@ -6642,11 +6642,11 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             return
         }
         if (PW != null) {
-            SocketManager.GAME_SEND_GA2_PACKET(PW, (this.getId()))!!
+            SocketManager.GAME_SEND_GA2_PACKET(PW, (this.getId()))
             SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(curMap!!, this.getId().toLong())
         }
         curCell!!.removePlayer(this)
-        curMap = World!!.world.getMap(newMapID)
+        curMap = World.world.getMap(newMapID)
         curCell = curMap!!.getCase(newCellID)
         //Verification del mapa
         //Verificar la validité del mountpark
@@ -6723,7 +6723,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         var color1 = this.getColor1()
         var color2 = this.getColor2()
         var color3 = this.getColor3()
-        if (this.getObjetByPos(Constant!!.ITEM_POS_MALEDICTION) != null)
+        if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null)
             if (this.getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getTemplate().getId() == 10838) {
                 color1 = 16342021
                 color2 = 16342021
@@ -6765,13 +6765,13 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             var map = objectsClassSpell.get(spell)
             if(map!!.containsKey(effect))
             {
-                var newValue = map!!.get(effect)!! + value
-                map!!.remove(effect)
+                var newValue = map.get(effect)!! + value
+                map.remove(effect)
                 map.put(effect, newValue)
             }
             else
             {
-                map!!.put(effect, value)
+                map.put(effect, value)
             }
             objectsClassSpell.remove(spell)
             objectsClassSpell.put(spell, map)
@@ -6790,7 +6790,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 continue
             var obj = getObjetByPos(position)
             var template = obj!!.getTemplate().getId()
-            if(obj!!.getSortStats().isEmpty()) continue
+            if(obj.getSortStats().isEmpty()) continue
             for (stat in obj.getSortStats()) {
                 var `val` = java.util.regex.Pattern.compile("#").split(stat)
                 var effect = `val`[0].toInt(16)
@@ -6805,7 +6805,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
     fun getValueOfClassObject(spell: Int, effect: Int): Int {
         var modif = 0
-        if (objectsClassSpell!!.containsKey(spell)) {
+        if (objectsClassSpell.containsKey(spell)) {
             if ((objectsClassSpell.get(spell)!!.containsKey(effect))){
                 return objectsClassSpell.get(spell)!!.get(effect)!!
             }
@@ -6830,8 +6830,8 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         TimerWaiter.addNext( {
             if (this.getExchangeAction() == null || this.getExchangeAction().type != ExchangeAction.TRADING_WITH_COLLECTOR)
                 return@addNext
-            if ((this.getExchangeAction()!!.value as Int) != 0) {
-                var collector = World.world.getCollector((this.getExchangeAction()!!.value as Int))
+            if ((this.getExchangeAction().value as Int) != 0) {
+                var collector = World.world.getCollector((this.getExchangeAction().value as Int))
                 if (collector == null)
                     return@addNext
                 collector.reloadTimer()
@@ -7202,7 +7202,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         var mod = false
         var totalAdded = 0
         while (totalAdded < pointsRequested) {
-            var valorStat = this!!.stats!!.getEffect(statID)
+            var valorStat = this.stats!!.getEffect(statID)
             var boost = classeinit!!.getBoostStat(statID, valorStat)
             if (_capital < boost.cost) break // más bastante de capital para el rellano siguiente
             _capital -= boost.cost
@@ -7692,7 +7692,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             var WrData = StringBuilder()
             WrData.append("wr")
             var tonics0 = Formulas.getRandomsInt(Constant.TONIQUE1, 7)
-            var tonics1 = Formulas.getRandomsInt(Constant!!.TONIQUE2, 7)
+            var tonics1 = Formulas.getRandomsInt(Constant.TONIQUE2, 7)
             var classeid = Constant.getClasseByMorphWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId())
             var tonics2spell = Constant.getToniques3byclasse(classeid)
             var tonics2final: ArrayList<Int> = ArrayList()
@@ -7784,13 +7784,13 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             if(map!!.containsKey(effect))
             {
                 //int newValue = map.get(effect) + modif
-                map!!.remove(effect)
+                map.remove(effect)
                 //map.put(effect, newValue)
-                map!!.put(effect, modif)
+                map.put(effect, modif)
             }
             else
             {
-                map!!.put(effect, modif)
+                map.put(effect, modif)
             }
 
             objectsClassSpell.remove(spell)
@@ -7810,13 +7810,13 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             var map = objectsClassSpell.get(spell)
             if(map!!.containsKey(effect))
             {
-                var newValue = map!!.get(effect)!! + modif
-                map!!.remove(effect)
+                var newValue = map.get(effect)!! + modif
+                map.remove(effect)
                 map.put(effect, newValue)
             }
             else
             {
-                map!!.put(effect, modif)
+                map.put(effect, modif)
             }
 
             objectsClassSpell.remove(spell)

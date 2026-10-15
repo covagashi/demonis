@@ -138,7 +138,7 @@ class IA78(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(figh
                         }
                     } else {
                         if (this.fighter.getCurPm(this.fight) > 0) { //Si sí, se se rapproche de un gars del grupo
-                            val value = Function.getInstance().moveautourIfPossible(this.fight, this.fighter, EnnemiesInRangeMoveForward!![0])
+                            val value = Function.getInstance().moveautourIfPossible(this.fight, this.fighter, EnnemiesInRangeMoveForward[0])
                             if (value != 0) {
                                 time = 2000
                                 action = true

@@ -511,7 +511,7 @@ open class ObjectTemplate {
             }
 
             for (`object` in objects)
-                if(World.world.getConditionManager().stackIfSimilar2(`object`, item!!, true))
+                if(World.world.getConditionManager().stackIfSimilar2(`object`, item, true))
                     return `object`
 
         }
@@ -1116,7 +1116,7 @@ open class ObjectTemplate {
             }
 
             for (`object` in objects)
-                if(World.world.getConditionManager().stackIfSimilar2(`object`, item!!, true))
+                if(World.world.getConditionManager().stackIfSimilar2(`object`, item, true))
                     return `object`
 
         }

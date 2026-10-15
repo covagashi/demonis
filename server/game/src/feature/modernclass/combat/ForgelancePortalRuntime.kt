@@ -50,10 +50,10 @@ object ForgelancePortalRuntime {
                     val steps = Math.max(0, ModernZones.distance(c.getCell()!!, selected) - (if (target == null) 0 else 1))
                     var end = c.getCell()
                     val sx = Integer.signum(selected.getModernCoordX() - end!!.getModernCoordX())
-                    val sy = Integer.signum(selected.getModernCoordY() - end!!.getModernCoordY())
+                    val sy = Integer.signum(selected.getModernCoordY() - end.getModernCoordY())
                     val start = c.getCell()
                     for (i in 1..steps) {
-                        val next = ModernZones.at(f, start!!.getModernCoordX() + sx * i, start!!.getModernCoordY() + sy * i)
+                        val next = ModernZones.at(f, start!!.getModernCoordX() + sx * i, start.getModernCoordY() + sy * i)
                         if (free(next)) end = next!!
                     }
                     move(f, c, end, r.alias)
@@ -302,14 +302,14 @@ object ForgelancePortalRuntime {
         if (c.getCell() === center) {
             for (t in ModernZones.targets(f, center, center, 'C', 3, 0, false)) {
                 PortalModernRuntimeCatalog.applyState(f, c, t, r!!.alias, 7, 1)
-                if (ally(c, t)) t.addDemonisShieldLevelPercent(400, 1, c, r!!.alias)
+                if (ally(c, t)) t.addDemonisShieldLevelPercent(400, 1, c, r.alias)
             }
             ForgelanceSpearManager.INSTANCE.recall(f, c)
             LaunchedSpell.reduceCooldown(c, r!!.alias, 2, 0)
         } else {
             for (t in ModernZones.targets(f, c.getCell()!!, center, 'C', 3, 0, false)) if (enemy(c, t)) {
                 ModernAreaDamage.scope(c, t, r!!.alias, ModernZones.distance(center, t.getCell()!!), 10, 4).use { area ->
-                    Effect.applyDemonisDirectEffect(f, c, t, c.getCell(), r!!.alias, r!!.grade, best(c, false), if (r!!.grade == 1) 54 else 67, if (r!!.grade == 1) 61 else 76, -1, 0, false)
+                    Effect.applyDemonisDirectEffect(f, c, t, c.getCell(), r.alias, r.grade, best(c, false), if (r.grade == 1) 54 else 67, if (r.grade == 1) 61 else 76, -1, 0, false)
                 }
             }
             if (free(center)) ForgelanceSpearManager.INSTANCE.summon(f, c, center)

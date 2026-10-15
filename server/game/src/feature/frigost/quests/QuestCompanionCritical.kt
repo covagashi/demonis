@@ -46,7 +46,7 @@ object QuestCompanionCritical {
     private fun sum(f: Fighter?, kind: Int): Int {
         if (!live(f)) return 0
         var n = 0
-        for (e in f!!.getFightBuff()) if (marker(e, kind, f!!)) n += e.fixvalue
+        for (e in f!!.getFightBuff()) if (marker(e, kind, f)) n += e.fixvalue
         return n
     }
 
@@ -88,6 +88,6 @@ object QuestCompanionCritical {
     @JvmStatic
     fun afterCast(caster: Fighter?, critical: Boolean) {
         if (!critical || !live(caster)) return
-        for (e in ArrayList(caster!!.getFightBuff())) if (marker(e, PROC, caster!!)) add(caster, caster, e.fixvalue, 3, e.getSpell(), PROC_FLAT, e.args2)
+        for (e in ArrayList(caster!!.getFightBuff())) if (marker(e, PROC, caster)) add(caster, caster, e.fixvalue, 3, e.getSpell(), PROC_FLAT, e.args2)
     }
 }

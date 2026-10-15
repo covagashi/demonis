@@ -62,7 +62,7 @@ class HdvObjectData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource)
             p.setInt(6, toAdd.sellerPlayer)
             p.setString(7, toAdd.saleKey)
             execute(p)
-            Database.getDynamics().objectTemplateData!!.saveAvgprice(toAdd.gameObject!!.template)
+            Database.getDynamics().objectTemplateData!!.saveAvgprice(toAdd.gameObject.template)
             return true
         } catch (e: SQLException) {
             super.sendError("Hdvs_itemsData add", e)

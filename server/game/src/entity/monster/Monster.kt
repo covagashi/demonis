@@ -237,7 +237,7 @@ class Monster {
             mob.pdvMax = split[1].toInt()
             mob.baseXp = split[2].toInt()
             m!!.minKamas = split[3].toInt()
-            m!!.maxKamas = split[4].toInt()
+            m.maxKamas = split[4].toInt()
             val s = strStats4eachgrade().javaSplit("~").toTypedArray()
             val statsStringBase = s[0]
             val statsInfoBase = s[6]
@@ -280,12 +280,12 @@ class Monster {
                 strStatsInfo.append(mob!!.stringStatsInfoMobgrade())
             }
             strStats.append(mob!!.stringStatsMobgradeBase())
-            strStatsAction.append(mob!!.stringStatsActionMobgrade())
-            strStatsInit.append(mob!!.init)
-            strPDV.append(mob!!.pdvMax)
-            strExp.append(mob!!.baseXp)
-            strMinKamas.append(mob!!.template!!.minKamas)
-            strMaxKamas.append(mob!!.template!!.maxKamas)
+            strStatsAction.append(mob.stringStatsActionMobgrade())
+            strStatsInit.append(mob.init)
+            strPDV.append(mob.pdvMax)
+            strExp.append(mob.baseXp)
+            strMinKamas.append(mob.template.minKamas)
+            strMaxKamas.append(mob.template.maxKamas)
             e = true
             /*
             if (e) {
@@ -328,10 +328,10 @@ class Monster {
                 strMaxKamas.append("|")
             }
             strStats.append(mob!!.stringStatsActualizado())
-            strPDV.append(mob!!.pdvMax)
-            strExp.append(mob!!.baseXp)
-            strMinKamas.append(mob!!.template!!.minKamas)
-            strMaxKamas.append(mob!!.template!!.maxKamas)
+            strPDV.append(mob.pdvMax)
+            strExp.append(mob.baseXp)
+            strMinKamas.append(mob.template.minKamas)
+            strMaxKamas.append(mob.template.maxKamas)
             e = true
         }
         return (strStats.toString() + "~" + strPDV.toString() + "~" + strExp.toString() + "~" + strMinKamas.toString() + "~" + strMaxKamas.toString())
@@ -799,14 +799,14 @@ class Monster {
 	                nbr--
 	                this.mobs.put(guid, extra)
 	                // El monstruo suplementario participe al cálculo de agresión del grupo al mismo título que los monstruos tirés normalmente.
-	                if (extra.template != null && extra.template!!.getAggroDistance() > this.aggroDistance) {
-	                    this.aggroDistance = extra.template!!.getAggroDistance()
+	                if (extra.template != null && extra.template.getAggroDistance() > this.aggroDistance) {
+	                    this.aggroDistance = extra.template.getAggroDistance()
 	                }
 	                guid--
 	            }
 	            //Se verifica que él existe de monstruos de el alineación pedido para evitar los bucles infinies
 	            for (mob in possibles)
-	                if (mob.template!!.getAlign() == this.align)
+	                if (mob.template.getAlign() == this.align)
 	                    haveSameAlign = true
 	            if (!haveSameAlign)
 	                return //Si no y en no ha
@@ -816,10 +816,10 @@ class Monster {
 	                    var random = Formulas.getRandomValue(0, possibles.size - 1) //se toma un mob al azar en el tabla
 	                    Mob = possibles[random].getCopy()
 	                }
-	                while (Mob!!.template!!.getAlign() != this.align)
+	                while (Mob!!.template.getAlign() != this.align)
 	                this.mobs.put(guid, Mob)
-	                if (Mob!!.template!!.getAggroDistance() > this.aggroDistance)
-	                    this.aggroDistance = Mob!!.template!!.getAggroDistance()
+	                if (Mob.template.getAggroDistance() > this.aggroDistance)
+	                    this.aggroDistance = Mob.template.getAggroDistance()
 	                guid--
 	            }
 
@@ -860,8 +860,8 @@ class Monster {
 	                        continue
 	                    //Se toma un grado al azar entra 0 y size -1 parmis los mobs possibles
 	                    this.mobs.put(guid, mgs.get(Formulas.getRandomValue(0, mgs.size - 1)))
-	                    if (m!!.getAggroDistance() > this.aggroDistance)
-	                        this.aggroDistance = m!!.getAggroDistance()
+	                    if (m.getAggroDistance() > this.aggroDistance)
+	                        this.aggroDistance = m.getAggroDistance()
 	                    guid--
 	                } catch (e: Exception) {
 	                    e.printStackTrace()
@@ -869,7 +869,7 @@ class Monster {
 	            }
 
 	            for (mob in this.mobs.entries)// kralamour
-	                if(mob.value.template!!.getId() == 423)
+	                if(mob.value.template.getId() == 423)
 	                    this.orientation = 3
 	            if(!objects.isEmpty()) {
 	                for (value in java.util.regex.Pattern.compile(",").split(objects)) {
@@ -968,12 +968,12 @@ class Monster {
 	                    //se añade a la lista los grados possibles
 	                    var mg2 = mgs!!.getCopy()
 	                    mg2.modifStatbyLvl(lvl,0)
-	                    mg2.baseXp = mgs!!.baseXp
+	                    mg2.baseXp = mgs.baseXp
 	                    this.isHotomani = true
 	                    //Se toma un grado al azar entra 0 y size -1 parmis los mobs possibles
 	                    this.mobs.put(guid, mg2)
-	                    if (m!!.getAggroDistance() > this.aggroDistance)
-	                        this.aggroDistance = m!!.getAggroDistance()
+	                    if (m.getAggroDistance() > this.aggroDistance)
+	                        this.aggroDistance = m.getAggroDistance()
 	                    guid--
 	                } catch (e: Exception) {
 	                    e.printStackTrace()
@@ -1006,9 +1006,9 @@ class Monster {
 	            this.aggroDistance = 0
 	            for (e in this.mobs.entries) {
 	                var mb = e.value
-	                if (mb.template!!.getId() != id) {
-	                    if (mb.template!!.getAggroDistance() > this.aggroDistance) {
-	                        this.aggroDistance = mb.template!!.getAggroDistance()
+	                if (mb.template.getId() != id) {
+	                    if (mb.template.getAggroDistance() > this.aggroDistance) {
+	                        this.aggroDistance = mb.template.getAggroDistance()
 	                    }
 	                }
 	            }
@@ -1017,7 +1017,7 @@ class Monster {
 	    fun haveMineur(): Boolean {
 	            for (e in this.mobs.entries) {
 	                var mb = e.value
-	                if (mb.template!!.getId() == 118) {
+	                if (mb.template.getId() == 118) {
 	                    return true
 	                }
 	            }
@@ -1147,11 +1147,11 @@ class Monster {
 	                    colorsAndAccessories.append(";")
 	                }
 	                var mob = entry.value
-	                var templateId = mob!!.template!!.getId()
+	                var templateId = mob.template.getId()
 	                mobIDs.append(templateId)
-	                mobGFX.append(mob!!.template!!.getGfxId()).append("^").append(mob!!.getSize())
-	                mobLevels.append(mob!!.getLevel())
-	                var mobColors = mob!!.template!!.getColors()
+	                mobGFX.append(mob.template.getGfxId()).append("^").append(mob.getSize())
+	                mobLevels.append(mob.getLevel())
+	                var mobColors = mob.template.getColors()
 	                if (mobColors == null || mobColors.isEmpty()) mobColors = "-1,-1,-1"
 	                var mobAccessories: String? = null
 	                if (templateId == 534 || templateId == 547) mobAccessories = "0,1C3C,1C40,0"
@@ -1338,9 +1338,9 @@ class Monster {
 	        }
 
 	    fun GrowMGByDiff(fightDiff: Int) {
-	            var MG5 = this.template!!.getGrade(5)
-	            var MG4 = this.template!!.getGrade(4)
-	            var MG1 = this.template!!.getGrade(1)
+	            var MG5 = this.template.getGrade(5)
+	            var MG4 = this.template.getGrade(4)
+	            var MG1 = this.template.getGrade(1)
 	            when ((fightDiff).toInt()) {
 	                1 -> {
 	                    var lvlMin = MG4!!.level
@@ -1357,16 +1357,16 @@ class Monster {
 	                    this.level = LvlMG6
 	                    this.size = 115
 	                    // XP
-	                    var XPMG6 = MG5!!.baseXp + (MG5!!.baseXp - MG1!!.baseXp)
+	                    var XPMG6 = MG5.baseXp + (MG5.baseXp - MG1!!.baseXp)
 	                    // INIT
-	                    var INITMG6 = MG5!!.init + (MG5!!.init - MG1!!.init)
+	                    var INITMG6 = MG5.init + (MG5.init - MG1.init)
 	                    this.init = INITMG6
 	                    this.baseXp = XPMG6
 	                }
 	                2, 3, 4 -> {
 	                    this.level = MG5!!.level + fightDiff*50 
 	                    this.size = 100 + fightDiff*15 
-	                    var XPMG7 = MG5!!.baseXp + (MG5!!.baseXp - MG1!!.baseXp) + (fightDiff*50 * 100)
+	                    var XPMG7 = MG5.baseXp + (MG5.baseXp - MG1!!.baseXp) + (fightDiff*50 * 100)
 	                    this.baseXp = XPMG7
 	                }
 	            }
@@ -1459,7 +1459,7 @@ class Monster {
 	        }
 
 	    fun getStats(): Stats {
-	            if(this.template!!.getId() == 42 && !stats.containsKey(EffectConstant.STATS_CREATURE))
+	            if(this.template.getId() == 42 && !stats.containsKey(EffectConstant.STATS_CREATURE))
 	                stats.put(EffectConstant.STATS_CREATURE, 5)
 	            if(this.stats.get(-1) != null) {
 	                var LinkedHashMap: Map<Int, Int> = LinkedHashMap()

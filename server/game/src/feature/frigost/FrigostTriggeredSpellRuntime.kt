@@ -119,7 +119,7 @@ object FrigostTriggeredSpellRuntime {
 
     private fun fire(fight: Fight, state: FightState, registration: Registration,
                      eventActor: Fighter?, targetReference: Fighter?) {
-        if (registration.owner == null || registration.owner!!.isDead() || state.depth >= MAX_TRIGGER_DEPTH) {
+        if (registration.owner == null || registration.owner.isDead() || state.depth >= MAX_TRIGGER_DEPTH) {
             return
         }
         if (!passesChance(registration)) {
@@ -140,7 +140,7 @@ object FrigostTriggeredSpellRuntime {
             val sort = grade.spellID.toString() + "," + targetCellId + "," + grade.spriteID + "," +
                 grade.level + "," + grade.spriteInfos
             SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 300,
-                registration.owner!!.getId().toString(), sort)
+                registration.owner.getId().toString(), sort)
             grade.applySpellEffectToFight(fight, registration.owner, targetCell, false, false)
         } finally {
             state.depth--
@@ -160,7 +160,7 @@ object FrigostTriggeredSpellRuntime {
             return -1
         }
         return when (registration.definition.getTargetMode()) {
-            FrigostTriggeredSpellTargetMode.OWNER -> if (registration.owner!!.getCell() == null) -1 else registration.owner!!.getCell()!!.getId()
+            FrigostTriggeredSpellTargetMode.OWNER -> if (registration.owner!!.getCell() == null) -1 else registration.owner.getCell()!!.getId()
             FrigostTriggeredSpellTargetMode.EVENT_ACTOR -> {
                 if (eventActor != null && eventActor.getCell() != null) {
                     eventActor.getCell()!!.getId()
@@ -224,7 +224,7 @@ object FrigostTriggeredSpellRuntime {
             val result = ArrayList<Registration>()
             for (registration in registrations) {
                 if (registration.owner != null && owner != null
-                    && registration.owner!!.getId() == owner.getId()) {
+                    && registration.owner.getId() == owner.getId()) {
                     result.add(registration)
                 }
             }

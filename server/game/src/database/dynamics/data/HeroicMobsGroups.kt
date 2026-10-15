@@ -67,7 +67,7 @@ class HeroicMobsGroups(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSour
             prepare.setString(4, groups.toString())
             prepare.setString(5, objects.toString())
             prepare.setInt(6, group.starBonus.toInt())
-            execute(prepare!!)
+            execute(prepare)
         } catch (e: SQLException) {
             super.sendError("HeroicMobsGroups insert", e)
         } finally {
@@ -93,7 +93,7 @@ class HeroicMobsGroups(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSour
             prepare.setLong(2, group.id.toLong())
             prepare.setInt(3, map.toInt())
             prepare.setString(4, groups.toString())
-            execute(prepare!!)
+            execute(prepare)
         } catch (e: SQLException) {
             super.sendError("HeroicMobsGroups update", e)
         } finally {
@@ -115,7 +115,7 @@ class HeroicMobsGroups(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSour
             prepare!!.setLong(1, group.id.toLong())
             prepare.setInt(2, map.toInt())
             prepare.setString(3, groups.toString())
-            execute(prepare!!)
+            execute(prepare)
         } catch (e: SQLException) {
             super.sendError("HeroicMobsGroups delete", e)
         } finally {
@@ -168,7 +168,7 @@ class HeroicMobsGroups(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSour
             prepare.setInt(2, group.cellId)
             prepare.setString(3, World.world.getGroupFix(map.toInt(), group.cellId)["groupData"])
             prepare.setString(4, objects.toString())
-            execute(prepare!!)
+            execute(prepare)
         } catch (e: SQLException) {
             super.sendError("HeroicMobsGroups insertFix", e)
         } finally {
@@ -190,7 +190,7 @@ class HeroicMobsGroups(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSour
                 prepare.setLong(2, Integer.parseInt(split[0]).toLong())
                 prepare.setInt(3, Integer.parseInt(split[1]))
                 prepare.setString(4, World.world.getGroupFix(Integer.parseInt(split[0]), Integer.parseInt(split[1]))["groupData"])
-                execute(prepare!!)
+                execute(prepare)
             }
         } catch (e: SQLException) {
             super.sendError("HeroicMobsGroups updateFix", e)

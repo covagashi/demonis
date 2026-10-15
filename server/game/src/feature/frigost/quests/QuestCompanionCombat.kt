@@ -92,7 +92,7 @@ object QuestCompanionCombat {
         owner.getAllCompagnons().removeIf { proxy ->
             val old = proxy.fight ?: return@removeIf false
             val f = old.getFighterByPerso(proxy)
-            if (!isCompanion(f) || f!!.invocator == null || f!!.invocator!!.getPlayer() !== owner) return@removeIf false
+            if (!isCompanion(f) || f!!.invocator == null || f.invocator!!.getPlayer() !== owner) return@removeIf false
             old.resetRoublabotControl(f) // Existing mandatory-invocación UI restoration.
             if (owner.getCurrentCompagnon() === f) owner.deleteCurrentCompagnon()
             proxy.fight = null; true

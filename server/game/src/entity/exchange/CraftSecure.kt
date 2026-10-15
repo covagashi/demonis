@@ -28,7 +28,7 @@ class CraftSecure(player1: Player, player2: Player) : PlayerExchange(player1, pl
     init {
         val job = this.player1.getMetierBySkill(this.player1.isCraftingType[1])
         this.maging = job!!.template.isMaging()
-        val nb = if (this.maging) 3 else JobConstant.getTotalCaseByJobLevel(job!!.get_lvl())
+        val nb = if (this.maging) 3 else JobConstant.getTotalCaseByJobLevel(job.get_lvl())
         this.maxCase = nb
     }
 

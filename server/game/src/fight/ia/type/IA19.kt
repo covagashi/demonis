@@ -20,7 +20,7 @@ class IA19(fight: Fight, fighter: Fighter, count: Byte) : AbstractIA(fight, figh
             val ennemy = Function.getInstance().getNearestEnnemy(this.fight, this.fighter)
 
             var dist1 = PathFinding.getDistanceBetween(this.fight.getMap(), friend!!.cell!!.id, ennemy!!.cell!!.id)
-            val dist2 = PathFinding.getDistanceBetween(this.fight.getMap(), this.fighter!!.cell!!.id, ennemy!!.cell!!.id)
+            val dist2 = PathFinding.getDistanceBetween(this.fight.getMap(), this.fighter.cell!!.id, ennemy.cell!!.id)
 
             var needTp = dist2 > dist1
 
@@ -37,7 +37,7 @@ class IA19(fight: Fight, fighter: Fighter, count: Byte) : AbstractIA(fight, figh
             }
 
             if (this.fighter.getCurPm(this.fight) > 0 && dist1 != -5) {
-                val dist = PathFinding.getDirBetweenTwoCase(this.fighter!!.cell!!.id, ennemy!!.cell!!.id, this.fight.getMap(), true).code
+                val dist = PathFinding.getDirBetweenTwoCase(this.fighter.cell!!.id, ennemy.cell!!.id, this.fight.getMap(), true).code
                 if (dist > 1) {
                     Function.getInstance().moveNearIfPossible(this.fight, this.fighter, ennemy)
                 }

@@ -31,9 +31,9 @@ class HdvCategory(categoryId: Int) {
     fun delEntry(toDel: HdvEntry): Boolean {
         var toReturn = false
         this.templates[toDel.gameObject!!.template.id]!!.delEntry(toDel)
-        toReturn = this.templates[toDel.gameObject!!.template.id]!!.isEmpty()
+        toReturn = this.templates[toDel.gameObject.template.id]!!.isEmpty()
         if (toReturn)
-            delTemplate(toDel.gameObject!!.template.id)
+            delTemplate(toDel.gameObject.template.id)
         return toReturn
     }
 

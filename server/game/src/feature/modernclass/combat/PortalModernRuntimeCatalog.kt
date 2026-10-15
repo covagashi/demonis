@@ -1005,10 +1005,10 @@ object PortalModernRuntimeCatalog {
         b!!.removeFighter(second)
         first.setCell(b)
         second.setCell(a)
-        b!!.addFighter(first)
-        a!!.addFighter(second)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, first.getId().toString() + "", first.getId().toString() + "," + b!!.getId())
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, second.getId().toString() + "", second.getId().toString() + "," + a!!.getId())
+        b.addFighter(first)
+        a.addFighter(second)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, first.getId().toString() + "", first.getId().toString() + "," + b.getId())
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, second.getId().toString() + "", second.getId().toString() + "," + a.getId())
     }
 
     private fun enemyTarget(caster: Fighter, target: Fighter?): Fighter? {

@@ -150,9 +150,9 @@ class SteamerTurretManager private constructor() {
         val grade = SteamerSummonData.create(template, owner, businessType!!, summonRank)
         grade.setInFightID(fight.getNextLowerFighterGuid())
         grade.spells.clear()
-        SteamerTurretSpellGrade.prepare(grade, businessType!!, summonRank)
+        SteamerTurretSpellGrade.prepare(grade, businessType, summonRank)
 
-        val turret = ModernInvocationControl.createSourceDefined(fight, owner, grade, name, gfxId, businessType)!!
+        val turret = ModernInvocationControl.createSourceDefined(fight, owner, grade, name, gfxId, businessType)
         turret.setControllable(false)
         turret.setTeam(owner.getTeam())
         turret.setInvocator(owner)
@@ -450,7 +450,7 @@ class SteamerTurretManager private constructor() {
             val attackDistance = if (attacker == null || attacker.getCell() == null)
                 Int.MAX_VALUE
             else
-                PathFinding.getDistanceBetween(fight!!.getMap(), attacker.getCell()!!.getId(), target.getCell()!!.getId())
+                PathFinding.getDistanceBetween(fight.getMap(), attacker.getCell()!!.getId(), target.getCell()!!.getId())
             if (attackDistance <= 1) {
                 // Fuente effect765 redirects the complete already-computed golpe.
                 REDIRECTING.set(true)
@@ -459,8 +459,8 @@ class SteamerTurretManager private constructor() {
                 } finally {
                     REDIRECTING.remove()
                 }
-                SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 100, "" + attacker!!.getId(), turret!!.getId().toString() + ",-" + incomingDamage)
-                if (turret.getPdv() <= 0 && !turret.isDead()) fight!!.onFighterDie(turret, attacker)
+                SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 100, "" + attacker!!.getId(), turret.getId().toString() + ",-" + incomingDamage)
+                if (turret.getPdv() <= 0 && !turret.isDead()) fight.onFighterDie(turret, attacker)
                 return 0
             }
         }
@@ -474,7 +474,7 @@ class SteamerTurretManager private constructor() {
         val fight = target.getFight()
         if (PathFinding.getDistanceBetween(fight!!.getMap(), attacker.getCell()!!.getId(), target.getCell()!!.getId()) <= 1) return
         val state = state(fight, false) ?: return
-        for (turret in ArrayList(fight!!.getFighters(3))) {
+        for (turret in ArrayList(fight.getFighters(3))) {
             val protectedAllies = state.automaticProtectedAllies[turret!!.getId()]
             if (!turret.isDead() && isAutomatic(fight, turret) && protectedAllies != null && protectedAllies.contains(target.getId()))
                 triggerAutomaticRanged(fight, turret, turret.getInvocator(), target, attacker)
@@ -496,7 +496,7 @@ class SteamerTurretManager private constructor() {
     fun ownedTurrets(fight: Fight?, owner: Fighter?): MutableList<Fighter> {
         val result = ArrayList<Fighter>()
         if (fight == null || owner == null) return result
-        for (fighter in fight.getFighters(3)) if (isOwnedTurret(owner, fighter) && !fighter!!.isDead()) result.add(fighter)
+        for (fighter in fight.getFighters(3)) if (isOwnedTurret(owner, fighter) && !fighter.isDead()) result.add(fighter)
         return result
     }
 

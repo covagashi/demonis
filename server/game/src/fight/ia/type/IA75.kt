@@ -33,7 +33,7 @@ class IA75(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(figh
                 }
             }
             if (this.fighter.getCurPa(this.fight) > 0) {
-                if (Function.getInstance().attackIfPossibleTot(this.fight!!, this.fighter!!, target!!)) {
+                if (Function.getInstance().attackIfPossibleTot(this.fight, this.fighter, target!!)) {
                     time = 1500
                 }
             }

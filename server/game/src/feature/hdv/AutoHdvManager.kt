@@ -314,7 +314,7 @@ class AutoHdvManager private constructor() {
             val item = template.createNewItem(quantity, false, 1)
             val candidates = AutoHdvRules.exoCandidates(template.getStrTemplate(), item!!.getStats().getEffects())
             if (!candidates.isEmpty()) {
-                item!!.getStats().getEffects().put(candidates.get(random.nextInt(candidates.size)), 1)
+                item.getStats().getEffects().put(candidates.get(random.nextInt(candidates.size)), 1)
                 exoStockCount++
             }
             return item
@@ -575,7 +575,7 @@ class AutoHdvManager private constructor() {
             for (entry in hdv.getAllEntry()) {
                 if (entry.owner != SYSTEM_OWNER || entry.gameObject == null)
                     continue
-                if (entry.gameObject!!.getGuid() == metadata.itemId)
+                if (entry.gameObject.getGuid() == metadata.itemId)
                     return ManagedMemoryEntry(hdv, entry)
             }
         }
@@ -587,7 +587,7 @@ class AutoHdvManager private constructor() {
                 && metadata != null
                 && entry.owner == SYSTEM_OWNER
                 && entry.gameObject != null
-                && entry.gameObject!!.getGuid() == metadata.itemId)
+                && entry.gameObject.getGuid() == metadata.itemId)
     }
 
     private fun deleteMetadataByItemId(itemId: Long) {
@@ -608,7 +608,7 @@ class AutoHdvManager private constructor() {
         for (hdv in World.world.getHdvs()) {
             for (entry in hdv.getAllEntry()) {
                 if (entry.owner == SYSTEM_OWNER && entry.gameObject != null)
-                    knownItemIds.add(entry.gameObject!!.getGuid())
+                    knownItemIds.add(entry.gameObject.getGuid())
             }
         }
 
@@ -639,7 +639,7 @@ class AutoHdvManager private constructor() {
             for (entry in hdv.getAllEntry()) {
                 if (entry.owner == SYSTEM_OWNER
                         && entry.gameObject != null
-                        && hasMetadata(entry.gameObject!!.getGuid())) {
+                        && hasMetadata(entry.gameObject.getGuid())) {
                     count++
                 }
             }
@@ -671,7 +671,7 @@ class AutoHdvManager private constructor() {
             // IMPORTANTE : usar el conteneur HDV exacto encontrado en memoria.
             // World.getHdv(hdvId) applique changeHdv() et peut rediriger un alias
             // de mapa (ej. 4622 -> 4216) hacia un otro HDV.
-            if (!managed!!.hdv.delEntry(memoryEntry))
+            if (!managed.hdv.delEntry(memoryEntry))
                 continue
 
             Database.getDynamics().hdvObjectData!!.delete(memoryEntry.gameObject!!.getGuid())
@@ -804,8 +804,8 @@ class AutoHdvManager private constructor() {
         for (hdv in World.world.getHdvs()) {
             for (entry in hdv.getAllEntry()) {
                 if (entry != null && entry.owner == SYSTEM_OWNER && entry.gameObject != null
-                        && entry.gameObject!!.getTemplate() != null
-                        && entry.gameObject!!.getTemplate().getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
+                        && entry.gameObject.getTemplate() != null
+                        && entry.gameObject.getTemplate().getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
                     systemCertificatePresent = true
                     break
                 }

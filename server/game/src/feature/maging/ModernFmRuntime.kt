@@ -52,7 +52,7 @@ object ModernFmRuntime {
     fun buffer(c: GameClient, packet: String): Boolean { val s = STAGE.get() ?: return false; s.packets.add(Packet(c, packet)); return true }
 
     @JvmStatic
-    fun cloneForAttempt(source: GameObject): GameObject { val s = STAGE.get(); return if (s == null) (if (source.quantity == 1) copy(source) else GameObject.getCloneObjet(source, 1))!! else s.clone!! }
+    fun cloneForAttempt(source: GameObject): GameObject { val s = STAGE.get(); return if (s == null) (if (source.quantity == 1) copy(source) else GameObject.getCloneObjet(source, 1)) else s.clone!! }
 
     /** RAM-only permission for this hilo's staged identities. DAO guards remain fenced. */
     @JvmStatic
@@ -137,13 +137,13 @@ object ModernFmRuntime {
             QuestPersistenceFence.begin(p.getId(), ids); BLOCKED_BANKS.add(p.getAccID()); STAGE.set(stage)
             try {
                 for (old in original.values) {
-                    val staged = copy(old); stage.objects.add(staged!!); World.world.addGameObjectInWorld(staged!!)
-                    if (inventory.containsKey(old.guid)) p.getItems().put(old.guid, staged!!)
-                    else { val index = p.getAccount().bank.indexOf(old); p.getAccount().bank.set(index, staged!!) }
+                    val staged = copy(old); stage.objects.add(staged); World.world.addGameObjectInWorld(staged)
+                    if (inventory.containsKey(old.guid)) p.getItems().put(old.guid, staged)
+                    else { val index = p.getAccount().bank.indexOf(old); p.getAccount().bank.set(index, staged) }
                 }
                 var componentId = component.guid
-                if (bank) { val stagedBank = World.world.getGameObject(componentId); if (stagedBank!!.quantity == 1) { p.getAccount().bank.remove(stagedBank); World.world.forgetQuestObjectInMemory(componentId) } else stagedBank!!.quantity = stagedBank!!.quantity - 1
-                    World.world.addGameObjectInWorld(bankUnit!!); p.addObjet(bankUnit!!); componentId = bankUnit!!.guid }
+                if (bank) { val stagedBank = World.world.getGameObject(componentId); if (stagedBank!!.quantity == 1) { p.getAccount().bank.remove(stagedBank); World.world.forgetQuestObjectInMemory(componentId) } else stagedBank.quantity = stagedBank.quantity - 1
+                    World.world.addGameObjectInWorld(bankUnit!!); p.addObjet(bankUnit); componentId = bankUnit.guid }
                 j.ingredients.clear(); j.ingredients.put(targetId, 1); j.ingredients.put(componentId, 1); if (signature != null) j.ingredients.put(signatureId, 1)
                 j.craft(false, 1)
                 if (stage.outcome == null) throw IllegalArgumentException("Intento rechazado por el motor ; ningún consumo registrado.")

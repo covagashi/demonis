@@ -371,7 +371,7 @@ class Action {
                     // Some native answers chain bank opening (-1) and diálogo closing (1/DV).
                     // The bank acción already cerrado the diálogo: never erase its new exchange.
                     if (player.getExchangeAction() != null
-                            && player.getExchangeAction()!!.type == ExchangeAction.IN_BANK)
+                            && player.getExchangeAction().type == ExchangeAction.IN_BANK)
                         return false;
                     SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                     player.setExchangeAction(null);
@@ -476,8 +476,8 @@ class Action {
                     var obj = T.createNewItem(quantity, false,1)!!
                     obj.setPosition(position);
                     //Si vuelve true, se el añade al mundo
-                    if (player.addObjet(obj!!, true))
-                        World.world.addGameObject(obj!!,true);
+                    if (player.addObjet(obj, true))
+                        World.world.addGameObject(obj,true);
                     //SocketManager.GAME_SEND_OBJET_MOVE_PACKET(player, obj);
 
                     SocketManager.GAME_SEND_Ow_PACKET(player);
@@ -485,7 +485,7 @@ class Action {
 
                     var morphid = 0
                     if (position == Constant.ITEM_POS_ARME) {
-                        morphid = obj!!.getTemplate().id - 12681;
+                        morphid = obj.getTemplate().id - 12681;
                         player.setFullMorph(morphid, false, false);
                         var fullMorph = World.world.getFullMorph(morphid)
 
@@ -498,17 +498,17 @@ class Action {
                         player.setToniqueEquilibrage(player.generateStatsTonique(fullMorph.toMutableMap()));
 
                     } else {// Tourmenteur ; on d?morphe
-                        if (Constant.isIncarnationWeapon(obj!!.getTemplate().id))
+                        if (Constant.isIncarnationWeapon(obj.getTemplate().id))
                             player.unsetFullMorph();
                     }
 
                     var t2 = World.world.getObjTemplate(VerifCertificatID)
                     var obj2 = t2!!.createNewItem(1, false,1)!!
-                    obj2!!.refreshStatsObjet("325#0#0#"
+                    obj2.refreshStatsObjet("325#0#0#"
                             + System.currentTimeMillis());
-                    if (player.addObjet(obj2!!, false)) {
-                        SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj2!!.getTemplate().id);
-                        World.world.addGameObject(obj2!!,true);
+                    if (player.addObjet(obj2, false)) {
+                        SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj2.getTemplate().id);
+                        World.world.addGameObject(obj2,true);
                     }
                     player.setPdv(player.getMaxPdv());
                     SocketManager.GAME_SEND_STATS_PACKET(player);
@@ -554,7 +554,7 @@ class Action {
                             return true;
                         var O = T.createNewItem(count, false,0)!!
                         //Si vuelve true, se el añade al mundo
-                        if (player.addObjet(O!!, true))
+                        if (player.addObjet(O, true))
                             World.world.addGameObject(O, true);
                     } else {
                         player.removeByTemplateID(tID, -count);
@@ -987,7 +987,7 @@ class Action {
                 {
                     var obj2 = World.world.getGameObject(itemID)
                     if (player.hasItemTemplate(obj2!!.getTemplate().id, 1)) {
-                        player.removeByTemplateID(obj2!!.getTemplate().id, 1);
+                        player.removeByTemplateID(obj2.getTemplate().id, 1);
                         var h = World.world.getHouseManager().getHouseByPerso(player)
                         if (h == null)
                             return true;
@@ -1381,7 +1381,7 @@ class Action {
                             return true;
                         var O = T.createNewItem(count, true,0)!!
                         //Si vuelve true, se el añade al mundo
-                        if (player.addObjet(O!!, true))
+                        if (player.addObjet(O, true))
                             World.world.addGameObject(O, true);
 
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;" + count + "~" + tID);
@@ -1455,16 +1455,16 @@ class Action {
                     player.get_traque()!!.setTime(System.currentTimeMillis());
                     var obj = player.getItemTemplate(10085)
                     if(obj != null)
-                        player.removeItem(obj!!.getGuid(), player.getNbItemTemplate(10085), true, true);
+                        player.removeItem(obj.getGuid(), player.getNbItemTemplate(10085), true, true);
                     var T = World.world.getObjTemplate(10085)
                     var newObj = T!!.createNewItem(20, false,0)!!
-                    newObj!!.addTxtStat(Constant.STATS_NAME_TRAQUE, tempP.getName());
-                    newObj!!.addTxtStat(Constant.STATS_ALIGNEMENT_TRAQUE, Integer.toHexString(tempP.get_align().toInt()) + "");
-                    newObj!!.addTxtStat(Constant.STATS_GRADE_TRAQUE, Integer.toHexString(tempP.getALvl()) + "");
-                    newObj!!.addTxtStat(Constant.STATS_NIVEAU_TRAQUE, Integer.toHexString(tempP.getLevel()) + "");
+                    newObj.addTxtStat(Constant.STATS_NAME_TRAQUE, tempP.getName());
+                    newObj.addTxtStat(Constant.STATS_ALIGNEMENT_TRAQUE, Integer.toHexString(tempP.get_align().toInt()) + "");
+                    newObj.addTxtStat(Constant.STATS_GRADE_TRAQUE, Integer.toHexString(tempP.getALvl()) + "");
+                    newObj.addTxtStat(Constant.STATS_NIVEAU_TRAQUE, Integer.toHexString(tempP.getLevel()) + "");
 
-                    if (player.addObjet(newObj!!, true))
-                        World.world.addGameObject(newObj!!, true);
+                    if (player.addObjet(newObj, true))
+                        World.world.addGameObject(newObj, true);
                 } else {
                     SocketManager.GAME_SEND_MESSAGE(player, "Acabas de firmar un contrato, ¡debes descansar!", "000000");
                 }
@@ -1537,9 +1537,9 @@ class Action {
                 if (player.hasItemTemplate(361, 100)) {
                     player.removeByTemplateID(361, 100);
                     var newObjAdded = World.world.getObjTemplate(9201)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                 }
 
@@ -1732,7 +1732,7 @@ class Action {
                 val MyPets = World.world.getPetsEntry(pets.getGuid())
                 if (MyPets == null)
                     return true;
-                if (EPO!!.getTemplate().getConditions().contains("" + pets.getTemplate().id))
+                if (EPO.getTemplate().getConditions().contains("" + pets.getTemplate().id))
                     MyPets.giveEpo(player);
 
             }
@@ -1745,7 +1745,7 @@ class Action {
                     SocketManager.GAME_SEND_MESSAGE(player, "Ahora tienes un nuevo título.");
                     SocketManager.GAME_SEND_STATS_PACKET(player);
                     Database.getStatics().playerData!!.update(player);
-                    if (target!!.getFight() == null)
+                    if (target.getFight() == null)
                         SocketManager.GAME_SEND_ALTER_GM_PACKET(player.getCurMap(), player);
                 } catch (e: Exception) {
                     e.printStackTrace();
@@ -1820,27 +1820,27 @@ class Action {
                 var type11 = (args).toInt()
                 if (type11 == 1) {
                     var newObjAdded = World.world.getObjTemplate(970)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 970);
                     player.teleport(844.toShort(), 212);
                 } else if (type11 == 2) {
                     var newObjAdded = World.world.getObjTemplate(969)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 969);
                     player.teleport(844.toShort(), 212);
                 } else if (type11 == 3) {
                     var newObjAdded = World.world.getObjTemplate(971)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 971);
@@ -1868,14 +1868,14 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                 + newQua2 + "~" + newObj2);
                         var newObjAdded = World.world.getObjTemplate(newObj1)!!.createNewItem(newQua1, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded!!, true);
-                            player.addObjet(newObjAdded!!);
+                        if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                            World.world.addGameObject(newObjAdded, true);
+                            player.addObjet(newObjAdded);
                         }
                         var newObjAdded1 = World.world.getObjTemplate(newObj2)!!.createNewItem(newQua2, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded1!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded1!!, true);
-                            player.addObjet(newObjAdded1!!);
+                        if (!player.addObjetSimiler(newObjAdded1, true, -1)) {
+                            World.world.addGameObject(newObjAdded1, true);
+                            player.addObjet(newObjAdded1);
                         }
                     } else {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
@@ -1908,9 +1908,9 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                 + newQua1 + "~" + newObj1);
                         var newObjAdded = World.world.getObjTemplate(newObj1)!!.createNewItem(newQua1, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded!!, true);
-                            player.addObjet(newObjAdded!!);
+                        if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                            World.world.addGameObject(newObjAdded, true);
+                            player.addObjet(newObjAdded);
                         }
                     } else {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
@@ -2000,9 +2000,9 @@ class Action {
                         player.removeByTemplateID(obj3, qua3);
                         player.removeByTemplateID(obj4, qua4);
                         var newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded!!, true);
-                            player.addObjet(newObjAdded!!);
+                        if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                            World.world.addGameObject(newObjAdded, true);
+                            player.addObjet(newObjAdded);
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + qua0 + "~" + obj0);
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + qua1 + "~" + obj1);
@@ -2048,9 +2048,9 @@ class Action {
                         player.removeByTemplateID(obj2, qua2);
                         player.removeByTemplateID(obj3, qua3);
                         var newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded!!, true);
-                            player.addObjet(newObjAdded!!);
+                        if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                            World.world.addGameObject(newObjAdded, true);
+                            player.addObjet(newObjAdded);
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + qua0 + "~" + obj0);
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + qua1 + "~" + obj1);
@@ -2090,9 +2090,9 @@ class Action {
                         player.removeByTemplateID(obj1, qua1);
                         player.removeByTemplateID(obj2, qua2);
                         var newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded!!, true);
-                            player.addObjet(newObjAdded!!);
+                        if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                            World.world.addGameObject(newObjAdded, true);
+                            player.addObjet(newObjAdded);
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + qua0 + "~" + obj0);
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + qua1 + "~" + obj1);
@@ -2117,14 +2117,14 @@ class Action {
                     player.removeByTemplateID(1021, 1);
                     player.removeByTemplateID(1089, 1);
                     var newObj1 = World.world.getObjTemplate(1020)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObj1!!, true, -1)) {
-                        World.world.addGameObject(newObj1!!, true);
-                        player.addObjet(newObj1!!);
+                    if (!player.addObjetSimiler(newObj1, true, -1)) {
+                        World.world.addGameObject(newObj1, true);
+                        player.addObjet(newObj1);
                     }
                     var newObj2 = World.world.getObjTemplate(1022)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObj2!!, true, -1)) {
-                        World.world.addGameObject(newObj2!!, true);
-                        player.addObjet(newObj2!!);
+                    if (!player.addObjetSimiler(newObj2, true, -1)) {
+                        World.world.addGameObject(newObj2, true);
+                        player.addObjet(newObj2);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~"
                             + 1089);
@@ -2218,9 +2218,9 @@ class Action {
                     if (player.hasItemTemplate(obj, qua)) {
                         player.removeByTemplateID(obj, qua);
                         var newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded!!, true);
-                            player.addObjet(newObjAdded!!);
+                        if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                            World.world.addGameObject(newObjAdded, true);
+                            player.addObjet(newObjAdded);
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + qua + "~" + obj);
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;"
@@ -2290,7 +2290,7 @@ class Action {
                                 return true;
                             var O = T.createNewItem(count, false,0)!!
                             //Si vuelve true, se el añade al mundo
-                            if (player.addObjet(O!!, true))
+                            if (player.addObjet(O, true))
                                 World.world.addGameObject(O, true);
                         } else {
                             player.removeByTemplateID(tID, -count);
@@ -2324,9 +2324,9 @@ class Action {
                     return true;
                 if (!player.hasItemTemplate(IdObj, 1)) {
                     var newObjAdded = World.world.getObjTemplate(IdObj)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                 } else {
                     SocketManager.GAME_SEND_MESSAGE(player, "Ya tienes el objeto.");
@@ -2345,9 +2345,9 @@ class Action {
                         player.removeByTemplateID(369, 1);
 
                         var newObjAdded = World.world.getObjTemplate(960)!!.createNewItem(1, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded!!, true);
-                            player.addObjet(newObjAdded!!);
+                        if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                            World.world.addGameObject(newObjAdded, true);
+                            player.addObjet(newObjAdded);
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + 757);
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + 368);
@@ -2406,9 +2406,9 @@ class Action {
                         SocketManager.GAME_SEND_STATS_PACKET(player);
                     var OT = World.world.getObjTemplate(6653)
                     var obj = OT!!.createNewItem(1, false,0)!!
-                    if (player.addObjet(obj!!, true))//Si el jugador no tenía de objeto similar
-                        World.world.addGameObject(obj!!, true);
-                    obj!!.refreshStatsObjet("325#0#0#"
+                    if (player.addObjet(obj, true))//Si el jugador no tenía de objeto similar
+                        World.world.addGameObject(obj, true);
+                    obj.refreshStatsObjet("325#0#0#"
                             + System.currentTimeMillis());
                     Database.getStatics().playerData!!.update(player);
                     SocketManager.GAME_SEND_Ow_PACKET(player);
@@ -2446,9 +2446,9 @@ class Action {
                     if (player.isOnline())
                         SocketManager.GAME_SEND_STATS_PACKET(player);
                     var newObjAdded = World.world.getObjTemplate(998)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 998);
@@ -2470,9 +2470,9 @@ class Action {
                     if (player.isOnline())
                         SocketManager.GAME_SEND_STATS_PACKET(player);
                     var newObjAdded = World.world.getObjTemplate(1004)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 1004);
@@ -2517,9 +2517,9 @@ class Action {
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 2 + "~"
                             + 1001);
                     var newObjAdded = World.world.getObjTemplate(6716)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 6716);
@@ -2583,9 +2583,9 @@ class Action {
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~"
                             + 1009);
                     var newObjAdded = World.world.getObjTemplate(1086)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 1086);
@@ -2618,9 +2618,9 @@ class Action {
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~"
                             + 1086);
                     var newObjAdded = World.world.getObjTemplate(1088)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded!!, true);
-                        player.addObjet(newObjAdded!!);
+                    if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                        World.world.addGameObject(newObjAdded, true);
+                        player.addObjet(newObjAdded);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 1088);
@@ -2647,9 +2647,9 @@ class Action {
                         && player.getCurMap().getId().toInt() == 1014) {
                     player.setKamas(player.getKamas() - 1000);
                     var newObjAdded11 = World.world.getObjTemplate(1089)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded11!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded11!!, true);
-                        player.addObjet(newObjAdded11!!);
+                    if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
+                        World.world.addGameObject(newObjAdded11, true);
+                        player.addObjet(newObjAdded11);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 1089);
@@ -2665,9 +2665,9 @@ class Action {
                     return true;
                 player.teleport(1856.toShort(), 226);
                 var newObjAdded = World.world.getObjTemplate(1728)!!.createNewItem(1, false,0)!!
-                if (!player.addObjetSimiler(newObjAdded!!, true, -1)) {
-                    World.world.addGameObject(newObjAdded!!, true);
-                    player.addObjet(newObjAdded!!);
+                if (!player.addObjetSimiler(newObjAdded, true, -1)) {
+                    World.world.addGameObject(newObjAdded, true);
+                    player.addObjet(newObjAdded);
                 }
                 SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                         + 1728);
@@ -2679,9 +2679,9 @@ class Action {
                     return true;
                 player.teleport(9470.toShort(), 198);
                 var newObjAdded1 = World.world.getObjTemplate(8000)!!.createNewItem(1, false,0)!!
-                if (!player.addObjetSimiler(newObjAdded1!!, true, -1)) {
-                    World.world.addGameObject(newObjAdded1!!, true);
-                    player.addObjet(newObjAdded1!!);
+                if (!player.addObjetSimiler(newObjAdded1, true, -1)) {
+                    World.world.addGameObject(newObjAdded1, true);
+                    player.addObjet(newObjAdded1);
                 }
                 SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                         + 8000);
@@ -2709,9 +2709,9 @@ class Action {
                     player.removeByTemplateID(970, 1);
                     player.removeByTemplateID(971, 1);
                     var newObjAdded11 = World.world.getObjTemplate(972)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded11!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded11!!, true);
-                        player.addObjet(newObjAdded11!!);
+                    if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
+                        World.world.addGameObject(newObjAdded11, true);
+                        player.addObjet(newObjAdded11);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 972);
@@ -2730,33 +2730,33 @@ class Action {
                     }
                     if (type111 == 1) {
                         var newObjAdded11 = World.world.getObjTemplate(7890)!!.createNewItem(1, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded11!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded11!!, true);
-                            player.addObjet(newObjAdded11!!);
+                        if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
+                            World.world.addGameObject(newObjAdded11, true);
+                            player.addObjet(newObjAdded11);
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + 7890);
                     }
                     if (type111 == 2) {
                         var newObjAdded11 = World.world.getObjTemplate(7889)!!.createNewItem(1, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded11!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded11!!, true);
-                            player.addObjet(newObjAdded11!!);
+                        if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
+                            World.world.addGameObject(newObjAdded11, true);
+                            player.addObjet(newObjAdded11);
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + 7889);
                     }
                     if (type111 == 3) {
                         var newObjAdded11 = World.world.getObjTemplate(7888)!!.createNewItem(1, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded11!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded11!!, true);
-                            player.addObjet(newObjAdded11!!);
+                        if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
+                            World.world.addGameObject(newObjAdded11, true);
+                            player.addObjet(newObjAdded11);
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + 7888);
                     }
                     if (type111 == 4) {
                         var newObjAdded11 = World.world.getObjTemplate(7887)!!.createNewItem(1, false,0)!!
-                        if (!player.addObjetSimiler(newObjAdded11!!, true, -1)) {
-                            World.world.addGameObject(newObjAdded11!!, true);
-                            player.addObjet(newObjAdded11!!);
+                        if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
+                            World.world.addGameObject(newObjAdded11, true);
+                            player.addObjet(newObjAdded11);
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + 7887);
                     }
@@ -2974,9 +2974,9 @@ class Action {
                 if (player.getCurMap().getId().toInt() == 8317) {
                     player.teleport(8236.toShort(), 370);
                     var newObjAdded11 = World.world.getObjTemplate(7415)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded11!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded11!!, true);
-                        player.addObjet(newObjAdded11!!);
+                    if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
+                        World.world.addGameObject(newObjAdded11, true);
+                        player.addObjet(newObjAdded11);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 7415);
@@ -2987,16 +2987,16 @@ class Action {
                 //Mazmorra Bworker : Recompensa
                 player.teleport(4786.toShort(), 300);
                 var newObjAdded11 = World.world.getObjTemplate(6885)!!.createNewItem(1, false,0)!!
-                if (!player.addObjetSimiler(newObjAdded11!!, true, -1)) {
-                    World.world.addGameObject(newObjAdded11!!, true);
-                    player.addObjet(newObjAdded11!!);
+                if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
+                    World.world.addGameObject(newObjAdded11, true);
+                    player.addObjet(newObjAdded11);
                 }
                 SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                         + 6885);
                 var newObjAdded12 = World.world.getObjTemplate(8388)!!.createNewItem(1, false,0)!!
-                if (!player.addObjetSimiler(newObjAdded12!!, true, -1)) {
-                    World.world.addGameObject(newObjAdded12!!, true);
-                    player.addObjet(newObjAdded12!!);
+                if (!player.addObjetSimiler(newObjAdded12, true, -1)) {
+                    World.world.addGameObject(newObjAdded12, true);
+                    player.addObjet(newObjAdded12);
                 }
                 SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                         + 8388);
@@ -3008,9 +3008,9 @@ class Action {
                         && player.hasItemTemplate(6885, 1)) {
                     player.removeByTemplateID(6885, 1);
                     var newObjAdded121 = World.world.getObjTemplate(6887)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded121!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded121!!, true);
-                        player.addObjet(newObjAdded121!!);
+                    if (!player.addObjetSimiler(newObjAdded121, true, -1)) {
+                        World.world.addGameObject(newObjAdded121, true);
+                        player.addObjet(newObjAdded121);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~"
                             + 6885);
@@ -3023,9 +3023,9 @@ class Action {
                 //Regalo Bworker
                 var cadeau = Loterie.getCadeauBworker()
                 var newObjAdded121 = World.world.getObjTemplate(cadeau)!!.createNewItem(1, false,0)!!
-                if (!player.addObjetSimiler(newObjAdded121!!, true, -1)) {
-                    World.world.addGameObject(newObjAdded121!!, true);
-                    player.addObjet(newObjAdded121!!);
+                if (!player.addObjetSimiler(newObjAdded121, true, -1)) {
+                    World.world.addGameObject(newObjAdded121, true);
+                    player.addObjet(newObjAdded121);
                 }
                 SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                         + cadeau);
@@ -3036,9 +3036,9 @@ class Action {
                 if (player.getCurMap().getId().toInt() == 10213) {
                     player.teleport(6536.toShort(), 273);
                     var newObjAdded111 = World.world.getObjTemplate(8476)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded111!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded111!!, true);
-                        player.addObjet(newObjAdded111!!);
+                    if (!player.addObjetSimiler(newObjAdded111, true, -1)) {
+                        World.world.addGameObject(newObjAdded111, true);
+                        player.addObjet(newObjAdded111);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 8476);
@@ -3050,9 +3050,9 @@ class Action {
                 if (player.getCurMap().getId().toInt() == 10199) {
                     player.teleport(6738.toShort(), 213);
                     var newObjAdded111 = World.world.getObjTemplate(8477)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded111!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded111!!, true);
-                        player.addObjet(newObjAdded111!!);
+                    if (!player.addObjetSimiler(newObjAdded111, true, -1)) {
+                        World.world.addGameObject(newObjAdded111, true);
+                        player.addObjet(newObjAdded111);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 8477);
@@ -3079,9 +3079,9 @@ class Action {
                 if (player.getCurMap().getId().toInt() == 8497) {
                     player.teleport(8167.toShort(), 252);
                     var newObjAdded111 = World.world.getObjTemplate(7414)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded111!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded111!!, true);
-                        player.addObjet(newObjAdded111!!);
+                    if (!player.addObjetSimiler(newObjAdded111, true, -1)) {
+                        World.world.addGameObject(newObjAdded111, true);
+                        player.addObjet(newObjAdded111);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 7414);
@@ -3093,9 +3093,9 @@ class Action {
                 if (player.getCurMap().getId().toInt() == 1140
                         && player.getKamas() >= 1000) {
                     var newObjAdded111 = World.world.getObjTemplate(2239)!!.createNewItem(1, false,0)!!
-                    if (!player.addObjetSimiler(newObjAdded111!!, true, -1)) {
-                        World.world.addGameObject(newObjAdded111!!, true);
-                        player.addObjet(newObjAdded111!!);
+                    if (!player.addObjetSimiler(newObjAdded111, true, -1)) {
+                        World.world.addGameObject(newObjAdded111, true);
+                        player.addObjet(newObjAdded111);
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 2239);
@@ -3144,12 +3144,12 @@ class Action {
                 var obj1 = World.world.getObjTemplate((args.javaSplit(";")[2]).toInt())!!.createNewItem(1, false,0)
                 if (obj1 != null)
                     if (player.addObjet(obj1, true))
-                        World.world.addGameObject(obj1!!, true);
+                        World.world.addGameObject(obj1, true);
                 player.send("Im021;1~" + args.javaSplit(";")[2]);
                 obj1 = World.world.getObjTemplate((args.javaSplit(";")[3]).toInt())!!.createNewItem(1, false,0);
                 if (obj1 != null)
                     if (player.addObjet(obj1, true))
-                        World.world.addGameObject(obj1!!, true);
+                        World.world.addGameObject(obj1, true);
                 player.send("Im021;1~" + args.javaSplit(";")[3]);
                 player.teleport(mapId.toShort(), cellId);
 
@@ -3161,12 +3161,12 @@ class Action {
 
                 var obj1 = World.world.getObjTemplate(7414)!!.createNewItem(1, false,0);
                 if (player.addObjet(obj1!!, true))
-                    World.world.addGameObject(obj1!!, true);
+                    World.world.addGameObject(obj1, true);
                 player.send("Im021;1~7414");
                 if (!player.getEmotes().contains(15)) {
                     var obj1 = World.world.getObjTemplate(7413)!!.createNewItem(1, false,0);
                     if (player.addObjet(obj1!!, true))
-                        World.world.addGameObject(obj1!!, true);
+                        World.world.addGameObject(obj1, true);
                     player.send("Im021;1~7413");
                 }
 
@@ -3190,7 +3190,7 @@ class Action {
 
                     var obj1 = World.world.getObjTemplate(8073)!!.createNewItem(1, false,0);
                     if (player.addObjet(obj1!!, true))
-                        World.world.addGameObject(obj1!!, true);
+                        World.world.addGameObject(obj1, true);
                     player.send("Im021;1~8073");
                 } else {
                     player.send("Im119|45");
@@ -3204,7 +3204,7 @@ class Action {
 
                 var obj1 = World.world.getObjTemplate(6978)!!.createNewItem(1, false,0);
                 if (player.addObjet(obj1!!, true))
-                    World.world.addGameObject(obj1!!, true);
+                    World.world.addGameObject(obj1, true);
                 player.send("Im021;1~6978");
                 player.teleport(8467.toShort(), 227);
 
@@ -3278,7 +3278,7 @@ class Action {
 
                 var obj1 = World.world.getObjTemplate(7703)!!.createNewItem(1, false,0);
                 if (player.addObjet(obj1!!, true))
-                    World.world.addGameObject(obj1!!, true);
+                    World.world.addGameObject(obj1, true);
                 player.send("Im021;1~7703");
                 player.teleport(2985.toShort(), 279);
 
@@ -3359,14 +3359,14 @@ class Action {
 
                 var t2 = World.world.getObjTemplate(9487)
                 var obj2 = t2!!.createNewItem(1, false,0)!!
-                obj2!!.refreshStatsObjet("325#0#0#"
+                obj2.refreshStatsObjet("325#0#0#"
                         + System.currentTimeMillis());
-                if (player.addObjet(obj2!!, false)) {
-                    SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj2!!.getTemplate().id);
-                    World.world.addGameObject(obj2!!, true);
+                if (player.addObjet(obj2, false)) {
+                    SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj2.getTemplate().id);
+                    World.world.addGameObject(obj2, true);
                 }
 
-                var quest = World.world.getNPCQuestion((args!!).toInt());
+                var quest = World.world.getNPCQuestion((args).toInt());
                 if (quest == null) {
                     SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                     player.setExchangeAction(null);
@@ -3410,17 +3410,17 @@ class Action {
 
                     var t = World.world.getObjTemplate(idTemp)
                     var obj = t!!.createNewItem(1, false,0)!!
-                    obj!!.refreshStatsObjet("325#0#0#"
+                    obj.refreshStatsObjet("325#0#0#"
                             + System.currentTimeMillis());
-                    if (player.addObjet(obj!!, false)) {
-                        SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj!!.getTemplate().id);
-                        World.world.addGameObject(obj!!, true);
+                    if (player.addObjet(obj, false)) {
+                        SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj.getTemplate().id);
+                        World.world.addGameObject(obj, true);
                     }
                     var next = true;
                 }
 
                 if (next) {
-                    var quest = World.world.getNPCQuestion((args!!).toInt());
+                    var quest = World.world.getNPCQuestion((args).toInt());
                     if (quest == null) {
                         SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                         player.setExchangeAction(null);
@@ -3455,12 +3455,12 @@ class Action {
                 var obj2 = t2!!.createNewItem(1, false,0);
                 obj2!!.refreshStatsObjet("325#0#0#"
                         + System.currentTimeMillis());
-                if (player.addObjet(obj2!!, false)) {
-                    SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj2!!.getTemplate().id);
-                    World.world.addGameObject(obj2!!, true);
+                if (player.addObjet(obj2, false)) {
+                    SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj2.getTemplate().id);
+                    World.world.addGameObject(obj2, true);
                 }
 
-                var quest = World.world.getNPCQuestion((args!!).toInt());
+                var quest = World.world.getNPCQuestion((args).toInt());
                 if (quest == null) {
                     SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                     player.setExchangeAction(null);
@@ -3527,14 +3527,14 @@ class Action {
 
                     var t = World.world.getObjTemplate(9811)
                     var obj = t!!.createNewItem(1, false,0)!!
-                    obj!!.refreshStatsObjet("325#0#0#"
+                    obj.refreshStatsObjet("325#0#0#"
                             + System.currentTimeMillis());
-                    if (player.addObjet(obj!!, false)) {
-                        SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj!!.getTemplate().id);
-                        World.world.addGameObject(obj!!, true);
+                    if (player.addObjet(obj, false)) {
+                        SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj.getTemplate().id);
+                        World.world.addGameObject(obj, true);
                     }
 
-                    var quest = World.world.getNPCQuestion((args!!).toInt());
+                    var quest = World.world.getNPCQuestion((args).toInt());
                     if (quest == null) {
                         SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                         player.setExchangeAction(null);
@@ -3636,7 +3636,7 @@ class Action {
                                 var replace1 = Integer.toHexString(8342)
                                 var replace2 = Integer.toHexString(8343)
                                 var newStats = ""
-                                for (i in stats!!.javaSplit(",")) {
+                                for (i in stats.javaSplit(",")) {
                                     if (!i.equals(replace1) || !i.equals(replace2))
                                         newStats += if (newStats.isEmpty()) i else "," + i
                                 }
@@ -3683,7 +3683,7 @@ class Action {
                     if(key0){
                         var replace = Integer.toHexString(8073)
                         var newStats = ""
-                        for (i in stats!!.javaSplit(",")) {
+                        for (i in stats.javaSplit(",")) {
                             if (!i.equals(replace))
                                 newStats += if (newStats.isEmpty()) i else "," + i
                         }
@@ -3705,9 +3705,9 @@ class Action {
 
                 var obj = World.world.getObjTemplate(8072)!!.createNewItem(1, false,0)!!
 
-                if (player.addObjet(obj!!, false)) {
-                    SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj!!.getTemplate().id);
-                    World.world.addGameObject(obj!!, true);
+                if (player.addObjet(obj, false)) {
+                    SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj.getTemplate().id);
+                    World.world.addGameObject(obj, true);
                 }
 
                 player.teleport(9503.toShort(), 357);
@@ -3741,9 +3741,9 @@ class Action {
 
                 var dofus = World.world.getObjTemplate(8072)
                 var obj = dofus!!.createNewItem(1, false,0)!!
-                if (player.addObjet(obj!!, false)) {
-                    SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj!!.getTemplate().id);
-                    World.world.addGameObject(obj!!, true);
+                if (player.addObjet(obj, false)) {
+                    SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj.getTemplate().id);
+                    World.world.addGameObject(obj, true);
                 }
 
                 player.teleport(9503.toShort(), 357);
@@ -3943,7 +3943,7 @@ class Action {
                     if (curMap.getId().toInt() != 10332)
                         return true;
                     if (player.getQuestPersoByQuest(q) == null)
-                        q!!.applyQuest(player);
+                        q.applyQuest(player);
                     else if (q.getCurrentQuestStep(player.getQuestPersoByQuest(q)!!)!!.id != 793)
                         return true;
 
@@ -4020,9 +4020,9 @@ class Action {
                         var obj = t.createNewItem(1, false,0);
                         obj!!.refreshStatsObjet("325#0#0#"
                                 + System.currentTimeMillis());
-                        if (player.addObjet(obj!!, false)) {
-                            SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj!!.getTemplate().id);
-                            World.world.addGameObject(obj!!, true);
+                        if (player.addObjet(obj, false)) {
+                            SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj.getTemplate().id);
+                            World.world.addGameObject(obj, true);
                         }
 
                         player.learnJob(World.world.getMetier(metierId)!!);
@@ -4064,10 +4064,10 @@ class Action {
                             var obj = t.createNewItem(1, false,0);
                             obj!!.refreshStatsObjet("325#0#0#"
                                     + System.currentTimeMillis());
-                            if (player.addObjet(obj!!, false)) {
+                            if (player.addObjet(obj, false)) {
                                 SocketManager.GAME_SEND_Im_PACKET(player, "021;"
-                                        + 1 + "~" + obj!!.getTemplate().id);
-                                World.world.addGameObject(obj!!, true);
+                                        + 1 + "~" + obj.getTemplate().id);
+                                World.world.addGameObject(obj, true);
                                 Database.getStatics().playerData!!.update(player);
                                 SocketManager.GAME_SEND_Ow_PACKET(player);
                                 return false;
@@ -4114,8 +4114,8 @@ class Action {
                             var obj = t.createNewItem(1, false,0);
                             if (player.addObjet(obj!!, false)) {
                                 SocketManager.GAME_SEND_Im_PACKET(player, "021;"
-                                        + 1 + "~" + obj!!.getTemplate().id);
-                                World.world.addGameObject(obj!!, true);
+                                        + 1 + "~" + obj.getTemplate().id);
+                                World.world.addGameObject(obj, true);
                                 Database.getStatics().playerData!!.update(player);
                                 SocketManager.GAME_SEND_Ow_PACKET(player);
                                 return false;
@@ -4201,8 +4201,8 @@ class Action {
                             var obj = t.createNewItem(1, false,0);
                             if (player.addObjet(obj!!, false)) {
                                 SocketManager.GAME_SEND_Im_PACKET(player, "021;"
-                                        + 1 + "~" + obj!!.getTemplate().id);
-                                World.world.addGameObject(obj!!, true);
+                                        + 1 + "~" + obj.getTemplate().id);
+                                World.world.addGameObject(obj, true);
                                 Database.getStatics().playerData!!.update(player);
                                 SocketManager.GAME_SEND_Ow_PACKET(player);
                                 return false;
@@ -4371,11 +4371,11 @@ class Action {
                                 var obj = t.createNewItem(1, false,0);
                                 obj!!.refreshStatsObjet("325#0#0#"
                                         + System.currentTimeMillis());
-                                if (player.addObjet(obj!!, false)) {
+                                if (player.addObjet(obj, false)) {
                                     SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                             + 1 + "~"
-                                            + obj!!.getTemplate().id);
-                                    World.world.addGameObject(obj!!, true);
+                                            + obj.getTemplate().id);
+                                    World.world.addGameObject(obj, true);
                                     Database.getStatics().playerData!!.update(player);
                                     SocketManager.GAME_SEND_Ow_PACKET(player);
                                     return true;

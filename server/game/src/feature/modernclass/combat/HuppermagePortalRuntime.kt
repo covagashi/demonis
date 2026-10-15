@@ -73,7 +73,7 @@ object HuppermagePortalRuntime {
         if (old != 0 && !t!!.haveState(1930)) {
             primitive(f, c, c, r, 111, 1, 1, 0, false)
             PortalModernRuntimeCatalog.applyState(f, c, t, r.alias, 1930, 1)
-            CYCLE.computeIfAbsent(f) { HashMap() }.computeIfAbsent(c.getId()) { HashSet() }.add(t!!)
+            CYCLE.computeIfAbsent(f) { HashMap() }.computeIfAbsent(c.getId()) { HashSet() }.add(t)
         }
     }
 

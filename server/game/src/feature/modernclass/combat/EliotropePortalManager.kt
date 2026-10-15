@@ -314,7 +314,7 @@ class EliotropePortalManager private constructor() {
         }
 
         fun origin(fight: Fight?, caster: Fighter?): GameCase {
-            return if (isProjected()) fight!!.getMap()!!.getCase(route!!.getExit()!!.getCellId())!! else caster!!.getCell()!!
+            return if (isProjected()) fight!!.getMap().getCase(route!!.getExit()!!.getCellId())!! else caster!!.getCell()!!
         }
 
         companion object {

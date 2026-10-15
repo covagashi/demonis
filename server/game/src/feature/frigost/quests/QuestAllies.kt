@@ -43,8 +43,8 @@ object QuestAllies {
             if (owner == null || owner.getPlayer() == null || owner.isInvocation() || owner.fight !== f || owner.cell == null || !f.getTeam0().containsValue(owner) || !f.getOrderPlaying().contains(owner)) throw IllegalStateException("Quest support owner unavailable")
             validate(e)
             val cells = ArrayList<GameCase>()
-            for (cell in f.getMap()!!.getCases()) if (cell.isWalkable(false, true, -1) && cell.getFighters().isEmpty()) cells.add(cell)
-            cells.sortWith(compareBy<GameCase> { cell -> PathFinding.getDistanceBetweenTwoCase(f.getMap()!!, owner.cell, cell) }.thenBy { cell -> cell.id })
+            for (cell in f.getMap().getCases()) if (cell.isWalkable(false, true, -1) && cell.getFighters().isEmpty()) cells.add(cell)
+            cells.sortWith(compareBy<GameCase> { cell -> PathFinding.getDistanceBetweenTwoCase(f.getMap(), owner.cell, cell) }.thenBy { cell -> cell.id })
             if (cells.size < e.allies!!.size) throw IllegalStateException("No free cell for quest support")
             var insertion = f.getOrderPlaying().indexOf(owner) + 1
             for (i in e.allies!!.indices) {

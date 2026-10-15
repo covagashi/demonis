@@ -55,13 +55,13 @@ class Function {
         }
         for (i in 0..1) {
             if (fight.canCastSpell1(caster, Mythos!!, target.cell!!, -1)) {
-                fight.tryCastSpell(caster, Mythos!!, target.cell!!.id)
+                fight.tryCastSpell(caster, Mythos, target.cell!!.id)
             }
         }
         val ennemies = fight.getEnnemiesAroundPlayerCac(caster)
         if (!ennemies.isEmpty()) {
             if (fight.canCastSpell1(caster, Destinos!!, caster.cell!!, -1)) {
-                fight.tryCastSpell(caster, Destinos!!, caster.cell!!.id)
+                fight.tryCastSpell(caster, Destinos, caster.cell!!.id)
             }
         }
         return true
@@ -80,7 +80,7 @@ class Function {
 
         if (spell != null) {
             val cell = getMaxCellForTP(fight, fighter, target, spell.maxPO)
-            if (fight.canCastSpell1(fighter, spell, fight.getMap()!!.getCase(cell)!!, -1)) {
+            if (fight.canCastSpell1(fighter, spell, fight.getMap().getCase(cell)!!, -1)) {
                 fight.tryCastSpell(fighter, spell, cell)
                 return true
             } else {
@@ -92,7 +92,7 @@ class Function {
 
                     if (nearestCell == 0)
                         break
-                    if (fight.canCastSpell1(fighter, spell, fight.getMap()!!.getCase(nearestCell)!!, -1)) {
+                    if (fight.canCastSpell1(fighter, spell, fight.getMap().getCase(nearestCell)!!, -1)) {
                         fight.tryCastSpell(fighter, spell, nearestCell)
                         return true
                     } else {
@@ -132,7 +132,7 @@ class Function {
         val SpellAttack = ArrayList<SpellGrade>()
         val SpellMalus = ArrayList<SpellGrade>()
         for (spell in spells!!) {
-            if (spell!!.spellID == 455 || spell.spellID == 456 || spell.spellID == 457 || spell.spellID == 458) {
+            if (spell.spellID == 455 || spell.spellID == 456 || spell.spellID == 457 || spell.spellID == 458) {
                 SpellAttack.add(spell)
             } else if (spell.spellID == 462) {
                 SpellMalus.add(spell)
@@ -218,7 +218,7 @@ class Function {
 
                 if (nearestCell == 0)
                     break
-                if (fight.canCastSpell1(fighter, spell, fight.getMap()!!.getCase(nearestCell)!!, -1)) {
+                if (fight.canCastSpell1(fighter, spell, fight.getMap().getCase(nearestCell)!!, -1)) {
                     fight.tryCastSpell(fighter, spell, nearestCell)
                     return true
                 } else {
@@ -434,7 +434,7 @@ class Function {
                 }
                 for (cell in nearestCell) {
                     if (fight.canCastSpell1(fighter, spell!!, cell, -1)) {
-                        fight.tryCastSpell(fighter, spell!!, cell.id)
+                        fight.tryCastSpell(fighter, spell, cell.id)
                         return true
                     }
                 }
@@ -447,7 +447,7 @@ class Function {
             }
             for (cell in nearestCell) {
                 if (fight.canCastSpell1(fighter, spell!!, cell, -1)) {
-                    fight.tryCastSpell(fighter, spell!!, cell.id)
+                    fight.tryCastSpell(fighter, spell, cell.id)
                     return true
                 }
             }
@@ -594,12 +594,12 @@ class Function {
                         }
                     } else {
                         for (ss in f.mob!!.spells) {
-                            if (infl < calculInfluenceHeal(ss.value!!)
-                                    && calculInfluenceHeal(ss.value!!) != 0
-                                    && fight.canCastSpell1(f, ss.value!!, F.cell!!, -1))//Si el hechizo es más interesante
+                            if (infl < calculInfluenceHeal(ss.value)
+                                    && calculInfluenceHeal(ss.value) != 0
+                                    && fight.canCastSpell1(f, ss.value, F.cell!!, -1))//Si el hechizo es más interesante
                             {
-                                infl = calculInfluenceHeal(ss.value!!)
-                                curSS = ss.value!!
+                                infl = calculInfluenceHeal(ss.value)
+                                curSS = ss.value
                             }
                         }
                     }
@@ -647,7 +647,7 @@ class Function {
         if (fight == null || fighter == null) return 0
 
         var spellStat: SpellGrade? = null
-        var cell = PathFinding.getCaseBetweenEnemy(fighter!!.cell!!.id, fight.getMap(), fight)
+        var cell = PathFinding.getCaseBetweenEnemy(fighter.cell!!.id, fight.getMap(), fight)
 
         for (spellStats in fighter.mob!!.spells.values)
             if (spellStats.spellID == 949) {
@@ -675,9 +675,9 @@ class Function {
         var cell = 0
         for (S in fighter.mob!!.spells) {
             val cellID = target.cell!!.id
-            if (S.value!!.spellID == 1280) {
+            if (S.value.spellID == 1280) {
                 cell = cellID
-                SS = S.value!!
+                SS = S.value
             }
         }
         val attack = fight.tryCastSpell(fighter, SS!!, cell)
@@ -695,14 +695,14 @@ class Function {
         var cell = 0
         for (S in fighter.mob!!.spells) {
             val cellID = target.cell!!.id
-            if (S.value!!.spellID == 1006) {
+            if (S.value.spellID == 1006) {
                 cell = cellID
-                SS = S.value!!
+                SS = S.value
             }
         }
-        if (!fight.canCastSpell1(fighter, SS!!, fight.getMap()!!.getCase(cell)!!, -1))
+        if (!fight.canCastSpell1(fighter, SS!!, fight.getMap().getCase(cell)!!, -1))
             return 0
-        val attack = fight.tryCastSpell(fighter, SS!!, cell)
+        val attack = fight.tryCastSpell(fighter, SS, cell)
 
         if (attack != 0)
             return 2000
@@ -717,9 +717,9 @@ class Function {
         var cell = 0
         for (S in fighter.mob!!.spells) {
             val cellID = fighter.cell!!.id
-            if (S.value!!.spellID == 808) {
+            if (S.value.spellID == 808) {
                 cell = cellID
-                SS = S.value!!
+                SS = S.value
             }
         }
         if (target == null)
@@ -739,9 +739,9 @@ class Function {
         var cell = 0
         for (S in fighter.mob!!.spells) {
             val cellID = PathFinding.getCaseBetweenEnemy(fighter.cell!!.id, fight.getMap(), fight)
-            if (S.value!!.spellID == 335) {
+            if (S.value.spellID == 335) {
                 cell = cellID
-                SS = S.value!!
+                SS = S.value
             }
         }
         val attack = fight.tryCastSpell(fighter, SS!!, cell)
@@ -785,7 +785,7 @@ class Function {
         }
 
         if (fight.canCastSpell1(fighter, SS!!, target.cell!!, -1)) {
-            return fight.tryCastSpell(fighter, SS!!, target.cell!!.id)
+            return fight.tryCastSpell(fighter, SS, target.cell!!.id)
         }
         return 0
     }
@@ -923,7 +923,7 @@ class Function {
             var effet4 = false
             var effet6 = false
 
-            for (f in S.value!!.effects) {
+            for (f in S.value.effects) {
                 if (f.effectID == 4)
                     effet4 = true
                 if (f.effectID == 6) {
@@ -935,10 +935,10 @@ class Function {
                 continue
             if (effet6 == false) {
                 cell = cellID
-                SS2 = S.value!!
+                SS2 = S.value
             } else {
                 cell = target.cell!!.id
-                SS2 = S.value!!
+                SS2 = S.value
             }
         }
         if (cell >= 15 && cell <= 463 && SS2 != null) {
@@ -1299,7 +1299,7 @@ class Function {
         var maxPo = 2
 
         for (spellStats in Spelllist!!) {
-            if (spellStats!!.maxPO > maxPo) {
+            if (spellStats.maxPO > maxPo) {
                 // Se toma que los hechizos que tape el queda se se en fou de la PO
                 if (spellStats.typeSwitchSpellEffects == 2) {
                     maxPo = spellStats.maxPO
@@ -1308,8 +1308,8 @@ class Function {
         }
 
         var minPo = 1
-        for (spellStats in Spelllist!!) {
-            if (spellStats!!.minPO > minPo) {
+        for (spellStats in Spelllist) {
+            if (spellStats.minPO > minPo) {
                 // Se toma que los hechizos que tape el queda se se en fou de la PO
                 if (spellStats.typeSwitchSpellEffects == 2) {
                     minPo = spellStats.minPO
@@ -1350,11 +1350,11 @@ class Function {
         if (fight.getMap().getCase(nearestCell) == null)
             return null
         for (SS in fighter.mob!!.spells) {
-            if (!fight.canCastSpell1(fighter, SS.value!!, fight.getMap()!!.getCase(nearestCell)!!, -1))
+            if (!fight.canCastSpell1(fighter, SS.value, fight.getMap().getCase(nearestCell)!!, -1))
                 continue
-            for (SE in SS.value!!.effects)
+            for (SE in SS.value.effects)
                 if (SE.effectID == 181)
-                    return SS.value!!
+                    return SS.value
         }
         return null
     }
@@ -1407,12 +1407,12 @@ class Function {
                             }
                         } else {
                             for (ss in f.mob!!.spells) {
-                                if (infl < calculInfluenceHeal(ss.value!!)
-                                        && calculInfluenceHeal(ss.value!!) != 0
-                                        && fight.canCastSpell1(f, ss.value!!, F.cell!!, -1))//Si el hechizo es más interesante
+                                if (infl < calculInfluenceHeal(ss.value)
+                                        && calculInfluenceHeal(ss.value) != 0
+                                        && fight.canCastSpell1(f, ss.value, F.cell!!, -1))//Si el hechizo es más interesante
                                 {
-                                    infl = calculInfluenceHeal(ss.value!!)
-                                    curSS = ss.value!!
+                                    infl = calculInfluenceHeal(ss.value)
+                                    curSS = ss.value
                                 }
                             }
                         }
@@ -1515,12 +1515,12 @@ class Function {
                             }
                         } else {
                             for (ss in f.mob!!.spells) {
-                                if (infl < calculInfluenceHeal(ss.value!!)
-                                        && calculInfluenceHeal(ss.value!!) != 0
-                                        && fight.canCastSpell1(f, ss.value!!, F.cell!!, -1))//Si el hechizo es más interesante
+                                if (infl < calculInfluenceHeal(ss.value)
+                                        && calculInfluenceHeal(ss.value) != 0
+                                        && fight.canCastSpell1(f, ss.value, F.cell!!, -1))//Si el hechizo es más interesante
                                 {
-                                    infl = calculInfluenceHeal(ss.value!!)
-                                    curSS = ss.value!!
+                                    infl = calculInfluenceHeal(ss.value)
+                                    curSS = ss.value
                                 }
                             }
                         }
@@ -1624,13 +1624,13 @@ class Function {
             }
         } else {
             for (SS in F.mob!!.spells) {
-                val inf = calculInfluence(SS.value!!, F, T)
+                val inf = calculInfluence(SS.value, F, T)
                 if (infl < inf
-                        && SS.value!!.typeSwitchSpellEffects == 1
-                        && fight.canCastSpell1(F, SS.value!!, T!!.cell!!, -1))//Si el hechizo es más interesante
+                        && SS.value.typeSwitchSpellEffects == 1
+                        && fight.canCastSpell1(F, SS.value, T!!.cell!!, -1))//Si el hechizo es más interesante
                 {
-                    infl = calculInfluence(SS.value!!, F, T)
-                    ss = SS.value!!
+                    infl = calculInfluence(SS.value, F, T)
+                    ss = SS.value
                 }
             }
         }
@@ -1699,12 +1699,12 @@ class Function {
             for (SS in F.mob!!.spells) {
                 if (SS.value == null)
                     continue
-                if (infl < calculInfluenceHeal(SS.value!!)
-                        && calculInfluenceHeal(SS.value!!) != 0
-                        && fight.canCastSpell1(F, SS.value!!, T!!.cell!!, -1))//Si el hechizo es más interesante
+                if (infl < calculInfluenceHeal(SS.value)
+                        && calculInfluenceHeal(SS.value) != 0
+                        && fight.canCastSpell1(F, SS.value, T!!.cell!!, -1))//Si el hechizo es más interesante
                 {
-                    infl = calculInfluenceHeal(SS.value!!)
-                    ss = SS.value!!
+                    infl = calculInfluenceHeal(SS.value)
+                    ss = SS.value
                 }
             }
         }
@@ -2939,21 +2939,21 @@ class Function {
         var influance = 0
         var SS2: SpellGrade? = null
         for (S in Spell!!) {
-            val targetVal = getBestTargetZone(fight, fighter, S!!, fighter.cell!!.id, false)
+            val targetVal = getBestTargetZone(fight, fighter, S, fighter.cell!!.id, false)
             if (targetVal == -1 || targetVal == 0)
                 continue
             val nbTarget = targetVal / 1000
             val cellID = targetVal - nbTarget * 1000
 
             if (nbTarget > curTarget) {
-                influance = Function.getInfl(fight, S!!, fighter)
+                influance = Function.getInfl(fight, S, fighter)
                 curTarget = nbTarget
                 cell = cellID
                 SS2 = S
             } else {
-                val nextInfluance = Function.getInfl(fight, S!!, fighter)
+                val nextInfluance = Function.getInfl(fight, S, fighter)
                 if (nextInfluance > influance) {
-                    influance = Function.getInfl(fight, S!!, fighter)
+                    influance = Function.getInfl(fight, S, fighter)
                     cell = cellID
                     SS2 = S
                 }
@@ -3046,16 +3046,16 @@ class Function {
             if (PathFinding.casesAreInSameLine(fight.getMap(), fighter.cell!!.id, f.cell!!.id, 'z', 70)) {
 
                 cell = PathFinding.newCaseAfterPush(fight, fighter.cell!!, f.cell!!, -1)
-                if (fight.canCastSpell1(fighter, S!!, fight.getMap()!!.getCase(cell)!!, -1)) {
+                if (fight.canCastSpell1(fighter, S, fight.getMap().getCase(cell)!!, -1)) {
                     SS2 = S
                     curTarget = 100
                 }
             }
 
-            if (S!!.spellID == 2037) {
+            if (S.spellID == 2037) {
                 cell = PathFinding.getCaseBetweenEnemy(f.cell!!.id, fight.getMap(), fight)
                 SS2 = S
-                if (fight.canCastSpell1(fighter, SS2, fight.getMap()!!.getCase(cell)!!, -1))
+                if (fight.canCastSpell1(fighter, SS2, fight.getMap().getCase(cell)!!, -1))
                     curTarget = 100
             }
         }
@@ -3088,7 +3088,7 @@ class Function {
             }
             if (!fighters_sameLine.isEmpty()) {
                 if (fight.canCastSpell1(fighter, AttiranceSylvestre!!, fighterCell!!, -1)) {
-                    fight.tryCastSpell(fighter, AttiranceSylvestre!!, fighterCell!!.id)
+                    fight.tryCastSpell(fighter, AttiranceSylvestre, fighterCell.id)
                     return 0
                 }
             } else {
@@ -3126,8 +3126,8 @@ class Function {
         }
         if (!ennemies.isEmpty()) {
             if (fight.canCastSpell1(fighter, Enracinement!!, fighter.cell!!, -1)) {
-                fight.tryCastSpell(fighter, Enracinement!!, fighter.cell!!.id)
-                pa -= Enracinement!!.paCost
+                fight.tryCastSpell(fighter, Enracinement, fighter.cell!!.id)
+                pa -= Enracinement.paCost
                 result = true
             }
             if (pa >= TornaBranches!!.paCost) {
@@ -3149,29 +3149,29 @@ class Function {
         var SS2: SpellGrade? = null
         val ennemyList = getLowHpEnnemyList(fight, fighter)
         for (S in Spell!!) {
-            if (S!!.spellID == 483)
+            if (S.spellID == 483)
                 continue
 
-            if (S!!.spellID == 977)
+            if (S.spellID == 977)
                 for (f in ennemyList!!.entries)
                     if (f.value != null)
                         if (!f.value.isInvocation)
                             if (PathFinding.casesAreInSameLine(fight.getMap(), fighter.cell!!.id, f.value.cell!!.id, 'z', 12)) {
 
                                 cell = fighter.cell!!.id
-                                if (fight.canCastSpell1(fighter, S!!, fight.getMap()!!.getCase(cell)!!, -1)) {
+                                if (fight.canCastSpell1(fighter, S, fight.getMap().getCase(cell)!!, -1)) {
                                     SS2 = S
                                     curTarget = 100
                                 }
                             }
-            if (S!!.spellID == 484)
+            if (S.spellID == 484)
                 for (f in ennemyList!!.entries)
                     if (f.value != null)
                         if (!f.value.isInvocation)
                             if (PathFinding.casesAreInSameLine(fight.getMap(), fighter.cell!!.id, f.value.cell!!.id, 'z', 4)) {
 
                                 cell = fighter.cell!!.id
-                                if (fight.canCastSpell1(fighter, S!!, fight.getMap()!!.getCase(cell)!!, -1)) {
+                                if (fight.canCastSpell1(fighter, S, fight.getMap().getCase(cell)!!, -1)) {
                                     SS2 = S
                                     curTarget = 100
                                 }
@@ -3217,7 +3217,7 @@ class Function {
         var SS2: SpellGrade? = null
 
         for (S in Spell!!) {
-            val targetVal = getBestTargetZone(fight, fighter, S!!, fighter.cell!!.id, false)
+            val targetVal = getBestTargetZone(fight, fighter, S, fighter.cell!!.id, false)
             if (targetVal == -1 || targetVal == 0)
                 continue
             val nbTarget = targetVal / 1000
@@ -3394,20 +3394,20 @@ class Function {
             }
         } else {
             for (S in fighter.mob!!.spells) {
-                if (S.value!!.spellID == 479)
+                if (S.value.spellID == 479)
                     continue
-                if (S.value!!.paCost > fighter.getCurPa(fight))//si PA insuficiente
+                if (S.value.paCost > fighter.getCurPa(fight))//si PA insuficiente
                     continue
                 //if(S.getValue().getMaxPO() + fighter.getCurPM(fight) < distMin && S.getValue().getMaxPO() != 0)// si po max trop petite
                 //continue;
-                if (!LaunchedSpell.cooldownGood(fighter, S.value!!.spellID))// si cooldown ok
+                if (!LaunchedSpell.cooldownGood(fighter, S.value.spellID))// si cooldown ok
                     continue
-                if (S.value!!.maxLaunchbyTurn - LaunchedSpell.getNbLaunch(fighter, S.value!!.spellID) <= 0
-                        && S.value!!.maxLaunchbyTurn > 0)// si nb turnos ok
+                if (S.value.maxLaunchbyTurn - LaunchedSpell.getNbLaunch(fighter, S.value.spellID) <= 0
+                        && S.value.maxLaunchbyTurn > 0)// si nb turnos ok
                     continue
-                if (S.value!!.typeSwitchSpellEffects != 0)// si hechizo no de ataque
+                if (S.value.typeSwitchSpellEffects != 0)// si hechizo no de ataque
                     continue
-                sorts.add(S.value!!)
+                sorts.add(S.value)
             }
         }
         val finalS = TriInfluenceSorts(fighter, sorts, fight)
@@ -3559,7 +3559,7 @@ class Function {
                     continue
                 if (curInfl > inflMax) {
                     ss = SS.value!!
-                    usedPA[0] = ss!!.paCost
+                    usedPA[0] = ss.paCost
                     Infl1 = curInfl
                     inflMax = Infl1
                 }
@@ -3603,51 +3603,51 @@ class Function {
             for (SS in F.mob!!.spells) {
                 if (SS == null)
                     continue
-                if (SS.value!!.typeSwitchSpellEffects != 0)
+                if (SS.value.typeSwitchSpellEffects != 0)
                     continue
                 var curInfl = 0
                 var Infl1 = 0
                 var Infl2 = 0
                 val PA = F.mob!!.pa
                 val usedPA = intArrayOf(0, 0)
-                if (!fight.canCastSpell1(F, SS.value!!, T.cell!!, launch))
+                if (!fight.canCastSpell1(F, SS.value, T.cell!!, launch))
                     continue
-                curInfl = getInfl(fight, SS.value!!, F)
+                curInfl = getInfl(fight, SS.value, F)
                 //if(curInfl == 0)continue;
                 if (curInfl > inflMax) {
-                    ss = SS.value!!
-                    usedPA[0] = ss!!.paCost
+                    ss = SS.value
+                    usedPA[0] = ss.paCost
                     Infl1 = curInfl
                     inflMax = Infl1
                 }
 
                 for (SS2 in F.mob!!.spells) {
-                    if (SS2.value!!.typeSwitchSpellEffects != 0)
+                    if (SS2.value.typeSwitchSpellEffects != 0)
                         continue
-                    if (PA - usedPA[0] < SS2.value!!.paCost)
+                    if (PA - usedPA[0] < SS2.value.paCost)
                         continue
-                    if (!fight.canCastSpell1(F, SS2.value!!, T.cell!!, launch))
+                    if (!fight.canCastSpell1(F, SS2.value, T.cell!!, launch))
                         continue
-                    curInfl = getInfl(fight, SS2.value!!, F)
+                    curInfl = getInfl(fight, SS2.value, F)
                     //if(curInfl == 0)continue;
                     if (Infl1 + curInfl > inflMax) {
-                        ss = SS.value!!
-                        usedPA[1] = SS2.value!!.paCost
+                        ss = SS.value
+                        usedPA[1] = SS2.value.paCost
                         Infl2 = curInfl
                         inflMax = Infl1 + Infl2
                     }
                     for (SS3 in F.mob!!.spells) {
-                        if (SS3.value!!.typeSwitchSpellEffects != 0)
+                        if (SS3.value.typeSwitchSpellEffects != 0)
                             continue
-                        if (PA - usedPA[0] - usedPA[1] < SS3.value!!.paCost)
+                        if (PA - usedPA[0] - usedPA[1] < SS3.value.paCost)
                             continue
-                        if (!fight.canCastSpell1(F, SS3.value!!, T.cell!!, launch))
+                        if (!fight.canCastSpell1(F, SS3.value, T.cell!!, launch))
                             continue
 
-                        curInfl = getInfl(fight, SS3.value!!, F)
+                        curInfl = getInfl(fight, SS3.value, F)
                         //if(curInfl == 0)continue;
                         if (curInfl + Infl1 + Infl2 > inflMax) {
-                            ss = SS.value!!
+                            ss = SS.value
                             inflMax = curInfl + Infl1 + Infl2
                         }
                     }
@@ -3666,51 +3666,51 @@ class Function {
         launch = PathFinding.getRandomcelllignepomax(fight.getMap(), F.cell!!.id, T!!.cell!!.id, null, 5)
 
         for (SS in listspell.entries) {
-            if (SS.value!!.typeSwitchSpellEffects != 0)
+            if (SS.value.typeSwitchSpellEffects != 0)
                 continue
             var curInfl = 0
             var Infl1 = 0
             var Infl2 = 0
             val PA = F.mob!!.pa
             val usedPA = intArrayOf(0, 0)
-            if (!fight.canCastSpell1(F, SS.value!!, T.cell!!, launch))
+            if (!fight.canCastSpell1(F, SS.value, T.cell!!, launch))
                 continue
-            curInfl = getInfl(fight, SS.value!!, F)
+            curInfl = getInfl(fight, SS.value, F)
             if (curInfl == 0) continue
             if (curInfl > inflMax) {
-                ss = SS.value!!
-                usedPA[0] = ss!!.paCost
+                ss = SS.value
+                usedPA[0] = ss.paCost
                 Infl1 = curInfl
                 inflMax = Infl1
             }
 
             for (SS2 in listspell.entries) {
-                if (SS2.value!!.typeSwitchSpellEffects != 0)
+                if (SS2.value.typeSwitchSpellEffects != 0)
                     continue
-                if (PA - usedPA[0] < SS2.value!!.paCost)
+                if (PA - usedPA[0] < SS2.value.paCost)
                     continue
-                if (!fight.canCastSpell1(F, SS2.value!!, T.cell!!, launch))
+                if (!fight.canCastSpell1(F, SS2.value, T.cell!!, launch))
                     continue
-                curInfl = getInfl(fight, SS2.value!!, F)
+                curInfl = getInfl(fight, SS2.value, F)
                 if (curInfl == 0) continue
                 if (Infl1 + curInfl > inflMax) {
-                    ss = SS.value!!
-                    usedPA[1] = SS2.value!!.paCost
+                    ss = SS.value
+                    usedPA[1] = SS2.value.paCost
                     Infl2 = curInfl
                     inflMax = Infl1 + Infl2
                 }
                 for (SS3 in listspell.entries) {
-                    if (SS3.value!!.typeSwitchSpellEffects != 0)
+                    if (SS3.value.typeSwitchSpellEffects != 0)
                         continue
-                    if (PA - usedPA[0] - usedPA[1] < SS3.value!!.paCost)
+                    if (PA - usedPA[0] - usedPA[1] < SS3.value.paCost)
                         continue
-                    if (!fight.canCastSpell1(F, SS3.value!!, T.cell!!, launch))
+                    if (!fight.canCastSpell1(F, SS3.value, T.cell!!, launch))
                         continue
 
-                    curInfl = getInfl(fight, SS3.value!!, F)
+                    curInfl = getInfl(fight, SS3.value, F)
                     if (curInfl == 0) continue
                     if (curInfl + Infl1 + Infl2 > inflMax) {
-                        ss = SS.value!!
+                        ss = SS.value
                         inflMax = curInfl + Infl1 + Infl2
                     }
                 }
@@ -4014,10 +4014,10 @@ class Function {
                 return null
 
             for (SS in Spelllist!!) {
-                if (!fight.canCastSpell1(fighter, SS, fight.getMap()!!.getCase(nearestCell)!!, -1))
+                if (!fight.canCastSpell1(fighter, SS, fight.getMap().getCase(nearestCell)!!, -1))
                     continue
 
-                for (SE in SS!!.effects) {
+                for (SE in SS.effects) {
                     if (SE.effectID == 181) {
                         return SS
                     }
@@ -4037,12 +4037,12 @@ class Function {
             if (fight.getMap().getCase(nearestCell) == null)
                 return null
             for (SS in fighter.mob!!.spells) {
-                if (SS.value!!.typeSwitchSpellEffects != 5)
+                if (SS.value.typeSwitchSpellEffects != 5)
                     continue
-                if (!fight.canCastSpell1(fighter, SS.value!!, fight.getMap()!!.getCase(nearestCell)!!, -1))
+                if (!fight.canCastSpell1(fighter, SS.value, fight.getMap().getCase(nearestCell)!!, -1))
                     continue
 
-                return SS.value!!
+                return SS.value
             }
             return null
         }
@@ -4054,7 +4054,7 @@ class Function {
             var infl = -1500000
             var ss: SpellGrade? = null
             for (SS in Spelllist!!) {
-                val inf = calculInfluence(SS!!, F, T)
+                val inf = calculInfluence(SS, F, T)
 
                 if (infl < inf
                         && SS.typeSwitchSpellEffects == 1
@@ -4126,7 +4126,7 @@ class Function {
 
 
             for (SS in listspell!!) {
-                if (SS!!.typeSwitchSpellEffects != 0)
+                if (SS.typeSwitchSpellEffects != 0)
                     continue
 
                 var curInfl = 0
@@ -4135,15 +4135,15 @@ class Function {
                 val PA = F.mob!!.pa
                 val usedPA = intArrayOf(0, 0)
 
-                if (!fight.canCastSpell1(F, SS!!, T!!.cell!!, launch))
+                if (!fight.canCastSpell1(F, SS, T!!.cell!!, launch))
                     continue
 
-                curInfl = getInfl(fight, SS!!, F)
+                curInfl = getInfl(fight, SS, F)
                 if (curInfl == 0) continue
 
                 if (curInfl > inflMax) {
                     ss = SS
-                    usedPA[0] = ss!!.paCost
+                    usedPA[0] = ss.paCost
                     Infl1 = curInfl
                     inflMax = Infl1
                 }
@@ -4176,7 +4176,7 @@ class Function {
                 val args = arg1.toString() + arg2.toString()
                 possibleLaunch = PathFinding.getCellListFromAreaString(fight.getMap(), launchCell, launchCell, args)
             } else {
-                possibleLaunch.add(fight.getMap()!!.getCase(launchCell)!!)
+                possibleLaunch.add(fight.getMap().getCase(launchCell)!!)
             }
 
             if (possibleLaunch == null) {

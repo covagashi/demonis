@@ -141,9 +141,9 @@ class EliotropePortalNetwork {
                 val a = map.getCase(previous.cellId)
                 val b = map.getCase(portal.cellId)
                 val ax = a!!.getModernCoordX() - origin.getModernCoordX()
-                val ay = a!!.getModernCoordY() - origin.getModernCoordY()
+                val ay = a.getModernCoordY() - origin.getModernCoordY()
                 val bx = b!!.getModernCoordX() - origin.getModernCoordX()
-                val by = b!!.getModernCoordY() - origin.getModernCoordY()
+                val by = b.getModernCoordY() - origin.getModernCoordY()
                 if (ax * by - ay * bx < 0) {
                     next = previous
                     break

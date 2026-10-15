@@ -352,39 +352,39 @@ object PigDragon {
             9375 -> {// 8éme
                 if (cell.id == 413) {
                     if (PigDragon.outside == null)
-                        PigDragon.outside = map!!.getCase(returnCell(map, 413).toInt())
+                        PigDragon.outside = map.getCase(returnCell(map, 413).toInt())
                     else
-                        while (cell.id == 413) cell = randomCase(map!!, c1, c2, c3, c4)
+                        while (cell.id == 413) cell = randomCase(map, c1, c2, c3, c4)
                 }
-                PigDragon.open(map, map!!.getCase(returnCell(map, cell.id).toInt()))
+                PigDragon.open(map, map.getCase(returnCell(map, cell.id).toInt()))
             }
             9381 -> {// 12éme
                 if (cell.id == 216) {
                     if (PigDragon.outside == null)
-                        PigDragon.outside = map!!.getCase(returnCell(map, 216).toInt())
+                        PigDragon.outside = map.getCase(returnCell(map, 216).toInt())
                     else
-                        while (cell.id == 216) cell = randomCase(map!!, c1, c2, c3, c4)
+                        while (cell.id == 216) cell = randomCase(map, c1, c2, c3, c4)
 
                 }
-                PigDragon.open(map, map!!.getCase(returnCell(map, cell.id).toInt()))
+                PigDragon.open(map, map.getCase(returnCell(map, cell.id).toInt()))
             }
             9387 -> {// 14éme
                 if (cell.id == 262) {
                     if (PigDragon.outside == null)
-                        PigDragon.outside = map!!.getCase(returnCell(map, 262).toInt())
+                        PigDragon.outside = map.getCase(returnCell(map, 262).toInt())
                     else
-                        while (cell.id == 262) cell = randomCase(map!!, c1, c2, c3, c4)
+                        while (cell.id == 262) cell = randomCase(map, c1, c2, c3, c4)
                 }
-                PigDragon.open(map, map!!.getCase(returnCell(map, cell.id).toInt()))
+                PigDragon.open(map, map.getCase(returnCell(map, cell.id).toInt()))
             }
             9377 -> {// 18éme
                 if (cell.id == 36) {
                     if (PigDragon.outside == null)
-                        PigDragon.outside = map!!.getCase(returnCell(map, 36).toInt())
+                        PigDragon.outside = map.getCase(returnCell(map, 36).toInt())
                     else
-                        while (cell.id == 36) cell = randomCase(map!!, c1, c2, c3, c4)
+                        while (cell.id == 36) cell = randomCase(map, c1, c2, c3, c4)
                 }
-                PigDragon.open(map, map!!.getCase(returnCell(map, cell.id).toInt()))
+                PigDragon.open(map, map.getCase(returnCell(map, cell.id).toInt()))
             }
             else -> PigDragon.open(map, cell)
         }
@@ -434,9 +434,9 @@ object PigDragon {
     private fun closeMap(id: Int, c1: Int, c2: Int, c3: Int, c4: Int) {
         val map = World.world.getMap(id.toShort())
         close(map, map!!.getCase(c1))
-        close(map, map!!.getCase(c2))
-        close(map, map!!.getCase(c3))
-        close(map, map!!.getCase(c4))
+        close(map, map.getCase(c2))
+        close(map, map.getCase(c3))
+        close(map, map.getCase(c4))
     }
 
     @JvmStatic
@@ -448,28 +448,28 @@ object PigDragon {
         var c4: GameCase? = null
         when (map!!.id.toInt()) {
             9371, 9375, 9376, 9377, 9378, 9379 -> {
-                c1 = (map!!.getCase(returnCell(map, 413).toInt()))
-                c2 = (map!!.getCase(returnCell(map, 274).toInt()))
-                c3 = (map!!.getCase(returnCell(map, 262).toInt()))
-                c4 = (map!!.getCase(returnCell(map, 36).toInt()))
+                c1 = (map.getCase(returnCell(map, 413).toInt()))
+                c2 = (map.getCase(returnCell(map, 274).toInt()))
+                c3 = (map.getCase(returnCell(map, 262).toInt()))
+                c4 = (map.getCase(returnCell(map, 36).toInt()))
             }
             9372, 9380, 9381, 9382, 9383, 9384 -> {
-                c1 = (map!!.getCase(returnCell(map, 442).toInt()))
-                c2 = (map!!.getCase(returnCell(map, 320).toInt()))
-                c3 = (map!!.getCase(returnCell(map, 216).toInt()))
-                c4 = (map!!.getCase(returnCell(map, 22).toInt()))
+                c1 = (map.getCase(returnCell(map, 442).toInt()))
+                c2 = (map.getCase(returnCell(map, 320).toInt()))
+                c3 = (map.getCase(returnCell(map, 216).toInt()))
+                c4 = (map.getCase(returnCell(map, 22).toInt()))
             }
             9373, 9385, 9386, 9387, 9388, 9389 -> {
-                c1 = (map!!.getCase(returnCell(map, 414).toInt()))
-                c2 = (map!!.getCase(returnCell(map, 262).toInt()))
-                c3 = (map!!.getCase(returnCell(map, 144).toInt()))
-                c4 = (map!!.getCase(returnCell(map, 48).toInt()))
+                c1 = (map.getCase(returnCell(map, 414).toInt()))
+                c2 = (map.getCase(returnCell(map, 262).toInt()))
+                c3 = (map.getCase(returnCell(map, 144).toInt()))
+                c4 = (map.getCase(returnCell(map, 48).toInt()))
             }
             9374, 9390, 9391, 9392, 9393, 9394, 9395 -> {
-                c1 = (map!!.getCase(returnCell(map, 417).toInt()))
-                c2 = (map!!.getCase(returnCell(map, 262).toInt()))
-                c3 = (map!!.getCase(returnCell(map, 231).toInt()))
-                c4 = (map!!.getCase(returnCell(map, 51).toInt()))
+                c1 = (map.getCase(returnCell(map, 417).toInt()))
+                c2 = (map.getCase(returnCell(map, 262).toInt()))
+                c3 = (map.getCase(returnCell(map, 231).toInt()))
+                c4 = (map.getCase(returnCell(map, 51).toInt()))
             }
         }
 
