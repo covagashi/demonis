@@ -41,7 +41,7 @@ servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
 
 ## Carriles
 
-- **Carril S (servidor):** S00 → S01 → S02 → S03 → S04 → S05 → S06, en serie.
+- **Carril S (servidor):** S00 → S01 → S02 → S03 → S04 → S04b → S05 → S06, en serie.
 - **Cliente:** cuando S00 y S01 tengan informe `HECHO`, se cierran los
   `PARCIAL` del cliente (01 a 04, 11 a 13) y se sigue con el 14 en adelante.
   El cliente puede avanzar en paralelo con S02 en adelante porque el protocolo
@@ -56,6 +56,7 @@ servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
 | S02 | Auditoría de la conversión: diff dirigido Java a Kotlin por las trampas del playbook | OPUS (criterio; un error se propaga a todo) | Confianza en el servidor |
 | S03 | Nulabilidad: retirar los `!!` (12.990 en game y 162 en login tras S02) paquete a paquete, sin cambiar firmas | SONNET por paquete, OPUS en `game`, `fight`, `common` | S05 |
 | S04 | Logging y errores: `println` a slf4j/logback, errores de red no tumban el servidor, `internal` a `public` o privado real | SONNET | Operación |
+| S04b | Red de tests del servidor antes de partir clases: smokes de combate completo hasta las recompensas, IA de monstruos, oficios y forgemagia, banco, monturas y mazmorras; tests unitarios de lo puro que S05 vaya a mover | SONNET (smokes) + OPUS (qué cubrir) | S05 |
 | S05 | Idiomatización por paquete: partir `GameClient` en handlers por prefijo, `Player` y `Fight` en servicios, StarLoco como referencia | OPUS (contrato) + SONNET (mecánico) | Mantenibilidad |
 | S06 | Panel PHP de upstream (`Demonis/04-Management/Web/public`, 1.8.102) funcionando en el Docker de Linux: sustituir las llamadas a los 13 scripts PowerShell (`Start/Stop/Restart/Status/Save/Backup-Demonis`, `*-Game-Demonis`, HDV, borrado de cuentas, `Check-Cold` de Studio) por equivalentes que hablen con el contenedor y el canal `management-control` | SONNET (scripts) + OPUS (contrato de control) | Operación |
 
@@ -67,6 +68,12 @@ TypeScript sería un trabajo continuo. Su `src/ops.ts` y `src/control.ts` sirven
 guía para el S06, porque ya resolvieron el control sin PowerShell. Algunas pantallas
 del PHP 1.8.102 (bouclier runique, borrado de cuentas) necesitan que el game Kotlin
 tenga portado el delta 1.8.60 a 1.8.102.
+
+**S04b, añadido el 15-oct-2026.** Hoy el servidor tiene 20 smokes y 21 tests unitarios.
+Combate, oficios, banco, monturas, mazmorras e IA quedan casi sin cubrir, y S05 va a reescribir
+justo `GameClient`, `Fight` y `Player`. Además, S05 tendrá que decidir qué hacer con los null
+reales que S03 dejó como NPE: sin tests que fijen el comportamiento actual, esas decisiones van a
+ciegas.
 
 **Pendiente de decisión (15-oct-2026): sincronización con upstream 1.8.102.** El delta Java
 entre la 1.8.60 del port y la 1.8.102 de `../../Demonis/` (43 ficheros modificados y unas 4.000
