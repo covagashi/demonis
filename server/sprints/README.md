@@ -57,7 +57,16 @@ servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
 | S03 | Nulabilidad: retirar los 10.016 `!!` paquete a paquete, sin cambiar firmas | SONNET por paquete, OPUS en `game`, `fight`, `common` | S05 |
 | S04 | Logging y errores: `println` a slf4j/logback, errores de red no tumban el servidor, `internal` a `public` o privado real | SONNET | Operación |
 | S05 | Idiomatización por paquete: partir `GameClient` en handlers por prefijo, `Player` y `Fight` en servicios, StarLoco como referencia | OPUS (contrato) + SONNET (mecánico) | Mantenibilidad |
-| S06 | `management-web`: textos al español, versiones exactas con pnpm como el cliente, tests mínimos | SONNET | Operación |
+| S06 | Panel PHP de upstream (`Demonis/04-Management/Web/public`, 1.8.102) funcionando en el Docker de Linux: sustituir las llamadas a los 13 scripts PowerShell (`Start/Stop/Restart/Status/Save/Backup-Demonis`, `*-Game-Demonis`, HDV, borrado de cuentas, `Check-Cold` de Studio) por equivalentes que hablen con el contenedor y el canal `management-control` | SONNET (scripts) + OPUS (contrato de control) | Operación |
+
+**Decisión del 15-oct-2026 sobre el panel.** Se vuelve al panel PHP de upstream
+y `server/management-web/` (port TypeScript del panel 1.8.60) queda congelado como
+referencia: no se mantiene ni se borra. Motivo: upstream ha pasado el panel de unas
+3.900 a unas 12.900 líneas de PHP con Demonis Studio, y portar cada pack a
+TypeScript sería un trabajo continuo. Su `src/ops.ts` y `src/control.ts` sirven de
+guía para el S06, porque ya resolvieron el control sin PowerShell. Algunas pantallas
+del PHP 1.8.102 (bouclier runique, borrado de cuentas) necesitan que el game Kotlin
+tenga portado el delta 1.8.60 a 1.8.102.
 
 Cada sprint tiene su fichero `sprint-SNN-titulo.md` con la plantilla del
 cliente. Se escribe el siguiente cuando el anterior tiene informe `HECHO`,

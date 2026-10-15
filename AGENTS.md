@@ -5,7 +5,7 @@ Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
 | Carpeta                   | Reglas                                   | Herramientas                     |
 | ------------------------- | ---------------------------------------- | -------------------------------- |
 | `server/` (game, login)   | `server/MIGRATION.md` y `server/sprints/README.md` | Gradle, Java 21, `./gradlew build detekt`; Docker con `docker compose up -d` |
-| `server/management-web/`  | `server/management-web/README.md`        | Node 24, `npm run check`         |
+| `server/management-web/`  | Congelado desde el 15-oct-2026: el panel vuelve a ser el PHP de `Demonis/` (ver `server/sprints/README.md`, S06) | Node 24, `npm run check` |
 | `client/`                 | `client/AGENTS.md` (manda sobre todo)    | pnpm 10, Node 24, `pnpm check`   |
 | `Demonis/`                | Solo lectura. Es la distribución original | No se toca sin permiso del usuario |
 

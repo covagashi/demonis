@@ -7,7 +7,7 @@ ya la 1.8.102 y el delta Java entre ambas aún no está portado:
 | Original (`Demonis/`)                      | Nuevo                        | Estado                                   |
 | ------------------------------------------ | ---------------------------- | ---------------------------------------- |
 | Servidor Java (`01-login`, `02-game`)      | `server/` (Kotlin, Gradle)   | Conversión mecánica terminada (0 `.java`) |
-| Panel web PHP en francés (`04-Management`) | `server/management-web/` (TS) | Portado; textos aún en francés           |
+| Panel web PHP en francés (`04-Management`) | Se usa el PHP de upstream      | Adaptarlo a Docker es el sprint S06; el port TS de `server/management-web/` está congelado |
 | Cliente Flash/Electron (`03-retro`)        | `client/` (TS, Electron, Pixi) | En curso: sprints 00 a 13 de 32         |
 
 ## Carpetas
