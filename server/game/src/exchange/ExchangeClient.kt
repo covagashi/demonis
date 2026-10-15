@@ -13,6 +13,7 @@ import org.apache.mina.transport.socket.nio.NioSocketConnector
 import org.slf4j.LoggerFactory
 
 import java.net.InetSocketAddress
+import java.util.concurrent.atomic.AtomicBoolean
 
 class ExchangeClient private constructor() {
 
@@ -72,17 +73,33 @@ class ExchangeClient private constructor() {
         logger.info("El cliente de exchange se ha detenido.")
     }
 
+    /**
+     * Reconecta con el login. Java: `ExchangeClient.java:84-95`, que lo hacía en el mismo hilo
+     * desde `sessionClosed`. Ese hilo es el procesador de E/S del conector que `stop()` destruye:
+     * con MINA 2.2.8 el `dispose()` desde dentro deja el hilo `NioSocketConnector` girando en
+     * `select()` al 100 % de CPU, y el bucle de reintentos bloqueaba además ese hilo. Ahora la
+     * reconexión va en un hilo propio y nunca hay dos a la vez.
+     */
     fun restart() {
-        if (Config.INSTANCE.isRunning) {
-            stop()
-            init()
-            while (!INSTANCE!!.start()) {
-                try {
-                    Thread.sleep(5000)
-                } catch (ignored: InterruptedException) {
+        if (!Config.INSTANCE.isRunning) return
+        if (!restarting.compareAndSet(false, true)) return
+        val worker = Thread({
+            try {
+                stop()
+                init()
+                while (Config.INSTANCE.isRunning && !INSTANCE!!.start()) {
+                    try {
+                        Thread.sleep(5000)
+                    } catch (ignored: InterruptedException) {
+                        return@Thread
+                    }
                 }
+            } finally {
+                restarting.set(false)
             }
-        }
+        }, "ExchangeClient-restart")
+        worker.isDaemon = true
+        worker.start()
     }
 
     fun send(packet: String) {
@@ -93,6 +110,8 @@ class ExchangeClient private constructor() {
     companion object {
         @JvmField
         var logger: Logger = LoggerFactory.getLogger(ExchangeClient::class.java) as Logger
+
+        private val restarting = AtomicBoolean(false)
 
         @JvmField
         var INSTANCE: ExchangeClient? = ExchangeClient()

@@ -61,3 +61,16 @@ Pruebas del ratchet, las dos con el fichero restaurado después:
 
 - Tests que necesiten `World` o base de datos: los pedirá S02 cuando los necesite, con el Docker.
 - `detektMain` cuando detekt 2.x sea estable o `CommandAdmin.command` esté partido (S05).
+
+## Comprobación del 15-oct-2026
+
+Sigue **HECHO**. Con todas las tareas forzadas:
+
+```
+./gradlew build detekt --rerun-tasks    # BUILD SUCCESSFUL; 21 tests, 0 fallos (game 18, login 3)
+tools/unsafe-calls-ratchet.sh           # game 12843 (12843), login 162 (162)
+```
+
+detekt rechazó la primera versión del arreglo de `Console.kt` (`SwallowedException` y
+`LoopWithTooManyJumpStatements`): la red de seguridad funciona. Los arreglos de `kick()` en
+login (S02, `AlEf`) bajan el login de 165 a 162 `!!`, y el presupuesto baja con ellos.

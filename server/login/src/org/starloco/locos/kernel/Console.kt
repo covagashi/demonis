@@ -5,7 +5,6 @@ import ch.qos.logback.classic.Logger
 import org.starloco.locos.login.LoginClient
 import org.slf4j.LoggerFactory
 
-import java.util.NoSuchElementException
 import java.util.Scanner
 
 class Console : Thread() {
@@ -20,11 +19,13 @@ class Console : Thread() {
     }
 
     override fun run() {
-        while (Config.isRunning) {
-            try {
-                this.parse(scanner.nextLine())
-            } catch (ignored: NoSuchElementException) {
-            }
+        // Java 1.8.102: `Console.java:26-37`. Sin stdin (Docker, Management) el fin de
+        // fichero es permanente: el hilo de consola termina en vez de girar al 100 % de CPU.
+        // Login y Exchange siguen activos.
+        // `hasNextLine()` es falso tras el fin de fichero, así que `nextLine()` ya no lanza
+        // NoSuchElementException y no hace falta capturarla.
+        while (Config.isRunning && scanner.hasNextLine()) {
+            this.parse(scanner.nextLine())
         }
     }
 

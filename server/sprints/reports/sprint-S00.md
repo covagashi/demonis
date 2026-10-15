@@ -147,3 +147,28 @@ demonis_hdv_smoke        PASS   hdv
 La suite tarda unos 25 minutos (esperas internas de los smokes). Nota operativa: en esta
 máquina las sesiones de Claude Code se cierran a veces y matan sus procesos hijos, incluso con
 `nohup`/`setsid`; para tareas largas usar `systemd-run --user` (así se ejecutó esta pasada).
+
+## Comprobación del 15-oct-2026
+
+Repetido tras sustituir `Demonis/` por la 1.8.102. Sigue **HECHO**.
+
+```
+docker compose up -d --build        # los tres contenedores healthy; game "Server is ready"
+tools/smoke/run_all_demonis.sh      # pass=19 skip=1 fail=0 (igual que la pasada final)
+```
+
+Esta mañana los contenedores habían dejado la máquina con carga 219 por dos bucles de CPU que
+este sprint no detectó. Arreglados:
+
+- `login/.../kernel/Console.kt`: sin stdin, `nextLine()` lanzaba NoSuchElementException en
+  bucle. Ahora el hilo de consola termina al llegar al fin de fichero. Es el mismo arreglo que
+  trae upstream en `Console.java` de la 1.8.102.
+- `game/src/exchange/ExchangeClient.kt`: `restart()` se ejecutaba desde `sessionClosed`, dentro
+  del hilo de E/S del conector que destruía, y el hilo `NioSocketConnector` se quedaba girando.
+  Ahora la reconexión va en un hilo propio y nunca hay dos a la vez.
+
+Verificación: cuatro reinicios de `demonis-login` seguidos. El game se reconecta (el smoke de
+entrada pasa después) y no queda ningún hilo `NioSocketConnector`. Con los contenedores
+tranquilos, game y login están por debajo del 1 % de CPU. Hay picos de un segundo cada 50 s
+más o menos en dos hilos `TimerWaiter` (tareas programadas del juego, unos 30 s de CPU en
+23 minutos): es carga normal, no un bucle.
