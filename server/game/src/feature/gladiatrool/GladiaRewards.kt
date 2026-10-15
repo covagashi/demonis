@@ -37,7 +37,7 @@ object GladiaRewards {
     fun prepareMount(id: Int, owner: Int, color: Int): Mount {
         require(id < 0 && id != Int.MIN_VALUE && owner > 0 && (color == 91 || color == 92), "Identidad de montura inválida")
         val generation = Constant.getGeneration(color)
-        return Mount(id, color, 0, 10000, 10000, 5, 4000L, "SansNom", 0, Generation.getEnergy(generation), -1, Generation.getMaturity(generation), 0, "", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "", 100, -1, (-1).toShort(), owner, 1, -1L, 0, 0)
+        return Mount(id, color, 0, 10000, 10000, 5, 4000L, "SansNom", 0, Generation.getEnergy(generation), -1, Generation.getMaturity(generation), 0, "", "?,?,?,?,?,?,?,?,?,?,?,?,?,?", "", 100, -1, (-1).toShort(), owner, 1, -1L, 0, 0)
     }
 
     class Assets(val mount: Mount, val certificate: GameObject)
@@ -254,7 +254,7 @@ object GladiaRewards {
         val energy = Generation.getEnergy(generation)
         val maturity = Generation.getMaturity(generation)
         val columns = "id,color,sex,name,xp,level,endurance,amour,maturity,serenity,reproductions,fatigue,energy,objects,ancestors,capacitys,size,map,cell,owner,orientation,fecundatedDate,couple,savage"
-        val values = arrayOf<Any?>(mount, color, 0, "SansNom", 4000L, 5, 10000, 10000, maturity, 0, -1, 0, energy, "", "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", "", 100, -1, -1, owner, 1, -1L, 0, 0)
+        val values = arrayOf<Any?>(mount, color, 0, "SansNom", 4000L, 5, 10000, 10000, maturity, 0, -1, 0, energy, "", "?,?,?,?,?,?,?,?,?,?,?,?,?,?", "", 100, -1, -1, owner, 1, -1L, 0, 0)
         c.prepareStatement("INSERT INTO " + t.mounts + "(" + columns + ") VALUES(" + java.lang.String.join(",", Collections.nCopies(values.size, "?")) + ")").use { p ->
             for (i in values.indices) p.setObject(i + 1, values[i])
             require(p.executeUpdate() == 1, "Montura no creada exactamente una vez")

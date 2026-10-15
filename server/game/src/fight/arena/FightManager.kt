@@ -57,7 +57,7 @@ class FightManager {
 
             if (kolizeums.isEmpty()) {
                 if (group) {
-                    TeamMatch(player.getParty())
+                    TeamMatch(player.getParty()!!)
                 } else {
                     TeamMatch(player)
                 }
@@ -71,12 +71,12 @@ class FightManager {
             }
             if (match == null) {
                 if (group) {
-                    TeamMatch(player.getParty())
+                    TeamMatch(player.getParty()!!)
                 } else {
                     TeamMatch(player)
                 }
             } else if (group) {
-                match.subscribe(player.getParty())
+                match.subscribe(player.getParty()!!)
             } else {
                 match.subscribe(player)
             }

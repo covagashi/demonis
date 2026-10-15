@@ -1144,7 +1144,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     SocketManager.GAME_SEND_Im_PACKET(player, "1135")
                     return
                 }
-                if (player.getGuildMember().rank != 1)//No meneur
+                if (player.getGuildMember()!!.rank != 1)//No meneur
                 {
                     SocketManager.GAME_SEND_Im_PACKET(player, "198")
                     return
@@ -1216,7 +1216,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 if (trunk == null) {
                     if(player.getInHouse() != null) {
                       trunk = Trunk(Database.getStatics().trunkData!!.getNextId(), player.getInHouse()!!.id, player.getCurMap().getId(), CcellID.toInt())
-                        trunk!!.ownerId = player.getInHouse().ownerId
+                        trunk!!.ownerId = player.getInHouse()!!.ownerId
                         trunk!!.key = "-"
                         trunk!!.kamas = 0
                         World.world.addTrunk(trunk)
@@ -1224,11 +1224,11 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     }
                 }
                 if(trunk != null && player.getInHouse() != null && trunk.ownerId != player.getAccID()
-                        && trunk.houseId == player.getInHouse().id
-                        && player.getAccID() == player.getInHouse().ownerId) {
+                        && trunk.houseId == player.getInHouse()!!.id
+                        && player.getAccID() == player.getInHouse()!!.ownerId) {
                     // Casa y cofre usan todos dos el identificador del cuenta propietario.
                     trunk!!.ownerId = player.getAccID()
-                    Database.getDynamics().trunkData!!.update(player, player.getInHouse())
+                    Database.getDynamics().trunkData!!.update(player, player.getInHouse()!!)
                 }
 
               trunk = Trunk.getTrunkIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())

@@ -187,7 +187,7 @@ return (i2).toString()+ "|0"
             mountID = P.getMount()!!.getId()
         }
 
-        var Clone = Player(id, P.getName(),if ((P.getGroupe() != null)) P.getGroupe().id else -1, P.getSexe(), P.getClasse(), P.getColor1(), P.getColor2(), P.getColor3(), P.getLevel(), 100, P.getGfxId(), stats, "", 100, (showWings).toByte(), mountID, alvl, P.get_align())
+        var Clone = Player(id, P.getName(),P.getGroupe()?.id ?: -1, P.getSexe(), P.getClasse(), P.getColor1(), P.getColor2(), P.getColor3(), P.getLevel(), 100, P.getGfxId(), stats, "", 100, (showWings).toByte(), mountID, alvl, P.get_align())
         Clone.objects = HashMap()
         Clone.objects.putAll(P.objects)
         Clone.set_isClone(true)
@@ -905,7 +905,7 @@ return (i2).toString()+ "|0"
     }
 
     //Vuelve el jefe de esclavos
-    fun getSlaveLeader(): Player {
+    fun getSlaveLeader(): Player? {
         return game.world.World.uncheckedCast(SlaveLeader)
     }
 
@@ -988,7 +988,7 @@ return (i2).toString()+ "|0"
         currentCompagnon = fighter
     }
 
-    fun getCurrentCompagnon(): Fighter {return game.world.World.uncheckedCast(currentCompagnon); }
+    fun getCurrentCompagnon(): Fighter? {return game.world.World.uncheckedCast(currentCompagnon); }
 
     fun deleteCurrentCompagnon() {
         currentCompagnon = null
@@ -1040,7 +1040,7 @@ return (i2).toString()+ "|0"
             Database.getDynamics().guildMemberData!!.update(this)
     }
 
-    fun getGroupe(): Group {
+    fun getGroupe(): Group? {
         return game.world.World.uncheckedCast(this.groupe)
     }
 
@@ -1401,7 +1401,7 @@ return (i2).toString()+ "|0"
         this._spec = s
     }
 
-    fun getAllTitle(): String {
+    fun getAllTitle(): String? {
         _allTitle = Database.getStatics().playerData!!.loadTitles(this.getId())
         return World.uncheckedCast(_allTitle)
     }
@@ -1482,7 +1482,7 @@ return (i2).toString()+ "|0"
         return isOnline
     }
 
-    fun getParty(): Party {
+    fun getParty(): Party? {
         return game.world.World.uncheckedCast(this.party)
     }
 
@@ -2257,7 +2257,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             var SS = (i.next())!!
             packet.append(SS.spellID).append("~").append(SS.level).append("~").append(_hashedPositionToHex(_sortsPlaces.get(SS.spellID))).append(";")
         }
-        if(feature.gladiatrool.GladiaRuntime.boufteaCharge(this)!=null&&!_sorts.containsKey(30165))packet.append("301651.inv()~").append(_hashedPositionToHex(_sortsPlaces.get(30165))).append(";")
+        if(feature.gladiatrool.GladiaRuntime.boufteaCharge(this)!=null&&!_sorts.containsKey(30165))packet.append("30165~1~").append(_hashedPositionToHex(_sortsPlaces.get(30165))).append(";")
         return packet.toString()
     }
 
@@ -2713,7 +2713,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                     str.append(java.lang.Integer.toHexString(`object`.getTemplate().getId()))
                 }
             } else {
-                str.append(java.lang.Integer.toHexString(obvi)).append("16.inv()~").append(`object`.getObvijevanLook())
+                str.append(java.lang.Integer.toHexString(obvi)).append("~16~").append(`object`.getObvijevanLook())
             }
         }
 
@@ -2732,7 +2732,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                     str.append(java.lang.Integer.toHexString(`object`.getTemplate().getId()))
                 }
             } else {
-                str.append(java.lang.Integer.toHexString(obvi)).append("17.inv()~").append(`object`.getObvijevanLook())
+                str.append(java.lang.Integer.toHexString(obvi)).append("~17~").append(`object`.getObvijevanLook())
             }
         }
 
@@ -2965,7 +2965,7 @@ return (1).toString()+ c + 1 + c + 1
         var stats = Stats(false, null)
         if (this.fight != null)
             if (this.fight!!.getFighterByPerso(this) != null)
-                for (entry in this.fight!!.getFighterByPerso(this).getFightBuff())
+                for (entry in this.fight!!.getFighterByPerso(this)!!.getFightBuff())
                     stats!!.addOneStat(entry.effectID, entry.fixvalue)
         for (entry in buffs.entries)
             stats!!.addOneStat(entry.value.effectID, entry.value.fixvalue)
@@ -4219,7 +4219,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             }
 
             if (this!!.getInHouse() != null)
-                if (this.getInHouse().mapId == this.curMap!!.getId())
+                if (this.getInHouse()?.mapId == this.curMap!!.getId())
                     this.setInHouse(null)
             if (map.getSubArea() != null) {
                 if (map.getSubArea()!!.id == 200) {
@@ -4344,7 +4344,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
     fun disconnectInFight() {
         //Si en grupo
         if (getParty() != null)
-            getParty().leave(this)
+            getParty()?.leave(this)
         resetVars()
         Database.getStatics().playerData!!.update(this)
         set_isClone(true)
@@ -4666,8 +4666,8 @@ return (GameServer.getClients().size).toString()+ ""
             return
         }
         if (this!!.getGuildMember() != null && this.curMap!!.getMountPark()!!.guild != null) {
-            if (this.curMap!!.getMountPark()!!.guild!!.id == this.getGuildMember().guild.id) {
-                if (!this.getGuildMember().canDo(Constant.G_USEENCLOS)) {
+            if (this.curMap!!.getMountPark()!!.guild!!.id == this.getGuildMember()?.guild?.id) {
+                if (this.getGuildMember()?.canDo(Constant.G_USEENCLOS) != true) {
                     SocketManager.GAME_SEND_Im_PACKET(this, "1101")
                     return
                 }
@@ -4700,7 +4700,7 @@ return (GameServer.getClients().size).toString()+ ""
                     continue
                 }
                 if (getGuildMember() != null) {
-                    if (getGuildMember().canDo(Constant.G_OTHDINDE) && mountPark!!.owner != -1 && mountPark!!.guild != null) {
+                    if (getGuildMember()?.canDo(Constant.G_OTHDINDE) == true && mountPark!!.owner != -1 && mountPark!!.guild != null) {
                         if (mountPark!!.guild!!.id == this.getGuild()!!.id) {
                             if (first1) packet.append(";")
                             packet.append(mount.parse())
@@ -4953,7 +4953,7 @@ return (GameServer.getClients().size).toString()+ ""
             return
         }
         if (!_onMount && _mount!!.isMontable() == 0) {
-            SocketManager.GAME_SEND_Re_PACKET(this, "Er", World.uncheckedCast<Mount>(null))
+            SocketManager.GAME_SEND_Re_PACKET(this, "Er", null)
             return
         }
 
@@ -4985,8 +4985,8 @@ return (GameServer.getClients().size).toString()+ ""
             // Posicionamiento snapshots oculto HP, unlike derived PA/PM/statistics.
             // Reconcile after native mount/mascota cambios, before publishing GM/Como.
             refreshStats()
-            getFight().getFighterByPerso(this).refreshPlacementLife(this)
-            SocketManager.GAME_SEND_ALTER_FIGHTER_MOUNT(getFight(), getFight().getFighterByPerso(this), getId(), getFight().getTeamId(getId()), getFight().getOtherTeamId(getId()))
+            getFight().getFighterByPerso(this)!!.refreshPlacementLife(this)
+            SocketManager.GAME_SEND_ALTER_FIGHTER_MOUNT(getFight(), getFight().getFighterByPerso(this)!!, getId(), getFight().getTeamId(getId()), getFight().getOtherTeamId(getId()))
         } else {
             SocketManager.GAME_SEND_ALTER_GM_PACKET(curMap!!, this)
         }
@@ -5143,7 +5143,7 @@ return (GameServer.getClients().size).toString()+ ""
         }
     }
 
-    fun getGuildMember(): GuildMember {
+    fun getGuildMember(): GuildMember? {
         return game.world.World.uncheckedCast(_guildMember)
     }
 
@@ -5429,7 +5429,7 @@ return (GameServer.getClients().size).toString()+ ""
 
     /** Called only from authenticated admin travel entry points; never a player packet. */
     fun teleportWithFollowers(administrator: Player, mapId: Short, cell: Int) {
-        if (administrator == null || administrator.getGroupe() == null || administrator.getGroupe().isPlayer()) return
+        if (administrator == null || administrator.getGroupe()?.isPlayer() != false) return
         var destination = World.world.getMap(mapId)
         if (destination == null || destination.getCase(cell) == null || !destination.getCase(cell)!!.isWalkable(false)) return
         var origin = getCurMap()
@@ -5834,7 +5834,7 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     //Matrimonio
-    fun get_traque(): Stalk {
+    fun get_traque(): Stalk? {
         return game.world.World.uncheckedCast(this._traqued)
     }
 
@@ -6843,7 +6843,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                         var str = "G" + collector.getFullName() + "|.|" + World.world.getMap(collector.map)!!.getX() + "|" + World.world.getMap(collector.map)!!.getY() + "|" + getName() + "|" + collector.xp + ";"
                         if (!collector.getLogObjects().equals(""))
                             str += collector.getLogObjects()
-                        this@Player.getGuildMember().giveXpToGuild(collector.xp)
+                        this@Player.getGuildMember()?.giveXpToGuild(collector.xp)
                         SocketManager.GAME_SEND_gT_PACKET(z, str)
                     }
                 }
@@ -6926,11 +6926,12 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             return game.world.World.uncheckedCast(this.getAccount().gameClient)
         }
         else {
-          if (this.getFight().getFighterByPerso(this).isInvocation()) {
-                    return this.getFight().getFighterByPerso(this).getInvocator()!!.getPlayer()!!.getGameClient()
+          if (this.getFight().getFighterByPerso(this)!!.isInvocation()) {
+                    return this.getFight().getFighterByPerso(this)!!.getInvocator()!!.getPlayer()!!.getGameClient()
           } else {
-                    if (this.getSlaveLeader() != null) {
-                        return this.getSlaveLeader().getGameClient()
+                    val leader = this.getSlaveLeader()
+                    if (leader != null) {
+                        return leader.getGameClient()
                     } else {
                         return game.world.World.uncheckedCast(this.getAccount().gameClient)
                     }
@@ -7044,7 +7045,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         return packet.toString()
     }
 
-    fun getInHouse(): House {
+    fun getInHouse(): House? {
         return game.world.World.uncheckedCast(_curHouse)
     }
 
@@ -7221,7 +7222,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         this._curJobAction = JA
     }
 
-    fun getCurJobAction(): JobAction {
+    fun getCurJobAction(): JobAction? {
         return game.world.World.uncheckedCast(this._curJobAction)
     }
 
@@ -7552,7 +7553,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         if (obj != null)
             if (this.addObjet(obj, false))
                 World.world.addGameObject(obj,true)
-        SocketManager.GAME_SEND_Im_PACKET(this, "021!!;" + 1 + "~" + id)
+        SocketManager.GAME_SEND_Im_PACKET(this, "021;" + 1 + "~" + id)
         this.getGameClient().onMovementItemClass(obj!!, pos)
         //this.equipItem(obj)
         SocketManager.GAME_SEND_Ow_PACKET(this)
@@ -7865,7 +7866,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         @JvmName("getSlaves\$bridge")
         get() = getSlaves()
 
-    var slaveLeader: Player
+    var slaveLeader: Player?
         @JvmName("getSlaveLeader\$bridge")
         get() = getSlaveLeader()
         @JvmName("setSlaveLeader\$bridge")
@@ -7879,11 +7880,11 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         @JvmName("getAllCompagnons\$bridge")
         get() = getAllCompagnons()
 
-    var allTitle: String
+    var allTitle: String?
         @JvmName("getAllTitle\$bridge")
         get() = getAllTitle()
         @JvmName("setAllTitle\$bridge")
-        set(v) { setAllTitle(v) }
+        set(v) { if (v != null) setAllTitle(v) } // sin escritores; null no tiene título que añadir
 
     val savePosition: String
         @JvmName("getSavePosition\$bridge")
@@ -7997,7 +7998,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         @JvmName("setALvl\$bridge")
         set(v) { setALvl(v) }
 
-    var guildMember: GuildMember
+    var guildMember: GuildMember?
         @JvmName("getGuildMember\$bridge")
         get() = getGuildMember()
         @JvmName("setGuildMember\$bridge")
@@ -8073,7 +8074,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         @JvmName("getQuestGmPacket\$bridge")
         get() = getQuestGmPacket()
 
-    var inHouse: House
+    var inHouse: House?
         @JvmName("getInHouse\$bridge")
         get() = getInHouse()
         @JvmName("setInHouse\$bridge")
@@ -8088,7 +8089,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     var curJobAction: Any?
         @JvmName("getCurJobAction\$bridge")
         get() = getCurJobAction()
-        @JvmName("setCurJobAction!!\$bridge")
+        @JvmName("setCurJobAction\$bridge")
         set(v) { setCurJobAction(v as JobAction) }
 
     val prospection: Int

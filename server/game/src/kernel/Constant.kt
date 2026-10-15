@@ -3426,7 +3426,10 @@ object Constant {
                 perso.teleport(10590.toShort(), 302)
             }
             26 -> {
+                // Constant.java:3385: el case 26 no tiene break y cae en default; se
+                // reproducen los dos teleport y el personaje acaba en 8534/196.
                 perso.teleport(9398.toShort(), 268)
+                perso.teleport(8534.toShort(), 196)
             }
             else -> {
                 perso.teleport(8534.toShort(), 196)

@@ -31,7 +31,10 @@ object GameplayOptions {
         if (local.isFile) {
             return local
         }
-        return File("D:\\Programs\\Dofus1.43.7\\02-game\\config.properties")
+        // GameplayOptions.java:34 caía en una ruta fija de Windows (D:\Programs\...).
+        // Aquí: DEMONIS_GAME_CONFIG si está definida; si no, el mismo fichero local
+        // (inexistente: se usan los valores por defecto, como hacía el Java sin esa ruta).
+        return System.getenv("DEMONIS_GAME_CONFIG")?.let { File(it) } ?: local
     }
 
     private fun config(): Properties {

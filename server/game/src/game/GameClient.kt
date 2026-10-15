@@ -214,7 +214,7 @@ class GameClient {
                         SocketManager.GAME_SEND_gT_PACKET(loc, str)
                     }
                 }
-                player!!.getGuildMember().giveXpToGuild(collector.xp)
+                player!!.getGuildMember()!!.giveXpToGuild(collector.xp)
                 player!!.getCurMap().RemoveNpc(collector.id)
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(player!!.getCurMap(), (collector.id).toLong())
                 collector.reloadTimer()
@@ -1898,6 +1898,9 @@ class GameClient {
                         }
                     }
                 }
+                // GameClient.java:1766: el case 'E' no tiene break y cae en 'f'. El Java
+                // responde a cada AE con la posición en cola (Af); se reproduce.
+                getQueuePosition()
             }
             'f' -> {
                 getQueuePosition()
@@ -2436,7 +2439,7 @@ class GameClient {
                 if (this.player!!.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF) != null)
                     if (this.player!!.getObjetByPos(Constant!!.ITEM_POS_ROLEPLAY_BUFF)!!.getTemplate()!!.getId() == 10844)
                         msg = Formulas.translateMsg(msg)
-                SocketManager.GAME_SEND_cMK_PACKET_TO_GROUP(this.player!!.getParty(), "$", this.player!!.getId(), this.player!!.getName(), msg)
+                SocketManager.GAME_SEND_cMK_PACKET_TO_GROUP(this.player!!.getParty()!!, "$", this.player!!.getId(), this.player!!.getName(), msg)
                 }
             ':' -> {
                 if (!this.player!!.get_canaux().contains(packet[2] + ""))
@@ -2644,7 +2647,7 @@ class GameClient {
     private fun goToMap(packet: String) {
         if (this.player == null || this.player!!.getGroupe() == null)
             return
-        if (this.player!!.getGroupe().isPlayer())
+        if (this.player!!.getGroupe()?.isPlayer() == true)
             return
 
         var datas = packet.substring(3)
@@ -5128,7 +5131,7 @@ class GameClient {
                         park!!.etable.remove(mount)
                         mount.setOwner(previousOwner)
                         if(!Database.getDynamics().mountParkData!!.updateSafe(park)) {
-                            System.err.println("[v1.5.4]!! Fallo crítico del rollback de establo para la montura " + mountId + ". El certificado se ha conservado.")
+                            System.err.println("[v1.5.4] Fallo crítico del rollback de establo para la montura " + mountId + ". El certificado se ha conservado.")
                         }
                         SocketManager.GAME_SEND_MESSAGE(this.player!!,"La transferencia de la montura ha fallado. El certificado ha sido conservado.")
                         return
@@ -5195,7 +5198,7 @@ class GameClient {
                             this.player!!.setMount(null)
                             Database.getStatics().mountData!!.update(mount)
                             SocketManager.GAME_SEND_Ee_PACKET(this.player!!,if (mount.getSize() == 50) '~' else '+', mount.parse())
-                            SocketManager.GAME_SEND_Re_PACKET(this.player!!, "-", World.uncheckedCast<Mount>(null))
+                            SocketManager.GAME_SEND_Re_PACKET(this.player!!, "-", null)
                             SocketManager.GAME_SEND_Rx_PACKET(this.player!!)
                         } else {
                             SocketManager.GAME_SEND_Im_PACKET(this.player!!, "1106")
@@ -5579,7 +5582,7 @@ class GameClient {
                         return
                     }
                     if (target.getGroupe() != null && this.player!!.getGroupe() == null) {
-                        if (!target.getGroupe().isPlayer()) {
+                        if (target.getGroupe()?.isPlayer() == false) {
                             SocketManager.GAME_SEND_EXCHANGE_REQUEST_ERROR(this, 'E')
                             return
                         }
@@ -5624,7 +5627,7 @@ class GameClient {
                 var collector = World.world.getCollector((packet.substring(4)).toInt())
                 if (collector == null || collector.inFight > 0 || collector.inExchange || collector.guildId != this.player!!.getGuild()!!.id || collector.map != this.player!!.getCurMap().getId())
                     return
-                if (!this.player!!.getGuildMember().canDo(Constant.G_COLLPERCO)) {
+                if (!this.player!!.getGuildMember()!!.canDo(Constant.G_COLLPERCO)) {
                     SocketManager.GAME_SEND_Im_PACKET(this.player!!, "1101")
                     return
                 }
@@ -6366,7 +6369,7 @@ class GameClient {
             var pathRef: AtomicReference<String> = AtomicReference(path)
             var result = 0
             if (this.player!!.getCurrentCompagnon() != null) {
-                result = PathFinding.isValidPath(this.player!!.getCurMap(), this!!.player!!.getCurrentCompagnon().getCell()!!.getId(), pathRef, null, this.player!!.getCurrentCompagnon().getPlayer(), targetCell.getId())
+                result = PathFinding.isValidPath(this.player!!.getCurMap(), this!!.player!!.getCurrentCompagnon()!!.getCell()!!.getId(), pathRef, null, this.player!!.getCurrentCompagnon()!!.getPlayer(), targetCell.getId())
             } else {
                 result = PathFinding.isValidPath(this.player!!.getCurMap(), this.player!!.getCurCell()!!.getId(), pathRef, null, this.player, targetCell.getId())
             }
@@ -6381,7 +6384,7 @@ class GameClient {
                     return
                 }
                 if (targetCell.getObject() != null) {
-                    logger!!.debug("Objeto Interactivo!! {} en la celda {} al final del movimiento",
+                    logger!!.debug("Objeto Interactivo {} en la celda {} al final del movimiento",
                             (targetCell.getObject()!!.id), targetCell.getId())
                     InteractiveObject.getActionIO(this.player!!, targetCell, targetCell.getObject()!!.id)
                     InteractiveObject.getSignIO(this.player!!, targetCell.getId(), targetCell.getObject()!!.id)
@@ -6420,7 +6423,7 @@ class GameClient {
                 if (!manualFightStarted)
                     this!!.clearPendingManualMonsterFightTarget()
                 if (!manualFightStarted && this.player!!.getFight() == null && targetCell!!.getObject() != null) {
-                    logger!!.debug("Objeto Interactivo!! {} en la celda {} tras la acción",
+                    logger!!.debug("Objeto Interactivo {} en la celda {} tras la acción",
                             (targetCell!!.getObject()!!.id),(this.player!!.getCurMap().getId()).toString()+";"+targetCell!!.id)
                     InteractiveObject.getActionIO(this.player!!, targetCell!!, targetCell!!.getObject()!!.id)
                     InteractiveObject.getSignIO(this.player!!, targetCell!!.getId(), targetCell!!.getObject()!!.id)
@@ -6432,7 +6435,7 @@ class GameClient {
                 return
             } else {
                 if(this.player!!.getCurrentCompagnon() != null) {
-                    SocketManager.GAME_SEND_GA_PACKET_TO_MAP(this.player!!.getCurMap(), "" + GA.id, 1,(this.player!!.getCurrentCompagnon().getPlayer()!!.getId()).toString()+ "", "a" + World.world.getCryptManager().cellID_To_Code(this.player!!.getCurrentCompagnon().getCell()!!.getId()) + path)
+                    SocketManager.GAME_SEND_GA_PACKET_TO_MAP(this.player!!.getCurMap(), "" + GA.id, 1,(this.player!!.getCurrentCompagnon()!!.getPlayer()!!.getId()).toString()+ "", "a" + World.world.getCryptManager().cellID_To_Code(this.player!!.getCurrentCompagnon()!!.getCell()!!.getId()) + path)
                 }
                 else {
                     SocketManager.GAME_SEND_GA_PACKET_TO_MAP(this.player!!.getCurMap(), "" + GA.id, 1,(this.player!!.getId()).toString()+ "", "a" + World.world.getCryptManager().cellID_To_Code(this.player!!.getCurCell()!!.getId()) + path)
@@ -6455,7 +6458,7 @@ class GameClient {
                 var fighter = this.player!!.getFight().getFighterByPerso(this.player!!)
                 if (fighter != null) {
                     GA.args = path
-                    this.player!!.getFight().cast(this.player!!.getFight().getFighterByPerso(this.player!!), { this.player!!.getFight().onFighterDeplace(fighter, GA) })
+                    this.player!!.getFight().cast(this.player!!.getFight().getFighterByPerso(this.player!!)!!, { this.player!!.getFight().onFighterDeplace(fighter, GA) })
                 }
             }
         }
@@ -6485,10 +6488,10 @@ class GameClient {
                 if (fight != null) {
                     var SS = this!!.player!!.getSortStatBySortIfHas(id)
                     if (SS != null){
-                        this.player!!.getFight().cast(this.player!!.getFight().getFighterByPerso(this.player!!), { this.player!!.getFight().tryCastSpell(this.player!!.getFight().getFighterByPerso(this.player!!), SS, cellId) })
+                        this.player!!.getFight().cast(this.player!!.getFight().getFighterByPerso(this.player!!)!!, { this.player!!.getFight().tryCastSpell(this.player!!.getFight().getFighterByPerso(this.player!!)!!, SS, cellId) })
                     }
                     else{
-                        this.player!!.getFight().cast(this.player!!.getFight().getFighterByPerso(this.player!!), { this.player!!.getFight().tryCastSpell(this.player!!.getFight().getFighterByPerso(this.player!!), SS!!, cellId) })
+                        this.player!!.getFight().cast(this.player!!.getFight().getFighterByPerso(this.player!!)!!, { this.player!!.getFight().tryCastSpell(this.player!!.getFight().getFighterByPerso(this.player!!)!!, SS!!, cellId) })
                         SocketManager.GAME_SEND_GA_PACKET(this.player!!.getGameClient(), "", "0", "", "")
                         this.player!!.sendMessage("No tienes el hechizo necesario")
                     }
@@ -6946,7 +6949,7 @@ class GameClient {
     @Synchronized
         fun cancelHarvest() {
         if (player == null || player!!.getCurJobAction() == null) return
-        var cancelled = player!!.getCurJobAction().cancelHarvest(player!!)
+        var cancelled = player!!.getCurJobAction()!!.cancelHarvest(player!!)
         if (cancelled == null) return
         actions.remove(cancelled.id, cancelled)
         if (player!!.getGameAction() == cancelled) player!!.setGameAction(null)
@@ -7001,7 +7004,7 @@ class GameClient {
                                 this.clearPendingManualMonsterFightTarget()
                             if (!manualFightStarted && this.player!!.getFight() == null && targetCell!!.getObject() != null) {
 
-                                logger!!.debug("Objeto Interactivo!! {} en la celda {} tras la acción",
+                                logger!!.debug("Objeto Interactivo {} en la celda {} tras la acción",
                                         (targetCell!!.getObject()!!.id),(this.player!!.getCurMap().getId()).toString()+";"+targetCell!!.id)
                                 InteractiveObject.getActionIO(this.player!!, targetCell!!, targetCell!!.getObject()!!.id)
                                 InteractiveObject.getSignIO(this.player!!, targetCell!!.getId(), targetCell!!.getObject()!!.id)
@@ -7244,7 +7247,7 @@ class GameClient {
         if (this.player!!.getGuild() == null)
             return
         var G = this.player!!.getGuild()
-        if (!this.player!!.getGuildMember().canDo(Constant.G_BOOST))
+        if (!this.player!!.getGuildMember()!!.canDo(Constant.G_BOOST))
             return
         when (packet[2]) {
             'p' -> {
@@ -7288,7 +7291,7 @@ class GameClient {
         if (this.player!!.getGuild() == null)
             return
         var G2 = this.player!!.getGuild()
-        if (!this.player!!.getGuildMember().canDo(Constant.G_BOOST))
+        if (!this.player!!.getGuildMember()!!.canDo(Constant.G_BOOST))
             return
         var spellID = (packet.substring(2)).toInt()
         if (G2!!.spells.containsKey(spellID)) {
@@ -7409,7 +7412,7 @@ class GameClient {
         }
         var CellID = (World.world.getEncloCellIdByMapId(MapID))!!
         if (this.player!!.hasItemTemplate(9035, 1)) {
-            SocketManager.GAME_SEND_Im_PACKET(this.player!!, "022;19035.inv()")
+            SocketManager.GAME_SEND_Im_PACKET(this.player!!, "022;1~9035")
             this.player!!.removeByTemplateID(9035, 1)
             this.player!!.teleport(MapID, CellID)
         } else {
@@ -7420,7 +7423,7 @@ class GameClient {
     private fun removeTaxCollector(packet: String) {
         if (this.player!!.getGuild() == null || this.player!!.getFight() != null || this.player!!.isAway())
             return
-        if (!this.player!!.getGuildMember().canDo(Constant.G_POSPERCO))
+        if (!this.player!!.getGuildMember()!!.canDo(Constant.G_POSPERCO))
             return //Se puede el quitar si se a el derecho de el colocar
         var idCollector = (packet).toInt()
         var collector = World.world.getCollector(idCollector)
@@ -7463,7 +7466,7 @@ class GameClient {
             return
         }
         if (this.player!!.hasItemTemplate(8883, 1)) {
-            SocketManager.GAME_SEND_Im_PACKET(this.player!!, "022;18883.inv()")
+            SocketManager.GAME_SEND_Im_PACKET(this.player!!, "022;1~8883")
             this.player!!.removeByTemplateID(8883, 1)
             this.player!!.teleport((h.houseMapId).toShort(), h.houseCellId)
         } else {
@@ -7474,7 +7477,7 @@ class GameClient {
     private fun placeTaxCollector() {
         var guild = this.player!!.getGuild()
         var map = this.player!!.getCurMap()
-        if (guild == null || this.player!!.getFight() != null || this.player!!.isAway() || !this.player!!.getGuildMember().canDo(Constant.G_POSPERCO) || !guild.haveTenMembers())
+        if (guild == null || this.player!!.getFight() != null || this.player!!.isAway() || !this.player!!.getGuildMember()!!.canDo(Constant.G_POSPERCO) || !guild.haveTenMembers())
             return
         if (this.player!!.isInAreaNotSubscribe()) {
             SocketManager.GAME_SEND_EXCHANGE_REQUEST_ERROR(this.player!!.getGameClient(), 'S')
@@ -7639,7 +7642,7 @@ class GameClient {
                     SocketManager.GAME_SEND_gJ_PACKET(this.player!!, "Ea")
                     return
                 }
-                if (!this.player!!.getGuildMember().canDo(Constant.G_INVITE)) {
+                if (!this.player!!.getGuildMember()!!.canDo(Constant.G_INVITE)) {
                     SocketManager.GAME_SEND_gJ_PACKET(this.player!!, "Ed")
                     return
                 }
@@ -7717,12 +7720,12 @@ class GameClient {
             return
         }
         //S'il n'a pas le droit de kick, et que!! ce n'est pas lui m?me la cible
-        if (!this.player!!.getGuildMember().canDo(Constant.G_BAN) && this.player!!.getGuildMember().getPlayerId() != toRemMember!!.getPlayerId()) {
+        if (!this.player!!.getGuildMember()!!.canDo(Constant.G_BAN) && this.player!!.getGuildMember()!!.getPlayerId() != toRemMember!!.getPlayerId()) {
             SocketManager.GAME_SEND_gK_PACKET(this.player!!, "Ed")
             return
         }
         //Si diff?rent : Expulsa
-        if (this.player!!.getGuildMember().getPlayerId() != toRemMember!!.getPlayerId()) {
+        if (this.player!!.getGuildMember()!!.getPlayerId() != toRemMember!!.getPlayerId()) {
             if (toRemMember.rank == 1) //Si quiere expulsar el meneur
                 return
 
@@ -7738,7 +7741,7 @@ class GameClient {
         //si salir
         {
             var G = this.player!!.getGuild()!!
-            if ((this.player!!.getGuildMember().rank)== 1 && G.getPlayers().size > 1) //Si el meneur quiere salir la gremio pero que queda de otro jugadores
+            if ((this.player!!.getGuildMember()!!.rank)== 1 && G.getPlayers().size > 1) //Si el meneur quiere salir la gremio pero que queda de otro jugadores
             {
                 SocketManager.GAME_SEND_MESSAGE(this.player!!, "¡Debes poner otro líder para poder abandonar el gremio!")
                 return
@@ -7783,38 +7786,38 @@ class GameClient {
             return
         }
 
-        if (lanceur.rank == 1) //Si es el meneur
+        if (lanceur!!.rank == 1) //Si es el meneur
         {
             if (rank == 1 && toChange != lanceur) //Si il met!! un autre membre "Meneur"
             {
-                lanceur.setAllRights(2, (-1).toByte(), 29694, this.player!!) //Pone el meneur "Brazo derecho"
+                lanceur!!.setAllRights(2, (-1).toByte(), 29694, this.player!!) //Pone el meneur "Brazo derecho"
             }
             canDo = true
         }
         else  //Si no, es un miembro normal
         {
-            if(toChange.rank == 1){
+            if(toChange!!.rank == 1){
                 canDo= false // El gars no es meneur y quiere poner algún un meneur ? Él es fou
             }
             else{
                 // Entonces la se va verificación este que se cambio y si se puede el hacer
-                if(toChange.rank != rank && lanceur.canDo(Constant.G_RANK)) {
+                if(toChange!!.rank != rank && lanceur!!.canDo(Constant.G_RANK)) {
                     canDo = true
                 }
 
                 // Entonces la se va verificación este que se cambio y si se puede el hacer
-                if(toChange.rights != right && lanceur.canDo(Constant.G_RIGHT)) {
+                if(toChange!!.rights != right && lanceur!!.canDo(Constant.G_RIGHT)) {
                     canDo= true
                 }
 
                 // Entonces la se va verificación este que se cambio y si se puede el hacer
                 if(toChange != lanceur) {
-                    if (toChange.getXpGive() != xpGive.toInt() && lanceur.canDo(Constant.G_ALLXP)) {
+                    if (toChange!!.getXpGive() != xpGive.toInt() && lanceur!!.canDo(Constant.G_ALLXP)) {
                         canDo = true
                     }
                 }
                 else{
-                    if (toChange.getXpGive() != xpGive.toInt() && lanceur.canDo(Constant.G_HISXP)) {
+                    if (toChange!!.getXpGive() != xpGive.toInt() && lanceur!!.canDo(Constant.G_HISXP)) {
                         canDo = true
                     }
                 }
@@ -7823,9 +7826,9 @@ class GameClient {
 
         if(canDo) {
             toChange!!.setAllRights(rank, xpGive, right, p)
-            SocketManager.GAME_SEND_gS_PACKET(this.player!!, this.player!!.getGuildMember())
+            SocketManager.GAME_SEND_gS_PACKET(this.player!!, this.player!!.getGuildMember()!!)
             if (p != null && p.getId() != this.player!!.getId())
-                SocketManager.GAME_SEND_gS_PACKET(p, p.getGuildMember())
+                SocketManager.GAME_SEND_gS_PACKET(p, p.getGuildMember()!!)
         }
         else{
             this.player!!.sendMessage("No tienes los derechos necesarios para realizar esta acción")
@@ -7884,10 +7887,8 @@ class GameClient {
                 World.world.getHouseManager().buy((this.player)!!)
             }
             'G' -> {
-                packet = packet.substring(2)
-                if (packet.isEmpty())
-                    packet = World.uncheckedCast<String>(null)
-                World.world.getHouseManager().parseHG((this.player)!!, packet)
+                val hg: String? = packet.substring(2).ifEmpty { null } // HG vacío = null, como el Java
+                World.world.getHouseManager().parseHG((this.player)!!, hg)
             }
             'Q' -> {
                 packet = packet.substring(2)
@@ -8063,7 +8064,7 @@ class GameClient {
                     Trunk.open(this.player!!, packet, false)
                 } else {
                     if (this.player!!.getInHouse() != null)
-                        this!!.player!!.getInHouse().open(this!!.player!!, packet, false)
+                        this!!.player!!.getInHouse()!!.open(this!!.player!!, packet, false)
                 }
             }
             '1' -> {
@@ -8392,7 +8393,7 @@ class GameClient {
                     SocketManager.GAME_SEND_ON_EQUIP_ITEM(this.player!!.getCurMap(), this.player!!)
                     SocketManager.GAME_SEND_STATS_PACKET(this.player!!)
                     if (this.player!!.getParty() != null)
-                        SocketManager.GAME_SEND_PM_MOD_PACKET_TO_GROUP(this.player!!.getParty(), this.player!!)
+                        SocketManager.GAME_SEND_PM_MOD_PACKET_TO_GROUP(this.player!!.getParty()!!, this.player!!)
                 }
                 return
                 /* Fin feed mascota **/
@@ -8669,7 +8670,7 @@ class GameClient {
                         this.player!!.setGfxId(ModernClassRegistry.getPlayerGfxId(this.player!!.getClasse(), this.player!!.getSexe()))
                         SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.player!!.getCurMap(), (this.player!!.getId()).toLong())
                         SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(this!!.player!!.getCurMap(), this.player!!)
-                        SocketManager.GAME_SEND_MESSAGE(this!!.player!!, "Ya no eres mercenario!!.")
+                        SocketManager.GAME_SEND_MESSAGE(this!!.player!!, "Ya no eres mercenario.")
                     }
                 }
                 if (`object`.getTemplate().getId() != 2157 && this.player!!.isMorphMercenaire() && position == Constant.ITEM_POS_COIFFE) {
@@ -8682,7 +8683,7 @@ class GameClient {
                 this.player!!.refreshStats()
                 SocketManager.GAME_SEND_STATS_PACKET(this.player!!)
                 if (this.player!!.getParty() != null)
-                    SocketManager.GAME_SEND_PM_MOD_PACKET_TO_GROUP(this!!.player!!.getParty(), this.player!!)
+                    SocketManager.GAME_SEND_PM_MOD_PACKET_TO_GROUP(this!!.player!!.getParty()!!, this.player!!)
                 if (position == Constant.ITEM_POS_ARME || position == Constant.ITEM_POS_COIFFE || position == Constant.ITEM_POS_FAMILIER || position == Constant.ITEM_POS_CAPE || position == Constant.ITEM_POS_BOUCLIER || position == Constant.ITEM_POS_NO_EQUIPED)
                     SocketManager.GAME_SEND_ON_EQUIP_ITEM(this.player!!.getCurMap(), this.player!!)
                 //Si mascota
@@ -8697,7 +8698,7 @@ class GameClient {
                 if (`object`.getTemplate().getPanoId() > 0)
                     SocketManager.GAME_SEND_OS_PACKET(this.player!!, `object`.getTemplate().getPanoId())
                 if (this.player!!.getFight() != null)
-                    SocketManager.GAME_SEND_ON_EQUIP_ITEM_FIGHT(this.player!!, this.player!!.getFight().getFighterByPerso(this.player!!), this.player!!.getFight())
+                    SocketManager.GAME_SEND_ON_EQUIP_ITEM_FIGHT(this.player!!, this.player!!.getFight().getFighterByPerso(this.player!!)!!, this.player!!.getFight())
             }
 
             // Arranque crafteo secure muestra/oculta
@@ -8762,7 +8763,7 @@ class GameClient {
 
             var toSend = World.world.getGameObject(guid)
             var receiver = World.world.getPlayer(targetGuid)
-            if(!this.player!!.getParty().getPlayers().contains(receiver)){
+            if(!this.player!!.getParty()!!.getPlayers().contains(receiver)){
                 this!!.player!!.sendMessage(receiver!!.getName()+ " no forma parte de tu grupo")
                 return
             }
@@ -9142,12 +9143,12 @@ class GameClient {
             return
         }
         if (target.getGroupe() != null && this.player!!.getGroupe() == null) {
-            if (!target.getGroupe().isPlayer()) {
+            if (target.getGroupe()?.isPlayer() == false) {
                 SocketManager.GAME_SEND_MESSAGE(this.player!!, "No tienes permiso para invitar a este jugador al grupo.")
                 return
             }
         }
-        if (this.player!!.getParty() != null && this.player!!.getParty().getPlayers().size == 8) {
+        if (this.player!!.getParty() != null && this.player!!.getParty()!!.getPlayers().size == 8) {
             SocketManager.GAME_SEND_GROUP_INVITATION_ERROR(this, "f")
             return
         }
@@ -9209,7 +9210,7 @@ class GameClient {
             return
         var str = ""
         var isFirst = true
-        for (GroupP in this.player!!.getParty().getPlayers()) {
+        for (GroupP in this.player!!.getParty()!!.getPlayers()) {
             if (!isFirst)
                 str += "|"
             str +=(GroupP.getCurMap().getX()).toString()+ ";" + GroupP.getCurMap().getY() + ";" + GroupP.getCurMap().getId() + ";2;" + GroupP.getId() + ";" + GroupP.getName()
@@ -9276,7 +9277,7 @@ class GameClient {
             SocketManager.GAME_SEND_Im_PACKET(this.player!!, "1135")
             return
         }
-        if (this.player!!.getGuildMember().rank != 1) {
+        if (this.player!!.getGuildMember()!!.rank != 1) {
             SocketManager.GAME_SEND_Im_PACKET(this!!.player!!, "198")
             return
         }
@@ -9399,7 +9400,7 @@ class GameClient {
 
     private fun castrateMount() {
         if (this!!.player!!.getMount() == null) {
-            SocketManager.GAME_SEND_Re_PACKET(this!!.player!!, "Er", World.uncheckedCast<Mount>(null))
+            SocketManager.GAME_SEND_Re_PACKET(this!!.player!!, "Er", null)
             return
         }
         this.player!!.getMount()!!.setCastrated()
@@ -9416,7 +9417,7 @@ class GameClient {
             SocketManager.GAME_SEND_BN(this)
             return
         }
-        if (!this.player!!.getGuildMember().canDo(8192)) {
+        if (!this.player!!.getGuildMember()!!.canDo(8192)) {
             SocketManager.GAME_SEND_Im_PACKET(this.player!!, "193")
             return
         }

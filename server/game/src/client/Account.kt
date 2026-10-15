@@ -526,7 +526,7 @@ class Account(guid: Int, name: String, pseudo: String,
             try {
                 if (player.getFight() != null) {
                     if (player.getParty() != null)
-                        player.getParty().leave(player)
+                        player.getParty()!!.leave(player)
                     player.setOnline(true)
                 }
 
@@ -534,7 +534,7 @@ class Account(guid: Int, name: String, pseudo: String,
                     GameClient.leaveExchange(player)
 
                 if (player.getParty() != null)
-                    player.getParty().leave(player)
+                    player.getParty()!!.leave(player)
 
                 if (player.getCurCell() != null && player.getCurCell()!!.getPlayers() != null && player.getCurCell()!!.getPlayers().contains(player))
                     player.getCurCell()!!.removePlayer(player)
@@ -559,7 +559,7 @@ class Account(guid: Int, name: String, pseudo: String,
         if (player.getExchangeAction() != null)
             GameClient.leaveExchange(player)
         if (player.getParty() != null)
-            player.getParty().leave(player)
+            player.getParty()!!.leave(player)
         if (player.getMount() != null)
             Database.getStatics().mountData!!.update(player.getMount()!!)
 
@@ -570,8 +570,8 @@ class Account(guid: Int, name: String, pseudo: String,
             }
         } else {
             if (player.getSlaveLeader() != null) {
-                player.getSlaveLeader().PlayerList1.remove(player)
-                SocketManager.GAME_SEND_MESSAGE(player.getSlaveLeader(), "<b>(Information) " + player.getName() + "</b> ya no forma parte de tus Seguidores")
+                player.getSlaveLeader()!!.PlayerList1.remove(player)
+                SocketManager.GAME_SEND_MESSAGE(player.getSlaveLeader()!!, "<b>(Information) " + player.getName() + "</b> ya no forma parte de tus Seguidores")
                 player.setSlaveLeader(null)
             }
 

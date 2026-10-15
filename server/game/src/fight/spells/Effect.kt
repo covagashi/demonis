@@ -1676,8 +1676,8 @@ open class Effect {
         if (caster!!.player != null) {
             var leadercontrolinvo = false
             if (caster!!.player!!.slaveLeader != null) {
-                if (fight.isInFight(caster!!.player!!.slaveLeader)) {
-                    leadercontrolinvo = caster!!.player!!.slaveLeader.controleinvo
+                if (fight.isInFight(caster!!.player!!.slaveLeader!!)) {
+                    leadercontrolinvo = caster!!.player!!.slaveLeader!!.controleinvo
                 }
             }
             if ((caster!!.player!!.controleinvo || leadercontrolinvo) && id != 285 && id != 262) {

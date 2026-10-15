@@ -1410,7 +1410,7 @@ class Action {
                 if (player.get_align().toInt() == 0 || player.get_align().toInt() == 3)
                     return true;
 
-                if (player.get_traque() != null && player.get_traque().getTime() == -2L) {
+                if (player.get_traque() != null && player.get_traque()!!.getTime() == -2L) {
                     var xp = Formulas.getXpStalk(player.getLevel())
                     player.addXp(xp.toLong());
                     player.set_traque(null);//Se elimina la traque
@@ -1426,7 +1426,7 @@ class Action {
                     var t = Stalk(0, null)
                     player.set_traque(t);
                 }
-                if (player.get_traque().getTime() < System.currentTimeMillis() - 600000 || player.get_traque().getTime() == 0L) {
+                if (player.get_traque()!!.getTime() < System.currentTimeMillis() - 600000 || player.get_traque()!!.getTime() == 0L) {
                     var tempP: Player? = null
                     var victimes = ArrayList<Player>()
                     for (victime in World.world.getOnlinePlayers()) {
@@ -1451,8 +1451,8 @@ class Action {
                     else
                         tempP = victimes.get(Formulas.getRandomValue(0, victimes.size - 1));
                     SocketManager.GAME_SEND_MESSAGE(player, "Ahora estás cazando : " + tempP.getName(), "000000");
-                    player.get_traque().setTraque(tempP);
-                    player.get_traque().setTime(System.currentTimeMillis());
+                    player.get_traque()!!.setTraque(tempP);
+                    player.get_traque()!!.setTime(System.currentTimeMillis());
                     var obj = player.getItemTemplate(10085)
                     if(obj != null)
                         player.removeItem(obj!!.getGuid(), player.getNbItemTemplate(10085), true, true);

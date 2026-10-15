@@ -101,7 +101,7 @@ class GameServer private constructor() {
     fun kickAll(kickGm: Boolean) {
         for (player in World.world.getOnlinePlayers()) {
             if (player != null && player.getGameClient() != null) {
-                if (player.getGroupe() != null && !player.getGroupe().isPlayer() && kickGm)
+                if (player.getGroupe()?.isPlayer() == false && kickGm)
                     continue
                 Database.getStatics().playerData!!.update(player)
                 player.send("M04")

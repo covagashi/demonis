@@ -250,10 +250,12 @@ class SocketManager {
     }
 
     @JvmStatic
-    fun GAME_SEND_Re_PACKET(out: Player, sign: String, DD: Mount) {
+    // SocketManager.java: los avisos "ReEr" y "Re-" se mandan con montura null. Con el
+    // parámetro no nulo Kotlin lanzaba NPE al entrar y el paquete nunca salía.
+    fun GAME_SEND_Re_PACKET(out: Player, sign: String, DD: Mount?) {
         var packet = "Re" + sign
         if (sign.equals("+"))
-            packet += DD.parse()
+            packet += (DD ?: throw NullPointerException("Re+ sin montura")).parse()
         send(out, packet)
     }
 
@@ -1060,7 +1062,7 @@ class SocketManager {
 
         if( out.getPlayer() != null) {
             if (out.getPlayer().getSlaveLeader() != null && s0 === "0") {
-                send(out.getPlayer().getSlaveLeader().getGameClient(), packet)
+                send(out.getPlayer().getSlaveLeader()!!.getGameClient(), packet)
             }
 
             send(out, packet)

@@ -1318,14 +1318,14 @@ class World {
         if (player.getGuild() != null) {
             if (player.getGuild()!!.getPlayers().size <= 1) {
                 removeGuild(player.getGuild()!!.id)
-            } else if (player.getGuildMember().rank == 1) {
+            } else if (player.getGuildMember()!!.rank == 1) {
                 var curMaxRight = 0
                 var leader: Player? = null
                 for (newLeader in player.getGuild()!!.getPlayers()) {
                     if(leader == null){
                         leader = newLeader
                     }
-                    if (newLeader != player && newLeader.getGuildMember().rights < curMaxRight) {
+                    if (newLeader != player && newLeader.getGuildMember()!!.rights < curMaxRight) {
                         leader = newLeader
                     }
                 }
@@ -2021,9 +2021,9 @@ fun getNextLineHdvId(): Int {
                             hasMeneur = true
                     }
 
-                    if(test.rank != 1 && test.rights == 1){
-                        test.setAllRights(test.rank, (test.getXpGive()).toByte(), 29694, test.player) //1 => Meneur (Todos derechos)
-                        println("Se resetean los derechos de "+test.player.getName()+" porque derecho 1 pero no es líder")
+                    if(test!!.rank != 1 && test!!.rights == 1){
+                        test!!.setAllRights(test!!.rank, (test!!.getXpGive()).toByte(), 29694, test!!.player) //1 => Meneur (Todos derechos)
+                        println("Se resetean los derechos de "+test!!.player.getName()+" porque derecho 1 pero no es líder")
                     }
 
 

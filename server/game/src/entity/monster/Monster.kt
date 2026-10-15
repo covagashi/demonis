@@ -1149,7 +1149,7 @@ class Monster {
 	                var mob = entry.value
 	                var templateId = mob!!.template!!.getId()
 	                mobIDs.append(templateId)
-	                mobGFX.append(mob!!.template!!.getGfxId()).append(" xor ").append(mob!!.getSize())
+	                mobGFX.append(mob!!.template!!.getGfxId()).append("^").append(mob!!.getSize())
 	                mobLevels.append(mob!!.getLevel())
 	                var mobColors = mob!!.template!!.getColors()
 	                if (mobColors == null || mobColors.isEmpty()) mobColors = "-1,-1,-1"

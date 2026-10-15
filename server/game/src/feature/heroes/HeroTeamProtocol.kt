@@ -55,7 +55,7 @@ object HeroTeamProtocol {
         if (party != null) for (member in ArrayList(party.getPlayers())) if (member != null) members.add(member.getId())
         members.sort(); out.put("group", members); out.put("chief", party?.getChief()?.getId())
         var master: Int? = null
-        if (p.getSlaveLeader() != null) master = p.getSlaveLeader().getId()
+        if (p.getSlaveLeader() != null) master = p.getSlaveLeader()!!.getId()
         else if (p.getSlaves() != null && !p.getSlaves().isEmpty()) master = p.getId()
         out.put("master", master)
         out.put("worldManaged", p.usesHeroWorldFollowing()); out.put("worldFollowing", p.allowsHeroWorldTravel())

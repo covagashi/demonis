@@ -107,12 +107,12 @@ class Fight {
                 SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 5, fight.init0!!.getId(), fight.collector!!.id, (fight.init0!!.getPlayer()!!.getCurCell()!!.getId() + 1), "0;-1", fight.collector!!.cell, "3;-1")
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), fight.init0!!.getId(), fight.init0!!)
                 for (F in fight.team1.entries)
-                    SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.map!!, fight.getCollector().id, F.value)
+                    SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.map!!, fight.getCollector()!!.id, F.value)
             } else if (fight.type == Constant.FIGHT_TYPE_CONQUETE) {
                 SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 0, fight.init0!!.getId(), fight.prism!!.id, fight.init0!!.getPlayer()!!.getCurCell()!!.getId(), "0;" + fight!!.init0!!.getPlayer()!!.get_align().toInt(), fight.prism!!.cell, "0;" + fight.prism!!.alignement)
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), fight.init0!!.getId(), fight.init0!!)
                 for (F in fight.team1.entries)
-                    SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.map!!, fight.getPrism().id, F.value)
+                    SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.map!!, fight.getPrism()!!.id, F.value)
             }
          }
     }
@@ -821,7 +821,7 @@ class Fight {
         setState(Constant.FIGHT_STATE_PLACE)
         var str = ""
         if (this.getCollector() != null)
-            str = "A" + this.getCollector().getFullName().toString() + "|.|" + World.world.getMap(getCollector().map)!!.getX().toString() + "|" + World.world.getMap(getCollector().map)!!.getY()
+            str = "A" + this.getCollector()!!.getFullName().toString() + "|.|" + World.world.getMap(getCollector()!!.map)!!.getX().toString() + "|" + World.world.getMap(getCollector()!!.map)!!.getY()
         for (z in World.world.getGuild(getGuildId()).getPlayers()) {
             if (z == null)
                 continue
@@ -1204,7 +1204,7 @@ class Fight {
         this.mobGroup = mobGroup
     }
 
-    fun getCollector(): Collector {
+    fun getCollector(): Collector? {
         return game.world.World.uncheckedCast(collector)
     }
 
@@ -1212,7 +1212,7 @@ class Fight {
         this.collector = collector
     }
 
-    fun getPrism(): Prism {
+    fun getPrism(): Prism? {
         return game.world.World.uncheckedCast(prism)
     }
 
@@ -1365,11 +1365,11 @@ class Fight {
         }
 
         if (getType() == Constant.FIGHT_TYPE_CONQUETE) {
-            getPrism().inFight = -2
+            getPrism()!!.inFight = -2
             for (z in World.world.getOnlinePlayers()) {
                 if (z == null)
                     continue
-                if (z.get_align().toInt() == getPrism().alignement) {
+                if (z.get_align().toInt() == getPrism()!!.alignement) {
                     Prism.parseAttack(z)
                     Prism.parseDefense(z)
                 }
@@ -1377,7 +1377,7 @@ class Fight {
         }
 
         if (getType() == Constant.FIGHT_TYPE_PVT && getCollector() != null)
-            getCollector().inFight = 2
+            getCollector()!!.inFight = 2
         setState(Constant.FIGHT_STATE_ACTIVE)
         setStartTime(System.currentTimeMillis())
         SocketManager.GAME_SEND_GAME_REMFLAG_PACKET_TO_MAP(getInit0().getPlayer()!!.getCurMap(), getInit0().getId())
@@ -1680,7 +1680,7 @@ class Fight {
                                                 if (getType() == Constant.FIGHT_TYPE_AGRESSION) {
                                                     for (enemy in (if (this.getTeam1().containsValue(caster)) this.getTeam0() else this.getTeam1()).values) {
                                                         if (enemy.getPlayer() != null) {
-                                                            if (enemy.getPlayer()!!.get_traque().getTraque() == caster.getPlayer()) {
+                                                            if (enemy.getPlayer()!!.get_traque()!!.getTraque() == caster.getPlayer()) {
                                                                 player!!.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
                                                                 break
                                                             }
@@ -1694,7 +1694,7 @@ class Fight {
                                                 if (getType() == Constant.FIGHT_TYPE_AGRESSION) {
                                                     for (enemy in (if (this.getTeam1().containsValue(caster)) this.getTeam0() else this.getTeam1()).values) {
                                                         if (enemy.getPlayer() != null) {
-                                                            if (enemy.getPlayer()!!.get_traque().getTraque() == caster.getPlayer()) {
+                                                            if (enemy.getPlayer()!!.get_traque()!!.getTraque() == caster.getPlayer()) {
                                                                 player!!.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
                                                                 break
                                                             }
@@ -1740,9 +1740,9 @@ class Fight {
                                     World.world.getGuild(getGuildId()).getPlayers().stream().filter { player -> player != null && player.isOnline() }.forEach { player -> 
                                         SocketManager.GAME_SEND_gITM_PACKET(player, Collector.parseToGuild(player.getGuild()!!.id))
                                         SocketManager.GAME_SEND_MESSAGE(player, "Tu recaudador gana la victoria.") }
-                                    this.getCollector().inFight = 0
-                                    this.getCollector().inFightId = -1
-                                    World.world.getMap(this.getCollector().map)!!.getPlayers().stream().filter { player -> player != null }
+                                    this.getCollector()!!.inFight = 0
+                                    this.getCollector()!!.inFightId = -1
+                                    World.world.getMap(this.getCollector()!!.map)!!.getPlayers().stream().filter { player -> player != null }
                                             .forEach { player -> SocketManager.GAME_SEND_MAP_PERCO_GMS_PACKETS(player.getGameClient(), player.getCurMap()) }
                                 }
                                 setMap(null)
@@ -1789,7 +1789,7 @@ class Fight {
                                         if (getType() == Constant.FIGHT_TYPE_AGRESSION) {
                                             for (enemy in (if (this.getTeam1().containsValue(caster)) this.getTeam0() else this.getTeam1()).values) {
                                                 if (enemy.getPlayer() != null) {
-                                                    if (enemy.getPlayer()!!.get_traque().getTraque() == caster.getPlayer()) {
+                                                    if (enemy.getPlayer()!!.get_traque()!!.getTraque() == caster.getPlayer()) {
                                                         player!!.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
                                                         break
                                                     }
@@ -1803,7 +1803,7 @@ class Fight {
                                         if (getType() == Constant.FIGHT_TYPE_AGRESSION) {
                                             for (enemy in (if (this.getTeam1().containsValue(caster)) this.getTeam0() else this.getTeam1()).values) {
                                                 if (enemy.getPlayer() != null) {
-                                                    if (enemy.getPlayer()!!.get_traque().getTraque() == caster.getPlayer()) {
+                                                    if (enemy.getPlayer()!!.get_traque()!!.getTraque() == caster.getPlayer()) {
                                                         player!!.teleportFaction(enemy.getPlayer()!!.get_align().toInt())
                                                         break
                                                     }
@@ -2321,11 +2321,11 @@ class Fight {
                     var Invocateur = current.getInvocator()!!.getPlayer()
                     // Si el invocateur es lui mismo controllé por un maestro
                     if (Invocateur!!.getSlaveLeader() != null) {
-                        if ((current.isControllable() || Invocateur!!.getSlaveLeader().controleinvo || Invocateur!!.controleinvo) && Invocateur!!.getSlaveLeader().getFight() != null) {
+                        if ((current.isControllable() || Invocateur!!.getSlaveLeader()!!.controleinvo || Invocateur!!.controleinvo) && Invocateur!!.getSlaveLeader()!!.getFight() != null) {
                             //RAF porque por el control
-                            MasterFighter = this.getFighterByPerso(Invocateur!!.getSlaveLeader())
+                            MasterFighter = this.getFighterByPerso(Invocateur!!.getSlaveLeader()!!)
                             if(MasterFighter!= null) {
-                                ResetOneWindow(MasterFighter, Invocateur!!.getSlaveLeader(), false)
+                                ResetOneWindow(MasterFighter, Invocateur!!.getSlaveLeader()!!, false)
                                 restoreControllableInvocationOwner(Invocateur!!.getSlaveLeader(), MasterFighter)
                             }
                         }
@@ -2344,11 +2344,11 @@ class Fight {
                 } else {
                     // Se resetea un jugador controllé por un maestro
                     if (ToEndTrun!!.getSlaveLeader() != null) {
-                        if (ToEndTrun!!.getSlaveLeader().oneWindows && ToEndTrun!!.getSlaveLeader().getFight() != null) {
+                        if (ToEndTrun!!.getSlaveLeader()!!.oneWindows && ToEndTrun!!.getSlaveLeader()!!.getFight() != null) {
                             //RAF porque por el control
-                            MasterFighter = this.getFighterByPerso(ToEndTrun!!.getSlaveLeader())
+                            MasterFighter = this.getFighterByPerso(ToEndTrun!!.getSlaveLeader()!!)
                             if(MasterFighter!= null) {
-                                ResetOneWindow(MasterFighter, ToEndTrun!!.getSlaveLeader(), false)
+                                ResetOneWindow(MasterFighter, ToEndTrun!!.getSlaveLeader()!!, false)
                                 restoreControllableInvocationOwner(ToEndTrun!!.getSlaveLeader(), MasterFighter)
                             }
                         }
@@ -2667,7 +2667,7 @@ class Fight {
                 Collector.parseDefense(z, getGuildId()) }
         }
         if (getPrism() != null)
-            World.world.getOnlinePlayers().stream().filter { z -> z != null }.filter { z -> z.get_align().toInt() == getPrism().alignement }.forEach { z -> Prism.parseAttack(perso) }
+            World.world.getOnlinePlayers().stream().filter { z -> z != null }.filter { z -> z.get_align().toInt() == getPrism()!!.alignement }.forEach { z -> Prism.parseAttack(perso) }
     }
 
     @Synchronized
@@ -2699,12 +2699,12 @@ class Fight {
         if (cell == null)
             return
 
-        var prismTeam = (if (this.getTeam0().containsKey(this.getPrism().id)) 0 else 1)
+        var prismTeam = (if (this.getTeam0().containsKey(this.getPrism()!!.id)) 0 else 1)
         if (prismTeam == team) {
-            if (player.get_align().toInt() != this.getPrism().alignement)
+            if (player.get_align().toInt() != this.getPrism()!!.alignement)
                 return
         } else {
-            if (player.get_align().toInt() == this.getPrism().alignement)
+            if (player.get_align().toInt() == this.getPrism()!!.alignement)
                 return
         }
 
@@ -3346,13 +3346,13 @@ class Fight {
                 //if ( spell.hasLDV() && !modif && !PathFinding.checkLoS(getMap(), casterCell, cell.getId(), caster, false)) {
                     if(caster.isInvocation()){
                         if(caster.getInvocator()!!.getPlayer()!!.getSlaveLeader() != null){
-                            SocketManager.GAME_SEND_Im_PACKET(caster.getInvocator()!!.getPlayer()!!.getSlaveLeader(), "1174")
+                            SocketManager.GAME_SEND_Im_PACKET(caster.getInvocator()!!.getPlayer()!!.getSlaveLeader()!!, "1174")
                         }
                         SocketManager.GAME_SEND_Im_PACKET(caster.getInvocator()!!.getPlayer()!!, "1174")
                     }
                     else{
                         if(player.getSlaveLeader() != null){
-                            SocketManager.GAME_SEND_Im_PACKET(player.getSlaveLeader(), "1174")
+                            SocketManager.GAME_SEND_Im_PACKET(player.getSlaveLeader()!!, "1174")
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "1174")
                     }
@@ -3530,9 +3530,9 @@ class Fight {
         } else {
             if (current.getPlayer() != null) {
                 if (current.getPlayer()!!.getSlaveLeader() != null) {
-                    if(current.getPlayer()!!.getSlaveLeader().oneWindows){
+                    if(current.getPlayer()!!.getSlaveLeader()!!.oneWindows){
                         //Se envía también al líder si él en como un.
-                        SocketManager.GAME_SEND_GA_PACKET(current.getPlayer()!!.getSlaveLeader().getGameClient(), GA.id.toString() + "", "1", current.getId().toString() + "", "a" + World.world.getCryptManager().cellID_To_Code(fighter.getCell()!!.getId()) + newPath)
+                        SocketManager.GAME_SEND_GA_PACKET(current.getPlayer()!!.getSlaveLeader()!!.getGameClient(), GA.id.toString() + "", "1", current.getId().toString() + "", "a" + World.world.getCryptManager().cellID_To_Code(fighter.getCell()!!.getId()) + newPath)
                     }
                 }
 
@@ -3863,7 +3863,7 @@ class Fight {
         return fighters
     }
 
-    fun getFighterByPerso(player: Player): Fighter {
+    fun getFighterByPerso(player: Player): Fighter? {
         var fighter: Fighter? = null
         if (this.getTeam0().get(player.getId()) != null)
             fighter = this.getTeam0().get(player.getId())
@@ -3963,7 +3963,7 @@ class Fight {
             return
         }
 
-        var Players = perso.getParty().getPlayers()
+        var Players = perso.getParty()!!.getPlayers()
         if (!Players.contains(fightercible.getPlayer())){
             perso.sendMessage("El jugador no está en tu equipo")
             return
@@ -4010,7 +4010,7 @@ class Fight {
         } else exchangePlace(controlled!!, cell)
     }
 
-    fun getFighterByID(teams: Int, ID: Int): Fighter {
+    fun getFighterByID(teams: Int, ID: Int): Fighter? {
         var fighters: ArrayList<Fighter> = ArrayList()
         var fighter: Fighter? = null
         if (teams == 0)
@@ -4130,7 +4130,7 @@ class Fight {
             }
         }
         if (!verif) {
-            if (!player.getFight().getFighterByPerso(player).isDeconnected())
+            if (!player.getFight().getFighterByPerso(player)!!.isDeconnected())
                 SocketManager.GAME_SEND_Im_PACKET_TO_FIGHT(this, 7, "1182;" + f.getPacketsName().toString() + "~20")
             f.Disconnect()
         }
@@ -4488,7 +4488,7 @@ class Fight {
                     fighter.getFightBuff().clear()
                 this.getMapOld().removeFight(this.getId())
                 SocketManager.GAME_SEND_MAP_FIGHT_COUNT_TO_MAP(World.world.getMap(this.getMap().getId())!!)
-                var str = (if (this.getPrism() != null) this.getPrism().map.toString() + "|" + this.getPrism().getX() + "|" + this.getPrism().getY() else "")
+                var str = (if (this.getPrism() != null) this.getPrism()!!.map.toString() + "|" + this.getPrism()!!.getX() + "|" + this.getPrism()!!.getY() else "")
                 this.setMap(null)
                 this.orderPlaying = null
                 /** WINNER **/
@@ -4506,7 +4506,7 @@ class Fight {
                     }
                     /** Prism **/
                     if (fighter.getPrism() != null) {
-                        World.world.getOnlinePlayers().stream().filter { player -> player != null }.filter { player -> player.get_align().toInt() == getPrism().alignement }
+                        World.world.getOnlinePlayers().stream().filter { player -> player != null }.filter { player -> player.get_align().toInt() == getPrism()!!.alignement }
                                 .forEach { player -> SocketManager.SEND_CS_SURVIVRE_MESSAGE_PRISME(player, str) }
                         fighter.getPrism()!!.inFight = -1
                         fighter.getPrism()!!.fightId = -1
@@ -4533,7 +4533,7 @@ class Fight {
                         this.getMapOld().RemoveNpc(fighter.getCollector()!!.id)
                         SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(getMapOld(), fighter.getCollector()!!.id.toLong())
                         fighter.getCollector()!!.reloadTimer()
-                        this.getCollector().delCollector(fighter.getCollector()!!.id)
+                        this.getCollector()!!.delCollector(fighter.getCollector()!!.id)
                         Database.getDynamics().collectorData!!.delete(fighter.getCollector()!!.id)
                     }
 
@@ -4547,10 +4547,10 @@ class Fight {
                                 continue
                             }
 
-                            if (player.get_align().toInt() == getPrism().alignement)
+                            if (player.get_align().toInt() == getPrism()!!.alignement)
                                 SocketManager.SEND_CD_MORT_MESSAGE_PRISME(player, str)
                             SocketManager.GAME_SEND_am_ALIGN_PACKET_TO_SUBAREA(player, subarea!!.id.toString() + "|-1|0")
-                            if (getPrism().conquestArea != -1) {
+                            if (getPrism()!!.conquestArea != -1) {
                                 SocketManager.GAME_SEND_aM_ALIGN_PACKET_TO_AREA(player, subarea!!.area!!.id.toString() + "|-1")
                                 subarea!!.area!!.prismId = 0
                                 subarea!!.area!!.setAlignement(0)
@@ -4698,7 +4698,7 @@ class Fight {
                 SocketManager.SEND_CP_INFO_DEFENSEURS_PRISME(player, this.getDefenders())
         if (this.getType() == Constant.FIGHT_TYPE_PVT)
             if (player.getGuildMember() != null)
-                if (this.getCollector().guildId == player.getGuildMember().guild.id)
+                if (this.getCollector()!!.guildId == player.getGuildMember()!!.guild.id)
                     player.teleportOldMap()
         if (this.getType() == Constant.FIGHT_TYPE_PVM) {
             var obj = player.getObjetByPos(Constant.ITEM_POS_FAMILIER)
@@ -4856,7 +4856,7 @@ class Fight {
     fun getAlignementOfTraquer(fighters: MutableCollection<Fighter>, player: Player): Int {
         for (fighter in fighters)
             if (fighter.getPlayer() != null)
-                if (fighter.getPlayer()!!.get_traque().getTraque() == player)
+                if (fighter.getPlayer()!!.get_traque()!!.getTraque() == player)
                     return (fighter.getPlayer()!!.get_align().toInt()).toInt()
         return 0
     }
@@ -4872,7 +4872,7 @@ class Fight {
         SocketManager.GAME_SEND_GAF_PACKET_TO_FIGHT(this, 7, 2, current.getId())
         if(!this.getCurAction().equals("casting")) {
             var fighter = getFighterByPerso(player)
-            var currentCell = fighter.getCell()!!.getId()
+            var currentCell = fighter!!.getCell()!!.getId()
             var trapstoInvoke: ArrayList<Trap> = ArrayList()
             var trapsRepuToInvoke: ArrayList<Trap> = ArrayList()
             for (trap in ArrayList(this.getAllTraps())) {
@@ -5326,7 +5326,7 @@ class Fight {
             if (this.getType() == Constant.FIGHT_TYPE_PVT && win == 1) {
                 var kamasCollector = (Math.ceil(collector!!.kamas.toDouble()).toInt() / winners.size)
                 kamas = Couple(kamasCollector, kamasCollector)
-                dropsCollector = this.getCollector().getDrops() as MutableCollection<GameObject>
+                dropsCollector = this.getCollector()!!.getDrops() as MutableCollection<GameObject>
             } else {
                 var minKamas = 0
                 var maxKamas = 0
@@ -5431,9 +5431,9 @@ class Fight {
                         isAlone = false
                 if (isAlone) {
                     for (fighter in loosers) {
-                        if (!fighter.isInvocation() && curPlayer != null && curPlayer.get_traque() != null && curPlayer.get_traque().getTraque() == fighter.getPlayer()) {
+                        if (!fighter.isInvocation() && curPlayer != null && curPlayer.get_traque() != null && curPlayer.get_traque()!!.getTraque() == fighter.getPlayer()) {
                             SocketManager.GAME_SEND_MESSAGE(curPlayer, "Thomas Sacre : Contrato terminado, vuelve a verme para recuperar tu recompensa.", "000000")
-                            curPlayer.get_traque().setTime(-2)
+                            curPlayer.get_traque()!!.setTime(-2)
                             stalk = true
                             fighter.setTraqued(true)
                             var stalkTarget = fighter.getPlayer()!!.get_traque()
@@ -5455,7 +5455,7 @@ class Fight {
                     for (fighter in loosers)
                         if (fighter.getPlayer() != null)
                             if (fighter.getPlayer()!!.get_traque() != null)
-                                traqued = fighter.getPlayer()!!.get_traque().getTraque()
+                                traqued = fighter.getPlayer()!!.get_traque()!!.getTraque()
                     if (traqued != null)
                         for (fighter in winners)
                             if (fighter.getPlayer() == traqued)
@@ -5611,7 +5611,7 @@ class Fight {
                         if (this.getType() == Constant.FIGHT_TYPE_PVT && win == 1) {
                             if (player != null && memberGuild != 0)
                                 if (player.getGuildMember() != null)
-                                    xpGuild = Math.floor((this.getCollector().xp / memberGuild).toDouble()).toLong()
+                                    xpGuild = Math.floor((this.getCollector()!!.xp / memberGuild).toDouble()).toLong()
                         } else
                             xpGuild = Formulas.getGuildXpWin(i, XP)
                         if (player.isOnMount()) {
@@ -6569,7 +6569,7 @@ class Fight {
                 infos.append(this.getTeamSizeWithoutInvocation(this.getTeam0().values)).append(";")
                 // Team2
                 infos.append("0,")
-                infos.append(getPrism().alignement).append(",")
+                infos.append(getPrism()!!.alignement).append(",")
                 infos.append(this.getTeamSizeWithoutInvocation(this.getTeam1().values)).append(";")
             }
             Constant.FIGHT_TYPE_PVM -> {

@@ -1268,7 +1268,7 @@ class Formulas {
             val xp = xpWin.get().toDouble()
             val Lvl = perso.getLvl().toDouble()
             val LvlGuild = perso.getPlayer()!!.getGuild()!!.lvl.toDouble()
-            val pXpGive = gm.getXpGive().toDouble() / 100
+            val pXpGive = gm!!.getXpGive().toDouble() / 100
 
             val maxP = xp * pXpGive * 0.10 //El máximo dado é la gremio es 10% del importe prélevé sobria el xp del combate
             val diff = Math.abs(Lvl - LvlGuild) //Cálculo el diferencia entra el nivel del personaje y el nivel de la gremio

@@ -165,15 +165,15 @@ class CommandAdmin(player: Player) : AdminUser(player) {
         {
             var cmd = if (infos.size == 2) infos[1] else ""
             if (cmd.equals("", ignoreCase = true)) {
-                this.sendMessage("\nActualmente tienes el grupo GM " + this.getPlayer().getGroupe().name + ".\nCommandes disponibles :\n")
-                for (commande in this.getPlayer().getGroupe().getCommands()) {
+                this.sendMessage("\nActualmente tienes el grupo GM " + this.getPlayer().getGroupe()?.name + ".\nCommandes disponibles :\n")
+                for (commande in this.getPlayer().getGroupe()?.getCommands() ?: return) {
                     var args = if ((commande!!.getArguments()[1] != null && !commande.getArguments()[1]!!.equals("", ignoreCase = true))) (" + " + commande.getArguments()[1]) else ("")
                     var desc = if ((commande!!.getArguments()[2] != null && !commande.getArguments()[2]!!.equals("", ignoreCase = true))) (commande.getArguments()[2]) else ("")
                     this.sendMessage("<u>" + commande!!.getArguments()[0] + args + "</u> - " + desc)
                 }
             } else {
-                this.sendMessage("\nActualmente tienes el grupo GM " + this.getPlayer().getGroupe().name + ".\nCommandes recherches :\n")
-                for (commande in this.getPlayer().getGroupe().getCommands()) {
+                this.sendMessage("\nActualmente tienes el grupo GM " + this.getPlayer().getGroupe()?.name + ".\nCommandes recherches :\n")
+                for (commande in this.getPlayer().getGroupe()?.getCommands() ?: return) {
                     if (commande!!.getArguments()[0].contains(cmd.uppercase())) {
                         var args = if ((commande!!.getArguments()[1] != null && !commande.getArguments()[1]!!.equals("", ignoreCase = true))) (" + " + commande.getArguments()[1]) else ("")
                         var desc = if ((commande!!.getArguments()[2] != null && !commande.getArguments()[2]!!.equals("", ignoreCase = true))) (commande.getArguments()[2]) else ("")
@@ -212,7 +212,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
         } else if (command.equals("ANAME", ignoreCase = true))
         {
             infos = java.util.regex.Pattern.compile(" ").split(msg,  2)
-            var prefix = "<b><a href='asfunction:onHref,ShowPlayerPopupMenu," + this.getPlayer().getName() + "'>[" + this.getPlayer().getGroupe().name + "] " + this.getPlayer().getName() + "</a></b>"
+            var prefix = "<b><a href='asfunction:onHref,ShowPlayerPopupMenu," + this.getPlayer().getName() + "'>[" + this.getPlayer().getGroupe()?.name + "] " + this.getPlayer().getName() + "</a></b>"
             if(infos.size > 1) {
                 var suffix = infos[1]
                 if (suffix.contains("<") && (!suffix.contains(">") || !suffix.contains("</"))) // Se no hay baliza fermante
@@ -1455,9 +1455,9 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     perso = entry2.value
                     if (perso != null) {
                         if (persos.equals("", ignoreCase = true))
-                            persos += perso.getName() + (if ((perso.getGroupe() != null)) ":" + perso.getGroupe().name else "")
+                            persos += perso.getName() + (perso.getGroupe()?.let { ":" + it.name } ?: "")
                         else
-                            persos += ", " + perso.getName() + (if ((perso.getGroupe() != null)) ":" + perso.getGroupe().name else "")
+                            persos += ", " + perso.getName() + (perso.getGroupe()?.let { ":" + it.name } ?: "")
                     }
                 }
                 if (!persos.equals("", ignoreCase = true)) {
@@ -2090,7 +2090,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
         {
             if(infos.size==4&&infos[2].equals("RARITYTEST", ignoreCase = true)){
                 var player =this.getPlayer()
-                if (!java.lang.Boolean.getBoolean("demonis.rarity.debug")||player.getGroupe()==null||!player.getGroupe().haveCommand("ITEM")||player.getFight()!=null){
+                if (!java.lang.Boolean.getBoolean("demonis.rarity.debug")||player.getGroupe()?.haveCommand("ITEM")!=true||player.getFight()!=null){
                     this.sendMessage("Creación de rareza de test desactivada.");return
                 }
                 try{
@@ -4585,15 +4585,15 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             }
                 var cmd = if (infos.size == 2) infos[1] else ""
                 if (cmd.equals("", ignoreCase = true)) {
-                    this.sendMessage("\nActualmente tienes el grupo GM " + this.getPlayer().getGroupe().name + ".\nCommandes disponibles :\n")
-                    for (commande in this.getPlayer().getGroupe().getCommands()) {
+                    this.sendMessage("\nActualmente tienes el grupo GM " + this.getPlayer().getGroupe()?.name + ".\nCommandes disponibles :\n")
+                    for (commande in this.getPlayer().getGroupe()?.getCommands() ?: return) {
                         var args = if ((commande!!.getArguments()[1] != null && !commande.getArguments()[1]!!.equals("", ignoreCase = true))) (" + " + commande.getArguments()[1]) else ("")
                         var desc = if ((commande!!.getArguments()[2] != null && !commande.getArguments()[2]!!.equals("", ignoreCase = true))) (commande.getArguments()[2]) else ("")
                         this.sendMessage("<u>" + commande!!.getArguments()[0] + args + "</u> - " + desc)
                     }
                 } else {
-                    this.sendMessage("\nActualmente tienes el grupo GM " + this.getPlayer().getGroupe().name + ".\nCommandes recherches :\n")
-                    for (commande in this.getPlayer().getGroupe().getCommands()) {
+                    this.sendMessage("\nActualmente tienes el grupo GM " + this.getPlayer().getGroupe()?.name + ".\nCommandes recherches :\n")
+                    for (commande in this.getPlayer().getGroupe()?.getCommands() ?: return) {
                         if (commande!!.getArguments()[0].contains(cmd.uppercase())) {
                             var args = if ((commande!!.getArguments()[1] != null && !commande.getArguments()[1]!!.equals("", ignoreCase = true))) (" + " + commande.getArguments()[1]) else ("")
                             var desc = if ((commande!!.getArguments()[2] != null && !commande.getArguments()[2]!!.equals("", ignoreCase = true))) (commande.getArguments()[2]) else ("")
@@ -4633,7 +4633,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             {
             }
                 infos = java.util.regex.Pattern.compile(" ").split(msg,  2)
-                var prefix = "<b><a href='asfunction:onHref,ShowPlayerPopupMenu," + this.getPlayer().getName() + "'>[" + this.getPlayer().getGroupe().name + "] " + this.getPlayer().getName() + "</a></b>"
+                var prefix = "<b><a href='asfunction:onHref,ShowPlayerPopupMenu," + this.getPlayer().getName() + "'>[" + this.getPlayer().getGroupe()?.name + "] " + this.getPlayer().getName() + "</a></b>"
                 if(infos.size > 1) {
                     var suffix = infos[1]
                     if (suffix.contains("<") && (!suffix.contains(">") || !suffix.contains("</"))) // Se no hay baliza fermante
@@ -5789,9 +5789,9 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                         perso = entry2.value
                         if (perso != null) {
                             if (persos.equals("", ignoreCase = true))
-                                persos += perso.getName() + (if ((perso.getGroupe() != null)) ":" + perso.getGroupe().name else "")
+                                persos += perso.getName() + (perso.getGroupe()?.let { ":" + it.name } ?: "")
                             else
-                                persos += ", " + perso.getName() + (if ((perso.getGroupe() != null)) ":" + perso.getGroupe().name else "")
+                                persos += ", " + perso.getName() + (perso.getGroupe()?.let { ":" + it.name } ?: "")
                         }
                     }
                     if (!persos.equals("", ignoreCase = true)) {

@@ -150,7 +150,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                                             value = player.maxPdv - player.curPdv
                                         player.setPdv(player.curPdv + value)
                                         if (player.fight != null)
-                                            player.getFight().getFighterByPerso(player).setPdv(player.curPdv)
+                                            player.getFight().getFighterByPerso(player)!!.setPdv(player.curPdv)
                                         SocketManager.GAME_SEND_STATS_PACKET(player)
                                         SocketManager.GAME_SEND_Im_PACKET(player, "01;$value")
                                         sureIsOk = true
@@ -230,7 +230,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                                             finalval += value
                                             player.setPdv(player.curPdv + value)
                                             if (player.fight != null)
-                                                player.getFight().getFighterByPerso(player).setPdv(player.curPdv)
+                                                player.getFight().getFighterByPerso(player)!!.setPdv(player.curPdv)
 
                                             if (qtyuse != qty) {
                                                 if (qty - qtyuse <= i)
@@ -601,7 +601,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                             SocketManager.GAME_SEND_BN(player)
                             return
                         }
-                        if (!player.guildMember.canDo(Constant.G_AMENCLOS)) {
+                        if (!player.guildMember!!.canDo(Constant.G_AMENCLOS)) {
                             SocketManager.GAME_SEND_Im_PACKET(player, "193")
                             return
                         }

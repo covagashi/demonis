@@ -190,7 +190,7 @@ object SmartLootEngine {
                 continue
             }
 
-            val parts = line.split('\t')
+            val parts = line.split('\t').dropLastWhile { it.isEmpty() } // SmartLootEngine.java:186: split de Java, sin vacíos finales
             if (parts.size >= 7 && "R" == parts[0]) {
                 rules.add(Rule(
                         parseInt(parts[1], 0),

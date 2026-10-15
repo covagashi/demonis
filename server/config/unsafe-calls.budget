@@ -1,2 +1,5 @@
-game 12843
+# S02 T3 (15-oct-2026): game sube de 12843 a 12990. Nueve getters de Player y cuatro de
+# Fight pasan de uncheckedCast no nulo a tipo nulable; los 147 !! nuevos son las NPE que
+# el cast ya escondía, con la misma semántica que el Java. Los quita S03.
+game 12990
 login 162

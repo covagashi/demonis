@@ -315,7 +315,7 @@ class FrigostQuestRuntime @Throws(Exception::class) private constructor(
         private fun searchPartyMembers(p: Player): Int {
             if (!actor(p) || p.getParty() == null || p.getCurMap() == null) return 0
             val party = p.getParty(); val map = p.getCurMap(); val present = HashSet<Int>()
-            for (member in party.getPlayers().toTypedArray()) {
+            for (member in party!!.getPlayers().toTypedArray()) {
                 if (actor(member) && member.getParty() === party && member.getCurMap() === map && member.getCurCell() != null && member.isOnline() && member.getAccount() != null && member.getAccount().id == member.getAccID() && member.getGameClient() != null && member.getGameClient().getPlayer() === member && member.fight == null && !member.isAway() && member.getExchangeAction() == null && member.getIsCraftingType().isEmpty()) present.add(member.getId())
             }
             return if (present.contains(p.getId()) && present.size <= 8) present.size else 0

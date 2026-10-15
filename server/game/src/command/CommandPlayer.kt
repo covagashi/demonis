@@ -200,7 +200,7 @@ class CommandPlayer {
 
                                     continue
                                 }
-                                if (player.getParty() != null && player.getParty().getPlayers().size >= 8) {
+                                if (player.getParty() != null && player.getParty()!!.getPlayers().size >= 8) {
                                     SocketManager.GAME_SEND_GROUP_INVITATION_ERROR(player.getGameClient(), "f")
                                     SocketManager.GAME_SEND_MESSAGE(player, "<b>(Aviso)</b> No puedes añadir más jugadores a tu grupo")
                                     continue
@@ -233,7 +233,7 @@ class CommandPlayer {
 
                     //TP sobria la mismo mapa
                     if (player.getParty() != null) {
-                        val Players = player.getParty().getPlayers()
+                        val Players = player.getParty()!!.getPlayers()
                         for (groupPlayer in Players) {
                             if (groupPlayer.getName() == player.getName()) {
                             } else if (groupPlayer.getFight() != null) {
@@ -283,7 +283,7 @@ class CommandPlayer {
                         return true
                     }
 
-                    for (p in player.getParty().getPlayers()) {
+                    for (p in player.getParty()!!.getPlayers()) {
                         if (p == null) {
                             continue
                         }
@@ -312,7 +312,7 @@ class CommandPlayer {
                         try {
                             if (p.getSlaveLeader() != null) {
 
-                                SocketManager.GAME_SEND_MESSAGE(player, "<b>(Warning) " + p.getName() + " </b> ya tenía un maestro :" + p.getSlaveLeader().getName() + " - Será reemplazado")
+                                SocketManager.GAME_SEND_MESSAGE(player, "<b>(Warning) " + p.getName() + " </b> ya tenía un maestro :" + p.getSlaveLeader()!!.getName() + " - Será reemplazado")
                                 p.setSlaveLeader(null)
                                 //continue;
                             }
@@ -366,7 +366,7 @@ class CommandPlayer {
                         val fighter = playerFight.getFighterByPerso(player)
                         val lol2 = playerFight.getFighterByOrdreJeu()!!.getTeam()
 
-                        if (lol2 == fighter.getTeam()) {
+                        if (lol2 == fighter!!.getTeam()) {
                             if (playerFight.getFighterByOrdreJeu()!!.getPlayer() != null) {
                                 player.sendMessage("Has pasado el turno de " + playerFight.getFighterByOrdreJeu()!!.getPlayer()!!.getName() + " para desbloquear el combate")
                             } else {
@@ -417,7 +417,7 @@ class CommandPlayer {
                         player.sendMessage("Imposible usar este comando en combate")
                         return true
                     }
-                    if (player.getGroupe().id <= 0) {
+                    if ((player.getGroupe()?.id ?: 0) <= 0) { // CommandPlayer.java: NPE sin grupo; mismo efecto, sin excepción
                         player.sendMessage("Comando desactivado")
                         return false
                     }
@@ -558,7 +558,7 @@ class CommandPlayer {
                         if (target.getGroupe() == null || target.isInvisible())
                             continue
 
-                        message += "\n- <b><a href='asfunction:onHref,ShowPlayerPopupMenu," + target.getName() + "'>[" + target.getGroupe().name + "] " + target.getName() + "</a></b>"
+                        message += "\n- <b><a href='asfunction:onHref,ShowPlayerPopupMenu," + target.getName() + "'>[" + target.getGroupe()?.name + "] " + target.getName() + "</a></b>"
                         vide = false
                     }
                     if (vide)
@@ -944,7 +944,7 @@ class CommandPlayer {
 
                                     continue
                                 }
-                                if (player.getParty() != null && player.getParty().getPlayers().size >= 8) {
+                                if (player.getParty() != null && player.getParty()!!.getPlayers().size >= 8) {
                                     SocketManager.GAME_SEND_GROUP_INVITATION_ERROR(player.getGameClient(), "f")
                                     SocketManager.GAME_SEND_MESSAGE(player, "<b>(Aviso)</b> No puedes añadir más jugadores a tu grupo")
                                     continue
@@ -982,7 +982,7 @@ class CommandPlayer {
                         return true
                     }
                     if (player.getParty() != null) {
-                        val Players = player.getParty().getPlayers()
+                        val Players = player.getParty()!!.getPlayers()
                         if (player.cantTP()) {
                             SocketManager.GAME_SEND_MESSAGE(player, "<b>(Error)</b> No puedes teletransportar a tu equipo a este mapa")
                             return true
@@ -1188,8 +1188,8 @@ class CommandPlayer {
                 } else if (Config.INSTANCE.TEAM_MATCH && command(msg, "kolizeum")) {
                     if (player.kolizeum != null) {
                         if (player.getParty() != null) {
-                            if (player.getParty().isChief(player.getId())) {
-                                player.kolizeum!!.unsubscribe(player.getParty())
+                            if (player.getParty()!!.isChief(player.getId())) {
+                                player.kolizeum!!.unsubscribe(player.getParty()!!)
                                 return true
                             }
                             player.kolizeum!!.unsubscribe(player)
@@ -1201,16 +1201,16 @@ class CommandPlayer {
                         return true
                     } else {
                         if (player.getParty() != null) {
-                            if (player.getParty().getPlayers().size < 2) {
+                            if (player.getParty()!!.getPlayers().size < 2) {
                                 player.setParty(null)
                                 SocketManager.GAME_SEND_PV_PACKET(player.getGameClient(), "")
                                 analyse(player, ".kolizeum")
                                 return true
                             }
-                            if (!player.getParty().isChief(player.getId())) {
+                            if (!player.getParty()!!.isChief(player.getId())) {
                                 player.sendMessage("No puedes inscribir a tu grupo, no eres su jefe.")
                                 return true
-                            } else if (player.getParty().getPlayers().size != TeamMatch.PER_TEAM.toInt()) {
+                            } else if (player.getParty()!!.getPlayers().size != TeamMatch.PER_TEAM.toInt()) {
                                 player.sendMessage("Para inscribirte, debes ser exactamente " + TeamMatch.PER_TEAM +
                                         " jugadores en tu grupo.")
                                 return true
@@ -1248,7 +1248,7 @@ class CommandPlayer {
                         SocketManager.GAME_SEND_MESSAGE(player, "<b>(Error)</b> Un esclavo no puede volverse maestro")
                         return true
                     }
-                    for (p in player.getParty().getPlayers()) {
+                    for (p in player.getParty()!!.getPlayers()) {
                         if (p == null) {
                             continue
                         }
@@ -1277,7 +1277,7 @@ class CommandPlayer {
                         try {
                             if (p.getSlaveLeader() != null) {
 
-                                SocketManager.GAME_SEND_MESSAGE(player, "<b>(Warning) " + p.getName() + " </b> ya tiene un maestro :" + p.getSlaveLeader().getName())
+                                SocketManager.GAME_SEND_MESSAGE(player, "<b>(Warning) " + p.getName() + " </b> ya tiene un maestro :" + p.getSlaveLeader()!!.getName())
                                 p.setSlaveLeader(null)
                                 //continue;
                             }

@@ -1447,7 +1447,7 @@ class JobAction {
                         this.modifIngredient(this.player, idRune, nbRunes) // Rajout de runas menos una
 
                     try {
-                        this.player.getCurJobAction().modifIngredient2(this.player, objectFm.getGuid(), 1) // Se remet l"objeto
+                        this.player.getCurJobAction()!!.modifIngredient2(this.player, objectFm.getGuid(), 1) // Se remet l"objeto
                     } catch (e: Exception) {
                         //this.player.sendMessage("On est la  :"+ e );
                         (this.player.getExchangeAction().value as JobAction).modifIngredient2(this.player, objectFm.getGuid(), 1) // Se remet el objeto en la casilla de FM
@@ -1695,7 +1695,7 @@ class JobAction {
             this.modifIngredient(this.player, idRune, nbRunes) // Rajout de runas menos una
 
         try {
-            this.player.getCurJobAction().modifIngredient2(this.player, objectFm.getGuid(), 1) // Se remet l"objeto
+            this.player.getCurJobAction()!!.modifIngredient2(this.player, objectFm.getGuid(), 1) // Se remet l"objeto
         } catch (e: Exception) {
             //this.player.sendMessage("On est la  :"+ e );
 

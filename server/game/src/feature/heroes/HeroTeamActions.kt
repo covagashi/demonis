@@ -131,7 +131,7 @@ object HeroTeamActions {
             if (master.getSlaveLeader() != null) return result(p, "refused", "El maestro previsto ya sigue a otro maestro")
             if (p.getSlaveLeader() === master && master.getSlaves().contains(p)) return result(p, "already", "Seguimiento ya activo")
             if (p.getSlaves() != null && !p.getSlaves().isEmpty()) return result(p, "refused", "Este personaje ya dirige seguidores ; ningún cambio implícito")
-            if (p.getSlaveLeader() != null) p.getSlaveLeader().getSlaves().remove(p)
+            if (p.getSlaveLeader() != null) p.getSlaveLeader()!!.getSlaves().remove(p)
             p.setSlaveLeader(master); if (!master.getSlaves().contains(p)) master.addSlave(p)
             return result(p, "confirmed", "Seguimiento y entrada en combate activados hacia " + master.getName())
         }

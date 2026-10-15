@@ -24,6 +24,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # tools/audit saca el Java 1.8.60 de referencia del commit 39c3fe6
+          fetch-depth: 0
 
       - name: JDK 21
         uses: actions/setup-java@v5
@@ -42,3 +45,8 @@ jobs:
 
       - name: ratchet de llamadas `!!`
         run: tools/unsafe-calls-ratchet.sh
+
+      - name: auditoría S02 (literales y trampas sin veredicto)
+        run: |
+          python3 tools/audit/literal-diff.py --report build/s02-literales.md
+          python3 tools/audit/traps.py --report build/s02-trampas.md

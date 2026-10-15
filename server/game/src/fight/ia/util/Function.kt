@@ -4241,7 +4241,9 @@ class Function {
                     138 -> inf = -50 * Formulas.getMiddleJet(SE)
                     150 -> inf = -2000
                     210, 211, 212, 213, 214 -> inf = -300 * Formulas.getMiddleJet(SE)
-                    265 -> inf = -250 * Formulas.getMiddleJet(SE)
+                    // Function.java:4903: el case 265 no tiene break y cae en 765; el
+                    // -250 * jet se pisa con -1000. Se reproduce el resultado.
+                    265 -> inf = -1000
                     765 -> inf = -1000 //Sacrificio
                     786 -> inf = -1000 //Árbol de vida
                     106 -> inf = -900 // Devuelve de hechizo

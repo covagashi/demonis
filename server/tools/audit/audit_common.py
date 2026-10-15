@@ -17,10 +17,30 @@ from pathlib import Path
 SERVER = Path(__file__).resolve().parents[2]
 REPO = SERVER.parent
 # El port Kotlin sale de Demonis 1.8.60, pero desde el 15-oct-2026 `Demonis/` es la
-# 1.8.102. La auditoría tiene que comparar con el Java del que salió el port:
-#   git -C .. archive 39c3fe6 Demonis/01-login/src Demonis/02-game/src | tar -x -C /ruta/ref
-#   DEMONIS_JAVA_REF=/ruta/ref/Demonis python3 tools/audit/...
-JAVA_REF = Path(os.environ.get("DEMONIS_JAVA_REF", REPO / "Demonis"))
+# 1.8.102. La auditoría compara con el Java del que salió el port, que vive en el
+# commit 39c3fe6. Por defecto se extrae solo a `build/java-ref-1.8.60/`; con
+# DEMONIS_JAVA_REF=/ruta/Demonis se usa otra copia.
+JAVA_REF_COMMIT = "39c3fe6"
+
+
+def _java_ref() -> Path:
+    env = os.environ.get("DEMONIS_JAVA_REF")
+    if env:
+        return Path(env)
+    dest = SERVER / "build" / "java-ref-1.8.60"
+    ref = dest / "Demonis"
+    if not (ref / "02-game" / "src").is_dir():
+        import subprocess
+        dest.mkdir(parents=True, exist_ok=True)
+        archive = subprocess.run(
+            ["git", "-C", str(REPO), "archive", JAVA_REF_COMMIT,
+             "Demonis/01-login/src", "Demonis/02-game/src"],
+            check=True, capture_output=True).stdout
+        subprocess.run(["tar", "-x", "-C", str(dest)], input=archive, check=True)
+    return ref
+
+
+JAVA_REF = _java_ref()
 JAVA_ROOTS = {
     "game": JAVA_REF / "02-game" / "src",
     "login": JAVA_REF / "01-login" / "src",
@@ -83,9 +103,9 @@ class Lexed:
 
 
 def _line_at(src: str, i: int, cache={}) -> int:  # noqa: B006 (caché por fuente)
-    key = id(src)
-    if cache.get("key") != key:
-        cache["key"] = key
+    # Se guarda la cadena misma: un id() puede reutilizarse tras liberar la anterior.
+    if cache.get("src") is not src:
+        cache["src"] = src
         cache["nl"] = [m.start() for m in re.finditer("\n", src)]
     import bisect
     return bisect.bisect_right(cache["nl"], i - 1) + 1
