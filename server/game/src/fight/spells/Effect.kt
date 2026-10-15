@@ -540,10 +540,11 @@ open class Effect {
         val num = value
         if (num != 0) {
             SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_PO, caster!!.id.toString() + "", caster!!.id.toString() + "," + num + "," + turn, this.effectID)
-            caster!!.addBuff(EffectConstant.STATS_ADD_PO, num, turn, args1, args2, args3, true, spellID, caster, true)
+            val caster = this.caster!!
+            caster.addBuff(EffectConstant.STATS_ADD_PO, num, turn, args1, args2, args3, true, spellID, caster, true)
             //Ganancia de PO durante el turno de juego
-            if (caster!!.canPlay())
-                caster!!.totalStats.addOneStat(EffectConstant.STATS_ADD_PO, num)
+            if (caster.canPlay())
+                caster.totalStats.addOneStat(EffectConstant.STATS_ADD_PO, num)
         }
     }
 
@@ -572,13 +573,14 @@ open class Effect {
         val cell = this.cell!!
         if (cell.isWalkable(true) && !fight.isOccuped(cell.getId()))//Si la casilla es toma, vaviterse que los jugadores se montent encima *-*
         {
-            val fromCellId = caster!!.cell!!.getId()
-            caster!!.cell!!.getFighters().clear()
-            caster!!.setCell(cell)
-            caster!!.cell!!.addFighter(caster!!)
-            this.sendClientAction(fight, caster!!.id, caster!!.id, cell.getId(), this.effectID)
+            val caster = this.caster!!
+            val fromCellId = caster.cell!!.getId()
+            caster.cell!!.getFighters().clear()
+            caster.setCell(cell)
+            caster.cell!!.addFighter(caster)
+            this.sendClientAction(fight, caster.id, caster.id, cell.getId(), this.effectID)
             FrigostRuntime.INSTANCE.onForcedMoveResolved(
-                    fight, caster!!, caster!!, fromCellId, cell.getId(), this.effectID, spellID)
+                    fight, caster, caster, fromCellId, cell.getId(), this.effectID, spellID)
             this.checkTraps(fight, caster, 1200.toShort())
         } else {
             GameServer.a("Casilla ya ocupada")
@@ -742,20 +744,21 @@ open class Effect {
     private fun applyEffect_423(target: Fighter?, fight: Fight) {
         if (target == null || caster == null || caster!!.isDead())
             return
-        if (caster!!.haveState(EffectConstant.ETAT_ENRACINE))
+        val caster = this.caster!!
+        if (caster.haveState(EffectConstant.ETAT_ENRACINE))
             return
-        if (target.cell == null || caster!!.cell == null || target.cell!!.getId() == caster!!.cell!!.getId())
+        if (target.cell == null || caster.cell == null || target.cell!!.getId() == caster.cell!!.getId())
             return
 
-        val fromCellId = caster!!.cell!!.getId()
-        var newCellId = PathFinding.newCaseAfterPush(fight, target.cell!!, caster!!.cell!!, -args1)
+        val fromCellId = caster.cell!!.getId()
+        var newCellId = PathFinding.newCaseAfterPush(fight, target.cell!!, caster.cell!!, -args1)
         if (newCellId == 0)
             return
         if (newCellId < 0) {
             val reachableDistance = -(args1 + newCellId)
             if (reachableDistance == 0)
                 return
-            newCellId = PathFinding.newCaseAfterPush(fight, target.cell!!, caster!!.cell!!, reachableDistance)
+            newCellId = PathFinding.newCaseAfterPush(fight, target.cell!!, caster.cell!!, reachableDistance)
             if (newCellId <= 0)
                 return
         }
@@ -763,12 +766,12 @@ open class Effect {
         val destination = fight.getMap().getCase(newCellId)
         if (destination == null || destination.getFirstFighter() != null)
             return
-        caster!!.cell!!.getFighters().clear()
-        caster!!.cell = destination
-        caster!!.cell!!.addFighter(caster!!)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 423, caster!!.id.toString() + "", caster!!.id.toString() + "," + newCellId)
+        caster.cell!!.getFighters().clear()
+        caster.cell = destination
+        caster.cell!!.addFighter(caster)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 423, caster.id.toString() + "", caster.id.toString() + "," + newCellId)
         FrigostRuntime.INSTANCE.onForcedMoveResolved(
-                fight, caster!!, caster!!, fromCellId, newCellId, this.effectID, spellID)
+                fight, caster, caster, fromCellId, newCellId, this.effectID, spellID)
         this.checkTraps(fight, caster, 1500.toShort())
     }
 
@@ -780,56 +783,57 @@ open class Effect {
             return//no debería llegar
         if (target.haveState(EffectConstant.ETAT_ENRACINE))
             return//Estabilización
-        if (caster!!.haveState(EffectConstant.ETAT_PESANTEUR))
+        val caster = this.caster!!
+        if (caster.haveState(EffectConstant.ETAT_PESANTEUR))
             return//Gravedad
         if (target.haveState(EffectConstant.ETAT_PESANTEUR))
             return//Gravedad
         if (target.haveState(EffectConstant.ETAT_PORTE)) {
-            if (caster!!.player != null) {
-                caster!!.player!!.sendMessage("No es posible usar este hechizo con alguien que está en estado portado")
+            if (caster.player != null) {
+                caster.player!!.sendMessage("No es posible usar este hechizo con alguien que está en estado portado")
             }
             return
         }
         if (target.haveState(EffectConstant.ETAT_PORTEUR)) {
-            if (caster!!.player != null) {
-                caster!!.player!!.sendMessage("No es posible usar este hechizo con alguien que está en estado portador")
+            if (caster.player != null) {
+                caster.player!!.sendMessage("No es posible usar este hechizo con alguien que está en estado portador")
             }
             return
         }
-        if (caster!!.haveState(EffectConstant.ETAT_PORTE)) {
-            if (caster!!.player != null) {
-                caster!!.player!!.sendMessage("No es posible usar este hechizo porque estás en estado portado")
+        if (caster.haveState(EffectConstant.ETAT_PORTE)) {
+            if (caster.player != null) {
+                caster.player!!.sendMessage("No es posible usar este hechizo porque estás en estado portado")
             }
             return
         }
-        if (caster!!.haveState(EffectConstant.ETAT_PORTEUR)) {
-            if (caster!!.player != null) {
-                caster!!.player!!.sendMessage("No es posible usar este hechizo porque estás en estado portador")
+        if (caster.haveState(EffectConstant.ETAT_PORTEUR)) {
+            if (caster.player != null) {
+                caster.player!!.sendMessage("No es posible usar este hechizo porque estás en estado portador")
             }
             return
         }
 
         //se quita los personajes de casillas
         target.cell!!.getFighters().clear()
-        caster!!.cell!!.getFighters().clear()
+        caster.cell!!.getFighters().clear()
         //se retiene las casillas
         val exTarget = target.cell
-        val exCaster = caster!!.cell
+        val exCaster = caster.cell
         val targetFromCellId = exTarget!!.getId()
         val casterFromCellId = exCaster!!.getId()
         //se cambio las casillas
         target.cell = exCaster
-        caster!!.cell = exTarget
+        caster.cell = exTarget
         //se añade los luchadores a las casillas
         target.cell!!.addFighter(target)
-        caster!!.cell!!.addFighter(caster!!)
+        caster.cell!!.addFighter(caster)
 
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, caster!!.id.toString() + "", target.id.toString() + "," + exCaster.getId())
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, caster!!.id.toString() + "", caster!!.id.toString() + "," + exTarget.getId())
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, caster.id.toString() + "", target.id.toString() + "," + exCaster.getId())
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 4, caster.id.toString() + "", caster.id.toString() + "," + exTarget.getId())
         FrigostRuntime.INSTANCE.onForcedMoveResolved(
-                fight, caster!!, target, targetFromCellId, target.cell!!.getId(), this.effectID, spellID)
+                fight, caster, target, targetFromCellId, target.cell!!.getId(), this.effectID, spellID)
         FrigostRuntime.INSTANCE.onForcedMoveResolved(
-                fight, caster!!, caster!!, casterFromCellId, caster!!.cell!!.getId(), this.effectID, spellID)
+                fight, caster, caster, casterFromCellId, caster.cell!!.getId(), this.effectID, spellID)
 
         this.checkTraps(fight, target, 1500.toShort())
         this.checkTraps(fight, caster, 1500.toShort())
@@ -917,8 +921,9 @@ open class Effect {
                 caster!!.addBuff(EffectConstant.STATS_ADD_PM2, value, turn, args1, args2, args3, false, spellID, caster, false)
 
             sendClientBuff(fight, EffectConstant.STATS_ADD_PM2, value, caster!!.id, false)
-            if (caster!!.canPlay())
-                caster!!.setCurPm(fight, value)
+            val caster = this.caster!!
+            if (caster.canPlay())
+                caster.setCurPm(fight, value)
         }
     }
 
@@ -1040,11 +1045,12 @@ open class Effect {
 
             //Vuelo de vida
             var heal = Math.abs(finalDommage) / 2
-            if ((caster!!.pdv + heal) > caster!!.pdvMax)
-                heal = caster!!.pdvMax - caster!!.pdv
+            val caster = this.caster!!
+            if ((caster.pdv + heal) > caster.pdvMax)
+                heal = caster.pdvMax - caster.pdv
 
-            caster!!.addPdv(caster, heal)
-            sendClientHeal(fight, caster!!.id, heal)
+            caster.addPdv(caster, heal)
+            sendClientHeal(fight, caster.id, heal)
         } else {
             target.addBuff(effectID, 0, turn, args1, args2, args3, true, spellID, caster, true)
         }
@@ -1083,11 +1089,12 @@ open class Effect {
             sendClientBuff(fight, EffectConstant.STATS_ADD_PA2, `val`, caster!!.id, false)
             //SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 120, caster.getId() + "", caster.getId() + "," + num + "," + turns, this.effectID);
 
-            caster!!.addBuff(EffectConstant.STATS_ADD_PA2, num, turn, args1, args2, args3, true, spellID, caster, true)
+            val caster = this.caster!!
+            caster.addBuff(EffectConstant.STATS_ADD_PA2, num, turn, args1, args2, args3, true, spellID, caster, true)
 
             //Ganancia de PA durante el turno de juego
-            if (caster!!.canPlay())
-                caster!!.setCurPa(fight, num)
+            if (caster.canPlay())
+                caster.setCurPa(fight, num)
         }
     }
 
@@ -1316,8 +1323,9 @@ open class Effect {
 
 
         // Se mata el lanzador si él tenía más bastante de vida ? (extraño porque es imposible se toma un porcentaje de la vida actual)
-        if (caster!!.pdv <= 0)
-            fight.onFighterDie(caster!!, caster!!)
+        val caster = this.caster!!
+        if (caster.pdv <= 0)
+            fight.onFighterDie(caster, caster)
 
     }
 
@@ -1327,7 +1335,8 @@ open class Effect {
             val `val` = Formulas.getAlteredJet(dmge, args2, cible, caster!!)
             if (`val` == -1) return
 
-            val heals = caster!!.totalStats.getEffect(EffectConstant.STATS_ADD_SOIN) - caster!!.totalStats.getEffect(EffectConstant.STATS_REM_SOIN)
+            val caster = this.caster!!
+            val heals = caster.totalStats.getEffect(EffectConstant.STATS_ADD_SOIN) - caster.totalStats.getEffect(EffectConstant.STATS_REM_SOIN)
             var healfinal = `val` + heals
             if (healfinal < 1)
                 healfinal = 0
@@ -1338,7 +1347,7 @@ open class Effect {
 
             cible.addPdv(caster, healfinal)
             sendClientHeal(fight, cible.id, healfinal)
-            applyEffectAfterHit(fight, cible, caster!!, healfinal)
+            applyEffectAfterHit(fight, cible, caster, healfinal)
 
         } else {
             cible.addBuff(effectID, 0, turn, args1, args2, args3, true, spellID, caster, true)//se aplica un buff
@@ -1801,8 +1810,9 @@ open class Effect {
         if (vol == 0)
             return
         //se añade el buff
-        caster!!.addBuff(EffectConstant.STATS_ADD_CHAN, vol, turn, args1, args2, args3, true, spellID, caster, true)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_CHAN, caster!!.id.toString() + "", caster!!.id.toString() + "," + vol + "," + turn, this.effectID)
+        val caster = this.caster!!
+        caster.addBuff(EffectConstant.STATS_ADD_CHAN, vol, turn, args1, args2, args3, true, spellID, caster, true)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_CHAN, caster.id.toString() + "", caster.id.toString() + "," + vol + "," + turn, this.effectID)
     }
 
     // Se vuelo de stats bruta VIDA
@@ -1816,8 +1826,9 @@ open class Effect {
         if (vol == 0)
             return
         //se añade el buff
-        caster!!.addBuff(EffectConstant.STATS_ADD_VITA, vol, turn, args1, args2, args3, true, spellID, caster, true)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_VITA, caster!!.id.toString() + "", caster!!.id.toString() + "," + vol + "," + turn, this.effectID)
+        val caster = this.caster!!
+        caster.addBuff(EffectConstant.STATS_ADD_VITA, vol, turn, args1, args2, args3, true, spellID, caster, true)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_VITA, caster.id.toString() + "", caster.id.toString() + "," + vol + "," + turn, this.effectID)
     }
 
     // Se vuelo de stats bruta AGI
@@ -1831,8 +1842,9 @@ open class Effect {
         if (vol == 0)
             return
         //se añade el buff
-        caster!!.addBuff(EffectConstant.STATS_ADD_AGIL, vol, turn, args1, args2, args3, true, spellID, caster, true)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_AGIL, caster!!.id.toString() + "", caster!!.id.toString() + "," + vol + "," + turn, this.effectID)
+        val caster = this.caster!!
+        caster.addBuff(EffectConstant.STATS_ADD_AGIL, vol, turn, args1, args2, args3, true, spellID, caster, true)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_AGIL, caster.id.toString() + "", caster.id.toString() + "," + vol + "," + turn, this.effectID)
     }
 
     // Se vuelo de stats bruta INT
@@ -1846,8 +1858,9 @@ open class Effect {
         if (vol == 0)
             return
         //se añade el buff
-        caster!!.addBuff(EffectConstant.STATS_ADD_INTE, vol, turn, args1, args2, args3, true, spellID, caster, true)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_INTE, caster!!.id.toString() + "", caster!!.id.toString() + "," + vol + "," + turn, this.effectID)
+        val caster = this.caster!!
+        caster.addBuff(EffectConstant.STATS_ADD_INTE, vol, turn, args1, args2, args3, true, spellID, caster, true)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_INTE, caster.id.toString() + "", caster.id.toString() + "," + vol + "," + turn, this.effectID)
     }
 
     // Se vuelo de stats bruta SAG
@@ -1861,8 +1874,9 @@ open class Effect {
         if (vol == 0)
             return
         //se añade el buff
-        caster!!.addBuff(EffectConstant.STATS_ADD_SAGE, vol, turn, args1, args2, args3, true, spellID, caster, true)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_SAGE, caster!!.id.toString() + "", caster!!.id.toString() + "," + vol + "," + turn, this.effectID)
+        val caster = this.caster!!
+        caster.addBuff(EffectConstant.STATS_ADD_SAGE, vol, turn, args1, args2, args3, true, spellID, caster, true)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_SAGE, caster.id.toString() + "", caster.id.toString() + "," + vol + "," + turn, this.effectID)
     }
 
     // Se vuelo de stats bruta FOR
@@ -1876,8 +1890,9 @@ open class Effect {
         if (vol == 0)
             return
         //se añade el buff
-        caster!!.addBuff(EffectConstant.STATS_ADD_FORC, vol, turn, args1, args2, args3, true, spellID, caster, true)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_FORC, caster!!.id.toString() + "", caster!!.id.toString() + "," + vol + "," + turn, this.effectID)
+        val caster = this.caster!!
+        caster.addBuff(EffectConstant.STATS_ADD_FORC, vol, turn, args1, args2, args3, true, spellID, caster, true)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.STATS_ADD_FORC, caster.id.toString() + "", caster.id.toString() + "," + vol + "," + turn, this.effectID)
     }
 
     //Crear un  trampa
@@ -1943,15 +1958,16 @@ open class Effect {
 
         //Fórmula de barge ? :/ Claro que eso punie aquellos que veulent el usar x_x
         val `val` = (args1.toDouble() / 100.0)
-        val pdvMax = caster!!.pdvMaxOutFight
-        val pVie = caster!!.pdv.toDouble() / caster!!.pdvMax.toDouble()
+        val caster = this.caster!!
+        val pdvMax = caster.pdvMaxOutFight
+        val pVie = caster.pdv.toDouble() / caster.pdvMax.toDouble()
         val rad = 2.0 * Math.PI * (pVie - 0.5)
         val cos = Math.cos(rad)
         val taux = (Math.pow((cos + 1), 2.0)) / 4.0
         val dgtMax = `val` * pdvMax
         val dgt = (taux * dgtMax).toInt()
 
-        var finalDommage = applySpecificCasesBeforeDamage(dgt, target, caster!!, fight, Constant.ELEMENT_NEUTRE)//Se hay de buffs spciaux
+        var finalDommage = applySpecificCasesBeforeDamage(dgt, target, caster, fight, Constant.ELEMENT_NEUTRE)//Se hay de buffs spciaux
 
 
 
@@ -1971,7 +1987,7 @@ open class Effect {
             }
         }
 
-        val finaldmg = caster!!.totalStats.getEffect(EffectConstant.STATS_ADD_FINALDMG)
+        val finaldmg = caster.totalStats.getEffect(EffectConstant.STATS_ADD_FINALDMG)
         if (finaldmg < 0) {
             finalDommage = Math.round(finalDommage - (finalDommage * (Math.abs(finaldmg).toDouble() / 100.0))).toInt()
         } else {
@@ -1989,7 +2005,7 @@ open class Effect {
             this.effectID = 108
             sendClientHeal(fight, target.id, finalDommage)
         }
-        applyEffectAfterHit(fight, target, caster!!, finalDommage)
+        applyEffectAfterHit(fight, target, caster, finalDommage)
 
     }
 
