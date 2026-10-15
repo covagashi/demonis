@@ -28,7 +28,7 @@ class Fragment(Guid: Long, runes: String) : GameObject(Guid) {
         if (rune == null)
             this.runes.add(Couple(id, 1))
         else
-            rune.second = rune.second!! + 1
+            rune.second = rune.second + 1
     }
 
     fun search(id: Int): Couple<Int, Int>? {

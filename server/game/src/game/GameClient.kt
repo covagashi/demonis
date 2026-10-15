@@ -3773,7 +3773,7 @@ class GameClient {
             // La selección completa es validada antes del primero cálculo y antes toda destruction de objeto.
             for (couple in ((value as PlayerExchange.NpcBreakItem)).getObjects()) {
                 var `object` = player.getItems().get(couple.first)
-                if (`object` == null || `object`.getTemplate() == null || !player.hasItemGuid((couple.first)!!) || couple.second == null || couple.second!! < 1 || `object`.getQuantity() < couple.second!! || `object`.getPosition() != Constant.ITEM_POS_NO_EQUIPED || `object`.isAttach() || !ArrayUtils.contains(Constant.FILTER_EQUIPEMENT, `object`.getTemplate().getType())) {
+                if (`object` == null || `object`.getTemplate() == null || !player.hasItemGuid((couple.first)) || couple.second == null || couple.second < 1 || `object`.getQuantity() < couple.second || `object`.getPosition() != Constant.ITEM_POS_NO_EQUIPED || `object`.isAttach() || !ArrayUtils.contains(Constant.FILTER_EQUIPEMENT, `object`.getTemplate().getType())) {
                     this.player!!.send("Ea3")
                     return
                 }
@@ -3782,12 +3782,12 @@ class GameClient {
             var fragment = Fragment(Database.getStatics().objectData.getNextId(), "")
             for (couple in ((value as PlayerExchange.NpcBreakItem)).getObjects()) {
                 var `object` = player.getItems().get(couple.first)
-                if (`object` == null || couple.second!! < 1 || `object`.getQuantity() < (couple.second)!!) {
+                if (`object` == null || couple.second < 1 || `object`.getQuantity() < (couple.second)) {
                     player.send("Ea3")
                     break
                 }
                 var lvl = `object`.getTemplate().getLevel()
-                for (k in couple.second!! downTo (0 + 1)) {
+                for (k in couple.second downTo (0 + 1)) {
                     var type = `object`.getTemplate().getType()
                     var rarity = `object`.getRarity()
                     if (type > 11 && type < 16 && type > 23 && type != 81 && type != 82)
@@ -3864,7 +3864,7 @@ class GameClient {
                     World.world.removeGameObject(`object`.getGuid())
                     SocketManager.SEND_OR_DELETE_ITEM(this, `object`.getGuid())
                 } else {
-                    `object`.setQuantity(`object`.getQuantity() - (couple.second)!!)
+                    `object`.setQuantity(`object`.getQuantity() - (couple.second))
                     SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, `object`)
                 }
             }
@@ -3888,12 +3888,12 @@ class GameClient {
             var fragment = Fragment(Database.getStatics().objectData.getNextId(), "")
             for (couple in ((value as BreakingObject)).objects) {
                 var `object` = player.getItems().get(couple.first)
-                if (`object` == null || couple.second!! < 1 || `object`.getQuantity() < (couple.second)!!) {
+                if (`object` == null || couple.second < 1 || `object`.getQuantity() < (couple.second)) {
                     player.send("Ea3")
                     break
                 }
                 var lvl = `object`.getTemplate().getLevel()
-                for (k in couple.second!! downTo (0 + 1)) {
+                for (k in couple.second downTo (0 + 1)) {
                     var type = `object`.getTemplate().getType()
                     var rarity = `object`.getRarity()
                     if (type > 11 && type < 16 && type > 23 && type != 81 && type != 82)
@@ -3970,7 +3970,7 @@ class GameClient {
                     World.world.removeGameObject(`object`.getGuid())
                     SocketManager.SEND_OR_DELETE_ITEM(this, `object`.getGuid())
                 } else {
-                    `object`.setQuantity(`object`.getQuantity() - (couple.second)!!)
+                    `object`.setQuantity(`object`.getQuantity() - (couple.second))
                     SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, `object`)
                 }
             }

@@ -194,7 +194,7 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
         if (this.condition != null) {
             val condition = this.condition!!
             when (condition.first) {
-                1 -> if (player.level < condition.second!!) {
+                1 -> if (player.level < condition.second) {
                     SocketManager.GAME_SEND_MESSAGE(player, "Tu nivel es insuficiente para aprender la misión.")
                     return
                 }

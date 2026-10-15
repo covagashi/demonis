@@ -189,7 +189,7 @@ class Action {
                     SocketManager.GAME_SEND_MESSAGE(player, "Hay que ser nivel 11 mínimo para combatir los doples de los templos.");
                     return true;
                 }
-                var certificat = Constant.getCertificatByDopeuls(IDmob!!)
+                var certificat = Constant.getCertificatByDopeuls(IDmob)
                 if (certificat == -1)
                     return true;
                 if (player.hasItemTemplate(certificat, 1)) {
@@ -206,12 +206,12 @@ class Action {
                         && !player.getQuestPerso().isEmpty()) {
                     for (entry in player.getQuestPerso().entries) {
                         var qa = entry.value
-                        if (qa.quest!!.id == dopeuls.get(mapActuel.getId().toInt())!!.second!!) {
+                        if (qa.quest!!.id == dopeuls.get(mapActuel.getId().toInt())!!.second) {
                             b = false;
                             if (qa.isFinish) {
                                 player.delQuestPerso(entry.key);
                                 if (qa.removeQuestPlayer()) {
-                                    var q = Quest.getQuestById(dopeuls.get(mapActuel.getId().toInt())!!.second!!)
+                                    var q = Quest.getQuestById(dopeuls.get(mapActuel.getId().toInt())!!.second)
                                     q!!.applyQuest(player);
                                 }
                             }
@@ -219,7 +219,7 @@ class Action {
                     }
                 }
                 if (b) {
-                    var q = Quest.getQuestById(dopeuls.get(mapActuel.getId().toInt())!!.second!!)
+                    var q = Quest.getQuestById(dopeuls.get(mapActuel.getId().toInt())!!.second)
                     q!!.applyQuest(player);
                 }
                 var grp = "" + IDmob + "," + LVLmob + "," + LVLmob + ";"
@@ -1584,7 +1584,7 @@ class Action {
 
                 var couple = arrays.get(Formulas.random.nextInt(arrays.size))
                 SocketManager.GAME_SEND_GA_PACKET(player.getGameClient(), "", "2", "" + player.getId(), "6");
-                player.teleport(couple.first!!, couple.second!!);
+                player.teleport(couple.first, couple.second);
 
             }
             105 -> {

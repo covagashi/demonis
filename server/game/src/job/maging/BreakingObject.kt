@@ -18,8 +18,8 @@ class BreakingObject {
             this.objects.add(Couple(id, quantity))
             return quantity
         } else {
-            couple.second = couple.second!! + quantity
-            return couple.second!!
+            couple.second = couple.second + quantity
+            return couple.second
         }
     }
 
@@ -28,16 +28,16 @@ class BreakingObject {
         val couple = this.search(id)
 
         if (couple != null) {
-            if (quantity > couple.second!!) {
+            if (quantity > couple.second) {
                 this.objects.remove(couple)
                 return quantity
             } else {
-                couple.second = couple.second!! - quantity
-                if (couple.second!! <= 0) {
+                couple.second = couple.second - quantity
+                if (couple.second <= 0) {
                     this.objects.remove(couple)
                     return 0
                 }
-                return couple.second!!
+                return couple.second
             }
         }
         return 0

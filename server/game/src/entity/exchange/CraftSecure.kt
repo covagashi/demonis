@@ -92,11 +92,11 @@ class CraftSecure(player1: Player, player2: Player) : PlayerExchange(player1, pl
                 if (couple.second == 0)
                     continue
 
-                val `object` = World.world.getGameObject(couple.first!!) ?: continue
+                val `object` = World.world.getGameObject(couple.first) ?: continue
 
                 if (`object`.position != Constant.ITEM_POS_NO_EQUIPED)
                     continue
-                if (!this.player2.hasItemGuid(couple.first!!)) {
+                if (!this.player2.hasItemGuid(couple.first)) {
                     couple.second = 0
                     continue
                 }

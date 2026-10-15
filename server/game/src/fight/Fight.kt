@@ -4817,7 +4817,7 @@ class Fight {
                 SocketManager.GAME_SEND_Im_PACKET(player, "034;" + loose)
             if(Config.INSTANCE.HEROIC) {
                 if(fighter.killedBy != null)
-                    player.die(fighter.killedBy!!.first!!, fighter.killedBy!!.second!!)
+                    player.die(fighter.killedBy!!.first, fighter.killedBy!!.second)
             } else {
                 if (energy <= 0) {
                     if (this.getType() == Constant.FIGHT_TYPE_AGRESSION && fighter.getTraqued()) {
@@ -5145,11 +5145,11 @@ class Fight {
                                 }
                                 var playerSoulStone = Formulas.decompPierreAme(f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_ARME)!!) // Récupére los stats de la piedra équippé
 
-                                if (playerSoulStone.second!! < maxLvl) {// Si la piedra es demasiado débil
+                                if (playerSoulStone.second < maxLvl) {// Si la piedra es demasiado débil
                                     this.getCapturer().remove(f)
                                     continue
                                 }
-                                if (Formulas.getRandomValue(1, 100) <= Formulas.totalCaptChance(playerSoulStone.first!!, f.getPlayer()!!)) {// Si el jugador obtiens la capture Quita la piedra vacío al personaje y lui envía este cambio
+                                if (Formulas.getRandomValue(1, 100) <= Formulas.totalCaptChance(playerSoulStone.first, f.getPlayer()!!)) {// Si el jugador obtiens la capture Quita la piedra vacío al personaje y lui envía este cambio
                                     var emptySoulStone = f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getGuid()
                                     f.getPlayer()!!.deleteItem(emptySoulStone)
                                     SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(f.getPlayer()!!, emptySoulStone)
@@ -5629,7 +5629,7 @@ class Fight {
 
 
                     winKamas = if ((this.getType()).toInt() == Constant.FIGHT_TYPE_PVT && win == 1)
-                            Math.floor((kamas!!.first!! / winners.size).toDouble()).toInt() else Formulas.getKamasWin(i, winners, kamas!!.first!!, kamas.second!!)
+                            Math.floor((kamas!!.first / winners.size).toDouble()).toInt() else Formulas.getKamasWin(i, winners, kamas!!.first, kamas.second)
                     /** Xp,kamas **/
                     /**********************/
                     /**       Drop       **/
@@ -6189,7 +6189,7 @@ class Fight {
                                 if(!value.isEmpty())
                                     temporary.append(if (stalk) "," else "").append(value)
                         }
-                        temporary.append(";").append(Formulas.getRandomValue(kamas!!.first!!, kamas.second!!)).append(";0;0;0;0|")
+                        temporary.append(";").append(Formulas.getRandomValue(kamas!!.first, kamas.second)).append(";0;0;0;0|")
                         temporary.append(";;0;0;0;0;0|")
                         gains.put(i.getId(), temporary)
                     } else if(this.getType() == Constant.FIGHT_TYPE_PVT) {
@@ -6376,7 +6376,7 @@ class Fight {
             if (Collector.getCollectorByMapId(getMap().getId()) != null && getType() == Constant.FIGHT_TYPE_PVM) {
                 var collector = Collector.getCollectorByMapId(getMap().getId())!!
                 var winxp = FormuleOfficiel.getXp(collector, winners, totalXP, nbbonus.toByte(), (if (getMobGroup() != null) getMobGroup().getStarBonus() else 0), challXp, lvlMax, lvlMin, lvlLoosers, lvlWinners) / 10
-                var winkamas = Math.floor(Formulas.getKamasWinPerco(kamas!!.first!!, kamas.second!!).toDouble()).toLong()
+                var winkamas = Math.floor(Formulas.getKamasWinPerco(kamas!!.first, kamas.second).toDouble()).toLong()
                 collector.xp = collector.xp + winxp
                 collector.kamas = collector.kamas + winkamas
                 var guild = World.world.getGuild(collector.guildId)

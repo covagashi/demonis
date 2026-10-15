@@ -590,15 +590,15 @@ class JobAction {
         for (row in list.entries) {
             if (row.key !== crafter && row.key !== receiver) return false
             for (amount in row.value) {
-                val item = World.world.getGameObject(amount.first!!)
-                if (!seen.add(amount.first!!) || item == null || !row.key.hasItemGuid(amount.first!!)
-                        || amount.second!! <= 0 || item.getQuantity() < amount.second!!
+                val item = World.world.getGameObject(amount.first)
+                if (!seen.add(amount.first) || item == null || !row.key.hasItemGuid(amount.first)
+                        || amount.second <= 0 || item.getQuantity() < amount.second
                         || item.getPosition() != Constant.ITEM_POS_NO_EQUIPED) return false
                 slots++
                 if (item.getTemplate().getId() == 7508) {
-                    if (job.get_lvl() < 100 || amount.second!! != 1) return false
+                    if (job.get_lvl() < 100 || amount.second != 1) return false
                 } else {
-                    val total = (recipe[item.getTemplate().getId()] ?: 0).toLong() + amount.second!!
+                    val total = (recipe[item.getTemplate().getId()] ?: 0).toLong() + amount.second
                     if (total > Integer.MAX_VALUE) return false
                     recipe[item.getTemplate().getId()] = total.toInt()
                 }
@@ -626,7 +626,7 @@ class JobAction {
             val playerItems = HashMap<Long, Int>()
 
             for (couple in entry.value)
-                playerItems[couple.first!!] = couple.second!!
+                playerItems[couple.first] = couple.second
 
             for (e in playerItems.entries) {
                 if (!player.hasItemGuid(e.key)) {
@@ -748,7 +748,7 @@ class JobAction {
 
         for (entry in list.values) {
             for (couple in entry) {
-                val `object` = World.world.getGameObject(couple.first!!)
+                val `object` = World.world.getGameObject(couple.first)
                 if (`object` != null) {
                     val objectTemplate = `object`.getTemplate()
                     if (objectTemplate != null && objectTemplate.getId() != 7508) size++

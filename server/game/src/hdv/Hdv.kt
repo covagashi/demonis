@@ -51,7 +51,7 @@ class Hdv(val hdvId: Int, val taxe: Float, sellTime: Short, val maxAccountItem: 
 
         val category = this.categorys[categoryId] ?: return null
 
-        val template = category.getTemplate(templateId!!) ?: return null
+        val template = category.getTemplate(templateId) ?: return null
 
         return template.getLine(lineId)
     }

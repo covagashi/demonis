@@ -946,10 +946,10 @@ class ObjectAction(private val type: String, private val args: String, private v
             8378 -> {
                 //Fragmento mágico.
                 for (couple in (gameObject as Fragment).getRunes()) {
-                    val objectTemplate = World.world.getObjTemplate(couple.first!!)
+                    val objectTemplate = World.world.getObjTemplate(couple.first)
                         ?: continue
 
-                    val newGameObject = objectTemplate.createNewItem(couple.second!!, true, 0)
+                    val newGameObject = objectTemplate.createNewItem(couple.second, true, 0)
                         ?: continue
 
                     if (!player.addObjetSimiler(newGameObject, true, -1)) {

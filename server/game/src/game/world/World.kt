@@ -1626,7 +1626,7 @@ class World {
                 continue
             var ok = true
             for (c in craft) {
-                if ((ingredients.get(c.first!!).toString() + " ") != (c.second.toString() + " ")) //si ingredient no presente o mala cantidad
+                if ((ingredients.get(c.first).toString() + " ") != (c.second.toString() + " ")) //si ingredient no presente o mala cantidad
                     ok = false
             }
             if (ok)
@@ -3327,15 +3327,9 @@ fun getNextIDPrisme(): Int {
         return uncheckedCast(null)
     }
 
-    class Couple<L, R> {
-        @JvmField var first: L? = null
-        @JvmField var second: R? = null
-
-        constructor(s: L, i: R) {
-            this.first = s
-            this.second = i
-        }
-    }
+    // Los campos siguen la nulabilidad de los argumentos de tipo: el constructor siempre
+    // los asigna (World.java: Couple(L s, R i)). Couple<Short, String?> sigue admitiendo null.
+    class Couple<L, R>(@JvmField var first: L, @JvmField var second: R)
 
 
     class ExpLevel {

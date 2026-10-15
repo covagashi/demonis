@@ -253,7 +253,7 @@ class NpcTemplate {
     fun checkGetTypeObjects(objects: ArrayList<Couple<Long, Int>>): Couple<Long, Int>? {
         val fragment = Couple<Long, Int>(8378L, 1)
         for (entry2 in objects) {
-            val type = World.world.getGameObject(entry2.first!!)!!.template.type
+            val type = World.world.getGameObject(entry2.first)!!.template.type
             if (!(ArrayUtils.contains(Constant.FILTER_EQUIPEMENT, type))) {
             } else {
                 return fragment
@@ -270,13 +270,13 @@ class NpcTemplate {
 
         for (entry0 in this.exchanges!!) {
             ok = true
-            for (entry1 in entry0.first!!) {
+            for (entry1 in entry0.first) {
                 var ok1 = false
 
                 for (entry2 in objects) {
-                    if (entry1.first == World.world.getGameObject(entry2.first!!)!!.template.id.toLong() && entry2.second!! % entry1.second!! == 0) {
+                    if (entry1.first == World.world.getGameObject(entry2.first)!!.template.id.toLong() && entry2.second % entry1.second == 0) {
                         ok1 = true
-                        newMultiple = entry2.second!! / entry1.second!!
+                        newMultiple = entry2.second / entry1.second
 
 
                         if (multiple == 0 || newMultiple == multiple) {
@@ -295,11 +295,11 @@ class NpcTemplate {
 
             val fMultiple = multiple
 
-            if (ok && objects.size == entry0.first!!.size) {
+            if (ok && objects.size == entry0.first.size) {
                 if (fMultiple != 1) {
-                    return entry0.second!!.mapTo(ArrayList()) { give -> Couple(give.first!!, give.second!! * fMultiple) }
+                    return entry0.second.mapTo(ArrayList()) { give -> Couple(give.first, give.second * fMultiple) }
                 } else {
-                    return entry0.second!!
+                    return entry0.second
                 }
             }
         }

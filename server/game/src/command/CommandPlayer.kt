@@ -484,12 +484,12 @@ class CommandPlayer {
                     if (fragments != null) {
                         for (fragment in fragments) {
                             for (couple in (fragment as Fragment).getRunes()) {
-                                val objectTemplate = World.world.getObjTemplate(couple.first!!)
+                                val objectTemplate = World.world.getObjTemplate(couple.first)
 
                                 if (objectTemplate == null)
                                     continue
 
-                                val newGameObject = objectTemplate.createNewItem(couple.second!!, true, 0)
+                                val newGameObject = objectTemplate.createNewItem(couple.second, true, 0)
 
                                 if (newGameObject == null)
                                     continue

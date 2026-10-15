@@ -247,7 +247,7 @@ class ConditionParser {
                 if (couple == null)
                     return false
 
-                val IDmob: Int = couple.first!!
+                val IDmob: Int = couple.first
                 val certificat = Constant.getCertificatByDopeuls(IDmob)
 
                 if (certificat == -1)

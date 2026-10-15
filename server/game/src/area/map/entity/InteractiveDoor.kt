@@ -88,7 +88,7 @@ class InteractiveDoor(maps: String, doorsEnable: String, doorsDisable: String, c
             val gameMap = World.world.getMap(requiredCells.key) ?: continue
             var loc = false
             for (couple in requiredCells.value) {
-                val gameCase = gameMap.getCase(couple.first!!.toInt()) ?: continue
+                val gameCase = gameMap.getCase(couple.first.toInt()) ?: continue
 
                 when (player.curMap!!.id.toInt()) {
                     1884 -> if (gameCase.players.size > 0) {
@@ -227,7 +227,7 @@ class InteractiveDoor(maps: String, doorsEnable: String, doorsDisable: String, c
         @JvmStatic
         fun tryActivate(player: Player, gameCase: GameCase): Boolean {
             for (interactiveDoor in interactiveDoors) {
-                if (interactiveDoor.button != null && player.curMap!!.id == interactiveDoor.button!!.first && gameCase.id == interactiveDoor.button!!.second!!.toInt()) {
+                if (interactiveDoor.button != null && player.curMap!!.id == interactiveDoor.button!!.first && gameCase.id == interactiveDoor.button!!.second.toInt()) {
                     interactiveDoor.check(player)
                     return true
                 }

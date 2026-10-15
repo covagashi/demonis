@@ -215,7 +215,7 @@ object Dopeul {
         val couple = donjons[map]
 
         if (couple != null)
-            if (couple.first == npc && Integer.toHexString(couple.second!!).startsWith(stats))
+            if (couple.first == npc && Integer.toHexString(couple.second).startsWith(stats))
                 return true
         return false
     }
@@ -227,7 +227,7 @@ object Dopeul {
         for (couple in donjons.values) {
             if (stats.toString().isNotEmpty())
                 stats.append(",")
-            stats.append(Integer.toHexString(couple.second!!))
+            stats.append(Integer.toHexString(couple.second))
         }
         return stats.toString()
     }

@@ -120,10 +120,10 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
             this.state = 0
 
             for (pair in ArrayList(this.answers)) {
-                if (pair.second!!.size == this.count.toInt()) {
+                if (pair.second.size == this.count.toInt()) {
                     var c: Byte = 0
                     var kick = false
-                    for (b1 in pair.second!!) {
+                    for (b1 in pair.second) {
                         val b2 = this.emotes[c.toInt()]
                         if (b1 != b2) {
                             kick = true
@@ -132,14 +132,14 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
                         c++
                     }
                     if (kick) {
-                        this.kickPlayer(pair.first!!)
+                        this.kickPlayer(pair.first)
                         nbPlayers--
                     } else {
-                        pair.second!!.clear()
-                        pair.first!!.sendMessage("(<b>Infos</b>) : Bien joué camarade !")
+                        pair.second.clear()
+                        pair.first.sendMessage("(<b>Infos</b>) : Bien joué camarade !")
                     }
                 } else {
-                    this.kickPlayer(pair.first!!)
+                    this.kickPlayer(pair.first)
                     nbPlayers--
                 }
             }
@@ -193,7 +193,7 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
         while (iterator.hasNext()) {
             val pair = iterator.next()
 
-            if (pair.first!!.id == player.id) {
+            if (pair.first.id == player.id) {
                 this.map!!.send("GA;208;" + player.id + ";" + player.curCell!!.id + ",2916,11,8,1")
                 player.sendMessage("(<b>Info</b>) : Has perdido.. ¡Quizá otra vez!")
                 player.teleportOldMap()
@@ -209,9 +209,9 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
         if (packet.startsWith("BS") && this.state.toInt() == 1) {
             val emote = java.lang.Byte.parseByte(packet.substring(2))
             for (pair in this.answers) {
-                if (pair.first!!.id == player.id) {
-                    pair.second!!.add(emote)
-                    if (pair.second!!.size == this.count.toInt())
+                if (pair.first.id == player.id) {
+                    pair.second.add(emote)
+                    if (pair.second.size == this.count.toInt())
                         player.sendMessage("(<b>Info</b>) : ¡Cuenta correcta!")
                     break
                 }
