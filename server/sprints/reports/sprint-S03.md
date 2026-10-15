@@ -2,15 +2,26 @@
 
 Estado: **PARCIAL** (15-oct-2026). Ejecutor: Claude (sesión única).
 
-Falta la verificación en el servidor real (smokes y e2e): el Docker de Demonis lo estaba usando
-otra herramienta del usuario y los smokes reinician `demonis-game` y recolocan personajes.
-El build, los tests, detekt, el ratchet y las auditorías de S02 están en verde en cada commit.
+Verificado en el servidor real con el commit `5967641` (imágenes reconstruidas):
+
+```
+tools/smoke/run_all_demonis.sh   # pass=19 skip=1 fail=0 (igual que antes del S03)
+e2e sprint03-login + sprint04-enter   # 6 de 9, los mismos que tras S02; los 3 que fallan son
+                                      # la ráfaga GD+GI del cliente (fuera de alcance)
+```
+
+Logs: ninguna `NullPointerException` ni `UninitializedPropertyAccessException` en game ni en login.
+Los cinco errores de manejador son los paquetes `E`/`ER...` malformados a propósito del smoke de
+intercambio (`StringIndexOutOfBounds` y `NumberFormatException`, como en el Java).
+
+Sigue `PARCIAL` porque el objetivo orientativo (game por debajo de 6.000) no se alcanza: lo
+que queda pide revisión manual por fichero.
 
 ## Resultado
 
 | Módulo | Antes (tras S02) | Ahora |
 | --- | --- | --- |
-| game | 12.990 | 8.087 |
+| game | 12.990 | 8.085 |
 | login | 162 | 159 |
 
 Objetivo orientativo de la spec: game por debajo de 6.000. No alcanzado.
@@ -25,6 +36,7 @@ Objetivo orientativo de la spec: game por debajo de 6.000. No alcanzado.
 | `d53514f` | una lectura `val F = this.F!!` por bloque | 739 | La NPE salta en el mismo punto y se propaga igual |
 | `6cf2d91` | lo mismo por ámbitos y dentro de lambdas | 428 | Nunca bajo un ámbito con una local homónima; en lambdas solo `this.F!!`, así el campo se lee al ejecutarse |
 | `73f4cda` | `World.Couple` tipado por sus argumentos y otra pasada de detekt | 223 | El constructor siempre asignaba los dos campos |
+| `5967641` | `var` a `val` donde nunca se reasigna (unas 3.000) | 2 | El compilador rechaza cualquier reasignación |
 
 Herramientas en `tools/audit/`: `bang-kinds.py` (clasificador de la T1) y `s03/` (los
 transformadores `guard*.py`, `unbang.py` y el script `bang.init.gradle` que lanza detekt con
@@ -65,5 +77,4 @@ casi todo plantillas). La spec preveía ese trabajo por paquete con smokes de co
 
 ## Pendiente para cerrar
 
-1. Smokes completos y e2e de `sprint03-login` y los dos de `sprint04` con el Docker libre.
-2. Seguir por paquetes: `fight/`, `client/`, `common/` a mano.
+1. Seguir por paquetes a mano: `fight/`, `client/`, `common/`, con smokes de combate.
