@@ -24,7 +24,8 @@ object Password {
      * independiente del hash DB). El resultado es el palabra de pasada en claro tapé por
      * el usuario, que es luego comparé directement a la columna `pass` de la DB.
      */
-    private fun decryptPassword(pass: String, key: String): String {
+    @JvmStatic
+    fun decryptPassword(pass: String, key: String): String {
         var pass = pass
         if (pass.startsWith("#1"))
             pass = pass.substring(2)

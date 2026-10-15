@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LoopWithTooManyJumpStatements:ExchangeServer.kt$ExchangeServer$for</ID>
+    <ID>LoopWithTooManyJumpStatements:LoginServer.kt$LoginServer$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ServerSelected.kt$ServerSelected$for</ID>
+    <ID>MemberNameEqualsClassName:Main.kt$Main$@JvmStatic fun main(arg: Array&lt;String&gt;)</ID>
+    <ID>MemberNameEqualsClassName:ServerList.kt$ServerList$private fun serverList(account: Account): String</ID>
+    <ID>PrintStackTrace:AccountQueue.kt$AccountQueue$e</ID>
+    <ID>PrintStackTrace:Config.kt$Config$e</ID>
+    <ID>PrintStackTrace:ExchangeHandler.kt$ExchangeHandler$e</ID>
+    <ID>PrintStackTrace:ExchangeServer.kt$ExchangeServer$e</ID>
+    <ID>PrintStackTrace:FriendServerList.kt$FriendServerList$e</ID>
+    <ID>PrintStackTrace:Logging.kt$Logging$e</ID>
+    <ID>PrintStackTrace:LoginServer.kt$LoginServer$e</ID>
+    <ID>PrintStackTrace:Main.kt$Main$e</ID>
+    <ID>PrintStackTrace:PacketHandler.kt$PacketHandler$e</ID>
+    <ID>SwallowedException:AbstractDAO.kt$AbstractDAO$e: SQLException</ID>
+    <ID>SwallowedException:AccountData.kt$AccountData$e: Exception</ID>
+    <ID>SwallowedException:AccountName.kt$AccountName$e: Exception</ID>
+    <ID>SwallowedException:Config.kt$Config$e: Exception</ID>
+    <ID>SwallowedException:Config.kt$Config$e: IOException</ID>
+    <ID>SwallowedException:Database.kt$Database$e: Exception</ID>
+    <ID>SwallowedException:ServerData.kt$ServerData$e: SQLException</ID>
+    <ID>SwallowedException:ServerSelected.kt$ServerSelected$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AbstractDAO.kt$AbstractDAO$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AccountData.kt$AccountData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AccountName.kt$AccountName$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AccountQueue.kt$AccountQueue$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Config.kt$Config$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Database.kt$Database$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExchangeServer.kt$ExchangeServer$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FriendServerList.kt$FriendServerList$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LoginServer.kt$LoginServer$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Main.kt$Main$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ManagementControl.kt$ManagementControl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PacketHandler.kt$PacketHandler$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlayerData.kt$PlayerData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ServerSelected.kt$ServerSelected$e: Exception</ID>
+    <ID>UnusedPrivateProperty:LoginHandler.kt$LoginHandler$i</ID>
+    <ID>WildcardImport:AbstractDAO.kt$import java.sql.*</ID>
+    <ID>WildcardImport:Config.kt$import java.io.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

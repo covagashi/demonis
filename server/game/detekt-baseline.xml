@@ -1,0 +1,1711 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>EmptyCatchBlock:Account.kt$Account${ }</ID>
+    <ID>EmptyCatchBlock:CommandAdmin.kt$CommandAdmin${ }</ID>
+    <ID>EmptyCatchBlock:CommandAdmin.kt$CommandAdmin${}</ID>
+    <ID>EmptyCatchBlock:EffectTrigger.kt$EffectTrigger${ }</ID>
+    <ID>EmptyCatchBlock:Fight.kt$Fight${ }</ID>
+    <ID>EmptyCatchBlock:Function.kt$Function${ }</ID>
+    <ID>EmptyCatchBlock:MountPark.kt$MountPark${ }</ID>
+    <ID>EmptyClassBlock:Result.kt$Result${ }</ID>
+    <ID>EmptyElseBlock:AchievementEngine.kt$AchievementEngine$if (!r.next()) throw SQLException("no completado")</ID>
+    <ID>EmptyElseBlock:AchievementEngine.kt$AchievementEngine$if (e is SQLException) throw e</ID>
+    <ID>EmptyElseBlock:AchievementRuntime.kt$AchievementRuntime$if (!m.isDead || m.hasLeft()) return</ID>
+    <ID>EmptyElseBlock:AchievementRuntime.kt$AchievementRuntime$if (!r.next()) throw SQLException("reward owner missing")</ID>
+    <ID>EmptyElseBlock:AchievementRuntime.kt$AchievementRuntime$if (++count &gt; 100) break</ID>
+    <ID>EmptyElseBlock:AchievementRuntime.kt$AchievementRuntime$if (d == null || !d.enabled) continue</ID>
+    <ID>EmptyElseBlock:AchievementRuntime.kt$AchievementRuntime$if (engine() == null) return</ID>
+    <ID>EmptyElseBlock:AchievementRuntime.kt$AchievementRuntime$if (v == null || v.state.ordinal &lt; 2) return@batch 2</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!Constant.isInGladiatorDonjon(player.getCurMap().getId().toInt()) &amp;&amp; player.getCurMap().getId().toInt() != 15080) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(7924, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(7935, 1) || !player.hasItemTemplate(7936, 1) || !player.hasItemTemplate(7937, 1) || !player.hasItemTemplate(7938, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(7935, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(7936, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(7937, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(7938, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(8064, 10)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(8073, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(8075, 10)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(8076, 10)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(8077, 10)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(8305, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(8306, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(966, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(item, 1) &amp;&amp; !player.hasItemTemplate(item2, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.hasItemTemplate(item, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!player.isInPrison()) player.warpToSavePos()</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (!problem) quest0!!.applyQuest(player)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (((player.getLevel() + 20) &gt;= victime.getLevel()) &amp;&amp; ((player.getLevel() - 20) &lt;= victime.getLevel())) victimes.add(victime)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if ((key).toInt(16) == 8073) key0 = true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (AncLevel &lt;= 1) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (Constant.isIncarnationWeapon(obj!!.getTemplate().id)) player.unsetFullMorph()</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (EPO == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (EPO!!.getTemplate().getConditions().contains("" + pets.getTemplate().id)) MyPets.giveEpo(player)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (EnergyTotal &gt; 10000) EnergyTotal = 10000</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (Job &lt; 1) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (MyPets == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (T == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (ValidMobGroup.isEmpty()) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (ValidMobGroup1.isEmpty()) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (ValidMobGroup2.isEmpty()) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (World.world.getMap((args).toShort()) == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (World.world.getMetier(mID) == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (World.world.getSort(sID) == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (XpAdd &lt; 1) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (args == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (args.javaSplit(",").size &gt; 2) send = args.javaSplit(",")[2].equals("1")</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (certificat == -1) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (curMap.getId().toInt() != 10332) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (curMapPerso.getId().toInt() != mapIdargs) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (delObj) player.removeItem(itemID, 1, true, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (energyMax == 0) energyMax = energyMin</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (exObj.getTemplate().getPanoId() &gt; 0) SocketManager.GAME_SEND_OS_PACKET(player, exObj.getTemplate().getPanoId())</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (h == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (i == null) continue</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (i.get_align().toInt() == 1) ange++</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (i.get_align().toInt() == 2) demon++</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (id == 8342) key1 = true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (id == 8343) key2 = true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (inArena &amp;&amp; SoulStone.isInArenaMap(player.getCurMap().getId().toInt())) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (job == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (m2 == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (max == 0) max = min</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (messID &gt; 0) SocketManager.GAME_SEND_Im_PACKET(player, "0" + messID + ";" + number)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (metierArgs == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (mg == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (morphID &lt; 0) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (obj1 != null) if (player.addObjet(obj1, true)) World.world.addGameObject(obj1!!, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (pNewKamas &lt; 0) pNewKamas = 0</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (pNewKamas2 &lt; 0) pNewKamas2 = 0</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (pNewKamas3 &lt; 0) pNewKamas3 = 0</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (pNewKamas4 &lt; 0) pNewKamas4 = 0</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (petitChef == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (pets == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(Jetons, true)) World.world.addGameObject(Jetons, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(O!!, true)) World.world.addGameObject(O, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(medals, true)) World.world.addGameObject(medals, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(newObj!!, true)) World.world.addGameObject(newObj!!, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(obj!!, true)) World.world.addGameObject(obj!!,true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(obj!!, true))//Si el jugador no tenía de objeto similar World.world.addGameObject(obj!!, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.addObjet(obj1!!, true)) World.world.addGameObject(obj1!!, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurCell()!!.id != 268 || player.get_orientation() != 7) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 10165) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 10255) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 10257) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 1779) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 1780) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 1795) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 2084) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 741 || !player.hasItemTemplate(10563, 1)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 8349) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 8497) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 8736 &amp;&amp; player.getCurMap().getId().toInt() != 8737) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 8973) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 8978) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 9248) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 9557) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 9604) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != 9767) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != MapId) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != mapCurId) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != mapId) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != mapId1) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != mapId4) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != mapSecu) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() != mapsecu) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurMap().getId().toInt() == verifMapID) player.teleport(newMapID.toShort(), newCellID)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getCurPdv() + valeur &gt; player.getMaxPdv()) valeur = player.getMaxPdv() - player.getCurPdv()</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getExchangeAction() != null &amp;&amp; player.getExchangeAction()!!.type == ExchangeAction.IN_BANK) return false</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getFight() != null || player.getCurMap().getId().toInt() != verifMapId) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getFight() != null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getObjetByPos(Constant.ITEM_POS_ARME) == null) SocketManager.GAME_SEND_OT_PACKET(player.getGameClient(), -1)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.getSortStatBySortIfHas(sID) == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.get_align().toInt() != 1 &amp;&amp; player.get_align().toInt() != 2) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.get_align().toInt() != Constant.ALIGNEMENT_NEUTRE &amp;&amp; !replace) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.get_align().toInt() == 0 || player.get_align().toInt() == 3) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.get_align().toInt() == 1 || player.get_align().toInt() == 2 || player.get_align().toInt() == 3) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.get_align().toInt() &gt; 0) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.hasSpell(364)) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.isAway()) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (player.isOnline()) SocketManager.GAME_SEND_STATS_PACKET(player)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (pts &lt; 1) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (ptsTotal &lt; 0) ptsTotal = 0</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (ptsTotal &gt; 50000) ptsTotal = 50000</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (q == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (qp == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (qp.isFinish) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (questt == null || !questt.isFinish) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (rK &lt; 0) rK = 0</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (t == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (target!!.getFight() == null) SocketManager.GAME_SEND_ALTER_GM_PACKET(player.getCurMap(), player)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (target.getCurPdv() + valeur &gt; target.getMaxPdv()) valeur = target.getMaxPdv() - target.getCurPdv()</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (tuto == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (victime == null || victime == player) continue</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (victime.getAccount().currentIp.compareTo(player.getAccount().currentIp) == 0) continue</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if (victime.get_align().toInt() == player.get_align().toInt() || victime.get_align().toInt() == 0 || victime.get_align().toInt() == 3 || !victime.is_showWings()) continue</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if(client == null) return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if(feature.gladiatrool.GladiaRuntime.choose(player,newCacID))return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if(feature.gladiatrool.GladiaRuntime.enter(player,newMapID,newCellID,ObjetNeed,MapNeed))return true</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if(obj != null) player.removeItem(obj!!.getGuid(), player.getNbItemTemplate(10085), true, true)</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if(player.restriction!!.aggros.containsKey(victime.getAccount().currentIp)) continue</ID>
+    <ID>EmptyElseBlock:Action.kt$Action$if(slave != null &amp;&amp; slave.usesHeroWorldFollowing())continue</ID>
+    <ID>EmptyElseBlock:Fight.kt$Fight$if (drops.length &gt; 0) drops += ","</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime$if (c == null) throw IllegalStateException("Confirmed quest states not initialized")</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (!m.isDead() || m.hasLeft()) return</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (current &gt; 0 &amp;&amp; (r.initialBelts[f] ?: emptyMap()).getOrDefault(p.getId(), 0) == current) e.onlyBeltTemplate = current</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (fight == null) return ""</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (o.id == id) return o</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (o.kind == Kind.SEARCH) searches.add(o)</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (p == null || p.isOnMount()) return 0</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (pos != Constant.ITEM_POS_CEINTURE || belt != 0 || item.quantity != 1 || item.template.getType() != 10) return 0</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (r == null || !actor(p)) return</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (r == null || ESCORT_HIDDEN.contains(p)) return ""</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (r == null) return</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (s.progress.getOrDefault(o.id, 0L) &gt;= o.quantity) continue</ID>
+    <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (state.progress.getOrDefault(o.id, 0L) &gt;= o.quantity) continue</ID>
+    <ID>EmptyElseBlock:GameCase.kt$GameCase$if (!this.`object`!!.isInteractive) return</ID>
+    <ID>EmptyElseBlock:GameCase.kt$GameCase$if (!this.getObject()!!.isInteractive) return</ID>
+    <ID>EmptyElseBlock:GameCase.kt$GameCase$if (this.`object`!!.state != JobConstant.IOBJECT_STATE_FULL) return</ID>
+    <ID>EmptyElseBlock:GameCase.kt$GameCase$if (this.getObject()!!.state != JobConstant.IOBJECT_STATE_FULL) return</ID>
+    <ID>EmptyElseBlock:GameCase.kt$GameCase$if(this._fighters != null) for (fighter in this._fighters!!) return fighter</ID>
+    <ID>EmptyElseBlock:GameCase.kt$GameCase${}</ID>
+    <ID>EmptyElseBlock:GameClient.kt$GameClient$if(!allowed||expected.put(pos,id)!=null)throw IllegalArgumentException()</ID>
+    <ID>EmptyElseBlock:GameClient.kt$GameClient$if(entry.isEmpty())continue</ID>
+    <ID>EmptyElseBlock:GameClient.kt$GameClient$if(heroQuestClient)feature.heroes.HeroQuestSync.replay(this.player!!,packet)</ID>
+    <ID>EmptyElseBlock:GameClient.kt$GameClient$if(heroQuestClient)feature.heroes.HeroTeamProtocol.receive(this.player!!,packet)</ID>
+    <ID>EmptyElseBlock:GameObject.kt$GameObject.Companion${ }</ID>
+    <ID>EmptyElseBlock:HdvSaleRuntime.kt$HdvSaleRuntime$if (committed) notifySale(buyer, p!!)</ID>
+    <ID>EmptyElseBlock:HdvSaleRuntime.kt$HdvSaleRuntime$if (committed) notifySale(buyer, p)</ID>
+    <ID>EmptyElseBlock:HdvSaleRuntime.kt$HdvSaleRuntime$if (p.seller != null) BLOCKED_BANKS.remove(p.seller!!.id)</ID>
+    <ID>EmptyElseBlock:HeroTeamActions.kt$HeroTeamActions$if (GRANTS.size &gt;= 256) return result(p, "refused", "Demasiados planes pendientes")</ID>
+    <ID>EmptyElseBlock:HeroTeamActions.kt$HeroTeamActions$if (old.getSlaves() != null) old.getSlaves().remove(p)</ID>
+    <ID>EmptyElseBlock:HeroTeamProtocol.kt$HeroTeamProtocol$if (now - READS.getOrDefault(p, 0L) &lt; 400) return</ID>
+    <ID>EmptyElseBlock:JobAction.kt$JobAction.Companion${ }</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if (lvl &lt; 10) return 2</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if (lvl &lt; 10) return 50</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if (lvl &lt; 120) return 30</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if (lvl &lt; 160) return 40</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if (lvl &lt; 200) return 50</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if (lvl &lt; 40) return 10</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if (lvl &lt; 80) return 20</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if (lvl == 100) return 9</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if (nbr &lt;= getTotalCaseByJobLevel(lvl) - 2) return 100</ID>
+    <ID>EmptyElseBlock:JobConstant.kt$JobConstant$if(lvl == 100) return 99</ID>
+    <ID>EmptyElseBlock:Minotoror.kt$Minotoror$if (!map.getCase(cellId.toInt())!!.isWalkable(false)) // Ella es déjé cerrado. return</ID>
+    <ID>EmptyElseBlock:Minotoror.kt$Minotoror$if (map.getCase(cellId.toInt())!!.isWalkable(false)) // Ella es déjé abierta return</ID>
+    <ID>EmptyElseBlock:Minotoror.kt$Minotoror$if((demiId != (-1).toShort() &amp;&amp; map == demiId) || (momiId != (-1).toShort() &amp;&amp; map == momiId)) return chooseRandomMap()</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (!j.isMagging() || !j.isCraft() || j.player !== p || !DemonisJobs.atWorkshop(p, j.getId()) || j.isRepeat) throw IllegalArgumentException("Taller no disponible o serie nativa activa.")</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (!s.matches("[0-9]{1,15}".toRegex())) throw IllegalArgumentException("Identificador inválido.")</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (after == null) for (b in p.getAccount().bank) if (b.guid == id) { after = b; break }</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (j == null) continue</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (now - s.read &lt; 250000000L) return</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (out.isNotEmpty()) out.append(';')</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (replay != null) SocketManager.send(p, replay)</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (s == null || !s.objects.contains(`object`)) return false</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (s == null) { j.addXp(p, xp); return }</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (s.player !== p || s.job !== j) throw IllegalStateException("FM XP owner changed")</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (seq == s.seq) { val replay = s.reply; if (replay != null) SocketManager.send(p, replay); return }</ID>
+    <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (stage.xp &gt; 0) { stage.job!!.addXp(p, stage.xp); SocketManager.GAME_SEND_JX_PACKET(p, ArrayList(Collections.singleton(stage.job!!))) }</ID>
+    <ID>EmptyElseBlock:Monster.kt$Monster${ }</ID>
+    <ID>EmptyElseBlock:Player.kt$Player$if (grade==null) throw IllegalStateException("Kit Gladiatrool no cargado")</ID>
+    <ID>EmptyElseBlock:QuestCatalog.kt$QuestCatalog$if (!steps.add(step.id)) throw IllegalArgumentException("Duplicate stage ID")</ID>
+    <ID>EmptyElseBlock:QuestCatalog.kt$QuestCatalog$if (enemy.monster &lt;= 0 || enemy.level &lt;= 0 || enemy.quantity &lt; 1 || enemy.quantity &gt; 8 || !monsters.add(enemy.monster)) throw IllegalArgumentException("Invalid mapped enemy")</ID>
+    <ID>EmptyElseBlock:QuestCatalog.kt$QuestCatalog.Companion$if (id == null || id &lt;= 0) throw IllegalStateException("Reference ID has no approved mapping")</ID>
+    <ID>EmptyElseBlock:QuestCompanionProfile.kt$QuestCompanionProfile$if (id &lt; 0) throw IllegalArgumentException("Invalid characteristic")</ID>
+    <ID>EmptyElseBlock:QuestCompanionProfile.kt$QuestCompanionProfile$if (level &gt;= threshold) selected = grade</ID>
+    <ID>EmptyElseBlock:QuestCompanionSpells.kt$QuestCompanionSpells$if (a.duration &gt; 0 &amp;&amp; a.effect == 138 &amp;&amp; rank.maxStack &gt; 0) { val previous = ArrayList&lt;Effect&gt;(); for (e in target.fightBuff) if (e.getSpell() == id &amp;&amp; e.caster === c &amp;&amp; e.effectID == a.effect) previous.add(e); while (previous.size &gt;= rank.maxStack) target.fightBuff.remove(previous.removeAt(0)) }</ID>
+    <ID>EmptyElseBlock:QuestCompanionSpells.kt$QuestCompanionSpells$if (count &gt; 0) QuestCompanionSupport.shieldLevelPercent(fight, c, c, 100 * count, 2, id)</ID>
+    <ID>EmptyElseBlock:QuestCriteria.kt$QuestCriteria.Parser$if (!take(')')) throw invalid()</ID>
+    <ID>EmptyElseBlock:QuestEscorts.kt$QuestEscorts$if (!r.acquiredItem &amp;&amp; !r.capturedDrop) t.takeItems.put(r.item, 1L)</ID>
+    <ID>EmptyElseBlock:QuestEscorts.kt$QuestEscorts$if (!r.startsWithQuest) { t.state.progress.put(r.startObjective, 1L); t.state.lastActions.put(r.startObjective, now) }</ID>
+    <ID>EmptyElseBlock:QuestEscorts.kt$QuestEscorts$if (item &lt;= 0) continue</ID>
+    <ID>EmptyElseBlock:QuestEscorts.kt$QuestEscorts$if (o.id == r.startObjective) begin = i</ID>
+    <ID>EmptyElseBlock:QuestEscorts.kt$QuestEscorts$if (o.id == r.startObjective) remove = true</ID>
+    <ID>EmptyElseBlock:QuestEscorts.kt$QuestEscorts$if (remove) { t.state.progress.remove(o.id); t.state.lastActions.remove(o.id) }</ID>
+    <ID>EmptyElseBlock:QuestEventCapture.kt$QuestEventCapture$if (s == null || s.quest &lt;= 0 || s.cycle &lt;= 0) throw IllegalArgumentException("Invalid confirmed state")</ID>
+    <ID>EmptyElseBlock:QuestFlow.kt$QuestFlow$if (o.npc &lt;= 0 || route.key != o.npc &amp;&amp; !o.alternativeRecipients.containsKey(route.key)) throw IllegalArgumentException("Unbound recipient criterion")</ID>
+    <ID>EmptyElseBlock:QuestFlow.kt$QuestFlow$if (o.rememberRecipient) t.state.dialogueChoices.put(o.id, event.npc)</ID>
+    <ID>EmptyElseBlock:QuestFlow.kt$QuestFlow$if (o.schedulesAppointment) t.state.appointmentHour = event.appointmentHour</ID>
+    <ID>EmptyElseBlock:QuestFlow.kt$QuestFlow$if (route.key != d.startNpc &amp;&amp; !d.alternativeStarts.containsKey(route.key)) throw IllegalArgumentException("Unbound start criterion")</ID>
+    <ID>EmptyElseBlock:QuestNativeBridge.kt$QuestNativeBridge$if (!q.next()) throw IllegalStateException("Character missing")</ID>
+    <ID>EmptyElseBlock:QuestNativeBridge.kt$QuestNativeBridge.Companion$if (text == null) throw IllegalStateException("Null inventory")</ID>
+    <ID>EmptyElseBlock:QuestNativeFacts.kt$QuestNativeFacts$if (op == '!') return !active</ID>
+    <ID>EmptyElseBlock:QuestNativeFacts.kt$QuestNativeFacts$if (op == '&lt;') return !done</ID>
+    <ID>EmptyElseBlock:QuestNativeFacts.kt$QuestNativeFacts$if (op == '=') return active</ID>
+    <ID>EmptyElseBlock:QuestNativeFacts.kt$QuestNativeFacts$if (op == '&gt;') return done</ID>
+    <ID>EmptyElseBlock:QuestNativeFacts.kt$QuestNativeFacts$if (op == 'E') return equipped</ID>
+    <ID>EmptyElseBlock:QuestNativeFacts.kt$QuestNativeFacts.Companion$if (op == '!') return !result</ID>
+    <ID>EmptyElseBlock:QuestNativeFacts.kt$QuestNativeFacts.Companion$if (op == '=') return result</ID>
+    <ID>EmptyElseBlock:QuestOutbox.kt$QuestOutbox$if (!same(pending, read(file))) throw IOException("Conflicting Frigost event identity")</ID>
+    <ID>EmptyElseBlock:QuestOutbox.kt$QuestOutbox$if (!same(pending, read(file))) throw IOException("Conflicting Frigost temporary event: " + temp.fileName)</ID>
+    <ID>EmptyElseBlock:Reboot.kt$Reboot.Companion${ }</ID>
+    <ID>EmptyFunctionBlock:AbstractLang.kt$AbstractLang${ }</ID>
+    <ID>EmptyFunctionBlock:AnimationData.kt$AnimationData${ }</ID>
+    <ID>EmptyFunctionBlock:AreaData.kt$AreaData${ }</ID>
+    <ID>EmptyFunctionBlock:BanIpData.kt$BanIpData${ }</ID>
+    <ID>EmptyFunctionBlock:BankData.kt$BankData${ }</ID>
+    <ID>EmptyFunctionBlock:BuffOnHitEffect.kt$BuffOnHitEffect${ }</ID>
+    <ID>EmptyFunctionBlock:ChallengeData.kt$ChallengeData${ }</ID>
+    <ID>EmptyFunctionBlock:ClasseData.kt$ClasseData${ }</ID>
+    <ID>EmptyFunctionBlock:CollectorData.kt$CollectorData${ }</ID>
+    <ID>EmptyFunctionBlock:CraftData.kt$CraftData${ }</ID>
+    <ID>EmptyFunctionBlock:DropData.kt$DropData${ }</ID>
+    <ID>EmptyFunctionBlock:DungeonData.kt$DungeonData${ }</ID>
+    <ID>EmptyFunctionBlock:Effect.kt$Effect${ }</ID>
+    <ID>EmptyFunctionBlock:EndFightActionData.kt$EndFightActionData${ }</ID>
+    <ID>EmptyFunctionBlock:EventData.kt$EventData${ }</ID>
+    <ID>EmptyFunctionBlock:EventFindMe.kt$EventFindMe${ }</ID>
+    <ID>EmptyFunctionBlock:ExperienceData.kt$ExperienceData${ }</ID>
+    <ID>EmptyFunctionBlock:ExtraMonsterData.kt$ExtraMonsterData${ }</ID>
+    <ID>EmptyFunctionBlock:Fight.kt$Fight${ }</ID>
+    <ID>EmptyFunctionBlock:FullMorphData.kt$FullMorphData${ }</ID>
+    <ID>EmptyFunctionBlock:GameClient.kt$GameClient${ }</ID>
+    <ID>EmptyFunctionBlock:GameClient.kt$GameClient${}</ID>
+    <ID>EmptyFunctionBlock:GameHandler.kt$GameHandler${ }</ID>
+    <ID>EmptyFunctionBlock:GangsterData.kt$GangsterData${ }</ID>
+    <ID>EmptyFunctionBlock:GiftData.kt$GiftData${ }</ID>
+    <ID>EmptyFunctionBlock:GuildMemberData.kt$GuildMemberData${ }</ID>
+    <ID>EmptyFunctionBlock:HdvData.kt$HdvData${ }</ID>
+    <ID>EmptyFunctionBlock:HdvObjectData.kt$HdvObjectData${ }</ID>
+    <ID>EmptyFunctionBlock:HeroicMobsGroups.kt$HeroicMobsGroups${ }</ID>
+    <ID>EmptyFunctionBlock:HouseData.kt$HouseData${ }</ID>
+    <ID>EmptyFunctionBlock:InteractiveDoorData.kt$InteractiveDoorData${ }</ID>
+    <ID>EmptyFunctionBlock:InteractiveObjectData.kt$InteractiveObjectData${ }</ID>
+    <ID>EmptyFunctionBlock:JobData.kt$JobData${ }</ID>
+    <ID>EmptyFunctionBlock:MapData.kt$MapData${ }</ID>
+    <ID>EmptyFunctionBlock:ModernClassRegistryData.kt$ModernClassRegistryData${ }</ID>
+    <ID>EmptyFunctionBlock:ModernSpellLegacyBridgeData.kt$ModernSpellLegacyBridgeData${ }</ID>
+    <ID>EmptyFunctionBlock:ModernSpellRankData.kt$ModernSpellRankData${ }</ID>
+    <ID>EmptyFunctionBlock:ModernSpellSourceData.kt$ModernSpellSourceData${ }</ID>
+    <ID>EmptyFunctionBlock:MonsterData.kt$MonsterData${ }</ID>
+    <ID>EmptyFunctionBlock:MountParkData.kt$MountParkData${ }</ID>
+    <ID>EmptyFunctionBlock:NpcAnswerData.kt$NpcAnswerData${ }</ID>
+    <ID>EmptyFunctionBlock:NpcData.kt$NpcData${ }</ID>
+    <ID>EmptyFunctionBlock:NpcQuestionData.kt$NpcQuestionData${ }</ID>
+    <ID>EmptyFunctionBlock:NpcTemplateData.kt$NpcTemplateData${ }</ID>
+    <ID>EmptyFunctionBlock:ObjectActionData.kt$ObjectActionData${ }</ID>
+    <ID>EmptyFunctionBlock:ObjectSetData.kt$ObjectSetData${ }</ID>
+    <ID>EmptyFunctionBlock:ObjectTemplateData.kt$ObjectTemplateData${ }</ID>
+    <ID>EmptyFunctionBlock:ObvejivanData.kt$ObvejivanData${ }</ID>
+    <ID>EmptyFunctionBlock:PetData.kt$PetData${ }</ID>
+    <ID>EmptyFunctionBlock:PetTemplateData.kt$PetTemplateData${ }</ID>
+    <ID>EmptyFunctionBlock:PlayerData.kt$PlayerData${}</ID>
+    <ID>EmptyFunctionBlock:PrismData.kt$PrismData${ }</ID>
+    <ID>EmptyFunctionBlock:QuestData.kt$QuestData${ }</ID>
+    <ID>EmptyFunctionBlock:QuestObjectiveData.kt$QuestObjectiveData${ }</ID>
+    <ID>EmptyFunctionBlock:QuestPlayerData.kt$QuestPlayerData${ }</ID>
+    <ID>EmptyFunctionBlock:QuestStepData.kt$QuestStepData${ }</ID>
+    <ID>EmptyFunctionBlock:QuickSetsData.kt$QuickSetsData${ }</ID>
+    <ID>EmptyFunctionBlock:ScriptedCellData.kt$ScriptedCellData${ }</ID>
+    <ID>EmptyFunctionBlock:ServerData.kt$ServerData${ }</ID>
+    <ID>EmptyFunctionBlock:SpellData.kt$SpellData${ }</ID>
+    <ID>EmptyFunctionBlock:SpellEffectData.kt$SpellEffectData${ }</ID>
+    <ID>EmptyFunctionBlock:SpellGradeData.kt$SpellGradeData${ }</ID>
+    <ID>EmptyFunctionBlock:SubAreaData.kt$SubAreaData${ }</ID>
+    <ID>EmptyFunctionBlock:TitleData.kt$TitleData${ }</ID>
+    <ID>EmptyFunctionBlock:TriggerSpellEffectData.kt$TriggerSpellEffectData${ }</ID>
+    <ID>EmptyFunctionBlock:TrunkData.kt$TrunkData${ }</ID>
+    <ID>EmptyFunctionBlock:TutorialData.kt$TutorialData${ }</ID>
+    <ID>EmptyFunctionBlock:World.kt$World${ }</ID>
+    <ID>EmptyFunctionBlock:ZaapData.kt$ZaapData${ }</ID>
+    <ID>EmptyFunctionBlock:ZaapiData.kt$ZaapiData${ }</ID>
+    <ID>EmptyIfBlock:Action.kt$Action${ }</ID>
+    <ID>EmptyIfBlock:Challenge.kt$Challenge${ }</ID>
+    <ID>EmptyIfBlock:CommandPlayer.kt$CommandPlayer.Companion${ }</ID>
+    <ID>EmptyIfBlock:Fight.kt$Fight${ }</ID>
+    <ID>EmptyIfBlock:Fighter.kt$Fighter${ }</ID>
+    <ID>EmptyIfBlock:GameClient.kt$GameClient${ }</ID>
+    <ID>EmptyIfBlock:JobAction.kt$JobAction.Companion${ }</ID>
+    <ID>EmptyIfBlock:Monster.kt$Monster${}</ID>
+    <ID>EmptyIfBlock:Mount.kt$Mount${ }</ID>
+    <ID>EmptyIfBlock:NpcTemplate.kt$NpcTemplate${ }</ID>
+    <ID>EmptyIfBlock:Player.kt$Player${}</ID>
+    <ID>EmptyIfBlock:Stats.kt$Stats${ }</ID>
+    <ID>EmptySecondaryConstructor:Monster.kt$Monster.MobGroup${}</ID>
+    <ID>EmptySecondaryConstructor:Player.kt$Player${}</ID>
+    <ID>EmptyWhileBlock:HdvSaleStore.kt$HdvSaleStore${}</ID>
+    <ID>ExplicitItLambdaParameter:WorldNavigation.kt$WorldNavigation${ it: EdgeExit -&gt; it.direction }</ID>
+    <ID>ExplicitItLambdaParameter:WorldNavigation.kt$WorldNavigation${ it: EdgeExit -&gt; it.sourceCell }</ID>
+    <ID>ExplicitItLambdaParameter:WorldNavigation.kt$WorldNavigation${ it: ScoredTransition -&gt; it.distance }</ID>
+    <ID>ExplicitItLambdaParameter:WorldNavigation.kt$WorldNavigation${ it: Transition -&gt; it.sourceCell }</ID>
+    <ID>ForbiddenComment:GameClient.kt$GameClient$//FIXME: Anti trampa engine speedhack</ID>
+    <ID>ForbiddenComment:HouseManager.kt$HouseManager$//FIXME: cambio the paquete (Im)</ID>
+    <ID>ForbiddenComment:JobAction.kt$JobAction$//FIXME: no e recrée un objeto para el empiler después</ID>
+    <ID>ForbiddenComment:Monster.kt$Monster$//TODO: Quitar todas los errores</ID>
+    <ID>ForbiddenComment:Player.kt$Player$//FIXME:?</ID>
+    <ID>ForbiddenComment:Player.kt$Player$//TODO: Elimina se te función.</ID>
+    <ID>ForbiddenComment:SocketManager.kt$SocketManager.Companion$//TODO: Abono Osef en Privado, pero se puede poner el VIP TIME a la posición</ID>
+    <ID>FunctionOnlyReturningConstant:EliotropeRuntimeCatalog.kt$EliotropeRuntimeCatalog$@JvmStatic fun guardedCount(): Int</ID>
+    <ID>FunctionOnlyReturningConstant:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$@JvmStatic fun guardedCount(): Int</ID>
+    <ID>FunctionOnlyReturningConstant:HuppermageRuntimeCatalog.kt$HuppermageRuntimeCatalog$@JvmStatic fun guardedCount(): Int</ID>
+    <ID>FunctionOnlyReturningConstant:OuginakRuntimeCatalog.kt$OuginakRuntimeCatalog$@JvmStatic fun guardedCount(): Int</ID>
+    <ID>FunctionOnlyReturningConstant:Player.kt$Player$fun isAway(): Boolean</ID>
+    <ID>FunctionOnlyReturningConstant:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$@JvmStatic fun isRoublardiseOccupancyAllowed(casterId: Int, targetId: Int?): Boolean</ID>
+    <ID>FunctionOnlyReturningConstant:World.kt$World$fun getItemSetNumber(): Int</ID>
+    <ID>ImplicitDefaultLocale:HeroTeamActions.kt$HeroTeamActions$String.format("%02x", v)</ID>
+    <ID>InstanceOfCheckForException:AchievementEngine.kt$AchievementEngine$e is SQLException</ID>
+    <ID>InstanceOfCheckForException:MountData.kt$MountData$e is SQLException</ID>
+    <ID>LoopWithTooManyJumpStatements:AbstractNeedSpell.kt$AbstractNeedSpell.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Account.kt$Account$for</ID>
+    <ID>LoopWithTooManyJumpStatements:AccountWebData.kt$AccountWebData$while</ID>
+    <ID>LoopWithTooManyJumpStatements:AchievementEngine.kt$AchievementEngine$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Action.kt$Action$for</ID>
+    <ID>LoopWithTooManyJumpStatements:AstarPathfinding.kt$AstarPathfinding$for</ID>
+    <ID>LoopWithTooManyJumpStatements:AutoHdvManager.kt$AutoHdvManager$for</ID>
+    <ID>LoopWithTooManyJumpStatements:AutopilotManager.kt$AutopilotManager$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Bandit.kt$Bandit$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Challenge.kt$Challenge$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Collector.kt$Collector$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Collector.kt$Collector.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:CommandAdmin.kt$CommandAdmin$for</ID>
+    <ID>LoopWithTooManyJumpStatements:CommandPlayer.kt$CommandPlayer.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ConditionParser.kt$ConditionParser.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:CraftSecure.kt$CraftSecure$for</ID>
+    <ID>LoopWithTooManyJumpStatements:DiscordBot.kt$DiscordBot$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Effect.kt$Effect$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Effect.kt$Effect.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:EliotropePortalEffects.kt$EliotropePortalEffects$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Fight.kt$Fight$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Fighter.kt$Fighter$while</ID>
+    <ID>LoopWithTooManyJumpStatements:ForgelancePortalRuntime.kt$ForgelancePortalRuntime$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Formulas.kt$Formulas.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:FrigostTriggeredSpellRuntime.kt$FrigostTriggeredSpellRuntime$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Function.kt$Function$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Function.kt$Function$while</ID>
+    <ID>LoopWithTooManyJumpStatements:Function.kt$Function.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GameCase.kt$GameCase.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GameClient.kt$GameClient$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GameMap.kt$GameMap$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GameMap.kt$GameMap$while</ID>
+    <ID>LoopWithTooManyJumpStatements:GameObject.kt$GameObject$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GameObject.kt$GameObject.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GladiaPolicy.kt$GladiaPolicy$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GladiaRaval.kt$GladiaRaval$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GladiaShop.kt$GladiaShop$for</ID>
+    <ID>LoopWithTooManyJumpStatements:HdvObjectData.kt$HdvObjectData$while</ID>
+    <ID>LoopWithTooManyJumpStatements:HuppermagePortalEffects.kt$HuppermagePortalEffects$for</ID>
+    <ID>LoopWithTooManyJumpStatements:HuppermagePortalRuntime.kt$HuppermagePortalRuntime$for</ID>
+    <ID>LoopWithTooManyJumpStatements:HuppermageRuntimeCatalog.kt$HuppermageRuntimeCatalog$for</ID>
+    <ID>LoopWithTooManyJumpStatements:IA12.kt$IA12$while</ID>
+    <ID>LoopWithTooManyJumpStatements:InteractiveDoor.kt$InteractiveDoor$for</ID>
+    <ID>LoopWithTooManyJumpStatements:JobAction.kt$JobAction.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:MagingIngredientPolicy.kt$MagingIngredientPolicy$for</ID>
+    <ID>LoopWithTooManyJumpStatements:MapData.kt$MapData$while</ID>
+    <ID>LoopWithTooManyJumpStatements:ModernDiagonalMovement.kt$ModernDiagonalMovement$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Monster.kt$Monster.MobGrade$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Monster.kt$Monster.MobGroup$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Mount.kt$Mount$for</ID>
+    <ID>LoopWithTooManyJumpStatements:MountParkData.kt$MountParkData$while</ID>
+    <ID>LoopWithTooManyJumpStatements:NpcData.kt$NpcData$while</ID>
+    <ID>LoopWithTooManyJumpStatements:NpcQuestion.kt$NpcQuestion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:NpcTemplateData.kt$NpcTemplateData$while</ID>
+    <ID>LoopWithTooManyJumpStatements:ObjectAction.kt$ObjectAction$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ObjectData.kt$ObjectData$while</ID>
+    <ID>LoopWithTooManyJumpStatements:ObjectTemplate.kt$ObjectTemplate$for</ID>
+    <ID>LoopWithTooManyJumpStatements:OuginakPortalRuntime.kt$OuginakPortalRuntime$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PathFinding.kt$PathFinding.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PathFinding.kt$PathFinding.Companion$while</ID>
+    <ID>LoopWithTooManyJumpStatements:Player.kt$Player$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerData.kt$PlayerData$while</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerExchange.kt$PlayerExchange$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerExchange.kt$PlayerExchange.NpcExchange$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerExchange.kt$PlayerExchange.NpcExchangePets$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerExchange.kt$PlayerExchange.NpcExchangeSellItem$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Quest.kt$Quest$for</ID>
+    <ID>LoopWithTooManyJumpStatements:QuestCompanionSpells.kt$QuestCompanionSpells$for</ID>
+    <ID>LoopWithTooManyJumpStatements:QuestCompanionSupport.kt$QuestCompanionSupport$for</ID>
+    <ID>LoopWithTooManyJumpStatements:QuestEventCapture.kt$QuestEventCapture$for</ID>
+    <ID>LoopWithTooManyJumpStatements:QuestFlow.kt$QuestFlow$for</ID>
+    <ID>LoopWithTooManyJumpStatements:QuestOutbox.kt$QuestOutbox$for</ID>
+    <ID>LoopWithTooManyJumpStatements:RoublabotSpellGrade.kt$RoublabotSpellGrade$for</ID>
+    <ID>LoopWithTooManyJumpStatements:RoublardBombManager.kt$RoublardBombManager$for</ID>
+    <ID>LoopWithTooManyJumpStatements:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ScriptedCellData.kt$ScriptedCellData$while</ID>
+    <ID>LoopWithTooManyJumpStatements:SmartLootEngine.kt$SmartLootEngine$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SocketManager.kt$SocketManager.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SpellGrade.kt$SpellGrade$for</ID>
+    <ID>LoopWithTooManyJumpStatements:StarPersistenceManager.kt$StarPersistenceManager$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SteamerPortalOffense.kt$SteamerPortalOffense$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SteamerPortalSupport.kt$SteamerPortalSupport$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SteamerTurretManager.kt$SteamerTurretManager$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SteamerTurretSpellGrade.kt$SteamerTurretSpellGrade.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:TenguGivrefouxMechanic.kt$TenguGivrefouxMechanic$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Trunk.kt$Trunk$for</ID>
+    <ID>LoopWithTooManyJumpStatements:World.kt$World$for</ID>
+    <ID>LoopWithTooManyJumpStatements:World.kt$World$while</ID>
+    <ID>LoopWithTooManyJumpStatements:WorldBotManager.kt$WorldBotManager$for</ID>
+    <ID>LoopWithTooManyJumpStatements:WorldBotManager.kt$WorldBotManager$while</ID>
+    <ID>LoopWithTooManyJumpStatements:WorldNavigation.kt$WorldNavigation$for</ID>
+    <ID>LoopWithTooManyJumpStatements:WorldNavigation.kt$WorldNavigation$while</ID>
+    <ID>LoopWithTooManyJumpStatements:ZobalMaskManager.kt$ZobalMaskManager$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ZobalPortalOffense.kt$ZobalPortalOffense$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ZobalPortalSupport.kt$ZobalPortalSupport$for</ID>
+    <ID>MayBeConst:AutoHdvManager.kt$AutoHdvManager.Companion$@JvmField val SYSTEM_MOUNT_OWNER = 0</ID>
+    <ID>MayBeConst:DemonisJobs.kt$DemonisJobs$@JvmField val TOOLLESS = true</ID>
+    <ID>MayBeConst:GameClient.kt$GameClient.Companion$@JvmField val POLICY_FILE = "&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;" + "&lt;cross-domain-policy&gt;" + "&lt;site-control permitted-cross-domain-policies=\"all\"/&gt;" + "&lt;allow-access-from domain=\"*\" to-ports=\"*\" secure=\"false\"/&gt;" + "&lt;allow-http-request-headers-from domain=\"*\" headers=\"*\" secure=\"false\"/&gt;" + "&lt;/cross-domain-policy&gt;"</ID>
+    <ID>MayBeConst:Noel.kt$Noel$private val objectAddIn1 = "274,287,288,300,301,304,305,306,307,309,310,312,315,316,360,362,363,364,365,366,367,368,369,370,373,374,375,376,379,380,381,382,383,384,387,388,389,390,391,392,393,394,395,396,397,398,399,407,408,409,411,412,413,414,415,416,418,419,421,422,424,426,427,428,430,431,432,433,434,435,437,441,442,443,444,445,447,448,450,463,464,465,466,467,479,480,485,486,543,544,545,546,547,578,593,594,598,600,603,607,646,648,649,650,652,653,654,678,679,680,683,684,686,695,713,714,715,716,717,724,725,726,727,728,729,730,745,746,747,748,749,756,757,761,795,796,797,798,799,800,801,802,803,804,805,806,807,808,809,810,811,812,814,815,816,817,878,879,880,881,882,883,884,885,886,887,901,965,997,999,1022,1141,1142,1324,1325,1326,1327,1332,1336,1339,1344,1428,1455,1456,1457,1458,1515,1516,1517,1518,1526,1527,1528,1529,1531,1532,1533,1534,1535,1536,1537,1538,1568,1569,1570,1634,1652,1663,1664,1670,1672,1673,1675,1678,1679,1681,1685,1690,1709,1734,1736,1750,1754,1757,1759,1762,1772,1774,1776,1778,1779,1782,1784,1786,1788,1790,1794,1796,1799,1805,1807,1844,1846,1847,1849,1889,1891,1893,1894,1973,2056,2060,2150,2179,2187,2245,2249,2251,2252,2253,2254,2259,2264,2271,2273,2275,2278,2279,2281,2283,2285,2288,2290,2291,2292,2293,2300,2303,2304,2305,2306,2315,2316,2317,2318,2322,2323,2324,2325,2326,2327,2329,2331,2336,2365,2436,2451,2453,2460,2463,2464,2465,2467,2480,2483,2486,2487,2490,2495,2496,2497,2501,2502,2503,2509,2511,2512,2513,2514,2516,2554,2555,2557,2571,2573,2579,2583,2586,2588,2591,2594,2598,2599,2602,2605,2609,2610,2611,2613,2624,2642,2646,2647,2654,2659,2661,2664,2665,2673,2674,2675,3208,6671,6735,6736,6737,6739,6818,6841,6842,6843,6844,6845,6884,6897,6898,6899,6900,6902,6903,7222,7223,7224,7225,7258,7259,7260,7262,7263,7266,7267,7270,7271,7275,7279,7285,7287,7290,7301,7309,7310,7311,7312,7343,7369,7508,7509,7510,7511,7557,7651,7903,7904,7905,7906,7907,7908,7918,7924,7926,7927,8002,8050,8052,8053,8054,8055,8056,8057,8058,8059,8060,8061,8062,8063,8065,8066,8073,8082,8083,8084,8085,8087,8135,8138,8139,8141,8142,8143,8156,8157,8158,8249,8250,8251,8252,8307,8308,8309,8310,8311,8312,8313,8314,8315,8320,8342,8343,8344,8345,8346,8347,8348,8349,8350,8351,8352,8353,8354,8355,8390,8430,8435,8436,8437,8438,8439,8481,8482,8483,8484,8515,8520,8545,8546,8557,8570,8571,8621,8624,8625,8626,8680,8681,8682,8712,8729,8730,8732,8733,8734,8735,8744,8745,8746,8747,8748,8749,8750,8751,8752,8917,8971,8972,8975,8977,9077,9078,9079,9080,9081,9082,9083,9084,9085,9086,9087,9088,9247,9248,9249,9250,9251,9252,9254,9381,9382,9383,9622,9940,9941,9949,9950,9951,9952,9953,9954,9955,9999,10003,10382,10383,10384,10385,10386,10387,10388,10389,10390,10391,10392,10393,10394,10395,10396,10397,10398,10399,10400,10401,10402,10403,10404,10405,10407,7413,1635,361,10563"</ID>
+    <ID>MayBeConst:Noel.kt$Noel$private val objectAddIn2 = "291,308,313,350,438,439,446,481,487,602,651,750,842,843,844,845,846,847,848,918,1129,1610,1611,1612,1613,1614,1660,1682,1792,1801,1803,1853,1890,2241,2247,2248,2277,2287,2491,2528,2550,2551,2552,2578,2643,2644,6457,6458,6738,6740,7023,7024,7025,7026,7027,7028,7030,7032,7033,7035,7036,7059,7264,7268,7272,7273,7274,7277,7278,7281,7282,7283,7284,7291,7303,7308,7379,7380,7381,7382,7383,7384,7385,7393,7403,7404,7405,7406,7407,7408,7410,7411,7799,8159,8161,8321,8322,8323,8324,8327,8328,8356,8357,8358,8359,8360,8361,8362,8363,8369,8370,8371,8372,8373,8374,8375,8376,8385,8386,8388,8389,8391,8392,8393,8394,8397,8398,8399,8400,8401,8402,8407,8485,8486,8488,8489,8491,8492,8736,8737,8739,8740,8741,8753,8754,8755,8756,8762,8766,8767,8768,8769,8773,8774,8775,8778,8779,8780,8781,8782,8785,8799,8801,8916,9384,9385,9386,9387,9388,8335"</ID>
+    <ID>MayBeConst:Noel.kt$Noel$private val objectAddIn3 = "2411,2414,2416,2419,2422,2425,2428,2074,2409,2412,2415,2418,2421,2424,2427,2410,2413,2417,2420,2423,2426,2429,2438,2440,2441,2442,2443,2444,2445,2473,2474,2475,2476,2477,2478,2446,2447,2469,2470,2471,2472,2640,2641,2544,2545,2546,6449,7703,2530,2531,2532,7714,2485,2489,2498,6719,6720,6721,6722,6723,6724,6725,2075,2534,2535,2537,6731,6732,6750,6753,2077,6746,6748,6751,6754,6756,6758,6760,2076,6747,6749,6752,6755,6757,6759,6761,6766,6767,6769,6774,6775,6776,6778,6799,6804,6805,6807,6811,6812,6813,6908,6909,6910,6911,6912,6913,6914,6915,6916,6917,6918,6919,6920,6921,6922,6923,6924,6925,6961,6930,6931,6933,6934,6935,6957,6936,6940,6944,6948,6937,6942,6945,6950,6938,6943,6946,6949,6939,6941,6947,6951,6926,6927,6928,6929,6952,6953,6954,6955,6956,8129,8130,7106,7107,7108,7109,7110,7226,7230,7238,7242,7246,7250,7254,9004,7229,7233,7241,7245,7249,7253,7256,9030,7227,7231,7239,7243,7247,7251,7255,9028,7228,7232,7240,7244,7248,7252,7257,9029,969,970,971,7339,7340,7341,7342,7911,8003,8004,8005,8006,8007,8008,8009,8123,8124,8125,8126,8127,8128,8131,8132,8133,8134,8136,8108,8109,8110,8111,8112,8113,8114,8116,8117,8118,8119,8120,8121,8122,8213,8219,8225,8231,8237,8243,8214,8220,8226,8232,8238,8244,8215,8221,8227,8234,8239,8245,8218,8224,8230,8235,8242,8248,8216,8222,8228,8233,8240,8246,8217,8223,8229,8236,8241,8247,8336"</ID>
+    <ID>MayBeConst:Noel.kt$Noel$private val objectAddIn4 = "8337,840,929,1680,1694,2242,2562,2666,2667,2998,2999,7265,7269,7276,7280,7288,7292,7293,7294,7297,7298,7299,7300,7304,7305,7306,7370,8102,8731,8738,8771,8772,8776,8791,8792,8793,8800,8802,8803,8994,8995,9263,9389,9391"</ID>
+    <ID>MayBeConst:Noel.kt$Noel$private val objectAddIn5 = "9277,1892,1691,1696,2580,8339,12000"</ID>
+    <ID>MemberNameEqualsClassName:Main.kt$Main.Companion$@JvmStatic fun main(args: Array&lt;String&gt;)</ID>
+    <ID>MemberNameEqualsClassName:NameGenerator.kt$NameGenerator.Companion$@JvmField var nameGenerator = NameGenerator("names.txt")</ID>
+    <ID>MemberNameEqualsClassName:World.kt$World.Companion$@JvmField val world = World()</ID>
+    <ID>NewLineAtEndOfFile:JobConstant.kt$job.JobConstant.kt</ID>
+    <ID>PrintStackTrace:AbstractDAO.kt$AbstractDAO$e</ID>
+    <ID>PrintStackTrace:AbstractDAO.kt$AbstractDAO.PreparedStatementWrapper$e</ID>
+    <ID>PrintStackTrace:AbstractDAO.kt$AbstractDAO.Result$e</ID>
+    <ID>PrintStackTrace:Account.kt$Account$e</ID>
+    <ID>PrintStackTrace:Account.kt$Account$e1</ID>
+    <ID>PrintStackTrace:Action.kt$Action$e</ID>
+    <ID>PrintStackTrace:Action.kt$Action$e23</ID>
+    <ID>PrintStackTrace:AzuriomCommands.kt$AzuriomCommands$e</ID>
+    <ID>PrintStackTrace:Bandit.kt$Bandit$e</ID>
+    <ID>PrintStackTrace:Bandit.kt$Bandit.Companion$e</ID>
+    <ID>PrintStackTrace:Challenge.kt$Challenge$e</ID>
+    <ID>PrintStackTrace:Collector.kt$Collector$e</ID>
+    <ID>PrintStackTrace:CommandAdmin.kt$CommandAdmin$e</ID>
+    <ID>PrintStackTrace:CommandPlayer.kt$CommandPlayer.Companion$e</ID>
+    <ID>PrintStackTrace:ConditionParser.kt$ConditionParser.Companion$e</ID>
+    <ID>PrintStackTrace:CraftData.kt$CraftData$e</ID>
+    <ID>PrintStackTrace:CryptManager.kt$CryptManager$e</ID>
+    <ID>PrintStackTrace:Database.kt$Database$e</ID>
+    <ID>PrintStackTrace:DiscordBot.kt$DiscordBot$e</ID>
+    <ID>PrintStackTrace:DynamicsDatabase.kt$DynamicsDatabase$e</ID>
+    <ID>PrintStackTrace:Effect.kt$Effect$e</ID>
+    <ID>PrintStackTrace:Effect.kt$Effect$e1</ID>
+    <ID>PrintStackTrace:Effect.kt$Effect.Companion$e</ID>
+    <ID>PrintStackTrace:Encryptador.kt$Encryptador$e</ID>
+    <ID>PrintStackTrace:Event.kt$Event.Companion$e</ID>
+    <ID>PrintStackTrace:EventSmiley.kt$EventSmiley$e</ID>
+    <ID>PrintStackTrace:ExchangeClient.kt$ExchangeClient$e</ID>
+    <ID>PrintStackTrace:ExchangeHandler.kt$ExchangeHandler.Companion$e</ID>
+    <ID>PrintStackTrace:ExchangePacketHandler.kt$ExchangePacketHandler$e</ID>
+    <ID>PrintStackTrace:FeatureRuntime.kt$FeatureRuntime$e</ID>
+    <ID>PrintStackTrace:Fight.kt$Fight$e</ID>
+    <ID>PrintStackTrace:Formulas.kt$Formulas.Companion$e</ID>
+    <ID>PrintStackTrace:Function.kt$Function$e</ID>
+    <ID>PrintStackTrace:Function.kt$Function.Companion$e</ID>
+    <ID>PrintStackTrace:GameCase.kt$GameCase$e</ID>
+    <ID>PrintStackTrace:GameClient.kt$GameClient$e</ID>
+    <ID>PrintStackTrace:GameHandler.kt$GameHandler$e</ID>
+    <ID>PrintStackTrace:GameMap.kt$GameMap$e</ID>
+    <ID>PrintStackTrace:GameMap.kt$GameMap.Companion$e</ID>
+    <ID>PrintStackTrace:GameObject.kt$GameObject$e</ID>
+    <ID>PrintStackTrace:GuildData.kt$GuildData$e</ID>
+    <ID>PrintStackTrace:GuildMemberData.kt$GuildMemberData$e</ID>
+    <ID>PrintStackTrace:Hdv.kt$Hdv$e</ID>
+    <ID>PrintStackTrace:Hdv.kt$Hdv$ignored</ID>
+    <ID>PrintStackTrace:HdvLine.kt$HdvLine$e</ID>
+    <ID>PrintStackTrace:InteractiveDoor.kt$InteractiveDoor.Companion$e</ID>
+    <ID>PrintStackTrace:InteractiveDoor.kt$InteractiveDoor.Condition$e</ID>
+    <ID>PrintStackTrace:InteractiveObject.kt$InteractiveObject.Companion$e</ID>
+    <ID>PrintStackTrace:Job.kt$Job$e</ID>
+    <ID>PrintStackTrace:JobAction.kt$JobAction$e</ID>
+    <ID>PrintStackTrace:JobAction.kt$JobAction.Companion$e</ID>
+    <ID>PrintStackTrace:Logging.kt$Logging$e</ID>
+    <ID>PrintStackTrace:Main.kt$Main$e</ID>
+    <ID>PrintStackTrace:Monster.kt$Monster$e</ID>
+    <ID>PrintStackTrace:Monster.kt$Monster$e1</ID>
+    <ID>PrintStackTrace:Monster.kt$Monster.MobGrade$e</ID>
+    <ID>PrintStackTrace:Monster.kt$Monster.MobGroup$e</ID>
+    <ID>PrintStackTrace:Mount.kt$Mount$e</ID>
+    <ID>PrintStackTrace:NameGenerator.kt$NameGenerator$e</ID>
+    <ID>PrintStackTrace:NpcMovable.kt$NpcMovable$e</ID>
+    <ID>PrintStackTrace:NpcQuestion.kt$NpcQuestion$e</ID>
+    <ID>PrintStackTrace:NpcTemplate.kt$NpcTemplate$e</ID>
+    <ID>PrintStackTrace:ObjectAction.kt$ObjectAction$e</ID>
+    <ID>PrintStackTrace:ObjectSet.kt$ObjectSet$e</ID>
+    <ID>PrintStackTrace:ObjectTemplate.kt$ObjectTemplate$e</ID>
+    <ID>PrintStackTrace:PathFinding.kt$PathFinding.Companion$e</ID>
+    <ID>PrintStackTrace:PathFinding.kt$PathFinding.Companion$ignored</ID>
+    <ID>PrintStackTrace:PetEntry.kt$PetEntry$e</ID>
+    <ID>PrintStackTrace:Player.kt$Player$e</ID>
+    <ID>PrintStackTrace:Player.kt$Player$e1</ID>
+    <ID>PrintStackTrace:PlayerExchange.kt$PlayerExchange$e</ID>
+    <ID>PrintStackTrace:Quest.kt$Quest$e</ID>
+    <ID>PrintStackTrace:QuestObjectif.kt$QuestObjectif$e</ID>
+    <ID>PrintStackTrace:QuestPlayer.kt$QuestPlayer$e</ID>
+    <ID>PrintStackTrace:QuestPlayerData.kt$QuestPlayerData$e</ID>
+    <ID>PrintStackTrace:QuestStep.kt$QuestStep$e</ID>
+    <ID>PrintStackTrace:SitesDatabase.kt$SitesDatabase$e</ID>
+    <ID>PrintStackTrace:SocketManager.kt$SocketManager.Companion$e</ID>
+    <ID>PrintStackTrace:SoulStone.kt$SoulStone$e</ID>
+    <ID>PrintStackTrace:StaticsDatabase.kt$StaticsDatabase$e</ID>
+    <ID>PrintStackTrace:Tutorial.kt$Tutorial$e</ID>
+    <ID>PrintStackTrace:World.kt$World$e</ID>
+    <ID>PrintStackTrace:World.kt$World.Companion$e</ID>
+    <ID>PrintStackTrace:WorldSave.kt$WorldSave.Companion$exception</ID>
+    <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_AIR, *EFFECTS_ATTAK_EAU)</ID>
+    <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_DAMMAGE, *EFFECTS_ATTAK_NOELEM)</ID>
+    <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_MAGICAL, *EFFECTS_ATTAK_PHYSICAL)</ID>
+    <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_TEMP0, *EFFECTS_ATTAK_FEU)</ID>
+    <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_TERRE, *EFFECTS_ATTAK_NEUTRE)</ID>
+    <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_RETPM, *EFFECTS_RETPA)</ID>
+    <ID>SpreadOperator:GladiaLegacyShop.kt$GladiaLegacyShop$(*r.getString(1).javaSplit("|").toTypedArray())</ID>
+    <ID>SpreadOperator:HdvSaleStore.kt$HdvSaleStore$(*r.getString(2).javaSplit("|").toTypedArray())</ID>
+    <ID>SpreadOperator:HdvSaleStore.kt$HdvSaleStore$(p, *args)</ID>
+    <ID>SpreadOperator:HdvSaleStore.kt$HdvSaleStore$(p, *fields)</ID>
+    <ID>SpreadOperator:Player.kt$Player$(*java.util.regex.Pattern.compile(";").split(data))</ID>
+    <ID>SwallowedException:Account.kt$Account$e2: Exception</ID>
+    <ID>SwallowedException:AchievementPresentation.kt$AchievementPresentation$e: Exception</ID>
+    <ID>SwallowedException:Action.kt$Action$e: Exception</ID>
+    <ID>SwallowedException:AutoHdvManager.kt$AutoHdvManager$e: Exception</ID>
+    <ID>SwallowedException:AutoHdvRules.kt$AutoHdvRules$e: Exception</ID>
+    <ID>SwallowedException:AutoHdvRules.kt$AutoHdvRules$e: RuntimeException</ID>
+    <ID>SwallowedException:AutopilotManager.kt$AutopilotManager$e: RuntimeException</ID>
+    <ID>SwallowedException:AzuriomCommands.kt$AzuriomCommands.ClientSocket$e: Exception</ID>
+    <ID>SwallowedException:Classe.kt$Classe$e: Exception</ID>
+    <ID>SwallowedException:CommandAdmin.kt$CommandAdmin$E: Exception</ID>
+    <ID>SwallowedException:CommandAdmin.kt$CommandAdmin$e: Exception</ID>
+    <ID>SwallowedException:CommandAdmin.kt$CommandAdmin$invalid: RuntimeException</ID>
+    <ID>SwallowedException:CryptManager.kt$CryptManager.Companion$e: Exception</ID>
+    <ID>SwallowedException:DiscordBot.kt$DiscordBot$e: Exception</ID>
+    <ID>SwallowedException:Effect.kt$Effect$e: Exception</ID>
+    <ID>SwallowedException:EffectTrigger.kt$EffectTrigger$e: Exception</ID>
+    <ID>SwallowedException:ExchangeClient.kt$ExchangeClient$e: Exception</ID>
+    <ID>SwallowedException:Fight.kt$Fight$e: Exception</ID>
+    <ID>SwallowedException:FrigostQuestRuntime.kt$FrigostQuestRuntime$e: IllegalStateException</ID>
+    <ID>SwallowedException:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$unavailable: IllegalStateException</ID>
+    <ID>SwallowedException:Function.kt$Function$e: Exception</ID>
+    <ID>SwallowedException:GameClient.kt$GameClient$e: Exception</ID>
+    <ID>SwallowedException:GameClient.kt$GameClient$e: RuntimeException</ID>
+    <ID>SwallowedException:GameClient.kt$GameClient$error: IllegalArgumentException</ID>
+    <ID>SwallowedException:GameClient.kt$GameClient$error: RuntimeException</ID>
+    <ID>SwallowedException:GameMap.kt$GameMap$e: Exception</ID>
+    <ID>SwallowedException:GameMap.kt$GameMap$refusal: IllegalStateException</ID>
+    <ID>SwallowedException:GameObject.kt$GameObject$e: Exception</ID>
+    <ID>SwallowedException:GladiaOutcomes.kt$GladiaOutcomes$e: AtomicMoveNotSupportedException</ID>
+    <ID>SwallowedException:GladiaPolicy.kt$GladiaPolicy$e: IllegalStateException</ID>
+    <ID>SwallowedException:GladiaQuests.kt$GladiaQuests$e: RuntimeException</ID>
+    <ID>SwallowedException:HdvLine.kt$HdvLine$e: IndexOutOfBoundsException</ID>
+    <ID>SwallowedException:HdvMarketProtocol.kt$HdvMarketProtocol$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:HeroQuestSync.kt$HeroQuestSync$e: RuntimeException</ID>
+    <ID>SwallowedException:HeroTeamActions.kt$HeroTeamActions$error: Exception</ID>
+    <ID>SwallowedException:HeroTeamProtocol.kt$HeroTeamProtocol$error: Exception</ID>
+    <ID>SwallowedException:ItemRarity.kt$ItemRarity$invalid: RuntimeException</ID>
+    <ID>SwallowedException:JobAction.kt$JobAction$e: Exception</ID>
+    <ID>SwallowedException:JobAction.kt$JobAction.Companion$e: Exception</ID>
+    <ID>SwallowedException:ModernFmRuntime.kt$ModernFmRuntime$e: java.sql.SQLException</ID>
+    <ID>SwallowedException:ModernFmRuntime.kt$ModernFmRuntime$unavailable: java.sql.SQLException</ID>
+    <ID>SwallowedException:Monster.kt$Monster$e: Exception</ID>
+    <ID>SwallowedException:MountPark.kt$MountPark$e: Exception</ID>
+    <ID>SwallowedException:ObjectTemplate.kt$ObjectTemplate$e: Exception</ID>
+    <ID>SwallowedException:PetEntry.kt$PetEntry$e: Exception</ID>
+    <ID>SwallowedException:Player.kt$Player$e: Exception</ID>
+    <ID>SwallowedException:PlayerExchange.kt$PlayerExchange.NpcExchangeSellItem.Companion$overflow: ArithmeticException</ID>
+    <ID>SwallowedException:PubData.kt$PubData$e: Exception</ID>
+    <ID>SwallowedException:QuestNativeBridge.kt$QuestNativeBridge$delivery: RuntimeException</ID>
+    <ID>SwallowedException:QuestSouls.kt$QuestSouls$unsupported: IllegalArgumentException</ID>
+    <ID>SwallowedException:QuestTransactionStore.kt$QuestTransactionStore$failedRollback: SQLException</ID>
+    <ID>SwallowedException:SocketManager.kt$SocketManager.Companion$e: Exception</ID>
+    <ID>SwallowedException:Start.kt$Start.starting$e: Exception</ID>
+    <ID>SwallowedException:World.kt$World$e: Exception</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:GameClient.kt$GameClient$IllegalArgumentException()</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:HdvMarketProtocol.kt$HdvMarketProtocol$IllegalArgumentException()</ID>
+    <ID>ThrowsCount:AchievementCatalog.kt$AchievementCatalog$fun validate()</ID>
+    <ID>ThrowsCount:AchievementEngine.kt$AchievementEngine$@Throws(SQLException::class) fun accept(character: Int, account: Int, events: List&lt;Event&gt;): List&lt;Int&gt;</ID>
+    <ID>ThrowsCount:AchievementEngine.kt$AchievementEngine$@Throws(SQLException::class) fun credit(character: Int, account: Int, id: Int, expectedXp: Long, expectedKamas: Long, expectedLevel: Int): Boolean</ID>
+    <ID>ThrowsCount:AchievementPresentation.kt$AchievementPresentation$@JvmStatic fun ids(text: String?, max: Int): MutableList&lt;Int&gt;</ID>
+    <ID>ThrowsCount:AutoHdvRules.kt$AutoHdvRules$@JvmStatic fun loadCatalog(path: Path)</ID>
+    <ID>ThrowsCount:EliotropeRuntimeData.kt$EliotropeRuntimeData$private fun validate()</ID>
+    <ID>ThrowsCount:ForgelanceRuntimeData.kt$ForgelanceRuntimeData$private fun validate()</ID>
+    <ID>ThrowsCount:FrigostQuestRuntime.kt$FrigostQuestRuntime$private fun scope(p: Player, d: QuestCatalog.Dialogue)</ID>
+    <ID>ThrowsCount:GladiaEnemies.kt$GladiaEnemies.Companion$@JvmStatic @Throws(Exception::class) fun read(file: Path, spells: GladiaSpells, lookup: java.util.function.IntFunction&lt;Monster&gt;): GladiaEnemies</ID>
+    <ID>ThrowsCount:GladiaFinalShop.kt$GladiaFinalShop$@JvmStatic @Throws(Exception::class) fun grantCosmetic(c: Connection, state: GladiaState, tables: GladiaRewards.Tables, catalog: GladiaRewardCatalog, account: Int, server: Int, owner: Int, inventory: String, request: String, key: String, `object`: Long)</ID>
+    <ID>ThrowsCount:GladiaKarnage.kt$GladiaKarnage$private fun divisor(p: Properties, key: String, fallback: Int): Int</ID>
+    <ID>ThrowsCount:GladiaOutcomes.kt$GladiaOutcomes$@Throws(Exception::class) private fun read(file: Path): Outcome</ID>
+    <ID>ThrowsCount:GladiaOutcomes.kt$GladiaOutcomes.Outcome$fun validate()</ID>
+    <ID>ThrowsCount:GladiaPolicy.kt$GladiaPolicy$fun amount(key: String): Long</ID>
+    <ID>ThrowsCount:GladiaQuests.kt$GladiaQuests.Companion$@JvmStatic @Throws(Exception::class) fun read(file: Path, policy: GladiaPolicy): GladiaQuests</ID>
+    <ID>ThrowsCount:GladiaRoster.kt$GladiaRoster.Companion$@JvmStatic @Throws(Exception::class) fun read(file: Path): GladiaRoster</ID>
+    <ID>ThrowsCount:GladiaRuntime.kt$GladiaRuntime$@Throws(Exception::class) private fun claimFinal(p: Player, request: String, payload: String, revision: Long, key: String)</ID>
+    <ID>ThrowsCount:GladiaRuntime.kt$GladiaRuntime$@Throws(Exception::class) private fun claimKarnage(p: Player)</ID>
+    <ID>ThrowsCount:GladiaRuntime.kt$GladiaRuntime$@Throws(Exception::class) private fun claimLegacy(p: Player, answer: entity.npc.NpcAnswer)</ID>
+    <ID>ThrowsCount:GladiaRuntime.kt$GladiaRuntime$@Throws(Exception::class) private fun claimWallet(p: Player, request: String, payload: String, revision: Long, key: String)</ID>
+    <ID>ThrowsCount:GladiaRuntime.kt$GladiaRuntime.Companion$@JvmStatic @Throws(Exception::class) fun action(p: Player, request: String, payload: String, revision: Long, action: String, argument: String, slot: Int)</ID>
+    <ID>ThrowsCount:GladiaRuntime.kt$GladiaRuntime.Companion$@JvmStatic fun response(p: Player?, question: Int, answer: Int): Boolean</ID>
+    <ID>ThrowsCount:GladiaRuntime.kt$GladiaRuntime.Companion$private fun debitEntry(c: Connection, p: Player, `object`: GameObject?, normal: Snapshot)</ID>
+    <ID>ThrowsCount:GladiaRuntime.kt$GladiaRuntime.Companion$private fun enter(p: Player, map: Short, cell: Int, token: Int, expectedMap: Int, uiRequest: String?, uiPayload: String?, uiRevision: Long): Boolean</ID>
+    <ID>ThrowsCount:GladiaShop.kt$GladiaShop.Companion$@JvmStatic fun stats(p: GladiaPolicy, family: String?, grade: Grade?, tier: Int): MutableMap&lt;Int, Int&gt;</ID>
+    <ID>ThrowsCount:GladiaSpells.kt$GladiaSpells.Companion$@JvmStatic @Throws(Exception::class) fun read(file: Path, summons: Map&lt;Int, Int&gt;): GladiaSpells</ID>
+    <ID>ThrowsCount:GladiaState.kt$GladiaState$@Suppress("SENSELESS_COMPARISON") fun validate()</ID>
+    <ID>ThrowsCount:GladiaStore.kt$GladiaStore$@Throws(Exception::class) fun execute(server: Int, account: Int, request: String?, payload: String?, expectedRevision: Long, mutation: Mutation): Result</ID>
+    <ID>ThrowsCount:GladiaSummons.kt$GladiaSummons$fun prepare(spells: GladiaSpells)</ID>
+    <ID>ThrowsCount:GladiaSummons.kt$GladiaSummons.Companion$@JvmStatic @Throws(Exception::class) fun read(file: Path): GladiaSummons</ID>
+    <ID>ThrowsCount:GladiaTonics.kt$GladiaTonics$@JvmStatic @Throws(IOException::class) fun defaults(path: Path): Properties</ID>
+    <ID>ThrowsCount:GladiaWeapons.kt$GladiaWeapons.Companion$@JvmStatic @Throws(Exception::class) fun read(file: Path): GladiaWeapons</ID>
+    <ID>ThrowsCount:HdvSaleStore.kt$HdvSaleStore$@Throws(SQLException::class) fun filteredPage(player: Int, account: Int, page: Int, days: Int, type: Int, search: String?, until: Long): Page</ID>
+    <ID>ThrowsCount:HeroTeamJournal.kt$HeroTeamJournal$@JvmStatic fun read(p: Player, token: String?, page: Int): Map&lt;String, Any?&gt;</ID>
+    <ID>ThrowsCount:HuppermageRuntimeData.kt$HuppermageRuntimeData$private fun validate()</ID>
+    <ID>ThrowsCount:ManagementControl.kt$ManagementControl$@Throws(IOException::class) private fun handleStopRequest()</ID>
+    <ID>ThrowsCount:ModernClassRegistry.kt$ModernClassRegistry$@JvmStatic @Synchronized fun initialize(sourceDefinitions: Collection&lt;Definition&gt;?)</ID>
+    <ID>ThrowsCount:ModernFmRuntime.kt$ModernFmRuntime$@JvmStatic fun receive(p: Player?, packet: String?)</ID>
+    <ID>ThrowsCount:ModernFmRuntime.kt$ModernFmRuntime$private fun attempt(p: Player, s: Session, j: JobAction, targetId: Long, runeTemplate: Int, signatureId: Long)</ID>
+    <ID>ThrowsCount:ModernFmStore.kt$ModernFmStore$@Throws(SQLException::class) fun commit(v: Change)</ID>
+    <ID>ThrowsCount:ModernSpellLegacyBridgeCatalog.kt$ModernSpellLegacyBridgeCatalog$@JvmStatic @Synchronized fun initialize(sourceEntries: Collection&lt;Entry&gt;?)</ID>
+    <ID>ThrowsCount:ModernSpellLegacyBridgeCatalog.kt$ModernSpellLegacyBridgeCatalog$private fun validateEntry(entry: Entry?)</ID>
+    <ID>ThrowsCount:ModernSpellMigrationPlanner.kt$ModernSpellMigrationPlanner$@JvmStatic fun planLegacySpell(legacySpellId: Int, currentLegacyGrade: Int, currentSlot: Char, playerLevel: Int): Plan?</ID>
+    <ID>ThrowsCount:ModernSpellRankCatalog.kt$ModernSpellRankCatalog$@JvmStatic @Synchronized fun initialize(sourceRanks: Collection&lt;Rank&gt;?)</ID>
+    <ID>ThrowsCount:ModernSpellRankResolver.kt$ModernSpellRankResolver$private fun validateAndSort(sourceRanks: List&lt;RankDefinition&gt;?): List&lt;RankDefinition&gt;</ID>
+    <ID>ThrowsCount:ModernSpellSourceCatalog.kt$ModernSpellSourceCatalog$@JvmStatic @Synchronized fun initialize(sourceDefinitions: Collection&lt;Definition&gt;?)</ID>
+    <ID>ThrowsCount:ModernSpellSourceCatalog.kt$ModernSpellSourceCatalog$private fun validateDefinition(definition: Definition?)</ID>
+    <ID>ThrowsCount:ModernSpellSourceCatalog.kt$ModernSpellSourceCatalog$private fun validatePortalDefinition(definition: Definition)</ID>
+    <ID>ThrowsCount:ModernSpellSourceCatalog.kt$ModernSpellSourceCatalog$private fun validateUnchangedDefinition(definition: Definition)</ID>
+    <ID>ThrowsCount:MountData.kt$MountData$fun transferCertificateToStableSafe(mount: Mount?, player: Player?, certificate: GameObject?): Boolean</ID>
+    <ID>ThrowsCount:NameGenerator.kt$NameGenerator$fun compose(syls: Int): String</ID>
+    <ID>ThrowsCount:OuginakRuntimeData.kt$OuginakRuntimeData$private fun validate()</ID>
+    <ID>ThrowsCount:Player.kt$Player$@Synchronized fun applyGladia(run: feature.gladiatrool.GladiaState.Run, arena: Stats)</ID>
+    <ID>ThrowsCount:PortalRuntimeData.kt$PortalRuntimeData$private fun validate()</ID>
+    <ID>ThrowsCount:PrestigePolicy.kt$PrestigePolicy.Config$fun validate()</ID>
+    <ID>ThrowsCount:QuestAllies.kt$QuestAllies$private fun grade(a: QuestCatalog.Support): Monster.MobGrade</ID>
+    <ID>ThrowsCount:QuestCatalog.kt$QuestCatalog$fun validate()</ID>
+    <ID>ThrowsCount:QuestCatalog.kt$QuestCatalog.ShopOffer$fun validateCost()</ID>
+    <ID>ThrowsCount:QuestCombats.kt$QuestCombats$@JvmStatic fun groupData(encounter: QuestCatalog.Encounter): String</ID>
+    <ID>ThrowsCount:QuestCombats.kt$QuestCombats$@JvmStatic fun start(player: Player, encounter: QuestCatalog.Encounter)</ID>
+    <ID>ThrowsCount:QuestCompanionCombat.kt$QuestCompanionCombat$@JvmStatic fun validate(d: Definition?)</ID>
+    <ID>ThrowsCount:QuestCompanionProfile.kt$QuestCompanionProfile$@JvmStatic fun grade(progression: String?, level: Int): Int</ID>
+    <ID>ThrowsCount:QuestCompanionProfile.kt$QuestCompanionProfile$@JvmStatic fun stat(ranges: Array&lt;DoubleArray&gt;?, level: Int): Int</ID>
+    <ID>ThrowsCount:QuestCompanionSelection.kt$QuestCompanionSelection$@JvmStatic fun toggle(signs: List&lt;out Sign&gt;?, held: List&lt;Item&gt;, guid: Long, factory: QuestItemPlanner.Factory): List&lt;ItemChange&gt;</ID>
+    <ID>ThrowsCount:QuestCompanionSpells.kt$QuestCompanionSpells$@JvmStatic fun validate(s: Spell?)</ID>
+    <ID>ThrowsCount:QuestCriteria.kt$QuestCriteria.Parser$private fun atom(): Expression</ID>
+    <ID>ThrowsCount:QuestEscorts.kt$QuestEscorts$@JvmStatic fun validate(d: Definition)</ID>
+    <ID>ThrowsCount:QuestFlow.kt$QuestFlow$@JvmStatic fun advance(d: Definition, current: State, event: Event, actor: Actor, now: Long): Transition</ID>
+    <ID>ThrowsCount:QuestFlow.kt$QuestFlow$@JvmStatic fun start(d: Definition, previous: State?, actor: Actor, npc: Int, map: Int, now: Long): State</ID>
+    <ID>ThrowsCount:QuestFlow.kt$QuestFlow$@JvmStatic fun validate(d: Definition)</ID>
+    <ID>ThrowsCount:QuestItemPlanner.kt$QuestItemPlanner$@JvmStatic fun plan(inventory: Collection&lt;Item&gt;, take: Map&lt;Int, Long&gt;, takeExact: Map&lt;Long, Long&gt;?, give: Map&lt;Int, Long&gt;, factory: Factory): List&lt;ItemChange&gt;</ID>
+    <ID>ThrowsCount:QuestNativeBridge.kt$QuestNativeBridge$@Throws(Exception::class) fun commit(p: Player, m: Mutation): Receipt</ID>
+    <ID>ThrowsCount:QuestNativeBridge.kt$QuestNativeBridge$@Throws(Exception::class) private fun reconcileLocked(p: Player, pending: List&lt;Receipt&gt;)</ID>
+    <ID>ThrowsCount:QuestNativeBridge.kt$QuestNativeBridge$@Throws(Exception::class) private fun reloadJournal(p: Player, quest: Int)</ID>
+    <ID>ThrowsCount:QuestNativeBridge.kt$QuestNativeBridge$@Throws(Exception::class) private fun verifyItems(changes: List&lt;ItemChange&gt;, before: Boolean)</ID>
+    <ID>ThrowsCount:QuestNativeIds.kt$QuestNativeIds$@JvmStatic @Throws(Exception::class) fun nextQuestRow(): Int</ID>
+    <ID>ThrowsCount:QuestOutbox.kt$QuestOutbox$@Throws(IOException::class) private fun readTemporary(file: Path, name: String): Pending?</ID>
+    <ID>ThrowsCount:QuestShop.kt$QuestShop$@JvmStatic fun plan(offer: QuestCatalog.ShopOffer?, facts: QuestCriteria.Facts, inventory: List&lt;Item&gt;, factory: QuestItemPlanner.Factory, kamas: Long): List&lt;ItemChange&gt;</ID>
+    <ID>ThrowsCount:QuestSouls.kt$QuestSouls$@JvmStatic fun contents(stats: String?): Map&lt;Int, Int&gt;</ID>
+    <ID>ThrowsCount:QuestTransactionStore.kt$QuestTransactionStore$@Throws(Exception::class) fun apply(m: Mutation): Receipt</ID>
+    <ID>ThrowsCount:QuestTransactionStore.kt$QuestTransactionStore.Companion$private fun inventoryAfter(m: Mutation): String</ID>
+    <ID>ThrowsCount:QuestTransactionStore.kt$QuestTransactionStore.Companion$private fun validate(m: Mutation)</ID>
+    <ID>ThrowsCount:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$private fun assertMappingContract()</ID>
+    <ID>ThrowsCount:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$private fun assertModernAreaContracts()</ID>
+    <ID>ThrowsCount:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$private fun assertPushContract()</ID>
+    <ID>ThrowsCount:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$private fun assertR94UiAndControlContract()</ID>
+    <ID>ThrowsCount:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$private fun assertSpatialExplosionContract()</ID>
+    <ID>ThrowsCount:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$private fun assertWallContract()</ID>
+    <ID>ThrowsCount:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$private fun assertWallVisualPackets()</ID>
+    <ID>ThrowsCount:World.kt$World$fun loadExtraMonster()</ID>
+    <ID>TooGenericExceptionCaught:AbstractDAO.kt$AbstractDAO$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Account.kt$Account$e1: Exception</ID>
+    <ID>TooGenericExceptionCaught:Account.kt$Account$e2: Exception</ID>
+    <ID>TooGenericExceptionCaught:Account.kt$Account$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Account.kt$Account$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:AccountData.kt$AccountData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AccountWebData.kt$AccountWebData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AchievementEngine.kt$AchievementEngine$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AchievementPresentation.kt$AchievementPresentation$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AchievementRuntime.kt$AchievementRuntime$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AchievementRuntime.kt$AchievementRuntime$ex: Exception</ID>
+    <ID>TooGenericExceptionCaught:AchievementRuntime.kt$AchievementRuntime$uncertain: Exception</ID>
+    <ID>TooGenericExceptionCaught:Action.kt$Action$e23: Exception</ID>
+    <ID>TooGenericExceptionCaught:Action.kt$Action$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AutoHdvManager.kt$AutoHdvManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AutoHdvManager.kt$AutoHdvManager$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:AutoHdvRules.kt$AutoHdvRules$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AutoHdvRules.kt$AutoHdvRules$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:AutopilotManager.kt$AutopilotManager$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:AzuriomCommands.kt$AzuriomCommands$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AzuriomCommands.kt$AzuriomCommands.ClientSocket$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Bandit.kt$Bandit$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Bandit.kt$Bandit.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Challenge.kt$Challenge$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Classe.kt$Classe$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Collector.kt$Collector$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CommandAdmin.kt$CommandAdmin$E: Exception</ID>
+    <ID>TooGenericExceptionCaught:CommandAdmin.kt$CommandAdmin$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CommandAdmin.kt$CommandAdmin$invalid: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:CommandPlayer.kt$CommandPlayer.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ConditionParser.kt$ConditionParser.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Config.kt$Config$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CraftData.kt$CraftData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CryptManager.kt$CryptManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CryptManager.kt$CryptManager.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Database.kt$Database$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DiscordBot.kt$DiscordBot$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DynamicsDatabase.kt$DynamicsDatabase$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Effect.kt$Effect$e1: Exception</ID>
+    <ID>TooGenericExceptionCaught:Effect.kt$Effect$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Effect.kt$Effect.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:EffectTrigger.kt$EffectTrigger$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Encryptador.kt$Encryptador$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:EventSmiley.kt$EventSmiley$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExchangeClient.kt$ExchangeClient$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExchangePacketHandler.kt$ExchangePacketHandler$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FeatureRuntime.kt$FeatureRuntime$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Fight.kt$Fight$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Fight.kt$Fight$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:Formulas.kt$Formulas.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Function.kt$Function$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Function.kt$Function.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GameCase.kt$GameCase$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GameClient.kt$GameClient$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GameClient.kt$GameClient$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:GameClient.kt$GameClient$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:GameClient.kt$GameClient$error: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:GameHandler.kt$GameHandler$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GameMap.kt$GameMap$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GameMap.kt$GameMap.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GameObject.kt$GameObject$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GladiaProtocol.kt$GladiaProtocol$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GladiaQuests.kt$GladiaQuests$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:GladiaRuntime.kt$GladiaRuntime$rejected: Exception</ID>
+    <ID>TooGenericExceptionCaught:GladiaRuntime.kt$GladiaRuntime.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GladiaRuntime.kt$GladiaRuntime.Companion$refused: Exception</ID>
+    <ID>TooGenericExceptionCaught:GladiaSettlement.kt$GladiaSettlement$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GladiaStore.kt$GladiaStore$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:GladiaStore.kt$GladiaStore$unavailable: Exception</ID>
+    <ID>TooGenericExceptionCaught:Gladiatrool.kt$Gladiatrool$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:GuildMemberData.kt$GuildMemberData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Hdv.kt$Hdv$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HdvLine.kt$HdvLine$e: IndexOutOfBoundsException</ID>
+    <ID>TooGenericExceptionCaught:HdvSaleRuntime.kt$HdvSaleRuntime$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HdvSaleRuntime.kt$HdvSaleRuntime$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:HdvSaleRuntime.kt$HdvSaleRuntime$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:HdvSaleStore.kt$HdvSaleStore$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:HeroQuestSync.kt$HeroQuestSync$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:HeroTeamActions.kt$HeroTeamActions$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HeroTeamActions.kt$HeroTeamActions$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:HeroTeamProtocol.kt$HeroTeamProtocol$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:InteractiveDoor.kt$InteractiveDoor.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:InteractiveObject.kt$InteractiveObject.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ItemRarity.kt$ItemRarity$invalid: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:Job.kt$Job$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:JobAction.kt$JobAction$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:JobAction.kt$JobAction.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Main.kt$Main$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ManagementControl.kt$ManagementControl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ModernFmRuntime.kt$ModernFmRuntime$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ModernFmStore.kt$ModernFmStore$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:Monster.kt$Monster$e1: Exception</ID>
+    <ID>TooGenericExceptionCaught:Monster.kt$Monster$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Monster.kt$Monster.MobGrade$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Monster.kt$Monster.MobGroup$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Mount.kt$Mount$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MountData.kt$MountData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MountPark.kt$MountPark$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NpcMovable.kt$NpcMovable$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NpcQuestion.kt$NpcQuestion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NpcTemplate.kt$NpcTemplate$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NpcTemplateData.kt$NpcTemplateData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ObjectAction.kt$ObjectAction$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ObjectSet.kt$ObjectSet$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ObjectTemplate.kt$ObjectTemplate$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ObvejivanData.kt$ObvejivanData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PathFinding.kt$PathFinding.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PetEntry.kt$PetEntry$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Player.kt$Player$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlayerExchange.kt$PlayerExchange$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PrestigeRuntime.kt$PrestigeRuntime$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PubData.kt$PubData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Quest.kt$Quest$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:QuestNativeBridge.kt$QuestNativeBridge$delivery: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:QuestNativeBridge.kt$QuestNativeBridge$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:QuestNativeBridge.kt$QuestNativeBridge$uncertain: Exception</ID>
+    <ID>TooGenericExceptionCaught:QuestObjectif.kt$QuestObjectif$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:QuestOutbox.kt$QuestOutbox$bad: Exception</ID>
+    <ID>TooGenericExceptionCaught:QuestPlayer.kt$QuestPlayer$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:QuestStep.kt$QuestStep$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:QuestTransactionStore.kt$QuestTransactionStore$ex: Exception</ID>
+    <ID>TooGenericExceptionCaught:SitesDatabase.kt$SitesDatabase$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SocketManager.kt$SocketManager.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SoulStone.kt$SoulStone$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SpellData.kt$SpellData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SpellGrade.kt$SpellGrade$exception: Exception</ID>
+    <ID>TooGenericExceptionCaught:StarPersistenceManager.kt$StarPersistenceManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Start.kt$Start.starting$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:StaticsDatabase.kt$StaticsDatabase$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TimerWaiter.kt$TimerWaiter$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TriggerSpellEffectData.kt$TriggerSpellEffectData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Tutorial.kt$Tutorial$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:World.kt$World$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:World.kt$World.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WorldSave.kt$WorldSave.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WorldSave.kt$WorldSave.Companion$exception: Exception</ID>
+    <ID>TooGenericExceptionThrown:Config.kt$Config$throw RuntimeException("Imposible cargar config.properties", e)</ID>
+    <ID>TooGenericExceptionThrown:Config.kt$Config$throw RuntimeException("config.properties : clave ausente '$key'")</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Intentas crear un nombre de más de 3 partes, lo que requiere partes intermedias, " + "de las que no tienes ninguna en el archivo " + fileName + ". Debes añadir algunas. Toda palabra sin prefijo + o - se cuenta como parte intermedia." )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"middle\" empezando por consonante, " + "pero no hay ninguna. Debes añadir una, o quitar el requisito de una.. " )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"middle\" empezando por vocal, " + "pero no hay ninguna. Debes añadir una, o quitar el requisito de una.. " )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"middle\" que permita que el último carácter de la última sílaba sea consonante, " + "pero no hay ninguna. Debes añadir una, o quitar requisitos incumplibles.. la parte usada era : \"" + mid[b[i]] + "\", que " + "significa que debería haber una parte disponible con requisito \"-c\" o sin requisitos de sílabas anteriores." )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"middle\" que permita que el último carácter de la última sílaba sea vocal, " + "pero no hay ninguna. Debes añadir una, o quitar requisitos incumplibles.. la parte usada era : \"" + mid[b[i]] + "\", que " + "significa que debería haber una parte disponible con requisito \"-v\" o sin requisitos de sílabas anteriores." )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"middle\" que permita que el último carácter del prefijo sea consonante, " + "pero no hay ninguna. Debes añadir una, o quitar requisitos incumplibles.. el prefijo usado era : \"" + pre[a] + "\", que" + "significa que debería haber una parte disponible con requisito \"-c\" o sin requisitos de sílabas anteriores." )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"middle\" que permita que el último carácter del prefijo sea vocal, " + "pero no hay ninguna. Debes añadir una, o quitar requisitos incumplibles.. el prefijo usado era : \"" + pre[a] + "\", que" + "significa que debería haber una parte disponible con requisito \"-v\" o sin requisitos de sílabas anteriores." )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"suffix\" empezando por consonante, " + "pero no hay ninguna. Debes añadir una, o quitar el requisito de una.. " )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"suffix\" empezando por vocal, " + "pero no hay ninguna. Debes añadir una, o quitar el requisito de una.. " )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"suffix\" que permita que el último carácter de la última sílaba sea consonante, " + "pero no hay ninguna. Debes añadir una, o quitar requisitos incumplibles.. la parte usada era : \"" + mid[b[i]] + "\", que " + "significa que debería haber un sufijo disponible con requisito \"-c\" o sin requisitos de sílabas anteriores." )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException( "Se esperaba parte \"suffix\" que permita que el último carácter de la última sílaba sea vocal, " + "pero no hay ninguna. Debes añadir una, o quitar requisitos incumplibles.. la parte usada era : \"" + mid[b[i]] + "\", que " + "significa que debería haber un sufijo disponible con requisito \"-v\" o sin requisitos de sílabas anteriores." )</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException("No tienes prefijos para empezar a crear un nombre. Añade algunos y usa el prefijo \"-\" para identificarlo como prefijo de un nombre. (ejemplo: -asd)")</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException("No tienes sufijos para terminar un nombre. Añade algunos y usa el prefijo \"+\" para identificarlo como sufijo de un nombre. (ejemplo: +asd)")</ID>
+    <ID>TooGenericExceptionThrown:NameGenerator.kt$NameGenerator$throw RuntimeException("compose(int syls) no puede tener menos de 1 sílaba")</ID>
+    <ID>TooGenericExceptionThrown:World.kt$World$throw Exception(" no se encontró ningún mapa para el monstruo extra " + i.key +".")</ID>
+    <ID>TooGenericExceptionThrown:World.kt$World$throw Exception("a empty mobs group or invalid monster.")</ID>
+    <ID>TooGenericExceptionThrown:World.kt$World$throw Exception("el mapa aleatorio es nulo.")</ID>
+    <ID>TooGenericExceptionThrown:World.kt$World$throw Exception("la plantilla del monstruo extra no es válida (id : " + i.key + ").")</ID>
+    <ID>UnusedParameter:BuffOnHitEffect.kt$BuffOnHitEffect$caster: Fighter</ID>
+    <ID>UnusedParameter:BuffOnHitEffect.kt$BuffOnHitEffect$elementId: Int</ID>
+    <ID>UnusedParameter:BuffOnHitEffect.kt$BuffOnHitEffect$fight: Fight</ID>
+    <ID>UnusedParameter:BuffOnHitEffect.kt$BuffOnHitEffect$target: Fighter</ID>
+    <ID>UnusedParameter:Challenge.kt$Challenge$fighter: Fighter</ID>
+    <ID>UnusedParameter:Challenge.kt$Challenge$isTrap: Boolean</ID>
+    <ID>UnusedParameter:ConditionParser.kt$ConditionParser.Companion$c: String</ID>
+    <ID>UnusedParameter:ConditionParser.kt$ConditionParser.Companion$req: String</ID>
+    <ID>UnusedParameter:Constant.kt$Constant$`val`: Int</ID>
+    <ID>UnusedParameter:Constant.kt$Constant$classID: Int</ID>
+    <ID>UnusedParameter:Constant.kt$Constant$player: Player</ID>
+    <ID>UnusedParameter:Effect.kt$Effect$fight: Fight</ID>
+    <ID>UnusedParameter:EliotropePortalEffects.kt$EliotropePortalEffects$alias: Int</ID>
+    <ID>UnusedParameter:EliotropePortalEffects.kt$EliotropePortalEffects$attacker: Fighter?</ID>
+    <ID>UnusedParameter:EliotropeRuntimeCatalog.kt$EliotropeRuntimeCatalog$rank: PortalRuntimeData.RankData</ID>
+    <ID>UnusedParameter:EliotropeSpellProjection.kt$EliotropeSpellProjection$t: Fighter?</ID>
+    <ID>UnusedParameter:EventReward.kt$EventReward.Companion$rewards: String</ID>
+    <ID>UnusedParameter:Fighter.kt$Fighter$addingTurnIfCanPlay: Boolean</ID>
+    <ID>UnusedParameter:Fighter.kt$Fighter$caster: Fighter</ID>
+    <ID>UnusedParameter:Fighter.kt$Fighter$debuff: Boolean</ID>
+    <ID>UnusedParameter:Fighter.kt$Fighter$turns: Int</ID>
+    <ID>UnusedParameter:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$spellId: Int</ID>
+    <ID>UnusedParameter:Formulas.kt$Formulas.Companion$PoidMiniItem: Int</ID>
+    <ID>UnusedParameter:Formulas.kt$Formulas.Companion$PoidTotStatsExoItemActuel: Int</ID>
+    <ID>UnusedParameter:Formulas.kt$Formulas.Companion$i: Fighter</ID>
+    <ID>UnusedParameter:Formulas.kt$Formulas.Companion$poidUnitaire: Double</ID>
+    <ID>UnusedParameter:Formulas.kt$Formulas.Companion$puit: Int</ID>
+    <ID>UnusedParameter:Formulas.kt$Formulas.Companion$statsJetfutur: Int</ID>
+    <ID>UnusedParameter:Formulas.kt$Formulas.Companion$winners: ArrayList&lt;Fighter&gt;</ID>
+    <ID>UnusedParameter:Function.kt$Function$distMin: Int</ID>
+    <ID>UnusedParameter:Function.kt$Function$distmin: Int</ID>
+    <ID>UnusedParameter:GameClient.kt$GameClient$packet: String</ID>
+    <ID>UnusedParameter:GameMap.kt$GameMap$timer: Boolean</ID>
+    <ID>UnusedParameter:GladiaFightRules.kt$GladiaFightRules$target: Fighter?</ID>
+    <ID>UnusedParameter:Monster.kt$Monster.MobGrade$avgLvlBoost: Int</ID>
+    <ID>UnusedParameter:Mount.kt$Mount$cellTest: Int</ID>
+    <ID>UnusedParameter:Mount.kt$Mount$remove: Boolean</ID>
+    <ID>UnusedParameter:ObjectTemplate.kt$ObjectTemplate$cellId: Short</ID>
+    <ID>UnusedParameter:ObjectTemplate.kt$ObjectTemplate$chanceimpact: Int</ID>
+    <ID>UnusedParameter:ObjectTemplate.kt$ObjectTemplate$difficulty: Int</ID>
+    <ID>UnusedParameter:ObjectTemplate.kt$ObjectTemplate$objects: Collection&lt;GameObject&gt;</ID>
+    <ID>UnusedParameter:OuginakRuntimeCatalog.kt$OuginakRuntimeCatalog$data: PortalRuntimeData.RankData</ID>
+    <ID>UnusedParameter:PathFinding.kt$PathFinding.Companion$fight: Fight</ID>
+    <ID>UnusedParameter:PathFinding.kt$PathFinding.Companion$map: GameMap</ID>
+    <ID>UnusedParameter:PathFinding.kt$PathFinding.Companion$nearest: Fighter</ID>
+    <ID>UnusedParameter:PetEntry.kt$PetEntry$min: Int</ID>
+    <ID>UnusedParameter:Player.kt$Player$addXp: Boolean</ID>
+    <ID>UnusedParameter:Player.kt$Player$m: Int</ID>
+    <ID>UnusedParameter:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$effects: List&lt;String&gt;</ID>
+    <ID>UnusedParameter:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$target: Fighter?</ID>
+    <ID>UnusedParameter:QuestAllies.kt$QuestAllies$caster: Fighter</ID>
+    <ID>UnusedParameter:RoublardBombManager.kt$RoublardBombManager$killer: Fighter?</ID>
+    <ID>UnusedParameter:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$casterId: Int</ID>
+    <ID>UnusedParameter:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$cell: GameCase</ID>
+    <ID>UnusedParameter:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$critical: Boolean</ID>
+    <ID>UnusedParameter:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$grade: Int</ID>
+    <ID>UnusedParameter:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$targetId: Int?</ID>
+    <ID>UnusedParameter:SocketManager.kt$SocketManager.Companion$c: GameMap</ID>
+    <ID>UnusedParameter:SocketManager.kt$SocketManager.Companion$fight: Fight</ID>
+    <ID>UnusedParameter:SocketManager.kt$SocketManager.Companion$map: GameMap</ID>
+    <ID>UnusedParameter:SocketManager.kt$SocketManager.Companion$mapID: Short</ID>
+    <ID>UnusedParameter:SpellGrade.kt$SpellGrade$isTrap: Boolean</ID>
+    <ID>UnusedParameter:SteamerPortalSupport.kt$SteamerPortalSupport$spell: Int</ID>
+    <ID>UnusedParameter:World.kt$World$hasDisciple: Boolean</ID>
+    <ID>UnusedParameter:World.kt$World$obj: GameObject</ID>
+    <ID>UnusedPrivateMember:DiscordBot.kt$DiscordBot.Companion$private fun getFormattedTime(): String</ID>
+    <ID>UnusedPrivateMember:Effect.kt$Effect$private fun applyEffect_765(target: Fighter)</ID>
+    <ID>UnusedPrivateMember:Effect.kt$Effect$private fun applyEffect_9(target: Fighter)</ID>
+    <ID>UnusedPrivateMember:Effect.kt$Effect$private fun applyEffect_AddBuffFix(target: Fighter)</ID>
+    <ID>UnusedPrivateMember:Effect.kt$Effect$private fun calculLifeSteal(caster: Fighter, damage: Int): Int</ID>
+    <ID>UnusedPrivateMember:EventData.kt$EventData$private fun loadFindMeRow(): Byte</ID>
+    <ID>UnusedPrivateMember:Fight.kt$Fight$private fun getSpecificCell(cell2: GameCase): GameCase?</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun areaDamageAndMove(fight: Fight, caster: Fighter, center: GameCase, data: PortalRuntimeData.RankData, critical: Boolean, damage: String, movement: String, movementDistance: Int, radius: Int)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun balestra(fight: Fight, caster: Fighter, cell: GameCase, data: PortalRuntimeData.RankData, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun chivalry(fight: Fight, caster: Fighter, selected: GameCase, data: PortalRuntimeData.RankData)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun eclipse(fight: Fight, caster: Fighter, selected: GameCase, data: PortalRuntimeData.RankData)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun epilogue(fight: Fight, caster: Fighter, cell: GameCase)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun heroicCharge(fight: Fight, caster: Fighter, cell: GameCase, data: PortalRuntimeData.RankData, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun incendiarySpear(fight: Fight, caster: Fighter, cell: GameCase, data: PortalRuntimeData.RankData, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun jormun(fight: Fight, caster: Fighter, selected: GameCase, data: PortalRuntimeData.RankData, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun kyrja(fight: Fight, caster: Fighter, cell: GameCase, data: PortalRuntimeData.RankData, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun middleEarth(fight: Fight, caster: Fighter, center: GameCase, data: PortalRuntimeData.RankData, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun muspel(fight: Fight, caster: Fighter, center: GameCase, data: PortalRuntimeData.RankData, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun noa(fight: Fight, caster: Fighter, center: GameCase, data: PortalRuntimeData.RankData, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun phalanx(fight: Fight, caster: Fighter, center: GameCase, data: PortalRuntimeData.RankData)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun prelude(fight: Fight, caster: Fighter, center: GameCase, data: PortalRuntimeData.RankData)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun punch(fight: Fight, caster: Fighter, cell: GameCase, data: PortalRuntimeData.RankData)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun pushDistance(data: PortalRuntimeData.RankData): Int</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun recallCharge(fight: Fight, caster: Fighter, cell: GameCase, data: PortalRuntimeData.RankData, critical: Boolean, damage: String)</ID>
+    <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun summonAttack(fight: Fight, caster: Fighter, cell: GameCase, data: PortalRuntimeData.RankData, critical: Boolean, damage: String, radius: Int, push: Int)</ID>
+    <ID>UnusedPrivateMember:Function.kt$Function$private fun getBestLvlAllyList(fight: Fight?, fighter: Fighter?): Map&lt;Int, Fighter&gt;?</ID>
+    <ID>UnusedPrivateMember:Function.kt$Function$private fun getEnnemies(fight: Fight, fighter: Fighter): ArrayList&lt;Fighter&gt;</ID>
+    <ID>UnusedPrivateMember:GameClient.kt$GameClient$private fun boost(packet: String)</ID>
+    <ID>UnusedPrivateMember:GameObject.kt$GameObject$private fun legacyIsOverFm(stat: Int, `val`: Int): Boolean</ID>
+    <ID>UnusedPrivateMember:Glyph.kt$Glyph$private fun desappear(team: Int)</ID>
+    <ID>UnusedPrivateMember:HuppermageRuntimeCatalog.kt$HuppermageRuntimeCatalog$private fun applyLegacy(fight: Fight?, caster: Fighter?, cell: GameCase?, spellId: Int, grade: Int, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:Main.kt$Main$private fun closeServerForPlayers()</ID>
+    <ID>UnusedPrivateMember:Main.kt$Main$private fun openServerForPlayers()</ID>
+    <ID>UnusedPrivateMember:OuginakRuntimeCatalog.kt$OuginakRuntimeCatalog$private fun addRageLegacy(fight: Fight?, caster: Fighter?, delta: Int)</ID>
+    <ID>UnusedPrivateMember:OuginakRuntimeCatalog.kt$OuginakRuntimeCatalog$private fun applyLegacy(fight: Fight?, caster: Fighter?, cell: GameCase?, spellId: Int, grade: Int, critical: Boolean)</ID>
+    <ID>UnusedPrivateMember:PathFinding.kt$PathFinding$private fun listaDirEntreDosCeldas(mapa: GameMap?, celdaInicio: Int, celdaDestino: Int): ArrayList&lt;Char&gt;?</ID>
+    <ID>UnusedPrivateMember:RoublardBombManager.kt$RoublardBombManager$private fun addRobotSpell(grade: Monster.MobGrade?, spellId: Int, requestedGrade: Int)</ID>
+    <ID>UnusedPrivateMember:SteamerTurretManager.kt$SteamerTurretManager$private fun runAutonomousAction(fight: Fight, owner: Fighter, turret: Fighter)</ID>
+    <ID>UnusedPrivateMember:World.kt$World$private fun clearInactiveAccounts()</ID>
+    <ID>UnusedPrivateProperty:AccountWeb.kt$AccountWeb$lastIp: String</ID>
+    <ID>UnusedPrivateProperty:AchievementRuntime.kt$AchievementRuntime$val folded = query.lowercase(Locale.ROOT)</ID>
+    <ID>UnusedPrivateProperty:Action.kt$Action$var idSetExObj = exObj.getTemplate().getPanoId()</ID>
+    <ID>UnusedPrivateProperty:AutoHdvManager.kt$AutoHdvManager$attempt</ID>
+    <ID>UnusedPrivateProperty:AutoHdvManager.kt$AutoHdvManager$i</ID>
+    <ID>UnusedPrivateProperty:BoostStat.kt$BoostStat.BoostDefecto$private val cost: Int</ID>
+    <ID>UnusedPrivateProperty:BoostStat.kt$BoostStat.BoostDefecto$private val inicio: Int</ID>
+    <ID>UnusedPrivateProperty:BoostStat.kt$BoostStat.BoostDefecto$private val puntos: Int</ID>
+    <ID>UnusedPrivateProperty:Classe.kt$Classe$private var CellInit: Int</ID>
+    <ID>UnusedPrivateProperty:Classe.kt$Classe$private var MapInit: Int</ID>
+    <ID>UnusedPrivateProperty:Classe.kt$Classe$private var name: String</ID>
+    <ID>UnusedPrivateProperty:Classe.kt$Classe$private var pdv: Int</ID>
+    <ID>UnusedPrivateProperty:CommandAdmin.kt$CommandAdmin$var CellDest = (params[1]).toInt()</ID>
+    <ID>UnusedPrivateProperty:CommandAdmin.kt$CommandAdmin$var MapDest = (params[0]).toInt()</ID>
+    <ID>UnusedPrivateProperty:CommandAdmin.kt$CommandAdmin$var grupoMob = getPlayer().getCurMap().addStaticGroups(getPlayer().getCurCell()!!.getId(), grupoData, true)</ID>
+    <ID>UnusedPrivateProperty:CommandAdmin.kt$CommandAdmin$var max = -1</ID>
+    <ID>UnusedPrivateProperty:CommandPlayer.kt$CommandPlayer.Companion$val cost = 0</ID>
+    <ID>UnusedPrivateProperty:Constant.kt$Constant$var cellPosition = -1</ID>
+    <ID>UnusedPrivateProperty:DualClassManager.kt$DualClassManager.Companion$private const val SPELL_LEVEL_PRESERVATION = "DUAL_CLASS_PRESERVE_SPELL_LEVELS_1577"</ID>
+    <ID>UnusedPrivateProperty:Effect.kt$Effect$// Para tipo Hechizo private var isSpell = false</ID>
+    <ID>UnusedPrivateProperty:Effect.kt$Effect$val finalTarget = target</ID>
+    <ID>UnusedPrivateProperty:Effect.kt$Effect$val ukw = this.args3 // aún no encontrado el utilidad pero eso cambia aparentemente</ID>
+    <ID>UnusedPrivateProperty:EventData.kt$EventData$val row = EventFindMe.FindMeRow( RS.getShort("map"), RS.getShort("cell"), RS.getString("indices").javaSplit("|").toTypedArray() )</ID>
+    <ID>UnusedPrivateProperty:EventReward.kt$EventReward$private val args: String</ID>
+    <ID>UnusedPrivateProperty:EventReward.kt$EventReward$private val type: Byte</ID>
+    <ID>UnusedPrivateProperty:Fight.kt$Fight$private var curRemovedPa = 0</ID>
+    <ID>UnusedPrivateProperty:Fight.kt$Fight$private var curRemovedPm = 0</ID>
+    <ID>UnusedPrivateProperty:Fight.kt$Fight$private var sigIDFighter = 0</ID>
+    <ID>UnusedPrivateProperty:Fight.kt$Fight$var boostChance = 0</ID>
+    <ID>UnusedPrivateProperty:Formulas.kt$Formulas.Companion$val Multiplicateur = Math.ceil(CalculCoef).toInt()</ID>
+    <ID>UnusedPrivateProperty:Formulas.kt$Formulas.Companion$val splited = jet.javaSplit("d").size</ID>
+    <ID>UnusedPrivateProperty:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$private val JSON = ObjectMapper()</ID>
+    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var FullPP = 0</ID>
+    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var GroupSize = 1</ID>
+    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var formatter = DecimalFormat("#0.000")</ID>
+    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var objTemplate = `object`.getTemplate()</ID>
+    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var oldCase = this.player!!.getCurCell()</ID>
+    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var qty = `object`.getQuantity()</ID>
+    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var test: MutableMap&lt;Int, String&gt;? = null</ID>
+    <ID>UnusedPrivateProperty:GameObject.kt$GameObject$val petentry = World.world.getPetsEntry(this.getGuid())</ID>
+    <ID>UnusedPrivateProperty:HuppermagePortalRuntime.kt$HuppermagePortalRuntime$i</ID>
+    <ID>UnusedPrivateProperty:HuppermageRuntimeCatalog.kt$HuppermageRuntimeCatalog$i</ID>
+    <ID>UnusedPrivateProperty:IA18.kt$IA18$val ennemy = Function.getInstance().getNearestEnnemy(this.fight, this.fighter)</ID>
+    <ID>UnusedPrivateProperty:IA18.kt$IA18$val kimbo: Fighter? = null</ID>
+    <ID>UnusedPrivateProperty:IA39.kt$IA39$private var attack: Byte = 0</ID>
+    <ID>UnusedPrivateProperty:IA39.kt$IA39$var minPo = 0</ID>
+    <ID>UnusedPrivateProperty:IA70.kt$IA70$val sanction = this.fighter.mob!!.spells[627]</ID>
+    <ID>UnusedPrivateProperty:IA72.kt$IA72$private var attack: Byte = 0</ID>
+    <ID>UnusedPrivateProperty:IA74.kt$IA74$val E = Function.getInstance().getNearestEnnemy(this.fight, this.fighter)</ID>
+    <ID>UnusedPrivateProperty:Monster.kt$Monster.MobGroup$a</ID>
+    <ID>UnusedPrivateProperty:Mount.kt$Mount$i</ID>
+    <ID>UnusedPrivateProperty:NpcTemplate.kt$NpcTemplate$val test = false</ID>
+    <ID>UnusedPrivateProperty:ObjectAction.kt$ObjectAction$j</ID>
+    <ID>UnusedPrivateProperty:PathFinding.kt$PathFinding.Companion$a2</ID>
+    <ID>UnusedPrivateProperty:PathFinding.kt$PathFinding.Companion$val endY = endCoord.y * yDirection</ID>
+    <ID>UnusedPrivateProperty:PathFinding.kt$PathFinding.Companion$var check = if ("353;339;325;311;297;283;269;255;241;227;213;228;368;354;340;326;312;298;284;270;256;242;243;257;271;285;299;313;327;341;355;369;383".contains(targetCell.toString())) 1 else 0</ID>
+    <ID>UnusedPrivateProperty:PathFinding.kt$PathFinding.Companion$var currentX = startCoord.x.toDouble()</ID>
+    <ID>UnusedPrivateProperty:Player.kt$Player$private var _bendEfecto = 0</ID>
+    <ID>UnusedPrivateProperty:Player.kt$Player$private var _bendHechizo = 0</ID>
+    <ID>UnusedPrivateProperty:Player.kt$Player$private var _bendModif = 0</ID>
+    <ID>UnusedPrivateProperty:Player.kt$Player$private var maitre = false</ID>
+    <ID>UnusedPrivateProperty:Player.kt$Player$var titres = World.world.getTitres()</ID>
+    <ID>UnusedPrivateProperty:PortalMechanicStateManager.kt$PortalMechanicStateManager$i</ID>
+    <ID>UnusedPrivateProperty:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$i</ID>
+    <ID>UnusedPrivateProperty:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$val parent = PortalRuntimeData.rank(27006, pending.grade) ?: return</ID>
+    <ID>UnusedPrivateProperty:QuestCombats.kt$QuestCombats$n</ID>
+    <ID>UnusedPrivateProperty:RandomStats.kt$RandomStats$i</ID>
+    <ID>UnusedPrivateProperty:RoublardBombManager.kt$RoublardBombManager.Companion$private const val BOMB_MONSTER_TEMPLATE_FALLBACK = 282</ID>
+    <ID>UnusedPrivateProperty:RoublardBombManager.kt$RoublardBombManager.Companion$private const val ROUBL4BOT_VISUAL_FALLBACK = 282</ID>
+    <ID>UnusedPrivateProperty:RoublardBombManager.kt$RoublardBombManager.Companion$private const val ROUBLARD_AIMANTATION_ALIAS = 21021</ID>
+    <ID>UnusedPrivateProperty:RoublardBombManager.kt$RoublardBombManager.Companion$private const val ROUBLARD_BOTTE_ALIAS = 21015</ID>
+    <ID>UnusedPrivateProperty:RoublardBombManager.kt$RoublardBombManager.Companion$private const val ROUBLARD_DETONATEUR_ALIAS = 21009</ID>
+    <ID>UnusedPrivateProperty:RoublardBombManager.kt$RoublardBombManager.Companion$private const val ROUBLARD_KABOOM_ALIAS = 21043</ID>
+    <ID>UnusedPrivateProperty:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$step</ID>
+    <ID>UnusedPrivateProperty:SocketManager.kt$SocketManager.Companion$var listAllie = current.getFight()!!.getFighters(current.getTeam2())</ID>
+    <ID>UnusedPrivateProperty:SteamerPortalSupport.kt$SteamerPortalSupport$i</ID>
+    <ID>UnusedPrivateProperty:World.kt$World$private var spellseffects: MutableMap&lt;Int, Effect&gt; = HashMap()</ID>
+    <ID>UnusedPrivateProperty:World.kt$World$var totfull = subAreas.size</ID>
+    <ID>UnusedPrivateProperty:WorldBotManager.kt$WorldBotManager$attempt</ID>
+    <ID>UseCheckOrError:Account.kt$Account$throw IllegalStateException("Account lock required")</ID>
+    <ID>UseCheckOrError:AchievementPresentation.kt$AchievementPresentation$throw IllegalStateException("result")</ID>
+    <ID>UseCheckOrError:AutoHdvRules.kt$AutoHdvRules$throw IllegalStateException("Empty HDV catalogue")</ID>
+    <ID>UseCheckOrError:AutoHdvRules.kt$AutoHdvRules$throw IllegalStateException("Empty effect catalogue")</ID>
+    <ID>UseCheckOrError:AutoHdvRules.kt$AutoHdvRules$throw IllegalStateException("Empty monster catalogue")</ID>
+    <ID>UseCheckOrError:ClasseData.kt$ClasseData$throw IllegalStateException("Clase moderna presente en classes pero ausente del registro : $classId")</ID>
+    <ID>UseCheckOrError:DemonisJobs.kt$DemonisJobs$throw IllegalStateException("Incomplete Demonis jobs catalogue: $id")</ID>
+    <ID>UseCheckOrError:Effect.kt$Effect$throw IllegalStateException("Grado exacto de invocación Gladiatrool ausente")</ID>
+    <ID>UseCheckOrError:EliotropeRuntimeCatalog.kt$EliotropeRuntimeCatalog$throw IllegalStateException("Alias Eliotrope non routé : $alias.")</ID>
+    <ID>UseCheckOrError:EliotropeRuntimeCatalog.kt$EliotropeRuntimeCatalog$throw IllegalStateException("Pose de portail refusée après validation.")</ID>
+    <ID>UseCheckOrError:Fight.kt$Fight$throw IllegalStateException("Inicio de combate Gladiatrool no confirmado")</ID>
+    <ID>UseCheckOrError:ForgelancePortalRuntime.kt$ForgelancePortalRuntime$throw IllegalStateException("Unpublished Forgelance rank")</ID>
+    <ID>UseCheckOrError:ForgelanceRuntimeData.kt$ForgelanceRuntimeData$throw IllegalStateException("Catálogo Forgelance inválido.")</ID>
+    <ID>UseCheckOrError:ForgelanceSpearManager.kt$ForgelanceSpearManager$throw IllegalStateException("Missing modern summon shell 440")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Confirmed quest states not initialized")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Dialogue context required")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("El signo de compañero no es un objeto de misión nativo vinculado")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Event catalogue no longer available")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Event ownership mismatch")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Invalid NPC context")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Invalid XP rate")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Merchant templates incomplete or invalid cost")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Native objective installation incomplete")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Native quest/map installation incomplete")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Quest response no longer available")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Reward entity requires a specific atomic adapter")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Reward template requires its specific atomic adapter")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime$throw IllegalStateException("Wrong NPC")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$throw IllegalStateException("Frigost initialization failed; restart after fixing installation")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$throw IllegalStateException("No active stage")</ID>
+    <ID>UseCheckOrError:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$throw IllegalStateException("Objective not currently available")</ID>
+    <ID>UseCheckOrError:GameObject.kt$GameObject$throw IllegalStateException("Object reconciliation pending")</ID>
+    <ID>UseCheckOrError:GladiaAssetMigration.kt$GladiaAssetMigration$throw IllegalStateException("Monnaie inconnue")</ID>
+    <ID>UseCheckOrError:GladiaEffect.kt$GladiaEffect$throw IllegalStateException("Invocación Gladiatrool no adaptada")</ID>
+    <ID>UseCheckOrError:GladiaEnemies.kt$GladiaEnemies.Companion$throw IllegalStateException("Corrections ciblées requises")</ID>
+    <ID>UseCheckOrError:GladiaEnemies.kt$GladiaEnemies.Companion$throw IllegalStateException("Correspondencia Manteau de laine / Moumouth ausente")</ID>
+    <ID>UseCheckOrError:GladiaEnemies.kt$GladiaEnemies.Companion$throw IllegalStateException("Critique final Moon absent")</ID>
+    <ID>UseCheckOrError:GladiaEnemies.kt$GladiaEnemies.Companion$throw IllegalStateException("Ennemis incompatibles")</ID>
+    <ID>UseCheckOrError:GladiaEngine.kt$GladiaEngine$throw IllegalStateException("Disparador no adaptado")</ID>
+    <ID>UseCheckOrError:GladiaEngine.kt$GladiaEngine$throw IllegalStateException("Tónica de hechizo no reconocida")</ID>
+    <ID>UseCheckOrError:GladiaFightRules.kt$GladiaFightRules$throw IllegalStateException("Vínculo de Favor inválido")</ID>
+    <ID>UseCheckOrError:GladiaFinalShop.kt$GladiaFinalShop$throw IllegalStateException("Cosmético nativo ausente, divergente o no neutro")</ID>
+    <ID>UseCheckOrError:GladiaFinalShop.kt$GladiaFinalShop$throw IllegalStateException("Definición de la mascota cosmética ausente")</ID>
+    <ID>UseCheckOrError:GladiaFinalShop.kt$GladiaFinalShop$throw IllegalStateException("Entrega especializada de montura requerida")</ID>
+    <ID>UseCheckOrError:GladiaKarnage.kt$GladiaKarnage$throw IllegalStateException("Diviseur Karnage hors limites")</ID>
+    <ID>UseCheckOrError:GladiaKarnage.kt$GladiaKarnage$throw IllegalStateException("Formule Karnage mal formée")</ID>
+    <ID>UseCheckOrError:GladiaKarnage.kt$GladiaKarnage$throw IllegalStateException("Modificación Karnage sin procedencia explícita")</ID>
+    <ID>UseCheckOrError:GladiaKarnage.kt$GladiaKarnage$throw IllegalStateException("Provenance Karnage manquante")</ID>
+    <ID>UseCheckOrError:GladiaOutcomes.kt$GladiaOutcomes.Companion$throw IllegalStateException("Dos resultados contradictorios para el mismo combate")</ID>
+    <ID>UseCheckOrError:GladiaOutcomes.kt$GladiaOutcomes.Outcome$throw IllegalStateException("Fecha de resultado inválida")</ID>
+    <ID>UseCheckOrError:GladiaOutcomes.kt$GladiaOutcomes.Outcome$throw IllegalStateException("Monstruo de resultado inválido")</ID>
+    <ID>UseCheckOrError:GladiaOutcomes.kt$GladiaOutcomes.Outcome$throw IllegalStateException("Resultado Gladiatrool inválido")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Baremo fuera de límites : $key")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Baremo mal formado : gladia.$key")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Baremo no confirmado : gladia.$key")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Bonus Favor Enutrof incompatible con la referencia +2/+5")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("El baremo patrimonial no certifica las piezas de la run : $full")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Evolutio debe costar 3 monedas según el ajuste final")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Número de relanzamientos inválido")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Procedencia económica ausente : $full")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Reventa de Udo Magnus I/II a 3 prohibida por el ajuste final")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Salle hors limites : $key")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Techo de recarga inferior al coste inicial")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Tónica de hechizo no revendible")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Victoires hors limites")</ID>
+    <ID>UseCheckOrError:GladiaProtocol.kt$GladiaProtocol$throw IllegalStateException("Vista pública demasiado larga")</ID>
+    <ID>UseCheckOrError:GladiaQuests.kt$GladiaQuests.Companion$throw IllegalStateException("Douze variantes de Marathon requises")</ID>
+    <ID>UseCheckOrError:GladiaQuests.kt$GladiaQuests.Companion$throw IllegalStateException("Lista de Notend sin procedencia")</ID>
+    <ID>UseCheckOrError:GladiaQuests.kt$GladiaQuests.Companion$throw IllegalStateException("Liste vide")</ID>
+    <ID>UseCheckOrError:GladiaQuests.kt$GladiaQuests.Companion$throw IllegalStateException("Misiones incompatibles")</ID>
+    <ID>UseCheckOrError:GladiaQuests.kt$GladiaQuests.Companion$throw IllegalStateException("Misión de los Doce duplicada")</ID>
+    <ID>UseCheckOrError:GladiaQuests.kt$GladiaQuests.Companion$throw IllegalStateException("Objectif de Notend interdit/incomplet")</ID>
+    <ID>UseCheckOrError:GladiaQuests.kt$GladiaQuests.Companion$throw IllegalStateException("Recompensa de Maratón divergente")</ID>
+    <ID>UseCheckOrError:GladiaQuests.kt$GladiaQuests.Companion$throw IllegalStateException("Recompensas de los Doce divergentes del catálogo certificado")</ID>
+    <ID>UseCheckOrError:GladiaQuests.kt$GladiaQuests.Companion$throw IllegalStateException("Recorrido de los Doce ausente")</ID>
+    <ID>UseCheckOrError:GladiaRewardCatalog.kt$GladiaRewardCatalog.Companion$throw IllegalStateException("Catalogue Gladiatroc incompatible")</ID>
+    <ID>UseCheckOrError:GladiaRoster.kt$GladiaRoster.Companion$throw IllegalStateException("Composición de sala inválida")</ID>
+    <ID>UseCheckOrError:GladiaRoster.kt$GladiaRoster.Companion$throw IllegalStateException("Dix salles requises")</ID>
+    <ID>UseCheckOrError:GladiaRoster.kt$GladiaRoster.Companion$throw IllegalStateException("Entrada de roster incompleta")</ID>
+    <ID>UseCheckOrError:GladiaRoster.kt$GladiaRoster.Companion$throw IllegalStateException("Monstruo sin sala")</ID>
+    <ID>UseCheckOrError:GladiaRoster.kt$GladiaRoster.Companion$throw IllegalStateException("Restriction finale Crok/Fanjipann violée")</ID>
+    <ID>UseCheckOrError:GladiaRoster.kt$GladiaRoster.Companion$throw IllegalStateException("Roster incompatible")</ID>
+    <ID>UseCheckOrError:GladiaRoster.kt$GladiaRoster.Companion$throw IllegalStateException("Sala/rol/peso inválido")</ID>
+    <ID>UseCheckOrError:GladiaRoster.kt$GladiaRoster.Companion$throw IllegalStateException("Tirage hors pool")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Antiguas Medallas compartidas insuficientes")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Carta de continuación no disponible")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Certificado RAM divergente : reconciliación necesaria")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Certificat Karnage natif absent")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Compra reservada a Gladiatroc, fuera de partida")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Intercambio final reservado al diálogo de Gladiatroc, fuera de partida")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Intercambio histórico múltiple")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Karnage ya desbloqueado o se requieren 80 antiguas Medallas")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Objeto RAM divergente : reconciliación necesaria")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Objeto histórico ausente del catálogo")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Personaje ocupado o en reconciliación")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Propietario del resultado divergente")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Recorrido Karnage requerido, medallas insuficientes o montura ya adquirida")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Saldo compartido insuficiente")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Una transacción espera su confirmación ; consultar sin repetir la acción")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Vista obsoleta : actualiza antes de comprar")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Action inconnue")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Arme Gladiatrool indisponible")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Colisión de respuesta Gladiatrool : $response")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Destination de salle divergente")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Destino Gladiatrool no disponible antes de la transacción")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Diálogo Gladiatrool no autorizado")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Elección reservada a las doce clases nativas, fuera de combate y transformación")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Elige primero una encarnación sobre una losa")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Entrada Gladiatrool rechazada antes de cualquier pago")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Entrada no disponible o vista obsoleta : actualiza antes de reintentar")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Entrega Karnage reservada a Gladiatroc")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Esquema Login inválido")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Ficha de entrada ausente")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Gladiatrool indisponible")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Invocación Gladiatrool no disponible")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Kit de entrada incompleto")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Nivel 50 requerido")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Pareja en otra sala o partida")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Partida ausente")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Partida ya en curso")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Perfil nativo de encarnación ausente")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Personaje en curso de reconciliación")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Reconciliación de entrada incoherente")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Recorrido de misión inaccesible aquí")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Sal primero del combate por el recorrido nativo")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Salle suivante indisponible")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Teletransporte no confirmado ; retomar la partida sin nuevo pago")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Tercer participante rechazado")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Tienda inaccesible en combate o fuera de partida")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Tienda no disponible durante esta acción")</ID>
+    <ID>UseCheckOrError:GladiaSettlement.kt$GladiaSettlement.Companion$throw IllegalStateException("Resultados contradictorios, ninguna confirmación suplementaria")</ID>
+    <ID>UseCheckOrError:GladiaShop.kt$GladiaShop.Companion$throw IllegalStateException("Bonus de tónica no confirmado : $key")</ID>
+    <ID>UseCheckOrError:GladiaShop.kt$GladiaShop.Companion$throw IllegalStateException("Bonus duplicado")</ID>
+    <ID>UseCheckOrError:GladiaShop.kt$GladiaShop.Companion$throw IllegalStateException("Bonus mal formado")</ID>
+    <ID>UseCheckOrError:GladiaSpells.kt$GladiaSpells$throw IllegalStateException("Classe native requise")</ID>
+    <ID>UseCheckOrError:GladiaSpells.kt$GladiaSpells.Companion$throw IllegalStateException("Catalogue Gladiatrool incompatible")</ID>
+    <ID>UseCheckOrError:GladiaSpells.kt$GladiaSpells.Companion$throw IllegalStateException("Identificador dedicado inválido")</ID>
+    <ID>UseCheckOrError:GladiaSpells.kt$GladiaSpells.Companion$throw IllegalStateException("Structure de grade non reconnue")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Agregado Gladiatrool inválido")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Barra de arena inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Bonus permanente de arena inválido")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Ciclo temporal inválido")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Continuación Gladiatrool inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Cuota de misión inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Desbloqueo Bouftea sin recibo")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Disparador inválido")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Disparadores ausentes")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Emplazamiento inválido")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Encarnación seleccionada inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Ganancia diferida inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Guardado de migración inválido")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Historique Karnage absent")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Misión compartida inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Naturaleza de recompensa inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Participants invalides")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Pasiva inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Progresión de misión inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Rango inválido")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Reconciliación Karnage incoherente")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Run Gladiatrool inválido")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Tienda inválida")</ID>
+    <ID>UseCheckOrError:GladiaState.kt$GladiaState$throw IllegalStateException("Trazado de entrega inválido")</ID>
+    <ID>UseCheckOrError:GladiaSummons.kt$GladiaSummons$throw IllegalStateException("Carga de invocación parcial")</ID>
+    <ID>UseCheckOrError:GladiaSummons.kt$GladiaSummons$throw IllegalStateException("Grado de invocación divergente")</ID>
+    <ID>UseCheckOrError:GladiaSummons.kt$GladiaSummons$throw IllegalStateException("Invocación privada ausente : $id")</ID>
+    <ID>UseCheckOrError:GladiaSummons.kt$GladiaSummons.Companion$throw IllegalStateException("Catalogue invocations incomplet")</ID>
+    <ID>UseCheckOrError:GladiaSummons.kt$GladiaSummons.Companion$throw IllegalStateException("Grado de invocación inválido")</ID>
+    <ID>UseCheckOrError:GladiaSummons.kt$GladiaSummons.Companion$throw IllegalStateException("Hechizo de invocación no aislado")</ID>
+    <ID>UseCheckOrError:GladiaSummons.kt$GladiaSummons.Companion$throw IllegalStateException("Invocación ausente o duplicada")</ID>
+    <ID>UseCheckOrError:GladiaSummons.kt$GladiaSummons.Companion$throw IllegalStateException("Invocations incompatibles")</ID>
+    <ID>UseCheckOrError:GladiaTonics.kt$GladiaTonics$throw IllegalStateException("Disparador mal formado")</ID>
+    <ID>UseCheckOrError:GladiaTonics.kt$GladiaTonics$throw IllegalStateException("Disparador no válido")</ID>
+    <ID>UseCheckOrError:GladiaTonics.kt$GladiaTonics$throw IllegalStateException("Registre toniques incompatible")</ID>
+    <ID>UseCheckOrError:GladiaTonics.kt$GladiaTonics$throw IllegalStateException("Registre toniques incomplet")</ID>
+    <ID>UseCheckOrError:GladiaTonics.kt$GladiaTonics$throw IllegalStateException("Tonique non valide")</ID>
+    <ID>UseCheckOrError:GladiaTonics.kt$GladiaTonics$throw IllegalStateException("Tónica duplicada $key")</ID>
+    <ID>UseCheckOrError:GladiaWeapons.kt$GladiaWeapons$throw IllegalStateException("Arma de encarnación ausente")</ID>
+    <ID>UseCheckOrError:GladiaWeapons.kt$GladiaWeapons.Companion$throw IllegalStateException("Arma incompleta")</ID>
+    <ID>UseCheckOrError:GladiaWeapons.kt$GladiaWeapons.Companion$throw IllegalStateException("Catalogue armes incompatible")</ID>
+    <ID>UseCheckOrError:GladiaWeapons.kt$GladiaWeapons.Companion$throw IllegalStateException("Douze armes requises")</ID>
+    <ID>UseCheckOrError:GladiaWeapons.kt$GladiaWeapons.Companion$throw IllegalStateException("Efecto de arma inválido")</ID>
+    <ID>UseCheckOrError:GladiaWeapons.kt$GladiaWeapons.Companion$throw IllegalStateException("Encarnación de arma inválida")</ID>
+    <ID>UseCheckOrError:HdvSaleRuntime.kt$HdvSaleRuntime$throw IllegalStateException("Committed listing memory reconciliation failed")</ID>
+    <ID>UseCheckOrError:HdvSaleRuntime.kt$HdvSaleRuntime$throw IllegalStateException("HDV bank settlement awaiting reconciliation")</ID>
+    <ID>UseCheckOrError:HdvSaleRuntime.kt$HdvSaleRuntime$throw IllegalStateException("HDV lock required")</ID>
+    <ID>UseCheckOrError:HeroTeamJournal.kt$HeroTeamJournal$throw IllegalStateException("Catalogue absent")</ID>
+    <ID>UseCheckOrError:HuppermageRuntimeData.kt$HuppermageRuntimeData$throw IllegalStateException("Catálogo Huppermage inválido.")</ID>
+    <ID>UseCheckOrError:ItemRarity.kt$ItemRarity$throw IllegalStateException("Not a fresh eligible instance")</ID>
+    <ID>UseCheckOrError:ModernClassRegistryData.kt$ModernClassRegistryData$throw IllegalStateException("Lectura SQL del registro moderno imposible.")</ID>
+    <ID>UseCheckOrError:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalStateException("FM XP owner changed")</ID>
+    <ID>UseCheckOrError:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalStateException("FM bank commit awaiting reconciliation; restart/reload required")</ID>
+    <ID>UseCheckOrError:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalStateException("Native result missing")</ID>
+    <ID>UseCheckOrError:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalStateException("Receipt collision")</ID>
+    <ID>UseCheckOrError:ModernPortalCastData.kt$ModernPortalCastData$throw IllegalStateException("Duplicate modern rank")</ID>
+    <ID>UseCheckOrError:ModernSpellLegacyBridgeCatalog.kt$ModernSpellLegacyBridgeCatalog$throw IllegalStateException("El catálogo de rangos modernos debe inicializarse antes del puente legacy.")</ID>
+    <ID>UseCheckOrError:ModernSpellLegacyBridgeCatalog.kt$ModernSpellLegacyBridgeCatalog$throw IllegalStateException("El catálogo fuente moderno debe inicializarse antes del puente legacy.")</ID>
+    <ID>UseCheckOrError:ModernSpellLegacyBridgeCatalog.kt$ModernSpellLegacyBridgeCatalog$throw IllegalStateException("El puente legacy contiene una entrada nula.")</ID>
+    <ID>UseCheckOrError:ModernSpellLegacyBridgeCatalog.kt$ModernSpellLegacyBridgeCatalog$throw IllegalStateException("Le pont legacy doit contenir exactement 154 correspondances.")</ID>
+    <ID>UseCheckOrError:ModernSpellLegacyBridgeData.kt$ModernSpellLegacyBridgeData$throw IllegalStateException("Lectura SQL del puente legacy moderno imposible.")</ID>
+    <ID>UseCheckOrError:ModernSpellMigrationPlanner.kt$ModernSpellMigrationPlanner$throw IllegalStateException("Los catálogos modernos deben inicializarse antes de preparar una migración.")</ID>
+    <ID>UseCheckOrError:ModernSpellRankCatalog.kt$ModernSpellRankCatalog$throw IllegalStateException("El catálogo de hechizos modernos debe cargarse antes de los rangos.")</ID>
+    <ID>UseCheckOrError:ModernSpellRankCatalog.kt$ModernSpellRankCatalog$throw IllegalStateException("El catálogo de rangos contiene una entrada nula.")</ID>
+    <ID>UseCheckOrError:ModernSpellRankData.kt$ModernSpellRankData$throw IllegalStateException("Lectura SQL de los rangos modernos imposible.")</ID>
+    <ID>UseCheckOrError:ModernSpellRankResolverSelfTest.kt$ModernSpellRankResolverSelfTest$throw IllegalStateException("El rango máximo debería detectarse en el nivel 200.")</ID>
+    <ID>UseCheckOrError:ModernSpellRuntimeLiveRegistrySelfTest.kt$ModernSpellRuntimeLiveRegistrySelfTest$throw IllegalStateException("154 hechizos esperados.")</ID>
+    <ID>UseCheckOrError:ModernSpellSourceCatalog.kt$ModernSpellSourceCatalog$throw IllegalStateException("El catálogo fuente moderno contiene una definición nula.")</ID>
+    <ID>UseCheckOrError:ModernSpellSourceData.kt$ModernSpellSourceData$throw IllegalStateException("Lectura SQL del catálogo fuente moderno imposible.")</ID>
+    <ID>UseCheckOrError:OuginakRuntimeData.kt$OuginakRuntimeData$throw IllegalStateException("Catálogo Ouginak inválido.")</ID>
+    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("El puente legacy moderno debe inicializarse antes de la carga de los hechizos de personaje.")</ID>
+    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Kit Gladiatrool incomplet")</ID>
+    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Kit Gladiatrool no cargado")</ID>
+    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("La sustitución de apariencia está reservada a los proxies de invocación controlada")</ID>
+    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Sobrecapa Gladiatrool inválida")</ID>
+    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Transformación o combate ya activo")</ID>
+    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Transformation native incompatible")</ID>
+    <ID>UseCheckOrError:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$throw IllegalStateException("Aucun rang pour la coque Demonis 440.")</ID>
+    <ID>UseCheckOrError:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$throw IllegalStateException("Template de coque Demonis 440 absent.")</ID>
+    <ID>UseCheckOrError:PrestigeRuntime.kt$PrestigeRuntime$throw IllegalStateException("Native XP reference changed; Prestige requires an audited migration")</ID>
+    <ID>UseCheckOrError:QuestAllies.kt$QuestAllies$throw IllegalStateException("No free cell for quest support")</ID>
+    <ID>UseCheckOrError:QuestAllies.kt$QuestAllies$throw IllegalStateException("Quest support level absent")</ID>
+    <ID>UseCheckOrError:QuestAllies.kt$QuestAllies$throw IllegalStateException("Quest support owner unavailable")</ID>
+    <ID>UseCheckOrError:QuestAllies.kt$QuestAllies$throw IllegalStateException("Quest support spell kit absent")</ID>
+    <ID>UseCheckOrError:QuestAllies.kt$QuestAllies$throw IllegalStateException("Quest support template unavailable or reward-bearing")</ID>
+    <ID>UseCheckOrError:QuestAllies.kt$QuestAllies$throw IllegalStateException("Quest water vulnerability spell absent")</ID>
+    <ID>UseCheckOrError:QuestCatalog.kt$QuestCatalog.Companion$throw IllegalStateException("Reference ID has no approved mapping")</ID>
+    <ID>UseCheckOrError:QuestCertificates.kt$QuestCertificates$throw IllegalStateException("Invalid certificate issue date")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Combate de misión nativo rechazado")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("El encuentro de almas no es capturable")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Encounter initial cooldown is outside all enemy spell kits")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Encounter passive has no native cell")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Encounter rule spell missing")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Incomplete native quest group")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Invalid quest group size")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Map entity IDs exhausted")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Mapped quest enemy has no native spell kit")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Quest fight context unavailable")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Quest map has no native preparation cells")</ID>
+    <ID>UseCheckOrError:QuestCombats.kt$QuestCombats$throw IllegalStateException("Ratio de veneno PA inválido")</ID>
+    <ID>UseCheckOrError:QuestCompanionCombat.kt$QuestCompanionCombat$throw IllegalStateException("Companion spell rank not installed")</ID>
+    <ID>UseCheckOrError:QuestCompanionCombat.kt$QuestCompanionCombat$throw IllegalStateException("Native Mini Nuit art absent")</ID>
+    <ID>UseCheckOrError:QuestCompanionCombat.kt$QuestCompanionCombat$throw IllegalStateException("Native companion kit silently truncated")</ID>
+    <ID>UseCheckOrError:QuestCompanionSelection.kt$QuestCompanionSelection$throw IllegalStateException("Companion sign no longer owned")</ID>
+    <ID>UseCheckOrError:QuestCompanionSelection.kt$QuestCompanionSelection$throw IllegalStateException("Duplicate item identity")</ID>
+    <ID>UseCheckOrError:QuestCompanionSelection.kt$QuestCompanionSelection$throw IllegalStateException("Invalid companion ownership")</ID>
+    <ID>UseCheckOrError:QuestCompanionSelection.kt$QuestCompanionSelection$throw IllegalStateException("Multiple active companions")</ID>
+    <ID>UseCheckOrError:QuestCosmetics.kt$QuestCosmetics$throw IllegalStateException("Invalid cosmetic curse effects")</ID>
+    <ID>UseCheckOrError:QuestCosmetics.kt$QuestCosmetics$throw IllegalStateException("Una transformación o maldición ya está activa. Ningún objeto consumido.")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Clock moved backwards")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Cooldown")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Corrupt objective progress")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Corrupt quest state")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Daily cooldown")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Duplicate step reward state")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Orphan collection")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Quest already active")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Quest not repeatable")</ID>
+    <ID>UseCheckOrError:QuestFlow.kt$QuestFlow$throw IllegalStateException("Quest start refused")</ID>
+    <ID>UseCheckOrError:QuestFollowers.kt$QuestFollowers$throw IllegalStateException("Termina la escolta de tu seguidor actual antes de esta adopción. Ningún objeto entregado.")</ID>
+    <ID>UseCheckOrError:QuestItemPlanner.kt$QuestItemPlanner$throw IllegalStateException("Insufficient unequipped items")</ID>
+    <ID>UseCheckOrError:QuestItemPlanner.kt$QuestItemPlanner$throw IllegalStateException("Invalid generated reward item")</ID>
+    <ID>UseCheckOrError:QuestItemPlanner.kt$QuestItemPlanner$throw IllegalStateException("Selected unequipped item unavailable")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Character missing")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Committed character changed before reconciliation")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Committed item changed")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Committed item missing")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Committed native journal missing")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Deleted/new object identity mismatch")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Duplicate native journal")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Expected one pending operation per character")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Incomplete reconciliation receipt")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Missing reconciliation evidence")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Native inventory identity mismatch")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Native item round-trip mismatch")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Native journal mapping missing")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Native/Prestige save not confirmed")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Previous commit unresolved")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalStateException("Unreconciled character")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge.Companion$throw IllegalStateException("Duplicate inventory ID")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge.Companion$throw IllegalStateException("Mapped item template missing")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge.Companion$throw IllegalStateException("Null inventory")</ID>
+    <ID>UseCheckOrError:QuestNativeBridge.kt$QuestNativeBridge.Companion$throw IllegalStateException("Player serialization required")</ID>
+    <ID>UseCheckOrError:QuestNativeFacts.kt$QuestNativeFacts$throw IllegalStateException("Certificate date mapping absent")</ID>
+    <ID>UseCheckOrError:QuestNativeFacts.kt$QuestNativeFacts$throw IllegalStateException("Job mapping absent")</ID>
+    <ID>UseCheckOrError:QuestNativeFacts.kt$QuestNativeFacts$throw IllegalStateException("Static criterion absent/cyclic")</ID>
+    <ID>UseCheckOrError:QuestNativeIds.kt$QuestNativeIds$throw IllegalStateException("Exchange allocator timed out")</ID>
+    <ID>UseCheckOrError:QuestNativeIds.kt$QuestNativeIds$throw IllegalStateException("Exchange allocator unavailable")</ID>
+    <ID>UseCheckOrError:QuestNativeIds.kt$QuestNativeIds$throw IllegalStateException("Invalid native quest row ID")</ID>
+    <ID>UseCheckOrError:QuestPersistenceFence.kt$QuestPersistenceFence$throw IllegalStateException("Quest fence ownership required")</ID>
+    <ID>UseCheckOrError:QuestShop.kt$QuestShop$throw IllegalStateException("Merchant offer expired or already used")</ID>
+    <ID>UseCheckOrError:QuestShop.kt$QuestShop$throw IllegalStateException("Merchant offer unavailable")</ID>
+    <ID>UseCheckOrError:QuestShop.kt$QuestShop$throw IllegalStateException("No hay suficientes kamas para esta compra.")</ID>
+    <ID>UseCheckOrError:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalStateException("Item identity collision or missing row")</ID>
+    <ID>UseCheckOrError:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalStateException("Item snapshot changed")</ID>
+    <ID>UseCheckOrError:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalStateException("Native quest row collision")</ID>
+    <ID>UseCheckOrError:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalStateException("Player ownership mismatch")</ID>
+    <ID>UseCheckOrError:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalStateException("Player snapshot changed")</ID>
+    <ID>UseCheckOrError:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalStateException("Previous operation must be reconciled first")</ID>
+    <ID>UseCheckOrError:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalStateException("Quest snapshot changed")</ID>
+    <ID>UseCheckOrError:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalStateException("Stored quest identity mismatch")</ID>
+    <ID>UseCheckOrError:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalStateException("Unexpected native quest row state")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Contrato de refresco inmediato de movimientos Roublard inválido.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Decisión de oficio Botte inválida.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Detonador debe exigir 1 PA pero debitar 0 PA tras reembolso inmediato.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("El coste progresivo no debe contaminar los hechizos fuera de bomba.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("El desplazamiento fijo no debe contaminar los otros hechizos.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("El efecto de visualización Combo Roublard no está registrado.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("El reembolso de Detonador no debe modificar ningún otro hechizo.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Espingole doit repousser de deux cases.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Identidades elementales de las cuatro bombas inválidas.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Identifiant Combo visible Roublard inattendu.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Identificador de visualización Combo Roublard inválido.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Las resoluciones de zonas de bombas comparten un estado mutable.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Marqueur runtime r94 final absent.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Pulsar doit repousser de deux cases.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Remisión debe usar un buff legible y no el estado Unity 3795.")</ID>
+    <ID>UseCheckOrError:RoublardRuntimeCatalogSelfTest.kt$RoublardRuntimeCatalogSelfTest$throw IllegalStateException("Roublardise debe aceptar una celda libre, el lanzador o una celda ocupada resuelta después.")</ID>
+    <ID>UseCheckOrError:SoulStone.kt$SoulStone$throw IllegalStateException("Captured native grade absent")</ID>
+    <ID>UseCheckOrError:StarPersistenceManager.kt$StarPersistenceManager$throw IllegalStateException("Sin ID de actor de mapa negativo libre")</ID>
+    <ID>UseCheckOrError:SteamerPortalSupport.kt$SteamerPortalSupport$throw IllegalStateException("Aspiration primary branches missing")</ID>
+    <ID>UseCheckOrError:SteamerPortalSupport.kt$SteamerPortalSupport$throw IllegalStateException("Scaphandre primary branches missing")</ID>
+    <ID>UseCheckOrError:SteamerTurretManager.kt$SteamerTurretManager$throw IllegalStateException("Template de coque Steamer 440 absent.")</ID>
+    <ID>UseCheckOrError:ZobalPortalSupport.kt$ZobalPortalSupport$throw IllegalStateException("Carnavalo conditional lines missing")</ID>
+    <ID>UseCheckOrError:ZobalRuntimeCatalog.kt$ZobalRuntimeCatalog$throw IllegalStateException("Template visuel Grimace 211 absent.")</ID>
+    <ID>UseRequire:Account.kt$Account$throw IllegalArgumentException("Bank value")</ID>
+    <ID>UseRequire:AchievementCatalog.kt$AchievementCatalog$throw IllegalArgumentException("catalog version/empty")</ID>
+    <ID>UseRequire:AchievementCatalog.kt$AchievementCatalog.Companion$throw IllegalArgumentException("meta cycle")</ID>
+    <ID>UseRequire:AchievementCatalog.kt$AchievementCatalog.Companion$throw IllegalArgumentException("meta dependency/scope")</ID>
+    <ID>UseRequire:AchievementEngine.kt$AchievementEngine$throw IllegalArgumentException("actor")</ID>
+    <ID>UseRequire:AchievementEngine.kt$AchievementEngine$throw IllegalArgumentException("disabled/unknown achievement")</ID>
+    <ID>UseRequire:AchievementEngine.kt$AchievementEngine.Companion$throw IllegalArgumentException("owner")</ID>
+    <ID>UseRequire:AchievementEngine.kt$AchievementEngine.Event$throw IllegalArgumentException("event")</ID>
+    <ID>UseRequire:AchievementPresentation.kt$AchievementPresentation$throw IllegalArgumentException("invalid id")</ID>
+    <ID>UseRequire:AchievementPresentation.kt$AchievementPresentation$throw IllegalArgumentException("invalid selection")</ID>
+    <ID>UseRequire:AchievementPresentation.kt$AchievementPresentation$throw IllegalArgumentException("selection too large")</ID>
+    <ID>UseRequire:AchievementRuntime.kt$AchievementRuntime$throw IllegalArgumentException("page/filter")</ID>
+    <ID>UseRequire:AchievementRuntime.kt$AchievementRuntime$throw IllegalArgumentException("unknown definition")</ID>
+    <ID>UseRequire:AutoHdvRules.kt$AutoHdvRules$throw IllegalArgumentException("Malformed HDV catalogue")</ID>
+    <ID>UseRequire:AutoHdvRules.kt$AutoHdvRules$throw IllegalArgumentException("Malformed monster catalogue")</ID>
+    <ID>UseRequire:Fighter.kt$Fighter$throw IllegalArgumentException("El GFX visual de un combatiente debe ser estrictamente positivo.")</ID>
+    <ID>UseRequire:GameClient.kt$GameClient$throw IllegalArgumentException()</ID>
+    <ID>UseRequire:GameObject.kt$GameObject$throw IllegalArgumentException("HDV quantity")</ID>
+    <ID>UseRequire:GladiaOutcomes.kt$GladiaOutcomes$throw IllegalArgumentException("Identidad de diario inválida")</ID>
+    <ID>UseRequire:GladiaProtocol.kt$GladiaProtocol$throw IllegalArgumentException("Argumento inválido")</ID>
+    <ID>UseRequire:GladiaProtocol.kt$GladiaProtocol$throw IllegalArgumentException("Petición inválida")</ID>
+    <ID>UseRequire:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalArgumentException("Argumento de entrada inválido")</ID>
+    <ID>UseRequire:GladiaStore.kt$GladiaStore$throw IllegalArgumentException("Prefijo SQL no autorizado")</ID>
+    <ID>UseRequire:GladiaStore.kt$GladiaStore.Companion$throw IllegalArgumentException("Identidad cuenta/servidor inválida")</ID>
+    <ID>UseRequire:HdvEntry.kt$HdvEntry$throw IllegalArgumentException("Sale identity")</ID>
+    <ID>UseRequire:HdvEntry.kt$HdvEntry$throw IllegalArgumentException("Seller")</ID>
+    <ID>UseRequire:HdvMarketProtocol.kt$HdvMarketProtocol$throw IllegalArgumentException()</ID>
+    <ID>UseRequire:HdvSaleStore.kt$HdvSaleStore$throw IllegalArgumentException("Invalid filters")</ID>
+    <ID>UseRequire:HdvSaleStore.kt$HdvSaleStore$throw IllegalArgumentException("Invalid source")</ID>
+    <ID>UseRequire:HdvSaleStore.kt$HdvSaleStore$throw IllegalArgumentException("Invalid template")</ID>
+    <ID>UseRequire:HdvSaleStore.kt$HdvSaleStore$throw IllegalArgumentException("Petición de historial inválida")</ID>
+    <ID>UseRequire:HdvSaleStore.kt$HdvSaleStore.Companion$throw IllegalArgumentException("Invalid period")</ID>
+    <ID>UseRequire:HdvSaleStore.kt$HdvSaleStore.Companion$throw IllegalArgumentException("Invalid schema")</ID>
+    <ID>UseRequire:HeroTeamJournal.kt$HeroTeamJournal$throw IllegalArgumentException("Diario caducado")</ID>
+    <ID>UseRequire:HeroTeamJournal.kt$HeroTeamJournal$throw IllegalArgumentException("Página ausente")</ID>
+    <ID>UseRequire:ItemRarity.kt$ItemRarity$throw IllegalArgumentException("RNG slot out of bounds")</ID>
+    <ID>UseRequire:ItemRarity.kt$ItemRarity$throw IllegalArgumentException("Unknown V1 rarity")</ID>
+    <ID>UseRequire:ManagementControl.kt$ManagementControl$throw IllegalArgumentException("formato inválido")</ID>
+    <ID>UseRequire:ManagementControl.kt$ManagementControl$throw IllegalArgumentException("processus destinataire incorrect")</ID>
+    <ID>UseRequire:ManagementControl.kt$ManagementControl$throw IllegalArgumentException("solicitud expirada")</ID>
+    <ID>UseRequire:ModernAreaDamage.kt$ModernAreaDamage$throw IllegalArgumentException("Negative zone parameter")</ID>
+    <ID>UseRequire:ModernClassRegistry.kt$ModernClassRegistry$throw IllegalArgumentException("El registro moderno no puede inicializarse con una fuente nula.")</ID>
+    <ID>UseRequire:ModernCriticalPolicy.kt$ModernCriticalPolicy$throw IllegalArgumentException("Critical die outside 1..10000")</ID>
+    <ID>UseRequire:ModernCriticalPolicy.kt$ModernCriticalPolicy$throw IllegalArgumentException("Unpublished modern rank")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Abre un taller de forjamagia.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Comando FM inválido.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Escritura FM anulada ; objeto y runas conservados.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Identificador inválido.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Intento rechazado por el motor ; ningún consumo registrado.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Intento ya registrado ; vuelve a abrir el taller.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Nivel de oficio insuficiente.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Orden de intentos inválido.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Persistencia pendiente de reconciliación.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Runa agotada en el inventario y el banco.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Selecciona un objeto y una runa referenciada.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Sesión diferente ; ningún intento efectuado.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Signature indisponible.")</ID>
+    <ID>UseRequire:ModernFmRuntime.kt$ModernFmRuntime$throw IllegalArgumentException("Taller no disponible o serie nativa activa.")</ID>
+    <ID>UseRequire:ModernFmStore.kt$ModernFmStore$throw IllegalArgumentException("Schema")</ID>
+    <ID>UseRequire:ModernInvocationControl.kt$ModernInvocationControl$throw IllegalArgumentException("Invocación moderna controlada incompleta")</ID>
+    <ID>UseRequire:ModernSpellLegacyBridgeCatalog.kt$ModernSpellLegacyBridgeCatalog$throw IllegalArgumentException("El puente legacy no puede inicializarse con una fuente nula.")</ID>
+    <ID>UseRequire:ModernSpellMigrationPlanner.kt$ModernSpellMigrationPlanner$throw IllegalArgumentException("El grado legacy debe ser superior o igual a 1.")</ID>
+    <ID>UseRequire:ModernSpellMigrationPlanner.kt$ModernSpellMigrationPlanner$throw IllegalArgumentException("El nivel de personaje debe ser superior o igual a 1.")</ID>
+    <ID>UseRequire:ModernSpellRankCatalog.kt$ModernSpellRankCatalog$throw IllegalArgumentException("La lista de rangos modernos no puede ser nula.")</ID>
+    <ID>UseRequire:ModernSpellRankResolver.kt$ModernSpellRankResolver$throw IllegalArgumentException("Los niveles de desbloqueo modernos deben ser estrictamente crecientes y &gt;= 1.")</ID>
+    <ID>UseRequire:ModernSpellRankResolver.kt$ModernSpellRankResolver$throw IllegalArgumentException("Un hechizo moderno debe exponer al menos un rango.")</ID>
+    <ID>UseRequire:ModernSpellRankResolver.kt$ModernSpellRankResolver$throw IllegalArgumentException("Un rango moderno no puede ser nulo.")</ID>
+    <ID>UseRequire:ModernSpellSourceCatalog.kt$ModernSpellSourceCatalog$throw IllegalArgumentException("El catálogo fuente moderno no puede inicializarse con una fuente nula.")</ID>
+    <ID>UseRequire:Player.kt$Player.Companion$throw IllegalArgumentException("Invalid companion proxy")</ID>
+    <ID>UseRequire:PrestigePolicy.kt$PrestigePolicy$throw IllegalArgumentException("Prestige state/configuration conflict; no silent reset")</ID>
+    <ID>UseRequire:PrestigePolicy.kt$PrestigePolicy.Config$throw IllegalArgumentException("Invalid Prestige tier")</ID>
+    <ID>UseRequire:PrestigePolicy.kt$PrestigePolicy.Config$throw IllegalArgumentException("Prestige XP exceeds transport precision")</ID>
+    <ID>UseRequire:PrestigePolicy.kt$PrestigePolicy.Config$throw IllegalArgumentException("Prestige configuration/provenance mismatch")</ID>
+    <ID>UseRequire:PrestigePolicy.kt$PrestigePolicy.Progress$throw IllegalArgumentException("Invalid persisted Prestige")</ID>
+    <ID>UseRequire:QuestAppearance.kt$QuestAppearance$throw IllegalArgumentException("Appearance needs ordered consuming search and later medical dialogue")</ID>
+    <ID>UseRequire:QuestAppearance.kt$QuestAppearance$throw IllegalArgumentException("Incomplete quest appearance")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Alternative recipient has no hand-in route")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Alternative start has no dialogue route")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Completion dependency missing or self-referential")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Duplicate objective ID")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Duplicate quest ID")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Duplicate search site ID")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Duplicate stage ID")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Encounter cannot satisfy its bound objective")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Encounter response outside NPC scope")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Incomplete mapped catalogue")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Invalid dialogue")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Invalid encounter spell rule")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Invalid escort restart NPC")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Invalid mapped encounter")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Invalid mapped enemy")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Invalid mapped merchant offer")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Invalid quest support identity")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Invalid quest support list")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Invalid response")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Missing item choice response")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("No encounter route")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("No merchant offer route")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("No quest start route")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Outfit de combate no mapeado")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Search encounter must bind its exact personal kill or capped show-item supply objective")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Shop response outside merchant scope")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unbound dated fight attempt")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unbound personal encounter drop")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unbound personal workshop supply")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unbound required encounter")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unbound victory encounter")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unmapped appointment response")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unmapped companion sign templates")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unmapped dated certificate")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unmapped dialogue objective")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unmapped item choice response")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unmapped response quest")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unreachable or unsupported grant choice")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unsupported encounter initial state")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unsupported escort supplies")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unsupported hand-in choices")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Unsupported initial quest supplies")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog$throw IllegalArgumentException("Wrong start NPC")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog.ShopOffer$throw IllegalArgumentException("Invalid offer currency")</ID>
+    <ID>UseRequire:QuestCatalog.kt$QuestCatalog.ShopOffer$throw IllegalArgumentException("Invalid workshop ingredients")</ID>
+    <ID>UseRequire:QuestCertificates.kt$QuestCertificates$throw IllegalArgumentException("Invalid certificate clock")</ID>
+    <ID>UseRequire:QuestCompanionCombat.kt$QuestCompanionCombat$throw IllegalArgumentException("Companion kit incomplete at unlock")</ID>
+    <ID>UseRequire:QuestCompanionCombat.kt$QuestCompanionCombat$throw IllegalArgumentException("Companion requires level30..200")</ID>
+    <ID>UseRequire:QuestCompanionCombat.kt$QuestCompanionCombat$throw IllegalArgumentException("Incomplete mapped companion")</ID>
+    <ID>UseRequire:QuestCompanionCombat.kt$QuestCompanionCombat$throw IllegalArgumentException("Independent removal requires a new native adapter")</ID>
+    <ID>UseRequire:QuestCompanionCombat.kt$QuestCompanionCombat$throw IllegalArgumentException("Unreviewed companion characteristics")</ID>
+    <ID>UseRequire:QuestCompanionCritical.kt$QuestCompanionCritical$throw IllegalArgumentException("Invalid companion critical buff")</ID>
+    <ID>UseRequire:QuestCompanionProfile.kt$QuestCompanionProfile$throw IllegalArgumentException("Companion level outside native range")</ID>
+    <ID>UseRequire:QuestCompanionProfile.kt$QuestCompanionProfile$throw IllegalArgumentException("Companion stat overflow")</ID>
+    <ID>UseRequire:QuestCompanionProfile.kt$QuestCompanionProfile$throw IllegalArgumentException("Empty companion spell progression")</ID>
+    <ID>UseRequire:QuestCompanionProfile.kt$QuestCompanionProfile$throw IllegalArgumentException("Empty companion stat ranges")</ID>
+    <ID>UseRequire:QuestCompanionProfile.kt$QuestCompanionProfile$throw IllegalArgumentException("Invalid characteristic")</ID>
+    <ID>UseRequire:QuestCompanionProfile.kt$QuestCompanionProfile$throw IllegalArgumentException("Invalid companion spell progression")</ID>
+    <ID>UseRequire:QuestCompanionProfile.kt$QuestCompanionProfile$throw IllegalArgumentException("Invalid companion stat range")</ID>
+    <ID>UseRequire:QuestCompanionProfile.kt$QuestCompanionProfile$throw IllegalArgumentException("Missing companion characteristics")</ID>
+    <ID>UseRequire:QuestCompanionProfile.kt$QuestCompanionProfile$throw IllegalArgumentException("Unordered companion spell progression")</ID>
+    <ID>UseRequire:QuestCompanionSelection.kt$QuestCompanionSelection$throw IllegalArgumentException("Duplicate or invalid companion sign")</ID>
+    <ID>UseRequire:QuestCompanionSelection.kt$QuestCompanionSelection$throw IllegalArgumentException("Missing companion signs")</ID>
+    <ID>UseRequire:QuestCompanionSelection.kt$QuestCompanionSelection$throw IllegalArgumentException("Not a companion sign")</ID>
+    <ID>UseRequire:QuestCompanionSpells.kt$QuestCompanionSpells$throw IllegalArgumentException("Companion alias ownership mismatch")</ID>
+    <ID>UseRequire:QuestCompanionSpells.kt$QuestCompanionSpells$throw IllegalArgumentException("Invalid companion spell rank")</ID>
+    <ID>UseRequire:QuestCompanionSpells.kt$QuestCompanionSpells$throw IllegalArgumentException("Unreviewed Inferno action")</ID>
+    <ID>UseRequire:QuestCompanionSpells.kt$QuestCompanionSpells$throw IllegalArgumentException("Unreviewed Inferno helper")</ID>
+    <ID>UseRequire:QuestCompanionSpells.kt$QuestCompanionSpells$throw IllegalArgumentException("Unreviewed Mandrin helper")</ID>
+    <ID>UseRequire:QuestCompanionSpells.kt$QuestCompanionSpells$throw IllegalArgumentException("Unreviewed Styx action")</ID>
+    <ID>UseRequire:QuestCompanionSpells.kt$QuestCompanionSpells$throw IllegalArgumentException("Unreviewed Styx helper")</ID>
+    <ID>UseRequire:QuestCompanionSpells.kt$QuestCompanionSpells$throw IllegalArgumentException("Unreviewed Will helper")</ID>
+    <ID>UseRequire:QuestCompanionSpells.kt$QuestCompanionSpells$throw IllegalArgumentException("Unsupported companion spell plan")</ID>
+    <ID>UseRequire:QuestCompanionSupport.kt$QuestCompanionSupport$throw IllegalArgumentException("Invalid bounce radius")</ID>
+    <ID>UseRequire:QuestCompanionSupport.kt$QuestCompanionSupport$throw IllegalArgumentException("Invalid delayed heal")</ID>
+    <ID>UseRequire:QuestCompanionSupport.kt$QuestCompanionSupport$throw IllegalArgumentException("Invalid delayed shield")</ID>
+    <ID>UseRequire:QuestCompanionSupport.kt$QuestCompanionSupport$throw IllegalArgumentException("Invalid incoming multiplier")</ID>
+    <ID>UseRequire:QuestCompanionSupport.kt$QuestCompanionSupport$throw IllegalArgumentException("Invalid percent heal")</ID>
+    <ID>UseRequire:QuestCompanionSupport.kt$QuestCompanionSupport$throw IllegalArgumentException("Invalid shield")</ID>
+    <ID>UseRequire:QuestCompanionSupport.kt$QuestCompanionSupport$throw IllegalArgumentException("Invalid taxation duration")</ID>
+    <ID>UseRequire:QuestCompanionSupport.kt$QuestCompanionSupport$throw IllegalArgumentException("Invalid vitality buff")</ID>
+    <ID>UseRequire:QuestCriteria.kt$QuestCriteria$throw IllegalArgumentException("Criterion too long")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Acquired companion needs explicit pickup and hand-in")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Captured route lacks its personal acquisition or hand-in")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Captured route needs an actual drop and direct hand-in")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Captured routes cannot overlap other escort lifecycles")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Escort must stay in one ordered stage")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Escort objectives absent")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Escort route cannot overlap or replay gifts/consumption")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Incomplete escort mapping")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Initial escort cannot share sequential routes")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Initial escort needs one personal starting supply and stage")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Invalid timed supplier")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Invisible route needs a timed delivery, not an invisible companion")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("La escolta de handoff debe tener un inicio explícito ordinario")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Mixed legacy and sequential escorts")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Presupuesto de combate de escolta inválido")</ID>
+    <ID>UseRequire:QuestEscorts.kt$QuestEscorts$throw IllegalArgumentException("Sequential escorts need distinct supplies")</ID>
+    <ID>UseRequire:QuestEventCapture.kt$QuestEventCapture$throw IllegalArgumentException("Invalid confirmed state")</ID>
+    <ID>UseRequire:QuestEventCapture.kt$QuestEventCapture$throw IllegalArgumentException("Invalid owner")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Choice must bind distinct dialogue recipients")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Evento de combate inválido")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Evento de servidor inválido")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Incomplete mapped workshop")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Incomplete quest definition")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Ingredients outside workshop, search or hand-in dialogue")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Intento de combate fechado inválido")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid alternative hand-in recipient")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid alternative item hand-in")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid alternative start")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid appointment mapping")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid choice grant objective")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid cooperative search")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid encounter objective")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid fight quantity")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid initial quest item")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid item choices")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid local action hours")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid objective quest item")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid personal collection predecessor")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid personal collection site")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid personal drop mapping")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid personal drop predecessor")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid quest completion condition")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid quest objective")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid repetition")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid reward formula inputs")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid reward item")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid soul hand-in")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid victory prerequisite")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid workshop ingredient")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Invalid/empty quest step")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Lista blanca de área de combate inválida")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Missing interaction cell")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Missing objective NPC")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Missing objective map")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Negative personal drop encounter")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Negative reward")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Quest identity mismatch")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Regla de outfit de combate inválida")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Reward overflow")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Tamaño de combate nativo imposible")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Unbound consuming search")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Unbound dialogue hand-in")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Unbound recipient criterion")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Unbound start criterion")</ID>
+    <ID>UseRequire:QuestFlow.kt$QuestFlow$throw IllegalArgumentException("Unmapped objective target")</ID>
+    <ID>UseRequire:QuestItemPlanner.kt$QuestItemPlanner$throw IllegalArgumentException("Invalid exact item amount")</ID>
+    <ID>UseRequire:QuestItemPlanner.kt$QuestItemPlanner$throw IllegalArgumentException("Invalid inventory snapshot")</ID>
+    <ID>UseRequire:QuestItemPlanner.kt$QuestItemPlanner$throw IllegalArgumentException("Invalid item amount")</ID>
+    <ID>UseRequire:QuestItemPlanner.kt$QuestItemPlanner$throw IllegalArgumentException("Missing amounts")</ID>
+    <ID>UseRequire:QuestNativeBridge.kt$QuestNativeBridge$throw IllegalArgumentException("Wrong character")</ID>
+    <ID>UseRequire:QuestOutbox.kt$QuestOutbox$throw IllegalArgumentException("Jugador inválido")</ID>
+    <ID>UseRequire:QuestShop.kt$QuestShop$throw IllegalArgumentException("Invalid merchant ticket")</ID>
+    <ID>UseRequire:QuestSouls.kt$QuestSouls$throw IllegalArgumentException("Grupo capturado imposible")</ID>
+    <ID>UseRequire:QuestSouls.kt$QuestSouls$throw IllegalArgumentException("Invalid captured monster")</ID>
+    <ID>UseRequire:QuestSouls.kt$QuestSouls$throw IllegalArgumentException("Invalid soul requirement")</ID>
+    <ID>UseRequire:QuestSouls.kt$QuestSouls$throw IllegalArgumentException("Missing soul contents")</ID>
+    <ID>UseRequire:QuestSouls.kt$QuestSouls$throw IllegalArgumentException("Unsupported soul contents")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore$throw IllegalArgumentException("Negative resulting resources")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Corrupt inventory IDs")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Duplicate item mutation")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("El objeto no pertenece a este personaje")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Empty item change")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Invalid native journal")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Invalid next quest revision")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Invalid or equipped item")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Invalid quest identity")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Invalid table identifier")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Invalid transaction")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Item identity/effects cannot be rewritten by quest rewards")</ID>
+    <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("New GUID already owned")</ID>
+    <ID>UseRequire:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$throw IllegalArgumentException("Rayon de zone hors alphabet Dofus : $value")</ID>
+    <ID>UseRequire:ZobalRuntimeCatalog.kt$ZobalRuntimeCatalog$throw IllegalArgumentException("Unknown Portal Grimace rank")</ID>
+    <ID>UtilityClassWithPublicConstructor:AzuriomCommands.kt$AzuriomCommands$PEMImporter</ID>
+    <ID>UtilityClassWithPublicConstructor:CommandPlayer.kt$CommandPlayer</ID>
+    <ID>UtilityClassWithPublicConstructor:EffectConstant.kt$EffectConstant</ID>
+    <ID>UtilityClassWithPublicConstructor:FightManager.kt$FightManager</ID>
+    <ID>UtilityClassWithPublicConstructor:Formulas.kt$Formulas</ID>
+    <ID>UtilityClassWithPublicConstructor:SocketManager.kt$SocketManager</ID>
+    <ID>WildcardImport:AbstractDAO.kt$import java.sql.*</ID>
+    <ID>WildcardImport:AchievementEngine.kt$import feature.achievements.AchievementCatalog.*</ID>
+    <ID>WildcardImport:AchievementEngine.kt$import java.sql.*</ID>
+    <ID>WildcardImport:AchievementPresentation.kt$import feature.achievements.AchievementCatalog.*</ID>
+    <ID>WildcardImport:AchievementPresentation.kt$import feature.achievements.AchievementEngine.*</ID>
+    <ID>WildcardImport:AchievementRuntime.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:AchievementRuntime.kt$import feature.achievements.AchievementCatalog.*</ID>
+    <ID>WildcardImport:AchievementRuntime.kt$import feature.achievements.AchievementEngine.*</ID>
+    <ID>WildcardImport:AchievementRuntime.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:AchievementRuntime.kt$import java.sql.*</ID>
+    <ID>WildcardImport:AutoHdvRules.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:AzuriomCommands.kt$import java.io.*;</ID>
+    <ID>WildcardImport:AzuriomCommands.kt$import java.security.*;</ID>
+    <ID>WildcardImport:AzuriomCommands.kt$import javax.swing.*;</ID>
+    <ID>WildcardImport:DynamicsDatabase.kt$import database.dynamics.data.*</ID>
+    <ID>WildcardImport:Fighter.kt$import fight.spells.*;</ID>
+    <ID>WildcardImport:Function.kt$import fight.spells.*</ID>
+    <ID>WildcardImport:GameClient.kt$import area.map.entity.*</ID>
+    <ID>WildcardImport:GameMap.kt$import kernel.*</ID>
+    <ID>WildcardImport:GladiaAssetMigration.kt$import java.sql.*</ID>
+    <ID>WildcardImport:GladiaEffect.kt$import common.*</ID>
+    <ID>WildcardImport:GladiaEffect.kt$import fight.*</ID>
+    <ID>WildcardImport:GladiaEffect.kt$import fight.spells.*</ID>
+    <ID>WildcardImport:GladiaEnemies.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:GladiaEnemies.kt$import fight.spells.*</ID>
+    <ID>WildcardImport:GladiaEnemies.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:GladiaFightRules.kt$import fight.*</ID>
+    <ID>WildcardImport:GladiaFightRules.kt$import fight.spells.*</ID>
+    <ID>WildcardImport:GladiaKarnageMigration.kt$import java.sql.*</ID>
+    <ID>WildcardImport:GladiaLegacyShop.kt$import java.sql.*</ID>
+    <ID>WildcardImport:GladiaOutcomes.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:GladiaQuests.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:GladiaQuests.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:GladiaQuests.kt$import java.time.*</ID>
+    <ID>WildcardImport:GladiaRaval.kt$import fight.*</ID>
+    <ID>WildcardImport:GladiaRewardCatalog.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:GladiaRewardCatalog.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:GladiaRewards.kt$import java.sql.*</ID>
+    <ID>WildcardImport:GladiaRoster.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:GladiaRoster.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:GladiaRoyalmouth.kt$import common.*</ID>
+    <ID>WildcardImport:GladiaRoyalmouth.kt$import fight.*</ID>
+    <ID>WildcardImport:GladiaRuntime.kt$import feature.gladiatrool.GladiaState.*</ID>
+    <ID>WildcardImport:GladiaSpells.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:GladiaSpells.kt$import fight.*</ID>
+    <ID>WildcardImport:GladiaSpells.kt$import fight.spells.*</ID>
+    <ID>WildcardImport:GladiaSpells.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:GladiaStore.kt$import java.sql.*</ID>
+    <ID>WildcardImport:GladiaSummons.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:GladiaSummons.kt$import fight.spells.*</ID>
+    <ID>WildcardImport:GladiaSummons.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:GladiaTonics.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:GladiaTonics.kt$import java.io.*</ID>
+    <ID>WildcardImport:GladiaTonics.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:GladiaWalletShop.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:GladiaWalletShop.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:GladiaWalletShop.kt$import java.sql.*</ID>
+    <ID>WildcardImport:GladiaWeapons.kt$import `object`.*</ID>
+    <ID>WildcardImport:GladiaWeapons.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:GladiaWeapons.kt$import fight.*</ID>
+    <ID>WildcardImport:GladiaWeapons.kt$import fight.spells.*</ID>
+    <ID>WildcardImport:GladiaWeapons.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:HdvHistoryProtocol.kt$import java.sql.*</ID>
+    <ID>WildcardImport:HdvMarketProtocol.kt$import java.net.*</ID>
+    <ID>WildcardImport:HdvSaleStore.kt$import java.sql.*</ID>
+    <ID>WildcardImport:HeroTeamJournal.kt$import quest.*</ID>
+    <ID>WildcardImport:IAHandler.kt$import fight.ia.type.*</ID>
+    <ID>WildcardImport:ModernFmRuntime.kt$import client.*</ID>
+    <ID>WildcardImport:ModernFmRuntime.kt$import job.*</ID>
+    <ID>WildcardImport:ModernFmRuntime.kt$import job.maging.*</ID>
+    <ID>WildcardImport:ModernFmStore.kt$import java.sql.*</ID>
+    <ID>WildcardImport:Monster.kt$import fight.spells.*</ID>
+    <ID>WildcardImport:Player.kt$import kernel.*</ID>
+    <ID>WildcardImport:PrestigeRuntime.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:QuestCatalog.kt$import com.fasterxml.jackson.databind.*</ID>
+    <ID>WildcardImport:QuestCatalog.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:QuestCompanionSelection.kt$import feature.frigost.quests.QuestTransactionStore.*</ID>
+    <ID>WildcardImport:QuestCosmeticMutation.kt$import feature.frigost.quests.QuestTransactionStore.*</ID>
+    <ID>WildcardImport:QuestCosmetics.kt$import feature.frigost.quests.QuestTransactionStore.*</ID>
+    <ID>WildcardImport:QuestFollowers.kt$import feature.frigost.quests.QuestTransactionStore.*</ID>
+    <ID>WildcardImport:QuestNativeFacts.kt$import quest.*</ID>
+    <ID>WildcardImport:QuestOutbox.kt$import java.nio.file.*</ID>
+    <ID>WildcardImport:QuestShop.kt$import feature.frigost.quests.QuestTransactionStore.*</ID>
+    <ID>WildcardImport:QuestTransactionStore.kt$import java.sql.*</ID>
+    <ID>WildcardImport:StaticsDatabase.kt$import database.statics.data.*</ID>
+    <ID>WildcardImport:World.kt$import area.map.entity.*</ID>
+    <ID>WildcardImport:World.kt$import common.*</ID>
+    <ID>WildcardImport:World.kt$import fight.spells.*</ID>
+    <ID>WildcardImport:World.kt$import java.time.*</ID>
+    <ID>WildcardImport:World.kt$import kernel.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
