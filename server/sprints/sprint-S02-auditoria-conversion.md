@@ -19,6 +19,13 @@ cliente que no dependen del fallo de ráfaga del propio cliente.
 
 ## Contexto mínimo
 
+> **Aviso del 15-oct-2026.** `../../Demonis/` es ahora la distribución 1.8.102, pero el port
+> Kotlin sale de la 1.8.60. Esta auditoría compara siempre con el Java 1.8.60, que vive en el
+> commit `39c3fe6`. Para sacarlo y apuntar las herramientas a él:
+> `git -C .. archive 39c3fe6 Demonis/01-login/src Demonis/02-game/src | tar -x -C /ruta/ref` y
+> `DEMONIS_JAVA_REF=/ruta/ref/Demonis` (lo lee `tools/audit/audit_common.py`). Las citas
+> `archivo:línea` de este sprint son de la 1.8.60. El delta 1.8.60 a 1.8.102 se porta aparte.
+
 ### Medidas de partida (14-oct-2026)
 
 - 553 ficheros Java del game y 553 Kotlin, emparejados uno a uno por ruta (`find` sin

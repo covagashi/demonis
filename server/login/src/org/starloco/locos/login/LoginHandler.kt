@@ -34,7 +34,7 @@ class LoginHandler : IoHandler {
 
         if (arg0.getAttribute("client") is LoginClient) {
             val client = arg0.getAttribute("client") as LoginClient
-            client.account!!.setState(0)
+            client.account?.setState(0)
         }
     }
 

@@ -30,10 +30,18 @@ class LoginClient(val ioSession: IoSession, val key: String) {
         PacketHandler.parser(this, packet)
     }
 
+    /**
+     * Expulsa al cliente. Java: `LoginClient.java:51-55`, `close(true)` con MINA 2.0.7.
+     * Con MINA 2.2.8 `close(true)` descarta las escrituras pendientes y el `AlEf` enviado
+     * justo antes no llegaba nunca (S02 T4): `closeOnFlush()` lo entrega y luego cierra.
+     * El Java hacía NPE aquí con la cuenta sin cargar (`WAIT_ACCOUNT`) y la sesión no se
+     * cerraba; ahora se cierra igual.
+     */
     fun kick() {
-        if (Config.loginServer!!.clients.containsKey(this.account!!.name))
-            Config.loginServer!!.clients.remove(this.account!!.name)
-        this.ioSession.close(true)
+        val name = this.account?.name
+        if (name != null && Config.loginServer!!.clients.containsKey(name))
+            Config.loginServer!!.clients.remove(name)
+        this.ioSession.closeOnFlush()
     }
 
     fun setMaintain() {

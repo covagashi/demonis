@@ -16,10 +16,15 @@ object PacketHandler {
 
     @JvmStatic
     fun parser(client: LoginClient, packet: String) {
+        // Tras un kick() la sesión se cierra al vaciar la cola, pero lo que ya venía en el
+        // mismo lote (el bot y el cliente mandan la contraseña y `Af` seguidos) se seguía
+        // procesando en WAIT_PASSWORD con un segundo `AlEf` + kick. Sin equivalente en el
+        // Java (`PacketHandler.java:17`): allí close(true) cortaba antes.
+        if (client.ioSession.isClosing) return
         var packet = packet
         if (packet.equals("<policy-file-request/>", ignoreCase = true)) {
             client.send(POLICY)
-            client.ioSession.close(true)
+            client.ioSession.closeOnFlush()
             return
         }
 
