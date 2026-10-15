@@ -54,8 +54,8 @@ object HuppermageRuntimeCatalog {
     }
 
     @JvmStatic
-    fun apply(fight: Fight?, caster: Fighter?, cell: GameCase?, spellId: Int, grade: Int, critical: Boolean) {
-        HuppermagePortalRuntime.apply(fight!!, caster!!, cell!!, spellId, grade, critical)
+    fun apply(fight: Fight, caster: Fighter?, cell: GameCase, spellId: Int, grade: Int, critical: Boolean) {
+        HuppermagePortalRuntime.apply(fight, caster!!, cell, spellId, grade, critical)
     }
 
     /** Historical implementation kept for procedencia only, no dispatch reaches it. */

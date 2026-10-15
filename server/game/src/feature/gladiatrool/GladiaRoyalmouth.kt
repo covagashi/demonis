@@ -24,7 +24,7 @@ object GladiaRoyalmouth {
     }
 
     @JvmStatic
-    fun pushed(fight: Fight?, caster: Fighter?, target: Fighter?, from: Int, to: Int, collision: Boolean) {
+    fun pushed(fight: Fight?, caster: Fighter?, target: Fighter, from: Int, to: Int, collision: Boolean) {
         if (fight == null || fight.getType() != Constant.FIGHT_TYPE_GLADIATROOL || fight.getState() != Constant.FIGHT_STATE_ACTIVE || caster == null || !boss(target)) return
         if (collision) {
             // Snapshot acotado, mismo regla que el Royalmouth natif Demonis.
@@ -36,8 +36,8 @@ object GladiaRoyalmouth {
             return
         }
         if (from == to) return
-        synchronized(OPEN) { OPEN.computeIfAbsent(fight) { HashMap() }[target!!.getId()] = caster.getId() }
-        target!!.setState(56, 0)
+        synchronized(OPEN) { OPEN.computeIfAbsent(fight) { HashMap() }[target.getId()] = caster.getId() }
+        target.setState(56, 0)
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 950, "" + target.getId(), target.getId().toString() + ",56,0")
         GladiaFightRules.royalOpened(fight, target)
     }

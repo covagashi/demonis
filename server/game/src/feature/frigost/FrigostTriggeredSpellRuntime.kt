@@ -79,7 +79,7 @@ object FrigostTriggeredSpellRuntime {
             caster, caster)
     }
 
-    fun onDeath(fight: Fight?, dead: Fighter?, killer: Fighter?) {
+    fun onDeath(fight: Fight, dead: Fighter?, killer: Fighter?) {
         val state = states.get(fight)
         if (state == null || dead == null) {
             return
@@ -93,7 +93,7 @@ object FrigostTriggeredSpellRuntime {
                 continue
             }
             val eventActor = killer ?: dead
-            fire(fight!!, state, registration, eventActor, dead)
+            fire(fight, state, registration, eventActor, dead)
         }
         state.removeOwner(dead)
     }

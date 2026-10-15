@@ -168,8 +168,8 @@ private class HuppermageFightState {
 
 private val STATES: MutableMap<Fight?, HuppermageFightState> = Collections.synchronizedMap(WeakHashMap())
 
-private fun show(fight: Fight?, rune: HuppermageRuneManager.RuneEntity) {
-    SocketManager.GAME_SEND_GDZ_PACKET_TO_FIGHT_DONE(fight!!, 7, HuppermageRuneManager.zonePacket(rune, true))
+private fun show(fight: Fight, rune: HuppermageRuneManager.RuneEntity) {
+    SocketManager.GAME_SEND_GDZ_PACKET_TO_FIGHT_DONE(fight, 7, HuppermageRuneManager.zonePacket(rune, true))
     val visual = rune.cellId.toString() + "," + HuppermageRuneManager.visualForState(rune.elementState) + ",11,-1,1"
     SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 228, rune.ownerId.toString(), visual)
 }

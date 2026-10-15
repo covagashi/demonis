@@ -2629,9 +2629,9 @@ open class Effect {
      *
      * @author Sarazar928Ghost
      */
-    private fun checkTraps(fight: Fight, fighter: Fighter?, time: Short) {
+    private fun checkTraps(fight: Fight, fighter: Fighter, time: Short) {
         // Él es sobria un piege que empuja ?
-        val isPushing = Trap.checkPushingTraps(fight, fighter!!)
+        val isPushing = Trap.checkPushingTraps(fight, fighter)
 
         // Si él no es en un red
         if (!isPushing) {
@@ -2650,9 +2650,9 @@ open class Effect {
 
     companion object {
         @JvmStatic
-        fun CopyAllEffect(effects: List<Effect>?): List<Effect> {
+        fun CopyAllEffect(effects: List<Effect>): List<Effect> {
             val copy = ArrayList<Effect>()
-            for (effect in effects!!) {
+            for (effect in effects) {
                 val newEffect = effect.getCopy()
                 copy.add(newEffect)
             }

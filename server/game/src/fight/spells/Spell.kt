@@ -42,9 +42,9 @@ class Spell(aspellID: Int, name: String, aspriteID: Int,
         return SpellGrade[lvl]
     }
 
-    fun addSortStats(lvl: Int?, stats: SpellGrade) {
+    fun addSortStats(lvl: Int, stats: SpellGrade) {
         if (SpellGrade[lvl] != null)
             SpellGrade.remove(lvl)
-        SpellGrade[lvl!!] = stats
+        SpellGrade[lvl] = stats
     }
 }

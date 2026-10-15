@@ -1605,7 +1605,7 @@ class Function {
         return true
     }
 
-    fun getBuffSpell(fight: Fight?, F: Fighter?, T: Fighter?): SpellGrade? {
+    fun getBuffSpell(fight: Fight?, F: Fighter?, T: Fighter): SpellGrade? {
         if (fight == null || F == null)
             return null
         var infl = -1500000
@@ -1616,7 +1616,7 @@ class Function {
                     continue
                 if (infl < calculInfluence(SS.value!!, F, T)
                         && calculInfluence(SS.value!!, F, T) > 0
-                        && fight.canCastSpell1(F, SS.value!!, T!!.cell!!, -1))//Si el hechizo es más interesante
+                        && fight.canCastSpell1(F, SS.value!!, T.cell!!, -1))//Si el hechizo es más interesante
                 {
                     infl = calculInfluence(SS.value!!, F, T)
                     ss = SS.value!!
@@ -1627,7 +1627,7 @@ class Function {
                 val inf = calculInfluence(SS.value, F, T)
                 if (infl < inf
                         && SS.value.typeSwitchSpellEffects == 1
-                        && fight.canCastSpell1(F, SS.value, T!!.cell!!, -1))//Si el hechizo es más interesante
+                        && fight.canCastSpell1(F, SS.value, T.cell!!, -1))//Si el hechizo es más interesante
                 {
                     infl = calculInfluence(SS.value, F, T)
                     ss = SS.value
@@ -1678,7 +1678,7 @@ class Function {
         return true
     }
 
-    fun getHealSpell(fight: Fight?, F: Fighter?, T: Fighter?): SpellGrade? {
+    fun getHealSpell(fight: Fight?, F: Fighter?, T: Fighter): SpellGrade? {
         if (fight == null || F == null)
             return null
         var infl = 0
@@ -1689,7 +1689,7 @@ class Function {
                     continue
                 if (infl < calculInfluenceHeal(SS.value!!)
                         && calculInfluenceHeal(SS.value!!) != 0
-                        && fight.canCastSpell1(F, SS.value!!, T!!.cell!!, -1))//Si el hechizo es más interesante
+                        && fight.canCastSpell1(F, SS.value!!, T.cell!!, -1))//Si el hechizo es más interesante
                 {
                     infl = calculInfluenceHeal(SS.value!!)
                     ss = SS.value!!
@@ -1701,7 +1701,7 @@ class Function {
                     continue
                 if (infl < calculInfluenceHeal(SS.value)
                         && calculInfluenceHeal(SS.value) != 0
-                        && fight.canCastSpell1(F, SS.value, T!!.cell!!, -1))//Si el hechizo es más interesante
+                        && fight.canCastSpell1(F, SS.value, T.cell!!, -1))//Si el hechizo es más interesante
                 {
                     infl = calculInfluenceHeal(SS.value)
                     ss = SS.value
@@ -3018,12 +3018,12 @@ class Function {
         return 0
     }
 
-    fun attackallpossibletargetTillEnd(fight: Fight?, fighter: Fighter?, EnnemiesInRangeNoMove: Map<Int, Fighter>?, spellstat: SpellGrade): Int {
+    fun attackallpossibletargetTillEnd(fight: Fight?, fighter: Fighter, EnnemiesInRangeNoMove: Map<Int, Fighter>, spellstat: SpellGrade): Int {
         var time = 100
         // La se lanza a todo bout de campos los hechizos restants sobria aquellos a nuestro posición
-        for (target in EnnemiesInRangeNoMove!!.values) {
+        for (target in EnnemiesInRangeNoMove.values) {
             for (i in 0..spellstat.getMaxLaunchByTarget()) {
-                if (fighter!!.getCurPa(fight) > 0) {
+                if (fighter.getCurPa(fight) > 0) {
                     val value = Function.getInstance().attackTargetIfPossible(fight, fighter, target, spellstat)
                     if (value != 0) {
                         time += 200
@@ -3657,13 +3657,13 @@ class Function {
         return ss
     }
 
-    fun getBestSpellForTargetDopeulglyph(fight: Fight?, F: Fighter?, T: Fighter?, launch: Int, listspell: Map<Int, SpellGrade>): SpellGrade? {
+    fun getBestSpellForTargetDopeulglyph(fight: Fight?, F: Fighter?, T: Fighter, launch: Int, listspell: Map<Int, SpellGrade>): SpellGrade? {
         var launch = launch
         if (fight == null || F == null)
             return null
         var inflMax = 0
         var ss: SpellGrade? = null
-        launch = PathFinding.getRandomcelllignepomax(fight.getMap(), F.cell!!.id, T!!.cell!!.id, null, 5)
+        launch = PathFinding.getRandomcelllignepomax(fight.getMap(), F.cell!!.id, T.cell!!.id, null, 5)
 
         for (SS in listspell.entries) {
             if (SS.value.typeSwitchSpellEffects != 0)
@@ -4048,7 +4048,7 @@ class Function {
         }
 
         @JvmStatic
-        fun getBuffSpellDopeul(fight: Fight?, F: Fighter?, T: Fighter?, Spelllist: List<SpellGrade>?): SpellGrade? {
+        fun getBuffSpellDopeul(fight: Fight?, F: Fighter?, T: Fighter, Spelllist: List<SpellGrade>?): SpellGrade? {
             if (fight == null || F == null)
                 return null
             var infl = -1500000
@@ -4058,7 +4058,7 @@ class Function {
 
                 if (infl < inf
                         && SS.typeSwitchSpellEffects == 1
-                        && fight.canCastSpell1(F, SS, T!!.cell!!, -1))//Si el hechizo es más interesante
+                        && fight.canCastSpell1(F, SS, T.cell!!, -1))//Si el hechizo es más interesante
                 {
                     infl = calculInfluence(SS, F, T)
                     ss = SS
@@ -4223,7 +4223,7 @@ class Function {
         }
 
         @JvmStatic
-        fun calculInfluence(ss: SpellGrade, C: Fighter, T: Fighter?): Int {
+        fun calculInfluence(ss: SpellGrade, C: Fighter, T: Fighter): Int {
             var infTot = 0
             for (SE in ss.effects) {
                 var inf = 0
@@ -4249,7 +4249,7 @@ class Function {
                     106 -> inf = -900 // Devuelve de hechizo
                 }
 
-                if (C.team == T!!.team)
+                if (C.team == T.team)
                     infTot -= inf
                 else
                     infTot += inf

@@ -64,10 +64,10 @@ object QuestCompanionSpells {
     fun registered(id: Int): Boolean = registry.containsKey(id)
 
     @JvmStatic
-    fun castAllowed(fight: Fight?, caster: Fighter?, grade: SpellGrade?, cell: GameCase?): Boolean {
+    fun castAllowed(fight: Fight?, caster: Fighter, grade: SpellGrade?, cell: GameCase?): Boolean {
         if (grade == null) return true
         val s = registry[grade.spellID]; if (s == null) return true
-        if (fight == null || cell == null || !owned(caster, s) || caster!!.cell == null) return false
+        if (fight == null || cell == null || !owned(caster, s) || caster.cell == null) return false
         val r = rank(s, grade.level); if (r == null) return false
         if (r.needTakenCell && cell.getFirstFighter() == null || r.needFreeCell && cell.getFirstFighter() != null || "HS!7" == r.statesCriterion && caster.haveState(7)) return false
         if (r.castInDiagonal) { val dx = Math.abs(PathFinding.getCellXCoord(fight.getMap(), cell.id) - PathFinding.getCellXCoord(fight.getMap(), caster.cell!!.id)); val dy = Math.abs(PathFinding.getCellYCoord(fight.getMap(), cell.id) - PathFinding.getCellYCoord(fight.getMap(), caster.cell!!.id)); if (dx != dy) return false }

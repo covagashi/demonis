@@ -136,11 +136,11 @@ class JobAction {
         this.jobCraft = JobCraft(this, P)
     }
 
-    fun startAction(P: Player, IO: InteractiveObject, GA: GameAction, cell: GameCase, SM: JobStat?) {
+    fun startAction(P: Player, IO: InteractiveObject, GA: GameAction, cell: GameCase, SM: JobStat) {
         this.SM = SM
         this.player = P
 
-        if (!DemonisJobs.TOOLLESS && P.getObjetByPos(Constant.ITEM_POS_ARME) != null && SM!!.template.id == 36) {
+        if (!DemonisJobs.TOOLLESS && P.getObjetByPos(Constant.ITEM_POS_ARME) != null && SM.template.id == 36) {
             if (World.world.getMetier(36)!!.isValidTool(P.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId())) {
                 val dist = PathFinding.getDistanceBetween(P.getCurMap(), P.getCurCell()!!.getId(), cell.getId())
                 val distItem = JobConstant.getDistCanne(P.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId())

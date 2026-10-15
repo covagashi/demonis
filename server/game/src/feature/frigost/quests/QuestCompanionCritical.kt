@@ -33,9 +33,9 @@ object QuestCompanionCritical {
     fun calculation(caster: Fighter?, target: Fighter?, critical: Boolean): Scope = Scope(caster, target, critical)
 
     @JvmStatic
-    fun calculate(fight: fight.Fight?, caster: Fighter?, target: Fighter?, stat: Int, jet: Int, heal: Boolean, weapon: Boolean, spell: Int, critical: Boolean): Int {
+    fun calculate(fight: fight.Fight, caster: Fighter?, target: Fighter?, stat: Int, jet: Int, heal: Boolean, weapon: Boolean, spell: Int, critical: Boolean): Int {
         calculation(caster, target, critical && !heal).use {
-            return common.Formulas.calculFinalDommagee(fight!!, caster!!, target!!, stat, jet, heal, weapon, spell)
+            return common.Formulas.calculFinalDommagee(fight, caster!!, target!!, stat, jet, heal, weapon, spell)
         }
     }
 
@@ -86,8 +86,8 @@ object QuestCompanionCritical {
     /** One trigger per completed critical cast, not per daño línea/recipient.
      * The extra flat bonus starts se the following cast (documented adaptation). */
     @JvmStatic
-    fun afterCast(caster: Fighter?, critical: Boolean) {
+    fun afterCast(caster: Fighter, critical: Boolean) {
         if (!critical || !live(caster)) return
-        for (e in ArrayList(caster!!.getFightBuff())) if (marker(e, PROC, caster)) add(caster, caster, e.fixvalue, 3, e.getSpell(), PROC_FLAT, e.args2)
+        for (e in ArrayList(caster.getFightBuff())) if (marker(e, PROC, caster)) add(caster, caster, e.fixvalue, 3, e.getSpell(), PROC_FLAT, e.args2)
     }
 }

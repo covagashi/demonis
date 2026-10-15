@@ -79,16 +79,16 @@ class EliotropePortalManager private constructor() {
         return portal != null && portal.isActive()
     }
 
-    fun neutralize(fight: Fight?, caster: Fighter?, cell: GameCase?): Boolean {
+    fun neutralize(fight: Fight, caster: Fighter, cell: GameCase): Boolean {
         if (!canNeutralize(fight, caster, cell)) return false
         val network = state(fight, true)!!.network
-        val portal = network.findOwnedAt(caster!!.getId(), cell!!.getId())
+        val portal = network.findOwnedAt(caster.getId(), cell.getId())
         hidePortal(fight, portal)
         if (!network.suspend(caster.getId(), cell.getId())) {
             showPortal(fight, portal)
             return false
         }
-        state(fight, true)!!.neutralizedAtRound[cell.getId()] = fight!!.getTurnTotal()
+        state(fight, true)!!.neutralizedAtRound[cell.getId()] = fight.getTurnTotal()
         showPortal(fight, network.findOwnedAt(caster.getId(), cell.getId()))
         return true
     }
@@ -120,10 +120,10 @@ class EliotropePortalManager private constructor() {
         return Projection(selected, effective, route, bonus)
     }
 
-    fun onProjectedCast(fight: Fight?, caster: Fighter?, projection: Projection?) {
+    fun onProjectedCast(fight: Fight, caster: Fighter?, projection: Projection?) {
         if (projection == null || !projection.isProjected() || caster == null || caster.getPlayer() == null
                 || !feature.dualclass.ClassOwnership.matches(caster, feature.modernclass.ModernClassRegistry.ELIOTROPE)) return
-        addPortalBonus(state(fight, true)!!, caster, fight!!.getTurnTotal())
+        addPortalBonus(state(fight, true)!!, caster, fight.getTurnTotal())
     }
 
     fun onFighterMoved(fight: Fight?, fighter: Fighter?): TraversalOutcome {

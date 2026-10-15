@@ -1551,8 +1551,8 @@ class Fighter : Comparable<Fighter> {
         fight!!.setCurFighterPa(fight.getCurFighterPa() + pa)
     }
 
-    fun getCurPm(fight: Fight?): Int {
-        return fight!!.getCurFighterPm()
+    fun getCurPm(fight: Fight): Int {
+        return fight.getCurFighterPm()
     }
 
     fun setCurPm(fight: Fight?, pm: Int) {

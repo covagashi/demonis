@@ -62,7 +62,7 @@ object GladiaFightRules {
     }
 
     @JvmStatic
-    fun attach(fight: Fight?, owner: Fighter?, run: Run?) {
+    fun attach(fight: Fight, owner: Fighter?, run: Run?) {
         val c = context(fight)
         if (c == null || owner == null || run == null || owner.getId() != run.owner) return
         synchronized(c) {
@@ -85,7 +85,7 @@ object GladiaFightRules {
             "ENUTROF", "SACRIEUR", "SRAM" -> return
             else -> throw IllegalStateException("Favor no adaptado : " + p.family)
         }
-        cast(fight!!, owner, owner, 30000 + source - 4000, if (p.grade == Grade.DIVINUS) 2 else 1)
+        cast(fight, owner, owner, 30000 + source - 4000, if (p.grade == Grade.DIVINUS) 2 else 1)
     }
 
     private fun links(fight: Fight?, owner: Fighter?): List<Link> {
@@ -115,13 +115,13 @@ object GladiaFightRules {
     }
 
     @JvmStatic
-    fun attachEnemy(fight: Fight?, owner: Fighter?) {
+    fun attachEnemy(fight: Fight, owner: Fighter?) {
         val c = context(fight)
         if (c == null || owner == null || owner.getMob() == null || owner.isDead || owner.getCell() == null) return
         val passive = enemyPassive(owner.getMob()!!.template.getId())
         if (!c.enemies.enter(owner.getId())) return
-        if (passive != 0 && !owner.isInvocation) cast(fight!!, owner, owner, passive, 1)
-        for (grade in GladiaRuntime.enemyStartup(owner)) cast(fight!!, owner, owner, grade.spellID, grade.level)
+        if (passive != 0 && !owner.isInvocation) cast(fight, owner, owner, passive, 1)
+        for (grade in GladiaRuntime.enemyStartup(owner)) cast(fight, owner, owner, grade.spellID, grade.level)
     }
 
     @JvmStatic
@@ -150,17 +150,17 @@ object GladiaFightRules {
     }
 
     @JvmStatic
-    fun pointsRemoved(fight: Fight?, target: Fighter?, actual: Int) {
+    fun pointsRemoved(fight: Fight, target: Fighter?, actual: Int) {
         // Acuité canine mémorise ses liens une fois ; une esquive totale,
         // un déplacement o la simple intento de retirada no es una pérdida.
         if (context(fight) == null || target == null || target.isDead || actual <= 0 || TRIGGERING.get()) return
-        for (l in links(fight, target)) if (l.origin == 30303 && l.spell == 30302) cast(fight!!, target, target, l.spell, l.rank)
+        for (l in links(fight, target)) if (l.origin == 30303 && l.spell == 30302) cast(fight, target, target, l.spell, l.rank)
     }
 
     @JvmStatic
-    fun action(fight: Fight?, owner: Fighter?, target: Fighter?, critical: Boolean, failed: Boolean) {
+    fun action(fight: Fight, owner: Fighter?, target: Fighter?, critical: Boolean, failed: Boolean) {
         if (TRIGGERING.get()) return
-        for (l in links(fight, owner)) if (l.origin == 30005 && (critical && !failed && l.spell == 30006 || failed && l.spell == 30007)) cast(fight!!, owner, owner, l.spell, l.rank)
+        for (l in links(fight, owner)) if (l.origin == 30005 && (critical && !failed && l.spell == 30006 || failed && l.spell == 30007)) cast(fight, owner, owner, l.spell, l.rank)
     }
 
     @JvmStatic

@@ -338,14 +338,14 @@ class PortalMechanicStateManager private constructor() {
         state(fight, true)!!.erranceRangeBonus[caster.getId()] = timed(value, fight, turns)
     }
 
-    fun erranceRangeBonus(fight: Fight?, caster: Fighter?): Int {
+    fun erranceRangeBonus(fight: Fight, caster: Fighter?): Int {
         val state = state(fight, false)
-        return if (state == null || caster == null) 0 else value(state.erranceRangeBonus[caster.getId()], fight!!)
+        return if (state == null || caster == null) 0 else value(state.erranceRangeBonus[caster.getId()], fight)
     }
 
-    fun registerRune(fight: Fight?, caster: Fighter?, cellId: Int, elementState: Int) {
+    fun registerRune(fight: Fight?, caster: Fighter, cellId: Int, elementState: Int) {
         val state = state(fight, true)
-        var runes = state!!.runesByOwner[caster!!.getId()]
+        var runes = state!!.runesByOwner[caster.getId()]
         if (runes == null) {
             runes = HashMap()
             state.runesByOwner[caster.getId()] = runes
@@ -370,11 +370,11 @@ class PortalMechanicStateManager private constructor() {
         state(fight, true)!!.eclipseByOwner[caster.getId()] = PendingEclipse(cellId, grade, fight.getTurnTotal() + 1)
     }
 
-    fun consumeDueEclipse(fight: Fight?, caster: Fighter?): PendingEclipse? {
+    fun consumeDueEclipse(fight: Fight, caster: Fighter?): PendingEclipse? {
         val state = state(fight, false)
         if (state == null || caster == null) return null
         val pending = state.eclipseByOwner[caster.getId()]
-        if (pending == null || fight!!.getTurnTotal() < pending.dueTurn) return null
+        if (pending == null || fight.getTurnTotal() < pending.dueTurn) return null
         state.eclipseByOwner.remove(caster.getId())
         return pending
     }

@@ -161,9 +161,9 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         private fun server(): Int = Config.INSTANCE.SERVER_ID
 
         @JvmStatic
-        fun group(room: Int, catalog: Collection<entity.monster.Monster>?): String? {
+        fun group(room: Int, catalog: Collection<entity.monster.Monster>): String? {
             val runtime = instance
-            if (runtime != null) return runtime.roster!!.group(room, runtime.enemies!!.overlay(catalog!!), java.util.concurrent.ThreadLocalRandom.current())
+            if (runtime != null) return runtime.roster!!.group(room, runtime.enemies!!.overlay(catalog), java.util.concurrent.ThreadLocalRandom.current())
             return if (requested) null else GladiaSpawn.group(room, catalog)
         }
 
@@ -808,12 +808,12 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         }
 
         @JvmStatic
-        fun dialog(p: Player?, question: Int, original: String?): String? {
+        fun dialog(p: Player?, question: Int, original: String): String? {
             val runtime = instance
             if (runtime == null || p == null || p.fight != null) return original
             val npc = dialogNpc(p)
             if (npc == 0) return original
-            return GladiaDialogs.extend(original!!, npc, p.getCurMap().getId().toInt(), question, p.getLevel(), !p.isGladiaRun() && runtime.quests!!.marathonAvailable(java.time.Instant.now()), !p.isGladiaRun() && runtime.quests!!.sacheurAvailable())
+            return GladiaDialogs.extend(original, npc, p.getCurMap().getId().toInt(), question, p.getLevel(), !p.isGladiaRun() && runtime.quests!!.marathonAvailable(java.time.Instant.now()), !p.isGladiaRun() && runtime.quests!!.sacheurAvailable())
         }
 
         @JvmStatic

@@ -641,7 +641,7 @@
     <ID>ThrowsCount:GladiaTonics.kt$GladiaTonics$@JvmStatic @Throws(IOException::class) fun defaults(path: Path): Properties</ID>
     <ID>ThrowsCount:GladiaWeapons.kt$GladiaWeapons.Companion$@JvmStatic @Throws(Exception::class) fun read(file: Path): GladiaWeapons</ID>
     <ID>ThrowsCount:HdvSaleStore.kt$HdvSaleStore$@Throws(SQLException::class) fun filteredPage(player: Int, account: Int, page: Int, days: Int, type: Int, search: String?, until: Long): Page</ID>
-    <ID>ThrowsCount:HeroTeamJournal.kt$HeroTeamJournal$@JvmStatic fun read(p: Player, token: String?, page: Int): Map&lt;String, Any?&gt;</ID>
+    <ID>ThrowsCount:HeroTeamJournal.kt$HeroTeamJournal$@JvmStatic fun read(p: Player, token: String, page: Int): Map&lt;String, Any?&gt;</ID>
     <ID>ThrowsCount:HuppermageRuntimeData.kt$HuppermageRuntimeData$private fun validate()</ID>
     <ID>ThrowsCount:ManagementControl.kt$ManagementControl$@Throws(IOException::class) private fun handleStopRequest()</ID>
     <ID>ThrowsCount:ModernClassRegistry.kt$ModernClassRegistry$@JvmStatic @Synchronized fun initialize(sourceDefinitions: Collection&lt;Definition&gt;?)</ID>

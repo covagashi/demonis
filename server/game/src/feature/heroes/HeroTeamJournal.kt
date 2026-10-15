@@ -16,10 +16,10 @@ object HeroTeamJournal {
     }
 
     @JvmStatic
-    fun read(p: Player, token: String?, page: Int): Map<String, Any?> {
+    fun read(p: Player, token: String, page: Int): Map<String, Any?> {
         synchronized(CACHE) {
             var c = CACHE.get(p)
-            if (page == 0 && token!!.isEmpty()) {
+            if (page == 0 && token.isEmpty()) {
                 val fresh = Capture(p)
                 c = fresh
                 synchronized(p) {
