@@ -54,7 +54,7 @@ servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
 | S00 | Entorno Docker completo: MariaDB + login + game, dumps, cuentas, smokes verdes | SONNET (hay que probarlo en esta máquina con Docker real) | Cliente 01 a 04, 11 a 13 |
 | S01 | Red de seguridad: tests unitarios de lo puro con los goldens del cliente como oráculo, CI | DEVIN (oráculo determinista) + OPUS decide qué es "puro" | S02 en adelante        |
 | S02 | Auditoría de la conversión: diff dirigido Java a Kotlin por las trampas del playbook | OPUS (criterio; un error se propaga a todo) | Confianza en el servidor |
-| S03 | Nulabilidad: retirar los 10.016 `!!` paquete a paquete, sin cambiar firmas | SONNET por paquete, OPUS en `game`, `fight`, `common` | S05 |
+| S03 | Nulabilidad: retirar los `!!` (12.990 en game y 162 en login tras S02) paquete a paquete, sin cambiar firmas | SONNET por paquete, OPUS en `game`, `fight`, `common` | S05 |
 | S04 | Logging y errores: `println` a slf4j/logback, errores de red no tumban el servidor, `internal` a `public` o privado real | SONNET | Operación |
 | S05 | Idiomatización por paquete: partir `GameClient` en handlers por prefijo, `Player` y `Fight` en servicios, StarLoco como referencia | OPUS (contrato) + SONNET (mecánico) | Mantenibilidad |
 | S06 | Panel PHP de upstream (`Demonis/04-Management/Web/public`, 1.8.102) funcionando en el Docker de Linux: sustituir las llamadas a los 13 scripts PowerShell (`Start/Stop/Restart/Status/Save/Backup-Demonis`, `*-Game-Demonis`, HDV, borrado de cuentas, `Check-Cold` de Studio) por equivalentes que hablen con el contenedor y el canal `management-control` | SONNET (scripts) + OPUS (contrato de control) | Operación |
@@ -67,6 +67,12 @@ TypeScript sería un trabajo continuo. Su `src/ops.ts` y `src/control.ts` sirven
 guía para el S06, porque ya resolvieron el control sin PowerShell. Algunas pantallas
 del PHP 1.8.102 (bouclier runique, borrado de cuentas) necesitan que el game Kotlin
 tenga portado el delta 1.8.60 a 1.8.102.
+
+**Pendiente de decisión (15-oct-2026): sincronización con upstream 1.8.102.** El delta Java
+entre la 1.8.60 del port y la 1.8.102 de `../../Demonis/` (43 ficheros modificados y unas 4.000
+líneas nuevas: bouclier runique, fabricación desde banco, pierres d'âme, previsualización de
+combate, exploración de Frigost) no tiene sprint asignado. Hace falta antes del S06, porque el
+panel PHP 1.8.102 usa esas funciones.
 
 Cada sprint tiene su fichero `sprint-SNN-titulo.md` con la plantilla del
 cliente. Se escribe el siguiente cuando el anterior tiene informe `HECHO`,
