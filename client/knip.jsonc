@@ -1,0 +1,61 @@
+{
+  // knip: ficheros, dependencias y binarios sin usar hacen fallar `pnpm check`.
+  // Las exportaciones y tipos sin usar solo avisan (rules: warn) hasta que un sprint los limpie.
+  "$schema": "https://unpkg.com/knip@6.40.0/schema.json",
+  "rules": {
+    "exports": "warn",
+    "types": "warn",
+    "duplicates": "warn"
+  },
+  // Binarios del sistema que el pipeline lanza como procesos.
+  "ignoreBinaries": ["php", "uv"],
+  "ignore": [
+    // Material de investigación y scripts de documentación, fuera del código.
+    "docs/research/**",
+    "sprints/*.cjs",
+    "tools/pipeline/reference/**"
+  ],
+  "workspaces": {
+    ".": {},
+    "apps/desktop": {
+      // pixi.js se resuelve desde aquí al empaquetar @dc/world y @dc/assets-runtime.
+      "ignoreDependencies": ["pixi.js"]
+    },
+    "packages/assets-runtime": {
+      "ignoreDependencies": ["@dc/game-core"]
+    },
+    "packages/ui": {
+      // Paquete reservado para el sistema de diseño del sprint 15.
+      "ignoreDependencies": [
+        "@dc/game-core",
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ]
+    },
+    "packages/effects-vm": {
+      // Lo lanza `pnpm pipeline spells-review` con `node --import tsx`.
+      "entry": ["test/support/review-traces.ts"]
+    },
+    "tools/bot": {
+      // Los e2e los recoge el proyecto `e2e` de vitest.workspace.ts.
+      "entry": ["e2e/**/*.e2e.ts", "scripts/*.ts"]
+    },
+    "tools/oracle-proxy": {
+      "entry": ["scripts/*.ts"]
+    },
+    "tools/pipeline": {
+      // Workers que las etapas cargan por ruta y el spike que se lanza con tsx.
+      "entry": [
+        "src/**/file-worker.ts",
+        "src/spells/spike/*.ts",
+        "test/fixtures/*-worker.ts"
+      ]
+    },
+    "tools/world-review": {
+      // Página de comparación que sirve Vite durante la captura.
+      "entry": ["src/compare.ts"]
+    }
+  }
+}

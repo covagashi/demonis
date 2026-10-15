@@ -9,8 +9,9 @@
     "pnpm": "10.14.0"
   },
   "scripts": {
-    "check": "biome check . && pnpm -r exec tsc --noEmit && depcruise packages tools apps --config .dependency-cruiser.cjs && vitest run --project '!*-rc' --exclude '**/*.golden.test.ts' --exclude '**/e2e/**'",
+    "check": "biome check . && pnpm -r exec tsc --noEmit && depcruise packages tools apps --config .dependency-cruiser.cjs && knip --no-progress && vitest run --project '!*-rc' --exclude '**/*.golden.test.ts' --exclude '**/e2e/**'",
     "test": "vitest run",
+    "knip": "knip",
     "test:e2e": "vitest run --project e2e --passWithNoTests",
     "test:golden": "vitest run --project protocol-golden --project transport-golden",
     "test:pipeline": "vitest run --project pipeline-rc",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.14",
     "dependency-cruiser": "18.4.0",
+    "knip": "6.40.0",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "3.2.7"
