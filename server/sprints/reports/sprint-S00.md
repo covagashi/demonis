@@ -117,3 +117,33 @@ La pasada final completa de smokes está al final de este informe.
 - `management-web` sigue fuera de Docker (S06). Arranca con `npm run dev` y `DEMONIS_ROOT=..`.
 
 ## Pasada final de smokes
+
+```
+$ tools/smoke/run_all_demonis.sh          (15-oct-2026, con el fixture de Forge y la imagen final)
+=== reset: Mully (30) y Ougi (36) al mapa 4, reinicio de demonis-game
+demonis_smoke            PASS   login+enter+chat
+demonis_move_smoke       PASS   walked 281 -> 282
+demonis_npc_smoke        SKIP   no npc on current map   (posicional: el mapa 4 no tiene PNJ; pasa en la 2ª pasada)
+demonis_heroes_smoke     PASS   heroes api
+demonis_quest_smoke      PASS   quest list + detail
+demonis_friend_smoke     PASS   friend + enemy add/list/toggle/remove
+demonis_misc_smoke       PASS   emote + stat boost + channel + mount toggle
+demonis_exchange_smoke   PASS   p2p exchange
+demonis_party_smoke      PASS   party invite/accept/locate/leave
+demonis_items_smoke      PASS   item equip/unequip/shortcut/use/link
+demonis_guild_smoke      PASS   guild info packets
+demonis_fight_smoke      PASS   fight active (cast, move, pass)
+demonis_npc_smoke        PASS   npc dialog opened + answered
+demonis_zaap_smoke       PASS   zaap 7411 -> 951
+demonis_basics_smoke     PASS   basics dispatch
+demonis_panels_smoke     PASS   conquest + document panels
+demonis_tutorial_smoke   PASS   tutorial T guards
+demonis_exchange_edge    PASS   exchange edge guards
+demonis_switch_smoke     PASS   character switch (HS + #S ticket -> AYK)
+demonis_hdv_smoke        PASS   hdv
+===> pass=19 skip=1 fail=0
+```
+
+La suite tarda unos 25 minutos (esperas internas de los smokes). Nota operativa: en esta
+máquina las sesiones de Claude Code se cierran a veces y matan sus procesos hijos, incluso con
+`nohup`/`setsid`; para tareas largas usar `systemd-run --user` (así se ejecutó esta pasada).
