@@ -277,13 +277,14 @@ class Fighter : Comparable<Fighter> {
     }
 
     fun getResiString(): String {
-        val Neutre = stats!!.get(EffectConstant.STATS_ADD_RP_NEU).toString() + ","
-        val Terre = stats!!.get(EffectConstant.STATS_ADD_RP_TER).toString() + ","
-        val Feu = stats!!.get(EffectConstant.STATS_ADD_RP_FEU).toString() + ","
-        val Eau = stats!!.get(EffectConstant.STATS_ADD_RP_EAU).toString() + ","
-        val Agi = stats!!.get(EffectConstant.STATS_ADD_RP_AIR).toString() + ","
-        val EsquiPA = stats!!.get(EffectConstant.STATS_ADD_AFLEE).toString() + ","
-        val EsquiPM = stats!!.get(EffectConstant.STATS_ADD_MFLEE).toString() + ""
+        val stats = this.stats!!
+        val Neutre = stats.get(EffectConstant.STATS_ADD_RP_NEU).toString() + ","
+        val Terre = stats.get(EffectConstant.STATS_ADD_RP_TER).toString() + ","
+        val Feu = stats.get(EffectConstant.STATS_ADD_RP_FEU).toString() + ","
+        val Eau = stats.get(EffectConstant.STATS_ADD_RP_EAU).toString() + ","
+        val Agi = stats.get(EffectConstant.STATS_ADD_RP_AIR).toString() + ","
+        val EsquiPA = stats.get(EffectConstant.STATS_ADD_AFLEE).toString() + ","
+        val EsquiPM = stats.get(EffectConstant.STATS_ADD_MFLEE).toString() + ""
 
         return Neutre + Terre + Feu + Eau + Agi + EsquiPA + EsquiPM
     }
@@ -537,14 +538,16 @@ class Fighter : Comparable<Fighter> {
             val value = Math.max(0, effect.fixvalue)
             if (value > 0 && this.fight != null) {
                 if (apBuff) {
-                    SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this.fight!!, 7, 101, getId().toString() + "", getId().toString() + ",-" + value, 101)
+                    val fight = this.fight!!
+                    SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 101, getId().toString() + "", getId().toString() + ",-" + value, 101)
                     if (this.canPlay()) {
-                        this.setCurPa(this.fight!!, -value)
+                        this.setCurPa(fight, -value)
                     }
                 } else if (mpBuff) {
-                    SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this.fight!!, 7, 127, getId().toString() + "", getId().toString() + ",-" + value, 127)
+                    val fight = this.fight!!
+                    SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 127, getId().toString() + "", getId().toString() + ",-" + value, 127)
                     if (this.canPlay()) {
-                        this.setCurPm(this.fight!!, -value)
+                        this.setCurPm(fight, -value)
                     }
                 }
             }
@@ -967,14 +970,15 @@ class Fighter : Comparable<Fighter> {
         if (`val` > 0) {
 
             this.fightBuffs.add(Effect(id, `val`, -1, -1, -1, -1, caster, spellID, false))
-            SocketManager.GAME_SEND_FIGHT_GIE_TO_FIGHT(this.fight!!, 7, id, getId(), `val`, "", "", "", -1, spellID)
+            val fight = this.fight!!
+            SocketManager.GAME_SEND_FIGHT_GIE_TO_FIGHT(fight, 7, id, getId(), `val`, "", "", "", -1, spellID)
             when (id) {
                 EffectConstant.STATS_ADD_MFLEE, EffectConstant.STATS_ADD_AFLEE,
                 EffectConstant.STATS_ADD_RP_EAU, EffectConstant.STATS_ADD_RP_TER,
                 EffectConstant.STATS_ADD_RP_NEU, EffectConstant.STATS_ADD_RP_FEU,
                 EffectConstant.STATS_ADD_RP_AIR, EffectConstant.STATS_ADD_PM,
                 EffectConstant.STATS_ADD_PA ->
-                    SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this.fight!!, 7, id, caster.getId().toString() + "", caster.getId().toString() + "," + `val` + "," + -1, id)
+                    SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, id, caster.getId().toString() + "", caster.getId().toString() + "," + `val` + "," + -1, id)
             }
         }
     }
@@ -1290,8 +1294,9 @@ class Fighter : Comparable<Fighter> {
                             var pdv = 0
                             if (this.pdv - entry.fixvalue <= 0) {
                                 pdv = 0
-                                this.fight!!.onFighterDie(this, this.holdedBy!!)
-                                this.fight!!.verifIfTeamAllDead()
+                                val fight = this.fight!!
+                                fight.onFighterDie(this, this.holdedBy!!)
+                                fight.verifIfTeamAllDead()
                             } else
                                 pdv = (this.pdv - entry.fixvalue)
                             this.pdv = pdv
@@ -1576,9 +1581,10 @@ class Fighter : Comparable<Fighter> {
                 break
             }
         }
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this.fight!!, 7, EffectConstant.EFFECTID_INVISIBLE, getId().toString() + "", getId().toString() + ",0")
+        val fight = this.fight!!
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, EffectConstant.EFFECTID_INVISIBLE, getId().toString() + "", getId().toString() + ",0")
         //Se actualise la posición
-        SocketManager.GAME_SEND_GIC_PACKET_TO_FIGHT(this.fight!!, 7, this)
+        SocketManager.GAME_SEND_GIC_PACKET_TO_FIGHT(fight, 7, this)
     }
 
     fun isHide(): Boolean {
@@ -1633,11 +1639,12 @@ class Fighter : Comparable<Fighter> {
 
     fun xpString(str: String): String {
         if (this.perso != null) {
-            var max = this.perso!!.getLevel() + 1
+            val perso = this.perso!!
+            var max = perso.getLevel() + 1
             if (max > World.world.getExpLevelSize())
                 max = World.world.getExpLevelSize()
-            return World.world.getExpLevel(this.perso!!.getLevel())!!.perso.toString() + str +
-                    this.perso!!.getDisplayedNativeXp().toString() + str + World.world.getExpLevel(max)!!.perso
+            return World.world.getExpLevel(perso.getLevel())!!.perso.toString() + str +
+                    perso.getDisplayedNativeXp().toString() + str + World.world.getExpLevel(max)!!.perso
         }
         return "0" + str + "0" + str + "0"
     }
@@ -1667,25 +1674,26 @@ class Fighter : Comparable<Fighter> {
 
         when (this.type) {
             1 -> {//Personaje
-                str.append(this.perso!!.getClasse()).append(";")
-                str.append(this.gfxId).append("^").append(this.perso!!.get_size()).append(";")
-                str.append(this.perso!!.getSexe()).append(";")
-                str.append(this.perso!!.getLevel()).append(";")
-                str.append(this.perso!!.get_align()).append(",")
+                val perso = this.perso!!
+                str.append(perso.getClasse()).append(";")
+                str.append(this.gfxId).append("^").append(perso.get_size()).append(";")
+                str.append(perso.getSexe()).append(";")
+                str.append(perso.getLevel()).append(";")
+                str.append(perso.get_align()).append(",")
                 str.append("0").append(",")
-                str.append((if (this.perso!!.is_showWings()) this.perso!!.getGrade() else "0")).append(",")
-                str.append(this.perso!!.getLevel() + this.perso!!.getId())
-                if (this.perso!!.is_showWings() && this.perso!!.getDeshonor() > 0) {
+                str.append((if (perso.is_showWings()) perso.getGrade() else "0")).append(",")
+                str.append(perso.getLevel() + perso.getId())
+                if (perso.is_showWings() && perso.getDeshonor() > 0) {
                     str.append(",")
-                    str.append(if (this.perso!!.getDeshonor() > 0) 1 else 0).append(';')
+                    str.append(if (perso.getDeshonor() > 0) 1 else 0).append(';')
                 } else {
                     str.append(";")
                 }
-                var color1 = this.perso!!.getColor1()
-                var color2 = this.perso!!.getColor2()
-                var color3 = this.perso!!.getColor3()
-                if (this.perso!!.getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null)
-                    if (this.perso!!.getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getTemplate().getId() == 10838) {
+                var color1 = perso.getColor1()
+                var color2 = perso.getColor2()
+                var color3 = perso.getColor3()
+                if (perso.getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null)
+                    if (perso.getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getTemplate().getId() == 10838) {
                         color1 = 16342021
                         color2 = 16342021
                         color3 = 16342021
@@ -1693,7 +1701,7 @@ class Fighter : Comparable<Fighter> {
                 str.append((if (color1 == -1) "-1" else Integer.toHexString(color1))).append(";")
                 str.append((if (color2 == -1) "-1" else Integer.toHexString(color2))).append(";")
                 str.append((if (color3 == -1) "-1" else Integer.toHexString(color3))).append(";")
-                str.append(this.perso!!.getGMStuffString()).append(";")
+                str.append(perso.getGMStuffString()).append(";")
                 str.append(getPdv()).append(";")
                 str.append(getTotalStats().getEffect(EffectConstant.STATS_ADD_PA)).append(";")
                 str.append(getTotalStats().getEffect(EffectConstant.STATS_ADD_PM)).append(";")
@@ -1705,27 +1713,28 @@ class Fighter : Comparable<Fighter> {
                 str.append(getTotalStats().getEffect(EffectConstant.STATS_ADD_AFLEE)).append(";")
                 str.append(getTotalStats().getEffect(EffectConstant.STATS_ADD_MFLEE)).append(";")
                 str.append(this.team).append(";")
-                if (this.perso!!.isOnMount() && this.perso!!.getMount() != null)
-                    str.append(this.perso!!.getMount()!!.getStringColor(this.perso!!.parsecolortomount()))
+                if (perso.isOnMount() && perso.getMount() != null)
+                    str.append(perso.getMount()!!.getStringColor(perso.parsecolortomount()))
                 str.append(";")
             }
             2 -> {//Mob
                 str.append("-2;")
                 str.append(this.gfxId).append("^").append(this.mob!!.getSize()).append(";")
-                str.append(this.mob!!.getGrade()).append(";")
-                str.append(this.mob!!.template.getColors()!!.replace(",", ";")).append(";")
-                if (this.mob!!.template.getId() == 534) // Pandawa Ivre
+                val mob = this.mob!!
+                str.append(mob.getGrade()).append(";")
+                str.append(mob.template.getColors()!!.replace(",", ";")).append(";")
+                if (mob.template.getId() == 534) // Pandawa Ivre
                     str.append("0,1C3C,1C40,0;")
-                else if (this.mob!!.template.getId() == 547) // Pandalette ivre
+                else if (mob.template.getId() == 547) // Pandalette ivre
                     str.append("0,1C3C,1C40,0;")
-                else if (this.mob!!.template.getId() == 1213) // Mago Céleste
+                else if (mob.template.getId() == 1213) // Mago Céleste
                     str.append("0,2BA,847,0;")
                 else
                     str.append("0,0,0,0;")
                 str.append(this.getPdvMax()).append(";")
-                str.append(this.mob!!.getPa()).append(";")
-                str.append(this.mob!!.getPm()).append(";")
-                str.append(this.mob!!.getResiString()).append(";")
+                str.append(mob.getPa()).append(";")
+                str.append(mob.getPm()).append(";")
+                str.append(mob.getResiString()).append(";")
                 str.append(this.team)
             }
             5 -> {//Recaudador

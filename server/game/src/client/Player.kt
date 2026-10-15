@@ -950,11 +950,12 @@ return (i2).toString()+ "|0"
             chanc2 = casterboost.get(EffectConstant.STATS_ADD_CHAN) * tauxstat
         }
 
-        var force3 = (this.stats!!.get(EffectConstant.STATS_ADD_FORC) * tauxlvl) 
-        var intel3 =  (this.stats!!.get(EffectConstant.STATS_ADD_INTE) * tauxlvl) 
-        var agili3 = (this.stats!!.get(EffectConstant.STATS_ADD_AGIL) * tauxlvl) 
-        var sages3 =  (this.stats!!.get(EffectConstant.STATS_ADD_SAGE) * tauxlvl) 
-        var chanc3 =  (this.stats!!.get(EffectConstant.STATS_ADD_CHAN) * tauxlvl) 
+        val stats = this.stats!!
+        var force3 = (stats.get(EffectConstant.STATS_ADD_FORC) * tauxlvl) 
+        var intel3 =  (stats.get(EffectConstant.STATS_ADD_INTE) * tauxlvl) 
+        var agili3 = (stats.get(EffectConstant.STATS_ADD_AGIL) * tauxlvl) 
+        var sages3 =  (stats.get(EffectConstant.STATS_ADD_SAGE) * tauxlvl) 
+        var chanc3 =  (stats.get(EffectConstant.STATS_ADD_CHAN) * tauxlvl) 
         var life = Math.round(this.maxPdv * tauxlvl) + Math.round(boostlife)
         this.curPdv = life
         this.maxPdv = life
@@ -963,16 +964,16 @@ return (i2).toString()+ "|0"
         var agili = Math.round( agili3 + agili2 )
         var sages = Math.round( sages3 + sages2 )
         var chanc = Math.round( chanc3 + chanc2 )
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_FORC, -(this.stats!!.get(EffectConstant.STATS_ADD_FORC)))
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_INTE, -(this.stats!!.get(EffectConstant.STATS_ADD_INTE)))
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_AGIL, -(this.stats!!.get(EffectConstant.STATS_ADD_AGIL)))
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_SAGE, -(this.stats!!.get(EffectConstant.STATS_ADD_SAGE)))
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_CHAN, -(this.stats!!.get(EffectConstant.STATS_ADD_CHAN)))
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_FORC, force)
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_INTE, intel)
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_AGIL, agili)
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_SAGE, sages)
-        this.stats!!.addOneStat(EffectConstant.STATS_ADD_CHAN, chanc)
+        stats.addOneStat(EffectConstant.STATS_ADD_FORC, -(stats.get(EffectConstant.STATS_ADD_FORC)))
+        stats.addOneStat(EffectConstant.STATS_ADD_INTE, -(stats.get(EffectConstant.STATS_ADD_INTE)))
+        stats.addOneStat(EffectConstant.STATS_ADD_AGIL, -(stats.get(EffectConstant.STATS_ADD_AGIL)))
+        stats.addOneStat(EffectConstant.STATS_ADD_SAGE, -(stats.get(EffectConstant.STATS_ADD_SAGE)))
+        stats.addOneStat(EffectConstant.STATS_ADD_CHAN, -(stats.get(EffectConstant.STATS_ADD_CHAN)))
+        stats.addOneStat(EffectConstant.STATS_ADD_FORC, force)
+        stats.addOneStat(EffectConstant.STATS_ADD_INTE, intel)
+        stats.addOneStat(EffectConstant.STATS_ADD_AGIL, agili)
+        stats.addOneStat(EffectConstant.STATS_ADD_SAGE, sages)
+        stats.addOneStat(EffectConstant.STATS_ADD_CHAN, chanc)
     }
 
     /** Account-less combat proxies are not persistent characters; do not call setName/setGfxId. */
@@ -2372,12 +2373,13 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
 
     fun OnJoinGame() {
         if(!feature.hdv.HdvSaleRuntime.recover(this))return
-        this.account!!.currentPlayer = this
+        val account = this.account!!
+        account.currentPlayer = this
         this.setOnline(true)
-        if (this.account!!.gameClient == null)
+        if (account.gameClient == null)
             return
 
-        var client = this.account!!.gameClient
+        var client = account.gameClient
         if(!feature.gladiatrool.GladiaRuntime.login(this))return
         if (this.isShowSeller()) {
             this.setShowSeller(false)
@@ -2409,7 +2411,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             if (obj != null)
                 for (sm in list)
                     if (sm.template.isValidTool(obj.getTemplate().getId()))
-                        SocketManager.GAME_SEND_OT_PACKET(account!!.gameClient!!, sm.template.id)
+                        SocketManager.GAME_SEND_OT_PACKET(account.gameClient!!, sm.template.id)
         }
 
         SocketManager.GAME_SEND_ALIGNEMENT(client, _align.toInt())
@@ -2422,13 +2424,13 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         SocketManager.GAME_SEND_Ow_PACKET(this)
         SocketManager.GAME_SEND_SEE_FRIEND_CONNEXION(client, _showFriendConnection)
         SocketManager.GAME_SEND_SPELL_LIST(this)
-        this.account!!.sendOnline()
+        account.sendOnline()
         //Mensajes de bienvenida
         SocketManager.GAME_SEND_Im_PACKET(this, "189")
-        if (!this.account!!.lastConnectionDate.equals("") && !account!!.lastIP.equals(""))
-            SocketManager.GAME_SEND_Im_PACKET(this, "0152;" + account!!.lastConnectionDate + "~" + account!!.lastIP)
-        SocketManager.GAME_SEND_Im_PACKET(this, "0153;" + account!!.currentIp)
-        this.account!!.lastIP = this.account!!.currentIp
+        if (!account.lastConnectionDate.equals("") && !account.lastIP.equals(""))
+            SocketManager.GAME_SEND_Im_PACKET(this, "0152;" + account.lastConnectionDate + "~" + account.lastIP)
+        SocketManager.GAME_SEND_Im_PACKET(this, "0153;" + account.currentIp)
+        account.lastIP = account.currentIp
         //Posta a día del lastConnectionDate
         var actDate = Date()
         var dateFormat = SimpleDateFormat("dd")
@@ -2441,13 +2443,13 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         var heure = dateFormat.format(actDate)
         dateFormat = SimpleDateFormat("mm")
         var min = dateFormat.format(actDate)
-        account!!.lastConnectionDate = annee + "~" + mois + "~" + jour + "~" + heure + "~" + min
+        account.lastConnectionDate = annee + "~" + mois + "~" + jour + "~" + heure + "~" + min
         if (_guildMember != null)
             _guildMember!!.lastCo = annee + "~" + mois + "~" + jour + "~" + heure + "~" + min
         //Cartelería de prismas
         World.world.showPrismes(this)
         //Actualisation en la DB
-        Database.getStatics().accountData.updateLastConnection(account!!)
+        Database.getStatics().accountData.updateLastConnection(account)
         if (!Config.INSTANCE.startMessage.equals(""))//Si el motd es notifié
             SocketManager.GAME_SEND_MESSAGE(this, Config.INSTANCE.startMessage!!)
         for (`object` in this.objects.values) {
@@ -2561,11 +2563,12 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
 
     fun sendGameCreate() {
         this.setOnline(true)
-        this.account!!.currentPlayer = this
-        if (this.account!!.gameClient == null)
+        val account = this.account!!
+        account.currentPlayer = this
+        if (account.gameClient == null)
             return
 
-        var client = this.account!!.gameClient
+        var client = account.gameClient
         SocketManager.GAME_SEND_GAME_CREATE(client!!, this.getName())
         SocketManager.GAME_SEND_STATS_PACKET(this)
         // 1.43.7 : envoi de la shortcut bar d'items (chaque entrée comme OrA<pos>;<id>;)
@@ -4042,9 +4045,10 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             }
             return
         }
-        if (this.curMap!!.getCase(cellID) == null || !this.curMap!!.getCase(cellID)!!.canDoAction(action))
+        val curMap = this.curMap!!
+        if (curMap.getCase(cellID) == null || !curMap.getCase(cellID)!!.canDoAction(action))
             return
-        this.curMap!!.getCase(cellID)!!.startAction(this, GA)
+        curMap.getCase(cellID)!!.startAction(this, GA)
     }
 
     fun finishActionOnCell(GA: GameAction) {
@@ -4245,8 +4249,9 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             if (this.getFight() != null) return
             if(map!=null&&!feature.gladiatrool.GladiaRuntime.allowedTeleport(this,map.getId()))return
             var PW: GameClient? = null
-            if (account!!.gameClient != null) {
-                PW = account!!.gameClient
+            val account = this.account!!
+            if (account.gameClient != null) {
+                PW = account.gameClient
             }
             if (map == null) {
                 // GameServer.a("Map voulu null")
@@ -4352,8 +4357,9 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
     }
 
     fun getBankCost(): Int {
-        if(account!!.vip == 0) {
-            return account!!.bank.size
+        val account = this.account!!
+        if(account.vip == 0) {
+            return account.bank.size
         }
         else{
             return 0
@@ -4453,8 +4459,9 @@ return (GameServer.getClients().size).toString()+ ""
             this.banAccount()
         }
         else{
-            account!!.bankKamas = i
-            Database.getDynamics().bankData.update(account!!)
+            val account = this.account!!
+            account.bankKamas = i
+            Database.getDynamics().bankData.update(account)
         }
     }
 
@@ -5157,7 +5164,8 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun parseZaapList(): String {
-        var map =(curMap!!.getId()).toString()+ ""
+        val curMap = this.curMap!!
+        var map =(curMap.getId()).toString()+ ""
         try {
             map = java.util.regex.Pattern.compile(",").split(_savePos)[0]
         } catch (e: Exception) {
@@ -5166,14 +5174,14 @@ return (GameServer.getClients().size).toString()+ ""
 
         var str = StringBuilder()
         str.append(map)
-        var SubAreaID = curMap!!.getSubArea()!!.area!!.superArea
+        var SubAreaID = curMap.getSubArea()!!.area!!.superArea
         for (i in _zaaps) {
             if (World.world.getMap(i) == null)
                 continue
             if (World.world.getMap(i)!!.getSubArea()!!.area!!.superArea != SubAreaID)
                 continue
-            var cost = Formulas.calculZaapCost(curMap!!, World.world.getMap(i)!!)
-            if (i == curMap!!.getId())
+            var cost = Formulas.calculZaapCost(curMap, World.world.getMap(i)!!)
+            if (i == curMap.getId())
                 cost = 0
             str.append("|").append(i).append(";").append(cost)
         }
@@ -5181,9 +5189,10 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun parsePrismesList(): String {
-        var map =(curMap!!.getId()).toString()+ ""
+        val curMap = this.curMap!!
+        var map =(curMap.getId()).toString()+ ""
         var str = map + ""
-        var SubAreaID = curMap!!.getSubArea()!!.area!!.superArea
+        var SubAreaID = curMap.getSubArea()!!.area!!.superArea
         var finalPrismes: ArrayList<Prism> = ArrayList()
         for (Prisme in World.world.AllPrisme() ?: emptyList()) {
 
@@ -5203,8 +5212,8 @@ return (GameServer.getClients().size).toString()+ ""
             if (Prisme.inFight == 0 || Prisme.inFight == -2) {
                 str += "|" + MapID + ";*"
             } else {
-                var costo = Formulas.calculZaapCost(curMap!!, World.world.getMap(MapID)!!)
-                if (MapID == curMap!!.getId())
+                var costo = Formulas.calculZaapCost(curMap, World.world.getMap(MapID)!!)
+                if (MapID == curMap.getId())
                     costo = 0
                 str += "|" + MapID + ";" + costo
             }
@@ -5891,7 +5900,8 @@ return (curMap!!.getId()).toString()+ "|" + this.getLevel() + "|" + f
             return
         }
 
-        var dist = (curMap!!.getX() - p.getCurMap().getX()) * (curMap!!.getX() - p.getCurMap().getX()) + (curMap!!.getY() - p.getCurMap().getY()) * (curMap!!.getY() - p.getCurMap().getY())
+        val curMap = this.curMap!!
+        var dist = (curMap.getX() - p.getCurMap().getX()) * (curMap.getX() - p.getCurMap().getX()) + (curMap.getY() - p.getCurMap().getY()) * (curMap.getY() - p.getCurMap().getY())
         if (dist > 100 || p.getCurMap().getId() == this.getCurMap().getId())// La distancia es demasiado gran...
         {
             if (p.getSexe() == 0)
@@ -6631,8 +6641,9 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     fun teleportWithoutBlocked(newMapID: Short, newCellID: Int) {
         if(!feature.gladiatrool.GladiaRuntime.allowedTeleport(this,newMapID))return
         var PW: GameClient? = null
-        if (account!!.gameClient != null) {
-            PW = account!!.gameClient
+        val account = this.account!!
+        if (account.gameClient != null) {
+            PW = account.gameClient
         }
         if (World.world.getMap(newMapID) == null) {
             //GameServer.a()
@@ -6965,16 +6976,17 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         var ok = Config.INSTANCE.subscription
         if (this.curMap == null)
             return false
-        when ((this.curMap!!.getId()).toInt()) {
+        val curMap = this.curMap!!
+        when ((curMap.getId()).toInt()) {
             6824, 6825, 6826 -> {
                 return false
             }
         }
-        if (this.curMap!!.getSubArea() == null)
+        if (curMap.getSubArea() == null)
             return false
-        if (this.curMap!!.getSubArea()!!.area == null)
+        if (curMap.getSubArea()!!.area == null)
             return false
-        if (this.curMap!!.getSubArea()!!.area!!.superArea == 3 || this.curMap!!.getSubArea()!!.area!!.superArea == 4 || this.curMap!!.getSubArea()!!.area!!.id == 18)
+        if (curMap.getSubArea()!!.area!!.superArea == 3 || curMap.getSubArea()!!.area!!.superArea == 4 || curMap.getSubArea()!!.area!!.id == 18)
             ok = false
         return ok
     }
@@ -7423,9 +7435,10 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         if (fight == null) {
             SocketManager.GAME_SEND_GM_REFRESH_PL_TO_MAP(getCurMap(), this)
         } else if (fight!!.getState() == Constant.FIGHT_STATE_PLACE) {
-            var luchador = fight!!.getFighterByPerso(this)
+            val fight = this.fight!!
+            var luchador = fight.getFighterByPerso(this)
             if (luchador != null) {
-                SocketManager.GAME_SEND_GM_REFRESH_FIGHTER_IN_FIGHT(fight!!, luchador)
+                SocketManager.GAME_SEND_GM_REFRESH_FIGHTER_IN_FIGHT(fight, luchador)
             }
         }
     }

@@ -56,26 +56,27 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
     override fun perform() {
         this.moveAnimatorToCellId(179)
         Event.wait(1500)
-        this.animator!!.orientation = 1.toByte()
-        SocketManager.GAME_SEND_eD_PACKET_TO_MAP(this.map!!, this.animator!!.id.toLong(), 1)
+        val animator = this.animator!!
+        animator.orientation = 1.toByte()
+        SocketManager.GAME_SEND_eD_PACKET_TO_MAP(this.map!!, animator.id.toLong(), 1)
         Event.wait(1000)
-        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "¡Hola a todos y bienvenidos al evento Smiley!")
+        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", animator.id, "Event", "¡Hola a todos y bienvenidos al evento Smiley!")
         Event.wait(3000)
-        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "Antes de empezar, déjame explicarte las reglas del juego.")
+        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", animator.id, "Event", "Antes de empezar, déjame explicarte las reglas del juego.")
         Event.wait(4000)
-        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "El objetivo es reproducir los smileys que usaré.")
+        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", animator.id, "Event", "El objetivo es reproducir los smileys que usaré.")
         Event.wait(5000)
-        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "Por ejemplo, si uso este smiley :")
+        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", animator.id, "Event", "Por ejemplo, si uso este smiley :")
         Event.wait(1500)
-        SocketManager.GAME_SEND_EMOTICONE_TO_MAP(this.map!!, this.animator!!.id, 10)
+        SocketManager.GAME_SEND_EMOTICONE_TO_MAP(this.map!!, animator.id, 10)
         Event.wait(2000)
-        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "También deberás usar este smiley.")
+        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", animator.id, "Event", "También deberás usar este smiley.")
         Event.wait(3500)
-        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "Atención, si te equivocas de smiley, serás eliminado(a).")
+        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", animator.id, "Event", "Atención, si te equivocas de smiley, serás eliminado(a).")
         Event.wait(4000)
-        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "No olvides esperar a que el cronómetro arranque antes de usar un smiley.")
+        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", animator.id, "Event", "No olvides esperar a que el cronómetro arranque antes de usar un smiley.")
         Event.wait(5500)
-        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "¿Estáis listos? ¡Empezamos!")
+        SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", animator.id, "Event", "¿Estáis listos? ¡Empezamos!")
         this.execute()
     }
 
@@ -238,8 +239,9 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
         }
 
         if (path != null) {
-            this.animator!!.cellId = cellId
-            SocketManager.GAME_SEND_GA_PACKET_TO_MAP(this.map!!, "0", 1, this.animator!!.id.toString(), path)
+            val animator = this.animator!!
+            animator.cellId = cellId
+            SocketManager.GAME_SEND_GA_PACKET_TO_MAP(this.map!!, "0", 1, animator.id.toString(), path)
         }
     }
 }

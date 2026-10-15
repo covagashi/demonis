@@ -309,8 +309,9 @@ class GameClient {
         }
 
         if (packet.equals("<policy-file-request/>", ignoreCase = true)) {
-            this.session!!.write(POLICY_FILE)
-            this.session!!.closeOnFlush()
+            val session = this.session!!
+            session.write(POLICY_FILE)
+            session.closeOnFlush()
             return
         }
 
@@ -547,8 +548,9 @@ class GameClient {
         if (packet.startsWith("YAM|")) {
             try {
                 var groupId = (packet.substring(4)).toInt()
-                var map = this.player!!.getCurMap()
-                if (map == null || this.player!!.getFight() != null || !map.getMobGroups().containsKey(groupId)) {
+                val player = this.player!!
+                var map = player.getCurMap()
+                if (map == null || player.getFight() != null || !map.getMobGroups().containsKey(groupId)) {
                     this.clearPendingManualMonsterFightTarget()
                     return
                 }
@@ -712,25 +714,27 @@ class GameClient {
         if (this.player != null) {
             account.disconnect(this.player!!)
         }
-        this.session!!.write("HS" + ticket)
-        this.session!!.closeOnFlush()
+        val session = this.session!!
+        session.write("HS" + ticket)
+        session.closeOnFlush()
     }
 
     private fun parsePanel(packet: String) {
         when (packet[1]) {
             'a' -> {
                 var prix_de_base3 = Config.INSTANCE.PRIX_CHANGEMENT_COULEUR + Config.INSTANCE.PRIX_CHANGEMENT_PSEUDO
-                if(player!!.getAccount().webAccount == null && Config.INSTANCE.AZURIOM){
+                val player = this.player!!
+                if(player.getAccount().webAccount == null && Config.INSTANCE.AZURIOM){
                     var mess = "No puedes cargar tus puntos de tienda porque no has vinculado tu cuenta a una cuenta web."
-                    player!!.sendMessage(mess)
+                    player.sendMessage(mess)
                     return
                 }
                 var ogrineAcc3 = 0
                 if(Config.INSTANCE.AZURIOM) {
-                    ogrineAcc3 = player!!.getAccount().webAccount!!.getPoints()
+                    ogrineAcc3 = player.getAccount().webAccount!!.getPoints()
                 }
                 else{
-                    ogrineAcc3 = player!!.getAccount().oldpoints
+                    ogrineAcc3 = player.getAccount().oldpoints
                 }
 
                 var difference3 = ogrineAcc3 - prix_de_base3
@@ -744,24 +748,25 @@ class GameClient {
 
                     return
                 }
-                SocketManager.send(this.player!!, "wEa;"+prix_de_base3)
+                SocketManager.send(player, "wEa;"+prix_de_base3)
             }
             'c' -> {
                 createTonique(packet)
             }
             'C' -> {
                 var prix_de_base1 = Config.INSTANCE.PRIX_CHANGEMENT_COULEUR
-                if(player!!.getAccount().webAccount == null && Config.INSTANCE.AZURIOM){
+                val player = this.player!!
+                if(player.getAccount().webAccount == null && Config.INSTANCE.AZURIOM){
                     var mess = "No puedes cargar tus puntos de tienda porque no has vinculado tu cuenta a una cuenta web."
-                    player!!.sendMessage(mess)
+                    player.sendMessage(mess)
                     return
                 }
                 var ogrineAcc1 = 0
                 if(Config.INSTANCE.AZURIOM) {
-                    ogrineAcc1 = player!!.getAccount().webAccount!!.getPoints()
+                    ogrineAcc1 = player.getAccount().webAccount!!.getPoints()
                 }
                 else{
-                    ogrineAcc1 = player!!.getAccount().oldpoints
+                    ogrineAcc1 = player.getAccount().oldpoints
                 }
 
                 var difference1 = ogrineAcc1 - prix_de_base1
@@ -774,20 +779,22 @@ class GameClient {
                 {
                     return
                 }
-                SocketManager.send(this.player!!, "wEc;"+prix_de_base1)
+                SocketManager.send(player, "wEc;"+prix_de_base1)
             }
             'G' -> {
                 var announce = ""
-                if(this.player!!.getGuild() != null)
+                val player = this.player!!
+                if(player.getGuild() != null)
                 {
                     announce = packet.substring(2)
-                    this.player!!.getGuild()!!.setAnnounce(announce)
+                    player.getGuild()!!.setAnnounce(announce)
                 }
             }
             'g' -> {
-                if(this.player!!.getGuild() != null)
+                val player = this.player!!
+                if(player.getGuild() != null)
                 {
-                    SocketManager.send(this.player!!, "wg" + this.player!!.getGuild()!!.getAnnounce())
+                    SocketManager.send(player, "wg" + player.getGuild()!!.getAnnounce())
                 }
             }
             'l' -> {
@@ -795,15 +802,16 @@ class GameClient {
             }
                 if(player != null)
                 {
-                    if(player!!.getFight() != null){
+                    val player = this.player!!
+                    if(player.getFight() != null){
                         return
                     }
                     var precioBase = Config.INSTANCE.PRIX_CHANGEMENT_CLASSE
                     if(Config.INSTANCE.AZURIOM) {
-                        SocketManager.send(player!!, "bOC" + player!!.getAccount().webAccount!!.getPoints() + "^" + precioBase)
+                        SocketManager.send(player, "bOC" + player.getAccount().webAccount!!.getPoints() + "^" + precioBase)
                     }
                     else{
-                        SocketManager.send(player!!, "bOC" + player!!.getAccount().oldpoints + "^" + precioBase)
+                        SocketManager.send(player, "bOC" + player.getAccount().oldpoints + "^" + precioBase)
                     }
                 }
             }
@@ -814,18 +822,19 @@ class GameClient {
                     return
                 }
                 var prix_de_base = Config.INSTANCE.PRIX_CHANGEMENT_CLASSE
-                if(player!!.getAccount().webAccount == null && Config.INSTANCE.AZURIOM ){
+                val player = this.player!!
+                if(player.getAccount().webAccount == null && Config.INSTANCE.AZURIOM ){
                     var mess = "No puedes cargar tus puntos de tienda porque no has vinculado tu cuenta a una cuenta web."
-                    player!!.sendMessage(mess)
+                    player.sendMessage(mess)
                     return
                 }
 
                 var ogrineAcc = 0
                 if(Config.INSTANCE.AZURIOM) {
-                    ogrineAcc = player!!.getAccount().webAccount!!.getPoints()
+                    ogrineAcc = player.getAccount().webAccount!!.getPoints()
                 }
                 else{
-                    ogrineAcc = player!!.getAccount().oldpoints
+                    ogrineAcc = player.getAccount().oldpoints
                 }
 
                 var difference = ogrineAcc - prix_de_base
@@ -836,38 +845,39 @@ class GameClient {
                 }
                 else{
                     if(Config.INSTANCE.AZURIOM) {
-                        player!!.getAccount().webAccount!!.setPoints(difference)
+                        player.getAccount().webAccount!!.setPoints(difference)
                     }
                     else{
-                        player!!.getAccount().oldpoints = difference
+                        player.getAccount().oldpoints = difference
                     }
-                    player!!.sendMessage("Te quedan <b>" + (difference) + "</b>PB tras esta compra")
+                    player.sendMessage("Te quedan <b>" + (difference) + "</b>PB tras esta compra")
                 }
                 if (!canBuy)
                 {
 
-                    player!!.sendMessage("Te faltan <b>" + (difference) + "</b>PB para realizar esta compra")
+                    player.sendMessage("Te faltan <b>" + (difference) + "</b>PB para realizar esta compra")
                     return
                 }
 
                 var clase = (packet.substring(2)).toInt()
-                player!!.changeClasse(clase)
-                SocketManager.GAME_SEND_bV_CLOSE_PANEL(player!!)
+                player.changeClasse(clase)
+                SocketManager.GAME_SEND_bV_CLOSE_PANEL(player)
             }
             'n' -> {
                 var prix_de_base2 = Config.INSTANCE.PRIX_CHANGEMENT_PSEUDO
-                if(player!!.getAccount().webAccount == null && Config.INSTANCE.AZURIOM){
+                val player = this.player!!
+                if(player.getAccount().webAccount == null && Config.INSTANCE.AZURIOM){
                     var mess = "No puedes cargar tus puntos de tienda porque no has vinculado tu cuenta a una cuenta web."
-                    player!!.sendMessage(mess)
+                    player.sendMessage(mess)
                     return
                 }
 
                 var ogrineAcc2 = 0
                 if(Config.INSTANCE.AZURIOM) {
-                    ogrineAcc2 = player!!.getAccount().webAccount!!.getPoints()
+                    ogrineAcc2 = player.getAccount().webAccount!!.getPoints()
                 }
                 else{
-                    ogrineAcc2 = player!!.getAccount().oldpoints
+                    ogrineAcc2 = player.getAccount().oldpoints
                 }
                 var difference2 = ogrineAcc2 - prix_de_base2
                 var canBuy2 = true
@@ -879,7 +889,7 @@ class GameClient {
                 {
                     return
                 }
-                SocketManager.send(this.player!!, "wEn;"+prix_de_base2)
+                SocketManager.send(player, "wEn;"+prix_de_base2)
             }
             'm' -> {
                 parsePanelMorph(packet, (this.player)!!)
@@ -895,17 +905,18 @@ class GameClient {
         }
         if (ToniqueChoosedPos < 0 || ToniqueChoosedPos >= this.player!!.LastTonicProposed.size)
             return
-        var ToniqueTemplateID = this.player!!.LastTonicProposed[ToniqueChoosedPos]
+        val player = this.player!!
+        var ToniqueTemplateID = player.LastTonicProposed[ToniqueChoosedPos]
         if (ToniqueTemplateID <= 0)
             return
-        var palier = Constant.getPalierByNewMap((this.player!!.getCurMap().getId()).toInt())
+        var palier = Constant.getPalierByNewMap((player.getCurMap().getId()).toInt())
         var toniquePos = 64 + palier
         var StatsToadd = Constant.getStatStringbyPalier(palier)
-        this.player!!.LastTonicProposed[0] = -1
-        this.player!!.LastTonicProposed[1] = -1
-        this.player!!.LastTonicProposed[2] = -1
-        this.player!!.lastTonicPacket = ""
-        this.player!!.setTonique(ToniqueTemplateID,toniquePos,StatsToadd)
+        player.LastTonicProposed[0] = -1
+        player.LastTonicProposed[1] = -1
+        player.LastTonicProposed[2] = -1
+        player.lastTonicPacket = ""
+        player.setTonique(ToniqueTemplateID,toniquePos,StatsToadd)
     }
 
     private fun parsePanelMorph(packet: String, player: Player) {
@@ -1143,7 +1154,8 @@ class GameClient {
         var nomVendeur = packetSplit[0]
         var arriere = (packetSplit[1]).toBoolean()
         var vendeur = World.world.getPlayerByName(nomVendeur)
-        var actualMap = this.player!!.getCurMap()
+        val player = this.player!!
+        var actualMap = player.getCurMap()
         var idVendeur = World.world.getSeller(actualMap.getId())!!.toList()
         var actualIndex = 0
         for (i in 0 until idVendeur.size)
@@ -1174,8 +1186,8 @@ class GameClient {
             }
         }
         var seller = World.world.getPlayer(idVendeur[actualIndex])
-        SocketManager.GAME_SEND_ECK_PACKET(this.player!!, 4, java.lang.String.valueOf(seller!!.getId()))
-        SocketManager.GAME_SEND_ITEM_LIST_PACKET_SELLER(seller, this.player!!)
+        SocketManager.GAME_SEND_ECK_PACKET(player, 4, java.lang.String.valueOf(seller!!.getId()))
+        SocketManager.GAME_SEND_ITEM_LIST_PACKET_SELLER(seller, player)
     }
 
     private fun setTitre(Titre: String) {
@@ -1432,19 +1444,20 @@ class GameClient {
     /** Only explicitly audited, simple self-restoration; never an arbitrary item-use RPC. */
     fun useHeroConsumable(id: Long, quantity: Int ): MutableMap<String, Any?> {
         var problem =feature.heroes.HeroTeamActions.unavailable(player);
-    var item =player!!.getItems().get(id)
-        if(!heroQuestClient||problem!=null||quantity<1||quantity>100||!feature.heroes.HeroTeamActions.consumable(item))return feature.heroes.HeroTeamActions.result(player!!,"refused",if (problem==null) "Consumible o cantidad no autorizada" else problem)
-        if(item!!.getQuantity()<quantity)return feature.heroes.HeroTeamActions.result(player!!,"refused","Cantidad insuficiente")
+    val player = this.player!!
+    var item =player.getItems().get(id)
+        if(!heroQuestClient||problem!=null||quantity<1||quantity>100||!feature.heroes.HeroTeamActions.consumable(item))return feature.heroes.HeroTeamActions.result(player,"refused",if (problem==null) "Consumible o cantidad no autorizada" else problem)
+        if(item!!.getQuantity()<quantity)return feature.heroes.HeroTeamActions.result(player,"refused","Cantidad insuficiente")
         var before = item.getQuantity()
-        var hp = player!!.getCurPdv()
-        var energy = player!!.getEnergy()
-        if(item.getTemplate().getId()==468&&hp>=player!!.getMaxPdv()||item.getTemplate().getId()==580&&energy>=10000)return feature.heroes.HeroTeamActions.result(player!!,"already","Medidor ya lleno ; ningún objeto consumido")
+        var hp = player.getCurPdv()
+        var energy = player.getEnergy()
+        if(item.getTemplate().getId()==468&&hp>=player.getMaxPdv()||item.getTemplate().getId()==580&&energy>=10000)return feature.heroes.HeroTeamActions.result(player,"already","Medidor ya lleno ; ningún objeto consumido")
         useObject("OU"+id+"|-1|-1|"+quantity)
-        var after =player!!.getItems().get(id);
+        var after =player.getItems().get(id);
         var spent = before - (if (after == null) 0 else after.getQuantity())
-        var incoherent = spent < 0 || spent > quantity || spent == 0 && (player!!.getCurPdv() != hp || player!!.getEnergy() != energy)
-        var response = feature.heroes.HeroTeamActions.result(player!!, if (incoherent) "uncertain" else if (spent == quantity) "confirmed" else if (spent > 0) "partial" else "refused", if (incoherent) "Débito y valores incoherentes ; verificar antes de cualquier nuevo uso" else if (spent > 0) (spent).toString() + " objeto(s) consumido(s), valores releídos" else "Ningún consumo autorizado por las reglas nativas")
-        response.put("consumed",spent);response.put("hp",player!!.getCurPdv());response.put("energy",player!!.getEnergy());return response
+        var incoherent = spent < 0 || spent > quantity || spent == 0 && (player.getCurPdv() != hp || player.getEnergy() != energy)
+        var response = feature.heroes.HeroTeamActions.result(player, if (incoherent) "uncertain" else if (spent == quantity) "confirmed" else if (spent > 0) "partial" else "refused", if (incoherent) "Débito y valores incoherentes ; verificar antes de cualquier nuevo uso" else if (spent > 0) (spent).toString() + " objeto(s) consumido(s), valores releídos" else "Ningún consumo autorizado por las reglas nativas")
+        response.put("consumed",spent);response.put("hp",player.getCurPdv());response.put("energy",player.getEnergy());return response
     }
 
     private fun setSets(packet: String) {
@@ -1455,11 +1468,12 @@ class GameClient {
             }
 
             var nb = (packet).toInt()
-            var playerId = player!!.getId()
+            val player = this.player!!
+            var playerId = player.getId()
             var set = World.world.getSetByPersoIDandNB(playerId, nb)
             if(set != null){
                 var items = java.util.regex.Pattern.compile(";").split(set.objects)
-                var itemsEquipe = player!!.getEquippedObjects()
+                var itemsEquipe = player.getEquippedObjects()
                 var itemtoEquip: MutableMap<Int, Long> = HashMap()
                 for (item in items) {
                     if(item.isEmpty())continue
@@ -1486,10 +1500,10 @@ class GameClient {
                 VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_DOFUS5)
                 VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_DOFUS6)
                 VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_BOUCLIER)
-                this.player!!.sendMessage("Tu equipo rápido '" + set.name + "' ha sido equipado")
+                player.sendMessage("Tu equipo rápido '" + set.name + "' ha sido equipado")
             }
             else{
-                this.player!!.sendMessage("[ERROR] Tu equipo rápido n°" + nb + " no ha sido encontrado")
+                player.sendMessage("[ERROR] Tu equipo rápido n°" + nb + " no ha sido encontrado")
             }
         }
         catch (e: Exception){
@@ -1511,31 +1525,31 @@ class GameClient {
             var number =(parts[0]).toInt()
             if (number < 0 || number >= 10 || "ESLD".indexOf(action) < 0 || parts.size != (if (action == 'E') 3 else 1)) throw IllegalArgumentException()
             synchronized(QuickSets::class.java){
-                var old =World.world.getSetByPersoIDandNB(player!!.getId(),number)
-                if(action=='L'){if(old==null){player!!.sendMessage("Este conjunto está vacío.");return;}
+                var old =World.world.getSetByPersoIDandNB(player.getId(),number)
+                if(action=='L'){if(old==null){player.sendMessage("Este conjunto está vacío.");return;}
     try{setSets(java.lang.String.valueOf(number));}finally{refreshHeroQuickSetSpellBonuses();}
     return;}
                 if(action=='D'){
-                    if(old!=null){if(!Database.getStatics().getSetsData()!!.delete(old)){player!!.sendMessage("Fallo de eliminación : conjunto conservado.");return;}
+                    if(old!=null){if(!Database.getStatics().getSetsData()!!.delete(old)){player.sendMessage("Fallo de eliminación : conjunto conservado.");return;}
     (World.world.getQuickSets() as java.util.Map<Int, *>).remove(old.id);}
                     var shortcutsToRemove = java.util.ArrayList<Int>()
-                    for (entry in player!!.getInventoryShortcuts().entries)
+                    for (entry in player.getInventoryShortcuts().entries)
                         if (entry.value == -(number + 1).toLong()) shortcutsToRemove.add(entry.key)
-                    for (pos in shortcutsToRemove) { player!!.getInventoryShortcuts().remove(pos); this.send("OrR" + pos); }
-                    if (!shortcutsToRemove.isEmpty()) Database.getStatics().playerData.updateInventoryShortcuts(player!!)
-                    SocketManager.send(player!!,"xC"+number+"|0|");return
+                    for (pos in shortcutsToRemove) { player.getInventoryShortcuts().remove(pos); this.send("OrR" + pos); }
+                    if (!shortcutsToRemove.isEmpty()) Database.getStatics().playerData.updateInventoryShortcuts(player)
+                    SocketManager.send(player,"xC"+number+"|0|");return
                 }
-                if(action=='S'&&old==null){player!!.sendMessage("Nombra primero este conjunto.");return;}
+                if(action=='S'&&old==null){player.sendMessage("Nombra primero este conjunto.");return;}
                 var icon = if (action=='E') (parts[1]).toInt() else old!!.icon;
     var name = if (action=='E') parts[2].trim() else old!!.name
                 if(icon<1||icon>30||name!!.length<3||name.length>20||name.matches(Regex(".*[\\r\\n\\x00*<>].*")))throw IllegalArgumentException()
                 // xE renames an existing ensemble; xS explicitly replaces its equipment.
-                var objects = if (old!=null&&action=='E') old.objects else player!!.getEquippedObjects().stream().filter { o -> o.getPosition()>=0&&o.getPosition()<=16 }.sorted(Comparator.comparingInt(GameObject::getPosition)).map { o -> o.getGuid().toString()+","+o.getPosition() }.collect(java.util.stream.Collectors.joining(";"))
-                var saved = QuickSets(if (old == null) Database.getStatics().getSetsData()!!.getNextId() else old.id, player!!.getId(), number, name, (objects)!!, icon)
+                var objects = if (old!=null&&action=='E') old.objects else player.getEquippedObjects().stream().filter { o -> o.getPosition()>=0&&o.getPosition()<=16 }.sorted(Comparator.comparingInt(GameObject::getPosition)).map { o -> o.getGuid().toString()+","+o.getPosition() }.collect(java.util.stream.Collectors.joining(";"))
+                var saved = QuickSets(if (old == null) Database.getStatics().getSetsData()!!.getNextId() else old.id, player.getId(), number, name, (objects)!!, icon)
                 var written = if (old==null) Database.getStatics().getSetsData()!!.add(saved) else Database.getStatics().getSetsData()!!.updateInfos(saved)
-                if(!written){player!!.sendMessage("Fallo de registro : conjunto anterior conservado.");return;}
-                World.world.addSets(saved);SocketManager.send(player!!,"xC"+number+"|"+icon+"|"+name)
-                player!!.sendMessage("Ensemble « "+name+" » registrado por el servidor.")
+                if(!written){player.sendMessage("Fallo de registro : conjunto anterior conservado.");return;}
+                World.world.addSets(saved);SocketManager.send(player,"xC"+number+"|"+icon+"|"+name)
+                player.sendMessage("Ensemble « "+name+" » registrado por el servidor.")
             }
         }catch (error: IllegalArgumentException){player.sendMessage("Conjunto inválido : emplazamiento, icono o nombre incorrecto.");}
     }
@@ -1547,24 +1561,25 @@ class GameClient {
             var name = packetSplit[1]
             var icon = (packetSplit[2]).toInt()
             var objects = packetSplit[3]
-            var playerId = player!!.getId()
+            val player = this.player!!
+            var playerId = player.getId()
             if( World.world.getSetByPersoIDandNB(playerId,nb) ==null ) {
                 var newset = QuickSets(Database.getStatics().getSetsData()!!.getNextId(), playerId, nb, name, objects, icon)
                 if (!Database.getStatics().getSetsData()!!.add(newset)) {
-                    this.player!!.sendMessage("[ERROR] Se ha producido un error al crear el equipo rápido")
+                    player.sendMessage("[ERROR] Se ha producido un error al crear el equipo rápido")
                     return
                 }
                 World.world.addSets(newset)
-                this.player!!.sendMessage("Has creado un nuevo equipo rápido : " + name)
+                player.sendMessage("Has creado un nuevo equipo rápido : " + name)
             }
             else{
                 var newset = World.world.getSetByPersoIDandNB(playerId,nb)
                 newset!!.objects = objects
                 if (!Database.getStatics().getSetsData()!!.updateInfos(newset)) {
-                    this.player!!.sendMessage("[ERROR] Se ha producido un error al modificar el equipo rápido")
+                    player.sendMessage("[ERROR] Se ha producido un error al modificar el equipo rápido")
                     return
                 }
-                this.player!!.sendMessage("Has modificado el equipo rápido : " + name)
+                player.sendMessage("Has modificado el equipo rápido : " + name)
             }
         }
         catch (e: Exception){
@@ -1888,9 +1903,10 @@ class GameClient {
                 when (packet[2])
                 {
                     'c' -> {
-                        if(this.player!!.getFight() == null)
+                        val player = this.player!!
+                        if(player.getFight() == null)
                         {
-                            this.player!!.changeColor(packet)
+                            player.changeColor(packet)
                         }
                     }
                     'i' -> {
@@ -1933,45 +1949,48 @@ class GameClient {
             'p' -> {
                 when (packet[2]) {
                     'c' -> {
-                        if(!player!!.isMorph()) {
-                            if(player!!.getFight() == null) {
-                                player!!.Restat_Stats(true)
-                                Database.getStatics().playerData.update(player!!)
-                                SocketManager.GAME_SEND_MESSAGE(player!!, "Tus características y tu parchoteo han sido reiniciados.", "2997F1")
+                        val player = this.player!!
+                        if(!player.isMorph()) {
+                            if(player.getFight() == null) {
+                                player.Restat_Stats(true)
+                                Database.getStatics().playerData.update(player)
+                                SocketManager.GAME_SEND_MESSAGE(player, "Tus características y tu parchoteo han sido reiniciados.", "2997F1")
                             }
                             else{
-                                SocketManager.GAME_SEND_MESSAGE(player!!, "No puedes restat en combate", "B9121B")
+                                SocketManager.GAME_SEND_MESSAGE(player, "No puedes restat en combate", "B9121B")
                             }
                         }
                         else{
-                            SocketManager.GAME_SEND_MESSAGE(player!!, "No puedes restat en el estado actual", "B9121B")
+                            SocketManager.GAME_SEND_MESSAGE(player, "No puedes restat en el estado actual", "B9121B")
                         }
                     }
                     'k' -> {
-                        if(!player!!.isMorph()) {
-                            if(player!!.getFight() == null) {
-                                player!!.Restat_Stats(false)
-                                Database.getStatics().playerData.update(player!!)
-                                SocketManager.GAME_SEND_MESSAGE(player!!, "Tus características han sido reiniciadas conservando tu parchoteo.", "2997F1")
+                        val player = this.player!!
+                        if(!player.isMorph()) {
+                            if(player.getFight() == null) {
+                                player.Restat_Stats(false)
+                                Database.getStatics().playerData.update(player)
+                                SocketManager.GAME_SEND_MESSAGE(player, "Tus características han sido reiniciadas conservando tu parchoteo.", "2997F1")
                             }
                             else{
-                                SocketManager.GAME_SEND_MESSAGE(player!!, "No puedes restat en combate", "B9121B")
+                                SocketManager.GAME_SEND_MESSAGE(player, "No puedes restat en combate", "B9121B")
                             }
                         }
                         else{
-                            SocketManager.GAME_SEND_MESSAGE(player!!, "No puedes restat en el estado actual", "B9121B")
+                            SocketManager.GAME_SEND_MESSAGE(player, "No puedes restat en el estado actual", "B9121B")
                         }
                     }
                     's' -> {
                         var id = (packet.substring(3)).toInt()
-                        if (player!!.NerfSpell(id))
+                        val player = this.player!!
+                        if (player.NerfSpell(id))
                         {
-                            SocketManager.GAME_SEND_MESSAGE(player!!, "Tu hechizo ha bajado bien un nivel y tus puntos de hechizo devueltos.", "2997F1")
+                            SocketManager.GAME_SEND_MESSAGE(player, "Tu hechizo ha bajado bien un nivel y tus puntos de hechizo devueltos.", "2997F1")
 
                         }
                         else
                         {
-                            SocketManager.GAME_SEND_MESSAGE(player!!, "Tu hechizo no ha sido bajado de nivel, se ha producido un error.", "2997F1")
+                            SocketManager.GAME_SEND_MESSAGE(player, "Tu hechizo no ha sido bajado de nivel, se ha producido un error.", "2997F1")
 
                         }
                     }
@@ -2041,13 +2060,14 @@ class GameClient {
             SocketManager.GAME_SEND_NAME_ALREADY_EXIST(this)
             return
         }
-        if (this.account!!.players.size >= 5) {
+        val account = this.account!!
+        if (account.players.size >= 5) {
             SocketManager.GAME_SEND_CREATE_PERSO_FULL(this)
             return
         }
-        if (this.account!!.createPlayer(infos[0], (infos[2]).toInt(), (infos[1]).toInt(), (infos[3]).toInt(), (infos[4]).toInt(), (infos[5]).toInt())) {
+        if (account.createPlayer(infos[0], (infos[2]).toInt(), (infos[1]).toInt(), (infos[3]).toInt(), (infos[4]).toInt(), (infos[5]).toInt())) {
             SocketManager.GAME_SEND_CREATE_OK(this)
-            SocketManager.GAME_SEND_PERSO_LIST(this, (this.account!!.players as java.util.Map<Int, Player>), this.account!!.getSubscribeRemaining())
+            SocketManager.GAME_SEND_PERSO_LIST(this, (account.players as java.util.Map<Int, Player>), account.getSubscribeRemaining())
         } else {
             SocketManager.GAME_SEND_CREATE_FAILED(this)
         }
@@ -2102,10 +2122,11 @@ class GameClient {
         var split = java.util.regex.Pattern.compile("\\|").split(packet.substring(2))
         var GUID = (split[0]).toInt()
         var answer = if (split.size > 1) split[1] else ""
-        if (this.account!!.players.containsKey(GUID) && !this.account!!.players.get(GUID)!!.isOnline) {
-            if (this.account!!.players.get(GUID)!!.level < 20 || (this.account!!.players.get(GUID)!!.level >= 20 && answer.equals(this.account!!.answer.replace(" ", "%20")))) {
-                this.account!!.deletePlayer(GUID)
-                SocketManager.GAME_SEND_PERSO_LIST(this, (this.account!!.players as java.util.Map<Int, Player>), this.account!!.getSubscribeRemaining())
+        val account = this.account!!
+        if (account.players.containsKey(GUID) && !account.players.get(GUID)!!.isOnline) {
+            if (account.players.get(GUID)!!.level < 20 || (account.players.get(GUID)!!.level >= 20 && answer.equals(account.answer.replace(" ", "%20")))) {
+                account.deletePlayer(GUID)
+                SocketManager.GAME_SEND_PERSO_LIST(this, (account.players as java.util.Map<Int, Player>), account.getSubscribeRemaining())
             } else {
                 SocketManager.GAME_SEND_DELETE_PERSO_FAILED(this)
             }
@@ -2434,7 +2455,7 @@ class GameClient {
                     if (Logging.USE_LOG)
                         Logging.getInstance().write("TeamMessage", player.getName() + " > " + player.getFight() + " > " + msg)
                     if (player.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF) != null)
-                        if (player.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getTemplate()!!.getId() == 10844)
+                        if (player.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getTemplate().getId() == 10844)
                             msg = Formulas.translateMsg(msg)
                     SocketManager.GAME_SEND_cMK_PACKET_TO_FIGHT(player.getFight(), team, "#", player.getId(), player.getName(), msg)
                 }
@@ -2449,7 +2470,7 @@ class GameClient {
                 if (Logging.USE_LOG)
                     Logging.getInstance().write("PartyMessage", this.player!!.getName() + " > " + this.player!!.getParty() + " > " + msg)
                 if (this.player!!.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF) != null)
-                    if (this.player!!.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getTemplate()!!.getId() == 10844)
+                    if (this.player!!.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getTemplate().getId() == 10844)
                         msg = Formulas.translateMsg(msg)
                 SocketManager.GAME_SEND_cMK_PACKET_TO_GROUP(this.player!!.getParty()!!, "$", this.player!!.getId(), this.player!!.getName(), msg)
                 }
@@ -2532,7 +2553,7 @@ class GameClient {
                 if (Logging.USE_LOG)
                     Logging.getInstance().write("GuildMessage", player.getName() + " > " + player.get_guild()!!.name + " > " + msg)
                 if (player.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF) != null)
-                    if ((player.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getTemplate()!!.getId())== 10844)
+                    if ((player.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getTemplate().getId())== 10844)
                         msg = Formulas.translateMsg(msg)
                 SocketManager.GAME_SEND_cMK_PACKET_TO_GUILD((player.getGuild())!!, "%", player.getId(), player.getName(), msg)
                 }
@@ -2635,21 +2656,23 @@ class GameClient {
     private fun chooseState(packet: String) {
         when (packet[2]) {
             'A' -> {
-                if (this.player!!._isAbsent) {
-                    SocketManager.GAME_SEND_Im_PACKET(this.player!!, "038")
-                    this.player!!._isAbsent = false
+                val player = this.player!!
+                if (player._isAbsent) {
+                    SocketManager.GAME_SEND_Im_PACKET(player, "038")
+                    player._isAbsent = false
                 } else {
-                    SocketManager.GAME_SEND_Im_PACKET(this.player!!, "037")
-                    this.player!!._isAbsent = true
+                    SocketManager.GAME_SEND_Im_PACKET(player, "037")
+                    player._isAbsent = true
                 }
             }
             'I' -> {
-                if (this.player!!._isInvisible) {
-                    SocketManager.GAME_SEND_Im_PACKET(this.player!!, "051")
-                    this.player!!._isInvisible = false
+                val player = this.player!!
+                if (player._isInvisible) {
+                    SocketManager.GAME_SEND_Im_PACKET(player, "051")
+                    player._isInvisible = false
                 } else {
-                    SocketManager.GAME_SEND_Im_PACKET(this.player!!, "050")
-                    this.player!!._isInvisible = true
+                    SocketManager.GAME_SEND_Im_PACKET(player, "050")
+                    player._isInvisible = true
                 }
             }
         }
@@ -2692,7 +2715,8 @@ class GameClient {
                 continue
             var candidateCell = candidate.getRandomFreeCellId()
             if (candidateCell >= 0 && candidate.getCase(candidateCell) != null) {
-                this.player!!.teleportWithFollowers(this.player!!, candidate.getId(), candidateCell)
+                val player = this.player!!
+                player.teleportWithFollowers(player, candidate.getId(), candidateCell)
                 return true
             }
         }
@@ -2743,11 +2767,13 @@ class GameClient {
     private fun worldInfos(packet: String) {
         when (packet[2]) {
             'J' -> {
-                SocketManager.SEND_CW_INFO_WORLD_CONQUETE((this.player)!!, World.world.PrismesGeoposition((this.player!!.get_align()).toInt()))
+                val player = this.player!!
+                SocketManager.SEND_CW_INFO_WORLD_CONQUETE(player, World.world.PrismesGeoposition((player.get_align()).toInt()))
             }
             'V' -> {
-                SocketManager.SEND_CW_INFO_WORLD_CONQUETE((this.player)!!, World.world.PrismesGeoposition(1))
-                SocketManager.SEND_CW_INFO_WORLD_CONQUETE((this.player)!!, World.world.PrismesGeoposition(2))
+                val player = this.player!!
+                SocketManager.SEND_CW_INFO_WORLD_CONQUETE(player, World.world.PrismesGeoposition(1))
+                SocketManager.SEND_CW_INFO_WORLD_CONQUETE(player, World.world.PrismesGeoposition(2))
             }
         }
     }
@@ -2758,10 +2784,12 @@ class GameClient {
                 'J' -> {
                     var prism = World.world.getPrisme(this.player!!.getCurMap().getSubArea()!!.prismId)
                     if (prism != null) {
-                        Prism.parseAttack(this.player!!)
-                        Prism.parseDefense(this.player!!)
+                        val player = this.player!!
+                        Prism.parseAttack(player)
+                        Prism.parseDefense(player)
                     }
-                    SocketManager.SEND_CIJ_INFO_JOIN_PRISME(this.player!!, this.player!!.parsePrisme())
+                    val player = this.player!!
+                    SocketManager.SEND_CIJ_INFO_JOIN_PRISME(player, player.parsePrisme())
                 }
             }
         }
@@ -2943,23 +2971,24 @@ class GameClient {
 
     private fun create(packet: String) {
         try {
-            if (this.player!!.isInAreaNotSubscribe() || this.player!!.getExchangeAction() != null) {
-                SocketManager.GAME_SEND_EXCHANGE_REQUEST_ERROR(this.player!!.getGameClient(), 'S')
+            val player = this.player!!
+            if (player.isInAreaNotSubscribe() || player.getExchangeAction() != null) {
+                SocketManager.GAME_SEND_EXCHANGE_REQUEST_ERROR(player.getGameClient(), 'S')
                 return
             }
 
             var id = java.util.regex.Pattern.compile((0x0A).toChar() + "").split(packet.substring(2))[0].toInt()
             var collector = World.world.getCollector(id)
-            if (collector != null && collector.map == this.player!!.getCurMap().getId()) {
+            if (collector != null && collector.map == player.getCurMap().getId()) {
                 SocketManager.GAME_SEND_DCK_PACKET(this, id)
                 SocketManager.GAME_SEND_QUESTION_PACKET(this, World.world.getGuild(collector.guildId).parseQuestionTaxCollector())
                 return
             }
 
-            var npc = this.player!!.getCurMap().getNpc(id)
+            var npc = player.getCurMap().getNpc(id)
             if (npc == null) return
             SocketManager.GAME_SEND_DCK_PACKET(this, id)
-            var questionId = npc.template.getInitQuestionId(this.player!!.getCurMap().getId().toInt())
+            var questionId = npc.template.getInitQuestionId(player.getCurMap().getId().toInt())
             var question = World.world.getNPCQuestion(questionId)
             if (question == null) {
                 SocketManager.GAME_SEND_END_DIALOG_PACKET(this)
@@ -2969,7 +2998,7 @@ class GameClient {
             if (npc.template.id == 870) {
                 var quest = Quest.getQuestById(185)
                 if (quest != null) {
-                    var questPlayer = this.player!!.getQuestPersoByQuest(quest)
+                    var questPlayer = player.getQuestPersoByQuest(quest)
                     if (questPlayer != null) {
                         if (questPlayer.isFinish) {
                             SocketManager.GAME_SEND_END_DIALOG_PACKET(this)
@@ -2980,12 +3009,12 @@ class GameClient {
             } else if (npc.template.id == 891) {
                 var quest = Quest.getQuestById(200)
                 if (quest != null)
-                    if (this.player!!.getQuestPersoByQuest(quest) == null)
-                        quest.applyQuest(this.player!!)
-            } else if (npc.template.id == 925 && this.player!!.getCurMap().getId() == (9402).toShort()) {
+                    if (player.getQuestPersoByQuest(quest) == null)
+                        quest.applyQuest(player)
+            } else if (npc.template.id == 925 && player.getCurMap().getId() == (9402).toShort()) {
                 var quest = Quest.getQuestById(231)
                 if (quest != null) {
-                    var questPlayer = this.player!!.getQuestPersoByQuest(quest)
+                    var questPlayer = player.getQuestPersoByQuest(quest)
                     if (questPlayer != null) {
                         if (questPlayer.isFinish) {
                             question = World.world.getNPCQuestion(4127)
@@ -2996,17 +3025,17 @@ class GameClient {
                         }
                     }
                 }
-            } else if (npc.template.id == 577 && this.player!!.getCurMap().getId() == (7596).toShort()) {
-                if (this.player!!.hasItemTemplate(2106, 1))
+            } else if (npc.template.id == 577 && player.getCurMap().getId() == (7596).toShort()) {
+                if (player.hasItemTemplate(2106, 1))
                     question = World.world.getNPCQuestion(2407)
-            } else if (npc.template.id == 1041 && this.player!!.getCurMap().getId() == (10255).toShort() && questionId == 5516) {
-                if (this.player!!.get_align().toInt() == 1) {// bontarien
-                    if (this.player!!.getSexe() == 0)
+            } else if (npc.template.id == 1041 && player.getCurMap().getId() == (10255).toShort() && questionId == 5516) {
+                if (player.get_align().toInt() == 1) {// bontarien
+                    if (player.getSexe() == 0)
                         question = World.world.getNPCQuestion(5519)
                     else
                         question = World.world.getNPCQuestion(5520)
-                } else if (this.player!!.get_align().toInt() == 2) {// brakmarien
-                    if (this.player!!.getSexe() == 0)
+                } else if (player.get_align().toInt() == 2) {// brakmarien
+                    if (player.getSexe() == 0)
                         question = World.world.getNPCQuestion(5517)
                     else
                         question = World.world.getNPCQuestion(5518)
@@ -3016,18 +3045,18 @@ class GameClient {
             }
 
             var exchangeAction: ExchangeAction<Int> = ExchangeAction(ExchangeAction.TALKING_WITH, id)
-            this.player!!.setExchangeAction(exchangeAction)
-            SocketManager.GAME_SEND_QUESTION_PACKET(this, question!!.parse(this.player!!))
-            for (questPlayer in ArrayList(this.player!!.getQuestPerso().values)) {
+            player.setExchangeAction(exchangeAction)
+            SocketManager.GAME_SEND_QUESTION_PACKET(this, question!!.parse(player))
+            for (questPlayer in ArrayList(player.getQuestPerso().values)) {
                 var loc1 = false
                 for (questStep in questPlayer.quest!!.questSteps)
-                    if (questStep.npc != null && questStep.npc.id == this.player!!.getCurMap().getNpc(exchangeAction.value).template.id)
+                    if (questStep.npc != null && questStep.npc.id == player.getCurMap().getNpc(exchangeAction.value).template.id)
                         loc1 = true
                 var quest = questPlayer.quest
                 if (quest == null || questPlayer.isFinish) continue
                 var npcTemplate = quest.npcTemplate
                 if (npcTemplate == null && !loc1) continue
-                quest.updateQuestData(this.player!!, false, 0)
+                quest.updateQuestData(player, false, 0)
             }
         } catch (e: Exception) {
             e.printStackTrace()
@@ -3042,11 +3071,12 @@ class GameClient {
             if (infos.size != 2)
                 return
 
-            var checkExchangeAction = this.player!!.getExchangeAction()
+            val player = this.player!!
+            var checkExchangeAction = player.getExchangeAction()
             if (checkExchangeAction == null || checkExchangeAction.type != ExchangeAction.TALKING_WITH) return
-            var exchangeAction = (this.player!!.getExchangeAction() as ExchangeAction<Int>)
-            if (this.player!!.getCurMap().getNpc((exchangeAction.value).toInt()) == null) {
-                this.player!!.setExchangeAction(null)
+            var exchangeAction = (player.getExchangeAction() as ExchangeAction<Int>)
+            if (player.getCurMap().getNpc((exchangeAction.value).toInt()) == null) {
+                player.setExchangeAction(null)
                 SocketManager.GAME_SEND_END_DIALOG_PACKET(this)
                 return
             }
@@ -3055,16 +3085,16 @@ class GameClient {
             var answerId = (infos[1]).toInt()
             var question = World.world.getNPCQuestion(questionId)
             if (question == null || questionId != this.currentDialogQuestionId) {
-                this.player!!.setIsOnDialogAction(-1)
-                this.player!!.setExchangeAction(null)
+                player.setIsOnDialogAction(-1)
+                player.setExchangeAction(null)
                 SocketManager.GAME_SEND_END_DIALOG_PACKET(this)
                 return
             }
 
-            var renderedQuestion = question.parse(this.player!!)
+            var renderedQuestion = question.parse(player)
             if (NpcDialogueProtocol.getQuestionId(renderedQuestion) != questionId || !NpcDialogueProtocol.hasResponse(renderedQuestion, answerId)) {
-                this.player!!.setIsOnDialogAction(-1)
-                this.player!!.setExchangeAction(null)
+                player.setIsOnDialogAction(-1)
+                player.setExchangeAction(null)
                 SocketManager.GAME_SEND_END_DIALOG_PACKET(this)
                 return
             }
@@ -3072,19 +3102,19 @@ class GameClient {
             // La respuesta corriente es consommée antes sus acciones a fin de neutralizar un doble clic.
             this.clearDialogQuestion()
             if(feature.gladiatrool.GladiaRuntime.response(this.player,questionId,answerId))return
-            if(feature.frigost.quests.FrigostQuestRuntime.response(this.player!!,questionId,answerId))return
+            if(feature.frigost.quests.FrigostQuestRuntime.response(player,questionId,answerId))return
             var answer = World.world.getNpcAnswer(answerId)
             if (feature.gladiatrool.GladiaRuntime.legacyKarnageResponse(this.player, answer)) return
             if (answer == null) {
-                this.player!!.setIsOnDialogAction(-1)
-                this.player!!.setExchangeAction(null)
+                player.setIsOnDialogAction(-1)
+                player.setExchangeAction(null)
                 SocketManager.GAME_SEND_END_DIALOG_PACKET(this)
                 return
             }
 
             try {
-                if (!this.player!!.getQuestPerso().isEmpty()) {
-                    for (QP in this.player!!.getQuestPerso().values) {
+                if (!player.getQuestPerso().isEmpty()) {
+                    for (QP in player.getQuestPerso().values) {
                         if (QP.isFinish || QP.quest == null || QP.quest.npcTemplate == null)
                             continue
                         var QEs = QP.quest.questSteps
@@ -3094,11 +3124,11 @@ class GameClient {
                             if (QP.isQuestStepIsValidate(qe))
                                 continue
                             var npc = qe.npc
-                            var curNpc = this.player!!.getCurMap().getNpc((exchangeAction.value).toInt()).template
+                            var curNpc = player.getCurMap().getNpc((exchangeAction.value).toInt()).template
                             if (npc == null || curNpc == null)
                                 continue
                             if (npc.id == curNpc.id)
-                                QP.quest.updateQuestData(this.player!!, false, answerId)
+                                QP.quest.updateQuestData(player, false, answerId)
                         }
                     }
                 }
@@ -3109,18 +3139,18 @@ class GameClient {
             if (answerId == 6604 || answerId == 6605) {
                 var stats = ""
                 var statsReplace = ""
-                if (this.player!!.hasItemTemplate(10207, 1))
-                    stats = this.player!!.getItemTemplate(10207)!!.getTxtStat().get(Constant.STATS_NAME_DJ)!!
+                if (player.hasItemTemplate(10207, 1))
+                    stats = player.getItemTemplate(10207)!!.getTxtStat().get(Constant.STATS_NAME_DJ)!!
                 try {
                     for (answer0 in java.util.regex.Pattern.compile(";").split(question.anwsers)) {
                         for (action in World.world.getNpcAnswer((answer0).toInt())!!.actions) {
-                            if ((action.id == 15 || action.id == 16) && this.player!!.hasItemTemplate(10207, 1)) {
+                            if ((action.id == 15 || action.id == 16) && player.hasItemTemplate(10207, 1)) {
                                 for (i in java.util.regex.Pattern.compile(",").split(stats)) {
-                                    var map = this.player!!.getCurMap()
+                                    var map = player.getCurMap()
                                     if (map != null) {
                                         var npc = map.getNpc((exchangeAction.value).toInt())
                                         if (npc != null && npc.template != null && Dopeul.parseConditionTrousseau(i.replace(" ", ""), npc.template.id, (map.getId()).toInt())) {
-                                            this.player!!.teleport(java.util.regex.Pattern.compile(",").split(action.args)[0].toShort(), java.util.regex.Pattern.compile(",").split(action.args)[1].toInt())
+                                            player.teleport(java.util.regex.Pattern.compile(",").split(action.args)[0].toShort(), java.util.regex.Pattern.compile(",").split(action.args)[1].toInt())
                                             statsReplace = i
                                         }
                                     }
@@ -3137,39 +3167,40 @@ class GameClient {
                     for (i in java.util.regex.Pattern.compile(",").split(stats))
                         if (!i!!.equals(statsReplace))
                             newStats += if (newStats.isEmpty()) i else "," + i
-                    this.player!!.getItemTemplate(10207)!!.getTxtStat().remove(Constant.STATS_NAME_DJ)
-                    this.player!!.getItemTemplate(10207)!!.getTxtStat().put(Constant.STATS_NAME_DJ, newStats)
+                    player.getItemTemplate(10207)!!.getTxtStat().remove(Constant.STATS_NAME_DJ)
+                    player.getItemTemplate(10207)!!.getTxtStat().put(Constant.STATS_NAME_DJ, newStats)
                 }
-                SocketManager.GAME_SEND_UPDATE_ITEM(this.player!!, (this.player!!.getItemTemplate(10207))!!)
+                SocketManager.GAME_SEND_UPDATE_ITEM(player, (player.getItemTemplate(10207))!!)
             } else if (answerId == 4628) {
-                if (this.player!!.hasItemTemplate(9487, 1)) {
-                    var date = this.player!!.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
+                if (player.hasItemTemplate(9487, 1)) {
+                    var date = player.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
                     var timeStamp = (date)!!.toLong()
                     if (System.currentTimeMillis() - timeStamp <= 1209600000) {
-                        Action(1, "5522", "", World.world.getMap((10255).toShort())).apply(this.player!!, null, -1, -1)
+                        Action(1, "5522", "", World.world.getMap((10255).toShort())).apply(player, null, -1, -1)
                         return
                     }
                 }
-                Action(1, "5521", "", World.world.getMap((10255).toShort())).apply(this.player!!, null, -1, -1)
+                Action(1, "5521", "", World.world.getMap((10255).toShort())).apply(player, null, -1, -1)
                 return
             }
 
-            var leave = answer.apply(this.player!!)
+            var leave = answer.apply(player)
             if (!answer.isAnotherDialog()) {
-                if (this.player!!.getIsOnDialogAction() == 1) {
-                    this.player!!.setIsOnDialogAction(-1)
+                if (player.getIsOnDialogAction() == 1) {
+                    player.setIsOnDialogAction(-1)
                 } else {
                     if (leave) {
                         SocketManager.GAME_SEND_END_DIALOG_PACKET(this)
-                        if(this.player!!.getExchangeAction() != null && this.player!!.getExchangeAction().type == ExchangeAction.TALKING_WITH)
-                            this.player!!.setExchangeAction(null)
+                        if(player.getExchangeAction() != null && player.getExchangeAction().type == ExchangeAction.TALKING_WITH)
+                            player.setExchangeAction(null)
                     }
                 }
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            this.player!!.setIsOnDialogAction(-1)
-            this.player!!.setExchangeAction(null)
+            val player = this.player!!
+            player.setIsOnDialogAction(-1)
+            player.setExchangeAction(null)
             SocketManager.GAME_SEND_END_DIALOG_PACKET(this)
         }
     }
@@ -3468,20 +3499,21 @@ class GameClient {
                 var `object`: GameObject? = null
 
                 if (template.getPoints() > 0 && (npcTemplate.informations.toInt() and 0x4) == 4) {
-                    if (!this.account!!.hasBoutiqueAccount()) {
+                    val account = this.account!!
+                    if (!account.hasBoutiqueAccount()) {
                         player.sendMessage("No puedes usar la tienda sin una cuenta compatible.")
                         return
                     }
 
                     var value = template.getPoints() * qua
-                    var points = (this.account!!.getBoutiquePoints())
+                    var points = (account.getBoutiquePoints())
                     if (points < value) {
                         SocketManager.GAME_SEND_MESSAGE(player, "No tienes suficientes puntos para comprar este artículo, actualmente tienes " + points + "  puntos de tienda y te faltan " + (value - points) + " puntos para poder comprarlo.")
                         SocketManager.GAME_SEND_BUY_ERROR_PACKET(this)
                         return
                     }
 
-                    this.account!!.setBoutiquePoints(points - value)
+                    account.setBoutiquePoints(points - value)
                     `object` = template.createNewItem(qua, (npcTemplate.informations.toInt() and 0x1) == 1,3)
                     if (player.addObjet((`object`)!!, true)) World.world.addGameObject((`object`), true)
                     if (attachObject) `object`.attachToPlayer(player)
@@ -4758,7 +4790,7 @@ class GameClient {
                         }
                     }
                 } else if (packet[2] == 'R') {
-                    if (((this.player!!.getExchangeAction().value as JobAction))!!.getJobCraft() == null) {
+                    if (((this.player!!.getExchangeAction().value as JobAction)).getJobCraft() == null) {
                         var job = ((this.player!!.getExchangeAction().value as JobAction))
                         ((this.player!!.getExchangeAction().value as JobAction)).setJobCraft(((this.player!!.getExchangeAction().value as JobAction)).oldJobCraft)
                         ready()
@@ -5011,8 +5043,9 @@ class GameClient {
         private fun movementItemOrKamasDons(packet: String) {
         if (feature.frigost.quests.QuestPersonalItems.blockedPacket(this.player, packet)) { this.player!!.sendMessage("Este objeto de Frigost es personal : se queda en tu mochila."); return; }
 
-        if (this.player!!.getExchangeAction() != null && this.player!!.getExchangeAction().type == ExchangeAction.CRAFTING_SECURE_WITH) {
-            if (((this.player!!.getExchangeAction().value as CraftSecure)).getNeeder() == this.player) {
+        val player = this.player!!
+        if (player.getExchangeAction() != null && player.getExchangeAction().type == ExchangeAction.CRAFTING_SECURE_WITH) {
+            if (((player.getExchangeAction().value as CraftSecure)).getNeeder() == this.player) {
                 var type = (java.lang.String.valueOf(packet[0])).toByte()
                 when (packet[1]) {
                     'O' -> {
@@ -5020,10 +5053,10 @@ class GameClient {
                         var adding = packet[2] == '+'
                         var guid = (split[0]).toLong()
                         var quantity = (split[1]).toInt()
-                        ((this.player!!.getExchangeAction().value as CraftSecure)).setPayItems(type, adding, guid, quantity)
+                        ((player.getExchangeAction().value as CraftSecure)).setPayItems(type, adding, guid, quantity)
                     }
                     'G' -> {
-                        ((this.player!!.getExchangeAction().value as CraftSecure)).setPayKamas(type, ((packet.substring(2)).toInt()).toLong())
+                        ((player.getExchangeAction().value as CraftSecure)).setPayKamas(type, ((packet.substring(2)).toInt()).toLong())
                     }
                 }
             }
@@ -5502,7 +5535,7 @@ class GameClient {
             return
         }
         else if (packet.substring(2, 4).equals("17") && this.player!!.getExchangeAction() == null) {//Ressurection famillier
-            var id = ((packet.substring(5)).toInt())!!
+            var id = ((packet.substring(5)).toInt())
             if (this.player!!.getCurMap().getNpc(id) != null) {
                 var ech = PlayerExchange.NpcRessurectPets(this.player!!, this.player!!.getCurMap().getNpc(id).template)
                 var exchangeAction: ExchangeAction<PlayerExchange.NpcRessurectPets> = ExchangeAction(ExchangeAction.TRADING_WITH_NPC_PETS_RESURRECTION, ech)
@@ -5511,7 +5544,7 @@ class GameClient {
             }
         }
         else if (packet.substring(2, 4).equals("19") && this.player!!.getExchangeAction() == null) {// To Selling stuff
-            var id = ((packet.substring(5)).toInt())!!
+            var id = ((packet.substring(5)).toInt())
             if (this.player!!.getCurMap().getNpc(id) != null) {
                 var ech = PlayerExchange.NpcExchangeSellItem(this.player!!, this.player!!.getCurMap().getNpc(id).template)
                 var exchangeAction: ExchangeAction<PlayerExchange.NpcExchangeSellItem> = ExchangeAction(ExchangeAction.TRADING_WITH_NPC_SELL_STUFF, ech)
@@ -5520,7 +5553,7 @@ class GameClient {
             }
         }
         else if (packet.substring(2, 4).equals("20") && this.player!!.getExchangeAction() == null) { // To break `objeto`
-            var id = ((packet.substring(5)).toInt())!!
+            var id = ((packet.substring(5)).toInt())
             if (this.player!!.getCurMap().getNpc(id) != null) {
                 var ech = PlayerExchange.NpcBreakItem(this.player!!, this.player!!.getCurMap().getNpc(id).template)
                 var exchangeAction: ExchangeAction<PlayerExchange.NpcBreakItem> = ExchangeAction(ExchangeAction.TRADING_WITH_NPC_BREAK, ech)
@@ -5626,7 +5659,7 @@ class GameClient {
                 }
             }
             '2' -> {
-                id = ((packet.substring(4)).toInt())!!
+                id = ((packet.substring(4)).toInt())
                 if (this.player!!.getCurMap().getNpc(id) != null) {
                     var ech = PlayerExchange.NpcExchange(this.player!!, this.player!!.getCurMap().getNpc(id).template)
                     var exchangeAction: ExchangeAction<PlayerExchange.NpcExchange> = ExchangeAction(ExchangeAction.TRADING_WITH_NPC_EXCHANGE, ech)
@@ -5665,7 +5698,7 @@ class GameClient {
                 SocketManager.GAME_SEND_ITEM_LIST_PACKET_PERCEPTEUR(this, collector)
             }
             '9' -> {
-                id = ((packet.substring(4)).toInt())!!
+                id = ((packet.substring(4)).toInt())
                 if (this.player!!.getCurMap().getNpc(id) != null) {
                     var ech = PlayerExchange.NpcExchangePets(this.player!!, this.player!!.getCurMap().getNpc(id).template)
                     this.player!!.setExchangeAction(ExchangeAction(ExchangeAction.TRADING_WITH_NPC_PETS, ech))
@@ -5680,12 +5713,13 @@ class GameClient {
             var infos = java.util.regex.Pattern.compile("\\|").split(packet.substring(2))
             var id = (infos[0]).toLong()
             var quantity = (infos[1]).toInt()
-            if (!this.player!!.hasItemGuid(id)) {
+            val player = this.player!!
+            if (!player.hasItemGuid(id)) {
                 SocketManager.GAME_SEND_SELL_ERROR_PACKET(this)
                 return
             }
 
-            this.player!!.sellItem(id, quantity)
+            player.sellItem(id, quantity)
         } catch (e: Exception) {
             e.printStackTrace()
             SocketManager.GAME_SEND_SELL_ERROR_PACKET(this)
@@ -5726,26 +5760,28 @@ class GameClient {
     private fun setPublicMode(packet: String) {
         when (packet[2]) {
             '+' -> {
-                this.player!!.setMetierPublic(true)
+                val player = this.player!!
+                player.setMetierPublic(true)
                 var metier = ""
                 var first = false
-                for (SM in this.player!!.getMetiers().values) {
-                    SocketManager.SEND_Ej_LIVRE(this.player!!, "+" + SM.template.id)
+                for (SM in player.getMetiers().values) {
+                    SocketManager.SEND_Ej_LIVRE(player, "+" + SM.template.id)
                     if (first)
                         metier += ";"
                     metier += JobConstant.actionMetier(SM.template.id)
                     first = true
                 }
-                SocketManager.SEND_EW_METIER_PUBLIC(this.player!!, "+")
-                SocketManager.SEND_EW_METIER_PUBLIC(this.player!!, "+" + this.player!!.getId() + "|" + metier)
+                SocketManager.SEND_EW_METIER_PUBLIC(player, "+")
+                SocketManager.SEND_EW_METIER_PUBLIC(player, "+" + player.getId() + "|" + metier)
                 }
             '-' -> {
-                this.player!!.setMetierPublic(false)
-                for (metiers in this.player!!.getMetiers().values) {
-                    SocketManager.SEND_Ej_LIVRE(this.player!!, "-" + metiers.template.id)
+                val player = this.player!!
+                player.setMetierPublic(false)
+                for (metiers in player.getMetiers().values) {
+                    SocketManager.SEND_Ej_LIVRE(player, "-" + metiers.template.id)
                 }
-                SocketManager.SEND_EW_METIER_PUBLIC(this.player!!, "-")
-                SocketManager.SEND_EW_METIER_PUBLIC(this.player!!, "-" + this.player!!.getId())
+                SocketManager.SEND_EW_METIER_PUBLIC(player, "-")
+                SocketManager.SEND_EW_METIER_PUBLIC(player, "-" + player.getId())
             }
         }
     }
@@ -5853,12 +5889,14 @@ class GameClient {
             'O' -> {
                 when (packet[2]) {
                     '-' -> {
-                        this.player!!.SetSeeFriendOnline(false)
-                        SocketManager.GAME_SEND_BN(this.player!!)
+                        val player = this.player!!
+                        player.SetSeeFriendOnline(false)
+                        SocketManager.GAME_SEND_BN(player)
                     }
                     '+' -> {
-                        this.player!!.SetSeeFriendOnline(true)
-                        SocketManager.GAME_SEND_BN(this.player!!)
+                        val player = this.player!!
+                        player.SetSeeFriendOnline(true)
+                        SocketManager.GAME_SEND_BN(player)
                         }
                 }
             }
@@ -5975,25 +6013,28 @@ class GameClient {
                     SocketManager.GAME_SEND_MESSAGE(this.player!!, "Una barrera mágica te impide reunirte con tu cónyuge.")
                     return
                 }
-                if (this.player!!.getFight() != null)
+                val player = this.player!!
+                if (player.getFight() != null)
                     return
                 else
-                    this.player!!.meetWife(Wife)
+                    player.meetWife(Wife)
             }
             'C' -> {
                 if (packet[3] == '+')//Si lanzamiento de la traque
                 {
-                    if (this.player!!.follow != null)
-                        this.player!!.follow!!.follower.remove(this.player!!.getId())
-                    SocketManager.GAME_SEND_FLAG_PACKET(this.player!!, Wife)
-                    this.player!!.follow = Wife
-                    Wife.follower.put(this.player!!.getId(), this.player!!)
+                    val player = this.player!!
+                    if (player.follow != null)
+                        player.follow!!.follower.remove(player.getId())
+                    SocketManager.GAME_SEND_FLAG_PACKET(player, Wife)
+                    player.follow = Wife
+                    Wife.follower.put(player.getId(), player)
                 } else
                 //On arrete de suivre!!
                 {
-                    SocketManager.GAME_SEND_DELETE_FLAG_PACKET(this.player!!)
-                    this.player!!.follow = null
-                    Wife.follower.remove(this.player!!.getId())
+                    val player = this.player!!
+                    SocketManager.GAME_SEND_DELETE_FLAG_PACKET(player)
+                    player.follow = null
+                    Wife.follower.remove(player.getId())
                 }
             }
         }
@@ -6018,26 +6059,30 @@ class GameClient {
                     SocketManager.GAME_SEND_FIGHT_DETAILS(this, this.player!!.getCurMap().getFight(key))
                 }
                 'H' -> {
-                    if (this.player!!.getFight() == null)
+                    val player = this.player!!
+                    if (player.getFight() == null)
                         return
-                    this.player!!.getFight().toggleHelp(this.player!!.getId())
+                    player.getFight().toggleHelp(player.getId())
                 }
                 'L' -> {
                     SocketManager.GAME_SEND_FIGHT_LIST_PACKET(this, this.player!!.getCurMap())
                 }
                 'N' -> {
-                    if (this.player!!.getFight() == null)
+                    val player = this.player!!
+                    if (player.getFight() == null)
                         return
-                    this.player!!.getFight().toggleLockTeam(this.player!!.getId())
+                    player.getFight().toggleLockTeam(player.getId())
                 }
                 'P' -> {
-                    if (this.player!!.getFight() == null || this.player!!.getParty() == null)
+                    val player = this.player!!
+                    if (player.getFight() == null || player.getParty() == null)
                         return
-                    this.player!!.getFight().toggleOnlyGroup(this.player!!.getId())
+                    player.getFight().toggleOnlyGroup(player.getId())
                 }
                 'S' -> {
-                    if (this.player!!.getFight() != null)
-                        this.player!!.getFight().toggleLockSpec(this.player!!)
+                    val player = this.player!!
+                    if (player.getFight() != null)
+                        player.getFight().toggleLockSpec(player)
                 }
             }
         } catch (e: Exception) {
@@ -6125,12 +6170,13 @@ class GameClient {
                 echangePlayerPosition(packet)
             }
             't' -> {
-                if (this.player!!.getFight() != null) {
+                val player = this.player!!
+                if (player.getFight() != null) {
                     var compagnon = getControlledInvocationForCurrentTurn()
                     if (compagnon != null) {
-                        this.player!!.getFight().playerPass(compagnon.getPlayer()!!)
+                        player.getFight().playerPass(compagnon.getPlayer()!!)
                     } else {
-                        this.player!!.getFight().playerPass(this.player!!)
+                        player.getFight().playerPass(player)
                     }
                 }
             }
@@ -6217,15 +6263,17 @@ class GameClient {
                 houseAction(packet)
             }
             512 -> {
-                if (this.player!!.get_align().toInt() == Constant.ALIGNEMENT_NEUTRE)
+                val player = this.player!!
+                if (player.get_align().toInt() == Constant.ALIGNEMENT_NEUTRE)
                     return
-                this.player!!.openPrismeMenu()
+                player.openPrismeMenu()
             }
             618 -> {
-                this.player!!.setisOK((packet.substring(5, 6)).toInt())
-                SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.player!!.getCurMap(), "", this.player!!.getId(), this.player!!.getName(), "Oui")
-                var boy = this.player!!.getCurMap().getCase(282)!!.getPlayers()[0]
-                var girl = this.player!!.getCurMap().getCase(297)!!.getPlayers()[0]
+                val player = this.player!!
+                player.setisOK((packet.substring(5, 6)).toInt())
+                SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(player.getCurMap(), "", player.getId(), player.getName(), "Oui")
+                var boy = player.getCurMap().getCase(282)!!.getPlayers()[0]
+                var girl = player.getCurMap().getCase(297)!!.getPlayers()[0]
 
                 if (girl.getisOK() > 0 && boy.getisOK() > 0)
                     World.world.wedding(girl, boy, 1)
@@ -6233,10 +6281,11 @@ class GameClient {
                     World.world.priestRequest(boy, girl,if (this.player == boy) girl else boy)
             }
             619 -> {
-                this.player!!.setisOK(0)
-                SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.player!!.getCurMap(), "", this.player!!.getId(), this.player!!.getName(), "Non")
-                var boy = this.player!!.getCurMap().getCase(282)!!.getPlayers()[0]
-                var girl = this.player!!.getCurMap().getCase(297)!!.getPlayers()[0]
+                val player = this.player!!
+                player.setisOK(0)
+                SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(player.getCurMap(), "", player.getId(), player.getName(), "Non")
+                var boy = player.getCurMap().getCase(282)!!.getPlayers()[0]
+                var girl = player.getCurMap().getCase(297)!!.getPlayers()[0]
                 World.world.wedding(girl, boy, 0)
             }
             900 -> {
@@ -6293,8 +6342,9 @@ class GameClient {
      */
     private fun getControlledInvocationForCurrentTurn(): Fighter? {
         if (this.player == null || this.player!!.getFight() == null) return null
-        var fight = this.player!!.getFight()
-        var companion = this.player!!.getCurrentCompagnon()
+        val player = this.player!!
+        var fight = player.getFight()
+        var companion = player.getCurrentCompagnon()
         var current = fight.getFighterByOrdreJeu()
         if (companion == null || companion != current || companion.getPlayer() == null || companion.hasLeft() || companion.isDead() || !companion.canPlay()) {
             return null
@@ -6302,8 +6352,8 @@ class GameClient {
         // El control de invocaciones queda independiente del modo OneWindows.
         if (companion.isInvocation()) return if (companion.isControllable()) companion else null
         var follower = companion.getPlayer()
-        var master = fight.getFighterByPerso(this.player!!)
-        if (!this.player!!.oneWindows || follower == this.player || follower!!.getSlaveLeader() != this.player || !this.player!!.PlayerList1.contains(follower) || follower.getFight() != fight || master == null || master.hasLeft() || master.getTeam() != companion.getTeam() || fight.getFighterByPerso(follower)!! != companion) return null
+        var master = fight.getFighterByPerso(player)
+        if (!player.oneWindows || follower == this.player || follower!!.getSlaveLeader() != this.player || !player.PlayerList1.contains(follower) || follower.getFight() != fight || master == null || master.hasLeft() || master.getTeam() != companion.getTeam() || fight.getFighterByPerso(follower)!! != companion) return null
         return companion
     }
 
@@ -6326,16 +6376,17 @@ class GameClient {
         action.args = path
         this.depla = System.currentTimeMillis()
         var visualPath = "a" + World.world.getCryptManager().cellID_To_Code(this.player!!.getCurCell()!!.getId()) + path
+        val player = this.player!!
         SocketManager.GAME_SEND_GA_PACKET_TO_MAP(
-                this.player!!.getCurMap(),
+                player.getCurMap(),
                 java.lang.String.valueOf(gameActionId),
                 1,
-                java.lang.String.valueOf(this.player!!.getId()),
+                java.lang.String.valueOf(player.getId()),
                 visualPath
         )
         this.addAction(action)
-        this.player!!.setSitted(false)
-        this.player!!.setAway(true)
+        player.setSitted(false)
+        player.setAway(true)
         return gameActionId
     }
 
@@ -6345,40 +6396,41 @@ class GameClient {
             AutopilotManager.cancel(this.player, false)
         }
 
-        if (this.player!!.getFight() == null) {
-            if (this.player!!.getBlockMovement()) {
+        val player = this.player!!
+        if (player.getFight() == null) {
+            if (player.getBlockMovement()) {
                 SocketManager.GAME_SEND_GA_PACKET(this, "", "0", "", "")
                 removeAction(GA)
                 return
             }
-            if (this.player!!.isDead().toInt() == 1) {
-                SocketManager.GAME_SEND_BN(this.player!!)
+            if (player.isDead().toInt() == 1) {
+                SocketManager.GAME_SEND_BN(player)
                 removeAction(GA)
                 return
             }
-            if (this.player!!.getDoAction()) {
+            if (player.getDoAction()) {
                 SocketManager.GAME_SEND_GA_PACKET(this, "", "0", "", "")
                 removeAction(GA)
                 return
             }
-            if (this.player!!.getMount() != null && (!this.player!!.isGhost())){
-                if (!this.player!!.getMorphMode() && (this.player!!.getPodUsed() > this.player!!.getMaxPod() || this.player!!.getMount()!!.getActualPods() > this.player!!.getMount()!!.getMaxPods())) {
-                    SocketManager.GAME_SEND_Im_PACKET(this.player!!, "112")
+            if (player.getMount() != null && (!player.isGhost())){
+                if (!player.getMorphMode() && (player.getPodUsed() > player.getMaxPod() || player.getMount()!!.getActualPods() > player.getMount()!!.getMaxPods())) {
+                    SocketManager.GAME_SEND_Im_PACKET(player, "112")
                     SocketManager.GAME_SEND_GA_PACKET(this, "", "0", "", "")
                     removeAction(GA)
                     return
                 }
             }
-            if (this.player!!.getPodUsed() > this.player!!.getMaxPod() && !this.player!!.isGhost() && !this.player!!.getMorphMode()) {
-                SocketManager.GAME_SEND_Im_PACKET(this.player!!, "112")
+            if (player.getPodUsed() > player.getMaxPod() && !player.isGhost() && !player.getMorphMode()) {
+                SocketManager.GAME_SEND_Im_PACKET(player, "112")
                 SocketManager.GAME_SEND_GA_PACKET(this, "", "0", "", "")
                 removeAction(GA)
                 return
             }
             //(Si)!!.toInt() d?placement inutile
-            var targetCell = this.player!!.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(path.substring(path.length - 2)))
-            if (this.player!!.getCurMap().getId().toInt() == 6824 && this.player!!.start != null && targetCell!!.getId() == 325 && !this.player!!.start!!.leave) {
-                this.player!!.start!!.leave = true
+            var targetCell = player.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(path.substring(path.length - 2)))
+            if (player.getCurMap().getId().toInt() == 6824 && player.start != null && targetCell!!.getId() == 325 && !player.start!!.leave) {
+                player.start!!.leave = true
                 SocketManager.GAME_SEND_GA_PACKET(this, "", "0", "", "")
                 removeAction(GA)
                 return
@@ -6398,10 +6450,10 @@ class GameClient {
 
             var pathRef: AtomicReference<String> = AtomicReference(path)
             var result = 0
-            if (this.player!!.getCurrentCompagnon() != null) {
-                result = PathFinding.isValidPath(this.player!!.getCurMap(), this.player!!.getCurrentCompagnon()!!.getCell()!!.getId(), pathRef, null, this.player!!.getCurrentCompagnon()!!.getPlayer(), targetCell.getId())
+            if (player.getCurrentCompagnon() != null) {
+                result = PathFinding.isValidPath(player.getCurMap(), player.getCurrentCompagnon()!!.getCell()!!.getId(), pathRef, null, player.getCurrentCompagnon()!!.getPlayer(), targetCell.getId())
             } else {
-                result = PathFinding.isValidPath(this.player!!.getCurMap(), this.player!!.getCurCell()!!.getId(), pathRef, null, this.player, targetCell.getId())
+                result = PathFinding.isValidPath(player.getCurMap(), player.getCurCell()!!.getId(), pathRef, null, this.player, targetCell.getId())
             }
             if (result <= -9999) {
                 result += 10000
@@ -6416,8 +6468,8 @@ class GameClient {
                 if (targetCell.getObject() != null) {
                     logger!!.debug("Objeto Interactivo {} en la celda {} al final del movimiento",
                             (targetCell.getObject()!!.id), targetCell.getId())
-                    InteractiveObject.getActionIO(this.player!!, targetCell, targetCell.getObject()!!.id)
-                    InteractiveObject.getSignIO(this.player!!, targetCell.getId(), targetCell.getObject()!!.id)
+                    InteractiveObject.getActionIO(player, targetCell, targetCell.getObject()!!.id)
+                    InteractiveObject.getSignIO(player, targetCell.getId(), targetCell.getObject()!!.id)
                     SocketManager.GAME_SEND_GA_PACKET(this, "", "0", "", "")
                     removeAction(GA)
                     return
@@ -6432,63 +6484,63 @@ class GameClient {
             path = pathRef.get()
             //Si el ruta es inválido
             if (result == -1000)
-                path = World.world.getCryptManager().getHashedValueByInt(this.player!!.get_orientation()) + World.world.getCryptManager().cellID_To_Code(this.player!!.getCurCell()!!.getId())
+                path = World.world.getCryptManager().getHashedValueByInt(player.get_orientation()) + World.world.getCryptManager().cellID_To_Code(player.getCurCell()!!.getId())
             //On (sauvegarde).toInt() le path dans la variable
             GA.args = path
             this.depla = System.currentTimeMillis()
-            if (this.player!!.walkFast) {
-                this.player!!.getCurCell()!!.removePlayer(this.player!!)
+            if (player.walkFast) {
+                player.getCurCell()!!.removePlayer(player)
                 SocketManager.GAME_SEND_BN(this)
                 //Se toma la casilla cibl?e
-                var nextCell = this.player!!.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(path.substring(path.length - 2)))
-                targetCell = this.player!!.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(GA.packet!!.substring(GA.packet!!.length - 2)))
+                var nextCell = player.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(path.substring(path.length - 2)))
+                targetCell = player.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(GA.packet!!.substring(GA.packet!!.length - 2)))
                 //On d?finie la case et on ajthise le this.playernnage sur la case
-                this.player!!.setCurCell(nextCell)
-                this.player!!.set_orientation(World.world.getCryptManager().getIntByHashedValue(path[path.length - 3]))
-                this.player!!.getCurCell()!!.addPlayer(this.player!!)
-                if (!this.player!!.isGhost())
-                    this.player!!.setAway(false)
-                this.player!!.getCurMap().onPlayerArriveOnCell(this.player!!, this.player!!.getCurCell()!!.getId())
-                var manualFightStarted = this.player!!.getFight() == null && this.tryStartPendingManualMonsterFight()
+                player.setCurCell(nextCell)
+                player.set_orientation(World.world.getCryptManager().getIntByHashedValue(path[path.length - 3]))
+                player.getCurCell()!!.addPlayer(player)
+                if (!player.isGhost())
+                    player.setAway(false)
+                player.getCurMap().onPlayerArriveOnCell(player, player.getCurCell()!!.getId())
+                var manualFightStarted = player.getFight() == null && this.tryStartPendingManualMonsterFight()
                 if (!manualFightStarted)
                     this.clearPendingManualMonsterFightTarget()
-                if (!manualFightStarted && this.player!!.getFight() == null && targetCell!!.getObject() != null) {
+                if (!manualFightStarted && player.getFight() == null && targetCell!!.getObject() != null) {
                     logger!!.debug("Objeto Interactivo {} en la celda {} tras la acción",
-                            (targetCell.getObject()!!.id),(this.player!!.getCurMap().getId()).toString()+";"+targetCell.id)
-                    InteractiveObject.getActionIO(this.player!!, targetCell, targetCell.getObject()!!.id)
-                    InteractiveObject.getSignIO(this.player!!, targetCell.getId(), targetCell.getObject()!!.id)
+                            (targetCell.getObject()!!.id),(player.getCurMap().getId()).toString()+";"+targetCell.id)
+                    InteractiveObject.getActionIO(player, targetCell, targetCell.getObject()!!.id)
+                    InteractiveObject.getSignIO(player, targetCell.getId(), targetCell.getObject()!!.id)
                 }
                 SocketManager.GAME_SEND_GA_PACKET(this, "", "0", "", "")
                 removeAction(GA)
-                SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.player!!.getCurMap(), (this.player!!.getId()).toLong())
-                SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(this.player!!.getCurMap(), this.player!!)
+                SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(player.getCurMap(), (player.getId()).toLong())
+                SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(player.getCurMap(), player)
                 return
             } else {
-                if(this.player!!.getCurrentCompagnon() != null) {
-                    SocketManager.GAME_SEND_GA_PACKET_TO_MAP(this.player!!.getCurMap(), "" + GA.id, 1,(this.player!!.getCurrentCompagnon()!!.getPlayer()!!.getId()).toString()+ "", "a" + World.world.getCryptManager().cellID_To_Code(this.player!!.getCurrentCompagnon()!!.getCell()!!.getId()) + path)
+                if(player.getCurrentCompagnon() != null) {
+                    SocketManager.GAME_SEND_GA_PACKET_TO_MAP(player.getCurMap(), "" + GA.id, 1,(player.getCurrentCompagnon()!!.getPlayer()!!.getId()).toString()+ "", "a" + World.world.getCryptManager().cellID_To_Code(player.getCurrentCompagnon()!!.getCell()!!.getId()) + path)
                 }
                 else {
-                    SocketManager.GAME_SEND_GA_PACKET_TO_MAP(this.player!!.getCurMap(), "" + GA.id, 1,(this.player!!.getId()).toString()+ "", "a" + World.world.getCryptManager().cellID_To_Code(this.player!!.getCurCell()!!.getId()) + path)
+                    SocketManager.GAME_SEND_GA_PACKET_TO_MAP(player.getCurMap(), "" + GA.id, 1,(player.getId()).toString()+ "", "a" + World.world.getCryptManager().cellID_To_Code(player.getCurCell()!!.getId()) + path)
                 }
             }
 
             this.addAction(GA)
-            this.player!!.setSitted(false)
-            this.player!!.setAway(true)
+            player.setSitted(false)
+            player.setAway(true)
         } else {
 
             var controlled = getControlledInvocationForCurrentTurn()
             if(controlled != null) {
                 if (controlled.getPlayer() != null) {
                     GA.args = path
-                    this.player!!.getFight().cast(controlled, { this.player!!.getFight().onFighterDeplace(controlled, GA) })
+                    player.getFight().cast(controlled, { this.player!!.getFight().onFighterDeplace(controlled, GA) })
                 }
             }
             else{
-                var fighter = this.player!!.getFight().getFighterByPerso(this.player!!)
+                var fighter = player.getFight().getFighterByPerso(player)
                 if (fighter != null) {
                     GA.args = path
-                    this.player!!.getFight().cast(this.player!!.getFight().getFighterByPerso(this.player!!)!!, { this.player!!.getFight().onFighterDeplace(fighter, GA) })
+                    player.getFight().cast(player.getFight().getFighterByPerso(player)!!, { this.player!!.getFight().onFighterDeplace(fighter, GA) })
                 }
             }
         }
@@ -6497,11 +6549,12 @@ class GameClient {
     private fun gameCheckSign(packet: String) {
         var quest = Quest.getQuestById((packet.substring(5)).toInt())
         if (quest == null) return
-        var questPlayer = this.player!!.getQuestPersoByQuest(quest)
+        val player = this.player!!
+        var questPlayer = player.getQuestPersoByQuest(quest)
         if (questPlayer == null)
-            quest.applyQuest(this.player!!) // Si no ha la qu?te
+            quest.applyQuest(player) // Si no ha la qu?te
         else
-            SocketManager.GAME_SEND_MESSAGE(this.player!!, "Ya has aprendido la misión.")
+            SocketManager.GAME_SEND_MESSAGE(player, "Ya has aprendido la misión.")
     }
 
     private fun gameTryCastSpell(packet: String) {
@@ -6555,10 +6608,11 @@ class GameClient {
         try {
             if(packet.contains("undefined")) return
             var cell = (packet.substring(5)).toInt()
-            var fight = this.player!!.getFight()
+            val player = this.player!!
+            var fight = player.getFight()
             if (fight == null || !fight.getCurAction().isEmpty()) return
             var controlled = getControlledInvocationForCurrentTurn()
-            var caster = if (controlled != null) controlled else fight.getFighterByPerso(this.player!!)
+            var caster = if (controlled != null) controlled else fight.getFighterByPerso(player)
             // Sin compañero autorizado, nunca e emprunter el personaje cuyo es el turno.
             if (caster == null || caster != fight.getFighterByOrdreJeu() || !caster.canPlay() || caster.isDead() || caster.hasLeft()) return
             fight.cast(caster, { fight.tryCaC(caster.getPlayer()!!, cell) })
@@ -6591,9 +6645,10 @@ class GameClient {
             return
 
         GA.args =(cellID).toString()+ ";" + actionID
-        this.player!!.getGameClient().addAction(GA)
-        if (this.player!!.isDead().toInt() == 0)
-            this.player!!.startActionOnCell(GA)
+        val player = this.player!!
+        player.getGameClient().addAction(GA)
+        if (player.isDead().toInt() == 0)
+            player.startActionOnCell(GA)
     }
 
     private fun houseAction(packet: String) {
@@ -6900,9 +6955,10 @@ class GameClient {
         var chalID = 0
         chalID = java.util.regex.Pattern.compile("i").split(packet)[1].toInt()
         if (chalID != 0 && this.player!!.getFight() != null) {
-            var fight = this.player!!.getFight()
+            val player = this.player!!
+            var fight = player.getFight()
             if (fight.getAllChallenges().containsKey(chalID))
-                fight.getAllChallenges().get(chalID)!!.showCibleToPerso(this.player!!)
+                fight.getAllChallenges().get(chalID)!!.showCibleToPerso(player)
         }
     }
 
@@ -6926,9 +6982,10 @@ class GameClient {
     private fun getExtraInformations() {
         try {
             if (this.player != null && this.player!!.needEndFight() != -1) {
-                if (player!!.castEndFightAction())
-                    player!!.getCurMap().applyEndFightAction(player!!)
-                player!!.setNeededEndFight(-1, null)
+                val player = this.player!!
+                if (player.castEndFightAction())
+                    player.getCurMap().applyEndFightAction(player)
+                player.setNeededEndFight(-1, null)
             } else {
                 sendExtraInformations()
             }
@@ -7018,50 +7075,51 @@ class GameClient {
         when (GA.actionId) {
             1 -> {
                 if (isOk) {
-                    if (this.player!!.getFight() == null) {
-                        assert(this.player!!.getCurCell() != null)
-                        this.player!!.getCurCell()!!.removePlayer(this.player!!)
+                    val player = this.player!!
+                    if (player.getFight() == null) {
+                        assert(player.getCurCell() != null)
+                        player.getCurCell()!!.removePlayer(player)
                         SocketManager.GAME_SEND_BN(this)
                         var path = GA.args
                         //Se toma la casilla cibl?e
 
-                        var nextCell = this.player!!.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(path!!.substring(path.length - 2)))
-                        var targetCell = this.player!!.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(GA.packet!!.substring(GA.packet!!.length - 2)))
+                        var nextCell = player.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(path!!.substring(path.length - 2)))
+                        var targetCell = player.getCurMap().getCase(World.world.getCryptManager().cellCode_To_ID(GA.packet!!.substring(GA.packet!!.length - 2)))
                         //FIXME: Anti trampa engine speedhack
 
                         //Se d?acabada la casilla y se añade el personaje sobria la casilla
-                        this.player!!.setCurCell(nextCell)
-                        this.player!!.set_orientation(World.world.getCryptManager().getIntByHashedValue(path[path.length - 3]))
-                        this.player!!.getCurCell()!!.addPlayer(this.player!!)
-                        if (!this.player!!.isGhost())
-                            this.player!!.setAway(false)
+                        player.setCurCell(nextCell)
+                        player.set_orientation(World.world.getCryptManager().getIntByHashedValue(path[path.length - 3]))
+                        player.getCurCell()!!.addPlayer(player)
+                        if (!player.isGhost())
+                            player.setAway(false)
                         if (!interruptedAutopilotMovement) {
-                            this.player!!.getCurMap().onPlayerArriveOnCell(this.player!!, this.player!!.getCurCell()!!.getId())
-                            var manualFightStarted = this.player!!.getFight() == null && this.tryStartPendingManualMonsterFight()
+                            player.getCurMap().onPlayerArriveOnCell(player, player.getCurCell()!!.getId())
+                            var manualFightStarted = player.getFight() == null && this.tryStartPendingManualMonsterFight()
                             if (!manualFightStarted)
                                 this.clearPendingManualMonsterFightTarget()
-                            if (!manualFightStarted && this.player!!.getFight() == null && targetCell!!.getObject() != null) {
+                            if (!manualFightStarted && player.getFight() == null && targetCell!!.getObject() != null) {
 
                                 logger!!.debug("Objeto Interactivo {} en la celda {} tras la acción",
-                                        (targetCell.getObject()!!.id),(this.player!!.getCurMap().getId()).toString()+";"+targetCell.id)
-                                InteractiveObject.getActionIO(this.player!!, targetCell, targetCell.getObject()!!.id)
-                                InteractiveObject.getSignIO(this.player!!, targetCell.getId(), targetCell.getObject()!!.id)
+                                        (targetCell.getObject()!!.id),(player.getCurMap().getId()).toString()+";"+targetCell.id)
+                                InteractiveObject.getActionIO(player, targetCell, targetCell.getObject()!!.id)
+                                InteractiveObject.getSignIO(player, targetCell.getId(), targetCell.getObject()!!.id)
                             }
                         }
 
                         if (GA.tp) {
                             GA.tp = false
-                            this.player!!.teleport((9864).toShort(), 265)
+                            player.teleport((9864).toShort(), 265)
                             return
                         }
                     } else {
                         var controlled = getControlledInvocationForCurrentTurn()
                         if(controlled != null) {
-                            this.player!!.getFight().onGK(controlled.getPlayer()!!)
+                            player.getFight().onGK(controlled.getPlayer()!!)
                             if (!controlled.isInvocation()) removeAction(GA)
                         }
                         else{
-                            this.player!!.getFight().onGK(this.player!!)
+                            player.getFight().onGK(player)
                         }
                         return
                     }
@@ -7084,14 +7142,15 @@ class GameClient {
                         return
 
                     var path = GA.args
-                    this.player!!.getCurCell()!!.removePlayer(this.player!!)
-                    this.player!!.setCurCell(this.player!!.getCurMap().getCase(newCellID))
-                    this.player!!.set_orientation(World.world.getCryptManager().getIntByHashedValue(path!![path.length - 3]))
-                    this.player!!.getCurCell()!!.addPlayer(this.player!!)
+                    val player = this.player!!
+                    player.getCurCell()!!.removePlayer(player)
+                    player.setCurCell(player.getCurMap().getCase(newCellID))
+                    player.set_orientation(World.world.getCryptManager().getIntByHashedValue(path!![path.length - 3]))
+                    player.getCurCell()!!.addPlayer(player)
                     SocketManager.GAME_SEND_BN(this)
                     if (GA.tp) {
                         GA.tp = false
-                        this.player!!.teleport((9864).toShort(), 265)
+                        player.teleport((9864).toShort(), 265)
                         return
                     }
                 }
@@ -7133,7 +7192,8 @@ class GameClient {
             }
         }
 
-        var fight = this.player!!.getFight()
+        val player = this.player!!
+        var fight = player.getFight()
         if (fight == null)
             return
 
@@ -7142,7 +7202,7 @@ class GameClient {
             //No se sucio un jugador que : es null, no combate, no es de ?a equipo.
             if (target == null || target.getFight() == null)
                 return
-            if(target.getFight().getTeamId(target.getId()) != this.player!!.getFight().getTeamId(this.player!!.getId()))
+            if(target.getFight().getTeamId(target.getId()) != player.getFight().getTeamId(player.getId()))
                 return
 
             if ((fight.getInit0() != null && target == fight.getInit0().getPlayer()) || (fight.getInit1() != null && target == fight.getInit1().getPlayer()) || target == this.player)
@@ -7177,10 +7237,10 @@ class GameClient {
                 fight.leftFight(this.player, target)
                 SocketManager.send(target, "FC")
             }*/
-            fight.leftFight(this.player!!, target)
+            fight.leftFight(player, target)
             SocketManager.send(target, "FC")
         } else {
-            fight.leftFight(this.player!!, null)
+            fight.leftFight(player, null)
         }
     }
 
@@ -7638,27 +7698,34 @@ class GameClient {
         try {
             when (c) {
                 'B' -> {
-                    SocketManager.GAME_SEND_gIB_PACKET((this.player)!!, this.player!!.getGuild()!!.parseCollectorToGuild())
+                    val player = this.player!!
+                    SocketManager.GAME_SEND_gIB_PACKET(player, player.getGuild()!!.parseCollectorToGuild())
                 }
                 'F' -> {
-                    SocketManager.GAME_SEND_gIF_PACKET((this.player)!!, World.world.parseMPtoGuild(this.player!!.getGuild()!!.id))
+                    val player = this.player!!
+                    SocketManager.GAME_SEND_gIF_PACKET(player, World.world.parseMPtoGuild(player.getGuild()!!.id))
                 }
                 'G' -> {
-                    SocketManager.GAME_SEND_gIG_PACKET((this.player)!!, (this.player!!.getGuild())!!)
+                    val player = this.player!!
+                    SocketManager.GAME_SEND_gIG_PACKET(player, (player.getGuild())!!)
                 }
                 'H' -> {
-                    SocketManager.GAME_SEND_gIH_PACKET((this.player)!!, World.world.getHouseManager().parseHouseToGuild((this.player)!!))
+                    val player = this.player!!
+                    SocketManager.GAME_SEND_gIH_PACKET(player, World.world.getHouseManager().parseHouseToGuild(player))
                 }
                 'I' -> {
-                    SocketManager.GAME_SEND_gII_PACKET((this.player)!!, (this.player!!.getGuild())!!)
+                    val player = this.player!!
+                    SocketManager.GAME_SEND_gII_PACKET(player, (player.getGuild())!!)
                 }
                 'M' -> {
-                    SocketManager.GAME_SEND_gIM_PACKET((this.player)!!, (this.player!!.getGuild())!!, '+')
+                    val player = this.player!!
+                    SocketManager.GAME_SEND_gIM_PACKET(player, (player.getGuild())!!, '+')
                 }
                 'T' -> {
-                    SocketManager.GAME_SEND_gITM_PACKET((this.player)!!, Collector.parseToGuild(this.player!!.getGuild()!!.id))
-                    Collector.parseAttaque(this.player!!, this.player!!.getGuild()!!.id)
-                    Collector.parseDefense(this.player!!, this.player!!.getGuild()!!.id)
+                    val player = this.player!!
+                    SocketManager.GAME_SEND_gITM_PACKET(player, Collector.parseToGuild(player.getGuild()!!.id))
+                    Collector.parseAttaque(player, player.getGuild()!!.id)
+                    Collector.parseDefense(player, player.getGuild()!!.id)
                 }
             }
         }
@@ -7689,19 +7756,20 @@ class GameClient {
                     SocketManager.GAME_SEND_gJ_PACKET(this.player!!, "Ea")
                     return
                 }
-                if (!this.player!!.getGuildMember()!!.canDo(Constant.G_INVITE)) {
-                    SocketManager.GAME_SEND_gJ_PACKET(this.player!!, "Ed")
+                val player = this.player!!
+                if (!player.getGuildMember()!!.canDo(Constant.G_INVITE)) {
+                    SocketManager.GAME_SEND_gJ_PACKET(player, "Ed")
                     return
                 }
-                if ((this.player!!.getGuild()!!.getPlayers().size) >= (40 + this.player!!.getGuild()!!.lvl))//Límite miembros máx
+                if ((player.getGuild()!!.getPlayers().size) >= (40 + player.getGuild()!!.lvl))//Límite miembros máx
                 {
-                    SocketManager.GAME_SEND_Im_PACKET(this.player!!, "155;" + (40 + this.player!!.getGuild()!!.lvl))
+                    SocketManager.GAME_SEND_Im_PACKET(player, "155;" + (40 + player.getGuild()!!.lvl))
                     return
                 }
-                this.player!!.setInvitation(P.getId())
-                P.setInvitation(this.player!!.getId())
-                SocketManager.GAME_SEND_gJ_PACKET(this.player!!, "R" + packet.substring(1))
-                SocketManager.GAME_SEND_gJ_PACKET(P, "r" + this.player!!.getId() + "|" + this.player!!.getName() + "|" + this.player!!.getGuild()!!.name)
+                player.setInvitation(P.getId())
+                P.setInvitation(player.getId())
+                SocketManager.GAME_SEND_gJ_PACKET(player, "R" + packet.substring(1))
+                SocketManager.GAME_SEND_gJ_PACKET(P, "r" + player.getId() + "|" + player.getName() + "|" + player.getGuild()!!.name)
             }
             'E' -> {
                 if (packet.substring(1).equals((this.player!!.getInvitation()).toString()+ "", ignoreCase = true)) {
@@ -7719,15 +7787,16 @@ class GameClient {
                     var G = p.getGuild()
                     var GM = G!!.addNewMember(this.player!!)
                     Database.getDynamics().guildMemberData.update(this.player!!)
-                    this.player!!.setGuildMember(GM)
-                    this.player!!.setInvitation(-1)
+                    val player = this.player!!
+                    player.setGuildMember(GM)
+                    player.setInvitation(-1)
                     p.setInvitation(-1)
                     if (G.id == 1)
-                        this.player!!.modifAlignement(3)
+                        player.modifAlignement(3)
                     //Packet!!
-                    SocketManager.GAME_SEND_gJ_PACKET(p, "Ka" + this.player!!.getName())
-                    SocketManager.GAME_SEND_gS_PACKET(this.player!!, GM)
-                    SocketManager.GAME_SEND_gJ_PACKET(this.player!!, "Kj")
+                    SocketManager.GAME_SEND_gJ_PACKET(p, "Ka" + player.getName())
+                    SocketManager.GAME_SEND_gS_PACKET(player, GM)
+                    SocketManager.GAME_SEND_gJ_PACKET(player, "Kj")
                 }
             }
         }
@@ -8067,12 +8136,13 @@ class GameClient {
                 var pos = (infos[0]).toInt()
                 var option = (infos[1]).toInt()
                 var slots = (infos[2]).toInt()
-                var SM = this.player!!.getJobByClientIndex(pos)
+                val player = this.player!!
+                var SM = player.getJobByClientIndex(pos)
                 if (SM == null)
                     return
                 SM.setOptBinValue(option)
                 SM.slotsPublic = slots
-                SocketManager.GAME_SEND_JO_PACKET(this.player!!, SM)
+                SocketManager.GAME_SEND_JO_PACKET(player, SM)
             }
         }
     }
@@ -8097,33 +8167,35 @@ class GameClient {
         when (packet[2]) {
             '0' -> {
                 packet = packet.substring(4)
-                if (this.player!!.get_savestat() > 0) {
+                val player = this.player!!
+                if (player.get_savestat() > 0) {
                     try {
                         var code = 0
                         code = (packet).toInt()
                         if (code < 0)
                             return
-                        if (this.player!!.get_capital() < code)
-                            code = this.player!!.get_capital()
-                        this.player!!.boostStatFixedCount(this.player!!.get_savestat(), code)
+                        if (player.get_capital() < code)
+                            code = player.get_capital()
+                        player.boostStatFixedCount(player.get_savestat(), code)
                     } catch (e: Exception) {
                         e.printStackTrace()
                     } finally {
-                        this.player!!.set_savestat(0)
-                        SocketManager.GAME_SEND_KODE(this.player!!, "V")
+                        player.set_savestat(0)
+                        SocketManager.GAME_SEND_KODE(player, "V")
                     }
-                } else if (this.player!!.getExchangeAction() != null && this.player!!.getExchangeAction().type == ExchangeAction.IN_TRUNK) {
-                    Trunk.open(this.player!!, packet, false)
+                } else if (player.getExchangeAction() != null && player.getExchangeAction().type == ExchangeAction.IN_TRUNK) {
+                    Trunk.open(player, packet, false)
                 } else {
-                    if (this.player!!.getInHouse() != null)
-                        this.player!!.getInHouse()!!.open(this.player!!, packet, false)
+                    if (player.getInHouse() != null)
+                        player.getInHouse()!!.open(player, packet, false)
                 }
             }
             '1' -> {
-                if (this.player!!.getExchangeAction() != null && this.player!!.getExchangeAction().type == ExchangeAction.IN_TRUNK)
-                    Trunk.lock(this.player!!, packet.substring(4))
+                val player = this.player!!
+                if (player.getExchangeAction() != null && player.getExchangeAction().type == ExchangeAction.IN_TRUNK)
+                    Trunk.lock(player, packet.substring(4))
                 else
-                    World.world.getHouseManager().lockIt(this.player!!, packet.substring(4))
+                    World.world.getHouseManager().lockIt(player, packet.substring(4))
             }
         }
     }
@@ -8250,8 +8322,9 @@ class GameClient {
             } catch (e: Exception) {
                 e.printStackTrace()
             }
-            var obj = this.player!!.getItems()[guid]
-            if (obj == null || !this.player!!.hasItemGuid(guid) || qua <= 0 || this.player!!.getFight() != null || this.player!!.isAway()) {
+            val player = this.player!!
+            var obj = player.getItems()[guid]
+            if (obj == null || !player.hasItemGuid(guid) || qua <= 0 || player.getFight() != null || player.isAway()) {
                 //SocketManager.GAME_SEND_DELETE_OBJECT_FAILED_PACKET(this)
                 return
             }
@@ -8261,16 +8334,16 @@ class GameClient {
                 qua = obj.getQuantity()
             var newQua = obj.getQuantity() - qua
             if (newQua <= 0) {
-                this.player!!.removeItem(guid)
+                player.removeItem(guid)
                 World.world.removeGameObject(guid)
                 Database.getStatics().objectData.delete(guid)
-                SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this.player!!, guid)
+                SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(player, guid)
             } else {
                 obj.setQuantity(newQua)
-                SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player!!, obj)
+                SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, obj)
             }
-            SocketManager.GAME_SEND_STATS_PACKET(this.player!!)
-            SocketManager.GAME_SEND_Ow_PACKET(this.player!!)
+            SocketManager.GAME_SEND_STATS_PACKET(player)
+            SocketManager.GAME_SEND_Ow_PACKET(player)
         } catch (e: Exception) {
             e.printStackTrace()
             SocketManager.GAME_SEND_DELETE_OBJECT_FAILED_PACKET(this)
@@ -8281,7 +8354,8 @@ class GameClient {
     private fun dropObject(packet: String) {
         if(feature.frigost.quests.QuestPersonalItems.blockedPacket(this.player,packet)){this.player!!.sendMessage("Este objeto de Frigost es personal : se queda en tu mochila.");return;}
 
-        if (this.player!!.getExchangeAction() != null) return
+        val player = this.player!!
+        if (player.getExchangeAction() != null) return
         var guid: Long = -1
         var qua = -1
         try {
@@ -8290,38 +8364,38 @@ class GameClient {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        if (guid == -1.toLong() || qua <= 0 || (!this.player!!.hasItemGuid(guid))|| this.player!!.getFight() != null || this.player!!.isAway())
+        if (guid == -1.toLong() || qua <= 0 || (!player.hasItemGuid(guid))|| player.getFight() != null || player.isAway())
             return
-        var obj = (this.player!!.getItems()[guid])!!
+        var obj = (player.getItems()[guid])!!
         if(obj.isAttach()) return
-        var cellPosition = Constant.getNearestCellIdUnused(this.player!!)
+        var cellPosition = Constant.getNearestCellIdUnused(player)
         if (cellPosition < 0) {
-            SocketManager.GAME_SEND_Im_PACKET(this.player!!, "1145")
+            SocketManager.GAME_SEND_Im_PACKET(player, "1145")
             return
         }
         if (obj.getPosition() != Constant.ITEM_POS_NO_EQUIPED) {
             obj.setPosition(Constant.ITEM_POS_NO_EQUIPED)
-            SocketManager.GAME_SEND_OBJET_MOVE_PACKET(this.player!!, obj)
+            SocketManager.GAME_SEND_OBJET_MOVE_PACKET(player, obj)
             if (obj.getPosition() == Constant.ITEM_POS_ARME || obj.getPosition() == Constant.ITEM_POS_COIFFE || obj.getPosition() == Constant.ITEM_POS_FAMILIER || obj.getPosition() == Constant.ITEM_POS_CAPE || obj.getPosition() == Constant.ITEM_POS_BOUCLIER || obj.getPosition() == Constant.ITEM_POS_NO_EQUIPED)
-                SocketManager.GAME_SEND_ON_EQUIP_ITEM(this.player!!.getCurMap(), this.player!!)
+                SocketManager.GAME_SEND_ON_EQUIP_ITEM(player.getCurMap(), player)
         }
         if (qua >= obj.getQuantity()) {
-            this.player!!.removeItem(guid)
-            this.player!!.getCurMap().getCase(cellPosition)!!.addDroppedItem(obj)
+            player.removeItem(guid)
+            player.getCurMap().getCase(cellPosition)!!.addDroppedItem(obj)
             obj.setPosition(Constant.ITEM_POS_NO_EQUIPED)
-            SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this.player!!, guid)
+            SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(player, guid)
         } else {
             obj.setQuantity(obj.getQuantity() - qua)
             var obj2 = GameObject.getCloneObjet(obj, qua)
             obj2.setPosition(Constant.ITEM_POS_NO_EQUIPED)
-            this.player!!.getCurMap().getCase(cellPosition)!!.addDroppedItem(obj2)
-            SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player!!, obj)
+            player.getCurMap().getCase(cellPosition)!!.addDroppedItem(obj2)
+            SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, obj)
         }
         if (Logging.USE_LOG)
-            Logging.getInstance().write("Object", "Dropping : " + this.player!!.getName() + " ha tirado [" + obj.getTemplate().getId() + "@" + obj.getGuid() + ";" + qua + "]")
-        SocketManager.GAME_SEND_Ow_PACKET(this.player!!)
-        SocketManager.GAME_SEND_GDO_PACKET_TO_MAP(this.player!!.getCurMap(), '+', this.player!!.getCurMap().getCase(cellPosition)!!.getId(), obj.getTemplate().getId(), 0)
-        SocketManager.GAME_SEND_STATS_PACKET(this.player!!)
+            Logging.getInstance().write("Object", "Dropping : " + player.getName() + " ha tirado [" + obj.getTemplate().getId() + "@" + obj.getGuid() + ";" + qua + "]")
+        SocketManager.GAME_SEND_Ow_PACKET(player)
+        SocketManager.GAME_SEND_GDO_PACKET_TO_MAP(player.getCurMap(), '+', player.getCurMap().getCase(cellPosition)!!.getId(), obj.getTemplate().getId(), 0)
+        SocketManager.GAME_SEND_STATS_PACKET(player)
     }
 
     @Synchronized
@@ -8347,32 +8421,33 @@ class GameClient {
             } catch (ignored: Exception) {}
 
             var `object` = World.world.getGameObject(id)
-            if (!this.player!!.hasItemGuid(id) || `object` == null)
+            val player = this.player!!
+            if (!player.hasItemGuid(id) || `object` == null)
                 return
-            if (this.player!!.getFight() != null)
-                if (this.player!!.getFight().getState() > Constant.FIGHT_STATE_ACTIVE)
+            if (player.getFight() != null)
+                if (player.getFight().getState() > Constant.FIGHT_STATE_ACTIVE)
                     return
 
-            if(this.player!!.deathMatch != null && this.player!!.getEquippedObjects().size == 1) {
+            if(player.deathMatch != null && player.getEquippedObjects().size == 1) {
                 var bool = false
-                for (clone in this.player!!.getEquippedObjects())
+                for (clone in player.getEquippedObjects())
                     if(`object`.getGuid() == clone.getGuid())
                         bool = true
                 if(bool) {
-                    this.player!!.sendMessage("No puedes quitarte este objeto buscando un deathmatch.")
+                    player.sendMessage("No puedes quitarte este objeto buscando un deathmatch.")
                     return
                 }
             }
 
             /* Mascota subscribe **/
-            if (position == Constant.ITEM_POS_FAMILIER && !this.player!!.isSubscribe()) {
+            if (position == Constant.ITEM_POS_FAMILIER && !player.isSubscribe()) {
                 SocketManager.GAME_SEND_EXCHANGE_REQUEST_ERROR(this, 'S')
                 return
             }
             /* Fin mascota subscribe **/
 
             /* Feed mount **/
-            if ((position == Constant.ITEM_POS_DRAGODINDE) && (this.player!!.getMount() != null)) {
+            if ((position == Constant.ITEM_POS_DRAGODINDE) && (player.getMount() != null)) {
                 if (`object`.getTemplate().getType() == 41) {
                     if (`object`.getQuantity() > 0) {
                         if (quantity > `object`.getQuantity())
@@ -8380,37 +8455,37 @@ class GameClient {
                         if (`object`.getQuantity() - quantity > 0) {
                             var newQua = `object`.getQuantity() - quantity
                             `object`.setQuantity(newQua)
-                            SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player!!, `object`)
+                            SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, `object`)
                         } else {
-                            this.player!!.deleteItem(id)
+                            player.deleteItem(id)
                             World.world.removeGameObject(id)
                             SocketManager.SEND_OR_DELETE_ITEM(this, id)
                         }
                     }
-                    this.player!!.getMount()!!.aumEnergy(5000 * quantity)
-                    SocketManager.GAME_SEND_Re_PACKET(this.player!!, "+", this.player!!.getMount()!!)
-                    SocketManager.GAME_SEND_Im_PACKET(this.player!!, "0105")
+                    player.getMount()!!.aumEnergy(5000 * quantity)
+                    SocketManager.GAME_SEND_Re_PACKET(player, "+", player.getMount()!!)
+                    SocketManager.GAME_SEND_Im_PACKET(player, "0105")
                     return
                 }
-                SocketManager.GAME_SEND_Im_PACKET(this.player!!, "190")
+                SocketManager.GAME_SEND_Im_PACKET(player, "190")
                 return
             }
             /* Fin feed mount **/
 
             /* Feed mascota **/
-            if (position == Constant.ITEM_POS_FAMILIER && `object`.getTemplate().getType() != Constant.ITEM_TYPE_FAMILIER && this.player!!.getObjetByPos(position) != null) {
-                var pets = this.player!!.getObjetByPos(position)
+            if (position == Constant.ITEM_POS_FAMILIER && `object`.getTemplate().getType() != Constant.ITEM_TYPE_FAMILIER && player.getObjetByPos(position) != null) {
+                var pets = player.getObjetByPos(position)
                 var p = World.world.getPets(pets!!.getTemplate().getId())
                 if (p == null)
                     return
                 if (p.epo == `object`.getTemplate().getId()) {
                     var pet = World.world.getPetsEntry(pets.getGuid())
                     if (pet != null && p.epo == `object`.getTemplate().getId())
-                        pet.giveEpo(this.player!!)
+                        pet.giveEpo(player)
                     return
                 }
                 if (`object`.getTemplate().getId() != 2239 && !p.canEat(`object`.getTemplate().getId(), `object`.getTemplate().getType(), -1)) {
-                    SocketManager.GAME_SEND_Im_PACKET(this.player!!, "153")
+                    SocketManager.GAME_SEND_Im_PACKET(player, "153")
                     return
                 }
 
@@ -8429,24 +8504,24 @@ class GameClient {
                 if (p.type == 2 || p.type == 3 || `object`.getTemplate().getId() == 2239) {
                     if (`object`.getQuantity() - 1 > 0) {//Si queda
                         `object`.setQuantity(`object`.getQuantity() - 1)
-                        SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player!!, `object`)
+                        SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, `object`)
                     } else {
                         World.world.removeGameObject(`object`.getGuid())
-                        this.player!!.removeItem(`object`.getGuid())
-                        SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this.player!!, `object`.getGuid())
+                        player.removeItem(`object`.getGuid())
+                        SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(player, `object`.getGuid())
                     }
 
                     if (`object`.getTemplate().getId() == 2239)
-                        MyPets.restoreLife(this.player!!)
+                        MyPets.restoreLife(player)
                     else
-                        MyPets.eat(this.player!!, min, max, p.statsIdByEat(`object`.getTemplate().getId(), `object`.getTemplate().getType(), -1), `object`)
-                    SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(this.player!!, pets)
-                    SocketManager.GAME_SEND_Ow_PACKET(this.player!!)
-                    this.player!!.refreshStats()
-                    SocketManager.GAME_SEND_ON_EQUIP_ITEM(this.player!!.getCurMap(), this.player!!)
-                    SocketManager.GAME_SEND_STATS_PACKET(this.player!!)
-                    if (this.player!!.getParty() != null)
-                        SocketManager.GAME_SEND_PM_MOD_PACKET_TO_GROUP(this.player!!.getParty()!!, this.player!!)
+                        MyPets.eat(player, min, max, p.statsIdByEat(`object`.getTemplate().getId(), `object`.getTemplate().getType(), -1), `object`)
+                    SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(player, pets)
+                    SocketManager.GAME_SEND_Ow_PACKET(player)
+                    player.refreshStats()
+                    SocketManager.GAME_SEND_ON_EQUIP_ITEM(player.getCurMap(), player)
+                    SocketManager.GAME_SEND_STATS_PACKET(player)
+                    if (player.getParty() != null)
+                        SocketManager.GAME_SEND_PM_MOD_PACKET_TO_GROUP(player.getParty()!!, player)
                 }
                 return
                 /* Fin feed mascota **/
@@ -8463,8 +8538,8 @@ class GameClient {
                         var value = split[3].toInt(16)
                         if(effect == 289 || effect == 282 || effect == 288)
                             value = 1
-                        SocketManager.SEND_SB_SPELL_BOOST(this.player!!,(effect).toString()+ ";" + spell + ";" + value)
-                        this.player!!.addObjectClassSpell(spell, effect, value)
+                        SocketManager.SEND_SB_SPELL_BOOST(player,(effect).toString()+ ";" + spell + ";" + value)
+                        player.addObjectClassSpell(spell, effect, value)
                     }
 
                 }
@@ -8477,8 +8552,8 @@ class GameClient {
                         var spell = split[1].toInt(16)
                         var value = split[3].toInt(16)
                         if (effect == 285) {
-                            SocketManager.SEND_SB_SPELL_BOOST(this.player!!,(effect).toString()+ ";" + spell + ";" + value)
-                            this.player!!.addObjectClassSpell(spell, effect, value)
+                            SocketManager.SEND_SB_SPELL_BOOST(player,(effect).toString()+ ";" + spell + ";" + value)
+                            player.addObjectClassSpell(spell, effect, value)
                         }
                     }
                 }
@@ -8489,8 +8564,8 @@ class GameClient {
                         var split = java.util.regex.Pattern.compile("#").split(stat)
                         var effect = split[0].toInt(16)
                         var spell = split[1].toInt(16)
-                        SocketManager.SEND_SB_SPELL_BOOST(this.player!!,(effect).toString()+ ";" + spell + ";0")
-                        this.player!!.removeObjectClassSpell(split[1].toInt(16))
+                        SocketManager.SEND_SB_SPELL_BOOST(player,(effect).toString()+ ";" + spell + ";0")
+                        player.removeObjectClassSpell(split[1].toInt(16))
                     }
                 }
 
@@ -8499,10 +8574,10 @@ class GameClient {
                     return
 
                 if (!`object`.getTemplate().getConditions().equals("", ignoreCase = true) && !common.ConditionParser.validConditions(this.player, `object`.getTemplate().getConditions())) {
-                    SocketManager.GAME_SEND_Im_PACKET(this.player!!, "119|44;"+ `object`.getTemplate().getId()) // si le this.player ne v?rifie pas les conditions diverses
+                    SocketManager.GAME_SEND_Im_PACKET(player, "119|44;"+ `object`.getTemplate().getId()) // si le this.player ne v?rifie pas les conditions diverses
                     return
                 }
-                if ((position == Constant.ITEM_POS_BOUCLIER && this.player!!.getObjetByPos(Constant.ITEM_POS_ARME) != null) || (position == Constant.ITEM_POS_ARME && this.player!!.getObjetByPos(Constant.ITEM_POS_BOUCLIER) != null)) {
+                if ((position == Constant.ITEM_POS_BOUCLIER && player.getObjetByPos(Constant.ITEM_POS_ARME) != null) || (position == Constant.ITEM_POS_ARME && player.getObjetByPos(Constant.ITEM_POS_BOUCLIER) != null)) {
                     if (this.player!!.getObjetByPos(Constant.ITEM_POS_ARME) != null) {
                         if (this.player!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().isTwoHanded() && !(ArrayUtils.contains(Constant.SHIELD_HANDLING_EXCEPTIONS ,`object`.getTemplate().getId()) ) ) {
                             SocketManager.GAME_SEND_Im_PACKET(this.player!!, "119|44;"+ `object`.getTemplate().getId() ) // si le this.player ne v?rifie pas les conditions diverses
@@ -8520,15 +8595,15 @@ class GameClient {
 
                 }
 
-                if (`object`.getTemplate().getLevel() > this.player!!.getLevel()) {// si le this.player n'a pas le level
+                if (`object`.getTemplate().getLevel() > player.getLevel()) {// si le this.player n'a pas le level
                     SocketManager.GAME_SEND_OAEL_PACKET(this)
                     return
                 }
 
-                var exObj = this.player!!.getObjetByPos2(position)
+                var exObj = player.getObjetByPos2(position)
                 // Un objeto de panoplia o un Dofus idéntico no puede ser presente sobria un otro emplazamiento.
                 // El objeto ya presente sobria el emplazamiento objetivo es no obstante excluido a fin de autorizar su reemplazo atomique.
-                if (position != Constant.ITEM_POS_NO_EQUIPED && (`object`.getTemplate().getPanoId() != -1 || `object`.getTemplate().getType() == Constant.ITEM_TYPE_DOFUS) && this.player!!.hasEquipedExcept(`object`.getTemplate().getId(),if (exObj == null) -1L else exObj.getGuid()))
+                if (position != Constant.ITEM_POS_NO_EQUIPED && (`object`.getTemplate().getPanoId() != -1 || `object`.getTemplate().getType() == Constant.ITEM_TYPE_DOFUS) && player.hasEquipedExcept(`object`.getTemplate().getId(),if (exObj == null) -1L else exObj.getGuid()))
                     return
 
                 // FIN DE VERIFS
@@ -8536,22 +8611,22 @@ class GameClient {
                 // CÓDIGO OBVI
                 if (`object`.getTemplate().getType() == 113) {
                     if (exObj == null) {// si se posición el obvi sobria un emplazamiento vacío
-                        SocketManager.send(this.player!!, "Im1161")
+                        SocketManager.send(player, "Im1161")
                         return
                     }
                     if (exObj.getObvijevanPos() != 0) {// si hay d?j? un obvi
-                        SocketManager.GAME_SEND_BN(this.player!!)
+                        SocketManager.GAME_SEND_BN(player)
                         return
                     }
                     if (exObj.getTxtStat().containsKey(Constant.APPARAT_ITEM))
                     {
-                        SocketManager.GAME_SEND_MESSAGE(this.player!!, "No puedes equipar un objeto vivo sobre un item Mimibiotado.")
+                        SocketManager.GAME_SEND_MESSAGE(player, "No puedes equipar un objeto vivo sobre un item Mimibiotado.")
                         return
                     }
                     exObj.setObvijevanPos(`object`.getObvijevanPos()) // El objeto que ?tait en posición a ahora un obvi
                     Database.getStatics().obvejivanData.add(`object`, exObj)
-                    this.player!!.removeItem(`object`.getGuid(), 1, false, false) // se enl?ve el existance de el obvi en lui-m?me
-                    SocketManager.send(this.player!!, "OR" + `object`.getGuid()) // se el pr?cise al cliente.
+                    player.removeItem(`object`.getGuid(), 1, false, false) // se enl?ve el existance de el obvi en lui-m?me
+                    SocketManager.send(player, "OR" + `object`.getGuid()) // se el pr?cise al cliente.
                     Database.getStatics().objectData.delete(`object`.getGuid())
                     var cibleNewStats = StringBuilder()
                     cibleNewStats.append(`object`.parseStatsStringSansUserObvi()).append(",").append(exObj.parseStatsStringSansUserObvi())
@@ -8559,8 +8634,8 @@ class GameClient {
                     exObj.clearStats()
                     exObj.parseStringToStats(cibleNewStats.toString(), true)
                     //exObj.refreshStatsObjet(`object`.parseStatsStringSansUserObvi() + ",3ca#" + java.lang.Integer.toHexString(objGUID) + "#0#0#0d0+" + objGUID)
-                    SocketManager.send(this.player!!, exObj.obvijevanOCO_Packet(position))
-                    SocketManager.GAME_SEND_ON_EQUIP_ITEM(this.player!!.getCurMap(), this.player!!) // Si el obvi ?tait capa o cofia : paquete al cliente
+                    SocketManager.send(player, exObj.obvijevanOCO_Packet(position))
+                    SocketManager.GAME_SEND_ON_EQUIP_ITEM(player.getCurMap(), player) // Si el obvi ?tait capa o cofia : paquete al cliente
                     // Se había varios objetos
                     if (`object`.getQuantity() > 1) {
                         if (quantity > `object`.getQuantity())
@@ -8569,15 +8644,15 @@ class GameClient {
                         {
                             var newItemQua = `object`.getQuantity() - quantity
                             var newItem = GameObject.getCloneObjet(`object`, newItemQua)
-                            this.player!!.addObjet(newItem, false)
+                            player.addObjet(newItem, false)
                             World.world.addGameObject(newItem, true)
                             `object`.setQuantity(quantity)
-                            SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player!!, `object`)
+                            SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, `object`)
                         }
                     } else {
                         World.world.removeGameObject(`object`.getGuid())
                     }
-                    Database.getStatics().playerData.update(this.player!!)
+                    Database.getStatics().playerData.update(player)
                     return // se se arr?te l? para el obvi
                 } // FIN DEL CÓDIGO OBVI
 
@@ -8586,14 +8661,14 @@ class GameClient {
                     var obj2: GameObject? = null
                     var exObjTpl = exObj.getTemplate()
                     var idSetExObj = (exObj.getTemplate().getPanoId())
-                    obj2 = this.player!!.getSimilarInventoryItem(exObj, exObj.getGuid(), `object`.getGuid())
+                    obj2 = player.getSimilarInventoryItem(exObj, exObj.getGuid(), `object`.getGuid())
                     if (obj2 != null)//Se el poss?de ya
                     {
                         obj2.setQuantity(obj2.getQuantity() + exObj.getQuantity())
-                        SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player!!, obj2)
+                        SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, obj2)
                         World.world.removeGameObject(exObj.getGuid())
-                        this.player!!.removeItem(exObj.getGuid())
-                        SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this.player!!, exObj.getGuid())
+                        player.removeItem(exObj.getGuid())
+                        SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(player, exObj.getGuid())
                     } else
                     //Se  el poss?de no
                     {
@@ -8603,18 +8678,18 @@ class GameClient {
                             for (stat in stats) {
                                 var `val` = java.util.regex.Pattern.compile("#").split(stat)
                                 var modifi =(`val`[0].toInt(16)).toString()+ ";" + `val`[1].toInt(16) + ";0"
-                                SocketManager.SEND_SB_SPELL_BOOST(this.player!!, modifi)
-                                this.player!!.removeObjectClassSpell(`val`[1].toInt(16))
+                                SocketManager.SEND_SB_SPELL_BOOST(player, modifi)
+                                player.removeObjectClassSpell(`val`[1].toInt(16))
                             }
 
                         }
-                        SocketManager.GAME_SEND_OBJET_MOVE_PACKET(this.player!!, exObj)
+                        SocketManager.GAME_SEND_OBJET_MOVE_PACKET(player, exObj)
                     }
-                    if ((this.player!!.getObjetByPos(Constant.ITEM_POS_ARME))== null)
+                    if ((player.getObjetByPos(Constant.ITEM_POS_ARME))== null)
                         SocketManager.GAME_SEND_OT_PACKET(this, -1)
                     //Si objeto de panoplia
                     if (exObj.getTemplate().getPanoId() > 0)
-                        SocketManager.GAME_SEND_OS_PACKET(this.player!!, exObj.getTemplate().getPanoId())
+                        SocketManager.GAME_SEND_OS_PACKET(player, exObj.getTemplate().getPanoId())
                 }
 
                 // El reemplazo debe terminar la acción demandee en equipant el nouvel objeto
@@ -8622,7 +8697,7 @@ class GameClient {
                 {
                     var obj2: GameObject? = null
                     //Se a un objeto similar
-                    if (position == Constant.ITEM_POS_NO_EQUIPED && (this.player!!.getSimilarInventoryItem(`object`, `object`.getGuid()).also { obj2 = it }) != null) {
+                    if (position == Constant.ITEM_POS_NO_EQUIPED && (player.getSimilarInventoryItem(`object`, `object`.getGuid()).also { obj2 = it }) != null) {
                         if (quantity > `object`.getQuantity())
                             quantity = `object`.getQuantity()
                         obj2!!.setQuantity(obj2!!.getQuantity() + quantity)
@@ -8644,7 +8719,7 @@ class GameClient {
                         if (`object`.getPosition() > Constant.ITEM_POS_DRAGODINDE) {
                             var oldPos = `object`.getPosition()
                             `object`.setPosition(position)
-                            SocketManager.GAME_SEND_OBJET_MOVE_PACKET(this.player!!, `object`)
+                            SocketManager.GAME_SEND_OBJET_MOVE_PACKET(player, `object`)
                             if (`object`.getQuantity() > 1) {
                                 if (quantity > `object`.getQuantity())
                                     quantity = `object`.getQuantity()
@@ -8653,24 +8728,24 @@ class GameClient {
                                             - quantity)
                                     newItem.setPosition(oldPos)
                                     `object`.setQuantity(quantity)
-                                    SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player!!, `object`)
-                                    if (this.player!!.addObjet(newItem, false))
+                                    SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, `object`)
+                                    if (player.addObjet(newItem, false))
                                         World.world.addGameObject(newItem, true)
                                 }
                             }
                         } else {
                             `object`.setPosition(position)
-                            SocketManager.GAME_SEND_OBJET_MOVE_PACKET(this.player!!, `object`)
+                            SocketManager.GAME_SEND_OBJET_MOVE_PACKET(player, `object`)
                             if (`object`.getQuantity() > 1) {
                                 if (quantity > `object`.getQuantity())
                                     quantity = `object`.getQuantity()
                                 if (`object`.getQuantity() - quantity > 0) {//Si queda
                                     var newItemQua = `object`.getQuantity() - quantity
                                     var newItem = GameObject.getCloneObjet(`object`, newItemQua)
-                                    if (this.player!!.addObjet(newItem, false))
+                                    if (player.addObjet(newItem, false))
                                         World.world.addGameObject(newItem, true)
                                     `object`.setQuantity(quantity)
-                                    SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player!!, `object`)
+                                    SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(player, `object`)
                                 }
                             }
                         }
@@ -8681,94 +8756,94 @@ class GameClient {
                     //Incarnation
                     {
                         9544 -> {
-                            this.player!!.setFullMorph(1, false, false)
+                            player.setFullMorph(1, false, false)
                         }
                         9545 -> {
-                            this.player!!.setFullMorph(5, false, false)
+                            player.setFullMorph(5, false, false)
                         }
                         9546 -> {
-                            this.player!!.setFullMorph(4, false, false)
+                            player.setFullMorph(4, false, false)
                         }
                         9547 -> {
-                            this.player!!.setFullMorph(3, false, false)
+                            player.setFullMorph(3, false, false)
                         }
                         9548 -> {
-                            this.player!!.setFullMorph(2, false, false)
+                            player.setFullMorph(2, false, false)
                         }
                         10125 -> {
-                            this.player!!.setFullMorph(7, false, false)
+                            player.setFullMorph(7, false, false)
                         }
                         10126 -> {
-                            this.player!!.setFullMorph(6, false, false)
+                            player.setFullMorph(6, false, false)
                         }
                         10127 -> {
-                            this.player!!.setFullMorph(8, false, false)
+                            player.setFullMorph(8, false, false)
                         }
                         10133 -> {
-                            this.player!!.setFullMorph(9, false, false)
+                            player.setFullMorph(9, false, false)
                         }
                     }
                 } else {// Tourmenteur ; on d?morphe
                     if (Constant.isIncarnationWeapon(`object`.getTemplate().getId()))
-                        this.player!!.unsetFullMorph()
+                        player.unsetFullMorph()
                 }
 
                 if (`object`.getTemplate().getId() == 2157) {
                     if (position == Constant.ITEM_POS_COIFFE){
-                        this.player!!.setGfxId(if (this.player!!.getSexe() == 1) 8009 else 8006)
-                        SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.player!!.getCurMap(), (this.player!!.getId()).toLong())
-                        SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(this.player!!.getCurMap(), this.player!!)
-                        SocketManager.GAME_SEND_MESSAGE(this.player!!, "Has sido transformado en mercenario.")
+                        player.setGfxId(if (player.getSexe() == 1) 8009 else 8006)
+                        SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(player.getCurMap(), (player.getId()).toLong())
+                        SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(player.getCurMap(), player)
+                        SocketManager.GAME_SEND_MESSAGE(player, "Has sido transformado en mercenario.")
                     } else if (position == Constant.ITEM_POS_NO_EQUIPED){
-                        this.player!!.setGfxId(ModernClassRegistry.getPlayerGfxId(this.player!!.getClasse(), this.player!!.getSexe()))
-                        SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.player!!.getCurMap(), (this.player!!.getId()).toLong())
-                        SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(this.player!!.getCurMap(), this.player!!)
-                        SocketManager.GAME_SEND_MESSAGE(this.player!!, "Ya no eres mercenario.")
+                        player.setGfxId(ModernClassRegistry.getPlayerGfxId(player.getClasse(), player.getSexe()))
+                        SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(player.getCurMap(), (player.getId()).toLong())
+                        SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(player.getCurMap(), player)
+                        SocketManager.GAME_SEND_MESSAGE(player, "Ya no eres mercenario.")
                     }
                 }
-                if (`object`.getTemplate().getId() != 2157 && this.player!!.isMorphMercenaire() && position == Constant.ITEM_POS_COIFFE) {
-                    this.player!!.setGfxId(ModernClassRegistry.getPlayerGfxId(this.player!!.getClasse(), this.player!!.getSexe()))
-                    SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.player!!.getCurMap(), (this.player!!.getId()).toLong())
-                    SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(this.player!!.getCurMap(), this.player!!)
-                    SocketManager.GAME_SEND_MESSAGE(this.player!!, "Ya no eres mercenario.")
+                if (`object`.getTemplate().getId() != 2157 && player.isMorphMercenaire() && position == Constant.ITEM_POS_COIFFE) {
+                    player.setGfxId(ModernClassRegistry.getPlayerGfxId(player.getClasse(), player.getSexe()))
+                    SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(player.getCurMap(), (player.getId()).toLong())
+                    SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(player.getCurMap(), player)
+                    SocketManager.GAME_SEND_MESSAGE(player, "Ya no eres mercenario.")
                 }
 
-                this.player!!.refreshStats()
-                SocketManager.GAME_SEND_STATS_PACKET(this.player!!)
-                if (this.player!!.getParty() != null)
-                    SocketManager.GAME_SEND_PM_MOD_PACKET_TO_GROUP(this.player!!.getParty()!!, this.player!!)
+                player.refreshStats()
+                SocketManager.GAME_SEND_STATS_PACKET(player)
+                if (player.getParty() != null)
+                    SocketManager.GAME_SEND_PM_MOD_PACKET_TO_GROUP(player.getParty()!!, player)
                 if (position == Constant.ITEM_POS_ARME || position == Constant.ITEM_POS_COIFFE || position == Constant.ITEM_POS_FAMILIER || position == Constant.ITEM_POS_CAPE || position == Constant.ITEM_POS_BOUCLIER || position == Constant.ITEM_POS_NO_EQUIPED)
-                    SocketManager.GAME_SEND_ON_EQUIP_ITEM(this.player!!.getCurMap(), this.player!!)
+                    SocketManager.GAME_SEND_ON_EQUIP_ITEM(player.getCurMap(), player)
                 //Si mascota
-                if (position == Constant.ITEM_POS_FAMILIER && this.player!!.isOnMount())
-                    this.player!!.toogleOnMount()
+                if (position == Constant.ITEM_POS_FAMILIER && player.isOnMount())
+                    player.toogleOnMount()
                 //Verif para los thisils de m?tier
-                if (position == Constant.ITEM_POS_NO_EQUIPED && this.player!!.getObjetByPos(Constant.ITEM_POS_ARME) == null)
+                if (position == Constant.ITEM_POS_NO_EQUIPED && player.getObjetByPos(Constant.ITEM_POS_ARME) == null)
                     SocketManager.GAME_SEND_OT_PACKET(this, -1)
-                if (position == Constant.ITEM_POS_ARME && this.player!!.getObjetByPos(Constant.ITEM_POS_ARME) != null)
-                    this.player!!.getMetiers().entries.stream().filter { e -> e.value.template.isValidTool(this.player!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().id) }.forEach { e -> SocketManager.GAME_SEND_OT_PACKET(this, e.value.template.id) }
+                if (position == Constant.ITEM_POS_ARME && player.getObjetByPos(Constant.ITEM_POS_ARME) != null)
+                    player.getMetiers().entries.stream().filter { e -> e.value.template.isValidTool(this.player!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().id) }.forEach { e -> SocketManager.GAME_SEND_OT_PACKET(this, e.value.template.id) }
                 //Si objet de panoplie!!
                 if (`object`.getTemplate().getPanoId() > 0)
-                    SocketManager.GAME_SEND_OS_PACKET(this.player!!, `object`.getTemplate().getPanoId())
-                if (this.player!!.getFight() != null)
-                    SocketManager.GAME_SEND_ON_EQUIP_ITEM_FIGHT(this.player!!, this.player!!.getFight().getFighterByPerso(this.player!!)!!, this.player!!.getFight())
+                    SocketManager.GAME_SEND_OS_PACKET(player, `object`.getTemplate().getPanoId())
+                if (player.getFight() != null)
+                    SocketManager.GAME_SEND_ON_EQUIP_ITEM_FIGHT(player, player.getFight().getFighterByPerso(player)!!, player.getFight())
             }
 
             // Arranque crafteo secure muestra/oculta
             if (position == Constant.ITEM_POS_ARME || (position == Constant.ITEM_POS_NO_EQUIPED && `object`.getTemplate().getPACost() > 0)) {
-                this.player!!.refreshCraftSecure(true)
+                player.refreshCraftSecure(true)
             }
             // Fin crafteo secure muestra/oculta
-            if(this.player!!.getFight() != null) {
-                var target = (this.player!!.getFight().getFighterByPerso(this.player!!))!!
-                this.player!!.getFight().getFighters(7).stream().filter { fighter -> fighter != null && fighter.getPlayer() != null }.forEach { fighter -> fighter.getPlayer()!!.send(this.player!!.getCurMap().getFighterGMPacket(this.player!!)) }
-                target.setPdv(this.player!!.getCurPdv())
-                target.setPdvMax(this.player!!.getMaxPdv())
-                SocketManager.GAME_SEND_STATS_PACKET(this.player!!)
+            if(player.getFight() != null) {
+                var target = (player.getFight().getFighterByPerso(player))!!
+                player.getFight().getFighters(7).stream().filter { fighter -> fighter != null && fighter.getPlayer() != null }.forEach { fighter -> fighter.getPlayer()!!.send(this.player!!.getCurMap().getFighterGMPacket(this.player!!)) }
+                target.setPdv(player.getCurPdv())
+                target.setPdvMax(player.getMaxPdv())
+                SocketManager.GAME_SEND_STATS_PACKET(player)
             }
 
-            this.player!!.verifEquiped()
-            Database.getStatics().playerData.update(this.player!!)
+            player.verifEquiped()
+            Database.getStatics().playerData.update(player)
         } catch (e: Exception) {
             e.printStackTrace()
             SocketManager.GAME_SEND_DELETE_OBJECT_FAILED_PACKET(this)
@@ -8793,7 +8868,8 @@ class GameClient {
             return
         }
 
-        if(!player!!.isOnline())
+        val player = this.player!!
+        if(!player.isOnline())
             return
 
         var guid = -1L
@@ -8816,13 +8892,13 @@ class GameClient {
 
             var toSend = World.world.getGameObject(guid)
             var receiver = World.world.getPlayer(targetGuid)
-            if(!this.player!!.getParty()!!.getPlayers().contains(receiver)){
-                this.player!!.sendMessage(receiver!!.getName()+ " no forma parte de tu grupo")
+            if(!player.getParty()!!.getPlayers().contains(receiver)){
+                player.sendMessage(receiver!!.getName()+ " no forma parte de tu grupo")
                 return
             }
 
-            if(!player!!.getAccount().currentIp.toString().equals(receiver!!.getAccount().currentIp.toString(), ignoreCase = true)){
-                this.player!!.sendMessage(receiver.getName()+ " no está conectado con la misma IP")
+            if(!player.getAccount().currentIp.toString().equals(receiver!!.getAccount().currentIp.toString(), ignoreCase = true)){
+                player.sendMessage(receiver.getName()+ " no está conectado con la misma IP")
                 return
             }
 
@@ -8836,7 +8912,7 @@ class GameClient {
                 return
             }
 
-            SocketManager.GAME_SEND_Im_PACKET(player!!, "022;" + quantity + "~" + toSend.getTemplate().getId())
+            SocketManager.GAME_SEND_Im_PACKET(player, "022;" + quantity + "~" + toSend.getTemplate().getId())
             if(receiver != null && receiver.isOnline())
                 SocketManager.GAME_SEND_Im_PACKET(receiver, "021;" + quantity + "~" + toSend.getTemplate().getId())
         } catch (e: Exception) {
@@ -8899,31 +8975,32 @@ class GameClient {
             return
         if (target != null && target.isAway())
             return
-        var obj = this.player!!.getItems()[guid]
+        val player = this.player!!
+        var obj = player.getItems()[guid]
         if (obj == null)
             return
         var T = obj.getTemplate()
-        if (T.getLevel() > this.player!!.getLevel() || (!obj.getTemplate().getConditions().equals("", ignoreCase = true) && !common.ConditionParser.validConditions(this.player, obj.getTemplate().getConditions()))) {
+        if (T.getLevel() > player.getLevel() || (!obj.getTemplate().getConditions().equals("", ignoreCase = true) && !common.ConditionParser.validConditions(this.player, obj.getTemplate().getConditions()))) {
             SocketManager.GAME_SEND_Im_PACKET(this.player!!, "119|43")
             return
         }
 
-        if(feature.frigost.quests.FrigostQuestRuntime.useCompanion(this.player!!,obj,target,quantity))return
-        if (feature.frigost.quests.QuestCosmetics.use(this.player!!, obj, target, quantity)) return
+        if(feature.frigost.quests.FrigostQuestRuntime.useCompanion(player,obj,target,quantity))return
+        if (feature.frigost.quests.QuestCosmetics.use(player, obj, target, quantity)) return
         if(feature.frigost.quests.QuestBooks.use(this.player,obj,target))return
         if(feature.frigost.quests.QuestFoods.use(this.player,obj,target,cellID,quantity))return
         if(feature.frigost.quests.QuestTravels.use(this.player,obj,target,quantity))return
-        T.applyAction(this.player!!, target, guid, (cellID).toShort(),quantity)
+        T.applyAction(player, target, guid, (cellID).toShort(),quantity)
         if (T.getType() == Constant.ITEM_TYPE_PAIN || T.getType() == Constant.ITEM_TYPE_VIANDE_COMESTIBLE) {
             if (target != null)
                 SocketManager.GAME_SEND_eUK_PACKET_TO_MAP(target.getCurMap(), (target.getId()).toLong(), 17)
             else
-                SocketManager.GAME_SEND_eUK_PACKET_TO_MAP(this.player!!.getCurMap(), (this.player!!.getId()).toLong(), 17)
+                SocketManager.GAME_SEND_eUK_PACKET_TO_MAP(player.getCurMap(), (player.getId()).toLong(), 17)
         } else if (T.getType() == Constant.ITEM_TYPE_BIERE) {
             if (target != null)
                 SocketManager.GAME_SEND_eUK_PACKET_TO_MAP(target.getCurMap(), (target.getId()).toLong(), 18)
             else
-                SocketManager.GAME_SEND_eUK_PACKET_TO_MAP(this.player!!.getCurMap(), (this.player!!.getId()).toLong(), 18)
+                SocketManager.GAME_SEND_eUK_PACKET_TO_MAP(player.getCurMap(), (player.getId()).toLong(), 18)
         }
     }
 
@@ -8939,7 +9016,8 @@ class GameClient {
         }
         if ((guid == -1L) || (!this.player!!.hasItemGuid(guid)))
             return
-        var obj = this.player!!.getItems()[guid]
+        val player = this.player!!
+        var obj = player.getItems()[guid]
         var idOBVI = Database.getStatics().obvejivanData.getAndDelete((obj)!!, true)
         if (idOBVI == -1) {
             when ((obj.getTemplate().getType()).toInt()) {
@@ -8956,7 +9034,7 @@ class GameClient {
                     idOBVI = 9233
                 }
                 else -> {
-                    SocketManager.GAME_SEND_MESSAGE(this.player!!, "Error de obvijevan número: 4. Avisanos si el problema es grave.", "000000")
+                    SocketManager.GAME_SEND_MESSAGE(player, "Error de obvijevan número: 4. Avisanos si el problema es grave.", "000000")
                     return
                 }
             }
@@ -8965,17 +9043,17 @@ class GameClient {
         var obV = t.createNewItem(1, true,0)
         var obviStats = obj.getObvijevanStatsOnly()
         if (obviStats.equals("")) {
-            SocketManager.GAME_SEND_MESSAGE(this.player!!, "Error de obvijevan número: 3. Avisanos si el problema es grave.", "000000")
+            SocketManager.GAME_SEND_MESSAGE(player, "Error de obvijevan número: 3. Avisanos si el problema es grave.", "000000")
             return
         }
         obV!!.clearStats()
         obV.refreshStatsObjet(obviStats)
-        if (this.player!!.addObjet(obV, true))
+        if (player.addObjet(obV, true))
             World.world.addGameObject(obV, true)
         obj.removeAllObvijevanStats()
-        SocketManager.send(this.player!!, obj.obvijevanOCO_Packet(pos))
-        SocketManager.GAME_SEND_ON_EQUIP_ITEM(this.player!!.getCurMap(), this.player!!)
-        Database.getStatics().playerData.update(this.player!!)
+        SocketManager.send(player, obj.obvijevanOCO_Packet(pos))
+        SocketManager.GAME_SEND_ON_EQUIP_ITEM(player.getCurMap(), player)
+        Database.getStatics().playerData.update(player)
     }
 
     private fun feedObvi(packet: String) {
@@ -8995,26 +9073,27 @@ class GameClient {
             return
         }
 
-        var obj = this.player!!.getItems()[guid]
-        var objVictime = this.player!!.getItems().get(victime)
+        val player = this.player!!
+        var obj = player.getItems()[guid]
+        var objVictime = player.getItems().get(victime)
         if (obj == null || objVictime == null) {
             return
         }
 
         // La nourriture no es consommée que después validación effective de la progression.
         if (!obj.obvijevanNourir(objVictime)) {
-            SocketManager.GAME_SEND_MESSAGE(this.player!!, "Este objeto no puede hacer progresar a este objeto vivo.")
+            SocketManager.GAME_SEND_MESSAGE(player, "Este objeto no puede hacer progresar a este objeto vivo.")
             return
         }
 
         var oldQuantity = objVictime.getQuantity()
-        this.player!!.removeItem(objVictime.getGuid(), 1, true, true)
+        player.removeItem(objVictime.getGuid(), 1, true, true)
         if (oldQuantity <= 1){
             Database.getStatics().objectData.delete(objVictime.getGuid())
         }
 
-        SocketManager.send(this.player!!, obj.obvijevanOCO_Packet(pos))
-        Database.getStatics().playerData.update(this.player!!)
+        SocketManager.send(player, obj.obvijevanOCO_Packet(pos))
+        Database.getStatics().playerData.update(player)
     }
 
     private fun setSkinObvi(packet: String) {
@@ -9038,9 +9117,10 @@ class GameClient {
             return
         obj.setObvijevanLook(`val`)
         obj.obvijevanChangeStat(972, `val`)
-        SocketManager.send(this.player!!, obj.obvijevanOCO_Packet(pos))
+        val player = this.player!!
+        SocketManager.send(player, obj.obvijevanOCO_Packet(pos))
         if (pos != -1)
-            SocketManager.GAME_SEND_ON_EQUIP_ITEM(this.player!!.getCurMap(), this.player!!)
+            SocketManager.GAME_SEND_ON_EQUIP_ITEM(player.getCurMap(), player)
     }
 
     /** Fin Objeto Paquete **/
@@ -9455,8 +9535,9 @@ class GameClient {
                 xp = 0
             if (xp > 90)
                 xp = 90
-            this.player!!.setMountGiveXp(xp)
-            SocketManager.GAME_SEND_Rx_PACKET(this.player!!)
+            val player = this.player!!
+            player.setMountGiveXp(xp)
+            SocketManager.GAME_SEND_Rx_PACKET(player)
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -9557,9 +9638,10 @@ class GameClient {
     private fun boostSpell(packet: String) {
         try {
             var id = (packet.substring(2)).toInt()
-            if (this.player!!.boostSpell(id)) {
-                SocketManager.GAME_SEND_SPELL_UPGRADE_SUCCED(this, id, this.player!!.getSortStatBySortIfHas(id)!!.level)
-                SocketManager.GAME_SEND_STATS_PACKET(this.player!!)
+            val player = this.player!!
+            if (player.boostSpell(id)) {
+                SocketManager.GAME_SEND_SPELL_UPGRADE_SUCCED(this, id, player.getSortStatBySortIfHas(id)!!.level)
+                SocketManager.GAME_SEND_STATS_PACKET(player)
             } else {
                 SocketManager.GAME_SEND_SPELL_UPGRADE_FAILED(this)
             }
@@ -9633,11 +9715,12 @@ class GameClient {
             }
 
             var place = World.world.getCryptManager().getHashedValueByInt(position)
-            this.player!!.remove_SpellPlace(place)
+            val player = this.player!!
+            player.remove_SpellPlace(place)
             // SR borra immédiatement la casilla pedida. SL garantiza que la barra
             // y la collection de hechizos repartent del mismo estado persistant.
             this.send("SR" + position)
-            SocketManager.GAME_SEND_SPELL_LIST(this.player!!)
+            SocketManager.GAME_SEND_SPELL_LIST(player)
         } catch (e: Exception) {
             e.printStackTrace()
             SocketManager.GAME_SEND_BN(this)
@@ -9823,15 +9906,16 @@ class GameClient {
     private fun distPecheur(): Boolean {
         try {
             var packet = actions.get(-1)!!.packet!!.substring(5)
-            var SM = this.player!!.getMetierBySkill(java.util.regex.Pattern.compile(";").split(packet)[1].toInt())
+            val player = this.player!!
+            var SM = player.getMetierBySkill(java.util.regex.Pattern.compile(";").split(packet)[1].toInt())
             if (SM == null)
                 return false
             if (SM.template == null)
                 return false
             if (SM.template.id != 36)
                 return false
-            var dis = PathFinding.getDistanceBetween(this.player!!.getCurMap(), java.util.regex.Pattern.compile(";").split(packet)[0].toInt(), this.player!!.getCurCell()!!.getId())
-            var dist = JobConstant.getDistCanne(this.player!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId())
+            var dis = PathFinding.getDistanceBetween(player.getCurMap(), java.util.regex.Pattern.compile(";").split(packet)[0].toInt(), player.getCurCell()!!.getId())
+            var dist = JobConstant.getDistCanne(player.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId())
             if (dis <= dist)
                 return true
         } catch (e: Exception) {
@@ -9928,16 +10012,18 @@ class GameClient {
                 var spell = `val`[1].toInt(16)
                 var modif = `val`[3].toInt(16)
                 var modifi =(effect).toString()+ ";" + spell + ";" + modif
-                SocketManager.SEND_SB_SPELL_BOOST((this.player)!!, modifi)
-                this.player!!.addItemClasseSpell(spell, effect, modif)
+                val player = this.player!!
+                SocketManager.SEND_SB_SPELL_BOOST(player, modifi)
+                player.addItemClasseSpell(spell, effect, modif)
             }
         }
         else{
             for (stat in `object`.getSortStats()) {
                 var `val` = java.util.regex.Pattern.compile("#").split(stat)
                 var modifi =(`val`[0].toInt(16)).toString()+ ";" + `val`[1].toInt(16) + ";0"
-                SocketManager.SEND_SB_SPELL_BOOST((this.player)!!, modifi)
-                this.player!!.removeItemClasseSpell(`val`[1].toInt(16))
+                val player = this.player!!
+                SocketManager.SEND_SB_SPELL_BOOST(player, modifi)
+                player.removeItemClasseSpell(`val`[1].toInt(16))
             }
         }
     }

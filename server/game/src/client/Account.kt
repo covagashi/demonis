@@ -460,7 +460,8 @@ class Account(guid: Int, name: String, pseudo: String,
             return false
 
 
-        if ((this.currentPlayer!!.getExchangeAction().value as Int) >= 0)
+        val currentPlayer = this.currentPlayer!!
+        if ((currentPlayer.getExchangeAction().value as Int) >= 0)
             return false
 
         //int hdvID = Math.abs((Integer) this.currentPlayer.getExchangeAction().getValue());//Récupére l'ID de l'HDV
@@ -468,7 +469,7 @@ class Account(guid: Int, name: String, pseudo: String,
         if (Config.INSTANCE.HDV_GLOBAL) {
             hdvID = World.world.getHdv(-1)?.hdvId ?: -1
         } else {
-            hdvID = World.world.getHdv(this.currentPlayer!!.getCurMap().getId().toInt())?.hdvId ?: -1
+            hdvID = World.world.getHdv(currentPlayer.getCurMap().getId().toInt())?.hdvId ?: -1
         }
 
         var entry: HdvEntry? = null
@@ -495,24 +496,25 @@ class Account(guid: Int, name: String, pseudo: String,
         this.hdvsItems!![hdvID]!!.remove(entry)//Quita el objeto de la lista de objetos a vender del cuenta
         val obj = entry.gameObject
 
-        if (this.currentPlayer!!.addObjetSimiler(obj!!, true, -1)) {
+        if (currentPlayer.addObjetSimiler(obj!!, true, -1)) {
             World.world.removeGameObject(obj.guid) // Se elimina el id porque fusionné con aquellos ya presente
         } else {
-            this.currentPlayer!!.addObjet(obj)       // Se añade el objeto al jugador
+            currentPlayer.addObjet(obj)       // Se añade el objeto al jugador
         }
         Database.getDynamics().hdvObjectData.delete(entry.gameObject!!.guid)
         World.world.getHdv(hdvID)?.delEntry(entry)//Quita el objeto de el HDV
 
-        Database.getStatics().playerData.update(this.currentPlayer!!)
+        Database.getStatics().playerData.update(currentPlayer)
         return true
     }
 
     fun getHdvEntries(id: Int): Array<HdvEntry?> {
-        if (this.hdvsItems!![id] == null) return arrayOfNulls(1)
-        val entries = arrayOfNulls<HdvEntry>(this.hdvsItems!![id]!!.size)
+        val hdvsItems = this.hdvsItems!!
+        if (hdvsItems[id] == null) return arrayOfNulls(1)
+        val entries = arrayOfNulls<HdvEntry>(hdvsItems[id]!!.size)
 
-        for (i in this.hdvsItems!![id]!!.indices)
-            entries[i] = this.hdvsItems!![id]!![i]
+        for (i in hdvsItems[id]!!.indices)
+            entries[i] = hdvsItems[id]!![i]
         return entries
     }
 

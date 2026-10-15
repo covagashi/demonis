@@ -210,8 +210,9 @@ class EventManager private constructor(private val events: Array<Event?>) : Upda
             if (player.fight == null && player.isOnline && !player.isGhost && !player.doAction) {
                 player.setOldPosition()
                 player.blockMovement = true
-                player.teleport(this.current!!.getMap()!!.id, this.current!!.getEmptyCellForPlayer(player)!!.id)
-                SocketManager.GAME_SEND_eD_PACKET_TO_MAP(this.current!!.getMap()!!, player.id.toLong(), 4)
+                val current = this.current!!
+                player.teleport(current.getMap()!!.id, current.getEmptyCellForPlayer(player)!!.id)
+                SocketManager.GAME_SEND_eD_PACKET_TO_MAP(current.getMap()!!, player.id.toLong(), 4)
             } else {
                 ok = false
                 this.participants.remove(player)

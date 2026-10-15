@@ -83,10 +83,11 @@ class DeathMatch {
             return false
         }
         if (this.second == null) {
-            if (this.first!!.level > player.level) {
-                return this.first!!.level - player.level < 15
+            val first = this.first!!
+            if (first.level > player.level) {
+                return first.level - player.level < 15
             } else {
-                return player.level - this.first!!.level < 15
+                return player.level - first.level < 15
             }
         }
         return false

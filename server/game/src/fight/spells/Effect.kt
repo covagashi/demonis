@@ -293,8 +293,9 @@ open class Effect {
         // Caso particuliers si la objetivo a de efectos específico (tipo sacrificio)
         if (ArrayUtils.contains(EffectConstant.IS_DIRECTDAMMAGE_EFFECT, this.effectID) && this.turn == 0) {
             // Se debuff invisibilité Si es un hechizo de dégat direct
-            if (caster!!.isHide())
-                caster!!.unHide(this.spellID)
+            val caster = this.caster!!
+            if (caster.isHide())
+                caster.unHide(this.spellID)
             // Se gestiona los caso específico de protección de target
             target = getRealTargetSwitchBuff(fight, target)
 
@@ -568,15 +569,16 @@ open class Effect {
     // Teleportation
     private fun applyEffect_4(fight: Fight) { // Teleportation
         if (feature.modernclass.combat.ModernMovementPolicy.immovable(caster)) return
-        if (cell!!.isWalkable(true) && !fight.isOccuped(cell!!.getId()))//Si la casilla es toma, vaviterse que los jugadores se montent encima *-*
+        val cell = this.cell!!
+        if (cell.isWalkable(true) && !fight.isOccuped(cell.getId()))//Si la casilla es toma, vaviterse que los jugadores se montent encima *-*
         {
             val fromCellId = caster!!.cell!!.getId()
             caster!!.cell!!.getFighters().clear()
             caster!!.setCell(cell)
             caster!!.cell!!.addFighter(caster!!)
-            this.sendClientAction(fight, caster!!.id, caster!!.id, cell!!.getId(), this.effectID)
+            this.sendClientAction(fight, caster!!.id, caster!!.id, cell.getId(), this.effectID)
             FrigostRuntime.INSTANCE.onForcedMoveResolved(
-                    fight, caster!!, caster!!, fromCellId, cell!!.getId(), this.effectID, spellID)
+                    fight, caster!!, caster!!, fromCellId, cell.getId(), this.effectID, spellID)
             this.checkTraps(fight, caster, 1200.toShort())
         } else {
             GameServer.a("Casilla ya ocupada")
@@ -860,15 +862,16 @@ open class Effect {
 
         //se aplica los estados
         target.setState(EffectConstant.ETAT_PORTE, 1)
-        caster!!.setState(EffectConstant.ETAT_PORTEUR, 1)
+        val caster = this.caster!!
+        caster.setState(EffectConstant.ETAT_PORTEUR, 1)
         //se vincula los 2 Luchador
         target.setHoldedBy(caster)
-        caster!!.isHolding = target
+        caster.isHolding = target
 
         //Se envían los paquetes
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 50, caster!!.id.toString() + "", "" + target.id, this.effectID)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 50, caster.id.toString() + "", "" + target.id, this.effectID)
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 950, target.id.toString() + "", target.id.toString() + "," + EffectConstant.ETAT_PORTE + ",1")
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 950, caster!!.id.toString() + "", caster!!.id.toString() + "," + EffectConstant.ETAT_PORTEUR + ",1")
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 950, caster.id.toString() + "", caster.id.toString() + "," + EffectConstant.ETAT_PORTEUR + ",1")
         TimerWaiter.addNext(Runnable { fight.setCurAction("") }, 1500L, TimeUnit.MILLISECONDS)
     }
 
@@ -877,7 +880,8 @@ open class Effect {
         //Si casilla no libre
         val cell = this.cell ?: return
         if (!cell.isWalkable(true) || cell.getFighters().size > 0) return
-        val target = caster!!.isHolding ?: return
+        val caster = this.caster!!
+        val target = caster.isHolding ?: return
         val fromCellId = target.cell!!.getId()
 
         //se añade el llevado a su casilla
@@ -885,18 +889,18 @@ open class Effect {
         target.cell!!.addFighter(target)
 
         //se quita los estados
-        target.setState(EffectConstant.ETAT_PORTE, 0, caster!!.id) //infinite duration
-        caster!!.setState(EffectConstant.ETAT_PORTEUR, 0, caster!!.id) //infinite duration
+        target.setState(EffectConstant.ETAT_PORTE, 0, caster.id) //infinite duration
+        caster.setState(EffectConstant.ETAT_PORTEUR, 0, caster.id) //infinite duration
 
         //se dado-vincula los 2 Luchador
         target.setHoldedBy(null)
-        caster!!.setIsHolding(null)
+        caster.setIsHolding(null)
 
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 51, caster!!.id.toString() + "", cell.getId().toString() + "")
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 51, caster.id.toString() + "", cell.getId().toString() + "")
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 950, target.id.toString() + "", target.id.toString() + "," + EffectConstant.ETAT_PORTE + ",0")
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 950, caster!!.id.toString() + "", caster!!.id.toString() + "," + EffectConstant.ETAT_PORTEUR + ",0")
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 950, caster.id.toString() + "", caster.id.toString() + "," + EffectConstant.ETAT_PORTEUR + ",0")
         FrigostRuntime.INSTANCE.onForcedMoveResolved(
-                fight, caster!!, target, fromCellId, target.cell!!.getId(), this.effectID, spellID)
+                fight, caster, target, fromCellId, target.cell!!.getId(), this.effectID, spellID)
 
         this.checkTraps(fight, target, 500.toShort())
     }
@@ -1474,7 +1478,8 @@ open class Effect {
     // Vuelo de kamas eso no existe en buff
     private fun applyEffect_130(fight: Fight, target: Fighter, dmge: Int) {
         val kamas = Formulas.getAlteredJet(dmge, args2, target, caster!!)
-        if (caster!!.player == null) return
+        val caster = this.caster!!
+        if (caster.player == null) return
 
         if (target.player != null) {
             target.player!!.addKamas(-kamas.toLong())
@@ -1490,8 +1495,8 @@ open class Effect {
             }
         }
 
-        caster!!.player!!.addKamas(kamas.toLong())
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 130, caster!!.id.toString() + "", kamas.toString() + "", this.effectID)
+        caster.player!!.addKamas(kamas.toLong())
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 130, caster.id.toString() + "", kamas.toString() + "", this.effectID)
     }
 
     // Veneno : X Pdv  por PA
@@ -1675,28 +1680,29 @@ open class Effect {
         MG.setInFightID(fight.nextLowerFighterGuid)
 
         var F: Fighter
-        if (caster!!.player != null) {
+        val caster = this.caster!!
+        if (caster.player != null) {
             var leadercontrolinvo = false
-            if (caster!!.player!!.slaveLeader != null) {
-                if (fight.isInFight(caster!!.player!!.slaveLeader!!)) {
-                    leadercontrolinvo = caster!!.player!!.slaveLeader!!.controleinvo
+            if (caster.player!!.slaveLeader != null) {
+                if (fight.isInFight(caster.player!!.slaveLeader!!)) {
+                    leadercontrolinvo = caster.player!!.slaveLeader!!.controleinvo
                 }
             }
-            if ((caster!!.player!!.controleinvo || leadercontrolinvo) && id != 285 && id != 262) {
-                val mobControlable = Player.createInvoControlable(caster!!.fight!!.getSigIDFighter(), MG, caster!!)
+            if ((caster.player!!.controleinvo || leadercontrolinvo) && id != 285 && id != 262) {
+                val mobControlable = Player.createInvoControlable(caster.fight!!.getSigIDFighter(), MG, caster)
                 F = Fighter(fight, mobControlable)
                 F.setControllable(true)
-                F.team = caster!!.team
-                caster!!.player!!.addCompagnon(F.player!!)
+                F.team = caster.team
+                caster.player!!.addCompagnon(F.player!!)
                 mobControlable.fight = fight
             } else {
-                MG.modifStatByInvocator(caster!!)
+                MG.modifStatByInvocator(caster)
                 F = Fighter(fight, MG)
-                F.team = caster!!.team
+                F.team = caster.team
             }
         } else {
             F = Fighter(fight, MG)
-            F.team = caster!!.team
+            F.team = caster.team
         }
 
         F.setInvocator(caster)
@@ -1704,13 +1710,13 @@ open class Effect {
         F.cell = fight.getMap().getCase(cell)!!
         F.fullPdv()
         fight.getOrderPlaying().add((fight.getOrderPlaying().indexOf(caster) + 1), F)
-        fight.addFighterInTeam(F, caster!!.team)
+        fight.addFighterInTeam(F, caster.team)
         val gm = F.getGmPacket('+', true).substring(3)
         val gtl = fight.getGTL()
         try {
-            if (this.caster!!.mob != null) {
+            if (caster.mob != null) {
                 Thread.sleep(1000)
-                if (fight.getdifficulty() > 1 && fight.getType() == Constant.FIGHT_TYPE_PVM && caster!!.team == 1) {
+                if (fight.getdifficulty() > 1 && fight.getType() == Constant.FIGHT_TYPE_PVM && caster.team == 1) {
                     F.buffMobByDiff(fight.getdifficulty() - 1)
                 }
             }
@@ -1718,10 +1724,10 @@ open class Effect {
             e.printStackTrace()
         }
 
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 181, caster!!.id.toString() + "", gm, this.effectID)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 999, caster!!.id.toString() + "", gtl, this.effectID)
-        caster!!.nbrInvoc++
-        FrigostRuntime.INSTANCE.onSummonCreated(fight, F, caster!!)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 181, caster.id.toString() + "", gm, this.effectID)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 999, caster.id.toString() + "", gtl, this.effectID)
+        caster.nbrInvoc++
+        FrigostRuntime.INSTANCE.onSummonCreated(fight, F, caster)
         feature.gladiatrool.GladiaFightRules.attachEnemy(fight, F)
 
         this.checkTraps(fight, F, 1200.toShort())
@@ -1752,21 +1758,22 @@ open class Effect {
         if (monster == -1 || level == -1 || mobGrade == null)
             return
 
-        if (this.caster!!.player != null)
-            mobGrade.modifStatByInvocator(this.caster!!)
+        val caster = this.caster!!
+        if (caster.player != null)
+            mobGrade.modifStatByInvocator(caster)
 
         val id = fight.nextLowerFighterGuid
         mobGrade.setInFightID(id)
 
         val fighter = Fighter(fight, mobGrade)
-        fighter.team = this.caster!!.team
+        fighter.team = caster.team
         fighter.setInvocator(this.caster)
 
         fight.getMap().getCase(this.cell!!.getId())!!.addFighter(fighter)
         fighter.cell = fight.getMap().getCase(this.cell!!.getId())!!
-        fight.addFighterInTeam(fighter, this.caster!!.team)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 181, this.caster!!.id.toString() + "", fighter.getGmPacket('+', true).substring(3), this.effectID)
-        FrigostRuntime.INSTANCE.onSummonCreated(fight, fighter, this.caster!!)
+        fight.addFighterInTeam(fighter, caster.team)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 181, caster.id.toString() + "", fighter.getGmPacket('+', true).substring(3), this.effectID)
+        FrigostRuntime.INSTANCE.onSummonCreated(fight, fighter, caster)
         feature.gladiatrool.GladiaFightRules.attachEnemy(fight, fighter)
     }
 
@@ -1777,8 +1784,9 @@ open class Effect {
                 target.unHide(spellID)
         }
         for (p in fight.getAllTrapsinAera(cell!!.getId(), this.areaEffect!!)) {
-            p.setIsUnHide(caster!!)
-            p.appear(caster!!)
+            val caster = this.caster!!
+            p.setIsUnHide(caster)
+            p.appear(caster)
         }
     }
 
@@ -1894,11 +1902,12 @@ open class Effect {
 
         val g = Trap(fight, caster!!, cell, size, TS!!, spellID, level.toByte(), args3)
         fight.getAllTraps().add(g)
-        val team = caster!!.team + 1
+        val caster = this.caster!!
+        val team = caster.team + 1
         var str = "GDZ+" + cell.getId() + ";" + size + ";" + args3
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, team, 999, caster!!.id.toString() + "", str, this.effectID)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, team, 999, caster.id.toString() + "", str, this.effectID)
         str = "GDC" + cell.getId() + ";Haaaaaaaaz3005;"
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, team, 999, caster!!.id.toString() + "", str, this.effectID)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, team, 999, caster.id.toString() + "", str, this.effectID)
     }
 
     // Añadido de una glifo
@@ -2331,7 +2340,8 @@ open class Effect {
         }
 
         // se aplica el boost
-        var pdom = this.caster!!.totalStats.getEffect(EffectConstant.STATS_ADD_PERDOM)
+        val caster = this.caster!!
+        var pdom = caster.totalStats.getEffect(EffectConstant.STATS_ADD_PERDOM)
         if (pdom < 0)
             pdom = 0
 
@@ -2353,7 +2363,7 @@ open class Effect {
 
         fighter.removePdv(fighter, dgt)
         dgt = -dgt
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 100, this.caster!!.id.toString() + "", fighter.id.toString() + "," + dgt)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 100, caster.id.toString() + "", fighter.id.toString() + "," + dgt)
 
         // Si la objetivo es muerta después de el efecto
         if (fighter.pdv <= 0 && !fighter.isDead()) {
@@ -2519,9 +2529,10 @@ open class Effect {
             return
         }
         val duration = Math.max(1, this.turn)
-        this.caster!!.addBuff(138, value, duration, value, -1, -1, true, this.spellID, this.caster, true)
-        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 138, this.caster!!.id.toString() + "",
-                this.caster!!.id.toString() + "," + value + "," + duration, 138)
+        val caster = this.caster!!
+        caster.addBuff(138, value, duration, value, -1, -1, true, this.spellID, this.caster, true)
+        SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 138, caster.id.toString() + "",
+                caster.id.toString() + "," + value + "," + duration, 138)
     }
 
     private fun sendClientDamage(fight: Fight, targetId: Int, value: Int) {

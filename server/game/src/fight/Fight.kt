@@ -4981,11 +4981,12 @@ class Fight {
             return packet.toString()
         } else if(this.deathMatch != null) {
             for (f in winners) {
-                this.deathMatch!!.finish(f.getPlayer()!!)
+                val deathMatch = this.deathMatch!!
+                deathMatch.finish(f.getPlayer()!!)
                 f.getPlayer()!!.setCurrentPositionToOldPosition()
                 packet.append("2;").append(f.getId()).append(";").append(f.getPacketsName()).append(";")
                         .append(f.getLvl()).append(";0;").append(if ((f.getPdv() == 0 || f.hasLeft())) 1 else 0)
-                        .append(";").append(f.xpString(";")).append(";0;;;").append(deathMatch!!.winObject!!.getTemplate().getId())
+                        .append(";").append(f.xpString(";")).append(";0;;;").append(deathMatch.winObject!!.getTemplate().getId())
                         .append("~").append(1).append(";").append(0).append("|")
             }
 
@@ -6613,11 +6614,12 @@ class Fight {
             this.curPlayer = this.orderPlaying!!.size - 1
         if (this.curPlayer < 0)
             this.curPlayer = 0
-        if (this.orderPlaying!!.size <= 0)
+        val orderPlaying = this.orderPlaying!!
+        if (orderPlaying.size <= 0)
             return null
         var current: Fighter? = null
         try {
-            current = this.orderPlaying!!.get(this.curPlayer)
+            current = orderPlaying.get(this.curPlayer)
         } catch (e: Exception) {
             e.printStackTrace()
             if (Logging.USE_LOG)
@@ -6629,9 +6631,10 @@ class Fight {
     fun getOrderPlayingSize(): Int {
         if (this.orderPlaying == null)
             return 0
-        if (this.orderPlaying!!.size <= 0)
+        val orderPlaying = this.orderPlaying!!
+        if (orderPlaying.size <= 0)
             return 0
-        return this.orderPlaying!!.size
+        return orderPlaying.size
     }
 
     fun haveFighterInOrdreJeu(f: Fighter): Boolean {

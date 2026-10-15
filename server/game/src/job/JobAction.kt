@@ -257,15 +257,16 @@ class JobAction {
             // rate.job scales experience, not the number of harvested resources.
             val qua = if (this.max > this.min) Formulas.getRandomValue(this.min, this.max) else this.min
 
-            if (SM!!.template.id == 36) {
+            val SM = this.SM!!
+            if (SM.template.id == 36) {
                 if (qua > 0)
-                    SM!!.addXp(player, (this.getXpWin() * Config.INSTANCE.RATE_JOB * World.world.getConquestBonusNew(player)).toLong())
+                    SM.addXp(player, (this.getXpWin() * Config.INSTANCE.RATE_JOB * World.world.getConquestBonusNew(player)).toLong())
             } else
-                SM!!.addXp(player, (this.getXpWin() * Config.INSTANCE.RATE_JOB * World.world.getConquestBonusNew(player)).toLong())
+                SM.addXp(player, (this.getXpWin() * Config.INSTANCE.RATE_JOB * World.world.getConquestBonusNew(player)).toLong())
 
             val tID = JobConstant.getObjectByJobSkill(this.id)
 
-            if (SM!!.template.id == 36 && qua > 0) {
+            if (SM.template.id == 36 && qua > 0) {
                 if (Formulas.getRandomValue(1, 1000) <= 2) {
                     val _tID = JobConstant.getPoissonRare(tID)
                     if (_tID != -1) {
@@ -882,7 +883,8 @@ class JobAction {
         }
 
         val sourceObject = resolvedIngredients[selection.objectId]
-        if (this.SM!!.get_lvl() < sourceObject!!.getTemplate().getLevel() / 2) {
+        val SM = this.SM!!
+        if (SM.get_lvl() < sourceObject!!.getTemplate().getLevel() / 2) {
             this.rejectMagingAttempt("Nivel de oficio insuficiente para mejorar este objeto.")
             return
         }
@@ -1190,7 +1192,7 @@ class JobAction {
             val rarity = 0 // V1 effective bounds below; old codes are Common
             val objTemplate = objectFm.getTemplate() // Se recupera el template de el objeto
             var chance = 0
-            val lvlJob = SM!!.get_lvl()    // el nivel del oficio
+            val lvlJob = SM.get_lvl()    // el nivel del oficio
             var PoidTotItemActuel = 0
             var pwrPerte = 0
             var chances = ArrayList<Int>() // El tabla de suertes
@@ -1468,9 +1470,9 @@ class JobAction {
                 val winXP = (Formulas.calculXpWinFm(objectFm.getTemplate().getLevel(), poidRune)
                         * Config.INSTANCE.RATE_JOB)
                 if (winXP > 0) {
-                    feature.maging.ModernFmRuntime.addXp(SM!!, this.player, winXP.toLong())
+                    feature.maging.ModernFmRuntime.addXp(SM, this.player, winXP.toLong())
                     val SMs = ArrayList<JobStat>()
-                    SMs.add(SM!!)
+                    SMs.add(SM)
                     SocketManager.GAME_SEND_JX_PACKET(this.player, SMs)
                 }
             }
