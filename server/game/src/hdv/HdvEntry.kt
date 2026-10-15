@@ -11,7 +11,7 @@ class HdvEntry(id: Int, price: Int, amount: Byte, owner: Int, val gameObject: Ga
     var lineId: Int = 0
     val owner: Int = owner
     val price: Int = price
-    private var amount: Byte = amount            //En el formato : 1=1 2=10 3=100
+    private val amount: Byte = amount            //En el formato : 1=1 2=10 3=100
     var sellerPlayer: Int = 0
         set(id) {
             if (id < 0) throw IllegalArgumentException("Seller")

@@ -4,7 +4,7 @@ allprojects {
     if (t != null) {
       t.configure {
         exclude('**/CommandAdmin.kt')
-        config.setFrom('' + new File(gradle.startParameter.initScripts[0].parentFile, 'bang-detekt.yml').path + '')
+        config.setFrom('' + new File(gradle.startParameter.initScripts[0].parentFile, (System.getenv('S03_DETEKT_CONFIG') ?: 'bang-detekt.yml')).path + '')
         buildUponDefaultConfig = false
         baseline.set(null as java.io.File)
         ignoreFailures = true

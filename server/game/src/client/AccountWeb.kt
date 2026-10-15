@@ -12,7 +12,7 @@ class AccountWeb(var id: Int, mail: String, var name: String, is_banned: Int,
 
     private val gameAccounts: MutableMap<Int, Account> = HashMap()
     var lastIP: String = ""
-    private var mail: String = mail
+    private val mail: String = mail
     private var is_banned: Int = is_banned
     private var money: Int = 0
     private var role: Int = role

@@ -66,7 +66,7 @@ object HeroTeamProtocol {
             val own = fight.getFighterByPerso(p)
             if (own != null) { out.put("hp", own.pdv); out.put("hpMax", own.pdvMax); out.put("pa", own.getCurPa(fight)); out.put("pm", own.getCurPm(fight)) }
             val order = fight.getOrderPlaying().let { if (it == null) Collections.emptyList() else ArrayList(it) }
-            val index = fight.getCurPlayer(); var actor = if (index >= 0 && index < order.size) order[index].id else null; var next: Int? = null
+            val index = fight.getCurPlayer(); val actor = if (index >= 0 && index < order.size) order[index].id else null; var next: Int? = null
             var nextFighter: Fighter? = null
             if (actor != null) for (n in 1..order.size) { val f = order[(index + n) % order.size]; if (!f.isDead && !f.hasLeft()) { next = f.id; nextFighter = f; break } }
             val combat = LinkedHashMap<String, Any?>(); combat.put("id", fightKey(fight)); combat.put("state", fight.getState())

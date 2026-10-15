@@ -148,6 +148,6 @@ class StaticsDatabase {
     }
 
     companion object {
-        private var logger: Logger = LoggerFactory.getLogger(StaticsDatabase::class.java) as Logger
+        private val logger: Logger = LoggerFactory.getLogger(StaticsDatabase::class.java) as Logger
     }
 }

@@ -705,7 +705,7 @@ object Constant {
 
     @JvmStatic
     fun getClassStatueMap(classID: Int): Short {
-        var pos = 10298
+        val pos = 10298
         when ((classID).toInt()) {
             1 -> {
                 return (7398).toShort()
@@ -752,7 +752,7 @@ object Constant {
 
     @JvmStatic
     fun getClassStatueCell(classID: Int): Int {
-        var pos = 314
+        val pos = 314
         when ((classID).toInt()) {
             1 -> {
                 return 299
@@ -892,7 +892,7 @@ object Constant {
             return ModernSpellRegistry.getStartSpellPlaces(classID)
         }
 
-        var start: HashMap<Int, Char> = HashMap()
+        val start: HashMap<Int, Char> = HashMap()
         when (classID) {
             CLASS_FECA -> {
                 start[3] = 'b' //Ataque Naturelle
@@ -964,7 +964,7 @@ object Constant {
             return ModernSpellRegistry.getStartSpells(classID)
         }
 
-        var start: HashMap<Int, SpellGrade> = HashMap()
+        val start: HashMap<Int, SpellGrade> = HashMap()
         when (classID) {
             CLASS_FECA -> {
                 start.put(3, World.world.getSort(3)!!.getStatsByLevel(1)!!) //Ataque Naturelle
@@ -1032,7 +1032,7 @@ object Constant {
 
     @JvmStatic
     fun getSortsByClasse(classID: Int, level: Int): HashMap<Int, SpellGrade> {
-        var start: HashMap<Int, SpellGrade> = HashMap()
+        val start: HashMap<Int, SpellGrade> = HashMap()
         when (classID) {
             CLASS_FECA -> {
                 if(level > 0) {
@@ -2574,7 +2574,7 @@ object Constant {
 
     @JvmStatic
     fun getMountStats(color: Int, lvl: Int): Stats {
-        var stats: Stats = Stats()
+        val stats: Stats = Stats()
         when ((color).toInt()) {
             //Amande sauvage
             1 -> {
@@ -3449,7 +3449,7 @@ object Constant {
 
     @JvmStatic
     fun getLevelForChevalier(target: Player): Int {
-        var lvl = target.getLevel()
+        val lvl = target.getLevel()
         if (lvl <= 50)
             return 50
         if ((lvl <= 80) && (lvl > 50))
@@ -3742,8 +3742,8 @@ object Constant {
         var B = 0
         var C = 0
 
-        var splitM = mother.getAncestors().javaSplit(",")
-        var splitF = father.getAncestors().javaSplit(",")
+        val splitM = mother.getAncestors().javaSplit(",")
+        val splitF = father.getAncestors().javaSplit(",")
         var random: RandomStats<Int> = RandomStats<Int>()
         var i = 0
         for (str in splitM) {
@@ -4479,7 +4479,7 @@ object Constant {
 
     @JvmStatic
     fun getItemIdByMascotteId(id: Int): Int {
-        var follower =feature.frigost.quests.QuestFollowerTemplates.gfx(id);if(follower>0)return follower
+        val follower =feature.frigost.quests.QuestFollowerTemplates.gfx(id);if(follower>0)return follower
         when ((id).toInt()) {
             10118 -> {
                 return 1498 //Croc blanco
@@ -4701,13 +4701,13 @@ object Constant {
 
     @JvmStatic
     fun getNearestCellIdUnused(player: Player): Int {
-        var map = player.getCurMap()
-        var width = map.getW().toInt()
-        var cell = player.getCurCell()!!.getId()
-        var cells = intArrayOf(cell - width, cell - width + 1, cell + width - 1, cell + width)
+        val map = player.getCurMap()
+        val width = map.getW().toInt()
+        val cell = player.getCurCell()!!.getId()
+        val cells = intArrayOf(cell - width, cell - width + 1, cell + width - 1, cell + width)
         var cellPosition = -1
         for (available in cells) {
-            var c = map.getCase(available)
+            val c = map.getCase(available)
             if (c != null && c.getDroppedItem(false) == null && c.getPlayers().isEmpty() && c.isWalkable(false) && c.getObject() == null) {
                 return available
             }
@@ -4746,7 +4746,7 @@ object Constant {
 
     @JvmStatic
     fun getParcheminMetierID(): ArrayList<Int> {
-        var gemmespi: ArrayList<Int> = ArrayList()
+        val gemmespi: ArrayList<Int> = ArrayList()
         gemmespi.add(695)
         for (i in 713..717) {
                 gemmespi.add(i)
@@ -4761,7 +4761,7 @@ object Constant {
 
     @JvmStatic
     fun getGemmesSpritiuelsID(): ArrayList<Int> {
-        var gemmespi: ArrayList<Int> = ArrayList()
+        val gemmespi: ArrayList<Int> = ArrayList()
         for (i in 10227..10270) {
             if (i != 10232 && i != 10243) {
                 gemmespi.add(i)
@@ -4777,9 +4777,9 @@ object Constant {
 
     @JvmStatic
     fun getRandomGemmesSpritiuels(): Int {
-        var rand: Random = Random()
-        var randomIndex = rand.nextInt(ISSPIRITGEM.size)
-        var randomNum = ISSPIRITGEM.get(randomIndex)
+        val rand: Random = Random()
+        val randomIndex = rand.nextInt(ISSPIRITGEM.size)
+        val randomNum = ISSPIRITGEM.get(randomIndex)
         return randomNum
     }
 
@@ -4795,8 +4795,8 @@ object Constant {
 
     @JvmStatic
     fun getToniques3byclasse(classeid: Int): ArrayList<Int> {
-        var tonique3: ArrayList<Int> = ArrayList()
-        var j = 16007+(classeid*20)
+        val tonique3: ArrayList<Int> = ArrayList()
+        val j = 16007+(classeid*20)
         for (i in j..(j+19)) {
             tonique3.add(i)
         }
@@ -4870,7 +4870,7 @@ object Constant {
 
     @JvmStatic
     fun getClasseByMorphWeapon(MorphWeapon: Int): Int {
-        var Classe = MorphWeapon-12781
+        val Classe = MorphWeapon-12781
         return Classe
     }
 

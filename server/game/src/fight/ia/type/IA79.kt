@@ -11,7 +11,7 @@ import fight.ia.util.Function
 class IA79(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(fight, fighter, count, "IA79") {
 
     private var boost = false
-    private var heal = false
+    private val heal = false
 
     override fun apply() {
         if (!this.isStop && this.fighter.canPlay() && this.count > 0) {

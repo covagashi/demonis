@@ -843,7 +843,7 @@ class JobAction {
         val deleteID: Long
         var poidRune = 0f
         val idRune: Long
-        var bonusRune = false // Runa "Bonus" je suppose que por eso los servidores trampa
+        val bonusRune = false // Runa "Bonus" je suppose que por eso los servidores trampa
         var statsObjectFm = "-1"  // La stats que el se quiere FM
         var loi = "" // La ley de FM que va a ser usado por el algo (Potencialmente inútil si corrigé totalmente)
 
@@ -1149,8 +1149,8 @@ class JobAction {
 
             val StatEnInt = Integer.parseInt(statsObjectFm, 16)
             val poidUnitaire = getPwrPerEffet(StatEnInt) // Se cálculo el peso unitaire de la runa
-            var poidStatsAfter = 0.0
-            var poidStatsBefore = 0.0
+            val poidStatsAfter = 0.0
+            val poidStatsBefore = 0.0
 
             /*if (poidUnitaire > 0.0) {
                 poidRune = (int)Math.round(statsAdd * poidUnitaire); // On le multiplie par sa valur logiquement pour avoir le poid total
@@ -1504,7 +1504,7 @@ class JobAction {
                             val min = effect.args1
                             val max = effect.args2
                             var newMin = (min * coef) / 100
-                            var newMax = (max * coef) / 100
+                            val newMax = (max * coef) / 100
                             if (newMin == 0)
                                 newMin = 1
                             val newRange = "1d" + (newMax - newMin + 1) + "+" + (newMin - 1)

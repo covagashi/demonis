@@ -66,11 +66,11 @@ class SocketManager {
     @JvmStatic
     private fun isUnsupportedStatePacket(actionId: Int, data: String): Boolean {
         if (actionId != 950 || data == null) return false
-        var first = data.indexOf(',')
-        var second = if (first < 0) -1 else data.indexOf(',', first + 1)
+        val first = data.indexOf(',')
+        val second = if (first < 0) -1 else data.indexOf(',', first + 1)
         if (first < 0 || second < 0) return true
         try {
-            var stateId = Integer.parseInt(data.substring(first + 1, second))
+            val stateId = Integer.parseInt(data.substring(first + 1, second))
             return !isRetroClientStateId(stateId)
                     && !feature.modernclass.combat.ModernStateProtocol.isClientExtensionState(stateId)
         } catch (ignored: NumberFormatException) {
@@ -86,7 +86,7 @@ class SocketManager {
 
     @JvmStatic
     fun send(playerName: String, packet: String) {
-        var player = World.world.getPlayerByName(playerName)
+        val player = World.world.getPlayerByName(playerName)
         if (player != null && player.getAccount() != null)
             SocketManager.send(player.getGameClient(), packet)
     }
@@ -106,7 +106,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_UPDATE_ITEM(P: Player, obj: GameObject) {
-        var packet = "OC|" + obj.parseItem()
+        val packet = "OC|" + obj.parseItem()
         send(P, packet)
     }
 
@@ -117,39 +117,39 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ATTRIBUTE_FAILED(out: GameClient) {
-        var packet = "ATE"
+        val packet = "ATE"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_OCK_ACTUALISED_OBJECT(out: GameClient, obj: GameObject, statsMimo: String) {
-        var packet = "OCK" + obj.stringObjectMimibiote() + "," + statsMimo + ";"
+        val packet = "OCK" + obj.stringObjectMimibiote() + "," + statsMimo + ";"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_OCK_ACTUALISED_OBJECT(player: Player, obj: GameObject, statsMimo: String) {
-        var packet = "OCK" + obj.stringObjectMimibiote() + "," + statsMimo + ";"
+        val packet = "OCK" + obj.stringObjectMimibiote() + "," + statsMimo + ";"
         send(player, packet)
     }
     @JvmStatic
     fun GAME_SEND_OCK_ACTUALISED_OBJECT(player: Player, obj: GameObject?) {
         if (obj == null)
             return
-        var packet = "OCK" + obj.stringObjetoConGuino()
+        val packet = "OCK" + obj.stringObjetoConGuino()
         send(player, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_AV0(out: GameClient) {
-        var packet = "AV0"
+        val packet = "AV0"
         send(out, packet)
     }
 
     //TODO: Abono Osef en Privado, pero se puede poner el VIP TIME a la posición
     @JvmStatic
     fun GAME_SEND_PERSO_LIST(out: GameClient, persos: java.util.Map<Int, Player>, subscriber: Long) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("ALK")
         if (Config.INSTANCE.subscription)
             packet.append(subscriber)
@@ -163,44 +163,44 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_NAME_ALREADY_EXIST(out: GameClient) {
-        var packet = "AAEa"
+        val packet = "AAEa"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_CREATE_PERSO_FULL(out: GameClient) {
-        var packet = "AAEf"
+        val packet = "AAEf"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_CREATE_OK(out: GameClient) {
-        var packet = "AAK"
+        val packet = "AAK"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_DELETE_PERSO_FAILED(out: GameClient) {
-        var packet = "ADE"
+        val packet = "ADE"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_CREATE_FAILED(out: GameClient) {
-        var packet = "AAEF"
+        val packet = "AAEF"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_PERSO_SELECTION_FAILED(out: GameClient) {
-        var packet = "ASE"
+        val packet = "ASE"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_STATS_PACKET(perso: Player) {
         //String packet = perso.getAsPacket()
-        var packet = perso.stringStats()
+        val packet = perso.stringStats()
         SocketManager.GAME_SEND_Ow_PACKET(perso)
         send(perso, packet)
         feature.prestige.PrestigeRuntime.send(perso, false)
@@ -212,7 +212,7 @@ class SocketManager {
             if(set.nb>=0&&set.nb<10)send(perso,"xC"+set.nb+"|"+set.icon+"|"+set.name)
         }
         //String packet = perso.getAsPacket()
-        var packet = perso.SetsPacket()
+        val packet = perso.SetsPacket()
         if(packet!!.contains("|")) {
             send(perso, packet)
         }
@@ -221,26 +221,26 @@ class SocketManager {
     @JvmStatic
     fun GAME_SEND_STATS_PACKET_TO_LEADER(perso: Player, leader: Player) {
         //String packet = perso.getAsPacket()
-        var packet = perso.stringStats()
+        val packet = perso.stringStats()
         SocketManager.GAME_SEND_Ow_PACKET(leader)
         send(leader, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EHP_PRICE_HDV_OBJ(perso: Player, templateID: Int, price: Long) {
-        var packet = "EHP" + templateID + "|" + price
+        val packet = "EHP" + templateID + "|" + price
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Rx_PACKET(out: Player) {
-        var packet = "Rx" + out.getMountXpGive()
+        val packet = "Rx" + out.getMountXpGive()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Rn_PACKET(out: Player, name: String) {
-        var packet = "Rn" + name
+        val packet = "Rn" + name
         send(out, packet)
     }
 
@@ -262,7 +262,7 @@ class SocketManager {
     @JvmStatic
     fun GAME_SEND_ASK(out: GameClient, perso: Player) {
         try {
-            var packet = StringBuilder()
+            val packet = StringBuilder()
             var color1 = perso.getColor1()
             var color2 = perso.getColor2()
             var color3 = perso.getColor3()
@@ -288,31 +288,31 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ALIGNEMENT(out: GameClient, alliID: Int) {
-        var packet = "ZS" + alliID
+        val packet = "ZS" + alliID
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ADD_CANAL(out: GameClient, chans: String) {
-        var packet = "cC+" + chans
+        val packet = "cC+" + chans
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ZONE_ALLIGN_STATUT(out: GameClient) {
-        var packet = "al|" + World.world.getSousZoneStateString()
+        val packet = "al|" + World.world.getSousZoneStateString()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_RESTRICTIONS(out: GameClient) {
-        var packet = "AR6bk"
+        val packet = "AR6bk"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Ow_PACKET(perso: Player) {
-        var packet = "Ow" + perso.getPodUsed() + "|" + perso.getMaxPod()
+        val packet = "Ow" + perso.getPodUsed() + "|" + perso.getMaxPod()
         send(perso, packet)
     }
 
@@ -326,28 +326,28 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_SEE_FRIEND_CONNEXION(out: GameClient, see: Boolean) {
-        var packet = "FO" + (if (see) "+" else "-")
+        val packet = "FO" + (if (see) "+" else "-")
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GAME_CREATE(out: GameClient, _name: String) {
-        var packet = "GCK|1|" + _name
+        val packet = "GCK|1|" + _name
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_MAPDATA(out: GameClient, id: Int, date: String, key: String) {
-        var packet = "GDM|" + id + "|" + date + "|" + key
+        val packet = "GDM|" + id + "|" + date + "|" + key
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_MAPDATA_COMPLETE(player: Player) {
-        var map = player.getCurMap()
+        val map = player.getCurMap()
        // System.out.println(map.key.length())
        // if(map.key.length() <= 1) {
-            var packet = StringBuilder()
+            val packet = StringBuilder()
             packet.append("GDM").append('|').append(map.getId()).append('|').append(map.getDate()).append('|').append('|')
                     .append(map.getW()).append('|').append(map.getH()).append('|').append(map.getBackgroundID()).append('|')
                     .append(map.getMusicID()).append('|').append(map.getAmbianceID()).append('|').append(map.getOutDoor()).append('|')
@@ -357,13 +357,13 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GDK_PACKET(out: GameClient) {
-        var packet = "GDK"
+        val packet = "GDK"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_MAP_MOBS_GMS_PACKETS(out: GameClient, Map: GameMap) {
-        var packet = Map.getMobGroupGMsPackets()
+        val packet = Map.getMobGroupGMsPackets()
         if (!packet.equals(""))
             send(out, packet)
         send(out, ArchimonsterMarkerManager.buildPacket(Map))
@@ -371,7 +371,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MAP_OBJECTS_GDS_PACKETS(out: GameClient, Map: GameMap) {
-        var packet = Map.getObjectsGDsPackets()
+        val packet = Map.getObjectsGDsPackets()
         if (packet.equals(""))
             return
         send(out, packet)
@@ -379,7 +379,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MAP_NPCS_GMS_PACKETS(out: GameClient, Map: GameMap) {
-        var packet = Map.getNpcsGMsPackets(out.getPlayer())
+        val packet = Map.getNpcsGMsPackets(out.getPlayer())
         if (packet.equals("") && packet.length < 4)
             return
         send(out, packet)
@@ -387,7 +387,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MAP_PERCO_GMS_PACKETS(out: GameClient, Map: GameMap) {
-        var packet = Collector.parseGM(Map)
+        val packet = Collector.parseGM(Map)
         if (packet.length < 5)
             return
         send(out, packet)
@@ -397,7 +397,7 @@ class SocketManager {
     fun GAME_SEND_ERASE_ON_MAP_TO_MAP(map: GameMap?, guid: Long) {
         if (map == null)
             return
-        var packet = "GM|-" + guid
+        val packet = "GM|-" + guid
         for (z in map.getPlayers()) {
             if (z == null || z.getGameClient() == null)
                 continue
@@ -407,7 +407,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ON_FIGHTER_KICK(f: Fight, guid: Int, team: Int) {
-        var packet = "GM|-" + guid
+        val packet = "GM|-" + guid
         for (F in f.getFighters(team)) {
             if (F.getPlayer() == null
                     || F.getPlayer()!!.getGameClient() == null
@@ -419,7 +419,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ALTER_FIGHTER_MOUNT(fight: Fight, fighter: Fighter, guid: Int, team: Int, otherteam: Int) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GM|-").append(guid).append((0x00).toChar()).append(fighter.getGmPacket('+', true))
         for (F in fight.getFighters(team)) {
             if (F.getPlayer() == null
@@ -441,7 +441,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ADD_PLAYER_TO_MAP(map: GameMap, perso: Player) {
-        var packet = "GM|+" + perso.parseToGM()
+        val packet = "GM|+" + perso.parseToGM()
         for (z in map.getPlayers()) {
 
             if(z==null){
@@ -457,46 +457,46 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_DUEL_Y_AWAY(out: GameClient, guid: Int) {
-        var packet = "GA;903;" + guid + ";o"
+        val packet = "GA;903;" + guid + ";o"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_DUEL_E_AWAY(out: GameClient, guid: Int) {
-        var packet = "GA;903;" + guid + ";z"
+        val packet = "GA;903;" + guid + ";z"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_MAP_NEW_DUEL_TO_MAP(map: GameMap, guid: Int, guid2: Int) {
-        var packet = "GA;900;" + guid + ";" + guid2
+        val packet = "GA;900;" + guid + ";" + guid2
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_CANCEL_DUEL_TO_MAP(map: GameMap, guid: Int, guid2: Int) {
-        var packet = "GA;902;" + guid + ";" + guid2
+        val packet = "GA;902;" + guid + ";" + guid2
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_MAP_START_DUEL_TO_MAP(map: GameMap, guid: Int, guid2: Int) {
-        var packet = "GA;901;" + guid + ";" + guid2
+        val packet = "GA;901;" + guid + ";" + guid2
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_MAP_FIGHT_COUNT(out: GameClient, map: GameMap) {
-        var packet = "fC" + map.getNbrFight()
+        val packet = "fC" + map.getNbrFight()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FIGHT_GJK_PACKET_TO_FIGHT(fight: Fight, teams: Int, state: Int, cancelBtn: Int, duel: Int, spec: Int, time: Int, type: Int) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GJK").append(state).append("|").append(cancelBtn).append("|").append(duel).append("|").append(spec).append("|").append(time).append("|").append(type)
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
@@ -508,7 +508,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_FIGHT_PLACES_PACKET_TO_FIGHT(fight: Fight, teams: Int, places: String, team: Int) {
-        var packet = "GP" + places + "|" + team
+        val packet = "GP" + places + "|" + team
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -521,14 +521,14 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MAP_FIGHT_COUNT_TO_MAP(map: GameMap) {
-        var packet = "fC" + map.getNbrFight()
+        val packet = "fC" + map.getNbrFight()
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GAME_ADDFLAG_PACKET_TO_MAP(map: GameMap, arg1: Int, guid1: Int, guid2: Int, cell1: Int, str1: String, cell2: Int, str2: String) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("Gc+").append(guid1).append(";").append(arg1).append("|").append(guid1).append(";").append(cell1).append(";").append(str1).append("|").append(guid2).append(";").append(cell2).append(";").append(str2)
         for (z in map.getPlayers())
             if (z.getFight() == null && z.getCurMap() == map) send(z, packet.toString())
@@ -541,14 +541,14 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GAME_REMFLAG_PACKET_TO_MAP(map: GameMap, guid: Int) {
-        var packet = "Gc-" + guid
+        val packet = "Gc-" + guid
         for (z in map.getPlayers())
             if (z.getFight() == null && z.getCurMap() == map) send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ADD_IN_TEAM_PACKET_TO_MAP(map: GameMap, teamID: Int, perso: Fighter) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("Gt").append(teamID).append("|+").append(perso.getId()).append(";").append(perso.getPacketsName()).append(";").append(perso.getLvl())
         for (z in map.getPlayers()) {
             send(z, packet.toString())
@@ -563,7 +563,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_REMOVE_IN_TEAM_PACKET_TO_MAP(map: GameMap, teamID: Int, perso: Fighter) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("Gt").append(teamID).append("|-").append(perso.getId()).append(";").append(perso.getPacketsName()).append(";").append(perso.getLvl())
         for (z in map.getPlayers())
             send(z, packet.toString())
@@ -571,8 +571,8 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MAP_MOBS_GMS_PACKETS_TO_MAP(map: GameMap) {
-        var packet = map.getMobGroupGMsPackets()
-        var archPacket = ArchimonsterMarkerManager.buildPacket(map)
+        val packet = map.getMobGroupGMsPackets()
+        val archPacket = ArchimonsterMarkerManager.buildPacket(map)
         for (z in map.getPlayers()) {
             if (!packet.equals("")) send(z, packet)
             send(z, archPacket)
@@ -582,15 +582,15 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MAP_MOBS_GMS_PACKETS_TO_MAP(map: GameMap, perso: Player) {
-        var packet = map.getMobGroupGMsPackets()
+        val packet = map.getMobGroupGMsPackets()
         if (!packet.equals("")) send(perso, packet)
         send(perso, ArchimonsterMarkerManager.buildPacket(map))
     }
 
     @JvmStatic
     fun GAME_SEND_MAP_MOBS_GM_PACKET(map: GameMap, current_Mobs: MobGroup) {
-        var packet = "GM|" + current_Mobs.parseGM()
-        var archPacket = ArchimonsterMarkerManager.buildPacket(map)
+        val packet = "GM|" + current_Mobs.parseGM()
+        val archPacket = ArchimonsterMarkerManager.buildPacket(map)
         for (z in map.getPlayers()) {
             send(z, packet)
             send(z, archPacket)
@@ -600,7 +600,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MAP_GMS_PACKETS(map: GameMap, _perso: Player) {
-        var packet = if (_perso.getFight() != null)
+        val packet = if (_perso.getFight() != null)
             map.getFightersGMsPackets(_perso.getFight())
         else
             map.getGMsPackets()
@@ -610,14 +610,14 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ON_EQUIP_ITEM(map: GameMap, _perso: Player) {
-        var packet = _perso.parseToOa()
+        val packet = _perso.parseToOa()
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ON_EQUIP_ITEM_FIGHT(_perso: Player, f: Fighter, F: Fight) {
-        var packet = _perso.parseToOa()
+        val packet = _perso.parseToOa()
         for (z in F.getFighters(f.getTeam2())) {
             if (z.getPlayer() == null)
                 continue
@@ -633,7 +633,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_FIGHT_CHANGE_PLACE_PACKET_TO_FIGHT(fight: Fight, teams: Int, map: GameMap, guid: Int, cell: Int) {
-        var packet = "GIC|" + guid + ";" + cell + ";1"
+        val packet = "GIC|" + guid + ";" + cell + ";1"
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -646,26 +646,26 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_Ew_PACKET(perso: Player, pods: Int, podsMax: Int) { //Pods de la pavo
-        var packet = "Ew" + pods + ";" + podsMax + ""
+        val packet = "Ew" + pods + ";" + podsMax + ""
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EL_MOUNT_PACKET(out: Player, drago: Mount) { // Inventario pavo : Lista de objetos
-        var packet = "EL" + drago.parseToMountObjects()
+        val packet = "EL" + drago.parseToMountObjects()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GM_MOUNT_TO_MAP(map: GameMap, dd: Mount) {
-        var packet = dd.parseToGM()
+        val packet = dd.parseToGM()
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GDO_OBJECT_TO_MAP(out: GameClient, map: GameMap) {// Actualisation de una celda
-        var packet = map.getObjects()
+        val packet = map.getObjects()
         if (packet.equals(""))
             return
         send(out, packet)
@@ -673,7 +673,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GM_MOUNT(out: GameClient, map: GameMap, ok: Boolean) {
-        var packet = map.getGMOfMount(ok)
+        val packet = map.getGMOfMount(ok)
         if (packet === "")
             return
         send(out, packet)
@@ -681,7 +681,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_Ef_MOUNT_TO_ETABLE(perso: Player, c: Char, s: String) {
-        var packet = "Ef" + c + s
+        val packet = "Ef" + c + s
         send(perso, packet)
     }
 
@@ -696,34 +696,34 @@ class SocketManager {
 
     @JvmStatic
     fun SEND_GDO_PUT_OBJECT_MOUNT(map: GameMap, str: String) {
-        var packet = "GDO+" + str
+        val packet = "GDO+" + str
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun SEND_GDE_FRAME_OBJECT_EXTERNAL(map: GameMap, str: String) {
-        var packet = "GDE|" + str
+        val packet = "GDE|" + str
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun SEND_GDE_FRAME_OBJECT_EXTERNAL(perso: Player, str: String) {
-        var packet = "GDE|" + str
+        val packet = "GDE|" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FIGHT_CHANGE_OPTION_PACKET_TO_MAP(map: GameMap, s: Char, option: Char, guid: Int) {
-        var packet = "Go" + s + option + guid
+        val packet = "Go" + s + option + guid
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FIGHT_PLAYER_READY_TO_FIGHT(fight: Fight, teams: Int, guid: Int, b: Boolean) {
-        var packet = "GR" + (if (b) "1" else "0") + guid
+        val packet = "GR" + (if (b) "1" else "0") + guid
         var fightState = -1
         try{
             fightState = fight.getState()
@@ -751,40 +751,40 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_FIGHT_PLACES_PACKET(out: GameClient, places: String, team: Int) {
-        var packet = "GP" + places + "|" + team
+        val packet = "GP" + places + "|" + team
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Im_PACKET_TO_ALL(str: String) {
-        var packet = "Im" + str
+        val packet = "Im" + str
         for (perso in World.world.getOnlinePlayers())
             send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Im_PACKET(out: Player, str: String) {
-        var packet = "Im" + str
+        val packet = "Im" + str
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Im_PACKET_TO_MAP(map: GameMap, id: String) {
-        var packet = "Im" + id
+        val packet = "Im" + id
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_eUK_PACKET_TO_MAP(map: GameMap, guid: Long, emote: Int) {
-        var packet = "eUK" + guid + "|" + emote
+        val packet = "eUK" + guid + "|" + emote
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Im_PACKET_TO_FIGHT(fight: Fight, teams: Int, id: String) {
-        var packet = "Im" + id
+        val packet = "Im" + id
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -797,32 +797,32 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MESSAGE(out: Player, mess: String, color: String) {
-        var packet = "cs<font color='#" + color + "'>" + mess + "</font>"
+        val packet = "cs<font color='#" + color + "'>" + mess + "</font>"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_MESSAGE(out: Player, mess: String) {
-        var packet = "cs<font color='#" + Config.INSTANCE.colorMessage + "'>" + mess + "</font>"
+        val packet = "cs<font color='#" + Config.INSTANCE.colorMessage + "'>" + mess + "</font>"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_MESSAGE_TO_MAP(map: GameMap, mess: String, color: String) {
-        var packet = "cs<font color='#" + color + "'>" + mess + "</font>"
+        val packet = "cs<font color='#" + color + "'>" + mess + "</font>"
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GA903_ERROR_PACKET(out: GameClient, c: Char, guid: Int) {
-        var packet = "GA;903;" + guid + ";" + c
+        val packet = "GA;903;" + guid + ";" + c
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GIC_PACKETS_TO_FIGHT(fight: Fight, teams: Int) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GIC|")
         for (p in fight.getFighters(3)) {
             if (p.getCell() == null)
@@ -842,7 +842,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GIC_PACKET_TO_FIGHT(fight: Fight, teams: Int, f: Fighter) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GIC|").append(f.getId()).append(";").append(f.getCell()!!.getId()).append(";1|")
         for (perso in fight.getFighters(teams)) {
             if (perso.hasLeft())
@@ -857,7 +857,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GIC_PACKETS(fight: Fight, out: Player) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GIC|")
         for (p in fight.getFighters(3)) {
             if (p.getCell() == null)
@@ -869,7 +869,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GS_PACKET_TO_FIGHT(fight: Fight, teams: Int) {
-        var packet = "GS"
+        val packet = "GS"
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -883,7 +883,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GS_PACKET(out: Player) {
-        var packet = "GS"
+        val packet = "GS"
         send(out, packet)
     }
 
@@ -902,13 +902,13 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GTL_PACKET(out: Player, fight: Fight) {
-        var packet = fight.getGTL()
+        val packet = fight.getGTL()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GTM_PACKET_TO_FIGHT(fight: Fight, teams: Int) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GTM")
         for (f in fight.getFighters(3)) {
             packet.append("|").append(f.getId()).append(";")
@@ -933,7 +933,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GTM_PACKET(out: Player, fight: Fight) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GTM")
         for (f in fight.getFighters(3)) {
             packet.append("|").append(f.getId()).append(";")
@@ -951,7 +951,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GAMETURNSTART_PACKET_TO_FIGHT(fight: Fight, teams: Int, guid: Int, time: Int, turntotal: Int) {
-        var packet = "GTS" + guid + "|" + time + "|" + turntotal
+        val packet = "GTS" + guid + "|" + time + "|" + turntotal
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -964,31 +964,31 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GAMETURNSTART_PACKET(P: Player, guid: Int, time: Int) {
-        var packet = "GTS" + guid + "|" + time
+        val packet = "GTS" + guid + "|" + time
         send(P, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GV_PACKET(P: Player) {
-        var packet = "GV"
+        val packet = "GV"
         send(P, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_PONG(out: GameClient) {
-        var packet = "pong"
+        val packet = "pong"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_QPONG(out: GameClient) {
-        var packet = "qpong"
+        val packet = "qpong"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GAS_PACKET_TO_FIGHT(fight: Fight, teams: Int, guid: Int) {
-        var packet = "GAS" + guid
+        val packet = "GAS" + guid
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -1045,7 +1045,7 @@ class SocketManager {
 
     @JvmStatic
     fun SEND_SB_SPELL_BOOST(perso: Player, modif: String) {
-        var packet = "SB" + modif
+        val packet = "SB" + modif
         send(perso, packet)
     }
 
@@ -1074,7 +1074,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GA_PACKET_TO_FIGHT(fight: Fight, teams: Int, gameActionID: Int, s1: String, s2: String, s3: String) {
-        var packet = "GA" + gameActionID + ";" + s1 + ";" + s2 + ";" + s3
+        val packet = "GA" + gameActionID + ";" + s1 + ";" + s2 + ";" + s3
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -1099,7 +1099,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GAF_PACKET_TO_FIGHT(fight: Fight, teams: Int, i1: Int, guid: Int) {
-        var packet = "GAF" + i1 + "|" + guid
+        val packet = "GAF" + i1 + "|" + guid
         for (f in fight.getFighters(teams)) {
             if (f.getPlayer() == null || !f.getPlayer()!!.isOnline())
                 continue
@@ -1108,25 +1108,25 @@ class SocketManager {
     }
     @JvmStatic
     fun ENVIAR_NJ_STATS_DEFECTO_MOB(perso: Player, str: String) {
-        var packet = "ÑJ" + str
+        val packet = "ÑJ" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_BN(out: Player) {
-        var packet = "BN"
+        val packet = "BN"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_BN(out: GameClient) {
-        var packet = "BN"
+        val packet = "BN"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GAMETURNSTOP_PACKET_TO_FIGHT(fight: Fight, teams: Int, guid: Int) {
-        var packet = "GTF" + guid
+        val packet = "GTF" + guid
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -1139,7 +1139,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GTR_PACKET_TO_FIGHT(fight: Fight, teams: Int, guid: Int) {
-        var packet = "GTR" + guid
+        val packet = "GTR" + guid
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -1152,32 +1152,32 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_EMOTICONE_TO_MAP(map: GameMap, guid: Int, id: Int) {
-        var packet = "cS" + guid + "|" + id
+        val packet = "cS" + guid + "|" + id
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_SPELL_UPGRADE_FAILED(_out: GameClient) {
-        var packet = "SUE"
+        val packet = "SUE"
         send(_out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_SPELL_UPGRADE_SUCCED(_out: GameClient, spellID: Int, level: Int) {
-        var packet = "SUK" + spellID + "~" + level
+        val packet = "SUK" + spellID + "~" + level
         send(_out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_SPELL_LIST(perso: Player) {
-        var packet = perso.parseSpellList()
+        val packet = perso.parseSpellList()
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FIGHT_PLAYER_DIE_TO_FIGHT(fight: Fight, teams: Int, guid: Int) {
-        var packet = "GA;103;" + guid + ";" + guid
+        val packet = "GA;103;" + guid + ";" + guid
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft() || f.getPlayer() == null)
                 continue
@@ -1188,7 +1188,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_FIGHT_GIE_TO_FIGHT(fight: Fight, teams: Int, mType: Int, cible: Int, value: Int, mParam2: String, mParam3: String, mParam4: String, turn: Int, spellID: Int) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GIE").append(mType).append(";").append(cible).append(";").append(value).append(";").append(mParam2).append(";").append(mParam3).append(";").append(mParam4).append(";").append(turn).append(";").append(spellID)
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft() || f.getPlayer() == null)
@@ -1202,7 +1202,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_FIGHT_GIE_TO_FIGHT(fight: Fight, teams: Int, mType: Int, cible: Int, minvalue: String, maxvalue: String, turn: Int, spellID: Int, casterId: Int) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GIE").append(mType).append(";").append(cible).append(";").append(minvalue).append(";").append(maxvalue).append(";").append(";").append(";").append(turn).append(";").append(spellID).append(";").append(casterId)
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft() || f.getPlayer() == null)
@@ -1216,7 +1216,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_FIGHT_GIE_TO_FIGHT(fight: Fight, teams: Int, mType: Int, cible: Int, value: String, mParam2: String, mParam3: String, mParam4: String, turn: Int, spellID: Int, casterID: Int) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GIE").append(mType).append(";").append(cible).append(";").append(value).append(";").append(mParam2).append(";").append(mParam3).append(";").append(mParam4).append(";").append(turn).append(";").append(spellID).append(";").append(casterID.toString())
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft() || f.getPlayer() == null)
@@ -1231,7 +1231,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MAP_FIGHT_GMS_PACKETS_TO_FIGHT(fight: Fight, teams: Int, map: GameMap) {
-        var packet = map.getFightersGMsPackets(fight)
+        val packet = map.getFightersGMsPackets(fight)
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -1244,13 +1244,13 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MAP_FIGHT_GMS_PACKETS(fight: Fight, map: GameMap, _perso: Player) {
-        var packet = map.getFightersGMsPackets(fight)
+        val packet = map.getFightersGMsPackets(fight)
         send(_perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FIGHT_PLAYER_JOIN(fight: Fight, teams: Int, _fighter: Fighter) {
-        var packet = _fighter.getGmPacket('+', true)
+        val packet = _fighter.getGmPacket('+', true)
         for (f in fight.getFighters(teams)) {
             if (f != _fighter) {
                 if (f.getPlayer() == null || !f.getPlayer()!!.isOnline())
@@ -1266,13 +1266,13 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_cMK_PACKET(perso: Player, suffix: String, guid: Int, name: String, msg: String) {
-        var packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
+        val packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FIGHT_LIST_PACKET(out: GameClient, map: GameMap) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("fL")
         for (entry in map.getFights()) {
             if (packet.length > 2)
@@ -1284,14 +1284,14 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_cMK_PACKET_TO_MAP(map: GameMap, suffix: String, guid: Int, name: String, msg: String) {
-        var packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
+        val packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_cMK_PACKET_TO_GUILD(g: Guild, suffix: String, guid: Int, name: String, msg: String) {
-        var packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
+        val packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
         for (perso in g.getPlayers()) {
             if (perso == null || !perso.isOnline())
                 continue
@@ -1301,7 +1301,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_cMK_PACKET_TO_ALL(perso: Player, suffix: String, guid: Int, name: String, msg: String) {
-        var packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
+        val packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
         if (perso.getLevel() < 6) {
             SocketManager.GAME_SEND_MESSAGE(perso, "Este canal solo es accesible a partir del nivel <b>6</b>.")
             GAME_SEND_BN(perso)
@@ -1313,7 +1313,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_cMK_PACKET_TO_ALIGN(suffix: String, guid: Int, name: String, msg: String, _perso: Player) {
-        var packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
+        val packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
         for (perso in World.world.getOnlinePlayers()) {
             if (perso.get_align() == _perso.get_align()) {
                 send(perso, packet)
@@ -1323,7 +1323,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_cMK_PACKET_TO_ADMIN(suffix: String, guid: Int, name: String, msg: String) {
-        var packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
+        val packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
         for (perso in World.world.getOnlinePlayers())
             if (perso.isOnline())
                 if (perso.getAccount() != null)
@@ -1333,7 +1333,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_cMK_PACKET_TO_FIGHT(fight: Fight, teams: Int, suffix: String, guid: Int, name: String, msg: String) {
-        var packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
+        val packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -1346,7 +1346,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GDZ_PACKET_TO_FIGHT(fight: Fight, teams: Int, suffix: String, cell: Int, size: Int, unk: Int) {
-        var packet = "GDZ" + suffix + cell + ";" + size + ";" + unk
+        val packet = "GDZ" + suffix + cell + ";" + size + ";" + unk
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -1384,7 +1384,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GDC_PACKET_TO_FIGHT(fight: Fight, teams: Int, cell: Int) {
-        var packet = "GDC" + cell
+        val packet = "GDC" + cell
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -1397,19 +1397,19 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GA2_PACKET(out: GameClient, guid: Int) {
-        var packet = "GA;2;" + guid + ";"
+        val packet = "GA;2;" + guid + ";"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_CHAT_ERROR_PACKET(out: GameClient, name: String) {
-        var packet = "cMEf" + name
+        val packet = "cMEf" + name
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_eD_PACKET_TO_MAP(map: GameMap, guid: Long, dir: Int) {
-        var packet = "eD" + guid + "|" + dir
+        val packet = "eD" + guid + "|" + dir
         for (z in map.getPlayers())
             send(z, packet)
     }
@@ -1433,101 +1433,101 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ITEM_VENDOR_LIST_PACKET(out: GameClient, npc: Npc) {
-        var packet = "EL" + npc.template.getItemVendorList()
+        val packet = "EL" + npc.template.getItemVendorList()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ITEM_LIST_PACKET_PERCEPTEUR(out: GameClient, perco: Collector) {
-        var packet = "EL" + perco.getItemCollectorList()
+        val packet = "EL" + perco.getItemCollectorList()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ITEM_LIST_PACKET_SELLER(p: Player, out: Player) {
-        var packet = "EL" + p.parseStoreItemsList()
+        val packet = "EL" + p.parseStoreItemsList()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EV_PACKET(out: GameClient) {
-        var packet = "EV"
+        val packet = "EV"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_DCK_PACKET(out: GameClient, id: Int) {
-        var packet = "DCK" + id
+        val packet = "DCK" + id
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_QUESTION_PACKET(out: GameClient, str: String) {
         out.trackDialogQuestion(str)
-        var packet = "DQ" + str
+        val packet = "DQ" + str
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_END_DIALOG_PACKET(out: GameClient) {
         out.clearDialogQuestion()
-        var packet = "DV"
+        val packet = "DV"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_BUY_ERROR_PACKET(out: GameClient) {
-        var packet = "EBE"
+        val packet = "EBE"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_SELL_ERROR_PACKET(out: GameClient) {
-        var packet = "ESE"
+        val packet = "ESE"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_BUY_OK_PACKET(out: GameClient) {
-        var packet = "EBK"
+        val packet = "EBK"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_OBJECT_QUANTITY_PACKET(out: Player, obj: GameObject) {
 
-        var packet = "OQ" + obj.getGuid() + "|" + obj.getQuantity()
+        val packet = "OQ" + obj.getGuid() + "|" + obj.getQuantity()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_OAKO_PACKET(out: Player, obj: GameObject) {
-        var packet = "OAKO" + obj.parseItem()
+        val packet = "OAKO" + obj.parseItem()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ESK_PACKEt(out: Player) {
-        var packet = "ESK"
+        val packet = "ESK"
         send(out, packet)
     }
 
     // Paquete Gladiatrool offi
     @JvmStatic
     fun GAME_SEND_wr(player: Player, palier: Int) {
-        var packet = player.getWrPacket(palier)
+        val packet = player.getWrPacket(palier)
         send(player, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_REMOVE_ITEM_PACKET(out: Player, guid: Long) {
-        var packet = "OR" + guid
+        val packet = "OR" + guid
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_DELETE_OBJECT_FAILED_PACKET(out: GameClient) {
-        var packet = "OdE"
+        val packet = "OdE"
         send(out, packet)
     }
 
@@ -1541,13 +1541,13 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_DELETE_STATS_ITEM_FM(perso: Player, id: Long) {
-        var packet = "OR" + id
+        val packet = "OR" + id
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EMOTICONE_TO_FIGHT(fight: Fight, teams: Int, guid: Int, id: Int) {
-        var packet = "cS" + guid + "|" + id
+        val packet = "cS" + guid + "|" + id
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft())
                 continue
@@ -1560,18 +1560,18 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_OAEL_PACKET(out: GameClient) {
-        var packet = "OAEL"
+        val packet = "OAEL"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_NEW_LVL_PACKET(out: GameClient, lvl: Int) {
-        var packet = "AN" + lvl
+        val packet = "AN" + lvl
         send(out, packet)
     }
     @JvmStatic
     fun ENVIAR_Ak_KAMAS_PDV_EXP_PJ(perso: Player) {
-        var packet = perso.stringStats2()
+        val packet = perso.stringStats2()
         send(perso, packet)
         ENVIAR_Ab_CIRCULO_XP_BANNER(perso)
         //("STATS KAMAS PDV EXP PJ: PERSONAJE", paquete)
@@ -1582,26 +1582,26 @@ class SocketManager {
     }
     @JvmStatic
     fun GAME_SEND_MESSAGE_TO_ALL(msg: String, color: String) {
-        var packet = "cs<font color='#" + color + "'>" + msg + "</font>"
+        val packet = "cs<font color='#" + color + "'>" + msg + "</font>"
         for (P in World.world.getOnlinePlayers())
             send(P, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EXCHANGE_REQUEST_OK(out: GameClient, guid: Int, guidT: Int, msgID: Int) {
-        var packet = "ERK" + guid + "|" + guidT + "|" + msgID
+        val packet = "ERK" + guid + "|" + guidT + "|" + msgID
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EXCHANGE_REQUEST_ERROR(out: GameClient, c: Char) {
-        var packet = "ERE" + c
+        val packet = "ERE" + c
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EXCHANGE_CONFIRM_OK(out: GameClient, type: Int) {
-        var packet = "ECK" + type
+        val packet = "ECK" + type
         send(out, packet)
     }
 
@@ -1640,61 +1640,61 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_EXCHANGE_OK(out: GameClient, ok: Boolean, guid: Int) {
-        var packet = "EK" + (if (ok) "1" else "0") + guid
+        val packet = "EK" + (if (ok) "1" else "0") + guid
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EXCHANGE_OK(out: GameClient, ok: Boolean) {
-        var str = "EK" + (if (ok) "1" else "0")
+        val str = "EK" + (if (ok) "1" else "0")
         send(out, str)
     }
 
     @JvmStatic
     fun GAME_SEND_EXCHANGE_VALID(out: GameClient, c: Char) {
-        var packet = "EV" + c
+        val packet = "EV" + c
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GROUP_INVITATION_ERROR(out: GameClient, s: String) {
-        var packet = "PIE" + s
+        val packet = "PIE" + s
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GROUP_INVITATION(out: GameClient, n1: String, n2: String) {
-        var packet = "PIK" + n1 + "|" + n2
+        val packet = "PIK" + n1 + "|" + n2
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GROUP_CREATE(out: GameClient, g: Party) {
-        var packet = "PCK" + g.getChief().getName()
+        val packet = "PCK" + g.getChief().getName()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_PL_PACKET(out: GameClient, g: Party) {
-        var packet = "PL" + g.getChief().getId()
+        val packet = "PL" + g.getChief().getId()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_PR_PACKET(out: Player) {
-        var packet = "PR"
+        val packet = "PR"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_PV_PACKET(out: GameClient, s: String) {
-        var packet = "PV" + s
+        val packet = "PV" + s
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ALL_PM_ADD_PACKET(out: GameClient, g: Party) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("PM+")
         var first = true
         for (p in g.getPlayers()) {
@@ -1708,28 +1708,28 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_PM_ADD_PACKET_TO_GROUP(g: Party, p: Player) {
-        var packet = "PM+" + p.parseToPM()
+        val packet = "PM+" + p.parseToPM()
         for (P in g.getPlayers())
             send(P, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_PM_MOD_PACKET_TO_GROUP(g: Party, p: Player) {
-        var packet = "PM~" + p.parseToPM()
+        val packet = "PM~" + p.parseToPM()
         for (P in g.getPlayers())
             send(P, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_PM_DEL_PACKET_TO_GROUP(party: Party, guid: Int) {
-        var packet = "PM-" + guid
+        val packet = "PM-" + guid
         for (P in party.getPlayers())
             send(P, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_cMK_PACKET_TO_GROUP(g: Party, s: String, guid: Int, name: String, msg: String) {
-        var packet = "cMK" + s + "|" + guid + "|" + name + "|" + msg + "|"
+        val packet = "cMK" + s + "|" + guid + "|" + name + "|" + msg + "|"
         for (P in g.getPlayers())
             send(P, packet)
     }
@@ -1738,7 +1738,7 @@ class SocketManager {
     fun GAME_SEND_FIGHT_DETAILS(out: GameClient, fight: Fight?) {
         if (fight == null)
             return
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("fD").append(fight.getId()).append("|")
         fight.getFighters(1).stream().filter { f -> !f.isInvocation() }.forEach { f -> packet.append(f.getPacketsName()).append("~").append(f.getLvl()).append(";") }
         packet.append("|")
@@ -1748,28 +1748,28 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_IQ_PACKET(perso: Player, guid: Int, qua: Int) {
-        var packet = "IQ" + guid + "|" + qua
+        val packet = "IQ" + guid + "|" + qua
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_JN_PACKET(perso: Player, jobID: Int, lvl: Int) {
-        var packet = "JN" + jobID + "|" + lvl
+        val packet = "JN" + jobID + "|" + lvl
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GDF_PACKET_TO_MAP(map: GameMap, cell: GameCase) {
-        var cellID = cell.getId()
-        var `object` = cell.getObject()
-        var packet = "GDF|" + cellID + ";" + `object`!!.state.toString() + ";" + (if (`object`.isInteractive) "1" else "0")
+        val cellID = cell.getId()
+        val `object` = cell.getObject()
+        val packet = "GDF|" + cellID + ";" + `object`!!.state.toString() + ";" + (if (`object`.isInteractive) "1" else "0")
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GDF_PACKET_TO_MAP(perso: Player, str: String) {
-        var packet = "GDF|" + str
+        val packet = "GDF|" + str
         send(perso, packet)
     }
 
@@ -1800,19 +1800,19 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_EL_BANK_PACKET(perso: Player) {
-        var packet = "EL" + perso.parseBankPacket()
+        val packet = "EL" + perso.parseBankPacket()
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EL_TRUNK_PACKET(perso: Player, t: Trunk) {
-        var packet = "EL" + t.parseToTrunkPacket()
+        val packet = "EL" + t.parseToTrunkPacket()
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_JX_PACKET(perso: Player, SMs: ArrayList<JobStat>) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("JX")
         for (sm in SMs)
             packet.append("|").append(sm.template.id).append(";").append(sm.get_lvl()).append(";").append(sm.getXpString(";")).append(";")
@@ -1822,14 +1822,14 @@ class SocketManager {
     @JvmStatic
     fun GAME_SEND_JO_PACKET(perso: Player, JobStats: ArrayList<JobStat>) {
         for (SM in JobStats) {
-            var packet = "JO" + perso.getJobClientIndex(SM) + "|" + SM.getOptBinValue() + "|" + SM.slotsPublic
+            val packet = "JO" + perso.getJobClientIndex(SM) + "|" + SM.getOptBinValue() + "|" + SM.slotsPublic
             send(perso, packet)
         }
     }
 
     @JvmStatic
     fun GAME_SEND_JO_PACKET(perso: Player, SM: JobStat) {
-        var packet = "JO" + perso.getJobClientIndex(SM) + "|" + SM.getOptBinValue() + "|" + SM.slotsPublic
+        val packet = "JO" + perso.getJobClientIndex(SM) + "|" + SM.getOptBinValue() + "|" + SM.slotsPublic
         send(perso, packet)
     }
 
@@ -1844,13 +1844,13 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_EsK_PACKET(perso: Player, str: String) {
-        var packet = "EsK" + str
+        val packet = "EsK" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FIGHT_SHOW_CASE(PWs: ArrayList<GameClient>, guid: Int, cellID: Int) {
-        var packet = "Gf" + guid + "|" + cellID
+        val packet = "Gf" + guid + "|" + cellID
         for (PW in PWs) {
             send(PW, packet)
         }
@@ -1859,7 +1859,7 @@ class SocketManager {
 
     @JvmStatic
     fun ENVIAR_Gf_MOSTRAR_CELDA_EN_PELEA(pelea: Fight, equipos: Int, id: Int, celdaID: Int) {
-        var packet = "Gf"+id + "|" + celdaID
+        val packet = "Gf"+id + "|" + celdaID
         for (fighter in pelea.getFighters(equipos)) {
             if (fighter.hasLeft() || fighter.isMultiman()) {
                 continue
@@ -1870,60 +1870,60 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_Ea_PACKET(perso: Player, str: String) {
-        var packet = "Ea" + str
+        val packet = "Ea" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EA_PACKET(perso: Player, str: String) {
-        var packet = "EA" + str
+        val packet = "EA" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Ec_PACKET(perso: Player, str: String) {
-        var packet = "Ec" + str
+        val packet = "Ec" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Em_PACKET(perso: Player, str: String) {
-        var packet = "Em" + str
+        val packet = "Em" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_IO_PACKET_TO_MAP(map: GameMap, guid: Int, str: String) {
-        var packet = "IO" + guid + "|" + str
+        val packet = "IO" + guid + "|" + str
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FRIENDLIST_PACKET(perso: Player) {
-        var packet = "FL" + perso.getAccount().parseFriendList()
+        val packet = "FL" + perso.getAccount().parseFriendList()
         send(perso, packet)
         if (perso.getWife() != 0) {
-            var packet2 = "FS" + perso.get_wife_friendlist()
+            val packet2 = "FS" + perso.get_wife_friendlist()
             send(perso, packet2)
         }
     }
 
     @JvmStatic
     fun GAME_SEND_FRIEND_ONLINE(friend: Player, perso: Player) {
-        var packet = "Im0143;" + friend.getAccount().pseudo + " (<b><a href='asfunction:onHref,ShowPlayerPopupMenu," + friend.getName() + "'>" + friend.getName() + "</a></b>)"
+        val packet = "Im0143;" + friend.getAccount().pseudo + " (<b><a href='asfunction:onHref,ShowPlayerPopupMenu," + friend.getName() + "'>" + friend.getName() + "</a></b>)"
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FA_PACKET(perso: Player, str: String) {
-        var packet = "FA" + str
+        val packet = "FA" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FD_PACKET(perso: Player, str: String) {
-        var packet = "FD" + str
+        val packet = "FD" + str
         send(perso, packet)
     }
 
@@ -1932,13 +1932,13 @@ class SocketManager {
         if (MP == null || MP.map == null)
             return
 
-        var packet = StringBuilder("Rp")
+        val packet = StringBuilder("Rp")
                 .append(MP.map.id).append("|")
                 .append(MP.owner).append(";")
                 .append(MP.price).append(";")
                 .append(MP.size).append(";")
                 .append(MP.maxObject).append(";")
-        var guild = MP.guild
+        val guild = MP.guild
         if (guild != null)
             packet.append(guild.name).append(";").append(guild.emblem)
         else
@@ -1953,28 +1953,28 @@ class SocketManager {
         if (`object`.ClassSetBonus.isClassSet(pano)) {
             // Refresca every affected native set after either un equip or un unequip.
             // The authoritative stats above are applied once, never once per class.
-            var pieces = `object`.ClassSetBonus.pieces(perso)
-            var items = pieces.stream().map { i -> i.getTemplate().getId().toString() }
+            val pieces = `object`.ClassSetBonus.pieces(perso)
+            val items = pieces.stream().map { i -> i.getTemplate().getId().toString() }
                     .collect(java.util.stream.Collectors.joining(";"))
-            var bonus = `object`.ClassSetBonus.stats(pieces).parseToItemSetStats()
+            val bonus = `object`.ClassSetBonus.stats(pieces).parseToItemSetStats()
             for (id in 81..92) {
-                var setId = id
-                var worn = pieces.stream().anyMatch { i -> i.getTemplate().getPanoId() == setId }
+                val setId = id
+                val worn = pieces.stream().anyMatch { i -> i.getTemplate().getPanoId() == setId }
                 send(perso, if (worn) "OS+" + id + "|" + items + "|" + bonus else "OS-" + id)
             }
             return
         }
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("OS")
         var numofprimal = 0
-        var num = perso.getNumbEquipedItemOfPanoplie(pano)
+        val num = perso.getNumbEquipedItemOfPanoplie(pano)
         if (num <= 0)
             packet.append("-").append(pano)
         else {
             packet.append("+").append(pano).append("|")
-            var IS = World.world.getItemSet(pano)
+            val IS = World.world.getItemSet(pano)
             if (IS != null) {
-                var items = StringBuilder()
+                val items = StringBuilder()
                 //Para cada objeto de la pano
                 for (OT in IS.getItemTemplates()) {
                     //Si el jugador el a equipado
@@ -1984,7 +1984,7 @@ class SocketManager {
                             items.append(";")
                         items.append(OT.getId())
                         if(perso.getPosItem(OT.getId()) != -1){
-                            var test = perso.getObjetByPos(perso.getPosItem(OT.getId()))
+                            val test = perso.getObjetByPos(perso.getPosItem(OT.getId()))
                             if(test != null) {
                                 if (test.getRarity() == 5) {
                                     numofprimal++
@@ -2013,19 +2013,19 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MOUNT_DESCRIPTION_PACKET(perso: Player, DD: Mount) {
-        var packet = "Rd" + DD.parse()
+        val packet = "Rd" + DD.parse()
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_Rr_PACKET(perso: Player, str: String) {
-        var packet = "Rr" + str
+        val packet = "Rr" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ALTER_GM_PACKET(map: GameMap, perso: Player) {
-        var packet = "GM|~" + perso.parseToGM()
+        val packet = "GM|~" + perso.parseToGM()
         for (z in map.getPlayers()) {
             if (perso.get_size() > 0)
                 send(z, packet)
@@ -2036,17 +2036,17 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_Ee_PACKET(perso: Player, c: Char, s: String) {
-        var packet = "Ee" + c + s
+        val packet = "Ee" + c + s
         send(perso, packet)
     }
     @JvmStatic
     fun GAME_SEND_Ee_PACKET_WAIT(perso: Player, c: Char, s: String) {
-        var packet = "Ee" + c + s
+        val packet = "Ee" + c + s
         send(perso, packet)
     }
     @JvmStatic
     fun GAME_SEND_cC_PACKET(perso: Player, c: Char, s: String) {
-        var packet = "cC" + c + s
+        val packet = "cC" + c + s
         send(perso, packet)
     }
 
@@ -2064,51 +2064,51 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ADD_PERCO_TO_MAP(map: GameMap) {
-        var packet = "GM|" + Collector.parseGM(map)
+        val packet = "GM|" + Collector.parseGM(map)
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GDO_PACKET_TO_MAP(map: GameMap, c: Char, cell: Int, itm: Int, i: Int) {
-        var packet = "GDO" + c + cell + ";" + itm + ";" + i
+        val packet = "GDO" + c + cell + ";" + itm + ";" + i
         for (z in map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GDO_PACKET(p: Player, c: Char, cell: Int, itm: Int, i: Int) {
-        var packet = "GDO" + c + cell + ";" + itm + ";" + i
+        val packet = "GDO" + c + cell + ";" + itm + ";" + i
         send(p, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ZC_PACKET(p: Player, a: Int) {
-        var packet = "ZC" + a
+        val packet = "ZC" + a
         send(p, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GIP_PACKET(p: Player, a: Int) {
-        var packet = "GIP" + a
+        val packet = "GIP" + a
         send(p, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gn_PACKET(p: Player) {
-        var packet = "gn"
+        val packet = "gn"
         send(p, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gC_PACKET(p: Player, s: String) {
-        var packet = "gC" + s
+        val packet = "gC" + s
         send(p, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gV_PACKET(p: Player) {
-        var packet = "gV"
+        val packet = "gV"
         send(p, packet)
     }
 
@@ -2124,19 +2124,19 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_gIB_PACKET(p: Player, infos: String) {
-        var packet = "gIB" + infos
+        val packet = "gIB" + infos
         send(p, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gIH_PACKET(p: Player, infos: String) {
-        var packet = "gIH" + infos
+        val packet = "gIH" + infos
         send(p, packet)
     }
 
     @JvmStatic
     fun ENVIAR_GM_BORRAR_GM_A_MAPA(gm: GameMap, id: Int) {
-        var packet = "GM|-" + id
+        val packet = "GM|-" + id
         for (pj in gm.getPlayers()) {
             send(pj, packet)
         }
@@ -2149,25 +2149,25 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_gJ_PACKET(p: Player, str: String) {
-        var packet = "gJ" + str
+        val packet = "gJ" + str
         send(p, packet)
     }
 
     @JvmStatic
     fun ENVIAR_M145_MENSAJE_PANEL_INFORMACION(perso: Player, str: String) {
-        var packet = "M145|" + str.replace("\\n", "\n").replace("\\t", "\t").replace("\\r", "\r")
+        val packet = "M145|" + str.replace("\\n", "\n").replace("\\t", "\t").replace("\\r", "\r")
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gK_PACKET(p: Player, str: String) {
-        var packet = "gK" + str
+        val packet = "gK" + str
         send(p, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gIG_PACKET(p: Player, g: Guild) {
-        var xpMin = World.world.getExpLevel(g.lvl)!!.guilde
+        val xpMin = World.world.getExpLevel(g.lvl)!!.guilde
         var xpMax: Long = 0
         if (World.world.getExpLevel(g.lvl + 1) == null) {
             xpMax = -1
@@ -2185,37 +2185,37 @@ class SocketManager {
     }
     @JvmStatic
     fun REALM_SEND_MESSAGE(out: GameClient, args: String) {
-        var packet = "M" + args
+        val packet = "M" + args
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_WC_PACKET(perso: Player) {
-        var packet = "WC" + perso.parseZaapList()
+        val packet = "WC" + perso.parseZaapList()
         send(perso.getGameClient(), packet)
     }
 
     @JvmStatic
     fun GAME_SEND_WV_PACKET(out: Player) {
-        var packet = "WV"
+        val packet = "WV"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ZAAPI_PACKET(perso: Player, list: String) {
-        var packet = "Wc" + perso.getCurMap().getId() + "|" + list
+        val packet = "Wc" + perso.getCurMap().getId() + "|" + list
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_CLOSE_ZAAPI_PACKET(out: Player) {
-        var packet = "Wv"
+        val packet = "Wv"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_WUE_PACKET(out: Player) {
-        var packet = "WUE"
+        val packet = "WUE"
         send(out, packet)
     }
 
@@ -2226,13 +2226,13 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_NO_EMOTE(out: Player) {
-        var packet = "eUE"
+        val packet = "eUE"
         send(out, packet)
     }
 
     @JvmStatic
     fun REALM_SEND_TOO_MANY_PLAYER_ERROR(out: GameClient) {
-        var packet = "AlEw"
+        val packet = "AlEw"
         send(out, packet)
     }
 
@@ -2240,123 +2240,123 @@ class SocketManager {
     @JvmStatic
     fun GAME_SEND_ADD_ENEMY(out: Player, pr: Player) {
 
-        var packet = "iAK" + pr.getAccount().name + ";2;" + pr.getName() + ";36;10;0;100.FL."
+        val packet = "iAK" + pr.getAccount().name + ";2;" + pr.getName() + ";36;10;0;100.FL."
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_iAEA_PACKET(out: Player) {
 
-        var packet = "iAEA."
+        val packet = "iAEA."
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_ENEMY_LIST(perso: Player) {
 
-        var packet = "iL" + perso.getAccount().parseEnemyList()
+        val packet = "iL" + perso.getAccount().parseEnemyList()
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_iD_COMMANDE(perso: Player, str: String) {
-        var packet = "iD" + str
+        val packet = "iD" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_BWK(perso: Player, str: String) {
-        var packet = "BWK" + str
+        val packet = "BWK" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_KODE(perso: Player, str: String) {
-        var packet = "K" + str
+        val packet = "K" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_hOUSE(perso: Player, str: String) {
-        var packet = "h" + str
+        val packet = "h" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FORGETSPELL_INTERFACE(sign: Char, perso: Player) {
-        var packet = "SF" + sign
+        val packet = "SF" + sign
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_R_PACKET(perso: Player, str: String) {
-        var packet = "R" + str
+        val packet = "R" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gIF_PACKET(perso: Player, str: String) {
-        var packet = "gIF" + str
+        val packet = "gIF" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gITM_PACKET(perso: Player, str: String) {
-        var packet = "gITM" + str
+        val packet = "gITM" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gITp_PACKET(perso: Player, str: String) {
-        var packet = "gITp" + str
+        val packet = "gITp" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gITP_PACKET(perso: Player, str: String) {
-        var packet = "gITP" + str
+        val packet = "gITP" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_IH_PACKET(perso: Player, str: String) {
-        var packet = "IH" + str
+        val packet = "IH" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FLAG_PACKET(perso: Player, cible: Player) {
-        var packet = "IC" + cible.getCurMap().getX() + "|" + cible.getCurMap().getY()
+        val packet = "IC" + cible.getCurMap().getX() + "|" + cible.getCurMap().getY()
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_FLAG_PACKET(perso: Player, CurMap: GameMap) {
-        var packet = "IC" + CurMap.getX() + "|" + CurMap.getY()
+        val packet = "IC" + CurMap.getX() + "|" + CurMap.getY()
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_DELETE_FLAG_PACKET(perso: Player) {
-        var packet = "IC|"
+        val packet = "IC|"
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_gT_PACKET(perso: Player, str: String) {
-        var packet = "gT" + str
+        val packet = "gT" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GUILDHOUSE_PACKET(perso: Player) {
-        var packet = "gUT"
+        val packet = "gUT"
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GUILDENCLO_PACKET(perso: Player) {
-        var packet = "gUF"
+        val packet = "gUF"
         send(perso, packet)
     }
 
@@ -2365,27 +2365,27 @@ class SocketManager {
      */
     @JvmStatic
     fun GAME_SEND_EHm_PACKET(out: Player, sign: String, str: String) {
-        var packet = "EHm" + sign + str
+        val packet = "EHm" + sign + str
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EHM_PACKET(out: Player, sign: String, str: String) {
-        var packet = "EHM" + sign + str
+        val packet = "EHM" + sign + str
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EHP_PACKET(out: Player, templateID: Int) {
 
-        var packet = "EHP" + templateID + "|" + World.world.getObjTemplate(templateID)!!.getAvgPrice()
+        val packet = "EHP" + templateID + "|" + World.world.getObjTemplate(templateID)!!.getAvgPrice()
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EHl(out: Player, seller: Hdv?, templateID: Int) {
         if(seller == null) return
-        var packet = "EHl" + seller.parseToEHl(templateID)
+        val packet = "EHl" + seller.parseToEHl(templateID)
         send(out, packet)
     }
 
@@ -2401,14 +2401,14 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_EHL_PACKET(out: Player, items: String) {
-        var packet = "EHL" + items
+        val packet = "EHL" + items
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_HDVITEM_SELLING(perso: Player, hdvObj: Hdv) {
         var packet = "EL"
-        var entries = perso.getAccount().getHdvEntries(hdvObj.hdvId)
+        val entries = perso.getAccount().getHdvEntries(hdvObj.hdvId)
         //HdvEntry[] entries = perso.getAccount().getHdvEntries(Math.abs(((Integer) perso.getExchangeAction().value))); //Récupére un tableau de tout les items que le personnage é en vente dans l'HDV oé il est
         var isFirst = true
         for (curEntry in entries) {
@@ -2426,20 +2426,20 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_WEDDING(c: GameMap, action: Int, homme: Int, femme: Int, parlant: Int) {
-        var packet = "GA;" + action + ";" + homme + ";" + homme + "," + femme + "," + parlant
-        var Homme = World.world.getPlayer(homme)
+        val packet = "GA;" + action + ";" + homme + ";" + homme + "," + femme + "," + parlant
+        val Homme = World.world.getPlayer(homme)
         send(Homme, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_PF(perso: Player, str: String) {
-        var packet = "PF" + str
+        val packet = "PF" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_MERCHANT_LIST(P: Player, mapID: Short) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GM|")
         if (World.world.getSeller(P.getCurMap().getId()) == null)
             return
@@ -2470,7 +2470,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_FIGHT_GJK_PACKET_TO_FIGHT(fight: Fight, teams: Int, state: Int, cancelBtn: Int, duel: Int, spec: Int, time: Long, type: Int) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("GJK").append(state).append("|")
         packet.append(cancelBtn).append("|").append(duel).append("|")
         packet.append(spec).append("|").append(time).append("|").append(type)
@@ -2489,7 +2489,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_cMK_PACKET_INCARNAM_CHAT(perso: Player, suffix: String, guid: Int, name: String, msg: String) {
-        var packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
+        val packet = "cMK" + suffix + "|" + guid + "|" + name + "|" + msg
         if (perso.getLevel() > 15 && perso.getGroupe() == null) {
             GAME_SEND_BN(perso)
             return
@@ -2501,7 +2501,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_Ag_PACKET(out: GameClient, idObjet: Int, codObjet: String) {
-        var packet = "Ag1|" + idObjet + "|Cadeau Dofus| ¡Aquí tienes un bonito regalo! " + "¡Un joven aventuriero como tú sabrá sacarle el mejor partido! " + "¡Buena continuación con esto! |DOFUS|" + codObjet
+        val packet = "Ag1|" + idObjet + "|Cadeau Dofus| ¡Aquí tienes un bonito regalo! " + "¡Un joven aventuriero como tú sabrá sacarle el mejor partido! " + "¡Buena continuación con esto! |DOFUS|" + codObjet
         send(out, packet)
     }
 
@@ -2510,31 +2510,31 @@ class SocketManager {
         // Format 1.43.7 : BAT{type}|{reportFlag}|{commandName}|{message}
         var message = message
         if (message == null) message = ""
-        var packet = "BAT2|0||" + message.replace("\r", "").replace("\n", "")
+        val packet = "BAT2|0||" + message.replace("\r", "").replace("\n", "")
         send(player, packet)
     }
 
     @JvmStatic
     fun SEND_Ej_LIVRE(pj: Player, str: String) {
-        var packet = "Ej" + str
+        val packet = "Ej" + str
         send(pj, packet)
     }
 
     @JvmStatic
     fun SEND_EW_METIER_PUBLIC(pj: Player, str: String) {
-        var packet = "EW" + str
+        val packet = "EW" + str
         send(pj, packet)
     }
 
     @JvmStatic
     fun SEND_EJ_LIVRE(pj: Player, str: String) {
-        var packet = "EJ" + str
+        val packet = "EJ" + str
         send(pj, packet)
     }
 
     @JvmStatic
     fun SEND_GDF_PERSO(perso: Player, celda: Int, frame: Int, esInteractivo: Int) {
-        var packet = "GDF|" + celda + ";" + frame + ";" + esInteractivo
+        val packet = "GDF|" + celda + ";" + frame + ";" + esInteractivo
         send(perso, packet)
     }
 
@@ -2548,13 +2548,13 @@ class SocketManager {
 
     @JvmStatic
     fun SEND_OR_DELETE_ITEM(out: GameClient, id: Long) {
-        var packet = "OR" + id
+        val packet = "OR" + id
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_CHALLENGE_FIGHT(fight: Fight, team: Int, str: String) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("Gd").append(str)
         for (fighter in fight.getFighters(team)) {
             if (fighter.hasLeft())
@@ -2574,7 +2574,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_Im_PACKET_TO_CHALLENGE(fight: Fight, challenge: Int, str: String) {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("Im").append(str)
         for (fighter in fight.getFighters(challenge)) {
             if (fighter.hasLeft())
@@ -2598,7 +2598,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_MESSAGE_SERVER(out: Player, args: String) {
-        var packet = "M1" + args
+        val packet = "M1" + args
         send(out, packet)
     }
 
@@ -2614,13 +2614,13 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_INFO_HIGHLIGHT_PACKET(perso: Player, args: String) {
-        var packet = "IH" + args
+        val packet = "IH" + args
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GA_CLEAR_PACKET_TO_FIGHT(fight: Fight, teams: Int) {
-        var packet = "GA;0"
+        val packet = "GA;0"
         for (f in fight.getFighters(teams)) {
             if (f.hasLeft() || f.getPlayer() == null
                     || !f.getPlayer()!!.isOnline())
@@ -2632,26 +2632,26 @@ class SocketManager {
 
     @JvmStatic
     fun SEND_MESSAGE_DECO(P: Player, MSG_ID: Int, args: String) {
-        var packet = "M0" + MSG_ID + "|" + args
+        val packet = "M0" + MSG_ID + "|" + args
         send(P, packet)
     }
 
     @JvmStatic
     fun SEND_MESSAGE_DECO_ALL(MSG_ID: Int, args: String) {
-        var packet = "M0" + MSG_ID + "|" + args
+        val packet = "M0" + MSG_ID + "|" + args
         for (perso in World.world.getOnlinePlayers())
             send(perso, packet)
     }
 
     @JvmStatic
     fun SEND_gA_PERCEPTEUR(perso: Player, str: String) {
-        var packet = "gA" + str
+        val packet = "gA" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun SEND_Im1223_ALL(str: String) {
-        var packet = "Im1223;" + str
+        val packet = "Im1223;" + str
         for (perso in World.world.getOnlinePlayers())
             send(perso, packet)
     }
@@ -2663,19 +2663,19 @@ class SocketManager {
 
     @JvmStatic
     fun SEND_Wp_MENU_Prisme(perso: Player) {
-        var packet = "Wp" + perso.parsePrismesList()
+        val packet = "Wp" + perso.parsePrismesList()
         send(perso.getGameClient(), packet)
     }
 
     @JvmStatic
     fun SEND_Ww_CLOSE_Prisme(out: Player) {
-        var packet = "Ww"
+        val packet = "Ww"
         send(out, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_am_ALIGN_PACKET_TO_SUBAREA(p: Player?, str: String) {
-        var packet = "am" + str
+        val packet = "am" + str
         //Evita los putins de flood en console.
         if (p == null || p.getAccount() == null)
             return
@@ -2684,19 +2684,19 @@ class SocketManager {
 
     @JvmStatic
     fun SEND_CB_BONUS_CONQUETE(pj: Player, str: String) {
-        var packet = "CB" + str
+        val packet = "CB" + str
         send(pj, packet)
     }
 
     @JvmStatic
     fun SEND_Cb_BALANCE_CONQUETE(pj: Player, str: String) {
-        var packet = "Cb" + str
+        val packet = "Cb" + str
         send(pj, packet)
     }
 
     @JvmStatic
     fun SEND_GM_PRISME_TO_MAP(out: GameClient, Map: GameMap) {// envia informacion de todos mercantes en 1 Mapa
-        var packet = Map.getPrismeGMPacket()
+        val packet = Map.getPrismeGMPacket()
         if (packet === "" || packet.isEmpty())
             return
         send(out, packet)
@@ -2704,44 +2704,44 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_PRISME_TO_MAP(Map: GameMap, Prisme: Prism) {
-        var packet = Prisme.getGMPrisme()
+        val packet = Prisme.getGMPrisme()
         for (z in Map.getPlayers())
             send(z, packet)
     }
 
     @JvmStatic
     fun SEND_CP_INFO_DEFENSEURS_PRISME(perso: Player, str: String) {
-        var packet = "CP" + str
+        val packet = "CP" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun SEND_Cp_INFO_ATTAQUANT_PRISME(perso: Player, str: String) {
-        var packet = "Cp" + str
+        val packet = "Cp" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun SEND_CIV_CLOSE_INFO_CONQUETE(pj: Player) {
-        var packet = "CIV"
+        val packet = "CIV"
         send(pj, packet)
     }
 
     @JvmStatic
     fun SEND_CW_INFO_WORLD_CONQUETE(pj: Player, str: String) {
-        var packet = "CW" + str
+        val packet = "CW" + str
         send(pj, packet)
     }
 
     @JvmStatic
     fun SEND_CIJ_INFO_JOIN_PRISME(pj: Player, str: String) {
-        var packet = "CIJ" + str
+        val packet = "CIJ" + str
         send(pj, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_aM_ALIGN_PACKET_TO_AREA(perso: Player, str: String) {
-        var packet = "aM" + str
+        val packet = "aM" + str
         send(perso, packet)
     }
 
@@ -2756,19 +2756,19 @@ class SocketManager {
 
     @JvmStatic
     fun SEND_CS_SURVIVRE_MESSAGE_PRISME(perso: Player, str: String) {
-        var packet = "CS" + str
+        val packet = "CS" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun SEND_CD_MORT_MESSAGE_PRISME(perso: Player, str: String) {
-        var packet = "CD" + str
+        val packet = "CD" + str
         send(perso, packet)
     }
 
     @JvmStatic
     fun SEND_CA_ATTAQUE_MESSAGE_PRISME(perso: Player, str: String) {
-        var packet = "CA" + str
+        val packet = "CA" + str
         send(perso, packet)
     }
 
@@ -2795,7 +2795,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_UPDATE_CELL(map: GameMap, args: String) {
-        var packet = "GDC" + args
+        val packet = "GDC" + args
         for (z in map.getPlayers())
             send(z, packet)
     }
@@ -2817,7 +2817,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_UPDATE_CELL_FAST(perso: Player, args: String) {
-        var packet = "GDC" + args
+        val packet = "GDC" + args
         send(perso, packet)
     }
 
@@ -2845,7 +2845,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ALE_PACKET(out: GameClient, caract: String) {
-        var packet = (StringBuilder("AlE")).append(caract).toString()
+        val packet = (StringBuilder("AlE")).append(caract).toString()
         send(out, packet)
     }
 
@@ -2854,7 +2854,7 @@ class SocketManager {
         /*
 		 * Explication packet : QL + QuestID ; Finish ? 1 : 0 
 		 */
-        var packet = "QL" + perso.getQuestGmPacket()
+        val packet = "QL" + perso.getQuestGmPacket()
         send(out, packet)
     }
 
@@ -2866,7 +2866,7 @@ class SocketManager {
 		 * aNextObjectif | aDialogId | aDialogParams
 		 */
         // String packet = "QS"+"3|6|289,0;421,0|";//TODO suite ...
-        var packet = "QS" + quest.getGmQuestDataPacket(perso)
+        val packet = "QS" + quest.getGmQuestDataPacket(perso)
         //String paquete = "QS181|343|745,0|342|344|3646|"
         send(out, packet)
     }
@@ -2885,37 +2885,37 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_BN_OUT(player: Player, s: String) {
-        var packet = "BN" + s
+        val packet = "BN" + s
         send(player, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_AC_CHANGE_CLASSE(player: Player, Classe: Int) {
-        var packet = "AC" + Classe
+        val packet = "AC" + Classe
         send(player, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_SL_LISTE_SORTS(player: Player) {
-        var packet = "SL" + player.stringListeSorts()
+        val packet = "SL" + player.stringListeSorts()
         send(player, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_SL_LISTE_SORTS_TO_LEADER(player: Player, leader: Player) {
-        var packet = "SL" + player.stringListeSorts()
+        val packet = "SL" + player.stringListeSorts()
         send(leader, packet)
     }
 
     @JvmStatic
     fun ENVIAR_AI_CAMBIAR_ID(perso: Player, id: Int) {
-        var packet = "AI"+ id
+        val packet = "AI"+ id
         send(perso, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_GM_REFRESH_PL_TO_MAP(curMap: GameMap, player: Player) {
-        var packet = "GM|~" + player.parseToGM()
+        val packet = "GM|~" + player.parseToGM()
         for (p in curMap.getPlayers()) {
             if (p.getFight() == null) {
                 send(p, packet)
@@ -2925,7 +2925,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_GM_REFRESH_FIGHTER_IN_FIGHT(fight: Fight, luchador: Fighter) {
-        var packet = "GM|~" + luchador.getPlayer()!!.parseToGM()
+        val packet = "GM|~" + luchador.getPlayer()!!.parseToGM()
         for (luchadore in fight.getTeam(3).values) {
             send(luchadore.getPlayer(), packet)
         }
@@ -2936,7 +2936,7 @@ class SocketManager {
         if(map == null) {
             return
         }
-        var packet = map.getFighterGMPacket(fighter)
+        val packet = map.getFighterGMPacket(fighter)
         if (packet.isEmpty()) {
             return
         }
@@ -2946,31 +2946,31 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_bV_CLOSE_PANEL(player: Player) {
-        var packet = "bV"
+        val packet = "bV"
         send(player, packet)
     }
 
     @JvmStatic
     fun ENVIAR_AAE_ERROR_CREAR_PJ(player: Player, letra: String) {
-        var packet = "AAE"+ letra
+        val packet = "AAE"+ letra
         send(player, packet)
     }
 
     @JvmStatic
     fun ENVIAR_bn_CAMBIAR_NOMBRE_CONFIRMADO(player: Player, nombre: String) {
-        var packet = "bn"+nombre
+        val packet = "bn"+nombre
         send(player, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_EHl(player: Player, str: String) {
-        var packet = "EHl" + str
+        val packet = "EHl" + str
         send(player, packet)
     }
 
     @JvmStatic
     fun GAME_SEND_SL_LISTE_FROM_INVO(invoc: Fighter, leader: Player) {
-        var packet = "SL" + invoc.getPlayer()!!.stringListeSorts()
+        val packet = "SL" + invoc.getPlayer()!!.stringListeSorts()
         send(leader, packet)
         var p = StringBuilder()
         if (invoc.launchedSpell != null) {
@@ -2988,7 +2988,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_SL_LISTE(leader: Fighter) {
-        var packet = "SL" + leader.player!!.stringListeSorts()
+        val packet = "SL" + leader.player!!.stringListeSorts()
         send(leader.player, packet)
         var p = StringBuilder()
         if (leader.launchedSpell != null) {
@@ -3006,7 +3006,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_Aa_TURN_LIDER(leader: Player, player: Player) {
-        var packet = "Aa" + player.getId()
+        val packet = "Aa" + player.getId()
         send(leader, packet)
     }
 
@@ -3062,17 +3062,17 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_ITEM_CLASSE_ON_LEADER(player: Player, leader: Player) {
-        var equipedObject = player.getEquippedObjects()
+        val equipedObject = player.getEquippedObjects()
         for (item in equipedObject)
         {
-            var panoId = item.getTemplate().getPanoId()
-            var template = item.getTemplate()
-            var position = item.getPosition()
+            val panoId = item.getTemplate().getPanoId()
+            val template = item.getTemplate()
+            val position = item.getPosition()
             if( ((panoId >= 81 && panoId <= 92 && position != Constant.ITEM_POS_NO_EQUIPED) && !Constant.isInGladiatorDonjon(player.getCurMap().getId().toInt())) || Constant.isToniquePos(position)) {
-                var stats = template.getStrTemplate().javaSplit(",")
+                val stats = template.getStrTemplate().javaSplit(",")
                 for (stat in stats) {
 
-                    var split = stat.javaSplit("#")
+                    val split = stat.javaSplit("#")
                     var effect = 0
                     try {
                         effect = Integer.parseInt(split[0], 16)
@@ -3083,7 +3083,7 @@ class SocketManager {
                         continue
                     }
                     if(EffectConstant.IS_SPELL_BOOST_EFFECT(effect)) {
-                        var spell = Integer.parseInt(split[1], 16)
+                        val spell = Integer.parseInt(split[1], 16)
                         var value = Integer.parseInt(split[3], 16)
                         if (effect == 289 || effect == 282 || effect == 288)
                             value = 1
@@ -3097,12 +3097,12 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_XC_PACKET(current: Fighter, master: Player) {
-        var nbInvoc = current.nbrInvoc
-        var nbInvocMax = current.getPlayer()!!.getTotalStats().getEffect(EffectConstant.STATS_CREATURE)
+        val nbInvoc = current.nbrInvoc
+        val nbInvocMax = current.getPlayer()!!.getTotalStats().getEffect(EffectConstant.STATS_CREATURE)
         var packet = "XC" + nbInvoc + "," + nbInvocMax + "|"
         var listAllie = current.getFight()!!.getFighters(current.getTeam2())
         for (entry in current.getFight()!!.getTeam(current.getTeam2()).entries) {
-            var invoc = entry.value
+            val invoc = entry.value
             if((invoc.isMob() || invoc.isControllable()) &&  invoc.getInvocator() == current)
             {
                 packet += invoc.id.toString() + ";"
@@ -3113,7 +3113,7 @@ class SocketManager {
 
     @JvmStatic
     fun GAME_SEND_SERVER_HOUR(out: GameClient) {
-        var packet = GameServer.getServerTime()
+        val packet = GameServer.getServerTime()
         send(out, packet)
     }
     }

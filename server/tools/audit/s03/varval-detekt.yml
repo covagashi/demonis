@@ -1,0 +1,7 @@
+config:
+  validation: false
+style:
+  active: true
+  VarCouldBeVal:
+    active: true
+    ignoreLateinitVar: true

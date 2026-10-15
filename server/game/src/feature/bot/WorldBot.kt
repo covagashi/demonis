@@ -12,7 +12,7 @@ class WorldBot(val id: Int, val name: String, private val classId: Int, private 
                private val color1: Int, private val color2: Int, private val color3: Int, var mapId: Short, var cellId: Int) {
 
     private val gfxId: Int = classId * 10 + sex
-    private var orientation = 1
+    private val orientation = 1
     var nextActionAt: Long = 0
     var moving: Boolean = false
     var movementEndsAt: Long = 0

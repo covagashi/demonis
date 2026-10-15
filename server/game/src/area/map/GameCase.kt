@@ -80,8 +80,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
     private var activate: Boolean = false
 
     init {
-        var modernWidth: Int = map.getW().toInt()
-        var modernRow: Int = id / (modernWidth * 2 - 1)
+        val modernWidth: Int = map.getW().toInt()
+        val modernRow: Int = id / (modernWidth * 2 - 1)
       modernCoordY = modernRow - (id - modernRow * (modernWidth * 2 - 1)) % modernWidth
       modernCoordX = (id - (modernWidth - 1) * modernCoordY) / modernWidth
         this.walkable = walkable
@@ -91,15 +91,15 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
         this.activate = activate
         if (objId != -1)
             this.`object` = InteractiveObject(objId, map, this)
-        var ancho: Byte = map.getH()
-        var _loc5: Int = Math.floor((this.id / (ancho * 2 - 1)).toDouble()).toInt()
-        var _loc6: Int = this.id - _loc5 * (ancho * 2 - 1)
-        var _loc7: Int = _loc6 % ancho
+        val ancho: Byte = map.getH()
+        val _loc5: Int = Math.floor((this.id / (ancho * 2 - 1)).toDouble()).toInt()
+        val _loc6: Int = this.id - _loc5 * (ancho * 2 - 1)
+        val _loc7: Int = _loc6 % ancho
       coordY = (_loc5 - _loc7).toByte()
         // es en plano inclinado, solo Y es negativo partiendo del 0 arriba negativo, abajo positivo
       coordX = ((this.id - (ancho - 1) * coordY) / ancho).toByte()
-        var tempD: Int = ((coordX + coordY - 1) * 13.5f).toInt()
-        var tempL: Int = (this.level - 7) * 20
+        val tempD: Int = ((coordX + coordY - 1) * 13.5f).toInt()
+        val tempL: Int = (this.level - 7) * 20
       _esCaminableLevel = (tempD - tempL) >= 0
         var a: Float = 0F
         if ((slope).toInt() == 1) {
@@ -108,7 +108,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
         else {
           a = 0.5f
         }
-        var b: Int = level - 7
+        val b: Int = level - 7
       height = a + b
     }
 
@@ -236,24 +236,24 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
     companion object {
 
         @JvmStatic fun getCaseCoordonnee(mapHandler: GameMap, cellID: Int): Coord {
-        var mapWidth: Int = mapHandler.getW().toInt()
+        val mapWidth: Int = mapHandler.getW().toInt()
 
-        var row: Int = Math.floor((cellID / (mapWidth * 2 - 1)).toDouble()).toInt()
-        var column: Int = cellID - row * (mapWidth * 2 - 1)
-        var adjustedColumn: Int = column % mapWidth
+        val row: Int = Math.floor((cellID / (mapWidth * 2 - 1)).toDouble()).toInt()
+        val column: Int = cellID - row * (mapWidth * 2 - 1)
+        val adjustedColumn: Int = column % mapWidth
 
-        var y: Int = row - adjustedColumn
-        var x: Int = (cellID - (mapWidth - 1) * y) / mapWidth
+        val y: Int = row - adjustedColumn
+        val x: Int = (cellID - (mapWidth - 1) * y) / mapWidth
 
-        var coordinates: Coord = Coord(x,y)
+        val coordinates: Coord = Coord(x,y)
         return coordinates
     }
 
         @JvmStatic fun getTargets(cells: ArrayList<GameCase>): ArrayList<Fighter> {
-            var cibles: ArrayList<Fighter> = ArrayList<Fighter>()
+            val cibles: ArrayList<Fighter> = ArrayList<Fighter>()
             for (aCell in cells) {
                 if (aCell == null) continue
-                var f: Fighter? = aCell.getFirstFighter()
+                val f: Fighter? = aCell.getFirstFighter()
                 if (f == null) continue
                 if (f.isDead) continue
                 cibles.add(f)
@@ -328,7 +328,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
     }
 
     fun getDroppedItem(delete: Boolean): GameObject? {
-        var obj: GameObject? = this.droppedItem
+        val obj: GameObject? = this.droppedItem
         if (delete)
             this.droppedItem = null
         return obj
@@ -1029,8 +1029,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     this.getObject()!!.isInteractive = false
                     this.getObject()!!.disable()
                     SocketManager.GAME_SEND_GDF_PACKET_TO_MAP(player.getCurMap(), this)
-                    var qua: Int = Formulas.getRandomValue(1, 5);//Se a entra 1 y 10 aguas
-                    var obj: GameObject? = World.world.getObjTemplate(537)!!.createNewItem(qua, false,0)
+                    val qua: Int = Formulas.getRandomValue(1, 5);//Se a entra 1 y 10 aguas
+                    val obj: GameObject? = World.world.getObjTemplate(537)!!.createNewItem(qua, false,0)
                     if(player.addObjet(obj!!, true))
                         World.world.addGameObject(obj, true)
                     SocketManager.GAME_SEND_IQ_PACKET(player, player.getId(), qua)
@@ -1039,8 +1039,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
             44 -> {  //Guardar pos
                 if (!player.verifOtomaiZaap())
                     return
-                var map: Short = player.getCurMap().getId()
-                var str: String = "" + map + "," + World.world.getZaapCellIdByMapId(map)
+                val map: Short = player.getCurMap().getId()
+                val str: String = "" + map + "," + World.world.getZaapCellIdByMapId(map)
                 player.set_savePos(str)
                 SocketManager.GAME_SEND_Im_PACKET(player, "06")
             }
@@ -1062,8 +1062,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     this.getObject()!!.isInteractive = false
                     this.getObject()!!.disable()
                     SocketManager.GAME_SEND_GDF_PACKET_TO_MAP(player.getCurMap(), this)
-                    var qua: Int = Formulas.getRandomValue(1, 10);//Se a entra 1 y 10 aguas
-                    var obj: GameObject? = World.world.getObjTemplate(311)!!.createNewItem(qua, false,0)
+                    val qua: Int = Formulas.getRandomValue(1, 10);//Se a entra 1 y 10 aguas
+                    val obj: GameObject? = World.world.getObjTemplate(311)!!.createNewItem(qua, false,0)
                     if(player.addObjet(obj!!, true))
                         World.world.addGameObject(obj, true)
                     SocketManager.GAME_SEND_IQ_PACKET(player, player.getId(), qua)
@@ -1128,7 +1128,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 player.openMountPark()
             }
             176 -> {  //Compra enclo
-                var MP: MountPark? = player.getCurMap().getMountPark()
+                val MP: MountPark? = player.getCurMap().getMountPark()
                 if (MP!!.owner == -1)//Público
                 {
                     SocketManager.GAME_SEND_Im_PACKET(player, "196")
@@ -1152,7 +1152,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 SocketManager.GAME_SEND_R_PACKET(player, "D" + MP.map.id + "|" + MP.price + "|0")
             }
             177, 178 -> {
-                var MP1: MountPark? = player.getCurMap().getMountPark()
+                val MP1: MountPark? = player.getCurMap().getMountPark()
                 if (MP1!!.owner == -1) {
                     SocketManager.GAME_SEND_Im_PACKET(player, "194")
                     return
@@ -1169,13 +1169,13 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     player.getGameClient().removeAction(GA)
                     return
                 }
-                var mapID: Short = Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(player.getClasse()))
-                var cellID: Int = Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(player.getClasse()))
+                val mapID: Short = Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(player.getClasse()))
+                val cellID: Int = Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(player.getClasse()))
                 player.teleport(mapID, cellID)
                 player.getGameClient().removeAction(GA)
             }
             81 -> {  //Vérouiller casa
-                var house: House? = World.world.getHouseManager().getHouseIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
+                val house: House? = World.world.getHouseManager().getHouseIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
                 if (house == null)
                     return
                 player.setInHouse(house)
@@ -1186,12 +1186,12 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 if (house == null)
                     return
 
-                var mapHouse: GameMap? = World.world.getMap(house.houseMapId.toShort())
+                val mapHouse: GameMap? = World.world.getMap(house.houseMapId.toShort())
                 if (mapHouse == null) {
                     SocketManager.GAME_SEND_MESSAGE(player, "La casa está rota.. Contacta con un administrador en el foro.")
                     return
                 }
-                var caseHouse: GameCase? = mapHouse.getCase(house.houseCellId)
+                val caseHouse: GameCase? = mapHouse.getCase(house.houseCellId)
                 if (caseHouse == null || !caseHouse.isWalkable(true)) {
                     SocketManager.GAME_SEND_MESSAGE(player, "La casa está rota.. Contacta con un administrador en el foro.")
                     return
@@ -1237,7 +1237,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     trunk.enter(player)
             }
             105 -> {  //Vérouiller cofre
-                var t: Trunk? = Trunk.getTrunkIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
+                val t: Trunk? = Trunk.getTrunkIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
 
                 if (t == null)
                     return
@@ -1256,7 +1256,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 }
             }
             98, 108 -> {
-                var h4: House? = World.world.getHouseManager().getHouseIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
+                val h4: House? = World.world.getHouseManager().getHouseIdByCoord(player.getCurMap().getId().toInt(), CcellID.toInt())
                 if (h4 == null)
                     return
                 player.setInHouse(h4)

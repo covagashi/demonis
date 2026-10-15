@@ -92,7 +92,7 @@ abstract class AbstractNeedSpell(fight: Fight, fighter: Fighter, count: Byte, IA
                     "INVOCATION" -> if (spell.typeSwitchSpellEffects == 2) spells.add(spell)
                     "CAC" -> {
                         if (spell.typeSwitchSpellEffects == 0) {
-                            var effect = false
+                            val effect = false
                             /* for (Effect spellEffect : spell.getEffects())
                                 if (spellEffect.getEffectID() == 4 || spellEffect.getEffectID() == 6)
                                     effect = true;*/

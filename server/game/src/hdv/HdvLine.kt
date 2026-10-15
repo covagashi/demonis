@@ -17,7 +17,7 @@ class HdvLine(val lineId: Int, toAdd: HdvEntry) {
     val templateId: Int = toAdd.gameObject!!.template.id
     val entries = ArrayList<ArrayList<HdvEntry>>(3)    //La premiére ArrayList es un tabla de 3 (0=1 1=10 2=100 de cantidad)
     val strStats: String = entryStats(toAdd)
-    private var rarity: Int = toAdd.gameObject!!.rarity
+    private val rarity: Int = toAdd.gameObject!!.rarity
 
     init {
         for (i in 0 until 3)

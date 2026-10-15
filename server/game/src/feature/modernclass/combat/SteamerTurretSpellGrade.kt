@@ -80,7 +80,7 @@ class SteamerTurretSpellGrade private constructor(
 
         @JvmStatic
         fun prepare(shell: Monster.MobGrade, business: String, rank: Int) {
-            var rank = Math.max(1, Math.min(3, rank))
+            val rank = Math.max(1, Math.min(3, rank))
             if (SteamerTurretManager.BUSINESS_OFFENSIVE_COURANT == business) {
                 add(shell, 29112, rank, "ESPADON", "Espadon", business)
                 add(shell, 29122, rank, "HARPONNAGE", "Harponnage", business)

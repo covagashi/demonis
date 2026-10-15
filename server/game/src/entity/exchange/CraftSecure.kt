@@ -148,7 +148,7 @@ class CraftSecure(player1: Player, player2: Player) : PlayerExchange(player1, pl
     }
 
     fun setPayItems(type: Byte, adding: Boolean, guid: Long, quantity: Int) {
-        var quantity = quantity
+        val quantity = quantity
         val `object` = World.world.getGameObject(guid) ?: return
 
         if (`object`.position != Constant.ITEM_POS_NO_EQUIPED || `object`.isAttach)

@@ -18,7 +18,7 @@ class LoginServer {
 
     @JvmField
     val clients: MutableMap<String, LoginClient> = TreeMap()
-    private var acceptor: NioSocketAcceptor = NioSocketAcceptor()
+    private val acceptor: NioSocketAcceptor = NioSocketAcceptor()
 
     init {
         acceptor.filterChain.addLast(

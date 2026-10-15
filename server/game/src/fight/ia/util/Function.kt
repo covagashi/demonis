@@ -331,7 +331,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = fighter.cell!!.id
-            var curDir = 0
+            val curDir = 0
             path.add(fight.getMapOld().getCase(CellDest)!!)
             for (c in path) {
                 if (curCaseID == c.id)
@@ -840,7 +840,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = cell.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, map, true)
                 if (d.toInt() == 0)
@@ -1133,7 +1133,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = F.cell!!.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, fight.getMap(), true)
                 if (d.toInt() == 0)
@@ -1755,7 +1755,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = cell.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, map, true)
                 if (d.toInt() == 0)
@@ -1828,7 +1828,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = cell.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, map, true)
                 if (d.toInt() == 0)
@@ -1923,7 +1923,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = cell.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, map, true)
                 if (d.toInt() == 0)
@@ -1997,7 +1997,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = cell.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, map, true)
                 if (d.toInt() == 0)
@@ -2109,7 +2109,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = cell.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, map, true)
                 if (d.toInt() == 0)
@@ -2210,7 +2210,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = cell.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, map, true)
                 if (d.toInt() == 0)
@@ -2316,7 +2316,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = cell.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, map, true)
                 if (d.toInt() == 0)
@@ -2390,7 +2390,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = cell.id
-            var curDir = 0
+            val curDir = 0
             for (c in finalPath) {
                 val d = PathFinding.getDirBetweenTwoCase(curCaseID, c.id, map, true)
                 if (d.toInt() == 0)
@@ -3339,7 +3339,7 @@ class Function {
         var pathstr = ""
         try {
             var curCaseID = fighter.cell!!.id
-            var curDir = 0
+            val curDir = 0
             path.add(fight.getMapOld().getCase(CellDest)!!)
             for (c in path) {
                 if (curCaseID == c.id)
@@ -4131,7 +4131,7 @@ class Function {
 
                 var curInfl = 0
                 var Infl1 = 0
-                var Infl2 = 0
+                val Infl2 = 0
                 val PA = F.mob!!.pa
                 val usedPA = intArrayOf(0, 0)
 

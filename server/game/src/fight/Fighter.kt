@@ -1059,7 +1059,7 @@ class Fighter : Comparable<Fighter> {
         }
 
         val sValMin = args1.toString() + ""
-        var sValMax = args2.toString() + ""
+        val sValMax = args2.toString() + ""
         if (sValMax == "-1") {
             sValMax == ""
         }

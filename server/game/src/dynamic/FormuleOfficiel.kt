@@ -25,7 +25,7 @@ object FormuleOfficiel {
                 if (lvlWinners <= 0)
                     return 0
 
-                var sagesse = fighter.lvl * 0.5 + fighter.player!!.totalStats.getEffect(EffectConstant.STATS_ADD_SAGE)
+                val sagesse = fighter.lvl * 0.5 + fighter.player!!.totalStats.getEffect(EffectConstant.STATS_ADD_SAGE)
                 var nvGrpMonster = lvlMax.toDouble() / lvlMin.toDouble()
                 var bonus = 1.0
                 var rapport = lvlLoosers.toDouble() / lvlWinners.toDouble()

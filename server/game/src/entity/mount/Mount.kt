@@ -113,12 +113,12 @@ open class Mount {
         this.state = Formulas.getRandomValue(-10000, 10000)
         this.stats = Constant.getMountStats(this.color, this.level)
 
-        var fatherStr: kotlin.collections.List<String> = father.ancestors.javaSplit(",")
-        var motherStr: kotlin.collections.List<String> = mother.ancestors.javaSplit(",")
-        var firstFather: String = fatherStr[0] + "," + fatherStr[1]
-        var firstMother: String = motherStr[0] + "," + motherStr[1]
-        var secondFather: String = fatherStr[2] + "," + fatherStr[3] + "," + fatherStr[4] + "," + fatherStr[5]
-        var secondMother: String = motherStr[2] + "," + motherStr[3] + "," + motherStr[4] + "," + motherStr[5]
+        val fatherStr: kotlin.collections.List<String> = father.ancestors.javaSplit(",")
+        val motherStr: kotlin.collections.List<String> = mother.ancestors.javaSplit(",")
+        val firstFather: String = fatherStr[0] + "," + fatherStr[1]
+        val firstMother: String = motherStr[0] + "," + motherStr[1]
+        val secondFather: String = fatherStr[2] + "," + fatherStr[3] + "," + fatherStr[4] + "," + fatherStr[5]
+        val secondMother: String = motherStr[2] + "," + motherStr[3] + "," + motherStr[4] + "," + motherStr[5]
 
         this.ancestors = father.getColor().toString() + "," + mother.getColor() + "," + firstFather + "," + firstMother + "," + secondFather + "," + secondMother
 
@@ -182,7 +182,7 @@ open class Mount {
         for (str in objects.javaSplit(";")) {
             if(str.isEmpty()) continue
             try {
-                var gameObject: GameObject? = World.world.getGameObject(str.toLong())
+                val gameObject: GameObject? = World.world.getGameObject(str.toLong())
                 if(gameObject != null)
                     this.objects.put(gameObject.getGuid(), gameObject)
             } catch (e: Exception) {
@@ -203,7 +203,7 @@ open class Mount {
 	private fun checkCanKen(park: MountPark, mount: Mount, cellTest: Int, action: Int): Int {
 		if(park.getListOfRaising().size > 1) {
 			for (arg in park.getListOfRaising()) {
-				var mountArg: Mount = World.world.getMountById(arg)
+				val mountArg: Mount = World.world.getMountById(arg)
 				if(mountArg == null) continue
                 if(mountArg.getSex() !=	mount.getSex() && mountArg.isFecund() != 0 && mount.isFecund() != 0 && mountArg.getOwner() == mount.getOwner()) {
 					if(mountArg.getReproduction() < 20 && mount.getReproduction() < 20 && !mountArg.isCastrated() && !mount.isCastrated()) {
@@ -218,7 +218,7 @@ open class Mount {
 							if (mount.getSavage() == 1) {
 								park.getListOfRaising().remove(mount.id)
 								park.map.send("GM|-" + mount.getId())
-								var player: Player? = World.world.getPlayer(mount.getOwner())
+								val player: Player? = World.world.getPlayer(mount.getOwner())
 								if (player != null && player.isOnline()) {
 									player.send("Im0111;~" + park.map.getX() + "," + park.map.getY())
 									SocketManager.GAME_SEND_Ee_PACKET(player, '-', mount.getId().toString())
@@ -239,7 +239,7 @@ open class Mount {
 							if (mountArg.getSavage() == 1) {
 								park.getListOfRaising().remove(mountArg.id)
 								park.map.send("GM|-" + mountArg.getId())
-								var player: Player? = World.world.getPlayer(mountArg.getOwner())
+								val player: Player? = World.world.getPlayer(mountArg.getOwner())
 								if (player != null && player.isOnline()) {
 									player.send("Im0111;~" + park.map.getX() + "," + park.map.getY())
 									SocketManager.GAME_SEND_Ee_PACKET(player, '-', mountArg.getId().toString())
@@ -259,16 +259,16 @@ open class Mount {
 
 	@Synchronized fun checkBaby(player: Player) {
         if(this.fecundatedDate == -1L) return
-		var time: Int = Generation.getTimeGestation(Constant.getGeneration(this.getColor())).toInt()
-		var time2: Long = 0
-		var actualHours: Long = ((System.currentTimeMillis() - this.getFecundatedDate()) / 3600000) + 1
+		val time: Int = Generation.getTimeGestation(Constant.getGeneration(this.getColor())).toInt()
+		val time2: Long = 0
+		val actualHours: Long = ((System.currentTimeMillis() - this.getFecundatedDate()) / 3600000) + 1
 
         if(time2 < actualHours && actualHours < time + 24 * 7) {
-            var coupleReprod: Boolean = World.world.getMountById(this.getCouple()) != null && World.world.getMountById(this.getCouple()).getCapacitys().contains(3)
-            var reproductrice: Boolean = this.getCapacitys().contains(3) || coupleReprod
+            val coupleReprod: Boolean = World.world.getMountById(this.getCouple()) != null && World.world.getMountById(this.getCouple()).getCapacitys().contains(3)
+            val reproductrice: Boolean = this.getCapacitys().contains(3) || coupleReprod
 			var offspring: Int = 2 + (if (reproductrice) 2 else 0)
-			var value: Int = Formulas.getRandomValue(0, 16)
-			var max: Int = 4 + (if (reproductrice) 2 else 0)
+			val value: Int = Formulas.getRandomValue(0, 16)
+			val max: Int = 4 + (if (reproductrice) 2 else 0)
 
 			if(value >= 5 && value <= 10)
 				offspring = if (reproductrice) 4 else 3
@@ -278,11 +278,11 @@ open class Mount {
 				offspring *= 2
 
 			SocketManager.GAME_SEND_Im_PACKET(player, "1111;" + offspring)
-			var father: Mount? = World.world.getMountById(this.getCouple())
+			val father: Mount? = World.world.getMountById(this.getCouple())
 			try {
 				for (i in 0 until offspring) {
-					var color: Int = Constant.colorToEtable(player, this, (father ?: this))
-					var baby: Mount = Mount(color, this, (father ?: this))
+					val color: Int = Constant.colorToEtable(player, this, (father ?: this))
+					val baby: Mount = Mount(color, this, (father ?: this))
 					player.getCurMap().getMountPark()!!.etable.add(baby)
 					baby.state = 0
 					baby.setToMax()
@@ -492,7 +492,7 @@ open class Mount {
 	}
 
 	fun isMontable(): Int {
-        var mountable: Int = if (this.maturity < this.getMaxMaturity() || this.fatigue == 240 || this.savage == 1) 0 else 1
+        val mountable: Int = if (this.maturity < this.getMaxMaturity() || this.fatigue == 240 || this.savage == 1) 0 else 1
         if(mountable == 1 && this.size == 50)
             this.size = 100
 		return mountable
@@ -581,7 +581,7 @@ open class Mount {
 			if(this.capacitys.contains(7))
 				this.maturity += Resist / 5
 			if(this.size < 100) {
-                var map: GameMap = World.world.getMap(this.mapId)!!
+                val map: GameMap = World.world.getMap(this.mapId)!!
 				if((this.getMaxMaturity() / this.maturity) <= 1) {
 					this.size = 100
 					SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(map, this.id.toLong())
@@ -680,12 +680,12 @@ open class Mount {
 		if(player.getCurCell()!!.getId() == this.cellId)
 			return
 		var path: String = ""
-        var map: GameMap = player.getCurMap()
+        val map: GameMap = player.getCurMap()
 		if(map.getMountPark() == null)
 			return
-		var MP: MountPark = map.getMountPark()!!
+		val MP: MountPark = map.getMountPark()!!
 		var dir: Char
-		var azar: Int = Formulas.getRandomValue(1, 10)
+		val azar: Int = Formulas.getRandomValue(1, 10)
 		dir = PathFinding.getDirBetweenCells(map, this.cellId, player.getCurCell()!!.getId())
 		if(remove)
 			dir = PathFinding.getOpositeDirection(dir)
@@ -700,7 +700,7 @@ open class Mount {
                 break
 			if(MP.cellAndObject.containsKey(cellTest))
 			{
-				var item: Int = MP.cellAndObject.get(cellTest)!!
+				val item: Int = MP.cellAndObject.get(cellTest)!!
 				// lista objeto elevage
 				if(item == 7755 || item == 7756 || item == 7757 || item == 7758 || item == 7759 || item == 7760 || item == 7761 || item == 7762 || item == 7763 || item == 7764 || item == 7765 || item == 7766 || item == 7767 || item == 7768 || item == 7769 || item == 7770 || item == 7771 || item == 7772 || item == 7773 || item == 7774 || item == 7625 || item == 7626 || item == 7627 || item == 7629)
 				{// Baffeur
@@ -818,12 +818,12 @@ open class Mount {
 		}
 		if(azar == 5)
 			action = 8
-		var nb: Int = checkCanKen(MP, this, cellTest, action)
+		val nb: Int = checkCanKen(MP, this, cellTest, action)
         if(nb == 4) action = 4
 		SocketManager.GAME_SEND_GA_PACKET_TO_MAP(map, "" + 0, 1, this.id.toString() + "", "a" + World.world.getCryptManager().cellID_To_Code(this.cellId) + path)
 		this.cellId = cell
 		this.orientation = World.world.getCryptManager().getIntByHashedValue(dir)
-		var ID: Int = this.id
+		val ID: Int = this.id
 
         val finalCell: Int = cellTest
         val finalAction: Int = action
@@ -839,14 +839,14 @@ open class Mount {
 	{
 		var action: Int = 0
 		var path: String = ""
-        var map: GameMap? = World.world.getMap(this.mapId)
+        val map: GameMap? = World.world.getMap(this.mapId)
 		if(map == null)
 			return
 		if(map.getMountPark() == null)
 			return
-		var MP: MountPark = map.getMountPark()!!
-		var dir: Char = direction
-		var random: Int = Formulas.getRandomValue(1, 10)
+		val MP: MountPark = map.getMountPark()!!
+		val dir: Char = direction
+		val random: Int = Formulas.getRandomValue(1, 10)
 		var cell: Int = this.cellId
 		var cellTest: Int = this.cellId
 		for (i in 0 until cellules)
@@ -858,7 +858,7 @@ open class Mount {
 				break
 			if(MP.cellAndObject.containsKey(cellTest) && this.fatigue < 240)
 			{
-				var item: Int = MP.cellAndObject.get(cellTest)!!
+				val item: Int = MP.cellAndObject.get(cellTest)!!
 				if(item == 7755 || item == 7756 || item == 7757 || item == 7758 || item == 7759 || item == 7760 || item == 7761 || item == 7762 || item == 7763 || item == 7764 || item == 7765 || item == 7766 || item == 7767 || item == 7768 || item == 7769 || item == 7770 || item == 7771 || item == 7772 || item == 7773 || item == 7774 || item == 7625 || item == 7626 || item == 7627 || item == 7629)//
 				{
 					resState(GameMap.getObjResist(MP, cellTest, item))
@@ -955,7 +955,7 @@ open class Mount {
 		}
 		if(random == 5)
 			action = 8
-		var id: Int = this.id
+		val id: Int = this.id
 		action = checkCanKen(MP, this, cellTest, action)
 		SocketManager.GAME_SEND_GA_ACTION_TO_MAP(map, "" + 0, 1, this.id.toString() + "", "a" + World.world.getCryptManager().cellID_To_Code(this.cellId) + path)
 		this.cellId = cell
@@ -979,7 +979,7 @@ open class Mount {
 	fun addObject(guid: Long, qua: Int, P: Player) {
 		if(qua <= 0)
 			return
-		var playerObj: GameObject? = World.world.getGameObject(guid)
+		val playerObj: GameObject? = World.world.getGameObject(guid)
 		if(playerObj == null) return
 		//Si el jugador no ha el objeto en su mochila ...
 		if(P.getItems().get(guid) == null)
@@ -993,7 +993,7 @@ open class Mount {
 		if(playerObj.getPosition() != Constant.ITEM_POS_NO_EQUIPED)return
 
 		var TrunkObj: GameObject? = this.getSimilarObject(playerObj)
-		var newQua: Int = playerObj.getQuantity() - qua
+		val newQua: Int = playerObj.getQuantity() - qua
 		if(TrunkObj == null)//Si no y de objeto del mismo Template
 		{
 			//Se no queda objeto en la mochila
@@ -1030,7 +1030,7 @@ open class Mount {
 				//Se añade la cantidad a el objeto en el cofre
 				TrunkObj.setQuantity(TrunkObj.getQuantity() + playerObj.getQuantity())
 				//Se envía el añadido al cofre de el objeto
-			  var str: String = "O+"+TrunkObj.getGuid()+"|"+TrunkObj.getQuantity()+"|"+TrunkObj.getTemplate().getId()+"|"+TrunkObj.parseStatsString()
+			  val str: String = "O+"+TrunkObj.getGuid()+"|"+TrunkObj.getQuantity()+"|"+TrunkObj.getTemplate().getId()+"|"+TrunkObj.parseStatsString()
 				//Se envía la eliminación de el objeto de la mochila al jugador
 				SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(P, guid)
 			}else //Si quedaba de objetos
@@ -1050,7 +1050,7 @@ open class Mount {
 	fun removeObject(guid: Long, qua: Int, P: Player) {
 		if(qua <= 0)
 			return
-		var TrunkObj: GameObject = World.world.getGameObject(guid)!!
+		val TrunkObj: GameObject = World.world.getGameObject(guid)!!
 		//Si el jugador no ha el objeto en su cofre
 		if(this.objects[guid] == null)
 		{
@@ -1059,7 +1059,7 @@ open class Mount {
 
 		var playerObj: GameObject? = P.getSimilarItem(TrunkObj)
 		var str: String = ""
-		var newQua: Int = TrunkObj.getQuantity() - qua
+		val newQua: Int = TrunkObj.getQuantity() - qua
 
 		if(playerObj == null)//Si el jugador no tenía ningún objeto similar
 		{
@@ -1137,7 +1137,7 @@ open class Mount {
 	}
 
 	private fun convertStatsToString(): String {
-		var stats: StringBuilder = StringBuilder()
+		val stats: StringBuilder = StringBuilder()
 		for (entry in this.stats.getEffects().entries) {
 			if(entry.value <= 0)
 				continue
@@ -1153,7 +1153,7 @@ open class Mount {
 	}
 
 	fun parseToGM(): String {
-		var str: StringBuilder = StringBuilder()
+		val str: StringBuilder = StringBuilder()
 		str.append("GM|+")
 		str.append(this.cellId).append(";")
 		str.append(this.orientation).append(";0;").append(this.id).append(";").append(this.name).append(";-9;")
@@ -1168,7 +1168,7 @@ open class Mount {
 	}
 
 	fun parseToMountObjects(): String {
-		var packet: StringBuilder = StringBuilder()
+		val packet: StringBuilder = StringBuilder()
 		for (obj in this.objects.values)
 			packet.append("O").append(obj.parseItem()).append(";")
 		return packet.toString()

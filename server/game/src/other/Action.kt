@@ -95,7 +95,7 @@ class Action {
         }
         if (!cond.equals("", ignoreCase = true) && !cond.equals("-1", ignoreCase = true) && !ConditionParser.validConditions(player, cond)) {
             if(cond.contains(";")){
-                var test = cond.javaSplit(";")
+                val test = cond.javaSplit(";")
                 for (i in 0 until test.size){
                     if(!ConditionParser.validConditions(player, test[i])){
                         SocketManager.GAME_SEND_Im_PACKET(player, "119");
@@ -111,17 +111,17 @@ class Action {
             }
         }
 
-        var client = player.getGameClient()
+        val client = player.getGameClient()
         when (id) {
             -22 -> {
                 //Remettre prisonnier
                 if (player.getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR) != null) {
-                    var skinFollower = player.getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)!!.getTemplate().id
-                    var questId = Constant.getQuestByMobSkin(skinFollower)
+                    val skinFollower = player.getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)!!.getTemplate().id
+                    val questId = Constant.getQuestByMobSkin(skinFollower)
                     if (questId != -1) {
                         //perso.upgradeQuest(questId);
                         player.setMascotte(1);
-                        var itemFollow = Constant.getItemByMobSkin(skinFollower)
+                        val itemFollow = Constant.getItemByMobSkin(skinFollower)
                         player.removeByTemplateID(itemFollow, 1);
                     }
                 }
@@ -174,8 +174,8 @@ class Action {
             }
             -6 -> {
                 //Dopeuls
-                var mapActuel = player.getCurMap()
-                var dopeuls = Action.getDopeul()
+                val mapActuel = player.getCurMap()
+                val dopeuls = Action.getDopeul()
                 var IDmob: Int? = null
                 if (dopeuls.containsKey(mapActuel.getId().toInt())) {
                     IDmob = dopeuls.get(mapActuel.getId().toInt())!!.first
@@ -184,17 +184,17 @@ class Action {
                     return true;
                 }
 
-                var LVLmob = Formulas.getLvlDopeuls(player.getLevel())
+                val LVLmob = Formulas.getLvlDopeuls(player.getLevel())
                 if (player.getLevel() < 11) {
                     SocketManager.GAME_SEND_MESSAGE(player, "Hay que ser nivel 11 mínimo para combatir los doples de los templos.");
                     return true;
                 }
-                var certificat = Constant.getCertificatByDopeuls(IDmob)
+                val certificat = Constant.getCertificatByDopeuls(IDmob)
                 if (certificat == -1)
                     return true;
                 if (player.hasItemTemplate(certificat, 1)) {
-                    var date = player.getItemTemplate(certificat, 1)!!.getTxtStat().get(Constant.STATS_DATE)
-                    var timeStamp = (date!!.javaSplit("#")[3]).toLong()
+                    val date = player.getItemTemplate(certificat, 1)!!.getTxtStat().get(Constant.STATS_DATE)
+                    val timeStamp = (date!!.javaSplit("#")[3]).toLong()
                     if (System.currentTimeMillis() - timeStamp <= 86400000) {
                         SocketManager.GAME_SEND_MESSAGE(player, "Tienes que esperar 24 horas antes de poder combatir este dople.");
                         return true;
@@ -205,13 +205,13 @@ class Action {
                 if (player.getQuestPerso() != null
                         && !player.getQuestPerso().isEmpty()) {
                     for (entry in player.getQuestPerso().entries) {
-                        var qa = entry.value
+                        val qa = entry.value
                         if (qa.quest!!.id == dopeuls.get(mapActuel.getId().toInt())!!.second) {
                             b = false;
                             if (qa.isFinish) {
                                 player.delQuestPerso(entry.key);
                                 if (qa.removeQuestPlayer()) {
-                                    var q = Quest.getQuestById(dopeuls.get(mapActuel.getId().toInt())!!.second)
+                                    val q = Quest.getQuestById(dopeuls.get(mapActuel.getId().toInt())!!.second)
                                     q!!.applyQuest(player);
                                 }
                             }
@@ -219,17 +219,17 @@ class Action {
                     }
                 }
                 if (b) {
-                    var q = Quest.getQuestById(dopeuls.get(mapActuel.getId().toInt())!!.second)
+                    val q = Quest.getQuestById(dopeuls.get(mapActuel.getId().toInt())!!.second)
                     q!!.applyQuest(player);
                 }
-                var grp = "" + IDmob + "," + LVLmob + "," + LVLmob + ";"
-                var MG = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, grp)
+                val grp = "" + IDmob + "," + LVLmob + "," + LVLmob + ";"
+                val MG = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, grp)
                 player.getCurMap().startFigthVersusDopeuls(player, MG);
             }
             -5 -> {
                 //Aprender un hechizo
                 try {
-                    var sID = (args).toInt()
+                    val sID = (args).toInt()
                     if (World.world.getSort(sID) == null)
                         return true;
                     player.learnSpell(sID, 1, true, true, true);
@@ -252,8 +252,8 @@ class Action {
             }
             -3 -> {
                 //Mascotte
-                var idMascotte = (args).toInt()
-                var Templateid = itemID.toInt()
+                val idMascotte = (args).toInt()
+                val Templateid = itemID.toInt()
                 if (player.hasItemTemplate(Templateid, 1)) {
                     player.removeByTemplateID(Templateid, 1);
                     player.setMascotte(idMascotte);
@@ -283,10 +283,10 @@ class Action {
             }
             -1 -> {
                 //Abrir banco
-                var dialogue = player.getExchangeAction()
+                val dialogue = player.getExchangeAction()
                 if (dialogue != null && dialogue.type == ExchangeAction.TALKING_WITH
                         && dialogue.value is Int && player.getCurMap() != null) {
-                    var banker = player.getCurMap().getNpc(dialogue.value as Int)
+                    val banker = player.getCurMap().getNpc(dialogue.value as Int)
                     if (banker != null && banker.template.gfxId == 9048) {
                         // The offered respuesta was validated and consumed by GameClient.
                         // Cierre only this diálogo before entering the native bank flow.
@@ -304,8 +304,8 @@ class Action {
             0 -> {
                 //Téléportation
                 try {
-                    var newMapID = (args.split(",".toRegex(), 2)[0]).toShort()
-                    var newCellID = (args.split(",".toRegex(), 2)[1]).toInt()
+                    val newMapID = (args.split(",".toRegex(), 2)[0]).toShort()
+                    val newCellID = (args.split(",".toRegex(), 2)[1]).toInt()
                     if (!player.isInPrison()) {
                         if (player.getSlaves() != null) {
                             if (player.getSlaves().size > 0) {
@@ -382,7 +382,7 @@ class Action {
                     } catch (e: NumberFormatException) {
                         e.printStackTrace();
                     }
-                    var quest = World.world.getNPCQuestion(qID)
+                    val quest = World.world.getNPCQuestion(qID)
                     if (quest == null) {
                         SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                         player.setExchangeAction(null);
@@ -399,9 +399,9 @@ class Action {
             2 -> {
                 //Téléportation
                 try {
-                    var newMapID = (args.javaSplit(",")[0]).toShort()
-                    var newCellID = (args.javaSplit(",")[1]).toInt()
-                    var verifMapID = (args.javaSplit(",")[2]).toInt()
+                    val newMapID = (args.javaSplit(",")[0]).toShort()
+                    val newCellID = (args.javaSplit(",")[1]).toInt()
+                    val verifMapID = (args.javaSplit(",")[2]).toInt()
                     if (player.getCurMap().getId().toInt() == verifMapID)
                         player.teleport(newMapID.toShort(), newCellID);
                 } catch (e: Exception) {
@@ -412,16 +412,16 @@ class Action {
             3 -> {
                 //Equip CAC - Gladiatroll
                 try {
-                    var position = Constant.ITEM_POS_ARME
-                    var quantity = 1
-                    var newCacID = (args.javaSplit(",")[0]).toInt()
-                    var VerifCertificatID = (args.javaSplit(",")[1]).toInt()
+                    val position = Constant.ITEM_POS_ARME
+                    val quantity = 1
+                    val newCacID = (args.javaSplit(",")[0]).toInt()
+                    val VerifCertificatID = (args.javaSplit(",")[1]).toInt()
                     if(feature.gladiatrool.GladiaRuntime.choose(player,newCacID))return true;
 
                     if (player.hasItemTemplate(VerifCertificatID, 1)) {
-                        var date = player.getItemTemplate(VerifCertificatID, 1)!!.getTxtStat().get(Constant.STATS_DATE)
+                        val date = player.getItemTemplate(VerifCertificatID, 1)!!.getTxtStat().get(Constant.STATS_DATE)
                         try {
-                            var timeStamp = (date!!).toLong()
+                            val timeStamp = (date!!).toLong()
                             if (System.currentTimeMillis() - timeStamp <= 60000) {
                                 SocketManager.GAME_SEND_MESSAGE(player, Lang.get(player, 21));
                                 return true;
@@ -432,23 +432,23 @@ class Action {
                         }
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + VerifCertificatID);
                     }
-                    var T = World.world.getObjTemplate(newCacID)
+                    val T = World.world.getObjTemplate(newCacID)
                     if (T == null)
                         return true;
 
                     player.unsetFullMorph();
 
-                    var exObj = player.getObjetByPos(Constant.ITEM_POS_ARME);//Objeto a el antigua posición
+                    val exObj = player.getObjetByPos(Constant.ITEM_POS_ARME);//Objeto a el antigua posición
                     if (exObj != null)//Se había d?ja un objeto sobria esta posición se d?s?quipe
                     {
-                        var obj2: GameObject? = null
-                        var exObjTpl = exObj.getTemplate()
+                        val obj2: GameObject? = null
+                        val exObjTpl = exObj.getTemplate()
                         if(Constant.isGladiatroolWeapon(exObjTpl.id)) {
                             player.removeByTemplateID(player.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().id,1);
                         }
                         else {
                             var idSetExObj = exObj.getTemplate().getPanoId()
-                            var obj2 = player.getSimilarItem(exObj)
+                            val obj2 = player.getSimilarItem(exObj)
                             if (obj2 != null)//Se el poss?de ya
                             {
                                 obj2.setQuantity(obj2.getQuantity()
@@ -473,7 +473,7 @@ class Action {
                         }
                     }
 
-                    var obj = T.createNewItem(quantity, false,1)!!
+                    val obj = T.createNewItem(quantity, false,1)!!
                     obj.setPosition(position);
                     //Si vuelve true, se el añade al mundo
                     if (player.addObjet(obj, true))
@@ -487,11 +487,11 @@ class Action {
                     if (position == Constant.ITEM_POS_ARME) {
                         morphid = obj.getTemplate().id - 12681;
                         player.setFullMorph(morphid, false, false);
-                        var fullMorph = World.world.getFullMorph(morphid)
+                        val fullMorph = World.world.getFullMorph(morphid)
 
 
                         if (player.getObjetByPos(Constant.ITEM_POS_TONIQUE_EQUILIBRAGE) != null) {
-                            var guid = player.getObjetByPos(Constant.ITEM_POS_TONIQUE_EQUILIBRAGE)!!.getGuid()
+                            val guid = player.getObjetByPos(Constant.ITEM_POS_TONIQUE_EQUILIBRAGE)!!.getGuid()
                             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(player, guid);
                             player.deleteItem(guid);
                         }
@@ -502,8 +502,8 @@ class Action {
                             player.unsetFullMorph();
                     }
 
-                    var t2 = World.world.getObjTemplate(VerifCertificatID)
-                    var obj2 = t2!!.createNewItem(1, false,1)!!
+                    val t2 = World.world.getObjTemplate(VerifCertificatID)
+                    val obj2 = t2!!.createNewItem(1, false,1)!!
                     obj2.refreshStatsObjet("325#0#0#"
                             + System.currentTimeMillis());
                     if (player.addObjet(obj2, false)) {
@@ -521,9 +521,9 @@ class Action {
             4 -> {
                 //Kamas
                 try {
-                    var count = (args).toInt()
-                    var curKamas = player.getKamas()
-                    var newKamas = curKamas + count
+                    val count = (args).toInt()
+                    val curKamas = player.getKamas()
+                    val newKamas = curKamas + count
                     if (newKamas < 0) {
                         SocketManager.GAME_SEND_Im_PACKET(player, "084;1");
                         return true;
@@ -541,18 +541,18 @@ class Action {
             5 -> {
                 //objeto
                 try {
-                    var tID = (args.javaSplit(",")[0]).toInt()
-                    var count = (args.javaSplit(",")[1]).toInt()
+                    val tID = (args.javaSplit(",")[0]).toInt()
+                    val count = (args.javaSplit(",")[1]).toInt()
                     var send = true
                     if (args.javaSplit(",").size > 2)
                         send = args.javaSplit(",")[2].equals("1");
 
                     //Si se añade
                     if (count > 0) {
-                        var T = World.world.getObjTemplate(tID)
+                        val T = World.world.getObjTemplate(tID)
                         if (T == null)
                             return true;
-                        var O = T.createNewItem(count, false,0)!!
+                        val O = T.createNewItem(count, false,0)!!
                         //Si vuelve true, se el añade al mundo
                         if (player.addObjet(O, true))
                             World.world.addGameObject(O, true);
@@ -583,10 +583,10 @@ class Action {
                 try {
                     if(client == null) return true;
                     player.setIsOnDialogAction(1);
-                    var mID = (args.javaSplit(",")[0]).toInt()
-                    var mapId = (args.javaSplit(",")[1]).toInt()
-                    var sucess = (args.javaSplit(",")[2]).toInt()
-                    var fail = (args.javaSplit(",")[3]).toInt()
+                    val mID = (args.javaSplit(",")[0]).toInt()
+                    val mapId = (args.javaSplit(",")[1]).toInt()
+                    val sucess = (args.javaSplit(",")[2]).toInt()
+                    val fail = (args.javaSplit(",")[3]).toInt()
                     if (World.world.getMetier(mID) == null)
                         return true;
                     // Si es un oficio 'basic' :
@@ -680,8 +680,8 @@ class Action {
             8 -> {
                 //Añadir una Stat
                 try {
-                    var statID = (args.split(",".toRegex(), 2)[0]).toInt()
-                    var number = (args.split(",".toRegex(), 2)[1]).toInt()
+                    val statID = (args.split(",".toRegex(), 2)[0]).toInt()
+                    val number = (args.split(",".toRegex(), 2)[1]).toInt()
                     player.getStats().addOneStat(statID, number);
                     SocketManager.GAME_SEND_STATS_PACKET(player);
                     // TODO : demasiado raro eso sirve a qué eso encore ?
@@ -703,8 +703,8 @@ class Action {
             9 -> {
                 //Aprender un hechizo
                 try {
-                    var sID = (args.split(",".toRegex(), 2)[0]).toInt()
-                    var mapId = (args.split(",".toRegex(), 2)[1]).toInt()
+                    val sID = (args.split(",".toRegex(), 2)[0]).toInt()
+                    val mapId = (args.split(",".toRegex(), 2)[1]).toInt()
                     if (World.world.getSort(sID) == null)
                         return true;
                     if (player.getCurMap().getId().toInt() != mapId)
@@ -719,7 +719,7 @@ class Action {
             10 -> {
                 //Pan/poción/carne/pez
                 try {
-                    var min = (args.split(",".toRegex(), 2)[0]).toInt()
+                    val min = (args.split(",".toRegex(), 2)[0]).toInt()
                     var max = (args.split(",".toRegex(), 2)[1]).toInt()
                     if (max == 0)
                         max = min;
@@ -744,8 +744,8 @@ class Action {
             11 -> {
                 //Definir el alineación
                 try {
-                    var newAlign = (args.split(",".toRegex(), 2)[0]).toByte()
-                    var replace = (args.split(",".toRegex(), 2)[1]).toInt() == 1
+                    val newAlign = (args.split(",".toRegex(), 2)[0]).toByte()
+                    val replace = (args.split(",".toRegex(), 2)[1]).toInt() == 1
                     if (player.get_align().toInt() != Constant.ALIGNEMENT_NEUTRE && !replace)
                         return true;
                     player.modifAlignement(newAlign.toInt());
@@ -758,27 +758,27 @@ class Action {
             12 -> {
                 //Spawn de un grupo de monstruo
                 try {
-                    var delObj = args.javaSplit(",")[0].equals("true")
-                    var inArena = args.javaSplit(",")[1].equals("true")
+                    val delObj = args.javaSplit(",")[0].equals("true")
+                    val inArena = args.javaSplit(",")[1].equals("true")
 
                     if (inArena && SoulStone.isInArenaMap(player.getCurMap().getId().toInt()))
                         return true;
 
-                    var pierrePleine = World.world.getGameObject(itemID) as SoulStone
+                    val pierrePleine = World.world.getGameObject(itemID) as SoulStone
 
-                    var groupData = pierrePleine.parseGroupData()
-                    var condition = "MiS = " + player.getId(); //Condición para que el grupo  sea lanéable que por el personaje que é usar el objeto
+                    val groupData = pierrePleine.parseGroupData()
+                    val condition = "MiS = " + player.getId(); //Condición para que el grupo  sea lanéable que por el personaje que é usar el objeto
                     if( player.getCurMap().getMobGroups().size == 0) {
 
                         player.sendMessage("la :" + player.getCurMap().getMobGroups().size );
                         player.getCurMap().spawnNewGroup(true, player.getCurCell()!!.id, groupData, condition);
                     }
                     else {
-                        var Mobgroups = player.getCurMap().getMobGroups()
-                        var it = Mobgroups.entries.iterator()
+                        val Mobgroups = player.getCurMap().getMobGroups()
+                        val it = Mobgroups.entries.iterator()
                         var i: MobGroup? = null
                         while (it.hasNext()) {
-                            var pair = it.next()
+                            val pair = it.next()
                             i = pair.value;
 
                             if (!i.getCondition().equals("")) {
@@ -841,10 +841,10 @@ class Action {
             15 -> {
                 //Téléportation mazmorra
                 try {
-                    var newMapID = (args.javaSplit(",")[0]).toShort()
-                    var newCellID = (args.javaSplit(",")[1]).toInt()
-                    var ObjetNeed = (args.javaSplit(",")[2]).toInt()
-                    var MapNeed = (args.javaSplit(",")[3]).toInt()
+                    val newMapID = (args.javaSplit(",")[0]).toShort()
+                    val newCellID = (args.javaSplit(",")[1]).toInt()
+                    val ObjetNeed = (args.javaSplit(",")[2]).toInt()
+                    val MapNeed = (args.javaSplit(",")[3]).toInt()
                     if(feature.gladiatrool.GladiaRuntime.enter(player,newMapID,newCellID,ObjetNeed,MapNeed))return true;
                     if (ObjetNeed == 0) {
                         //Téléportation sin objetos
@@ -933,10 +933,10 @@ class Action {
             16 -> {
                 //Téléportation mazmorra sin pérdida de llave
                 try {
-                    var newMapID = (args.javaSplit(",")[0]).toShort()
-                    var newCellID = (args.javaSplit(",")[1]).toInt()
-                    var ObjetNeed = (args.javaSplit(",")[2]).toInt()
-                    var MapNeed = (args.javaSplit(",")[3]).toInt()
+                    val newMapID = (args.javaSplit(",")[0]).toShort()
+                    val newCellID = (args.javaSplit(",")[1]).toInt()
+                    val ObjetNeed = (args.javaSplit(",")[2]).toInt()
+                    val MapNeed = (args.javaSplit(",")[3]).toInt()
                     if (ObjetNeed == 0) {
                         //Téléportation sin objetos
                         player.teleport(newMapID.toShort(), newCellID);
@@ -970,8 +970,8 @@ class Action {
             17 -> {
                 //Xp oficio JobID,XpValue
                 try {
-                    var JobID = (args.javaSplit(",")[0]).toInt()
-                    var XpValue = (args.javaSplit(",")[1]).toInt()
+                    val JobID = (args.javaSplit(",")[0]).toInt()
+                    val XpValue = (args.javaSplit(",")[1]).toInt()
                     if (player.getMetierByID(JobID) != null) {
                         player.getMetierByID(JobID)!!.addXp(player, XpValue.toLong());
                     }
@@ -985,10 +985,10 @@ class Action {
                 //Téléportation en sí
                 if (World.world.getHouseManager().alreadyHaveHouse(player))//Si él a una casa
                 {
-                    var obj2 = World.world.getGameObject(itemID)
+                    val obj2 = World.world.getGameObject(itemID)
                     if (player.hasItemTemplate(obj2!!.getTemplate().id, 1)) {
                         player.removeByTemplateID(obj2.getTemplate().id, 1);
-                        var h = World.world.getHouseManager().getHouseByPerso(player)
+                        val h = World.world.getHouseManager().getHouseByPerso(player)
                         if (h == null)
                             return true;
                         player.teleport(h.houseMapId.toShort(), h.houseCellId);
@@ -1004,7 +1004,7 @@ class Action {
             20 -> {
                 //+Puntos de hechizos
                 try {
-                    var pts = (args).toInt()
+                    val pts = (args).toInt()
                     if (pts < 1)
                         return true;
                     player.addSpellPoint(pts);
@@ -1018,11 +1018,11 @@ class Action {
             21 -> {
                 //+Energie
                 try {
-                    var energyMin = (args.split(",".toRegex(), 2)[0]).toInt()
+                    val energyMin = (args.split(",".toRegex(), 2)[0]).toInt()
                     var energyMax = (args.split(",".toRegex(), 2)[1]).toInt()
                     if (energyMax == 0)
                         energyMax = energyMin;
-                    var valeur = Formulas.getRandomValue(energyMin, energyMax)
+                    val valeur = Formulas.getRandomValue(energyMin, energyMax)
                     var EnergyTotal = player.getEnergy() + valeur
                     if (EnergyTotal > 10000)
                         EnergyTotal = 10000;
@@ -1037,11 +1037,11 @@ class Action {
             22 -> {
                 //+Xp
                 try {
-                    var XpAdd = (args).toInt()
+                    val XpAdd = (args).toInt()
                     if (XpAdd < 1)
                         return true;
 
-                    var TotalXp = player.getExp() + XpAdd
+                    val TotalXp = player.getExp() + XpAdd
                     player.addXp(TotalXp);
                     SocketManager.GAME_SEND_STATS_PACKET(player);
                 } catch (e: Exception) {
@@ -1052,13 +1052,13 @@ class Action {
             }
             23 -> {
                 //UnlearnJob
-                var Job = (args.split(",".toRegex(), 2)[0]).toInt()
-                var mapId = (args.split(",".toRegex(), 2)[1]).toInt()
+                val Job = (args.split(",".toRegex(), 2)[0]).toInt()
+                val mapId = (args.split(",".toRegex(), 2)[1]).toInt()
                 if (player.getCurMap().getId().toInt() != mapId)
                     return true;
                 if (Job < 1)
                     return true;
-                var m2 = player.getMetierByID(Job)
+                val m2 = player.getMetierByID(Job)
                 if (m2 == null)
                     return true;
                 player.unlearnJob(m2.id);
@@ -1069,7 +1069,7 @@ class Action {
             24 -> {
                 //Morph
                 try {
-                    var morphID = (args).toInt()
+                    val morphID = (args).toInt()
                     if (morphID < 0)
                         return true;
                     player.setGfxId(morphID);
@@ -1083,7 +1083,7 @@ class Action {
             }
             25 -> {
                 //SimpleUnMorph
-                var UnMorphID = ModernClassRegistry.getPlayerGfxId(player.getClasse(), player.getSexe())
+                val UnMorphID = ModernClassRegistry.getPlayerGfxId(player.getClasse(), player.getSexe())
                 player.setGfxId(UnMorphID);
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(player.getCurMap(), player.getId().toLong());
                 SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(player.getCurMap(), player);
@@ -1101,13 +1101,13 @@ class Action {
                 if (player.getFight() != null)
                     return true;
                 try {
-                    var mapId1 = (args.split(":".toRegex(), 2)[1]).toInt()
+                    val mapId1 = (args.split(":".toRegex(), 2)[1]).toInt()
                     if (player.getCurMap().getId().toInt() != mapId1)
                         return true;
                     for (MobAndLevel in args.split(":".toRegex(), 2)[0].javaSplit("|")) {
                         var monsterID = -1
                         var monsterLevel = -1
-                        var MobOrLevel = MobAndLevel.javaSplit(",")
+                        val MobOrLevel = MobAndLevel.javaSplit(",")
                         monsterID = (MobOrLevel[0]).toInt();
                         monsterLevel = (MobOrLevel[1]).toInt();
 
@@ -1119,7 +1119,7 @@ class Action {
                     }
                     if (ValidMobGroup.isEmpty())
                         return true;
-                    var group = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, ValidMobGroup)
+                    val group = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, ValidMobGroup)
                     player.getCurMap().startFightVersusMonstres(player, group); // Si bug startfight, voir "//Respawn de un grupo fijo" dans fight.java
                 } catch (e: Exception) {
                     e.printStackTrace();
@@ -1130,8 +1130,8 @@ class Action {
             28 -> {
                 //Desapprendre un hechizo
                 try {
-                    var sID = (args).toInt()
-                    var AncLevel = player.getSortStatBySortIfHas(sID)!!.level
+                    val sID = (args).toInt()
+                    val AncLevel = player.getSortStatBySortIfHas(sID)!!.level
                     if (player.getSortStatBySortIfHas(sID) == null)
                         return true;
                     if (AncLevel <= 1)
@@ -1145,15 +1145,15 @@ class Action {
             }
             29 -> {
                 //Desapprendre un hechizo con kamas
-                var pKamas3 = player.getKamas()
-                var payKamas = player.getLevel() * player.getLevel() * 25
+                val pKamas3 = player.getKamas()
+                val payKamas = player.getLevel() * player.getLevel() * 25
 
                 if (pKamas3 >= payKamas) {
                     var pNewKamas3 = pKamas3 - payKamas
                     if (pNewKamas3 < 0)
                         pNewKamas3 = 0;
-                    var sID = (args).toInt()
-                    var AncLevel = player.getSortStatBySortIfHas(sID)!!.level
+                    val sID = (args).toInt()
+                    val AncLevel = player.getSortStatBySortIfHas(sID)!!.level
                     if (player.getSortStatBySortIfHas(sID) == null)
                         return true;
                     if (AncLevel <= 1)
@@ -1169,7 +1169,7 @@ class Action {
             }
             30 -> {
                 //Cambio la tamaño de un personaje size
-                var size = (args).toInt()
+                val size = (args).toInt()
                 player.set_size(size);
                 SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(player.getCurMap(), player.getId().toLong());
                 SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(player.getCurMap(), player);
@@ -1207,13 +1207,13 @@ class Action {
             }
             33 -> {
                 // Stat máx a un obj pos
-                var posItem = (args).toInt()
-                var itemPos = player.getObjetByPos(posItem)
+                val posItem = (args).toInt()
+                val itemPos = player.getObjetByPos(posItem)
                 if (itemPos != null) {
                     itemPos.clearStats();
-                    var maxStats = itemPos.generateNewStatsFromTemplate(itemPos.getTemplate().getStrTemplate(), true)
+                    val maxStats = itemPos.generateNewStatsFromTemplate(itemPos.getTemplate().getStrTemplate(), true)
                     itemPos.setStats(maxStats);
-                    var idObjPos = itemPos.getGuid()
+                    val idObjPos = itemPos.getGuid()
                     player.removeItem(itemID, 1, true, true);
                     SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(player, idObjPos);
                     SocketManager.GAME_SEND_OAKO_PACKET(player, itemPos);
@@ -1225,7 +1225,7 @@ class Action {
             }
             34 -> {
                 //Loterie
-                var idLot = (args.split(",".toRegex(), 2)[0]).toInt()
+                val idLot = (args.split(",".toRegex(), 2)[0]).toInt()
                 //int mapId1 = (args.split(",".toRegex(), 2)[1]).toInt();
                 Loterie.startLoterie(player, idLot);
 
@@ -1256,10 +1256,10 @@ class Action {
             36 -> {
                 //Cout de un juego
                 try {
-                    var price = (args.javaSplit(";")[0]).toInt()
+                    val price = (args.javaSplit(";")[0]).toInt()
                     var tutorial = (args.javaSplit(";")[1]).toInt()
                     if (tutorial == 30) {
-                        var random = Formulas.getRandomValue(1, 200)
+                        val random = Formulas.getRandomValue(1, 200)
                         if (random == 100)
                             tutorial = 31;
                         else
@@ -1313,9 +1313,9 @@ class Action {
             }
             40 -> {
                 //Dar una quéte
-                var QuestID = (args).toInt()
+                val QuestID = (args).toInt()
                 var problem = false
-                var quest0 = Quest.getQuestById(QuestID)
+                val quest0 = Quest.getQuestById(QuestID)
                 if (quest0 == null) {
                     SocketManager.GAME_SEND_MESSAGE(player, "La misión es inencontrable.");
                     problem = true;
@@ -1342,15 +1342,15 @@ class Action {
             }
             43 -> {
                 //Téléportation de quéte
-                var split = args.javaSplit(";")
-                var mapid = (split[0].javaSplit(",")[0]).toInt()
+                val split = args.javaSplit(";")
+                val mapid = (split[0].javaSplit(",")[0]).toInt()
                 cellid = (split[0].javaSplit(",")[1]).toInt();
-                var mapsecu = (split[1]).toInt()
-                var questId = (split[2]).toInt()
+                val mapsecu = (split[1]).toInt()
+                val questId = (split[2]).toInt()
 
                 if (player.getCurMap().getId().toInt() != mapsecu)
                     return true;
-                var questt = player.getQuestPersoByQuestId(questId)
+                val questt = player.getQuestPersoByQuestId(questId)
                 if (questt == null || !questt.isFinish)
                     return true;
                 player.teleport(mapid.toShort(), cellid);
@@ -1358,10 +1358,10 @@ class Action {
             49 -> {
                 // Echange Gladiatroc
                 try {
-                    var tID = (args.javaSplit(",")[0]).toInt()
-                    var count = (args.javaSplit(",")[1]).toInt()
-                    var tMoney = (args.javaSplit(",")[2]).toInt()
-                    var price = (args.javaSplit(",")[3]).toInt()
+                    val tID = (args.javaSplit(",")[0]).toInt()
+                    val count = (args.javaSplit(",")[1]).toInt()
+                    val tMoney = (args.javaSplit(",")[2]).toInt()
+                    val price = (args.javaSplit(",")[3]).toInt()
 
                     if (!player.hasItemTemplate(tMoney,price)) {
                         SocketManager.GAME_SEND_BUY_ERROR_PACKET(player.getGameClient());
@@ -1376,10 +1376,10 @@ class Action {
 
                     //Si se añade
                     if (count > 0) {
-                        var T = World.world.getObjTemplate(tID)
+                        val T = World.world.getObjTemplate(tID)
                         if (T == null)
                             return true;
-                        var O = T.createNewItem(count, true,0)!!
+                        val O = T.createNewItem(count, true,0)!!
                         //Si vuelve true, se el añade al mundo
                         if (player.addObjet(O, true))
                             World.world.addGameObject(O, true);
@@ -1411,7 +1411,7 @@ class Action {
                     return true;
 
                 if (player.get_traque() != null && player.get_traque()!!.getTime() == -2L) {
-                    var xp = Formulas.getXpStalk(player.getLevel())
+                    val xp = Formulas.getXpStalk(player.getLevel())
                     player.addXp(xp.toLong());
                     player.set_traque(null);//Se elimina la traque
                     SocketManager.GAME_SEND_STATS_PACKET(player);
@@ -1423,12 +1423,12 @@ class Action {
                 }
 
                 if (player.get_traque() == null) {
-                    var t = Stalk(0, null)
+                    val t = Stalk(0, null)
                     player.set_traque(t);
                 }
                 if (player.get_traque()!!.getTime() < System.currentTimeMillis() - 600000 || player.get_traque()!!.getTime() == 0L) {
                     var tempP: Player? = null
-                    var victimes = ArrayList<Player>()
+                    val victimes = ArrayList<Player>()
                     for (victime in World.world.getOnlinePlayers()) {
                         if (victime == null || victime == player)
                             continue;
@@ -1453,11 +1453,11 @@ class Action {
                     SocketManager.GAME_SEND_MESSAGE(player, "Ahora estás cazando : " + tempP.getName(), "000000");
                     player.get_traque()!!.setTraque(tempP);
                     player.get_traque()!!.setTime(System.currentTimeMillis());
-                    var obj = player.getItemTemplate(10085)
+                    val obj = player.getItemTemplate(10085)
                     if(obj != null)
                         player.removeItem(obj.getGuid(), player.getNbItemTemplate(10085), true, true);
-                    var T = World.world.getObjTemplate(10085)
-                    var newObj = T!!.createNewItem(20, false,0)!!
+                    val T = World.world.getObjTemplate(10085)
+                    val newObj = T!!.createNewItem(20, false,0)!!
                     newObj.addTxtStat(Constant.STATS_NAME_TRAQUE, tempP.getName());
                     newObj.addTxtStat(Constant.STATS_ALIGNEMENT_TRAQUE, Integer.toHexString(tempP.get_align().toInt()) + "");
                     newObj.addTxtStat(Constant.STATS_GRADE_TRAQUE, Integer.toHexString(tempP.getALvl()) + "");
@@ -1476,7 +1476,7 @@ class Action {
                     return true;
                 if (World.world.getMap((args).toShort()) == null)
                     return true;
-                var CurMap = World.world.getMap((args).toShort())
+                val CurMap = World.world.getMap((args).toShort())
                 if (player.getFight() == null) {
                     SocketManager.GAME_SEND_FLAG_PACKET(player, CurMap!!);
                 }
@@ -1492,7 +1492,7 @@ class Action {
                         var monsterID = -1
                         var lvlMin = -1
                         var lvlMax = -1
-                        var MobOrLevel = MobAndLevel.javaSplit(",")
+                        val MobOrLevel = MobAndLevel.javaSplit(",")
                         monsterID = (MobOrLevel[0]).toInt();
                         lvlMin = (MobOrLevel[1]).toInt();
                         lvlMax = (MobOrLevel[2]).toInt();
@@ -1506,7 +1506,7 @@ class Action {
                     }
                     if (ValidMobGroup1.isEmpty())
                         return true;
-                    var group = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, ValidMobGroup1)
+                    val group = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, ValidMobGroup1)
                     player.getCurMap().startFightVersusProtectors(player, group);
                 } catch (e: Exception) {
                     e.printStackTrace();
@@ -1536,7 +1536,7 @@ class Action {
                 //Dar el abilité 'args' é una dragopavo
                 if (player.hasItemTemplate(361, 100)) {
                     player.removeByTemplateID(361, 100);
-                    var newObjAdded = World.world.getObjTemplate(9201)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(9201)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -1546,11 +1546,11 @@ class Action {
             }
             102 -> {
                 //Marier de personajes
-                var map0 = player.getCurMap()
+                val map0 = player.getCurMap()
                 if(map0.getCase(297)!!.players != null && map0.getCase(282)!!.players != null) {
                     if (map0.getCase(297)!!.players.size == 1 && map0.getCase(282)!!.players.size == 1) {
-                        var boy = map0.getCase(282)!!.players.toArray()[0] as Player
-                        var girl = map0.getCase(297)!!.players.toArray()[0] as Player
+                        val boy = map0.getCase(282)!!.players.toArray()[0] as Player
+                        val girl = map0.getCase(297)!!.players.toArray()[0] as Player
                         boy.setBlockMovement(true);
                         girl.setBlockMovement(true);
                         World.world.priestRequest(boy, girl, player);
@@ -1566,7 +1566,7 @@ class Action {
                     player.setKamas(player.getKamas() - 50000);
                     if (player.isOnline())
                         SocketManager.GAME_SEND_STATS_PACKET(player);
-                    var wife = World.world.getPlayer(player.getWife())
+                    val wife = World.world.getPlayer(player.getWife())
                     wife!!.Divorce();
                     player.Divorce();
                 }
@@ -1577,12 +1577,12 @@ class Action {
                 if (player.getCurMap().getId().toInt() != 10257)
                     return true;
 
-                var arrays = ArrayList<Couple<Short, Int>>()
+                val arrays = ArrayList<Couple<Short, Int>>()
                 for (i in args.javaSplit(";")) {
                     arrays.add(Couple((i.javaSplit(",")[0]).toShort(), (i.javaSplit(",")[1]).toInt()));
                 }
 
-                var couple = arrays.get(Formulas.random.nextInt(arrays.size))
+                val couple = arrays.get(Formulas.random.nextInt(arrays.size))
                 SocketManager.GAME_SEND_GA_PACKET(player.getGameClient(), "", "2", "" + player.getId(), "6");
                 player.teleport(couple.first, couple.second);
 
@@ -1739,7 +1739,7 @@ class Action {
             170 -> {
                 // Dar título
                 try {
-                    var title1 = (args).toInt().toByte().toInt()
+                    val title1 = (args).toInt().toByte().toInt()
                     target = World.world.getPlayerByName(player.getName());
                     target!!.set_title(title1);
                     SocketManager.GAME_SEND_MESSAGE(player, "Ahora tienes un nuevo título.");
@@ -1755,8 +1755,8 @@ class Action {
             }
             171 -> {
                 // Alineación con condición
-                var type2 = (args.javaSplit(",")[0]).toInt()
-                var mapId2 = (args.javaSplit(",")[1]).toInt()
+                val type2 = (args.javaSplit(",")[0]).toInt()
+                val mapId2 = (args.javaSplit(",")[1]).toInt()
                 if (player.get_align().toInt() > 0)
                     return true;
                 if (type2 == 1 && player.getCurMap().getId().toInt() == mapId2) {
@@ -1777,7 +1777,7 @@ class Action {
             }
             172 -> {
                 //Manitas con condición
-                var mapId4 = (args).toInt()
+                val mapId4 = (args).toInt()
                 if (player.getCurMap().getId().toInt() != mapId4)
                     return true;
                 
@@ -1797,7 +1797,7 @@ class Action {
             }
             200 -> {
                 //Animation + Condición viaje Isla Minotor
-                var pKamas2 = player.getKamas()
+                val pKamas2 = player.getKamas()
                 if (pKamas2 >= 100 && player.getCurMap().getId().toInt() == 9520) {
                     var pNewKamas2 = pKamas2 - 100
                     if (pNewKamas2 < 0)
@@ -1817,9 +1817,9 @@ class Action {
                 //Salida mazmorra wabbit
                 if (player.getCurMap().getId().toInt() != 1780)
                     return true;
-                var type11 = (args).toInt()
+                val type11 = (args).toInt()
                 if (type11 == 1) {
-                    var newObjAdded = World.world.getObjTemplate(970)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(970)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -1828,7 +1828,7 @@ class Action {
                             + 970);
                     player.teleport(844.toShort(), 212);
                 } else if (type11 == 2) {
-                    var newObjAdded = World.world.getObjTemplate(969)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(969)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -1837,7 +1837,7 @@ class Action {
                             + 969);
                     player.teleport(844.toShort(), 212);
                 } else if (type11 == 3) {
-                    var newObjAdded = World.world.getObjTemplate(971)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(971)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -1851,15 +1851,15 @@ class Action {
             220 -> {
                 // IDitem,cantidad para IDitem's,cantidad para teleport
                 try {
-                    var remove0 = args.javaSplit(";")[0]
-                    var add0 = args.javaSplit(";")[1]
-                    var add1 = args.javaSplit(";")[4]
-                    var obj0 = (remove0.javaSplit(",")[0]).toInt()
-                    var qua0 = (remove0.javaSplit(",")[1]).toInt()
-                    var newObj1 = (add0.javaSplit(",")[0]).toInt()
-                    var newQua1 = (add0.javaSplit(",")[1]).toInt()
-                    var newObj2 = (add1.javaSplit(",")[0]).toInt()
-                    var newQua2 = (add1.javaSplit(",")[1]).toInt()
+                    val remove0 = args.javaSplit(";")[0]
+                    val add0 = args.javaSplit(";")[1]
+                    val add1 = args.javaSplit(";")[4]
+                    val obj0 = (remove0.javaSplit(",")[0]).toInt()
+                    val qua0 = (remove0.javaSplit(",")[1]).toInt()
+                    val newObj1 = (add0.javaSplit(",")[0]).toInt()
+                    val newQua1 = (add0.javaSplit(",")[1]).toInt()
+                    val newObj2 = (add1.javaSplit(",")[0]).toInt()
+                    val newQua2 = (add1.javaSplit(",")[1]).toInt()
                     if (player.hasItemTemplate(obj0, qua0)) {
                         player.removeByTemplateID(obj0, qua0);
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + qua0 + "~" + obj0);
@@ -1867,12 +1867,12 @@ class Action {
                                 + newQua1 + "~" + newObj1);
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                 + newQua2 + "~" + newObj2);
-                        var newObjAdded = World.world.getObjTemplate(newObj1)!!.createNewItem(newQua1, false,0)!!
+                        val newObjAdded = World.world.getObjTemplate(newObj1)!!.createNewItem(newQua1, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                             World.world.addGameObject(newObjAdded, true);
                             player.addObjet(newObjAdded);
                         }
-                        var newObjAdded1 = World.world.getObjTemplate(newObj2)!!.createNewItem(newQua2, false,0)!!
+                        val newObjAdded1 = World.world.getObjTemplate(newObj2)!!.createNewItem(newQua2, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded1, true, -1)) {
                             World.world.addGameObject(newObjAdded1, true);
                             player.addObjet(newObjAdded1);
@@ -1890,15 +1890,15 @@ class Action {
             221 -> {
                 // IDitem,cantidad para IDitem's,cantidad para teleport
                 try {
-                    var remove0 = args.javaSplit(";")[0]
-                    var remove1 = args.javaSplit(";")[1]
-                    var add = args.javaSplit(";")[4]
-                    var obj0 = (remove0.javaSplit(",")[0]).toInt()
-                    var qua0 = (remove0.javaSplit(",")[1]).toInt()
-                    var obj1 = (remove1.javaSplit(",")[0]).toInt()
-                    var qua1 = (remove1.javaSplit(",")[1]).toInt()
-                    var newObj1 = (add.javaSplit(",")[0]).toInt()
-                    var newQua1 = (add.javaSplit(",")[1]).toInt()
+                    val remove0 = args.javaSplit(";")[0]
+                    val remove1 = args.javaSplit(";")[1]
+                    val add = args.javaSplit(";")[4]
+                    val obj0 = (remove0.javaSplit(",")[0]).toInt()
+                    val qua0 = (remove0.javaSplit(",")[1]).toInt()
+                    val obj1 = (remove1.javaSplit(",")[0]).toInt()
+                    val qua1 = (remove1.javaSplit(",")[1]).toInt()
+                    val newObj1 = (add.javaSplit(",")[0]).toInt()
+                    val newQua1 = (add.javaSplit(",")[1]).toInt()
                     if (player.hasItemTemplate(obj0, qua0)
                             && player.hasItemTemplate(obj1, qua1)) {
                         player.removeByTemplateID(obj0, qua0);
@@ -1907,7 +1907,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + qua1 + "~" + obj1);
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                 + newQua1 + "~" + newObj1);
-                        var newObjAdded = World.world.getObjTemplate(newObj1)!!.createNewItem(newQua1, false,0)!!
+                        val newObjAdded = World.world.getObjTemplate(newObj1)!!.createNewItem(newQua1, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                             World.world.addGameObject(newObjAdded, true);
                             player.addObjet(newObjAdded);
@@ -1925,22 +1925,22 @@ class Action {
             222 -> {
                 // IDitem,cantidad para IDitem's,cantidad para teleport
                 try {
-                    var remove0 = args.javaSplit(";")[0]
-                    var remove1 = args.javaSplit(";")[1]
-                    var remove2 = args.javaSplit(";")[2]
-                    var remove3 = args.javaSplit(";")[3]
-                    var add = args.javaSplit(";")[4]
-                    var verifMapId = (args.javaSplit(";")[5]).toInt()
-                    var obj0 = (remove0.javaSplit(",")[0]).toInt()
-                    var qua0 = (remove0.javaSplit(",")[1]).toInt()
-                    var obj1 = (remove1.javaSplit(",")[0]).toInt()
-                    var qua1 = (remove1.javaSplit(",")[1]).toInt()
-                    var obj2 = (remove2.javaSplit(",")[0]).toInt()
-                    var qua2 = (remove2.javaSplit(",")[1]).toInt()
-                    var obj3 = (remove3.javaSplit(",")[0]).toInt()
-                    var qua3 = (remove3.javaSplit(",")[1]).toInt()
-                    var mapID = (add.javaSplit(",")[0]).toInt()
-                    var cellID = (add.javaSplit(",")[1]).toInt()
+                    val remove0 = args.javaSplit(";")[0]
+                    val remove1 = args.javaSplit(";")[1]
+                    val remove2 = args.javaSplit(";")[2]
+                    val remove3 = args.javaSplit(";")[3]
+                    val add = args.javaSplit(";")[4]
+                    val verifMapId = (args.javaSplit(";")[5]).toInt()
+                    val obj0 = (remove0.javaSplit(",")[0]).toInt()
+                    val qua0 = (remove0.javaSplit(",")[1]).toInt()
+                    val obj1 = (remove1.javaSplit(",")[0]).toInt()
+                    val qua1 = (remove1.javaSplit(",")[1]).toInt()
+                    val obj2 = (remove2.javaSplit(",")[0]).toInt()
+                    val qua2 = (remove2.javaSplit(",")[1]).toInt()
+                    val obj3 = (remove3.javaSplit(",")[0]).toInt()
+                    val qua3 = (remove3.javaSplit(",")[1]).toInt()
+                    val mapID = (add.javaSplit(",")[0]).toInt()
+                    val cellID = (add.javaSplit(",")[1]).toInt()
 
                     if (player.hasItemTemplate(obj0, qua0)
                             && player.hasItemTemplate(obj1, qua1)
@@ -1971,24 +1971,24 @@ class Action {
             223 -> {
                 // IDitem,cantidad para IDitem's,cantidad
                 try {
-                    var remove0 = args.javaSplit(";")[0]
-                    var remove1 = args.javaSplit(";")[1]
-                    var remove2 = args.javaSplit(";")[2]
-                    var remove3 = args.javaSplit(";")[3]
-                    var remove4 = args.javaSplit(";")[4]
-                    var add = args.javaSplit(";")[5]
-                    var obj0 = (remove0.javaSplit(",")[0]).toInt()
-                    var qua0 = (remove0.javaSplit(",")[1]).toInt()
-                    var obj1 = (remove1.javaSplit(",")[0]).toInt()
-                    var qua1 = (remove1.javaSplit(",")[1]).toInt()
-                    var obj2 = (remove2.javaSplit(",")[0]).toInt()
-                    var qua2 = (remove2.javaSplit(",")[1]).toInt()
-                    var obj3 = (remove3.javaSplit(",")[0]).toInt()
-                    var qua3 = (remove3.javaSplit(",")[1]).toInt()
-                    var obj4 = (remove4.javaSplit(",")[0]).toInt()
-                    var qua4 = (remove4.javaSplit(",")[1]).toInt()
-                    var newItem = (add.javaSplit(",")[0]).toInt()
-                    var quaNewItem = (add.javaSplit(",")[1]).toInt()
+                    val remove0 = args.javaSplit(";")[0]
+                    val remove1 = args.javaSplit(";")[1]
+                    val remove2 = args.javaSplit(";")[2]
+                    val remove3 = args.javaSplit(";")[3]
+                    val remove4 = args.javaSplit(";")[4]
+                    val add = args.javaSplit(";")[5]
+                    val obj0 = (remove0.javaSplit(",")[0]).toInt()
+                    val qua0 = (remove0.javaSplit(",")[1]).toInt()
+                    val obj1 = (remove1.javaSplit(",")[0]).toInt()
+                    val qua1 = (remove1.javaSplit(",")[1]).toInt()
+                    val obj2 = (remove2.javaSplit(",")[0]).toInt()
+                    val qua2 = (remove2.javaSplit(",")[1]).toInt()
+                    val obj3 = (remove3.javaSplit(",")[0]).toInt()
+                    val qua3 = (remove3.javaSplit(",")[1]).toInt()
+                    val obj4 = (remove4.javaSplit(",")[0]).toInt()
+                    val qua4 = (remove4.javaSplit(",")[1]).toInt()
+                    val newItem = (add.javaSplit(",")[0]).toInt()
+                    val quaNewItem = (add.javaSplit(",")[1]).toInt()
                     if (player.hasItemTemplate(obj0, qua0)
                             && player.hasItemTemplate(obj1, qua1)
                             && player.hasItemTemplate(obj2, qua2)
@@ -1999,7 +1999,7 @@ class Action {
                         player.removeByTemplateID(obj2, qua2);
                         player.removeByTemplateID(obj3, qua3);
                         player.removeByTemplateID(obj4, qua4);
-                        var newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
+                        val newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                             World.world.addGameObject(newObjAdded, true);
                             player.addObjet(newObjAdded);
@@ -2024,21 +2024,21 @@ class Action {
             224 -> {
                 // IDitem,cantidad para IDitem's,cantidad
                 try {
-                    var remove0 = args.javaSplit(";")[0]
-                    var remove1 = args.javaSplit(";")[1]
-                    var remove2 = args.javaSplit(";")[2]
-                    var remove3 = args.javaSplit(";")[3]
-                    var add = args.javaSplit(";")[4]
-                    var obj0 = (remove0.javaSplit(",")[0]).toInt()
-                    var qua0 = (remove0.javaSplit(",")[1]).toInt()
-                    var obj1 = (remove1.javaSplit(",")[0]).toInt()
-                    var qua1 = (remove1.javaSplit(",")[1]).toInt()
-                    var obj2 = (remove2.javaSplit(",")[0]).toInt()
-                    var qua2 = (remove2.javaSplit(",")[1]).toInt()
-                    var obj3 = (remove3.javaSplit(",")[0]).toInt()
-                    var qua3 = (remove3.javaSplit(",")[1]).toInt()
-                    var newItem = (add.javaSplit(",")[0]).toInt()
-                    var quaNewItem = (add.javaSplit(",")[1]).toInt()
+                    val remove0 = args.javaSplit(";")[0]
+                    val remove1 = args.javaSplit(";")[1]
+                    val remove2 = args.javaSplit(";")[2]
+                    val remove3 = args.javaSplit(";")[3]
+                    val add = args.javaSplit(";")[4]
+                    val obj0 = (remove0.javaSplit(",")[0]).toInt()
+                    val qua0 = (remove0.javaSplit(",")[1]).toInt()
+                    val obj1 = (remove1.javaSplit(",")[0]).toInt()
+                    val qua1 = (remove1.javaSplit(",")[1]).toInt()
+                    val obj2 = (remove2.javaSplit(",")[0]).toInt()
+                    val qua2 = (remove2.javaSplit(",")[1]).toInt()
+                    val obj3 = (remove3.javaSplit(",")[0]).toInt()
+                    val qua3 = (remove3.javaSplit(",")[1]).toInt()
+                    val newItem = (add.javaSplit(",")[0]).toInt()
+                    val quaNewItem = (add.javaSplit(",")[1]).toInt()
                     if (player.hasItemTemplate(obj0, qua0)
                             && player.hasItemTemplate(obj1, qua1)
                             && player.hasItemTemplate(obj2, qua2)
@@ -2047,7 +2047,7 @@ class Action {
                         player.removeByTemplateID(obj1, qua1);
                         player.removeByTemplateID(obj2, qua2);
                         player.removeByTemplateID(obj3, qua3);
-                        var newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
+                        val newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                             World.world.addGameObject(newObjAdded, true);
                             player.addObjet(newObjAdded);
@@ -2071,25 +2071,25 @@ class Action {
             225 -> {
                 // IDitem,cantidad para IDitem's,cantidad
                 try {
-                    var remove0 = args.javaSplit(";")[0]
-                    var remove1 = args.javaSplit(";")[1]
-                    var remove2 = args.javaSplit(";")[2]
-                    var add = args.javaSplit(";")[3]
-                    var obj0 = (remove0.javaSplit(",")[0]).toInt()
-                    var qua0 = (remove0.javaSplit(",")[1]).toInt()
-                    var obj1 = (remove1.javaSplit(",")[0]).toInt()
-                    var qua1 = (remove1.javaSplit(",")[1]).toInt()
-                    var obj2 = (remove2.javaSplit(",")[0]).toInt()
-                    var qua2 = (remove2.javaSplit(",")[1]).toInt()
-                    var newItem = (add.javaSplit(",")[0]).toInt()
-                    var quaNewItem = (add.javaSplit(",")[1]).toInt()
+                    val remove0 = args.javaSplit(";")[0]
+                    val remove1 = args.javaSplit(";")[1]
+                    val remove2 = args.javaSplit(";")[2]
+                    val add = args.javaSplit(";")[3]
+                    val obj0 = (remove0.javaSplit(",")[0]).toInt()
+                    val qua0 = (remove0.javaSplit(",")[1]).toInt()
+                    val obj1 = (remove1.javaSplit(",")[0]).toInt()
+                    val qua1 = (remove1.javaSplit(",")[1]).toInt()
+                    val obj2 = (remove2.javaSplit(",")[0]).toInt()
+                    val qua2 = (remove2.javaSplit(",")[1]).toInt()
+                    val newItem = (add.javaSplit(",")[0]).toInt()
+                    val quaNewItem = (add.javaSplit(",")[1]).toInt()
                     if (player.hasItemTemplate(obj0, qua0)
                             && player.hasItemTemplate(obj1, qua1)
                             && player.hasItemTemplate(obj2, qua2)) {
                         player.removeByTemplateID(obj0, qua0);
                         player.removeByTemplateID(obj1, qua1);
                         player.removeByTemplateID(obj2, qua2);
-                        var newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
+                        val newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                             World.world.addGameObject(newObjAdded, true);
                             player.addObjet(newObjAdded);
@@ -2116,12 +2116,12 @@ class Action {
                     player.removeByTemplateID(1019, 1);
                     player.removeByTemplateID(1021, 1);
                     player.removeByTemplateID(1089, 1);
-                    var newObj1 = World.world.getObjTemplate(1020)!!.createNewItem(1, false,0)!!
+                    val newObj1 = World.world.getObjTemplate(1020)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObj1, true, -1)) {
                         World.world.addGameObject(newObj1, true);
                         player.addObjet(newObj1);
                     }
-                    var newObj2 = World.world.getObjTemplate(1022)!!.createNewItem(1, false,0)!!
+                    val newObj2 = World.world.getObjTemplate(1022)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObj2, true, -1)) {
                         World.world.addGameObject(newObj2, true);
                         player.addObjet(newObj2);
@@ -2138,7 +2138,7 @@ class Action {
             }
             227 -> {
                 //Animation + Condición viaje Isla Wabbit
-                var pKamas = player.getKamas()
+                val pKamas = player.getKamas()
                 if (pKamas >= 500 && player.getCurMap().getId().toInt() == 167) {
                     var pNewKamas = pKamas - 500
                     if (pNewKamas < 0)
@@ -2157,8 +2157,8 @@ class Action {
             228 -> {
                 //Hacer animation Fuera de Combate
                 try {
-                    var AnimationId = (args).toInt()
-                    var animation = World.world.getAnimation(AnimationId)
+                    val AnimationId = (args).toInt()
+                    val animation = World.world.getAnimation(AnimationId)
                     if (player.getFight() != null)
                         return true;
                     player.changeOrientation(1);
@@ -2171,8 +2171,8 @@ class Action {
             }
             229 -> {
                 //Animation de incarnam é astrub
-                var map = Constant.getClassStatueMap(player.getClasse())
-                var cell = Constant.getClassStatueCell(player.getClasse())
+                val map = Constant.getClassStatueMap(player.getClasse())
+                val cell = Constant.getClassStatueCell(player.getClasse())
                 SocketManager.GAME_SEND_GA_PACKET(player.getGameClient(), "", "2", "" + player.getId(), "7");
                 player.teleport(map, cell);
                 player.set_savePos("" + map + "," + cell);
@@ -2182,12 +2182,12 @@ class Action {
             230 -> {
                 //Punto Tienda
                 try {
-                    var pts = (args).toInt()
+                    val pts = (args).toInt()
                     if (!player.getAccount().hasBoutiqueAccount()) {
                         player.sendMessage("Ninguna cuenta de tienda compatible está disponible.");
                         return true;
                     }
-                    var points = player.getAccount().getBoutiquePoints()
+                    val points = player.getAccount().getBoutiquePoints()
                     var ptsTotal = points    + pts
                     if (ptsTotal < 0)
                         ptsTotal = 0;
@@ -2209,15 +2209,15 @@ class Action {
             231 -> {
                 // IDitem,cantidad para IDitem's,cantidad
                 try {
-                    var remove = args.javaSplit(";")[0]
-                    var add = args.javaSplit(";")[1]
-                    var obj = (remove.javaSplit(",")[0]).toInt()
-                    var qua = (remove.javaSplit(",")[1]).toInt()
-                    var newItem = (add.javaSplit(",")[0]).toInt()
-                    var quaNewItem = (add.javaSplit(",")[1]).toInt()
+                    val remove = args.javaSplit(";")[0]
+                    val add = args.javaSplit(";")[1]
+                    val obj = (remove.javaSplit(",")[0]).toInt()
+                    val qua = (remove.javaSplit(",")[1]).toInt()
+                    val newItem = (add.javaSplit(",")[0]).toInt()
+                    val quaNewItem = (add.javaSplit(",")[1]).toInt()
                     if (player.hasItemTemplate(obj, qua)) {
                         player.removeByTemplateID(obj, qua);
-                        var newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
+                        val newObjAdded = World.world.getObjTemplate(newItem)!!.createNewItem(quaNewItem, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                             World.world.addGameObject(newObjAdded, true);
                             player.addObjet(newObjAdded);
@@ -2239,7 +2239,7 @@ class Action {
                 if (player.getFight() != null)
                     return true;
                 var ValidMobGroup2 = ""
-                var pMap = player.getCurMap().getId().toInt().toInt()
+                val pMap = player.getCurMap().getId().toInt().toInt()
                 if (pMap == 10131 || pMap == 10132 || pMap == 10133
                         || pMap == 10134 || pMap == 10135 || pMap == 10136
                         || pMap == 10137 || pMap == 10138) {
@@ -2247,7 +2247,7 @@ class Action {
                         for (MobAndLevel in args.javaSplit("|")) {
                             var monsterID = -1
                             var monsterLevel = -1
-                            var MobOrLevel = MobAndLevel.javaSplit(",")
+                            val MobOrLevel = MobAndLevel.javaSplit(",")
                             monsterID = (MobOrLevel[0]).toInt();
                             monsterLevel = (MobOrLevel[1]).toInt();
 
@@ -2259,7 +2259,7 @@ class Action {
                         }
                         if (ValidMobGroup2.isEmpty())
                             return true;
-                        var group = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, ValidMobGroup2)
+                        val group = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, ValidMobGroup2)
                         player.getCurMap().startFightVersusMonstres(player, group);// Si bug startfight, voir "//Respawn de un grupo fijo" dans fight.java
                     } catch (e: Exception) {
                         e.printStackTrace();
@@ -2273,22 +2273,22 @@ class Action {
             233 -> {
                 //Piedra de ame en aréne
                 try {
-                    var tID = (args.javaSplit(",")[0]).toInt()
-                    var count = (args.javaSplit(",")[1]).toInt()
+                    val tID = (args.javaSplit(",")[0]).toInt()
+                    val count = (args.javaSplit(",")[1]).toInt()
                     var send = true
                     if (args.javaSplit(",").size > 2)
                         send = args.javaSplit(",")[2].equals("1");
-                    var pMap2 = player.getCurMap().getId().toInt()
+                    val pMap2 = player.getCurMap().getId().toInt()
                     if (pMap2 == 10131 || pMap2 == 10132 || pMap2 == 10133
                             || pMap2 == 10134 || pMap2 == 10135
                             || pMap2 == 10136 || pMap2 == 10137
                             || pMap2 == 10138) {
                         //Si se añade
                         if (count > 0) {
-                            var T = World.world.getObjTemplate(tID)
+                            val T = World.world.getObjTemplate(tID)
                             if (T == null)
                                 return true;
-                            var O = T.createNewItem(count, false,0)!!
+                            val O = T.createNewItem(count, false,0)!!
                             //Si vuelve true, se el añade al mundo
                             if (player.addObjet(O, true))
                                 World.world.addGameObject(O, true);
@@ -2318,12 +2318,12 @@ class Action {
             }
             234 -> {
                 //Añadido de un objeto en función de el mapa
-                var IdObj = (args.javaSplit(";")[0]).toInt()
-                var MapId = (args.javaSplit(";")[1]).toInt()
+                val IdObj = (args.javaSplit(";")[0]).toInt()
+                val MapId = (args.javaSplit(";")[1]).toInt()
                 if (player.getCurMap().getId().toInt() != MapId)
                     return true;
                 if (!player.hasItemTemplate(IdObj, 1)) {
-                    var newObjAdded = World.world.getObjTemplate(IdObj)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(IdObj)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -2344,7 +2344,7 @@ class Action {
                         player.removeByTemplateID(368, 1);
                         player.removeByTemplateID(369, 1);
 
-                        var newObjAdded = World.world.getObjTemplate(960)!!.createNewItem(1, false,0)!!
+                        val newObjAdded = World.world.getObjTemplate(960)!!.createNewItem(1, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                             World.world.addGameObject(newObjAdded, true);
                             player.addObjet(newObjAdded);
@@ -2388,8 +2388,8 @@ class Action {
                 if (player.getKamas() >= 10
                         && player.getCurMap().getId().toInt() == 6863) {
                     if (player.hasItemTemplate(6653, 1)) {
-                        var date = player.getItemTemplate(6653, 1)!!.getTxtStat().get(Constant.STATS_DATE)
-                        var timeStamp = (date!!.javaSplit("#")[3]).toLong()
+                        val date = player.getItemTemplate(6653, 1)!!.getTxtStat().get(Constant.STATS_DATE)
+                        val timeStamp = (date!!.javaSplit("#")[3]).toLong()
                         if (System.currentTimeMillis() - timeStamp <= 86400000) {
                             SocketManager.GAME_SEND_MESSAGE(player, "Tu ticket es bueno.");
                             return true;
@@ -2404,8 +2404,8 @@ class Action {
                     player.setKamas(rK);
                     if (player.isOnline())
                         SocketManager.GAME_SEND_STATS_PACKET(player);
-                    var OT = World.world.getObjTemplate(6653)
-                    var obj = OT!!.createNewItem(1, false,0)!!
+                    val OT = World.world.getObjTemplate(6653)
+                    val obj = OT!!.createNewItem(1, false,0)!!
                     if (player.addObjet(obj, true))//Si el jugador no tenía de objeto similar
                         World.world.addGameObject(obj, true);
                     obj.refreshStatsObjet("325#0#0#"
@@ -2418,7 +2418,7 @@ class Action {
             }
             242 -> {
                 //Bendición.
-                var IdObj2 = (args).toInt()
+                val IdObj2 = (args).toInt()
                 if (player.getFight() != null) {
                 }
                 player.setBenediction(IdObj2);
@@ -2426,7 +2426,7 @@ class Action {
             }
             243 -> {
                 //Maldición.
-                var IdObj3 = (args).toInt()
+                val IdObj3 = (args).toInt()
                 if (player.getFight() != null) {
                 }
                 player.setMalediction(IdObj3);
@@ -2445,7 +2445,7 @@ class Action {
                     player.setKamas(rK);
                     if (player.isOnline())
                         SocketManager.GAME_SEND_STATS_PACKET(player);
-                    var newObjAdded = World.world.getObjTemplate(998)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(998)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -2469,7 +2469,7 @@ class Action {
                     player.setKamas(rK);
                     if (player.isOnline())
                         SocketManager.GAME_SEND_STATS_PACKET(player);
-                    var newObjAdded = World.world.getObjTemplate(1004)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(1004)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -2516,7 +2516,7 @@ class Action {
                     player.removeByTemplateID(1001, 2);
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 2 + "~"
                             + 1001);
-                    var newObjAdded = World.world.getObjTemplate(6716)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(6716)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -2582,7 +2582,7 @@ class Action {
                     player.removeByTemplateID(1009, 1);
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~"
                             + 1009);
-                    var newObjAdded = World.world.getObjTemplate(1086)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(1086)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -2617,7 +2617,7 @@ class Action {
                     player.removeByTemplateID(1086, 1);
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~"
                             + 1086);
-                    var newObjAdded = World.world.getObjTemplate(1088)!!.createNewItem(1, false,0)!!
+                    val newObjAdded = World.world.getObjTemplate(1088)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                         World.world.addGameObject(newObjAdded, true);
                         player.addObjet(newObjAdded);
@@ -2625,7 +2625,7 @@ class Action {
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                             + 1088);
 
-                    var quest = World.world.getNPCQuestion(577)
+                    val quest = World.world.getNPCQuestion(577)
                     if (quest == null) {
                         SocketManager.GAME_SEND_END_DIALOG_PACKET(player.getGameClient());
                         player.setExchangeAction(null);
@@ -2646,7 +2646,7 @@ class Action {
                 if (player.getKamas() >= 1000
                         && player.getCurMap().getId().toInt() == 1014) {
                     player.setKamas(player.getKamas() - 1000);
-                    var newObjAdded11 = World.world.getObjTemplate(1089)!!.createNewItem(1, false,0)!!
+                    val newObjAdded11 = World.world.getObjTemplate(1089)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
                         World.world.addGameObject(newObjAdded11, true);
                         player.addObjet(newObjAdded11);
@@ -2664,7 +2664,7 @@ class Action {
                 if (player.getCurMap().getId().toInt() != 2084)
                     return true;
                 player.teleport(1856.toShort(), 226);
-                var newObjAdded = World.world.getObjTemplate(1728)!!.createNewItem(1, false,0)!!
+                val newObjAdded = World.world.getObjTemplate(1728)!!.createNewItem(1, false,0)!!
                 if (!player.addObjetSimiler(newObjAdded, true, -1)) {
                     World.world.addGameObject(newObjAdded, true);
                     player.addObjet(newObjAdded);
@@ -2678,7 +2678,7 @@ class Action {
                 if (player.getCurMap().getId().toInt() != 9767)
                     return true;
                 player.teleport(9470.toShort(), 198);
-                var newObjAdded1 = World.world.getObjTemplate(8000)!!.createNewItem(1, false,0)!!
+                val newObjAdded1 = World.world.getObjTemplate(8000)!!.createNewItem(1, false,0)!!
                 if (!player.addObjetSimiler(newObjAdded1, true, -1)) {
                     World.world.addGameObject(newObjAdded1, true);
                     player.addObjet(newObjAdded1);
@@ -2708,7 +2708,7 @@ class Action {
                     player.removeByTemplateID(969, 1);
                     player.removeByTemplateID(970, 1);
                     player.removeByTemplateID(971, 1);
-                    var newObjAdded11 = World.world.getObjTemplate(972)!!.createNewItem(1, false,0)!!
+                    val newObjAdded11 = World.world.getObjTemplate(972)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
                         World.world.addGameObject(newObjAdded11, true);
                         player.addObjet(newObjAdded11);
@@ -2729,7 +2729,7 @@ class Action {
                         e.printStackTrace();
                     }
                     if (type111 == 1) {
-                        var newObjAdded11 = World.world.getObjTemplate(7890)!!.createNewItem(1, false,0)!!
+                        val newObjAdded11 = World.world.getObjTemplate(7890)!!.createNewItem(1, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
                             World.world.addGameObject(newObjAdded11, true);
                             player.addObjet(newObjAdded11);
@@ -2737,7 +2737,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + 7890);
                     }
                     if (type111 == 2) {
-                        var newObjAdded11 = World.world.getObjTemplate(7889)!!.createNewItem(1, false,0)!!
+                        val newObjAdded11 = World.world.getObjTemplate(7889)!!.createNewItem(1, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
                             World.world.addGameObject(newObjAdded11, true);
                             player.addObjet(newObjAdded11);
@@ -2745,7 +2745,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + 7889);
                     }
                     if (type111 == 3) {
-                        var newObjAdded11 = World.world.getObjTemplate(7888)!!.createNewItem(1, false,0)!!
+                        val newObjAdded11 = World.world.getObjTemplate(7888)!!.createNewItem(1, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
                             World.world.addGameObject(newObjAdded11, true);
                             player.addObjet(newObjAdded11);
@@ -2753,7 +2753,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + 7888);
                     }
                     if (type111 == 4) {
-                        var newObjAdded11 = World.world.getObjTemplate(7887)!!.createNewItem(1, false,0)!!
+                        val newObjAdded11 = World.world.getObjTemplate(7887)!!.createNewItem(1, false,0)!!
                         if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
                             World.world.addGameObject(newObjAdded11, true);
                             player.addObjet(newObjAdded11);
@@ -2973,7 +2973,7 @@ class Action {
                 //Mazmorra Kitsoune : Recompensa
                 if (player.getCurMap().getId().toInt() == 8317) {
                     player.teleport(8236.toShort(), 370);
-                    var newObjAdded11 = World.world.getObjTemplate(7415)!!.createNewItem(1, false,0)!!
+                    val newObjAdded11 = World.world.getObjTemplate(7415)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
                         World.world.addGameObject(newObjAdded11, true);
                         player.addObjet(newObjAdded11);
@@ -2986,14 +2986,14 @@ class Action {
             509 -> {
                 //Mazmorra Bworker : Recompensa
                 player.teleport(4786.toShort(), 300);
-                var newObjAdded11 = World.world.getObjTemplate(6885)!!.createNewItem(1, false,0)!!
+                val newObjAdded11 = World.world.getObjTemplate(6885)!!.createNewItem(1, false,0)!!
                 if (!player.addObjetSimiler(newObjAdded11, true, -1)) {
                     World.world.addGameObject(newObjAdded11, true);
                     player.addObjet(newObjAdded11);
                 }
                 SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~"
                         + 6885);
-                var newObjAdded12 = World.world.getObjTemplate(8388)!!.createNewItem(1, false,0)!!
+                val newObjAdded12 = World.world.getObjTemplate(8388)!!.createNewItem(1, false,0)!!
                 if (!player.addObjetSimiler(newObjAdded12, true, -1)) {
                     World.world.addGameObject(newObjAdded12, true);
                     player.addObjet(newObjAdded12);
@@ -3007,7 +3007,7 @@ class Action {
                 if (player.getCurMap().getId().toInt() == 3373
                         && player.hasItemTemplate(6885, 1)) {
                     player.removeByTemplateID(6885, 1);
-                    var newObjAdded121 = World.world.getObjTemplate(6887)!!.createNewItem(1, false,0)!!
+                    val newObjAdded121 = World.world.getObjTemplate(6887)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded121, true, -1)) {
                         World.world.addGameObject(newObjAdded121, true);
                         player.addObjet(newObjAdded121);
@@ -3021,8 +3021,8 @@ class Action {
             }
             511 -> {
                 //Regalo Bworker
-                var cadeau = Loterie.getCadeauBworker()
-                var newObjAdded121 = World.world.getObjTemplate(cadeau)!!.createNewItem(1, false,0)!!
+                val cadeau = Loterie.getCadeauBworker()
+                val newObjAdded121 = World.world.getObjTemplate(cadeau)!!.createNewItem(1, false,0)!!
                 if (!player.addObjetSimiler(newObjAdded121, true, -1)) {
                     World.world.addGameObject(newObjAdded121, true);
                     player.addObjet(newObjAdded121);
@@ -3035,7 +3035,7 @@ class Action {
                 //Rata Blanco : Recompensa
                 if (player.getCurMap().getId().toInt() == 10213) {
                     player.teleport(6536.toShort(), 273);
-                    var newObjAdded111 = World.world.getObjTemplate(8476)!!.createNewItem(1, false,0)!!
+                    val newObjAdded111 = World.world.getObjTemplate(8476)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded111, true, -1)) {
                         World.world.addGameObject(newObjAdded111, true);
                         player.addObjet(newObjAdded111);
@@ -3049,7 +3049,7 @@ class Action {
                 //Rata negro : Recompensa
                 if (player.getCurMap().getId().toInt() == 10199) {
                     player.teleport(6738.toShort(), 213);
-                    var newObjAdded111 = World.world.getObjTemplate(8477)!!.createNewItem(1, false,0)!!
+                    val newObjAdded111 = World.world.getObjTemplate(8477)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded111, true, -1)) {
                         World.world.addGameObject(newObjAdded111, true);
                         player.addObjet(newObjAdded111);
@@ -3078,7 +3078,7 @@ class Action {
                 //Recompensa Pandikaze
                 if (player.getCurMap().getId().toInt() == 8497) {
                     player.teleport(8167.toShort(), 252);
-                    var newObjAdded111 = World.world.getObjTemplate(7414)!!.createNewItem(1, false,0)!!
+                    val newObjAdded111 = World.world.getObjTemplate(7414)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded111, true, -1)) {
                         World.world.addGameObject(newObjAdded111, true);
                         player.addObjet(newObjAdded111);
@@ -3092,7 +3092,7 @@ class Action {
                 //Chenil compra poudre eniripsa
                 if (player.getCurMap().getId().toInt() == 1140
                         && player.getKamas() >= 1000) {
-                    var newObjAdded111 = World.world.getObjTemplate(2239)!!.createNewItem(1, false,0)!!
+                    val newObjAdded111 = World.world.getObjTemplate(2239)!!.createNewItem(1, false,0)!!
                     if (!player.addObjetSimiler(newObjAdded111, true, -1)) {
                         World.world.addGameObject(newObjAdded111, true);
                         player.addObjet(newObjAdded111);
@@ -3104,10 +3104,10 @@ class Action {
             }
             517 -> {
                 //Entrada mazmorra mascota 9052,268 - O: 7 - Transformation mazmorra abra
-                var mapId = (args.javaSplit(";")[0].javaSplit(",")[0]).toInt();
-                var cellId = (args.javaSplit(";")[0].javaSplit(",")[1]).toInt()
-                var mapSecu = (args.javaSplit(";")[1]).toInt()
-                var id = (args.javaSplit(";")[2]).toInt()
+                val mapId = (args.javaSplit(";")[0].javaSplit(",")[0]).toInt();
+                val cellId = (args.javaSplit(";")[0].javaSplit(",")[1]).toInt()
+                val mapSecu = (args.javaSplit(";")[1]).toInt()
+                val id = (args.javaSplit(";")[2]).toInt()
                 if (player.getCurMap().getId().toInt() != mapSecu)
                     return true;
                 if (player.getCurMap().getId().toInt() == 9052) {
@@ -3125,9 +3125,9 @@ class Action {
             }
             518 -> {
                 //Démorph + TP : Mazmorra abra, mascota
-                var mapId = (args.javaSplit(";")[0].javaSplit(",")[0]).toInt();
-                var cellId = (args.javaSplit(";")[0].javaSplit(",")[1]).toInt();
-                var mapSecu = (args.javaSplit(";")[1]).toInt();
+                val mapId = (args.javaSplit(";")[0].javaSplit(",")[0]).toInt();
+                val cellId = (args.javaSplit(";")[0].javaSplit(",")[1]).toInt();
+                val mapSecu = (args.javaSplit(";")[1]).toInt();
                 if (player.getCurMap().getId().toInt() != mapSecu)
                     return true;
                 player.unsetFullMorph();
@@ -3136,9 +3136,9 @@ class Action {
             }
             519 -> {
                 //Mazmorra Gruta Hesque, Arche, Rasboul, Tynril
-                var mapId = (args.javaSplit(";")[0].javaSplit(",")[0]).toInt();
-                var cellId = (args.javaSplit(";")[0].javaSplit(",")[1]).toInt();
-                var mapSecu = (args.javaSplit(";")[1]).toInt();
+                val mapId = (args.javaSplit(";")[0].javaSplit(",")[0]).toInt();
+                val cellId = (args.javaSplit(";")[0].javaSplit(",")[1]).toInt();
+                val mapSecu = (args.javaSplit(";")[1]).toInt();
                 if (player.getCurMap().getId().toInt() != mapSecu)
                     return true;
                 var obj1 = World.world.getObjTemplate((args.javaSplit(";")[2]).toInt())!!.createNewItem(1, false,0)
@@ -3159,12 +3159,12 @@ class Action {
                 if (player.getCurMap().getId().toInt() != 8497)
                     return true;
 
-                var obj1 = World.world.getObjTemplate(7414)!!.createNewItem(1, false,0);
+                val obj1 = World.world.getObjTemplate(7414)!!.createNewItem(1, false,0);
                 if (player.addObjet(obj1!!, true))
                     World.world.addGameObject(obj1, true);
                 player.send("Im021;1~7414");
                 if (!player.getEmotes().contains(15)) {
-                    var obj1 = World.world.getObjTemplate(7413)!!.createNewItem(1, false,0);
+                    val obj1 = World.world.getObjTemplate(7413)!!.createNewItem(1, false,0);
                     if (player.addObjet(obj1!!, true))
                         World.world.addGameObject(obj1, true);
                     player.send("Im021;1~7413");
@@ -3188,7 +3188,7 @@ class Action {
                     player.send("Im022;1~7889");
                     player.send("Im022;1~7890");
 
-                    var obj1 = World.world.getObjTemplate(8073)!!.createNewItem(1, false,0);
+                    val obj1 = World.world.getObjTemplate(8073)!!.createNewItem(1, false,0);
                     if (player.addObjet(obj1!!, true))
                         World.world.addGameObject(obj1, true);
                     player.send("Im021;1~8073");
@@ -3202,7 +3202,7 @@ class Action {
                 if (player.getCurMap().getId().toInt() != 8349)
                     return true;
 
-                var obj1 = World.world.getObjTemplate(6978)!!.createNewItem(1, false,0);
+                val obj1 = World.world.getObjTemplate(6978)!!.createNewItem(1, false,0);
                 if (player.addObjet(obj1!!, true))
                     World.world.addGameObject(obj1, true);
                 player.send("Im021;1~6978");
@@ -3220,7 +3220,7 @@ class Action {
                     player.send("Im022;100~361");
                     player.learnSpell(367, 1, true, true, true);
 
-                    var quest = World.world.getNPCQuestion(473)
+                    val quest = World.world.getNPCQuestion(473)
                     if (quest == null) {
                         SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                         player.setExchangeAction(null);
@@ -3236,8 +3236,8 @@ class Action {
             524 -> {
                 //Respuesta Maestro corbac
                 if(client == null) return true;
-                var qID = Monster.MobGroup.MAITRE_CORBAC.check()
-                var quest = World.world.getNPCQuestion(qID)
+                val qID = Monster.MobGroup.MAITRE_CORBAC.check()
+                val quest = World.world.getNPCQuestion(qID)
                 if (quest == null) {
                     SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                     player.setExchangeAction(null);
@@ -3249,9 +3249,9 @@ class Action {
             }
             525 -> {
                 //EndFight Acción Maestro Corbac
-                var group = player.hasMobGroup()
+                val group = player.hasMobGroup()
 
-                var split = args.javaSplit(";");
+                val split = args.javaSplit(";");
 
                 for (mb in group.mobs.values) {
                     when (mb.template.id) {
@@ -3276,7 +3276,7 @@ class Action {
                 if (player.getCurMap().getId().toInt() != 9604)
                     return true;
 
-                var obj1 = World.world.getObjTemplate(7703)!!.createNewItem(1, false,0);
+                val obj1 = World.world.getObjTemplate(7703)!!.createNewItem(1, false,0);
                 if (player.addObjet(obj1!!, true))
                     World.world.addGameObject(obj1, true);
                 player.send("Im021;1~7703");
@@ -3296,14 +3296,14 @@ class Action {
                 if(feature.gladiatrool.GladiaRuntime.enabled()) {
                     feature.gladiatrool.GladiaRuntime.exit(player,false);return true;
                 }
-                var nbjeton = (args).toInt()
+                val nbjeton = (args).toInt()
                 if (!Constant.isInGladiatorDonjon(player.getCurMap().getId().toInt()) && player.getCurMap().getId().toInt() != 15080)
                     return true;
                 player.unsetFullMorph();
                 player.teleport(3451.toShort(), 267);
                 player.setPdv(player.getMaxPdv());
                 if(nbjeton>0){
-                    var Jetons = World.world.getObjTemplate(16000)!!.createNewItem(nbjeton, false,0)!!
+                    val Jetons = World.world.getObjTemplate(16000)!!.createNewItem(nbjeton, false,0)!!
                     if (player.addObjet(Jetons, true))
                         World.world.addGameObject(Jetons, true);
 
@@ -3311,7 +3311,7 @@ class Action {
                 }
 
                 if(nbjeton==1250){
-                    var medals = World.world.getObjTemplate(16001)!!.createNewItem(1, false,0)!!
+                    val medals = World.world.getObjTemplate(16001)!!.createNewItem(1, false,0)!!
                     if (player.addObjet(medals, true))
                         World.world.addGameObject(medals, true);
 
@@ -3326,8 +3326,8 @@ class Action {
                 if (player.get_align().toInt() != 1 && player.get_align().toInt() != 2)
                     return true;
                 if (player.hasItemTemplate(9487, 1)) {
-                    var date = player.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
-                    var timeStamp = (date!!).toLong()
+                    val date = player.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
+                    val timeStamp = (date!!).toLong()
                     if (System.currentTimeMillis() - timeStamp <= 1209600000) // 14 días
                     {
                         return true;
@@ -3357,8 +3357,8 @@ class Action {
                     SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + 9812);
                 }
 
-                var t2 = World.world.getObjTemplate(9487)
-                var obj2 = t2!!.createNewItem(1, false,0)!!
+                val t2 = World.world.getObjTemplate(9487)
+                val obj2 = t2!!.createNewItem(1, false,0)!!
                 obj2.refreshStatsObjet("325#0#0#"
                         + System.currentTimeMillis());
                 if (player.addObjet(obj2, false)) {
@@ -3366,7 +3366,7 @@ class Action {
                     World.world.addGameObject(obj2, true);
                 }
 
-                var quest = World.world.getNPCQuestion((args).toInt());
+                val quest = World.world.getNPCQuestion((args).toInt());
                 if (quest == null) {
                     SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                     player.setExchangeAction(null);
@@ -3388,18 +3388,18 @@ class Action {
                 if (player.get_align().toInt() != 1 && player.get_align().toInt() != 2)
                     return true;
                 if (player.hasItemTemplate(9487, 1)) {
-                    var date = player.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
-                    var timeStamp = (date!!).toLong()
+                    val date = player.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
+                    val timeStamp = (date!!).toLong()
                     if (System.currentTimeMillis() - timeStamp <= 1209600000) // 14 días
                     {
                         return true;
                     }
                 }
 
-                var next = false
+                val next = false
                 if (player.hasItemTemplate(9811, 1)) // Formulaire de neutralité
                 {
-                    var next = true;
+                    val next = true;
                 } else if (player.hasItemTemplate(9812, 1)) // Formulaire de désertion
                 {
                     var idTemp = -1
@@ -3408,19 +3408,19 @@ class Action {
                     else
                         idTemp = 9489;
 
-                    var t = World.world.getObjTemplate(idTemp)
-                    var obj = t!!.createNewItem(1, false,0)!!
+                    val t = World.world.getObjTemplate(idTemp)
+                    val obj = t!!.createNewItem(1, false,0)!!
                     obj.refreshStatsObjet("325#0#0#"
                             + System.currentTimeMillis());
                     if (player.addObjet(obj, false)) {
                         SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj.getTemplate().id);
                         World.world.addGameObject(obj, true);
                     }
-                    var next = true;
+                    val next = true;
                 }
 
                 if (next) {
-                    var quest = World.world.getNPCQuestion((args).toInt());
+                    val quest = World.world.getNPCQuestion((args).toInt());
                     if (quest == null) {
                         SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                         player.setExchangeAction(null);
@@ -3443,16 +3443,16 @@ class Action {
                 if (player.get_align().toInt() != 1 && player.get_align().toInt() != 2)
                     return true;
                 if (player.hasItemTemplate(9487, 1)) {
-                    var date = player.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
-                    var timeStamp = (date!!).toLong()
+                    val date = player.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
+                    val timeStamp = (date!!).toLong()
                     if (System.currentTimeMillis() - timeStamp <= 1209600000) // 14 días
                     {
                         return true;
                     }
                 }
 
-                var t2 = World.world.getObjTemplate(9812);
-                var obj2 = t2!!.createNewItem(1, false,0);
+                val t2 = World.world.getObjTemplate(9812);
+                val obj2 = t2!!.createNewItem(1, false,0);
                 obj2!!.refreshStatsObjet("325#0#0#"
                         + System.currentTimeMillis());
                 if (player.addObjet(obj2, false)) {
@@ -3460,7 +3460,7 @@ class Action {
                     World.world.addGameObject(obj2, true);
                 }
 
-                var quest = World.world.getNPCQuestion((args).toInt());
+                val quest = World.world.getNPCQuestion((args).toInt());
                 if (quest == null) {
                     SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                     player.setExchangeAction(null);
@@ -3482,8 +3482,8 @@ class Action {
                 if (player.get_align().toInt() != 1 && player.get_align().toInt() != 2)
                     return true;
                 if (player.hasItemTemplate(9487, 1)) {
-                    var date = player.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
-                    var timeStamp = (date!!).toLong()
+                    val date = player.getItemTemplate(9487, 1)!!.getTxtStat().get(Constant.STATS_DATE)
+                    val timeStamp = (date!!).toLong()
                     if (System.currentTimeMillis() - timeStamp <= 1209600000) // 14 días
                     {
                         return true;
@@ -3525,8 +3525,8 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + 9811);
                     }
 
-                    var t = World.world.getObjTemplate(9811)
-                    var obj = t!!.createNewItem(1, false,0)!!
+                    val t = World.world.getObjTemplate(9811)
+                    val obj = t!!.createNewItem(1, false,0)!!
                     obj.refreshStatsObjet("325#0#0#"
                             + System.currentTimeMillis());
                     if (player.addObjet(obj, false)) {
@@ -3534,7 +3534,7 @@ class Action {
                         World.world.addGameObject(obj, true);
                     }
 
-                    var quest = World.world.getNPCQuestion((args).toInt());
+                    val quest = World.world.getNPCQuestion((args).toInt());
                     if (quest == null) {
                         SocketManager.GAME_SEND_END_DIALOG_PACKET(client);
                         player.setExchangeAction(null);
@@ -3554,7 +3554,7 @@ class Action {
                 if(client == null) return true;
                 if (player.getCurMap().getId().toInt() != 8736 && player.getCurMap().getId().toInt() != 8737) return true;
 
-                var job = World.world.getMetier(65)
+                val job = World.world.getMetier(65)
                 if (job == null) return true;
 
                 if (player.getMetierByID(job.id) != null) {
@@ -3619,22 +3619,22 @@ class Action {
             971 -> {
                 //Entrada del mazmorra dragoeufs
                 if (player.getCurMap().getId().toInt() == 9788) {
-                    var key0 = player.hasItemTemplate(8342, 1) && player.hasItemTemplate(8343, 1)
+                    val key0 = player.hasItemTemplate(8342, 1) && player.hasItemTemplate(8343, 1)
                     var key1 = false
                     var key2 = false
                     if (key0 || player.hasItemTemplate(10207, 1)) {
 
                         if(player.hasItemTemplate(10207, 1)) {
-                            var stats = player.getItemTemplate(10207)!!.getTxtStat().get(Constant.STATS_NAME_DJ)
+                            val stats = player.getItemTemplate(10207)!!.getTxtStat().get(Constant.STATS_NAME_DJ)
                             for (key in stats!!.javaSplit(",")) {
-                                var id = (key).toInt(16);
+                                val id = (key).toInt(16);
                                 if (id == 8342) key1 = true;
                                 if (id == 8343) key2 = true;
                             }
 
                             if(key1 && key2){
-                                var replace1 = Integer.toHexString(8342)
-                                var replace2 = Integer.toHexString(8343)
+                                val replace1 = Integer.toHexString(8342)
+                                val replace2 = Integer.toHexString(8343)
                                 var newStats = ""
                                 for (i in stats.javaSplit(",")) {
                                     if (!i.equals(replace1) || !i.equals(replace2))
@@ -3675,13 +3675,13 @@ class Action {
 
                 var key0 = false
                 if(player.hasItemTemplate(10207, 1)) {
-                    var stats = player.getItemTemplate(10207)!!.getTxtStat().get(Constant.STATS_NAME_DJ)
+                    val stats = player.getItemTemplate(10207)!!.getTxtStat().get(Constant.STATS_NAME_DJ)
                     for (key in stats!!.javaSplit(",")) {
                         if ((key).toInt(16) == 8073) key0 = true;
                     }
 
                     if(key0){
-                        var replace = Integer.toHexString(8073)
+                        val replace = Integer.toHexString(8073)
                         var newStats = ""
                         for (i in stats.javaSplit(",")) {
                             if (!i.equals(replace))
@@ -3703,7 +3703,7 @@ class Action {
                 player.removeByTemplateID(7938, 1);
                 SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + 8073);
 
-                var obj = World.world.getObjTemplate(8072)!!.createNewItem(1, false,0)!!
+                val obj = World.world.getObjTemplate(8072)!!.createNewItem(1, false,0)!!
 
                 if (player.addObjet(obj, false)) {
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj.getTemplate().id);
@@ -3739,8 +3739,8 @@ class Action {
                 SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + 8073);
                 player.removeByTemplateID(8073, 1);
 
-                var dofus = World.world.getObjTemplate(8072)
-                var obj = dofus!!.createNewItem(1, false,0)!!
+                val dofus = World.world.getObjTemplate(8072)
+                val obj = dofus!!.createNewItem(1, false,0)!!
                 if (player.addObjet(obj, false)) {
                     SocketManager.GAME_SEND_Im_PACKET(player, "021;" + 1 + "~" + obj.getTemplate().id);
                     World.world.addGameObject(obj, true);
@@ -3845,12 +3845,12 @@ class Action {
             979 -> {
                 //Téléportation labyrinth DC
                 try {
-                    var newMapID = (args.split(",".toRegex(), 2)[0]).toShort()
+                    val newMapID = (args.split(",".toRegex(), 2)[0]).toShort()
                     val newMap = World.world.getMap(newMapID)
-                    var newCellID = (args.split(",".toRegex(), 2)[1]).toInt()
+                    val newCellID = (args.split(",".toRegex(), 2)[1]).toInt()
                     val curCase = player.getCurCell()
                     val curMap = player.getCurMap()
-                    var idCurCase = curCase!!.id
+                    val idCurCase = curCase!!.id
                     if (idCurCase < 52 || idCurCase > 412) // Se sube o se baja
                     {
                         player.teleportLaby(newMapID, newCellID);
@@ -3884,11 +3884,11 @@ class Action {
             980 -> {
                 // téléportation con mapsecu, y dos itemssecu eliminados : mazmorra dc
                 try {
-                    var mapId = (args.javaSplit(",")[0]).toInt();
-                    var cellId = (args.javaSplit(",")[1]).toInt();
-                    var item = (args.javaSplit(",")[2]).toInt()
-                    var item2 = (args.javaSplit(",")[3]).toInt()
-                    var mapSecu = (args.javaSplit(",")[4]).toInt();
+                    val mapId = (args.javaSplit(",")[0]).toInt();
+                    val cellId = (args.javaSplit(",")[1]).toInt();
+                    val item = (args.javaSplit(",")[2]).toInt()
+                    val item2 = (args.javaSplit(",")[3]).toInt()
+                    val mapSecu = (args.javaSplit(",")[4]).toInt();
 
                     if (player.getCurMap().getId().toInt() != mapSecu)
                         return true;
@@ -3908,10 +3908,10 @@ class Action {
             981 -> {
                 // téléportation con mapsecu y itemsecu : mazmorra dc
                 try {
-                    var mapId = (args.javaSplit(",")[0]).toInt();
-                    var cellId = (args.javaSplit(",")[1]).toInt();
-                    var item = (args.javaSplit(",")[2]).toInt()
-                    var mapSecu = (args.javaSplit(",")[3]).toInt();
+                    val mapId = (args.javaSplit(",")[0]).toInt();
+                    val cellId = (args.javaSplit(",")[1]).toInt();
+                    val item = (args.javaSplit(",")[2]).toInt()
+                    val mapSecu = (args.javaSplit(",")[3]).toInt();
 
                     if (player.getCurMap().getId().toInt() != mapSecu)
                         return true;
@@ -3936,10 +3936,10 @@ class Action {
             }
             983 -> {
                 try {
-                    var q = Quest.getQuestById(193)
+                    val q = Quest.getQuestById(193)
                     if (q == null)
                         return true;
-                    var curMap = player.getCurMap()
+                    val curMap = player.getCurMap()
                     if (curMap.getId().toInt() != 10332)
                         return true;
                     if (player.getQuestPersoByQuest(q) == null)
@@ -3947,13 +3947,13 @@ class Action {
                     else if (q.getCurrentQuestStep(player.getQuestPersoByQuest(q)!!)!!.id != 793)
                         return true;
 
-                    var petitChef = World.world.getMonstre(984)
+                    val petitChef = World.world.getMonstre(984)
                     if (petitChef == null)
                         return true;
-                    var mg = petitChef.getGradeByLevel(10)
+                    val mg = petitChef.getGradeByLevel(10)
                     if (mg == null)
                         return true;
-                    var _mg = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, "" + petitChef.id + "," + mg.level + "," + mg.level + ";")
+                    val _mg = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, "" + petitChef.id + "," + mg.level + "," + mg.level + ";")
                     player.getCurMap().startFightVersusMonstres(player, _mg);// Si bug startfight, voir "//Respawn de un grupo fijo" dans fight.java
                 } catch (e: Exception) {
                     e.printStackTrace();
@@ -3962,14 +3962,14 @@ class Action {
             }
             984 -> {
                 try {
-                    var xp = (args.javaSplit(",")[0]).toInt()
-                    var mapCurId = (args.javaSplit(",")[1]).toInt()
-                    var idQuest = (args.javaSplit(",")[2]).toInt()
+                    val xp = (args.javaSplit(",")[0]).toInt()
+                    val mapCurId = (args.javaSplit(",")[1]).toInt()
+                    val idQuest = (args.javaSplit(",")[2]).toInt()
 
                     if (player.getCurMap().getId().toInt() != mapCurId)
                         return true;
 
-                    var qp = player.getQuestPersoByQuestId(idQuest)
+                    val qp = player.getQuestPersoByQuestId(idQuest)
                     if (qp == null)
                         return true;
                     if (qp.isFinish)
@@ -3988,14 +3988,14 @@ class Action {
             985 -> {
                 if(client == null) return true;
                 try {
-                    var item = (args.javaSplit(",")[0]).toInt()
-                    var item2 = (args.javaSplit(",")[1]).toInt()
-                    var mapCurId = (args.javaSplit(",")[2]).toInt()
-                    var metierId = (args.javaSplit(",")[3]).toInt()
+                    val item = (args.javaSplit(",")[0]).toInt()
+                    val item2 = (args.javaSplit(",")[1]).toInt()
+                    val mapCurId = (args.javaSplit(",")[2]).toInt()
+                    val metierId = (args.javaSplit(",")[3]).toInt()
 
                     if (player.getCurMap().getId().toInt() != mapCurId)
                         return true;
-                    var metierArgs = World.world.getMetier(metierId)
+                    val metierArgs = World.world.getMetier(metierId)
                     if (metierArgs == null)
                         return true;
 
@@ -4007,7 +4007,7 @@ class Action {
                         return true; // Si se a déjé el oficio
                     }
 
-                    var t = World.world.getObjTemplate(item2)
+                    val t = World.world.getObjTemplate(item2)
                     if (t == null)
                         return true;
 
@@ -4017,7 +4017,7 @@ class Action {
 
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + item);
                         player.removeByTemplateID(item, 1);
-                        var obj = t.createNewItem(1, false,0);
+                        val obj = t.createNewItem(1, false,0);
                         obj!!.refreshStatsObjet("325#0#0#"
                                 + System.currentTimeMillis());
                         if (player.addObjet(obj, false)) {
@@ -4037,14 +4037,14 @@ class Action {
             986 -> {
                 if(client == null) return true;
                 try {
-                    var mapCurId = (args.javaSplit(",")[0]).toInt()
-                    var item = (args.javaSplit(",")[1]).toInt()
-                    var item2 = (args.javaSplit(",")[2]).toInt()
-                    var metierId = (args.javaSplit(",")[3]).toInt()
+                    val mapCurId = (args.javaSplit(",")[0]).toInt()
+                    val item = (args.javaSplit(",")[1]).toInt()
+                    val item2 = (args.javaSplit(",")[2]).toInt()
+                    val metierId = (args.javaSplit(",")[3]).toInt()
 
                     if (player.getCurMap().getId().toInt() != mapCurId)
                         return true;
-                    var metierArgs = World.world.getMetier(metierId)
+                    val metierArgs = World.world.getMetier(metierId)
                     if (metierArgs == null)
                         return true;
 
@@ -4059,9 +4059,9 @@ class Action {
                     if (player.hasItemTemplate(item, 1)) {
                         player.removeByTemplateID(item, 1);
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + item);
-                        var t = World.world.getObjTemplate(item2)
+                        val t = World.world.getObjTemplate(item2)
                         if (t != null) {
-                            var obj = t.createNewItem(1, false,0);
+                            val obj = t.createNewItem(1, false,0);
                             obj!!.refreshStatsObjet("325#0#0#"
                                     + System.currentTimeMillis());
                             if (player.addObjet(obj, false)) {
@@ -4082,15 +4082,15 @@ class Action {
             987 -> {
                 if(client == null) return true;
                 try {
-                    var item = (args.javaSplit(",")[0]).toInt()
-                    var item2 = (args.javaSplit(",")[1]).toInt()
-                    var item3 = (args.javaSplit(",")[2]).toInt()
-                    var mapCurId = (args.javaSplit(",")[3]).toInt()
-                    var metierId = (args.javaSplit(",")[4]).toInt()
+                    val item = (args.javaSplit(",")[0]).toInt()
+                    val item2 = (args.javaSplit(",")[1]).toInt()
+                    val item3 = (args.javaSplit(",")[2]).toInt()
+                    val mapCurId = (args.javaSplit(",")[3]).toInt()
+                    val metierId = (args.javaSplit(",")[4]).toInt()
 
                     if (player.getCurMap().getId().toInt() != mapCurId)
                         return true;
-                    var metierArgs = World.world.getMetier(metierId)
+                    val metierArgs = World.world.getMetier(metierId)
                     if (metierArgs == null)
                         return true;
 
@@ -4109,9 +4109,9 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + item2);
                         player.removeByTemplateID(item2, 1);
 
-                        var t = World.world.getObjTemplate(item3)
+                        val t = World.world.getObjTemplate(item3)
                         if (t != null) {
-                            var obj = t.createNewItem(1, false,0);
+                            val obj = t.createNewItem(1, false,0);
                             if (player.addObjet(obj!!, false)) {
                                 SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                         + 1 + "~" + obj.getTemplate().id);
@@ -4132,10 +4132,10 @@ class Action {
                 if(client == null) return true;
                 try {
                     if (player.hasItemTemplate(2107, 1)) {
-                        var timeStamp = (player.getItemTemplate(2107, 1)!!.getTxtStat().get(Constant.STATS_DATE))!!.toLong()
-                        var success = (System.currentTimeMillis()
+                        val timeStamp = (player.getItemTemplate(2107, 1)!!.getTxtStat().get(Constant.STATS_DATE))!!.toLong()
+                        val success = (System.currentTimeMillis()
                                 - timeStamp <= 2 * 60 * 1000);
-                        var qQuest = World.world.getNPCQuestion(if (success) 1171 else 1172)
+                        val qQuest = World.world.getNPCQuestion(if (success) 1171 else 1172)
 
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + 2107);
                         player.removeByTemplateID(2107, 1);
@@ -4147,7 +4147,7 @@ class Action {
                         }
 
                         if (success) {
-                            var metierArgs = World.world.getMetier(36)
+                            val metierArgs = World.world.getMetier(36)
                             if (metierArgs == null)
                                 return true; // Si el oficio no existe
                             if (player.getMetierByID(36) != null) {
@@ -4176,14 +4176,14 @@ class Action {
             989 -> {
                 if(client == null) return true;
                 try {
-                    var mapCurId = (args.javaSplit(",")[0]).toInt()
-                    var item = (args.javaSplit(",")[1]).toInt()
-                    var item2 = (args.javaSplit(",")[2]).toInt()
-                    var metierId = (args.javaSplit(",")[3]).toInt()
+                    val mapCurId = (args.javaSplit(",")[0]).toInt()
+                    val item = (args.javaSplit(",")[1]).toInt()
+                    val item2 = (args.javaSplit(",")[2]).toInt()
+                    val metierId = (args.javaSplit(",")[3]).toInt()
 
                     if (player.getCurMap().getId().toInt() != mapCurId)
                         return true;
-                    var metierArgs = World.world.getMetier(metierId)
+                    val metierArgs = World.world.getMetier(metierId)
                     if (metierArgs == null)
                         return true;
 
@@ -4196,9 +4196,9 @@ class Action {
                     }
 
                     if (player.hasItemTemplate(item, 1)) {
-                        var t = World.world.getObjTemplate(item2)
+                        val t = World.world.getObjTemplate(item2)
                         if (t != null) {
-                            var obj = t.createNewItem(1, false,0);
+                            val obj = t.createNewItem(1, false,0);
                             if (player.addObjet(obj!!, false)) {
                                 SocketManager.GAME_SEND_Im_PACKET(player, "021;"
                                         + 1 + "~" + obj.getTemplate().id);
@@ -4220,10 +4220,10 @@ class Action {
                     if (player.getCurMap().getId().toInt() == 7388) {
                         if (player.hasItemTemplate(2039, 1)
                                 && player.hasItemTemplate(2041, 1)) {
-                            var timeStamp = (player.getItemTemplate(2039, 1)!!.getTxtStat().get(Constant.STATS_DATE))!!.toLong()
-                            var success = (System.currentTimeMillis()
+                            val timeStamp = (player.getItemTemplate(2039, 1)!!.getTxtStat().get(Constant.STATS_DATE))!!.toLong()
+                            val success = (System.currentTimeMillis()
                                     - timeStamp <= 2 * 60 * 1000);
-                            var qQuest = World.world.getNPCQuestion(if (success) 2364 else 1175)
+                            val qQuest = World.world.getNPCQuestion(if (success) 2364 else 1175)
 
                             SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + 2039);
                             player.removeByTemplateID(2039, 1);
@@ -4237,7 +4237,7 @@ class Action {
                             }
 
                             if (success) {
-                                var metierArgs = World.world.getMetier(41)
+                                val metierArgs = World.world.getMetier(41)
                                 if (metierArgs == null)
                                     return true; // Si el oficio no existe
                                 if (player.getMetierByID(41) != null) {
@@ -4269,14 +4269,14 @@ class Action {
             991 -> {
                 // Posséder un objeto, lanzar un combate contre un monstruo
                 try {
-                    var mapCurId = (args.javaSplit(",")[0]).toInt()
-                    var item = (args.javaSplit(",")[1]).toInt()
-                    var monstre = (args.javaSplit(",")[2]).toInt()
-                    var grade = (args.javaSplit(",")[3]).toInt()
+                    val mapCurId = (args.javaSplit(",")[0]).toInt()
+                    val item = (args.javaSplit(",")[1]).toInt()
+                    val monstre = (args.javaSplit(",")[2]).toInt()
+                    val grade = (args.javaSplit(",")[3]).toInt()
                     if (player.getCurMap().getId().toInt() == mapCurId) {
                         if (player.hasItemTemplate(item, 1)) {
-                            var groupe = "" + monstre + "," + grade + "," + grade + ";";
-                            var Mgroupe = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, groupe)
+                            val groupe = "" + monstre + "," + grade + "," + grade + ";";
+                            val Mgroupe = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, groupe)
                             player.getCurMap().startFightVersusMonstres(player, Mgroupe); // Si bug startfight, voir "//Respawn de un grupo fijo" dans fight.java
                         }
                     }
@@ -4289,10 +4289,10 @@ class Action {
                 // Elimina dos objetos & apprends un oficio
                 if(client == null) return true;
                 try {
-                    var item1 = (args.javaSplit(",")[0]).toInt()
-                    var item2 = (args.javaSplit(",")[1]).toInt()
-                    var mapCurId = (args.javaSplit(",")[2]).toInt()
-                    var mId = (args.javaSplit(",")[3]).toInt()
+                    val item1 = (args.javaSplit(",")[0]).toInt()
+                    val item2 = (args.javaSplit(",")[1]).toInt()
+                    val mapCurId = (args.javaSplit(",")[2]).toInt()
+                    val mId = (args.javaSplit(",")[3]).toInt()
                     if (player.getCurMap().getId().toInt() == mapCurId) {
                         if (player.hasItemTemplate(item1, 1)) {
                             SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + item1);
@@ -4303,7 +4303,7 @@ class Action {
                             player.removeByTemplateID(item2, 1);
                         }
 
-                        var metierArgs = World.world.getMetier(mId)
+                        val metierArgs = World.world.getMetier(mId)
                         if (metierArgs == null)
                             return true;
                         if (player.getMetierByID(mId) != null) {
@@ -4326,8 +4326,8 @@ class Action {
             993 -> {
                 // Elimina dos objetos
                 try {
-                    var item1 = (args.javaSplit(",")[0]).toInt()
-                    var item2 = (args.javaSplit(",")[1]).toInt()
+                    val item1 = (args.javaSplit(",")[0]).toInt()
+                    val item2 = (args.javaSplit(",")[1]).toInt()
                     if (player.hasItemTemplate(item1, 1)) {
                         SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + item1);
                         player.removeByTemplateID(item1, 1);
@@ -4347,10 +4347,10 @@ class Action {
             994 -> {
                 // dado un objeto si se  el no ha déjé
                 try {
-                    var mapID = (args.javaSplit(",")[0]).toInt()
-                    var item = (args.javaSplit(",")[1]).toInt()
-                    var metierId = (args.javaSplit(",")[2]).toInt()
-                    var metierArgs = World.world.getMetier(metierId)
+                    val mapID = (args.javaSplit(",")[0]).toInt()
+                    val item = (args.javaSplit(",")[1]).toInt()
+                    val metierId = (args.javaSplit(",")[2]).toInt()
+                    val metierArgs = World.world.getMetier(metierId)
 
                     if (metierArgs == null)
                         return true;
@@ -4359,16 +4359,16 @@ class Action {
                         return true;
                     }
 
-                    var curMapP = player.getCurMap()
+                    val curMapP = player.getCurMap()
                     if (curMapP.getId().toInt() == mapID) {
                         if (!player.hasItemTemplate(item, 1)) {
                             if (player.getMetierByID(41) != null) {
                                 SocketManager.GAME_SEND_Im_PACKET(player, "182");
                                 return true;
                             }
-                            var t = World.world.getObjTemplate(item)
+                            val t = World.world.getObjTemplate(item)
                             if (t != null) {
-                                var obj = t.createNewItem(1, false,0);
+                                val obj = t.createNewItem(1, false,0);
                                 obj!!.refreshStatsObjet("325#0#0#"
                                         + System.currentTimeMillis());
                                 if (player.addObjet(obj, false)) {
@@ -4390,7 +4390,7 @@ class Action {
             }
             995 -> {
                 // téléportation pasaje hacia brakmar
-                var curMap2 = player.getCurMap()
+                val curMap2 = player.getCurMap()
                 if (!player.isInPrison()) {
                     if (curMap2.getId().toInt() == 11866) {
                         SocketManager.GAME_SEND_GA_PACKET(player.getGameClient(), "", "2", "" + player.getId(), "6");
@@ -4407,8 +4407,8 @@ class Action {
             }
             996 -> {
                 // téléportation mina chariot + Animation
-                var curMap = player.getCurMap()
-                var mapSecure = ArrayList<Int>()
+                val curMap = player.getCurMap()
+                val mapSecure = ArrayList<Int>()
                 for (i in args.javaSplit(",")) {
                     mapSecure.add((i).toInt());
                 }
@@ -4418,7 +4418,7 @@ class Action {
                     return true;
                 }
 
-                var pKamas4 = player.getKamas()
+                val pKamas4 = player.getKamas()
                 if (pKamas4 < 50) {
                     player.teleport(11862.toShort(), 253);
                     return true;
@@ -4440,9 +4440,9 @@ class Action {
             997 -> {
                 // Aprender un oficio de forjamagia
                 try {
-                    var metierID = (args.javaSplit(",")[0]).toInt()
-                    var mapIdargs = (args.javaSplit(",")[1]).toInt()
-                    var metierArgs = World.world.getMetier(metierID)
+                    val metierID = (args.javaSplit(",")[0]).toInt()
+                    val mapIdargs = (args.javaSplit(",")[1]).toInt()
+                    val metierArgs = World.world.getMetier(metierID)
 
                     if (metierArgs == null)
                         return true; // Si el oficio no existe
@@ -4451,7 +4451,7 @@ class Action {
                         return true; // Si se a déjé el oficio
                     }
 
-                    var curMapPerso = player.getCurMap()
+                    val curMapPerso = player.getCurMap()
                     if (curMapPerso.getId().toInt() != mapIdargs)
                         return true; // Mapa secure
 
@@ -4481,16 +4481,16 @@ class Action {
 
             }
             1000 -> {
-                var mapId = (args.javaSplit(",")[0]).toShort();
-                var cell = (args.javaSplit(",")[1]).toInt();
+                val mapId = (args.javaSplit(",")[0]).toShort();
+                val cell = (args.javaSplit(",")[1]).toInt();
                 player.teleport(mapId, cell);
                 player.set_savePos(""+mapId+","+cell);
                 SocketManager.GAME_SEND_Im_PACKET(player, "06");
 
             }
             1001 -> {
-                var mapId = (args.javaSplit(",")[0]).toShort();
-                var cell = (args.javaSplit(",")[1]).toInt();
+                val mapId = (args.javaSplit(",")[0]).toShort();
+                val cell = (args.javaSplit(",")[1]).toInt();
                 player.teleport(mapId, cell);
             }
             1002 -> {
@@ -4643,10 +4643,10 @@ class Action {
             1006 -> {
                 //Hotomani
                 try {
-                    var newMapID = 12010
-                    var newCellID = 50
-                    var MapNeed = 12007
-                    var cout = (args).toInt()
+                    val newMapID = 12010
+                    val newCellID = 50
+                    val MapNeed = 12007
+                    val cout = (args).toInt()
 
                       if ( player.getKamas() >= cout  && player.hasItemTemplate(30001, 1) && player.hasItemTemplate(30001, 1) && player.getCurMap().getId().toInt() == MapNeed) {
                             //El personaje a el objeto
@@ -4656,7 +4656,7 @@ class Action {
                             player.teleport(newMapID.toShort(), newCellID);
                             SocketManager.GAME_SEND_MESSAGE(player, "'¡Ya sé que es caro! Pero si consigues acabar con los monstruos, quizá recuperes una parte' te dice el asistente antes de desaparecer por las escaleras.", "009900");
 
-                            var actualkamas = player.getKamas()
+                            val actualkamas = player.getKamas()
                             player.setKamas(actualkamas-cout);
 
                             SocketManager.GAME_SEND_MESSAGE(player, "Tu as perdu " +cout +" kamas para poder entrar en la guarida .", "009900");

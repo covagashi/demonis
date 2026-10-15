@@ -90,9 +90,9 @@ class Player {
             return null
         if (sexe < 0 || sexe > 1)
             return null
-        var startMap = Config.INSTANCE.START_MAP
-        var startCell = Config.INSTANCE.START_CELL
-        var perso = Player(Database.getStatics().playerData.getNextId(), name, -1, sexe, classe, color1, color2, color3, Config.INSTANCE.startKamas, ((Config.INSTANCE.startLevel - 1)), ((Config.INSTANCE.startLevel - 1) * 5), 10000, Config.INSTANCE.startLevel, World.world.getPersoXpMin(Config.INSTANCE.startLevel), 100, ModernClassRegistry.getPlayerGfxId(classe, sexe), (0).toByte(), compte.id, HashMap<Int, Int>(), (1).toByte(), (0).toByte(), (0).toByte(), "*#%!pi$:?", if (startMap != 0) (startMap).toShort() else Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(classe)), if (startCell != 0) startCell else Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(classe)),
+        val startMap = Config.INSTANCE.START_MAP
+        val startCell = Config.INSTANCE.START_CELL
+        val perso = Player(Database.getStatics().playerData.getNextId(), name, -1, sexe, classe, color1, color2, color3, Config.INSTANCE.startKamas, ((Config.INSTANCE.startLevel - 1)), ((Config.INSTANCE.startLevel - 1) * 5), 10000, Config.INSTANCE.startLevel, World.world.getPersoXpMin(Config.INSTANCE.startLevel), 100, ModernClassRegistry.getPlayerGfxId(classe, sexe), (0).toByte(), compte.id, HashMap<Int, Int>(), (1).toByte(), (0).toByte(), (0).toByte(), "*#%!pi$:?", if (startMap != 0) (startMap).toShort() else Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(classe)), if (startCell != 0) startCell else Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(classe)),
                 //(6824).toShort(),
                 //224,
                 "", "", 100, "",(if (startMap != 0) (startMap).toShort() else Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(classe))).toString()+ "," + if (startCell != 0) (startCell).toShort() else Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(classe)), "", 0, -1, 0, 0, 0, z, (0).toByte(), 0, "0;0", "",if (Config.INSTANCE.ALL_EMOTE) "0;1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21" else "0", 0, true, "118,0;119,0;123,0;124,0;125,0;126,0", 0, false, "0,0,0,0", (0).toByte(), 0, 0)
@@ -108,14 +108,14 @@ class Player {
         World.world.addPlayer(perso)
         // Starter pack Demonis : independiente de la clave técnica Login/Exchange.
         for (t in World.world.getItemSet(5)!!.getItemTemplates()) {
-            var obj = t.createNewItem(1, true,5)
+            val obj = t.createNewItem(1, true,5)
             if (perso.addObjet(obj!!, true))
                 World.world.addGameObject(obj, true)
         }
-        var template = World.world.getObjTemplate(10207)
+        val template = World.world.getObjTemplate(10207)
         if(template != null) {
             // createNewItem inicializa ya las mazmorras y la fecha del trousseau.
-            var `object` = template.createNewItem(1, true,5)
+            val `object` = template.createNewItem(1, true,5)
             if(`object` != null) {
                 if(perso.addObjet(`object`, true))
                     World.world.addGameObject(`object`, true)
@@ -128,7 +128,7 @@ class Player {
     @JvmStatic
     fun createFrigostCompanion(id: Int, grade: Monster.MobGrade, caster: Fighter): Player {
         if(id>=0||grade==null||grade.getLevel()<30||grade.getLevel()>200||caster==null||caster.getPlayer()==null||caster.isInvocation())throw IllegalArgumentException("Invalid companion proxy")
-        var companion =Player(id,grade,caster,false)
+        val companion =Player(id,grade,caster,false)
         companion.isInvocControlable=true
         companion.regenRate=0
         companion.regenTime=System.currentTimeMillis()
@@ -137,7 +137,7 @@ class Player {
 
     @JvmStatic
     fun createInvoControlable(id: Int, grade: Monster.MobGrade, caster: Fighter): Player {
-        var multiman = Player(id, grade, caster)
+        val multiman = Player(id, grade, caster)
         multiman.isInvocControlable  = true
         return multiman
     }
@@ -145,7 +145,7 @@ class Player {
     /** A modern factory has already computed the fuente-defined characteristics. */
     @JvmStatic
     fun createSourceDefinedInvocation(id: Int, grade: Monster.MobGrade, caster: Fighter): Player {
-        var invocation = Player(id, grade, caster, false)
+        val invocation = Player(id, grade, caster, false)
         invocation.isInvocControlable = true
         return invocation
     }
@@ -160,7 +160,7 @@ return (i2).toString()+ "|0"
     //CLONAGE
     @JvmStatic
     fun ClonePerso(P: Player, id: Int, pdv: Int): Player {
-        var stats: HashMap<Int, Int> = HashMap()
+        val stats: HashMap<Int, Int> = HashMap()
         stats.put(EffectConstant.STATS_ADD_VITA, pdv)
         stats.put(EffectConstant.STATS_ADD_FORC, P.getStats().getEffect(EffectConstant.STATS_ADD_FORC))
         stats.put(EffectConstant.STATS_ADD_SAGE, P.getStats().getEffect(EffectConstant.STATS_ADD_SAGE))
@@ -187,7 +187,7 @@ return (i2).toString()+ "|0"
             mountID = P.getMount()!!.getId()
         }
 
-        var Clone = Player(id, P.getName(),P.getGroupe()?.id ?: -1, P.getSexe(), P.getClasse(), P.getColor1(), P.getColor2(), P.getColor3(), P.getLevel(), 100, P.getGfxId(), stats, "", 100, (showWings).toByte(), mountID, alvl, P.get_align())
+        val Clone = Player(id, P.getName(),P.getGroupe()?.id ?: -1, P.getSexe(), P.getClasse(), P.getColor1(), P.getColor2(), P.getColor3(), P.getLevel(), 100, P.getGfxId(), stats, "", 100, (showWings).toByte(), mountID, alvl, P.get_align())
         Clone.objects = HashMap()
         Clone.objects.putAll(P.objects)
         Clone.set_isClone(true)
@@ -205,7 +205,7 @@ return (i2).toString()+ "|0"
      */
     private fun _hashedPositionToHex(c: Char?): String {
         if (c == null) return "_"
-        var ch = (c)
+        val ch = (c)
         var idx = -1
         for (i in 0 until common.CryptManager.HASH.size) {
             if (common.CryptManager.HASH[i] == ch) { idx = i; break; }
@@ -224,9 +224,9 @@ return (i2).toString()+ "|0"
             return ""
         }
         if (!comando) {
-            var nombreFinal = StringBuilder()
-            var nLower = nombre.lowercase()
-            var abcMin = "abcdefghijklmnopqrstuvwxyz-"
+            val nombreFinal = StringBuilder()
+            val nLower = nombre.lowercase()
+            val abcMin = "abcdefghijklmnopqrstuvwxyz-"
             var cantSimbol = 0
             var letra_A = ' '
             var letra_B = ' '
@@ -336,7 +336,7 @@ return (i2).toString()+ "|0"
     internal var isOnline = false
     internal var party: Party? = null
     private var duelId = -1
-    private var buffs: MutableMap<Int, Effect> = HashMap()
+    private val buffs: MutableMap<Int, Effect> = HashMap()
     private var objects: MutableMap<Long, GameObject> = HashMap()
     private var _savePos: String? = null
     private var _emoteActive = 0
@@ -344,8 +344,8 @@ return (i2).toString()+ "|0"
     private var _curHouse: House? = null
     //Invitation
     private var _inviting = 0
-    private var craftingType: ArrayList<Int> = ArrayList()
-    private var _metiers: MutableMap<Int, JobStat> = java.util.TreeMap()
+    private val craftingType: ArrayList<Int> = ArrayList()
+    private val _metiers: MutableMap<Int, JobStat> = java.util.TreeMap()
     //Cercado
     //Montura
     private var _mount: Mount? = null
@@ -368,7 +368,7 @@ return (i2).toString()+ "|0"
     private var _Speed = 0
     //Mercader
     private var _seeSeller = false
-    private var _storeItems: MutableMap<Long, Int> = HashMap()
+    private val _storeItems: MutableMap<Long, Int> = HashMap()
     //<ObjID, Precio>
     //Metier
     private var _metierPublic = false
@@ -398,8 +398,8 @@ return (i2).toString()+ "|0"
     private var gladiaRun: feature.gladiatrool.GladiaState.Run? = null
     private var gladiaStats: Stats? = null
     private var _morphId = 0
-    private var _saveSorts: MutableMap<Int, SpellGrade> = HashMap()
-    private var _saveSortsPlaces: MutableMap<Int, Char> = HashMap()
+    private val _saveSorts: MutableMap<Int, SpellGrade> = HashMap()
+    private val _saveSortsPlaces: MutableMap<Int, Char> = HashMap()
     // DEMONIS_R47_SOURCE_SPELL_PERSISTENCE
     // Los Ids fuente bloqueados no su inyectados en el runtime Retro, pero su slot queda conservado para la persistance DB.
     private var _modernSourceSpellPlaces: MutableMap<Int, Char> = HashMap()
@@ -431,7 +431,7 @@ return (i2).toString()+ "|0"
     @JvmField var start: Start? = null
     internal var groupe: Group? = null
     private var isInvisible = false
-    private var questList: MutableMap<Int, QuestPlayer> = HashMap()
+    private val questList: MutableMap<Int, QuestPlayer> = HashMap()
     private var changeName = false
     @JvmField var afterFight = false
     @JvmField var lastfightmap = 0
@@ -454,7 +454,7 @@ return (i2).toString()+ "|0"
     @JvmField var passturn = false
     //public boolean boutique =  false;
     @JvmField var isInvocControlable = false
-    private var compagnon: ArrayList<Player> = ArrayList()
+    private val compagnon: ArrayList<Player> = ArrayList()
     private var currentCompagnon: Fighter? = null
     @JvmField var LastTonicProposed = IntArray(3)
     //Sistema de Maestro
@@ -518,7 +518,7 @@ return (i2).toString()+ "|0"
         this.restriction = Restriction.get(this.id)
         this.timeTaverne = timeDeblo
         try {
-            var split = java.util.regex.Pattern.compile(",").split(deadInformation)
+            val split = java.util.regex.Pattern.compile(",").split(deadInformation)
             this.dead = (split[0]).toByte()
             this.deadTime = (split[1]).toLong()
             this.deadType = (split[2]).toByte()
@@ -536,7 +536,7 @@ return (i2).toString()+ "|0"
             if (morphMode.isNotEmpty()) {
                 if (morphMode == "0")
                     morphMode = "0;0"
-                var i = java.util.regex.Pattern.compile(";").split(morphMode)
+                val i = java.util.regex.Pattern.compile(";").split(morphMode)
                 _morphMode = i[0].equals("1")
                 if (!i[1].equals(""))
                     _morphId = (i[1]).toInt()
@@ -585,7 +585,7 @@ return (i2).toString()+ "|0"
             for (item in java.util.regex.Pattern.compile("\\|").split(stuff)) {
                 if (item.equals(""))
                     continue
-                var infos = java.util.regex.Pattern.compile(":").split(item)
+                val infos = java.util.regex.Pattern.compile(":").split(item)
                 var guid = 0L
                 try {
                     guid = (infos[0]).toLong()
@@ -594,12 +594,12 @@ return (i2).toString()+ "|0"
                     continue
                 }
 
-                var obj = World.world.getGameObject(guid)
+                val obj = World.world.getGameObject(guid)
                 if (obj == null)
                     continue
                 try {
                     if (obj.getTemplate().getType() == Constant.ITEM_TYPE_FAMILIER) {
-                        var MyPets = World.world.getPetsEntry(guid)
+                        val MyPets = World.world.getPetsEntry(guid)
                         if (MyPets == null) {
                             obj.getTemplate().createOldFamilier(obj)
                         }
@@ -629,7 +629,7 @@ return (i2).toString()+ "|0"
 
             if (!storeObjets.equals("")) {
                 for (_storeObjets in java.util.regex.Pattern.compile("\\|").split(storeObjets)) {
-                    var infos = java.util.regex.Pattern.compile(",").split(_storeObjets)
+                    val infos = java.util.regex.Pattern.compile(",").split(_storeObjets)
                     var guid = 0L
                     var price = 0
                     try {
@@ -640,7 +640,7 @@ return (i2).toString()+ "|0"
                         continue
                     }
 
-                    var obj = World.world.getGameObject(guid)
+                    val obj = World.world.getGameObject(guid)
                     if (obj == null)
                         continue
                     _storeItems.put(obj.getGuid(), price)
@@ -658,19 +658,19 @@ return (i2).toString()+ "|0"
             parseSpells(spells)
             //Carga de oficios del jugadores
             if (jobs != null && !jobs.equals("")) {
-                var loadedJobs = java.util.HashSet<Int>()
+                val loadedJobs = java.util.HashSet<Int>()
                 for (aJobData in java.util.regex.Pattern.compile(";").split(jobs)) {
-                    var infos = java.util.regex.Pattern.compile(",").split(aJobData)
+                    val infos = java.util.regex.Pattern.compile(",").split(aJobData)
                     try {
-                        var jobID = (infos[0]).toInt()
-                        var xp = (infos[1]).toLong()
-                        var m = World.world.getMetier(jobID)
+                        val jobID = (infos[0]).toInt()
+                        val xp = (infos[1]).toLong()
+                        val m = World.world.getMetier(jobID)
                         if (m == null || !job.DemonisJobs.playable(jobID) || !loadedJobs.add(jobID))
                             continue
                         var pos = learnJob(m)
                         if (pos == -1)
                             pos = getPosByJob(jobID)
-                        var SM = _metiers.get(pos)
+                        val SM = _metiers.get(pos)
                         if (SM != null)
                             SM.addXp(this, Math.max(0, xp))
                     } catch (e: Exception) {
@@ -712,9 +712,9 @@ return (i2).toString()+ "|0"
         for (item in java.util.regex.Pattern.compile("\\|").split(stuff)) {
             if (item.equals(""))
                 continue
-            var infos = java.util.regex.Pattern.compile(":").split(item)
-            var guid = (infos[0]).toLong()
-            var obj = World.world.getGameObject(guid)
+            val infos = java.util.regex.Pattern.compile(":").split(item)
+            val guid = (infos[0]).toLong()
+            val obj = World.world.getGameObject(guid)
             if (obj == null)
                 continue
             objects.put(obj.getGuid(), obj)
@@ -731,8 +731,8 @@ return (i2).toString()+ "|0"
     constructor(id: Int, mobModelo: Monster.MobGrade, caster: Fighter) : this(id,mobModelo,caster,true) {}
 
     constructor(id: Int, mobModelo: Monster.MobGrade, caster: Fighter, inheritOwnerStats: Boolean) {
-        var stats = Stats(mobModelo)
-        var PDV = mobModelo.getPdv()
+        val stats = Stats(mobModelo)
+        val PDV = mobModelo.getPdv()
         this.id = id
         name = mobModelo.template.getName()
         classe = Constant.CLASS_MULTIMAN
@@ -747,7 +747,7 @@ return (i2).toString()+ "|0"
         restriction = null
         var i = 0
         for (entry in mobModelo.getSpells().entries) {
-            var st = entry.value
+            val st = entry.value
             if (st == null) {
                 continue
             }
@@ -772,7 +772,7 @@ return (i2).toString()+ "|0"
     fun getInventoryShortcuts(): MutableMap<Int, Long> { return _inventoryShortcuts; }
 
     fun parseInventoryShortcutsToDB(): String {
-        var sb = StringBuilder()
+        val sb = StringBuilder()
         for (e in _inventoryShortcuts.entries) {
             if (sb.length > 0) sb.append(",")
             sb.append(e.key).append(":").append(e.value)
@@ -784,7 +784,7 @@ return (i2).toString()+ "|0"
         _inventoryShortcuts.clear()
         if (s == null || s.isEmpty()) return
         for (pair in java.util.regex.Pattern.compile(",").split(s)) {
-            var kv = java.util.regex.Pattern.compile(":").split(pair)
+            val kv = java.util.regex.Pattern.compile(":").split(pair)
             if (kv.size == 2) {
                 try {
                     _inventoryShortcuts.put((kv[0]).toInt(), (kv[1]).toLong())
@@ -801,19 +801,19 @@ return (i2).toString()+ "|0"
      * filtrées (el objeto a puede-ser sido destruye/vendido desde).
      */
     fun parseInventoryShortcutsListPacket(): String {
-        var sb = StringBuilder()
+        val sb = StringBuilder()
         var first = true
         for (e in _inventoryShortcuts.entries) {
             // Negative references are native QuickSet slots, never inventario GUIDs.
             if (e.value >= -10 && e.value <= -1) {
-                var slot = (-e.value - 1)
+                val slot = (-e.value - 1)
                 if (World.world.getSetByPersoIDandNB(getId().toInt(), slot.toInt()) == null) continue
                 if (!first) sb.append("|")
                 sb.append("OrA").append(e.key).append(";").append(e.value).append(";QS")
                 first = false
                 continue
             }
-            var obj = this.getItems().get(e.value)
+            val obj = this.getItems().get(e.value)
             if (obj == null) continue
             if (!first) sb.append("|")
             sb.append("OrA").append(e.key)
@@ -836,23 +836,23 @@ return (i2).toString()+ "|0"
 
     fun snapshotGladia(): feature.gladiatrool.GladiaState.Snapshot {
         if (gladiaRun != null || _morphMode || fight != null) throw IllegalStateException("Transformación o combate ya activo")
-        var s = feature.gladiatrool.GladiaState.Snapshot()
+        val s = feature.gladiatrool.GladiaState.Snapshot()
         s.primaryClass = classe; s.secondaryClass = getSecondaryClass(); s.spellPoints = _spellPts; s.morph = _morphId; s.gfx = gfxId
         refreshLife(false);s.hp=curPdv;s.map = curMap!!.getId().toInt(); s.cell = curCell!!.getId();s.mounted=_onMount
         s.spells=parseSpellToDB();s.itemBars=parseInventoryShortcutsToDB()
         s.extra.put("hpPercent",java.lang.Integer.toString(get_pdvper()));s.extra.put("maxHp",java.lang.Integer.toString(maxPdv))
         s.extra.put("inventoryAllowed",java.lang.Boolean.toString(useInventory));s.extra.put("cacAllowed",java.lang.Boolean.toString(useCac))
-        var weapon =getObjetByPos(Constant.ITEM_POS_ARME);s.equippedWeapon= if (weapon==null) 0 else weapon.getGuid()
+        val weapon =getObjetByPos(Constant.ITEM_POS_ARME);s.equippedWeapon= if (weapon==null) 0 else weapon.getGuid()
         return s
     }
 
     @Synchronized
         fun applyGladia(run: feature.gladiatrool.GladiaState.Run, arena: Stats) {
         if (run==null || run.owner!=id || arena==null) throw IllegalStateException("Sobrecapa Gladiatrool inválida")
-        var kit: MutableMap<Int, SpellGrade> = LinkedHashMap()
+        val kit: MutableMap<Int, SpellGrade> = LinkedHashMap()
         for (e in run.spells.entries) {
-            var definition =World.world.getSort(e.key)
-            var grade = if (definition==null) null else definition.getStatsByLevel(e.value.rank())
+            val definition =World.world.getSort(e.key)
+            val grade = if (definition==null) null else definition.getStatsByLevel(e.value.rank())
             if (grade==null) throw IllegalStateException("Kit Gladiatrool no cargado");kit.put(e.key,grade)
         }
         if (kit.size!=15) throw IllegalStateException("Kit Gladiatrool incomplet")
@@ -869,7 +869,7 @@ return (i2).toString()+ "|0"
     @Synchronized
         fun restoreGladia() {
         if (gladiaRun==null) return
-        var s = gladiaRun!!.normal
+        val s = gladiaRun!!.normal
         _morphMode=false;_morphId=s.morph;gfxId=s.gfx;_spellPts=_saveSpellPts
         _sorts.clear();_sorts.putAll(_saveSorts);_sortsPlaces.clear();_sortsPlaces.putAll(_saveSortsPlaces)
         _onMount=s.mounted;useInventory=(s.extra["inventoryAllowed"]!!).toBoolean();useCac=(s.extra["cacAllowed"]!!).toBoolean()
@@ -932,11 +932,11 @@ return (i2).toString()+ "|0"
     }
 
     fun modifStatByInvocator(caster: Fighter, MobModelo: Monster.MobGrade) {
-        var tauxlvl = (1.0F + (caster.getLvl()) / 100.0F)
-        var tauxstat = 0.25F
-        var tauxhp = 0.1F
-        var boostlife = caster.getPdvMax() * tauxhp
-        var casterboost = caster.getTotalStats()
+        val tauxlvl = (1.0F + (caster.getLvl()) / 100.0F)
+        val tauxstat = 0.25F
+        val tauxhp = 0.1F
+        val boostlife = caster.getPdvMax() * tauxhp
+        val casterboost = caster.getTotalStats()
         var force2 = 0f
         var intel2 = 0f
         var agili2 = 0f
@@ -951,19 +951,19 @@ return (i2).toString()+ "|0"
         }
 
         val stats = this.stats!!
-        var force3 = (stats.get(EffectConstant.STATS_ADD_FORC) * tauxlvl) 
-        var intel3 =  (stats.get(EffectConstant.STATS_ADD_INTE) * tauxlvl) 
-        var agili3 = (stats.get(EffectConstant.STATS_ADD_AGIL) * tauxlvl) 
-        var sages3 =  (stats.get(EffectConstant.STATS_ADD_SAGE) * tauxlvl) 
-        var chanc3 =  (stats.get(EffectConstant.STATS_ADD_CHAN) * tauxlvl) 
-        var life = Math.round(this.maxPdv * tauxlvl) + Math.round(boostlife)
+        val force3 = (stats.get(EffectConstant.STATS_ADD_FORC) * tauxlvl) 
+        val intel3 =  (stats.get(EffectConstant.STATS_ADD_INTE) * tauxlvl) 
+        val agili3 = (stats.get(EffectConstant.STATS_ADD_AGIL) * tauxlvl) 
+        val sages3 =  (stats.get(EffectConstant.STATS_ADD_SAGE) * tauxlvl) 
+        val chanc3 =  (stats.get(EffectConstant.STATS_ADD_CHAN) * tauxlvl) 
+        val life = Math.round(this.maxPdv * tauxlvl) + Math.round(boostlife)
         this.curPdv = life
         this.maxPdv = life
-        var force = Math.round( force3 + force2 )
-        var intel = Math.round( intel3 + intel2 )
-        var agili = Math.round( agili3 + agili2 )
-        var sages = Math.round( sages3 + sages2 )
-        var chanc = Math.round( chanc3 + chanc2 )
+        val force = Math.round( force3 + force2 )
+        val intel = Math.round( intel3 + intel2 )
+        val agili = Math.round( agili3 + agili2 )
+        val sages = Math.round( sages3 + sages2 )
+        val chanc = Math.round( chanc3 + chanc2 )
         stats.addOneStat(EffectConstant.STATS_ADD_FORC, -(stats.get(EffectConstant.STATS_ADD_FORC)))
         stats.addOneStat(EffectConstant.STATS_ADD_INTE, -(stats.get(EffectConstant.STATS_ADD_INTE)))
         stats.addOneStat(EffectConstant.STATS_ADD_AGIL, -(stats.get(EffectConstant.STATS_ADD_AGIL)))
@@ -1201,12 +1201,12 @@ return (i2).toString()+ "|0"
         if (objTemplate == 0)
             return
         if (getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF) != null) {
-            var guid = getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getGuid()
+            val guid = getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
         }
 
-        var obj = (World.world.getObjTemplate(objTemplate)!!.createNewRoleplayBuff())!!
+        val obj = (World.world.getObjTemplate(objTemplate)!!.createNewRoleplayBuff())!!
         this.addObjet(obj, false)
         World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
@@ -1217,7 +1217,7 @@ return (i2).toString()+ "|0"
 
     fun setBenediction(id: Int) {
         if (getObjetByPos(Constant.ITEM_POS_BENEDICTION) != null) {
-            var guid = getObjetByPos(Constant.ITEM_POS_BENEDICTION)!!.getGuid()
+            val guid = getObjetByPos(Constant.ITEM_POS_BENEDICTION)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
         }
@@ -1235,7 +1235,7 @@ return (i2).toString()+ "|0"
             }
         }
 
-        var obj = (World.world.getObjTemplate(id)!!.createNewBenediction(turn))!!
+        val obj = (World.world.getObjTemplate(id)!!.createNewBenediction(turn))!!
         this.addObjet(obj, false)
         World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_ALTER_GM_PACKET(this.getCurMap(), this)
@@ -1259,12 +1259,12 @@ return (i2).toString()+ "|0"
             return
         }
         if (getObjetByPos(Constant.ITEM_POS_MALEDICTION) != null) {
-            var guid = getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getGuid()
+            val guid = getObjetByPos(Constant.ITEM_POS_MALEDICTION)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
         }
 
-        var obj = (World.world.getObjTemplate(objTemplate)!!.createNewMalediction())!!
+        val obj = (World.world.getObjTemplate(objTemplate)!!.createNewMalediction())!!
         this.addObjet(obj, false)
         World.world.addGameObject(obj, true)
         if (this.getFight() != null) {
@@ -1276,10 +1276,10 @@ return (i2).toString()+ "|0"
     }
 
     fun setMascotte(id: Int) {
-        var currentFollower =getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)
+        val currentFollower =getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)
         if(currentFollower!=null&&feature.frigost.quests.QuestFollowerTemplates.gfx(currentFollower.getTemplate().getId())>0)return
         if (getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR) != null) {
-            var guid = getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)!!.getGuid()
+            val guid = getObjetByPos(Constant.ITEM_POS_PNJ_SUIVEUR)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
         }
@@ -1288,7 +1288,7 @@ return (i2).toString()+ "|0"
             return
         }
 
-        var obj = World.world.getObjTemplate(id)!!.createNewFollowPnj(1)
+        val obj = World.world.getObjTemplate(id)!!.createNewFollowPnj(1)
         if (obj != null)
             if (this.addObjet(obj, false))
                 World.world.addGameObject(obj, true)
@@ -1300,7 +1300,7 @@ return (i2).toString()+ "|0"
 
     fun setCandy(id: Int) {
         if (getObjetByPos(Constant.ITEM_POS_BONBON) != null) {
-            var guid = getObjetByPos(Constant.ITEM_POS_BONBON)!!.getGuid()
+            val guid = getObjetByPos(Constant.ITEM_POS_BONBON)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
         }
@@ -1317,7 +1317,7 @@ return (i2).toString()+ "|0"
             }
         }
 
-        var obj = (World.world.getObjTemplate(id)!!.createNewCandy(turn))!!
+        val obj = (World.world.getObjTemplate(id)!!.createNewCandy(turn))!!
         this.addObjet(obj, false)
         World.world.addGameObject(obj, true)
         SocketManager.GAME_SEND_Ow_PACKET(this)
@@ -1414,12 +1414,12 @@ return (i2).toString()+ "|0"
 
     fun haveTitrebyID(Id: Int): Boolean {
         var titres = World.world.getTitres()
-        var titlepossess = this.getAllTitle()
+        val titlepossess = this.getAllTitle()
         if(titlepossess == null || titlepossess === "" ||titlepossess.isEmpty() ||titlepossess.isBlank())
             return false
         if(titlepossess.contains(",")) {
-            var words = java.util.regex.Pattern.compile(",").split(titlepossess)
-            var arr = IntArray(words.size)
+            val words = java.util.regex.Pattern.compile(",").split(titlepossess)
+            val arr = IntArray(words.size)
             for (i in 0 until words.size) {
                 arr[i] = Integer.valueOf(words[i])
             }
@@ -1429,7 +1429,7 @@ return (i2).toString()+ "|0"
             }
         }
         else{
-            var titreid = Integer.valueOf(titlepossess)
+            val titreid = Integer.valueOf(titlepossess)
             if(titreid == Id){
                 return true
             }
@@ -1494,7 +1494,7 @@ return (i2).toString()+ "|0"
     // DEMONIS_R64_UNITY_RUNTIME_RANK
     // El grado runtime sigue el rango Unity calculado desde el nivel del personaje.
     private fun getModernSourcePersistedRankR47(sourceSpellId: Int): Int {
-        var activeRank = ModernSpellProgressionPolicy.getActiveRank(sourceSpellId, getLevel())
+        val activeRank = ModernSpellProgressionPolicy.getActiveRank(sourceSpellId, getLevel())
 return if (activeRank == null) 0 else activeRank.getRankIndex() + 1
     }
 
@@ -1502,9 +1502,9 @@ return if (activeRank == null) 0 else activeRank.getRankIndex() + 1
         if (spellGrade == null) {
             return
         }
-        var sourceSpellId = if (ModernSpellLegacyBridgeCatalog.isInitialized()) ModernSpellLegacyBridgeCatalog.getSourceSpellId(runtimeSpellId) else null
+        val sourceSpellId = if (ModernSpellLegacyBridgeCatalog.isInitialized()) ModernSpellLegacyBridgeCatalog.getSourceSpellId(runtimeSpellId) else null
         if (sourceSpellId != null) {
-            var persistedRank = getModernSourcePersistedRankR47(sourceSpellId)
+            val persistedRank = getModernSourcePersistedRankR47(sourceSpellId)
             var place = runtimePlaces.get(runtimeSpellId)
             if (place == null) {
                 place = _modernSourceSpellPlaces.get(sourceSpellId)
@@ -1514,28 +1514,28 @@ return if (activeRank == null) 0 else activeRank.getRankIndex() + 1
             emittedSourceIds.add(sourceSpellId)
             return
         }
-        var place = runtimePlaces.get(runtimeSpellId)
+        val place = runtimePlaces.get(runtimeSpellId)
         sorts.append(spellGrade.spellID).append(";").append(spellGrade.level).append(";")
                 .append(if (place == null) '_' else place).append(",")
     }
 
     private fun appendLockedModernSourceSpellsR47(sorts: StringBuilder, emittedSourceIds: MutableSet<Int>) {
         for (entry in _modernSourceSpellPlaces.entries) {
-            var sourceSpellId = entry.key
+            val sourceSpellId = entry.key
             if (emittedSourceIds.contains(sourceSpellId)) {
                 continue
             }
-            var persistedRank = getModernSourcePersistedRankR47(sourceSpellId)
+            val persistedRank = getModernSourcePersistedRankR47(sourceSpellId)
             sorts.append(sourceSpellId).append(";").append(persistedRank).append(";")
                     .append(if (entry.value == null) '_' else entry.value).append(",")
         }
     }
 
     fun parseSpellToDB(): String {
-        var sorts = StringBuilder()
-        var emittedSourceIds: MutableSet<Int> = HashSet()
-        var runtimeSorts = if (_morphMode) _saveSorts else _sorts
-        var runtimePlaces = if (_morphMode) _saveSortsPlaces else _sortsPlaces
+        val sorts = StringBuilder()
+        val emittedSourceIds: MutableSet<Int> = HashSet()
+        val runtimeSorts = if (_morphMode) _saveSorts else _sorts
+        val runtimePlaces = if (_morphMode) _saveSortsPlaces else _sortsPlaces
         for (key in runtimeSorts.keys) {
             appendPersistedSpellR47(sorts, key, runtimeSorts.get(key)!!, runtimePlaces, emittedSourceIds)
         }
@@ -1551,28 +1551,28 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             throw IllegalStateException("El puente legacy moderno debe inicializarse antes de la carga de los hechizos de personaje.")
         }
 
-        var spells = java.util.regex.Pattern.compile(",").split(str)
-        var runtimeSorts = if (_morphMode) _saveSorts else _sorts
-        var runtimePlaces = if (_morphMode) _saveSortsPlaces else _sortsPlaces
+        val spells = java.util.regex.Pattern.compile(",").split(str)
+        val runtimeSorts = if (_morphMode) _saveSorts else _sorts
+        val runtimePlaces = if (_morphMode) _saveSortsPlaces else _sortsPlaces
         runtimeSorts.clear()
         runtimePlaces.clear()
         _modernSourceSpellPlaces.clear()
         for (e in spells) {
             try {
-                var fields = java.util.regex.Pattern.compile(";").split(e,  -1)
+                val fields = java.util.regex.Pattern.compile(";").split(e,  -1)
                 if (fields.size != 3 || fields[2].isEmpty()) {
                     throw IllegalStateException("Entrada players.spells inválida : " + e)
                 }
-                var id = (fields[0]).toInt()
+                val id = (fields[0]).toInt()
                 var persistedRank = (fields[1]).toInt()
-                var place = fields[2][0]
-                var legacySpellId = ModernSpellLegacyBridgeCatalog.getLegacySpellId(id)
+                val place = fields[2][0]
+                val legacySpellId = ModernSpellLegacyBridgeCatalog.getLegacySpellId(id)
                 if (legacySpellId != null) {
                     _modernSourceSpellPlaces.put(id, place)
                     var effectiveRank = getModernSourcePersistedRankR47(id)
             // DEMONIS_R66_LEVEL_BASED_UNITY_RANK
             // Los hechizos modernos suivent automáticamente el rango DofusDB desbloqueado por el nivel del personaje.
-            var demonisActiveRankR66 = ModernSpellProgressionPolicy.getActiveRank(id, this.getLevel())
+            val demonisActiveRankR66 = ModernSpellProgressionPolicy.getActiveRank(id, this.getLevel())
             if (demonisActiveRankR66 != null) {
                 effectiveRank = demonisActiveRankR66.getRankIndex() + 1
             }
@@ -1603,14 +1603,14 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     private fun parseSpellsFullMorph(str: String) {
-        var spells = java.util.regex.Pattern.compile(",").split(str)
+        val spells = java.util.regex.Pattern.compile(",").split(str)
         _sorts.clear()
         _sortsPlaces.clear()
         for (e in spells) {
             try {
-                var id = java.util.regex.Pattern.compile(";").split(e)[0].toInt()
-                var lvl = java.util.regex.Pattern.compile(";").split(e)[1].toInt()
-                var place = java.util.regex.Pattern.compile(";").split(e)[2][0]
+                val id = java.util.regex.Pattern.compile(";").split(e)[0].toInt()
+                val lvl = java.util.regex.Pattern.compile(";").split(e)[1].toInt()
+                val place = java.util.regex.Pattern.compile(";").split(e)[2][0]
                 if (!_morphMode)
                     learnSpell(id, lvl, false, false, false)
                 else
@@ -1623,15 +1623,15 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     private fun parseSpellsFullMorphGladia(str: String) {
-        var spells = java.util.regex.Pattern.compile(",").split(str)
+        val spells = java.util.regex.Pattern.compile(",").split(str)
         _sorts.clear()
         _sortsPlaces.clear()
         for (e in spells) {
             try {
-                var id = java.util.regex.Pattern.compile(";").split(e)[0].toInt()
-                var lvl = java.util.regex.Pattern.compile(";").split(e)[1].toInt()
-                var placeid = java.util.regex.Pattern.compile(";").split(e)[2].toInt(16)
-                var place = Constant.SPELL_PLACES.get(placeid)
+                val id = java.util.regex.Pattern.compile(";").split(e)[0].toInt()
+                val lvl = java.util.regex.Pattern.compile(";").split(e)[1].toInt()
+                val placeid = java.util.regex.Pattern.compile(";").split(e)[2].toInt(16)
+                val place = Constant.SPELL_PLACES.get(placeid)
                 learnSpell(id, lvl, false, false, false)
                 _sortsPlaces.put(id, place)
             } catch (e1: NumberFormatException) {
@@ -1656,7 +1656,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     @Synchronized
         fun setKamas(l: Long) {
         if(l < 0) {
-            var stackTrace = Thread.currentThread().getStackTrace()
+            val stackTrace = Thread.currentThread().getStackTrace()
             var str = ""
             var i = 0
             for (caller in stackTrace) {
@@ -1871,7 +1871,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             var level = level
 
         if (ModernSpellProgressionPolicy.usesAutomaticRank(spellID)) {
-            var active = ModernSpellProgressionPolicy.getActiveRank(spellID, getLevel())
+            val active = ModernSpellProgressionPolicy.getActiveRank(spellID, getLevel())
             if (active == null) return false
             level = active.getRankIndex() + 1
         }
@@ -1886,8 +1886,8 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             return false
         } else {
             _sorts.put(Integer.valueOf(spellID), World.world.getSort(spellID)!!.getStatsByLevel(level)!!)
-            var source = ModernSpellProgressionPolicy.resolveSourceSpellId(spellID)
-            var remembered = if (source == null) null else _modernSourceSpellPlaces.get(source)
+            val source = ModernSpellProgressionPolicy.resolveSourceSpellId(spellID)
+            val remembered = if (source == null) null else _modernSourceSpellPlaces.get(source)
             if (!_sortsPlaces.containsKey(spellID) && remembered != null && remembered != '_' && !_sortsPlaces.containsValue(remembered)) _sortsPlaces.put(spellID, remembered)
             if (send) {
                 SocketManager.GAME_SEND_SPELL_LIST(this)
@@ -1948,9 +1948,9 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             }
 
             // Elimina persisted fuente shortcuts too, including bloqueado ranks.
-            var sourceId = ModernSpellProgressionPolicy.resolveSourceSpellId(spellId)
+            val sourceId = ModernSpellProgressionPolicy.resolveSourceSpellId(spellId)
             if (sourceId != null && _modernSourceSpellPlaces.remove(sourceId) != null) changed = true
-            var current = _sorts.get(spellId)
+            val current = _sorts.get(spellId)
             if (current == null) {
                 continue
             }
@@ -2012,7 +2012,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             return false
         if (getSortStatBySortIfHas(spellID) == null)
             return false
-        var AncLevel = getSortStatBySortIfHas(spellID)!!.level
+        val AncLevel = getSortStatBySortIfHas(spellID)!!.level
         if (AncLevel == 6)
             return false
         if (_spellPts >= AncLevel && World.world.getSort(spellID)!!.getStatsByLevel(AncLevel + 1)!!.reqLevel <= this.getLevel()) {
@@ -2037,17 +2037,17 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (gladiaRun != null) return false
         if (ModernSpellProgressionPolicy.usesAutomaticRank(spellID))
             return false
-        var current = getSortStatBySortIfHas(spellID)
+        val current = getSortStatBySortIfHas(spellID)
         if (current == null || current.level <= 1)
             return false
         if (World.world.getSort(spellID) == null)
             return false
-        var currentLevel = current.level
-        var previous = World.world.getSort(spellID)!!.getStatsByLevel(currentLevel - 1)
+        val currentLevel = current.level
+        val previous = World.world.getSort(spellID)!!.getStatsByLevel(currentLevel - 1)
         if (previous == null)
             return false
         // El cout del pasaje N-1 hacia N es N-1 : este importe único es reembolso.
-        var refund = currentLevel - 1
+        val refund = currentLevel - 1
         this._sorts.put(spellID, previous)
         this._spellPts += refund
         Database.getStatics().playerData.update(this)
@@ -2070,7 +2070,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (getSortStatBySortIfHas(spellID) == null) {
             return false
         }
-        var AncLevel = getSortStatBySortIfHas(spellID)!!.level
+        val AncLevel = getSortStatBySortIfHas(spellID)!!.level
         if (AncLevel <= 1)
             return false
         if (learnSpell(spellID, 1, true, false, false)) {
@@ -2084,7 +2084,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
 
     fun demorph() {
         if (this.getMorphMode()) {
-            var morphID = ModernClassRegistry.getPlayerGfxId(this.getClasse(), this.getSexe())
+            val morphID = ModernClassRegistry.getPlayerGfxId(this.getClasse(), this.getSexe())
             this.setGfxId(morphID)
             SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.getCurMap(), this.getId().toLong())
             SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(this.getCurMap(), this)
@@ -2119,7 +2119,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             return
         }
 
-        var fullMorph = World.world.getFullMorph(morphid)
+        val fullMorph = World.world.getFullMorph(morphid)
         if (fullMorph == null) return
         if (!join) {
             if (!_morphMode) {
@@ -2229,7 +2229,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (!_morphMode)
             return
 
-        var morphID = ModernClassRegistry.getPlayerGfxId(this.getClasse(), this.getSexe())
+        val morphID = ModernClassRegistry.getPlayerGfxId(this.getClasse(), this.getSexe())
         setGfxId(morphID)
         useStats = false
         donjon = false
@@ -2251,11 +2251,11 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     fun parseSpellList(): String {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         packet.append("SL")
-        var i = _sorts.values.iterator()
+        val i = _sorts.values.iterator()
         while (i.hasNext()) {
-            var SS = (i.next())
+            val SS = (i.next())
             packet.append(SS.spellID).append("~").append(SS.level).append("~").append(_hashedPositionToHex(_sortsPlaces.get(SS.spellID))).append(";")
         }
         if(feature.gladiatrool.GladiaRuntime.boufteaCharge(this)!=null&&!_sorts.containsKey(30165))packet.append("30165~1~").append(_hashedPositionToHex(_sortsPlaces.get(30165))).append(";")
@@ -2268,7 +2268,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         replace_SpellInBook(Place)
         _sortsPlaces.remove(SpellID)
         _sortsPlaces.put(SpellID, Place)
-        var source = ModernSpellProgressionPolicy.resolveSourceSpellId(SpellID)
+        val source = ModernSpellProgressionPolicy.resolveSourceSpellId(SpellID)
         if (source != null) _modernSourceSpellPlaces.put(source, Place)
         Database.getStatics().playerData.update(this)
     }
@@ -2281,7 +2281,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         var spellId: Int? = null
 
         for (entry in _sortsPlaces.entries) {
-            var currentPlace = entry.value
+            val currentPlace = entry.value
             if (currentPlace != null && currentPlace.equals(Place)) {
                 spellId = entry.key
                 break
@@ -2291,7 +2291,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (spellId == null)
             return false
         _sortsPlaces.remove(spellId)
-        var source = ModernSpellProgressionPolicy.resolveSourceSpellId(spellId)
+        val source = ModernSpellProgressionPolicy.resolveSourceSpellId(spellId)
         if (source != null) _modernSourceSpellPlaces.put(source, '_')
         Database.getStatics().playerData.update(this)
         return true
@@ -2319,14 +2319,14 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (_morphMode || isGladiaRun()) return
         for (alias in ArrayList<Int>(_sorts.keys)) {
             if (!ModernSpellProgressionPolicy.usesAutomaticRank(alias)) continue
-            var active = ModernSpellProgressionPolicy.getActiveRank(alias, getLevel())
+            val active = ModernSpellProgressionPolicy.getActiveRank(alias, getLevel())
             if (active == null) {
-                var source = ModernSpellProgressionPolicy.resolveSourceSpellId(alias)
-                var place = _sortsPlaces.remove(alias)
+                val source = ModernSpellProgressionPolicy.resolveSourceSpellId(alias)
+                val place = _sortsPlaces.remove(alias)
                 if (source != null && place != null) _modernSourceSpellPlaces.put(source, place)
                 _sorts.remove(alias)
             } else if (_sorts.get(alias)!!.level != active.getRankIndex() + 1) {
-                var spell = World.world.getSort(alias)
+                val spell = World.world.getSort(alias)
                 if (spell != null && (spell.getStatsByLevel(active.getRankIndex() + 1) != null))
                     _sorts.put(alias, spell.getStatsByLevel(active.getRankIndex() + 1)!!)
             }
@@ -2334,7 +2334,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     fun parseALK(): String {
-        var perso = StringBuilder()
+        val perso = StringBuilder()
         perso.append("|")
         perso.append(this.getId()).append(";")
         perso.append(this.getName()).append(";")
@@ -2379,7 +2379,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (account.gameClient == null)
             return
 
-        var client = account.gameClient
+        val client = account.gameClient
         if(!feature.gladiatrool.GladiaRuntime.login(this))return
         if (this.isShowSeller()) {
             this.setShowSeller(false)
@@ -2399,7 +2399,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (this.fight != null) SocketManager.send(this, "ILF0")
         else SocketManager.send(this, "ILS2000")
         if (this._metiers.size > 0) {
-            var list: ArrayList<JobStat> = ArrayList()
+            val list: ArrayList<JobStat> = ArrayList()
             list.addAll(this._metiers.values)
             //paquete JS
             SocketManager.GAME_SEND_JS_PACKET(this, list)
@@ -2407,7 +2407,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             SocketManager.GAME_SEND_JX_PACKET(this, list)
             //Paquete JO (Oficio Opción)
             SocketManager.GAME_SEND_JO_PACKET(this, list)
-            var obj = getObjetByPos(Constant.ITEM_POS_ARME)
+            val obj = getObjetByPos(Constant.ITEM_POS_ARME)
             if (obj != null)
                 for (sm in list)
                     if (sm.template.isValidTool(obj.getTemplate().getId()))
@@ -2432,17 +2432,17 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         SocketManager.GAME_SEND_Im_PACKET(this, "0153;" + account.currentIp)
         account.lastIP = account.currentIp
         //Posta a día del lastConnectionDate
-        var actDate = Date()
+        val actDate = Date()
         var dateFormat = SimpleDateFormat("dd")
-        var jour = dateFormat.format(actDate)
+        val jour = dateFormat.format(actDate)
         dateFormat = SimpleDateFormat("MM")
-        var mois = dateFormat.format(actDate)
+        val mois = dateFormat.format(actDate)
         dateFormat = SimpleDateFormat("yyyy")
-        var annee = dateFormat.format(actDate)
+        val annee = dateFormat.format(actDate)
         dateFormat = SimpleDateFormat("HH")
-        var heure = dateFormat.format(actDate)
+        val heure = dateFormat.format(actDate)
         dateFormat = SimpleDateFormat("mm")
-        var min = dateFormat.format(actDate)
+        val min = dateFormat.format(actDate)
         account.lastConnectionDate = annee + "~" + mois + "~" + jour + "~" + heure + "~" + min
         if (_guildMember != null)
             _guildMember!!.lastCo = annee + "~" + mois + "~" + jour + "~" + heure + "~" + min
@@ -2454,8 +2454,8 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             SocketManager.GAME_SEND_MESSAGE(this, Config.INSTANCE.startMessage!!)
         for (`object` in this.objects.values) {
             if (`object`.getTemplate().getType() == Constant.ITEM_TYPE_FAMILIER) {
-                var p = World.world.getPetsEntry(`object`.getGuid())
-                var pets = World.world.getPets(`object`.getTemplate().getId())
+                val p = World.world.getPetsEntry(`object`.getGuid())
+                val pets = World.world.getPets(`object`.getTemplate().getId())
                 if (p == null || pets == null) {
                     if (p != null && p.pdv > 0)
                         SocketManager.GAME_SEND_Im_PACKET(this, "025")
@@ -2485,7 +2485,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             this.send(Reboot.toStr())
         if(Main.INSTANCE.fightAsBlocked)
             this.sendServerMessage("No puedes luchar hasta nueva orden.")
-        var manager = EventManager.getInstance()
+        val manager = EventManager.getInstance()
         if(manager.getCurrentEvent() != null && manager.state == EventManager.State.PROCESSED)
             this.sendMessage("(<b>Info</b>) : El evento '" + manager.getCurrentEvent()!!.getName() + "' ha comenzado, inscríbete con <b>.event</b>.")
         //this.checkVote()
@@ -2512,8 +2512,8 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
 
         // permet de géré si le joueurs était en gladia et qu'il n'a pas choisi son (tonique).toInt() et qu'il s'est déconnecté et ou le serveur a rédémarrer
         if(!feature.gladiatrool.GladiaRuntime.enabled() && Constant.isInGladiatorDonjon(this.getCurMap().getId().toInt())){
-            var palier = Constant.getPalierByNewMap(this.getCurMap().getId().toInt())
-            var toniquePos = 64 + palier
+            val palier = Constant.getPalierByNewMap(this.getCurMap().getId().toInt())
+            val toniquePos = 64 + palier
             // Si él no tenía elegido su tonique
             if(this.getObjetByPos(toniquePos) == null ) {
                 // Si se lui tenía ya proposé de tonique
@@ -2540,8 +2540,8 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     fun checkVote() {
-        var IP = this.getAccount().lastIP
-        var now = System.currentTimeMillis() / 1000
+        val IP = this.getAccount().lastIP
+        val now = System.currentTimeMillis() / 1000
         var vote = true
         for (account in World.world.getAccounts()) {
             if (account != null && account.lastVoteIP != null && !account.lastVoteIP.equals("", ignoreCase = true)) {
@@ -2568,11 +2568,11 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         if (account.gameClient == null)
             return
 
-        var client = account.gameClient
+        val client = account.gameClient
         SocketManager.GAME_SEND_GAME_CREATE(client!!, this.getName())
         SocketManager.GAME_SEND_STATS_PACKET(this)
         // 1.43.7 : envoi de la shortcut bar d'items (chaque entrée comme OrA<pos>;<id>;)
-        var shortcutsPacket = this.parseInventoryShortcutsListPacket()
+        val shortcutsPacket = this.parseInventoryShortcutsListPacket()
         if (shortcutsPacket.length > 0) {
             for (p in java.util.regex.Pattern.compile("\\|").split(shortcutsPacket)) {
                 client.send(p)
@@ -2598,13 +2598,13 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     fun parseToGM(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         if (fight == null && curCell != null)// Fuera de combate
         {
             str.append(curCell!!.getId()).append(";").append(_orientation).append(";")
             str.append("0").append(";") //FIXME:?
             str.append(this.getId()).append(";").append(this.getName()).append(";").append(this.getClasse())
-            var frigostWornTitle =feature.frigost.quests.QuestEquipment.displayedTitle(this)
+            val frigostWornTitle =feature.frigost.quests.QuestEquipment.displayedTitle(this)
             str.append(if (frigostWornTitle > 0) ("," + frigostWornTitle + ";") else ";")
             var gfx = gfxId
             if (this.getObjetByPos(Constant.ITEM_POS_ROLEPLAY_BUFF) != null)
@@ -2646,7 +2646,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             } else {
                 if (get_title().toInt() == 2)
                     set_title(0)
-                var g = this.getGroupe()
+                val g = this.getGroupe()
                 var level = this.getLevel()
                 if (g != null)
                     if (!g.isPlayer() || this.get_size() <= 0) // Si es un grupo no jugador o que el se es invisible se oculto el tendrá
@@ -2669,7 +2669,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     fun parseToMerchant(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         str.append(curCell!!.getId()).append(";")
         str.append(_orientation).append(";")
         str.append("0").append(";")
@@ -2697,7 +2697,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     fun getGMStuffString(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         var `object` = getObjetByPos(Constant.ITEM_POS_ARME)
         if (`object` != null)
             str.append(java.lang.Integer.toHexString(`object`.getTemplate().getId()))
@@ -2705,9 +2705,9 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         `object` = getObjetByPos(Constant.ITEM_POS_COIFFE)
         if (`object` != null) {
             `object`.parseStatsString()
-            var obvi = `object`.getStats().getEffects().get(970)
+            val obvi = `object`.getStats().getEffects().get(970)
             if (obvi == null) {
-                var mimibiote = `object`.getTxtStat().get(915)
+                val mimibiote = `object`.getTxtStat().get(915)
                 if(mimibiote != null)
                 {
                     str.append(java.lang.Integer.toHexString((mimibiote).toInt()))
@@ -2724,9 +2724,9 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         `object` = getObjetByPos(Constant.ITEM_POS_CAPE)
         if (`object` != null) {
             `object`.parseStatsString()
-            var obvi = `object`.getStats().getEffects().get(970)
+            val obvi = `object`.getStats().getEffects().get(970)
             if (obvi == null) {
-                var mimibiote = `object`.getTxtStat().get(915)
+                val mimibiote = `object`.getTxtStat().get(915)
                 if(mimibiote != null)
                 {
                     str.append(java.lang.Integer.toHexString((mimibiote).toInt()))
@@ -2743,7 +2743,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         `object` = getObjetByPos(Constant.ITEM_POS_FAMILIER)
         if (`object` != null) {
             `object`.parseStatsString()
-            var mimibiote = `object`.getTxtStat().get(915)
+            val mimibiote = `object`.getTxtStat().get(915)
             if (mimibiote != null) {
                 str.append(java.lang.Integer.toHexString((mimibiote).toInt()))
             } else {
@@ -2755,7 +2755,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         `object` = getObjetByPos(Constant.ITEM_POS_BOUCLIER)
         if (`object` != null) {
             `object`.parseStatsString()
-            var mimibiote = `object`.getTxtStat().get(915)
+            val mimibiote = `object`.getTxtStat().get(915)
             if (mimibiote != null) {
                 str.append(java.lang.Integer.toHexString((mimibiote).toInt()))
             } else {
@@ -2769,7 +2769,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     fun getAsPacket(): String {
         refreshStats()
         refreshLife(true)
-        var ASData = StringBuilder()
+        val ASData = StringBuilder()
         ASData.append("As").append(xpString(",")).append("|")
         ASData.append(kamas).append("|").append(_capital).append("|").append(if (gladiaRun == null) _spellPts else 0).append("|")
         ASData.append(_align).append("~").append(_align).append(",").append(_aLvl).append(",").append(getGrade()).append(",").append(_honor).append(",").append(_deshonor).append(",").append(if (_showWings) "1" else "0").append("|")
@@ -2777,17 +2777,17 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         var pdvMax = this.maxPdv
         val curFight = fight
         if (curFight != null && !curFight.isFinish()) {
-            var f = curFight.getFighterByPerso(this)
+            val f = curFight.getFighterByPerso(this)
             if (f != null) {
                 pdv = f.getPdv()
                 pdvMax = f.getPdvMax()
             }
         }
-        var stats = this.getStats()
-        var sutffStats = this.getStuffStats()
-        var donStats = this.getDonsStats()
-        var buffStats = this.getBuffsStats()
-        var totalStats = this.getTotalStats()
+        val stats = this.getStats()
+        val sutffStats = this.getStuffStats()
+        val donStats = this.getDonsStats()
+        val buffStats = this.getBuffsStats()
+        val totalStats = this.getTotalStats()
 
         ASData.append(pdv).append(",").append(pdvMax).append("|")
         ASData.append(this.getEnergy()).append(",10000|")
@@ -2852,7 +2852,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     fun stringStatsComplemento(): String {
         refreshStats()
         refreshLife(true)
-        var ASData = StringBuilder()
+        val ASData = StringBuilder()
         ASData.append("As").append(xpString(",")).append("|")
         ASData.append(kamas).append("|").append(_capital).append("|").append(if (gladiaRun == null) _spellPts else 0).append("|")
         ASData.append(_align).append("~").append(_align).append(",").append(_aLvl).append(",").append(getGrade()).append(",").append(_honor).append(",").append(_deshonor).append(",").append(if (_showWings) "1" else "0").append("|")
@@ -2860,7 +2860,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
         var pdvMax = this.maxPdv
         val curFight = fight
         if (curFight != null && !curFight.isFinish()) {
-            var f = curFight.getFighterByPerso(this)
+            val f = curFight.getFighterByPerso(this)
             if (f != null) {
                 pdv = f.getPdv()
                 pdvMax = f.getPdvMax()
@@ -2873,22 +2873,22 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
     }
 
     fun stringStats(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         str.append(stringStatsComplemento())
         var base = 0
         var equipement = 0
         var bendMald = 0
         var buff = 0
         var total = 0
-        var stats = this.getStats()
-        var stuffStats = this.getStuffStats()
-        var donStats = this.getDonsStats()
-        var buffStats = this.getBuffsStats()
-        var totalStats = this.getTotalStats()
+        val stats = this.getStats()
+        val stuffStats = this.getStuffStats()
+        val donStats = this.getDonsStats()
+        val buffStats = this.getBuffsStats()
+        val totalStats = this.getTotalStats()
         total = (stats.getEffect(EffectConstant.STATS_ADD_PROS) + this.getStuffStats().getEffect(EffectConstant.STATS_ADD_PROS) + ((Math.ceil(((totalStats.getEffect(EffectConstant.STATS_ADD_CHAN) - getPrestigeStats().getEffect(EffectConstant.STATS_ADD_CHAN)) / 10).toDouble()).toInt())) + buffStats.getEffect(EffectConstant.STATS_ADD_PROS) + (Math.ceil((buffStats.getEffect(EffectConstant.STATS_ADD_CHAN) / 10).toDouble()).toInt())).toInt()
         // prospeccion
         str.append(total).append("|")
-        var statsArray = intArrayOf(111, 128, 118, 125, 124, 123, 119, 126, 117, 182, 112, 142, 165, 138, 178, 225, 226, 220, 115,
+        val statsArray = intArrayOf(111, 128, 118, 125, 124, 123, 119, 126, 117, 182, 112, 142, 165, 138, 178, 225, 226, 220, 115,
                 122, 160, 161, 244, 214, 264, 254, 240, 210, 260, 250, 241, 211, 261, 251, 242, 212, 262, 252, 243, 213, 263, 253)
         for (s in statsArray) {
                 base = stats.getEffect(s)
@@ -2925,17 +2925,17 @@ return (1).toString()+ c + 1 + c + 1
         if (gladiaRun != null) return Stats()
         if (this.useStats) return Stats()
         var stats = Stats(false, null)
-        var itemSetApplied: ArrayList<Int> = ArrayList()
+        val itemSetApplied: ArrayList<Int> = ArrayList()
         for (gameObject in this.getEquippedObjects()) {
-            var position = (gameObject.getPosition()).toByte()
+            val position = (gameObject.getPosition()).toByte()
             if (position.toInt() != Constant.ITEM_POS_NO_EQUIPED) {
                 if (position >= 35 && position <= 48)
                     continue
                 stats = Stats.cumulStat(stats, gameObject.getStats())
-                var id = gameObject.getTemplate().getPanoId()
+                val id = gameObject.getTemplate().getPanoId()
                 if (id > 0 && !`object`.ClassSetBonus.isClassSet(id) && !itemSetApplied.contains(id)) {
                     itemSetApplied.add(id)
-                    var objectSet = World.world.getItemSet(id)
+                    val objectSet = World.world.getItemSet(id)
                     if (objectSet != null) {
                         stats = Stats.cumulStat(stats, objectSet.getBonusStatByItemNumb(this.getNumbEquipedItemOfPanoplie(id)))
                         if(objectSet.id ==166){
@@ -2965,7 +2965,7 @@ return (1).toString()+ c + 1 + c + 1
     }
 
     fun getBuffsStats(): Stats {
-        var stats = Stats(false, null)
+        val stats = Stats(false, null)
         if (this.fight != null)
             if (this.fight!!.getFighterByPerso(this) != null)
                 for (entry in this.fight!!.getFighterByPerso(this)!!.getFightBuff())
@@ -2987,8 +2987,8 @@ return (1).toString()+ c + 1 + c + 1
         if (!useStats ) {
             if(!this.isInvocControlable && !Constant.isInGladiatorDonjon(this.getCurMap().getId().toInt()) && this.getCurMap().getId().toInt()!=12277) {
                 var fact = 4
-                var maxPdv = this.maxPdv - 55
-                var curPdv = this.curPdv - 55
+                val maxPdv = this.maxPdv - 55
+                val curPdv = this.curPdv - 55
                 if (this.getClasse() == Constant.CLASS_SACRIEUR)
                     fact = 8
                 var coef = maxPdv / fact
@@ -3044,7 +3044,7 @@ return (1).toString()+ c + 1 + c + 1
     }
 
     fun newStatsMorph(): Stats {
-        var stats = Stats()
+        val stats = Stats()
         stats.addOneStat(EffectConstant.STATS_ADD_PA, this.pa)
         stats.addOneStat(EffectConstant.STATS_ADD_PM, this.pm)
         stats.addOneStat(EffectConstant.STATS_ADD_VITA, this.vitalite)
@@ -3091,7 +3091,7 @@ return (1).toString()+ c + 1 + c + 1
         if(isGladiaRun()){regenTime=System.currentTimeMillis();return;}
         if (get_isClone())
             return
-        var time = (System.currentTimeMillis() - regenTime)
+        val time = (System.currentTimeMillis() - regenTime)
         regenTime = System.currentTimeMillis()
         if (fight != null)
             return
@@ -3104,7 +3104,7 @@ return (1).toString()+ c + 1 + c + 1
             return
         }
 
-        var diff = (time).toInt() / regenRate
+        val diff = (time).toInt() / regenRate
         if (diff >= 10 && this.curPdv < this.maxPdv && regenRate == 500)
             SocketManager.send(this, "ILF" + diff)
         setPdv(this.curPdv + diff)
@@ -3125,8 +3125,8 @@ return (1).toString()+ c + 1 + c + 1
 
     fun useSmiley(str: String) {
         try {
-            var id = (str).toInt()
-            var map = curMap
+            val id = (str).toInt()
+            val map = curMap
             if (fight == null)
                 SocketManager.GAME_SEND_EMOTICONE_TO_MAP(map!!, this.getId(), id)
             else
@@ -3154,7 +3154,7 @@ return (1).toString()+ c + 1 + c + 1
                     value = this.getStats().getEffect(EffectConstant.STATS_ADD_INTE)
                 }
             }
-            var cout = Constant.getReqPtsToBoostStatsByClass(this.getClasse(), stat, value)
+            val cout = Constant.getReqPtsToBoostStatsByClass(this.getClasse(), stat, value)
             if (cout <= _capital) {
                 when ((stat).toInt()) {
                     11 -> {
@@ -3194,11 +3194,11 @@ return (1).toString()+ c + 1 + c + 1
     }
 
     fun parseObjetsToDB(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         if (objects.isEmpty())
             return ""
         for (entry in objects.entries) {
-            var obj = entry.value
+            val obj = entry.value
             if (obj == null)
                 continue
             str.append(obj.getGuid()).append("|")
@@ -3214,7 +3214,7 @@ return (1).toString()+ c + 1 + c + 1
             if(newObj.getPosition() != -1 && this.getObjetByPos(newObj.getPosition()) != null)
                 newObj.setPosition(-1)
             for (entry in objects.entries) {
-                var obj = entry.value
+                val obj = entry.value
                 if (World.world.getConditionManager().stackIfSimilar2(obj, newObj, stackIfSimilar)) {
                     obj.setQuantity(obj.getQuantity() + newObj.getQuantity()) //Se añade QUA objeto a la quantitê de el objeto existant
                     if (isOnline)
@@ -3254,7 +3254,7 @@ return (1).toString()+ c + 1 + c + 1
 
     fun parseItemToASK(): String {
 
-        var str = StringBuilder()
+        val str = StringBuilder()
         if (objects.isEmpty())
             return ""
         for (obj in objects.values) {
@@ -3264,8 +3264,8 @@ return (1).toString()+ c + 1 + c + 1
     }
 
     fun parseItemEquippedToASK(): String {
-        var equipedObject = this.getEquippedObjects()
-        var str = StringBuilder()
+        val equipedObject = this.getEquippedObjects()
+        val str = StringBuilder()
         if (equipedObject.isEmpty())
             return ""
         for (obj in equipedObject) {
@@ -3275,7 +3275,7 @@ return (1).toString()+ c + 1 + c + 1
     }
 
     fun getItemsIDSplitByChar(splitter: String): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         if (objects.isEmpty())
             return ""
         for (entry in objects.keys) {
@@ -3288,7 +3288,7 @@ return (1).toString()+ c + 1 + c + 1
     }
 
     fun getStoreItemsIDSplitByChar(splitter: String): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         if (_storeItems.isEmpty())
             return ""
         for (entry in _storeItems.keys) {
@@ -3311,8 +3311,8 @@ return (1).toString()+ c + 1 + c + 1
 
         if (objects.get(guid)!!.getQuantity() < qua)//Si él a menos de objeto que este que se quiere Del
             qua = objects.get(guid)!!.getQuantity()
-        var prix = qua * (objects.get(guid)!!.getTemplate().getPrice() / 10) //Cálculo del precio de venta (precio de compra/10)
-        var newQua = objects.get(guid)!!.getQuantity() - qua
+        val prix = qua * (objects.get(guid)!!.getTemplate().getPrice() / 10) //Cálculo del precio de venta (precio de compra/10)
+        val newQua = objects.get(guid)!!.getQuantity() - qua
         if (newQua <= 0)//No debería ser <0, se ya no hay objeto después la venta
         {
             objects.remove(guid)
@@ -3339,12 +3339,12 @@ return (1).toString()+ c + 1 + c + 1
     @Synchronized
         fun removeItem(guid: Long, nombre: Int, send: Boolean, deleteFromWorld: Boolean) {
                 var nombre = nombre
-        var obj = objects.get(guid)
+        val obj = objects.get(guid)
         if(obj == null) return
         if (nombre > obj.getQuantity())
             nombre = obj.getQuantity()
         if (obj.getQuantity() >= nombre) {
-            var newQua = obj.getQuantity() - nombre
+            val newQua = obj.getQuantity() - nombre
             if (newQua > 0) {
                 obj.setQuantity(newQua)
                 if (send && isOnline)
@@ -3388,7 +3388,7 @@ return (1).toString()+ c + 1 + c + 1
         if (pos == Constant.ITEM_POS_NO_EQUIPED)
             return null
         for (entry in objects.entries) {
-            var obj = entry.value
+            val obj = entry.value
             if (obj.getPosition() == pos)
                 return obj
         }
@@ -3407,7 +3407,7 @@ return (1).toString()+ c + 1 + c + 1
 
     fun refreshStats() {
         if (gladiaRun != null) { maxPdv=Math.max(1,gladiaStats!!.getEffect(EffectConstant.STATS_ADD_VITA));curPdv=Math.min(curPdv,maxPdv);return; }
-        var actPdvPer = (100 * (this.curPdv)).toDouble() / (this.maxPdv).toDouble()
+        val actPdvPer = (100 * (this.curPdv)).toDouble() / (this.maxPdv).toDouble()
         if (!useStats)
             this.maxPdv = (this.getLevel() - 1) * 5 + (50).toInt() + (getTotalStats().getEffect(EffectConstant.STATS_ADD_VITA)).toInt()
         if(_morphMode && (Constant.isInGladiatorDonjon(this.curMap!!.getId().toInt()) || this.getCurMap().getId().toInt() == 12277))
@@ -3449,7 +3449,7 @@ return (1).toString()+ c + 1 + c + 1
         if (ModernSpellProgressionPolicy.usesAutomaticRank(spellID)) return false
         if(getFight() != null)
             return false
-        var antNivel = getSortStatBySortIfHas(spellID)!!.level
+        val antNivel = getSortStatBySortIfHas(spellID)!!.level
         if (antNivel <= 1)
             return false
         if (learnSpell(spellID, (antNivel-1), true, false, false)) {
@@ -3466,7 +3466,7 @@ return (1).toString()+ c + 1 + c + 1
     }
 
     fun stringStats2(): String {
-        var str = StringBuilder("Ak")
+        val str = StringBuilder("Ak")
         str.append(stringStatsComplement())
         return str.toString()
     }
@@ -3480,7 +3480,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
     }
 
     fun stringStatsComplement(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         str.append(stringExperience(",")).append("|")
         str.append(kamas).append("|")
         if (_morphMode != true) {
@@ -3499,7 +3499,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         var PDVMax = getMaxPdv()
         val curFight2 = fight
         if (curFight2 != null && curFight2.getFighterByPerso(this) != null) {
-            var luchador = curFight2.getFighterByPerso(this)
+            val luchador = curFight2.getFighterByPerso(this)
             if (luchador != null) {
                 PDV = luchador.getPdv()
                 PDVMax = luchador.getPdvMax()
@@ -3579,7 +3579,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
     }
 
     fun banAccount() {
-        var days = 0
+        val days = 0
         if (this == null) {
             if (Logging.USE_LOG) {
                 Logging.getInstance().write("BanFail", "El jugador no ha sido encontrado para ban UseFaille")
@@ -3608,7 +3608,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         if(l < 0 ){
             // Si el jugador no tenía el plata que él a intentar hacerse quitar : USE FAILLE BAN
             if( ( kamas + l) < 0 ) {
-                var stackTrace = Thread.currentThread().getStackTrace()
+                val stackTrace = Thread.currentThread().getStackTrace()
                 var str = ""
                 var i = 0
                 for (caller in stackTrace) {
@@ -3783,11 +3783,11 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             }
         }
 
-        var sm = JobStat(pos, m, 1, 0)
+        val sm = JobStat(pos, m, 1, 0)
         _metiers.put(pos, sm) //Se aprende el oficio lvl 1 con 0 xp
         if (isOnline) {
             //crearse la listas de JobStats a enviar (Solo aquella ci)
-            var list: ArrayList<JobStat> = ArrayList()
+            val list: ArrayList<JobStat> = ArrayList()
             list.add(sm)
             SocketManager.GAME_SEND_Im_PACKET(this, "02;" + m.id)
             //paquete JS
@@ -3916,13 +3916,13 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
 
     fun unequipedObjet(o: GameObject) {
         o.setPosition(Constant.ITEM_POS_NO_EQUIPED)
-        var oTpl = o.getTemplate()
-        var idSetExObj = oTpl.getPanoId()
+        val oTpl = o.getTemplate()
+        val idSetExObj = oTpl.getPanoId()
         if ((idSetExObj >= 81 && idSetExObj <= 92) || (idSetExObj >= 201 && idSetExObj <= 212) ) {
-            var stats = java.util.regex.Pattern.compile(",").split(oTpl.getStrTemplate())
+            val stats = java.util.regex.Pattern.compile(",").split(oTpl.getStrTemplate())
             for (stat in stats) {
-                var `val` = java.util.regex.Pattern.compile("#").split(stat)
-                var modifi =(`val`[0].toInt(16)).toString()+ ";" + `val`[1].toInt(16) + ";0"
+                val `val` = java.util.regex.Pattern.compile("#").split(stat)
+                val modifi =(`val`[0].toInt(16)).toString()+ ";" + `val`[1].toInt(16) + ";0"
                 SocketManager.SEND_SB_SPELL_BOOST(this, modifi)
                 this.removeObjectClassSpell(`val`[1].toInt(16))
             }
@@ -3936,8 +3936,8 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         if (this.getMorphMode())
             return
 
-        var arme = this.getObjetByPos(Constant.ITEM_POS_ARME)
-        var bouclier = this.getObjetByPos(Constant.ITEM_POS_BOUCLIER)
+        val arme = this.getObjetByPos(Constant.ITEM_POS_ARME)
+        val bouclier = this.getObjetByPos(Constant.ITEM_POS_BOUCLIER)
         if (arme != null) {
             if (arme.getTemplate().isTwoHanded() && bouclier != null && !(ArrayUtils.contains(Constant.SHIELD_HANDLING_EXCEPTIONS ,bouclier.getTemplate().getId()) ) ) {
                 this.unequipedObjet(arme)
@@ -3962,7 +3962,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
 
     fun hasEquipedExcept(id: Int, excludedGuid: Long): Boolean {
         for (entry in objects.entries) {
-            var `object` = entry.value
+            val `object` = entry.value
             if (`object`.getGuid() != excludedGuid && `object`.getTemplate().getId() == id && `object`.getPosition() != Constant.ITEM_POS_NO_EQUIPED)
                 return true
         }
@@ -3986,7 +3986,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
     }
 
     fun parseToPM(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         str.append(this.getId()).append(";")
         str.append(this.getName()).append(";")
         str.append(gfxId).append(";")
@@ -4038,7 +4038,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         //Si casilla inválido
 
         if (job.JobConstant.isJobAction(action)) {
-            var cell = this.curMap!!.getCase(cellID)
+            val cell = this.curMap!!.getCase(cellID)
             if (cell == null) { job.DemonisJobs.refuse(this, GA, "Casilla de oficio inválida."); return; }
             synchronized (cell) {
                 if (job.DemonisJobs.allowed(this, GA, cell, action)) cell.startAction(this, GA)
@@ -4075,7 +4075,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
     fun teleportLaby(newMapID: Short, newCellID: Int) {
         if (this.getFight() != null) return
         if(!feature.gladiatrool.GladiaRuntime.allowedTeleport(this,newMapID))return
-        var client = this.getGameClient()
+        val client = this.getGameClient()
         if (client == null)
             return
 
@@ -4114,12 +4114,12 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             sendMessage("Gladiatrool : termina la sala o usa Abandonar la partida.");return
         }
 
-        var client = this.account!!.gameClient
+        val client = this.account!!.gameClient
         if (client == null)
             return
 
 
-            var map = World.world.getMap(newMapID)
+            val map = World.world.getMap(newMapID)
             if (map == null) {
                 GameServer.a("Map " + newMapID + " null ")
                 return
@@ -4182,7 +4182,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             }
 
             // Verificar la validité del Recaudador
-            var col = Collector.getCollectorByMapId(this.curMap!!.getId())
+            val col = Collector.getCollectorByMapId(this.curMap!!.getId())
             if (col != null) {
                 if (World.world.getGuild(col.guildId) == null)// No debería llegar
                 {
@@ -4235,8 +4235,8 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         }
         catch (e: Exception){
             //e.printStackTrace()
-            var sw = StringWriter()
-            var pw = PrintWriter(sw)
+            val sw = StringWriter()
+            val pw = PrintWriter(sw)
             e.printStackTrace(pw)
             if (Logging.USE_LOG)
                 Logging.getInstance().write("error", "tp error 1 " + e.message + " " + pw)
@@ -4376,13 +4376,13 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             return
         }
 
-        var cost = this.getBankCost()
+        val cost = this.getBankCost()
         Database.getStatics().playerData.update(this)
         if (cost > 0) {
-            var kamas = this.getKamas()
-            var remaining = kamas - cost
-            var bank = this.getAccount().bankKamas
-            var total = bank + kamas
+            val kamas = this.getKamas()
+            val remaining = kamas - cost
+            val bank = this.getAccount().bankKamas
+            val total = bank + kamas
             if (remaining < 0) {
                 if (bank >= cost) {
                     this.setBankKamas(bank - cost)
@@ -4446,7 +4446,7 @@ return (GameServer.getClients().size).toString()+ ""
 
     fun setBankKamas(i: Long) {
         if(i < 0) {
-            var stackTrace = Thread.currentThread().getStackTrace()
+            val stackTrace = Thread.currentThread().getStackTrace()
             var str = ""
             var j = 0
             for (caller in stackTrace) {
@@ -4466,7 +4466,7 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun parseBankPacket(): String {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         for (entry in account!!.bank)
             packet.append("O").append(entry.parseItem()).append(";")
         if (getBankKamas() != 0.toLong())
@@ -4524,7 +4524,7 @@ return (GameServer.getClients().size).toString()+ ""
         if(feature.frigost.quests.QuestPersonalItems.personal(this.getItems().get(guid)))return
         if (qua <= 0)
             return
-        var PersoObj = World.world.getGameObject(guid)
+        val PersoObj = World.world.getGameObject(guid)
         if (this.objects == null) return
         if (objects.get(guid) == null) // Si el jugador no ha el objeto en su mochila ...
             return
@@ -4533,14 +4533,14 @@ return (GameServer.getClients().size).toString()+ ""
             return
 
         var BankObj = getSimilarBankItem(PersoObj)
-        var newQua = PersoObj.getQuantity() - qua
+        val newQua = PersoObj.getQuantity() - qua
         if (BankObj == null) // Añadido de un nouvel objeto en la banco
         {
             if (newQua <= 0) // Añadido de toda la cantidad disponible
             {
                 removeItem(PersoObj.getGuid()) // Se quita el objeto de la mochila del jugador
                 account!!.bank.add(PersoObj) // Se pone el objeto de la mochila en la banco, con la mismo cantidad
-                var str = "O+" + PersoObj.getGuid() + "|" + PersoObj.getQuantity() + "|" + PersoObj.getTemplate().getId() + "|" + PersoObj.parseStatsString()
+                val str = "O+" + PersoObj.getGuid() + "|" + PersoObj.getQuantity() + "|" + PersoObj.getTemplate().getId() + "|" + PersoObj.parseStatsString()
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
                 SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             } else
@@ -4550,7 +4550,7 @@ return (GameServer.getClients().size).toString()+ ""
                 BankObj = GameObject.getCloneObjet(PersoObj, qua) //Se añade el objeto a la banco y al mundo
                 World.world.addGameObject(BankObj, true)
                 account!!.bank.add(BankObj)
-                var str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
+                val str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
                 SocketManager.GAME_SEND_EsK_PACKET(this, str) //Envía de paquetes
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this, PersoObj)
             }
@@ -4562,7 +4562,7 @@ return (GameServer.getClients().size).toString()+ ""
                 removeItem(PersoObj.getGuid()) //Se quita el objeto de la mochila del jugador
                 World.world.removeGameObject(PersoObj.getGuid()) //Se quita el objeto del mundo
                 BankObj.setQuantity(BankObj.getQuantity() + PersoObj.getQuantity()) //Se añade la cantidad a el objeto en banco
-                var str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString() //se envía el añadido a la banco de el objeto
+                val str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString() //se envía el añadido a la banco de el objeto
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
                 SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid) //se envía la eliminación de el objeto de la mochila al jugador
             } else
@@ -4570,7 +4570,7 @@ return (GameServer.getClients().size).toString()+ ""
             {
                 PersoObj.setQuantity(newQua) //se modifica la cantidad de objetos de la mochila
                 BankObj.setQuantity(BankObj.getQuantity() + qua)
-                var str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
+                val str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this, PersoObj)
             }
@@ -4594,14 +4594,14 @@ return (GameServer.getClients().size).toString()+ ""
         feature.hdv.HdvSaleRuntime.requireBankAvailable(getAccount())
         if (qua <= 0)
             return
-        var BankObj = World.world.getGameObject(guid)
+        val BankObj = World.world.getGameObject(guid)
         //Si el jugador no ha el objeto en su banco ...
-        var index = account!!.bank.indexOf(BankObj)
+        val index = account!!.bank.indexOf(BankObj)
         if (index == -1)
             return
 
         var PersoObj = getSimilarItem(BankObj!!)
-        var newQua = BankObj.getQuantity() - qua
+        val newQua = BankObj.getQuantity() - qua
         if (PersoObj == null)//Si el jugador no tenía ningún objeto similar
         {
             //Se no queda nada en banco
@@ -4613,7 +4613,7 @@ return (GameServer.getClients().size).toString()+ ""
                 objects.put(guid, BankObj)
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OAKO_PACKET(this, BankObj)
-                var str = "O-" + guid
+                val str = "O-" + guid
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
             } else
             //Se queda de objetos en banco
@@ -4629,7 +4629,7 @@ return (GameServer.getClients().size).toString()+ ""
                 objects.put(PersoObj.getGuid(), PersoObj)
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OAKO_PACKET(this, PersoObj)
-                var str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
+                val str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
             }
         } else {
@@ -4642,7 +4642,7 @@ return (GameServer.getClients().size).toString()+ ""
                 PersoObj.setQuantity(PersoObj.getQuantity() + BankObj.getQuantity())
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this, PersoObj)
-                var str = "O-" + guid
+                val str = "O-" + guid
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
             } else
             //Se queda de objetos en banco
@@ -4653,7 +4653,7 @@ return (GameServer.getClients().size).toString()+ ""
                 PersoObj.setQuantity(PersoObj.getQuantity() + qua)
                 //Se envían los paquetes
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this, PersoObj)
-                var str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
+                val str = "O+" + BankObj.getGuid() + "|" + BankObj.getQuantity() + "|" + BankObj.getTemplate().getId() + "|" + BankObj.parseStatsString()
                 SocketManager.GAME_SEND_EsK_PACKET(this, str)
             }
         }
@@ -4681,10 +4681,10 @@ return (GameServer.getClients().size).toString()+ ""
             }
         }
 
-        var mountPark = this.curMap!!.getMountPark()
+        val mountPark = this.curMap!!.getMountPark()
         this.setExchangeAction(ExchangeAction(ExchangeAction.IN_MOUNTPARK, mountPark))
         this.away = true
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         if (mountPark!!.etable.size > 0) {
             for (mount in mountPark.etable) {
                 if (mount == null || mount.getSize() == 50) continue
@@ -4697,7 +4697,7 @@ return (GameServer.getClients().size).toString()+ ""
         if (mountPark.getListOfRaising().size > 0) {
             var first1 = false
             for (id in mountPark.getListOfRaising()) {
-                var mount = World.world.getMountById(id)
+                val mount = World.world.getMountById(id)
                 if (mount == null) continue
                 if (mount.getOwner() == this.getId()) {
                     if (first1)
@@ -4729,7 +4729,7 @@ return (GameServer.getClients().size).toString()+ ""
 
     fun warpToSavePos() {
         try {
-            var infos = java.util.regex.Pattern.compile(",").split(_savePos)
+            val infos = java.util.regex.Pattern.compile(",").split(_savePos)
             this.teleport((infos[0]).toShort(), (infos[1]).toInt())
         } catch (e: Exception) {
             e.printStackTrace()
@@ -4739,9 +4739,9 @@ return (GameServer.getClients().size).toString()+ ""
     @Synchronized
         fun removeByTemplateID(tID: Int, count: Int) {
         //Copia de la lista para evitar los modif concurrentes
-        var list: ArrayList<GameObject> = ArrayList()
+        val list: ArrayList<GameObject> = ArrayList()
         list.addAll(objects.values)
-        var remove: ArrayList<GameObject> = ArrayList()
+        val remove: ArrayList<GameObject> = ArrayList()
         var tempCount = count
         //se verifica para cada objeto
         for (obj in list) {
@@ -4749,7 +4749,7 @@ return (GameServer.getClients().size).toString()+ ""
             if (obj.getTemplate().getId() != tID)
                 continue
             if (obj.getQuantity() >= count) {
-                var newQua = obj.getQuantity() - count
+                val newQua = obj.getQuantity() - count
                 if (newQua > 0) {
                     obj.setQuantity(newQua)
                     if (isOnline)
@@ -4767,7 +4767,7 @@ return (GameServer.getClients().size).toString()+ ""
             //Si no bastante de objeto
             {
                 if (obj.getQuantity() >= tempCount) {
-                    var newQua = obj.getQuantity() - tempCount
+                    val newQua = obj.getQuantity() - tempCount
                     if (newQua > 0) {
                         obj.setQuantity(newQua)
                         if (isOnline)
@@ -4793,7 +4793,7 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun getJobs(): ArrayList<Job>? {
-        var list: ArrayList<Job> = ArrayList()
+        val list: ArrayList<Job> = ArrayList()
         for (js in _metiers.values)
             if (js.template != null)
                 list.add(js.template)
@@ -4814,7 +4814,7 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun doJobAction(actionID: Int, `object`: InteractiveObject, GA: GameAction, cell: GameCase) {
-        var SM = getMetierBySkill(actionID)
+        val SM = getMetierBySkill(actionID)
         if (SM == null) {
             when ((actionID).toInt()) {
                 151 -> {
@@ -4842,14 +4842,14 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun finishJobAction(actionID: Int, `object`: InteractiveObject, GA: GameAction, cell: GameCase) {
-        var SM = getMetierBySkill(actionID)
+        val SM = getMetierBySkill(actionID)
         if (SM == null)
             return
         SM.endAction(this, `object`, GA, cell)
     }
 
     fun parseJobData(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         if (_metiers.isEmpty())
             return ""
         for (SM in _metiers.values) {
@@ -4900,7 +4900,7 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun parseToFriendList(guid: Int): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         str.append(";")
         str.append("?;")
         str.append(this.getName()).append(";")
@@ -4918,7 +4918,7 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun parseToEnemyList(guid: Int): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         str.append(";")
         str.append("?;")
         str.append(this.getName()).append(";")
@@ -4971,13 +4971,13 @@ return (GameServer.getClients().size).toString()+ ""
         }
 
         if (!_onMount) {
-            var EnergyoLose = _mount.getEnergy()
+            val EnergyoLose = _mount.getEnergy()
                     - Formulas.calculEnergieLooseForToogleMount(_mount.getFatigue())
             _mount.setEnergy(EnergyoLose)
         }
 
         _onMount = !_onMount
-        var obj = getObjetByPos(Constant.ITEM_POS_FAMILIER)
+        val obj = getObjetByPos(Constant.ITEM_POS_FAMILIER)
         if (_onMount && obj != null) {
             obj.setPosition(Constant.ITEM_POS_NO_EQUIPED)
             SocketManager.GAME_SEND_OBJET_MOVE_PACKET(this, obj)
@@ -5105,7 +5105,7 @@ return (GameServer.getClients().size).toString()+ ""
     fun toggleWings(c: Char) {
         if (_align.toInt() == Constant.ALIGNEMENT_NEUTRE)
             return
-        var hloose = _honor * 5 / 100
+        val hloose = _honor * 5 / 100
         when (c) {
             '*' -> {
                 SocketManager.GAME_SEND_GIP_PACKET(this, hloose)
@@ -5129,7 +5129,7 @@ return (GameServer.getClients().size).toString()+ ""
     fun addHonor(winH: Int) {
         if (_align.toInt() == 0)
             return
-        var curGrade = getGrade()
+        val curGrade = getGrade()
         _honor += winH
         if (_honor > 18000) _honor = 18000
         SocketManager.GAME_SEND_Im_PACKET(this, "080;" + winH)
@@ -5142,7 +5142,7 @@ return (GameServer.getClients().size).toString()+ ""
     fun remHonor(losePH: Int) {
         if (_align.toInt() == 0)
             return
-        var curGrade = getGrade()
+        val curGrade = getGrade()
         _honor -= losePH
         SocketManager.GAME_SEND_Im_PACKET(this, "081;" + losePH)
         //Cambio de grado
@@ -5172,9 +5172,9 @@ return (GameServer.getClients().size).toString()+ ""
             e.printStackTrace()
         }
 
-        var str = StringBuilder()
+        val str = StringBuilder()
         str.append(map)
-        var SubAreaID = curMap.getSubArea()!!.area!!.superArea
+        val SubAreaID = curMap.getSubArea()!!.area!!.superArea
         for (i in _zaaps) {
             if (World.world.getMap(i) == null)
                 continue
@@ -5190,15 +5190,15 @@ return (GameServer.getClients().size).toString()+ ""
 
     fun parsePrismesList(): String {
         val curMap = this.curMap!!
-        var map =(curMap.getId()).toString()+ ""
+        val map =(curMap.getId()).toString()+ ""
         var str = map + ""
-        var SubAreaID = curMap.getSubArea()!!.area!!.superArea
-        var finalPrismes: ArrayList<Prism> = ArrayList()
+        val SubAreaID = curMap.getSubArea()!!.area!!.superArea
+        val finalPrismes: ArrayList<Prism> = ArrayList()
         for (Prisme in World.world.AllPrisme() ?: emptyList()) {
 
             if (Prisme.alignement != _align.toInt())
                 continue
-            var MapID = Prisme.map
+            val MapID = Prisme.map
             if (World.world.getMap(MapID) == null)
                 continue
             if (World.world.getMap(MapID)!!.getSubArea()!!.area!!.superArea != SubAreaID)
@@ -5208,7 +5208,7 @@ return (GameServer.getClients().size).toString()+ ""
 
         Collections.sort(finalPrismes, Prism.PrimsXComparator())
         for (Prisme in finalPrismes) {
-            var MapID = Prisme.map
+            val MapID = Prisme.map
             if (Prisme.inFight == 0 || Prisme.inFight == -2) {
                 str += "|" + MapID + ";*"
             } else {
@@ -5425,10 +5425,10 @@ return (GameServer.getClients().size).toString()+ ""
 
     /** Snapshot only explicitly linked, colocated && available followers. */
     private fun travelFollowers(): MutableList<Player> {
-        var result: MutableList<Player> = ArrayList()
+        val result: MutableList<Player> = ArrayList()
         if (getSlaves() == null || getParty() == null || getCurMap() == null || getAccount() == null)
             return result
-        var ip = getAccount().currentIp
+        val ip = getAccount().currentIp
         if (ip == null || ip.isEmpty()) return result
         for (p in ArrayList(getSlaves())) {
             if (p == null || p == this || !p.allowsHeroWorldTravel() || p.getSlaveLeader() != this || p.getParty() != getParty() || !p.isOnline() || p.getFight() != null || p.getCurMap() != getCurMap() || p.getExchangeAction() != null || p.isAway() || p.cantTP() || p.getAccount() == null || !ip.equals(p.getAccount().currentIp)) continue
@@ -5440,18 +5440,18 @@ return (GameServer.getClients().size).toString()+ ""
     /** Called only from authenticated admin travel entry points; never a player packet. */
     fun teleportWithFollowers(administrator: Player, mapId: Short, cell: Int) {
         if (administrator == null || administrator.getGroupe()?.isPlayer() != false) return
-        var destination = World.world.getMap(mapId)
+        val destination = World.world.getMap(mapId)
         if (destination == null || destination.getCase(cell) == null || !destination.getCase(cell)!!.isWalkable(false)) return
-        var origin = getCurMap()
-        var followers = travelFollowers()
+        val origin = getCurMap()
+        val followers = travelFollowers()
         teleport(mapId, cell)
         if (getCurMap() != destination || getCurCell() == null || getCurCell()!!.getId() != cell || getFight() != null) return
         for (p in followers) if (p.getCurMap() == origin && p.getFight() == null && !p.cantTP()) p.teleport(mapId, cell)
     }
 
     fun useZaap(id: Short) {
-        var origin = getCurMap()
-        var followers = travelFollowers()
+        val origin = getCurMap()
+        val followers = travelFollowers()
         useZaapInternal(id, false)
         if (getCurMap() != origin && getCurMap().getId() == id)
             for (p in followers) if (p.getCurMap() == origin) p.useZaapInternal(id, true)
@@ -5467,16 +5467,16 @@ return (GameServer.getClients().size).toString()+ ""
         if (!_zaaps.contains(id))
             return //S'il n'a pas le zaap demandé(ne devrais pas arriver)
 
-        var cost = Formulas.calculZaapCost(curMap!!, World.world.getMap(id)!!)
+        val cost = Formulas.calculZaapCost(curMap!!, World.world.getMap(id)!!)
         if (kamas < cost || curMap == World.world.getMap(id) )
             return //Si no ha los kamas (verif lado cliente)
 
         if (cost < 0)
             return
 
-        var mapID = id
-        var SubAreaID = curMap!!.getSubArea()!!.area!!.superArea
-        var cellID = World.world.getZaapCellIdByMapId(id)
+        val mapID = id
+        val SubAreaID = curMap!!.getSubArea()!!.area!!.superArea
+        val cellID = World.world.getZaapCellIdByMapId(id)
         if (World.world.getMap(mapID) == null) {
             //GameServer.a()
             SocketManager.GAME_SEND_WUE_PACKET(this)
@@ -5508,8 +5508,8 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun usePrisme(packet: String) {
-        var origin = getCurMap()
-        var followers = travelFollowers()
+        val origin = getCurMap()
+        val followers = travelFollowers()
         usePrismeInternal(packet, false)
         if (getCurMap() != origin) for (p in followers)
             if (p.getCurMap() == origin && p.get_align() == get_align()) p.usePrismeInternal(packet, true)
@@ -5554,7 +5554,7 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun parseZaaps(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         var first = true
         if (_zaaps.isEmpty())
             return ""
@@ -5569,7 +5569,7 @@ return (GameServer.getClients().size).toString()+ ""
 
     fun parsePrisme(): String {
         var str = ""
-        var Prisme = World.world.getPrisme(curMap!!.getSubArea()!!.prismId)
+        val Prisme = World.world.getPrisme(curMap!!.getSubArea()!!.prismId)
         if (Prisme == null)
             str = "-3"
         else if (Prisme.inFight == 0) {
@@ -5603,8 +5603,8 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun Zaapi_use(packet: String) {
-        var origin = getCurMap()
-        var followers = travelFollowers()
+        val origin = getCurMap()
+        val followers = travelFollowers()
         useZaapiInternal(packet, false)
         if (getCurMap() != origin) for (p in followers)
             if (p.getCurMap() == origin) p.useZaapiInternal(packet, true)
@@ -5614,11 +5614,11 @@ return (GameServer.getClients().size).toString()+ ""
         if (fight != null || curMap == null || cantTP()) return
         if (if (following) this.getExchangeAction() != null else (this.getExchangeAction() == null || this.getExchangeAction().type != ExchangeAction.IN_ZAPPI))
             return
-        var map = World.world.getMap(java.lang.Short.valueOf(packet.substring(2)))
+        val map = World.world.getMap(java.lang.Short.valueOf(packet.substring(2)))
         var cell = 100
         if (map != null) {
             for (entry in map.getCases()) {
-                var obj = entry.getObject()
+                val obj = entry.getObject()
                 if (obj != null) {
                     if (obj.id == 7031 || obj.id == 7030) {
                         cell = ((entry.getId()).toShort() + 18)
@@ -5858,8 +5858,8 @@ return (GameServer.getClients().size).toString()+ ""
     }
 
     fun get_wife_friendlist(): String {
-        var wife = World.world.getPlayer(this.wife)
-        var str = StringBuilder()
+        val wife = World.world.getPlayer(this.wife)
+        val str = StringBuilder()
         if (wife != null) {
             var color1 = wife.getColor1()
             var color2 = wife.getColor2()
@@ -5901,7 +5901,7 @@ return (curMap!!.getId()).toString()+ "|" + this.getLevel() + "|" + f
         }
 
         val curMap = this.curMap!!
-        var dist = (curMap.getX() - p.getCurMap().getX()) * (curMap.getX() - p.getCurMap().getX()) + (curMap.getY() - p.getCurMap().getY()) * (curMap.getY() - p.getCurMap().getY())
+        val dist = (curMap.getX() - p.getCurMap().getX()) * (curMap.getX() - p.getCurMap().getX()) + (curMap.getY() - p.getCurMap().getY()) * (curMap.getY() - p.getCurMap().getY())
         if (dist > 100 || p.getCurMap().getId() == this.getCurMap().getId())// La distancia es demasiado gran...
         {
             if (p.getSexe() == 0)
@@ -5911,7 +5911,7 @@ return (curMap!!.getId()).toString()+ "|" + this.getLevel() + "|" + f
             return
         }
 
-        var cellPositiontoadd = Constant.getNearestCellIdUnused(p)
+        val cellPositiontoadd = Constant.getNearestCellIdUnused(p)
         if (cellPositiontoadd == -1) {
             if (p.getSexe() == 0)
                 SocketManager.GAME_SEND_Im_PACKET(this, "141")
@@ -5944,27 +5944,27 @@ return (curMap!!.getId()).toString()+ "|" + this.getLevel() + "|" + f
     }
 
     fun getEquippedObjects(): MutableList<GameObject> {
-        var objects: MutableList<GameObject> = ArrayList()
+        val objects: MutableList<GameObject> = ArrayList()
         this.objects.values.stream().filter { `object` -> `object`.getPosition() != -1 && `object`.getPosition() < 75 }.forEach(objects::add)
         return objects
     }
 
     fun getFragmentObject(): MutableList<GameObject> {
-        var objects: MutableList<GameObject> = ArrayList()
+        val objects: MutableList<GameObject> = ArrayList()
         this.objects.values.stream().filter { `object` -> `object`.getTemplate().getId() == 8378 }.forEach(objects::add)
         return objects
     }
 
     fun getParcheminMetierObject(): MutableList<GameObject> {
-        var objects: MutableList<GameObject> = ArrayList()
+        val objects: MutableList<GameObject> = ArrayList()
         this.objects.values.stream().filter { `object` -> Constant.getParcheminMetierID().contains(`object`.getTemplate().getId()) }.forEach(objects::add)
         return objects
     }
 
     fun SetsPacket(): String? {
         var packetToSend = "Os"
-        var playerid = this.getId()
-        var sets = World.world.getSetsByPlayer(playerid)
+        val playerid = this.getId()
+        val sets = World.world.getSetsByPlayer(playerid)
         //int i =0
         if(sets != null) {
             for (set in sets) {
@@ -6021,7 +6021,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun revive() {
-        var revive = Database.getStatics().playerData.canRevive(this)
+        val revive = Database.getStatics().playerData.canRevive(this)
         if(revive.toInt() == 1) {
             this.curMap = World.world.getMap(7411.toShort())
             this.curCell = World.world.getMap((7411).toShort())!!.getCase(311)
@@ -6157,11 +6157,11 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun parseStoreItemsList(): String {
-        var list = StringBuilder()
+        val list = StringBuilder()
         if (_storeItems.isEmpty())
             return ""
         for (obj in _storeItems.entries) {
-            var O = World.world.getGameObject(obj.key)
+            val O = World.world.getGameObject(obj.key)
             if (O == null)
                 continue
             //O.getPoidOfBaseItem(O.getPlayerId())
@@ -6176,10 +6176,10 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             return 0
         var total = 0
         for (obj in _storeItems.entries) {
-            var O = World.world.getGameObject(obj.key)
+            val O = World.world.getGameObject(obj.key)
             if (O != null) {
-                var qua = O.getQuantity()
-                var poidBase1 = O.getTemplate().getPod() * qua
+                val qua = O.getQuantity()
+                val poidBase1 = O.getTemplate().getPod() * qua
                 total += poidBase1
             }
         }
@@ -6187,7 +6187,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun parseStoreItemstoBD(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         for (_storeObjets in _storeItems.entries) {
             str.append(_storeObjets.key).append(",").append(_storeObjets.value).append("|")
         }
@@ -6196,7 +6196,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun addInStore(ObjID: Long, price: Int, qua: Int) {
-        var PersoObj = World.world.getGameObject(ObjID)
+        val PersoObj = World.world.getGameObject(ObjID)
         //Si el jugador no ha el objeto en su mochila ...
         if(PersoObj!!.isAttach()) return
         if (_storeItems.get(ObjID) != null) {
@@ -6216,7 +6216,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             return
 
         var SimilarObj = getSimilarStoreItem(PersoObj)
-        var newQua = PersoObj.getQuantity() - qua
+        val newQua = PersoObj.getQuantity() - qua
         if (SimilarObj == null)//Si no y de objeto del mismo Template
         {
             //Se no queda objeto en la mochila
@@ -6275,7 +6275,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
     private fun getSimilarStoreItem(exGameObject: GameObject): GameObject? {
         for (id in _storeItems.keys) {
-            var gameObject = World.world.getGameObject(id)
+            val gameObject = World.world.getGameObject(id)
             if (World.world.getConditionManager().stackIfSimilar2(gameObject!!, exGameObject, true))
                 return gameObject
         }
@@ -6284,15 +6284,15 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun removeFromStore(guid: Long, qua: Int) {
-        var SimilarObj = World.world.getGameObject(guid)
+        val SimilarObj = World.world.getGameObject(guid)
         //Si el jugador no ha el objeto en su store ...
         if (_storeItems.get(guid) == null) {
             GameServer.a("Sin objeto "+ guid + " de " + this.getName())
             return
         }
 
-        var PersoObj = getSimilarItem(SimilarObj!!)
-        var newQua = SimilarObj.getQuantity() - qua
+        val PersoObj = getSimilarItem(SimilarObj!!)
+        val newQua = SimilarObj.getQuantity() - qua
         if (PersoObj == null)//Si el jugador no tenía ningún objeto similar
         {
             //Se no queda nada en store
@@ -6369,8 +6369,8 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     fun leaveEnnemyFaction() {
         if (!isInEnnemyFaction)
             return //no en prisión no se hace la commande
-        var pGrade = this.getGrade()
-        var compar = System.currentTimeMillis()
+        val pGrade = this.getGrade()
+        val compar = System.currentTimeMillis()
                 - (enteredOnEnnemyFaction + 60000 * pGrade)
         when ((pGrade).toInt()) {
             1 -> {
@@ -6490,14 +6490,14 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     fun leaveEnnemyFactionAndPay(perso: Player) {
         if (!isInEnnemyFaction)
             return //no en prisión no se hace la commande
-        var pGrade = perso.getGrade()
-        var curKamas = perso.getKamas()
+        val pGrade = perso.getGrade()
+        val curKamas = perso.getKamas()
         when ((pGrade).toInt()) {
             1 -> {
                 if (curKamas < 1000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 1000
+                    val countKamas = 1000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6510,7 +6510,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 if (curKamas < 2000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 2000
+                    val countKamas = 2000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6523,7 +6523,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 if (curKamas < 3000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 3000
+                    val countKamas = 3000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6536,7 +6536,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 if (curKamas < 4000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 4000
+                    val countKamas = 4000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6549,7 +6549,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 if (curKamas < 5000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 5000
+                    val countKamas = 5000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6562,7 +6562,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 if (curKamas < 7000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 7000
+                    val countKamas = 7000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6575,7 +6575,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 if (curKamas < 9000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 9000
+                    val countKamas = 9000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6588,7 +6588,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 if (curKamas < 12000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 12000
+                    val countKamas = 12000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6601,7 +6601,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 if (curKamas < 16000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 16000
+                    val countKamas = 16000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6614,7 +6614,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                 if (curKamas < 25000) {
                     SocketManager.GAME_SEND_MESSAGE(perso, "Solo tienes " + curKamas + "Kamas. ¡No tienes suficiente dinero para salir!", "009900")
                 } else {
-                    var countKamas = 25000
+                    val countKamas = 25000
                     var newKamas = curKamas - countKamas
                     if (newKamas < 0)
                         newKamas = 0
@@ -6745,12 +6745,12 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun addObjetSimiler(objet: GameObject, hasSimiler: Boolean, oldID: Int): Boolean {
-        var objModelo = objet.getTemplate()
+        val objModelo = objet.getTemplate()
         if (objModelo.getType() == 85 || objModelo.getType() == 18)
             return false
         if (hasSimiler) {
             for (entry in objects.entries) {
-                var obj = entry.value
+                val obj = entry.value
                 if (obj.getPosition() == -1 && obj.getGuid() != oldID.toLong() && obj.getTemplate().getId() == objModelo.getId() && obj.getStats().isSameStats(objet.getStats()) && World.world.getConditionManager().stackIfSimilar2(obj, objet, hasSimiler)) {
                     obj.setQuantity(obj.getQuantity() + objet.getQuantity())
                     SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this, obj)
@@ -6768,16 +6768,16 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
     fun addObjectClassSpell(spell: Int, effect: Int, value: Int) {
         if (!objectsClassSpell.containsKey(spell)) {
-            var newMap: HashMap<Int, Int> = HashMap()
+            val newMap: HashMap<Int, Int> = HashMap()
             newMap.put(effect, value)
             objectsClassSpell.put(spell, newMap)
         }
         else
         {
-            var map = objectsClassSpell.get(spell)
+            val map = objectsClassSpell.get(spell)
             if(map!!.containsKey(effect))
             {
-                var newValue = map.get(effect)!! + value
+                val newValue = map.get(effect)!! + value
                 map.remove(effect)
                 map.put(effect, newValue)
             }
@@ -6800,15 +6800,15 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         for (position in 1..74) {
             if (getObjetByPos(position) == null)
                 continue
-            var obj = getObjetByPos(position)
-            var template = obj!!.getTemplate().getId()
+            val obj = getObjetByPos(position)
+            val template = obj!!.getTemplate().getId()
             if(obj.getSortStats().isEmpty()) continue
             for (stat in obj.getSortStats()) {
-                var `val` = java.util.regex.Pattern.compile("#").split(stat)
-                var effect = `val`[0].toInt(16)
-                var spell = `val`[1].toInt(16)
-                var modif = `val`[3].toInt(16)
-                var modifi =(effect).toString()+ ";" + spell + ";" + modif
+                val `val` = java.util.regex.Pattern.compile("#").split(stat)
+                val effect = `val`[0].toInt(16)
+                val spell = `val`[1].toInt(16)
+                val modif = `val`[3].toInt(16)
+                val modifi =(effect).toString()+ ";" + spell + ";" + modif
                 SocketManager.SEND_SB_SPELL_BOOST(this, modifi)
                 refreshItemClasseSpell(spell, effect, modif)
             }
@@ -6816,7 +6816,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun getValueOfClassObject(spell: Int, effect: Int): Int {
-        var modif = 0
+        val modif = 0
         if (objectsClassSpell.containsKey(spell)) {
             if ((objectsClassSpell.get(spell)!!.containsKey(effect))){
                 return objectsClassSpell.get(spell)!!.get(effect)!!
@@ -6829,9 +6829,9 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     fun storeAllBuy(): Int {
         var total = 0
         for (value in _storeItems.entries) {
-            var O = World.world.getGameObject(value.key)
-            var multiple = O!!.getQuantity()
-            var add = value.value * multiple
+            val O = World.world.getGameObject(value.key)
+            val multiple = O!!.getQuantity()
+            val add = value.value * multiple
             total += add
         }
 
@@ -6843,7 +6843,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             if (this.getExchangeAction() == null || this.getExchangeAction().type != ExchangeAction.TRADING_WITH_COLLECTOR)
                 return@addNext
             if ((this.getExchangeAction().value as Int) != 0) {
-                var collector = World.world.getCollector((this.getExchangeAction().value as Int))
+                val collector = World.world.getCollector((this.getExchangeAction().value as Int))
                 if (collector == null)
                     return@addNext
                 collector.reloadTimer()
@@ -6913,7 +6913,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun parseEmoteToDB(): String {
-        var str = StringBuilder()
+        val str = StringBuilder()
         var isFirst = true
         for (i in emotes) {
             if (isFirst)
@@ -7045,7 +7045,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun getQuestGmPacket(): String {
-        var packet = StringBuilder()
+        val packet = StringBuilder()
         var nb = 0
         packet.append("+")
         for (qPerso in questList.values) {
@@ -7093,9 +7093,9 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         for (player in this.getCurMap().getPlayers()) {
             if(player == null)
                 continue
-            var jobs = player.getJobs()
+            val jobs = player.getJobs()
             if (jobs != null) {
-                var `object` = player.getObjetByPos(Constant.ITEM_POS_ARME)
+                val `object` = player.getObjetByPos(Constant.ITEM_POS_ARME)
                 if (!job.DemonisJobs.TOOLLESS && `object` == null) {
                     if (unequip) {
                         for (target in this.getCurMap().getPlayers())
@@ -7104,7 +7104,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                     continue
                 }
 
-                var packet = "EW+" + player.getId() + "|"
+                val packet = "EW+" + player.getId() + "|"
                 var data = ""
 
                 for (job in jobs) {
@@ -7115,8 +7115,8 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
                     for (cell in this.getCurMap().getCases()) {
                         if (cell.getObject() != null) {
                             if (cell.getObject()!!.template != null) {
-                                var io = cell.getObject()!!.template!!.id
-                                var skills = job.skills.get(io)
+                                val io = cell.getObject()!!.template!!.id
+                                val skills = job.skills.get(io)
                                 if (skills != null)
                                     for (skill in skills)
                                         if (player.getMetierBySkill(skill) != null && !java.util.Arrays.asList(*java.util.regex.Pattern.compile(";").split(data)).contains(java.lang.String.valueOf(skill)))
@@ -7215,8 +7215,8 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         var mod = false
         var totalAdded = 0
         while (totalAdded < pointsRequested) {
-            var valorStat = this.stats!!.getEffect(statID)
-            var boost = classeinit!!.getBoostStat(statID, valorStat)
+            val valorStat = this.stats!!.getEffect(statID)
+            val boost = classeinit!!.getBoostStat(statID, valorStat)
             if (_capital < boost.cost) break // más bastante de capital para el rellano siguiente
             _capital -= boost.cost
             this.getStats().addOneStat(statID, boost.puntos)
@@ -7246,9 +7246,9 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
     // para gusano las celdas de combate del personaje (sobria su mapa)
     fun showFightCells() {
-        var places = this.getCurMap().getPlaces()
+        val places = this.getCurMap().getPlaces()
         if (places.indexOf('|') == -1 || places.length < 2) {
-            var mess = "Las plazas no han sido definidas"
+            val mess = "Las plazas no han sido definidas"
             this.sendMessage(mess)
             return
         }
@@ -7282,7 +7282,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         Database.getStatics().playerData.update(this)
         parseSpells(parseSpellToDB())
         for (id in _sorts.keys) {
-            var AncLevel = getSortStatBySortIfHas(id)!!.level
+            val AncLevel = getSortStatBySortIfHas(id)!!.level
             //this.sendMessage("El hechizo "+id+" est lvl "+ AncLevel)
             if (getSortStatBySortIfHas(id) != null){
                 if (AncLevel <= 1){}
@@ -7319,7 +7319,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
         this.setClasse(classetochange)
         //this.sendMessage("Nouveau Morph")
         // Se morph con la Nueva Clase
-        var UnMorphID = ModernClassRegistry.getPlayerGfxId(this.getClasse(), this.getSexe())
+        val UnMorphID = ModernClassRegistry.getPlayerGfxId(this.getClasse(), this.getSexe())
         this.setGfxId(UnMorphID)
         SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(this.getCurMap(), this.getId().toLong())
         SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(this.getCurMap(), this)
@@ -7436,7 +7436,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             SocketManager.GAME_SEND_GM_REFRESH_PL_TO_MAP(getCurMap(), this)
         } else if (fight!!.getState() == Constant.FIGHT_STATE_PLACE) {
             val fight = this.fight!!
-            var luchador = fight.getFighterByPerso(this)
+            val luchador = fight.getFighterByPerso(this)
             if (luchador != null) {
                 SocketManager.GAME_SEND_GM_REFRESH_FIGHTER_IN_FIGHT(fight, luchador)
             }
@@ -7458,7 +7458,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
     fun stringListeSorts(): String {
         refreshModernSpellRanks()
-        var str = StringBuilder()
+        val str = StringBuilder()
         for (hp in _sorts.values) {
             if (hp.spell == null) {
                 continue
@@ -7473,11 +7473,11 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun changeColor(packet: String) {
-        var playerOgrine = getAccount().getBoutiquePoints() - Config.INSTANCE.PRIX_CHANGEMENT_COULEUR
+        val playerOgrine = getAccount().getBoutiquePoints() - Config.INSTANCE.PRIX_CHANGEMENT_COULEUR
         getAccount().setBoutiquePoints(playerOgrine)
         if(!packet.isEmpty())
         {
-            var colores = java.util.regex.Pattern.compile(java.util.regex.Pattern.quote("|")).split(packet.substring(3))
+            val colores = java.util.regex.Pattern.compile(java.util.regex.Pattern.quote("|")).split(packet.substring(3))
             setColors((colores[0]).toInt(), (colores[1]).toInt(), (colores[2]).toInt())
             refreshToMap()
             SocketManager.GAME_SEND_bV_CLOSE_PANEL(this)
@@ -7511,9 +7511,9 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
     fun changePlayerName(packet: String) {
         if (!packet.isEmpty()) {
-            var playerOgrine = getAccount().getBoutiquePoints() - Config.INSTANCE.PRIX_CHANGEMENT_PSEUDO
+            val playerOgrine = getAccount().getBoutiquePoints() - Config.INSTANCE.PRIX_CHANGEMENT_PSEUDO
             getAccount().setBoutiquePoints(playerOgrine)
-            var params = java.util.regex.Pattern.compile(";").split(packet.substring(3))
+            val params = java.util.regex.Pattern.compile(";").split(packet.substring(3))
             var nombre = params[0]
             /*int colorN = 0
             try {
@@ -7556,14 +7556,14 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
     fun setTonique(id: Int, pos: Int, StatsToAdd: String) {
         if (getObjetByPos(pos) != null) {
-            var guid = getObjetByPos(pos)!!.getGuid()
+            val guid = getObjetByPos(pos)!!.getGuid()
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this, guid)
             this.deleteItem(guid)
         }
 
-        var template = World.world.getObjTemplate(id) ?: return
-        var StatsString =  template.getStrTemplate() + "," + StatsToAdd
-        var obj = template.createNewTonique(pos,StatsString)
+        val template = World.world.getObjTemplate(id) ?: return
+        val StatsString =  template.getStrTemplate() + "," + StatsToAdd
+        val obj = template.createNewTonique(pos,StatsString)
         if (obj != null)
             if (this.addObjet(obj, false))
                 World.world.addGameObject(obj,true)
@@ -7577,7 +7577,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun setToniqueEquilibrage(stats: Stats) {
-        var obj = World.world.getObjTemplate(16268)!!.createNewToniqueEquilibrage(stats)
+        val obj = World.world.getObjTemplate(16268)!!.createNewToniqueEquilibrage(stats)
         if (obj != null)
             if (this.addObjet(obj, false))
                 World.world.addGameObject(obj,true)
@@ -7594,7 +7594,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun removeTonique(pos: Int) {
-        var obj = getObjetByPos(pos)
+        val obj = getObjetByPos(pos)
         if (obj != null) {
             //this.unEquipItem(pos)
             this.getGameClient().onMovementItemClass(obj, -1)
@@ -7608,7 +7608,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun generateStatsTonique(fullMorph: MutableMap<String, String>): Stats {
-        var statTonique = Stats()
+        val statTonique = Stats()
         // Vida
         statTonique.equilibreStat(EffectConstant.STATS_ADD_VITA,EffectConstant.STATS_REM_VITA,this,fullMorph,"vie")
         // PA
@@ -7690,9 +7690,9 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun getAllToniqueID(): ArrayList<Int> {
-        var tableTonic: ArrayList<Int> = ArrayList()
+        val tableTonic: ArrayList<Int> = ArrayList()
         for (i in Constant.ITEM_POS_TONIQUE1..Constant.ITEM_POS_TONIQUE9) {
-            var Obj = this.getObjetByPos(i)
+            val Obj = this.getObjetByPos(i)
             if(Obj != null)
                 tableTonic.add(Obj.getTemplate().getId())
         }
@@ -7703,32 +7703,32 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
 
         var packet = ""
         try {
-            var WrData = StringBuilder()
+            val WrData = StringBuilder()
             WrData.append("wr")
-            var tonics0 = Formulas.getRandomsInt(Constant.TONIQUE1, 7)
-            var tonics1 = Formulas.getRandomsInt(Constant.TONIQUE2, 7)
-            var classeid = Constant.getClasseByMorphWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId())
-            var tonics2spell = Constant.getToniques3byclasse(classeid)
-            var tonics2final: ArrayList<Int> = ArrayList()
-            var tonics2toIgnore = this.getAllToniqueID()
+            val tonics0 = Formulas.getRandomsInt(Constant.TONIQUE1, 7)
+            val tonics1 = Formulas.getRandomsInt(Constant.TONIQUE2, 7)
+            val classeid = Constant.getClasseByMorphWeapon(this.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getId())
+            val tonics2spell = Constant.getToniques3byclasse(classeid)
+            val tonics2final: ArrayList<Int> = ArrayList()
+            val tonics2toIgnore = this.getAllToniqueID()
             for (tonicid in tonics2spell) {
                 if (!tonics2toIgnore.contains(tonicid)) {
                     tonics2final.add(tonicid)
                 }
             }
-            var tonics2nospell: ArrayList<Int> = ArrayList()
+            val tonics2nospell: ArrayList<Int> = ArrayList()
             tonics2nospell.add(16024)
             tonics2nospell.add(16025)
             tonics2nospell.add(16026)
             tonics2final.addAll(tonics2nospell)
-            var nombresAleatoires = IntArray(tonics2final.size)
+            val nombresAleatoires = IntArray(tonics2final.size)
             var k = 0
             for (id in tonics2final) {
                 nombresAleatoires[k] = id
                 k++
             }
 
-            var tonics2 = Formulas.getRandomsInt( nombresAleatoires, 7)
+            val tonics2 = Formulas.getRandomsInt( nombresAleatoires, 7)
             var tonic0 = 0
             var tonic1 = 0
             var tonic2 = 0
@@ -7788,13 +7788,13 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     fun refreshItemClasseSpell(spell: Int, effect: Int, modif: Int) {
         if (!objectsClassSpell.containsKey(spell)) {
             //objectsClassSpell.put(spell, World.Couple<Int, Integer>(effect, modif))
-            var newMap: HashMap<Int, Int> = HashMap()
+            val newMap: HashMap<Int, Int> = HashMap()
             newMap.put(effect, modif)
             objectsClassSpell.put(spell, newMap)
         }
         else
         {
-            var map = objectsClassSpell.get(spell)
+            val map = objectsClassSpell.get(spell)
             if(map!!.containsKey(effect))
             {
                 //int newValue = map.get(effect) + modif
@@ -7815,16 +7815,16 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     fun addItemClasseSpell(spell: Int, effect: Int, modif: Int) {
         if (!objectsClassSpell.containsKey(spell)) {
             //objectsClassSpell.put(spell, World.Couple<Int, Integer>(effect, modif))
-            var newMap: HashMap<Int, Int> = HashMap()
+            val newMap: HashMap<Int, Int> = HashMap()
             newMap.put(effect, modif)
             objectsClassSpell.put(spell, newMap)
         }
         else
         {
-            var map = objectsClassSpell.get(spell)
+            val map = objectsClassSpell.get(spell)
             if(map!!.containsKey(effect))
             {
-                var newValue = map.get(effect)!! + modif
+                val newValue = map.get(effect)!! + modif
                 map.remove(effect)
                 map.put(effect, newValue)
             }
@@ -7839,14 +7839,14 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun removeSpellEffectofObject(exObj: GameObject) {
-        var stats = java.util.regex.Pattern.compile(",").split(exObj.getTemplate().getStrTemplate())
+        val stats = java.util.regex.Pattern.compile(",").split(exObj.getTemplate().getStrTemplate())
         for (stat in stats) {
-            var `val` = java.util.regex.Pattern.compile("#").split(stat)
+            val `val` = java.util.regex.Pattern.compile("#").split(stat)
             try {
-                var idStat = `val`[0].toInt(16)
-                var idSpell = `val`[1].toInt(16)
+                val idStat = `val`[0].toInt(16)
+                val idSpell = `val`[1].toInt(16)
                 if (EffectConstant.IS_SPELL_BOOST_EFFECT(idStat)){
-                    var modifi =(idStat).toString()+ ";" + idSpell+ ";0"
+                    val modifi =(idStat).toString()+ ";" + idSpell+ ";0"
                     SocketManager.SEND_SB_SPELL_BOOST(this, modifi)
                     this.removeObjectClassSpell(idSpell)
                 }
@@ -7859,7 +7859,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     }
 
     fun getCAC(): GameObject {
-        var CAC: GameObject? = null
+        val CAC: GameObject? = null
         for (Obj in this.getEquippedObjects()) {
             if(Obj.getPosition() == 1)
                 return Obj

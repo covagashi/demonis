@@ -78,7 +78,7 @@ open class ObjectTemplate {
         this.money = -1
         if (armesInfos.isEmpty()) return
         try {
-            var infos: Array<String> = armesInfos.javaSplit(";").toTypedArray()
+            val infos: Array<String> = armesInfos.javaSplit(";").toTypedArray()
             PACost = Integer.parseInt(infos[0])
             POmin = Integer.parseInt(infos[1])
             POmax = Integer.parseInt(infos[2])
@@ -113,7 +113,7 @@ open class ObjectTemplate {
         this.newPrice = newPrice
         this.boutique = boutique
         try {
-            var infos: Array<String> = armesInfos.javaSplit(";").toTypedArray()
+            val infos: Array<String> = armesInfos.javaSplit(";").toTypedArray()
             PACost = Integer.parseInt(infos[0])
             POmin = Integer.parseInt(infos[1])
             POmax = Integer.parseInt(infos[2])
@@ -287,12 +287,12 @@ open class ObjectTemplate {
     }
 
     fun createNewCertificat(obj: GameObject): GameObject? {
-        var id: Long = Database.getStatics().objectData.getNextId()
+        val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         if (getType() == Constant.ITEM_TYPE_CERTIFICAT_CHANIL) {
-            var myPets: PetEntry = World.world.getPetsEntry(obj.getGuid())!!
-            var txtStat: MutableMap<Int, String> = HashMap<Int, String>()
-            var actualStat: MutableMap<Int, String> = obj.getTxtStat()
+            val myPets: PetEntry = World.world.getPetsEntry(obj.getGuid())!!
+            val txtStat: MutableMap<Int, String> = HashMap<Int, String>()
+            val actualStat: MutableMap<Int, String> = obj.getTxtStat()
             if (actualStat.containsKey(Constant.STATS_PETS_PDV))
                 txtStat.put(Constant.STATS_PETS_PDV, actualStat.get(Constant.STATS_PETS_PDV)!!)
             if (actualStat.containsKey(Constant.STATS_PETS_DATE))
@@ -311,26 +311,26 @@ open class ObjectTemplate {
     }
 
     fun createNewFamilier(obj: GameObject): GameObject? {
-        var id: Long = Database.getStatics().objectData.getNextId()
-        var stats: MutableMap<Int, String> = LinkedHashMap<Int, String>()
+        val id: Long = Database.getStatics().objectData.getNextId()
+        val stats: MutableMap<Int, String> = LinkedHashMap<Int, String>()
         stats.putAll(obj.getTxtStat())
 
-        var `object`: GameObject = GameObject(id, getId(), 1, Constant.ITEM_POS_NO_EQUIPED, obj.getStats(), ArrayList<Effect>(), HashMap<Int, Int>(), stats, 0, 0, -1)
+        val `object`: GameObject = GameObject(id, getId(), 1, Constant.ITEM_POS_NO_EQUIPED, obj.getStats(), ArrayList<Effect>(), HashMap<Int, Int>(), stats, 0, 0, -1)
 
-        var time: Long = System.currentTimeMillis()
+        val time: Long = System.currentTimeMillis()
         World.world.addPetsEntry(PetEntry(id, getId(), time, 0, Integer.parseInt(stats.get(Constant.STATS_PETS_PDV)!!, 16), Integer.parseInt(stats.get(Constant.STATS_PETS_POIDS)!!, 16), !stats.containsKey(Constant.STATS_PETS_EPO)))
         Database.getStatics().petData.add(id, time, getId())
         return `object`
     }
 
     fun createOldFamilier(obj: GameObject) {
-        var id: Long = obj.getGuid()
-        var stats: MutableMap<Int, String> = LinkedHashMap<Int, String>()
+        val id: Long = obj.getGuid()
+        val stats: MutableMap<Int, String> = LinkedHashMap<Int, String>()
         stats.putAll(obj.getTxtStat())
 
         //GameObject object = GameObject(id, getId(), 1, Constant.ITEM_POS_NO_EQUIPED, obj.getStats(), ArrayList<Effect>(), HashMap<Int, Int>(), stats, 0, 0, -1)
 
-        var time: Long = System.currentTimeMillis()
+        val time: Long = System.currentTimeMillis()
         try {
             World.world.addPetsEntry(PetEntry(id, getId(), time, 0, Integer.parseInt(stats.get(Constant.STATS_PETS_PDV)!!, 16), Integer.parseInt(stats.get(Constant.STATS_PETS_POIDS)!!, 16), !stats.containsKey(Constant.STATS_PETS_EPO)))
         }
@@ -342,41 +342,41 @@ open class ObjectTemplate {
     }
 
     fun createNewBenediction(turn: Int): GameObject? {
-        var id: Long = Database.getStatics().objectData.getNextId()
+        val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
-        var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
+        val stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, turn)
       item = GameObject(id, getId(), 1, Constant.ITEM_POS_BENEDICTION, stats, ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(), 0, 0, -1)
         return item
     }
 
     fun createNewMalediction(): GameObject? {
-        var id: Long = Database.getStatics().objectData.getNextId()
-        var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
+        val id: Long = Database.getStatics().objectData.getNextId()
+        val stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, 1)
         return GameObject(id, getId(), 1, Constant.ITEM_POS_MALEDICTION, stats, ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(), 0, 0, -1)
     }
 
     fun createNewRoleplayBuff(): GameObject? {
-        var id: Long = Database.getStatics().objectData.getNextId()
-        var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
+        val id: Long = Database.getStatics().objectData.getNextId()
+        val stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, 1)
         return GameObject(id, getId(), 1, Constant.ITEM_POS_ROLEPLAY_BUFF, stats, ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(), 0, 0, -1)
     }
 
     fun createNewCandy(turn: Int): GameObject? {
-        var id: Long = Database.getStatics().objectData.getNextId()
+        val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
-        var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
+        val stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, turn)
       item = GameObject(id, getId(), 1, Constant.ITEM_POS_BONBON, stats, ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(), 0, 0, -1)
         return item
     }
 
     fun createNewFollowPnj(turn: Int): GameObject? {
-        var id: Long = Database.getStatics().objectData.getNextId()
+        val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
-        var stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
+        val stats: Stats = generateNewStatsFromTemplate(getStrTemplate(), true, 0)
         stats.addOneStat(Constant.STATS_TURN, turn)
         stats.addOneStat(148, 0)
       item = GameObject(id, getId(), 1, Constant.ITEM_POS_PNJ_SUIVEUR, stats, ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(), 0, 0, -1)
@@ -386,15 +386,15 @@ open class ObjectTemplate {
 
     fun createNewItem(qua: Int, useMax: Boolean, rarity: Int): GameObject? {
         var rarity: Int = rarity
-        var id: Long = Database.getStatics().objectData.getNextId()
+        val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
-        var verif: MutableList<Int> = ItemsRarityAllowed.toMutableList()
+        val verif: MutableList<Int> = ItemsRarityAllowed.toMutableList()
         if(!verif.contains(getType()))
         {
             rarity = 0
         }
         if (getType() == Constant.ITEM_TYPE_QUETES && (Constant.isCertificatDopeuls(getId()) || getId() == 6653)) {
-            var txtStat: MutableMap<Int, String> = HashMap<Int, String>()
+            val txtStat: MutableMap<Int, String> = HashMap<Int, String>()
             txtStat.put(Constant.STATS_DATE, System.currentTimeMillis().toString())
           item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), txtStat, 0,0, -1)
         } else if (this.getId() == 10207) {
@@ -404,7 +404,7 @@ open class ObjectTemplate {
             if(item == null)
                 return null
             //Añadir del Pets_data SQL y Mundo
-            var time: Long = System.currentTimeMillis()
+            val time: Long = System.currentTimeMillis()
             World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
             Database.getStatics().petData.add(id, time, getId())
 
@@ -416,7 +416,7 @@ open class ObjectTemplate {
             if (getType() == Constant.ITEM_TYPE_OBJET_ELEVAGE) {
               item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), getStringResistance(getStrTemplate()), 0,0,-1)
             } else if (Constant.isIncarnationWeapon(getId())) {
-                var Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
+                val Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
                 Stats.put(Constant.ERR_STATS_XP, 0)
                 Stats.put(Constant.STATS_NIVEAU, 1)
               item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(getStrTemplate(), useMax, 0), getEffectTemplate(getStrTemplate()), Stats, HashMap<Int, String>(), 0,0,-1)
@@ -425,13 +425,13 @@ open class ObjectTemplate {
               item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, getStrTemplate(), 0,0,-1)
             }
             else {
-                var Stat: MutableMap<Int, String> = HashMap<Int, String>()
+                val Stat: MutableMap<Int, String> = HashMap<Int, String>()
                 when (getType()) {
 
                     1, 2, 3, 4, 5, 6, 7, 8 -> {
-                        var splitted: List<String> = getStrTemplate().javaSplit(",")
+                        val splitted: List<String> = getStrTemplate().javaSplit(",")
                         for (s in splitted) {
-                            var stats: List<String> = s.javaSplit("#")
+                            val stats: List<String> = s.javaSplit("#")
                             var statID: Int = 0
                             try {
                               statID = Integer.parseInt(stats[0], 16)
@@ -440,14 +440,14 @@ open class ObjectTemplate {
                                 continue
                             }
                             if (statID == Constant.STATS_RESIST) {
-                                var ResistanceIni: String = stats[1]
+                                val ResistanceIni: String = stats[1]
                                 Stat.put(statID, ResistanceIni)
                             }
                         }
                     }
                 }
                 // Generic creation is always Common; only ItemRarity.createPvm rolls.
-                var rarete: Int = feature.rarity.ItemRarity.COMMON
+                val rarete: Int = feature.rarity.ItemRarity.COMMON
               item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(getStrTemplate(), useMax, rarete), getEffectTemplate(getStrTemplate()), HashMap<Int, Int>(), Stat, 0,rarete, -1)
                 item.getSpellStats().addAll(this.getSpellStatsTemplate())
             }
@@ -457,12 +457,12 @@ open class ObjectTemplate {
     }
 
     fun createNewItemWithoutDuplicationForJobs(objects: Collection<GameObject>, qua: Int, useMax: Boolean, chanceimpact: Int): GameObject? {
-        var id: Long = -1
+        val id: Long = -1
         var item: GameObject? = null
         try{
 
             if (this.getType() == Constant.ITEM_TYPE_QUETES && (Constant.isCertificatDopeuls(this.getId()) || this.getId() == 6653)) {
-                var txtStat: MutableMap<Int, String> = HashMap<Int, String>()
+                val txtStat: MutableMap<Int, String> = HashMap<Int, String>()
                 txtStat.put(Constant.STATS_DATE, System.currentTimeMillis().toString())
               item = GameObject(id, this.getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), txtStat, 0,0, -1)
             } else if (this.getId() == 10207) {
@@ -470,7 +470,7 @@ open class ObjectTemplate {
             } else if (this.getType() == Constant.ITEM_TYPE_FAMILIER) {
               item = GameObject(id, this.getId(), 1, Constant.ITEM_POS_NO_EQUIPED, (if (useMax) generateNewStatsFromTemplate(World.world.getPets(this.getId())!!.getJet(), false,0) else Stats(false, null)), ArrayList<Effect>(), HashMap<Int, Int>(), World.world.getPets(this.getId())!!.generateNewtxtStatsForPets(), 0,0, -1)
                 //Añadir del Pets_data SQL y Mundo
-                var time: Long = System.currentTimeMillis()
+                val time: Long = System.currentTimeMillis()
                 World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
                 Database.getStatics().petData.add(id, time, this.getId())
             } else if(this.getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
@@ -479,30 +479,30 @@ open class ObjectTemplate {
                 if (this.getType() == Constant.ITEM_TYPE_OBJET_ELEVAGE) {
                   item = GameObject(id, this.getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), getStringResistance(getStrTemplate()), 0,0,-1)
                 } else if (Constant.isIncarnationWeapon(this.getId())) {
-                    var Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
+                    val Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
                     Stats.put(Constant.ERR_STATS_XP, 0)
                     Stats.put(Constant.STATS_NIVEAU, 1)
                   item = GameObject(id, this.getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(this.getStrTemplate(), useMax,0), getEffectTemplate(this.getStrTemplate()), Stats, HashMap<Int, String>(), 0,0,-1)
 
                 } else {
-                    var Stat: MutableMap<Int, String> = HashMap<Int, String>()
+                    val Stat: MutableMap<Int, String> = HashMap<Int, String>()
                     when (this.getType()) {
 
                         1, 2, 3, 4, 5, 6, 7 -> {
                             if( this.getStrTemplate() !="" || !StringUtils.isEmpty(this.getStrTemplate()) || !StringUtils.isBlank(this.getStrTemplate()) ){
-                                var splitted: List<String> = getStrTemplate().javaSplit(",")
+                                val splitted: List<String> = getStrTemplate().javaSplit(",")
                                 for (s in splitted) {
-                                    var stats: List<String> = s.javaSplit("#")
-                                    var statID: Int = Integer.parseInt(stats[0], 16)
+                                    val stats: List<String> = s.javaSplit("#")
+                                    val statID: Int = Integer.parseInt(stats[0], 16)
                                     if (statID == Constant.STATS_RESIST) {
-                                        var ResistanceIni: String = stats[1]
+                                        val ResistanceIni: String = stats[1]
                                         Stat.put(statID, ResistanceIni)
                                     }
                                 }
                             }
                         }
                     }
-                    var rarete: Int = feature.rarity.ItemRarity.COMMON
+                    val rarete: Int = feature.rarity.ItemRarity.COMMON
 
                   item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(this.getStrTemplate(), useMax,rarete), getEffectTemplate(getStrTemplate()), HashMap<Int, Int>(), Stat, 0,rarete, -1)
 
@@ -524,13 +524,13 @@ open class ObjectTemplate {
     }
 
     fun createNewItemWithoutDuplication(objects: Collection<GameObject>, qua: Int, useMax: Boolean): GameObject? {
-        var id: Long = Database.getStatics().objectData.getNextId()
+        val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         try{
 
-        var verif: MutableList<Int> = ItemsRarityAllowed.toMutableList()
+        val verif: MutableList<Int> = ItemsRarityAllowed.toMutableList()
         if (getType() == Constant.ITEM_TYPE_QUETES && (Constant.isCertificatDopeuls(getId()) || getId() == 6653)) {
-            var txtStat: MutableMap<Int, String> = HashMap<Int, String>()
+            val txtStat: MutableMap<Int, String> = HashMap<Int, String>()
             txtStat.put(Constant.STATS_DATE, System.currentTimeMillis().toString())
           item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), txtStat, 0,0,-1)
         } else if (this.getId() == 10207) {
@@ -538,7 +538,7 @@ open class ObjectTemplate {
         } else if (getType() == Constant.ITEM_TYPE_FAMILIER) {
           item = GameObject(id, getId(), 1, Constant.ITEM_POS_NO_EQUIPED, (if (useMax) generateNewStatsFromTemplate(World.world.getPets(this.getId())!!.getJet(), false, 0) else Stats(false, null)), ArrayList<Effect>(), HashMap<Int, Int>(), World.world.getPets(getId())!!.generateNewtxtStatsForPets(), 0,0,-1)
             //Añadir del Pets_data SQL y Mundo
-            var time: Long = System.currentTimeMillis()
+            val time: Long = System.currentTimeMillis()
             World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
             Database.getStatics().petData.add(id, time, getId())
         } else if(getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
@@ -548,20 +548,20 @@ open class ObjectTemplate {
             if (getType() == Constant.ITEM_TYPE_OBJET_ELEVAGE) {
               item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), getStringResistance(getStrTemplate()), 0,0,-1)
             } else if (Constant.isIncarnationWeapon(getId())) {
-                var Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
+                val Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
                 Stats.put(Constant.ERR_STATS_XP, 0)
                 Stats.put(Constant.STATS_NIVEAU, 1)
               item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(getStrTemplate(), useMax, 0), getEffectTemplate(getStrTemplate()), Stats, HashMap<Int, String>(), 0,0,-1)
             } else {
-                var Stat: MutableMap<Int, String> = HashMap<Int, String>()
+                val Stat: MutableMap<Int, String> = HashMap<Int, String>()
                 when (getType()) {
 
                     1, 2, 3, 4, 5, 6, 7 -> {
 
                         if( this.getStrTemplate() !="" || !StringUtils.isEmpty(this.getStrTemplate()) || !StringUtils.isBlank(this.getStrTemplate()) ) {
-                            var splitted: List<String> = getStrTemplate().javaSplit(",")
+                            val splitted: List<String> = getStrTemplate().javaSplit(",")
                             for (s in splitted) {
-                                var stats: List<String> = s.javaSplit("#")
+                                val stats: List<String> = s.javaSplit("#")
                                 var statID: Int = 64
                                 try {
                                    statID = Integer.parseInt(stats[0], 16)
@@ -571,7 +571,7 @@ open class ObjectTemplate {
                                     e.printStackTrace()
                                 }
                                 if (statID == Constant.STATS_RESIST) {
-                                    var ResistanceIni: String = stats[1]
+                                    val ResistanceIni: String = stats[1]
                                     Stat.put(statID, ResistanceIni)
                                 }
                             }
@@ -579,7 +579,7 @@ open class ObjectTemplate {
                     }
                 }
 
-                var rarete: Int = feature.rarity.ItemRarity.COMMON
+                val rarete: Int = feature.rarity.ItemRarity.COMMON
 
               item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(getStrTemplate(), useMax, rarete), getEffectTemplate(getStrTemplate()), HashMap<Int, Int>(), Stat, 0, rarete,-1)
                 item.getSpellStats().addAll(this.getSpellStatsTemplate())
@@ -600,13 +600,13 @@ open class ObjectTemplate {
     }
 
     fun createNewItemWithoutDuplicationAndRarityBoost(objects: Collection<GameObject>, qua: Int, useMax: Boolean, difficulty: Int): GameObject? {
-        var id: Long = Database.getStatics().objectData.getNextId()
+        val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         try{
 
-            var verif: MutableList<Int> = ItemsRarityAllowed.toMutableList()
+            val verif: MutableList<Int> = ItemsRarityAllowed.toMutableList()
             if (getType() == Constant.ITEM_TYPE_QUETES && (Constant.isCertificatDopeuls(getId()) || getId() == 6653)) {
-                var txtStat: MutableMap<Int, String> = HashMap<Int, String>()
+                val txtStat: MutableMap<Int, String> = HashMap<Int, String>()
                 txtStat.put(Constant.STATS_DATE, System.currentTimeMillis().toString())
               item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), txtStat, 0,0,-1)
             } else if (this.getId() == 10207) {
@@ -614,7 +614,7 @@ open class ObjectTemplate {
             } else if (getType() == Constant.ITEM_TYPE_FAMILIER) {
               item = GameObject(id, getId(), 1, Constant.ITEM_POS_NO_EQUIPED, (if (useMax) generateNewStatsFromTemplate(World.world.getPets(this.getId())!!.getJet(), false, 0) else Stats(false, null)), ArrayList<Effect>(), HashMap<Int, Int>(), World.world.getPets(getId())!!.generateNewtxtStatsForPets(), 0,0,-1)
                 //Añadir del Pets_data SQL y Mundo
-                var time: Long = System.currentTimeMillis()
+                val time: Long = System.currentTimeMillis()
                 World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
                 //System.out.println("id objeto creado + "+ id + " itemasset + " + getId() + "without rarity " )
                 Database.getStatics().petData.add(id, time, getId())
@@ -624,19 +624,19 @@ open class ObjectTemplate {
                 if (getType() == Constant.ITEM_TYPE_OBJET_ELEVAGE) {
                   item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), getStringResistance(getStrTemplate()), 0,0,-1)
                 } else if (Constant.isIncarnationWeapon(getId())) {
-                    var Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
+                    val Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
                     Stats.put(Constant.ERR_STATS_XP, 0)
                     Stats.put(Constant.STATS_NIVEAU, 1)
                   item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(getStrTemplate(), useMax, 0), getEffectTemplate(getStrTemplate()), Stats, HashMap<Int, String>(), 0,0,-1)
                 } else {
-                    var Stat: MutableMap<Int, String> = HashMap<Int, String>()
+                    val Stat: MutableMap<Int, String> = HashMap<Int, String>()
                     when (getType()) {
 
                         1, 2, 3, 4, 5, 6, 7 -> {
                             if( this.getStrTemplate() !="" || !StringUtils.isEmpty(this.getStrTemplate()) || !StringUtils.isBlank(this.getStrTemplate()) ) {
-                                var splitted: List<String> = getStrTemplate().javaSplit(",")
+                                val splitted: List<String> = getStrTemplate().javaSplit(",")
                                 for (s in splitted) {
-                                    var stats: List<String> = s.javaSplit("#")
+                                    val stats: List<String> = s.javaSplit("#")
                                     var statID: Int = 64
                                     try {
                                       statID = Integer.parseInt(stats[0], 16)
@@ -646,7 +646,7 @@ open class ObjectTemplate {
                                         e.printStackTrace()
                                     }
                                     if (statID == Constant.STATS_RESIST) {
-                                        var ResistanceIni: String = stats[1]
+                                        val ResistanceIni: String = stats[1]
                                         Stat.put(statID, ResistanceIni)
                                     }
                                 }
@@ -654,7 +654,7 @@ open class ObjectTemplate {
                         }
                     }
 
-                    var rarete: Int = feature.rarity.ItemRarity.COMMON
+                    val rarete: Int = feature.rarity.ItemRarity.COMMON
 
                   item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(getStrTemplate(), useMax, rarete), getEffectTemplate(getStrTemplate()), HashMap<Int, Int>(), Stat, 0, rarete,-1)
                     item.getSpellStats().addAll(this.getSpellStatsTemplate())
@@ -676,13 +676,13 @@ open class ObjectTemplate {
 
     private fun getStringResistance(statsTemplate: String): MutableMap<Int, String> {
 
-        var Stat: MutableMap<Int, String> = HashMap<Int, String>()
-        var splitted: List<String> = statsTemplate.javaSplit(",")
+        val Stat: MutableMap<Int, String> = HashMap<Int, String>()
+        val splitted: List<String> = statsTemplate.javaSplit(",")
 
         for (s in splitted) {
-            var stats: List<String> = s.javaSplit("#")
-            var statID: Int = Integer.parseInt(stats[0], 16)
-            var ResistanceIni: String = stats[1]
+            val stats: List<String> = s.javaSplit("#")
+            val statID: Int = Integer.parseInt(stats[0], 16)
+            val ResistanceIni: String = stats[1]
             Stat.put(statID, ResistanceIni)
         }
         return Stat
@@ -693,8 +693,8 @@ open class ObjectTemplate {
 
         if(!this.getStrTemplate().isEmpty()) {
             for (stats in this.getStrTemplate().javaSplit(",")) {
-                var split: List<String> = stats.javaSplit("#")
-                var id: Int = Integer.parseInt(split[0], 16)
+                val split: List<String> = stats.javaSplit("#")
+                val id: Int = Integer.parseInt(split[0], 16)
 
                 if (EffectConstant.IS_SPELL_BOOST_EFFECT(id)) {
                     spellStats.add(stats)
@@ -710,14 +710,14 @@ open class ObjectTemplate {
         var rarete = rarete
         rarete = 0
 
-        var itemStats: Stats = Stats(false, null)
+        val itemStats: Stats = Stats(false, null)
         //Si stats Vides
         if (statsTemplate == null || statsTemplate == "")
             return itemStats
 
-        var splitted: List<String> = statsTemplate.javaSplit(",")
+        val splitted: List<String> = statsTemplate.javaSplit(",")
         for (s in splitted) {
-            var stats: List<String> = s.javaSplit("#")
+            val stats: List<String> = s.javaSplit("#")
             var statID: Int = 64
             try {
                 statID = Integer.parseInt(stats[0], 16)
@@ -758,7 +758,7 @@ open class ObjectTemplate {
                         // Rareté 0/1 normal
                         if(stats.size > 4) {
                             jet = stats[4]
-                            var min: Int = Integer.parseInt(stats[1], 16)
+                            val min: Int = Integer.parseInt(stats[1], 16)
                             var max: Int = 0
                             if(!stats[2].isEmpty())
                                 max = Integer.parseInt(stats[2], 16)
@@ -793,7 +793,7 @@ open class ObjectTemplate {
                         // Rareté 3 Raro
                         if(stats.size > 4) {
                             jet = stats[4]
-                            var min: Int = Integer.parseInt(stats[1], 16)
+                            val min: Int = Integer.parseInt(stats[1], 16)
                             var max: Int = 0
                             if(!stats[2].isEmpty())
                                 max = Integer.parseInt(stats[2], 16)
@@ -830,7 +830,7 @@ open class ObjectTemplate {
                         if(PositiveStat) {
                             try {
                                 //se toma el tirada máx
-                                var min: Int = Integer.parseInt(stats[1], 16)
+                                val min: Int = Integer.parseInt(stats[1], 16)
                                 var max: Int = 0
                                 if(!stats[2].isEmpty())
                                     max = Integer.parseInt(stats[2], 16)
@@ -845,7 +845,7 @@ open class ObjectTemplate {
                         else{
                             try {
                                 //se toma el tirada mín negatif
-                                var min: Int = Integer.parseInt(stats[1], 16)
+                                val min: Int = Integer.parseInt(stats[1], 16)
                                 value = min
                                 if (min != 0)
                                     value = min
@@ -858,7 +858,7 @@ open class ObjectTemplate {
                     4, 5 -> {
                         // Rareté 4 Legendaire / Rareté 5 Primal
                         if(stats.size > 4) {
-                            var min: Int = Integer.parseInt(stats[1], 16)
+                            val min: Int = Integer.parseInt(stats[1], 16)
                             var max: Int = 0
                             if(!stats[2].isEmpty())
                                 max = Integer.parseInt(stats[2], 16)
@@ -887,21 +887,21 @@ open class ObjectTemplate {
     }
 
     private fun getEffectTemplate(statsTemplate: String): ArrayList<Effect> {
-        var Effets: ArrayList<Effect> = ArrayList<Effect>()
+        val Effets: ArrayList<Effect> = ArrayList<Effect>()
         if (statsTemplate == "")
             return Effets
 
-        var splitted: List<String> = statsTemplate.javaSplit(",")
+        val splitted: List<String> = statsTemplate.javaSplit(",")
         for (s in splitted) {
-            var stats: List<String> = s.javaSplit("#")
-            var statID: Int = Integer.parseInt(stats[0], 16)
+            val stats: List<String> = s.javaSplit("#")
+            val statID: Int = Integer.parseInt(stats[0], 16)
 
             if(ArrayUtils.contains(Constant.ARMES_EFFECT_IDS,statID)){
-                var min: Int = Integer.parseInt(stats[1],16)
-                var max: Int = Integer.parseInt(stats[2],16)
-                var jet: String = stats[4]
-                var weaponType: Int = this.getType()
-                var weaponId: Int = this.getId()
+                val min: Int = Integer.parseInt(stats[1],16)
+                val max: Int = Integer.parseInt(stats[2],16)
+                val jet: String = stats[4]
+                val weaponType: Int = this.getType()
+                val weaponId: Int = this.getId()
                 Effets.add(Effect(statID,weaponId,weaponType,jet,min,max))
                 continue
             }
@@ -910,14 +910,14 @@ open class ObjectTemplate {
             when (statID) {
 
                 110, 139, 605, 614 -> {
-                    var min: String = stats[1]
-                    var max: String = stats[2]
-                    var args3: String = stats[3]
+                    val min: String = stats[1]
+                    val max: String = stats[2]
+                    val args3: String = stats[3]
                     var jet: String = ""
                     if(stats.size >= 5)
                       jet = stats[4]
 
-                    var args: String = min + ";" + max + ";"+args3+";" + jet
+                    val args: String = min + ";" + max + ";"+args3+";" + jet
                     Effets.add(Effect(statID, args, 0, -1,true))
                 }
             }
@@ -944,7 +944,7 @@ open class ObjectTemplate {
                 return
             }
 
-            var soulStone: SoulStone = World.world.getGameObject(objectId) as SoulStone
+            val soulStone: SoulStone = World.world.getGameObject(objectId) as SoulStone
             try {
                 player.getCurMap().spawnNewGroup(true, player.getCurCell()!!.getId().toInt(), soulStone.parseGroupData(), "MiS=" + player.getId())
                 SocketManager.GAME_SEND_Im_PACKET(player, "022;" + 1 + "~" + World.world.getGameObject(objectId)!!.getTemplate().getId())
@@ -955,21 +955,21 @@ open class ObjectTemplate {
             }
         }
         else if (World.world.getGameObject(objectId)!!.getTemplate().getType() == Constant.ITEM_TYPE_POTION_FAMILIER){
-            var conditions: String = World.world.getGameObject(objectId)!!.getTemplate().getConditions()
+            val conditions: String = World.world.getGameObject(objectId)!!.getTemplate().getConditions()
             val pPlayer: Player = if (target != null) target else player
             if( conditions.indexOf( (pPlayer.getObjetByPos(Constant.ITEM_POS_FAMILIER)!!.getTemplate().getId().toString() )) == -1){
                 pPlayer.sendMessage("No tienes tu mascota equipada")
                 return
             }
             if (pPlayer.getFight() != null) return
-            var obj: GameObject? = World.world.getGameObject(objectId)
+            val obj: GameObject? = World.world.getGameObject(objectId)
 
             if (obj == null)
                 return
-            var pets = pPlayer.getObjetByPos(Constant.ITEM_POS_FAMILIER)
+            val pets = pPlayer.getObjetByPos(Constant.ITEM_POS_FAMILIER)
             if (pets == null)
                 return
-            var MyPets = World.world.getPetsEntry(pets.getGuid())
+            val MyPets = World.world.getPetsEntry(pets.getGuid())
             if (MyPets == null)
                 return
             try {
@@ -999,7 +999,7 @@ open class ObjectTemplate {
                 return
             }
 
-            var soulStone: SoulStone = World.world.getGameObject(objectId) as SoulStone
+            val soulStone: SoulStone = World.world.getGameObject(objectId) as SoulStone
             try {
                 var i: Int = 0
                 for (test in player.getCurMap().getMobGroups().values ) {
@@ -1021,21 +1021,21 @@ open class ObjectTemplate {
             }
         }
         else if (World.world.getGameObject(objectId)!!.getTemplate().getType() == Constant.ITEM_TYPE_POTION_FAMILIER){
-            var conditions: String = World.world.getGameObject(objectId)!!.getTemplate().getConditions()
+            val conditions: String = World.world.getGameObject(objectId)!!.getTemplate().getConditions()
             val pPlayer: Player = if (target != null) target else player
             if( conditions.indexOf( (pPlayer.getObjetByPos(Constant.ITEM_POS_FAMILIER)!!.getTemplate().getId().toString() )) == -1){
                 pPlayer.sendMessage("No tienes tu mascota equipada")
                 return
             }
             if (pPlayer.getFight() != null) return
-            var obj: GameObject? = World.world.getGameObject(objectId)
+            val obj: GameObject? = World.world.getGameObject(objectId)
 
             if (obj == null)
                 return
-            var pets = pPlayer.getObjetByPos(Constant.ITEM_POS_FAMILIER)
+            val pets = pPlayer.getObjetByPos(Constant.ITEM_POS_FAMILIER)
             if (pets == null)
                 return
-            var MyPets = World.world.getPetsEntry(pets.getGuid())
+            val MyPets = World.world.getPetsEntry(pets.getGuid())
             if (MyPets == null)
                 return
             try {
@@ -1054,19 +1054,19 @@ open class ObjectTemplate {
 
 
     @Synchronized fun newSold(amount: Int, price: Int) {
-        var oldSold: Long = getSold()
+        val oldSold: Long = getSold()
         sold += amount.toLong()
         this.avgPrice = ((getAvgPrice().toLong() * oldSold + price) / getSold()).toInt()
     }
 
     fun createNewItemWithoutDuplicationWithrarity(objects: Collection<GameObject>, qua: Int, useMax: Boolean, rarity: Int): GameObject? {
 
-        var id: Long = -1
+        val id: Long = -1
         var item: GameObject? = null
         try{
 
             if (this.getType() == Constant.ITEM_TYPE_QUETES && (Constant.isCertificatDopeuls(this.getId()) || this.getId() == 6653)) {
-                var txtStat: MutableMap<Int, String> = HashMap<Int, String>()
+                val txtStat: MutableMap<Int, String> = HashMap<Int, String>()
                 txtStat.put(Constant.STATS_DATE, System.currentTimeMillis().toString())
               item = GameObject(id, this.getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), txtStat, 0,0,-1)
             } else if (this.getId() == 10207) {
@@ -1074,7 +1074,7 @@ open class ObjectTemplate {
             } else if (this.getType() == Constant.ITEM_TYPE_FAMILIER) {
               item = GameObject(id, this.getId(), 1, Constant.ITEM_POS_NO_EQUIPED, (if (useMax) generateNewStatsFromTemplate(World.world.getPets(this.getId())!!.getJet(), false,0) else Stats(false, null)), ArrayList<Effect>(), HashMap<Int, Int>(), World.world.getPets(this.getId())!!.generateNewtxtStatsForPets(), 0,0,-1)
                 //Añadir del Pets_data SQL y Mundo
-                var time: Long = System.currentTimeMillis()
+                val time: Long = System.currentTimeMillis()
                 World.world.addPetsEntry(PetEntry(id, getId(), time, 0, 10, 0, false))
                 //System.out.println("id objeto creado + "+ id + " itemasset + " + getId() + "with rarity " )
                 Database.getStatics().petData.add(id, time, this.getId())
@@ -1084,30 +1084,30 @@ open class ObjectTemplate {
                 if (this.getType() == Constant.ITEM_TYPE_OBJET_ELEVAGE) {
                   item = GameObject(id, this.getId(), qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), getStringResistance(getStrTemplate()), 0,0,-1)
                 } else if (Constant.isIncarnationWeapon(this.getId())) {
-                    var Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
+                    val Stats: MutableMap<Int, Int> = HashMap<Int, Int>()
                     Stats.put(Constant.ERR_STATS_XP, 0)
                     Stats.put(Constant.STATS_NIVEAU, 1)
                   item = GameObject(id, this.getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(this.getStrTemplate(), useMax,0), getEffectTemplate(this.getStrTemplate()), Stats, HashMap<Int, String>(), 0,0,-1)
 
                 } else {
-                    var Stat: MutableMap<Int, String> = HashMap<Int, String>()
+                    val Stat: MutableMap<Int, String> = HashMap<Int, String>()
                     when (this.getType()) {
 
                         1, 2, 3, 4, 5, 6, 7 -> {
                             if( this.getStrTemplate() !="" || !StringUtils.isEmpty(this.getStrTemplate()) || !StringUtils.isBlank(this.getStrTemplate()) ){
-                                var splitted: List<String> = getStrTemplate().javaSplit(",")
+                                val splitted: List<String> = getStrTemplate().javaSplit(",")
                                 for (s in splitted) {
-                                    var stats: List<String> = s.javaSplit("#")
-                                    var statID: Int = Integer.parseInt(stats[0], 16)
+                                    val stats: List<String> = s.javaSplit("#")
+                                    val statID: Int = Integer.parseInt(stats[0], 16)
                                     if (statID == Constant.STATS_RESIST) {
-                                        var ResistanceIni: String = stats[1]
+                                        val ResistanceIni: String = stats[1]
                                         Stat.put(statID, ResistanceIni)
                                     }
                                 }
                             }
                         }
                     }
-                    var rarete: Int = feature.rarity.ItemRarity.COMMON
+                    val rarete: Int = feature.rarity.ItemRarity.COMMON
 
                   item = GameObject(id, getId(), qua, Constant.ITEM_POS_NO_EQUIPED, generateNewStatsFromTemplate(this.getStrTemplate(), useMax,rarete), getEffectTemplate(getStrTemplate()), HashMap<Int, Int>(), Stat, 0,rarete,-1)
                     item.getSpellStats().addAll(this.getSpellStatsTemplate())
@@ -1142,13 +1142,13 @@ open class ObjectTemplate {
 
     fun createNewTonique(posTonique: Int, StatsToadd: String): GameObject? {
 
-        var item: GameObject = GameObject(-1, getId(), 1, posTonique, generateNewStatsFromTemplate(StatsToadd, true,0), ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(),0,0, 0)
+        val item: GameObject = GameObject(-1, getId(), 1, posTonique, generateNewStatsFromTemplate(StatsToadd, true,0), ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(),0,0, 0)
         item.getSpellStats().addAll(this.getSpellStatsTemplate())
         return item
     }
 
     fun createNewToniqueEquilibrage(stats: Stats): GameObject? {
-        var item: GameObject = GameObject(-1, getId(), 1, Constant.ITEM_POS_TONIQUE_EQUILIBRAGE, stats, ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(),0,0, 0)
+        val item: GameObject = GameObject(-1, getId(), 1, Constant.ITEM_POS_TONIQUE_EQUILIBRAGE, stats, ArrayList<Effect>(), HashMap<Int, Int>(), HashMap<Int, String>(),0,0, 0)
         //item.getSpellStats().addAll(this.getSpellStatsTemplate())
         return item
     }

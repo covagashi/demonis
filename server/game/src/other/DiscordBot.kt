@@ -247,7 +247,7 @@ class DiscordBot : ListenerAdapter() {
                 var blocked = 0
                 var waiting = 0
                 var sleeping = 0
-                var terminated = 0
+                val terminated = 0
                 for (thread in list) {
                     when (thread.state) {
                         Thread.State.NEW -> news++

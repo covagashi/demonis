@@ -33,7 +33,7 @@ class Monster {
     @JvmField var ia = 27
     private var minKamas = 0
     private var maxKamas = 0
-    private var grades: MutableMap<Int, MobGrade> = HashMap()
+    private val grades: MutableMap<Int, MobGrade> = HashMap()
     @JvmField var drops = ArrayList<Drop>()
     private var isCapturable = false
     private var aggroDistance = 0
@@ -52,18 +52,18 @@ class Monster {
         this.aggroDistance = aggroDistance
         this.type = type
         var G = 1
-        var nbGrade = (java.util.regex.Pattern.compile("\\|").split(thisGrades)).size
-        var xpList = java.util.regex.Pattern.compile("\\|").split(thisXp)
+        val nbGrade = (java.util.regex.Pattern.compile("\\|").split(thisGrades)).size
+        val xpList = java.util.regex.Pattern.compile("\\|").split(thisXp)
         for (n in 0 until nbGrade) {
             try {
                 //Grados
-                var split = java.util.regex.Pattern.compile("\\|").split(thisGrades)
-                var grade = split[n]
-                var infos = java.util.regex.Pattern.compile("@").split(grade)
-                var level = (infos[0]).toInt()
-                var resists = infos[1]
+                val split = java.util.regex.Pattern.compile("\\|").split(thisGrades)
+                val grade = split[n]
+                val infos = java.util.regex.Pattern.compile("@").split(grade)
+                val level = (infos[0]).toInt()
+                val resists = infos[1]
                 //Stats
-                var stats = java.util.regex.Pattern.compile("\\|").split(thisStats)[n]
+                val stats = java.util.regex.Pattern.compile("\\|").split(thisStats)[n]
                 //Hechizos
                 var spells = ""
                 if (!thisSpells.equals("||||", ignoreCase = true)
@@ -88,11 +88,11 @@ class Monster {
                 var PM = 3
                 var xp = 10
                 try {
-                    var pts = java.util.regex.Pattern.compile(";").split(java.util.regex.Pattern.compile("\\|").split(thisPoints)[n])
+                    val pts = java.util.regex.Pattern.compile(";").split(java.util.regex.Pattern.compile("\\|").split(thisPoints)[n])
                     try {
                         PA = (pts[0]).toInt()
                         PM = (pts[1]).toInt()
-                        var xpIndex = if (xpList.size == 1) 0 else n
+                        val xpIndex = if (xpList.size == 1) 0 else n
                         xp = (xpList[xpIndex]).toInt()
                     } catch (e1: Exception) {
                         World.world.logger.error("#2# Error al cargar el monstruo (template) : " + id)
@@ -126,29 +126,29 @@ class Monster {
         this.type = type
         var G = 1
         grades.clear()
-        var spellsList = java.util.regex.Pattern.compile("\\|").split(thisSpells)
-        var PdvMAXlist = java.util.regex.Pattern.compile("\\|").split(thisPdvs)
-        var initlist = java.util.regex.Pattern.compile("\\|").split(thisInit)
-        var Pointslist =  java.util.regex.Pattern.compile("\\|").split(thisPoints)
-        var XPlist =  java.util.regex.Pattern.compile("\\|").split(thisXp)
-        var sizeSpellList = spellsList.size
-        var sizePdvMAXList = PdvMAXlist.size
-        var sizeinitList = initlist.size
-        var sizePointsList = Pointslist.size
-        var sizeXPList = XPlist.size
-        var nbGrade = (java.util.regex.Pattern.compile("\\|").split(thisGrades)).size
+        val spellsList = java.util.regex.Pattern.compile("\\|").split(thisSpells)
+        val PdvMAXlist = java.util.regex.Pattern.compile("\\|").split(thisPdvs)
+        val initlist = java.util.regex.Pattern.compile("\\|").split(thisInit)
+        val Pointslist =  java.util.regex.Pattern.compile("\\|").split(thisPoints)
+        val XPlist =  java.util.regex.Pattern.compile("\\|").split(thisXp)
+        val sizeSpellList = spellsList.size
+        val sizePdvMAXList = PdvMAXlist.size
+        val sizeinitList = initlist.size
+        val sizePointsList = Pointslist.size
+        val sizeXPList = XPlist.size
+        val nbGrade = (java.util.regex.Pattern.compile("\\|").split(thisGrades)).size
         for (n in 0 until nbGrade) {
             try {
                 //Grados
-                var grade = java.util.regex.Pattern.compile("\\|").split(thisGrades)[n]
-                var infos = java.util.regex.Pattern.compile("@").split(grade)
+                val grade = java.util.regex.Pattern.compile("\\|").split(thisGrades)[n]
+                val infos = java.util.regex.Pattern.compile("@").split(grade)
                 if(infos.size > 1){}else{
                     continue
                 }
-                var level = (infos[0]).toInt()
-                var resists = infos[1]
+                val level = (infos[0]).toInt()
+                val resists = infos[1]
                 //Stats
-                var stats = java.util.regex.Pattern.compile("\\|").split(thisStats)[n]
+                val stats = java.util.regex.Pattern.compile("\\|").split(thisStats)[n]
                 //Hechizos
                 var spells = ""
                 //PDVMax//init
@@ -172,7 +172,7 @@ class Monster {
                 }
 
                 if(n < sizePointsList){
-                    var pts = java.util.regex.Pattern.compile(";").split(Pointslist[n])
+                    val pts = java.util.regex.Pattern.compile(";").split(Pointslist[n])
                     PA = (pts[0]).toInt()
                     PM = (pts[1]).toInt()
                 }
@@ -251,14 +251,14 @@ class Monster {
     }
 
     fun strStats4eachgrade(): String { // Para el panel de el admin
-        var strStats = StringBuilder()
-        var strStatsAction = StringBuilder()
-        var strStatsInfo = StringBuilder()
-        var strStatsInit = StringBuilder()
-        var strPDV = StringBuilder()
-        var strExp = StringBuilder()
-        var strMinKamas = StringBuilder()
-        var strMaxKamas = StringBuilder()
+        val strStats = StringBuilder()
+        val strStatsAction = StringBuilder()
+        val strStatsInfo = StringBuilder()
+        val strStatsInit = StringBuilder()
+        val strPDV = StringBuilder()
+        val strExp = StringBuilder()
+        val strMinKamas = StringBuilder()
+        val strMaxKamas = StringBuilder()
         var e = false
         for (i in 1 until 6) {
             var mob: MobGrade? = null
@@ -307,11 +307,11 @@ class Monster {
     }
 
     fun strStatsTodosMobs(): String { // Para el panel de el admin
-        var strStats = StringBuilder()
-        var strPDV = StringBuilder()
-        var strExp = StringBuilder()
-        var strMinKamas = StringBuilder()
-        var strMaxKamas = StringBuilder()
+        val strStats = StringBuilder()
+        val strPDV = StringBuilder()
+        val strExp = StringBuilder()
+        val strMinKamas = StringBuilder()
+        val strMaxKamas = StringBuilder()
         var e = false
         for (i in 1 until 6) {
             var mob: MobGrade? = null
@@ -403,7 +403,7 @@ class Monster {
 
     fun getRandomGrade(): MobGrade? {
         if(this.getGrades() == null) return null
-        var randomgrade = ((Math.random()).toInt() * (6 - 1)) + 1
+        val randomgrade = ((Math.random()).toInt() * (6 - 1)) + 1
         var graderandom = 1
 
         for (grade in this.getGrades().values) {
@@ -813,7 +813,7 @@ class Monster {
 	            for (a in 0 until nbr) {
 	                var Mob: MobGrade? = null
 	                do {
-	                    var random = Formulas.getRandomValue(0, possibles.size - 1) //se toma un mob al azar en el tabla
+	                    val random = Formulas.getRandomValue(0, possibles.size - 1) //se toma un mob al azar en el tabla
 	                    Mob = possibles[random].getCopy()
 	                }
 	                while (Mob!!.template.getAlign() != this.align)
@@ -844,13 +844,13 @@ class Monster {
 	            for (data in java.util.regex.Pattern.compile(";").split(groupData)) {
 	                if (data.equals("", ignoreCase = true))
 	                    continue
-	                var infos = java.util.regex.Pattern.compile(",").split(data)
+	                val infos = java.util.regex.Pattern.compile(",").split(data)
 	                try {
-	                    var idMonster = (infos[0]).toInt()
-	                    var min = (infos[1]).toInt()
-	                    var max = (infos[2]).toInt()
-	                    var m = World.world.getMonstre(idMonster)
-	                    var mgs: MutableList<MobGrade> = ArrayList()
+	                    val idMonster = (infos[0]).toInt()
+	                    val min = (infos[1]).toInt()
+	                    val max = (infos[2]).toInt()
+	                    val m = World.world.getMonstre(idMonster)
+	                    val mgs: MutableList<MobGrade> = ArrayList()
 	                    //se añade a la lista los grados possibles
 
 	                    for (MG in m!!.getGrades().values)
@@ -873,7 +873,7 @@ class Monster {
 	                    this.orientation = 3
 	            if(!objects.isEmpty()) {
 	                for (value in java.util.regex.Pattern.compile(",").split(objects)) {
-	                    var gameObject = World.world.getGameObject((value).toLong())
+	                    val gameObject = World.world.getGameObject((value).toLong())
 	                    if (gameObject != null)
 	                        this.objects!!.add(gameObject)
 	                }
@@ -892,29 +892,29 @@ class Monster {
 	            for (data in java.util.regex.Pattern.compile(";").split(groupData)) {
 	                if (data == null || data.trim().isEmpty())
 	                    continue
-	                var infos = java.util.regex.Pattern.compile(",").split(data)
+	                val infos = java.util.regex.Pattern.compile(",").split(data)
 	                if (infos.size < 3) {
 	                    System.err.println("[SPAWN] Definición de monstruo inválida : " + data)
 	                    continue
 	                }
 
 	                try {
-	                    var idMonster = Integer.parseInt(infos[0].trim())
+	                    val idMonster = Integer.parseInt(infos[0].trim())
 	                    var min = Integer.parseInt(infos[1].trim())
 	                    var max = Integer.parseInt(infos[2].trim())
 	                    if (max < min) {
-	                        var swap = min
+	                        val swap = min
 	                        min = max
 	                        max = swap
 	                    }
 
-	                    var monster = lookup.apply(idMonster)
+	                    val monster = lookup.apply(idMonster)
 	                    if (monster == null || monster.getGrades() == null || monster.getGrades().isEmpty()) {
 	                        System.err.println("[SPAWN] Monstruo " + idMonster + " no encontrado o sin grado válido.")
 	                        continue
 	                    }
 
-	                    var candidates: MutableList<MobGrade> = ArrayList()
+	                    val candidates: MutableList<MobGrade> = ArrayList()
 	                    var highestGrade: MobGrade? = null
 	                    for (grade in monster.getGrades().values) {
 	                        if (grade == null)
@@ -936,7 +936,7 @@ class Monster {
 	                        continue
 	                    }
 
-	                    var selected = candidates.get(Formulas.getRandomValue(0, candidates.size - 1))
+	                    val selected = candidates.get(Formulas.getRandomValue(0, candidates.size - 1))
 	                    this.mobs.put(guid,if (isolated) selected.getCopyWithIndependentSpells() else selected)
 	                    if (monster.getAggroDistance() > this.aggroDistance)
 	                        this.aggroDistance = monster.getAggroDistance()
@@ -956,17 +956,17 @@ class Monster {
 	            this.cellId = cellId
 	            this.isFix = true
 	            var guid = -1
-	            var star = false
+	            val star = false
 	            for (data in java.util.regex.Pattern.compile(";").split(groupData)) {
 	                if (data.equals("", ignoreCase = true))
 	                    continue
-	                var infos = java.util.regex.Pattern.compile(",").split(data)
+	                val infos = java.util.regex.Pattern.compile(",").split(data)
 	                try {
-	                    var idMonster = (infos[0]).toInt()
-	                    var m = World.world.getMonstre(idMonster)
-	                    var mgs = m!!.getGrade(5)
+	                    val idMonster = (infos[0]).toInt()
+	                    val m = World.world.getMonstre(idMonster)
+	                    val mgs = m!!.getGrade(5)
 	                    //se añade a la lista los grados possibles
-	                    var mg2 = mgs!!.getCopy()
+	                    val mg2 = mgs!!.getCopy()
 	                    mg2.modifStatbyLvl(lvl,0)
 	                    mg2.baseXp = mgs.baseXp
 	                    this.isHotomani = true
@@ -1005,7 +1005,7 @@ class Monster {
 	    fun removeAgro(id: Int) {
 	            this.aggroDistance = 0
 	            for (e in this.mobs.entries) {
-	                var mb = e.value
+	                val mb = e.value
 	                if (mb.template.getId() != id) {
 	                    if (mb.template.getAggroDistance() > this.aggroDistance) {
 	                        this.aggroDistance = mb.template.getAggroDistance()
@@ -1016,7 +1016,7 @@ class Monster {
 
 	    fun haveMineur(): Boolean {
 	            for (e in this.mobs.entries) {
-	                var mb = e.value
+	                val mb = e.value
 	                if (mb.template.getId() == 118) {
 	                    return true
 	                }
@@ -1132,10 +1132,10 @@ class Monster {
 	            // Para cada mob i : colors a _loc10_[8 + 2i], accessories a _loc10_[9 + 2i].
 	            // Cartelería de TODOS los mobs si opción "ViewAllMonsterInGroup" activée lado cliente.
 	            // NO de totalExp a la posición 8 (es lo que cassait antes).
-	            var mobIDs = StringBuilder()
-	            var mobGFX = StringBuilder()
-	            var mobLevels = StringBuilder()
-	            var colorsAndAccessories = StringBuilder()
+	            val mobIDs = StringBuilder()
+	            val mobGFX = StringBuilder()
+	            val mobLevels = StringBuilder()
+	            val colorsAndAccessories = StringBuilder()
 	            if (this.mobs.isEmpty())
 	                return ""
 	            var isFirst = true
@@ -1146,8 +1146,8 @@ class Monster {
 	                    mobLevels.append(",")
 	                    colorsAndAccessories.append(";")
 	                }
-	                var mob = entry.value
-	                var templateId = mob.template.getId()
+	                val mob = entry.value
+	                val templateId = mob.template.getId()
 	                mobIDs.append(templateId)
 	                mobGFX.append(mob.template.getGfxId()).append("^").append(mob.getSize())
 	                mobLevels.append(mob.getLevel())
@@ -1161,7 +1161,7 @@ class Monster {
 	                isFirst = false
 	            }
 
-	            var toreturn = StringBuilder()
+	            val toreturn = StringBuilder()
 	            toreturn.append("+").append(this.cellId)
 	                    .append(";").append(this.orientation)
 	                    .append(";").append(getStarBonus())
@@ -1215,9 +1215,9 @@ class Monster {
 	            this.init = aInit
 	            this.stats.clear()
 	            this.spells.clear()
-	            var resist = java.util.regex.Pattern.compile(";").split(resists)
-	            var stat = java.util.regex.Pattern.compile(",").split(stats)
-	            var statInfos = java.util.regex.Pattern.compile(";").split(statsInfos)
+	            val resist = java.util.regex.Pattern.compile(";").split(resists)
+	            val stat = java.util.regex.Pattern.compile(",").split(stats)
+	            val statInfos = java.util.regex.Pattern.compile(";").split(statsInfos)
 
 	            for (str in statInfos)
 	                this.statsInfos.add((str).toInt())
@@ -1231,7 +1231,7 @@ class Monster {
 	                    this.stats.put(EffectConstant.STATS_ADD_AFLEE, (resist[5]).toInt())
 	                    this.stats.put(EffectConstant.STATS_ADD_MFLEE, (resist[6]).toInt())
 	                } else {
-	                    var split = java.util.regex.Pattern.compile(",").split(resist[0])
+	                    val split = java.util.regex.Pattern.compile(",").split(resist[0])
 	                    this.stats.put(-1, (split[0]).toInt())
 	                    this.stats.put(-100, (split[1]).toInt())
 	                    this.stats.put(EffectConstant.STATS_ADD_AFLEE, (resist[1]).toInt())
@@ -1253,10 +1253,10 @@ class Monster {
 	            }
 
 	            if (!allSpells.equals("", ignoreCase = true)) {
-	                var spells = java.util.regex.Pattern.compile(";").split(allSpells)
+	                val spells = java.util.regex.Pattern.compile(";").split(allSpells)
 	                for (str in spells) {
 	                    if (str.equals("")) continue
-	                    var spellInfo = java.util.regex.Pattern.compile("@").split(str)
+	                    val spellInfo = java.util.regex.Pattern.compile("@").split(str)
 	                    var id: Int = 0
 	                    var lvl: Int = 0
 
@@ -1270,9 +1270,9 @@ class Monster {
 	                    }
 
 	                    if (id == 0 || lvl == 0) continue
-	                    var spell = World.world.getSort(id)
+	                    val spell = World.world.getSort(id)
 	                    if (spell == null) continue
-	                    var spellStats = spell.getStatsByLevel(lvl)
+	                    val spellStats = spell.getStatsByLevel(lvl)
 	                    if (spellStats == null) continue
 	                    this.spells.put(id, spellStats)
 	                }
@@ -1299,9 +1299,9 @@ class Monster {
 
 	    fun changeStats(statInfos: String) {
 	            //this.stats.clear()
-	            var stats = java.util.regex.Pattern.compile(",").split(statInfos)
+	            val stats = java.util.regex.Pattern.compile(",").split(statInfos)
 	            for (s in stats) {
-	                var details = java.util.regex.Pattern.compile(":").split(s)
+	                val details = java.util.regex.Pattern.compile(":").split(s)
 	                if((details[0]).toInt() == 111){
 	                    this.pa = (details[1]).toInt()
 	                }
@@ -1324,28 +1324,28 @@ class Monster {
 	        }
 
 	    fun getCopy(): MobGrade {
-	            var newStats: MutableMap<Int, Int> = HashMap()
+	            val newStats: MutableMap<Int, Int> = HashMap()
 	            newStats.putAll(this.stats)
-	            var n = (this.size - 100) / pSize
+	            val n = (this.size - 100) / pSize
 	            return MobGrade(this.template, this.grade, this.level, this.pdv, this.pdvMax, this.pa, this.pm, newStats, this.statsInfos, this.spells, this.baseXp, n, this.init)
 	        }
 
 	    /** Modern factories replace their spell loadout; never mutate the shared template. */
 	    fun getCopyWithIndependentSpells(): MobGrade {
-	            var copy = getCopy()
+	            val copy = getCopy()
 	            copy.spells = HashMap(this.spells)
 	            return copy
 	        }
 
 	    fun GrowMGByDiff(fightDiff: Int) {
-	            var MG5 = this.template.getGrade(5)
-	            var MG4 = this.template.getGrade(4)
-	            var MG1 = this.template.getGrade(1)
+	            val MG5 = this.template.getGrade(5)
+	            val MG4 = this.template.getGrade(4)
+	            val MG1 = this.template.getGrade(1)
 	            when ((fightDiff).toInt()) {
 	                1 -> {
-	                    var lvlMin = MG4!!.level
-	                    var lvlMax = MG5!!.level
-	                    var lvlmoypergrade = (lvlMax - lvlMin)
+	                    val lvlMin = MG4!!.level
+	                    val lvlMax = MG5!!.level
+	                    val lvlmoypergrade = (lvlMax - lvlMin)
 	                    var LvlMG6 = 0
 	                    if(lvlmoypergrade != 0) {
 	                        // Se genera el nivel
@@ -1357,16 +1357,16 @@ class Monster {
 	                    this.level = LvlMG6
 	                    this.size = 115
 	                    // XP
-	                    var XPMG6 = MG5.baseXp + (MG5.baseXp - MG1!!.baseXp)
+	                    val XPMG6 = MG5.baseXp + (MG5.baseXp - MG1!!.baseXp)
 	                    // INIT
-	                    var INITMG6 = MG5.init + (MG5.init - MG1.init)
+	                    val INITMG6 = MG5.init + (MG5.init - MG1.init)
 	                    this.init = INITMG6
 	                    this.baseXp = XPMG6
 	                }
 	                2, 3, 4 -> {
 	                    this.level = MG5!!.level + fightDiff*50 
 	                    this.size = 100 + fightDiff*15 
-	                    var XPMG7 = MG5.baseXp + (MG5.baseXp - MG1!!.baseXp) + (fightDiff*50 * 100)
+	                    val XPMG7 = MG5.baseXp + (MG5.baseXp - MG1!!.baseXp) + (fightDiff*50 * 100)
 	                    this.baseXp = XPMG7
 	                }
 	            }
@@ -1388,7 +1388,7 @@ class Monster {
 	            this.spells.clear()
 	            if (!spells.equals("", ignoreCase = true)) {
 	                for (split in java.util.regex.Pattern.compile("\\;").split(spells)) {
-	                    var id = Integer.parseInt(java.util.regex.Pattern.compile("\\,").split(split)[0])
+	                    val id = Integer.parseInt(java.util.regex.Pattern.compile("\\,").split(split)[0])
 	                    this.spells.put(id, World.world.getSort(id)!!.getStatsByLevel(Integer.parseInt(java.util.regex.Pattern.compile("\\,").split(split)[1]))!!)
 	                }
 	            }
@@ -1462,12 +1462,12 @@ class Monster {
 	            if(this.template.getId() == 42 && !stats.containsKey(EffectConstant.STATS_CREATURE))
 	                stats.put(EffectConstant.STATS_CREATURE, 5)
 	            if(this.stats.get(-1) != null) {
-	                var LinkedHashMap: Map<Int, Int> = LinkedHashMap()
+	                val LinkedHashMap: Map<Int, Int> = LinkedHashMap()
 	                stats.putAll(this.stats)
 	                stats.remove(-1); stats.remove(-100)
-	                var random = Formulas.getRandomValue(210, 214)
-	                var one = this.stats.get(-1)!!
-	                var all = this.stats.get(-100)!!
+	                val random = Formulas.getRandomValue(210, 214)
+	                val one = this.stats.get(-1)!!
+	                val all = this.stats.get(-100)!!
 
 	                stats.put(EffectConstant.STATS_ADD_RP_NEU, if (random == EffectConstant.STATS_ADD_RP_NEU) one else all)
 	                stats.put(EffectConstant.STATS_ADD_RP_TER, if (random == EffectConstant.STATS_ADD_RP_TER) one else all)
@@ -1484,29 +1484,29 @@ class Monster {
 	        }
 
 	    fun modifStatByInvocator(caster: Fighter) {
-	            var tauxlvl = (1.0F + (caster.getLvl()) / 100.0F)
-	            var tauxstat = 0.25F
-	            var tauxhp = 0.1F
-	            var boostlife = caster.getPdvMax() * tauxhp
-	            var casterboost = caster.getTotalStats()
-	            var force2 = casterboost.get(EffectConstant.STATS_ADD_FORC) * tauxstat
-	            var intel2 = casterboost.get(EffectConstant.STATS_ADD_INTE) * tauxstat
-	            var agili2 = casterboost.get(EffectConstant.STATS_ADD_AGIL) * tauxstat
-	            var sages2 = casterboost.get(EffectConstant.STATS_ADD_SAGE) * tauxstat
-	            var chanc2 = casterboost.get(EffectConstant.STATS_ADD_CHAN) * tauxstat
-	            var force3 = (this.stats.get(EffectConstant.STATS_ADD_FORC)!! * tauxlvl) 
-	            var intel3 =  (this.stats.get(EffectConstant.STATS_ADD_INTE)!! * tauxlvl) 
-	            var agili3 = (this.stats.get(EffectConstant.STATS_ADD_AGIL)!! * tauxlvl) 
-	            var sages3 =  (this.stats.get(EffectConstant.STATS_ADD_SAGE)!! * tauxlvl) 
-	            var chanc3 =  (this.stats.get(EffectConstant.STATS_ADD_CHAN)!! * tauxlvl) 
-	            var life = Math.round(this.pdvMax * tauxlvl) + Math.round(boostlife) 
+	            val tauxlvl = (1.0F + (caster.getLvl()) / 100.0F)
+	            val tauxstat = 0.25F
+	            val tauxhp = 0.1F
+	            val boostlife = caster.getPdvMax() * tauxhp
+	            val casterboost = caster.getTotalStats()
+	            val force2 = casterboost.get(EffectConstant.STATS_ADD_FORC) * tauxstat
+	            val intel2 = casterboost.get(EffectConstant.STATS_ADD_INTE) * tauxstat
+	            val agili2 = casterboost.get(EffectConstant.STATS_ADD_AGIL) * tauxstat
+	            val sages2 = casterboost.get(EffectConstant.STATS_ADD_SAGE) * tauxstat
+	            val chanc2 = casterboost.get(EffectConstant.STATS_ADD_CHAN) * tauxstat
+	            val force3 = (this.stats.get(EffectConstant.STATS_ADD_FORC)!! * tauxlvl) 
+	            val intel3 =  (this.stats.get(EffectConstant.STATS_ADD_INTE)!! * tauxlvl) 
+	            val agili3 = (this.stats.get(EffectConstant.STATS_ADD_AGIL)!! * tauxlvl) 
+	            val sages3 =  (this.stats.get(EffectConstant.STATS_ADD_SAGE)!! * tauxlvl) 
+	            val chanc3 =  (this.stats.get(EffectConstant.STATS_ADD_CHAN)!! * tauxlvl) 
+	            val life = Math.round(this.pdvMax * tauxlvl) + Math.round(boostlife) 
 	            this.pdv = life
 	            this.pdvMax = life
-	            var force = Math.round( force3 + force2 )
-	            var intel = Math.round( intel3 + intel2 )
-	            var agili = Math.round( agili3 + agili2 )
-	            var sages = Math.round( sages3 + sages2 )
-	            var chanc = Math.round( chanc3 + chanc2 )
+	            val force = Math.round( force3 + force2 )
+	            val intel = Math.round( intel3 + intel2 )
+	            val agili = Math.round( agili3 + agili2 )
+	            val sages = Math.round( sages3 + sages2 )
+	            val chanc = Math.round( chanc3 + chanc2 )
 	            this.stats.put(EffectConstant.STATS_ADD_FORC, force)
 	            this.stats.put(EffectConstant.STATS_ADD_INTE, intel)
 	            this.stats.put(EffectConstant.STATS_ADD_AGIL, agili)
@@ -1516,7 +1516,7 @@ class Monster {
 
 	    fun modifStatbyLvl(newlvl: Int, avgLvlBoost: Int) {
 
-	            var leveldepartMonstre = this.level
+	            val leveldepartMonstre = this.level
 	            this.level = leveldepartMonstre + newlvl
 	            this.size = 100 + 4 * 15
 	        }
@@ -1550,7 +1550,7 @@ class Monster {
 	        }
 
 	    fun stringStatsMobgradeBase(): String {
-	            var strStats = StringBuilder()
+	            val strStats = StringBuilder()
 	            strStats.append(this.stats.get(EffectConstant.STATS_ADD_FORC)).append(",")
 	            strStats.append(this.stats.get(EffectConstant.STATS_ADD_SAGE)).append(",")
 	            strStats.append(this.stats.get(EffectConstant.STATS_ADD_INTE)).append(",")
@@ -1560,7 +1560,7 @@ class Monster {
 	        }
 
 	    fun stringStatsInfoMobgrade(): String {
-	            var strStats = StringBuilder()
+	            val strStats = StringBuilder()
 	            strStats.append(this.stats.get(EffectConstant.STATS_ADD_DOMA)).append(";")
 	            strStats.append(this.stats.get(EffectConstant.STATS_ADD_PERDOM)).append(";")
 	            strStats.append(this.stats.get(EffectConstant.STATS_ADD_SOIN)).append(";")
@@ -1569,7 +1569,7 @@ class Monster {
 	        }
 
 	    fun stringStatsActionMobgrade(): String {
-	            var strStats = StringBuilder()
+	            val strStats = StringBuilder()
 	            strStats.append(this.pa).append(";")
 	            strStats.append(this.pm)
 	            return strStats.toString()
@@ -1589,7 +1589,7 @@ class Monster {
 	            return strStats.toString();
 	        }*/
 	    fun stringStatsActualizado(): String {
-	            var strStats = StringBuilder()
+	            val strStats = StringBuilder()
 	            strStats.append(EffectConstant.STATS_ADD_PA).append(":").append(getPa()).append(",")
 	            strStats.append(EffectConstant.STATS_ADD_PM).append(":").append(getPm()).append(",")
 	            for ((key, value) in stats) {
@@ -1613,25 +1613,25 @@ class Monster {
 	        }
 
 	    fun getResiString(): String {
-	            var Neutre = this.stats.get(EffectConstant.STATS_ADD_RP_NEU).toString()+";" 
-	            var Terre = this.stats.get(EffectConstant.STATS_ADD_RP_TER).toString()+";" 
-	            var Feu =this.stats.get(EffectConstant.STATS_ADD_RP_FEU).toString()+";" 
-	            var Eau =this.stats.get(EffectConstant.STATS_ADD_RP_EAU).toString()+";" 
-	            var Agi =this.stats.get(EffectConstant.STATS_ADD_RP_AIR).toString()+";" 
-	            var EsquiPA =this.stats.get(EffectConstant.STATS_ADD_AFLEE).toString()+";" 
-	            var EsquiPM =this.stats.get(EffectConstant.STATS_ADD_MFLEE).toString() +""
+	            val Neutre = this.stats.get(EffectConstant.STATS_ADD_RP_NEU).toString()+";" 
+	            val Terre = this.stats.get(EffectConstant.STATS_ADD_RP_TER).toString()+";" 
+	            val Feu =this.stats.get(EffectConstant.STATS_ADD_RP_FEU).toString()+";" 
+	            val Eau =this.stats.get(EffectConstant.STATS_ADD_RP_EAU).toString()+";" 
+	            val Agi =this.stats.get(EffectConstant.STATS_ADD_RP_AIR).toString()+";" 
+	            val EsquiPA =this.stats.get(EffectConstant.STATS_ADD_AFLEE).toString()+";" 
+	            val EsquiPM =this.stats.get(EffectConstant.STATS_ADD_MFLEE).toString() +""
 	            return Neutre+Terre+Feu+Eau+Agi+EsquiPA+EsquiPM
 	        }
 
 	    fun getTacle(): String {
-	            var Tacle = this.stats.get(EffectConstant.STATS_ADD_AGIL)!! / 10
-	            var TacleString = Tacle.toString()  
+	            val Tacle = this.stats.get(EffectConstant.STATS_ADD_AGIL)!! / 10
+	            val TacleString = Tacle.toString()  
 	            return TacleString
 	        }
 
 	    fun getFuite(): String {
-	            var Tacle = this.stats.get(EffectConstant.STATS_ADD_AGIL)!! / 10
-	            var TacleString = Tacle.toString()  
+	            val Tacle = this.stats.get(EffectConstant.STATS_ADD_AGIL)!! / 10
+	            val TacleString = Tacle.toString()  
 	            return TacleString
 	        }	}
 }

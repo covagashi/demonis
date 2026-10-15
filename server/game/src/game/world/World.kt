@@ -89,19 +89,19 @@ class World {
             try {
                 if(Config.INSTANCE.DISCORD_WH) {
                     if(!webhookUrl.isEmpty()) {
-                        var url = URL(webhookUrl)
-                        var connection = url.openConnection() as HttpURLConnection
+                        val url = URL(webhookUrl)
+                        val connection = url.openConnection() as HttpURLConnection
                         connection.setRequestMethod("POST")
                         connection.setRequestProperty("Content-Type", "application/json")
                         connection.setDoOutput(true)
                         connection.addRequestProperty("User-Agent", "Demonis Webhook 1.0")
-                        var jsonMessage = "{\"content\":\"" + "Cuenta '" + player.getAccount().name + "' **("+player.getAccount().id+")** - Jugador '" + player.getName() + "' **(" +player.getId()+ ")** : " +  message + "\"}"
+                        val jsonMessage = "{\"content\":\"" + "Cuenta '" + player.getAccount().name + "' **("+player.getAccount().id+")** - Jugador '" + player.getName() + "' **(" +player.getId()+ ")** : " +  message + "\"}"
                         connection.getOutputStream().use { os ->
-                            var input = jsonMessage.toByteArray(charset("utf-8"))
+                            val input = jsonMessage.toByteArray(charset("utf-8"))
                             os.write(input, 0, input.size)
                         }
 
-                        var responseCode = connection.getResponseCode()
+                        val responseCode = connection.getResponseCode()
                         if (responseCode != 204) {
                             if (Logging.USE_LOG) {
                                 Logging.getInstance().write("WebHookFail", message + " | Webhook Response Code:" + responseCode)
@@ -119,19 +119,19 @@ class World {
             try {
                 if(Config.INSTANCE.DISCORD_WH) {
                     if(!webhookUrl.isEmpty()) {
-                        var url = URL(webhookUrl)
-                        var connection = url.openConnection() as HttpURLConnection
+                        val url = URL(webhookUrl)
+                        val connection = url.openConnection() as HttpURLConnection
                         connection.setRequestMethod("POST")
                         connection.setRequestProperty("Content-Type", "application/json")
                         connection.setDoOutput(true)
                         connection.addRequestProperty("User-Agent", "Demonis Webhook 1.0")
-                        var jsonMessage = "{\"content\":\"" + "**" + player.getName() + "** : " +  message + "\"}"
+                        val jsonMessage = "{\"content\":\"" + "**" + player.getName() + "** : " +  message + "\"}"
                         connection.getOutputStream().use { os ->
-                            var input = jsonMessage.toByteArray(charset("utf-8"))
+                            val input = jsonMessage.toByteArray(charset("utf-8"))
                             os.write(input, 0, input.size)
                         }
 
-                        var responseCode = connection.getResponseCode()
+                        val responseCode = connection.getResponseCode()
                         if (responseCode != 204) {
                             if (Logging.USE_LOG) {
                                 Logging.getInstance().write("WebHookFail", message + " | Webhook Response Code:" + responseCode)
@@ -149,19 +149,19 @@ class World {
             try {
                 if(Config.INSTANCE.DISCORD_WH) {
                     if(!Config.INSTANCE.DISCORD_CHANNEL_INFO.isNullOrEmpty()) {
-                        var url = URL(Config.INSTANCE.DISCORD_CHANNEL_INFO!!)
-                        var connection = url.openConnection() as HttpURLConnection
+                        val url = URL(Config.INSTANCE.DISCORD_CHANNEL_INFO!!)
+                        val connection = url.openConnection() as HttpURLConnection
                         connection.setRequestMethod("POST")
                         connection.setRequestProperty("Content-Type", "application/json")
                         connection.setDoOutput(true)
                         connection.addRequestProperty("User-Agent", "Demonis Webhook 1.0")
-                        var jsonMessage = "{\"content\":\"" + "**" + Config.INSTANCE.SERVER_NAME + "** : " +  message + "\"}"
+                        val jsonMessage = "{\"content\":\"" + "**" + Config.INSTANCE.SERVER_NAME + "** : " +  message + "\"}"
                         connection.getOutputStream().use { os ->
-                            var input = jsonMessage.toByteArray(charset("utf-8"))
+                            val input = jsonMessage.toByteArray(charset("utf-8"))
                             os.write(input, 0, input.size)
                         }
 
-                        var responseCode = connection.getResponseCode()
+                        val responseCode = connection.getResponseCode()
                         if (responseCode != 204) {
                             if (Logging.USE_LOG) {
                                 Logging.getInstance().write("WebHookFail", message + " | Webhook Response Code:" + responseCode)
@@ -186,54 +186,54 @@ class World {
     @JvmField var logger = (LoggerFactory.getLogger(World::class.java) as Logger)
 
 
-    private var accounts: MutableMap<Int, Account> = HashMap()
-    private var accountsWeb: MutableMap<Int, AccountWeb> = HashMap()
-    private var players: MutableMap<Int, Player> = HashMap()
-    private var maps: MutableMap<Short, GameMap> = HashMap()
-    private var objects: MutableMap<Long, GameObject> = ConcurrentHashMap()
+    private val accounts: MutableMap<Int, Account> = HashMap()
+    private val accountsWeb: MutableMap<Int, AccountWeb> = HashMap()
+    private val players: MutableMap<Int, Player> = HashMap()
+    private val maps: MutableMap<Short, GameMap> = HashMap()
+    private val objects: MutableMap<Long, GameObject> = ConcurrentHashMap()
 
-    private var experiences: MutableMap<Int, ExpLevel> = HashMap()
-    private var spells: MutableMap<Int, Spell> = HashMap()
-    private var spellstriggers: MutableMap<Int, EffectTrigger> = HashMap()
-    private var spellsgrades: MutableMap<String, SpellGrade> = HashMap()
+    private val experiences: MutableMap<Int, ExpLevel> = HashMap()
+    private val spells: MutableMap<Int, Spell> = HashMap()
+    private val spellstriggers: MutableMap<Int, EffectTrigger> = HashMap()
+    private val spellsgrades: MutableMap<String, SpellGrade> = HashMap()
     private var spellseffects: MutableMap<Int, Effect> = HashMap()
-    private var ObjTemplates: MutableMap<Int, ObjectTemplate> = HashMap()
-    private var MobTemplates: MutableMap<Int, Monster> = HashMap()
-    private var npcsTemplate: MutableMap<Int, NpcTemplate> = HashMap()
-    private var questions: MutableMap<Int, NpcQuestion> = HashMap()
+    private val ObjTemplates: MutableMap<Int, ObjectTemplate> = HashMap()
+    private val MobTemplates: MutableMap<Int, Monster> = HashMap()
+    private val npcsTemplate: MutableMap<Int, NpcTemplate> = HashMap()
+    private val questions: MutableMap<Int, NpcQuestion> = HashMap()
     @JvmField var answers: MutableMap<Int, NpcAnswer> = HashMap()
-    private var IOTemplate: MutableMap<Int, InteractiveObjectTemplate> = HashMap()
-    private var Dragodindes: MutableMap<Int, Mount> = HashMap()
-    private var areas: MutableMap<Int, Area> = HashMap()
-    private var subAreas: MutableMap<Int, SubArea> = HashMap()
-    private var Jobs: MutableMap<Int, Job> = HashMap()
-    private var Crafts: MutableMap<Int, ArrayList<Couple<Int, Int>>> = HashMap()
-    private var ItemSets: MutableMap<Int, ObjectSet> = HashMap()
-    private var titres: MutableMap<Int, Titre> = HashMap()
-    private var QuickSets: MutableMap<Int, QuickSets> = HashMap()
-    private var Guildes: MutableMap<Int, Guild> = HashMap()
-    private var Hdvs: MutableMap<Int, Hdv> = HashMap()
-    private var hdvsItems: MutableMap<Int, MutableMap<Int, ArrayList<HdvEntry>>> = HashMap()
-    private var Animations: MutableMap<Int, Animation> = HashMap()
+    private val IOTemplate: MutableMap<Int, InteractiveObjectTemplate> = HashMap()
+    private val Dragodindes: MutableMap<Int, Mount> = HashMap()
+    private val areas: MutableMap<Int, Area> = HashMap()
+    private val subAreas: MutableMap<Int, SubArea> = HashMap()
+    private val Jobs: MutableMap<Int, Job> = HashMap()
+    private val Crafts: MutableMap<Int, ArrayList<Couple<Int, Int>>> = HashMap()
+    private val ItemSets: MutableMap<Int, ObjectSet> = HashMap()
+    private val titres: MutableMap<Int, Titre> = HashMap()
+    private val QuickSets: MutableMap<Int, QuickSets> = HashMap()
+    private val Guildes: MutableMap<Int, Guild> = HashMap()
+    private val Hdvs: MutableMap<Int, Hdv> = HashMap()
+    private val hdvsItems: MutableMap<Int, MutableMap<Int, ArrayList<HdvEntry>>> = HashMap()
+    private val Animations: MutableMap<Int, Animation> = HashMap()
     @JvmField var mountPark: MutableMap<Short, area.map.entity.MountPark> = HashMap()
     @JvmField var trunks: MutableMap<Int, Trunk> = HashMap()
     @JvmField var collectors: MutableMap<Int, Collector> = HashMap()
-    private var Houses: MutableMap<Int, House> = HashMap()
-    private var Seller: MutableMap<Short, MutableCollection<Int>> = HashMap()
-    private var Challenges = StringBuilder()
-    private var Prismes: MutableMap<Int, Prism> = HashMap()
-    private var fullmorphs: MutableMap<Int, MutableMap<String, String>> = HashMap()
-    private var Pets: MutableMap<Int, Pet> = HashMap()
-    private var PetsEntry: MutableMap<Long, PetEntry> = HashMap()
-    private var mobsGroupsFix: MutableMap<String, MutableMap<String, String>> = HashMap()
-    private var extraMonstre: MutableMap<Int, MutableMap<String, MutableMap<String, Int>>> = HashMap()
-    private var extraMonstreOnMap: MutableMap<Int, GameMap> = HashMap()
-    private var Tutorial: MutableMap<Int, area.map.entity.Tutorial> = HashMap()
+    private val Houses: MutableMap<Int, House> = HashMap()
+    private val Seller: MutableMap<Short, MutableCollection<Int>> = HashMap()
+    private val Challenges = StringBuilder()
+    private val Prismes: MutableMap<Int, Prism> = HashMap()
+    private val fullmorphs: MutableMap<Int, MutableMap<String, String>> = HashMap()
+    private val Pets: MutableMap<Int, Pet> = HashMap()
+    private val PetsEntry: MutableMap<Long, PetEntry> = HashMap()
+    private val mobsGroupsFix: MutableMap<String, MutableMap<String, String>> = HashMap()
+    private val extraMonstre: MutableMap<Int, MutableMap<String, MutableMap<String, Int>>> = HashMap()
+    private val extraMonstreOnMap: MutableMap<Int, GameMap> = HashMap()
+    private val Tutorial: MutableMap<Int, area.map.entity.Tutorial> = HashMap()
 
-    private var Classes: MutableMap<Int, Classe> = HashMap()
+    private val Classes: MutableMap<Int, Classe> = HashMap()
     @JvmField var houseToClear: ArrayList<House> = ArrayList()
     @JvmField var bot = DiscordBot()
-    private var isOnline = false
+    private val isOnline = false
     private val clients: MutableSet<GameClient> = Collections.synchronizedSet(HashSet())
 
 
@@ -284,13 +284,13 @@ class World {
     }
 
     fun getNumberOfThread(): Int {
-        var fight = getNumberOfFight()
-        var player = getOnlinePlayers().size
+        val fight = getNumberOfFight()
+        val player = getOnlinePlayers().size
         return (fight + player) / 30
     }
 
     fun getNumberOfFight(): Int {
-        var fights = intArrayOf(0)
+        val fights = intArrayOf(0)
         this.maps.values.forEach { map -> fights[0] += map.getFights().size }
         return fights[0]
     }
@@ -312,7 +312,7 @@ class World {
     }
 
     fun getAccountsByIp(ip: String): Map<Int, Account> {
-        var newAccounts = HashMap<Int, Account>()
+        val newAccounts = HashMap<Int, Account>()
         accounts.values.stream().filter { account -> account.lastIP.equals(ip, true) }.forEach { account -> newAccounts.put(newAccounts.size, account) }
         return newAccounts
     }
@@ -331,7 +331,7 @@ class World {
     }
 
     fun getWebAccountsByIp(ip: String): Map<Int, AccountWeb> {
-        var newAccounts = HashMap<Int, AccountWeb>()
+        val newAccounts = HashMap<Int, AccountWeb>()
         accountsWeb.values.stream().filter { accountweb -> accountweb.lastIP.equals(ip, true) }.forEach { accountweb -> newAccounts.put(newAccounts.size, accountweb) }
         return newAccounts
     }
@@ -465,18 +465,18 @@ class World {
 
 
     fun getGameObject(guid: Long): GameObject? {
-        var Obj = objects.get(guid)
+        val Obj = objects.get(guid)
         // Reparación de objeto négatif
         if(Obj != null) {
             if (guid < 0 && Obj.getTemplate().getType() != Constant.ITEM_TYPE_DRAGODINDE) {
-                var newID = Database.getStatics().objectData.getNextId()
+                val newID = Database.getStatics().objectData.getNextId()
                 Obj.setGuid(newID)
                 Database.getStatics().objectData.updateID(Obj,guid)
                 objects.remove(guid)
                 objects.put(newID,Obj)
                 if(Obj.getTemplate().getType() == Constant.ITEM_TYPE_FAMILIER){
 
-                    var petTochange = PetsEntry.get(guid)
+                    val petTochange = PetsEntry.get(guid)
                     if(petTochange != null){
                         petTochange.objectId = newID
                         println("" + guid + " : corrección de ID : " + newID)
@@ -560,8 +560,8 @@ class World {
 
     fun createWorld() {
         logger.info("Cargando datos..")
-        var time = System.currentTimeMillis()
-        var minaLogger = LoggerFactory.getLogger("org.apache.mina") as Logger
+        val time = System.currentTimeMillis()
+        val minaLogger = LoggerFactory.getLogger("org.apache.mina") as Logger
         if(minaLogger!=null)
         {
             minaLogger.setLevel(Level.ERROR)
@@ -569,7 +569,7 @@ class World {
 
         Database.getStatics().serverData.loggedZero()
         logger.debug("El reinicio de los jugadores conectados realizado correctamente.")
-        var hikariLogger = LoggerFactory.getLogger("com.zaxxer.hikari") as Logger
+        val hikariLogger = LoggerFactory.getLogger("com.zaxxer.hikari") as Logger
         if(hikariLogger!=null)
         {
             hikariLogger.setLevel(Level.ERROR)
@@ -649,13 +649,13 @@ class World {
         logger.debug("... Todas las misiones han sido añadidas a los PNJ.")
         Database.getDynamics().prismData.load()
         logger.debug("Los prismas cargados correctamente.")
-        var modernClassCount = Database.getStatics().modernClassRegistryData.load()
+        val modernClassCount = Database.getStatics().modernClassRegistryData.load()
         logger.debug("El registro de clases modernas cargado correctamente: " + modernClassCount + " classes.")
-        var modernSpellSourceCount = Database.getStatics().modernSpellSourceData.load()
+        val modernSpellSourceCount = Database.getStatics().modernSpellSourceData.load()
         logger.debug("El catálogo fuente moderno cargado correctamente: " + modernSpellSourceCount + " spells (132 Portal + 22 Roublard).")
-        var modernSpellRankCount = Database.getStatics().modernSpellRankData.load()
+        val modernSpellRankCount = Database.getStatics().modernSpellRankData.load()
         logger.debug("El catálogo de rangos moderno cargado correctamente: " + modernSpellRankCount + " physical ranks.")
-        var modernSpellLegacyBridgeCount = Database.getStatics().modernSpellLegacyBridgeData.load()
+        val modernSpellLegacyBridgeCount = Database.getStatics().modernSpellLegacyBridgeData.load()
         logger.debug("El puente de hechizos legacy moderno cargado correctamente: " + modernSpellLegacyBridgeCount + " aliases.")
         Database.getStatics().classeData.load()
         logger.debug("Las clases estáticas cargadas correctamente.")
@@ -798,14 +798,14 @@ class World {
         for (DD in objects.values) {
             if(DD.getTemplate().getType() == Constant.ITEM_TYPE_CERTIF_MONTURE){
                 var dupplication = false
-                var idDD = -1*DD.getStats().getEffect(Constant.STATS_DD_ID)
+                val idDD = -1*DD.getStats().getEffect(Constant.STATS_DD_ID)
                 if(idDD == 0){
                     dupplication = true
                     println("DD " + idDD + " - ID non valide" )
                 }
 
                 if(!dupplication) {
-                    var RealMount = World.world.getMountById(idDD)
+                    val RealMount = World.world.getMountById(idDD)
                     if (RealMount == null) {
                         dupplication = true
                         println("DD " + idDD + " - no encontrada" )
@@ -847,7 +847,7 @@ class World {
     }
 
     fun checkIfDDAlreadySomeWhereElse(idDD: Int): Boolean {
-        var RealMount = World.world.getMountById(idDD)
+        val RealMount = World.world.getMountById(idDD)
         if (RealMount == null) {
             return false
         }
@@ -892,36 +892,36 @@ class World {
 
     private fun clearInactiveAccounts() {
         var accountCleared = 0
-        var playerCleared = 0
-        var currentDate = LocalDate.now()
-        var UnUsedDate = currentDate.minus(Constant.AUTO_CLEAN_MONTH.toLong(), ChronoUnit.MONTHS)
-        var MaximumDate = UnUsedDate.atStartOfDay(ZoneId.systemDefault())
-        var ids = ArrayList<Int>()
-        var allAccounts = ArrayList<Account>()
+        val playerCleared = 0
+        val currentDate = LocalDate.now()
+        val UnUsedDate = currentDate.minus(Constant.AUTO_CLEAN_MONTH.toLong(), ChronoUnit.MONTHS)
+        val MaximumDate = UnUsedDate.atStartOfDay(ZoneId.systemDefault())
+        val ids = ArrayList<Int>()
+        val allAccounts = ArrayList<Account>()
         allAccounts.addAll(accounts.values)
         for (account in allAccounts) {
             if (Config.INSTANCE.AUTO_CLEAN) {
                 if (Config.INSTANCE.AZURIOM) {
-                    var wA = account.webAccount
+                    val wA = account.webAccount
                     if (wA != null) {
-                        var timeStamp = wA.lastConnectionDate
+                        val timeStamp = wA.lastConnectionDate
                         if (timeStamp != null) {
-                            var insant = timeStamp.toInstant()
+                            val insant = timeStamp.toInstant()
                             // Convertir el Instant en ZonedDateTime
-                            var zonedDateTimeFromMysql = insant.atZone(ZoneId.systemDefault())
+                            val zonedDateTimeFromMysql = insant.atZone(ZoneId.systemDefault())
                             if (zonedDateTimeFromMysql.isBefore(MaximumDate)) {
                                 if (wA.getRole() != 1) {
                                     println("La cuenta " + account.name + " debe eliminarse pero no se hará por ser Donador o superior")
                                 } else {
                                     //if (perso.getGroupe() == null) {
-                                    var now = LocalDateTime.now()
-                                    var firstDate = now.toLocalDate()
-                                    var UnUsedDate3 = firstDate.plusMonths(-(Constant.AUTO_CLEAN_MONTH.toLong()))
-                                    var dateactuelle = account.lastConnectionDate
-                                    var datecreation = LocalDate.parse(account.creationDate!!)
+                                    val now = LocalDateTime.now()
+                                    val firstDate = now.toLocalDate()
+                                    val UnUsedDate3 = firstDate.plusMonths(-(Constant.AUTO_CLEAN_MONTH.toLong()))
+                                    val dateactuelle = account.lastConnectionDate
+                                    val datecreation = LocalDate.parse(account.creationDate!!)
                                     if(!dateactuelle.isEmpty()) {
-                                        var table = dateactuelle.javaSplit("~")
-                                        var lastConnection = LocalDate.parse(table[0] + "-" + table[1] + "-" + table[2])
+                                        val table = dateactuelle.javaSplit("~")
+                                        val lastConnection = LocalDate.parse(table[0] + "-" + table[1] + "-" + table[2])
                                         if (lastConnection.isBefore(UnUsedDate3)) {
                                             println("La cuenta " + account.name + " va a ser eliminado por llevar sin conectarse más de " + Constant.AUTO_CLEAN_MONTH + " mois :" + zonedDateTimeFromMysql + " / Última conexión al juego " + lastConnection)
                                             fullClearAccount(account)
@@ -943,14 +943,14 @@ class World {
                     } else {
 
                         //if (perso.getGroupe() == null) {
-                            var now = LocalDateTime.now()
-                            var firstDate = now.toLocalDate()
-                            var UnUsedDate3 = firstDate.plusMonths(-(Constant.AUTO_CLEAN_MONTH.toLong()))
-                            var dateactuelle = account.lastConnectionDate
-                            var datecreation = LocalDate.parse(account.creationDate!!)
+                            val now = LocalDateTime.now()
+                            val firstDate = now.toLocalDate()
+                            val UnUsedDate3 = firstDate.plusMonths(-(Constant.AUTO_CLEAN_MONTH.toLong()))
+                            val dateactuelle = account.lastConnectionDate
+                            val datecreation = LocalDate.parse(account.creationDate!!)
                             if(!dateactuelle.isEmpty()) {
-                                var table = dateactuelle.javaSplit("~")
-                                var lastConnection = LocalDate.parse(table[0] + "-" + table[1] + "-" + table[2])
+                                val table = dateactuelle.javaSplit("~")
+                                val lastConnection = LocalDate.parse(table[0] + "-" + table[1] + "-" + table[2])
                                 //println("Sin cuenta Web asociada a la cuenta " + account.name + " última conexión en juego " + lastConnection)
                                 if (lastConnection.isBefore(UnUsedDate3)) {
                                     //World.world.sendWebhookInformationsServeur("Le compte **" + account.pseudo + "** eliminado por llevar sin conectarse más de " + Constant.AUTO_CLEAN_MONTH + " mois :" + lastConnection)
@@ -982,9 +982,9 @@ class World {
     }
 
     private fun fullClearAccount(account: Account): Map<String, Int> {
-        var clearance = HashMap<String, Int>()
+        val clearance = HashMap<String, Int>()
         // Se elimina todos los jugadores associés al cuenta y sus dépences
-        var nb = clearAllPlayerFromAccount(account)
+        val nb = clearAllPlayerFromAccount(account)
         clearance.put("Players",nb)
         // Se elimina todas los dépences enlazado al cuenta (Banco, Casa ??, Cofre ??, )
         clearAccountBank(account)
@@ -1004,11 +1004,11 @@ class World {
     private fun clearAllPlayerFromAccount(account: Account): Int {
         var i = 0
         // Crear una copia del mapa original
-        var copiedMap = HashMap(account.players)
+        val copiedMap = HashMap(account.players)
         // Eliminar las entradas una por una de la copia
-        var iterator = copiedMap.entries.iterator()
+        val iterator = copiedMap.entries.iterator()
         while (iterator.hasNext()) {
-            var entry = iterator.next()
+            val entry = iterator.next()
             println("Eliminación del personaje " + entry.value.getName() + " porque está vinculado a la cuenta")
             World.sendWebhookInformations(Config.INSTANCE.DISCORD_CHANNEL_INFO!!,"Le personnage "+entry.value.getName()+" eliminado porque lleva más de 9 meses sin conectarse.",entry.value )
             account.deletePlayer(entry.value.getId())
@@ -1035,8 +1035,8 @@ class World {
     }
 
     fun addExtraMonster(idMob: Int, superArea: String, subArea: String, chances: Int) {
-        var map = HashMap<String, MutableMap<String, Int>>()
-        var _map = HashMap<String, Int>()
+        val map = HashMap<String, MutableMap<String, Int>>()
+        val _map = HashMap<String, Int>()
         _map.put(subArea, chances)
         map.put(superArea, _map)
         extraMonstre.put(idMob, map)
@@ -1047,20 +1047,20 @@ class World {
     }
 
     fun loadExtraMonster() {
-        var mapPossible = ArrayList<GameMap>()
+        val mapPossible = ArrayList<GameMap>()
         for (i in extraMonstre.entries) {
             try {
-                var map = i.value
+                val map = i.value
                 for (areaChances in map.entries) {
                     var chances: Int = 0
                     for (_e in areaChances.value.entries) {
-                        var _c = _e.value
+                        val _c = _e.value
                         if (_c != null && _c != -1)
                             chances = _c
                     }
                     if (!areaChances.key.equals("")) {// Si la superArea no es null
                         for (ar in areaChances.key.javaSplit(",")) {
-                            var Area = areas.get(Integer.parseInt(ar))
+                            val Area = areas.get(Integer.parseInt(ar))
                             for (Map in Area!!.getMaps()) {
                                 if (Map == null)
                                     continue
@@ -1078,7 +1078,7 @@ class World {
                     if (areaChances.value != null) // Si el área no es null
                     {
                         for (area in areaChances.value.entries) {
-                            var areas = area.key
+                            val areas = area.key
                             for (sub in areas.javaSplit(",")) {
                                 var subArea: SubArea? = null
                                 try {
@@ -1237,7 +1237,7 @@ class World {
             }
         }
 
-        var ratio = (i).toDouble() / tot * 100
+        val ratio = (i).toDouble() / tot * 100
         return Math.floor(ratio)
     }
 
@@ -1258,9 +1258,9 @@ class World {
             }
         }
 
-        var ratio = (i).toDouble() / tot
-        var distance = ratio - 0.5
-        var factor = 100 * (1 - 4 * Math.pow(distance.toDouble(), 2.0))
+        val ratio = (i).toDouble() / tot
+        val distance = ratio - 0.5
+        val factor = 100 * (1 - 4 * Math.pow(distance.toDouble(), 2.0))
         if (tot == 0.0 || factor < 0.0 || i == 0.0)
             return 0.0
         return Math.floor(factor)
@@ -1271,7 +1271,7 @@ class World {
         if(player.get_align().toInt() == 0) return 1.0
         if(player.getCurMap().getSubArea()!!.alignement == player.get_align().toInt()) {
             if(player.is_showWings()) {
-                var factor = (100 + (getBalanceWorldNew(player.get_align().toInt()) * (1.0 + ((Math.rint((player.getGrade() / 2.5) + 1)) * 4)/100)) ) / 100
+                val factor = (100 + (getBalanceWorldNew(player.get_align().toInt()) * (1.0 + ((Math.rint((player.getGrade() / 2.5) + 1)) * 4)/100)) ) / 100
                 if (factor < 1.0) return 1.0
                 return factor
             }
@@ -1285,7 +1285,7 @@ class World {
     fun getConquestBonus(player: Player?): Double {
         if(player == null) return 1.0
         if(player.get_align().toInt() == 0) return 1.0
-        var factor = 1 + (getBalanceWorld(player.get_align().toInt()) * Math.rint((player.getGrade() / 2.5) + 1)) / 100
+        val factor = 1 + (getBalanceWorld(player.get_align().toInt()) * Math.rint((player.getGrade() / 2.5) + 1)) / 100
         if(factor < 1) return 1.0
         return factor
     }
@@ -1319,7 +1319,7 @@ class World {
             if (player.getGuild()!!.getPlayers().size <= 1) {
                 removeGuild(player.getGuild()!!.id)
             } else if (player.getGuildMember()!!.rank == 1) {
-                var curMaxRight = 0
+                val curMaxRight = 0
                 var leader: Player? = null
                 for (newLeader in player.getGuild()!!.getPlayers()) {
                     if(leader == null){
@@ -1332,7 +1332,7 @@ class World {
 
                 player.getGuild()!!.removeMember(player)
                 if(leader != null) {
-                    var toChange = leader.getGuildMember()
+                    val toChange = leader.getGuildMember()
                     toChange!!.setAllRights(1,(-1).toByte(),1,leader)
                 }
             } else {
@@ -1340,12 +1340,12 @@ class World {
             }
         }
         if(player.getWife() != 0) {
-            var wife = getPlayer(player.getWife())
+            val wife = getPlayer(player.getWife())
             if(wife != null) {
                 wife.setWife(0)
             }
         }
-        var qps = player.getQuestPerso()
+        val qps = player.getQuestPerso()
         for (qp in qps.values) {
             qp.removeQuestPlayer()
         }
@@ -1357,9 +1357,9 @@ class World {
     }
 
     fun deletePlayerMountAndObj(player: Player) {
-        var mountIterator = World.world.getMounts().values.iterator()
+        val mountIterator = World.world.getMounts().values.iterator()
         while (mountIterator.hasNext()) {
-            var mount = mountIterator.next()
+            val mount = mountIterator.next()
             if (mount.getOwner() == player.getId()) {
                 for (obj in mount.getObjects().values) {
                     World.world.removeGameObject(obj.getGuid())
@@ -1465,9 +1465,9 @@ class World {
     }
 
     fun getEtherealWeapons(level: Int): ArrayList<ObjectTemplate> {
-        var array = ArrayList<ObjectTemplate>()
-        var levelMin = if (level - 5 < 0) 0 else level - 5
-        var levelMax = level + 5
+        val array = ArrayList<ObjectTemplate>()
+        val levelMin = if (level - 5 < 0) 0 else level - 5
+        val levelMax = level + 5
         getObjectsTemplates().values.stream().filter { objectTemplate -> objectTemplate != null && objectTemplate.getStrTemplate().contains("32c#")
                 && (levelMin < objectTemplate.getLevel() && objectTemplate.getLevel() < levelMax) && objectTemplate.getType() != 93 }.forEach(array::add)
         return array
@@ -1619,7 +1619,7 @@ class World {
         if (list == null)
             return -1
         for (tID in list) {
-            var craft = getCraft(tID)
+            val craft = getCraft(tID)
             if (craft == null)
                 continue
             if (craft.size != ingredients.size)
@@ -1650,7 +1650,7 @@ class World {
     }
 
     fun getMapByPosInArray(mapX: Int, mapY: Int): ArrayList<GameMap> {
-        var i = ArrayList<GameMap>()
+        val i = ArrayList<GameMap>()
         for (map in maps.values)
             if (map.getX() == mapX && map.getY() == mapY)
                 i.add(map)
@@ -1727,7 +1727,7 @@ class World {
     }
 
     fun getEncloCellIdByMapId(i: Short): Int {
-        var map = getMap(i)
+        val map = getMap(i)
         if(map != null && map.getMountPark() != null && map.getMountPark()!!.cell > 0)
             return map.getMountPark()!!.cell
         return -1
@@ -1747,14 +1747,14 @@ class World {
     }
 
     fun unloadPerso(g: Int) {
-        var toRem = players.get(g)
+        val toRem = players.get(g)
         if (!toRem!!.getItems().isEmpty())
             for (curObj in toRem.getItems().entries)
                 objects.remove(curObj.key)
     }
 
     fun SuppressPerso(g: Int) {
-        var toRem = players.get(g)
+        val toRem = players.get(g)
         if (!toRem!!.getItems().isEmpty()) {
             for (curObj in toRem.getItems().entries) {
                 if(curObj.value.getTemplate().getType() == Constant.ITEM_TYPE_FAMILIER){
@@ -1782,7 +1782,7 @@ class World {
             return SoulStone(id, qua, template, pos, stats)
         } else if (getObjTemplate(template)!!.getType() == 24 && (Constant.isCertificatDopeuls(getObjTemplate(template)!!.getId()) || getObjTemplate(template)!!.getId() == 6653)) {
             try {
-                var txtStat = HashMap<Int, String>()
+                val txtStat = HashMap<Int, String>()
                 txtStat.put(Constant.STATS_DATE, stats.substring(3) + "")
                 return GameObject(id, template, qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), txtStat, puit, rarity, mimibiote)
             } catch (e: Exception) {
@@ -1796,7 +1796,7 @@ class World {
     }
 
     fun getChangeHdv(): Map<Int, Int> {
-        var changeHdv = HashMap<Int, Int>()
+        val changeHdv = HashMap<Int, Int>()
         changeHdv.put(8753, 8759) // HDV Annimaux
         changeHdv.put(4607, 4271) // HDV Alquimistas
         changeHdv.put(4622, 4216) // HDV Bijoutiers
@@ -1822,7 +1822,7 @@ class World {
     // Utilisé deux fois. Pour tous les modes HDV dans la fonction getHdv ci-dessous et dans le mode Vente de GameClient.java
     fun changeHdv(map: Int): Int {
         var map_ = map
-        var changeHdv = getChangeHdv()
+        val changeHdv = getChangeHdv()
         if (changeHdv.containsKey(map)) {
             map_ = changeHdv.get(map_)!!
         }
@@ -1889,7 +1889,7 @@ fun getNextLineHdvId(): Int {
 
     fun priestRequest(boy: Player, girl: Player, asked: Player) {
         if(boy.getSexe() == 0 && girl.getSexe() == 1) {
-            var map = boy.getCurMap()
+            val map = boy.getCurMap()
             if (boy.getWife() != 0) {// 0 : mujer or 1 = homme
                 boy.setBlockMovement(false)
                 SocketManager.GAME_SEND_MESSAGE_TO_MAP(map, boy.getName() + " ya está casado !", Config.INSTANCE.colorMessage)
@@ -1961,9 +1961,9 @@ fun getNextLineHdvId(): Int {
     }
 
     fun parseMPtoGuild(GuildID: Int): String {
-        var G = getGuild(GuildID)
-        var enclosMax = (Math.floor(G.lvl.toDouble()).toInt().toByte() / 10)
-        var packet = StringBuilder()
+        val G = getGuild(GuildID)
+        val enclosMax = (Math.floor(G.lvl.toDouble()).toInt().toByte() / 10)
+        val packet = StringBuilder()
         packet.append(enclosMax)
         for (mp in mountPark.entries) {
             if (mp.value.guild != null
@@ -1973,7 +1973,7 @@ fun getNextLineHdvId(): Int {
                     packet.append(";")
                     var primero = false
                     for (id in mp.value.getListOfRaising()) {
-                        var dd = getMountById(id)
+                        val dd = getMountById(id)
                         if (dd != null) {
                             if (primero)
                                 packet.append(",")
@@ -2000,22 +2000,22 @@ fun getNextLineHdvId(): Int {
     }
 
     fun clearInactiveGuilds() {
-        var i = 0
-        var now = LocalDateTime.now()
-        var firstDate = now.toLocalDate()
-        var UnUsedDate = firstDate.plusMonths(-Constant.AUTO_CLEAN_MONTH.toLong())
-        var Test = Guildes
-        var ids = ArrayList<Int>()
+        val i = 0
+        val now = LocalDateTime.now()
+        val firstDate = now.toLocalDate()
+        val UnUsedDate = firstDate.plusMonths(-Constant.AUTO_CLEAN_MONTH.toLong())
+        val Test = Guildes
+        val ids = ArrayList<Int>()
         for (guild in Test.entries) {
             var isInactifGuild = true
             var hasMeneur = false
-            var Members = guild.value.getPlayers()
+            val Members = guild.value.getPlayers()
             if(Members.size != 0){
                 for (player in Members) {
-                    var dateactuelle = guild.value.getMember(player.getId())!!.lastCo
-                    var table = dateactuelle!!.javaSplit("~")
-                    var lastConnection =LocalDate.parse(table[0]+"-"+table[1]+"-"+table[2])
-                    var test = player.getGuildMember()
+                    val dateactuelle = guild.value.getMember(player.getId())!!.lastCo
+                    val table = dateactuelle!!.javaSplit("~")
+                    val lastConnection =LocalDate.parse(table[0]+"-"+table[1]+"-"+table[2])
+                    val test = player.getGuildMember()
                     if(test != null && test.rank == 1){
                         if(!hasMeneur)
                             hasMeneur = true
@@ -2224,7 +2224,7 @@ fun getNextIDPrisme(): Int {
     }
 
     fun removePets(guid: Long) {
-        var pet = World.world.getPetsEntry(guid)
+        val pet = World.world.getPetsEntry(guid)
         if(pet != null) {
             World.world.removePetsEntry(guid)
             Database.getStatics().petData.delete(guid)
@@ -2233,7 +2233,7 @@ fun getNextIDPrisme(): Int {
 
 
     fun getChallengeFromConditions(sevEnn: Boolean, sevAll: Boolean, bothSex: Boolean, EvenEnn: Boolean, MoreEnn: Boolean, hasCaw: Boolean, hasChaf: Boolean, hasRoul: Boolean, hasArak: Boolean, isBoss: Int, ecartLvlPlayer: Boolean, hasArround: Boolean, hasDisciple: Boolean, isSolo: Boolean): String {
-        var toReturn = StringBuilder()
+        val toReturn = StringBuilder()
         var isFirst = true
         var isGood = false
         var cond: Int = 0
@@ -2241,7 +2241,7 @@ fun getNextIDPrisme(): Int {
             if (!isFirst && isGood)
                 toReturn.append(";")
             isGood = true
-            var id = Integer.parseInt(chal.javaSplit(",")[0])
+            val id = Integer.parseInt(chal.javaSplit(",")[0])
             cond = Integer.parseInt(chal.javaSplit(",")[4])
             //Necessite varios enemigos
             if (((cond and 1) == 1) && !sevEnn)
@@ -2363,19 +2363,19 @@ fun getNextIDPrisme(): Int {
     }
 
     fun getRandomChallenge(nombreChal: Int, challenges: String): ArrayList<String> {
-        var MovingChals = ";1;2;8;36;37;39;40;" // Challenges de déplacements incompatibles
+        val MovingChals = ";1;2;8;36;37;39;40;" // Challenges de déplacements incompatibles
         var hasMovingChal = false
-        var TargetChals = ";3;4;10;25;31;32;34;35;38;42;" // aquellos que ciblent
+        val TargetChals = ";3;4;10;25;31;32;34;35;38;42;" // aquellos que ciblent
         var hasTargetChal = false
-        var SpellChals = ";5;6;9;11;19;20;24;41;" // aquellos que obligan é lanzador especialmente
+        val SpellChals = ";5;6;9;11;19;20;24;41;" // aquellos que obligan é lanzador especialmente
         var hasSpellChal = false
-        var KillerChals = ";28;29;30;44;45;46;48;" // aquellos que dicen que debe matar
+        val KillerChals = ";28;29;30;44;45;46;48;" // aquellos que dicen que debe matar
         var hasKillerChal = false
-        var HealChals = ";18;43;" // aquellos que empéchent de curar
+        val HealChals = ";18;43;" // aquellos que empéchent de curar
         var hasHealChal = false
         var compteur = 0
         var i = 0
-        var toReturn = ArrayList<String?>()
+        val toReturn = ArrayList<String?>()
         var chal: String? = null
         //toReturn.add("31,20,20,5")
         while (compteur < 100 && toReturn.size < nombreChal) {
@@ -2431,7 +2431,7 @@ fun getNextIDPrisme(): Int {
     fun getCollectorByMap(id: Int): Collector? {
 
         for (Collector in getCollectors().entries) {
-            var map = getMap(Collector.value.map)
+            val map = getMap(Collector.value.map)
             if (map!!.getId().toInt() == id) {
                 return Collector.value
             }
@@ -2456,16 +2456,16 @@ fun getNextIDPrisme(): Int {
 
     fun loadDropsBlackItem() {
         //Database.getDynamics().dropData!!.reload()
-        var percents = ArrayList<Double>()
+        val percents = ArrayList<Double>()
         percents.add(0.1)
         percents.add(0.12)
         percents.add(0.14)
         percents.add(0.16)
         percents.add(0.18)
         for (i in 10..180 step 10){
-            var finalI = i
-            var arrayBlackItem = ArrayList<ObjectTemplate>()
-            var arrayMonstre = ArrayList<Monster>()
+            val finalI = i
+            val arrayBlackItem = ArrayList<ObjectTemplate>()
+            val arrayMonstre = ArrayList<Monster>()
             try {
             getObjectsTemplates().values.stream().filter { objectTemplate -> objectTemplate != null && objectTemplate.getPanoId() == -1 && !objectTemplate.getStrTemplate().contains("32c#") && (!objectTemplate.getStrTemplate().isEmpty()) && !objectTemplate.getName().contains("Polyk")
                     && (objectTemplate.getLevel() >= finalI && objectTemplate.getLevel()<= finalI+9) && ArrayUtils.contains( Constant.ITEM_TYPE_OBJ_BLACK, objectTemplate.getType() )  && !isDropable(objectTemplate.getId()) && !ArrayUtils.contains(Constant.ITEMS_EXCLUDE_DROP,objectTemplate.getId())  }.forEach(arrayBlackItem::add)
@@ -2485,7 +2485,7 @@ fun getNextIDPrisme(): Int {
             if(arrayMonstre.size == 0){
                 var k =1
                 do {
-                    var finalK = k
+                    val finalK = k
                     getMonstres().stream().filter { monster -> monster != null && ! (ArrayUtils.contains(Constant.FILTER_MONSTRE_SPE, monster.getType()))  && ! (ArrayUtils.contains(Constant.EXCLUDE_MOBID_TODROP, monster.getId())) && ! (monster.getGrade(1)!!.getSpells().keys.isEmpty())
                             && (getLvlMoyenMonstre(monster) >= finalI && getLvlMoyenMonstre(monster) <= finalI + 9+ finalK) }.forEach(arrayMonstre::add)
                     k++
@@ -2496,7 +2496,7 @@ fun getNextIDPrisme(): Int {
             var l =0
             var hasreset =false
             for (item in arrayBlackItem) {
-                var Mob = arrayMonstre.get(l)
+                val Mob = arrayMonstre.get(l)
                 var action = -1
                 var condition = ""
                 if(item.getLevel() > 175 && item.getLevel() <=180){
@@ -2507,7 +2507,7 @@ fun getNextIDPrisme(): Int {
                     action = 10
                     condition = "2"
                 }
-                var drop = World.Drop(item.getId(), percents, 0, action, -1, condition,false,true,false)
+                val drop = World.Drop(item.getId(), percents, 0, action, -1, condition,false,true,false)
                 Mob.addDrop(drop)
                 l++
                 if(l>=arrayMonstre.size){
@@ -2520,8 +2520,8 @@ fun getNextIDPrisme(): Int {
             if(l<arrayMonstre.size && !hasreset){
                 var p =0
                 for (x in l until arrayMonstre.size){
-                    var Mob = arrayMonstre.get(x)
-                    var item = arrayBlackItem.get(p)
+                    val Mob = arrayMonstre.get(x)
+                    val item = arrayBlackItem.get(p)
                     var action = -1
                     var condition = ""
                     if(item.getLevel() > 175 && item.getLevel() <=180){
@@ -2532,7 +2532,7 @@ fun getNextIDPrisme(): Int {
                         action = 10
                         condition = "2"
                     }
-                    var drop = World.Drop(item.getId(), percents, 0, action, -1, condition,false,true,false)
+                    val drop = World.Drop(item.getId(), percents, 0, action, -1, condition,false,true,false)
                     Mob.addDrop(drop)
                     p++
                     if(p>=arrayBlackItem.size){
@@ -2547,10 +2547,10 @@ fun getNextIDPrisme(): Int {
     }
 
     fun isDropable(id: Int): Boolean {
-        var isdropable =false
+        val isdropable =false
         getMonstres()
         for (monstre in getMonstres()) {
-            var drops = monstre.getDrops()
+            val drops = monstre.getDrops()
             for (drop in drops) {
                 if(id == drop.getObjectId())
                     return true
@@ -2633,13 +2633,13 @@ fun getNextIDPrisme(): Int {
         if (player.getStoreItems().isEmpty())
             return
 
-        var map = player.getCurMap().getId()
+        val map = player.getCurMap().getId()
         if (Seller.get(map) == null) {
-            var players = ArrayList<Int>()
+            val players = ArrayList<Int>()
             players.add(player.getId())
             Seller.put(map, players)
         } else {
-            var players = ArrayList<Int>()
+            val players = ArrayList<Int>()
             players.add(player.getId())
             players.addAll(Seller.get(map)!!)
             Seller.remove(map)
@@ -2952,7 +2952,7 @@ fun getNextIDPrisme(): Int {
 
     fun getPotentialBlackItem(level_: Int, fightdifficulty: Int): ArrayList<ObjectTemplate> {
         var level = level_
-        var array = ArrayList<ObjectTemplate>()
+        val array = ArrayList<ObjectTemplate>()
         var boostdiff = 0
         when (fightdifficulty){
             0, 1 ->
@@ -2965,15 +2965,15 @@ fun getNextIDPrisme(): Int {
         if(level>=175){
             level=175
         }
-        var levelMin = if (level - 5 <= 1) 2 else level - 5
-        var levelMax = level + 5 + boostdiff
+        val levelMin = if (level - 5 <= 1) 2 else level - 5
+        val levelMax = level + 5 + boostdiff
         getObjectsTemplates().values.stream().filter { objectTemplate -> objectTemplate != null && objectTemplate.getPanoId() == -1 && !objectTemplate.getStrTemplate().contains("32c#") && !objectTemplate.getName().contains("Polyk")
                 && (levelMin <= objectTemplate.getLevel() && objectTemplate.getLevel() <= levelMax) && ArrayUtils.contains( Constant.ITEM_TYPE_OBJ_BLACK, objectTemplate.getType() )   }.forEach(array::add)
         return array
     }
 
     fun getPotentialMount(level_: Int, fightdifficulty: Int): Drop {
-        var level = level_
+        val level = level_
         var boostdiff = 1
         when (fightdifficulty){
             0, 1 ->
@@ -3010,7 +3010,7 @@ fun getNextIDPrisme(): Int {
     }
 
     fun getPotentialRuneReini(level_: Int, fightdifficulty: Int): Drop {
-        var level = level_
+        val level = level_
         var boostdiff = 1
         when (fightdifficulty){
             0, 1 ->
@@ -3126,7 +3126,7 @@ fun getNextIDPrisme(): Int {
 
     fun createTimer(timer: Int): Timer {
         sendWebhookInformationsServeur("Un reinicio ha sido programado en "+timer+ " minutes.")
-        var action = object : ActionListener {
+        val action = object : ActionListener {
             var time = timer
             override fun actionPerformed(event: ActionEvent) {
                 time = time - 1
@@ -3141,8 +3141,8 @@ fun getNextIDPrisme(): Int {
     }
 
     fun getMobgradeBetweenLvl(min: Int, max: Int): ArrayList<Monster.MobGrade> {
-        var arrayMonstre = ArrayList<Monster>()
-        var arrayMobgrade = ArrayList<Monster.MobGrade>()
+        val arrayMonstre = ArrayList<Monster>()
+        val arrayMobgrade = ArrayList<Monster.MobGrade>()
         getMonstres().stream().filter { monster -> monster != null && ! (ArrayUtils.contains(Constant.FILTER_MONSTRE_SPE, monster.getType())) && ! (monster.getGrade(1)!!.getSpells().keys.isEmpty()) && (monster.getAlign() == -1)
                 && ! (ArrayUtils.contains(Constant.BOSS_ID, monster.getId())) && ! (ArrayUtils.contains(Constant.EXCEPTION_HOTOMANI_MONSTRES, monster.getId())) && (getLvlMax(monster) >= min && getLvlMax(monster) < max) }.forEach(arrayMonstre::add)
         for (mob in arrayMonstre) {
@@ -3152,8 +3152,8 @@ fun getNextIDPrisme(): Int {
     }
 
     fun getMobgradeBetweenLvlGladia(min: Int, max: Int): ArrayList<Monster.MobGrade> {
-        var arrayMonstre = ArrayList<Monster>()
-        var arrayMobgrade = ArrayList<Monster.MobGrade>()
+        val arrayMonstre = ArrayList<Monster>()
+        val arrayMobgrade = ArrayList<Monster.MobGrade>()
         getMonstres().stream().filter { monster -> monster != null && ! (org.apache.commons.lang.ArrayUtils.contains(Constant.FILTER_MONSTRE_SPE, monster.getType())) && ! (monster.getGrade(1)!!.getSpells().keys.isEmpty()) && (monster.getAlign() == -1)
                 && ! (org.apache.commons.lang.ArrayUtils.contains(Constant.BOSS_ID, monster.getId())) && ! (org.apache.commons.lang.ArrayUtils.contains(Constant.EXCEPTION_GLADIATROOL_MONSTRES, monster.getId())) && (getLvlMax(monster) >= min && getLvlMax(monster) < max) }.forEach(arrayMonstre::add)
         for (mob in arrayMonstre) {
@@ -3163,8 +3163,8 @@ fun getNextIDPrisme(): Int {
     }
 
     fun getArchiMobgradeBetweenLvl(min: Int, max: Int): ArrayList<Monster.MobGrade> {
-        var arrayMonstre = ArrayList<Monster>()
-        var arrayMobgrade = ArrayList<Monster.MobGrade>()
+        val arrayMonstre = ArrayList<Monster>()
+        val arrayMobgrade = ArrayList<Monster.MobGrade>()
         getMonstres().stream().filter { monster -> monster != null && (ArrayUtils.contains(Constant.MONSTRE_TYPE_ARCHI, monster.getType())) && ! (ArrayUtils.contains(Constant.EXCEPTION_HOTOMANI_ARCHI, monster.getId())) && ! (monster.getGrade(1)!!.getSpells().keys.isEmpty())
                 && (getLvlMax(monster) >= min && getLvlMax(monster) < max) }.forEach(arrayMonstre::add)
         for (mob in arrayMonstre) {
@@ -3174,8 +3174,8 @@ fun getNextIDPrisme(): Int {
     }
 
     fun getArchiMobgradeBetweenLvlGladia(min: Int, max: Int): ArrayList<Monster.MobGrade> {
-        var arrayMonstre = ArrayList<Monster>()
-        var arrayMobgrade = ArrayList<Monster.MobGrade>()
+        val arrayMonstre = ArrayList<Monster>()
+        val arrayMobgrade = ArrayList<Monster.MobGrade>()
         getMonstres().stream().filter { monster -> monster != null && (org.apache.commons.lang.ArrayUtils.contains(Constant.MONSTRE_TYPE_ARCHI, monster.getType())) && ! (org.apache.commons.lang.ArrayUtils.contains(Constant.EXCEPTION_GLADIATROOL_ARCHI, monster.getId())) && ! (monster.getGrade(1)!!.getSpells().keys.isEmpty())
                 && (getLvlMax(monster) >= min && getLvlMax(monster) < max) }.forEach(arrayMonstre::add)
         for (mob in arrayMonstre) {
@@ -3186,8 +3186,8 @@ fun getNextIDPrisme(): Int {
 
 
     fun getBossMobgradeBetweenLvl(min: Int, max: Int): ArrayList<Monster.MobGrade> {
-        var arrayMonstre = ArrayList<Monster>()
-        var arrayMobgrade = ArrayList<Monster.MobGrade>()
+        val arrayMonstre = ArrayList<Monster>()
+        val arrayMobgrade = ArrayList<Monster.MobGrade>()
         getMonstres().stream().filter { monster -> monster != null && (ArrayUtils.contains(Constant.BOSS_ID, monster.getId())) && ! (ArrayUtils.contains(Constant.EXCEPTION_HOTOMANI_BOSS, monster.getId())) && ! (monster.getGrade(1)!!.getSpells().keys.isEmpty()) && (monster.getAlign() == -1)
                 && (getLvlMax(monster) >= min && getLvlMax(monster) < max) }.forEach(arrayMonstre::add)
         for (mob in arrayMonstre) {
@@ -3197,8 +3197,8 @@ fun getNextIDPrisme(): Int {
     }
 
     fun getBossMobgradeBetweenLvlGladia(min: Int, max: Int): ArrayList<Monster.MobGrade> {
-        var arrayMonstre = ArrayList<Monster>()
-        var arrayMobgrade = ArrayList<Monster.MobGrade>()
+        val arrayMonstre = ArrayList<Monster>()
+        val arrayMobgrade = ArrayList<Monster.MobGrade>()
         getMonstres().stream().filter { monster -> monster != null && (ArrayUtils.contains(Constant.BOSS_ID, monster.getId())) && ! (ArrayUtils.contains(Constant.EXCEPTION_GLADIATROOL_BOSS, monster.getId())) && ! (monster.getGrade(1)!!.getSpells().keys.isEmpty()) && (monster.getAlign() == -1)
                 && (getLvlMax(monster) >= min && getLvlMax(monster) < max) }.forEach(arrayMonstre::add)
         for (mob in arrayMonstre) {
@@ -3209,7 +3209,7 @@ fun getNextIDPrisme(): Int {
 
 
     fun getLvlMax(monstre: Monster): Int {
-        var levelmoyen = monstre.getGrade(5)!!.getLevel()
+        val levelmoyen = monstre.getGrade(5)!!.getLevel()
         return levelmoyen
     }
 
@@ -3302,7 +3302,7 @@ fun getNextIDPrisme(): Int {
         }
 
         fun copy(grade: Int): Drop? {
-            var drop = Drop(this.objectId, null, this.ceil, this.action, this.level, this.condition,this.isOnAllMob,this.isBlackitem,this.isNoPPInfluence)
+            val drop = Drop(this.objectId, null, this.ceil, this.action, this.level, this.condition,this.isOnAllMob,this.isBlackitem,this.isNoPPInfluence)
             if(this.percents == null) return uncheckedCast(null)
             if(this.percents!!.isEmpty()) return uncheckedCast(null)
             try {
@@ -3313,7 +3313,7 @@ fun getNextIDPrisme(): Int {
         }
 
         fun getPercentbyGrade(Grade: Int): Double {
-            var percent = percents!!.get(Grade -1)
+            val percent = percents!!.get(Grade -1)
             return percent
         }
     }

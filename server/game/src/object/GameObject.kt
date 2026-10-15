@@ -117,7 +117,7 @@ open class GameObject {
     @get:JvmName("getEffectsProp")
     var effects: ArrayList<Effect> = ArrayList()
 
-    private var sortStats: ArrayList<String> = ArrayList()
+    private val sortStats: ArrayList<String> = ArrayList()
 
     @get:JvmName("getTxtStatProp")
     @set:JvmName("setTxtStatProp")

@@ -15,7 +15,7 @@ import java.util.HashMap
 class Prism(val id: Int, val alignement: Int, var level: Int, var map: Short, var cell: Int,
             honor: Int, area: Int) {
 
-    private var dir: Int = 1
+    private val dir: Int = 1
     private var name: Int = 0
     private var gfx: Int = 0
     var inFight: Int = -1

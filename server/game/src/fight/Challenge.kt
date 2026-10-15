@@ -37,7 +37,7 @@ class Challenge {
     private var failedTurn: Int = 0
     private lateinit var fight: Fight
     private var _cible: Fighter? = null
-    private var _ordreJeu: MutableList<Fighter> = ArrayList()
+    private val _ordreJeu: MutableList<Fighter> = ArrayList()
 
     constructor(fight: Fight, Type: Int, xp: Int, drop: Int) {
         this.challengeAlive = true
@@ -108,7 +108,7 @@ class Challenge {
     }
 
     fun parseToPacket(): String {
-        var packet: StringBuilder = StringBuilder()
+        val packet: StringBuilder = StringBuilder()
         packet.append(Type).append(";").append(if (_cible != null) "1" else "0").append(";").append(if (_cible != null) ((_cible!!.getId()).toInt()) else "").append(";").append(xpWin).append(";0;").append(dropWin).append(";0;")
         if (!challengeAlive) {
             if (challengeWin_)
@@ -123,7 +123,7 @@ class Challenge {
         if (!challengeAlive || _cible == null || _cible!!.getCell() == null
                 || p == null)
             return
-        var Pws: ArrayList<GameClient> = ArrayList()
+        val Pws: ArrayList<GameClient> = ArrayList()
         Pws.add(p.getGameClient())
         SocketManager.GAME_SEND_FIGHT_SHOW_CASE(Pws, _cible!!.getId(), _cible!!.getCell()!!.getId())
     }
@@ -131,7 +131,7 @@ class Challenge {
     fun showCibleToFight() {
         if (!challengeAlive || _cible == null || _cible!!.getCell() == null)
             return
-        var Pws: ArrayList<GameClient> = ArrayList()
+        val Pws: ArrayList<GameClient> = ArrayList()
         for (fighter in  fight.getFighters(1)) {
             if (fighter.hasLeft())
                 continue
@@ -154,7 +154,7 @@ class Challenge {
             3, 4, 32, 35 -> {
                 if (_cible == null && _ordreJeu.size > 0) //Si ningún objetivo no es choise se en elegida una
                 {
-                    var Choix = ArrayList<Fighter>()
+                    val Choix = ArrayList<Fighter>()
                     Choix.addAll(_ordreJeu)
                     Collections.shuffle(Choix); //Mezcla el ArrayList
                     for (f in  Choix) {
@@ -266,7 +266,7 @@ class Challenge {
     }
 
     fun onFightersAttacked(targets: ArrayList<Fighter>, caster: Fighter, SE: Effect, spellid: Int, isTrap: Boolean) {
-        var effectID: Int = SE.getEffectID()
+        val effectID: Int = SE.getEffectID()
         if (!challengeAlive)
             return
 
@@ -369,7 +369,7 @@ class Challenge {
                 if ((caster.getTeam() == 0) && ArrayUtils.contains(EffectConstant.EFFECTS_ATTAK_DAMMAGE_WITHNOELEM,effectID)) {
                     for (target in  targets) {
                         if (target.getTeam() == 1) {
-                            var id: StringBuilder = StringBuilder()
+                            val id: StringBuilder = StringBuilder()
                             id.append(";").append(target.getId()).append(",")
                             if (!this.Args.contains(id.toString())) {
                                 id.append(caster.getId())
@@ -420,7 +420,7 @@ class Challenge {
         if (mob.isInvocation() && mob.getInvocator()!!.getPlayer() != null)
             return
 
-        var isKiller = (killer.getId() != mob.getId())
+        val isKiller = (killer.getId() != mob.getId())
 
         if (!challengeAlive)
             return
@@ -544,10 +544,10 @@ class Challenge {
                 } else {
                     try {
                         _cible = null
-                        var fighters = ArrayList<Fighter>(fight.getFighters(2))
+                        val fighters = ArrayList<Fighter>(fight.getFighters(2))
                         val it = fighters.iterator()
                         while (it.hasNext()) {
-                            var f: Fighter = it.next()
+                            val f: Fighter = it.next()
                             if (f.isInvocation() || f.isDead()
                                     || f.getPlayer() != null)
                                 it.remove()
@@ -644,7 +644,7 @@ class Challenge {
     fun onPlayerAction(fighter: Fighter, actionID: Int) {
         if (!challengeAlive || fighter.getTeam() == 1)
             return
-        var action: StringBuilder = StringBuilder()
+        val action: StringBuilder = StringBuilder()
         action.append(";").append(fighter.getId())
         action.append(",").append(actionID).append(";")
         when (Type) {
@@ -680,7 +680,7 @@ class Challenge {
             // Versatile
             // Econome
             6, 5 -> {
-                var action: StringBuilder = StringBuilder()
+                val action: StringBuilder = StringBuilder()
                 action.append(";").append(fighter.getId())
                 action.append(",").append("cac").append(";")
                 if (lastActions.contains(action.toString()))
@@ -741,7 +741,7 @@ class Challenge {
                     while (_cible == null) {
                         if (_ordreJeu.size > 0) {
                             GUID = Formulas.getRandomValue(0, _ordreJeu.size - 1)
-                            var f = _ordreJeu.get(GUID)
+                            val f = _ordreJeu.get(GUID)
                             if (f.getPlayer() == null && !f.isDead() && !f.isInvocation())
                                 _cible = f
                             noBoucle++
@@ -778,7 +778,7 @@ class Challenge {
             // Contamination
             47 -> {
                 if (fighter.getTeam() == 0) {
-                    var str = ";" + "" + fighter.getId() + ","
+                    val str = ";" + "" + fighter.getId() + ","
                     if (Args.contains("" + str + "1;"))
                         challengeLoose(fighter)
                     else if (Args.contains("" + str + "2;"))
@@ -795,7 +795,7 @@ class Challenge {
             return
 
         var hasFailed = false
-        var fighters = PathFinding.getFightersAround(fighter.getCell()!!.getId(), fight.getMap(), fight)
+        val fighters = PathFinding.getFightersAround(fighter.getCell()!!.getId(), fight.getMap(), fight)
 
         when (Type) {
             // Zombie

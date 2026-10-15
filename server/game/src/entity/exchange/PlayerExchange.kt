@@ -23,12 +23,12 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
         var newpods = 0
         var oldpods = 0
         if (i == 1) {
-            var podsmax = this.player1.getMaxPod()
-            var pods = this.player1.getPodUsed()
+            val podsmax = this.player1.getMaxPod()
+            val pods = this.player1.getPodUsed()
             for (couple in items2) {
                 if (couple.second == 0)
                     continue
-                var obj = World.world.getGameObject(couple.first)
+                val obj = World.world.getGameObject(couple.first)
                 newpods += obj!!.getTemplate().getPod() * couple.second
             }
             if (newpods == 0) {
@@ -37,7 +37,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
             for (couple in items1) {
                 if (couple.second == 0)
                     continue
-                var obj = World.world.getGameObject(couple.first)
+                val obj = World.world.getGameObject(couple.first)
                 oldpods += obj!!.getTemplate().getPod() * couple.second
             }
             if ((newpods + pods - oldpods) > podsmax) {
@@ -47,12 +47,12 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
                 return false
             }
         } else {
-            var podsmax = this.player2.getMaxPod()
-            var pods = this.player2.getPodUsed()
+            val podsmax = this.player2.getMaxPod()
+            val pods = this.player2.getPodUsed()
             for (couple in items1) {
                 if (couple.second == 0)
                     continue
-                var obj = World.world.getGameObject(couple.first)
+                val obj = World.world.getGameObject(couple.first)
                 newpods += obj!!.getTemplate().getPod() * couple.second
             }
             if (newpods == 0) {
@@ -61,7 +61,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
             for (couple in items2) {
                 if (couple.second == 0)
                     continue
-                var obj = World.world.getGameObject(couple.first)
+                val obj = World.world.getGameObject(couple.first)
                 oldpods += obj!!.getTemplate().getPod() * couple.second
             }
             if ((newpods + pods - oldpods) > podsmax) {
@@ -88,7 +88,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 
     @Synchronized
         override fun toogleOk(guid: Int): Boolean {
-        var i = if (this.player1.getId() == guid) 1 else 2
+        val i = if (this.player1.getId() == guid) 1 else 2
         if (this.isPodsOK(i)) {
             if (i == 1) {
                 ok1 = !ok1
@@ -202,7 +202,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
                 couple.second = 0 //Se pone la cantidad a 0 para evitar los problemes
                 continue
             }
-            var obj = World.world.getGameObject(couple.first)
+            val obj = World.world.getGameObject(couple.first)
             if ((obj!!.getQuantity() - couple.second) < 1)//Se ya no queda objeto después el intercambia
             {
                 this.player1.removeItem(couple.first)
@@ -213,7 +213,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
             } else {
                 obj.setQuantity(obj.getQuantity() - couple.second)
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player1, obj)
-                var newObj = GameObject.getCloneObjet(obj, couple.second)
+                val newObj = GameObject.getCloneObjet(obj, couple.second)
                 if (this.player2.addObjet(newObj, true))//Si el jugador no tenía de objeto similar
                     World.world.addGameObject(newObj, true) //Se añade el objeto al Mundo
             }
@@ -255,7 +255,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
         } else {
             `object`.setQuantity(`object`.getQuantity() - couple.second)
             SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player2, `object`)
-            var newObj = GameObject.getCloneObjet(`object`, couple.second)
+            val newObj = GameObject.getCloneObjet(`object`, couple.second)
             if (this.player1.addObjet(newObj, true)) World.world.addGameObject(newObj, true)
         }
     }
@@ -265,7 +265,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
         if(feature.frigost.quests.QuestPersonalItems.personal(World.world.getGameObject(guid)))return
         ok1 = false
         ok2 = false
-        var obj = World.world.getGameObject(guid)
+        val obj = World.world.getGameObject(guid)
         var i = 0
         if (this.player1.getId() == pguid)
             i = 1
@@ -274,7 +274,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
         var qua = qua1
         if (qua == 1)
             qua = 1
-        var str = guid.toString() + "|" + qua
+        val str = guid.toString() + "|" + qua
         if (obj == null)
             return
 
@@ -282,9 +282,9 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
             return
 
         if (this is CraftSecure) {
-            var tmp: ArrayList<ObjectTemplate> = ArrayList()
+            val tmp: ArrayList<ObjectTemplate> = ArrayList()
             for (couple in this.items1) {
-                var _tmp = World.world.getGameObject(couple.first)
+                val _tmp = World.world.getGameObject(couple.first)
                 if (_tmp == null)
                     continue
                 if (!tmp.contains(_tmp.getTemplate()))
@@ -292,7 +292,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
             }
 
             for (couple in this.items2) {
-                var _tmp = World.world.getGameObject(couple.first)
+                val _tmp = World.world.getGameObject(couple.first)
                 if (_tmp == null)
                     continue
                 if (!tmp.contains(_tmp.getTemplate()))
@@ -307,13 +307,13 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
             }
         }
 
-        var add = "|" + obj.getTemplate().getId() + "|" + obj.parseStatsString() + "|" + obj.getRarity()
+        val add = "|" + obj.getTemplate().getId() + "|" + obj.parseStatsString() + "|" + obj.getRarity()
         SocketManager.GAME_SEND_EXCHANGE_OK(this.player1.getGameClient(), ok1, this.player1.getId())
         SocketManager.GAME_SEND_EXCHANGE_OK(this.player2.getGameClient(), ok1, this.player1.getId())
         SocketManager.GAME_SEND_EXCHANGE_OK(this.player1.getGameClient(), ok2, this.player2.getId())
         SocketManager.GAME_SEND_EXCHANGE_OK(this.player2.getGameClient(), ok2, this.player2.getId())
         if (i == 1) {
-            var couple = Exchange.getCoupleInList(items1, guid)
+            val couple = Exchange.getCoupleInList(items1, guid)
             if (couple != null) {
                 couple.second = couple.second + qua
                 SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(this.player1, 'O', "+", "" + guid + "|" + couple.second + "|" + obj.getRarity())
@@ -324,7 +324,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
             SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player2.getGameClient(), 'O', "+", str + add)
             items1.add(Couple<Long, Int>(guid, qua))
         } else if (i == 2) {
-            var couple = Exchange.getCoupleInList(items2, guid)
+            val couple = Exchange.getCoupleInList(items2, guid)
             if (couple != null) {
                 couple.second = couple.second + qua
                 SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(this.player2, 'O', "+", "" + guid + "|" + couple.second + "|" + obj.getRarity())
@@ -351,13 +351,13 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
         SocketManager.GAME_SEND_EXCHANGE_OK(this.player2.getGameClient(), ok1, this.player1.getId())
         SocketManager.GAME_SEND_EXCHANGE_OK(this.player1.getGameClient(), ok2, this.player2.getId())
         SocketManager.GAME_SEND_EXCHANGE_OK(this.player2.getGameClient(), ok2, this.player2.getId())
-        var objct = World.world.getGameObject(guid)
+        val objct = World.world.getGameObject(guid)
         if (objct == null) return
-        var add = "|" + objct.getTemplate().getId() + "|" + objct.parseStatsString()
+        val add = "|" + objct.getTemplate().getId() + "|" + objct.parseStatsString()
         if (i == 1) {
-            var couple = Exchange.getCoupleInList(items1, guid)
+            val couple = Exchange.getCoupleInList(items1, guid)
             if(couple == null) return
-            var newQua = couple.second - qua
+            val newQua = couple.second - qua
             if (newQua < 1) {
                 items1.remove(couple)
                 SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(this.player1, 'O', "-", "" + guid)
@@ -368,9 +368,9 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
                 SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player2.getGameClient(), 'O', "+", "" + guid + "|" + newQua + add)
             }
         } else if (i == 2) {
-            var couple = Exchange.getCoupleInList(items2, guid)
+            val couple = Exchange.getCoupleInList(items2, guid)
             if(couple == null) return
-            var newQua = couple.second - qua
+            val newQua = couple.second - qua
             if (newQua < 1) {
                 items2.remove(couple)
                 SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player1.getGameClient(), 'O', "-", "" + guid)
@@ -401,8 +401,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	    private lateinit var npc: NpcTemplate
 	    private var kamas1 = 0L
 	    private var kamas2 = 0L
-	    private var items1 = ArrayList<Couple<Long, Int>>()
-	    private var items2 = ArrayList<Couple<Long, Int>>()
+	    private val items1 = ArrayList<Couple<Long, Int>>()
+	    private val items2 = ArrayList<Couple<Long, Int>>()
 	    private var ok1 = false
 	    private var ok2 = false
 
@@ -474,7 +474,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                    couple.second = 0 //Se pone la cantidad a 0 para evitar los problemes
 	                    continue
 	                }
-	                var obj = World.world.getGameObject(couple.first)
+	                val obj = World.world.getGameObject(couple.first)
 	                if((obj!!.getQuantity() - couple.second) < 1) {
 	                    this.player.removeItem(couple.first)
 	                    World.world.removeGameObject(World.world.getGameObject(couple.first)!!.getGuid())
@@ -489,7 +489,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	            for (couple1 in items2) {
 	                if(couple1.second == 0)continue
 	                if(World.world.getObjTemplate((couple1.first).toInt()) == null)continue
-	                var obj1 = World.world.getObjTemplate((couple1.first).toInt())!!.createNewItem(couple1.second, false,0)
+	                val obj1 = World.world.getObjTemplate((couple1.first).toInt())!!.createNewItem(couple1.second, false,0)
 	                if(this.player.addObjet(obj1!!, true))
 	                    World.world.addGameObject(obj1, true)
 	                SocketManager.GAME_SEND_Im_PACKET(this.player, "021;" + couple1.second + "~" + couple1.first)
@@ -515,8 +515,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                this.ok1 = false
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok1, this.player.getId())
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok2)
-	            var str = obj.toString() + "|" + qua
-	            var couple = getCoupleInList(items1, obj)
+	            val str = obj.toString() + "|" + qua
+	            val couple = getCoupleInList(items1, obj)
 	            if(couple != null) {
 	                couple.second = couple.second + qua
 	                SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(this.player, 'O', "+", ""+obj+"|"+couple.second)
@@ -536,8 +536,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok1, this.player.getId())
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok2)
 	            if(World.world.getGameObject(guid) == null)return
-	            var couple = getCoupleInList(items1,guid)
-	            var newQua = couple!!.second - qua
+	            val couple = getCoupleInList(items1,guid)
+	            val newQua = couple!!.second - qua
 	            if(newQua <1) {
 	                items1.remove(couple)
 	                putAllGiveItem()
@@ -592,12 +592,12 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 
 	    @Synchronized
 	        fun putAllGiveItem() {
-	            var objects = this.npc.checkGetObjects(this.items1)
+	            val objects = this.npc.checkGetObjects(this.items1)
 	            if(objects != null) {
 	                this.clearItems()
 	                for (objct in objects) {
 	                    if(objct.second == -1) {
-	                        var kamas = objct.first
+	                        val kamas = objct.first
 	                        if(kamas == -1L) {
 	                            for (pepite in this.items1)
 	                                if(World.world.getGameObject(pepite.first)!!.getTemplate().getId() == 1)
@@ -610,7 +610,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                        SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player.getGameClient(), 'G', "", this.kamas2.toString())
 	                        continue
 	                    }
-	                    var str = objct.first.toString() + "|" + objct.second + "|" + objct.first + "|" + World.world.getObjTemplate(objct.first.toInt())!!.getStrTemplate()
+	                    val str = objct.first.toString() + "|" + objct.second + "|" + objct.first + "|" + World.world.getObjTemplate(objct.first.toInt())!!.getStrTemplate()
 	                    this.items2.add(Couple<Long, Int>(objct.first, objct.second))
 	                    SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player.getGameClient(), 'O', "+", str)
 	                }
@@ -637,8 +637,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	    private lateinit var npc: NpcTemplate
 	    private var kamas1 = 0L
 	    private var kamas2 = 0L
-	    private var items1 = ArrayList<Couple<Long, Int>>()
-	    private var items2 = ArrayList<Couple<Long, Int>>()
+	    private val items1 = ArrayList<Couple<Long, Int>>()
+	    private val items2 = ArrayList<Couple<Long, Int>>()
 	    private var ok1 = false
 	    private var ok2 = false
 
@@ -699,7 +699,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                    couple.second = 0 //Se pone la cantidad a 0 para evitar los problemes
 	                    continue
 	                }
-	                var obj = World.world.getGameObject(couple.first)
+	                val obj = World.world.getGameObject(couple.first)
 	                objetToChange = obj
 	                if ((obj!!.getQuantity() - couple.second) < 1)//Se ya no queda objeto después el intercambia
 	                {
@@ -747,8 +747,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                this.ok1 = false
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok1, this.player.getId())
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok2)
-	            var str = obj.toString() + "|" + qua
-	            var couple = getCoupleInList(items1, obj)
+	            val str = obj.toString() + "|" + qua
+	            val couple = getCoupleInList(items1, obj)
 	            if (couple != null) {
 	                couple.second = couple.second + qua
 	                SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(player, 'O', "+", "" + obj + "|" + couple.second)
@@ -772,7 +772,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                    }
 	                    if (id == -1)
 	                        return
-	                    var str1 = id.toString() + "|" + 1 + "|" + id + "|" + objet!!.parseStatsString()
+	                    val str1 = id.toString() + "|" + 1 + "|" + id + "|" + objet!!.parseStatsString()
 	                    this.items2.add(Couple<Long, Int>(id.toLong(), 1))
 	                    SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player.getGameClient(), 'O', "+", str1)
 	                    this.ok2 = true
@@ -799,8 +799,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok2)
 	            if (World.world.getGameObject(guid) == null)
 	                return
-	            var couple = getCoupleInList(items1, guid)
-	            var newQua = couple!!.second - qua
+	            val couple = getCoupleInList(items1, guid)
+	            val newQua = couple!!.second - qua
 	            if (newQua < 1)//Si él no y a podido de objeto
 	            {
 	                items1.remove(couple)
@@ -825,7 +825,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                    }
 	                    if (id == -1)
 	                        return
-	                    var str = id.toString() + "|" + 1 + "|" + id + "|" + objet!!.parseStatsString()
+	                    val str = id.toString() + "|" + 1 + "|" + id + "|" + objet!!.parseStatsString()
 	                    this.items2.add(Couple<Long, Int>(id.toLong(), 1))
 	                    SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player.getGameClient(), 'O', "+", str)
 	                    this.ok2 = true
@@ -898,8 +898,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	    private lateinit var npc: NpcTemplate
 	    private var kamas1 = 0L
 	    private var kamas2 = 0L
-    private var items1 = ArrayList<Couple<Long, Int>>()
-    private var items2 = ArrayList<Couple<Long, Int>>()
+    private val items1 = ArrayList<Couple<Long, Int>>()
+    private val items2 = ArrayList<Couple<Long, Int>>()
     private var ok1 = false
 	    private var ok2 = false
 
@@ -958,7 +958,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	    @Synchronized
 	        fun apply() {
 	            for (item in items1) {
-	                var objct = World.world.getGameObject(item.first)!!
+	                val objct = World.world.getGameObject(item.first)!!
 	                if (objct.getTemplate().getId() == 8012) {
 	                    if ((objct.getQuantity() - item.second) < 1) {
 	                        perso.removeItem(item.first)
@@ -969,7 +969,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                        SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(perso, objct)
 	                    }
 	                } else {
-	                    var pet = World.world.getPetsEntry(item.first)
+	                    val pet = World.world.getPetsEntry(item.first)
 	                    if (pet != null) {
 	                        pet.resurrection()
 	                        SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(this.perso, objct)
@@ -992,8 +992,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                this.ok1 = false
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.perso.getGameClient(), this.ok1, this.perso.getId())
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.perso.getGameClient(), this.ok2)
-	            var str = obj.toString() + "|" + qua
-	            var couple = getCoupleInList(items1, obj)
+	            val str = obj.toString() + "|" + qua
+	            val couple = getCoupleInList(items1, obj)
 	            if (couple != null) {
 	                couple.second = couple.second + qua
 	                SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(perso, 'O', "+", "" + obj + "|" + couple.second)
@@ -1016,7 +1016,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 
 	                    if (id == -1 || objet == null)
 	                        return
-	                    var str1 = id.toString() + "|" + 1 + "|" + id + "|" + objet.parseStatsString()
+	                    val str1 = id.toString() + "|" + 1 + "|" + id + "|" + objet.parseStatsString()
 	                    this.items2.add(Couple<Long, Int>(id.toLong(), 1))
 	                    SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.perso.getGameClient(), 'O', "+", str1)
 	                    this.ok2 = true
@@ -1043,8 +1043,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.perso.getGameClient(), this.ok2)
 	            if (World.world.getGameObject(guid) == null)
 	                return
-	            var couple = getCoupleInList(items1, guid)
-	            var newQua = couple!!.second - qua
+	            val couple = getCoupleInList(items1, guid)
+	            val newQua = couple!!.second - qua
 	            if (newQua < 1)//Si él no y a podido de objeto
 	            {
 	                items1.remove(couple)
@@ -1069,7 +1069,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                    if (id == -1 || objet == null)
 	                        return
 
-	                    var str = id.toString() + "|" + 1 + "|" + id + "|" + objet.parseStatsString()
+	                    val str = id.toString() + "|" + 1 + "|" + id + "|" + objet.parseStatsString()
 	                    this.items2.add(Couple<Long, Int>(id.toLong(), 1))
 	                    SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.perso.getGameClient(), 'O', "+", str)
 	                    this.ok2 = true
@@ -1089,7 +1089,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	    fun verification(): Boolean {
 	            var verif = true
 	            for (item in items1) {
-	                var objct = World.world.getGameObject(item.first)
+	                val objct = World.world.getGameObject(item.first)
 	                if ((objct!!.getTemplate().getId() != 8012 && objct.getTemplate().getType() != 90)
 	                        || item.second > 1)
 	                    verif = false
@@ -1151,8 +1151,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	    private lateinit var npc: NpcTemplate
 	    private var kamas1 = 0L
 	    private var kamas2 = 0L
-	    private var items1 = ArrayList<Couple<Long, Int>>()
-	    private var items2 = ArrayList<Couple<Long, Int>>()
+	    private val items1 = ArrayList<Couple<Long, Int>>()
+	    private val items2 = ArrayList<Couple<Long, Int>>()
 	    private var ok1 = false
 	    private var ok2 = false
 
@@ -1212,7 +1212,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	        fun apply() {
 	            if(this.player.getExchangeAction() != null
 	                    && this.player.getExchangeAction().type == ExchangeAction.TRADING_WITH_NPC_SELL_STUFF) {
-	                var validatedTotal = validateSaleAndGetTotal()
+	                val validatedTotal = validateSaleAndGetTotal()
 	                if(validatedTotal < 0 || validatedTotal != this.kamas2 || this.player.getKamas() > Long.MAX_VALUE - validatedTotal) {
 	                    SocketManager.GAME_SEND_MESSAGE(this.player,"<b>[Rachet and B(l)ank]</b> Venta rechazada : objeto, cantidad o precio medio modificado. Vuelve a abrir el intercambio para obtener un nuevo presupuesto.")
 	                    this.cancel()
@@ -1231,7 +1231,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                    continue
 	                }
 
-	                var obj = World.world.getGameObject(couple.first)
+	                val obj = World.world.getGameObject(couple.first)
 	                if(this.player.getExchangeAction().type == ExchangeAction.TRADING_WITH_NPC_SELL_STUFF){
 	                    if (Logging.USE_LOG)
 	                        Logging.getInstance().write("SellStuff", "el Jugador :" + this.player.getName() + " ("+this.player.getAccount().name+") ha eliminado " + couple.second + " x "+ obj!!.getTemplate().getName() )
@@ -1255,7 +1255,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	            for (couple1 in items2) {
 	                if(couple1.second == 0)continue
 	                if(World.world.getObjTemplate(couple1.first.toInt()) == null)continue
-	                var obj1 = World.world.getObjTemplate(couple1.first.toInt())!!.createNewItem(couple1.second, false,0)
+	                val obj1 = World.world.getObjTemplate(couple1.first.toInt())!!.createNewItem(couple1.second, false,0)
 	                if(this.player.addObjet(obj1!!, true))
 	                    World.world.addGameObject(obj1, true)
 	                SocketManager.GAME_SEND_Im_PACKET(this.player, "021;" + couple1.second + "~" + couple1.first)
@@ -1281,7 +1281,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	    @Synchronized
 	        fun addItem(obj: Long, qua1: Int) {
 	            var qua = qua1
-	            var objectToSell = World.world.getGameObject(obj)
+	            val objectToSell = World.world.getGameObject(obj)
 	            if(this.player.getExchangeAction() != null
 	                    && this.player.getExchangeAction().type == ExchangeAction.TRADING_WITH_NPC_SELL_STUFF
 	                    && (!this.player.hasItemGuid(obj) || !isSellableObject(objectToSell)
@@ -1297,8 +1297,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                this.ok1 = false
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok1, this.player.getId())
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok2)
-	            var str = obj.toString() + "|" + qua
-	            var couple = getCoupleInList(items1, obj)
+	            val str = obj.toString() + "|" + qua
+	            val couple = getCoupleInList(items1, obj)
 	            if(couple != null) {
 	                couple.second = couple.second + qua
 	                SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(this.player, 'O', "+", ""+obj+"|"+couple.second)
@@ -1318,8 +1318,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok1, this.player.getId())
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok2)
 	            if(World.world.getGameObject(guid) == null)return
-	            var couple = getCoupleInList(items1,guid)
-	            var newQua = couple!!.second - qua
+	            val couple = getCoupleInList(items1,guid)
+	            val newQua = couple!!.second - qua
 	            if(newQua <1) {
 	                items1.remove(couple)
 	                putAllGiveItem()
@@ -1367,12 +1367,12 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 
 	    @Synchronized
 	        fun putAllGiveItem() {
-	            var objects = this.npc.checkGetObjects(this.items1)
+	            val objects = this.npc.checkGetObjects(this.items1)
 	            if(objects != null) {
 	                this.clearItems()
 	                for (objct in objects) {
 	                    if(objct.second == -1) {
-	                        var kamas = objct.first
+	                        val kamas = objct.first
 	                        if(kamas == -1L) {
 	                            for (pepite in this.items1)
 	                                if(World.world.getGameObject(pepite.first)!!.getTemplate().getId() == 1)
@@ -1385,7 +1385,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                        SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player.getGameClient(), 'G', "", this.kamas2.toString())
 	                        continue
 	                    }
-	                    var str = objct.first.toString() + "|" + objct.second + "|" + objct.first + "|" + World.world.getObjTemplate(objct.first.toInt())!!.getStrTemplate()
+	                    val str = objct.first.toString() + "|" + objct.second + "|" + objct.first + "|" + World.world.getObjTemplate(objct.first.toInt())!!.getStrTemplate()
 	                    this.items2.add(Couple<Long, Int>(objct.first, objct.second))
 	                    SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player.getGameClient(), 'O', "+", str)
 	                }
@@ -1410,10 +1410,10 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	        fun isSellableObject(`object`: GameObject?): Boolean {
 	            if(`object` == null || `object`.getTemplate() == null || `object`.isAttach())
 	                return false
-	            var template = `object`.getTemplate()
+	            val template = `object`.getTemplate()
 	            if(template.getBoutique() != 0 || template.getType() == Constant.ITEM_TYPE_CERTIF_MONTURE)
 	                return false
-	            var type = template.getType()
+	            val type = template.getType()
 	            if(!ArrayUtils.contains(Constant.FILTER_EQUIPEMENT, type)
 	                    && !ArrayUtils.contains(Constant.FILTER_NONEQUIPEMENT, type)
 	                    && !ArrayUtils.contains(Constant.FILTER_RESSOURCES, type))
@@ -1425,10 +1425,10 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	        fun getKamasSwitchItem(obj: Long, qua: Int): Long {
 	            if(qua <= 0)
 	                return 0
-	            var objct = World.world.getGameObject(obj)
+	            val objct = World.world.getGameObject(obj)
 	            if(!isSellableObject(objct))
 	                return 0
-	            var added = objct!!.getTemplate()
+	            val added = objct!!.getTemplate()
 	            return quoteRachet1843(added.getAvgPrice().toLong(), qua.toLong())
 	        }
 
@@ -1436,14 +1436,14 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	        private fun validateSaleAndGetTotal(): Long {
 	            var total = 0L
 	            for (couple in items1) {
-	                var objct = World.world.getGameObject(couple.first)
+	                val objct = World.world.getGameObject(couple.first)
 	                if(objct == null || !this.player.hasItemGuid(couple.first)
 	                        || objct.getPosition() != Constant.ITEM_POS_NO_EQUIPED
 	                        || couple.second == null || couple.second < 1
 	                        || objct.getQuantity() < couple.second
 	                        || !isSellableObject(objct))
 	                    return -1
-	                var value = getKamasSwitchItem(couple.first, couple.second)
+	                val value = getKamasSwitchItem(couple.first, couple.second)
 	                if(value <= 0 || Long.MAX_VALUE - total < value)
 	                    return -1
 	                total += value
@@ -1457,8 +1457,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	    private lateinit var npc: NpcTemplate
 	    private var kamas1 = 0L
 	    private var kamas2 = 0L
-	    private var items1 = ArrayList<Couple<Long, Int>>()
-	    private var items2 = ArrayList<Couple<Long, Int>>()
+	    private val items1 = ArrayList<Couple<Long, Int>>()
+	    private val items2 = ArrayList<Couple<Long, Int>>()
 	    private var ok1 = false
 	    private var ok2 = false
 
@@ -1530,8 +1530,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	                this.ok1 = false
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok1, this.player.getId())
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok2)
-	            var str = obj.toString() + "|" + qua
-	            var couple = getCoupleInList(items1, obj)
+	            val str = obj.toString() + "|" + qua
+	            val couple = getCoupleInList(items1, obj)
 	            if(couple != null) {
 	                couple.second = couple.second + qua
 	                SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(this.player, 'O', "+", ""+obj+"|"+couple.second)
@@ -1551,8 +1551,8 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok1, this.player.getId())
 	            SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok2)
 	            if(World.world.getGameObject(guid) == null)return
-	            var couple = getCoupleInList(items1,guid)
-	            var newQua = couple!!.second - qua
+	            val couple = getCoupleInList(items1,guid)
+	            val newQua = couple!!.second - qua
 	            if(newQua <1) {
 	                items1.remove(couple)
 	                putAllGiveItem()
@@ -1600,10 +1600,10 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
 
 	    @Synchronized
 	        fun putAllGiveItem() {
-	            var objct = this.npc.checkGetTypeObjects(this.items1)
+	            val objct = this.npc.checkGetTypeObjects(this.items1)
 	            if(objct != null) {
 	                this.clearItems()
-	                var str = objct.first.toString() + "|" + objct.second + "|" + objct.first + "|" + World.world.getObjTemplate(objct.first.toInt())!!.getStrTemplate()
+	                val str = objct.first.toString() + "|" + objct.second + "|" + objct.first + "|" + World.world.getObjTemplate(objct.first.toInt())!!.getStrTemplate()
 	                this.items2.add(Couple<Long, Int>(objct.first, objct.second))
 	                SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this.player.getGameClient(), 'O', "+", str)
 	                if(!this.ok2) {

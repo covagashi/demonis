@@ -207,6 +207,6 @@ class DynamicsDatabase {
     }
 
     companion object {
-        private var logger: Logger = LoggerFactory.getLogger(DynamicsDatabase::class.java) as Logger
+        private val logger: Logger = LoggerFactory.getLogger(DynamicsDatabase::class.java) as Logger
     }
 }
