@@ -75,6 +75,11 @@ justo `GameClient`, `Fight` y `Player`. Además, S05 tendrá que decidir qué ha
 reales que S03 dejó como NPE: sin tests que fijen el comportamiento actual, esas decisiones van a
 ciegas.
 
+**S04b cerrado el 16-oct-2026.** Ocho smokes nuevos (28 en la suite) y cobertura medida con JaCoCo
+(`tools/smoke/coverage.sh`): `GameClient` 23 %, `Fight` 35 %, `Player` 33 %. Regla para S05: antes
+de partir un manejador que salga en la lista de métodos sin cubrir de `coverage.sh`, primero su
+smoke; y la cobertura no puede bajar de `tools/smoke/coverage-baseline.tsv`.
+
 **Pendiente de decisión (15-oct-2026): sincronización con upstream 1.8.102.** El delta Java
 entre la 1.8.60 del port y la 1.8.102 de `../../Demonis/` (43 ficheros modificados y unas 4.000
 líneas nuevas: bouclier runique, fabricación desde banco, pierres d'âme, previsualización de
