@@ -30,6 +30,8 @@ import feature.frigost.quests.QuestTransactionStore.ItemChange
 import feature.frigost.quests.QuestTransactionStore.Mutation
 import feature.frigost.quests.QuestTransactionStore.Progress
 import feature.frigost.quests.QuestTransactionStore.Receipt
+import client.parseObjetsToDB
+import client.getQuestPersoByQuest
 
 /** Scoped adapter: only Ids in the validated mapped catálogo are managed. */
 class FrigostQuestRuntime @Throws(Exception::class) private constructor(

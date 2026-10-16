@@ -4,6 +4,7 @@ import client.Player
 import entity.monster.Monster
 import fight.Fight
 import fight.Fighter
+import client.setControlledInvocationAppearance
 
 /** Construcción only: mandatory modern turns reuse the native control pipeline. */
 object ModernInvocationControl {

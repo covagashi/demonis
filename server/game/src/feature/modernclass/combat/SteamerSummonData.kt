@@ -3,6 +3,7 @@ package feature.modernclass.combat
 import entity.monster.Monster
 import fight.Fighter
 import client.other.Stats
+import client.getTotalStatsWithoutFightBuffs
 
 /** Local 2.68 named-monstruo complement, not imported persistent modern monstruo Ids.
  * HP follows Giny SummonedMonster/FighterStats; equipment characteristics exclude fight buffs. */

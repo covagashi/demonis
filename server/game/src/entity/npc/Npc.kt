@@ -2,6 +2,7 @@ package entity.npc
 
 import client.Player
 import quest.Quest
+import client.getQuestPersoByQuest
 
 open class Npc(var id: Int, var cellId: Int, var orientation: Byte, var template: NpcTemplate) {
 

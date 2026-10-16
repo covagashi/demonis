@@ -29,6 +29,9 @@ import java.util.Random;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicReference;
 import org.slf4j.LoggerFactory
+import client.getGrade
+import client.getSortStatBySortIfHas
+import client.getTotalStats
 
 private val log = LoggerFactory.getLogger("common.Formulas")
 

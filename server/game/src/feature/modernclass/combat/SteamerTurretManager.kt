@@ -26,6 +26,7 @@ import java.util.Collections
 import java.util.HashMap
 import java.util.HashSet
 import java.util.WeakHashMap
+import client.getTotalStats
 
 class SteamerTurretManager private constructor() {
     companion object {

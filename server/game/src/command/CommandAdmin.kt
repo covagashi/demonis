@@ -58,6 +58,34 @@ import util.lang.Lang
 import java.util.*
 import java.util.Map.Entry
 import org.slf4j.LoggerFactory
+import client.getMetierByID
+import client.learnJob
+import client.addHonor
+import client.getGrade
+import client.modifAlignement
+import client.isInPrison
+import client.teleport
+import client.teleportD
+import client.teleportWithFollowers
+import client.warpToSavePos
+import client.addSpellPoint
+import client.learnSpell
+import client.removeAllsToniques
+import client.setFullMorph
+import client.unsetFullMorph
+import client.addObjet
+import client.deleteItem
+import client.getEquippedObjects
+import client.addXp
+import client.levelUp
+import client.setMascotte
+import client.DialogTimer
+import client.resetVars
+import client.setAlive
+import client.addStaticEmote
+import client.getQuestPersoByQuest
+import client.haveTitrebyID
+import client.setAllTitle
 
 private val log = LoggerFactory.getLogger("command.CommandAdmin")
 

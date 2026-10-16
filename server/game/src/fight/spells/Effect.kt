@@ -37,6 +37,8 @@ import util.TimerWaiter
 import java.util.*
 import java.util.concurrent.TimeUnit
 import org.slf4j.LoggerFactory
+import client.modifStatByInvocator
+import client.addKamas
 
 private val log = LoggerFactory.getLogger("fight.spells.Effect")
 

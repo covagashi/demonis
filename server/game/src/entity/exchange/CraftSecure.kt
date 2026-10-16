@@ -13,6 +13,10 @@ import `object`.GameObject
 
 import java.util.ArrayList
 import java.util.HashMap
+import client.getMetierBySkill
+import client.addKamas
+import client.removeItem
+import client.addXp
 
 class CraftSecure(player1: Player, player2: Player) : PlayerExchange(player1, player2) {
 

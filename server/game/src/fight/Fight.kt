@@ -84,6 +84,42 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 import java.util.stream.Collectors
 import feature.modernclass.combat.ModernInvocationControl
+import client.getMetierByID
+import client.addHonor
+import client.getGrade
+import client.remHonor
+import client.toggleWings
+import client.refreshMapAfterFight
+import client.teleport
+import client.teleportFaction
+import client.teleportLaby
+import client.getValueOfClassObject
+import client.refreshObjectsClass
+import client.setFullMorph
+import client.unsetFullMorph
+import client.unsetMorph
+import client.addKamas
+import client.addObjet
+import client.deleteItem
+import client.getMaxPod
+import client.getNbItemTemplate
+import client.getObjetByPos
+import client.hasItemTemplate
+import client.removeByTemplateID
+import client.removeItem
+import client.addXp
+import client.addXpIncarnations
+import client.calculTurnCandy
+import client.getInitiative
+import client.getTotalStats
+import client.refreshLife
+import client.setMalediction
+import client.setMascotte
+import client.xpString
+import client.die
+import client.disconnectInFight
+import client.setFuneral
+import client.getQuestPersoByQuest
 
 private val log = LoggerFactory.getLogger("fight.Fight")
 

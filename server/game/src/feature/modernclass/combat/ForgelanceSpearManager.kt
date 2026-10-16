@@ -16,6 +16,9 @@ import client.Player
 import entity.monster.Monster
 import game.world.World
 import common.SocketManager
+import client.teleport
+import client.setControlledInvocationAppearance
+import client.getTotalStatsWithoutFightBuffs
 
 class ForgelanceSpearManager private constructor() {
     fun spear(fight: Fight, owner: Fighter): Fighter? {

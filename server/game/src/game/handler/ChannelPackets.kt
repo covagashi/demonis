@@ -4,6 +4,7 @@ import client.Player
 import database.Database
 import game.GameClient
 import java.util.*
+import client.addChanel
 
 /** Paquetes trasladados de `GameClient` en el sprint S05 (cuerpos sin cambios, ver `tools/audit/s05`). */
 class ChannelPackets(private val client: GameClient) {

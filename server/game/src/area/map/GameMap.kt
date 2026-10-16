@@ -40,6 +40,9 @@ import java.util.*
 import java.util.concurrent.TimeUnit
 import java.util.stream.Collectors
 import org.slf4j.LoggerFactory
+import client.isInAreaNotSubscribe
+import client.addObjet
+import client.parseToGM
 
 private val LOG = LoggerFactory.getLogger("area.map.GameMap")
 

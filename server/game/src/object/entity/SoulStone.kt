@@ -10,6 +10,7 @@ import org.apache.commons.lang3.ArrayUtils
 import java.util.ArrayList
 import java.util.HashMap
 import org.slf4j.LoggerFactory
+import client.getGrade
 
 private val log = LoggerFactory.getLogger("SoulStone")
 

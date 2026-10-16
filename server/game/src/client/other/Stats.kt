@@ -8,6 +8,7 @@ import kernel.Constant;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import client.getTotalStats
 
 class Stats {
 

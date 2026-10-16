@@ -12,6 +12,7 @@ import game.world.World
 import java.util.ArrayList
 import java.util.Collections
 import java.util.WeakHashMap
+import client.getGrade
 
 object FrigostTriggeredSpellRuntime {
 

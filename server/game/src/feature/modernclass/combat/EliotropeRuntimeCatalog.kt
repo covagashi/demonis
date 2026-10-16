@@ -18,6 +18,7 @@ import fight.spells.Effect
 import fight.spells.EffectConstant
 
 import java.util.regex.Pattern
+import client.teleport
 
 object EliotropeRuntimeCatalog {
     private const val STATE_TRANSCENDANCE = 96

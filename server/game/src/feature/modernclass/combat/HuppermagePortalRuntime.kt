@@ -6,6 +6,7 @@ import fight.Fighter
 import fight.spells.Effect
 import kernel.Constant
 import java.util.*
+import client.getTotalStats
 
 /** Primary 22-spell catálogo; no blanket fallback of mutually exclusive effects. */
 object HuppermagePortalRuntime {

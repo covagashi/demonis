@@ -13,6 +13,12 @@ import org.apache.commons.lang3.ArrayUtils
 import org.slf4j.LoggerFactory
 import other.QuickSets
 import other.Titre
+import client.getGrade
+import client.hasItemTemplate
+import client.showFightCells
+import client.changePlayerName
+import client.haveTitrebyID
+import client.setAllTitle
 
 private val log = LoggerFactory.getLogger("game.handler.MapPackets")
 

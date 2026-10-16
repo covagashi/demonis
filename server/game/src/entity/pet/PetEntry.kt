@@ -11,6 +11,8 @@ import `object`.GameObject
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import org.slf4j.LoggerFactory
+import client.addObjet
+import client.removeItem
 
 private val log = LoggerFactory.getLogger("entity.pet.PetEntry")
 

@@ -29,6 +29,8 @@ import java.util.Collections
 import java.util.HashMap
 import java.util.HashSet
 import java.util.LinkedHashMap
+import client.getSortStatBySortIfHas
+import client.learnSpell
 
 object ModernSpellRegistry {
     // Les alias Demonis restent stables ; les niveaux d'acquisition des six classes reconstruites suivent le premier grade physique Dofus Portal.

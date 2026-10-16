@@ -13,6 +13,8 @@ import feature.frigost.quests.QuestTransactionStore.Item
 import feature.frigost.quests.QuestTransactionStore.ItemChange
 import feature.frigost.quests.QuestTransactionStore.Mutation
 import feature.frigost.quests.QuestTransactionStore.Receipt
+import client.parseObjetsToDB
+import client.addXp
 
 /** Native estado reconciliation. Candidate must be installed WITH its guardar hooks. */
 class QuestNativeBridge(private val store: QuestTransactionStore, private val source: DataSource) {

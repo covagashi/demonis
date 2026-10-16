@@ -11,6 +11,7 @@ import fight.spells.SpellGrade
 import game.world.World
 import java.util.ArrayList
 import java.util.HashSet
+import client.teleport
 
 /** Explicit semantic mapping of seis combate-only turret acciones. SQL Ids verificado
  * unused in steamer-technical-id-collision-check.json; never character progression. */

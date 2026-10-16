@@ -17,6 +17,14 @@ import quest.Quest
 
 import java.util.ArrayList
 import org.slf4j.LoggerFactory
+import client.teleport
+import client.warpToSavePos
+import client.getItemTemplate
+import client.hasItemTemplate
+import client.removeByTemplateID
+import client.setAlive
+import client.addStaticEmote
+import client.getQuestPersoByQuest
 
 private val log = LoggerFactory.getLogger("area.map.entity.InteractiveObject")
 

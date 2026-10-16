@@ -17,7 +17,8 @@ ROWS = [
     ("game.GameClient", lambda p, c: (p == "game" and c.split(".")[0] == "GameClient") or p == "game.handler"),
     ("fight.Fight", lambda p, c: p == "fight" and c.split(".")[0] == "Fight"),
     ("fight.Fighter", lambda p, c: p == "fight" and c.split(".")[0] == "Fighter"),
-    ("client.Player", lambda p, c: p == "client" and c.split(".")[0] == "Player"),
+    # S05b parte Player en extensiones (client/Player<Tema>.kt, clases PlayerBankKt...): la fila las suma.
+    ("client.Player", lambda p, c: p == "client" and c.split(".")[0].startswith("Player")),
     ("fight.ia.*", lambda p, c: p == "fight.ia" or p.startswith("fight.ia.")),
     ("fight.spells.*", lambda p, c: p.startswith("fight.spells")),
     ("job.*", lambda p, c: p == "job" or p.startswith("job.")),
@@ -43,7 +44,7 @@ def worst_methods(xml_path, classes=("game/GameClient", "fight/Fight", "client/P
     import xml.etree.ElementTree as ET
     tree = ET.parse(xml_path)
     for cls in tree.iter("class"):
-        if cls.get("name") not in classes and not cls.get("name").startswith("game/handler/"):
+        if cls.get("name") not in classes and not cls.get("name").startswith(("game/handler/", "client/Player")):
             continue
         rows = []
         for m in cls.iter("method"):

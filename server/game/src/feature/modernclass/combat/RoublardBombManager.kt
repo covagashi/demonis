@@ -29,6 +29,9 @@ import java.util.ArrayList
 import java.util.HashMap
 import java.util.HashSet
 import java.util.WeakHashMap
+import client.setControlledInvocationAppearance
+import client.getTotalStats
+import client.getTotalStatsWithoutFightBuffs
 
 class RoublardBombManager private constructor() {
     companion object {

@@ -9,6 +9,10 @@ import game.world.World.Couple
 import kernel.Constant
 import java.util.ArrayList
 import java.util.HashMap
+import client.learnSpell
+import client.addObjet
+import client.hasItemTemplate
+import client.removeByTemplateID
 
 object Dopeul {
 

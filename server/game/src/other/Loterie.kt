@@ -4,6 +4,10 @@ import client.Player
 import common.Formulas
 import common.SocketManager
 import game.world.World
+import client.addObjet
+import client.addObjetSimiler
+import client.hasItemTemplate
+import client.removeByTemplateID
 
 object Loterie {
 

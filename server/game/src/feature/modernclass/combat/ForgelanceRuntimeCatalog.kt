@@ -15,6 +15,7 @@ import feature.modernclass.ModernClassRegistry
 import fight.Fight
 import fight.Fighter
 import fight.spells.EffectConstant
+import client.teleport
 
 object ForgelanceRuntimeCatalog {
     private val RANGE = "(\\d+) à (\\d+).*".toPattern()

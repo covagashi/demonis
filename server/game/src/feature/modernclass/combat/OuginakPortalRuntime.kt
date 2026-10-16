@@ -8,6 +8,7 @@ import fight.spells.Effect
 import fight.spells.LaunchedSpell
 import feature.modernclass.ModernClassEffectRegistry
 import java.util.*
+import client.teleport
 
 /** Primary Ouginak semantics, live temporary efectos and fuente-defined child reactions. */
 object OuginakPortalRuntime {

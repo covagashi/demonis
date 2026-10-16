@@ -12,6 +12,7 @@ import java.util.ArrayList
 import java.util.Collections
 import java.util.HashMap
 import java.util.WeakHashMap
+import client.teleport
 
 /** Portal Steamer support paths, with semantic targeting/duration complements. */
 object SteamerPortalSupport {

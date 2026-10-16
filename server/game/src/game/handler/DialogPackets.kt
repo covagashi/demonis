@@ -14,6 +14,11 @@ import other.Action
 import other.Dopeul
 import quest.Quest
 import util.TimerWaiter
+import client.isInAreaNotSubscribe
+import client.teleport
+import client.getItemTemplate
+import client.hasItemTemplate
+import client.getQuestPersoByQuest
 
 private val log = LoggerFactory.getLogger("game.handler.DialogPackets")
 

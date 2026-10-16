@@ -8,6 +8,8 @@ import game.GameClient
 import game.world.World
 import java.util.*
 import other.QuickSets
+import client.refreshObjectsClass
+import client.getEquippedObjects
 
 /** Paquetes trasladados de `GameClient` en el sprint S05 (cuerpos sin cambios, ver `tools/audit/s05`). */
 class RapidStuffPackets(private val client: GameClient) {

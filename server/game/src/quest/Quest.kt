@@ -16,6 +16,13 @@ import other.Action
 import java.util.ArrayList
 import java.util.HashMap
 import org.slf4j.LoggerFactory
+import client.addObjet
+import client.getObjetByPos
+import client.hasItemTemplate
+import client.removeByTemplateID
+import client.addXp
+import client.setMascotte
+import client.getQuestPersoByQuest
 
 private val log = LoggerFactory.getLogger("quest.Quest")
 

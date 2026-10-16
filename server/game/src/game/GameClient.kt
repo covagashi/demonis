@@ -89,6 +89,31 @@ import java.text.NumberFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
+import client.toogleOnMount
+import client.refreshCraftSecure
+import client.Prisme_close
+import client.isInAreaNotSubscribe
+import client.addItemClasseSpell
+import client.addObjectClassSpell
+import client.removeItemClasseSpell
+import client.removeObjectClassSpell
+import client.setFullMorph
+import client.unsetFullMorph
+import client.addObjet
+import client.deleteItem
+import client.getEquippedObjects
+import client.getObjetByPos
+import client.getObjetByPos2
+import client.getObjetByPos3
+import client.getSimilarInventoryItem
+import client.hasEquipedExcept
+import client.hasItemTemplate
+import client.removeByTemplateID
+import client.removeItem
+import client.verifEquiped
+import client.boostStat
+import client.boostStatFixedCount
+import client.refreshStats
 
 private val log = LoggerFactory.getLogger("game.GameClient")
 

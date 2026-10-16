@@ -6,6 +6,8 @@ import game.GameClient
 import java.util.*
 import kernel.Config
 import kernel.Constant
+import client.setTonique
+import client.changeClasse
 
 /** Paquetes trasladados de `GameClient` en el sprint S05 (cuerpos sin cambios, ver `tools/audit/s05`). */
 class PanelPackets(private val client: GameClient) {

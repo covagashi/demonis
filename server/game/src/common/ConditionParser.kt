@@ -27,6 +27,17 @@ import quest.QuestStep;
 import java.util.ArrayList;
 import java.util.Locale;
 import org.slf4j.LoggerFactory
+import client.getMetierByID
+import client.getAlignMap
+import client.getGrade
+import client.getItemTemplate
+import client.getMaxPod
+import client.getObjetByPos
+import client.hasItemTemplate
+import client.removeByTemplateID
+import client.getTotalStats
+import client.getQuestPersoByQuest
+import client.getQuestPersoByQuestId
 
 private val log = LoggerFactory.getLogger("common.ConditionParser")
 

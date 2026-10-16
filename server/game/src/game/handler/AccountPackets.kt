@@ -17,6 +17,13 @@ import org.apache.mina.core.session.IoSession
 import org.slf4j.LoggerFactory
 import util.NameGenerator
 import util.lang.Lang
+import client.NerfSpell
+import client.addObjet
+import client.Restat_Stats
+import client.boostStats2
+import client.OnJoinGame
+import client.revive
+import client.changeColor
 
 private val log = LoggerFactory.getLogger("game.handler.AccountPackets")
 

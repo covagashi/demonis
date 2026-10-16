@@ -7,6 +7,7 @@ import fight.spells.Effect
 import java.util.ArrayList
 import java.util.Collections
 import java.util.regex.Pattern
+import client.getTotalStats
 
 /** Parent values from Portal; child effects use the documented semantic complement. */
 object SteamerPortalSpecials {

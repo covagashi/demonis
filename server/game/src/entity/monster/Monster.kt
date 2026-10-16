@@ -24,6 +24,8 @@ import java.util.*
 import java.util.Map.Entry
 import java.util.regex.Pattern
 import org.slf4j.LoggerFactory
+import client.getGrade
+import client.getTotalStats
 
 private val log = LoggerFactory.getLogger("entity.monster.Monster")
 

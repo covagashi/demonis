@@ -1,7 +1,7 @@
 # comprobación	fichero	código sin espacios	veredicto	nota  (sprint S02, T2)
 cast	game/src/client/Account.kt	if((currentPlayer.getExchangeAction().valueasInt)>=0)	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
-cast	game/src/client/Player.kt	if((this.getExchangeAction().valueasInt)!=0){	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
-cast	game/src/client/Player.kt	valcollector=World.world.getCollector((this.getExchangeAction().valueasInt))	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
+cast	game/src/client/PlayerLifecycle.kt	if((this.getExchangeAction().valueasInt)!=0){	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
+cast	game/src/client/PlayerLifecycle.kt	valcollector=World.world.getCollector((this.getExchangeAction().valueasInt))	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
 cast	game/src/common/ConditionParser.kt	valresult=jep.evaluate(node)asDouble	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
 split-vacios	game/src/common/Formulas.kt	"valsplit=date.split(Regex(""\\s""))"	equivalente	Solo se usa split[0].
 cast	game/src/database/statics/data/MountData.kt	"getData(""SELECT*from`world.entity.mounts`WHERE`id`=""+(objasInt)+"";"").use{result->"	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.

@@ -15,6 +15,7 @@ import util.TimerWaiter
 import java.util.ArrayList
 import java.util.concurrent.TimeUnit
 import org.slf4j.LoggerFactory
+import client.addObjet
 
 private val log = LoggerFactory.getLogger("event.type.EventSmiley")
 

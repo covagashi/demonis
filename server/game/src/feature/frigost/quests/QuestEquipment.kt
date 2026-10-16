@@ -4,6 +4,7 @@ import client.Player
 import fight.Fighter
 import `object`.GameObject
 import kernel.Constant
+import client.getObjetByPos
 
 /** Narrow equipment adaptation. Does not añade permanente títulos or alter other objetos. */
 object QuestEquipment {

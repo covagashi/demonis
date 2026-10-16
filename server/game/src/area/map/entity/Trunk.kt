@@ -11,6 +11,8 @@ import `object`.GameObject
 
 import java.util.ArrayList
 import java.util.HashMap
+import client.getSimilarItem
+import client.removeItem
 
 class Trunk(var id: Int, var houseId: Int, var mapId: Short, var cellId: Int) {
 

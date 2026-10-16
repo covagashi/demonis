@@ -10,6 +10,7 @@ package fight.spells
 
 import fight.Fighter
 import feature.modernclass.ModernSpellRegistry
+import client.getValueOfClassObject
 
 class LaunchedSpell(t: Fighter?, SS: SpellGrade, caster: Fighter) {
 

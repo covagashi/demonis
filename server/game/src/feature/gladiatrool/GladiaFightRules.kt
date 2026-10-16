@@ -16,6 +16,7 @@ import fight.spells.*
 import kernel.Constant
 import game.world.World
 import java.util.*
+import client.revive
 
 object GladiaFightRules {
     private val CONTEXTS = Collections.synchronizedMap(WeakHashMap<Fight, Context>())

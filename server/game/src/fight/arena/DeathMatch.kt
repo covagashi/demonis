@@ -7,6 +7,9 @@ import game.world.World
 import `object`.GameObject
 
 import java.util.concurrent.TimeUnit
+import client.teleport
+import client.addObjet
+import client.removeItem
 
 class DeathMatch {
 

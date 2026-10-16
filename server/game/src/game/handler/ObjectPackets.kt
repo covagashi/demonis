@@ -10,6 +10,8 @@ import java.util.*
 import kernel.Constant
 import kernel.Logging
 import org.slf4j.LoggerFactory
+import client.addObjet
+import client.removeItem
 
 private val log = LoggerFactory.getLogger("game.handler.ObjectPackets")
 

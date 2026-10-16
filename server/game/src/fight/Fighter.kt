@@ -33,6 +33,14 @@ import kernel.Constant;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import client.parsecolortomount
+import client.getGrade
+import client.getValueOfClassObject
+import client.getObjetByPos
+import client.getInitiative
+import client.getTotalStats
+import client.refreshStats
+import client.getGMStuffString
 
 class Fighter : Comparable<Fighter> {
     @JvmField var nbrInvoc = 0

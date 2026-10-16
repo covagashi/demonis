@@ -14,6 +14,12 @@ import guild.GuildMember
 import java.util.*
 import kernel.Constant
 import org.slf4j.LoggerFactory
+import client.modifAlignement
+import client.isInAreaNotSubscribe
+import client.teleport
+import client.boostSpell
+import client.hasItemTemplate
+import client.removeByTemplateID
 
 private val log = LoggerFactory.getLogger("game.handler.GuildPackets")
 

@@ -8,6 +8,7 @@ import java.nio.file.*
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.util.concurrent.ConcurrentHashMap
+import client.refreshStats
 
 /** Lee-only protocol. The native jugador fila and existing persistence fences own durable estado. */
 object PrestigeRuntime {

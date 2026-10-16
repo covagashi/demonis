@@ -5,6 +5,8 @@ import fight.Fighter
 import fight.spells.Effect
 import fight.spells.LaunchedSpell
 import java.util.*
+import client.teleport
+import client.getTotalStats
 
 /** Frozen primary numbers and source-defined branches; Retro uses its native damage/movement pipeline. */
 object ForgelancePortalRuntime {

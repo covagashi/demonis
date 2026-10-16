@@ -9,6 +9,7 @@ import game.world.World
 import `object`.GameObject
 
 import java.sql.SQLException
+import client.parseObjetsToDB
 
 class MountData(dataSource: HikariDataSource) : AbstractDAO<Mount>(dataSource) {
 

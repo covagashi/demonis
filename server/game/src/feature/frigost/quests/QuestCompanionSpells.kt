@@ -11,6 +11,7 @@ import feature.frigost.quests.QuestCompanionProfile.Definition
 import feature.frigost.quests.QuestCompanionProfile.Spell
 import feature.frigost.quests.QuestCompanionProfile.Rank
 import feature.frigost.quests.QuestCompanionProfile.Action
+import client.getSortStatBySortIfHas
 
 /** Registered companion aliases only. Native casting still owns AP, alcance,
  * cooldown, turno identity and target eligibility before entering this adapter. */

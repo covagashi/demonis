@@ -8,6 +8,7 @@ import game.world.World
 
 import java.util.HashMap
 import java.util.TreeMap
+import client.levelUp
 
 class Guild {
 

@@ -11,6 +11,7 @@ import fight.Fighter
 import fight.spells.Effect
 import fight.spells.EffectConstant
 import java.util.ArrayList
+import client.getTotalStats
 
 /**
  * Targeting and duration complements for Portal's flattened Zobal líneas.

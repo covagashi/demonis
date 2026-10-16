@@ -19,6 +19,8 @@ import fight.spells.EffectConstant
 
 import java.util.ArrayList
 import java.util.Collections
+import client.teleport
+import client.getTotalStats
 
 object HuppermageRuntimeCatalog {
     private val FIRE = DofusDbFallbackCatalog.HUPPER_FIRE_STATE

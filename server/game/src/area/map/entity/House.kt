@@ -15,6 +15,7 @@ import kernel.Constant
 
 import java.util.ArrayList
 import java.util.TreeMap
+import client.teleport
 
 class House(val id: Int, val mapId: Short, val cellId: Int, val houseMapId: Int, val houseCellId: Int, houseMaps: String, val saleBase: Long) {
 

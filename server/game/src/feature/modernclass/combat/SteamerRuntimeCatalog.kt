@@ -20,6 +20,7 @@ import fight.spells.EffectConstant
 import fight.spells.LaunchedSpell
 
 import java.util.ArrayList
+import client.getTotalStats
 
 object SteamerRuntimeCatalog {
     const val LONGUE_VUE = 23026

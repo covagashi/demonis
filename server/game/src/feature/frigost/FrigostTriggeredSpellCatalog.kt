@@ -3,6 +3,7 @@ package feature.frigost
 import java.util.ArrayList
 import java.util.Collections
 import java.util.HashMap
+import client.getGrade
 
 object FrigostTriggeredSpellCatalog {
 

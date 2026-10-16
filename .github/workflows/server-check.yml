@@ -49,9 +49,10 @@ jobs:
       - name: ratchet de logging (println, printStackTrace, java.util.logging, internal)
         run: tools/logging-ratchet.sh
 
-      - name: auditorías S02 y S05 (literales, trampas, cuerpos trasladados)
+      - name: auditorías S02, S05 y S05b (literales, trampas, cuerpos trasladados)
         run: |
           python3 tools/audit/literal-diff.py --report build/s02-literales.md
           python3 tools/audit/traps.py --report build/s02-trampas.md
           python3 tools/audit/lambda-blocks.py
           python3 tools/audit/s05/moved-bodies.py
+          python3 tools/audit/s05b/moved-bodies.py

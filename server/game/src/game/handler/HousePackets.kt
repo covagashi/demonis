@@ -9,6 +9,7 @@ import game.action.ExchangeAction
 import game.world.World
 import java.util.*
 import org.slf4j.LoggerFactory
+import client.boostStatFixedCount
 
 private val log = LoggerFactory.getLogger("game.handler.HousePackets")
 

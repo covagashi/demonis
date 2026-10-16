@@ -13,6 +13,8 @@ import `object`.ObjectTemplate
 import org.apache.commons.lang3.ArrayUtils
 import util.RandomStats
 import java.util.*
+import client.teleport
+import client.learnSpell
 
 object Constant {
     //DEBUG

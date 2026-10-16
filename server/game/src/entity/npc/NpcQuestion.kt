@@ -10,6 +10,13 @@ import other.Action
 import other.Dopeul
 import quest.Quest
 import org.slf4j.LoggerFactory
+import client.getMetierByID
+import client.getCAC
+import client.getItemTemplate
+import client.getObjetByPos
+import client.hasItemTemplate
+import client.getStringVar
+import client.getQuestPersoByQuest
 
 private val log = LoggerFactory.getLogger("entity.npc.NpcQuestion")
 

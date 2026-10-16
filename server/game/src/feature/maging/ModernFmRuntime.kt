@@ -15,6 +15,11 @@ import java.util.concurrent.*
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import com.fasterxml.jackson.databind.ObjectMapper
+import client.getMetierBySkill
+import client.parseJobData
+import client.addObjet
+import client.parseObjetsToDB
+import client.addXp
 
 /** Connection/exchange-bound attempts. Native RNG and validación are reused without native repeat temporizadores. */
 object ModernFmRuntime {

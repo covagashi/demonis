@@ -7,6 +7,12 @@ import game.action.ExchangeAction
 import game.world.World
 import java.util.*
 import org.slf4j.LoggerFactory
+import client.boostSpell
+import client.downgradeSpell
+import client.forgetSpell
+import client.getSortStatBySortIfHas
+import client.remove_SpellPlace
+import client.set_SpellPlace
 
 private val log = LoggerFactory.getLogger("game.handler.SpellPackets")
 

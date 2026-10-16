@@ -12,6 +12,9 @@ import `object`.GameObject
 
 import java.util.HashMap
 import org.slf4j.LoggerFactory
+import client.isInPrison
+import client.addObjet
+import client.getSimilarItem
 
 private val log = LoggerFactory.getLogger("entity.Collector")
 

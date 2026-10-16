@@ -9,6 +9,7 @@ import java.nio.file.*
 import java.nio.charset.StandardCharsets
 import java.util.*
 import org.slf4j.LoggerFactory
+import client.getGrade
 
 private val log = LoggerFactory.getLogger("feature.hdv.AutoHdvRules")
 

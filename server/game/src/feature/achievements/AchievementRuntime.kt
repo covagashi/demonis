@@ -20,6 +20,7 @@ import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import feature.achievements.AchievementCatalog.*
 import feature.achievements.AchievementEngine.*
+import client.addXp
 
 /** Small server adapter. No hechizo, drop, movement, HE or misión rules are rewritten. */
 object AchievementRuntime {

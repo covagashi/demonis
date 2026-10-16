@@ -5,6 +5,7 @@ import fight.Fighter
 import fight.spells.Effect
 import common.PathFinding
 import java.util.*
+import client.teleport
 
 /** Frozen primary numbers and complete targeting/movement complements. */
 object HuppermagePortalEffects {

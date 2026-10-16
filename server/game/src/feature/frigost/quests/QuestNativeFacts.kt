@@ -4,6 +4,7 @@ import client.Player
 import `object`.GameObject
 import quest.*
 import java.util.*
+import client.getQuestPersoByQuest
 
 /** Authoritative native facts. Unknown mappings are rejected, including negations. */
 class QuestNativeFacts(private val player: Player, private val catalog: QuestCatalog, private val states: Map<Int, QuestFlow.State>) : QuestFlow.Actor {

@@ -5,6 +5,11 @@ import common.SocketManager
 import game.GameClient
 import java.util.*
 import org.slf4j.LoggerFactory
+import client.Zaapi_close
+import client.Zaapi_use
+import client.stopZaaping
+import client.usePrisme
+import client.useZaap
 
 private val log = LoggerFactory.getLogger("game.handler.WaypointPackets")
 

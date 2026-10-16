@@ -5,6 +5,8 @@ import fight.spells.SpellGrade
 import fight.spells.EffectConstant
 import common.Formulas
 import client.Player
+import client.getValueOfClassObject
+import client.getTotalStats
 
 /** Percentage critical system scoped to the frozen modern aliases, never Retro armas/hechizos. */
 object ModernCriticalPolicy {

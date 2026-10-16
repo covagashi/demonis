@@ -12,6 +12,12 @@ import game.world.World
 import java.util.*
 import kernel.Constant
 import kernel.Logging
+import client.isInAreaNotSubscribe
+import client.isInPrison
+import client.teleport
+import client.teleportWithFollowers
+import client.getObjetByPos
+import client.useSmiley
 
 /** Paquetes trasladados de `GameClient` en el sprint S05 (cuerpos sin cambios, ver `tools/audit/s05`). */
 class BasicsPackets(private val client: GameClient) {

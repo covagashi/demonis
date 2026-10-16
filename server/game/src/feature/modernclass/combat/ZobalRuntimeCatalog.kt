@@ -27,6 +27,9 @@ import java.util.ArrayList
 import java.util.Collections
 import java.util.HashMap
 import java.util.WeakHashMap
+import client.getSortStatBySortIfHas
+import client.getTotalStats
+import client.getTotalStatsWithoutFightBuffs
 
 object ZobalRuntimeCatalog {
     const val BRINCADEIRA = 22001

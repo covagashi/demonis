@@ -9,6 +9,10 @@ import java.util.*
 import java.util.concurrent.TimeUnit
 import org.slf4j.LoggerFactory
 import util.TimerWaiter
+import client.getGrade
+import client.isInPrison
+import client.parsePrisme
+import client.teleport
 
 private val log = LoggerFactory.getLogger("game.handler.ConquestPackets")
 

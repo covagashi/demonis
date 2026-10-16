@@ -27,6 +27,30 @@ import `object`.entity.Fragment
 import `object`.entity.SoulStone
 import other.Action
 import org.slf4j.LoggerFactory
+import client.toogleOnMount
+import client.getMetierByID
+import client.learnJob
+import client.teleport
+import client.verifAndAddZaap
+import client.warpToSavePos
+import client.getSortStatBySortIfHas
+import client.learnSpell
+import client.unlearnSpell
+import client.addObject
+import client.addObjet
+import client.addObjetSimiler
+import client.getObjetByPos
+import client.hasItemTemplate
+import client.removeItem
+import client.addXp
+import client.boostStat
+import client.setBenediction
+import client.setCandy
+import client.setMalediction
+import client.setMascotte
+import client.setRoleplayBuff
+import client.addStaticEmote
+import client.setAllTitle
 
 private val log = LoggerFactory.getLogger("ObjectAction")
 

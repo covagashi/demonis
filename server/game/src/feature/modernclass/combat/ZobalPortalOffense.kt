@@ -7,6 +7,7 @@ import fight.Fighter
 import fight.spells.Effect
 import feature.modernclass.ModernClassEffectRegistry
 import java.util.ArrayList
+import client.teleport
 
 /** Structured complements, never numeric valores from the obsoleto Zobal catálogo. */
 object ZobalPortalOffense {

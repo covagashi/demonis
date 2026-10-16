@@ -46,6 +46,47 @@ import java.util.ArrayList
 import java.util.HashMap
 import java.util.concurrent.TimeUnit
 import org.slf4j.LoggerFactory
+import client.openBank
+import client.getMetierByID
+import client.learnJob
+import client.leaveEnnemyFaction
+import client.leaveEnnemyFactionAndPay
+import client.modifAlignement
+import client.isInPrison
+import client.teleport
+import client.teleportLaby
+import client.verifAndAddZaap
+import client.warpToSavePos
+import client.addSpellPoint
+import client.getSortStatBySortIfHas
+import client.learnSpell
+import client.removeSpellEffectofObject
+import client.unlearnSpell
+import client.generateStatsTonique
+import client.setFullMorph
+import client.setToniqueEquilibrage
+import client.unsetFullMorph
+import client.addObjet
+import client.addObjetSimiler
+import client.deleteItem
+import client.getItemTemplate
+import client.getNbItemTemplate
+import client.getObjetByPos
+import client.getSimilarItem
+import client.hasItemTemplate
+import client.hasItemType
+import client.removeByTemplateID
+import client.removeItem
+import client.addXp
+import client.setBenediction
+import client.setMalediction
+import client.setMascotte
+import client.setFuneral
+import client.addStaticEmote
+import client.Divorce
+import client.getQuestPersoByQuest
+import client.getQuestPersoByQuestId
+import client.setAllTitle
 
 private val log = LoggerFactory.getLogger("other.Action")
 

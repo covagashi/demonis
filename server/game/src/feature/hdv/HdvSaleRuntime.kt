@@ -14,6 +14,7 @@ import java.util.*
 import java.util.concurrent.*
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
+import client.parseObjetsToDB
 
 /** HDV-only orchestration; native prices, stacking predicate and packets retained. */
 object HdvSaleRuntime {

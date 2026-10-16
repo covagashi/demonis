@@ -15,6 +15,7 @@ import common.*
 import area.map.GameCase
 import game.world.World
 import fight.traps.Trap
+import client.getTotalStats
 
 class GladiaEffect(effect: Int, spell: Int, private val rank: Int, private val first: Int, private val second: Int, private val third: Int, private val area: String, private val chance: Int, private val turn2: Int, critical: Boolean, jet: String, targets: Int, private val condition: String, private val dispellable: Boolean) :
     Effect(effect, spell, rank, first, second, third, area, chance, turn2, critical, jet, targets, -1, -1) {

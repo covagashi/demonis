@@ -8,6 +8,10 @@ import entity.npc.Npc
 import game.world.World
 
 import java.util.HashMap
+import client.teleport
+import client.learnSpell
+import client.setSpellsPlace
+import client.unlearnSpell
 
 class Start(player: Player) {
 

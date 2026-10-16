@@ -210,7 +210,7 @@
     <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (seq == s.seq) { val replay = s.reply; if (replay != null) SocketManager.send(p, replay); return }</ID>
     <ID>EmptyElseBlock:ModernFmRuntime.kt$ModernFmRuntime$if (stage.xp &gt; 0) { stage.job!!.addXp(p, stage.xp); SocketManager.GAME_SEND_JX_PACKET(p, ArrayList(Collections.singleton(stage.job!!))) }</ID>
     <ID>EmptyElseBlock:Monster.kt$Monster${ }</ID>
-    <ID>EmptyElseBlock:Player.kt$Player$if (grade==null) throw IllegalStateException("Kit Gladiatrool no cargado")</ID>
+    <ID>EmptyElseBlock:PlayerMorph.kt$if (grade==null) throw IllegalStateException("Kit Gladiatrool no cargado")</ID>
     <ID>EmptyElseBlock:QuestCatalog.kt$QuestCatalog$if (!steps.add(step.id)) throw IllegalArgumentException("Duplicate stage ID")</ID>
     <ID>EmptyElseBlock:QuestCatalog.kt$QuestCatalog$if (enemy.monster &lt;= 0 || enemy.level &lt;= 0 || enemy.quantity &lt; 1 || enemy.quantity &gt; 8 || !monsters.add(enemy.monster)) throw IllegalArgumentException("Invalid mapped enemy")</ID>
     <ID>EmptyElseBlock:QuestCatalog.kt$QuestCatalog.Companion$if (id == null || id &lt;= 0) throw IllegalStateException("Reference ID has no approved mapping")</ID>
@@ -322,7 +322,8 @@
     <ID>EmptyIfBlock:Monster.kt$Monster${}</ID>
     <ID>EmptyIfBlock:Mount.kt$Mount${ }</ID>
     <ID>EmptyIfBlock:NpcTemplate.kt$NpcTemplate${ }</ID>
-    <ID>EmptyIfBlock:Player.kt$Player${}</ID>
+    <ID>EmptyIfBlock:PlayerLook.kt${}</ID>
+    <ID>EmptyIfBlock:PlayerMorph.kt${}</ID>
     <ID>EmptyIfBlock:Stats.kt$Stats${ }</ID>
     <ID>EmptySecondaryConstructor:Monster.kt$Monster.MobGroup${}</ID>
     <ID>EmptySecondaryConstructor:Player.kt$Player${}</ID>
@@ -335,8 +336,8 @@
     <ID>ForbiddenComment:HouseManager.kt$HouseManager$//FIXME: cambio the paquete (Im)</ID>
     <ID>ForbiddenComment:JobAction.kt$JobAction$//FIXME: no e recrée un objeto para el empiler después</ID>
     <ID>ForbiddenComment:Monster.kt$Monster$//TODO: Quitar todas los errores</ID>
-    <ID>ForbiddenComment:Player.kt$Player$//FIXME:?</ID>
-    <ID>ForbiddenComment:Player.kt$Player$//TODO: Elimina se te función.</ID>
+    <ID>ForbiddenComment:PlayerInventory.kt$//TODO: Elimina se te función.</ID>
+    <ID>ForbiddenComment:PlayerPackets.kt$//FIXME:?</ID>
     <ID>ForbiddenComment:SocketManager.kt$SocketManager.Companion$//TODO: Abono Osef en Privado, pero se puede poner el VIP TIME a la posición</ID>
     <ID>FunctionOnlyReturningConstant:EliotropeRuntimeCatalog.kt$EliotropeRuntimeCatalog$@JvmStatic fun guardedCount(): Int</ID>
     <ID>FunctionOnlyReturningConstant:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$@JvmStatic fun guardedCount(): Int</ID>
@@ -420,6 +421,12 @@
     <ID>LoopWithTooManyJumpStatements:PlayerExchange.kt$PlayerExchange.NpcExchange$for</ID>
     <ID>LoopWithTooManyJumpStatements:PlayerExchange.kt$PlayerExchange.NpcExchangePets$for</ID>
     <ID>LoopWithTooManyJumpStatements:PlayerExchange.kt$PlayerExchange.NpcExchangeSellItem$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerInventory.kt$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerJobs.kt$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerLifecycle.kt$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerMount.kt$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerSpells.kt$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PlayerTravel.kt$for</ID>
     <ID>LoopWithTooManyJumpStatements:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$for</ID>
     <ID>LoopWithTooManyJumpStatements:Quest.kt$Quest$for</ID>
     <ID>LoopWithTooManyJumpStatements:QuestCompanionSpells.kt$QuestCompanionSpells$for</ID>
@@ -462,7 +469,7 @@
     <ID>MemberNameEqualsClassName:NameGenerator.kt$NameGenerator.Companion$@JvmField var nameGenerator = NameGenerator("names.txt")</ID>
     <ID>MemberNameEqualsClassName:World.kt$World.Companion$@JvmField val world = World()</ID>
     <ID>NewLineAtEndOfFile:JobConstant.kt$job.JobConstant.kt</ID>
-    <ID>PrintStackTrace:Player.kt$Player$e</ID>
+    <ID>PrintStackTrace:PlayerTravel.kt$e</ID>
     <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_AIR, *EFFECTS_ATTAK_EAU)</ID>
     <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_DAMMAGE, *EFFECTS_ATTAK_NOELEM)</ID>
     <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_MAGICAL, *EFFECTS_ATTAK_PHYSICAL)</ID>
@@ -473,7 +480,7 @@
     <ID>SpreadOperator:HdvSaleStore.kt$HdvSaleStore$(*r.getString(2).javaSplit("|").toTypedArray())</ID>
     <ID>SpreadOperator:HdvSaleStore.kt$HdvSaleStore$(p, *args)</ID>
     <ID>SpreadOperator:HdvSaleStore.kt$HdvSaleStore$(p, *fields)</ID>
-    <ID>SpreadOperator:Player.kt$Player$(*java.util.regex.Pattern.compile(";").split(data))</ID>
+    <ID>SpreadOperator:PlayerJobs.kt$(*java.util.regex.Pattern.compile(";").split(data))</ID>
     <ID>SwallowedException:Account.kt$Account$e2: Exception</ID>
     <ID>SwallowedException:AchievementPresentation.kt$AchievementPresentation$e: Exception</ID>
     <ID>SwallowedException:Action.kt$Action$e: Exception</ID>
@@ -519,8 +526,8 @@
     <ID>SwallowedException:ObjectTemplate.kt$ObjectTemplate$e: Exception</ID>
     <ID>SwallowedException:PanelPackets.kt$PanelPackets$e: Exception</ID>
     <ID>SwallowedException:PetEntry.kt$PetEntry$e: Exception</ID>
-    <ID>SwallowedException:Player.kt$Player$e: Exception</ID>
     <ID>SwallowedException:PlayerExchange.kt$PlayerExchange.NpcExchangeSellItem.Companion$overflow: ArithmeticException</ID>
+    <ID>SwallowedException:PlayerSpells.kt$e: Exception</ID>
     <ID>SwallowedException:PubData.kt$PubData$e: Exception</ID>
     <ID>SwallowedException:QuestNativeBridge.kt$QuestNativeBridge$delivery: RuntimeException</ID>
     <ID>SwallowedException:QuestSouls.kt$QuestSouls$unsupported: IllegalArgumentException</ID>
@@ -585,7 +592,7 @@
     <ID>ThrowsCount:MountData.kt$MountData$fun transferCertificateToStableSafe(mount: Mount?, player: Player?, certificate: GameObject?): Boolean</ID>
     <ID>ThrowsCount:NameGenerator.kt$NameGenerator$fun compose(syls: Int): String</ID>
     <ID>ThrowsCount:OuginakRuntimeData.kt$OuginakRuntimeData$private fun validate()</ID>
-    <ID>ThrowsCount:Player.kt$Player$@Synchronized fun applyGladia(run: feature.gladiatrool.GladiaState.Run, arena: Stats)</ID>
+    <ID>ThrowsCount:PlayerMorph.kt$fun Player.applyGladia(run: feature.gladiatrool.GladiaState.Run, arena: Stats)</ID>
     <ID>ThrowsCount:PortalRuntimeData.kt$PortalRuntimeData$private fun validate()</ID>
     <ID>ThrowsCount:PrestigePolicy.kt$PrestigePolicy.Config$fun validate()</ID>
     <ID>ThrowsCount:QuestAllies.kt$QuestAllies$private fun grade(a: QuestCatalog.Support): Monster.MobGrade</ID>
@@ -744,7 +751,14 @@
     <ID>TooGenericExceptionCaught:PathFinding.kt$PathFinding.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PetEntry.kt$PetEntry$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Player.kt$Player$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlayerAlignment.kt$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PlayerExchange.kt$PlayerExchange$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlayerJobs.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlayerMorph.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlayerPackets.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlayerSpells.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlayerStats.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlayerTravel.kt$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PrestigeRuntime.kt$PrestigeRuntime$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PubData.kt$PubData$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Quest.kt$Quest$e: Exception</ID>
@@ -844,8 +858,8 @@
     <ID>UnusedParameter:PathFinding.kt$PathFinding.Companion$map: GameMap</ID>
     <ID>UnusedParameter:PathFinding.kt$PathFinding.Companion$nearest: Fighter</ID>
     <ID>UnusedParameter:PetEntry.kt$PetEntry$min: Int</ID>
-    <ID>UnusedParameter:Player.kt$Player$addXp: Boolean</ID>
     <ID>UnusedParameter:Player.kt$Player$m: Int</ID>
+    <ID>UnusedParameter:PlayerStats.kt$addXp: Boolean</ID>
     <ID>UnusedParameter:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$effects: List&lt;String&gt;</ID>
     <ID>UnusedParameter:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$target: Fighter?</ID>
     <ID>UnusedParameter:QuestAllies.kt$QuestAllies$caster: Fighter</ID>
@@ -964,7 +978,8 @@
     <ID>UnusedPrivateProperty:Player.kt$Player$private var _bendHechizo = 0</ID>
     <ID>UnusedPrivateProperty:Player.kt$Player$private var _bendModif = 0</ID>
     <ID>UnusedPrivateProperty:Player.kt$Player$private var maitre = false</ID>
-    <ID>UnusedPrivateProperty:Player.kt$Player$var titres = World.world.getTitres()</ID>
+    <ID>UnusedPrivateProperty:PlayerSocial.kt$var titres = World.world.getTitres()</ID>
+    <ID>UnusedPrivateProperty:PlayerSpells.kt$val template = obj!!.getTemplate().getId()</ID>
     <ID>UnusedPrivateProperty:PortalMechanicStateManager.kt$PortalMechanicStateManager$i</ID>
     <ID>UnusedPrivateProperty:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$i</ID>
     <ID>UnusedPrivateProperty:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$val parent = PortalRuntimeData.rank(27006, pending.grade) ?: return</ID>
@@ -1190,13 +1205,13 @@
     <ID>UseCheckOrError:ModernSpellSourceCatalog.kt$ModernSpellSourceCatalog$throw IllegalStateException("El catálogo fuente moderno contiene una definición nula.")</ID>
     <ID>UseCheckOrError:ModernSpellSourceData.kt$ModernSpellSourceData$throw IllegalStateException("Lectura SQL del catálogo fuente moderno imposible.")</ID>
     <ID>UseCheckOrError:OuginakRuntimeData.kt$OuginakRuntimeData$throw IllegalStateException("Catálogo Ouginak inválido.")</ID>
-    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("El puente legacy moderno debe inicializarse antes de la carga de los hechizos de personaje.")</ID>
-    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Kit Gladiatrool incomplet")</ID>
-    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Kit Gladiatrool no cargado")</ID>
-    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("La sustitución de apariencia está reservada a los proxies de invocación controlada")</ID>
-    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Sobrecapa Gladiatrool inválida")</ID>
-    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Transformación o combate ya activo")</ID>
-    <ID>UseCheckOrError:Player.kt$Player$throw IllegalStateException("Transformation native incompatible")</ID>
+    <ID>UseCheckOrError:PlayerMorph.kt$throw IllegalStateException("Kit Gladiatrool incomplet")</ID>
+    <ID>UseCheckOrError:PlayerMorph.kt$throw IllegalStateException("Kit Gladiatrool no cargado")</ID>
+    <ID>UseCheckOrError:PlayerMorph.kt$throw IllegalStateException("La sustitución de apariencia está reservada a los proxies de invocación controlada")</ID>
+    <ID>UseCheckOrError:PlayerMorph.kt$throw IllegalStateException("Sobrecapa Gladiatrool inválida")</ID>
+    <ID>UseCheckOrError:PlayerMorph.kt$throw IllegalStateException("Transformación o combate ya activo")</ID>
+    <ID>UseCheckOrError:PlayerMorph.kt$throw IllegalStateException("Transformation native incompatible")</ID>
+    <ID>UseCheckOrError:PlayerSpells.kt$throw IllegalStateException("El puente legacy moderno debe inicializarse antes de la carga de los hechizos de personaje.")</ID>
     <ID>UseCheckOrError:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$throw IllegalStateException("Aucun rang pour la coque Demonis 440.")</ID>
     <ID>UseCheckOrError:PortalModernRuntimeCatalog.kt$PortalModernRuntimeCatalog$throw IllegalStateException("Template de coque Demonis 440 absent.")</ID>
     <ID>UseCheckOrError:PrestigeRuntime.kt$PrestigeRuntime$throw IllegalStateException("Native XP reference changed; Prestige requires an audited migration")</ID>

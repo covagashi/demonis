@@ -4,6 +4,7 @@ import client.Player
 import common.SocketManager
 import game.world.World
 import java.util.WeakHashMap
+import client.getNumbEquipedItemOfPanoplie
 
 /** Lee-only, authenticated objeto-set inspection. No equipment or persistence writes.  */
 object ItemSetPreview {

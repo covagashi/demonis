@@ -26,6 +26,7 @@ import java.util.ArrayList
 import java.util.HashSet
 import java.util.Random
 import org.slf4j.LoggerFactory
+import client.addXp
 
 private val log = LoggerFactory.getLogger("feature.hdv.AutoHdvManager")
 

@@ -6,6 +6,8 @@ import fight.Fight
 import fight.Fighter
 import com.fasterxml.jackson.databind.ObjectMapper
 import java.util.*
+import client.getMaxPod
+import client.getPodUsed
 
 /** Own authenticated sesión only. Never reads another cuenta by a supplied id. */
 object HeroTeamProtocol {

@@ -4,6 +4,7 @@ import client.Player
 import common.Formulas
 import common.SocketManager
 import game.world.World
+import client.addObjet
 
 object Noel {
 

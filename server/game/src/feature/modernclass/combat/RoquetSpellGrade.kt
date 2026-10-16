@@ -10,6 +10,7 @@ import fight.spells.Spell
 import fight.spells.SpellGrade
 import game.world.World
 import java.util.ArrayList
+import client.getSortStatBySortIfHas
 
 /** Accrocs, Dofus 2.68 hechizo 13752 / niveles 42588..42590, Roquet 5865 only.
  * Technical invocación hechizo, not a 23rd class hechizo and never persisted to a personaje.

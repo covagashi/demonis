@@ -7,6 +7,9 @@ import common.SocketManager
 import game.action.GameAction
 import game.world.World
 import `object`.ObjectTemplate
+import client.getMetierByID
+import client.getMetierBySkill
+import client.learnJob
 
 /** Audited 1.8.52 catálogo: playable oficios with native skills and cliente icons.  */
 object DemonisJobs {

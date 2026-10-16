@@ -17,6 +17,7 @@ import fight.Fight
 import fight.Fighter
 import fight.spells.EffectConstant
 import fight.spells.LaunchedSpell
+import client.teleport
 
 object OuginakRuntimeCatalog {
     const val BUSINESS_ROQUET = "OUGINAK_ROQUET_R147"

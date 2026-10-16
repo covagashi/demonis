@@ -11,6 +11,7 @@ import other.QuickSets
 import java.util.*
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
+import client.teleport
 
 /** Explicit own-socket operations. A maestro capability AND the target's authenticated
  * socket are required; IP alone never grants authority. No durable action replay. */

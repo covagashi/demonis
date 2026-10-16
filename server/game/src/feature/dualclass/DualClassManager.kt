@@ -18,6 +18,9 @@ import feature.modernclass.ModernSpellRegistry
 
 import java.util.HashMap
 import java.util.HashSet
+import client.getSortStatBySortIfHas
+import client.learnSpell
+import client.removeSpellsAndRefund
 
 class DualClassManager private constructor() {
 

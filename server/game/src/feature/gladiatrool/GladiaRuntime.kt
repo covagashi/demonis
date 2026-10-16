@@ -20,6 +20,15 @@ import java.util.concurrent.ConcurrentHashMap
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import feature.gladiatrool.GladiaState.*
+import client.getGrade
+import client.teleport
+import client.applyGladia
+import client.restoreGladia
+import client.snapshotGladia
+import client.addObject
+import client.getItemTemplate
+import client.getObjetByPos
+import client.parseObjetsToDB
 
 class GladiaRuntime private constructor(private val store: GladiaStore, policy: GladiaPolicy, private val spells: GladiaSpells, private val weapons: GladiaWeapons, outcomes: GladiaOutcomes) {
     private val engine: GladiaEngine = GladiaEngine(policy, GladiaShop(policy))

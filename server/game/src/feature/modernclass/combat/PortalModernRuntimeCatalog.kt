@@ -27,6 +27,10 @@ import game.world.World
 import java.util.ArrayList
 import java.util.HashSet
 import java.util.regex.Pattern
+import client.getGrade
+import client.getSortStatBySortIfHas
+import client.modifStatByInvocator
+import client.getTotalStats
 
 object PortalModernRuntimeCatalog {
     private const val SHELL_TEMPLATE_ID = 440

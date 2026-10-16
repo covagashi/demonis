@@ -17,6 +17,8 @@ import org.apache.commons.lang3.ArrayUtils
 import org.apache.commons.lang3.StringUtils
 import other.Dopeul
 import org.slf4j.LoggerFactory
+import client.getObjetByPos
+import client.removeItem
 
 private val log = LoggerFactory.getLogger("ObjectTemplate")
 

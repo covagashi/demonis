@@ -5,6 +5,7 @@ import kernel.Constant
 import org.apache.commons.lang3.ArrayUtils
 
 import java.util.Random
+import client.getGrade
 
 object Hotomani {
 

@@ -4,6 +4,7 @@ import java.util.*
 import client.Player
 import `object`.GameObject
 import feature.frigost.quests.QuestTransactionStore.*
+import client.getObjetByPos
 
 /** Cosmetic drinks never rewrite the personaje's base appearance or reemplaza a curse. */
 object QuestCosmetics {

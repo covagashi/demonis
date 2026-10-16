@@ -6,6 +6,7 @@ import common.SocketManager
 import game.GameClient
 import game.world.World
 import java.util.*
+import client.meetWife
 
 /** Paquetes trasladados de `GameClient` en el sprint S05 (cuerpos sin cambios, ver `tools/audit/s05`). */
 class FriendPackets(private val client: GameClient) {

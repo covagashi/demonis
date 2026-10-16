@@ -13,6 +13,7 @@ import entity.monster.Monster
 import fight.spells.*
 import java.nio.file.*
 import java.util.*
+import client.getGrade
 
 class GladiaSummons {
     private val definitions = LinkedHashMap<Int, JsonNode>()

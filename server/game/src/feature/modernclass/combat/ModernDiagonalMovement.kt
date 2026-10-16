@@ -6,6 +6,7 @@ import fight.Fight
 import fight.Fighter
 import fight.traps.Trap
 import common.PathFinding
+import client.getTotalStats
 
 /** Missing diagonal primitive; orthogonal and ordinary Retro movement stay native. */
 object ModernDiagonalMovement {
