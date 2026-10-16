@@ -104,7 +104,7 @@ def main() -> int:
     totals = Counter()
     for mod, rel, j, k in ac.pairs():
         jsrc = j.read_text(encoding="utf-8", errors="replace")
-        ksrc = k.read_text(encoding="utf-8", errors="replace")
+        ksrc = ac.kotlin_source(mod, rel, k)
         only_j, only_k, jlines, nj, nk = diff_pair(jsrc, ksrc)
         totals["literales_java"] += nj
         totals["literales_kotlin"] += nk

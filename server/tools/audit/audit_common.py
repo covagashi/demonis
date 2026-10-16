@@ -70,6 +70,21 @@ def pairs():
     return out
 
 
+# Clases Java que S05 partió en varios ficheros Kotlin: el lado Kotlin es la suma.
+SPLITS = {
+    ("game", "game/GameClient"): ["game/handler"],
+}
+
+
+def kotlin_source(mod: str, rel: str, k: Path) -> str:
+    """Fuente Kotlin de un par; si la clase se partió (S05), concatena sus trozos."""
+    src = k.read_text(encoding="utf-8", errors="replace")
+    for d in SPLITS.get((mod, rel), []):
+        for p in sorted((KOTLIN_ROOTS[mod] / d).glob("*.kt")):
+            src += "\n" + p.read_text(encoding="utf-8", errors="replace")
+    return src
+
+
 _ESC = {"n": "\n", "t": "\t", "r": "\r", "b": "\b", "f": "\f", "0": "\0",
         "'": "'", '"': '"', "\\": "\\", "$": "$", "s": " "}
 

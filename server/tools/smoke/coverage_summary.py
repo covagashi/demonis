@@ -13,7 +13,8 @@ from pathlib import Path
 
 # (fila del informe, predicado sobre paquete y clase JaCoCo)
 ROWS = [
-    ("game.GameClient", lambda p, c: p == "game" and c.split(".")[0] == "GameClient"),
+    # S05 parte GameClient en game.handler.*: la fila suma las dos cosas para seguir comparable.
+    ("game.GameClient", lambda p, c: (p == "game" and c.split(".")[0] == "GameClient") or p == "game.handler"),
     ("fight.Fight", lambda p, c: p == "fight" and c.split(".")[0] == "Fight"),
     ("fight.Fighter", lambda p, c: p == "fight" and c.split(".")[0] == "Fighter"),
     ("client.Player", lambda p, c: p == "client" and c.split(".")[0] == "Player"),
@@ -42,7 +43,7 @@ def worst_methods(xml_path, classes=("game/GameClient", "fight/Fight", "client/P
     import xml.etree.ElementTree as ET
     tree = ET.parse(xml_path)
     for cls in tree.iter("class"):
-        if cls.get("name") not in classes:
+        if cls.get("name") not in classes and not cls.get("name").startswith("game/handler/"):
             continue
         rows = []
         for m in cls.iter("method"):

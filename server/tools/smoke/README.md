@@ -6,7 +6,7 @@ Dofus 1.39.8 wire protocol end-to-end without a Flash client.
 ## Suite Demonis (servidor Kotlin)
 
 `run_all_demonis.sh` corre los smokes `demonis_*` contra el Docker de `server/` (ver la cabecera
-del script). Los del sprint S04b se preparan solos con comandos de administración (paquete `BA`,
+del script). Los de los sprints S04b y S05 se preparan solos con comandos de administración (paquete `BA`,
 helper `admin` de `dofus_proto.py`) y no dependen de la posición de Mully:
 
 | Smoke | Qué fija |
@@ -19,6 +19,8 @@ helper `admin` de `dofus_proto.py`) y no dependen de la posición de Mully:
 | `demonis_fight_lose_smoke.py` | Derrota a vida mínima: `GE` perdedor, pérdida de energía y reaparición |
 | `demonis_fight_team_smoke.py` | Ougi se une al combate de Mully (`GA903`, `Fight.joinFight`); `GE` con los dos ganadores |
 | `demonis_dungeon_smoke.py` | Sala 1 del Donjon des Tofus (8 Tofus) y paso a la sala 2 por la acción de fin de combate |
+| `demonis_chat_smoke.py` | (S05) Chat: canal general, antiflood, comando `.`, privado entre Mully y Ougi, ausente, canal de administradores |
+| `demonis_shop_smoke.py` | (S05) Tienda del PNJ 59 en el mapa 898: comprar, objeto no vendido, vender, vender de más, cerrar |
 
 `smoke_fight.py` tiene el bucle de combate común (Cra con Flecha Mágica), la salida de un combate
 anterior a medias y la fixture `ensure_alive` (cada derrota cuesta energía y sin energía no se

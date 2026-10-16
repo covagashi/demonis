@@ -152,6 +152,8 @@
     <ID>EmptyElseBlock:Action.kt$Action$if(obj != null) player.removeItem(obj.getGuid(), player.getNbItemTemplate(10085), true, true)</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if(player.restriction!!.aggros.containsKey(victime.getAccount().currentIp)) continue</ID>
     <ID>EmptyElseBlock:Action.kt$Action$if(slave != null &amp;&amp; slave.usesHeroWorldFollowing())continue</ID>
+    <ID>EmptyElseBlock:DemonisPackets.kt$DemonisPackets$if(heroQuestClient)feature.heroes.HeroQuestSync.replay(this.player!!,packet)</ID>
+    <ID>EmptyElseBlock:DemonisPackets.kt$DemonisPackets$if(heroQuestClient)feature.heroes.HeroTeamProtocol.receive(this.player!!,packet)</ID>
     <ID>EmptyElseBlock:Fight.kt$Fight$if (drops.length &gt; 0) drops += ","</ID>
     <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime$if (c == null) throw IllegalStateException("Confirmed quest states not initialized")</ID>
     <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (!m.isDead() || m.hasLeft()) return</ID>
@@ -174,8 +176,6 @@
     <ID>EmptyElseBlock:GameCase.kt$GameCase${}</ID>
     <ID>EmptyElseBlock:GameClient.kt$GameClient$if(!allowed||expected.put(pos,id)!=null)throw IllegalArgumentException()</ID>
     <ID>EmptyElseBlock:GameClient.kt$GameClient$if(entry.isEmpty())continue</ID>
-    <ID>EmptyElseBlock:GameClient.kt$GameClient$if(heroQuestClient)feature.heroes.HeroQuestSync.replay(this.player!!,packet)</ID>
-    <ID>EmptyElseBlock:GameClient.kt$GameClient$if(heroQuestClient)feature.heroes.HeroTeamProtocol.receive(this.player!!,packet)</ID>
     <ID>EmptyElseBlock:GameObject.kt$GameObject.Companion${ }</ID>
     <ID>EmptyElseBlock:HdvSaleRuntime.kt$HdvSaleRuntime$if (committed) notifySale(buyer, p!!)</ID>
     <ID>EmptyElseBlock:HdvSaleRuntime.kt$HdvSaleRuntime$if (committed) notifySale(buyer, p)</ID>
@@ -243,6 +243,7 @@
     <ID>EmptyElseBlock:QuestOutbox.kt$QuestOutbox$if (!same(pending, read(file))) throw IOException("Conflicting Frigost temporary event: " + temp.fileName)</ID>
     <ID>EmptyElseBlock:Reboot.kt$Reboot.Companion${ }</ID>
     <ID>EmptyFunctionBlock:AbstractLang.kt$AbstractLang${ }</ID>
+    <ID>EmptyFunctionBlock:AccountPackets.kt$AccountPackets${}</ID>
     <ID>EmptyFunctionBlock:AnimationData.kt$AnimationData${ }</ID>
     <ID>EmptyFunctionBlock:AreaData.kt$AreaData${ }</ID>
     <ID>EmptyFunctionBlock:BanIpData.kt$BanIpData${ }</ID>
@@ -263,7 +264,6 @@
     <ID>EmptyFunctionBlock:Fight.kt$Fight${ }</ID>
     <ID>EmptyFunctionBlock:FullMorphData.kt$FullMorphData${ }</ID>
     <ID>EmptyFunctionBlock:GameClient.kt$GameClient${ }</ID>
-    <ID>EmptyFunctionBlock:GameClient.kt$GameClient${}</ID>
     <ID>EmptyFunctionBlock:GameHandler.kt$GameHandler${ }</ID>
     <ID>EmptyFunctionBlock:GangsterData.kt$GangsterData${ }</ID>
     <ID>EmptyFunctionBlock:GiftData.kt$GiftData${ }</ID>
@@ -315,9 +315,9 @@
     <ID>EmptyIfBlock:Action.kt$Action${ }</ID>
     <ID>EmptyIfBlock:Challenge.kt$Challenge${ }</ID>
     <ID>EmptyIfBlock:CommandPlayer.kt$CommandPlayer.Companion${ }</ID>
+    <ID>EmptyIfBlock:ExchangePackets.kt$ExchangePackets${ }</ID>
     <ID>EmptyIfBlock:Fight.kt$Fight${ }</ID>
     <ID>EmptyIfBlock:Fighter.kt$Fighter${ }</ID>
-    <ID>EmptyIfBlock:GameClient.kt$GameClient${ }</ID>
     <ID>EmptyIfBlock:JobAction.kt$JobAction.Companion${ }</ID>
     <ID>EmptyIfBlock:Monster.kt$Monster${}</ID>
     <ID>EmptyIfBlock:Mount.kt$Mount${ }</ID>
@@ -331,7 +331,7 @@
     <ID>ExplicitItLambdaParameter:WorldNavigation.kt$WorldNavigation${ it: EdgeExit -&gt; it.sourceCell }</ID>
     <ID>ExplicitItLambdaParameter:WorldNavigation.kt$WorldNavigation${ it: ScoredTransition -&gt; it.distance }</ID>
     <ID>ExplicitItLambdaParameter:WorldNavigation.kt$WorldNavigation${ it: Transition -&gt; it.sourceCell }</ID>
-    <ID>ForbiddenComment:GameClient.kt$GameClient$//FIXME: Anti trampa engine speedhack</ID>
+    <ID>ForbiddenComment:GamePackets.kt$GamePackets$//FIXME: Anti trampa engine speedhack</ID>
     <ID>ForbiddenComment:HouseManager.kt$HouseManager$//FIXME: cambio the paquete (Im)</ID>
     <ID>ForbiddenComment:JobAction.kt$JobAction$//FIXME: no e recrée un objeto para el empiler después</ID>
     <ID>ForbiddenComment:Monster.kt$Monster$//TODO: Quitar todas los errores</ID>
@@ -350,6 +350,7 @@
     <ID>InstanceOfCheckForException:MountData.kt$MountData$e is SQLException</ID>
     <ID>LoopWithTooManyJumpStatements:AbstractNeedSpell.kt$AbstractNeedSpell.Companion$for</ID>
     <ID>LoopWithTooManyJumpStatements:Account.kt$Account$for</ID>
+    <ID>LoopWithTooManyJumpStatements:AccountPackets.kt$AccountPackets$for</ID>
     <ID>LoopWithTooManyJumpStatements:AccountWebData.kt$AccountWebData$while</ID>
     <ID>LoopWithTooManyJumpStatements:AchievementEngine.kt$AchievementEngine$for</ID>
     <ID>LoopWithTooManyJumpStatements:Action.kt$Action$for</ID>
@@ -364,10 +365,12 @@
     <ID>LoopWithTooManyJumpStatements:CommandPlayer.kt$CommandPlayer.Companion$for</ID>
     <ID>LoopWithTooManyJumpStatements:ConditionParser.kt$ConditionParser.Companion$for</ID>
     <ID>LoopWithTooManyJumpStatements:CraftSecure.kt$CraftSecure$for</ID>
+    <ID>LoopWithTooManyJumpStatements:DialogPackets.kt$DialogPackets$for</ID>
     <ID>LoopWithTooManyJumpStatements:DiscordBot.kt$DiscordBot$for</ID>
     <ID>LoopWithTooManyJumpStatements:Effect.kt$Effect$for</ID>
     <ID>LoopWithTooManyJumpStatements:Effect.kt$Effect.Companion$for</ID>
     <ID>LoopWithTooManyJumpStatements:EliotropePortalEffects.kt$EliotropePortalEffects$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ExchangePackets.kt$ExchangePackets$for</ID>
     <ID>LoopWithTooManyJumpStatements:Fight.kt$Fight$for</ID>
     <ID>LoopWithTooManyJumpStatements:Fighter.kt$Fighter$while</ID>
     <ID>LoopWithTooManyJumpStatements:ForgelancePortalRuntime.kt$ForgelancePortalRuntime$for</ID>
@@ -383,9 +386,11 @@
     <ID>LoopWithTooManyJumpStatements:GameMap.kt$GameMap$while</ID>
     <ID>LoopWithTooManyJumpStatements:GameObject.kt$GameObject$for</ID>
     <ID>LoopWithTooManyJumpStatements:GameObject.kt$GameObject.Companion$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GamePackets.kt$GamePackets$for</ID>
     <ID>LoopWithTooManyJumpStatements:GladiaPolicy.kt$GladiaPolicy$for</ID>
     <ID>LoopWithTooManyJumpStatements:GladiaRaval.kt$GladiaRaval$for</ID>
     <ID>LoopWithTooManyJumpStatements:GladiaShop.kt$GladiaShop$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GuildPackets.kt$GuildPackets$for</ID>
     <ID>LoopWithTooManyJumpStatements:HdvObjectData.kt$HdvObjectData$while</ID>
     <ID>LoopWithTooManyJumpStatements:HuppermagePortalEffects.kt$HuppermagePortalEffects$for</ID>
     <ID>LoopWithTooManyJumpStatements:HuppermagePortalRuntime.kt$HuppermagePortalRuntime$for</ID>
@@ -457,90 +462,7 @@
     <ID>MemberNameEqualsClassName:NameGenerator.kt$NameGenerator.Companion$@JvmField var nameGenerator = NameGenerator("names.txt")</ID>
     <ID>MemberNameEqualsClassName:World.kt$World.Companion$@JvmField val world = World()</ID>
     <ID>NewLineAtEndOfFile:JobConstant.kt$job.JobConstant.kt</ID>
-    <ID>PrintStackTrace:AbstractDAO.kt$AbstractDAO$e</ID>
-    <ID>PrintStackTrace:AbstractDAO.kt$AbstractDAO.PreparedStatementWrapper$e</ID>
-    <ID>PrintStackTrace:AbstractDAO.kt$AbstractDAO.Result$e</ID>
-    <ID>PrintStackTrace:Account.kt$Account$e</ID>
-    <ID>PrintStackTrace:Account.kt$Account$e1</ID>
-    <ID>PrintStackTrace:Action.kt$Action$e</ID>
-    <ID>PrintStackTrace:Action.kt$Action$e23</ID>
-    <ID>PrintStackTrace:AzuriomCommands.kt$AzuriomCommands$e</ID>
-    <ID>PrintStackTrace:Bandit.kt$Bandit$e</ID>
-    <ID>PrintStackTrace:Bandit.kt$Bandit.Companion$e</ID>
-    <ID>PrintStackTrace:Challenge.kt$Challenge$e</ID>
-    <ID>PrintStackTrace:Collector.kt$Collector$e</ID>
-    <ID>PrintStackTrace:CommandAdmin.kt$CommandAdmin$e</ID>
-    <ID>PrintStackTrace:CommandPlayer.kt$CommandPlayer.Companion$e</ID>
-    <ID>PrintStackTrace:ConditionParser.kt$ConditionParser.Companion$e</ID>
-    <ID>PrintStackTrace:CraftData.kt$CraftData$e</ID>
-    <ID>PrintStackTrace:CryptManager.kt$CryptManager$e</ID>
-    <ID>PrintStackTrace:Database.kt$Database$e</ID>
-    <ID>PrintStackTrace:DiscordBot.kt$DiscordBot$e</ID>
-    <ID>PrintStackTrace:DynamicsDatabase.kt$DynamicsDatabase$e</ID>
-    <ID>PrintStackTrace:Effect.kt$Effect$e</ID>
-    <ID>PrintStackTrace:Effect.kt$Effect$e1</ID>
-    <ID>PrintStackTrace:Effect.kt$Effect.Companion$e</ID>
-    <ID>PrintStackTrace:Encryptador.kt$Encryptador$e</ID>
-    <ID>PrintStackTrace:Event.kt$Event.Companion$e</ID>
-    <ID>PrintStackTrace:EventSmiley.kt$EventSmiley$e</ID>
-    <ID>PrintStackTrace:ExchangeClient.kt$ExchangeClient$e</ID>
-    <ID>PrintStackTrace:ExchangeHandler.kt$ExchangeHandler.Companion$e</ID>
-    <ID>PrintStackTrace:ExchangePacketHandler.kt$ExchangePacketHandler$e</ID>
-    <ID>PrintStackTrace:FeatureRuntime.kt$FeatureRuntime$e</ID>
-    <ID>PrintStackTrace:Fight.kt$Fight$e</ID>
-    <ID>PrintStackTrace:Formulas.kt$Formulas.Companion$e</ID>
-    <ID>PrintStackTrace:Function.kt$Function$e</ID>
-    <ID>PrintStackTrace:Function.kt$Function.Companion$e</ID>
-    <ID>PrintStackTrace:GameCase.kt$GameCase$e</ID>
-    <ID>PrintStackTrace:GameClient.kt$GameClient$e</ID>
-    <ID>PrintStackTrace:GameHandler.kt$GameHandler$e</ID>
-    <ID>PrintStackTrace:GameMap.kt$GameMap$e</ID>
-    <ID>PrintStackTrace:GameMap.kt$GameMap.Companion$e</ID>
-    <ID>PrintStackTrace:GameObject.kt$GameObject$e</ID>
-    <ID>PrintStackTrace:GuildData.kt$GuildData$e</ID>
-    <ID>PrintStackTrace:GuildMemberData.kt$GuildMemberData$e</ID>
-    <ID>PrintStackTrace:Hdv.kt$Hdv$e</ID>
-    <ID>PrintStackTrace:Hdv.kt$Hdv$ignored</ID>
-    <ID>PrintStackTrace:HdvLine.kt$HdvLine$e</ID>
-    <ID>PrintStackTrace:InteractiveDoor.kt$InteractiveDoor.Companion$e</ID>
-    <ID>PrintStackTrace:InteractiveDoor.kt$InteractiveDoor.Condition$e</ID>
-    <ID>PrintStackTrace:InteractiveObject.kt$InteractiveObject.Companion$e</ID>
-    <ID>PrintStackTrace:Job.kt$Job$e</ID>
-    <ID>PrintStackTrace:JobAction.kt$JobAction$e</ID>
-    <ID>PrintStackTrace:JobAction.kt$JobAction.Companion$e</ID>
-    <ID>PrintStackTrace:Logging.kt$Logging$e</ID>
-    <ID>PrintStackTrace:Main.kt$Main$e</ID>
-    <ID>PrintStackTrace:Monster.kt$Monster$e</ID>
-    <ID>PrintStackTrace:Monster.kt$Monster$e1</ID>
-    <ID>PrintStackTrace:Monster.kt$Monster.MobGrade$e</ID>
-    <ID>PrintStackTrace:Monster.kt$Monster.MobGroup$e</ID>
-    <ID>PrintStackTrace:Mount.kt$Mount$e</ID>
-    <ID>PrintStackTrace:NameGenerator.kt$NameGenerator$e</ID>
-    <ID>PrintStackTrace:NpcMovable.kt$NpcMovable$e</ID>
-    <ID>PrintStackTrace:NpcQuestion.kt$NpcQuestion$e</ID>
-    <ID>PrintStackTrace:NpcTemplate.kt$NpcTemplate$e</ID>
-    <ID>PrintStackTrace:ObjectAction.kt$ObjectAction$e</ID>
-    <ID>PrintStackTrace:ObjectSet.kt$ObjectSet$e</ID>
-    <ID>PrintStackTrace:ObjectTemplate.kt$ObjectTemplate$e</ID>
-    <ID>PrintStackTrace:PathFinding.kt$PathFinding.Companion$e</ID>
-    <ID>PrintStackTrace:PathFinding.kt$PathFinding.Companion$ignored</ID>
-    <ID>PrintStackTrace:PetEntry.kt$PetEntry$e</ID>
     <ID>PrintStackTrace:Player.kt$Player$e</ID>
-    <ID>PrintStackTrace:Player.kt$Player$e1</ID>
-    <ID>PrintStackTrace:PlayerExchange.kt$PlayerExchange$e</ID>
-    <ID>PrintStackTrace:Quest.kt$Quest$e</ID>
-    <ID>PrintStackTrace:QuestObjectif.kt$QuestObjectif$e</ID>
-    <ID>PrintStackTrace:QuestPlayer.kt$QuestPlayer$e</ID>
-    <ID>PrintStackTrace:QuestPlayerData.kt$QuestPlayerData$e</ID>
-    <ID>PrintStackTrace:QuestStep.kt$QuestStep$e</ID>
-    <ID>PrintStackTrace:SitesDatabase.kt$SitesDatabase$e</ID>
-    <ID>PrintStackTrace:SocketManager.kt$SocketManager.Companion$e</ID>
-    <ID>PrintStackTrace:SoulStone.kt$SoulStone$e</ID>
-    <ID>PrintStackTrace:StaticsDatabase.kt$StaticsDatabase$e</ID>
-    <ID>PrintStackTrace:Tutorial.kt$Tutorial$e</ID>
-    <ID>PrintStackTrace:World.kt$World$e</ID>
-    <ID>PrintStackTrace:World.kt$World.Companion$e</ID>
-    <ID>PrintStackTrace:WorldSave.kt$WorldSave.Companion$exception</ID>
     <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_AIR, *EFFECTS_ATTAK_EAU)</ID>
     <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_DAMMAGE, *EFFECTS_ATTAK_NOELEM)</ID>
     <ID>SpreadOperator:EffectConstant.kt$EffectConstant.Companion$(EFFECTS_ATTAK_MAGICAL, *EFFECTS_ATTAK_PHYSICAL)</ID>
@@ -574,8 +496,6 @@
     <ID>SwallowedException:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$unavailable: IllegalStateException</ID>
     <ID>SwallowedException:Function.kt$Function$e: Exception</ID>
     <ID>SwallowedException:GameClient.kt$GameClient$e: Exception</ID>
-    <ID>SwallowedException:GameClient.kt$GameClient$e: RuntimeException</ID>
-    <ID>SwallowedException:GameClient.kt$GameClient$error: IllegalArgumentException</ID>
     <ID>SwallowedException:GameClient.kt$GameClient$error: RuntimeException</ID>
     <ID>SwallowedException:GameMap.kt$GameMap$e: Exception</ID>
     <ID>SwallowedException:GameMap.kt$GameMap$refusal: IllegalStateException</ID>
@@ -595,7 +515,9 @@
     <ID>SwallowedException:ModernFmRuntime.kt$ModernFmRuntime$unavailable: java.sql.SQLException</ID>
     <ID>SwallowedException:Monster.kt$Monster$e: Exception</ID>
     <ID>SwallowedException:MountPark.kt$MountPark$e: Exception</ID>
+    <ID>SwallowedException:ObjectPackets.kt$ObjectPackets$e: Exception</ID>
     <ID>SwallowedException:ObjectTemplate.kt$ObjectTemplate$e: Exception</ID>
+    <ID>SwallowedException:PanelPackets.kt$PanelPackets$e: Exception</ID>
     <ID>SwallowedException:PetEntry.kt$PetEntry$e: Exception</ID>
     <ID>SwallowedException:Player.kt$Player$e: Exception</ID>
     <ID>SwallowedException:PlayerExchange.kt$PlayerExchange.NpcExchangeSellItem.Companion$overflow: ArithmeticException</ID>
@@ -603,11 +525,14 @@
     <ID>SwallowedException:QuestNativeBridge.kt$QuestNativeBridge$delivery: RuntimeException</ID>
     <ID>SwallowedException:QuestSouls.kt$QuestSouls$unsupported: IllegalArgumentException</ID>
     <ID>SwallowedException:QuestTransactionStore.kt$QuestTransactionStore$failedRollback: SQLException</ID>
+    <ID>SwallowedException:RapidStuffPackets.kt$RapidStuffPackets$error: IllegalArgumentException</ID>
     <ID>SwallowedException:SocketManager.kt$SocketManager.Companion$e: Exception</ID>
+    <ID>SwallowedException:SpellPackets.kt$SpellPackets$e: RuntimeException</ID>
     <ID>SwallowedException:Start.kt$Start.starting$e: Exception</ID>
     <ID>SwallowedException:World.kt$World$e: Exception</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:GameClient.kt$GameClient$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:HdvMarketProtocol.kt$HdvMarketProtocol$IllegalArgumentException()</ID>
+    <ID>ThrowingExceptionsWithoutMessageOrCause:RapidStuffPackets.kt$RapidStuffPackets$IllegalArgumentException()</ID>
     <ID>ThrowsCount:AchievementCatalog.kt$AchievementCatalog$fun validate()</ID>
     <ID>ThrowsCount:AchievementEngine.kt$AchievementEngine$@Throws(SQLException::class) fun accept(character: Int, account: Int, events: List&lt;Event&gt;): List&lt;Int&gt;</ID>
     <ID>ThrowsCount:AchievementEngine.kt$AchievementEngine$@Throws(SQLException::class) fun credit(character: Int, account: Int, id: Int, expectedXp: Long, expectedKamas: Long, expectedLevel: Int): Boolean</ID>
@@ -704,6 +629,7 @@
     <ID>TooGenericExceptionCaught:Account.kt$Account$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Account.kt$Account$e: NullPointerException</ID>
     <ID>TooGenericExceptionCaught:AccountData.kt$AccountData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:AccountPackets.kt$AccountPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:AccountWebData.kt$AccountWebData$e: Exception</ID>
     <ID>TooGenericExceptionCaught:AchievementEngine.kt$AchievementEngine$e: Exception</ID>
     <ID>TooGenericExceptionCaught:AchievementPresentation.kt$AchievementPresentation$e: Exception</ID>
@@ -730,10 +656,12 @@
     <ID>TooGenericExceptionCaught:CommandPlayer.kt$CommandPlayer.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ConditionParser.kt$ConditionParser.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Config.kt$Config$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ConquestPackets.kt$ConquestPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CraftData.kt$CraftData$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CryptManager.kt$CryptManager$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CryptManager.kt$CryptManager.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Database.kt$Database$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DialogPackets.kt$DialogPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:DiscordBot.kt$DiscordBot$e: Exception</ID>
     <ID>TooGenericExceptionCaught:DynamicsDatabase.kt$DynamicsDatabase$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Effect.kt$Effect$e1: Exception</ID>
@@ -744,22 +672,24 @@
     <ID>TooGenericExceptionCaught:EventSmiley.kt$EventSmiley$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ExchangeClient.kt$ExchangeClient$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ExchangePacketHandler.kt$ExchangePacketHandler$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExchangePackets.kt$ExchangePackets$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExchangePackets.kt$ExchangePackets$e: NullPointerException</ID>
     <ID>TooGenericExceptionCaught:FeatureRuntime.kt$FeatureRuntime$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Fight.kt$Fight$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Fight.kt$Fight$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:FightPackets.kt$FightPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Formulas.kt$Formulas.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Function.kt$Function$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Function.kt$Function.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:GameCase.kt$GameCase$e: Exception</ID>
     <ID>TooGenericExceptionCaught:GameClient.kt$GameClient$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:GameClient.kt$GameClient$e: NullPointerException</ID>
-    <ID>TooGenericExceptionCaught:GameClient.kt$GameClient$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:GameClient.kt$GameClient$error: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:GameHandler.kt$GameHandler$e: Exception</ID>
     <ID>TooGenericExceptionCaught:GameMap.kt$GameMap$e: Exception</ID>
     <ID>TooGenericExceptionCaught:GameMap.kt$GameMap.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:GameObject.kt$GameObject$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GamePackets.kt$GamePackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:GladiaProtocol.kt$GladiaProtocol$e: Exception</ID>
     <ID>TooGenericExceptionCaught:GladiaQuests.kt$GladiaQuests$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:GladiaRuntime.kt$GladiaRuntime$rejected: Exception</ID>
@@ -770,6 +700,7 @@
     <ID>TooGenericExceptionCaught:GladiaStore.kt$GladiaStore$unavailable: Exception</ID>
     <ID>TooGenericExceptionCaught:Gladiatrool.kt$Gladiatrool$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:GuildMemberData.kt$GuildMemberData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GuildPackets.kt$GuildPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Hdv.kt$Hdv$e: Exception</ID>
     <ID>TooGenericExceptionCaught:HdvLine.kt$HdvLine$e: IndexOutOfBoundsException</ID>
     <ID>TooGenericExceptionCaught:HdvSaleRuntime.kt$HdvSaleRuntime$e: Exception</ID>
@@ -780,6 +711,7 @@
     <ID>TooGenericExceptionCaught:HeroTeamActions.kt$HeroTeamActions$e: Exception</ID>
     <ID>TooGenericExceptionCaught:HeroTeamActions.kt$HeroTeamActions$error: Exception</ID>
     <ID>TooGenericExceptionCaught:HeroTeamProtocol.kt$HeroTeamProtocol$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:HousePackets.kt$HousePackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:InteractiveDoor.kt$InteractiveDoor.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:InteractiveObject.kt$InteractiveObject.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ItemRarity.kt$ItemRarity$invalid: RuntimeException</ID>
@@ -788,6 +720,7 @@
     <ID>TooGenericExceptionCaught:JobAction.kt$JobAction.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Main.kt$Main$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ManagementControl.kt$ManagementControl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MapPackets.kt$MapPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ModernFmRuntime.kt$ModernFmRuntime$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ModernFmStore.kt$ModernFmStore$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:Monster.kt$Monster$e1: Exception</ID>
@@ -796,15 +729,18 @@
     <ID>TooGenericExceptionCaught:Monster.kt$Monster.MobGroup$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Mount.kt$Mount$e: Exception</ID>
     <ID>TooGenericExceptionCaught:MountData.kt$MountData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MountPackets.kt$MountPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:MountPark.kt$MountPark$e: Exception</ID>
     <ID>TooGenericExceptionCaught:NpcMovable.kt$NpcMovable$e: Exception</ID>
     <ID>TooGenericExceptionCaught:NpcQuestion.kt$NpcQuestion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:NpcTemplate.kt$NpcTemplate$e: Exception</ID>
     <ID>TooGenericExceptionCaught:NpcTemplateData.kt$NpcTemplateData$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ObjectAction.kt$ObjectAction$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ObjectPackets.kt$ObjectPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ObjectSet.kt$ObjectSet$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ObjectTemplate.kt$ObjectTemplate$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ObvejivanData.kt$ObvejivanData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PanelPackets.kt$PanelPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PathFinding.kt$PathFinding.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PetEntry.kt$PetEntry$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Player.kt$Player$e: Exception</ID>
@@ -825,12 +761,16 @@
     <ID>TooGenericExceptionCaught:SoulStone.kt$SoulStone$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SpellData.kt$SpellData$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SpellGrade.kt$SpellGrade$exception: Exception</ID>
+    <ID>TooGenericExceptionCaught:SpellPackets.kt$SpellPackets$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SpellPackets.kt$SpellPackets$e: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:StarPersistenceManager.kt$StarPersistenceManager$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Start.kt$Start.starting$e: Exception</ID>
     <ID>TooGenericExceptionCaught:StaticsDatabase.kt$StaticsDatabase$e: Exception</ID>
     <ID>TooGenericExceptionCaught:TimerWaiter.kt$TimerWaiter$e: Exception</ID>
     <ID>TooGenericExceptionCaught:TriggerSpellEffectData.kt$TriggerSpellEffectData$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TrollFairPackets.kt$TrollFairPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Tutorial.kt$Tutorial$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WaypointPackets.kt$WaypointPackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:World.kt$World$e: Exception</ID>
     <ID>TooGenericExceptionCaught:World.kt$World.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:WorldSave.kt$WorldSave.Companion$e: Exception</ID>
@@ -855,6 +795,7 @@
     <ID>TooGenericExceptionThrown:World.kt$World$throw Exception("a empty mobs group or invalid monster.")</ID>
     <ID>TooGenericExceptionThrown:World.kt$World$throw Exception("el mapa aleatorio es nulo.")</ID>
     <ID>TooGenericExceptionThrown:World.kt$World$throw Exception("la plantilla del monstruo extra no es válida (id : " + i.key + ").")</ID>
+    <ID>UnusedParameter:AccountPackets.kt$AccountPackets$packet: String</ID>
     <ID>UnusedParameter:BuffOnHitEffect.kt$BuffOnHitEffect$caster: Fighter</ID>
     <ID>UnusedParameter:BuffOnHitEffect.kt$BuffOnHitEffect$elementId: Int</ID>
     <ID>UnusedParameter:BuffOnHitEffect.kt$BuffOnHitEffect$fight: Fight</ID>
@@ -888,10 +829,12 @@
     <ID>UnusedParameter:Function.kt$Function$distmin: Int</ID>
     <ID>UnusedParameter:GameClient.kt$GameClient$packet: String</ID>
     <ID>UnusedParameter:GameMap.kt$GameMap$timer: Boolean</ID>
+    <ID>UnusedParameter:GamePackets.kt$GamePackets$packet: String</ID>
     <ID>UnusedParameter:GladiaFightRules.kt$GladiaFightRules$target: Fighter?</ID>
     <ID>UnusedParameter:Monster.kt$Monster.MobGrade$avgLvlBoost: Int</ID>
     <ID>UnusedParameter:Mount.kt$Mount$cellTest: Int</ID>
     <ID>UnusedParameter:Mount.kt$Mount$remove: Boolean</ID>
+    <ID>UnusedParameter:MountPackets.kt$MountPackets$packet: String</ID>
     <ID>UnusedParameter:ObjectTemplate.kt$ObjectTemplate$cellId: Short</ID>
     <ID>UnusedParameter:ObjectTemplate.kt$ObjectTemplate$chanceimpact: Int</ID>
     <ID>UnusedParameter:ObjectTemplate.kt$ObjectTemplate$difficulty: Int</ID>
@@ -984,6 +927,7 @@
     <ID>UnusedPrivateProperty:EventData.kt$EventData$val row = EventFindMe.FindMeRow( RS.getShort("map"), RS.getShort("cell"), RS.getString("indices").javaSplit("|").toTypedArray() )</ID>
     <ID>UnusedPrivateProperty:EventReward.kt$EventReward$private val args: String</ID>
     <ID>UnusedPrivateProperty:EventReward.kt$EventReward$private val type: Byte</ID>
+    <ID>UnusedPrivateProperty:ExchangePackets.kt$ExchangePackets$k</ID>
     <ID>UnusedPrivateProperty:Fight.kt$Fight$private var curRemovedPa = 0</ID>
     <ID>UnusedPrivateProperty:Fight.kt$Fight$private var curRemovedPm = 0</ID>
     <ID>UnusedPrivateProperty:Fight.kt$Fight$private var sigIDFighter = 0</ID>
@@ -991,14 +935,9 @@
     <ID>UnusedPrivateProperty:Formulas.kt$Formulas.Companion$val Multiplicateur = Math.ceil(CalculCoef).toInt()</ID>
     <ID>UnusedPrivateProperty:Formulas.kt$Formulas.Companion$val splited = jet.javaSplit("d").size</ID>
     <ID>UnusedPrivateProperty:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$private val JSON = ObjectMapper()</ID>
-    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var FullPP = 0</ID>
-    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var GroupSize = 1</ID>
-    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var formatter = DecimalFormat("#0.000")</ID>
     <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var objTemplate = `object`.getTemplate()</ID>
-    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var oldCase = this.player!!.getCurCell()</ID>
-    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var qty = `object`.getQuantity()</ID>
-    <ID>UnusedPrivateProperty:GameClient.kt$GameClient$var test: MutableMap&lt;Int, String&gt;? = null</ID>
     <ID>UnusedPrivateProperty:GameObject.kt$GameObject$val petentry = World.world.getPetsEntry(this.getGuid())</ID>
+    <ID>UnusedPrivateProperty:GamePackets.kt$GamePackets$var oldCase = this.player!!.getCurCell()</ID>
     <ID>UnusedPrivateProperty:HuppermagePortalRuntime.kt$HuppermagePortalRuntime$i</ID>
     <ID>UnusedPrivateProperty:HuppermageRuntimeCatalog.kt$HuppermageRuntimeCatalog$i</ID>
     <ID>UnusedPrivateProperty:IA18.kt$IA18$val ennemy = Function.getInstance().getNearestEnnemy(this.fight, this.fighter)</ID>
@@ -1008,10 +947,15 @@
     <ID>UnusedPrivateProperty:IA70.kt$IA70$val sanction = this.fighter.mob!!.spells[627]</ID>
     <ID>UnusedPrivateProperty:IA72.kt$IA72$private var attack: Byte = 0</ID>
     <ID>UnusedPrivateProperty:IA74.kt$IA74$val E = Function.getInstance().getNearestEnnemy(this.fight, this.fighter)</ID>
+    <ID>UnusedPrivateProperty:MapPackets.kt$MapPackets$var FullPP = 0</ID>
+    <ID>UnusedPrivateProperty:MapPackets.kt$MapPackets$var GroupSize = 1</ID>
+    <ID>UnusedPrivateProperty:MapPackets.kt$MapPackets$var formatter = DecimalFormat("#0.000")</ID>
+    <ID>UnusedPrivateProperty:MapPackets.kt$MapPackets$var test: MutableMap&lt;Int, String&gt;? = null</ID>
     <ID>UnusedPrivateProperty:Monster.kt$Monster.MobGroup$a</ID>
     <ID>UnusedPrivateProperty:Mount.kt$Mount$i</ID>
     <ID>UnusedPrivateProperty:NpcTemplate.kt$NpcTemplate$val test = false</ID>
     <ID>UnusedPrivateProperty:ObjectAction.kt$ObjectAction$j</ID>
+    <ID>UnusedPrivateProperty:ObjectPackets.kt$ObjectPackets$var qty = `object`.getQuantity()</ID>
     <ID>UnusedPrivateProperty:PathFinding.kt$PathFinding.Companion$a2</ID>
     <ID>UnusedPrivateProperty:PathFinding.kt$PathFinding.Companion$val endY = endCoord.y * yDirection</ID>
     <ID>UnusedPrivateProperty:PathFinding.kt$PathFinding.Companion$var check = if ("353;339;325;311;297;283;269;255;241;227;213;228;368;354;340;326;312;298;284;270;256;242;243;257;271;285;299;313;327;341;355;369;383".contains(targetCell.toString())) 1 else 0</ID>
@@ -1609,6 +1553,7 @@
     <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Invalid transaction")</ID>
     <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("Item identity/effects cannot be rewritten by quest rewards")</ID>
     <ID>UseRequire:QuestTransactionStore.kt$QuestTransactionStore.Companion$throw IllegalArgumentException("New GUID already owned")</ID>
+    <ID>UseRequire:RapidStuffPackets.kt$RapidStuffPackets$throw IllegalArgumentException()</ID>
     <ID>UseRequire:RoublardRuntimeCatalog.kt$RoublardRuntimeCatalog$throw IllegalArgumentException("Rayon de zone hors alphabet Dofus : $value")</ID>
     <ID>UseRequire:ZobalRuntimeCatalog.kt$ZobalRuntimeCatalog$throw IllegalArgumentException("Unknown Portal Grimace rank")</ID>
     <ID>UtilityClassWithPublicConstructor:AzuriomCommands.kt$AzuriomCommands$PEMImporter</ID>

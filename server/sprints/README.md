@@ -41,7 +41,7 @@ servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
 
 ## Carriles
 
-- **Carril S (servidor):** S00 → S01 → S02 → S03 → S04 → S04b → S05 → S06, en serie.
+- **Carril S (servidor):** S00 → S01 → S02 → S03 → S04 → S04b → S05 → S05b → S05c → S06, en serie.
 - **Cliente:** cuando S00 y S01 tengan informe `HECHO`, se cierran los
   `PARCIAL` del cliente (01 a 04, 11 a 13) y se sigue con el 14 en adelante.
   El cliente puede avanzar en paralelo con S02 en adelante porque el protocolo
@@ -57,7 +57,9 @@ servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
 | S03 | Nulabilidad: retirar los `!!` (12.990 en game y 162 en login tras S02) paquete a paquete, sin cambiar firmas | SONNET por paquete, OPUS en `game`, `fight`, `common` | S05 |
 | S04 | Logging y errores: `println` a slf4j/logback, errores de red no tumban el servidor, `internal` a `public` o privado real | SONNET | Operación |
 | S04b | Red de tests del servidor antes de partir clases: smokes de combate completo hasta las recompensas, IA de monstruos, oficios y forgemagia, banco, monturas y mazmorras; tests unitarios de lo puro que S05 vaya a mover | SONNET (smokes) + OPUS (qué cubrir) | S05 |
-| S05 | Idiomatización por paquete: partir `GameClient` en handlers por prefijo, `Player` y `Fight` en servicios, StarLoco como referencia | OPUS (contrato) + SONNET (mecánico) | Mantenibilidad |
+| S05 | `GameClient` partido en manejadores por prefijo (`game/handler/`), traslado textual comprobado por `tools/audit/s05/moved-bodies.py` | OPUS (contrato) + script (mecánico) | S05b |
+| S05b | `Player` partido en servicios (inventario, oficios, alineamiento, monturas...), con el mismo método de traslado comprobado | OPUS (contrato) + script | S05c |
+| S05c | `Fight` partido (colocación, turnos, fin de combate y recompensas), mismo método | OPUS (contrato) + script | Mantenibilidad |
 | S06 | Panel PHP de upstream (`Demonis/04-Management/Web/public`, 1.8.102) funcionando en el Docker de Linux: sustituir las llamadas a los 13 scripts PowerShell (`Start/Stop/Restart/Status/Save/Backup-Demonis`, `*-Game-Demonis`, HDV, borrado de cuentas, `Check-Cold` de Studio) por equivalentes que hablen con el contenedor y el canal `management-control` | SONNET (scripts) + OPUS (contrato de control) | Operación |
 
 **Decisión del 15-oct-2026 sobre el panel.** Se vuelve al panel PHP de upstream
@@ -79,6 +81,11 @@ ciegas.
 (`tools/smoke/coverage.sh`): `GameClient` 23 %, `Fight` 35 %, `Player` 33 %. Regla para S05: antes
 de partir un manejador que salga en la lista de métodos sin cubrir de `coverage.sh`, primero su
 smoke; y la cobertura no puede bajar de `tools/smoke/coverage-baseline.tsv`.
+
+**S05 cerrado el 16-oct-2026.** `GameClient.kt` baja de 10.079 a 1.828 líneas; las 26 familias de
+paquetes están en `game/src/game/handler/`. El traslado es textual y lo comprueba
+`tools/audit/s05/moved-bodies.py` (paso del CI) contra `c256f66`; `tools/audit/s05/moves.sh` lo
+reproduce desde cero. `Player` y `Fight` pasan a S05b y S05c con el mismo método.
 
 **Pendiente de decisión (15-oct-2026): sincronización con upstream 1.8.102.** El delta Java
 entre la 1.8.60 del port y la 1.8.102 de `../../Demonis/` (43 ficheros modificados y unas 4.000
