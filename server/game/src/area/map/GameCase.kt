@@ -1299,8 +1299,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
         var obj: GameObject? = null
         when (actionID) {
 
-            44, 81, 84, 97, 98, 104, 105, 108, 157, 121, 181, 110, 153, 183 -> { {
-            }
+            44, 81, 84, 97, 98, 104, 105, 108, 157, 121, 181, 110, 153, 183 -> { 
+            
             }
             42 -> {  //Montón de patate
                 if (this.`object` == null)

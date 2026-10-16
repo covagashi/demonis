@@ -486,7 +486,7 @@ object JobConstant {
                 list.add(JobAction(109, 3, 0, true, 100, -1));
                 
             }
-            JOB_MINEUR -> { {
+            JOB_MINEUR -> { 
                 if (lvl > 99) {
                     // Miner Obsidiana (nivel Retro máximo).
                     list.add(JobAction(204, min, -18 + dropWin, false, 12000 - timeWin, 80));
@@ -534,9 +534,9 @@ object JobConstant {
                 //Pulir
                 list.add(JobAction(48, getTotalCaseByJobLevel(lvl), 0, true, getChanceForMaxCase(lvl), -1));
                 
+            
             }
-            }
-            JOB_PECHEUR -> { {
+            JOB_PECHEUR -> { 
                 if (lvl > 99) {
                     // Pêcher Poisskaille.
                     list.add(JobAction(202, 1, 1, false, 12000 - timeWin, 60));
@@ -576,9 +576,9 @@ object JobConstant {
                 //Vaciar
                 list.add(JobAction(133, getTotalCaseByJobLevel(lvl), 0, true, getChanceForMaxCase(lvl), -1));
                 
+            
             }
-            }
-            JOB_ALCHIMISTE -> { {
+            JOB_ALCHIMISTE -> { 
                 if (lvl > 99) {
                     // Cueillir Perce-nieve.
                     list.add(JobAction(201, min, -18 + dropWin, false, 12000 - timeWin, 60));
@@ -610,9 +610,9 @@ object JobConstant {
                 //Fabricar una Poción
                 list.add(JobAction(23, getTotalCaseByJobLevel(lvl), 0, true, getChanceForMaxCase(lvl), -1));
                 
+            
             }
-            }
-            JOB_BUCHERON -> { {
+            JOB_BUCHERON -> { 
                 if (lvl > 99) {
                     // Cortar Tremble.
                     list.add(JobAction(203, min, -18 + dropWin, false, 12000 - timeWin, 80));
@@ -675,9 +675,9 @@ object JobConstant {
                 list.add(JobAction(101, getTotalCaseByJobLevel(lvl), 0, true, getChanceForMaxCase(lvl), -1));
                 
 
+            
             }
-            }
-            JOB_PAYSAN -> { {
+            JOB_PAYSAN -> { 
                 if (lvl > 99) {
                     // Segar Frostiz.
                     list.add(JobAction(200, min, -18 + dropWin, false, 12000 - timeWin, 60));
@@ -719,7 +719,7 @@ object JobConstant {
                 //Egrener 100% 1 casilla todo el tiempo ?
                 list.add(JobAction(122, 1, 0, true, 100, 10));
                 
-            }
+            
             }
         }
         return list;

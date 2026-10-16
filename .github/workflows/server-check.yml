@@ -53,3 +53,4 @@ jobs:
         run: |
           python3 tools/audit/literal-diff.py --report build/s02-literales.md
           python3 tools/audit/traps.py --report build/s02-trampas.md
+          python3 tools/audit/lambda-blocks.py
