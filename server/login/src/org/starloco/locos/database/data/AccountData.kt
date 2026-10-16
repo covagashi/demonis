@@ -60,7 +60,9 @@ class AccountData(source: HikariDataSource) : AbstractDAO<Account>(source) {
         try {
             val baseQuery = ("UPDATE accounts SET account = '"
                     + obj.name + "', banned = '"
-                    + obj.isBanned + "', bannedTime = '"
+                    // La columna es tinyint: el Java escribía 'true'/'false', que MariaDB estricto
+                    // rechaza (falla todo el UPDATE) y MySQL no estricto guardaba siempre como 0.
+                    + (if (obj.isBanned) 1 else 0) + "', bannedTime = '"
                     + obj.bannedTime + "', " + " pass = '" + obj.pass + "',"
                     + " pseudo = '" + obj.pseudo + "'," + " question = '"
                     + obj.question + "'," + " logged = '" + obj.state

@@ -312,3 +312,45 @@ def decode_map_json(map_id, w, h, key, mapdata):
     walk = [c for c in range(n)
             if is_walkable(cell_bytes(dec, c)) and not tmp.is_edge(c)]
     return {"id": map_id, "w": w, "h": h, "walk": walk}
+
+
+# ---- helpers de los smokes del S04b ----
+
+def admin(g, cmd, seconds=2):
+    """Comando de administración (paquete BA, CommandAdmin). El personaje tiene que estar en un
+    grupo con ese comando (Mully y Ougi: grupo 1, todos). Devuelve los paquetes recibidos; los
+    mensajes de consola llegan como BAT<tipo>|0||<texto>."""
+    g.send("BA" + cmd)
+    return g.drain(seconds)
+
+
+def console_text(pkts):
+    """Textos de consola (BAT...) de una lista de paquetes."""
+    return [p.split("||", 1)[1] for p in pkts if p.startswith("BAT") and "||" in p]
+
+
+def wait_for(g, pred, seconds=10, into=None):
+    """Lee paquetes hasta que uno cumple pred o pasa el tiempo. Devuelve (paquete o None, leídos)."""
+    got = []
+    end = time.time() + seconds
+    while time.time() < end:
+        p = g.recv_pkt(timeout=max(0.2, min(1.0, end - time.time())))
+        if p is None:
+            continue
+        got.append(p)
+        if into is not None:
+            into.append(p)
+        if pred(p):
+            return p, got
+    return None, got
+
+
+def parse_ge(pkt):
+    """GE<duración>[;estrellas]|<idIniciador>|<tipo>|<luchador>|<luchador>...
+
+    Cada luchador: <2 ganador|0 perdedor>;<id>;<nombre>;<nivel>;<muerto>;... con el resto de campos
+    (experiencia, kamas, botín) según el tipo de combate. Devuelve dict con 'type' y 'fighters'
+    (lista de listas de campos)."""
+    parts = pkt[2:].split("|")
+    fighters = [f.split(";") for f in parts[3:] if f]
+    return {"duration": parts[0], "init": parts[1], "type": parts[2], "fighters": fighters}

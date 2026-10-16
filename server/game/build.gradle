@@ -33,3 +33,34 @@ tasks.register('runGame', JavaExec) {
     workingDir = projectDir
     maxHeapSize = '3g'
 }
+
+// Cobertura de los smokes (sprint S04b): tools/smoke/coverage.sh monta el installDist del host y
+// este agente en el game del Docker; smokeCoverageReport analiza las mismas clases que corrieron.
+configurations {
+    jacocoAgentRuntime
+    jacocoCli
+}
+
+dependencies {
+    jacocoAgentRuntime 'org.jacoco:org.jacoco.agent:0.8.12:runtime'
+    jacocoCli 'org.jacoco:org.jacoco.cli:0.8.12:nodeps'
+}
+
+tasks.register('jacocoAgentJar', Copy) {
+    from configurations.jacocoAgentRuntime
+    into layout.buildDirectory.dir('jacoco')
+    rename { 'jacocoagent.jar' }
+}
+
+tasks.register('smokeCoverageReport', JavaExec) {
+    group = 'verification'
+    description = 'Informe JaCoCo de build/jacoco/smoke.exec (tools/smoke/coverage.sh)'
+    classpath = configurations.jacocoCli
+    mainClass = 'org.jacoco.cli.internal.Main'
+    def out = layout.buildDirectory.dir('reports/smoke-coverage').get().asFile
+    args 'report', layout.buildDirectory.file('jacoco/smoke.exec').get().asFile.path,
+         '--classfiles', layout.buildDirectory.file('install/game/lib/game.jar').get().asFile.path,
+         '--sourcefiles', file('src').path,
+         '--csv', new File(out, 'coverage.csv').path,
+         '--html', new File(out, 'html').path
+}

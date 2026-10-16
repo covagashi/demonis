@@ -1,0 +1,11 @@
+# Override de cobertura (sprint S04b). No se usa a mano: lo aplica tools/smoke/coverage.sh.
+# El game corre las clases del installDist del host con el agente JaCoCo; el .exec se escribe al
+# parar la JVM, así que el contenedor se para con un tiempo de gracia largo.
+services:
+  game:
+    volumes:
+      - ./game/build/install/game:/opt/game:ro
+      - ./game/build/jacoco:/jacoco
+    environment:
+      JAVA_TOOL_OPTIONS: "-javaagent:/jacoco/jacocoagent.jar=destfile=/jacoco/smoke.exec,append=true,excludes=org.*:com.*:net.*:kotlin.*:kotlinx.*:okhttp3.*:okio.*:gnu.*:javax.*:jakarta.*:ch.*:io.*:lombok.*"
+    stop_grace_period: 180s
