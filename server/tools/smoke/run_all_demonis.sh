@@ -43,6 +43,17 @@ SQL
   wait_port "$DLOGIN_HOST" "$GAME_PORT" 300 || { echo "el game no abre el puerto $GAME_PORT en 300 s"; exit 2; }
   sleep 5
   echo "listo"
+  # Log del game de esta pasada: un reinicio o una parada a mitad de suite queda registrado aunque
+  # coverage.sh recree el contenedor al final.
+  mkdir -p ../../build/smoke-logs
+  GAME_LOG="../../build/smoke-logs/game-$(date -u +%Y%m%dT%H%M%SZ).log"
+  docker logs -f --timestamps "$GAME" > "$GAME_LOG" 2>&1 &
+  LOG_PID=$!
+  trap 'kill $LOG_PID 2>/dev/null' EXIT
+  echo "log del game en server/build/smoke-logs/$(basename "$GAME_LOG")"
+  # El primer guardado tras arrancar reescribe todos los objetos y deja el login en AXEd cerca de un
+  # minuto (ver smoke_presave.py); se hace aquí para que no caiga en mitad de la suite.
+  python3 smoke_presave.py | tail -1
 fi
 
 pass=0; skip=0; fail=0; failed=()

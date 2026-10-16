@@ -201,3 +201,20 @@ línea aquí con contexto.
   envío). Documentado en `docs/server-issues.md`; lo arregla la auditoría S02. Hasta entonces los
   tests `wrong password ends with AlEf` (sprints 03 y 04) fallan con enlace cerrado.
 
+
+## Hallazgos de la investigación del `AXEd` en la suite del servidor (16-oct-2026)
+
+- **Cada objeto se reescribe dos veces por arranque:** `GameObject.parseStringToStats(..., save = true)`
+  (constructor de carga) hace un `UPDATE` inmediato y además marca el objeto como modificado, igual
+  que el Java de upstream (`GameObject.java`, bloque `if(save)`). Con el dump (447.565 objetos):
+  la carga lanza unos 450.000 `UPDATE` y el primer guardado tras arrancar otros 454.881 (unos 50 s
+  con la máquina cargada). Mientras guarda, el game se anuncia con estado 2 y el login responde
+  `AXEd` a todo el mundo. En producción eso deja a los jugadores fuera cerca de un minuto, 30 min
+  después de cada arranque. Arreglo propuesto: con `save = true` desde el cargador, no escribir ni
+  marcar (el objeto viene de la base). Es un cambio de comportamiento frente a upstream: pendiente
+  de decisión. La suite lo esquiva con `tools/smoke/smoke_presave.py`.
+- **Parada ordenada del game sin causa conocida:** en la primera suite del cierre de S05b el game
+  envió `SS0` a las 20:36:05 UTC, guardó y se reinició en mitad de la suite. Su log se perdió al
+  recrear el contenedor de cobertura. Desde ahora `run_all_demonis.sh` guarda el log del game en
+  `server/build/smoke-logs/`; si vuelve a pasar, buscar `Start closing server : <motivo>` (una
+  parada interna); si no está, fue una señal desde fuera (`docker stop`/`restart` o un `kill`), que solo deja el guardado en el log.
