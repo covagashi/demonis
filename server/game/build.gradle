@@ -63,4 +63,5 @@ tasks.register('smokeCoverageReport', JavaExec) {
          '--sourcefiles', file('src').path,
          '--csv', new File(out, 'coverage.csv').path,
          '--html', new File(out, 'html').path
+    doFirst { out.mkdirs() }
 }

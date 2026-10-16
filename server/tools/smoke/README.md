@@ -3,6 +3,26 @@
 Raw-socket integration harness for the Kotlin server — drives the real
 Dofus 1.39.8 wire protocol end-to-end without a Flash client.
 
+## Suite Demonis (servidor Kotlin)
+
+`run_all_demonis.sh` corre los smokes `demonis_*` contra el Docker de `server/` (ver la cabecera
+del script). Los del sprint S04b se preparan solos con comandos de administración (paquete `BA`,
+helper `admin` de `dofus_proto.py`) y no dependen de la posición de Mully:
+
+| Smoke | Qué fija |
+|---|---|
+| `demonis_bank_smoke.py` | `.banque`, coste de apertura, kamas y objeto dentro y fuera del banco |
+| `demonis_mount_smoke.py` | Ficha de la montura, reparto de experiencia (tope 90), nombre, montar y desmontar |
+| `demonis_job_smoke.py` | Sierra del mapa 898: Planche en Frêne con 20 maderas, `EcK;459` y experiencia de oficio |
+| `demonis_fm_smoke.py` | Forjamagia moderna (`YFM`): Rune Fo sobre botas en el taller de cordomago del mapa 8731 |
+| `demonis_fight_end_smoke.py` | Combate contra dos Tofus generados: IA, muertes, `GE` con experiencia y botín |
+| `demonis_fight_lose_smoke.py` | Derrota a vida mínima: `GE` perdedor, pérdida de energía y reaparición |
+| `demonis_dungeon_smoke.py` | Sala 1 del Donjon des Tofus (8 Tofus) y paso a la sala 2 por la acción de fin de combate |
+
+`smoke_fight.py` tiene el bucle de combate común (Cra con Flecha Mágica), la salida de un combate
+anterior a medias y la fixture `ensure_alive` (cada derrota cuesta energía y sin energía no se
+puede combatir). `coverage.sh` corre la suite con JaCoCo y compara con `coverage-baseline.tsv`.
+
 ## Files
 
 | File | Purpose |

@@ -34,6 +34,9 @@ UPDATE players SET map=4, cell=281, logged=0 WHERE id=30;
 UPDATE players SET map=4, cell=282, logged=0 WHERE id=36;
 UPDATE players SET groupe=-1 WHERE id=37;
 UPDATE accounts SET logged=0 WHERE account IN ('sl1','sl2');
+-- Arma y botas de Mully: demonis_items_smoke equipa otra cosa en el hueco 5 y la quita.
+UPDATE `world.entity.objects` SET position=1 WHERE id=187032;
+UPDATE `world.entity.objects` SET position=5 WHERE id=241551;
 SQL
   docker restart "$GAME" > /dev/null || { echo "no se pudo reiniciar $GAME"; exit 2; }
   echo -n "esperando a $DLOGIN_HOST:$GAME_PORT "
@@ -43,6 +46,8 @@ SQL
 fi
 
 pass=0; skip=0; fail=0; failed=()
+# Los siete últimos (S04b) se colocan solos con comandos de administración (TP, SPAWN, ITEM...) y
+# dejan a Mully vivo y con energía (smoke_fight.ensure_alive); no dependen de la posición.
 # npc corre dos veces: la primera suele ser un SKIP posicional; tras el combate (que se rinde al
 # final) el personaje reaparece en el mapa 7411, que sí tiene PNJ.
 for t in demonis_smoke.py demonis_move_smoke.py demonis_npc_smoke.py \
@@ -51,7 +56,9 @@ for t in demonis_smoke.py demonis_move_smoke.py demonis_npc_smoke.py \
          demonis_items_smoke.py demonis_guild_smoke.py demonis_fight_smoke.py \
          demonis_npc_smoke.py demonis_zaap_smoke.py demonis_basics_smoke.py \
          demonis_panels_smoke.py demonis_tutorial_smoke.py \
-         demonis_exchange_edge_smoke.py demonis_switch_smoke.py demonis_hdv_smoke.py; do
+         demonis_exchange_edge_smoke.py demonis_switch_smoke.py demonis_hdv_smoke.py \
+         demonis_bank_smoke.py demonis_mount_smoke.py demonis_job_smoke.py demonis_fm_smoke.py \
+         demonis_fight_end_smoke.py demonis_fight_lose_smoke.py demonis_dungeon_smoke.py; do
   echo "=== $t"
   out=$(python3 "$t" 2>&1 | tail -3)
   echo "$out"

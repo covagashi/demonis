@@ -1,0 +1,12 @@
+# clase	% líneas	cubiertas	total  (tools/smoke/coverage.sh --update)
+game.GameClient	20.8	1341	6442
+fight.Fight	28.1	1245	4424
+fight.Fighter	36.7	375	1021
+client.Player	28.2	1370	4861
+fight.ia.*	9.8	607	6204
+fight.spells.*	26.5	579	2185
+job.*	19.5	432	2219
+entity.mount.*	21.1	151	714
+common.SocketManager	33.5	698	2082
+common.Formulas	21.4	226	1056
+total game	23.9	21158	88343
