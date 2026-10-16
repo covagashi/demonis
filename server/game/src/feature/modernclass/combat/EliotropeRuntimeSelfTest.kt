@@ -12,6 +12,9 @@ import fight.spells.LaunchedSpell
 
 import java.util.Arrays
 import java.util.HashSet
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.EliotropeRuntimeSelfTest")
 
 object EliotropeRuntimeSelfTest {
     private val ALIASES = intArrayOf(
@@ -28,7 +31,7 @@ object EliotropeRuntimeSelfTest {
         verifyTemporaryApRoute()
         verifyPortalCastPolicy()
         verifyTeleportGuards()
-        println("ELIOTROPE_RUNTIME_OK mappings=22 supported=22 guarded=0"
+        log.info("ELIOTROPE_RUNTIME_OK mappings=22 supported=22 guarded=0"
                 + " mechanics=portal_entity,portal_visual,portal_cast_2,cooldown_0,placement,max4,replacement,order,network,projection,teleport,enemy_first_turn,loop_guard,neutral,lifecycle,damage,heal,movement,state")
     }
 

@@ -13,6 +13,9 @@ import java.net.InetSocketAddress
 import java.nio.charset.Charset
 import java.util.HashMap
 import java.util.TreeMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("org.starloco.locos.login.LoginServer")
 
 class LoginServer {
 
@@ -79,7 +82,7 @@ class LoginServer {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en getClients", e)
         }
         return clients
     }

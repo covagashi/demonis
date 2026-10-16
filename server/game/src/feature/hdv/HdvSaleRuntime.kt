@@ -12,11 +12,12 @@ import kernel.Config
 import `object`.GameObject
 import java.util.*
 import java.util.concurrent.*
-import java.util.logging.*
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 
 /** HDV-only orchestration; native prices, stacking predicate and packets retained. */
 object HdvSaleRuntime {
-    private val LOG = Logger.getLogger("DemonisHdvSales")
+    private val LOG = LoggerFactory.getLogger("DemonisHdvSales")
     private val BLOCKED_BANKS: MutableSet<Int> = ConcurrentHashMap.newKeySet()
     private val PENDING: MutableMap<Int, Pending> = ConcurrentHashMap()
 
@@ -93,14 +94,14 @@ object HdvSaleRuntime {
                     try { store().settle(v); committed = true } catch (failure: Exception) {
                         // Never retry settlement after an uncertain commit; use a
                         // fresh connection to inspect the durable receipt instead.
-                        LOG.log(Level.WARNING, "HDV settlement needs confirmation", failure)
+                        LOG.warn("HDV settlement needs confirmation", failure)
                         committed = store().confirmed(v)
                     }
                     resolve(buyer, pending, committed)
                 }
                 if (committed) notifySale(buyer, p!!); return committed
             } catch (e: Exception) {
-                LOG.log(Level.SEVERE, "Compra HDV no confirmada; sin reintento automático de pago", e)
+                LOG.error("Compra HDV no confirmada; sin reintento automático de pago", e)
                 if (p != null && PENDING.containsKey(buyer.getId())) {
                     buyer.sendMessage("Compra HDV pendiente de verificación. Reconecta este personaje antes de reintentar.")
                     buyer.getGameClient()?.kick()
@@ -137,7 +138,7 @@ object HdvSaleRuntime {
             if (p.stack == null) SocketManager.GAME_SEND_OAKO_PACKET(buyer, p.offered!!) else SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(buyer, p.stack!!)
             SocketManager.GAME_SEND_Ow_PACKET(buyer)
             if (p.seller != null && p.seller!!.currentPlayer != null) SocketManager.GAME_SEND_Im_PACKET(p.seller!!.currentPlayer!!, "065;" + p.sale!!.price + "~" + p.sale!!.offered!!.template + "~" + p.sale!!.offered!!.template + "~1")
-        } catch (e: RuntimeException) { LOG.log(Level.WARNING, "HDV committed; notification deferred to reconnect", e) }
+        } catch (e: RuntimeException) { LOG.warn("HDV committed; notification deferred to reconnect", e) }
     }
 
     /** Se same-proceso reconnect, final a previously uncertain publicación. */
@@ -151,7 +152,7 @@ object HdvSaleRuntime {
                     committed = store().confirmed(p.sale!!); resolve(buyer, p, committed)
                 }
                 if (committed) notifySale(buyer, p); return true
-            } catch (e: Exception) { LOG.log(Level.SEVERE, "HDV reconciliation still unavailable", e); buyer.getGameClient()?.kick(); return false }
+            } catch (e: Exception) { LOG.error("HDV reconciliation still unavailable", e); buyer.getGameClient()?.kick(); return false }
         } } }
     }
 }

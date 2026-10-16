@@ -6,6 +6,9 @@ import org.apache.mina.core.session.IoSession
 
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("exchange.ExchangeHandler")
 
 class ExchangeHandler : IoHandlerAdapter() {
 
@@ -33,7 +36,8 @@ class ExchangeHandler : IoHandlerAdapter() {
 
     @Throws(Exception::class)
     override fun exceptionCaught(arg0: IoSession, arg1: Throwable) {
-        arg1.printStackTrace()
+        if (arg1 is java.io.IOException) log.warn("Exchange con el login: {}", arg1.toString())
+        else log.error("Exchange con el login: excepción", arg1)
     }
 
     companion object {
@@ -45,7 +49,7 @@ class ExchangeHandler : IoHandlerAdapter() {
             try {
                 return ioBuffer.getString(Charset.forName("UTF-8").newDecoder())
             } catch (e: CharacterCodingException) {
-                e.printStackTrace()
+                log.error("Error en ioBufferToString", e)
             }
             return "undefined"
         }

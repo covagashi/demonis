@@ -85,6 +85,8 @@ import java.util.concurrent.atomic.AtomicReference
 import java.util.stream.Collectors
 import feature.modernclass.combat.ModernInvocationControl
 
+private val log = LoggerFactory.getLogger("fight.Fight")
+
 class Fight {
     companion object {
     @JvmStatic
@@ -1877,7 +1879,7 @@ class Fight {
                         continue
                     caster.setIsDead(true)
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en endFight", e)
                     if (Logging.USE_LOG)
                         Logging.getInstance().write("Error", "EndFight error" + e.message)
                 }
@@ -1890,7 +1892,7 @@ class Fight {
                         continue
                     caster.setIsDead(true)
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en endFight", e)
                     if (Logging.USE_LOG)
                         Logging.getInstance().write("Error", "EndFight error" + e.message)
                 }
@@ -1998,7 +2000,7 @@ class Fight {
         //println("Estamos en startTurn")
         try {
             if(turnTotal > Constant.FIGHT_MAXIMAL_TURN) {
-                println("El combate ha sido terminado en el turno 666")
+                log.info("El combate ha sido terminado en el turno 666")
                 this.endFight(false)
             }
 
@@ -2148,8 +2150,8 @@ class Fight {
                 IAHandler.select(this, current)
         }
         catch (e: Exception){
-            e.printStackTrace()
-            println("Error con el turno : " +  e.message)
+            log.error("Error en startTurn", e)
+            log.info("Error con el turno : " +  e.message)
             val current = this.getFighterByOrdreJeu()
             this.endTurn(false, current!!)
         }
@@ -2169,8 +2171,8 @@ class Fight {
             }
         }
         catch (e: Exception){
-            e.printStackTrace()
-            println("Error con el turno")
+            log.error("Error en endTurn", e)
+            log.info("Error con el turno")
             val current = this.getFighterByOrdreJeu()
             this.endTurn(onAction)
         }
@@ -2235,7 +2237,7 @@ class Fight {
             else
                 this.newTurn(current)
         } catch (e: NullPointerException) {
-            e.printStackTrace()
+            log.error("Error en endTurn", e)
             if (Logging.USE_LOG) {
                 Logging.getInstance().write("Error", "endTurn error " + e.message + " " + e.localizedMessage)
             }
@@ -2439,8 +2441,8 @@ class Fight {
             this.startTurn()
         }
         catch (e: Exception) {
-            e.printStackTrace()
-            println(e.message)
+            log.error("Error en newTurn", e)
+            log.info("{}", e.message)
             if (Logging.USE_LOG)
                 Logging.getInstance().write("Error", "newTurn error " + e.message + " " + e.localizedMessage)
             this.startTurn()
@@ -2960,7 +2962,7 @@ class Fight {
                 this.setCurAction("")
             }
             catch (e: Exception){
-                println(e.message)
+                log.info("{}", e.message)
             }
             return
         }
@@ -3710,7 +3712,7 @@ class Fight {
                     } catch (e: Exception) {
                         if (Logging.USE_LOG)
                             Logging.getInstance().write("Error", "onFighterDie error" + e.message)
-                        e.printStackTrace()
+                        log.error("Error en onFighterDie", e)
                     }
                     SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 7, 999, target.getId().toString() + "", this.getGTL())
                 }
@@ -3731,7 +3733,7 @@ class Fight {
                             if (index != -1)
                                 this.getOrderPlaying().removeAt(index)
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            log.error("Error en onFighterDie", e)
                             if (Logging.USE_LOG)
                                 Logging.getInstance().write("Error", "onFighterDie2 error" + e.message)
                         }
@@ -3785,7 +3787,7 @@ class Fight {
             } catch (e: Exception) {
                 if (Logging.USE_LOG)
                     Logging.getInstance().write("Error", "onFighterDie3 error" + e.message)
-                e.printStackTrace()
+                log.error("Error en onFighterDie", e)
             }
         }
         else if(target.isControllable())
@@ -4602,7 +4604,7 @@ class Fight {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en verifIfTeamAllDead", e)
                 for (fighter in fighters) {
                     val player = fighter.getPlayer()
                     if (player != null) {
@@ -5066,7 +5068,7 @@ class Fight {
                 }
                 return Packet.toString()
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en getGE", e)
             }
         }
         //endregion
@@ -5158,7 +5160,7 @@ class Fight {
                                 }
                             }
                         } catch (e: NullPointerException) {
-                            e.printStackTrace()
+                            log.error("Error en getGE", e)
                         }
                     }
                 }
@@ -5183,7 +5185,7 @@ class Fight {
                                         player.getQuestPersoByQuest(qEtape.getQuestData()!!)!!.monsterKill.put(ennemy.getMob()!!.template.getId(), 1.toShort())
                                         qEtape.getQuestData()!!.updateQuestData(player, false, 2)
                                     } catch (e: Exception) {
-                                        e.printStackTrace()
+                                        log.error("Error en getGE", e)
                                         player.sendMessage("Report to an admin : " + e.message)
                                     }
                                  }
@@ -5247,7 +5249,7 @@ class Fight {
                                 break
                             }
                         } catch (e: NullPointerException) {
-                            e.printStackTrace()
+                            log.error("Error en getGE", e)
                         }
                     }
                 }
@@ -5518,7 +5520,7 @@ class Fight {
                                 list = Fight.give(if (group.isFix()) GameMap.fixMobGroupObjects.get(this.getMapOld().getId().toString() + "," + group.getCellId())!! else group.getObjects(), winners)
                                 if(!group.isFix() && !feature.frigost.quests.QuestCombats.ephemeral(group)) this.getMapOld().spawnAfterTimeGroup()
                             }
-                        } catch (e: Exception) { e.printStackTrace(); }
+                        } catch (e: Exception) { log.error("Error en getGE", e); }
                     }
                 }
             }
@@ -6487,7 +6489,7 @@ class Fight {
             }
             return packet.toString()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en getGE", e)
             logger.error("Error cuando el servidor iba a enviar el paquete 'GE' : " + e.message + " " + e.localizedMessage)
             if (Logging.USE_LOG)
                 Logging.getInstance().write("Error", "Send fail : GE " + e.message + " " + e.localizedMessage )
@@ -6621,7 +6623,7 @@ class Fight {
         try {
             current = orderPlaying.get(this.curPlayer)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en getFighterByOrdreJeu", e)
             if (Logging.USE_LOG)
                 Logging.getInstance().write("Error", "getFighterByOrdreJeu error" + e.message + " " + e.localizedMessage)
         }
@@ -6657,7 +6659,7 @@ class Fight {
         try { runnable.run(); } catch (e: Exception) {
             if (Logging.USE_LOG)
                 Logging.getInstance().write("Error", "cast error" + e.message + " " + e.localizedMessage)
-            e.printStackTrace()
+            log.error("Error en cast", e)
         }
         SocketManager.GAME_SEND_GAF_PACKET_TO_FIGHT(this, 7, 0, fighter.getId())
     }

@@ -4,6 +4,9 @@ import org.starloco.locos.kernel.Main
 import org.starloco.locos.login.LoginClient
 import org.starloco.locos.`object`.Account
 import org.starloco.locos.`object`.Server
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("org.starloco.locos.login.packet.FriendServerList")
 
 object FriendServerList {
 
@@ -27,7 +30,7 @@ object FriendServerList {
             Main.database.playerData!!.load(account)
             client.send("AF" + getList(account))
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en get", e)
         }
     }
 

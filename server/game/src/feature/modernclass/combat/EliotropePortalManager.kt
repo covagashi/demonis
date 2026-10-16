@@ -304,7 +304,7 @@ class EliotropePortalManager private constructor() {
         }
     }
 
-    class Projection internal constructor(@JvmField val selected: GameCase?,
+    class Projection constructor(@JvmField val selected: GameCase?,
                                          @JvmField val effective: GameCase?,
                                          @JvmField val route: EliotropePortalNetwork.PortalRoute?,
                                          @JvmField val bonusPercent: Int) {
@@ -331,15 +331,15 @@ class EliotropePortalManager private constructor() {
                                                @JvmField val route: EliotropePortalNetwork.PortalRoute?) {
 
         companion object {
-            internal fun none(): TraversalOutcome {
+            fun none(): TraversalOutcome {
                 return TraversalOutcome(false, "NO_PORTAL", 0, null)
             }
 
-            internal fun blocked(reason: String): TraversalOutcome {
+            fun blocked(reason: String): TraversalOutcome {
                 return TraversalOutcome(false, reason, 0, null)
             }
 
-            internal fun traversed(ownerId: Int, route: EliotropePortalNetwork.PortalRoute): TraversalOutcome {
+            fun traversed(ownerId: Int, route: EliotropePortalNetwork.PortalRoute): TraversalOutcome {
                 return TraversalOutcome(true, "TRAVERSED", ownerId, route)
             }
         }

@@ -15,6 +15,9 @@ import kernel.Config
 
 import java.nio.charset.StandardCharsets
 import java.sql.SQLException
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.statics.data.PubData")
 
 class PubData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource) {
 
@@ -56,7 +59,7 @@ class PubData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource) {
                     while (RS.next()) {
                         val message = fixMojibake(RS.getString("data"))
                         if (isLegacyAutoCleanWarning(message)) {
-                            System.out.println("[Demonis 1.5.1] Publicación de purga automática ignorada.")
+                            log.info("[Demonis 1.5.1] Publicación de purga automática ignorada.")
                             continue
                         }
                         WorldPub.pubs.add(message!!)

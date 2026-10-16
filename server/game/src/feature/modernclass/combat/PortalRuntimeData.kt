@@ -514,7 +514,7 @@ object PortalRuntimeData {
         return result
     }
 
-    class RankData internal constructor(@JvmField val alias: Int, @JvmField val classId: Int, @JvmField val spellName: String,
+    class RankData constructor(@JvmField val alias: Int, @JvmField val classId: Int, @JvmField val spellName: String,
                                         @JvmField val grade: Int, @JvmField val unlockLevel: Int, @JvmField val apCost: Int,
                                         @JvmField val rangeMin: Int, @JvmField val rangeMax: Int, @JvmField val criticalRate: Int,
                                         @JvmField val castsPerTurn: Int, normalEffects: List<String>, criticalEffects: List<String>) {

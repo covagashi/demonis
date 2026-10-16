@@ -8,6 +8,10 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 */
 package feature.modernclass
 
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernSpellProgressionPolicySelfTest")
+
 object ModernSpellProgressionPolicySelfTest {
     @JvmStatic
     fun main(args: Array<String>) {
@@ -30,7 +34,7 @@ object ModernSpellProgressionPolicySelfTest {
                 "El último grado de un hechizo de dos grados debe quedar como rango 1 sin crear rango 2.")
         require(!ModernSpellProgressionPolicy.canSpendSpellPoints(threeGrade.legacySpellId),
                 "Los puntos de hechizo deben seguir gestionados por la política moderna.")
-        println("R133_PROGRESSION_POLICY_OK spells=154 ranks=427 twoGradePolicy=OK")
+        log.info("R133_PROGRESSION_POLICY_OK spells=154 ranks=427 twoGradePolicy=OK")
     }
 
     private fun require(condition: Boolean, message: String) {

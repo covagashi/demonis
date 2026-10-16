@@ -16,7 +16,6 @@ object QuestShop {
         @JvmField val issued: Long = now
         @JvmField val key: String = "shop:" + UUID.randomUUID()
         var consumed: Boolean = false
-            internal set
     }
 
     @JvmStatic

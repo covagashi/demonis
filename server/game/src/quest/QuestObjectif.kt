@@ -4,6 +4,9 @@ import other.Action
 
 import java.util.ArrayList
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("quest.QuestObjectif")
 
 /**
  * Creado por Locos el 23/01/2017.
@@ -32,7 +35,7 @@ class QuestObjectif(val id: Int, val xp: Int, val kamas: Int, objects: String, a
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error", e)
         }
 
         try {
@@ -46,7 +49,7 @@ class QuestObjectif(val id: Int, val xp: Int, val kamas: Int, objects: String, a
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error", e)
         }
     }
 

@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package feature.modernclass
 
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernClassRegistrySelfTest")
 
 object ModernClassRegistrySelfTest {
     @JvmStatic
@@ -42,7 +45,7 @@ object ModernClassRegistrySelfTest {
                             && definition.boostForce == definition.boostAgi,
                     "Las cuatro curvas elementales deben permanecer equilibradas para " + definition.name)
         }
-        println("MODERN_CLASS_REGISTRY_OK playable=19 modern=7 liveVisuals=7")
+        log.info("MODERN_CLASS_REGISTRY_OK playable=19 modern=7 liveVisuals=7")
     }
 
     private fun expectedGfx(classId: Int, sex: Int): Int {

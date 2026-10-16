@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package feature.modernclass
 
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernSpellSourceCatalogSelfTest")
 
 object ModernSpellSourceCatalogSelfTest {
     @JvmStatic
@@ -50,7 +53,7 @@ object ModernSpellSourceCatalogSelfTest {
                     "Classe Portal r133 non reconnue : " + classId)
         }
 
-        println("R133_SOURCE_CATALOG_OK spells=154 portal=132 roublard=22 classes=7 perClass=22")
+        log.info("R133_SOURCE_CATALOG_OK spells=154 portal=132 roublard=22 classes=7 perClass=22")
     }
 
     private fun require(condition: Boolean, message: String) {

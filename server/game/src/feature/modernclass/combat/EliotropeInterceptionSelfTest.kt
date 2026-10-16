@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package feature.modernclass.combat
 
 import fight.spells.SpellGrade
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.EliotropeInterceptionSelfTest")
 
 object EliotropeInterceptionSelfTest {
     @JvmStatic
@@ -22,7 +25,7 @@ object EliotropeInterceptionSelfTest {
         }
         require(!SpellGrade.usesDemonisEliotropeRuntime(1), "Un hechizo Retro no debe ser interceptado.")
         require(mappings == 22, "22 interceptions attendues.")
-        println("ELIOTROPE_INTERCEPTION_OK mappings=22 precedence=dedicated_before_portal beforeRetro=1 doubleExecution=0")
+        log.info("ELIOTROPE_INTERCEPTION_OK mappings=22 precedence=dedicated_before_portal beforeRetro=1 doubleExecution=0")
     }
 
     private fun require(condition: Boolean, message: String) {

@@ -2,6 +2,9 @@ package job
 
 import java.util.ArrayList
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("job.Job")
 
 class Job(val id: Int, tools: String, crafts: String, skills: String) {
 
@@ -15,7 +18,7 @@ class Job(val id: Int, tools: String, crafts: String, skills: String) {
                 try {
                     this.tools.add(Integer.parseInt(str))
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error", e)
                 }
             }
         }
@@ -28,7 +31,7 @@ class Job(val id: Int, tools: String, crafts: String, skills: String) {
                         list.add(Integer.parseInt(str2))
                     this.crafts[skID] = list
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error", e)
                 }
             }
         }

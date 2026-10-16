@@ -31,6 +31,9 @@ import util.TimerWaiter
 import java.util.ArrayList
 import java.util.List
 import java.util.concurrent.TimeUnit
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("area.map.GameCase")
 
 
 
@@ -173,8 +176,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
             try {
                 this._players!!.add(player)
             } catch (e: Exception) {
-                System.out.println("Error al añadir jugador: " + e.message)
-                e.printStackTrace()
+                log.info("Error al añadir jugador: " + e.message)
+                log.error("Error en addPlayer", e)
                 return
             }
         } else {}
@@ -192,13 +195,13 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                 try {
                     this._players!!.remove(player)
                 } catch (e: Exception) {
-                    System.out.println("Error al eliminar jugador: " + e.message)
-                    e.printStackTrace()
+                    log.info("Error al eliminar jugador: " + e.message)
+                    log.error("Error en removePlayer", e)
                     return
                 }
             }
             else {
-                System.out.println("Jugador no encontrado en la lista: " + player + " / " + this._players)
+                log.info("Jugador no encontrado en la lista: " + player + " / " + this._players)
             }
         }
         else {}
@@ -973,7 +976,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
           actionID = Integer.parseInt(GA.args!!.javaSplit(";")[1])
           CcellID = GA.args!!.javaSplit(";")[0].toShort()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en startAction", e)
         }
         if (actionID == -1) {
             SocketManager.GAME_SEND_MESSAGE(player, "Error action id null.")
@@ -1115,7 +1118,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
                     park.etable.stream().filter { mount -> mount != null }.forEach { mount -> mount.checkBaby(player) }
                     park.getListOfRaising().stream().filter { integer -> World.world.getMountById(integer) != null }.forEach { integer -> World.world.getMountById(integer).checkBaby(player) }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en startAction", e)
                 }
 
                 if(park.guild != null)
@@ -1281,7 +1284,7 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
         try {
           actionID = Integer.parseInt(GA.args!!.javaSplit(";")[1])
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en finishAction", e)
         }
         if (actionID == -1)
             return

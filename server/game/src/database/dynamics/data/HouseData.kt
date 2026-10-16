@@ -9,6 +9,9 @@ import game.world.World
 
 import java.sql.PreparedStatement
 import java.sql.SQLException
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.dynamics.data.HouseData")
 
 class HouseData(dataSource: HikariDataSource) : AbstractDAO<House>(dataSource) {
 
@@ -79,11 +82,9 @@ class HouseData(dataSource: HikariDataSource) : AbstractDAO<House>(dataSource) {
                         "La maison en [" + World.world.getMap(house.houseMapId.toShort())!!.x + "," +
                                 World.world.getMap(house.houseMapId.toShort())!!.y + "] ha sido puesto de nuevo en venta."
                     )
-                    System.out.println(
-                        "La maison en [" + World.world.getMap(house.houseMapId.toShort())!!.x + "," +
+                    log.info("La maison en [" + World.world.getMap(house.houseMapId.toShort())!!.x + "," +
                                 World.world.getMap(house.houseMapId.toShort())!!.y + "] id : " + id +
-                                " puesto de nuevo en venta porque el propietario eliminado tenía un valor de " + pricebase
-                    )
+                                " puesto de nuevo en venta porque el propietario eliminado tenía un valor de " + pricebase)
 
                     house.ownerId = 0
                     house.sale = pricebase

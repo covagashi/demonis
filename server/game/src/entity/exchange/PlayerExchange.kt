@@ -14,6 +14,9 @@ import `object`.GameObject
 import `object`.ObjectTemplate
 import org.apache.commons.lang3.ArrayUtils
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.exchange.PlayerExchange")
 
 open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, player2) {
 
@@ -155,7 +158,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
             }
             str += " con " + kamas1 + " K.\n"
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en apply", e)
         }
         try {
             str += "Con " + this.player2.getName()
@@ -166,7 +169,7 @@ open class PlayerExchange(player1: Player, player2: Player) : Exchange(player1, 
             if (Logging.USE_LOG)
             Logging.getInstance().write("Object", "Exchange : " + str)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en apply", e)
         }
 
         if( (this.player2.getKamas() + (-kamas2 + kamas1)) < 0){

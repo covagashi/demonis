@@ -7,6 +7,9 @@ import game.world.World
 import kernel.Main
 
 import java.sql.SQLException
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.dynamics.data.SpellEffectData")
 
 class SpellEffectData(dataSource: HikariDataSource) : AbstractDAO<Effect>(dataSource) {
 
@@ -37,7 +40,7 @@ class SpellEffectData(dataSource: HikariDataSource) : AbstractDAO<Effect>(dataSo
                 if (spellG != null) {
                     spellG.addEffectSpell(se2)
                 } else {
-                    System.out.println("Spellgrade $gradeid no encontrado para el hechizo $spellid para añadir un efecto")
+                    log.info("Spellgrade $gradeid no encontrado para el hechizo $spellid para añadir un efecto")
                 }
             }
         } catch (e: SQLException) {

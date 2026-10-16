@@ -12,11 +12,11 @@ import feature.gladiatrool.GladiaRuntime
 import game.world.World
 import util.TimerWaiter
 import java.util.concurrent.TimeUnit
-import java.util.logging.Level
-import java.util.logging.Logger
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 
 object Gladiatrool {
-    private val LOG = Logger.getLogger("DemonisGladiatrool")
+    private val LOG = LoggerFactory.getLogger("DemonisGladiatrool")
 
     @JvmStatic
     fun initialize() {
@@ -37,7 +37,7 @@ object Gladiatrool {
         if (mapId < 15000 || mapId >= 15080 || (mapId - 15000) % 8 != 0) return
         val map = World.world.getMap(mapId)
         if (map == null) {
-            LOG.warning("Gladiatrool : mapa ausente $mapId")
+            LOG.warn("Gladiatrool : mapa ausente $mapId")
             return
         }
         synchronized(map) {
@@ -45,13 +45,13 @@ object Gladiatrool {
             try {
                 val data = GladiaRuntime.group((mapId - 15000) / 8 + 1, World.world.getMonstres())
                 if (data == null) {
-                    LOG.warning("Gladiatrool : pool insuficiente en $mapId, ningún grupo publicado")
+                    LOG.warn("Gladiatrool : pool insuficiente en $mapId, ningún grupo publicado")
                     return
                 }
                 val group = map.spawnGroupGladiatrool(data)
-                if (group == null || group.mobs.size != 4) LOG.warning("Gladiatrool : grupo rechazado en $mapId")
+                if (group == null || group.mobs.size != 4) LOG.warn("Gladiatrool : grupo rechazado en $mapId")
             } catch (e: RuntimeException) {
-                LOG.log(Level.WARNING, "Gladiatrool : generación interrumpida sin recursión en $mapId", e)
+                LOG.warn("Gladiatrool : generación interrumpida sin recursión en $mapId", e)
             }
         }
     }

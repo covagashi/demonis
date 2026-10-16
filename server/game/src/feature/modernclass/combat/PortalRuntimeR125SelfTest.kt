@@ -10,6 +10,9 @@ package feature.modernclass.combat
 
 import java.util.Arrays
 import java.util.HashSet
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.PortalRuntimeR125SelfTest")
 
 object PortalRuntimeR125SelfTest {
     private val ZOBAL_ALIASES = intArrayOf(
@@ -33,7 +36,7 @@ object PortalRuntimeR125SelfTest {
         verifySteamer()
         verifyPortalSentinels()
 
-        println("R125_PORTAL_RUNTIME_OK aliases=44 zobal=22 steamer=22 ranks=132 shapes=C,L,O,P,T,X")
+        log.info("R125_PORTAL_RUNTIME_OK aliases=44 zobal=22 steamer=22 ranks=132 shapes=C,L,O,P,T,X")
     }
 
     private fun verifyZobal() {

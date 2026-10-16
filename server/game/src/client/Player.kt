@@ -73,6 +73,9 @@ import java.util.*
 import java.util.Map.Entry
 import java.util.concurrent.TimeUnit
 import java.util.regex.Pattern
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("client.Player")
 
 class Player {
     companion object {
@@ -267,7 +270,7 @@ return (i2).toString()+ "|0"
     @JvmField var isNew = false
     @JvmField var controleinvo = false
     @JvmField var noxp = false
-    internal var prestigeProgress = feature.prestige.PrestigePolicy.Progress(0, 0, 0)
+    @JvmField var prestigeProgress = feature.prestige.PrestigePolicy.Progress(0, 0, 0)
     @JvmField var needRestat = 0.toByte()
     //Suiveur - Seguimiento
     @JvmField var follower: MutableMap<Int, Player> = HashMap()
@@ -292,35 +295,35 @@ return (i2).toString()+ "|0"
     @JvmField var enteredOnEnnemyFaction = 0L
     @JvmField var donjon = false
     @JvmField var thisCases: ArrayList<Int> = ArrayList()
-    internal var id = 0
-    internal var name: String? = null
-    internal var sexe = 0
-    internal var classe = 0
-    internal var secondaryClass = 0
+    @JvmField var id = 0
+    @JvmField var name: String? = null
+    @JvmField var sexe = 0
+    @JvmField var classe = 0
+    @JvmField var secondaryClass = 0
     private var classeinit: Classe? = null
-    internal var color1 = 0
-    internal var color2 = 0
-    internal var color3 = 0
-    internal var level = 0
-    internal var energy = 0
-    internal var exp = 0L
-    internal var curPdv = 0
-    internal var maxPdv = 0
-    internal var statsParcho = Stats(true)
-    internal var kamas = 0L
+    @JvmField var color1 = 0
+    @JvmField var color2 = 0
+    @JvmField var color3 = 0
+    @JvmField var level = 0
+    @JvmField var energy = 0
+    @JvmField var exp = 0L
+    @JvmField var curPdv = 0
+    @JvmField var maxPdv = 0
+    @JvmField var statsParcho = Stats(true)
+    @JvmField var kamas = 0L
     private var _spellPts = 0
     private var _capital = 0
     private var _size = 0
-    internal var gfxId = 0
-    internal var _orientation = 1
-    internal var account: Account? = null
+    @JvmField var gfxId = 0
+    @JvmField var _orientation = 1
+    @JvmField var account: Account? = null
     //PDV
     private var _accID = 0
     private var canAggro = true
     //Emote
-    internal var emotes: MutableList<Int> = ArrayList()
+    @JvmField var emotes: MutableList<Int> = ArrayList()
     //Variables de ali
-    internal var _align = 0.toByte()
+    @JvmField var _align = 0.toByte()
     private var _deshonor = 0
     private var _honor = 0
     private var _showWings = false
@@ -328,13 +331,13 @@ return (i2).toString()+ "|0"
     private var _guildMember: GuildMember? = null
     private var _showFriendConnection = false
     private var _canaux: String? = null
-    internal var fight: Fight? = null
+    @JvmField var fight: Fight? = null
     private var away = false
-    internal var curMap: GameMap? = null
-    internal var curCell: GameCase? = null
+    @JvmField var curMap: GameMap? = null
+    @JvmField var curCell: GameCase? = null
     private var ready = false
-    internal var isOnline = false
-    internal var party: Party? = null
+    @JvmField var isOnline = false
+    @JvmField var party: Party? = null
     private var duelId = -1
     private val buffs: MutableMap<Int, Effect> = HashMap()
     private var objects: MutableMap<Long, GameObject> = HashMap()
@@ -361,10 +364,10 @@ return (i2).toString()+ "|0"
     //Título
     private var _title = 0.toByte()
     //Matrimonio
-    internal var wife = 0
+    @JvmField var wife = 0
     private var _isOK = 0
     //Fantome
-    internal var isGhost = false
+    @JvmField var isGhost = false
     private var _Speed = 0
     //Mercader
     private var _seeSeller = false
@@ -378,12 +381,12 @@ return (i2).toString()+ "|0"
     private var endFightAction: Action? = null
     private var hasMobGroup: Monster.MobGroup? = null
     //Objeto clase
-    internal var objectsClassSpell: MutableMap<Int, HashMap<Int, Int>> = HashMap()
+    @JvmField var objectsClassSpell: MutableMap<Int, HashMap<Int, Int>> = HashMap()
     private var _bendHechizo = 0
     private var _bendEfecto = 0
     private var _bendModif = 0
     // Taverne
-    internal var timeTaverne = 0L
+    @JvmField var timeTaverne = 0L
     //GA
     private var _gameAction: GameAction? = null
     //Número
@@ -391,7 +394,7 @@ return (i2).toString()+ "|0"
     private var _spec = false
     //Traque
     private var _traqued: Stalk? = null
-    internal var doAction = false
+    @JvmField var doAction = false
     //FullMorph Stats
     private var _morphMode = false
     // DEMONIS_GLADIA_1854 : surcouche de ejecuta, jamás un objeto equipado real.
@@ -429,7 +432,7 @@ return (i2).toString()+ "|0"
     //-1 quiere decir que la nadie  nunca es conecta
     private var isInPrivateArea = false
     @JvmField var start: Start? = null
-    internal var groupe: Group? = null
+    @JvmField var groupe: Group? = null
     private var isInvisible = false
     private val questList: MutableMap<Int, QuestPlayer> = HashMap()
     private var changeName = false
@@ -468,8 +471,8 @@ return (i2).toString()+ "|0"
     private var deadType = 0.toByte()
     private var deadTime = 0L
     private var killByTypeId = 0L
-    internal var totalKills = 0L
-    internal var exchangeAction: ExchangeAction<*>? = null
+    @JvmField var totalKills = 0L
+    @JvmField var exchangeAction: ExchangeAction<*>? = null
 
     constructor(id: Int, name: String, groupe: Int, sexe: Int, classe: Int, color1: Int, color2: Int, color3: Int, kamas: Long, pts: Int, _capital: Int, energy: Int, level: Int, exp: Long, _size: Int, _gfxid: Int, alignement: Byte, account: Int, stats: MutableMap<Int, Int>, seeFriend: Byte, seeAlign: Byte, seeSeller: Byte, canaux: String, map: Short, cell: Int, stuff: String, storeObjets: String, pdvPer: Int, spells: String, savePos: String, jobs: String, mountXp: Int, mount: Int, honor: Int, deshonor: Int, alvl: Int, z: String, title: Byte, wifeGuid: Int, morphMode: String, allTitle: String?, emotes: String, prison: Long, isNew: Boolean, parcho: String, timeDeblo: Long, noall: Boolean, deadInformation: String, needRestat: Byte, totalKills: Long, isParcho: Int) {
             var stuff = stuff
@@ -524,7 +527,7 @@ return (i2).toString()+ "|0"
             this.deadType = (split[2]).toByte()
             this.killByTypeId = (split[3]).toLong()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en nombreValido", e)
         }
         this.totalKills = totalKills
         this.needRestat = needRestat
@@ -569,7 +572,7 @@ return (i2).toString()+ "|0"
                     try {
                         _zaaps.add((str).toShort())
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en nombreValido", e)
                     }
                 }
             }
@@ -590,7 +593,7 @@ return (i2).toString()+ "|0"
                 try {
                     guid = (infos[0]).toLong()
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en nombreValido", e)
                     continue
                 }
 
@@ -605,7 +608,7 @@ return (i2).toString()+ "|0"
                         }
                     }
                 }catch (e: Exception){
-                    e.printStackTrace()
+                    log.error("Error en nombreValido", e)
                     //println(this.getName() + " - Error al crear la mascota "+ obj.getGuid() + " - " + e )
                     continue
                 }
@@ -624,7 +627,7 @@ return (i2).toString()+ "|0"
                         }
 
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en nombreValido", e)
             }
 
             if (!storeObjets.equals("")) {
@@ -636,7 +639,7 @@ return (i2).toString()+ "|0"
                         guid = (infos[0]).toLong()
                         price = (infos[1]).toInt()
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en nombreValido", e)
                         continue
                     }
 
@@ -675,7 +678,7 @@ return (i2).toString()+ "|0"
                             SM.addXp(this, Math.max(0, xp))
                     } catch (e: Exception) {
 
-                        e.printStackTrace()
+                        log.error("Error en nombreValido", e)
                     }
                 }
             }
@@ -687,7 +690,7 @@ return (i2).toString()+ "|0"
                 setFuneral()
             this.isParcho = isParcho
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en nombreValido", e)
         }
     }
 
@@ -1597,7 +1600,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                 }
                 runtimePlaces.put(id, place)
             } catch (e1: NumberFormatException) {
-                e1.printStackTrace()
+                log.error("Error en parseSpells", e1)
             }
         }
     }
@@ -1617,7 +1620,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                     learnSpell(id, lvl, false, true, false)
                 _sortsPlaces.put(id, place)
             } catch (e1: NumberFormatException) {
-                e1.printStackTrace()
+                log.error("Error en parseSpellsFullMorph", e1)
             }
         }
     }
@@ -1635,7 +1638,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                 learnSpell(id, lvl, false, false, false)
                 _sortsPlaces.put(id, place)
             } catch (e1: NumberFormatException) {
-                e1.printStackTrace()
+                log.error("Error en parseSpellsFullMorphGladia", e1)
             }
         }
         SocketManager.GAME_SEND_SPELL_LIST(this)
@@ -2194,7 +2197,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
                         this.donjon = fullMorph.get("donjon").equals("1")
                         this.useCac = false
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en setFullMorph", e)
                     }
                 }
             }
@@ -2588,7 +2591,7 @@ return if (sorts.length == 0) "" else sorts.substring(0, sorts.length - 1)
             try {
                 client.parsePacket("GI")
             } catch (e: InterruptedException) {
-                e.printStackTrace()
+                log.error("Error en sendGameCreate", e)
             }
         }
     }
@@ -3132,7 +3135,7 @@ return (1).toString()+ c + 1 + c + 1
             else
                 SocketManager.GAME_SEND_EMOTICONE_TO_FIGHT(fight!!, 7, this.getId(), id)
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en useSmiley", e)
         }
     }
 
@@ -4031,7 +4034,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             cellID = java.util.regex.Pattern.compile(";").split(GA.args!!)[0].toInt()
             action = java.util.regex.Pattern.compile(";").split(GA.args!!)[1].toInt()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en startActionOnCell", e)
         }
         if (cellID == -1 || action == -1)
             return
@@ -4056,7 +4059,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         try {
             cellID = java.util.regex.Pattern.compile(";").split(GA.args!!)[0].toInt()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en finishActionOnCell", e)
         }
         if (cellID == -1)
             return
@@ -4338,7 +4341,7 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
             }
         }
         catch (e: Exception){
-            e.printStackTrace()
+            log.error("Error en teleport", e)
             if (Logging.USE_LOG)
                 Logging.getInstance().write("error", "tp error 2 " + e.message + " " + e.getLocalizedMessage())
             return
@@ -4505,7 +4508,7 @@ return (GameServer.getClients().size).toString()+ ""
             }
             SocketManager.GAME_SEND_STATS_PACKET(this)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en Restat_Stats", e)
             GameServer.a(e.message!!)
         }
     }
@@ -4732,7 +4735,7 @@ return (GameServer.getClients().size).toString()+ ""
             val infos = java.util.regex.Pattern.compile(",").split(_savePos)
             this.teleport((infos[0]).toShort(), (infos[1]).toInt())
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en warpToSavePos", e)
         }
     }
 
@@ -5169,7 +5172,7 @@ return (GameServer.getClients().size).toString()+ ""
         try {
             map = java.util.regex.Pattern.compile(",").split(_savePos)[0]
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en parseZaapList", e)
         }
 
         val str = StringBuilder()
@@ -6634,7 +6637,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             enteredOnEnnemyFaction = 0
             warpToSavePos()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en leaveFaction", e)
         }
     }
 
@@ -7774,7 +7777,7 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
             this.lastTonicPacket = packet
         }
         catch (e: Exception){
-            println(e)
+            log.info(e.toString())
         }
         return packet
     }

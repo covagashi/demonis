@@ -82,6 +82,8 @@ import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 import java.util.stream.Collectors
 
+private val log = LoggerFactory.getLogger("game.world.World")
+
 class World {
     companion object {
         @JvmStatic
@@ -111,7 +113,7 @@ class World {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en sendWebhookMessage", e)
             }
         }
         @JvmStatic
@@ -141,7 +143,7 @@ class World {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en sendWebhookInformations", e)
             }
         }
         @JvmStatic
@@ -171,7 +173,7 @@ class World {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en sendWebhookInformationsServeur", e)
             }
         }
         @JvmField
@@ -479,7 +481,7 @@ class World {
                     val petTochange = PetsEntry.get(guid)
                     if(petTochange != null){
                         petTochange.objectId = newID
-                        println("" + guid + " : corrección de ID : " + newID)
+                        log.info("" + guid + " : corrección de ID : " + newID)
                         Database.getStatics().petData.updateID(petTochange,guid)
                         PetsEntry.remove(guid)
                         PetsEntry.put(newID,petTochange)
@@ -801,24 +803,24 @@ class World {
                 val idDD = -1*DD.getStats().getEffect(Constant.STATS_DD_ID)
                 if(idDD == 0){
                     dupplication = true
-                    println("DD " + idDD + " - ID non valide" )
+                    log.debug("DD " + idDD + " - ID non valide")
                 }
 
                 if(!dupplication) {
                     val RealMount = World.world.getMountById(idDD)
                     if (RealMount == null) {
                         dupplication = true
-                        println("DD " + idDD + " - no encontrada" )
+                        log.info("DD " + idDD + " - no encontrada")
                     }
 
                     if(!dupplication) {
                         for (test in World.world.getMountparks().values) {
                             if (test.getListOfRaising().contains(idDD)) {
                                 dupplication = true
-                                println("DD " + idDD + " - ya en el cercado" )
+                                log.info("DD " + idDD + " - ya en el cercado")
                             }
                             if (test.etable.contains(RealMount)) {
-                                println("DD " + idDD + " - ya en el establo" )
+                                log.info("DD " + idDD + " - ya en el establo")
                                 dupplication = true
                             }
                         }
@@ -826,7 +828,7 @@ class World {
                     if(!dupplication) {
                         for (player in World.world.getPlayers()) {
                             if (player.getMount() == RealMount){
-                                println("DD " + idDD + " - ya equipada" )
+                                log.info("DD " + idDD + " - ya equipada")
                                 dupplication = true
                             }
                         }
@@ -854,18 +856,18 @@ class World {
 
         for (test in World.world.getMountparks().values) {
             if (test.getListOfRaising().contains(idDD)) {
-                println("DD " + idDD + " - ya en el cercado" )
+                log.info("DD " + idDD + " - ya en el cercado")
                 return true
             }
             if (test.etable.contains(RealMount)) {
-                println("DD " + idDD + " - ya en el establo" )
+                log.info("DD " + idDD + " - ya en el establo")
                 return true
             }
         }
 
         for (player in World.world.getPlayers()) {
             if (player.getMount() == RealMount){
-                println("DD " + idDD + " - ya equipada" )
+                log.info("DD " + idDD + " - ya equipada")
                 return true
             }
         }
@@ -911,7 +913,7 @@ class World {
                             val zonedDateTimeFromMysql = insant.atZone(ZoneId.systemDefault())
                             if (zonedDateTimeFromMysql.isBefore(MaximumDate)) {
                                 if (wA.getRole() != 1) {
-                                    println("La cuenta " + account.name + " debe eliminarse pero no se hará por ser Donador o superior")
+                                    log.info("La cuenta " + account.name + " debe eliminarse pero no se hará por ser Donador o superior")
                                 } else {
                                     //if (perso.getGroupe() == null) {
                                     val now = LocalDateTime.now()
@@ -923,14 +925,14 @@ class World {
                                         val table = dateactuelle.javaSplit("~")
                                         val lastConnection = LocalDate.parse(table[0] + "-" + table[1] + "-" + table[2])
                                         if (lastConnection.isBefore(UnUsedDate3)) {
-                                            println("La cuenta " + account.name + " va a ser eliminado por llevar sin conectarse más de " + Constant.AUTO_CLEAN_MONTH + " mois :" + zonedDateTimeFromMysql + " / Última conexión al juego " + lastConnection)
+                                            log.info("La cuenta " + account.name + " va a ser eliminado por llevar sin conectarse más de " + Constant.AUTO_CLEAN_MONTH + " mois :" + zonedDateTimeFromMysql + " / Última conexión al juego " + lastConnection)
                                             fullClearAccount(account)
                                             accountCleared++
                                         }
                                     }
                                     else {
                                         //World.world.sendWebhookInformationsServeur("Le compte **" + account.pseudo + "** eliminado porque nunca se conectó y fue creado hace más de " + Constant.AUTO_CLEAN_MONTH + " mois :" + datecreation)
-                                        println("La cuenta " + account.pseudo + " debe eliminarse porque la cuenta nunca se conectó y fue creada hace más de " + Constant.AUTO_CLEAN_MONTH + " mois : " + datecreation)
+                                        log.info("La cuenta " + account.pseudo + " debe eliminarse porque la cuenta nunca se conectó y fue creada hace más de " + Constant.AUTO_CLEAN_MONTH + " mois : " + datecreation)
                                         fullClearAccount(account)
                                         accountCleared++
                                     }
@@ -938,7 +940,7 @@ class World {
                                 }
                             }
                         } else {
-                            println("Extrañamente no hay última conexión a la cuenta Web " + wA.name)
+                            log.info("Extrañamente no hay última conexión a la cuenta Web " + wA.name)
                         }
                     } else {
 
@@ -954,7 +956,7 @@ class World {
                                 //println("Sin cuenta Web asociada a la cuenta " + account.name + " última conexión en juego " + lastConnection)
                                 if (lastConnection.isBefore(UnUsedDate3)) {
                                     //World.world.sendWebhookInformationsServeur("Le compte **" + account.pseudo + "** eliminado por llevar sin conectarse más de " + Constant.AUTO_CLEAN_MONTH + " mois :" + lastConnection)
-                                    println("La cuenta " + account.pseudo + " debe eliminarse porque la cuenta lleva sin usarse más de " + Constant.AUTO_CLEAN_MONTH + " meses : Última conexión al juego " + lastConnection)
+                                    log.info("La cuenta " + account.pseudo + " debe eliminarse porque la cuenta lleva sin usarse más de " + Constant.AUTO_CLEAN_MONTH + " meses : Última conexión al juego " + lastConnection)
                                     fullClearAccount(account)
                                     accountCleared++
                                 }
@@ -962,7 +964,7 @@ class World {
                             else{
                                 if(datecreation.isBefore(UnUsedDate3)){
                                     //World.world.sendWebhookInformationsServeur("Le compte **" + account.pseudo + "** eliminado porque nunca se conectó y fue creado hace más de " + Constant.AUTO_CLEAN_MONTH + " mois :" + datecreation)
-                                    println("La cuenta " + account.pseudo + " debe eliminarse porque la cuenta nunca se conectó y fue creada hace más de " + Constant.AUTO_CLEAN_MONTH + " mois : " + datecreation)
+                                    log.info("La cuenta " + account.pseudo + " debe eliminarse porque la cuenta nunca se conectó y fue creada hace más de " + Constant.AUTO_CLEAN_MONTH + " mois : " + datecreation)
                                     fullClearAccount(account)
                                     accountCleared++
                                 }
@@ -977,8 +979,8 @@ class World {
 
         }
 
-        println("" + accountCleared + " comptes purgés")
-        println("" + playerCleared + " personnages purgés")
+        log.info("" + accountCleared + " comptes purgés")
+        log.info("" + playerCleared + " personnages purgés")
     }
 
     private fun fullClearAccount(account: Account): Map<String, Int> {
@@ -1009,7 +1011,7 @@ class World {
         val iterator = copiedMap.entries.iterator()
         while (iterator.hasNext()) {
             val entry = iterator.next()
-            println("Eliminación del personaje " + entry.value.getName() + " porque está vinculado a la cuenta")
+            log.info("Eliminación del personaje " + entry.value.getName() + " porque está vinculado a la cuenta")
             World.sendWebhookInformations(Config.INSTANCE.DISCORD_CHANNEL_INFO!!,"Le personnage "+entry.value.getName()+" eliminado porque lleva más de 9 meses sin conectarse.",entry.value )
             account.deletePlayer(entry.value.getId())
             (account.players as MutableMap).remove(entry.value.getId())
@@ -1084,7 +1086,7 @@ class World {
                                 try {
                                     subArea = subAreas.get(Integer.parseInt(sub))!!
                                 } catch (e: Exception) {
-                                    e.printStackTrace()
+                                    log.error("Error en loadExtraMonster", e)
                                 }
                                 if (subArea == null)
                                     continue
@@ -1123,7 +1125,7 @@ class World {
                 }
                 mapPossible.clear()
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en loadExtraMonster", e)
                 mapPossible.clear()
                 logger.error("Error al intentar colocar el monstruo extra, causado por : " + e.message)
             }
@@ -1786,7 +1788,7 @@ class World {
                 txtStat.put(Constant.STATS_DATE, stats.substring(3) + "")
                 return GameObject(id, template, qua, Constant.ITEM_POS_NO_EQUIPED, Stats(false, null), ArrayList<Effect>(), HashMap<Int, Int>(), txtStat, puit, rarity, mimibiote)
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en newObjet", e)
                 return GameObject(id, template, qua, pos, stats, 0,rarity, -1)
             }
         }
@@ -2023,7 +2025,7 @@ fun getNextLineHdvId(): Int {
 
                     if(test!!.rank != 1 && test.rights == 1){
                         test.setAllRights(test.rank, (test.getXpGive()).toByte(), 29694, test.player) //1 => Meneur (Todos derechos)
-                        println("Se resetean los derechos de "+test.player.getName()+" porque derecho 1 pero no es líder")
+                        log.info("Se resetean los derechos de "+test.player.getName()+" porque derecho 1 pero no es líder")
                     }
 
 
@@ -2038,7 +2040,7 @@ fun getNextLineHdvId(): Int {
             }
 
             if(isInactifGuild){
-                println("El gremio " + guild.value.name +" está inactivo, se elimina")
+                log.info("El gremio " + guild.value.name +" está inactivo, se elimina")
                 sendWebhookInformationsServeur("Eliminación del gremio **" + guild.value.name +"** car vide")
                 ids.add(guild.value.id)
             }

@@ -9,6 +9,9 @@ import util.TimerWaiter
 
 import java.util.ArrayList
 import java.util.concurrent.TimeUnit
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.monster.boss.Bandit")
 
 class Bandit(mobs: String, maps: String, time: Long) {
 
@@ -24,7 +27,7 @@ class Bandit(mobs: String, maps: String, time: Long) {
                 try {
                     _mob = Integer.parseInt(mob)
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error", e)
                 }
                 if (_mob == null)
                     continue
@@ -40,7 +43,7 @@ class Bandit(mobs: String, maps: String, time: Long) {
                 try {
                     _map = java.lang.Short.parseShort(map)
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error", e)
                 }
                 if (_map == null)
                     continue
@@ -122,7 +125,7 @@ class Bandit(mobs: String, maps: String, time: Long) {
                 map.spawnNewGroup(false, map.getRandomFreeCellId(), groupData, "")
                 Database.getDynamics().gangsterData.update(bandit)
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en pop", e)
                 TimerWaiter.addNext(Runnable { pop(bandit, actuel) }, 60000, TimeUnit.MILLISECONDS)
             }
         }

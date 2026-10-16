@@ -10,6 +10,8 @@ import kernel.Config
 import kernel.Main
 import org.slf4j.LoggerFactory
 
+private val log = LoggerFactory.getLogger("database.site.SitesDatabase")
+
 class SitesDatabase {
     //connection
     lateinit var dataSource: HikariDataSource
@@ -51,7 +53,7 @@ class SitesDatabase {
             initializeData()
             logger.info("Datos de base de datos cargados")
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en initializeConnection", e)
             return false
         }
         return true

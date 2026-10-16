@@ -10,6 +10,9 @@ import java.util.ArrayList
 import java.util.Collections
 import java.util.HashMap
 import java.util.HashSet
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.stars.StarPersistenceManager")
 
 object StarPersistenceManager {
 
@@ -26,7 +29,7 @@ object StarPersistenceManager {
         ensureTable()
         restore()
         scheduleNextSave()
-        println("[v1.5.0] Monster star persistence ready.")
+        log.info("[v1.5.0] Monster star persistence ready.")
     }
 
     @Synchronized
@@ -74,7 +77,7 @@ object StarPersistenceManager {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.0] Star persistence table init failed: " + e.message)
+            log.error("[v1.5.0] Star persistence table init failed: " + e.message)
         }
     }
 
@@ -195,7 +198,7 @@ object StarPersistenceManager {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.0] Star persistence load failed: " + e.message)
+            log.error("[v1.5.0] Star persistence load failed: " + e.message)
         }
 
         return result
@@ -255,7 +258,7 @@ object StarPersistenceManager {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.0] Star persistence save failed: " + e.message)
+            log.error("[v1.5.0] Star persistence save failed: " + e.message)
         }
     }
 

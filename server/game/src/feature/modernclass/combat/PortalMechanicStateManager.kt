@@ -411,11 +411,11 @@ class PortalMechanicStateManager private constructor() {
         if (fight != null) STATES.remove(fight)
     }
 
-    class PendingEclipse internal constructor(@JvmField val cellId: Int, @JvmField val grade: Int, @JvmField val dueTurn: Int)
+    class PendingEclipse constructor(@JvmField val cellId: Int, @JvmField val grade: Int, @JvmField val dueTurn: Int)
 
-    private class TimedValue internal constructor(val value: Int, val expiresAtTurn: Int)
+    private class TimedValue constructor(val value: Int, val expiresAtTurn: Int)
 
-    private class TimedStack internal constructor(val stacks: Int, val valuePerStack: Int, val expiresAtTurn: Int) {
+    private class TimedStack constructor(val stacks: Int, val valuePerStack: Int, val expiresAtTurn: Int) {
         fun valid(fight: Fight?): Boolean {
             return fight != null && fight.getTurnTotal() <= expiresAtTurn
         }

@@ -8,6 +8,9 @@ import game.world.World.Couple
 import java.text.DecimalFormat
 import java.util.ArrayList
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("hdv.Hdv")
 
 class Hdv(val hdvId: Int, val taxe: Float, sellTime: Short, val maxAccountItem: Short,
           val lvlMax: Short, private val strCategory: String) {
@@ -62,7 +65,7 @@ class Hdv(val hdvId: Int, val taxe: Float, sellTime: Short, val maxAccountItem: 
         toAdd.hdvId = this.hdvId
 
         if (toAdd.gameObject == null) {
-            println("Object null, ignore adding into HDV")
+            log.info("Object null, ignore adding into HDV")
             return
         }
 
@@ -138,7 +141,7 @@ class Hdv(val hdvId: Int, val taxe: Float, sellTime: Short, val maxAccountItem: 
                 return ""
             return HdvT.parseToEHl()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en parseToEHl", e)
         }
         return ""
     }
@@ -157,8 +160,8 @@ class Hdv(val hdvId: Int, val taxe: Float, sellTime: Short, val maxAccountItem: 
         try {
             categ = this.categorys[categID]!!.parseTemplate()
         } catch (ignored: Exception) {
-            println("Error when check categorie $categID on HDV ${this.hdvId}")
-            ignored.printStackTrace()
+            log.info("Error when check categorie $categID on HDV ${this.hdvId}")
+            log.error("Error en parseTemplate", ignored)
         }
         return categ
     }

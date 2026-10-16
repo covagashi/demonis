@@ -15,6 +15,9 @@ import other.Action
 
 import java.util.ArrayList
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("quest.Quest")
 
 class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: String, args: String, val isDelete: Boolean, condition: String) {
 
@@ -38,7 +41,7 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error", e)
         }
         try {
             if (!objectifs.equals("")) {
@@ -51,7 +54,7 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error", e)
         }
         if (!condition.equals("")) {
             try {
@@ -60,7 +63,7 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
                     this.condition = Couple(Integer.parseInt(split[0]), Integer.parseInt(split[1]))
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error", e)
             }
         }
         this.npcTemplate = World.world.getNPCTemplate(npc)
@@ -76,7 +79,7 @@ class Quest(val id: Int, steps: String, objectifs: String, npc: Int, action: Str
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error", e)
             World.world.logger.error("Error con la acción y los args de la misión " + this.id + ".")
         }
     }

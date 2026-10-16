@@ -25,6 +25,9 @@ import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.ArrayList;
 import java.util.Locale;
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("command.AzuriomCommands")
 
 class AzuriomCommands(port: Int) : Runnable {
 
@@ -38,7 +41,7 @@ class AzuriomCommands(port: Int) : Runnable {
                     .createSSLFactory(File(CERTIFICATE_PATH), KEYSTORE_PASSWORD)
                     .createServerSocket(port, 50, InetAddress.getByName("127.0.0.1"))
         } catch (e: Exception) {
-            System.err.println(e.message)
+            log.error("{}", e.message)
             //System.exit(-1);
         }
     }
@@ -48,7 +51,7 @@ class AzuriomCommands(port: Int) : Runnable {
             try {
                 (Thread(ClientSocket(listen_socket!!.accept()))).start()
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en run", e)
             }
         }
     }

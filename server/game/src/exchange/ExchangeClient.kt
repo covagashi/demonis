@@ -15,6 +15,8 @@ import org.slf4j.LoggerFactory
 import java.net.InetSocketAddress
 import java.util.concurrent.atomic.AtomicBoolean
 
+private val log = LoggerFactory.getLogger("exchange.ExchangeClient")
+
 class ExchangeClient private constructor() {
 
     private var ioSession: IoSession? = null
@@ -33,7 +35,6 @@ class ExchangeClient private constructor() {
         ioConnector = NioSocketConnector()
         ioConnector.handler = ExchangeHandler()
         Main.exchangeClient = this
-        logger.setLevel(Level.OFF)
         ioConnector.setConnectTimeoutMillis(1000)
     }
 
@@ -49,7 +50,7 @@ class ExchangeClient private constructor() {
         try {
             Thread.sleep(1000)
         } catch (e: InterruptedException) {
-            e.printStackTrace()
+            log.error("Error en start", e)
         }
         if (connectFuture == null) {
             logger.error("La variable connectFuture est null")

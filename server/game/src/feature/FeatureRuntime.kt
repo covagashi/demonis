@@ -6,6 +6,9 @@ import feature.navigation.AutopilotManager
 import feature.navigation.WorldNavigation
 import feature.stars.StarPersistenceManager
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.FeatureRuntime")
 
 object FeatureRuntime {
 
@@ -32,9 +35,9 @@ object FeatureRuntime {
             val now = System.currentTimeMillis()
             val nextLog = nextErrorLogAt.getOrDefault(featureName, 0L)
             if (now >= nextLog) {
-                System.err.println("[v1.5.0] Feature update failed: " + featureName
+                log.error("[v1.5.0] Feature update failed: " + featureName
                     + " (the other features continue to run).")
-                e.printStackTrace()
+                log.error("Error en updateSafely", e)
                 nextErrorLogAt.put(featureName, now + 60000L)
             }
         }

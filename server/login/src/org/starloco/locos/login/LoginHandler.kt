@@ -7,12 +7,17 @@ import org.apache.mina.core.service.IoHandler
 import org.apache.mina.core.session.IdleStatus
 import org.apache.mina.core.session.IoSession
 
+import org.slf4j.LoggerFactory
 import java.util.Random
+
+private val log = LoggerFactory.getLogger("org.starloco.locos.login.LoginHandler")
 
 class LoginHandler : IoHandler {
 
     override fun exceptionCaught(arg0: IoSession, arg1: Throwable) {
         Console.instance!!.write("session " + arg0.id + " exception : " + arg1.message)
+        // Hasta S04 solo quedaba el mensaje; un fallo del parser no dejaba traza.
+        if (arg1 !is java.io.IOException) log.error("session " + arg0.id + ": excepción", arg1)
     }
 
     override fun messageReceived(arg0: IoSession, arg1: Any) {

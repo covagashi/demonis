@@ -8,6 +8,10 @@ Contexto: Java 11 / Dofus Retro 1.43.7
 */
 package feature.modernclass
 
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernSpellVisualRegistrySelfTest")
+
 object ModernSpellVisualRegistrySelfTest {
     @JvmStatic
     fun main(args: Array<String>) {
@@ -27,7 +31,7 @@ object ModernSpellVisualRegistrySelfTest {
         }
         require(withGfx == 146, "146 hechizos deben disponer de un VFX principal 2.68, obtenido=" + withGfx)
         require(supplemental > 0, "Los proyectiles, impactos y efectos técnicos deben estar presentes.")
-        println("R150_MODERN_SPELL_VISUALS_OK spells=154 primary=" + withGfx
+        log.info("R150_MODERN_SPELL_VISUALS_OK spells=154 primary=" + withGfx
                 + " supplemental=" + supplemental)
     }
 

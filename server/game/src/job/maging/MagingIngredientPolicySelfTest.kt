@@ -10,6 +10,9 @@ package job.maging
 
 import java.util.Arrays
 import java.util.Collections
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("job.maging.MagingIngredientPolicySelfTest")
 
 object MagingIngredientPolicySelfTest {
 
@@ -64,7 +67,7 @@ object MagingIngredientPolicySelfTest {
                 && MagingIngredientPolicy.getExpectedItemTypeForSkill(169) == 1,
             "El mapeo de especialidades debe permanecer alineado con skills_fr_1147.swf.")
 
-        System.out.println("MAGING_INGREDIENT_POLICY_OK cases=18 orderIndependent=1 preMutation=1 skillTypes=15")
+        log.info("MAGING_INGREDIENT_POLICY_OK cases=18 orderIndependent=1 preMutation=1 skillTypes=15")
     }
 
     private fun candidate(guid: Long, templateId: Int, type: Int,

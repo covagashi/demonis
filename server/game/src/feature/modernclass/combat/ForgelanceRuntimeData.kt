@@ -100,6 +100,6 @@ object ForgelanceRuntimeData {
         return count
     }
 
-    class SpellData internal constructor(@JvmField val alias: Int, @JvmField val sourceSpellId: Int,
+    class SpellData constructor(@JvmField val alias: Int, @JvmField val sourceSpellId: Int,
                                         @JvmField val name: String, @JvmField val position: Int)
 }

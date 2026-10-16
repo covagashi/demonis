@@ -46,6 +46,9 @@ jobs:
       - name: ratchet de llamadas `!!`
         run: tools/unsafe-calls-ratchet.sh
 
+      - name: ratchet de logging (println, printStackTrace, java.util.logging, internal)
+        run: tools/logging-ratchet.sh
+
       - name: auditoría S02 (literales y trampas sin veredicto)
         run: |
           python3 tools/audit/literal-diff.py --report build/s02-literales.md

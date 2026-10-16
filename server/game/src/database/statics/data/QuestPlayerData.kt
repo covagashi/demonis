@@ -9,6 +9,9 @@ import kernel.Main
 import quest.QuestPlayer
 
 import java.sql.SQLException
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.statics.data.QuestPlayerData")
 
 class QuestPlayerData(dataSource: HikariDataSource) : AbstractDAO<QuestPlayer>(dataSource) {
 
@@ -149,7 +152,7 @@ class QuestPlayerData(dataSource: HikariDataSource) : AbstractDAO<QuestPlayer>(d
                 (queue as java.lang.Object).wait()
             }
         } catch (e: InterruptedException) {
-            e.printStackTrace()
+            log.error("Error en getNextId", e)
         }
         return queue.getValue()!!
     }

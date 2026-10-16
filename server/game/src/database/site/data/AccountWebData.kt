@@ -9,6 +9,9 @@ import database.site.AbstractDAO
 import game.world.World
 
 import java.sql.SQLException
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.site.data.AccountWebData")
 
 class AccountWebData(source: HikariDataSource) : AbstractDAO<AccountWeb>(source) {
 
@@ -37,7 +40,7 @@ class AccountWebData(source: HikariDataSource) : AbstractDAO<AccountWeb>(source)
                         }
                     }
                 } else {
-                    System.out.println("Sin cuenta web asociada a " + accountid)
+                    log.info("Sin cuenta web asociada a " + accountid)
                 }
             }
         } catch (e: Exception) {
@@ -72,7 +75,7 @@ class AccountWebData(source: HikariDataSource) : AbstractDAO<AccountWeb>(source)
                         account.setWebaccount(test)
                     }
                 } else {
-                    System.out.println("Sin cuenta web asociada a " + account.id)
+                    log.info("Sin cuenta web asociada a " + account.id)
                 }
             }
         } catch (e: SQLException) {
@@ -132,7 +135,7 @@ class AccountWebData(source: HikariDataSource) : AbstractDAO<AccountWeb>(source)
                             Database.getStatics().accountData.load(RS.getInt("dofus_id"))
                             a = World.world.getAccount(RS.getInt("dofus_id"))
                             if (a == null) {
-                                System.out.println("Cuenta Game no encontrada o eliminada para cuenta azuriom :" + RS.getInt("azuriom_id"))
+                                log.info("Cuenta Game no encontrada o eliminada para cuenta azuriom :" + RS.getInt("azuriom_id"))
                                 continue
                             }
                         }

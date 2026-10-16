@@ -14,6 +14,9 @@ import common.PathFinding
 
 import java.util.HashMap
 import java.util.HashSet
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.RoublardRuntimeCatalogSelfTest")
 
 object RoublardRuntimeCatalogSelfTest {
     private val SUPPORTED = intArrayOf(
@@ -42,7 +45,7 @@ object RoublardRuntimeCatalogSelfTest {
         assertIndependentExplosionResolution()
         testDetonateurNetApCost()
         testComboDisplayRegistry()
-        println("R101_ROUBLARD_RUNTIME_OK mappings=22 supported=22 guarded=0 mechanics=roublabot_control_ui,roublabot_owner_refresh,roublardise_occupied_fallback,bomb_combo_gie,detonateur_net_pa,dernier_souffle_no_gtm spatial=local")
+        log.info("R101_ROUBLARD_RUNTIME_OK mappings=22 supported=22 guarded=0 mechanics=roublabot_control_ui,roublabot_owner_refresh,roublardise_occupied_fallback,bomb_combo_gie,detonateur_net_pa,dernier_souffle_no_gtm spatial=local")
     }
 
     private fun assertMappingContract() {

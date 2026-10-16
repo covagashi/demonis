@@ -14,6 +14,9 @@ import util.TimerWaiter
 import java.util.ArrayList
 import java.util.HashMap
 import java.util.concurrent.TimeUnit
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("area.map.entity.InteractiveDoor")
 
 /**
  * Creado por Locos el 12/06/2015.
@@ -206,7 +209,7 @@ class InteractiveDoor(maps: String, doorsEnable: String, doorsDisable: String, c
                 val result = jep.evaluate(node)
                 return if (result != null) java.lang.Boolean.valueOf(result.toString()) else false
             } catch (e: ParseException) {
-                e.printStackTrace()
+                log.error("Error en isValid", e)
             }
             return false
         }
@@ -253,7 +256,7 @@ class InteractiveDoor(maps: String, doorsEnable: String, doorsDisable: String, c
                         if (interactiveDoor.button == null && interactiveDoor.check(player))
                             break
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en check", e)
             }
         }
     }

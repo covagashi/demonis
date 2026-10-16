@@ -8,6 +8,10 @@ Contexto: Kotlin / Dofus Retro 1.43.7 / servidor 64 bits
 */
 package feature.modernclass
 
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernClassVisualRegistrySelfTest")
+
 object ModernClassVisualRegistrySelfTest {
 
     @JvmStatic
@@ -44,7 +48,7 @@ object ModernClassVisualRegistrySelfTest {
         require(ModernClassVisualRegistry.FORGELANCE_SPEAR_DEMONIS == 37139, "Lance 2.68 incorrecte.")
         require(ModernClassVisualRegistry.resolvePlayerGfxId(1, 0, 1234) == 1234,
                 "Una clase Retro debe conservar su GFX de origen.")
-        println("R150_MODERN_CLASS_VISUALS_OK players=14 entities=11 portal=33092 runes=4 spear=37139")
+        log.info("R150_MODERN_CLASS_VISUALS_OK players=14 entities=11 portal=33092 runes=4 spear=37139")
     }
 
     private fun require(condition: Boolean, message: String) {

@@ -11,6 +11,8 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
+private val log = LoggerFactory.getLogger("common.CryptManager")
+
 class CryptManager {
 
     private val HEX_CHARS = charArrayOf('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F')
@@ -145,7 +147,7 @@ class CryptManager {
             data = data.replace("+", "%2B")
             return URLDecoder.decode(data, "UTF-8")
         } catch (e: UnsupportedEncodingException) {
-            e.printStackTrace()
+            log.error("Error en decryptMessage", e)
             return ""
         }
     }

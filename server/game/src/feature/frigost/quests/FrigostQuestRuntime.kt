@@ -14,7 +14,8 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.util.*
-import java.util.logging.Logger
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 import com.fasterxml.jackson.databind.ObjectMapper
 import feature.frigost.quests.QuestFlow.CollectionSite
 import feature.frigost.quests.QuestFlow.Definition
@@ -68,7 +69,7 @@ class FrigostQuestRuntime @Throws(Exception::class) private constructor(
     companion object {
         private val ROOT: Path = Paths.get("frigost-quests").toAbsolutePath().normalize()
         private val JSON = ObjectMapper()
-        private val LOG: Logger = Logger.getLogger("DemonisFrigostQuests")
+        private val LOG: Logger = LoggerFactory.getLogger("DemonisFrigostQuests")
         private val FIGHTS: MutableMap<Fight, String> = Collections.synchronizedMap(WeakHashMap())
         private val LAST_MAP: MutableMap<Player, Int> = Collections.synchronizedMap(WeakHashMap())
         private val ESCORT_HIDDEN: MutableSet<Player> = Collections.newSetFromMap(Collections.synchronizedMap(WeakHashMap<Player, Boolean>()))
@@ -288,7 +289,7 @@ class FrigostQuestRuntime @Throws(Exception::class) private constructor(
                         val e = Event(); e.kind = Kind.KILL; e.key = "fight-" + key + "-p" + p!!.getId(); e.fightRun = key; e.target = monsters.firstKey(); e.kills.putAll(monsters); e.encounter = f.getFrigostEncounterId(); e.map = f.getMapOld().id.toInt(); e.won = true; e.eligibleParticipant = true; val current = singleBelt(p); if (current > 0 && (r.initialBelts[f] ?: emptyMap()).getOrDefault(p.getId(), 0) == current) e.onlyBeltTemplate = current; r.enqueue(p, e)
                     } catch (e: Exception) { failed(p, e) } // One participante must not prevent another's durable capture.
                 }
-            } catch (e: Exception) { LOG.warning("Frigost victory event failed: " + e.javaClass.simpleName) }
+            } catch (e: Exception) { LOG.warn("Frigost victory event failed: " + e.javaClass.simpleName) }
         }
 
         @JvmStatic
@@ -324,7 +325,7 @@ class FrigostQuestRuntime @Throws(Exception::class) private constructor(
         private fun actor(p: Player?): Boolean = p != null && p.getId() > 0 && p.getAccID() > 0
 
         private fun failed(p: Player?, e: Exception) {
-            LOG.log(java.util.logging.Level.WARNING, "Frigost operation not confirmed", e)
+            LOG.warn("Frigost operation not confirmed", e)
             if (actor(p) && p!!.isOnline()) p.sendMessage("Frigost : operación no confirmada. Reconecta este personaje antes de reintentar.")
             if (actor(p) && QuestPersistenceFence.unsafe(p!!.getId()) && p.getGameClient() != null) p.getGameClient().kick()
         }

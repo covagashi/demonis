@@ -22,6 +22,9 @@ import java.util.ArrayList
 import java.util.Collections
 import java.util.Iterator
 import java.util.List
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("fight.Challenge")
 
 class Challenge {
 
@@ -562,7 +565,7 @@ class Challenge {
                         }
                         showCibleToFight()
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en onMobDie", e)
                     }
                 }
             }
@@ -591,7 +594,7 @@ class Challenge {
                         if (_cible != null)
                             showCibleToFight()
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en onMobDie", e)
                     }
                 }
 
@@ -621,7 +624,7 @@ class Challenge {
                         if (_cible != null)
                             showCibleToFight()
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en onMobDie", e)
                     }
                 }
         }
@@ -751,7 +754,7 @@ class Challenge {
                     }
                     showCibleToFight()
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en onPlayerStartTurn", e)
                 }
             }
             // Blitzkrieg

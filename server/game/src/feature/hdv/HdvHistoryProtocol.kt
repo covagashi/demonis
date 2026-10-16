@@ -6,7 +6,8 @@ import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.sql.*
 import java.util.*
-import java.util.logging.*
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 
 /** Lee-only history. The requested dueño is always the authenticated sesión. */
 object HdvHistoryProtocol {
@@ -35,7 +36,7 @@ object HdvHistoryProtocol {
             val since = store.coveredSince()
             SocketManager.send(player, prefix + encode(result, since))
         } catch (e: SQLException) {
-            Logger.getLogger("DemonisHdvSales").log(Level.WARNING, "History read unavailable", e)
+            LoggerFactory.getLogger("DemonisHdvSales").warn("History read unavailable", e)
             SocketManager.send(player, prefix + "unavailable")
         }
     }

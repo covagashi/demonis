@@ -5,6 +5,9 @@ import database.Database
 import game.world.World
 
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("quest.QuestPlayer")
 
 /**
  * Creado por Locos el 23/01/2017.
@@ -45,7 +48,7 @@ class QuestPlayer(val id: Int, quest: Int, finish: Boolean, player: Int, steps: 
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error", e)
         }
     }
 

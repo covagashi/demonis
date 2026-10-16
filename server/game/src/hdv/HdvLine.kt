@@ -11,6 +11,9 @@ package hdv
 import `object`.entity.SoulStone
 import java.util.ArrayList
 import java.util.Collections
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("hdv.HdvLine")
 
 class HdvLine(val lineId: Int, toAdd: HdvEntry) {
 
@@ -102,7 +105,7 @@ class HdvLine(val lineId: Int, toAdd: HdvEntry) {
                     if (this.entries[i][0] != null)//Verifica si existe un objeto en cada una de 3 cantidad
                         return false
                 } catch (e: IndexOutOfBoundsException) {
-                    e.printStackTrace()
+                    log.error("Error en getAllEntry", e)
                 }
             }
             return true

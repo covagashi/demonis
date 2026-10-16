@@ -16,6 +16,9 @@ import kernel.Constant;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicReference;
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("common.PathFinding")
 
 class PathFinding {
 
@@ -507,7 +510,7 @@ class PathFinding {
                             if (!perso.thisCases.contains(lastPos))
                                 perso.thisCases.add(lastPos)
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en ValidSinglePath", e)
                     }
 
                     if (lastPos < 0)
@@ -2026,7 +2029,7 @@ class PathFinding {
 
                 else -> {
                     cases.add(map.getCase(cellID)!!)
-                    println("¡Zona de efecto desconocida! $zoneStr")
+                    log.info("¡Zona de efecto desconocida! $zoneStr")
                     GameServer.a("Zona de efecto desconocida " + zoneStr[0] + " - " + map.getId())
                 }
             }
@@ -2420,7 +2423,7 @@ class PathFinding {
                 } else
                     coordRatio = startCoord.z.toDouble()
             } catch (ignored: Exception) {
-                ignored.printStackTrace()
+                log.error("Error en checkCellView", ignored)
                 coordRatio = 0.0
             }
             val cellHeight = cellData!!.getHeight()

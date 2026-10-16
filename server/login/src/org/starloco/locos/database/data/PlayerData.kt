@@ -18,7 +18,6 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
 
     init {
         logger = LoggerFactory.getLogger("factory.player") as Logger
-        logger.setLevel(Level.OFF)
     }
 
     override fun load(obj: Any?): Player? {

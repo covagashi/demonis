@@ -4,6 +4,9 @@ import area.map.GameMap
 import client.Player
 import event.EventReward
 import event.IEvent
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("event.type.Event")
 
 /**
  * Creado por Locos el 02/10/2016.
@@ -87,7 +90,7 @@ abstract class Event : Thread, IEvent {
                 try {
                     Thread.sleep(50)
                 } catch (e: InterruptedException) {
-                    e.printStackTrace()
+                    log.error("Error en wait", e)
                 }
             }
         }

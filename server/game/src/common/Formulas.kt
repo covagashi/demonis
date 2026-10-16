@@ -28,6 +28,9 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicReference;
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("common.Formulas")
 
 class Formulas {
 
@@ -60,7 +63,7 @@ class Formulas {
                 num = des + add
                 return num
             } catch (e: NumberFormatException) {
-                e.printStackTrace()
+                log.error("Error en getMinJet", e)
                 return -1
             }
         }
@@ -236,7 +239,7 @@ class Formulas {
                 return num
             } catch (e: NumberFormatException) {
                 //World.world.logger.trace("New item 2: "+e);
-                e.printStackTrace()
+                log.error("Error en getRandomJetWithRarity", e)
                 return 0
             }
         }
@@ -254,7 +257,7 @@ class Formulas {
                 num += add
                 return num
             } catch (e: NumberFormatException) {
-                e.printStackTrace()
+                log.error("Error en getMaxJet", e)
                 return -1
             }
         }
@@ -301,7 +304,7 @@ class Formulas {
                     return random.nextInt(max - min + 1) + min
 
                 } catch (e: NumberFormatException) {
-                    e.printStackTrace()
+                    log.error("Error en getRandomJet", e)
                     return min
                 }
             }
@@ -373,7 +376,7 @@ class Formulas {
                 }
                 return jet.toInt()
             } catch (e: NumberFormatException) {
-                println("Sin valor apropiado para la tirada + $jet :${e.message}")
+                log.info("Sin valor apropiado para la tirada + $jet :${e.message}")
                 return -1
             }
         }
@@ -443,7 +446,7 @@ class Formulas {
                     }
                     return num
                 } catch (e: NumberFormatException) {
-                    e.printStackTrace()
+                    log.error("Error en getMiddleJet", e)
                     return num
                 }
             }
@@ -769,7 +772,7 @@ class Formulas {
                 }
             } catch (e: NumberFormatException) {
                 // Handle the casilla where the string is not a valid integer
-                e.printStackTrace()
+                log.error("Error en stringToInt", e)
                 //System.err.println("Invalid input: " + str);
                 return 0 // or throw un excepción if appropriate
             }
@@ -792,7 +795,7 @@ class Formulas {
                         try {
                             add = SE.args3
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            log.error("Error en calculFinalDommagee", e)
                         }
                         if (add <= 0)
                             continue

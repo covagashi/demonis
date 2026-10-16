@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package fight.spells
 
 import feature.modernclass.combat.RoublardRuntimeCatalog
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("fight.spells.SpellGradeRoublardRuntimeSelfTest")
 
 class SpellGradeRoublardRuntimeSelfTest private constructor() {
     companion object {
@@ -28,7 +31,7 @@ class SpellGradeRoublardRuntimeSelfTest private constructor() {
             require(!SpellGrade.usesDemonisRoublardRuntime(3)) { "Un hechizo Retro no debe usar el runtime Roublard." }
             require(supported == 22) { "22 hechizos soportados esperados, recibido $supported" }
             require(guarded == 0) { "Ningún hechizo Roublard debe quedar protegido en r94, recibido $guarded" }
-            println("R99_SPELLGRADE_ROUBLARD_ROUTE_OK aliases=22 supported=22 guarded=0 direct=1")
+            log.info("R99_SPELLGRADE_ROUBLARD_ROUTE_OK aliases=22 supported=22 guarded=0 direct=1")
         }
 
         private fun require(condition: Boolean, message: () -> String) {

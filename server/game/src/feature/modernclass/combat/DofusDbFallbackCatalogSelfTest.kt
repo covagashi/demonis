@@ -8,6 +8,10 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 */
 package feature.modernclass.combat
 
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.DofusDbFallbackCatalogSelfTest")
+
 object DofusDbFallbackCatalogSelfTest {
     @JvmStatic
     fun main(args: Array<String>) {
@@ -48,7 +52,7 @@ object DofusDbFallbackCatalogSelfTest {
         require(terreFeu != null && terreFeu.targetValue == 115, "Éruption DofusDB incorrecte.")
 
         require(DofusDbFallbackCatalog.OUGINAK_BESTIAL_STATE == 517, "État Forme Bestiale incorrect.")
-        println("R133_DOFUSDB_FALLBACK_OK version=" + DofusDbFallbackCatalog.SOURCE_VERSION
+        log.info("R133_DOFUSDB_FALLBACK_OK version=" + DofusDbFallbackCatalog.SOURCE_VERSION
                 + " prey=15/20/25 hupper=6 steamer=3x3 forgelance=validated")
     }
 

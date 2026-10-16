@@ -9,6 +9,9 @@ import `object`.GameObject
 import other.Action
 import other.Dopeul
 import quest.Quest
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.npc.NpcQuestion")
 
 class NpcQuestion(val id: Int, val anwsers: String, var args: String,
                   private val condition: String, private val falseQuestion: String) {
@@ -353,7 +356,7 @@ class NpcQuestion(val id: Int, val anwsers: String, var args: String,
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en conditionsReponse", e)
         }
         return str
     }

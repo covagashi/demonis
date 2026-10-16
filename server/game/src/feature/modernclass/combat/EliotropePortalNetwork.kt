@@ -216,22 +216,20 @@ class EliotropePortalNetwork {
         return result
     }
 
-    class PortalEntity internal constructor(internal val businessId: Long,
-                                            internal val ownerId: Int,
-                                            internal val ownerTeam: Int,
-                                            internal val cellId: Int,
-                                            internal val order: Long,
-                                            internal val createdAtTurn: Int,
-                                            internal val stateId: Int,
+    class PortalEntity constructor(@JvmField val businessId: Long,
+                                            @JvmField val ownerId: Int,
+                                            @JvmField val ownerTeam: Int,
+                                            @JvmField val cellId: Int,
+                                            @JvmField val order: Long,
+                                            @JvmField val createdAtTurn: Int,
+                                            @JvmField val stateId: Int,
                                             active: Boolean,
                                             deactivatedUntilTurn: Int) {
         var active = active
-            internal set
         @get:JvmName("deactivatedUntilTurnProp")
         var deactivatedUntilTurn = deactivatedUntilTurn
-            internal set
 
-        internal fun copy(): PortalEntity {
+        fun copy(): PortalEntity {
             return PortalEntity(businessId, ownerId, ownerTeam, cellId, order, createdAtTurn,
                     stateId, active, deactivatedUntilTurn)
         }
@@ -273,7 +271,7 @@ class EliotropePortalNetwork {
         }
     }
 
-    class PortalRoute internal constructor(private val path: List<PortalEntity>) {
+    class PortalRoute constructor(private val path: List<PortalEntity>) {
 
         fun isResolved(): Boolean {
             return path.size >= 2
@@ -292,13 +290,13 @@ class EliotropePortalNetwork {
         }
 
         companion object {
-            internal fun none(): PortalRoute {
+            fun none(): PortalRoute {
                 return PortalRoute(Collections.emptyList())
             }
         }
     }
 
-    class PlacementResult internal constructor(private val placed: Boolean,
+    class PlacementResult constructor(private val placed: Boolean,
                                               private val rejection: String?,
                                               private val entity: PortalEntity?,
                                               private val replaced: PortalEntity?) {
@@ -320,11 +318,11 @@ class EliotropePortalNetwork {
         }
 
         companion object {
-            internal fun rejected(reason: String): PlacementResult {
+            fun rejected(reason: String): PlacementResult {
                 return PlacementResult(false, reason, null, null)
             }
 
-            internal fun placed(entity: PortalEntity, replaced: PortalEntity?): PlacementResult {
+            fun placed(entity: PortalEntity, replaced: PortalEntity?): PlacementResult {
                 return PlacementResult(true, null, entity, replaced)
             }
         }

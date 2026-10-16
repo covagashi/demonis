@@ -36,6 +36,9 @@ import util.TimerWaiter
 
 import java.util.*
 import java.util.concurrent.TimeUnit
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("fight.spells.Effect")
 
 open class Effect {
     // Parametre
@@ -462,7 +465,7 @@ open class Effect {
                             try {
                                 max = toApply.args1
                             } catch (e: Exception) {
-                                e.printStackTrace()
+                                log.error("Error en applyEffectAfterHit", e)
                                 return@loop
                             }
 
@@ -1540,7 +1543,7 @@ open class Effect {
         try {
             id = args3
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en applyEffect_149", e)
         }
         if (spellID == 686) {
             if (target.player != null
@@ -1660,7 +1663,7 @@ open class Effect {
                 level = Integer.parseInt(levels)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en applyEffect_181", e)
         }
 
         var MG: Monster.MobGrade? = null
@@ -1676,7 +1679,7 @@ open class Effect {
             }
             MG = MG.getCopy()
         } catch (e1: Exception) {
-            e1.printStackTrace()
+            log.error("Error en applyEffect_181", e1)
         }
 
         if (id == -1 || level == -1 || MG == null)
@@ -1730,7 +1733,7 @@ open class Effect {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en applyEffect_181", e)
         }
 
         SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 181, caster.id.toString() + "", gm, this.effectID)
@@ -1752,7 +1755,7 @@ open class Effect {
             monster = args1
             level = args2
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en applyEffect_185", e)
         }
 
         var mobGrade: Monster.MobGrade?
@@ -1760,7 +1763,7 @@ open class Effect {
         try {
             mobGrade = feature.gladiatrool.GladiaRuntime.summonGrade(fight, this.spellID, feature.gladiatrool.GladiaRuntime.summon(fight, this.spellID, monster), level)!!.getCopy()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en applyEffect_185", e)
             return
         }
 
@@ -2275,7 +2278,7 @@ open class Effect {
                         //Daño
                             finalDommage = finalDommage * coefDom
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en applySpecificCasesBeforeDamage", e)
                     }
                     EffectConstant.EFFECTID_RETURNDAMAGE -> {
                         if (feature.frigost.quests.QuestCombats.initialReflection(target, buff)) break
@@ -2766,7 +2769,7 @@ open class Effect {
                         fight.onFighterDie(test.caster!!, test.caster!!)
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en applyAllEffectFromList", e)
                 }
             }
         }

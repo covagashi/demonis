@@ -10,6 +10,8 @@ import database.dynamics.data.*
 import kernel.Config
 import kernel.Main
 
+private val log = LoggerFactory.getLogger("database.dynamics.DynamicsDatabase")
+
 class DynamicsDatabase {
     //connection
     lateinit var dataSource: HikariDataSource
@@ -196,7 +198,7 @@ class DynamicsDatabase {
             this.initializeData()
             logger.info("Datos de base de datos cargados")
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en initializeConnection", e)
             return false
         }
         return true

@@ -4,6 +4,9 @@ import kernel.Main
 import other.Action
 
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("area.map.entity.Tutorial")
 
 class Tutorial(val id: Int, reward: String, start: String, end: String) {
 
@@ -46,7 +49,7 @@ class Tutorial(val id: Int, reward: String, start: String, end: String) {
                     this.end = Action(Integer.parseInt(split[0]), "", "", null)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error", e)
             Main.INSTANCE.stop("Tutorial")
         }
     }

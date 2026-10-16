@@ -13,6 +13,9 @@ import database.dynamics.DynamicsDatabase
 import database.site.SitesDatabase
 import database.statics.StaticsDatabase
 import kernel.Config
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.Database")
 
 object Database {
     private val dynamics = DynamicsDatabase()
@@ -51,7 +54,7 @@ object Database {
             connection.close()
             return true
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en tryConnection", e)
             return false
         }
     }

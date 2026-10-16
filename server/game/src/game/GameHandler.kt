@@ -9,6 +9,9 @@ import game.filter.PacketFilter;
 import game.world.World;
 import kernel.Config;
 import org.apache.mina.filter.FilterEvent;
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("game.GameHandler")
 
 class GameHandler : IoHandler {
 
@@ -47,7 +50,7 @@ class GameHandler : IoHandler {
             try {
                 packet = World.world.getCryptManager().decryptMessage(packet, client.getPreparedKeys())
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en messageReceived", e)
                 World.world.logger.error("packet $arg1 error to decrypt")
                 if (Logging.USE_LOG)
                     Logging.getInstance().write("Error", "packet error to decrypt -" + arg1 + " - " + e.message + " - " + (if (client.getSession() == null) "No session" else client.getSession().getId()) + " - " + (if (client.getPlayer() == null) "" else client.getPlayer().getName()))
@@ -79,9 +82,9 @@ class GameHandler : IoHandler {
     }
 
     override fun exceptionCaught(arg0: IoSession, arg1: Throwable) {
-        arg1.printStackTrace()
-        if (Logging.USE_LOG)
-            World.world.logger.error("Session " + arg0.id + " Excepción de conexión de cliente : " + arg1.message + "")
+        // Un cliente que corta la conexión no es un error del servidor: sin traza.
+        if (arg1 is java.io.IOException) log.warn("Session {}: {}", arg0.id, arg1.toString())
+        else log.error("Session " + arg0.id + ": excepción de red", arg1)
         this.kick(arg0)
     }
 

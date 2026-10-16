@@ -21,6 +21,9 @@ import java.util.Collections
 import java.util.HashMap
 import java.util.HashSet
 import java.util.Random
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.bot.WorldBotManager")
 
 class WorldBotManager private constructor() {
 
@@ -44,7 +47,7 @@ class WorldBotManager private constructor() {
 
         val allowedMaps = getAllowedMaps()
         if (allowedMaps.isEmpty()) {
-            println("[v1.5.0] World bots disabled: no eligible map.")
+            log.info("[v1.5.0] World bots disabled: no eligible map.")
             return
         }
 
@@ -90,7 +93,7 @@ class WorldBotManager private constructor() {
             created++
         }
 
-        println("[v1.5.0] World bots ready: " + bots.size + " bot(s).")
+        log.info("[v1.5.0] World bots ready: " + bots.size + " bot(s).")
     }
 
     @Synchronized

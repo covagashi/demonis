@@ -26,6 +26,9 @@ import kernel.Constant
 import `object`.entity.Fragment
 import `object`.entity.SoulStone
 import other.Action
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("ObjectAction")
 
 class ObjectAction(private val type: String, private val args: String, private val cond: String) {
 
@@ -895,7 +898,7 @@ class ObjectAction(private val type: String, private val args: String, private v
                 turn++
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en apply", e)
         }
 
         var effect = this.haveEffect(World.world.getGameObject(objet)!!.template.id, World.world.getGameObject(objet)!!, player, qty)

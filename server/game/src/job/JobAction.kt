@@ -28,6 +28,9 @@ import java.util.Collections
 import java.util.HashMap
 import java.util.HashSet
 import java.util.TreeMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("job.JobAction")
 
 @Suppress("unused")
 class JobAction {
@@ -1515,7 +1518,7 @@ class JobAction {
                             effect.jet = newRange
                             effect.effectID = statsID
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            log.error("Error en craftMaging", e)
                         }
                     }
 
@@ -1925,10 +1928,10 @@ class JobAction {
                         value = min
                     } catch (e: Exception) {
                         value = Formulas.getRandomJet(jet)
-                        e.printStackTrace()
+                        log.error("Error en WeithTotalBaseMin", e)
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en WeithTotalBaseMin", e)
                 }
 
                 val coef = getPwrPerEffet(statID)   // Se recupera el peso de la stat a el unité
@@ -1968,12 +1971,12 @@ class JobAction {
                         if (max != 0)
                             value = max
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en WeithTotalBase", e)
                         value = Formulas.getRandomJet(jet)
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
-                    println("El objeto $objTemplateID tiene una stat de base $statID que no tiene un valor de tirada correcto $s caso a gestionar")
+                    log.error("Error en WeithTotalBase", e)
+                    log.info("El objeto $objTemplateID tiene una stat de base $statID que no tiene un valor de tirada correcto $s caso a gestionar")
                     //value = Integer.parseInt(stats[2], 16);
                 }
                 val coef = getPwrPerEffet(statID)   // Se recupera el peso de la stat a el unité
@@ -2013,12 +2016,12 @@ class JobAction {
                         if (max != 0)
                             value = max
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en WeithTotalBaseLegendary", e)
                         value = Formulas.getRandomJet(jet)
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
-                    println("El objeto $objTemplateID tiene una stat de base $statID que no tiene un valor de tirada correcto $s caso a gestionar")
+                    log.error("Error en WeithTotalBaseLegendary", e)
+                    log.info("El objeto $objTemplateID tiene una stat de base $statID que no tiene un valor de tirada correcto $s caso a gestionar")
                 }
                 val coef = getPwrPerEffet(statID)   // Se recupera el peso de la stat a el unité
                 weight = Math.round((value + value * 0.5) * coef).toInt()
@@ -2085,7 +2088,7 @@ class JobAction {
                             if (max != 0)
                                 qua = max // se toma la statMAX
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            log.error("Error en currentWeithStatsExo", e)
                             qua = Formulas.getRandomJet(jet)
                         }
                     } catch (e: Exception) {
@@ -2132,7 +2135,7 @@ class JobAction {
                             if (max != 0)
                                 qua = max // se toma la statMAX
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            log.error("Error en currentTotalWeigthBase", e)
                             qua = Formulas.getRandomJet(jet)
                         }
                     } catch (e: Exception) {

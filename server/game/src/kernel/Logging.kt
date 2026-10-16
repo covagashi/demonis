@@ -8,6 +8,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
+import org.slf4j.LoggerFactory
+
+private val LOG = LoggerFactory.getLogger("kernel.Logging")
 
 //import org.apache.slf4j.BasicConfigurator.configure();
 class Logging {
@@ -22,7 +25,7 @@ class Logging {
             try {
                 log.buffer.close()
             } catch (e: IOException) {
-                e.printStackTrace()
+                LOG.error("Error en stop", e)
             }
         }
         this.logs.clear()
@@ -36,7 +39,7 @@ class Logging {
                 try {
                     log.write(arg0)
                 } catch (e: IOException) {
-                    e.printStackTrace()
+                    LOG.error("Error en write", e)
                 }
                 return
             }
@@ -53,7 +56,7 @@ class Logging {
             this.logs.add(Log(name, date))
             this.write(name, arg0)
         } catch (e: IOException) {
-            e.printStackTrace()
+            LOG.error("Error en write", e)
         }
     }
 

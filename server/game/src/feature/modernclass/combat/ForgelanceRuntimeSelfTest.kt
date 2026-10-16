@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package feature.modernclass.combat
 
 import java.util.HashSet
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.ForgelanceRuntimeSelfTest")
 
 object ForgelanceRuntimeSelfTest {
     private val ALIASES = intArrayOf(27041,27007,27011,27043,27010,27002,27023,27024,27033,27021,27017,
@@ -36,7 +39,7 @@ object ForgelanceRuntimeSelfTest {
             require(ForgelanceRuntimeCatalog.effectiveCooldown(alias, 4) == 4,
                     "Recarga semántica eliminada : " + alias + ".")
         }
-        println("FORGELANCE_RUNTIME_OK mappings=22 supported=22 guarded=0 grades=61"
+        log.info("FORGELANCE_RUNTIME_OK mappings=22 supported=22 guarded=0 grades=61"
                 + " mechanics=spear_unique,armed,disarmed,summon,recall,spear_center,placement,charge,pull,push,shield,push_resistance,stacking_fire,power,heal,jormun,punch,noa,eclipse_delayed cooldowns=portal cleanup=1")
     }
 

@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package feature.modernclass.combat
 
 import java.util.HashSet
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.OuginakRuntimeSelfTest")
 
 object OuginakRuntimeSelfTest {
     private val ALIASES = intArrayOf(
@@ -43,7 +46,7 @@ object OuginakRuntimeSelfTest {
         require(OuginakRuntimeCatalog.apaisementHeal(1000, 1) == 110
                 && OuginakRuntimeCatalog.apaisementHeal(1000, 2) == 130
                 && OuginakRuntimeCatalog.apaisementHeal(1000, 3) == 150, "Curaciones Apaisement incorrectas.")
-        println("OUGINAK_RUNTIME_OK mappings=22 supported=22 guarded=0 grades=61"
+        log.info("OUGINAK_RUNTIME_OK mappings=22 supported=22 guarded=0 grades=61"
                 + " mechanics=prey_unique,prey_heal,prey_death_cooldown,rage,bestial,damage_reduction,conditional_effects,roquet_control,roquet_trigger,tibia_c2,panique_c3,pack_call,flair,pelage,aboiement cleanup=1")
     }
 

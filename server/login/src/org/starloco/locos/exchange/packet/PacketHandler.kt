@@ -4,6 +4,9 @@ import org.starloco.locos.exchange.ExchangeClient
 import org.starloco.locos.kernel.Main
 import org.starloco.locos.login.LoginClient
 import org.starloco.locos.`object`.Server
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("org.starloco.locos.exchange.packet.PacketHandler")
 
 object PacketHandler {
 
@@ -109,7 +112,7 @@ object PacketHandler {
                 else -> client.send("Packet undefined\"$packet\"#")
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en parser", e)
             client.kick()
         }
     }

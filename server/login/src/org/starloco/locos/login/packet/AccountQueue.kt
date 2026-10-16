@@ -6,6 +6,9 @@ import org.starloco.locos.login.LoginClient
 import org.starloco.locos.login.LoginClient.Status
 import org.starloco.locos.`object`.Account
 import org.starloco.locos.`object`.Server
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("org.starloco.locos.login.packet.AccountQueue")
 
 object AccountQueue {
 
@@ -57,7 +60,7 @@ object AccountQueue {
                     if (server != null) server.send("WK" + account.UUID + "#")
                     Console.instance!!.write("[" + client.ioSession.id + "] Enviando al servidor id " + logged + " para pedir la expulsión del jugador de la cuenta id " + account.UUID + ".")
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en verify", e)
                 }
                 account.setState(1)
                 sendInformation(client)
@@ -82,7 +85,7 @@ object AccountQueue {
             3 -> { //banned
                 if (recentLoad.bannedTime > 0) {
                     val time = recentLoad.bannedTime - System.currentTimeMillis()
-                    System.out.println(time)
+                    log.info("{}", time)
                     if (time < 0) {
                         account.isBanned = false
                         account.bannedTime = 0

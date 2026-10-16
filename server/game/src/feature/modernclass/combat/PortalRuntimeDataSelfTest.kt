@@ -8,6 +8,10 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 */
 package feature.modernclass.combat
 
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.PortalRuntimeDataSelfTest")
+
 object PortalRuntimeDataSelfTest {
     @JvmStatic
     fun main(args: Array<String>) {
@@ -34,7 +38,7 @@ object PortalRuntimeDataSelfTest {
                 "Longue-vue rango 1 no reproduce la centinela Portal")
         require(!containsAnyLongViewForbidden(longView1) && !containsAnyLongViewForbidden(longView2!!) && !containsAnyLongViewForbidden(longView3!!),
                 "Catalejo contiene una mecánica histórica prohibida")
-        println("PASS PortalRuntimeDataSelfTest spells=132 grades=366 classes=6 longue-vue=OK")
+        log.info("PASS PortalRuntimeDataSelfTest spells=132 grades=366 classes=6 longue-vue=OK")
     }
 
     private fun containsAnyLongViewForbidden(data: PortalRuntimeData.RankData): Boolean {

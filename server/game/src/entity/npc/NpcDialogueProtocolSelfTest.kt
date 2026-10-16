@@ -8,6 +8,10 @@ Contexto: Java 11 / Dofus Retro 1.43.7
 */
 package entity.npc
 
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.npc.NpcDialogueProtocolSelfTest")
+
 object NpcDialogueProtocolSelfTest {
 
     private var cases: Int = 0
@@ -31,7 +35,7 @@ object NpcDialogueProtocolSelfTest {
         assertEquals(-1, NpcDialogueProtocol.getFallbackQuestionId(""))
         assertEquals(-1, NpcDialogueProtocol.getFallbackQuestionId("invalide|paramètres"))
 
-        System.out.println("NPC_DIALOGUE_PROTOCOL_OK cases=" + cases + " optionalFields=1 guardedResponses=1")
+        log.info("NPC_DIALOGUE_PROTOCOL_OK cases=" + cases + " optionalFields=1 guardedResponses=1")
     }
 
     private fun assertEquals(expected: Int, actual: Int) {

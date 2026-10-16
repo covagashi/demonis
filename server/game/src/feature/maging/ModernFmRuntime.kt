@@ -93,7 +93,7 @@ object ModernFmRuntime {
                 s.seq = seq; reserved = true
                 synchronized(j) { attempt(p, s, j, number(a[4]), number(a[5]).toInt(), number(a[6])) }
             } catch (e: IllegalArgumentException) { if (s != null) { val refused = state(p, s, "refused", e.message); if (reserved) reply(p, s, refused) else sendState(p, refused) } else SocketManager.send(p, "YFM|" + encode(mapOf("schema" to 1, "owner" to p.getId(), "status" to "refused", "notice" to e.message))) }
-            catch (e: Exception) { java.util.logging.Logger.getLogger("DemonisModernFM").log(java.util.logging.Level.WARNING, "Petición FM no confirmada, jugador " + p.getId(), e); if (s != null) { s.unsafe = true; reply(p, s, state(p, s, "uncertain", "Resultado no confirmado. No relanzar ; reconecta tras la reconciliación.")) } }
+            catch (e: Exception) { org.slf4j.LoggerFactory.getLogger("DemonisModernFM").warn("Petición FM no confirmada, jugador " + p.getId(), e); if (s != null) { s.unsafe = true; reply(p, s, state(p, s, "uncertain", "Resultado no confirmado. No relanzar ; reconecta tras la reconciliación.")) } }
         } }
     }
 

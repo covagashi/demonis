@@ -52,7 +52,7 @@ object HdvMarketProtocol {
         } catch (e: IllegalArgumentException) {
             SocketManager.send(player, prefix + "invalid")
         } catch (e: java.sql.SQLException) {
-            java.util.logging.Logger.getLogger("DemonisHdvSales").log(java.util.logging.Level.WARNING, "Market read unavailable", e)
+            org.slf4j.LoggerFactory.getLogger("DemonisHdvSales").warn("Market read unavailable", e)
             SocketManager.send(player, prefix + "unavailable")
         }
     }

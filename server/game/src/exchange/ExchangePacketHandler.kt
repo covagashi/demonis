@@ -10,6 +10,9 @@ import kernel.Main
 
 import java.text.SimpleDateFormat
 import java.util.Date
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("exchange.ExchangePacketHandler")
 
 object ExchangePacketHandler {
 
@@ -116,7 +119,7 @@ object ExchangePacketHandler {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en parser", e)
             }
         }
     }

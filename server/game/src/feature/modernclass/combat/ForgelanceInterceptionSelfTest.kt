@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package feature.modernclass.combat
 
 import fight.spells.SpellGrade
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.ForgelanceInterceptionSelfTest")
 
 object ForgelanceInterceptionSelfTest {
     @JvmStatic
@@ -18,7 +21,7 @@ object ForgelanceInterceptionSelfTest {
             require(SpellGrade.usesDemonisPortalRuntime(alias), "Compatibilidad Portal ausente : " + alias + ".")
         }
         require(!SpellGrade.usesDemonisForgelanceRuntime(27000), "Alias hors catalogue intercepté.")
-        println("FORGELANCE_INTERCEPTION_OK mappings=22 precedence=dedicated_before_portal beforeRetro=1 doubleExecution=0")
+        log.info("FORGELANCE_INTERCEPTION_OK mappings=22 precedence=dedicated_before_portal beforeRetro=1 doubleExecution=0")
     }
 
     private fun require(condition: Boolean, message: String) {

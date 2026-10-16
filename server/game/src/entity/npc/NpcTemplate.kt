@@ -9,6 +9,9 @@ import quest.Quest
 
 import java.util.ArrayList
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.npc.NpcTemplate")
 
 class NpcTemplate {
     var id: Int = 0
@@ -57,7 +60,7 @@ class NpcTemplate {
                 try {
                     initQuestions[Integer.parseInt(question.javaSplit(",")[0])] = Integer.parseInt(question.javaSplit(",")[1])
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error", e)
                     World.world.logger.error("#1# Error en una question id del PNJ id : $id")
                 }
             }
@@ -85,7 +88,7 @@ class NpcTemplate {
                         template.money = money
                     }
                 } catch (e: NumberFormatException) {
-                    e.printStackTrace()
+                    log.error("Error", e)
                     World.world.logger.error("#2# Error en un item en venta del PNJ id : $id")
                 }
             }
@@ -114,7 +117,7 @@ class NpcTemplate {
                     this.exchanges!!.add(Couple(gets, gives))
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error", e)
                 World.world.logger.error("#3# Error en los exchanges del PNJ id : $id")
             }
         }
@@ -146,7 +149,7 @@ class NpcTemplate {
                 try {
                     this.initQuestions[Integer.parseInt(question.javaSplit(",")[0])] = Integer.parseInt(question.javaSplit(",")[1])
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en setInfos", e)
                     World.world.logger.error("#2# Error en una question id del PNJ id : " + this.id)
                 }
             }
@@ -162,7 +165,7 @@ class NpcTemplate {
                     if (template != null)
                         this.sales.add(template)
                 } catch (e: NumberFormatException) {
-                    e.printStackTrace()
+                    log.error("Error en setInfos", e)
                     World.world.logger.error("#2# Error en un item en venta del PNJ id : $id")
                 }
             }
@@ -190,7 +193,7 @@ class NpcTemplate {
                     this.exchanges!!.add(Couple(gets, gives))
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en setInfos", e)
                 World.world.logger.error("#3# Error en los exchanges del PNJ id : $id")
             }
         }

@@ -16,13 +16,16 @@ import other.Dopeul
 import quest.Quest
 
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("area.map.entity.InteractiveObject")
 
 class InteractiveObject(val id: Int, val map: GameMap, val cell: GameCase) {
 
     var state: Int = JobConstant.IOBJECT_STATE_FULL
     var isInteractive = true
     var isWalkable: Boolean = false
-    internal var lastTime: Long = 0
+    var lastTime: Long = 0
     var template: InteractiveObjectTemplate? = World.world.getIOTemplate(this.id)
 
     init {
@@ -124,7 +127,7 @@ class InteractiveObject(val id: Int, val map: GameMap, val cell: GameCase) {
                                 }
                             }
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            log.error("Error en getActionIO", e)
                         }
                         if (!statsReplace.isEmpty()) {
                             var newStats = ""

@@ -57,6 +57,9 @@ import quest.QuestStep
 import util.lang.Lang
 import java.util.*
 import java.util.Map.Entry
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("command.CommandAdmin")
 
 class CommandAdmin(player: Player) : AdminUser(player) {
     companion object {
@@ -148,7 +151,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             World.sendWebhookMessage(Config.INSTANCE.DISCORD_CHANNEL_LOG!!,"Lancement de commande admin en jeu '"+ msg+"' .",this.getPlayer() )
             this.command(command, infos, msg)
         } catch (e: Exception) {
-            println("Error " +msg + " " + e.message )
+            log.info("Error " +msg + " " + e.message)
         }
     }
 
@@ -1822,7 +1825,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en command", e)
                 this.sendMessage("Error en el comando endfightall : " + e.message + ".")
             } finally {
                 this.sendMessage("Todos los combates han terminado.")
@@ -2246,7 +2249,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     try {
                         this.getPlayer().getGameClient().parsePacket(infos[2])
                     } catch (e: InterruptedException) {
-                        e.printStackTrace()
+                        log.error("Error en command", e)
                         this.sendErrorMessage("Has fallado la estructura del comando. Inténtalo de nuevo.")
                     }
                     this.sendSuccessMessage("Envías al servidor este paquete : " + infos[2])
@@ -3136,7 +3139,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             try {
                 World.world.reloadNpcs()
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en command", e)
                 this.sendMessage(uncheckedCast(e.message))
             }
             this.sendMessage("La recarga de los NPCs se ha efectuado.")
@@ -4791,7 +4794,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                     var str = "El jugador " + perso!!.getName() + " a ete teleporte."
                     this.sendMessage(str)
                 } catch (e: Exception) {
-                    println("Bug teleport :" + e.message)
+                    log.info("Bug teleport :" + e.message)
                 }
             }
             8 -> {
@@ -6062,7 +6065,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 try {
                     World.world.reloadNpcs()
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en command2", e)
                     this.sendMessage(uncheckedCast(e.message))
                 }
                 this.sendMessage("La recarga de los NPCs se ha efectuado.")

@@ -8,6 +8,9 @@ import feature.modernclass.ModernClassRegistry
 
 import java.sql.PreparedStatement
 import java.sql.SQLException
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.dynamics.data.GuildMemberData")
 
 class GuildMemberData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource) {
 
@@ -33,7 +36,7 @@ class GuildMemberData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSourc
                             RS.getInt("rights"), RS.getString("lastConnection").replace("-", "~")
                         )
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en load", e)
                 }
             }
 
@@ -76,7 +79,7 @@ class GuildMemberData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSourc
             p = getPreparedStatement("REPLACE INTO `guild_members` VALUES(?,?,?,?,?,?,?,?,?,?,?)")
             val gm = player.guildMember
             if (gm == null) {
-                System.out.println("Extraño, parece que GuildMember es null")
+                log.info("Extraño, parece que GuildMember es null")
                 return
             }
             p!!.setInt(1, gm.getPlayerId())

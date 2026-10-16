@@ -44,6 +44,9 @@ import util.lang.Lang;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("command.CommandPlayer")
 
 class CommandPlayer {
 
@@ -331,7 +334,7 @@ class CommandPlayer {
                             SocketManager.GAME_SEND_MESSAGE(player, "<b>(Information) " + p.getName() + " </b> te seguirá & entrará en tus combates !")
                         } catch (e: Exception) {
 
-                            e.printStackTrace()
+                            log.error("Error en analyse", e)
                         }
 
                     }
@@ -1296,7 +1299,7 @@ class CommandPlayer {
                             SocketManager.GAME_SEND_MESSAGE(player, "<b>(Information) " + p.getName() + " </b> te seguirá & entrará en tus combates !")
                         } catch (e: Exception) {
 
-                            e.printStackTrace()
+                            log.error("Error en analyse", e)
                         }
 
                     }

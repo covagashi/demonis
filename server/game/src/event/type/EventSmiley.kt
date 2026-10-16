@@ -14,6 +14,9 @@ import util.TimerWaiter
 
 import java.util.ArrayList
 import java.util.concurrent.TimeUnit
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("event.type.EventSmiley")
 
 /**
  * Creado por Locos el 02/10/2016.
@@ -234,7 +237,7 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
         try {
             path = PathFinding.getShortestStringPathBetween(this.map!!, this.animator!!.cellId, cellId, 20)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveAnimatorToCellId", e)
             return
         }
 

@@ -4,6 +4,9 @@ import entity.npc.NpcTemplate
 import game.world.World
 
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("quest.QuestStep")
 
 class QuestStep(val id: Int, type: Int, val objectif: Int, items: String, npc: Int, monsters: String,
                 val condition: String?, val validationType: Int) {
@@ -29,7 +32,7 @@ class QuestStep(val id: Int, type: Int, val objectif: Int, items: String, npc: I
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error", e)
         }
 
         try {
@@ -39,7 +42,7 @@ class QuestStep(val id: Int, type: Int, val objectif: Int, items: String, npc: I
                 this.qua = java.lang.Short.parseShort(loc0[1]) // De quétes con el truc vacío ! ><
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error", e)
         }
 
         val questObjectif = QuestObjectif.getQuestObjectifById(this.objectif)

@@ -27,6 +27,9 @@ import kernel.Constant
 
 import java.util.ArrayList
 import java.util.Arrays
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("fight.spells.SpellGrade")
 
 open class SpellGrade(spellid: Int, gradeid: Int, paCost: Int, poMin: Int, poMax: Int, ratioCC: Int, ratioEC: Int, isLine: Boolean, needLOS: Boolean, needEmptyC: Boolean, isPoModif: Boolean, maxByTurn: Int, maxByTarget: Int, cd: Int, lvlLearn: Int, endTurn: Boolean, forbiddenStates: ArrayList<Int>?, stateNeed: Int) {
 
@@ -179,7 +182,7 @@ open class SpellGrade(spellid: Int, gradeid: Int, paCost: Int, poMin: Int, poMax
                     tableau[6] += 0
                     continue
                 } else {
-                    println(effect.effectID.toString() + " no tenido en cuenta en el cálculo por no estar tipado")
+                    log.debug("{}", effect.effectID.toString() + " no tenido en cuenta en el cálculo por no estar tipado")
                     continue
                 }
             }

@@ -8,6 +8,9 @@ import kernel.Main
 
 import java.sql.SQLException
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.dynamics.data.SpellGradeData")
 
 class SpellGradeData(dataSource: HikariDataSource) : AbstractDAO<SpellGrade>(dataSource) {
 
@@ -51,7 +54,7 @@ class SpellGradeData(dataSource: HikariDataSource) : AbstractDAO<SpellGrade>(dat
                 if (spell != null) {
                     spell.addSortStats(gradeid, spellgrade)
                 } else {
-                    System.out.println("Hechizo $spellid no encontrado para añadir su SpellGrade")
+                    log.info("Hechizo $spellid no encontrado para añadir su SpellGrade")
                 }
             }
         } catch (e: SQLException) {

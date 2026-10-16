@@ -8,6 +8,9 @@ import `object`.ObjectTemplate
 import java.nio.file.*
 import java.nio.charset.StandardCharsets
 import java.util.*
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.hdv.AutoHdvRules")
 
 /** Automatic stock only. Never cambios jugador crafting, FM or trade rules. */
 object AutoHdvRules {
@@ -51,7 +54,7 @@ object AutoHdvRules {
             catalog = Collections.emptyMap()
             monsters = Collections.emptySet()
             effects = Collections.emptySet()
-            System.err.println("[HDV] Automatic generation blocked: compatible client catalogue unavailable.")
+            log.error("[HDV] Automatic generation blocked: compatible client catalogue unavailable.")
         }
     }
 

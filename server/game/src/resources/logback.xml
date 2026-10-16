@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logging del game (sprint S04). Todo va a la consola: en Docker es `docker compose logs game`.
+  Nivel general con DEMONIS_LOG_LEVEL (INFO por defecto). Otro fichero: -Dlogback.configurationFile=...
+  El registro de auditoría de Logs/<categoría>/ (kernel/Logging.kt) no pasa por aquí.
+  La traza de paquetes (entrada y salida) va en TRACE por game.world.World y la activa mode.log=true en config.properties.
+-->
+<configuration>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <charset>UTF-8</charset>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} -- %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <logger name="com.zaxxer.hikari" level="WARN"/>
+  <logger name="org.apache.mina" level="WARN"/>
+  <logger name="exchange.ExchangeClient" level="WARN"/>
+
+  <root level="${DEMONIS_LOG_LEVEL:-INFO}">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>

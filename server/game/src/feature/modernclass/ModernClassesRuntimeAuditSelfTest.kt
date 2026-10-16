@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor Demonis
 package feature.modernclass
 
 import java.util.HashSet
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernClassesRuntimeAuditSelfTest")
 
 object ModernClassesRuntimeAuditSelfTest {
     @JvmStatic
@@ -29,14 +32,14 @@ object ModernClassesRuntimeAuditSelfTest {
             }
             require(count == 22, "La classe " + classId + " expose " + count + " hechizos en lugar de 22.")
             total += count
-            println(className(classId) + " : 22 / 22 hechizos verificados")
+            log.info("{}", className(classId) + " : 22 / 22 hechizos verificados")
         }
         require(total == 154 && ModernSpellRegistry.getDefinitions().size == 154, "Total moderno distinto de 154.")
         require("STEAMER_COMPAS_FALLBACK" == ModernSpellRegistry.runtimeRoute(23012), "Compás no usa su fallback aislado.")
         require("PORTAL_MATRIX" == ModernSpellRegistry.runtimeRoute(23026), "El resto del Steamer debe permanecer en Portal.")
         require("NONE" == ModernSpellRegistry.runtimeRoute(1), "Un hechizo Retro no debe ser enrutado moderno.")
-        println("ModernClassesGlobal : 154 / 154 hechizos verificados")
-        println("MODERN_CLASSES_1_7_0_RUNTIME_AUDIT_OK aliases=154 sources=154 routes=154")
+        log.info("ModernClassesGlobal : 154 / 154 hechizos verificados")
+        log.info("MODERN_CLASSES_1_7_0_RUNTIME_AUDIT_OK aliases=154 sources=154 routes=154")
     }
 
     private fun className(classId: Int): String {

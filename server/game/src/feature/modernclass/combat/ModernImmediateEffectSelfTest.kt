@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package feature.modernclass.combat
 
 import fight.spells.Effect
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.ModernImmediateEffectSelfTest")
 
 object ModernImmediateEffectSelfTest {
     @JvmStatic
@@ -31,7 +34,7 @@ object ModernImmediateEffectSelfTest {
         require(Effect.demonisClientElementForEffect(100) == 0, "elemento Neutre cliente inválido")
         require(Effect.demonisClientElementForEffect(108) == -1, "elemento soin cliente inválido")
 
-        println("R145_IMMEDIATE_EFFECT_PROTOCOL_OK immediate=" + immediate.size
+        log.info("R145_IMMEDIATE_EFFECT_PROTOCOL_OK immediate=" + immediate.size
                 + " classes=zobal,steamer,eliotrope,huppermage clientElements=water:3,earth:1,air:4,fire:2,neutral:0 heal:-1 undefined=0")
     }
 

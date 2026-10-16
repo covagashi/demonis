@@ -19,6 +19,8 @@ import java.util.Date;
 import java.util.LinkedList;
 import java.util.Locale;
 
+private val log = LoggerFactory.getLogger("kernel.Main")
+
 class Main {
 
     private val runnables: MutableList<Runnable> = LinkedList()
@@ -78,14 +80,14 @@ class Main {
                                 runnables.remove(runnable)
                             }
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            log.error("Error en start", e)
                         }
                     }
                 }
 
                 Thread.sleep(100)
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en start", e)
             }
         }
     }
@@ -161,6 +163,7 @@ class Main {
 
         @JvmStatic
         fun main(args: Array<String>) {
+            Thread.setDefaultUncaughtExceptionHandler { t, e -> logger.error("Excepción no capturada en el hilo " + t.name, e) }
             Runtime.getRuntime().addShutdownHook(INSTANCE.shutdownThread)
             INSTANCE.start()
         }

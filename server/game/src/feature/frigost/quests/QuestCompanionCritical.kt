@@ -14,11 +14,11 @@ object QuestCompanionCritical {
     private const val PROC_FLAT = 1842419
     private val calculation = ThreadLocal<Scope>()
 
-    class Scope internal constructor(c: Fighter?, t: Fighter?, cc: Boolean) : AutoCloseable {
+    class Scope constructor(c: Fighter?, t: Fighter?, cc: Boolean) : AutoCloseable {
         private val previous: Scope? = calculation.get()
-        internal val caster: Fighter? = c
-        internal val target: Fighter? = t
-        internal val critical: Boolean = cc
+        val caster: Fighter? = c
+        val target: Fighter? = t
+        val critical: Boolean = cc
 
         init {
             calculation.set(this)

@@ -16,6 +16,9 @@ import kernel.Constant
 import `object`.GameObject
 import util.TimerWaiter
 import java.util.concurrent.TimeUnit
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.mount.Mount")
 
 
 
@@ -186,7 +189,7 @@ open class Mount {
                 if(gameObject != null)
                     this.objects.put(gameObject.getGuid(), gameObject)
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en get", e)
             }
         }
 
@@ -195,7 +198,7 @@ open class Mount {
             try {
                 this.capacitys.add(str.toInt())
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en get", e)
             }
         }
     }
@@ -289,7 +292,7 @@ open class Mount {
 				}
 			}
 			catch (e: Exception){
-				e.printStackTrace()
+				log.error("Error en checkBaby", e)
 				//System.out.println(e)
 			}
 

@@ -5,6 +5,9 @@ import org.starloco.locos.login.LoginServer
 
 import java.io.*
 import java.util.Properties
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("org.starloco.locos.kernel.Config")
 
 object Config {
     //Config
@@ -169,7 +172,7 @@ object Config {
             try {
                 Thread.sleep(1000)
             } catch (e: InterruptedException) {
-                e.printStackTrace()
+                log.error("Error en waiting", e)
             }
         }
         verify(name)

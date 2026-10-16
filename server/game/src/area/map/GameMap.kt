@@ -39,6 +39,9 @@ import util.TimerWaiter
 import java.util.*
 import java.util.concurrent.TimeUnit
 import java.util.stream.Collectors
+import org.slf4j.LoggerFactory
+
+private val LOG = LoggerFactory.getLogger("area.map.GameMap")
 
 class GameMap {
 
@@ -179,7 +182,7 @@ class GameMap {
             try {
                 this.mapData = CryptManager.decryptMapData(dData, key)
             } catch (e: Exception) {
-                println("Imposible descifrar el mapa, clave incorrecta o mapa ya descifrado:" + this.id + " / " + e.message)
+                LOG.info("Imposible descifrar el mapa, clave incorrecta o mapa ya descifrado:" + this.id + " / " + e.message)
                 this.mapData = dData
             }
         } else {
@@ -198,7 +201,7 @@ class GameMap {
             if (!places.equals("", ignoreCase = true) && !places.equals("|", ignoreCase = true))
                 this.maxTeam = places.javaSplit("|")[1].length / 2
         } catch (e: Exception) {
-            e.printStackTrace()
+            LOG.error("Error", e)
         }
         try {
             val mapInfos = mapPos.javaSplit(",")
@@ -214,7 +217,7 @@ class GameMap {
                 if (this.subArea != null) this.subArea!!.addMap(this)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            LOG.error("Error", e)
             Main.INSTANCE.stop("GameMap1")
         }
 
@@ -246,7 +249,7 @@ class GameMap {
                 id1 = Integer.parseInt(mob.javaSplit(",")[0])
                 lvl = Integer.parseInt(mob.javaSplit(",")[1])
             } catch (e: NumberFormatException) {
-                e.printStackTrace()
+                LOG.error("Error", e)
                 continue
             }
             if (id1 == 0 || lvl == 0)
@@ -432,7 +435,7 @@ class GameMap {
                         SocketManager.GAME_SEND_Rp_PACKET(p, park)
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                LOG.error("Error en removeMountPark", e)
             }
         }
 
@@ -461,7 +464,7 @@ class GameMap {
                 }
                 durabilityMax = Integer.parseInt(infos[2])
             } catch (e: Exception) {
-                e.printStackTrace()
+                LOG.error("Error en getObjResist", e)
                 return 0
             }
 
@@ -576,7 +579,7 @@ class GameMap {
             noAgro = split[5] == "1"
             noCanal = split[6] == "1"
         } catch (e: Exception) {
-            e.printStackTrace()
+            LOG.error("Error en setRestriction", e)
         }
     }
 
@@ -596,7 +599,7 @@ class GameMap {
             noAgro = split[5] == "1"
             noCanal = split[6] == "1"
         } catch (e: Exception) {
-            e.printStackTrace()
+            LOG.error("Error en setInfos", e)
         }
 
         var unique = ""
@@ -616,7 +619,7 @@ class GameMap {
                 id1 = Integer.parseInt(mob.javaSplit(",")[0])
                 lvl = Integer.parseInt(mob.javaSplit(",")[1])
             } catch (e: NumberFormatException) {
-                e.printStackTrace()
+                LOG.error("Error en setInfos", e)
                 continue
             }
             if (id1 == 0 || lvl == 0)
@@ -651,7 +654,7 @@ class GameMap {
                     this.subArea!!.addMap(this)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            LOG.error("Error en setInfos", e)
             Main.INSTANCE.stop("GameMap2")
         }
         this.maxGroupNumb = maxGroup.toInt()
@@ -690,7 +693,7 @@ class GameMap {
                 id1 = Integer.parseInt(mob.javaSplit(",")[0])
                 lvl = Integer.parseInt(mob.javaSplit(",")[1])
             } catch (e: NumberFormatException) {
-                e.printStackTrace()
+                LOG.error("Error en setMobPossibles", e)
                 continue
             }
             if (id1 == 0 || lvl == 0)
@@ -1886,7 +1889,7 @@ class GameMap {
                                 try {
                                     fight.joinFight(slave, guid)
                                 } catch (e: Exception) {
-                                    e.printStackTrace()
+                                    LOG.error("Error en startFightVersusMonstres", e)
                                 }
                             }
                         }
@@ -2196,7 +2199,7 @@ class GameMap {
                         try {
                             pathstr = PathFinding.getShortestStringPathBetween(this, group.getCellId(), nextCell!!.id, 0)
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            LOG.error("Error en onMapMonsterDeplacement", e)
                             return
                         }
                         if (pathstr == null)
@@ -2218,7 +2221,7 @@ class GameMap {
                         try {
                             pathstr = PathFinding.getShortestStringPathBetween(this, group.getCellId(), cell, 0)
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            LOG.error("Error en onMapMonsterDeplacement", e)
                             return
                         }
                         if (pathstr == null)
@@ -2241,7 +2244,7 @@ class GameMap {
                     try {
                         pathstr = PathFinding.getShortestStringPathBetween(this, group.getCellId(), cell, 0)
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        LOG.error("Error en onMapMonsterDeplacement", e)
                         return
                     }
                     if (pathstr == null)

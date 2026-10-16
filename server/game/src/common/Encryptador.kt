@@ -6,6 +6,9 @@ import area.map.GameMap;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("common.Encryptador")
 
 class Encryptador {
 
@@ -125,7 +128,7 @@ class Encryptador {
                 f = (f + 10).toShort()
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en decompilarMapaData", e)
         }
     }
 

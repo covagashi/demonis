@@ -1,6 +1,9 @@
 package util
 
 import java.util.concurrent.*
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("util.TimerWaiter")
 
 object TimerWaiter {
 
@@ -32,8 +35,8 @@ object TimerWaiter {
             try {
                 run.run()
             } catch (e: Exception) {
-                e.printStackTrace()
-                System.err.println(e.cause!!.message)
+                // Antes: printStackTrace y `e.cause!!.message`, que lanzaba otra NPE si no había causa.
+                log.error("Tarea de TimerWaiter fallida", e)
             }
         }
     }

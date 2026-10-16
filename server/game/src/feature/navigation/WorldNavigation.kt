@@ -12,6 +12,9 @@ import java.util.HashMap
 import java.util.HashSet
 import java.util.Locale
 import java.util.PriorityQueue
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.navigation.WorldNavigation")
 
 object WorldNavigation {
 
@@ -48,7 +51,7 @@ object WorldNavigation {
         }
 
         initialized = true
-        println("[v1.5.0] Navigation graph ready: " + getTransitionCount() + " transitions.")
+        log.info("[v1.5.0] Navigation graph ready: " + getTransitionCount() + " transitions.")
     }
 
     private fun parseTransition(map: GameMap, gameCase: GameCase, action: other.Action?): Transition? {
@@ -531,7 +534,7 @@ object WorldNavigation {
         override fun toString(): String = "$sourceMap:$sourceCell -> $destinationMap:$destinationCell"
     }
 
-    class EdgeExit internal constructor(@get:JvmName("directionProp") val direction: String, @get:JvmName("sourceCellProp") val sourceCell: Int) {
+    class EdgeExit constructor(@get:JvmName("directionProp") val direction: String, @get:JvmName("sourceCellProp") val sourceCell: Int) {
         fun getDirection(): String = direction
         fun getSourceCell(): Int = sourceCell
     }

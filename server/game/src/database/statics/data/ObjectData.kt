@@ -9,6 +9,9 @@ import kernel.Main
 import `object`.GameObject
 
 import java.sql.SQLException
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.statics.data.ObjectData")
 
 class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSource) {
 
@@ -136,7 +139,7 @@ class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSo
                 update(`object`)
             } else {
                 if (checkResult == 2) { // ID taken by a different template: pick a fresh id
-                    System.out.println("Extrañamente en un caso de objeto sobrescrito por uno nuevo" + `object`.guid)
+                    log.info("Extrañamente en un caso de objeto sobrescrito por uno nuevo" + `object`.guid)
                     `object`.setId()
                 }
                 val query = "INSERT INTO `world.entity.objects`(`id`, `template`, `quantity`, `position`, `stats`, `puit`, `rarity`, `mimibiote`) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"

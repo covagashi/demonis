@@ -11,6 +11,9 @@ package feature.modernclass.combat
 import feature.modernclass.ModernSpellRegistry
 import fight.spells.LaunchedSpell
 import fight.spells.SpellGrade
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.RetroCombatNonRegressionSelfTest")
 
 object RetroCombatNonRegressionSelfTest {
     @JvmStatic
@@ -28,7 +31,7 @@ object RetroCombatNonRegressionSelfTest {
         require(LaunchedSpell.reduceCooldownValue(1, 5, 0) == 0, "Plancher cooldown baseline divergent.")
         require(ModernCombatMovement.canTeleportTo(true, false, false), "Primitive déplacement libre divergente.")
         require(!ModernCombatMovement.canTeleportTo(true, true, false), "Primitive occupation divergente.")
-        println("RETRO_NON_REGRESSION_OK damage=conditional heal=conditional movement=conditional push=conditional"
+        log.info("RETRO_NON_REGRESSION_OK damage=conditional heal=conditional movement=conditional push=conditional"
                 + " summon=unchanged cooldown=baseline launchQuota=baseline endFight=empty_cleanup classes=12")
     }
 

@@ -10,6 +10,8 @@ import kernel.Main
 
 import java.sql.*
 
+private val log = LoggerFactory.getLogger("database.dynamics.AbstractDAO")
+
 abstract class AbstractDAO<T>(protected var dataSource: HikariDataSource) : DAO<T> {
 
     protected val locker = Any()
@@ -145,7 +147,7 @@ abstract class AbstractDAO<T>(protected var dataSource: HikariDataSource) : DAO<
     }
 
     protected fun sendError(msg: String, e: Exception) {
-        e.printStackTrace()
+        log.error("Error en sendError", e)
         logger.error("Error en la base de datos dinámica " + msg + " : " + e.message)
     }
 

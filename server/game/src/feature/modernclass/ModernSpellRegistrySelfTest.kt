@@ -11,6 +11,9 @@ package feature.modernclass
 import feature.modernclass.combat.PortalRuntimeData
 
 import java.util.HashSet
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernSpellRegistrySelfTest")
 
 object ModernSpellRegistrySelfTest {
 
@@ -30,7 +33,7 @@ object ModernSpellRegistrySelfTest {
             require(aliases.add(id), "Alias duplicado : " + id + ".")
         }
 
-        println("R133_PORTAL_REGISTRY_OK spells=154 portal=132 roublard=22 grades=366 classes=7 perClass=22")
+        log.info("R133_PORTAL_REGISTRY_OK spells=154 portal=132 roublard=22 grades=366 classes=7 perClass=22")
     }
 
     private fun verifyRoublardBaseline() {

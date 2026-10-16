@@ -2,6 +2,9 @@ package feature.frigost
 
 import java.util.Arrays
 import java.util.List
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.frigost.FrigostMechanicRegistrySelfTest")
 
 /** No-regression verificación for the Frigost final-boss runtime registry. */
 object FrigostMechanicRegistrySelfTest {
@@ -33,6 +36,6 @@ object FrigostMechanicRegistrySelfTest {
             throw AssertionError("Unexpected Frigost registry size: "
                     + registry.getImplementedMechanics().size)
         }
-        println("FRIGOST_R12_MECHANICS_OK mechanics=" + expected.size)
+        log.info("FRIGOST_R12_MECHANICS_OK mechanics=" + expected.size)
     }
 }

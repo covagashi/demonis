@@ -10,6 +10,9 @@ import `object`.GameObject
 
 import java.text.DateFormat
 import java.text.SimpleDateFormat
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.pet.PetEntry")
 
 class PetEntry(var objectId: Long, val template: Int, var lastEatDate: Long, var quaEat: Int,
                var pdv: Int, var corpulence: Int, isEPO: Boolean) {
@@ -226,7 +229,7 @@ class PetEntry(var objectId: Long, val template: Int, var lastEatDate: Long, var
             }
 
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en eatSouls", e)
             //System.out.println("Error : " + e.getMessage());
         }
         SocketManager.GAME_SEND_UPDATE_OBJECT_DISPLAY_PACKET(p, obj)

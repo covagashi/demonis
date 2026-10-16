@@ -13,7 +13,6 @@ class ServerData(dataSource: HikariDataSource) : AbstractDAO<Server>(dataSource)
 
     init {
         logger = LoggerFactory.getLogger("factory.Server") as Logger
-        logger.setLevel(Level.OFF)
     }
 
     override fun load(obj: Any?): Server? {

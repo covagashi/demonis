@@ -6,6 +6,9 @@ import game.world.World
 
 import java.sql.SQLException
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("database.dynamics.data.CraftData")
 
 class CraftData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource) {
 
@@ -31,7 +34,7 @@ class CraftData(dataSource: HikariDataSource) : AbstractDAO<Any>(dataSource) {
                         val qua = Integer.parseInt(str.javaSplit("*")[1])
                         m.add(World.Couple(tID, qua))
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en load", e)
                         cont = false
                     }
                 }

@@ -11,6 +11,9 @@ import kernel.Config;
 import `object`.GameObject;
 
 import java.util.ArrayList;
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("game.scheduler.entity.WorldSave")
 
 class WorldSave private constructor(wait: Int) : Updatable(wait) {
 
@@ -105,7 +108,7 @@ class WorldSave private constructor(wait: Int) : Updatable(wait) {
                 World.world.logger.debug("¡El guardado se ha realizado correctamente!")
                 SocketManager.GAME_SEND_Im_PACKET_TO_ALL("1165;")
             } catch (exception: Exception) {
-                exception.printStackTrace()
+                log.error("Error en cast", exception)
                 World.world.logger.error("Error al intentar guardar el mundo : " + exception.message)
                 if (trys > 0 && trys < 10) {
                     World.world.logger.error("Fail of the save, num of try : " + (trys + 1) + ".")

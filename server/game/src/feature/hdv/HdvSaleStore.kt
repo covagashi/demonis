@@ -19,7 +19,7 @@ class HdvSaleStore private constructor(
         table(loginSchema, "players"), table(loginSchema, "world.entity.objects"),
         table(gameSchema, "demonis_hdv_sales"), table(gameSchema, "item_template"))
 
-    internal constructor(source: DataSource, offers: String, banks: String, players: String, objects: String, receipts: String) :
+    constructor(source: DataSource, offers: String, banks: String, players: String, objects: String, receipts: String) :
         this(source, offers, banks, players, objects, receipts, null)
 
     class Item {
@@ -84,7 +84,7 @@ class HdvSaleStore private constructor(
     fun settle(sale: Sale): Boolean = settle(sale, none)
 
     @Throws(SQLException::class)
-    internal fun settle(v: Sale, fault: Fault): Boolean {
+    fun settle(v: Sale, fault: Fault): Boolean {
         validate(v)
         source.getConnection().use { c ->
             c.autoCommit = false

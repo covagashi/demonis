@@ -4,6 +4,9 @@ import client.other.Stats
 import game.world.World
 
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("ObjectSet")
 
 class ObjectSet(id: Int, items: String, bonuses: String) {
 
@@ -20,7 +23,7 @@ class ObjectSet(id: Int, items: String, bonuses: String) {
                     continue
                 this.itemTemplates.add(obj)
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error", e)
             }
         }
 
@@ -39,7 +42,7 @@ class ObjectSet(id: Int, items: String, bonuses: String) {
                             S.addOneStat(stat, value)
                         }
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error", e)
                     }
                 }
             }

@@ -90,6 +90,8 @@ import java.util.*
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
+private val log = LoggerFactory.getLogger("game.GameClient")
+
 class GameClient {
     companion object {
     @JvmField val POLICY_FILE = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
@@ -236,7 +238,7 @@ class GameClient {
 
     private var session: IoSession? = null
     private var account: Account? = null
-    internal var player: Player? = null
+    @JvmField var player: Player? = null
     private var walk = false
     @JvmField var logger: org.slf4j.Logger? = null
     private var adminUser: AdminUser? = null
@@ -258,7 +260,7 @@ class GameClient {
     @JvmField var action = 0L
     @JvmField var depla = 0L
     @JvmField var readyDup = 0L
-    internal var language = Lang.ENGLISH
+    @JvmField var language = Lang.ENGLISH
     private var preparedKeys: String? = null
     private var lastEntityRequestTime = 0L
     private var lastEntityRequestMapId = Int.MIN_VALUE
@@ -342,7 +344,7 @@ class GameClient {
                         return
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en parsePacket", e)
                     player!!.sendMessage("Se ha producido un error durante una acción relacionada con el evento.")
                 }
             }
@@ -429,8 +431,8 @@ class GameClient {
                     parseMapPacket(packet)
                 }
                 catch (e: Exception)  {
-                    e.printStackTrace()
-                    println("ERROR : " + this.player!!.getName() + " : " + this.player!!.getAccount().currentIp + " : " + packet + " " + e.toString())
+                    log.error("Error en parsePacket", e)
+                    log.info("ERROR : " + this.player!!.getName() + " : " + this.player!!.getAccount().currentIp + " : " + packet + " " + e.toString())
                 }
             }
             'x' -> {
@@ -707,7 +709,7 @@ class GameClient {
         try {
             exchange.ExchangeClient.INSTANCE!!.send("WS" + account.id + ";" + ticket + "#")
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en handleCharacterSwitch", e)
         }
         // IMPORTANTE : limpieza lado servidor antes del escribe, luego closeOnFlush
         // para garantizar que "HS<ticket>" es bien enviado al cliente antes de la fermeture.
@@ -1507,8 +1509,8 @@ class GameClient {
             }
         }
         catch (e: Exception){
-            e.printStackTrace()
-            println("ERROR en la carga del set : " + e)
+            log.error("Error en setSets", e)
+            log.info("ERROR en la carga del set : " + e)
         }
     }
 
@@ -1584,7 +1586,7 @@ class GameClient {
         }
         catch (e: Exception){
             this.player!!.sendMessage("[ERROR] Se ha producido un error al crear el equipo rápido")
-            e.printStackTrace()
+            log.error("Error en createSet", e)
         }
 
     }
@@ -1788,7 +1790,7 @@ class GameClient {
             //String paquete = "1|"+""
             SocketManager.send(this, "XE"+ packet)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en showMonsterInfo", e)
             this.player!!.sendMessage( e.toString() )
         }
     }
@@ -1872,7 +1874,7 @@ class GameClient {
                 }
             }
             catch (e: Exception){
-                e.printStackTrace()
+                log.error("Error en searchByDrops", e)
             }
             if( packet.length <= 0){
                 this.player!!.sendMessage("Ningún monstruo encontrado que dropee : "+ Drops)
@@ -2098,7 +2100,7 @@ class GameClient {
                 player.boostStat(stat, true)
             }
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en boost", e)
         }
     }
 
@@ -2111,7 +2113,7 @@ class GameClient {
             stat = (parts[0]).toInt()
             if (parts.size > 1) capital = (parts[1]).toInt()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en boostStats", e)
             SocketManager.GAME_SEND_MESSAGE((this.player)!!, "Boost inválido")
             return
         }
@@ -2293,7 +2295,7 @@ class GameClient {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en sendTicket", e)
             SocketManager.GAME_SEND_ATTRIBUTE_FAILED(this)
             this.kick()
         }
@@ -2815,7 +2817,7 @@ class GameClient {
                     MapID = prism.map
                     cellID = prism.cell
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en prismFight", e)
                 }
 
                 if (PrismeID == -1 || FightID == -1 || MapID.toInt() == -1 || cellID == -1)
@@ -3060,7 +3062,7 @@ class GameClient {
                 quest.updateQuestData(player, false, 0)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en create", e)
             this.player!!.setExchangeAction(null)
             SocketManager.GAME_SEND_END_DIALOG_PACKET(this)
         }
@@ -3134,7 +3136,7 @@ class GameClient {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en response", e)
             }
 
             if (answerId == 6604 || answerId == 6605) {
@@ -3160,7 +3162,7 @@ class GameClient {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en response", e)
                 }
 
                 if (answerId == 6605 && !statsReplace.isEmpty()) {
@@ -3198,7 +3200,7 @@ class GameClient {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en response", e)
             val player = this.player!!
             player.setIsOnDialogAction(-1)
             player.setExchangeAction(null)
@@ -3343,7 +3345,7 @@ class GameClient {
                     itemID = (infos[0]).toLong()
                     qua = (infos[1]).toInt()
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en buy", e)
                     return
                 }
 
@@ -3462,7 +3464,7 @@ class GameClient {
                     SocketManager.GAME_SEND_MESSAGE(player, "Il te reste <b>" + (points - value) + "</b> PB tras esta compra de <b>"+value+"</b> PB !")
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en buy", e)
                 SocketManager.GAME_SEND_BUY_ERROR_PACKET(this)
             }
             Database.getStatics().playerData.update(this.getPlayer())
@@ -3561,7 +3563,7 @@ class GameClient {
                     `object`.getTxtStat().put(997, mount.getName())
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en buy", e)
                 SocketManager.GAME_SEND_BUY_ERROR_PACKET(this)
             }
         }
@@ -3644,7 +3646,7 @@ class GameClient {
                     }
                 } catch (e: NullPointerException)//Si hay error, quita la plantilla de la lista en el cliente
                 {
-                    e.printStackTrace()
+                    log.error("Error en bigStore", e)
                     SocketManager.GAME_SEND_EHM_PACKET((this.player)!!, "-", java.lang.String.valueOf(templateID) + "")
                 }
             }
@@ -3731,7 +3733,7 @@ class GameClient {
                     try {
                         SocketManager.GAME_SEND_EHl(this.player!!, searchHdv, id)
                     } catch (e: NullPointerException) {
-                        e.printStackTrace()
+                        log.error("Error en bigStore", e)
                         SocketManager.GAME_SEND_EHM_PACKET(this.player!!, "-", java.lang.String.valueOf(id))
                     }
                 }
@@ -4029,7 +4031,7 @@ class GameClient {
                                 player.addInStore(obj.getGuid(), price, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio Tienda '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         } else {
@@ -4051,7 +4053,7 @@ class GameClient {
                                 player.removeFromStore(obj.getGuid(), qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio Tienda '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         }
@@ -4078,7 +4080,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcExchange)).addItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio NPC '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         } else {
@@ -4100,7 +4102,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcExchange)).removeItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio NPC '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         }
@@ -4113,7 +4115,7 @@ class GameClient {
                             ((player.getExchangeAction().value as PlayerExchange.NpcExchange)).setKamas(false, numb)
                         } catch (e: NumberFormatException) {
                             World.world.logger.error("Error Intercambio NPC '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                     }
@@ -4131,7 +4133,7 @@ class GameClient {
                             try {
                                 P_Kamas = (packet.substring(4)).toInt().toLong()
                             } catch (e: NumberFormatException) {
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 World.world.logger.error("Error Intercambio CC '" + packet + "' => " + e.message)
                             }
                             if (P_Kamas < 0)
@@ -4208,7 +4210,7 @@ class GameClient {
                             SocketManager.SEND_EMK_MOVE_ITEM(this, 'O', "+",(id).toString()+ "|" + breakingObject.addObject(id, qua))
                         } catch (e: NumberFormatException) {
                             World.world.logger.error("Error Intercambio CC '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                     } else if (packet[3] == '-') {
@@ -4229,7 +4231,7 @@ class GameClient {
                                 SocketManager.SEND_EMK_MOVE_ITEM(this, 'O', "+",(id).toString()+ "|" + quantity)
                         } catch (e: NumberFormatException) {
                             World.world.logger.error("Error Intercambio CC '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                     }
@@ -4242,7 +4244,7 @@ class GameClient {
                             try {
                                 Thread.sleep(1000)
                             } catch (e: InterruptedException) {
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                             }
                             this.player!!.send("EA" + (breakingObject.count - (i + 1)))
                             this.ready()
@@ -4267,7 +4269,7 @@ class GameClient {
                             cant = java.util.regex.Pattern.compile("\\|").split(packet.substring(4))[1].toInt()
                         } catch (e: Exception) {
                             World.world.logger.error("Error Intercambio DD '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                         if (id == 0L || cant <= 0)
@@ -4309,7 +4311,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcExchange)).addItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio NPC '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         } else {
@@ -4332,7 +4334,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcExchange)).removeItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio NPC '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         }
@@ -4345,7 +4347,7 @@ class GameClient {
                             ((player.getExchangeAction().value as PlayerExchange.NpcExchange)).setKamas(false, numb)
                         } catch (e: NumberFormatException) {
                             World.world.logger.error("Error Intercambio NPC '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                     }
@@ -4374,7 +4376,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcExchangePets)).addItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio Mascotas '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         } else {
@@ -4396,7 +4398,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcExchangePets)).removeItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio Mascotas '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         }
@@ -4411,7 +4413,7 @@ class GameClient {
                             ((player.getExchangeAction().value as PlayerExchange.NpcExchangePets)).setKamas(false, numb)
                         } catch (e: NumberFormatException) {
                             World.world.logger.error("Error Intercambio Mascotas '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                     }
@@ -4447,7 +4449,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcExchangeSellItem)).addItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio NPC '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         } else {
@@ -4480,7 +4482,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcExchangeSellItem)).removeItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio NPC '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         }
@@ -4493,7 +4495,7 @@ class GameClient {
                             ((player.getExchangeAction().value as PlayerExchange.NpcExchangeSellItem)).setKamas(false, numb)
                         } catch (e: NumberFormatException) {
                             World.world.logger.error("Error Intercambio NPC '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                     }
@@ -4532,7 +4534,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcBreakItem)).addItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio kamas '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         } else {
@@ -4554,7 +4556,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcBreakItem)).removeItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio kamas '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         }
@@ -4569,7 +4571,7 @@ class GameClient {
                             ((player.getExchangeAction().value as PlayerExchange.NpcBreakItem)).setKamas(false, numb)
                         } catch (e: NumberFormatException) {
                             World.world.logger.error("Error Intercambio kamas '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                     }
@@ -4599,7 +4601,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcRessurectPets)).addItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio RMascotas '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         } else {
@@ -4621,7 +4623,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange.NpcRessurectPets)).removeItem(guid, qua)
                             } catch (e: NumberFormatException) {
                                 World.world.logger.error("Error Intercambio RMascotas '" + packet + "' => " + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         }
@@ -4635,7 +4637,7 @@ class GameClient {
                                 numb = player.getKamas()
                             ((player.getExchangeAction().value as PlayerExchange.NpcRessurectPets)).setKamas(false, (numb).toLong())
                         } catch (e: NumberFormatException) {
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                     }
@@ -4651,7 +4653,7 @@ class GameClient {
                             count = java.util.regex.Pattern.compile("\\|").split(packet.substring(4))[1].toInt()
                         } catch (e: Exception) {
                             World.world.logger.error("Error Intercambio HDV '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                         if (count <= 0)
@@ -4690,7 +4692,7 @@ class GameClient {
                             World.world.logger.error("Error Intercambio HDV '" + packet + "' => " + e.message)
                             // Arrive quand price n'est pas dans le pacquet. C'est que le joueur ne veut pas mettre dans un hdv, mais dans autre chose ... Un paquet qui est MO+itmID || qt?
                             // Peeut-?tre apr?sa voir utilis!!? le concasseur ...
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             SocketManager.GAME_SEND_MESSAGE(player, "Se ha producido un error al poner en venta tu objeto. Por favor reconéctate para corregir el error. Personaje " + this.getPlayer().getName() + " y paquete " + packet + ".")
                             return
                         }
@@ -4788,7 +4790,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as JobAction)).addIngredient(player, id, -quantity)
                             }
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                         }
                     }
                 } else if (packet[2] == 'R') {
@@ -4816,7 +4818,7 @@ class GameClient {
                             kamas = (packet.substring(3)).toLong()
                         } catch (e: Exception) {
                             World.world.logger.error("Error Intercambio Banco '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                         if (kamas == 0L)
@@ -4865,7 +4867,7 @@ class GameClient {
                             qua = (java.util.regex.Pattern.compile("\\|").split(packet.substring(4))[1]).toInt()
                         } catch (e: Exception) {
                             World.world.logger.error("Error Intercambio Banco '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
 
@@ -4902,7 +4904,7 @@ class GameClient {
                             kamas = (packet.substring(3)).toInt().toLong()
                         } catch (e: Exception) {
                             World.world.logger.error("Error Intercambio Cofre '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
 
@@ -4936,7 +4938,7 @@ class GameClient {
                             qua = (java.util.regex.Pattern.compile("\\|").split(packet.substring(4))[1]).toInt()
                         } catch (e: Exception) {
                             World.world.logger.error("Error Intercambio Cofre '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
 
@@ -4978,7 +4980,7 @@ class GameClient {
                                     ((player.getExchangeAction().value as PlayerExchange)).addItem(guid, qua, player.getId())
                                 } catch (e: NumberFormatException) {
                                     player.sendMessage("Error : PlayerExchange : " + packet + "\n" + e.message)
-                                    e.printStackTrace()
+                                    log.error("Error en movementItemOrKamas", e)
                                     return
                                 }
                             }
@@ -5001,7 +5003,7 @@ class GameClient {
                                 ((player.getExchangeAction().value as PlayerExchange)).removeItem(guid, qua, player.getId())
                             } catch (e: NumberFormatException) {
                                 player.sendMessage("Error : PlayerExchange : " + packet + "\n" + e.message)
-                                e.printStackTrace()
+                                log.error("Error en movementItemOrKamas", e)
                                 return
                             }
                         }
@@ -5017,7 +5019,7 @@ class GameClient {
                             ((player.getExchangeAction().value as PlayerExchange)).setKamas(player.getId(), numb)
                         } catch (e: NumberFormatException) {
                             World.world.logger.error("Error Intercambio PvP '" + packet + "' => " + e.message)
-                            e.printStackTrace()
+                            log.error("Error en movementItemOrKamas", e)
                             return
                         }
                     }
@@ -5195,7 +5197,7 @@ class GameClient {
                         park.etable.remove(mount)
                         mount.setOwner(previousOwner)
                         if(!Database.getDynamics().mountParkData.updateSafe(park)) {
-                            System.err.println("[v1.5.4] Fallo crítico del rollback de establo para la montura " + mountId + ". El certificado se ha conservado.")
+                            log.error("[v1.5.4] Fallo crítico del rollback de establo para la montura " + mountId + ". El certificado se ha conservado.")
                         }
                         SocketManager.GAME_SEND_MESSAGE(player,"La transferencia de la montura ha fallado. El certificado ha sido conservado.")
                         return
@@ -5431,7 +5433,7 @@ class GameClient {
                 SocketManager.GAME_SEND_EXCHANGE_REQUEST_OK(this, this.player!!.getId(), id, 12)
                 SocketManager.GAME_SEND_EXCHANGE_REQUEST_OK(player.getGameClient(), this.player!!.getId(), id, 12)
             } catch (e: NumberFormatException) {
-                e.printStackTrace()
+                log.error("Error en request", e)
             }
             return
         }
@@ -5502,7 +5504,7 @@ class GameClient {
                 SocketManager.GAME_SEND_EXCHANGE_REQUEST_OK(this, this.player!!.getId(), id, 12)
                 SocketManager.GAME_SEND_EXCHANGE_REQUEST_OK(player.getGameClient(), this.player!!.getId(), id, 13)
             } catch (e: NumberFormatException) {
-                e.printStackTrace()
+                log.error("Error en request", e)
             }
             return
         }
@@ -5662,7 +5664,7 @@ class GameClient {
                     SocketManager.GAME_SEND_EXCHANGE_REQUEST_OK(this, player.getId(), id, 1)
                     SocketManager.GAME_SEND_EXCHANGE_REQUEST_OK(target.getGameClient(), player.getId(), id, 1)
                 } catch (e: NumberFormatException) {
-                    e.printStackTrace()
+                    log.error("Error en request", e)
                 }
             }
             '2' -> {
@@ -5728,7 +5730,7 @@ class GameClient {
 
             player.sellItem(id, quantity)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en sell", e)
             SocketManager.GAME_SEND_SELL_ERROR_PACKET(this)
         }
     }
@@ -5819,7 +5821,7 @@ class GameClient {
             player.set_orientation(dir)
             SocketManager.GAME_SEND_eD_PACKET_TO_MAP(player.getCurMap(), (player.getId()).toLong(), dir)
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en setDirection", e)
         }
     }
 
@@ -6060,7 +6062,7 @@ class GameClient {
                     try {
                         key = (packet.substring(2).replace((0x0).toString()+ "", "")).toInt()
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en parseFightPacket", e)
                     }
                     if (key == -1)
                         return
@@ -6094,7 +6096,7 @@ class GameClient {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en parseFightPacket", e)
         }
     }
 
@@ -6209,7 +6211,7 @@ class GameClient {
                         (placement[0]).toInt(), (placement[1]).toInt())
             }
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en echangePlayerPosition", e)
         }
     }
 
@@ -6219,7 +6221,7 @@ class GameClient {
         try {
             actionID = (packet.substring(2, 5)).toInt()
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en sendActions", e)
             return
         }
 
@@ -6607,7 +6609,7 @@ class GameClient {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en gameTryCastSpell", e)
             if (Logging.USE_LOG)
                 Logging.getInstance().write("Error", "onTrySpell error" + e.message + "|" + packet)
         }
@@ -6626,7 +6628,7 @@ class GameClient {
             if (caster == null || caster != fight.getFighterByOrdreJeu() || !caster.canPlay() || caster.isDead() || caster.hasLeft()) return
             fight.cast(caster, { fight.tryCaC(caster.getPlayer()!!, cell) })
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en gameTryCac", e)
             if (Logging.USE_LOG)
                 Logging.getInstance().write("Error", "onTryCac error" + e.message + "|" + packet)
         }
@@ -6641,7 +6643,7 @@ class GameClient {
             cellID = java.util.regex.Pattern.compile(";").split(packet)[0].toInt()
             actionID = java.util.regex.Pattern.compile(";").split(packet)[1].toInt()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en gameAction", e)
         }
 
         if (walk) {
@@ -6719,7 +6721,7 @@ class GameClient {
             World.world.getPlayer(guid)!!.setAway(true)
             SocketManager.GAME_SEND_MAP_NEW_DUEL_TO_MAP(player.getCurMap(), player.getId(), guid)
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en gameAskDuel", e)
         }
     }
 
@@ -6730,7 +6732,7 @@ class GameClient {
         try {
             guid = (packet.substring(5)).toInt()
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en gameAcceptDuel", e)
             return
         }
         if (this.player!!.getDuelId() != guid || this.player!!.getDuelId() == -1 || this.player!!.isDead().toInt() == 1)
@@ -6755,7 +6757,7 @@ class GameClient {
             this.player!!.setAway(false)
             this.player!!.setDuelId(-1)
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en gameCancelDuel", e)
         }
     }
 
@@ -6773,7 +6775,7 @@ class GameClient {
                 if (F != null)
                     F.joinAsSpectator(player)
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en gameJoinFight", e)
             }
         } else {
             try {
@@ -6836,7 +6838,7 @@ class GameClient {
                                                 fight.joinFight(slave,guid)
                                             }
                                             catch (e: Exception){
-                                                e.printStackTrace()
+                                                log.error("Error en gameJoinFight", e)
                                             }
                                         }
                                     }
@@ -6846,7 +6848,7 @@ class GameClient {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en gameJoinFight", e)
             }
         }
     }
@@ -6905,7 +6907,7 @@ class GameClient {
             SocketManager.GAME_SEND_GA_PACKET_TO_MAP(player.getCurMap(), "", 906,(player.getId()).toString()+ "",(id).toString()+ "")
             player.getCurMap().newFight(player, target, Constant.FIGHT_TYPE_AGRESSION)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en gameAggro", e)
         }
     }
 
@@ -6933,7 +6935,7 @@ class GameClient {
             SocketManager.GAME_SEND_GA_PACKET_TO_MAP(player.getCurMap(), "", 909,(player.getId()).toString()+ "",(id).toString()+ "")
             player.getCurMap().startFightVersusPercepteur(player, target)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en gameCollector", e)
         }
     }
 
@@ -6957,7 +6959,7 @@ class GameClient {
             SocketManager.SEND_GA_ACTION_TO_Map(player.getCurMap(), "", 909,(player.getId()).toString()+ "",(id).toString()+ "")
             player.getCurMap().startFightVersusPrisme(player, Prisme)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en gamePrism", e)
         }
     }
 
@@ -6982,7 +6984,7 @@ class GameClient {
         try {
             cellID = (packet.substring(2)).toInt()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en setFlag", e)
         }
         if (cellID == -1)
             return
@@ -7000,7 +7002,7 @@ class GameClient {
                 sendExtraInformations()
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en getExtraInformations", e)
         }
     }
 
@@ -7046,7 +7048,7 @@ class GameClient {
             //Capabilities
             SocketManager.send(player, "GDD" + player.getCurMap().getCapabilitiesCompiled())
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en sendExtraInformations", e)
         }
     }
 
@@ -7067,7 +7069,7 @@ class GameClient {
         try {
             id = (infos[0]).toInt()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en actionAck", e)
             return
         }
         if (id == -1)
@@ -7145,7 +7147,7 @@ class GameClient {
                     try {
                         newCellID = (infos[1]).toInt()
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en actionAck", e)
                         return
                     }
                     if (newCellID == -1)
@@ -7189,7 +7191,7 @@ class GameClient {
             val cell = (packet.substring(2)).toInt()
             player.getFight().exchangePlace(player, cell)
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en setPlayerPosition", e)
         }
     }
 
@@ -7199,7 +7201,7 @@ class GameClient {
             try {
                 id = (packet.substring(2)).toInt()
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en leaveFight", e)
             }
         }
 
@@ -7290,8 +7292,8 @@ class GameClient {
                                     //SocketManager.GAME_SEND_FIGHT_PLAYER_READY_TO_FIGHT(slave.getFight(), 3, slave.getId(), packet.substring(2).equals("1", ignoreCase = true))
                                 }
                                 catch (e: Exception){
-                                    e.printStackTrace()
-                                    println(e.message)
+                                    log.error("Error en readyFight", e)
+                                    log.info("{}", e.message)
                                 }
                             }
                         }
@@ -7507,7 +7509,7 @@ class GameClient {
             SocketManager.GAME_SEND_gC_PACKET(player, "K")
             SocketManager.GAME_SEND_gV_PACKET(player)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en createGuild", e)
         }
     }
 
@@ -7742,8 +7744,8 @@ class GameClient {
             }
         }
         catch (e: Exception){
-            println(e.message)
-            e.printStackTrace()
+            log.info("{}", e.message)
+            log.error("Error en getInfos", e)
             return
         }
     }
@@ -7972,7 +7974,7 @@ class GameClient {
         try {
             id = (CollectorID).toInt()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en joinOrLeaveTaxCollector", e)
             return
         }
 
@@ -8191,7 +8193,7 @@ class GameClient {
                             code = player.get_capital()
                         player.boostStatFixedCount(player.get_savestat(), code)
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en sendKey", e)
                     } finally {
                         player.set_savestat(0)
                         SocketManager.GAME_SEND_KODE(player, "V")
@@ -8319,7 +8321,7 @@ class GameClient {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en inventoryShortcut", e)
         }
     }
 
@@ -8333,7 +8335,7 @@ class GameClient {
             try {
                 qua = (infos[1])!!.toInt()
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en destroyObject", e)
             }
             val player = this.player!!
             val obj = player.getItems()[guid]
@@ -8358,7 +8360,7 @@ class GameClient {
             SocketManager.GAME_SEND_STATS_PACKET(player)
             SocketManager.GAME_SEND_Ow_PACKET(player)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en destroyObject", e)
             SocketManager.GAME_SEND_DELETE_OBJECT_FAILED_PACKET(this)
         }
     
@@ -8375,7 +8377,7 @@ class GameClient {
             guid = java.util.regex.Pattern.compile("\\|").split(packet.substring(2))[0].toLong()
             qua = java.util.regex.Pattern.compile("\\|").split(packet)[1].toInt()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en dropObject", e)
         }
         if (guid == -1.toLong() || qua <= 0 || (!player.hasItemGuid(guid))|| player.getFight() != null || player.isAway())
             return
@@ -8858,7 +8860,7 @@ class GameClient {
             player.verifEquiped()
             Database.getStatics().playerData.update(player)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en movementObject", e)
             SocketManager.GAME_SEND_DELETE_OBJECT_FAILED_PACKET(this)
         }
     
@@ -8929,7 +8931,7 @@ class GameClient {
             if(receiver != null && receiver.isOnline())
                 SocketManager.GAME_SEND_Im_PACKET(receiver, "021;" + quantity + "~" + toSend.getTemplate().getId())
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en quickSendObject", e)
             return
         }
     }
@@ -8978,7 +8980,7 @@ class GameClient {
                 // ok
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en useObject", e)
             return
         }
         //Si el jugador no ha el objeto
@@ -9024,7 +9026,7 @@ class GameClient {
             guid = java.util.regex.Pattern.compile("\\|").split(packet.substring(2))[0].toLong()
             pos = java.util.regex.Pattern.compile("\\|").split(packet)[1].toInt()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en dissociateObvi", e)
             return
         }
         if ((guid == -1L) || (!this.player!!.hasItemGuid(guid)))
@@ -9078,7 +9080,7 @@ class GameClient {
             pos = java.util.regex.Pattern.compile("\\|").split(packet)[1].toInt()
             victime = java.util.regex.Pattern.compile("\\|").split(packet)[2].toLong()
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en feedObvi", e)
             return
         }
 
@@ -9205,7 +9207,7 @@ class GameClient {
         try {
             pGuid = (packet.substring(3)).toInt()
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en followMember", e)
             return
         }
         if (pGuid == -1)
@@ -9241,7 +9243,7 @@ class GameClient {
         try {
             pGuid2 = (packet.substring(3)).toInt()
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en followAllMember", e)
             return
         }
 
@@ -9340,7 +9342,7 @@ class GameClient {
             try {
                 guid = (packet.substring(2)).toInt()
             } catch (e: NumberFormatException) {
-                e.printStackTrace()
+                log.error("Error en leaveParty", e)
                 return
             }
 
@@ -9552,7 +9554,7 @@ class GameClient {
             player.setMountGiveXp(xp)
             SocketManager.GAME_SEND_Rx_PACKET(player)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en setXpMount", e)
         }
     }
 
@@ -9659,7 +9661,7 @@ class GameClient {
                 SocketManager.GAME_SEND_SPELL_UPGRADE_FAILED(this)
             }
         } catch (e: NumberFormatException) {
-            e.printStackTrace()
+            log.error("Error en boostSpell", e)
             SocketManager.GAME_SEND_SPELL_UPGRADE_FAILED(this)
         }
     }
@@ -9715,7 +9717,7 @@ class GameClient {
                 SocketManager.GAME_SEND_BN(this)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveToUsed", e)
         }
     }
 
@@ -9735,7 +9737,7 @@ class GameClient {
             this.send("SR" + position)
             SocketManager.GAME_SEND_SPELL_LIST(player)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en removeFromUsed", e)
             SocketManager.GAME_SEND_BN(this)
         }
     }
@@ -9780,7 +9782,7 @@ class GameClient {
             val player = this.player ?: return
             player.useZaap(id)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en waypointUse", e)
         }
     }
 
@@ -9842,14 +9844,14 @@ class GameClient {
                         val index = (packet[2] + "").toInt() - 1
                         tutorial.getReward().get(index)!!.apply(this.player!!, null, -1, (-1).toShort().toInt())
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en parseFoireTroll", e)
                     }
                 try {
                     val end = tutorial.getEnd()
                     if (end != null && this.player != null)
                         end.apply(this.player!!, null, -1, (-1).toShort().toInt())
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en parseFoireTroll", e)
                 }
                 this.player!!.setAway(false)
                 try {
@@ -9858,7 +9860,7 @@ class GameClient {
                     if (param.size > 1)
                         this.player!!.setCurCell(this.player!!.getCurMap().getCase((param[1]).toInt()))
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en parseFoireTroll", e)
                 }
             }
         }
@@ -9904,7 +9906,7 @@ class GameClient {
                 list = PathFinding.getAllCaseIdAllDirrection(cell, this.player!!.getCurMap())
                 //cellID = Pathfinding.getNearestCellAroundGA(this.player.getCurMap(), cell, this.player.getCurCell().getId(), null)
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en removeAction", e)
             }
 
             //cellID == this.player.getCurCell().getId()
@@ -9932,7 +9934,7 @@ class GameClient {
             if (dis <= dist)
                 return true
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en distPecheur", e)
         }
         return false
     }
@@ -10011,7 +10013,7 @@ class GameClient {
         } catch (e: Exception) {
             if (Logging.USE_LOG)
                 Logging.getInstance().write("Error", "Send fail : " + packet + " " + e.message )
-            e.printStackTrace()
+            log.error("Error en send", e)
         }
     }
 

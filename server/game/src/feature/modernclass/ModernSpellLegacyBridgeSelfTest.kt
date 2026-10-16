@@ -8,6 +8,10 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 */
 package feature.modernclass
 
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernSpellLegacyBridgeSelfTest")
+
 object ModernSpellLegacyBridgeSelfTest {
     @JvmStatic
     fun main(args: Array<String>) {
@@ -23,7 +27,7 @@ object ModernSpellLegacyBridgeSelfTest {
             require(ModernSpellLegacyBridgeCatalog.getByClassId(classId).size == 22,
                     "22 alias esperados para la clase " + classId)
         }
-        println("R133_LEGACY_BRIDGE_OK aliases=154 classes=7 perClass=22 ranks=427 runtimeBridge=0")
+        log.info("R133_LEGACY_BRIDGE_OK aliases=154 classes=7 perClass=22 ranks=427 runtimeBridge=0")
     }
 
     private fun require(condition: Boolean, message: String) {

@@ -19,6 +19,9 @@ import `object`.GameObject;
 
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("client.Account")
 
 class Account(guid: Int, name: String, pseudo: String,
               answer: String, banned: Boolean,
@@ -74,7 +77,7 @@ class Account(guid: Int, name: String, pseudo: String,
                 try {
                     this.friends.add(f.toInt())
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error", e)
                 }
             }
         }
@@ -84,7 +87,7 @@ class Account(guid: Int, name: String, pseudo: String,
                 try {
                     this.enemys.add(e.toInt())
                 } catch (e1: Exception) {
-                    e1.printStackTrace()
+                    log.error("Error", e1)
                 }
             }
         }
@@ -145,7 +148,7 @@ class Account(guid: Int, name: String, pseudo: String,
                     Database.getSites().accountWebData.loadWebAccountFromGameAccount(this)
                 } catch (e: Exception) {
                     // Log and handle the excepción appropriately
-                    e.printStackTrace()
+                    log.error("Error en setBoutiquePoints", e)
                 }
             }
             return accountweb
@@ -484,7 +487,7 @@ class Account(guid: Int, name: String, pseudo: String,
                 }
             }
         } catch (e: NullPointerException) {
-            e.printStackTrace()
+            log.error("Error en recoverItem", e)
             return false
         }
 
@@ -546,8 +549,8 @@ class Account(guid: Int, name: String, pseudo: String,
 
                 player.setOnline(false)
             } catch (e: Exception) {
-                e.printStackTrace()
-                println("Imposible desconectar correctamente la cuenta " + this.name + " et son personnage " + player.getName() + " : " + e.message)
+                log.error("Error en resetAllChars", e)
+                log.info("Imposible desconectar correctamente la cuenta " + this.name + " et son personnage " + player.getName() + " : " + e.message)
             }
         }
     }

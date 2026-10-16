@@ -11,6 +11,9 @@ import guild.Guild
 import `object`.GameObject
 
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.Collector")
 
 class Collector(val id: Int, var map: Short, var cell: Int, private val orientation: Byte,
                 var guildId: Int, var N1: Short, var N2: Short, var poseur: Player?, date: Long,
@@ -60,7 +63,7 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
         try {
             path = PathFinding.getShortestStringPathBetween(map, this.cell, cell, 0)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveOnMap", e)
             return
         }
 

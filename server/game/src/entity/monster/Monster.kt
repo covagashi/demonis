@@ -23,6 +23,9 @@ import `object`.GameObject
 import java.util.*
 import java.util.Map.Entry
 import java.util.regex.Pattern
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.monster.Monster")
 
 class Monster {
     @JvmField var id = 0
@@ -80,7 +83,7 @@ class Monster {
                     pdvmax = Integer.parseInt(java.util.regex.Pattern.compile("\\|").split(thisPdvs)[n])
                     init = Integer.parseInt(java.util.regex.Pattern.compile("\\|").split(thisInit)[n])
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error", e)
                     World.world.logger.error("#1# Error al cargar el monstruo (template) : " + id)
                 }
                 //PA / PM
@@ -96,11 +99,11 @@ class Monster {
                         xp = (xpList[xpIndex]).toInt()
                     } catch (e1: Exception) {
                         World.world.logger.error("#2# Error al cargar el monstruo (template) : " + id)
-                        e1.printStackTrace()
+                        log.error("Error", e1)
                     }
                 } catch (e: Exception) {
                     World.world.logger.error("#3# Error al cargar el monstruo (template) : " + id)
-                    e.printStackTrace()
+                    log.error("Error", e)
                 }
                 grades.put(G, MobGrade(this, G, level, PA, PM, resists, stats, thisStatsInfos, spells, pdvmax, init, xp, n))
                 G++
@@ -186,7 +189,7 @@ class Monster {
             } catch (e: Exception) {
                 // ok para los dopeuls
                 //e.printStackTrace()
-                println("Error con el monstruo : " + this.id +" - " + e.message)
+                log.info("Error con el monstruo : " + this.id +" - " + e.message)
             }
         }
     }
@@ -864,7 +867,7 @@ class Monster {
 	                        this.aggroDistance = m.getAggroDistance()
 	                    guid--
 	                } catch (e: Exception) {
-	                    e.printStackTrace()
+	                    log.error("Error en getRandomGrade", e)
 	                }
 	            }
 
@@ -894,7 +897,7 @@ class Monster {
 	                    continue
 	                val infos = java.util.regex.Pattern.compile(",").split(data)
 	                if (infos.size < 3) {
-	                    System.err.println("[SPAWN] Definición de monstruo inválida : " + data)
+	                    log.error("[SPAWN] Definición de monstruo inválida : " + data)
 	                    continue
 	                }
 
@@ -910,7 +913,7 @@ class Monster {
 
 	                    val monster = lookup.apply(idMonster)
 	                    if (monster == null || monster.getGrades() == null || monster.getGrades().isEmpty()) {
-	                        System.err.println("[SPAWN] Monstruo " + idMonster + " no encontrado o sin grado válido.")
+	                        log.error("[SPAWN] Monstruo " + idMonster + " no encontrado o sin grado válido.")
 	                        continue
 	                    }
 
@@ -932,7 +935,7 @@ class Monster {
 	                    if (candidates.isEmpty() && highestGrade != null && min >= highestGrade.getLevel() && monster.getId() != 394)
 	                        candidates.add(highestGrade)
 	                    if (candidates.isEmpty()) {
-	                        System.err.println("[SPAWN] Ningún grado de " + idMonster + " en el rango " + min + "-" + max + ".")
+	                        log.error("[SPAWN] Ningún grado de " + idMonster + " en el rango " + min + "-" + max + ".")
 	                        continue
 	                    }
 
@@ -942,7 +945,7 @@ class Monster {
 	                        this.aggroDistance = monster.getAggroDistance()
 	                    guid--
 	                } catch (e: NumberFormatException) {
-	                    System.err.println("[SPAWN] Valor numérico inválido : " + data)
+	                    log.error("[SPAWN] Valor numérico inválido : " + data)
 	                }
 	            }
 
@@ -976,7 +979,7 @@ class Monster {
 	                        this.aggroDistance = m.getAggroDistance()
 	                    guid--
 	                } catch (e: Exception) {
-	                    e.printStackTrace()
+	                    log.error("Error en getRandomGrade", e)
 	                }
 	            }
 	            this.orientation = (Formulas.getRandomValue(0, 3) * 2) + 1
@@ -1114,7 +1117,7 @@ class Monster {
 	            try {
 	                this.condTimer!!.cancel()
 	            } catch (e: Exception) {
-	                e.printStackTrace()
+	                log.error("Error en stopConditionTimer", e)
 	            }
 	        }
 
@@ -1249,7 +1252,7 @@ class Monster {
 	                this.stats.put(EffectConstant.STATS_CREATURE, (statInfos[3]).toInt())
 	            } catch (e: Exception) {
 	                World.world.logger.error("#1# Error al cargar el grado del monstruo (template) : " + template.getId())
-	                e.printStackTrace()
+	                log.error("Error en hasTemplate", e)
 	            }
 
 	            if (!allSpells.equals("", ignoreCase = true)) {
@@ -1264,8 +1267,8 @@ class Monster {
 	                        id = (spellInfo[0]).toInt()
 	                        lvl = (spellInfo[1]).toInt()
 	                    } catch (e: Exception) {
-	                        println("#1# Error al cargar el grado del monstruo (template) : " + template.getId())
-	                        e.printStackTrace()
+	                        log.info("#1# Error al cargar el grado del monstruo (template) : " + template.getId())
+	                        log.error("Error en hasTemplate", e)
 	                        continue
 	                    }
 

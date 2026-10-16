@@ -24,7 +24,7 @@ class AchievementEngine(private val source: DataSource, @JvmField val catalog: A
         }
     }
 
-    class Progress internal constructor(@JvmField val id: Int) {
+    class Progress constructor(@JvmField val id: Int) {
         @JvmField var state: State = State.NOT_STARTED
         @JvmField val values: MutableMap<String, Long> = LinkedHashMap()
     }
@@ -150,21 +150,21 @@ class AchievementEngine(private val source: DataSource, @JvmField val catalog: A
     }
 
     companion object {
-        internal fun owner(d: Definition, character: Int, account: Int): String {
+        fun owner(d: Definition, character: Int, account: Int): String {
             if (character <= 0 || account <= 0) throw IllegalArgumentException("owner")
             return if ("ACCOUNT" == d.scope) "A:" + account else "C:" + character
         }
 
         @Throws(SQLException::class)
-        internal fun lock(c: Connection, key: String) {
+        fun lock(c: Connection, key: String) {
             // Un upsert takes una exclusiva fila lock immediately. INSERTA IGNORA + FOR UPDATE
             // would mejora concurrent shared duplicate-clave locks and can deadlock.
             c.prepareStatement("INSERT INTO demonis_achievement_owner(owner_key) VALUES (?) ON DUPLICATE KEY UPDATE owner_key=VALUES(owner_key)").use { s -> s.setString(1, key); s.executeUpdate() }
             c.prepareStatement("SELECT owner_key FROM demonis_achievement_owner WHERE owner_key=? FOR UPDATE").use { s -> s.setString(1, key); s.executeQuery().use { r -> if (!r.next()) throw SQLException("owner missing") } }
         }
 
-        internal fun isAbsolute(type: String): Boolean = Arrays.asList("LEVEL", "PRESTIGE", "JOB", "QUEST", "EXPLORE").contains(type)
+        private fun isAbsolute(type: String): Boolean = Arrays.asList("LEVEL", "PRESTIGE", "JOB", "QUEST", "EXPLORE").contains(type)
 
-        internal fun matches(o: Objective, e: Event): Boolean = o.type == e.type && o.target == e.target && (o.mapIds.isEmpty() || o.mapIds.contains(e.map))
+        fun matches(o: Objective, e: Event): Boolean = o.type == e.type && o.target == e.target && (o.mapIds.isEmpty() || o.mapIds.contains(e.map))
     }
 }

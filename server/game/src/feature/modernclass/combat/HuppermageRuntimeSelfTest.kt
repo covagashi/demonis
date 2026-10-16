@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package feature.modernclass.combat
 
 import java.util.HashSet
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.HuppermageRuntimeSelfTest")
 
 object HuppermageRuntimeSelfTest {
     private val ALIASES = intArrayOf(
@@ -22,7 +25,7 @@ object HuppermageRuntimeSelfTest {
         verifyElementsAndCombinations()
         verifyRuneEntitiesAndVisuals()
         verifyConditionalMechanics()
-        println("HUPPERMAGE_RUNTIME_OK mappings=22 supported=22 guarded=0"
+        log.info("HUPPERMAGE_RUNTIME_OK mappings=22 supported=22 guarded=0"
                 + " elements=fire,water,earth,air mechanics=target_state,rune_entity,rune_visual,rune_create,rune_replace,rune_consume,combination,cycle,runification,surcharge,contribution,propagation,cleanup noFightLeak=1")
     }
 

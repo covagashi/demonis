@@ -26,6 +26,9 @@ import quest.QuestStep;
 
 import java.util.ArrayList;
 import java.util.Locale;
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("common.ConditionParser")
 
 class ConditionParser {
 
@@ -121,7 +124,7 @@ class ConditionParser {
                 val result = jep.evaluate(node) as Double
                 return result == 1.0
             } catch (e: ParseException) {
-                e.printStackTrace()
+                log.error("Error en validConditions", e)
             }
             return false
         }
@@ -133,7 +136,7 @@ class ConditionParser {
             try {
                 morph = (if (c.contains("==")) c.javaSplit("==")[1] else c.javaSplit("!=")[1]).toInt()
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en haveMorph", e)
             }
             if (p.getMorphId() == morph)
                 return c.contains("==")
@@ -160,7 +163,7 @@ class ConditionParser {
                 try {
                     id = k[1].toInt()
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en havePj", e)
                     continue
                 }
                 if (p.getMetierByID(id) != null)
@@ -329,7 +332,7 @@ class ConditionParser {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en haveRO", e)
             }
             return false
         }
@@ -345,7 +348,7 @@ class ConditionParser {
                         return false
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en haveRA", e)
             }
             return true
         }

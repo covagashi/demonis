@@ -33,6 +33,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import javax.security.auth.login.LoginException
 
+private val log = LoggerFactory.getLogger("other.DiscordBot")
+
 class DiscordBot : ListenerAdapter() {
     private val token = Config.INSTANCE.DISCORD_KEY
     private var jda: JDA? = null
@@ -98,7 +100,7 @@ class DiscordBot : ListenerAdapter() {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en analyseCommand", e)
                     mess += "Error en el comando **endfightall** : " + e.message + "."
                 } finally {
                     mess += "Todos los combates han terminado."

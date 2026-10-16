@@ -16,6 +16,9 @@ import `object`.entity.SoulStone
 import org.apache.commons.lang3.ArrayUtils
 import org.apache.commons.lang3.StringUtils
 import other.Dopeul
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("ObjectTemplate")
 
 
 
@@ -87,7 +90,7 @@ open class ObjectTemplate {
             bonusCC = Integer.parseInt(infos[5])
             isTwoHanded = infos[6] == "1"
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en toString", e)
         }
     }
 
@@ -122,8 +125,8 @@ open class ObjectTemplate {
             bonusCC = Integer.parseInt(infos[5])
             isTwoHanded = infos[6] == "1"
         } catch (e: Exception) {
-            System.out.println(name + " error")
-            e.printStackTrace()
+            log.info("{}", name + " error")
+            log.error("Error en setInfos", e)
         }
     }
 
@@ -516,7 +519,7 @@ open class ObjectTemplate {
 
         }
         catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en createNewItemWithoutDuplicationForJobs", e)
         }
 
         return item
@@ -568,7 +571,7 @@ open class ObjectTemplate {
                                 }
                                 catch (e: Exception) {
                                    statID = 64
-                                    e.printStackTrace()
+                                    log.error("Error en createNewItemWithoutDuplication", e)
                                 }
                                 if (statID == Constant.STATS_RESIST) {
                                     val ResistanceIni: String = stats[1]
@@ -594,7 +597,7 @@ open class ObjectTemplate {
 
         }
         catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en createNewItemWithoutDuplication", e)
         }
         return item
     }
@@ -643,7 +646,7 @@ open class ObjectTemplate {
                                     }
                                     catch (e: Exception) {
                                         //statID = 64
-                                        e.printStackTrace()
+                                        log.error("Error en createNewItemWithoutDuplicationAndRarityBoost", e)
                                     }
                                     if (statID == Constant.STATS_RESIST) {
                                         val ResistanceIni: String = stats[1]
@@ -669,7 +672,7 @@ open class ObjectTemplate {
 
         }
         catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en createNewItemWithoutDuplicationAndRarityBoost", e)
         }
         return item
     }
@@ -723,7 +726,7 @@ open class ObjectTemplate {
                 statID = Integer.parseInt(stats[0], 16)
             }
             catch (e: Exception){
-                e.printStackTrace()
+                log.error("Error en generateNewStatsFromTemplate", e)
             }
             var PositiveStat: Boolean = true
             if(ArrayUtils.contains(EffectConstant.STATS_NEGATIVE,statID)){
@@ -772,7 +775,7 @@ open class ObjectTemplate {
                                         if (max != 0)
                                             value = max
                                     } catch (e: Exception) {
-                                        e.printStackTrace()
+                                        log.error("Error en generateNewStatsFromTemplate", e)
                                         value = Formulas.getRandomJet(jet)
                                     }
                                 }
@@ -782,7 +785,7 @@ open class ObjectTemplate {
                                         //se toma el tirada máx
                                         value = min
                                     } catch (e: Exception) {
-                                        e.printStackTrace()
+                                        log.error("Error en generateNewStatsFromTemplate", e)
                                         value = Formulas.getRandomJet(jet)
                                     }
                                 }
@@ -807,7 +810,7 @@ open class ObjectTemplate {
                                         if (max != 0)
                                             value = max
                                     } catch (e: Exception) {
-                                        e.printStackTrace()
+                                        log.error("Error en generateNewStatsFromTemplate", e)
                                         value = Formulas.getRandomJet(jet)
                                     }
                                 }
@@ -818,7 +821,7 @@ open class ObjectTemplate {
                                         if (min != 0)
                                             value = min
                                     } catch (e: Exception) {
-                                        e.printStackTrace()
+                                        log.error("Error en generateNewStatsFromTemplate", e)
                                         value = Formulas.getRandomJet(jet)
                                     }
                                 }
@@ -838,7 +841,7 @@ open class ObjectTemplate {
                                 if (max != 0)
                                     value = max
                             } catch (e: Exception) {
-                                e.printStackTrace()
+                                log.error("Error en generateNewStatsFromTemplate", e)
                                 value = Formulas.getRandomJet(jet)
                             }
                         }
@@ -850,7 +853,7 @@ open class ObjectTemplate {
                                 if (min != 0)
                                     value = min
                             } catch (e: Exception) {
-                                e.printStackTrace()
+                                log.error("Error en generateNewStatsFromTemplate", e)
                                 value = Formulas.getRandomJet(jet)
                             }
                         }
@@ -867,7 +870,7 @@ open class ObjectTemplate {
                                 try {
                                     value = Formulas.getRandomJetWithRarity(min, max, 5,PositiveStat)
                                 } catch (e: Exception) {
-                                    e.printStackTrace()
+                                    log.error("Error en generateNewStatsFromTemplate", e)
                                     value = Formulas.getRandomJetWithRarity(min, max, rarete,PositiveStat)
                                 }
                             }
@@ -880,7 +883,7 @@ open class ObjectTemplate {
                 }
 
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en generateNewStatsFromTemplate", e)
             }
         }
         return itemStats
@@ -951,7 +954,7 @@ open class ObjectTemplate {
                 player.removeItem(objectId, 1, true, true)
             }
             catch (e: Exception){
-                e.printStackTrace()
+                log.error("Error en applyAction", e)
             }
         }
         else if (World.world.getGameObject(objectId)!!.getTemplate().getType() == Constant.ITEM_TYPE_POTION_FAMILIER){
@@ -977,7 +980,7 @@ open class ObjectTemplate {
                 MyPets.giveEpo(pPlayer)
             }
             catch (e: Exception){
-                e.printStackTrace()
+                log.error("Error en applyAction", e)
             }
         }
         else {
@@ -1017,7 +1020,7 @@ open class ObjectTemplate {
                 player.removeItem(objectId, 1, true, true)
             }
             catch (e: Exception){
-                e.printStackTrace()
+                log.error("Error en applyAction", e)
             }
         }
         else if (World.world.getGameObject(objectId)!!.getTemplate().getType() == Constant.ITEM_TYPE_POTION_FAMILIER){
@@ -1043,7 +1046,7 @@ open class ObjectTemplate {
                 MyPets.giveEpo(pPlayer)
             }
             catch (e: Exception){
-                e.printStackTrace()
+                log.error("Error en applyAction", e)
             }
         }
         else {
@@ -1121,7 +1124,7 @@ open class ObjectTemplate {
 
         }
         catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en createNewItemWithoutDuplicationWithrarity", e)
         }
 
         return item

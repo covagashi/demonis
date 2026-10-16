@@ -10,6 +10,9 @@ package feature.modernclass
 
 import java.util.Arrays
 import java.util.List
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernSpellRankResolverSelfTest")
 
 object ModernSpellRankResolverSelfTest {
     @JvmStatic
@@ -29,7 +32,7 @@ object ModernSpellRankResolverSelfTest {
         assertEquals(Integer.valueOf(66), ModernSpellRankResolver.getNextUnlockLevel(65, ranks), "próximo rango nivel 65")
         assertEquals(Integer.valueOf(132), ModernSpellRankResolver.getNextUnlockLevel(66, ranks), "próximo rango nivel 66")
         if (!ModernSpellRankResolver.isMaximumRank(200, ranks)) throw IllegalStateException("El rango máximo debería detectarse en el nivel 200.")
-        println("ModernSpellRankResolverSelfTest OK - bornes 1/66/132 et rang maximum.")
+        log.info("ModernSpellRankResolverSelfTest OK - bornes 1/66/132 et rang maximum.")
     }
 
     private fun assertEquals(expected: Any?, actual: Any?, label: String) {

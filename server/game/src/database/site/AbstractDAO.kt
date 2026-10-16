@@ -10,6 +10,8 @@ import org.slf4j.LoggerFactory
 
 import java.sql.*
 
+private val log = LoggerFactory.getLogger("database.site.AbstractDAO")
+
 abstract class AbstractDAO<T>(protected var dataSource: HikariDataSource) : DAO<T> {
 
     protected val locker = Any()
@@ -50,7 +52,7 @@ abstract class AbstractDAO<T>(protected var dataSource: HikariDataSource) : DAO<
             val preparedStatement = connection.prepareStatement(query)
             return PreparedStatementWrapper(connection, preparedStatement)
         } catch (e: SQLException) {
-            e.printStackTrace()
+            log.error("Error en getPreparedStatement", e)
             logger.error("No se puede obtener conexión al datasource", e)
             dataSource.close()
             if (!Database.getSites().initializeConnection())
@@ -68,7 +70,7 @@ abstract class AbstractDAO<T>(protected var dataSource: HikariDataSource) : DAO<
                     logger.debug("Petición SQL ejecutada correctamente {}", statement.toString())
                 }
             } catch (e: SQLException) {
-                e.printStackTrace()
+                log.error("Error en execute", e)
                 logger.error("No se puede ejecutar la petición SQL :" + statementWrapper.preparedStatement.toString(), e)
             }
         }
@@ -83,14 +85,14 @@ abstract class AbstractDAO<T>(protected var dataSource: HikariDataSource) : DAO<
                     logger.debug("Petición SQL ejecutada correctamente, filas afectadas: {}", affectedRows)
                 }
             } catch (e: SQLException) {
-                e.printStackTrace()
+                log.error("Error en executeUpdate", e)
                 logger.error("No se puede ejecutar la petición SQL :" + statementWrapper.preparedStatement.toString(), e)
             }
         }
     }
 
     protected fun sendError(msg: String, e: Exception) {
-        e.printStackTrace()
+        log.error("Error en sendError", e)
         logger.error("Error en la base de datos de sites " + msg + " : " + e.message)
     }
 
@@ -106,7 +108,7 @@ abstract class AbstractDAO<T>(protected var dataSource: HikariDataSource) : DAO<
                     connection.close()
                 }
             } catch (e: SQLException) {
-                e.printStackTrace()
+                log.error("Error en close", e)
             }
         }
     }
@@ -126,7 +128,7 @@ abstract class AbstractDAO<T>(protected var dataSource: HikariDataSource) : DAO<
                     connection.close()
                 }
             } catch (e: SQLException) {
-                e.printStackTrace()
+                log.error("Error en close", e)
             }
         }
     }

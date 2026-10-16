@@ -45,6 +45,9 @@ import util.lang.Lang
 import java.util.ArrayList
 import java.util.HashMap
 import java.util.concurrent.TimeUnit
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("other.Action")
 
 class Action {
 
@@ -234,7 +237,7 @@ class Action {
                         return true;
                     player.learnSpell(sID, 1, true, true, true);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
             }
             -4 -> {
@@ -357,8 +360,8 @@ class Action {
                     }
                 } catch (e: Exception) {
                     // No ok, pero hay demasiado de diálogo de PNJ buqueado para dejar esta error flood.
-                    e.printStackTrace();
-                    System.out.println("Se ha intentado teletransportar con los argumentos " + args  + " en el mapa " + map + " id " + id + " y cd " + cond);
+                    log.error("Error en apply", e);
+                    log.info("Se ha intentado teletransportar con los argumentos " + args  + " en el mapa " + map + " id " + id + " y cd " + cond);
 
                     return true;
                 }
@@ -380,7 +383,7 @@ class Action {
                     try {
                         qID = (args).toInt();
                     } catch (e: NumberFormatException) {
-                        e.printStackTrace();
+                        log.error("Error en apply", e);
                     }
                     val quest = World.world.getNPCQuestion(qID)
                     if (quest == null) {
@@ -391,7 +394,7 @@ class Action {
                     try {
                         SocketManager.GAME_SEND_QUESTION_PACKET(client, quest.parse(player));
                     } catch (e: Exception) {
-                        e.printStackTrace();
+                        log.error("Error en apply", e);
                     }
                 }
 
@@ -405,7 +408,7 @@ class Action {
                     if (player.getCurMap().getId().toInt() == verifMapID)
                         player.teleport(newMapID.toShort(), newCellID);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     return true;
                 }
             }
@@ -514,7 +517,7 @@ class Action {
                     SocketManager.GAME_SEND_STATS_PACKET(player);
                     Database.getStatics().playerData.update(player);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     return true;
                 }
             }
@@ -534,7 +537,7 @@ class Action {
                             SocketManager.GAME_SEND_STATS_PACKET(player);
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
             }
@@ -574,7 +577,7 @@ class Action {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
             }
@@ -666,7 +669,7 @@ class Action {
 					 * SocketManager.GAME_SEND_Im_PACKET(perso, "12"); } }
 					 */
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -695,7 +698,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "0" + messID + ";" + number);
 
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     return true;
                 }
 
@@ -711,7 +714,7 @@ class Action {
                         return true;
                     player.learnSpell(sID, 1, true, true, true);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -736,7 +739,7 @@ class Action {
                         SocketManager.GAME_SEND_STATS_PACKET(player);
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -750,7 +753,7 @@ class Action {
                         return true;
                     player.modifAlignement(newAlign.toInt());
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -801,7 +804,7 @@ class Action {
                     if (delObj)
                         player.removeItem(itemID, 1, true, true);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -820,7 +823,7 @@ class Action {
                         player.getStatsParcho().getEffects().clear();
                         SocketManager.GAME_SEND_STATS_PACKET(player);
                     } catch (e: Exception) {
-                        e.printStackTrace();
+                        log.error("Error en apply", e);
                         GameServer.a(e.message.toString());
                     }
                 } else {
@@ -925,7 +928,7 @@ class Action {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -962,7 +965,7 @@ class Action {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -976,7 +979,7 @@ class Action {
                         player.getMetierByID(JobID)!!.addXp(player, XpValue.toLong());
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1010,7 +1013,7 @@ class Action {
                     player.addSpellPoint(pts);
                     SocketManager.GAME_SEND_STATS_PACKET(player);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1029,7 +1032,7 @@ class Action {
                     player.setEnergy(EnergyTotal);
                     SocketManager.GAME_SEND_STATS_PACKET(player);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1045,7 +1048,7 @@ class Action {
                     player.addXp(TotalXp);
                     SocketManager.GAME_SEND_STATS_PACKET(player);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1076,7 +1079,7 @@ class Action {
                     SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(player.getCurMap(), player.getId().toLong());
                     SocketManager.GAME_SEND_ADD_PLAYER_TO_MAP(player.getCurMap(), player);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1122,7 +1125,7 @@ class Action {
                     val group = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, ValidMobGroup)
                     player.getCurMap().startFightVersusMonstres(player, group); // Si bug startfight, voir "//Respawn de un grupo fijo" dans fight.java
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1138,7 +1141,7 @@ class Action {
                         return true;
                     player.unlearnSpell(player, sID, 1, AncLevel, true, true);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1248,7 +1251,7 @@ class Action {
                             - player.get_capital());
                     SocketManager.GAME_SEND_STATS_PACKET(player);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1285,7 +1288,7 @@ class Action {
                         try {
                             tuto.getStart()!!.apply(player, player, -1, (-1).toShort().toInt());
                         } catch (e: Exception) {
-                            e.printStackTrace();
+                            log.error("Error en apply", e);
                         }
 
                         TimerWaiter.addNext({
@@ -1297,7 +1300,7 @@ class Action {
                     }
                     SocketManager.GAME_SEND_Im_PACKET(player, "182");
                 } catch (e23: Exception) {
-                    e23.printStackTrace();
+                    log.error("Error en apply", e23);
                 }
 
             }
@@ -1402,7 +1405,7 @@ class Action {
                         }
                     }*/
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
             }
             50 -> {
@@ -1509,7 +1512,7 @@ class Action {
                     val group = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, ValidMobGroup1)
                     player.getCurMap().startFightVersusProtectors(player, group);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1748,7 +1751,7 @@ class Action {
                     if (target.getFight() == null)
                         SocketManager.GAME_SEND_ALTER_GM_PACKET(player.getCurMap(), player);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -1881,7 +1884,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
                 return true;
@@ -1916,7 +1919,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
                 return true;
@@ -1962,7 +1965,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
                 return true;
@@ -2015,7 +2018,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
                 return true;
@@ -2062,7 +2065,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
                 return true;
@@ -2103,7 +2106,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -2164,7 +2167,7 @@ class Action {
                     player.changeOrientation(1);
                     SocketManager.GAME_SEND_GA_PACKET_TO_MAP(player.getCurMap(), "0", 228, "" + player.getId() + ";" + cellid + "," + animation!!.prepareToGA(), "");
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -2201,7 +2204,7 @@ class Action {
                             + ptsTotal + "Punto(s).");
                     return true;
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -2229,7 +2232,7 @@ class Action {
                         SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -2262,7 +2265,7 @@ class Action {
                         val group = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, ValidMobGroup2)
                         player.getCurMap().startFightVersusMonstres(player, group);// Si bug startfight, voir "//Respawn de un grupo fijo" dans fight.java
                     } catch (e: Exception) {
-                        e.printStackTrace();
+                        log.error("Error en apply", e);
                         GameServer.a(e.message.toString());
                     }
                 } else {
@@ -2311,7 +2314,7 @@ class Action {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -2634,7 +2637,7 @@ class Action {
                     try {
                         SocketManager.GAME_SEND_QUESTION_PACKET(player.getGameClient(), quest.parse(player));
                     } catch (e: Exception) {
-                        e.printStackTrace();
+                        log.error("Error en apply", e);
                     }
                 } else {
                     SocketManager.GAME_SEND_Im_PACKET(player, "14|43");
@@ -2726,7 +2729,7 @@ class Action {
                     try {
                         type111 = (args).toInt();
                     } catch (e: Exception) {
-                        e.printStackTrace();
+                        log.error("Error en apply", e);
                     }
                     if (type111 == 1) {
                         val newObjAdded11 = World.world.getObjTemplate(7890)!!.createNewItem(1, false,0)!!
@@ -2812,7 +2815,7 @@ class Action {
                             }
                         }
                     } catch (e: Exception) {
-                        e.printStackTrace();
+                        log.error("Error en apply", e);
                     }
                     when (type3) {
                         1 -> {
@@ -3376,7 +3379,7 @@ class Action {
                     SocketManager.GAME_SEND_QUESTION_PACKET(client, quest.parse(player));
                     return false;
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -3430,7 +3433,7 @@ class Action {
                         SocketManager.GAME_SEND_QUESTION_PACKET(client, quest.parse(player));
                         return false;
                     } catch (e: Exception) {
-                        e.printStackTrace();
+                        log.error("Error en apply", e);
                     }
                 }
 
@@ -3470,7 +3473,7 @@ class Action {
                     SocketManager.GAME_SEND_QUESTION_PACKET(client, quest.parse(player));
                     return false;
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -3544,7 +3547,7 @@ class Action {
                         SocketManager.GAME_SEND_QUESTION_PACKET(client, quest.parse(player));
                         return false;
                     } catch (e: Exception) {
-                        e.printStackTrace();
+                        log.error("Error en apply", e);
                     }
                 }
 
@@ -3901,7 +3904,7 @@ class Action {
                     player.removeByTemplateID(item2, 1);
                     player.teleport(mapId.toShort(), cellId);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -3921,7 +3924,7 @@ class Action {
 
                     player.teleport(mapId.toShort(), cellId);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -3930,7 +3933,7 @@ class Action {
                 try {
                     player.setFuneral();
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -3956,7 +3959,7 @@ class Action {
                     val _mg = MobGroup(player.getCurMap().nextObjectId, player.getCurCell()!!.id, "" + petitChef.id + "," + mg.level + "," + mg.level + ";")
                     player.getCurMap().startFightVersusMonstres(player, _mg);// Si bug startfight, voir "//Respawn de un grupo fijo" dans fight.java
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -3981,7 +3984,7 @@ class Action {
                     SocketManager.GAME_SEND_Im_PACKET(player, "055;" + idQuest);
                     SocketManager.GAME_SEND_Im_PACKET(player, "056;" + idQuest);
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4030,7 +4033,7 @@ class Action {
                         SocketManager.GAME_SEND_Ow_PACKET(player);
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4075,7 +4078,7 @@ class Action {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4123,7 +4126,7 @@ class Action {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4169,7 +4172,7 @@ class Action {
                         return false;
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4210,7 +4213,7 @@ class Action {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4262,7 +4265,7 @@ class Action {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4281,7 +4284,7 @@ class Action {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4319,7 +4322,7 @@ class Action {
                         return true;
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4340,7 +4343,7 @@ class Action {
                     SocketManager.GAME_SEND_Ow_PACKET(player);
                     return true;
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
 
             }
@@ -4385,7 +4388,7 @@ class Action {
                     }
                     return false;
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                 }
             }
             995 -> {
@@ -4460,7 +4463,7 @@ class Action {
                         player.learnJob(metierArgs);
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
 
@@ -4536,7 +4539,7 @@ class Action {
                     }
 
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
             }
@@ -4580,7 +4583,7 @@ class Action {
                    }
 
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
             }
@@ -4636,7 +4639,7 @@ class Action {
                         }
 
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
             }
@@ -4674,7 +4677,7 @@ class Action {
 
 
                 } catch (e: Exception) {
-                    e.printStackTrace();
+                    log.error("Error en apply", e);
                     GameServer.a(e.message.toString());
                 }
             }

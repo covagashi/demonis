@@ -8,6 +8,10 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 */
 package feature.modernclass
 
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernSpellRuntimeLiveRegistrySelfTest")
+
 object ModernSpellRuntimeLiveRegistrySelfTest {
     @JvmStatic
     fun main(args: Array<String>) {
@@ -24,7 +28,7 @@ object ModernSpellRuntimeLiveRegistrySelfTest {
         assertAlias("ZOBAL_MASQUE_PLEUTRE", ModernSpellRegistry.ZOBAL_MASQUE_PLEUTRE, 22015)
         assertAlias("ZOBAL_MASQUE_PSYCHOPATHE", ModernSpellRegistry.ZOBAL_MASQUE_PSYCHOPATHE, 22019)
         assertAlias("ZOBAL_FURIA", ModernSpellRegistry.ZOBAL_FURIA, 22021)
-        println("R84_RUNTIME_LIVE_REGISTRY_OK spells=154 roublard=22 zobal=22")
+        log.info("R84_RUNTIME_LIVE_REGISTRY_OK spells=154 roublard=22 zobal=22")
     }
 
     private fun assertAlias(n: String, a: Int, e: Int) {

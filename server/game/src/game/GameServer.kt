@@ -43,7 +43,6 @@ class GameServer private constructor() {
     }
 
     fun start(): Boolean {
-        log.level = Level.ALL
         if (acceptor.isActive) {
             log.warn("Error, ya iniciado pero se intentó lanzar de nuevo")
             return false

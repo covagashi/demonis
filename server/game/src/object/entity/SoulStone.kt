@@ -9,6 +9,9 @@ import org.apache.commons.lang3.ArrayUtils
 
 import java.util.ArrayList
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("SoulStone")
 
 class SoulStone : GameObject {
 
@@ -51,7 +54,7 @@ class SoulStone : GameObject {
                     stats += "274#" + grade + "#0#" + Integer.toHexString(monstre) + ","
 
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error", e)
                 }
             }
             stats = Formulas.removeLastChar(stats)!!
@@ -66,7 +69,7 @@ class SoulStone : GameObject {
                 stats += "274#" + grade + "#0#" + Integer.toHexString(monstre)
 
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error", e)
             }
 
             this.setModification()
@@ -92,7 +95,7 @@ class SoulStone : GameObject {
                         val couple = Couple(monstre, level)
                         this.monsters!!.add(couple)
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en parseStringToStats", e)
                     }
                 }
             } else if (!m.contains("#")) {
@@ -102,7 +105,7 @@ class SoulStone : GameObject {
                     val couple = Couple(monstre, level)
                     this.monsters!!.add(couple)
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en parseStringToStats", e)
                 }
             }
             // Nouveau systeme plus proche du fonctionnement offi  - Integer.toHexString(coupl.first) passe decimal en Hexa / Integer.parseInt(stats[0], 16); passe hexa en decimal
@@ -120,7 +123,7 @@ class SoulStone : GameObject {
                             //System.out.println("Extraño, no es una stat de piedra de alma habitual, se ignora");
                         }
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en parseStringToStats", e)
                     }
                 }
 

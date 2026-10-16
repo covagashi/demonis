@@ -16,13 +16,14 @@ import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
 import java.util.*
 import java.util.concurrent.*
-import java.util.logging.Logger
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 import feature.achievements.AchievementCatalog.*
 import feature.achievements.AchievementEngine.*
 
 /** Small server adapter. No hechizo, drop, movement, HE or misión rules are rewritten. */
 object AchievementRuntime {
-    private val LOG = Logger.getLogger("DemonisAchievements")
+    private val LOG = LoggerFactory.getLogger("DemonisAchievements")
     private val JSON = ObjectMapper()
     private val ROOT = Paths.get("achievements").toAbsolutePath().normalize()
     private val UNSAFE: MutableSet<Int> = ConcurrentHashMap.newKeySet()
@@ -51,7 +52,7 @@ object AchievementRuntime {
 
     private fun text(s: String): String = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
-    private fun failure(e: Exception) { LOG.warning(e.javaClass.simpleName + ": " + e.message) }
+    private fun failure(e: Exception) { LOG.warn(e.javaClass.simpleName + ": " + e.message) }
 
     private fun emit(p: Player?, events: List<AchievementEngine.Event>) {
         if (!actor(p) || events.isEmpty()) return
@@ -86,7 +87,7 @@ object AchievementRuntime {
         val directory = ROOT.resolve("outbox-orphans"); Files.createDirectories(directory)
         // Keep the complete original event for operator review; never credit another owner.
         Files.move(file, directory.resolve(file.fileName.toString()), StandardCopyOption.ATOMIC_MOVE)
-        LOG.warning("Outbox preserved in outbox-orphans: " + file.fileName + " (" + reason + ")")
+        LOG.warn("Outbox preserved in outbox-orphans: " + file.fileName + " (" + reason + ")")
     }
 
     private fun replay() {

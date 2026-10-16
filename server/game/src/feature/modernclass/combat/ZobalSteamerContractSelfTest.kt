@@ -10,6 +10,9 @@ package feature.modernclass.combat
 
 import feature.modernclass.ModernClassEffectRegistry
 import fight.spells.SpellGrade
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.ZobalSteamerContractSelfTest")
 
 object ZobalSteamerContractSelfTest {
     @JvmStatic
@@ -40,7 +43,7 @@ object ZobalSteamerContractSelfTest {
                 "El fallback Compás no posee su bonus de potencia.")
         require(SpellGrade.usesDemonisSteamerFallbackRuntime(SteamerRuntimeCatalog.COMPAS), "Compás no es interceptado.")
         require(!SpellGrade.usesDemonisSteamerFallbackRuntime(23026), "Le fallback ne doit pas capturer Longue-vue.")
-        println("ZOBAL_STEAMER_1_7_0_CONTRACT_OK masks=3 restrictions=3 summons=3 compas=fallback-isolated")
+        log.info("ZOBAL_STEAMER_1_7_0_CONTRACT_OK masks=3 restrictions=3 summons=3 compas=fallback-isolated")
     }
 
     private fun require(condition: Boolean, message: String) {

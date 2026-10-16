@@ -4,6 +4,9 @@ import java.io.BufferedReader
 import java.io.FileReader
 import java.io.IOException
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("util.NameGenerator")
 
 /**
  * This class is released under GNU general público license
@@ -61,7 +64,7 @@ class NameGenerator(private var fileName: String) {
         try {
             refresh()
         } catch (e: IOException) {
-            e.printStackTrace()
+            log.error("Error", e)
         }
     }
 

@@ -9,6 +9,9 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 package feature.modernclass.combat
 
 import java.util.LinkedHashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.PortalModernRuntimeCatalogSelfTest")
 
 object PortalModernRuntimeCatalogSelfTest {
     @JvmStatic
@@ -56,7 +59,7 @@ object PortalModernRuntimeCatalogSelfTest {
 
         require(referenceOnly == 0, "Ninguna línea Portal debe quedar en referencia sola tras el fallback autorizado.")
 
-        println("R133_PORTAL_RUNTIME_COVERAGE_OK spells=132 grades=366 classes=6 perClass=22 gradesPerClass=61"
+        log.info("R133_PORTAL_RUNTIME_COVERAGE_OK spells=132 grades=366 classes=6 perClass=22 gradesPerClass=61"
                 + " normalLines=" + normalLines + " criticalLines=" + criticalLines
                 + " referenceOnly=" + referenceOnly + " categories=" + lineClasses)
     }

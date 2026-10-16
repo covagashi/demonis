@@ -8,6 +8,10 @@ Contexto: Java 11 / Dofus Retro 1.43.7 / servidor 64 bits
 */
 package feature.modernclass
 
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.ModernSpellMigrationPlannerSelfTest")
+
 object ModernSpellMigrationPlannerSelfTest {
     @JvmStatic
     fun main(args: Array<String>) {
@@ -24,7 +28,7 @@ object ModernSpellMigrationPlannerSelfTest {
         require(plan.action == ModernSpellMigrationPlanner.Action.MIGRATE_ID_KEEP_SLOT, "Migration attendue.")
         require(plan.refundableSpellPoints == 10, "10 puntos históricos esperados.")
         require(plan.currentSlot == 'b', "Slot perdu.")
-        println("R133_MIGRATION_PLANNER_OK spells=154 ranks=427")
+        log.info("R133_MIGRATION_PLANNER_OK spells=154 ranks=427")
     }
 
     private fun require(condition: Boolean, message: String) {

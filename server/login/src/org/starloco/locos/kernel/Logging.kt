@@ -6,6 +6,9 @@ import java.io.FileWriter
 import java.io.IOException
 import java.util.ArrayList
 import java.util.Calendar
+import org.slf4j.LoggerFactory
+
+private val LOG = LoggerFactory.getLogger("org.starloco.locos.kernel.Logging")
 
 class Logging {
     private val logs = ArrayList<Log>()
@@ -20,7 +23,7 @@ class Logging {
             try {
                 log.buffer.close()
             } catch (e: IOException) {
-                e.printStackTrace()
+                LOG.error("Error en stop", e)
             }
         }
         this.logs.clear()
@@ -32,7 +35,7 @@ class Logging {
                 try {
                     log.write(arg0)
                 } catch (e: IOException) {
-                    e.printStackTrace()
+                    LOG.error("Error en write", e)
                 }
                 return
             }
@@ -46,7 +49,7 @@ class Logging {
             this.logs.add(Log(name, date))
             this.write(name, arg0)
         } catch (e: IOException) {
-            e.printStackTrace()
+            LOG.error("Error en write", e)
         }
     }
 

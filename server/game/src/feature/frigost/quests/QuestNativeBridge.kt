@@ -144,7 +144,7 @@ class QuestNativeBridge(private val store: QuestTransactionStore, private val so
                 else { val obj = p.getItems()[ch.after!!.id]; if (ch.before == null) SocketManager.GAME_SEND_OAKO_PACKET(p, obj!!) else SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(p, obj!!) }
             }
             SocketManager.GAME_SEND_STATS_PACKET(p); SocketManager.GAME_SEND_Ow_PACKET(p)
-        } catch (delivery: RuntimeException) { java.util.logging.Logger.getLogger("DemonisFrigost").warning("Quest committed; client refresh deferred until reconnect") }
+        } catch (delivery: RuntimeException) { org.slf4j.LoggerFactory.getLogger("DemonisFrigost").warn("Quest committed; client refresh deferred until reconnect") }
     }
 
     @Throws(Exception::class)

@@ -14,7 +14,6 @@ class AccountData(source: HikariDataSource) : AbstractDAO<Account>(source) {
 
     init {
         logger = LoggerFactory.getLogger("factory.Account") as Logger
-        logger.setLevel(Level.OFF)
     }
 
     override fun load(id: Any?): Account? {

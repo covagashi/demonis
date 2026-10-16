@@ -43,6 +43,9 @@ import java.util.ArrayList
 import java.util.Collection
 import java.util.List
 import java.util.Map.Entry
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("common.SocketManager")
 
 class SocketManager {
     companion object {
@@ -281,8 +284,8 @@ class SocketManager {
             packet.append(perso.parseItemToASK())
             send(out, packet.toString())
         } catch (e: Exception) {
-            e.printStackTrace()
-            System.out.println("Error occured : " + e.message)
+            log.error("Error en GAME_SEND_ASK", e)
+            log.info("Error occured : " + e.message)
         }
     }
 

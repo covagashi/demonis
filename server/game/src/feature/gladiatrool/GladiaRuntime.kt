@@ -17,8 +17,8 @@ import java.sql.Connection
 import java.sql.SQLException
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
-import java.util.logging.Level
-import java.util.logging.Logger
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 import feature.gladiatrool.GladiaState.*
 
 class GladiaRuntime private constructor(private val store: GladiaStore, policy: GladiaPolicy, private val spells: GladiaSpells, private val weapons: GladiaWeapons, outcomes: GladiaOutcomes) {
@@ -43,7 +43,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
     }
 
     companion object {
-        private val LOG = Logger.getLogger("DemonisGladiatrool")
+        private val LOG = LoggerFactory.getLogger("DemonisGladiatrool")
 
         @Volatile
         private var instance: GladiaRuntime? = null
@@ -71,7 +71,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
                     val selected = state.incarnations[p.getId()]
                     return selected != null && selected >= 1 && selected <= 12
                 } catch (e: Exception) {
-                    LOG.log(Level.WARNING, "Gladiatrool : elección de entrada no disponible, personaje " + p.getId(), e)
+                    LOG.warn("Gladiatrool : elección de entrada no disponible, personaje " + p.getId(), e)
                     return false
                 }
             }
@@ -154,7 +154,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
                 LOG.info("Gladiatrool : catálogo dedicado y almacenamiento transaccional disponibles")
             } catch (e: Exception) {
                 instance = null
-                LOG.log(Level.SEVERE, "Gladiatrool no disponible : ninguna entrada de pago autorizada ; otros servicios del juego conservados", e)
+                LOG.error("Gladiatrool no disponible : ninguna entrada de pago autorizada ; otros servicios del juego conservados", e)
             }
         }
 
@@ -247,8 +247,8 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
         }
 
         private fun message(p: Player, e: Exception) {
-            if (e is GladiaQuests.Refused) LOG.log(Level.FINE, "Gladiatrool : rechazo de misión, personaje " + p.getId() + " : " + e.message)
-            else LOG.log(Level.WARNING, "Gladiatrool : operación no publicada, personaje " + p.getId(), e)
+            if (e is GladiaQuests.Refused) LOG.debug("Gladiatrool : rechazo de misión, personaje " + p.getId() + " : " + e.message)
+            else LOG.warn("Gladiatrool : operación no publicada, personaje " + p.getId(), e)
             p.sendMessage("Gladiatrool : " + e.message)
         }
 

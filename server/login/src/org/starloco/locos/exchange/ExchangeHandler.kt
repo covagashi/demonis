@@ -10,12 +10,16 @@ import org.apache.mina.core.session.IoSession
 import java.net.InetSocketAddress
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("org.starloco.locos.exchange.ExchangeHandler")
 
 class ExchangeHandler : IoHandler {
 
     override fun exceptionCaught(arg0: IoSession, arg1: Throwable) {
         this.setLogged(arg0, "exceptionCaught : " + arg1.message)
         Console.instance!!.write("eSession " + arg0.id + " exception : " + arg1.cause + " : " + arg1.message)
+        if (arg1 !is java.io.IOException) log.error("eSession " + arg0.id + ": excepción", arg1)
     }
 
     override fun messageReceived(arg0: IoSession, arg1: Any) {
@@ -88,13 +92,14 @@ class ExchangeHandler : IoHandler {
         try {
             return buffer.getString(cd)
         } catch (e: CharacterCodingException) {
-            e.printStackTrace()
+            log.error("Error en bufferToString", e)
         }
         return "undefined"
     }
 
     private fun setLogged(arg0: IoSession, msg: String) {
         val client = arg0.attachment as ExchangeClient
-        Logging.getInstance().write("Game", msg + " -> " + client.server!!.id)
+        // S04: una conexión que se corta antes de identificarse (healthcheck) no tiene servidor.
+        Logging.getInstance().write("Game", msg + " -> " + client.server?.id)
     }
 }

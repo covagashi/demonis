@@ -9,6 +9,9 @@ import org.apache.mina.transport.socket.nio.NioSocketAcceptor
 import java.io.IOException
 import java.net.InetSocketAddress
 import java.util.HashMap
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("org.starloco.locos.exchange.ExchangeServer")
 
 class ExchangeServer {
 
@@ -62,7 +65,7 @@ class ExchangeServer {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en getClients", e)
         }
         return clients
     }

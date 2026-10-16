@@ -39,47 +39,47 @@ class Fighter : Comparable<Fighter> {
     @JvmField var inLancer = false
     @JvmField var isStatique = false
     @JvmField var toRebuff = false
-    internal var id = 0
-    internal var canPlay = false
-    internal var fight: Fight? = null
-    internal var type = 0;                                // 1 : Personaje, 2 : Mob, 5 : Recaudador
-    internal var mob: Monster.MobGrade? = null
-    internal var perso: Player? = null
-    internal var _double: Player? = null
-    internal var collector: Collector? = null
-    internal var prism: Prism? = null
-    internal var team = -2
-    internal var cell: GameCase? = null
-    internal var pdvMax = 0
-    internal var pdv = 0
-    internal var isDead = false
-    internal var hasLeft = false
-    internal var gfxId = 0
-    internal var isHolding: Fighter? = null
-    internal var holdedBy: Fighter? = null
-    internal var oldCible: Fighter? = null
-    internal var invocator: Fighter? = null
-    internal var levelUp = false
-    internal var isDeconnected = false
-    internal var turnRemaining = 0
-    internal var nbrDisconnection = 0
-    internal var isTraqued = false
-    internal var stats: Stats? = null
-    internal var curRemovedPa = 0
-    internal var curRemovedPm = 0
+    @JvmField var id = 0
+    @JvmField var canPlay = false
+    @JvmField var fight: Fight? = null
+    @JvmField var type = 0;                                // 1 : Personaje, 2 : Mob, 5 : Recaudador
+    @JvmField var mob: Monster.MobGrade? = null
+    var perso: Player? = null
+    private var _double: Player? = null
+    @JvmField var collector: Collector? = null
+    @JvmField var prism: Prism? = null
+    @JvmField var team = -2
+    @JvmField var cell: GameCase? = null
+    @JvmField var pdvMax = 0
+    @JvmField var pdv = 0
+    @JvmField var isDead = false
+    var hasLeft = false
+    var gfxId = 0
+    var isHolding: Fighter? = null
+    @JvmField var holdedBy: Fighter? = null
+    private var oldCible: Fighter? = null
+    @JvmField var invocator: Fighter? = null
+    @JvmField var levelUp = false
+    @JvmField var isDeconnected = false
+    private var turnRemaining = 0
+    private var nbrDisconnection = 0
+    private var isTraqued = false
+    var stats: Stats? = null
+    @JvmField var curRemovedPa = 0
+    @JvmField var curRemovedPm = 0
 
-    internal var state: MutableMap<Int, Int> = HashMap()
+    var state: MutableMap<Int, Int> = HashMap()
 
-    internal var fightBuffs = ArrayList<Effect>()
-    internal var onHitBuffs = ArrayList<BuffOnHitEffect>()
+    var fightBuffs = ArrayList<Effect>()
+    private var onHitBuffs = ArrayList<BuffOnHitEffect>()
 
-    internal var chatiValue: MutableMap<Int, Int> = HashMap()
+    @JvmField var chatiValue: MutableMap<Int, Int> = HashMap()
 
-    internal var launchedSpell = ArrayList<LaunchedSpell>()
+    @JvmField var launchedSpell = ArrayList<LaunchedSpell>()
 
     // Los modificadores Zobal su aislados de estadísticas históricos a fin que su absence conserva strictement los cálculos Retro.
     private val zobalModifiers = ArrayList<ZobalModifier>()
-    internal var demonisBusinessType: String? = null
+    @JvmField var demonisBusinessType: String? = null
 
     @JvmField var killedBy: World.Couple<Byte, Long>? = null
     @JvmField var isControllable = false

@@ -25,6 +25,9 @@ import java.sql.Timestamp
 import java.util.ArrayList
 import java.util.HashSet
 import java.util.Random
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.hdv.AutoHdvManager")
 
 class AutoHdvManager private constructor() {
 
@@ -60,13 +63,13 @@ class AutoHdvManager private constructor() {
         }
 
         if (eligibleTemplates.isEmpty() && eligibleDofusTemplates.isEmpty()) {
-            println("[v1.5.0] Automatic HDV disabled: no eligible item template.")
+            log.info("[v1.5.0] Automatic HDV disabled: no eligible item template.")
             return
         }
 
         nextGenerationAt = System.currentTimeMillis() + 5000L
         nextCleanupAt = System.currentTimeMillis() + 60000L
-        println("[v1.5.0] Automatic HDV ready: maxOffers="
+        log.info("[v1.5.0] Automatic HDV ready: maxOffers="
                 + Config.INSTANCE.AUTO_HDV_MAX_OFFERS
                 + ", batchSize=" + Config.INSTANCE.AUTO_HDV_BATCH_SIZE
                 + ", intervalSeconds=" + Config.INSTANCE.AUTO_HDV_INTERVAL_SECONDS
@@ -177,7 +180,7 @@ class AutoHdvManager private constructor() {
                         Database.getDynamics().hdvObjectData.deleteSafe(`object`.getGuid())
                         hdv.delEntry(entry)
                         cleanupFailedSystemOfferObject(`object`)
-                        System.err.println("[v1.5.4] Automatic HDV: certificado no publicado porque el metadato de expiración no pudo persistirse.")
+                        log.error("[v1.5.4] Automatic HDV: certificado no publicado porque el metadato de expiración no pudo persistirse.")
                         return false
                     }
                 } else {
@@ -206,7 +209,7 @@ class AutoHdvManager private constructor() {
 
         if (first) {
             val reason = if (error == null) "createNewItem returned null" else error.javaClass.simpleName
-            System.err.println("[v1.5.0] Automatic HDV template rejected: id="
+            log.error("[v1.5.0] Automatic HDV template rejected: id="
                     + templateId + ", type=" + template.getType() + ", reason=" + reason + ".")
         }
     }
@@ -440,7 +443,7 @@ class AutoHdvManager private constructor() {
                 connection.createStatement().use { statement ->
                     statement.executeQuery(inspect).use { result ->
                         if (!result.next()) {
-                            System.err.println("[v1.5.0] Comprobación automática de almacenamiento HDV: hdvs_items.id no encontrado.")
+                            log.error("[v1.5.0] Comprobación automática de almacenamiento HDV: hdvs_items.id no encontrado.")
                             return@use
                         }
 
@@ -449,7 +452,7 @@ class AutoHdvManager private constructor() {
                         val extra = result.getString("EXTRA")
                         val configuredMax = Math.max(0, Config.INSTANCE.AUTO_HDV_MAX_OFFERS)
 
-                        println("[v1.5.0] Automatic HDV storage: hdvs_items.id="
+                        log.info("[v1.5.0] Automatic HDV storage: hdvs_items.id="
                                 + columnType + ", maxOffers=" + configuredMax + ".")
 
                         if (!"tinyint".equals(dataType, ignoreCase = true)) {
@@ -457,7 +460,7 @@ class AutoHdvManager private constructor() {
                         }
 
                         if (extra == null || !extra.lowercase().contains("auto_increment")) {
-                            System.err.println("[v1.5.0] Aviso de almacenamiento HDV: hdvs_items.id es TINYINT "
+                            log.error("[v1.5.0] Aviso de almacenamiento HDV: hdvs_items.id es TINYINT "
                                     + "pero no es AUTO_INCREMENT; migración automática omitida.")
                             return@use
                         }
@@ -470,13 +473,13 @@ class AutoHdvManager private constructor() {
                                     + targetType + " NOT NULL AUTO_INCREMENT")
                         }
 
-                        println("[v1.5.0] Automatic HDV storage upgraded: hdvs_items.id -> "
+                        log.info("[v1.5.0] Automatic HDV storage upgraded: hdvs_items.id -> "
                                 + targetType + " AUTO_INCREMENT.")
                     }
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.0] Comprobación automática de almacenamiento HDV fallida: " + e.message)
+            log.error("[v1.5.0] Comprobación automática de almacenamiento HDV fallida: " + e.message)
         }
     }
 
@@ -497,7 +500,7 @@ class AutoHdvManager private constructor() {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.0] Automatic HDV metadata init failed: " + e.message)
+            log.error("[v1.5.0] Automatic HDV metadata init failed: " + e.message)
         }
     }
 
@@ -518,7 +521,7 @@ class AutoHdvManager private constructor() {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.0] Automatic HDV metadata write failed: " + e.message)
+            log.error("[v1.5.0] Automatic HDV metadata write failed: " + e.message)
         }
     }
 
@@ -545,7 +548,7 @@ class AutoHdvManager private constructor() {
             val memoryEntry = managed?.entry
 
             if (memoryEntry != null && !matchesMetadata(memoryEntry, systemEntry)) {
-                System.err.println("[v1.5.2] Automatic HDV expired metadata ignored for item id="
+                log.error("[v1.5.2] Automatic HDV expired metadata ignored for item id="
                         + systemEntry.itemId + ".")
                 deleteMetadataByItemId(systemEntry.itemId)
                 continue
@@ -663,7 +666,7 @@ class AutoHdvManager private constructor() {
                 continue
             }
             if (!matchesMetadata(memoryEntry, systemEntry)) {
-                System.err.println("[v1.5.2] Automatic HDV cleanup skipped inconsistent item id="
+                log.error("[v1.5.2] Automatic HDV cleanup skipped inconsistent item id="
                         + systemEntry.itemId + ".")
                 continue
             }
@@ -717,7 +720,7 @@ class AutoHdvManager private constructor() {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.2] Automatic HDV metadata read failed: " + e.message)
+            log.error("[v1.5.2] Automatic HDV metadata read failed: " + e.message)
         }
         return entries
     }
@@ -751,7 +754,7 @@ class AutoHdvManager private constructor() {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.4] Automatic HDV: lectura de expiraciones imposible : " + e.message)
+            log.error("[v1.5.4] Automatic HDV: lectura de expiraciones imposible : " + e.message)
             return
         }
 
@@ -778,7 +781,7 @@ class AutoHdvManager private constructor() {
 
             // La línea HDV desaparece antes de el objeto a fin que un fallo ultérieur nunca rende el certificado a nuevo achetable.
             if (!Database.getDynamics().hdvObjectData.deleteSafe(`object`.getGuid())) {
-                System.err.println("[v1.5.4] Automatic HDV: certificado de sistema expirado " + `object`.getGuid()
+                log.error("[v1.5.4] Automatic HDV: certificado de sistema expirado " + `object`.getGuid()
                         + " conservado porque la línea hdvs_items no pudo eliminarse.")
                 continue
             }
@@ -789,7 +792,7 @@ class AutoHdvManager private constructor() {
                 World.world.removeGameObject(`object`.getGuid())
                 deleteSystemMountCertificate(`object`)
             } else {
-                System.err.println("[v1.5.4] Automatic HDV: certificado de sistema expirado " + `object`.getGuid()
+                log.error("[v1.5.4] Automatic HDV: certificado de sistema expirado " + `object`.getGuid()
                         + " retirado del HDV pero conservado en base para diagnóstico ; su Mount no se elimina.")
             }
             cleanupManagedMountCertificateMetadata(entry.id)
@@ -848,7 +851,7 @@ class AutoHdvManager private constructor() {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.4] Automatic HDV: metadato de certificado de sistema no persistido : " + e.message)
+            log.error("[v1.5.4] Automatic HDV: metadato de certificado de sistema no persistido : " + e.message)
             return false
         }
     }
@@ -930,7 +933,7 @@ class AutoHdvManager private constructor() {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.4] Automatic HDV: verificación Mount de sistema imposible : " + e.message)
+            log.error("[v1.5.4] Automatic HDV: verificación Mount de sistema imposible : " + e.message)
             return false
         }
     }
@@ -976,7 +979,7 @@ class AutoHdvManager private constructor() {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.4] Automatic HDV: supresión Mount del sistema " + mountId + " imposible : " + e.message)
+            log.error("[v1.5.4] Automatic HDV: supresión Mount del sistema " + mountId + " imposible : " + e.message)
             return false
         }
     }
@@ -987,7 +990,7 @@ class AutoHdvManager private constructor() {
     private fun deleteSystemMountCertificate(certificate: GameObject) {
         val mountId = getCertificateMountId(certificate)
         if (mountId < 0 && !deleteSystemMountById(mountId)) {
-            System.err.println("[v1.5.4] Automatic HDV: Mount del sistema " + mountId
+            log.error("[v1.5.4] Automatic HDV: Mount del sistema " + mountId
                     + " conservada para diagnóstico tras expirar el certificado " + certificate.getGuid() + ".")
         }
     }
@@ -1021,7 +1024,7 @@ class AutoHdvManager private constructor() {
                 }
             }
         } catch (e: Exception) {
-            System.err.println("[v1.5.4] Automatic HDV: metadato de sistema no limpiado para la oferta "
+            log.error("[v1.5.4] Automatic HDV: metadato de sistema no limpiado para la oferta "
                     + entryId + " : " + e.message)
         }
     }
@@ -1055,7 +1058,7 @@ class AutoHdvManager private constructor() {
 
             val hdv = World.world.getHdv(memoryEntry.hdvId) ?: continue
             if (!Database.getDynamics().hdvObjectData.deleteSafe(`object`.getGuid())) {
-                System.err.println("[v1.5.4] Automatic HDV: certificado de sistema inválido " + `object`.getGuid()
+                log.error("[v1.5.4] Automatic HDV: certificado de sistema inválido " + `object`.getGuid()
                         + " no retirado porque la línea hdvs_items no pudo eliminarse.")
                 continue
             }
@@ -1072,7 +1075,7 @@ class AutoHdvManager private constructor() {
         }
 
         if (removed > 0) {
-            println("[v1.5.4] Automatic HDV: " + removed
+            log.info("[v1.5.4] Automatic HDV: " + removed
                     + " certificado(s) de sistema incoherente(s) neutralizado(s).")
         }
         return removed

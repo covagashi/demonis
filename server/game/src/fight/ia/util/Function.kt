@@ -15,6 +15,9 @@ import guild.Guild
 import kernel.Constant
 import org.apache.commons.lang3.ArrayUtils
 import java.util.*
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("fight.ia.util.Function")
 
 /**
  * Creado por Locos el 04/10/2015.
@@ -349,7 +352,7 @@ class Function {
             if (curCaseID != fighter.cell!!.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveToAttackIfPossibleAll", e)
         }
 
         //Creación de una GameAction
@@ -855,7 +858,7 @@ class Function {
             if (curCaseID != cell.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveNearIfPossible", e)
         }
 
         //Creación de una GameAction
@@ -1150,7 +1153,7 @@ class Function {
             if (curCaseID != F.cell!!.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveFarIfPossible", e)
         }
 
         //Creación de una GameAction
@@ -1772,7 +1775,7 @@ class Function {
             if (curCaseID != cell.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveautourIfPossible", e)
         }
 
         //Creación de una GameAction
@@ -1845,7 +1848,7 @@ class Function {
             if (curCaseID != cell.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveIfPossiblecontremur", e)
         }
 
         //Creación de una GameAction
@@ -1940,7 +1943,7 @@ class Function {
             if (curCaseID != cell.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en movetoAttackwithLOS", e)
         }
 
         //Creación de una GameAction
@@ -2014,7 +2017,7 @@ class Function {
             if (curCaseID != cell.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en movediagIfPossible", e)
         }
 
         //Creación de una GameAction
@@ -2126,7 +2129,7 @@ class Function {
             if (curCaseID != cell.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveenfaceIfPossible2", e)
         }
         if (nbrcase == 1)
             return 1
@@ -2227,7 +2230,7 @@ class Function {
             if (curCaseID != cell.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveenfaceIfPossibleWithLOS", e)
         }
         //Creación de una GameAction
         val GA = GameAction(0, 1, "")
@@ -2333,7 +2336,7 @@ class Function {
             if (curCaseID != cell.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveenfaceIfPossible", e)
         }
 
         //Creación de una GameAction
@@ -2407,7 +2410,7 @@ class Function {
             if (curCaseID != cell.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en movecacIfPossible", e)
         }
 
         //Creación de una GameAction
@@ -3357,7 +3360,7 @@ class Function {
             if (curCaseID != fighter.cell!!.id)
                 pathstr += World.world.getCryptManager().cellID_To_Code(curCaseID)
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en moveToAttackIfPossible", e)
         }
         //Creación de una GameAction
         val GA = GameAction(0, 1, "")
@@ -3881,7 +3884,7 @@ class Function {
                             break
                     }
                 } catch (e: Exception) {
-                    println(e)
+                    log.info(e.toString())
                 }
             }
 
@@ -3895,8 +3898,8 @@ class Function {
                     val key = getKey(list, e)
                     list.remove(key)
                 } catch (e: Exception) {
-                    println(e)
-                    e.printStackTrace()
+                    log.info(e.toString())
+                    log.error("Error en getXEnnemiesinRange", e)
                     list.remove(j)
                 }
                 if (list.size <= x)
@@ -4213,7 +4216,7 @@ class Function {
                         CellF = cell.id
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en getBestTargetZone", e)
                 }
             }
             return if (nbTarget > 0 && CellF != -1)

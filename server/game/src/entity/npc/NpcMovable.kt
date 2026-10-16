@@ -7,6 +7,9 @@ import common.SocketManager
 import game.world.World
 
 import java.util.ArrayList
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("entity.npc.NpcMovable")
 
 class NpcMovable(id: Int, cellid: Int, orientation: Byte, mapid: Short, template: NpcTemplate) :
     Npc(id, cellid, orientation, template) {
@@ -46,7 +49,7 @@ class NpcMovable(id: Int, cellid: Int, orientation: Byte, mapid: Short, template
             try {
                 path = PathFinding.getShortestStringPathBetween(this.map!!, this.cellId, oldCell, 25)
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en move", e)
                 return
             }
 

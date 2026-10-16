@@ -14,6 +14,8 @@ import java.io.PrintStream
 import java.util.Timer
 import java.util.TimerTask
 
+private val log = LoggerFactory.getLogger("org.starloco.locos.kernel.Main")
+
 object Main {
 
     @JvmField
@@ -23,7 +25,6 @@ object Main {
     private var exiting = false
 
     init {
-        System.setProperty("logback.configurationFile", "logback.xml")
         Runtime.getRuntime().addShutdownHook(object : Thread() {
             override fun run() {
                 exit()
@@ -33,13 +34,13 @@ object Main {
 
     @JvmStatic
     fun main(arg: Array<String>) {
+        Thread.setDefaultUncaughtExceptionHandler { t, e -> log.error("Excepción no capturada en el hilo " + t.name, e) }
         try {
-            System.setOut(PrintStream(System.out, true, "IBM850"))
             File("Logs").mkdir()
             File("Logs/Error").mkdir()
             System.setErr(PrintStream(FileOutputStream("Logs/Error/err - " + System.currentTimeMillis() + ".txt")))
         } catch (e: Exception) {
-            e.printStackTrace()
+            log.error("Error en main", e)
         }
         start()
     }
@@ -52,24 +53,27 @@ object Main {
         logger.debug(EmulatorInfo.HARD_NAME.toString())
         Config.verify("config.properties")
         database.initializeConnection()
-        logger.setLevel(Level.OFF)
         Console.instance!!.write(" > Creación del servidor de conexión.")
         database.serverData!!.load(null)
         Config.exchangeServer = ExchangeServer()
         Config.exchangeServer!!.start()
         Config.loginServer = LoginServer()
         Config.loginServer!!.start()
-        val root = LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME) as Logger
-        root.setLevel(Level.OFF)
         Console.instance!!.write(" > El servidor de login inició en " + (System.currentTimeMillis() - Config.startTime) + " ms.")
         Config.isRunning = true
         Console.instance!!.initialize()
         ManagementControl.INSTANCE.initialize()
         Timer().scheduleAtFixedRate(object : TimerTask() {
+            @Suppress("TooGenericExceptionCaught") // a propósito: cualquier fallo mataría el Timer
             override fun run() {
-                Server.servers.values.stream()
-                    .filter { server -> server != null && server.client != null }
-                    .forEach { it.setFreePlaces() }
+                // Una excepción en un TimerTask cancela el Timer para siempre: se registra y sigue.
+                try {
+                    Server.servers.values.stream()
+                        .filter { server -> server != null && server.client != null }
+                        .forEach { it.setFreePlaces() }
+                } catch (e: Exception) {
+                    log.error("Actualización de plazas libres fallida", e)
+                }
             }
         }, 1000 * 30.toLong(), 1000 * 30.toLong())
     }

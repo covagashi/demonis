@@ -10,6 +10,9 @@ package feature.modernclass.combat
 
 import common.SocketManager
 import feature.dualclass.ClassOwnership
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("feature.modernclass.combat.ModernSecondaryStateSelfTest")
 
 object ModernSecondaryStateSelfTest {
     @JvmStatic
@@ -38,7 +41,7 @@ object ModernSecondaryStateSelfTest {
                 require(!(packetFilter.invoke(null, 950, "42," + state + "," + active) as Boolean), "Paquete de estado necesario filtrado : " + state)
         require(packetFilter.invoke(null, 950, "42,987654,1") as Boolean, "Paquet arbitraire exposé.")
 
-        println("R146_MODERN_SECONDARY_STATE_OK ownership=primary_or_secondary"
+        log.info("R146_MODERN_SECONDARY_STATE_OK ownership=primary_or_secondary"
                 + " retroStates=0..104 exact nativeUnknown=13 modernStatesSynchronized=true passive95Hidden=true")
     }
 

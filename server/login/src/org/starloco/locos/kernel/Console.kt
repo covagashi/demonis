@@ -14,7 +14,6 @@ class Console : Thread() {
     fun initialize() {
         isDaemon = true
         start()
-        logger.setLevel(Level.ALL)
         this.write(" > Console >")
     }
 

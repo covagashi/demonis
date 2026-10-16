@@ -25,6 +25,9 @@ import java.util.Collections
 import java.util.HashMap
 import java.util.LinkedHashSet
 import java.util.Random
+import org.slf4j.LoggerFactory
+
+private val log = LoggerFactory.getLogger("GameObject")
 
 open class GameObject {
 
@@ -562,7 +565,7 @@ open class GameObject {
                             } catch (e: Exception) {
                                 //e.printStackTrace();
                                 this.setModification()
-                                println("Stats id = " + id + " la valeur " + stats[1] + " por eso bug objeto " + this.getTemplate().getName() + " guid " + this.getGuid())
+                                log.info("Stats id = " + id + " la valeur " + stats[1] + " por eso bug objeto " + this.getTemplate().getName() + " guid " + this.getGuid())
                                 continue
                             }
                         } else {
@@ -571,7 +574,7 @@ open class GameObject {
                             } else {
                                 this.stats.addOneStat(id, statMax)
 
-                                println("[" + this.getGuid() + "]" + "!! Item illégal :" + this.template.getName() + " Stat " + id + " valeur " + Integer.parseInt(stats[1], 16) + " Entonces línea a " + poidligne + " aunque máx " + statMax)
+                                log.info("[" + this.getGuid() + "]" + "!! Item illégal :" + this.template.getName() + " Stat " + id + " valeur " + Integer.parseInt(stats[1], 16) + " Entonces línea a " + poidligne + " aunque máx " + statMax)
                                 this.txtStat.put(Constant.STATS_CHANGE_BY, "Arwase [Correction]")
                                 this.setModification()
                             }
@@ -582,8 +585,8 @@ open class GameObject {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
-                    println(this.getTemplate().getName() + " Stat no gestionada " + strStats)
+                    log.error("Error en parseStringToStats", e)
+                    log.info("{}", this.getTemplate().getName() + " Stat no gestionada " + strStats)
                 }
             }
         }
@@ -862,7 +865,7 @@ open class GameObject {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    log.error("Error en parseNativeStatsString", e)
                     continue
                 }
                 isFirst = false
@@ -889,7 +892,7 @@ open class GameObject {
                             try {
                                 corpulence = Integer.parseInt(c)
                             } catch (e: Exception) {
-                                e.printStackTrace()
+                                log.error("Error en parseNativeStatsString", e)
                             }
                         }
                         if (corpulence != 0)
@@ -1174,7 +1177,7 @@ open class GameObject {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en parseStatsStringSansUserObvi", e)
                 continue
             }
             isFirst = false
@@ -1205,7 +1208,7 @@ open class GameObject {
     }
 
     private fun withCanonicalClassEffects164(serialized: String): String {
-        if (World.uncheckedCast<Any?>(template) == null) { System.err.println("NPE-DEBUG null template guid=" + guid + " tplId?") ; return serialized }
+        if (World.uncheckedCast<Any?>(template) == null) { log.error("NPE-DEBUG null template guid=" + guid + " tplId?") ; return serialized }
         if (template.getSpellStatsTemplate().isEmpty()) return serialized
         val result = StringBuilder()
         for (line in serialized.javaSplit(",")) {
@@ -1389,12 +1392,12 @@ open class GameObject {
                         if (max != 0)
                             value = max
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en generateNewStatsFromTemplate", e)
                         value = Formulas.getRandomJet(jet)
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en generateNewStatsFromTemplate", e)
             }
             if (value > 0) {
                 itemStats.addOneStat(statID, value)
@@ -1430,7 +1433,7 @@ open class GameObject {
                 //String newArgs = Integer.toHexString(min)+";"+Integer.toHexString(max)+";-1;-1;0;"+jet;
                 effets.add(Effect(SE.getEffectID(), template.getId(), template.getType(), jet, min, max))
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en getCritEffects", e)
             }
         }
         return effets
@@ -1502,7 +1505,7 @@ open class GameObject {
 
                 //value = Formulas.getRandomJet(jet);
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en getRandomValue", e)
                 return Integer.parseInt(stats[1])
             }
         }
@@ -1518,7 +1521,7 @@ open class GameObject {
             try {
                 stats += Integer.toHexString(SE.getEffectID()) + "#" + Integer.toHexString(SE.args1) + "#" + Integer.toHexString(SE.args2) + "#0#" + SE.jet
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en parseFMStatsString", e)
                 continue
             }
             isFirst = false
@@ -1649,7 +1652,7 @@ open class GameObject {
             try {
                 stats += Integer.toHexString(EH.getEffectID()) + "#" + Integer.toHexString(EH.args1) + "#" + Integer.toHexString(EH.args2) + "#0#" + EH.jet
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en parseStringStatsEC_FM", e)
                 continue
             }
             first = true
@@ -1846,7 +1849,7 @@ open class GameObject {
                         if (max != 0)
                             value = max
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en legacyIsOverFm", e)
                         value = Formulas.getRandomJet(jet)
                     }
                 } else {
@@ -1858,14 +1861,14 @@ open class GameObject {
                         if (max != 0)
                             value = Formulas.getRandomJetWithRarity(min, max, 5, PositiveStat)
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        log.error("Error en legacyIsOverFm", e)
                         value = Formulas.getRandomJet(jet)
                     }
                 }
 
 
             } catch (e: Exception) {
-                e.printStackTrace()
+                log.error("Error en legacyIsOverFm", e)
             }
             if (`val` > value) {
                 return true
