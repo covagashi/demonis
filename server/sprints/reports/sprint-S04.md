@@ -1,6 +1,10 @@
 # Informe sprint S04: logging y errores
 
-Estado: **PENDIENTE DE SMOKES** (16-oct-2026). Ejecutor: Claude (sesión única).
+Estado: **HECHO** (16-oct-2026). Ejecutor: Claude (sesión única).
+
+Se cumplen los criterios de aceptación: build, detekt, los dos ratchets y las auditorías de S02 en
+verde; smokes `pass=19 skip=1 fail=0` sobre imágenes reconstruidas (igual que tras S03); el game
+llega a "Server is ready" en 32 líneas de log.
 
 ## Resultado
 
@@ -57,6 +61,12 @@ Los recuentos de la primera tabla de la spec incluían comentarios; el ratchet n
   estropeaba los acentos de la consola. Se quita.
 - **Login: `System.setProperty("logback.configurationFile", "logback.xml")`** se ejecutaba después
   de que el logger del propio objeto inicializara logback: nunca tuvo efecto. Se quita.
+- **Login: el `UPDATE accounts` falla siempre en el Docker.** Escribe `banned = 'false'` en una
+  columna entera (`AccountData.kt:59`, igual que `AccountData.java:64`). En el WAMP de upstream
+  MySQL no estricto lo convertía en 0 con un aviso; el MariaDB del Docker está en modo estricto y
+  rechaza la sentencia entera, así que no se guardan `logged`, `subscribe` ni el resto de campos.
+  48 veces durante los smokes. No se toca en S04 (es un bug de upstream, no de conversión ni de
+  logging): queda como decisión abierta, ver Pendiente.
 - Ruido de arranque del game bajado a `debug`: 706 líneas "no tenido en cuenta en el cálculo por
   no estar tipado" (`SpellGrade`) y 129 "DD N - ID non valide" (`World`).
 
@@ -72,6 +82,7 @@ literales nuevos del login (`IBM850`, `logback.configurationFile`, `logback.xml`
 
 ```
 ./gradlew build detekt                    # verde
+tools/smoke/run_all_demonis.sh            # pass=19 skip=1 fail=0 (el SKIP de siempre: sin NPC en el mapa)
 tools/unsafe-calls-ratchet.sh             # game 8029, login 158
 tools/logging-ratchet.sh                  # 0 y 0
 python3 tools/audit/literal-diff.py       # pendientes=0
@@ -80,7 +91,10 @@ python3 tools/audit/traps.py              # pendientes=0 sobrantes=0
 
 ## Pendiente
 
-- Smokes y e2e sobre las imágenes reconstruidas.
+- **Decidir el `banned = 'false'` del login** (arriba): corregirlo en el código (`if (isBanned) 1
+  else 0`) o poner MariaDB en modo no estricto como el WAMP de upstream. Propuesta: el código, en un
+  sprint de corrección de bugs de upstream junto con los de la pregunta 2 del S03.
+- E2e del cliente: no se lanzaron en este sprint (no cambian paquetes; los smokes cubren el protocolo).
 - El login sigue escribiendo cada paquete por la consola (`Console.write`, nivel `INFO`), también
   las conexiones del healthcheck: unas 6 líneas cada 5 s. Es el comportamiento heredado; si
   molesta, bajar `org.starloco.locos.kernel.Console` a `WARN` en `logback.xml`.
