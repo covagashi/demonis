@@ -2,7 +2,9 @@
 """Resume el CSV de JaCoCo para las clases que reescribe S05 y lo compara con la línea base.
 
 Uso: coverage_summary.py coverage.csv coverage-baseline.tsv [--update]
-Sale con 1 si alguna fila baja más de 0,5 puntos respecto a la línea base.
+Sale con 1 si alguna fila baja más de 0,5 puntos respecto a la línea base. Si junto al CSV está el
+XML de JaCoCo, lista además los métodos de GameClient, Fight y Player con más líneas sin cubrir:
+es la lista de huecos que S05 tiene que cubrir antes de partir cada manejador.
 """
 import csv
 import sys
@@ -36,6 +38,22 @@ def load(csv_path):
     return {n: (c, c + m) for n, (c, m) in acc.items()}
 
 
+def worst_methods(xml_path, classes=("game/GameClient", "fight/Fight", "client/Player"), top=12):
+    import xml.etree.ElementTree as ET
+    tree = ET.parse(xml_path)
+    for cls in tree.iter("class"):
+        if cls.get("name") not in classes:
+            continue
+        rows = []
+        for m in cls.iter("method"):
+            for c in m.findall("counter"):
+                if c.get("type") == "LINE":
+                    rows.append((int(c.get("missed")), int(c.get("covered")), m.get("name")))
+        rows.sort(reverse=True)
+        print("\n%s: métodos con más líneas sin cubrir (sin cubrir/cubiertas)" % cls.get("name"))
+        print("  " + ", ".join("%s %d/%d" % (n, mi, co) for mi, co, n in rows[:top]))
+
+
 def main():
     cur = load(sys.argv[1])
     base_path = Path(sys.argv[2])
@@ -61,6 +79,9 @@ def main():
             out.append(f"{name}\t{100.0 * c / t if t else 0.0:.1f}\t{c}\t{t}")
         base_path.write_text("\n".join(out) + "\n", encoding="utf-8")
         print(f"línea base actualizada: {base_path}")
+    xml_path = Path(sys.argv[1]).with_name("coverage.xml")
+    if xml_path.exists():
+        worst_methods(xml_path)
     if worse:
         print("baja la cobertura en: " + ", ".join(worse))
         return 1

@@ -33,6 +33,11 @@ def main():
         return 0
 
     my_cell, groups, npcs = parse_gm_actors(gi, char_id=CHAR_ID)
+    if my_cell < 0:
+        # Con el game recién arrancado (o instrumentado) el GM puede llegar después de la espera.
+        g.send("GI")
+        gi += g.drain(4)
+        my_cell, groups, npcs = parse_gm_actors(gi, char_id=CHAR_ID)
     assert my_cell >= 0, "no own actor position in GM"
 
     map_file = MAP_FILE

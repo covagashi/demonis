@@ -17,6 +17,7 @@ helper `admin` de `dofus_proto.py`) y no dependen de la posición de Mully:
 | `demonis_fm_smoke.py` | Forjamagia moderna (`YFM`): Rune Fo sobre botas en el taller de cordomago del mapa 8731 |
 | `demonis_fight_end_smoke.py` | Combate contra dos Tofus generados: IA, muertes, `GE` con experiencia y botín |
 | `demonis_fight_lose_smoke.py` | Derrota a vida mínima: `GE` perdedor, pérdida de energía y reaparición |
+| `demonis_fight_team_smoke.py` | Ougi se une al combate de Mully (`GA903`, `Fight.joinFight`); `GE` con los dos ganadores |
 | `demonis_dungeon_smoke.py` | Sala 1 del Donjon des Tofus (8 Tofus) y paso a la sala 2 por la acción de fin de combate |
 
 `smoke_fight.py` tiene el bucle de combate común (Cra con Flecha Mágica), la salida de un combate

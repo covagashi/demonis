@@ -62,6 +62,7 @@ tasks.register('smokeCoverageReport', JavaExec) {
          '--classfiles', layout.buildDirectory.file('install/game/lib/game.jar').get().asFile.path,
          '--sourcefiles', file('src').path,
          '--csv', new File(out, 'coverage.csv').path,
+         '--xml', new File(out, 'coverage.xml').path,
          '--html', new File(out, 'html').path
     doFirst { out.mkdirs() }
 }

@@ -46,7 +46,7 @@ SQL
 fi
 
 pass=0; skip=0; fail=0; failed=()
-# Los siete últimos (S04b) se colocan solos con comandos de administración (TP, SPAWN, ITEM...) y
+# Los ocho últimos (S04b) se colocan solos con comandos de administración (TP, SPAWN, ITEM...) y
 # dejan a Mully vivo y con energía (smoke_fight.ensure_alive); no dependen de la posición.
 # npc corre dos veces: la primera suele ser un SKIP posicional; tras el combate (que se rinde al
 # final) el personaje reaparece en el mapa 7411, que sí tiene PNJ.
@@ -58,7 +58,8 @@ for t in demonis_smoke.py demonis_move_smoke.py demonis_npc_smoke.py \
          demonis_panels_smoke.py demonis_tutorial_smoke.py \
          demonis_exchange_edge_smoke.py demonis_switch_smoke.py demonis_hdv_smoke.py \
          demonis_bank_smoke.py demonis_mount_smoke.py demonis_job_smoke.py demonis_fm_smoke.py \
-         demonis_fight_end_smoke.py demonis_fight_lose_smoke.py demonis_dungeon_smoke.py; do
+         demonis_fight_end_smoke.py demonis_fight_lose_smoke.py demonis_fight_team_smoke.py \
+         demonis_dungeon_smoke.py; do
   echo "=== $t"
   out=$(python3 "$t" 2>&1 | tail -3)
   echo "$out"

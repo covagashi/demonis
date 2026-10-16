@@ -71,6 +71,8 @@ def main():
             return 0
 
         # GM mob-group entry: +cell;dir;starBonus;groupId;mobs;-3;...
+        # El mapa 4 tiene además grupos aleatorios y su orden en el GM cambia en cada arranque: se
+        # ataca el grupo adyacente (YAM solo arranca el combate a distancia <= 1).
         group_actor = None
         for p in gi:
             if not p.startswith("GM"):
@@ -79,7 +81,7 @@ def main():
                 if not part.startswith("+"):
                     continue
                 f = part[1:].split(";")
-                if len(f) > 5 and f[5] in ("-3",):
+                if len(f) > 5 and f[5] in ("-3",) and MAP4.dist(my_cell, int(f[0])) <= 1:
                     group_actor = int(f[3])
         print("group actor:", group_actor)
         if group_actor is None:
