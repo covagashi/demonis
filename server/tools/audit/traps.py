@@ -384,7 +384,7 @@ def main() -> int:
 
     out = ["# S02 T2: trampas del playbook\n",
            "Generado por `tools/audit/traps.py`; veredictos en `tools/audit/traps-verdicts.tsv`. "
-           f"Java de referencia: 1.8.60 (commit `{ac.JAVA_REF_COMMIT}`).\n",
+           f"Java de referencia: 1.8.102 (`{ac.JAVA_REF}`, desde el S07).\n",
            "| Comprobación | Hallazgos | Sin veredicto | Bloquea |", "| --- | --- | --- | --- |"]
     for c in ("split-regex", "caida", "return-lambda", "cast", "cierre", "split-vacios", "equals"):
         out.append(f"| {c} | {counts[c]} | {pending[c] if c in BLOCKING else '-'} | "

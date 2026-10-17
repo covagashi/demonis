@@ -127,7 +127,14 @@ object AutopilotManager {
             }
         }
 
-        val pool = if (outdoorCandidates.isEmpty()) safeCandidates else outdoorCandidates
+        var pool: MutableList<GameMap> = if (outdoorCandidates.isEmpty()) safeCandidates else outdoorCandidates
+        // Upstream 1.8.102 (AutopilotManager.java:145).
+        // Prefer the attested primary atlas surface, not its preconversion
+        // duplicate. No IDs, conditional actions or persisted locations change.
+        if (pool.stream().anyMatch { m -> feature.frigost.FrigostSurfaceIndex.isPrimary(m.getId().toInt()) }) {
+            pool = ArrayList(pool)
+            pool.removeIf { m -> !feature.frigost.FrigostSurfaceIndex.isPrimary(m.getId().toInt()) }
+        }
         if (pool.isEmpty()) {
             player.sendMessage("<b>Autopilot :</b> este destino no contiene ningún mapa compatible con la navegación segura.")
             return false
@@ -354,6 +361,8 @@ object AutopilotManager {
         val currentCell = player.getCurCell()!!.getId()
 
         session.pendingTransition = transition
+        // Upstream 1.8.102 (AutopilotManager.java:373).
+        MapPrefetch.hint(player, transition)
 
         if (currentCell == transition.sourceCell) {
             completeMovement(session)
@@ -497,6 +506,8 @@ object AutopilotManager {
 
     private fun removeSession(session: Session, notify: Boolean, reason: String?) {
         sessions.remove(session.player!!.getId())
+        // Upstream 1.8.102 (AutopilotManager.java:515).
+        MapPrefetch.cancel(session.player)
         session.player.setBlockMovement(false)
         if (notify && reason != null) {
             session.player.sendMessage("<b>Autopilot :</b> " + reason + ".")

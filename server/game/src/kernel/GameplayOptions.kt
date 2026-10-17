@@ -74,6 +74,26 @@ object GameplayOptions {
         return "true".equals((value?.trim() ?: "false"), ignoreCase = true)
     }
 
+    // Upstream 1.8.102 (GameplayOptions.java:72-91, sprint S07).
+    /** Weapon critical failures consume AP; ending the turn is opt-in. */
+    @JvmStatic
+    fun isWeaponCriticalFailureEndsTurn(): Boolean =
+        config().getProperty("gameplay.combat.weaponCriticalFailureEndsTurn", "false").trim().toBoolean()
+
+    /** Attente terminale IA seulement ; les délais d'action restent inchangés. */
+    @JvmStatic
+    fun getMonsterEndTurnDelayMillis(): Int =
+        Math.max(0, Math.min(5000, integer(config().getProperty("gameplay.combat.monsterEndTurnDelayMs"), 500)))
+
+    @JvmStatic
+    fun isMonsterTurnTraceEnabled(): Boolean =
+        config().getProperty("gameplay.combat.monsterTimingTrace", "false").trim().toBoolean()
+
+    /** Optional map hint only; disabling never disables native movement or Autopilot. */
+    @JvmStatic
+    fun isMapPrefetchEnabled(): Boolean =
+        config().getProperty("gameplay.navigation.mapPrefetchEnabled", "false").trim().toBoolean()
+
     private fun integer(value: String?, fallback: Int): Int {
         if (value == null) {
             return fallback

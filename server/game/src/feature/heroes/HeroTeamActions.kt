@@ -12,6 +12,7 @@ import java.util.*
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import client.teleport
+import client.isInPrison
 
 /** Explicit own-socket operations. A maestro capability AND the target's authenticated
  * socket are required; IP alone never grants authority. No durable action replay. */
@@ -49,6 +50,36 @@ object HeroTeamActions {
         if (p.getExchangeAction() != null || p.isAway() || p.getDoAction()) return "Personaje ocupado"
         if (p.isDead().toInt() != 0 || p.getCurMap() == null || p.getCurCell() == null) return "Personnage indisponible"
         return null
+    }
+
+    /** Explicit team regrouping only; generic cantTP/map rules remain unchanged.
+     * Dungeon/atlas geography is not a team restriction. Prison, events and
+     * Gladiatrool lifecycle remain protected, as do own-socket YHT grants.
+     * Upstream 1.8.102 (HeroTeamActions.java:37-54). */
+    @JvmStatic
+    fun travel(p: Player, master: Player): MutableMap<String, Any?> {
+        var problem = unavailable(p)
+        if (problem != null) return result(p, "refused", problem)
+        problem = unavailable(master)
+        if (problem != null) return result(p, "refused", "Maître : $problem")
+        if (p.getParty() == null || p.getParty() !== master.getParty()) return result(p, "refused", "Même groupe requis")
+        val pIp = p.getAccount()?.currentIp
+        val masterIp = master.getAccount()?.currentIp
+        if (pIp == null || masterIp == null || !pIp.equals(masterIp, ignoreCase = true)) return result(p, "refused", "Restriction native : adresses différentes")
+        if (p.isInPrison() || master.isInPrison() || (kernel.Config.INSTANCE.AUTO_EVENT && (event.EventManager.isInEvent(p) || event.EventManager.isInEvent(master))))
+            return result(p, "refused", "Regroupement interdit en prison ou pendant un événement")
+        val map = master.getCurMap()
+        val masterCell = master.getCurCell() ?: return result(p, "refused", "Destination non praticable")
+        val cell = masterCell.getId()
+        if (p.isGladiaRun() || master.isGladiaRun() || kernel.Constant.isInGladiatorDonjon(p.getCurMap().getId().toInt())
+                || kernel.Constant.isInGladiatorDonjon(map.getId().toInt()) || !feature.gladiatrool.GladiaRuntime.allowedTeleport(p, map.getId()))
+            return result(p, "refused", "Gladiatrool : utilisez le parcours de la partie")
+        val target = map.getCase(cell)
+        if (World.world.getMap(map.getId()) !== map || target == null || !target.isWalkable(false)) return result(p, "refused", "Destination non praticable")
+        if (p.getCurMap() === map) return result(p, "already", "Déjà sur la carte du maître")
+        p.teleport(map.getId(), cell)
+        val arrived = p.getCurMap() === map && p.getCurCell() === map.getCase(cell)
+        return result(p, if (arrived) "confirmed" else "uncertain", if (arrived) "Carte du maître rejointe (sans coût)" else "Téléportation non confirmée ; vérifier avant toute nouvelle action")
     }
 
     @JvmStatic
@@ -123,10 +154,8 @@ object HeroTeamActions {
                 if (old.getSlaves() != null) old.getSlaves().remove(p); @Suppress("NULL_FOR_NONNULL_TYPE") p.setSlaveLeader(null); return result(p, "confirmed", "Antiguo seguimiento interrumpido para este personaje seleccionado")
             }
             if ("travel" == action) {
-                if (p.getCurMap() === master.getCurMap()) return result(p, "already", "Ya en el mapa del maestro")
-                if (p.cantTP() || master.cantTP() || GameMap.IsInDj(master.getCurMap()) || master.getCurMap().isDungeon() || GameMap.IsInDj(p.getCurMap()) || p.getCurMap().isDungeon()) return result(p, "refused", "Teletransporte prohibido en estos mapas")
-                val map = master.getCurMap(); val cell = master.getCurCell()!!.getId(); if (map.getCase(cell) == null || !map.getCase(cell)!!.isWalkable(false)) return result(p, "refused", "Destination non praticable")
-                p.teleport(map.id, cell); return result(p, if (p.getCurMap() === map) "confirmed" else "uncertain", if (p.getCurMap() === map) "Mapa del maestro alcanzado (regla nativa .tp, sin coste)" else "Teletransporte no confirmado")
+                // Upstream 1.8.102 (HeroTeamActions.java:124).
+                return travel(p, master)
             }
             if (p.getCurMap() !== master.getCurMap()) return result(p, "refused", "Mismo mapa requerido para el seguimiento")
             if (master.getSlaveLeader() != null) return result(p, "refused", "El maestro previsto ya sigue a otro maestro")

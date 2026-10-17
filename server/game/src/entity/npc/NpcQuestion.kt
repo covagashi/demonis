@@ -253,9 +253,8 @@ class NpcQuestion(val id: Int, val anwsers: String, var args: String,
                                     certificat = Constant.getCertificatByDopeuls(mobId)
                                     if (certificat != -1) {
                                         if (player.hasItemTemplate(certificat, 1)) {
-                                            val date = player.getItemTemplate(certificat, 1)!!.txtStat[Constant.STATS_DATE]
-                                            val timeStamp = java.lang.Long.parseLong(date!!.javaSplit("#")[3])
-                                            if (System.currentTimeMillis() - timeStamp <= 86400000) {
+                                            // Upstream 1.8.102 (NpcQuestion.java:348).
+                                            if (Dopeul.isCertificateCooldownActive(player.getItemTemplate(certificat, 1), System.currentTimeMillis())) {
                                                 ok = false
                                             }
                                         }
@@ -269,13 +268,9 @@ class NpcQuestion(val id: Int, val anwsers: String, var args: String,
                                     certificat = Constant.getCertificatByDopeuls(mobId)
                                     if (certificat != -1) {
                                         if (player.hasItemTemplate(certificat, 1)) {
-                                            val date = player.getItemTemplate(certificat, 1)!!.txtStat[Constant.STATS_DATE]
-                                            try {
-                                                val timeStamp = java.lang.Long.parseLong(date!!.javaSplit("#")[3])
-                                                if (System.currentTimeMillis() - timeStamp <= 86400000) {
-                                                    ok = false
-                                                }
-                                            } catch (ignored: Exception) {
+                                            // Upstream 1.8.102 (NpcQuestion.java:365).
+                                            if (Dopeul.isCertificateCooldownActive(player.getItemTemplate(certificat, 1), System.currentTimeMillis())) {
+                                                ok = false
                                             }
                                         }
                                     }
@@ -391,7 +386,11 @@ class NpcQuestion(val id: Int, val anwsers: String, var args: String,
         }
 
         if (player.getItemTemplate(10207) != null) {
-            for (i in player.getItemTemplate(10207)!!.txtStat.values.toString().javaSplit(",")) {
+            // Upstream 1.8.102 (NpcQuestion.java:481-483): read only remaining dungeon rights, not
+            // Collection.toString brackets or the timestamp.
+            val remainingKeys = player.getItemTemplate(10207)?.txtStat?.get(Constant.STATS_NAME_DJ)
+            for (i in (remainingKeys ?: "").javaSplit(",")) {
+                if (i.trim().isEmpty()) continue
                 val map = player.curMap ?: continue
 
                 val npc = map.getNpc((player.exchangeAction!!.value as Int)) ?: continue

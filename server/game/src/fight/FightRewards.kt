@@ -274,18 +274,19 @@ fun Fight.getGE(win: Int): String {
                     try {
                         val f = this.getCapturer().get(Formulas.getRandomValue(0, this.getCapturer().size - 1)) // Récupére un captureur al azar en la lista
                         if(f != null && f.getPlayer() != null) {
-                            if(f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_ARME) == null || !(f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().getType() == Constant.ITEM_TYPE_PIERRE_AME)) {
+                            // Upstream 1.8.102 (Fight.java:5491-5500): la piedra va en su casilla dedicada.
+                            if(!feature.inventory.SoulStoneSlot.emptyStone(f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_PIERRE_AME))) {
                                 this.getCapturer().remove(f)
                                 continue
                             }
-                            val playerSoulStone = Formulas.decompPierreAme(f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_ARME)!!) // Récupére los stats de la piedra équippé
+                            val playerSoulStone = Formulas.decompPierreAme(f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_PIERRE_AME)) // Stats natives de la pierre dédiée.
 
                             if (playerSoulStone.second < maxLvl) {// Si la piedra es demasiado débil
                                 this.getCapturer().remove(f)
                                 continue
                             }
                             if (Formulas.getRandomValue(1, 100) <= Formulas.totalCaptChance(playerSoulStone.first, f.getPlayer()!!)) {// Si el jugador obtiens la capture Quita la piedra vacío al personaje y lui envía este cambio
-                                val emptySoulStone = f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getGuid()
+                                val emptySoulStone = f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_PIERRE_AME)!!.getGuid()
                                 f.getPlayer()!!.deleteItem(emptySoulStone)
                                 SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(f.getPlayer()!!, emptySoulStone)
                                 this.setCaptWinner(f.getId())
@@ -710,6 +711,10 @@ fun Fight.getGE(win: Int): String {
         /** Fin New Bonuses **/
 
         /** Winners **/
+        // Upstream 1.8.102 (Fight.java:5954-5956): prospección del grupo para el bouclier runique.
+        var runicGroupProspecting = 0
+        for (runicFighter in winners) if (runicFighter != null && runicFighter.getPlayer() != null && !runicFighter.isInvocation() && !runicFighter.isDouble())
+            runicGroupProspecting = Math.min(Int.MAX_VALUE.toLong(), runicGroupProspecting.toLong() + Math.max(0, runicFighter.getPros())).toInt()
         for (i in winners) {
             if(i.isInvocation() && i.getMob() != null && i.getMob()!!.template.getId() != 285)
                 continue
@@ -826,6 +831,10 @@ fun Fight.getGE(win: Int): String {
                     Collections.shuffle(temporary3)
                     val conquestFactor = World.world.getConquestBonusNew(player)
                     for (drop in temporary3) {
+                        // Upstream 1.8.102 (Fight.java:6082-6084).
+                        if (feature.runeshield.RuneShieldSystem.isRuneShield(drop.getObjectId())
+                                && (!feature.runeshield.RuneShieldSystem.config().enabled || !feature.runeshield.RuneShieldSystem.config().dropEnabled
+                                || this.getType() != Constant.FIGHT_TYPE_PVM || runicGroupProspecting < Math.max(drop.getCeil(), feature.runeshield.RuneShieldSystem.config().dropMinProspecting))) continue
                         var prospecting = i.getPros() / 100.0
                         if (prospecting < 1) prospecting = 1.0
                         val jet = java.lang.Double.parseDouble(formatter.format(Math.random() * 100).replace(',', '.'))
@@ -856,7 +865,7 @@ fun Fight.getGE(win: Int): String {
                             if (objectTemplate == null)
                                 continue
                             if(fightdifficulty == 4){
-                                if(objectTemplate.getType() != Constant.ITEM_TYPE_DOFUS && objectTemplate.getType() != Constant.ITEM_TYPE_FAMILIER && objectTemplate.getId() != 12780 && objectTemplate.getId() != 12885 && objectTemplate.getType() != Constant.ITEM_TYPE_RUNE_FORGEMAGIE  )
+                                if(!feature.runeshield.RuneShieldSystem.isRuneShield(objectTemplate) && objectTemplate.getType() != Constant.ITEM_TYPE_DOFUS && objectTemplate.getType() != Constant.ITEM_TYPE_FAMILIER && objectTemplate.getId() != 12780 && objectTemplate.getId() != 12885 && objectTemplate.getType() != Constant.ITEM_TYPE_RUNE_FORGEMAGIE  )
                                     continue
                             }
 
@@ -1006,6 +1015,11 @@ fun Fight.getGE(win: Int): String {
                     }
                     nativeWon.putAll(objectsWon)
                     SmartLootEngine.apply(objectsWon, i, loosers, totalProspecting)
+                    // Upstream 1.8.102 (Fight.java:6280-6283): native eligibility only; SmartLoot cannot
+                    // originate or duplicate shields.
+                    val runicNative = nativeWon.getOrDefault(feature.runeshield.RuneShieldConfig.TEMPLATE_ID, 0)
+                    if (runicNative == 0) objectsWon.remove(feature.runeshield.RuneShieldConfig.TEMPLATE_ID)
+                    else objectsWon[feature.runeshield.RuneShieldConfig.TEMPLATE_ID] = runicNative
                     /** Drop Cazador **/
                     if (player != null) {
                         val temporary: ArrayList<Drop> = ArrayList(dropsMeats)
@@ -1087,7 +1101,7 @@ fun Fight.getGE(win: Int): String {
                         }
 
                         val rarityDrop =this.getType()==Constant.FIGHT_TYPE_PVM && feature.rarity.ItemRarity.eligible(objectTemplate)
-                        if(!rarityDrop){if (drops.length > 0) drops += ",";drops += objectTemplate.getId().toString() + "~" + entry.value;}
+                        if(!rarityDrop && !feature.runeshield.RuneShieldSystem.isRuneShield(objectTemplate)){if (drops.length > 0) drops += ",";drops += objectTemplate.getId().toString() + "~" + entry.value;}
                         //target.sendMessage(drops)
                         try{
 
@@ -1109,6 +1123,18 @@ fun Fight.getGE(win: Int): String {
                             player.setMascotte(entry.key)
                         } else {
 
+                            // Upstream 1.8.102 (Fight.java:6397-6405).
+                            if (feature.runeshield.RuneShieldSystem.isRuneShield(objectTemplate)) {
+                                if (this.getType() != Constant.FIGHT_TYPE_PVM || !feature.runeshield.RuneShieldSystem.config().enabled || !feature.runeshield.RuneShieldSystem.config().dropEnabled) continue
+                                val runicQuantity = nativeWon.getOrDefault(entry.key, 0)
+                                for (unit in 0 until runicQuantity) {
+                                    val awarded = feature.runeshield.RuneShieldSystem.createDrop(objectTemplate)
+                                    if (target?.addObjet(awarded, true) == true) World.world.addGameObject(awarded, true)
+                                    if (drops.length > 0) drops += ","
+                                    drops += objectTemplate.getId().toString() + "~1"
+                                }
+                                continue
+                            }
                             if(rarityDrop){
                                 val nativeQuantity =nativeWon.getOrDefault(entry.key,0)
                                 for (unit in 0 until entry.value){

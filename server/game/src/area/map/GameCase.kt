@@ -54,6 +54,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
     var id: Int = id
     private var walkable: Boolean = true
     private var loS: Boolean = true
+    // Upstream 1.8.102 (GameCase.java:41).
+    private var modernFightWalkable: Boolean? = null
 
     private var _players: ArrayList<Player>? = null
     @get:JvmName("getPlayersProp")
@@ -102,7 +104,8 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
         this.activate = activate
         if (objId != -1)
             this.`object` = InteractiveObject(objId, map, this)
-        val ancho: Byte = map.getH()
+        // Upstream 1.8.102 (GameCase.java:72).
+        val ancho: Byte = if (ModernTerrainCells.admits(map)) map.getW() else map.getH()
         val _loc5: Int = Math.floor((this.id / (ancho * 2 - 1)).toDouble()).toInt()
         val _loc6: Int = this.id - _loc5 * (ancho * 2 - 1)
         val _loc7: Int = _loc6 % ancho
@@ -121,6 +124,13 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
         }
         val b: Int = level - 7
       height = a + b
+        // Upstream 1.8.102 (GameCase.java:91).
+        val terrain = ModernTerrainCells.cell(map, id)
+        if (terrain != null) {
+            modernFightWalkable = terrain.fight
+            this.walkable = if (map.isModernTerrainFightCopy()) terrain.fight else terrain.roleplay
+            this.height = terrain.floor * 27f / 860f
+        }
     }
 
 
@@ -142,6 +152,10 @@ open class GameCase(map: GameMap, id: Int, walkable: Boolean, loS: Boolean, leve
     }
 
     fun isWalkable(useObject: Boolean, inFight: Boolean, targetCell: Int): Boolean {
+        // Upstream 1.8.102 (GameCase.java:118).
+        val modernFight = modernFightWalkable
+        if (inFight && modernFight != null && !modernFight) return false
+        if (inFight && modernFight != null && this.`object` == null) return modernFight
         if(this.`object` != null && useObject) {
             if((inFight || this.getId() != targetCell) && this.`object`!!.template != null) {
                 when (this.`object`!!.template!!.id) {

@@ -15,7 +15,63 @@ private val log = LoggerFactory.getLogger("database.statics.data.ObjectData")
 
 class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSource) {
 
+    // Upstream 1.8.102 (ObjectData.java:16-29): transacciones del bouclier runique.
+    fun commitRuneShieldSkin(operation: java.util.UUID, shield: feature.runeshield.RuneShieldTransaction.Row, state: String): feature.runeshield.RuneShieldTransaction.Outcome {
+        QuestPersistenceFence.assertExclusive()
+        return feature.runeshield.RuneShieldTransaction.commitSkin(dataSource, operation, shield, state)
+    }
+
+    /** Caller owns player/account monitors and exclusive persistence fence. */
+    fun commitRuneShield(request: feature.runeshield.RuneShieldTransaction.Request): feature.runeshield.RuneShieldTransaction.Outcome {
+        QuestPersistenceFence.assertExclusive()
+        return feature.runeshield.RuneShieldTransaction.commit(dataSource, request)
+    }
+
+    @Throws(SQLException::class)
+    private fun hydrateRunic(row: java.sql.ResultSet, `object`: GameObject?) {
+        if (`object` == null) throw SQLException("Unknown object template during hydration")
+        `object`.setRuneShieldState(row.getString("rune_shield_state"))
+    }
+
+    /** Migration ciblée : seule la position change. -1 = issue SQL inconnue, jamais réessayée.
+     * Upstream 1.8.102 (ObjectData.java:32-54). */
+    fun migrateSoulPosition(`object`: GameObject?, destination: Int): Int {
+        QuestPersistenceFence.assertExclusive()
+        if (`object` == null || `object`.getPosition() != 1 || `object`.getTemplate().getType() != 83
+                || (destination != 17 && destination != -1)
+                || !QuestPersistenceFence.objectAllowed(`object`.getGuid(), `object`)) return 0
+        val query = "UPDATE `world.entity.objects` SET `position`=? WHERE `id`=? AND `position`=1 AND `template`=? AND `quantity`=?"
+        try {
+            dataSource.connection.use { conn ->
+                conn.prepareStatement(query).use { p ->
+                    if (!conn.autoCommit) return 0 // Aucun commit implicite sur une connexion transactionnelle.
+                    p.setInt(1, destination); p.setLong(2, `object`.getGuid()); p.setInt(3, `object`.getTemplate().getId()); p.setInt(4, `object`.getQuantity())
+                    if (p.executeUpdate() != 1) return 0
+                    return 1
+                }
+            }
+        } catch (uncertain: SQLException) {
+            // Une réponse perdue ne prouve pas l'absence d'écriture. Relecture exacte, sans nouveau UPDATE.
+            try {
+                dataSource.connection.use { conn ->
+                    conn.prepareStatement("SELECT `position`,`template`,`quantity` FROM `world.entity.objects` WHERE `id`=?").use { p ->
+                        p.setLong(1, `object`.getGuid())
+                        p.executeQuery().use { r ->
+                            if (r.next() && r.getInt("template") == `object`.getTemplate().getId() && r.getInt("quantity") == `object`.getQuantity()) {
+                                val actual = r.getInt("position")
+                                if (actual == destination) return 1
+                                if (actual == 1) return 0
+                            }
+                        }
+                    }
+                }
+            } catch (unavailable: SQLException) { /* Pas d'écriture compensatoire après résultat inconnu. */ }
+            return -1
+        }
+    }
+
     fun load() {
+        feature.runeshield.RuneShieldSystem.config() // Fail closed at startup, not on the first owned item/drop.
         val query = "SELECT * FROM `world.entity.objects`;"
         try {
             getData(query).use { result ->
@@ -31,7 +87,10 @@ class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSo
                         val rarity = RS.getInt("rarity")
                         val mimibiote = RS.getInt("mimibiote")
                         if (quantity == 0) continue
-                        World.world.addGameObjectInWorld(World.world.newObjet(id, template, quantity, position, stats, puit, rarity, mimibiote)!!)
+                        // Upstream 1.8.102 (ObjectData.java:77-79).
+                        val loaded = World.world.newObjet(id, template, quantity, position, stats, puit, rarity, mimibiote)
+                        hydrateRunic(RS, loaded)
+                        World.world.addGameObjectInWorld(loaded!!)
                     }
                 }
             }
@@ -57,7 +116,10 @@ class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSo
                         val rarity = RS.getInt("rarity")
                         val mimibiote = RS.getInt("mimibiote")
                         if (quantity == 0) continue
-                        World.world.addGameObjectInWorld(World.world.newObjet(id, template, quantity, position, stats, puit, rarity, mimibiote)!!)
+                        // Upstream 1.8.102 (ObjectData.java:77-79).
+                        val loaded = World.world.newObjet(id, template, quantity, position, stats, puit, rarity, mimibiote)
+                        hydrateRunic(RS, loaded)
+                        World.world.addGameObjectInWorld(loaded!!)
                     }
                 }
             }
@@ -74,7 +136,7 @@ class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSo
             if (`object` == null || `object`.template == null)
                 return false
 
-            val query = "UPDATE `world.entity.objects` SET `template` = ?, `quantity` = ?, `position` = ?, `puit` = ?, `rarity` = ?, `mimibiote` = ?, `stats` = ? WHERE `id` = ?;"
+            val query = "UPDATE `world.entity.objects` SET `template` = ?, `quantity` = ?, `position` = ?, `puit` = ?, `rarity` = ?, `mimibiote` = ?, `stats` = ?, `rune_shield_state` = ? WHERE `id` = ?;"
             try {
                 dataSource.connection.use { conn ->
                     conn.prepareStatement(query).use { p ->
@@ -85,7 +147,8 @@ class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSo
                         p.setInt(5, `object`.rarity)
                         p.setInt(6, `object`.mimibiote)
                         p.setString(7, `object`.parseToSave())
-                        p.setLong(8, `object`.guid)
+                        p.setString(8, `object`.getRuneShieldState())
+                        p.setLong(9, `object`.guid)
                         executeUpdate(p)
                         return true
                     }
@@ -142,7 +205,7 @@ class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSo
                     log.info("Extrañamente en un caso de objeto sobrescrito por uno nuevo" + `object`.guid)
                     `object`.setId()
                 }
-                val query = "INSERT INTO `world.entity.objects`(`id`, `template`, `quantity`, `position`, `stats`, `puit`, `rarity`, `mimibiote`) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+                val query = "INSERT INTO `world.entity.objects`(`id`, `template`, `quantity`, `position`, `stats`, `puit`, `rarity`, `mimibiote`, `rune_shield_state`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
                 var attempts = 0
                 while (attempts < 5) {
                     attempts++
@@ -157,6 +220,7 @@ class ObjectData(dataSource: HikariDataSource) : AbstractDAO<GameObject?>(dataSo
                                 p.setInt(6, `object`.puit)
                                 p.setInt(7, `object`.rarity)
                                 p.setInt(8, `object`.mimibiote)
+                                p.setString(9, `object`.getRuneShieldState())
                                 executeUpdate(p)
                             }
                         }

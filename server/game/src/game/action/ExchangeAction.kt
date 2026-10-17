@@ -33,5 +33,7 @@ class ExchangeAction<T>(val type: Byte, val value: T) {
         const val TRADING_WITH_BOUTIQUE: Byte = 24
         const val TRADING_WITH_NPC_SELL_STUFF: Byte = 25
         const val TRADING_WITH_NPC_BREAK: Byte = 26
+        // Upstream 1.8.102 (ExchangeAction.java:14).
+        const val RUNE_SHIELD_FEEDING: Byte = 27
     }
 }

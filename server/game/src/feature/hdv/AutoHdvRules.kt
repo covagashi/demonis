@@ -80,6 +80,7 @@ object AutoHdvRules {
 
     @JvmStatic
     fun rejection(t: ObjectTemplate?): String? {
+        if (feature.runeshield.RuneShieldSystem.isRuneShield(t)) return "RUNESHIELD_CONTROLLED_ISSUANCE_ONLY" // Upstream 1.8.102 (AutoHdvRules.java:65).
         if (t == null) return "NO_TEMPLATE"
         if (internal(t.getId(), t.getName(), t.getStrTemplate(), t.getConditions())) return "INTERNAL_OR_BOUND"
         if (catalog.get(t.getId()) != t.getType().toString() + ":" + t.getLevel()) return "CLIENT_INCOMPATIBLE"

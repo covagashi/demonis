@@ -12,6 +12,8 @@ import area.map.GameMap;
 import client.Player;
 import fight.Fight;
 import fight.Fighter;
+// Upstream 1.8.102 (Formulas.java:10).
+import fight.preview.CombatPreview
 import feature.modernclass.ModernClassEffectRegistry;
 import fight.spells.Effect;
 import fight.spells.EffectConstant;
@@ -785,8 +787,24 @@ class Formulas {
         fun calculFinalDommagee(fight: Fight, caster: Fighter,
                                 target: Fighter, statID: Int, jet: Int, isHeal: Boolean, isCaC: Boolean,
                                 spellid: Int): Int {
+            // Upstream 1.8.102 (Formulas.java:766).
+            return calculateDamage(fight, caster, target, statID, jet, isHeal, isCaC, spellid, true)
+        }
+
+        // Upstream 1.8.102 (Formulas.java:770).
+        /** Same arithmetic as execution. Caller must reject conditional/reaction contexts first. */
+        @JvmStatic
+        fun previewDamage(fight: Fight, caster: Fighter, target: Fighter, element: Int, jet: Int, spellid: Int): Int {
+            require(CombatPreview.safeTarget(caster, target, spellid)) { "Conditional damage context" }
+            return calculateDamage(fight, caster, target, element, jet, false, false, spellid, false)
+        }
+
+        // Upstream 1.8.102 (Formulas.java:776).
+        private fun calculateDamage(fight: Fight, caster: Fighter, target: Fighter, statID: Int, jet: Int,
+                                    isHeal: Boolean, isCaC: Boolean, spellid: Int, commit: Boolean): Int {
             var jet = jet
-            if (feature.frigost.quests.QuestAllies.preventDamage(fight, caster, target, statID, jet, isHeal)) return 0
+            // Upstream 1.8.102 (Formulas.java:778).
+            if (commit && feature.frigost.quests.QuestAllies.preventDamage(fight, caster, target, statID, jet, isHeal)) return 0
 
             // if (target.hasBuff(788) && target.getBuff(788).getValue() == 101)
 
@@ -968,7 +986,8 @@ class Formulas {
             }
 
             //Venenos
-            if (spellid != -1) {
+            // Upstream 1.8.102 (Formulas.java:950).
+            if (commit && spellid != -1) {
                 when (spellid) {
 
                     66 -> {
@@ -1022,7 +1041,8 @@ class Formulas {
             }
 
             //Devuelve
-            if (caster.getId() != target.getId()) {
+            // Upstream 1.8.102 (Formulas.java:1005).
+            if (commit && caster.getId() != target.getId()) {
                 var renvoie = feature.frigost.quests.QuestCombats.reflection(target, target.getTotalStatsLessBuff().getEffect(EffectConstant.STATS_RETDOM))
                 if (renvoie > 0 && !isHeal) {
                     if (renvoie > num)
@@ -1054,7 +1074,8 @@ class Formulas {
             val armor = getArmorResist(target, statID)
             if (!isHeal)
                 num -= armor
-            if (!isHeal)
+            // Upstream 1.8.102 (Formulas.java:1037).
+            if (commit && !isHeal)
                 if (armor > 0)
                     SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(fight, 7, 105, caster.getId().toString() +
                             "", target.getId().toString() + "," + armor)
@@ -1078,9 +1099,11 @@ class Formulas {
                 }
             }
 
-            if (!isHeal && feature.frigost.quests.QuestCompanionSupport.hasIncomingBuff(target)) num = feature.frigost.quests.QuestCompanionSupport.incomingDamage(fight, target, num.toInt()).toFloat()
+            // Upstream 1.8.102 (Formulas.java:1061).
+            if (commit && !isHeal && feature.frigost.quests.QuestCompanionSupport.hasIncomingBuff(target)) num = feature.frigost.quests.QuestCompanionSupport.incomingDamage(fight, target, num.toInt()).toFloat()
             //Pérdida de 10% de PDV MÁX por puntos de degat 10 PDV = 1PDV máx en menos
-            if (target.getPlayer() != null) {
+            // Upstream 1.8.102 (Formulas.java:1063).
+            if (commit && target.getPlayer() != null) {
                 var addFixEro = 0
                 if (target.hasBuff(EffectConstant.EFFECTID_EROSION)) {
                     for (ero in target.getBuffsByEffectID(EffectConstant.EFFECTID_EROSION)) {
@@ -1349,14 +1372,17 @@ class Formulas {
         }
 
         @JvmStatic
-        fun decompPierreAme(toDecomp: GameObject): Couple<Int, Int> {
-            val toReturn: Couple<Int, Int>
-            val stats = toDecomp.parseStatsString().javaSplit("#")
-            val lvlMax = stats[3].toInt(16)
-            val chance = stats[1].toInt(16)
-            toReturn = Couple(chance, lvlMax)
-
-            return toReturn
+        // Upstream 1.8.102 (Formulas.java:1334-1344): busca el efecto 705 en vez de leer posiciones fijas.
+        fun decompPierreAme(toDecomp: GameObject?): Couple<Int, Int> {
+            if (toDecomp == null) return Couple(0, 0)
+            for (effect in toDecomp.parseStatsString().javaSplit(",")) {
+                val stats = effect.split("#")
+                try {
+                    if (stats.size >= 4 && stats[0].toInt(16) == 705)
+                        return Couple(stats[1].toInt(16), stats[3].toInt(16))
+                } catch (malformed: NumberFormatException) { /* No invented capture chance. */ }
+            }
+            return Couple(0, 0)
         }
 
         // TODO : gestión nula habría que usado el boost 750 en el hechizo plutot que el nivel del hechizo.

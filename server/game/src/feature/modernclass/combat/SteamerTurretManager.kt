@@ -141,6 +141,9 @@ class SteamerTurretManager private constructor() {
         }
     }
 
+    // Upstream 1.8.102 (SteamerTurretManager.java:58).
+    fun hasPreviewContext(fight: Fight?): Boolean = STATES.containsKey(fight)
+
     fun spawn(fight: Fight, owner: Fighter?, cell: GameCase, businessType: String?, name: String, gfxId: Int): Fighter? {
         if (owner == null) return null
         return spawn(fight, owner, cell, businessType, name, gfxId, resolvePortalGrade(

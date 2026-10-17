@@ -396,7 +396,7 @@ fun Player.verifEquiped() {
     val arme = this.getObjetByPos(Constant.ITEM_POS_ARME)
     val bouclier = this.getObjetByPos(Constant.ITEM_POS_BOUCLIER)
     if (arme != null) {
-        if (arme.getTemplate().isTwoHanded() && bouclier != null && !(ArrayUtils.contains(Constant.SHIELD_HANDLING_EXCEPTIONS ,bouclier.getTemplate().getId()) ) ) {
+        if (arme.getTemplate().isTwoHanded() && bouclier != null && !feature.runeshield.RuneShieldSystem.permitsTwoHanded(bouclier.getTemplate().getId())) {
             this.unequipedObjet(arme)
             SocketManager.GAME_SEND_Im_PACKET(this, "119|44")
         }

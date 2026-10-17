@@ -154,12 +154,16 @@ fun Fight.tryCaC(perso: Player, cellID: Int) {
         val isEc = arme.getTemplate().getTauxEC() != 0 && Formulas.getRandomValue(1, arme.getTemplate().getTauxEC()) == arme.getTemplate().getTauxEC()
         if (isEc) {
             SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 7, 305, perso.getId().toString() + "", "") // Fallo Critique Cac
+            // Upstream 1.8.102 (Fight.java:3154-3161): el fallo crítico gasta los PA siempre y solo
+            // acaba el turno si gameplay.combat.weaponCriticalFailureEndsTurn está activo.
+            setCurFighterPa(getCurFighterPa()-PACost)
             if(perso.isGladiaRun()) {
-                setCurFighterPa(getCurFighterPa()-PACost);this.curFighterUsedPa+=PACost
-                SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this,7,102,perso.getId().toString()+"",perso.getId().toString()+",-"+PACost)
+                this.curFighterUsedPa+=PACost
             }
+            SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this,7,102,perso.getId().toString()+"",perso.getId().toString()+",-"+PACost)
             feature.gladiatrool.GladiaFightRules.action(this,caster,null,false,true)
-            TimerWaiter.addNext({ this.endTurn(false, current) }, 200, TimeUnit.MILLISECONDS)
+            if (kernel.GameplayOptions.isWeaponCriticalFailureEndsTurn())
+                TimerWaiter.addNext({ this.endTurn(false, current) }, 200, TimeUnit.MILLISECONDS)
         } else {
             SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 7, 303, perso.getId().toString().toString() + "", cellID.toString() + "")
             val isCC = caster.testIfCC(arme.getTemplate().getTauxCC())

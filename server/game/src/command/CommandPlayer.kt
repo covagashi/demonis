@@ -70,6 +70,8 @@ class CommandPlayer {
 
         @JvmStatic
         fun analyse(player: Player, msg: String): Boolean {
+            if (feature.frigost.FrigostExploration.command(player, msg)) return true // Upstream 1.8.102 (CommandPlayer.java:54).
+            if (feature.runeshield.RuneShieldSystem.command(player, msg)) return true // Upstream 1.8.102 (CommandPlayer.java:55).
             if (".fouiller".equals(msg.trim(), ignoreCase = true)) {
                 feature.frigost.quests.FrigostQuestRuntime.search(player)
                 return true
@@ -998,35 +1000,14 @@ class CommandPlayer {
                     }
                     if (player.getParty() != null) {
                         val Players = player.getParty()!!.getPlayers()
-                        if (player.cantTP()) {
-                            SocketManager.GAME_SEND_MESSAGE(player, "<b>(Error)</b> No puedes teletransportar a tu equipo a este mapa")
-                            return true
-                        }
-                        if (GameMap.IsInDj(player.getCurMap()) || player.getCurMap().isDungeon()) {
-                            SocketManager.GAME_SEND_MESSAGE(player, "<b>(Error)</b> No puedes teletransportar a tu equipo a este mapa")
-                            return true
-                        }
-
+                        // Upstream 1.8.102 (CommandPlayer.java:1062-1068): las reglas del reagrupamiento
+                        // están en HeroTeamActions.travel, compartidas con el panel de héroes.
                         for (groupPlayer in Players) {
-                            if (groupPlayer.getName() == player.getName()) {
-                            } else if (groupPlayer.getFight() != null) {
-                                SocketManager.GAME_SEND_MESSAGE(player, "<b>(Error)</b> Comando no utilizable por personajes en combate")
-                                return true
-                            } else {
-                                val mappid = player.getCurMap().getId()
-                                val cellid = player.getCurCell()!!.getId()
-                                if (player.getAccount().currentIp.toString().equals(groupPlayer.getAccount().currentIp.toString(), ignoreCase = true)) {
-                                    //SocketManager.GAME_SEND_MESSAGE(player, message2);
-                                    if (groupPlayer.cantTP()) {
-                                        SocketManager.GAME_SEND_MESSAGE(player, "<b>(Warning) " + groupPlayer.getName() + " no puede ser teletransportado al mapa actual")
-                                        return true
-                                    }
-                                    groupPlayer.teleport(mappid, cellid)
-                                    SocketManager.GAME_SEND_MESSAGE(player, "<b>(Information) " + groupPlayer.getName() + " </b> ha sido teletransportado a ti !")
-                                } else {
-                                    SocketManager.GAME_SEND_MESSAGE(player, "<b>(Warning) " + groupPlayer.getName() + " </b> no tiene la misma IP !")
-                                }
-                            }
+                            if (groupPlayer === player) continue
+                            val reply = feature.heroes.HeroTeamActions.travel(groupPlayer, player)
+                            SocketManager.GAME_SEND_MESSAGE(player, groupPlayer.getName() + " : " + reply["message"])
+                            // An uncertain result is never followed by another implicit action.
+                            if ("uncertain" == reply["status"]) return true
                         }
                     } else {
                         SocketManager.GAME_SEND_MESSAGE(player, "<b>(Error)</b> Comando no utilizable sin grupo")

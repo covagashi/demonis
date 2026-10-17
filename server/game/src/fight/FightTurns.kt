@@ -97,6 +97,12 @@ fun Fight.startTurn() {
         if (getCurPlayer() >= this.getOrderPlayingSize())
             setCurPlayer(0)
         val current = this.getFighterByOrdreJeu()
+
+        // Upstream 1.8.102 (Fight.java:2086-2087).
+        if (current != null)
+            monsterTurnTrace.nextActor(getId(), current.getId(), current.getMob() != null,
+                    GameplayOptions.isMonsterTurnTraceEnabled())
+
         for (torebuf in this.getFighters(3)) {
             if (torebuf.toRebuff) {
                 torebuf.rebuff()
@@ -237,6 +243,7 @@ fun Fight.endTurn(onAction: Boolean, f: Fighter) {
             val current = this.getFighterByOrdreJeu()
             if (current != null) {
                 if (f == current) {
+                    monsterTurnTrace.endRequested()
                     this.endTurn(onAction)
                 }
                 else{

@@ -99,6 +99,17 @@ object WorldNavigation {
         return if (transitions == null) Collections.emptyList() else Collections.unmodifiableList(transitions)
     }
 
+    // Upstream 1.8.102 (WorldNavigation.java:118).
+    /** Sortie unique et inconditionnelle relue ; ne vaut pas autorisation de déplacement. */
+    fun previewTransition(map: GameMap?, cellId: Int): Transition? {
+        if (map == null) return null
+        val cell = map.getCase(cellId) ?: return null
+        val actions = cell.getOnCellStop()
+        // Native ordinary cells have a null list, not an initialized empty list.
+        if (actions == null || actions.size != 1) return null
+        return parseTransition(map, cell, actions[0])
+    }
+
     fun findRoute(sourceMap: Short, sourceCell: Int, destinationMap: Short, maxMapChanges: Int): List<Transition> {
         return findRouteToAny(
             sourceMap,

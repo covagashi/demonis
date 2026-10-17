@@ -215,3 +215,14 @@ línea aquí con contexto.
   recrear el contenedor de cobertura. Desde ahora `run_all_demonis.sh` guarda el log del game en
   `server/build/smoke-logs/`; si vuelve a pasar, buscar `Start closing server : <motivo>` (una
   parada interna); si no está, fue una señal desde fuera (`docker stop`/`restart` o un `kill`), que solo deja el guardado en el log.
+
+## Contrato del cliente con el game 1.8.102 (sprint S07 del servidor, 17-oct-2026)
+
+- **`YSS1` antes de `GC`:** desde la 1.8.102 el game rechaza la entrada al juego (`GC`) si el cliente
+  no anunció antes `YSS1` (casilla dedicada de piedra de alma, posición 17). El cliente de upstream lo
+  envía; el cliente TS tiene que enviarlo tras la selección de personaje (`AS`) y mostrar la casilla 17.
+  Los smokes del servidor ya lo hacen (`server/tools/smoke/dofus_proto.py`).
+- **Paquetes nuevos del game:** `YRC1|<modo de color>|<activo>` al entrar (bouclier runique),
+  `~RUI1:...` como séptimo campo opcional de los objetos del bouclier, `~82~1~RSV2:<n>` en el `GM` del
+  escudo, y las peticiones del cliente `YPV|` (previsualización de combate), `YCF|` (fabricación desde el
+  banco) y `YMP|` (precarga de mapa).

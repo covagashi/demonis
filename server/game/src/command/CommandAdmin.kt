@@ -2196,7 +2196,14 @@ class CommandAdmin(player: Player) : AdminUser(player) {
             }
             if (qua < 1)
                 qua = 1
-            var obj = t.createNewItem(qua, useMax,rarity)
+            // Upstream 1.8.102 (CommandAdmin.java:2237-2241).
+            var obj: GameObject?
+            try {
+                obj = if (feature.runeshield.RuneShieldSystem.isRuneShield(t))
+                    feature.runeshield.RuneShieldSystem.createStaff(t, this.getPlayer(), qua, rarity)
+                else t.createNewItem(qua, useMax, rarity)
+            } catch (runicInvalid: IllegalArgumentException) { this.sendMessage(runicInvalid.message ?: ""); return
+            } catch (runicInvalid: IllegalStateException) { this.sendMessage(runicInvalid.message ?: ""); return }
             if(t.getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
                 //obj.setMountStats(this!!.player, null)
                 var mount = Mount(Constant.getMountColorByParchoTemplate(obj!!.getTemplate().getId()), this.getPlayer().getId(), false)

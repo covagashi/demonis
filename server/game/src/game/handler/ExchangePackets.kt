@@ -585,6 +585,12 @@ class ExchangePackets(private val client: GameClient) {
         if(player.getExchangeAction() == null) return
         val exchangeAction = player.getExchangeAction()
         val value = exchangeAction.value
+
+        // Upstream 1.8.102 (GameClient.java:3750-3752).
+        if (exchangeAction.type == ExchangeAction.RUNE_SHIELD_FEEDING && value is feature.runeshield.RuneShieldFeedingSession) {
+            value.apply(); return
+        }
+
         if (exchangeAction.type == ExchangeAction.CRAFTING && value is JobAction) {
             if (((value as JobAction)).isCraft()) {
                 ((value as JobAction)).startCraft(player)
@@ -848,6 +854,21 @@ class ExchangePackets(private val client: GameClient) {
         }
 
         when (player.getExchangeAction().type) {
+            // Upstream 1.8.102 (GameClient.java:4024-4035).
+            ExchangeAction.RUNE_SHIELD_FEEDING -> {
+                val runicValue = player.getExchangeAction().value
+                if (runicValue !is feature.runeshield.RuneShieldFeedingSession) return
+                // One strict native move; never reinterpret malformed batches/signs.
+                val runicMove = java.util.regex.Pattern.compile("EMO([+-])([1-9][0-9]{0,18})\\|([1-9][0-9]{0,5})").matcher(packet)
+                if (!runicMove.matches()) { player.sendMessage("Déplacement runique invalide."); player.send("EcE"); return }
+                try {
+                    val runicGuid = runicMove.group(2).toLong()
+                    val runicQuantity = runicMove.group(3).toInt()
+                    require(runicQuantity <= 100000) { "Quantité runique invalide." }
+                    runicValue.move(runicGuid, if (runicMove.group(1) == "+") runicQuantity else -runicQuantity)
+                } catch (runicError: IllegalArgumentException) { player.sendMessage(runicError.message ?: ""); player.send("EcE") }
+                return
+            }
             ExchangeAction.TRADING_WITH_ME -> {
                 when (packet[2]) {
                     'O' -> {

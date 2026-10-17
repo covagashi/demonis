@@ -253,12 +253,16 @@ class MapPackets(private val client: GameClient) {
 
     private fun createSet(packet: String) {
         try {
+            val player = this.player!!
+            // Upstream 1.8.102 (GameClient.java:1411-1418).
+            if (!client.soulStoneClient) { player.sendMessage("Client Demonis à mettre à jour."); return }
             val packetSplit = java.util.regex.Pattern.compile("\\|").split(packet)
             val nb = (packetSplit[0]).toInt()
             val name = packetSplit[1]
             val icon = (packetSplit[2]).toInt()
-            val objects = packetSplit[3]
-            val player = this.player!!
+            var objects = packetSplit[3]
+            val validated = feature.inventory.SoulStoneSlot.readSet(player,objects)
+            objects = validated.entries.sortedBy { it.key }.joinToString(";") { it.value.toString() + "," + it.key }
             val playerId = player.getId()
             if( World.world.getSetByPersoIDandNB(playerId,nb) ==null ) {
                 val newset = QuickSets(Database.getStatics().getSetsData()!!.getNextId(), playerId, nb, name, objects, icon)

@@ -1,0 +1,281 @@
+{
+  "format": "demonis-rune-shield-policy-1",
+  "unit": 20,
+  "templateId": 19000,
+  "restartRequired": true,
+  "tiers": [
+    "common",
+    "rare",
+    "epic",
+    "legendary"
+  ],
+  "settings": {
+    "runeShield.enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "runeShield.dropEnabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "runeShield.starterEnabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "runeShield.defaultDropPercent": {
+      "type": "decimal",
+      "default": "0.050",
+      "min": "0",
+      "max": "1",
+      "precision": 3
+    },
+    "runeShield.dropMinProspecting": {
+      "type": "integer",
+      "default": 300,
+      "min": 0,
+      "max": 2000
+    },
+    "runeShield.colorMode": {
+      "type": "enum",
+      "default": "base",
+      "values": [
+        "base",
+        "character"
+      ]
+    },
+    "runeShield.ordinaryRuneFactor": {
+      "type": "integer",
+      "default": 10,
+      "min": 1,
+      "max": 10000
+    }
+  },
+  "rarity": {
+    "defaults": [
+      "85",
+      "12",
+      "2.7",
+      "0.3"
+    ],
+    "min": "0",
+    "max": "100",
+    "precision": 2
+  },
+  "capacity": {
+    "defaults": [
+      60,
+      80,
+      100,
+      250
+    ],
+    "min": 1,
+    "max": 500
+  },
+  "stats": [
+    {
+      "id": 118,
+      "label": "Force",
+      "caps": [
+        20,
+        25,
+        30,
+        40
+      ],
+      "capMax": 100,
+      "weight": "1"
+    },
+    {
+      "id": 126,
+      "label": "Intelligence",
+      "caps": [
+        20,
+        25,
+        30,
+        40
+      ],
+      "capMax": 100,
+      "weight": "1"
+    },
+    {
+      "id": 123,
+      "label": "Chance",
+      "caps": [
+        20,
+        25,
+        30,
+        40
+      ],
+      "capMax": 100,
+      "weight": "1"
+    },
+    {
+      "id": 119,
+      "label": "Agilité",
+      "caps": [
+        20,
+        25,
+        30,
+        40
+      ],
+      "capMax": 100,
+      "weight": "1"
+    },
+    {
+      "id": 125,
+      "label": "Vitalité",
+      "caps": [
+        60,
+        80,
+        100,
+        120
+      ],
+      "capMax": 300,
+      "weight": "0.25"
+    },
+    {
+      "id": 124,
+      "label": "Sagesse",
+      "caps": [
+        10,
+        12,
+        15,
+        20
+      ],
+      "capMax": 50,
+      "weight": "3"
+    },
+    {
+      "id": 176,
+      "label": "Prospection",
+      "caps": [
+        5,
+        8,
+        10,
+        15
+      ],
+      "capMax": 50,
+      "weight": "3"
+    },
+    {
+      "id": 174,
+      "label": "Initiative",
+      "caps": [
+        100,
+        150,
+        200,
+        250
+      ],
+      "capMax": 1000,
+      "weight": "0.1"
+    },
+    {
+      "id": 138,
+      "label": "Puissance",
+      "caps": [
+        10,
+        12,
+        15,
+        20
+      ],
+      "capMax": 50,
+      "weight": "2"
+    },
+    {
+      "id": 112,
+      "label": "Dommages",
+      "caps": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "capMax": 10,
+      "weight": "20"
+    },
+    {
+      "id": 115,
+      "label": "Coups critiques",
+      "caps": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "capMax": 3,
+      "weight": "30"
+    },
+    {
+      "id": 178,
+      "label": "Soins",
+      "caps": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "capMax": 10,
+      "weight": "20"
+    },
+    {
+      "id": 182,
+      "label": "Invocations",
+      "caps": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "capMax": 1,
+      "weight": "50",
+      "runeCost": 50
+    },
+    {
+      "id": 117,
+      "label": "PO",
+      "caps": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "capMax": 1,
+      "weight": "50",
+      "runeCost": 50
+    },
+    {
+      "id": 128,
+      "label": "PM",
+      "caps": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "capMax": 1,
+      "weight": "100",
+      "runeCost": 100
+    },
+    {
+      "id": 111,
+      "label": "PA",
+      "caps": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "capMax": 1,
+      "weight": "150",
+      "runeCost": 150
+    }
+  ],
+  "weightBounds": {
+    "min": "0.05",
+    "max": "1000",
+    "precision": 2
+  },
+  "specialRuneCostBounds": {
+    "min": 1,
+    "max": 100000
+  }
+}

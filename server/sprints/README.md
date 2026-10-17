@@ -41,7 +41,7 @@ servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
 
 ## Carriles
 
-- **Carril S (servidor):** S00 → S01 → S02 → S03 → S04 → S04b → S05 → S05b → S05c → S06, en serie.
+- **Carril S (servidor):** S00 → S01 → S02 → S03 → S04 → S04b → S05 → S05b → S05c → S06 → S07, en serie.
 - **Cliente:** cuando S00 y S01 tengan informe `HECHO`, se cierran los
   `PARCIAL` del cliente (01 a 04, 11 a 13) y se sigue con el 14 en adelante.
   El cliente puede avanzar en paralelo con S02 en adelante porque el protocolo
@@ -61,6 +61,7 @@ servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
 | S05b | `Player` partido por temas (inventario, banco, oficios, hechizos, viajes...) en ficheros de extensiones `client/Player<Tema>.kt`, con el mismo método de traslado comprobado (`tools/audit/s05b/`) | OPUS (contrato) + script | S05c |
 | S05c | `Fight` partido por fases (colocación, turnos, acciones, fin, recompensas) en extensiones `fight/Fight<Fase>.kt`, mismo método | OPUS (contrato) + script | Mantenibilidad |
 | S06 | Panel PHP de upstream (`Demonis/04-Management/Web/public`, 1.8.102) funcionando en el Docker de Linux: sustituir las llamadas a los 13 scripts PowerShell (`Start/Stop/Restart/Status/Save/Backup-Demonis`, `*-Game-Demonis`, HDV, borrado de cuentas, `Check-Cold` de Studio) por equivalentes que hablen con el contenedor y el canal `management-control` | SONNET (scripts) + OPUS (contrato de control) | Operación |
+| S07 | Sincronización con upstream 1.8.102: bouclier runique, casilla de piedra de alma, previsualización de combate, fabricación desde el banco, exploración de Frigost, IA de monstruos | Claude + subagentes | Paridad con upstream |
 
 **Decisión del 15-oct-2026 sobre el panel.** Se vuelve al panel PHP de upstream
 y `server/management-web/` (port TypeScript del panel 1.8.60) queda congelado como
@@ -100,11 +101,10 @@ cada cuerpo contra `f6f0b43`; `tools/audit/s05b/moves.sh` lo reproduce. Siguient
 y los 13 scripts PowerShell sustituidos por PHP de línea de comandos que habla con la API de Docker y
 con `management-control`. Studio queda fuera. Portada de paso la función de recuento HDV de la 1.8.102.
 
-**Pendiente de decisión (15-oct-2026): sincronización con upstream 1.8.102.** El delta Java
-entre la 1.8.60 del port y la 1.8.102 de `../../Demonis/` (43 ficheros modificados y unas 4.000
-líneas nuevas: bouclier runique, fabricación desde banco, pierres d'âme, previsualización de
-combate, exploración de Frigost) no tiene sprint asignado. Hace falta antes del S06, porque el
-panel PHP 1.8.102 usa esas funciones.
+**S07 cerrado el 17-oct-2026: sincronización con upstream 1.8.102.** El game Kotlin hace lo mismo que el
+Java 1.8.102 (43 ficheros modificados y 26 nuevos del delta). Las auditorías comparan desde ahora con el
+Java 1.8.102. Bases importadas de los dumps 1.8.60: `docker/migrate-1.8.102.sh`. Informe en
+`reports/sprint-S07.md`.
 
 Cada sprint tiene su fichero `sprint-SNN-titulo.md` con la plantilla del
 cliente. Se escribe el siguiente cuando el anterior tiene informe `HECHO`,

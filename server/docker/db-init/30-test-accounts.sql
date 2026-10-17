@@ -1,0 +1,20 @@
+-- Cuentas y posiciones de test. Idempotente.
+-- Smokes (tools/smoke): sl1/sl1 con Mully (id 30) y sl2/sl2 con Ougi (id 36) juntos en el mapa 4.
+UPDATE demonis_login.players SET map = 4, cell = 281, logged = 0 WHERE id = 30;
+UPDATE demonis_login.players SET map = 4, cell = 282, logged = 0 WHERE id = 36;
+UPDATE demonis_login.accounts SET logged = 0 WHERE account LIKE 'sl%';
+-- Forge (id 37) es el único personaje sin grupo de staff: lo necesita el smoke de amigos (FA rechaza staff).
+UPDATE demonis_login.players SET groupe = -1 WHERE id = 37;
+-- Cliente (client/tools/bot/sql/test-accounts.sql): dctest1..8, contraseña dctest.
+-- Los personajes Dcuno..Dcocho los crea `pnpm bot setup` por protocolo.
+INSERT INTO demonis_login.accounts (account, pass, pseudo, question, reponse, banned, bannedTime, logged, subscribe)
+VALUES
+  ('dctest1','dctest','Dctest1','DELETE?','DELETE',0,0,0,0),
+  ('dctest2','dctest','Dctest2','DELETE?','DELETE',0,0,0,0),
+  ('dctest3','dctest','Dctest3','DELETE?','DELETE',0,0,0,0),
+  ('dctest4','dctest','Dctest4','DELETE?','DELETE',0,0,0,0),
+  ('dctest5','dctest','Dctest5','DELETE?','DELETE',0,0,0,0),
+  ('dctest6','dctest','Dctest6','DELETE?','DELETE',0,0,0,0),
+  ('dctest7','dctest','Dctest7','DELETE?','DELETE',0,0,0,0),
+  ('dctest8','dctest','Dctest8','DELETE?','DELETE',0,0,0,0)
+ON DUPLICATE KEY UPDATE pass = VALUES(pass), pseudo = VALUES(pseudo), banned = 0, bannedTime = 0, logged = 0;

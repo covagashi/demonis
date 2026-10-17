@@ -25,6 +25,10 @@ class DropData(dataSource: HikariDataSource) : AbstractDAO<World.Drop>(dataSourc
             val RS = result!!.resultSet
             while (RS!!.next()) {
                 val MT: Monster? = World.world.getMonstre(RS.getInt("monsterId"))
+                // Upstream 1.8.102 (DropData.java:34-36).
+                if (feature.runeshield.RuneShieldSystem.isRuneShield(RS.getInt("objectId"))
+                        && (!feature.runeshield.RuneShieldSystem.config().enabled || !feature.runeshield.RuneShieldSystem.config().dropEnabled
+                        || MT == null || RS.getInt("monsterId") <= 0)) continue
                 if (World.world.getObjTemplate(RS.getInt("objectId")) != null && MT != null) {
                     var action = RS.getString("action")
                     var condition = ""
@@ -41,10 +45,15 @@ class DropData(dataSource: HikariDataSource) : AbstractDAO<World.Drop>(dataSourc
                     percents.add(RS.getDouble("percentGrade3"))
                     percents.add(RS.getDouble("percentGrade4"))
                     percents.add(RS.getDouble("percentGrade5"))
+                    // Upstream 1.8.102 (DropData.java:52-56): eligibility still comes from the explicit
+                    // native SQL row. The Web policy controls rate and group PP for runic rows only.
+                    val runic = feature.runeshield.RuneShieldSystem.isRuneShield(RS.getInt("objectId"))
+                    if (runic) java.util.Collections.fill(percents, feature.runeshield.RuneShieldSystem.config().defaultDropPercent)
+                    val prospecting = if (runic) feature.runeshield.RuneShieldSystem.config().dropMinProspecting else RS.getInt("ceil")
 
                     MT.addDrop(
                         World.Drop(
-                            RS.getInt("objectId"), percents, RS.getInt("ceil"), Integer.parseInt(action),
+                            RS.getInt("objectId"), percents, prospecting, Integer.parseInt(action),
                             RS.getInt("level"), condition, false, false, false
                         )
                     )

@@ -237,9 +237,8 @@ class Action {
                 if (certificat == -1)
                     return true;
                 if (player.hasItemTemplate(certificat, 1)) {
-                    val date = player.getItemTemplate(certificat, 1)!!.getTxtStat().get(Constant.STATS_DATE)
-                    val timeStamp = (date!!.javaSplit("#")[3]).toLong()
-                    if (System.currentTimeMillis() - timeStamp <= 86400000) {
+                    // Upstream 1.8.102 (Action.java:223).
+                    if (Dopeul.isCertificateCooldownActive(player.getItemTemplate(certificat, 1), System.currentTimeMillis())) {
                         SocketManager.GAME_SEND_MESSAGE(player, "Tienes que esperar 24 horas antes de poder combatir este dople.");
                         return true;
                     } else

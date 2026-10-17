@@ -197,8 +197,11 @@ object IAHandler {
 
             val finalIA = ia
             ia.addNext({
-                finalIA.apply()
-                finalIA.addNext(finalIA::endTurn, 1000)
+                // Upstream 1.8.102 (IAHandler.java:274-278).
+                if (finalIA is AbstractIA) finalIA.runDecision()
+                else finalIA.apply()
+                // The watcher observes completion, not a client animation.
+                finalIA.addNext(finalIA::endTurn, if (fighter.getMob() != null) 50 else 1000)
             }, 0)
         } finally {
             locker.unlock()

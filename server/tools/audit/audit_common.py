@@ -16,28 +16,12 @@ from pathlib import Path
 
 SERVER = Path(__file__).resolve().parents[2]
 REPO = SERVER.parent
-# El port Kotlin sale de Demonis 1.8.60, pero desde el 15-oct-2026 `Demonis/` es la
-# 1.8.102. La auditoría compara con el Java del que salió el port, que vive en el
-# commit 39c3fe6. Por defecto se extrae solo a `build/java-ref-1.8.60/`; con
-# DEMONIS_JAVA_REF=/ruta/Demonis se usa otra copia.
-JAVA_REF_COMMIT = "39c3fe6"
-
-
+# El port Kotlin salió de Demonis 1.8.60 (commit 39c3fe6). Desde el sprint S07 (17-oct-2026) está
+# sincronizado con la 1.8.102, que es lo que hay en `Demonis/`: la auditoría compara con esa copia.
+# Con DEMONIS_JAVA_REF=/ruta/Demonis se usa otra (por ejemplo la 1.8.60 extraída del commit).
 def _java_ref() -> Path:
     env = os.environ.get("DEMONIS_JAVA_REF")
-    if env:
-        return Path(env)
-    dest = SERVER / "build" / "java-ref-1.8.60"
-    ref = dest / "Demonis"
-    if not (ref / "02-game" / "src").is_dir():
-        import subprocess
-        dest.mkdir(parents=True, exist_ok=True)
-        archive = subprocess.run(
-            ["git", "-C", str(REPO), "archive", JAVA_REF_COMMIT,
-             "Demonis/01-login/src", "Demonis/02-game/src"],
-            check=True, capture_output=True).stdout
-        subprocess.run(["tar", "-x", "-C", str(dest)], input=archive, check=True)
-    return ref
+    return Path(env) if env else REPO / "Demonis"
 
 
 JAVA_REF = _java_ref()

@@ -144,6 +144,9 @@ class GameMap {
 
     @get:JvmName("getMapDataProp")
     var mapData: String? = null
+    // Upstream 1.8.102 (GameMap.java:129).
+    private var modernTerrainFightCopy: Boolean = false
+    fun isModernTerrainFightCopy(): Boolean = modernTerrainFightCopy
 
     @get:JvmName("getCapabilitiesProp")
     @set:JvmName("setCapabilitiesProp")
@@ -980,6 +983,8 @@ class GameMap {
         val cases = ArrayList<GameCase>()
 
         val map = GameMap(id, date, w, h, key, places)
+        // Upstream 1.8.102 (GameMap.java:884).
+        map.modernTerrainFightCopy = ModernTerrainCells.admits(this)
 
         for (gameCase in this.cases) {
             if (map.getId().toInt() == 8279) {

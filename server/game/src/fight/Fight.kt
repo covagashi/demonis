@@ -269,6 +269,8 @@ class Fight {
     @JvmField var finish = false
     @JvmField var collectorProtect = false
     @JvmField var curAction = ""
+    // Upstream 1.8.102 (Fight.java:123, sprint S07).
+    @JvmField val monsterTurnTrace = fight.ia.MonsterTurnTrace()
     private var mobGroup: Monster.MobGroup? = null
     @JvmField var deathMatch: DeathMatch? = null
     @JvmField var kolizeum: TeamMatch? = null
@@ -1217,6 +1219,7 @@ class Fight {
 
     fun setCurAction(curAction: String) {
         this.curAction = curAction
+        monsterTurnTrace.action(curAction != null && !curAction.isEmpty())
     }
 
     fun getFrigostEncounterId(): Int {return feature.frigost.quests.QuestCombats.identity(this.getMobGroup());}

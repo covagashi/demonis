@@ -7,6 +7,7 @@ import game.action.ExchangeAction
 import game.world.World
 import game.world.World.Couple
 import kernel.Constant
+import `object`.GameObject
 import java.util.ArrayList
 import java.util.HashMap
 import client.learnSpell
@@ -17,6 +18,27 @@ import client.removeByTemplateID
 object Dopeul {
 
     private val donjons = HashMap<Int, Couple<Int, Int>>()
+
+    /** Native objects store a bare timestamp; accept the historical envelope too.
+     * Invalid/missing dates fail closed without resetting rights or inventory.
+     * Upstream 1.8.102 (Dopeul.java:22-39). */
+    @JvmStatic
+    fun isCertificateCooldownActive(certificate: GameObject?, now: Long): Boolean {
+        if (certificate == null) return true
+        var date = certificate.getTxtStat()[Constant.STATS_DATE] ?: return true
+        date = date.trim()
+        val timestamp = when {
+            date.matches(Regex("[0-9]{1,19}")) -> date
+            date.matches(Regex("(?:325)?#0#0#[0-9]{1,19}")) -> date.substring(date.lastIndexOf('#') + 1)
+            else -> return true
+        }
+        return try {
+            val previous = timestamp.toLong()
+            previous <= 0 || previous >= now - 86400000L
+        } catch (invalid: NumberFormatException) {
+            true
+        }
+    }
 
     @JvmStatic
     fun getDonjons(): MutableMap<Int, Couple<Int, Int>> {

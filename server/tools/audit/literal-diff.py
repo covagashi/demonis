@@ -126,10 +126,10 @@ def main() -> int:
     stale = sorted(set(verdicts) - used)
 
     out = []
-    out.append("# S02 T1: literales Java 1.8.60 que no están en el Kotlin\n")
+    out.append("# S02 T1: literales Java (1.8.102 desde el S07) que no están en el Kotlin\n")
     out.append("Generado por `tools/audit/literal-diff.py`; veredictos en "
                "`tools/audit/literal-verdicts.tsv`. Referencia Java: commit "
-               f"`{ac.JAVA_REF_COMMIT}` (1.8.60).\n")
+               f"`{ac.JAVA_REF}` (1.8.102 desde el S07).\n")
     out.append("| Medida | Valor |\n| --- | --- |")
     out.append(f"| Pares de ficheros | {len(ac.pairs())} |")
     for k in ("literales_java", "literales_kotlin", "traducción", "regex", "texto", "contrato"):

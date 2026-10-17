@@ -43,6 +43,13 @@ class ObjectPackets(private val client: GameClient) {
      * Objeto Paquete *
      */
     fun parseObjectPacket(packet: String) {
+        // Upstream 1.8.102 (GameClient.java:8537-8544): legacy isAway() deliberately does not expose the
+        // busy flag. Protect this workflow explicitly before equip/drop/feed/appearance mutations.
+        val runicAction = this.player?.exchangeAction
+        if (runicAction != null && runicAction.type == game.action.ExchangeAction.RUNE_SHIELD_FEEDING && packet[1] != 'r') {
+            this.player?.sendMessage("Fermez l’amélioration runique avant de modifier l’inventaire.")
+            return
+        }
         when (packet[1]) {
             'd' -> {
                 destroyObject(packet)
@@ -359,6 +366,7 @@ class ObjectPackets(private val client: GameClient) {
             return
         }
 
+        if (feature.runeshield.RuneShieldSystem.isRuneShield(T)) { feature.runeshield.RuneShieldFeedingSession.open(player, obj); return } // Upstream 1.8.102 (GameClient.java:9361).
         if(feature.frigost.quests.FrigostQuestRuntime.useCompanion(player,obj,target,quantity))return
         if (feature.frigost.quests.QuestCosmetics.use(player, obj, target, quantity)) return
         if(feature.frigost.quests.QuestBooks.use(this.player,obj,target))return
@@ -487,6 +495,14 @@ class ObjectPackets(private val client: GameClient) {
             return
         val obj = World.world.getGameObject(guid)
         if(obj==null||obj.getPosition()!=pos)return
+        // Upstream 1.8.102 (GameClient.java:9488-9493).
+        if (feature.runeshield.RuneShieldSystem.isRuneShield(obj.getTemplate())) {
+            val skinOwner = this.player ?: return
+            try { feature.runeshield.RuneShieldSystem.chooseSkin(skinOwner, obj, `val`) }
+            catch (uncertain: feature.runeshield.RuneShieldCommitUncertainException) { skinOwner.sendMessage("Apparence SQL non confirmée : objet protégé, contactez le staff sans relancer.") }
+            catch (refused: IllegalArgumentException) { skinOwner.sendMessage(refused.message ?: "") }
+            return
+        }
         if ((`val` >= 21) || (`val` <= 0))
             return
         obj.setObvijevanLook(`val`)

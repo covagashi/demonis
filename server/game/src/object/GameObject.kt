@@ -109,6 +109,19 @@ open class GameObject {
     @set:JvmName("setRarityProp")
     var rarity = 0
 
+    // Upstream 1.8.102 (GameObject.java:48-58): estado del bouclier runique (columna rune_shield_state).
+    private var runeShieldState = ""
+    fun getRuneShieldState(): String = runeShieldState
+    fun setRuneShieldState(raw: String?) {
+        if (!feature.runeshield.RuneShieldSystem.isRuneShield(template)) {
+            require(raw == null || raw.isEmpty()) { "Runic state on unrelated object" }
+            runeShieldState = ""; return
+        }
+        require(rarity == 0) { "Runic shield has independent rarity" }
+        runeShieldState = feature.runeshield.RuneShieldState.decode(raw ?: "").encode()
+        setModification()
+    }
+
     // Los constructores escriben `_stats` directamente, como el Java (`this.Stats = ...`); el setter
     // marca el objeto y solo es para cambios posteriores (setStats() del Java).
     private var _stats: Stats = Stats()
@@ -613,7 +626,10 @@ open class GameObject {
 
         if (save) {
             this.setModification()
-            Database.getStatics().objectData.update(this)
+            // Upstream 1.8.102 (GameObject.java:565-566): hydration loads the state just after
+            // construction, never flush a transient blank.
+            if (!feature.runeshield.RuneShieldSystem.isRuneShield(template) || runeShieldState.isNotEmpty())
+                Database.getStatics().objectData.update(this)
         }
     }
 
@@ -673,11 +689,29 @@ open class GameObject {
         return position
     }
 
+    /** Publish an exact rune debit already committed with its receipt. No SQL. Upstream 1.8.102 (GameObject.java:747-753). */
+    fun publishRunicDebit(expected: Int, consumed: Int) {
+        feature.frigost.quests.QuestPersistenceFence.assertExclusive()
+        check(!(_quantity != expected || consumed <= 0 || consumed > _quantity || _position != -1
+                || !feature.frigost.quests.QuestPersistenceFence.objectAllowed(guid, this))) { "Runic debit publication mismatch" }
+        _quantity -= consumed; setModification()
+    }
+
     /** Publish the exacto estado already committed by the HDV settlement. No SQL. */
     fun publishHdvState(quantity: Int, position: Int) {
         feature.frigost.quests.QuestPersistenceFence.assertExclusive()
         if (quantity <= 0 || quantity >= 100000) throw IllegalArgumentException("HDV quantity")
         this.quantity = quantity; this.position = position; this.setModification()
+    }
+
+    /** Publication mémoire d'une migration de pierre déjà confirmée en SQL (upstream 1.8.102, GameObject.java:773). */
+    fun publishSoulPosition(expected: Int, destination: Int) {
+        feature.frigost.quests.QuestPersistenceFence.assertExclusive()
+        require(this._position == expected && expected == 1 && (destination == 17 || destination == -1)
+                && this.template.getType() == 83) { "Soul position publication" }
+        // Escritura directa del campo, como el Java: el SQL ya está confirmado (migrateSoulPosition).
+        this._position = destination
+        this.setModification()
     }
 
     fun setPosition(position: Int) {
@@ -811,7 +845,7 @@ open class GameObject {
                 Integer.toHexString(template.getId()) + "~" +
                 Integer.toHexString(quantity) + "~" + posi + "~" +
                 parseStatsString() + "~" +
-                rarity + ";"
+                rarity + feature.runeshield.RuneShieldSystem.clientMetadata(this) + ";"
     }
 
     fun parseItemNormal(): String {
@@ -838,14 +872,32 @@ open class GameObject {
 
     open fun parseStatsString(): String {
         val nativeStats = parseNativeStatsString()
-        if (feature.rarity.ItemRarity.TYPES.contains(getTemplate().getType()))
+        if (!feature.runeshield.RuneShieldSystem.isRuneShield(getTemplate()) && feature.rarity.ItemRarity.TYPES.contains(getTemplate().getType()))
             return nativeStats + (if (nativeStats.isEmpty()) "" else ",") + "f186#" + Integer.toHexString(feature.rarity.ItemRarity.COMMON + feature.rarity.ItemRarity.tier(rarity)) + "#0#0#0d0+0"
         return nativeStats
     }
 
+    /** Five perfect stones have an empty server template. Values verified against
+     * the active itemstats_fr_1154 catalog (705); quest stone 9718 is NOT inferred.
+     * Existing nonempty templates and all rolled/text stats remain unchanged.
+     * Upstream 1.8.102 (GameObject.java:941-956). */
+    private fun soulStoneCaptureWire(): String {
+        val wire = getTemplate().getStrTemplate()
+        if (!wire.isEmpty()) return wire
+        val maximum = when (getTemplate().getId()) {
+            9686 -> 50
+            9687 -> 100
+            9688 -> 150
+            9689 -> 250
+            9690 -> 1000
+            else -> return wire
+        }
+        return "2c1#64#0#" + Integer.toHexString(maximum)
+    }
+
     private fun parseNativeStatsString(): String {
         if (getTemplate().getType() == Constant.ITEM_TYPE_PIERRE_AME) //Si es una piedra de º vacío
-            return getTemplate().getStrTemplate()
+            return soulStoneCaptureWire()
 
         var stats = StringBuilder()
         var isFirst = true
@@ -1888,6 +1940,7 @@ open class GameObject {
     }
 
     fun setRarity(rarity: Int) {
+        require(!feature.runeshield.RuneShieldSystem.isRuneShield(template) || rarity == 0) { "Runic shield has independent rarity" }
         this.rarity = rarity
     }
 
@@ -1899,7 +1952,8 @@ open class GameObject {
         return sortStats
     }
 
-    fun isSameStats(other: GameObject): Boolean {
+    fun isSameStats(other: GameObject?): Boolean {
+        if (other == null || feature.runeshield.RuneShieldSystem.isRuneShield(template) || feature.runeshield.RuneShieldSystem.isRuneShield(other.getTemplate())) return false
         if (this.getEffects().size == 0 && other.getEffects().size == 0) {
             return true
         } else if (this.getEffects().size != other.getEffects().size) {
@@ -1965,6 +2019,7 @@ open class GameObject {
 
         @JvmStatic
         fun getCloneObjet(obj: GameObject, qua: Int): GameObject {
+            require(!feature.runeshield.RuneShieldSystem.isRuneShield(obj.getTemplate()) || qua == 1) { "Runic shield is indivisible" }
 
             val maps: MutableMap<Int, Int> = HashMap()
             val statsCAC = ArrayList<Effect>()
@@ -1982,6 +2037,7 @@ open class GameObject {
                 Constant.ITEM_TYPE_PIERRE_AME_PLEINE_BOSS -> ob = SoulStone(Database.getStatics().objectData.getNextId(), qua, obj.getTemplate().getId(), Constant.ITEM_POS_NO_EQUIPED, obj.parseStatsString())
                 else -> ob = GameObject(Database.getStatics().objectData.getNextId(), obj.getTemplate().getId(), qua, Constant.ITEM_POS_NO_EQUIPED, newStats, statsCAC, obj.getSoulStat(), statsTXT, obj.getPuit(), obj.getRarity(), obj.getMimibiote())
             }
+            if (feature.runeshield.RuneShieldSystem.isRuneShield(obj.getTemplate())) ob.setRuneShieldState(obj.getRuneShieldState())
             ob.modification = 0
             return ob
         }

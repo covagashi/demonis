@@ -71,6 +71,8 @@ object Constant {
     const val ITEM_POS_DOFUS6: Int = 14
     const val ITEM_POS_BOUCLIER: Int = 15
     const val ITEM_POS_DRAGODINDE: Int = 16
+    // Upstream 1.8.102 (Constant.java:73): casilla dedicada a la piedra de alma.
+    const val ITEM_POS_PIERRE_AME: Int = 17
     //Objetos dons, mutations, maldición, ..
     const val ITEM_POS_MUTATION: Int = 20
     const val ITEM_POS_ROLEPLAY_BUFF: Int = 21
@@ -641,6 +643,9 @@ object Constant {
             }
             ITEM_POS_DRAGODINDE -> {
                 equipement = "Dragodinde"
+            }
+            ITEM_POS_PIERRE_AME -> {
+                equipement = "Pierre d'âme"
             }
         }
         return equipement
@@ -3319,10 +3324,12 @@ object Constant {
                 if (place == 1) // CaC
                     return true
             }
-            ITEM_TYPE_ARC, ITEM_TYPE_BAGUETTE, ITEM_TYPE_BATON, ITEM_TYPE_DAGUES, ITEM_TYPE_EPEE, ITEM_TYPE_MARTEAU, ITEM_TYPE_PELLE, ITEM_TYPE_HACHE, ITEM_TYPE_OUTIL, ITEM_TYPE_PIOCHE, ITEM_TYPE_FAUX, ITEM_TYPE_PIERRE_AME, ITEM_TYPE_FILET_CAPTURE -> {
+            ITEM_TYPE_ARC, ITEM_TYPE_BAGUETTE, ITEM_TYPE_BATON, ITEM_TYPE_DAGUES, ITEM_TYPE_EPEE, ITEM_TYPE_MARTEAU, ITEM_TYPE_PELLE, ITEM_TYPE_HACHE, ITEM_TYPE_OUTIL, ITEM_TYPE_PIOCHE, ITEM_TYPE_FAUX, ITEM_TYPE_FILET_CAPTURE -> {
                 if (place == ITEM_POS_ARME)
                     return true
             }
+            // Upstream 1.8.102 (Constant.java:3212): la piedra de alma vacía solo va en su casilla.
+            ITEM_TYPE_PIERRE_AME -> return place == ITEM_POS_PIERRE_AME
             ITEM_TYPE_ANNEAU -> {
                 if (place == ITEM_POS_ANNEAU1 || place == ITEM_POS_ANNEAU2)
                     return true

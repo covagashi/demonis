@@ -390,6 +390,7 @@ open class ObjectTemplate {
     private val ItemsRarityAllowed: Array<Int> = arrayOf(1,2,3,4,5,6,7,8,9,10,11,16,17,19,20,21,22,23,81,82)
 
     fun createNewItem(qua: Int, useMax: Boolean, rarity: Int): GameObject? {
+        check(!feature.runeshield.RuneShieldSystem.isRuneShield(this)) { "Runic shield requires controlled issuance" } // Upstream 1.8.102 (ObjectTemplate.java:381).
         var rarity: Int = rarity
         val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
@@ -462,6 +463,7 @@ open class ObjectTemplate {
     }
 
     fun createNewItemWithoutDuplicationForJobs(objects: Collection<GameObject>, qua: Int, useMax: Boolean, chanceimpact: Int): GameObject? {
+        check(!feature.runeshield.RuneShieldSystem.isRuneShield(this)) { "Runic shield cannot be crafted" } // Upstream 1.8.102 (ObjectTemplate.java:459).
         val id: Long = -1
         var item: GameObject? = null
         try{
@@ -529,6 +531,7 @@ open class ObjectTemplate {
     }
 
     fun createNewItemWithoutDuplication(objects: Collection<GameObject>, qua: Int, useMax: Boolean): GameObject? {
+        check(!feature.runeshield.RuneShieldSystem.isRuneShield(this)) { "Runic shield requires controlled issuance" } // Upstream 1.8.102 (ObjectTemplate.java:533).
         val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         try{
@@ -605,6 +608,7 @@ open class ObjectTemplate {
     }
 
     fun createNewItemWithoutDuplicationAndRarityBoost(objects: Collection<GameObject>, qua: Int, useMax: Boolean, difficulty: Int): GameObject? {
+        check(!feature.runeshield.RuneShieldSystem.isRuneShield(this)) { "Runic shield cannot be crafted" } // Upstream 1.8.102 (ObjectTemplate.java:615).
         val id: Long = Database.getStatics().objectData.getNextId()
         var item: GameObject? = null
         try{
@@ -1065,6 +1069,7 @@ open class ObjectTemplate {
     }
 
     fun createNewItemWithoutDuplicationWithrarity(objects: Collection<GameObject>, qua: Int, useMax: Boolean, rarity: Int): GameObject? {
+        check(!feature.runeshield.RuneShieldSystem.isRuneShield(this)) { "Runic shield has independent rarity" } // Upstream 1.8.102 (ObjectTemplate.java:1087).
 
         val id: Long = -1
         var item: GameObject? = null

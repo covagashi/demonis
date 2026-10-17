@@ -79,8 +79,14 @@ private val log = LoggerFactory.getLogger("client.Player")
 
 class Player {
     companion object {
+    // Upstream 1.8.102 (Player.java:721-725): SQL IDs are allocated by MAX(id)+1. Serialize this existing
+    // factory, and stop new allocations after an uncertain starter commit until restart/reconciliation.
+    // (@Synchronized en el companion toma su monitor, no Player.class: la exclusión entre llamadas es la misma.)
+    private var runicCreationUncertain = false
     @JvmStatic
+    @Synchronized
     fun CREATE_PERSONNAGE(name: String, sexe: Int, classe: Int, color1: Int, color2: Int, color3: Int, compte: Account): Player? {
+        if (runicCreationUncertain) return null
         var z = ""
         if (Config.INSTANCE.ALL_ZAAP) {
             for (i in Constant.ZAAPS.entries) {
@@ -106,8 +112,27 @@ class Player {
             Constant.onLevelUpSpells(perso, a)
         perso._sortsPlaces = Constant.getStartSortsPlaces(classe)
         SocketManager.GAME_SEND_WELCOME(perso)
-        if (!Database.getStatics().playerData.add(perso))
-            return null
+        // Upstream 1.8.102 (Player.java:760-777): bouclier runique de inicio en la misma transacción.
+        if (feature.runeshield.RuneShieldSystem.config().enabled && feature.runeshield.RuneShieldSystem.config().starterEnabled) {
+            val starter = feature.runeshield.RuneShieldSystem.createStarter(World.world.getObjTemplate(feature.runeshield.RuneShieldConfig.TEMPLATE_ID))
+            feature.frigost.quests.QuestPersistenceFence.exclusive().use {
+                val outcome = Database.getStatics().playerData.addWithRunicStarter(perso, starter)
+                if (outcome == feature.runeshield.RuneShieldTransaction.Outcome.REFUSED) return null
+                if (outcome == feature.runeshield.RuneShieldTransaction.Outcome.UNCERTAIN) {
+                    runicCreationUncertain = true
+                    feature.frigost.quests.QuestPersistenceFence.begin(perso.getId(), listOf(starter.getGuid()))
+                    return null
+                }
+                try {
+                    check(perso.addObjet(starter, false)) { "Starter memory insertion refused" }
+                    World.world.addGameObjectInWorld(starter) // Already inserted by the atomic transaction.
+                } catch (publication: RuntimeException) {
+                    runicCreationUncertain = true
+                    feature.frigost.quests.QuestPersistenceFence.begin(perso.getId(), listOf(starter.getGuid()))
+                    throw publication
+                }
+            }
+        } else if (!Database.getStatics().playerData.add(perso)) return null
         World.world.addPlayer(perso)
         // Starter pack Demonis : independiente de la clave técnica Login/Exchange.
         for (t in World.world.getItemSet(5)!!.getItemTemplates()) {
@@ -216,6 +241,10 @@ return (i2).toString()+ "|0"
         if (idx < 1 || idx > 31) return "_" // fuera de alcance visible
         return java.lang.Integer.toHexString(idx)
     }
+
+    // Upstream 1.8.102 (Player.java:2711-2713).
+    @JvmStatic
+    fun powerAura(level: Int, size: Int): Int = if (size <= 0 || level < 100) 0 else (if (level >= 200) 2 else 1)
 
     @JvmStatic
     fun nombreValido(nombre: String, comando: Boolean): String? {
@@ -1643,6 +1672,9 @@ return (dead).toString()+ "," + deadTime + "," + deadType + "," + killByTypeId
     fun getGameAction(): GameAction {
         return _gameAction!!
     }
+
+    /** Lectura nula segura para quien necesita el `getGameAction() == null` de Java (FrigostExploration, sprint S07). */
+    fun getGameActionOrNull(): GameAction? = _gameAction
 
     fun setGameAction(Action: GameAction?) {
         _gameAction = Action

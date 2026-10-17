@@ -1,0 +1,11 @@
+# Diferencias aceptadas frente al original de S05b/S05c: función, parámetros (sin espacios), motivo.
+setCurAction	curAction:String	S07: delta 1.8.102 (Fight.java:1180, MonsterTurnTrace)
+startTurn		S07: delta 1.8.102 (Fight.java:2086, MonsterTurnTrace)
+endTurn	onAction:Boolean,f:Fighter	S07: delta 1.8.102 (Fight.java:2243, MonsterTurnTrace)
+tryCaC	perso:Player,cellID:Int	S07: delta 1.8.102 (Fight.java:3154, fallo crítico de arma)
+getGE	win:Int	S07: delta 1.8.102 (captura con la casilla de piedra de alma)
+OnJoinGame		S07: delta 1.8.102 (YRC1 del bouclier runique)
+parseToGM		S07: delta 1.8.102 (aura de poder; apariencia RSV2 del bouclier)
+getGMStuffString		S07: delta 1.8.102 (aura de poder; apariencia RSV2 del bouclier)
+verifEquiped		S07: delta 1.8.102 (bouclier runique con arma a dos manos)
+getGameActionOrNull		S07: acceso nulable nuevo para FrigostExploration (getGameAction() hace !!)

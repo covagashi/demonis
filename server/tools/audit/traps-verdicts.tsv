@@ -12,17 +12,17 @@ split-vacios	game/src/feature/hdv/AutoHdvRules.kt	valf=row.split('\t')	equivalen
 split-vacios	game/src/feature/hdv/AutoHdvRules.kt	valf=row.split('\t')	equivalente	"El Java usa split(""\t"", -1): también conserva vacíos."
 cast	game/src/feature/heroes/HeroQuestSync.kt	"try{npc=if(packet.startsWith(""DC""))Integer.parseInt(packet.substring(2).trim())elsep.getExchangeAction().valueasInt}"	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
 cast	game/src/feature/heroes/HeroTeamJournal.kt	"fresh.quests.sortWith(Comparator.comparingInt{q->q[""id""]asInt});CACHE.put(p,fresh)"	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
-caida	build/java-ref-1.8.60/Demonis/02-game/src/fight/ia/util/Function.java	case265:	corregido	El -250 * jet del Java se pisaba con -1000 al caer en 765; el Kotlin da ya -1000.
+caida	../Demonis/02-game/src/fight/ia/util/Function.java	case265:	corregido	El -250 * jet del Java se pisaba con -1000 al caer en 765; el Kotlin da ya -1000.
 cast	game/src/game/GameClient.kt	valtarget=World.world.getPlayer((exchangeAction.valueasInt))	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
 cast	game/src/game/GameClient.kt	valtarget=World.world.getPlayer((exchangeAction.valueasInt))	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
 cast	game/src/game/GameClient.kt	valcollector=World.world.getCollector((exchangeAction.valueasInt))	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
 cast	game/src/game/handler/ExchangePackets.kt	valcurrentHdv=(World.world.getHdv(java.lang.Math.abs((player.getExchangeAction().valueasInt))))	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
 cast	game/src/game/handler/ExchangePackets.kt	valcurHdv=World.world.getHdv(java.lang.Math.abs((player.getExchangeAction().valueasInt)))?:return	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
-caida	build/java-ref-1.8.60/Demonis/02-game/src/game/GameClient.java	case'E':	corregido	El Kotlin no caía en 'f'; ahora AE también responde Af como el Java (GameClient.kt, parseAccountPacket).
-caida	build/java-ref-1.8.60/Demonis/02-game/src/game/GameClient.java	case34://Getquestonsign.	equivalente	"La caída llega a gameTryCastSpell, que sale sin efecto: GA034<id> no lleva "";"" (GameClient.java:6813)."
-caida	build/java-ref-1.8.60/Demonis/02-game/src/job/JobAction.java	"case""over"":{"	equivalente	"setNewPuit no tiene llamadores ni en Java ni en Kotlin (""FONCTION PAS UTILISE"")."
-caida	build/java-ref-1.8.60/Demonis/02-game/src/job/JobAction.java	"case""exo"":{"	equivalente	Ídem: setNewPuit es código muerto.
-caida	build/java-ref-1.8.60/Demonis/02-game/src/kernel/Constant.java	case26:	corregido	tpCim: el Java teletransporta a 9398 y luego al default 8534; el Kotlin hace ahora los dos.
+caida	../Demonis/02-game/src/game/GameClient.java	case'E':	corregido	El Kotlin no caía en 'f'; ahora AE también responde Af como el Java (GameClient.kt, parseAccountPacket).
+caida	../Demonis/02-game/src/game/GameClient.java	case34://Getquestonsign.	equivalente	"La caída llega a gameTryCastSpell, que sale sin efecto: GA034<id> no lleva "";"" (GameClient.java:6813)."
+caida	../Demonis/02-game/src/job/JobAction.java	"case""over"":{"	equivalente	"setNewPuit no tiene llamadores ni en Java ni en Kotlin (""FONCTION PAS UTILISE"")."
+caida	../Demonis/02-game/src/job/JobAction.java	"case""exo"":{"	equivalente	Ídem: setNewPuit es código muerto.
+caida	../Demonis/02-game/src/kernel/Constant.java	case26:	corregido	tpCim: el Java teletransporta a 9398 y luego al default 8534; el Kotlin hace ahora los dos.
 cast	game/src/other/Action.kt	valbanker=player.getCurMap().getNpc(dialogue.valueasInt)	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
 cast	game/src/quest/Quest.kt	.exchangeAction!!.value)asInt).template.id==questStep.npc!!.id){	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.
 cast	game/src/quest/Quest.kt	if(player.exchangeAction!=null&&player.exchangeAction!!.type==ExchangeAction.TALKING_WITH&&player.curMap!!.getNpc((player.exchangeAction!!.value)asInt).template.id==questStep.npc!!.id){	equivalente	El Java hace el mismo cast de unboxing sobre Object ((Integer)/(int)/(Double)); falla en los mismos casos.

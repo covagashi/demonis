@@ -39,11 +39,27 @@ class DemonisPackets(private val client: GameClient) {
         }
 
         if (packet.startsWith("YFM|")) { feature.maging.ModernFmRuntime.receive(this.player, packet); return; }
+        if (packet.startsWith("YCF|")) { feature.craft.BankCraftRuntime.receive(this.player, packet); return; } // Upstream 1.8.102 (GameClient.java:388).
         if (packet.startsWith("YPR|")) { feature.prestige.PrestigeRuntime.receive(this.player, packet); return; }
         if (packet.startsWith("YGA|")) { feature.gladiatrool.GladiaProtocol.receive(this.player, packet); return; }
         if (packet.startsWith("YHV|")) { feature.hdv.HdvHistoryProtocol.receive(this.player, packet); return; }
         if (packet.startsWith("YHM|")) { feature.hdv.HdvMarketProtocol.receive(this.player, packet); return; }
         if (packet.startsWith("YIS|")) { `object`.ItemSetPreview.receive(this.player, packet); return; }
+        // Upstream 1.8.102 (GameClient.java:394).
+        if (packet.startsWith("YPV|")) { fight.preview.CombatPreview.receive(this.player, packet); return; }
+        if (packet.startsWith("YMP|")) { feature.navigation.MapPrefetch.receive(this.player, packet); return; } // Upstream 1.8.102 (GameClient.java:395).
+        // Upstream 1.8.102 (GameClient.java:396-405).
+        if ("YSS1".equals(packet)) {
+            val stoneOwner = this.player ?: return
+            try {
+                if (feature.inventory.SoulStoneSlot.migrate(stoneOwner)) client.soulStoneClient=true
+                else stoneOwner.sendMessage("Migration de la pierre non confirmée. Reconnectez-vous avant de jouer.")
+            } catch(uncertain: IllegalStateException) {
+                stoneOwner.sendMessage("Migration incertaine : ne réessayez pas. Un redémarrage propre du Game est requis.")
+                client.kick()
+            }
+            return
+        }
         if ("YHQE1".equals(packet)) { heroQuestClient=true; return; }
         if (packet.startsWith("YHT|")) { if(heroQuestClient)feature.heroes.HeroTeamProtocol.receive(this.player!!,packet);return; }
         if (packet.startsWith("YHQ|")) { if(heroQuestClient)feature.heroes.HeroQuestSync.replay(this.player!!,packet);return; }

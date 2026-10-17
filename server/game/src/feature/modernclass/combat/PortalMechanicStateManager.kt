@@ -22,6 +22,18 @@ import java.util.WeakHashMap
 
 class PortalMechanicStateManager private constructor() {
 
+    // Upstream 1.8.102 (PortalMechanicStateManager.java:33).
+    /** Read-only conservative admission for hover; never cleanup/create state. */
+    fun hasPreviewContext(fight: Fight?): Boolean {
+        val s = state(fight, false) ?: return false
+        val f = fight ?: return false
+        // Allocated or expired arithmetic state is not a future trigger.
+        for (v in s.healOnDamage.values) if (valid(v, f)) return true
+        for (v in s.preyHeal.values) if (valid(v, f)) return true
+        return s.aboiementOwnerByTarget.isNotEmpty() || s.pelageOwnerByTarget.isNotEmpty() ||
+                s.portalsByOwner.isNotEmpty() || s.runesByOwner.isNotEmpty() || s.eclipseByOwner.isNotEmpty()
+    }
+
     fun setOutgoingFinalPercent(fight: Fight?, fighter: Fighter?, percent: Int, turns: Int) {
         if (fight == null || fighter == null) return
         state(fight, true)!!.outgoingFinal[fighter.getId()] = timed(percent, fight, turns)
@@ -149,14 +161,27 @@ class PortalMechanicStateManager private constructor() {
         return Math.max(0, damage + bonus - resistance)
     }
 
+    // Upstream 1.8.102 (PortalMechanicStateManager.java:174).
     fun adjustIncomingDamage(target: Fighter?, caster: Fighter?, damage: Int): Int {
+        return incomingDamage(target, caster, damage, true)
+    }
+
+    // Upstream 1.8.102 (PortalMechanicStateManager.java:178).
+    /** Same arithmetic as HP removal, without pruning live combat state. */
+    fun previewIncomingDamage(target: Fighter?, caster: Fighter?, damage: Int): Int {
+        return incomingDamage(target, caster, damage, false)
+    }
+
+    // Upstream 1.8.102 (PortalMechanicStateManager.java:183).
+    private fun incomingDamage(target: Fighter?, caster: Fighter?, damage: Int, commit: Boolean): Int {
         var result2 = damage
         if (result2 <= 0 || target == null || target.getFight() == null) return result2
         result2 = OuginakPortalRuntime.liveFinal(target, caster, result2)
         result2 = ForgelancePortalRuntime.outgoing(caster, ForgelanceSpearManager.INSTANCE.reduceIncoming(target, result2))
-        val fight = target.getFight()
+        val fight = target.getFight() ?: return result2
         val state = state(fight, false) ?: return result2
-        cleanup(fight!!, state)
+        // Upstream 1.8.102 (PortalMechanicStateManager.java:190).
+        if (commit) cleanup(fight, state)
         var result = result2.toDouble()
         if (caster != null) {
             val finalDamage = state.outgoingFinal[caster.getId()]

@@ -57,7 +57,7 @@ class RapidStuffPackets(private val client: GameClient) {
     val name = if (action=='E') parts[2].trim() else old!!.name
                 if(icon<1||icon>30||name!!.length<3||name.length>20||name.matches(Regex(".*[\\r\\n\\x00*<>].*")))throw IllegalArgumentException()
                 // xE renames an existing ensemble; xS explicitly replaces its equipment.
-                val objects = if (old!=null&&action=='E') old.objects else player.getEquippedObjects().stream().filter { o -> o.getPosition()>=0&&o.getPosition()<=16 }.sorted(Comparator.comparingInt(GameObject::getPosition)).map { o -> o.getGuid().toString()+","+o.getPosition() }.collect(java.util.stream.Collectors.joining(";"))
+                val objects = if (old!=null&&action=='E') old.objects else feature.inventory.SoulStoneSlot.snapshot(player)
                 val saved = QuickSets(if (old == null) Database.getStatics().getSetsData()!!.getNextId() else old.id, player.getId(), number, name, (objects)!!, icon)
                 val written = if (old==null) Database.getStatics().getSetsData()!!.add(saved) else Database.getStatics().getSetsData()!!.updateInfos(saved)
                 if(!written){player.sendMessage("Fallo de registro : conjunto anterior conservado.");return;}

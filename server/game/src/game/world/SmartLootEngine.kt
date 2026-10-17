@@ -78,6 +78,7 @@ object SmartLootEngine {
 
                 for (rule in currentRuntime.rules) {
                     if (rule.sourceMonsterId != monsterId
+                            || feature.runeshield.RuneShieldSystem.isRuneShield(rule.itemTemplateId) // Upstream 1.8.102 (SmartLootEngine.java:79).
                             || currentRuntime.excludedItems.contains(rule.itemTemplateId)
                             || Math.max(0, groupProspecting) < rule.minProspecting
                             || World.world.getObjTemplate(rule.itemTemplateId) == null) {

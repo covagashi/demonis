@@ -2455,6 +2455,35 @@ open class Effect {
     }
 
 
+    // Upstream 1.8.102 (Effect.java:2941).
+    /** Copy only this effect descriptor; never set fields on a shared spell effect. */
+    fun previewCells(fight: Fight, source: Fighter?, selected: GameCase?): ArrayList<GameCase> {
+        val copy = getCopy()
+        copy.caster = source
+        copy.cell = selected
+        return copy.getCasesImpactedInArea(fight)
+    }
+
+    // Upstream 1.8.102 (Effect.java:2947).
+    fun isCriticalEffect(): Boolean = this.isCCEffect
+
+    // Upstream 1.8.102 (Effect.java:2948).
+    fun previewDuration(): Int = this.turn
+
+    // Upstream 1.8.102 (Effect.java:2950).
+    /** Read-only counterpart of the native 81/108 heal paths. */
+    fun previewHeal(source: Fighter, target: Fighter?, amount: Int): Int {
+        val value = if (this.effectID == 108 && this.demonisHealCharacteristic >= 0)
+            Formulas.calculFinalHealWithCharacteristic(source, amount, false, this.spellID, source.getTotalStats().getEffect(this.demonisHealCharacteristic))
+        else if (this.effectID == 108 && this.demonisBestElementHeal)
+            Formulas.calculFinalHealWithCharacteristic(source, amount, false, this.spellID,
+                Math.max(Math.max(source.getTotalStats().getEffect(118), source.getTotalStats().getEffect(126)),
+                    Math.max(source.getTotalStats().getEffect(123), source.getTotalStats().getEffect(119))))
+        else
+            Formulas.calculFinalHeal(source, amount, false, this.spellID)
+        return if (this.effectID == 108) feature.modernclass.combat.EliotropeFinalEffect.adjust(source, target, this.spellID, value) else value
+    }
+
     private fun getCasesImpactedInArea(fight: Fight): ArrayList<GameCase> {
         val cells = PathFinding.getCellListFromAreaString(fight.getMap(), cell!!.getId(), feature.modernclass.combat.EliotropeSpellProjection.origin(caster, spellID).getId(), this.areaEffect!!)
         val finalCells = ArrayList<GameCase>()

@@ -55,7 +55,8 @@ class WaypointPackets(private val client: GameClient) {
             }*/
 
             val player = this.player ?: return
-            player.useZaap(id)
+            // Upstream 1.8.102 (GameClient.java:10140): una sesión de exploración de Frigost elige destino.
+            if (!feature.frigost.FrigostExploration.select(player, id)) player.useZaap(id)
         } catch (e: Exception) {
             log.error("Error en waypointUse", e)
         }

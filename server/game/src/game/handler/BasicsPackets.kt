@@ -111,7 +111,9 @@ class BasicsPackets(private val client: GameClient) {
                 if (!player.get_canaux().contains(packet[2] + ""))
                     return
 
-                msg = java.util.regex.Pattern.compile("\\|").split(packet,  2)[1]
+                // Upstream 1.8.102 (GameClient.java:2287-2289): BM carries a separate optional item-link
+                // field after the text. Do not pass its delimiter/data to the player command parser.
+                msg = java.util.regex.Pattern.compile("\\|").split(packet,  3)[1]
                 if (CommandPlayer.analyse(player, msg)) {
                     player.send("BN")
                     return
@@ -425,7 +427,7 @@ class BasicsPackets(private val client: GameClient) {
     private fun tryDirectMapTeleport(mapX: Int, mapY: Int): Boolean {
         if (this.player == null || this.player!!.getFight() != null)
             return false
-        val pool = getDirectTeleportCandidates(mapX, mapY)
+        val pool = getDirectTeleportCandidates(mapX, mapY, this.player?.getCurMap())
         for (candidate in pool) {
             if (candidate == null)
                 continue

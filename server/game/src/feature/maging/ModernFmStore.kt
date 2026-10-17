@@ -6,7 +6,11 @@ import java.util.*
 import `object`.GameObject
 
 /** One commit: native equipment resultado, exacto runa/firma quantities, bank and inventario, receipt. */
-class ModernFmStore(ds: DataSource, login: String, game: String) {
+// Upstream 1.8.102 (ModernFmStore.java:20-27): mismo libro de transacción con un ledger aparte
+// (modern_craft_receipts para la fabricación desde el banco); el constructor de 3 argumentos no cambia.
+class ModernFmStore(ds: DataSource, login: String, game: String, ledger: String) {
+    constructor(ds: DataSource, login: String, game: String) : this(ds, login, game, "modern_fm_receipts")
+
 
     class Row(o: GameObject) {
         @JvmField val id: Long = o.getGuid()
@@ -45,11 +49,12 @@ class ModernFmStore(ds: DataSource, login: String, game: String) {
 
     init {
         if (!login.matches(Regex("[A-Za-z0-9_]+")) || !game.matches(Regex("[A-Za-z0-9_]+"))) throw IllegalArgumentException("Schema")
+        require(ledger == "modern_fm_receipts" || ledger == "modern_craft_receipts") { "Ledger" }
         source = ds
         players = "`$login`.`players`"
         objects = "`$login`.`world.entity.objects`"
         banks = "`$game`.`banks`"
-        receipts = "`$game`.`modern_fm_receipts`"
+        receipts = "`$game`.`$ledger`"
     }
 
     @Throws(SQLException::class)

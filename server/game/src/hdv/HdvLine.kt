@@ -21,6 +21,8 @@ class HdvLine(val lineId: Int, toAdd: HdvEntry) {
     val entries = ArrayList<ArrayList<HdvEntry>>(3)    //La premiére ArrayList es un tabla de 3 (0=1 1=10 2=100 de cantidad)
     val strStats: String = entryStats(toAdd)
     private val rarity: Int = toAdd.gameObject!!.rarity
+    // Upstream 1.8.102 (HdvLine.java:21, 27).
+    private val runeShieldState: String = toAdd.gameObject?.getRuneShieldState() ?: ""
 
     init {
         for (i in 0 until 3)
@@ -30,7 +32,7 @@ class HdvLine(val lineId: Int, toAdd: HdvEntry) {
     }
 
     fun haveSameStats(toAdd: HdvEntry): Boolean {
-        return this.strStats.equals(entryStats(toAdd), ignoreCase = true)
+        return runeShieldState == toAdd.gameObject?.getRuneShieldState() && this.strStats.equals(entryStats(toAdd), ignoreCase = true)
                 && toAdd.gameObject!!.template.type != 85 && this.getRarity() == toAdd.gameObject.rarity //Récupére los stats de el objeto y compara con aquellos de la línea
     }
 
@@ -127,7 +129,7 @@ class HdvLine(val lineId: Int, toAdd: HdvEntry) {
 
     private fun wireStats(): String {
         val t = game.world.World.world.getObjTemplate(templateId)
-        return if (t != null && feature.rarity.ItemRarity.TYPES.contains(t.type))
+        return if (t != null && !feature.runeshield.RuneShieldSystem.isRuneShield(t) && feature.rarity.ItemRarity.TYPES.contains(t.type))
             strStats + (if (strStats.isEmpty()) "" else ",") + "f186#" + Integer.toHexString(100 + feature.rarity.ItemRarity.tier(rarity)) + "#0#0#0d0+0"
         else
             strStats

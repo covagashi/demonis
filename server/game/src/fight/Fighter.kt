@@ -394,7 +394,7 @@ class Fighter : Comparable<Fighter> {
         if (percent <= 0 || duration == 0) {
             return
         }
-        val points = Math.max(1, Math.round(getPdvMax() * (percent / 100.0)).toInt())
+        val points = calculateDemonisShieldPercent(getPdvMax(), percent)
         this.fightBuffs.add(Effect(ModernClassEffectRegistry.ZOBAL_SHIELD, points, duration,
                 percent, -1, -1, caster, spellId, true))
         SocketManager.GAME_SEND_FIGHT_GIE_TO_FIGHT(this.fight!!, 7, EffectConstant.EFFECTID_REDUCEDAMAGE,
@@ -1948,6 +1948,13 @@ class Fighter : Comparable<Fighter> {
 
     private class ZobalModifier(val effectId: Int, val value: Int, var duration: Int, val caster: Fighter?, val spellId: Int)
 
+
+    companion object {
+        // Upstream 1.8.102 (Fighter.java:406-408, sprint S07).
+        @JvmStatic
+        fun calculateDemonisShieldPercent(maximumLife: Int, percent: Int): Int =
+            if (percent <= 0) 0 else Math.max(1, Math.round(maximumLife * (percent / 100.0)).toInt())
+    }
 }
 
 /** Java String.split parity: drops trailing empty segments (incl. "" -> [""], "," -> []). */

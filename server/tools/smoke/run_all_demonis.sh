@@ -77,7 +77,8 @@ for t in demonis_smoke.py demonis_move_smoke.py demonis_npc_smoke.py \
          demonis_exchange_edge_smoke.py demonis_switch_smoke.py demonis_hdv_smoke.py \
          demonis_bank_smoke.py demonis_mount_smoke.py demonis_job_smoke.py demonis_fm_smoke.py \
          demonis_fight_end_smoke.py demonis_fight_lose_smoke.py demonis_fight_team_smoke.py \
-         demonis_dungeon_smoke.py demonis_chat_smoke.py demonis_shop_smoke.py; do
+         demonis_dungeon_smoke.py demonis_chat_smoke.py demonis_shop_smoke.py \
+         demonis_runeshield_smoke.py; do
   echo "=== $t"
   out=$(python3 "$t" 2>&1 | tail -3)
   echo "$out"

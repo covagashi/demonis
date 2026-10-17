@@ -51,10 +51,18 @@ object ModernFmRuntime {
     }
 
     @JvmStatic
-    fun requireBankAvailable(a: Account) { if (BLOCKED_BANKS.contains(a.id)) throw IllegalStateException("FM bank commit awaiting reconciliation; restart/reload required") }
+    fun requireBankAvailable(a: Account) {
+        // Upstream 1.8.102 (ModernFmRuntime.java:29).
+        feature.craft.BankCraftRuntime.requireBankAvailable(a)
+        if (BLOCKED_BANKS.contains(a.id)) throw IllegalStateException("FM bank commit awaiting reconciliation; restart/reload required")
+    }
 
     @JvmStatic
-    fun buffer(c: GameClient, packet: String): Boolean { val s = STAGE.get() ?: return false; s.packets.add(Packet(c, packet)); return true }
+    fun buffer(c: GameClient, packet: String): Boolean {
+        // Upstream 1.8.102 (ModernFmRuntime.java:30).
+        if (feature.craft.BankCraftRuntime.buffer(c, packet)) return true
+        val s = STAGE.get() ?: return false; s.packets.add(Packet(c, packet)); return true
+    }
 
     @JvmStatic
     fun cloneForAttempt(source: GameObject): GameObject { val s = STAGE.get(); return if (s == null) (if (source.quantity == 1) copy(source) else GameObject.getCloneObjet(source, 1)) else s.clone!! }
@@ -108,6 +116,8 @@ object ModernFmRuntime {
 
     private fun attempt(p: Player, s: Session, j: JobAction, targetId: Long, runeTemplate: Int, signatureId: Long) {
         val target = p.getItems().get(targetId); val rune = Rune.getRuneById(runeTemplate)
+        // Upstream 1.8.102 (ModernFmRuntime.java:69).
+        require(target == null || !feature.runeshield.RuneShieldSystem.isRuneShield(target.getTemplate())) { "Utilisez l'amélioration dédiée du Bouclier Runique." }
         if (target == null || rune == null) throw IllegalArgumentException("Selecciona un objeto y una runa referenciada.")
         var component: GameObject? = null; var bank = false
         for (o in p.getItems().values) if (o.template.getId() == runeTemplate && o.position == -1 && o.quantity > 0 && !o.isAttach()) { component = o; break }

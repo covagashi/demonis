@@ -131,12 +131,9 @@ fun Player.parseToGM(): String {
         } else {
             if (get_title().toInt() == 2)
                 set_title(0)
-            val g = this.getGroupe()
-            var level = this.getLevel()
-            if (g != null)
-                if (!g.isPlayer() || this.get_size() <= 0) // Si es un grupo no jugador o que el se es invisible se oculto el tendrá
-                    level = 1
-            str.append(if (level > 99) (if (level > 199) (2) else (1)) else (0)).append(";")
+            // Upstream 1.8.102 (Player.java:2691-2693): le rôle d'administration ne supprime pas l'aura de
+            // puissance. L'invisibilité conserve son masquage, même sans groupe de droits.
+            str.append(Player.powerAura(this.getLevel(), this.get_size())).append(";")
         }
         str.append(";") //Emote
         str.append(";") //Emote temporizador
@@ -217,6 +214,9 @@ fun Player.getGMStuffString(): String {
             str.append(java.lang.Integer.toHexString((mimibiote).toInt()))
         } else {
             str.append(java.lang.Integer.toHexString(`object`.getTemplate().getId()))
+            // Upstream 1.8.102 (Player.java:2817-2818).
+            if (feature.runeshield.RuneShieldSystem.isRuneShield(`object`.getTemplate()))
+                str.append("~82~1~RSV2:").append(feature.runeshield.RuneShieldSystem.appearanceChoice(`object`))
         }
     }
 

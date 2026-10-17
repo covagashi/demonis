@@ -88,13 +88,15 @@ def play_fight(g, me, grid, seen, max_turns=40, pass_turns=0):
             step = next((grid.step(mine, d) for d in "abcdefgh"
                          if grid.step(mine, d) >= 0 and grid.step(mine, d) not in occupied
                          and grid.dist(grid.step(mine, d), target) < grid.dist(mine, target)), None)
-            if step is not None:
-                g.send("GA001" + cellcode(mine) + cellcode(step))
-                moved = g.drain(2)
-                seen += moved
-                track(moved, state, obs)
-                state[me][0] = step
-            break
+            if step is None:
+                break
+            g.send("GA001" + cellcode(mine) + cellcode(step))
+            moved = g.drain(2)
+            seen += moved
+            track(moved, state, obs)
+            state[me][0] = step
+            # Desde la 1.8.102 la IA puede atacar y retirarse tras un aliado (sin línea de visión):
+            # tras el paso se vuelve a intentar en el mismo turno en vez de pasarlo.
         if obs["ge"]:
             break
         g.send("Gt")

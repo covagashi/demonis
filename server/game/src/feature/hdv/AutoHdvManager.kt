@@ -39,6 +39,9 @@ class AutoHdvManager private constructor() {
     private var nextGenerationAt: Long = 0
     private var nextCleanupAt: Long = 0
     private var exoStockCount: Int = 0
+    // Upstream 1.8.102 (AutoHdvManager.java:45-49): a accumulated expiry backlog must not hold Game's
+    // startup/main loop.
+    private var orphanCursor = Long.MIN_VALUE
 
     @Synchronized
     fun initialize() {
@@ -49,8 +52,7 @@ class AutoHdvManager private constructor() {
         AutoHdvRules.loadCatalog()
         ensureHdvStorageCapacity()
         ensureMetadataTable()
-        cleanupExpiredMountCertificateOffers()
-        cleanupExpired()
+        val cleanupPending = cleanupExpired()
         cleanupInvalidMountCertificateOffers()
         eligibleTemplates.clear()
         eligibleDofusTemplates.clear()
@@ -69,7 +71,7 @@ class AutoHdvManager private constructor() {
         }
 
         nextGenerationAt = System.currentTimeMillis() + 5000L
-        nextCleanupAt = System.currentTimeMillis() + 60000L
+        nextCleanupAt = System.currentTimeMillis() + (if (cleanupPending) CLEANUP_RETRY_MILLIS else 60000L)
         log.info("[v1.5.0] Automatic HDV ready: maxOffers="
                 + Config.INSTANCE.AUTO_HDV_MAX_OFFERS
                 + ", batchSize=" + Config.INSTANCE.AUTO_HDV_BATCH_SIZE
@@ -88,9 +90,10 @@ class AutoHdvManager private constructor() {
         val now = System.currentTimeMillis()
 
         if (now >= nextCleanupAt) {
-            cleanupExpiredMountCertificateOffers()
-            cleanupExpired()
+            // Schedule before work as well: a failure must not become a tight retry loop.
             nextCleanupAt = now + 60000L
+            val cleanupPending = cleanupExpired()
+            nextCleanupAt = System.currentTimeMillis() + (if (cleanupPending) CLEANUP_RETRY_MILLIS else 60000L)
         }
 
         if (now < nextGenerationAt) {
@@ -105,6 +108,8 @@ class AutoHdvManager private constructor() {
         val current = countSystemEntries()
         val max = Math.max(0, Config.INSTANCE.AUTO_HDV_MAX_OFFERS)
         val batch = Math.min(Math.max(1, Config.INSTANCE.AUTO_HDV_BATCH_SIZE), Math.max(0, max - current))
+        if (batch == 0)
+            return // No generation: do not traverse a full market just to count exotics.
         exoStockCount = 0
         val seenExotics = HashSet<Long>()
         for (h in World.world.getHdvs()) for (e in h.getAllEntry()) {
@@ -491,7 +496,8 @@ class AutoHdvManager private constructor() {
                 "`created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP," +
                 "`expires_at` TIMESTAMP NOT NULL," +
                 "PRIMARY KEY (`hdv_entry_id`)," +
-                "KEY `idx_demonis_system_hdv_expire` (`expires_at`)" +
+                "KEY `idx_demonis_system_hdv_expire` (`expires_at`)," +
+                "KEY `idx_demonis_system_hdv_item` (`item_id`)" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
 
         try {
@@ -541,11 +547,18 @@ class AutoHdvManager private constructor() {
         }
     }
 
-    private fun cleanupExpired() {
+    // Upstream 1.8.102 (AutoHdvManager.java:574-626): por lotes y con presupuesto de tiempo.
+    private fun cleanupExpired(): Boolean {
         val expired = loadMetadataEntries(true)
-
+        // One linear snapshot per batch, instead of one full market scan per item.
+        val systemEntries = indexSystemEntries()
+        val started = System.nanoTime()
+        var processed = 0
         for (systemEntry in expired) {
-            val managed = findSystemEntry(systemEntry)
+            if (processed > 0 && System.nanoTime() - started >= CLEANUP_BUDGET_NANOS)
+                break
+            processed++
+            val managed = systemEntries[systemEntry.itemId]
             val memoryEntry = managed?.entry
 
             if (memoryEntry != null && !matchesMetadata(memoryEntry, systemEntry)) {
@@ -554,6 +567,9 @@ class AutoHdvManager private constructor() {
                 deleteMetadataByItemId(systemEntry.itemId)
                 continue
             }
+
+            if (managed != null && cleanupExpiredMountCertificateOffer(managed))
+                continue // A failed certificate deletion must never fall through to generic cleanup.
 
             if (managed != null && managed.hdv.delEntry(memoryEntry)) {
                 Database.getDynamics().hdvObjectData.delete(memoryEntry!!.gameObject!!.getGuid())
@@ -568,22 +584,22 @@ class AutoHdvManager private constructor() {
             deleteMetadataByItemId(systemEntry.itemId)
         }
 
-        removeOrphanMetadata()
+        if (!expired.isEmpty())
+            return processed < expired.size || expired.size == CLEANUP_BATCH_SIZE
+        return removeOrphanMetadata(systemEntries)
     }
 
-    private fun findSystemEntry(metadata: SystemEntry?): ManagedMemoryEntry? {
-        if (metadata == null)
-            return null
-
+    private fun indexSystemEntries(): MutableMap<Long, ManagedMemoryEntry> {
+        val entries = HashMap<Long, ManagedMemoryEntry>()
         for (hdv in World.world.getHdvs()) {
             for (entry in hdv.getAllEntry()) {
                 if (entry.owner != SYSTEM_OWNER || entry.gameObject == null)
                     continue
-                if (entry.gameObject.getGuid() == metadata.itemId)
-                    return ManagedMemoryEntry(hdv, entry)
+                // Preserve the first exact container, including HDV map aliases.
+                entries.putIfAbsent(entry.gameObject.getGuid(), ManagedMemoryEntry(hdv, entry))
             }
         }
-        return null
+        return entries
     }
 
     private fun matchesMetadata(entry: HdvEntry?, metadata: SystemEntry?): Boolean {
@@ -607,33 +623,36 @@ class AutoHdvManager private constructor() {
         }
     }
 
-    private fun removeOrphanMetadata() {
-        val knownItemIds = HashSet<Long>()
-        for (hdv in World.world.getHdvs()) {
-            for (entry in hdv.getAllEntry()) {
-                if (entry.owner == SYSTEM_OWNER && entry.gameObject != null)
-                    knownItemIds.add(entry.gameObject.getGuid())
-            }
-        }
-
+    // Upstream 1.8.102 (AutoHdvManager.java:646-673): recorrido por cursor, ORPHAN_BATCH_SIZE filas por vez.
+    private fun removeOrphanMetadata(systemEntries: Map<Long, ManagedMemoryEntry>): Boolean {
         try {
             Database.getDynamics().dataSource.connection.use { connection ->
-                connection.createStatement().use { statement ->
-                    statement.executeQuery(
-                            "SELECT `item_id` FROM `demonis_system_hdv_entries`").use { result ->
-                        val orphanItemIds = ArrayList<Long>()
+                connection.prepareStatement(
+                        "SELECT `hdv_entry_id`,`item_id` FROM `demonis_system_hdv_entries`"
+                                + " WHERE `hdv_entry_id`>? ORDER BY `hdv_entry_id` LIMIT " + ORPHAN_BATCH_SIZE).use { statement ->
+                    statement.setLong(1, orphanCursor)
+                    val orphanItemIds = ArrayList<Long>()
+                    var scanned = 0
+                    statement.executeQuery().use { result ->
                         while (result.next()) {
+                            orphanCursor = result.getLong("hdv_entry_id")
+                            scanned++
                             val itemId = result.getLong("item_id")
-                            if (!knownItemIds.contains(itemId))
+                            if (!systemEntries.containsKey(itemId))
                                 orphanItemIds.add(itemId)
                         }
-                        for (itemId in orphanItemIds)
-                            deleteMetadataByItemId(itemId)
                     }
+                    for (itemId in orphanItemIds)
+                        deleteMetadataByItemId(itemId)
+                    if (scanned == ORPHAN_BATCH_SIZE)
+                        return true
+                    orphanCursor = Long.MIN_VALUE
                 }
             }
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            log.error("[v1.8.61] Automatic HDV orphan scan deferred: " + e.message)
         }
+        return false
     }
 
     // Versión de upstream 1.8.102 (AutoHdvManager.java, getManagedSystemOfferCount): las métadonnées
@@ -660,10 +679,11 @@ class AutoHdvManager private constructor() {
     @Synchronized
     fun cleanupAllManagedSystemOffers(): Int {
         val managedEntries = loadMetadataEntries(false)
+        val systemEntries = indexSystemEntries()
         var removed = 0
 
         for (systemEntry in managedEntries) {
-            val managed = findSystemEntry(systemEntry)
+            val managed = systemEntries[systemEntry.itemId]
             val memoryEntry = managed?.entry
 
             if (memoryEntry == null) {
@@ -693,7 +713,7 @@ class AutoHdvManager private constructor() {
             removed++
         }
 
-        removeOrphanMetadata()
+        removeOrphanMetadata(indexSystemEntries())
         return removed
     }
 
@@ -715,7 +735,7 @@ class AutoHdvManager private constructor() {
 
     private fun loadMetadataEntries(expiredOnly: Boolean): ArrayList<SystemEntry> {
         val sql = "SELECT `item_id` FROM `demonis_system_hdv_entries`" +
-                (if (expiredOnly) " WHERE `expires_at` <= NOW()" else "")
+                (if (expiredOnly) " WHERE `expires_at` <= NOW() ORDER BY `expires_at`,`hdv_entry_id` LIMIT " + CLEANUP_BATCH_SIZE else "")
         val entries = ArrayList<SystemEntry>()
         try {
             Database.getDynamics().dataSource.connection.use { connection ->
@@ -735,7 +755,6 @@ class AutoHdvManager private constructor() {
     @Synchronized
     fun shutdown() {
         if (Config.INSTANCE.AUTO_HDV_ENABLED) {
-            cleanupExpiredMountCertificateOffers()
             cleanupExpired()
         }
     }
@@ -747,63 +766,34 @@ class AutoHdvManager private constructor() {
     /**
      * Quita antes del limpieza genérico los certificados système expirés a fin de poder eliminar su Mount asociada en toda seguridad.
      */
-    private fun cleanupExpiredMountCertificateOffers() {
-        val expiredIds = ArrayList<Int>()
-        val select = "SELECT `hdv_entry_id` FROM `demonis_system_hdv_entries` WHERE `expires_at` <= NOW()"
-        try {
-            Database.getDynamics().dataSource.connection.use { connection ->
-                connection.createStatement().use { statement ->
-                    statement.executeQuery(select).use { result ->
-                        while (result.next()) {
-                            expiredIds.add(result.getInt(1))
-                        }
-                    }
-                }
-            }
-        } catch (e: Exception) {
-            log.error("[v1.5.4] Automatic HDV: lectura de expiraciones imposible : " + e.message)
-            return
+    // Upstream 1.8.102 (AutoHdvManager.java:785-812): un certificado por llamada, desde cleanupExpired.
+    private fun cleanupExpiredMountCertificateOffer(managed: ManagedMemoryEntry): Boolean {
+        val entry = managed.entry
+        val `object` = entry.gameObject
+        if (`object` == null || `object`.getTemplate() == null
+                || `object`.getTemplate().getType() != Constant.ITEM_TYPE_CERTIF_MONTURE) {
+            return false
         }
+        val hdv = managed.hdv
 
-        if (expiredIds.isEmpty()) {
-            return
+        // La línea HDV desaparece antes de el objeto a fin que un fallo ultérieur nunca rende el certificado a nuevo achetable.
+        if (!Database.getDynamics().hdvObjectData.deleteSafe(`object`.getGuid())) {
+            log.error("[v1.5.4] Automatic HDV: certificado de sistema expirado " + `object`.getGuid()
+                    + " conservado porque la línea hdvs_items no pudo eliminarse.")
+            return true
         }
+        hdv.delEntry(entry)
 
-        val candidates = ArrayList<HdvEntry>()
-        for (hdv in World.world.getHdvs()) {
-            for (entry in hdv.getAllEntry()) {
-                if (entry != null && entry.owner == SYSTEM_OWNER && expiredIds.contains(entry.id)) {
-                    candidates.add(entry)
-                }
-            }
+        val objectDeleted = Database.getStatics().objectData.deleteSafe(`object`.getGuid())
+        if (objectDeleted) {
+            World.world.removeGameObject(`object`.getGuid())
+            deleteSystemMountCertificate(`object`)
+        } else {
+            log.error("[v1.5.4] Automatic HDV: certificado de sistema expirado " + `object`.getGuid()
+                    + " retirado del HDV pero conservado en base para diagnóstico ; su Mount no se elimina.")
         }
-
-        for (entry in candidates) {
-            val `object` = entry.gameObject
-            if (`object` == null || `object`.getTemplate() == null
-                    || `object`.getTemplate().getType() != Constant.ITEM_TYPE_CERTIF_MONTURE) {
-                continue
-            }
-            val hdv = World.world.getHdv(entry.hdvId) ?: continue
-
-            // La línea HDV desaparece antes de el objeto a fin que un fallo ultérieur nunca rende el certificado a nuevo achetable.
-            if (!Database.getDynamics().hdvObjectData.deleteSafe(`object`.getGuid())) {
-                log.error("[v1.5.4] Automatic HDV: certificado de sistema expirado " + `object`.getGuid()
-                        + " conservado porque la línea hdvs_items no pudo eliminarse.")
-                continue
-            }
-            hdv.delEntry(entry)
-
-            val objectDeleted = Database.getStatics().objectData.deleteSafe(`object`.getGuid())
-            if (objectDeleted) {
-                World.world.removeGameObject(`object`.getGuid())
-                deleteSystemMountCertificate(`object`)
-            } else {
-                log.error("[v1.5.4] Automatic HDV: certificado de sistema expirado " + `object`.getGuid()
-                        + " retirado del HDV pero conservado en base para diagnóstico ; su Mount no se elimina.")
-            }
-            cleanupManagedMountCertificateMetadata(entry.id)
-        }
+        cleanupManagedMountCertificateMetadata(entry.id)
+        return true
     }
 
     /**
@@ -1097,6 +1087,12 @@ class AutoHdvManager private constructor() {
 
         @JvmField
         val SYSTEM_MOUNT_OWNER = 0
+
+        // Upstream 1.8.102 (AutoHdvManager.java:45-48).
+        private const val CLEANUP_BATCH_SIZE = 100
+        private const val ORPHAN_BATCH_SIZE = 200
+        private const val CLEANUP_BUDGET_NANOS = 100_000_000L
+        private const val CLEANUP_RETRY_MILLIS = 1000L
 
         private val LEGITIMATE_DOFUS_TEMPLATE_IDS = HashSet<Int>()
         private val OVER_ELIGIBLE_STATS = HashSet<Int>()

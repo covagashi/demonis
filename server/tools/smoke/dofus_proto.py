@@ -249,6 +249,9 @@ def login_and_enter(login_host, login_port, game_host, gi_drain=4,
         if p and p.startswith("ALK"):
             break
     g.send("AS%d" % char_id); g.as_burst = g.drain(4)
+    # Demonis 1.8.102: el cliente anuncia la casilla de piedra de alma antes de GC (sin YSS1 el game
+    # rechaza la entrada). StarLoco ignora el paquete.
+    g.send("YSS1"); g.as_burst += g.drain(1)
     g.send("GC"); gc_pkts = g.drain(3)
     g.send("GI")
     return g, gc_pkts + g.drain(gi_drain)

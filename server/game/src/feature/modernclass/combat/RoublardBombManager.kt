@@ -201,6 +201,13 @@ class RoublardBombManager private constructor() {
 
     private val statesByFight = WeakHashMap<Fight, BombFightState>()
 
+    // Upstream 1.8.102 (RoublardBombManager.java:63).
+    /** Consultation pure, sans création de bombes ni expiration de leurs états. */
+    @Synchronized
+    fun hasPreviewContext(fight: Fight?): Boolean {
+        return statesByFight.containsKey(fight)
+    }
+
     @Synchronized
     fun canSpawn(caster: Fighter?, cell: GameCase?): Boolean {
         return (caster != null

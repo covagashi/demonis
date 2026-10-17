@@ -308,6 +308,10 @@ class JobAction {
             }
         }
         player.setAway(false)
+        // Upstream 1.8.102 (JobAction.java:296-299): UI queue may advance only after the native harvest
+        // was consumed and rewarded. No acknowledgement for cancellation, missing templates or a protector combat.
+        if (!this.isCraft && player.fight == null)
+            SocketManager.send(player, "YHQ|" + player.getCurMap().getId() + "|" + cell.getId() + "|" + GA.id)
     }
 
 
@@ -865,6 +869,10 @@ class JobAction {
             }
 
             val type = ingredient.getTemplate().getType()
+            // Upstream 1.8.102 (JobAction.java:919-921).
+            if (feature.runeshield.RuneShieldSystem.isRuneShield(ingredient.getTemplate())) {
+                this.rejectMagingAttempt("Utilisez l'amélioration dédiée du Bouclier Runique."); return
+            }
             val attached = ingredient.isAttach()
             val modifiable = MagingIngredientPolicy.isModifiableObject(type,
                     ingredient.getTemplate().getPACost(), ingredient.getPosition(), ingredient.getObvijevanPos(),

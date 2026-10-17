@@ -136,6 +136,20 @@ class GameClient {
      * Una coordonnee ausente nunca debe enviar hacia una otro coordonnee.
      * Los variantes exterieures pasan antes de los interieurs al mismo emplazamiento.
      */
+    // Upstream 1.8.102 (GameClient.java:2645-2655).
+    @JvmStatic
+    fun getDirectTeleportCandidates(mapX: Int, mapY: Int, origin: GameMap?): MutableList<GameMap> {
+        // BaM transports coordinates, not a world ID. Resolve them in the
+        // player's current world; never silently fall back to another atlas.
+        val area = origin?.getSubArea()?.area ?: return ArrayList()
+        val superArea = area.superArea
+        val candidates = getDirectTeleportCandidates(mapX, mapY)
+        candidates.removeIf { map -> map.getSubArea()?.area == null || map.getSubArea()?.area?.superArea != superArea }
+        return candidates
+    }
+
+    // Coordinate-only helper retained for the existing isolated policy tests.
+    // Runtime teleportation must use the world-scoped overload above.
     @JvmStatic
     fun getDirectTeleportCandidates(mapX: Int, mapY: Int): MutableList<GameMap> {
         val candidates: LinkedHashMap<Short, GameMap> = LinkedHashMap()
@@ -149,7 +163,13 @@ class GameClient {
             val leftPriority = if (left.getOutDoor() == 1) 0 else 1
             val rightPriority = if (right.getOutDoor() == 1) 0 else 1
             if (leftPriority != rightPriority) java.lang.Integer.compare(leftPriority, rightPriority)
-            else java.lang.Short.compare(left.getId(), right.getId())
+            else {
+                // Upstream 1.8.102 (GameClient.java:2673-2676).
+                val leftModern = if (feature.frigost.FrigostSurfaceIndex.isPrimary(left.getId().toInt())) 0 else 1
+                val rightModern = if (feature.frigost.FrigostSurfaceIndex.isPrimary(right.getId().toInt())) 0 else 1
+                if (leftModern != rightModern) java.lang.Integer.compare(leftModern, rightModern)
+                else java.lang.Short.compare(left.getId(), right.getId())
+            }
         })
         return ordered
     }
@@ -194,6 +214,14 @@ class GameClient {
                 } else {
                     ((exchangeAction.value as CraftSecure)).cancel()
                 }
+            }
+            // Upstream 1.8.102 (GameClient.java:5980-5986).
+            ExchangeAction.RUNE_SHIELD_FEEDING -> {
+                (exchangeAction.value as? feature.runeshield.RuneShieldFeedingSession)?.close()
+                // A runic session reserves only RAM selection. Its acknowledged
+                // transaction owns persistence; EV must not rewrite a full
+                // player/inventory snapshot (especially after uncertain COMMIT).
+                return
             }
             ExchangeAction.CRAFTING -> {
                 player.setDoAction(false)
@@ -273,6 +301,8 @@ class GameClient {
     @JvmField var pendingManualMonsterTargetAt = 0L
     @JvmField var currentDialogQuestionId = -1
     @JvmField var heroQuestClient = false
+    // Upstream 1.8.102 (GameClient.java:120): el cliente anunció la casilla de piedra de alma (YSS1).
+    @JvmField var soulStoneClient = false
     @JvmField var timeLastTaverne = 0L
     @JvmField var lastPacketTime = 0L
     @JvmField var action = 0L
@@ -758,6 +788,16 @@ class GameClient {
     private fun VerifToSet(itemtoEquip: MutableMap<Int, Long>, itemsEquipe: MutableList<GameObject>, pos: Int) {
         val player = this.player ?: return
         val Objold = player.getObjetByPos3(pos,itemsEquipe)
+
+        // Upstream 1.8.102 (GameClient.java:1227-1230).
+        if (pos == Constant.ITEM_POS_PIERRE_AME) {
+            if (!itemtoEquip.containsKey(pos)) return
+            if (itemtoEquip.get(pos) == 0L) {
+                if (Objold != null) UnsetItem(Objold)
+                return
+            }
+        }
+
         if (itemtoEquip.get(pos) != null) {
             val ToEquipGUID = itemtoEquip.get(pos)
             if (player.getItems().get(itemtoEquip.get(pos)) != null) {
@@ -801,19 +841,21 @@ class GameClient {
 
     /** Own authenticated Héros path, native equipment operations && actual per-slot readback. */
     fun applyHeroQuickSet(number: Int, expectedFingerprint: String ): MutableMap<String, Any?> {
+        val heroPlayer = checkNotNull(player) { "Héros sans personnage" }
+        if(!soulStoneClient)return feature.heroes.HeroTeamActions.result(heroPlayer,"refused","Client Demonis à mettre à jour ; aucun équipement modifié")
         val problem =feature.heroes.HeroTeamActions.unavailable(player)
         if(!heroQuestClient||problem!=null)return feature.heroes.HeroTeamActions.result((player)!!,"refused",if (problem==null) "Sesión Héroe requerida" else problem)
         val candidates: MutableList<QuickSets> = ArrayList();for (s in World.world.getSetsByPlayer(player!!.getId()))if(s.nb==number)candidates.add(s)
         if(candidates.size!=1)return feature.heroes.HeroTeamActions.result(player!!,"refused","Ensemble absent ou ambigu")
         val set =candidates.get(0)
         if(!feature.heroes.HeroTeamActions.fingerprint(set).equals(expectedFingerprint))return feature.heroes.HeroTeamActions.result(player!!,"refused","Conjunto modificado desde el resumen")
-        val positions = intArrayOf(Constant.ITEM_POS_AMULETTE,Constant.ITEM_POS_ANNEAU1,Constant.ITEM_POS_ANNEAU2,Constant.ITEM_POS_CEINTURE,Constant.ITEM_POS_BOTTES,Constant.ITEM_POS_COIFFE,Constant.ITEM_POS_CAPE,Constant.ITEM_POS_ARME,Constant.ITEM_POS_FAMILIER,Constant.ITEM_POS_DRAGODINDE,Constant.ITEM_POS_DOFUS1,Constant.ITEM_POS_DOFUS2,Constant.ITEM_POS_DOFUS3,Constant.ITEM_POS_DOFUS4,Constant.ITEM_POS_DOFUS5,Constant.ITEM_POS_DOFUS6,Constant.ITEM_POS_BOUCLIER)
-        val expected: MutableMap<Int, Long> = HashMap()
-        try{for (entry in java.util.regex.Pattern.compile(";").split(set.objects)) {if(entry.isEmpty())continue;
-    val bits =java.util.regex.Pattern.compile(",").split(entry);
-    val pos =(bits[1]).toInt();
-    val id =(bits[0]).toLong();
-    var allowed =false;for (slot in positions)if(slot==pos)allowed=true;if(!allowed||expected.put(pos,id)!=null)throw IllegalArgumentException();}}
+        val positions = intArrayOf(Constant.ITEM_POS_AMULETTE,Constant.ITEM_POS_ANNEAU1,Constant.ITEM_POS_ANNEAU2,Constant.ITEM_POS_CEINTURE,Constant.ITEM_POS_BOTTES,Constant.ITEM_POS_COIFFE,Constant.ITEM_POS_CAPE,Constant.ITEM_POS_ARME,Constant.ITEM_POS_FAMILIER,Constant.ITEM_POS_DRAGODINDE,Constant.ITEM_POS_DOFUS1,Constant.ITEM_POS_DOFUS2,Constant.ITEM_POS_DOFUS3,Constant.ITEM_POS_DOFUS4,Constant.ITEM_POS_DOFUS5,Constant.ITEM_POS_DOFUS6,Constant.ITEM_POS_BOUCLIER,Constant.ITEM_POS_PIERRE_AME)
+        var expected: MutableMap<Int, Long> = HashMap()
+        // Upstream 1.8.102 (GameClient.java:1284): el conjunto se valida con SoulStoneSlot.readSet.
+        try{
+            expected=feature.inventory.SoulStoneSlot.readSet(heroPlayer,set.objects)
+            if(expected.get(Constant.ITEM_POS_PIERRE_AME)==0L)expected.remove(Constant.ITEM_POS_PIERRE_AME)
+        }
         catch (error: RuntimeException){return feature.heroes.HeroTeamActions.result(player!!,"refused","Definición nativa del conjunto inválida");}
         for (id in expected.values)if(!player!!.getItems().containsKey(id))return feature.heroes.HeroTeamActions.result(player!!,"refused","Objeto del conjunto ausente del saco ; ningún equipo modificado")
         if(HashSet(expected.values).size!=expected.size)return feature.heroes.HeroTeamActions.result(player!!,"refused","Mismo objeto referenciado varias veces ; ningún equipo modificado")
@@ -884,16 +926,10 @@ class GameClient {
             val playerId = player.getId()
             val set = World.world.getSetByPersoIDandNB(playerId, nb)
             if(set != null){
-                val items = java.util.regex.Pattern.compile(";").split(set.objects)
                 val itemsEquipe = player.getEquippedObjects()
-                val itemtoEquip: MutableMap<Int, Long> = HashMap()
-                for (item in items) {
-                    if(item.isEmpty())continue
-                    val param = java.util.regex.Pattern.compile(",").split(item)
-                    val guid = (param[0]).toLong()
-                    val pos = (param[1]).toInt()
-                    itemtoEquip.put(pos, guid)
-                }
+                // Upstream 1.8.102 (GameClient.java:1339-1340).
+                if (!soulStoneClient) { player.sendMessage("Client Demonis à mettre à jour avant d'équiper cet ensemble."); return }
+                val itemtoEquip: MutableMap<Int, Long> = feature.inventory.SoulStoneSlot.readSet(player,set.objects)
 
                 VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_AMULETTE)
                 VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_ANNEAU1)
@@ -912,6 +948,8 @@ class GameClient {
                 VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_DOFUS5)
                 VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_DOFUS6)
                 VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_BOUCLIER)
+
+                VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_PIERRE_AME)
                 player.sendMessage("Tu equipo rápido '" + set.name + "' ha sido equipado")
             }
             else{
@@ -1191,6 +1229,13 @@ class GameClient {
             val player = this.player!!
             if (!player.hasItemGuid(id) || `object` == null)
                 return
+            // Upstream 1.8.102 (GameClient.java:8776-8781).
+            if (position == Constant.ITEM_POS_PIERRE_AME && !soulStoneClient
+                    || position == Constant.ITEM_POS_ARME && feature.inventory.SoulStoneSlot.emptyStone(`object`)
+                    || position == Constant.ITEM_POS_PIERRE_AME && !feature.inventory.SoulStoneSlot.emptyStone(`object`)) {
+                player.sendMessage("Emplacement incompatible : utilisez le slot Pierre d'âme du client Demonis à jour.")
+                return
+            }
             if (player.getFight() != null)
                 if (player.getFight().getState() > Constant.FIGHT_STATE_ACTIVE)
                     return
@@ -1344,22 +1389,18 @@ class GameClient {
                     SocketManager.GAME_SEND_Im_PACKET(player, "119|44;"+ `object`.getTemplate().getId()) // si le this.player ne v?rifie pas les conditions diverses
                     return
                 }
-                if ((position == Constant.ITEM_POS_BOUCLIER && player.getObjetByPos(Constant.ITEM_POS_ARME) != null) || (position == Constant.ITEM_POS_ARME && player.getObjetByPos(Constant.ITEM_POS_BOUCLIER) != null)) {
-                    if (this.player!!.getObjetByPos(Constant.ITEM_POS_ARME) != null) {
-                        if (this.player!!.getObjetByPos(Constant.ITEM_POS_ARME)!!.getTemplate().isTwoHanded() && !(ArrayUtils.contains(Constant.SHIELD_HANDLING_EXCEPTIONS ,`object`.getTemplate().getId()) ) ) {
-                            SocketManager.GAME_SEND_Im_PACKET(this.player!!, "119|44;"+ `object`.getTemplate().getId() ) // si le this.player ne v?rifie pas les conditions diverses
-                            this.player!!.sendMessage("No puedes equipar un escudo cuando tienes un 'arma a dos manos' equipada")
-                            return
-                        }
-                    }
-                    else {
-                        if ( `object`.getTemplate().isTwoHanded() && !(ArrayUtils.contains(Constant.SHIELD_HANDLING_EXCEPTIONS ,this.player!!.getObjetByPos(Constant.ITEM_POS_BOUCLIER)!!.getTemplate().getId()) )) {
-                            SocketManager.GAME_SEND_Im_PACKET(this.player!!, "119|44;" + `object`.getTemplate().getId()) // si le this.player ne v?rifie pas les conditions diverses
-                            this.player!!.sendMessage("No puedes equipar un 'arma a dos manos' cuando tienes un escudo equipado")
-                            return
-                        }
-                    }
-
+                // Upstream 1.8.102 (GameClient.java:8936-8945): el bouclier runique admite armas a dos manos.
+                val equippedWeapon = player.getObjetByPos(Constant.ITEM_POS_ARME)
+                if (position == Constant.ITEM_POS_BOUCLIER && equippedWeapon != null
+                        && equippedWeapon.getTemplate().isTwoHanded()
+                        && !feature.runeshield.RuneShieldSystem.permitsTwoHanded(`object`.getTemplate().getId())) {
+                    SocketManager.GAME_SEND_Im_PACKET(player, "119|44;" + `object`.getTemplate().getId()); return
+                }
+                val equippedShield = player.getObjetByPos(Constant.ITEM_POS_BOUCLIER)
+                if (position == Constant.ITEM_POS_ARME && `object`.getTemplate().isTwoHanded()
+                        && equippedShield != null
+                        && !feature.runeshield.RuneShieldSystem.permitsTwoHanded(equippedShield.getTemplate().getId())) {
+                    SocketManager.GAME_SEND_Im_PACKET(player, "119|44;" + `object`.getTemplate().getId()); return
                 }
 
                 if (`object`.getTemplate().getLevel() > player.getLevel()) {// si le this.player n'a pas le level

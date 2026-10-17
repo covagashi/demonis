@@ -174,8 +174,6 @@
     <ID>EmptyElseBlock:GameCase.kt$GameCase$if (this.getObject()!!.state != JobConstant.IOBJECT_STATE_FULL) return</ID>
     <ID>EmptyElseBlock:GameCase.kt$GameCase$if(this._fighters != null) for (fighter in this._fighters!!) return fighter</ID>
     <ID>EmptyElseBlock:GameCase.kt$GameCase${}</ID>
-    <ID>EmptyElseBlock:GameClient.kt$GameClient$if(!allowed||expected.put(pos,id)!=null)throw IllegalArgumentException()</ID>
-    <ID>EmptyElseBlock:GameClient.kt$GameClient$if(entry.isEmpty())continue</ID>
     <ID>EmptyElseBlock:GameObject.kt$GameObject.Companion${ }</ID>
     <ID>EmptyElseBlock:HdvSaleRuntime.kt$HdvSaleRuntime$if (committed) notifySale(buyer, p!!)</ID>
     <ID>EmptyElseBlock:HdvSaleRuntime.kt$HdvSaleRuntime$if (committed) notifySale(buyer, p)</ID>
@@ -498,6 +496,7 @@
     <ID>SwallowedException:CommandAdmin.kt$CommandAdmin$e: Exception</ID>
     <ID>SwallowedException:CommandAdmin.kt$CommandAdmin$invalid: RuntimeException</ID>
     <ID>SwallowedException:CryptManager.kt$CryptManager.Companion$e: Exception</ID>
+    <ID>SwallowedException:DemonisPackets.kt$DemonisPackets$uncertain: IllegalStateException</ID>
     <ID>SwallowedException:DiscordBot.kt$DiscordBot$e: Exception</ID>
     <ID>SwallowedException:Effect.kt$Effect$e: Exception</ID>
     <ID>SwallowedException:EffectTrigger.kt$EffectTrigger$e: Exception</ID>
@@ -527,7 +526,10 @@
     <ID>SwallowedException:ModernFmRuntime.kt$ModernFmRuntime$unavailable: java.sql.SQLException</ID>
     <ID>SwallowedException:Monster.kt$Monster$e: Exception</ID>
     <ID>SwallowedException:MountPark.kt$MountPark$e: Exception</ID>
+    <ID>SwallowedException:ObjectData.kt$ObjectData$unavailable: SQLException</ID>
+    <ID>SwallowedException:ObjectData.kt$ObjectData$uncertain: SQLException</ID>
     <ID>SwallowedException:ObjectPackets.kt$ObjectPackets$e: Exception</ID>
+    <ID>SwallowedException:ObjectPackets.kt$ObjectPackets$uncertain: feature.runeshield.RuneShieldCommitUncertainException</ID>
     <ID>SwallowedException:ObjectTemplate.kt$ObjectTemplate$e: Exception</ID>
     <ID>SwallowedException:PanelPackets.kt$PanelPackets$e: Exception</ID>
     <ID>SwallowedException:PetEntry.kt$PetEntry$e: Exception</ID>
@@ -542,7 +544,6 @@
     <ID>SwallowedException:SpellPackets.kt$SpellPackets$e: RuntimeException</ID>
     <ID>SwallowedException:Start.kt$Start.starting$e: Exception</ID>
     <ID>SwallowedException:World.kt$World$e: Exception</ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:GameClient.kt$GameClient$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:HdvMarketProtocol.kt$HdvMarketProtocol$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:RapidStuffPackets.kt$RapidStuffPackets$IllegalArgumentException()</ID>
     <ID>ThrowsCount:AchievementCatalog.kt$AchievementCatalog$fun validate()</ID>
@@ -760,6 +761,7 @@
     <ID>TooGenericExceptionCaught:PathFinding.kt$PathFinding.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PetEntry.kt$PetEntry$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Player.kt$Player$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Player.kt$Player.Companion$publication: RuntimeException</ID>
     <ID>TooGenericExceptionCaught:PlayerAlignment.kt$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PlayerExchange.kt$PlayerExchange$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PlayerJobs.kt$e: Exception</ID>
@@ -1346,7 +1348,6 @@
     <ID>UseRequire:AutoHdvRules.kt$AutoHdvRules$throw IllegalArgumentException("Malformed HDV catalogue")</ID>
     <ID>UseRequire:AutoHdvRules.kt$AutoHdvRules$throw IllegalArgumentException("Malformed monster catalogue")</ID>
     <ID>UseRequire:Fighter.kt$Fighter$throw IllegalArgumentException("El GFX visual de un combatiente debe ser estrictamente positivo.")</ID>
-    <ID>UseRequire:GameClient.kt$GameClient$throw IllegalArgumentException()</ID>
     <ID>UseRequire:GameObject.kt$GameObject$throw IllegalArgumentException("HDV quantity")</ID>
     <ID>UseRequire:GladiaOutcomes.kt$GladiaOutcomes$throw IllegalArgumentException("Identidad de diario inválida")</ID>
     <ID>UseRequire:GladiaProtocol.kt$GladiaProtocol$throw IllegalArgumentException("Argumento inválido")</ID>

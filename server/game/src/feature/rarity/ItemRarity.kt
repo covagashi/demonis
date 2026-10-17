@@ -15,7 +15,14 @@ object ItemRarity {
     const val EPIC = 102
     const val LEGENDARY = 103
 
-    @JvmField val TYPES: Set<Int> = setOf(10, 11, 16, 17)
+    /** Same weapon family classification as the native inventory filters. No extra effects.
+     * Upstream 1.8.102 (ItemRarity.java:13-20). */
+    @JvmField val TYPES: Set<Int> = eligibleTypes()
+    private fun eligibleTypes(): Set<Int> {
+        val types = HashSet(setOf(kernel.Constant.ITEM_TYPE_AMULETTE, kernel.Constant.ITEM_TYPE_ANNEAU, 10, 11, 16, 17))
+        for (type in kernel.Constant.ITEM_SUPERTYPE_ARME) types.add(type)
+        return java.util.Collections.unmodifiableSet(types)
+    }
     @JvmField val SCALABLE: Set<Int> = setOf(118, 119, 123, 124, 125, 126, 174)
 
     private val PERCENT = intArrayOf(100, 105, 110, 115)
@@ -46,6 +53,7 @@ object ItemRarity {
 
     @JvmStatic
     fun eligible(t: ObjectTemplate?): Boolean {
+        if (feature.runeshield.RuneShieldSystem.isRuneShield(t)) return false // Upstream 1.8.102 (ItemRarity.java:34).
         if (t == null || !TYPES.contains(t.getType()) || t.getStrTemplate() == null || t.getStrTemplate().isEmpty()) return false
         if (AutoHdvRules.internal(t.getId(), t.getName(), t.getStrTemplate(), t.getConditions())) return false
         var positive = false

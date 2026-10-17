@@ -48,6 +48,8 @@ fun Player.OnJoinGame() {
     if (ModernClassRegistry.getPlayerGfxId(this.getClasse(), this.getSexe()) != this.getGfxId())
         this.send("AR3K")
     SocketManager.GAME_SEND_Rx_PACKET(this)
+    // Upstream 1.8.102 (Player.java:2418).
+    this.send("YRC1|" + feature.runeshield.RuneShieldSystem.config().colorMode + "|" + feature.runeshield.RuneShieldSystem.config().enabled)
     SocketManager.GAME_SEND_ASK(client!!, this)
     for (a in 1 until World.world.getItemSetNumber())
         if (this.getNumbEquipedItemOfPanoplie(a) != 0)

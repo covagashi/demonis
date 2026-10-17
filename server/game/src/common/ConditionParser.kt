@@ -646,7 +646,7 @@ class ConditionParser {
 
         if (obj.getTemplate().getId() == newObj.getTemplate().getId()
                 && stackIfSimilar
-                && obj.getStats().isSameStats(newObj.getStats())
+                && sameStackStats(obj, newObj)
                 && obj.isSameStats(newObj)
                 && obj.isSametxtStats(newObj)
                 && obj.getRarity() == newObj.getRarity()
@@ -667,6 +667,21 @@ class ConditionParser {
         } else {
             return false
         }
+    }
+
+    /** Empty-stone effect 705 is template capture metadata, not a rolled stat.
+     * Four-column factories store 1 while reload parses the fixed chance into Stats.
+     * Compare every other stat strictly; effects/text/rarity remain checked above.
+     * Upstream 1.8.102 (ConditionParser.java:742-751). */
+    private fun sameStackStats(a: GameObject, b: GameObject): Boolean {
+        if (a.getTemplate().getType() != Constant.ITEM_TYPE_PIERRE_AME
+                || b.getTemplate().getType() != Constant.ITEM_TYPE_PIERRE_AME)
+            return a.getStats().isSameStats(b.getStats())
+        val left = HashMap(a.getStats().getMap())
+        val right = HashMap(b.getStats().getMap())
+        left.remove(705)
+        right.remove(705)
+        return left == right
     }
 }
 

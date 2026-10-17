@@ -26,6 +26,19 @@ class EliotropePortalManager private constructor() {
     private val states: MutableMap<Fight, FightState> = Collections.synchronizedMap(WeakHashMap())
     private val activeResolution = ThreadLocal<ResolutionContext>()
 
+    // Upstream 1.8.102 (EliotropePortalManager.java:38).
+    /** Consultation pure : ne crée ni ne nettoie le réseau pendant un survol. */
+    fun hasPreviewContext(fight: Fight?): Boolean {
+        synchronized(states) {
+            val state = states[fight]
+            // Native spell validation projects even without a portal and creates
+            // an empty context. Its mere existence must not disable later hovers.
+            return state != null && (state.network.snapshotAll().isNotEmpty() ||
+                    state.portalBonusExpirations.isNotEmpty() || state.entraideUntilTurn.isNotEmpty() ||
+                    state.neutralizedAtRound.isNotEmpty())
+        }
+    }
+
     fun canPlace(fight: Fight?, caster: Fighter?, cell: GameCase?): Boolean {
         if (fight == null || caster == null || caster.isDead() || cell == null || !cell.isWalkable(true)) return false
         if (cell.getFighters().isNotEmpty()) return false

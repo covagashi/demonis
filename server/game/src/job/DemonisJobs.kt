@@ -76,7 +76,10 @@ object DemonisJobs {
         val work = job?.getJobActionBySkill(skill)
         val range =
             if (work == null || work.isCraft()) 3 else if (job.template.id == 36) fishingRange(job.get_lvl()) else 1
-        if (player.curCell == null || PathFinding.getDistanceBetween(player.getCurMap(), player.getCurCell()!!.id, cell.id) > range) {
+        // Upstream 1.8.102 (DemonisJobs.java:60-61).
+        val adjacentHarvest = work != null && !work.isCraft() && job.template.id != 36
+        val fromCell = player.curCell
+        if (fromCell == null || !withinInteractionRange(player.curMap, fromCell.id, cell, range, adjacentHarvest)) {
             refuse(player, action, "Estás demasiado lejos del recurso o del taller."); return false
         }
         if (work != null && !work.isCraft() && (!cell.`object`!!.isInteractive || cell.`object`!!.state != JobConstant.IOBJECT_STATE_FULL)) {
@@ -88,6 +91,18 @@ object DemonisJobs {
             refuse(player, action, "Tu inventario o tu montura están demasiado cargados para ejercer este oficio."); return false
         }
         return true
+    }
+
+    // Upstream 1.8.102 (DemonisJobs.java:75-83): outside combat the native client can interact from eight
+    // neighbouring cells. Combat's Manhattan range rejects four of them at distance two.
+    // Do not widen fishing/workshop ranges or accept a row-wrap/foreign cell.
+    @JvmStatic
+    fun withinInteractionRange(map: area.map.GameMap?, from: Int, target: area.map.GameCase?, range: Int, adjacentHarvest: Boolean): Boolean {
+        if (map == null || map.getW() < 2 || range < 0 || target == null
+                || map.getCase(from) == null || map.getCase(target.id) !== target) return false
+        val dx = Math.abs(PathFinding.getCellXCoord(map, from) - PathFinding.getCellXCoord(map, target.id))
+        val dy = Math.abs(PathFinding.getCellYCoord(map, from) - PathFinding.getCellYCoord(map, target.id))
+        return dx + dy <= range || adjacentHarvest && range == 1 && dx == 1 && dy == 1
     }
 
     @JvmStatic

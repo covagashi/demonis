@@ -314,6 +314,38 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
         return false
     }
 
+    /** Unpublished character only; caller serializes character creation and holds the persistence fence.
+     * Upstream 1.8.102 (PlayerData.java:288-316). */
+    fun addWithRunicStarter(perso: Player?, starter: `object`.GameObject?): feature.runeshield.RuneShieldTransaction.Outcome {
+        QuestPersistenceFence.assertExclusive()
+        require(perso != null && starter != null && feature.runeshield.RuneShieldSystem.config().enabled
+                && feature.runeshield.RuneShieldSystem.config().starterEnabled) { "Starter disabled" }
+        feature.runeshield.RuneShieldSystem.validateFeedShield(starter)
+        val values: List<String> = listOf(perso.getId().toString(), perso.getName(),
+                perso.getSexe().toString(), perso.getClasse().toString(), perso.getColor1().toString(),
+                perso.getColor2().toString(), perso.getColor3().toString(), perso.getKamas().toString(),
+                perso.get_spellPts().toString(), perso.get_capital().toString(), perso.getEnergy().toString(),
+                perso.getLevel().toString(), perso.getExp().toString(), perso.get_size().toString(),
+                perso.getGfxId().toString(), perso.getAccID().toString(), perso.getCurCell()?.getId().toString(),
+                perso.getCurMap().getId().toString(), perso.parseSpellToDB(), starter.getGuid().toString() + "|", Config.INSTANCE.SERVER_ID.toString())
+        val row = feature.runeshield.RuneShieldTransaction.Row(starter.getGuid(),
+                starter.getTemplate().getId(), starter.getQuantity(), starter.getPosition(), starter.parseToSave(),
+                starter.getRuneShieldState(), starter.getPuit(), starter.getRarity(), starter.getMimibiote())
+        val request = feature.runeshield.RuneShieldCreation.Request(java.util.UUID.randomUUID(),
+                perso.getId(), perso.getAccID(), Config.INSTANCE.SERVER_ID, perso.getName(), row, values)
+        return feature.runeshield.RuneShieldCreation.commit(dataSource, request) { conn ->
+            val sql = "INSERT INTO players(id,name,sexe,class,color1,color2,color3,kamas,spellboost,capital,energy,level,xp,size,gfx,account,cell,map,spells,objets,storeObjets,morphMode,server) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','0',?)"
+            conn.prepareStatement(sql).use { p ->
+                for (i in values.indices) {
+                    if (i == 1 || i == 18 || i == 19) p.setString(i + 1, values[i])
+                    else if (i == 7 || i == 12) p.setLong(i + 1, values[i].toLong())
+                    else p.setInt(i + 1, values[i].toInt())
+                }
+                p.executeUpdate()
+            }
+        }
+    }
+
     fun delete(perso: Player): Boolean {
         val query = "DELETE FROM players WHERE id = ?"
         try {

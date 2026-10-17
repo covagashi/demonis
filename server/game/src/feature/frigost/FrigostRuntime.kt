@@ -19,6 +19,9 @@ class FrigostRuntime private constructor() {
     private val contexts: MutableMap<Fight, FrigostFightContext> =
             Collections.synchronizedMap(WeakHashMap())
 
+    // Upstream 1.8.102 (FrigostRuntime.java:28).
+    fun hasPreviewContext(fight: Fight?): Boolean = contexts.containsKey(fight)
+
     fun onFightStart(fight: Fight?) {
         if (fight == null) {
             return
