@@ -2,7 +2,7 @@ PARCIAL
 
 # Sprint 13: actores (T1 a T6 y T9 hechas)
 
-Estado: **PARCIAL**. Hechas T1 a T6 (contrato, parsers, estado, lógica pura, biblioteca de sprites y render de actores). Hecha también T9 (objetos de mapa compuestos por piezas). Pendientes T7 (e2e contra Demonis), T8 (comparación con el Flash) y las medidas de T10 (código y tests hechos). Los informes sueltos de T2 a T5 están fundidos aquí (secciones T2 a T5). El sprint 12 está `PARCIAL`
+Estado: **PARCIAL**. Hechas T1 a T6 (contrato, parsers, estado, lógica pura, biblioteca de sprites y render de actores). Hecha también T9 (objetos de mapa compuestos por piezas). Hecha T7 el 17-oct-2026 (e2e contra el Docker). Pendientes T8 (comparación con el Flash) y las medidas de T10 (código y tests hechos). Los informes sueltos de T2 a T5 están fundidos aquí (secciones T2 a T5). El sprint 12 está `PARCIAL`
 solo por su T8 (capturas del Flash); su pregunta 26 deja empezar el 13 (pregunta 9 de este sprint).
 
 | Tarea | Ejecutor | Rama y commit | Estado |
@@ -13,7 +13,7 @@ solo por su T8 (capturas del Flash); su pregunta 26 deja empezar el 13 (pregunta
 | T4 lógica pura del mundo | `s13_t4` (Sonnet 5.5) | `s13-t4`, `7bf5bf7` (fusionada) | HECHO |
 | T5 biblioteca de sprites | `s13_t5` (Sonnet 5.5) | `s13-t5`, `6ee2dbf` (fusionada) | HECHO |
 | T6 render de actores | `s13_t6` (Opus 5.5) | `carril-a`, `sprint-13: T6 render de actores` | HECHO |
-| T7 e2e y goldens | DEVIN | | pendiente |
+| T7 e2e y goldens | orquestador (Opus 5.5) | `main`, `client: sprint-13: T7 e2e de actores` | HECHO (salvo el añadido de T6 con `test:ui`, ver T7) |
 | T8 comparación visual | OPUS | | pendiente |
 | T9 objetos compuestos (pipeline) | `s13_t9` (Opus 5.5) | `main`, `sprint-13: T9 objetos animados por piezas` (WIP `57437ef`, `35f5231`) | HECHO |
 | T10 objetos compuestos (renderer) | OPUS (orquestador) | `claude/inspiring-cerf-yu6rll`, `sprint-13: T10 objetos compuestos en el renderer del mapa` | PARCIAL: código y tests hechos; faltan `world-perf` y `world-review compare` (assets y GPU) |
@@ -883,3 +883,35 @@ Todo lo que queda es **en local** (la sesión en la nube del 13-oct-2026 no tien
 
 - T7 (encargo en la sección T6), T8 y las medidas de T10 (sección T10).
 - El sprint pasa a `HECHO` con T8 aprobada (capturas del Flash del usuario, como en el sprint 12).
+
+## T7: e2e de actores contra Demonis (17-oct-2026)
+
+Ejecutor: orquestador (Opus 5.5) en la máquina Linux, contra el Docker de `../server` (game Kotlin =
+Java 1.8.102). `tools/bot/e2e/sprint13-actors.e2e.ts` con los tres checks nombrados; con
+`DC_RECORD_GOLDEN=1` graba los goldens.
+
+```text
+$ DC_RECORD_GOLDEN=1 pnpm vitest run --project e2e sprint13
+actores por mapa y tipo: {"4":{"player":1,"monsterGroup":1},"6":{"player":1,"monsterGroup":3},
+  "7411":{"player":1,"npc":3},"8954":{"player":1,"monsterGroup":1},"10000":{"player":1,"monsterGroup":3}}
+ ✓ sprint13: own actor present after GDK
+ ✓ sprint13: other hero added and removed
+ ✓ sprint13: no malformed GM on 5 maps
+$ pnpm --filter @dc/oracle-proxy start lint ../../fixtures/golden
+OK 2 ficheros, 29 registros
+$ pnpm vitest run --project protocol test/golden/golden.test.ts
+Snapshots 2 written; Tests 8 passed      # actor/enter.jsonl y actor/change.jsonl sin malformed
+$ pnpm check
+Tests 810 passed
+```
+
+Desviaciones:
+
+- Los goldens `fixtures/golden/actor/*.jsonl` salen del bot contra el servidor Kotlin, no del oráculo
+  con el cliente Flash (el encabezado de `INDEX.md` dice T5 del sprint 01 porque lo escribe
+  `oracle-proxy index`). Son líneas `in` reales del servidor; el lado del cliente no aparece.
+- Los recuentos dependen de la BD viva (grupos de monstruos que reaparecen): el test no los fija,
+  solo los imprime y exige cero `malformed`.
+- Añadido de T6 sin hacer: sustituir el `GM` sintético de `actors-showcase.jsonl` por líneas reales
+  y pasar `pnpm test:ui -- world-host` necesita Electron con ventana y los assets (`assets-out/`), que
+  esta máquina no tiene. Queda para la sesión en el PC con GPU, junto con T8 y las medidas de T10.

@@ -1,0 +1,858 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`actor/change.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "unknown",
+    "raw": "GA;2;38;",
+  },
+  {
+    "entries": [
+      {
+        "id": 38,
+        "op": "remove",
+      },
+    ],
+    "kind": "actor.list",
+  },
+  {
+    "date": "0706131721",
+    "key": "55473D4D5D5A214F387624442E77582F3770646B3E4B5551565137744A5D3F7740213C652855523F6D3A4C5D4C65267C794E697A233133242E30695D244A4B2E7153204C246B2443664C4D5B4F5B5A287223355A4E4D2C4E5C59655D692758365F3C463522266F46746F42355F7C63633476757D30266A5F6B4D68226521253262625B7C3C2A7B326A4F6E",
+    "kind": "map.data",
+    "mapId": 10000,
+  },
+  {
+    "kind": "basic.console",
+    "level": 0,
+    "text": "El jugador Dcuno a ete teleporte.",
+  },
+  {
+    "ambianceId": 0,
+    "backgroundId": 341,
+    "capabilities": 1,
+    "date": "0706131721",
+    "height": 17,
+    "kind": "map.dataFull",
+    "mapData": "HhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhfDeaaa0LHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaGhf_eaaa1nGhgbeaaa1wHhGaeaaaaaHhGaeaaaaaHhqaeqgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaa0JHhaaeaaaaaHhGaeaaaaaGhaaeaaa1iGhaaeaaa1tHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae0haaaHhaaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaGhaaeaaa1nHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGae0yiaaGhaaeaaa0MGhgaeaaa1sHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae0haaaGhaaeaaa1vHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaGhf-eaaa1kHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDe0FaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaa1kHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaae0ia1vHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaGhf9eaaa1jHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae0haaaHhaaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhaae0ziaaHhGaeaaaaaHhGaeaaaaaGhaaeaaa1kHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaa1bHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaa0DHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhfDe0EaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae0haaaHhGaeaaaaaHhGaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae0haaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhaaeaaa0DHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhqaeaaaqgHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaa0LHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaa02HhGaeaaaaaHhGae0haaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGae1aiaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaa0nHhGaeaaaaaHhGaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaae0haaaHhaaeaaaaaGhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaa02HhGaeaaaaaGhaaeaaaaaHhaaeaaaaaGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhfDe0GaaaHhfDeaaaaaHhfDe0FaaaHhfDeaaaaaHhfDeaaa0JHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaa0rHhaae0haaaGhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaa1wGhaaeaaaaaHhaaeaaaaaGhaaeaaa1vHhGaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaae0wiaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaaaaGhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhfDeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaaaaHhaaeaaaaaGhaaeaaa1kHhGaeaaaaaHhaae0uaaaHhaaeaaaaaHhaae0vaaaHhaae0uaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhgbeaaa1tGhaaeaaaaaGhfyeaaa0oGhaae0haaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaa1jGhaaeaaaaaGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaa0OGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaa0DHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae0iaaaGhaaeaaa1vHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaa0DHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhqaeqgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaa1mGhaaeaaa1uHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae0haaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaa1iHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGae0iaaaGhaaeaaa1pHhGaeaaaaaHhGaeaaa1bHhGaeaaaaaGhaaeaaa0MHhqae0haqgHhGaeaaaaaHhGae0haaaHhGaeaaaaaHhGaeaaa02HhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaae0iaaaGhaaeaaa1tHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaa",
+    "mapId": 10000,
+    "musicId": 128,
+    "outdoor": true,
+    "width": 15,
+  },
+  {
+    "entries": [
+      {
+        "actor": {
+          "accessories": [
+            null,
+            null,
+            null,
+            null,
+            null,
+          ],
+          "alignment": {
+            "fallen": false,
+            "grade": 0,
+            "index": 0,
+            "levelPlusId": 40,
+            "value": 0,
+          },
+          "aura": 0,
+          "cell": 400,
+          "classId": 8,
+          "colors": [
+            null,
+            null,
+            null,
+          ],
+          "dead": false,
+          "dir": 1,
+          "emote": "",
+          "emoteTimer": "",
+          "gfx": {
+            "allowGhost": true,
+            "followers": [],
+            "main": {
+              "gfxId": 80,
+              "scaleX": 100,
+              "scaleY": 100,
+            },
+            "noFlip": false,
+            "shape": "none",
+          },
+          "guild": null,
+          "id": 39,
+          "mount": null,
+          "name": "Dcdos",
+          "raw": "400;1;0;39;Dcdos;8;80^100;0;0,0,0,40;-1;-1;-1;,,,,;0;;;;;0;;0;",
+          "sex": 0,
+          "speed": 0,
+          "titleId": null,
+          "titleParam": null,
+          "type": "player",
+        },
+        "op": "add",
+      },
+    ],
+    "kind": "actor.list",
+  },
+  {
+    "entries": [
+      {
+        "actor": {
+          "accessories": [
+            null,
+            null,
+            null,
+            null,
+            null,
+          ],
+          "alignment": {
+            "fallen": false,
+            "grade": 0,
+            "index": 0,
+            "levelPlusId": 39,
+            "value": 0,
+          },
+          "aura": 0,
+          "cell": 400,
+          "classId": 8,
+          "colors": [
+            null,
+            null,
+            null,
+          ],
+          "dead": false,
+          "dir": 1,
+          "emote": "",
+          "emoteTimer": "",
+          "gfx": {
+            "allowGhost": true,
+            "followers": [],
+            "main": {
+              "gfxId": 80,
+              "scaleX": 100,
+              "scaleY": 100,
+            },
+            "noFlip": false,
+            "shape": "none",
+          },
+          "guild": null,
+          "id": 38,
+          "mount": null,
+          "name": "Dcuno",
+          "raw": "400;1;0;38;Dcuno;8;80^100;0;0,0,0,39;-1;-1;-1;,,,,;0;;;;;0;;0;",
+          "sex": 0,
+          "speed": 0,
+          "titleId": null,
+          "titleParam": null,
+          "type": "player",
+        },
+        "op": "add",
+      },
+    ],
+    "kind": "actor.list",
+  },
+  {
+    "entries": [
+      {
+        "actor": {
+          "bonus": 20,
+          "cell": 325,
+          "dir": 7,
+          "id": -1,
+          "members": [
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1472,
+                "scaleX": 106,
+                "scaleY": 106,
+              },
+              "level": 75,
+              "templateId": 839,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1513,
+                "scaleX": 100,
+                "scaleY": 100,
+              },
+              "level": 38,
+              "templateId": 845,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1513,
+                "scaleX": 102,
+                "scaleY": 102,
+              },
+              "level": 41,
+              "templateId": 845,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1522,
+                "scaleX": 104,
+                "scaleY": 104,
+              },
+              "level": 3,
+              "templateId": 882,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1523,
+                "scaleX": 102,
+                "scaleY": 102,
+              },
+              "level": 104,
+              "templateId": 891,
+            },
+          ],
+          "noFlip": false,
+          "raw": "325;7;20;-1;839,845,845,882,891;-3;1472^106,1513^100,1513^102,1522^104,1523^102;75,38,41,3,104;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0",
+          "type": "monsterGroup",
+        },
+        "op": "add",
+      },
+      {
+        "actor": {
+          "bonus": 20,
+          "cell": 378,
+          "dir": 1,
+          "id": -2,
+          "members": [
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1513,
+                "scaleX": 100,
+                "scaleY": 100,
+              },
+              "level": 38,
+              "templateId": 845,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1504,
+                "scaleX": 106,
+                "scaleY": 106,
+              },
+              "level": 87,
+              "templateId": 864,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1506,
+                "scaleX": 100,
+                "scaleY": 100,
+              },
+              "level": 39,
+              "templateId": 869,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1522,
+                "scaleX": 100,
+                "scaleY": 100,
+              },
+              "level": 1,
+              "templateId": 882,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1522,
+                "scaleX": 100,
+                "scaleY": 100,
+              },
+              "level": 50,
+              "templateId": 888,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1522,
+                "scaleX": 100,
+                "scaleY": 100,
+              },
+              "level": 50,
+              "templateId": 888,
+            },
+          ],
+          "noFlip": false,
+          "raw": "378;1;20;-2;845,864,869,882,888,888;-3;1513^100,1504^106,1506^100,1522^100,1522^100,1522^100;38,87,39,1,50,50;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0",
+          "type": "monsterGroup",
+        },
+        "op": "add",
+      },
+      {
+        "actor": {
+          "bonus": 20,
+          "cell": 94,
+          "dir": 5,
+          "id": -3,
+          "members": [
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1472,
+                "scaleX": 104,
+                "scaleY": 104,
+              },
+              "level": 70,
+              "templateId": 839,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1504,
+                "scaleX": 106,
+                "scaleY": 106,
+              },
+              "level": 87,
+              "templateId": 864,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1504,
+                "scaleX": 100,
+                "scaleY": 100,
+              },
+              "level": 87,
+              "templateId": 864,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1506,
+                "scaleX": 106,
+                "scaleY": 106,
+              },
+              "level": 48,
+              "templateId": 869,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1523,
+                "scaleX": 102,
+                "scaleY": 102,
+              },
+              "level": 104,
+              "templateId": 891,
+            },
+            {
+              "accessories": [
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
+              "colors": [
+                null,
+                null,
+                null,
+              ],
+              "gfx": {
+                "gfxId": 1523,
+                "scaleX": 104,
+                "scaleY": 104,
+              },
+              "level": 116,
+              "templateId": 891,
+            },
+          ],
+          "noFlip": false,
+          "raw": "94;5;20;-3;839,864,864,869,891,891;-3;1472^104,1504^106,1504^100,1506^106,1523^102,1523^104;70,87,87,48,104,116;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0;-1,-1,-1;0,0,0,0",
+          "type": "monsterGroup",
+        },
+        "op": "add",
+      },
+    ],
+    "kind": "actor.list",
+  },
+  {
+    "kind": "unknown",
+    "raw": "YAM|",
+  },
+  {
+    "entries": [],
+    "kind": "map.objectFrames",
+  },
+  {
+    "kind": "map.loaded",
+  },
+  {
+    "count": 0,
+    "kind": "map.fightCount",
+  },
+  {
+    "kind": "unknown",
+    "raw": "EW+39|",
+  },
+  {
+    "kind": "unknown",
+    "raw": "EW+38|",
+  },
+  {
+    "kind": "unknown",
+    "raw": "GDD1",
+  },
+]
+`;
+
+exports[`actor/enter.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "unknown",
+    "raw": "GA;2;38;",
+  },
+  {
+    "entries": [
+      {
+        "id": 38,
+        "op": "remove",
+      },
+    ],
+    "kind": "actor.list",
+  },
+  {
+    "date": "0711291819",
+    "key": "556A5867706B7F7F694D754537565E7D437357343B49337D7A455D3C722A4974415445242E654C277C542F246F7764593831672C3F65227725326274565C692532622F2E3E2F726934556C512E387F4E75447B3E475B2972642C64685A33374B2A555D4C5F4F435C612D64566C2E2E38695248205B4C5C5A4C6242512947213536747D5F522D582D366B26647D2D73576A6B487B5F574A225A3440543A405A517551522D622A403D4A486477675646725F3367677C7D2934657F32663E46634064233D48677F3B524B2C352F402922744167333F7C5D7076674F43",
+    "kind": "map.data",
+    "mapId": 7411,
+  },
+  {
+    "kind": "basic.console",
+    "level": 0,
+    "text": "El jugador Dcuno a ete teleporte.",
+  },
+  {
+    "ambianceId": 1,
+    "backgroundId": 71,
+    "capabilities": 49,
+    "date": "0711291819",
+    "height": 17,
+    "kind": "map.dataFull",
+    "mapData": "HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaeBHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhsOeqgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhJYeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhYOeaaaaaHhGaeaaaaaHhGaeaaaeBHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaC5HhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaC5HhGaeaaaaaHhGaeaaaaaHhGaeoJaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhYNeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeoJaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaaaaGhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhINeaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaaaaGhaaeaaaaaGhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhJYeaaaaaGhaaeaaaaaHhaaepFaaaHhGaeaaaaaHhGaeaaaC5HhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhaaeaaaaaGhaaeaaaaaGhaaeaaaCLGhaaeaaaaaGhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaaeaaaaaGhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaaaaGhaaeaaaaaGhaaeaaaaaHhaaeoJaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaaC6GhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhYQeaaaaaHhGaeaaaaaHhGaeaaaaaHhl0eaadPDGhaaeaaaaaGhaaepFaaaHhaaeaaaeEHhaaeaaaeBHhGaeaaaaaGhaaeaaaaaGhaaeaaaaaGhaaeaaaaaHhGaeaaaaaGhaaeaaadVHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhJ0eaaaaaGhaaeaaaaaGhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhGaeaaaaaHhqaeqgaaaHhGaeaaaaaHhGaeaaaaaHhYQeaaaaaHhGaeaaaaaHhJ0eaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaaeFHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhIJeaaaaaHhGaeaaaaaHhJ0eaaaaaHhGaeaaaaaHhYPeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaadLHhWaeaaaaaGhaaeaaaiaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhZ0eaaaaaHhWaeaaaaaHhGaeaaaaaHhiaeaacx7HhWaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaC5HhGaeaaaaaHhGaeaaaeAHhGaeaaaaaHhINeaaaaaHhGaeaaaaaHhYJeaaaC5HhGaeaaaaaHhWaeaaaaaHhaaeaaaaaHhqaeaaaqgHhGaeaaaaaHhGaeaaaaaHhGaeaaaC5HhGaeaaaaaHhYOeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaC4HhWaeaaaaaHhWaeaaaaaHhINeaaaaaHhaaeaaaaaHhINeaaaaaHhWaeaaaaaHhYPgaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaC5HhGaeaaaaaHhGaeaaaaaHhINeaaaaaHhGaeaaaaaHhGaeaaaaaHhd0eaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhINeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaesgiaaHhaaeaaaaaHhGaeaaaC5HhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhiaeaahTyHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaC4HhWaeaaaaaHhGaeaaaeBHhGaeaaaaaGhaaeaaaaaHhGaeaaaaaHhJYeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhINeaaaaaHhaaeaaaaaHhGaeaaaaaGhaaeaaadUHhGaeaaaaaHhGaeaaaC4HhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaC5HhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaC4HhGaeaaaC5HhIPgaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhJYeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaC5HhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaadMHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhqaeqgaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhJ0eaaaaaHhGaeaaaC5HhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhcNeaaaaaHhGaeaaaaaHhJYeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhYQeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhIJeaaaaaHhaaeaaaaaHhGaeaaaeBHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhINeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhJ0eaaaaaHhGaeaaaaaHhINeaaaC5HhGaeaaaaaHhGaeaaaeAHhGaeaaaaaHhGaeaaaaaHhJYeaaaaaHhGaeaaaeBHhGaeoJaaaHhaaeaaaaaHhGaeoJaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhqaeqgaqgHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaa",
+    "mapId": 7411,
+    "musicId": 115,
+    "outdoor": true,
+    "width": 15,
+  },
+  {
+    "kind": "unknown",
+    "raw": "hP654|;1",
+  },
+  {
+    "entries": [
+      {
+        "actor": {
+          "accessories": [
+            null,
+            null,
+            null,
+            null,
+            null,
+          ],
+          "alignment": {
+            "fallen": false,
+            "grade": 0,
+            "index": 0,
+            "levelPlusId": 39,
+            "value": 0,
+          },
+          "aura": 0,
+          "cell": 311,
+          "classId": 8,
+          "colors": [
+            null,
+            null,
+            null,
+          ],
+          "dead": false,
+          "dir": 1,
+          "emote": "",
+          "emoteTimer": "",
+          "gfx": {
+            "allowGhost": true,
+            "followers": [],
+            "main": {
+              "gfxId": 80,
+              "scaleX": 100,
+              "scaleY": 100,
+            },
+            "noFlip": false,
+            "shape": "none",
+          },
+          "guild": null,
+          "id": 38,
+          "mount": null,
+          "name": "Dcuno",
+          "raw": "311;1;0;38;Dcuno;8;80^100;0;0,0,0,39;-1;-1;-1;,,,,;0;;;;;0;;0;",
+          "sex": 0,
+          "speed": 0,
+          "titleId": null,
+          "titleParam": null,
+          "type": "player",
+        },
+        "op": "add",
+      },
+    ],
+    "kind": "actor.list",
+  },
+  {
+    "kind": "unknown",
+    "raw": "YAM|",
+  },
+  {
+    "entries": [
+      {
+        "actor": {
+          "accessories": [
+            null,
+            {
+              "frame": null,
+              "templateId": 6863,
+              "type": null,
+            },
+            {
+              "frame": null,
+              "templateId": 6886,
+              "type": null,
+            },
+            null,
+            {
+              "frame": null,
+              "templateId": 7069,
+              "type": null,
+            },
+          ],
+          "cell": 305,
+          "colors": [
+            16777215,
+            0,
+            0,
+          ],
+          "customArtwork": 0,
+          "dir": 1,
+          "extraClip": -1,
+          "gfx": {
+            "allowGhost": true,
+            "followers": [],
+            "main": {
+              "gfxId": 80,
+              "scaleX": 100,
+              "scaleY": 100,
+            },
+            "noFlip": false,
+            "shape": "none",
+          },
+          "id": -1,
+          "raw": "305;1;0;-1;537;-4;80^100;0;ffffff;0;0;0,1acf,1ae6,0,1b9d;-1;0",
+          "sex": 0,
+          "templateId": 537,
+          "type": "npc",
+        },
+        "op": "add",
+      },
+      {
+        "actor": {
+          "accessories": [
+            null,
+            null,
+            null,
+            null,
+            null,
+          ],
+          "cell": 192,
+          "colors": [
+            0,
+            0,
+            0,
+          ],
+          "customArtwork": 0,
+          "dir": 5,
+          "extraClip": -1,
+          "gfx": {
+            "allowGhost": true,
+            "followers": [],
+            "main": {
+              "gfxId": 7020,
+              "scaleX": 100,
+              "scaleY": 100,
+            },
+            "noFlip": false,
+            "shape": "none",
+          },
+          "id": -2,
+          "raw": "192;5;0;-2;3001;-4;7020^100;0;0;0;0;0,0,0,0;-1;0",
+          "sex": 0,
+          "templateId": 3001,
+          "type": "npc",
+        },
+        "op": "add",
+      },
+      {
+        "actor": {
+          "accessories": [
+            null,
+            null,
+            null,
+            null,
+            null,
+          ],
+          "cell": 206,
+          "colors": [
+            0,
+            0,
+            0,
+          ],
+          "customArtwork": 0,
+          "dir": 1,
+          "extraClip": -1,
+          "gfx": {
+            "allowGhost": true,
+            "followers": [],
+            "main": {
+              "gfxId": 9015,
+              "scaleX": 100,
+              "scaleY": 100,
+            },
+            "noFlip": false,
+            "shape": "none",
+          },
+          "id": -3,
+          "raw": "206;1;0;-3;20200;-4;9015^100;0;0;0;0;0,0,0,0;-1;0",
+          "sex": 0,
+          "templateId": 20200,
+          "type": "npc",
+        },
+        "op": "add",
+      },
+    ],
+    "kind": "actor.list",
+  },
+  {
+    "entries": [
+      {
+        "cell": 170,
+        "frame": 1,
+        "interactive": true,
+      },
+      {
+        "cell": 230,
+        "frame": 1,
+        "interactive": true,
+      },
+      {
+        "cell": 297,
+        "frame": 1,
+        "interactive": true,
+      },
+    ],
+    "kind": "map.objectFrames",
+  },
+  {
+    "kind": "map.loaded",
+  },
+  {
+    "count": 0,
+    "kind": "map.fightCount",
+  },
+  {
+    "kind": "unknown",
+    "raw": "EW+38|",
+  },
+  {
+    "kind": "unknown",
+    "raw": "GDD49",
+  },
+]
+`;
