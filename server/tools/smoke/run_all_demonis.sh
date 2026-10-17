@@ -29,6 +29,8 @@ wait_port() { # host puerto segundos
 
 if [ "${1:-}" != "--no-reset" ]; then
   echo "=== reset: Mully (30) y Ougi (36) al mapa 4, reinicio de $GAME"
+  # Primero se para el game: al pararse guarda lo que tiene en memoria y pisaría el SQL de abajo.
+  docker stop -t 180 "$GAME" > /dev/null || { echo "no se pudo parar $GAME"; exit 2; }
   docker exec -i "$MARIADB" sh -c 'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" demonis_login' <<'SQL' || { echo "no se pudo recolocar (¿está $MARIADB arriba?)"; exit 2; }
 UPDATE players SET map=4, cell=281, logged=0 WHERE id=30;
 UPDATE players SET map=4, cell=282, logged=0 WHERE id=36;
@@ -37,8 +39,13 @@ UPDATE accounts SET logged=0 WHERE account IN ('sl1','sl2');
 -- Arma y botas de Mully: demonis_items_smoke equipa otra cosa en el hueco 5 y la quita.
 UPDATE `world.entity.objects` SET position=1 WHERE id=187032;
 UPDATE `world.entity.objects` SET position=5 WHERE id=241551;
+-- El botín de los smokes de combate se acumula en Mully (50 a 170 pods por pasada) hasta pasar su
+-- peso máximo y bloquear oficios y forjamagia ("inventario demasiado cargado"). Ningún smoke
+-- necesita más de 100 unidades de un mismo montón.
+UPDATE `world.entity.objects` o JOIN players p ON p.id=30 AND FIND_IN_SET(o.id, REPLACE(p.objets,'|',','))
+  SET o.quantity=100 WHERE o.quantity>100;
 SQL
-  docker restart "$GAME" > /dev/null || { echo "no se pudo reiniciar $GAME"; exit 2; }
+  docker start "$GAME" > /dev/null || { echo "no se pudo arrancar $GAME"; exit 2; }
   echo -n "esperando a $DLOGIN_HOST:$GAME_PORT "
   wait_port "$DLOGIN_HOST" "$GAME_PORT" 300 || { echo "el game no abre el puerto $GAME_PORT en 300 s"; exit 2; }
   sleep 5
@@ -51,8 +58,8 @@ SQL
   LOG_PID=$!
   trap 'kill $LOG_PID 2>/dev/null' EXIT
   echo "log del game en server/build/smoke-logs/$(basename "$GAME_LOG")"
-  # El primer guardado tras arrancar reescribe todos los objetos y deja el login en AXEd cerca de un
-  # minuto (ver smoke_presave.py); se hace aquí para que no caiga en mitad de la suite.
+  # Guarda del primer guardado tras arrancar: debe durar un segundo. Si tarda (todos los objetos
+  # marcados como modificados, ver smoke_presave.py) deja el login en AXEd y tumbaría la suite.
   python3 smoke_presave.py | tail -1
 fi
 

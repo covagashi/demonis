@@ -1,11 +1,10 @@
 """Primer guardado del mundo antes de la suite (lo llama run_all_demonis.sh tras el reinicio).
 
-Al cargar, cada objeto queda marcado como modificado (GameObject.parseStringToStats(..., true), igual
-que en el Java de upstream), así que el primer guardado tras arrancar reescribe todos los objetos
-del dump (unos 450.000 UPDATE, cerca de un minuto). Mientras guarda, el game se anuncia al login
-con estado 2 y el login responde AXEd a cualquier selección de servidor. Sin este paso el guardado
-periódico (30 min tras el arranque) cae en mitad de la suite y tumba todos los smokes de esa ventana.
-Los guardados siguientes solo escriben lo que cambió y duran décimas de segundo.
+Hasta el 17-oct-2026 cada objeto cargado quedaba marcado como modificado (setters de `stats` y
+`mimibiote` en los constructores de GameObject, más un UPDATE por objeto en la carga), y el primer
+guardado tras arrancar reescribía los ~450.000 objetos del dump: cerca de un minuto con el game en
+estado 2 y el login respondiendo AXEd. Arreglado en GameObject; ahora este guardado dura un segundo.
+Se mantiene como guarda: si vuelve a tardar, la línea PASS lo muestra antes de que tumbe la suite.
 """
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

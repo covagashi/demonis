@@ -109,11 +109,16 @@ open class GameObject {
     @set:JvmName("setRarityProp")
     var rarity = 0
 
+    // Los constructores escriben `_stats` directamente, como el Java (`this.Stats = ...`); el setter
+    // marca el objeto y solo es para cambios posteriores (setStats() del Java).
+    private var _stats: Stats = Stats()
+
     @get:JvmName("getStatsProp")
     @set:JvmName("setStatsProp")
-    var stats: Stats = Stats()
+    var stats: Stats
+        get() = _stats
         set(SS) {
-            field = SS
+            _stats = SS
             this.setModification()
         }
 
@@ -132,11 +137,10 @@ open class GameObject {
 
     @get:JvmName("getMimibioteProp")
     @set:JvmName("setMimibioteProp")
+    // Campo simple como en el Java (GameObject.java:53, `private int mimibiote`): el setter con
+    // setModification() que dejó la conversión marcaba como modificado cada objeto construido, y el
+    // primer guardado tras arrancar reescribía la tabla entera. setMimibiote() sigue marcando.
     var mimibiote = -1
-        set(mimibiote) {
-            field = mimibiote
-            this.setModification()
-        }
 
     @JvmField
     var modification: Byte = -1
@@ -157,8 +161,13 @@ open class GameObject {
         this.puit = puit
         this.rarity = rarity
         this.mimibiote = mimibiote
-        this.stats = Stats()
-        this.parseStringToStats(strStats, true)
+        this._stats = Stats()
+        // Cambio deliberado frente al Java (GameObject.java:66 en 1.8.60, `true`): este constructor es el
+        // de carga desde la base, y con `true` cada objeto cargado hacía un UPDATE inmediato y quedaba
+        // marcado como modificado, así que el arranque y el primer guardado reescribían la tabla entera
+        // (~450.000 filas, ~1 min con el game en estado 2 y el login en AXEd). Las correcciones de
+        // parseStringToStats siguen marcando el objeto con setModification() y se guardan igual.
+        this.parseStringToStats(strStats, false)
         this.getStatsClass()
     }
 
@@ -176,7 +185,7 @@ open class GameObject {
         this.template = World.world.getObjTemplate(template)!!
         this._quantity = qua
         this._position = pos
-        this.stats = stats
+        this._stats = stats
         this.effects = effects
         this.soulStat = _SoulStat
         this.txtStat = _txtStats
