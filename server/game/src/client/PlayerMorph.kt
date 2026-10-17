@@ -14,6 +14,7 @@ import java.util.regex.Pattern
 import kernel.Constant
 import org.apache.commons.lang3.ArrayUtils
 import org.slf4j.LoggerFactory
+import fight.demorph
 
 private val log = LoggerFactory.getLogger("client.Player")
 

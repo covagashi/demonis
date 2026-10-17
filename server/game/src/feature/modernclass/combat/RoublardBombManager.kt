@@ -32,6 +32,11 @@ import java.util.WeakHashMap
 import client.setControlledInvocationAppearance
 import client.getTotalStats
 import client.getTotalStatsWithoutFightBuffs
+import fight.endTurn
+import fight.removeRoublabotAfterTurn
+import fight.resetRoublabotControl
+import fight.onFighterDie
+import fight.getGTL
 
 class RoublardBombManager private constructor() {
     companion object {

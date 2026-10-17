@@ -12,6 +12,8 @@ import game.world.World
 import java.util.*
 import feature.frigost.quests.QuestCompanionProfile.Definition
 import client.setControlledInvocationAppearance
+import fight.resetRoublabotControl
+import fight.getGTL
 
 /** Controlled combate actors. Definitions must contain mapped, installed hechizos.
  * This adapter never grants a sign, edits un cuenta, or modifies a native monstruo.

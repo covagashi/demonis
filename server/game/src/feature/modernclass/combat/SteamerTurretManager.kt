@@ -27,6 +27,9 @@ import java.util.HashMap
 import java.util.HashSet
 import java.util.WeakHashMap
 import client.getTotalStats
+import fight.resetRoublabotControl
+import fight.onFighterDie
+import fight.getGTL
 
 class SteamerTurretManager private constructor() {
     companion object {

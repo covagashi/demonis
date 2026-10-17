@@ -55,6 +55,8 @@ import client.getEquippedObjects
 import client.getFragmentObject
 import client.removeByTemplateID
 import client.removeItem
+import fight.endTurn
+import fight.getFighterByOrdreJeu
 
 private val log = LoggerFactory.getLogger("command.CommandPlayer")
 

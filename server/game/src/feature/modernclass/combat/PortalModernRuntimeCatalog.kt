@@ -31,6 +31,8 @@ import client.getGrade
 import client.getSortStatBySortIfHas
 import client.modifStatByInvocator
 import client.getTotalStats
+import fight.onFighterDie
+import fight.getGTL
 
 object PortalModernRuntimeCatalog {
     private const val SHELL_TEMPLATE_ID = 440

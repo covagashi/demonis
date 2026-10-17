@@ -5,6 +5,7 @@ import fight.Fighter
 import util.TimerWaiter
 
 import java.util.concurrent.TimeUnit
+import fight.endTurn
 
 class Turn(private val fight: Fight, private val fighter: Fighter, durationMillis: Int) : Runnable {
 

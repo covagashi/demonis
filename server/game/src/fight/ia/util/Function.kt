@@ -16,6 +16,10 @@ import kernel.Constant
 import org.apache.commons.lang3.ArrayUtils
 import java.util.*
 import org.slf4j.LoggerFactory
+import fight.canCastSpell1
+import fight.getEnnemiesAroundPlayerCac
+import fight.onFighterDeplace
+import fight.tryCastSpell
 
 private val log = LoggerFactory.getLogger("fight.ia.util.Function")
 

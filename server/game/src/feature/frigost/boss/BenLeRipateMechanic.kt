@@ -6,6 +6,7 @@ import feature.frigost.FrigostBossCatalog
 import feature.frigost.FrigostFightContext
 import fight.Fighter
 import fight.spells.Effect
+import fight.onFighterDie
 
 class BenLeRipateMechanic : AbstractInvulnerableBossMechanic() {
 

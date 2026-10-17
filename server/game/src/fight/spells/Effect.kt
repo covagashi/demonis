@@ -39,6 +39,10 @@ import java.util.concurrent.TimeUnit
 import org.slf4j.LoggerFactory
 import client.modifStatByInvocator
 import client.addKamas
+import fight.getAllTrapsinAera
+import fight.onFighterDie
+import fight.removeTraped
+import fight.getGTL
 
 private val log = LoggerFactory.getLogger("fight.spells.Effect")
 

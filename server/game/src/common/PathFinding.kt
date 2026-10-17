@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicReference;
 import org.slf4j.LoggerFactory
+import fight.getFighterByOrdreJeu
 
 private val log = LoggerFactory.getLogger("common.PathFinding")
 

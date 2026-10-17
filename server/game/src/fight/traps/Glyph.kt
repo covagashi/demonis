@@ -9,6 +9,7 @@ import fight.spells.Spell
 import fight.spells.SpellGrade
 import feature.frigost.FrigostRuntime
 import game.world.World
+import fight.verifIfTeamAllDead
 
 class Glyph(private var fight: Fight, var caster: Fighter, var cell: GameCase, private var area: String,
             private var trapSpell: SpellGrade, private var duration: Byte, var spell: Int, var color: Int) {

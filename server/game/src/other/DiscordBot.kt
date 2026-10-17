@@ -32,6 +32,8 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import javax.security.auth.login.LoginException
+import fight.cast
+import fight.endFight
 
 private val log = LoggerFactory.getLogger("other.DiscordBot")
 

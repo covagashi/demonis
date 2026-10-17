@@ -26,17 +26,23 @@ import kt_members as km  # noqa: E402
 
 ac = km.ac
 SERVER = ac.SERVER
-BASE = "f6f0b43"
-CDIR = SERVER / "game/src/client"
-PLAYER = CDIR / "Player.kt"
-ALLOW = Path(__file__).resolve().parent / "moved-allow.tsv"
+# Clase comprobada: Player (S05b, por defecto, desde f6f0b43) o Fight (S05c, --class Fight, desde ff01a38).
+CLASSES = {"Player": ("client", "f6f0b43"), "Fight": ("fight", "ff01a38")}
+CLS = "Player"
+if len(sys.argv) > 2 and sys.argv[1] == "--class":
+    CLS = sys.argv[2]
+    del sys.argv[1:3]
+PKG, BASE = CLASSES[CLS]
+CDIR = SERVER / "game/src" / PKG
+PLAYER = CDIR / f"{CLS}.kt"
+ALLOW = Path(__file__).resolve().parent / "moved-allow.tsv"  # compartido por las dos clases
 SYNC_OPEN = "return synchronized(this) {"
 
 
 def normalize(text: str, name: str, synced: bool) -> str:
     t = text
-    t = re.sub(r"\bfun\s+(<[^>]*>\s+)?Player\.", lambda g: "fun " + (g.group(1) or ""), t, count=1)
-    t = re.sub(r"\bthis@" + re.escape(name) + r"\b", "this@Player", t)
+    t = re.sub(r"\bfun\s+(<[^>]*>\s+)?" + CLS + r"\.", lambda g: "fun " + (g.group(1) or ""), t, count=1)
+    t = re.sub(r"\bthis@" + re.escape(name) + r"\b", "this@" + CLS, t)
     t = re.sub(r"\b(private|public)\s+", "", t)
     t = re.sub(r"@JvmField\s+", "", t)
     lines = [ln.strip() for ln in t.split("\n") if ln.strip()]
@@ -63,15 +69,15 @@ def funs(src: str, cls: str | None) -> dict[tuple[str, str], list[tuple[str, boo
 
 def main() -> int:
     show = "--diff" in sys.argv
-    orig = subprocess.run(["git", "-C", str(SERVER), "show", f"{BASE}:server/game/src/client/Player.kt"],
+    orig = subprocess.run(["git", "-C", str(SERVER), "show", f"{BASE}:server/game/src/{PKG}/{CLS}.kt"],
                           check=True, capture_output=True, text=True).stdout
-    before = funs(orig, "Player")
+    before = funs(orig, CLS)
     after: dict[tuple[str, str], list[tuple[str, str]]] = {}
-    for k, v in funs(PLAYER.read_text(encoding="utf-8"), "Player").items():
-        after.setdefault(k, []).extend(("Player", t) for t, _ in v)
-    for p in sorted(CDIR.glob("Player?*.kt")):
+    for k, v in funs(PLAYER.read_text(encoding="utf-8"), CLS).items():
+        after.setdefault(k, []).extend((CLS, t) for t, _ in v)
+    for p in sorted(CDIR.glob(f"{CLS}[A-Z]*.kt")):
         for k, v in funs(p.read_text(encoding="utf-8"), None).items():
-            after.setdefault(k, []).extend((p.stem, t) for t, _ in v if "Player." in t.split("(")[0])
+            after.setdefault(k, []).extend((p.stem, t) for t, _ in v if CLS + "." in t.split("(")[0])
 
     allow = {}
     if ALLOW.exists():
@@ -87,10 +93,10 @@ def main() -> int:
             bad += 1
             continue
         for (old, synced), (where, new) in zip(olds, news):
-            if where != "Player":
+            if where != CLS:
                 moved += 1
             a = normalize(old, k[0], False).replace("@Synchronized\n", "")
-            b = normalize(new, k[0], synced and where != "Player")
+            b = normalize(new, k[0], synced and where != CLS)
             if a != b and k not in allow:
                 bad += 1
                 print(f"{k[0]} ({where}): cambia el cuerpo")
@@ -102,7 +108,7 @@ def main() -> int:
             bad += 1
             print(f"{k[0]}({k[1]}) en {after[k][0][0]}: función nueva sin entrada en {ALLOW.name}")
     print(f"funciones: {sum(len(v) for v in before.values())}, trasladadas: {moved}, "
-          f"Player.kt: {PLAYER.read_text(encoding='utf-8').count(chr(10))} líneas, diferencias sin permiso: {bad}")
+          f"{CLS}.kt: {PLAYER.read_text(encoding='utf-8').count(chr(10))} líneas, diferencias sin permiso: {bad}")
     return 1 if bad else 0
 
 

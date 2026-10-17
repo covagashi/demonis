@@ -9,6 +9,7 @@ import fight.spells.SpellGrade
 import kernel.Constant
 
 import java.util.ArrayList
+import fight.verifIfTeamAllDead
 
 class Trap(fight: Fight, caster: Fighter, cell: GameCase, size: Byte, trapSpell: SpellGrade, spell: Int, level: Byte, color: Int) {
 

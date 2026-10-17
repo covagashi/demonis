@@ -43,6 +43,7 @@ import org.slf4j.LoggerFactory
 import client.isInAreaNotSubscribe
 import client.addObjet
 import client.parseToGM
+import fight.joinFight
 
 private val LOG = LoggerFactory.getLogger("area.map.GameMap")
 

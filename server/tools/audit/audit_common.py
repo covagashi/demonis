@@ -70,15 +70,16 @@ def pairs():
     return out
 
 
-# Clases Java que S05 y S05b partieron en varios ficheros Kotlin (directorio o patrón): el lado Kotlin es la suma.
+# Clases Java que S05, S05b y S05c partieron en varios ficheros Kotlin (directorio o patrón): el lado Kotlin es la suma.
 SPLITS = {
     ("game", "game/GameClient"): ["game/handler"],
-    ("game", "client/Player"): ["client/Player?*.kt"],
+    ("game", "client/Player"): ["client/Player[A-Z]*.kt"],
+    ("game", "fight/Fight"): ["fight/Fight[A-Z]*.kt"],
 }
 
 
 def kotlin_source(mod: str, rel: str, k: Path) -> str:
-    """Fuente Kotlin de un par; si la clase se partió (S05, S05b), concatena sus trozos."""
+    """Fuente Kotlin de un par; si la clase se partió (S05, S05b, S05c), concatena sus trozos."""
     src = k.read_text(encoding="utf-8", errors="replace")
     for d in SPLITS.get((mod, rel), []):
         pattern = (KOTLIN_ROOTS[mod] / d) if d.endswith(".kt") else (KOTLIN_ROOTS[mod] / d / "*.kt")

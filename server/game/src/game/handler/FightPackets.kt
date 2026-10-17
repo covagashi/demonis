@@ -5,6 +5,10 @@ import common.SocketManager
 import game.GameClient
 import java.util.*
 import org.slf4j.LoggerFactory
+import fight.toggleHelp
+import fight.toggleLockSpec
+import fight.toggleLockTeam
+import fight.toggleOnlyGroup
 
 private val log = LoggerFactory.getLogger("game.handler.FightPackets")
 

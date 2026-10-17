@@ -6,6 +6,7 @@ import fight.Fighter
 import fight.ia.type.*
 
 import java.util.concurrent.locks.ReentrantLock
+import fight.endTurn
 
 /**
  * Creado por Locos el 18/09/2015.

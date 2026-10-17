@@ -26,6 +26,7 @@ import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.ArrayList;
 import java.util.Locale;
 import org.slf4j.LoggerFactory
+import fight.cast
 
 private val log = LoggerFactory.getLogger("command.AzuriomCommands")
 

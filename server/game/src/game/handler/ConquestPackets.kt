@@ -13,6 +13,7 @@ import client.getGrade
 import client.isInPrison
 import client.parsePrisme
 import client.teleport
+import fight.joinPrismFight
 
 private val log = LoggerFactory.getLogger("game.handler.ConquestPackets")
 

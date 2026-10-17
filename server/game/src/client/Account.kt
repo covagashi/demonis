@@ -20,6 +20,7 @@ import `object`.GameObject;
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.slf4j.LoggerFactory
+import fight.playerDisconnect
 
 private val log = LoggerFactory.getLogger("client.Account")
 

@@ -7,6 +7,7 @@ XML de JaCoCo, lista además los métodos de GameClient, Fight y Player con más
 es la lista de huecos que S05 tiene que cubrir antes de partir cada manejador.
 """
 import csv
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -15,7 +16,8 @@ from pathlib import Path
 ROWS = [
     # S05 parte GameClient en game.handler.*: la fila suma las dos cosas para seguir comparable.
     ("game.GameClient", lambda p, c: (p == "game" and c.split(".")[0] == "GameClient") or p == "game.handler"),
-    ("fight.Fight", lambda p, c: p == "fight" and c.split(".")[0] == "Fight"),
+    # S05c parte Fight en extensiones (fight/Fight<Tema>.kt, clases FightTurnsKt...): la fila las suma.
+    ("fight.Fight", lambda p, c: p == "fight" and re.fullmatch(r"Fight([A-Z]\w*Kt)?", c.split(".")[0]) is not None),
     ("fight.Fighter", lambda p, c: p == "fight" and c.split(".")[0] == "Fighter"),
     # S05b parte Player en extensiones (client/Player<Tema>.kt, clases PlayerBankKt...): la fila las suma.
     ("client.Player", lambda p, c: p == "client" and c.split(".")[0].startswith("Player")),
@@ -44,7 +46,7 @@ def worst_methods(xml_path, classes=("game/GameClient", "fight/Fight", "client/P
     import xml.etree.ElementTree as ET
     tree = ET.parse(xml_path)
     for cls in tree.iter("class"):
-        if cls.get("name") not in classes and not cls.get("name").startswith(("game/handler/", "client/Player")):
+        if cls.get("name") not in classes and not cls.get("name").startswith(("game/handler/", "client/Player")) and not re.fullmatch(r"fight/Fight[A-Z]\w*Kt", cls.get("name")):
             continue
         rows = []
         for m in cls.iter("method"):

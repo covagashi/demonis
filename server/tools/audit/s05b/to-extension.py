@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Traslada métodos de `Player` a funciones de extensión en `game/src/client/<Fichero>.kt` (sprint S05b).
 
-Uso: to-extension.py <Fichero> <método> [<método>...]
+Uso: to-extension.py [--class Fight] <Fichero> <método> [<método>...]
+
+Por defecto parte `Player` (S05b); con `--class Fight`, `fight/Fight.kt` (S05c).
 
 - Saca los métodos (todas las sobrecargas) de `Player.kt` con su KDoc y los escribe como
   `fun Player.m(...)` en `game/src/client/<Fichero>.kt`, en el paquete `client` (lo crea o añade
@@ -29,12 +31,19 @@ import kt_members as km  # noqa: E402
 ac = km.ac
 SERVER = ac.SERVER
 SRC = SERVER / "game/src"
-CDIR = SRC / "client"
-PLAYER = CDIR / "Player.kt"
+# Clase que se parte: Player (S05b, por defecto) o Fight (S05c, con --class Fight).
+CLASSES = {"Player": ("client", "S05b"), "Fight": ("fight", "S05c")}
+CLS = "Player"
+if len(sys.argv) > 2 and sys.argv[1] == "--class":
+    CLS = sys.argv[2]
+    del sys.argv[1:3]
+PKG, SPRINT = CLASSES[CLS]
+CDIR = SRC / PKG
+PLAYER = CDIR / f"{CLS}.kt"
 WORD = re.compile(r"[A-Za-z_]\w*")
 JAVA_SPLIT = ("private fun String.javaSplit(delim: String): kotlin.collections.List<String> =\n"
               "    split(delim).let { if (it.size == 1) it else it.dropLastWhile(String::isEmpty) }\n")
-LOG = 'private val log = LoggerFactory.getLogger("client.Player")\n'
+LOG = f'private val log = LoggerFactory.getLogger("{PKG}.{CLS}")\n'
 
 
 def package_classes(pkg: str) -> set[str]:
@@ -47,7 +56,7 @@ def package_classes(pkg: str) -> set[str]:
 
 
 def extension_files() -> list[Path]:
-    return sorted(p for p in CDIR.glob("Player?*.kt"))
+    return sorted(p for p in CDIR.glob(f"{CLS}[A-Z]*.kt"))
 
 
 def dedent(text: str) -> str:
@@ -81,13 +90,13 @@ def convert(text: str, m: km.Member, start: int) -> tuple[str, list[str]]:
     head_end = text.index("\n", decl_off) if "\n" in text[decl_off:] else len(text)
     head = text[decl_off:head_end]
     new_head = re.sub(r"\bfun\s+(<[^>]*>\s+)?" + re.escape(m.name) + r"\s*\(",
-                      lambda g: "fun " + (g.group(1) or "") + "Player." + m.name + "(", head, count=1)
+                      lambda g: "fun " + (g.group(1) or "") + CLS + "." + m.name + "(", head, count=1)
     if new_head == head:
         raise SystemExit(f"no sé convertir la cabecera: {head.strip()}")
     text = text[:decl_off] + new_head + text[head_end:]
-    if "this@Player" in text:
-        text = text.replace("this@Player", "this@" + m.name)
-        notes.append(f"{m.name}: this@Player -> this@{m.name}")
+    if f"this@{CLS}" in text:
+        text = text.replace(f"this@{CLS}", "this@" + m.name)
+        notes.append(f"{m.name}: this@{CLS} -> this@{m.name}")
     sync = re.compile(r"^[ \t]*@Synchronized[ \t]*\n", re.M)
     sm = sync.search(text, 0, decl_off + len(new_head))
     if sm:
@@ -101,7 +110,7 @@ def convert(text: str, m: km.Member, start: int) -> tuple[str, list[str]]:
         text = text[:o + 1] + "\n        return synchronized(this) {\n" + indent(inner, 4) + "\n        }\n    " + text[c:]
         notes.append(f"{m.name}: @Synchronized -> synchronized(this)")
     # la cabecera a columna 0 aunque el original la tuviera mal sangrada
-    text = re.sub(r"^[ \t]+((?:private\s+)?fun\s+(?:<[^>]*>\s+)?Player\.)", r"\1", dedent(text), count=1, flags=re.M)
+    text = re.sub(r"^[ \t]+((?:private\s+)?fun\s+(?:<[^>]*>\s+)?" + CLS + r"\.)", r"\1", dedent(text), count=1, flags=re.M)
     return text, notes
 
 
@@ -110,14 +119,14 @@ def main() -> int:
         print(__doc__)
         return 2
     fname, names = sys.argv[1], set(sys.argv[2:])
-    if not re.fullmatch(r"Player[A-Z]\w*", fname):
-        raise SystemExit("el fichero se llama Player<Algo>")
+    if not re.fullmatch(CLS + r"[A-Z]\w*", fname):
+        raise SystemExit(f"el fichero se llama {CLS}<Algo>")
     src = PLAYER.read_text(encoding="utf-8")
-    ms = km.members(src, "Player")
+    ms = km.members(src, CLS)
     moved = [m for m in ms if m.kind == "fun" and m.name in names]
     missing = names - {m.name for m in moved}
     if missing:
-        raise SystemExit(f"no están en Player: {sorted(missing)}")
+        raise SystemExit(f"no están en {CLS}: {sorted(missing)}")
 
     notes: list[str] = []
     out = []
@@ -151,7 +160,7 @@ def main() -> int:
     words = set(WORD.findall(body_code))
 
     # abrir lo privado de Player que usan los cuerpos
-    ms2 = km.members(rest, "Player")
+    ms2 = km.members(rest, CLS)
     edits = []
     for m2 in ms2:
         if m2.name not in words:
@@ -165,7 +174,7 @@ def main() -> int:
             if "get()" not in full and "set(" not in full and "@JvmName" not in full and " by " not in head:
                 new = re.sub(r"^(\s*)", r"\1@JvmField ", new, count=1)
         edits.append((m2.decl, m2.decl + len(head), new))
-        notes.append(f"Player.{m2.name}: deja de ser private")
+        notes.append(f"{CLS}.{m2.name}: deja de ser private")
     for a, b, t in sorted(edits, reverse=True):
         rest = rest[:a] + t + rest[b:]
 
@@ -185,18 +194,18 @@ def main() -> int:
             k = dm.end()
             continue
         k += 1
-    comp_imports = {f"import client.Player.Companion.{c}" for c in comp_names
-                    if re.search(r"(?<![\w.])" + c + r"\b", body_code) and not re.search(r"\bfun\s+Player\." + c + r"\b", body_code)}
+    comp_imports = {f"import {PKG}.{CLS}.Companion.{c}" for c in comp_names
+                    if re.search(r"(?<![\w.])" + c + r"\b", body_code) and not re.search(r"\bfun\s+" + CLS + r"\." + c + r"\b", body_code)}
 
     # lo privado del companion que usan los cuerpos
     for c in sorted(comp_names):
-        if f"import client.Player.Companion.{c}" not in comp_imports:
+        if f"import {PKG}.{CLS}.Companion.{c}" not in comp_imports:
             continue
         ls = rest.find("\n", rest.index("companion object"))
         hm = re.compile(r"^([ \t]*)private\s+((?:const\s+)?(?:val|var|fun)\s+" + re.escape(c) + r"\b)", re.M).search(rest, ls)
         if hm:
             rest = rest[:hm.start()] + hm.group(1) + hm.group(2) + rest[hm.end():]
-            notes.append(f"Player.Companion.{c}: deja de ser private")
+            notes.append(f"{CLS}.Companion.{c}: deja de ser private")
 
     # fichero nuevo o existente
     imports = re.findall(r"^import .*$", src, re.M)
@@ -225,12 +234,12 @@ def main() -> int:
             t = t.rstrip("\n") + "\n\n" + body_text
         need |= have
     else:
-        t = ("package client\n\n"
+        t = (f"package {PKG}\n\n"
              + (LOG + "\n" if re.search(r"\blog\.", body_code) else "")
-             + f"// Trasladado de `Player` en el sprint S05b: extensiones con el cuerpo original (ver `tools/audit/s05b`).\n\n"
+             + f"// Trasladado de `{CLS}` en el sprint {SPRINT}: extensiones con el cuerpo original (ver `tools/audit/s05b`).\n\n"
              + body_text)
     if re.search(r"\blog\.", body_code) and LOG not in t:
-        t = t.replace("package client\n\n", "package client\n\n" + LOG + "\n", 1)
+        t = t.replace(f"package {PKG}\n\n", f"package {PKG}\n\n" + LOG + "\n", 1)
     if "javaSplit" in body_code and "private fun String.javaSplit" not in t:
         t = t.rstrip("\n") + "\n\n" + JAVA_SPLIT
     pkg_end = t.index("\n") + 1
@@ -244,12 +253,12 @@ def main() -> int:
     for p, code in other_code.items():
         txt = p.read_text(encoding="utf-8", errors="replace")
         pm = re.search(r"^package\s+([\w.]+)", txt, re.M)
-        if pm and pm.group(1) == "client":
+        if pm and pm.group(1) == PKG:
             continue
         add = []
         for n in sorted(pub):
-            if re.search(r"\.\s*" + n + r"\s*\(|::" + n + r"\b", code) and f"import client.{n}\n" not in txt:
-                add.append(f"import client.{n}")
+            if re.search(r"\.\s*" + n + r"\s*\(|::" + n + r"\b", code) and f"import {PKG}.{n}\n" not in txt:
+                add.append(f"import {PKG}.{n}")
         if not add:
             continue
         lines = txt.split("\n")
@@ -263,7 +272,7 @@ def main() -> int:
         touched += 1
     for n in notes:
         print(n)
-    print(f"{fname}: {len(moved)} funciones; Player {src.count(chr(10))} -> {rest.count(chr(10))} líneas; "
+    print(f"{fname}: {len(moved)} funciones; {CLS} {src.count(chr(10))} -> {rest.count(chr(10))} líneas; "
           f"imports nuevos en {touched} ficheros")
     return 0
 

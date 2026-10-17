@@ -30,6 +30,8 @@ import java.util.WeakHashMap
 import client.getSortStatBySortIfHas
 import client.getTotalStats
 import client.getTotalStatsWithoutFightBuffs
+import fight.onFighterDie
+import fight.getGTL
 
 object ZobalRuntimeCatalog {
     const val BRINCADEIRA = 22001

@@ -6,6 +6,8 @@ import fight.ia.AbstractIA
 import fight.ia.util.Function
 import fight.spells.EffectConstant
 import fight.spells.SpellGrade
+import fight.canCastSpell1
+import fight.tryCastSpell
 
 /**
  * Creado por Locos el 04/10/2015.

@@ -19,6 +19,7 @@ import common.SocketManager
 import client.teleport
 import client.setControlledInvocationAppearance
 import client.getTotalStatsWithoutFightBuffs
+import fight.onFighterDie
 
 class ForgelanceSpearManager private constructor() {
     fun spear(fight: Fight, owner: Fighter): Fighter? {

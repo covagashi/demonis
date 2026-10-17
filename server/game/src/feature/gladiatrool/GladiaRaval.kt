@@ -10,6 +10,7 @@ import area.map.GameCase
 import common.SocketManager
 import kernel.Constant
 import java.util.*
+import fight.getGTL
 
 object GladiaRaval {
     const val RAVAL = 52938

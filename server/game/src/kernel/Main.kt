@@ -18,6 +18,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.Locale;
+import fight.cast
 
 private val log = LoggerFactory.getLogger("kernel.Main")
 

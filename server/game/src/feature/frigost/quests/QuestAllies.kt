@@ -8,6 +8,7 @@ import game.world.World
 import common.PathFinding
 import common.SocketManager
 import java.util.*
+import fight.getGTL
 
 /** Temporary NPC support for exacto personal encounters, not persistent jugador companions. */
 object QuestAllies {

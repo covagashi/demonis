@@ -69,6 +69,8 @@ import client.parseToPM
 import client.stringStats
 import client.stringStats2
 import client.get_wife_friendlist
+import fight.getGTL
+import fight.parseFightInfos
 
 private val log = LoggerFactory.getLogger("common.SocketManager")
 

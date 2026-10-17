@@ -59,7 +59,7 @@ servidor Kotlin y desbloquea el cierre de esos sprints del cliente.
 | S04b | Red de tests del servidor antes de partir clases: smokes de combate completo hasta las recompensas, IA de monstruos, oficios y forgemagia, banco, monturas y mazmorras; tests unitarios de lo puro que S05 vaya a mover | SONNET (smokes) + OPUS (qué cubrir) | S05 |
 | S05 | `GameClient` partido en manejadores por prefijo (`game/handler/`), traslado textual comprobado por `tools/audit/s05/moved-bodies.py` | OPUS (contrato) + script (mecánico) | S05b |
 | S05b | `Player` partido por temas (inventario, banco, oficios, hechizos, viajes...) en ficheros de extensiones `client/Player<Tema>.kt`, con el mismo método de traslado comprobado (`tools/audit/s05b/`) | OPUS (contrato) + script | S05c |
-| S05c | `Fight` partido (colocación, turnos, fin de combate y recompensas), mismo método | OPUS (contrato) + script | Mantenibilidad |
+| S05c | `Fight` partido por fases (colocación, turnos, acciones, fin, recompensas) en extensiones `fight/Fight<Fase>.kt`, mismo método | OPUS (contrato) + script | Mantenibilidad |
 | S06 | Panel PHP de upstream (`Demonis/04-Management/Web/public`, 1.8.102) funcionando en el Docker de Linux: sustituir las llamadas a los 13 scripts PowerShell (`Start/Stop/Restart/Status/Save/Backup-Demonis`, `*-Game-Demonis`, HDV, borrado de cuentas, `Check-Cold` de Studio) por equivalentes que hablen con el contenedor y el canal `management-control` | SONNET (scripts) + OPUS (contrato de control) | Operación |
 
 **Decisión del 15-oct-2026 sobre el panel.** Se vuelve al panel PHP de upstream
@@ -91,6 +91,9 @@ reproduce desde cero. `Player` y `Fight` pasan a S05b y S05c con el mismo métod
 14 ficheros de extensiones `client/Player<Tema>.kt` (`fun Player.m()`), que no obligan a tocar a los
 más de 300 llamadores salvo un `import`. `tools/audit/s05b/moved-bodies.py` (paso del CI) comprueba
 cada cuerpo contra `f6f0b43`; `tools/audit/s05b/moves.sh` lo reproduce. Siguiente: S05c (`Fight`).
+
+**S05c cerrado el 17-oct-2026.** `Fight.kt` baja de 6.753 a 1.481 líneas con el contrato de S05b
+(siete ficheros `fight/Fight<Fase>.kt`). `moved-bodies.py --class Fight` en el CI. Siguiente: S06.
 
 **Pendiente de decisión (15-oct-2026): sincronización con upstream 1.8.102.** El delta Java
 entre la 1.8.60 del port y la 1.8.102 de `../../Demonis/` (43 ficheros modificados y unas 4.000

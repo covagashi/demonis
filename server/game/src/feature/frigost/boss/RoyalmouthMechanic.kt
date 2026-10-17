@@ -5,6 +5,7 @@ import feature.frigost.AbstractInvulnerableBossMechanic
 import feature.frigost.FrigostBossCatalog
 import feature.frigost.FrigostFightContext
 import fight.Fighter
+import fight.onFighterDie
 
 class RoyalmouthMechanic : AbstractInvulnerableBossMechanic() {
 

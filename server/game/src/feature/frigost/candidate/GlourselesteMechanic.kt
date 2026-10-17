@@ -5,6 +5,7 @@ import feature.frigost.FrigostBossCatalog
 import feature.frigost.FrigostBossMechanic
 import feature.frigost.FrigostFightContext
 import fight.Fighter
+import fight.onFighterDie
 
 class GlourselesteMechanic : FrigostBossMechanic {
 

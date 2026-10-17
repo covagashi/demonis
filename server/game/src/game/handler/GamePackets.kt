@@ -37,6 +37,23 @@ import client.sendGameCreate
 import client.castEndFightAction
 import client.setGhost
 import client.getQuestPersoByQuest
+import fight.exchangePlace
+import fight.exchangePlace2
+import fight.joinAsSpectator
+import fight.joinFight
+import fight.joinPrismFight
+import fight.moveControlledPreparation
+import fight.showCaseToTeam
+import fight.verifIfAllReady
+import fight.getFighterByOrdreJeu
+import fight.playerPass
+import fight.cast
+import fight.onFighterDeplace
+import fight.tryCaC
+import fight.tryCastSpell
+import fight.leftFight
+import fight.onGK
+import fight.playerReconnect
 
 private val log = LoggerFactory.getLogger("game.handler.GamePackets")
 

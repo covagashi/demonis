@@ -6,6 +6,7 @@ import fight.Fighter
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
+import fight.endTurn
 
 /**
  * Creado por Locos el 18/09/2015.

@@ -8,6 +8,7 @@ import fight.*
 import kernel.Constant
 import common.*
 import java.util.*
+import fight.onFighterDie
 
 object GladiaRoyalmouth {
     const val ROYAL = 52928

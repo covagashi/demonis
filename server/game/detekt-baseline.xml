@@ -6,7 +6,7 @@
     <ID>EmptyCatchBlock:CommandAdmin.kt$CommandAdmin${ }</ID>
     <ID>EmptyCatchBlock:CommandAdmin.kt$CommandAdmin${}</ID>
     <ID>EmptyCatchBlock:EffectTrigger.kt$EffectTrigger${ }</ID>
-    <ID>EmptyCatchBlock:Fight.kt$Fight${ }</ID>
+    <ID>EmptyCatchBlock:FightActions.kt${ }</ID>
     <ID>EmptyCatchBlock:Function.kt$Function${ }</ID>
     <ID>EmptyCatchBlock:MountPark.kt$MountPark${ }</ID>
     <ID>EmptyClassBlock:Result.kt$Result${ }</ID>
@@ -154,7 +154,7 @@
     <ID>EmptyElseBlock:Action.kt$Action$if(slave != null &amp;&amp; slave.usesHeroWorldFollowing())continue</ID>
     <ID>EmptyElseBlock:DemonisPackets.kt$DemonisPackets$if(heroQuestClient)feature.heroes.HeroQuestSync.replay(this.player!!,packet)</ID>
     <ID>EmptyElseBlock:DemonisPackets.kt$DemonisPackets$if(heroQuestClient)feature.heroes.HeroTeamProtocol.receive(this.player!!,packet)</ID>
-    <ID>EmptyElseBlock:Fight.kt$Fight$if (drops.length &gt; 0) drops += ","</ID>
+    <ID>EmptyElseBlock:FightRewards.kt$if (drops.length &gt; 0) drops += ","</ID>
     <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime$if (c == null) throw IllegalStateException("Confirmed quest states not initialized")</ID>
     <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (!m.isDead() || m.hasLeft()) return</ID>
     <ID>EmptyElseBlock:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$if (current &gt; 0 &amp;&amp; (r.initialBelts[f] ?: emptyMap()).getOrDefault(p.getId(), 0) == current) e.onlyBeltTemplate = current</ID>
@@ -316,7 +316,7 @@
     <ID>EmptyIfBlock:Challenge.kt$Challenge${ }</ID>
     <ID>EmptyIfBlock:CommandPlayer.kt$CommandPlayer.Companion${ }</ID>
     <ID>EmptyIfBlock:ExchangePackets.kt$ExchangePackets${ }</ID>
-    <ID>EmptyIfBlock:Fight.kt$Fight${ }</ID>
+    <ID>EmptyIfBlock:FightEnd.kt${ }</ID>
     <ID>EmptyIfBlock:Fighter.kt$Fighter${ }</ID>
     <ID>EmptyIfBlock:JobAction.kt$JobAction.Companion${ }</ID>
     <ID>EmptyIfBlock:Monster.kt$Monster${}</ID>
@@ -373,6 +373,10 @@
     <ID>LoopWithTooManyJumpStatements:EliotropePortalEffects.kt$EliotropePortalEffects$for</ID>
     <ID>LoopWithTooManyJumpStatements:ExchangePackets.kt$ExchangePackets$for</ID>
     <ID>LoopWithTooManyJumpStatements:Fight.kt$Fight$for</ID>
+    <ID>LoopWithTooManyJumpStatements:FightActions.kt$for</ID>
+    <ID>LoopWithTooManyJumpStatements:FightEnd.kt$for</ID>
+    <ID>LoopWithTooManyJumpStatements:FightPlacement.kt$for</ID>
+    <ID>LoopWithTooManyJumpStatements:FightRewards.kt$for</ID>
     <ID>LoopWithTooManyJumpStatements:Fighter.kt$Fighter$while</ID>
     <ID>LoopWithTooManyJumpStatements:ForgelancePortalRuntime.kt$ForgelancePortalRuntime$for</ID>
     <ID>LoopWithTooManyJumpStatements:Formulas.kt$Formulas.Companion$for</ID>
@@ -498,7 +502,8 @@
     <ID>SwallowedException:Effect.kt$Effect$e: Exception</ID>
     <ID>SwallowedException:EffectTrigger.kt$EffectTrigger$e: Exception</ID>
     <ID>SwallowedException:ExchangeClient.kt$ExchangeClient$e: Exception</ID>
-    <ID>SwallowedException:Fight.kt$Fight$e: Exception</ID>
+    <ID>SwallowedException:FightActions.kt$e: Exception</ID>
+    <ID>SwallowedException:FightRewards.kt$e: Exception</ID>
     <ID>SwallowedException:FrigostQuestRuntime.kt$FrigostQuestRuntime$e: IllegalStateException</ID>
     <ID>SwallowedException:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$unavailable: IllegalStateException</ID>
     <ID>SwallowedException:Function.kt$Function$e: Exception</ID>
@@ -682,9 +687,13 @@
     <ID>TooGenericExceptionCaught:ExchangePackets.kt$ExchangePackets$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ExchangePackets.kt$ExchangePackets$e: NullPointerException</ID>
     <ID>TooGenericExceptionCaught:FeatureRuntime.kt$FeatureRuntime$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:Fight.kt$Fight$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:Fight.kt$Fight$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:FightActions.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FightEnd.kt$e: Exception</ID>
     <ID>TooGenericExceptionCaught:FightPackets.kt$FightPackets$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FightRewards.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FightRewards.kt$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:FightTurns.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FightTurns.kt$e: NullPointerException</ID>
     <ID>TooGenericExceptionCaught:Formulas.kt$Formulas.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:Function.kt$Function$e: Exception</ID>
@@ -883,7 +892,7 @@
     <ID>UnusedPrivateMember:Effect.kt$Effect$private fun applyEffect_AddBuffFix(target: Fighter)</ID>
     <ID>UnusedPrivateMember:Effect.kt$Effect$private fun calculLifeSteal(caster: Fighter, damage: Int): Int</ID>
     <ID>UnusedPrivateMember:EventData.kt$EventData$private fun loadFindMeRow(): Byte</ID>
-    <ID>UnusedPrivateMember:Fight.kt$Fight$private fun getSpecificCell(cell2: GameCase): GameCase?</ID>
+    <ID>UnusedPrivateMember:FightPlacement.kt$private fun Fight.getSpecificCell(cell2: GameCase): GameCase?</ID>
     <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun areaDamageAndMove(fight: Fight, caster: Fighter, center: GameCase, data: PortalRuntimeData.RankData, critical: Boolean, damage: String, movement: String, movementDistance: Int, radius: Int)</ID>
     <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun balestra(fight: Fight, caster: Fighter, cell: GameCase, data: PortalRuntimeData.RankData, critical: Boolean)</ID>
     <ID>UnusedPrivateMember:ForgelanceRuntimeCatalog.kt$ForgelanceRuntimeCatalog$private fun chivalry(fight: Fight, caster: Fighter, selected: GameCase, data: PortalRuntimeData.RankData)</ID>
@@ -945,7 +954,7 @@
     <ID>UnusedPrivateProperty:Fight.kt$Fight$private var curRemovedPa = 0</ID>
     <ID>UnusedPrivateProperty:Fight.kt$Fight$private var curRemovedPm = 0</ID>
     <ID>UnusedPrivateProperty:Fight.kt$Fight$private var sigIDFighter = 0</ID>
-    <ID>UnusedPrivateProperty:Fight.kt$Fight$var boostChance = 0</ID>
+    <ID>UnusedPrivateProperty:FightRewards.kt$var boostChance = 0</ID>
     <ID>UnusedPrivateProperty:Formulas.kt$Formulas.Companion$val Multiplicateur = Math.ceil(CalculCoef).toInt()</ID>
     <ID>UnusedPrivateProperty:Formulas.kt$Formulas.Companion$val splited = jet.javaSplit("d").size</ID>
     <ID>UnusedPrivateProperty:FrigostQuestRuntime.kt$FrigostQuestRuntime.Companion$private val JSON = ObjectMapper()</ID>

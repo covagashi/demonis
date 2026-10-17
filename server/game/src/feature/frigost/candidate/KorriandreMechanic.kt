@@ -4,6 +4,7 @@ import feature.frigost.FrigostBossMechanic
 import feature.frigost.FrigostFightContext
 import feature.frigost.FrigostVisualField
 import fight.Fighter
+import fight.onFighterDie
 
 class KorriandreMechanic : FrigostBossMechanic {
 

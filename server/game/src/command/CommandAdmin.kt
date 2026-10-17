@@ -86,6 +86,9 @@ import client.addStaticEmote
 import client.getQuestPersoByQuest
 import client.haveTitrebyID
 import client.setAllTitle
+import fight.cast
+import fight.endFight
+import fight.leftFight
 
 private val log = LoggerFactory.getLogger("command.CommandAdmin")
 
