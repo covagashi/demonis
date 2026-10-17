@@ -886,6 +886,7 @@
     <ID>UnusedParameter:SteamerPortalSupport.kt$SteamerPortalSupport$spell: Int</ID>
     <ID>UnusedParameter:World.kt$World$hasDisciple: Boolean</ID>
     <ID>UnusedParameter:World.kt$World$obj: GameObject</ID>
+    <ID>UnusedPrivateMember:AutoHdvManager.kt$AutoHdvManager$private fun hasMetadata(itemId: Long): Boolean</ID>
     <ID>UnusedPrivateMember:DiscordBot.kt$DiscordBot.Companion$private fun getFormattedTime(): String</ID>
     <ID>UnusedPrivateMember:Effect.kt$Effect$private fun applyEffect_765(target: Fighter)</ID>
     <ID>UnusedPrivateMember:Effect.kt$Effect$private fun applyEffect_9(target: Fighter)</ID>

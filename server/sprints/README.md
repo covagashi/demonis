@@ -95,6 +95,11 @@ cada cuerpo contra `f6f0b43`; `tools/audit/s05b/moves.sh` lo reproduce. Siguient
 **S05c cerrado el 17-oct-2026.** `Fight.kt` baja de 6.753 a 1.481 líneas con el contrato de S05b
 (siete ficheros `fight/Fight<Fase>.kt`). `moved-bodies.py --class Fight` en el CI. Siguiente: S06.
 
+**S06 cerrado el 17-oct-2026.** El panel PHP de upstream funciona en el contenedor `panel`
+(`docker compose --profile panel up -d --build panel`, puerto 8088): tres parches pequeños sobre el PHP
+y los 13 scripts PowerShell sustituidos por PHP de línea de comandos que habla con la API de Docker y
+con `management-control`. Studio queda fuera. Portada de paso la función de recuento HDV de la 1.8.102.
+
 **Pendiente de decisión (15-oct-2026): sincronización con upstream 1.8.102.** El delta Java
 entre la 1.8.60 del port y la 1.8.102 de `../../Demonis/` (43 ficheros modificados y unas 4.000
 líneas nuevas: bouclier runique, fabricación desde banco, pierres d'âme, previsualización de

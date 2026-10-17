@@ -1,0 +1,25 @@
+--- a/api.php	2026-10-17 04:54:43.127744973 +0200
++++ b/api.php	2026-10-17 04:54:43.175744578 +0200
+@@ -255,7 +255,12 @@
+         demonis_json(['ok' => false, 'error' => 'Type de journal invalide.'], 400);
+     }
+ 
+-    $files = glob($management . '\\Logs\\' . $allowed[$type]) ?: [];
++    if (PHP_OS_FAMILY !== 'Windows') {
++        // Docker Linux (S06) : la console Java est le journal du conteneur ; on l'exporte d'abord.
++        demonis_run_powershell($management . '/Export-Logs-Demonis.ps1');
++    }
++
++    $files = glob($management . '/Logs/' . $allowed[$type]) ?: [];
+ 
+     usort($files, static fn(string $a, string $b): int => filemtime($b) <=> filemtime($a));
+ 
+@@ -285,7 +290,7 @@
+     $content = stream_get_contents($handle) ?: '';
+     fclose($handle);
+ 
+-    if ($type === 'login' || $type === 'loginError') {
++    if (PHP_OS_FAMILY === 'Windows' && ($type === 'login' || $type === 'loginError')) {
+         $converted = @iconv('CP850', 'UTF-8//IGNORE', $content);
+         if ($converted !== false) {
+             $content = $converted;

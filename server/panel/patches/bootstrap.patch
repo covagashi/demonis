@@ -1,0 +1,66 @@
+--- a/bootstrap.php	2026-10-17 04:54:43.127744973 +0200
++++ b/bootstrap.php	2026-10-17 04:54:43.171744612 +0200
+@@ -19,6 +19,12 @@
+         return true;
+     }
+ 
++    // Docker Linux (S06): red adicional permitida, como expresión regular sobre la IP.
++    $extra = getenv('DEMONIS_ADMIN_ALLOW') ?: '';
++    if ($extra !== '' && preg_match('/' . $extra . '/', $ip) === 1) {
++        return true;
++    }
++
+     return preg_match('/^192\.168\.1\.(?:\d{1,3})$/', $ip) === 1;
+ }
+ 
+@@ -102,21 +108,34 @@
+ 
+ function demonis_run_powershell(string $script, array $arguments = []): array
+ {
+-    $powershell = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
++    $nul = 'NUL';
++
++    if (PHP_OS_FAMILY !== 'Windows') {
++        /*
++         * Docker Linux (S06) : chaque script PowerShell a un équivalent PHP CLI du même nom dans
++         * DEMONIS_OPS_DIR (server/panel/ops), avec la même sortie et le même code de retour.
++         */
++        $name = preg_replace('/\.ps1$/i', '', basename(str_replace('\\', '/', $script)));
++        $script = rtrim(getenv('DEMONIS_OPS_DIR') ?: '/opt/demonis-ops', '/') . '/' . $name . '.php';
++        $powershell = getenv('DEMONIS_PHP_CLI') ?: '/usr/local/bin/php';
++        $nul = '/dev/null';
++        $command = array_merge([$powershell, $script], $arguments);
++    } else {
++        $powershell = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
++        $command = array_merge(
++            [$powershell, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $script],
++            $arguments
++        );
++    }
+ 
+     if (!is_file($powershell)) {
+-        return ['exitCode' => 1, 'stdout' => '', 'stderr' => 'powershell.exe introuvable.'];
++        return ['exitCode' => 1, 'stdout' => '', 'stderr' => basename($powershell) . ' introuvable.'];
+     }
+ 
+     if (!is_file($script)) {
+         return ['exitCode' => 1, 'stdout' => '', 'stderr' => 'Script introuvable : ' . $script];
+     }
+ 
+-    $command = array_merge(
+-        [$powershell, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $script],
+-        $arguments
+-    );
+-
+     /*
+      * Ne pas utiliser de pipes pour STDOUT/STDERR ici.
+      *
+@@ -139,7 +158,7 @@
+     $stderrPath = $tempBase . '.err';
+ 
+     $descriptors = [
+-        0 => ['file', 'NUL', 'r'],
++        0 => ['file', $nul, 'r'],
+         1 => ['file', $stdoutPath, 'w'],
+         2 => ['file', $stderrPath, 'w'],
+     ];

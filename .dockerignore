@@ -1,0 +1,5 @@
+# Solo lo usa la imagen del panel (server/panel/Dockerfile, contexto = raíz del monorepo).
+*
+!Demonis/04-Management/Web/public
+Demonis/04-Management/Web/public/assets/videos
+!server/panel

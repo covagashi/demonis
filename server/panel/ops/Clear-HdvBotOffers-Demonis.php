@@ -1,0 +1,6 @@
+<?php
+declare(strict_types=1);
+require __DIR__ . '/common.php';
+$answer = ops_marker(ops_game_dir() . '/management-control', 'hdv-clean', 30);
+if (!preg_match('/COUNT=(\d+)/', $answer, $m)) ops_fail('Réponse HDV invalide : ' . $answer);
+echo $m[1], PHP_EOL;

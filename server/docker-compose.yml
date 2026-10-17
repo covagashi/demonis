@@ -89,5 +89,34 @@ services:
       retries: 60
       start_period: 120s
 
+  # Panel PHP de upstream (sprint S06): docker compose --profile panel up -d --build panel
+  # http://<host>:8088/ (localhost y 192.168.1.0/24, más DEMONIS_ADMIN_ALLOW).
+  panel:
+    profiles: ["panel"]
+    build:
+      context: ..
+      dockerfile: server/panel/Dockerfile
+      network: host
+    image: demonis/panel:local
+    container_name: demonis-panel
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      DEMONIS_PANEL_PORT: ${DEMONIS_PANEL_PORT:-8088}
+      DEMONIS_UID: ${DEMONIS_UID:-1000}
+      DEMONIS_GID: ${DEMONIS_GID:-1000}
+      DEMONIS_ADMIN_ALLOW: ${DEMONIS_ADMIN_ALLOW:-}
+      DEMONIS_PUBLIC_IP: ${DEMONIS_PUBLIC_IP:-}
+      DEMONIS_LAN_IP: ${DEMONIS_LAN_IP:-}
+      DEMONIS_GAME_PORT: "15555"
+    volumes:
+      - ./login:/demonis/01-login
+      - ./game:/demonis/02-game
+      - ../Demonis/03-retro:/demonis/03-retro:ro
+      - ../Demonis/04-Management:/upstream/04-Management:ro
+      - ../Demonis/04-Management/Web/public/assets/videos:/var/www/html/assets/videos:ro
+      - ./panel/data:/panel-data
+      - /var/run/docker.sock:/var/run/docker.sock
+
 volumes:
   demonis-db:

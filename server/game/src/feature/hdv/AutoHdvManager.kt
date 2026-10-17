@@ -636,14 +636,20 @@ class AutoHdvManager private constructor() {
         }
     }
 
+    // Versión de upstream 1.8.102 (AutoHdvManager.java, getManagedSystemOfferCount): las métadonnées
+    // se cargan una vez en un conjunto. La 1.8.60 hacía una consulta sin índice por cada oferta del
+    // sistema y, con el dump (~62.000 ofertas), el recuento del panel tardaba varios minutos.
     @Synchronized
     fun getManagedSystemOfferCount(): Int {
         var count = 0
+        val metadataIds = HashSet<Long>()
+        for (metadata in loadMetadataEntries(false))
+            metadataIds.add(metadata.itemId)
         for (hdv in World.world.getHdvs()) {
             for (entry in hdv.getAllEntry()) {
                 if (entry.owner == SYSTEM_OWNER
                         && entry.gameObject != null
-                        && hasMetadata(entry.gameObject.getGuid())) {
+                        && metadataIds.contains(entry.gameObject.getGuid())) {
                     count++
                 }
             }

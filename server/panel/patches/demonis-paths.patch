@@ -1,0 +1,11 @@
+--- a/demonis-paths.php	2026-10-17 04:54:43.127744973 +0200
++++ b/demonis-paths.php	2026-10-17 04:54:43.171744612 +0200
+@@ -16,6 +16,8 @@
+     return str_replace('\\','/',$real);
+ }
+ function demonis_wamp_root(): string {
++    // Docker Linux (S06) : pas de WampServer ; un dossier de journaux Apache vide suffit au panel.
++    if(PHP_OS_FAMILY!=='Windows') return rtrim(getenv('DEMONIS_WAMP_ROOT') ?: '/opt/demonis-wamp','/');
+     $local=demonis_local_paths();
+     $candidates=[getenv('DEMONIS_WAMP_ROOT') ?: '',$local['wampRoot'] ?? '',dirname(PHP_BINARY,4),dirname(__DIR__,2)];
+     foreach(range('C','Z') as $drive) $candidates[]=$drive.':/wamp64';
