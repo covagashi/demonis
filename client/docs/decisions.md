@@ -191,6 +191,8 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 15 | 2 | ¿Fuente propia (por ejemplo una OFL empaquetada en local) en vez de la pila del sistema? | Pila del sistema `Verdana, Tahoma, "DejaVu Sans"` |
 | 15 | 3 | Valores definitivos de `--c-text`, `--c-text-muted`, `--c-danger` y `--c-ok` (no salen de captura) | Los de la tabla; se fijan en la revisión de T6 |
 | 15 | 4 | ¿Ladle o Storybook para el catálogo? | Ladle |
+| 15 | 5 | Las clases 1 a 12 tienen ilustración de cuerpo entero (`breeds/`) y las 21 a 27 de medio cuerpo con engranaje (`portraits/`): ¿se mezclan así o se pide arte nuevo? | Se mezclan con caja común; si desentona en la captura, se recorta el engranaje con una máscara |
+| 15 | 6 | Nombres de las tres zonas de color en la creación (Dofus Retro no los muestra) | «Color 1», «Color 2», «Color 3»; se cambian si las zonas de los sprites resultan ser siempre pelo, piel y ropa |
 | 16 | 1 | Correspondencia exacta entre grupos de filtro y letras `cC` (sobre todo el grupo 3, privado, grupo y equipo) | La del contexto; T1 la confirma con el oráculo antes de enviar `cC` |
 | 16 | 2 | ¿Chat dentro del banner (como el Dofus original) en vez de columna lateral? | Columna lateral de 320 (como el chat moderno de Demonis en `mode-heros.png`) |
 | 16 | 3 | Número de huecos de la barra de hechizos visibles por página (el servidor admite 1 a 31) | 20 por página, 2 páginas |
@@ -268,4 +270,3 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 17 | Reglas de `checkSpellCast` | LdV y zonas del servidor, más `freeCell` y `walkable` del Flash (invariante F5) |
 | 20 | ¿El turno de una invocación o compañero controlado (`AI`/`Aa`) cuenta como `controllable`? | Sí: cuenta como turno de ese héroe y la vista salta a él. T2 paso 5 lo confirma con una captura del oráculo; si la captura lo contradice, se vuelve a preguntar |
 | 20 | Algoritmo de formación (el AS2 original no está desensamblado) | Diseño propio de T7, documentado en `docs/heroes-formations.md`; el usuario lo aprueba con las capturas de T11 antes de cerrar el sprint |
-| - | ¿Se añade knip al cliente? (15-oct-2026) | Sí, `knip@6.40.0` en `pnpm check`: ficheros, dependencias y binarios sin usar fallan; exportaciones y tipos sin usar solo avisan (175 y 91 al entrar) hasta un sprint de limpieza. Puntos de entrada fuera de lo estándar (workers, scripts `tsx`, e2e, página de `world-review`) declarados en `knip.jsonc` |
