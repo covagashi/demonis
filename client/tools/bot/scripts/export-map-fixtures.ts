@@ -37,6 +37,7 @@ export interface MapFixture extends MapRow {
 }
 
 const SELECT =
+  // Va entre comillas simples en el `sh -c` del contenedor: con dobles, `key` se ejecutaría.
   "select id,date,width,heigth,`key`,mapData,places from maps where id=";
 
 /** Argumentos de `docker exec` para leer una fila (`-N -B`: sin cabecera, separado por tabuladores). */
@@ -46,7 +47,7 @@ export function buildDockerArgs(id: number): string[] {
     "demonis-mariadb",
     "sh",
     "-c",
-    `mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" demonis_game -N -B -e "${SELECT}${id}"`,
+    `mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" demonis_game -N -B -e '${SELECT}${id}'`,
   ];
 }
 

@@ -102,6 +102,10 @@ describe("game entry packets", () => {
     expect(() => out.game.selectCharacter(0.5)).toThrow(RangeError);
   });
 
+  it("emits soulStoneSlot", () => {
+    expect(out.game.soulStoneSlot()).toBe("YSS1");
+  });
+
   it("emits gameCreate", () => {
     expect(out.game.gameCreate()).toBe("GC1");
   });

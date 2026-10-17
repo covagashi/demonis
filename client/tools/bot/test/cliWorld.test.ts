@@ -148,7 +148,7 @@ describe("cli enter", () => {
     const records = lines.map(parseRecord);
     for (const record of records) expect(lintRecord(record)).toEqual([]);
     const sent = records.filter((r) => r.dir === "out").map((r) => r.line);
-    expect(sent.slice(0, 14).map((l) => l.replace(/^(#1).*/, "$1"))).toEqual([
+    expect(sent.slice(0, 15).map((l) => l.replace(/^(#1).*/, "$1"))).toEqual([
       "1.43.7e|es",
       "dctest1",
       "#1",
@@ -160,6 +160,7 @@ describe("cli enter", () => {
       "Ages",
       "AL",
       "AS38",
+      "YSS1",
       "GC1",
       "GD",
       "GI",

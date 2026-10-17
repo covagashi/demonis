@@ -45,3 +45,21 @@ los e2e `wrong password ends with AlEf` de los sprints 03 y 04; el original usa 
 puede comportarse distinto por tiempos. Lo corrige la auditoría S02 del servidor
 (`closeOnFlush()`); el cliente no cambia.
 
+
+## Textos de los comandos MJ en español en el game Kotlin (cierre de los e2e, 17-oct-2026)
+
+El Java contesta a los comandos MJ en francés (`02-game/src/command/CommandAdmin.java:256-271`,
+`KICKFIGHT`: "Le personnage n'a pas ete trouve ou il n'est pas en combat."). El game Kotlin
+trae unos cien de esos textos traducidos al español desde el primer commit del monorepo
+(`server/game/src/command/CommandAdmin.kt:336-350`: "El personaje no ha sido encontrado o no
+está en combate."; también `RES`, `ENERGIE` y `LIFE`), y otros siguen en francés (`TP`, "a ete
+teleporte"). No es protocolo, pero `resetCharacter` del bot los reconocía solo en francés y
+los e2e de los sprints 04 y 11 fallaban. El bot acepta ahora los dos idiomas
+(`tools/bot/src/flows/resetCharacter.ts`).
+
+## `GDM` corto con clave vacía (cierre de los e2e, 17-oct-2026)
+
+`GAME_SEND_MAPDATA` concatena `maps.key` tal cual (`02-game/src/common/SocketManager.java:331-335`)
+y en la BD 1.8.102 hay 2.677 de 11.911 mapas con clave vacía (sin cifrar; por ejemplo el 21000).
+El parser del cliente exigía clave no vacía y la sesión se quedaba en `entering`. El parser la
+acepta y `decryptMapData` ya devolvía el dato tal cual con clave vacía.

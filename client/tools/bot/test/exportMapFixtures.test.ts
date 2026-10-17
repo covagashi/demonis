@@ -14,7 +14,7 @@ describe("export-map-fixtures", () => {
     const args = buildDockerArgs(10000);
     expect(args.slice(0, 4)).toEqual(["exec", "demonis-mariadb", "sh", "-c"]);
     expect(args[4]).toBe(
-      'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" demonis_game -N -B -e "select id,date,width,heigth,`key`,mapData,places from maps where id=10000"',
+      "mariadb -uroot -p\"$MARIADB_ROOT_PASSWORD\" demonis_game -N -B -e 'select id,date,width,heigth,`key`,mapData,places from maps where id=10000'",
     );
   });
 

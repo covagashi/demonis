@@ -40,6 +40,11 @@ export interface GameOut {
   deleteCharacter(id: number, answer: string): string;
   /** `AS<id>` (`game/GameClient.java:1853-1855,2115-2130`). */
   selectCharacter(id: number): string;
+  /**
+   * `YSS1`: el cliente admite la casilla dedicada de piedra de alma (posición 17). Desde la
+   * 1.8.102 el game ignora `GC` sin él (`game/GameClient.java:396-404,6378-6382`).
+   */
+  soulStoneSlot(): string;
   /** `GC1` (`game/GameClient.java:6319-6322`). */
   gameCreate(): string;
   /** `GI` en ASCII, nunca la `І` cirílica (`game/GameClient.java:6313,6343-6370`). */
@@ -97,6 +102,11 @@ function selectCharacter(id: number): string {
   return `AS${wireInt(id, "AS.id")}`;
 }
 
+// game/GameClient.java:396-404 (comparación exacta con "YSS1")
+function soulStoneSlot(): string {
+  return "YSS1";
+}
+
 // game/GameClient.java:6319-6322
 function gameCreate(): string {
   return "GC1";
@@ -121,6 +131,7 @@ export const game: GameOut = Object.freeze({
   createCharacter,
   deleteCharacter,
   selectCharacter,
+  soulStoneSlot,
   gameCreate,
   extraInfo,
   mapFull,

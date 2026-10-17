@@ -91,6 +91,17 @@ describe("c9", () => {
     expect(anonymizeRecord(re, ["a.b+c"]).line).toBe("<REDACTED> y <REDACTED>");
   });
 
+  it("c9 lint ignores #1 in incoming item effects", () => {
+    expect(
+      lintRecord(
+        rec({
+          dir: "in",
+          line: "ASK|38|Dcuno|1|8|0|80|-1|-1|-1|650f6~9a9~1~~7e#1#0#0#0d0+1",
+        }),
+      ),
+    ).toHaveLength(0);
+  });
+
   it("c9 lint rejects unredacted #1", () => {
     expect(
       lintRecord(rec({ dir: "out", line: "#1NIOMPWQTRZ" })),

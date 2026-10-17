@@ -60,6 +60,7 @@ export function syntheticEnterRecords(): FixtureRecord[] {
   add("in", "game", "ALK86400000|1|38;Dcuno;1;80;-1;-1;-1;,,,,;0;2;0");
   add("out", "game", "AS38");
   add("in", "game", "ASK|38|Dcuno|1|8|0|80|-1|-1|-1|");
+  add("out", "game", "YSS1");
   add("out", "game", "GC1");
   add("in", "game", "GCK|1|Dcuno");
   add("in", "game", "GDM|10298|0802221745|3a045c1f");
@@ -83,6 +84,7 @@ export const ENTER_SENT_PREFIXES = [
   "Ages",
   "AL",
   "AS",
+  "YSS1",
   "GC1",
   "GD",
   "GI",

@@ -18,6 +18,15 @@ describe("map packets", () => {
     });
   });
 
+  it("parses GDM short with an empty key (unencrypted map)", () => {
+    expect(parse("GDM|21000|2609062100|")).toEqual({
+      kind: "map.data",
+      mapId: 21000,
+      date: "2609062100",
+      key: "",
+    });
+  });
+
   it("parses GDM full", () => {
     expect(
       parse(`GDM|10298|0802221745||15|17|0|1|2|1|3|${MAP_DATA}|1`),

@@ -86,6 +86,8 @@ const CHARACTERS = [
 /** Login + game falsos. Cuentas válidas: `dctest1` y `dctest2` con contraseña `dctest`. */
 async function fakeDemonis() {
   const owner = new WeakMap<net.Socket, (typeof CHARACTERS)[number]>();
+  // Como el game 1.8.102: `GC` sin `YSS1` previo no crea la partida (GameClient.java:6378-6382).
+  const soulStone = new WeakSet<net.Socket>();
   const game = await listen(
     (socket) => {
       socket.write(nul(POLICY));
@@ -110,7 +112,13 @@ async function fakeDemonis() {
         socket.write(
           nul(`ASK|${character.id}|${character.name}|1|8|0|80|-1|-1|-1|`),
         );
-      } else if (line === "GC1" && character !== undefined) {
+      } else if (line === "YSS1") {
+        soulStone.add(socket);
+      } else if (
+        line === "GC1" &&
+        character !== undefined &&
+        soulStone.has(socket)
+      ) {
         socket.write(nul(`GCK|1|${character.name}`));
         socket.write(nul("GDM|10298|0802221745|3a045c1f"));
       } else if (line === "GD") {
@@ -273,13 +281,14 @@ const SENT_PREFIXES = [
   "Ages",
   "AL",
   "AS",
+  "YSS1",
   "GC1",
   "GD",
   "GI",
 ];
 
 describe("session over real TCP (logic of the sprint04 e2e)", () => {
-  it("enterWorld reaches the world and sends the 14 lines in order, one GD and one GI per GDM", async () => {
+  it("enterWorld reaches the world and sends the 15 lines in order, one GD and one GI per GDM", async () => {
     const { login } = await fakeDemonis();
     const h = newHarness();
     const bs = botSession(h, "h1", login.port);

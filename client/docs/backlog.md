@@ -221,7 +221,12 @@ línea aquí con contexto.
 - **`YSS1` antes de `GC`:** desde la 1.8.102 el game rechaza la entrada al juego (`GC`) si el cliente
   no anunció antes `YSS1` (casilla dedicada de piedra de alma, posición 17). El cliente de upstream lo
   envía; el cliente TS tiene que enviarlo tras la selección de personaje (`AS`) y mostrar la casilla 17.
-  Los smokes del servidor ya lo hacen (`server/tools/smoke/dofus_proto.py`).
+  Los smokes del servidor ya lo hacen (`server/tools/smoke/dofus_proto.py`). **Envío hecho** el
+  17-oct-2026 (`out.game.soulStoneSlot`, `autoReplies`); falta mostrar la casilla 17 (sprint 21).
+- **`map-parity.e2e.ts` (sprint 10):** necesita `assets-out/maps/` (salida del pipeline), que no existe
+  en la máquina Linux. Además, la muestra incluye mapas nuevos de la 1.8.102 cuya `date` es un nombre
+  (`14000`: "Serre du Royalmouth - Salle finale") o fechas de 2026 (`21000`, `20600`): comprobar al
+  regenerar si el pipeline los tiene.
 - **Paquetes nuevos del game:** `YRC1|<modo de color>|<activo>` al entrar (bouclier runique),
   `~RUI1:...` como séptimo campo opcional de los objetos del bouclier, `~82~1~RSV2:<n>` en el `GM` del
   escudo, y las peticiones del cliente `YPV|` (previsualización de combate), `YCF|` (fabricación desde el

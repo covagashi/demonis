@@ -104,6 +104,12 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "AS38",
   },
   {
+    name: "out.game.soulStoneSlot",
+    match: /^YSS1$/,
+    build: () => out.game.soulStoneSlot(),
+    sample: "YSS1",
+  },
+  {
     name: "out.game.gameCreate",
     match: /^GC1$/,
     build: () => out.game.gameCreate(),

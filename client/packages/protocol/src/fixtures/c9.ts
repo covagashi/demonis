@@ -122,7 +122,9 @@ export function lintRecord(r: FixtureRecord): string[] {
   }
   if (r.line.includes("\0")) problems.push('campo "line" contiene \\0');
   if (r.line.includes("\n")) problems.push('campo "line" contiene \\n');
-  let i = r.line.indexOf("#1");
+  // La contraseña solo la envía el cliente (regla 1 de anonymizeRecord): en las líneas `in`, `#1`
+  // es dato normal (efectos de objeto como `f186#64#0#0#0d0+0` en `ASK`, `OAK`...).
+  let i = r.dir === "out" ? r.line.indexOf("#1") : -1;
   while (i !== -1) {
     if (!r.line.startsWith(REDACTED, i + 2)) {
       problems.push("contrasena #1 sin anonimizar");

@@ -47,6 +47,8 @@ interface Link {
   role: Endpoint["role"];
   accountName: string | null;
   character: FakeCharacter | null;
+  /** `YSS1` recibido: sin él el game 1.8.102 ignora `GC` (`GameClient.java:396-404,6378-6382`). */
+  soulStone: boolean;
 }
 
 export interface FakeServer extends Transport {
@@ -253,7 +255,9 @@ export function createFakeServer(opts: FakeServerOptions): FakeServer {
       link.character = character;
       online.set(character.name.toLowerCase(), sid);
       emitLine(sid, `ASK|${character.id}|${character.name}|1|8|0|80|-1|-1|-1|`);
-    } else if (line === "GC1" && link.character !== null) {
+    } else if (line === "YSS1") {
+      link.soulStone = true;
+    } else if (line === "GC1" && link.character !== null && link.soulStone) {
       emitLine(sid, `GCK|1|${link.character.name}`);
       emitLine(
         sid,
@@ -287,6 +291,7 @@ export function createFakeServer(opts: FakeServerOptions): FakeServer {
         role: endpoint.role,
         accountName: null,
         character: null,
+        soulStone: false,
       });
       emitStatus(sessionId, "connecting");
       emitStatus(sessionId, "open");

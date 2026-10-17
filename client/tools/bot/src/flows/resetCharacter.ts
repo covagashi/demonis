@@ -111,11 +111,28 @@ export async function resetCharacter(
         );
       }
     };
+    // Textos del Java (francés) y del game Kotlin, que los trae traducidos al español
+    // (`server/game/src/command/CommandAdmin.kt`; ver docs/server-issues.md).
     // El personaje puede no estar en pelea: "no encontrado o no en combate" también vale.
-    await run(`KICKFIGHT ${name}`, /a ete expulse|pas ete trouve/);
-    await run(`RES ${name}`, /ramene e la vie/);
-    await run(`ENERGIE 10000 ${name}`, /fixe l'energie/, true);
-    await run(`LIFE 100 ${name}`, /fixe le pourcentage de vitalite/);
+    await run(
+      `KICKFIGHT ${name}`,
+      /a ete expulse|pas ete trouve|ha sido expulsado|no ha sido encontrado/,
+    );
+    // Desconectado, `RES` no resucita y lo dice (CommandAdmin.java:2658-2662); LIFE, ENERGIE y TP sí
+    // funcionan sin conexión, así que el reset de un personaje desconectado sigue adelante.
+    await run(
+      `RES ${name}`,
+      /ramene e la vie|devuelto a la vida|n'est pas connecte|no está conectado/,
+    );
+    await run(
+      `ENERGIE 10000 ${name}`,
+      /fixe l'energie|fijado la energía/,
+      true,
+    );
+    await run(
+      `LIFE 100 ${name}`,
+      /fixe le pourcentage de vitalite|fijado el porcentaje de vitalidad/,
+    );
     await run(`TP ${home.mapId} ${home.cellId} ${name}`, /a ete teleporte/);
 
     // `TP` contesta "a ete teleporte" aunque no ocurra: se verifica con el estado de la sesión.

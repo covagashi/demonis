@@ -111,12 +111,12 @@ describe("autoReplies", () => {
     ).toEqual([]);
   });
 
-  it("autoReplies: ASK before world sends GC1 and in world sends nothing", () => {
+  it("autoReplies: ASK before world sends YSS1 then GC1 and in world sends nothing", () => {
     const line = "ASK|38|Dcuno|1|8|0|80|-1|-1|-1|";
-    expect(step(charPickState(), line)).toEqual([send("GC1")]);
+    expect(step(charPickState(), line)).toEqual([send("YSS1"), send("GC1")]);
     const entering: SessionState = { ...charPickState(), phase: "entering" };
-    expect(step(entering, line)).toEqual([send("GC1")]);
-    expect(step(afterAyk(), line)).toEqual([send("GC1")]);
+    expect(step(entering, line)).toEqual([send("YSS1"), send("GC1")]);
+    expect(step(afterAyk(), line)).toEqual([send("YSS1"), send("GC1")]);
     expect(step(worldState(), line)).toEqual([]);
   });
 

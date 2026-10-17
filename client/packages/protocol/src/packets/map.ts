@@ -10,7 +10,7 @@ import { at, fail, int, nonEmpty, rest } from "../fields";
  * número = malformed.
  */
 
-/** `GDM|<id>|<fecha>|<claveHex>` (`common/SocketManager.java:332-336`). */
+/** `GDM|<id>|<fecha>|<claveHex>`, clave vacía si el mapa no va cifrado (`common/SocketManager.java:332-336`). */
 export interface MapDataPacket {
   kind: "map.data";
   mapId: number;
@@ -85,7 +85,8 @@ function parseData(line: string): MapDataPacket | MapDataFullPacket {
       kind: "map.data",
       mapId: int(f[1], "GDM.mapId"),
       date: nonEmpty(f[2], "GDM.date"),
-      key: nonEmpty(f[3], "GDM.key"),
+      // Vacía en los mapas sin cifrar (`maps.key` = '': 2.677 de 11.911 en la BD 1.8.102).
+      key: at(f, 3, "GDM"),
     };
   }
   if (f.length === 13) {

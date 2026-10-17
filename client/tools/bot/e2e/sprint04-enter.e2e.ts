@@ -41,6 +41,7 @@ const SENT_PREFIXES = [
   "Ages",
   "AL",
   "AS",
+  "YSS1",
   "GC1",
   "GD",
   "GI",

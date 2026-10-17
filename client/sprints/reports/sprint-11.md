@@ -493,3 +493,52 @@ Checked 297 files in 160ms. No fixes applied.
  Test Files  82 passed (82)
       Tests  551 passed (551)
 ```
+
+## Cierre de PENDIENTE-SERVIDOR (17-oct-2026)
+
+Contra el Docker de `../server` (game Kotlin = Java 1.8.102, `docker compose up -d --build`).
+Antes hubo que arreglar cuatro cosas en el cliente, todas con test:
+
+- `YSS1` antes de `GC1` (`out.game.soulStoneSlot`, `autoReplies`): sin él el game 1.8.102 ignora
+  el `GC` (`02-game/src/game/GameClient.java:396-404,6378-6382`). Los servidores falsos de los
+  tests (`fakeServer.ts`, `fakeDemonis.test.ts`) se comportan igual; `map-7411.jsonl` regenerado.
+- `GDM` corto con clave vacía (mapas sin cifrar; `Dcuno` estaba en el 21000): el parser la
+  rechazaba y la sesión se quedaba en `entering` (`docs/server-issues.md`).
+- `resetCharacter` reconoce los textos MJ del game Kotlin, que están en español
+  (`docs/server-issues.md`), y sigue adelante si `RES` contesta "no conectado".
+- `lintRecord` (C9) solo busca la contraseña `#1` en líneas `out`, como `anonymizeRecord`: el
+  `ASK` de `Dcuno` trae efectos de objeto con `#1` y daba falso positivo.
+- `export-map-fixtures`: la consulta iba entre comillas dobles en el `sh -c` del contenedor y
+  `` `key` `` se ejecutaba como comando; ahora va entre simples.
+
+```text
+$ pnpm db:test-accounts            # dos veces: 8 filas dctest1..dctest8, logged=0, sin errores
+$ pnpm bot setup                   # dos veces: OK setup (la segunda no crea nada)
+$ pnpm bot login --account dctest1
+OK login dctest1 gm=1 server=2 characters=1
+$ pnpm bot enter --account dctest1
+OK enter dctest1 character=Dcuno(38) map=10298 phase=world
+$ pnpm bot enter --account dctest2
+OK enter dctest2 character=Dcdos(39) map=10298 phase=world
+$ pnpm bot reset --name Dcdos
+OK reset Dcdos
+$ pnpm --filter @dc/oracle-proxy start probe-gd --db <filas de maps>
+GD 10298: cellsEqual=true (lengthGd=4790 lengthExpected=4790)
+$ pnpm --filter @dc/oracle-proxy start lint ../../fixtures/raw
+OK 2 ficheros, 196 registros
+$ pnpm bot enter --account dctest1 --record fixtures/scenarios/bot-enter-dctest1.jsonl
+$ pnpm --filter @dc/oracle-proxy start lint ../../fixtures/scenarios
+OK 3 ficheros, 171 registros
+$ pnpm vitest run --project transport-golden bot-enter
+Snapshots 1 written; Tests 2 passed
+$ pnpm exec tsx tools/bot/scripts/export-map-fixtures.ts 10000 6 4 7411 8954 7787 1
+OK x7; mismo contenido que fixtures/maps (solo cambia el orden de claves JSON; no se reescriben)
+$ pnpm test:e2e
+sprint03-login 4 passed; sprint04-enter 5 passed; sprint11-map 2 passed
+map-parity 1 failed: falta assets-out/maps (salida del pipeline, no existe en esta máquina)
+$ pnpm check
+Tests 803 passed
+```
+
+Lo que queda del sprint es solo PENDIENTE-USUARIO (capturas con el cliente Flash), así que el
+estado sigue en `PARCIAL`. `map-parity` (sprint 10) queda pendiente de una pasada del pipeline.

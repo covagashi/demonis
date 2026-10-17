@@ -121,6 +121,7 @@ export function buildScenario(
   add("in", "game", "ALK86400000|1|38;Dcuno;1;80;-1;-1;-1;,,,,;0;2;0");
   add("out", "game", "AS38");
   add("in", "game", "ASK|38|Dcuno|1|8|0|80|-1|-1|-1|");
+  add("out", "game", "YSS1");
   add("out", "game", "GC1");
   add("in", "game", "GCK|1|Dcuno");
   add("in", "game", `GDM|${map.id}|${map.date}|${map.keyHex}`);

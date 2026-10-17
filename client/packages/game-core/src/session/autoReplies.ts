@@ -91,9 +91,13 @@ export function autoReplies(
         : [send(out.game.selectCharacter(chosen.id))];
     }
 
-    // 02-game/src/common/SocketManager.java:257-279; fight/Fight.java:1983-2008 (ASK en el mundo)
+    // 02-game/src/common/SocketManager.java:257-279; fight/Fight.java:1983-2008 (ASK en el mundo).
+    // `YSS1` antes de `GC1`: sin él el game 1.8.102 no crea la partida
+    // (02-game/src/game/GameClient.java:396-404,6378-6382).
     case "char.selected":
-      return prev.phase === "world" ? [] : [send(out.game.gameCreate())];
+      return prev.phase === "world"
+        ? []
+        : [send(out.game.soulStoneSlot()), send(out.game.gameCreate())];
 
     // `GD` pide el mapa completo y descifrado (02-game/src/game/GameClient.java:6326-6328) y va
     // antes del `GI`. Un `GI` por `GDM`: el servidor ignora el segundo en menos de 800 ms

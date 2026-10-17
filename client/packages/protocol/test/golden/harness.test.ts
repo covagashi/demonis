@@ -40,6 +40,7 @@ describe("golden harness (synthetic data)", () => {
       "game.createCharacter",
       "game.deleteCharacter",
       "game.selectCharacter",
+      "game.soulStoneSlot",
       "game.gameCreate",
       "game.extraInfo",
       "game.mapFull",
