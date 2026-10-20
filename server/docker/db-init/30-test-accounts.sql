@@ -18,3 +18,9 @@ VALUES
   ('dctest7','dctest','Dctest7','DELETE?','DELETE',0,0,0,0),
   ('dctest8','dctest','Dctest8','DELETE?','DELETE',0,0,0,0)
 ON DUPLICATE KEY UPDATE pass = VALUES(pass), pseudo = VALUES(pseudo), banned = 0, bannedTime = 0, logged = 0;
+-- Smoke de inventario (demonis_items_smoke.py): botas 1624 con guid 379909 en la bolsa de Mully.
+-- Existían en la BD de la homelab pero no en los dumps; con un volumen recién importado faltaban.
+INSERT IGNORE INTO demonis_login.`world.entity.objects` (id, template, quantity, position, stats)
+VALUES (379909, 1624, 1, -1, '7d#2d#0#0#0d0+45');
+UPDATE demonis_login.players SET objets = CONCAT(objets, '379909|')
+WHERE id = 30 AND CONCAT('|', objets) NOT LIKE '%|379909|%';
