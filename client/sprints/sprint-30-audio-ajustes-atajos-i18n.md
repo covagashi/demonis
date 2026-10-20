@@ -14,6 +14,16 @@ Al terminar, la app suena: música por mapa con fundido, ambiente con ruidos ale
 
 ## Contexto mínimo
 
+### Maqueta aprobada (manda sobre las maquetas de texto de este sprint)
+
+Aprobada por el usuario en octubre de 2026 (índice y decisiones globales en `docs/maquetas/README.md`). Si el texto de una tarea y la maqueta no coinciden en lo visual, manda la maqueta; los datos y las reglas de protocolo siguen saliendo del Java de Demonis.
+
+Opciones y atajos v13 (20-oct-2026). Captura `docs/maquetas/capturas/30-opciones.webp`; comportamiento en `docs/maquetas/fuente/menu/menus.js`.
+
+- **Opciones (O):** navegación a la izquierda por secciones (General, Gráficos, Sonido, Chat, Interfaz, Atajos) y a la derecha filas de pergamino con interruptores, desplegables y deslizadores con su valor; pie con «Restablecer esta sección» y «Los cambios se aplican al momento».
+- **Atajos:** tabla acción y tecla; pulsar la tecla de una fila la pone en «Pulsa una tecla…» y la siguiente pulsación la asigna (`Esc` cancela). Teclas por defecto de la maqueta: Ficha C, Inventario I, Hechizos S, Oficios J, Misiones Q, Mapa del mundo M, Amigos F, Gremio G, Opciones O, Montura D, Pasar turno Espacio, hechizos de la barra 1 a 0, responder al último privado R, cerrar ventana Esc.
+- La opacidad del chat (sección Chat) cambia la capa flotante del sprint 16 al momento.
+
 ### Ampliaciones de contratos
 
 - **Ampliación de C2**: la clave `settings` de `StoreKey` (ya existe) guarda `SettingsV1` (abajo). No se añade ninguna clave nueva: los atajos del juego viven en `settings.shortcuts`; los de Héroes siguen en `heroes.controls` (sprint 19).

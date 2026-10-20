@@ -18,6 +18,15 @@ aprobadas de cuatro paneles y un e2e con dos cuentas (grupo, amigos, privado y g
 
 ## Contexto mínimo
 
+### Maqueta aprobada (manda sobre las maquetas de texto de este sprint)
+
+Aprobada por el usuario en octubre de 2026 (índice y decisiones globales en `docs/maquetas/README.md`). Si el texto de una tarea y la maqueta no coinciden en lo visual, manda la maqueta; los datos y las reglas de protocolo siguen saliendo del Java de Demonis.
+
+Amigos y gremio v13 (20-oct-2026). Capturas `docs/maquetas/capturas/23-amigos.webp` y `23-gremio.webp`; comportamiento en `docs/maquetas/fuente/menu/menus.js`.
+
+- **Amigos (F):** pestañas Amigos (`conectados/total`), Enemigos e Ignorados; campo «Nombre del personaje o *cuenta para añadir» con «Añadir»; filas con la cara de la clase, nombre, clase y nivel (y «en tu grupo»), estado con punto verde y mapa o «Desconectado, hace N», y botones de mensaje privado, unirse, invitar al grupo y quitar; casilla «Avisarme en el chat cuando un amigo se conecte».
+- **Gremio (G):** cabecera con el emblema, nombre, nivel y barra de XP, y chips «N miembros · N conectados», «Tu rango» y «Das el N % de tu XP»; «Mensaje del gremio»; pestañas Miembros (cara, nombre, clase y nivel, rango, XP dada, % de XP y estado; tu fila resaltada), Recaudadores (mapa, estado, kamas, pods y XP; el atacado parpadea en rojo con «Defender») y Rangos y derechos (lista de rangos del lang `ranks` y casillas de derechos; el líder los tiene todos).
+
 Regla general: el sprint 20 implementa el grupo que usa Héroes (`PI`/`PA`/`PCK`/`PL`/`PM`). Si
 esos kinds ya existen, este sprint **amplía** (`PF`, `PG`, `PW`/`IH`, `PIE`, `IC`) y no duplica.
 Lo mismo con el chat del sprint 16 (`cMK`, `BM`).

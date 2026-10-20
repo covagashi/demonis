@@ -14,6 +14,17 @@ Al terminar, en un HDV de Demonis el jugador ve la ventana moderna de la captura
 
 ## Contexto mínimo
 
+### Maqueta aprobada (manda sobre las maquetas de texto de este sprint)
+
+Aprobada por el usuario en octubre de 2026 (índice y decisiones globales en `docs/maquetas/README.md`). Si el texto de una tarea y la maqueta no coinciden en lo visual, manda la maqueta; los datos y las reglas de protocolo siguen saliendo del Java de Demonis.
+
+Mercadillo v14 (20-oct-2026), hecho sobre `hdv-moderne.png` con el estilo del resto. Capturas `docs/maquetas/capturas/25-mercadillo.webp` y `25-mercadillo-venta.webp`; comportamiento en `docs/maquetas/fuente/shop/comercio.js`.
+
+- Misma estructura que la captura de Demonis: columna izquierda con «Objetos en venta» y nivel mínimo y máximo, «Categoría», lista de modelos (seleccionado en `--c-accent-soft`), búsqueda sin tildes con «Restablecer», secciones plegables de filtros con «+ Añadir un efecto» y filas mínimo / máximo, y «Monedero»; a la derecha, la ficha con nombre y nivel, icono y pods, pestañas Efectos / Condiciones / Panoplia, ofertas x1 / x10 / x100 con la mejor resaltada y «Comprar», y «Precio medio». Pie: «Modo venta» y «Estadísticas».
+- «Comprar» pide confirmación («¿Comprar <objeto>? Por N kamas. Te quedarán N») y está deshabilitado si no llegan las kamas.
+- **Modo venta:** tu bolsa a la izquierda; a la derecha, lote, precio y la tasa calculada al momento (la tasa real llega en `ECK11`; el 2 % de la maqueta es un ejemplo) y la lista de tus objetos en venta con las horas que les quedan y «Retirar». Pie: «Modo compra» y «Mis ventas».
+- **Estadísticas:** ventana aparte con gráfica de barras (unidades vendidas por día) y línea (precio medio), leyenda y chips de vendidos, mínimo, máximo y origen.
+
 ### Ampliaciones de contratos
 
 - **Ampliación de C3**: kinds `exchange.hdvTemplates` (`EHL`), `exchange.hdvLines` (`EHl`), `exchange.hdvPrice` (`EHP`), `exchange.hdvLineUpdate` (`EHm`), `exchange.hdvTemplateUpdate` (`EHM`), `exchange.hdvSearch` (`EHS`/`EHSK`), `demonis.hdvHistory` (`YHV`), `demonis.hdvMarket` (`YHM`), `demonis.itemSet` (`YIS`). `exchange.create` (sprint 22) se amplía para `ECK10`/`ECK11` con `hdv: HdvInfo`.

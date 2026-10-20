@@ -24,6 +24,19 @@ contra Demonis con un rival del bot.
 
 ## Contexto mínimo
 
+### Maqueta aprobada (manda sobre las maquetas de texto de este sprint)
+
+Aprobada por el usuario en octubre de 2026 (índice y decisiones globales en `docs/maquetas/README.md`). Si el texto de una tarea y la maqueta no coinciden en lo visual, manda la maqueta; los datos y las reglas de protocolo siguen saliendo del Java de Demonis.
+
+Combate v10 (18-oct-2026) más los bonus y malus que pidió el usuario. Capturas `docs/maquetas/capturas/18-combate-{colocacion,turno,victoria,derrota}.webp` y `16-hud-combate.webp`; comportamiento en `docs/maquetas/fuente/fight/combate.js`.
+
+- **Colocación:** casillas de salida en azul (propias) y rojo (rivales) sobre la rejilla, aviso «Colócate en una casilla azul», cuenta atrás redonda y botón «Listo» abajo a la derecha del mundo.
+- **Línea de turnos** arriba a la derecha con el retrato de cada luchador; sobre cada uno, contadores verde (bonus) y rojo (malus).
+- **Buffs y debuffs:** franja de iconos con los turnos que quedan sobre los botones de opciones de combate; chips de cada efecto en la ficha flotante del luchador al pasar el ratón.
+- **Opciones de combate:** botones cuadrados encima del banner, a la derecha: «Cerrar el combate» (candado), «Pedir ayuda», «Mostrar nombres y vida» y «Abandonar» (bandera), cada uno con su tooltip.
+- **Resultado:** ventana «Victoria» o «Derrota» con la tabla Personaje / Experiencia (barra con lo ganado) / Kamas / Botín y los botones «Repetir combate» y «Cerrar»; en la derrota, la energía perdida y el aviso de vuelta al punto de guardado.
+- El HUD en pelea es el del sprint 16 con las insignias de PA y PM resaltadas.
+
 ### Lo que ya existe (sprints 12 a 17)
 
 - `FightState` (sprint 17, `packages/game-core/src/state/fight.ts`): `phase`, `myTeam`,

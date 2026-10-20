@@ -14,6 +14,17 @@ Al terminar, una sesión puede viajar por zaap y zaapi con la lista y el coste c
 
 ## Contexto mínimo
 
+### Maqueta aprobada (manda sobre las maquetas de texto de este sprint)
+
+Aprobada por el usuario en octubre de 2026 (índice y decisiones globales en `docs/maquetas/README.md`). Si el texto de una tarea y la maqueta no coinciden en lo visual, manda la maqueta; los datos y las reglas de protocolo siguen saliendo del Java de Demonis.
+
+Taller v12, mapa del mundo v13 y monturas v15 (20-oct-2026). Capturas `docs/maquetas/capturas/24-taller-{yunque,horno}.webp`, `24-mapa-del-mundo.webp`, `24-montura.webp` y `24-establo-cercado.webp`; comportamiento en `docs/maquetas/fuente/job/oficios.js`, `menu/menus.js` y `ride/monturas.js`.
+
+- **Taller:** título «Taller · <objeto interactivo>»; cabecera con el medallón, la habilidad y «<oficio> nivel N · N casillas»; las casillas del nivel sobre fondo de madera; el resultado reconocido en verde («<objeto>, éxito 100 %, N XP por objeto»), «Combinación desconocida» en rojo o «Pon los ingredientes»; «Repetir» con −, +, «Máx. N»; «Vaciar» y «Fabricar» con barra de progreso por unidad; a la derecha, los ingredientes de la bolsa que sirven en ese taller (clic pone uno, Mayús + clic diez). Tras fabricar, el taller se vacía y muestra «Fabricado: N × <objeto>». XP por fabricación: `Formulas.calculXpWinCraft` por `rate.job`; casillas como en el sprint 21.
+- **Mapa del mundo (M):** canvas con las casillas exteriores del continente (lang `maps`: `MA.m` x, y y subárea; sin mazmorras ni interiores), una tinta por zona y borde entre zonas, mar alrededor y nombres de zona; arrastrar mueve, la rueda hace zoom (50 % a 250 %), doble clic pone una marca; panel lateral con «Estás en», lo que hay bajo el ratón (subárea, zona y coordenadas), capas (mi posición, misiones en curso, nombres de zona), «Ir a» unas coordenadas y «Centrar en mí».
+- **Montura (D):** muñeco del dragopavo teñido con los colores de su raza (`RI` de lang `rides`; zonas `c_peau`, `c_ray` y `c_patte` del sprite 7002; `-1` deja el color original); nombre renombrable, raza y sexo; «Montar» / «Desmontar» y «Al establo»; nivel y XP, «Le das el N % de tu XP» (0 a 90), barras de energía, madurez, amor y resistencia, barra de serenidad con las zonas agresiva / equilibrada / serena, cansancio, reproducción y pods; capacidades (`RIA`) con su descripción en tooltip y bonus al montarla.
+- **Establo y cercado:** columnas Establo, Cercado (ocupación y objetos de crianza) y Certificados, y el detalle de la montura elegida con «Equipar», «Al establo», «Al cercado» y «Certificado»; insignia «fecundable».
+
 Regla general: antes de crear un parser, buscar su prefijo en `PACKET_TABLE` (los sprints 21 y 22 crearon `job.*`, `exchange.*` e `item.*`); si existe, se amplía.
 
 ### Ampliaciones de contratos

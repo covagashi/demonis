@@ -10,25 +10,33 @@
 
 ## Objetivo
 
-Al terminar, en `phase = "world"` la app muestra alrededor del mundo: a la izquierda el chat con filtros por canal, envío por canales y comandos `/x`, enlaces de objeto y de posición; abajo el banner con minimapa básico, corazón de vida con regeneración, PA y PM, barra de experiencia, botones de menú y barra de accesos rápidos de hechizos y objetos con arrastrar y soltar; sobre el mundo, el nombre de la zona y las coordenadas; y un menú contextual al hacer clic derecho sobre actores. Se comprueba con los tests de componente, las capturas aprobadas y `pnpm test:e2e -- sprint16`, donde `dctest1` escribe en el canal general y `dctest2`, en el mismo mapa, recibe el mensaje con un objeto enlazado.
+Al terminar, en `phase = "world"` la app muestra sobre el mundo, en una capa flotante abajo a la izquierda, el chat con filtros por canal, envío por canales y comandos `/x`, enlaces de objeto y de posición; abajo el banner con minimapa básico, corazón de vida con regeneración, PA y PM, barra de experiencia, botones de menú y barra de accesos rápidos de hechizos y objetos con arrastrar y soltar; sobre el mundo, el nombre de la zona y las coordenadas; y un menú contextual al hacer clic derecho sobre actores. Se comprueba con los tests de componente, las capturas aprobadas y `pnpm test:e2e -- sprint16`, donde `dctest1` escribe en el canal general y `dctest2`, en el mismo mapa, recibe el mensaje con un objeto enlazado.
 
 ## Contexto mínimo
 
 ### Maqueta general (lienzo lógico 1280×800, unidades `--u` del sprint 15)
 
+Maqueta aprobada: HUD v8 de `docs/maquetas/` (17-oct-2026, «en general perfecto»; el usuario pidió el chat transparente encima del mundo en lugar de la columna lateral). Capturas `docs/maquetas/capturas/16-hud-{mundo,combate,barra-vacia,chat-vacio}.webp`; medidas exactas en el CSS de `#scr-hud` de `docs/maquetas/fuente/template.html`. Si el texto de una tarea y la maqueta no coinciden, manda la maqueta, salvo en datos de protocolo.
+
 ```
-┌──────────── 320 ────────────┬───────────────────────── 960 ─────────────────────────┐
-│ chat (hud-left)             │ mundo (canvas)                                        │
-│  filtros 32                 │  ┌ MapInfo: «Astrub (Campos de Astrub)» / «6, -24» ┐  │
-│  registro (resto)           │  └───────────────────────────────────────────────┘  │ 650
-│                             │                                                       │
-│                             ├──────────────── banner (hud-bottom) 150 ──────────────┤
-│  entrada 36                 │ minimapa 200 │ corazón 140 │ menús + accesos 620       │
-└─────────────────────────────┴───────────────────────────────────────────────────────┘
+┌──────────────────────────────────── 1280 ────────────────────────────────────┐
+│ mundo (canvas) 1280×650                                                      │
+│ ┌ MapInfo: «Astrub (Ciudad de Astrub)» / «Coordenadas: 4, -19» ┐             │
+│                                                                              │
+│ ┌ chat flotante 390×320 ┐  (a 10 del borde izquierdo y 10 sobre el banner)   │
+│ │ filtros 36            │                                                    │
+│ │ registro              │                                    menú: 9 botones │ 650
+│ │ entrada 42            │                              de 42 que sobresalen │
+│ └───────────────────────┘                               24 sobre el banner │
+├──────────────────────────────── banner 1280×150 ─────────────────────────────┤
+│ XP 7 a todo el ancho                                                         │
+│ minimapa 7×5 │ corazón 132 │ PA/PM │ ficha 300 (nombre, pods, energía, kamas) │ barra 2×10 │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- Referencias visuales: `Demonis/docs/screenshots/mode-heros.png` (chat a la izquierda con filtros de colores arriba y entrada abajo; banner con minimapa, rejilla y corazón) y `hdv-moderne.png` (corazón «1176/1176», fila de botones de menú arriba a la derecha y barra de 2 filas con pestañas verticales «Sorts / Obj.»).
-- El hueco `hud-right` queda vacío (lo ocupa el panel Héroes del sprint 19).
+- El chat es una capa sobre el mundo, no una columna: el mundo ocupa todo el ancho y se ve a través del chat.
+- Referencias del Demonis original, ya solo para detalles que la maqueta no fija: `Demonis/docs/screenshots/mode-heros.png` (filtros de colores y entrada del chat) y `hdv-moderne.png` (corazón «1176/1176» y pestañas verticales «Sorts / Obj.»).
+- El hueco `hud-right` es una zona de la capa superpuesta al lado derecho del mundo y queda vacío (lo ocupa el panel Héroes del sprint 19).
 - Todo en tokens (C8). Este sprint añade los tokens de canal `--c-chat-*` con los colores del cliente original (VERIFICADO-CLIENTE, `dofus.Constants`, extraídos en la investigación a `constants.txt:164-179`):
 
 | Token | Valor | Mensajes |
@@ -109,7 +117,7 @@ Entradas deshabilitadas siempre llevan el motivo en tooltip. Ninguna entrada con
 
 ### Ampliaciones de contrato de este sprint
 
-- **Ampliación de C3:** kinds `chat.message` (`cMK`), `chat.error` (`cME`), `chat.server` (`cs`), `chat.channels` (`cC`), `info.message` (`Im`), `info.server` (`M`), `info.compass` (`IC`), `stats.regenStart` (`ILS`), `stats.regenStop` (`ILF`), `spell.list` (`SL`), `spell.moved` (`SM`), `spell.removed` (`SR`), `item.shortcutAdded` (`OrA`), `item.shortcutRemoved` (`OrR`), salvo los que ya existan (se comprueba con `grep` en `PACKET_TABLE`).
+- **Ampliación de C3:** kinds `chat.message` (`cMK`), `chat.error` (`cME`), `chat.server` (`cs`), `chat.channels` (`cC`), `info.message` (`Im`), `info.server` (`M`), `info.compass` (`IC`), `stats.regenStart` (`ILS`), `stats.regenStop` (`ILF`), `spell.list` (`SL`), `spell.moved` (`SM`), `spell.removed` (`SR`), `item.shortcutAdded` (`OrA`), `item.shortcutRemoved` (`OrR`), `inventory.pods` (`Ow`), salvo los que ya existan (se comprueba con `grep` en `PACKET_TABLE`).
 - **Ampliación de C4:** `ChatState = { lines: ChatLine[] (máximo 500, las más antiguas se descartan), channels: string /*letras activas*/, lastSendAt: Record<string, number> }`; intenciones `say { channel, text, items?: ChatItemRef[] }` (ampliación de la `say` de C4), `setChannel { letter, on }`, `moveSpellShortcut { spellId, position }`, `removeSpellShortcut { position }`, `setItemShortcut { position, guid }`, `moveItemShortcut { from, to }`, `removeItemShortcut { position }`, `partyInvite { name }`, `attackGroup { groupId, cell }`.
 - **Ampliación de C8:** componentes `ChatPanel`, `Banner`, `MapInfo`, `Minimap`, `QuickBar` en `@dc/ui`, todos con prop `sessionId` explícita.
 
@@ -163,8 +171,8 @@ Entradas deshabilitadas siempre llevan el motivo en tooltip. Ninguna entrada con
 
 - **Lectura:** este sprint, «HUD: datos y paquetes» y «Menú contextual sobre actores»; `docs/research/01-protocolo.md` §3.7 (bloques de `As`); `docs/CONTRACTS.md` §C4.
 - **Pasos:**
-  1. Parsers que falten: `ILS<ms>`, `ILF<n>`, `SL…` (posición hex o `_`), `SM<id>|<pos>`, `SR<pos>`, `OrA<pos>;<plantilla>;<efectos>`, `OrA<pos>;<-n>;QS`, `OrR<pos>`. Reducer: `stats.regen = { msPerHp, since } | null`; barras en `spells.shortcuts: Map<pos, spellId>` y `inventory.shortcuts: Map<pos, { kind:"item", templateId, effects } | { kind:"quickSet", index }>`.
-  2. `selectDisplayedHp(state, now)`: fuera de pelea, fórmula del contexto; en pelea, la de `GTM`. `selectApMp(state)`; `selectXpProgress(state)`.
+  1. Parsers que falten: `Ow<usados>|<máximo>`, `ILS<ms>`, `ILF<n>`, `SL…` (posición hex o `_`), `SM<id>|<pos>`, `SR<pos>`, `OrA<pos>;<plantilla>;<efectos>`, `OrA<pos>;<-n>;QS`, `OrR<pos>`. Reducer: `stats.regen = { msPerHp, since } | null`; barras en `spells.shortcuts: Map<pos, spellId>` y `inventory.shortcuts: Map<pos, { kind:"item", templateId, effects } | { kind:"quickSet", index }>`.
+  2. `selectDisplayedHp(state, now)`: fuera de pelea, fórmula del contexto; en pelea, la de `GTM`. `selectApMp(state)`; `selectXpProgress(state)`; `selectBannerSheet(state)` → `{ name, className, level, pods, podsMax, energy, energyMax, kamas }` para la ficha del banner.
   3. `selectMapInfo(state, lang)` → `{ areaName, subareaName, x, y } | null`. `selectMinimap(state, lang, markers)` → 35 casillas `{ dx, dy, x, y, exists, current, marker? }`. Índice por superárea precalculado una vez por lang (no recorrer los 10 563 mapas en cada render).
   4. `selectQuickBar(state, tab, page)` → 20 huecos `{ position, content }` con las páginas del contexto.
   5. Intenciones: `moveSpellShortcut` → `SM<id>|<pos>` (1 a 31); `removeSpellShortcut` → `SR<pos>`; `setItemShortcut` → `OrA<pos>;<guid decimal>` (convierte desde el guid hex del inventario); `moveItemShortcut` → `OrM<a>;<b>` (rechaza `a == b` o fuera de 1 a 30); `removeItemShortcut` → `OrR<pos>`; `partyInvite` → `PI<nombre>`; `attackGroup` no se implementa aquí: es la del sprint 14 (`moveTo` primero y después `YAM|<idGrupo>`).
@@ -174,37 +182,38 @@ Entradas deshabilitadas siempre llevan el motivo en tooltip. Ninguna entrada con
 
 ### T4: banner (SONNET, panel con maqueta cerrada sobre el sistema de diseño)
 
-- **Lectura:** `docs/design-system.md`; capturas `hdv-moderne.png` (banner inferior derecho) y `mode-heros.png` (minimapa); este sprint, «Maqueta general» y «HUD: datos y paquetes».
-- **Pasos:** maqueta del banner de 960×150 unidades, fondo `--c-parch-250` con borde superior de 2 unidades `--c-wood-800`.
-  1. **Barra de XP**: 6 unidades de alto pegada al borde superior, a todo el ancho, color `--c-accent-soft` sobre `--c-track`; tooltip «Nivel N: <xp> / <xpMax> (<%>)».
-  2. **Minimapa** (x 0 a 200): `Minimap` con 7×5 casillas de 28 unidades y separación de 0; casilla inexistente transparente, existente `--c-parch-300`, actual `--c-accent`, marcador como punto de 8 unidades, bandera como icono; esquina inferior derecha con «x, y».
-  3. **Corazón** (x 200 a 340): `Gauge` variante `ring` de 130 unidades de diámetro centrado, relleno `--c-hp`, texto en dos líneas `pdv` / `pdvMax` (`--fs-l` negrita, como «1176/1176» de `hdv-moderne.png`). A su derecha, dos insignias de 40 unidades: PA (estrella, fondo azul `--c-chat-whisper`) y PM (bota, fondo verde `--c-ok`) con el número en `--fs-l` blanco. Fuera de pelea las insignias muestran el total con opacidad 0,7.
-  4. **Botones de menú** (arriba a la derecha): 8 botones redondos de 40 unidades con icono SVG (sprint 07) y tooltip: Ficha, Hechizos, Inventario, Misiones, Mapa del mundo, Amigos, Gremio, Opciones. Llaman a `onOpenPanel(id)`; los paneles que aún no existen están deshabilitados con «Disponible en el sprint N» (21, 21, 21, 29, 24, 23, 23, 30).
-  5. **Barra de accesos rápidos** (abajo a la derecha): 2 filas × 10 `ItemSlot` de 40 unidades con 4 de separación; a la derecha, dos pestañas verticales de 24 unidades «Hechizos» y «Objetos» (como «Sorts / Obj.» de `hdv-moderne.png`) y flechas de página. Hechizo: icono del hechizo vía `@dc/assets-runtime` (si falta, iniciales del nombre), nivel en la esquina. Objeto: icono del objeto; conjunto rápido: icono del conjunto con «QS».
-  6. **Arrastrar y soltar**: hechizo de hueco a hueco → `moveSpellShortcut`; fuera de la barra → `removeSpellShortcut`; objeto desde el inventario (dato `application/x-dc-item` con el guid hex) → `setItemShortcut`; objeto de hueco a hueco → `moveItemShortcut`; fuera → `removeItemShortcut`. Mientras el servidor no confirma (`SM`/`OrA`/`OrR`), el hueco destino muestra el estado «pendiente» (opacidad 0,5) y vuelve atrás si no llega confirmación en 3 s.
-  7. Clic en un hueco de hechizo llama a `onSpellActivate(spellId)` (lo usará el combate del sprint 18); en un hueco de objeto, solo tooltip.
-  8. Estados: **normal**; **sin personaje** (banner con esqueletos); **en pelea** (insignias PA/PM resaltadas); **barra vacía** (huecos vacíos con borde punteado); **pendiente**; **error de assets** (iniciales).
-  9. `MapInfo` sobre el mundo, arriba a la izquierda con margen de 16: área y subárea en `--fs-xl` blanco con sombra de texto de 2 unidades `--c-wood-950`, debajo «Coordenadas: x, y» en `--fs-l`.
-- **Checks nombrados:** `Banner: renders hp from selector`, `QuickBar: drop spell on slot calls moveSpellShortcut`, `QuickBar: drop item from inventory converts payload`, `QuickBar: pending slot reverts after 3s without ack`, `MenuButtons: unavailable panel disabled with sprint tooltip`, `Minimap: highlights current cell`; capturas `hud-banner-world.png`, `hud-banner-fight.png`, `hud-banner-empty.png`.
+- **Lectura:** `docs/design-system.md`; capturas `docs/maquetas/capturas/16-hud-*.webp`; CSS de `.hd-banner` y sus piezas en `docs/maquetas/fuente/template.html`; este sprint, «Maqueta general» y «HUD: datos y paquetes».
+- **Pasos:** banner de 1280×150 unidades a todo el ancho, fondo en degradado de `--c-parch-100` a `--c-parch-200` con borde superior de 2 unidades `--c-wood-800`.
+  1. **Barra de XP**: 7 unidades de alto pegada al borde superior, a todo el ancho, degradado de `--c-accent-soft` a `--c-accent-gold` sobre `--c-parch-300`; tooltip «Nivel N: <xp> / <xpMax> (<%>)».
+  2. **Minimapa** (x 10, y 14): `Minimap` con 7×5 casillas de 26×25 unidades, marco de 2 unidades `--c-wood-600` y radio 8; casilla inexistente transparente, existente `--c-parch-300`, actual `--c-accent`, marcador como punto, bandera roja como icono; esquina inferior derecha con «x, y» sobre una pastilla `--c-wood-950` al 80 %.
+  3. **Corazón** (x 206, y 10): `Gauge` variante `ring` de 132 unidades, anillo `--c-hp-ring` sobre `--c-parch-400` y corazón con relleno en degradado (tokens del sprint 15), texto blanco en dos líneas `pdv` (22 negrita) / `pdvMax` (15). A su derecha (x 346), dos insignias de 44 unidades en columna: PA (estrella azul `--c-chat-whisper`) y PM (bota `--c-ok`) con el número en blanco. Fuera de pelea las insignias muestran el total con opacidad 0,75; en pelea crecen un 10 % y brillan.
+  4. **Ficha** (x 420, 300 de ancho): nombre del personaje en 16 negrita `--c-wood-600`, «Clase · nivel N» debajo, y tres filas de etiqueta, barra y cifra: «Pods» (`<usados> / <máximo>`), «Energía» (`<actual> / 10.000`, barra en degradado naranja) y «Kamas» (cifra en `--c-accent-gold`). Cada fila con su tooltip. Los pods salen de `Ow<usados>|<máximo>` (`SocketManager.java:306`), las kamas del bloque 1 de `As` y la energía del bloque 6 (`<energía>,10000`, `Player.java:2908-2922`); el sprint 21 amplía con el inventario.
+  5. **Botones de menú** (a la derecha, sobresalen 24 unidades por encima del banner): 9 botones redondos de 42 unidades en degradado naranja con borde `--c-wood-600` e icono SVG blanco (sprint 07), con tooltip «Nombre» y su tecla: Ficha (C), Hechizos (S), Inventario (I), Oficios (J), Misiones (Q), Mapa del mundo (M), Amigos (F), Gremio (G), Opciones (O). Llaman a `onOpenPanel(id)`; los paneles que aún no existen están deshabilitados con «Disponible en el sprint N» (21, 21, 21, 21, 29, 24, 23, 23, 30). Las teclas las fija el sprint 30; aquí solo se muestran. El sprint 19 añade un décimo botón, «Héroes».
+  6. **Barra de accesos rápidos** (abajo a la derecha, a 14 del borde): flechas de página y número de página a la izquierda; 2 filas × 10 huecos de 40 unidades con 4 de separación sobre un fondo `--c-parch-300` con borde `--c-wood-500`; a la derecha, dos pestañas verticales «Hechizos» y «Objetos». Hechizo: icono del hechizo vía `@dc/assets-runtime` (si falta, iniciales del nombre), nivel en la esquina. Objeto: icono del objeto con la cantidad; conjunto rápido: icono del conjunto con «QS». Hueco vacío con borde punteado.
+  7. **Arrastrar y soltar**: hechizo de hueco a hueco → `moveSpellShortcut`; fuera de la barra → `removeSpellShortcut`; objeto desde el inventario (dato `application/x-dc-item` con el guid hex) → `setItemShortcut`; objeto de hueco a hueco → `moveItemShortcut`; fuera → `removeItemShortcut`. Mientras el servidor no confirma (`SM`/`OrA`/`OrR`), el hueco destino muestra el estado «pendiente» (opacidad 0,5) y vuelve atrás si no llega confirmación en 3 s.
+  8. Clic en un hueco de hechizo llama a `onSpellActivate(spellId)` (lo usará el combate del sprint 18); en un hueco de objeto, solo tooltip.
+  9. Estados: **normal**; **sin personaje** (banner con esqueletos); **en pelea** (insignias PA/PM resaltadas); **barra vacía** (huecos vacíos con borde punteado); **pendiente**; **error de assets** (iniciales).
+  10. `MapInfo` sobre el mundo, arriba a la izquierda con margen de 16 y 12: «<área> (<subárea>)» en 22 negrita blanco con sombra de texto de 2 unidades `--c-wood-950`, debajo «Coordenadas: x, y» en 16 negrita. En pelea, a la derecha, la pastilla «En combate · tu turno» en `--c-danger`.
+- **Checks nombrados:** `Banner: renders hp from selector`, `QuickBar: drop spell on slot calls moveSpellShortcut`, `QuickBar: drop item from inventory converts payload`, `QuickBar: pending slot reverts after 3s without ack`, `MenuButtons: unavailable panel disabled with sprint tooltip`, `MenuButtons: shows nine buttons with their key`, `Minimap: highlights current cell`, `Banner: shows pods energy and kamas`; capturas `hud-banner-world.png`, `hud-banner-fight.png`, `hud-banner-empty.png`, comparadas a ojo con `docs/maquetas/capturas/16-hud-*` (diferencias aceptadas en el informe).
 - **Test primero:** no.
 
 ### T5: chat (SONNET, panel denso con maqueta cerrada)
 
-- **Lectura:** `docs/design-system.md`; captura `mode-heros.png` (columna izquierda); este sprint, «Chat: formatos exactos»; `packages/game-core/src/chat/` (T1 y T2).
-- **Pasos:** columna de 320×800 unidades, fondo `--c-parch-200`, borde derecho de 2 unidades `--c-wood-400`.
-  1. **Filtros** (alto 32): 10 casillas cuadradas de 20 unidades con el color de su grupo y su tooltip (texto propio en español, no el del lang); a la derecha, botones de 28 unidades: buscar en el registro y vaciar el registro (como la lupa y la papelera de `mode-heros.png`). Al desmarcar un grupo con letra de servidor, se manda `setChannel` (con un `Dialog` de aviso solo la primera vez para el general: «Si desactivas el canal general no podrás escribir en él»).
+- **Lectura:** `docs/design-system.md`; capturas `docs/maquetas/capturas/16-hud-mundo.webp` y `16-hud-chat-vacio.webp`; CSS de `.hd-chat` y script del chat en `docs/maquetas/fuente/template.html`; este sprint, «Chat: formatos exactos»; `packages/game-core/src/chat/` (T1 y T2).
+- **Pasos:** capa flotante de 390×320 unidades sobre el mundo, a 10 del borde izquierdo y 10 por encima del banner, radio 12, fondo `--c-parch-50` al 62 % con desenfoque de 3 unidades detrás (`backdrop-filter`), borde de 2 unidades `--c-wood-600` al 33 % y sombra suave; al pasar el ratón o con el foco dentro, el fondo sube al 92 % y el borde a `--c-wood-500`. El texto del registro lleva un halo claro para leerse sobre el mapa. Un botón «Plegar» la reduce a filtros y entrada (el mundo queda libre) y otro la vuelve a desplegar.
+  1. **Filtros** (alto 36): 10 casillas cuadradas de 20 unidades con el color de su grupo (marcada: rellena con una marca blanca; desmarcada: fondo claro con borde del color) y su tooltip (texto propio en español, no el del lang); a la derecha, botones de 28 unidades: buscar en el registro (abre una fila de búsqueda bajo los filtros), plegar o desplegar y vaciar el registro. Al desmarcar un grupo con letra de servidor, se manda `setChannel` (con un `Dialog` de aviso solo la primera vez para el general: «Si desactivas el canal general no podrás escribir en él»).
   2. **Registro**: `List` virtualizada con altura de fila variable por medición (o filas de una línea con ajuste a varias; se acepta `measureElement` de `@tanstack/react-virtual`); `--fs-s`; cada línea con su color de canal, prefijo y nombre del emisor en negrita y clicable (abre `ContextMenu` con «Mensaje privado» e «Invitar al grupo»). Se pega al fondo si el usuario está abajo; si ha subido, aparece un botón «Mensajes nuevos (N)». Hora opcional `[hh:mm]` (ajuste local, por defecto apagado).
   3. **Enlaces**: un objeto se pinta como `[Nombre]` subrayado con el color de su rareza (si los efectos traen `f186`, D §3.15) o `--c-chat-trade`; al pasar el ratón, `Tooltip` con nombre, nivel y tipo del lang; al hacer clic, fija el tooltip (la ficha completa es del sprint 21). Una posición se pinta subrayada y al hacer clic pone la bandera en el minimapa.
-  4. **Entrada** (alto 36): botón de canal a la izquierda (28 unidades, muestra `/s`, `/p`…, como el `/s` de `mode-heros.png`) que abre un menú con los canales; campo de texto con `maxLength` 200 y contador al pasar de 180; `Enter` envía con `parseChatInput` + `say`; flecha arriba y abajo recorren los últimos 20 mensajes enviados; `Esc` quita el foco y lo devuelve al mundo. `Mayús+clic` en un objeto de cualquier panel llama a `chatInsertItem(item)`, que inserta `[Nombre]` en la entrada y registra la referencia.
+  4. **Entrada** (alto 42): botón de canal a la izquierda (34×30 unidades en `--c-wood-600`, muestra `/s`, `/p`…) que abre un menú con los canales, cada uno con su color y su comando; campo de texto con `maxLength` 200 y contador al pasar de 180; `Enter` envía con `parseChatInput` + `say`; flecha arriba y abajo recorren los últimos 20 mensajes enviados; `Esc` quita el foco y lo devuelve al mundo. `Mayús+clic` en un objeto de cualquier panel llama a `chatInsertItem(item)`, que inserta `[Nombre]` en la entrada y registra la referencia.
   5. Estados: **vacío** («No hay mensajes»), **normal**, **filtrado** (todos los grupos ocultos: «Todos los canales están ocultos»), **error de envío** (línea local en `--c-chat-error` con el motivo de `IntentResult`), **sin conexión** (entrada deshabilitada con «Sin conexión»).
-- **Checks nombrados:** `ChatInput: enter sends via parseChatInput`, `ChatInput: arrow up recalls last sent`, `ChatInput: shift click item inserts bracket name`, `ChatLog: hides lines of unchecked group`, `ChatLog: sticks to bottom unless scrolled up`, `ChatFilters: unchecking general warns once`, `ItemLink: hover shows tooltip with level`; capturas `hud-chat-normal.png`, `hud-chat-filtered.png`, `hud-chat-empty.png`.
+- **Checks nombrados:** `ChatInput: enter sends via parseChatInput`, `ChatInput: arrow up recalls last sent`, `ChatInput: shift click item inserts bracket name`, `ChatLog: hides lines of unchecked group`, `ChatLog: sticks to bottom unless scrolled up`, `ChatFilters: unchecking general warns once`, `ChatPanel: collapse keeps filters and input`, `ItemLink: hover shows tooltip with level`; capturas `hud-chat-normal.png`, `hud-chat-filtered.png`, `hud-chat-empty.png`, comparadas a ojo con `docs/maquetas/capturas/16-hud-mundo` y `16-hud-chat-vacio`.
 - **Test primero:** no.
 
 ### T6: montaje en el `GameLayout`, menú contextual del mundo, capturas y e2e (SONNET, integración con revisión)
 
 - **Lectura:** `apps/desktop/src/renderer/shell/GameLayout.tsx` (sprint 15); `docs/CONTRACTS.md` §C7 (`on("actorClick")`); `tools/bot/README.md` (sprint 04); este sprint, «Menú contextual sobre actores».
 - **Pasos:**
-  1. `GameLayout` coloca `ChatPanel` en `hud-left` y `Banner` en `hud-bottom`, todos con `sessionId` de la sesión activa; `MapInfo` superpuesto al canvas.
+  1. `GameLayout` coloca `Banner` en `hud-bottom` y, en la capa superpuesta al canvas, `ChatPanel` (abajo a la izquierda) y `MapInfo` (arriba a la izquierda), todos con `sessionId` de la sesión activa. El clic que cae sobre el chat no llega al mundo; el que cae fuera del chat, sí.
   2. Suscribirse a `world.on("actorClick")`: con botón derecho, `ContextMenu.openAt(x, y, buildActorMenu(...))`; con botón izquierdo no se toca el comportamiento del sprint 14.
   3. `Esc` cierra primero el menú contextual, después la ventana superior (sprint 15) y por último quita el foco del chat.
   4. Grabar con el bot `fixtures/scenarios/hud-world.jsonl` (entrada al mundo de `dctest1` con `SL`, `OrA`, mensajes de chat de `dctest2`, un `Im` y un `cs`) y escribir `apps/desktop/e2e/visual/hud.spec.ts` con las capturas de T4 y T5 sobre esa réplica.
@@ -260,6 +269,7 @@ El informe incluye la tabla real de filtros grabada con el oráculo (T1) y las c
 | # | Pregunta | Impacto (alto/bajo) | Opción provisional |
 |---|---|---|---|
 | 1 | Correspondencia exacta entre grupos de filtro y letras `cC` (sobre todo el grupo 3, privado, grupo y equipo) | Bajo | La del contexto; T1 la confirma con el oráculo antes de enviar `cC` |
-| 2 | ¿Chat dentro del banner (como el Dofus original) en vez de columna lateral? | Bajo | Columna lateral de 320 (como el chat moderno de Demonis en `mode-heros.png`) |
+| 2 | ¿Chat dentro del banner (como el Dofus original) en vez de columna lateral? | Firmada (usuario, 17-oct-2026) | Ni banner ni columna: capa flotante semitransparente de 390×320 sobre el mundo, abajo a la izquierda, plegable (maqueta HUD v8) |
+| 5 | Botones del menú del banner | Firmada (usuario, 20-oct-2026) | Nueve: Ficha, Hechizos, Inventario, Oficios, Misiones, Mapa del mundo, Amigos, Gremio y Opciones (se añade Oficios) |
 | 3 | Número de huecos de la barra de hechizos visibles por página (el servidor admite 1 a 31) | Bajo | 20 por página, 2 páginas |
 | 4 | Traducción de los textos `INFOS_`/`ERROR_` del lang (vienen en francés) | Bajo | Se muestran tal cual; tarea en el backlog del sprint 30 |

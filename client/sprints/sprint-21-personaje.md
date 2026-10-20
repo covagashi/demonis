@@ -19,6 +19,17 @@ el e2e `sprint21` contra Demonis y con capturas Playwright aprobadas de los cuat
 
 ## Contexto mínimo
 
+### Maqueta aprobada (manda sobre las maquetas de texto de este sprint)
+
+Aprobada por el usuario en octubre de 2026 (índice y decisiones globales en `docs/maquetas/README.md`). Si el texto de una tarea y la maqueta no coinciden en lo visual, manda la maqueta; los datos y las reglas de protocolo siguen saliendo del Java de Demonis.
+
+Ficha, inventario y hechizos v9 (18-oct-2026) y Oficios v12 (20-oct-2026). Capturas `docs/maquetas/capturas/21-ficha-inventario.webp`, `21-hechizos.webp` y `21-oficios-{recetas,recoleccion}.webp`; comportamiento en `docs/maquetas/fuente/win/ventanas.js` y `job/oficios.js`.
+
+- **Ficha (C):** cabecera con retrato, nombre, clase, nivel y barra de XP; pestañas «Características» y «Resistencias»; vida, PA, PM, iniciativa, prospección y alcance; las seis características con su base, el bonus del equipo en verde y el botón `+` para repartir capital (coste por tramos de lang `classes`); «Capital para repartir» abajo.
+- **Inventario (I):** a la izquierda, el muñeco teñido del personaje con las casillas de equipo alrededor y la fila de dofus debajo; las panoplias activas con sus piezas; a la derecha, pestañas Todo / Equipo / Varios / Recursos / Búsqueda, rejilla de objetos con cantidad, barra de pods y kamas; panel de detalle del objeto. Doble clic equipa; se arrastra a la barra del HUD.
+- **Hechizos (S):** lista con icono, nivel y puntos (6 marcas por hechizo; los no aprendidos, apagados con «Se aprende a nivel N»); detalle con los 6 niveles, coste, alcance, críticos, fallos, lanzamientos por turno, línea de visión, efectos y golpe crítico; «Subir a nivel N» (cuesta N puntos) y «A la barra»; arrastrar al HUD.
+- **Oficios (J):** tres huecos de oficio y tres de especialización con medallón (`clips/jobs/<g>.swf`), nivel y barra de XP; detalle del oficio con «N casillas en el taller»; pestañas Recolección (recurso, nivel mínimo, cantidad `1 a base + nivel / 5`, tiempo `12 s - nivel × 0,1 s`, XP), Recetas (buscador por receta o ingrediente, filtro «Solo hasta N casillas», ingredientes con lo que se lleva y en rojo lo que falta, «Al taller») y Habilidades. Casillas: 2 por debajo de nivel 10, `nivel / 20 + 3`, 9 a nivel 100 (`JobConstant.kt` y su Java). Un hueco libre dice «Aprende un oficio con su maestro». El taller es del sprint 24.
+
 Regla general: **antes de crear un parser, busca su prefijo en `PACKET_TABLE`**. Si ya existe (los
 sprints 04, 16 y 17 pueden haber creado `stats.full`, `item.*` o `spell.list` para el HUD y el
 combate), la tarea se limita a completar campos, goldens y tests que falten. No se duplica ningún

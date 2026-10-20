@@ -189,10 +189,9 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 14 | 5 | Tecla de "mostrar salidas": el lang da `A` (teclado AZERTY) | `A` física por `KeyboardEvent.code = "KeyQ"` no; se usa la letra `a` (`event.key`); reasignable en el sprint 30 |
 | 15 | 1 | Nombres en español de las clases modernas (Roublard, Zobal, Steamer, Eliotrope, Huppermage, Ouginak, Forgelance) | Tymador, Zobal, Steamer, Selotrop, Hipermago, Uginak, Forjalanza; se cambian en `modernClasses.ts` |
 | 15 | 2 | ¿Fuente propia (por ejemplo una OFL empaquetada en local) en vez de la pila del sistema? | Pila del sistema `Verdana, Tahoma, "DejaVu Sans"` |
-| 15 | 3 | Valores definitivos de `--c-text`, `--c-text-muted`, `--c-danger` y `--c-ok` (no salen de captura) | Los de la tabla; se fijan en la revisión de T6 |
 | 15 | 4 | ¿Ladle o Storybook para el catálogo? | Ladle |
+| 15 | 6 | ¿Selector HSV además de las paletas fijas en la creación? | No en este sprint; las paletas fijas de la maqueta bastan. Si se pide, va al sprint 30 (ajustes) |
 | 16 | 1 | Correspondencia exacta entre grupos de filtro y letras `cC` (sobre todo el grupo 3, privado, grupo y equipo) | La del contexto; T1 la confirma con el oráculo antes de enviar `cC` |
-| 16 | 2 | ¿Chat dentro del banner (como el Dofus original) en vez de columna lateral? | Columna lateral de 320 (como el chat moderno de Demonis en `mode-heros.png`) |
 | 16 | 3 | Número de huecos de la barra de hechizos visibles por página (el servidor admite 1 a 31) | 20 por página, 2 páginas |
 | 16 | 4 | Traducción de los textos `INFOS_`/`ERROR_` del lang (vienen en francés) | Se muestran tal cual; tarea en el backlog del sprint 30 |
 | 17 | 2 | ¿Se replica el `GKK<n>` que el Flash manda al recibir `GAF<n>\|<idJugado>`? | No se envía (decisión 4); si el e2e de T7 muestra turnos bloqueados, se activa con una bandera y se anota |
@@ -265,6 +264,10 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 |---|---|---|
 | 01 | Si la sonda `GD` sale bien, ¿el runtime carga el mapa por red? | Sí: el runtime pide `GD` tras cada `GDM` y usa el `mapData` descifrado que devuelve. Los JSON del sprint 06 quedan para previsualizar sin servidor, el test de paridad y los cuatro flags `can*`. Si la sonda falla, se vuelve a preguntar |
 | 09 | Efectos procedurales: programa JSON + máquina de efectos (A) u horneado con Ruffle (B) | Opción A. El spike de T1 fija el IR y mide; si demostrara que A no es viable, se vuelve a preguntar antes de T3 |
+| 15 | Valores definitivos de `--c-text`, `--c-text-muted`, `--c-danger` y `--c-ok` (no salen de captura) | Los de la maqueta aprobada: `#2E2A22`, `#6B6352`, `#9B2A1F` y `#3E9B3A`, más los tokens nuevos de la tabla «Paleta» |
+| 15 | Estilo y maquetas de login, servidores, personajes y creación | Las de `docs/maquetas/` (v3 a v6): cliente Flash de Dofus rehecho con sus assets, marca Pippop, muñeco teñible en el centro de la creación y paletas fijas de 8 colores por zona |
+| 16 | ¿Chat dentro del banner (como el Dofus original) en vez de columna lateral? | Ni banner ni columna: capa flotante semitransparente de 390×320 sobre el mundo, abajo a la izquierda, plegable (maqueta HUD v8) |
+| 16 | Botones del menú del banner | Nueve: Ficha, Hechizos, Inventario, Oficios, Misiones, Mapa del mundo, Amigos, Gremio y Opciones (se añade Oficios) |
 | 17 | Reglas de `checkSpellCast` | LdV y zonas del servidor, más `freeCell` y `walkable` del Flash (invariante F5) |
 | 20 | ¿El turno de una invocación o compañero controlado (`AI`/`Aa`) cuenta como `controllable`? | Sí: cuenta como turno de ese héroe y la vista salta a él. T2 paso 5 lo confirma con una captura del oráculo; si la captura lo contradice, se vuelve a preguntar |
 | 20 | Algoritmo de formación (el AS2 original no está desensamblado) | Diseño propio de T7, documentado en `docs/heroes-formations.md`; el usuario lo aprueba con las capturas de T11 antes de cerrar el sprint |

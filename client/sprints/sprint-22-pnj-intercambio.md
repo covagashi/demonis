@@ -18,6 +18,18 @@ capturas aprobadas de cuatro ventanas y un e2e con dos cuentas que intercambian 
 
 ## Contexto mínimo
 
+### Maqueta aprobada (manda sobre las maquetas de texto de este sprint)
+
+Aprobada por el usuario en octubre de 2026 (índice y decisiones globales en `docs/maquetas/README.md`). Si el texto de una tarea y la maqueta no coinciden en lo visual, manda la maqueta; los datos y las reglas de protocolo siguen saliendo del Java de Demonis.
+
+Diálogos v11 y comercio v14 (20-oct-2026). Capturas `docs/maquetas/capturas/22-dialogo-{kelog,sacerdote}.webp`, `22-menu-pnj.webp`, `22-tienda-pnj.webp`, `22-banco.webp` y `22-intercambio.webp`; comportamiento en `docs/maquetas/fuente/npc/dialogos.js` y `shop/comercio.js`. El modo mercante (`22-modo-mercante`, `22-tienda-mercante`, `ride/monturas.js`) tiene maqueta aprobada aunque siga en el backlog.
+
+- **Menú del PNJ:** clic o clic derecho abre el menú con las acciones del lang (`N.d[plantilla].a` con los textos `N.a`) en su orden; doble clic es «Hablar».
+- **Diálogo:** arriba, a la derecha del nombre del mapa (no tapa el chat): retrato grande del PNJ (`clips/artworks/big/<gfx>.swf`; el campo `art` del dump no sirve) en un marco de madera con su nombre en una placa; bocadillo de pergamino con el texto, que aparece poco a poco (clic o Espacio lo enseña entero; sin animación con `prefers-reduced-motion`) y se desplaza si es largo; respuestas numeradas que se eligen con clic o con las teclas 1 a 9. Etiqueta de lo que hace cada respuesta: «Fin» (cierra), «Oficio», «Boda», el coste en kamas o «Acción»; una pregunta sin respuestas muestra «Terminar la conversación». `Esc` cierra. Mientras dura, un bocadillo flota sobre la cabeza del PNJ.
+- **Tienda de PNJ:** pestañas «Comprar» y «Vender»; fila con icono, nombre, tipo y nivel, precio, cantidad y botón. Al vender, el PNJ paga `prix / 10` de la plantilla por unidad (`Player.java:3379`; la maqueta usa el precio medio y se corrige así).
+- **Banco:** dos paneles, banco y bolsa, con rejilla de objetos y kamas de cada lado; clic mueve uno, Mayús + clic todos. Aviso del coste de apertura: 1 kama por objeto guardado, 0 con VIP (`Player.java:4469-4475`).
+- **Intercambio:** tres columnas: lo que ofreces (con tus kamas), lo que ofrece el otro y tu bolsa; la columna de quien ha validado se pone verde; si la oferta cambia, «Validar» se bloquea 3 segundos con el aviso «La oferta ha cambiado: espera 3 segundos antes de validar».
+
 Regla general: si un prefijo ya está en `PACKET_TABLE` (el sprint 20 puede haber implementado
 `ER1`/`EA`/`EMO`/`EK`/`EV` para las transferencias entre héroes), esta tarea **amplía** ese
 parser y su reducer; no crea otro `kind`.

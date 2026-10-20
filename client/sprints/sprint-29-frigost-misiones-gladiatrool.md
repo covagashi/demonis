@@ -24,6 +24,15 @@ confirmación. Se comprueba con goldens, tests unitarios y de componente en `pnp
 
 ## Contexto mínimo
 
+### Maqueta aprobada (manda sobre las maquetas de texto de este sprint)
+
+Aprobada por el usuario en octubre de 2026 (índice y decisiones globales en `docs/maquetas/README.md`). Si el texto de una tarea y la maqueta no coinciden en lo visual, manda la maqueta; los datos y las reglas de protocolo siguen saliendo del Java de Demonis.
+
+Misiones v13 (20-oct-2026). Captura `docs/maquetas/capturas/29-misiones.webp`; comportamiento en `docs/maquetas/fuente/menu/menus.js`.
+
+- **Misiones (Q):** pestañas «En curso» y «Terminadas»; lista con nombre, etapa actual y barra de progreso; detalle con el nombre, la barra «N de M objetivos», las etapas en pastillas (hechas en verde, la actual resaltada), «Etapa actual» con su descripción (los marcadores `{tipo::texto}` del lang se muestran como texto), los objetivos con casilla (hechos tachados, el actual en negrita) y, si el objetivo tiene coordenadas, un botón con ellas que abre el mapa del mundo (sprint 24) con la marca puesta; «Recompensa de la etapa» con XP y kamas.
+- Los textos salen de lang `quests` (**todos** los `DoAction_N`, viene partido en 12) y los huecos `#1`, `#2`, `#3` de los objetivos se rellenan con el PNJ, el objeto o el monstruo y la cantidad de `quest_etapes`.
+
 Regla general: antes de crear un parser o una intención, busca su prefijo o nombre en
 `PACKET_TABLE` y en `game-core/src/intents/`. Los sprints 11, 12 y 16 asignaban las barras de borde
 y el Autopilot al sprint 24: si el 24 ya los implementó, las tareas T2 y T8 se limitan a completar

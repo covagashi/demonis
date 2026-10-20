@@ -12,6 +12,8 @@
   "ignore": [
     // Material de investigación y scripts de documentación, fuera del código.
     "docs/research/**",
+    // Maquetas aprobadas: código de referencia en HTML y JS sin empaquetar, no forma parte del cliente.
+    "docs/maquetas/**",
     "sprints/*.cjs",
     "tools/pipeline/reference/**"
   ],

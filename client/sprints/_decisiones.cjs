@@ -45,6 +45,11 @@ lo.forEach((r) => (out += `| ${r.sprint} | ${r.num} | ${r.q} | ${r.opt} |\n`));
 out += "\n## Firmadas\n\n| Sprint | Pregunta | Decisión |\n|---|---|---|\n";
 signed.forEach((r) => (out += `| ${r.sprint} | ${r.q} | ${r.opt} |\n`));
 const target = root + "/docs/decisions.md";
+// Las firmadas que no son de ningún sprint (columna «-», por ejemplo herramientas) solo viven en
+// decisions.md: se conservan tal cual al regenerar.
+const prev = fs.existsSync(target) ? fs.readFileSync(target, "utf8").replace(/\r\n/g, "\n") : "";
+const prevSigned = prev.slice(prev.indexOf("\n## Firmadas") + 1);
+for (const line of prevSigned.split("\n")) if (line.startsWith("| - | ")) out += line + "\n";
 if (process.argv.includes("--check")) {
   const cur = fs.existsSync(target) ? fs.readFileSync(target, "utf8").replace(/\r\n/g, "\n") : "";
   if (cur !== out) {
