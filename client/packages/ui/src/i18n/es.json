@@ -1,0 +1,17 @@
+{
+  "ui.button.loading": "Cargando…",
+  "ui.textField.show": "Mostrar",
+  "ui.textField.hide": "Ocultar",
+  "ui.textField.showPassword": "Mostrar la contraseña",
+  "ui.textField.hidePassword": "Ocultar la contraseña",
+  "ui.textField.counter": "{count} / {max}",
+  "ui.numberInput.decrement": "Restar",
+  "ui.numberInput.increment": "Sumar",
+  "ui.gauge.value": "{value} / {max}",
+  "ui.window.close": "Cerrar",
+  "ui.dialog.cancel": "Cancelar",
+  "ui.list.empty": "No hay nada que mostrar",
+  "ui.list.loading": "Cargando…",
+  "ui.list.error": "No se ha podido cargar la lista",
+  "ui.list.retry": "Reintentar"
+}

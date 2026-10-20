@@ -58,7 +58,16 @@ export default defineWorkspace([
     },
   },
   unit("world", "packages/world"),
-  unit("ui", "packages/ui"),
+  {
+    // Sprint 15: componentes de @dc/ui con Testing Library sobre jsdom.
+    test: {
+      name: "ui",
+      root: "packages/ui",
+      include: ["test/**/*.test.{ts,tsx}"],
+      environment: "jsdom",
+      setupFiles: ["test/setup.ts"],
+    },
+  },
   unit("oracle-proxy", "tools/oracle-proxy"),
   unit("bot", "tools/bot"),
   {

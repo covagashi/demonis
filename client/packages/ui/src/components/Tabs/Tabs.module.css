@@ -1,0 +1,42 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: var(--bw-2) solid var(--c-wood-800);
+}
+
+.tab {
+  height: var(--h-control-m);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  background: var(--c-parch-400);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+  cursor: pointer;
+  transition: background-color var(--t-fast);
+}
+
+.tab:hover:not([data-active]):not([data-disabled]) {
+  background: var(--c-parch-300);
+}
+
+.tab[data-active] {
+  background: var(--c-wood-800);
+  color: var(--c-text-inverse);
+}
+
+.tab[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.panel {
+  padding: var(--space-3) 0;
+}

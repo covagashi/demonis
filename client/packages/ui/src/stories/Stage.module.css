@@ -1,0 +1,16 @@
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid var(--c-parch-50);
+  border-radius: var(--radius-l);
+}
+
+.row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}

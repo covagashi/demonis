@@ -27,9 +27,14 @@
       "ignoreDependencies": ["@dc/game-core"]
     },
     "packages/ui": {
-      // El comprobador de tokens lo lanza `pnpm check` con tsx.
-      "entry": ["scripts/check-tokens.ts"],
-      "ignoreDependencies": ["@dc/game-core", "react-dom", "@types/react-dom"]
+      // Las historias las carga Ladle; jsdom lo pide el proyecto "ui" de vitest.workspace.ts.
+      "entry": ["src/**/*.stories.tsx"],
+      "ignoreDependencies": [
+        "@dc/game-core",
+        "react-dom",
+        "@types/react-dom",
+        "jsdom"
+      ]
     },
     "packages/effects-vm": {
       // Lo lanza `pnpm pipeline spells-review` con `node --import tsx`.

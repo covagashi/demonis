@@ -1,0 +1,129 @@
+.bar {
+  --gauge-color: var(--c-hp);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: calc(120 * var(--u));
+}
+
+.bar[data-kind="energy"] {
+  --gauge-color: var(--c-energy);
+}
+
+.bar[data-kind="pods"] {
+  --gauge-color: var(--c-pods);
+}
+
+.bar[data-kind="xp"] {
+  --gauge-color: var(--c-xp);
+}
+
+.bar[data-kind="hp"] {
+  --gauge-color: var(--c-hp);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+.icon > svg,
+.icon > img {
+  width: 100%;
+  height: 100%;
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: calc(18 * var(--u));
+  background: var(--c-track);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--gauge-color);
+  box-shadow: inset 0 var(--bw-2) 0 var(--c-light-35);
+  transition: width var(--t-med);
+}
+
+.text {
+  position: relative;
+  display: block;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: calc(16 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+  color: var(--c-text-inverse);
+  text-shadow: 0 var(--bw-1) 0 var(--c-shade-45);
+  font-variant-numeric: tabular-nums;
+}
+
+.ring {
+  --gauge-color: var(--c-hp-ring);
+
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: calc(72 * var(--u));
+  height: calc(72 * var(--u));
+}
+
+.ring[data-kind="energy"],
+.ring[data-kind="pods"],
+.ring[data-kind="xp"] {
+  --gauge-color: var(--c-energy);
+}
+
+.ringSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringTrack,
+.ringFill {
+  fill: none;
+  stroke-width: 10;
+}
+
+.ringTrack {
+  stroke: var(--c-track);
+}
+
+.ringFill {
+  stroke: var(--gauge-color);
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--t-med);
+}
+
+.ringText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.ringValue {
+  font-size: var(--fs-s);
+  color: var(--c-text);
+}
+
+.ringMax {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}

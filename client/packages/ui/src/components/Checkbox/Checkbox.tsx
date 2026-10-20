@@ -1,0 +1,45 @@
+import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
+import type { ReactElement, ReactNode } from "react";
+
+import styles from "./Checkbox.module.css";
+
+export interface CheckboxProps {
+  label: ReactNode;
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+  disabled?: boolean;
+  name?: string;
+  className?: string;
+}
+
+/** Casilla de 16 unidades con la marca en `--c-accent` y la etiqueta clicable (sprint 15, T2). */
+export function Checkbox({
+  label,
+  onCheckedChange,
+  className,
+  ...rest
+}: CheckboxProps): ReactElement {
+  return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: Base UI pinta el control (role="checkbox") dentro de la etiqueta
+    <label
+      className={[styles.root, className].filter(Boolean).join(" ")}
+      data-disabled={rest.disabled || undefined}
+    >
+      <BaseCheckbox.Root
+        {...rest}
+        className={styles.box}
+        {...(onCheckedChange === undefined
+          ? {}
+          : { onCheckedChange: (value: boolean) => onCheckedChange(value) })}
+      >
+        <BaseCheckbox.Indicator className={styles.mark}>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 8.5 6.5 12 13 4.5" />
+          </svg>
+        </BaseCheckbox.Indicator>
+      </BaseCheckbox.Root>
+      <span className={styles.label}>{label}</span>
+    </label>
+  );
+}
