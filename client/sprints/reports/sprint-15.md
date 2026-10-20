@@ -13,7 +13,7 @@ por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario acept
 | T1 tokens, escala, base y comprobador | orquestador (Opus 5.5) | `main`, `client: sprint-15: T1 tokens, escala, base y check-tokens` | HECHO |
 | T2 primitivas de formulario y medida | orquestador (Opus 5.5) | `main`, `client: sprint-15: T2 primitivas de formulario y medida` | HECHO (capturas en T4) |
 | T3 ventanas, menús, listas y huecos | orquestador (Opus 5.5) | `main`, `client: sprint-15: T3 ventanas, menús, listas y huecos de objeto` | HECHO (capturas en T4) |
-| T4 catálogo Ladle y capturas | | | pendiente |
+| T4 catálogo Ladle y capturas | orquestador (Opus 5.5; Devin no está en esta sesión) | `main`, `client: sprint-15: T4 catálogo Ladle y capturas del catálogo` | HECHO |
 | T5 núcleo de las pantallas previas | `s15_t5` (Sonnet 5.5; Devin no está en esta sesión) | worktree `worktree-agent-a198f708cd194b734` (`6a03cf9`), traído a `main` con cherry-pick | HECHO |
 | T6 shell, login, cola, apodo y servidores | | | pendiente |
 | T7 personajes, creación y borrado | | | pendiente |
@@ -226,6 +226,53 @@ $ pnpm check
 6. `selectLoginError` devuelve las claves `login.error.{badCredentials, badVersion, banned,
    bannedTemp, justDisconnected, nicknameRequired, nicknameTaken, connection}`; sus textos se añaden a
    `packages/ui/src/i18n/es.json` en T6, con las pantallas.
+
+## T4: catálogo Ladle y harness de capturas
+
+Dependencias nuevas en `@dc/ui`: `@ladle/react` 5.1.1 (4-nov-2025; última estable antes del corte) y
+`@playwright/test` 1.63.0 (la misma que `apps/desktop`). Ladle avisa de un *peer* de React 16 a 18 en
+una dependencia suya; con React 19 construye y sirve sin errores.
+
+- Scripts de `packages/ui`: `catalog` (`ladle serve`), `catalog:build` (`ladle build`) y
+  `test:visual` (build, `ladle preview` como servidor estático y Playwright). La raíz encadena
+  `test:visual` de `@dc/ui` antes de `test:ui` de `@dc/desktop`.
+- `.ladle/config.mjs` (historias, puertos 61000/61001, complementos) y `.ladle/components.tsx`, que es
+  donde Ladle busca el `Provider` global: importa `tokens.css` y `base.css`, fija la escala a 1 y monta
+  `WindowManager` y `ContextMenuProvider`. Fondo del catálogo en `--c-wood-950`.
+- `visual/catalog.spec.ts` lee `build/meta.json` y abre cada historia a 1280×800 con
+  `?mode=preview`, `reducedMotion: "reduce"`, espera a que desaparezca el anillo de carga de Ladle,
+  `networkidle` y `document.fonts.ready`, y compara con `maxDiffPixelRatio: 0.002`. Capturas en
+  `packages/ui/visual/__screenshots__/` (48, una por historia).
+- `packages/ui/build/` va en `.gitignore` y fuera de dependency-cruiser.
+
+Revisión a ojo de las 48 capturas: en la primera tanda las historias de ancho fijo encogían los campos,
+las barras y las listas (el contenedor de las historias no estiraba a sus hijos) y el anillo vacío pintaba
+un punto. Se corrigieron antes de aprobar (`Stage` con ancho fijo estira; `Gauge` ocupa el ancho; el
+anillo no dibuja relleno con `ratio = 0`). Además, `reuseExistingServer` llegó a servir un build viejo
+desde un `ladle preview` que seguía abierto: el harness ya no reutiliza servidores.
+
+```
+$ pnpm --filter @dc/ui catalog:build
+✓  Meta.json successfully created.
+⏱️  Ladle finished the production build in 3s producing 1.42 MiB of assets.
+
+$ pnpm --filter @dc/ui test:visual
+  48 passed (6.8s)
+
+# Prueba de fallo: background de .primary cambiado de --c-accent a --c-info en Button.module.css
+$ pnpm --filter @dc/ui test:visual
+  ✘ componentes--button--{focus,normal,variants,hover,sizes,pressed,loading} ...
+    Error: expect(page).toHaveScreenshot(expected) failed
+      2222 pixels (ratio 0.01 of all image pixels) are different.
+# Deshecho el cambio:
+  48 passed (6.7s)
+```
+
+**Plataforma de las capturas.** El sprint pide fijar Windows; esta máquina es Linux (Bazzite), así que las
+capturas aprobadas son `*-linux.png`, hechas con Chrome Headless Shell 153.0.8010.12 (Playwright 1.63,
+`chromium-headless-shell` v1243, versión de reserva para ubuntu24.04-x64 que descargó
+`playwright install`). En Windows hará falta generar las `*-win32.png` con `--update-snapshots` y
+revisarlas.
 
 ## Pendiente
 

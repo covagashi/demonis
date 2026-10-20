@@ -68,13 +68,15 @@ export function Gauge({
           aria-hidden="true"
         >
           <circle className={styles.ringTrack} cx="50" cy="50" r={RING_R} />
-          <circle
-            className={styles.ringFill}
-            cx="50"
-            cy="50"
-            r={RING_R}
-            strokeDasharray={`${RING_LENGTH * ratio} ${RING_LENGTH}`}
-          />
+          {ratio > 0 && (
+            <circle
+              className={styles.ringFill}
+              cx="50"
+              cy="50"
+              r={RING_R}
+              strokeDasharray={`${RING_LENGTH * ratio} ${RING_LENGTH}`}
+            />
+          )}
         </svg>
         <span className={styles.ringText}>
           <span className={styles.ringValue}>{formatNumber(value)}</span>

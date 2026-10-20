@@ -1,0 +1,4 @@
+/* Fondo del catálogo en madera, como el juego (fuera de check-tokens: no es un módulo CSS). */
+html[data-theme] {
+  --ladle-bg-color-primary: var(--c-wood-950);
+}

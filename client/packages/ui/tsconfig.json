@@ -6,7 +6,7 @@
     "types": ["node"],
     "resolveJsonModule": true
   },
-  "include": ["src", "test", "scripts"],
+  "include": ["src", "test", "scripts", "visual", ".ladle"],
   "references": [
     {
       "path": "../game-core"

@@ -238,7 +238,8 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "node_modules" },
-    exclude: { path: "(^|/)out/" },
+    // out/: builds de electron-vite; packages/ui/build/: catálogo de Ladle (sprint 15, T4).
+    exclude: { path: "(^|/)out/|^packages/ui/build/" },
     tsConfig: { fileName: "tsconfig.base.json" },
   },
 };

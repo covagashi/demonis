@@ -15,7 +15,13 @@ export function Stage({
 }): ReactElement {
   return (
     <div
-      className={row ? `${styles.stage} ${styles.row}` : styles.stage}
+      className={[
+        styles.stage,
+        row ? styles.row : undefined,
+        width === undefined ? undefined : styles.fixed,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       style={
         width === undefined ? undefined : { width: `calc(${width} * var(--u))` }
       }
