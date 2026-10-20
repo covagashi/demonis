@@ -1,5 +1,108 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`account/create-ok.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "account.secretQuestion",
+    "question": "DELETE?",
+  },
+  {
+    "characters": [
+      {
+        "accessories": [
+          "",
+          "",
+          "",
+          "",
+          "",
+        ],
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "dead": false,
+        "deathCount": null,
+        "gfx": 80,
+        "id": 38,
+        "level": 1,
+        "merchant": false,
+        "name": "Dcuno",
+        "serverId": 2,
+      },
+    ],
+    "count": 1,
+    "kind": "char.list",
+    "subscriptionMs": 86400000,
+  },
+  {
+    "kind": "account.randomName",
+    "name": "Aeren",
+  },
+  {
+    "kind": "char.created",
+  },
+  {
+    "characters": [
+      {
+        "accessories": [
+          "",
+          "",
+          "",
+          "",
+          "",
+        ],
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "dead": false,
+        "deathCount": null,
+        "gfx": 80,
+        "id": 38,
+        "level": 1,
+        "merchant": false,
+        "name": "Dcuno",
+        "serverId": 2,
+      },
+      {
+        "accessories": [
+          "",
+          "",
+          "",
+          "",
+          "",
+        ],
+        "colors": [
+          16711680,
+          255,
+          -1,
+        ],
+        "dead": false,
+        "deathCount": null,
+        "gfx": 80,
+        "id": 39,
+        "level": 1,
+        "merchant": false,
+        "name": "Aeren",
+        "serverId": 2,
+      },
+    ],
+    "count": 2,
+    "kind": "char.list",
+    "subscriptionMs": 86400000,
+  },
+  {
+    "code": "a",
+    "kind": "char.createError",
+  },
+  {
+    "kind": "char.deleteError",
+  },
+]
+`;
+
 exports[`actor/change.jsonl > matches snapshot 1`] = `
 [
   {

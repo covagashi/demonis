@@ -172,6 +172,10 @@ export function reduceAccount(
       return BEFORE_WORLD.has(state.phase)
         ? patch(state, { secretQuestion: packet.question })
         : state;
+    case "account.randomName":
+      return state.phase === "charPick"
+        ? patch(state, { randomName: packet.name })
+        : state;
     case "login.servers":
       return BEFORE_WORLD.has(state.phase)
         ? patch(state, { servers: packet.servers.map((s) => ({ ...s })) })

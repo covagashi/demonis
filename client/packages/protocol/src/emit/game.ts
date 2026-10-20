@@ -38,6 +38,8 @@ export interface GameOut {
    * a `%20` (`game/GameClient.java:1978-1992`).
    */
   deleteCharacter(id: number, answer: string): string;
+  /** `AP`: pide un nombre aleatorio y el game responde `APK<nombre>` (`game/GameClient.java:1862-1868`). */
+  requestRandomName(): string;
   /** `AS<id>` (`game/GameClient.java:1853-1855,2115-2130`). */
   selectCharacter(id: number): string;
   /**
@@ -97,6 +99,11 @@ function deleteCharacter(id: number, answer: string): string {
   return `AD${wireInt(id, "AD.id")}|${clean}`;
 }
 
+// game/GameClient.java:1862-1868
+function requestRandomName(): string {
+  return "AP";
+}
+
 // game/GameClient.java:1853-1855,2115-2130
 function selectCharacter(id: number): string {
   return `AS${wireInt(id, "AS.id")}`;
@@ -130,6 +137,7 @@ export const game: GameOut = Object.freeze({
   queuePosition,
   createCharacter,
   deleteCharacter,
+  requestRandomName,
   selectCharacter,
   soulStoneSlot,
   gameCreate,

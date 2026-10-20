@@ -56,8 +56,18 @@ export interface AccountRestrictionsPacket {
   value: number;
 }
 
+/**
+ * `APK<nombre>`: respuesta a `AP` con un nombre aleatorio de `NameGenerator`
+ * (`02-game/src/game/GameClient.java:1862-1868`).
+ */
+export interface AccountRandomNamePacket {
+  kind: "account.randomName";
+  name: string;
+}
+
 export type AccountPacket =
   | AccountNicknamePacket
+  | AccountRandomNamePacket
   | AccountCommunityPacket
   | AccountSecretQuestionPacket
   | AccountTicketAcceptedPacket
@@ -73,6 +83,14 @@ function parseNickname(line: string): AccountNicknamePacket {
 // login/packet/AccountQueue.java:132
 function parseCommunity(line: string): AccountCommunityPacket {
   return { kind: "account.community", id: int(rest(line, "Ac"), "Ac.id") };
+}
+
+// game/GameClient.java:1862-1868
+function parseRandomName(line: string): AccountRandomNamePacket {
+  return {
+    kind: "account.randomName",
+    name: nonEmpty(rest(line, "APK"), "APK.name"),
+  };
 }
 
 // login/packet/AccountQueue.java:137
@@ -115,7 +133,7 @@ function parseRestrictions(line: string): AccountRestrictionsPacket {
   return { kind: "account.restrictions", value };
 }
 
-/** Entradas de la familia (`Ad`, `Ac`, `AQ`, `ATK`, `ATE`, `AV`, `AR`). */
+/** Entradas de la familia (`Ad`, `Ac`, `AQ`, `APK`, `ATK`, `ATE`, `AV`, `AR`). */
 export const ACCOUNT_ENTRIES: readonly FamilyEntry<AccountPacket>[] = [
   {
     prefix: "Ad",
@@ -134,6 +152,12 @@ export const ACCOUNT_ENTRIES: readonly FamilyEntry<AccountPacket>[] = [
     kind: "account.secretQuestion",
     source: "login/packet/AccountQueue.java:137",
     parse: parseSecretQuestion,
+  },
+  {
+    prefix: "APK",
+    kind: "account.randomName",
+    source: "game/GameClient.java:1862-1868",
+    parse: parseRandomName,
   },
   {
     prefix: "ATK",

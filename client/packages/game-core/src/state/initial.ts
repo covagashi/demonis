@@ -60,6 +60,7 @@ export function createAccountState(
     lastError: null,
     serverError: null,
     lastCreateError: null,
+    randomName: null,
     lastDeleteError: false,
     lastSelectError: false,
   };

@@ -30,6 +30,16 @@ export interface CreateCharacterIntent {
   sex: number;
   colors: readonly [number, number, number];
 }
+/** `AD<id>|<respuesta>`; la respuesta se limpia al emitir (`GameClient.java:1978-1992`). */
+export interface DeleteCharacterIntent {
+  type: "deleteCharacter";
+  characterId: number;
+  secretAnswer: string;
+}
+/** `AP`: pide un nombre aleatorio; llega `APK<nombre>` y el reducer lo deja en `randomName`. */
+export interface RequestRandomNameIntent {
+  type: "requestRandomName";
+}
 export interface AdminCommandIntent {
   type: "adminCommand";
   command: string;
@@ -48,6 +58,8 @@ export type Intent =
   | SelectServerIntent
   | SelectCharacterIntent
   | CreateCharacterIntent
+  | DeleteCharacterIntent
+  | RequestRandomNameIntent
   | AdminCommandIntent
   | RequestMapIntent
   | DisconnectIntent;

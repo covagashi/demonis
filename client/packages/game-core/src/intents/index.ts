@@ -4,7 +4,12 @@
  */
 
 import type { SessionState } from "../state/types";
-import { createCharacterIntent, selectCharacterIntent } from "./account";
+import {
+  createCharacterIntent,
+  deleteCharacterIntent,
+  requestRandomNameIntent,
+  selectCharacterIntent,
+} from "./account";
 import { adminCommandIntent, requestMapIntent } from "./basic";
 import {
   disconnectIntent,
@@ -17,6 +22,7 @@ import type { Intent, IntentOutcome } from "./types";
 export type {
   AdminCommandIntent,
   CreateCharacterIntent,
+  DeleteCharacterIntent,
   DisconnectIntent,
   Intent,
   IntentFailure,
@@ -24,6 +30,7 @@ export type {
   IntentResult,
   LoginIntent,
   RequestMapIntent,
+  RequestRandomNameIntent,
   SelectCharacterIntent,
   SelectServerIntent,
   SubmitNicknameIntent,
@@ -45,6 +52,10 @@ export function handleIntent(
       return selectCharacterIntent(state, intent, now);
     case "createCharacter":
       return createCharacterIntent(state, intent, now);
+    case "deleteCharacter":
+      return deleteCharacterIntent(state, intent, now);
+    case "requestRandomName":
+      return requestRandomNameIntent(state, intent, now);
     case "adminCommand":
       return adminCommandIntent(state, intent, now);
     case "requestMap":

@@ -88,6 +88,10 @@ describe("game entry packets", () => {
     ).toThrow(RangeError);
   });
 
+  it("emits requestRandomName", () => {
+    expect(out.game.requestRandomName()).toBe("AP");
+  });
+
   it("emits deleteCharacter", () => {
     expect(out.game.deleteCharacter(38, "")).toBe("AD38|");
     expect(out.game.deleteCharacter(38, "mi respuesta")).toBe(

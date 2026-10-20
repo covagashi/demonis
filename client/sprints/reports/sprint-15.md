@@ -14,7 +14,7 @@ por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario acept
 | T2 primitivas de formulario y medida | orquestador (Opus 5.5) | `main`, `client: sprint-15: T2 primitivas de formulario y medida` | HECHO (capturas en T4) |
 | T3 ventanas, menús, listas y huecos | orquestador (Opus 5.5) | `main`, `client: sprint-15: T3 ventanas, menús, listas y huecos de objeto` | HECHO (capturas en T4) |
 | T4 catálogo Ladle y capturas | | | pendiente |
-| T5 núcleo de las pantallas previas | | | pendiente |
+| T5 núcleo de las pantallas previas | `s15_t5` (Sonnet 5.5; Devin no está en esta sesión) | worktree `worktree-agent-a198f708cd194b734` (`6a03cf9`), traído a `main` con cherry-pick | HECHO |
 | T6 shell, login, cola, apodo y servidores | | | pendiente |
 | T7 personajes, creación y borrado | | | pendiente |
 | T8 escenario de réplica y e2e | | | pendiente |
@@ -157,6 +157,75 @@ check-tokens: 14 módulos CSS sin colores ni px/rem literales
 Notas de test: jsdom no maqueta, así que los tests de `List` fijan `offsetWidth`/`offsetHeight` del
 prototipo (el virtualizador lee de ahí el tamaño); con 10 000 filas pinta entre 6 y 39. Floating UI
 coloca el menú con `transform: translate(300px, 200px)`, que es lo que comprueba `openAt`.
+
+## T5: núcleo de las pantallas previas al juego
+
+Lo hizo el subagente `s15_t5` en un worktree aparte mientras el orquestador hacía T2 y T3 (carriles sin
+ficheros en común); el orquestador revisó la regla del nombre contra `GameClient.java:1887-1922` y la
+cita de `ModernClassRegistry.java:20-26` (correcta), y lo trajo a `main`.
+
+**Del sprint 04 ya existían** y se usan sin duplicar: las intenciones `createCharacter` (con el límite
+local de 5) y `selectCharacter`; los parsers `char.created` (`AAK`), `char.createError` (`AAE`),
+`char.deleteError` (`ADE`) y `account.secretQuestion` (`AQ`) con su reducer
+(`secretQuestion`, `lastCreateError`, `lastDeleteError`); los emisores `createCharacter` y
+`deleteCharacter` (este ya quitaba `| \r \n \0` y pasaba los espacios a `%20`). Solo se renombró el
+test a `createCharacter: refuses sixth character locally`.
+
+**Nuevo:** parser `account.randomName` (`APK`, `GameClient.java:1862-1868`), emisor `AP`,
+`validateCharacterName` (`rules/characterName.ts`), intenciones `deleteCharacter` y
+`requestRandomName`, `AccountState.randomName`, selectores `selectServerList`,
+`selectCharacterList` y `selectLoginError` (`selectors/preGame.ts`), `data/modernClasses.ts` con los
+nombres provisionales de la pregunta 1 (Tymador, Zobal, Steamer, Selotrop, Hipermago, Uginak,
+Forjalanza; descripciones cortas provisionales) y dos filas en el registro de `docs/CONTRACTS.md`.
+
+Test primero (salida en rojo antes de implementar):
+
+```
+$ pnpm exec vitest run --project game-core --project protocol
+ Test Files  5 failed | 40 passed (45)   Tests  6 failed | 416 passed (422)
+ FAIL characterName.test.ts   Cannot find module '../src/rules/characterName'
+ FAIL selectors/preGame.test.ts   Cannot find module '../../src/selectors/preGame'
+ FAIL account.test.ts > deleteCharacter: strips separators and encodes spaces   (reason 'invalid': la intención no existía)
+ FAIL account.test.ts > requestRandomName: emits AP in charPick only   'invalid' en lugar de ok
+ FAIL protocol game.test.ts > emits requestRandomName   out.game.requestRandomName is not a function
+ FAIL protocol login.test.ts > parses APK   {kind:'unknown', raw:'APKAeren'}
+```
+
+En verde, en `main` tras el cherry-pick:
+
+```
+ ✓ validateCharacterName: accepts "aeren" and "bou-ftou" / rejects "aa-a" as tripleLetter /
+   rejects "ab" as length / rejects "superadmin" as forbiddenWord / rejects "a-b-c" as hyphens
+ ✓ createCharacter: emits decimal colors / refuses sixth character locally
+ ✓ deleteCharacter: strips separators and encodes spaces
+ ✓ selectServerList: names from SR and fallback
+ ✓ selectLoginError: maps AlEk with days hours minutes
+ ✓ golden account/create-ok.jsonl (parse, prefijos registrados, snapshot, reemisión byte a byte)
+
+$ pnpm check
+ Test Files  141 passed (141)
+      Tests  866 passed (866)
+```
+
+**Desviaciones y notas de T5:**
+
+1. `fixtures/golden/account/create-ok.jsonl` está **construido a mano** a partir del Java
+   (`GameClient.java:1862-1950`, `SocketManager.java:150-189`), no grabado: no había Demonis en marcha.
+   Cubre `AQ`, `ALK`, `AP`/`APK`, `AA`/`AAK`/`ALK`, `AA` con `aa-a` y `AAEa`, y `AD` con `ADE`.
+   Queda pendiente regrabarlo con el bot (T8). `fixtures/golden/INDEX.md` no se tocó (lo genera
+   `oracle-proxy index`).
+2. Se actualizaron dos snapshots: `bot-enter.test.ts.snap` (campo nuevo `randomName: null`) y el del
+   golden nuevo (primera escritura).
+3. Un test del sprint 04 usaba `"x".repeat(20)` como nombre válido; con la regla real del servidor es
+   `tripleLetter` (`GameClient.java:1910-1913`). Se cambió a `"xy".repeat(10)`: el test contradecía el
+   Java.
+4. `deleteCharacter` no comprueba el nivel 20 en local: manda siempre la respuesta y decide el servidor.
+   Rechaza con `notFound` si el id no está en `ALK`.
+5. `selectCharacterList().accessories` conserva los 5 huecos (arma, sombrero, capa, mascota, escudo)
+   con `0` para «vacío».
+6. `selectLoginError` devuelve las claves `login.error.{badCredentials, badVersion, banned,
+   bannedTemp, justDisconnected, nicknameRequired, nicknameTaken, connection}`; sus textos se añaden a
+   `packages/ui/src/i18n/es.json` en T6, con las pantallas.
 
 ## Pendiente
 

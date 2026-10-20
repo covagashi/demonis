@@ -110,6 +110,14 @@ describe("login packets", () => {
     });
   });
 
+  it("parses APK", () => {
+    expect(parse("APKAeren")).toEqual({
+      kind: "account.randomName",
+      name: "Aeren",
+    });
+    expect(parse("APK").kind).toBe("malformed");
+  });
+
   it("parses AxK", () => {
     expect(parse("AxK0|2,1")).toEqual({
       kind: "login.serverCharacters",

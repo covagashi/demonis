@@ -27,8 +27,14 @@ export {
   type TimerHandle,
 } from "./clock";
 export {
+  MODERN_CLASSES,
+  type ModernClass,
+  modernClassById,
+} from "./data/modernClasses";
+export {
   type AdminCommandIntent,
   type CreateCharacterIntent,
+  type DeleteCharacterIntent,
   type DisconnectIntent,
   handleIntent,
   type Intent,
@@ -37,6 +43,7 @@ export {
   type IntentResult,
   type LoginIntent,
   type RequestMapIntent,
+  type RequestRandomNameIntent,
   type SelectCharacterIntent,
   type SelectServerIntent,
   type SubmitNicknameIntent,
@@ -44,6 +51,20 @@ export {
 export { EMPTY_LANG, type LangData } from "./lang/types";
 export { type BuildMapResult, buildMapState } from "./map/mapState";
 export { reduce } from "./reduce";
+export {
+  type CharacterNameFailure,
+  type CharacterNameResult,
+  validateCharacterName,
+} from "./rules/characterName";
+export {
+  type CharacterListItem,
+  type LoginErrorView,
+  type ServerListItem,
+  type ServerStatus,
+  selectCharacterList,
+  selectLoginError,
+  selectServerList,
+} from "./selectors/preGame";
 export {
   diffWorld,
   selectWorldActors,

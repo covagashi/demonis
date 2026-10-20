@@ -121,7 +121,7 @@ describe("createCharacter intent", () => {
     expect(out.state.phase).toBe("charPick");
   });
 
-  it("createCharacter: refuses a sixth character with limit", () => {
+  it("createCharacter: refuses sixth character locally", () => {
     const state = withChars(
       charPickState(),
       [1, 2, 3, 4, 5].map((id) => summary(id)),
@@ -170,7 +170,7 @@ describe("createCharacter intent", () => {
     const good: Array<Partial<CreateCharacterIntent>> = [
       { name: "Abc" },
       { name: "A-bc" },
-      { name: "x".repeat(20) },
+      { name: "xy".repeat(10) },
       { classId: 1 },
       { classId: 12 },
       { classId: 21 },
@@ -197,5 +197,82 @@ describe("createCharacter intent", () => {
       ok: false,
       reason: "phase",
     });
+  });
+});
+
+describe("deleteCharacter intent", () => {
+  it("deleteCharacter: strips separators and encodes spaces", () => {
+    const state = withChars(charPickState(), [summary(38), summary(39)]);
+    const out = handleIntent(
+      state,
+      {
+        type: "deleteCharacter",
+        characterId: 38,
+        secretAnswer: "mi |res\rpuesta\n\0 secreta",
+      },
+      0,
+    );
+    expect(out.result).toEqual({ ok: true });
+    expect(out.effects).toEqual([
+      { type: "send", line: "AD38|mi%20respuesta%20secreta" },
+    ]);
+    expect(out.state.account?.lastDeleteError).toBe(false);
+  });
+
+  it("deleteCharacter: clears the previous error and sends an empty answer", () => {
+    const base = withChars(charPickState(), [summary(38)]);
+    const state: SessionState = {
+      ...base,
+      account: base.account && { ...base.account, lastDeleteError: true },
+    };
+    const out = handleIntent(
+      state,
+      { type: "deleteCharacter", characterId: 38, secretAnswer: "" },
+      0,
+    );
+    expect(out.effects).toEqual([{ type: "send", line: "AD38|" }]);
+    expect(out.state.account?.lastDeleteError).toBe(false);
+  });
+
+  it("deleteCharacter: refuses unknown ids, bad answers and wrong phases", () => {
+    const state = withChars(charPickState(), [summary(38)]);
+    expect(
+      handleIntent(
+        state,
+        { type: "deleteCharacter", characterId: 7, secretAnswer: "" },
+        0,
+      ).result,
+    ).toEqual({ ok: false, reason: "notFound" });
+    expect(
+      handleIntent(
+        state,
+        { type: "deleteCharacter", characterId: 38, secretAnswer: 5 as never },
+        0,
+      ).result,
+    ).toEqual({ ok: false, reason: "invalid" });
+    expect(
+      handleIntent(
+        loginState(),
+        { type: "deleteCharacter", characterId: 38, secretAnswer: "" },
+        0,
+      ).result,
+    ).toEqual({ ok: false, reason: "phase" });
+  });
+});
+
+describe("requestRandomName intent", () => {
+  it("requestRandomName: emits AP in charPick only", () => {
+    const base = charPickState();
+    const state: SessionState = {
+      ...base,
+      account: base.account && { ...base.account, randomName: "Aeren" },
+    };
+    const out = handleIntent(state, { type: "requestRandomName" }, 0);
+    expect(out.result).toEqual({ ok: true });
+    expect(out.effects).toEqual([{ type: "send", line: "AP" }]);
+    expect(out.state.account?.randomName).toBeNull();
+    expect(
+      handleIntent(worldState(), { type: "requestRandomName" }, 0).result,
+    ).toEqual({ ok: false, reason: "phase" });
   });
 });

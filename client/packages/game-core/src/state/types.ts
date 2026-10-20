@@ -71,6 +71,8 @@ export interface AccountState {
   lastError: LoginErrorInfo | null;
   serverError: { code: string; servers: readonly number[] } | null;
   lastCreateError: string | null;
+  /** `APK`: último nombre aleatorio recibido; lo vacía la intención `requestRandomName`. */
+  randomName: string | null;
   lastDeleteError: boolean;
   lastSelectError: boolean;
 }

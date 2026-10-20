@@ -98,6 +98,12 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "AD38|<REDACTED>",
   },
   {
+    name: "out.game.requestRandomName",
+    match: /^AP$/,
+    build: () => out.game.requestRandomName(),
+    sample: "AP",
+  },
+  {
     name: "out.game.selectCharacter",
     match: /^AS(\d+)$/,
     build: (m) => out.game.selectCharacter(Number(g(m, 1))),

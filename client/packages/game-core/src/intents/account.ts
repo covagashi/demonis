@@ -1,15 +1,18 @@
 /**
- * Intenciones de personaje (sprint 04): `selectCharacter` y `createCharacter`. El sprint 15
- * añade aquí `deleteCharacter` y `requestRandomName`, y la regla completa del nombre.
+ * Intenciones de personaje: `selectCharacter` y `createCharacter` (sprint 04) y, desde el
+ * sprint 15 T5, `deleteCharacter`, `requestRandomName` y la regla completa del nombre.
  */
 
 import { out } from "@dc/protocol";
 
+import { validateCharacterName } from "../rules/characterName";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
   CreateCharacterIntent,
+  DeleteCharacterIntent,
   IntentOutcome,
+  RequestRandomNameIntent,
   SelectCharacterIntent,
 } from "./types";
 
@@ -40,12 +43,6 @@ export function selectCharacterIntent(
   };
 }
 
-/** De 3 a 20 letras `a-zA-Z` y como mucho un guion (la regla completa la añade el sprint 15). */
-function isValidName(name: unknown): name is string {
-  if (typeof name !== "string" || !/^[a-zA-Z-]{3,20}$/.test(name)) return false;
-  return name.split("-").length <= 2;
-}
-
 /** Clases de Dofus Retro: 1..12 y las de Frigost 21..27 (docs/research/04-reglas-cliente.md). */
 function isValidClass(classId: unknown): boolean {
   return (
@@ -73,7 +70,8 @@ export function createCharacterIntent(
   }
   const { colors } = intent;
   if (
-    !isValidName(intent.name) ||
+    typeof intent.name !== "string" ||
+    !validateCharacterName(intent.name).ok ||
     !isValidClass(intent.classId) ||
     (intent.sex !== 0 && intent.sex !== 1) ||
     !Array.isArray(colors) ||
@@ -102,5 +100,54 @@ export function createCharacterIntent(
         }),
       },
     ],
+  };
+}
+
+/**
+ * `AD<id>|<respuesta>` (`GameClient.java:1978-1992`). El servidor exige la respuesta secreta solo
+ * si el personaje tiene nivel 20 o más; el cliente la manda siempre y el emisor limpia `|`, `\r`,
+ * `\n`, `\0` y codifica los espacios como `%20`. El éxito llega como `ALK` y el fallo como `ADE`.
+ */
+export function deleteCharacterIntent(
+  state: SessionState,
+  intent: DeleteCharacterIntent,
+  _now: number,
+): IntentOutcome {
+  if (state.phase !== "charPick" || state.account === null) {
+    return refuse(state, "phase");
+  }
+  if (typeof intent.secretAnswer !== "string") return refuse(state, "invalid");
+  const known = state.account.characters?.some(
+    (c) => c.id === intent.characterId,
+  );
+  if (known !== true) return refuse(state, "notFound");
+  return {
+    result: { ok: true },
+    state: {
+      ...state,
+      account: { ...state.account, lastDeleteError: false },
+    },
+    effects: [
+      {
+        type: "send",
+        line: out.game.deleteCharacter(intent.characterId, intent.secretAnswer),
+      },
+    ],
+  };
+}
+
+/** `AP` (`GameClient.java:1862-1868`); la respuesta `APK<nombre>` rellena `randomName`. */
+export function requestRandomNameIntent(
+  state: SessionState,
+  _intent: RequestRandomNameIntent,
+  _now: number,
+): IntentOutcome {
+  if (state.phase !== "charPick" || state.account === null) {
+    return refuse(state, "phase");
+  }
+  return {
+    result: { ok: true },
+    state: { ...state, account: { ...state.account, randomName: null } },
+    effects: [{ type: "send", line: out.game.requestRandomName() }],
   };
 }

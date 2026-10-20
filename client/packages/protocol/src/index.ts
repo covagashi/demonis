@@ -26,6 +26,7 @@ export type {
   AccountCommunityPacket,
   AccountNicknamePacket,
   AccountPacket,
+  AccountRandomNamePacket,
   AccountRegionalVersionPacket,
   AccountRestrictionsPacket,
   AccountSecretQuestionPacket,
