@@ -778,6 +778,8 @@ export interface ActorAnimEvent { actorId: number; anim: string; type: "end" | "
 | 20-oct-2026 | C3 | Kind `account.randomName` (`APK<nombre>`) y emisor `out.game.requestRandomName()` (`AP`) (`GameClient.java:1862-1868`) | 15 T5 |
 | 20-oct-2026 | C4 | Intenciones `deleteCharacter { characterId, secretAnswer }` y `requestRandomName {}`; `AccountState.randomName`; `validateCharacterName` (`rules/characterName.ts`); selectores `selectServerList(state, lang)`, `selectCharacterList(state)`, `selectLoginError(state)` (`selectors/preGame.ts`); `MODERN_CLASSES` (`data/modernClasses.ts`). `createCharacter` aplica ahora la regla completa del nombre del servidor | 15 T5 |
 | 20-oct-2026 | C8 | `SessionSource { subscribe, activeState, active }`, `SessionProvider`, `useActiveSession(selector)` (selector con valor estable) y `useActiveSessionDo()`; `useUiScale`, `startUiScale`, `setUiScale` y `t(key, params)` exportados por `@dc/ui`; el registro de `apps/desktop` gana `active()`. `useSession(sessionId, selector)` queda para el sprint 19 (varias sesiones) | 15 T1, T6 |
+| 20-oct-2026 | C7 | `mountActorPreview(parent, look, { sprites, dir?, fill?, createApp?, warn? }): { update, setDirection, destroy, ready, placeholder }` en `@dc/world` (`preview/actorPreview.ts`), con `PreviewApp` inyectable para los tests; `setDirection`, `ready` y `placeholder` amplían la firma del sprint | 15 T7 |
+| 20-oct-2026 | C4 | `classGfx(classId, sex)`, `classOfGfx(gfx)`, `CLASS_IDS`, `creationLook(classId, sex, colors)` y `characterLook(item, actorLang)` (`data/classLook.ts`); `reduce` enruta `account.randomName` (faltaba en T5) | 15 T7 |
 
 ## C9. Fixtures
 

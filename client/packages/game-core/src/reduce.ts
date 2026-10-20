@@ -38,6 +38,7 @@ export function reduce(
     case "account.nickname":
     case "account.community":
     case "account.secretQuestion":
+    case "account.randomName":
     case "account.ticketAccepted":
     case "account.ticketRejected":
     case "char.list":

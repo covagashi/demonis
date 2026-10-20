@@ -95,8 +95,6 @@
 
 /* Apariencia grande (maqueta .field de las pantallas previas al juego). */
 .large {
-  --field-notch-bg: var(--c-parch-200);
-
   position: relative;
   gap: 0;
 }
@@ -108,7 +106,7 @@
   z-index: 1;
   padding: 0 calc(6 * var(--u));
   border-radius: var(--radius-s);
-  background: var(--field-notch-bg);
+  background: var(--field-notch-bg, var(--c-parch-200));
   font-size: var(--fs-xs);
   line-height: calc(20 * var(--u));
 }

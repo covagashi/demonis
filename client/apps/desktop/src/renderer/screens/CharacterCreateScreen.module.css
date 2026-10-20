@@ -1,0 +1,415 @@
+/* Maqueta v3 (#scr-crear): coordenadas dentro de la ventana común. */
+.left {
+  position: absolute;
+  top: calc(24 * var(--u));
+  bottom: calc(96 * var(--u));
+  left: calc(22 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: calc(330 * var(--u));
+}
+
+.sex {
+  display: flex;
+  justify-content: center;
+  gap: calc(14 * var(--u));
+}
+
+.sexButton {
+  display: grid;
+  place-items: center;
+  width: calc(54 * var(--u));
+  height: calc(54 * var(--u));
+  padding: 0;
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, var(--c-light-35), transparent 45%),
+    var(--c-info);
+  box-shadow: 0 var(--bw-3) 0 var(--c-shade-30);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  opacity: 0.55;
+  cursor: pointer;
+  transition:
+    opacity var(--t-fast),
+    transform var(--t-fast);
+}
+
+.sexButton[data-sex="1"] {
+  background:
+    radial-gradient(circle at 35% 30%, var(--c-light-35), transparent 45%),
+    var(--c-female);
+}
+
+.sexButton[aria-pressed="true"] {
+  opacity: 1;
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 var(--bw-3) var(--c-parch-50),
+    0 0 0 calc(6 * var(--u)) var(--c-accent);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.group::after {
+  flex: 1;
+  height: var(--bw-1);
+  background: var(--c-line);
+  content: "";
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2) calc(6 * var(--u));
+}
+
+.medallion {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 0;
+  background: var(--c-parch-300);
+  border: var(--bw-3) solid var(--c-wood-500);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 var(--bw-2) var(--c-parch-50),
+    0 var(--bw-2) 0 var(--c-shade-20);
+  cursor: pointer;
+  transition:
+    transform var(--t-fast),
+    border-color var(--t-fast);
+}
+
+.medallion:hover {
+  border-color: var(--c-wood-600);
+  transform: translateY(calc(-2 * var(--u)));
+}
+
+.medallion[aria-checked="true"] {
+  border-color: var(--c-accent);
+  box-shadow:
+    inset 0 0 0 var(--bw-2) var(--c-parch-50),
+    0 0 0 var(--bw-3) var(--c-accent-soft),
+    0 0 var(--space-4) var(--c-accent-soft);
+}
+
+img.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2.3);
+}
+
+.medallion[data-modern] img.face {
+  transform: scale(1.9);
+}
+
+.initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--c-wood-600);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--c-parch-100);
+}
+
+.center {
+  position: absolute;
+  top: calc(6 * var(--u));
+  bottom: calc(96 * var(--u));
+  left: calc(360 * var(--u));
+  width: calc(470 * var(--u));
+}
+
+.pedestal {
+  position: absolute;
+  bottom: calc(34 * var(--u));
+  left: 50%;
+  width: calc(360 * var(--u));
+  height: calc(70 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--c-parch-100),
+    var(--c-parch-200) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 calc(-2 * var(--u)) 0 var(--c-line);
+  transform: translateX(-50%);
+}
+
+/* El muñeco: 400 de alto sobre el pedestal (mountActorPreview lo escala al 80 % del hueco). */
+.preview {
+  position: absolute;
+  right: 0;
+  bottom: calc(62 * var(--u));
+  left: 0;
+  height: calc(470 * var(--u));
+}
+
+.turnLeft,
+.turnRight {
+  bottom: calc(60 * var(--u));
+}
+
+.turnLeft {
+  left: calc(30 * var(--u));
+}
+
+.turnRight {
+  right: calc(30 * var(--u));
+}
+
+.dirs {
+  position: absolute;
+  bottom: calc(44 * var(--u));
+  left: 50%;
+  display: flex;
+  gap: calc(5 * var(--u));
+  transform: translateX(-50%);
+}
+
+.dirs i {
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+  border-radius: 50%;
+  background: var(--c-parch-400);
+}
+
+.dirs i[data-on] {
+  background: var(--c-accent);
+}
+
+.className {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  font-size: calc(30 * var(--u));
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--c-wood-600);
+}
+
+.right {
+  position: absolute;
+  top: calc(24 * var(--u));
+  right: calc(22 * var(--u));
+  bottom: calc(96 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+  width: calc(360 * var(--u));
+}
+
+.classCard {
+  min-height: calc(200 * var(--u));
+  overflow: hidden;
+  padding-right: calc(168 * var(--u));
+}
+
+.classCard > :not(.bust) {
+  position: relative;
+  z-index: 1;
+}
+
+.bust {
+  position: absolute;
+  right: calc(-26 * var(--u));
+  bottom: calc(-30 * var(--u));
+  width: auto;
+  height: calc(215 * var(--u));
+  opacity: 0.95;
+  mask-image: linear-gradient(90deg, transparent 0, var(--c-wood-950) 30%);
+  pointer-events: none;
+}
+
+.bust.initial {
+  display: none;
+}
+
+.classHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.classTitle {
+  font-size: calc(24 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-accent-gold);
+  text-shadow: 0 var(--bw-1) 0 var(--c-light-55);
+}
+
+.origin {
+  padding: var(--bw-2) var(--space-2);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-pill);
+  background: var(--c-parch-100);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  color: var(--c-wood-600);
+}
+
+.role {
+  margin-top: var(--space-1);
+  font-size: calc(13 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-800);
+}
+
+.desc {
+  min-height: calc(58 * var(--u));
+  margin-top: var(--space-2);
+  font-size: calc(13 * var(--u));
+  line-height: 1.5;
+}
+
+.difficulty {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  margin-top: var(--space-2);
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.difficulty i {
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-s);
+  background: var(--c-parch-400);
+  transform: rotate(45deg);
+}
+
+.difficulty i[data-on] {
+  background: var(--c-accent);
+}
+
+.colors {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+
+.colorRow {
+  display: grid;
+  grid-template-columns: calc(60 * var(--u)) 1fr calc(26 * var(--u));
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.colorRow > span {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+}
+
+/* 21 y 4 en vez de los 22 y 5 de la maqueta: así caben las nueve muestras y el reinicio en la tarjeta. */
+.swatches {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.swatches button {
+  width: calc(21 * var(--u));
+  height: calc(21 * var(--u));
+  padding: 0;
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: calc(5 * var(--u));
+  cursor: pointer;
+}
+
+.swatches button[aria-pressed="true"] {
+  border-color: var(--c-wood-950);
+  box-shadow: 0 0 0 var(--bw-2) var(--c-accent);
+}
+
+.swatches .original {
+  background:
+    linear-gradient(
+      45deg,
+      transparent 44%,
+      var(--c-danger) 44% 56%,
+      transparent 56%
+    ),
+    var(--c-parch-50);
+}
+
+.reset {
+  display: grid;
+  place-items: center;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  padding: 0;
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: 50%;
+  background: var(--c-parch-100);
+  font-size: var(--fs-m);
+  color: var(--c-wood-600);
+  cursor: pointer;
+}
+
+.note {
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--c-text-muted);
+}
+
+.name {
+  --field-notch-bg: var(--c-parch-50);
+
+  flex: 1;
+}
+
+.dice {
+  display: grid;
+  place-items: center;
+  width: calc(42 * var(--u));
+  height: calc(42 * var(--u));
+  padding: 0;
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: calc(10 * var(--u));
+  background: var(--c-parch-100);
+  cursor: pointer;
+}
+
+.dice svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.dice rect {
+  fill: var(--c-field);
+  stroke: var(--c-wood-600);
+  stroke-width: 2;
+}
+
+.dice circle {
+  fill: var(--c-wood-600);
+}

@@ -62,6 +62,11 @@ export function LoginCarousel({
             alt=""
             draggable={false}
             onError={() => setBroken((b) => new Set(b).add(i))}
+            // Un fallo ya en caché puede llegar antes que el oyente de `error`.
+            ref={(img) => {
+              if (img?.complete === true && img.naturalWidth === 0)
+                setBroken((b) => (b.has(i) ? b : new Set(b).add(i)));
+            }}
           />
         ),
       )}

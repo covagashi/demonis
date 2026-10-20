@@ -2,7 +2,7 @@ EN CURSO
 
 # Sprint 15: sistema de diseño, shell y pantallas previas al juego
 
-Estado: **EN CURSO**. Hechas T1 a T6 (20-oct-2026); quedan T7 y T8.
+Estado: **EN CURSO**. Hechas T1 a T7 (20-oct-2026); queda T8.
 
 **Dependencias.** 03, 04, 12 y 13 están en `PARCIAL` solo por la comparación con el cliente Flash y
 por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario aceptó empezar así el
@@ -16,7 +16,7 @@ por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario acept
 | T4 catálogo Ladle y capturas | orquestador (Opus 5.5) | `main`, `client: sprint-15: T4 catálogo Ladle y capturas del catálogo` | HECHO |
 | T5 núcleo de las pantallas previas | `s15_t5` (Sonnet 5.5) | worktree `worktree-agent-a198f708cd194b734` (`6a03cf9`), traído a `main` con cherry-pick | HECHO |
 | T6 shell, login, cola, apodo y servidores | orquestador (Opus 5.5) | `main`, `client: sprint-15: T6 shell, login, cola, apodo y servidores` | HECHO (capturas en modo réplica con T8) |
-| T7 personajes, creación y borrado | | | pendiente |
+| T7 personajes, creación y borrado | orquestador (Opus 5.5) | `main`, `client: sprint-15: T7 personajes, creación y borrado con vista previa` | HECHO (capturas en modo réplica con T8) |
 | T8 escenario de réplica y e2e | | | pendiente |
 
 ## T1: tokens, escala, base y comprobador de tokens
@@ -377,9 +377,96 @@ check-tokens: 23 módulos CSS sin colores ni px/rem literales
 
 Las capturas `pregame-login-*` y `pregame-servers` en modo réplica las toma `preGame.spec.ts` de T8.
 
+## T7: selección, creación y borrado de personaje con vista previa
+
+**Vista previa** (`packages/world/src/preview/actorPreview.ts`): `mountActorPreview(parent, look, opts)`
+crea un `Application` de Pixi pequeño y transparente (sin bucle propio: dibuja al cargar y al cambiar),
+monta un `ActorView` del sprint 13 en la dirección 1 y su frame estático, lo escala para ocupar el
+80 % de la altura y lo centra con los pies a un 6 % del borde. `update(look)` crea otro `ActorView`
+en la misma aplicación (la vista anterior suelta lo suyo cuando la nueva ya retiene lo compartido),
+`setDirection` gira y `destroy` libera la aplicación y la biblioteca. Si el gfx no tiene assets,
+`ActorView` dibuja la silueta gris del gfx 10. En la app, `ShellServices.mountPreview` usa una
+`SpriteLibrary` por ventana y `ActorPreviewCanvas` es el componente React.
+
+**Núcleo** (`packages/game-core/src/data/classLook.ts`): `classGfx` (clásicas `clase × 10 + sexo`,
+modernas de `ModernClassVisualRegistry.java:11-66`), `classOfGfx`, `CLASS_IDS`, `creationLook` y
+`characterLook` (accesorios de `ALK` resueltos con el lang de objetos).
+
+**Pantallas** (`apps/desktop/src/renderer/screens/`):
+
+- `CharacterSelectScreen`: pastilla del servidor, «N / 5 personajes», cinco ranuras de 204×470 con el
+  muñeco (290 de alto, sombra elíptica, el elegido flota), placa del nombre, nivel y clase (de su gfx),
+  insignias «Mercante» y «Muerto» (muñeco en gris), ranuras libres punteadas con el «+» (la primera
+  resaltada en una cuenta nueva), flechas e `Intro`, doble clic, esqueletos al cargar y banda `ASE`.
+  «Jugar» se apaga sin selección o con un personaje muerto.
+- `DeleteDialog` (Base UI `Dialog`): título «Borrar personaje», confirmación con clase y nivel y,
+  desde el nivel 20, la pregunta de `AQ` con el campo «Respuesta secreta»; `ADE` da la banda
+  «Respuesta incorrecta»; la `ALK` sin el personaje cierra el diálogo.
+- `CharacterCreateScreen`: botón de cerrar redondo; sexo; medallones de las 12 clases de Dofus y las 7
+  de Demonis en rejilla de 5 con tooltip y flechas; muñeco de 400 sobre el pedestal con flechas de giro
+  y los 8 puntos; tarjeta de clase (nombre, origen, rol, descripción, dificultad y busto con máscara);
+  tarjeta de colores con el aspa del color original, las 8 muestras de `PAL` y el reinicio; pie con
+  «Volver», el nombre con el dado (`requestRandomName`, se rellena con `APK`) y «Crear». Estados:
+  nombre inválido (motivo de `validateCharacterName` bajo el campo, «Crear» apagado), enviando, error
+  del servidor (`AAEa`, `AAEf`, `AAEF`) y sin assets (inicial de la clase). La `ALK` con un personaje
+  más vuelve a la lista.
+- `SafeImage`: imagen de assets con reserva; mira también `complete` y `naturalWidth` porque un fallo
+  ya en caché llega antes que el oyente de `error` (se vio en la pastilla del servidor).
+
+**Fallo del núcleo encontrado con el Docker:** `reduce` no enrutaba `account.randomName` al reducer de
+cuenta (T5 lo probó solo en el reducer). Test en rojo y luego en verde:
+
+```
+ × randomName > reduce: APK stores the random name in charPick
+   → expected null to be 'Lasricda'
+ ✓ |game-core| test/randomName.test.ts (1 test)
+```
+
+**Desviaciones** (detalle en el backlog):
+
+1. Textos de las clases (rol, dificultad, descripción) de la maqueta aprobada en español
+   (`screens/classes.ts`), porque el lang `es` trae muchos en francés; el nombre sale del lang
+   (`G[id].n`) o de `MODERN_CLASSES`.
+2. El diálogo de borrado usa el `Dialog` del sistema de diseño (título en la tarjeta), no la pestaña de
+   la maqueta.
+3. «Cambiar de servidor» desconecta y vuelve al login.
+4. Muestras de color de 21 con 4 de separación para que quepan en la tarjeta.
+5. Sin ilustraciones de clase ni sprites en esta máquina: iniciales en los medallones y muñecos vacíos.
+
+**Prueba en la app real contra el Docker:** `dctest1` entra en personajes (Dcuno, Yopuka de nivel 1);
+el diálogo de borrado de nivel 1 no pide respuesta; en la creación, Sadida femenina con el color 1
+`#e8c35a`, el dado trae un nombre del servidor (`APKBlugohgotealdalda`), «Crear» y la lista pasa a
+2 / 5; después se borra y vuelve a 1 / 5 (la cuenta queda como estaba). Docker parado al acabar.
+
+![Personajes](sprint-15/t7-characters.webp)
+![Creación](sprint-15/t7-create.webp)
+![Borrado](sprint-15/t7-delete.webp)
+![Tras crear](sprint-15/t7-after-create.webp)
+
+Comparación con `15-personajes-*` y `15-creacion`: disposición, medidas, colores y estados coinciden;
+las diferencias son las de la lista de desviaciones.
+
+```
+$ pnpm exec vitest run --project desktop test/renderer/shell/CharacterScreens.test.tsx
+ ✓ CharacterSelectScreen: play disabled for dead character
+ ✓ CharacterSelectScreen: double click plays
+ ✓ CharacterSelectScreen: empty, loading and ASE error
+ ✓ DeleteDialog: asks secret answer from level 20
+ ✓ CharacterCreateScreen: validate disabled while name invalid
+ ✓ CharacterCreateScreen: reset color sets -1
+ ✓ CharacterCreateScreen: random name fills field from APK
+$ pnpm exec vitest run --project world test/actorPreview.test.ts
+ ✓ actorPreview: update does not recreate application
+ ✓ actorPreview: missing gfx draws placeholder
+$ pnpm check
+check-tokens: 25 módulos CSS sin colores ni px/rem literales
+ Test Files  148 passed (148)
+      Tests  888 passed (888)
+```
+
 ## Pendiente
 
-- T7 (personajes, creación y borrado) y T8 (escenario de réplica, capturas `pregame-*` y e2e).
+- T8 (escenario de réplica, capturas `pregame-*` y e2e).
 - Capturas `world-host-loading` y `world-host-error` en Windows (el mundo mide ahora 1280×650).
 - Regrabar `fixtures/golden/account/create-ok.jsonl` con el bot contra el Docker (T8): hoy está
   construido a mano.

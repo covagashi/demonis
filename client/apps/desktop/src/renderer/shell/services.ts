@@ -3,7 +3,9 @@
  * marca Pippop, ajustes del login en `settings` y dirección del login.
  */
 
-import type { LangData } from "@dc/game-core";
+import { createSpriteLibrary, type SpriteLibrary } from "@dc/assets-runtime";
+import { createActorLang, type LangData } from "@dc/game-core";
+import { mountActorPreview } from "@dc/world";
 
 import type { ServerOverride } from "../screens/servers";
 import type { ShellServices } from "./ShellContext";
@@ -38,14 +40,23 @@ export function createShellServices(opts: {
   store: SettingsStore | undefined;
 }): ShellServices {
   const { assetsBaseUrl, store } = opts;
+  // Una biblioteca de sprites para todas las vistas previas de la ventana (sprint 13: una por ventana).
+  let sprites: SpriteLibrary | null = null;
   return {
     version: opts.version,
     lang: opts.lang,
+    actorLang: createActorLang(opts.lang),
+    mountPreview: (parent, look, dir) => {
+      sprites ??= createSpriteLibrary(assetsBaseUrl);
+      return mountActorPreview(parent, look, { sprites, dir });
+    },
     assets: {
       loginSlides: LOGIN_BANNERS.map(
         (n) => `${assetsBaseUrl}ui/loadingbanners/${n}.webp`,
       ),
       serverArt: (id) => `${assetsBaseUrl}ui/servers/${id}.webp`,
+      classPortrait: (id, sex) =>
+        `${assetsBaseUrl}demonis/classes/${id}${sex === 1 ? "f" : ""}.webp`,
     },
     serverOverrides: SERVER_OVERRIDES,
     loginEndpoint: LOGIN_ENDPOINT,

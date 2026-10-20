@@ -7,6 +7,13 @@ export {
   type StageFit,
 } from "./camera";
 export * from "./layers";
+export {
+  type ActorPreview,
+  type ActorPreviewOptions,
+  mountActorPreview,
+  PREVIEW_FILL,
+  type PreviewApp,
+} from "./preview/actorPreview";
 export type {
   ActorAnimEvent,
   ActorLabel,

@@ -1,6 +1,7 @@
 import {
   type AccountState,
   createAccountState,
+  createActorLang,
   createInitialState,
   type Intent,
   type IntentResult,
@@ -86,7 +87,17 @@ export function fakeServices(
         },
       },
     },
-    assets: { loginSlides: [], serverArt: (id) => `art/${id}.webp` },
+    assets: {
+      loginSlides: [],
+      serverArt: (id) => `art/${id}.webp`,
+      classPortrait: (id, sex) => `classes/${id}${sex === 1 ? "f" : ""}.webp`,
+    },
+    actorLang: createActorLang({}),
+    mountPreview: vi.fn(() => ({
+      update: vi.fn(),
+      setDirection: vi.fn(),
+      destroy: vi.fn(),
+    })),
     serverOverrides: {
       2: { name: "Pippop", description: "Servidor de pruebas." },
     },

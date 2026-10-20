@@ -19,6 +19,7 @@ import { useShell } from "../shell/ShellContext";
 import { ErrorBand } from "./ErrorBand";
 import { PreGameFrame } from "./PreGameFrame";
 import shared from "./preGame.module.css";
+import { SafeImage } from "./SafeImage";
 import styles from "./ServerSelectScreen.module.css";
 import {
   initialServer,
@@ -63,21 +64,15 @@ function PersonIcon(): ReactElement {
 }
 
 function ServerArt({ src, name }: { src: string; name: string }): ReactElement {
-  const [broken, setBroken] = useState(false);
-  if (broken) {
-    return (
-      <span className={styles.noArt} aria-hidden="true">
-        {name.slice(0, 1)}
-      </span>
-    );
-  }
   return (
-    <img
+    <SafeImage
       className={styles.artImg}
       src={src}
-      alt=""
-      draggable={false}
-      onError={() => setBroken(true)}
+      fallback={
+        <span className={styles.noArt} aria-hidden="true">
+          {name.slice(0, 1)}
+        </span>
+      }
     />
   );
 }

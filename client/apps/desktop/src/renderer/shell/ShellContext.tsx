@@ -1,4 +1,4 @@
-import type { LangData } from "@dc/game-core";
+import type { ActorLang, ActorLook, LangData } from "@dc/game-core";
 import { createContext, useContext } from "react";
 
 import type { ServerOverride } from "../screens/servers";
@@ -14,11 +14,27 @@ export interface ShellAssets {
   loginSlides: readonly string[];
   /** Arte de un servidor (`clips/artworks/servers/<id>.swf`); Pippop usa el del 2. */
   serverArt(serverId: number): string;
+  /** Ilustración de clase (`demonis/classes/<id>.webp`, A §5; T7 paso 6). */
+  classPortrait(classId: number, sex: number): string;
+}
+
+/** Vista previa de un actor (`mountActorPreview` de `@dc/world`, C7). */
+export interface PreviewHandle {
+  update(look: ActorLook): void;
+  setDirection(dir: number): void;
+  destroy(): void;
 }
 
 export interface ShellServices {
   version: string;
   lang: LangData;
+  /** Adaptador del lang para los accesorios de la vista previa. */
+  actorLang: ActorLang;
+  mountPreview(
+    parent: HTMLElement,
+    look: ActorLook,
+    dir: number,
+  ): PreviewHandle;
   assets: ShellAssets;
   /** Dirección del login que enseña la línea de estado. */
   loginEndpoint: string;

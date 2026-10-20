@@ -27,6 +27,13 @@ export {
   type TimerHandle,
 } from "./clock";
 export {
+  CLASS_IDS,
+  characterLook,
+  classGfx,
+  classOfGfx,
+  creationLook,
+} from "./data/classLook";
+export {
   MODERN_CLASSES,
   type ModernClass,
   modernClassById,

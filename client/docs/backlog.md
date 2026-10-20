@@ -197,6 +197,13 @@ línea aquí con contexto.
 - **Web del servidor** para «Crear una cuenta» y «¿Has olvidado la contraseña?»: hoy no hay URL ni API del puente para abrir el navegador (`ShellServices.web`, `openExternal`); los enlaces enseñan un aviso. Añadir la URL a la configuración y `shell.openExternal` al puente (C2) cuando exista la web.
 - **Capturas `world-host-loading` y `world-host-error`** (`apps/desktop/e2e/world-host.spec.ts-snapshots/*-win32.png`): el mundo ahora mide 1280×650 dentro de `GameLayout`; rehacerlas en Windows con `--update-snapshots`. La de `world-host-empty` se quitó: sin réplica la app abre el login.
 
+## Sprint 15: T7 (personajes, creación y borrado)
+
+- **Ilustraciones de clase** (pipeline): `assets-out/demonis/classes/<id>.webp` (y `<id>f.webp` para las chicas que tengan ilustración propia) desde `clips/artworks/breeds/slide/<clase><sexo>.swf` (sprite `illu`) y `demonis/images/personnage/portraits/` para las modernas (A §5). Mientras falten, los medallones enseñan la inicial sobre `--c-wood-600` y la tarjeta de clase va sin busto.
+- **Muñecos sin assets en esta máquina:** sin `assets-out/sprites` (ni el gfx 10 de reserva) la vista previa queda vacía. Con la pasada del sprint 08 se ven los muñecos teñidos; revisar entonces el encuadre (80 % del alto, pies a un 6 % del borde) contra las capturas de la maqueta.
+- **«Cambiar de servidor»** desconecta y vuelve al login: el game no tiene vuelta a la lista de servidores y la contraseña no se guarda (`safeStorage`, sprint 19). Con el sprint 19 se puede reconectar al login sin pedirla.
+- **Muestras de color de 21 unidades con 4 de separación** (la maqueta pide 22 y 5): con las medidas de la maqueta el botón de reinicio se sale de la tarjeta de 360.
+
 ## Hallazgos del sprint S00 del servidor (14-oct-2026, primer e2e contra servidor real)
 
 - **Ráfaga perdida tras `GD`+`GI`:** el servidor Kotlin responde con el `GDM` completo (4.834
