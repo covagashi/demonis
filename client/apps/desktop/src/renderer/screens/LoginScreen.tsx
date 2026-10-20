@@ -36,7 +36,9 @@ export type LoginView = "normal" | "connecting" | "error" | "queue" | "down";
 export function loginView(state: SessionState | null): LoginView {
   if (state === null) return "normal";
   if (state.phase === "queue") return "queue";
-  if (state.phase === "login") return "connecting";
+  // El error se enseña en cuanto llega el `AlE*`, sin esperar a que el login cierre el enlace.
+  if (state.phase === "login")
+    return state.account?.lastError ? "error" : "connecting";
   if (state.account?.lastError) return "error";
   // Sin respuesta del login antes de `HC`: el enlace se cierra por error sin datos de cuenta.
   const neverAnswered = (state.account?.servers.length ?? 0) === 0;

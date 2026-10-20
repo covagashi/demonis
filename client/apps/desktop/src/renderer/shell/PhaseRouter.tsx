@@ -52,8 +52,9 @@ export interface PhaseRouterProps {
 /** Renderiza la pantalla de la sesión activa. No conoce paquetes: solo la fase. */
 export function PhaseRouter({ world }: PhaseRouterProps): ReactElement {
   const screen = useActiveSession(screenFor);
+  const phase = useActiveSession((s) => s?.phase ?? "idle");
   return (
-    <div className="phase-router" data-screen={screen}>
+    <div className="phase-router" data-screen={screen} data-phase={phase}>
       {screen === "login" && <LoginScreen />}
       {screen === "queue" && <QueueScreen />}
       {screen === "nickname" && <NicknameScreen />}

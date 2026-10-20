@@ -2,7 +2,8 @@
  * Argumentos de línea de órdenes del `main` (ampliación de C2, sprint 03):
  * `--login-endpoint=<host:port>` (repetible; por defecto `127.0.0.1:1135`),
  * `--game-endpoint=<host:port>` (repetible; por defecto ninguno), `--replay=<ruta.jsonl>`,
- * `--replay-speed=<n>` (por defecto 1), `--assets=<dir>` (carpeta que sirve `dca://assets/`; sprint 12)
+ * `--replay-speed=<n>` (por defecto 1), `--replay-interactive` (sprint 15: la réplica no abre sola la
+ * sesión y espera a los envíos del cliente, para recorrer las pantallas previas), `--assets=<dir>` (carpeta que sirve `dca://assets/`; sprint 12)
  * y `--dc-user-data=<dir>` (tests). Los valores también se aceptan separados (`--replay <ruta>`).
  * Los argumentos desconocidos (los de Electron y Chromium) se ignoran.
  */
@@ -19,6 +20,8 @@ export interface ParsedArgs {
   gameEndpoints: HostPort[];
   replay: string | null;
   replaySpeed: number;
+  /** Réplica guiada por la interfaz: sin sesión automática y con la puerta del transporte. */
+  replayInteractive: boolean;
   assets: string | null;
   userData: string | null;
 }
@@ -117,6 +120,7 @@ export function parseArgs(rawArgv: readonly string[]): ParsedArgs {
   const gameEndpoints: HostPort[] = [];
   let replay: string | null = null;
   let replaySpeed = 1;
+  let replayInteractive = false;
   let assets: string | null = null;
   let userData: string | null = null;
 
@@ -145,6 +149,9 @@ export function parseArgs(rawArgv: readonly string[]): ParsedArgs {
         replaySpeed = speed;
         break;
       }
+      case "--replay-interactive":
+        replayInteractive = true;
+        break;
       case "--assets":
         assets = nonEmpty(flag, value);
         break;
@@ -164,6 +171,7 @@ export function parseArgs(rawArgv: readonly string[]): ParsedArgs {
     gameEndpoints,
     replay,
     replaySpeed,
+    replayInteractive,
     assets,
     userData,
   };

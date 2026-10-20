@@ -1,8 +1,8 @@
-EN CURSO
+PARCIAL
 
 # Sprint 15: sistema de diseño, shell y pantallas previas al juego
 
-Estado: **EN CURSO**. Hechas T1 a T7 (20-oct-2026); queda T8.
+Estado: **PARCIAL**. Hechas T1 a T8 el 20-oct-2026 y los cuatro criterios de aceptación pasan en Linux. Queda `PARCIAL` solo por lo que pide otra máquina: las capturas aprobadas son `-linux` (el sprint fija Windows) y, sin `assets-out` aquí, el carrusel, el arte de servidores, las ilustraciones de clase y los muñecos se ven en «sin assets». Falta también la revisión final de OPUS con las capturas.
 
 **Dependencias.** 03, 04, 12 y 13 están en `PARCIAL` solo por la comparación con el cliente Flash y
 por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario aceptó empezar así el
@@ -17,7 +17,7 @@ por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario acept
 | T5 núcleo de las pantallas previas | `s15_t5` (Sonnet 5.5) | worktree `worktree-agent-a198f708cd194b734` (`6a03cf9`), traído a `main` con cherry-pick | HECHO |
 | T6 shell, login, cola, apodo y servidores | orquestador (Opus 5.5) | `main`, `client: sprint-15: T6 shell, login, cola, apodo y servidores` | HECHO (capturas en modo réplica con T8) |
 | T7 personajes, creación y borrado | orquestador (Opus 5.5) | `main`, `client: sprint-15: T7 personajes, creación y borrado con vista previa` | HECHO (capturas en modo réplica con T8) |
-| T8 escenario de réplica y e2e | | | pendiente |
+| T8 escenario de réplica y e2e | orquestador (Opus 5.5) | `main`, `client: sprint-15: T8 escenario de réplica, capturas y e2e` | HECHO (capturas `-linux`) |
 
 ## T1: tokens, escala, base y comprobador de tokens
 
@@ -464,12 +464,81 @@ check-tokens: 25 módulos CSS sin colores ni px/rem literales
       Tests  888 passed (888)
 ```
 
+## T8: escenario de réplica y e2e de la app
+
+1. **Grabación** con el bot contra el Docker: `pnpm bot enter --account dctest1 --character Dcuno
+   --record fixtures/scenarios/ui-pregame.jsonl` (97 líneas, de `HC` a la llegada al mapa 10298; la
+   contraseña ya sale como `#1<REDACTED>`, C9).
+2. **Variantes derivadas a mano** (`fixtures/scenarios/`), con su origen:
+   - `ui-pregame-badpass.jsonl`: las 5 primeras líneas de `ui-pregame` (`HC`, versión, cuenta, `#1` y
+     `Af`) y después `AlEf` en lugar de `Af0|0|0|1|-1` (en `t` = 30).
+   - `ui-pregame-empty.jsonl`: `ui-pregame` hasta `AV0` (línea 22) y `ALK86400000|0` en lugar de la
+     `ALK` de Dcuno (línea 23); sin `AS`.
+   - `ui-pregame-create-error.jsonl`: `ui-pregame-empty` más un `out` `AAAeren|8|0|-1|-1|-1` y un `in`
+     `AAEa` (`SocketManager.java:180-187`).
+3. **Modo réplica interactivo** (`--replay-interactive`, `apps/desktop/src/main/args.ts` e `index.ts`):
+   el modo réplica de antes lleva la sesión sola al mundo si el escenario elige personaje, así que no
+   deja ver las pantallas previas. Con la bandera, el renderer abre su sesión `h1` en el login y el
+   `ReplayTransport` usa su puerta (`gate`): tras cada `out` grabado espera a que la interfaz mande lo
+   mismo. Test `args: --replay-interactive turns on the UI-driven replay`.
+4. **`apps/desktop/e2e/visual/preGame.spec.ts`**: nueve capturas a 1280×800 (`maxDiffPixelRatio`
+   0,002, animaciones paradas, sin cursor, almacén en una carpeta temporal con `--dc-user-data`):
+   `pregame-login-normal`, `-login-loading` (réplica a velocidad 0,0001: el `HC` no llega),
+   `-login-error`, `-servers`, `-characters`, `-delete-dialog`, `-characters-empty`, `-create` y
+   `-create-error`. Para que sean estables: el carrusel ya no avanza si no hay ilustraciones, el
+   test insiste hasta que la ventana mide 1280×800 (el gestor de ventanas la dejó una vez en 1280×763)
+   y el login enseña el error en cuanto llega el `AlE*` (la réplica no cierra el enlace como el
+   servidor). Pasadas tres veces seguidas sin cambios.
+5. **`apps/desktop/e2e/sprint15.spec.ts`** contra el Docker: cuenta y contraseña de `dctest1` en el
+   login, Pippop preseleccionado, «Jugar», doble clic en Dcuno y `data-phase="world"` en el shell
+   (`PhaseRouter` publica ahora `data-phase`). Después cierra la app y devuelve a Dcuno a su sitio con
+   `resetCharacter()` del bot.
+6. **`pnpm test:ui -- <filtro>`** no filtraba (Playwright ignora lo que va tras `--`, que pnpm reenvía;
+   ya pasaba antes del sprint). La raíz llama ahora a `apps/desktop/scripts/test-ui.mjs`: catálogo de
+   `@dc/ui`, build de Electron y Playwright con el filtro.
+
+Las capturas están en `apps/desktop/e2e/visual/preGame.spec.ts-snapshots/` (ruta por defecto de
+Playwright, no `e2e/visual/__screenshots__/` como dice el sprint: un `snapshotPathTemplate` propio
+movería también las de `world-host`).
+
+```
+$ pnpm test:ui -- sprint15
+  51 passed (7.4s)                                   # catálogo de @dc/ui
+  ✓ [ui] › e2e/sprint15.spec.ts › sprint15 login to world (2.0s)
+  1 passed (2.4s)
+
+$ pnpm test:ui -- preGame
+  51 passed (7.4s)
+  ✓ preGame: login normal, loading and error (4.3s)
+  ✓ preGame: servers, characters and delete dialog (3.3s)
+  ✓ preGame: empty account, creation and AAEa (3.7s)
+  3 passed (11.7s)
+
+$ pnpm --filter @dc/ui test:visual
+  51 passed
+
+$ pnpm check
+check-tokens: 25 módulos CSS sin colores ni px/rem literales
+ Test Files  148 passed (148)
+      Tests  889 passed (889)
+```
+
+Sin filtro, `pnpm test:ui` da 16 passed y 5 failed en esta máquina: los cinco necesitan
+`assets-out` (`world-host` de los mapas 7411 y de actores, y los tres `world-perf`) y fallan en
+`requireAssets`. Los casos `loading` y `error` de `world-host` pasan su lógica pero no tienen captura
+`-linux` (solo `-win32`, que hay que rehacer en Windows: el mundo mide ahora 1280×650).
+
+Electron 44.4.5 (Chromium de Electron) en Linux (Bazzite, Wayland) para las capturas de
+`preGame`; Chrome Headless Shell 153.0.8010.12 para las del catálogo.
+
 ## Pendiente
 
-- T8 (escenario de réplica, capturas `pregame-*` y e2e).
-- Capturas `world-host-loading` y `world-host-error` en Windows (el mundo mide ahora 1280×650).
-- Regrabar `fixtures/golden/account/create-ok.jsonl` con el bot contra el Docker (T8): hoy está
-  construido a mano.
-- Capturas del catálogo en Windows (`*-win32.png`) cuando se trabaje allí.
-- Comparación con el Flash de las dependencias 03, 04, 12 y 13 (siguen en `PARCIAL` por eso; no afecta
-  a T1 a T5).
+- Revisión final de OPUS con las capturas aprobadas (sprint, cabecera «Revisión»).
+- Capturas en Windows (`*-win32.png`) del catálogo (`packages/ui/visual/__screenshots__/`), de
+  `preGame` y de `world-host-loading` y `world-host-error` (el mundo mide ahora 1280×650).
+- Pasada del pipeline con `assets-out` para ver el carrusel, el arte de servidores, las ilustraciones
+  de clase y los muñecos teñidos (backlog, sprint 15 T6 y T7), y comparar entonces con las maquetas.
+- `fixtures/golden/account/create-ok.jsonl` sigue construido a mano: el bot no tiene orden de crear
+  personaje. Se grabó crear y borrar con la app real (T7), pero la app no graba; queda para cuando el
+  bot sepa crear (`AA`) o el oráculo grabe la app.
+- Comparación con el Flash de las dependencias 03, 04, 12 y 13 (siguen en `PARCIAL` por eso).

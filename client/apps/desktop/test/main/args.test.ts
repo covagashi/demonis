@@ -29,6 +29,7 @@ describe("args", () => {
       ],
       replay: "fixtures/golden/login/ok.jsonl",
       replaySpeed: 2.5,
+      replayInteractive: false,
       assets: "C:\\assets",
       userData: "C:\\tmp\\dc",
     });
@@ -40,9 +41,20 @@ describe("args", () => {
       gameEndpoints: [],
       replay: null,
       replaySpeed: 1,
+      replayInteractive: false,
       assets: null,
       userData: null,
     });
+  });
+
+  it("args: --replay-interactive turns on the UI-driven replay", () => {
+    const parsed = parseArgs([
+      "--replay",
+      "fixtures/scenarios/ui-pregame.jsonl",
+      "--replay-interactive",
+    ]);
+    expect(parsed.replay).toBe("fixtures/scenarios/ui-pregame.jsonl");
+    expect(parsed.replayInteractive).toBe(true);
   });
 
   it("args accept values separated by a space", () => {

@@ -33,16 +33,16 @@ export function LoginCarousel({
     [count],
   );
 
+  const empty = count === 0 || broken.size === count;
+  // Sin ilustraciones que enseñar («sin assets») no hay nada que pasar.
   useEffect(() => {
-    if (paused || count < 2 || prefersReducedMotion()) return;
+    if (paused || empty || count < 2 || prefersReducedMotion()) return;
     const timer = setInterval(
       () => setCurrent((c) => (c + 1) % count),
       SLIDE_MS,
     );
     return () => clearInterval(timer);
-  }, [paused, count]);
-
-  const empty = count === 0 || broken.size === count;
+  }, [paused, empty, count]);
   return (
     <section
       className={styles.art}

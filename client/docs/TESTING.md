@@ -60,6 +60,13 @@ sesión en el renderer y la lleva al mundo sin pantallas de login; uno de solo l
 biblioteca de tiles). Escenarios de un mapa de `fixtures/maps/`:
 `pnpm exec tsx tools/bot/scripts/make-map-scenario.ts <mapa> --bg <fondo> --gdf <celda;frame;interactivo> [--animated <n>]`.
 
+Réplica interactiva (sprint 15, T8): con `--replay-interactive` la app no abre sola la sesión del
+escenario; arranca en el login (sesión `h1`) y la réplica avanza cuando la interfaz manda lo mismo
+que se grabó (puerta del transporte, plazo de 5 s). Así `apps/desktop/e2e/visual/preGame.spec.ts`
+recorre login, servidores, personajes, borrado y creación con `fixtures/scenarios/ui-pregame*.jsonl`
+sin servidor. `pnpm test:ui -- <filtro>` pasa el filtro a Playwright (por ejemplo `-- sprint15`, el
+login real contra el Docker, o `-- preGame`, las capturas de las pantallas previas).
+
 Comparación visual de los mapas con el cliente Flash (sprint 12, T8):
 `pnpm --filter @dc/world-review compare`, con las capturas de `docs/visual-capture.md` en
 `fixtures/visual/flash/maps/` y lo esperado en `fixtures/visual/known-diffs.json`.

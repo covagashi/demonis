@@ -186,13 +186,16 @@ function createWindow(): void {
   let query = "";
   if (args.replay !== null) {
     const records = loadReplay(args.replay);
+    // Interactiva (sprint 15): el renderer abre su sesión `h1` en el login y la réplica avanza
+    // cuando el cliente envía lo mismo que el escenario (puerta del transporte).
     query = rendererQuery({
-      replay: replayInfo(records),
+      replay: args.replayInteractive ? null : replayInfo(records),
       perf: process.env.DC_PERF === "1",
     });
     backend = createReplayTransport(records, {
       clock: systemClock,
       speed: args.replaySpeed,
+      gate: args.replayInteractive,
     });
     policy = createOpenPolicy();
   } else {

@@ -15,7 +15,7 @@
     "test:e2e": "vitest run --project e2e --passWithNoTests",
     "test:golden": "vitest run --project protocol-golden --project transport-golden",
     "test:pipeline": "vitest run --project pipeline-rc",
-    "test:ui": "pnpm --filter @dc/ui test:visual && pnpm --filter @dc/desktop test:ui",
+    "test:ui": "node apps/desktop/scripts/test-ui.mjs",
     "dev": "pnpm --filter @dc/desktop dev",
     "pipeline": "pnpm --filter @dc/pipeline start",
     "db:test-accounts": "tsx tools/bot/scripts/db-apply.ts tools/bot/sql/test-accounts.sql",

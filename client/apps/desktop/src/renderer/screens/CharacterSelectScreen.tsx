@@ -184,7 +184,10 @@ export function CharacterSelectScreen(): ReactElement {
     >
       <div className={styles.top}>
         <div className={styles.server}>
-          <ServerBadge src={services.assets.serverArt(serverId)} name={serverName} />
+          <ServerBadge
+            src={services.assets.serverArt(serverId)}
+            name={serverName}
+          />
           <b>{serverName}</b>
           <span>{t("characters.server")}</span>
         </div>
