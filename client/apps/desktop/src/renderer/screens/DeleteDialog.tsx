@@ -53,7 +53,7 @@ export function DeleteDialog({
   }, [account?.lastDeleteError]);
 
   const confirm = (): void => {
-    if (needsAnswer && answer.trim() === "") return;
+    if (sending || (needsAnswer && answer.trim() === "")) return;
     setSending(true);
     setAttempted(true);
     send({
@@ -80,6 +80,7 @@ export function DeleteDialog({
       onCancel={onClose}
       onConfirm={confirm}
     >
+      {failed && !needsAnswer && <ErrorBand>{t("delete.wrong")}</ErrorBand>}
       {needsAnswer && (
         <div className={styles.secret}>
           {failed && <ErrorBand>{t("delete.wrong")}</ErrorBand>}

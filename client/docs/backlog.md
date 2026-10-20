@@ -204,6 +204,15 @@ línea aquí con contexto.
 - **«Cambiar de servidor»** desconecta y vuelve al login: el game no tiene vuelta a la lista de servidores y la contraseña no se guarda (`safeStorage`, sprint 19). Con el sprint 19 se puede reconectar al login sin pedirla.
 - **Muestras de color de 21 unidades con 4 de separación** (la maqueta pide 22 y 5): con las medidas de la maqueta el botón de reinicio se sale de la tarjeta de 360.
 
+## Sprint 15: revisión final (mejoras opcionales, `s15_final`)
+
+- `ServerSelectScreen`: «Jugar» sin estado de envío (un doble clic manda dos `AX`) y las cartas apagadas o llenas se pueden seleccionar aunque no dejen entrar (el sprint dice «no se puede elegir»).
+- `selectServerList` ordena por el nombre del lang («Demonis») y la marca renombra después a «Pippop»: el orden puede no ser alfabético con la marca.
+- Creación: `ArrowUp`/`ArrowDown` suman ±5 en la lista plana de 19 clases y no siguen las columnas al pasar de un grupo a otro.
+- Retrato de clase femenino: la app pide `demonis/classes/<id>f.webp`; alinear con lo que produzca el pipeline (el sprint dice `<id>.webp`).
+- `WindowManager`: un `savePosition` antes de que termine la lectura de `ui.layout` sobrescribe las posiciones guardadas de otras ventanas.
+- Login: «servidor caído» se decide por «sin lista de servidores» y no por «antes de `HC`»; un cierre por error entre `HC` y `AH` también se ve como caído.
+
 ## Hallazgos del sprint S00 del servidor (14-oct-2026, primer e2e contra servidor real)
 
 - **Ráfaga perdida tras `GD`+`GI`:** el servidor Kotlin responde con el `GDM` completo (4.834

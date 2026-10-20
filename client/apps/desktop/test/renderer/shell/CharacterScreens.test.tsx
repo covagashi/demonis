@@ -133,7 +133,11 @@ describe("CharacterCreateScreen", () => {
     );
     return source;
   };
-  const create = () => screen.getByRole("button", { name: "Crear" });
+  // Por el texto: en `loading` el indicador cambia el nombre accesible del botón.
+  const create = () =>
+    screen
+      .getByText("Crear", { selector: "button span" })
+      .closest("button") as HTMLElement;
   const name = () => screen.getByLabelText("Nombre del personaje");
 
   it("CharacterCreateScreen: validate disabled while name invalid", async () => {
@@ -191,5 +195,23 @@ describe("CharacterCreateScreen", () => {
       source.set(charPick({ randomName: "Bouftou", lastCreateError: "a" })),
     );
     expect(screen.getByText("Nombre ya usado o no válido.")).toBeTruthy();
+  });
+
+  it("CharacterCreateScreen: the same server error twice is shown twice", async () => {
+    const source = await open();
+    fireEvent.change(name(), { target: { value: "Aeren" } });
+    fireEvent.click(create());
+    // La intención borra el error anterior y llega `AAEa`.
+    await act(async () => source.set(charPick({ lastCreateError: null })));
+    await act(async () => source.set(charPick({ lastCreateError: "a" })));
+    expect(screen.getByText("Nombre ya usado o no válido.")).toBeTruthy();
+    fireEvent.change(name(), { target: { value: "Bouftou" } });
+    expect(screen.queryByText("Nombre ya usado o no válido.")).toBeNull();
+    fireEvent.click(create());
+    expect(create().getAttribute("aria-busy")).toBe("true");
+    await act(async () => source.set(charPick({ lastCreateError: null })));
+    await act(async () => source.set(charPick({ lastCreateError: "a" })));
+    expect(screen.getByText("Nombre ya usado o no válido.")).toBeTruthy();
+    expect(create().getAttribute("aria-busy")).toBeNull();
   });
 });

@@ -166,6 +166,8 @@ export function CharacterCreateScreen({
     setTouched(true);
     if (!check.ok || sending) return;
     setServerError(null);
+    // La intención borra el error anterior: el mismo código vuelve a contar como nuevo.
+    startError.current = null;
     const result = send({
       type: "createCharacter",
       name,

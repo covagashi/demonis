@@ -12,7 +12,12 @@ import {
 } from "../src/preview/actorPreview";
 import { fakeSprites, look } from "./actorFixtures";
 
-function fakeApp(): PreviewApp & { renders: number; destroyed: boolean } {
+function fakeApp(): PreviewApp & {
+  renders: number;
+  destroyed: boolean;
+  destroys: number;
+  sizes: [number, number][];
+} {
   const stage = new Container();
   const canvas = { style: {} } as HTMLCanvasElement;
   return {
@@ -20,12 +25,19 @@ function fakeApp(): PreviewApp & { renders: number; destroyed: boolean } {
     canvas,
     renders: 0,
     destroyed: false,
+    destroys: 0,
+    sizes: [],
     init: async () => {},
     render() {
       this.renders++;
     },
-    resize: () => {},
+    resize(w, h) {
+      this.sizes.push([w, h]);
+    },
     destroy() {
+      this.destroys++;
+      // Como Pixi 8.21: la segunda llamada lanza.
+      if (this.destroyed) throw new TypeError("destroyed twice");
       this.destroyed = true;
     },
   };
@@ -80,6 +92,46 @@ describe("actorPreview", () => {
     });
     await expect(preview.ready).resolves.toBeUndefined();
     expect(preview.placeholder).toBe(true);
+    preview.destroy();
+  });
+
+  it("actorPreview: destroy before init ends destroys the application once", async () => {
+    const app = fakeApp();
+    let finish: () => void = () => {};
+    app.init = () =>
+      new Promise<void>((r) => {
+        finish = r;
+      });
+    const warnings: string[] = [];
+    const preview = mountActorPreview(parent(), look(), {
+      sprites: fakeSprites(),
+      createApp: () => app,
+      warn: (m) => warnings.push(m),
+    });
+    preview.destroy();
+    finish();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(app.destroys).toBe(1);
+    expect(warnings).toEqual([]);
+  });
+
+  it("actorPreview: follows the size of its slot", async () => {
+    const app = fakeApp();
+    const slot = { clientWidth: 470, clientHeight: 470, appendChild: vi.fn() };
+    const preview = mountActorPreview(slot as unknown as HTMLElement, look(), {
+      sprites: fakeSprites(),
+      createApp: () => app,
+      warn: () => {},
+    });
+    await preview.ready;
+    const holder = app.stage.children[0] as Container;
+    const small = holder.scale.x;
+    // La escala de la interfaz sube a 1,35: el hueco mide 635 y el actor crece con él.
+    slot.clientWidth = 635;
+    slot.clientHeight = 635;
+    preview.setDirection(2);
+    expect(app.sizes.at(-1)).toEqual([635, 635]);
+    expect(holder.scale.x).toBeCloseTo((small * 635) / 470, 5);
     preview.destroy();
   });
 });

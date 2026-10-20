@@ -112,12 +112,34 @@ export function mountActorPreview(
     );
   };
 
+  // Tamaño del búfer: sigue al hueco (cambia con `--ui-scale`) antes de colocar el actor.
+  let rendered: [number, number] | null = null;
   const draw = (): void => {
-    if (destroyed || view === null) return;
+    if (destroyed || view === null || rendered === null) return;
+    const [w, h] = size();
+    if (w !== rendered[0] || h !== rendered[1]) {
+      app.resize(w, h);
+      rendered = [w, h];
+    }
     view.tick(0);
     place();
     app.render();
   };
+
+  // `Application.destroy` de Pixi lanza si se llama dos veces: una sola, pase lo que pase.
+  let appDestroyed = false;
+  const destroyApp = (): void => {
+    if (appDestroyed) return;
+    appDestroyed = true;
+    try {
+      app.destroy();
+    } catch (error) {
+      warn(
+        `world: fallo al liberar la vista previa: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  };
+  let observer: ResizeObserver | null = null;
 
   const build = (): void => {
     const mine = ++generation;
@@ -146,10 +168,16 @@ export function mountActorPreview(
     });
   };
 
-  const started = app.init(...size()).then(() => {
+  const initial = size();
+  const started = app.init(...initial).then(() => {
     if (destroyed) {
-      app.destroy();
+      destroyApp();
       return;
+    }
+    rendered = initial;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(() => draw());
+      observer.observe(parent);
     }
     app.canvas.style.display = "block";
     app.canvas.style.width = "100%";
@@ -186,7 +214,8 @@ export function mountActorPreview(
       destroyed = true;
       view?.destroy();
       view = null;
-      void started.then(() => app.destroy());
+      observer?.disconnect();
+      void started.then(destroyApp, destroyApp);
     },
     get ready() {
       return ready;

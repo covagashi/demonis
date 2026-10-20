@@ -2,7 +2,7 @@ PARCIAL
 
 # Sprint 15: sistema de diseño, shell y pantallas previas al juego
 
-Estado: **PARCIAL**. Hechas T1 a T8 el 20-oct-2026 y los cuatro criterios de aceptación pasan en Linux. Queda `PARCIAL` solo por lo que pide otra máquina: las capturas aprobadas son `-linux` (el sprint fija Windows) y, sin `assets-out` aquí, el carrusel, el arte de servidores, las ilustraciones de clase y los muñecos se ven en «sin assets». Falta también la revisión final de OPUS con las capturas.
+Estado: **PARCIAL**. Hechas T1 a T8 el 20-oct-2026 y los cuatro criterios de aceptación pasan en Linux. Queda `PARCIAL` solo por lo que pide otra máquina: las capturas aprobadas son `-linux` (el sprint fija Windows) y, sin `assets-out` aquí, el carrusel, el arte de servidores, las ilustraciones de clase y los muñecos se ven en «sin assets».
 
 **Dependencias.** 03, 04, 12 y 13 están en `PARCIAL` solo por la comparación con el cliente Flash y
 por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario aceptó empezar así el
@@ -531,9 +531,30 @@ Sin filtro, `pnpm test:ui` da 16 passed y 5 failed en esta máquina: los cinco n
 Electron 44.4.5 (Chromium de Electron) en Linux (Bazzite, Wayland) para las capturas de
 `preGame`; Chrome Headless Shell 153.0.8010.12 para las del catálogo.
 
+## Revisión final (`s15_final`, Opus 5.5)
+
+Ronda 1, sobre todo el diff del sprint: los 48 tests nombrados existen con su nombre exacto y prueban
+lo que dicen; `validateCharacterName`, `classGfx` y el umbral de nivel 20 coinciden con el Java.
+Tres hallazgos de corrección, corregidos con test en rojo antes:
+
+1. Creación: un error del servidor igual al anterior (dos `AAEa` seguidos) no se enseñaba y «Crear» se
+   quedaba cargando. `submit` reinicia el error de referencia. Test
+   `CharacterCreateScreen: the same server error twice is shown twice`
+   (rojo: `Unable to find an element with the text: Nombre ya usado o no válido.`).
+2. Vista previa: destruirla antes de que acabe `init` llamaba dos veces a `Application.destroy`, que
+   en Pixi 8.21 lanza (pasa siempre con `StrictMode` en desarrollo). `destroyApp` idempotente. Test
+   `actorPreview: destroy before init ends destroys the application once` (rojo: `expected 2 to be 1`).
+3. Vista previa: el búfer no seguía al hueco al cambiar `--ui-scale` (actor desplazado y cortado al
+   maximizar). `draw()` redimensiona y un `ResizeObserver` vuelve a dibujar. Test
+   `actorPreview: follows the size of its slot` (rojo: `expected undefined to deeply equal [ 635, 635 ]`).
+
+Además, `DeleteDialog` no reenvía con `Enter` durante el envío y enseña la banda de `ADE` también por
+debajo del nivel 20. Las demás mejoras opcionales van al backlog («Sprint 15: revisión final»).
+Ronda 2: los tres quedan resueltos, sin fallos nuevos. `pnpm check` con 892 tests y
+`pnpm test:ui -- preGame` en verde.
+
 ## Pendiente
 
-- Revisión final de OPUS con las capturas aprobadas (sprint, cabecera «Revisión»).
 - Capturas en Windows (`*-win32.png`) del catálogo (`packages/ui/visual/__screenshots__/`), de
   `preGame` y de `world-host-loading` y `world-host-error` (el mundo mide ahora 1280×650).
 - Pasada del pipeline con `assets-out` para ver el carrusel, el arte de servidores, las ilustraciones
