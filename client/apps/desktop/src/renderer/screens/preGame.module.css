@@ -1,0 +1,189 @@
+/*
+ * Piezas comunes de las pantallas previas al juego (maqueta: .btn, .card, .lg-band, .turn).
+ * Los selectores dobles (.x.x) ganan a los estilos base de Button de @dc/ui sin !important.
+ */
+
+/* Botón secundario en pastilla del pie: 50 de alto, borde de 3 en madera. */
+.secondary.secondary {
+  height: calc(50 * var(--u));
+  padding: 0 calc(30 * var(--u));
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-pill);
+  background: var(--c-parch-400);
+  box-shadow:
+    inset 0 calc(-4 * var(--u)) 0 var(--c-shade-15),
+    inset 0 calc(3 * var(--u)) 0 var(--c-light-35),
+    0 calc(3 * var(--u)) 0 var(--c-shade-20);
+  font-size: calc(17 * var(--u));
+  color: var(--c-text);
+}
+
+/* Botón principal grande: degradado naranja, texto blanco de 21, 58 de alto. */
+.primary.primary {
+  height: calc(58 * var(--u));
+  padding: 0 calc(54 * var(--u));
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(var(--c-accent-soft), var(--c-accent-gold));
+  box-shadow:
+    inset 0 calc(-4 * var(--u)) 0 var(--c-shade-15),
+    inset 0 calc(3 * var(--u)) 0 var(--c-light-35),
+    0 calc(3 * var(--u)) 0 var(--c-shade-20);
+  font-size: calc(21 * var(--u));
+  color: var(--c-white);
+  text-shadow: 0 var(--bw-1) 0 var(--c-shade-30);
+}
+
+.primary.primary[aria-disabled="true"]:not([aria-busy="true"]) {
+  opacity: 1;
+  background: var(--c-parch-400);
+  box-shadow: inset 0 calc(-4 * var(--u)) 0 var(--c-shade-15);
+  color: var(--c-text-muted);
+  text-shadow: none;
+}
+
+/* Botón de borrar del pie (T7). */
+.danger.danger {
+  height: calc(50 * var(--u));
+  padding: 0 calc(30 * var(--u));
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-pill);
+  font-size: calc(17 * var(--u));
+}
+
+.card {
+  position: relative;
+  padding: calc(14 * var(--u)) var(--space-4);
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-l);
+}
+
+.cardTitle {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+/* Banda de error dentro de una tarjeta (maqueta .lg-band). */
+.band {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(10 * var(--u));
+  padding: calc(10 * var(--u)) var(--space-3);
+  border-radius: calc(10 * var(--u));
+  background: var(--c-danger);
+  box-shadow: inset 0 calc(-3 * var(--u)) 0 var(--c-shade-20);
+  font-size: calc(13 * var(--u));
+  font-weight: var(--fw-bold);
+  line-height: 1.4;
+  color: var(--c-text-inverse);
+}
+
+.band svg {
+  flex: none;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  margin-top: var(--bw-1);
+}
+
+.band circle {
+  fill: var(--c-light-15);
+}
+
+.band path {
+  stroke: var(--c-white);
+  stroke-linecap: round;
+  stroke-width: 2.6;
+}
+
+/* Flecha redonda (carrusel del login, giro del muñeco en la creación). */
+.turn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(46 * var(--u));
+  height: calc(46 * var(--u));
+  padding: 0;
+  border: var(--bw-3) solid var(--c-wood-500);
+  border-radius: 50%;
+  background: var(--c-parch-100);
+  box-shadow:
+    inset 0 calc(-3 * var(--u)) 0 var(--c-shade-15),
+    0 var(--bw-2) 0 var(--c-shade-20);
+  font-size: calc(26 * var(--u));
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  color: var(--c-wood-600);
+  cursor: pointer;
+}
+
+.turn:hover {
+  border-color: var(--c-wood-600);
+}
+
+.turn:active {
+  transform: translateY(var(--bw-2));
+}
+
+/* Pie de las pantallas (maqueta .sv-foot). */
+.foot {
+  position: absolute;
+  right: calc(22 * var(--u));
+  bottom: calc(20 * var(--u));
+  left: calc(22 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: calc(62 * var(--u));
+}
+
+.hint {
+  flex: 1;
+  font-size: var(--fs-s);
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+/* Aviso central pasajero (maqueta .toast). */
+.toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: var(--z-toast);
+  padding: calc(18 * var(--u)) calc(28 * var(--u));
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: calc(14 * var(--u));
+  box-shadow: var(--shadow-window);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.toast b {
+  display: block;
+  font-size: var(--fs-xl);
+  color: var(--c-wood-600);
+}
+
+.toast span {
+  font-size: calc(13 * var(--u));
+  color: var(--c-text-muted);
+}
+
+.spinner {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  border: var(--bw-3) solid var(--c-light-55);
+  border-top-color: var(--c-white);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

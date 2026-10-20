@@ -1,0 +1,27 @@
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.center b {
+  font-size: var(--fs-xl);
+  color: var(--c-wood-600);
+}
+
+.center span {
+  font-size: calc(13 * var(--u));
+  color: var(--c-text-muted);
+}
+
+.spinner.spinner {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border-color: var(--c-parch-300);
+  border-top-color: var(--c-accent);
+}

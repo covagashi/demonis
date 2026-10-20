@@ -71,3 +71,9 @@ export {
   startUiScale,
   useUiScale,
 } from "./scale";
+export type { SessionSource } from "./session";
+export {
+  SessionProvider,
+  useActiveSession,
+  useActiveSessionDo,
+} from "./session";

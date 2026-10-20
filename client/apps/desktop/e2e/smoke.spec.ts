@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 
 import { _electron as electron, expect, test } from "@playwright/test";
 
-test("desktop window shows Demonis", async () => {
+test("desktop window shows the login screen", async () => {
   const appDir = resolve(dirname(test.info().file), "..");
   const require = createRequire(resolve(appDir, "package.json"));
   const electronExecutable = require("electron") as string;
@@ -20,9 +20,11 @@ test("desktop window shows Demonis", async () => {
   });
   const page = await app.firstWindow();
 
-  await expect(page.getByRole("heading", { name: "Demonis" })).toBeVisible();
+  // Sprint 15: la app arranca en el inicio de sesión de Pippop con la versión bajo la ventana.
+  await expect(page.getByRole("heading", { name: "Conexión" })).toBeVisible();
   const version = await page.evaluate(() => window.dc?.version);
   expect(version).toBe(pkg.version);
+  await expect(page.getByText(`Versión ${pkg.version}`)).toBeVisible();
 
   await app.close();
 });

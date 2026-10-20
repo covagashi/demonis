@@ -1,0 +1,52 @@
+import {
+  ContextMenuProvider,
+  SessionProvider,
+  type SessionSource,
+  startUiScale,
+  WindowManager,
+} from "@dc/ui";
+import { type ReactElement, type ReactNode, useEffect } from "react";
+
+import styles from "./AppShell.module.css";
+import { PhaseRouter } from "./PhaseRouter";
+import { ShellProvider, type ShellServices } from "./ShellContext";
+
+export interface AppShellProps {
+  source: SessionSource;
+  services: ShellServices;
+  /** Hueco del mundo en `GameLayout`. */
+  world: ReactNode;
+  /** Escala fija (tests y capturas); sin ella se calcula con la ventana. */
+  fixedScale?: boolean;
+}
+
+/**
+ * Raíz de la app (sprint 15 T6): escala `--ui-scale`, lienzo lógico de 1280×800 centrado, gestor
+ * de ventanas, menú contextual y la pantalla de la fase de la sesión activa.
+ */
+export function AppShell({
+  source,
+  services,
+  world,
+  fixedScale = false,
+}: AppShellProps): ReactElement {
+  useEffect(
+    () => (fixedScale ? undefined : startUiScale(window)),
+    [fixedScale],
+  );
+  return (
+    <ShellProvider value={services}>
+      <SessionProvider source={source}>
+        <WindowManager>
+          <ContextMenuProvider>
+            <div className={styles.viewport}>
+              <div className={styles.stage} data-stage="">
+                <PhaseRouter world={world} />
+              </div>
+            </div>
+          </ContextMenuProvider>
+        </WindowManager>
+      </SessionProvider>
+    </ShellProvider>
+  );
+}

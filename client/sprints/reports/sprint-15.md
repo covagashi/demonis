@@ -2,7 +2,7 @@ EN CURSO
 
 # Sprint 15: sistema de diseño, shell y pantallas previas al juego
 
-Estado: **EN CURSO**. Esta pasada (20-oct-2026) cubre T1 a T5; T6, T7 y T8 quedan para la siguiente.
+Estado: **EN CURSO**. Hechas T1 a T6 (20-oct-2026); quedan T7 y T8.
 
 **Dependencias.** 03, 04, 12 y 13 están en `PARCIAL` solo por la comparación con el cliente Flash y
 por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario aceptó empezar así el
@@ -15,7 +15,7 @@ por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario acept
 | T3 ventanas, menús, listas y huecos | orquestador (Opus 5.5) | `main`, `client: sprint-15: T3 ventanas, menús, listas y huecos de objeto` | HECHO (capturas en T4) |
 | T4 catálogo Ladle y capturas | orquestador (Opus 5.5) | `main`, `client: sprint-15: T4 catálogo Ladle y capturas del catálogo` | HECHO |
 | T5 núcleo de las pantallas previas | `s15_t5` (Sonnet 5.5) | worktree `worktree-agent-a198f708cd194b734` (`6a03cf9`), traído a `main` con cherry-pick | HECHO |
-| T6 shell, login, cola, apodo y servidores | | | pendiente |
+| T6 shell, login, cola, apodo y servidores | orquestador (Opus 5.5) | `main`, `client: sprint-15: T6 shell, login, cola, apodo y servidores` | HECHO (capturas en modo réplica con T8) |
 | T7 personajes, creación y borrado | | | pendiente |
 | T8 escenario de réplica y e2e | | | pendiente |
 
@@ -274,10 +274,113 @@ capturas aprobadas son `*-linux.png`, hechas con Chrome Headless Shell 153.0.801
 `playwright install`). En Windows hará falta generar las `*-win32.png` con `--update-snapshots` y
 revisarlas.
 
+## T6: shell, login, cola, apodo y servidores
+
+**Shell** (`apps/desktop/src/renderer/shell/`): `AppShell` arranca `startUiScale`, centra el lienzo
+de 1280×800 y monta `ShellProvider`, `SessionProvider` (C8), `WindowManager` y
+`ContextMenuProvider`. `PhaseRouter` elige la pantalla con `screenFor(state)`: `idle`, `login` y
+`closed` al login (en `login`, conectando), `needsNickname` al apodo, `queue` a la cola,
+`serverPick` a servidores, `charPick` a personajes, `entering` a la carga o, si ya llegó el mapa, al
+juego, y `world` al juego. `GameLayout` deja el mundo de 1280×650, la banda `hud-bottom` de 1280×150 y
+las zonas `hud-left` y `hud-right` en una capa que no captura clics. `main.tsx` crea la sesión `h1`
+en `idle` (el puente solo admite `h1` a `h8`) salvo en modo réplica, carga además las familias de
+lang `servers` y `classes`, y monta `AppShell` con `ActiveWorld` (el `WorldHost` de la sesión
+activa). `App.tsx` desaparece.
+
+**Pantallas** (`apps/desktop/src/renderer/screens/`), sobre `PreGameFrame` (fondo con la rueda dentada
+de 12 dientes que gira en 240 s, ventana, pestaña y versión) y `preGame.module.css` (botones en
+pastilla, tarjeta, banda de error, flecha redonda, aviso):
+
+- `LoginScreen`: carrusel de 760 (flechas, puntos, paso cada 6,5 s que se para con el ratón y con
+  movimiento reducido; una ilustración que no carga se salta), logo «Pippop», tarjeta «Conéctate» con
+  los campos grandes, «Recordar la cuenta» (solo el nombre en `settings`), «Conectar» de ancho
+  completo, enlaces y línea de estado. Estados: normal, conectando, error y cuenta baneada (texto de
+  `selectLoginError`, foco a la contraseña con el texto seleccionado; escribir quita la banda), cola
+  (posición grande, barra de progreso contra la posición más alta vista y «Cancelar», que manda
+  `disconnect`), servidor caído (sesión cerrada por error del enlace de login sin datos de cuenta:
+  banda, punto rojo y «Reintentar») y deshabilitado. `Enter` envía.
+- `QueueScreen` es el login en estado cola. `NicknameScreen` enseña solo los errores que llegan tras
+  enviar (el `AlEr` que abre la pantalla no cuenta).
+- `ServerSelectScreen`: filtros con número, «Cuenta <nombre>», cartas de 176×352 (arte, placa,
+  estado con punto, población, personajes), franja y gris para apagado, arrancando y completo con el
+  motivo en tooltip, elegida con borde naranja y halo, flechas e `Intro`, doble clic, detalle y pie.
+  Preselección: el único servidor en línea con personajes; si no, Pippop. Errores `AXEr`, `AXEd` y
+  `AXEf` en banda.
+- `LoadingScreen` y una `CharacterSelectScreen` provisional (lista y «Jugar») para que el flujo
+  llegue al mundo hasta T7.
+
+`@dc/ui` gana `TextField appearance="large"` (el `.field` de la maqueta: 52 de alto, etiqueta sobre el
+borde, ojo) y `Checkbox size="l"` (`.chk`), con sus historias y capturas (51 en total), y los textos de
+las pantallas en `es.json`, incluidas las claves `login.error.*` de T5.
+
+**Desviaciones y decisiones provisionales** (preguntas 7 y 8 nuevas, impacto bajo):
+
+1. Población: Demonis manda siempre completitud `110`; los valores 0 a 4 se toman tal cual y el resto
+   es «Recomendado» (pregunta 7). Etiquetas de la maqueta: «Elevada» (no «Elevado»).
+2. Marca: el servidor 2 se llama «Pippop» con el texto de la maqueta aunque el lang diga «Demonis»
+   (pregunta 8).
+3. «Tus personajes aquí» no puede enseñar nombres ni niveles: en esa fase el protocolo solo da el
+   número (`AxK`). Se pintan huecos redondos y «Tienes N personajes en Pippop. Los verás al entrar.»
+   (backlog).
+4. Sin assets del carrusel ni del arte de servidores en el pipeline: fondo de madera y la inicial del
+   servidor (backlog, con las rutas `ui/loadingbanners/<n>.webp` y `ui/servers/<id>.webp`).
+5. Los enlaces de la web enseñan un aviso: no hay URL configurada ni API del puente para abrir el
+   navegador (backlog).
+6. La dirección de la línea de estado es la de `createSession` por defecto (`127.0.0.1:1135`); el
+   renderer no conoce los `--login-endpoint` del `main`.
+
+**e2e existentes adaptados:** `smoke.spec.ts` espera la pestaña «Conexión» y «Versión <v>»;
+`world-host: empty state` pasa a `world-host: no world before entering` (login visible y sin
+`.world-host`) y se borra `world-host-empty-ui-win32.png`. Los casos `loading` y `error` de
+`world-host` pasan su lógica en Linux y solo fallan por no tener captura `-linux`; sus `-win32` hay
+que rehacerlas en Windows porque el mundo mide ahora 1280×650 (backlog). Los de los mapas 7411 y de
+actores necesitan `assets-out`, que no hay en esta máquina.
+
+**Prueba en la app real contra el Docker** (Electron con Playwright, Demonis en podman): contraseña
+mala, `AlEf`, banda «Cuenta o contraseña incorrectas.» y foco en la contraseña; contraseña buena,
+lista de servidores con Pippop y «1 personaje»; «Jugar», personajes; «Jugar», mundo. El Docker
+traía `dctest1` sin personajes: se ejecutó `pnpm bot setup` (paso documentado en `docs/TESTING.md`) y
+se paró el Docker al acabar.
+
+![Login con AlEf](sprint-15/t6-login-error.webp)
+![Elección de servidor](sprint-15/t6-servidores.webp)
+
+Comparación con `docs/maquetas/capturas/15-login-*` y `15-servidores-*`: medidas, colores, tipografía y
+estados coinciden. Diferencias aceptadas: el carrusel y el arte en «sin assets», los huecos sin nombre
+en «Tus personajes aquí», y la fila de botones de prueba de la maqueta, que no existe en la app.
+
+```
+$ pnpm exec vitest run --project desktop test/renderer/shell
+ ✓ PhaseRouter: renders screen for each phase
+ ✓ LoginScreen: disables submit under 3 chars
+ ✓ LoginScreen: Enter submits
+ ✓ LoginScreen: shows AlEf message and focuses password
+ ✓ LoginScreen: queue state shows position and cancel
+ ✓ LoginScreen: server down offers Reintentar
+ ✓ ServerSelectScreen: disabled card shows reason tooltip
+ ✓ ServerSelectScreen: preselects Pippop and enters with Jugar
+ ✓ servers: population and initial choice
+      Tests  9 passed (9)
+
+$ pnpm exec playwright test --project=ui e2e/smoke.spec.ts e2e/world-host.spec.ts
+  ✓ desktop window shows the login screen
+  ✓ world-host: no world before entering
+
+$ pnpm --filter @dc/ui test:visual
+  51 passed (8.5s)
+
+$ pnpm check
+check-tokens: 23 módulos CSS sin colores ni px/rem literales
+ Test Files  144 passed (144)
+      Tests  875 passed (875)
+```
+
+Las capturas `pregame-login-*` y `pregame-servers` en modo réplica las toma `preGame.spec.ts` de T8.
+
 ## Pendiente
 
-- T6 (shell, login, cola, apodo y servidores), T7 (personajes, creación y borrado) y T8 (escenario de
-  réplica y e2e). T6 añade a `es.json` las claves `login.error.*` que devuelve `selectLoginError`.
+- T7 (personajes, creación y borrado) y T8 (escenario de réplica, capturas `pregame-*` y e2e).
+- Capturas `world-host-loading` y `world-host-error` en Windows (el mundo mide ahora 1280×650).
 - Regrabar `fixtures/golden/account/create-ok.jsonl` con el bot contra el Docker (T8): hoy está
   construido a mano.
 - Capturas del catálogo en Windows (`*-win32.png`) cuando se trabaje allí.

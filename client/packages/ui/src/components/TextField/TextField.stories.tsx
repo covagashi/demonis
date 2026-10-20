@@ -60,3 +60,26 @@ export const Disabled = (): ReactElement => (
     <TextField label="Cuenta" defaultValue="dctest1" disabled />
   </Stage>
 );
+
+export const Large = (): ReactElement => (
+  <Stage width={360}>
+    <TextField appearance="large" label="Cuenta" defaultValue="dctest1" />
+    <TextField
+      appearance="large"
+      label="Contraseña"
+      type="password"
+      defaultValue="secreto"
+    />
+  </Stage>
+);
+
+export const LargeError = (): ReactElement => (
+  <Stage width={360}>
+    <TextField
+      appearance="large"
+      label="Cuenta"
+      defaultValue="dc test"
+      error="Solo letras, números y _ @ . -"
+    />
+  </Stage>
+);

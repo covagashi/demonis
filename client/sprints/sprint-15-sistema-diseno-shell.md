@@ -280,3 +280,5 @@ El informe incluye las capturas aprobadas de las pantallas y su comparación con
 | 4 | ¿Ladle o Storybook para el catálogo? | Bajo | Ladle |
 | 5 | Estilo y maquetas de login, servidores, personajes y creación | Firmada (usuario, 17-oct-2026) | Las de `docs/maquetas/` (v3 a v6): cliente Flash de Dofus rehecho con sus assets, marca Pippop, muñeco teñible en el centro de la creación y paletas fijas de 8 colores por zona |
 | 6 | ¿Selector HSV además de las paletas fijas en la creación? | Bajo | No en este sprint; las paletas fijas de la maqueta bastan. Si se pide, va al sprint 30 (ajustes) |
+| 7 | Población de la pastilla de servidor: Demonis manda siempre completitud `110` en `AH` (`Server.java:40-45`), que no es ninguno de los niveles del Flash | Bajo | Valores 0 a 4 tal cual (3 cuenta como «Elevada», 4 es «Completo»); cualquier otro, «Recomendado» (`apps/desktop/src/renderer/screens/servers.ts`) |
+| 8 | Nombre y texto del servidor 2: el lang dice «Demonis» y la marca es Pippop | Bajo | Sustitución de marca en la app (`SERVER_OVERRIDES` de `shell/services.ts`): «Pippop» y el texto de la maqueta; el resto de servidores, del lang `SR[id].n` y `SR[id].d` |

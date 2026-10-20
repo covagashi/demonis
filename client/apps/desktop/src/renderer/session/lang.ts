@@ -17,6 +17,9 @@ export const ACTOR_LANG_FAMILIES: readonly string[] = [
   "lang",
 ];
 
+/** Familias de las pantallas previas al juego (sprint 15): nombres y textos de servidores y clases. */
+export const PREGAME_LANG_FAMILIES: readonly string[] = ["servers", "classes"];
+
 export const DEFAULT_LOCALE = "es";
 
 export async function loadLang(

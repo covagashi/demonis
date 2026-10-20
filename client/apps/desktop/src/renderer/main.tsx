@@ -1,12 +1,22 @@
+import "@dc/ui/tokens.css";
+import "@dc/ui/base.css";
+import "./app.css";
+
+import { createSession, systemClock } from "@dc/game-core";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { App } from "./App";
-import "./app.css";
 import { createElectronTransport } from "./net/electronTransport";
 import { bootReplaySession, parseBootQuery } from "./session/boot";
-import { loadLang } from "./session/lang";
+import {
+  ACTOR_LANG_FAMILIES,
+  loadLang,
+  PREGAME_LANG_FAMILIES,
+} from "./session/lang";
 import { createSessionRegistry } from "./session/registry";
+import { AppShell } from "./shell/AppShell";
+import { createShellServices } from "./shell/services";
+import { ActiveWorld } from "./world/ActiveWorld";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
@@ -20,25 +30,40 @@ const registry = createSessionRegistry();
 const assetsBaseUrl = window.dc?.assetsBaseUrl ?? "dca://assets/";
 
 async function start(): Promise<void> {
-  // El lang (nombres, accesorios, monturas) antes de abrir la sesión (sprint 13, T6).
-  const lang = await loadLang(assetsBaseUrl);
+  // El lang (actores, servidores y clases) antes de abrir la sesión.
+  const lang = await loadLang(assetsBaseUrl, undefined, [
+    ...ACTOR_LANG_FAMILIES,
+    ...PREGAME_LANG_FAMILIES,
+  ]);
+  const transport = createElectronTransport();
 
-  // Sin pantallas de login hasta el sprint 15: solo el modo réplica abre una sesión.
-  const replaySession = bootReplaySession(
-    boot,
-    createElectronTransport(),
-    lang,
+  // Modo réplica: la sesión va sola al mundo con las elecciones del escenario. Si no, una sesión
+  // `h1` en `idle` que abre la pantalla de login (sprint 15); el sprint 19 añade `h2` a `h8`.
+  const replaySession = bootReplaySession(boot, transport, lang);
+  registry.add(
+    replaySession ??
+      createSession({ id: "h1", transport, lang, clock: systemClock }),
   );
-  if (replaySession !== null) registry.add(replaySession);
+
+  const services = createShellServices({
+    version,
+    lang,
+    assetsBaseUrl,
+    store: window.dc?.store,
+  });
 
   createRoot(root).render(
     <StrictMode>
-      <App
-        registry={registry}
-        version={version}
-        assetsBaseUrl={assetsBaseUrl}
-        lang={lang}
-        showPerf={import.meta.env.DEV || boot.perf}
+      <AppShell
+        source={registry}
+        services={services}
+        world={
+          <ActiveWorld
+            assetsBaseUrl={assetsBaseUrl}
+            lang={lang}
+            showPerf={import.meta.env.DEV || boot.perf}
+          />
+        }
       />
     </StrictMode>,
   );

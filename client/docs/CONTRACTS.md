@@ -777,6 +777,7 @@ export interface ActorAnimEvent { actorId: number; anim: string; type: "end" | "
 | 12-oct-2026 | C7 | `SceneStats.actors`, `spriteBytes`, `spritePinnedBytes`; README §15 corregido: suma RGB de las `cx` en el lote (`CxBatcher`), reserva del anclaje del jinete, base de la etiqueta montado, eventos de las subs (provisional del orquestador, preguntas 13-26 a 13-29) | 13 T6 |
 | 20-oct-2026 | C3 | Kind `account.randomName` (`APK<nombre>`) y emisor `out.game.requestRandomName()` (`AP`) (`GameClient.java:1862-1868`) | 15 T5 |
 | 20-oct-2026 | C4 | Intenciones `deleteCharacter { characterId, secretAnswer }` y `requestRandomName {}`; `AccountState.randomName`; `validateCharacterName` (`rules/characterName.ts`); selectores `selectServerList(state, lang)`, `selectCharacterList(state)`, `selectLoginError(state)` (`selectors/preGame.ts`); `MODERN_CLASSES` (`data/modernClasses.ts`). `createCharacter` aplica ahora la regla completa del nombre del servidor | 15 T5 |
+| 20-oct-2026 | C8 | `SessionSource { subscribe, activeState, active }`, `SessionProvider`, `useActiveSession(selector)` (selector con valor estable) y `useActiveSessionDo()`; `useUiScale`, `startUiScale`, `setUiScale` y `t(key, params)` exportados por `@dc/ui`; el registro de `apps/desktop` gana `active()`. `useSession(sessionId, selector)` queda para el sprint 19 (varias sesiones) | 15 T1, T6 |
 
 ## C9. Fixtures
 

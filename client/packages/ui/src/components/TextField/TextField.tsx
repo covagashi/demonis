@@ -22,6 +22,12 @@ export interface TextFieldProps
   showCounter?: boolean;
   /** Botón a la derecha dentro del campo (por ejemplo, el dado del nombre aleatorio). */
   action?: ReactNode;
+  /**
+   * `large`: el campo de las pantallas previas al juego (maqueta `.field`): 52 de alto, texto de
+   * 18 en negrita, etiqueta sobre el borde y ojo para mostrar la contraseña. El fondo de la
+   * etiqueta sale de `--field-notch-bg` (por defecto `--c-parch-200`).
+   */
+  appearance?: "default" | "large";
   ref?: Ref<HTMLInputElement>;
 }
 
@@ -33,6 +39,7 @@ export function TextField({
   error,
   showCounter = false,
   action,
+  appearance = "default",
   id,
   maxLength,
   value,
@@ -56,7 +63,13 @@ export function TextField({
   const isPassword = type === "password";
   return (
     <div
-      className={[styles.field, className].filter(Boolean).join(" ")}
+      className={[
+        styles.field,
+        appearance === "large" ? styles.large : undefined,
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       data-invalid={invalid || undefined}
       data-disabled={disabled || undefined}
     >
@@ -92,7 +105,15 @@ export function TextField({
             disabled={disabled}
             onClick={() => setShown((s) => !s)}
           >
-            {t(shown ? "ui.textField.hide" : "ui.textField.show")}
+            {appearance === "large" ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+                {!shown && <path d="M4 4l16 16" />}
+              </svg>
+            ) : (
+              t(shown ? "ui.textField.hide" : "ui.textField.show")
+            )}
           </button>
         )}
         {action}

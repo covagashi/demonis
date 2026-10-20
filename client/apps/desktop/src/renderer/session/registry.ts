@@ -13,6 +13,8 @@ export interface SessionRegistry {
   remove(id: string): void;
   setActive(id: string): void;
   get(id: string): Session | undefined;
+  /** La sesión activa (para mandarle intenciones desde la UI, C8). */
+  active(): Session | undefined;
   /** Estado de la sesión activa, `null` si no hay ninguna. Misma identidad mientras no cambie. */
   activeState(): SessionState | null;
   /** Avisa al cambiar la sesión activa o su estado. Devuelve la baja. */
@@ -52,6 +54,8 @@ export function createSessionRegistry(): SessionRegistry {
       notify();
     },
     get: (id) => sessions.get(id)?.session,
+    active: () =>
+      activeId === null ? undefined : sessions.get(activeId)?.session,
     activeState() {
       return activeId === null
         ? null

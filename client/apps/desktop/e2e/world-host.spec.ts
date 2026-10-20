@@ -20,17 +20,15 @@ test.afterEach(cleanTempDirs);
 
 const shot = { animations: "disabled", maxDiffPixelRatio: 0.02 } as const;
 
-test("world-host: empty state without a session", async () => {
+test("world-host: no world before entering", async () => {
+  // Sprint 15: sin réplica hay una sesión en `idle` y la app enseña el login; el estado
+  // «Sin personaje conectado» de `WorldHost` queda cubierto por test/WorldHost.test.tsx.
   let launched: Launched | undefined;
   try {
     launched = await launchApp();
     const { page } = launched;
-    await expectStatus(page, "empty");
-    await expect(page.getByText("Sin personaje conectado")).toBeVisible();
-    await expect(page.locator(".world-host")).toHaveScreenshot(
-      "world-host-empty.png",
-      shot,
-    );
+    await expect(page.locator('[data-screen="login"]')).toBeVisible();
+    await expect(page.locator(".world-host")).toHaveCount(0);
   } finally {
     await closeApp(launched);
   }

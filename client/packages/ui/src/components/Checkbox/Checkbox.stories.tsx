@@ -23,3 +23,10 @@ export const Disabled = (): ReactElement => (
     <Checkbox label="Recordar la cuenta" defaultChecked disabled />
   </Stage>
 );
+
+export const Large = (): ReactElement => (
+  <Stage>
+    <Checkbox size="l" label="Recordar la cuenta" defaultChecked />
+    <Checkbox size="l" label="Recordar la cuenta" />
+  </Stage>
+);

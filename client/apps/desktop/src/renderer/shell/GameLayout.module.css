@@ -1,0 +1,48 @@
+.layout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-wood-950);
+}
+
+.world {
+  position: relative;
+  display: flex;
+  flex: none;
+  width: calc(1280 * var(--u));
+  height: calc(650 * var(--u));
+  overflow: hidden;
+}
+
+/* La capa del HUD no captura clics: solo sus paneles. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none;
+}
+
+.overlay > * > * {
+  pointer-events: auto;
+}
+
+.left {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+}
+
+.right {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+}
+
+.bottom {
+  position: relative;
+  flex: none;
+  width: calc(1280 * var(--u));
+  height: calc(150 * var(--u));
+}

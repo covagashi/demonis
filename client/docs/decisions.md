@@ -191,6 +191,8 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 15 | 2 | ¿Fuente propia (por ejemplo una OFL empaquetada en local) en vez de la pila del sistema? | Pila del sistema `Verdana, Tahoma, "DejaVu Sans"` |
 | 15 | 4 | ¿Ladle o Storybook para el catálogo? | Ladle |
 | 15 | 6 | ¿Selector HSV además de las paletas fijas en la creación? | No en este sprint; las paletas fijas de la maqueta bastan. Si se pide, va al sprint 30 (ajustes) |
+| 15 | 7 | Población de la pastilla de servidor: Demonis manda siempre completitud `110` en `AH` (`Server.java:40-45`), que no es ninguno de los niveles del Flash | Valores 0 a 4 tal cual (3 cuenta como «Elevada», 4 es «Completo»); cualquier otro, «Recomendado» (`apps/desktop/src/renderer/screens/servers.ts`) |
+| 15 | 8 | Nombre y texto del servidor 2: el lang dice «Demonis» y la marca es Pippop | Sustitución de marca en la app (`SERVER_OVERRIDES` de `shell/services.ts`): «Pippop» y el texto de la maqueta; el resto de servidores, del lang `SR[id].n` y `SR[id].d` |
 | 16 | 1 | Correspondencia exacta entre grupos de filtro y letras `cC` (sobre todo el grupo 3, privado, grupo y equipo) | La del contexto; T1 la confirma con el oráculo antes de enviar `cC` |
 | 16 | 3 | Número de huecos de la barra de hechizos visibles por página (el servidor admite 1 a 31) | 20 por página, 2 páginas |
 | 16 | 4 | Traducción de los textos `INFOS_`/`ERROR_` del lang (vienen en francés) | Se muestran tal cual; tarea en el backlog del sprint 30 |

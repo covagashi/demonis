@@ -189,6 +189,14 @@ línea aquí con contexto.
 - **Posición de las etiquetas** (T8): base a `yMin` de la unión de capas más 10 px; con los `boundsPx` de toda la animación algunas etiquetas (recaudador `6000`, prisma `8101`) quedan altas. Ajustar con las capturas del Flash.
 - **Sonidos y `end` de las subs:** `PartsClip` entrega también los eventos `sound` y `end` de las subs y un `anim` dentro de una sub cambia la animación de la capa (en el Flash un `GAC.applyAnim` de una sub actúa sobre el sprite). Revisar con el sprint 18 (`end` de los golpes) si algún sprite emite un `end` doble.
 
+## Sprint 15: T6 (shell, login y servidores)
+
+- **Ilustraciones del carrusel del login** (pipeline, sprint 15): exportar `loadingbanners/` del retrocliente a `assets-out/ui/loadingbanners/<n>.webp`; la app pide las 7 de la maqueta (17, 10, 1, 6, 16, 5 y 7, `apps/desktop/src/renderer/shell/services.ts`). Mientras falten, el carrusel enseña el fondo de madera («sin assets»).
+- **Arte de los servidores** (pipeline, sprint 15): `clips/artworks/servers/<id>.swf` a `assets-out/ui/servers/<id>.webp` (Pippop usa el del 2). Mientras falte, la carta enseña la inicial del servidor.
+- **Personajes por nombre en «Tus personajes aquí»:** en la elección de servidor el protocolo solo da el número (`AxK`); los nombres y niveles llegan con `ALK` al entrar. La maqueta enseña retratos y niveles: se pintan huecos y el número. Si se quiere la lista, guardar en `settings` la última `ALK` de cada servidor (sprint 19, roster).
+- **Web del servidor** para «Crear una cuenta» y «¿Has olvidado la contraseña?»: hoy no hay URL ni API del puente para abrir el navegador (`ShellServices.web`, `openExternal`); los enlaces enseñan un aviso. Añadir la URL a la configuración y `shell.openExternal` al puente (C2) cuando exista la web.
+- **Capturas `world-host-loading` y `world-host-error`** (`apps/desktop/e2e/world-host.spec.ts-snapshots/*-win32.png`): el mundo ahora mide 1280×650 dentro de `GameLayout`; rehacerlas en Windows con `--update-snapshots`. La de `world-host-empty` se quitó: sin réplica la app abre el login.
+
 ## Hallazgos del sprint S00 del servidor (14-oct-2026, primer e2e contra servidor real)
 
 - **Ráfaga perdida tras `GD`+`GI`:** el servidor Kotlin responde con el `GDM` completo (4.834

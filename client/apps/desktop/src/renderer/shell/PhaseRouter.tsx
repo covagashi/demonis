@@ -1,0 +1,66 @@
+import type { SessionState } from "@dc/game-core";
+import { useActiveSession } from "@dc/ui";
+import type { ReactElement, ReactNode } from "react";
+
+import { CharacterSelectScreen } from "../screens/CharacterSelectScreen";
+import { LoadingScreen } from "../screens/LoadingScreen";
+import { LoginScreen } from "../screens/LoginScreen";
+import { NicknameScreen } from "../screens/NicknameScreen";
+import { QueueScreen } from "../screens/QueueScreen";
+import { ServerSelectScreen } from "../screens/ServerSelectScreen";
+import { GameLayout } from "./GameLayout";
+
+export type ScreenId =
+  | "login"
+  | "queue"
+  | "nickname"
+  | "servers"
+  | "characters"
+  | "loading"
+  | "game";
+
+/**
+ * Pantalla de cada fase (C4 `phase`, sprint 15 T6). `idle`, `login` y `closed` son el login (en
+ * `login` con el botón conectando); un `AlEr`/`AlEs` deja la fase en `login` con `needsNickname`.
+ * `entering` ya con mapa (`GDM` recibido, falta `GDK`) va al juego: ahí `WorldHost` enseña
+ * «Cargando el mapa» o el error con «Reintentar» (sprint 12 T7).
+ */
+export function screenFor(state: SessionState | null): ScreenId {
+  switch (state?.phase ?? "idle") {
+    case "login":
+      return state?.account?.needsNickname === true ? "nickname" : "login";
+    case "queue":
+      return "queue";
+    case "serverPick":
+      return "servers";
+    case "charPick":
+      return "characters";
+    case "entering":
+      return state?.map == null ? "loading" : "game";
+    case "world":
+      return "game";
+    default:
+      return "login";
+  }
+}
+
+export interface PhaseRouterProps {
+  /** Lo que va en el hueco del mundo de `GameLayout` (`WorldHost`, C7). */
+  world: ReactNode;
+}
+
+/** Renderiza la pantalla de la sesión activa. No conoce paquetes: solo la fase. */
+export function PhaseRouter({ world }: PhaseRouterProps): ReactElement {
+  const screen = useActiveSession(screenFor);
+  return (
+    <div className="phase-router" data-screen={screen}>
+      {screen === "login" && <LoginScreen />}
+      {screen === "queue" && <QueueScreen />}
+      {screen === "nickname" && <NicknameScreen />}
+      {screen === "servers" && <ServerSelectScreen />}
+      {screen === "characters" && <CharacterSelectScreen />}
+      {screen === "loading" && <LoadingScreen />}
+      {screen === "game" && <GameLayout world={world} />}
+    </div>
+  );
+}

@@ -1,0 +1,32 @@
+.row {
+  position: absolute;
+  top: calc(80 * var(--u));
+  right: calc(22 * var(--u));
+  left: calc(22 * var(--u));
+  display: flex;
+  justify-content: center;
+  gap: calc(20 * var(--u));
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: calc(204 * var(--u));
+  padding: var(--space-4);
+  background: var(--c-parch-200);
+  border: var(--bw-3) solid var(--c-wood-500);
+  border-radius: var(--space-4);
+  font-size: var(--fs-l);
+  cursor: pointer;
+}
+
+.slot[aria-checked="true"] {
+  background: var(--c-parch-100);
+  border-color: var(--c-accent);
+}
+
+.slot span {
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}

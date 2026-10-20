@@ -11,6 +11,8 @@ export interface CheckboxProps {
   disabled?: boolean;
   name?: string;
   className?: string;
+  /** `l`: casilla de 22 rellena de `--c-accent` con la marca blanca (maqueta `.chk` del login). */
+  size?: "m" | "l";
 }
 
 /** Casilla de 16 unidades con la marca en `--c-accent` y la etiqueta clicable (sprint 15, T2). */
@@ -18,12 +20,19 @@ export function Checkbox({
   label,
   onCheckedChange,
   className,
+  size = "m",
   ...rest
 }: CheckboxProps): ReactElement {
   return (
     // biome-ignore lint/a11y/noLabelWithoutControl: Base UI pinta el control (role="checkbox") dentro de la etiqueta
     <label
-      className={[styles.root, className].filter(Boolean).join(" ")}
+      className={[
+        styles.root,
+        size === "l" ? styles.large : undefined,
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       data-disabled={rest.disabled || undefined}
     >
       <BaseCheckbox.Root
