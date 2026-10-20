@@ -1,0 +1,10 @@
+/* Fixture de check-tokens: debe fallar (color literal y px). #abc en un comentario no cuenta. */
+.root {
+  color: #fff;
+  padding: 4px;
+}
+
+#selector-id {
+  background: rgb(0 0 0 / 50%);
+  margin: 1.5rem;
+}

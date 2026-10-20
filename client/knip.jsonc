@@ -27,14 +27,9 @@
       "ignoreDependencies": ["@dc/game-core"]
     },
     "packages/ui": {
-      // Paquete reservado para el sistema de diseño del sprint 15.
-      "ignoreDependencies": [
-        "@dc/game-core",
-        "react",
-        "react-dom",
-        "@types/react",
-        "@types/react-dom"
-      ]
+      // El comprobador de tokens lo lanza `pnpm check` con tsx.
+      "entry": ["scripts/check-tokens.ts"],
+      "ignoreDependencies": ["@dc/game-core", "react-dom", "@types/react-dom"]
     },
     "packages/effects-vm": {
       // Lo lanza `pnpm pipeline spells-review` con `node --import tsx`.

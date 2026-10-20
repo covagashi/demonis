@@ -1,0 +1,13 @@
+/* Fixture de check-tokens: solo tokens; debe pasar. */
+.root {
+  color: var(--c-text);
+  background: var(--c-parch-200);
+  padding: var(--space-2) calc(12 * var(--u));
+  border: var(--bw-2) solid var(--c-line);
+  opacity: 0.5;
+  width: 100%;
+}
+
+#selector-id:hover {
+  box-shadow: var(--shadow-window);
+}

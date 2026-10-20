@@ -1,0 +1,76 @@
+/* Base del sistema de diseño (sprint 15, T1). Se importa después de tokens.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--fs-m);
+  color: var(--c-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+  outline-offset: var(--bw-2);
+}
+
+/* Scrollbars finas del tema */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-parch-400) var(--c-parch-200);
+}
+
+::-webkit-scrollbar {
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+}
+
+::-webkit-scrollbar-track {
+  background: var(--c-parch-200);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--c-parch-400);
+  border-radius: var(--radius-pill);
+}
+
+/* biome-ignore-start lint/complexity/noImportantStyles: reducir movimiento debe ganar a cualquier componente */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: fin del bloque de movimiento reducido */

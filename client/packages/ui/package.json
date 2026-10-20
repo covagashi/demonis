@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./base.css": "./src/base.css"
+  },
+  "scripts": {
+    "check-tokens": "tsx scripts/check-tokens.ts"
   },
   "dependencies": {
     "@dc/game-core": "workspace:*",
@@ -12,6 +17,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@types/node": "24.19.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0"
   }

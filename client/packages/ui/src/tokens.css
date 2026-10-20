@@ -1,0 +1,143 @@
+/*
+ * Tokens del sistema de diseño (sprint 15, C8). Único fichero, junto con base.css, donde se
+ * escriben colores literales y px. Los módulos CSS solo usan var(--...) y calc(N * var(--u))
+ * (lo comprueba packages/ui/scripts/check-tokens.ts en `pnpm check`).
+ *
+ * Paleta: muestreada de las capturas de Demonis y completada con la maqueta aprobada
+ * (docs/maquetas/README.md). Tabla y orígenes en docs/design-system.md.
+ */
+:root {
+  /* Escala: lienzo lógico de 1280x800; scale.ts reescribe --ui-scale en documentElement. */
+  --ui-scale: 1;
+  --u: calc(var(--ui-scale) * 1px);
+
+  /* Madera */
+  --c-wood-950: #282620;
+  --c-wood-900: #3a352b;
+  --c-wood-800: #4f4a3d;
+  --c-wood-750: #4d4a3e;
+  --c-wood-600: #47382d;
+  --c-wood-500: #90866f;
+  --c-wood-400: #89836b;
+
+  /* Pergamino */
+  --c-parch-50: #e7e2cd;
+  --c-parch-100: #e1d6a7;
+  --c-parch-200: #d2ceae;
+  --c-parch-250: #d2cdb0;
+  --c-parch-300: #c5bea0;
+  --c-parch-400: #b1ab90;
+  --c-parch-450: #b3ae94;
+  --c-line: #c3bca3;
+  --c-track: #a7a088;
+
+  /* Acentos */
+  --c-accent: #ef6b27;
+  --c-accent-soft: #f29d38;
+  --c-accent-gold: #e09230;
+
+  /* Barras */
+  --c-hp: #b1664b;
+  --c-energy: #e19a48;
+  --c-pods: #e19a48;
+  --c-xp: #5f8fbf;
+  --c-hp-ring: #c8372b;
+  --c-hp-ring-light: #f0533f;
+  --c-hp-ring-dark: #a32418;
+
+  /* Texto */
+  --c-text: #2e2a22;
+  --c-text-muted: #6b6352;
+  --c-text-inverse: #fcfeff;
+
+  /* Estados */
+  --c-danger: #9b2a1f;
+  --c-danger-bg: #f6dfd6;
+  --c-ok: #3e9b3a;
+  --c-ok-strong: #2c6b28;
+  --c-ok-bg: #e6f0d8;
+  --c-field: #fffdf3;
+  --c-selected: #fff6e0;
+  --c-info: #2f6db0;
+  --c-female: #9a3f8f;
+
+  /* Rareza de objetos (D §3.15, feature/rarity/ItemRarity.java) */
+  --c-rarity-common: #ffffff;
+  --c-rarity-rare: #0070dd;
+  --c-rarity-epic: #a335ee;
+  --c-rarity-legendary: #ff8000;
+
+  /* Luces y sombras translúcidas para relieves (los biseles de la maqueta) */
+  --c-white: #ffffff;
+  --c-light-15: #ffffff26;
+  --c-light-35: #ffffff59;
+  --c-light-55: #ffffff8c;
+  --c-shade-15: #00000026;
+  --c-shade-20: #00000033;
+  --c-shade-30: #0000004d;
+  --c-shade-45: #00000073;
+  --c-shade-65: #000000a6;
+  --c-veil: #28262099;
+
+  /*
+   * Canales del chat: reservados para el sprint 16 con el prefijo --c-chat-* (general,
+   * grupo, gremio, privado, comercio, reclutamiento, información, error). No se definen aquí.
+   */
+
+  /* Espacios (unidades lógicas) */
+  --space-1: calc(4 * var(--u));
+  --space-2: calc(8 * var(--u));
+  --space-3: calc(12 * var(--u));
+  --space-4: calc(16 * var(--u));
+  --space-5: calc(24 * var(--u));
+  --space-6: calc(32 * var(--u));
+  --space-7: calc(48 * var(--u));
+  --space-8: calc(64 * var(--u));
+
+  /* Radios */
+  --radius-s: calc(3 * var(--u));
+  --radius-m: calc(6 * var(--u));
+  --radius-l: calc(12 * var(--u));
+  --radius-pill: calc(999 * var(--u));
+
+  /* Bordes */
+  --bw-1: calc(1 * var(--u));
+  --bw-2: calc(2 * var(--u));
+  --bw-3: calc(3 * var(--u));
+
+  /* Tipografía: pila del sistema (A §8.1, sin fuentes de los SWF ni remotas) */
+  --font-ui: Verdana, Tahoma, "DejaVu Sans", sans-serif;
+  --fs-xs: calc(11 * var(--u));
+  --fs-s: calc(12 * var(--u));
+  --fs-m: calc(14 * var(--u));
+  --fs-l: calc(16 * var(--u));
+  --fs-xl: calc(20 * var(--u));
+  --fs-xxl: calc(28 * var(--u));
+  --fw-bold: 700;
+
+  /* Alturas de control */
+  --h-control-s: calc(24 * var(--u));
+  --h-control-m: calc(32 * var(--u));
+  --h-control-l: calc(44 * var(--u));
+
+  /* Sombras */
+  --shadow-window:
+    0 0 0 calc(6 * var(--u)) var(--c-shade-20),
+    0 calc(20 * var(--u)) calc(50 * var(--u)) var(--c-shade-65);
+  --shadow-popover: 0 calc(6 * var(--u)) calc(18 * var(--u)) var(--c-shade-45);
+  --shadow-raised: 0 calc(3 * var(--u)) 0 var(--c-shade-20);
+  --bevel:
+    inset 0 calc(-3 * var(--u)) 0 var(--c-shade-20),
+    inset 0 calc(2 * var(--u)) 0 var(--c-light-35);
+
+  /* Capas */
+  --z-world: 0;
+  --z-hud: 10;
+  --z-window: 100;
+  --z-popover: 1000;
+  --z-toast: 2000;
+
+  /* Duraciones */
+  --t-fast: 120ms;
+  --t-med: 200ms;
+}

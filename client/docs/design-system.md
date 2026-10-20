@@ -1,0 +1,154 @@
+# Sistema de diseño (`@dc/ui`)
+
+Contrato visual de todos los paneles (sprints 15 a 30, C8). La referencia visual son las maquetas
+aprobadas de `docs/maquetas/` (índice y decisiones globales en su `README.md`): el cliente Flash de
+Dofus rehecho con sus assets, madera, pergamino y naranja, Verdana, PC primero. Si una maqueta y
+este documento no coinciden, manda la maqueta y se corrige este documento.
+
+## Reglas
+
+1. **Ningún panel define colores ni tamaños fuera de los tokens** (C8). Los colores salen de
+   `var(--c-*)`; las medidas, de `var(--space-*)`, `var(--radius-*)`, `var(--fs-*)`,
+   `var(--h-control-*)`, `var(--bw-*)` o `calc(N * var(--u))`.
+2. Los únicos ficheros con colores literales o `px` son `packages/ui/src/tokens.css` y
+   `packages/ui/src/base.css`. `packages/ui/scripts/check-tokens.ts` falla en `pnpm check` si un
+   `*.module.css` de `packages/ui/src` o `apps/desktop/src/renderer` contiene `#hex`, `rgb(`,
+   `hsl(` (u otra función de color) o un número seguido de `px` o `rem`, con el fichero y la línea.
+   Los colores se buscan en los valores de las declaraciones (un selector `#id` no cuenta); `px` y
+   `rem`, en todo el fichero, también en `@media`.
+3. Estilos con React + CSS Modules. Sin Tailwind ni CSS-in-JS. La prop `style` solo para valores
+   que calcula el código (posición de una ventana, ancho de una barra), siempre en unidades lógicas
+   (`calc(${n} * var(--u))`) o porcentajes.
+4. Fuente: la pila del sistema `--font-ui` (`Verdana, Tahoma, "DejaVu Sans", sans-serif`); títulos
+   en la misma pila en negrita (`--fw-bold`). No se extraen fuentes de los SWF (A §8.1) ni se cargan
+   fuentes remotas (CSP `'self'`).
+5. Textos de la interfaz en `packages/ui/src/i18n/es.json` (claves en inglés), nunca escritos en el
+   componente.
+
+## Escala
+
+Lienzo lógico de 1280×800. `scale.ts` calcula
+`--ui-scale = clamp(0.75, min(innerWidth / 1280, innerHeight / 800), 2)` al arrancar y en cada
+`resize` (agrupado con `requestAnimationFrame`) y lo escribe en `documentElement` con
+`style.setProperty` (CSSOM, compatible con la CSP). `--u` vale `calc(var(--ui-scale) * 1px)`: una
+unidad lógica. Toda medida se escribe en unidades lógicas, por ejemplo `calc(12 * var(--u))`.
+
+- `startUiScale(window)` lo pone en marcha (lo llama el shell de `apps/desktop`) y devuelve la
+  función para pararlo.
+- `useUiScale()` devuelve la escala actual para el código que mide en px reales (la lista
+  virtualizada convierte su alto de fila con ella).
+- `setUiScale(1)` la fija: catálogo, tests y capturas trabajan a escala 1.
+
+## Tokens
+
+### Color
+
+| Token | Valor | Uso | Origen |
+|---|---|---|---|
+| `--c-wood-950` | `#282620` | Fondo exterior de las pantallas previas al juego y del juego | `classes-modernes.png` 384,768 |
+| `--c-wood-900` | `#3A352B` | Centro del degradado radial de las pantallas previas | maqueta (`#stage`) |
+| `--c-wood-800` | `#4F4A3D` | Cabecera de ventana, pestaña activa, tooltip | `hdv-moderne.png` 2300,111 |
+| `--c-wood-750` | `#4D4A3E` | Cabecera del panel Héroes | `mode-heros.png` 1920,28 |
+| `--c-wood-600` | `#47382D` | Pestaña de título y marcos de las pantallas previas, placas de nombre | `classes-modernes.png` 1290,160 |
+| `--c-wood-500` | `#90866F` | Cabecera de tabla, borde de medallones y de campos | `hdv-moderne.png` 1920,662 |
+| `--c-wood-400` | `#89836B` | Separador oscuro del chat | `mode-heros.png` 384,600 |
+| `--c-parch-50` | `#E7E2CD` | Marco claro (creación, diálogos), menú contextual | `classes-modernes.png` 1280,1100 |
+| `--c-parch-100` | `#E1D6A7` | Tarjeta destacada o activa | `mode-heros.png` 1920,420 |
+| `--c-parch-200` | `#D2CEAE` | Cuerpo de ventana, fondo del chat | `hdv-moderne.png` 896,1000 |
+| `--c-parch-250` | `#D2CDB0` | Fondo del panel lateral | `mode-heros.png` 1754,900 |
+| `--c-parch-300` | `#C5BEA0` | Fila de lista, hueco de objeto | `hdv-moderne.png` 1300,400 |
+| `--c-parch-400` | `#B1AB90` | Fila alterna, botón secundario, pestaña inactiva | `hdv-moderne.png` 1300,433 |
+| `--c-parch-450` | `#B3AE94` | Botón pequeño de tarjeta | `mode-heros.png` 1790,145 |
+| `--c-line` | `#C3BCA3` | Bordes finos | `mode-heros.png` 1767,1120 |
+| `--c-track` | `#A7A088` | Fondo vacío de barras | `mode-heros.png` 2100,347 |
+| `--c-accent` | `#EF6B27` | Botón primario, botón cerrar, foco, selección con borde | `hdv-moderne.png` 1664,1021 |
+| `--c-accent-soft` | `#F29D38` | Fila seleccionada, resalte, halo | `hdv-moderne.png` 1100,484 |
+| `--c-accent-gold` | `#E09230` | Botón de confirmación grande, nombre de clase o servidor | `classes-modernes.png` 1820,1167 |
+| `--c-hp` | `#B1664B` | Barra de vida | `mode-heros.png` 1920,268 |
+| `--c-energy` | `#E19A48` | Barra de energía | `mode-heros.png` 1920,307 |
+| `--c-pods` | `#E19A48` | Barra de pods (mismo color que la energía) | `mode-heros.png` 1920,307 |
+| `--c-xp` | `#5F8FBF` | Barra de experiencia | provisional (sprint 16 lo fija con la maqueta del HUD) |
+| `--c-hp-ring` | `#C8372B` | Anillo de vida del HUD | maqueta aprobada |
+| `--c-hp-ring-light`, `--c-hp-ring-dark` | `#F0533F`, `#A32418` | Relleno del corazón de vida del HUD (degradado) | maqueta aprobada |
+| `--c-text` | `#2E2A22` | Texto sobre pergamino | maqueta aprobada (definitivo) |
+| `--c-text-muted` | `#6B6352` | Texto secundario | maqueta aprobada (definitivo) |
+| `--c-text-inverse` | `#FCFEFF` | Texto sobre madera | `hdv-moderne.png` 1152,111 |
+| `--c-danger` | `#9B2A1F` | Errores, botón de borrar, aspa de color original | maqueta aprobada (definitivo) |
+| `--c-danger-bg` | `#F6DFD6` | Fondo de bloque erróneo | maqueta aprobada |
+| `--c-ok` | `#3E9B3A` | En línea, confirmaciones, objetivo hecho, insignia de PM | maqueta aprobada |
+| `--c-ok-strong` | `#2C6B28` | Texto y borde sobre `--c-ok-bg` | maqueta aprobada |
+| `--c-ok-bg` | `#E6F0D8` | Fondo de bloque correcto | maqueta aprobada |
+| `--c-field` | `#FFFDF3` | Fondo de campos de texto, números y búsquedas | maqueta aprobada |
+| `--c-selected` | `#FFF6E0` | Fondo de fila o tarjeta seleccionada (con borde `--c-accent`) | maqueta aprobada |
+| `--c-info` | `#2F6DB0` | Marcadores, coordenadas de objetivo, sexo masculino | maqueta aprobada |
+| `--c-female` | `#9A3F8F` | Sexo femenino | maqueta aprobada |
+| `--c-rarity-common` | `#FFFFFF` | Marco de objeto común | D §3.15 |
+| `--c-rarity-rare` | `#0070DD` | Marco de objeto raro | D §3.15 |
+| `--c-rarity-epic` | `#A335EE` | Marco de objeto épico | D §3.15 |
+| `--c-rarity-legendary` | `#FF8000` | Marco de objeto legendario | D §3.15 |
+| `--c-white` | `#FFFFFF` | Aspa del botón cerrar, texto sobre botones naranja | maqueta |
+| `--c-light-15/35/55` | blanco al 15, 35 y 55 % | Brillo superior de biseles y botones redondos | maqueta |
+| `--c-shade-15/20/30/45/65` | negro al 15, 20, 30, 45 y 65 % | Sombras de relieve, de ventana y de popover | maqueta |
+| `--c-veil` | `--c-wood-950` al 60 % | Velo de los diálogos modales | sprint 15, T3 |
+
+Los colores de canal del chat se reservan para el sprint 16 con el prefijo `--c-chat-*`.
+
+### Medidas, tipografía, capas y tiempos
+
+| Grupo | Tokens | Valores (unidades lógicas) |
+|---|---|---|
+| Unidad | `--u` | `calc(var(--ui-scale) * 1px)` |
+| Espacios | `--space-1` a `--space-8` | 4, 8, 12, 16, 24, 32, 48, 64 |
+| Radios | `--radius-s`, `--radius-m`, `--radius-l`, `--radius-pill` | 3, 6, 12, 999 |
+| Bordes | `--bw-1`, `--bw-2`, `--bw-3` | 1, 2, 3 |
+| Fuente | `--font-ui`, `--fw-bold` | `Verdana, Tahoma, "DejaVu Sans", sans-serif`; 700 |
+| Tamaños de letra | `--fs-xs`, `--fs-s`, `--fs-m`, `--fs-l`, `--fs-xl`, `--fs-xxl` | 11, 12, 14, 16, 20, 28 |
+| Alturas de control | `--h-control-s`, `--h-control-m`, `--h-control-l` | 24, 32, 44 |
+| Sombras | `--shadow-window` | anillo de 6 al 20 % y caída `0 20 50` al 65 % (maqueta `.win`) |
+| | `--shadow-popover` | `0 6 18` al 45 % |
+| | `--shadow-raised` | `0 3 0` al 20 % (botones y medallones que se levantan) |
+| | `--bevel` | bisel interior: sombra abajo de 3 al 20 % y brillo arriba de 2 al 35 % |
+| Capas | `--z-world`, `--z-hud`, `--z-window`, `--z-popover`, `--z-toast` | 0, 10, 100, 1000, 2000 |
+| Tiempos | `--t-fast`, `--t-med` | 120 ms, 200 ms |
+
+## Estados obligatorios
+
+Todo componente interactivo pinta y prueba estos estados (una historia de Ladle por estado):
+
+| Estado | Cómo se ve |
+|---|---|
+| Normal | Colores de su variante |
+| Hover | Un paso más claro o con brillo (`filter: brightness(1.06)` o el token siguiente) |
+| Foco | Contorno de `--bw-2` en `--c-accent` con separación `--bw-2` (`:focus-visible`, de `base.css`) |
+| Pulsado | Baja `--bw-2` (sin la sombra de relieve) |
+| Deshabilitado | Opacidad 0,5, `aria-disabled="true"`, sin hover ni clic |
+
+Con `prefers-reduced-motion: reduce`, `base.css` anula transiciones y animaciones (la rueda dentada
+de las pantallas previas queda quieta).
+
+## Componentes
+
+| Componente | Base | Estados y variantes | Sprint |
+|---|---|---|---|
+| `Button` | `<button>` | `primary`, `confirm`, `secondary`, `ghost`, `danger`; tamaños `s/m/l`; icono; `loading`; `disabled` | 15 T2 |
+| `TextField` | `<input>` | etiqueta, ayuda, error (`aria-invalid`), contraseña con mostrar, contador | 15 T2 |
+| `Checkbox` | Base UI `Checkbox` | marcado, sin marcar, deshabilitado | 15 T2 |
+| `NumberInput` | Base UI `NumberField` | `min`, `max`, `step`, `Shift` ×10, recorte al perder el foco | 15 T2 |
+| `Gauge` | `role="meter"` | barra (`hp`, `energy`, `pods`, `xp`) y anillo; `max = 0` vacía | 15 T2 |
+| `Tooltip` | Base UI `Tooltip` | abre a 120 ms, cierra a 180 ms | 15 T2 |
+| `Tabs` | Base UI `Tabs` | activa, inactiva, flechas | 15 T2 |
+| `Window` y `WindowManager` | propio | arrastre limitado al lienzo, posición en `ui.layout`, `Esc` | 15 T3 |
+| `Dialog` | Base UI `Dialog` | confirmación con acción `primary` o `danger` | 15 T3 |
+| `ContextMenu` | Base UI `Menu` | clic derecho u `openAt`, separador, submenú, deshabilitada con motivo | 15 T3 |
+| `List` | `@tanstack/react-virtual` | selección simple o múltiple, vacía, cargando, error | 15 T3 |
+| `ItemSlot` | propio | vacío, hover, seleccionado, deshabilitado, arrastrando, rareza | 15 T3 |
+
+## Cómo añadir un token
+
+1. Comprobar que no sirve uno existente (un color nuevo casi nunca hace falta: mirar la tabla).
+2. Añadirlo a `packages/ui/src/tokens.css` en su grupo, con el prefijo del grupo (`--c-`, `--space-`,
+   `--fs-`…) y el valor en minúsculas.
+3. Añadir su fila a la tabla de este documento con el uso y el origen (captura y coordenadas, o la
+   maqueta aprobada que lo pide).
+4. Si cambia el aspecto de un componente existente, actualizar sus capturas del catálogo con
+   `--update-snapshots` y justificarlo en el informe del sprint.
