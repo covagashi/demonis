@@ -4,7 +4,7 @@
  */
 
 import { createSpriteLibrary, type SpriteLibrary } from "@dc/assets-runtime";
-import { createActorLang, type LangData } from "@dc/game-core";
+import { createActorLang, type LangData, modernClassById } from "@dc/game-core";
 import { mountActorPreview } from "@dc/world";
 
 import type { ServerOverride } from "../screens/servers";
@@ -16,8 +16,8 @@ import {
 } from "./settings";
 
 /**
- * Ilustraciones del carrusel: las de `loadingbanners/` que eligió la maqueta aprobada. El pipeline
- * aún no las exporta (docs/backlog.md): mientras falten, el carrusel queda en «sin assets».
+ * Ilustraciones del carrusel: las de `loadingbanners/` que eligió la maqueta aprobada (etapa
+ * `ui-banners` del pipeline). Si faltan, el carrusel queda en «sin assets».
  */
 export const LOGIN_BANNERS: readonly number[] = [17, 10, 1, 6, 16, 5, 7];
 
@@ -52,11 +52,18 @@ export function createShellServices(opts: {
     },
     assets: {
       loginSlides: LOGIN_BANNERS.map(
-        (n) => `${assetsBaseUrl}ui/loadingbanners/${n}.webp`,
+        (n) => `${assetsBaseUrl}loadingbanners/${n}.webp`,
       ),
-      serverArt: (id) => `${assetsBaseUrl}ui/servers/${id}.webp`,
-      classPortrait: (id, sex) =>
-        `${assetsBaseUrl}demonis/classes/${id}${sex === 1 ? "f" : ""}.webp`,
+      // Etapa `shapes-artworks`: `clips/artworks/<ruta>.swf` → `artworks/<ruta>.webp` (frame 1).
+      serverArt: (id) => `${assetsBaseUrl}artworks/servers/${id}.webp`,
+      classPortrait: (id, sex) => {
+        // Modernas: retratos propios de Demonis (etapa `shapes-demonis`), uno por clase.
+        const modern = modernClassById(id);
+        if (modern !== undefined) {
+          return `${assetsBaseUrl}demonis/images/personnage/portraits/portrait-${modern.original.toLowerCase()}.webp`;
+        }
+        return `${assetsBaseUrl}artworks/breeds/slide/${id}${sex === 1 ? 1 : 0}.webp`;
+      },
     },
     serverOverrides: SERVER_OVERRIDES,
     loginEndpoint: LOGIN_ENDPOINT,

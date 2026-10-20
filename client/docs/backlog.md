@@ -191,18 +191,23 @@ línea aquí con contexto.
 
 ## Sprint 15: T6 (shell, login y servidores)
 
-- **Ilustraciones del carrusel del login** (pipeline, sprint 15): exportar `loadingbanners/` del retrocliente a `assets-out/ui/loadingbanners/<n>.webp`; la app pide las 7 de la maqueta (17, 10, 1, 6, 16, 5 y 7, `apps/desktop/src/renderer/shell/services.ts`). Mientras falten, el carrusel enseña el fondo de madera («sin assets»).
-- **Arte de los servidores** (pipeline, sprint 15): `clips/artworks/servers/<id>.swf` a `assets-out/ui/servers/<id>.webp` (Pippop usa el del 2). Mientras falte, la carta enseña la inicial del servidor.
+- **Assets de las pantallas previas** (20-oct-2026): el carrusel sale de la etapa nueva `ui-banners` (`loadingbanners/<n>.webp`); el arte de servidores y las ilustraciones de clase ya los exportaba `shapes-artworks` (`artworks/servers/<id>.webp`, `artworks/breeds/slide/<clase><sexo>.webp`) y los retratos modernos `shapes-demonis` (`demonis/images/personnage/portraits/portrait-<clase>.webp`). La app apunta ya a esas rutas; falta la pasada completa del pipeline sobre el retrocliente 1.8.102 (ver «Pipeline y pack 1.8.102»).
 - **Personajes por nombre en «Tus personajes aquí»:** en la elección de servidor el protocolo solo da el número (`AxK`); los nombres y niveles llegan con `ALK` al entrar. La maqueta enseña retratos y niveles: se pintan huecos y el número. Si se quiere la lista, guardar en `settings` la última `ALK` de cada servidor (sprint 19, roster).
 - **Web del servidor** para «Crear una cuenta» y «¿Has olvidado la contraseña?»: hoy no hay URL ni API del puente para abrir el navegador (`ShellServices.web`, `openExternal`); los enlaces enseñan un aviso. Añadir la URL a la configuración y `shell.openExternal` al puente (C2) cuando exista la web.
 - **Capturas `world-host-loading` y `world-host-error`** (`apps/desktop/e2e/world-host.spec.ts-snapshots/*-win32.png`): el mundo ahora mide 1280×650 dentro de `GameLayout`; rehacerlas en Windows con `--update-snapshots`. La de `world-host-empty` se quitó: sin réplica la app abre el login.
 
 ## Sprint 15: T7 (personajes, creación y borrado)
 
-- **Ilustraciones de clase** (pipeline): `assets-out/demonis/classes/<id>.webp` (y `<id>f.webp` para las chicas que tengan ilustración propia) desde `clips/artworks/breeds/slide/<clase><sexo>.swf` (sprite `illu`) y `demonis/images/personnage/portraits/` para las modernas (A §5). Mientras falten, los medallones enseñan la inicial sobre `--c-wood-600` y la tarjeta de clase va sin busto.
 - **Muñecos sin assets en esta máquina:** sin `assets-out/sprites` (ni el gfx 10 de reserva) la vista previa queda vacía. Con la pasada del sprint 08 se ven los muñecos teñidos; revisar entonces el encuadre (80 % del alto, pies a un 6 % del borde) contra las capturas de la maqueta.
 - **«Cambiar de servidor»** desconecta y vuelve al login: el game no tiene vuelta a la lista de servidores y la contraseña no se guarda (`safeStorage`, sprint 19). Con el sprint 19 se puede reconectar al login sin pedirla.
 - **Muestras de color de 21 unidades con 4 de separación** (la maqueta pide 22 y 5): con las medidas de la maqueta el botón de reinicio se sale de la tarjeta de 360.
+
+## Pipeline y pack 1.8.102 (20-oct-2026)
+
+Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente del pack 1.8.102: se para en `data`.
+
+- **`versions_es.txt` apunta a los ficheros en inglés** (`items,en,1154`, `classes,en,1151`…), aunque existen `items_es_1154.swf` y otros `*_es_*`. `data/lang.ts:66-76` exige que el idioma de cada entrada sea el del fichero y lanza `entrada inválida`. Decisión pendiente del usuario: seguir el fichero (el Flash cargaría el inglés) o quedarse con los `*_es_*` que haya.
+- **Carpetas nuevas sin regla en el censo:** `clips/gfx/modern-context/` (1.667 SWF de un frame, 742×540), `clips/maps/modern-world/` (120) y `clips/maps/original/` (2). El censo las marca `sin regla de categoría` (1.789 errores). Hay que ver en el cargador AS para qué las usa el cliente (fondos de mapas modernos, por el nombre) antes de clasificarlas.
 
 ## Sprint 15: revisión final (mejoras opcionales, `s15_final`)
 

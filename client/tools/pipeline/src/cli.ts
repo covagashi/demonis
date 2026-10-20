@@ -23,6 +23,7 @@ import { exportAccessories } from "./sprites/accessories";
 import { stageSpritesReview } from "./sprites/review";
 import { exportRiders } from "./sprites/riders";
 import { stageSprites } from "./sprites/stage";
+import { stageUiBanners } from "./ui/banners";
 import { stageVendor } from "./vendor/vendor";
 import { stageVerify } from "./verify/stage";
 
@@ -86,6 +87,7 @@ async function stageShapes(
   const icons = await stageShapesIcons(paths, o);
   const audio = await stageShapesAudio(paths);
   const demonis = await stageShapesDemonis(paths, o);
+  const banners = await stageUiBanners(paths);
   const errores =
     tiles.errors.length +
     tiles.unknownWarnings.length +
@@ -94,7 +96,8 @@ async function stageShapes(
     artworks.errors.length +
     icons.errors.length +
     audio.errors.length +
-    demonis.errors.length;
+    demonis.errors.length +
+    banners.errors.length;
   console.log(
     `shapes: tiles g=${tiles.ground} o=${tiles.object}, backgrounds=${tiles.backgrounds + bgs.files}, items=${items.itemIcons ?? items.icons}, audio=${audio.effects + audio.musics}, ${errores} errores`,
   );
@@ -106,6 +109,7 @@ async function stageShapes(
     icons.code,
     audio.code,
     demonis.code,
+    banners.code,
   ];
   return codes.some((x) => x !== 0) ? 1 : 0;
 }
@@ -149,6 +153,7 @@ const STAGES: Record<string, Stage> = {
   "shapes-icons": async (paths, opts) =>
     (await stageShapesIcons(paths, shapesOpts(opts))).code,
   "shapes-review": async (paths) => (await stageShapesReview(paths)).code,
+  "ui-banners": async (paths) => (await stageUiBanners(paths)).code,
   "shapes-audio": async (paths) => (await stageShapesAudio(paths)).code,
   "shapes-demonis": async (paths, opts) =>
     (await stageShapesDemonis(paths, shapesOpts(opts))).code,
