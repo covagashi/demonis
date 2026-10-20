@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN + OPUS (DEVIN: protocolo `YD*`, `YPR`/`ZPR`, `x*`, `Or*` con conjuntos, reducers y e2e; OPUS: catálogo de hechizos modernos y sprites de las 7 clases; SONNET: tres paneles React con maqueta cerrada) |
+| Ejecutor principal | SONNET + OPUS (SONNET: protocolo `YD*`, `YPR`/`ZPR`, `x*`, `Or*` con conjuntos, reducers, e2e y los tres paneles React con maqueta cerrada; OPUS: catálogo de hechizos modernos y sprites de las 7 clases) |
 | Revisión | OPUS por tarea en T4 y T5 (assets que heredan el combate y Héroes); SONNET por tarea en T6, T7 y T8; OPUS final |
 | Depende de | 27 (`HECHO`); usa el pipeline de sprites del 08, el de hechizos del 09, el sistema de diseño del 15, la barra del 16, el inventario, la ficha y el grimorio del 21 y el gestor de Héroes del 19 |
 | Carril | Serie |
@@ -159,7 +159,7 @@ Ejemplo: `YDC|9|0|1,2,3,4,5,6,7,8,10,11,12,21,22,23,24,25,26,27`.
 
 ## Tareas
 
-### T1: capturas de doble clase, Prestigio y conjuntos (DEVIN, captura con el bot y el oráculo)
+### T1: capturas de doble clase, Prestigio y conjuntos (SONNET, captura con el bot y el oráculo)
 
 - **Lectura:** `tools/oracle-proxy/README.md`; `docs/TESTING.md`; C9; este sprint, las tres
   secciones de protocolo.
@@ -185,7 +185,7 @@ Ejemplo: `YDC|9|0|1,2,3,4,5,6,7,8,10,11,12,21,22,23,24,25,26,27`.
   test -- golden` sigue en verde.
 - **Test primero:** no.
 
-### T2: doble clase y Prestigio en el núcleo (DEVIN, parsers y reducer con formato cerrado)
+### T2: doble clase y Prestigio en el núcleo (SONNET, parsers y reducer con formato cerrado)
 
 - **Lectura:** este sprint, «Doble clase» y «Prestigio»; C3 y C4; goldens de T1;
   `packages/game-core/src/heroes/events.ts` (sprint 19).
@@ -219,7 +219,7 @@ Ejemplo: `YDC|9|0|1,2,3,4,5,6,7,8,10,11,12,21,22,23,24,25,26,27`.
   golden `demonis/dualclass-*` y `demonis/prestige-*` en verde.
 - **Test primero:** sí (`selectXpBar` y la regla de espaciado tocan aritmética).
 
-### T3: equipamientos rápidos en el núcleo (DEVIN, reducer y reglas con spec cerrada)
+### T3: equipamientos rápidos en el núcleo (SONNET, reducer y reglas con spec cerrada)
 
 - **Lectura:** este sprint, «Equipamientos rápidos»; sprint 16, «Barra de objetos» y su
   `intents/shortcuts.ts`; sprint 21, `InventoryState`; goldens de T1.
@@ -386,7 +386,7 @@ Ejemplo: `YDC|9|0|1,2,3,4,5,6,7,8,10,11,12,21,22,23,24,25,26,27`.
   capturas `sprint28-quicksets.png` y `sprint28-quickset-dialog.png` aprobadas.
 - **Test primero:** no.
 
-### T9: e2e de doble clase, Prestigio y conjuntos (DEVIN, test contra Demonis)
+### T9: e2e de doble clase, Prestigio y conjuntos (SONNET, test contra Demonis)
 
 - **Lectura:** `docs/TESTING.md`; helpers del bot; este sprint, T2 y T3.
 - **Pasos:** `tools/bot/e2e/sprint28-demonis-character.e2e.ts`:

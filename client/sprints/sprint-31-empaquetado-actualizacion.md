@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN (electron-builder NSIS, almacén de assets por contenido, descarga diferencial, publicación, auto-actualización, comprobadores y e2e: todo verificable por comando) + SONNET (pantalla de descarga de recursos y aviso de actualización) |
+| Ejecutor principal | SONNET (electron-builder NSIS, almacén de assets por contenido, descarga diferencial, publicación, auto-actualización, comprobadores y e2e, todo verificable por comando, más la pantalla de descarga de recursos y el aviso de actualización) |
 | Revisión | Ninguna por tarea en T1 a T6 (checks nombrados); SONNET revisa T7; OPUS final del sprint (seguridad del actualizador y del protocolo `dca://`) |
 | Depende de | 00 (electron-vite y Playwright), 03 (`main`, `--dc-user-data`, `store`), 05 (`manifest.json` de C6, `_build/` no distribuible), 12 (protocolo `dca://`), 19 (sesiones de Héroes conectadas), 30 (ajustes e i18n) |
 | Carril | Serie |
@@ -95,7 +95,7 @@ userData/assets/
 
 ## Tareas
 
-### T1: instalador NSIS y endurecimiento (DEVIN, configuración con salida verificable)
+### T1: instalador NSIS y endurecimiento (SONNET, configuración con salida verificable)
 
 - **Lectura:** este sprint, «Endurecimiento del paquete»; documentación de electron-builder (NSIS, `files`, `publish` generic) y de `@electron/fuses`; `apps/desktop/package.json` (sprint 00).
 - **Pasos:**
@@ -106,7 +106,7 @@ userData/assets/
 - **Checks nombrados:** `pnpm release:build` termina con `dist/Demonis-Setup-<v>.exe`, `.blockmap` y `latest.yml`; `npx @electron/fuses read --app dist/win-unpacked/Demonis.exe` muestra `RunAsNode is Disabled` y `OnlyLoadAppFromAsar is Enabled`; tamaño del instalador ≤ 150 MB (salida de `dir` en el informe); test `second instance focuses existing window` (Playwright).
 - **Test primero:** no.
 
-### T2: almacén por contenido y protocolo `dca://` (DEVIN, reglas cerradas con tests sin red)
+### T2: almacén por contenido y protocolo `dca://` (SONNET, reglas cerradas con tests sin red)
 
 - **Lectura:** este sprint, «Disposición local»; C2 y C6; sprint 12 (registro actual de `dca://`, si existe en `apps/desktop/src/main`); documentación de `protocol.handle` de Electron.
 - **Pasos:**
@@ -116,7 +116,7 @@ userData/assets/
 - **Checks nombrados:** `AssetStore commit is atomic`, `AssetStore gc keeps current and previous`, `AssetServer resolves path through manifest sha1`, `AssetServer rejects traversal`, `AssetServer serves mp3 with audio/mpeg`, `AssetServer 503 without installed version`, `dev mode serves assets-out directly`.
 - **Test primero:** no.
 
-### T3: descarga diferencial (DEVIN, máquina de estados con servidor local y fallos inyectados)
+### T3: descarga diferencial (SONNET, máquina de estados con servidor local y fallos inyectados)
 
 - **Lectura:** este sprint, «Reglas de la descarga diferencial»; T2; `tools/release` `serve` (T4, se puede escribir primero su versión mínima).
 - **Pasos:**
@@ -127,7 +127,7 @@ userData/assets/
 - **Checks nombrados:** `downloads only files with unknown sha1`, `resumes part file with Range`, `retries 3 times then reports path`, `rejects manifest with wrong sha1`, `rejects manifest whose version does not match files`, `appTooOld when minApp is newer`, `noSpace before downloading`, `offline uses installed version`, `kill mid download keeps current version` (proceso hijo matado y relanzado).
 - **Test primero:** no.
 
-### T4: herramienta de publicación y servidor de pruebas (DEVIN, CLI con salida determinista)
+### T4: herramienta de publicación y servidor de pruebas (SONNET, CLI con salida determinista)
 
 - **Lectura:** este sprint, «Disposición remota»; sprint 05, formato de `manifest.json` y `stableStringify`.
 - **Pasos:**
@@ -138,7 +138,7 @@ userData/assets/
 - **Checks nombrados:** `publish copies only new objects`, `publish fails on sha1 mismatch with path`, `publish never copies _build`, `publish second run writes nothing`, `diff reports bytes to download`, `serve honors Range`, `serve injects failures n times`.
 - **Test primero:** no.
 
-### T5: actualizador de la app (DEVIN, reglas cerradas; sin parte visual)
+### T5: actualizador de la app (SONNET, reglas cerradas; sin parte visual)
 
 - **Lectura:** este sprint, «Auto-actualización de la app»; documentación de electron-updater (`autoUpdater`, eventos, `generic`); sprint 19 (`HeroesManager`, sesiones conectadas).
 - **Pasos:**
@@ -148,7 +148,7 @@ userData/assets/
 - **Checks nombrados:** `updater checks after 30s and every 6h`, `updater never restarts by itself`, `restartNow requires renderer call`, `updater reports connected sessions count`, `updater disabled in dev`.
 - **Test primero:** no.
 
-### T6: escáner del paquete y CI (DEVIN, comprobación por comando)
+### T6: escáner del paquete y CI (SONNET, comprobación por comando)
 
 - **Lectura:** `AGENTS.md` regla 1; T1; `.github/workflows/check.yml` (sprint 00).
 - **Pasos:**
@@ -166,7 +166,7 @@ userData/assets/
 - **Checks nombrados:** `AssetsScreen shows bytes and speed`, `AssetsScreen pause and resume`, `AssetsScreen noSpace message`, `UpdateNotice asks confirmation with connected sessions`; capturas `sprint31-assets-downloading.png`, `sprint31-assets-error.png`, `sprint31-update.png` aprobadas (umbral 1 %).
 - **Test primero:** no.
 
-### T8: e2e de instalación, descarga y actualización (DEVIN, flujo real en Windows)
+### T8: e2e de instalación, descarga y actualización (SONNET, flujo real en Windows)
 
 - **Lectura:** `docs/TESTING.md`; T1 a T5; `docs/release.md`.
 - **Pasos:** `apps/desktop/e2e/sprint31.spec.ts` (solo Windows, marcado `@release`):

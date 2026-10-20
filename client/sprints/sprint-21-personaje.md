@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN + SONNET (DEVIN: protocolo, reducers y reglas con spec cerrada; SONNET: los cuatro paneles React con el sistema de diseño) |
+| Ejecutor principal | SONNET (protocolo, reducers y reglas con spec cerrada; los cuatro paneles React con el sistema de diseño) |
 | Revisión | SONNET por tarea en T6, T7 y T8 (criterio visual); OPUS final del sprint |
 | Depende de | 20 (`HECHO`); usa el sistema de diseño del 15, el HUD del 16 y los datos de lang del 06 |
 | Carril | Serie |
@@ -205,7 +205,7 @@ efectos de **plantilla** (`itemstats`), cualquier parámetro `"0"` o vacío es a
 
 ## Tareas
 
-### T1: capturas golden del personaje (DEVIN, mecánico con el oráculo y el bot)
+### T1: capturas golden del personaje (SONNET, mecánico con el oráculo y el bot)
 
 - **Lectura:** `tools/oracle-proxy/README.md` (sprint 01); `docs/TESTING.md`; C9 de
   `docs/CONTRACTS.md`; este sprint, sección "Contexto mínimo".
@@ -232,7 +232,7 @@ efectos de **plantilla** (`itemstats`), cualquier parámetro `"0"` o vacío es a
   `pnpm test -- golden` sigue en verde (los nuevos casos aún sin parser cuentan como `unknown`).
 - **Test primero:** no.
 
-### T2: objeto, efectos, rareza y texto de efectos (DEVIN, test primero)
+### T2: objeto, efectos, rareza y texto de efectos (SONNET, test primero)
 
 - **Lectura:** este sprint ("Formato del objeto", "Texto de efectos"); `docs/CONTRACTS.md` C3;
   `docs/research/03-pipeline-assets.md` §5.2 (fila `items`, `itemstats`, `effects`).
@@ -268,7 +268,7 @@ efectos de **plantilla** (`itemstats`), cualquier parámetro `"0"` o vacío es a
   `marks over and exo effects`.
 - **Test primero:** sí (interpreta reglas de formato y de rareza).
 
-### T3: inventario en el núcleo (DEVIN, reducer con spec cerrada)
+### T3: inventario en el núcleo (SONNET, reducer con spec cerrada)
 
 - **Lectura:** este sprint ("Guid", "Envíos de objetos", posiciones); C3 y C4 de
   `docs/CONTRACTS.md`; el reducer de sesión existente (`packages/game-core/src/reduce.ts` o
@@ -296,7 +296,7 @@ efectos de **plantilla** (`itemstats`), cualquier parámetro `"0"` o vacío es a
   `emits OM with quantity only when given`, golden de `item/*` en verde.
 - **Test primero:** no (spec cerrada); los goldens van antes que el código por la regla 9.
 
-### T4: ficha, boost y grimorio (DEVIN, test primero)
+### T4: ficha, boost y grimorio (SONNET, test primero)
 
 - **Lectura:** este sprint (`As`, `AB`, "Hechizos"); `docs/research/03-pipeline-assets.md` §5.2
   (filas `classes` y `spells`); C4.
@@ -324,7 +324,7 @@ efectos de **plantilla** (`itemstats`), cualquier parámetro `"0"` o vacío es a
   `stats/*` y `spell/*` en verde.
 - **Test primero:** sí (aritmética de costes).
 
-### T5: oficios (DEVIN, reducer con spec cerrada)
+### T5: oficios (SONNET, reducer con spec cerrada)
 
 - **Lectura:** este sprint ("Oficios"); `docs/research/03-pipeline-assets.md` §5.2 (filas `jobs`,
   `skills`); C4.
@@ -422,7 +422,7 @@ efectos de **plantilla** (`itemstats`), cualquier parámetro `"0"` o vacío es a
   setJobOptions`; captura `sprint21-jobs.png` aprobada.
 - **Test primero:** no.
 
-### T9: e2e del personaje (DEVIN, test contra Demonis)
+### T9: e2e del personaje (SONNET, test contra Demonis)
 
 - **Lectura:** `docs/TESTING.md`; helpers del bot (`waitForPacket`, `resetCharacter`, comandos
   admin) del sprint 04; este sprint, T1.

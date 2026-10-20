@@ -1,7 +1,8 @@
 # demonis-cliente: instrucciones para agentes
 
 Cliente de escritorio sin Flash para el servidor Java Demonis (Dofus Retro 1.43.7).
-Trabajan en él varios agentes: Devin SWE-2, Claude Opus, Claude Sonnet y Claude Haiku.
+Trabajan en él agentes de Claude: Opus, Sonnet y Haiku. Devin ya no se usa (desde el 20-oct-2026): las
+tareas que los sprints cerrados atribuyen a DEVIN son historia; en los pendientes ya están repartidas.
 Este fichero manda sobre cualquier costumbre propia del agente.
 
 ## Global rules
@@ -30,14 +31,11 @@ Cada sprint y cada tarea declaran su ejecutor con una línea de motivo. Reparto 
 
 | Ejecutor | Para qué | Por qué |
 |---|---|---|
-| **DEVIN** (Devin SWE-2) | Protocolo, parsers, reducers con spec cerrada, CLI, etapas del pipeline con salida determinista, tests, empaquetado | Rinde bien con especificación exacta y criterios verificables por comando; falla en UI/GUI |
-| **SONNET** (Sonnet 5.5, `high`) | Paneles y pantallas React siguiendo el sistema de diseño, pegamento de render, revisiones por tarea | Buen criterio visual con referencias claras |
+| **SONNET** (Sonnet 5.5, `high`) | Protocolo, parsers, reducers con spec cerrada, CLI, etapas del pipeline con salida determinista, tests, e2e y empaquetado; paneles y pantallas React siguiendo el sistema de diseño, pegamento de render, revisiones por tarea | Rinde bien con especificación exacta y criterios verificables por comando, y tiene buen criterio visual con referencias claras |
 | **OPUS** (Opus 5.5, `high`) | Contratos e invariantes: sistema de diseño, renderer del mundo, sprites con zonas de color y accesorios, hechizos, arquitectura de Héroes, UI de combate, revisiones finales | Problemas abiertos o donde un error se propaga a varios sprints |
 | **HAIKU** (Haiku 4.5) | Trabajo mecánico de Claude: andamiaje, conversiones, ejecutar verificaciones, merges, ediciones de documentación por script | Barato y suficiente para lo mecánico |
 
 Orquestador de sesión Claude: Opus 5.5 en `medium`, nunca Fable. Fable 5.1 en `high` solo como escalado, tras un fallo de Opus en una pregunta concreta, y se anota en el informe.
-
-Si una tarea DEVIN incluye trabajo visual fino, Devin hace la lógica y los tests y deja la parte visual marcada `PENDIENTE-UI` en el informe; la recoge SONNET u OPUS.
 
 ## Proceso
 

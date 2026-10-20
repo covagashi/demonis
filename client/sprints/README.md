@@ -38,25 +38,25 @@ A partir del sprint 12 se sigue en serie, en orden numérico.
 | 11 | Núcleo del mapa: rejilla, celdas, caminos y codificación de rutas | DEVIN (test primero) | Base |
 | 12 | Renderer del mundo: capas, fondo, máscara, profundidad, cámara y picking | OPUS | Base |
 | 13 | Actores: sprites teñidos, accesorios, animación y nombres | OPUS | Base |
-| 14 | Movimiento, interacción con el mapa y cambio de mapa | DEVIN + SONNET | Base |
+| 14 | Movimiento, interacción con el mapa y cambio de mapa | SONNET | Base |
 | 15 | Sistema de diseño React, shell de la app y pantallas de login y personaje | OPUS | Base |
 | 16 | HUD: banner, chat, barras de vida/PA/PM y menú contextual | SONNET | Base |
-| 17 | Combate en el núcleo: máquina de estados, línea de visión, zonas y alcance | DEVIN (test primero) | **Sí** |
+| 17 | Combate en el núcleo: máquina de estados, línea de visión, zonas y alcance | SONNET (test primero) | **Sí** |
 | 18 | Combate en pantalla: colocación, turnos, previsualización y efectos | OPUS | **Sí** |
-| 19 | **Héroes I**: multisesión, roster, equipos guardados y cambio de héroe | OPUS + DEVIN | **Objetivo** |
+| 19 | **Héroes I**: multisesión, roster, equipos guardados y cambio de héroe | OPUS + SONNET | **Objetivo** |
 | 20 | **Héroes II**: grupo, seguir al maestro, pelea compartida y transferencias | OPUS | **Objetivo** |
-| 21 | Personaje: inventario, ficha, características y hechizos | DEVIN + SONNET | Indirecto |
-| 22 | PNJ, diálogos, tiendas, intercambio y banco | DEVIN + SONNET | Indirecto |
-| 23 | Social: grupo, amigos y enemigos, gremio y chat avanzado | DEVIN + SONNET | Indirecto |
-| 24 | Sistemas del mundo: zaap y zaapi, oficios y artesanía, monturas, casas y cercados | DEVIN + SONNET | No |
-| 25 | Demonis: HDV moderno | DEVIN + SONNET | No |
-| 26 | Demonis: forjamagia moderna | DEVIN + SONNET | No |
-| 27 | Demonis: logros, bestiario y enciclopedia | DEVIN + SONNET | No |
-| 28 | Demonis: clases modernas, doble clase, Prestige y equipamientos rápidos | DEVIN + OPUS | No |
-| 29 | Demonis: Frigost, misiones, compañeros, SmartLoot y Gladiatrool | DEVIN + SONNET | No |
+| 21 | Personaje: inventario, ficha, características y hechizos | SONNET | Indirecto |
+| 22 | PNJ, diálogos, tiendas, intercambio y banco | SONNET | Indirecto |
+| 23 | Social: grupo, amigos y enemigos, gremio y chat avanzado | SONNET | Indirecto |
+| 24 | Sistemas del mundo: zaap y zaapi, oficios y artesanía, monturas, casas y cercados | SONNET | No |
+| 25 | Demonis: HDV moderno | SONNET | No |
+| 26 | Demonis: forjamagia moderna | SONNET | No |
+| 27 | Demonis: logros, bestiario y enciclopedia | SONNET | No |
+| 28 | Demonis: clases modernas, doble clase, Prestige y equipamientos rápidos | SONNET + OPUS | No |
+| 29 | Demonis: Frigost, misiones, compañeros, SmartLoot y Gladiatrool | SONNET | No |
 | 30 | Audio, ajustes, atajos de teclado e i18n | SONNET | Indirecto |
-| 31 | Empaquetado: instalador de Windows, distribución de assets y actualización | DEVIN | No |
-| 32 | Paridad final y retirada del cliente Flash | OPUS (revisión) + DEVIN | Cierre |
+| 31 | Empaquetado: instalador de Windows, distribución de assets y actualización | SONNET | No |
+| 32 | Paridad final y retirada del cliente Flash | OPUS (revisión) + SONNET | Cierre |
 
 Primer corte de producto: **fin del sprint 18** (login, mapa, movimiento y pelea en la app).
 Corte del objetivo: **fin del sprint 20** (equipo de héroes jugando en una sola ventana).

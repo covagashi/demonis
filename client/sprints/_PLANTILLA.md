@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN / SONNET / OPUS (una línea de motivo) |
+| Ejecutor principal | SONNET / SONNET / OPUS (una línea de motivo) |
 | Revisión | Ninguna (mecánico con checks) / SONNET por tarea / OPUS final |
 | Depende de | Sprints con informe `HECHO` |
 | Carril | A / B / serie |

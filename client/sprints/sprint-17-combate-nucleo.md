@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN (protocolo de pelea, reducers con spec cerrada y aritmética de reglas con tablas de casos; nada visual); OPUS solo en T1 (contrato `FightState`, del que dependen los sprints 18, 19 y 20) |
+| Ejecutor principal | SONNET (protocolo de pelea, reducers con spec cerrada y aritmética de reglas con tablas de casos; nada visual); OPUS solo en T1 (contrato `FightState`, del que dependen los sprints 18, 19 y 20) |
 | Revisión | OPUS revisa T3, T5 y T6 al cierre (línea de visión, máquina de pelea y acuses son la base de la pelea compartida de Héroes); el resto pasa directo con sus checks en verde |
 | Depende de | 11, 13, 14 y 16 con informe `HECHO` (y por cadena 02, 03, 04) |
 | Carril | Serie |
@@ -469,7 +469,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
 - **Checks nombrados:** `pnpm check` en verde con los tipos; `docs/fight.md` enumera F1 a F8.
 - **Test primero:** no (contrato).
 
-### T2: parsers y emisores de pelea (DEVIN, formatos cerrados con ejemplo y línea Java)
+### T2: parsers y emisores de pelea (SONNET, formatos cerrados con ejemplo y línea Java)
 
 - **Lectura:** este sprint, «Paquetes S→C», «Cambio de control», «Acciones `GA`», «Paquetes C→S» y
   «Fin de pelea»; `docs/CONTRACTS.md` C3; `packages/protocol/src/packets/move.ts` (sprint 14);
@@ -497,7 +497,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
   `emits fight lines`, golden `fight/pvm.jsonl` y `fight/rejoin.jsonl` sin `malformed`.
 - **Test primero:** no.
 
-### T3: línea de visión y zonas del servidor (DEVIN, aritmética con tablas cerradas)
+### T3: línea de visión y zonas del servidor (SONNET, aritmética con tablas cerradas)
 
 - **Lectura:** este sprint, «Línea de visión del servidor» y «Zonas de efecto»;
   `../Demonis/02-game/src/common/PathFinding.java:126-213, 2004-2275, 2563-2665`;
@@ -519,7 +519,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
   `zoneCells: matches reference json`, `zoneCells: no duplicates in range`.
 - **Test primero:** sí.
 
-### T4: alcance, celdas alcanzables y placaje (DEVIN, reglas con orden y casos cerrados)
+### T4: alcance, celdas alcanzables y placaje (SONNET, reglas con orden y casos cerrados)
 
 - **Lectura:** este sprint, «Alcance de hechizos» y «Movimiento en pelea, celdas alcanzables y placaje»;
   `docs/research/04-reglas-cliente.md` §4.3-4.5; `packages/game-core/src/rules/pathfinding.ts` (sprint 11);
@@ -544,7 +544,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
   `reachableCells: bfs matches findPath`, `tackleEscapeChance: table`, `truncateAtTackle: stops at first cell with 1 to 3 enemies`.
 - **Test primero:** sí.
 
-### T5: máquina de pelea y cambio de control (DEVIN, reducer con reglas cerradas; OPUS revisa al cierre)
+### T5: máquina de pelea y cambio de control (SONNET, reducer con reglas cerradas; OPUS revisa al cierre)
 
 - **Lectura:** este sprint, «Decisiones de comportamiento», «Acciones `GA`», «Cambio de control» y
   «Ampliación de C4»; `docs/fight.md` (T1); `packages/game-core/src/movement/reducer.ts` y
@@ -589,7 +589,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
   `selectDisplayedHp: uses GTM in fight` (el del sprint 16, en verde con `FightState`).
 - **Test primero:** sí.
 
-### T6: intenciones de pelea y programador (DEVIN, reglas locales y orden de paquetes cerrados; OPUS revisa al cierre)
+### T6: intenciones de pelea y programador (SONNET, reglas locales y orden de paquetes cerrados; OPUS revisa al cierre)
 
 - **Lectura:** este sprint, «Paquetes C→S» y «Decisiones de comportamiento» (3, 6 y 7);
   `packages/game-core/src/movement/scheduler.ts` e `intents/move.ts` (sprint 14); `docs/fight.md` (T1).
@@ -620,7 +620,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
   `duel: challenge accept refuse lines`, `heroes: two sessions in a duel ack and pass independently`.
 - **Test primero:** sí.
 
-### T7: escenarios grabados y e2e contra Demonis (DEVIN, flujos reales con checks por paquete)
+### T7: escenarios grabados y e2e contra Demonis (SONNET, flujos reales con checks por paquete)
 
 - **Lectura:** `tools/bot/README.md`; este sprint, «Paquetes C→S» y «Decisiones de comportamiento»;
   `tools/bot/e2e/sprint14-move.e2e.ts`; `docs/TESTING.md`.

@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | SONNET (ventana de ajustes y editor de atajos sobre el sistema de diseño) + DEVIN (índice y motor de audio, almacén de ajustes, registro y despachador de atajos, motor i18n y comprobadores) + OPUS (ciclo día/noche en el renderer, que toca la escena del mundo) |
-| Revisión | SONNET por tarea en T7 a T9; OPUS final del sprint. T1 a T6 (DEVIN) pasan directas con sus checks en verde |
+| Ejecutor principal | SONNET (ventana de ajustes y editor de atajos sobre el sistema de diseño; índice y motor de audio, almacén de ajustes, registro y despachador de atajos, motor i18n y comprobadores) + OPUS (ciclo día/noche en el renderer, que toca la escena del mundo) |
+| Revisión | SONNET por tarea en T7 a T9; OPUS final del sprint. T1 a T6 (spec cerrada) pasan directas con sus checks en verde |
 | Depende de | 07 (exportación de audio), 12 (renderer y `setGridVisible`), 13 (eventos `actorAnimEvent` de sonido), 15 (`t()`, escala, componentes), 16 (HUD, chat y barra de accesos), 19 (`routeAudio`, `audioGate`, `heroes.controls`), 24 (teclado de código), 26 (`MERGE_RUNE`) |
 | Carril | Serie |
 | Acerca al modo Héroes | Indirecto: la música sale solo de la principal y los efectos solo de la sesión visible (D §2.6), y los ajustes son únicos para todo el equipo (sprint 19, «Opciones compartidas») |
@@ -199,7 +199,7 @@ Registro de acciones (ids en inglés; defectos tomados de la distribución 3 de 
 
 ## Tareas
 
-### T1: índice de audio y funciones puras de sonido (DEVIN, datos y reglas con salida determinista)
+### T1: índice de audio y funciones puras de sonido (SONNET, datos y reglas con salida determinista)
 
 - **Lectura:** este sprint, «Audio en lang» y forma de `index.json`; A §8.2; `tools/pipeline` (etapa de audio del sprint 07, si existe); `lang/es/audio.json` del sprint 06.
 - **Pasos:**
@@ -210,7 +210,7 @@ Registro de acciones (ids en inglés; defectos tomados de la distribución 3 de 
 - **Checks nombrados:** `audio index matches C6 shape`, `audio-index: same output twice` (si se crea la etapa), `resolveSound: hit_defaut resolves via uppercase`, `resolveSound: numeric id`, `resolveSound: GAME_EVENT is null`, `selectMusic: zero keeps none`, `nextAmbientNoise: delay within min max`, `nextAmbientNoise: deterministic with seeded rng`.
 - **Test primero:** no.
 
-### T2: `AudioManager` con dos buses (DEVIN, motor con reglas cerradas y tests con un `AudioContext` falso)
+### T2: `AudioManager` con dos buses (SONNET, motor con reglas cerradas y tests con un `AudioContext` falso)
 
 - **Lectura:** este sprint, «Dos buses y Héroes»; sprint 19, `audio.ts` y `audioGate`; T1; documentación de Web Audio (`GainNode`, `MediaElementAudioSourceNode`).
 - **Pasos:**
@@ -222,7 +222,7 @@ Registro de acciones (ids en inglés; defectos tomados de la distribución 3 de 
 - **Checks nombrados:** `AudioManager: music only follows primary map`, `AudioManager: sfx from inactive session is dropped`, `AudioManager: same music does not restart`, `AudioManager: crossfade lasts 1500ms`, `AudioManager: mute music keeps slider value`, `AudioManager: volume 150 gives gain 1.5`, `AudioManager: voice limit drops oldest`, `AudioManager: unfocused mutes master when enabled`, `bridge: turn start sound respects setting`.
 - **Test primero:** no.
 
-### T3: almacén de ajustes y hooks (DEVIN, validación con límites exactos)
+### T3: almacén de ajustes y hooks (SONNET, validación con límites exactos)
 
 - **Lectura:** este sprint, «`SettingsV1`»; C2 (`store`); sprint 03, T6 (rechazos de `store`); sprint 19, «Opciones compartidas».
 - **Pasos:**
@@ -233,7 +233,7 @@ Registro de acciones (ids en inglés; defectos tomados de la distribución 3 de 
 - **Checks nombrados:** `parseSettings: unknown keys dropped`, `parseSettings: out of range falls back with error`, `parseSettings: never throws on garbage`, `settings store debounces writes 300ms`, `settings store keeps defaults on corrupt file`, `settings are global not per session`.
 - **Test primero:** no.
 
-### T4: registro, teclas y despachador de atajos (DEVIN, reglas de coincidencia con tabla de casos)
+### T4: registro, teclas y despachador de atajos (SONNET, reglas de coincidencia con tabla de casos)
 
 - **Lectura:** este sprint, «Teclas» y la tabla del registro; sprint 19, «Atajos» y `controls.ts`; sprint 16, T6 (orden de `Esc`).
 - **Pasos:**
@@ -245,7 +245,7 @@ Registro de acciones (ids en inglés; defectos tomados de la distribución 3 de 
 - **Checks nombrados:** `canonicalKey: KeyQ with key a gives A`, `canonicalKey: Digit1 on AZERTY stays Digit1`, `matchBinding: requires exact modifiers`, `resolveAction: chat context wins over world`, `resolveAction: typing blocks letters but not F1`, `validateBindings: detects clash with heroes Alt+2`, `validateBindings: Alt+H reserved`, `validateBindings: fixed action cannot be emptied`, `registry defaults match lang SSK layout 3`, `dispatcher: hold action gets keyup`.
 - **Test primero:** sí (interpreta las reglas de coincidencia y precedencia del cliente original).
 
-### T5: motor i18n, francés y comprobador (DEVIN, mecánico con checks por comando)
+### T5: motor i18n, francés y comprobador (SONNET, mecánico con checks por comando)
 
 - **Lectura:** este sprint, «i18n»; `packages/ui/src/i18n/index.ts` (sprint 15); A §5.3.
 - **Pasos:**
@@ -256,7 +256,7 @@ Registro de acciones (ids en inglés; defectos tomados de la distribución 3 de 
 - **Checks nombrados:** `t: plural one and other in es`, `t: falls back to es when fr misses`, `formatNumber: thin space thousands`, `lang loader falls back to fr family`, `lang overrides replace lang keys`, `check-i18n: flags literal JSX text` (fichero de prueba), `pnpm check` en verde con `check-i18n`.
 - **Test primero:** no.
 
-### T6: aplicar los ajustes a sus consumidores (DEVIN, cableado sin maquetación)
+### T6: aplicar los ajustes a sus consumidores (SONNET, cableado sin maquetación)
 
 - **Lectura:** este sprint, columna «Consumidor» de `SettingsV1` y del registro; `useSetting` y `useShortcut` (T3 y T4); ficheros de cada consumidor que nombra la tabla.
 - **Pasos:**
@@ -295,7 +295,7 @@ Registro de acciones (ids en inglés; defectos tomados de la distribución 3 de 
 - **Checks nombrados:** `ShortcutsTab records binding and saves`, `ShortcutsTab shows clash and replaces`, `ShortcutsTab fixed action locked`, `ShortcutsTab heroes section read only`, `check-i18n` con `fr` al 100 %; captura `sprint30-options-shortcuts.png` aprobada.
 - **Test primero:** no.
 
-### T10: e2e de la app (DEVIN, flujos reales sin criterio visual)
+### T10: e2e de la app (SONNET, flujos reales sin criterio visual)
 
 - **Lectura:** `docs/TESTING.md`; `apps/desktop/e2e` (sprints 15, 16 y 19); hooks de prueba de T2 (`stats()`).
 - **Pasos:** `apps/desktop/e2e/sprint30.spec.ts` con `--dc-user-data` temporal y dos cuentas (`dctest1` principal, `dctest2`): (1) bajar «Música» a 10, reiniciar la app y comprobar que sigue en 10; (2) pulsar `I` con el mundo enfocado abre el inventario; con el foco en el chat, `I` escribe una «i»; (3) reasignar `openInventory` a `Shift+I`, comprobar que `I` ya no abre y `Shift+I` sí; (4) con las dos sesiones, `AudioManager.stats()` muestra la música del mapa de la principal y, al cambiar a `h2` en otro mapa, el ambiente del mapa de `h2` sin cambiar la música; (5) cambiar a francés y comprobar el título «Options» de la ventana sin reiniciar.

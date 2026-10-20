@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN + SONNET (DEVIN: parsers `ZHA`, cola de comandos de chat, conversión de XML a JSON y selectores; SONNET: ventanas Logros y Enciclopedia con maqueta cerrada) |
-| Revisión | SONNET por tarea en T6, T7 y T8 (criterio visual); las tareas DEVIN pasan directas con sus checks en verde; OPUS final del sprint |
+| Ejecutor principal | SONNET (parsers `ZHA`, cola de comandos de chat, conversión de XML a JSON y selectores; ventanas Logros y Enciclopedia con maqueta cerrada) |
+| Revisión | SONNET por tarea en T6, T7 y T8 (criterio visual); las tareas de spec cerrada pasan directas con sus checks en verde; OPUS final del sprint |
 | Depende de | 26 (`HECHO`); usa el sistema de diseño del 15, el chat y `say` del 16, los objetos y `describeItemEffects` del 21, la conversión de datos del 06 y la exportación de formas del 07 |
 | Carril | Serie |
 | Acerca al modo Héroes | No. Los logros son por sesión (`sessionId` explícito) y el panel Héroes no los usa; el bestiario es un dato estático compartido |
@@ -216,7 +216,7 @@ type BestiaryMonster = { id:number; name:string; gfx:number; type:"boss"|"archi"
 
 ## Tareas
 
-### T1: capturas de logros (DEVIN, captura con el bot y el oráculo)
+### T1: capturas de logros (SONNET, captura con el bot y el oráculo)
 
 - **Lectura:** `tools/oracle-proxy/README.md` (sprint 01); `docs/TESTING.md`; C9 de
   `docs/CONTRACTS.md`; este sprint, «Comando `.succes`» y «Paquetes `ZHA`».
@@ -242,7 +242,7 @@ type BestiaryMonster = { id:number; name:string; gfx:number; type:"boss"|"archi"
   `pnpm test -- golden` sigue en verde.
 - **Test primero:** no.
 
-### T2: cola de comandos de chat (DEVIN, regla de antiflood con spec cerrada)
+### T2: cola de comandos de chat (SONNET, regla de antiflood con spec cerrada)
 
 - **Lectura:** este sprint, «Comando `.succes`»; sprint 16, «Chat: formatos exactos» (envío,
   antiflood) y su `packages/game-core/src/intents/chat.ts`; `docs/CONTRACTS.md` C4.
@@ -266,7 +266,7 @@ type BestiaryMonster = { id:number; name:string; gfx:number; type:"boss"|"archi"
   `runCommand: refuses over 200 chars`, `splitIdList: never splits an id`.
 - **Test primero:** sí (aritmética de tiempos y regla de antiflood del servidor).
 
-### T3: logros en el núcleo (DEVIN, parsers y reducer con formato cerrado)
+### T3: logros en el núcleo (SONNET, parsers y reducer con formato cerrado)
 
 - **Lectura:** este sprint, «Paquetes `ZHA`» y «Comando `.succes`»; `docs/CONTRACTS.md` C3 y C4;
   goldens de T1; `packages/game-core/src/intents/commands.ts` (T2).
@@ -311,7 +311,7 @@ type BestiaryMonster = { id:number; name:string; gfx:number; type:"boss"|"archi"
   `demonis/achievements-*` en verde.
 - **Test primero:** no (formato cerrado); los goldens van antes que el código por la regla 9.
 
-### T4: bestiario y enciclopedia en el pipeline (DEVIN, conversión de datos determinista)
+### T4: bestiario y enciclopedia en el pipeline (SONNET, conversión de datos determinista)
 
 - **Lectura:** este sprint, «Bestiario» y «Salida del pipeline»; `tools/pipeline/src/cli.ts`
   (sprint 05); `docs/research/03-pipeline-assets.md` §5.2 (fila `items`) y §8.4 (último punto).
@@ -337,7 +337,7 @@ type BestiaryMonster = { id:number; name:string; gfx:number; type:"boss"|"archi"
   `demonis-bestiary: 1440 monstruos, 673 retratos, 3780 objetos, 0 errores`.
 - **Test primero:** no.
 
-### T5: iconos de logros en el pipeline y núcleo del bestiario (DEVIN, datos y filtros puros)
+### T5: iconos de logros en el pipeline y núcleo del bestiario (SONNET, datos y filtros puros)
 
 - **Lectura:** este sprint, «Iconos de logro y categoría» y «Salida del pipeline»; informe del
   sprint 07 (exportación de formas estáticas a PNG/WebP); `packages/assets-runtime/src/index.ts`.
@@ -460,7 +460,7 @@ type BestiaryMonster = { id:number; name:string; gfx:number; type:"boss"|"archi"
   `sprint27-plus-menu.png` aprobada.
 - **Test primero:** no.
 
-### T9: e2e de logros (DEVIN, test contra Demonis)
+### T9: e2e de logros (SONNET, test contra Demonis)
 
 - **Lectura:** `docs/TESTING.md`; helpers del bot (`waitForPacket`, `resetCharacter`); este
   sprint, T2 y T3.

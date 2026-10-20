@@ -13,8 +13,8 @@ por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario acept
 | T1 tokens, escala, base y comprobador | orquestador (Opus 5.5) | `main`, `client: sprint-15: T1 tokens, escala, base y check-tokens` | HECHO |
 | T2 primitivas de formulario y medida | orquestador (Opus 5.5) | `main`, `client: sprint-15: T2 primitivas de formulario y medida` | HECHO (capturas en T4) |
 | T3 ventanas, menús, listas y huecos | orquestador (Opus 5.5) | `main`, `client: sprint-15: T3 ventanas, menús, listas y huecos de objeto` | HECHO (capturas en T4) |
-| T4 catálogo Ladle y capturas | orquestador (Opus 5.5; Devin no está en esta sesión) | `main`, `client: sprint-15: T4 catálogo Ladle y capturas del catálogo` | HECHO |
-| T5 núcleo de las pantallas previas | `s15_t5` (Sonnet 5.5; Devin no está en esta sesión) | worktree `worktree-agent-a198f708cd194b734` (`6a03cf9`), traído a `main` con cherry-pick | HECHO |
+| T4 catálogo Ladle y capturas | orquestador (Opus 5.5) | `main`, `client: sprint-15: T4 catálogo Ladle y capturas del catálogo` | HECHO |
+| T5 núcleo de las pantallas previas | `s15_t5` (Sonnet 5.5) | worktree `worktree-agent-a198f708cd194b734` (`6a03cf9`), traído a `main` con cherry-pick | HECHO |
 | T6 shell, login, cola, apodo y servidores | | | pendiente |
 | T7 personajes, creación y borrado | | | pendiente |
 | T8 escenario de réplica y e2e | | | pendiente |

@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN (capturas, parser `YFM`, tabla estática de runas, filas Min/Max/Modif, reducer, serie de intentos y e2e) + OPUS (ventana del taller: tres zonas densas, tabla con selección por celda y muchos estados; D §4 fila 20 la marca como UI alta) |
-| Revisión | OPUS final; T2 a T5 (DEVIN) pasan directas con sus checks en verde; T6 y T7 llevan revisión con capturas |
+| Ejecutor principal | SONNET (capturas, parser `YFM`, tabla estática de runas, filas Min/Max/Modif, reducer, serie de intentos y e2e) + OPUS (ventana del taller: tres zonas densas, tabla con selección por celda y muchos estados; D §4 fila 20 la marca como UI alta) |
+| Revisión | OPUS final; T2 a T5 (spec cerrada) pasan directas con sus checks en verde; T6 y T7 llevan revisión con capturas |
 | Depende de | 21 (inventario, `parseItemString`, `parseEffects`, `formatEffect`, rareza, `JobsState`), 22 (máquina de intercambio, `leaveExchange`), 24 (taller nativo `ECK3`, `CraftState`, ventana `craft`) |
 | Carril | Serie |
 | Acerca al modo Héroes | No. Cada sesión tiene su propio taller; la serie se detiene si cambia la sesión activa (pregunta 2) |
@@ -120,7 +120,7 @@ El taller se abre con `ECK3|<casillas>;<skill>` (sprint 24, `job/JobAction.java:
 
 ## Tareas
 
-### T1: capturas del taller moderno con el oráculo y el bot (DEVIN, captura sin criterio visual)
+### T1: capturas del taller moderno con el oráculo y el bot (SONNET, captura sin criterio visual)
 
 - **Lectura:** `tools/oracle-proxy/CAPTURAS.md`; C9; este sprint, «Paquetes `YFM`», «Talleres de forjamagia» y «Comportamiento del taller».
 - **Pasos:**
@@ -133,7 +133,7 @@ El taller se abre con `ECK3|<casillas>;<skill>` (sprint 24, `job/JobAction.java:
 - **Checks nombrados:** cada fichero con líneas `in`; `pnpm --filter @dc/oracle-proxy start lint fixtures` → `OK`; tabla de formatos en el informe.
 - **Test primero:** no.
 
-### T2: parser y emisores `YFM` (DEVIN, formato cerrado con goldens)
+### T2: parser y emisores `YFM` (SONNET, formato cerrado con goldens)
 
 - **Lectura:** este sprint, «Paquetes `YFM`»; `packages/protocol/src/items/itemString.ts` (sprint 21, `parseEffects` y rareza); C3; goldens `fm/*` de T1.
 - **Pasos:**
@@ -144,7 +144,7 @@ El taller se abre con `ECK3|<casillas>;<skill>` (sprint 24, `job/JobAction.java:
 - **Checks nombrados:** `parses YFM ready with runes and equipment`, `parses YFM confirmed with object before and outcome`, `strips f186 from FM object stats`, `parses YFM refused without session`, `parses YFM with keys in any order`, `rejects YFM with schema 2 as malformed`, `fmAttempt rejects line over 250 chars`, `fmAttempt formats seven fields`, golden `fm/*` en verde.
 - **Test primero:** no (spec cerrada; goldens primero por la regla 9).
 
-### T3: tabla de runas, filas de la tabla e historial (DEVIN, aritmética de límites con tabla de casos)
+### T3: tabla de runas, filas de la tabla e historial (SONNET, aritmética de límites con tabla de casos)
 
 - **Lectura:** este sprint, «Tabla estática de runas» y «Reglas de las filas»; `Demonis/00-kit/db-1.43.7/demonis_game.sql` (solo tablas `runes` e `item_template`, con `grep`); `packages/game-core/src/items/effectText.ts` (sprint 21).
 - **Pasos:**
@@ -156,7 +156,7 @@ El taller se abre con `ECK3|<casillas>;<skill>` (sprint 24, `job/JobAction.java:
 - **Checks nombrados:** `gen-fm-runes: 53 runes and same output twice`, `runeTier: Fo Pa Fo Ra Fo are 0 1 2`, `runeTier: Vi tiers by bonus 3 10 30`, `runesForEffect: Ga Pa alone in tier 0`, `buildFmRows: max zero means fixed value`, `buildFmRows: modif plus over max`, `buildFmRows: modif minus under min`, `buildFmRows: modif dash inside range`, `buildFmRows: exotic row after reference`, `buildFmRows: missing reference effect has value 0`, `buildFmRows: weapon effect has no runes`, `buildFmRows: cell disabled without stock`, `diffEffects: plus three chance 11 to 14`, `diffEffects: EC lists every loss`.
 - **Test primero:** sí (interpreta la regla de límites y toca aritmética).
 
-### T4: estado del taller, intenciones y conductor de la serie (DEVIN, reducer y máquina con spec cerrada)
+### T4: estado del taller, intenciones y conductor de la serie (SONNET, reducer y máquina con spec cerrada)
 
 - **Lectura:** este sprint, «Paquetes `YFM`» (reglas 1 a 10) y «Comportamiento del taller»; tabla de T1 en su informe; `packages/game-core/src/state/exchange.ts` (sprint 22) y `state/craft.ts` (sprint 24); C4 y `Clock` (sprint 03).
 - **Pasos:**
@@ -175,7 +175,7 @@ El taller se abre con `ECK3|<casillas>;<skill>` (sprint 24, `job/JobAction.java:
 - **Checks nombrados:** `fm opens on ECK3 with maging skill`, `fm ignores ECK3 with bakery skill`, `fm ignores YFM of another owner`, `fmAttempt uses last seq plus one`, `fmAttempt refused locally when exhausted`, `confirmed moves selection to new object guid`, `refused keeps reserved seq`, `uncertain blocks attempts and native switch`, `selection change stops series`, `series stops on exhausted after last rune`, `series resends same seq once after 5s`, `series times out after 15s as uncertain`, `fmRead throttled under 300ms`, `fmToModern refused while native craft has ingredients`, `EV clears fm state`, `scenario sprint26-fm reduces to snapshot`.
 - **Test primero:** no.
 
-### T5: selector de la vista (DEVIN, datos para la UI sin maquetación)
+### T5: selector de la vista (SONNET, datos para la UI sin maquetación)
 
 - **Lectura:** este sprint, «Reglas de las filas»; `rows.ts` y `history.ts` (T3); estado de T4; selectores de inventario del sprint 21.
 - **Pasos:**
@@ -209,7 +209,7 @@ El taller se abre con `ECK3|<casillas>;<skill>` (sprint 24, `job/JobAction.java:
 - **Checks nombrados:** `CraftWindow shows modern button in fm native phase`, `CraftWindow modern button disabled with ingredients`, `fm and craft never visible together`; captura `sprint26-fm-native.png` aprobada.
 - **Test primero:** no.
 
-### T8: e2e del taller moderno (DEVIN, test contra Demonis)
+### T8: e2e del taller moderno (SONNET, test contra Demonis)
 
 - **Lectura:** `docs/TESTING.md`; helpers del bot (`resetCharacter`, `pnpm bot admin`); informe de T1 (mapa, celda, skill y oficio).
 - **Pasos:** `tools/bot/e2e/sprint26-fm.e2e.ts` con `dctest1`: preparación por consola admin como en T1 (oficio, XP, cinturón, 3 «Rune Cha» en inventario y 1 en el banco con las intenciones del sprint 22); `useObject{cell, skillId:164}` (sprint 14) → `ECK3` → `fmRead` → `ready` con el cinturón en `equipment`; `fmAttempt` → `confirmed` con `outcome` válido y `source:"inventory"`; `fmSeriesStart` → la serie sigue hasta consumir las del inventario y la del banco (última respuesta con `source:"bank"`) y termina con `stopReason:"exhausted"`; comprueba que `seq` es consecutivo en todos los `C` enviados; `fmClose` → `EV`. Deja el personaje como estaba (borra el cinturón y las runas, `resetCharacter()`).

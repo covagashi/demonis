@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | OPUS (revisión de paridad por panel, decisión de huecos y plan de retirada: criterio que cierra el producto) + DEVIN (inventarios automáticos de protocolo y de pantallas, banco de rendimiento, prueba de resistencia de 8 héroes, importador de los datos del Héroes Flash) |
-| Revisión | OPUS final; T1, T2, T4, T5 y T6 (DEVIN) pasan directas con sus checks en verde; T3 y T7 son de OPUS y las firma el usuario |
+| Ejecutor principal | OPUS (revisión de paridad por panel, decisión de huecos y plan de retirada: criterio que cierra el producto) + SONNET (inventarios automáticos de protocolo y de pantallas, banco de rendimiento, prueba de resistencia de 8 héroes, importador de los datos del Héroes Flash) |
+| Revisión | OPUS final; T1, T2, T4, T5 y T6 (spec cerrada) pasan directas con sus checks en verde; T3 y T7 son de OPUS y las firma el usuario |
 | Depende de | Todos los sprints 00 a 31 con informe `HECHO` (o `PARCIAL` con sus huecos en `docs/backlog.md`) |
 | Carril | Serie (cierre) |
 | Acerca al modo Héroes | Cierre: la prueba de resistencia con 8 héroes y el importador del equipo guardado en el Héroes Flash son las dos piezas que permiten dejar el Flash |
@@ -63,7 +63,7 @@ Al terminar hay pruebas, no afirmaciones, de que el cliente nuevo puede sustitui
 
 ## Tareas
 
-### T1: inventario de protocolo y tabla de paridad (DEVIN, script con salida determinista)
+### T1: inventario de protocolo y tabla de paridad (SONNET, script con salida determinista)
 
 - **Lectura:** este sprint, «Fuentes de la paridad» y «Estados»; P §4, §5 y §6 (solo las tablas); D §1; C3.
 - **Pasos:**
@@ -75,7 +75,7 @@ Al terminar hay pruebas, no afirmaciones, de que el cliente nuevo puede sustitui
 - **Checks nombrados:** `outRegistry covers every out emitter`, `catalog splits slash separated prefixes`, `parity table is deterministic` (dos ejecuciones, mismo fichero), `parity exits 1 on unexcluded falta` (catálogo de prueba), `pnpm parity` con la salida resumida en el informe.
 - **Test primero:** no.
 
-### T2: inventario de pantallas del Flash (DEVIN, extracción sin criterio visual)
+### T2: inventario de pantallas del Flash (SONNET, extracción sin criterio visual)
 
 - **Lectura:** este sprint, «Fuentes de la paridad»; sprint 05, T1 paso 5 (descompilado del loader); lista de ventanas del cliente (`grep -r "<Window id=" packages apps`).
 - **Pasos:**
@@ -96,14 +96,14 @@ Al terminar hay pruebas, no afirmaciones, de que el cliente nuevo puede sustitui
 - **Checks nombrados:** `docs/parity/review.md` sin pantallas sin revisar; cada P0 con una tarea en T4 o una decisión del usuario; capturas emparejadas en `fixtures/visual/parity/`.
 - **Test primero:** no.
 
-### T4: corrección de huecos P0 (ejecutor según el tipo de hueco: DEVIN protocolo y reducers, SONNET paneles, OPUS renderer y combate)
+### T4: corrección de huecos P0 (ejecutor según el tipo de hueco: SONNET protocolo, reducers y paneles; OPUS renderer y combate)
 
 - **Lectura:** la fila de `review.md` del hueco; el sprint dueño de esa parte (su contexto y la tarea correspondiente); `AGENTS.md` (un bug se convierte en test antes de corregirlo).
 - **Pasos:** por cada P0, una subtarea `T4.<n>` con su ejecutor y una línea de motivo, anotada en el informe: test que falla (golden, escenario o componente) con su salida en rojo, corrección, test en verde. Los P1 y P2 van a `docs/backlog.md` con su gravedad.
 - **Checks nombrados:** por subtarea, el test nuevo en verde; `pnpm parity` sin `falta` ni `desconocido` no excluidos.
 - **Test primero:** sí (cada hueco corregido es un bug).
 
-### T5: importador del Héroes Flash (DEVIN, conversión con validadores existentes)
+### T5: importador del Héroes Flash (SONNET, conversión con validadores existentes)
 
 - **Lectura:** este sprint, «Datos del Héroes Flash que se importan»; sprint 19, `persistence.ts` y `controls.ts`; sprint 30, `parseSettings`, `validateBindings` y registro de atajos (columna Flash); `Demonis/03-retro/heroes/*.cjs` (solo para localizar la carpeta y los nombres de fichero).
 - **Pasos:**
@@ -114,7 +114,7 @@ Al terminar hay pruebas, no afirmaciones, de que el cliente nuevo puede sustitui
 - **Checks nombrados:** `import keeps compositions within limits`, `import refuses composition without primary`, `import maps native shortcut by flashId`, `import skips unknown option with reason`, `import never touches secrets`, `import merge keeps existing names`.
 - **Test primero:** no.
 
-### T6: banco de rendimiento y prueba de resistencia (DEVIN, medidas por comando)
+### T6: banco de rendimiento y prueba de resistencia (SONNET, medidas por comando)
 
 - **Lectura:** este sprint, «Presupuesto de rendimiento»; `docs/TESTING.md` (modo réplica); `ReplayTransport` (sprint 03); Playwright `_electron`.
 - **Pasos:**

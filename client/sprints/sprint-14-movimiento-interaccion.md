@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN para protocolo, aritmética del movimiento, máquina de movimiento y reglas de objetos (spec cerrada y verificable por comando); SONNET para el pegamento visual y el menú de objetos |
+| Ejecutor principal | SONNET para protocolo, aritmética del movimiento, máquina de movimiento y reglas de objetos (spec cerrada y verificable por comando), y para el pegamento visual y el menú de objetos |
 | Revisión | OPUS revisa T3 al cerrar (la máquina de movimiento y el `GKK` en segundo plano son la base de Héroes); SONNET revisa T5 contra las capturas |
 | Depende de | 11, 12 y 13 con informe `HECHO` |
 | Carril | Serie |
@@ -247,7 +247,7 @@ mucho una vez cada 800 ms y nunca en pelea.
 
 ## Tareas
 
-### T1: protocolo de acciones de juego (DEVIN, parser y emisores con formato cerrado)
+### T1: protocolo de acciones de juego (SONNET, parser y emisores con formato cerrado)
 
 - **Lectura:** este sprint, "Paquetes" y "Ampliación de C3"; `docs/CONTRACTS.md` C3;
   `fixtures/golden/move/walk.jsonl` (sprint 01, captura C04).
@@ -266,7 +266,7 @@ mucho una vez cada 800 ms y nunca en pelea.
   `parses GA 501 params`, `parses GA fight with id 0`, `emits GA001 GKK GKE GA500 YAC YAM`, golden `move/walk.jsonl`.
 - **Test primero:** no.
 
-### T2: aritmética del movimiento (DEVIN, fórmulas cerradas con tabla de casos)
+### T2: aritmética del movimiento (SONNET, fórmulas cerradas con tabla de casos)
 
 - **Lectura:** este sprint, "Animación de un GA de tipo 1" y "Casos numéricos";
   `packages/game-core/src/rules/{grid,directions}.ts` (sprint 11); `docs/research/04-reglas-cliente.md` §3.3.
@@ -290,7 +290,7 @@ mucho una vez cada 800 ms y nunca en pelea.
   `movement: positionAt clamps`.
 - **Test primero:** sí.
 
-### T3: máquina de movimiento y `GKK` en segundo plano (DEVIN, reglas cerradas; OPUS revisa al cerrar)
+### T3: máquina de movimiento y `GKK` en segundo plano (SONNET, reglas cerradas; OPUS revisa al cerrar)
 
 - **Lectura:** este sprint, "Paquetes", reglas del servidor, "Clic en celda" y "Animación"
   (confirmación); `docs/CONTRACTS.md` C1 y C4; informe del sprint 04 (mecanismo de respuestas
@@ -335,7 +335,7 @@ mucho una vez cada 800 ms y nunca en pelea.
   `move: two background sessions ack independently`.
 - **Test primero:** sí.
 
-### T4: objetos interactivos, ataque a grupos y salidas (DEVIN, reglas del lang con criterios cerrados)
+### T4: objetos interactivos, ataque a grupos y salidas (SONNET, reglas del lang con criterios cerrados)
 
 - **Lectura:** este sprint, "Clic en objeto interactivo", "Clic en grupo de monstruos" y "Mostrar
   salidas"; `docs/research/03-pipeline-assets.md` §5.2 (claves `IO`, `SK`); `packages/game-core/src/intents/move.ts` (T3).
@@ -404,7 +404,7 @@ mucho una vez cada 800 ms y nunca en pelea.
   `move-walk-0.png`, `move-walk-288.png`, `move-walk-576.png` aprobadas (umbral 1 %).
 - **Test primero:** no.
 
-### T6: e2e de movimiento contra Demonis (DEVIN, flujos reales con checks por paquete)
+### T6: e2e de movimiento contra Demonis (SONNET, flujos reales con checks por paquete)
 
 - **Lectura:** `tools/bot/README.md`; este sprint, "Paquetes" y "Casos numéricos";
   `tools/bot/e2e/sprint11-map.e2e.ts`; `docs/TESTING.md`.

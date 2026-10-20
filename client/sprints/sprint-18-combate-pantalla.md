@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | OPUS (UI de combate, renderer de zonas y efectos de hechizo; un error de criterio aquí se ve en cada pelea y en la pelea compartida de Héroes) + DEVIN (selectores de presentación, cobertura de assets y e2e, sin nada visual) + SONNET (ventanas de resultado y diálogo de duelo con el sistema de diseño) |
-| Revisión | OPUS final; T6 (SONNET) con revisión SONNET contra las capturas; T2, T3 y T7 (DEVIN) pasan directas con sus checks en verde |
+| Ejecutor principal | OPUS (UI de combate, renderer de zonas y efectos de hechizo; un error de criterio aquí se ve en cada pelea y en la pelea compartida de Héroes) + SONNET (selectores de presentación, cobertura de assets y e2e, sin nada visual) + SONNET (ventanas de resultado y diálogo de duelo con el sistema de diseño) |
+| Revisión | OPUS final; T6 (SONNET) con revisión SONNET contra las capturas; T2, T3 y T7 (spec cerrada) pasan directas con sus checks en verde |
 | Depende de | 09, 12, 13, 14, 15, 16 y 17 con informe `HECHO` |
 | Carril | Serie |
 | Acerca al modo Héroes | Sí: toda la pantalla de pelea se construye desde el `FightState` de la sesión activa (sprint 17), así que al saltar de héroe en mitad de un turno la escena, la línea de turnos y la barra de hechizos muestran al héroe que juega sin pedir nada al servidor; la barra sigue a la entidad controlada (`AI`/`Aa`) |
@@ -303,7 +303,7 @@ Combate v10 (18-oct-2026) más los bonus y malus que pidió el usuario. Capturas
 - **Checks nombrados:** `pnpm check` con los tipos; `docs/fight-ui.md` enumera V1 a V5 y la tabla de modos.
 - **Test primero:** no (contrato).
 
-### T2: selectores de presentación (DEVIN, datos puros con casos cerrados; nada visual)
+### T2: selectores de presentación (SONNET, datos puros con casos cerrados; nada visual)
 
 - **Lectura:** `docs/fight-ui.md` (T1); este sprint, «Constantes de pintado», «Interacción del cliente
   Flash» y «Resultado de pelea»; `packages/game-core/src/selectors/fight.ts` y `rules/spellCast.ts`
@@ -353,7 +353,7 @@ Combate v10 (18-oct-2026) más los bonus y malus que pidió el usuario. Capturas
   `fightLogLines: spanish lang keys`, `selectFightResultView: winner title drops and xp bar`.
 - **Test primero:** sí (interpreta reglas del juego y la correspondencia de acciones).
 
-### T3: assets de criaturas y efectos (DEVIN, etapa de pipeline y cargadores con salida verificable)
+### T3: assets de criaturas y efectos (SONNET, etapa de pipeline y cargadores con salida verificable)
 
 - **Lectura:** este sprint, «Modo Criaturas» y «Ampliación de C6»; informe `sprints/reports/sprint-08.md`
   (formato de `sprites/<gfx>/meta.json` y si exportó `demonis-creatures`); informe
@@ -511,7 +511,7 @@ Combate v10 (18-oct-2026) más los bonus y malus que pidió el usuario. Capturas
   `fight-result-compact.png`, `fight-result-full.png`, `fight-duel-dialog.png` aprobadas (umbral 1 %).
 - **Test primero:** no.
 
-### T7: e2e de la app contra Demonis y réplica (DEVIN, flujo real comprobado por estado y paquetes)
+### T7: e2e de la app contra Demonis y réplica (SONNET, flujo real comprobado por estado y paquetes)
 
 - **Lectura:** `apps/desktop/e2e/` (sprints 14 y 16); `tools/bot/e2e/sprint17-fight.e2e.ts`;
   `docs/fight-ui.md` (T1); `docs/TESTING.md`.

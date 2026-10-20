@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Ejecutor principal | OPUS (el sistema de diseño es un contrato visual del que dependen todos los paneles de los sprints 16 a 30) |
-| Revisión | OPUS final con las capturas aprobadas; las tareas DEVIN (T4, T5, T8) pasan directas si sus checks están en verde |
+| Revisión | OPUS final con las capturas aprobadas; las tareas de spec cerrada (T4, T5, T8) pasan directas si sus checks están en verde |
 | Depende de | 03 (puente `window.dc`, `ElectronTransport`), 04 (máquina de login y entrada al mundo), 06 (lang en JSON), 07 (iconos SVG), 12 (montaje del mundo), 13 (actores para la vista previa) |
 | Carril | Serie |
 | Acerca al modo Héroes | Base: cada héroe se conecta por estas pantallas y el panel Héroes (sprint 19) se construye con estas primitivas |
@@ -159,7 +159,7 @@ Todo esto ya lo parsea el sprint 04; aquí se lista para que la pantalla muestre
 - **Checks nombrados:** `Window: drag keeps header inside canvas`, `Window: persists position under ui.layout`, `WindowManager: click brings window to top`, `WindowManager: Escape closes top window only`, `ContextMenu: openAt renders items at position`, `ContextMenu: disabled item does not fire`, `List: renders only visible rows for 10000 items`, `List: keyboard selection with arrows and space`, `List: shows empty, loading and error states`, `ItemSlot: shows quantity only above 1`, `ItemSlot: rarity frame uses token per tier`.
 - **Test primero:** no.
 
-### T4: catálogo Ladle y harness de capturas (DEVIN, herramienta mecánica con salida verificable; sin criterio visual)
+### T4: catálogo Ladle y harness de capturas (SONNET, herramienta mecánica con salida verificable; sin criterio visual)
 
 - **Lectura:** `docs/TESTING.md` (fila «Visual»); documentación de Ladle (configuración y `ladle build`); documentación de Playwright (`toHaveScreenshot`).
 - **Pasos:**
@@ -171,7 +171,7 @@ Todo esto ya lo parsea el sprint 04; aquí se lista para que la pantalla muestre
 - **Checks nombrados:** `pnpm --filter @dc/ui catalog:build` termina con código 0; `pnpm --filter @dc/ui test:visual` lista una prueba por historia y pasa; una historia de prueba con un color cambiado a propósito hace fallar el test (se deshace y se pega la salida en el informe).
 - **Test primero:** no.
 
-### T5: núcleo de las pantallas previas al juego (DEVIN, intenciones y reglas con formato exacto)
+### T5: núcleo de las pantallas previas al juego (SONNET, intenciones y reglas con formato exacto)
 
 - **Lectura:** este sprint, «Datos de protocolo que necesitan las pantallas»; `docs/CONTRACTS.md` §C3 y §C4; `packages/game-core/src/intents/` (lo que dejó el sprint 04); `docs/research/01-protocolo.md` §3.2 y §3.3.
 - **Pasos:**
@@ -216,7 +216,7 @@ Todo esto ya lo parsea el sprint 04; aquí se lista para que la pantalla muestre
 - **Checks nombrados:** `CharacterSelectScreen: play disabled for dead character`, `CharacterSelectScreen: double click plays`, `DeleteDialog: asks secret answer from level 20`, `CharacterCreateScreen: validate disabled while name invalid`, `CharacterCreateScreen: reset color sets -1`, `CharacterCreateScreen: random name fills field from APK`, `actorPreview: update does not recreate application`, `actorPreview: missing gfx draws placeholder`, capturas aprobadas.
 - **Test primero:** no.
 
-### T8: escenario de réplica y e2e de la app (DEVIN, grabación y test sin criterio visual)
+### T8: escenario de réplica y e2e de la app (SONNET, grabación y test sin criterio visual)
 
 - **Lectura:** `docs/TESTING.md` (modo réplica y servidor de pruebas); `tools/bot` (sprints 03 y 04: comandos de grabación); `docs/CONTRACTS.md` §C9.
 - **Pasos:**

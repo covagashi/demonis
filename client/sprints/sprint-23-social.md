@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN + SONNET (DEVIN: protocolo `P*`, `F*`, `i*`, `g*`, `c*`/`BM`, estado y reglas de chat; SONNET: paneles de grupo, amigos, gremio y chat) |
+| Ejecutor principal | SONNET (protocolo `P*`, `F*`, `i*`, `g*`, `c*`/`BM`, estado y reglas de chat; paneles de grupo, amigos, gremio y chat) |
 | Revisión | SONNET por tarea en T7-T10; OPUS final |
 | Depende de | 22 (`HECHO`); el chat básico es del sprint 16 y el grupo para Héroes del sprint 20 |
 | Carril | Serie |
@@ -134,7 +134,7 @@ Envíos (AS2 `Guild.as`, P §4.8): `gC<fondo>|<colorFondo>|<simbolo>|<colorSimbo
 
 ## Tareas
 
-### T1: capturas sociales y formatos pendientes de gremio (DEVIN, captura con el oráculo)
+### T1: capturas sociales y formatos pendientes de gremio (SONNET, captura con el oráculo)
 
 - **Lectura:** `tools/oracle-proxy/README.md`; C9; este sprint (tablas de grupo, amigos, gremio).
 - **Pasos:**
@@ -153,7 +153,7 @@ Envíos (AS2 `Guild.as`, P §4.8): `gC<fondo>|<colorFondo>|<simbolo>|<colorSimbo
 - **Checks nombrados:** ficheros con líneas `in`; tabla de formatos de gremio en el informe.
 - **Test primero:** no.
 
-### T2: grupo en el núcleo (DEVIN, reducer con spec cerrada)
+### T2: grupo en el núcleo (SONNET, reducer con spec cerrada)
 
 - **Lectura:** este sprint ("Grupo"); el código de grupo del sprint 20 si existe; C3 y C4.
 - **Pasos:**
@@ -172,7 +172,7 @@ Envíos (AS2 `Guild.as`, P §4.8): `gC<fondo>|<colorFondo>|<simbolo>|<colorSimbo
   `clears party on PV`, `blocks invite when party full`, golden `party/*` en verde.
 - **Test primero:** no.
 
-### T3: amigos y enemigos (DEVIN, reducer con spec cerrada)
+### T3: amigos y enemigos (SONNET, reducer con spec cerrada)
 
 - **Lectura:** este sprint ("Amigos y enemigos"); C3 y C4.
 - **Pasos:**
@@ -187,7 +187,7 @@ Envíos (AS2 `Guild.as`, P §4.8): `gC<fondo>|<colorFondo>|<simbolo>|<colorSimbo
   `extracts name from Im0143 without html`, golden `friends/*` en verde.
 - **Test primero:** no.
 
-### T4: chat avanzado en el núcleo (DEVIN, test primero)
+### T4: chat avanzado en el núcleo (SONNET, test primero)
 
 - **Lectura:** este sprint ("Chat"); `docs/research/04-reglas-cliente.md` §7; el chat del
   sprint 16 (`ChatState`, intención `say`).
@@ -215,7 +215,7 @@ Envíos (AS2 `Guild.as`, P §4.8): `gC<fondo>|<colorFondo>|<simbolo>|<colorSimbo
   `routes F and T to private conversations`, `sanitizes cs html to safe spans`, golden `chat/*`.
 - **Test primero:** sí (reglas de chat y saneado).
 
-### T5: gremio en el núcleo (DEVIN, reducer con spec cerrada tras T1)
+### T5: gremio en el núcleo (SONNET, reducer con spec cerrada tras T1)
 
 - **Lectura:** tabla de formatos de gremio del informe de T1; este sprint ("Gremio"); C3 y C4.
 - **Pasos:**
@@ -236,7 +236,7 @@ Envíos (AS2 `Guild.as`, P §4.8): `gC<fondo>|<colorFondo>|<simbolo>|<colorSimbo
   `full rights value one allows everything`, golden `guild/*` en verde.
 - **Test primero:** no.
 
-### T6: soporte de enlaces y menú de jugador (DEVIN, lógica sin maquetación)
+### T6: soporte de enlaces y menú de jugador (SONNET, lógica sin maquetación)
 
 - **Lectura:** el menú contextual del sprint 16; este sprint.
 - **Pasos:** `selectPlayerActions(target, session)` devuelve las acciones sociales disponibles
@@ -307,7 +307,7 @@ Envíos (AS2 `Guild.as`, P §4.8): `gC<fondo>|<colorFondo>|<simbolo>|<colorSimbo
   countdown`, `ChatLine renders sanitized server message`; captura `sprint23-chat.png` aprobada.
 - **Test primero:** no.
 
-### T11: e2e social (DEVIN, test contra Demonis)
+### T11: e2e social (SONNET, test contra Demonis)
 
 - **Lectura:** `docs/TESTING.md`; helpers del bot; este sprint, T1.
 - **Pasos:** `tools/bot/e2e/sprint23-social.e2e.ts` con `dctest1` y `dctest2`: grupo (invitar,

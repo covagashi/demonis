@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN + SONNET (DEVIN: capturas, protocolo `W*`, `J*`/`Ec`/`EMR`, `R*`/`Ee`/`Ef`, `h*`, `K*`, reducers e intenciones; SONNET: ventanas de zaap, taller, montura, cercado, casa y teclado de código) |
+| Ejecutor principal | SONNET (capturas, protocolo `W*`, `J*`/`Ec`/`EMR`, `R*`/`Ee`/`Ef`, `h*`, `K*`, reducers e intenciones; ventanas de zaap, taller, montura, cercado, casa y teclado de código) |
 | Revisión | SONNET por tarea en T7 a T11; OPUS final del sprint |
 | Depende de | 21 (inventario y oficios `JS`/`JX`), 22 (máquina de intercambio, cofres y banco), 23 (gremio y derechos para casas y cercados) |
 | Carril | Serie |
@@ -115,7 +115,7 @@ El clic en el objeto y el envío `GA500<celda>;<skill>` son del sprint 14. Este 
 
 ## Tareas
 
-### T1: capturas de zaap, taller, montura, cercado y casa (DEVIN, captura con el oráculo y el bot)
+### T1: capturas de zaap, taller, montura, cercado y casa (SONNET, captura con el oráculo y el bot)
 
 - **Lectura:** `tools/oracle-proxy/CAPTURAS.md`; C9; este sprint («Habilidades sobre objetos», tablas de zaap, artesanía, monturas y casas).
 - **Pasos:**
@@ -128,7 +128,7 @@ El clic en el objeto y el envío `GA500<celda>;<skill>` son del sprint 14. Este 
 - **Checks nombrados:** cada fichero con líneas `in`; `oracle-proxy lint fixtures` en verde; tabla de formatos en el informe.
 - **Test primero:** no.
 
-### T2: zaap y zaapi en el núcleo (DEVIN, reducer con spec cerrada)
+### T2: zaap y zaapi en el núcleo (SONNET, reducer con spec cerrada)
 
 - **Lectura:** este sprint, «Zaap y zaapi»; C3 y C4; `fixtures/golden/zaap/*` (T1); A §5.2 (fila `maps`).
 - **Pasos:**
@@ -140,7 +140,7 @@ El clic en el objeto y el envío `GA500<celda>;<skill>` son del sprint 14. Este 
 - **Checks nombrados:** `parses WC first field as save map`, `parses Wc with trailing pipe`, `rejects zaap without kamas locally`, `clears pending on GDM`, `times out silent WU`, golden `zaap/*` en verde.
 - **Test primero:** no.
 
-### T3: artesanía y recolección en el núcleo (DEVIN, reducer y reglas de recetas)
+### T3: artesanía y recolección en el núcleo (SONNET, reducer y reglas de recetas)
 
 - **Lectura:** este sprint, «Artesanía y recolección»; tabla de formatos de T1 en su informe; `packages/game-core/src/state/exchange.ts` (sprint 22); A §5.2 (filas `crafts`, `skills`, `jobs`).
 - **Pasos:**
@@ -153,7 +153,7 @@ El clic en el objeto y el envío `GA500<celda>;<skill>` son del sprint 14. Este 
 - **Checks nombrados:** `recipesForSkill: bakery skill lists bread`, `matchRecipe: exact ingredients only`, `craftableCount: limited by scarcest ingredient`, `reduces craft once golden`, `reduces craft fail EcEI`, `tracks repeat progress`, `harvest ends on IQ`, golden `job/*` en verde.
 - **Test primero:** sí (interpreta recetas y casillas).
 
-### T4: monturas y cercado en el núcleo (DEVIN, parsers de campos fijos)
+### T4: monturas y cercado en el núcleo (SONNET, parsers de campos fijos)
 
 - **Lectura:** este sprint, «Monturas»; tabla de formatos de T1; C3 y C4; `fixtures/golden/mount/*` (T1).
 - **Pasos:**
@@ -163,7 +163,7 @@ El clic en el objeto y el envío `GA500<celda>;<skill>` son del sprint 14. Este 
 - **Checks nombrados:** `parses mount string fields`, `malformed mount yields malformed kind`, `reduces ECK16 stable and paddock`, `applies Ee and Ef moves`, `rejects ride without mount`, golden `mount/*` en verde.
 - **Test primero:** no.
 
-### T5: casas, cofres y teclado de código en el núcleo (DEVIN, reducer con spec cerrada)
+### T5: casas, cofres y teclado de código en el núcleo (SONNET, reducer con spec cerrada)
 
 - **Lectura:** este sprint, «Casas, cofres y códigos»; `fixtures/golden/house/*` (T1); C3 y C4.
 - **Pasos:**
@@ -173,7 +173,7 @@ El clic en el objeto y el envío `GA500<celda>;<skill>` son del sprint 14. Este 
 - **Checks nombrados:** `parses hP with and without guild`, `parses KCK modes`, `submitCode refuses without open pad`, `submitCode refuses non digits`, `clears houses on map change`, golden `house/*` en verde.
 - **Test primero:** no.
 
-### T6: textos y datos de lang para las ventanas (DEVIN, selectores sin maquetación)
+### T6: textos y datos de lang para las ventanas (SONNET, selectores sin maquetación)
 
 - **Lectura:** A §5.2; selectores de T2 a T5.
 - **Pasos:** `selectCraftView(state, lang)` (receta detectada, recetas del oficio con `craftableCount`, nivel del oficio de `JX`), `selectMountView(state, lang)` (nombre de raza por `RI`, barras con sus máximos), `selectParkView`, `selectHouseView(state, lang)` (nombre de casa por `H.m[mapa]`). Campos que falten → `null`.
@@ -214,7 +214,7 @@ El clic en el objeto y el envío `GA500<celda>;<skill>` son del sprint 14. Este 
 - **Checks nombrados:** `CodePad submits typed digits`, `CodePad shakes on wrong code`, `HouseSaleDialog validates price`; capturas `sprint24-house.png`, `sprint24-codepad.png` aprobadas.
 - **Test primero:** no.
 
-### T11: e2e de sistemas del mundo (DEVIN, test contra Demonis)
+### T11: e2e de sistemas del mundo (SONNET, test contra Demonis)
 
 - **Lectura:** `docs/TESTING.md`; helpers del bot; informe de T1 (mapas, celdas y skills elegidos).
 - **Pasos:** `tools/bot/e2e/sprint24-world.e2e.ts` con `dctest1`: guardar en un zaap y viajar a otro (comprueba kamas antes y después y el mapa de destino); zaapi en Bonta o Brakmar; recolectar un recurso (espera `IQ` y `JX`); fabricar una receta de nivel 1 una vez y en serie de 3 (resultado en el inventario); montar y desmontar la montura de prueba; entrar en el cercado y salir; comprar la casa de prueba, ponerle código, salir, entrar con el código y venderla. Deja kamas, inventario y posición como estaban (`resetCharacter()`).

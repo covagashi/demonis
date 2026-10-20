@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN + SONNET (DEVIN: protocolo `D*` y `E*`, máquina de intercambio y operaciones en lote; SONNET: ventanas de diálogo, tienda, intercambio y banco) |
+| Ejecutor principal | SONNET (protocolo `D*` y `E*`, máquina de intercambio y operaciones en lote; ventanas de diálogo, tienda, intercambio y banco) |
 | Revisión | SONNET por tarea en T6-T9; OPUS final (la máquina de intercambio la reutiliza Héroes) |
 | Depende de | 21 (`HECHO`) |
 | Carril | Serie |
@@ -139,7 +139,7 @@ Banco (VERIFICADO `Player.java:4487-4490`): se abre por una respuesta de diálog
 
 ## Tareas
 
-### T1: capturas de diálogo, tienda, intercambio y banco (DEVIN, captura con el oráculo)
+### T1: capturas de diálogo, tienda, intercambio y banco (SONNET, captura con el oráculo)
 
 - **Lectura:** `tools/oracle-proxy/README.md`; C9; este sprint ("Contexto mínimo").
 - **Pasos:**
@@ -160,7 +160,7 @@ Banco (VERIFICADO `Player.java:4487-4490`): se abre por una respuesta de diálog
   resultado del paso 4.
 - **Test primero:** no.
 
-### T2: diálogo en el núcleo (DEVIN, test primero)
+### T2: diálogo en el núcleo (SONNET, test primero)
 
 - **Lectura:** este sprint ("Diálogo con PNJ"); `packages/game-core/src/items/effectText.ts`
   (sprint 21); `docs/research/03-pipeline-assets.md` §5.2 (fila `dialog` y `npc`).
@@ -182,7 +182,7 @@ Banco (VERIFICADO `Player.java:4487-4490`): se abre por una respuesta de diálog
   `rejects answer not offered`, golden `dialog/*` en verde.
 - **Test primero:** sí (interpreta el formato y la regla de respuestas válidas).
 
-### T3: intercambio, tienda y banco en el núcleo (DEVIN, reducer con spec cerrada)
+### T3: intercambio, tienda y banco en el núcleo (SONNET, reducer con spec cerrada)
 
 - **Lectura:** este sprint ("Petición e intercambio"); `packages/protocol/src/items/itemString.ts`
   (sprint 21); C3 y C4.
@@ -213,7 +213,7 @@ Banco (VERIFICADO `Player.java:4487-4490`): se abre por una respuesta de diálog
   `applies EsK storage moves`, golden `exchange/*` en verde.
 - **Test primero:** no (spec cerrada; goldens primero por la regla 9).
 
-### T4: Transferir todo y Ordenar (DEVIN, lógica pura con tests)
+### T4: Transferir todo y Ordenar (SONNET, lógica pura con tests)
 
 - **Lectura:** este sprint ("Operaciones en lote"); `packages/game-core/src/state/exchange.ts` (T3);
   resultado del paso 4 de T1 en el informe.
@@ -232,7 +232,7 @@ Banco (VERIFICADO `Player.java:4487-4490`): se abre por una respuesta de diálog
   `runner skips after timeout and continues`, `runner aborts on EV` (reloj simulado, sin `sleep`).
 - **Test primero:** no.
 
-### T5: menú de PNJ (DEVIN, datos y lógica sin maquetación)
+### T5: menú de PNJ (SONNET, datos y lógica sin maquetación)
 
 - **Lectura:** `docs/research/03-pipeline-assets.md` §5.2 (fila `npc`); el menú contextual del
   sprint 16; este sprint.
@@ -308,7 +308,7 @@ Banco (VERIFICADO `Player.java:4487-4490`): se abre por una respuesta de diálog
   on abort`; captura `sprint22-bank.png` aprobada.
 - **Test primero:** no.
 
-### T10: e2e con dos cuentas (DEVIN, test contra Demonis)
+### T10: e2e con dos cuentas (SONNET, test contra Demonis)
 
 - **Lectura:** `docs/TESTING.md`; helpers del bot (sprint 04); este sprint, T1.
 - **Pasos:** `tools/bot/e2e/sprint22-exchange.e2e.ts` con `dctest1` y `dctest2` en el mismo mapa

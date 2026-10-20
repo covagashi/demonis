@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | OPUS (arquitectura de Héroes y panel) + DEVIN (gestor de sesiones, persistencia, lanzador y atajos con reglas cerradas) |
-| Revisión | OPUS final; T2 a T6 (DEVIN) pasan directas con sus checks en verde; T7 a T9 llevan revisión con capturas |
+| Ejecutor principal | OPUS (arquitectura de Héroes y panel) + SONNET (gestor de sesiones, persistencia, lanzador y atajos con reglas cerradas) |
+| Revisión | OPUS final; T2 a T6 (spec cerrada) pasan directas con sus checks en verde; T7 a T9 llevan revisión con capturas |
 | Depende de | 03 (`SessionHost` multisesión, `window.dc`), 04 (login y entrada al mundo; e2e con 2 cuentas), 12 (`WorldView.showSession`), 15 (sistema de diseño y pantallas previas), 16 (HUD por `sessionId`) |
 | Carril | Serie |
 | Acerca al modo Héroes | **Objetivo**: hasta 8 cuentas conectadas en una sola ventana, con cambio de héroe por atajo o por panel y el mundo reconstruido desde el estado local |
@@ -148,7 +148,7 @@ En este cliente hay **un solo** almacén `settings` (C2) para toda la app: lo qu
 - **Checks nombrados:** `pnpm check` en verde con los tipos; `docs/heroes.md` enumera I1 a I7.
 - **Test primero:** no.
 
-### T2: `HeroesManager` con tablas de reglas (DEVIN, lógica pura con spec cerrada)
+### T2: `HeroesManager` con tablas de reglas (SONNET, lógica pura con spec cerrada)
 
 - **Lectura:** este sprint, «Identidad de sesiones y perfiles» y «Reglas exactas de `HeroesManager`»; `packages/game-core/src/heroes/types.ts` (T1).
 - **Pasos:**
@@ -158,7 +158,7 @@ En este cliente hay **un solo** almacén `settings` (C2) para toda la app: lo qu
 - **Checks nombrados (mínimo):** `attachPrimary: makes h1 active and connecting`, `add: requires enabled and limit`, `add: never connects`, `connect: increments epoch and selects unless background`, `connect: failure marks disconnected and emits connection-error without retry`, `connect: stale epoch result is closed`, `receive: drops wrong epoch`, `receive: drops non-increasing sequence`, `receive: disconnected row only revives with character`, `turn-start: controllable enqueues and notifies`, `turn-start: not controllable only sets fight`, `turn-end: clears only matching actor`, `dispatch: autoSwitch selects first live queued session`, `dispatch: locked or serving blocks switch`, `fight-end: returns to primary when no live fight`, `fight-end: waits while another session fights`, `fight-end: locked defers return`, `select: records lastConsultedId and servingId`, `disconnect: picks another live session when active drops`, `remove: refuses primary`, `disable: disconnects secondaries keeps rows`, `snapshot: state labels for each case`.
 - **Test primero:** sí (interpreta las reglas de D §2.3).
 
-### T3: eventos fuera de pelea y datos de tarjeta (DEVIN, derivación pura desde el estado)
+### T3: eventos fuera de pelea y datos de tarjeta (SONNET, derivación pura desde el estado)
 
 - **Lectura:** este sprint, «Eventos que deriva este sprint»; `docs/research/01-protocolo.md` §3.4 (`ASK`) y §3.7 (`As`); A §5.2 (lang `maps`, `classes`); `packages/game-core/src/selectors/hud.ts` (sprint 16).
 - **Pasos:**
@@ -168,7 +168,7 @@ En este cliente hay **un solo** almacén `settings` (C2) para toda la app: lo qu
 - **Checks nombrados:** `deriveHeroEvents: emits character after ASK`, `deriveHeroEvents: emits world on map change only`, `deriveHeroEvents: emits disconnect on closed`, `deriveHeroEvents: morph class -1 becomes null`, `deriveHeroEvents: sequence strictly increases`, `selectHeroCard: reads energy kamas and pods`, `selectHeroCard: missing data yields nulls`, escenario `ui-pregame emits character then world`.
 - **Test primero:** sí (interpreta qué paquete dispara cada evento).
 
-### T4: persistencia y atajos (DEVIN, validadores con límites exactos)
+### T4: persistencia y atajos (SONNET, validadores con límites exactos)
 
 - **Lectura:** este sprint, «Persistencia» y «Atajos»; `docs/CONTRACTS.md` §C2 (`store`, `StoreKey`).
 - **Pasos:**
@@ -178,7 +178,7 @@ En este cliente hay **un solo** almacén `settings` (C2) para toda la app: lo qu
 - **Checks nombrados:** `putComposition: requires primary member`, `putComposition: refuses 21st`, `putComposition: replaces same name`, `putComposition: master must be member`, `putComposition: filters non-member groups`, `parsePreferences: rejects unknown formation`, `cleanControls: rejects Alt+H`, `cleanControls: rejects duplicate canonical shortcut`, `cleanControls: empties last when default taken`, `matchShortcut: requires exact modifiers`, `cycle: skips disconnected sessions`, `selectLeader: falls back to planned then primary`, `settings are not keyed by session`.
 - **Test primero:** sí (reglas de validación con límites).
 
-### T5: secretos, lanzador escalonado y e2e con tres cuentas (DEVIN, integración por comandos sin UI)
+### T5: secretos, lanzador escalonado y e2e con tres cuentas (SONNET, integración por comandos sin UI)
 
 - **Lectura:** este sprint, «Lanzador escalonado y `YHQE1`» y «Credenciales»; `docs/CONTRACTS.md` §C1 y §C2; `tools/bot/README.md` e intenciones de login del sprint 04 (`packages/game-core/src/intents/`); documentación de Electron `safeStorage`.
 - **Pasos:**
@@ -191,7 +191,7 @@ En este cliente hay **un solo** almacén `settings` (C2) para toda la app: lo qu
 - **Checks nombrados:** `secrets: refuses when encryption unavailable`, `secrets: atomic write keeps old file on failure`, `launcher: picks only server with characters`, `launcher: waits on charPick when ambiguous`, `launcher: sends YHQE1 once after ASK`, `launcher: login error rejects without retry`; `pnpm test:e2e -- sprint19` con 2 passed (tres cuentas; contraseña errónea).
 - **Test primero:** no.
 
-### T6: atajos de teclado, foco y audio: lógica y enganche (DEVIN, solo lógica y tests; sin parte visual)
+### T6: atajos de teclado, foco y audio: lógica y enganche (SONNET, solo lógica y tests; sin parte visual)
 
 - **Lectura:** este sprint, «Atajos» y «Audio en dos buses»; `packages/game-core/src/heroes/controls.ts` (T4).
 - **Pasos:**

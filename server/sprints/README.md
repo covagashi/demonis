@@ -128,9 +128,10 @@ nunca antes: la auditoría S02 cambiará lo que S03 tiene que tocar.
 
 ## Ejecutores
 
-Mismo reparto que el cliente (`../../client/AGENTS.md`): DEVIN para lo
-mecánico con spec cerrada, SONNET para revisiones por paquete, OPUS para
-contratos y criterio. Orquestador Opus 5.5 en `medium`; Fable 5.1 solo como
+Mismo reparto que el cliente (`../../client/AGENTS.md`): SONNET para lo
+mecánico con spec cerrada y para revisiones por paquete, HAIKU para lo
+puramente mecánico, OPUS para contratos y criterio. Devin ya no se usa
+(20-oct-2026); las menciones en sprints cerrados son historia. Orquestador Opus 5.5 en `medium`; Fable 5.1 solo como
 escalado tras un fallo de Opus, y se anota en el informe.
 
 ## Definición de HECHO (todo sprint)

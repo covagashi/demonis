@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN (capturas, parsers `EH*`/`YHV`/`YHM`/`YIS`, índice de modelos y motor de filtros con tests de tabla) + OPUS (ventana del HDV: secciones plegables, «Añadir efecto», fichas, modo venta y estadísticas, con muchos estados) |
-| Revisión | OPUS final; T2 a T5 (DEVIN) pasan directas con sus checks en verde; T6 y T7 llevan revisión con capturas |
+| Ejecutor principal | SONNET (capturas, parsers `EH*`/`YHV`/`YHM`/`YIS`, índice de modelos y motor de filtros con tests de tabla) + OPUS (ventana del HDV: secciones plegables, «Añadir efecto», fichas, modo venta y estadísticas, con muchos estados) |
+| Revisión | OPUS final; T2 a T5 (spec cerrada) pasan directas con sus checks en verde; T6 y T7 llevan revisión con capturas |
 | Depende de | 21 (inventario, `parseItemString`, textos de efectos `formatEffect`), 22 (máquina de intercambio y `ECK`) |
 | Carril | Serie |
 | Acerca al modo Héroes | No |
@@ -110,7 +110,7 @@ Ojo con las resistencias fijas: el orden de ids (240 fuego, 241 neutra, 242 tier
 
 ## Tareas
 
-### T1: capturas del HDV nativo y de los paquetes Demonis (DEVIN, captura con el oráculo y el bot)
+### T1: capturas del HDV nativo y de los paquetes Demonis (SONNET, captura con el oráculo y el bot)
 
 - **Lectura:** `tools/oracle-proxy/CAPTURAS.md`; C9; este sprint, tablas de paquetes.
 - **Pasos:**
@@ -121,7 +121,7 @@ Ojo con las resistencias fijas: el orden de ids (240 fuego, 241 neutra, 242 tier
 - **Checks nombrados:** ficheros con líneas `in`; `oracle-proxy lint fixtures` en verde; tabla de formatos en el informe.
 - **Test primero:** no.
 
-### T2: parsers y emisores del HDV (DEVIN, formatos cerrados con goldens)
+### T2: parsers y emisores del HDV (SONNET, formatos cerrados con goldens)
 
 - **Lectura:** este sprint, tablas «HDV nativo», «Mis ventas», «Estadísticas» y «Panoplia»; tabla de T1; `packages/protocol/src/items/itemString.ts` (sprint 21); C3.
 - **Pasos:**
@@ -132,7 +132,7 @@ Ojo con las resistencias fijas: el orden de ids (240 fuego, 241 neutra, 242 tier
 - **Checks nombrados:** `parses EHl lines with empty lot prices`, `strips f186 from EHl effects`, `parses EHm plus and minus`, `parses YHV rows with encoded names`, `parses YHV without rows`, `parses YHM market buckets`, `parses YHM sales totals`, `parses YIS tiers and conditionals`, `parses YIS none and busy`, `hdvMarket rejects source 3`, golden `hdv/*` en verde.
 - **Test primero:** no (spec cerrada; goldens primero por la regla 9).
 
-### T3: índice de modelos y cobertura de referencias (DEVIN, datos con salida determinista)
+### T3: índice de modelos y cobertura de referencias (SONNET, datos con salida determinista)
 
 - **Lectura:** este sprint, «Filtros sobre referencias naturales»; A §5.2 (filas `items`, `itemstats`, `itemsets`); `Demonis/00-kit/db-1.43.7/demonis_game.sql` (solo la tabla `item_template`, con `grep`); `packages/game-core/src/items/` (sprint 21).
 - **Pasos:**
@@ -142,7 +142,7 @@ Ojo con las resistencias fijas: el orden de ids (240 fuego, 241 neutra, 242 tier
 - **Checks nombrados:** `check-itemstats` sin diferencias de contenido (o con la lista explicada en el informe); `buildModelIndex: natMax uses max when positive`, `buildModelIndex: duplicated effect keeps highest`, `buildModelIndex: nameKey strips accents`, `buildModelIndex: same output twice`.
 - **Test primero:** no.
 
-### T4: motor de filtros (DEVIN, reglas con tabla de casos)
+### T4: motor de filtros (SONNET, reglas con tabla de casos)
 
 - **Lectura:** este sprint, «Filtros sobre referencias naturales»; `packages/game-core/src/hdv/models.ts` (T3).
 - **Pasos:**
@@ -153,7 +153,7 @@ Ojo con las resistencias fijas: el orden de ids (240 fuego, 241 neutra, 242 tier
 - **Checks nombrados:** `filterModels: effects are AND`, `filterModels: max natural must reach min`, `filterModels: optional max caps natural max`, `filterModels: exotic offer does not qualify model`, `filterModels: name without accents`, `filterModels: level range inclusive`, `filterModels: set filter uses model set`, `filterModels: sorted by level then name`, `validateCriteria: rejects max below min`.
 - **Test primero:** sí (interpreta la regla de filtrado y toca aritmética de rangos).
 
-### T5: estado del HDV, correlación y límites de frecuencia (DEVIN, reducer e intenciones con spec cerrada)
+### T5: estado del HDV, correlación y límites de frecuencia (SONNET, reducer e intenciones con spec cerrada)
 
 - **Lectura:** este sprint, tablas de paquetes; `packages/game-core/src/state/exchange.ts` (sprint 22); C4; parsers de T2.
 - **Pasos:**
@@ -188,7 +188,7 @@ Ojo con las resistencias fijas: el orden de ids (240 fuego, 241 neutra, 242 tier
 - **Checks nombrados:** `SellPanel computes tax`, `SalesHistory pages with more flag`, `MarketStats defaults to both sources`, `MarketStats hourly buckets for one day`, `MarketStats shows unavailable state`; capturas `sprint25-hdv-sell.png`, `sprint25-hdv-history.png`, `sprint25-hdv-stats.png` aprobadas.
 - **Test primero:** no.
 
-### T8: e2e del HDV con dos cuentas (DEVIN, test contra Demonis)
+### T8: e2e del HDV con dos cuentas (SONNET, test contra Demonis)
 
 - **Lectura:** `docs/TESTING.md`; helpers del bot; informe de T1 (HDV elegido).
 - **Pasos:** `tools/bot/e2e/sprint25-hdv.e2e.ts`: `dctest1` pone a la venta 1 objeto (x1) a un precio alto y único; `dctest2` abre el HDV, filtra con `filterModels` por el efecto principal del modelo (mínimo 1) y comprueba que el modelo aparece; selecciona, recibe la línea y compra; `dctest1` recibe la venta en `YHV` página 0 (fila con la plantilla y las kamas) y en `YHM … H` (totales ≥ 1); `YHM … M` del modelo con origen 0 tiene al menos una cubeta; `YIS` de un modelo con panoplia responde `ok`. Deja kamas e inventarios como estaban.

@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | OPUS (orquestación multisesión: planes con `grant`, formaciones, seguimiento, transferencia y UI de combate del equipo) + DEVIN (protocolo `YHT`/`YHQ`, reducers mínimos de grupo, intercambio e inventario, eventos de pelea, comandos de respaldo y e2e) + SONNET (pestaña Inventarios) |
-| Revisión | OPUS final; T2 a T6 y T10 (DEVIN) pasan directas con sus checks en verde; T7 a T9 (OPUS) llevan revisión cruzada de otro OPUS sobre las tablas de tests; T11 y T12 llevan revisión con capturas |
+| Ejecutor principal | OPUS (orquestación multisesión: planes con `grant`, formaciones, seguimiento, transferencia y UI de combate del equipo) + SONNET (protocolo `YHT`/`YHQ`, reducers mínimos de grupo, intercambio e inventario, eventos de pelea, comandos de respaldo y e2e) + SONNET (pestaña Inventarios) |
+| Revisión | OPUS final; T2 a T6 y T10 (spec cerrada) pasan directas con sus checks en verde; T7 a T9 (OPUS) llevan revisión cruzada de otro OPUS sobre las tablas de tests; T11 y T12 llevan revisión con capturas |
 | Depende de | 17 y 18 (combate en núcleo y en pantalla), 19 (`HeroesManager`, `HeroesHost`, lanzador, `YHQE1`, panel Héroes) |
 | Carril | Serie |
 | Acerca al modo Héroes | **Objetivo (corte del producto)**: el equipo se agrupa, sigue al maestro a pie, entra junto en la pelea, cada héroe juega su turno desde su socket con la vista saltando sola al héroe que juega, y se pasan objetos entre ellos sin salir de la ventana |
@@ -190,7 +190,7 @@ El usuario no lee francés. `heroes/messages.ts` traduce los `message` de `YHT` 
 - **Checks nombrados:** `pnpm check` con los tipos; `selectHeroFightView: counts every GTS`, `selectHeroFightView: null outside fight`; `docs/heroes.md` enumera I8 a I13.
 - **Test primero:** no.
 
-### T2: capturas de Héroes, intercambio e inventario (DEVIN, captura con el bot y el oráculo)
+### T2: capturas de Héroes, intercambio e inventario (SONNET, captura con el bot y el oráculo)
 
 - **Lectura:** `tools/oracle-proxy/CAPTURAS.md` (sprint 01); `tools/bot/README.md`; C9; este sprint, tablas de `YHT`, «Transferencia» y «Misiones».
 - **Pasos:**
@@ -202,7 +202,7 @@ El usuario no lee francés. `heroes/messages.ts` traduce los `message` de `YHT` 
 - **Checks nombrados:** cada fichero con al menos una línea `in`; `oracle-proxy lint fixtures` en verde; informe con la tabla del PNJ de misión, el monstruo usado y los tiempos de entrada de los esclavos.
 - **Test primero:** no.
 
-### T3: protocolo `YHT`/`YHQ`, `TeamClient` y foto del equipo (DEVIN, parsers y correlación con spec cerrada)
+### T3: protocolo `YHT`/`YHQ`, `TeamClient` y foto del equipo (SONNET, parsers y correlación con spec cerrada)
 
 - **Lectura:** este sprint, «`YHT`: protocolo de equipo», «Autorización `grant`» y «Textos del servidor en francés»; C3 y C4; `fixtures/golden/heroes/` (T2); `packages/game-core/src/heroes/types.ts` (T1).
 - **Pasos:**
@@ -215,7 +215,7 @@ El usuario no lee francés. `heroes/messages.ts` traduce los `message` de `YHT` 
 - **Checks nombrados:** `parses YHT with json containing pipes`, `parses YHT error json`, `rejects YHQ with bad ticket`, `teamAction encodes args and caps 2048`, `TeamClient: seq strictly increases per connection`, `TeamClient: read waits 400ms gap`, `TeamClient: timeout yields uncertain without resend`, `TeamClient: refuses 17th pending`, `TeamDashboard: drops snapshot of old epoch`, `translateServerMessage: prefix with name`, golden `heroes/*` en verde.
 - **Test primero:** no (spec cerrada; goldens primero por la regla 9).
 
-### T4: grupo, intercambio e inventario mínimos con los nombres de los sprints 21 a 23 (DEVIN, reducers con spec cerrada)
+### T4: grupo, intercambio e inventario mínimos con los nombres de los sprints 21 a 23 (SONNET, reducers con spec cerrada)
 
 - **Lectura:** este sprint, «Ampliaciones de contratos» y «Transferencia»; `sprints/sprint-21-personaje.md` §«Formato del objeto» y §«Guid»; `sprints/sprint-22-pnj-intercambio.md` §«Petición e intercambio»; `sprints/sprint-23-social.md` §«Grupo»; `fixtures/golden/exchange/hero-transfer.jsonl` y `item/inventory-basic.jsonl` (T2).
 - **Pasos:**
@@ -227,7 +227,7 @@ El usuario no lee francés. `heroes/messages.ts` traduce los `message` de `YHT` 
 - **Checks nombrados:** `parses item string with rarity field`, `parses OR guid as decimal and OAKO guid as hex`, `reduces hero-transfer golden on both sides`, `resets ready on any move`, `parses PM colors as decimal`, `clears party on PV`, golden `exchange/hero-transfer` e `item/inventory-basic` en verde.
 - **Test primero:** no.
 
-### T5: eventos de pelea, cola de turnos y aviso en la ventana (DEVIN, derivación pura que interpreta reglas)
+### T5: eventos de pelea, cola de turnos y aviso en la ventana (SONNET, derivación pura que interpreta reglas)
 
 - **Lectura:** este sprint, «Eventos de pelea»; `sprints/sprint-19-heroes-i.md` §«Reglas exactas de `HeroesManager`» (filas `turn-start`, `turn-end`, `fight-end`, `dispatch`); `packages/game-core/src/selectors/heroFight.ts` (T1); `fixtures/scenarios/sprint20-fight-3.jsonl` (T2).
 - **Pasos:**
@@ -282,7 +282,7 @@ El usuario no lee francés. `heroes/messages.ts` traduce los `message` de `YHT` 
 - **Checks nombrados:** `transfer: refuses different maps`, `transfer: refuses equipped item`, `transfer: refuses open exchange`, `transfer: golden two stacks succeeds`, `transfer: ERE stops and cancels both`, `transfer: silence in add stage cancels both`, `transfer: epoch change aborts`, `transfer: target inviter sends ER1 from target`, `transfer: never retries after refusal`.
 - **Test primero:** sí (máquina de estados con reglas de seguridad).
 
-### T10: misiones sincronizadas y respaldo por comandos (DEVIN, reglas cerradas y pequeñas)
+### T10: misiones sincronizadas y respaldo por comandos (SONNET, reglas cerradas y pequeñas)
 
 - **Lectura:** este sprint, «Misiones sincronizadas `YHQ`» y «Respaldo por comandos»; `fixtures/golden/heroes/quest-sync.jsonl` y `commands.jsonl` (T2); `packages/game-core/src/intents/chat.ts` (sprint 16).
 - **Pasos:**
@@ -314,7 +314,7 @@ El usuario no lee francés. `heroes/messages.ts` traduce los `message` de `YHT` 
 - **Checks nombrados:** `InventoriesTab: hides equipped items`, `InventoriesTab: send disabled on different maps`, `InventoriesTab: shift click asks quantity`, `InventoriesTab: locks grid while transferring`; capturas `heroes-inventories.png`, `heroes-inventories-progress.png` aprobadas.
 - **Test primero:** no.
 
-### T13: e2e con tres cuentas: preparar, seguir, pelear, transferir y sincronizar misión (DEVIN, integración contra Demonis sin UI) y cambio de vista en la app
+### T13: e2e con tres cuentas: preparar, seguir, pelear, transferir y sincronizar misión (SONNET, integración contra Demonis sin UI) y cambio de vista en la app
 
 - **Lectura:** `docs/TESTING.md`; `tools/bot/e2e/sprint19.e2e.ts`; este sprint, T2 (PNJ de misión y monstruo anotados en su informe); helpers del bot (`resetCharacter`, consola admin).
 - **Pasos:**

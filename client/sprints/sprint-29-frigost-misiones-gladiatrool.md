@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Ejecutor principal | DEVIN + SONNET (DEVIN: misiones `QL`/`QS`, `.fouiller`, navegación `YEQ`/`YEM`/`YED`, Autopilot `YAP`/`YAC`, archimonstruos `YAM`, protocolo Gladiatrool y e2e; SONNET: diario de misiones y rareza en todas las superficies; OPUS: superposiciones del mundo, compañeros en combate y la UI de Gladiatrool) |
+| Ejecutor principal | SONNET (misiones `QL`/`QS`, `.fouiller`, navegación `YEQ`/`YEM`/`YED`, Autopilot `YAP`/`YAC`, archimonstruos `YAM`, protocolo Gladiatrool y e2e; diario de misiones y rareza en todas las superficies; OPUS: superposiciones del mundo, compañeros en combate y la UI de Gladiatrool) |
 | Revisión | OPUS por tarea en T6 (puerta de salida de la sesión), T8, T10 y T11; SONNET por tarea en T4 y T9; OPUS final |
 | Depende de | 28 (`HECHO`); usa el renderer del 12, los actores del 13, el movimiento y `GKK` del 14, el minimapa, la barra y el menú contextual del 16, el combate del 17 y 18, Héroes del 19 y 20, el inventario y `useItem` del 21, el diálogo del 22 y la cola de comandos del 27 |
 | Carril | Serie |
@@ -239,7 +239,7 @@ BD local con `mapData`.
 
 ## Tareas
 
-### T1: capturas de misiones, navegación, `.fouiller` y Gladiatrool (DEVIN, captura con el bot y el oráculo)
+### T1: capturas de misiones, navegación, `.fouiller` y Gladiatrool (SONNET, captura con el bot y el oráculo)
 
 - **Lectura:** `tools/oracle-proxy/README.md`; `docs/TESTING.md`; C9; este sprint, todo «Contexto
   mínimo».
@@ -271,7 +271,7 @@ BD local con `mapData`.
   informe dice qué variante de `.fouiller` funciona; `pnpm test -- golden` sigue en verde.
 - **Test primero:** no.
 
-### T2: diario de misiones y `.fouiller` en el núcleo (DEVIN, parsers y reglas con spec cerrada)
+### T2: diario de misiones y `.fouiller` en el núcleo (SONNET, parsers y reglas con spec cerrada)
 
 - **Lectura:** este sprint, «Misiones nativas» y «`.fouiller`»; `formatEffect` del sprint 21;
   `intents/commands.ts` del sprint 27; goldens de T1.
@@ -297,7 +297,7 @@ BD local con `mapData`.
   `demonis/fouiller` en verde.
 - **Test primero:** sí (interpreta reglas de texto del juego).
 
-### T3: navegación, Autopilot y archimonstruos en el núcleo (DEVIN, reducer y reglas con spec cerrada)
+### T3: navegación, Autopilot y archimonstruos en el núcleo (SONNET, reducer y reglas con spec cerrada)
 
 - **Lectura:** este sprint, «Navegación»; el reducer de movimiento y `GKK` del sprint 14
   (`packages/game-core/src/reducers/move*.ts` o equivalente, informe del 14); `selectMinimap` del
@@ -357,7 +357,7 @@ BD local con `mapData`.
   `sprint29-quests.png` y `sprint29-quests-empty.png` aprobadas (réplica, umbral 1 %).
 - **Test primero:** no.
 
-### T5: catálogos de Gladiatrool en el pipeline y textos de diálogo (DEVIN, datos con validación)
+### T5: catálogos de Gladiatrool en el pipeline y textos de diálogo (SONNET, datos con validación)
 
 - **Lectura:** este sprint, «Gladiatrool»; `tools/pipeline/src/cli.ts`; `spellInfo` del sprint 28;
   el reducer de diálogo del 22 (`packages/game-core/src/state/dialog.ts`).
@@ -379,7 +379,7 @@ BD local con `mapData`.
   `dialog shows local text for answer 53000`.
 - **Test primero:** no.
 
-### T6: protocolo de Gladiatrool y puerta de salida (DEVIN, regla cerrada sobre la sesión; revisión OPUS)
+### T6: protocolo de Gladiatrool y puerta de salida (SONNET, regla cerrada sobre la sesión; revisión OPUS)
 
 - **Lectura:** este sprint, «Gladiatrool»; `docs/CONTRACTS.md` C4 (`Session.do`); el código de
   `createSession` (sprint 04); `decodeJavaUrl` del sprint 27.
@@ -516,7 +516,7 @@ BD local con `mapData`.
   marcado).
 - **Test primero:** no.
 
-### T11: verificación visual de Frigost (DEVIN, capturas y comparación numérica; criterio visual de OPUS)
+### T11: verificación visual de Frigost (SONNET, capturas y comparación numérica; criterio visual de OPUS)
 
 - **Lectura:** `docs/visual-capture.md` (sprint 12); informe del sprint 10 (SSIM y umbrales);
   este sprint, «Mapas de Frigost para la verificación».
@@ -531,7 +531,7 @@ BD local con `mapData`.
 - **Checks nombrados:** `pnpm test:ui -- sprint29-frigost` con el resultado por mapa en el informe.
 - **Test primero:** no.
 
-### T12: e2e de misiones, navegación y Gladiatrool (DEVIN, tests contra Demonis)
+### T12: e2e de misiones, navegación y Gladiatrool (SONNET, tests contra Demonis)
 
 - **Lectura:** `docs/TESTING.md`; helpers del bot; este sprint, T2, T3 y T6.
 - **Pasos:**

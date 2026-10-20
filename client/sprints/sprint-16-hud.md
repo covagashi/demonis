@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Ejecutor principal | SONNET (paneles React sobre el sistema de diseño del sprint 15, con maquetas cerradas) |
-| Revisión | SONNET por tarea en T4, T5 y T6; las tareas DEVIN (T1, T2, T3) pasan directas con sus checks en verde |
+| Revisión | SONNET por tarea en T4, T5 y T6; las tareas de spec cerrada (T1, T2, T3) pasan directas con sus checks en verde |
 | Depende de | 12 (mundo montado y eventos C7), 13 (actores), 14 (movimiento e interacción con el mapa), 15 (sistema de diseño, shell y `GameLayout`) |
 | Carril | Serie |
 | Acerca al modo Héroes | Base: el HUD es por sesión (`sessionId` explícito), así que al cambiar de héroe (sprint 19) se ve el chat, la vida y la barra del héroe consultado sin estado global |
@@ -142,7 +142,7 @@ Entradas deshabilitadas siempre llevan el motivo en tooltip. Ninguna entrada con
 
 ## Tareas
 
-### T1: protocolo y estado del chat, con captura de los filtros (DEVIN, parsers y reducer con formato cerrado)
+### T1: protocolo y estado del chat, con captura de los filtros (SONNET, parsers y reducer con formato cerrado)
 
 - **Lectura:** este sprint, «Chat: formatos exactos»; `docs/CONTRACTS.md` §C3 y §C4; `docs/research/04-reglas-cliente.md` §7; `tools/oracle-proxy/README.md` (sprint 01).
 - **Pasos:**
@@ -155,7 +155,7 @@ Entradas deshabilitadas siempre llevan el motivo en tooltip. Ninguna entrada con
 - **Checks nombrados:** `parses cMK general with empty channel`, `parses cMK whisper from F`, `parses cMK with items data`, `parses cMEf with name`, `parses Im with two entries and params`, `parses IC clear`, `say: spectator general goes to team`, `say: strips pipes and u-grave`, `say: replaces bracket items by degree index`, `say: truncates items data to 999`, `say: refuses second general message within 500ms`, `say: refuses whisper to self`, golden `chat/*.jsonl` (ida y vuelta de lo emitido).
 - **Test primero:** sí (interpreta reglas de envío del cliente y del servidor).
 
-### T2: modelo de mensaje: comandos de barra, enlaces, `Im` y `cs` saneado (DEVIN, funciones puras con reglas exactas)
+### T2: modelo de mensaje: comandos de barra, enlaces, `Im` y `cs` saneado (SONNET, funciones puras con reglas exactas)
 
 - **Lectura:** este sprint, «Chat: formatos exactos» (comandos, prefijos, `Im`); A §5.2 (lang `items`: `I.u[id].n`, `I.u[id].l`); `docs/CONTRACTS.md` §C4.
 - **Pasos:**
@@ -167,7 +167,7 @@ Entradas deshabilitadas siempre llevan el motivo en tooltip. Ninguna entrada con
 - **Checks nombrados:** `parseChatInput: /w needs a name`, `parseChatInput: /p alone sets default party`, `parseChatInput: /me wraps with asterisks`, `parseChatInput: /think prefixes THINK`, `parseChatInput: /m is unknown`, `splitMessage: replaces degree index by item part`, `splitMessage: keeps dangling degree as text`, `splitMessage: parses [6,-24] and [6, -24]`, `resolveInfo: substitutes %1 and %2`, `resolveInfo: Im022 shows item name`, `resolveInfo: unknown key falls back`, `sanitizeServerHtml: drops script tag keeps text`, `sanitizeServerHtml: keeps font color as data`.
 - **Test primero:** sí.
 
-### T3: selectores del HUD, intenciones de barras y menú contextual (DEVIN, aritmética y reglas con spec cerrada)
+### T3: selectores del HUD, intenciones de barras y menú contextual (SONNET, aritmética y reglas con spec cerrada)
 
 - **Lectura:** este sprint, «HUD: datos y paquetes» y «Menú contextual sobre actores»; `docs/research/01-protocolo.md` §3.7 (bloques de `As`); `docs/CONTRACTS.md` §C4.
 - **Pasos:**
