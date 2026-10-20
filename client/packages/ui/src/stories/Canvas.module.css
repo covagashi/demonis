@@ -1,0 +1,11 @@
+.canvas {
+  position: relative;
+  width: calc(1280 * var(--u));
+  height: calc(800 * var(--u));
+  overflow: hidden;
+  background: radial-gradient(
+    70% 60% at 50% 45%,
+    var(--c-wood-900) 0%,
+    var(--c-wood-950) 75%
+  );
+}

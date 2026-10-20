@@ -12,7 +12,7 @@ por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario acept
 |---|---|---|---|
 | T1 tokens, escala, base y comprobador | orquestador (Opus 5.5) | `main`, `client: sprint-15: T1 tokens, escala, base y check-tokens` | HECHO |
 | T2 primitivas de formulario y medida | orquestador (Opus 5.5) | `main`, `client: sprint-15: T2 primitivas de formulario y medida` | HECHO (capturas en T4) |
-| T3 ventanas, menús, listas y huecos | | | pendiente |
+| T3 ventanas, menús, listas y huecos | orquestador (Opus 5.5) | `main`, `client: sprint-15: T3 ventanas, menús, listas y huecos de objeto` | HECHO (capturas en T4) |
 | T4 catálogo Ladle y capturas | | | pendiente |
 | T5 núcleo de las pantallas previas | | | pendiente |
 | T6 shell, login, cola, apodo y servidores | | | pendiente |
@@ -111,6 +111,52 @@ check-tokens: 8 módulos CSS sin colores ni px/rem literales
 
 Nota: `Tabs: arrow keys move selection` usa `user-event`; con `fireEvent.keyDown` la navegación
 compuesta de Base UI no se dispara en jsdom.
+
+## T3: ventanas, menús, listas y huecos de objeto
+
+Dependencia nueva: `@tanstack/react-virtual` 3.14.13 (14-sep-2026). Token nuevo `--shadow-panel`
+(la sombra de `.gw` de la maqueta v9).
+
+| Componente | Notas |
+|---|---|
+| `Window` | Firma de C8 más `width`, `height`, `footer`, `resizable`, `initialPosition` y `shortcut` (la tecla que la maqueta pinta en la cabecera). Se arrastra por la cabecera (eventos de puntero en `document`, delta dividido por la escala); `clampWindowPosition` deja la cabecera entera dentro por arriba y por abajo y al menos 40 unidades a los lados. `role="dialog"`, `aria-labelledby`, foco al primer control al abrir |
+| `WindowManager` | Pila de ids; el `pointerdown` en una ventana la sube (`z-index: calc(var(--z-window) + n)`); `Esc` en `document` cierra solo la superior y no actúa si viene de un menú o de un modal; `closeTop()`; `ui.layout` se lee al montar y se escribe al soltar, en `window.dc.store` o, sin puente, en memoria (prop `store` para los tests) |
+| `Dialog` | Base UI `Dialog` modal; velo `--c-veil` (`--c-wood-950` al 60 %); «Cancelar» `secondary` y acción `primary` o `danger` con `loading` y `disabled`; `children` para el campo de la respuesta secreta de T7 |
+| `ContextMenu` | Base UI `Menu` con ancla virtual en un punto: `ContextMenuProvider` monta un único menú y `useContextMenu().openAt(x, y, items, título)` lo abre desde el canvas; `<ContextMenu items>` lo abre con clic derecho. Entradas con icono, separador, submenú y deshabilitadas con motivo |
+| `List` | `useVirtualizer` con alto de fila `rowHeight × useUiScale()` y nueva medida al cambiar la escala (trampa del sprint); `listbox` con `aria-activedescendant`; flechas, `Inicio`, `Fin`, `AvPág`/`RePág`, `Espacio` (alterna en múltiple), `Intro` y doble clic activan; estados vacío, cargando (tres filas esqueleto) y error con «Reintentar» |
+| `ItemSlot` | 32, 44 o 64 unidades; icono por URL; cantidad abajo a la derecha solo si es mayor que 1 (con espacio fino); marco de rareza con `--slot-rarity: var(--c-rarity-*)`; vacío, hover, seleccionado, deshabilitado, arrastrando y «encima»; arrastre con `application/x-dc-item` |
+
+**Desviaciones del texto de T3 por la maqueta aprobada** (manda la maqueta, `docs/maquetas/README.md`):
+
+1. `Window` sigue la ventana v9 (`.gw`): cabecera de 38 unidades en `--c-wood-600` (no 36 en
+   `--c-wood-800`), título de 15 en negrita, botón cerrar **redondo** de 28 en `--c-accent` con
+   borde `--c-wood-950` (no cuadrado de 26), cuerpo en `--c-parch-50` con filete interior de 3
+   `--c-parch-200`, borde de 3 `--c-wood-600` y radio 14 en las cuatro esquinas, relleno 12/14/14.
+2. `ContextMenu` sigue `.ctx`: borde de 2 `--c-wood-600`, radio 10, título opcional con el nombre
+   del objetivo, entrada activa en `--c-accent` con texto blanco (no `--c-accent-soft`) y el motivo
+   de una entrada deshabilitada como texto pequeño bajo ella (no en tooltip).
+3. `List`: la fila seleccionada usa `--c-selected` con borde `--c-accent` (tabla de tokens de la
+   maqueta) en lugar de `--c-accent-soft`.
+
+```
+$ pnpm exec vitest run --project ui
+ ✓ test/Window.test.tsx (5 tests)      Window: drag keeps header inside canvas, persists position under ui.layout;
+                                       WindowManager: click brings window to top, Escape closes top window only
+ ✓ test/ContextMenu.test.tsx (2 tests) ContextMenu: openAt renders items at position, disabled item does not fire
+ ✓ test/List.test.tsx (4 tests)        List: renders only visible rows for 10000 items, keyboard selection with
+                                       arrows and space, shows empty, loading and error states
+ ✓ test/ItemSlot.test.tsx (3 tests)    ItemSlot: shows quantity only above 1, rarity frame uses token per tier
+      Tests  32 passed (32)
+
+$ pnpm check
+check-tokens: 14 módulos CSS sin colores ni px/rem literales
+ Test Files  139 passed (139)
+      Tests  841 passed (841)
+```
+
+Notas de test: jsdom no maqueta, así que los tests de `List` fijan `offsetWidth`/`offsetHeight` del
+prototipo (el virtualizador lee de ahí el tamaño); con 10 000 filas pinta entre 6 y 39. Floating UI
+coloca el menú con `transform: translate(300px, 200px)`, que es lo que comprueba `openAt`.
 
 ## Pendiente
 

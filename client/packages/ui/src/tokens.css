@@ -124,6 +124,9 @@
   --shadow-window:
     0 0 0 calc(6 * var(--u)) var(--c-shade-20),
     0 calc(20 * var(--u)) calc(50 * var(--u)) var(--c-shade-65);
+  --shadow-panel:
+    0 0 0 calc(4 * var(--u)) var(--c-shade-15),
+    0 calc(16 * var(--u)) calc(40 * var(--u)) var(--c-shade-65);
   --shadow-popover: 0 calc(6 * var(--u)) calc(18 * var(--u)) var(--c-shade-45);
   --shadow-raised: 0 calc(3 * var(--u)) 0 var(--c-shade-20);
   --bevel:

@@ -31,6 +31,7 @@ fijación (corte: 26-sep-2026), siempre exacta (sin `^` ni `~`) y con lockfile v
 | pixelmatch (`tools/pipeline`, comparación de frames recompuestos, sprint 08 T8) | 7.2.0 | 29-abr-2026 | 11-oct-2026 |
 | ajv (`tools/pipeline`, validación de `meta.json` con JSON Schema 2020-12) | 8.20.0 | 24-abr-2026 | 11-oct-2026 |
 | @base-ui/react (`packages/ui`, primitivas accesibles, sprint 15) | 1.8.0 | 04-sep-2026 | 20-oct-2026 |
+| @tanstack/react-virtual (`packages/ui`, lista virtualizada) | 3.14.13 | 14-sep-2026 | 20-oct-2026 |
 | @testing-library/react (`packages/ui`, tests de componente) | 16.3.3 | 27-ago-2026 | 20-oct-2026 |
 | @testing-library/dom | 10.4.2 | 13-sep-2026 | 20-oct-2026 |
 | @testing-library/user-event | 14.6.7 | 02-sep-2026 | 20-oct-2026 |

@@ -1,0 +1,102 @@
+/* Maqueta v9 (.gw, .gw-h, .gw-b): manda sobre el texto de T3. */
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(120 * var(--u));
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: calc(14 * var(--u));
+  box-shadow:
+    var(--shadow-panel),
+    inset 0 0 0 var(--bw-3) var(--c-parch-200);
+}
+
+.resizable {
+  overflow: hidden;
+  resize: both;
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  height: calc(38 * var(--u));
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border-radius: calc(10 * var(--u)) calc(10 * var(--u)) 0 0;
+  background: var(--c-wood-600);
+  box-shadow: inset 0 var(--bw-2) 0 var(--c-light-15);
+  color: var(--c-text-inverse);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.header:active {
+  cursor: grabbing;
+}
+
+.title {
+  overflow: hidden;
+  font-size: calc(15 * var(--u));
+  font-weight: var(--fw-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shortcut {
+  padding: 0 calc(5 * var(--u));
+  border: var(--bw-1) solid var(--c-light-35);
+  border-radius: var(--radius-s);
+  font-family: inherit;
+  font-size: calc(10 * var(--u));
+  opacity: 0.65;
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  margin-left: auto;
+  padding: 0;
+  border: var(--bw-2) solid var(--c-wood-950);
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow:
+    inset 0 calc(-2 * var(--u)) 0 var(--c-shade-20),
+    inset 0 var(--bw-2) 0 var(--c-light-35);
+  color: var(--c-white);
+  cursor: pointer;
+}
+
+.close:hover {
+  filter: brightness(1.08);
+}
+
+.close svg {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2.2;
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-3) calc(14 * var(--u)) calc(14 * var(--u));
+}
+
+.footer {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: 0 calc(14 * var(--u)) var(--space-3);
+}

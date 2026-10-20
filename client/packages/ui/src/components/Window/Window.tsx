@@ -1,0 +1,166 @@
+import {
+  type ReactElement,
+  type ReactNode,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+
+import { t } from "../../i18n";
+import { useUiScale } from "../../scale";
+import { centeredPosition, clampWindowPosition, type Point } from "./geometry";
+import styles from "./Window.module.css";
+import { useWindowManager } from "./WindowManager";
+
+export interface WindowProps {
+  /** Clave de la ventana en el gestor y en `ui.layout`. */
+  id: string;
+  title: ReactNode;
+  onClose: () => void;
+  /** Ancho en unidades lógicas. */
+  width: number;
+  /** Alto en unidades lógicas; sin él, se ajusta al contenido. */
+  height?: number;
+  footer?: ReactNode;
+  /** Permite cambiar el tamaño desde la esquina inferior derecha. */
+  resizable?: boolean;
+  /** Esquina superior izquierda en unidades lógicas; por defecto, centrada. */
+  initialPosition?: Point;
+  /** Atajo de teclado que se muestra en la cabecera («I», «S»…). */
+  shortcut?: string;
+  children: ReactNode;
+}
+
+const FOCUSABLE =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Ventana de panel (sprint 15, T3; C8 `<Window id title onClose>`). Aspecto de la maqueta v9
+ * aprobada: cabecera de madera que arrastra, botón cerrar redondo naranja y cuerpo de pergamino.
+ */
+export function Window({
+  id,
+  title,
+  onClose,
+  width,
+  height,
+  footer,
+  resizable = false,
+  initialPosition,
+  shortcut,
+  children,
+}: WindowProps): ReactElement {
+  const manager = useWindowManager();
+  const scale = useUiScale();
+  const titleId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const moved = useRef(false);
+  const saved = manager.layout[id];
+  const [pos, setPos] = useState<Point>(() =>
+    clampWindowPosition(
+      saved ?? initialPosition ?? centeredPosition(width, height ?? 0),
+      width,
+    ),
+  );
+
+  // La posición guardada puede llegar después del montaje (lectura asíncrona del almacén).
+  useEffect(() => {
+    if (saved !== undefined && !moved.current)
+      setPos(clampWindowPosition(saved, width));
+  }, [saved, width]);
+
+  const { register } = manager;
+  useEffect(() => register(id, () => onCloseRef.current()), [register, id]);
+
+  useEffect(() => {
+    const first =
+      bodyRef.current?.querySelector<HTMLElement>(FOCUSABLE) ??
+      rootRef.current?.querySelector<HTMLElement>(FOCUSABLE);
+    first?.focus();
+  }, []);
+
+  const startDrag = (event: ReactPointerEvent<HTMLElement>): void => {
+    if (event.button !== 0 || (event.target as Element).closest("button"))
+      return;
+    event.preventDefault();
+    const start = { x: event.clientX, y: event.clientY };
+    const origin = pos;
+    let last = origin;
+    const move = (e: PointerEvent): void => {
+      last = clampWindowPosition(
+        {
+          x: origin.x + (e.clientX - start.x) / scale,
+          y: origin.y + (e.clientY - start.y) / scale,
+        },
+        width,
+      );
+      moved.current = true;
+      setPos(last);
+    };
+    const up = (): void => {
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", up);
+      document.removeEventListener("pointercancel", up);
+      if (last.x !== origin.x || last.y !== origin.y)
+        manager.savePosition(id, last);
+    };
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", up);
+    document.addEventListener("pointercancel", up);
+  };
+
+  const depth = manager.stack.indexOf(id);
+  const isTop = depth >= 0 && depth === manager.stack.length - 1;
+  return (
+    <div
+      ref={rootRef}
+      role="dialog"
+      aria-labelledby={titleId}
+      data-window-id={id}
+      data-top={isTop || undefined}
+      className={[styles.window, resizable ? styles.resizable : undefined]
+        .filter(Boolean)
+        .join(" ")}
+      style={{
+        left: `calc(${pos.x} * var(--u))`,
+        top: `calc(${pos.y} * var(--u))`,
+        width: `calc(${width} * var(--u))`,
+        ...(height === undefined
+          ? {}
+          : { height: `calc(${height} * var(--u))` }),
+        zIndex: `calc(var(--z-window) + ${Math.max(0, depth)})`,
+      }}
+      onPointerDownCapture={() => manager.bringToFront(id)}
+    >
+      <header className={styles.header} onPointerDown={startDrag}>
+        <h2 id={titleId} className={styles.title}>
+          {title}
+        </h2>
+        {shortcut !== undefined && (
+          <kbd className={styles.shortcut}>{shortcut}</kbd>
+        )}
+        <button
+          type="button"
+          className={styles.close}
+          aria-label={t("ui.window.close")}
+          onClick={() => onCloseRef.current()}
+        >
+          <svg viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
+          </svg>
+        </button>
+      </header>
+      <div ref={bodyRef} className={styles.body}>
+        {children}
+      </div>
+      {footer !== undefined && (
+        <footer className={styles.footer}>{footer}</footer>
+      )}
+    </div>
+  );
+}

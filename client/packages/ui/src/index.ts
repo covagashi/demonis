@@ -8,8 +8,28 @@ export type {
 export { Button } from "./components/Button";
 export type { CheckboxProps } from "./components/Checkbox";
 export { Checkbox } from "./components/Checkbox";
+export type {
+  ContextMenuApi,
+  ContextMenuProps,
+  MenuEntry,
+} from "./components/ContextMenu";
+export {
+  ContextMenu,
+  ContextMenuProvider,
+  useContextMenu,
+} from "./components/ContextMenu";
+export type { DialogProps } from "./components/Dialog";
+export { Dialog } from "./components/Dialog";
 export type { GaugeKind, GaugeProps } from "./components/Gauge";
 export { Gauge, gaugeRatio } from "./components/Gauge";
+export type {
+  ItemRarity,
+  ItemSlotItem,
+  ItemSlotProps,
+} from "./components/ItemSlot";
+export { ITEM_DRAG_TYPE, ItemSlot } from "./components/ItemSlot";
+export type { ListKey, ListProps } from "./components/List";
+export { List } from "./components/List";
 export type { NumberInputProps } from "./components/NumberInput";
 export { NumberInput } from "./components/NumberInput";
 export type { TabItem, TabsProps } from "./components/Tabs";
@@ -22,6 +42,22 @@ export {
   TOOLTIP_OPEN_DELAY_MS,
   Tooltip,
 } from "./components/Tooltip";
+export type {
+  KeyValueStore,
+  WindowLayout,
+  WindowManagerApi,
+  WindowManagerProps,
+  WindowProps,
+} from "./components/Window";
+export {
+  centeredPosition,
+  clampWindowPosition,
+  LAYOUT_KEY,
+  memoryStore,
+  useWindowManager,
+  Window,
+  WindowManager,
+} from "./components/Window";
 export { formatNumber } from "./format";
 export type { I18nKey, I18nParams } from "./i18n";
 export { t } from "./i18n";
