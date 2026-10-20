@@ -276,4 +276,10 @@ revisarlas.
 
 ## Pendiente
 
-- T6, T7 y T8 (siguiente pasada).
+- T6 (shell, login, cola, apodo y servidores), T7 (personajes, creación y borrado) y T8 (escenario de
+  réplica y e2e). T6 añade a `es.json` las claves `login.error.*` que devuelve `selectLoginError`.
+- Regrabar `fixtures/golden/account/create-ok.jsonl` con el bot contra el Docker (T8): hoy está
+  construido a mano.
+- Capturas del catálogo en Windows (`*-win32.png`) cuando se trabaje allí.
+- Comparación con el Flash de las dependencias 03, 04, 12 y 13 (siguen en `PARCIAL` por eso; no afecta
+  a T1 a T5).
