@@ -65,10 +65,13 @@ export function parseVersions(text: string, lang: string): VersionEntry[] {
   for (const e of t.slice(3).split("|")) {
     if (e === "") continue;
     const [family, l, v, ...rest] = e.split(",");
+    // El idioma de la entrada puede no ser el del fichero: en el pack 1.8.102 versions_es.txt
+    // apunta a los ficheros en inglés (`resolveLangSwf` decide cuál se convierte).
     if (
       family === undefined ||
       family === "" ||
-      l !== lang ||
+      l === undefined ||
+      !/^[a-z]+$/.test(l) ||
       v === undefined ||
       !/^\d+$/.test(v) ||
       rest.length > 0
@@ -78,6 +81,33 @@ export function parseVersions(text: string, lang: string): VersionEntry[] {
     out.push({ family, lang: l, version: Number(v) });
   }
   return out;
+}
+
+/**
+ * Fichero que se convierte para una entrada de `versions_<lang>.txt`. Si la entrada es de otro
+ * idioma (pack 1.8.102), el `<familia>_<lang>_<v>.swf` de versión más alta que exista; si no hay
+ * ninguno, el que pide la entrada. Decisión del usuario del 20-oct-2026.
+ */
+export function resolveLangSwf(
+  entry: VersionEntry,
+  lang: string,
+  files: readonly string[],
+): { file: string; version: number } {
+  const exact = {
+    file: `${entry.family}_${entry.lang}_${entry.version}.swf`,
+    version: entry.version,
+  };
+  if (entry.lang === lang) return exact;
+  const prefix = `${entry.family}_${lang}_`;
+  let best: { file: string; version: number } | null = null;
+  for (const f of files) {
+    if (!f.startsWith(prefix) || !f.endsWith(".swf")) continue;
+    const v = f.slice(prefix.length, -".swf".length);
+    if (!/^\d+$/.test(v)) continue;
+    const version = Number(v);
+    if (best === null || version > best.version) best = { file: f, version };
+  }
+  return best ?? exact;
 }
 
 /** Idiomas con `versions_<idioma>.txt` en RC/data/lang, en orden alfabético. */
@@ -168,8 +198,10 @@ export async function stageDataLang(
       }
     }
 
-    for (const e of entries) {
-      const swfName = `${e.family}_${lang}_${e.version}.swf`;
+    const swfFiles = fs.readdirSync(path.join(langDir, "swf"));
+    for (const entry of entries) {
+      const { file: swfName, version } = resolveLangSwf(entry, lang, swfFiles);
+      const e = { ...entry, version };
       const rel = `data/lang/swf/${swfName}`;
       const abs = path.join(paths.rc, ...rel.split("/"));
       if (!fs.existsSync(abs)) {

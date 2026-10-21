@@ -1,7 +1,8 @@
 /**
  * Presentación de las clases en la creación (maqueta v3 aprobada): rol, dificultad y descripción
  * corta en español. El lang `es` trae muchos textos en francés (A §5.2), así que de él solo se toma
- * el nombre (`G[id].n`); las clases modernas salen de `MODERN_CLASSES` (sprint 15 T5).
+ * el nombre (`G[id].sn`, el nombre corto; `ln` es el título largo); las clases modernas salen de
+ * `MODERN_CLASSES` (sprint 15 T5).
  */
 
 import { type LangData, modernClassById } from "@dc/game-core";
@@ -177,11 +178,12 @@ function record(value: unknown): Readonly<Record<string, unknown>> | null {
     : null;
 }
 
-/** Nombre de la clase: moderna de `MODERN_CLASSES`; clásica de `G[id].n` o de la maqueta. */
+/** Nombre de la clase: moderna de `MODERN_CLASSES`; clásica de `G[id].sn` o de la maqueta. */
 export function className(lang: LangData, id: number): string | null {
   const modern = modernClassById(id);
   if (modern !== undefined) return modern.name;
-  const fromLang = record(record(record(lang.classes)?.G)?.[String(id)])?.n;
+  const entry = record(record(record(lang.classes)?.G)?.[String(id)]);
+  const fromLang = entry?.sn ?? entry?.n;
   if (typeof fromLang === "string" && fromLang !== "") return fromLang;
   return classInfo(id)?.name ?? null;
 }

@@ -338,6 +338,36 @@ function runBlock(
       case 0x12:
         st.push(!truthy(pop()));
         break;
+      case 0x4a: {
+        // ToNumber: `Number(…)` de los lang del pack 1.8.102 (`C.X = Number(9)`)
+        const v = pop();
+        st.push(
+          typeof v === "number"
+            ? v
+            : typeof v === "boolean"
+              ? Number(v)
+              : typeof v === "string"
+                ? Number(v)
+                : Number.NaN,
+        );
+        break;
+      }
+      case 0x4b: {
+        // ToString: `String(…)` (`C.X = String("…")`)
+        const v = pop();
+        st.push(
+          typeof v === "string"
+            ? v
+            : typeof v === "number"
+              ? String(v)
+              : typeof v === "boolean"
+                ? String(v)
+                : v === null
+                  ? "null"
+                  : JSON.stringify(v),
+        );
+        break;
+      }
       case 0x41: {
         // DefineLocal2
         const k = memberKey(pop());

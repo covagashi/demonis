@@ -93,6 +93,27 @@ function run(...ops: Buffer[]) {
 }
 
 describe("avm1-eval", () => {
+  it("ToNumber and ToString convert constants (lang_es_1147 of the 1.8.102 pack)", () => {
+    // C.N = Number("9"); C.S = String(2008);  (el compilador emite ToNumber 0x4A y ToString 0x4B)
+    const r = run(
+      push(s("C"), i(0), s("Object")),
+      NEW_OBJECT,
+      SET_VARIABLE,
+      push(s("C")),
+      GET_VARIABLE,
+      push(s("N"), s("9")),
+      op(0x4a),
+      SET_MEMBER,
+      push(s("C")),
+      GET_VARIABLE,
+      push(s("S"), i(2008)),
+      op(0x4b),
+      SET_MEMBER,
+    );
+    expect({ ...(r.globals.C as object) }).toEqual({ N: 9, S: "2008" });
+    expect(() => assertDataFile(r.stats)).not.toThrow();
+  });
+
   it("new Array() without args becomes a sparse object", () => {
     const r = run(
       // A = new Array();

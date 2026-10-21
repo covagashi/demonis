@@ -59,5 +59,23 @@
     "match": "modules/*.swf",
     "reason": "Código, sin assets",
     "sprint": "ninguno"
+  },
+  {
+    "id": "modern-context",
+    "match": "clips/gfx/modern-context/*.swf",
+    "reason": "Pack 1.8.102: 1.667 SWF de un frame (742×540) sin regla; por estudiar en el cargador AS antes de clasificarlos (decisión del usuario del 20-oct-2026: excluir ahora, integrar después)",
+    "sprint": "docs/backlog.md"
+  },
+  {
+    "id": "modern-world-maps",
+    "match": "clips/maps/modern-world/*.swf",
+    "reason": "Pack 1.8.102: mapas del mundo modernos sin regla; por estudiar (decisión del usuario del 20-oct-2026)",
+    "sprint": "docs/backlog.md"
+  },
+  {
+    "id": "original-world-maps",
+    "match": "clips/maps/original/*.swf",
+    "reason": "Pack 1.8.102: 2 SWF del mapa del mundo original sin regla; por estudiar (decisión del usuario del 20-oct-2026)",
+    "sprint": "docs/backlog.md"
   }
 ]

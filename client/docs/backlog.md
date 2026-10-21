@@ -204,10 +204,12 @@ línea aquí con contexto.
 
 ## Pipeline y pack 1.8.102 (20-oct-2026)
 
-Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente del pack 1.8.102: se para en `data`.
+Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente del pack 1.8.102 (20-oct-2026): se paraba en `data`. Arreglado así:
 
-- **`versions_es.txt` apunta a los ficheros en inglés** (`items,en,1154`, `classes,en,1151`…), aunque existen `items_es_1154.swf` y otros `*_es_*`. `data/lang.ts:66-76` exige que el idioma de cada entrada sea el del fichero y lanza `entrada inválida`. Decisión pendiente del usuario: seguir el fichero (el Flash cargaría el inglés) o quedarse con los `*_es_*` que haya.
-- **Carpetas nuevas sin regla en el censo:** `clips/gfx/modern-context/` (1.667 SWF de un frame, 742×540), `clips/maps/modern-world/` (120) y `clips/maps/original/` (2). El censo las marca `sin regla de categoría` (1.789 errores). Hay que ver en el cargador AS para qué las usa el cliente (fondos de mapas modernos, por el nombre) antes de clasificarlas.
+- **`versions_es.txt` apunta a los ficheros en inglés** (`items,en,1154`…) aunque existen los `*_es_*`. Decisión del usuario: se convierte el `<familia>_es_<v>.swf` más alto que exista y, si no hay, el que pide el fichero (`resolveLangSwf`, `data/lang.ts`). Cambia la regla del test `parseVersions`: ya acepta entradas de otro idioma.
+- **`lang_es_1147.swf` escribe constantes con `String(…)` y `Number(…)`** (`ToString` 0x4B y `ToNumber` 0x4A): el evaluador AVM1 ya las convierte (`avm1/eval.ts`).
+- **Nombre de clase en `G[id].sn`**, no en `G[id].n` como decía el sprint 15 (`ln` es el título largo); `screens/classes.ts` lee `sn`.
+- **Pendiente, integrar las carpetas nuevas** (excluidas del censo por decisión del usuario): `clips/gfx/modern-context/` (1.667 SWF de un frame, 742×540), `clips/maps/modern-world/` (120) y `clips/maps/original/` (2). Hay que ver en el cargador AS para qué las usa el cliente (fondos de los mapas modernos, por el nombre) y darles su etapa.
 
 ## Sprint 15: revisión final (mejoras opcionales, `s15_final`)
 

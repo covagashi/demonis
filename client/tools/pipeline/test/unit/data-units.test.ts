@@ -8,7 +8,7 @@ import {
   convertMonster,
   parseXml,
 } from "../../src/data/demonis-xml-convert";
-import { parseVersions } from "../../src/data/lang";
+import { parseVersions, resolveLangSwf } from "../../src/data/lang";
 import {
   classifyMapData,
   mapOutName,
@@ -23,8 +23,50 @@ describe("data: lang versions", () => {
       { family: "ttg", lang: "es", version: 32 },
     ]);
     expect(() => parseVersions("items,es,1", "es")).toThrow(/&f=/);
-    expect(() => parseVersions("&f=items,fr,1|", "es")).toThrow(/inválida/);
+    // Pack 1.8.102: versions_es.txt apunta a ficheros en inglés; la entrada se acepta tal cual.
+    expect(parseVersions("&f=items,en,1154|", "es")).toEqual([
+      { family: "items", lang: "en", version: 1154 },
+    ]);
     expect(() => parseVersions("&f=items,es,x|", "es")).toThrow(/inválida/);
+    expect(() => parseVersions("&f=items,e s,1|", "es")).toThrow(/inválida/);
+  });
+
+  it("resolveLangSwf: prefers the newest file of the wanted language", () => {
+    const files = [
+      "items_es_1154.swf",
+      "items_es_1150.swf",
+      "items_en_1154.swf",
+      "ttg_en_32.swf",
+    ];
+    // Decisión del usuario (20-oct-2026): el `*_es_*` más alto que exista.
+    expect(
+      resolveLangSwf(
+        { family: "items", lang: "en", version: 1154 },
+        "es",
+        files,
+      ),
+    ).toEqual({
+      file: "items_es_1154.swf",
+      version: 1154,
+    });
+    // Sin fichero en español, el que dice versions_<idioma>.txt.
+    expect(
+      resolveLangSwf({ family: "ttg", lang: "en", version: 32 }, "es", files),
+    ).toEqual({
+      file: "ttg_en_32.swf",
+      version: 32,
+    });
+    // Entrada del propio idioma: exactamente la versión pedida.
+    expect(
+      resolveLangSwf(
+        { family: "items", lang: "es", version: 1150 },
+        "es",
+        files,
+      ),
+    ).toEqual({
+      file: "items_es_1150.swf",
+      version: 1150,
+    });
   });
 });
 
