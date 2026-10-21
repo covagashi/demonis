@@ -79,10 +79,35 @@
   --c-shade-65: #000000a6;
   --c-veil: #28262099;
 
-  /*
-   * Canales del chat: reservados para el sprint 16 con el prefijo --c-chat-* (general,
-   * grupo, gremio, privado, comercio, reclutamiento, información, error). No se definen aquí.
-   */
+  /* HUD (sprint 16, maqueta v8) */
+  --c-black: #000000;
+  --c-hp-ring-stroke: #5c140c;
+  --c-hp-ring-shadow: #6b1a12;
+  --c-badge-ap-stroke: #0a2f6e;
+  --c-badge-mp-stroke: #1b4d18;
+  --c-accent-glow: #ffe08a;
+  --c-line-soft: #47382d22;
+  --c-wood-600-20: #47382d33;
+  --c-wood-950-80: #282620cc;
+  --c-parch-50-55: #e7e2cd88;
+  --c-parch-50-92: #e7e2cdeb;
+
+  /* Canales del chat (VERIFICADO-CLIENTE, dofus.Constants; sprint 16) */
+  --c-chat-info: #009900;
+  --c-chat-message: #111111;
+  --c-chat-emote: #222222;
+  --c-chat-think: #232323;
+  --c-chat-whisper: #0066ff;
+  --c-chat-party: #006699;
+  --c-chat-error: #c10000;
+  --c-chat-guild: #663399;
+  --c-chat-pvp: #dd7700;
+  --c-chat-recruitment: #737373;
+  --c-chat-trade: #663300;
+  --c-chat-meetic: #0000cc;
+  --c-chat-admin: #ff00ff;
+  --c-chat-commands: #e4287c;
+  --c-chat-events: #a3005a;
 
   /* Espacios (unidades lógicas) */
   --space-1: calc(4 * var(--u));

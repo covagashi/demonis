@@ -91,7 +91,10 @@ unidad lógica. Toda medida se escribe en unidades lógicas, por ejemplo `calc(1
 | `--c-shade-15/20/30/45/65` | negro al 15, 20, 30, 45 y 65 % | Sombras de relieve, de ventana y de popover | maqueta |
 | `--c-veil` | `--c-wood-950` al 60 % | Velo de los diálogos modales | sprint 15, T3 |
 
-Los colores de canal del chat se reservan para el sprint 16 con el prefijo `--c-chat-*`.
+Sprint 16 añade los 15 colores de canal del chat `--c-chat-*` (valores de `dofus.Constants`, tabla en
+`sprints/sprint-16-hud.md`) y los del HUD: `--c-black`, `--c-hp-ring-stroke`, `--c-hp-ring-shadow`,
+`--c-badge-ap-stroke`, `--c-badge-mp-stroke`, `--c-accent-glow` y las translúcidas `--c-line-soft`,
+`--c-wood-600-20`, `--c-wood-950-80`, `--c-parch-50-55`, `--c-parch-50-92` (maqueta v8).
 
 ### Medidas, tipografía, capas y tiempos
 
@@ -142,6 +145,8 @@ de las pantallas previas queda quieta).
 | `ContextMenu` | Base UI `Menu` | clic derecho u `openAt`, título, separador, submenú; activa en `--c-accent` con texto blanco; deshabilitada con el motivo en texto pequeño (maqueta `.ctx`) | 15 T3 |
 | `List` | `@tanstack/react-virtual` | filas alternas `--c-parch-300`/`--c-parch-400`, seleccionada `--c-selected` con borde `--c-accent`; selección simple o múltiple, vacía, cargando, error | 15 T3 |
 | `ItemSlot` | propio | vacío, hover, seleccionado, deshabilitado, arrastrando, rareza | 15 T3 |
+| `Banner`, `HeartGauge`, `Minimap`, `MenuButtons`, `QuickBar` (`src/hud/`) | propio | presentacionales: reciben los datos ya seleccionados con `selectors/hud` de `@dc/game-core`; normal, sin personaje, en pelea, barra vacía, pendiente (revierte a los 3 s), error de assets (iniciales) | 16 T4 |
+| `MapInfo` (`src/hud/`) | propio | zona y coordenadas sobre el mundo; pastilla «En combate · tu turno» | 16 T4 |
 
 ## Catálogo y capturas
 
