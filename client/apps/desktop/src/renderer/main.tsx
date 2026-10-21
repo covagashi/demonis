@@ -17,6 +17,7 @@ import { createSessionRegistry } from "./session/registry";
 import { AppShell } from "./shell/AppShell";
 import { createShellServices } from "./shell/services";
 import { ActiveWorld } from "./world/ActiveWorld";
+import { PerfBadge } from "./world/PerfBadge";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
@@ -52,6 +53,7 @@ async function start(): Promise<void> {
     store: window.dc?.store,
   });
 
+  const showPerf = import.meta.env.DEV || boot.perf;
   createRoot(root).render(
     <StrictMode>
       <AppShell
@@ -61,9 +63,10 @@ async function start(): Promise<void> {
           <ActiveWorld
             assetsBaseUrl={assetsBaseUrl}
             lang={lang}
-            showPerf={import.meta.env.DEV || boot.perf}
+            showPerf={showPerf}
           />
         }
+        perf={showPerf ? <PerfBadge stats={null} /> : undefined}
       />
     </StrictMode>,
   );

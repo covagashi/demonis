@@ -226,7 +226,8 @@ img.face {
   width: calc(360 * var(--u));
 }
 
-.classCard {
+/* Doble clase: gana al relleno de `.card` del módulo común, que se carga en otro orden. */
+.classCard.classCard {
   min-height: calc(200 * var(--u));
   overflow: hidden;
   padding-right: calc(168 * var(--u));

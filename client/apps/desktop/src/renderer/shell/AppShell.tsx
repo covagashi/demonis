@@ -18,6 +18,8 @@ export interface AppShellProps {
   world: ReactNode;
   /** Escala fija (tests y capturas); sin ella se calcula con la ventana. */
   fixedScale?: boolean;
+  /** Contador de rendimiento de las pantallas previas al juego (`DC_PERF=1`). */
+  perf?: ReactNode;
 }
 
 /**
@@ -29,6 +31,7 @@ export function AppShell({
   services,
   world,
   fixedScale = false,
+  perf,
 }: AppShellProps): ReactElement {
   useEffect(
     () => (fixedScale ? undefined : startUiScale(window)),
@@ -41,7 +44,7 @@ export function AppShell({
           <ContextMenuProvider>
             <div className={styles.viewport}>
               <div className={styles.stage} data-stage="">
-                <PhaseRouter world={world} />
+                <PhaseRouter world={world} perf={perf} />
               </div>
             </div>
           </ContextMenuProvider>

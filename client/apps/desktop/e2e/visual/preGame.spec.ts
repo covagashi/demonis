@@ -1,8 +1,8 @@
 /**
  * Capturas de las pantallas previas al juego (sprint 15, T8) en modo réplica interactivo: la app
  * abre su sesión `h1` en el login y la réplica avanza cuando la interfaz manda lo mismo que el
- * escenario grabado (`--replay-interactive`). Sin servidor ni assets: carrusel, arte y muñecos en
- * el estado «sin assets».
+ * escenario grabado (`--replay-interactive`). Sin servidor, pero con `assets-out` (carrusel, arte de
+ * servidores, ilustraciones de clase y muñecos teñidos), como las capturas de `world-host`.
  */
 
 import { mkdtempSync, rmSync } from "node:fs";
@@ -12,6 +12,7 @@ import { join, resolve } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { closeApp, type Launched, launchApp } from "../harness";
+import { requireAssets } from "../worldHarness";
 
 const scenarios = resolve(
   import.meta.dirname,
@@ -30,6 +31,7 @@ test.afterEach(() => {
 });
 
 async function open(scenario: string, extra: string[] = []): Promise<Launched> {
+  requireAssets();
   const userData = mkdtempSync(join(tmpdir(), "dc-pregame-"));
   temps.push(userData);
   const launched = await launchApp([
@@ -73,7 +75,9 @@ async function toCharacters(page: Page): Promise<void> {
 
 async function still(page: Page): Promise<void> {
   await page.mouse.move(0, 0);
-  await page.waitForTimeout(300);
+  // Ilustraciones y muñecos (Pixi) cargan en segundo plano.
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(1500);
 }
 
 test("preGame: login normal, loading and error", async () => {

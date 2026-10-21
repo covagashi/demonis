@@ -23,7 +23,7 @@ import { exportAccessories } from "./sprites/accessories";
 import { stageSpritesReview } from "./sprites/review";
 import { exportRiders } from "./sprites/riders";
 import { stageSprites } from "./sprites/stage";
-import { stageUiBanners } from "./ui/banners";
+import { stageUiArt } from "./ui/art";
 import { stageVendor } from "./vendor/vendor";
 import { stageVerify } from "./verify/stage";
 
@@ -87,7 +87,8 @@ async function stageShapes(
   const icons = await stageShapesIcons(paths, o);
   const audio = await stageShapesAudio(paths);
   const demonis = await stageShapesDemonis(paths, o);
-  const banners = await stageUiBanners(paths);
+  // Después de shapes-artworks: recorta el arte de los servidores que acaba de exportar.
+  const banners = await stageUiArt(paths);
   const errores =
     tiles.errors.length +
     tiles.unknownWarnings.length +
@@ -153,7 +154,7 @@ const STAGES: Record<string, Stage> = {
   "shapes-icons": async (paths, opts) =>
     (await stageShapesIcons(paths, shapesOpts(opts))).code,
   "shapes-review": async (paths) => (await stageShapesReview(paths)).code,
-  "ui-banners": async (paths) => (await stageUiBanners(paths)).code,
+  "ui-art": async (paths) => (await stageUiArt(paths)).code,
   "shapes-audio": async (paths) => (await stageShapesAudio(paths)).code,
   "shapes-demonis": async (paths, opts) =>
     (await stageShapesDemonis(paths, shapesOpts(opts))).code,

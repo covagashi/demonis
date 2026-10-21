@@ -47,10 +47,15 @@ export function screenFor(state: SessionState | null): ScreenId {
 export interface PhaseRouterProps {
   /** Lo que va en el hueco del mundo de `GameLayout` (`WorldHost`, C7). */
   world: ReactNode;
+  /**
+   * Contador de rendimiento fuera del juego (`DC_PERF=1`): `world-perf` mide con él los fps de la
+   * app vacía. En el juego lo pinta el propio `WorldHost`.
+   */
+  perf?: ReactNode;
 }
 
 /** Renderiza la pantalla de la sesión activa. No conoce paquetes: solo la fase. */
-export function PhaseRouter({ world }: PhaseRouterProps): ReactElement {
+export function PhaseRouter({ world, perf }: PhaseRouterProps): ReactElement {
   const screen = useActiveSession(screenFor);
   const phase = useActiveSession((s) => s?.phase ?? "idle");
   return (
@@ -62,6 +67,7 @@ export function PhaseRouter({ world }: PhaseRouterProps): ReactElement {
       {screen === "characters" && <CharacterSelectScreen />}
       {screen === "loading" && <LoadingScreen />}
       {screen === "game" && <GameLayout world={world} />}
+      {screen !== "game" && perf}
     </div>
   );
 }

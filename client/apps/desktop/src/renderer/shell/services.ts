@@ -17,7 +17,7 @@ import {
 
 /**
  * Ilustraciones del carrusel: las de `loadingbanners/` que eligió la maqueta aprobada (etapa
- * `ui-banners` del pipeline). Si faltan, el carrusel queda en «sin assets».
+ * `ui-art` del pipeline). Si faltan, el carrusel queda en «sin assets».
  */
 export const LOGIN_BANNERS: readonly number[] = [17, 10, 1, 6, 16, 5, 7];
 
@@ -54,8 +54,8 @@ export function createShellServices(opts: {
       loginSlides: LOGIN_BANNERS.map(
         (n) => `${assetsBaseUrl}loadingbanners/${n}.webp`,
       ),
-      // Etapa `shapes-artworks`: `clips/artworks/<ruta>.swf` → `artworks/<ruta>.webp` (frame 1).
-      serverArt: (id) => `${assetsBaseUrl}artworks/servers/${id}.webp`,
+      // Etapa `ui-art`: el frame 1 de `clips/artworks/servers/<id>.swf` recortado a su contenido.
+      serverArt: (id) => `${assetsBaseUrl}ui/servers/${id}.webp`,
       classPortrait: (id, sex) => {
         // Modernas: retratos propios de Demonis (etapa `shapes-demonis`), uno por clase.
         const modern = modernClassById(id);

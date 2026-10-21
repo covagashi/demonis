@@ -2,7 +2,7 @@ PARCIAL
 
 # Sprint 15: sistema de diseño, shell y pantallas previas al juego
 
-Estado: **PARCIAL**. Hechas T1 a T8 el 20-oct-2026 y los cuatro criterios de aceptación pasan en Linux. Queda `PARCIAL` solo por lo que pide otra máquina: las capturas aprobadas son `-linux` (el sprint fija Windows) y, sin `assets-out` aquí, el carrusel, el arte de servidores, las ilustraciones de clase y los muñecos se ven en «sin assets».
+Estado: **PARCIAL**. Hechas T1 a T8 el 20-oct-2026 y los cuatro criterios de aceptación pasan en Linux. Queda `PARCIAL` solo porque las capturas aprobadas son `-linux` y el sprint fija Windows. Desde el 21-oct-2026 hay `assets-out` en esta máquina (pasada completa del pipeline, sección «Assets»): las pantallas ya se ven con sus ilustraciones y muñecos.
 
 **Dependencias.** 03, 04, 12 y 13 están en `PARCIAL` solo por la comparación con el cliente Flash y
 por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario aceptó empezar así el
@@ -553,12 +553,51 @@ debajo del nivel 20. Las demás mejoras opcionales van al backlog («Sprint 15: 
 Ronda 2: los tres quedan resueltos, sin fallos nuevos. `pnpm check` con 892 tests y
 `pnpm test:ui -- preGame` en verde.
 
+## Assets (21-oct-2026)
+
+Pasada completa del pipeline en la Ally (`pnpm pipeline all --jobs 2`, unas 4 h 20 min) sobre el
+retrocliente del pack 1.8.102, tras instalar PHP 8.5 y Composer (brew) y JPEXS (`pnpm pipeline vendor`).
+Arreglos del pipeline que pidió el pack (commits `a5ba2e4` y `cbefe75`, detalle en `docs/backlog.md`):
+lang español con los `*_es_*` (decisión del usuario), `ToString`/`ToNumber` en el evaluador AVM1,
+3.374 mapas nuevos sin campos opcionales y exclusión de las 1.789 SWF nuevas de `modern-context` y
+`modern-world` (decisión del usuario: integrarlas después).
+
+| Etapa | Resultado |
+|---|---|
+| census | 31.575 SWF, 2.810 excluidos |
+| data | lang es y fr de 38 familias; 16.119 mapas (tras repetir `data-maps` con el arreglo), 0 errores |
+| shapes | tiles, fondos, objetos, 1.350 artworks, iconos, audio y Demonis con 0 errores; código 1 por 35 avisos de tiles nuevos del pack sin explicar (backlog) |
+| sprites | 1.220 sprites, 86 jinetes, 1.530 accesorios, 0 errores |
+| spells, tiles-programs, tiles-composed | código 0 |
+| publish | 35.285 ficheros |
+| verify | 9.1 cobertura OK (0 ausentes); 9.4 FALLO por 19 orígenes de tiles nuevos; 9.7 FALLO por recuentos de referencia del cliente anterior (backlog) |
+
+Etapa nueva `ui-art` (`tools/pipeline/src/ui/art.ts`, dentro de `shapes`): las 17 ilustraciones de
+`loadingbanners/` y el arte de los 99 servidores recortado a su contenido (`ui/servers/<id>.webp`; el
+frame 1 trae mucho margen transparente). La app lee el arte de clase de `artworks/breeds/slide/`, los
+retratos modernos de `demonis/images/personnage/portraits/` y el nombre de clase de `G[id].sn`.
+
+Con assets, contra el Docker: carrusel, arte de Pippop, Dcuno teñido en su ranura, creación con las
+ilustraciones y el muñeco teñido (Zobal femenina en azul) y el mundo con mapa y actores.
+
+![Login con el carrusel](sprint-15/assets-login.webp)
+![Servidores con el arte](sprint-15/assets-servers.webp)
+![Personajes con el muñeco](sprint-15/assets-characters.webp)
+![Creación con muñeco teñido](sprint-15/assets-create-zobal.webp)
+![Mundo](sprint-15/assets-world.webp)
+
+e2e que necesitan assets, en verde: `world-host` (5, con capturas `-linux` nuevas de cargando y
+error) y `world-perf` (3: 120 fps con 40 actores, igual que la app vacía; memoria de vídeo acotada al
+viajar). Para que `world-perf` tenga su referencia, con `DC_PERF=1` el contador de fps sale también en
+las pantallas previas (`AppShell` `perf`). Las capturas `preGame` se rehicieron con assets y ahora
+exigen `assets-out` (`requireAssets`), como `world-host`; tres pasadas seguidas sin cambios.
+
 ## Pendiente
 
 - Capturas en Windows (`*-win32.png`) del catálogo (`packages/ui/visual/__screenshots__/`), de
-  `preGame` y de `world-host-loading` y `world-host-error` (el mundo mide ahora 1280×650).
-- Pasada del pipeline con `assets-out` para ver el carrusel, el arte de servidores, las ilustraciones
-  de clase y los muñecos teñidos (backlog, sprint 15 T6 y T7), y comparar entonces con las maquetas.
+  `preGame` y de `world-host-loading` y `world-host-error` (el mundo mide ahora 1280×650; las `-linux` ya
+  están).
+- En la cuenta vacía (`ui-pregame-empty`), la pastilla del servidor sale con la inicial y no con el arte (en la cuenta con personajes sí sale): revisar `SafeImage` en ese caso.
 - `fixtures/golden/account/create-ok.jsonl` sigue construido a mano: el bot no tiene orden de crear
   personaje. Se grabó crear y borrar con la app real (T7), pero la app no graba; queda para cuando el
   bot sepa crear (`AA`) o el oráculo grabe la app.
