@@ -235,6 +235,55 @@ describe("ActorMotion (sprint 14, T5)", () => {
     layer.destroy();
   });
 
+  it("ActorMotion: a follower restarts from where it is when the parent moves again", async () => {
+    const m = movementOf(400, 457, "run");
+    const base: WorldActorModel = {
+      id: 5,
+      cell: 400,
+      dir: 1,
+      look: look(),
+      followers: [
+        { look: look(), childIndex: 1, linkedTo: "actor", role: "follower" },
+      ] as WorldActorModel["followers"],
+      anim: null,
+      movement: null,
+      label: null,
+      addedSeq: 1,
+    };
+    let now = STARTED_AT;
+    const layer = new ActorLayer({
+      map,
+      object2: new Container(),
+      overlay: new Container(),
+      sprites: fakeSprites(),
+      animate: false,
+      options: { showAllNames: false, viewAllMonstersInGroup: false },
+      now: () => 0,
+      sessionNow: () => now,
+      warn: () => {},
+      onAnimEvent: () => {},
+      createLabel: () => new Container(),
+    });
+    layer.add(base);
+    await layer.ready();
+    const follower = () => layer.linkedViews(5)[0]?.root;
+    layer.change({ ...base, cell: 457, dir: 3, movement: m });
+    layer.move(5, m);
+    // A mitad del camino del seguidor (arranca 200 ms después del padre).
+    now = STARTED_AT + 200 + 150;
+    layer.tick(0);
+    const mid = { x: follower()?.x as number, y: follower()?.y as number };
+    // El padre vuelve a moverse antes de que el seguidor llegue a su destino anterior.
+    const back = { ...movementOf(457, 400, "run"), startedAt: now };
+    layer.change({ ...base, cell: 400, dir: 5, movement: back });
+    layer.move(5, back);
+    layer.tick(0);
+    // Sigue donde estaba: no salta a su destino anterior ni al origen del padre.
+    expect(follower()?.x).toBeCloseTo(mid.x, 6);
+    expect(follower()?.y).toBeCloseTo(mid.y, 6);
+    layer.destroy();
+  });
+
   it("ActorMotion: a forced animation runs until its end and returns to static", async () => {
     let now = 0;
     const layer = new ActorLayer({

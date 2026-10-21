@@ -11,6 +11,7 @@ import {
   cellToScreen,
   findPath,
   movementTimeline,
+  type Point,
   spriteYOffset,
 } from "@dc/game-core/rules";
 import type { Container } from "pixi.js";
@@ -58,6 +59,12 @@ interface Placed {
 }
 
 /** Retardo de un seguidor (`SpriteHandler.as:546-566`): 400 ms si estaba en la celda del padre. */
+/** Dónde parte un seguidor: su celda lógica y, si ya camina, su posición interpolada. */
+interface LinkedStart {
+  cell: number;
+  pos: Point | null;
+}
+
 const FOLLOWER_DELAY_MS = 200;
 const FOLLOWER_DELAY_SAME_CELL_MS = 400;
 /** Holgura tras el final del padre en que una escena reconstruida aún recrea a los seguidores. */
@@ -252,7 +259,13 @@ export class ActorLayer {
       this.finishMotion(entry);
       return;
     }
-    const starts = entry.linked.map((p) => p.cell);
+    // Un seguidor que aún camina parte de donde está, no de su destino anterior.
+    const now = this.sessionNow();
+    const starts: LinkedStart[] = entry.linked.map((p) => {
+      if (p.motion === null) return { cell: p.cell, pos: null };
+      const s = p.motion.sample(now);
+      return { cell: s.logicalCell, pos: s.pos };
+    });
     this.startMotion(entry, movement, starts);
   }
 
@@ -281,13 +294,14 @@ export class ActorLayer {
   private startMotion(
     entry: Entry,
     movement: ActorMovement,
-    linkedStarts: number[] | null,
+    linkedStarts: LinkedStart[] | null,
   ): void {
     const now = this.sessionNow();
     if (
       now - movement.startedAt >
       movement.timeline.totalMs + FOLLOWER_REBUILD_SLACK_MS
     ) {
+      entry.main.motion = null;
       return;
     }
     entry.main.motion = new ActorMotion(movement);
@@ -299,7 +313,7 @@ export class ActorLayer {
   private startLinked(
     entry: Entry,
     movement: ActorMovement,
-    linkedStarts: number[] | null,
+    linkedStarts: LinkedStart[] | null,
   ): void {
     if (entry.linked.length === 0) return;
     const { map } = this.opts;
@@ -307,10 +321,16 @@ export class ActorLayer {
     const links = this.shownLinks(model);
     const origin = movement.cells[0] as number;
     const startDir = movement.timeline.steps[0]?.dir ?? model.dir;
-    const starts = linkedStarts ?? followerCells(map, origin, startDir, links);
+    const starts: LinkedStart[] =
+      linkedStarts ??
+      followerCells(map, origin, startDir, links).map((cell) => ({
+        cell,
+        pos: null,
+      }));
     const targets = followerCells(map, model.cell, model.dir, links);
     entry.linked.forEach((p, i) => {
-      const from = starts[i] ?? p.cell;
+      const start = starts[i] ?? { cell: p.cell, pos: null };
+      const from = start.cell;
       const to = targets[i] ?? from;
       this.slots.release(p.cell, p.k);
       p.cell = to;
@@ -328,6 +348,7 @@ export class ActorLayer {
       const timeline = movementTimeline(map, cells, {
         mode: movement.mode,
         mounted: false,
+        ...(start.pos !== null ? { from: start.pos } : {}),
       });
       p.motion = new ActorMotion(
         { cells, timeline, mode: movement.mode, startedAt: movement.startedAt },

@@ -16,6 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { selectOwnLogicalCell } from "@dc/game-core";
+import { cellToCode, decodePath, expandPath } from "@dc/game-core/rules";
 import {
   anonymizeRecord,
   DEFAULT_PARSE_CONTEXT,
@@ -227,6 +228,9 @@ describe("sprint14", () => {
       const id = gaId(first);
       const path = (first as { params: string }).params;
       expect(path.startsWith("a")).toBe(true);
+      // Mapa 10000: 15 de ancho y 479 celdas. Celdas de la primera difusión, para validar el `GKE`.
+      const firstCells = expandPath(decodePath(path), 15, 479);
+      expect(firstCells).not.toBeNull();
       // El segundo clic tiene que pasar de `CLICK_MIN_DELAY` (800 ms) desde el `GA001`: el spec
       // decía 600 ms, que el propio Flash descarta (`tooFast`); se usa 900 ms. Es una espera por
       // el reloj de la sesión, no un `sleep` del test.
@@ -242,8 +246,7 @@ describe("sprint14", () => {
       expect(sent[2]).toMatch(/^GA001/);
       const cut = Number(/\|(\d+)$/.exec(sent[0] as string)?.[1]);
       expect(cut).toBe(logical);
-      const { cells } = gm.state.actors.get(ownId)?.movement ?? { cells: [] };
-      expect(cells).toContain(cut);
+      expect(firstCells).toContain(cut);
       // `BN` del `GKE` y la difusión del camino nuevo, que empieza en la celda cortada.
       await gm.waitForPacket("basic.noop", { since: second, timeoutMs: 5_000 });
       const next = await gm.waitForPacket(
@@ -254,8 +257,9 @@ describe("sprint14", () => {
           p.gaId !== id,
         { since: second, timeoutMs: 5_000 },
       );
-      const startCode = (next as { params: string }).params;
-      expect(startCode.startsWith("a")).toBe(true);
+      // La nueva difusión empieza en la celda cortada: `a` + código de 2 caracteres de `cut`.
+      const nextParams = (next as { params: string }).params;
+      expect(nextParams.startsWith(`a${cellToCode(cut)}`)).toBe(true);
       const nid = gaId(next);
       const gkk = await waitForOut(gm, new RegExp(`^GKK${nid}$`), second);
       await gm.waitForPacket("basic.noop", {
@@ -282,10 +286,10 @@ describe("sprint14", () => {
         timeoutMs: 5_000,
       });
       const gkk = await waitForOut(gm, new RegExp(`^GKK${gaId(move)}$`), mark);
-      await gm.waitForPacket((p) => p.kind === "move.action" && p.type === 2, {
-        since: gkk.seq,
-        timeoutMs: 5_000,
-      });
+      await gm.waitForPacket(
+        (p) => p.kind === "move.action" && p.type === 2 && p.actorId === ownId,
+        { since: gkk.seq, timeoutMs: 5_000 },
+      );
       await gm.waitForPacket((p) => p.kind === "map.data" && p.mapId === 9921, {
         since: gkk.seq,
         timeoutMs: 10_000,

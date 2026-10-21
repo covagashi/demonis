@@ -92,12 +92,12 @@ describe("WorldInput", () => {
       metaKey: false,
       shiftKey: false,
     };
-    expect(handle.keyDown({ code: "KeyA", ...key })).toBe(true);
+    expect(handle.keyDown({ key: "a", ...key })).toBe(true);
     expect(intents).toEqual([{ type: "showTriggers" }]);
     expect(flashCells).toHaveBeenCalledWith([22, 193], "trigger");
     // Con modificador, o refusado, no hace nada.
-    expect(handle.keyDown({ code: "KeyA", ...key, ctrlKey: true })).toBe(false);
-    expect(handle.keyDown({ code: "KeyB", ...key })).toBe(false);
+    expect(handle.keyDown({ key: "a", ...key, ctrlKey: true })).toBe(false);
+    expect(handle.keyDown({ key: "b", ...key })).toBe(false);
     expect(intents).toHaveLength(1);
   });
 

@@ -401,6 +401,20 @@ export function selectOwnLogicalCell(state: SessionState, now: number): number |
   y no hay efectos.
 - `PendingState` pasa de tipo provisional a esta forma; `createInitialState` lo inicializa.
 
+Interacción con objetos (T4, `packages/game-core/src/{intents/move.ts,interactive/objectMenu.ts}`):
+
+```ts
+// Intent gana: { type: "useObject"; cell; skillId } | { type: "attackGroup"; groupId } | { type: "showTriggers" }
+// IntentResult = { ok: true; moved?: boolean; cells?: readonly number[] } | { ok: false; reason }   // `cells`: salida de showTriggers
+selectObjectMenu(state, lang, cell, mods: { shift: boolean; rightClick: boolean }): ObjectMenu   // { kind: "menu" | "direct" | "cell" | "later", ... }
+selectTriggerCells(state): number[]            // celdas `isTrigger` del mapa actual; [] sin rejilla
+selectCurrentJobSkills(state): ReadonlySet<number>   // vacío hasta el sprint 24 (oficios y herramienta equipada)
+```
+
+- `useObject` envía `YAC` y `GA500<celda>;<skill>` desde una celda vecina (decisión provisional de T4);
+  `attackGroup` envía `[GKE]`, `YAC`, `[GA001]` y `YAM|<groupId>`; `showTriggers` no envía nada y devuelve las celdas en
+  `IntentResult.cells`.
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -758,6 +772,28 @@ export interface ActorAnimEvent { actorId: number; anim: string; type: "end" | "
 - `actorClick` y `actorHover` se emiten con `actorId` y tienen prioridad sobre `objectClick` y
   `cellClick`. Los eventos de animación van por `onActorAnimEvent` y no por `on` (otro tipo de evento).
 
+### Ampliaciones (sprint 14)
+
+Cambia un campo (`anim`) y añade el resto. Código en `packages/world/src/actors/{ActorMotion,ActorLayer}.ts`.
+
+```ts
+// packages/game-core/src/world/types.ts (reexportado por @dc/world)
+// CAMBIO: WorldActorModel.anim pasa de `string` a `WorldActorAnim | null` (null = static)
+export interface WorldActorAnim { name: string; loop: boolean; until: number | null }   // `until` en ms del reloj de la sesión
+// WorldActorModel gana: movement: ActorMovement | null   // el movimiento en curso o el último; `cell` ya es la celda final
+// WorldDiff gana: { kind: "actor.moved"; id; movement: ActorMovement | null } | { kind: "actor.anim"; id; anim: WorldActorAnim | null }
+// packages/world/src/types.ts
+// WorldViewOptions gana: now?: () => number      // reloj de la sesión; por defecto Date.now
+// WorldView gana: flashCells(cells: number[], kind: "trigger"): void
+```
+
+- `actor.moved` va detrás de `actor.changed` del mismo actor. La vista dibuja al actor donde dicen
+  `positionAt`/`dirAt` con `options.now()`, así que una escena reconstruida a mitad de movimiento lo
+  coloca en su posición actual. Los seguidores parten de su posición actual si el padre se mueve otra
+  vez antes de que lleguen.
+- `flashCells` pinta en la capa `select` un rombo blanco al 50 % con borde de 2 px que se desvanece
+  en 1500 ms.
+
 ## C8. Interfaz (`@dc/ui`)
 
 - `useSession(sessionId, selector)` y `useActiveSession(selector)` sobre
@@ -813,6 +849,8 @@ export interface ActorAnimEvent { actorId: number; anim: string; type: "end" | "
 | 20-oct-2026 | C4 | `classGfx(classId, sex)`, `classOfGfx(gfx)`, `CLASS_IDS`, `creationLook(classId, sex, colors)` y `characterLook(item, actorLang)` (`data/classLook.ts`); `reduce` enruta `account.randomName` (faltaba en T5) | 15 T7 |
 | 21-oct-2026 | C3 | Kind `move.action` (`GA`), emisores `out.move.{request,ack,cancel,useObject}` y `out.demonis.{cancelAutopilot,attackGroup}` | 14 T1 |
 | 21-oct-2026 | C4 | `ActorMovement`, `ActorAnim`, `Actor.movement`/`anim`, `OwnMoveState`, `PendingAck`, `PendingState` con forma (`move`, `acks`, `awaitingBn`), `LocalEvent`/`reduceLocal` (nombres de evento del contrato), `createMoveScheduler`, `selectOwnLogicalCell`, intención `moveTo`, `IntentResult.moved` y razones `fight`, `noMap`, `busyMapChange`, `busy`, `unwalkable`, `noPath`, `tooFast`; `Session.do` aplica estado y efectos de un rechazo (provisional del orquestador) | 14 T3 |
+| 21-oct-2026 | C4 | Intenciones `useObject`, `attackGroup` y `showTriggers` (`IntentResult.cells`) y selectores `selectObjectMenu`, `selectTriggerCells` y `selectCurrentJobSkills` | 14 T4 |
+| 21-oct-2026 | C7 | **Cambio:** `WorldActorModel.anim` pasa de `string` a `WorldActorAnim \| null` (con `until`); añade `WorldActorModel.movement`, `WorldDiff` `actor.moved` y `actor.anim`, `WorldViewOptions.now` (opcional) y `WorldView.flashCells` | 14 T5 |
 
 ## C9. Fixtures
 

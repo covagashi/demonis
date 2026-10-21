@@ -50,7 +50,7 @@ export interface WorldInputHandle {
   keyDown(
     e: Pick<
       KeyboardEvent,
-      "code" | "ctrlKey" | "altKey" | "metaKey" | "shiftKey"
+      "key" | "ctrlKey" | "altKey" | "metaKey" | "shiftKey"
     >,
   ): boolean;
   dispose(): void;
@@ -122,7 +122,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
 
   return {
     keyDown(e) {
-      if (e.code !== "KeyA") return false;
+      if (e.key.toLowerCase() !== "a") return false;
       if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return false;
       const result = deps.run({ type: "showTriggers" });
       if (result.ok && result.cells !== undefined && result.cells.length > 0) {
