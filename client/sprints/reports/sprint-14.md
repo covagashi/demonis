@@ -16,7 +16,7 @@ haya capturas.
 | T3 máquina de movimiento y `GKK` | `s14_t3` (Sonnet 5.5); revisión `s14_t3-review` (Opus 5.5) | `main`, `b523b7c` y arreglo de la revisión | HECHO |
 | T4 objetos interactivos, grupos y salidas | `s14_t4` (Sonnet 5.5) | `main`, `9a4a767` | HECHO |
 | T5 movimiento en pantalla y menú | `s14_t5` (Sonnet 5.5) | | en curso |
-| T6 e2e contra Demonis | | | pendiente |
+| T6 e2e contra Demonis | `s14_t6` (Sonnet 5.5) | worktree | HECHO |
 
 ## T1: protocolo de acciones de juego (HECHO)
 
@@ -75,6 +75,22 @@ hallazgos de corrección, arreglados con test primero (2 en rojo, después 31 de
 Opcionales anotados para más adelante: el Flash confirma cualquier `GA` propio con `gaId` (T3 solo 1 y
 501, como pide el sprint); `GA;2` descarta acks de un héroe arrastrado (se mira en el e2e de dos
 héroes); acks pendientes al empezar una pelea (sprint 17).
+
+## T6: e2e de movimiento contra Demonis (HECHO)
+
+- `tools/bot/e2e/sprint14-move.e2e.ts` (5 tests nombrados, con la `Session` de `game-core`; el `GKK` sale del
+  programador). Comando: `pnpm exec vitest run --project e2e sprint14` (el filtro tras `pnpm test:e2e --` no se
+  aplica y lanza todos los e2e). En verde 3 de 3 ejecuciones.
+- Medida del `GKK`: `totalMs` 2864.4 ms para `400 -> 100`; el `GKK` sale entre 2.6 y 14.6 ms después de la
+  difusión más `totalMs` (nunca antes de `totalMs - 50`).
+- `useObject` desde la vecina 311 envía solo `YAC` y `GA500297;44`, y el servidor responde `Im06` (provisional de
+  T4 confirmado, sin cambios).
+- Goldens reales con `DC_RECORD_GOLDEN=1`: `fixtures/golden/move/{walk,cancel,mapchange}.jsonl` (líneas `in` y
+  `out` de `dctest1`, sin las `BA`). Test `packages/protocol/test/golden/move-walk.test.ts` (paso 4 de T1: sin
+  `malformed` y cada `out` se reemite igual). Los snapshots de `golden.test.ts` solo ganan entradas nuevas.
+- Desviación: el segundo clic del e2e 2 se da a los 900 ms, no a los 600 del sprint, porque a menos de
+  `CLICK_MIN_DELAY = 800` ms el cliente envía `GKE` y `YAC` pero no `GA001` (`tooFast`, igual que el Flash).
+- `map-parity.e2e.ts` falla en el worktree por falta de `assets-out/` (no versionado), ajeno a T6.
 
 ## T4: objetos interactivos, ataque a grupos y salidas (HECHO)
 
