@@ -1,8 +1,8 @@
-PARCIAL
+HECHO
 
 # Sprint 15: sistema de diseño, shell y pantallas previas al juego
 
-Estado: **PARCIAL**. Hechas T1 a T8 el 20-oct-2026 y los cuatro criterios de aceptación pasan en Linux. Queda `PARCIAL` solo porque las capturas aprobadas son `-linux` y el sprint fija Windows. Desde el 21-oct-2026 hay `assets-out` en esta máquina (pasada completa del pipeline, sección «Assets»): las pantallas ya se ven con sus ilustraciones y muñecos.
+Estado: **HECHO** (21-oct-2026). Hechas T1 a T8 y la revisión final; los cuatro criterios de aceptación pasan. El cliente es multiplataforma (decisión del usuario del 21-oct-2026): las capturas aprobadas de Linux bastan y las de Windows y macOS se generan cuando se trabaje allí. Desde el 21-oct-2026 hay `assets-out` en esta máquina y las pantallas se ven con sus ilustraciones y muñecos (sección «Assets»).
 
 **Dependencias.** 03, 04, 12 y 13 están en `PARCIAL` solo por la comparación con el cliente Flash y
 por pasadas del pipeline o medidas con GPU; 06 y 07 en `HECHO`. El usuario aceptó empezar así el
@@ -592,12 +592,14 @@ viajar). Para que `world-perf` tenga su referencia, con `DC_PERF=1` el contador 
 las pantallas previas (`AppShell` `perf`). Las capturas `preGame` se rehicieron con assets y ahora
 exigen `assets-out` (`requireAssets`), como `world-host`; tres pasadas seguidas sin cambios.
 
+## Ajustes del 21-oct-2026
+
+- **Pastilla del servidor** (el recuadro «Pippop · servidor» de «Tus personajes») en la cuenta vacía: salía con la inicial porque la captura aprobada era de antes de los assets. `--update-snapshots` solo rehace las capturas que fallan y la pastilla (36 px) cabe en el umbral de 0,002. Rehechas todas con `--update-snapshots=all` (también la del diálogo de borrado) y anotada la regla en `docs/TESTING.md`. De paso, `SafeImage` pregunta a `img.decode()` en lugar de mirar `complete` y `naturalWidth`, que podía dar una imagen por rota mientras cargaba.
+- **Lang español completado con el francés** (decisión del usuario): las 14.187 claves que solo trae el francés (contenido de Demonis) entran en francés; la traducción con Haiku es la T8 del sprint 32.
+
 ## Pendiente
 
-- Capturas en Windows (`*-win32.png`) del catálogo (`packages/ui/visual/__screenshots__/`), de
-  `preGame` y de `world-host-loading` y `world-host-error` (el mundo mide ahora 1280×650; las `-linux` ya
-  están).
-- En la cuenta vacía (`ui-pregame-empty`), la pastilla del servidor sale con la inicial y no con el arte (en la cuenta con personajes sí sale): revisar `SafeImage` en ese caso.
+- Capturas de Windows y macOS (`-win32`, `-darwin`) del catálogo, de `preGame` y de `world-host`, cuando se trabaje en esas plataformas (no bloquean: el cliente es multiplataforma y bastan las de Linux).
 - `fixtures/golden/account/create-ok.jsonl` sigue construido a mano: el bot no tiene orden de crear
   personaje. Se grabó crear y borrar con la app real (T7), pero la app no graba; queda para cuando el
   bot sepa crear (`AA`) o el oráculo grabe la app.

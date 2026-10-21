@@ -268,7 +268,7 @@ El informe incluye las capturas aprobadas de las pantallas y su comparación con
 - **Nombre inválido devuelve `AAEa`**, el mismo código que «nombre en uso»: la validación local evita la mayoría de casos, pero el texto debe cubrir los dos.
 - **El lang `es` trae textos en francés** en muchas claves (es el contenido real, A §5.2). Las pantallas usan `es.json` propio; del lang solo se toman nombres de servidor y de clase.
 - **La contraseña no puede pasar de 32 caracteres** (el cifrado `#1` indexa la clave `HC` de 32). Limitar el campo, no truncar en silencio.
-- Las capturas dependen de la fuente del sistema: el harness fija la plataforma (Windows) y anota la versión de Chromium de Electron en el informe.
+- Las capturas dependen de la fuente del sistema: son por plataforma (el cliente es multiplataforma; basta una para cerrar el sprint) y el informe anota la versión de Chromium de Electron.
 
 ## Preguntas abiertas
 

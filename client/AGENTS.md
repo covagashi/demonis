@@ -24,6 +24,7 @@ Este fichero manda sobre cualquier costumbre propia del agente.
 7. **Versiones fijadas**: ninguna dependencia con `latest`, `^` ni `~`; siempre versión exacta y lockfile versionado.
 8. **Textos de UI en español** con tildes y eñes (ya no hay Flash, así que no hay problema de codificación). Las claves de i18n van en inglés.
 9. **Cada paquete de red** tiene parser, emisor (si aplica), un ejemplo real en `fixtures/golden/` y un test.
+10. **Multiplataforma**: el cliente es para Windows, macOS y Linux (decisión del usuario, 21-oct-2026). Nada de rutas, atajos ni APIs de una sola plataforma sin su equivalente en las otras. Las capturas aprobadas son por plataforma (`-win32`, `-darwin`, `-linux`): las de una bastan para cerrar un sprint y las demás se generan cuando se trabaja en esa plataforma.
 
 ## Ejecutores
 

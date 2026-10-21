@@ -16,7 +16,8 @@ export interface SafeImageProps {
 
 /**
  * Imagen de assets con reserva. Un fallo que el navegador ya tenía en caché puede llegar antes de
- * que React escuche `error`, así que al montar se mira también `complete` y `naturalWidth`.
+ * que React escuche `error`, así que al montar se pregunta también a `decode()`, que solo rechaza si
+ * la imagen no se puede pintar (mirar `complete` y `naturalWidth` daba falsos fallos mientras cargaba).
  */
 export function SafeImage({
   src,
@@ -27,8 +28,11 @@ export function SafeImage({
   const [failed, setFailed] = useState<string | null>(null);
   const check = useCallback(
     (img: HTMLImageElement | null) => {
-      if (img !== null && img.complete && img.naturalWidth === 0)
-        setFailed(src);
+      // jsdom (tests) no tiene `decode`: ahí basta con `onError`.
+      if (img === null || typeof img.decode !== "function") return;
+      img.decode().catch(() => {
+        if (img.isConnected && img.getAttribute("src") === src) setFailed(src);
+      });
     },
     [src],
   );

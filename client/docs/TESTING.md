@@ -82,5 +82,10 @@ Chromium con ventana da unos 56 fps con una página en negro y un monitor a 74 H
 - Nada de `sleep` fijos: usar `waitForPacket(pred, {timeoutMs})` del bot o `expect.poll`.
 - Los tests de pantalla tienen un umbral de diferencia documentado. Las capturas aprobadas
   solo se actualizan con `--update` y con una justificación en el informe del sprint.
+- Las capturas son por plataforma (`-win32`, `-darwin`, `-linux`; el cliente es multiplataforma):
+  las de una bastan para cerrar un sprint. Al cambiar el entorno (por ejemplo, al aparecer
+  `assets-out`) se rehacen con `--update-snapshots=all`: el `--update-snapshots` a secas solo
+  rehace las que fallan, y un cambio pequeño (la pastilla del servidor, 36 px) cabe en el umbral y
+  deja aprobada una captura vieja.
 - Un bug encontrado en el juego real se convierte en un test (golden o escenario) **antes**
   de corregirlo.
