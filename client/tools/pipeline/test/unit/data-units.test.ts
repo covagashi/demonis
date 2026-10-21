@@ -10,6 +10,7 @@ import {
 } from "../../src/data/demonis-xml-convert";
 import { parseVersions, resolveLangSwf } from "../../src/data/lang";
 import {
+  buildMapRecord,
   classifyMapData,
   mapOutName,
   parseMapStem,
@@ -71,6 +72,39 @@ describe("data: lang versions", () => {
 });
 
 describe("data: maps", () => {
+  it("buildMapRecord: the 1.8.102 maps without optional fields default like the Flash", () => {
+    // 22000_131026m87.swf: solo id, width, height, backgroundNum y mapData.
+    const { record } = buildMapRecord(
+      {
+        id: 22000,
+        width: 2,
+        height: 2,
+        backgroundNum: 0,
+        mapData: "a".repeat(10 * 7),
+      },
+      "22000_131026m87",
+    );
+    expect([
+      record.outdoor,
+      record.ambianceId,
+      record.musicId,
+      record.capabilities,
+    ]).toEqual([false, 0, 0, 0]);
+    expect(() =>
+      buildMapRecord(
+        {
+          id: 22000,
+          width: 2,
+          height: 2,
+          backgroundNum: 0,
+          mapData: "",
+          bOutdoor: 1,
+        },
+        "22000_131026m87",
+      ),
+    ).toThrow(/bOutdoor/);
+  });
+
   it("parseMapStem keeps the opaque date and detects the final X", () => {
     expect(parseMapStem("10000_0706131721X")).toEqual({
       id: 10000,

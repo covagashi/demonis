@@ -86,6 +86,16 @@ function num(g: Record<string, Json>, k: string): number {
   return v;
 }
 
+/**
+ * Campo numérico opcional: los mapas nuevos del pack 1.8.102 (ids 20600+, 22000+, 31368+, 32000+)
+ * no traen `ambianceId`, `musicId` ni `capabilities`. En el Flash valen `undefined`, que se
+ * comporta como 0 (sin ambiente, sin música, ningún bit de capacidad). Un valor no numérico sigue
+ * siendo un error.
+ */
+function numOr0(g: Record<string, Json>, k: string): number {
+  return g[k] === undefined ? 0 : num(g, k);
+}
+
 function optBool(g: Record<string, Json>, k: string): boolean | null {
   const v = g[k];
   if (v === undefined) return null;
@@ -147,7 +157,8 @@ export function buildMapRecord(
   if (typeof mapData !== "string") {
     throw new Error("mapData ausente o no es texto");
   }
-  const bOutdoor = g.bOutdoor;
+  // Ausente en los mapas nuevos del 1.8.102: `undefined` en el Flash, es decir, interior.
+  const bOutdoor = g.bOutdoor === undefined ? false : g.bOutdoor;
   if (typeof bOutdoor !== "boolean") {
     throw new Error(`bOutdoor no es booleana (${JSON.stringify(bOutdoor)})`);
   }
@@ -160,10 +171,10 @@ export function buildMapRecord(
     width,
     height,
     backgroundNum: num(g, "backgroundNum"),
-    ambianceId: num(g, "ambianceId"),
-    musicId: num(g, "musicId"),
+    ambianceId: numOr0(g, "ambianceId"),
+    musicId: numOr0(g, "musicId"),
     outdoor: bOutdoor,
-    capabilities: num(g, "capabilities"),
+    capabilities: numOr0(g, "capabilities"),
     canAggro: optBool(g, "canAggro"),
     canUseObject: optBool(g, "canUseObject"),
     canUseInventory: optBool(g, "canUseInventory"),

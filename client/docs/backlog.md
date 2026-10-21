@@ -208,6 +208,7 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 - **`versions_es.txt` apunta a los ficheros en inglés** (`items,en,1154`…) aunque existen los `*_es_*`. Decisión del usuario: se convierte el `<familia>_es_<v>.swf` más alto que exista y, si no hay, el que pide el fichero (`resolveLangSwf`, `data/lang.ts`). Cambia la regla del test `parseVersions`: ya acepta entradas de otro idioma.
 - **`lang_es_1147.swf` escribe constantes con `String(…)` y `Number(…)`** (`ToString` 0x4B y `ToNumber` 0x4A): el evaluador AVM1 ya las convierte (`avm1/eval.ts`).
+- **Mapas nuevos sin campos opcionales:** 3.374 mapas del pack (ids 20600 a 20698, 22000 a 23532, 31368 a 31432 y 32000 a 32011) solo traen `id`, `width`, `height`, `backgroundNum` y `mapData`. Como en el Flash (`undefined`), `bOutdoor` ausente es `false` y `ambianceId`, `musicId` y `capabilities` ausentes son 0 (`data/maps-worker.ts`); el juego usa de todos modos los del `GDM` del servidor.
 - **Nombre de clase en `G[id].sn`**, no en `G[id].n` como decía el sprint 15 (`ln` es el título largo); `screens/classes.ts` lee `sn`.
 - **Pendiente, integrar las carpetas nuevas** (excluidas del censo por decisión del usuario): `clips/gfx/modern-context/` (1.667 SWF de un frame, 742×540), `clips/maps/modern-world/` (120) y `clips/maps/original/` (2). Hay que ver en el cargador AS para qué las usa el cliente (fondos de los mapas modernos, por el nombre) y darles su etapa.
 
