@@ -69,9 +69,14 @@ export interface World {
   sent(): string[];
 }
 
-/** Entra al mundo (mapa 10000) con el personaje 38 en `ownCell` mirando a `1`. */
+/** Entra al mundo (mapa 10000 por defecto) con el personaje 38 en `ownCell` mirando a `1`. */
 export function enterWorld(
-  opts: { id?: string; clock?: FakeClock; ownCell?: number } = {},
+  opts: {
+    id?: string;
+    clock?: FakeClock;
+    ownCell?: number;
+    mapId?: number;
+  } = {},
 ): World {
   const id = opts.id ?? "h1";
   const clock = opts.clock ?? createFakeClock(1000);
@@ -92,13 +97,14 @@ export function enterWorld(
   });
   emit(`HC${KEY}`);
   for (const line of [...LOGIN_OK.slice(1), ...TICKET_AND_LIST]) emit(line);
-  const fx = loadMapFixture(10000);
+  const mapId = opts.mapId ?? 10000;
+  const fx = loadMapFixture(mapId);
   for (const line of [
     "ASK|38|Dcuno|1|8|0|80|-1|-1|-1|",
     "GCK|1|Dcuno",
     "AR6bk",
-    `GDM|10000|${fx.date}|${fx.keyHex}`,
-    `GDM|10000|${fx.date}||15|17|341|128|0|1|1|${plainOf(10000)}|1`,
+    `GDM|${mapId}|${fx.date}|${fx.keyHex}`,
+    `GDM|${mapId}|${fx.date}||${fx.width}|${fx.height}|341|128|0|1|1|${plainOf(mapId)}|1`,
     "GDK",
     playerGm(OWN_ID, opts.ownCell ?? 28),
   ]) {

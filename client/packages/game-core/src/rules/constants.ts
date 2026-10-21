@@ -27,6 +27,12 @@ export const MAP_UNWALKABLE_LAYEROBJECTS: readonly number[] = [7020];
 
 /** Bit de `restrictions` que permite moverse en las 8 direcciones (`LocalPlayer.as:739-742`). */
 export const RESTRICTION_ALL_DIRECTIONS = 0x2000;
+/** Bit de `restrictions` que impide usar objetos interactivos (`LocalPlayer.as:727-730`). */
+export const RESTRICTION_NO_INTERACTIVE = 0x100;
+/** Nivel máximo para el criterio `N` (novato) de las skills (`Constants.as`, `NOVICE_LEVEL`). */
+export const NOVICE_LEVEL = 5;
+/** Mínimo entre dos `SHOWTRIGGERS` (`KeyManager.as:581-595`). */
+export const SHOW_TRIGGERS_MIN_DELAY = 800;
 
 /**
  * Esquinas del rombo por pendiente `[izquierda, arriba, derecha, abajo]`; el índice es

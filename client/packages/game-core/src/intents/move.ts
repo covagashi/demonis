@@ -1,6 +1,6 @@
 /**
- * Intenciones de movimiento e interacción con el mapa (sprint 14). T3: `moveTo`; T4 añade
- * `useObject`, `attackGroup` y `showTriggers` en este mismo fichero.
+ * Intenciones de movimiento e interacción con el mapa (sprint 14). T3: `moveTo`; T4: `useObject`,
+ * `attackGroup` y `showTriggers`.
  *
  * `moveTo` reproduce el clic en celda del Flash (`DofusBattlefield.as:1270-1352`,
  * `InteractionsManager.as:29-110`) en este orden: `GKE` si se mueve, `YAC`, camino, retardo
@@ -8,20 +8,33 @@
  */
 
 import { out } from "@dc/protocol";
-
+import { selectTriggerCells } from "../interactive/objectMenu";
 import { reduceLocal } from "../movement/local";
 import { selectOwnLogicalCell } from "../movement/selectors";
-import { CLICK_MIN_DELAY, encodePath, findPath } from "../rules";
+import {
+  CLICK_MIN_DELAY,
+  distance,
+  encodePath,
+  findPath,
+  SHOW_TRIGGERS_MIN_DELAY,
+} from "../rules";
 import type { Effect } from "../session/autoReplies";
 import { selectCanMoveAllDirections, selectMapGrid } from "../state/selectors";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
-import type { IntentOutcome, MoveToIntent } from "./types";
+import type {
+  AttackGroupIntent,
+  IntentOutcome,
+  MoveToIntent,
+  ShowTriggersIntent,
+  UseObjectIntent,
+} from "./types";
 
 export function moveToIntent(
   state: SessionState,
   intent: MoveToIntent,
   now: number,
+  opts: { stopWhenAdjacent?: boolean } = {},
 ): IntentOutcome {
   if (state.phase !== "world" || state.character === null) {
     return refuse(state, "phase");
@@ -84,6 +97,15 @@ export function moveToIntent(
   }
   if (!reaches(path)) return stopped("noPath");
 
+  // 3b. Objeto usable al lado (casilla a distancia 1): no hay que andar, el servidor acepta
+  // `GA500` desde una celda contigua (T4 `useObject: adjacent object sends only YAC and GA500`).
+  if (
+    opts.stopWhenAdjacent === true &&
+    distance(origin, intent.cell, grid.width) === 1
+  ) {
+    return { result: { ok: true, moved: false }, state: next, effects };
+  }
+
   // 4. Menos de 800 ms desde el último `GA001`: el personaje ya se paró, no se envía.
   const last = move.lastRequestAt;
   if (last !== null && now - last < CLICK_MIN_DELAY) return stopped("tooFast");
@@ -100,4 +122,92 @@ export function moveToIntent(
   });
   next = reduceLocal(next, { type: "move.requested", at: now }, now);
   return { result: { ok: true }, state: next, effects };
+}
+
+/** Añade `line` al final de un resultado de `moveTo` que cuenta como clic hecho. */
+function thenSend(outcome: IntentOutcome, line: string): IntentOutcome {
+  if (!outcome.result.ok) return outcome;
+  return { ...outcome, effects: [...outcome.effects, { type: "send", line }] };
+}
+
+/**
+ * Elegir una skill (`useRessource`, `DofusBattlefield.as:2368-2611`): clic en la celda del objeto
+ * y, si cuenta como hecho, `GA500<celda>;<skill>`. Orden: `[GKE], YAC, [GA001], GA500`.
+ */
+export function useObjectIntent(
+  state: SessionState,
+  intent: UseObjectIntent,
+  now: number,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (
+    !Number.isSafeInteger(intent.skillId) ||
+    intent.skillId < 0 ||
+    !Number.isSafeInteger(intent.cell) ||
+    intent.cell < 0
+  ) {
+    return refuse(state, "invalid");
+  }
+  if (state.pending.move.status === "transmitting") {
+    return refuse(state, "busy");
+  }
+  return thenSend(
+    moveToIntent(state, { type: "moveTo", cell: intent.cell }, now, {
+      stopWhenAdjacent: true,
+    }),
+    out.move.useObject(intent.cell, intent.skillId),
+  );
+}
+
+/**
+ * Ataque a un grupo de monstruos (Demonis, `DofusBattlefield.as:1527-1535, 1803-1830`): clic en
+ * la celda del grupo y después `YAM|<id>` (`GameClient.java:413-435`: si `YAM` llega antes que
+ * `GA001` el servidor lo descarta). Orden: `[GKE], YAC, [GA001], YAM`.
+ */
+export function attackGroupIntent(
+  state: SessionState,
+  intent: AttackGroupIntent,
+  now: number,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  const group = state.actors.get(intent.groupId);
+  if (group === undefined) return refuse(state, "notFound");
+  if (group.kind !== "monsterGroup") return refuse(state, "invalid");
+  return thenSend(
+    moveToIntent(state, { type: "moveTo", cell: group.cell }, now),
+    out.demonis.attackGroup(intent.groupId),
+  );
+}
+
+/**
+ * `SHOWTRIGGERS` (`KeyManager.as:581-595`, `MapHandler.as:1095-1109`): devuelve las celdas de
+ * salida; como mucho una vez cada 800 ms y nunca en pelea. No envía nada.
+ */
+export function showTriggersIntent(
+  state: SessionState,
+  _intent: ShowTriggersIntent,
+  now: number,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (state.fight !== null) return refuse(state, "fight");
+  if (selectMapGrid(state) === null) return refuse(state, "noMap");
+  const last = state.pending.lastTriggersAt;
+  if (
+    last !== undefined &&
+    last !== null &&
+    now - last < SHOW_TRIGGERS_MIN_DELAY
+  ) {
+    return refuse(state, "tooFast");
+  }
+  return {
+    result: { ok: true, cells: selectTriggerCells(state) },
+    state: { ...state, pending: { ...state.pending, lastTriggersAt: now } },
+    effects: [],
+  };
 }

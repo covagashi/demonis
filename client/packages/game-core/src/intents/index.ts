@@ -17,11 +17,17 @@ import {
   selectServerIntent,
   submitNicknameIntent,
 } from "./login";
-import { moveToIntent } from "./move";
+import {
+  attackGroupIntent,
+  moveToIntent,
+  showTriggersIntent,
+  useObjectIntent,
+} from "./move";
 import type { Intent, IntentOutcome } from "./types";
 
 export type {
   AdminCommandIntent,
+  AttackGroupIntent,
   CreateCharacterIntent,
   DeleteCharacterIntent,
   DisconnectIntent,
@@ -35,7 +41,9 @@ export type {
   RequestRandomNameIntent,
   SelectCharacterIntent,
   SelectServerIntent,
+  ShowTriggersIntent,
   SubmitNicknameIntent,
+  UseObjectIntent,
 } from "./types";
 
 export function handleIntent(
@@ -66,6 +74,12 @@ export function handleIntent(
       return disconnectIntent(state, intent, now);
     case "moveTo":
       return moveToIntent(state, intent, now);
+    case "useObject":
+      return useObjectIntent(state, intent, now);
+    case "attackGroup":
+      return attackGroupIntent(state, intent, now);
+    case "showTriggers":
+      return showTriggersIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {

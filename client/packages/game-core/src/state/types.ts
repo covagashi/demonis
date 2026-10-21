@@ -217,6 +217,8 @@ export interface PendingState {
   move: OwnMoveState;
   acks: readonly PendingAck[];
   awaitingBn: number;
+  /** `now` de la última `showTriggers` aceptada (sprint 14 T4); ausente = nunca. */
+  lastTriggersAt?: number | null;
 }
 
 export type { Actor };

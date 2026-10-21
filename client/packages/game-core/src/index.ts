@@ -42,6 +42,7 @@ export {
 } from "./data/modernClasses";
 export {
   type AdminCommandIntent,
+  type AttackGroupIntent,
   type CreateCharacterIntent,
   type DeleteCharacterIntent,
   type DisconnectIntent,
@@ -56,8 +57,22 @@ export {
   type RequestRandomNameIntent,
   type SelectCharacterIntent,
   type SelectServerIntent,
+  type ShowTriggersIntent,
   type SubmitNicknameIntent,
+  type UseObjectIntent,
 } from "./intents/index";
+export {
+  type ObjectMenu,
+  type ObjectMenuEntry,
+  selectCurrentJobSkills,
+  selectObjectMenu,
+  selectTriggerCells,
+} from "./interactive/objectMenu";
+export {
+  type SkillFlags,
+  type SkillStateCode,
+  skillState,
+} from "./interactive/skillState";
 export { EMPTY_LANG, type LangData } from "./lang/types";
 export { type BuildMapResult, buildMapState } from "./map/mapState";
 export { type LocalEvent, reduceLocal } from "./movement/local";

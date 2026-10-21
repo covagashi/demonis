@@ -58,6 +58,22 @@ export interface MoveToIntent {
   cell: number;
 }
 
+/** Usa la skill `skillId` del objeto de `cell`: clic en la celda y `GA500` (sprint 14 T4). */
+export interface UseObjectIntent {
+  type: "useObject";
+  cell: number;
+  skillId: number;
+}
+/** Ataca el grupo de monstruos `groupId`: clic en su celda y `YAM` (sprint 14 T4). */
+export interface AttackGroupIntent {
+  type: "attackGroup";
+  groupId: number;
+}
+/** Tecla `SHOWTRIGGERS`: devuelve las celdas de salida, no envía nada (sprint 14 T4). */
+export interface ShowTriggersIntent {
+  type: "showTriggers";
+}
+
 export type Intent =
   | LoginIntent
   | SubmitNicknameIntent
@@ -69,7 +85,10 @@ export type Intent =
   | AdminCommandIntent
   | RequestMapIntent
   | DisconnectIntent
-  | MoveToIntent;
+  | MoveToIntent
+  | UseObjectIntent
+  | AttackGroupIntent
+  | ShowTriggersIntent;
 
 export type IntentFailure =
   | "phase"
@@ -89,7 +108,7 @@ export type IntentFailure =
   | "tooFast";
 /** `moved: false` = el clic cuenta como hecho pero no hubo nada que mover (camino vacío). */
 export type IntentResult =
-  | { ok: true; moved?: boolean }
+  | { ok: true; moved?: boolean; cells?: readonly number[] }
   | { ok: false; reason: IntentFailure };
 
 export interface IntentOutcome {

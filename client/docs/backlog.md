@@ -265,3 +265,5 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   `~RUI1:...` como séptimo campo opcional de los objetos del bouclier, `~82~1~RSV2:<n>` en el `GM` del
   escudo, y las peticiones del cliente `YPV|` (previsualización de combate), `YCF|` (fabricación desde el
   banco) y `YMP|` (precarga de mapa).
+
+- **Sprint 14 T4: criterios de skill con datos de casa y oficio.** `selectCurrentJobSkills` devuelve un conjunto vacío y las banderas `owner`, `forSale`, `locked` e `indoor` van a `false` hasta el sprint 24 (inventario con la herramienta equipada, oficios, casas y cercados). Hasta entonces las skills `J?V:-` salen deshabilitadas con `skill.disabled.job`.
