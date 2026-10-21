@@ -413,7 +413,7 @@ mucho una vez cada 800 ms y nunca en pelea.
   1. `dctest1`: `BATP 10000 400`; `moveTo 100`; esperar la difusión propia; comprobar que el `GKK<gaId>`
      sale como pronto al `totalMs` de su línea de tiempo menos 50 ms; esperar `BN`; un segundo `moveTo 400`
      recibe difusión (no `GA;0`), prueba de que el servidor cerró el primero.
-  2. `dctest1`: `moveTo 100` desde 400 y, a los 600 ms, `moveTo 428`: en el registro de envíos aparecen en
+  2. `dctest1`: `moveTo 100` desde 400 y, a los 900 ms (corregido en T6: por debajo de `CLICK_MIN_DELAY` no sale `GA001`), `moveTo 428`: en el registro de envíos aparecen en
      orden `GKE<gaId>|<celda>`, `YAC`, `GA001...`, con `<celda>` dentro del camino difundido; después llega
      `BN` y una difusión que empieza por `a` + código de esa celda.
   3. `dctest1`: `BATP 10000 400`; `moveTo 457`; tras el `GKK`, esperar `GA;2;<id>;`, `GDM|9921|`, el mapa
@@ -446,7 +446,7 @@ mucho una vez cada 800 ms y nunca en pelea.
 ```bash
 pnpm check                                                       # verde
 pnpm vitest run packages/protocol/test/move.test.ts packages/game-core/test/rules/movement.test.ts packages/game-core/test/movement packages/game-core/test/interactive
-pnpm test:e2e -- sprint14                                        # 5 passed
+pnpm exec vitest run --project e2e sprint14                      # 5 passed (`test:e2e -- x` no filtra)
 pnpm test:ui -- visual/move                                      # 5 capturas aprobadas
 pnpm dev -- --replay fixtures/scenarios/move-showcase.jsonl      # actores andan y corren; el menú del zaap se abre
 ```
