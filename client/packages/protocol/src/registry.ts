@@ -46,6 +46,7 @@ import { CHAR_ENTRIES, type CharPacket } from "./packets/char";
 import { GAME_ENTRIES, type GamePacket } from "./packets/game";
 import { LOGIN_ENTRIES, type LoginPacket } from "./packets/login";
 import { MAP_ENTRIES, type MapPacket } from "./packets/map";
+import { MOVE_ENTRIES, type MovePacket } from "./packets/move";
 import { STATS_ENTRIES, type StatsPacket } from "./packets/stats";
 
 export type { FamilyEntry } from "./entry";
@@ -71,6 +72,7 @@ export type ServerPacket =
   | CharPacket
   | MapPacket
   | ActorPacket
+  | MovePacket
   | StatsPacket
   | BasicPacket
   | GamePacket
@@ -111,6 +113,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...CHAR_ENTRIES,
   ...MAP_ENTRIES,
   ...ACTOR_ENTRIES,
+  ...MOVE_ENTRIES,
   ...STATS_ENTRIES,
   ...BASIC_ENTRIES,
   ...GAME_ENTRIES,

@@ -5,9 +5,11 @@ export { cryptPassword, decryptPassword, HASH } from "./crypt";
 export {
   type BasicOut,
   type CreateCharacterArgs,
+  type DemonisOut,
   type GameLanguage,
   type GameOut,
   type LoginOut,
+  type MoveOut,
   type Out,
   out,
 } from "./emit/index";
@@ -107,6 +109,7 @@ export type {
   MapLoadedPacket,
   MapPacket,
 } from "./packets/map";
+export type { MoveActionPacket, MovePacket } from "./packets/move";
 export {
   STATS_EFFECT_ORDER,
   type StatBlock,
