@@ -13,9 +13,9 @@ haya capturas.
 |---|---|---|---|
 | T1 protocolo de acciones de juego | `s14_t1` (Sonnet 5.5) | worktree, `18b5863` (merge `bb5090f`) | HECHO (golden `move/walk.jsonl` en T6) |
 | T2 aritmética del movimiento | `s14_t2` (Sonnet 5.5) | worktree, `06f684b` | HECHO |
-| T3 máquina de movimiento y `GKK` | `s14_t3` (Sonnet 5.5) | | en curso |
-| T4 objetos interactivos, grupos y salidas | | | pendiente |
-| T5 movimiento en pantalla y menú | | | pendiente |
+| T3 máquina de movimiento y `GKK` | `s14_t3` (Sonnet 5.5); revisión `s14_t3-review` (Opus 5.5) | `main`, `b523b7c` y arreglo de la revisión | HECHO |
+| T4 objetos interactivos, grupos y salidas | `s14_t4` (Sonnet 5.5) | `main`, `9a4a767` | HECHO |
+| T5 movimiento en pantalla y menú | `s14_t5` (Sonnet 5.5) | | en curso |
 | T6 e2e contra Demonis | | | pendiente |
 
 ## T1: protocolo de acciones de juego (HECHO)
@@ -41,3 +41,54 @@ Test primero: `vitest run packages/game-core/test/rules/movement.test.ts` dio 9 
 de la tabla difieren en 0.01 porque el documento suma pasos ya redondeados (495.675 × 2 = 991.35 y la
 tabla pone 991.34): el test no cambia lo esperado y usa `0.01 + 0.005 × pasos` en los totales.
 Un camino sin pasos da `positionAt` `{0,0}`: el llamador (T5) usa la celda del actor.
+
+## T3: máquina de movimiento y `GKK` en segundo plano (HECHO)
+
+Ficheros: `packages/game-core/src/movement/{reducer,local,scheduler,selectors}.ts`, `src/intents/move.ts`
+(`moveTo`), tests en `test/movement/{movement.test.ts,harness.ts}`; `reduce.ts` enruta `move.action` y
+`basic.noop`; `docs/CONTRACTS.md` lleva las ampliaciones de C3 y C4 en su registro.
+
+- Test primero: 17 de 17 en rojo con `reduceLocal` vacío; 17 de 17 en verde (los 15 nombrados, más
+  `move: empty path sends nothing but succeeds` y `move: reduceLocal is pure and ignores a timeout out of
+  transmitting`).
+- Programador: `createMoveScheduler({ clock, send, apply })` con `sync(state)` y `dispose()`. Lo crea
+  `createSession` con el `Clock` y el transporte de la sesión; reconcilia un temporizador por ack (clave
+  `kind:gaId:dueAt`) y otro de 5 s mientras se transmite. No importa `@dc/world` ni mira si la sesión es
+  la activa. No había eventos locales en el sprint 04: `LocalEvent` y `reduceLocal` nacen aquí.
+- Decisiones: `Session.do` aplica estado y efectos también en un rechazo (un clic `tooFast` ya envió
+  `GKE` y `YAC`); `move.cancelled` deja `idle` con `lastResult "ok"`; el recorte por `GKE` conserva el
+  paso que llega a la celda cortada (el Flash para al final del paso); `dueAt = now + ceil(totalMs)`;
+  tipo 1 sin rejilla da ack inmediato y un camino inválido es un movimiento nulo.
+
+**Revisión OPUS** (`s14_t3-review`): las 6 decisiones son correctas frente al Flash y al servidor; dos
+hallazgos de corrección, arreglados con test primero (2 en rojo, después 31 de 31 en
+`test/movement` y `test/interactive`):
+
+1. `ack.sent` sumaba `awaitingBn` también en el `GKK` de una acción 501, que el servidor no contesta con
+   `BN` (`GameClient.java:7368-7493`). Tras una recolección, el `BN` de un muerto dejaba de verse como
+   rechazo. Ahora solo suma con `kind "move"` (anotado en `docs/decisions.md`); el test de la 501
+   comprueba `awaitingBn 0`.
+2. `scheduler.sync` corría una sola vez antes del bucle de avisos: un `do` lanzado desde un listener no
+   armaba su temporizador de 5 s. Ahora se sincroniza en cada vuelta; test nuevo
+   `move: intent from a listener still arms the scheduler`.
+
+Opcionales anotados para más adelante: el Flash confirma cualquier `GA` propio con `gaId` (T3 solo 1 y
+501, como pide el sprint); `GA;2` descarta acks de un héroe arrastrado (se mira en el e2e de dos
+héroes); acks pendientes al empezar una pelea (sprint 17).
+
+## T4: objetos interactivos, ataque a grupos y salidas (HECHO)
+
+Ficheros: `packages/game-core/src/interactive/{skillState,objectMenu}.ts`, intenciones `useObject`,
+`attackGroup` y `showTriggers` en `intents/move.ts`, constantes `RESTRICTION_NO_INTERACTIVE`,
+`NOVICE_LEVEL` y `SHOW_TRIGGERS_MIN_DELAY`; tests en `test/interactive/` con un fixture mínimo de lang
+copiado del lang `es` real.
+
+- Test primero: 3 ficheros en rojo (módulos inexistentes); verde con los 11 nombrados y dos extra.
+  `showTriggers` da 24, 202, 421 y 457 a la primera.
+- El lang `es` dice «Utilizar» y «Guardar la posición» (no los textos franceses del sprint): el test
+  del zaap espera los españoles y conserva su nombre.
+- `useObject` con el objeto en una celda vecina no envía `GA001` (`stopWhenAdjacent`), para cumplir
+  `useObject: adjacent object sends only YAC and GA500`; provisional en `docs/decisions.md`, lo
+  comprueba el e2e 4 de T6.
+- Si todas las skills salen ocultas, `selectObjectMenu` devuelve `{ kind: "cell" }`; con `Mayús` sin
+  skill válida distinta de la 44 abre el menú. Banderas de casa y oficio diferidas al sprint 24 (backlog).

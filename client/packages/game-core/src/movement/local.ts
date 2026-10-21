@@ -77,12 +77,15 @@ export function reduceLocal(
     }
     case "ack.sent": {
       const own = move.status === "moving" && move.gaId === ev.gaId;
+      // Solo el `GKK` de un movimiento recibe `BN`; el de una acción (500/501) no
+      // (GameClient.java:7368-7493, `GAME_SEND_BN` solo en el caso 1).
+      const kind = state.pending.acks.find((a) => a.gaId === ev.gaId)?.kind;
       return {
         ...state,
         pending: {
           ...state.pending,
           acks: state.pending.acks.filter((a) => a.gaId !== ev.gaId),
-          awaitingBn: state.pending.awaitingBn + 1,
+          awaitingBn: state.pending.awaitingBn + (kind === "move" ? 1 : 0),
           move: own
             ? { ...move, status: "idle", gaId: null, lastResult: "ok" }
             : move,

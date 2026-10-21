@@ -166,8 +166,9 @@ export function createSession(opts: CreateSessionOptions): Session {
   }
 
   function notify(): void {
-    scheduler.sync(state);
     while (notified !== state) {
+      // En cada vuelta: un listener puede llamar a `do` y cambiar el estado (reentrada).
+      scheduler.sync(state);
       notified = state;
       for (const listener of [...listeners]) {
         try {

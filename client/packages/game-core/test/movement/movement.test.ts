@@ -227,7 +227,9 @@ describe("movement machine", () => {
     expect(w.sent()).toEqual([]);
     w.clock.advance(1);
     expect(w.sent()).toEqual(["GKK7"]);
-    expect(move(w).status).toBe("idle");
+    // El servidor no responde `BN` al `GKK` de una acción (GameClient.java:7368-7493, solo el
+    // caso 1 envía `GAME_SEND_BN`): no se espera ningún acuse.
+    expect(pending(w).awaitingBn).toBe(0);
   });
 
   it("move: map change clears actors and acks", () => {
@@ -258,6 +260,20 @@ describe("movement machine", () => {
     w.clock.advance(1);
     expect(move(w)).toMatchObject({ status: "idle", lastResult: "timeout" });
     expect(w.clock.pending()).toBe(0);
+  });
+
+  it("move: intent from a listener still arms the scheduler", () => {
+    const w = enterWorld();
+    let fired = false;
+    w.session.subscribe(() => {
+      if (fired) return;
+      fired = true;
+      w.session.do({ type: "moveTo", cell: 100 });
+    });
+    w.emit(playerGm(77, 300));
+    expect(move(w).status).toBe("transmitting");
+    w.clock.advance(5000);
+    expect(move(w)).toMatchObject({ status: "idle", lastResult: "timeout" });
   });
 
   it("move: two background sessions ack independently", () => {
