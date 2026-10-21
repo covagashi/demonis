@@ -29,7 +29,11 @@ function readJson<T>(p: string): T {
   return JSON.parse(fs.readFileSync(p, "utf8")) as T;
 }
 
-/** Recuentos de `es` del sprint 06 (familia, campo del JSON, ruta de claves y valores esperados). */
+/**
+ * Recuentos de `es` (familia, campo del JSON, ruta de claves y valores esperados). Del sprint 06;
+ * actualizados el 21-oct-2026 al pack 1.8.102 con el español completado con el francés
+ * (`fillMissing`, decisión del usuario): el pack trae más contenido que el cliente anterior.
+ */
 const LANG_ES: {
   name: string;
   file: string;
@@ -43,13 +47,13 @@ const LANG_ES: {
       keys(j.I.u),
       keys(j.I.t),
     ]) as never,
-    expected: [11932, 123],
+    expected: [12574, 123],
   },
   {
     name: "itemstats ISTA",
     file: "itemstats",
     pick: ((j: { ISTA: object }) => [keys(j.ISTA)]) as never,
-    expected: [8926],
+    expected: [9159],
   },
   {
     name: "itemsets IS",
@@ -67,7 +71,7 @@ const LANG_ES: {
     name: "spells S",
     file: "spells",
     pick: ((j: { S: object }) => [keys(j.S)]) as never,
-    expected: [2388],
+    expected: [2526],
   },
   {
     name: "effects E",
@@ -79,7 +83,7 @@ const LANG_ES: {
     name: "monsters M",
     file: "monsters",
     pick: ((j: { M: object }) => [keys(j.M)]) as never,
-    expected: [1563],
+    expected: [1738],
   },
   {
     name: "npc N.d/N.a",
@@ -88,7 +92,7 @@ const LANG_ES: {
       keys(j.N.d),
       keys(j.N.a),
     ]) as never,
-    expected: [1216, 10],
+    expected: [1413, 10],
   },
   {
     name: "dialog D.q/D.a",
@@ -97,7 +101,7 @@ const LANG_ES: {
       keys(j.D.q),
       keys(j.D.a),
     ]) as never,
-    expected: [5568, 6306],
+    expected: [7629, 8160],
   },
   {
     name: "maps MA.m/sa/a",
@@ -107,7 +111,7 @@ const LANG_ES: {
       keys(j.MA.sa),
       keys(j.MA.a),
     ]) as never,
-    expected: [10563, 411, 48],
+    expected: [12096, 448, 48],
   },
   {
     name: "interactiveobjects IO.g/d",
@@ -116,7 +120,7 @@ const LANG_ES: {
       keys(j.IO.g),
       keys(j.IO.d),
     ]) as never,
-    expected: [196, 111],
+    expected: [196, 112],
   },
   {
     name: "skills SK",
@@ -144,7 +148,7 @@ const LANG_ES: {
       keys(j.Q.s),
       keys(j.Q.o),
     ]) as never,
-    expected: [604, 1035, 4742],
+    expected: [693, 1327, 4742],
   },
   {
     name: "classes G",
@@ -167,20 +171,20 @@ const LANG_ES: {
     name: "lang (claves con VERSION)",
     file: "lang",
     pick: ((j: object) => [keys(j)]) as never,
-    expected: [2786],
+    expected: [2787],
   },
 ];
 
-/** Totales de mapas del sprint 06 (`BUILD/data-summary.txt`). */
+/** Totales de mapas (`BUILD/data-summary.txt`): del sprint 06, actualizados el 21-oct-2026 al pack 1.8.102. */
 export const MAP_COUNTS = {
-  files: 12744,
-  withX: 11611,
-  withoutX: 1133,
+  files: 16119,
+  withX: 13298,
+  withoutX: 2821,
   encrypted: 9819,
-  clearWithX: 1792,
-  clearWithoutX: 1133,
-  ids: 10595,
-  idsWithSeveralDates: 1253,
+  clearWithX: 3479,
+  clearWithoutX: 2821,
+  ids: 12140,
+  idsWithSeveralDates: 1390,
 } as const;
 
 export function runDataChecks(paths: PipelinePaths): DataReport {

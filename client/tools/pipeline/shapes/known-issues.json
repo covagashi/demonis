@@ -1398,5 +1398,180 @@
     "reason": "Revisado en T8 con FFDec: el (0,0) del atlas coincide con el del SWF (171 de 180 símbolos de la muestra a ±1,5 px de Flash; el resto solo difiere por el margen que FFDec añade a los filtros). El dibujo flota o cuelga lejos de la celda donde se coloca porque así es el símbolo.",
     "sprint": "07",
     "review": "T8 Opus, 11-oct-2026"
+  },
+  {
+    "rule": "origin",
+    "symbol": "g1906",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "g1945",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "g1983",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "g2003",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "g2009",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "g2014",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "g2024",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "g2033",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "g2035",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16347",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16350",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16354",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16361",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16363",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16367",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16369",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16370",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16373",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "origin",
+    "symbol": "o16382",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102, decorado de Frigost): el dibujo coincide con el del SWF y el contenido queda desplazado respecto a la celda; el (0,0) coincide con el del SWF."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1907_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1919_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1928_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1930_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1932_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1936_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1938_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1939_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1943_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1944_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1949_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1952_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1956_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "g1959_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "o16343_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
+  },
+  {
+    "rule": "arakneEmpty",
+    "texture": "o16383_f1",
+    "reason": "Revisado el 21-oct-2026 con FFDec (tile nuevo del pack 1.8.102): FFDec también lo exporta del todo transparente (alfa máximo 0); son formas invisibles y no se pierde nada visible."
   }
 ]
