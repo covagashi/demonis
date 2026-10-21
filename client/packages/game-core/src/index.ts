@@ -21,6 +21,13 @@ export {
   NPC_ALIGNMENT_COLORS,
   type ResolvedAccessory,
 } from "./actors/types";
+export { MAX_CHAT_LINES } from "./chat/reducer";
+export type {
+  ChatItemRef,
+  ChatLine,
+  ChatLineKind,
+  ChatPart,
+} from "./chat/types";
 export {
   type Clock,
   createFakeClock,
@@ -55,8 +62,10 @@ export {
   type MoveToIntent,
   type RequestMapIntent,
   type RequestRandomNameIntent,
+  type SayIntent,
   type SelectCharacterIntent,
   type SelectServerIntent,
+  type SetChannelIntent,
   type ShowTriggersIntent,
   type SubmitNicknameIntent,
   type UseObjectIntent,

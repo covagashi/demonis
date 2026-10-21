@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+
+import { reduce } from "../../src/reduce";
+import { deepFreeze, feed, worldState } from "../helpers";
+
+const world = () => deepFreeze(worldState());
+
+describe("chat reducer", () => {
+  it("chat: general, emote and think lines", () => {
+    const s = feed(
+      reduce,
+      world(),
+      [
+        "cMK|12|Dcdos|hola|",
+        "cMK|12|Dcdos|*se ríe*|",
+        "cMK|12|Dcdos|!THINK!mmm|",
+        "cMK|12|Dcdos|*|",
+      ],
+      500,
+    );
+    expect(s.chat.lines.map((l) => [l.kind, l.channel, l.parts])).toEqual([
+      ["message", "*", [{ t: "text", v: "hola" }]],
+      ["emote", "*", [{ t: "text", v: "se ríe" }]],
+      ["think", "*", [{ t: "text", v: "mmm" }]],
+      ["message", "*", [{ t: "text", v: "*" }]],
+    ]);
+    expect(s.chat.lines[0]).toMatchObject({
+      id: 0,
+      at: 500,
+      senderId: 12,
+      senderName: "Dcdos",
+    });
+    expect(s.chat.lines.map((l) => l.id)).toEqual([0, 1, 2, 3]);
+  });
+
+  it("chat: whispers and group channels keep their letter", () => {
+    const s = feed(reduce, world(), [
+      "cMKF|12|Dcdos|psst",
+      "cMKT|12|Dcdos|psst",
+      "cMK%|12|Dcdos|gremio|",
+    ]);
+    expect(s.chat.lines.map((l) => [l.kind, l.channel])).toEqual([
+      ["whisperFrom", "F"],
+      ["whisperTo", "T"],
+      ["message", "%"],
+    ]);
+  });
+
+  it("chat: error and server lines carry plain text, never html", () => {
+    const s = feed(reduce, world(), [
+      "cMEfNadie",
+      "cs<font color='#FF0000'>Aviso <b>importante</b></font>",
+    ]);
+    expect(s.chat.lines.map((l) => l.kind)).toEqual(["error", "server"]);
+    expect(s.chat.lines[0]?.senderName).toBe("Nadie");
+    expect(s.chat.lines[1]?.parts).toEqual([
+      { t: "text", v: "Aviso importante" },
+    ]);
+  });
+
+  it("chat: keeps at most 500 lines, oldest dropped", () => {
+    let s = world();
+    for (let i = 0; i < 503; i++) {
+      s = feed(reduce, s, [`cMK|1|A|m${i}|`], i);
+    }
+    expect(s.chat.lines).toHaveLength(500);
+    expect(s.chat.lines[0]?.parts).toEqual([{ t: "text", v: "m3" }]);
+    expect(s.chat.lines[499]?.id).toBe(502);
+  });
+
+  it("chat: cC adds and removes channel letters", () => {
+    let s = feed(reduce, world(), ["cC+*#%!pi$:?^"]);
+    expect(s.chat.channels).toBe("*#%!pi$:?^");
+    s = feed(reduce, s, ["cC-%", "cC+%", "cC+*"]);
+    expect(s.chat.channels).toBe("*#!pi$:?^%");
+    // Sin cambios: mismo objeto de estado.
+    expect(feed(reduce, s, ["cC+*"])).toBe(s);
+  });
+});

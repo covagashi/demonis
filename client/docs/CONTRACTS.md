@@ -851,6 +851,8 @@ export interface WorldActorAnim { name: string; loop: boolean; until: number | n
 | 21-oct-2026 | C4 | `ActorMovement`, `ActorAnim`, `Actor.movement`/`anim`, `OwnMoveState`, `PendingAck`, `PendingState` con forma (`move`, `acks`, `awaitingBn`), `LocalEvent`/`reduceLocal` (nombres de evento del contrato), `createMoveScheduler`, `selectOwnLogicalCell`, intención `moveTo`, `IntentResult.moved` y razones `fight`, `noMap`, `busyMapChange`, `busy`, `unwalkable`, `noPath`, `tooFast`; `Session.do` aplica estado y efectos de un rechazo (provisional del orquestador) | 14 T3 |
 | 21-oct-2026 | C4 | Intenciones `useObject`, `attackGroup` y `showTriggers` (`IntentResult.cells`) y selectores `selectObjectMenu`, `selectTriggerCells` y `selectCurrentJobSkills` | 14 T4 |
 | 21-oct-2026 | C7 | **Cambio:** `WorldActorModel.anim` pasa de `string` a `WorldActorAnim \| null` (con `until`); añade `WorldActorModel.movement`, `WorldDiff` `actor.moved` y `actor.anim`, `WorldViewOptions.now` (opcional) y `WorldView.flashCells` | 14 T5 |
+| 21-oct-2026 | C3 | Kinds `chat.message` (`cMK`), `chat.error` (`cME`), `chat.server` (`cs`), `chat.channels` (`cC`), `info.message` (`Im`), `info.server` (`M`) e `info.compass` (`IC`); emisores `out.chat.say` y `out.chat.channel` | 16 T1 |
+| 21-oct-2026 | C4 | `ChatState.lines: ChatLine[]` (máximo 500) con `ChatPart` mínimo (`{ t: "text" }`, lo amplía T2), `FightState.spectator?`, intenciones `say { channel, text, items? }` y `setChannel { letter, on }`, `IntentFailure` `channelOff`, `selfWhisper` y `tooLong` | 16 T1 |
 
 ## C9. Fixtures
 

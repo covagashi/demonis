@@ -966,6 +966,221 @@ exports[`actor/enter.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`chat/channels.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "chat.channels",
+    "letters": "*#!pi$:?%^@",
+    "on": true,
+  },
+  {
+    "kind": "chat.channels",
+    "letters": "%",
+    "on": false,
+  },
+  {
+    "kind": "chat.channels",
+    "letters": "%",
+    "on": true,
+  },
+]
+`;
+
+exports[`chat/command.jsonl > matches snapshot 1`] = `
+[
+  {
+    "html": "<font color='#B9121B'><b>Navigation :</b> utilisez .edge gauche|droite|haut|bas.</font>",
+    "kind": "chat.server",
+  },
+  {
+    "kind": "basic.noop",
+    "text": "",
+  },
+]
+`;
+
+exports[`chat/emote.jsonl > matches snapshot 1`] = `
+[
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "*baila*",
+  },
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "*baila*",
+  },
+]
+`;
+
+exports[`chat/general.jsonl > matches snapshot 1`] = `
+[
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "hola mundo",
+  },
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "hola mundo",
+  },
+]
+`;
+
+exports[`chat/items.jsonl > matches snapshot 1`] = `
+[
+  {
+    "channel": "F",
+    "itemsData": "2411!76#b#0#0#0d0+11",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "vendo °0",
+  },
+  {
+    "channel": "T",
+    "itemsData": "2411!76#b#0#0#0d0+11",
+    "kind": "chat.message",
+    "senderId": 39,
+    "senderName": "Dcdos",
+    "text": "vendo °0",
+  },
+]
+`;
+
+exports[`chat/items-general.jsonl > matches snapshot 1`] = `
+[
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "vendo °0",
+  },
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "vendo °0",
+  },
+]
+`;
+
+exports[`chat/think.jsonl > matches snapshot 1`] = `
+[
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "!THINK!qué calor",
+  },
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "!THINK!qué calor",
+  },
+]
+`;
+
+exports[`chat/whisper.jsonl > matches snapshot 1`] = `
+[
+  {
+    "channel": "F",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "psst",
+  },
+  {
+    "channel": "T",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 39,
+    "senderName": "Dcdos",
+    "text": "psst",
+  },
+  {
+    "channel": "T",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "vale, te oigo",
+  },
+  {
+    "channel": "F",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 39,
+    "senderName": "Dcdos",
+    "text": "vale, te oigo",
+  },
+]
+`;
+
+exports[`chat/whisper-offline.jsonl > matches snapshot 1`] = `
+[
+  {
+    "code": "f",
+    "kind": "chat.error",
+    "name": "Nadieaqui",
+  },
+]
+`;
+
+exports[`info/cs.jsonl > matches snapshot 1`] = `
+[
+  {
+    "html": "<font color='#B9121B'><b>Navigation :</b> utilisez .edge gauche|droite|haut|bas.</font>",
+    "kind": "chat.server",
+  },
+  {
+    "kind": "basic.noop",
+    "text": "",
+  },
+]
+`;
+
+exports[`info/im.jsonl > matches snapshot 1`] = `
+[
+  {
+    "entries": [
+      {
+        "id": 115,
+        "params": [
+          "31",
+        ],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+]
+`;
+
 exports[`move/cancel.jsonl > matches snapshot 1`] = `
 [
   {

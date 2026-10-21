@@ -12,6 +12,7 @@ import {
   reduceActorDirection,
   reduceActorList,
 } from "./actors/reducer";
+import { reduceChat } from "./chat/reducer";
 import { reduceMoveAction, reduceNoop } from "./movement/reducer";
 import { reduceAccount } from "./reducers/account";
 import { reduceCharacter, reduceRestrictions } from "./reducers/character";
@@ -66,6 +67,11 @@ export function reduce(
       return reduceActorDirection(state, packet);
     case "move.action":
       return reduceMoveAction(state, packet, now);
+    case "chat.message":
+    case "chat.error":
+    case "chat.server":
+    case "chat.channels":
+      return reduceChat(state, packet, now);
     case "basic.noop":
       return reduceNoop(state);
     default:

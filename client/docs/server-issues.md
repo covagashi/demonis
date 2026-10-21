@@ -63,3 +63,17 @@ los e2e de los sprints 04 y 11 fallaban. El bot acepta ahora los dos idiomas
 y en la BD 1.8.102 hay 2.677 de 11.911 mapas con clave vacía (sin cifrar; por ejemplo el 21000).
 El parser del cliente exigía clave no vacía y la sesión se quedaba en `entering`. El parser la
 acepta y `decryptMapData` ya devolvía el dato tal cual con clave vacía.
+
+## `cMK` general sin datos de objetos (sprint 16, T1, 21-oct-2026)
+
+En el canal `*`, `tchat` lee el mensaje con `packet.split("\\|", 3)[1]` y reenvía solo ese campo
+(`02-game/src/game/GameClient.java:2289`; el comentario del propio código dice que se evita pasar el
+delimitador al intérprete de comandos), así que `datosObjetos` se pierde: el receptor ve `°0` sin nada
+que lo resuelva. Captura: `fixtures/golden/chat/items-general.jsonl` (`BM*|vendo °0|2411!...` sale,
+`cMK|38|Dcuno|vendo °0` llega). El privado (`GameClient.java:2490-2526`) y los canales `^`, `:`, `?`
+que usan `split("\\|", 2)` sí los reenvían (`chat/items.jsonl`). El sprint 16 (T6) esperaba que el general los reenviase
+(`02-game` los reenvía en los demás canales). Posible arreglo en el servidor: `split("\\|", 2)` y pasar `packet.split` solo a
+`CommandPlayer.analyse`. El cliente ya envía los datos; no se toca el servidor sin permiso.
+
+Además, el servidor Kotlin exige nivel 6 para `:` y `?` (`SocketManager.kt:1336`, no está en el Java
+original) y solo entrega `^` a jugadores del área 45 (Incarnam, `SocketManager.kt:2528`).

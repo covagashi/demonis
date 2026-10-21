@@ -11,6 +11,7 @@ import {
   selectCharacterIntent,
 } from "./account";
 import { adminCommandIntent, requestMapIntent } from "./basic";
+import { sayIntent, setChannelIntent } from "./chat";
 import {
   disconnectIntent,
   loginIntent,
@@ -39,8 +40,10 @@ export type {
   MoveToIntent,
   RequestMapIntent,
   RequestRandomNameIntent,
+  SayIntent,
   SelectCharacterIntent,
   SelectServerIntent,
+  SetChannelIntent,
   ShowTriggersIntent,
   SubmitNicknameIntent,
   UseObjectIntent,
@@ -80,6 +83,10 @@ export function handleIntent(
       return attackGroupIntent(state, intent, now);
     case "showTriggers":
       return showTriggersIntent(state, intent, now);
+    case "say":
+      return sayIntent(state, intent, now);
+    case "setChannel":
+      return setChannelIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {
