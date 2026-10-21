@@ -77,8 +77,8 @@
       "paths": ["maps"],
       "target": 60,
       "adjusted": {
-        "value": 105,
-        "reason": "T5 (12-oct-2026): medido 101,2 MiB de JSON sin comprimir. Publicar gzip los dejaría en 24,6 MiB y brotli en unos 17,6, pero cambia el formato que leen los sprints 11 y 12; se anota para el sprint 31 (distribución). 896 mapas con X idénticos a su gemelo sin X (4,3 MiB)."
+        "value": 130,
+        "reason": "T5 (12-oct-2026): medido 101,2 MiB de JSON sin comprimir. Publicar gzip los dejaría en 24,6 MiB y brotli en unos 17,6, pero cambia el formato que leen los sprints 11 y 12; se anota para el sprint 31 (distribución). 896 mapas con X idénticos a su gemelo sin X (4,3 MiB). 21-oct-2026: el pack 1.8.102 trae 16.119 mapas en lugar de 12.744 (un 26 % más: Frigost y los mapas propios de Demonis); medido 121 MiB, objetivo provisional 130 hasta la compresión del sprint 31."
       }
     },
     {
