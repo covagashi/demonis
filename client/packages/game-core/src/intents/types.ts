@@ -1,5 +1,6 @@
 /** Tipos de las intenciones del sprint 04 (C4). */
 
+import type { ChatItemRef } from "../chat/types";
 import type { Effect } from "../session/autoReplies";
 import type { Language, SessionState } from "../state/types";
 
@@ -110,6 +111,23 @@ export interface PartyInviteIntent {
   type: "partyInvite";
   name: string;
 }
+/**
+ * Habla en un canal (sprint 16, `intents/chat.ts`). `channel` es una letra (`*`, `#`, `$`, `%`,
+ * `!`, `:`, `?`, `^`, `@`) o un nombre de personaje (privado). `text` lleva `[Nombre]` donde van
+ * los objetos de `items`, en orden.
+ */
+export interface SayIntent {
+  type: "say";
+  channel: string;
+  text: string;
+  items?: ChatItemRef[];
+}
+/** Activa o desactiva canales (`cC`); `letter` puede traer varias letras, un paquete por letra. */
+export interface SetChannelIntent {
+  type: "setChannel";
+  letter: string;
+  on: boolean;
+}
 
 export type Intent =
   | MoveSpellShortcutIntent
@@ -131,7 +149,9 @@ export type Intent =
   | MoveToIntent
   | UseObjectIntent
   | AttackGroupIntent
-  | ShowTriggersIntent;
+  | ShowTriggersIntent
+  | SayIntent
+  | SetChannelIntent;
 
 export type IntentFailure =
   | "phase"
@@ -148,7 +168,11 @@ export type IntentFailure =
   | "busy"
   | "unwalkable"
   | "noPath"
-  | "tooFast";
+  | "tooFast"
+  // Sprint 16 (chat)
+  | "channelOff"
+  | "selfWhisper"
+  | "tooLong";
 /** `moved: false` = el clic cuenta como hecho pero no hubo nada que mover (camino vacío). */
 export type IntentResult =
   | { ok: true; moved?: boolean; cells?: readonly number[] }

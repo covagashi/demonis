@@ -20,6 +20,7 @@
  * ruta `out/` (salida de Electron), así que `src/out/` no se versionaría ni se comprobaría.
  */
 import { type BasicOut, basic } from "./basic";
+import { type ChatOut, chat } from "./chat";
 import { type DemonisOut, demonis } from "./demonis";
 import { type GameOut, game } from "./game";
 import { type HudOut, hud } from "./hud";
@@ -27,6 +28,7 @@ import { type LoginOut, login } from "./login";
 import { type MoveOut, move } from "./move";
 
 export type { BasicOut } from "./basic";
+export type { ChatOut } from "./chat";
 export type { DemonisOut } from "./demonis";
 export type { CreateCharacterArgs, GameLanguage, GameOut } from "./game";
 export type { HudOut } from "./hud";
@@ -39,6 +41,7 @@ export interface Out {
   readonly basic: BasicOut;
   readonly move: MoveOut;
   readonly hud: HudOut;
+  readonly chat: ChatOut;
   readonly demonis: DemonisOut;
 }
 
@@ -48,5 +51,6 @@ export const out: Out = Object.freeze({
   basic,
   move,
   hud,
+  chat,
   demonis,
 });

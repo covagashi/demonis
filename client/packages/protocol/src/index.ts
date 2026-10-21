@@ -4,6 +4,7 @@ export { DEFAULT_PARSE_CONTEXT, type ParseContext } from "./context";
 export { cryptPassword, decryptPassword, HASH } from "./crypt";
 export {
   type BasicOut,
+  type ChatOut,
   type CreateCharacterArgs,
   type DemonisOut,
   type GameLanguage,
@@ -88,6 +89,17 @@ export type {
   CharSelectedPacket,
   ItemWire,
 } from "./packets/char";
+export type {
+  ChatChannelsPacket,
+  ChatErrorPacket,
+  ChatMessagePacket,
+  ChatPacket,
+  ChatServerPacket,
+  InfoCompassPacket,
+  InfoEntry,
+  InfoMessagePacket,
+  InfoServerPacket,
+} from "./packets/chat";
 export type { GameHelloPacket, GamePacket } from "./packets/game";
 export type {
   HudPacket,

@@ -7,6 +7,7 @@
 import type { ItemShortcut, ItemWire, PacketOf } from "@dc/protocol";
 
 import type { Actor } from "../actors/types";
+import type { ChatLine } from "../chat/types";
 import type { CellData } from "../rules/mapdata";
 import type { LinkStatus, SessionId } from "../transport";
 
@@ -170,6 +171,8 @@ export interface FightSelf {
 /** Pelea en curso; lo detalla el sprint 17. */
 export interface FightState {
   readonly id: number;
+  /** Espectador de la pelea (lo rellena el sprint 17); en `*` habla por el canal de equipo. */
+  readonly spectator?: boolean;
   /** Luchador propio (`GTM`); ausente hasta que llegue el primer `GTM`. */
   readonly self?: FightSelf | null;
 }
@@ -229,8 +232,11 @@ export interface SpellsState {
 export type PartyState = Readonly<Record<string, unknown>>;
 /** Chat; forma del sprint 16. */
 export interface ChatState {
-  lines: readonly unknown[];
+  /** Máximo 500; las más antiguas se descartan (`chat/reducer.ts`). */
+  lines: readonly ChatLine[];
+  /** Letras de canal activas (`cC`). */
   channels: string;
+  /** Último envío por canal, en ms del reloj de la sesión (antiflood local de `*`). */
   lastSendAt: Readonly<Record<string, number>>;
 }
 /** Intercambio; lo detalla el sprint 20. */

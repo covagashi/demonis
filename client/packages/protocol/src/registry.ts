@@ -43,6 +43,7 @@ import { ACCOUNT_ENTRIES, type AccountPacket } from "./packets/account";
 import { ACTOR_ENTRIES, type ActorPacket } from "./packets/actor";
 import { BASIC_ENTRIES, type BasicPacket } from "./packets/basic";
 import { CHAR_ENTRIES, type CharPacket } from "./packets/char";
+import { CHAT_ENTRIES, type ChatPacket } from "./packets/chat";
 import { GAME_ENTRIES, type GamePacket } from "./packets/game";
 import { HUD_ENTRIES, type HudPacket } from "./packets/hud";
 import { LOGIN_ENTRIES, type LoginPacket } from "./packets/login";
@@ -74,6 +75,7 @@ export type ServerPacket =
   | MapPacket
   | ActorPacket
   | MovePacket
+  | ChatPacket
   | StatsPacket
   | HudPacket
   | BasicPacket
@@ -116,6 +118,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...MAP_ENTRIES,
   ...ACTOR_ENTRIES,
   ...MOVE_ENTRIES,
+  ...CHAT_ENTRIES,
   ...STATS_ENTRIES,
   ...HUD_ENTRIES,
   ...BASIC_ENTRIES,

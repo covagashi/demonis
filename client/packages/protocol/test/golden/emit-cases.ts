@@ -182,6 +182,18 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "GA500297;44",
   },
   {
+    name: "out.chat.say",
+    match: /^BM([^|]+)\|([^|]*)\|(.*)$/,
+    build: (m) => out.chat.say(g(m, 1), g(m, 2), g(m, 3)),
+    sample: "BM*|hola|",
+  },
+  {
+    name: "out.chat.channel",
+    match: /^cC([+-])(.)$/u,
+    build: (m) => out.chat.channel(g(m, 2), g(m, 1) === "+"),
+    sample: "cC+%",
+  },
+  {
     name: "out.demonis.cancelAutopilot",
     match: /^YAC$/,
     build: () => out.demonis.cancelAutopilot(),

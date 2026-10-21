@@ -294,3 +294,11 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - **Sprint 16 T3: `SLA` y `SLo-` sin parser.** `SL` también es prefijo de `SLA<id>,<hechizo>,<celda>,<enfriamiento>`
   (enfriamientos en pelea, `SocketManager.java:3011,3028`) y de `SLo-` (`Player.java:2155`); hoy salen como
   `malformed` por el despacho de prefijo más largo. Registrar `SLA` y `SLo` en el sprint 17.
+
+## Sprint 16, T1 (chat: protocolo y estado)
+
+- **Filtros del chat sin oráculo.** La tabla «grupo de filtro a letras de `cC`» queda la del sprint (inferida) porque el cliente Flash no estaba disponible: no hay `fixtures/golden/chat/filters.jsonl`. Confirmarla con el oráculo (pasos 1 y 2 de T1) antes de que T4 mande `cC` desde las casillas.
+- **`cs` con color.** El reducer guarda el `cs` como texto plano sin etiquetas (`chat/reducer.ts`); el color `#RRGGBB` se pierde. T2 lo recupera con `sanitizeServerHtml` si hace falta distinguirlo.
+- **Textos de `cME`, `Im`, `M` e `IC`.** El reducer del chat no los convierte en líneas: `cME` guarda solo el nombre como texto provisional y `Im`, `M` e `IC` se dejan fuera hasta que T2 y T4 los resuelvan con el lang. Los mensajes `Im` salen en francés hasta que haya traducción del lang `es` (no traducir a mano).
+- **`cMK` general sin datos de objetos.** El servidor descarta `datosObjetos` en `*` (ver `docs/server-issues.md`); el e2e del sprint 16 (T6) debe enlazar el objeto por privado.
+- **`ChatPart` mínimo.** T1 define `ChatPart = { t: "text"; v: string }` y `chatParts()` (`chat/parts.ts`) como punto único de troceo; T2 amplía la unión y sustituye la función.

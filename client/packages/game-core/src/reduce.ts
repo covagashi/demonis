@@ -12,6 +12,7 @@ import {
   reduceActorDirection,
   reduceActorList,
 } from "./actors/reducer";
+import { reduceChat } from "./chat/reducer";
 import { reduceMoveAction, reduceNoop } from "./movement/reducer";
 import { reduceAccount } from "./reducers/account";
 import { reduceCharacter, reduceRestrictions } from "./reducers/character";
@@ -95,6 +96,11 @@ export function reduce(
       return reduceItemShortcutAdded(state, packet);
     case "item.shortcutRemoved":
       return reduceItemShortcutRemoved(state, packet);
+    case "chat.message":
+    case "chat.error":
+    case "chat.server":
+    case "chat.channels":
+      return reduceChat(state, packet, now);
     case "basic.noop":
       return reduceNoop(state);
     default:

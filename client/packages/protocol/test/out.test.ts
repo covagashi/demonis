@@ -7,6 +7,7 @@ describe("out", () => {
     expect(Object.isFrozen(out)).toBe(true);
     expect(Object.keys(out).sort()).toEqual([
       "basic",
+      "chat",
       "demonis",
       "game",
       "hud",

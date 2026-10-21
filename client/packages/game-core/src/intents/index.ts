@@ -11,6 +11,7 @@ import {
   selectCharacterIntent,
 } from "./account";
 import { adminCommandIntent, requestMapIntent } from "./basic";
+import { sayIntent, setChannelIntent } from "./chat";
 import {
   disconnectIntent,
   loginIntent,
@@ -52,8 +53,10 @@ export type {
   RemoveSpellShortcutIntent,
   RequestMapIntent,
   RequestRandomNameIntent,
+  SayIntent,
   SelectCharacterIntent,
   SelectServerIntent,
+  SetChannelIntent,
   SetItemShortcutIntent,
   ShowTriggersIntent,
   SubmitNicknameIntent,
@@ -86,6 +89,8 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   moveItemShortcut: true,
   removeItemShortcut: true,
   partyInvite: true,
+  say: true,
+  setChannel: true,
 };
 
 export const AVAILABLE_INTENTS: ReadonlySet<string> = new Set(
@@ -138,6 +143,10 @@ export function handleIntent(
       return removeItemShortcutIntent(state, intent, now);
     case "partyInvite":
       return partyInviteIntent(state, intent, now);
+    case "say":
+      return sayIntent(state, intent, now);
+    case "setChannel":
+      return setChannelIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {
