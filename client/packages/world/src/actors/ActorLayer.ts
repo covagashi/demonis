@@ -6,8 +6,13 @@
  */
 
 import type { SpriteLibrary } from "@dc/assets-runtime";
-import type { WorldMapModel } from "@dc/game-core";
-import { cellToScreen, spriteYOffset } from "@dc/game-core/rules";
+import type { ActorMovement, WorldMapModel } from "@dc/game-core";
+import {
+  cellToScreen,
+  findPath,
+  movementTimeline,
+  spriteYOffset,
+} from "@dc/game-core/rules";
 import type { Container } from "pixi.js";
 
 import { spriteZIndex } from "../layers";
@@ -15,8 +20,10 @@ import type {
   ActorAnimEvent,
   ActorOptions,
   FollowerLook,
+  WorldActorAnim,
   WorldActorModel,
 } from "../types";
+import { ActorMotion, type MotionSample } from "./ActorMotion";
 import { ActorView, type ActorViewContext } from "./ActorView";
 import { DepthSlots } from "./depth";
 import { followerCells, groupMemberDir, LINKED_SPRITE_DIR } from "./followers";
@@ -29,7 +36,13 @@ export interface ActorLayerOptions {
   sprites: SpriteLibrary;
   animate: boolean;
   options: ActorOptions;
+  /** ms desde `mount` (reloj de las animaciones). */
   now(): number;
+  /**
+   * Reloj de la sesión (`WorldViewOptions.now`), el mismo en que se marca `ActorMovement.startedAt`:
+   * con él se calcula dónde está un actor en movimiento. Por defecto, `now`.
+   */
+  sessionNow?(): number;
   warn(message: string): void;
   onAnimEvent(e: ActorAnimEvent): void;
   /** Para los tests sin DOM: sustituye la creación de etiquetas (`Text` de Pixi). */
@@ -40,13 +53,23 @@ interface Placed {
   view: ActorView;
   cell: number;
   k: number;
+  /** Movimiento en curso (el actor, o un seguidor que va detrás de su padre). */
+  motion: ActorMotion | null;
 }
+
+/** Retardo de un seguidor (`SpriteHandler.as:546-566`): 400 ms si estaba en la celda del padre. */
+const FOLLOWER_DELAY_MS = 200;
+const FOLLOWER_DELAY_SAME_CELL_MS = 400;
+/** Holgura tras el final del padre en que una escena reconstruida aún recrea a los seguidores. */
+const FOLLOWER_REBUILD_SLACK_MS = 3000;
 
 interface Entry {
   model: WorldActorModel;
   main: Placed;
   linked: Placed[];
   label: Container | null;
+  /** Animación forzada vigente (`actor.anim`, 501); `null` = `static`. */
+  forced: WorldActorAnim | null;
 }
 
 export class ActorLayer {
@@ -116,10 +139,25 @@ export class ActorLayer {
       this.change(model);
       return;
     }
-    const main = this.place(model.id, model, model.cell, model.dir, true);
-    const entry: Entry = { model, main, linked: [], label: null };
+    const main = this.place(
+      model.id,
+      { look: model.look, anim: model.anim?.name ?? null },
+      model.cell,
+      model.dir,
+      true,
+    );
+    const entry: Entry = {
+      model,
+      main,
+      linked: [],
+      label: null,
+      forced: model.anim,
+    };
     entry.linked = this.placeLinked(model);
     this.entries.set(model.id, entry);
+    // Escena reconstruida a mitad de movimiento: el actor aparece donde va ahora.
+    if (model.movement !== null) this.startMotion(entry, model.movement, null);
+    this.applyRest(entry);
     this.syncLabel(entry);
   }
 
@@ -141,11 +179,19 @@ export class ActorLayer {
     }
     const prev = entry.model;
     entry.model = model;
+    const moving = model.movement !== prev.movement && model.movement !== null;
     if (prev.look !== model.look) {
       // Otra apariencia: vista nueva antes de soltar la vieja (comparten páginas).
       const old = entry.main;
       this.slots.release(old.cell, old.k);
-      entry.main = this.place(model.id, model, model.cell, model.dir, true);
+      entry.main = this.place(
+        model.id,
+        { look: model.look, anim: model.anim?.name ?? null },
+        model.cell,
+        model.dir,
+        true,
+      );
+      entry.main.motion = old.motion;
       old.view.destroy(entry.main.view.ready);
     } else {
       if (prev.cell !== model.cell || prev.addedSeq !== model.addedSeq) {
@@ -154,20 +200,24 @@ export class ActorLayer {
         entry.main.k = this.slots.acquire(model.cell);
         this.position(entry.main);
       }
-      if (prev.dir !== model.dir) entry.main.view.setDir(model.dir);
-      if (prev.anim !== model.anim) entry.main.view.setAnim(model.anim);
+      if (prev.dir !== model.dir && entry.main.motion === null && !moving) {
+        entry.main.view.setDir(model.dir);
+      }
     }
+    if (!sameAnim(prev.anim, model.anim)) {
+      entry.forced = model.anim;
+      this.applyRest(entry);
+    }
+    const rebuild =
+      prev.followers !== model.followers || prev.look !== model.look;
     if (
-      prev.followers !== model.followers ||
-      prev.look !== model.look ||
-      prev.cell !== model.cell ||
-      prev.dir !== model.dir ||
-      prev.addedSeq !== model.addedSeq
+      rebuild ||
+      (!moving &&
+        (prev.cell !== model.cell ||
+          prev.dir !== model.dir ||
+          prev.addedSeq !== model.addedSeq))
     ) {
-      this.relink(
-        entry,
-        prev.followers !== model.followers || prev.look !== model.look,
-      );
+      this.relink(entry, rebuild);
     }
     if (prev.label !== model.label || prev.cell !== model.cell) {
       entry.label?.destroy({ children: true });
@@ -187,21 +237,177 @@ export class ActorLayer {
     }
   }
 
+  // ---- Movimiento y animaciones (sprint 14, T5) ----
+
+  /** Reloj de la sesión: el de `ActorMovement.startedAt`. */
+  private sessionNow(): number {
+    return (this.opts.sessionNow ?? this.opts.now)();
+  }
+
+  /** `actor.moved`: el actor empieza el movimiento de su modelo (va detrás de `actor.changed`). */
+  move(id: number, movement: ActorMovement | null): void {
+    const entry = this.entries.get(id);
+    if (entry === undefined) return;
+    if (movement === null) {
+      this.finishMotion(entry);
+      return;
+    }
+    const starts = entry.linked.map((p) => p.cell);
+    this.startMotion(entry, movement, starts);
+  }
+
+  /** `actor.anim`: animación forzada nueva, o `null` para volver a `static`. */
+  setForcedAnim(id: number, anim: WorldActorAnim | null): void {
+    const entry = this.entries.get(id);
+    if (entry === undefined) return;
+    entry.forced = anim;
+    this.applyRest(entry);
+  }
+
+  /** Animación en reposo: la forzada si no ha vencido, si no `static`. */
+  private restName(entry: Entry): string {
+    const f = entry.forced;
+    if (f === null) return "static";
+    if (f.until !== null && this.sessionNow() >= f.until) return "static";
+    return f.name;
+  }
+
+  /** Pone la animación en reposo si el actor no está andando. */
+  private applyRest(entry: Entry): void {
+    if (entry.main.motion !== null) return;
+    entry.main.view.setAnim(this.restName(entry));
+  }
+
+  private startMotion(
+    entry: Entry,
+    movement: ActorMovement,
+    linkedStarts: number[] | null,
+  ): void {
+    const now = this.sessionNow();
+    if (
+      now - movement.startedAt >
+      movement.timeline.totalMs + FOLLOWER_REBUILD_SLACK_MS
+    ) {
+      return;
+    }
+    entry.main.motion = new ActorMotion(movement);
+    this.startLinked(entry, movement, linkedStarts);
+    this.stepMotion(entry, now);
+  }
+
+  /** Cada seguidor camina hasta su hueco alrededor del destino, 200 o 400 ms después del padre. */
+  private startLinked(
+    entry: Entry,
+    movement: ActorMovement,
+    linkedStarts: number[] | null,
+  ): void {
+    if (entry.linked.length === 0) return;
+    const { map } = this.opts;
+    const model = entry.model;
+    const links = this.shownLinks(model);
+    const origin = movement.cells[0] as number;
+    const startDir = movement.timeline.steps[0]?.dir ?? model.dir;
+    const starts = linkedStarts ?? followerCells(map, origin, startDir, links);
+    const targets = followerCells(map, model.cell, model.dir, links);
+    entry.linked.forEach((p, i) => {
+      const from = starts[i] ?? p.cell;
+      const to = targets[i] ?? from;
+      this.slots.release(p.cell, p.k);
+      p.cell = to;
+      p.k = this.slots.acquire(to);
+      const path =
+        from === to
+          ? []
+          : findPath(map, from, to, { fight: false, diagonals: false });
+      if (path === null || path.length === 0) {
+        p.motion = null;
+        this.position(p);
+        return;
+      }
+      const cells = [from, ...path];
+      const timeline = movementTimeline(map, cells, {
+        mode: movement.mode,
+        mounted: false,
+      });
+      p.motion = new ActorMotion(
+        { cells, timeline, mode: movement.mode, startedAt: movement.startedAt },
+        from === origin ? FOLLOWER_DELAY_SAME_CELL_MS : FOLLOWER_DELAY_MS,
+      );
+      // Sigue en su celda de partida hasta que le toque.
+      const pos = timeline.steps[0]?.from;
+      if (pos !== undefined) p.view.root.position.set(pos.x, pos.y);
+      p.view.root.zIndex = spriteZIndex(from, p.k);
+    });
+  }
+
+  /** Termina el movimiento ya: los actores quedan en su celda y en reposo. */
+  private finishMotion(entry: Entry): void {
+    for (const p of [entry.main, ...entry.linked]) {
+      if (p.motion === null) continue;
+      p.motion = null;
+      this.position(p);
+    }
+    this.applyRest(entry);
+  }
+
+  /** Coloca, orienta y anima las vistas que están en movimiento; cierra las que terminaron. */
+  private stepMotion(entry: Entry, now: number): void {
+    const main = entry.main;
+    if (main.motion !== null) {
+      const s = main.motion.sample(now);
+      if (s.done) {
+        main.motion = null;
+        this.position(main);
+        if (s.dir !== null) main.view.setDir(s.dir);
+        main.view.setAnim(this.restName(entry));
+      } else {
+        this.drive(main, s);
+      }
+    } else if (entry.forced?.until != null && now >= entry.forced.until) {
+      entry.forced = null;
+      main.view.setAnim("static");
+    }
+    entry.linked.forEach((p) => {
+      if (p.motion === null) return;
+      const s = p.motion.sample(now);
+      if (s.done) {
+        p.motion = null;
+        this.position(p);
+        if (s.dir !== null) p.view.setDir(s.dir);
+        p.view.setAnim("static");
+      } else {
+        this.drive(p, s);
+      }
+    });
+  }
+
+  private drive(p: Placed, s: MotionSample): void {
+    if (s.pos !== null) p.view.root.position.set(s.pos.x, s.pos.y);
+    if (s.dir !== null) p.view.setDir(s.dir);
+    p.view.setAnim(s.anim);
+    p.view.root.zIndex = spriteZIndex(s.depthCell, p.k);
+  }
+
   // ---- Colocación ----
 
   private place(
     id: number,
-    model: { look: WorldActorModel["look"]; anim: string },
+    model: { look: WorldActorModel["look"]; anim: string | null },
     cell: number,
     dir: number,
     emitEvents: boolean,
   ): Placed {
     const view = new ActorView(
-      { id, look: model.look, dir, anim: model.anim },
+      { id, look: model.look, dir, anim: model.anim ?? "static" },
       this.ctx,
       { emitEvents },
     );
-    const placed: Placed = { view, cell, k: this.slots.acquire(cell) };
+    const placed: Placed = {
+      view,
+      cell,
+      k: this.slots.acquire(cell),
+      motion: null,
+    };
     this.position(placed);
     this.opts.object2.addChild(view.root);
     this.pending.push(view.ready);
@@ -239,7 +445,7 @@ export class ActorLayer {
         f.role === "groupMember" ? groupMemberDir(++member) : LINKED_SPRITE_DIR;
       return this.place(
         model.id,
-        { look: f.look, anim: "static" },
+        { look: f.look, anim: null },
         cells[i] ?? model.cell,
         dir,
         false,
@@ -327,7 +533,9 @@ export class ActorLayer {
 
   tick(tMs: number): void {
     if (this.destroyed) return;
+    const sessionNow = this.sessionNow();
     for (const e of this.entries.values()) {
+      this.stepMotion(e, sessionNow);
       e.main.view.tick(tMs);
       for (const p of e.linked) p.view.tick(tMs);
       if (e.label?.visible === true) this.syncLabel(e);
@@ -348,4 +556,10 @@ export class ActorLayer {
     }
     this.entries.clear();
   }
+}
+
+function sameAnim(a: WorldActorAnim | null, b: WorldActorAnim | null): boolean {
+  if (a === b) return true;
+  if (a === null || b === null) return false;
+  return a.name === b.name && a.loop === b.loop && a.until === b.until;
 }

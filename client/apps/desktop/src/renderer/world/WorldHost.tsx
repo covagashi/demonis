@@ -8,11 +8,14 @@ import {
   createActorLang,
   diffWorld,
   EMPTY_LANG,
+  type Intent,
+  type IntentResult,
   type LangData,
   type SessionState,
   selectWorldModel,
   type WorldModel,
 } from "@dc/game-core";
+import { t } from "@dc/ui";
 import {
   createWorldView,
   type SceneStats,
@@ -20,11 +23,20 @@ import {
   type WorldViewHooks,
   type WorldViewOptions,
 } from "@dc/world";
-import { type ReactElement, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type ReactElement,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import "./world.css";
 import { PerfBadge } from "./PerfBadge";
+import { attachWorldInput, type WorldMenuRequest } from "./WorldInput";
 import { WorldOverlay } from "./WorldOverlay";
+import { type PopupEntry, WorldPopupMenu } from "./WorldPopupMenu";
 import { worldStatus } from "./worldStatus";
 
 export interface WorldHostProps {
@@ -38,11 +50,34 @@ export interface WorldHostProps {
   onRetry(sessionId: string): void;
   /** Contador de fps y tiempos de escena (desarrollo). */
   showPerf?: boolean;
+  /** `session.do` de la sesión activa (sprint 14): clics, menú de objetos y tecla `A`. */
+  onIntent?: (intent: Intent) => IntentResult;
+  /** Reloj de la sesión (`Clock.now`): dónde dibujar a un actor en movimiento. */
+  now?: () => number;
+  /** `false` congela las animaciones (capturas deterministas). */
+  animate?: boolean;
   /** Para los tests sin WebGL. */
   createView?: (options: WorldViewOptions, hooks: WorldViewHooks) => WorldView;
   createLibrary?: (baseUrl: string) => TileLibrary;
   /** Biblioteca de sprites (una por ventana, sprint 13); `null` = sin actores. */
   createSprites?: ((baseUrl: string) => SpriteLibrary) | null;
+}
+
+interface MenuState {
+  request: WorldMenuRequest;
+  bounds: { width: number; height: number };
+  entries: readonly PopupEntry[];
+}
+
+function isEditable(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    target.isContentEditable
+  );
 }
 
 /** Modelo sin mapa para limpiar la escena cuando no hay sesión. */
@@ -65,6 +100,9 @@ export function WorldHost({
   state,
   assetsBaseUrl,
   onRetry,
+  onIntent,
+  now,
+  animate = true,
   showPerf = false,
   createView = createWorldView,
   createLibrary = createTileLibrary,
@@ -78,6 +116,12 @@ export function WorldHost({
   const gridRef = useRef(false);
   const shown = useRef<{ view: WorldView; model: WorldModel } | null>(null);
   const generation = useRef(0);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [menu, setMenu] = useState<MenuState | null>(null);
+  // La lógica de clics lee siempre el estado, el lang y la salida más recientes.
+  const live = useRef({ state, lang, onIntent });
+  live.current = { state, lang, onIntent };
+  const closeMenu = useCallback(() => setMenu(null), []);
 
   // Un `ActorLang` por lang: la memoización de los selectores de actores va por su identidad.
   const actorLang = useMemo(() => createActorLang(lang), [lang]);
@@ -99,9 +143,10 @@ export function WorldHost({
       const sprites = createSprites?.(assetsBaseUrl);
       const next = createView(
         {
-          animate: true,
+          animate,
           showGrid: gridRef.current,
           assets: library,
+          ...(now === undefined ? {} : { now }),
           ...(sprites === undefined ? {} : { sprites }),
         },
         {
@@ -119,7 +164,7 @@ export function WorldHost({
       shown.current = null;
       setView(null);
     };
-  }, [assetsBaseUrl, createView, createLibrary, createSprites]);
+  }, [assetsBaseUrl, createView, createLibrary, createSprites, animate, now]);
 
   // Modelo de la sesión activa a la vista.
   useEffect(() => {
@@ -149,6 +194,55 @@ export function WorldHost({
     }
   }, [view, model]);
 
+  // Clics del mundo a intenciones (sprint 14) y tecla `A`.
+  useEffect(() => {
+    if (view === null) return;
+    const handle = attachWorldInput({
+      view,
+      getState: () => live.current.state,
+      getLang: () => live.current.lang,
+      run: (intent) =>
+        live.current.onIntent?.(intent) ?? { ok: false, reason: "phase" },
+      openMenu: (request) => {
+        const rect = hostRef.current?.getBoundingClientRect();
+        setMenu({
+          request,
+          bounds: {
+            width: rect?.width ?? 0,
+            height: rect?.height ?? 0,
+          },
+          entries: request.entries.map(
+            (entry): PopupEntry => ({
+              id: entry.skillId,
+              label: entry.label,
+              enabled: entry.enabled,
+              ...(entry.reasonKey === undefined
+                ? {}
+                : { reason: t(entry.reasonKey) }),
+            }),
+          ),
+        });
+      },
+      warn: (message) => console.warn(message),
+    });
+    const onKey = (e: KeyboardEvent): void => {
+      if (isEditable(e.target)) return;
+      if (handle.keyDown(e)) e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      handle.dispose();
+    };
+  }, [view]);
+
+  // El menú se cierra con el cambio de mapa o de sesión.
+  const mapId = model.map?.mapId ?? null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `mapId` y `sessionId` son los disparadores
+  useEffect(() => {
+    setMenu(null);
+  }, [mapId, model.sessionId]);
+
   // Ctrl+G: rejilla (atajo de desarrollo).
   useEffect(() => {
     if (view === null) return;
@@ -165,7 +259,7 @@ export function WorldHost({
   }, [view]);
 
   return (
-    <div className="world-host" data-world-status={status.kind}>
+    <div className="world-host" data-world-status={status.kind} ref={hostRef}>
       <div className="world-canvas" ref={canvasRef} />
       <WorldOverlay
         status={status}
@@ -174,6 +268,24 @@ export function WorldHost({
           if (state !== null) onRetry(state.sessionId);
         }}
       />
+      {menu === null ? null : (
+        <WorldPopupMenu
+          x={menu.request.x}
+          y={menu.request.y}
+          title={menu.request.title}
+          entries={menu.entries}
+          bounds={menu.bounds}
+          onClose={closeMenu}
+          onSelect={(skillId) => {
+            live.current.onIntent?.({
+              type: "useObject",
+              cell: menu.request.cell,
+              skillId,
+            });
+            setMenu(null);
+          }}
+        />
+      )}
       {showPerf ? <PerfBadge stats={stats} /> : null}
     </div>
   );

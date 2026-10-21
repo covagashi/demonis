@@ -127,6 +127,13 @@
   --shadow-panel:
     0 0 0 calc(4 * var(--u)) var(--c-shade-15),
     0 calc(16 * var(--u)) calc(40 * var(--u)) var(--c-shade-65);
+  /* Menú provisional del mundo (sprint 14 T5; maqueta del sprint). Se retira con ContextMenu.openAt. */
+  --c-wpm-bg: rgb(43 33 24 / 95%);
+  --c-wpm-border: #8a6d3b;
+  --c-wpm-title: #f0d9a8;
+  --c-wpm-text: #f5ecd9;
+  --c-wpm-hover: #5a4630;
+  --shadow-wpm: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgb(0 0 0 / 53%);
   --shadow-popover: 0 calc(6 * var(--u)) calc(18 * var(--u)) var(--c-shade-45);
   --shadow-raised: 0 calc(3 * var(--u)) 0 var(--c-shade-20);
   --bevel:

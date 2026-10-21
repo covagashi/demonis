@@ -147,5 +147,7 @@
   "create.error.a": "Nombre ya usado o no válido.",
   "create.error.f": "Ya tienes 5 personajes.",
   "create.error.F": "No se ha podido crear el personaje.",
-  "create.error.other": "No se ha podido crear el personaje ({code})."
+  "create.error.other": "No se ha podido crear el personaje ({code}).",
+  "skill.disabled": "No cumples los requisitos de esta acción.",
+  "skill.disabled.job": "Necesitas la herramienta de este oficio."
 }

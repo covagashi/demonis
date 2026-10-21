@@ -29,7 +29,7 @@ import {
   type EndpointPolicy,
 } from "./endpointPolicy";
 import { nodeFs } from "./fsLike";
-import { rendererQuery, replayInfo } from "./replayInfo";
+import { parseTestClock, rendererQuery, replayInfo } from "./replayInfo";
 import { createSecrets } from "./secrets";
 import { createSessionHost, type IpcMainLike } from "./sessionHost";
 import { createStore } from "./store";
@@ -191,6 +191,7 @@ function createWindow(): void {
     query = rendererQuery({
       replay: args.replayInteractive ? null : replayInfo(records),
       perf: process.env.DC_PERF === "1",
+      clock: parseTestClock(process.env.DC_TEST_CLOCK),
     });
     backend = createReplayTransport(records, {
       clock: systemClock,

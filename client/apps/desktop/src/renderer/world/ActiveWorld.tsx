@@ -11,10 +11,15 @@ export function ActiveWorld({
   assetsBaseUrl,
   lang,
   showPerf,
+  now,
+  animate,
 }: {
   assetsBaseUrl: string;
   lang: LangData;
   showPerf: boolean;
+  /** Reloj de la sesión (por defecto `Date.now`, el `systemClock`). */
+  now?: () => number;
+  animate?: boolean;
 }): ReactElement {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
@@ -24,6 +29,9 @@ export function ActiveWorld({
       assetsBaseUrl={assetsBaseUrl}
       lang={lang}
       showPerf={showPerf}
+      onIntent={send}
+      {...(now === undefined ? {} : { now })}
+      {...(animate === undefined ? {} : { animate })}
       onRetry={() => send({ type: "requestMap" })}
     />
   );

@@ -267,3 +267,18 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   banco) y `YMP|` (precarga de mapa).
 
 - **Sprint 14 T4: criterios de skill con datos de casa y oficio.** `selectCurrentJobSkills` devuelve un conjunto vacío y las banderas `owner`, `forSale`, `locked` e `indoor` van a `false` hasta el sprint 24 (inventario con la herramienta equipada, oficios, casas y cercados). Hasta entonces las skills `J?V:-` salen deshabilitadas con `skill.disabled.job`.
+
+- **Sprint 14 T5: migrar `WorldPopupMenu` a `ContextMenu.openAt` en el sprint 16.** El menú del mundo
+  (`apps/desktop/src/renderer/world/WorldPopupMenu.tsx`) es provisional con la maqueta del sprint (fondo
+  `#2b2118`, borde `#8a6d3b`, entradas de 24 px). El `ContextMenu` del sprint 15 ya existe en `@dc/ui`,
+  pero es otro diseño (pergamino, Base UI, motivo bajo la entrada en lugar de en `title`, sin cierre por
+  cambio de mapa ni teclas del mundo), así que no se usa todavía. Se migra en el sprint 16 y se borran
+  `WorldPopupMenu*`, `--c-wpm-*` y `--shadow-wpm` de `tokens.css`.
+- **Sprint 14 T5: reloj de capturas del movimiento.** `DC_TEST_CLOCK` (main) y `window.__dcWorldAdvance`
+  (renderer) congelan el reloj de la sesión en modo réplica para las capturas de `visual/move.spec.ts`.
+  Si algún día hay un reloj falso inyectable en el renderer (Héroes, sprint 19), sustituirlo.
+- **Sprint 14 T5: escenario de salida de mapa.** `fixtures/scenarios/move-showcase.jsonl` trae la salida
+  (`GA;2` y mapa 4) 300 s después de empezar para que las capturas no la vean; con
+  `--replay-speed=1000` se ve entera. Su generador fue un script de usar y tirar sobre
+  `actors-showcase.jsonl` y `tools/bot/scripts/make-map-scenario.ts` (mapa 4, fondo 71 provisional).
+

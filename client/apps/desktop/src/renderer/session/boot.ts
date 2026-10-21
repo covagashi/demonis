@@ -6,6 +6,7 @@
  */
 
 import {
+  type Clock,
   createSession,
   EMPTY_LANG,
   type LangData,
@@ -18,6 +19,8 @@ export interface BootOptions {
   replay: { sessionId: string; serverId?: number; characterId?: number } | null;
   /** Panel de rendimiento (fps y tiempos de escena) aunque sea una compilación de producción. */
   perf: boolean;
+  /** Reloj de la sesión congelado (ms), solo en modo réplica con capturas (`DC_TEST_CLOCK`). */
+  clock?: number | null;
 }
 
 function positiveInt(value: string | null): number | undefined {
@@ -30,11 +33,19 @@ export function parseBootQuery(search: string): BootOptions {
   const params = new URLSearchParams(search);
   const sessionId = params.get("replay");
   const perf = params.get("perf") === "1";
-  if (sessionId === null || sessionId === "") return { replay: null, perf };
+  const clockText = params.get("clock");
+  const clock =
+    clockText !== null && /^\d{1,15}$/.test(clockText) && Number(clockText) > 0
+      ? Number(clockText)
+      : null;
+  if (sessionId === null || sessionId === "") {
+    return { replay: null, perf };
+  }
   const serverId = positiveInt(params.get("server"));
   const characterId = positiveInt(params.get("character"));
   return {
     perf,
+    ...(clock === null ? {} : { clock }),
     replay: {
       sessionId,
       ...(serverId === undefined ? {} : { serverId }),
@@ -55,7 +66,7 @@ export function bootReplaySession(
     id: replay.sessionId,
     transport,
     lang,
-    clock: systemClock,
+    clock: sessionClock(options),
   });
   const result = session.do({
     type: "login",
@@ -71,4 +82,33 @@ export function bootReplaySession(
     return null;
   }
   return session;
+}
+
+/**
+ * Reloj de la sesión: el del sistema, o con `now()` fijo si la réplica lo pide (capturas del
+ * movimiento: `startedAt` es siempre ese instante y la página mueve el reloj del mundo). Los
+ * temporizadores siguen siendo reales.
+ */
+export function sessionClock(options: BootOptions): Clock {
+  const frozen = options.clock ?? null;
+  if (frozen === null) return systemClock;
+  return {
+    now: () => frozen,
+    setTimeout: (fn, ms) => systemClock.setTimeout(fn, ms),
+    clearTimeout: (h) => systemClock.clearTimeout(h),
+  };
+}
+
+/**
+ * Reloj con que el mundo sitúa a los actores en movimiento: el de la sesión, más el avance que
+ * fije la página en `window.__dcWorldAdvance` (ms) cuando el reloj está congelado.
+ */
+export function worldNow(options: BootOptions): () => number {
+  const frozen = options.clock ?? null;
+  if (frozen === null) return () => systemClock.now();
+  return () => {
+    const advance = (window as unknown as { __dcWorldAdvance?: number })
+      .__dcWorldAdvance;
+    return frozen + (advance ?? 0);
+  };
 }

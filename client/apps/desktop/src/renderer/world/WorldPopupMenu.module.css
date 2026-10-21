@@ -1,0 +1,58 @@
+/* Maqueta del sprint 14 (T5): caja oscura con borde dorado. Provisional hasta ContextMenu.openAt. */
+.menu {
+  position: absolute;
+  z-index: var(--z-popover);
+  box-sizing: border-box;
+  min-width: calc(160 * var(--u));
+  max-width: calc(280 * var(--u));
+  padding: 0;
+  background: var(--c-wpm-bg);
+  border: var(--bw-1) solid var(--c-wpm-border);
+  border-radius: calc(4 * var(--u));
+  box-shadow: var(--shadow-wpm);
+  font-family: var(--font-ui);
+  font-size: calc(13 * var(--u));
+  color: var(--c-wpm-text);
+  outline: none;
+  user-select: none;
+}
+
+.title {
+  padding: calc(4 * var(--u)) calc(10 * var(--u));
+  border-bottom: var(--bw-1) solid var(--c-wpm-border);
+  font-weight: var(--fw-bold);
+  color: var(--c-wpm-title);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: calc(24 * var(--u));
+  padding: 0 calc(10 * var(--u));
+  color: var(--c-wpm-text);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item:hover,
+.item[data-active="true"] {
+  background: var(--c-wpm-hover);
+}
+
+.item[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.item[aria-disabled="true"]:hover {
+  background: transparent;
+}

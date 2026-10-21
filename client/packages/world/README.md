@@ -556,12 +556,16 @@ de mapa. `world` no importa `@dc/protocol`: los `ActorWire` llegan resueltos en 
 
 - `selectWorldModel(state, lang?)`: con `lang`, `actors = selectWorldActors(state, lang)`; sin él (bot,
   tests del mapa), vacío. Un actor con `cell === -1` no está en el modelo.
-- `WorldActorModel = { id, cell, dir, look, followers, anim, label, addedSeq }`; `anim` es `"static"`
-  en este sprint (el 14 añade `walk`, `run`...).
+- `WorldActorModel = { id, cell, dir, look, followers, anim, movement, label, addedSeq }`. Sprint 14:
+  `anim` es la animación forzada por `GA...;501` (`{ name, loop, until } | null`, `null` = `static`) y
+  `movement` el `ActorMovement` en curso o el último terminado (`null` si nunca se movió); `cell` ya es
+  la celda final (ver §15.15).
 - `diffWorld`: con `map.replaced` (primero), detrás un `actor.added` por cada actor del modelo nuevo en
   orden de `addedSeq`; el `map.replaced` quita todos los actores de la escena. Sin él: primero los
   `map.objectFrame` (celda creciente), después `actor.removed` (id creciente), `actor.changed` y
-  `actor.added` (por `addedSeq`). `actor.changed` = mismo id, otro objeto `WorldActorModel`.
+  `actor.added` (por `addedSeq`). `actor.changed` = mismo id, otro objeto `WorldActorModel`. Sprint 14:
+  entre `actor.changed` y `actor.added` van los `actor.moved` (movimiento nuevo) y `actor.anim`
+  (animación forzada nueva o terminada), cada uno detrás del `actor.changed` de su actor.
 - Un `actor.*` que llega sin escena construida actualiza el modelo pendiente (como `map.objectFrame`);
   al construirse la escena, `ActorLayer` se puebla desde ese modelo.
 - La caché de `selectWorldModel` guarda una entrada por sesión: alternar llamadas con `lang` y sin él
@@ -848,3 +852,22 @@ Medido sobre los 17 del índice (bytes RGBA): texturas horneadas 2.152 MiB (2.37
 MiB frente a 1.350, un 0,45 %). En disco, 3,6 MiB de piezas frente a unos 85 MiB de su parte de las
 páginas horneadas, que siguen publicadas (las usa el mundo sin `sprites`). Detalle en el informe del
 sprint 13, T9.
+
+### 15.15 Movimiento en pantalla (sprint 14, T5)
+
+- `ActorMotion` (`actors/ActorMotion.ts`, puro): con `{ cells, timeline, mode, startedAt }` y un retardo
+  opcional, `sample(nowMs)` da posición (`positionAt`), dirección (`dirAt`), animación (`walk`/`run` o
+  `static` al terminar), celda de profundidad (`depthAt` de cada paso: sube al **empezar** si la celda del
+  paso es mayor y al **terminar** si es menor) y celda lógica.
+- `WorldViewOptions.now` es el reloj de la sesión (el de `ActorMovement.startedAt`; por defecto `Date.now`).
+  `ActorLayer` lo consulta en cada `tick` y al construir una vista: una escena reconstruida a mitad de
+  movimiento dibuja al actor donde `positionAt` dice, no en el origen ni en el destino.
+- `actor.moved` (`ActorLayer.move`): arranca el movimiento del actor; sus seguidores y miembros de grupo
+  calculan su camino con `findPath` (4 direcciones, sin bloqueadores) hasta `followerCells` del destino y
+  salen 200 ms después (400 ms si estaban en la celda de origen del padre), con el modo del padre. Al
+  reconstruir la escena con un movimiento aún en curso parten de `followerCells` del origen. Un
+  movimiento terminado hace más de `duración + 3 s` no se recrea.
+- `actor.anim` (`ActorLayer.setForcedAnim`): la animación se mantiene hasta `until` y vuelve a `static`.
+- `WorldView.flashCells(celdas, "trigger")`: en la capa `select`, rombo blanco al 50 % con borde blanco de
+  2 px que se desvanece en 1500 ms (`map/flash.ts`).
+

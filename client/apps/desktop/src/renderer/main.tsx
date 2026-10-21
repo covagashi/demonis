@@ -7,7 +7,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { createElectronTransport } from "./net/electronTransport";
-import { bootReplaySession, parseBootQuery } from "./session/boot";
+import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import {
   ACTOR_LANG_FAMILIES,
   loadLang,
@@ -64,6 +64,8 @@ async function start(): Promise<void> {
             assetsBaseUrl={assetsBaseUrl}
             lang={lang}
             showPerf={showPerf}
+            now={worldNow(boot)}
+            animate={(boot.clock ?? null) === null}
           />
         }
         perf={showPerf ? <PerfBadge stats={null} /> : undefined}

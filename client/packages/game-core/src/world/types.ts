@@ -8,7 +8,12 @@
  * `packages/world/README.md`, secciones «Modelo» y «Colocación».
  */
 
-import type { ActorLabel, ActorLook, FollowerLook } from "../actors/types";
+import type {
+  ActorLabel,
+  ActorLook,
+  ActorMovement,
+  FollowerLook,
+} from "../actors/types";
 import type { CellData } from "../rules/mapdata";
 import type { SessionId } from "../transport";
 
@@ -39,6 +44,13 @@ export interface WorldMapModel {
   objectInteractive: ReadonlyMap<number, boolean>;
 }
 
+/** Animación forzada de un actor (`name` en minúsculas, sin dirección). */
+export interface WorldActorAnim {
+  name: string;
+  loop: boolean;
+  until: number | null;
+}
+
 /**
  * Actor tal como lo dibuja `@dc/world` (sprint 13). Lo construye `selectWorldModel` a partir de
  * `Actor` con el lang; dos modelos del mismo estado comparten los objetos de los actores que no
@@ -51,8 +63,16 @@ export interface WorldActorModel {
   dir: number;
   look: ActorLook;
   followers: readonly FollowerLook[];
-  /** Animación base en minúsculas, sin dirección: `"static"` en el sprint 13 (el 14 añade más). */
-  anim: string;
+  /**
+   * Animación forzada por una acción (`GA...;501`, sprint 14), o `null` = `static`. `name` va en
+   * minúsculas y sin dirección; `until` en ms del reloj de la sesión (`null` = sin fin).
+   */
+  anim: WorldActorAnim | null;
+  /**
+   * Movimiento en curso o el último terminado (sprint 14); `null` si nunca se movió. `cell` ya es
+   * la celda final: la vista dibuja al actor donde `positionAt` dice, con `options.now()`.
+   */
+  movement: ActorMovement | null;
   label: ActorLabel | null;
   addedSeq: number;
 }
@@ -88,5 +108,9 @@ export type WorldDiff =
     }
   | { kind: "actor.added"; actor: WorldActorModel }
   | { kind: "actor.removed"; id: number }
-  /** Mismo id, otro objeto: apariencia, celda (sin animación en el sprint 13), dirección o etiqueta. */
-  | { kind: "actor.changed"; actor: WorldActorModel };
+  /** Mismo id, otro objeto: apariencia, celda (sin animación), dirección o etiqueta. */
+  | { kind: "actor.changed"; actor: WorldActorModel }
+  /** Sprint 14: el actor tiene un movimiento nuevo (va detrás de su `actor.changed`). */
+  | { kind: "actor.moved"; id: number; movement: ActorMovement | null }
+  /** Sprint 14: animación forzada nueva o terminada (va detrás de su `actor.changed`). */
+  | { kind: "actor.anim"; id: number; anim: WorldActorAnim | null };

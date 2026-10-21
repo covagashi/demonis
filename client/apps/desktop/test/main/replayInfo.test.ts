@@ -1,7 +1,11 @@
 import type { FixtureRecord } from "@dc/protocol";
 import { describe, expect, it } from "vitest";
 
-import { rendererQuery, replayInfo } from "../../src/main/replayInfo";
+import {
+  parseTestClock,
+  rendererQuery,
+  replayInfo,
+} from "../../src/main/replayInfo";
 
 const rec = (dir: "in" | "out", line: string, s = "h1"): FixtureRecord => ({
   t: 1,
@@ -62,5 +66,17 @@ describe("replay info", () => {
         perf: false,
       }),
     ).toBe("replay=h1&character=38");
+  });
+
+  it("DC_TEST_CLOCK freezes the session clock only in replay mode", () => {
+    expect(parseTestClock("1000000")).toBe(1_000_000);
+    expect(parseTestClock(undefined)).toBeNull();
+    expect(parseTestClock("0")).toBeNull();
+    expect(parseTestClock("abc")).toBeNull();
+    const info = { sessionId: "h1", serverId: null, characterId: 38 };
+    expect(rendererQuery({ replay: info, perf: false, clock: 1_000_000 })).toBe(
+      "replay=h1&character=38&clock=1000000",
+    );
+    expect(rendererQuery({ replay: null, perf: false, clock: 1 })).toBe("");
   });
 });

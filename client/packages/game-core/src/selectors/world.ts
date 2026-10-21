@@ -54,7 +54,15 @@ function worldActorOf(
     dir: actor.dir,
     look: selectActorLook(actor, lang),
     followers: selectActorFollowers(actor, lang),
-    anim: "static",
+    anim:
+      actor.anim === null
+        ? null
+        : {
+            name: actor.anim.name,
+            loop: actor.anim.loop,
+            until: actor.anim.until,
+          },
+    movement: actor.movement,
     label: selectActorLabel(actor, state, lang),
     addedSeq: actor.addedSeq,
   };
@@ -65,7 +73,7 @@ function worldActorOf(
 /**
  * Actores del mundo de la sesión: un `WorldActorModel` por actor con `cell >= 0` (los de celda
  * `-1` se omiten), con `look`, `followers` y `label` de los selectores de `actors/` y
- * `anim: "static"`. Referencialmente estable: con el mismo `state.actors`, el mismo `lang` y el
+ * `anim` y `movement` del actor. Referencialmente estable: con el mismo `state.actors`, el mismo `lang` y el
  * mismo booleano de pelea devuelve el mismo `Map`; un actor cuyo `Actor` no cambió conserva su
  * `WorldActorModel`.
  */
@@ -222,6 +230,9 @@ function bySeq(a: WorldActorModel, b: WorldActorModel): number {
 function diffActors(prev: WorldModel, next: WorldModel): WorldDiff[] {
   const removed: number[] = [];
   const changed: WorldActorModel[] = [];
+  const moved: Array<{ id: number; movement: WorldActorModel["movement"] }> =
+    [];
+  const animated: Array<{ id: number; anim: WorldActorModel["anim"] }> = [];
   const added: WorldActorModel[] = [];
   for (const id of prev.actors.keys()) {
     if (!next.actors.has(id)) removed.push(id);
@@ -229,8 +240,17 @@ function diffActors(prev: WorldModel, next: WorldModel): WorldDiff[] {
   for (const [id, actor] of next.actors) {
     const before = prev.actors.get(id);
     if (before === undefined) added.push(actor);
-    else if (before !== actor) changed.push(actor);
+    else if (before !== actor) {
+      changed.push(actor);
+      if (before.movement !== actor.movement) {
+        moved.push({ id, movement: actor.movement });
+      }
+      if (!sameAnim(before.anim, actor.anim)) {
+        animated.push({ id, anim: actor.anim });
+      }
+    }
   }
+  const order = (id: number): number => next.actors.get(id)?.addedSeq ?? 0;
   return [
     ...removed
       .sort((x, y) => x - y)
@@ -238,10 +258,28 @@ function diffActors(prev: WorldModel, next: WorldModel): WorldDiff[] {
     ...changed
       .sort(bySeq)
       .map((actor): WorldDiff => ({ kind: "actor.changed", actor })),
+    ...moved
+      .sort((a, b) => order(a.id) - order(b.id) || a.id - b.id)
+      .map(
+        (m): WorldDiff => ({
+          kind: "actor.moved",
+          id: m.id,
+          movement: m.movement,
+        }),
+      ),
+    ...animated
+      .sort((a, b) => order(a.id) - order(b.id) || a.id - b.id)
+      .map((m): WorldDiff => ({ kind: "actor.anim", id: m.id, anim: m.anim })),
     ...added
       .sort(bySeq)
       .map((actor): WorldDiff => ({ kind: "actor.added", actor })),
   ];
+}
+
+function sameAnim(a: WorldActorModel["anim"], b: WorldActorModel["anim"]) {
+  if (a === b) return true;
+  if (a === null || b === null) return false;
+  return a.name === b.name && a.loop === b.loop && a.until === b.until;
 }
 
 function replaced(next: WorldModel): WorldDiff[] {

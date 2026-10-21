@@ -13,6 +13,7 @@ export type {
   FollowerLook,
   MountLook,
   ResolvedAccessory,
+  WorldActorAnim,
   WorldActorModel,
   WorldDiff,
   WorldMapModel,
@@ -36,6 +37,12 @@ export interface WorldViewOptions {
   showAllNames?: boolean;
   /** Dibujar todos los monstruos de cada grupo; por defecto `false` (como el Flash). */
   viewAllMonstersInGroup?: boolean;
+  /**
+   * Reloj de la sesión (`Clock.now`, sprint 14), el mismo en que se marca `ActorMovement.startedAt`:
+   * con él una escena reconstruida a mitad de movimiento dibuja al actor donde va. Por defecto
+   * `Date.now` (el `systemClock`).
+   */
+  now?: () => number;
 }
 
 /** Opciones de actores que se pueden cambiar en caliente (`setActorOptions`). */
@@ -96,6 +103,11 @@ export interface WorldView {
   setGridVisible(on: boolean): void;
   /** Zoom de usuario en `[1, 3]` sobre el ajuste; se recorta al intervalo. */
   setZoom(z: number): void;
+  /**
+   * Destella celdas en la capa `select` (sprint 14): rombo blanco al 50 % con borde blanco de 2 px
+   * que se desvanece en 1500 ms. `"trigger"` = celdas de salida (tecla `A`).
+   */
+  flashCells(cells: number[], kind: "trigger"): void;
   /** Cambia `showAllNames` o `viewAllMonstersInGroup` sin reconstruir el mapa (sprint 13). */
   setActorOptions(options: Partial<ActorOptions>): void;
   /** Eventos `end` y `sound` de las animaciones de actores (sprint 13). */

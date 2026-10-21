@@ -22,6 +22,7 @@ export type {
   FollowerLook,
   MountLook,
   ResolvedAccessory,
+  WorldActorAnim,
   WorldActorModel,
   WorldDiff,
   WorldEvent,

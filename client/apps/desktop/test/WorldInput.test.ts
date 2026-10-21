@@ -1,0 +1,110 @@
+import {
+  createInitialState,
+  EMPTY_LANG,
+  type Intent,
+  type IntentResult,
+  type SessionState,
+} from "@dc/game-core";
+import type { WorldEvent, WorldEventName } from "@dc/world";
+import { describe, expect, it, vi } from "vitest";
+
+import { attachWorldInput } from "../src/renderer/world/WorldInput";
+
+function event(over: Partial<WorldEvent>): WorldEvent {
+  return {
+    cellId: 10,
+    button: 0,
+    shift: false,
+    ctrl: false,
+    screen: { x: 5, y: 6 },
+    world: { x: 0, y: 0 },
+    ...over,
+  };
+}
+
+function setup(
+  run: (intent: Intent) => IntentResult = () => ({ ok: true }),
+  state: SessionState | null = null,
+) {
+  const handlers = new Map<WorldEventName, (e: WorldEvent) => void>();
+  const flashCells = vi.fn();
+  const intents: Intent[] = [];
+  const handle = attachWorldInput({
+    view: {
+      on(name, cb) {
+        handlers.set(name, cb);
+        return () => handlers.delete(name);
+      },
+      flashCells,
+    },
+    getState: () => state,
+    getLang: () => EMPTY_LANG,
+    run: (intent) => {
+      intents.push(intent);
+      return run(intent);
+    },
+    openMenu: vi.fn(),
+    warn: vi.fn(),
+  });
+  return { handlers, flashCells, intents, handle };
+}
+
+const groupState = {
+  actors: new Map([
+    [5, { id: 5, kind: "monsterGroup" }],
+    [6, { id: 6, kind: "player" }],
+  ]),
+} as unknown as SessionState;
+
+describe("WorldInput", () => {
+  it("WorldInput: left click on a cell sends moveTo, other buttons do nothing", () => {
+    const { handlers, intents } = setup();
+    handlers.get("cellClick")?.(event({ cellId: 42 }));
+    handlers.get("cellClick")?.(event({ cellId: 43, button: 2 }));
+    expect(intents).toEqual([{ type: "moveTo", cell: 42 }]);
+  });
+
+  it("WorldInput: left click on a monster group attacks it, other actors do nothing", () => {
+    const { handlers, intents } = setup(() => ({ ok: true }), groupState);
+    handlers.get("actorClick")?.(event({ actorId: 5 }));
+    handlers.get("actorClick")?.(event({ actorId: 6 }));
+    handlers.get("actorClick")?.(event({ actorId: 5, button: 2 }));
+    expect(intents).toEqual([{ type: "attackGroup", groupId: 5 }]);
+  });
+
+  it("WorldInput: an object without lang data counts as a cell click", () => {
+    const { handlers, intents } = setup(
+      () => ({ ok: true }),
+      createInitialState("h1"),
+    );
+    handlers.get("objectClick")?.(event({ cellId: 297 }));
+    expect(intents).toEqual([{ type: "moveTo", cell: 297 }]);
+  });
+
+  it("WorldInput: key A asks for the trigger cells and flashes them", () => {
+    const { handle, flashCells, intents } = setup(() => ({
+      ok: true,
+      cells: [22, 193],
+    }));
+    const key = {
+      ctrlKey: false,
+      altKey: false,
+      metaKey: false,
+      shiftKey: false,
+    };
+    expect(handle.keyDown({ code: "KeyA", ...key })).toBe(true);
+    expect(intents).toEqual([{ type: "showTriggers" }]);
+    expect(flashCells).toHaveBeenCalledWith([22, 193], "trigger");
+    // Con modificador, o refusado, no hace nada.
+    expect(handle.keyDown({ code: "KeyA", ...key, ctrlKey: true })).toBe(false);
+    expect(handle.keyDown({ code: "KeyB", ...key })).toBe(false);
+    expect(intents).toHaveLength(1);
+  });
+
+  it("WorldInput: dispose removes the subscriptions", () => {
+    const { handlers, handle } = setup();
+    expect(handlers.size).toBe(3);
+    handle.dispose();
+    expect(handlers.size).toBe(0);
+  });
+});

@@ -174,6 +174,7 @@ export {
   type ReplayTransport,
 } from "./transport/replay";
 export type {
+  WorldActorAnim,
   WorldActorModel,
   WorldDiff,
   WorldMapModel,

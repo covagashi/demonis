@@ -15,6 +15,9 @@ export const ACTOR_LANG_FAMILIES: readonly string[] = [
   "rides",
   "names",
   "lang",
+  // Menú de objetos interactivos (sprint 14): objetos y habilidades.
+  "interactiveobjects",
+  "skills",
 ];
 
 /** Familias de las pantallas previas al juego (sprint 15): nombres y textos de servidores y clases. */

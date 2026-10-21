@@ -40,6 +40,18 @@ export interface RendererQueryInput {
   replay: ReplayInfo | null;
   /** Panel de rendimiento en una compilación de producción (`DC_PERF=1`). */
   perf: boolean;
+  /**
+   * Reloj de la sesión congelado en ese instante (ms), solo en modo réplica y para las capturas
+   * (`DC_TEST_CLOCK`, sprint 14): el movimiento se dibuja en el instante que fije la página.
+   */
+  clock?: number | null;
+}
+
+/** `DC_TEST_CLOCK` como entero positivo, o `null`. */
+export function parseTestClock(value: string | undefined): number | null {
+  if (value === undefined || !/^\d{1,15}$/.test(value)) return null;
+  const n = Number(value);
+  return n > 0 ? n : null;
 }
 
 /**
@@ -59,5 +71,13 @@ export function rendererQuery(input: RendererQueryInput): string {
     }
   }
   if (input.perf) params.set("perf", "1");
+  if (
+    input.clock !== undefined &&
+    input.clock !== null &&
+    input.replay !== null &&
+    input.replay.characterId !== null
+  ) {
+    params.set("clock", String(input.clock));
+  }
   return params.toString();
 }

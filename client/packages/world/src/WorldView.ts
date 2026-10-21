@@ -15,6 +15,7 @@ import { ActorLayer } from "./actors/ActorLayer";
 import { Camera } from "./camera";
 import { type InputHost, type PickResult, WorldInput } from "./input";
 import { HOVER_COLOR_MATRIX } from "./layers";
+import { CellFlashes } from "./map/flash";
 import { MapRenderer, preloadMap } from "./map/MapRenderer";
 import type {
   ActorAnimEvent,
@@ -108,6 +109,7 @@ export function createWorldView(
   /** Actores del modelo vigente (con escena o sin ella): la capa se puebla desde aquí. */
   let actors = new Map<number, WorldActorModel>();
   let actorLayer: ActorLayer | null = null;
+  let flashes: CellFlashes | null = null;
   /**
    * Capas de actores de escenas ya destruidas cuyos dueños siguen retenidos hasta que la escena
    * siguiente (con mapa) tenga su carga inicial (README §15.6: vistas nuevas antes de soltar las
@@ -121,6 +123,7 @@ export function createWorldView(
     sprites?.release(owner);
   };
   const now = (): number => performance.now() - mountTime;
+  const sessionNow = options.now ?? (() => Date.now());
   const emitAnim = (e: ActorAnimEvent): void => {
     for (const cb of animListeners) cb(e);
   };
@@ -197,6 +200,8 @@ export function createWorldView(
       layer.destroy(gate);
       retiredActors.push(release);
     }
+    flashes?.destroy();
+    flashes = null;
     if (renderer !== null) {
       cameraNode.removeChild(renderer.root);
       renderer.destroy();
@@ -263,12 +268,14 @@ export function createWorldView(
           animate: options.animate,
           options: actorOptions,
           now,
+          sessionNow,
           warn: hooks.warn ?? ((m) => console.warn(m)),
           onAnimEvent: emitAnim,
         });
         actorLayer = layer;
         layer.addAll(actors.values());
       }
+      flashes = new CellFlashes(built.layers().select, current);
       input.sceneChanged();
       const actorsReady = layer === null ? Promise.resolve() : layer.ready();
       // Las capas de actores retiradas se sueltan cuando esta retiene lo suyo.
@@ -297,6 +304,7 @@ export function createWorldView(
     renderer?.tick(t);
     // Con `animate: false` también: las vistas dibujan su frame 0 al terminar de cargar.
     actorLayer?.tick(t);
+    flashes?.tick(t);
   };
 
   const view: WorldView = {
@@ -420,6 +428,14 @@ export function createWorldView(
         input.refreshHover();
         return;
       }
+      if (diff.kind === "actor.moved") {
+        actorLayer?.move(diff.id, diff.movement);
+        return;
+      }
+      if (diff.kind === "actor.anim") {
+        actorLayer?.setForcedAnim(diff.id, diff.anim);
+        return;
+      }
       if (diff.kind === "actor.removed") {
         actors.delete(diff.id);
         actorLayer?.remove(diff.id);
@@ -455,6 +471,10 @@ export function createWorldView(
       camera.setZoom(z);
       applyCamera();
       input.refreshHover();
+    },
+
+    flashCells(cells, _kind) {
+      flashes?.add(cells, now());
     },
 
     setActorOptions(next) {
