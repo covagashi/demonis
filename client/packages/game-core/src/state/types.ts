@@ -4,7 +4,7 @@
  * `ReadonlyMap`.
  */
 
-import type { ItemWire, PacketOf } from "@dc/protocol";
+import type { ItemShortcut, ItemWire, PacketOf } from "@dc/protocol";
 
 import type { Actor } from "../actors/types";
 import type { CellData } from "../rules/mapdata";
@@ -157,26 +157,73 @@ export interface LinkEvent {
 }
 
 // Tipos provisionales de campos que todavía no rellena nadie.
+/**
+ * Luchador propio en pelea, tal como lo da `GTM` (`GTM|<id>;<muerto>;<pdv>;<PA>;<PM>;<celda>;;
+ * <pdvMax>`). Lo rellena el sprint 17; el HUD del sprint 16 solo lo lee.
+ */
+export interface FightSelf {
+  readonly hp: number;
+  readonly hpMax: number;
+  readonly ap: number;
+  readonly mp: number;
+}
 /** Pelea en curso; lo detalla el sprint 17. */
 export interface FightState {
   readonly id: number;
+  /** Luchador propio (`GTM`); ausente hasta que llegue el primer `GTM`. */
+  readonly self?: FightSelf | null;
 }
-/** Estadísticas (`As`); lo detalla el sprint 21. */
-export type StatsState = Readonly<Record<string, unknown>>;
+/**
+ * Regeneración de vida: +1 PV cada `msPerHp` ms desde `since` (reloj de la sesión). `ILS` la
+ * arranca y `ILF0` la para; fuera de pelea el servidor manda 2000 al salir de pelea, 500 de pie y
+ * 250 sentado.
+ */
+export interface RegenState {
+  readonly msPerHp: number;
+  readonly since: number;
+}
+/**
+ * Estadísticas del personaje (`As`, sprint 16 T3; el sprint 21 añade el resto de bloques).
+ * `hp.current` es la base del último `As` (o la ya regenerada al cambiar el ritmo); la vida que se
+ * ve la da `selectDisplayedHp`.
+ */
+export interface StatsState {
+  readonly xp: {
+    readonly current: number;
+    readonly min: number;
+    readonly max: number;
+  };
+  readonly hp: { readonly current: number; readonly max: number };
+  readonly energy: { readonly current: number; readonly max: number };
+  /** Total (quinto valor) del bloque de efecto 111. */
+  readonly ap: number;
+  /** Total (quinto valor) del bloque de efecto 128. */
+  readonly mp: number;
+  readonly regen: RegenState | null;
+}
 /** Objeto del inventario; provisional = `ItemWire` (lo detalla el sprint 21). */
 export type ItemInstance = ItemWire;
 /** Inventario; forma del sprint 21. */
 export interface InventoryState {
   items: ReadonlyMap<number, ItemInstance>;
+  /** Barra de objetos (`OrA`/`OrR`): posición 1 a 30. */
+  shortcuts: ReadonlyMap<number, ItemShortcut>;
   kamas: number;
   pods: { used: number; max: number };
   setBonuses: ReadonlyMap<number, unknown>;
   tool: ItemInstance | null;
   lastError: string | null;
 }
-/** Hechizos; lo detalla el sprint 21. */
+/** Hechizo de `SL`. */
+export interface SpellEntry {
+  readonly id: number;
+  readonly level: number;
+}
+/** Hechizos; el sprint 21 amplía `byId`. */
 export interface SpellsState {
-  byId: ReadonlyMap<number, unknown>;
+  byId: ReadonlyMap<number, SpellEntry>;
+  /** Barra de hechizos (`SL`/`SM`/`SR`): posición 1 a 31 -> id de hechizo. */
+  shortcuts: ReadonlyMap<number, number>;
 }
 /** Grupo; lo detalla el sprint 20. */
 export type PartyState = Readonly<Record<string, unknown>>;

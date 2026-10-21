@@ -1,0 +1,302 @@
+/**
+ * Selectores del HUD (sprint 16 T3): vida mostrada, PA y PM, experiencia, ficha del banner, zona,
+ * minimapa y barra de accesos rápidos. Puros y sin DOM. Reglas en `sprints/sprint-16-hud.md`,
+ * «HUD: datos y paquetes».
+ */
+
+import type { ItemShortcut } from "@dc/protocol";
+
+import { modernClassById } from "../data/modernClasses";
+import type { LangData } from "../lang/types";
+import { regeneratedHp } from "../rules/regen";
+import type { SessionState } from "../state/types";
+
+type Rec = Readonly<Record<string, unknown>>;
+
+function rec(value: unknown): Rec | null {
+  return typeof value === "object" && value !== null ? (value as Rec) : null;
+}
+
+function num(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function str(value: unknown): string | null {
+  return typeof value === "string" ? value : null;
+}
+
+/** Vida mostrada: la del último `As` más lo regenerado, o la de `GTM` en pelea. */
+export function selectDisplayedHp(
+  state: SessionState,
+  now: number,
+): { current: number; max: number } | null {
+  const self = state.fight?.self;
+  if (self != null) return { current: self.hp, max: self.hpMax };
+  const stats = state.stats;
+  if (stats === null) return null;
+  return { current: regeneratedHp(stats, now), max: stats.hp.max };
+}
+
+/** PA y PM: los de `GTM` en pelea; fuera, los totales de los bloques 111 y 128 de `As`. */
+export function selectApMp(
+  state: SessionState,
+): { ap: number; mp: number } | null {
+  const self = state.fight?.self;
+  if (self != null) return { ap: self.ap, mp: self.mp };
+  const stats = state.stats;
+  return stats === null ? null : { ap: stats.ap, mp: stats.mp };
+}
+
+/** Progreso de experiencia en [0, 1]; 1 si `xpMax <= xpMin`, 0 sin estadísticas. */
+export function selectXpProgress(state: SessionState): number {
+  const stats = state.stats;
+  if (stats === null) return 0;
+  const { current, min, max } = stats.xp;
+  if (max <= min) return 1;
+  return Math.min(1, Math.max(0, (current - min) / (max - min)));
+}
+
+export interface BannerSheet {
+  name: string;
+  className: string;
+  level: number;
+  pods: number;
+  podsMax: number;
+  energy: number;
+  energyMax: number;
+  kamas: number;
+}
+
+/** Nombre de la clase: `G[id].sn` del lang `classes`; las clases 21 a 27 son de Demonis. */
+function className(classId: number, lang: LangData): string {
+  const modern = modernClassById(classId);
+  if (modern !== undefined) return modern.name;
+  return str(rec(rec(rec(lang.classes)?.G)?.[String(classId)])?.sn) ?? "";
+}
+
+/** Ficha del banner; `null` sin personaje. Pods y kamas salen de `Ow` y `As`. */
+export function selectBannerSheet(
+  state: SessionState,
+  lang: LangData,
+): BannerSheet | null {
+  const character = state.character;
+  if (character === null) return null;
+  return {
+    name: character.name,
+    className: className(character.classId, lang),
+    level: character.level,
+    pods: state.inventory.pods.used,
+    podsMax: state.inventory.pods.max,
+    energy: state.stats?.energy.current ?? 0,
+    energyMax: state.stats?.energy.max ?? 0,
+    kamas: state.inventory.kamas,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Mapas (lang `maps`): `MA.m[mapId] = {x, y, sa}`, `MA.sa[sa] = {n, a}`, `MA.a[a] = {n, sua}`.
+
+interface MapEntry {
+  x: number;
+  y: number;
+  superarea: number;
+  areaName: string;
+  subareaName: string;
+}
+
+interface MapsIndex {
+  maps: Map<number, MapEntry>;
+  /** Superárea -> coordenadas con algún mapa (`cellKey`). */
+  cellsBySuperarea: Map<number, Set<number>>;
+}
+
+const EMPTY_INDEX: MapsIndex = {
+  maps: new Map(),
+  cellsBySuperarea: new Map(),
+};
+
+const cellKey = (x: number, y: number): number =>
+  (x + 5000) * 10_000 + (y + 5000);
+
+/** Un índice por objeto `lang`: los 10 563 mapas se recorren una sola vez. */
+const mapsIndexes = new WeakMap<LangData, MapsIndex>();
+
+function mapsIndex(lang: LangData): MapsIndex {
+  const hit = mapsIndexes.get(lang);
+  if (hit !== undefined) return hit;
+  const ma = rec(rec(lang.maps)?.MA);
+  const index: MapsIndex = ma === null ? EMPTY_INDEX : buildMapsIndex(ma);
+  mapsIndexes.set(lang, index);
+  return index;
+}
+
+function buildMapsIndex(ma: Rec): MapsIndex {
+  const maps = new Map<number, MapEntry>();
+  const cellsBySuperarea = new Map<number, Set<number>>();
+  const mapTable = rec(ma.m) ?? {};
+  const subareas = rec(ma.sa) ?? {};
+  const areas = rec(ma.a) ?? {};
+  for (const [id, raw] of Object.entries(mapTable)) {
+    const m = rec(raw);
+    const x = num(m?.x);
+    const y = num(m?.y);
+    const sa = num(m?.sa);
+    if (x === null || y === null || sa === null) continue;
+    const subarea = rec(subareas[String(sa)]);
+    const areaId = num(subarea?.a);
+    const area = areaId === null ? null : rec(areas[String(areaId)]);
+    const superarea = num(area?.sua) ?? -1;
+    maps.set(Number(id), {
+      x,
+      y,
+      superarea,
+      areaName: str(area?.n) ?? "",
+      subareaName: str(subarea?.n) ?? "",
+    });
+    let cells = cellsBySuperarea.get(superarea);
+    if (cells === undefined) {
+      cells = new Set();
+      cellsBySuperarea.set(superarea, cells);
+    }
+    cells.add(cellKey(x, y));
+  }
+  return { maps, cellsBySuperarea };
+}
+
+export interface MapInfo {
+  areaName: string;
+  subareaName: string;
+  x: number;
+  y: number;
+}
+
+/** Zona y coordenadas del mapa actual; `null` sin mapa o si el lang no lo conoce. */
+export function selectMapInfo(
+  state: SessionState,
+  lang: LangData,
+): MapInfo | null {
+  if (state.map === null) return null;
+  const entry = mapsIndex(lang).maps.get(state.map.id);
+  if (entry === undefined) return null;
+  return {
+    areaName: entry.areaName,
+    subareaName: entry.subareaName,
+    x: entry.x,
+    y: entry.y,
+  };
+}
+
+export type MinimapMarkerKind = "hero" | "flag";
+
+export interface MinimapMarker {
+  x: number;
+  y: number;
+  kind: MinimapMarkerKind;
+}
+
+export interface MinimapCell {
+  dx: number;
+  dy: number;
+  x: number;
+  y: number;
+  exists: boolean;
+  current: boolean;
+  marker?: MinimapMarkerKind;
+}
+
+export const MINIMAP_COLUMNS = 7;
+export const MINIMAP_ROWS = 5;
+
+/**
+ * Rejilla de 7 por 5 casillas centrada en las coordenadas actuales, fila a fila. Una casilla
+ * existe si algún mapa de la misma superárea tiene esas coordenadas. `null` sin mapa conocido.
+ */
+export function selectMinimap(
+  state: SessionState,
+  lang: LangData,
+  markers: readonly MinimapMarker[],
+): MinimapCell[] | null {
+  if (state.map === null) return null;
+  const index = mapsIndex(lang);
+  const here = index.maps.get(state.map.id);
+  if (here === undefined) return null;
+  const existing = index.cellsBySuperarea.get(here.superarea);
+  const halfX = (MINIMAP_COLUMNS - 1) / 2;
+  const halfY = (MINIMAP_ROWS - 1) / 2;
+  const cells: MinimapCell[] = [];
+  for (let dy = -halfY; dy <= halfY; dy++) {
+    for (let dx = -halfX; dx <= halfX; dx++) {
+      const x = here.x + dx;
+      const y = here.y + dy;
+      const cell: MinimapCell = {
+        dx,
+        dy,
+        x,
+        y,
+        exists: existing?.has(cellKey(x, y)) ?? false,
+        current: dx === 0 && dy === 0,
+      };
+      const marker = markers.find((m) => m.x === x && m.y === y);
+      if (marker !== undefined) cell.marker = marker.kind;
+      cells.push(cell);
+    }
+  }
+  return cells;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Barra de accesos rápidos.
+
+export type QuickBarTab = "spells" | "items";
+
+export type QuickBarContent =
+  | { kind: "spell"; spellId: number; level: number }
+  | ItemShortcut;
+
+export interface QuickBarSlot {
+  /** Posición en la barra del servidor (1 a 31 en hechizos, 1 a 30 en objetos). */
+  position: number;
+  /** `false` en los huecos de la página que no existen (página 2: hechizos 32 a 40, objetos 31 y 32...). */
+  enabled: boolean;
+  content: QuickBarContent | null;
+}
+
+export const QUICK_BAR_PAGE_SIZE = 20;
+export const SPELL_SHORTCUT_MAX = 31;
+export const ITEM_SHORTCUT_MAX = 30;
+
+/**
+ * Los 20 huecos de una página (2 filas de 10): página 1 = posiciones 1 a 20; página 2 = 21 a 31
+ * en hechizos y 21 a 30 en objetos. Los huecos más allá del máximo salen deshabilitados y vacíos.
+ */
+export function selectQuickBar(
+  state: SessionState,
+  tab: QuickBarTab,
+  page: 1 | 2,
+): QuickBarSlot[] {
+  const max = tab === "spells" ? SPELL_SHORTCUT_MAX : ITEM_SHORTCUT_MAX;
+  const first = (page - 1) * QUICK_BAR_PAGE_SIZE + 1;
+  const slots: QuickBarSlot[] = [];
+  for (
+    let position = first;
+    position < first + QUICK_BAR_PAGE_SIZE;
+    position++
+  ) {
+    const enabled = position <= max;
+    let content: QuickBarContent | null = null;
+    if (enabled && tab === "spells") {
+      const spellId = state.spells.shortcuts.get(position);
+      if (spellId !== undefined) {
+        content = {
+          kind: "spell",
+          spellId,
+          level: state.spells.byId.get(spellId)?.level ?? 1,
+        };
+      }
+    } else if (enabled) {
+      content = state.inventory.shortcuts.get(position) ?? null;
+    }
+    slots.push({ position, enabled, content });
+  }
+  return slots;
+}

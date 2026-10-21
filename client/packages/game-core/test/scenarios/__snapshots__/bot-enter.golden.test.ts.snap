@@ -262,10 +262,11 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     "kamas": 0,
     "lastError": null,
     "pods": {
-      "max": 0,
-      "used": 0,
+      "max": 10099,
+      "used": 47,
     },
     "setBonuses": [],
+    "shortcuts": [],
     "tool": null,
   },
   "link": {
@@ -10366,8 +10367,64 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
   "phase": "world",
   "sessionId": "h1",
   "spells": {
-    "byId": [],
+    "byId": [
+      [
+        141,
+        {
+          "id": 141,
+          "level": 1,
+        },
+      ],
+      [
+        142,
+        {
+          "id": 142,
+          "level": 1,
+        },
+      ],
+      [
+        143,
+        {
+          "id": 143,
+          "level": 1,
+        },
+      ],
+    ],
+    "shortcuts": [
+      [
+        2,
+        141,
+      ],
+      [
+        3,
+        142,
+      ],
+      [
+        1,
+        143,
+      ],
+    ],
   },
-  "stats": null,
+  "stats": {
+    "ap": 6,
+    "energy": {
+      "current": 10000,
+      "max": 10000,
+    },
+    "hp": {
+      "current": 50,
+      "max": 50,
+    },
+    "mp": 3,
+    "regen": {
+      "msPerHp": 2000,
+      "since": 0,
+    },
+    "xp": {
+      "current": 0,
+      "max": 110,
+      "min": 0,
+    },
+  },
 }
 `;

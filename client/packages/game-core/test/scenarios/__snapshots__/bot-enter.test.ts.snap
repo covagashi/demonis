@@ -107,6 +107,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "used": 0,
     },
     "setBonuses": [],
+    "shortcuts": [],
     "tool": null,
   },
   "link": {
@@ -138,6 +139,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
   "sessionId": "h1",
   "spells": {
     "byId": [],
+    "shortcuts": [],
   },
   "stats": null,
 }

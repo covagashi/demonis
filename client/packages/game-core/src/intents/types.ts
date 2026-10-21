@@ -74,7 +74,50 @@ export interface ShowTriggersIntent {
   type: "showTriggers";
 }
 
+/** `SM<hechizo>|<posición>`: mueve un hechizo a la posición 1 a 31 de la barra (sprint 16 T3). */
+export interface MoveSpellShortcutIntent {
+  type: "moveSpellShortcut";
+  spellId: number;
+  position: number;
+}
+/** `SR<posición>`: quita el hechizo de la posición 1 a 31. */
+export interface RemoveSpellShortcutIntent {
+  type: "removeSpellShortcut";
+  position: number;
+}
+/**
+ * `OrA<posición>;<guid decimal>`. `guid` es el del inventario (que `ASK` y `OAKO` mandan en hex y
+ * el protocolo ya convierte a número); `-1` a `-10` es un conjunto rápido.
+ */
+export interface SetItemShortcutIntent {
+  type: "setItemShortcut";
+  position: number;
+  guid: number;
+}
+/** `OrM<a>;<b>`: mueve un acceso de objeto entre posiciones distintas de 1 a 30. */
+export interface MoveItemShortcutIntent {
+  type: "moveItemShortcut";
+  from: number;
+  to: number;
+}
+/** `OrR<posición>` (1 a 30). */
+export interface RemoveItemShortcutIntent {
+  type: "removeItemShortcut";
+  position: number;
+}
+/** `PI<nombre>`: invita a un jugador al grupo (sprint 16 T3). */
+export interface PartyInviteIntent {
+  type: "partyInvite";
+  name: string;
+}
+
 export type Intent =
+  | MoveSpellShortcutIntent
+  | RemoveSpellShortcutIntent
+  | SetItemShortcutIntent
+  | MoveItemShortcutIntent
+  | RemoveItemShortcutIntent
+  | PartyInviteIntent
   | LoginIntent
   | SubmitNicknameIntent
   | SelectServerIntent

@@ -16,6 +16,17 @@ import { reduceMoveAction, reduceNoop } from "./movement/reducer";
 import { reduceAccount } from "./reducers/account";
 import { reduceCharacter, reduceRestrictions } from "./reducers/character";
 import {
+  reduceItemShortcutAdded,
+  reduceItemShortcutRemoved,
+  reducePods,
+  reduceRegenStart,
+  reduceRegenStop,
+  reduceSpellList,
+  reduceSpellMoved,
+  reduceSpellRemoved,
+  reduceStatsFull,
+} from "./reducers/hud";
+import {
   reduceMapData,
   reduceMapDataFull,
   reduceMapLoaded,
@@ -66,6 +77,24 @@ export function reduce(
       return reduceActorDirection(state, packet);
     case "move.action":
       return reduceMoveAction(state, packet, now);
+    case "stats.full":
+      return reduceStatsFull(state, packet, now);
+    case "stats.regenStart":
+      return reduceRegenStart(state, packet, now);
+    case "stats.regenStop":
+      return reduceRegenStop(state, packet, now);
+    case "inventory.pods":
+      return reducePods(state, packet);
+    case "spell.list":
+      return reduceSpellList(state, packet);
+    case "spell.moved":
+      return reduceSpellMoved(state, packet);
+    case "spell.removed":
+      return reduceSpellRemoved(state, packet);
+    case "item.shortcutAdded":
+      return reduceItemShortcutAdded(state, packet);
+    case "item.shortcutRemoved":
+      return reduceItemShortcutRemoved(state, packet);
     case "basic.noop":
       return reduceNoop(state);
     default:

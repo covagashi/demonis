@@ -282,3 +282,15 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   `--replay-speed=1000` se ve entera. Su generador fue un script de usar y tirar sobre
   `actors-showcase.jsonl` y `tools/bot/scripts/make-map-scenario.ts` (mapa 4, fondo 71 provisional).
 
+
+- **Sprint 16 T3: entradas de PNJ del menú contextual.** `buildActorMenu` deja todas las entradas de PNJ
+  (Hablar y las acciones de `N.d[plantilla].a`) deshabilitadas con «Disponible en el sprint 22», igual que
+  Intercambiar, Desafiar (sprint 18) y Ver ficha, Sentarse y Emotes (sprint 23): ninguna de esas intenciones
+  existe en `Intent`. Al añadirlas, cambiar la entrada correspondiente en `selectors/actorMenu.ts` para que
+  lleve su `intent` (`DC<idActor>` para Hablar) cuando `availableIntents` la contenga.
+- **Sprint 16 T3: `GTM` y `FightState.self`.** `selectDisplayedHp` y `selectApMp` leen `state.fight.self`
+  (`{ hp, hpMax, ap, mp }`) en pelea; aún no hay parser de `GTM`, así que el test cubre esa rama con un estado
+  construido. El sprint 17 debe rellenar `fight.self` desde `GTM`.
+- **Sprint 16 T3: `SLA` y `SLo-` sin parser.** `SL` también es prefijo de `SLA<id>,<hechizo>,<celda>,<enfriamiento>`
+  (enfriamientos en pelea, `SocketManager.java:3011,3028`) y de `SLo-` (`Player.java:2155`); hoy salen como
+  `malformed` por el despacho de prefijo más largo. Registrar `SLA` y `SLo` en el sprint 17.

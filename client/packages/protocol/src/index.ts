@@ -8,6 +8,7 @@ export {
   type DemonisOut,
   type GameLanguage,
   type GameOut,
+  type HudOut,
   type LoginOut,
   type MoveOut,
   type Out,
@@ -88,6 +89,19 @@ export type {
   ItemWire,
 } from "./packets/char";
 export type { GameHelloPacket, GamePacket } from "./packets/game";
+export type {
+  HudPacket,
+  InventoryPodsPacket,
+  ItemShortcut,
+  ItemShortcutAddedPacket,
+  ItemShortcutRemovedPacket,
+  SpellListEntry,
+  SpellListPacket,
+  SpellMovedPacket,
+  SpellRemovedPacket,
+  StatsRegenStartPacket,
+  StatsRegenStopPacket,
+} from "./packets/hud";
 export type {
   LoginBan,
   LoginErrorPacket,
