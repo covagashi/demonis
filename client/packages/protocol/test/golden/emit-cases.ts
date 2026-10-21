@@ -157,6 +157,42 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: (m) => out.basic.adminCommand(g(m, 1)),
     sample: "BABATP 8954 145",
   },
+  {
+    name: "out.move.request",
+    match: /^GA001(.*)$/,
+    build: (m) => out.move.request(g(m, 1)),
+    sample: "GA001dgSchj",
+  },
+  {
+    name: "out.move.ack",
+    match: /^GKK(-?\d+)$/,
+    build: (m) => out.move.ack(Number(g(m, 1))),
+    sample: "GKK3",
+  },
+  {
+    name: "out.move.cancel",
+    match: /^GKE(-?\d+)\|(\d+)$/,
+    build: (m) => out.move.cancel(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "GKE3|156",
+  },
+  {
+    name: "out.move.useObject",
+    match: /^GA500(-?\d+);(-?\d+)$/,
+    build: (m) => out.move.useObject(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "GA500297;44",
+  },
+  {
+    name: "out.demonis.cancelAutopilot",
+    match: /^YAC$/,
+    build: () => out.demonis.cancelAutopilot(),
+    sample: "YAC",
+  },
+  {
+    name: "out.demonis.attackGroup",
+    match: /^YAM\|(-?\d+)$/,
+    build: (m) => out.demonis.attackGroup(Number(g(m, 1))),
+    sample: "YAM|-3",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */

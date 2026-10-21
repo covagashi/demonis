@@ -106,8 +106,11 @@ exports[`account/create-ok.jsonl > matches snapshot 1`] = `
 exports[`actor/change.jsonl > matches snapshot 1`] = `
 [
   {
-    "kind": "unknown",
-    "raw": "GA;2;38;",
+    "actorId": 38,
+    "gaId": null,
+    "kind": "move.action",
+    "params": "",
+    "type": 2,
   },
   {
     "entries": [
@@ -693,8 +696,11 @@ exports[`actor/change.jsonl > matches snapshot 1`] = `
 exports[`actor/enter.jsonl > matches snapshot 1`] = `
 [
   {
-    "kind": "unknown",
-    "raw": "GA;2;38;",
+    "actorId": 38,
+    "gaId": null,
+    "kind": "move.action",
+    "params": "",
+    "type": 2,
   },
   {
     "entries": [

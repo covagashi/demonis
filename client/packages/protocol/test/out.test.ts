@@ -5,7 +5,13 @@ import { out } from "../src/emit/index";
 describe("out", () => {
   it("out is frozen per family", () => {
     expect(Object.isFrozen(out)).toBe(true);
-    expect(Object.keys(out).sort()).toEqual(["basic", "game", "login"]);
+    expect(Object.keys(out).sort()).toEqual([
+      "basic",
+      "demonis",
+      "game",
+      "login",
+      "move",
+    ]);
     expect(Object.isFrozen(out.login)).toBe(true);
     expect(Object.isFrozen(out.game)).toBe(true);
     expect(Object.isFrozen(out.basic)).toBe(true);
