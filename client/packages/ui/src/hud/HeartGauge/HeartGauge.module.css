@@ -1,0 +1,75 @@
+.heart {
+  position: relative;
+  width: calc(132 * var(--u));
+  height: calc(132 * var(--u));
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.disc {
+  fill: var(--c-wood-800);
+}
+
+.track {
+  fill: none;
+  stroke: var(--c-parch-400);
+  stroke-width: 9;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--c-hp-ring);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--t-med);
+}
+
+.stopLight {
+  stop-color: var(--c-hp-ring-light);
+}
+
+.stopDark {
+  stop-color: var(--c-hp-ring-dark);
+}
+
+.heartShape {
+  fill: url("#hud-heart-fill");
+  stroke: var(--c-hp-ring-stroke);
+  stroke-width: 3;
+}
+
+.shine {
+  fill: none;
+  stroke: var(--c-light-55);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--space-1);
+  font-weight: var(--fw-bold);
+  line-height: 1.05;
+  color: var(--c-white);
+  text-shadow: 0 var(--bw-2) 0 var(--c-hp-ring-shadow);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.value {
+  font-size: calc(22 * var(--u));
+}
+
+.max {
+  font-size: calc(15 * var(--u));
+  opacity: 0.9;
+}

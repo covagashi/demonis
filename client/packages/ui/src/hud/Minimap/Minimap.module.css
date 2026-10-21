@@ -1,0 +1,76 @@
+.minimap {
+  position: relative;
+  width: calc(186 * var(--u));
+  height: calc(129 * var(--u));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, calc(26 * var(--u)));
+  grid-template-rows: repeat(5, calc(25 * var(--u)));
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-parch-300);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: calc(8 * var(--u));
+}
+
+.cell {
+  position: relative;
+  background: transparent;
+  border: var(--bw-1) solid var(--c-line-soft);
+}
+
+.cell[data-exists] {
+  background: var(--c-parch-300);
+}
+
+.cell[data-current] {
+  background: var(--c-accent);
+  box-shadow: inset 0 0 0 var(--bw-2) var(--c-light-55);
+}
+
+/* Héroe conectado en la misma superárea: un punto. */
+.cell[data-marker="hero"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(7 * var(--u)) calc(8 * var(--u));
+  background: var(--c-info);
+  border: var(--bw-1) solid var(--c-white);
+  border-radius: var(--radius-pill);
+}
+
+/* Bandera del enlace de posición o de la brújula (`IC`): asta y paño rojo. */
+.cell[data-marker="flag"]::after {
+  content: "";
+  position: absolute;
+  left: calc(8 * var(--u));
+  top: calc(3 * var(--u));
+  width: calc(3 * var(--u));
+  height: calc(16 * var(--u));
+  background: var(--c-wood-600);
+}
+
+.cell[data-marker="flag"]::before {
+  content: "";
+  position: absolute;
+  left: calc(11 * var(--u));
+  top: calc(3 * var(--u));
+  border-left: calc(10 * var(--u)) solid var(--c-danger);
+  border-top: calc(5 * var(--u)) solid transparent;
+  border-bottom: calc(5 * var(--u)) solid transparent;
+}
+
+.coords {
+  position: absolute;
+  right: calc(4 * var(--u));
+  bottom: calc(4 * var(--u));
+  padding: calc(2 * var(--u)) calc(7 * var(--u));
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  background: var(--c-wood-950-80);
+  border-radius: var(--radius-m);
+  pointer-events: none;
+}

@@ -59,6 +59,31 @@ export {
   WindowManager,
 } from "./components/Window";
 export { formatNumber } from "./format";
+export type {
+  BannerProps,
+  HeartGaugeProps,
+  MapInfoProps,
+  MenuButtonsProps,
+  MenuPanel,
+  MinimapProps,
+  PanelId,
+  QuickBarIntent,
+  QuickBarItemInfo,
+  QuickBarProps,
+  QuickBarSpellInfo,
+} from "./hud";
+export {
+  Banner,
+  HeartGauge,
+  MapInfo,
+  MENU_PANELS,
+  MenuButtons,
+  Minimap,
+  QUICK_BAR_PENDING_MS,
+  QUICK_ITEM_DRAG_TYPE,
+  QuickBar,
+  SPELL_DRAG_TYPE,
+} from "./hud";
 export type { I18nKey, I18nParams } from "./i18n";
 export { t } from "./i18n";
 export {

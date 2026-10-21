@@ -1,0 +1,410 @@
+import type {
+  Intent,
+  IntentResult,
+  QuickBarSlot,
+  QuickBarTab,
+} from "@dc/game-core";
+import {
+  type DragEvent,
+  type ReactElement,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { ITEM_DRAG_TYPE } from "../../components/ItemSlot";
+import { Tooltip } from "../../components/Tooltip";
+import { formatNumber } from "../../format";
+import { t } from "../../i18n";
+import { HudTip } from "../HudTip";
+import styles from "./QuickBar.module.css";
+
+/** Plazo para que el servidor confirme (`SM`/`OrA`/`OrR`) antes de revertir el hueco pendiente. */
+export const QUICK_BAR_PENDING_MS = 3000;
+
+/** Hechizo arrastrado (desde un hueco o desde el libro): el dato es el id del hechizo. */
+export const SPELL_DRAG_TYPE = "application/x-dc-spell";
+/** Acceso de objeto arrastrado de un hueco a otro: el dato es la posición de origen. */
+export const QUICK_ITEM_DRAG_TYPE = "application/x-dc-quick-item";
+
+export interface QuickBarSpellInfo {
+  name: string;
+  /** URL del icono (`@dc/assets-runtime`); si falta o falla, iniciales del nombre. */
+  icon?: string | null;
+}
+
+export interface QuickBarItemInfo {
+  name: string;
+  icon?: string | null;
+  quantity?: number;
+}
+
+/** Intenciones que la barra emite (las de T3). */
+export type QuickBarIntent = Extract<
+  Intent,
+  {
+    type:
+      | "moveSpellShortcut"
+      | "removeSpellShortcut"
+      | "setItemShortcut"
+      | "moveItemShortcut"
+      | "removeItemShortcut";
+  }
+>;
+
+export interface QuickBarProps {
+  tab: QuickBarTab;
+  page: 1 | 2;
+  /** Resultado de `selectQuickBar(state, tab, page)`: 20 huecos. */
+  slots: readonly QuickBarSlot[];
+  onTabChange: (tab: QuickBarTab) => void;
+  onPageChange: (page: 1 | 2) => void;
+  /** Recibe cada intención de arrastrar y soltar; si devuelve `ok: false` no hay estado pendiente. */
+  onIntent: (intent: QuickBarIntent) => IntentResult | undefined;
+  /** Clic en un hueco de hechizo (lo usará el combate del sprint 18). */
+  onSpellActivate?: (spellId: number) => void;
+  spellInfo?: (spellId: number) => QuickBarSpellInfo | undefined;
+  itemInfo?: (templateId: number) => QuickBarItemInfo | undefined;
+  /** Posiciones de la pestaña activa que se pintan pendientes desde fuera (historias). */
+  forcePending?: readonly number[];
+  className?: string;
+}
+
+const signature = (slot: QuickBarSlot | undefined): string =>
+  JSON.stringify(slot?.content ?? null);
+
+function initials(name: string): string {
+  const words = name.split(/\s+/).filter((w) => w !== "");
+  const letters = words.slice(0, 2).map((w) => Array.from(w)[0] ?? "");
+  return letters.join("").toUpperCase();
+}
+
+function hasType(event: DragEvent, type: string): boolean {
+  return Array.from(event.dataTransfer.types).includes(type);
+}
+
+function SlotIcon({
+  icon,
+  name,
+}: {
+  icon?: string | null | undefined;
+  name: string;
+}): ReactElement {
+  const [failed, setFailed] = useState(false);
+  if (icon === undefined || icon === null || failed) {
+    return <span className={styles.initials}>{initials(name)}</span>;
+  }
+  return (
+    <img
+      className={styles.icon}
+      src={icon}
+      alt=""
+      draggable={false}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+/**
+ * Barra de accesos rápidos del banner (sprint 16, T4): 2 filas por 10 huecos, páginas, pestañas
+ * «Hechizos» y «Objetos», arrastrar y soltar con estado pendiente que revierte a los 3 s.
+ */
+export function QuickBar({
+  tab,
+  page,
+  slots,
+  onTabChange,
+  onPageChange,
+  onIntent,
+  onSpellActivate,
+  spellInfo,
+  itemInfo,
+  forcePending = [],
+  className,
+}: QuickBarProps): ReactElement {
+  const barRef = useRef<HTMLDivElement>(null);
+  // Huecos a la espera de confirmación: clave `<pestaña>:<posición>` y firma del contenido al soltar.
+  const [pending, setPending] = useState<ReadonlyMap<string, string>>(
+    new Map(),
+  );
+  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  const keyOf = (position: number): string => `${tab}:${position}`;
+
+  const clearPending = (key: string): void => {
+    const timer = timers.current.get(key);
+    if (timer !== undefined) clearTimeout(timer);
+    timers.current.delete(key);
+    setPending((prev) => {
+      if (!prev.has(key)) return prev;
+      const next = new Map(prev);
+      next.delete(key);
+      return next;
+    });
+  };
+
+  // La confirmación del servidor cambia el contenido del hueco: deja de estar pendiente.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: clearPending solo usa refs y el setter
+  useEffect(() => {
+    for (const [key, sig] of pending) {
+      const [slotTab, position] = key.split(":");
+      if (slotTab !== tab) continue;
+      const slot = slots.find((s) => s.position === Number(position));
+      if (signature(slot) !== sig) clearPending(key);
+    }
+  }, [slots, pending, tab]);
+
+  useEffect(() => {
+    const live = timers.current;
+    return () => {
+      for (const timer of live.values()) clearTimeout(timer);
+      live.clear();
+    };
+  }, []);
+
+  const emit = (intent: QuickBarIntent, target: number): void => {
+    const result = onIntent(intent);
+    if (result !== undefined && !result.ok) return;
+    const key = keyOf(target);
+    const sig = signature(slots.find((s) => s.position === target));
+    const old = timers.current.get(key);
+    if (old !== undefined) clearTimeout(old);
+    setPending((prev) => new Map(prev).set(key, sig));
+    timers.current.set(
+      key,
+      setTimeout(() => clearPending(key), QUICK_BAR_PENDING_MS),
+    );
+  };
+
+  const onDropSlot = (event: DragEvent, position: number): void => {
+    const data = event.dataTransfer;
+    if (tab === "spells") {
+      if (!hasType(event, SPELL_DRAG_TYPE)) return;
+      const spellId = Number(data.getData(SPELL_DRAG_TYPE));
+      if (!Number.isSafeInteger(spellId)) return;
+      event.preventDefault();
+      emit({ type: "moveSpellShortcut", spellId, position }, position);
+      return;
+    }
+    if (hasType(event, QUICK_ITEM_DRAG_TYPE)) {
+      const from = Number(data.getData(QUICK_ITEM_DRAG_TYPE));
+      if (!Number.isSafeInteger(from) || from === position) return;
+      event.preventDefault();
+      emit({ type: "moveItemShortcut", from, to: position }, position);
+      return;
+    }
+    if (hasType(event, ITEM_DRAG_TYPE)) {
+      // El inventario (`ASK`, `OAKO`) trae el guid en hex; `setItemShortcut` lo quiere numérico.
+      const guid = Number.parseInt(data.getData(ITEM_DRAG_TYPE), 16);
+      if (!Number.isSafeInteger(guid) || guid <= 0) return;
+      event.preventDefault();
+      emit({ type: "setItemShortcut", position, guid }, position);
+    }
+  };
+
+  /** Soltar fuera de la barra quita el acceso (el aviso del navegador de «sin destino» es `none`). */
+  const onDragEndSlot = (event: DragEvent, slot: QuickBarSlot): void => {
+    if (event.dataTransfer.dropEffect !== "none") return;
+    // Esc cancela con `none` y sin coordenadas: solo cuenta un suelta real fuera de la barra.
+    if (event.clientX === 0 && event.clientY === 0) return;
+    const rect = barRef.current?.getBoundingClientRect();
+    if (
+      rect !== undefined &&
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom
+    ) {
+      return;
+    }
+    const content = slot.content;
+    if (content === null) return;
+    if (content.kind === "spell") {
+      emit(
+        { type: "removeSpellShortcut", position: slot.position },
+        slot.position,
+      );
+    } else {
+      emit(
+        { type: "removeItemShortcut", position: slot.position },
+        slot.position,
+      );
+    }
+  };
+
+  const renderSlot = (slot: QuickBarSlot): ReactElement => {
+    const { position, content } = slot;
+    if (!slot.enabled) {
+      return (
+        <div key={position} className={styles.hidden} aria-hidden="true" />
+      );
+    }
+    const isPending =
+      pending.has(keyOf(position)) || forcePending.includes(position);
+    const common = {
+      type: "button" as const,
+      className: styles.slot,
+      "data-pending": isPending || undefined,
+      "data-position": position,
+      onDragOver: (event: DragEvent) => {
+        const accepts =
+          tab === "spells"
+            ? hasType(event, SPELL_DRAG_TYPE)
+            : hasType(event, QUICK_ITEM_DRAG_TYPE) ||
+              hasType(event, ITEM_DRAG_TYPE);
+        if (!accepts) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+        event.currentTarget.setAttribute("data-over", "true");
+      },
+      onDragLeave: (event: DragEvent) =>
+        event.currentTarget.removeAttribute("data-over"),
+      onDrop: (event: DragEvent) => {
+        event.currentTarget.removeAttribute("data-over");
+        onDropSlot(event, position);
+      },
+    };
+    if (content === null) {
+      return (
+        <button
+          key={position}
+          {...common}
+          data-empty="true"
+          aria-label={t("hud.quickBar.emptySlot", { position })}
+        />
+      );
+    }
+    if (content.kind === "spell") {
+      const info = spellInfo?.(content.spellId);
+      const name = info?.name ?? `#${content.spellId}`;
+      return (
+        <Tooltip
+          key={position}
+          content={
+            <HudTip
+              title={name}
+              detail={t("hud.quickBar.spell", { name, level: content.level })}
+            />
+          }
+        >
+          <button
+            {...common}
+            aria-label={name}
+            data-kind="spell"
+            draggable
+            onClick={() => onSpellActivate?.(content.spellId)}
+            onDragStart={(event) => {
+              event.dataTransfer.setData(
+                SPELL_DRAG_TYPE,
+                String(content.spellId),
+              );
+              event.dataTransfer.effectAllowed = "move";
+            }}
+            onDragEnd={(event) => onDragEndSlot(event, slot)}
+          >
+            <SlotIcon icon={info?.icon} name={name} />
+            <span className={styles.level}>{content.level}</span>
+          </button>
+        </Tooltip>
+      );
+    }
+    const quickSet = content.kind === "quickSet";
+    const info =
+      content.kind === "item" ? itemInfo?.(content.templateId) : undefined;
+    const name = quickSet
+      ? t("hud.quickBar.quickSet", { index: content.index })
+      : (info?.name ?? `#${content.templateId}`);
+    const quantity = info?.quantity;
+    return (
+      <Tooltip key={position} content={<HudTip title={name} />}>
+        <button
+          {...common}
+          aria-label={name}
+          data-kind={quickSet ? "quickSet" : "item"}
+          draggable
+          onDragStart={(event) => {
+            event.dataTransfer.setData(QUICK_ITEM_DRAG_TYPE, String(position));
+            event.dataTransfer.effectAllowed = "move";
+          }}
+          onDragEnd={(event) => onDragEndSlot(event, slot)}
+        >
+          <SlotIcon
+            icon={info?.icon}
+            name={quickSet ? t("hud.quickBar.quickSetTag") : name}
+          />
+          {quickSet && (
+            <span className={styles.quantity}>
+              {t("hud.quickBar.quickSetTag")}
+            </span>
+          )}
+          {!quickSet && quantity !== undefined && quantity > 1 && (
+            <span className={styles.quantity}>{formatNumber(quantity)}</span>
+          )}
+        </button>
+      </Tooltip>
+    );
+  };
+
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario
+    <div
+      ref={barRef}
+      className={[styles.bar, className].filter(Boolean).join(" ")}
+      role="group"
+      aria-label={t("hud.quickBar")}
+    >
+      <div className={styles.pages}>
+        <button
+          type="button"
+          className={styles.pageButton}
+          aria-label={t("hud.quickBar.pagePrev")}
+          aria-disabled={page === 1 || undefined}
+          onClick={() => {
+            if (page === 2) onPageChange(1);
+          }}
+        >
+          ▲
+        </button>
+        <span
+          className={styles.pageNumber}
+          title={t("hud.quickBar.page", { page })}
+        >
+          {page}
+        </span>
+        <button
+          type="button"
+          className={styles.pageButton}
+          aria-label={t("hud.quickBar.pageNext")}
+          aria-disabled={page === 2 || undefined}
+          onClick={() => {
+            if (page === 1) onPageChange(2);
+          }}
+        >
+          ▼
+        </button>
+      </div>
+      <div className={styles.slots}>{slots.map(renderSlot)}</div>
+      {/* biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario */}
+      <div
+        className={styles.tabs}
+        role="group"
+        aria-label={t("hud.quickBar.tabs")}
+      >
+        <button
+          type="button"
+          className={styles.tab}
+          aria-pressed={tab === "spells"}
+          onClick={() => onTabChange("spells")}
+        >
+          {t("hud.quickBar.tabSpells")}
+        </button>
+        <button
+          type="button"
+          className={styles.tab}
+          aria-pressed={tab === "items"}
+          onClick={() => onTabChange("items")}
+        >
+          {t("hud.quickBar.tabItems")}
+        </button>
+      </div>
+    </div>
+  );
+}
