@@ -192,8 +192,32 @@ export type ExchangeState = Readonly<Record<string, unknown>>;
 export type DialogState = Readonly<Record<string, unknown>>;
 /** Funciones propias de Demonis (`YH*`, `ZHA`...); lo detalla el sprint 19. */
 export type DemonisState = Readonly<Record<string, unknown>>;
-/** `GA` en curso y acuses pendientes; lo detalla el sprint 14. */
-export type PendingState = Readonly<Record<string, unknown>>;
+/**
+ * Movimiento propio visto desde la sesión (sprint 14, C4). `transmitting` = `GA001` enviado y sin
+ * difusión todavía; `moving` = difusión recibida (también la del Autopilot) y sin `GKK`/`GKE`.
+ */
+export interface OwnMoveState {
+  status: "idle" | "transmitting" | "moving";
+  gaId: number | null;
+  transmittedAt: number | null;
+  lastRequestAt: number | null;
+  lastResult: "ok" | "rejected" | "refused" | "timeout" | null;
+}
+/** `GKK` que la sesión debe enviar al vencer `dueAt` (reloj de la sesión). */
+export interface PendingAck {
+  gaId: number;
+  dueAt: number;
+  kind: "move" | "action";
+}
+/**
+ * `GA` en curso y acuses pendientes (sprint 14). `awaitingBn` cuenta los `BN` que contestarán a
+ * los `GKK`/`GKE` ya enviados: un `BN` sin acuse pendiente mientras se transmite es un rechazo.
+ */
+export interface PendingState {
+  move: OwnMoveState;
+  acks: readonly PendingAck[];
+  awaitingBn: number;
+}
 
 export type { Actor };
 

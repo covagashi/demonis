@@ -12,6 +12,7 @@ import {
   reduceActorDirection,
   reduceActorList,
 } from "./actors/reducer";
+import { reduceMoveAction, reduceNoop } from "./movement/reducer";
 import { reduceAccount } from "./reducers/account";
 import { reduceCharacter, reduceRestrictions } from "./reducers/character";
 import {
@@ -25,7 +26,7 @@ import type { SessionState } from "./state/types";
 export function reduce(
   state: SessionState,
   packet: ServerPacket,
-  _now: number,
+  now: number,
 ): SessionState {
   switch (packet.kind) {
     case "login.queue":
@@ -63,6 +64,10 @@ export function reduce(
       return reduceActorList(state, packet);
     case "actor.direction":
       return reduceActorDirection(state, packet);
+    case "move.action":
+      return reduceMoveAction(state, packet, now);
+    case "basic.noop":
+      return reduceNoop(state);
     default:
       return state;
   }

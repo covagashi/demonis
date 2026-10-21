@@ -5,10 +5,12 @@ export { createActorLang } from "./actors/lang";
 export { selectActorFollowers, selectActorLook } from "./actors/look";
 export { clearActorsOnNewMap, NO_ACTORS } from "./actors/reducer";
 export {
+  type ActorAnim,
   type ActorKind,
   type ActorLabel,
   type ActorLang,
   type ActorLook,
+  type ActorMovement,
   type FollowerLook,
   LABEL_COLOR_CHARACTER,
   LABEL_COLOR_OTHER,
@@ -49,6 +51,7 @@ export {
   type IntentOutcome,
   type IntentResult,
   type LoginIntent,
+  type MoveToIntent,
   type RequestMapIntent,
   type RequestRandomNameIntent,
   type SelectCharacterIntent,
@@ -57,6 +60,14 @@ export {
 } from "./intents/index";
 export { EMPTY_LANG, type LangData } from "./lang/types";
 export { type BuildMapResult, buildMapState } from "./map/mapState";
+export { type LocalEvent, reduceLocal } from "./movement/local";
+export { MOVE_TRANSMIT_TIMEOUT_MS } from "./movement/reducer";
+export {
+  createMoveScheduler,
+  type MoveScheduler,
+  type MoveSchedulerOptions,
+} from "./movement/scheduler";
+export { selectOwnLogicalCell } from "./movement/selectors";
 export { reduce } from "./reduce";
 export {
   type CharacterNameFailure,
@@ -105,7 +116,9 @@ export type {
   MapGridData,
   MapHeader,
   MapState,
+  OwnMoveState,
   PartyState,
+  PendingAck,
   PendingState,
   Phase,
   ServerEntry,

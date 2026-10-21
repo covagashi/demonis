@@ -52,6 +52,12 @@ export interface RequestMapIntent {
   type: "requestMap";
 }
 
+/** Clic en una celda fuera de pelea (sprint 14, `intents/move.ts`). */
+export interface MoveToIntent {
+  type: "moveTo";
+  cell: number;
+}
+
 export type Intent =
   | LoginIntent
   | SubmitNicknameIntent
@@ -62,7 +68,8 @@ export type Intent =
   | RequestRandomNameIntent
   | AdminCommandIntent
   | RequestMapIntent
-  | DisconnectIntent;
+  | DisconnectIntent
+  | MoveToIntent;
 
 export type IntentFailure =
   | "phase"
@@ -71,8 +78,19 @@ export type IntentFailure =
   | "dead"
   | "limit"
   | "notGm"
-  | "unavailable";
-export type IntentResult = { ok: true } | { ok: false; reason: IntentFailure };
+  | "unavailable"
+  // Sprint 14 (movimiento)
+  | "fight"
+  | "noMap"
+  | "busyMapChange"
+  | "busy"
+  | "unwalkable"
+  | "noPath"
+  | "tooFast";
+/** `moved: false` = el clic cuenta como hecho pero no hubo nada que mover (camino vacío). */
+export type IntentResult =
+  | { ok: true; moved?: boolean }
+  | { ok: false; reason: IntentFailure };
 
 export interface IntentOutcome {
   result: IntentResult;

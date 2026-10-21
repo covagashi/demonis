@@ -46,6 +46,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     "needsNickname": false,
     "nickname": "Dctest1",
     "queuePosition": null,
+    "randomName": null,
     "secretQuestion": "DELETE?",
     "selectedServerId": 2,
     "serverCharacters": [
@@ -71,10 +72,12 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       38,
       {
         "addedSeq": 1,
+        "anim": null,
         "cell": 314,
         "dir": 1,
         "id": 38,
         "kind": "player",
+        "movement": null,
         "wire": {
           "accessories": [
             null,
@@ -130,10 +133,12 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       -1,
       {
         "addedSeq": 2,
+        "anim": null,
         "cell": 364,
         "dir": 1,
         "id": -1,
         "kind": "npc",
+        "movement": null,
         "wire": {
           "accessories": [
             null,
@@ -10347,7 +10352,17 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     "width": 15,
   },
   "party": null,
-  "pending": {},
+  "pending": {
+    "acks": [],
+    "awaitingBn": 0,
+    "move": {
+      "gaId": null,
+      "lastRequestAt": null,
+      "lastResult": null,
+      "status": "idle",
+      "transmittedAt": null,
+    },
+  },
   "phase": "world",
   "sessionId": "h1",
   "spells": {

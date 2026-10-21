@@ -7,7 +7,8 @@
  * Todo en píxeles de Flash y milisegundos. Sin DOM ni reloj: el llamador pasa `t`.
  */
 
-import type { ActorKind } from "../actors/types";
+import type { ActorType as ActorKind } from "@dc/protocol";
+
 import { HALF_LEVEL_H } from "./constants";
 import { directionFromPixels } from "./directions";
 import { cellToScreen, type Point, rootY } from "./grid";

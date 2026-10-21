@@ -123,7 +123,17 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "objectInteractive": [],
   },
   "party": null,
-  "pending": {},
+  "pending": {
+    "acks": [],
+    "awaitingBn": 0,
+    "move": {
+      "gaId": null,
+      "lastRequestAt": null,
+      "lastResult": null,
+      "status": "idle",
+      "transmittedAt": null,
+    },
+  },
   "phase": "world",
   "sessionId": "h1",
   "spells": {

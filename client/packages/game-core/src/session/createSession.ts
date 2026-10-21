@@ -24,6 +24,8 @@ import { DEFAULT_PARSE_CONTEXT, out, parseServer } from "@dc/protocol";
 import type { Clock } from "../clock";
 import { handleIntent, type Intent, type IntentResult } from "../intents/index";
 import type { LangData } from "../lang/types";
+import { type LocalEvent, reduceLocal } from "../movement/local";
+import { createMoveScheduler } from "../movement/scheduler";
 import { reduce } from "../reduce";
 import { createInitialState } from "../state/initial";
 import type { LoginErrorInfo, SessionState } from "../state/types";
@@ -142,7 +144,29 @@ export function createSession(opts: CreateSessionOptions): Session {
     }
   }
 
+  // Acuses `GKK` y espera de 5 s de `transmitting` (sprint 14): con el reloj de la sesión, sin
+  // depender de ningún renderer ni de que la sesión sea la activa.
+  const scheduler = createMoveScheduler({
+    clock,
+    send: (line) => transport.send(id, line),
+    apply: applyLocal,
+  });
+
+  function applyLocal(ev: LocalEvent): void {
+    if (disposed) return;
+    state = reduceLocal(state, ev, clock.now());
+    if (processing) return;
+    processing = true;
+    try {
+      notify();
+      pump();
+    } finally {
+      processing = false;
+    }
+  }
+
   function notify(): void {
+    scheduler.sync(state);
     while (notified !== state) {
       notified = state;
       for (const listener of [...listeners]) {
@@ -290,7 +314,13 @@ export function createSession(opts: CreateSessionOptions): Session {
 
   function applyIntent(intent: Intent): IntentResult {
     const outcome = handleIntent(state, intent, clock.now());
-    if (!outcome.result.ok) return outcome.result;
+    if (!outcome.result.ok) {
+      // Un rechazo normal deja `state` igual y sin efectos; el clic de movimiento que se detiene
+      // ya envió `GKE` y `YAC` y los aplica igualmente.
+      state = outcome.state;
+      runEffects(outcome.effects);
+      return outcome.result;
+    }
     if (intent.type === "login") {
       credentials = { account: intent.account, password: intent.password };
       // Lo que aún llegue del enlace anterior (su `closed` por IPC, líneas en vuelo) se descarta.
@@ -363,6 +393,7 @@ export function createSession(opts: CreateSessionOptions): Session {
     dispose() {
       if (disposed) return;
       disposed = true;
+      scheduler.dispose();
       offLine();
       offStatus();
       queue.length = 0;

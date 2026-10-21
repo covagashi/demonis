@@ -27,7 +27,17 @@ export function createInitialState(sessionId: SessionId): SessionState {
     exchange: null,
     dialog: null,
     demonis: {},
-    pending: {},
+    pending: {
+      move: {
+        status: "idle",
+        gaId: null,
+        transmittedAt: null,
+        lastRequestAt: null,
+        lastResult: null,
+      },
+      acks: [],
+      awaitingBn: 0,
+    },
   };
 }
 

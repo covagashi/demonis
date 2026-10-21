@@ -370,6 +370,37 @@ selectWorldModel(state, lang?)   // lang opcional: sin él, actors vacío
   los conserva (`Game.as:543-557`).
 - `ActorLang.text` sustituye `%1`, `%2`... (`DofusTranslator.getText`), no `#1`.
 
+### Ampliaciones (sprint 14)
+
+Añaden, no cambian. Código en `packages/game-core/src/{movement,intents/move.ts}`; paquetes en
+`packages/protocol/src/{packets/move.ts,emit/move.ts,emit/demonis.ts}`.
+
+```ts
+// C3: kind "move.action" = { gaId: number | null; type: number; actorId: number | null; params: string }  (prefijo GA)
+// out.move.{request(path), ack(gaId), cancel(gaId, cell), useObject(cell, skill)};  out.demonis.{cancelAutopilot(), attackGroup(groupId)}
+// C4 (T3):
+export interface ActorMovement { gaId: number | null; cells: readonly number[]; startedAt: number; mode: MoveMode; mounted: boolean; timeline: MoveTimeline }
+export interface ActorAnim { name: string; loop: boolean; until: number | null }
+// Actor gana: movement: ActorMovement | null; anim: ActorAnim | null
+export interface OwnMoveState { status: "idle" | "transmitting" | "moving"; gaId: number | null; transmittedAt: number | null; lastRequestAt: number | null; lastResult: "ok" | "rejected" | "refused" | "timeout" | null }
+export interface PendingAck { gaId: number; dueAt: number; kind: "move" | "action" }
+export interface PendingState { move: OwnMoveState; acks: readonly PendingAck[]; awaitingBn: number }
+export type LocalEvent = { type: "move.requested"; at: number } | { type: "move.cancelled"; gaId: number; cell: number } | { type: "ack.sent"; gaId: number } | { type: "move.timeout" };
+export function reduceLocal(state: SessionState, ev: LocalEvent, now: number): SessionState;   // puro
+export function createMoveScheduler(opts: { clock: Clock; send(line: string): void; apply(ev: LocalEvent): void }): MoveScheduler;  // { sync(state), dispose() }
+export function selectOwnLogicalCell(state: SessionState, now: number): number | null;
+// Intent { type: "moveTo"; cell } ; IntentResult = { ok: true; moved?: boolean } | { ok: false; reason }
+// IntentFailure gana "fight" | "noMap" | "busyMapChange" | "busy" | "unwalkable" | "noPath" | "tooFast"
+```
+
+- `reduce` enruta `move.action` y `basic.noop`. El `GKK` lo envía el planificador de la sesión
+  (`createSession` lo engancha en `notify()`) con el `Clock` de la sesión, no el renderer: los héroes
+  en segundo plano cierran sus movimientos. 5 s en `transmitting` disparan `move.timeout`.
+- `Session.do` aplica estado y efectos también cuando la intención devuelve `ok: false` (el clic
+  `tooFast` o `unwalkable` ya envió `GKE` y `YAC`); en los rechazos de siempre el estado no cambia
+  y no hay efectos.
+- `PendingState` pasa de tipo provisional a esta forma; `createInitialState` lo inicializa.
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -780,6 +811,8 @@ export interface ActorAnimEvent { actorId: number; anim: string; type: "end" | "
 | 20-oct-2026 | C8 | `SessionSource { subscribe, activeState, active }`, `SessionProvider`, `useActiveSession(selector)` (selector con valor estable) y `useActiveSessionDo()`; `useUiScale`, `startUiScale`, `setUiScale` y `t(key, params)` exportados por `@dc/ui`; el registro de `apps/desktop` gana `active()`. `useSession(sessionId, selector)` queda para el sprint 19 (varias sesiones) | 15 T1, T6 |
 | 20-oct-2026 | C7 | `mountActorPreview(parent, look, { sprites, dir?, fill?, createApp?, warn? }): { update, setDirection, destroy, ready, placeholder }` en `@dc/world` (`preview/actorPreview.ts`), con `PreviewApp` inyectable para los tests; `setDirection`, `ready` y `placeholder` amplían la firma del sprint | 15 T7 |
 | 20-oct-2026 | C4 | `classGfx(classId, sex)`, `classOfGfx(gfx)`, `CLASS_IDS`, `creationLook(classId, sex, colors)` y `characterLook(item, actorLang)` (`data/classLook.ts`); `reduce` enruta `account.randomName` (faltaba en T5) | 15 T7 |
+| 21-oct-2026 | C3 | Kind `move.action` (`GA`), emisores `out.move.{request,ack,cancel,useObject}` y `out.demonis.{cancelAutopilot,attackGroup}` | 14 T1 |
+| 21-oct-2026 | C4 | `ActorMovement`, `ActorAnim`, `Actor.movement`/`anim`, `OwnMoveState`, `PendingAck`, `PendingState` con forma (`move`, `acks`, `awaitingBn`), `LocalEvent`/`reduceLocal` (nombres de evento del contrato), `createMoveScheduler`, `selectOwnLogicalCell`, intención `moveTo`, `IntentResult.moved` y razones `fight`, `noMap`, `busyMapChange`, `busy`, `unwalkable`, `noPath`, `tooFast`; `Session.do` aplica estado y efectos de un rechazo (provisional del orquestador) | 14 T3 |
 
 ## C9. Fixtures
 

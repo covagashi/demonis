@@ -40,6 +40,8 @@ function wrap(wire: ActorWire): Actor {
     kind: wire.type,
     wire,
     addedSeq: 1,
+    movement: null,
+    anim: null,
   };
 }
 

@@ -11,6 +11,8 @@
 
 import type { ActorType, ActorWire } from "@dc/protocol";
 
+import type { MoveMode, MoveTimeline } from "../rules/movement";
+
 /** Tipo de actor: el `type` de su `ActorWire`. */
 export type ActorKind = ActorType;
 
@@ -33,6 +35,31 @@ export interface Actor {
   kind: ActorKind;
   wire: ActorWire;
   addedSeq: number;
+  /** Movimiento en curso o el último terminado (sprint 14); `null` si nunca se movió. */
+  movement: ActorMovement | null;
+  /** Animación forzada por una acción (`GA...;501`, sprint 14); `null` = ninguna. */
+  anim: ActorAnim | null;
+}
+
+/**
+ * Movimiento difundido por el servidor (`GA<gaId>;1;...`). `cells` es el camino completo con la
+ * celda de origen; `startedAt` el `now` de la sesión al recibirlo; `timeline` en ms desde
+ * `startedAt` (`rules/movement.ts`). `gaId` es `null` si el `GA` no traía id.
+ */
+export interface ActorMovement {
+  gaId: number | null;
+  cells: readonly number[];
+  startedAt: number;
+  mode: MoveMode;
+  mounted: boolean;
+  timeline: MoveTimeline;
+}
+
+/** Animación pedida por una acción (`until` en ms de la sesión; `null` = sin fin). */
+export interface ActorAnim {
+  name: string;
+  loop: boolean;
+  until: number | null;
 }
 
 /** Color `0xRRGGBB`, o `null` = conservar el color original del clip (textura sin tinte). */

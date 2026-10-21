@@ -17,6 +17,7 @@ import {
   selectServerIntent,
   submitNicknameIntent,
 } from "./login";
+import { moveToIntent } from "./move";
 import type { Intent, IntentOutcome } from "./types";
 
 export type {
@@ -29,6 +30,7 @@ export type {
   IntentOutcome,
   IntentResult,
   LoginIntent,
+  MoveToIntent,
   RequestMapIntent,
   RequestRandomNameIntent,
   SelectCharacterIntent,
@@ -62,6 +64,8 @@ export function handleIntent(
       return requestMapIntent(state, intent, now);
     case "disconnect":
       return disconnectIntent(state, intent, now);
+    case "moveTo":
+      return moveToIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {

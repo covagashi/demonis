@@ -51,6 +51,8 @@ export function reduceActorList(
       kind: wire.type,
       wire,
       addedSeq: seq + 1,
+      movement: null,
+      anim: null,
     });
     // Llega el personaje local: los actores que esperaban su celda la reciben.
     if (wire.id === ownId && cell !== -1) {
