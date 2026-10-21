@@ -8,7 +8,11 @@ import {
   convertMonster,
   parseXml,
 } from "../../src/data/demonis-xml-convert";
-import { parseVersions, resolveLangSwf } from "../../src/data/lang";
+import {
+  fillMissing,
+  parseVersions,
+  resolveLangSwf,
+} from "../../src/data/lang";
 import {
   buildMapRecord,
   classifyMapData,
@@ -30,6 +34,38 @@ describe("data: lang versions", () => {
     ]);
     expect(() => parseVersions("&f=items,es,x|", "es")).toThrow(/inválida/);
     expect(() => parseVersions("&f=items,e s,1|", "es")).toThrow(/inválida/);
+  });
+
+  it("fillMissing: adds the keys only French has, recursively, and counts them", () => {
+    // Decisión del usuario (21-oct-2026): el contenido que solo trae el lang francés de Demonis
+    // entra en francés en el español; se traduce con Haiku en el sprint 32.
+    const es = {
+      S: { "1": { n: "Golpe" }, "2": { n: "Flecha" } },
+      VERSION: 1147,
+    };
+    const fr = {
+      S: {
+        "1": { n: "Coup", d: "desc" },
+        "2": { n: "Flèche" },
+        "3": { n: "Nouveau" },
+      },
+      X: [1, 2],
+    };
+    const n = fillMissing(es, fr);
+    expect(es).toEqual({
+      S: {
+        "1": { n: "Golpe", d: "desc" },
+        "2": { n: "Flecha" },
+        "3": { n: "Nouveau" },
+      },
+      VERSION: 1147,
+      X: [1, 2],
+    });
+    expect(n).toBe(3);
+    // Las listas y los valores que ya existen en español no se tocan.
+    const a = { L: [1] };
+    expect(fillMissing(a, { L: [1, 2, 3] })).toBe(0);
+    expect(a).toEqual({ L: [1] });
   });
 
   it("resolveLangSwf: prefers the newest file of the wanted language", () => {

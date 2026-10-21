@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import type { PipelinePaths } from "../config";
 import { ensureDir } from "../util/fs";
-import { sha1File } from "../util/hash";
+import { sha1, sha1File } from "../util/hash";
 import { stableStringify } from "../util/json";
 import { runPool } from "../util/pool";
 import { StageCache, writeDataSummary, writeSources } from "./common";
@@ -16,6 +16,8 @@ const WORKER = fileURLToPath(new URL("./lang-worker.ts", import.meta.url));
 export const DEFAULT_LANGS = ["es", "fr"] as const;
 
 export interface LangFamilyEntry {
+  /** Claves que no trae el idioma y se copiaron del francés (`fillMissing`). */
+  filledFromFr?: number;
   version: number;
   sourceSwf: string;
   sourceSha1: string;
@@ -108,6 +110,30 @@ export function resolveLangSwf(
     if (best === null || version > best.version) best = { file: f, version };
   }
   return best ?? exact;
+}
+
+type JsonObject = { [k: string]: unknown };
+const isObject = (v: unknown): v is JsonObject =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+/**
+ * Añade a `target` las claves de `source` que no tiene, bajando por los objetos anidados; las
+ * listas y los valores que ya existen no se tocan. Devuelve cuántas claves se añadieron.
+ * Decisión del usuario del 21-oct-2026: el contenido propio de Demonis solo viene en el lang
+ * francés y entra así en el español; la traducción con Haiku es deuda del sprint 32.
+ */
+export function fillMissing(target: JsonObject, source: JsonObject): number {
+  let added = 0;
+  for (const [k, v] of Object.entries(source)) {
+    if (!(k in target)) {
+      target[k] = v;
+      added++;
+    } else {
+      const t = target[k];
+      if (isObject(t) && isObject(v)) added += fillMissing(t, v);
+    }
+  }
+  return added;
 }
 
 /** Idiomas con `versions_<idioma>.txt` en RC/data/lang, en orden alfabético. */
@@ -272,6 +298,33 @@ export async function stageDataLang(
     bytes[p.lang] = (bytes[p.lang] ?? 0) + r.bytes;
   });
 
+  // Español: las claves que solo trae el francés (contenido de Demonis) se copian en francés.
+  const filled: Record<string, number> = {};
+  const es = manifests.es;
+  const fr = manifests.fr;
+  if (es !== undefined && fr !== undefined) {
+    for (const [family, entry] of Object.entries(es.families)) {
+      if (fr.families[family] === undefined) continue;
+      const esAbs = path.join(paths.out, "lang", "es", `${family}.json`);
+      const frAbs = path.join(paths.out, "lang", "fr", `${family}.json`);
+      const target = JSON.parse(fs.readFileSync(esAbs, "utf8")) as JsonObject;
+      const added = fillMissing(
+        target,
+        JSON.parse(fs.readFileSync(frAbs, "utf8")) as JsonObject,
+      );
+      if (added === 0) continue;
+      const buf = Buffer.from(stableStringify(target), "utf8");
+      fs.writeFileSync(esAbs, buf);
+      entry.jsonSha1 = sha1(buf);
+      bytes.es = (bytes.es ?? 0) - entry.bytes + buf.length;
+      entry.bytes = buf.length;
+      entry.filledFromFr = added;
+      // La caché sigue apuntando a la salida sin completar: la familia se reconvierte en cada
+      // pasada (poco más de un minuto) y el recuento de claves añadidas no se pierde.
+      filled[family] = added;
+    }
+  }
+
   for (const lang of langs) {
     const m = manifests[lang];
     if (m) {
@@ -303,6 +356,16 @@ export async function stageDataLang(
   const lines = ["lang:"];
   for (const l of langs) {
     lines.push(`  ${l}: ${counts[l]} familias, ${bytes[l]} bytes de JSON`);
+  }
+  const filledTotal = Object.values(filled).reduce((a, b) => a + b, 0);
+  if (filledTotal > 0) {
+    lines.push(
+      `  es completado con fr: ${filledTotal} claves en ${Object.keys(filled).length} familias (${Object.entries(
+        filled,
+      )
+        .map(([k, v]) => `${k} ${v}`)
+        .join(", ")})`,
+    );
   }
   writeDataSummary(paths, "data-lang", lines);
 

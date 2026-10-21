@@ -126,6 +126,29 @@ Al terminar hay pruebas, no afirmaciones, de que el cliente nuevo puede sustitui
 - **Checks nombrados:** `pnpm perf -- --compare` en verde (tabla en el informe); `pnpm soak -- --heroes 8 --minutes 30` → `0 unknown, 0 malformed, 0 disconnects`.
 - **Test primero:** no.
 
+### T8: traducir al español las claves del lang que vienen en francés (HAIKU, traducción por lotes con revisión de muestra)
+
+Deuda abierta el 21-oct-2026 por decisión del usuario. El contenido propio de Demonis (hechizos,
+efectos, misiones, mapas, objetos, diálogos y textos nuevos) solo viene en el lang francés del pack
+1.8.102; `data-lang` lo copia en francés en el español (`fillMissing`, `tools/pipeline/src/data/lang.ts`),
+y el manifiesto de `assets-out/lang/es/` dice cuántas claves de cada familia se copiaron
+(`filledFromFr`; en la pasada del 21-oct-2026, 14.187 claves en 15 familias).
+
+- **Lectura:** `assets-out/lang/es/manifest.json` (`filledFromFr`); `tools/pipeline/src/data/lang.ts`
+  (`fillMissing`); `docs/research/03-pipeline-assets.md` §5 (estructura del lang).
+- **Pasos:**
+  1. Etapa `lang-translate` en el pipeline: lista las claves que `fillMissing` copió del francés, las
+     traduce por lotes con Haiku (glosario fijo de nombres propios de Dofus que no se traducen:
+     clases, zonas, monstruos con nombre oficial en español del lang) y guarda el resultado en
+     `tools/pipeline/lang-es-overrides.json` (versionado, revisable a mano).
+  2. `data-lang` aplica `lang-es-overrides.json` después de `fillMissing`; una clave traducida a mano
+     manda sobre la de Haiku.
+  3. Revisión: una muestra de 200 claves al azar la lee el usuario (o OPUS) antes de dar la etapa
+     por buena; los nombres propios se comprueban contra el glosario.
+- **Checks nombrados:** `lang-translate: all filled keys have a Spanish override` (ninguna clave de
+  `filledFromFr` sin traducción); `lang-translate: glossary names untouched`.
+- **Test primero:** no.
+
 ### T7: plan de retirada del Flash y cierre (OPUS, decisión que firma el usuario)
 
 - **Lectura:** `docs/parity/*` (T1 a T6); `AGENTS.md` (regla 1 y regla 3); `docs/release.md` (sprint 31); D §2.7.
