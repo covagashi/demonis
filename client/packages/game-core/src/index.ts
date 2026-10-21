@@ -21,7 +21,11 @@ export {
   NPC_ALIGNMENT_COLORS,
   type ResolvedAccessory,
 } from "./actors/types";
+export { type ChatInputResult, parseChatInput } from "./chat/commands";
+export { resolveInfo, splitMessage } from "./chat/inline";
+export { linePrefix, selectChatLines } from "./chat/model";
 export { MAX_CHAT_LINES } from "./chat/reducer";
+export { sanitizeServerHtml } from "./chat/serverHtml";
 export type {
   ChatItemRef,
   ChatLine,

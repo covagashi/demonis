@@ -100,6 +100,7 @@ export function reduce(
     case "chat.error":
     case "chat.server":
     case "chat.channels":
+    case "info.message":
       return reduceChat(state, packet, now);
     case "basic.noop":
       return reduceNoop(state);

@@ -20,8 +20,8 @@ describe("chat reducer", () => {
     );
     expect(s.chat.lines.map((l) => [l.kind, l.channel, l.parts])).toEqual([
       ["message", "*", [{ t: "text", v: "hola" }]],
-      ["emote", "*", [{ t: "text", v: "se ríe" }]],
-      ["think", "*", [{ t: "text", v: "mmm" }]],
+      ["emote", "*", [{ t: "emote", v: "se ríe" }]],
+      ["think", "*", [{ t: "think", v: "mmm" }]],
       ["message", "*", [{ t: "text", v: "*" }]],
     ]);
     expect(s.chat.lines[0]).toMatchObject({
@@ -54,7 +54,8 @@ describe("chat reducer", () => {
     expect(s.chat.lines.map((l) => l.kind)).toEqual(["error", "server"]);
     expect(s.chat.lines[0]?.senderName).toBe("Nadie");
     expect(s.chat.lines[1]?.parts).toEqual([
-      { t: "text", v: "Aviso importante" },
+      { t: "text", v: "Aviso ", color: "#FF0000" },
+      { t: "text", v: "importante", color: "#FF0000", bold: true },
     ]);
   });
 

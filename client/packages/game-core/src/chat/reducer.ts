@@ -1,18 +1,28 @@
 /**
  * Reducer del chat (sprint 16, T1): `cMK`, `cME`, `cs` y `cC`. Puro: no lee reloj ni muta.
- * `Im`, `M` e `IC` no pasan por aquí: sus textos salen del lang (T2 y T4).
+ * `Im` genera líneas con la entrada guardada; `M` e `IC` no pasan por aquí (T4). El reducer no
+ * tiene el lang: las partes que guarda son provisionales y `selectChatLines` (`model.ts`) las
+ * rehace con él.
  */
 
 import type { ChatPacket } from "@dc/protocol";
-
+import { EMPTY_LANG } from "../lang/types";
 import type { ChatState, SessionState } from "../state/types";
-import { chatParts } from "./parts";
+import { resolveInfo, splitMessage } from "./inline";
+import { sanitizeServerHtml } from "./serverHtml";
 import type { ChatLine, ChatLineKind } from "./types";
 
 /** Máximo de líneas guardadas; las más antiguas se descartan. */
 export const MAX_CHAT_LINES = 500;
 
 const THINK = "!THINK!";
+
+const INFO_KINDS = [
+  "info",
+  "error",
+  "pvp",
+  "guild",
+] as const satisfies readonly ChatLineKind[];
 
 /** Añade `line` (sin `id`) con el siguiente id y respeta el tope. */
 function push(chat: ChatState, line: Omit<ChatLine, "id">): ChatState {
@@ -26,11 +36,6 @@ function push(chat: ChatState, line: Omit<ChatLine, "id">): ChatState {
         ? lines.slice(lines.length - MAX_CHAT_LINES)
         : lines,
   };
-}
-
-/** Quita las etiquetas de un `cs`: el texto llega sin HTML (nunca se pinta HTML del servidor). */
-function stripTags(html: string): string {
-  return html.replace(/<[^>]*>/g, "");
 }
 
 function classify(
@@ -80,7 +85,10 @@ export function reduceChat(
           kind: c.kind,
           senderId: packet.senderId,
           senderName: packet.senderName,
-          parts: chatParts(c.text, packet.itemsData),
+          // Texto crudo (con el marcador de emote o pensamiento) para re-trocear con el lang.
+          text: packet.text,
+          itemsData: packet.itemsData,
+          parts: splitMessage(packet.text, packet.itemsData, EMPTY_LANG),
         }),
       };
     }
@@ -103,9 +111,22 @@ export function reduceChat(
           at: now,
           channel: "",
           kind: "server",
-          parts: [{ t: "text", v: stripTags(packet.html) }],
+          parts: sanitizeServerHtml(packet.html),
         }),
       };
+    case "info.message": {
+      let chat = state.chat;
+      for (const info of packet.entries) {
+        chat = push(chat, {
+          at: now,
+          channel: "",
+          kind: INFO_KINDS[info.type] ?? "info",
+          info,
+          parts: resolveInfo(info, EMPTY_LANG),
+        });
+      }
+      return { ...state, chat };
+    }
     case "chat.channels": {
       const channels = mergeChannels(
         state.chat.channels,

@@ -1,10 +1,32 @@
 /** Tipos del chat (sprint 16, T1; C4 `ChatState`). */
 
+import type { InfoEntry } from "@dc/protocol";
+
 /**
- * Trozo de una línea de chat. T1 solo produce `text`; T2 (troceo: enlaces de objeto, de posición,
- * emotes) amplía esta unión con sus variantes. Nunca se guarda HTML.
+ * Trozo de una línea de chat (T2). Nunca se guarda HTML: el color y el formato del `cs` del
+ * servidor son datos de la parte `text`, que el renderer traduce a su estilo.
  */
-export type ChatPart = { t: "text"; v: string };
+export type ChatPart =
+  | {
+      t: "text";
+      v: string;
+      /** `#RRGGBB` del `<font color>` del servidor. */
+      color?: string;
+      bold?: true;
+      italic?: true;
+      underline?: true;
+    }
+  | {
+      t: "item";
+      templateId: number;
+      /** Efectos comprimidos de red (`76#b#0#0#0d0+11`); vacío si no hay (`.`). */
+      effects: string;
+      name: string;
+      level: number;
+    }
+  | { t: "pos"; x: number; y: number }
+  | { t: "emote"; v: string }
+  | { t: "think"; v: string };
 
 export type ChatLineKind =
   | "message"
@@ -27,7 +49,17 @@ export interface ChatLine {
   kind: ChatLineKind;
   senderId?: number;
   senderName?: string;
+  /**
+   * Partes ya troceadas sin lang (el nombre de un objeto enlazado sale vacío). El renderer usa
+   * `selectChatLines(state, lang)`, que las rehace con el lang a partir de `text`/`itemsData`/`info`.
+   */
   parts: ChatPart[];
+  /** Texto de red de un `cMK` (sin el marcador de emote o pensamiento), para re-trocear con lang. */
+  text?: string;
+  /** Datos de objetos de un `cMK` (`<id>!<efectos>!...`). */
+  itemsData?: string;
+  /** Entrada `Im` de origen, para resolverla con el lang. */
+  info?: InfoEntry;
 }
 
 /** Objeto enlazado en un mensaje: `[name]` en el texto, `templateId` y efectos de red. */
