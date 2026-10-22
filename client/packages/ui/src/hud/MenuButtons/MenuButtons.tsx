@@ -69,7 +69,10 @@ export function MenuButtons({
                 detail={
                   available
                     ? t("hud.menu.key", { key: panel.key })
-                    : t("hud.menu.unavailable", { sprint: panel.sprint })
+                    : t("hud.menu.keyUnavailable", {
+                        key: panel.key,
+                        sprint: panel.sprint,
+                      })
                 }
               />
             }

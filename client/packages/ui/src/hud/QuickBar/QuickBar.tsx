@@ -181,6 +181,9 @@ export function QuickBar({
       const spellId = Number(data.getData(SPELL_DRAG_TYPE));
       if (!Number.isSafeInteger(spellId)) return;
       event.preventDefault();
+      // Soltar un hechizo sobre su propio hueco no cambia nada: ni `SM` ni pendiente.
+      const here = slots.find((s) => s.position === position)?.content;
+      if (here?.kind === "spell" && here.spellId === spellId) return;
       emit({ type: "moveSpellShortcut", spellId, position }, position);
       return;
     }

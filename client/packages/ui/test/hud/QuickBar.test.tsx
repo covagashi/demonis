@@ -3,7 +3,7 @@ import {
   type SessionState,
   selectQuickBar,
 } from "@dc/game-core";
-import { act, fireEvent, render } from "@testing-library/react";
+import { act, createEvent, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ITEM_DRAG_TYPE } from "../../src/components/ItemSlot";
@@ -170,5 +170,109 @@ describe("QuickBar", () => {
     expect(page2.container.querySelectorAll("[data-position]")).toHaveLength(
       10,
     );
+  });
+
+  it("QuickBar: dropping a spell on its own slot does nothing", () => {
+    const { slot, onIntent } = renderBar("spells");
+    fireEvent.drop(slot(4), {
+      dataTransfer: dataTransfer({ [SPELL_DRAG_TYPE]: "145" }),
+    });
+    expect(onIntent).not.toHaveBeenCalled();
+    expect(slot(4).getAttribute("data-pending")).toBeNull();
+  });
+
+  describe("dragEnd", () => {
+    const rect = {
+      left: 100,
+      right: 400,
+      top: 100,
+      bottom: 200,
+      width: 300,
+      height: 100,
+      x: 100,
+      y: 100,
+      toJSON: () => ({}),
+    } as DOMRect;
+
+    function bar(tab: QuickBarTab) {
+      const view = renderBar(tab);
+      const group = view.container.querySelector(
+        '[role="group"]',
+      ) as HTMLElement;
+      group.getBoundingClientRect = () => rect;
+      return view;
+    }
+    // jsdom no tiene `DragEvent`: el evento genérico ignora `clientX`, así que se fijan a mano.
+    const end = (
+      el: HTMLElement,
+      clientX: number,
+      clientY: number,
+      dropEffect = "none",
+    ) => {
+      const event = createEvent.dragEnd(el, {
+        dataTransfer: { dropEffect },
+      });
+      Object.defineProperty(event, "clientX", { value: clientX });
+      Object.defineProperty(event, "clientY", { value: clientY });
+      fireEvent(el, event);
+    };
+
+    it("QuickBar: spell dropped outside the bar calls removeSpellShortcut", () => {
+      const { slot, onIntent } = bar("spells");
+      end(slot(4), 600, 50);
+      expect(onIntent).toHaveBeenCalledWith({
+        type: "removeSpellShortcut",
+        position: 4,
+      });
+      expect(slot(4).getAttribute("data-pending")).toBe("true");
+    });
+
+    it("QuickBar: item dropped outside the bar calls removeItemShortcut", () => {
+      const { slot, onIntent } = bar("items");
+      end(slot(1), 600, 50);
+      expect(onIntent).toHaveBeenCalledWith({
+        type: "removeItemShortcut",
+        position: 1,
+      });
+    });
+
+    it("QuickBar: dropped inside the bar removes nothing", () => {
+      const spells = bar("spells");
+      end(spells.slot(4), 150, 150);
+      expect(spells.onIntent).not.toHaveBeenCalled();
+      spells.unmount();
+      const items = bar("items");
+      end(items.slot(1), 150, 150);
+      expect(items.onIntent).not.toHaveBeenCalled();
+    });
+
+    it("QuickBar: a drop accepted by a target (move) removes nothing", () => {
+      const { slot, onIntent } = bar("spells");
+      end(slot(4), 600, 50, "move");
+      expect(onIntent).not.toHaveBeenCalled();
+    });
+
+    it("QuickBar: Esc cancel at (0, 0) removes nothing", () => {
+      const { slot, onIntent } = bar("spells");
+      end(slot(4), 0, 0);
+      expect(onIntent).not.toHaveBeenCalled();
+    });
+  });
+
+  it("QuickBar: spells page 2 enables positions 21 to 31 only", () => {
+    const view = render(
+      <QuickBar
+        tab="spells"
+        page={2}
+        slots={selectQuickBar(demoState(), "spells", 2)}
+        onTabChange={vi.fn()}
+        onPageChange={vi.fn()}
+        onIntent={vi.fn()}
+      />,
+    );
+    const positions = Array.from(
+      view.container.querySelectorAll<HTMLElement>("[data-position]"),
+    ).map((el) => Number(el.getAttribute("data-position")));
+    expect(positions).toEqual(Array.from({ length: 11 }, (_, i) => 21 + i));
   });
 });

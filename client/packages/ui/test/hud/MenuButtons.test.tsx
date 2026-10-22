@@ -3,6 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MenuButtons } from "../../src/hud/MenuButtons";
 
+function hover(element: Element): void {
+  fireEvent.pointerEnter(element, { pointerType: "mouse" });
+  fireEvent.mouseEnter(element);
+  fireEvent.mouseMove(element);
+}
+
 describe("MenuButtons", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -11,7 +17,7 @@ describe("MenuButtons", () => {
     vi.useRealTimers();
   });
 
-  it("MenuButtons: shows nine buttons with their key", () => {
+  it("MenuButtons: shows nine buttons with their key", async () => {
     render(<MenuButtons onOpenPanel={vi.fn()} />);
     const buttons = screen.getAllByRole("button");
     expect(buttons).toHaveLength(9);
@@ -30,6 +36,18 @@ describe("MenuButtons", () => {
       ["Gremio", "G"],
       ["Opciones", "O"],
     ]);
+
+    // El tooltip enseña nombre y tecla cuando el panel está disponible.
+    render(
+      <MenuButtons availablePanels={["inventory"]} onOpenPanel={vi.fn()} />,
+    );
+    const inventory = screen.getAllByRole("button", { name: "Inventario" })[1];
+    if (inventory === undefined) throw new Error("falta el botón");
+    hover(inventory);
+    await act(async () => {
+      vi.advanceTimersByTime(140);
+    });
+    expect(screen.getAllByText("Tecla I").length).toBeGreaterThan(0);
   });
 
   it("MenuButtons: unavailable panel disabled with sprint tooltip", async () => {
@@ -37,20 +55,34 @@ describe("MenuButtons", () => {
     render(
       <MenuButtons availablePanels={["character"]} onOpenPanel={onOpenPanel} />,
     );
-    const inventory = screen.getByRole("button", { name: "Inventario" });
-    expect(inventory.getAttribute("aria-disabled")).toBe("true");
-    fireEvent.click(inventory);
+    const table: [string, string, number][] = [
+      ["Hechizos", "S", 21],
+      ["Inventario", "I", 21],
+      ["Oficios", "J", 21],
+      ["Misiones", "Q", 29],
+      ["Mapa del mundo", "M", 24],
+      ["Amigos", "F", 23],
+      ["Gremio", "G", 23],
+      ["Opciones", "O", 30],
+    ];
+    for (const [name, key, sprint] of table) {
+      const button = screen.getByRole("button", { name });
+      expect(button.getAttribute("aria-disabled")).toBe("true");
+      fireEvent.click(button);
+      hover(button);
+      await act(async () => {
+        vi.advanceTimersByTime(140);
+      });
+      expect(
+        screen.getAllByText(`Tecla ${key} · Disponible en el sprint ${sprint}`)
+          .length,
+      ).toBeGreaterThan(0);
+      fireEvent.mouseLeave(button);
+      fireEvent.pointerLeave(button);
+    }
     expect(onOpenPanel).not.toHaveBeenCalled();
 
-    fireEvent.pointerEnter(inventory, { pointerType: "mouse" });
-    fireEvent.mouseEnter(inventory);
-    fireEvent.mouseMove(inventory);
-    await act(async () => {
-      vi.advanceTimersByTime(140);
-    });
-    expect(screen.getByText("Disponible en el sprint 21")).toBeTruthy();
-
-    // El panel que existe sí se abre.
+    // La Ficha es el único panel que existe: se abre.
     const character = screen.getByRole("button", { name: "Ficha" });
     expect(character.getAttribute("aria-disabled")).toBeNull();
     fireEvent.click(character);

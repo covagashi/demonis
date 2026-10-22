@@ -149,6 +149,12 @@ de las pantallas previas queda quieta).
 | `ChatPanel`, `ChatFilters`, `ChatLog`, `ChatInput`, `ItemLink` (`src/hud/Chat/`) | propio, `@tanstack/react-virtual` | presentacionales; vacío, normal, filtrado, parcial, plegado, error de envío, sin conexión, búsqueda; fondo `--c-parch-50-62` con `backdrop-filter`; `chatInsertItem` con `Mayús+clic` | 16 T5 |
 | `MapInfo` (`src/hud/`) | propio | zona y coordenadas sobre el mundo; pastilla «En combate · tu turno» | 16 T4 |
 
+## Cifras
+
+Los miles se separan con espacio fino (U+202F) mediante `formatNumber` (`packages/ui/src/format.ts`),
+como «1 176» en la ficha del Flash. Vale también donde un sprint escriba «10.000»: se muestra
+«10 000». Los tests esperan el literal con ese carácter, no `formatNumber`.
+
 ## Catálogo y capturas
 
 `pnpm --filter @dc/ui catalog` abre el catálogo Ladle (historias en

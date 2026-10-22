@@ -1,0 +1,35 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+
+import { MapInfo } from "../../src/hud/MapInfo";
+
+const info = { areaName: "Astrub", subareaName: "Ciudad", x: 4, y: -19 };
+
+describe("MapInfo", () => {
+  it("MapInfo: shows area, subarea and coordinates", () => {
+    render(<MapInfo info={info} />);
+    expect(screen.getByText("Astrub (Ciudad)")).toBeTruthy();
+    expect(screen.getByText("Coordenadas: 4, -19")).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("MapInfo: fight turn shows the pill", () => {
+    render(<MapInfo info={info} fight="turn" />);
+    expect(screen.getByRole("status").textContent).toBe(
+      "En combate · tu turno",
+    );
+  });
+
+  it("MapInfo: fight wait shows the plain pill", () => {
+    render(<MapInfo info={info} fight="wait" />);
+    expect(screen.getByRole("status").textContent).toBe("En combate");
+  });
+
+  it("MapInfo: null info shows no zone, only the fight pill", () => {
+    const { container } = render(<MapInfo info={null} fight="turn" />);
+    expect(screen.queryByText(/Coordenadas/)).toBeNull();
+    expect(screen.getByRole("status")).toBeTruthy();
+    render(<MapInfo info={null} />);
+    expect(container.textContent).toBe("En combate · tu turno");
+  });
+});

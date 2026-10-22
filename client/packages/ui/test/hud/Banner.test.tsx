@@ -10,7 +10,6 @@ import {
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { formatNumber } from "../../src/format";
 import { Banner } from "../../src/hud/Banner";
 import { DEMO_LANG, demoState } from "../../src/hud/demoData";
 
@@ -54,7 +53,7 @@ describe("Banner", () => {
     const heart = screen.getByRole("meter", { name: "Vida" });
     expect(heart.getAttribute("aria-valuenow")).toBe("640");
     expect(heart.getAttribute("aria-valuemax")).toBe("1071");
-    expect(heart.textContent).toBe(`640${formatNumber(1071)}`);
+    expect(heart.textContent).toBe("640" + "1\u202F071");
   });
 
   it("Banner: shows pods energy and kamas", () => {
@@ -63,10 +62,9 @@ describe("Banner", () => {
     expect(screen.getByText("Yopuka · nivel 87")).toBeTruthy();
     // Separador de miles de espacio fino (U+202F): sin normalizar, que Testing Library lo colapsa.
     const exact = { normalizer: (text: string) => text };
-    const n = formatNumber;
-    expect(screen.getByText(`${n(2329)} / ${n(3671)}`, exact)).toBeTruthy();
-    expect(screen.getByText(`${n(7466)} / ${n(10000)}`, exact)).toBeTruthy();
-    expect(screen.getByText(n(84436), exact)).toBeTruthy();
+    expect(screen.getByText("2\u202F329 / 3\u202F671", exact)).toBeTruthy();
+    expect(screen.getByText("7\u202F466 / 10\u202F000", exact)).toBeTruthy();
+    expect(screen.getByText("84\u202F436", exact)).toBeTruthy();
   });
 
   it("Banner: fight highlights ap and mp from GTM", () => {

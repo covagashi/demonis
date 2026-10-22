@@ -175,7 +175,7 @@
   "hud.mapInfo.fightTurn": "En combate · tu turno",
   "hud.menu": "Menú del juego",
   "hud.menu.key": "Tecla {key}",
-  "hud.menu.unavailable": "Disponible en el sprint {sprint}",
+  "hud.menu.keyUnavailable": "Tecla {key} · Disponible en el sprint {sprint}",
   "hud.menu.character": "Ficha",
   "hud.menu.spells": "Hechizos",
   "hud.menu.inventory": "Inventario",
