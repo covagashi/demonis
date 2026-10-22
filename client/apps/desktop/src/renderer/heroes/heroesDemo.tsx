@@ -4,28 +4,45 @@
  * `e2e/visual/heroes.spec.ts`. Solo existe en modo de pruebas (`NODE_ENV=test`, como
  * `window.__dcTest`); el panel de verdad lo monta `HeroesHost` (T7) con el gestor.
  *
- * Variantes: `team` (8 héroes con el modo activo), `disabled` (modo apagado) y `cards` (las 8
- * tarjetas en rejilla, una por estado).
+ * Variantes: `team` (8 héroes con el modo activo), `disabled` (modo apagado), `cards` (las 8
+ * tarjetas en rejilla, una por estado) y, de T9, `shortcuts` (pestaña «Atajos» con estado propio,
+ * para grabar combinaciones), `account` (`AccountDialog` en edición sobre el panel) y
+ * `compositions` (pestaña Equipo con «Equipos guardados» abierta y dos equipos).
  */
 
-import type { HeroSessionView } from "@dc/game-core";
 import {
+  DEFAULT_HEROES_CONTROLS,
+  type HeroesControls,
+  type HeroesRoster,
+  type HeroSessionView,
+} from "@dc/game-core";
+import {
+  AccountDialog,
+  CompositionsSection,
   ContextMenuProvider,
   DEMO_HERO_CARDS,
   DEMO_HEROES_DISABLED,
   DEMO_HEROES_PREFERENCES,
+  DEMO_HEROES_ROSTER,
   DEMO_HEROES_SNAPSHOT,
   HeroCard,
   HeroesPanel,
   isPlannedMaster,
   isSelectedForActions,
+  ShortcutsTab,
 } from "@dc/ui";
-import type { ReactElement } from "react";
+import { type ReactElement, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
 import styles from "./heroesDemo.module.css";
 
-export type HeroesDemoVariant = "team" | "disabled" | "cards";
+export type HeroesDemoVariant =
+  | "team"
+  | "disabled"
+  | "cards"
+  | "shortcuts"
+  | "account"
+  | "compositions";
 
 declare global {
   interface Window {
@@ -72,28 +89,79 @@ function Demo({
       </div>
     );
   }
+  return <PanelDemo variant={variant} portraitUrl={portraitUrl} />;
+}
+
+const SERVERS = [
+  { id: 1, name: "Jiva" },
+  { id: 2, name: "Pippop" },
+];
+
+function PanelDemo({
+  variant,
+  portraitUrl,
+}: {
+  variant: Exclude<HeroesDemoVariant, "cards">;
+  portraitUrl: (session: HeroSessionView) => string | null;
+}): ReactElement {
+  const [controls, setControls] = useState<HeroesControls>(
+    DEFAULT_HEROES_CONTROLS,
+  );
+  const [roster, setRoster] = useState<HeroesRoster>(DEMO_HEROES_ROSTER);
   return (
-    <HeroesPanel
-      snapshot={
-        variant === "team" ? DEMO_HEROES_SNAPSHOT : DEMO_HEROES_DISABLED
-      }
-      cards={DEMO_HERO_CARDS}
-      preferences={DEMO_HEROES_PREFERENCES}
-      portraitModifier="Ctrl"
-      portraitUrl={portraitUrl}
-      onClose={noop}
-      onSetEnabled={noop}
-      onAddAccount={noop}
-      onSetAutoSwitch={noop}
-      onSetLocked={noop}
-      onConnectTeam={noop}
-      onSelect={noop}
-      onConnect={noop}
-      onDisconnect={noop}
-      onRemove={noop}
-      onEditAccount={noop}
-      onPreferencesChange={noop}
-    />
+    <>
+      <HeroesPanel
+        snapshot={
+          variant === "disabled" ? DEMO_HEROES_DISABLED : DEMO_HEROES_SNAPSHOT
+        }
+        {...(variant === "shortcuts" ? { tab: "shortcuts" as const } : {})}
+        shortcutsTab={
+          <ShortcutsTab controls={controls} onChange={setControls} />
+        }
+        compositionsSection={
+          <CompositionsSection
+            roster={roster}
+            snapshot={DEMO_HEROES_SNAPSHOT}
+            preferences={DEMO_HEROES_PREFERENCES}
+            onRosterChange={setRoster}
+            onConnectComposition={noop}
+            defaultOpen={variant === "compositions"}
+          />
+        }
+        cards={DEMO_HERO_CARDS}
+        preferences={DEMO_HEROES_PREFERENCES}
+        portraitModifier={controls.portraitModifier}
+        portraitUrl={portraitUrl}
+        onClose={noop}
+        onSetEnabled={noop}
+        onAddAccount={noop}
+        onSetAutoSwitch={noop}
+        onSetLocked={noop}
+        onConnectTeam={noop}
+        onSelect={noop}
+        onConnect={noop}
+        onDisconnect={noop}
+        onRemove={noop}
+        onEditAccount={noop}
+        onPreferencesChange={noop}
+      />
+      {variant === "account" && (
+        <AccountDialog
+          open
+          secretsAvailable
+          servers={SERVERS}
+          initial={{
+            label: "Loot-Un",
+            account: "loot-un",
+            remember: true,
+            serverId: 2,
+            characterId: "102",
+          }}
+          onCancel={noop}
+          onSubmit={noop}
+        />
+      )}
+    </>
   );
 }
 

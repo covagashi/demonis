@@ -4,12 +4,22 @@
  * con el gestor vive en `apps/desktop` (`HeroesHost`, T7).
  */
 
+export type {
+  AccountDialogProps,
+  AccountInitial,
+  AccountServer,
+  AccountSubmit,
+} from "./AccountDialog";
+export { AccountDialog } from "./AccountDialog";
+export type { CompositionsSectionProps } from "./CompositionsSection";
+export { CompositionsSection } from "./CompositionsSection";
 export type { ConnectionsSectionProps } from "./ConnectionsSection";
 export { ConnectionsSection } from "./ConnectionsSection";
 export {
   DEMO_HERO_CARDS,
   DEMO_HEROES_DISABLED,
   DEMO_HEROES_PREFERENCES,
+  DEMO_HEROES_ROSTER,
   DEMO_HEROES_SNAPSHOT,
 } from "./demoData";
 export type { HeroCardMode, HeroCardProps } from "./HeroCard";
@@ -23,3 +33,5 @@ export {
   withSelected,
   withToggledMaster,
 } from "./preferences";
+export type { ShortcutsTabProps } from "./ShortcutsTab";
+export { ShortcutsTab } from "./ShortcutsTab";

@@ -11,6 +11,7 @@ import {
   type HeroCard,
   type HeroCharacter,
   type HeroesPreferences,
+  type HeroesRoster,
   type HeroesSnapshot,
   type HeroSessionView,
   type SessionId,
@@ -253,5 +254,40 @@ export const DEMO_HEROES_DISABLED: HeroesSnapshot = {
         state: "disconnected",
       }),
     ),
+  ],
+};
+
+/** Roster de prueba con dos equipos guardados (capturas de «Equipos guardados»). */
+export const DEMO_HEROES_ROSTER: HeroesRoster = {
+  version: 1,
+  schemaRevision: 2,
+  slots: [],
+  compositions: [
+    {
+      name: "Pandas de farmeo",
+      members: [
+        { profileKey: "primary-1", character: "101", label: "Mully" },
+        { profileKey: "secondary-2", character: "102", label: "Loot-Un" },
+        { profileKey: "secondary-3", character: "103", label: "Loot-Deux" },
+        { profileKey: "secondary-4", character: "104", label: "Loot-Trois" },
+      ],
+      master: { profileKey: "primary-1", character: "101", label: "Mully" },
+      quickSets: [],
+      groups: [],
+      loot: true,
+      autoSwitch: true,
+    },
+    {
+      name: "Mazmorra",
+      members: [
+        { profileKey: "primary-1", character: "101", label: "Mully" },
+        { profileKey: "secondary-2", character: "102", label: "Loot-Un" },
+      ],
+      master: null,
+      quickSets: [],
+      groups: [],
+      loot: false,
+      autoSwitch: false,
+    },
   ],
 };

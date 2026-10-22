@@ -156,7 +156,9 @@ de las pantallas previas queda quieta).
 | `ChatPanel`, `ChatFilters`, `ChatLog`, `ChatInput`, `ItemLink` (`src/hud/Chat/`) | propio, `@tanstack/react-virtual` | presentacionales; vacío, normal, filtrado, parcial, plegado, error de envío, sin conexión, búsqueda; fondo `--c-parch-50-62` con `backdrop-filter`; `chatInsertItem` con `Mayús+clic` | 16 T5 |
 | `MapInfo` (`src/hud/`) | propio | zona y coordenadas sobre el mundo; pastilla «En combate · tu turno» | 16 T4 |
 | `Collapsible` | Base UI `Collapsible` | cabecera `--c-parch-400` con flecha, abierta y cerrada | 19 T8 |
+| `Select` | Base UI `Select` | etiqueta encima y disparador como `TextField`, lista en pergamino con la activa en `--c-accent`; cerrado y deshabilitado | 19 T9 |
 | `HeroesPanel`, `HeroCard`, `ConnectionsSection` (`src/heroes/`) | propio | presentacionales: `HeroesSnapshot`, tarjetas de `selectHeroCard`, preferencias y callbacks; panel 440×800 a la derecha; tarjeta 408 (consultada `--c-parch-100` con borde 2 `--c-accent-soft`, turno activo borde 3 `--c-accent`); desconectada, conectando, esperando al usuario, mundo, combate, turnos y error de conexión | 19 T8 |
+| `ShortcutsTab`, `AccountDialog`, `CompositionsSection` (`src/heroes/`) | propio | presentacionales: atajos grabables con error de `cleanControls` bajo la fila; diálogo de cuenta de 420 (contraseña vacía conserva la guardada, recordar deshabilitado sin `secrets`); equipos guardados con `putComposition` | 19 T9 |
 
 ## Cifras
 
