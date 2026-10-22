@@ -10,7 +10,14 @@ import { out } from "@dc/protocol";
 
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
-import type { HeroesEnableIntent, IntentOutcome } from "./types";
+import type {
+  HeroesEnableIntent,
+  HeroTeamActionIntent,
+  HeroTeamQueryIntent,
+  HeroTeamQuestsIntent,
+  HeroTeamReadIntent,
+  IntentOutcome,
+} from "./types";
 
 /** Marca en `SessionState.demonis`; `login` crea un estado nuevo, así que dura una conexión. */
 export const HEROES_ENABLED_FLAG = "heroesEnabled";
@@ -38,4 +45,79 @@ export function heroesEnableIntent(
     },
     effects: [{ type: "send", line: out.demonis.heroesEnable() }],
   };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Equipo `YHT` (sprint 20, T3)
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Las intenciones de equipo salen por la sesión del héroe al que afectan (I8). Exigen
+ * personaje y fase de entrada o mundo; la regla de pelea (salvo `world-follow`) la aplica el
+ * `TeamClient`. El servidor ignora la línea sin responder si la conexión no mandó `YHQE1`
+ * (`game/GameClient.java:407`) o si pasa de 2048 caracteres
+ * (`feature/heroes/HeroTeamProtocol.java:20`); un emisor que lanza `RangeError` vuelve como
+ * `invalid`.
+ */
+function sendTeamLine(state: SessionState, build: () => string): IntentOutcome {
+  if (
+    state.character === null ||
+    (state.phase !== "entering" && state.phase !== "world")
+  ) {
+    return refuse(state, "phase");
+  }
+  let line: string;
+  try {
+    line = build();
+  } catch (error) {
+    if (error instanceof RangeError) return refuse(state, "invalid");
+    throw error;
+  }
+  return {
+    result: { ok: true },
+    state,
+    effects: [{ type: "send", line }],
+  };
+}
+
+export function heroTeamReadIntent(
+  state: SessionState,
+  intent: HeroTeamReadIntent,
+  _now: number,
+): IntentOutcome {
+  return sendTeamLine(state, () => out.heroes.teamRead(intent.uuid));
+}
+
+export function heroTeamQueryIntent(
+  state: SessionState,
+  intent: HeroTeamQueryIntent,
+  _now: number,
+): IntentOutcome {
+  return sendTeamLine(state, () => {
+    if (intent.what === "sets") return out.heroes.teamSets(intent.uuid);
+    if (intent.what === "consumables") {
+      return out.heroes.teamConsumables(intent.uuid);
+    }
+    throw new RangeError("heroTeamQuery.what");
+  });
+}
+
+export function heroTeamQuestsIntent(
+  state: SessionState,
+  intent: HeroTeamQuestsIntent,
+  _now: number,
+): IntentOutcome {
+  return sendTeamLine(state, () =>
+    out.heroes.teamQuests(intent.uuid, intent.token, intent.page),
+  );
+}
+
+export function heroTeamActionIntent(
+  state: SessionState,
+  intent: HeroTeamActionIntent,
+  _now: number,
+): IntentOutcome {
+  return sendTeamLine(state, () =>
+    out.heroes.teamAction(intent.uuid, intent.action, intent.seq, intent.args),
+  );
 }

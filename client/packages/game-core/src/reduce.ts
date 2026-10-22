@@ -25,6 +25,10 @@ import { reduceMoveAction, reduceNoop } from "./movement/reducer";
 import { reduceAccount } from "./reducers/account";
 import { reduceCharacter, reduceRestrictions } from "./reducers/character";
 import {
+  reduceHeroQuestTicket,
+  reduceHeroTeamReply,
+} from "./reducers/heroTeam";
+import {
   reduceItemShortcutAdded,
   reduceItemShortcutRemoved,
   reducePods,
@@ -149,6 +153,10 @@ export function reduce(
     case "spell.option":
     case "demonis.controllableSummons":
       return reduceControl(state, packet, now);
+    case "heroes.team":
+      return reduceHeroTeamReply(state, packet, now);
+    case "heroes.questTicket":
+      return reduceHeroQuestTicket(state, packet, now);
     case "basic.noop":
       return reduceNoop(state);
     default:

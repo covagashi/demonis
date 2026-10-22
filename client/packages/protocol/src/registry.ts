@@ -47,6 +47,7 @@ import { CHAT_ENTRIES, type ChatPacket } from "./packets/chat";
 import { CONTROL_ENTRIES, type ControlPacket } from "./packets/control";
 import { FIGHT_ENTRIES, type FightPacket } from "./packets/fight";
 import { GAME_ENTRIES, type GamePacket } from "./packets/game";
+import { HEROES_ENTRIES, type HeroesPacket } from "./packets/heroes";
 import { HUD_ENTRIES, type HudPacket } from "./packets/hud";
 import { LOGIN_ENTRIES, type LoginPacket } from "./packets/login";
 import { MAP_ENTRIES, type MapPacket } from "./packets/map";
@@ -84,6 +85,7 @@ export type ServerPacket =
   | GamePacket
   | FightPacket
   | ControlPacket
+  | HeroesPacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -129,6 +131,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...GAME_ENTRIES,
   ...FIGHT_ENTRIES,
   ...CONTROL_ENTRIES,
+  ...HEROES_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];
