@@ -1,4 +1,6 @@
+import { HASH } from "../crypt";
 import type { FamilyEntry } from "../entry";
+import { fail, flag, int, rest, splitAtLeast, splitExact } from "../fields";
 
 /**
  * Familia `fight` y `map.cellOverride` (sprint 17). T1 fija los tipos; T2 escribe los parsers y
@@ -297,9 +299,541 @@ export type FightPacket =
   | FightClosedNoticePacket
   | MapCellOverridePacket;
 
+// ---------------------------------------------------------------------------------------------
+// Parsers (sprint 17, T2). Fuentes relativas a `02-game/src/`; líneas verificadas contra 1.8.102.
+// ---------------------------------------------------------------------------------------------
+
+/** Entero decimal que admite campo vacío (= 0), como los campos opcionales de `GE` y `Gd`. */
+function intOrZero(text: string | undefined, what: string): number {
+  return text === undefined || text === "" ? 0 : int(text, what);
+}
+
+function optInt(text: string | undefined, what: string): number | null {
+  return text === undefined || text === "" ? null : int(text, what);
+}
+
+/** Código de celda de 2 caracteres (`codeToCell`, `Compressor.as:196`); lanza si no es válido. */
+function cellFromCode(code: string, what: string): number {
+  const hi = HASH.indexOf(code.charAt(0));
+  const lo = HASH.indexOf(code.charAt(1));
+  if (code.length !== 2 || hi < 0 || lo < 0) {
+    fail(`${what}: codigo de celda invalido ${JSON.stringify(code)}`);
+  }
+  return ((hi & 0x0f) << 6) | lo;
+}
+
+function cellsFromCodes(text: string, what: string): number[] {
+  if (text.length % 2 !== 0) fail(`${what}: longitud impar (${text.length})`);
+  const cells: number[] = [];
+  for (let i = 0; i < text.length; i += 2) {
+    cells.push(cellFromCode(text.slice(i, i + 2), what));
+  }
+  return cells;
+}
+
+// common/SocketManager.java:484-495 (a todo el combate), :743-747 (a un jugador)
+function parseJoin(line: string): FightJoinPacket {
+  const [state, cancel, duel, spec, ms, type] = splitExact(
+    rest(line, "GJK"),
+    "|",
+    6,
+    "GJK",
+  );
+  return {
+    kind: "fight.join",
+    state: int(state, "GJK.state"),
+    canCancel: flag(cancel, "GJK.cancel"),
+    duel: flag(duel, "GJK.duel"),
+    spectator: flag(spec, "GJK.spectator"),
+    placementMs: int(ms, "GJK.placementMs"),
+    fightType: int(type, "GJK.fightType"),
+  };
+}
+
+// common/SocketManager.java:497-508 (a todo el combate), :749-755 (a un jugador)
+function parsePlaces(line: string): FightPlacesPacket {
+  const [t0, t1, team] = splitExact(rest(line, "GP"), "|", 3, "GP");
+  return {
+    kind: "fight.places",
+    teams: [cellsFromCodes(t0, "GP.team0"), cellsFromCodes(t1, "GP.team1")],
+    myTeam: int(team, "GP.myTeam"),
+  };
+}
+
+// common/SocketManager.java:629-638 (una posición), :824-869 (lista, termina en `|`)
+function parsePositions(line: string): FightPositionsPacket {
+  const body = rest(line, "GIC");
+  const entries: { id: number; cell: number }[] = [];
+  if (body === "") return { kind: "fight.positions", entries };
+  if (!body.startsWith("|")) fail("GIC: se esperaba '|' tras el prefijo");
+  for (const part of body.slice(1).split("|")) {
+    if (part === "") continue;
+    const [id, cell] = splitAtLeast(part, ";", 2, "GIC.entry");
+    entries.push({ id: int(id, "GIC.id"), cell: int(cell, "GIC.cell") });
+  }
+  return { kind: "fight.positions", entries };
+}
+
+// common/SocketManager.java:629-638,824-869 (colocación rechazada; el Flash suena error)
+function parsePositionError(line: string): FightPositionErrorPacket {
+  if (rest(line, "GICe") !== "") fail("GICe: sobran datos");
+  return { kind: "fight.positionError" };
+}
+
+// common/SocketManager.java:721-738
+function parseReady(line: string): FightReadyPacket {
+  const body = rest(line, "GR");
+  return {
+    kind: "fight.ready",
+    ready: flag(body.charAt(0), "GR.ready"),
+    id: int(body.slice(1), "GR.id"),
+  };
+}
+
+// common/SocketManager.java:871-888
+function parseStart(line: string): FightStartPacket {
+  if (rest(line, "GS") !== "") fail("GS: sobran datos");
+  return { kind: "fight.start" };
+}
+
+// fight/Fight.java:7004-7011 (`getGTL`, termina en NUL); common/SocketManager.java:890-905
+function parseTurnList(line: string): FightTurnListPacket {
+  const body = rest(line, "GTL").replaceAll("\0", "");
+  const ids: number[] = [];
+  for (const part of body.split("|")) {
+    if (part !== "") ids.push(int(part, "GTL.id"));
+  }
+  return { kind: "fight.turnList", ids };
+}
+
+// common/SocketManager.java:949-958 (con turno total), :963-967 (sin él)
+function parseTurnStart(line: string): FightTurnStartPacket {
+  const parts = rest(line, "GTS").split("|");
+  if (parts.length < 2 || parts.length > 4) {
+    fail(`GTS: se esperaban 2 a 4 campos, llegaron ${parts.length}`);
+  }
+  return {
+    kind: "fight.turnStart",
+    id: int(parts[0], "GTS.id"),
+    durationMs: int(parts[1], "GTS.durationMs"),
+    total: optInt(parts[2], "GTS.total"),
+    passive: parts[3] === "1",
+  };
+}
+
+// common/SocketManager.java:1127-1139
+function parseTurnEnd(line: string): FightTurnEndPacket {
+  return { kind: "fight.turnEnd", id: int(rest(line, "GTF"), "GTF.id") };
+}
+
+// common/SocketManager.java:1142-1153
+function parseTurnReady(line: string): FightTurnReadyPacket {
+  return { kind: "fight.turnReady", id: int(rest(line, "GTR"), "GTR.id") };
+}
+
+// common/SocketManager.java:906-930 (a todo el combate), :932-960 (a un jugador)
+function parseTurnStats(line: string): FightTurnStatsPacket {
+  const body = rest(line, "GTM");
+  const entries: FightTurnStatsEntry[] = [];
+  if (body === "") return { kind: "fight.turnStats", entries };
+  if (!body.startsWith("|")) fail("GTM: se esperaba '|' tras el prefijo");
+  for (const part of body.slice(1).split("|")) {
+    if (part === "") continue;
+    const f = part.split(";");
+    const id = int(f[0], "GTM.id");
+    if (f[1] === "1") {
+      entries.push({ id, dead: true });
+      continue;
+    }
+    if (f[1] !== "0") fail("GTM: se esperaba 0 o 1 en el campo de muerte");
+    if (f.length < 8)
+      fail(`GTM: la entrada tiene ${f.length} campos, minimo 8`);
+    const cell = int(f[5], "GTM.cell");
+    entries.push({
+      id,
+      dead: false,
+      hp: int(f[2], "GTM.hp"),
+      ap: int(f[3], "GTM.ap"),
+      mp: int(f[4], "GTM.mp"),
+      cell: cell === -1 ? null : cell,
+      hpMax: int(f[7], "GTM.hpMax"),
+    });
+  }
+  return { kind: "fight.turnStats", entries };
+}
+
+// common/SocketManager.java:988-1000
+function parseActionsStart(line: string): FightActionsStartPacket {
+  return { kind: "fight.actionsStart", id: int(rest(line, "GAS"), "GAS.id") };
+}
+
+// common/SocketManager.java:1102-1109; fight/Fight.java:7090-7106
+function parseActionsEnd(line: string): FightActionsEndPacket {
+  const [n, id] = splitExact(rest(line, "GAF"), "|", 2, "GAF");
+  return {
+    kind: "fight.actionsEnd",
+    n: int(n, "GAF.n"),
+    id: int(id, "GAF.id"),
+  };
+}
+
+// common/SocketManager.java:1192-1235 (tres variantes; la del lanzador lleva 9 campos)
+function parseEffect(line: string): FightEffectPacket {
+  const f = rest(line, "GIE").split(";");
+  if (f.length < 8) {
+    fail(`GIE: se esperaban al menos 8 campos, llegaron ${f.length}`);
+  }
+  return {
+    kind: "fight.effect",
+    effectId: int(f[0], "GIE.effectId"),
+    targetId: int(f[1], "GIE.targetId"),
+    values: [f[2] ?? "", f[3] ?? "", f[4] ?? "", f[5] ?? ""],
+    turns: int(f[6], "GIE.turns"),
+    spellId: int(f[7], "GIE.spellId"),
+    casterId: optInt(f[8], "GIE.casterId"),
+  };
+}
+
+// fight/Challenge.java:104-114 (`parseToPacket`); common/SocketManager.java:2624-2643
+function parseChallenge(line: string): FightChallengePacket {
+  const f = rest(line, "Gd").split(";");
+  if (f.length < 6) {
+    fail(`Gd: se esperaban al menos 6 campos, llegaron ${f.length}`);
+  }
+  return {
+    kind: "fight.challenge",
+    type: int(f[0], "Gd.type"),
+    targetId: optInt(f[2], "Gd.targetId"),
+    xpBonus: intOrZero(f[3], "Gd.xpBonus"),
+    dropBonus: intOrZero(f[5], "Gd.dropBonus"),
+  };
+}
+
+function decodeCulprit(text: string): string {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+}
+
+function challengeResult(
+  line: string,
+  prefix: "GdOK" | "GdKO",
+): FightChallengeResultPacket {
+  const f = rest(line, prefix).split(";");
+  const culprit = f[1];
+  return {
+    kind: "fight.challengeResult",
+    type: int(f[0], `${prefix}.type`),
+    success: prefix === "GdOK",
+    culprit: culprit === undefined ? null : decodeCulprit(culprit),
+    failedTurn: optInt(f[2], `${prefix}.turn`),
+  };
+}
+
+// fight/Challenge.java:70-77 (`getPacketEndFight`, `challengeWin`); SocketManager.java:2624-2643
+function parseChallengeOk(line: string): FightChallengeResultPacket {
+  return challengeResult(line, "GdOK");
+}
+
+// fight/Challenge.java:80-101 (`challengeLoose`, `failurePacket`); SocketManager.java:2624-2643
+function parseChallengeKo(line: string): FightChallengeResultPacket {
+  return challengeResult(line, "GdKO");
+}
+
+// common/SocketManager.java:1354-1366; fight/traps/Trap.java:86-101; fight/traps/Glyph.java:90-135
+function parseZone(line: string): FightZonePacket {
+  const body = rest(line, "GDZ");
+  const entries: {
+    add: boolean;
+    cell: number;
+    size: number;
+    color: number;
+  }[] = [];
+  for (const part of body.split("|")) {
+    if (part === "") continue;
+    const sign = part.charAt(0);
+    if (sign !== "+" && sign !== "-") {
+      fail(`GDZ: signo invalido en ${JSON.stringify(part)}`);
+    }
+    const [cell, size, color] = splitExact(part.slice(1), ";", 3, "GDZ.entry");
+    entries.push({
+      add: sign === "+",
+      cell: int(cell, "GDZ.cell"),
+      size: int(size, "GDZ.size"),
+      color: int(color, "GDZ.color"),
+    });
+  }
+  if (entries.length === 0) fail("GDZ: sin entradas");
+  return { kind: "fight.zone", entries };
+}
+
+// common/SocketManager.java:1393-1400; fight/traps/Trap.java:88-101; fight/traps/Glyph.java:93-133
+function parseCellOverride(line: string): MapCellOverridePacket {
+  const body = rest(line, "GDC");
+  const entries: { cell: number; data: string | null }[] = [];
+  for (const part of body.split("|")) {
+    if (part === "") continue;
+    const f = part.split(";");
+    const data = f[1];
+    entries.push({
+      cell: int(f[0], "GDC.cell"),
+      data: data === undefined || data === "" ? null : data,
+    });
+  }
+  if (entries.length === 0) fail("GDC: sin entradas");
+  return { kind: "map.cellOverride", entries };
+}
+
 /**
- * Entradas de la familia. Vacía en T1: T2 añade una por prefijo (`GJK`, `GP`, `GIC`, `GICe`,
- * `GR`, `GS`, `GTL`, `GTS`, `GTF`, `GTR`, `GTM`, `GAS`, `GAF`, `GIE`, `Gd`, `GdOK`, `GdKO`,
- * `GDZ`, `GE`, `GV`, `FC`, `GDC`).
+ * `<plantilla>~<cantidad>[~<rareza>],...` (`Fight.java:6373,6413`). Las entradas sin `~` (el `0`
+ * de relleno de las líneas de honor, `Fight.java:6624`) se ignoran.
  */
-export const FIGHT_ENTRIES: readonly FamilyEntry<FightPacket>[] = [];
+function parseDrops(text: string | undefined): FightDrop[] {
+  const drops: FightDrop[] = [];
+  if (text === undefined || text === "") return drops;
+  for (const entry of text.split(",")) {
+    if (!entry.includes("~")) continue;
+    const [template, quantity, rarity] = entry.split("~");
+    drops.push({
+      templateId: int(template, "GE.drop.template"),
+      quantity: int(quantity, "GE.drop.quantity"),
+      rarity: optInt(rarity, "GE.drop.rarity"),
+    });
+  }
+  return drops;
+}
+
+function resultCode(text: string | undefined): 0 | 2 | 5 | 6 {
+  const n = int(text, "GE.result");
+  if (n === 0 || n === 2 || n === 5 || n === 6) return n;
+  return fail(`GE.result: valor inesperado ${n}`);
+}
+
+// fight/Fight.java:6562-6572 (ganador), :6604-6623 (honor), :6704-6706 (perdedor), :6834-6840 (recaudador)
+function parseResultLine(raw: string, type: 0 | 1): FightResultLine | null {
+  const f = raw.split(";");
+  // La agresión deja una línea `;;0;0;0;0;0` suelta tras la del jugador (`Fight.java:6624`).
+  if (f[0] === "") return null;
+  const result = resultCode(f[0]);
+  const n = (i: number, what: string): number => intOrZero(f[i], `GE.${what}`);
+  if (result === 6) {
+    return { kind: "chest", drops: parseDrops(f[1]), kamas: n(2, "kamas") };
+  }
+  const common = {
+    result,
+    id: n(1, "id"),
+    name: f[2] ?? "",
+    level: n(3, "level"),
+    bonus: n(4, "bonus"),
+    dead: f[5] === "1",
+  };
+  if (type === 0) {
+    return {
+      kind: "xp",
+      ...common,
+      xpMin: n(6, "xpMin"),
+      xp: n(7, "xp"),
+      xpMax: n(8, "xpMax"),
+      xpWon: n(9, "xpWon"),
+      xpGuild: n(10, "xpGuild"),
+      xpMount: n(11, "xpMount"),
+      drops: parseDrops(f[12]),
+      kamas: n(13, "kamas"),
+    };
+  }
+  return {
+    kind: "honor",
+    ...common,
+    honorMin: n(6, "honorMin"),
+    honor: n(7, "honor"),
+    honorMax: n(8, "honorMax"),
+    honorWon: n(9, "honorWon"),
+    grade: n(10, "grade"),
+    dishonor: n(11, "dishonor"),
+    dishonorWon: n(12, "dishonorWon"),
+    alignment: optInt(f[13], "GE.alignment"),
+    drops: parseDrops(f[14]),
+    kamas: n(15, "kamas"),
+    xpMin: n(16, "xpMin"),
+    xp: n(17, "xp"),
+    xpMax: n(18, "xpMax"),
+    xpWon: n(19, "xpWon"),
+  };
+}
+
+// fight/Fight.java:5258-5272 (cabecera de `getGE`), :5306-5340, :6562-6706, :6834-6840
+function parseEnd(line: string): FightEndPacket {
+  const parts = rest(line, "GE").split("|");
+  if (parts.length < 3) {
+    fail(`GE: se esperaban al menos 3 campos, llegaron ${parts.length}`);
+  }
+  const [duration, stars] = (parts[0] ?? "").split(";");
+  const type = int(parts[2], "GE.type");
+  if (type !== 0 && type !== 1) fail(`GE.type: valor inesperado ${type}`);
+  const lines: FightResultLine[] = [];
+  for (const raw of parts.slice(3)) {
+    if (raw === "") continue;
+    const parsed = parseResultLine(raw, type);
+    if (parsed !== null) lines.push(parsed);
+  }
+  return {
+    kind: "fight.end",
+    durationMs: int(duration, "GE.durationMs"),
+    stars: optInt(stars, "GE.stars"),
+    initiatorId: int(parts[1], "GE.initiatorId"),
+    type,
+    lines,
+  };
+}
+
+// common/SocketManager.java:970-974
+function parseLeave(line: string): FightLeavePacket {
+  if (rest(line, "GV") !== "") fail("GV: sobran datos");
+  return { kind: "fight.leave" };
+}
+
+// fight/Fight.java:1382,1388 (al arrancar); game/GameClient.java:7491 (al expulsado)
+function parseClosedNotice(line: string): FightClosedNoticePacket {
+  if (rest(line, "FC") !== "") fail("FC: sobran datos");
+  return { kind: "fight.closedNotice" };
+}
+
+/** Entradas de la familia. Los prefijos más largos (`GICe`, `GdOK`, `GdKO`) ganan a `GIC` y `Gd`. */
+export const FIGHT_ENTRIES: readonly FamilyEntry<FightPacket>[] = [
+  {
+    prefix: "GJK",
+    kind: "fight.join",
+    source: "common/SocketManager.java:484-495,743-747",
+    parse: parseJoin,
+  },
+  {
+    prefix: "GP",
+    kind: "fight.places",
+    source: "common/SocketManager.java:497-508,749-755",
+    parse: parsePlaces,
+  },
+  {
+    prefix: "GIC",
+    kind: "fight.positions",
+    source: "common/SocketManager.java:629-638,824-869",
+    parse: parsePositions,
+  },
+  {
+    prefix: "GICe",
+    kind: "fight.positionError",
+    source: "common/SocketManager.java:629-638,824-869",
+    parse: parsePositionError,
+  },
+  {
+    prefix: "GR",
+    kind: "fight.ready",
+    source: "common/SocketManager.java:721-738",
+    parse: parseReady,
+  },
+  {
+    prefix: "GS",
+    kind: "fight.start",
+    source: "common/SocketManager.java:871-888",
+    parse: parseStart,
+  },
+  {
+    prefix: "GTL",
+    kind: "fight.turnList",
+    source: "fight/Fight.java:7004-7011; common/SocketManager.java:890-905",
+    parse: parseTurnList,
+  },
+  {
+    prefix: "GTS",
+    kind: "fight.turnStart",
+    source: "common/SocketManager.java:949-958,963-967",
+    parse: parseTurnStart,
+  },
+  {
+    prefix: "GTF",
+    kind: "fight.turnEnd",
+    source: "common/SocketManager.java:1127-1139",
+    parse: parseTurnEnd,
+  },
+  {
+    prefix: "GTR",
+    kind: "fight.turnReady",
+    source: "common/SocketManager.java:1142-1153",
+    parse: parseTurnReady,
+  },
+  {
+    prefix: "GTM",
+    kind: "fight.turnStats",
+    source: "common/SocketManager.java:906-930,932-960",
+    parse: parseTurnStats,
+  },
+  {
+    prefix: "GAS",
+    kind: "fight.actionsStart",
+    source: "common/SocketManager.java:988-1000",
+    parse: parseActionsStart,
+  },
+  {
+    prefix: "GAF",
+    kind: "fight.actionsEnd",
+    source: "common/SocketManager.java:1102-1109; fight/Fight.java:7090-7106",
+    parse: parseActionsEnd,
+  },
+  {
+    prefix: "GIE",
+    kind: "fight.effect",
+    source: "common/SocketManager.java:1192-1235",
+    parse: parseEffect,
+  },
+  {
+    prefix: "Gd",
+    kind: "fight.challenge",
+    source: "fight/Challenge.java:104-114; common/SocketManager.java:2624-2643",
+    parse: parseChallenge,
+  },
+  {
+    prefix: "GdOK",
+    kind: "fight.challengeResult",
+    source: "fight/Challenge.java:70-77; common/SocketManager.java:2624-2643",
+    parse: parseChallengeOk,
+  },
+  {
+    prefix: "GdKO",
+    kind: "fight.challengeResult",
+    source: "fight/Challenge.java:80-101; common/SocketManager.java:2624-2643",
+    parse: parseChallengeKo,
+  },
+  {
+    prefix: "GDZ",
+    kind: "fight.zone",
+    source:
+      "common/SocketManager.java:1354-1366; fight/traps/Trap.java:86-101; fight/traps/Glyph.java:90-135",
+    parse: parseZone,
+  },
+  {
+    prefix: "GDC",
+    kind: "map.cellOverride",
+    source:
+      "common/SocketManager.java:1393-1400; fight/traps/Trap.java:88-101; fight/traps/Glyph.java:93-133",
+    parse: parseCellOverride,
+  },
+  {
+    prefix: "GE",
+    kind: "fight.end",
+    source: "fight/Fight.java:5258-5272,5306-5340,6562-6706,6834-6840",
+    parse: parseEnd,
+  },
+  {
+    prefix: "GV",
+    kind: "fight.leave",
+    source: "common/SocketManager.java:970-974",
+    parse: parseLeave,
+  },
+  {
+    prefix: "FC",
+    kind: "fight.closedNotice",
+    source: "fight/Fight.java:1382,1388; game/GameClient.java:7491",
+    parse: parseClosedNotice,
+  },
+];

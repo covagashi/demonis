@@ -301,6 +301,7 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   (enfriamientos en pelea, `SocketManager.java:3011,3028`) y de `SLo-` (`Player.java:2155`); hoy salen como
   `malformed` por el despacho de prefijo más largo. Registrar `SLA` y `SLo` en el sprint 17. **Sprint 17 T1:**
   tipos `spell.launchedCooldown` y `spell.option` en `packets/control.ts`; los registra T2 y T5 aplica `SLA`.
+  **Sprint 17 T2: hecho** (`SLA` y `SLo` registrados en `CONTROL_ENTRIES`).
 
 ## Sprint 16, T1 (chat: protocolo y estado)
 

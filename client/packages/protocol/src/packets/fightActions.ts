@@ -1,4 +1,6 @@
-import type { GmEntry } from "./actor";
+import { DEFAULT_PARSE_CONTEXT } from "../context";
+import { fail, flag, int } from "../fields";
+import { type GmEntry, parseActorWire } from "./actor";
 
 /**
  * Acciones `GA` de pelea (sprint 17, T1: solo tipos; `parseFightAction` lo implementa T2 en este
@@ -211,3 +213,307 @@ export type FightAction =
 
 /** Valores de `FightAction["t"]`. */
 export type FightActionTag = FightAction["t"];
+
+// ---------------------------------------------------------------------------------------------
+// parseFightAction (sprint 17, T2). Fuentes relativas a `02-game/src/`; líneas verificadas contra
+// 1.8.102 (las del sprint estaban desplazadas).
+// ---------------------------------------------------------------------------------------------
+
+const LP_TYPES: readonly number[] = [100, 108, 110];
+const AP_TYPES: readonly number[] = [101, 102, 111, 120, 168];
+const MP_TYPES: readonly number[] = [127, 128, 129, 78, 169];
+const SUMMON_TYPES: readonly number[] = [180, 181, 780, 147, 185, 2144];
+const VISUAL_TYPES: readonly number[] = [208, 228];
+const MESSAGE_TYPES: readonly number[] = [
+  105, 164, 106, 107, 130, 132, 140, 151, 166, 149, 165, 2011,
+];
+const DUEL_TYPES: readonly number[] = [900, 901, 902, 903];
+const BUFF_TYPES: ReadonlySet<number> = new Set(FIGHT_BUFF_ACTION_TYPES);
+
+/** Entero con signo opcional (`"+8"` = 8, `"-0"` = 0). */
+function signed(text: string | undefined, what: string): number {
+  const t = text?.trim();
+  const n = int(t?.startsWith("+") ? t.slice(1) : t, what);
+  return n === 0 ? 0 : n;
+}
+
+/** Valores de `params` partidos por `,` y recortados. */
+function values(params: string, min: number, what: string): string[] {
+  const parts = params.split(",").map((part) => part.trim());
+  if (parts.length < min) {
+    fail(
+      `${what}: se esperaban al menos ${min} valores, llegaron ${parts.length}`,
+    );
+  }
+  return parts;
+}
+
+// fight/Fight.java:3363-3382 (`buildSpellVisualPacket`)
+function parseSpellAnim(text: string): FightSpellAnim {
+  if (text === "-1") return { kind: "none" };
+  if (text === "-2") return { kind: "noneWithEffect" };
+  return {
+    kind: "names",
+    names: text.split("~").map((n) => (/^-?\d+$/.test(n) ? `anim${n}` : n)),
+  };
+}
+
+function parseFightActionOrThrow(type: number, params: string): FightAction {
+  if (LP_TYPES.includes(type)) {
+    // fight/spells/Effect.java:1051,1711,1723; common/SocketManager.java:1017-1035
+    const v = values(params, 2, `GA${type}`);
+    return {
+      t: "lp",
+      type: type as FightLpActionType,
+      targetId: int(v[0], `GA${type}.target`),
+      delta: signed(v[1], `GA${type}.delta`),
+      element:
+        v[2] === undefined || v[2] === ""
+          ? null
+          : int(v[2], `GA${type}.element`),
+    };
+  }
+  if (AP_TYPES.includes(type)) {
+    // fight/Fight.java:3324,3349 (el cierre `GA;102;<id>;<id>,-0` es 102 con delta 0)
+    const v = values(params, 2, `GA${type}`);
+    return {
+      t: "ap",
+      type: type as FightApActionType,
+      targetId: int(v[0], `GA${type}.target`),
+      delta: signed(v[1], `GA${type}.delta`),
+    };
+  }
+  if (MP_TYPES.includes(type)) {
+    // fight/Fight.java:3797,5195
+    const v = values(params, 2, `GA${type}`);
+    return {
+      t: "mp",
+      type: type as FightMpActionType,
+      targetId: int(v[0], `GA${type}.target`),
+      delta: signed(v[1], `GA${type}.delta`),
+    };
+  }
+  if (SUMMON_TYPES.includes(type)) {
+    // fight/spells/Effect.java:2020,2192: entrada `GM` sin `GM|`
+    if (!params.startsWith("+")) {
+      fail(`GA${type}: la entrada GM no empieza por +`);
+    }
+    const entry: GmEntry = {
+      op: "add",
+      actor: parseActorWire(params.slice(1), {
+        ...DEFAULT_PARSE_CONTEXT,
+        fighting: true,
+      }),
+    };
+    return { t: "summon", type: type as FightSummonActionType, entry };
+  }
+  if (VISUAL_TYPES.includes(type)) {
+    // fight/Fight.java:3384-3402 (`sendSpellVisualEffect`)
+    const v = values(params, 5, `GA${type}`);
+    return {
+      t: "visual",
+      type: type as FightVisualActionType,
+      cell: int(v[0], `GA${type}.cell`),
+      gfx: int(v[1], `GA${type}.gfx`),
+      visualType: int(v[2], `GA${type}.visualType`),
+      anim: v[3] ?? "",
+      level: int(v[4], `GA${type}.level`),
+    };
+  }
+  if (MESSAGE_TYPES.includes(type)) {
+    // dofus/aks/GameActions.as:505-605,679-733: solo registro
+    const v = params === "" ? [] : params.split(",").map((part) => part.trim());
+    const first = v[0];
+    return {
+      t: "message",
+      type: type as FightMessageActionType,
+      targetId:
+        first !== undefined && /^-?\d+$/.test(first)
+          ? int(first, `GA${type}.target`)
+          : null,
+      values: v.slice(1),
+    };
+  }
+  if (DUEL_TYPES.includes(type)) {
+    // common/SocketManager.java:445-475
+    const dtype = type as FightDuelActionType;
+    if (type === 903) {
+      return { t: "duel", type: dtype, otherId: null, error: params };
+    }
+    return {
+      t: "duel",
+      type: dtype,
+      otherId: int(params, `GA${type}.otherId`),
+      error: null,
+    };
+  }
+  if (BUFF_TYPES.has(type)) {
+    // dofus/aks/GameActions.as:606-678. Si falta `<turnos>` se toma 0 (sin duración).
+    const v = values(params, 2, `GA${type}`);
+    return {
+      t: "buff",
+      type,
+      targetId: int(v[0], `GA${type}.target`),
+      value: signed(v[1], `GA${type}.value`),
+      turns:
+        v[2] === undefined || v[2] === "" ? 0 : signed(v[2], `GA${type}.turns`),
+    };
+  }
+  switch (type) {
+    case 0:
+      // common/SocketManager.java:1052-1075 (`GA;0`)
+      return { t: "reject" };
+    case 1:
+      // fight/Fight.java:3673-3722 (`onFighterDeplace`)
+      if (params === "") fail("GA1: camino vacio");
+      return { t: "move", path: params };
+    case 103:
+      // common/SocketManager.java:1180-1188
+      return { t: "die", targetId: int(params, "GA103.target") };
+    case 104:
+      // fight/Fight.java:3689-3697 (placaje fallido)
+      return { t: "tackle" };
+    case 4: {
+      // fight/spells/Effect.java:1231-1234
+      const v = values(params, 2, "GA4");
+      return {
+        t: "teleport",
+        targetId: int(v[0], "GA4.target"),
+        cell: int(v[1], "GA4.cell"),
+      };
+    }
+    case 5: {
+      // fight/spells/Effect.java:1092,1137
+      const v = values(params, 2, "GA5");
+      return {
+        t: "slide",
+        targetId: int(v[0], "GA5.target"),
+        cell: int(v[1], "GA5.cell"),
+      };
+    }
+    case 11: {
+      // dofus/aks/GameActions.as:323-328
+      const v = values(params, 2, "GA11");
+      return {
+        t: "direction",
+        targetId: int(v[0], "GA11.target"),
+        dir: int(v[1], "GA11.dir"),
+      };
+    }
+    case 50:
+      // fight/spells/Effect.java:1277
+      return { t: "carry", carriedId: int(params.trim(), "GA50.carried") };
+    case 51:
+      // fight/spells/Effect.java:1303
+      return { t: "throw", cell: int(params.trim(), "GA51.cell") };
+    case 52: {
+      // dofus/aks/GameActions.as:346-357
+      const v = values(params, 2, "GA52");
+      return {
+        t: "uncarry",
+        carriedId: int(v[0], "GA52.carried"),
+        cell: int(v[1], "GA52.cell"),
+      };
+    }
+    case 950: {
+      // fight/spells/Effect.java:910; common/SocketManager.java:78-90
+      const v = values(params, 3, "GA950");
+      return {
+        t: "state",
+        targetId: int(v[0], "GA950.target"),
+        stateId: int(v[1], "GA950.state"),
+        on: flag(v[2], "GA950.on"),
+      };
+    }
+    case 150: {
+      // fight/Fighter.java:1344; dofus/aks/GameActions.as:693-726
+      const v = values(params, 2, "GA150");
+      return {
+        t: "invisible",
+        targetId: int(v[0], "GA150.target"),
+        turns: int(v[1], "GA150.turns"),
+      };
+    }
+    case 300: {
+      // fight/Fight.java:3314,3363-3382
+      const v = values(params, 7, "GA300");
+      return {
+        t: "spell",
+        spellId: int(v[0], "GA300.spell"),
+        cell: int(v[1], "GA300.cell"),
+        gfx: int(v[2], "GA300.gfx"),
+        level: int(v[3], "GA300.level"),
+        visualType: int(v[4], "GA300.visualType"),
+        anim: parseSpellAnim(v[5] ?? ""),
+        front: flag(v[6], "GA300.front"),
+      };
+    }
+    case 301:
+      // fight/Fight.java:3166 (arma, `"0"`), :3318 (hechizo, mismo visual del 300)
+      return { t: "critical", weapon: params === "0", raw: params };
+    case 302:
+      // fight/Fight.java:3298
+      return { t: "criticalFail", spellId: int(params.trim(), "GA302.spell") };
+    case 303:
+      // fight/Fight.java:3163
+      return { t: "weapon", cell: int(params.trim(), "GA303.cell") };
+    case 305:
+      // fight/Fight.java:3090,3111,3153
+      return { t: "weaponFail" };
+    case 306:
+    case 307: {
+      // fight/traps/Trap.java:104-109 (306); fight/traps/Glyph.java:70-75 (307, con espacios)
+      const v = values(params, 6, `GA${type}`);
+      return {
+        t: type === 306 ? "trap" : "glyph",
+        spellId: int(v[0], `GA${type}.spell`),
+        cell: int(v[1], `GA${type}.cell`),
+        gfx: int(v[2], `GA${type}.gfx`),
+        level: int(v[3], `GA${type}.level`),
+        casterId: int(v[5], `GA${type}.caster`),
+      };
+    }
+    case 308:
+    case 309: {
+      // fight/spells/Effect.java (esquiva de PA y de PM)
+      const v = values(params, 2, `GA${type}`);
+      return {
+        t: type === 308 ? "dodgeAp" : "dodgeMp",
+        targetId: int(v[0], `GA${type}.target`),
+        value: signed(v[1], `GA${type}.value`),
+      };
+    }
+    case 200: {
+      // dofus/aks/GameActions.as:734-739
+      const v = values(params, 2, "GA200");
+      return {
+        t: "objectFrame",
+        cell: int(v[0], "GA200.cell"),
+        frame: int(v[1], "GA200.frame"),
+      };
+    }
+    case 999:
+      // fight/traps/Trap.java:86-101; fight/traps/Glyph.java:84-110; GameActions.as:757-758
+      if (params === "") fail("GA999: linea vacia");
+      return { t: "command", line: params };
+    default:
+      return { t: "unknown", type, params, error: null };
+  }
+}
+
+/**
+ * Lee los `params` de un `GA` de pelea (`move.action.params`) según su `type`. Pura y nunca
+ * lanza: si los `params` no cuadran, da `{ t: "unknown", type, params, error }`.
+ */
+export function parseFightAction(type: number, params: string): FightAction {
+  try {
+    return parseFightActionOrThrow(type, params);
+  } catch (error) {
+    return {
+      t: "unknown",
+      type,
+      params,
+      error: error instanceof Error ? error.message : String(error),
+    };
+  }
+}
