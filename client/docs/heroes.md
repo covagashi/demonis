@@ -1,8 +1,9 @@
-# Contrato del modo Héroes (sprint 19)
+# Contrato del modo Héroes (sprints 19 y 20)
 
-Arquitectura del modo Héroes: quién llama a quién, invariantes I1 a I7, firmas que implementa cada
-tarea del sprint 19 (T2 a T9) y desviaciones respecto al texto del sprint. Lo escribe T1 (OPUS); lo
-leen T2 a T9 y los sprints 20 a 22.
+Arquitectura del modo Héroes: quién llama a quién, invariantes I1 a I13, firmas que implementa cada
+tarea de los sprints 19 (T2 a T9) y 20 (T3 a T12) y desviaciones respecto al texto de cada sprint.
+Las secciones 1 a 9 son del sprint 19; las 10 a 16, del sprint 20 (Héroes II). Lo escriben las T1
+(OPUS) de cada sprint; lo leen sus tareas y los sprints 21 a 23.
 
 Fuentes: `sprints/sprint-19-heroes-i.md` («Contexto mínimo»), `docs/CONTRACTS.md` C1, C2, C4, C7 y
 C8, y D §2.1 a §2.8 (`docs/research/02-funciones-demonis.md`). Las reglas de `HeroesManager` son las
@@ -381,3 +382,255 @@ callbacks), `heroSecrets.ts` (credenciales), `heroesSettings.ts` (`settings.hero
 - **e2e** (`sprint19 switch hero`): tras los atajos, abre el panel con el botón, ve las dos tarjetas
   (`Dcuno` principal y `Dcdos`), «Ver» pasa a `h1` y `Ctrl+clic` en el retrato a `h2`, ambos sin
   tráfico; `Alt+H` cierra y abre, `Esc` cierra.
+
+## 10. Héroes II (sprint 20): dónde vive cada pieza
+
+Fuentes: `sprints/sprint-20-heroes-ii.md` («Contexto mínimo»), `docs/CONTRACTS.md` C3, C4 y C8
+(«Ampliaciones (sprint 20)») y el Java de `Demonis/02-game/src/feature/heroes/` (1.8.102). Las
+reglas de los orquestadores son las de `Demonis/03-retro/heroes/` (`team-actions.cjs`,
+`team-preparation.cjs`, `world-follow.cjs`, `inventory-transfer.cjs`, `quest-sync.cjs`),
+reescritas en TypeScript propio.
+
+| Pieza | Fichero | Tarea |
+|---|---|---|
+| Datos de `YHT`/`YHQ` (`HeroTeamReply`, `HeroTeamSnapshot`, `HeroTeamState`, `HERO_TEAM_LIMITS`...) | `packages/game-core/src/state/heroTeam.ts` (reexportado por `heroes/types.ts`) | T1 |
+| Tipos de orquestadores, vistas y constantes de texto | `packages/game-core/src/heroes/types.ts` | T1 |
+| `selectHeroFightView` | `packages/game-core/src/selectors/heroFight.ts` | T1 (hecho, con test) |
+| `ItemInstance`, `ItemEffect`, `ItemRarity` | `packages/protocol/src/items/itemString.ts` (tipos); `parseItemString` y `parseItemList` | T1 tipos, T4 cuerpos |
+| `PartyState`, `PartyMember`, `ExchangeState`, `DemonisState.heroTeam` | `packages/game-core/src/state/types.ts` | T1 tipos, T3 y T4 reducers |
+| Intenciones `heroTeam*`, `heroQuestReplay`, `teamCommand`, `requestTrade`... | `packages/game-core/src/intents/types.ts` (fuera de `Intent`) | T1 tipos; T3, T4 y T10 cuerpos y alta en `Intent` |
+| `createTeamClient`, `createTeamDashboard`, `translateServerMessage` | `heroes/team-client.ts`, `heroes/dashboard.ts`, `heroes/messages.ts` | T1 firma, T3 cuerpo |
+| `deriveHeroFightEvents`, `turnAttention` | `heroes/fight-events.ts` | T1 firma, T5 cuerpo |
+| `createTeamPlanner` (`planStages` ya hecho) | `heroes/plans.ts` | T1 firma, T6 cuerpo |
+| `formationTarget` | `heroes/formation.ts` | T1 firma, T7 cuerpo |
+| `createWorldFollow` | `heroes/follow.ts` | T1 firma, T8 cuerpo |
+| `createInventoryTransfer` | `heroes/transfer.ts` | T1 firma, T9 cuerpo |
+| `createQuestSync`, `createTeamPreparation` | `heroes/quest-sync.ts`, `heroes/preparation.ts` | T1 firma, T10 cuerpo |
+| `useHeroTeam()` y cableado de los orquestadores | `apps/desktop/src/renderer/heroes/` (`controller.ts`, `HeroesHost.tsx`) | T11 |
+| `ReadySection`, `FollowSection`, `InventoriesTab`, `TurnQueueStrip` | `packages/ui/src/heroes/` | T11, T12 |
+
+Todo se exporta desde `@dc/game-core`. Hasta que cada tarea entregue su cuerpo, la función lanza
+`new Error("not implemented")`.
+
+## 11. Quién llama a quién (sprint 20)
+
+```
+             HeroesManager (T2 del 19) ── snapshot: filas, epoch, activeId, cola de turnos
+                    ▲ receive(id, epoch, ev)                       │ change
+                    │                                              ▼
+ Session h1 … hN ──┬── deriveHeroEvents + deriveHeroFightEvents (T5, mismo seq) ──► HeroesHost
+  (una por héroe,  │                                                                 │ crea por conexión
+   C4; cada una    │                                                                 ▼
+   con su socket)  │        ┌──────────────── TeamClientSource ─── TeamClient(hN) (T3: uuid, seq, 400 ms)
+                   │        │                                         │ heroTeamRead / heroTeamAction
+                   │        ▼                                         ▼ (intenciones de SU sesión, I8)
+                   │   TeamDashboard (T3) ◄─ notify(world, fight-end)  Session hN ─► YHT|… ─► servidor
+                   │     │ read() por sesión, foto por identidad
+                   │     ▼
+                   │   TeamPlanner (T6) ── grant por el TeamClient del maestro,
+                   │     │                  acción por el TeamClient de cada objetivo
+                   │   WorldFollow (T8) ── world-follow por el TeamClient de cada héroe;
+                   │     │                  moveTo (GA001) por la Session de cada seguidor
+                   │   InventoryTransfer (T9) ── requestTrade/offerItem/toggleReady por la
+                   │     │                        Session del que hace cada paso
+                   │   QuestSync (T10) ── heroQuestReplay por la Session de cada secundaria
+                   │   TeamPreparation (T10) ── teamCommand por la Session activa (el maestro)
+                   │     ▼
+                   └─► snapshot() de cada uno ──► useHeroTeam() (C8) ──► ReadySection,
+                                                  FollowSection, InventoriesTab, TurnQueueStrip
+```
+
+- Cada orquestador recibe el gestor (filas, `epoch`, personaje), un `HeroSessionLookup`
+  (`get(id)` de las sesiones del host) y, si habla `YHT`, el `TeamClientSource`. Ninguno tiene
+  socket propio: todo lo que sale es una intención de la `Session` del héroe al que afecta.
+- `HeroesHost` (T11) crea un `TeamClient` por conexión (al crear la `Session` de esa fila y
+  `epoch`) y lo cierra con ella; así el `seq` vuelve a 1 al reconectar, como el contador del
+  servidor (`HeroTeamActions.java:21`, por `GameClient`).
+- Tras `manager.receive`, el host llama a `dashboard.notify(id, ev)`. El planificador llama a
+  `dashboard.invalidate()` al terminar un plan.
+- `deriveHeroFightEvents(prev, next, seq)` se encadena tras `deriveHeroEvents` en la misma
+  suscripción y con el mismo `seq` (I2 sigue valiendo: secuencia estrictamente creciente).
+
+## 12. Invariantes (sprint 20)
+
+- **(I8)** Cada petición sale por el socket del héroe al que afecta, nunca por otro. El `grant`
+  sale por el maestro; la acción de cada destinatario, por el suyo; el `GA001` de cada seguidor,
+  por el suyo; en la transferencia, cada paso por la sesión que lo hace (invita quien elige el
+  usuario, acepta el otro, añade y confirma el donante, confirma el receptor); el `YHQ` de cada
+  secundaria, por la suya.
+- **(I9)** Nada se repite tras `refused` o `uncertain`. Un `uncertain` (también el de los 10 s
+  sin respuesta del `TeamClient`) bloquea a ese héroe para las etapas siguientes; un seguidor
+  rechazado queda suspendido hasta «Reanudar»; una transferencia fallida no se reintenta ni se
+  invierte la invitación.
+- **(I10)** Cada orquestador captura `{sessionId, epoch, characterId}` (`HeroIdentity`) al
+  empezar y aborta si cambia en cualquiera de las sesiones implicadas (reconexión, otro
+  personaje). La foto del panel guarda su identidad `epoch:characterId` y se descarta si no
+  coincide.
+- **(I11)** Un único plan y una única transferencia a la vez. Preparar un plan sustituye al
+  guardado si no está en marcha; `run` con otro en marcha se rechaza; `InventoryTransfer.run` con
+  otra en marcha resuelve `ok: false` sin enviar nada.
+- **(I12)** El maestro confirmado sale de `read` (`master` de la foto,
+  `HeroTeamProtocol.java:55-58`); el previsto (`heroes.preferences.master`) nunca es autoridad:
+  solo decide a quién se pide el `grant` y es el respaldo de `leader()` cuando nadie lo confirma.
+- **(I13)** En pelea, cada héroe juega desde su socket (sin `.onewindows`). La vista salta a la
+  sesión a la que le toca (`turn-start` con `controllable`) y las intenciones de pelea salen por
+  esa sesión; ninguna sesión manda `Gt` ni acciones fuera de su turno.
+
+## 13. Reglas que fija este contrato (sprint 20)
+
+1. **Vista de pelea.** `selectHeroFightView(state)` es `null` fuera de pelea o sin personaje. Es el
+   mismo objeto mientras `state.fight` no cambie. `actorId` es `fight.turn?.actorId ?? null`: un
+   `GTF` lo deja en `null` sin tocar `turnSerial`, así que T5 detecta `turn-end` cuando `actorId`
+   pasa de un id a `null` con el mismo `turnSerial`, o cuando `turnSerial` cambia con un turno
+   anterior abierto. `phase: "ended"` llega con `GE`; `null`, con `GV` o el `GDM` siguiente.
+2. **`controllable`** (tabla del sprint) usa `ownFighterId` y `controlledId` de la vista; con
+   `spectator` siempre es `false`.
+3. **Respuesta `YHT` única.** `HeroTeamReply` es la respuesta ya interpretada: la guarda el reducer
+   de `heroes.team` en `demonis.heroTeam.replies` (FIFO de 32 por uuid) y la devuelve
+   `TeamClient.request`, que la busca por su uuid en el estado de su sesión. Los resultados que el
+   cliente resuelve sin servidor llevan `local` (`busy`, `timeout`, `fight`, `invalid`,
+   `identity`, `phase`, `closed`), `raw: null` y el mensaje ya en español.
+4. **Mensajes.** `message` del servidor va en francés hasta la UI o el planificador, que lo pasan
+   por `translateServerMessage`. `PlanResult.message` ya está en español. Los textos locales nunca
+   pasan por la tabla.
+5. **Intercambio observado por cambio.** `exchange` puede pasar por estados de un solo paquete
+   (`result`, `ERE` sin intercambio, que se borran con el paquete siguiente). T9 observa cada
+   cambio con `session.subscribe` y usa el sondeo de 200 ms solo para contar los 40 intentos de
+   cada etapa.
+6. **Grupo con solo invitación.** `PIK` donde el personaje es el invitado crea `PartyState` con
+   `leaderId: null`, `leaderName: null`, `members` vacío e `invite`.
+7. **Transferencia, guids.** `TransferStack.guid` es el número del inventario (hex en `ASK` y
+   `OAKO`, ya convertido); `offerItem` lo manda en decimal.
+8. **Formación.** `FormationInput.lastStepDir` es la dirección 0 a 7 de `directionBetween` del
+   último paso del maestro; T7 saca de ella el vector lógico de `line`. El mapa es el `PathMap` de
+   C5 (`selectMapGrid` encaja).
+9. **Gráficos del seguimiento** (T8): `WorldModelOptions` gana `heroTeam?: { graphics:
+   FollowGraphics; characterIds: ReadonlySet<number> }`; el modelo lo copia y `diffWorld(prev,
+   next)` lo lee de `next` sin cambiar de firma.
+10. **Atajo `leader`.** `selectLeader(snapshot, prefs, follow.leader()?.id ?? null)`.
+
+## 14. Firmas por tarea (sprint 20)
+
+### T3: `TeamClient`, `TeamDashboard`, mensajes
+
+```ts
+createTeamClient({ session, clock, uuid }): TeamClient
+// TeamClient = { sessionId; request(kind: HeroTeamRequestKind, action?: HeroTeamAction, args?: readonly string[]): Promise<HeroTeamReply>; pending(): number; close(): void }
+createTeamDashboard({ manager, clients: TeamClientSource, clock }): TeamDashboard
+// TeamDashboard = { read(id, force?): Promise<HeroTeamSnapshot | null>; get(id): TeamDashboardEntry | null; relation(id): string;
+//                   notify(id, ev: HeroEvent): void; invalidate(): void; setPanelOpen(open): void;
+//                   snapshot(): TeamDashboardSnapshot; on("change", cb): () => void; close(): void }
+translateServerMessage(fr: string): string        // sin traducción: fr + SERVER_MESSAGE_SUFFIX
+// Intenciones (intents/heroes.ts): heroTeamRead{uuid}, heroTeamQuery{uuid, what}, heroTeamQuests{uuid, token, page},
+// heroTeamAction{uuid, action, seq, args}; emisores out.heroes.{teamRead, teamQuests, teamSets, teamConsumables, teamAction, questReplay}
+```
+
+`request("action", ...)` asigna `seq` (desde 1, por cliente) en el momento del envío, en el orden
+de llamada. `request` nunca rechaza.
+
+### T4: grupo, intercambio e inventario
+
+```ts
+// protocol: parseItemString(s): ItemInstance; parseItemList(s): ItemInstance[]  (items/itemString.ts)
+// state/types.ts: PartyState { leaderId; leaderName; members: ReadonlyMap<number, PartyMember>; invite }
+//                 ExchangeState { type; peerId?; phase; requestedBy?; local; distant; ready; result?; lastError }
+//                 InventoryState.items: ReadonlyMap<number, ItemInstance>
+// intents/exchange.ts: requestTrade{playerId}, acceptTrade, offerItem{guid, quantity}, toggleReady, leaveExchange
+```
+
+### T5: eventos de pelea y aviso
+
+```ts
+selectHeroFightView(state: SessionState): HeroFightView | null      // hecho en T1
+deriveHeroFightEvents(prev: SessionState, next: SessionState, seq: () => number): HeroEvent[]
+turnAttention({ notice: "turn-active" | "turn-end" | null, focused, name }): { title: string | null; flash: boolean }
+// title: «Te toca: <nombre> · Demonis» o WINDOW_TITLE; null = no tocarlo
+```
+
+### T6: planificador
+
+```ts
+createTeamPlanner({ manager, clients, dashboard, prefs: () => HeroesPreferences, clock, uuid }): TeamPlanner
+// TeamPlanner = { plan(kind, options?): PlanPrepareResult; cancel(token); run(token, { shouldStop? }): Promise<PlanRunResult>;
+//                 snapshot(): PlannerSnapshot; on("change", cb); close() }
+// PlannerSnapshot = { running; stage: { index, total, action } | null; plan: PlanView | null; last: PlanResult[] }
+// PlanView = { token, kind, master: HeroIdentity, expiresAt, stages, entries: PlanEntry[] }
+planStages(kind: PlanKind, loot: boolean): readonly PlanAction[]   // hecho en T1
+PLAN_STAGE_LABELS: Record<PlanAction, string>
+```
+
+La selección (`HeroRef`) se resuelve contra las filas del gestor por `profileKey` y
+`character.id`. Los ids del `grant` son los `characterId` de todos los objetivos, separados por coma.
+
+### T7: formaciones
+
+```ts
+formationTarget(input: FormationInput): number | null
+// FormationInput = { map: PathMap; anchor; formation: FollowFormation; lastStepDir: number | null; start;
+//                    reserved: ReadonlySet<number>; occupied: ReadonlySet<number>; exit: boolean; canMoveAllDirections: boolean }
+```
+
+### T8: seguimiento a pie
+
+```ts
+createWorldFollow({ manager, sessions: HeroSessionLookup, clients, dashboard, prefs, clock }): WorldFollow
+// WorldFollow = { leader(): FollowLeader | null; status(id): FollowRowStatus; gather(ids); resume(id); invalidate();
+//                 snapshot(): WorldFollowSnapshot; on("change", cb); close() }
+// FollowRowStatus = { kind: FollowStatusKind; text; reason: FollowSuspendReason | null }   (FOLLOW_STATUS_TEXTS, FOLLOW_SUSPEND_TEXTS)
+// FollowRoute = { map, cell, exit, lastStepDir, at, only: SessionId[] | null }
+// FollowLeader = { id, characterId, name, origin: "confirmed" | "planned" | "primary" }
+```
+
+### T9: transferencia
+
+```ts
+createInventoryTransfer({ manager, sessions, clock }): InventoryTransfer
+// InventoryTransfer = { run(req: TransferRequest): Promise<TransferResult>; snapshot(): TransferProgress; on("change", cb); close() }
+// TransferRequest = { from, to, items: { guid, quantity }[], inviter: "source" | "target" }
+// TransferProgress = { busy, stage: TransferStage | null, done, total, error, diagnostic: TransferDiagnostic | null }
+```
+
+### T10: misiones y respaldo
+
+```ts
+createQuestSync({ manager, sessions }): QuestSync          // { snapshot(): { notices: QuestSyncNotice[] }; on("change", cb); close() }
+createTeamPreparation({ manager, sessions, clock }): TeamPreparation
+// TeamPreparation = { run(includeDrop): Promise<PreparationResult>; snapshot(): PreparationSnapshot; on("change", cb); close() }
+// Intenciones: heroQuestReplay{characterId, ticket} → YHQ|…; teamCommand{command} (TEAM_COMMANDS) → BM*|<comando>|
+```
+
+### T11 y T12: UI
+
+```ts
+useHeroTeam(): HeroTeamView     // { dashboard: TeamDashboardSnapshot; plan: PlannerSnapshot; follow: WorldFollowSnapshot; transfer: TransferProgress }
+```
+
+Los componentes de `packages/ui/src/heroes/` son presentacionales (C8): reciben las instantáneas y
+devuelven acciones por callbacks; el pegamento vive en `apps/desktop/src/renderer/heroes/`.
+
+## 15. Desviaciones respecto al texto del sprint 20
+
+| # | Texto del sprint | Contrato | Motivo |
+|---|---|---|---|
+| D10 | «Si el `Clock` no tiene temporizadores, `setTimeout(cb, ms): () => void`» | Se usa el del sprint 03: `setTimeout(fn, ms): TimerHandle` y `clearTimeout(h)`, con `createFakeClock` | Ya tiene temporizadores; cambiar la firma rompería C1, la sesión y los tests |
+| D11 | Intenciones `heroTeamRead`, `heroTeamQuery{what: "sets" \| "consumables"}`, `heroTeamAction` | Añade `heroTeamQuests{uuid, token, page}` | El emisor `teamQuests` existe y `request("quests")` necesita una intención para salir por la sesión |
+| D12 | Kind `item.weight` (`Ow`) | No se crea: `Ow` ya es `inventory.pods` (sprint 16, `SocketManager.java:305-308`) con su reducer de `pods` | Regla del sprint: no duplicar un `kind` de `PACKET_TABLE` |
+| D13 | Añadir `turnSerial` y `controlledId` si faltan | Ya existían (sprint 17) con test (`fight: GTS repeated actor still increments serial`); el reducer no cambia | Nada que ampliar |
+| D14 | `HeroTeamReply` en el estado y `Promise<HeroTeamReply>` en `request` | Un solo tipo interpretado (§13.3) con `local` para los resultados sin servidor | Un nombre, dos usos; el planificador no reinterpreta JSON |
+| D15 | `snapshot()` del planificador = `{ running, plan, last }` | Añade `stage`; `plan.master` es `HeroIdentity` y `plan` lleva `stages`; `PlanResult.message` ya en español | T11 pinta «Etapa 2 de 5: …» y los resultados traducidos |
+| D16 | `TeamDashboard` con `read`, `relation` y `setPanelOpen` | Añade `get`, `notify(id, ev)`, `invalidate`, `snapshot`, `on("change")` y `close`; `relation` recibe el `SessionId` | El host le pasa los eventos `world`/`fight-end`, el planificador lo invalida y `useHeroTeam` necesita la instantánea |
+| D17 | Líneas de la 1.8.60 | 1.8.102: secuencia `HeroTeamActions.java:62` (no `:43`), uuid repetido `:61`, `grant` `:84-90`, reglas por acción `:92-133`, `unavailable` `:29-35`, `travel` `:39-54`; enganche de diálogos `GameClient.java:2873, 2877` (no `2837, 2841`); `YHQE1` `:406` | `Demonis/` es 1.8.102; comprobado con grep |
+| D18 | `travel`: `refused` en mazmorra; tabla de mensajes | En la 1.8.102 `travel` exige el mismo grupo («Même groupe requis», `:44`), rechaza prisión y eventos (`:46`) y Gladiatrool (`:48`), y la mazmorra ya no es restricción (`:36-38`). Mensajes fuera de la tabla: «Regroupement interdit en prison ou pendant un événement», «Gladiatrool : utilisez le parcours de la partie», «Carte du maître rejointe (sans coût)» (la tabla dice «(règle native .tp, sans coût)»), «Téléportation non confirmée ; vérifier avant toute nouvelle action», «Ensembles natifs relus», «Consommables autorisés relus» y los dos «Quête Héros inchangée : …» (`HeroQuestSync.java:82, 86`) | T3 los traduce (los de misión por prefijo); `prepare` hace `group` antes de `travel`, así que el orden de etapas sigue valiendo |
+| D19 | `ERE<c>` → `lastError` | `ExchangeState.lastError`; sin intercambio, `ERE` crea uno en `closing` con `result: "cancelled"` (§13.5) | `ERE` llega también cuando la invitación falla y no hay intercambio |
+| D20 | `PartyState` con `leaderId` y `leaderName` | Ambos `number \| null` y `string \| null` | Una invitación sin grupo (§13.6) |
+| D21 | `local.items: Map<guid, {qty, rarity}>` sin tipo de rareza | `rarity: number \| null` (decimal tal cual) en los dos lados | El paquete trae la rareza en decimal; la interpretación en tiers es de `ItemInstance` |
+| D22 | `demonis.heroTeam` | `DemonisState` pasa de `Record<string, unknown>` a interfaz con `heroTeam` obligatorio (vacío en `createInitialState`) y marcas sueltas | Tipado del campo sin perder `heroesEnabled` ni `prestige` |
+| D23 | `turnAttention({ notice, focused, name })` | `notice: "turn-active" \| "turn-end" \| null`; `title: null` = no tocar el título | `turn-end` no es un `HeroNoticeKind` |
+| D24 | `createQuestSync({ manager, sessions })` | Sin reloj: la hora del aviso es el `at` del ticket | El reducer ya la guarda |
+| D25 | `planStages` dentro de `plan()` | `planStages(kind, loot)` exportada y hecha en T1 | Tabla pura que también lee la UI (barra de etapa) |
+| D26 | `ItemInstance` en `game-core` | Tipos en `packages/protocol/src/items/itemString.ts`; `game-core` los reexporta. `InventoryState.tool` sigue `ItemInstance \| null` (el sprint 21 dice `number \| null`) | `parseItemString` está en `protocol`, que no importa `game-core`; `tool` es del sprint 21 |
+
+## 16. Preguntas abiertas (sprint 20)
+
+Ninguna nueva de impacto alto. Las del sprint siguen con su opción provisional; la 1 (turno de una
+invocación controlada) queda resuelta en el tipo: `controllable` cuenta `controlledId`.

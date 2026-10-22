@@ -94,7 +94,12 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "lastSendAt": {},
     "lines": [],
   },
-  "demonis": {},
+  "demonis": {
+    "heroTeam": {
+      "questTickets": [],
+      "replies": [],
+    },
+  },
   "dialog": null,
   "duel": null,
   "exchange": null,

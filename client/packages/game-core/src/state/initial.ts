@@ -31,7 +31,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
     chat: { lines: [], channels: "", lastSendAt: {} },
     exchange: null,
     dialog: null,
-    demonis: {},
+    demonis: { heroTeam: { replies: new Map(), questTickets: [] } },
     pending: {
       move: {
         status: "idle",

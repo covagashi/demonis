@@ -4,7 +4,13 @@
  * `ReadonlyMap`.
  */
 
-import type { ItemShortcut, ItemWire, PacketOf } from "@dc/protocol";
+import type {
+  ItemEffect,
+  ItemInstance,
+  ItemShortcut,
+  ItemWire,
+  PacketOf,
+} from "@dc/protocol";
 
 import type { Actor } from "../actors/types";
 import type { ChatLine } from "../chat/types";
@@ -16,6 +22,7 @@ import type {
   FightState,
   PendingFightState,
 } from "./fight";
+import type { HeroTeamState } from "./heroTeam";
 
 export type Phase =
   | "idle"
@@ -194,9 +201,12 @@ export interface StatsState {
   readonly range: number;
   readonly regen: RegenState | null;
 }
-/** Objeto del inventario; provisional = `ItemWire` (lo detalla el sprint 21). */
-export type ItemInstance = ItemWire;
-/** Inventario; forma del sprint 21. */
+/**
+ * Objeto del inventario con la firma del sprint 21 (T2), fijada por el sprint 20 (T1):
+ * `packages/protocol/src/items/itemString.ts`. Lo carga `ASK` y lo actualizan `item.*` (T4).
+ */
+export type { ItemEffect, ItemInstance };
+/** Inventario; forma del sprint 21. `items` por guid (sprint 20, T4). */
 export interface InventoryState {
   items: ReadonlyMap<number, ItemInstance>;
   /** Barra de objetos (`OrA`/`OrR`): posición 1 a 30. */
@@ -218,8 +228,38 @@ export interface SpellsState {
   /** Barra de hechizos (`SL`/`SM`/`SR`): posición 1 a 31 -> id de hechizo. */
   shortcuts: ReadonlyMap<number, number>;
 }
-/** Grupo; lo detalla el sprint 20. */
-export type PartyState = Readonly<Record<string, unknown>>;
+/**
+ * Miembro del grupo (`PM+`/`PM~`, `common/SocketManager.java:1708-1745`), con los nombres del
+ * sprint 23 (T2). Colores en decimal (`-1` = sin color).
+ */
+export interface PartyMember {
+  id: number;
+  name: string;
+  gfx: number;
+  colors: readonly [number, number, number];
+  /** Campo de accesorios tal cual (`,,,,`). */
+  accessories: string;
+  hp: { cur: number; max: number };
+  level: number;
+  initiative: number;
+  prospection: number;
+}
+/** Invitación pendiente (`PIK<invitador>|<invitado>`). */
+export interface PartyInvite {
+  from: string;
+  to: string;
+}
+/**
+ * Grupo (C4, sprint 20 T4, subconjunto del `PartyState` del sprint 23 con sus nombres). El
+ * sprint 23 añade `following`, `compass` y `locations` sin renombrar nada. Con solo una
+ * invitación (`PIK` sin grupo) existe con `leaderId === null` y `members` vacío.
+ */
+export interface PartyState {
+  leaderId: number | null;
+  leaderName: string | null;
+  members: ReadonlyMap<number, PartyMember>;
+  invite: PartyInvite | null;
+}
 /** Chat; forma del sprint 16. */
 export interface ChatState {
   /** Máximo 500; las más antiguas se descartan (`chat/reducer.ts`). */
@@ -231,12 +271,56 @@ export interface ChatState {
   /** Brújula del servidor (`IC<x>|<y>`); ausente tras `IC|`. Alimenta la bandera del minimapa. */
   compass?: { x: number; y: number };
 }
-/** Intercambio; lo detalla el sprint 20. */
-export type ExchangeState = Readonly<Record<string, unknown>>;
+/** Pila ofrecida por este lado (`EMKO+<guid>|<cant>|<rareza>`). */
+export interface ExchangeLocalItem {
+  qty: number;
+  /** Rareza en decimal tal cual llega; `null` si no viene. */
+  rarity: number | null;
+}
+/** Pila ofrecida por el otro lado (`EmKO+<guid>|<cant>|<plantilla>|<efectos>|<rareza>`). */
+export interface ExchangeDistantItem {
+  qty: number;
+  templateId: number;
+  effects: readonly ItemEffect[];
+  rarity: number | null;
+}
+/** Un lado del intercambio: pilas por guid (decimal) y kamas. */
+export interface ExchangeSide<T> {
+  items: ReadonlyMap<number, T>;
+  kamas: number;
+}
+/**
+ * Intercambio (C4, sprint 20 T4, subconjunto del `ExchangeState` del sprint 22 T3 con sus
+ * nombres; el 22 añade `npcId`, `shop` y `storage`). Reglas del reducer en el sprint 20, T4:
+ * `ERK` crea `requested`, `ECK` pasa a `open`, cualquier movimiento pone `ready` a falso en los
+ * dos lados, `EVa` deja `result: "done"`, `EV` deja `"cancelled"` y el paquete siguiente deja
+ * `exchange = null`. Un `ERE<c>` guarda `lastError`; si no había intercambio, crea uno con
+ * `phase: "closing"`, `result: "cancelled"` y `lastError`, que también se borra con el paquete
+ * siguiente (por eso T9 observa cada cambio de estado, no solo el sondeo).
+ */
+export interface ExchangeState {
+  type: number;
+  peerId?: number;
+  phase: "requested" | "open" | "closing";
+  requestedBy?: number;
+  local: ExchangeSide<ExchangeLocalItem>;
+  distant: ExchangeSide<ExchangeDistantItem>;
+  ready: { local: boolean; distant: boolean };
+  result?: "done" | "cancelled";
+  /** Código de `ERE<c>` (`O`, `E`, `S`, `T`, `J`, `o`, `I`); `null` si no hubo. */
+  lastError: string | null;
+}
 /** Diálogo con PNJ; lo detalla el sprint 20. */
 export type DialogState = Readonly<Record<string, unknown>>;
-/** Funciones propias de Demonis (`YH*`, `ZHA`...); lo detalla el sprint 19. */
-export type DemonisState = Readonly<Record<string, unknown>>;
+/**
+ * Funciones propias de Demonis (`YH*`, `ZHA`...). `heroTeam` (sprint 20) guarda las respuestas
+ * `YHT` y los tickets `YHQ` (`state/heroTeam.ts`); el resto son marcas sueltas por conexión
+ * (`heroesEnabled` del sprint 19, `prestige` del 28).
+ */
+export interface DemonisState {
+  readonly heroTeam: HeroTeamState;
+  readonly [flag: string]: unknown;
+}
 /**
  * Movimiento propio visto desde la sesión (sprint 14, C4). `transmitting` = `GA001` enviado y sin
  * difusión todavía; `moving` = difusión recibida (también la del Autopilot) y sin `GKK`/`GKE`.

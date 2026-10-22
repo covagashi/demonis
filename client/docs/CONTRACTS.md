@@ -216,6 +216,27 @@ parsers, `parseFightAction` y emisores de T2. Firmas y reglas de lectura en `doc
 - `out.fight.{place, swap, moveControlled, ready, castSpell, weaponAttack, pass, leave, kick, challenge,
   acceptChallenge, refuseChallenge}` en `emit/fight.ts`.
 
+### Ampliaciones (sprint 20)
+
+Añaden, no cambian. Tipos de los paquetes y parsers en T3 y T4; contrato en `docs/heroes.md` §10
+a §15.
+
+- Kinds `heroes.team` (`YHT|<uuid>|<json>`, `feature/heroes/HeroTeamProtocol.java:29`) y
+  `heroes.questTicket` (`YHQ|<id>|<ticket>`, `HeroQuestSync.java:61`); emisores
+  `out.heroes.{teamRead, teamQuests, teamSets, teamConsumables, teamAction, questReplay}`.
+- Grupo con los nombres del sprint 23: `party.invite` (`PIK`), `party.inviteError` (`PIE`),
+  `party.create` (`PCK`), `party.leader` (`PL`), `party.members` (`PM`), `party.refused` (`PR`),
+  `party.leave` (`PV`).
+- Intercambio con los nombres del sprint 22: `exchange.request` (`ERK`), `exchange.requestError`
+  (`ERE`), `exchange.create` (`ECK`), `exchange.localMove` (`EMK`), `exchange.distantMove`
+  (`EmK`), `exchange.ready` (`EK`), `exchange.leave` (`EV`).
+- Inventario con los nombres del sprint 21: `item.add` (`OAKO`), `item.change` (`OCO`),
+  `item.remove` (`OR`), `item.quantity` (`OQ`), `item.move` (`OM`). `Ow` **no** gana kind nuevo:
+  sigue siendo `inventory.pods` (sprint 16; `docs/heroes.md` D12).
+- `ItemInstance`, `ItemEffect` e `ItemRarity` (firma del sprint 21 T2) en
+  `packages/protocol/src/items/itemString.ts` (tipos en T1); `parseItemString` y `parseItemList`
+  en T4.
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -520,6 +541,45 @@ createHeroLauncher({ manager, sessions, secrets, roster, clock }): HeroLauncher 
   `altKey`, `shiftKey`), en el que encaja un `KeyboardEvent`.
 - C1, C2 y C7 se usan tal cual (`open`/`close` con la cola antiflood, `secrets`, `store`,
   `showSession`).
+
+### Ampliaciones (sprint 20)
+
+Añaden, salvo lo marcado como **cambio**. Tipos en `packages/game-core/src/heroes/types.ts` y
+`state/heroTeam.ts` (T1); arquitectura, invariantes I8 a I13, firmas de T3 a T12 y desviaciones
+D10 a D26 en `docs/heroes.md` §10 a §15.
+
+```ts
+// state/heroTeam.ts (reexportado por heroes/types.ts): HeroTeamAction, PlanAction, HeroTeamRequestKind,
+// ActionStatus, HeroTeamLocalReason, HeroTeamSnapshot (foto read), HeroTeamFight, HeroTeamFighter,
+// HeroTeamSet, HeroTeamConsumable, HeroTeamReply, HeroQuestTicket, HeroTeamState, HERO_TEAM_LIMITS, HERO_TEAM_UUID_RE
+// SessionState.demonis.heroTeam = { replies: ReadonlyMap<string, HeroTeamReply> /* FIFO 32 */, questTickets: HeroQuestTicket[] /* FIFO 8 */ }
+// state/types.ts: PartyState { leaderId: number | null; leaderName: string | null; members: ReadonlyMap<number, PartyMember>; invite: PartyInvite | null }
+//   PartyMember { id, name, gfx, colors, accessories, hp: { cur, max }, level, initiative, prospection }
+//   ExchangeState { type; peerId?; phase: "requested" | "open" | "closing"; requestedBy?; local: ExchangeSide<ExchangeLocalItem>;
+//                   distant: ExchangeSide<ExchangeDistantItem>; ready: { local, distant }; result?: "done" | "cancelled"; lastError: string | null }
+//   InventoryState.items: ReadonlyMap<number, ItemInstance>   // ItemInstance de @dc/protocol (sprint 21)
+selectHeroFightView(state): HeroFightView | null   // selectors/heroFight.ts (hecho en T1)
+// HeroFightView = { fightKey; phase: "placement" | "active" | "ended"; actorId: number | null; turnSerial; ownFighterId; controlledId: number | null; spectator }
+createTeamClient({ session, clock, uuid }); createTeamDashboard({ manager, clients, clock }); translateServerMessage(fr)   // T3
+deriveHeroFightEvents(prev, next, seq); turnAttention({ notice, focused, name })                                          // T5
+createTeamPlanner({ manager, clients, dashboard, prefs, clock, uuid }); planStages(kind, loot) /* hecho */                  // T6
+formationTarget(input: FormationInput): number | null                                                                      // T7
+createWorldFollow({ manager, sessions, clients, dashboard, prefs, clock })                                                 // T8
+createInventoryTransfer({ manager, sessions, clock })                                                                      // T9
+createQuestSync({ manager, sessions }); createTeamPreparation({ manager, sessions, clock })                                 // T10
+// intents/types.ts (fuera de Intent hasta T3, T4 y T10): HeroTeamIntent = heroTeamRead{uuid} | heroTeamQuery{uuid, what} |
+//   heroTeamQuests{uuid, token, page} | heroTeamAction{uuid, action, seq, args} | heroQuestReplay{characterId, ticket} | teamCommand{command}
+// ExchangeIntent = requestTrade{playerId} | acceptTrade | offerItem{guid, quantity} | toggleReady | leaveExchange
+```
+
+- **Cambio:** `DemonisState` deja de ser `Record<string, unknown>` y pasa a interfaz con
+  `heroTeam` obligatorio (vacío en `createInitialState`) más marcas sueltas por conexión
+  (`heroesEnabled`, `prestige`). `PartyState`, `ExchangeState` e `ItemInstance` dejan de ser
+  provisionales. Nadie llenaba `inventory.items`, así que el cambio de `ItemInstance` no toca datos.
+- `FightState.turnSerial` y `controlledId` ya existían (sprint 17); no cambian.
+- `Clock` se usa tal cual (`setTimeout` devuelve `TimerHandle`, `clearTimeout`); los tests usan
+  `createFakeClock` y nunca `sleep`.
+- Las funciones lanzan `not implemented` hasta que su tarea las implemente.
 
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
@@ -1014,6 +1074,18 @@ useHeroCard(sessionId: SessionId): HeroCard    // selectHeroCard del estado de e
 - Panel Héroes en `packages/ui/src/heroes/` (T8, T9): componentes presentacionales con
   `sessionId` explícito, como el HUD.
 
+### Ampliaciones (sprint 20)
+
+Añaden, no cambian. Firma en T1; el hook lo implementa T11 en `HeroesHost.tsx`.
+
+```ts
+useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: PlannerSnapshot; follow: WorldFollowSnapshot; transfer: TransferProgress }
+```
+
+- Cada instantánea es estable (mismo objeto mientras no cambia) para `useSyncExternalStore`.
+- `ReadySection`, `FollowSection`, `InventoriesTab` y `TurnQueueStrip` (`packages/ui/src/heroes/`)
+  son presentacionales, con `sessionId` explícito donde pintan una sesión.
+
 ## Ampliaciones aceptadas (registro)
 
 | Fecha | Contrato | Ampliación | Sprint que la introduce |
@@ -1079,6 +1151,9 @@ useHeroCard(sessionId: SessionId): HeroCard    // selectHeroCard del estado de e
 | 22-oct-2026 | C3 | Emisor `out.demonis.heroesEnable()` (`YHQE1`, `GameClient.java:406`) | 19 T1 |
 | 22-oct-2026 | C4 | Módulo `heroes/` (tipos, `createHeroesManager`, `deriveHeroEvents`, `selectHeroCard`, persistencia, atajos, `routeAudio`, `createHeroLauncher`; firmas) e intención `heroesEnable`; `HeroRow.lastError` y `HeroCard.phase` (`docs/heroes.md` §7) | 19 T1 |
 | 22-oct-2026 | C8 | Firmas de `useHeroes()` y `useHeroCard(sessionId)` | 19 T1 |
+| 22-oct-2026 | C3 | Kinds `heroes.team`, `heroes.questTicket`, `party.*`, `exchange.*` e `item.*` del sprint 20 (sin `item.weight`: `Ow` sigue siendo `inventory.pods`), emisores `out.heroes.*` y tipos `ItemInstance`, `ItemEffect`, `ItemRarity` (`docs/heroes.md` §10 y D12) | 20 T1 |
+| 22-oct-2026 | C4 | Héroes II: `state/heroTeam.ts`, tipos de orquestadores en `heroes/types.ts`, `selectHeroFightView`, `PartyState`, `ExchangeState`, `ItemInstance` del sprint 21, intenciones `HeroTeamIntent` y `ExchangeIntent` (fuera de `Intent`). **Cambio:** `DemonisState` con `heroTeam` obligatorio (`docs/heroes.md` §10 a §15) | 20 T1 |
+| 22-oct-2026 | C8 | Firma de `useHeroTeam()` (`HeroTeamView`) | 20 T1 |
 
 ## C9. Fixtures
 

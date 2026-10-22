@@ -28,6 +28,11 @@ export {
   type ServerLineDecoder,
 } from "./framing";
 export type {
+  ItemEffect,
+  ItemInstance,
+  ItemRarity,
+} from "./items/itemString";
+export type {
   AccountCommunityPacket,
   AccountNicknamePacket,
   AccountPacket,

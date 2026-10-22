@@ -2,6 +2,7 @@
 
 import type { ChatItemRef } from "../chat/types";
 import type { Effect } from "../session/autoReplies";
+import type { HeroTeamAction } from "../state/heroTeam";
 import type { Language, SessionState } from "../state/types";
 
 export interface LoginIntent {
@@ -223,6 +224,85 @@ export type SpellCastFailure =
 export interface HeroesEnableIntent {
   type: "heroesEnable";
 }
+
+/**
+ * Intenciones del equipo Héroes (sprint 20). T1 fija los tipos; T3 (`YHT`) y T10 (`YHQ` y
+ * comandos) las implementan en `intents/heroes.ts` y las añaden a `Intent` y a `handleIntent`.
+ * Solo las usan `TeamClient`, `QuestSync` y `TeamPreparation`, siempre sobre la sesión del héroe
+ * al que afectan (I8). `uuid` cumple `HERO_TEAM_UUID_RE`.
+ */
+export interface HeroTeamReadIntent {
+  type: "heroTeamRead";
+  uuid: string;
+}
+export interface HeroTeamQueryIntent {
+  type: "heroTeamQuery";
+  uuid: string;
+  what: "sets" | "consumables";
+}
+/** `YHT|<uuid>|quests|<token>|<página>` (desviación D11: el sprint no le dio intención). */
+export interface HeroTeamQuestsIntent {
+  type: "heroTeamQuests";
+  uuid: string;
+  token: string;
+  page: number;
+}
+/** `YHT|<uuid>|<acción>|<seq>|<args codificados>`; `seq` lo asigna el `TeamClient`. */
+export interface HeroTeamActionIntent {
+  type: "heroTeamAction";
+  uuid: string;
+  action: HeroTeamAction;
+  seq: number;
+  args: readonly string[];
+}
+/** `YHQ|<idPersonajeOrigen>|<ticket>` desde una secundaria. */
+export interface HeroQuestReplayIntent {
+  type: "heroQuestReplay";
+  characterId: string;
+  ticket: string;
+}
+/** `BM*|<comando>|` con la lista blanca `TEAM_COMMANDS`. */
+export interface TeamCommandIntent {
+  type: "teamCommand";
+  command: string;
+}
+export type HeroTeamIntent =
+  | HeroTeamReadIntent
+  | HeroTeamQueryIntent
+  | HeroTeamQuestsIntent
+  | HeroTeamActionIntent
+  | HeroQuestReplayIntent
+  | TeamCommandIntent;
+
+/**
+ * Intercambio entre jugadores con los nombres del sprint 22 (subconjunto del sprint 20, T4, que
+ * las implementa en `intents/exchange.ts` y las añade a `Intent`). Reglas locales: no en pelea;
+ * cantidad entre 1 y la disponible; objeto con `position === -1`.
+ */
+export interface RequestTradeIntent {
+  type: "requestTrade";
+  playerId: number;
+}
+export interface AcceptTradeIntent {
+  type: "acceptTrade";
+}
+export interface OfferItemIntent {
+  type: "offerItem";
+  guid: number;
+  quantity: number;
+}
+export interface ToggleReadyIntent {
+  type: "toggleReady";
+}
+export interface LeaveExchangeIntent {
+  type: "leaveExchange";
+}
+export type ExchangeIntent =
+  | RequestTradeIntent
+  | AcceptTradeIntent
+  | OfferItemIntent
+  | ToggleReadyIntent
+  | LeaveExchangeIntent;
 
 export type Intent =
   | MoveSpellShortcutIntent

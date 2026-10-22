@@ -119,7 +119,7 @@ describe("deriveHeroEvents", () => {
   it("emits prestige only when demonis.prestige exists and changes", () => {
     const base = withState({ phase: "world", character: CHARACTER });
     expect(deriveHeroEvents(base, { ...base }, counter())).toEqual([]);
-    const next = { ...base, demonis: { prestige: 3 } };
+    const next = { ...base, demonis: { ...base.demonis, prestige: 3 } };
     expect(deriveHeroEvents(base, next, counter())).toEqual([
       { type: "prestige", sequence: 1, characterId: "38", prestige: 3 },
     ]);
@@ -133,7 +133,7 @@ describe("deriveHeroEvents", () => {
       phase: "world",
       character: CHARACTER,
       map: MAP(1),
-      demonis: { prestige: 2 },
+      demonis: { ...prev.demonis, prestige: 2 },
     });
     const events = deriveHeroEvents(prev, next, seq);
     expect(events.map((e) => e.type)).toEqual([

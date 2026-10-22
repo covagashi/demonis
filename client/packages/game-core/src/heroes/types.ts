@@ -1,7 +1,10 @@
 /**
- * Contrato del módulo Héroes (sprint 19, T1). Tipos y constantes; las funciones viven en
- * `manager.ts`, `events.ts`, `card.ts`, `persistence.ts`, `controls.ts`, `audio.ts` y
- * `launcher.ts`. Arquitectura, invariantes I1 a I7 y reparto por tarea en `docs/heroes.md`.
+ * Contrato del módulo Héroes (sprint 19, T1; ampliado por el sprint 20, T1). Tipos y constantes;
+ * las funciones viven en `manager.ts`, `events.ts`, `card.ts`, `persistence.ts`, `controls.ts`,
+ * `audio.ts` y `launcher.ts` (sprint 19) y en `team-client.ts`, `dashboard.ts`, `messages.ts`,
+ * `plans.ts`, `preparation.ts`, `fight-events.ts`, `formation.ts`, `follow.ts`, `transfer.ts` y
+ * `quest-sync.ts` (sprint 20). Arquitectura, invariantes I1 a I13 y reparto por tarea en
+ * `docs/heroes.md`.
  *
  * Fuente de las reglas: `Demonis/03-retro/heroes/session-manager.cjs` (`HeroesSessions`),
  * `roster-store.cjs`, `team-preferences.cjs`, `team-compositions.cjs` y `comfort-settings.cjs`
@@ -10,7 +13,16 @@
 
 import type { Clock } from "../clock";
 import type { LangData } from "../lang/types";
+import type { PathMap } from "../rules/pathfinding";
 import type { Session } from "../session/createSession";
+import type {
+  ActionStatus,
+  HeroTeamAction,
+  HeroTeamReply,
+  HeroTeamRequestKind,
+  HeroTeamSnapshot,
+  PlanAction,
+} from "../state/heroTeam";
 import type { SessionState } from "../state/types";
 import type { SessionId } from "../transport";
 
@@ -637,4 +649,591 @@ export interface HeroLauncher {
   enableAll(): void;
   /** Suelta las suscripciones del lanzador. */
   dispose(): void;
+}
+
+// =============================================================================================
+// Héroes II (sprint 20, T1). Arquitectura, invariantes I8 a I13 y firmas de T3 a T12 en
+// `docs/heroes.md` §10 a §14. Los datos del protocolo `YHT`/`YHQ` viven en `state/heroTeam.ts`
+// (sin dependencias, para que `DemonisState` los use) y se reexportan aquí.
+// =============================================================================================
+
+export {
+  type ActionStatus,
+  HERO_TEAM_LIMITS,
+  HERO_TEAM_UUID_RE,
+  type HeroQuestTicket,
+  type HeroTeamAction,
+  type HeroTeamConsumable,
+  type HeroTeamFight,
+  type HeroTeamFighter,
+  type HeroTeamLocalReason,
+  type HeroTeamReply,
+  type HeroTeamRequestKind,
+  type HeroTeamSet,
+  type HeroTeamSnapshot,
+  type HeroTeamState,
+  type PlanAction,
+} from "../state/heroTeam";
+
+/** Lo que los orquestadores necesitan del registro de sesiones (`HeroSessionPort.get`). */
+export interface HeroSessionLookup {
+  get(id: SessionId): Session | undefined;
+}
+
+/**
+ * Identidad de una conexión capturada al empezar una orden (I10): si al comprobarla otra vez la
+ * fila tiene otro `epoch` o la sesión otro personaje, la orden se aborta.
+ */
+export interface HeroIdentity {
+  readonly sessionId: SessionId;
+  readonly epoch: number;
+  readonly characterId: string;
+  readonly name: string;
+}
+
+// ---------------------------------------------------------------------------------------------
+// TeamClient (T3): `YHT` por la conexión de una sesión
+// ---------------------------------------------------------------------------------------------
+
+export interface TeamClientOptions {
+  /** La sesión cuyo socket usa (I8). Un `TeamClient` por conexión: `seq` vuelve a 1 al reconectar. */
+  readonly session: Session;
+  readonly clock: Clock;
+  /** `crypto.randomUUID()` en la app; determinista en los tests. */
+  readonly uuid: () => string;
+}
+
+/**
+ * Cliente `YHT` de una conexión. `request` nunca rechaza: los fallos locales vuelven como
+ * `HeroTeamReply` con `local` (I9: nada se reenvía, tampoco tras `timeout`).
+ *
+ * - `kind: "read" | "sets" | "consumables"`: sin `action` ni `args`.
+ * - `kind: "quests"`: `args = [token, página]` (token vacío en la página 0).
+ * - `kind: "action"`: `action` obligatoria; `args` son los parámetros tras `<seq>` sin codificar
+ *   (`grant`: `[acción, "id1,id2"]`; destinatario: `[grant]`; `world-follow`: `["0"|"1"|"legacy"]`).
+ */
+export interface TeamClient {
+  readonly sessionId: SessionId;
+  request(
+    kind: HeroTeamRequestKind,
+    action?: HeroTeamAction,
+    args?: readonly string[],
+  ): Promise<HeroTeamReply>;
+  /** Peticiones sin respuesta (incluida la `read` que espera su hueco de 400 ms). */
+  pending(): number;
+  /** Resuelve las pendientes con `local: "closed"` y suelta la suscripción. */
+  close(): void;
+}
+
+/** `TeamClient` vigente de cada sesión (lo mantiene `HeroesHost`, uno por conexión). */
+export interface TeamClientSource {
+  get(id: SessionId): TeamClient | undefined;
+}
+
+// ---------------------------------------------------------------------------------------------
+// TeamDashboard (T3): última foto `read` por sesión
+// ---------------------------------------------------------------------------------------------
+
+export interface TeamDashboardOptions {
+  readonly manager: HeroesManager;
+  readonly clients: TeamClientSource;
+  readonly clock: Clock;
+}
+
+export interface TeamDashboardEntry {
+  readonly sessionId: SessionId;
+  /** `"<epoch>:<characterId>"` de la conexión que pidió la foto. */
+  readonly identity: string;
+  readonly snapshot: HeroTeamSnapshot | null;
+  /** Reloj al guardar la foto; `null` si aún no hay. */
+  readonly at: number | null;
+  /** Error (ya en español) de la última lectura; `null` si fue bien. */
+  readonly error: string | null;
+  readonly loading: boolean;
+}
+
+/** Instantánea estable (mismo objeto mientras no cambia), apta para `useSyncExternalStore`. */
+export interface TeamDashboardSnapshot {
+  readonly panelOpen: boolean;
+  /** En orden de hueco. */
+  readonly entries: ReadonlyMap<SessionId, TeamDashboardEntry>;
+}
+
+export interface TeamDashboard {
+  /**
+   * Pide `read` por la sesión `sessionId` (I8). Sin `force`, reutiliza una lectura en curso. Una
+   * foto que llega con otra identidad que la actual de la fila se descarta.
+   */
+  read(sessionId: SessionId, force?: boolean): Promise<HeroTeamSnapshot | null>;
+  get(sessionId: SessionId): TeamDashboardEntry | null;
+  /** `String(master ?? "")` de la última foto de esa sesión; `""` sin foto. */
+  relation(sessionId: SessionId): string;
+  /** Lo llama `HeroesHost` tras `manager.receive`: refresca en `world` y `fight-end`. */
+  notify(sessionId: SessionId, event: HeroEvent): void;
+  /** Tras un plan o un cambio de equipo: vuelve a leer todas las sesiones conectadas. */
+  invalidate(): void;
+  /** Con el panel abierto, refresco cada `HERO_TEAM_LIMITS.dashboardRefreshMs`. */
+  setPanelOpen(open: boolean): void;
+  snapshot(): TeamDashboardSnapshot;
+  on(
+    event: "change",
+    cb: (snapshot: TeamDashboardSnapshot) => void,
+  ): () => void;
+  close(): void;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Mensajes del servidor (T3)
+// ---------------------------------------------------------------------------------------------
+
+/** Sufijo de un mensaje sin traducción conocida (pregunta abierta 6). */
+export const SERVER_MESSAGE_SUFFIX = " (servidor)";
+
+// ---------------------------------------------------------------------------------------------
+// Planes «Preparar la selección» (T6)
+// ---------------------------------------------------------------------------------------------
+
+export type PlanKind = "prepare" | "follow" | "group" | "travel";
+
+export interface PlanOptions {
+  /** Solo `prepare`: `loot-on` si `true`, `loot-off` si `false`; por defecto `prefs().loot`. */
+  readonly loot?: boolean;
+}
+
+/** Fila del diálogo de confirmación: un héroe de la selección. */
+export interface PlanEntry {
+  readonly id: SessionId;
+  /** Nombre del personaje. */
+  readonly name: string;
+  /** Etiqueta de la fila del gestor. */
+  readonly label: string;
+  /** Motivo en español por el que no participará (desconectado, sin personaje...); `null` si ninguno. */
+  readonly problem: string | null;
+}
+
+export interface PlanView {
+  readonly token: string;
+  readonly kind: PlanKind;
+  /** Maestro previsto, que debe estar en la selección. */
+  readonly master: HeroIdentity;
+  /** `clock.now() + HERO_TEAM_LIMITS.planMs` al prepararlo. */
+  readonly expiresAt: number;
+  readonly stages: readonly PlanAction[];
+  readonly entries: readonly PlanEntry[];
+}
+
+export type PlanPrepareResult =
+  | { readonly ok: true; readonly plan: PlanView }
+  | { readonly ok: false; readonly error: string };
+
+/** Resultado de un héroe en una etapa (`team-actions.cjs`). */
+export interface PlanResult {
+  readonly id: SessionId;
+  readonly name: string;
+  readonly action: PlanAction;
+  readonly status: ActionStatus;
+  /** Ya en español (`translateServerMessage` o texto local). */
+  readonly message: string;
+}
+
+export type PlanRunResult =
+  | { readonly ok: true; readonly results: readonly PlanResult[] }
+  | { readonly ok: false; readonly error: string };
+
+export interface PlanRunOptions {
+  /** Se consulta antes de cada envío; `true` para el plan sin tocar lo ya enviado. */
+  readonly shouldStop?: () => boolean;
+}
+
+export interface PlanStageProgress {
+  /** 1-based. */
+  readonly index: number;
+  readonly total: number;
+  readonly action: PlanAction;
+}
+
+export interface PlannerSnapshot {
+  readonly running: boolean;
+  /** Etapa en curso mientras `running`; si no, `null`. */
+  readonly stage: PlanStageProgress | null;
+  readonly plan: PlanView | null;
+  readonly last: readonly PlanResult[];
+}
+
+export interface TeamPlannerOptions {
+  readonly manager: HeroesManager;
+  readonly clients: TeamClientSource;
+  readonly dashboard: TeamDashboard;
+  /** Preferencias vigentes (`selected`, `master`, `loot`). */
+  readonly prefs: () => HeroesPreferences;
+  readonly clock: Clock;
+  /** Token del plan. */
+  readonly uuid: () => string;
+}
+
+export interface TeamPlanner {
+  /** Solo hay un plan guardado: preparar otro sustituye al anterior (si no está en marcha). */
+  plan(kind: PlanKind, options?: PlanOptions): PlanPrepareResult;
+  cancel(token: string): void;
+  run(token: string, options?: PlanRunOptions): Promise<PlanRunResult>;
+  snapshot(): PlannerSnapshot;
+  on(event: "change", cb: (snapshot: PlannerSnapshot) => void): () => void;
+  close(): void;
+}
+
+/** Etiquetas de etapa para la UI (T6 paso 3). */
+export const PLAN_STAGE_LABELS: Readonly<Record<PlanAction, string>> =
+  Object.freeze({
+    group: "Unirse al grupo del maestro",
+    travel: "Ir al mapa del maestro (sin coste)",
+    unfollow: "Dejar el seguimiento anterior",
+    follow: "Seguir al maestro",
+    "loot-on": "Botín al maestro",
+    "loot-off": "Conservar el botín",
+  });
+
+// ---------------------------------------------------------------------------------------------
+// Respaldo por comandos (T10)
+// ---------------------------------------------------------------------------------------------
+
+/** Lista blanca de `teamCommand` (`command/CommandPlayer.java`). */
+export const TEAM_COMMANDS = Object.freeze([
+  ".groupe",
+  ".tp",
+  ".maitre",
+  ".ipdrop",
+  ".resetmaitre",
+] as const);
+
+export type TeamCommand = (typeof TEAM_COMMANDS)[number];
+
+export interface TeamPreparationOptions {
+  readonly manager: HeroesManager;
+  readonly sessions: HeroSessionLookup;
+  readonly clock: Clock;
+}
+
+export interface PreparationSnapshot {
+  readonly running: boolean;
+  /** Comandos ya enviados en la última ejecución, en orden. */
+  readonly sent: readonly TeamCommand[];
+  readonly error: string | null;
+}
+
+export type PreparationResult =
+  | { readonly ok: true; readonly sent: readonly TeamCommand[] }
+  | {
+      readonly ok: false;
+      readonly error: string;
+      readonly sent: readonly TeamCommand[];
+    };
+
+export interface TeamPreparation {
+  /** `.groupe`, `.tp`, `.maitre` (y `.ipdrop` si se pide), 1 s entre ellos, por la sesión activa. */
+  run(includeDrop: boolean): Promise<PreparationResult>;
+  snapshot(): PreparationSnapshot;
+  on(event: "change", cb: (snapshot: PreparationSnapshot) => void): () => void;
+  close(): void;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Pelea por sesión (T1 selector, T5 eventos y aviso)
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Vista mínima de la pelea de una sesión para `deriveHeroFightEvents` (`selectHeroFightView`).
+ * `actorId` es el de `fight.turn` (`null` entre `GTF` y el siguiente `GTS`); `turnSerial` sube en
+ * cada `GTS`; `ownFighterId` es el id del personaje; `controlledId` el de `AI`/`Aa` en pelea.
+ */
+export interface HeroFightView {
+  readonly fightKey: string;
+  readonly phase: "placement" | "active" | "ended";
+  readonly actorId: number | null;
+  readonly turnSerial: number;
+  readonly ownFighterId: number;
+  readonly controlledId: number | null;
+  readonly spectator: boolean;
+}
+
+export interface TurnAttentionInput {
+  /** Último cambio relevante: aviso `turn-active` del gestor o fin de turno; `null` si ninguno. */
+  readonly notice: "turn-active" | "turn-end" | null;
+  readonly focused: boolean;
+  /** Nombre del héroe que juega. */
+  readonly name: string;
+}
+
+export interface TurnAttention {
+  /** Título a poner; `null` = no tocarlo. */
+  readonly title: string | null;
+  readonly flash: boolean;
+}
+
+export const WINDOW_TITLE = "Demonis";
+
+// ---------------------------------------------------------------------------------------------
+// Formaciones (T7)
+// ---------------------------------------------------------------------------------------------
+
+export interface FormationInput {
+  readonly map: PathMap;
+  /** Celda del maestro (o de la ruta). */
+  readonly anchor: number;
+  readonly formation: FollowFormation;
+  /** Dirección 0 a 7 (`directionBetween`) del último paso del maestro; `null` si no hay. */
+  readonly lastStepDir: number | null;
+  /** Celda actual del seguidor. */
+  readonly start: number;
+  /** Celdas ya asignadas a seguidores anteriores de la misma ruta. */
+  readonly reserved: ReadonlySet<number>;
+  /** Celdas con actores que bloquean. */
+  readonly occupied: ReadonlySet<number>;
+  /** La ruta es una salida de mapa: todos a `anchor`, sin reservar. */
+  readonly exit: boolean;
+  readonly canMoveAllDirections: boolean;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Seguimiento a pie (T8)
+// ---------------------------------------------------------------------------------------------
+
+/** Ruta del maestro (o artificial de `gather`). */
+export interface FollowRoute {
+  readonly map: number;
+  /** Última celda del camino del maestro. */
+  readonly cell: number;
+  /** `true` si `cell` es `isTrigger` (salida de mapa). */
+  readonly exit: boolean;
+  /** Dirección del último paso, para `line`. */
+  readonly lastStepDir: number | null;
+  readonly at: number;
+  /** Solo en `gather`: los ids a los que va dirigida (aunque el seguimiento esté apagado). */
+  readonly only: readonly SessionId[] | null;
+}
+
+export type FollowStatusKind =
+  | "disconnected"
+  | "fight"
+  | "suspended"
+  | "preferencePending"
+  | "disabled"
+  | "positionStale"
+  | "noLeader"
+  | "otherMap"
+  | "following"
+  | "sameMap";
+
+/** Textos de la UI (contexto «Seguimiento a pie»); `suspended` lleva `: <motivo>`. */
+export const FOLLOW_STATUS_TEXTS: Readonly<Record<FollowStatusKind, string>> =
+  Object.freeze({
+    disconnected: "Desconectado",
+    fight: "Combate",
+    suspended: "Suspendido",
+    preferencePending: "Preferencia de seguimiento por confirmar",
+    disabled: "Seguimiento desactivado",
+    positionStale: "Posición por actualizar",
+    noLeader: "Sin maestro efectivo",
+    otherMap: "Desincronizado: otro mapa",
+    following: "Sigue al maestro",
+    sameMap: "Mismo mapa",
+  });
+
+export type FollowSuspendReason =
+  | "rejected"
+  | "interrupted"
+  | "uncertain"
+  | "preference"
+  | "manual"
+  | "exchange"
+  | "dialog"
+  | "action"
+  | "dead";
+
+/** Motivos de «Suspendido: <motivo>». */
+export const FOLLOW_SUSPEND_TEXTS: Readonly<
+  Record<FollowSuspendReason, string>
+> = Object.freeze({
+  rejected: "desplazamiento rechazado",
+  interrupted: "trayecto interrumpido",
+  uncertain: "resultado incierto",
+  preference: "preferencia del servidor sin confirmar",
+  manual: "reanudación manual",
+  exchange: "intercambio abierto",
+  dialog: "diálogo con PNJ",
+  action: "acción en curso",
+  dead: "personaje muerto",
+});
+
+export interface FollowRowStatus {
+  readonly kind: FollowStatusKind;
+  /** Texto exacto de la UI (`Suspendido: <motivo>` incluido). */
+  readonly text: string;
+  readonly reason: FollowSuspendReason | null;
+}
+
+export type FollowLeaderOrigin = "confirmed" | "planned" | "primary";
+
+/** Maestro efectivo (`leader()`): mayoría de `master` en `read`, si no el previsto, si no la principal. */
+export interface FollowLeader {
+  readonly id: SessionId;
+  readonly characterId: string;
+  readonly name: string;
+  readonly origin: FollowLeaderOrigin;
+}
+
+export interface WorldFollowSnapshot {
+  readonly leader: FollowLeader | null;
+  /** Una fila por sesión del gestor, en orden de hueco. */
+  readonly rows: ReadonlyMap<SessionId, FollowRowStatus>;
+  readonly lastRoute: FollowRoute | null;
+}
+
+export interface WorldFollowOptions {
+  readonly manager: HeroesManager;
+  readonly sessions: HeroSessionLookup;
+  readonly clients: TeamClientSource;
+  readonly dashboard: TeamDashboard;
+  /** `heroes.preferences` vigente (`follow`, `master`). */
+  readonly prefs: () => HeroesPreferences;
+  readonly clock: Clock;
+}
+
+export interface WorldFollow {
+  leader(): FollowLeader | null;
+  status(sessionId: SessionId): FollowRowStatus;
+  /** Reunir a pie: ruta artificial en la celda actual del maestro, solo para `ids`. */
+  gather(ids: readonly SessionId[]): void;
+  /** Botón «Reanudar»: limpia la suspensión (no reenvía nada por sí mismo). */
+  resume(sessionId: SessionId): void;
+  /** Cambió la formación, los gráficos o los miembros: vuelve a sincronizar `world-follow`. */
+  invalidate(): void;
+  snapshot(): WorldFollowSnapshot;
+  on(event: "change", cb: (snapshot: WorldFollowSnapshot) => void): () => void;
+  close(): void;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Transferencia de objetos (T9)
+// ---------------------------------------------------------------------------------------------
+
+export interface TransferStack {
+  /** Guid del inventario (número; se envía en decimal). */
+  readonly guid: number;
+  readonly quantity: number;
+}
+
+export interface TransferRequest {
+  /** Quien da. */
+  readonly from: SessionId;
+  /** Quien recibe. */
+  readonly to: SessionId;
+  readonly items: readonly TransferStack[];
+  /** Quién manda `ER1`: el que da (`source`) o el que recibe (`target`). */
+  readonly inviter: "source" | "target";
+}
+
+export type TransferStage =
+  | "validate"
+  | "invite"
+  | "accept"
+  | "add"
+  | "readySource"
+  | "readyTarget"
+  | "cancel"
+  | "done";
+
+export interface TransferDiagnosticSession {
+  readonly character: string;
+  readonly map: number | null;
+  /** Código `ERE` visto en esta sesión, si lo hubo. */
+  readonly refused: string | null;
+  readonly exchange: {
+    readonly peer: number | null;
+    readonly open: boolean;
+    readonly ready: { readonly local: boolean; readonly distant: boolean };
+    readonly localStacks: readonly TransferStack[];
+    readonly distantStacks: readonly TransferStack[];
+  } | null;
+}
+
+/** Diagnóstico en memoria (nunca en disco); la UI lo copia al portapapeles. */
+export interface TransferDiagnostic {
+  readonly at: number;
+  readonly stage: TransferStage;
+  readonly error: string;
+  readonly inviter: "source" | "target";
+  readonly donor: SessionId;
+  readonly recipient: SessionId;
+  readonly requestedStacks: readonly TransferStack[];
+  readonly sessions: readonly TransferDiagnosticSession[];
+}
+
+export interface TransferProgress {
+  readonly busy: boolean;
+  readonly stage: TransferStage | null;
+  /** Pilas ya confirmadas en los dos lados. */
+  readonly done: number;
+  readonly total: number;
+  /** Error en español de la última transferencia; `null` si fue bien o no hubo. */
+  readonly error: string | null;
+  readonly diagnostic: TransferDiagnostic | null;
+}
+
+export type TransferResult =
+  | { readonly ok: true; readonly moved: number }
+  | { readonly ok: false; readonly error: string };
+
+export interface InventoryTransferOptions {
+  readonly manager: HeroesManager;
+  readonly sessions: HeroSessionLookup;
+  readonly clock: Clock;
+}
+
+export interface InventoryTransfer {
+  /** Una a la vez (I11): con otra en marcha resuelve `ok: false` sin enviar nada. */
+  run(request: TransferRequest): Promise<TransferResult>;
+  snapshot(): TransferProgress;
+  on(event: "change", cb: (snapshot: TransferProgress) => void): () => void;
+  close(): void;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Misiones sincronizadas (T10)
+// ---------------------------------------------------------------------------------------------
+
+export interface QuestSyncNotice {
+  readonly kind: "quest-sync";
+  /** «Misión sincronizada en N héroes». */
+  readonly text: string;
+  readonly ticket: string;
+  readonly count: number;
+  readonly at: number;
+}
+
+export interface QuestSyncSnapshot {
+  /** Como mucho `HEROES_LIMITS.notices`, del más antiguo al más reciente. */
+  readonly notices: readonly QuestSyncNotice[];
+}
+
+export interface QuestSyncOptions {
+  readonly manager: HeroesManager;
+  readonly sessions: HeroSessionLookup;
+}
+
+export interface QuestSync {
+  snapshot(): QuestSyncSnapshot;
+  on(event: "change", cb: (snapshot: QuestSyncSnapshot) => void): () => void;
+  close(): void;
+}
+
+// ---------------------------------------------------------------------------------------------
+// C8: `useHeroTeam()`
+// ---------------------------------------------------------------------------------------------
+
+/** Lo que devuelve `useHeroTeam()` (C8): las instantáneas de T3, T6, T8 y T9. */
+export interface HeroTeamView {
+  readonly dashboard: TeamDashboardSnapshot;
+  readonly plan: PlannerSnapshot;
+  readonly follow: WorldFollowSnapshot;
+  readonly transfer: TransferProgress;
 }
