@@ -110,7 +110,7 @@ const LANG: LangData = {
   states: { ST: { "3": { n: "Pesado" } } },
   names: { NF: { f: { "1": "Ana" }, n: { "1": "López" } } },
   lang: {
-    LOST_LP: "%1 pierde %2 PV",
+    LOST_LP: "<b>%1</b> pierde <b>%2</b> PV",
     WIN_LP: "%1 recupera %2 PV",
     LOST_AP: "%1 pierde %2 PA",
     DIE: "%1 ha muerto",
