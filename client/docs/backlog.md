@@ -303,3 +303,13 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - **`cMK` general sin datos de objetos.** El servidor descarta `datosObjetos` en `*` (ver `docs/server-issues.md`); el e2e del sprint 16 (T6) debe enlazar el objeto por privado.
 - **Partes con lang (T2).** El reducer no tiene el lang: guarda `text`, `itemsData` e `info` crudos en la línea y unas `parts` provisionales (sin nombre de objeto ni texto `Im` real). La vista debe usar `selectChatLines(state, lang)`, nunca `line.parts` directamente. `cs` conserva `<b>`, `<i>` y `<u>` como `bold`/`italic`/`underline` de la parte `text`.
 - **Snapshot `bot-enter.golden` desfasado.** `scenario bot-enter-dctest1 matches snapshot` (excluido de `pnpm check`) ya no coincide: `channels` y las líneas `Im` de la entrada al mundo; regenerar con `-u` cuando se capturen los goldens de login.
+
+## Sprint 16, T5 (chat: vista)
+
+- **Pegamento del chat (T6).** `ChatPanel` es presentacional: `apps/desktop` debe pasarle `selectChatLines(state, lang)`, `state.chat.channels`, `onSay` (intención `say`), `onSetChannel` (`setChannel`), `onPosition` (bandera del minimapa), `onInviteToParty` (`partyInvite`) y `itemType` (tipo del lang). Guardar en `ui.*` el ajuste local de hora `[hh:mm]` (`showTime`, apagado) y el aviso del canal general ya mostrado (`generalWarned`/`onGeneralWarned`); hoy el aviso se recuerda solo mientras el panel está montado.
+- **`chatInsertItem`.** Los paneles con objetos (inventario, sprint 21) deben llamar a `chatInsertItem(sessionId, item)` con `Mayús+clic`; hoy solo lo hace `ItemLink`.
+- **Canal `/q` (admin) y `/t` (equipo).** La entrada admite ambos por comando, pero el menú de canales omite `/t` (como la maqueta) y `/q` hasta que se sepa si el personaje es GM.
+- **Hora de las líneas.** `ChatLine.at` usa el reloj de la sesión; `showTime` lo formatea con `Date` local, a revisar cuando el reloj de sesión sea el del sistema.
+- **Filtros del chat.** La tabla grupo a letras (`hud/Chat/groups.ts`) es la inferida del sprint; ver «Sprint 16, T1». El grupo privado envía `cC` para `p`, `$` y `#`.
+- **Capturas del chat sobre el mundo.** Las historias usan un fondo liso, no `mundo.webp`: el desenfoque y la transparencia sobre el mapa real se verán en la captura de `apps/desktop` (T6).
+

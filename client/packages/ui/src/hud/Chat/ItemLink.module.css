@@ -1,0 +1,24 @@
+.link {
+  padding: 0;
+  font: inherit;
+  font-weight: var(--fw-bold);
+  color: var(--c-chat-trade);
+  text-decoration: underline;
+  text-underline-offset: calc(2 * var(--u));
+  text-shadow: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.link[data-rarity="rare"] {
+  color: var(--c-rarity-rare);
+}
+
+.link[data-rarity="epic"] {
+  color: var(--c-rarity-epic);
+}
+
+.link[data-rarity="legendary"] {
+  color: var(--c-rarity-legendary);
+}

@@ -1,5 +1,28 @@
 export type { BannerProps } from "./Banner";
 export { Banner } from "./Banner";
+export type {
+  ChatFiltersProps,
+  ChatGroupId,
+  ChatInputProps,
+  ChatLogProps,
+  ChatPanelProps,
+  ItemLinkProps,
+  SayRequest,
+} from "./Chat";
+export {
+  CHAT_CHANNELS,
+  CHAT_GROUPS,
+  ChatFilters,
+  ChatInput,
+  ChatLog,
+  ChatPanel,
+  chatInsertItem,
+  chatPrefill,
+  ItemLink,
+  isGroupChecked,
+  itemRarity,
+  lineText,
+} from "./Chat";
 export type { HeartGaugeProps } from "./HeartGauge";
 export { HeartGauge } from "./HeartGauge";
 export type { MapInfoProps } from "./MapInfo";

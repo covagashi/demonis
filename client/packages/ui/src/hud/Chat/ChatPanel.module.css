@@ -1,0 +1,49 @@
+.panel {
+  position: absolute;
+  bottom: calc(10 * var(--u));
+  left: calc(10 * var(--u));
+  z-index: var(--z-hud);
+  display: flex;
+  flex-direction: column;
+  width: calc(390 * var(--u));
+  max-height: calc(320 * var(--u));
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+  background: var(--c-parch-50-62);
+  border: var(--bw-2) solid var(--c-wood-600-33);
+  border-radius: var(--radius-l);
+  box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) var(--c-shade-20);
+  backdrop-filter: blur(calc(3 * var(--u)));
+  transition:
+    background-color var(--t-med),
+    border-color var(--t-med);
+}
+
+.panel[data-collapsed="false"] {
+  height: calc(320 * var(--u));
+}
+
+.panel:hover,
+.panel:focus-within {
+  background: var(--c-parch-50-92);
+  border-color: var(--c-wood-500);
+}
+
+.search {
+  flex: none;
+  padding: calc(6 * var(--u)) var(--space-2);
+  border-bottom: var(--bw-1) solid var(--c-line);
+}
+
+.searchField {
+  width: 100%;
+  height: calc(28 * var(--u));
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: var(--fs-s);
+  color: var(--c-text);
+  background: var(--c-field);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: calc(7 * var(--u));
+}

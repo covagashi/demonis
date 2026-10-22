@@ -94,7 +94,7 @@ unidad lógica. Toda medida se escribe en unidades lógicas, por ejemplo `calc(1
 Sprint 16 añade los 15 colores de canal del chat `--c-chat-*` (valores de `dofus.Constants`, tabla en
 `sprints/sprint-16-hud.md`) y los del HUD: `--c-black`, `--c-hp-ring-stroke`, `--c-hp-ring-shadow`,
 `--c-badge-ap-stroke`, `--c-badge-mp-stroke`, `--c-accent-glow` y las translúcidas `--c-line-soft`,
-`--c-wood-600-20`, `--c-wood-950-80`, `--c-parch-50-55`, `--c-parch-50-92` (maqueta v8).
+`--c-wood-600-20`, `--c-wood-950-80`, `--c-parch-50-55`, `--c-parch-50-92` (maqueta v8) y, en T5, `--c-parch-50-62`, `--c-wood-600-33` y `--c-light-80` (fondo, borde y halo del chat).
 
 ### Medidas, tipografía, capas y tiempos
 
@@ -146,6 +146,7 @@ de las pantallas previas queda quieta).
 | `List` | `@tanstack/react-virtual` | filas alternas `--c-parch-300`/`--c-parch-400`, seleccionada `--c-selected` con borde `--c-accent`; selección simple o múltiple, vacía, cargando, error | 15 T3 |
 | `ItemSlot` | propio | vacío, hover, seleccionado, deshabilitado, arrastrando, rareza | 15 T3 |
 | `Banner`, `HeartGauge`, `Minimap`, `MenuButtons`, `QuickBar` (`src/hud/`) | propio | presentacionales: reciben los datos ya seleccionados con `selectors/hud` de `@dc/game-core`; normal, sin personaje, en pelea, barra vacía, pendiente (revierte a los 3 s), error de assets (iniciales) | 16 T4 |
+| `ChatPanel`, `ChatFilters`, `ChatLog`, `ChatInput`, `ItemLink` (`src/hud/Chat/`) | propio, `@tanstack/react-virtual` | presentacionales; vacío, normal, filtrado, parcial, plegado, error de envío, sin conexión, búsqueda; fondo `--c-parch-50-62` con `backdrop-filter`; `chatInsertItem` con `Mayús+clic` | 16 T5 |
 | `MapInfo` (`src/hud/`) | propio | zona y coordenadas sobre el mundo; pastilla «En combate · tu turno» | 16 T4 |
 
 ## Catálogo y capturas

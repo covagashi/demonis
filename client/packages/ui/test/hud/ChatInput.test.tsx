@@ -1,0 +1,96 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { chatInsertItem } from "../../src/hud/Chat/bus";
+import { ChatInput } from "../../src/hud/Chat/ChatInput";
+import { ItemLink } from "../../src/hud/Chat/ItemLink";
+
+function setup(onSay = vi.fn(() => ({ ok: true as const }))) {
+  const onLocalError = vi.fn();
+  render(
+    <>
+      <ChatInput sessionId="s1" onSay={onSay} onLocalError={onLocalError} />
+      <ItemLink
+        sessionId="s1"
+        item={{ templateId: 468, name: "Pan de Amakna", effects: "", level: 1 }}
+      />
+    </>,
+  );
+  const input = screen.getByLabelText("Mensaje") as HTMLInputElement;
+  const type = (value: string) =>
+    fireEvent.change(input, { target: { value } });
+  const enter = () => fireEvent.keyDown(input, { key: "Enter" });
+  return { input, type, enter, onSay, onLocalError };
+}
+
+describe("ChatInput", () => {
+  it("ChatInput: enter sends via parseChatInput", () => {
+    const { type, enter, onSay, input } = setup();
+    type("hola");
+    enter();
+    expect(onSay).toHaveBeenLastCalledWith({ channel: "*", text: "hola" });
+    expect(input.value).toBe("");
+    type("/w Bob qué tal");
+    enter();
+    expect(onSay).toHaveBeenLastCalledWith({ channel: "Bob", text: "qué tal" });
+    type("/p");
+    enter();
+    expect(screen.getByLabelText("Canal de la entrada").textContent).toBe("/p");
+    type("a todos");
+    enter();
+    expect(onSay).toHaveBeenLastCalledWith({ channel: "$", text: "a todos" });
+  });
+
+  it("ChatInput: arrow up recalls last sent", () => {
+    const { type, enter, input } = setup();
+    type("uno");
+    enter();
+    type("dos");
+    enter();
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    expect(input.value).toBe("dos");
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    expect(input.value).toBe("uno");
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(input.value).toBe("dos");
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(input.value).toBe("");
+  });
+
+  it("ChatInput: shift click item inserts bracket name", () => {
+    const { enter, onSay, input } = setup();
+    fireEvent.click(screen.getByText("[Pan de Amakna]"), { shiftKey: true });
+    expect(input.value).toBe("[Pan de Amakna]");
+    act(() => {
+      chatInsertItem("s1", { templateId: 2411, name: "Pócima", effects: "" });
+    });
+    expect(input.value).toBe("[Pan de Amakna] [Pócima]");
+    enter();
+    expect(onSay).toHaveBeenCalledWith({
+      channel: "*",
+      text: "[Pan de Amakna] [Pócima]",
+      items: [
+        { templateId: 468, name: "Pan de Amakna", effects: "" },
+        { templateId: 2411, name: "Pócima", effects: "" },
+      ],
+    });
+  });
+
+  it("ChatInput: shows the reason when say is refused and the counter past 180", () => {
+    const onSay = vi.fn(() => ({
+      ok: false as const,
+      reason: "tooFast" as const,
+    }));
+    const { type, enter, onLocalError, input } = setup(onSay as never);
+    type("x".repeat(181));
+    expect(screen.getByText("181/200")).toBeTruthy();
+    enter();
+    expect(onLocalError).toHaveBeenCalledWith(
+      "Espera un momento antes de volver a escribir",
+    );
+    expect(input.value.length).toBe(181);
+    type("/zzz");
+    enter();
+    expect(onLocalError).toHaveBeenLastCalledWith("Comando desconocido: /zzz");
+  });
+});

@@ -1,0 +1,208 @@
+import {
+  type ChatItemRef,
+  type IntentResult,
+  parseChatInput,
+} from "@dc/game-core";
+import {
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactElement,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import { t } from "../../i18n";
+import { subscribeChatInput } from "./bus";
+import styles from "./ChatInput.module.css";
+import { CHAT_CHANNELS } from "./groups";
+
+export interface SayRequest {
+  channel: string;
+  text: string;
+  items?: ChatItemRef[];
+}
+
+export interface ChatInputProps {
+  sessionId: string;
+  /** Envía con la intención `say`; el pegamento la despacha a la sesión. */
+  onSay: (request: SayRequest) => IntentResult;
+  /** Línea local de error (comando desconocido, motivo del rechazo de `say`). */
+  onLocalError: (message: string) => void;
+  /** Sin conexión: la entrada queda deshabilitada. */
+  connected?: boolean;
+  /** Quita el foco de la entrada (devuelve el teclado al mundo). */
+  onEscape?: () => void;
+}
+
+const MAX_LENGTH = 200;
+const COUNTER_FROM = 180;
+const HISTORY = 20;
+
+/** Entrada del chat (42 de alto): canal, texto, historial de 20 y contador. */
+export function ChatInput({
+  sessionId,
+  onSay,
+  onLocalError,
+  connected = true,
+  onEscape,
+}: ChatInputProps): ReactElement {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [value, setValue] = useState("");
+  const [letter, setLetter] = useState("s");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const history = useRef<string[]>([]);
+  const cursor = useRef(-1);
+  const refs = useRef<ChatItemRef[]>([]);
+
+  useEffect(
+    () =>
+      subscribeChatInput(sessionId, (command) => {
+        if (command.type === "item") {
+          const tag = `[${command.item.name}]`;
+          setValue((v) => {
+            const next =
+              v === "" || v.endsWith(" ") ? `${v}${tag}` : `${v} ${tag}`;
+            if (next.length > MAX_LENGTH) return v;
+            refs.current.push(command.item);
+            return next;
+          });
+        } else {
+          setValue(command.text.slice(0, MAX_LENGTH));
+        }
+        inputRef.current?.focus();
+      }),
+    [sessionId],
+  );
+
+  const channel = CHAT_CHANNELS.find((c) => c.letter === letter);
+  const dest = channel?.dest ?? "*";
+
+  const submit = (): void => {
+    const raw = value;
+    if (raw.trim() === "") return;
+    history.current = [raw, ...history.current].slice(0, HISTORY);
+    cursor.current = -1;
+    const parsed = parseChatInput(raw, dest);
+    if (parsed.kind === "error") {
+      if (parsed.reason === "unknownCommand") {
+        onLocalError(
+          t("hud.chat.error.unknownCommand", { command: parsed.command ?? "" }),
+        );
+      } else if (parsed.reason === "missingName") {
+        onLocalError(t("hud.chat.error.missingName"));
+      }
+      return;
+    }
+    if (parsed.kind === "setDefault") {
+      const next = CHAT_CHANNELS.find((c) => c.dest === parsed.dest);
+      if (next !== undefined) setLetter(next.letter);
+      setValue("");
+      refs.current = [];
+      return;
+    }
+    const items = refs.current.filter((r) =>
+      parsed.text.includes(`[${r.name}]`),
+    );
+    const result = onSay({
+      channel: parsed.dest,
+      text: parsed.text,
+      ...(items.length > 0 ? { items } : {}),
+    });
+    if (result.ok) {
+      setValue("");
+      refs.current = [];
+    } else {
+      const key = `hud.chat.error.${result.reason}`;
+      const text = t(key);
+      onLocalError(text === key ? t("hud.chat.error.generic") : text);
+    }
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      submit();
+    } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      event.preventDefault();
+      const step = event.key === "ArrowUp" ? 1 : -1;
+      cursor.current = Math.max(
+        -1,
+        Math.min(history.current.length - 1, cursor.current + step),
+      );
+      setValue(history.current[cursor.current] ?? "");
+    } else if (event.key === "Escape") {
+      if (menuOpen) setMenuOpen(false);
+      else {
+        inputRef.current?.blur();
+        onEscape?.();
+      }
+    }
+  };
+
+  return (
+    <div className={styles.bar}>
+      <button
+        type="button"
+        className={styles.channel}
+        aria-haspopup="menu"
+        aria-expanded={menuOpen}
+        aria-label={t("hud.chat.channelButton")}
+        disabled={!connected}
+        onClick={() => setMenuOpen((o) => !o)}
+      >
+        /{letter}
+      </button>
+      <input
+        ref={inputRef}
+        className={styles.field}
+        value={value}
+        maxLength={MAX_LENGTH}
+        autoComplete="off"
+        spellCheck={false}
+        disabled={!connected}
+        placeholder={
+          connected ? t("hud.chat.inputPlaceholder") : t("hud.chat.offline")
+        }
+        aria-label={t("hud.chat.input")}
+        onChange={(e) => {
+          setValue(e.target.value);
+          cursor.current = -1;
+          if (e.target.value === "") refs.current = [];
+        }}
+        onKeyDown={onKeyDown}
+      />
+      {value.length > COUNTER_FROM && (
+        <span className={styles.counter} aria-live="polite">
+          {value.length}/{MAX_LENGTH}
+        </span>
+      )}
+      {menuOpen && (
+        <div
+          className={styles.menu}
+          role="menu"
+          aria-label={t("hud.chat.channels")}
+        >
+          {CHAT_CHANNELS.filter((c) => c.letter !== "t").map((c) => (
+            <button
+              key={c.letter}
+              type="button"
+              role="menuitem"
+              className={styles.menuItem}
+              style={{ "--c": `var(${c.color})` } as CSSProperties}
+              onClick={() => {
+                setLetter(c.letter);
+                setMenuOpen(false);
+                inputRef.current?.focus();
+              }}
+            >
+              <i className={styles.swatch} />
+              {t(`hud.chat.channel.${c.letter}`)}
+              <code className={styles.command}>/{c.letter}</code>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
