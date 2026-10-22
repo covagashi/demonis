@@ -218,7 +218,7 @@ Entradas deshabilitadas siempre llevan el motivo en tooltip. Ninguna entrada con
   3. `Esc` cierra primero el menú contextual, después la ventana superior (sprint 15) y por último quita el foco del chat.
   4. Grabar con el bot `fixtures/scenarios/hud-world.jsonl` (entrada al mundo de `dctest1` con `SL`, `OrA`, mensajes de chat de `dctest2`, un `Im` y un `cs`) y escribir `apps/desktop/e2e/visual/hud.spec.ts` con las capturas de T4 y T5 sobre esa réplica.
   5. `tools/bot/e2e/sprint16.e2e.ts`: `dctest1` y `dctest2` en el mismo mapa (con `resetCharacter()`); `dctest1` envía `say { channel:"*", text:"hola [Pan]", items:[pan] }` con un objeto de su inventario; `dctest2` espera un `chat.message` con `senderName` de `dctest1` y `itemsData` que empieza por el id de plantilla del pan; después `dctest1` envía un privado a `dctest2` y se comprueban `T` en el emisor y `F` en el receptor. Al terminar, ambos vuelven a su mapa.
-- **Checks nombrados:** `pnpm test:e2e -- sprint16` (2 passed: general con objeto y privado); `hud.spec.ts` en verde; `GameLayout: right click on player opens context menu`.
+- **Checks nombrados:** `pnpm exec vitest run --project e2e sprint16` (`sprint16 chat between two accounts`: general y privado con objeto, corregido en el sprint porque el servidor descarta los objetos en `*`; el fichero incluye además los bloques de grabación de goldens); `hud.spec.ts` en verde; `GameLayout: right click on player opens context menu`.
 - **Test primero:** no.
 
 ## Tests obligatorios
@@ -238,7 +238,7 @@ Entradas deshabilitadas siempre llevan el motivo en tooltip. Ninguna entrada con
 
 ```bash
 pnpm check                      # verde
-pnpm test:e2e -- sprint16       # 2 passed contra Demonis local
+pnpm exec vitest run --project e2e sprint16   # verde contra Demonis local (`test:e2e -- x` no filtra)
 pnpm test:ui -- hud             # capturas aprobadas
 ```
 

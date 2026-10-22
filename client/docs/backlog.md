@@ -268,7 +268,7 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 - **Sprint 14 T4: criterios de skill con datos de casa y oficio.** `selectCurrentJobSkills` devuelve un conjunto vacío y las banderas `owner`, `forSale`, `locked` e `indoor` van a `false` hasta el sprint 24 (inventario con la herramienta equipada, oficios, casas y cercados). Hasta entonces las skills `J?V:-` salen deshabilitadas con `skill.disabled.job`.
 
-- **Sprint 14 T5: migrar `WorldPopupMenu` a `ContextMenu.openAt` en el sprint 16.** El menú del mundo
+- **Sprint 14 T5: migrar `WorldPopupMenu` a `ContextMenu.openAt` en el sprint 24.** El menú del mundo
   (`apps/desktop/src/renderer/world/WorldPopupMenu.tsx`) es provisional con la maqueta del sprint (fondo
   `#2b2118`, borde `#8a6d3b`, entradas de 24 px). El `ContextMenu` del sprint 15 ya existe en `@dc/ui`,
   pero es otro diseño (pergamino, Base UI, motivo bajo la entrada en lugar de en `title`, sin cierre por
@@ -277,7 +277,8 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   **Sprint 16 T6: no migrado.** El menú de actores del sprint 16 ya usa `ContextMenu.openAt`, pero el de
   objetos interactivos sigue con `WorldPopupMenu`: migrarlo cambia las capturas aprobadas de
   `move-menu-zaap` y `move-menu-disabled` (sprint 14) y el motivo pasa de `title` a texto bajo la entrada.
-  Se hace al regrabar esas capturas (pendiente de decisión del orquestador).
+  Decidido (orquestador, 22-oct-2026, `docs/decisions.md`): se migra en el sprint 24, que amplía ese menú
+  con casas, cofres y cercados y rehace sus capturas.
 - **Sprint 14 T5: reloj de capturas del movimiento.** `DC_TEST_CLOCK` (main) y `window.__dcWorldAdvance`
   (renderer) congelan el reloj de la sesión en modo réplica para las capturas de `visual/move.spec.ts`.
   Si algún día hay un reloj falso inyectable en el renderer (Héroes, sprint 19), sustituirlo.
