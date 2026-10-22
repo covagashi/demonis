@@ -103,7 +103,12 @@ servidor cree tener). El cliente
 no lo corrige: muestra lo que digan `GA;129` y `GTM`. Posible arreglo en el servidor: usar `Math.abs(nStep)` en
 `Fight.java:3729-3730`. No se toca el servidor sin permiso.
 
-## Un duelo expulsa a los dos jugadores (sprint 17, T7, 22-oct-2026)
+## Un duelo expulsa a los dos jugadores (sprint 17, T7, 22-oct-2026) [ARREGLADO]
+
+**Arreglado el 22-oct-2026 con permiso del usuario** (commit `server:` del mismo día): era un fallo de la conversión a
+Kotlin, no de upstream. `getMobGroup()` vuelve a ser nulable como en el Java (`Fight.java:1184-1186`); las
+llamadas de peleas contra monstruos llevan `!!` (equivale al NPE del Java ahí) y las de Frigost reciben el nulo.
+Había un segundo NPE con la misma causa al cerrar el duelo (`getGE`, `FightRewards.kt:221`). El e2e del duelo pasa.
 
 Con el Docker de pruebas (`game/frigost-quests/enabled` presente), aceptar un duelo (`GA901`) lanza una
 `NullPointerException` y el servidor desconecta a los dos jugadores:

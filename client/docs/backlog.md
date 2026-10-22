@@ -346,16 +346,6 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 ## Sprint 17, T7 (escenarios y e2e de pelea)
 
-- **Grabar el duelo.** `fixtures/scenarios/fight-duel.jsonl` y `fixtures/golden/fight/duel.jsonl` no se
-  pudieron grabar: el servidor
-  lanza una `NullPointerException` en `Fight.getMobGroup` al aceptar un duelo y expulsa a los dos jugadores
-  (`docs/server-issues.md`, «Un duelo expulsa a los dos jugadores»). Cuando el servidor lo arregle (o se
-  desactive `frigost-quests/enabled` en el Docker de pruebas), ejecutar
-  `DC_RECORD_SCENARIOS=1 DC_RECORD_GOLDEN=1 pnpm exec vitest run --project e2e sprint17 -t duel`; el test
-  `scenario fight-duel replays to same state` y el golden `fight/duel.jsonl` se activan solos al existir los
-  ficheros.
-- **`it.skipIf` del duelo.** `packages/game-core/test/scenarios/fight.test.ts` salta el caso del duelo mientras
-  falte el fichero; quitar la guarda al grabarlo.
 - **Reincorporación (`GJK` estado 3): `GM` en formato de pelea antes del `GJK3`.** El golden `fight/rejoin.jsonl`
   (salió de la pelea que deja abierta el NPE del duelo, reconectando a `dctest2`) trae un primer `GM` en formato
   de pelea antes del `GJK3`, con la sesión aún fuera de pelea: `parseServer` lo da `malformed`

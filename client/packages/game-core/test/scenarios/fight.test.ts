@@ -38,32 +38,33 @@ const NAMES = ["duel", "pvm"] as const;
 for (const name of NAMES) {
   const records = files.get(name);
   describe(`scenario fight-${name}`, () => {
-    it.skipIf(records === undefined)(
-      `scenario fight-${name} replays to same state`,
-      async () => {
-        const first = await runFightScenario(records ?? []);
-        const second = await runFightScenario(records ?? []);
-        for (const [i, a] of first.entries()) {
-          const b = second[i];
-          expect(a.fightPhases, `${a.id} fases de pelea`).toEqual([
-            "placement",
-            "active",
-            "ended",
-          ]);
-          expect(a.state.phase).toBe("world");
-          expect(
-            a.state.fight,
-            "la pelea terminó y se volvió al mapa",
-          ).toBeNull();
-          expect(a.state.pending.fight.gameCreateDue).toBe(false);
-          expect(a.snapshots.afterGS).toBeDefined();
-          expect(a.snapshots.afterFirstGTM).toBeDefined();
-          expect(a.snapshots.afterGE).toBeDefined();
-          expect(b?.snapshots).toEqual(a.snapshots);
-        }
-        expect(first.map((o) => o.snapshots)).toMatchSnapshot();
-      },
-    );
+    it(`scenario fight-${name} replays to same state`, async () => {
+      expect(
+        records,
+        `falta fixtures/scenarios/fight-${name}.jsonl`,
+      ).toBeDefined();
+      const first = await runFightScenario(records ?? []);
+      const second = await runFightScenario(records ?? []);
+      for (const [i, a] of first.entries()) {
+        const b = second[i];
+        expect(a.fightPhases, `${a.id} fases de pelea`).toEqual([
+          "placement",
+          "active",
+          "ended",
+        ]);
+        expect(a.state.phase).toBe("world");
+        expect(
+          a.state.fight,
+          "la pelea terminó y se volvió al mapa",
+        ).toBeNull();
+        expect(a.state.pending.fight.gameCreateDue).toBe(false);
+        expect(a.snapshots.afterGS).toBeDefined();
+        expect(a.snapshots.afterFirstGTM).toBeDefined();
+        expect(a.snapshots.afterGE).toBeDefined();
+        expect(b?.snapshots).toEqual(a.snapshots);
+      }
+      expect(first.map((o) => o.snapshots)).toMatchSnapshot();
+    });
   });
 }
 
