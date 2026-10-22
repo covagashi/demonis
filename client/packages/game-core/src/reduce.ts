@@ -13,6 +13,10 @@ import {
   reduceActorList,
 } from "./actors/reducer";
 import { reduceChat } from "./chat/reducer";
+import { reduceDuel, reduceFightAction } from "./fight/actions";
+import { reduceControl } from "./fight/control";
+import { reduceFightPacket, syncFightersFromActorList } from "./fight/reducer";
+import { clearEndedFight, reduceFightEnd } from "./fight/result";
 import { reduceMoveAction, reduceNoop } from "./movement/reducer";
 import { reduceAccount } from "./reducers/account";
 import { reduceCharacter, reduceRestrictions } from "./reducers/character";
@@ -65,7 +69,10 @@ export function reduce(
     case "account.restrictions":
       return reduceRestrictions(state, packet);
     case "map.data":
-      return clearActorsOnNewMap(state, reduceMapData(state, packet));
+      return clearActorsOnNewMap(
+        clearEndedFight(state),
+        reduceMapData(clearEndedFight(state), packet),
+      );
     case "map.dataFull":
       return reduceMapDataFull(state, packet);
     case "map.objectFrames":
@@ -73,11 +80,15 @@ export function reduce(
     case "map.loaded":
       return reduceMapLoaded(state);
     case "actor.list":
-      return reduceActorList(state, packet);
+      return state.fight === null
+        ? reduceActorList(state, packet)
+        : syncFightersFromActorList(reduceActorList(state, packet), packet);
     case "actor.direction":
       return reduceActorDirection(state, packet);
     case "move.action":
-      return reduceMoveAction(state, packet, now);
+      return state.fight === null
+        ? reduceDuel(reduceMoveAction(state, packet, now), packet)
+        : reduceFightAction(state, packet, now, reduce);
     case "stats.full":
       return reduceStatsFull(state, packet, now);
     case "stats.regenStart":
@@ -104,6 +115,36 @@ export function reduce(
     case "info.server":
     case "info.compass":
       return reduceChat(state, packet, now);
+    case "fight.end":
+      return reduceFightEnd(state, packet, now);
+    case "fight.join":
+    case "fight.places":
+    case "fight.positions":
+    case "fight.positionError":
+    case "fight.ready":
+    case "fight.start":
+    case "fight.turnList":
+    case "fight.turnStart":
+    case "fight.turnEnd":
+    case "fight.turnReady":
+    case "fight.turnStats":
+    case "fight.actionsStart":
+    case "fight.actionsEnd":
+    case "fight.effect":
+    case "fight.challenge":
+    case "fight.challengeResult":
+    case "fight.zone":
+    case "fight.leave":
+    case "fight.closedNotice":
+    case "map.cellOverride":
+      return reduceFightPacket(state, packet, now);
+    case "account.playedId":
+    case "account.leaderInfo":
+    case "spell.cooldown":
+    case "spell.launchedCooldown":
+    case "spell.option":
+    case "demonis.controllableSummons":
+      return reduceControl(state, packet, now);
     case "basic.noop":
       return reduceNoop(state);
     default:

@@ -11,6 +11,7 @@ import {
   decodePath,
   directionBetween,
   expandPath,
+  type MoveMode,
   movementTimeline,
   type Point,
   positionAt,
@@ -38,19 +39,22 @@ function addAck(state: SessionState, ack: PendingAck): SessionState {
   };
 }
 
-function reduceMove(
+/**
+ * Aplica el `GA<gaId>;1;<actor>;<camino>` a un actor: celda final, dirección y `movement` con su
+ * línea de tiempo. Lo comparten el reducer de fuera de pelea y el de pelea (`fight/actions.ts`);
+ * el acuse lo añade quien llama. `totalMs` es 0 si no hay actor o rejilla.
+ */
+export function moveActor(
   state: SessionState,
-  packet: PacketOf<"move.action">,
+  actorId: number,
+  gaId: number | null,
+  params: string,
   now: number,
-): SessionState {
-  const { gaId, actorId } = packet;
-  if (actorId === null) return state;
-  const ownId = state.character?.id;
-  const isOwn = actorId === ownId;
+): { state: SessionState; totalMs: number } {
   const actor = state.actors.get(actorId);
-  if (actor === undefined && !isOwn) return state;
+  if (actor === undefined) return { state, totalMs: 0 };
   const grid = selectMapGrid(state);
-  const steps = decodePath(packet.params);
+  const steps = decodePath(params);
   const expanded =
     grid === null ? null : expandPath(steps, grid.width, grid.cellCount);
   // Camino inválido o sin rejilla: movimiento nulo en la celda de origen (el servidor lo difunde
@@ -58,46 +62,77 @@ function reduceMove(
   const cells: number[] =
     expanded !== null && expanded.length > 0
       ? expanded
-      : [steps[steps.length - 1]?.cell ?? actor?.cell ?? 0];
+      : [steps[steps.length - 1]?.cell ?? actor.cell];
 
-  let totalMs = 0;
-  let next = state;
-  if (actor !== undefined) {
-    const prev = actor.movement;
-    // El movimiento anterior sin terminar (multiclic) cede su posición interpolada. Sin pasos
-    // `positionAt` da `{0,0}`: no es un punto válido, se parte del centro de la celda.
-    const from: Point | undefined =
-      prev !== null && prev.timeline.steps.length > 0
-        ? positionAt(prev.timeline, now - prev.startedAt)
-        : undefined;
-    const mode = selectMoveMode(cells.length, actor.kind, state.fight !== null);
-    const mounted = isMounted(actor);
-    const timeline =
-      grid === null
-        ? { steps: [], totalMs: 0 }
-        : movementTimeline(grid, cells, {
-            mode,
-            mounted,
-            ...(from === undefined ? {} : { from }),
-          });
-    totalMs = timeline.totalMs;
-    const movement: ActorMovement = {
-      gaId,
-      cells,
-      startedAt: now,
-      mode,
-      mounted,
-      timeline,
-    };
-    const lastStep = timeline.steps[timeline.steps.length - 1];
-    next = setActor(next, {
+  return moveActorAlong(state, actorId, gaId, cells, now);
+}
+
+/** Como `moveActor`, con las celdas ya expandidas y un modo forzado (`slide` en pelea). */
+export function moveActorAlong(
+  state: SessionState,
+  actorId: number,
+  gaId: number | null,
+  cells: readonly number[],
+  now: number,
+  forced?: MoveMode,
+): { state: SessionState; totalMs: number } {
+  const actor = state.actors.get(actorId);
+  if (actor === undefined) return { state, totalMs: 0 };
+  const grid = selectMapGrid(state);
+  const prev = actor.movement;
+  // El movimiento anterior sin terminar (multiclic) cede su posición interpolada. Sin pasos
+  // `positionAt` da `{0,0}`: no es un punto válido, se parte del centro de la celda.
+  const from: Point | undefined =
+    prev !== null && prev.timeline.steps.length > 0
+      ? positionAt(prev.timeline, now - prev.startedAt)
+      : undefined;
+  const mode = selectMoveMode(
+    cells.length,
+    actor.kind,
+    state.fight !== null,
+    forced,
+  );
+  const mounted = isMounted(actor);
+  const timeline =
+    grid === null
+      ? { steps: [], totalMs: 0 }
+      : movementTimeline(grid, cells, {
+          mode,
+          mounted,
+          ...(from === undefined ? {} : { from }),
+        });
+  const movement: ActorMovement = {
+    gaId,
+    cells,
+    startedAt: now,
+    mode,
+    mounted,
+    timeline,
+  };
+  const lastStep = timeline.steps[timeline.steps.length - 1];
+  return {
+    state: setActor(state, {
       ...actor,
       cell: cells[cells.length - 1] as number,
       dir: lastStep?.dir ?? actor.dir,
       movement,
       anim: null,
-    });
-  }
+    }),
+    totalMs: timeline.totalMs,
+  };
+}
+
+function reduceMove(
+  state: SessionState,
+  packet: PacketOf<"move.action">,
+  now: number,
+): SessionState {
+  const { gaId, actorId } = packet;
+  if (actorId === null) return state;
+  const isOwn = actorId === state.character?.id;
+  if (!state.actors.has(actorId) && !isOwn) return state;
+  const moved = moveActor(state, actorId, gaId, packet.params, now);
+  let next = moved.state;
   if (isOwn && gaId !== null) {
     next = addAck(
       {
@@ -107,7 +142,7 @@ function reduceMove(
           move: { ...next.pending.move, status: "moving", gaId },
         },
       },
-      { gaId, dueAt: now + Math.ceil(totalMs), kind: "move" },
+      { gaId, dueAt: now + Math.ceil(moved.totalMs), kind: "move" },
     );
   }
   return next;

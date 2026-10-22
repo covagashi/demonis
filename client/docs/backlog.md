@@ -342,3 +342,7 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   haga falta comparar caminos de pelea con el servidor.
 - **Caducidad de `FightState.effects` (`GIE`).** Sin regla en el sprint 17; la fija el sprint 18, que los
   muestra (`docs/fight.md` §12, pregunta 2).
+- **Quitar `fight/parse.ts` tras fusionar T2 (sprint 17).** T5 se escribió antes de que `parseFightAction`
+  existiera en `@dc/protocol`; `packages/game-core/src/fight/parse.ts` la toma del paquete si está y, si no,
+  devuelve `unknown`. Al fusionar T2: importar `parseFightAction` directamente en `fight/actions.ts`, borrar
+  `parse.ts` y añadir a `test/fight/reducer.test.ts` un caso por `reduceFightAction` con líneas reales.
