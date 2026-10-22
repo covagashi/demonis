@@ -5,14 +5,16 @@
  */
 
 import type { FightAction, PacketOf, ServerPacket } from "@dc/protocol";
-import { DEFAULT_PARSE_CONTEXT, parseServer } from "@dc/protocol";
-
+import {
+  DEFAULT_PARSE_CONTEXT,
+  parseFightAction,
+  parseServer,
+} from "@dc/protocol";
 import { reduceActorList } from "../actors/reducer";
 import { moveActor, moveActorAlong } from "../movement/reducer";
 import { selectPlayedId } from "../selectors/fight";
 import { FIGHT_DIE_ANIM_MS } from "../state/fight";
 import type { SessionState } from "../state/types";
-import { parseFightActionOf } from "./parse";
 import { syncFightersFromActorList } from "./reducer";
 import {
   emptyCasts,
@@ -55,7 +57,7 @@ export function reduceFightAction(
   nested: NestedReduce,
 ): SessionState {
   if (state.fight === null) return state;
-  const action = parseFightActionOf(packet.type, packet.params);
+  const action = parseFightAction(packet.type, packet.params);
   return applyFightAction(
     reduceDuel(state, packet),
     packet,

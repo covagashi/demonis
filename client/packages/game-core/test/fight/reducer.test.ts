@@ -10,8 +10,8 @@ import type {
   PacketOf,
   ServerPacket,
 } from "@dc/protocol";
+import { DEFAULT_PARSE_CONTEXT, parseServer } from "@dc/protocol";
 import { describe, expect, it } from "vitest";
-
 import { applyFightAction } from "../../src/fight/actions";
 import { reduceFightPacket } from "../../src/fight/reducer";
 import { reduce } from "../../src/reduce";
@@ -425,6 +425,30 @@ describe("fight machine", () => {
       delta: -2,
     });
     expect(fighter(after, OWN_ID)?.ap).toBeNull();
+  });
+
+  it("fight: real GA lines go through parseFightAction", () => {
+    // Líneas reales por `parseServer` -> `reduce` (sin acciones construidas a mano), con
+    // `fighting` en el contexto como hace la sesión en pelea (F1).
+    const ctx = { ...DEFAULT_PARSE_CONTEXT, fighting: true };
+    const line = (s: SessionState, raw: string) => {
+      const p = parseServer(raw, ctx);
+      expect(p.kind).toBe("move.action");
+      return reduce(s, p, T0);
+    };
+    let s = run(started(), T0, {
+      kind: "fight.turnStats",
+      entries: [
+        { id: OWN_ID, dead: false, hp: 50, ap: 6, mp: 3, cell: 28, hpMax: 100 },
+        { id: -1, dead: false, hp: 40, ap: 5, mp: 2, cell: 100, hpMax: 300 },
+      ],
+    });
+    s = line(s, `GA;100;-1;${OWN_ID},-12`);
+    expect(fighter(s, OWN_ID)?.hp).toBe(38);
+    s = line(s, `GA;101;${OWN_ID};${OWN_ID},-2`);
+    expect(fighter(s, OWN_ID)?.ap).toBe(4);
+    s = line(s, `GA;999;${OWN_ID};GDZ+100;3;5`);
+    expect(s.fight?.zones.get(100)).toEqual({ size: 3, color: 5 });
   });
 
   it("fight: death and invisibility", () => {
