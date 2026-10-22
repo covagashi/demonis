@@ -10,7 +10,7 @@ const selectState = (s: SessionState | null): SessionState | null => s;
 /** Lo que `ActiveWorld` deja ajustar a los tests (vista, bibliotecas) sin WebGL. */
 type HostOverrides = Pick<
   WorldHostProps,
-  "createView" | "createLibrary" | "createSprites"
+  "createView" | "createLibrary" | "createSprites" | "testHooks"
 >;
 
 /** `WorldHost` de la sesión activa, para el hueco del mundo de `GameLayout`. */

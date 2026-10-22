@@ -29,7 +29,12 @@ import {
   type EndpointPolicy,
 } from "./endpointPolicy";
 import { nodeFs } from "./fsLike";
-import { parseTestClock, rendererQuery, replayInfo } from "./replayInfo";
+import {
+  isTestEnv,
+  parseTestClock,
+  rendererQuery,
+  replayInfo,
+} from "./replayInfo";
 import { createSecrets } from "./secrets";
 import { createSessionHost, type IpcMainLike } from "./sessionHost";
 import { createStore } from "./store";
@@ -192,6 +197,7 @@ function createWindow(): void {
       replay: args.replayInteractive ? null : replayInfo(records),
       perf: process.env.DC_PERF === "1",
       clock: parseTestClock(process.env.DC_TEST_CLOCK),
+      test: isTestEnv(process.env),
     });
     backend = createReplayTransport(records, {
       clock: systemClock,
@@ -200,7 +206,11 @@ function createWindow(): void {
     });
     policy = createOpenPolicy();
   } else {
-    query = rendererQuery({ replay: null, perf: process.env.DC_PERF === "1" });
+    query = rendererQuery({
+      replay: null,
+      perf: process.env.DC_PERF === "1",
+      test: isTestEnv(process.env),
+    });
     backend = createNodeTcpTransport();
     policy = createEndpointPolicy({
       loginEndpoints: args.loginEndpoints,

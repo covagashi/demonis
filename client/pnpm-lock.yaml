@@ -178,6 +178,9 @@ importers:
       '@dc/assets-runtime':
         specifier: workspace:*
         version: link:../assets-runtime
+      '@dc/effects-vm':
+        specifier: workspace:*
+        version: link:../effects-vm
       '@dc/game-core':
         specifier: workspace:*
         version: link:../game-core

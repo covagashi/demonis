@@ -23,7 +23,7 @@ sprint 17), `docs/CONTRACTS.md` C4, C6, C7 y C8, y `packages/world/README.md`. E
 | `ChatLineKind "fight"`, `ChatPart { t: "fightResult" }` | `packages/game-core/src/chat/types.ts` | T1 | hecho (`fight` va al grupo `info`; el enlace se pinta como texto hasta T6) |
 | `SpellFxMeta` y tipos de efectos, `SpellFxLibrary`, `TextureRef` | `packages/assets-runtime/src/spellFxTypes.ts` | T1 | hecho |
 | `createSpellFxLibrary`, `adaptSpellFxMeta`, `creatureFor` | `packages/assets-runtime/src/{spellFx,creatures}.ts`, `adapters/sprint09.ts` | T1 firmas, T3 cuerpos | stubs (`load` da `null`, `creatureFor` da `null`, el adaptador lanza) |
-| Render de pelea | `packages/world/src/fight/{Highlights,TeamMarks,Points,FxSequencer,SpellFxPlayer,Creatures}.ts` y el cableado en `WorldView.ts` | T4 | pendiente |
+| Render de pelea | `packages/world/src/fight/{Highlights,TeamMarks,Points,FxSequencer,SpellFxPlayer,Creatures}.ts` y el cableado en `WorldView.ts` | T4 | hecho (más `Bubbles.ts`; `WorldView.debug` y `window.__dcTest`, §10 T4) |
 | Componentes de UI de pelea | `packages/ui/src/fight/<Componente>/` | T1 stubs con props, T5 y T6 | stubs |
 | `QuickBar.mode` y `QuickBar.availability` | `packages/ui/src/hud/QuickBar/QuickBar.tsx` | T1 props, T5 comportamiento | props sin efecto |
 | Modos de interacción y montaje | `apps/desktop/src/renderer/world/WorldInput.ts`, `apps/desktop/src/renderer/fight/` | T5 | pendiente |
@@ -254,6 +254,35 @@ creatureFor(source: CreatureSource): CreatureSprite | null
 - El programa opaco se convierte a `EffectProgram` de `effects-vm` en un único sitio
   (`SpellFxPlayer.ts`).
 - Lee las constantes de `fight/constants.ts`; no las cambia.
+
+**Hecho por T4** (decisiones de implementación):
+
+- **Estado diferido (§5).** En pelea, un `actor.changed` con otra celda y un `actor.removed` se retienen y se
+  deciden en una microtarea, ya con el `fight.fx` del mismo lote encolado: se sueltan si no hay
+  `slide`/`teleport` (o `casterAnim`/`remove`) del actor en la cola. Un `actor.moved` (camino normal) suelta
+  el cambio de celda al momento. `slide` desliza en línea recta en modo `slide` (`movementTimeline`) y bloquea
+  su duración. El fin de pelea (`fight.model` `null`) vacía la cola aplicando el estado final.
+- **Efectos.** Con `program` se reproduce el programa (`effects-vm`, un `step()` por frame, ganchos antes del
+  primer paso, `cx` con `pieceColor`); sin programa, los horneados de `root`, `move`, `shoot` y `duplicate` con
+  el mismo movimiento por `displayType` (parábola y copias calculadas en `ProjectilePath` y `DuplicateLine`, que
+  usan los dos caminos). Un horneado sin evento `end` (ni del anfitrión en 30, 31, 40 y 41) desbloquea al
+  terminar la primera pasada de su raíz. Las hojas de máscara no se pintan (`docs/backlog.md`). Sin asset:
+  destello blanco de 300 ms en la celda objetivo y desbloqueo a los 600 ms (paso de índice 36), aviso una vez
+  por gfx. Semilla de `random` estable por comando. Mipmaps: los activa `createSpellFxLibrary` (T3).
+- **`casterAnim`.** De un `spell`, la primera de la lista `a~b` (determinista); se reproduce como animación
+  pasajera de la capa de actores y vuelve al reposo a `max(blockMs, 1000)` ms. En modo Criaturas, `anim*` se
+  reproduce como `anim8`.
+- **Criaturas.** `ActorView` acepta `bodyKind` (`sprite` o `creature`) y `animAlias`; `ActorLayer` consulta
+  `creatureOf(id)` al crear la vista y `refreshCreature(id)` la sustituye (la nueva antes de soltar la vieja).
+- **Cursor.** `spell` = `crosshair`, `forbidden` = `not-allowed`; el de la entrada (`pointer`, `grab`,
+  `grabbing`) gana si no es `default`.
+- **`WorldView.debug` y `window.__dcTest`.** `WorldView.debug` (opcional en C7; `createWorldView` siempre lo
+  da): `highlights()`, `cursor()`, `fxLog()`, `enqueueFx(commands)`, `freezeFx(on)`, `stepFx(frames)`,
+  `fxFrames()`, `cellToCanvas(cell)`, `actorToCanvas(id)` y `creatureOf(id)`. La app lo expone en
+  `window.__dcTest` (`apps/desktop/src/renderer/world/testHooks.ts`) solo si Electron se lanza con
+  `NODE_ENV=test` (el `main` lo lee en ejecución y pasa `test=1` en la query), con `setHighlights`,
+  `setCursor`, `fxIdle`, `cellToPage`/`actorToPage` (px de la página, con cámara y lienzo) y
+  `setCreatures(on)`. T5 y T7 lo amplían en el mismo fichero.
 
 ### T5: UI de combate y entrada (`packages/ui/src/fight/{FightHud,PlacementBar,TurnTimeline,TurnControls,FighterTooltip}/`, `packages/ui/src/hud/QuickBar/`, `apps/desktop/src/renderer/world/WorldInput.ts`, `apps/desktop/src/renderer/fight/`, `apps/desktop/src/renderer/hud/fightLog.ts`)
 

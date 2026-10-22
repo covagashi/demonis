@@ -21,6 +21,8 @@ export interface BootOptions {
   perf: boolean;
   /** Reloj de la sesión congelado (ms), solo en modo réplica con capturas (`DC_TEST_CLOCK`). */
   clock?: number | null;
+  /** Modo de pruebas (`NODE_ENV=test`, sprint 18): instala `window.__dcTest`. */
+  test?: boolean;
 }
 
 function positiveInt(value: string | null): number | undefined {
@@ -38,13 +40,15 @@ export function parseBootQuery(search: string): BootOptions {
     clockText !== null && /^\d{1,15}$/.test(clockText) && Number(clockText) > 0
       ? Number(clockText)
       : null;
+  const testMode = params.get("test") === "1" ? { test: true } : {};
   if (sessionId === null || sessionId === "") {
-    return { replay: null, perf };
+    return { replay: null, perf, ...testMode };
   }
   const serverId = positiveInt(params.get("server"));
   const characterId = positiveInt(params.get("character"));
   return {
     perf,
+    ...testMode,
     ...(clock === null ? {} : { clock }),
     replay: {
       sessionId,

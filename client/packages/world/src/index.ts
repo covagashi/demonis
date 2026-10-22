@@ -31,6 +31,7 @@ export type {
   CreatureResolver,
   CreatureSource,
   CreatureSprite,
+  DrawnCellHighlight,
   FollowerLook,
   FxCommand,
   HighlightLayer,
@@ -45,10 +46,12 @@ export type {
   WorldFightModel,
   WorldFx,
   WorldFxBatch,
+  WorldFxLogEntry,
   WorldLayerName,
   WorldMapModel,
   WorldModel,
   WorldView,
+  WorldViewDebug,
   WorldViewOptions,
 } from "./types";
 export { type VariantLayer, variantIndex } from "./variant";

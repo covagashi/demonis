@@ -30,7 +30,12 @@ export type {
   WorldModel,
 } from "@dc/game-core";
 
-import type { CreatureResolver, WorldDiff, WorldModel } from "@dc/game-core";
+import type {
+  CreatureResolver,
+  FxCommand,
+  WorldDiff,
+  WorldModel,
+} from "@dc/game-core";
 
 /**
  * Capa de una marca de celdas en pelea (sprint 18, ampliación de C7). `zone` (500), `select`
@@ -186,7 +191,64 @@ export interface WorldView {
   setCursor(kind: WorldCursor): void;
   /** Sprint 18: secuenciador de efectos de pelea (`docs/fight-ui.md` §5). */
   readonly fx: WorldFx;
+  /**
+   * Sprint 18 (T4): ganchos de diagnóstico y de pruebas. Opcional en el contrato (los dobles de
+   * los tests no lo tienen); `createWorldView` siempre lo da. La app solo lo expone en
+   * `window.__dcTest` en modo de pruebas.
+   */
+  readonly debug?: WorldViewDebug;
   destroy(): void;
+}
+
+/** Marca de celdas tal como está pintada (`WorldViewDebug.highlights`). */
+export interface DrawnCellHighlight {
+  key: string;
+  layer: HighlightLayer;
+  color: number;
+  alpha: number;
+  /** Celdas pintadas en su capa. */
+  cells: readonly number[];
+  /** Celdas pintadas en `object2` (objeto de capa 2 y `movement > 1`). */
+  object2Cells: readonly number[];
+}
+
+/** Entrada del registro del secuenciador de efectos. */
+export interface WorldFxLogEntry {
+  /** ms del reloj de efectos. */
+  t: number;
+  kind: string;
+  event: "start" | "end";
+  actorId?: number;
+  gfx?: string;
+  /** Camino del efecto: `program`, `baked`, `generic` o `none`. */
+  path?: string;
+}
+
+/** Ganchos de diagnóstico de la vista (sprint 18, T4; `window.__dcTest` de la app, T5 y T7). */
+export interface WorldViewDebug {
+  /** Marcas vigentes tal como están pintadas (vacío sin escena). */
+  highlights(): DrawnCellHighlight[];
+  /** Cursor de pelea vigente. */
+  cursor(): WorldCursor;
+  /** Registro del secuenciador (los últimos 200). */
+  fxLog(): readonly WorldFxLogEntry[];
+  /** Encola comandos como si llegaran en un `fight.fx` (capturas sin la UI de T5). */
+  enqueueFx(commands: readonly FxCommand[]): void;
+  /**
+   * Congela el reloj de efectos, números y burbujas (`true`) o lo suelta (`false`). Congelado,
+   * solo avanza con `stepFx`.
+   */
+  freezeFx(on: boolean): void;
+  /** Con el reloj congelado, lo avanza `frames` fotogramas de 60 fps y pinta. */
+  stepFx(frames: number): void;
+  /** Pasos dados por cada efecto de hechizo en escena (1 = su fotograma 0 ya pintado). */
+  fxFrames(): number[];
+  /** Px CSS del lienzo del centro de una celda (con su altura); `null` sin escena. */
+  cellToCanvas(cell: number): { x: number; y: number } | null;
+  /** Px CSS del lienzo de la posición de dibujo de un actor; `null` si no tiene vista. */
+  actorToCanvas(id: number): { x: number; y: number } | null;
+  /** Criatura que dibuja cada actor en modo Criaturas (`gfx`), o `null`. */
+  creatureOf(id: number): { kind: string; gfx: number } | null;
 }
 
 /** Nombre de cada contenedor de capa, de abajo arriba (README, «Capas»). */

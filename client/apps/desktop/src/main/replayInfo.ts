@@ -45,6 +45,18 @@ export interface RendererQueryInput {
    * (`DC_TEST_CLOCK`, sprint 14): el movimiento se dibuja en el instante que fije la página.
    */
   clock?: number | null;
+  /**
+   * Modo de pruebas (`NODE_ENV=test`, sprint 18): la página expone `window.__dcTest` (vista del
+   * mundo, marcas y registro de efectos) para los tests de Playwright.
+   */
+  test?: boolean;
+}
+
+/** `NODE_ENV=test` al lanzar Electron (leído en tiempo de ejecución, no en la compilación). */
+export function isTestEnv(env: {
+  readonly NODE_ENV?: string | undefined;
+}): boolean {
+  return env.NODE_ENV === "test";
 }
 
 /** `DC_TEST_CLOCK` como entero positivo, o `null`. */
@@ -79,5 +91,6 @@ export function rendererQuery(input: RendererQueryInput): string {
   ) {
     params.set("clock", String(input.clock));
   }
+  if (input.test === true) params.set("test", "1");
   return params.toString();
 }

@@ -67,6 +67,15 @@ interface Layer {
   anim: string;
 }
 
+export interface ActorViewOptions {
+  /** `false` en seguidores y miembros (solo el actor emite `end`/`sound`). */
+  emitEvents?: boolean;
+  /** Carpeta del cuerpo; por defecto `sprite` (`creature` en el modo Criaturas, sprint 18). */
+  bodyKind?: SpriteKind;
+  /** Renombra cada animación pedida (en minúsculas); por defecto ninguna. */
+  animAlias?: (anim: string) => string;
+}
+
 const ALL_DIRS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 export class ActorView {
@@ -84,6 +93,10 @@ export class ActorView {
   private model: ActorViewModel;
   private readonly ctx: ActorViewContext;
   private readonly emitEvents: boolean;
+  /** Carpeta del cuerpo: `sprite` o, en modo Criaturas, `creature` (sprint 18). */
+  private readonly bodyKind: SpriteKind;
+  /** Renombra cada animación pedida (modo Criaturas: `anim*` → `anim8`). */
+  private readonly animAlias: (anim: string) => string;
   private layers: Layer[] = [];
   /** Jinete: contenedor colocado con el anclaje `c<id>` de la montura. */
   private rider: { holder: Container; layer: Layer } | null = null;
@@ -93,9 +106,14 @@ export class ActorView {
   constructor(
     model: ActorViewModel,
     ctx: ActorViewContext,
-    options: { emitEvents?: boolean } = {},
+    options: ActorViewOptions = {},
   ) {
-    this.model = model;
+    this.bodyKind = options.bodyKind ?? "sprite";
+    this.animAlias = options.animAlias ?? ((a) => a);
+    this.model =
+      options.animAlias === undefined
+        ? model
+        : { ...model, anim: options.animAlias(model.anim.toLowerCase()) };
     this.ctx = ctx;
     this.emitEvents = options.emitEvents ?? true;
     this.root.addChild(this.gfx);
@@ -115,6 +133,11 @@ export class ActorView {
 
   get look(): ActorLook {
     return this.model.look;
+  }
+
+  /** Carpeta del cuerpo (`sprite`, o `creature` en el modo Criaturas). */
+  get kind(): SpriteKind {
+    return this.bodyKind;
   }
 
   /** Animación base del cuerpo (o de la montura) en curso. */
@@ -183,18 +206,19 @@ export class ActorView {
       return;
     }
 
-    const meta = await sprites.load("sprite", look.gfxId);
+    const kind = this.bodyKind;
+    const meta = await sprites.load(kind, look.gfxId);
     if (this.destroyed) return;
     if (meta === null) {
       await this.loadPlaceholder(look.gfxId);
       return;
     }
     await Promise.all([
-      sprites.loadAnims("sprite", look.gfxId, this.animNames([""]), this.owner),
+      sprites.loadAnims(kind, look.gfxId, this.animNames([""]), this.owner),
       ...accessoryLoads,
     ]);
     if (this.destroyed) return;
-    this.layers = [this.makeLayer(meta, "sprite", look.gfxId, "")];
+    this.layers = [this.makeLayer(meta, kind, look.gfxId, "")];
     this.gfx.addChild(this.layers[0]?.clip.root ?? new Container());
     this.startAll();
   }
@@ -442,7 +466,7 @@ export class ActorView {
    * todas las capas; mientras tanto sigue la anterior (README §15.6).
    */
   setAnim(anim: string): void {
-    const name = anim.toLowerCase();
+    const name = this.animAlias(anim.toLowerCase());
     if (name === this.model.anim) return;
     this.model = { ...this.model, anim: name };
     if (this.placeholder || this.layers.length === 0) return;
@@ -452,7 +476,7 @@ export class ActorView {
       mount === null
         ? [
             sprites.loadAnims(
-              "sprite",
+              this.bodyKind,
               this.model.look.gfxId,
               this.animNames([""]),
               this.owner,

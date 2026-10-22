@@ -8,11 +8,22 @@
 import "pixi.js/unsafe-eval";
 
 import type { WorldMapModel } from "@dc/game-core";
-import { pickCell } from "@dc/game-core/rules";
+import { cellToScreen, pickCell, spriteYOffset } from "@dc/game-core/rules";
 import { Application, ColorMatrixFilter, Container } from "pixi.js";
 
 import { ActorLayer } from "./actors/ActorLayer";
 import { Camera } from "./camera";
+import { Bubbles } from "./fight/Bubbles";
+import { Creatures } from "./fight/Creatures";
+import {
+  type FxKind,
+  FxSequencer,
+  type FxSequencerHost,
+} from "./fight/FxSequencer";
+import { Highlights } from "./fight/Highlights";
+import { Points } from "./fight/Points";
+import { FX_FPS, SpellFxPlayer } from "./fight/SpellFxPlayer";
+import { TeamMarks } from "./fight/TeamMarks";
 import { type InputHost, type PickResult, WorldInput } from "./input";
 import { HOVER_COLOR_MATRIX } from "./layers";
 import { CellFlashes } from "./map/flash";
@@ -55,6 +66,19 @@ export interface WorldViewHooks {
   /** Avisos del renderer (los de la biblioteca van por la suya). */
   warn?(message: string): void;
 }
+
+/** Comandos tras los que espera un cambio de celda (§5). */
+const MOVE_KINDS: ReadonlySet<FxKind> = new Set(["slide", "teleport"]);
+/** Comandos tras los que espera una baja (§5). */
+const REMOVAL_KINDS: ReadonlySet<FxKind> = new Set(["casterAnim", "remove"]);
+/** Duración mínima de una animación de pelea pasajera antes de volver al reposo. */
+const CASTER_ANIM_MIN_MS = 1000;
+/** Cursor CSS de cada cursor de pelea. */
+const FIGHT_CURSOR_CSS: Readonly<Record<WorldCursor, string>> = {
+  default: "default",
+  spell: "crosshair",
+  forbidden: "not-allowed",
+};
 
 function withObjectFrame(
   map: WorldMapModel,
@@ -132,29 +156,194 @@ export function createWorldView(
     for (const cb of animListeners) cb(e);
   };
 
-  // Sprint 18 (T1): estado de pelea de la vista. Solo se guarda; lo pintan `Highlights`,
-  // `TeamMarks`, `Creatures` y `FxSequencer` de `src/fight/` (T4, `docs/fight-ui.md`).
+  // Sprint 18: escena de pelea de la vista (`docs/fight-ui.md` §3 a §5, §8). El estado se guarda
+  // aquí (sobrevive a la reconstrucción de la escena) y lo pintan los renderers de `src/fight/`.
   const fightScene: {
     model: WorldFightModel | null;
     highlights: Map<string, CellHighlight>;
     cursor: WorldCursor;
   } = { model: null, highlights: new Map(), cursor: "default" };
-  const drainedListeners = new Set<() => void>();
-  /** Secuenciador de efectos: stub de T1 (cola siempre vacía) hasta T4. */
-  const fx: WorldFx = {
-    idle: () => true,
-    onDrained(cb) {
-      drainedListeners.add(cb);
-      return () => {
-        drainedListeners.delete(cb);
-      };
-    },
+  /** Cursor que pide la entrada del sprint 12 (paneo, actor u objeto bajo el puntero). */
+  let inputCursor: "default" | "pointer" | "grab" | "grabbing" = "default";
+  const creatures = new Creatures(options.creatures);
+  /** Reloj de efectos: el de la vista, o congelado y avanzado a mano (`debug.stepFx`). */
+  const fxClock = { frozenAt: null as number | null, stepped: 0 };
+  const fxNow = (): number =>
+    fxClock.frozenAt === null ? now() : fxClock.frozenAt + fxClock.stepped;
+  const warn = (message: string): void => {
+    if (hooks.warn !== undefined) hooks.warn(message);
+    else console.warn(message);
   };
+  const player = new SpellFxPlayer({
+    ...(options.spellFx === undefined ? {} : { library: options.spellFx }),
+    warn,
+  });
+  /** Renderers de pelea de la escena construida (se destruyen con ella). */
+  let highlights: Highlights | null = null;
+  let teamMarks: TeamMarks | null = null;
+  let points: Points | null = null;
+  let bubbles: Bubbles | null = null;
+  /**
+   * Estado diferido (§5): actores cuyo cambio de celda o baja espera a su `slide`/`teleport` o
+   * `casterAnim`/`remove` en la cola. Se suelta con el modelo vigente (`actors`).
+   */
+  const heldMoves = new Set<number>();
+  const heldRemovals = new Set<number>();
+  /** Retenidos en este lote de diffs: se decide en una microtarea, tras su `fight.fx`. */
+  const undecided = new Set<number>();
+  let decideScheduled = false;
+
+  const releaseMove = (id: number): void => {
+    if (!heldMoves.delete(id)) return;
+    const model = actors.get(id);
+    if (model !== undefined) actorLayer?.change(model);
+    input.refreshHover();
+  };
+  const releaseRemoval = (id: number): void => {
+    if (!heldRemovals.delete(id)) return;
+    if (!actors.has(id)) actorLayer?.remove(id);
+    input.refreshHover();
+  };
+  const releaseAll = (): void => {
+    for (const id of [...heldMoves]) releaseMove(id);
+    for (const id of [...heldRemovals]) releaseRemoval(id);
+    undecided.clear();
+  };
+  const decide = (): void => {
+    decideScheduled = false;
+    for (const id of undecided) {
+      if (heldMoves.has(id) && !sequencer.hasPending(id, MOVE_KINDS)) {
+        releaseMove(id);
+      }
+      if (heldRemovals.has(id) && !sequencer.hasPending(id, REMOVAL_KINDS)) {
+        releaseRemoval(id);
+      }
+    }
+    undecided.clear();
+  };
+  const hold = (set: Set<number>, id: number): void => {
+    set.add(id);
+    undecided.add(id);
+    if (!decideScheduled) {
+      decideScheduled = true;
+      queueMicrotask(decide);
+    }
+  };
+
+  const cellPos = (cell: number): { x: number; y: number } | null => {
+    const map = renderer?.map;
+    const data = map?.cells[cell];
+    if (map === undefined || data === undefined) return null;
+    const p = cellToScreen(cell, map.width, data.groundLevel);
+    return { x: p.x, y: p.y + spriteYOffset(data) };
+  };
+  const actorPos = (id: number): { x: number; y: number } | null => {
+    const root = actorLayer?.view(id)?.root;
+    return root === undefined ? null : { x: root.x, y: root.y };
+  };
+
+  const sequencerHost: FxSequencerHost = {
+    ready: () => renderer !== null && app !== null,
+    playSpell(cmd, onEnd) {
+      const r = renderer;
+      if (r === null) return null;
+      return player.play(
+        cmd,
+        { layer: r.layers().object2, actorPos, cellPos },
+        fxNow(),
+        {
+          onEnd,
+          onSound: (soundId) =>
+            emitAnim({
+              actorId: cmd.casterId,
+              anim: `fx:${cmd.gfx}`,
+              type: "sound",
+              soundId,
+            }),
+        },
+      );
+    },
+    casterAnim(actorId, anim, blockMs) {
+      actorLayer?.playAnim(
+        actorId,
+        anim,
+        Math.max(blockMs, CASTER_ANIM_MIN_MS),
+      );
+    },
+    points(cmd) {
+      points?.add(cmd, fxNow());
+    },
+    bubble(cmd) {
+      bubbles?.bubble(cmd, fxNow());
+    },
+    extraClip(cmd) {
+      bubbles?.extraClip(cmd, fxNow());
+    },
+    slide(actorId) {
+      heldMoves.delete(actorId);
+      const model = actors.get(actorId);
+      if (model === undefined || actorLayer === null) return 0;
+      const ms = actorLayer.slide(model);
+      input.refreshHover();
+      return ms;
+    },
+    teleport(actorId) {
+      releaseMove(actorId);
+    },
+    remove(actorId) {
+      releaseRemoval(actorId);
+    },
+    flushRetained: releaseAll,
+  };
+  const sequencer = new FxSequencer(sequencerHost, fxNow);
+
+  const applyFightModel = (): void => {
+    const model = fightScene.model;
+    teamMarks?.setModel(model);
+    creatures.setModel(model, actorLayer);
+  };
+
   /** Escena nueva: sin marcas, cursor normal y la pelea del modelo sin reproducir nada (V2). */
   const resetFight = (next: WorldFightModel | null): void => {
     fightScene.model = next;
     fightScene.highlights.clear();
     fightScene.cursor = "default";
+    highlights?.clear();
+    sequencer.reset();
+    player.clear();
+    points?.clear();
+    bubbles?.clear();
+    heldMoves.clear();
+    heldRemovals.clear();
+    undecided.clear();
+    applyCursor();
+    applyFightModel();
+  };
+
+  /** El cursor de la entrada (paneo, actor, objeto) gana al de pelea (`docs/fight-ui.md` §3). */
+  function applyCursor(): void {
+    const css =
+      inputCursor !== "default"
+        ? inputCursor
+        : FIGHT_CURSOR_CSS[fightScene.cursor];
+    if (app !== null && app.canvas.style.cursor !== css) {
+      app.canvas.style.cursor = css;
+    }
+  }
+
+  const fx: WorldFx = {
+    idle: () => sequencer.idle(),
+    onDrained: (cb) => sequencer.onDrained(cb),
+  };
+
+  /** Avanza efectos, cola, números, burbujas y marcas al reloj de efectos. */
+  const tickFight = (): void => {
+    const t = fxNow();
+    player.tick(t);
+    sequencer.tick();
+    points?.tick(t);
+    bubbles?.tick(t);
+    teamMarks?.tick();
   };
 
   const emit = (name: WorldEventName, e: WorldEvent): void => {
@@ -201,9 +390,8 @@ export function createWorldView(
     emit,
     cameraChanged: applyCamera,
     setCursor(cursor) {
-      if (app !== null && app.canvas.style.cursor !== cursor) {
-        app.canvas.style.cursor = cursor;
-      }
+      inputCursor = cursor;
+      applyCursor();
     },
   };
   const input = new WorldInput(host);
@@ -231,12 +419,49 @@ export function createWorldView(
     }
     flashes?.destroy();
     flashes = null;
+    // Pelea: lo de la escena se va con ella (el estado de `fightScene` se queda).
+    sequencer.reset();
+    player.clear();
+    heldMoves.clear();
+    heldRemovals.clear();
+    undecided.clear();
+    highlights?.destroy();
+    highlights = null;
+    teamMarks?.destroy();
+    teamMarks = null;
+    points?.destroy();
+    points = null;
+    bubbles?.destroy();
+    bubbles = null;
     if (renderer !== null) {
       cameraNode.removeChild(renderer.root);
       renderer.destroy();
       renderer = null;
     }
   };
+
+  /** Renderers de pelea de una escena recién construida, con el estado guardado. */
+  function buildFight(built: MapRenderer, layer: ActorLayer | null): void {
+    const layers = built.layers();
+    const views = {
+      view: (id: number) => layer?.view(id),
+    };
+    highlights = new Highlights(
+      {
+        zone: layers.zone,
+        select: layers.select,
+        pointer: layers.pointer,
+        object2: layers.object2,
+      },
+      built.map,
+    );
+    highlights.set([...fightScene.highlights.values()]);
+    teamMarks = new TeamMarks(layers.object2, layers.overlay, views);
+    points = new Points(layers.overlay, views);
+    bubbles = new Bubbles(layers.overlay, views);
+    applyFightModel();
+    applyCursor();
+  }
 
   const requestScene = (map: WorldMapModel | null): void => {
     const my = ++token;
@@ -300,11 +525,13 @@ export function createWorldView(
           sessionNow,
           warn: hooks.warn ?? ((m) => console.warn(m)),
           onAnimEvent: emitAnim,
+          creatureOf: (id) => creatures.creatureOf(id),
         });
         actorLayer = layer;
         layer.addAll(actors.values());
       }
       flashes = new CellFlashes(built.layers().select, current);
+      buildFight(built, layer);
       input.sceneChanged();
       const actorsReady = layer === null ? Promise.resolve() : layer.ready();
       // Las capas de actores retiradas se sueltan cuando esta retiene lo suyo.
@@ -334,6 +561,7 @@ export function createWorldView(
     // Con `animate: false` también: las vistas dibujan su frame 0 al terminar de cargar.
     actorLayer?.tick(t);
     flashes?.tick(t);
+    tickFight();
   };
 
   const view: WorldView = {
@@ -439,8 +667,9 @@ export function createWorldView(
     showSession(model: WorldModel) {
       if (destroyed) return;
       actors = new Map(model.actors);
-      resetFight(model.fight);
+      // La escena vieja se destruye primero: la pelea nueva no toca su capa de actores.
       requestScene(model.map);
+      resetFight(model.fight);
     },
 
     apply(diff: WorldDiff) {
@@ -448,27 +677,47 @@ export function createWorldView(
       if (diff.kind === "map.replaced") {
         // README §15.2: quita todos los actores; detrás llegan los `actor.added` del mapa nuevo.
         actors = new Map();
-        resetFight(null);
         requestScene(diff.map);
+        resetFight(null);
         return;
       }
       if (diff.kind === "fight.model") {
-        if (diff.fight === null) resetFight(null);
-        else fightScene.model = diff.fight;
+        if (diff.fight === null) {
+          // Fin de la pelea: lo que quede en cola no se reproduce, pero el estado final sí.
+          sequencer.flush();
+          resetFight(null);
+        } else {
+          fightScene.model = diff.fight;
+          applyFightModel();
+        }
         return;
       }
       if (diff.kind === "fight.fx") {
-        // T4: `FxSequencer.enqueue(diff.commands)`. Sin secuenciador no hay nada que esperar.
+        sequencer.enqueue(diff.commands);
         return;
       }
+      const fighting = fightScene.model !== null && actorLayer !== null;
       if (diff.kind === "actor.added" || diff.kind === "actor.changed") {
         actors.set(diff.actor.id, diff.actor);
-        if (diff.kind === "actor.added") actorLayer?.add(diff.actor);
-        else actorLayer?.change(diff.actor);
+        if (diff.kind === "actor.added") {
+          heldRemovals.delete(diff.actor.id);
+          actorLayer?.add(diff.actor);
+        } else if (
+          fighting &&
+          (heldMoves.has(diff.actor.id) ||
+            actorLayer?.modelOf(diff.actor.id)?.cell !== diff.actor.cell)
+        ) {
+          // §5: el cambio de celda espera a su `slide`/`teleport` si lo hay en la cola.
+          hold(heldMoves, diff.actor.id);
+        } else {
+          actorLayer?.change(diff.actor);
+        }
         input.refreshHover();
         return;
       }
       if (diff.kind === "actor.moved") {
+        // Un camino normal (`GA;1`) no espera: su cambio de celda va ya.
+        releaseMove(diff.id);
         actorLayer?.move(diff.id, diff.movement);
         return;
       }
@@ -478,7 +727,13 @@ export function createWorldView(
       }
       if (diff.kind === "actor.removed") {
         actors.delete(diff.id);
-        actorLayer?.remove(diff.id);
+        heldMoves.delete(diff.id);
+        if (fighting) {
+          // §5: la baja espera a su `casterAnim`/`remove` si los hay en la cola.
+          hold(heldRemovals, diff.id);
+        } else {
+          actorLayer?.remove(diff.id);
+        }
         input.refreshHover();
         return;
       }
@@ -528,13 +783,48 @@ export function createWorldView(
         if (h.cells.length === 0) fightScene.highlights.delete(h.key);
         else fightScene.highlights.set(h.key, h);
       }
+      highlights?.set(list);
     },
 
     setCursor(kind) {
       fightScene.cursor = kind;
+      applyCursor();
     },
 
     fx,
+
+    debug: {
+      highlights: () => highlights?.drawn() ?? [],
+      cursor: () => fightScene.cursor,
+      fxLog: () => sequencer.log(),
+      enqueueFx(commands) {
+        sequencer.enqueue(commands);
+      },
+      freezeFx(on) {
+        if (on && fxClock.frozenAt === null) {
+          fxClock.frozenAt = now();
+          fxClock.stepped = 0;
+        } else if (!on) {
+          fxClock.frozenAt = null;
+          fxClock.stepped = 0;
+        }
+      },
+      stepFx(frames) {
+        if (fxClock.frozenAt === null) return;
+        fxClock.stepped += (Math.max(0, frames) * 1000) / FX_FPS;
+        tickFight();
+      },
+      fxFrames: () => player.frames(),
+      cellToCanvas(cell) {
+        const p = cellPos(cell);
+        return p === null ? null : camera.mapToScreen(p.x, p.y);
+      },
+      actorToCanvas(id) {
+        const p = actorPos(id);
+        return p === null ? null : camera.mapToScreen(p.x, p.y);
+      },
+      creatureOf: (id) => actorLayer?.creatureOf(id) ?? null,
+    },
 
     onActorAnimEvent(cb) {
       animListeners.add(cb);
@@ -567,7 +857,6 @@ export function createWorldView(
       sceneOwner = null;
       listeners.clear();
       animListeners.clear();
-      drainedListeners.clear();
       resetFight(null);
       hoverFilter?.destroy();
       hoverFilter = null;

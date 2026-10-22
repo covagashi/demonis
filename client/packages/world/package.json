@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@dc/assets-runtime": "workspace:*",
+    "@dc/effects-vm": "workspace:*",
     "@dc/game-core": "workspace:*",
     "pixi.js": "8.21.0"
   }

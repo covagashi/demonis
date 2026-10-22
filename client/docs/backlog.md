@@ -364,3 +364,18 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   renderer resuelve todavía un icono de objeto a partir del `templateId` (lang `items` para el gfx y recorte
   del atlas). Resolverlo es trabajo del sprint 21 (inventario); después, cablear `itemIcon` en
   `FightResultHost`.
+
+## Sprint 18, T4 (render de la pelea en el mundo)
+
+- **Máscaras de los efectos procedurales.** `SpellFxPlayer` no pinta las hojas de máscara (`VisibleClip.mask`) y
+  dibuja sin recortar las que llevan `masks` (aviso una vez por gfx). Recortar con máscaras de Pixi por grupo si
+  la revisión visual o las capturas del Flash lo piden.
+- **Clips extra con sus assets.** `extraClip` (`critical`, `turn`) y `bubble` se dibujan con gráficos sustitutos
+  (estrella, anillo y recuadro); cambiarlos por `highlight.swf` y el aviso de crítico del Flash cuando haya assets
+  y capturas (`docs/fight-ui.md` §12, pregunta 1).
+- **Color del elemento en el efecto genérico.** `FxCommand` no trae el elemento del hechizo, así que el destello
+  de un efecto sin asset es siempre blanco; añadir el elemento al comando (T2) si se quiere el color.
+- **Duración real de `casterAnim`.** La animación pasajera vuelve al reposo a `max(blockMs, 1000)` ms, no al
+  acabar su línea de tiempo; leer la duración del símbolo en `ActorView` si se nota un corte.
+- **Horneado de 20 y 21.** El horneado no separa el hijo `rotate`: se gira la raíz entera con el ángulo. Los
+  efectos de 20/21 con programa (la mayoría) no lo necesitan.
