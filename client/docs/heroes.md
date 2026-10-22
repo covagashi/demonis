@@ -247,3 +247,75 @@ Formularios contra `cleanControls`, `putComposition` y `heroesStore`.
 | # | Pregunta | Impacto | Opción provisional |
 |---|---|---|---|
 | 1 | Cuándo resuelve el `opener` (§4.6): ¿en `world` o también al pararse a esperar al usuario? | Alto para T5, T7 y T8 (decide si «Ver» funciona en una sesión que espera servidor o personaje) | Resuelve en `world` o al esperar al usuario; un error posterior llega como `disconnect` |
+
+## 9. `HeroesHost` (T7): cómo está montado
+
+Ficheros (todos en `apps/desktop/src/renderer/`): `heroes/controller.ts` (núcleo sin React:
+`createHeroesController`), `heroes/HeroesHost.tsx` (contexto, atajos, audio, almacén, hueco del panel
+y los hooks de C8), `heroes/testHooks.ts` (`window.__dcHeroes`, solo en modo de pruebas),
+`net/countingTransport.ts` (contador de `send` por sesión) y `world/showStats.ts` (medida de
+`showSession`). `main.tsx` crea el controlador y envuelve `AppShell` con `HeroesHost`.
+
+### 9.1 La sesión `h1` del shell y `attachPrimary`
+
+- `main.tsx` sigue creando `h1` en `idle` como en el sprint 15 y la registra en el registro de
+  sesiones. El controlador **adopta esa misma sesión**: `attachPrimary()` (fila `h1` con `epoch` 1,
+  `connecting`, enlazada y activa) y la suscribe con `epoch` 1. No abre nada: el usuario hace el
+  login a mano en las pantallas del sprint 15, y los eventos derivados (`character` tras `ASK`,
+  `world` con el mapa) ponen la fila en `connected`. Si se cae, `disconnect` la deja en
+  `disconnected` (sigue enlazada); un nuevo login a mano en la misma sesión crea un estado nuevo
+  (`login` reinicia el estado), así que llega otro `character` y vuelve a `connected`.
+- La principal no la conecta el lanzador salvo que alguien llame a `connect("h1")` (panel, T8). Si
+  el lanzador o el gestor la liberan (`closer`, `disconnect("h1")` o un `opener` fallido), el
+  controlador la sustituye por una `h1` nueva en `idle` **sin enlazar**, para que el shell siga
+  teniendo su pantalla de login; volver a enlazarla es `connect("h1")`.
+- **Con el modo Héroes apagado no cambia nada visible**: `h1` es la única sesión; no se manda
+  `YHQE1`; los atajos de héroe no hacen nada (solo `Alt+H` cambia `panelOpen`, y el hueco del panel
+  está vacío hasta T8); el registro nunca cambia de activa. El DOM solo gana
+  `data-active-session="h1"` en el shell y `tabindex="-1"` en `.world-canvas` (sin contorno al
+  enfocar). Los e2e de UI de los sprints 15 a 18 no se han tocado.
+- **Modo réplica**: no se monta `HeroesHost` (su sesión no es `h1`).
+- `YHQE1` (I7) para las sesiones que no abre el lanzador (la principal): el controlador pide
+  `heroesEnable` a cada sesión suscrita con personaje si el modo está activo, al activarlo y en cada
+  cambio de estado; la intención es idempotente por conexión, así que no se duplica con la del
+  lanzador.
+
+### 9.2 Cambio de héroe (I3 e I5)
+
+- Hay un solo `WorldView`: el de `WorldHost` (sprint 12). El host **no llama a `showSession`
+  directamente**: cuando cambia `activeId` del gestor, pone esa sesión como activa en el registro
+  (`registry.setActive`, una sola vez por cambio; elegir la que ya es activa no hace nada).
+  `WorldHost` ve un `sessionId` nuevo en el modelo y llama a `showSession(selectWorldModel(...))`
+  exactamente una vez; después solo aplica `diffWorld` de esa sesión. El registro solo notifica los
+  cambios de la sesión activa, así que los de las sesiones en segundo plano nunca llegan al mundo
+  (las sesiones siguen procesando paquetes y alimentando al gestor).
+- Shell y HUD leen la sesión activa del registro (`SessionProvider`), así que pasan solos al nuevo
+  `sessionId`. `PhaseRouter` lleva `data-active-session` y monta de nuevo las pantallas previas
+  con `key` por sesión (cada héroe tiene su login, servidor o personaje). `GameLayout` no lleva
+  `key`: entre dos sesiones en el mundo el canvas no se destruye.
+- Si la nueva sesión no está en el mundo, el shell muestra su pantalla previa y `GameLayout` se
+  desmonta como hoy al salir del juego; al volver se crea la vista otra vez (la caché de texturas
+  de `@dc/assets-runtime` se conserva). Es la única excepción a «el canvas no se destruye».
+- Tras el cambio, `focusWorld()` (lo llaman el controlador y `useHeroShortcuts`); `WorldHost`
+  registra `.world-canvas` con `registerWorldContainer`. El audio usa `setAudioGateSource(manager)`
+  mientras `HeroesHost` está montado; `audioGate` lee el snapshot vigente en cada consulta.
+- Medida (e2e `sprint19 switch hero`, mapas en los que estén `Dcuno` y `Dcdos`; dos ejecuciones
+  el 22-oct-2026): `showSession` síncrono de 0,6 a 7,6 ms
+  y escena lista (`sceneReady`) de 4 a 35 ms; ninguna sesión manda nada durante el cambio
+  (contador de `Transport.send` por sesión igual antes y después).
+
+### 9.3 Panel y hooks de C8
+
+- Punto de montaje del panel (T8): `HeroesPanelSlot` va en el hueco `hud-right` de `GameLayout` y
+  pinta `renderPanel(api)` de `HeroesHost` mientras `panelOpen`. `HeroesPanelApi` da `controller`
+  (gestor y lanzador), `controls`, `preferences`, `storeError` y `close()`. `useHeroesPanel()` da
+  `{ open, setOpen }` para el botón «Héroes» del banner. Sin `renderPanel`, el hueco queda vacío.
+- `useHeroes()` y `useHeroCard(sessionId)` (C8) están en `HeroesHost.tsx`: necesitan el gestor y el
+  registro, que viven en `apps/desktop`. Los componentes de `packages/ui/src/heroes/` siguen siendo
+  presentacionales y reciben los datos por props.
+- `HeroesHost` carga `heroes.roster`, `heroes.preferences` y `heroes.controls` con `heroesStore`
+  (T4): el roster va al lanzador (`controller.setRoster`), los atajos y preferencias a
+  `useHeroShortcuts`, y el primer error de carga a `storeError`.
+- `window.__dcHeroes` (solo `NODE_ENV=test`): `snapshot`, `enable`, `addAccount(cuenta,
+  contraseña)` (secreto solo en memoria), `connect(id, background)`, `sendCounts` y `showSession`.
+  Lo usa el e2e mientras no está el panel.

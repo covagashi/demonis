@@ -39,8 +39,10 @@ import {
   registerFightCommands,
   resetFightUi,
 } from "../fight/fightUi";
+import { registerWorldContainer } from "../heroes/focus";
 import { pushFightNotice } from "../hud/fightLog";
 import { useFightSettings } from "../hud/fightSettings";
+import { recordSceneReady, recordShowSession } from "./showStats";
 import { installWorldTestHooks } from "./testHooks";
 import "./world.css";
 import { PerfBadge } from "./PerfBadge";
@@ -219,14 +221,21 @@ export function WorldHost({
     };
   }, [assetsBaseUrl, createView, createLibrary, createSprites, animate, now]);
 
+  // Destino de `focusWorld()` tras un cambio de héroe (sprint 19, T6 y T7).
+  useEffect(() => registerWorldContainer(canvasRef.current), []);
+
   // Modelo de la sesión activa a la vista.
   useEffect(() => {
     if (view === null) return;
     const prev = shown.current;
     const sameView = prev !== null && prev.view === view;
     let rebuilt = false;
+    let record: number | null = null;
+    const started = performance.now();
     if (!sameView || prev.model.sessionId !== model.sessionId) {
+      // Cambio de héroe (sprint 19, I3): una sola reconstrucción desde el estado de la sesión.
       view.showSession(model);
+      record = recordShowSession(model.sessionId, performance.now() - started);
       rebuilt = true;
     } else {
       for (const diff of diffWorld(prev.model, model)) {
@@ -239,6 +248,9 @@ export function WorldHost({
       const mine = ++generation.current;
       setBuilding(true);
       void view.sceneReady().then(() => {
+        if (record !== null) {
+          recordSceneReady(record, performance.now() - started);
+        }
         if (generation.current === mine) setBuilding(false);
       });
     } else if (rebuilt) {

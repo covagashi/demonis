@@ -2,15 +2,23 @@ import "@dc/ui/tokens.css";
 import "@dc/ui/base.css";
 import "./app.css";
 
-import { createSession, systemClock } from "@dc/game-core";
-import { StrictMode } from "react";
+import {
+  createSession,
+  type HeroSecretsSource,
+  systemClock,
+} from "@dc/game-core";
+import { type ReactElement, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ActiveFightHud } from "./fight/ActiveFightHud";
 import { FightOptionsButton } from "./fight/FightOptionsButton";
 import { FightPanels } from "./fight/FightPanels";
+import { createHeroesController } from "./heroes/controller";
+import { focusWorld } from "./heroes/focus";
+import { HeroesHost, HeroesPanelSlot } from "./heroes/HeroesHost";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
 import { hydrateChatSettings } from "./hud/chatSettings";
 import { hydrateFightSettings } from "./hud/fightSettings";
+import { countSends } from "./net/countingTransport";
 import { createElectronTransport } from "./net/electronTransport";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import {
@@ -45,15 +53,45 @@ async function start(): Promise<void> {
     ...HUD_LANG_FAMILIES,
     ...FIGHT_LANG_FAMILIES,
   ]);
-  const transport = createElectronTransport();
+  // Contador de `send` por sesión (sprint 19, T7): el cambio de héroe no manda nada.
+  const counting = countSends(createElectronTransport());
+  const transport = counting.transport;
 
   // Modo réplica: la sesión va sola al mundo con las elecciones del escenario. Si no, una sesión
-  // `h1` en `idle` que abre la pantalla de login (sprint 15); el sprint 19 añade `h2` a `h8`.
+  // `h1` en `idle` que abre la pantalla de login (sprint 15); el sprint 19 añade `h2` a `h8` a
+  // través de `HeroesHost` (el lanzador las crea al conectar).
   const replaySession = bootReplaySession(boot, transport, lang);
   registry.add(
     replaySession ??
       createSession({ id: "h1", transport, lang, clock: systemClock }),
   );
+
+  // Héroes (sprint 19, `docs/heroes.md` §9): no en modo réplica (su sesión no es `h1`).
+  const testSecrets = new Map<string, string>();
+  const secrets: HeroSecretsSource = {
+    async get(profileKey) {
+      const fromTest = testSecrets.get(profileKey);
+      if (fromTest !== undefined) return fromTest;
+      try {
+        return await window.dc?.secrets.get(profileKey);
+      } catch {
+        return undefined;
+      }
+    },
+  };
+  const heroes =
+    replaySession === null
+      ? createHeroesController({
+          registry,
+          createSession: (id) =>
+            createSession({ id, transport, lang, clock: systemClock }),
+          secrets,
+          clock: systemClock,
+          focusWorld: () => {
+            focusWorld();
+          },
+        })
+      : null;
 
   const services = createShellServices({
     version,
@@ -68,36 +106,57 @@ async function start(): Promise<void> {
   const showPerf = import.meta.env.DEV || boot.perf;
   // Un único reloj de sesión para el mundo, el banner y la pelea (misma identidad).
   const sessionNow = worldNow(boot);
-  createRoot(root).render(
-    <StrictMode>
-      <AppShell
-        source={registry}
-        services={services}
-        hudLeft={<ActiveHudLeft lang={lang} />}
-        hudBottom={<ActiveBanner lang={lang} now={sessionNow} />}
-        hudFight={
-          <ActiveFightHud
-            lang={lang}
-            assetsBaseUrl={assetsBaseUrl}
-            now={sessionNow}
-            options={<FightOptionsButton />}
-          />
-        }
-        hudWindows={<FightPanels lang={lang} />}
-        world={
-          <ActiveWorld
-            assetsBaseUrl={assetsBaseUrl}
-            lang={lang}
-            showPerf={showPerf}
-            now={sessionNow}
-            animate={(boot.clock ?? null) === null}
-            testHooks={boot.test === true}
-          />
-        }
-        perf={showPerf ? <PerfBadge stats={null} /> : undefined}
-      />
-    </StrictMode>,
+  const shell = (
+    <AppShell
+      source={registry}
+      services={services}
+      hudLeft={<ActiveHudLeft lang={lang} />}
+      hudBottom={<ActiveBanner lang={lang} now={sessionNow} />}
+      hudRight={heroes === null ? undefined : <HeroesPanelSlot />}
+      hudFight={
+        <ActiveFightHud
+          lang={lang}
+          assetsBaseUrl={assetsBaseUrl}
+          now={sessionNow}
+          options={<FightOptionsButton />}
+        />
+      }
+      hudWindows={<FightPanels lang={lang} />}
+      world={
+        <ActiveWorld
+          assetsBaseUrl={assetsBaseUrl}
+          lang={lang}
+          showPerf={showPerf}
+          now={sessionNow}
+          animate={(boot.clock ?? null) === null}
+          testHooks={boot.test === true}
+        />
+      }
+      perf={showPerf ? <PerfBadge stats={null} /> : undefined}
+    />
   );
+  const app: ReactElement =
+    heroes === null ? (
+      shell
+    ) : (
+      <HeroesHost
+        controller={heroes}
+        lang={lang}
+        now={sessionNow}
+        {...(window.dc?.store === undefined ? {} : { store: window.dc.store })}
+        {...(boot.test === true
+          ? {
+              testHooks: {
+                secrets: testSecrets,
+                sendCounts: counting.counts,
+              },
+            }
+          : {})}
+      >
+        {shell}
+      </HeroesHost>
+    );
+  createRoot(root).render(<StrictMode>{app}</StrictMode>);
 }
 
 void start();
