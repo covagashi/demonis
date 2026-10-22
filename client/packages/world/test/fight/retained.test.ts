@@ -96,4 +96,28 @@ describe("RetainedChanges with FxSequencer (sprint 18, final review)", () => {
     s.at(600);
     expect(s.onScreen.has(2)).toBe(false);
   });
+
+  it("the default scheduler calls queueMicrotask unbound", async () => {
+    // En el navegador, `queueMicrotask` llamado como método de otro objeto lanza «Illegal invocation».
+    const real = globalThis.queueMicrotask;
+    globalThis.queueMicrotask = function (this: unknown, cb: () => void) {
+      if (this !== undefined && this !== globalThis) {
+        throw new TypeError("Illegal invocation");
+      }
+      real(cb);
+    };
+    try {
+      const applied: number[] = [];
+      const r = new RetainedChanges({
+        hasPending: () => false,
+        applyMove: () => {},
+        applyRemoval: (id) => applied.push(id),
+      });
+      r.holdRemoval(7);
+      await Promise.resolve();
+      expect(applied).toEqual([7]);
+    } finally {
+      globalThis.queueMicrotask = real;
+    }
+  });
 });

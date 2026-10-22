@@ -36,7 +36,9 @@ export class RetainedChanges {
 
   constructor(
     private readonly host: RetainedHost,
-    private readonly schedule: (cb: () => void) => void = queueMicrotask,
+    // Envuelto: llamado como método, `queueMicrotask` del navegador lanza «Illegal invocation».
+    private readonly schedule: (cb: () => void) => void = (cb) =>
+      queueMicrotask(cb),
   ) {}
 
   hasMove(id: number): boolean {

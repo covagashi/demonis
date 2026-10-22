@@ -209,6 +209,8 @@ test("visual/fight: placement cells, ready mark and no circles", async () => {
       ["placement.team0", [...team0].sort()],
       ["placement.team1", [...team1].sort()],
     ]);
+    // Dcuno es del equipo 0 (`GP…|0`): sus casillas azules y las rivales rojas (maqueta v10).
+    expect(drawn.map((h) => h.color)).toEqual([0x0000ff, 0xff0000]);
     await still(page);
     await expect(hostShot(page)).toHaveScreenshot("fight-placement.png", shot);
   } finally {

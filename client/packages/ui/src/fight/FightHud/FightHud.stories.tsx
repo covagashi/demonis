@@ -201,6 +201,8 @@ function hudProps(variant: Variant): Omit<FightHudProps, "sessionId"> {
       turnDurationMs: 30_000,
       now,
       buffCounts: COUNTS,
+      // Juega Aldebrand (equipo 0): su equipo azul y el rival rojo (maqueta v10).
+      ownTeam: 0,
     },
     centerText: variant === "mine" ? "¡Te toca!" : null,
     controls: {
