@@ -24,6 +24,7 @@ const EMPTY_STATS: StatsState = {
   energy: { current: 0, max: 0 },
   ap: 0,
   mp: 0,
+  range: 0,
   regen: null,
 };
 
@@ -40,6 +41,7 @@ export function reduceStatsFull(
     energy: { ...packet.energy },
     ap: packet.stats[111]?.total ?? 0,
     mp: packet.stats[128]?.total ?? 0,
+    range: packet.stats[117]?.total ?? 0,
     regen: previous === null ? null : { msPerHp: previous.msPerHp, since: now },
   };
   return {

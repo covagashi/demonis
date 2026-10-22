@@ -129,6 +129,96 @@ export interface SetChannelIntent {
   on: boolean;
 }
 
+/**
+ * Intenciones de pelea (sprint 17). T1 fija los tipos; T6 las implementa en `intents/fight.ts`
+ * y añade `FightIntent` a `Intent`, al registro y a `handleIntent`. Motivos de rechazo y líneas:
+ * `docs/fight.md`, sección T6.
+ */
+export interface FightPlaceIntent {
+  type: "fightPlace";
+  cell: number;
+}
+export interface FightSwapIntent {
+  type: "fightSwap";
+  fighterId: number;
+}
+export interface FightMoveControlledIntent {
+  type: "fightMoveControlled";
+  fighterId: number;
+  cell: number;
+}
+export interface FightReadyIntent {
+  type: "fightReady";
+  ready: boolean;
+}
+export interface FightMoveIntent {
+  type: "fightMove";
+  cell: number;
+}
+/** La `castSpell` de C4. */
+export interface CastSpellIntent {
+  type: "castSpell";
+  spellId: number;
+  cell: number;
+}
+export interface WeaponAttackIntent {
+  type: "weaponAttack";
+  cell: number;
+}
+/** La `passTurn` de C4. */
+export interface PassTurnIntent {
+  type: "passTurn";
+}
+export interface LeaveFightIntent {
+  type: "leaveFight";
+}
+export interface KickFromFightIntent {
+  type: "kickFromFight";
+  playerId: number;
+}
+export interface ChallengePlayerIntent {
+  type: "challengePlayer";
+  playerId: number;
+}
+export interface AcceptChallengeIntent {
+  type: "acceptChallenge";
+  playerId: number;
+}
+export interface RefuseChallengeIntent {
+  type: "refuseChallenge";
+  playerId: number;
+}
+export type FightIntent =
+  | FightPlaceIntent
+  | FightSwapIntent
+  | FightMoveControlledIntent
+  | FightReadyIntent
+  | FightMoveIntent
+  | CastSpellIntent
+  | WeaponAttackIntent
+  | PassTurnIntent
+  | LeaveFightIntent
+  | KickFromFightIntent
+  | ChallengePlayerIntent
+  | AcceptChallengeIntent
+  | RefuseChallengeIntent;
+
+/** Motivos de `checkSpellCast` (`rules/spellCast.ts`, T4), en su orden. */
+export type SpellCastFailure =
+  | "notMyTurn"
+  | "unknownSpell"
+  | "ap"
+  | "state"
+  | "cell"
+  | "line"
+  | "los"
+  | "range"
+  | "cooldown"
+  | "perTurn"
+  | "perTarget"
+  | "freeCell"
+  | "walkable";
+
 export type Intent =
   | MoveSpellShortcutIntent
   | RemoveSpellShortcutIntent
@@ -172,10 +262,23 @@ export type IntentFailure =
   // Sprint 16 (chat)
   | "channelOff"
   | "selfWhisper"
-  | "tooLong";
-/** `moved: false` = el clic cuenta como hecho pero no hubo nada que mover (camino vacío). */
+  | "tooLong"
+  // Sprint 17 (pelea; `docs/fight.md`, T6)
+  | SpellCastFailure
+  | "notMyPlace"
+  | "occupied"
+  | "ready"
+  | "notAlly"
+  | "noMp"
+  | "tooSoonAfterReady"
+  | "sameMap"
+  | "noDuel";
+/**
+ * `moved: false` = el clic cuenta como hecho pero no hubo nada que mover (camino vacío).
+ * `queued: true` = aceptada y en cola (`passTurn` con acuses o lanzamiento abiertos, sprint 17).
+ */
 export type IntentResult =
-  | { ok: true; moved?: boolean; cells?: readonly number[] }
+  | { ok: true; moved?: boolean; cells?: readonly number[]; queued?: boolean }
   | { ok: false; reason: IntentFailure };
 
 export interface IntentOutcome {

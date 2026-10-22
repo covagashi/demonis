@@ -96,6 +96,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
   },
   "demonis": {},
   "dialog": null,
+  "duel": null,
   "exchange": null,
   "fight": null,
   "inventory": {
@@ -110,6 +111,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "shortcuts": [],
     "tool": null,
   },
+  "lastFightResult": null,
   "link": {
     "detail": null,
     "role": "game",
@@ -127,6 +129,13 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
   "pending": {
     "acks": [],
     "awaitingBn": 0,
+    "fight": {
+      "castOpenSince": null,
+      "fightCount": 0,
+      "gameCreateDue": false,
+      "lastReadyAt": null,
+      "passQueued": false,
+    },
     "move": {
       "gaId": null,
       "lastRequestAt": null,

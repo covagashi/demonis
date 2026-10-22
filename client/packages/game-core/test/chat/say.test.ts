@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { handleIntent } from "../../src/intents/index";
 import type { Intent } from "../../src/intents/types";
 import type { SessionState } from "../../src/state/types";
-import { charPickState, worldState } from "../helpers";
+import { charPickState, makeFight, worldState } from "../helpers";
 
 const CHANNELS = "*#%!pi$:?^";
 
@@ -40,14 +40,14 @@ describe("say intent", () => {
   });
 
   it("say: spectator general goes to team", () => {
-    const state = chatWorld({ fight: { id: 5, spectator: true } });
+    const state = chatWorld({ fight: makeFight({ spectator: true }) });
     const out = handleIntent(state, say("*", "hola"), 1000);
     expect(out.result).toEqual({ ok: true });
     expect(sent(out.effects)).toEqual(["BM#|hola|"]);
     // El destino final es `#`: no cuenta para el antiflood de `*`.
     expect(out.state.chat.lastSendAt["*"]).toBeUndefined();
     // Un jugador en pelea que no es espectador sigue en `*`.
-    const player = chatWorld({ fight: { id: 5 } });
+    const player = chatWorld({ fight: makeFight() });
     expect(sent(handleIntent(player, say("*", "hola"), 0).effects)).toEqual([
       "BM*|hola|",
     ]);

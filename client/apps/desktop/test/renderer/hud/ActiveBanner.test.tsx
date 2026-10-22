@@ -33,6 +33,7 @@ function stats(msPerHp: number, since: number): StatsState {
     energy: { current: 0, max: 0 },
     ap: 6,
     mp: 3,
+    range: 0,
     regen: { msPerHp, since },
   };
 }

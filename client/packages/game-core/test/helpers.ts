@@ -10,7 +10,12 @@ import {
 } from "@dc/protocol";
 
 import { reduce } from "../src/reduce";
-import { createAccountState, createInitialState } from "../src/state/initial";
+import type { FighterState, FightState } from "../src/state/fight";
+import {
+  createAccountState,
+  createFightState,
+  createInitialState,
+} from "../src/state/initial";
 import type { Language, SessionState } from "../src/state/types";
 
 export const KEY = "abcdefghijklmnopqrstuvwxyzabcdef";
@@ -106,3 +111,36 @@ export const charPickState = (opts: LoginStateOptions = {}): SessionState =>
   feed(reduce, serverPickState(opts), TICKET_AND_LIST);
 export const worldState = (opts: LoginStateOptions = {}): SessionState =>
   feed(reduce, charPickState(opts), SELECT_AND_ENTER);
+
+/**
+ * `FightState` mínimo para los tests (sprint 17): colocación vacía, sin luchadores ni turno. Lo
+ * que haga falta se pasa en `over`.
+ */
+export function makeFight(over: Partial<FightState> = {}): FightState {
+  return { ...createFightState("test:0:1"), ...over };
+}
+
+/** `FighterState` de jugador vivo y visible, equipo 0, sin estados (sprint 17). */
+export function makeFighter(
+  id: number,
+  over: Partial<FighterState> = {},
+): FighterState {
+  return {
+    id,
+    team: 0,
+    cell: 0,
+    dir: 1,
+    hp: null,
+    hpMax: null,
+    ap: null,
+    mp: null,
+    dead: false,
+    hidden: false,
+    ready: false,
+    states: new Set(),
+    summonedBy: null,
+    carriedBy: null,
+    kind: "player",
+    ...over,
+  };
+}

@@ -5,7 +5,7 @@
  */
 
 import type { LangData, QuickBarContent, SessionState } from "@dc/game-core";
-import { createInitialState } from "@dc/game-core";
+import { createFightState, createInitialState } from "@dc/game-core";
 
 import type { QuickBarItemInfo, QuickBarSpellInfo } from "./QuickBar";
 
@@ -88,7 +88,32 @@ export function demoState(
     },
     map: { id: DEMO_MAP_ID } as unknown as SessionState["map"],
     fight: fight
-      ? { id: 1, self: { hp: options.hp ?? 890, hpMax: 1071, ap: 9, mp: 4 } }
+      ? {
+          ...createFightState("demo:7411:1"),
+          phase: "active",
+          fighters: new Map([
+            [
+              1,
+              {
+                id: 1,
+                team: 0,
+                cell: 0,
+                dir: 1,
+                hp: options.hp ?? 890,
+                hpMax: 1071,
+                ap: 9,
+                mp: 4,
+                dead: false,
+                hidden: false,
+                ready: true,
+                states: new Set<number>(),
+                summonedBy: null,
+                carriedBy: null,
+                kind: "player",
+              },
+            ],
+          ]),
+        }
       : null,
     stats: {
       xp: { current: 5_200_000, min: 4_000_000, max: 5_900_000 },
@@ -96,6 +121,7 @@ export function demoState(
       energy: { current: 7466, max: 10_000 },
       ap: 9,
       mp: 4,
+      range: 0,
       regen: null,
     },
     inventory: {

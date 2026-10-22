@@ -11,7 +11,7 @@ import {
   selectXpProgress,
 } from "../../src/selectors/hud";
 import type { SessionState } from "../../src/state/types";
-import { feed, packet, worldState } from "../helpers";
+import { feed, makeFight, makeFighter, packet, worldState } from "../helpers";
 import { HUD_LANG } from "./hudLang";
 
 /**
@@ -82,14 +82,34 @@ describe("selectDisplayedHp", () => {
   });
 
   it("selectDisplayedHp: uses GTM in fight", () => {
-    // Aún no hay parser de `GTM` (sprint 17): se cubre la rama con un estado de pelea construido
-    // a mano, con el luchador propio en `fight.self`.
+    // Estado de pelea construido a mano (los parsers de `GTM` son del sprint 17, T2): el luchador
+    // jugado es el personaje, con los datos que deja `GTM`.
+    const b = base();
+    const id = b.character?.id ?? 0;
     const s: SessionState = {
-      ...base(),
-      fight: { id: 7, self: { hp: 30, hpMax: 80, ap: 8, mp: 4 } },
+      ...b,
+      fight: makeFight({
+        fighters: new Map([
+          [id, makeFighter(id, { hp: 30, hpMax: 80, ap: 8, mp: 4 })],
+        ]),
+      }),
     };
     expect(selectDisplayedHp(s, 90_000)).toEqual({ current: 30, max: 80 });
     expect(selectApMp(s)).toEqual({ ap: 8, mp: 4 });
+  });
+
+  it("selectDisplayedHp: in fight before GTM falls back to As max", () => {
+    const b = base();
+    const id = b.character?.id ?? 0;
+    const s: SessionState = {
+      ...b,
+      fight: makeFight({
+        fighters: new Map([[id, makeFighter(id, { hp: 30 })]]),
+      }),
+    };
+    expect(selectDisplayedHp(s, 90_000)?.current).toBe(30);
+    expect(selectDisplayedHp(s, 90_000)?.max).toBe(b.stats?.hp.max);
+    expect(selectApMp(s)).toEqual(selectApMp(b));
   });
 
   it("selectDisplayedHp: null without stats", () => {

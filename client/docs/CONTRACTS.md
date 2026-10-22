@@ -197,6 +197,25 @@ Añaden, no cambian. Tipos y registro en `packages/protocol/src/packets/actor.ts
 - El campo 18 del jugador es `speed` (Demonis manda `Player.getSpeed()`, con `-1` delante si está
   muerto), no los bits de restricción que lee el AS2.
 
+### Ampliaciones (sprint 17)
+
+Añaden, no cambian. Tipos en `packages/protocol/src/packets/{fight,control,fightActions}.ts` (T1);
+parsers, `parseFightAction` y emisores de T2. Firmas y reglas de lectura en `docs/fight.md` §9 (T2).
+
+- Kinds `fight.join` (`GJK`), `fight.places` (`GP`), `fight.positions` (`GIC`), `fight.positionError`
+  (`GICe`), `fight.ready` (`GR`), `fight.start` (`GS`), `fight.turnList` (`GTL`), `fight.turnStart`
+  (`GTS`, `total: number | null`), `fight.turnEnd` (`GTF`), `fight.turnReady` (`GTR`), `fight.turnStats`
+  (`GTM`), `fight.actionsStart` (`GAS`), `fight.actionsEnd` (`GAF`), `fight.effect` (`GIE`),
+  `fight.challenge` (`Gd`), `fight.challengeResult` (`GdOK`/`GdKO`), `fight.zone` (`GDZ`, varias
+  entradas), `fight.end` (`GE`, `FightResult`), `fight.leave` (`GV`), `fight.closedNotice` (`FC`),
+  `map.cellOverride` (`GDC`, varias entradas), `account.playedId` (`AI`/`Aa`, `source`),
+  `account.leaderInfo` (`AB`), `spell.cooldown` (`SC`), `spell.launchedCooldown` (`SLA`), `spell.option`
+  (`SLo`) y `demonis.controllableSummons` (`XC`).
+- `FightAction` (unión con `t` discriminante) y `parseFightAction(type, params): FightAction`, pura y
+  sin excepciones (`{ t: "unknown", error }` si los `params` no cuadran).
+- `out.fight.{place, swap, moveControlled, ready, castSpell, weaponAttack, pass, leave, kick, challenge,
+  acceptChallenge, refuseChallenge}` en `emit/fight.ts`.
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -415,6 +434,36 @@ selectCurrentJobSkills(state): ReadonlySet<number>   // vacío hasta el sprint 2
   `attackGroup` envía `[GKE]`, `YAC`, `[GA001]` y `YAM|<groupId>`; `showTriggers` no envía nada y devuelve las celdas en
   `IntentResult.cells`.
 
+### Ampliaciones (sprint 17)
+
+Añaden, salvo lo marcado como **cambio**. Tipos en `packages/game-core/src/state/fight.ts` (T1);
+contrato completo (fases, invariantes F1 a F8, integración con `actors`, firmas de T2 a T7) en
+`docs/fight.md`.
+
+```ts
+// state/fight.ts: FightPhase, FightTeam, FighterKind, FighterState, FightTurn, FightControlledInfo,
+// FightSummons, FightBuffEffect, FightChallenge, FightZone, SpellCastState, FightMarker, FightEvent,
+// FightState, PendingFightState, DuelState; FIGHT_EVENTS_MAX, FIGHT_CAST_CLOSE_MS,
+// FIGHT_READY_CAST_GUARD_MS, FIGHT_DIE_ANIM_MS
+// SessionState gana: lastFightResult: FightResult | null; duel: DuelState | null
+// PendingState gana: fight: PendingFightState   // passQueued, castOpenSince, gameCreateDue, lastReadyAt, fightCount
+// PendingAck.kind gana "fightMove" (su GKK no recibe BN: ack.sent no suma awaitingBn)
+// StatsState gana: range: number                // total del efecto 117 de As (poBonus)
+createFightState(fightKey: string): FightState  // state/initial.ts
+selectFight(state); selectPlayedId(state): number | null; selectPlayedFighter(state): FighterState | null  // selectors/fight.ts
+// intents/types.ts: FightIntent (13 intenciones, fuera de Intent hasta T6), SpellCastFailure,
+// IntentFailure gana SpellCastFailure | "notMyPlace" | "occupied" | "ready" | "notAlly" | "noMp" |
+// "tooSoonAfterReady" | "sameMap" | "noDuel"; IntentResult gana queued?: boolean
+```
+
+- **Cambio:** `FightState` deja de ser el provisional del sprint 16 (`id`, `spectator?`, `self?`).
+  `spectator` pasa a obligatorio y `self` desaparece: `selectDisplayedHp` y `selectApMp` leen
+  `selectPlayedFighter` (máximo de PV del `As` hasta el primer `GTM`). `FightSelf` ya no existe.
+- T5 añade `reduceFightPacket`, `reduceFightAction`, `reduceControl`, `reduceFightEnd`,
+  `clearEndedFight`, `syncFightersFromActorList` y `fighterKindOf`; T6 los selectores restantes, las
+  intenciones, `handleIntent(state, intent, now, lang?)` y los `LocalEvent` `fight.passSent`,
+  `fight.castTimeout` y `fight.gameCreateSent` (firmas en `docs/fight.md` §9).
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -469,6 +518,22 @@ export type CellPolygon = readonly [Point, Point, Point, Point];   // [izquierda
 cellPolygon(map: PickMap, cellId): CellPolygon     // CELL_COORD[groundSlope] + cellToScreen(cellId, width, groundLevel)
 pickCell(map: PickMap, x, y): number | null        // celdas activas de id mayor a menor; borde = dentro; sin máscara
 ```
+
+### Ampliaciones (sprint 17)
+
+Añaden, no cambian (`packages/game-core/src/rules/{lineOfSight,zones,spellCast,reach,tackle}.ts`, T3 y
+T4; firmas exactas en `docs/fight.md` §9):
+
+```ts
+lineOfSightTrace(map, from, to, occupied): LosTrace; lineOfSight(map, from, to, occupied): boolean   // algoritmo del servidor
+zoneInfo(zone, center, origin, mapWidth, mapHeight?, cellCount?): ZoneInfo; zoneCells(...): number[]; isValidCoordinate(x, y, w, h)
+spellGrade(lang, spellId, level): SpellGradeData | null; effectivePoMax(poMin, poMax, poModifiable, poBonus)
+spellCooldown(casts, spellId, interval): number; checkSpellCast(input: SpellCastInput): SpellCastResult
+reachableCells(map, from, mp, occupied): ReadonlyMap<number, number>
+tackleEscapeChance(agiM, escapeM, agiP, tackleP, tacklerHasState95?); enemiesAround(cell, w, cellCount, enemyCells); truncateAtTackle(cells, map, enemyCells)
+```
+
+La firma de `zoneCells` de C5 gana `mapHeight` y `cellCount` opcionales.
 
 ## C6. Assets (`assets-out/`)
 
@@ -875,6 +940,9 @@ export interface WorldActorAnim { name: string; loop: boolean; until: number | n
 | 22-oct-2026 | C4 | Chat de T2: `selectChatLines(state, lang)` (memoiza cada línea resuelta), `parseChatInput(text, ctx)`, `splitMessage(text, itemsData, lang)` (partes `item`, `pos`, `emote`, `think`), `resolveInfo(entry, lang)`, `sanitizeServerHtml(html)` (`cs` a partes `text` con `color`, `bold`, `italic`, `underline`, nunca HTML) y `linePrefix(channel, sender)`; `ChatPart` completo (`text`, `item { templateId, effects, name, level }`, `pos { x, y }`, `emote`, `think`); `ChatLine.text`, `ChatLine.itemsData` y `ChatLine.info` (datos crudos para re-trocear con el lang) y `ChatItemRef { templateId, name, effects? }` | 16 T2 |
 | 22-oct-2026 | C8 | `ChatPanel`, `ChatInput`, `ChatLog`, `ChatFilters`, `ItemLink`, `Banner`, `MapInfo`, `Minimap`, `QuickBar`, `MenuButtons` y `HeartGauge` con las props de la sección C8 (presentacionales, `sessionId` explícito; pegamento en `apps/desktop`), y el bus `chatInsertItem`, `chatPrefill` y `subscribeChatInput` | 16 T4, T5, T6 |
 | 22-oct-2026 | C4 | Revisión final del 16: `cME` pasa a línea de error con texto en español (`f`, `S`, `e`, `n`), `M1<id>` a línea informativa (`M10` = antiflood) e `IC<x>\|<y>` guarda `ChatState.compass?: { x, y }` (`IC\|` la borra); `reduce` enruta `info.server` e `info.compass`. La brújula alimenta la bandera del minimapa de `apps/desktop` | 16 revisión final |
+| 22-oct-2026 | C3 | Kinds de pelea (`fight.*`, `map.cellOverride`) y de control (`account.playedId`, `account.leaderInfo`, `spell.cooldown`, `spell.launchedCooldown`, `spell.option`, `demonis.controllableSummons`), `FightAction` y `parseFightAction`, `out.fight` (tipos en T1; parsers y emisores en T2) | 17 T1 |
+| 22-oct-2026 | C4 | `state/fight.ts` (`FightState`, `FighterState`, `SpellCastState`, `FightEvent`, `PendingFightState`, `DuelState` y constantes), `SessionState.lastFightResult` y `duel`, `PendingState.fight`, `PendingAck.kind "fightMove"`, `StatsState.range`, `createFightState`, `selectFight`/`selectPlayedId`/`selectPlayedFighter`, `FightIntent` y motivos de rechazo de pelea, `IntentResult.queued`. **Cambio:** `FightState.self` e `id` del sprint 16 desaparecen y el HUD lee `selectPlayedFighter`; `spectator` obligatorio. Contrato en `docs/fight.md` | 17 T1 |
+| 22-oct-2026 | C5 | `lineOfSightTrace`, `zoneInfo`, `isValidCoordinate`, `zoneCells` con `mapHeight` y `cellCount` opcionales, `spellGrade`, `effectivePoMax`, `spellCooldown`, `checkSpellCast`, `reachableCells`, `tackleEscapeChance`, `enemiesAround`, `truncateAtTackle` (firmas en T1; implementación en T3 y T4) | 17 T1 |
 
 ## C9. Fixtures
 

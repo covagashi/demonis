@@ -295,10 +295,12 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   lleve su `intent` (`DC<idActor>` para Hablar) cuando `availableIntents` la contenga.
 - **Sprint 16 T3: `GTM` y `FightState.self`.** `selectDisplayedHp` y `selectApMp` leen `state.fight.self`
   (`{ hp, hpMax, ap, mp }`) en pelea; aún no hay parser de `GTM`, así que el test cubre esa rama con un estado
-  construido. El sprint 17 debe rellenar `fight.self` desde `GTM`.
+  construido. El sprint 17 debe rellenar `fight.self` desde `GTM`. **Sprint 17 T1:** `self` desaparece; el HUD
+  lee `selectPlayedFighter` y T5 rellena `fight.fighters` desde `GM` y `GTM` (`docs/fight.md` §8).
 - **Sprint 16 T3: `SLA` y `SLo-` sin parser.** `SL` también es prefijo de `SLA<id>,<hechizo>,<celda>,<enfriamiento>`
   (enfriamientos en pelea, `SocketManager.java:3011,3028`) y de `SLo-` (`Player.java:2155`); hoy salen como
-  `malformed` por el despacho de prefijo más largo. Registrar `SLA` y `SLo` en el sprint 17.
+  `malformed` por el despacho de prefijo más largo. Registrar `SLA` y `SLo` en el sprint 17. **Sprint 17 T1:**
+  tipos `spell.launchedCooldown` y `spell.option` en `packets/control.ts`; los registra T2 y T5 aplica `SLA`.
 
 ## Sprint 16, T1 (chat: protocolo y estado)
 
@@ -332,3 +334,11 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - **Sprint 16 T6: el reducer aún no guarda el inventario.** El e2e lee el pan de `OAKO` y `OQ` del log porque
   `state.inventory.items` sigue vacío hasta el sprint 21; `ActiveBanner` ya suma las cantidades de ese mapa
   para el tooltip de los accesos de objeto.
+
+## Sprint 17, T1 (contrato de pelea)
+
+- **`path-parity` en pelea.** `tools/bot/scripts/path-parity.ts` sigue ignorando los movimientos en pelea
+  (informe del sprint 11). Con `fight.fighters` (PM y ocupación) ya se pueden reconstruir; medirlos cuando
+  haga falta comparar caminos de pelea con el servidor.
+- **Caducidad de `FightState.effects` (`GIE`).** Sin regla en el sprint 17; la fija el sprint 18, que los
+  muestra (`docs/fight.md` §12, pregunta 2).

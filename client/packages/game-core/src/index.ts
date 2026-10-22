@@ -117,6 +117,11 @@ export {
   type MenuUiAction,
 } from "./selectors/actorMenu";
 export {
+  selectFight,
+  selectPlayedFighter,
+  selectPlayedId,
+} from "./selectors/fight";
+export {
   type BannerSheet,
   ITEM_SHORTCUT_MAX,
   type MapInfo,
@@ -159,7 +164,33 @@ export {
   type Session,
 } from "./session/createSession";
 export { reduceLink } from "./session/link";
-export { createAccountState, createInitialState } from "./state/initial";
+export {
+  type DuelState,
+  FIGHT_CAST_CLOSE_MS,
+  FIGHT_DIE_ANIM_MS,
+  FIGHT_EVENTS_MAX,
+  FIGHT_READY_CAST_GUARD_MS,
+  type FightBuffEffect,
+  type FightChallenge,
+  type FightControlledInfo,
+  type FightEvent,
+  type FighterKind,
+  type FighterState,
+  type FightMarker,
+  type FightPhase,
+  type FightState,
+  type FightSummons,
+  type FightTeam,
+  type FightTurn,
+  type FightZone,
+  type PendingFightState,
+  type SpellCastState,
+} from "./state/fight";
+export {
+  createAccountState,
+  createFightState,
+  createInitialState,
+} from "./state/initial";
 export { selectCanMoveAllDirections, selectMapGrid } from "./state/selectors";
 export type {
   AccountState,
@@ -170,8 +201,6 @@ export type {
   DemonisState,
   DialogState,
   ExchangeState,
-  FightSelf,
-  FightState,
   InventoryState,
   ItemInstance,
   Language,

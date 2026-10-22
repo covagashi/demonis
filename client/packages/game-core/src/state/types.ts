@@ -10,6 +10,12 @@ import type { Actor } from "../actors/types";
 import type { ChatLine } from "../chat/types";
 import type { CellData } from "../rules/mapdata";
 import type { LinkStatus, SessionId } from "../transport";
+import type {
+  DuelState,
+  FightResult,
+  FightState,
+  PendingFightState,
+} from "./fight";
 
 export type Phase =
   | "idle"
@@ -159,24 +165,6 @@ export interface LinkEvent {
 
 // Tipos provisionales de campos que todavía no rellena nadie.
 /**
- * Luchador propio en pelea, tal como lo da `GTM` (`GTM|<id>;<muerto>;<pdv>;<PA>;<PM>;<celda>;;
- * <pdvMax>`). Lo rellena el sprint 17; el HUD del sprint 16 solo lo lee.
- */
-export interface FightSelf {
-  readonly hp: number;
-  readonly hpMax: number;
-  readonly ap: number;
-  readonly mp: number;
-}
-/** Pelea en curso; lo detalla el sprint 17. */
-export interface FightState {
-  readonly id: number;
-  /** Espectador de la pelea (lo rellena el sprint 17); en `*` habla por el canal de equipo. */
-  readonly spectator?: boolean;
-  /** Luchador propio (`GTM`); ausente hasta que llegue el primer `GTM`. */
-  readonly self?: FightSelf | null;
-}
-/**
  * Regeneración de vida: +1 PV cada `msPerHp` ms desde `since` (reloj de la sesión). `ILS` la
  * arranca y `ILF0` la para; fuera de pelea el servidor manda 2000 al salir de pelea, 500 de pie y
  * 250 sentado.
@@ -202,6 +190,8 @@ export interface StatsState {
   readonly ap: number;
   /** Total (quinto valor) del bloque de efecto 128. */
   readonly mp: number;
+  /** Total (quinto valor) del bloque de efecto 117 (alcance, PO); 0 si no viene (sprint 17). */
+  readonly range: number;
   readonly regen: RegenState | null;
 }
 /** Objeto del inventario; provisional = `ItemWire` (lo detalla el sprint 21). */
@@ -258,11 +248,15 @@ export interface OwnMoveState {
   lastRequestAt: number | null;
   lastResult: "ok" | "rejected" | "refused" | "timeout" | null;
 }
-/** `GKK` que la sesión debe enviar al vencer `dueAt` (reloj de la sesión). */
+/**
+ * `GKK` que la sesión debe enviar al vencer `dueAt` (reloj de la sesión). `fightMove` (sprint 17)
+ * es el movimiento propio en pelea: su `GKK` no recibe `BN` (`game/GameClient.java:7395-7446`), así
+ * que `ack.sent` no suma `awaitingBn`.
+ */
 export interface PendingAck {
   gaId: number;
   dueAt: number;
-  kind: "move" | "action";
+  kind: "move" | "action" | "fightMove";
 }
 /**
  * `GA` en curso y acuses pendientes (sprint 14). `awaitingBn` cuenta los `BN` que contestarán a
@@ -274,9 +268,11 @@ export interface PendingState {
   awaitingBn: number;
   /** `now` de la última `showTriggers` aceptada (sprint 14 T4); ausente = nunca. */
   lastTriggersAt?: number | null;
+  /** Envíos diferidos de pelea (sprint 17, `docs/fight.md`). */
+  fight: PendingFightState;
 }
 
-export type { Actor };
+export type { Actor, FightState };
 
 export interface SessionState {
   sessionId: SessionId;
@@ -287,7 +283,12 @@ export interface SessionState {
   link: LinkState;
   /** Actores del mapa por id (sprint 13; `actors/types.ts`). */
   actors: ReadonlyMap<number, Actor>;
+  /** Pelea en curso (sprint 17, `state/fight.ts`); `null` fuera de pelea (invariante F1). */
   fight: FightState | null;
+  /** Resultado de la última pelea, copiado de `fight.result` al llegar el `GDM` siguiente. */
+  lastFightResult: FightResult | null;
+  /** Reto a duelo pendiente en el que participa el personaje (`GA;900`). */
+  duel: DuelState | null;
   stats: StatsState | null;
   inventory: InventoryState;
   spells: SpellsState;

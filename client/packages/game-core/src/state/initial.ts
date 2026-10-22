@@ -1,4 +1,5 @@
 import type { SessionId } from "../transport";
+import type { FightState } from "./fight";
 import type { AccountState, Language, SessionState } from "./types";
 
 /** Estado de una sesión recién creada (fase `idle`, sin cuenta ni enlace). */
@@ -12,6 +13,8 @@ export function createInitialState(sessionId: SessionId): SessionState {
     link: { role: null, status: "idle", detail: null },
     actors: new Map(),
     fight: null,
+    lastFightResult: null,
+    duel: null,
     stats: null,
     inventory: {
       items: new Map(),
@@ -38,6 +41,13 @@ export function createInitialState(sessionId: SessionId): SessionState {
       },
       acks: [],
       awaitingBn: 0,
+      fight: {
+        passQueued: false,
+        castOpenSince: null,
+        gameCreateDue: false,
+        lastReadyAt: null,
+        fightCount: 0,
+      },
     },
   };
 }
@@ -74,5 +84,39 @@ export function createAccountState(
     randomName: null,
     lastDeleteError: false,
     lastSelectError: false,
+  };
+}
+
+/**
+ * `FightState` vacío con la clave `fightKey`: colocación, sin luchadores, turno ni resultado (sprint
+ * 17). `fight.join` (T5) parte de aquí y fija `phase`, `type`, `duel`, `spectator`, `canCancel` y
+ * `placementEndsAt`.
+ */
+export function createFightState(fightKey: string): FightState {
+  return {
+    fightKey,
+    phase: "placement",
+    type: 0,
+    duel: false,
+    spectator: false,
+    canCancel: false,
+    placementEndsAt: null,
+    myTeam: null,
+    placementCells: [[], []],
+    fighters: new Map(),
+    turnOrder: [],
+    turn: null,
+    turnSerial: 0,
+    controlledId: null,
+    controlledInfo: null,
+    summons: null,
+    effects: [],
+    challenges: [],
+    zones: new Map(),
+    cellOverrides: new Map(),
+    spellCasts: new Map(),
+    events: [],
+    eventSeq: 0,
+    result: null,
   };
 }

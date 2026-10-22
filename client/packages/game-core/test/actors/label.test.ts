@@ -11,7 +11,7 @@ import {
 } from "../../src/actors/types";
 import { EMPTY_LANG } from "../../src/lang/types";
 import type { SessionState } from "../../src/state/types";
-import { worldState } from "../helpers";
+import { makeFight, worldState } from "../helpers";
 import {
   collector,
   fighterCollector,
@@ -30,7 +30,7 @@ import {
 
 const lang = createActorLang(TEST_LANG);
 const outside: SessionState = worldState();
-const fighting: SessionState = { ...outside, fight: { id: 1 } };
+const fighting: SessionState = { ...outside, fight: makeFight() };
 
 function wrap(wire: ActorWire): Actor {
   return {

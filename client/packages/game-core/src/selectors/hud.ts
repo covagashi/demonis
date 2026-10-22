@@ -10,6 +10,7 @@ import { modernClassById } from "../data/modernClasses";
 import type { LangData } from "../lang/types";
 import { regeneratedHp } from "../rules/regen";
 import type { SessionState } from "../state/types";
+import { selectPlayedFighter } from "./fight";
 
 type Rec = Readonly<Record<string, unknown>>;
 
@@ -25,24 +26,34 @@ function str(value: unknown): string | null {
   return typeof value === "string" ? value : null;
 }
 
-/** Vida mostrada: la del último `As` más lo regenerado, o la de `GTM` en pelea. */
+/**
+ * Vida mostrada: en pelea, la del luchador jugado (`GM` de pelea y `GTM`; el máximo, del `As` hasta
+ * el primer `GTM`); fuera, la del último `As` más lo regenerado.
+ */
 export function selectDisplayedHp(
   state: SessionState,
   now: number,
 ): { current: number; max: number } | null {
-  const self = state.fight?.self;
-  if (self != null) return { current: self.hp, max: self.hpMax };
+  const fighter = selectPlayedFighter(state);
   const stats = state.stats;
+  if (fighter !== null && fighter.hp !== null) {
+    return {
+      current: fighter.hp,
+      max: fighter.hpMax ?? stats?.hp.max ?? fighter.hp,
+    };
+  }
   if (stats === null) return null;
   return { current: regeneratedHp(stats, now), max: stats.hp.max };
 }
 
-/** PA y PM: los de `GTM` en pelea; fuera, los totales de los bloques 111 y 128 de `As`. */
+/** PA y PM: los del luchador jugado en pelea; fuera, los totales de los bloques 111 y 128 de `As`. */
 export function selectApMp(
   state: SessionState,
 ): { ap: number; mp: number } | null {
-  const self = state.fight?.self;
-  if (self != null) return { ap: self.ap, mp: self.mp };
+  const fighter = selectPlayedFighter(state);
+  if (fighter !== null && fighter.ap !== null && fighter.mp !== null) {
+    return { ap: fighter.ap, mp: fighter.mp };
+  }
   const stats = state.stats;
   return stats === null ? null : { ap: stats.ap, mp: stats.mp };
 }
