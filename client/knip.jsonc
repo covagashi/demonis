@@ -7,8 +7,8 @@
     "types": "warn",
     "duplicates": "warn"
   },
-  // Binarios del sistema que el pipeline lanza como procesos.
-  "ignoreBinaries": ["php", "uv"],
+  // Binarios del sistema que el pipeline y tools/rules-ref lanzan como procesos.
+  "ignoreBinaries": ["php", "uv", "java", "javac"],
   "ignore": [
     // Material de investigación y scripts de documentación, fuera del código.
     "docs/research/**",

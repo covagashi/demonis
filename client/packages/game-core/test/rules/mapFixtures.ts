@@ -4,7 +4,11 @@
  */
 
 import type { CellData } from "../../src/rules";
-import { decodeMapData, decryptMapData } from "../../src/rules";
+import {
+  applyModernTerrain,
+  decodeMapData,
+  decryptMapData,
+} from "../../src/rules";
 
 export interface MapFixture {
   id: number;
@@ -38,8 +42,15 @@ export function plainOf(id: number): string {
   return decryptMapData(fx.mapDataHex, fx.keyHex);
 }
 
+/** Celdas como las deja `buildMapState`: con el terreno moderno de la 1.8.102 si el mapa lo admite. */
 export function cellsOf(id: number): CellData[] {
-  return decodeMapData(plainOf(id));
+  const fx = loadMapFixture(id);
+  return applyModernTerrain(decodeMapData(plainOf(id)), {
+    mapId: fx.id,
+    date: fx.date,
+    width: fx.width,
+    height: fx.height,
+  });
 }
 
 export async function sha1Hex(text: string): Promise<string> {

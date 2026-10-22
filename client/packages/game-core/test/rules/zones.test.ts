@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import { isValidCoordinate, zoneCells, zoneInfo } from "../../src/rules";
 
-const rawJson = import.meta.glob(
-  "../../../../fixtures/rules/zones-10000.json",
-  { query: "?raw", import: "default", eager: true },
-);
+const rawJson = import.meta.glob("../../../../fixtures/rules/zones-*.json", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
 const W = 15;
 const H = 17;
@@ -52,32 +53,55 @@ describe("zoneCells", () => {
   });
 
   it("zoneCells: matches reference json", () => {
-    const entry = Object.values(rawJson)[0];
-    if (entry === undefined)
-      throw new Error("falta fixtures/rules/zones-10000.json");
-    const ref = JSON.parse(String(entry)) as {
-      cases: {
-        zone: string;
-        center: number;
-        origin: number;
-        cells: number[] | null;
-      }[];
-    };
-    expect(ref.cases.length).toBeGreaterThan(500);
-    for (const c of ref.cases) {
-      const info = zoneInfo(c.zone, c.center, c.origin, W, H);
-      if (c.cells === null) {
-        expect(info.exact).toBe(false);
-        expect(info.reason).toBe("T-unaligned");
-        expect(info.cells).toEqual([c.center]);
-      } else {
-        expect({ ...c, exact: info.exact, got: info.cells }).toEqual({
+    // Java 1.8.102 compilado (`tools/rules-ref`): 10000, 6731 y 31408 (15x21), tamaños hasta 20.
+    const refs = Object.values(rawJson).map(
+      (t) =>
+        JSON.parse(String(t)) as {
+          map: number;
+          width: number;
+          height: number;
+          cellCount: number;
+          cases: {
+            zone: string;
+            center: number;
+            origin: number;
+            targets: number[] | null;
+          }[];
+        },
+    );
+    expect(refs.map((r) => r.map).sort((a, b) => a - b)).toEqual([
+      6731, 10000, 31408,
+    ]);
+    let withRepeats = 0;
+    for (const ref of refs) {
+      expect(ref.cases.length).toBeGreaterThan(1000);
+      for (const c of ref.cases) {
+        const info = zoneInfo(
+          c.zone,
+          c.center,
+          c.origin,
+          ref.width,
+          ref.height,
+          ref.cellCount,
+        );
+        if (c.targets === null) {
+          expect(info.exact).toBe(false);
+          expect(info.reason).toBe("T-unaligned");
+          expect(info.cells).toEqual([c.center]);
+          continue;
+        }
+        const unique = [...new Set(c.targets)];
+        if (unique.length !== c.targets.length) withRepeats++;
+        expect({ map: ref.map, ...c, exact: info.exact, got: info }).toEqual({
+          map: ref.map,
           ...c,
           exact: true,
-          got: c.cells,
+          got: { cells: unique, targets: c.targets, exact: true },
         });
       }
     }
+    // El servidor repite celdas en zonas grandes (`C`, `D`, `X`): `targets` las conserva.
+    expect(withRepeats).toBeGreaterThan(0);
   });
 
   it("zoneCells: no duplicates in range", () => {
@@ -110,34 +134,49 @@ describe("zoneInfo", () => {
   it("zoneInfo: A R and unaligned T are not exact", () => {
     expect(zoneInfo("Ab", 250, 232, W, H)).toEqual({
       cells: [250],
+      targets: [250],
       exact: false,
       reason: "A",
     });
     expect(zoneInfo("Rb", 250, 232, W, H)).toEqual({
       cells: [250],
+      targets: [250],
       exact: false,
       reason: "R",
     });
     expect(zoneInfo("Tb", 250, 232, W, H)).toEqual({
       cells: [250],
+      targets: [250],
       exact: false,
       reason: "T-unaligned",
     });
     expect(zoneInfo("Tb", 250, 250, W, H)).toEqual({
       cells: [250],
+      targets: [250],
       exact: false,
       reason: "T-unaligned",
     });
     expect(zoneInfo("Zb", 250, 232, W, H)).toEqual({
       cells: [250],
+      targets: [250],
       exact: false,
       reason: "unknown",
     });
     expect(zoneInfo("Cb", 250, 232, W, H)).toEqual({
       cells: [250, 236, 265, 264, 235],
+      targets: [250, 236, 265, 264, 235],
       exact: true,
     });
     expect(zoneInfo("Tb", 250, 220, W, H).exact).toBe(true);
+  });
+
+  it("zoneInfo: targets keep server repeats", () => {
+    // `Xq` en la celda 0: `0 + 15*14 = 0 + 14*15 = 210` sale en las ramas `b` y `d`. El servidor no
+    // deduplica (`Effect.java:301-302`): un luchador en 210 recibe el efecto dos veces.
+    const info = zoneInfo("Xq", 0, 0, W, H);
+    expect(info.targets.filter((c) => c === 210)).toHaveLength(2);
+    expect(info.cells.filter((c) => c === 210)).toHaveLength(1);
+    expect(info.cells).toEqual([...new Set(info.targets)]);
   });
 
   it("zoneInfo: isValidCoordinate follows the server", () => {

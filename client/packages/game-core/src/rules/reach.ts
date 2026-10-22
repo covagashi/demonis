@@ -1,11 +1,12 @@
 /**
  * Celdas alcanzables en pelea (sprint 17 T4). BFS de 4 direcciones con las mismas exclusiones que
  * `findPath` en pelea (`pathfinding.ts`, paso 4): celda inexistente o salto de borde, desnivel de
- * 2 o más, `active == 0`, `movement` 0 o 1, objeto no caminable y celdas ocupadas. Los triggers no
+ * 2 o más, `active == 0`, `fightMovement` 0 o 1 (terreno moderno de la 1.8.102, T3b), objeto no caminable y celdas ocupadas. Los triggers no
  * se excluyen en pelea.
  */
 
 import { neighbor } from "./grid";
+import { fightMovement } from "./mapdata";
 import type { PathMap } from "./pathfinding";
 
 /** Direcciones ortogonales (`+w, +(w-1), -w, -(w-1)`) dentro de `directionDeltas`. */
@@ -33,7 +34,7 @@ export function reachableCells(
         const cell = map.cells[n];
         if (cell === undefined) continue;
         if (Math.abs(cell.groundLevel - curLevel) >= 2) continue;
-        if (cell.active === 0 || cell.movement <= 1) continue;
+        if (cell.active === 0 || fightMovement(cell) <= 1) continue;
         if (cell.isUnwalkableObject || occupied.has(n)) continue;
         result.set(n, step);
         level.set(n, cell.groundLevel);

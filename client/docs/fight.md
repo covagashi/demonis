@@ -103,11 +103,27 @@ Flash (firmado por el usuario el 10-oct-2026, pregunta abierta 1) y la guarda de
 que el servidor sí (bonus de PA de objetos de clase), se usa el dato del lang, como el Flash.
 Tests: `castSpell: local reasons block sending`, `checkSpellCast: table`.
 
-**(F6) La LdV es la del servidor.** `lineOfSight` implementa `PathFinding.java:2563-2665` con alturas
+**(F6) La LdV es la del servidor.** `lineOfSight` implementa `PathFinding.java:2563-2666` con alturas
 (pseudocódigo y tablas del sprint); `occupied` = celdas de luchadores vivos y no ocultos
 (`selectOccupiedCells`, decisión 9). El algoritmo del Flash (`Pathfinding.as:502-588`) no se implementa.
+La altura es `serverHeight(celda)` (`GameCase.height`): la del Flash en los mapas clásicos y
+`floor * 27f / 860f` en los mapas con terreno moderno de la 1.8.102 (T3b). `Math.round` de Java es
+`Math.round` de JS, no `floor(v + 0.5)`.
 Tests: `lineOfSight: map 10000 table`, `lineOfSight: height table`, `lineOfSight: matches reference json`,
-`lineOfSight: invisible fighter does not block`.
+`lineOfSight: invisible fighter does not block`, `lineOfSight: Java Math.round at 0.49999999999999994`,
+`lineOfSight: modern terrain of map 31408 (GDM)`.
+
+**(F6b) Caminabilidad de pelea del servidor (T3b).** En los mapas que admite
+`ModernTerrainCells.admits` (15x21, fecha del `GDM` igual a la revisión del catálogo), `buildMapState`
+rellena `modernHeight`, `modernFightWalkable` y `modernRoleplayWalkable` de cada celda
+(`applyModernTerrain`). Todo lo que razona en pelea sobre si se pisa una celda usa
+`fightMovement(celda)`: `findPath` con `fight: true` (y por tanto `fightMove`), `reachableCells`,
+`freeCell` y `walkable` de `checkSpellCast`. `truncateAtTackle`/`enemiesAround` no miran la
+caminabilidad (el servidor tampoco, `PathFinding.java:453-473`). Fuera de pelea no cambia nada:
+`height`, `movement` y el A* sin `fight` son los del Flash.
+Tests: `modernTerrain: catalog matches ModernTerrainData.java`, `modernTerrain: heights and fight
+walkability of map 31408`, `modernTerrain: admits needs 15x21 and the catalog revision`,
+`modernTerrain: fight rules use terrain.fight`.
 
 **(F7) `A`, `R` y `T` sin alinear no se predicen.** `zoneInfo` devuelve `exact: false` con `reason`
 (`"A"`, `"R"`, `"T-unaligned"`, `"unknown"`) y `zoneCells` solo el centro; la UI (sprint 18) muestra el
@@ -321,9 +337,9 @@ export function lineOfSightTrace(map: PathMap, from: number, to: number, occupie
 export function lineOfSight(map: PathMap, from: number, to: number, occupied: ReadonlySet<number>): boolean; // = trace.visible
 
 export type ZoneReason = "A" | "R" | "T-unaligned" | "unknown";
-export interface ZoneInfo { cells: number[]; exact: boolean; reason?: ZoneReason }
-export function zoneInfo(zone: string, center: number, origin: number, mapWidth: number, mapHeight?: number, cellCount?: number): ZoneInfo;
-export function zoneCells(zone: string, center: number, origin: number, mapWidth: number, mapHeight?: number, cellCount?: number): number[];
+export interface ZoneInfo { cells: number[]; targets: number[]; exact: boolean; reason?: ZoneReason }
+export function zoneInfo(zone: string, center: number, origin: number, mapWidth: number, mapHeight: number, cellCount?: number): ZoneInfo;
+export function zoneCells(zone: string, center: number, origin: number, mapWidth: number, mapHeight: number, cellCount?: number): number[];
 export function isValidCoordinate(x: number, y: number, mapWidth: number, mapHeight: number): boolean;
 ```
 
@@ -331,11 +347,58 @@ export function isValidCoordinate(x: number, y: number, mapWidth: number, mapHei
   tablas); `blockedAt` = la celda que devuelve `false`, `null` si `visible`.
 - `PathMap` es el del sprint 11 (`width`, `cellCount`, `cells` con `lineOfSight`, `active`, `height`).
   Celda inexistente → `false` (en Java sería una excepción).
-- `zone` = 2 caracteres (forma + tamaño en `HASH` de `@dc/protocol`); `mapHeight` por defecto 17 y
+- `zone` = 2 caracteres (forma + tamaño en `HASH` de `@dc/protocol`); `mapHeight` obligatorio (T3b:
+  los mapas modernos son 15x21 y `isValidCoordinate`/`drawCircleBorder` dependen del alto) y
   `cellCount` por defecto `cellCountFor(mapWidth, mapHeight)`. Forma desconocida → `exact: false`,
-  `reason: "unknown"`. `zoneInfo(...).cells` sin repetidos, en el orden del servidor; con `exact: false`,
-  `cells = [center]`.
-- `tools/bot/scripts/los-reference.ts` es el port literal de referencia; no se importa desde `rules/`.
+  `reason: "unknown"`. `zoneInfo(...).cells` sin repetidos, en el orden de primera aparición; con
+  `exact: false`, `cells = targets = [center]`.
+- `targets` (T3b) es la lista del servidor tal cual, sin las celdas `null` y **con repeticiones**: el
+  servidor no deduplica (`getCasesImpactedInArea` y `GameCase.getTargets`, `Effect.java:301-302,
+  2962-3004`) y aplica el efecto una vez por aparición (`Effect.java:335-356`). Se repite celda en `C`,
+  `D` y `X` grandes (en 10000, `Xq` en la celda 0 da dos veces la 210: `15·14 = 14·15`); `O` y `T`
+  comprueban `contains` y no repiten. **Decisión:** `cells`/`zoneCells` sirven para dibujar la zona;
+  para objetivos y previsión de daño (sprint 18) se usa `targets`.
+- Referencia: `tools/rules-ref` (T3b) compila los métodos puros de la 1.8.102 copiados en
+  `tools/rules-ref/java/area/map/RulesRef.java` junto con el `ModernTerrainData.java` original y escribe
+  `fixtures/rules/los-{10000,6731,31408}.json`, `zones-*.json`, `terrain-31408.json` y
+  `terrain-digest.json` (`pnpm exec tsx tools/rules-ref/src/generate.ts`, Java 21). El port en
+  TypeScript `tools/bot/scripts/los-reference.ts` se borra: arrastraba el mismo error de
+  `Math.round` que la implementación y no servía de contraste.
+
+### T3b: terreno moderno de la 1.8.102 (`rules/modernTerrain.ts`, `rules/modernTerrainData.ts`)
+
+```ts
+// CellData (rules/mapdata.ts) gana tres campos, null salvo en mapas con terreno moderno:
+modernHeight: number | null; modernFightWalkable: boolean | null; modernRoleplayWalkable: boolean | null;
+export function serverHeight(cell: Pick<CellData, "height" | "modernHeight">): number;            // LdV
+export function fightMovement(cell: Pick<CellData, "movement" | "modernFightWalkable">): number;  // pelea
+export function admitModernTerrain(h: { mapId: number; date: string; width: number; height: number }): ModernTerrainMap | null;
+export function applyModernTerrain(cells: CellData[], h: ModernTerrainHeader): CellData[];
+export function modernFloorHeight(floor: number): number; // Math.fround(Math.fround(floor * 27) / 860)
+```
+
+- Servidor: `GameCase.java:91-96` (altura `floor * 27f / 860f` y caminabilidad), `:117-119`
+  (`isWalkable` en pelea), `ModernTerrainCells.java:13-22` (`admits`, `cell`), `GameMap.java:880-901`
+  (la copia de pelea toma `terrain.fight`; fuera de pelea, `terrain.roleplay`).
+- **Vía de los datos: módulo generado y versionado**, no etapa del pipeline. Motivos: (1) el origen es
+  código del servidor que está en git (`Demonis/02-game/.../ModernTerrainData.java`), no los SWF del
+  retrocliente que lee el pipeline; (2) el runtime no carga datos de mapa de `assets-out` en
+  `game-core`: decodifica el `mapData` del `GDM` en el reducer, de forma síncrona y sin E/S, y el bot
+  y los tests deben ver lo mismo; (3) es pequeño: 1.685 mapas x 595 celdas (12 MB de fuente Java)
+  quedan en 203 KB con tramos (`flags` en un carácter por tramo de hasta 16; suelos solo en los 283
+  mapas que los tienen, 3 caracteres por tramo). Se aplica en `buildMapState` con la condición
+  exacta de `admits`: 15x21, `REVISION[id] == fecha del GDM` y datos para el id.
+- `height` y `movement` no se tocan: `height` es la del Flash (dibujo, `spriteYOffset`) y `movement`
+  la del A* fuera de pelea. La altura moderna (de -21,7 a 25,1, no múltiplo de 0,5) rompería
+  `spriteYOffset`.
+- Generar: `pnpm exec tsx tools/rules-ref/src/gen-terrain.ts` (`--check` compara sin escribir).
+  El test `modernTerrain: catalog matches ModernTerrainData.java` compara los 1.685 mapas con un
+  `Arrays.hashCode` calculado por el Java compilado (`fixtures/rules/terrain-digest.json`).
+- Cifras con la BD 1.8.102 (`demonis_game.sql`): los 1.685 mapas del catálogo están en la BD con la
+  revisión correcta; la caminabilidad de pelea difiere del `mapData` en 11.400 celdas de 1.291 mapas
+  (11.167 caminables que dejan de serlo y 233 al revés); la altura de LdV difiere en 3.699 celdas con
+  LdV de 270 mapas. Fuera de pelea, `terrain.roleplay` coincide con `serverWalkable` en todas las
+  celdas: con esta BD no hay impacto fuera de pelea.
 
 ### T4: alcance, alcanzables y placaje (`rules/spellCast.ts`, `rules/reach.ts`, `rules/tackle.ts`)
 
@@ -530,6 +593,13 @@ T1 ──┬── T2 (protocolo) ───────────────�
 8. `PendingFightState` gana `fightCount` (contador de `fightKey`, sin otro contador en el estado).
 9. El glifo 307 trae `gfx` y `level` (`Glyph.java:72-75`), con espacios que se recortan.
 10. Emisores en `emit/fight.ts`, no `out/fight.ts`.
+11. (T3b) `ZoneInfo.targets` nuevo y `mapHeight` obligatorio en `zoneInfo`/`zoneCells`.
+12. (T3b) La altura moderna no va en `CellData.height` (es la del Flash, se dibuja con ella) sino en
+    `modernHeight`, leída con `serverHeight`; la caminabilidad de pelea, en `modernFightWalkable`,
+    leída con `fightMovement`.
+13. (T3b) `fixtures/rules/los-10000.json` y `zones-10000.json` cambian de formato (matriz, trazas y
+    `targets`) y los genera el Java real (`tools/rules-ref`), no el port borrado
+    `tools/bot/scripts/los-reference.ts`.
 
 ## 12. Preguntas abiertas
 

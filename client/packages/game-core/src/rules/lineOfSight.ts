@@ -1,15 +1,20 @@
 /**
  * Línea de visión del servidor (sprint 17 T3, F6). Implementa `PathFinding.checkView` y
- * `checkCellView` (`02-game/src/common/PathFinding.java:2563-2629, 2639-2665`) con las alturas de
- * `GameCase.java:144-152, 229-241`. El algoritmo del cliente Flash (`Pathfinding.as:502-588`, sin
- * alturas) no se implementa: dice «sí» donde el servidor responde `Im1174`.
+ * `checkCellView` (`02-game/src/common/PathFinding.java:2563-2629, 2637-2666`) con
+ * `GameCase.blockLoS`/`isEmpty` (`area/map/GameCase.java:153-161, 269-278`) y
+ * `getCaseCoordonnee` (`GameCase.java:238-249`). La altura de cada celda es
+ * `serverHeight(celda)` (`GameCase.height`, que en los mapas modernos de la 1.8.102 sale del
+ * terreno moderno: `GameCase.java:81-96`, T3b). El algoritmo del cliente Flash
+ * (`Pathfinding.as:502-588`, sin alturas) no se implementa: dice «sí» donde el servidor responde
+ * `Im1174`.
  *
- * `(int)` de Java es `Math.trunc`; `Math.round` de Java es `floor(v + 0.5)`. Una celda que no
- * existe devuelve `false` (en Java sería una excepción).
+ * `(int)` de Java es `Math.trunc`; `Math.round` de Java es `Math.round` de JS (no
+ * `floor(v + 0.5)`, ver `javaRound`). Una celda que no existe devuelve `false` (en Java sería una
+ * excepción).
  */
 
 import { cellToXY } from "./grid";
-import type { CellData } from "./mapdata";
+import { type CellData, serverHeight } from "./mapdata";
 import type { PathMap } from "./pathfinding";
 
 export interface LosTrace {
@@ -20,8 +25,12 @@ export interface LosTrace {
   blockedAt: number | null;
 }
 
-/** `Math.round` de Java para finitos. */
-const javaRound = (v: number): number => Math.floor(v + 0.5);
+/**
+ * `Math.round` de Java para finitos: el entero más cercano y, en el empate, hacia `+∞`, igual que
+ * `Math.round` de JS. No vale `Math.floor(v + 0.5)`: con `v = 0.49999999999999994` la suma
+ * redondea a 1 y da 1 donde Java da 0 (mapa 10000, `15 -> 74`).
+ */
+const javaRound = (v: number): number => Math.round(v);
 
 /** `occupied` = celdas con un luchador visible. */
 export function lineOfSightTrace(
@@ -45,7 +54,7 @@ export function lineOfSightTrace(
   const rayZ = (id: number, c: CellData): number => {
     const los = c.lineOfSight === 1;
     return Math.trunc(
-      c.height + (los ? 1.5 : 0) + (los && !occupied.has(id) ? 1.5 : 0),
+      serverHeight(c) + (los ? 1.5 : 0) + (los && !occupied.has(id) ? 1.5 : 0),
     );
   };
   const zS = rayZ(from, cellFrom);
@@ -67,7 +76,7 @@ export function lineOfSightTrace(
     if (
       c.lineOfSight === 1 &&
       c.active === 1 &&
-      c.height <= zRay &&
+      serverHeight(c) <= zRay &&
       !blockedByFighter
     ) {
       return true;

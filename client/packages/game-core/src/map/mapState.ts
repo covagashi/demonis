@@ -15,6 +15,7 @@ import {
   decryptMapData,
   MapDataError,
 } from "../rules/mapdata";
+import { applyModernTerrain } from "../rules/modernTerrain";
 import type { MapGridData } from "../state/types";
 
 export type BuildMapResult =
@@ -81,6 +82,14 @@ export function buildMapState(
           : firstError,
     };
   }
+  // Terreno moderno de la 1.8.102 (alturas de LdV y caminabilidad de pelea), con la condición de
+  // `ModernTerrainCells.admits`: 15x21, fecha == revisión del catálogo (sprint 17 T3b).
+  cells = applyModernTerrain(cells, {
+    mapId: packet.mapId,
+    date: packet.date,
+    width: packet.width,
+    height: packet.height,
+  });
   return {
     ok: true,
     grid: {
