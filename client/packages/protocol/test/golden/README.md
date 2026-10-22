@@ -23,9 +23,9 @@ y `parseRecord` de `src/fixtures/c9.ts`. Nada de `node:fs` (regla de capas).
 
 ## Contexto de parseo
 
-- Siempre `DEFAULT_PARSE_CONTEXT` (`fighting: false`) en el sprint 02. Cuando un sprint añada
+- `DEFAULT_PARSE_CONTEXT` (`fighting: false`) en el sprint 02 y salvo lo que sigue. Cuando un sprint añada
   paquetes que dependan del contexto, el test lo deriva del propio fichero (por ejemplo,
-  `fighting` pasa a `true` tras un `GJK` y a `false` tras `GE`) y lo documenta aquí.
+  `fighting` pasa a `true` tras un `GJK` y a `false` tras el `GDM` del mapa al que se vuelve o un `GV`; no con `GE`, porque la sesión deja `fight` hasta ese `GDM`) y lo documenta aquí. Lo hace `parseInLines` (sprint 17, T7).
 
 ## `EMIT_CASES` (`emit-cases.ts`)
 

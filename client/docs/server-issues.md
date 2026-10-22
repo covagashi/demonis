@@ -93,6 +93,38 @@ que un valor negativo pasa, y a continuación hace `setCurFighterPm(getCurFighte
 `curFighterUsedPm += nStep` (`Fight.java:3729-3730`): con `nStep < 0` **suma** PM en el servidor. El signo se
 normaliza después (`if (nStep < 0) nStep = nStep * (-1)`, `Fight.java:3800-3802`) solo para el
 `GA;129;<id>;<id>,-<n>` que se difunde, de modo que el paquete anuncia un gasto de `n` PM mientras el servidor
-los acredita. Leído en el código, sin comprobar contra el servidor en marcha (no se usó el Docker). El cliente
+los acredita. **Confirmado en vivo (T7, 22-oct-2026, `sprint17-fight.e2e.ts`):** el corte lo causa el `stop:` de
+`ValidSinglePath` cuando una celda intermedia de un tramo recto queda junto a un enemigo
+(`PathFinding.java:~565`, `getEnemyFighterArround`), no el tiro de placaje. Con 3 PM, un `GA001` de 3 celdas hacia
+un monstruo se cortó tras 2 pasos (`GA0;1;38;aaOdbe`, `GA;129;38;38,-2`); el cliente quedó con 1 PM. Un segundo
+`GA001` enviado en crudo desde esa celda dio un placaje fallido (`GA1;104;38;;`) con `GA1;129;38;38,-5`: el servidor
+perdió 5 PM, es decir 3 + 2 acreditados por el corte, y no 1 (el placaje fallido quita todos los PM que el
+servidor cree tener). El cliente
 no lo corrige: muestra lo que digan `GA;129` y `GTM`. Posible arreglo en el servidor: usar `Math.abs(nStep)` en
 `Fight.java:3729-3730`. No se toca el servidor sin permiso.
+
+## Un duelo expulsa a los dos jugadores (sprint 17, T7, 22-oct-2026)
+
+Con el Docker de pruebas (`game/frigost-quests/enabled` presente), aceptar un duelo (`GA901`) lanza una
+`NullPointerException` y el servidor desconecta a los dos jugadores:
+
+```
+fight.Fight.getMobGroup(Fight.kt:1228)               return mobGroup!!
+fight.Fight.getFrigostEncounterId(Fight.kt:1225)
+feature.frigost.quests.FrigostQuestRuntime$Companion.combatEntered(FrigostQuestRuntime.kt:312)
+client.Player.setFight(Player.kt:1208)
+fight.Fight.<init>(Fight.kt:342)
+area.map.GameMap.newFight(GameMap.kt:825)
+game.handler.GamePackets.gameAcceptDuel(GamePackets.kt:692)
+```
+
+`combatEntered` cae en su `catch` y hace `p.getGameClient().kick()` (`FrigostQuestRuntime.kt:312`). El Java original
+devuelve `mobGroup` sin comprobar (`02-game/src/fight/Fight.java:1184-1185`) y `QuestCombats.identity` acepta `null`
+(`QuestCombats.kt:24`: devuelve 0), así que en un duelo, sin grupo de monstruos, el identificador es 0. La
+conversión a Kotlin (`getMobGroup(): Monster.MobGroup`, `mobGroup!!`) rompe esa ruta. Los combates PvM no fallan
+porque ya tienen `mobGroup`. Reproducción: `dctest1` reta a `dctest2` en el mapa 10000 y `dctest2` acepta: el
+servidor responde `GJK2|1|1|0|0|0` y cierra las dos conexiones; el combate queda abierto sin jugadores (al
+reconectar, `GJK3|0|0|0|0|0` devuelve al luchador a una pelea ya empezada por `verifIfAllReady` desde la
+desconexión). Posible arreglo en el servidor: `getFrigostEncounterId()` con `mobGroup` nulable
+(`QuestCombats.identity(this.mobGroup)`). No se toca el servidor sin permiso. Bloquea el e2e
+`sprint17: duel placement turns spell and leave` y la grabación de `fight-duel.jsonl`.

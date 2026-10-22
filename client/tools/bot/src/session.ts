@@ -10,6 +10,7 @@ import {
   EMPTY_LANG,
   type Intent,
   type IntentResult,
+  type LangData,
   type Phase,
   type Session,
   type SessionId,
@@ -63,6 +64,8 @@ export interface BotSession {
 export interface BotSessionOptions {
   /** Destino del login; por defecto `127.0.0.1:1135`. */
   loginEndpoint?: { host: string; port: number };
+  /** Datos de idioma de la sesión (hechizos para `castSpell`); vacío por defecto. */
+  lang?: LangData;
 }
 
 export function createBotSession(
@@ -73,7 +76,7 @@ export function createBotSession(
   const session = createSession({
     id,
     transport: h.transport,
-    lang: EMPTY_LANG,
+    lang: opts.lang ?? EMPTY_LANG,
     clock: h.clock,
     ...(opts.loginEndpoint === undefined
       ? {}

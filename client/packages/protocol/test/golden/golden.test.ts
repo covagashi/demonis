@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { goldenFiles, goldenName } from "./files";
 import {
   emitMismatches,
+  KNOWN_MALFORMED,
   malformedInLines,
   parseGoldenFile,
   parseInLines,
@@ -26,7 +27,9 @@ for (const [path, raw] of entries) {
     const records = parseGoldenFile(raw);
 
     it("in lines parse without malformed", () => {
-      expect(malformedInLines(records)).toEqual([]);
+      expect(
+        malformedInLines(records, KNOWN_MALFORMED[goldenName(path)]),
+      ).toEqual([]);
     });
 
     it("registered prefixes never return unknown", () => {

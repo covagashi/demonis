@@ -553,4 +553,6 @@ T1 ──┬── T2 (protocolo) ───────────────�
 | 1 | ¿Hay que acusar los `GA<n>` del placaje fallido (104, 129, 102 sin tipo 1)? El servidor deja `curAction = ""` y no espera `GKK` (`Fight.java:3684-3700`) | Bajo | No se acusan (decisión 3: solo tipo 1); si el e2e de T7 muestra turnos bloqueados tras un placaje, se revisa |
 | 2 | Caducidad de `effects` (`GIE`) | Bajo | Sin caducidad en el sprint 17; el sprint 18, que los muestra, decide la regla con el Flash |
 | 3 | Nombre de la animación de muerte (`"die"`) en los sprites exportados | Bajo | `"die"`; el sprint 18 lo mapea al nombre real del sprite |
+| 1 (resultado) | Placaje fallido sin acuse, resuelta por el e2e de T7 (22-oct-2026) | Bajo | Placaje fallido (`GA;104`, `GA;129`, `GA;102 -0`, `GAF`) sin `GA;1`: el servidor deja `curAction` libre y el `Gt` siguiente funciona (`GTF`). No se acusa; se queda así |
+| Sprint 17, pregunta 2 (resultado) | `GKK<n>` tras `GAF`, resuelta por el e2e de T7 | Bajo | Con `GAF<n>\|<id>` tras movimientos, hechizos y arma no hubo turnos bloqueados en ninguna ejecución: el `GKK<n>` tras `GAF` no se envía y no hace falta la bandera |
 | 4 | `FighterKind` `double` (id negativo de `fighterPlayer`) y `prism` (gfx 8100/8101) | Bajo | Esas reglas; solo afectan a etiquetas del sprint 18 |

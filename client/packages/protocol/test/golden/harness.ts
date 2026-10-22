@@ -16,24 +16,48 @@ export function parseGoldenFile(raw: string): FixtureRecord[] {
     .map((l) => parseRecord(l));
 }
 
-/** Registros `in` parseados con el contexto por defecto, en orden. */
+/**
+ * Registros `in` parseados en orden. El contexto es el por defecto salvo `fighting`, que se deriva
+ * del propio fichero como hace la sesión (`fight !== null`): pasa a `true` con un `GJK` y a
+ * `false` con el `GDM` del mapa al que se vuelve (o con `GV`), no con `GE` (sprint 17).
+ */
 export function parseInLines(
   records: readonly FixtureRecord[],
 ): { line: string; packet: ServerPacket }[] {
-  return records
-    .filter((r) => r.dir === "in")
-    .map((r) => ({
-      line: r.line,
-      packet: parseServer(r.line, DEFAULT_PARSE_CONTEXT),
-    }));
+  let fighting = false;
+  const parsed: { line: string; packet: ServerPacket }[] = [];
+  for (const r of records) {
+    if (r.dir !== "in") continue;
+    const packet = parseServer(r.line, { ...DEFAULT_PARSE_CONTEXT, fighting });
+    parsed.push({ line: r.line, packet });
+    if (packet.kind === "fight.join") fighting = true;
+    else if (packet.kind === "map.data" || packet.kind === "fight.leave") {
+      fighting = false;
+    }
+  }
+  return parsed;
 }
 
+/**
+ * Excepciones firmadas: lineas `in` que dan `malformed` por su orden en la captura y no por el
+ * formato. En una reincorporacion (`GJK` estado 3) Demonis manda un primer `GM` en formato de
+ * pelea antes del `GJK3`, cuando la sesion aun no esta en pelea (`docs/backlog.md`, sprint 17 T7);
+ * el `GM` que repite despues del `GJK3` si se parsea. Clave = ruta relativa a `fixtures/golden`.
+ */
+export const KNOWN_MALFORMED: Readonly<Record<string, readonly RegExp[]>> = {
+  "fight/rejoin.jsonl": [/^"GM\|\+\d+;.*GM\.accessories\[12\]\[0\]/],
+};
+
 /** Descripcion de cada linea `in` que dio `malformed` (vacio = todo bien). */
-export function malformedInLines(records: readonly FixtureRecord[]): string[] {
+export function malformedInLines(
+  records: readonly FixtureRecord[],
+  allowed: readonly RegExp[] = [],
+): string[] {
   const problems: string[] = [];
   for (const { line, packet } of parseInLines(records)) {
     if (packet.kind === "malformed") {
-      problems.push(`${JSON.stringify(line)}: ${packet.error}`);
+      const text = `${JSON.stringify(line)}: ${packet.error}`;
+      if (!allowed.some((re) => re.test(text))) problems.push(text);
     }
   }
   return problems;
