@@ -219,6 +219,11 @@ export type SpellCastFailure =
   | "freeCell"
   | "walkable";
 
+/** Activa el modo Héroes en esta conexión (`YHQE1`, sprint 19). */
+export interface HeroesEnableIntent {
+  type: "heroesEnable";
+}
+
 export type Intent =
   | MoveSpellShortcutIntent
   | RemoveSpellShortcutIntent
@@ -242,6 +247,7 @@ export type Intent =
   | ShowTriggersIntent
   | SayIntent
   | SetChannelIntent
+  | HeroesEnableIntent
   | FightIntent;
 
 export type IntentFailure =

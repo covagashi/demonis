@@ -28,6 +28,7 @@ import {
   refuseChallengeIntent,
   weaponAttackIntent,
 } from "./fight";
+import { heroesEnableIntent } from "./heroes";
 import {
   disconnectIntent,
   loginIntent,
@@ -65,6 +66,7 @@ export type {
   FightPlaceIntent,
   FightReadyIntent,
   FightSwapIntent,
+  HeroesEnableIntent,
   Intent,
   IntentFailure,
   IntentOutcome,
@@ -134,6 +136,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   challengePlayer: true,
   acceptChallenge: true,
   refuseChallenge: true,
+  heroesEnable: true,
 };
 
 export const AVAILABLE_INTENTS: ReadonlySet<string> = new Set(
@@ -217,6 +220,8 @@ export function handleIntent(
       return acceptChallengeIntent(state, intent, now);
     case "refuseChallenge":
       return refuseChallengeIntent(state, intent, now);
+    case "heroesEnable":
+      return heroesEnableIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {

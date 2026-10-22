@@ -69,7 +69,7 @@ describe("move packets", () => {
     expect(parse("GA3;x;1").kind).toBe("malformed");
   });
 
-  it("emits GA001 GKK GKE GA500 YAC YAM", () => {
+  it("emits GA001 GKK GKE GA500 YAC YAM YHQE1", () => {
     expect(out.move.request("dgSchj")).toBe("GA001dgSchj");
     expect(out.move.ack(3)).toBe("GKK3");
     expect(out.move.cancel(3, 156)).toBe("GKE3|156");
@@ -79,5 +79,6 @@ describe("move packets", () => {
     expect(out.move.useObject(297, 44)).toBe("GA500297;44");
     expect(out.demonis.cancelAutopilot()).toBe("YAC");
     expect(out.demonis.attackGroup(-3)).toBe("YAM|-3");
+    expect(out.demonis.heroesEnable()).toBe("YHQE1");
   });
 });

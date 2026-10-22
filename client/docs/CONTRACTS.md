@@ -486,6 +486,41 @@ export function readFightSettings(raw: unknown): FightSettings;
 - Las líneas de pelea no van a `ChatState`: las guarda un registro de la app por sesión y se mezclan con
   `selectChatLines` (`docs/fight-ui.md` §7).
 
+### Ampliaciones (sprint 19)
+
+Añaden, no cambian. Tipos en `packages/game-core/src/heroes/types.ts` (T1); arquitectura,
+invariantes I1 a I7, firmas de T2 a T9 y desviaciones en `docs/heroes.md`.
+
+```ts
+// heroes/types.ts: HeroRow (con lastError), HeroCharacter, HeroTurn, HeroStatus, HeroEvent (unión por
+// type: character, prestige, world, fight-start, fight-end, turn-start, turn-end, disconnect; todos con
+// sequence), HeroNotice, HeroState, HeroSessionView, HeroesSnapshot, HeroesManager, OpenerArgs,
+// HeroOpener, HeroCloser, ConnectOptions, HeroesManagerOptions, HeroesManagerEvents, HeroCard,
+// HeroCardContext, persistencia (HeroesRoster, RosterSlot, Composition, HeroesPreferences,
+// HeroesControls, ParseResult<T>, HeroesStore), ShortcutKey, ShortcutAction, AudioBus, AudioRoute,
+// HeroLauncher y sus deps; constantes PRIMARY_SESSION_ID, HERO_SESSION_IDS, HERO_PROFILE_KEYS,
+// PROFILE_KEY_RE, CHARACTER_ID_RE, HEROES_LIMITS, HERO_EVENT_TYPES, HERO_NOTICE_TEXTS,
+// HERO_STATE_LABELS, HEROES_PANEL_SHORTCUT
+createHeroesManager({ limit?, opener, closer, clock }): HeroesManager            // T2
+deriveHeroEvents(prev: SessionState, next: SessionState, seq: () => number): HeroEvent[]  // T3
+selectHeroCard(state: SessionState, ctx: { lang: LangData; now: number }): HeroCard        // T3
+parseRoster, putComposition, deleteComposition, rosterWithSessions, parsePreferences,
+parseControls, heroesStore(store)                                                // T4
+cleanControls, matchShortcut(controls, key: ShortcutKey), cycle, selectSlot, selectLast, selectLeader  // T4
+routeAudio(route: AudioRoute, snapshot: HeroesSnapshot): boolean                   // T6
+createHeroLauncher({ manager, sessions, secrets, roster, clock }): HeroLauncher    // T5 (connectTeam)
+// intents/heroes.ts: HeroesEnableIntent { type: "heroesEnable" } → "YHQE1", una vez por conexión y
+// solo tras ASK (marca demonis.heroesEnabled; GameClient.java:406)
+```
+
+- Las funciones lanzan `not implemented` hasta que su tarea las implemente; la intención
+  `heroesEnable` y los valores por defecto (`EMPTY_HEROES_ROSTER`, `DEFAULT_HEROES_PREFERENCES`,
+  `DEFAULT_HEROES_CONTROLS`) ya están hechos.
+- `game-core` no ve el DOM: `matchShortcut` recibe `ShortcutKey` (`code`, `keyCode?`, `ctrlKey`,
+  `altKey`, `shiftKey`), en el que encaja un `KeyboardEvent`.
+- C1, C2 y C7 se usan tal cual (`open`/`close` con la cola antiflood, `secrets`, `store`,
+  `showSession`).
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -965,6 +1000,20 @@ export interface CellHighlight { key: string; layer: HighlightLayer; cells: read
   `sessionId`; `QuickBar` gana `mode?: "world" | "fight"` y `availability?(spellId)` (opcionales; sin
   ellas, el comportamiento del sprint 16). Props en cada componente y modos en `docs/fight-ui.md`.
 
+### Ampliaciones (sprint 19)
+
+Añaden, no cambian. Solo firmas: los hooks los implementan T7 y T8 (`docs/heroes.md` §5).
+
+```ts
+useHeroes(): HeroesSnapshot                    // snapshot del gestor (useSyncExternalStore sobre on("change"))
+useHeroCard(sessionId: SessionId): HeroCard    // selectHeroCard del estado de esa sesión con el lang y la hora de la app
+```
+
+- `useHeroes()` concreta la línea de C8 «devuelve el estado de `HeroesManager`»: filas
+  (`sessions`, con `state`), cola, sesión activa, `lastConsultedId`, `servingId` y avisos.
+- Panel Héroes en `packages/ui/src/heroes/` (T8, T9): componentes presentacionales con
+  `sessionId` explícito, como el HUD.
+
 ## Ampliaciones aceptadas (registro)
 
 | Fecha | Contrato | Ampliación | Sprint que la introduce |
@@ -1027,6 +1076,9 @@ export interface CellHighlight { key: string; layer: HighlightLayer; cells: read
 | 22-oct-2026 | C6 | `SpellFxLibrary`, `SpellFxMeta`, `TextureRef`, `createSpellFxLibrary`, `adaptSpellFxMeta` y `creatureFor(source)` (firmas; cuerpos en T3) | 18 T1 |
 | 22-oct-2026 | C7 | `WorldModel.fight`, `WorldFightModel`, `FxCommand`, `CreatureSource`/`CreatureSprite`/`CreatureResolver`, diffs `fight.model` y `fight.fx`, `selectWorldModel(state, lang?, options?)`, `CellHighlight`, `setHighlights`, `setCursor`, `fx`, `WorldViewOptions.creatures`/`spellFx`, evento `dragDrop` (`docs/fight-ui.md`, desviaciones en §11) | 18 T1 |
 | 22-oct-2026 | C8 | Componentes de pelea de `packages/ui/src/fight/` (stubs con props) y `QuickBar.mode`/`availability` | 18 T1 |
+| 22-oct-2026 | C3 | Emisor `out.demonis.heroesEnable()` (`YHQE1`, `GameClient.java:406`) | 19 T1 |
+| 22-oct-2026 | C4 | Módulo `heroes/` (tipos, `createHeroesManager`, `deriveHeroEvents`, `selectHeroCard`, persistencia, atajos, `routeAudio`, `createHeroLauncher`; firmas) e intención `heroesEnable`; `HeroRow.lastError` y `HeroCard.phase` (`docs/heroes.md` §7) | 19 T1 |
+| 22-oct-2026 | C8 | Firmas de `useHeroes()` y `useHeroCard(sessionId)` | 19 T1 |
 
 ## C9. Fixtures
 

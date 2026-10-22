@@ -206,6 +206,12 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "YAM|-3",
   },
   {
+    name: "out.demonis.heroesEnable",
+    match: /^YHQE1$/,
+    build: () => out.demonis.heroesEnable(),
+    sample: "YHQE1",
+  },
+  {
     name: "out.hud.moveSpell",
     match: /^SM(-?\d+)\|(-?\d+)$/,
     build: (m) => out.hud.moveSpell(Number(g(m, 1)), Number(g(m, 2))),
