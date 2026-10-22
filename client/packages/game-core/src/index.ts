@@ -66,6 +66,8 @@ export {
   type CompositionMember,
   type ConnectOptions,
   cleanControls,
+  createHeroesManager,
+  createHeroLauncher,
   cycle,
   DEFAULT_HEROES_CONTROLS,
   DEFAULT_HEROES_PREFERENCES,

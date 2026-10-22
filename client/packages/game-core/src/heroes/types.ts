@@ -293,8 +293,12 @@ export interface OpenerArgs {
  * `TransportOpenErrorCode`). Nunca reintenta (I4).
  */
 export type HeroOpener = (args: OpenerArgs) => Promise<void>;
-/** Cierra el enlace de la sesión. No debe rechazar; si lo hace, el gestor lo ignora. */
-export type HeroCloser = (id: SessionId) => Promise<void>;
+/**
+ * Cierra el enlace de la sesión `id` correspondiente a la conexión `epoch` (la que el `opener`
+ * recibió); si ya hay una conexión más nueva de la misma fila, no hace nada. No debe rechazar;
+ * si lo hace, el gestor lo ignora.
+ */
+export type HeroCloser = (id: SessionId, epoch: number) => Promise<void>;
 
 export interface ConnectOptions {
   readonly resume?: boolean;
@@ -614,7 +618,7 @@ export interface HeroLauncherDeps {
 
 /**
  * El gestor se crea antes que el lanzador, así que su `opener` y su `closer` delegan en estos:
- * `createHeroesManager({ opener: (a) => launcher.opener(a), closer: (id) => launcher.closer(id), ... })`.
+ * `createHeroesManager({ opener: (a) => launcher.opener(a), closer: (id, epoch) => launcher.closer(id, epoch), ... })`.
  */
 export interface HeroLauncher {
   opener: HeroOpener;

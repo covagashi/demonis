@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
-
+import type { FsLike } from "../../src/main/fsLike";
 import { nodeFs } from "../../src/main/fsLike";
 import {
   createSecrets,
@@ -73,7 +73,7 @@ describe("secrets", () => {
     expect(await reloaded.get("perfil-2")).toBe("otra");
   });
 
-  it("secrets reject when encryption is unavailable", async () => {
+  it("secrets: refuses when encryption unavailable", async () => {
     const dir = await tempDir();
     const secrets = createSecrets({
       dir,
@@ -129,5 +129,24 @@ describe("secrets", () => {
     await secrets.set("dctest1", "abc");
     safeStorage.broken = true;
     expect(await secrets.get("dctest1")).toBeUndefined();
+  });
+
+  it("secrets: atomic write keeps old file on failure", async () => {
+    const dir = await tempDir();
+    const safeStorage = fakeSafeStorage();
+    const first = createSecrets({ dir, fs: nodeFs, safeStorage });
+    await first.set("dctest1", "vieja");
+    const before = await readFile(join(dir, "secrets.json"), "utf8");
+    // El rename final falla: el fichero antiguo queda intacto y no se pierde el secreto.
+    const failingFs: FsLike = {
+      ...nodeFs,
+      rename: () => Promise.reject(new Error("disk full")),
+    };
+    const second = createSecrets({ dir, fs: failingFs, safeStorage });
+    expect(await code(second.set("dctest1", "nueva"))).toBe("unavailable");
+    expect(await readFile(join(dir, "secrets.json"), "utf8")).toBe(before);
+    expect(
+      await createSecrets({ dir, fs: nodeFs, safeStorage }).get("dctest1"),
+    ).toBe("vieja");
   });
 });

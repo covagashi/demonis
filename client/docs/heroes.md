@@ -73,7 +73,7 @@ Hasta que cada tarea entregue su cuerpo, la función lanza `new Error("not imple
 let launcher: HeroLauncher | null = null;
 const manager = createHeroesManager({
   opener: (args) => launcher!.opener(args),  // o un guard que rechace con "closed"
-  closer: (id) => launcher!.closer(id),
+  closer: (id, epoch) => launcher!.closer(id, epoch),
   clock,
 });
 launcher = createHeroLauncher({ manager, sessions, secrets: dc.secrets, roster: () => roster, clock });
@@ -239,6 +239,7 @@ Formularios contra `cleanControls`, `putComposition` y `heroesStore`.
 | D5 | «Adaptador que carga y guarda las cuatro claves» | `heroesStore` maneja tres claves (`heroes.roster`, `heroes.preferences`, `heroes.controls`); las composiciones van dentro de `heroes.roster` | C2 solo tiene esas tres claves de Héroes |
 | D6 | `HeroLauncher` con `connectTeam` | Expone también `opener`, `closer`, `enableAll` y `dispose` | Ciclo gestor y lanzador (§2) y el paso 4 de T5 (activar con sesiones ya en el mundo) |
 | D7 | `opener(args)` con `{ id, epoch, profileKey, resume, expectedCharacter }` | `expectedCharacter: string \| null` (ya validado contra `CHARACTER_ID_RE`) | El gestor valida; el lanzador no repite la regla |
+| D9 | `HeroCloser = (id) => Promise<void>` | `HeroCloser = (id, epoch) => Promise<void>`; el gestor pasa el `epoch` de la conexión que se cierra | Si el `opener` resuelve con un `epoch` caducado, el gestor cierra esa conexión; sin `epoch` el cierre podría alcanzar una conexión más nueva de la misma fila. El lanzador no cierra si ya tiene una conexión más nueva de esa fila |
 | D8 | No hay ejemplo real de `YHQE1` en `fixtures/golden/` | Emisor con caso en `emit-cases.ts` y test de intención, sin golden | El oráculo grabó el cliente Flash sin modo Héroes; el e2e de T5 prueba que el servidor lo acepta (`YHT|<uuid>|read`) |
 
 ## 8. Preguntas abiertas
