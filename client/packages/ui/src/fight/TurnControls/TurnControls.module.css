@@ -1,0 +1,57 @@
+/* Fila del turno (maqueta v10, `.cb-turn`). */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  pointer-events: auto;
+}
+
+.weapon {
+  display: grid;
+  place-items: center;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  padding: 0;
+  color: var(--c-white);
+  background: var(--c-wood-950-80);
+  border: var(--bw-2) solid var(--c-light-20);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.weapon[aria-pressed="true"] {
+  background: var(--c-accent);
+  border-color: var(--c-white);
+}
+
+.weapon[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.fist {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  fill: currentColor;
+}
+
+.weaponIcon {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  object-fit: contain;
+}
+
+/* «Pasar turno» de la maqueta: `.cb-turn .btn.go`; deshabilitado en pergamino como `.btn.go:disabled`. */
+.controls .pass.pass {
+  min-width: calc(160 * var(--u));
+  height: calc(54 * var(--u));
+  padding: 0 calc(30 * var(--u));
+  font-size: calc(18 * var(--u));
+}
+
+.controls .pass.pass[aria-disabled="true"] {
+  opacity: 1;
+  color: var(--c-text-muted);
+  text-shadow: none;
+  background: var(--c-parch-400);
+}

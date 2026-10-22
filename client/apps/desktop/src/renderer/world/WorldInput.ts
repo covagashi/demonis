@@ -11,17 +11,51 @@
  * - `actorClick` botón 0 sobre un grupo de monstruos ataca; el resto de actores no hace nada con el
  *   izquierdo. El botón derecho abre el menú contextual del actor (sprint 16, `openActorMenu`).
  * - Tecla `A`: celdas de salida y destello.
+ *
+ * En pelea (sprint 18, T5; `docs/fight-ui.md` §2) los mismos eventos, más `cellHover`,
+ * `actorHover` y `dragDrop`, siguen el modo de interacción (`placement`, `move`, `spell`,
+ * `weapon`, `idle`): pintan las marcas de celdas (`setHighlights`, claves y estilos de
+ * `HIGHLIGHT_KEYS`/`HIGHLIGHT_STYLES`), el cursor (`setCursor`) y emiten las intenciones de pelea.
+ * El modo sale siempre del estado inmediato de la sesión (`sync`), así que al cambiar de héroe se
+ * recalcula y `spell`/`weapon` no se conservan (V2). En `spell` el clic solo envía si
+ * `selectSpellCast(...).ok` (V4); si no, el motivo va al chat (`notify`). Nada de esto construye
+ * paquetes (V1).
  */
 
 import {
+  type FightSettings,
+  type FightState,
   type Intent,
   type IntentResult,
   type LangData,
   type ObjectMenuEntry,
   type SessionState,
+  selectIsMyTurn,
+  selectMovePreview,
   selectObjectMenu,
+  selectPlayedFighter,
+  selectPlayedId,
+  selectSpellBar,
+  selectSpellCast,
+  selectSpellPreview,
 } from "@dc/game-core";
-import type { WorldEvent, WorldEventName, WorldView } from "@dc/world";
+import { t } from "@dc/ui";
+import {
+  type CellHighlight,
+  HIGHLIGHT_KEYS,
+  HIGHLIGHT_STYLES,
+  type HighlightKey,
+  type WorldCursor,
+  type WorldEvent,
+  type WorldEventName,
+  type WorldView,
+} from "@dc/world";
+
+import type {
+  FightInputMode,
+  FightUiCommands,
+  FightUiState,
+} from "../fight/fightUi";
 
 /** Menú de habilidades que hay que enseñar. */
 export interface WorldMenuRequest {
@@ -34,8 +68,15 @@ export interface WorldMenuRequest {
   entries: readonly ObjectMenuEntry[];
 }
 
+/** Puente con el estado de UI de pelea compartido (`fight/fightUi.ts`). */
+export interface FightUiBridge {
+  patch(patch: Partial<FightUiState>): void;
+  register(commands: FightUiCommands): () => void;
+}
+
 export interface WorldInputDeps {
-  view: Pick<WorldView, "on" | "flashCells">;
+  view: Pick<WorldView, "on" | "flashCells"> &
+    Partial<Pick<WorldView, "setHighlights" | "setCursor">>;
   getState(): SessionState | null;
   getLang(): LangData;
   /** `session.do`. */
@@ -45,23 +86,336 @@ export interface WorldInputDeps {
   openActorMenu?(actorId: number, screen: { x: number; y: number }): void;
   /** Aviso de un fallo del selector (estado «error» del menú: no se abre y se registra). */
   warn(message: string): void;
+  /** Sprint 18: ajustes de pelea (`advancedLos`); por defecto, se marcan las celdas válidas. */
+  getFightSettings?(): Pick<FightSettings, "advancedLos">;
+  /** Sprint 18: línea `"fight"` en el chat de la sesión activa (motivo de un rechazo). */
+  notify?(text: string): void;
+  /** Sprint 18: estado de UI de pelea compartido con el HUD. */
+  fightUi?: FightUiBridge;
+  /** Reloj de la sesión (para `selectSpellBar`); por defecto `Date.now`. */
+  now?(): number;
 }
+
+type KeyLike = Pick<
+  KeyboardEvent,
+  "key" | "ctrlKey" | "altKey" | "metaKey" | "shiftKey"
+> &
+  Partial<Pick<KeyboardEvent, "code">>;
 
 export interface WorldInputHandle {
   /** Tecla pulsada con el mundo enfocado (`A` = salidas). Devuelve `true` si la atendió. */
-  keyDown(
-    e: Pick<
-      KeyboardEvent,
-      "key" | "ctrlKey" | "altKey" | "metaKey" | "shiftKey"
-    >,
+  keyDown(e: KeyLike): boolean;
+  /** Tecla soltada (sprint 18: `Espacio` sin arrastrar = «Pasar turno»). */
+  keyUp(
+    e: Pick<KeyboardEvent, "key"> & Partial<Pick<KeyboardEvent, "code">>,
   ): boolean;
+  /** Se pulsó el ratón (con `Espacio` pulsado, es un paneo y no un «Pasar turno»). */
+  pointerDown(): void;
+  /** El estado de la sesión cambió: recalcula el modo de pelea y las marcas. */
+  sync(): void;
+  /** Modo de interacción de pelea actual. */
+  mode(): FightInputMode;
+  /** Marcas pintadas por clave (solo las no vacías). */
+  highlights(): ReadonlyMap<string, readonly number[]>;
   dispose(): void;
+}
+
+const IDLE: FightInputMode = { kind: "idle" };
+const MOVE: FightInputMode = { kind: "move" };
+const PLACEMENT: FightInputMode = { kind: "placement" };
+
+const ALL_KEYS: readonly HighlightKey[] = Object.values(HIGHLIGHT_KEYS);
+
+/** Texto en español del motivo de un rechazo (`IntentFailure` o `SpellAvailability`). */
+export function fightReasonText(reason: string): string {
+  const key = `fight.reason.${reason}`;
+  const text = t(key);
+  return text === key ? t("fight.reason.generic") : text;
+}
+
+function sameCells(a: readonly number[], b: readonly number[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+/** Modo que corresponde al estado, sin contar `spell`/`weapon` (los elige el jugador). */
+function baseMode(state: SessionState | null): FightInputMode | null {
+  const fight = state?.fight ?? null;
+  if (state === null || fight === null) return null;
+  if (fight.phase === "placement") return fight.spectator ? IDLE : PLACEMENT;
+  if (fight.phase === "active" && selectIsMyTurn(state)) return MOVE;
+  return IDLE;
+}
+
+function aliveFighterAt(fight: FightState, cell: number | null) {
+  if (cell === null) return undefined;
+  for (const f of fight.fighters.values()) {
+    if (f.cell === cell && !f.dead && !f.hidden) return f;
+  }
+  return undefined;
 }
 
 export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
   const { view } = deps;
 
+  // ---- Estado de la entrada de pelea ----
+  let mode: FightInputMode = IDLE;
+  /** `sessionId|fightKey` de la pelea que se está pintando (`null` sin pelea). */
+  let fightScene: string | null = null;
+  /** `sessionId|mapId`: al cambiar, la vista ya borró sus marcas (`showSession`/`map.replaced`). */
+  let mapScene: string | null = null;
+  let hoverCell: number | null = null;
+  const painted = new Map<string, readonly number[]>();
+  let cursor: WorldCursor = "default";
+  let spaceHeld = false;
+  let spaceDragged = false;
+
+  const now = (): number => deps.now?.() ?? Date.now();
+  const notify = (reason: string): void => {
+    deps.notify?.(fightReasonText(reason));
+  };
+  const report = (result: IntentResult): IntentResult => {
+    if (!result.ok) notify(result.reason);
+    return result;
+  };
+
+  const setCursor = (next: WorldCursor): void => {
+    if (next === cursor) return;
+    cursor = next;
+    view.setCursor?.(next);
+  };
+
+  /** Calcula y pinta las marcas del modo actual (solo envía las claves que cambian). */
+  const paint = (): void => {
+    const state = deps.getState();
+    const fight = state?.fight ?? null;
+    const want = new Map<HighlightKey, readonly number[]>();
+    for (const key of ALL_KEYS) want.set(key, []);
+    let nextCursor: WorldCursor = "default";
+    let pathCost: number | null = null;
+    if (state !== null && fight !== null) {
+      if (fight.phase === "placement") {
+        want.set(HIGHLIGHT_KEYS.placementTeam0, fight.placementCells[0]);
+        want.set(HIGHLIGHT_KEYS.placementTeam1, fight.placementCells[1]);
+      }
+      if (mode.kind === "move") {
+        const preview = selectMovePreview(state, hoverCell);
+        want.set(HIGHLIGHT_KEYS.moveReach, [...preview.reach.keys()]);
+        if (preview.path !== null && preview.path.length > 0) {
+          const start = selectPlayedFighter(state)?.cell;
+          const path = preview.path.filter((cell) => cell !== start);
+          want.set(HIGHLIGHT_KEYS.movePath, path);
+          pathCost = path.length;
+        }
+      } else if (mode.kind === "spell" || mode.kind === "weapon") {
+        const preview = selectSpellPreview(
+          state,
+          deps.getLang(),
+          mode.kind === "spell" ? mode.spellId : "weapon",
+          hoverCell,
+        );
+        want.set(HIGHLIGHT_KEYS.spellRange, preview.rangeCells);
+        if (deps.getFightSettings?.().advancedLos ?? true) {
+          want.set(HIGHLIGHT_KEYS.spellAllowed, preview.allowedCells);
+        }
+        want.set(HIGHLIGHT_KEYS.spellZone, preview.zoneCells);
+        nextCursor =
+          hoverCell !== null && !preview.canCast ? "forbidden" : "spell";
+      }
+    }
+    const changed: CellHighlight[] = [];
+    for (const [key, cells] of want) {
+      const before = painted.get(key) ?? [];
+      if (sameCells(before, cells)) continue;
+      const style = HIGHLIGHT_STYLES[key];
+      changed.push({ key, cells, ...style });
+      if (cells.length === 0) painted.delete(key);
+      else painted.set(key, cells);
+    }
+    if (changed.length > 0) view.setHighlights?.(changed);
+    setCursor(nextCursor);
+    if (fight !== null) deps.fightUi?.patch({ pathCost });
+  };
+
+  const setMode = (next: FightInputMode): void => {
+    mode = next;
+    deps.fightUi?.patch({ mode });
+    paint();
+  };
+
+  const sync = (): void => {
+    const state = deps.getState();
+    const fight = state?.fight ?? null;
+    const map =
+      state === null ? null : `${state.sessionId}|${state.map?.id ?? ""}`;
+    if (map !== mapScene) {
+      // Escena nueva: la vista ya no tiene marcas ni cursor de pelea.
+      mapScene = map;
+      painted.clear();
+      cursor = "default";
+      hoverCell = null;
+    }
+    if (state === null || fight === null) {
+      if (fightScene !== null) {
+        // Fin de la pelea: la vista borra sus marcas sola (`fight.model` `null`).
+        fightScene = null;
+        painted.clear();
+        cursor = "default";
+        mode = IDLE;
+        deps.fightUi?.patch({
+          sessionId: null,
+          mode,
+          hover: null,
+          pathCost: null,
+        });
+      }
+      return;
+    }
+    const scene = `${state.sessionId}|${fight.fightKey}`;
+    const base = baseMode(state) ?? IDLE;
+    if (scene !== fightScene) {
+      fightScene = scene;
+      mode = base;
+      deps.fightUi?.patch({ sessionId: state.sessionId, hover: null });
+    } else if (
+      !(
+        base.kind === "move" &&
+        (mode.kind === "spell" || mode.kind === "weapon")
+      )
+    ) {
+      mode = base;
+    }
+    deps.fightUi?.patch({ mode });
+    paint();
+  };
+
+  const inFight = (): SessionState | null => {
+    const state = deps.getState();
+    return state?.fight != null ? state : null;
+  };
+
+  // ---- Órdenes de la UI de pelea ----
+  const selectSpell = (spellId: number, self: boolean): void => {
+    const state = inFight();
+    if (state === null) return;
+    if (state.fight?.phase !== "active" || !selectIsMyTurn(state)) {
+      notify("notMyTurn");
+      return;
+    }
+    const lang = deps.getLang();
+    const entry = selectSpellBar(state, lang, now()).find(
+      (e) => e.spellId === spellId,
+    );
+    if (entry !== undefined && entry.availability !== "ok") {
+      notify(entry.availability);
+      return;
+    }
+    if (self) {
+      // Lanzar sobre uno mismo (Demonis): en la celda propia, también sujeto a V4.
+      const me = selectPlayedFighter(state);
+      if (me === null) return;
+      const cast = selectSpellCast(state, lang, spellId, me.cell);
+      if (!cast.ok) {
+        notify(cast.reason);
+        return;
+      }
+      report(deps.run({ type: "castSpell", spellId, cell: me.cell }));
+      return;
+    }
+    if (mode.kind === "spell" && mode.spellId === spellId) setMode(MOVE);
+    else setMode({ kind: "spell", spellId });
+  };
+
+  const toggleWeapon = (): void => {
+    const state = inFight();
+    if (state === null) return;
+    if (mode.kind === "weapon") {
+      setMode(MOVE);
+      return;
+    }
+    if (baseMode(state)?.kind !== "move") {
+      notify("notMyTurn");
+      return;
+    }
+    setMode({ kind: "weapon" });
+  };
+
+  const passTurn = (): void => {
+    if (inFight() === null) return;
+    report(deps.run({ type: "passTurn" }));
+  };
+
+  const offCommands = deps.fightUi?.register({
+    selectSpell,
+    toggleWeapon,
+    passTurn,
+  });
+
+  /** Clic en una celda en pelea (también sobre un actor u objeto de esa celda). */
+  const fightClick = (
+    state: SessionState,
+    cell: number | null,
+    button: number,
+  ): void => {
+    const fight = state.fight;
+    if (fight === null) return;
+    if (button === 2) {
+      if (mode.kind === "spell" || mode.kind === "weapon") setMode(MOVE);
+      return;
+    }
+    if (button !== 0 || cell === null) return;
+    const lang = deps.getLang();
+    switch (mode.kind) {
+      case "placement": {
+        const team = fight.myTeam;
+        if (team === null || !fight.placementCells[team].includes(cell)) return;
+        report(deps.run({ type: "fightPlace", cell }));
+        return;
+      }
+      case "move": {
+        if (!selectMovePreview(state, null).reach.has(cell)) return;
+        report(deps.run({ type: "fightMove", cell }));
+        return;
+      }
+      case "spell": {
+        const cast = selectSpellCast(state, lang, mode.spellId, cell);
+        if (!cast.ok) {
+          notify(cast.reason);
+          return;
+        }
+        const result = report(
+          deps.run({ type: "castSpell", spellId: mode.spellId, cell }),
+        );
+        if (result.ok) setMode(MOVE);
+        return;
+      }
+      case "weapon": {
+        if (state.pending.fight.castOpenSince !== null) {
+          notify("busy");
+          return;
+        }
+        const preview = selectSpellPreview(state, lang, "weapon", cell);
+        if (!preview.canCast) {
+          notify(preview.reason ?? "range");
+          return;
+        }
+        const result = report(deps.run({ type: "weaponAttack", cell }));
+        if (result.ok) setMode(MOVE);
+        return;
+      }
+      case "idle":
+        return;
+    }
+  };
+
+  // ---- Eventos del mundo ----
   const onCell = (e: WorldEvent): void => {
+    const fightState = inFight();
+    if (fightState !== null) {
+      fightClick(fightState, e.cellId, e.button);
+      return;
+    }
     if (e.button !== 0 || e.cellId === null) return;
     deps.run({ type: "moveTo", cell: e.cellId });
   };
@@ -70,6 +424,11 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     const cell = e.cellId;
     const state = deps.getState();
     if (cell === null || state === null) return;
+    if (state.fight != null) {
+      // En pelea los objetos son celdas: nada de menús ni habilidades.
+      fightClick(state, cell, e.button);
+      return;
+    }
     if (e.button === 1) return;
     let menu: ReturnType<typeof selectObjectMenu>;
     try {
@@ -110,6 +469,21 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
 
   const onActor = (e: WorldEvent): void => {
     if (e.actorId === undefined) return;
+    const fightState = inFight();
+    if (fightState?.fight != null) {
+      const targeting = mode.kind === "spell" || mode.kind === "weapon";
+      if (e.button === 2) {
+        if (targeting) setMode(MOVE);
+        else deps.openActorMenu?.(e.actorId, e.screen);
+        return;
+      }
+      // Con un hechizo o el arma, el clic en un luchador apunta a su celda.
+      if (e.button === 0 && targeting) {
+        const fighter = fightState.fight.fighters.get(e.actorId);
+        fightClick(fightState, fighter?.cell ?? e.cellId, 0);
+      }
+      return;
+    }
     if (e.button === 2) {
       deps.openActorMenu?.(e.actorId, e.screen);
       return;
@@ -120,15 +494,97 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     deps.run({ type: "attackGroup", groupId: actor.id });
   };
 
+  const onCellHover = (e: WorldEvent): void => {
+    if (e.cellId === hoverCell) return;
+    hoverCell = e.cellId;
+    if (inFight() !== null) paint();
+  };
+
+  const onActorHover = (e: WorldEvent): void => {
+    const state = inFight();
+    if (state?.fight == null) return;
+    const id = e.actorId;
+    const fighter = id === undefined ? undefined : state.fight.fighters.get(id);
+    deps.fightUi?.patch({
+      hover:
+        id === undefined || fighter === undefined || fighter.dead
+          ? null
+          : { actorId: id, screen: e.screen },
+    });
+  };
+
+  /** Colocación por arrastre (`docs/fight-ui.md` §2, fila `placement`). */
+  const onDragDrop = (e: WorldEvent): void => {
+    const state = inFight();
+    const fight = state?.fight ?? null;
+    if (state === null || fight === null || mode.kind !== "placement") return;
+    const team = fight.myTeam;
+    if (team === null || e.cellId === null || e.from === undefined) return;
+    const fromId =
+      e.from.actorId ?? aliveFighterAt(fight, e.from.cellId)?.id ?? null;
+    if (fromId === null) return;
+    const own =
+      fromId === selectPlayedId(state) || fromId === state.character?.id;
+    const controllable = (fight.summons?.controllable ?? []).includes(fromId);
+    if (!own && !controllable) return;
+    const targetId = e.actorId ?? aliveFighterAt(fight, e.cellId)?.id;
+    if (targetId !== undefined && targetId !== fromId) {
+      if (fight.fighters.get(targetId)?.team !== team) return;
+      report(deps.run({ type: "fightSwap", fighterId: targetId }));
+      return;
+    }
+    if (!fight.placementCells[team].includes(e.cellId)) return;
+    report(
+      deps.run(
+        own
+          ? { type: "fightPlace", cell: e.cellId }
+          : { type: "fightMoveControlled", fighterId: fromId, cell: e.cellId },
+      ),
+    );
+  };
+
   const subscriptions: Array<[WorldEventName, (e: WorldEvent) => void]> = [
     ["cellClick", onCell],
     ["objectClick", onObject],
     ["actorClick", onActor],
+    ["cellHover", onCellHover],
+    ["actorHover", onActorHover],
+    ["dragDrop", onDragDrop],
   ];
   const offs = subscriptions.map(([name, cb]) => view.on(name, cb));
 
+  const isSpace = (e: { key: string; code?: string | undefined }): boolean =>
+    e.code === "Space" || e.key === " ";
+
   return {
     keyDown(e) {
+      const state = inFight();
+      if (state !== null && state.fight?.phase === "active") {
+        if (isSpace(e)) {
+          // El `Espacio` sigue paneando (sprint 12): «Pasar turno» va al soltarlo sin arrastrar.
+          if (!spaceHeld) {
+            spaceHeld = true;
+            spaceDragged = false;
+          }
+          return false;
+        }
+        if (e.key === "Escape") {
+          if (mode.kind !== "spell" && mode.kind !== "weapon") return false;
+          setMode(MOVE);
+          return true;
+        }
+        if (e.key === "F1") {
+          passTurn();
+          return true;
+        }
+        const modified = e.ctrlKey || e.altKey || e.metaKey || e.shiftKey;
+        if (!modified && /^[0-9]$/.test(e.key)) {
+          const position = e.key === "0" ? 10 : Number(e.key);
+          const spellId = state.spells.shortcuts.get(position);
+          if (spellId !== undefined) selectSpell(spellId, false);
+          return true;
+        }
+      }
       if (e.key.toLowerCase() !== "a") return false;
       if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return false;
       const result = deps.run({ type: "showTriggers" });
@@ -137,8 +593,22 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       }
       return true;
     },
+    keyUp(e) {
+      if (!isSpace(e) || !spaceHeld) return false;
+      spaceHeld = false;
+      if (spaceDragged || inFight()?.fight?.phase !== "active") return false;
+      passTurn();
+      return true;
+    },
+    pointerDown() {
+      if (spaceHeld) spaceDragged = true;
+    },
+    sync,
+    mode: () => mode,
+    highlights: () => painted,
     dispose() {
       for (const off of offs) off();
+      offCommands?.();
     },
   };
 }

@@ -1,0 +1,138 @@
+/* Ficha del luchador de la maqueta v10 (`.cb-card`). */
+.card {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: calc(230 * var(--u));
+  padding: calc(10 * var(--u)) var(--space-3);
+  font-size: var(--fs-s);
+  color: var(--c-text);
+  background: var(--c-parch-50-92);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-popover);
+  pointer-events: none;
+  --team: var(--c-wood-600);
+}
+
+.card[data-team="0"] {
+  --team: var(--c-team-0);
+}
+
+.card[data-team="1"] {
+  --team: var(--c-team-1);
+}
+
+.name {
+  font-size: var(--fs-m);
+  color: var(--c-wood-600);
+}
+
+.level {
+  color: var(--c-text-muted);
+}
+
+.bar {
+  height: calc(9 * var(--u));
+  margin: calc(5 * var(--u)) 0;
+  overflow: hidden;
+  background: var(--c-parch-300);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-pill);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--team);
+}
+
+.kv {
+  display: flex;
+  gap: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.resists {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: calc(3 * var(--u));
+  margin: calc(6 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resist {
+  padding: var(--bw-2) 0;
+  font-size: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  text-align: center;
+  background: var(--c-parch-200);
+  border-radius: calc(4 * var(--u));
+}
+
+/* D §3.18, como Demonis: resistencia positiva en rojo, negativa en verde. */
+.resist[data-sign="positive"] {
+  color: var(--c-danger);
+}
+
+.resist[data-sign="negative"] {
+  color: var(--c-ok-strong);
+}
+
+.dot {
+  display: block;
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  margin: 0 auto var(--bw-1);
+  border-radius: 50%;
+}
+
+.dot[data-tone="neutral"] {
+  background: var(--c-elem-neutral);
+}
+
+.dot[data-tone="earth"] {
+  background: var(--c-elem-earth);
+}
+
+.dot[data-tone="fire"] {
+  background: var(--c-hp-ring);
+}
+
+.dot[data-tone="water"] {
+  background: var(--c-info);
+}
+
+.dot[data-tone="air"] {
+  background: var(--c-ok);
+}
+
+.states {
+  margin: calc(6 * var(--u)) 0 0;
+  font-size: var(--fs-xs);
+  font-style: italic;
+  color: var(--c-wood-600);
+}
+
+.effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: calc(6 * var(--u));
+}
+
+.effect {
+  padding: var(--bw-2) calc(7 * var(--u));
+  font-size: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  background: var(--c-danger);
+  border-radius: var(--radius-pill);
+}
+
+.effect[data-positive] {
+  background: var(--c-ok-strong);
+}

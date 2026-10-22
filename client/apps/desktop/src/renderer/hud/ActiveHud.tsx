@@ -16,6 +16,7 @@ import {
   selectMapInfo,
   selectMinimap,
   selectQuickBar,
+  selectSpellBar,
   selectXpProgress,
 } from "@dc/game-core";
 import {
@@ -31,11 +32,15 @@ import {
   type ReactElement,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 
+import { fightCommands, useFightUi } from "../fight/fightUi";
 import { setChatSettings, useChatSettings } from "./chatSettings";
+import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
+import { useFightSettings } from "./fightSettings";
 import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellName } from "./langLookup";
 
@@ -99,8 +104,16 @@ export function ActiveHudLeft({
   const send = useActiveSessionDo();
   const { generalWarned, showTime } = useChatSettings();
   useHudEscape();
+  // Sprint 18: los mensajes de pelea viven en el registro de la app y se mezclan por `at`.
+  useEffect(() => {
+    if (state !== null) recordFightLog(state, lang);
+  }, [state, lang]);
+  const fightLines = useFightLog(state?.sessionId ?? null);
   // `selectChatLines` memoiza cada línea resuelta: solo se rehace la lista.
-  const lines = state === null ? [] : selectChatLines(state, lang);
+  const lines =
+    state === null
+      ? []
+      : mergeChatLines(selectChatLines(state, lang), fightLines);
   const itemType = useCallback(
     (templateId: number) => itemTypeName(lang, templateId),
     [lang],
@@ -175,6 +188,19 @@ export function ActiveBanner({
   );
   const flag = useMapFlag(sessionId);
   const clock = useTick(state?.stats?.regen?.msPerHp ?? null, now);
+  // Sprint 18: barra de hechizos de la entidad jugada y coste en PM del camino bajo el ratón.
+  const { selfCastKey } = useFightSettings();
+  const fightUi = useFightUi();
+  const fightBar = useMemo(() => {
+    if (state?.fight == null) return null;
+    return new Map(
+      selectSpellBar(state, lang, now()).map((e) => [e.spellId, e]),
+    );
+  }, [state, lang, now]);
+  const availability = useCallback<NonNullable<QuickBarProps["availability"]>>(
+    (spellId) => fightBar?.get(spellId),
+    [fightBar],
+  );
 
   // La brújula del servidor (`IC`) comparte la bandera del minimapa con los enlaces del chat: la
   // última en llegar gana. Solo reacciona a cambios, no al montar sin brújula.
@@ -208,6 +234,7 @@ export function ActiveBanner({
   );
 
   if (state === null) return null;
+  const fighting = state.fight != null;
   const stats = state.stats;
   const cells = selectMinimap(
     state,
@@ -230,18 +257,38 @@ export function ActiveBanner({
               progress: selectXpProgress(state),
             }
       }
-      fighting={state.fight != null}
+      fighting={fighting}
+      mpCost={
+        fighting && fightUi.sessionId === state.sessionId
+          ? fightUi.pathCost
+          : null
+      }
       minimap={{ cells }}
       menu={{ availablePanels: [], onOpenPanel: () => {} }}
       quickBar={{
         tab,
         page,
-        slots: selectQuickBar(state, tab, page),
+        slots: selectQuickBar(state, fighting ? "spells" : tab, page),
         onTabChange: (next) => patchBar({ tab: next }),
         onPageChange: (next) => patchBar({ page: next }),
         onIntent: send,
         spellInfo,
         itemInfo,
+        ...(fighting
+          ? {
+              mode: "fight" as const,
+              availability,
+              controlledName:
+                state.fight?.controlledId == null
+                  ? null
+                  : (state.fight.controlledInfo?.name ?? null),
+              selfCastKey,
+              onSpellActivate: (spellId: number) =>
+                fightCommands.selectSpell(spellId, false),
+              onSpellSelfCast: (spellId: number) =>
+                fightCommands.selectSpell(spellId, true),
+            }
+          : {}),
       }}
     />
   );

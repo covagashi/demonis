@@ -27,6 +27,16 @@
   pointer-events: auto;
 }
 
+/* UI de pelea (sprint 18): cubre el mundo; solo sus piezas reciben el ratón. */
+.fight {
+  position: absolute;
+  inset: 0;
+}
+
+.overlay > .fight > * {
+  pointer-events: none;
+}
+
 /* Cubre el mundo entero: el chat y la zona se posicionan solos (sprint 16). */
 .left {
   position: absolute;

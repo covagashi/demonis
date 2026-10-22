@@ -5,6 +5,7 @@ import "./app.css";
 import { createSession, systemClock } from "@dc/game-core";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { ActiveFightHud } from "./fight/ActiveFightHud";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
 import { hydrateChatSettings } from "./hud/chatSettings";
 import { hydrateFightSettings } from "./hud/fightSettings";
@@ -12,6 +13,7 @@ import { createElectronTransport } from "./net/electronTransport";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import {
   ACTOR_LANG_FAMILIES,
+  FIGHT_LANG_FAMILIES,
   HUD_LANG_FAMILIES,
   loadLang,
   PREGAME_LANG_FAMILIES,
@@ -39,6 +41,7 @@ async function start(): Promise<void> {
     ...ACTOR_LANG_FAMILIES,
     ...PREGAME_LANG_FAMILIES,
     ...HUD_LANG_FAMILIES,
+    ...FIGHT_LANG_FAMILIES,
   ]);
   const transport = createElectronTransport();
 
@@ -61,20 +64,30 @@ async function start(): Promise<void> {
   void hydrateFightSettings(window.dc?.store);
 
   const showPerf = import.meta.env.DEV || boot.perf;
+  // Un único reloj de sesión para el mundo, el banner y la pelea (misma identidad).
+  const sessionNow = worldNow(boot);
   createRoot(root).render(
     <StrictMode>
       <AppShell
         source={registry}
         services={services}
         hudLeft={<ActiveHudLeft lang={lang} />}
-        hudBottom={<ActiveBanner lang={lang} now={worldNow(boot)} />}
+        hudBottom={<ActiveBanner lang={lang} now={sessionNow} />}
+        hudFight={
+          <ActiveFightHud
+            lang={lang}
+            assetsBaseUrl={assetsBaseUrl}
+            now={sessionNow}
+          />
+        }
         world={
           <ActiveWorld
             assetsBaseUrl={assetsBaseUrl}
             lang={lang}
             showPerf={showPerf}
-            now={worldNow(boot)}
+            now={sessionNow}
             animate={(boot.clock ?? null) === null}
+            testHooks={boot.test === true}
           />
         }
         perf={showPerf ? <PerfBadge stats={null} /> : undefined}

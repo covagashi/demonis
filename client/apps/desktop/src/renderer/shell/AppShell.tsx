@@ -20,6 +20,8 @@ export interface AppShellProps {
   hudLeft?: ReactNode;
   /** Banner inferior (sprint 16). */
   hudBottom?: ReactNode;
+  /** UI de pelea sobre el mundo (sprint 18). */
+  hudFight?: ReactNode;
   /** Escala fija (tests y capturas); sin ella se calcula con la ventana. */
   fixedScale?: boolean;
   /** Contador de rendimiento de las pantallas previas al juego (`DC_PERF=1`). */
@@ -36,6 +38,7 @@ export function AppShell({
   world,
   hudLeft,
   hudBottom,
+  hudFight,
   fixedScale = false,
   perf,
 }: AppShellProps): ReactElement {
@@ -54,6 +57,7 @@ export function AppShell({
                   world={world}
                   hudLeft={hudLeft}
                   hudBottom={hudBottom}
+                  hudFight={hudFight}
                   perf={perf}
                 />
               </div>

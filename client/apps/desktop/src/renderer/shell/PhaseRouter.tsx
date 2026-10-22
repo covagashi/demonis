@@ -51,6 +51,8 @@ export interface PhaseRouterProps {
   hudLeft?: ReactNode;
   /** Banner inferior (`ActiveBanner`, sprint 16). */
   hudBottom?: ReactNode;
+  /** UI de pelea sobre el mundo (`ActiveFightHud`, sprint 18). */
+  hudFight?: ReactNode;
   /**
    * Contador de rendimiento fuera del juego (`DC_PERF=1`): `world-perf` mide con él los fps de la
    * app vacía. En el juego lo pinta el propio `WorldHost`.
@@ -63,6 +65,7 @@ export function PhaseRouter({
   world,
   hudLeft,
   hudBottom,
+  hudFight,
   perf,
 }: PhaseRouterProps): ReactElement {
   const screen = useActiveSession(screenFor);
@@ -76,7 +79,12 @@ export function PhaseRouter({
       {screen === "characters" && <CharacterSelectScreen />}
       {screen === "loading" && <LoadingScreen />}
       {screen === "game" && (
-        <GameLayout world={world} hudLeft={hudLeft} hudBottom={hudBottom} />
+        <GameLayout
+          world={world}
+          hudLeft={hudLeft}
+          hudBottom={hudBottom}
+          hudFight={hudFight}
+        />
       )}
       {screen !== "game" && perf}
     </div>

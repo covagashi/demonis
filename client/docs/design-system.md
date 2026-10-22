@@ -96,6 +96,13 @@ Sprint 16 añade los 15 colores de canal del chat `--c-chat-*` (valores de `dofu
 `--c-badge-ap-stroke`, `--c-badge-mp-stroke`, `--c-accent-glow` y las translúcidas `--c-line-soft`,
 `--c-wood-600-20`, `--c-wood-950-80`, `--c-parch-50-55`, `--c-parch-50-92` (maqueta v8) y, en T5, `--c-parch-50-62`, `--c-wood-600-33` y `--c-light-80` (fondo, borde y halo del chat).
 
+Sprint 18 (T5, UI de combate, maqueta v10) añade `--c-team-0` (`#E82C0C`) y `--c-team-1` (`#0C46E8`),
+los `TEAMS_COLOR_LIFE_BAR` de `dofus/Constants.as` para el borde y la vida de la línea de turnos y la
+ficha del luchador; `--c-elem-neutral` (`#8A8478`) y `--c-elem-earth` (`#8B5A2B`), puntos de
+resistencia neutra y tierra de la ficha (fuego, agua y aire reutilizan `--c-hp-ring`, `--c-info` y
+`--c-ok`); `--c-light-20` (borde de los botones de opciones y del reloj) y `--c-wood-950-70` (fondo de
+la línea de turnos), los dos de la maqueta v10.
+
 ### Medidas, tipografía, capas y tiempos
 
 | Grupo | Tokens | Valores (unidades lógicas) |

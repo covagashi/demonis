@@ -34,10 +34,21 @@ import {
   useState,
 } from "react";
 
+import {
+  patchFightUi,
+  registerFightCommands,
+  resetFightUi,
+} from "../fight/fightUi";
+import { pushFightNotice } from "../hud/fightLog";
 import { useFightSettings } from "../hud/fightSettings";
 import "./world.css";
 import { PerfBadge } from "./PerfBadge";
-import { attachWorldInput, type WorldMenuRequest } from "./WorldInput";
+import { createTestHook } from "./testHook";
+import {
+  attachWorldInput,
+  type WorldInputHandle,
+  type WorldMenuRequest,
+} from "./WorldInput";
 import { WorldOverlay } from "./WorldOverlay";
 import { type PopupEntry, WorldPopupMenu } from "./WorldPopupMenu";
 import { worldStatus } from "./worldStatus";
@@ -69,6 +80,8 @@ export interface WorldHostProps {
   createLibrary?: (baseUrl: string) => TileLibrary;
   /** Biblioteca de sprites (una por ventana, sprint 13); `null` = sin actores. */
   createSprites?: ((baseUrl: string) => SpriteLibrary) | null;
+  /** Sprint 18: expone `window.__dcTest` (solo con `NODE_ENV=test`, e2e de T7). */
+  testHooks?: boolean;
 }
 
 interface MenuState {
@@ -118,6 +131,7 @@ export function WorldHost({
   createLibrary = createTileLibrary,
   createSprites = createSpriteLibrary,
   lang = EMPTY_LANG,
+  testHooks = false,
 }: WorldHostProps): ReactElement {
   const canvasRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<WorldView | null>(null);
@@ -128,15 +142,33 @@ export function WorldHost({
   const generation = useRef(0);
   const hostRef = useRef<HTMLDivElement>(null);
   const [menu, setMenu] = useState<MenuState | null>(null);
+  const input = useRef<WorldInputHandle | null>(null);
+  // Sprint 18: el modo Criaturas y el lang completo (comandos de efectos) entran en el modelo; la
+  // entrada de pelea lee `advancedLos`.
+  const fightSettings = useFightSettings();
+  const { creatures } = fightSettings;
   // La lógica de clics lee siempre el estado, el lang y la salida más recientes.
-  const live = useRef({ state, lang, onIntent, onActorMenu });
-  live.current = { state, lang, onIntent, onActorMenu };
+  const clock = now ?? Date.now;
+  const live = useRef({
+    state,
+    lang,
+    onIntent,
+    onActorMenu,
+    fightSettings,
+    now: clock,
+  });
+  live.current = {
+    state,
+    lang,
+    onIntent,
+    onActorMenu,
+    fightSettings,
+    now: clock,
+  };
   const closeMenu = useCallback(() => setMenu(null), []);
 
   // Un `ActorLang` por lang: la memoización de los selectores de actores va por su identidad.
   const actorLang = useMemo(() => createActorLang(lang), [lang]);
-  // Sprint 18: el modo Criaturas y el lang completo (comandos de efectos) entran en el modelo.
-  const { creatures } = useFightSettings();
   const model = useMemo(
     () =>
       state === null
@@ -212,13 +244,22 @@ export function WorldHost({
     }
   }, [view, model]);
 
-  // Clics del mundo a intenciones (sprint 14) y tecla `A`.
+  // Clics del mundo a intenciones (sprint 14), tecla `A` y modos de pelea (sprint 18).
   useEffect(() => {
     if (view === null) return;
     const handle = attachWorldInput({
       view,
       getState: () => live.current.state,
       getLang: () => live.current.lang,
+      getFightSettings: () => live.current.fightSettings,
+      now: () => live.current.now(),
+      notify: (text) => {
+        const sessionId = live.current.state?.sessionId;
+        if (sessionId !== undefined) {
+          pushFightNotice(sessionId, text, live.current.now());
+        }
+      },
+      fightUi: { patch: patchFightUi, register: registerFightCommands },
       run: (intent) =>
         live.current.onIntent?.(intent) ?? { ok: false, reason: "phase" },
       openActorMenu: (actorId, screen) => {
@@ -255,12 +296,49 @@ export function WorldHost({
       if (isEditable(e.target)) return;
       if (handle.keyDown(e)) e.preventDefault();
     };
+    const onKeyUp = (e: KeyboardEvent): void => {
+      if (isEditable(e.target)) return;
+      if (handle.keyUp(e)) e.preventDefault();
+    };
+    const onPointerDown = (): void => handle.pointerDown();
     window.addEventListener("keydown", onKey);
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("pointerdown", onPointerDown, true);
+    input.current = handle;
+    handle.sync();
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("pointerdown", onPointerDown, true);
+      if (input.current === handle) input.current = null;
       handle.dispose();
+      resetFightUi();
     };
   }, [view]);
+
+  // Sprint 18: el modo de pelea y las marcas salen del estado inmediato (también tras cambiar de
+  // héroe, V2). Va después del efecto que aplica el modelo a la vista: `showSession` borra las marcas.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `state`, `model` y los ajustes son los disparadores
+  useEffect(() => {
+    input.current?.sync();
+  }, [view, state, model, fightSettings.advancedLos]);
+
+  // Gancho de pruebas (solo `NODE_ENV=test`, sprint 18): cámara, `cellToScreen` y marcas vigentes.
+  useEffect(() => {
+    if (!testHooks || view === null) return;
+    const hook = createTestHook({
+      view,
+      canvas: () => canvasRef.current,
+      getState: () => live.current.state,
+      highlights: () => input.current?.highlights() ?? new Map(),
+      mode: () => input.current?.mode() ?? { kind: "idle" },
+    });
+    (window as unknown as { __dcTest?: unknown }).__dcTest = hook;
+    return () => {
+      const w = window as unknown as { __dcTest?: unknown };
+      if (w.__dcTest === hook) delete w.__dcTest;
+    };
+  }, [testHooks, view]);
 
   // El menú se cierra con el cambio de mapa o de sesión.
   const mapId = model.map?.mapId ?? null;

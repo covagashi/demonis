@@ -45,6 +45,8 @@ export interface RendererQueryInput {
    * (`DC_TEST_CLOCK`, sprint 14): el movimiento se dibuja en el instante que fije la página.
    */
   clock?: number | null;
+  /** `NODE_ENV=test` (sprint 18): la página expone `window.__dcTest` para los e2e. */
+  test?: boolean;
 }
 
 /** `DC_TEST_CLOCK` como entero positivo, o `null`. */
@@ -71,6 +73,7 @@ export function rendererQuery(input: RendererQueryInput): string {
     }
   }
   if (input.perf) params.set("perf", "1");
+  if (input.test === true) params.set("test", "1");
   if (
     input.clock !== undefined &&
     input.clock !== null &&

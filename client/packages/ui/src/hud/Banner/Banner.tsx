@@ -24,6 +24,11 @@ export interface BannerProps {
   /** Experiencia del bloque 0 de `As` (para el tooltip) y `selectXpProgress` en [0, 1]. */
   xp: { current: number; max: number; progress: number } | null;
   fighting: boolean;
+  /**
+   * Sprint 18 (T5): PM que costaría el camino bajo el ratón en pelea; se pinta en naranja junto a
+   * la insignia de PM. `null` o ausente = nada.
+   */
+  mpCost?: number | null;
   minimap: Omit<MinimapProps, "sessionId">;
   menu: MenuButtonsProps;
   quickBar: Omit<QuickBarProps, "sessionId">;
@@ -96,6 +101,7 @@ export function Banner({
   apMp,
   xp,
   fighting,
+  mpCost = null,
   minimap,
   menu,
   quickBar,
@@ -178,6 +184,15 @@ export function Banner({
           >
             <BootIcon />
             <b className={styles.badgeValue}>{apMp?.mp ?? 0}</b>
+            {fighting && mpCost !== null && mpCost > 0 && (
+              <span
+                className={styles.mpCost}
+                data-part="mp-cost"
+                title={t("hud.apmp.mpCost", { mp: mpCost })}
+              >
+                -{mpCost}
+              </span>
+            )}
           </div>
         </Tooltip>
       </div>

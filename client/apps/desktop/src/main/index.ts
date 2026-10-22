@@ -192,6 +192,7 @@ function createWindow(): void {
       replay: args.replayInteractive ? null : replayInfo(records),
       perf: process.env.DC_PERF === "1",
       clock: parseTestClock(process.env.DC_TEST_CLOCK),
+      test: process.env.NODE_ENV === "test",
     });
     backend = createReplayTransport(records, {
       clock: systemClock,
@@ -200,7 +201,11 @@ function createWindow(): void {
     });
     policy = createOpenPolicy();
   } else {
-    query = rendererQuery({ replay: null, perf: process.env.DC_PERF === "1" });
+    query = rendererQuery({
+      replay: null,
+      perf: process.env.DC_PERF === "1",
+      test: process.env.NODE_ENV === "test",
+    });
     backend = createNodeTcpTransport();
     policy = createEndpointPolicy({
       loginEndpoints: args.loginEndpoints,
