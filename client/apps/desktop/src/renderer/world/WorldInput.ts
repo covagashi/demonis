@@ -8,8 +8,8 @@
  * - `objectClick`: `selectObjectMenu` decide entre menú de habilidades, habilidad directa
  *   (`Mayús` o clic derecho) o un clic en la celda (`moveTo`). Puertas, cofres y cercados
  *   (`later`) se atienden en el sprint 24.
- * - `actorClick` botón 0 sobre un grupo de monstruos ataca; el resto de actores no hace nada aquí
- *   (sprints 16 y 22).
+ * - `actorClick` botón 0 sobre un grupo de monstruos ataca; el resto de actores no hace nada con el
+ *   izquierdo. El botón derecho abre el menú contextual del actor (sprint 16, `openActorMenu`).
  * - Tecla `A`: celdas de salida y destello.
  */
 
@@ -41,6 +41,8 @@ export interface WorldInputDeps {
   /** `session.do`. */
   run(intent: Intent): IntentResult;
   openMenu(menu: WorldMenuRequest): void;
+  /** Clic derecho sobre un actor (sprint 16): `screen` en px relativos al lienzo. */
+  openActorMenu?(actorId: number, screen: { x: number; y: number }): void;
   /** Aviso de un fallo del selector (estado «error» del menú: no se abre y se registra). */
   warn(message: string): void;
 }
@@ -107,7 +109,12 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
   };
 
   const onActor = (e: WorldEvent): void => {
-    if (e.button !== 0 || e.actorId === undefined) return;
+    if (e.actorId === undefined) return;
+    if (e.button === 2) {
+      deps.openActorMenu?.(e.actorId, e.screen);
+      return;
+    }
+    if (e.button !== 0) return;
     const actor = deps.getState()?.actors.get(e.actorId);
     if (actor?.kind !== "monsterGroup") return;
     deps.run({ type: "attackGroup", groupId: actor.id });

@@ -274,6 +274,10 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   pero es otro diseño (pergamino, Base UI, motivo bajo la entrada en lugar de en `title`, sin cierre por
   cambio de mapa ni teclas del mundo), así que no se usa todavía. Se migra en el sprint 16 y se borran
   `WorldPopupMenu*`, `--c-wpm-*` y `--shadow-wpm` de `tokens.css`.
+  **Sprint 16 T6: no migrado.** El menú de actores del sprint 16 ya usa `ContextMenu.openAt`, pero el de
+  objetos interactivos sigue con `WorldPopupMenu`: migrarlo cambia las capturas aprobadas de
+  `move-menu-zaap` y `move-menu-disabled` (sprint 14) y el motivo pasa de `title` a texto bajo la entrada.
+  Se hace al regrabar esas capturas (pendiente de decisión del orquestador).
 - **Sprint 14 T5: reloj de capturas del movimiento.** `DC_TEST_CLOCK` (main) y `window.__dcWorldAdvance`
   (renderer) congelan el reloj de la sesión en modo réplica para las capturas de `visual/move.spec.ts`.
   Si algún día hay un reloj falso inyectable en el renderer (Héroes, sprint 19), sustituirlo.
@@ -313,3 +317,18 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - **Filtros del chat.** La tabla grupo a letras (`hud/Chat/groups.ts`) es la inferida del sprint; ver «Sprint 16, T1». El grupo privado envía `cC` para `p`, `$` y `#`.
 - **Capturas del chat sobre el mundo.** Las historias usan un fondo liso, no `mundo.webp`: el desenfoque y la transparencia sobre el mapa real se verán en la captura de `apps/desktop` (T6).
 
+- **Sprint 16 T6: iconos de la barra de accesos rápidos.** `ActiveBanner` pasa `icon: null` a `QuickBar` (se ven
+  las iniciales del hechizo y del objeto): `assets-out/` no exporta iconos de hechizo (solo `spellicons/up` y
+  `back`) y los de objeto van en atlas `items/<grupo>-64.webp` sin cargador en `@dc/ui`. Hace falta una pieza
+  de `@dc/assets-runtime` que resuelva icono de hechizo y de objeto a URL o recorte de atlas (sprints 21 y 18).
+- **Sprint 16 T6: captura de pelea sobre el mundo real.** `hud.spec.ts` no tiene captura en combate: el reducer
+  no puebla `state.fight` hasta el sprint 18, así que el modo réplica no puede simularla. El estado del banner
+  en pelea queda cubierto por el catálogo de `@dc/ui`; en el sprint 18 se añade a `hud.spec.ts` con un
+  escenario con `GJK`, `GTS` y `GTM`.
+- **Sprint 16 T6: `ITEM` deja un pan en el inventario de `dctest1`.** El e2e `sprint16` y
+  `record-hud-scenario.ts` crean un pan de Amakna con la consola de MJ (`ITEM 468 1 <nombre>`; el servidor lo
+  apila con el anterior). Sin comando de borrado y sin intención de `OD` (sprint 21), no se retira; no afecta a
+  otros tests. Retirarlo cuando exista la intención de borrar objetos.
+- **Sprint 16 T6: el reducer aún no guarda el inventario.** El e2e lee el pan de `OAKO` y `OQ` del log porque
+  `state.inventory.items` sigue vacío hasta el sprint 21; `ActiveBanner` ya suma las cantidades de ese mapa
+  para el tooltip de los accesos de objeto.

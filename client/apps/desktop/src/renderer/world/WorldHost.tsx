@@ -52,6 +52,11 @@ export interface WorldHostProps {
   showPerf?: boolean;
   /** `session.do` de la sesión activa (sprint 14): clics, menú de objetos y tecla `A`. */
   onIntent?: (intent: Intent) => IntentResult;
+  /**
+   * Clic derecho sobre un actor (sprint 16): `x` e `y` en px de ventana, para
+   * `ContextMenu.openAt`. Sin él, el botón derecho no hace nada.
+   */
+  onActorMenu?: (actorId: number, x: number, y: number) => void;
   /** Reloj de la sesión (`Clock.now`): dónde dibujar a un actor en movimiento. */
   now?: () => number;
   /** `false` congela las animaciones (capturas deterministas). */
@@ -101,6 +106,7 @@ export function WorldHost({
   assetsBaseUrl,
   onRetry,
   onIntent,
+  onActorMenu,
   now,
   animate = true,
   showPerf = false,
@@ -119,8 +125,8 @@ export function WorldHost({
   const hostRef = useRef<HTMLDivElement>(null);
   const [menu, setMenu] = useState<MenuState | null>(null);
   // La lógica de clics lee siempre el estado, el lang y la salida más recientes.
-  const live = useRef({ state, lang, onIntent });
-  live.current = { state, lang, onIntent };
+  const live = useRef({ state, lang, onIntent, onActorMenu });
+  live.current = { state, lang, onIntent, onActorMenu };
   const closeMenu = useCallback(() => setMenu(null), []);
 
   // Un `ActorLang` por lang: la memoización de los selectores de actores va por su identidad.
@@ -203,6 +209,14 @@ export function WorldHost({
       getLang: () => live.current.lang,
       run: (intent) =>
         live.current.onIntent?.(intent) ?? { ok: false, reason: "phase" },
+      openActorMenu: (actorId, screen) => {
+        const rect = hostRef.current?.getBoundingClientRect();
+        live.current.onActorMenu?.(
+          actorId,
+          (rect?.left ?? 0) + screen.x,
+          (rect?.top ?? 0) + screen.y,
+        );
+      },
       openMenu: (request) => {
         const rect = hostRef.current?.getBoundingClientRect();
         setMenu({

@@ -7,6 +7,7 @@ import {
   cleanTempDirs,
   expectMapDrawn,
   expectStatus,
+  hideHud,
   meanLuma,
   repoRoot,
   reportShot,
@@ -43,6 +44,7 @@ test("world-host: loading state while the map is not decoded", async () => {
     ]);
     const { page } = launched;
     await expectStatus(page, "loading");
+    await hideHud(page);
     await expect(
       page.getByRole("status", { name: "Cargando el mapa" }),
     ).toBeVisible();
@@ -64,6 +66,7 @@ test("world-host: error state offers Reintentar", async () => {
     ]);
     const { page } = launched;
     await expectStatus(page, "error");
+    await hideHud(page);
     await expect(
       page.getByText("No se pudo cargar el mapa 7411"),
     ).toBeVisible();
@@ -95,6 +98,7 @@ test("world-host: replay of map 7411 draws the map and highlights the zaap", asy
       if (m.type() === "error" || m.type() === "warning") errors.push(m.text());
     });
     await expectMapDrawn(page);
+    await hideHud(page);
     // StrictMode monta dos veces: solo puede haber una aplicación Pixi.
     await expect(page.locator("canvas")).toHaveCount(1);
     await reportShot(page, "t7-replay-7411");

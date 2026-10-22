@@ -5,11 +5,12 @@ import "./app.css";
 import { createSession, systemClock } from "@dc/game-core";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
+import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
 import { createElectronTransport } from "./net/electronTransport";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import {
   ACTOR_LANG_FAMILIES,
+  HUD_LANG_FAMILIES,
   loadLang,
   PREGAME_LANG_FAMILIES,
 } from "./session/lang";
@@ -35,6 +36,7 @@ async function start(): Promise<void> {
   const lang = await loadLang(assetsBaseUrl, undefined, [
     ...ACTOR_LANG_FAMILIES,
     ...PREGAME_LANG_FAMILIES,
+    ...HUD_LANG_FAMILIES,
   ]);
   const transport = createElectronTransport();
 
@@ -59,6 +61,8 @@ async function start(): Promise<void> {
       <AppShell
         source={registry}
         services={services}
+        hudLeft={<ActiveHudLeft lang={lang} />}
+        hudBottom={<ActiveBanner lang={lang} now={worldNow(boot)} />}
         world={
           <ActiveWorld
             assetsBaseUrl={assetsBaseUrl}

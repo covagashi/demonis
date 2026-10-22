@@ -13,7 +13,12 @@ import { join, resolve } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { closeApp, type Launched, launchApp } from "../harness";
-import { cellPoint, expectMapDrawn, requireAssets } from "../worldHarness";
+import {
+  cellPoint,
+  expectMapDrawn,
+  hideHud,
+  requireAssets,
+} from "../worldHarness";
 
 const scenarios = resolve(
   import.meta.dirname,
@@ -53,6 +58,7 @@ async function open(scenario: string): Promise<Launched> {
   }).toPass({ timeout: 10000 });
   await launched.page.emulateMedia({ reducedMotion: "reduce" });
   await expectMapDrawn(launched.page);
+  await hideHud(launched.page);
   await launched.page.evaluate(() => document.fonts.ready);
   return launched;
 }

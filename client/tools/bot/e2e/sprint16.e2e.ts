@@ -6,7 +6,9 @@
  * ejecuta. Sin `DC_RECORD_GOLDEN=1` solo comprueba lo que llega; con él escribe los goldens (líneas
  * `in` y `out` de `dctest1` = `h1` y `dctest2` = `h2`, formato C9 anonimizado).
  *
- * El e2e completo del sprint (T6) amplía este fichero; aquí solo va lo que graba y pasa.
+ * T6 añade el bloque `sprint16 chat between two characters`: el mensaje general sin objeto y
+ * el privado con un objeto enlazado (en general el servidor descarta los datos de objeto,
+ * `docs/server-issues.md`, `GameClient.java:2289`) y el privado sin objeto con `T` y `F`.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -27,6 +29,7 @@ import { resetCharacter } from "../src/flows/resetCharacter";
 import { type BotHarness, createBotHarness } from "../src/harness";
 import type { LogEntry } from "../src/recordingTransport";
 import { type BotSession, createBotSession } from "../src/session";
+import { waitForLine } from "../src/waitFor";
 
 const GOLDEN = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -365,5 +368,97 @@ describe("sprint16 chat goldens", () => {
       return p.kind === "malformed" ? [`${p.error}: ${e.line}`] : [];
     });
     expect(bad).toEqual([]);
+  });
+});
+
+describe("sprint16 chat between two characters", () => {
+  it("sprint16: general message reaches the other and a linked item travels by whisper", async () => {
+    await pause(700);
+    // Un pan de Amakna en el inventario de quien habla (`ITEM <plantilla> <cantidad> <nombre>`).
+    // El reducer aún no guarda el inventario (sprint 21): se lee del paquete `OAKO` (objeto nuevo,
+    // plantilla en hexadecimal) o `OQ` (el servidor lo apila con el que ya había).
+    const BREAD = 468;
+    const added = harness.log.mark();
+    await admin(gm, `ITEM ${BREAD} 1 ${gmName}`, { quietMs: 300 });
+    const inventoryLine = await waitForLine(harness.log, gm.id, /^(OAKO|OQ)/, {
+      since: added,
+      timeoutMs: 5_000,
+    });
+    let effects = "";
+    if (inventoryLine.startsWith("OAKO")) {
+      const [, template, , , fx] = inventoryLine.slice(4).split("~");
+      expect(Number.parseInt(template ?? "", 16)).toBe(BREAD);
+      effects = (fx ?? "").replace(/;$/, "");
+    }
+
+    // General sin objeto: lo oye el otro del mapa.
+    const general = harness.log.mark();
+    expect(gm.do({ type: "say", channel: "*", text: "hola a todos" }).ok).toBe(
+      true,
+    );
+    const heard = await other.waitForPacket(
+      isChat("chat.message", { senderName: gmName }),
+      { since: general, timeoutMs: 5_000 },
+    );
+    expect(heard).toMatchObject({
+      channel: "",
+      senderName: gmName,
+      text: "hola a todos",
+    });
+
+    // Por privado, con el pan enlazado: llega el índice `°0` y los datos con el id de plantilla.
+    await pause(700);
+    const whisper = harness.log.mark();
+    const sent = gm.do({
+      type: "say",
+      channel: otherName,
+      text: "hola [Pan]",
+      items: [
+        {
+          templateId: BREAD,
+          name: "Pan",
+          ...(effects === "" ? {} : { effects }),
+        },
+      ],
+    });
+    expect(sent.ok).toBe(true);
+    const received = (await other.waitForPacket(
+      isChat("chat.message", { channel: "F", senderName: gmName }),
+      { since: whisper, timeoutMs: 5_000 },
+    )) as { text: string; itemsData: string; senderName: string };
+    expect(received.senderName).toBe(gmName);
+    expect(received.text).toBe("hola °0");
+    expect(received.itemsData.startsWith(`${BREAD}!`)).toBe(true);
+    // El estado del receptor ya trae el objeto resuelto en la línea.
+    const line = other.state.chat.lines.at(-1);
+    expect(line?.kind).toBe("whisperFrom");
+    expect(line?.itemsData?.startsWith(`${BREAD}!`)).toBe(true);
+  });
+
+  it("sprint16: whisper without item uses T on the sender and F on the receiver", async () => {
+    await pause(700);
+    const mark = harness.log.mark();
+    expect(
+      gm.do({ type: "say", channel: otherName, text: "sin objeto" }).ok,
+    ).toBe(true);
+    const received = await other.waitForPacket(
+      isChat("chat.message", { channel: "F" }),
+      { since: mark, timeoutMs: 5_000 },
+    );
+    expect(received).toMatchObject({
+      senderName: gmName,
+      text: "sin objeto",
+      itemsData: "",
+    });
+    const echoed = await gm.waitForPacket(
+      isChat("chat.message", { channel: "T" }),
+      { since: mark, timeoutMs: 5_000 },
+    );
+    expect(echoed).toMatchObject({
+      senderName: otherName,
+      text: "sin objeto",
+    });
+    expect(gm.state.chat.lines.at(-1)?.kind).toBe("whisperTo");
+    expect(other.state.chat.lines.at(-1)?.kind).toBe("whisperFrom");
   });
 });
