@@ -16,6 +16,10 @@ export interface AppShellProps {
   services: ShellServices;
   /** Hueco del mundo en `GameLayout`. */
   world: ReactNode;
+  /** Chat y zona sobre el mundo (sprint 16). */
+  hudLeft?: ReactNode;
+  /** Banner inferior (sprint 16). */
+  hudBottom?: ReactNode;
   /** Escala fija (tests y capturas); sin ella se calcula con la ventana. */
   fixedScale?: boolean;
   /** Contador de rendimiento de las pantallas previas al juego (`DC_PERF=1`). */
@@ -30,6 +34,8 @@ export function AppShell({
   source,
   services,
   world,
+  hudLeft,
+  hudBottom,
   fixedScale = false,
   perf,
 }: AppShellProps): ReactElement {
@@ -44,7 +50,12 @@ export function AppShell({
           <ContextMenuProvider>
             <div className={styles.viewport}>
               <div className={styles.stage} data-stage="">
-                <PhaseRouter world={world} perf={perf} />
+                <PhaseRouter
+                  world={world}
+                  hudLeft={hudLeft}
+                  hudBottom={hudBottom}
+                  perf={perf}
+                />
               </div>
             </div>
           </ContextMenuProvider>

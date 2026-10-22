@@ -1,0 +1,202 @@
+/**
+ * Pegamento del HUD con la sesión activa (sprint 16, T6). Los componentes de `@dc/ui` son
+ * presentacionales; aquí se leen los selectores de `@dc/game-core`, se despachan las intenciones
+ * por `session.do` y se reparte el HUD entre los huecos de `GameLayout`: `ActiveHudLeft` (zona,
+ * coordenadas y chat sobre el mundo) y `ActiveBanner` (banda inferior).
+ */
+
+import {
+  type LangData,
+  type QuickBarTab,
+  type SessionState,
+  selectApMp,
+  selectBannerSheet,
+  selectChatLines,
+  selectDisplayedHp,
+  selectMapInfo,
+  selectMinimap,
+  selectQuickBar,
+  selectXpProgress,
+} from "@dc/game-core";
+import {
+  Banner,
+  ChatPanel,
+  MapInfo,
+  type QuickBarProps,
+  useActiveSession,
+  useActiveSessionDo,
+  useWindowManager,
+} from "@dc/ui";
+import { type ReactElement, useCallback, useEffect, useState } from "react";
+
+import { setMapFlag, useMapFlag } from "./flagStore";
+import { itemName, itemTypeName, spellName } from "./langLookup";
+
+const selectState = (s: SessionState | null): SessionState | null => s;
+
+/** Mientras el personaje regenera vida, el corazón se repinta cada segundo. */
+function useTick(active: boolean, now: () => number): number {
+  const [tick, setTick] = useState(() => now());
+  useEffect(() => {
+    if (!active) return;
+    const timer = setInterval(() => setTick(now()), 1000);
+    return () => clearInterval(timer);
+  }, [active, now]);
+  return active ? tick : now();
+}
+
+/**
+ * `Esc` en el orden del sprint: primero el menú contextual (lo cierra él mismo), después la ventana
+ * superior y por último quita el foco del chat. El chat quita el foco con su propio `Esc`, así que
+ * si hay una ventana abierta se le adelanta en la fase de captura y se la cierra a ella.
+ */
+export function useHudEscape(): void {
+  const { stack, closeTop } = useWindowManager();
+  const hasWindow = stack.length > 0;
+  useEffect(() => {
+    if (!hasWindow) return;
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      // Un menú (contextual o del mundo) abierto se cierra primero y solo.
+      if (document.querySelector('[role="menu"]') !== null) return;
+      if (closeTop()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [hasWindow, closeTop]);
+}
+
+/** Zona y coordenadas arriba a la izquierda y chat abajo a la izquierda, sobre el mundo. */
+export function ActiveHudLeft({
+  lang,
+}: {
+  lang: LangData;
+}): ReactElement | null {
+  const state = useActiveSession(selectState);
+  const send = useActiveSessionDo();
+  useHudEscape();
+  // `selectChatLines` memoiza cada línea resuelta: solo se rehace la lista.
+  const lines = state === null ? [] : selectChatLines(state, lang);
+  const itemType = useCallback(
+    (templateId: number) => itemTypeName(lang, templateId),
+    [lang],
+  );
+  const sessionId = state?.sessionId ?? null;
+  const onPosition = useCallback(
+    (x: number, y: number) => {
+      if (sessionId !== null) setMapFlag(sessionId, { x, y });
+    },
+    [sessionId],
+  );
+  if (state === null) return null;
+  const info = selectMapInfo(state, lang);
+  return (
+    <>
+      <div data-hud="map-info" style={{ pointerEvents: "none" }}>
+        <MapInfo
+          info={info}
+          {...(state.fight == null ? {} : { fight: "wait" as const })}
+        />
+      </div>
+      <div data-hud="chat" style={{ pointerEvents: "auto" }}>
+        <ChatPanel
+          key={state.sessionId}
+          sessionId={state.sessionId}
+          lines={lines}
+          channels={state.chat.channels}
+          {...(state.character === null
+            ? {}
+            : { ownName: state.character.name })}
+          connected={state.phase === "world"}
+          onSay={(request) => send({ type: "say", ...request })}
+          onSetChannel={(letter, on) =>
+            void send({ type: "setChannel", letter, on })
+          }
+          onPosition={onPosition}
+          onInviteToParty={(name) => void send({ type: "partyInvite", name })}
+          itemType={itemType}
+        />
+      </div>
+    </>
+  );
+}
+
+/** Banner inferior: minimapa, vida, PA y PM, ficha, menú y accesos rápidos. */
+export function ActiveBanner({
+  lang,
+  now = Date.now,
+}: {
+  lang: LangData;
+  /** Reloj de la sesión (`Clock.now`): regeneración de vida. */
+  now?: () => number;
+}): ReactElement | null {
+  const state = useActiveSession(selectState);
+  const send = useActiveSessionDo();
+  const [tab, setTab] = useState<QuickBarTab>("spells");
+  const [page, setPage] = useState<1 | 2>(1);
+  const sessionId = state?.sessionId ?? "none";
+  const flag = useMapFlag(sessionId);
+  const clock = useTick(state?.stats?.regen != null, now);
+
+  const spellInfo = useCallback<NonNullable<QuickBarProps["spellInfo"]>>(
+    (spellId) => {
+      const name = spellName(lang, spellId);
+      return name === undefined ? undefined : { name, icon: null };
+    },
+    [lang],
+  );
+  const items = state?.inventory.items;
+  const itemInfo = useCallback<NonNullable<QuickBarProps["itemInfo"]>>(
+    (templateId) => {
+      const name = itemName(lang, templateId);
+      if (name === undefined) return undefined;
+      let quantity = 0;
+      for (const item of items?.values() ?? []) {
+        if (item.templateId === templateId) quantity += item.quantity;
+      }
+      return { name, icon: null, ...(quantity > 0 ? { quantity } : {}) };
+    },
+    [lang, items],
+  );
+
+  if (state === null) return null;
+  const stats = state.stats;
+  const cells = selectMinimap(
+    state,
+    lang,
+    flag === null ? [] : [{ x: flag.x, y: flag.y, kind: "flag" }],
+  );
+  return (
+    <Banner
+      sessionId={state.sessionId}
+      sheet={selectBannerSheet(state, lang)}
+      hp={selectDisplayedHp(state, clock)}
+      apMp={selectApMp(state)}
+      xp={
+        stats === null
+          ? null
+          : {
+              current: stats.xp.current,
+              max: stats.xp.max,
+              progress: selectXpProgress(state),
+            }
+      }
+      fighting={state.fight != null}
+      minimap={{ cells }}
+      menu={{ availablePanels: [], onOpenPanel: () => {} }}
+      quickBar={{
+        tab,
+        page,
+        slots: selectQuickBar(state, tab, page),
+        onTabChange: setTab,
+        onPageChange: setPage,
+        onIntent: send,
+        spellInfo,
+        itemInfo,
+      }}
+    />
+  );
+}

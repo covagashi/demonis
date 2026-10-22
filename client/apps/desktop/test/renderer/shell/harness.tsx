@@ -114,9 +114,16 @@ export async function renderShell(
   source: FakeSource,
   services: ShellServices = fakeServices(),
   world: ReactElement = <div data-testid="world" />,
+  hud: { hudLeft?: ReactElement; hudBottom?: ReactElement } = {},
 ) {
   const result = render(
-    <AppShell source={source} services={services} world={world} fixedScale />,
+    <AppShell
+      source={source}
+      services={services}
+      world={world}
+      fixedScale
+      {...hud}
+    />,
   );
   // Deja resolver la carga de ajustes del login.
   await act(async () => {});

@@ -72,6 +72,30 @@ describe("WorldInput", () => {
     expect(intents).toEqual([{ type: "attackGroup", groupId: 5 }]);
   });
 
+  it("WorldInput: right click on an actor asks for its context menu", () => {
+    const handlers = new Map<WorldEventName, (e: WorldEvent) => void>();
+    const openActorMenu = vi.fn();
+    attachWorldInput({
+      view: {
+        on(name, cb) {
+          handlers.set(name, cb);
+          return () => handlers.delete(name);
+        },
+        flashCells: vi.fn(),
+      },
+      getState: () => groupState,
+      getLang: () => EMPTY_LANG,
+      run: () => ({ ok: true }),
+      openMenu: vi.fn(),
+      openActorMenu,
+      warn: vi.fn(),
+    });
+    handlers.get("actorClick")?.(event({ actorId: 6, button: 2 }));
+    handlers.get("actorClick")?.(event({ actorId: 6, button: 0 }));
+    expect(openActorMenu).toHaveBeenCalledTimes(1);
+    expect(openActorMenu).toHaveBeenCalledWith(6, { x: 5, y: 6 });
+  });
+
   it("WorldInput: an object without lang data counts as a cell click", () => {
     const { handlers, intents } = setup(
       () => ({ ok: true }),

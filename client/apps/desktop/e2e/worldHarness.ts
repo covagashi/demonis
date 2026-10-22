@@ -97,6 +97,21 @@ export async function expectStatus(
   );
 }
 
+/**
+ * Oculta el HUD (`hud-left`, `hud-right`, `hud-bottom`) sin mover nada: las capturas del mundo de
+ * los sprints 12 y 14 son del área de juego sin HUD y desde el sprint 16 el HUD se monta encima.
+ * Va por CSSOM porque la CSP de la app no admite hojas de estilo inyectadas.
+ */
+export async function hideHud(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll<HTMLElement>(
+      '[data-slot="hud-left"], [data-slot="hud-right"], [data-slot="hud-bottom"]',
+    )) {
+      el.style.visibility = "hidden";
+    }
+  });
+}
+
 /** Mapa listo y escena construida (sin la rueda de construcción). */
 export async function expectMapDrawn(page: Page): Promise<void> {
   await expectStatus(page, "ready");

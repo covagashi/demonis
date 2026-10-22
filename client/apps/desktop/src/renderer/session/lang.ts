@@ -23,6 +23,9 @@ export const ACTOR_LANG_FAMILIES: readonly string[] = [
 /** Familias de las pantallas previas al juego (sprint 15): nombres y textos de servidores y clases. */
 export const PREGAME_LANG_FAMILIES: readonly string[] = ["servers", "classes"];
 
+/** Familias del HUD (sprint 16): mapas (zona, coordenadas y minimapa) y hechizos (nombres). */
+export const HUD_LANG_FAMILIES: readonly string[] = ["maps", "spells"];
+
 export const DEFAULT_LOCALE = "es";
 
 export async function loadLang(
