@@ -35,6 +35,7 @@ import {
 } from "react";
 
 import { useFightSettings } from "../hud/fightSettings";
+import { installWorldTestHooks } from "./testHooks";
 import "./world.css";
 import { PerfBadge } from "./PerfBadge";
 import { attachWorldInput, type WorldMenuRequest } from "./WorldInput";
@@ -64,6 +65,8 @@ export interface WorldHostProps {
   now?: () => number;
   /** `false` congela las animaciones (capturas deterministas). */
   animate?: boolean;
+  /** Modo de pruebas (`NODE_ENV=test`): instala `window.__dcTest` sobre la vista (sprint 18). */
+  testHooks?: boolean;
   /** Para los tests sin WebGL. */
   createView?: (options: WorldViewOptions, hooks: WorldViewHooks) => WorldView;
   createLibrary?: (baseUrl: string) => TileLibrary;
@@ -114,6 +117,7 @@ export function WorldHost({
   now,
   animate = true,
   showPerf = false,
+  testHooks = false,
   createView = createWorldView,
   createLibrary = createTileLibrary,
   createSprites = createSpriteLibrary,
@@ -151,6 +155,7 @@ export function WorldHost({
     const parent = canvasRef.current;
     if (parent === null) return;
     let created: WorldView | null = null;
+    let uninstall: (() => void) | null = null;
     const timer = setTimeout(() => {
       const library = createLibrary(assetsBaseUrl);
       // Calienta `tiles.json` y los atlas antes de que llegue el primer mapa.
@@ -174,15 +179,25 @@ export function WorldHost({
       );
       created = next;
       void next.mount(parent);
+      if (testHooks) uninstall = installWorldTestHooks(next, parent);
       setView(next);
     }, 0);
     return () => {
       clearTimeout(timer);
+      uninstall?.();
       created?.destroy();
       shown.current = null;
       setView(null);
     };
-  }, [assetsBaseUrl, createView, createLibrary, createSprites, animate, now]);
+  }, [
+    assetsBaseUrl,
+    createView,
+    createLibrary,
+    createSprites,
+    animate,
+    now,
+    testHooks,
+  ]);
 
   // Modelo de la sesión activa a la vista.
   useEffect(() => {

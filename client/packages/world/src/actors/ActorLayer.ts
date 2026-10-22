@@ -11,15 +11,22 @@ import {
   cellToScreen,
   findPath,
   movementTimeline,
+  neighbor,
   type Point,
   spriteYOffset,
 } from "@dc/game-core/rules";
 import type { Container } from "pixi.js";
-
+import {
+  creatureAnim,
+  creatureKind,
+  creatureLook,
+  sameCreature,
+} from "../fight/Creatures";
 import { spriteZIndex } from "../layers";
 import type {
   ActorAnimEvent,
   ActorOptions,
+  CreatureSprite,
   FollowerLook,
   WorldActorAnim,
   WorldActorModel,
@@ -48,6 +55,11 @@ export interface ActorLayerOptions {
   onAnimEvent(e: ActorAnimEvent): void;
   /** Para los tests sin DOM: sustituye la creación de etiquetas (`Text` de Pixi). */
   createLabel?: typeof createLabel;
+  /**
+   * Modo Criaturas (sprint 18): sprite que sustituye al actor, o `null`. Se consulta al crear la
+   * vista principal y en `refreshCreature`.
+   */
+  creatureOf?(id: number): CreatureSprite | null;
 }
 
 interface Placed {
@@ -77,6 +89,10 @@ interface Entry {
   label: Container | null;
   /** Animación forzada vigente (`actor.anim`, 501); `null` = `static`. */
   forced: WorldActorAnim | null;
+  /** Criatura dibujada en lugar del actor (sprint 18); `null` = el actor. */
+  creature: CreatureSprite | null;
+  /** Animación de pelea pasajera (`casterAnim`, sprint 18) y su fin en ms de `now()`. */
+  transient: { name: string; until: number } | null;
 }
 
 export class ActorLayer {
@@ -146,12 +162,14 @@ export class ActorLayer {
       this.change(model);
       return;
     }
+    const creature = this.opts.creatureOf?.(model.id) ?? null;
     const main = this.place(
       model.id,
       { look: model.look, anim: model.anim?.name ?? null },
       model.cell,
       model.dir,
       true,
+      creature,
     );
     const entry: Entry = {
       model,
@@ -159,6 +177,8 @@ export class ActorLayer {
       linked: [],
       label: null,
       forced: model.anim,
+      creature,
+      transient: null,
     };
     entry.linked = this.placeLinked(model);
     this.entries.set(model.id, entry);
@@ -197,6 +217,7 @@ export class ActorLayer {
         model.cell,
         model.dir,
         true,
+        entry.creature,
       );
       entry.main.motion = old.motion;
       old.view.destroy(entry.main.view.ready);
@@ -277,8 +298,96 @@ export class ActorLayer {
     this.applyRest(entry);
   }
 
-  /** Animación en reposo: la forzada si no ha vencido, si no `static`. */
+  /**
+   * Modo Criaturas (sprint 18): vuelve a mirar `creatureOf` y, si cambió, sustituye la vista
+   * principal (la nueva antes de soltar la vieja, como un cambio de apariencia).
+   */
+  refreshCreature(id: number): void {
+    const entry = this.entries.get(id);
+    if (entry === undefined) return;
+    const next = this.opts.creatureOf?.(id) ?? null;
+    if (sameCreature(entry.creature, next)) return;
+    entry.creature = next;
+    const old = entry.main;
+    this.slots.release(old.cell, old.k);
+    entry.main = this.place(
+      id,
+      { look: entry.model.look, anim: this.restName(entry) },
+      old.cell,
+      old.view.dir,
+      true,
+      next,
+    );
+    entry.main.motion = old.motion;
+    if (old.motion !== null) {
+      entry.main.view.root.position.copyFrom(old.view.root.position);
+    }
+    old.view.destroy(entry.main.view.ready);
+  }
+
+  /** Criatura dibujada en lugar del actor (tests y diagnóstico). */
+  creatureOf(id: number): CreatureSprite | null {
+    return this.entries.get(id)?.creature ?? null;
+  }
+
+  /** Modelo que dibuja la capa ahora (puede ir por detrás del vigente en pelea, sprint 18). */
+  modelOf(id: number): WorldActorModel | undefined {
+    return this.entries.get(id)?.model;
+  }
+
+  /**
+   * Deslizamiento de pelea (`slide`, sprint 18): aplica `model` y lleva al actor en línea recta
+   * desde la celda dibujada hasta la suya en modo `slide`. Devuelve la duración (ms).
+   */
+  slide(model: WorldActorModel): number {
+    const entry = this.entries.get(model.id);
+    if (entry === undefined) {
+      this.add(model);
+      return 0;
+    }
+    const from = entry.main.cell;
+    this.change(model);
+    if (from === model.cell) return 0;
+    const cells = straightCells(this.opts.map, from, model.cell);
+    const timeline = movementTimeline(this.opts.map, cells, {
+      mode: "slide",
+      mounted: false,
+    });
+    this.move(model.id, {
+      gaId: null,
+      cells,
+      startedAt: this.sessionNow(),
+      mode: "slide",
+      mounted: false,
+      timeline,
+    });
+    return timeline.totalMs;
+  }
+
+  /** Ids de los actores con vista (tests y diagnóstico). */
+  ids(): number[] {
+    return [...this.entries.keys()];
+  }
+
+  /**
+   * Animación de pelea pasajera (`casterAnim`, sprint 18): se reproduce ya y, a los `durationMs`
+   * de `now()`, el actor vuelve a su reposo (`static` o la forzada).
+   */
+  playAnim(id: number, anim: string, durationMs: number): void {
+    const entry = this.entries.get(id);
+    if (entry === undefined) return;
+    const name = anim.toLowerCase();
+    entry.transient = { name, until: this.opts.now() + durationMs };
+    if (entry.main.motion === null) entry.main.view.setAnim(name);
+  }
+
+  /** Animación en reposo: la pasajera, la forzada si no ha vencido, si no `static`. */
   private restName(entry: Entry): string {
+    const tr = entry.transient;
+    if (tr !== null) {
+      if (this.opts.now() < tr.until) return tr.name;
+      entry.transient = null;
+    }
     const f = entry.forced;
     if (f === null) return "static";
     if (f.until !== null && this.sessionNow() >= f.until) return "static";
@@ -386,7 +495,13 @@ export class ActorLayer {
       }
     } else if (entry.forced?.until != null && now >= entry.forced.until) {
       entry.forced = null;
-      main.view.setAnim("static");
+      main.view.setAnim(this.restName(entry));
+    } else if (
+      entry.transient !== null &&
+      this.opts.now() >= entry.transient.until
+    ) {
+      entry.transient = null;
+      main.view.setAnim(this.restName(entry));
     }
     entry.linked.forEach((p) => {
       if (p.motion === null) return;
@@ -417,11 +532,24 @@ export class ActorLayer {
     cell: number,
     dir: number,
     emitEvents: boolean,
+    creature: CreatureSprite | null = null,
   ): Placed {
     const view = new ActorView(
-      { id, look: model.look, dir, anim: model.anim ?? "static" },
+      {
+        id,
+        look:
+          creature === null ? model.look : creatureLook(model.look, creature),
+        dir,
+        anim: model.anim ?? "static",
+      },
       this.ctx,
-      { emitEvents },
+      creature === null
+        ? { emitEvents }
+        : {
+            emitEvents,
+            bodyKind: creatureKind(creature),
+            animAlias: creatureAnim,
+          },
     );
     const placed: Placed = {
       view,
@@ -577,6 +705,22 @@ export class ActorLayer {
     }
     this.entries.clear();
   }
+}
+
+/** Celdas en línea recta de `from` a `to` (un empuje); `[from, to]` si no están alineadas. */
+function straightCells(map: WorldMapModel, from: number, to: number): number[] {
+  for (let dir = 0; dir < 8; dir++) {
+    const cells = [from];
+    let cur = from;
+    for (let i = 0; i < 64; i++) {
+      const n = neighbor(cur, dir, map.width, map.cellCount);
+      if (n === null) break;
+      cells.push(n);
+      if (n === to) return cells;
+      cur = n;
+    }
+  }
+  return [from, to];
 }
 
 function sameAnim(a: WorldActorAnim | null, b: WorldActorAnim | null): boolean {

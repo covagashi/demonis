@@ -75,6 +75,7 @@ async function start(): Promise<void> {
             showPerf={showPerf}
             now={worldNow(boot)}
             animate={(boot.clock ?? null) === null}
+            host={boot.test === true ? { testHooks: true } : {}}
           />
         }
         perf={showPerf ? <PerfBadge stats={null} /> : undefined}
