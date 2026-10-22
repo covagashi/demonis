@@ -298,3 +298,7 @@ El informe muestra la salida en rojo de las tablas de T2 antes de implementar, e
 | 2 | ¿Mandar `YHQE1` también con el modo Héroes apagado? | Bajo | Solo con el modo activo |
 | 3 | Panel en una columna (440) frente a dos columnas como la captura (820 px a 2560) | Bajo | Una columna; dos columnas si en el futuro hay modo panel ancho |
 | 4 | Retrato de la tarjeta: icono de clase o retrato real del personaje (`portraitId`, que hoy saca Flash) | Bajo | Icono de clase |
+| 5 | ¿Se recuerda entre arranques si el modo Héroes estaba activo? (`heroes.roster` y `heroes.preferences` tienen forma cerrada y no tienen sitio) | Bajo | Sí, en `settings.heroes.enabled` (mismo patrón que `settings.chat` y `settings.fight`); al arrancar con el modo activo, las filas guardadas vuelven desconectadas y no se conecta nada solo |
+| 6 | Contraseña escrita sin «Recordar la contraseña»: ¿cuánto vive? | Bajo | Solo en memoria y para una conexión (el lanzador la consume al leerla); después hay que volver a escribirla en «Editar cuenta» |
+| 7 | «Conectar el equipo» y la principal | Bajo | La principal no entra: su contraseña se escribe en la pantalla de login; «Conectar» de su tarjeta sigue disponible |
+| 8 | ¿Cuándo resuelve el `opener` del gestor? (`docs/heroes.md` §8) | Bajo | Al entrar en `world` o al pararse esperando al usuario (servidor, personaje o contraseña); los errores de login lo rechazan y uno posterior llega como `disconnect` |
