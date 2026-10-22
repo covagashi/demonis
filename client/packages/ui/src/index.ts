@@ -130,6 +130,7 @@ export type {
   ItemLinkProps,
   MapInfoProps,
   MenuButtonsProps,
+  MenuHeroesButton,
   MenuPanel,
   MinimapProps,
   PanelId,

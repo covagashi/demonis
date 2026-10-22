@@ -39,6 +39,7 @@ import {
 
 import { fightCommands, useFightUi } from "../fight/fightUi";
 import { openFightResult } from "../fight/resultStore";
+import { useHeroesPanel } from "../heroes/HeroesHost";
 import { setChatSettings, useChatSettings } from "./chatSettings";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { useFightSettings } from "./fightSettings";
@@ -177,6 +178,7 @@ export function ActiveBanner({
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
+  const heroesPanel = useHeroesPanel();
   // Pestaña y página de la barra por sesión: cambiar de héroe no arrastra la vista del anterior.
   const [bars, setBars] = useState<Readonly<Record<string, BarView>>>({});
   const sessionId = state?.sessionId ?? "none";
@@ -267,7 +269,15 @@ export function ActiveBanner({
           : null
       }
       minimap={{ cells }}
-      menu={{ availablePanels: [], onOpenPanel: () => {} }}
+      menu={{
+        availablePanels: [],
+        onOpenPanel: () => {},
+        heroes: {
+          open: heroesPanel?.open ?? false,
+          available: heroesPanel !== null,
+          onToggle: () => heroesPanel?.setOpen(!heroesPanel.open),
+        },
+      }}
       quickBar={{
         tab,
         page,

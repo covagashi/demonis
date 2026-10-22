@@ -51,7 +51,7 @@ export interface PhaseRouterProps {
   hudLeft?: ReactNode;
   /** Banner inferior (`ActiveBanner`, sprint 16). */
   hudBottom?: ReactNode;
-  /** Panel Héroes (`HeroesPanelSlot`, sprint 19). */
+  /** Hueco derecho sobre el mundo (libre: el panel Héroes va en `hudWindows`, sprint 19). */
   hudRight?: ReactNode;
   /** Paneles de pelea sobre el lienzo (sprint 18). */
   hudWindows?: ReactNode;

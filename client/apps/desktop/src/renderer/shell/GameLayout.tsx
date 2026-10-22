@@ -7,11 +7,11 @@ export interface GameLayoutProps {
   world: ReactNode;
   /** Chat flotante del sprint 16. */
   hudLeft?: ReactNode;
-  /** Panel Héroes del sprint 19. */
+  /** Hueco derecho sobre el mundo, recortado a 1280×650 (libre; el panel Héroes va en `hudWindows`). */
   hudRight?: ReactNode;
   /** Banda inferior del HUD (sprint 16). */
   hudBottom?: ReactNode;
-  /** Paneles y diálogos sobre todo el lienzo (resultado de pelea, duelo; sprint 18). */
+  /** Paneles y diálogos sobre todo el lienzo (resultado de pelea y duelo, sprint 18; panel Héroes, 19). */
   hudWindows?: ReactNode;
   /**
    * UI de pelea sobre el mundo (sprint 18, `ActiveFightHud`): cubre el mundo bajo el chat y deja

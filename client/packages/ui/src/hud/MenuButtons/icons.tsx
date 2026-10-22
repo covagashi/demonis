@@ -79,3 +79,16 @@ export const MENU_ICONS: Record<PanelId, IconFn> = {
     </Svg>
   ),
 };
+
+/** Botón «Héroes» (sprint 19): tres personajes; el del centro, delante y recortado. */
+export function HeroesIcon(): ReactElement {
+  return (
+    <Svg>
+      <circle cx="5" cy="9" r="2.6" />
+      <circle cx="19" cy="9" r="2.6" />
+      <path d="M0.5 19.5c0-3 2-5 4.5-5s4.5 2 4.5 5zM14.5 19.5c0-3 2-5 4.5-5s4.5 2 4.5 5z" />
+      <circle className={styles.cut} cx="12" cy="7.5" r="3.4" />
+      <path className={styles.cut} d="M5.5 21.5c0-4 2.9-7 6.5-7s6.5 3 6.5 7z" />
+    </Svg>
+  );
+}

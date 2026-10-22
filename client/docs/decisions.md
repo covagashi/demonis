@@ -214,6 +214,9 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 19 | 2 | ¿Mandar `YHQE1` también con el modo Héroes apagado? | Solo con el modo activo |
 | 19 | 3 | Panel en una columna (440) frente a dos columnas como la captura (820 px a 2560) | Una columna; dos columnas si en el futuro hay modo panel ancho |
 | 19 | 4 | Retrato de la tarjeta: icono de clase o retrato real del personaje (`portraitId`, que hoy saca Flash) | Icono de clase |
+| 19 | 5 | ¿Se recuerda entre arranques si el modo Héroes estaba activo? (`heroes.roster` y `heroes.preferences` tienen forma cerrada y no tienen sitio) | Sí, en `settings.heroes.enabled` (mismo patrón que `settings.chat` y `settings.fight`); al arrancar con el modo activo, las filas guardadas vuelven desconectadas y no se conecta nada solo |
+| 19 | 6 | Contraseña escrita sin «Recordar la contraseña»: ¿cuánto vive? | Solo en memoria y para una conexión (el lanzador la consume al leerla); después hay que volver a escribirla en «Editar cuenta» |
+| 19 | 7 | «Conectar el equipo» y la principal | La principal no entra: su contraseña se escribe en la pantalla de login; «Conectar» de su tarjeta sigue disponible |
 | 20 | 4 | Credenciales de los héroes (D §6.1) | `safeStorage`, ya decidido en el sprint 19 |
 | 20 | 5 | ¿Refrescar `read` cada 10 s con el panel abierto es suficiente? | Sí; con el panel cerrado solo por eventos |
 | 20 | 6 | Traducción de mensajes del servidor no listados | Se muestran tal cual con «(servidor)» y se anotan en `docs/backlog.md` |

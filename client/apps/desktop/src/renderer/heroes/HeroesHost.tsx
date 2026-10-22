@@ -3,21 +3,33 @@
  * foco. La lógica sin React está en `controller.ts`; aquí van el contexto de la app, los atajos
  * (T6), la fuente del audio, la carga de `heroes.*` del almacén y el hueco del panel (T8).
  *
- * Con el modo Héroes apagado no cambia nada visible: `h1` sigue siendo la única sesión, los atajos
- * no hacen nada salvo `Alt+H` y el hueco del panel está vacío.
+ * Con el modo Héroes apagado no cambia nada visible: `h1` sigue siendo la única sesión y los atajos
+ * no hacen nada salvo `Alt+H` (abre el panel, que permite activarlo).
+ *
+ * Además guarda lo que cambia el panel (`heroes.*` con `heroesStore`, `settings.heroes.enabled`),
+ * recrea las filas guardadas como desconectadas al activar el modo (`restoreRows`) y pone al día
+ * `heroes.roster` con los personajes conectados (`rosterWithSessions`).
  */
 
 import {
   createInitialState,
   DEFAULT_HEROES_CONTROLS,
   DEFAULT_HEROES_PREFERENCES,
+  EMPTY_HEROES_ROSTER,
   type HeroCard,
   type HeroesControls,
   type HeroesPreferences,
+  type HeroesRoster,
   type HeroesSnapshot,
   type HeroesStoreBackend,
   heroesStore,
   type LangData,
+  type ParseResult,
+  parseControls,
+  parsePreferences,
+  parseRoster,
+  type RosterSlot,
+  rosterWithSessions,
   type SessionId,
   type SessionState,
   selectHeroCard,
@@ -30,6 +42,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -37,6 +50,13 @@ import {
 import { setAudioGateSource } from "./audioGate";
 import type { HeroesController } from "./controller";
 import { focusWorld } from "./focus";
+import {
+  type HeroesSettingsStore,
+  readHeroesEnabled,
+  writeHeroesEnabled,
+} from "./heroesSettings";
+import type { HeroSecrets } from "./heroSecrets";
+import { restoreRows } from "./restoreRows";
 import { installHeroesTestHooks } from "./testHooks";
 import { useHeroShortcuts } from "./useHeroShortcuts";
 
@@ -47,7 +67,29 @@ export interface HeroesPanelApi {
   readonly preferences: HeroesPreferences;
   /** Error de carga de `heroes.*` («Ajustes de equipo no válidos; el fichero se conserva»). */
   readonly storeError: string | null;
+  /** `heroes.roster` vigente (huecos guardados y composiciones). */
+  readonly roster: HeroesRoster;
+  /** Credenciales (`window.dc.secrets` y memoria); `null` sin puente. */
+  readonly secrets: HeroSecrets | null;
   close(): void;
+  /**
+   * Valida, aplica al momento y guarda con `heroesStore` (sin almacén, solo en memoria). Si el
+   * almacén falla, el valor sigue vivo en memoria y la promesa trae el error.
+   */
+  saveRoster(
+    next: HeroesRoster | ((current: HeroesRoster) => HeroesRoster),
+  ): Promise<ParseResult<HeroesRoster>>;
+  savePreferences(
+    next: HeroesPreferences,
+  ): Promise<ParseResult<HeroesPreferences>>;
+  saveControls(next: HeroesControls): Promise<ParseResult<HeroesControls>>;
+  /**
+   * Activa (`controller.enable`, `YHQE1`, filas guardadas como desconectadas) o desactiva
+   * (`manager.disable`) el modo, y lo guarda en `settings.heroes.enabled`.
+   */
+  setEnabled(enabled: boolean): void;
+  /** La pestaña «Atajos» graba una combinación: los atajos de Héroes se suspenden. */
+  setRecording(recording: boolean): void;
 }
 
 interface HeroesContextValue {
@@ -75,6 +117,10 @@ export interface HeroesHostProps {
   readonly now?: () => number;
   /** `window.dc.store` (claves `heroes.*`); sin él, valores por defecto. */
   readonly store?: HeroesStoreBackend;
+  /** `window.dc.store` (clave `settings`, para `settings.heroes.enabled`). */
+  readonly settings?: HeroesSettingsStore;
+  /** Credenciales para el diálogo de cuenta (`heroSecrets.ts`). */
+  readonly secrets?: HeroSecrets;
   /**
    * Panel Héroes (T8): lo monta `HeroesPanelSlot` mientras `panelOpen`. Sin él, el hueco queda
    * vacío (`Alt+H` solo cambia el estado).
@@ -82,7 +128,6 @@ export interface HeroesHostProps {
   readonly renderPanel?: (api: HeroesPanelApi) => ReactNode;
   /** Modo de pruebas: instala `window.__dcHeroes` (`testHooks.ts`). */
   readonly testHooks?: {
-    secrets: Map<string, string>;
     sendCounts: () => Record<SessionId, number>;
   };
   readonly children: ReactNode;
@@ -93,6 +138,8 @@ export function HeroesHost({
   lang,
   now = Date.now,
   store,
+  settings,
+  secrets,
   renderPanel,
   testHooks,
   children,
@@ -105,6 +152,24 @@ export function HeroesHost({
     DEFAULT_HEROES_PREFERENCES,
   );
   const [storeError, setStoreError] = useState<string | null>(null);
+  const [roster, setRosterState] = useState<HeroesRoster>(EMPTY_HEROES_ROSTER);
+  const [recording, setRecording] = useState(false);
+  const rosterRef = useRef(roster);
+  /** El roster guardado ya se leyó: hasta entonces no se escribe nada. */
+  const [loaded, setLoaded] = useState(store === undefined);
+  const persist = useMemo(
+    () => (store === undefined ? null : heroesStore(store)),
+    [store],
+  );
+
+  const applyRoster = useCallback(
+    (next: HeroesRoster) => {
+      rosterRef.current = next;
+      setRosterState(next);
+      controller.setRoster(next);
+    },
+    [controller],
+  );
 
   // Audio: la fuente del filtro es el gestor (se reevalúa en cada consulta con su snapshot).
   useEffect(() => {
@@ -113,24 +178,110 @@ export function HeroesHost({
   }, [controller]);
 
   // `heroes.roster`, `heroes.preferences` y `heroes.controls` (T4).
+  // Si el modo estaba activo (`settings.heroes.enabled`), se activa y las filas guardadas vuelven
+  // como desconectadas (no se conecta nada solo).
   useEffect(() => {
-    if (store === undefined) return;
+    if (persist === null) return;
     let live = true;
-    void heroesStore(store)
-      .load()
-      .then((loaded) => {
-        if (!live) return;
-        controller.setRoster(loaded.roster);
-        setControls(loaded.controls);
-        setPreferences(loaded.preferences);
-        const first = Object.values(loaded.errors)[0];
-        setStoreError(first ?? null);
-      })
-      .catch(() => {});
+    void (async () => {
+      const got = await persist.load();
+      const wasEnabled = await readHeroesEnabled(settings);
+      if (!live) return;
+      applyRoster(got.roster);
+      setControls(got.controls);
+      setPreferences(got.preferences);
+      const first = Object.values(got.errors)[0];
+      setStoreError(first ?? null);
+      if (wasEnabled && !controller.manager.enabled) {
+        controller.enable();
+        restoreRows(controller.manager, got.roster.slots);
+      }
+      setLoaded(true);
+    })().catch(() => {});
     return () => {
       live = false;
     };
-  }, [controller, store]);
+  }, [controller, persist, settings, applyRoster]);
+
+  const saveRoster = useCallback(
+    async (
+      next: HeroesRoster | ((current: HeroesRoster) => HeroesRoster),
+    ): Promise<ParseResult<HeroesRoster>> => {
+      const parsed = parseRoster(
+        typeof next === "function" ? next(rosterRef.current) : next,
+      );
+      if (!parsed.ok) return parsed;
+      applyRoster(parsed.value);
+      return persist === null ? parsed : persist.saveRoster(parsed.value);
+    },
+    [applyRoster, persist],
+  );
+  const savePreferences = useCallback(
+    async (
+      next: HeroesPreferences,
+    ): Promise<ParseResult<HeroesPreferences>> => {
+      const parsed = parsePreferences(next);
+      if (!parsed.ok) return parsed;
+      setPreferences(parsed.value);
+      return persist === null ? parsed : persist.savePreferences(parsed.value);
+    },
+    [persist],
+  );
+  const saveControls = useCallback(
+    async (next: HeroesControls): Promise<ParseResult<HeroesControls>> => {
+      const parsed = parseControls(next);
+      if (!parsed.ok) return parsed;
+      // Los atajos nuevos valen desde ya (el listener lee las opciones en cada pulsación).
+      setControls(parsed.value);
+      return persist === null ? parsed : persist.saveControls(parsed.value);
+    },
+    [persist],
+  );
+  const setEnabled = useCallback(
+    (enabled: boolean) => {
+      const { manager } = controller;
+      if (enabled) {
+        if (!manager.enabled) controller.enable();
+        restoreRows(manager, rosterRef.current.slots);
+      } else if (manager.enabled) {
+        manager.disable();
+      }
+      void writeHeroesEnabled(settings, enabled);
+    },
+    [controller, settings],
+  );
+
+  // `heroes.roster` al día con las filas del gestor: `label` = nombre del personaje si lo hay
+  // (`rosterWithSessions`) y, tras la primera conexión, el personaje y el servidor de cada perfil.
+  useEffect(() => {
+    if (!loaded) return;
+    const sync = (snapshot: HeroesSnapshot): void => {
+      if (!snapshot.enabled) return;
+      const current = rosterRef.current;
+      const merged = rosterWithSessions(current, snapshot);
+      const slots = merged.slots.map((slot): RosterSlot => {
+        const row = snapshot.sessions.find(
+          (r) => r.profileKey === slot.profileKey,
+        );
+        if (row?.character == null || row.status === "disconnected") {
+          return slot;
+        }
+        const serverId =
+          slot.serverId ??
+          controller.sessionState(row.id)?.account?.selectedServerId ??
+          undefined;
+        return {
+          ...slot,
+          characterId: slot.characterId ?? row.character.id,
+          ...(serverId === undefined ? {} : { serverId }),
+        };
+      });
+      if (JSON.stringify(slots) === JSON.stringify(current.slots)) return;
+      void saveRoster({ ...merged, slots });
+    };
+    sync(controller.manager.snapshot());
+    return controller.manager.on("change", sync);
+  }, [controller, loaded, saveRoster]);
 
   const togglePanel = useCallback(() => setPanelOpen((open) => !open), []);
   useHeroShortcuts({
@@ -138,13 +289,13 @@ export function HeroesHost({
     controls,
     preferences,
     panelOpen,
+    suspended: recording,
     onTogglePanel: togglePanel,
     focusWorld: () => {
       focusWorld();
     },
   });
 
-  const secrets = testHooks?.secrets;
   const sendCounts = testHooks?.sendCounts;
   useEffect(() => {
     if (secrets === undefined || sendCounts === undefined) return;
@@ -157,9 +308,27 @@ export function HeroesHost({
       controls,
       preferences,
       storeError,
+      roster,
+      secrets: secrets ?? null,
       close: () => setPanelOpen(false),
+      saveRoster,
+      savePreferences,
+      saveControls,
+      setEnabled,
+      setRecording,
     }),
-    [controller, controls, preferences, storeError],
+    [
+      controller,
+      controls,
+      preferences,
+      storeError,
+      roster,
+      secrets,
+      saveRoster,
+      savePreferences,
+      saveControls,
+      setEnabled,
+    ],
   );
   const value = useMemo<HeroesContextValue>(
     () => ({
@@ -179,9 +348,9 @@ export function HeroesHost({
 }
 
 /**
- * Punto de montaje del panel Héroes (T8): va en el hueco `hud-right` de `GameLayout`. Pinta
- * `renderPanel` de `HeroesHost` mientras el panel está abierto; sin `HeroesHost` (modo réplica) o
- * sin `renderPanel`, nada.
+ * Punto de montaje del panel Héroes (T8): va en `hudWindows` de `GameLayout` (sobre el mundo y el
+ * banner, como el panel de 440×800 de la maqueta). Pinta `renderPanel` de `HeroesHost` mientras el
+ * panel está abierto; sin `HeroesHost` (modo réplica) o sin `renderPanel`, nada.
  */
 export function HeroesPanelSlot(): ReactElement | null {
   const value = useContext(HeroesContext);
@@ -191,13 +360,17 @@ export function HeroesPanelSlot(): ReactElement | null {
   return <>{value.renderPanel(value.panel)}</>;
 }
 
-/** Estado del panel: abierto o cerrado y cómo cambiarlo (botón «Héroes» del banner, T8). */
+/**
+ * Estado del panel: abierto o cerrado y cómo cambiarlo (botón «Héroes» del banner, T8). `null` sin
+ * `HeroesHost` (modo réplica): el botón sale deshabilitado.
+ */
 export function useHeroesPanel(): {
   open: boolean;
   setOpen(open: boolean): void;
-} {
-  const { panelOpen, setPanelOpen } = useHeroesContext();
-  return { open: panelOpen, setOpen: setPanelOpen };
+} | null {
+  const value = useContext(HeroesContext);
+  if (value === null) return null;
+  return { open: value.panelOpen, setOpen: value.setPanelOpen };
 }
 
 /** C8 (sprint 19): snapshot del gestor con `useSyncExternalStore` sobre `on("change")`. */
@@ -227,4 +400,41 @@ export function useHeroCard(sessionId: SessionId): HeroCard {
       }),
     [state, sessionId, lang, now],
   );
+}
+
+/**
+ * `useHeroCard` para varias sesiones a la vez (el panel pinta una tarjeta por fila y el número de
+ * filas cambia, así que no puede llamar a `useHeroCard` en un bucle). Misma derivación.
+ */
+export function useHeroCards(
+  sessionIds: readonly SessionId[],
+): Readonly<Partial<Record<SessionId, HeroCard>>> {
+  const { controller, lang, now } = useHeroesContext();
+  const key = sessionIds.join(",");
+  const cache = useRef<readonly (SessionState | null)[]>([]);
+  const read = useCallback((): readonly (SessionState | null)[] => {
+    const next = key === "" ? [] : key.split(",").map(controller.sessionState);
+    const prev = cache.current;
+    if (
+      prev.length === next.length &&
+      prev.every((state, i) => state === next[i])
+    ) {
+      return prev;
+    }
+    cache.current = next;
+    return next;
+  }, [controller, key]);
+  const states = useSyncExternalStore(controller.subscribeSessions, read, read);
+  return useMemo(() => {
+    const at = now();
+    const cards: Partial<Record<SessionId, HeroCard>> = {};
+    const ids = key === "" ? [] : key.split(",");
+    ids.forEach((id, i) => {
+      cards[id] = selectHeroCard(states[i] ?? createInitialState(id), {
+        lang,
+        now: at,
+      });
+    });
+    return cards;
+  }, [states, key, lang, now]);
 }

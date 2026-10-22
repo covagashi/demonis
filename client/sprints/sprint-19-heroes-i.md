@@ -255,7 +255,7 @@ En este cliente hay **un solo** almacén `settings` (C2) para toda la app: lo qu
 | `deriveHeroEvents: *`, `selectHeroCard: *` | `packages/game-core/test/heroes/events.test.ts` | Eventos y datos de tarjeta |
 | Persistencia y atajos (T4) | `packages/game-core/test/heroes/persistence.test.ts`, `controls.test.ts` | Límites y validación |
 | `launcher: *`, `secrets: *` | `packages/game-core/test/heroes/launcher.test.ts`, `apps/desktop/test/secrets.test.ts` | Lanzador y cifrado |
-| `routeAudio: *`, `useHeroShortcuts: *` | `packages/game-core/test/heroes/audio.test.ts`, `apps/desktop/test/heroes/shortcuts.test.ts` | Audio y teclado |
+| `routeAudio: *`, `useHeroShortcuts: *` | `packages/game-core/test/heroes/audio.test.ts`, `apps/desktop/test/heroes/shortcuts.test.tsx` | Audio y teclado |
 | `sprint19 three accounts` | `tools/bot/e2e/sprint19.e2e.ts` | Tres sesiones, `YHQE1` aceptado, antiflood, error sin reintento |
 | `sprint19 switch hero` | `apps/desktop/e2e/sprint19.spec.ts` | Cambio de héroe por atajo sin tráfico |
 | Capturas del panel | `apps/desktop/e2e/visual/heroes.spec.ts` | Tarjetas, atajos, cuenta y composiciones |

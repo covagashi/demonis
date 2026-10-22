@@ -2,12 +2,15 @@
  * Sprint 19, T7: cambio de héroe por atajo contra Demonis local (Docker de `server/`), sin tráfico
  * de red.
  *
- * La app entra con `dctest1` (`Dcuno`, la principal) por la interfaz del sprint 15. Como el panel
- * Héroes (T8) aún no está, el test activa el modo y añade y conecta `dctest2` (`Dcdos`) con
- * `window.__dcHeroes` (solo en modo de pruebas, `heroes/testHooks.ts`); el lanzador de T5 la lleva
- * sola al mundo en segundo plano. Después solo usa el teclado: `Alt+Right` pasa a `h2`, `Alt+Up`
- * vuelve a `h1` y `Alt+2` con el foco en el chat vuelve a `h2`. En cada cambio, el contador de
- * `Transport.send` por sesión no se mueve y se anota el tiempo de `showSession`.
+ * La app entra con `dctest1` (`Dcuno`, la principal) por la interfaz del sprint 15. El test activa
+ * el modo y añade y conecta `dctest2` (`Dcdos`) con `window.__dcHeroes` (solo en modo de pruebas,
+ * `heroes/testHooks.ts`; así la contraseña no pasa por `safeStorage`); el lanzador de T5 la lleva
+ * sola al mundo en segundo plano. Después usa el teclado: `Alt+Right` pasa a `h2`, `Alt+Up` vuelve
+ * a `h1` y `Alt+2` con el foco en el chat vuelve a `h2`. Por último, el panel Héroes montado en la
+ * app: se abre con el botón «Héroes» del banner y con `Alt+H`, enseña las dos tarjetas, «Ver»
+ * cambia de héroe y `Ctrl+clic` en el retrato también, sin que el clic llegue al mundo de debajo.
+ * En cada cambio, el contador de `Transport.send` por sesión no se mueve y se anota el tiempo de
+ * `showSession`.
  */
 
 import { mkdtempSync, rmSync } from "node:fs";
@@ -188,6 +191,58 @@ test("sprint19 switch hero", async () => {
       ),
     ).toBe(true);
     expect(await chat.inputValue()).toBe("");
+
+    // Panel Héroes: botón «Héroes» del banner.
+    const panel = page.locator("[data-heroes-panel]");
+    const heroesButton = banner.getByRole("button", { name: "Héroes" });
+    await expect(panel).toHaveCount(0);
+    await expect(heroesButton).toHaveAttribute("aria-pressed", "false");
+    await heroesButton.click();
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveAttribute("data-enabled", "true");
+    const cards = panel.locator("[data-hero-card]");
+    await expect(cards).toHaveCount(2);
+    const card1 = panel.locator('[data-hero-card="h1"]');
+    const card2 = panel.locator('[data-hero-card="h2"]');
+    await expect(card1).toContainText("Dcuno");
+    await expect(card1).toContainText("Cuenta principal");
+    await expect(card2).toContainText("Dcdos");
+    await expect(card2).toHaveAttribute("data-active", "true");
+    await expect(card1).toHaveAttribute("data-state", "world");
+    await expect(card2).toHaveAttribute("data-state", "world");
+
+    // «Ver» en la principal: cambia sin tráfico.
+    before = await quietCounts(page);
+    await card1.getByRole("button", { name: "Ver", exact: true }).click();
+    await expect(shell).toHaveAttribute("data-active-session", "h1");
+    await expect(banner).toContainText("Dcuno");
+    await expect(card1).toHaveAttribute("data-active", "true");
+    await expectMapDrawn(page);
+    const viewH1 = await lastShow(page, "h1");
+    expect(await sendCounts(page)).toEqual(before);
+    console.log(
+      `[s19] Ver h1: ${viewH1.ms.toFixed(1)} ms; escena lista en ${viewH1.readyMs.toFixed(1)} ms`,
+    );
+
+    // Ctrl+clic en el retrato de `h2`: cambia y el clic no llega al mundo (sin `GA001`).
+    before = await quietCounts(page);
+    await card2
+      .getByRole("button", { name: /^Retrato de / })
+      .click({ modifiers: ["Control"] });
+    await expect(shell).toHaveAttribute("data-active-session", "h2");
+    await expect(banner).toContainText("Dcdos");
+    await lastShow(page, "h2");
+    expect(await quietCounts(page)).toEqual(before);
+
+    // Alt+H cierra y vuelve a abrir; Esc cierra; el botón refleja el estado.
+    await page.keyboard.press("Alt+h");
+    await expect(panel).toHaveCount(0);
+    await expect(heroesButton).toHaveAttribute("aria-pressed", "false");
+    await page.keyboard.press("Alt+h");
+    await expect(panel).toBeVisible();
+    await expect(panel.locator("[data-hero-card]")).toHaveCount(2);
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
   } finally {
     await closeApp(launched);
     rmSync(userData, { recursive: true, force: true });

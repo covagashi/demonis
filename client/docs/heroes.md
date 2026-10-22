@@ -269,11 +269,11 @@ y los hooks de C8), `heroes/testHooks.ts` (`window.__dcHeroes`, solo en modo de 
   el lanzador o el gestor la liberan (`closer`, `disconnect("h1")` o un `opener` fallido), el
   controlador la sustituye por una `h1` nueva en `idle` **sin enlazar**, para que el shell siga
   teniendo su pantalla de login; volver a enlazarla es `connect("h1")`.
-- **Con el modo Héroes apagado no cambia nada visible**: `h1` es la única sesión; no se manda
-  `YHQE1`; los atajos de héroe no hacen nada (solo `Alt+H` cambia `panelOpen`, y el hueco del panel
-  está vacío hasta T8); el registro nunca cambia de activa. El DOM solo gana
-  `data-active-session="h1"` en el shell y `tabindex="-1"` en `.world-canvas` (sin contorno al
-  enfocar). Los e2e de UI de los sprints 15 a 18 no se han tocado.
+- **Con el modo Héroes apagado** `h1` es la única sesión; no se manda `YHQE1`; los atajos de héroe
+  no hacen nada (solo `Alt+H` abre y cierra el panel, desde el que se activa el modo); el registro
+  nunca cambia de activa. El DOM gana `data-active-session="h1"` en el shell, `tabindex="-1"` en
+  `.world-canvas` (sin contorno al enfocar) y el botón «Héroes» del banner (§9.4), que cambia las
+  capturas de `hud.spec` y `fightHud.spec` solo en ese botón.
 - **Modo réplica**: no se monta `HeroesHost` (su sesión no es `h1`).
 - `YHQE1` (I7) para las sesiones que no abre el lanzador (la principal): el controlador pide
   `heroesEnable` a cada sesión suscrita con personaje si el modo está activo, al activarlo y en cada
@@ -306,16 +306,75 @@ y los hooks de C8), `heroes/testHooks.ts` (`window.__dcHeroes`, solo en modo de 
 
 ### 9.3 Panel y hooks de C8
 
-- Punto de montaje del panel (T8): `HeroesPanelSlot` va en el hueco `hud-right` de `GameLayout` y
-  pinta `renderPanel(api)` de `HeroesHost` mientras `panelOpen`. `HeroesPanelApi` da `controller`
-  (gestor y lanzador), `controls`, `preferences`, `storeError` y `close()`. `useHeroesPanel()` da
-  `{ open, setOpen }` para el botón «Héroes» del banner. Sin `renderPanel`, el hueco queda vacío.
-- `useHeroes()` y `useHeroCard(sessionId)` (C8) están en `HeroesHost.tsx`: necesitan el gestor y el
-  registro, que viven en `apps/desktop`. Los componentes de `packages/ui/src/heroes/` siguen siendo
-  presentacionales y reciben los datos por props.
+- Punto de montaje del panel: `HeroesPanelSlot` va en `hudWindows` de `GameLayout` (junto a
+  `FightPanels`), no en `hud-right`: ese hueco está dentro del mundo (1280×650, recortado) y el panel
+  es de 440×800 sobre el mundo y el banner, como en la maqueta. Pinta `renderPanel(api)` de
+  `HeroesHost` mientras `panelOpen`; sin `HeroesHost` (modo réplica) no pinta nada. `hud-right`
+  queda libre.
+- `HeroesPanelApi` da `controller` (gestor y lanzador), `controls`, `preferences`, `roster`,
+  `storeError`, `secrets` y las acciones `close`, `saveRoster` (valor o función del roster vigente),
+  `savePreferences`, `saveControls`, `setEnabled` y `setRecording`. Las tres de guardar validan con
+  los `parse*` de T4, aplican al momento (los atajos nuevos valen desde la siguiente pulsación) y
+  escriben con `heroesStore`; si el almacén falla, el valor sigue en memoria.
+- `useHeroesPanel()` da `{ open, setOpen }`, o `null` sin `HeroesHost`. Lo usa el botón «Héroes».
+- `useHeroes()` y `useHeroCard(sessionId)` (C8) están en `HeroesHost.tsx`, más `useHeroCards(ids)`
+  (la misma derivación para todas las filas: el panel no puede llamar a `useHeroCard` en un bucle).
+  Los componentes de `packages/ui/src/heroes/` siguen siendo presentacionales.
 - `HeroesHost` carga `heroes.roster`, `heroes.preferences` y `heroes.controls` con `heroesStore`
-  (T4): el roster va al lanzador (`controller.setRoster`), los atajos y preferencias a
-  `useHeroShortcuts`, y el primer error de carga a `storeError`.
+  (T4) y `settings.heroes.enabled`: el roster va al lanzador (`controller.setRoster`), los atajos y
+  preferencias a `useHeroShortcuts`, y el primer error de carga a `storeError`.
 - `window.__dcHeroes` (solo `NODE_ENV=test`): `snapshot`, `enable`, `addAccount(cuenta,
-  contraseña)` (secreto solo en memoria), `connect(id, background)`, `sendCounts` y `showSession`.
-  Lo usa el e2e mientras no está el panel.
+  contraseña)` (secreto fijo en memoria, `heroSecrets.setFixed`), `connect(id, background)`,
+  `sendCounts` y `showSession`. El e2e lo usa para añadir `dctest2` sin pasar por `safeStorage`.
+
+### 9.4 Panel montado en la app
+
+Ficheros en `apps/desktop/src/renderer/heroes/`: `HeroesPanelView.tsx` (el panel con sus datos y
+callbacks), `heroSecrets.ts` (credenciales), `heroesSettings.ts` (`settings.heroes.enabled`) y
+`restoreRows.ts` (filas guardadas). `main.tsx` pasa `renderPanel={(api) => <HeroesPanelView …/>}`,
+`store` y `settings` (`window.dc.store`) y `secrets` (`createHeroSecrets(window.dc.secrets)`, cuyo
+`source` es también el de `createHeroesController`).
+
+- **Callbacks.** «Activar modo héroes» → `api.setEnabled` (`controller.enable()`, que manda `YHQE1`
+  a las sesiones ya en el mundo con `launcher.enableAll`, o `manager.disable()`). `select`,
+  `connect`, `disconnect`, `setAutoSwitch` y `setLocked` van tal cual al gestor (un `Error` síncrono
+  de precondición se ignora). «Quitar» saca el hueco del roster, olvida su secreto y llama a
+  `remove`. Selección y maestro → `api.savePreferences`. Pestaña «Atajos» → `ShortcutsTab` con
+  `api.saveControls`. «Equipos guardados» → `CompositionsSection` con `api.saveRoster`.
+- **Conectar.** «Conectar el equipo» toma los perfiles guardados del roster cuya fila no existe o
+  está desconectada, **sin la principal** (su contraseña va en la pantalla de login), crea las filas
+  que falten y llama a `launcher.connectTeam` (escalonado por la cola de C1, la primera en primer
+  plano). «Conectar este equipo» de una composición hace lo mismo con sus miembros (y activa el
+  modo si estaba apagado).
+- **Filas guardadas.** `restoreRows(manager, slots, profileKeys?)` crea sin conectar las filas que
+  faltan, cada una en su hueco (`secondary-4` vuelve a `h4` aunque `h3` no esté guardada: rellena
+  los huecos anteriores con filas temporales y las quita). Se llama al activar el modo y al
+  arrancar si `settings.heroes.enabled` era `true` (el modo se recuerda entre arranques; ni
+  `heroes.roster` ni `heroes.preferences` tienen sitio para el booleano, así que va en `settings`
+  como `settings.chat` y `settings.fight`; `docs/decisions.md`, 19.5). Nada se conecta solo.
+- **Roster al día.** Con el modo activo, cada cambio del gestor pasa por `rosterWithSessions`
+  (`label` = nombre del personaje si lo hay) y, tras la primera conexión, guarda en el hueco el
+  `characterId` y el `serverId` (`account.selectedServerId`) si no los tenía. Solo escribe si los
+  huecos cambian.
+- **Cuenta.** `AccountDialog` para añadir (`manager.add`) y para «Editar cuenta» (cuenta leída del
+  secreto, nunca la contraseña). Guarda el hueco en `heroes.roster` y el secreto con
+  `heroSecrets.save`: con «Recordar», `window.dc.secrets.set`; si responde `unavailable`, la
+  contraseña se usa solo en memoria y el diálogo deshabilita «Recordar» desde entonces. Sin
+  «Recordar», la contraseña va solo a memoria y para **una conexión** (el lanzador la consume al
+  leerla) y se borra la guardada. Contraseña vacía al editar conserva la guardada (y la reescribe
+  si cambia la cuenta). El gestor no renombra filas: al editar una fila desconectada se recrea en
+  su hueco con la etiqueta nueva. Ninguna contraseña va a `window.dc.store` ni a registros (I1).
+- **Botón «Héroes».** Primer botón de `MenuButtons` del banner (prop `heroes: { open, available,
+  onToggle }`, `aria-pressed`, tooltip «Tecla Alt+H»); sin `HeroesHost` (modo réplica) sale
+  deshabilitado. Con el panel abierto, el panel lo tapa: se cierra con su botón, `Alt+H` o `Esc`.
+- **Grabación de atajos.** `ShortcutsTab` avisa con `onRecordingChange` y el host pasa
+  `suspended: true` a `useHeroShortcuts`: mientras se graba, el listener de Héroes (que está en
+  captura sobre `window` y se instala antes que el de la pestaña) no hace nada, ni `Alt+H`, ni
+  `Esc`, ni `Alt+1…8`; la pulsación es solo para la grabación (test `useHeroShortcuts: ignores keys
+  while shortcuts tab records`).
+- **`Ctrl+clic` en el retrato.** La tarjeta para `pointerdown` y `click` (T8) y además el panel está
+  en `hudWindows`, fuera del contenedor del mundo: el clic no llega al canvas. El e2e lo comprueba
+  (cambia a `h2` y ninguna sesión manda nada).
+- **e2e** (`sprint19 switch hero`): tras los atajos, abre el panel con el botón, ve las dos tarjetas
+  (`Dcuno` principal y `Dcdos`), «Ver» pasa a `h1` y `Ctrl+clic` en el retrato a `h2`, ambos sin
+  tráfico; `Alt+H` cierra y abre, `Esc` cierra.

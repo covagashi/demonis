@@ -30,6 +30,11 @@ export interface HeroShortcutsOptions {
   /** Maestro confirmado (sprint 20), si lo hay. */
   readonly confirmedMasterId?: SessionId | null;
   readonly panelOpen: boolean;
+  /**
+   * La pestaña «Atajos» está grabando una combinación (T9): mientras tanto este listener no
+   * actúa (ni `Alt+H`, ni `Esc`, ni los atajos) y la pulsación es para la grabación.
+   */
+  readonly suspended?: boolean;
   /** `Alt+H` (alterna) y `Esc` (solo se llama con el panel abierto). */
   readonly onTogglePanel: () => void;
   /** Foco al mundo tras un cambio de héroe. */
@@ -66,6 +71,7 @@ export function installHeroShortcuts(
 ): () => void {
   const onKeyDown = (ev: KeyboardEvent) => {
     const o = get();
+    if (o.suspended === true) return;
     const consume = () => {
       ev.preventDefault();
       ev.stopPropagation();

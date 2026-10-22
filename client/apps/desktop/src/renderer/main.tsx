@@ -2,11 +2,7 @@ import "@dc/ui/tokens.css";
 import "@dc/ui/base.css";
 import "./app.css";
 
-import {
-  createSession,
-  type HeroSecretsSource,
-  systemClock,
-} from "@dc/game-core";
+import { createSession, systemClock } from "@dc/game-core";
 import { type ReactElement, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ActiveFightHud } from "./fight/ActiveFightHud";
@@ -15,7 +11,9 @@ import { FightPanels } from "./fight/FightPanels";
 import { createHeroesController } from "./heroes/controller";
 import { focusWorld } from "./heroes/focus";
 import { HeroesHost, HeroesPanelSlot } from "./heroes/HeroesHost";
+import { HeroesPanelView } from "./heroes/HeroesPanelView";
 import { installHeroesDemo } from "./heroes/heroesDemo";
+import { createHeroSecrets } from "./heroes/heroSecrets";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
 import { hydrateChatSettings } from "./hud/chatSettings";
 import { hydrateFightSettings } from "./hud/fightSettings";
@@ -68,25 +66,15 @@ async function start(): Promise<void> {
   );
 
   // Héroes (sprint 19, `docs/heroes.md` §9): no en modo réplica (su sesión no es `h1`).
-  const testSecrets = new Map<string, string>();
-  const secrets: HeroSecretsSource = {
-    async get(profileKey) {
-      const fromTest = testSecrets.get(profileKey);
-      if (fromTest !== undefined) return fromTest;
-      try {
-        return await window.dc?.secrets.get(profileKey);
-      } catch {
-        return undefined;
-      }
-    },
-  };
+  // Credenciales: `window.dc.secrets` y la memoria (contraseñas sin recordar y las del e2e).
+  const heroSecrets = createHeroSecrets(window.dc?.secrets);
   const heroes =
     replaySession === null
       ? createHeroesController({
           registry,
           createSession: (id) =>
             createSession({ id, transport, lang, clock: systemClock }),
-          secrets,
+          secrets: heroSecrets.source,
           clock: systemClock,
           focusWorld: () => {
             focusWorld();
@@ -116,7 +104,6 @@ async function start(): Promise<void> {
       services={services}
       hudLeft={<ActiveHudLeft lang={lang} />}
       hudBottom={<ActiveBanner lang={lang} now={sessionNow} />}
-      hudRight={heroes === null ? undefined : <HeroesPanelSlot />}
       hudFight={
         <ActiveFightHud
           lang={lang}
@@ -125,7 +112,12 @@ async function start(): Promise<void> {
           options={<FightOptionsButton />}
         />
       }
-      hudWindows={<FightPanels lang={lang} />}
+      hudWindows={
+        <>
+          <FightPanels lang={lang} />
+          {heroes === null ? null : <HeroesPanelSlot />}
+        </>
+      }
       world={
         <ActiveWorld
           assetsBaseUrl={assetsBaseUrl}
@@ -147,14 +139,19 @@ async function start(): Promise<void> {
         controller={heroes}
         lang={lang}
         now={sessionNow}
-        {...(window.dc?.store === undefined ? {} : { store: window.dc.store })}
+        {...(window.dc?.store === undefined
+          ? {}
+          : { store: window.dc.store, settings: window.dc.store })}
+        secrets={heroSecrets}
+        renderPanel={(api) => (
+          <HeroesPanelView
+            api={api}
+            lang={lang}
+            assetsBaseUrl={assetsBaseUrl}
+          />
+        )}
         {...(boot.test === true
-          ? {
-              testHooks: {
-                secrets: testSecrets,
-                sendCounts: counting.counts,
-              },
-            }
+          ? { testHooks: { sendCounts: counting.counts } }
           : {})}
       >
         {shell}

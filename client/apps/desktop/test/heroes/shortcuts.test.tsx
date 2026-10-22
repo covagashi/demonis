@@ -3,10 +3,19 @@ import {
   DEFAULT_HEROES_CONTROLS,
   DEFAULT_HEROES_PREFERENCES,
   HERO_SESSION_IDS,
+  type HeroesControls,
   type HeroesSnapshot,
   type SessionId,
 } from "@dc/game-core";
-import { renderHook } from "@testing-library/react";
+import { ShortcutsTab } from "@dc/ui";
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+} from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -157,5 +166,91 @@ describe("focusWorld", () => {
     expect(mouse).not.toHaveBeenCalled();
     unregister();
     expect(focusWorld()).toBe(false);
+  });
+});
+
+/** Como en la app: el listener de Héroes se instala antes que el de la pestaña «Atajos». */
+function RecordingApp(props: {
+  select: (id: SessionId) => void;
+  onTogglePanel: () => void;
+  onChange: (next: HeroesControls) => void;
+}) {
+  const [recording, setRecording] = useState(false);
+  useHeroShortcuts({
+    manager: { snapshot: () => snapshot, select: props.select },
+    controls: DEFAULT_HEROES_CONTROLS,
+    preferences: DEFAULT_HEROES_PREFERENCES,
+    panelOpen: true,
+    suspended: recording,
+    onTogglePanel: props.onTogglePanel,
+    focusWorld: () => {},
+  });
+  return (
+    <ShortcutsTab
+      controls={DEFAULT_HEROES_CONTROLS}
+      onChange={props.onChange}
+      onRecordingChange={setRecording}
+    />
+  );
+}
+
+describe("useHeroShortcuts and ShortcutsTab", () => {
+  it("useHeroShortcuts: ignores keys while shortcuts tab records", () => {
+    const select = vi.fn<(id: SessionId) => void>();
+    const onTogglePanel = vi.fn();
+    const onChange = vi.fn<(next: HeroesControls) => void>();
+    const view = render(
+      <RecordingApp
+        select={select}
+        onTogglePanel={onTogglePanel}
+        onChange={onChange}
+      />,
+    );
+    const slot1 = () => screen.getByRole("button", { name: /^Hueco 1: / });
+
+    // Grabando, Alt+2 es la combinación nueva del hueco 1 (inválida: ya es el hueco 2), no un
+    // cambio de héroe.
+    fireEvent.click(slot1());
+    act(() => {
+      press(window, { code: "Digit2", altKey: true });
+    });
+    expect(select).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert").textContent).toContain("ya está en uso");
+
+    // Grabando, Alt+Shift+9 se graba y no llega a los atajos.
+    fireEvent.click(slot1());
+    act(() => {
+      press(window, { code: "Digit9", altKey: true, shiftKey: true });
+    });
+    expect(onChange.mock.calls[0]?.[0].slots[0]).toBe("Alt+Shift+9");
+    expect(select).not.toHaveBeenCalled();
+
+    // Grabando, Alt+H no alterna el panel (es una combinación reservada: error bajo la fila).
+    fireEvent.click(slot1());
+    act(() => {
+      press(window, { code: "KeyH", altKey: true });
+    });
+    expect(onTogglePanel).not.toHaveBeenCalled();
+    expect(onChange).toHaveBeenCalledOnce();
+
+    // Grabando, Esc cancela la grabación y no cierra el panel.
+    fireEvent.click(slot1());
+    act(() => {
+      press(window, { code: "Escape" });
+    });
+    expect(onTogglePanel).not.toHaveBeenCalled();
+    expect(slot1().textContent).not.toBe("Pulsa la combinación…");
+
+    // Sin grabación, los atajos vuelven a actuar.
+    act(() => {
+      press(window, { code: "Digit2", altKey: true });
+    });
+    expect(select).toHaveBeenCalledWith("h2");
+    act(() => {
+      press(window, { code: "Escape" });
+    });
+    expect(onTogglePanel).toHaveBeenCalledOnce();
+    view.unmount();
   });
 });

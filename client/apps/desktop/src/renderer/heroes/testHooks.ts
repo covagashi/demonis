@@ -4,14 +4,15 @@
  * (`NODE_ENV=test`, `test=1` en la query), como `window.__dcTest`. Va aparte de `__dcTest` porque
  * aquel nace y muere con la vista del mundo y este hace falta ya en la pantalla de login.
  *
- * Las contraseñas que recibe `addAccount` van a un mapa en memoria que consulta el lanzador antes
- * que `window.dc.secrets`; nunca se escriben en disco ni en registros.
+ * Las contraseñas que recibe `addAccount` van a la memoria de `heroSecrets.ts` (`setFixed`), que el
+ * lanzador consulta antes que `window.dc.secrets`; nunca se escriben en disco ni en registros.
  */
 
 import type { HeroesSnapshot, SessionId } from "@dc/game-core";
 
 import { showSessionStats } from "../world/showStats";
 import type { HeroesController } from "./controller";
+import type { HeroSecrets } from "./heroSecrets";
 
 export interface DcHeroesTestApi {
   snapshot(): HeroesSnapshot;
@@ -36,7 +37,7 @@ declare global {
 export function installHeroesTestHooks(input: {
   controller: HeroesController;
   /** Secretos en memoria por `profileKey` (los lee el lanzador antes que `window.dc.secrets`). */
-  secrets: Map<string, string>;
+  secrets: Pick<HeroSecrets, "setFixed">;
   sendCounts: () => Record<SessionId, number>;
 }): () => void {
   const { controller, secrets } = input;
@@ -48,7 +49,7 @@ export function installHeroesTestHooks(input: {
       const id = manager.add(account);
       const row = manager.snapshot().sessions.find((r) => r.id === id);
       if (row !== undefined) {
-        secrets.set(
+        secrets.setFixed(
           row.profileKey,
           JSON.stringify({ v: 1, account, password }),
         );

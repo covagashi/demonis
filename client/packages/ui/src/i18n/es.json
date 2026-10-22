@@ -230,6 +230,8 @@
   "hud.menu.friends": "Amigos",
   "hud.menu.guild": "Gremio",
   "hud.menu.options": "Opciones",
+  "hud.menu.heroes": "Héroes",
+  "hud.menu.heroesUnavailable": "Alt+H · Sin modo Héroes en esta ventana",
   "hud.quickBar": "Accesos rápidos",
   "hud.quickBar.tabSpells": "Hechizos",
   "hud.quickBar.tabItems": "Objetos",

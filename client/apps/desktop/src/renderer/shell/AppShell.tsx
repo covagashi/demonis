@@ -20,7 +20,7 @@ export interface AppShellProps {
   hudLeft?: ReactNode;
   /** Banner inferior (sprint 16). */
   hudBottom?: ReactNode;
-  /** Hueco derecho sobre el mundo: panel Héroes (sprint 19, `HeroesPanelSlot`). */
+  /** Hueco derecho sobre el mundo (libre: el panel Héroes va en `hudWindows`, sprint 19). */
   hudRight?: ReactNode;
   /** Paneles de pelea sobre el lienzo (sprint 18). */
   hudWindows?: ReactNode;

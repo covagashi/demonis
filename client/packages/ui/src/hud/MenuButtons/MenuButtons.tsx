@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { Tooltip } from "../../components/Tooltip";
 import { t } from "../../i18n";
 import { HudTip } from "../HudTip";
-import { MENU_ICONS } from "./icons";
+import { HeroesIcon, MENU_ICONS } from "./icons";
 import styles from "./MenuButtons.module.css";
 
 export type PanelId =
@@ -37,10 +37,21 @@ export const MENU_PANELS: readonly MenuPanel[] = [
   { id: "options", key: "O", sprint: 30 },
 ];
 
+/** Botón «Héroes» (sprint 19): abre y cierra el panel Héroes; atajo fijo `Alt+H`. */
+export interface MenuHeroesButton {
+  /** El panel está abierto (`aria-pressed`). */
+  open: boolean;
+  /** Hay modo Héroes en esta ventana (no lo hay en modo réplica). */
+  available: boolean;
+  onToggle: () => void;
+}
+
 export interface MenuButtonsProps {
   /** Paneles que ya existen; el resto sale deshabilitado con «Disponible en el sprint N». */
   availablePanels?: readonly PanelId[];
   onOpenPanel: (id: PanelId) => void;
+  /** Botón «Héroes» delante de los nueve paneles; sin él no se pinta. */
+  heroes?: MenuHeroesButton;
   className?: string;
 }
 
@@ -48,6 +59,7 @@ export interface MenuButtonsProps {
 export function MenuButtons({
   availablePanels = [],
   onOpenPanel,
+  heroes,
   className,
 }: MenuButtonsProps): ReactElement {
   return (
@@ -55,6 +67,36 @@ export function MenuButtons({
       className={[styles.menu, className].filter(Boolean).join(" ")}
       aria-label={t("hud.menu")}
     >
+      {heroes !== undefined && (
+        <Tooltip
+          side="top"
+          content={
+            <HudTip
+              title={t("hud.menu.heroes")}
+              detail={
+                heroes.available
+                  ? t("hud.menu.key", { key: "Alt+H" })
+                  : t("hud.menu.heroesUnavailable")
+              }
+            />
+          }
+        >
+          <button
+            type="button"
+            className={styles.button}
+            aria-label={t("hud.menu.heroes")}
+            aria-keyshortcuts="Alt+H"
+            aria-pressed={heroes.available ? heroes.open : undefined}
+            aria-disabled={!heroes.available || undefined}
+            data-panel="heroes"
+            onClick={() => {
+              if (heroes.available) heroes.onToggle();
+            }}
+          >
+            <HeroesIcon />
+          </button>
+        </Tooltip>
+      )}
       {MENU_PANELS.map((panel) => {
         const available = availablePanels.includes(panel.id);
         const name = t(`hud.menu.${panel.id}`);

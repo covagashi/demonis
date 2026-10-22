@@ -4,7 +4,7 @@ import {
   type HeroesControls,
   type PortraitModifier,
 } from "@dc/game-core";
-import { type ReactElement, useEffect, useState } from "react";
+import { type ReactElement, useEffect, useRef, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { Select } from "../../components/Select";
@@ -16,6 +16,11 @@ export interface ShortcutsTabProps {
   controls: HeroesControls;
   /** Atajos nuevos, ya validados con `cleanControls`; el host los guarda. */
   onChange: (next: HeroesControls) => void;
+  /**
+   * Empieza o termina una grabación. El host suspende con esto sus atajos de Héroes (`Alt+H`,
+   * `Esc`, `Alt+1…8`) para que la pulsación sea solo para la grabación.
+   */
+  onRecordingChange?: (recording: boolean) => void;
 }
 
 /** Fila editable: una acción con nombre y su atajo. */
@@ -96,9 +101,20 @@ function rowLabel(id: RowId): string {
 export function ShortcutsTab({
   controls,
   onChange,
+  onRecordingChange,
 }: ShortcutsTabProps): ReactElement {
   const [recording, setRecording] = useState<RowId | null>(null);
   const [error, setError] = useState<{ row: RowId; text: string } | null>(null);
+
+  // Avisa al host al empezar y al terminar (también al desmontar a media grabación).
+  const anyRecording = recording !== null;
+  const notify = useRef(onRecordingChange);
+  notify.current = onRecordingChange;
+  useEffect(() => {
+    if (!anyRecording) return;
+    notify.current?.(true);
+    return () => notify.current?.(false);
+  }, [anyRecording]);
 
   // Mientras se graba, la pulsación no debe llegar a los atajos de Héroes ni al juego.
   useEffect(() => {

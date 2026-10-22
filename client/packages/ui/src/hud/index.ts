@@ -27,7 +27,12 @@ export type { HeartGaugeProps } from "./HeartGauge";
 export { HeartGauge } from "./HeartGauge";
 export type { MapInfoProps } from "./MapInfo";
 export { MapInfo } from "./MapInfo";
-export type { MenuButtonsProps, MenuPanel, PanelId } from "./MenuButtons";
+export type {
+  MenuButtonsProps,
+  MenuHeroesButton,
+  MenuPanel,
+  PanelId,
+} from "./MenuButtons";
 export { MENU_PANELS, MenuButtons } from "./MenuButtons";
 export type { MinimapProps } from "./Minimap";
 export { Minimap } from "./Minimap";

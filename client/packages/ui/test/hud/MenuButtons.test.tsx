@@ -88,4 +88,41 @@ describe("MenuButtons", () => {
     fireEvent.click(character);
     expect(onOpenPanel).toHaveBeenCalledWith("character");
   });
+
+  it("MenuButtons: heroes button toggles the panel", () => {
+    const onToggle = vi.fn();
+    const { rerender } = render(
+      <MenuButtons
+        onOpenPanel={vi.fn()}
+        heroes={{ open: false, available: true, onToggle }}
+      />,
+    );
+    const buttons = screen.getAllByRole("button");
+    expect(buttons).toHaveLength(10);
+    const heroes = screen.getByRole("button", { name: "Héroes" });
+    expect(buttons[0]).toBe(heroes);
+    expect(heroes.getAttribute("aria-keyshortcuts")).toBe("Alt+H");
+    expect(heroes.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(heroes);
+    expect(onToggle).toHaveBeenCalledOnce();
+
+    rerender(
+      <MenuButtons
+        onOpenPanel={vi.fn()}
+        heroes={{ open: true, available: true, onToggle }}
+      />,
+    );
+    expect(heroes.getAttribute("aria-pressed")).toBe("true");
+
+    // Sin modo Héroes (modo réplica): deshabilitado y sin efecto.
+    rerender(
+      <MenuButtons
+        onOpenPanel={vi.fn()}
+        heroes={{ open: false, available: false, onToggle }}
+      />,
+    );
+    expect(heroes.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(heroes);
+    expect(onToggle).toHaveBeenCalledOnce();
+  });
 });
