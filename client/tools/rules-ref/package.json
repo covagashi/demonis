@@ -1,0 +1,16 @@
+{
+  "name": "@dc/rules-ref",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "tsx src/generate.ts",
+    "gen-terrain": "tsx src/gen-terrain.ts"
+  },
+  "dependencies": {
+    "@dc/game-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0"
+  }
+}

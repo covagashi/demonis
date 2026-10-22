@@ -45,8 +45,45 @@ export interface CellData {
   serverWalkable: boolean;
   isTrigger: boolean;
   isUnwalkableObject: boolean;
-  /** `(groundSlope == 1 ? 0 : 0.5) + (groundLevel - 7)` (`GameCase.java:81-89`, `MapHandler.as:893-899`). */
+  /**
+   * `(groundSlope == 1 ? 0 : 0.5) + (groundLevel - 7)` (`GameCase.java:81-89`, `MapHandler.as:893-899`).
+   * Es la altura del Flash (dibujo, `spriteYOffset`); la de la LdV del servidor es `serverHeight`.
+   */
   height: number;
+  /**
+   * Terreno moderno de la 1.8.102 (`modernTerrain.ts`, `GameCase.java:91-96`): `null` salvo en las
+   * celdas de un mapa admitido por `ModernTerrainCells.admits`, donde lo rellena
+   * `applyModernTerrain`. `modernHeight` = `floor * 27f / 860f`.
+   */
+  modernHeight: number | null;
+  /** Caminable en pelea según el terreno moderno (`terrain.fight`), o `null`. */
+  modernFightWalkable: boolean | null;
+  /**
+   * Caminable fuera de pelea según el terreno moderno (`terrain.roleplay`), o `null`. El servidor
+   * lo usa al validar caminos fuera de pelea; el cliente todavía no (ver `docs/fight.md`, T3b).
+   */
+  modernRoleplayWalkable: boolean | null;
+}
+
+/** Altura que usa el servidor en la LdV (`GameCase.height`): la moderna si la hay. */
+export function serverHeight(
+  cell: Pick<CellData, "height" | "modernHeight">,
+): number {
+  return cell.modernHeight ?? cell.height;
+}
+
+/**
+ * `movement` con que se razona en pelea (A*, alcanzables, `freeCell`, `walkable`). Sin terreno
+ * moderno es `movement`. Con él, el servidor decide por `terrain.fight`
+ * (`GameCase.isWalkable(..., inFight, ...)`, `GameCase.java:117-119`): no caminable → `0`;
+ * caminable → `movement` si ya era 2..7 y, si no, `4` (coste normal del A* del Flash).
+ */
+export function fightMovement(
+  cell: Pick<CellData, "movement" | "modernFightWalkable">,
+): number {
+  if (cell.modernFightWalkable === null) return cell.movement;
+  if (!cell.modernFightWalkable) return 0;
+  return cell.movement >= 2 ? cell.movement : 4;
 }
 
 /** Número de celdas de un mapa `w x h`: `w*h + (w-1)*(h-1)` (479 en 15x17). */
@@ -195,6 +232,9 @@ export function decodeCell(chars10: string): CellData {
       MAP_UNWALKABLE_LAYEROBJECTS.includes(layerObject1Num) ||
       MAP_UNWALKABLE_LAYEROBJECTS.includes(layerObject2Num),
     height: (groundSlope === 1 ? 0 : 0.5) + (groundLevel - 7),
+    modernHeight: null,
+    modernFightWalkable: null,
+    modernRoleplayWalkable: null,
   };
 }
 

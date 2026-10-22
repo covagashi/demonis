@@ -42,11 +42,14 @@
  *  7. Reconstrucción del destino hacia atrás hasta el origen (excluido): un nodo con `movement 0`
  *     vacía lo acumulado y no se añade; el resto se añade delante. Resultado: celdas SIN la de
  *     origen; `from == to` da `[]`.
+ *
+ * En pelea, `movement` es `fightMovement(celda)` (sprint 17 T3b): igual que `movement` salvo en
+ * los mapas con terreno moderno de la 1.8.102, donde manda `terrain.fight` del servidor.
  */
 
 import { CELL_W } from "./constants";
 import { cellToScreen, cellToXY } from "./grid";
-import type { CellData } from "./mapdata";
+import { type CellData, fightMovement } from "./mapdata";
 
 /** Lo que necesita `findPath` de un mapa; `MapState` lo cumple. */
 export interface PathMap {
@@ -162,13 +165,14 @@ export function findPath(
       if (Math.abs(cell.groundLevel - cur.level) >= 2) continue;
       if (cell.active === 0) continue;
       const isGoal = n === to;
-      if (cell.movement === 1 && !isGoal) continue;
+      // En pelea, `movement` con el terreno moderno de la 1.8.102 (`fightMovement`, T3b).
+      const m = opts.fight ? fightMovement(cell) : cell.movement;
+      if (m === 1 && !isGoal) continue;
       if (blockers?.has(n) && (opts.fight || !isGoal)) continue;
       if (!opts.fight && !isGoal && cell.isTrigger) continue;
       if (!isGoal && cell.isUnwalkableObject) continue;
 
-      const endMov1 = isGoal && cell.movement === 1;
-      const m = cell.movement;
+      const endMov1 = isGoal && m === 1;
       const step = base[i] as number;
       const v =
         cur.v +

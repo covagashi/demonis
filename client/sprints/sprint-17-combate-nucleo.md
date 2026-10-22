@@ -155,7 +155,7 @@ y en el placaje (`GA<n>;104/129/102;...`). `params` es todo lo que sigue al terc
 9. **Celdas ocupadas** (para caminos y línea de visión): luchadores vivos y no invisibles. Los
    invisibles no bloquean (`area/map/GameCase.java:144-152, 260-269`).
 
-### Línea de visión del servidor (VERIFICADO `common/PathFinding.java:2563-2629, 2632-2665`; `area/map/GameCase.java:144-152, 229-241`)
+### Línea de visión del servidor (VERIFICADO `common/PathFinding.java:2563-2629, 2631-2666`; `area/map/GameCase.java:153-161, 238-249, 269-278`)
 
 ```
 lineOfSight(map, from, to, occupied):           // occupied = celdas con luchador visible
@@ -182,8 +182,13 @@ cellView(x, y, última):
   pasa si (c.lineOfSight && c.active && c.height <= zRayo && !bloqueadaPorLuchador) o si es la última
 ```
 
-`round(v) = Math.floor(v + 0.5)` (igual que `Math.round` de Java con finitos); `trunc` = `Math.trunc`.
-`height` es `CellData.height` del sprint 11 (`(slope == 1 ? 0 : 0.5) + level - 7`). Duda R §9.5
+`round(v)` = `Math.round` de JS, que coincide con `Math.round` de Java (el entero más cercano y,
+en el empate, hacia `+∞`). **No** es `Math.floor(v + 0.5)`: con `v = 0.49999999999999994` la suma
+redondea a 1 y Java da 0 (corregido en T3b: mapa 10000, `15 -> 74` con `{15}` recorre
+`15, 30, 45, 59, 74, 74`). `trunc` = `Math.trunc`.
+`height` es la altura del servidor (`GameCase.height`, `serverHeight(celda)` en el cliente):
+`(slope == 1 ? 0 : 0.5) + level - 7` del sprint 11 y, en los mapas con terreno moderno de la
+1.8.102, `floor * 27f / 860f` (T3b, `GameCase.java:91-96`; ver `docs/fight.md`, F6). Duda R §9.5
 cerrada: con `S.x == E.x` el bucle exterior no se ejecuta y la pendiente infinita no se usa.
 
 Casos (CALCULADO con un port de referencia del Java sobre el mapa 10000 real; lanzador en 270,
@@ -331,6 +336,12 @@ test se llama `checkSpellCast: server rule when PO bonus pushes max below min`.
   mismas exclusiones de `findPath` (paso 4 de su algoritmo, en pelea), hasta `pm` pasos; devuelve
   `Map<celda, pasos>` sin la de origen. Propiedad: para toda celda devuelta, `findPath(... maxSteps: pm)`
   no es `null` y tiene como mucho `pm` celdas.
+- Terreno moderno (T3b): en los 1.685 mapas 15x21 que admite `ModernTerrainCells.admits`, el servidor
+  decide la caminabilidad de pelea por `terrain.fight` (`GameCase.java:91-96, 117-119`). `findPath`
+  en pelea, `reachableCells` y las reglas `freeCell`/`walkable` de `checkSpellCast` usan
+  `fightMovement(celda)`: `movement` en los mapas clásicos; en los modernos, `0` si `terrain.fight`
+  es falso y, si es cierto, `movement` cuando ya era 2..7 o `4` si no. El placaje no mira la
+  caminabilidad (`PathFinding.java:453-473`).
 - Placaje (`common/Formulas.java:477-509`): `escape(agiM, huidaM, agiP, placajeP) =
   trunc(300 * (aM + 25) / (aM + aP + 50)) - 100` con `aM = max(0, agiM + huidaM)`,
   `aP = max(0, agiP + placajeP)`. Casos: `(0,0,0,0) = 50`, `(100,0,0,0) = 150`, `(0,0,100,0) = -50`,
@@ -437,7 +448,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
 | `packages/game-core/src/selectors/fight.ts` | Selectores |
 | `packages/game-core/src/intents/fight.ts` | Intenciones con reglas locales |
 | `packages/game-core/src/movement/scheduler.ts` | Ampliado: acuses de pelea, `Gt` diferido, `GC1` |
-| `tools/bot/scripts/los-reference.ts`, `fixtures/rules/los-*.json`, `zones-*.json` | Tablas de referencia generadas (T3) |
+| `tools/rules-ref/` (arnés Java y generadores), `fixtures/rules/los-*.json`, `zones-*.json`, `terrain-*.json` | Tablas de referencia generadas con el Java real (T3, T3b) |
 | `fixtures/scenarios/fight-duel.jsonl`, `fight-pvm.jsonl` | Escenarios grabados con el bot (T7) |
 | `packages/game-core/test/{rules,fight,scenarios}/*.test.ts` | Tests |
 | `tools/bot/e2e/sprint17-fight.e2e.ts` | E2E contra Demonis |
@@ -508,7 +519,10 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
      comentarios) que genera `fixtures/rules/los-10000.json` (para 3 lanzadores, 270, 312 y 100, todas
      las celdas caminables a distancia <= 10, con y sin ocupar el destino) y
      `fixtures/rules/zones-10000.json` (formas `P C X L T D O`, tamaños 0 a 4, centros 0, 14, 250, 478 y
-     lanzadores alineados y sin alinear). Se ejecuta con `node tools/bot/scripts/los-reference.ts`.
+     lanzadores alineados y sin alinear). Se ejecutaba con `pnpm exec tsx tools/bot/scripts/los-reference.ts`
+     (Node a secas no resuelve los alias). **Sustituido en T3b** por `tools/rules-ref`: el Java real
+     de la 1.8.102 compilado, con matriz completa de lanzadores y destinos de 10000, 6731 y 31408,
+     ocupaciones al azar y zonas hasta tamaño 20 (ver `docs/fight.md`, §9 T3b).
   3. Implementar `rules/lineOfSight.ts` y `rules/zones.ts` **sin** copiar el script (el script es la
      referencia, la implementación es la de producción) y comprobarlas contra las dos tablas JSON.
   4. Propiedades: `lineOfSight(a, a)` siempre `true`; en un mapa sintético todo plano y con LdV,
@@ -669,7 +683,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
 
 ```bash
 pnpm check                                                     # verde
-node tools/bot/scripts/los-reference.ts                        # escribe fixtures/rules/los-10000.json y zones-10000.json
+pnpm exec tsx tools/rules-ref/src/generate.ts                 # Java 21: escribe fixtures/rules/los-*.json, zones-*.json y terrain-*.json (T3b)
 pnpm vitest run packages/game-core/test/rules packages/game-core/test/fight packages/game-core/test/scenarios/fight.test.ts
 pnpm vitest run packages/protocol/test/fight.test.ts
 pnpm test:e2e -- sprint17                                      # 3 passed

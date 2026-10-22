@@ -1,8 +1,9 @@
 /**
  * Zonas de efecto del servidor (sprint 17 T3, F7). Implementa `getCellListFromAreaString`
- * (`02-game/src/common/PathFinding.java:2059-2183`) para las formas `P C X L T D O`, con
- * `drawCircleBorder` (:138-213), `isValidCoordinate` (:126-137), `getDirBetweenTwoCase`
- * (:2004-2020), `casesByLines` (:2034-2056) y `casesByDistances` (:2257-2275).
+ * (`02-game/src/common/PathFinding.java:2059-2200`) para las formas `P C X L T D O`, con
+ * `drawCircleBorder` (:140-212), `isValidCoordinate` (:126-136), `getDirBetweenTwoCase`
+ * (:2004-2026), `casesByLines` (:2039-2057) y `casesByDistances` (:2256-2277). Referencia
+ * generada con el Java real: `tools/rules-ref` (`fixtures/rules/zones-*.json`).
  *
  * `X`, `O` y `L` calculan los ids con sumas, sin filtro de borde: pueden saltar al otro lado del
  * mapa (no se usa `neighbor` de grid.ts, que filtra). Solo se omiten los ids fuera de
@@ -16,7 +17,15 @@ import { cellCountFor } from "./mapdata";
 export type ZoneReason = "A" | "R" | "T-unaligned" | "unknown";
 
 export interface ZoneInfo {
+  /** Celdas de la zona sin repetir, en el orden de la primera aparición (para dibujar). */
   cells: number[];
+  /**
+   * La lista del servidor tal cual, sin las celdas `null` (fuera del mapa) y CON repeticiones:
+   * `getCasesImpactedInArea` y `GameCase.getTargets` no deduplican (`Effect.java:301-302,
+   * 2962-3004`; `GameCase.java:257-267`) y el efecto se aplica una vez por aparición
+   * (`Effect.java:335-356`). Para predecir objetivos y daño se usa esta lista.
+   */
+  targets: number[];
   exact: boolean;
   reason?: ZoneReason;
 }
@@ -75,12 +84,16 @@ function alignedDir(
   return null;
 }
 
+/**
+ * `mapHeight` es obligatorio: los mapas modernos de la 1.8.102 son 15x21 y `isValidCoordinate` y
+ * `drawCircleBorder` dependen del alto.
+ */
 export function zoneInfo(
   zone: string,
   center: number,
   origin: number,
   mapWidth: number,
-  mapHeight = 17,
+  mapHeight: number,
   cellCount = cellCountFor(mapWidth, mapHeight),
 ): ZoneInfo {
   const w = mapWidth;
@@ -88,6 +101,7 @@ export function zoneInfo(
   const size = zone.length === 2 ? HASH.indexOf(zone.charAt(1)) : -1;
   const only = (reason: ZoneReason): ZoneInfo => ({
     cells: [center],
+    targets: [center],
     exact: false,
     reason,
   });
@@ -96,11 +110,18 @@ export function zoneInfo(
   if (size < 0 || !"PCXLTDO".includes(shape) || shape === "") {
     return only("unknown");
   }
-  if (center < 0 || center >= cellCount) return { cells: [], exact: true };
+  if (center < 0 || center >= cellCount) {
+    return { cells: [], targets: [], exact: true };
+  }
 
-  const out = new Set<number>();
+  // `O` y `T` comprueban `cases.contains` antes de añadir (`PathFinding.java:2135-2143,
+  // 2155-2175`); `C`, `D`, `X`, `L` y `P` no, y pueden repetir celda.
+  const unique = shape === "O" || shape === "T";
+  const out: number[] = [];
   const add = (id: number): void => {
-    if (id >= 0 && id < cellCount) out.add(id);
+    if (id < 0 || id >= cellCount) return;
+    if (unique && out.includes(id)) return;
+    out.push(id);
   };
   const addXY = (x: number, y: number): void => add(xyToCell(x, y, w));
   const c = cellToXY(center, w);
@@ -180,15 +201,16 @@ export function zoneInfo(
       break;
     }
   }
-  return { cells: [...out], exact: true };
+  return { cells: [...new Set(out)], targets: out, exact: true };
 }
 
+/** `zoneInfo(...).cells`: celdas sin repetir, para dibujar la zona. */
 export function zoneCells(
   zone: string,
   center: number,
   origin: number,
   mapWidth: number,
-  mapHeight = 17,
+  mapHeight: number,
   cellCount = cellCountFor(mapWidth, mapHeight),
 ): number[] {
   return zoneInfo(zone, center, origin, mapWidth, mapHeight, cellCount).cells;

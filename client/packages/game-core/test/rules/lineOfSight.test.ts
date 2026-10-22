@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-
+import { buildMapState } from "../../src/map/mapState";
 import {
   type CellData,
   decodeCell,
@@ -7,13 +7,36 @@ import {
   lineOfSightTrace,
   type PathMap,
 } from "../../src/rules";
-import { cellsOf } from "./mapFixtures";
+import { cellsOf, loadMapFixture, plainOf } from "./mapFixtures";
 
-const rawJson = import.meta.glob("../../../../fixtures/rules/los-10000.json", {
+/** Tablas del Java real (`tools/rules-ref`): 10000, 6731 y 31408. */
+const rawJson = import.meta.glob("../../../../fixtures/rules/los-*.json", {
   query: "?raw",
   import: "default",
   eager: true,
 });
+
+interface LosRef {
+  map: number;
+  width: number;
+  cellCount: number;
+  modernTerrain: boolean;
+  occupiedFrom: string[];
+  occupiedBoth: string[];
+  traces: {
+    from: number;
+    to: number;
+    occupied: number[];
+    visible: boolean;
+    blockedAt: number | null;
+    visited: number[];
+    javaException?: boolean;
+  }[];
+}
+
+function losRefs(): LosRef[] {
+  return Object.values(rawJson).map((t) => JSON.parse(String(t)) as LosRef);
+}
 
 function map10000(): PathMap {
   return { width: 15, cellCount: 479, cells: cellsOf(10000) };
@@ -268,27 +291,81 @@ describe("lineOfSight", () => {
   });
 
   it("lineOfSight: matches reference json", () => {
-    const entry = Object.values(rawJson)[0];
-    if (entry === undefined)
-      throw new Error("falta fixtures/rules/los-10000.json");
-    const ref = JSON.parse(String(entry)) as {
-      cases: {
-        from: number;
-        to: number;
-        occupiedTarget: boolean;
-        visible: boolean;
-        blockedAt: number | null;
-        visited: number[];
-      }[];
-    };
-    expect(ref.cases.length).toBeGreaterThan(500);
-    const m = map10000();
-    for (const c of ref.cases) {
-      const occ = new Set([c.from]);
-      if (c.occupiedTarget) occ.add(c.to);
-      const t = lineOfSightTrace(m, c.from, c.to, occ);
-      expect({ ...c, ...t }).toEqual({ ...c });
+    // Java 1.8.102 compilado (`tools/rules-ref`): matriz completa lanzador x destino de cada mapa
+    // (lanzador ocupado; lanzador y destino ocupados) y trazas con ocupaciones al azar.
+    const refs = losRefs();
+    expect(refs.map((r) => r.map).sort((a, b) => a - b)).toEqual([
+      6731, 10000, 31408,
+    ]);
+    for (const ref of refs) {
+      const m: PathMap = {
+        width: ref.width,
+        cellCount: ref.cellCount,
+        cells: cellsOf(ref.map),
+      };
+      expect(m.cells.some((c) => c.modernHeight !== null)).toBe(
+        ref.modernTerrain,
+      );
+      const mismatches: string[] = [];
+      for (const [matrix, both] of [
+        [ref.occupiedFrom, false],
+        [ref.occupiedBoth, true],
+      ] as const) {
+        expect(matrix.length).toBe(ref.cellCount);
+        for (let from = 0; from < ref.cellCount; from++) {
+          const row = matrix[from] as string;
+          for (let to = 0; to < ref.cellCount; to++) {
+            const occ = new Set([from]);
+            if (both) occ.add(to);
+            const got = lineOfSight(m, from, to, occ);
+            if (got !== (row.charAt(to) === "T") && mismatches.length < 10) {
+              mismatches.push(`${ref.map} ${from}->${to} both=${both}`);
+            }
+          }
+        }
+      }
+      expect(mismatches).toEqual([]);
+      expect(ref.traces.length).toBeGreaterThan(1000);
+      for (const c of ref.traces) {
+        const t = lineOfSightTrace(m, c.from, c.to, new Set(c.occupied));
+        const { javaException: _, ...want } = c;
+        expect({ map: ref.map, ...want, ...t }).toEqual({
+          map: ref.map,
+          ...want,
+        });
+      }
     }
+  });
+
+  it("lineOfSight: Java Math.round at 0.49999999999999994", () => {
+    // Revisión de T3 contra el Java compilado: `slope * xo + icpt` da 0.49999999999999994 en
+    // 15 -> 74; `Math.round` de Java (y de JS) da 0, `floor(v + 0.5)` daba 1 y se saltaba la 45.
+    expect(lineOfSightTrace(map10000(), 15, 74, new Set([15]))).toEqual({
+      visible: true,
+      blockedAt: null,
+      visited: [15, 30, 45, 59, 74, 74],
+    });
+  });
+
+  it("lineOfSight: modern terrain of map 31408 (GDM)", () => {
+    // `GameCase.java:91-96`: en los mapas modernos admitidos la altura es `floor * 27f / 860f`.
+    // Java compilado: `checkView(31408, 87, 462)` con luchador en 87 da `false`.
+    const fx = loadMapFixture(31408);
+    const built = buildMapState({
+      kind: "map.dataFull",
+      mapId: fx.id,
+      date: fx.date,
+      width: fx.width,
+      height: fx.height,
+      backgroundId: 0,
+      musicId: 0,
+      ambianceId: 0,
+      outdoor: true,
+      capabilities: 0,
+      mapData: plainOf(31408),
+    });
+    if (!built.ok) throw new Error(built.error);
+    expect(lineOfSight(built.grid, 87, 462, new Set([87]))).toBe(false);
   });
 
   it("lineOfSight: invisible fighter does not block", () => {

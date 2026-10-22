@@ -3,7 +3,8 @@
  * (`02-game/src/fight/Fight.java:3405-3649`; alcance :3576-3618, enfriamiento y límites :3618-3649)
  * más las dos reglas del Flash al final (`freeCell`, `walkable`; `SpellsManager.as:211-247`,
  * `GameManager.as:382-407`), firmadas por el usuario el 10-oct-2026. El nivel mínimo no se
- * comprueba (el servidor no lo hace al lanzar).
+ * comprueba (el servidor no lo hace al lanzar). `freeCell` y `walkable` miran `fightMovement` de
+ * la celda: en los mapas con terreno moderno de la 1.8.102 manda `terrain.fight` (T3b).
  *
  * Datos del grado en el lang (`spells.S[id].l<nivel>`): 2 PA, 3 PO mín., 4 PO máx., 7 solo en
  * línea, 8 LdV, 9 celda libre, 10 PO modificable, 12 por turno, 13 por objetivo, 14 intervalo,
@@ -16,6 +17,7 @@ import type { SpellCastState } from "../state/fight";
 import { HASH } from "./constants";
 import { cellToXY, distance } from "./grid";
 import { lineOfSight } from "./lineOfSight";
+import { fightMovement } from "./mapdata";
 import type { PathMap } from "./pathfinding";
 
 export interface SpellZone {
@@ -218,10 +220,10 @@ export function checkSpellCast(input: SpellCastInput): SpellCastResult {
     grade.freeCell &&
     (input.targetFighterId !== null ||
       input.occupied.has(input.cell) ||
-      target.movement <= 1)
+      fightMovement(target) <= 1)
   ) {
     return fail("freeCell");
   }
-  if (!grade.needLos && target.movement === 0) return fail("walkable");
+  if (!grade.needLos && fightMovement(target) === 0) return fail("walkable");
   return { ok: true };
 }
