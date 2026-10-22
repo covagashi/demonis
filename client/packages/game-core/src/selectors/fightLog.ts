@@ -69,7 +69,8 @@ function message(
 ): string {
   const fromLang = actorLangOf(lang).text(key, params);
   // El lang del Flash marca con HTML (`<b>%1</b> pierde <b>%2</b> PDV.`); el chat pinta texto plano.
-  if (fromLang !== null && fromLang !== "") return fromLang.replace(/<[^>]*>/g, "");
+  if (fromLang !== null && fromLang !== "")
+    return fromLang.replace(/<[^>]*>/g, "");
   return fill(TEMPLATES[key] ?? key, params);
 }
 
