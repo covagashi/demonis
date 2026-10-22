@@ -328,6 +328,10 @@ export type Intent =
   | SayIntent
   | SetChannelIntent
   | HeroesEnableIntent
+  | HeroTeamReadIntent
+  | HeroTeamQueryIntent
+  | HeroTeamQuestsIntent
+  | HeroTeamActionIntent
   | FightIntent;
 
 export type IntentFailure =

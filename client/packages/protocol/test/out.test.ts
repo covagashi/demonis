@@ -11,6 +11,7 @@ describe("out", () => {
       "demonis",
       "fight",
       "game",
+      "heroes",
       "hud",
       "login",
       "move",

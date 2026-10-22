@@ -10,6 +10,7 @@ export {
   type FightOut,
   type GameLanguage,
   type GameOut,
+  type HeroesOut,
   type HudOut,
   type LoginOut,
   type MoveOut,
@@ -161,6 +162,11 @@ export {
   parseFightAction,
 } from "./packets/fightActions";
 export type { GameHelloPacket, GamePacket } from "./packets/game";
+export type {
+  HeroesPacket,
+  HeroesQuestTicketPacket,
+  HeroesTeamPacket,
+} from "./packets/heroes";
 export type {
   HudPacket,
   InventoryPodsPacket,
