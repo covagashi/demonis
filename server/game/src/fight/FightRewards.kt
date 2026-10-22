@@ -63,7 +63,7 @@ fun Fight.getGE(win: Int): String {
     val packet = StringBuilder()
     packet.append("GE").append(System.currentTimeMillis() - getStartTime())
     if (getType() == Constant.FIGHT_TYPE_PVM && getMobGroup() != null)
-        packet.append(';').append(getMobGroup().getStarBonus())
+        packet.append(';').append(getMobGroup()!!.getStarBonus())
     packet.append("|").append(this.getInit0().getId()).append("|").append(type).append("|")
     var winners: ArrayList<Fighter> = ArrayList()
     val loosers: ArrayList<Fighter> = ArrayList()
@@ -441,7 +441,7 @@ fun Fight.getGE(win: Int): String {
         // Cálculo the total prospecting.
         var totalProspecting = 0
         var challengeFactor = 0
-        var starFactor = if (this.getMobGroup() != null) (this.getMobGroup().getStarBonus() / 100) + 1 else 1
+        var starFactor = if (this.getMobGroup() != null) (this.getMobGroup()!!.getStarBonus() / 100) + 1 else 1
         val chancebase = 1.0
         for (fighter in winners)
             if(fighter != null && !fighter.isDouble())
@@ -625,7 +625,7 @@ fun Fight.getGE(win: Int): String {
                 }
                 Constant.FIGHT_TYPE_PVM -> {
                     try {
-                        val group = this.getMobGroup()
+                        val group = this.getMobGroup()!!
                         if (team) { // Jugadores have loose the pelea, mob victoria the pelea
                             objects = ArrayList()
                             for (fighter in loosers) {
@@ -741,7 +741,7 @@ fun Fight.getGE(win: Int): String {
                 /** Xp,kamas **/
                 if (player != null) {
                     //xpPlayer = FormuleOfficiel.getXp(i, winners, totalXP, nbbonus, (getMobGroup() != null ? getMobGroup().getStarBonus() : 0), challXp, lvlMax, lvlMin, lvlLoosers, lvlWinners)
-                    xpPlayer2 = FormuleOfficiel.getXp2(i, winners, totalXP.toLong(),BonuslvlMoyen , (if (getMobGroup() != null) getMobGroup().getStarBonus() else 0), challXp, lvlMax, lvlMin, lvlLoosers, lvlWinners,BonusPerdiffip,BonusPerdiffclasse,player.isXpOffilike)
+                    xpPlayer2 = FormuleOfficiel.getXp2(i, winners, totalXP.toLong(),BonuslvlMoyen , (if (getMobGroup() != null) getMobGroup()!!.getStarBonus() else 0), challXp, lvlMax, lvlMin, lvlLoosers, lvlWinners,BonusPerdiffip,BonusPerdiffclasse,player.isXpOffilike)
                     //player.sendMessage("Con el antiguo método de cálculo habrías ganado " + xpPlayer+ " XP")
                     XP.set(xpPlayer2)
                     if(player.isXpOffilike)
@@ -1204,7 +1204,7 @@ fun Fight.getGE(win: Int): String {
                         var bouftou = 0
                         var tofu = 0
 
-                        for (mob in getMobGroup().getMobs().values) {
+                        for (mob in getMobGroup()!!.getMobs().values) {
                             when ((mob.template.getId()).toInt()) {
                                 793 -> {
                                     bouftou++
@@ -1514,7 +1514,7 @@ fun Fight.getGE(win: Int): String {
                     }
                 } else {
                     // La se hace repop el grupo hotomani
-                    val group = this.getMobGroup()
+                    val group = this.getMobGroup()!!
                     if (ArrayUtils.contains(Constant.HOTOMANI_MAPID, map!!.getId().toInt())) {
                         Hotomani.spawnOldGroupHotomani(map!!.getId(), group)
                     }
@@ -1525,7 +1525,7 @@ fun Fight.getGE(win: Int): String {
 
         if (Collector.getCollectorByMapId(getMap().getId()) != null && getType() == Constant.FIGHT_TYPE_PVM) {
             val collector = Collector.getCollectorByMapId(getMap().getId())!!
-            val winxp = FormuleOfficiel.getXp(collector, winners, totalXP, nbbonus.toByte(), (if (getMobGroup() != null) getMobGroup().getStarBonus() else 0), challXp, lvlMax, lvlMin, lvlLoosers, lvlWinners) / 10
+            val winxp = FormuleOfficiel.getXp(collector, winners, totalXP, nbbonus.toByte(), (if (getMobGroup() != null) getMobGroup()!!.getStarBonus() else 0), challXp, lvlMax, lvlMin, lvlLoosers, lvlWinners) / 10
             val winkamas = Math.floor(Formulas.getKamasWinPerco(kamas!!.first, kamas.second).toDouble()).toLong()
             collector.xp = collector.xp + winxp
             collector.kamas = collector.kamas + winkamas

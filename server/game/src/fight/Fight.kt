@@ -138,7 +138,7 @@ class Fight {
                 SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 4, fight.init0!!.getId(), fight!!.mobGroup!!.getId(), (fight.init0!!.getPlayer()!!.getCurCell()!!.getId() + 1), "0;-1", fight.mobGroup!!.getCellId(), "1;-1")
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), fight.init0!!.getId(), fight.init0!!)
                 for (F in fight.team1.entries)
-                    SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.map!!, fight.getMobGroup().getId(), F.value)
+                    SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.map!!, fight.getMobGroup()!!.getId(), F.value)
             } else if (fight.type == Constant.FIGHT_TYPE_PVT) {
                 SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 5, fight.init0!!.getId(), fight.collector!!.id, (fight.init0!!.getPlayer()!!.getCurCell()!!.getId() + 1), "0;-1", fight.collector!!.cell, "3;-1")
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), fight.init0!!.getId(), fight.init0!!)
@@ -506,7 +506,7 @@ class Fight {
                 hasGrasme = true
             if(MG.template.getId() == 865)
                 hasGrozil = true
-            if(this.getMobGroup().isHotomani){
+            if(this.getMobGroup()!!.isHotomani){
                 MG = entry.value.getCopy()
                 fightdifficulty = 4
             }
@@ -1224,8 +1224,9 @@ class Fight {
 
     fun getFrigostEncounterId(): Int {return feature.frigost.quests.QuestCombats.identity(this.getMobGroup());}
 
-    fun getMobGroup(): Monster.MobGroup {
-        return mobGroup!!
+    // Como en el Java (Fight.java:1184-1186): nulable; un duelo no tiene grupo de monstruos.
+    fun getMobGroup(): Monster.MobGroup? {
+        return mobGroup
     }
 
     fun setMobGroup(mobGroup: Monster.MobGroup) {

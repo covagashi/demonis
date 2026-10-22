@@ -77,10 +77,10 @@ fun Fight.startFightOnce() {
         return
 
     if (this.getType() == Constant.FIGHT_TYPE_PVM) {
-        if (this.getMobGroup().isFix() && isCheckTimer() && this.getMapOld().getId().toInt() != 6826 && this.getMapOld().getId().toInt() != 10332 && this.getMapOld().getId().toInt() != 7388 && !ArrayUtils.contains(Constant.HOTOMANI_MAPID,this.getMapOld().getId().toInt()) )
-            this.getMapOld().spawnAfterTimeGroupFix(this.getMobGroup().getCellId()) // Respawn de un grupo arregla
+        if (this.getMobGroup()!!.isFix() && isCheckTimer() && this.getMapOld().getId().toInt() != 6826 && this.getMapOld().getId().toInt() != 10332 && this.getMapOld().getId().toInt() != 7388 && !ArrayUtils.contains(Constant.HOTOMANI_MAPID,this.getMapOld().getId().toInt()) )
+            this.getMapOld().spawnAfterTimeGroupFix(this.getMobGroup()!!.getCellId()) // Respawn de un grupo arregla
         if(!Config.INSTANCE.HEROIC)
-            if (!this.getMobGroup().isFix() && this.isCheckTimer())
+            if (!this.getMobGroup()!!.isFix() && this.isCheckTimer())
                 this.getMapOld().spawnAfterTimeGroup() // Respawn de un grupo
     }
 
@@ -966,7 +966,7 @@ private fun Fight.addChevalier() {
         a++
     }
     setMobGroup(Monster.MobGroup(getMapOld().nextObjectId, getInit0().getPlayer()!!.getCurCell()!!.getId(), groupData))
-    for (entry in getMobGroup().getMobs().entries) {
+    for (entry in getMobGroup()!!.getMobs().entries) {
         entry.value.setInFightID(entry.key)
         getTeam1().put(entry.key, Fighter(this, entry.value))
     }
@@ -985,8 +985,8 @@ private fun Fight.addChevalier() {
             f.setCell(cell)
             f.getCell()!!.addFighter(f)
             f.setTeam(1)
-            SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_MAP(getInit0().getPlayer()!!.getCurMap(), getMobGroup().getId(), entry.value)
-            SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_MAP(getInit1().getPlayer()!!.getCurMap(), getMobGroup().getId(), entry.value)
+            SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_MAP(getInit0().getPlayer()!!.getCurMap(), getMobGroup()!!.getId(), entry.value)
+            SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_MAP(getInit1().getPlayer()!!.getCurMap(), getMobGroup()!!.getId(), entry.value)
         }
     }
     SocketManager.GAME_SEND_MAP_FIGHT_GMS_PACKETS_TO_FIGHT(this, 7, getMap())
