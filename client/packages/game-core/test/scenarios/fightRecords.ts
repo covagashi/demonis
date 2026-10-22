@@ -146,6 +146,7 @@ const MAX_STEPS = 400_000;
 /** Reproduce el escenario completo con una sesión por `s` del fichero. */
 export async function runFightScenario(
   records: readonly FixtureRecord[],
+  observe?: (sessionId: string, state: SessionState) => void,
 ): Promise<SessionOutcome[]> {
   const clock = createFakeClock();
   const replay = createReplayTransport(records, {
@@ -181,6 +182,7 @@ export async function runFightScenario(
     const snapshots: Partial<FightSnapshots> = {};
     const fightPhases: string[] = [];
     session.subscribe((s) => {
+      observe?.(id, s);
       const f = s.fight;
       if (f === null) return;
       if (fightPhases.at(-1) !== f.phase) fightPhases.push(f.phase);

@@ -1,14 +1,36 @@
 /**
  * Selectores de presentación de la pelea (sprint 18, T2). Firmas y tipos congelados por T1
- * (`docs/fight-ui.md` §10); los cuerpos los escribe T2 con sus tests. Puros: leen el estado de la
- * sesión (inmediato, `docs/fight-ui.md` §6) y nunca envían nada (V1).
+ * (`docs/fight-ui.md` §10). Puros: leen el estado de la sesión (inmediato, `docs/fight-ui.md` §6)
+ * y nunca envían nada (V1). La línea de visión y el resto de comprobaciones del lanzamiento son
+ * las del servidor (`selectSpellCast`, sprint 17).
  */
 
 import type { LangData } from "../lang/types";
+import {
+  cellToXY,
+  effectivePoMax,
+  enemiesAround,
+  HASH,
+  type SpellGradeData,
+  spellCooldown,
+  spellGrade,
+  truncateAtTackle,
+  zoneInfo,
+} from "../rules";
 import type { FightChallenge, FighterKind, FightTeam } from "../state/fight";
+import { selectMapGrid } from "../state/selectors";
 import type { SessionState } from "../state/types";
-
-const T2 = "sprint 18 T2: sin implementar";
+import {
+  selectEnemyCells,
+  selectFight,
+  selectFightPath,
+  selectIsMyTurn,
+  selectPlayedFighter,
+  selectPlayedId,
+  selectReachable,
+  selectSpellCast,
+} from "./fight";
+import { fighterGfx, fighterLevel, fighterName, spellName } from "./fightNames";
 
 /** Colocación (`selectPlacementView`). */
 export interface PlacementView {
@@ -92,45 +114,293 @@ export interface MovePreview {
   stopsAt: number | null;
 }
 
-export function selectPlacementView(_state: SessionState): PlacementView {
-  throw new Error(T2);
+const NO_CELLS: readonly [readonly number[], readonly number[]] = [[], []];
+
+export function selectPlacementView(state: SessionState): PlacementView {
+  const fight = selectFight(state);
+  if (fight === null) {
+    return {
+      myTeam: null,
+      cells: NO_CELLS,
+      free: [],
+      ready: new Set(),
+      endsAt: null,
+      canReady: false,
+      challenges: [],
+    };
+  }
+  const occupied = new Set<number>();
+  const ready = new Set<number>();
+  for (const f of fight.fighters.values()) {
+    if (f.dead) continue;
+    occupied.add(f.cell);
+    if (f.ready) ready.add(f.id);
+  }
+  const mine = fight.myTeam === null ? [] : fight.placementCells[fight.myTeam];
+  return {
+    myTeam: fight.myTeam,
+    cells: fight.placementCells,
+    free: mine.filter((cell) => !occupied.has(cell)),
+    ready,
+    endsAt: fight.placementEndsAt,
+    canReady:
+      fight.phase === "placement" &&
+      !fight.spectator &&
+      selectPlayedFighter(state) !== null,
+    challenges: fight.challenges,
+  };
 }
 
 export function selectTimeline(
-  _state: SessionState,
-  _lang: LangData,
+  state: SessionState,
+  lang: LangData,
 ): TimelineRow[] {
-  throw new Error(T2);
+  const fight = selectFight(state);
+  if (fight === null) return [];
+  const playedId = selectPlayedId(state);
+  const ownId = state.character?.id ?? null;
+  const controllable = new Set(fight.summons?.controllable ?? []);
+  const rows: TimelineRow[] = [];
+  for (const id of fight.turnOrder) {
+    const f = fight.fighters.get(id);
+    if (f === undefined || f.dead) continue;
+    rows.push({
+      id,
+      name: fighterName(state, lang, id),
+      level: fighterLevel(state, lang, id),
+      team: f.team,
+      kind: f.kind,
+      gfxId: fighterGfx(state, id),
+      // Un invisible no enseña la vida: la UI pinta «?».
+      hp: f.hidden ? null : f.hp,
+      hpMax: f.hidden ? null : (f.hpMax ?? f.hp),
+      current: fight.turn?.actorId === id,
+      hidden: f.hidden,
+      isPlayed: id === playedId,
+      controllable: id === ownId || controllable.has(id),
+    });
+  }
+  return rows;
 }
 
 /** Ms que quedan del turno en curso (`turn.startedAt + durationMs - now`, mínimo 0); `null` sin turno. */
 export function selectTurnRemainingMs(
-  _state: SessionState,
-  _now: number,
+  state: SessionState,
+  now: number,
 ): number | null {
-  throw new Error(T2);
+  const turn = selectFight(state)?.turn;
+  if (turn === null || turn === undefined) return null;
+  return Math.max(0, turn.startedAt + turn.durationMs - now);
+}
+
+/** Posición de cada hechizo en la barra (la más baja si estuviera repetido). */
+function positionsOf(state: SessionState): Map<number, number> {
+  const positions = new Map<number, number>();
+  for (const [position, spellId] of state.spells.shortcuts) {
+    const prev = positions.get(spellId);
+    if (prev === undefined || position < prev) positions.set(spellId, position);
+  }
+  return positions;
 }
 
 export function selectSpellBar(
-  _state: SessionState,
-  _lang: LangData,
+  state: SessionState,
+  lang: LangData,
   _now: number,
 ): SpellBarEntry[] {
-  throw new Error(T2);
+  const fight = selectFight(state);
+  if (fight === null) return [];
+  const me = selectPlayedFighter(state);
+  const myTurn = selectIsMyTurn(state);
+  const casts = me === null ? null : (fight.spellCasts.get(me.id) ?? null);
+  const positions = positionsOf(state);
+  const entries: SpellBarEntry[] = [];
+  for (const spell of state.spells.byId.values()) {
+    const grade = spellGrade(lang, spell.id, spell.level);
+    const cooldownTurns =
+      grade === null ? 0 : spellCooldown(casts, spell.id, grade.interval);
+    // Mismo orden que `checkSpellCast`, pero sin mirar la celda.
+    let availability: SpellAvailability = "ok";
+    if (!myTurn) {
+      availability = "notMyTurn";
+    } else if (grade !== null && (me?.ap ?? 0) < grade.ap) {
+      availability = "ap";
+    } else if (
+      grade !== null &&
+      (grade.requiredStates.some((s) => !me?.states.has(s)) ||
+        grade.forbiddenStates.some((s) => me?.states.has(s)))
+    ) {
+      availability = "state";
+    } else if (cooldownTurns > 0) {
+      availability = "cooldown";
+    } else if (
+      grade !== null &&
+      grade.perTurn > 0 &&
+      (casts?.perTurn.get(spell.id) ?? 0) >= grade.perTurn
+    ) {
+      availability = "perTurn";
+    }
+    entries.push({
+      spellId: spell.id,
+      level: spell.level,
+      position: positions.get(spell.id) ?? null,
+      name: spellName(lang, spell.id),
+      iconRef: spell.id,
+      availability,
+      cooldownTurns,
+    });
+  }
+  return entries.sort(
+    (a, b) =>
+      (a.position ?? Number.POSITIVE_INFINITY) -
+        (b.position ?? Number.POSITIVE_INFINITY) || a.spellId - b.spellId,
+  );
 }
 
+const EMPTY_PREVIEW: SpellPreview = {
+  rangeCells: [],
+  allowedCells: [],
+  zoneCells: [],
+  canCast: false,
+  reason: null,
+};
+
+/**
+ * Grado del arma: Demonis no manda datos de arma, así que se previsualiza el alcance 1 a 1 y una
+ * sola celda de zona (pregunta abierta 3 del sprint 18; `docs/fight-ui.md` §2, modo `weapon`).
+ */
+const WEAPON_GRADE: SpellGradeData = {
+  ap: 0,
+  poMin: 1,
+  poMax: 1,
+  lineOnly: false,
+  needLos: false,
+  freeCell: false,
+  poModifiable: false,
+  perTurn: 0,
+  perTarget: 0,
+  interval: 0,
+  zones: [{ shape: "P", size: 0 }],
+  requiredStates: [],
+  forbiddenStates: [],
+  minLevel: 0,
+};
+
 export function selectSpellPreview(
-  _state: SessionState,
-  _lang: LangData,
-  _spell: number | "weapon",
-  _hoverCell: number | null,
+  state: SessionState,
+  lang: LangData,
+  spell: number | "weapon",
+  hoverCell: number | null,
 ): SpellPreview {
-  throw new Error(T2);
+  const me = selectPlayedFighter(state);
+  const grid = selectMapGrid(state);
+  if (me === null || grid === null) return EMPTY_PREVIEW;
+  const grade =
+    spell === "weapon"
+      ? WEAPON_GRADE
+      : spellGrade(lang, spell, state.spells.byId.get(spell)?.level ?? 0);
+  if (grade === null) return EMPTY_PREVIEW;
+
+  // Alcance: círculo (`C`) o líneas (`X`) con la PO efectiva; con PO máxima 63, todo el mapa.
+  const poMax = effectivePoMax(
+    grade.poMin,
+    grade.poMax,
+    grade.poModifiable,
+    state.stats?.range ?? 0,
+  );
+  const everywhere = grade.poMax >= 63;
+  const from = cellToXY(me.cell, grid.width);
+  const rangeCells: number[] = [];
+  for (let cell = 0; cell < grid.cellCount; cell++) {
+    const p = cellToXY(cell, grid.width);
+    const d = Math.abs(p.x - from.x) + Math.abs(p.y - from.y);
+    if (d < grade.poMin) continue;
+    if (!everywhere) {
+      if (d > poMax) continue;
+      if (grade.lineOnly && p.x !== from.x && p.y !== from.y) continue;
+    }
+    rangeCells.push(cell);
+  }
+
+  // Comprobación de lanzamiento: la del servidor para hechizos; para el arma, turno y distancia 1.
+  const check = (
+    cell: number,
+  ): { ok: true } | { ok: false; reason: string } => {
+    if (spell !== "weapon") return selectSpellCast(state, lang, spell, cell);
+    if (!selectIsMyTurn(state)) return { ok: false, reason: "notMyTurn" };
+    return rangeCells.includes(cell)
+      ? { ok: true }
+      : { ok: false, reason: "range" };
+  };
+  const allowedCells = rangeCells.filter((cell) => check(cell).ok);
+  if (hoverCell === null) {
+    return {
+      rangeCells,
+      allowedCells,
+      zoneCells: [],
+      canCast: false,
+      reason: null,
+    };
+  }
+  const cast = check(hoverCell);
+  if (!cast.ok) {
+    return {
+      rangeCells,
+      allowedCells,
+      zoneCells: [],
+      canCast: false,
+      reason: cast.reason,
+    };
+  }
+  // Zona de efecto bajo el puntero: cada zona del grado salvo `tamaño >= 63` con forma distinta de `L`.
+  const zone = new Set<number>();
+  for (const z of grade.zones) {
+    if (z.size >= 63 && z.shape !== "L") continue;
+    const info = zoneInfo(
+      `${z.shape}${HASH.charAt(z.size)}`,
+      hoverCell,
+      me.cell,
+      grid.width,
+      grid.height,
+      grid.cellCount,
+    );
+    for (const cell of info.cells) zone.add(cell);
+  }
+  return {
+    rangeCells,
+    allowedCells,
+    zoneCells: [...zone],
+    canCast: true,
+    reason: null,
+  };
 }
 
 export function selectMovePreview(
-  _state: SessionState,
-  _hoverCell: number | null,
+  state: SessionState,
+  hoverCell: number | null,
 ): MovePreview {
-  throw new Error(T2);
+  const me = selectPlayedFighter(state);
+  const grid = selectMapGrid(state);
+  const reach = selectReachable(state);
+  if (me === null || grid === null) {
+    return { reach, path: null, tackleRisk: false, stopsAt: null };
+  }
+  // Riesgo de placaje: el servidor solo corta con 1 a 3 enemigos alrededor (`rules/tackle.ts`).
+  const enemies = selectEnemyCells(state);
+  const around = enemiesAround(me.cell, grid.width, grid.cellCount, enemies);
+  const tackleRisk = around >= 1 && around <= 3;
+  const path =
+    hoverCell !== null && reach.has(hoverCell)
+      ? selectFightPath(state, hoverCell)
+      : null;
+  if (path === null) return { reach, path: null, tackleRisk, stopsAt: null };
+  // Dónde cortaría el servidor: la primera celda del camino con 1 a 3 enemigos alrededor.
+  const cells = [me.cell, ...path];
+  const cut = truncateAtTackle(cells, grid, enemies);
+  return {
+    reach,
+    path,
+    tackleRisk,
+    stopsAt: cut.length < cells.length ? (cut[cut.length - 1] ?? null) : null,
+  };
 }
