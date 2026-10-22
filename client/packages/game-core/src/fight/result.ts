@@ -46,6 +46,29 @@ export function clearEndedFight(state: SessionState): SessionState {
     ...state,
     fight: null,
     lastFightResult: state.fight.result,
+    lastFightEnergyLost: state.fight.energyLost,
     actors: NO_ACTORS,
   };
+}
+
+/**
+ * `Im034;<energía>` en pelea (revisión final del sprint 18): se guarda en `FightState.energyLost`
+ * para la ventana de derrota. Demonis lo manda antes del `GE` (`Fight.java:5148` dentro de
+ * `onPlayerLoose`, llamado antes del `player.send(packet)` del `GE`, `:4917`), así que se asocia a la
+ * pelea en curso; fuera de pelea no se asocia a nada. La línea de chat sale igual (`reduceChat`).
+ */
+export function noteFightEnergy(
+  state: SessionState,
+  packet: PacketOf<"info.message">,
+): SessionState {
+  if (state.fight === null) return state;
+  let energy: number | null = null;
+  for (const e of packet.entries) {
+    if (e.type !== 0 || e.id !== 34) continue;
+    const n = Number(e.params[0]);
+    if (Number.isInteger(n) && n >= 0) energy = n;
+  }
+  if (energy === null) return state;
+  const value = energy;
+  return withFight(state, (fight) => ({ ...fight, energyLost: value }));
 }

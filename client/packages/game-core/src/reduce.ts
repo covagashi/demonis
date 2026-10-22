@@ -16,7 +16,11 @@ import { reduceChat } from "./chat/reducer";
 import { reduceDuel, reduceFightAction } from "./fight/actions";
 import { reduceControl } from "./fight/control";
 import { reduceFightPacket, syncFightersFromActorList } from "./fight/reducer";
-import { clearEndedFight, reduceFightEnd } from "./fight/result";
+import {
+  clearEndedFight,
+  noteFightEnergy,
+  reduceFightEnd,
+} from "./fight/result";
 import { reduceMoveAction, reduceNoop } from "./movement/reducer";
 import { reduceAccount } from "./reducers/account";
 import { reduceCharacter, reduceRestrictions } from "./reducers/character";
@@ -106,11 +110,12 @@ export function reduce(
       return reduceItemShortcutAdded(state, packet);
     case "item.shortcutRemoved":
       return reduceItemShortcutRemoved(state, packet);
+    case "info.message":
+      return noteFightEnergy(reduceChat(state, packet, now), packet);
     case "chat.message":
     case "chat.error":
     case "chat.server":
     case "chat.channels":
-    case "info.message":
     case "info.server":
     case "info.compass":
       return reduceChat(state, packet, now);

@@ -72,6 +72,7 @@ const view = (over: Partial<FightResultView> = {}): FightResultView => ({
     }),
   ],
   xpBar: own.xp,
+  energyLost: null,
   ...over,
 });
 
@@ -223,6 +224,37 @@ describe("FightResultWindow", () => {
     expect(screen.getByRole("dialog").getAttribute("data-tone")).toBe("danger");
     expect(screen.queryByRole("region", { name: "Ganadores" })).toBeNull();
     expect(screen.getByRole("region", { name: "Perdedores" })).toBeTruthy();
+  });
+
+  it("FightResultWindow: defeat shows the lost energy", () => {
+    const { unmount } = render(
+      wrap(
+        <FightResultWindow
+          sessionId="h1"
+          view={view({ won: false, winners: [], energyLost: 110 })}
+          onCompact={() => {}}
+          onClose={() => {}}
+        />,
+      ),
+    );
+    expect(
+      screen.getByText(
+        "Combate perdido en 02:05. Pierdes 110 puntos de energía y vuelves a tu punto de guardado.",
+      ),
+    ).toBeTruthy();
+    unmount();
+    // Sin `Im034` (duelo o desafío): el texto genérico.
+    render(
+      wrap(
+        <FightResultWindow
+          sessionId="h1"
+          view={view({ won: false, winners: [] })}
+          onCompact={() => {}}
+          onClose={() => {}}
+        />,
+      ),
+    );
+    expect(screen.getByText(/Tu equipo ha caído/)).toBeTruthy();
   });
 
   it("FightResultWindow: aggression shows honour", () => {

@@ -77,6 +77,7 @@ const win: FightResultView = {
   winners: [aldebrand, erasmia],
   losers: [enemy],
   xpBar: aldebrand.xp,
+  energyLost: null,
 };
 
 const lose: FightResultView = {
@@ -84,6 +85,8 @@ const lose: FightResultView = {
   won: false,
   title: "Fin del combate · Aldebrand",
   stars: null,
+  // `Im034;110` antes del `GE` (maqueta v10: «Pierdes 110 puntos de energía»).
+  energyLost: 110,
   me: { xp: 0, kamas: 0, guildXp: 0, mountXp: 0, drops: [] },
   winners: [],
   losers: [

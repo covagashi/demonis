@@ -133,3 +133,30 @@ reconectar, `GJK3|0|0|0|0|0` devuelve al luchador a una pelea ya empezada por `v
 desconexión). Posible arreglo en el servidor: `getFrigostEncounterId()` con `mobGroup` nulable
 (`QuestCombats.identity(this.mobGroup)`). No se toca el servidor sin permiso. Bloquea el e2e
 `sprint17: duel placement turns spell and leave` y la grabación de `fight-duel.jsonl`.
+
+## NPE intermitente al aceptar un duelo (sprint 18, T7, 22-oct-2026)
+
+En el e2e de la pelea en la app (`apps/desktop/e2e/sprint18-fight.spec.ts`), aceptar el duelo (`GA901`) falló 3 de
+8 veces con una `NullPointerException` en el constructor del duelo, llamado desde `GamePackets.gameAcceptDuel`
+(`GamePackets.kt:692`, `GameMap.newFight`). La línea del Kotlin es `Fight.kt:338`:
+
+```
+getInit0().getPlayer()!!.getCurCell()!!.removePlayer(getInit0().getPlayer())
+```
+
+que convierte `02-game/src/fight/Fight.java:314-317`:
+
+```java
+this.getInit0().setCell(this.getRandomCell(this.start0));
+this.getInit1().setCell(this.getRandomCell(this.start1));
+this.getInit0().getPlayer().getCurCell().removePlayer(this.getInit0().getPlayer());
+this.getInit1().getPlayer().getCurCell().removePlayer(this.getInit1().getPlayer());
+```
+
+Las dos llamadas trabajan sobre celdas que pueden ser nulas: `getRandomCell` devuelve `null` si la lista de celdas
+de salida está vacía o si tras 80 intentos no encuentra una libre (`Fight.java:4134-4149`), y `getCurCell()` del
+jugador puede ser nula (en el Java la llamada encadenada lanza el mismo NPE; el `!!` del Kotlin solo lo hace
+explícito). Con una celda de salida nula, el `getCell().addFighter(...)` siguiente (`Fight.java:318-319`) también
+fallaría. No se ha aislado cuál de las dos es nula en las ejecuciones fallidas; el resto de veces el duelo arranca
+bien. El cliente no puede hacer nada salvo repetir el reto. No se toca el servidor sin permiso; cuando se
+aborde, valorar comprobar las dos celdas y cancelar el duelo con un aviso en lugar de lanzar.

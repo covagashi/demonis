@@ -111,6 +111,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "shortcuts": [],
     "tool": null,
   },
+  "lastFightEnergyLost": null,
   "lastFightResult": null,
   "link": {
     "detail": null,

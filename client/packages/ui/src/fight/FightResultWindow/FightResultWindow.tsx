@@ -203,14 +203,17 @@ export function FightResultWindow({
   const time = formatDuration(view.durationMs);
   const summary = view.aggression
     ? t("fight.result.aggression", { time })
-    : t(
-        view.won
-          ? "fight.result.won"
-          : view.me === null
-            ? "fight.result.over"
-            : "fight.result.lost",
-        { time },
-      );
+    : !view.won && view.me !== null && view.energyLost !== null
+      ? // `Im034;<energía>` antes del `GE` (maqueta v10).
+        t("fight.result.lostEnergy", { time, energy: view.energyLost })
+      : t(
+          view.won
+            ? "fight.result.won"
+            : view.me === null
+              ? "fight.result.over"
+              : "fight.result.lost",
+          { time },
+        );
   return (
     <Window
       id="fight-result"

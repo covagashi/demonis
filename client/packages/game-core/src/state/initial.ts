@@ -14,6 +14,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
     actors: new Map(),
     fight: null,
     lastFightResult: null,
+    lastFightEnergyLost: null,
     duel: null,
     stats: null,
     inventory: {
@@ -118,5 +119,6 @@ export function createFightState(fightKey: string): FightState {
     events: [],
     eventSeq: 0,
     result: null,
+    energyLost: null,
   };
 }

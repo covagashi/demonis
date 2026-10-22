@@ -1040,6 +1040,24 @@ describe("selectFightResultView", () => {
     duel = last === null ? null : { state: last, label: "h1" };
   });
 
+  it("selectFightResultView: lost energy of this fight or of the last one", () => {
+    const s = withFight(active(), { result: RESULT, energyLost: 110 });
+    expect(selectFightResultView(RESULT, s, LANG).energyLost).toBe(110);
+    // Tras el `GDM`: el resultado y la energía de `lastFight*`.
+    const after: SessionState = {
+      ...s,
+      fight: null,
+      lastFightResult: RESULT,
+      lastFightEnergyLost: 110,
+    };
+    expect(selectFightResultView(RESULT, after, LANG).energyLost).toBe(110);
+    // Otro resultado (o sin `Im034`): sin cifra.
+    expect(
+      selectFightResultView({ ...RESULT }, after, LANG).energyLost,
+    ).toBeNull();
+    expect(selectFightResultView(RESULT, active(), LANG).energyLost).toBeNull();
+  });
+
   it("selectFightResultView: winner title drops and xp bar", () => {
     const s = active();
     const view = selectFightResultView(RESULT, s, LANG);

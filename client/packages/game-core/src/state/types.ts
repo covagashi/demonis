@@ -287,6 +287,8 @@ export interface SessionState {
   fight: FightState | null;
   /** Resultado de la última pelea, copiado de `fight.result` al llegar el `GDM` siguiente. */
   lastFightResult: FightResult | null;
+  /** `FightState.energyLost` de la última pelea, copiado junto a `lastFightResult`. */
+  lastFightEnergyLost: number | null;
   /** Reto a duelo pendiente en el que participa el personaje (`GA;900`). */
   duel: DuelState | null;
   stats: StatsState | null;

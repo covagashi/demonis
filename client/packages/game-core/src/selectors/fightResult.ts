@@ -66,6 +66,11 @@ export interface FightResultView {
   losers: readonly FightResultRow[];
   /** Barra de XP del propio; `null` si no está. */
   xpBar: FightResultBar | null;
+  /**
+   * Energía perdida en la derrota (`Im034`, `FightState.energyLost` o `lastFightEnergyLost` si
+   * `result` es el de esa pelea); `null` si no llegó.
+   */
+  energyLost: number | null;
 }
 
 type ResultLine = Exclude<FightResult["lines"][number], { kind: "chest" }>;
@@ -171,5 +176,11 @@ export function selectFightResultView(
     winners: winners.map(({ row }) => row),
     losers: rows.filter(({ line }) => line.result === 0).map(({ row }) => row),
     xpBar: own?.row.xp ?? null,
+    energyLost:
+      state.fight !== null && result === state.fight.result
+        ? state.fight.energyLost
+        : result === state.lastFightResult
+          ? state.lastFightEnergyLost
+          : null,
   };
 }

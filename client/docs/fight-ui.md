@@ -15,18 +15,18 @@ sprint 17), `docs/CONTRACTS.md` C4, C6, C7 y C8, y `packages/world/README.md`. E
 |---|---|---|---|
 | `FxCommand`, `WorldFightModel`, `WorldFxBatch`, `CreatureSource`, `CreatureSprite`, `CreatureResolver`, `WorldModel.fight`, `WorldDiff` `fight.model` y `fight.fx` | `packages/game-core/src/world/types.ts` (reexportados por `@dc/world`) | T1 | hecho |
 | `selectWorldFight`, `newFxCommands`, `WorldModelOptions`; `selectWorldModel(state, lang?, options?)` y `diffWorld` con pelea | `packages/game-core/src/selectors/{worldFight,world}.ts` | T1 | hecho |
-| `HighlightLayer`, `CellHighlight`, `WorldCursor`, `WorldFx`; `WorldView.setHighlights`, `setCursor`, `fx`; `WorldViewOptions.creatures` y `spellFx`; evento `dragDrop` con `WorldEvent.from` | `packages/world/src/types.ts`, `input.ts` | T1 | hecho (`dragDrop` implementado; el resto, stub en `WorldView.ts`) |
-| Claves, colores y tiempos (`HIGHLIGHT_KEYS`, `HIGHLIGHT_STYLES`, `TEAM_COLORS`, `FX_TIMINGS`) | `packages/world/src/fight/constants.ts` | T1 | hecho |
-| Selectores de presentación | `packages/game-core/src/selectors/{fightView,fightFx,fightLog,fightResult}.ts` | T1 firmas, T2 cuerpos | stubs |
+| `HighlightLayer`, `CellHighlight`, `WorldCursor`, `WorldFx`; `WorldView.setHighlights`, `setCursor`, `fx`; `WorldViewOptions.creatures` y `spellFx`; evento `dragDrop` con `WorldEvent.from` | `packages/world/src/types.ts`, `input.ts` | T1, T4 | hecho (`dragDrop` de T1; `setHighlights`, `setCursor` y `fx` de T4) |
+| Claves, colores y tiempos (`HIGHLIGHT_KEYS`, `HIGHLIGHT_STYLES`, `TEAM_COLORS`, `FX_TIMINGS`; `OWN_TEAM_COLOR`, `RIVAL_TEAM_COLOR`, `teamColor` y `placementStyle` de la revisión final) | `packages/world/src/fight/constants.ts` | T1 | hecho |
+| Selectores de presentación (más `selectTurnDurationMs` y `selectPlayedTeam` de la revisión final) | `packages/game-core/src/selectors/{fightView,fightFx,fightLog,fightResult,fight}.ts` | T1 firmas, T2 cuerpos | hecho |
 | `FightSettings`, `DEFAULT_FIGHT_SETTINGS`, `readFightSettings` | `packages/game-core/src/fight/settings.ts` | T1 | hecho |
 | Almacén `settings.fight` de la app (`useFightSettings`, `setFightSettings`) | `apps/desktop/src/renderer/hud/fightSettings.ts` | T1 | hecho; `WorldHost` ya pasa `creatures` y el lang a `selectWorldModel` |
-| `ChatLineKind "fight"`, `ChatPart { t: "fightResult" }` | `packages/game-core/src/chat/types.ts` | T1 | hecho (`fight` va al grupo `info`; el enlace se pinta como texto hasta T6) |
+| `ChatLineKind "fight"`, `ChatPart { t: "fightResult" }` | `packages/game-core/src/chat/types.ts` | T1, T6 | hecho (`fight` va al grupo `info`; el enlace es el botón `onFightResult` de T6) |
 | `SpellFxMeta` y tipos de efectos, `SpellFxLibrary`, `TextureRef` | `packages/assets-runtime/src/spellFxTypes.ts` | T1 | hecho |
-| `createSpellFxLibrary`, `adaptSpellFxMeta`, `creatureFor` | `packages/assets-runtime/src/{spellFx,creatures}.ts`, `adapters/sprint09.ts` | T1 firmas, T3 cuerpos | stubs (`load` da `null`, `creatureFor` da `null`, el adaptador lanza) |
-| Render de pelea | `packages/world/src/fight/{Highlights,TeamMarks,Points,FxSequencer,SpellFxPlayer,Creatures}.ts` y el cableado en `WorldView.ts` | T4 | hecho (más `Bubbles.ts`; `WorldView.debug` y `window.__dcTest`, §10 T4) |
-| Componentes de UI de pelea | `packages/ui/src/fight/<Componente>/` | T1 stubs con props, T5 y T6 | stubs |
-| `QuickBar.mode` y `QuickBar.availability` | `packages/ui/src/hud/QuickBar/QuickBar.tsx` | T1 props, T5 comportamiento | props sin efecto |
-| Modos de interacción y montaje | `apps/desktop/src/renderer/world/WorldInput.ts`, `apps/desktop/src/renderer/fight/` | T5 | pendiente |
+| `createSpellFxLibrary`, `adaptSpellFxMeta`, `creatureFor` | `packages/assets-runtime/src/{spellFx,creatures}.ts`, `adapters/sprint09.ts` | T1 firmas, T3 cuerpos | hecho |
+| Render de pelea | `packages/world/src/fight/{Highlights,TeamMarks,Points,FxSequencer,SpellFxPlayer,Creatures}.ts` y el cableado en `WorldView.ts` | T4 | hecho (más `Bubbles.ts` y `Retained.ts`, el estado diferido de §5; `WorldView.debug` y `window.__dcTest`, §10 T4) |
+| Componentes de UI de pelea | `packages/ui/src/fight/<Componente>/` | T1 stubs con props, T5 y T6 | hecho |
+| `QuickBar.mode` y `QuickBar.availability` | `packages/ui/src/hud/QuickBar/QuickBar.tsx` | T1 props, T5 comportamiento | hecho |
+| Modos de interacción y montaje | `apps/desktop/src/renderer/world/WorldInput.ts`, `apps/desktop/src/renderer/fight/` (texto central en `centerText.ts`) | T5 | hecho |
 
 ## 2. Modos de interacción del mundo en pelea
 
@@ -82,8 +82,8 @@ y `movement > 1` la vista pinta en `object2` con `zIndex = celda*100 + 2` (lo de
 
 | Clave | Capa | Color | Alfa | Celdas |
 |---|---|---|---|---|
-| `placement.team0` | `select` | `0xFF0000` | 1 | `placementCells[0]` |
-| `placement.team1` | `select` | `0x0000FF` | 1 | `placementCells[1]` |
+| `placement.team0` | `select` | propio `0x0000FF`, rival `0xFF0000` (espectador: `0xFF0000`) | 1 | `placementCells[0]` |
+| `placement.team1` | `select` | propio `0x0000FF`, rival `0xFF0000` (espectador: `0x0000FF`) | 1 | `placementCells[1]` |
 | `move.reach` | `zone` | `0x009900` | 0,3 | claves de `selectMovePreview(...).reach` |
 | `move.path` | `select` | `0xFF6600` | 1 | `path` (sin la celda de salida) |
 | `spell.range` | `zone` | `0x246696` | 0,3 | `rangeCells` |
@@ -91,7 +91,8 @@ y `movement > 1` la vista pinta en `object2` con `zIndex = celda*100 + 2` (lo de
 | `spell.zone` | `pointer` | `0xFF6600` | 0,6 | `zoneCells` |
 
 Las constantes están en `HIGHLIGHT_KEYS` y `HIGHLIGHT_STYLES` (`@dc/world`); quien construye las marcas
-(T5) no escribe colores a mano. `showSession`, `map.replaced` y `fight.model` con `null` borran todas
+(T5) no escribe colores a mano. Las casillas de colocación toman el color de `placementStyle(equipo,
+selectPlayedTeam(state))` (§11, punto 17). `showSession`, `map.replaced` y `fight.model` con `null` borran todas
 las marcas y dejan el cursor en `default`. `setCursor` (`default`, `spell`, `forbidden`) es el cursor de
 pelea; el de la entrada del sprint 12 (`pointer`, `grab`, `grabbing`) gana mientras se panea o se pasa
 por un actor u objeto (T4 combina los dos).
@@ -142,7 +143,10 @@ Uno por `WorldView`, alimentado por `fight.fx`. Cola FIFO de `FxCommand`:
 - **Estado diferido en la escena.** Los diffs de actores llegan antes que su `fight.fx` (mismo lote). Para
   que la película cuadre, la vista retiene, mientras haya en cola un comando de ese actor, el cambio de
   celda de un `actor.changed` que tenga detrás un `slide`/`teleport` y el `actor.removed` de un actor con
-  `casterAnim`/`remove` pendientes; los suelta al ejecutar el comando.
+  `casterAnim`/`remove` pendientes; los suelta al ejecutar el comando y, además, al terminar cualquier comando que
+  bloquea (`FxSequencerHost.commandEnded`) suelta los que ya no tienen nada suyo en la cola. Un muerto sale del
+  modelo de actores (`selectWorldActors` omite en pelea los luchadores `dead`), así que su `actor.removed` va en el
+  mismo lote que el `casterAnim die` y el `remove` del `fight.fx` (§11, punto 17).
 - **Desbordamiento.** Si la cola pasa de `FX_TIMINGS.overflow` (40) comandos, o el mundo no está montado o
   sin escena, se vacía aplicando solo el estado final: se sueltan todos los cambios retenidos (posiciones
   y bajas del estado) y no se reproduce nada.
@@ -417,6 +421,30 @@ los tipos.
       `fight--duel-dialog{,-challenger}` (nombres de historia en `Result.stories.tsx`), solo `-linux`.
     - Rareza: el `GE` manda el valor crudo de `ItemRarity.java` (100 común, 101 raro, 102 épico, 103
       legendario); los 0 a 5 antiguos son comunes.
+
+17. Revisión final (22-oct-2026):
+    - **Muertos.** Demonis solo manda `GA;103` al morir, nunca `GM|-id` (`Fight.java:3862-3900`).
+      `selectWorldActors` omite en pelea los luchadores `dead` (su caché depende de `fight.fighters`, porque el
+      `dead` de `GTM` no toca `actors`) y la vista retiene la baja hasta el `remove` (§5). `showSession` no pinta
+      muertos (sale del mismo modelo) y `TurnTimeline` ya los quitaba (`selectTimeline`).
+    - **Colores de equipo.** Manda la maqueta v10: casillas de colocación, círculos, borde y barra de vida de la
+      línea de turnos y de la ficha del luchador por relación con el equipo de quien juega
+      (`selectPlayedTeam`, `WorldFightModel.playedTeam`): propio azul (`0x0000FF`; `--c-team-own` `#0C46E8` en la
+      UI) y rival rojo (`0xFF0000`; `--c-team-rival` `#E82C0C`); el aviso es siempre «Colócate en una casilla
+      azul». El espectador, sin equipo, sigue por índice como el Flash (`TEAM_COLORS`, `--c-team-0/1`).
+    - **Textos centrales en cola.** `GS` y `GTS` del jugado llegan en el mismo ms: «¡Que empiece el combate!»
+      (2 s) y después «¡Te toca!» (1,2 s), en `apps/desktop/src/renderer/fight/centerText.ts`.
+    - **Duración del turno.** `selectTurnDurationMs` la acota a 60000 ms (único sitio; `GTS<id>|1662832157`).
+    - **Energía perdida.** `Im034;<energía>` llega antes del `GE` (`onPlayerLoose`, `Fight.java:5148`, llamado
+      antes del envío del `GE` de `:4917`; no aparece en `fight-duel.jsonl` ni en `fight-pvm.jsonl`, que no tienen
+      derrota). Se guarda en `FightState.energyLost` (y `SessionState.lastFightEnergyLost` tras el `GDM`) y
+      `FightResultView.energyLost` lo da para el resultado de esa pelea; la derrota dice «Pierdes N puntos de
+      energía y vuelves a tu punto de guardado». El nombre del sitio sigue sin mostrarse (`docs/backlog.md`).
+      Esto sustituye la nota de energía del punto 16.
+    - **`GICe`.** La colocación rechazada deja la línea de pelea «No puedes colocarte ahí» en el chat
+      (`pushFightChatLine`, canal `i`); el parpadeo rojo de 300 ms del Flash queda en `docs/backlog.md`.
+    - **Captura del HUD con entidad controlada.** La captura Playwright `fight-hud-controlled` se sustituyó por la
+      historia de Ladle `fight--hud--controlled` (captura `-linux` de `pnpm test:visual` en `packages/ui`).
 
 ## 12. Preguntas abiertas
 

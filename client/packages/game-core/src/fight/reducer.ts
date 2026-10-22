@@ -7,6 +7,7 @@
 import type { ActorWire, FightPacket, GmEntry, PacketOf } from "@dc/protocol";
 
 import { NO_ACTORS } from "../actors/reducer";
+import { pushFightChatLine } from "../chat/reducer";
 import type {
   FighterKind,
   FighterState,
@@ -394,6 +395,9 @@ export function reduceFightPacket(
         return { ...fight, cellOverrides };
       });
     case "fight.positionError":
+      // `GICe` (`SocketManager.java:629-638`): colocación rechazada. El Flash suena y parpadea la
+      // casilla; aquí queda una línea de pelea (el parpadeo, `docs/backlog.md`).
+      return pushFightChatLine(state, "No puedes colocarte ahí", now);
     case "fight.actionsStart":
     case "fight.actionsEnd":
     case "fight.turnReady":

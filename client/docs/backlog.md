@@ -352,8 +352,9 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   (`KNOWN_MALFORMED` en `test/golden/harness.ts`); el `GM` repetido tras el `GJK3` sí se parsea y deja el estado
   correcto (test `scenario fight-rejoin`). Valorar si la sesión debe reintentar un `GM` malformado con
   `fighting: true` (T5/T6) o si basta el segundo `GM`. Además `GTS<id>|1662832157` trae un segundo campo enorme
-  (probablemente un `long` mal restado en el servidor): `turn.durationMs` queda en 1662832157; el sprint 18 no
-  debería pintar esa duración sin acotarla a 60000 ms.
+  (probablemente un `long` mal restado en el servidor): `turn.durationMs` queda en 1662832157. **Resuelto en la
+  UI (revisión final del sprint 18):** `selectTurnDurationMs` la acota a 60000 ms para la línea de turnos y los
+  controles; el estado sigue guardando el valor crudo.
 - **Reincorporación de un luchador conectado de verdad.** El golden salió de una pelea sin jugadores conectados;
   repetirlo con un duelo sano cuando el servidor lo permita (mismo comando que el duelo).
 
@@ -386,3 +387,16 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   `WorldView` no tiene API para centrar la cámara en una celda o actor (solo `setZoom`; el paneo es interno a
   `Camera.panBy`). Hace falta un método nuevo en C7 (por ejemplo `centerOn(cell)`, que con zoom 1 no mueve nada
   porque el mapa entra entero) y conectarlo en `ActiveFightHud` con la celda de `selectTimeline`.
+
+## Sprint 18, revisión final
+
+- **Parpadeo rojo de la casilla rechazada (`GICe`).** El Flash suena y hace parpadear en rojo 300 ms la casilla
+  de colocación rechazada; hoy solo queda la línea de chat «No puedes colocarte ahí» (`fight/reducer.ts`). Hace
+  falta recordar en la app la última celda pedida con `fightPlace` y llamar a `flashCells` de la vista al ver la
+  línea (o un evento de pelea nuevo).
+- **Nombre del punto de guardado en la derrota.** La ventana de derrota dice «Pierdes N puntos de energía y
+  vuelves a tu punto de guardado» con la cifra de `Im034`, pero no el nombre del sitio («(Astrub)» en la maqueta
+  v10): el servidor no lo manda en la pelea y la acción de fin de pelea (`setNeededEndFightAction`,
+  `Fight.java:5178`) llega después.
+- **NPE intermitente al aceptar un duelo.** Documentado en `docs/server-issues.md`; el e2e de T7 lo sufre 3 de 8
+  veces. Pendiente de permiso para tocar el servidor.

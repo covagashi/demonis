@@ -905,6 +905,46 @@ describe("fight machine", () => {
     expect(mid.lastFightResult).toBeNull();
   });
 
+  it("fight: Im034 before GE keeps the lost energy with the result", () => {
+    // `onPlayerLoose` manda `Im034;<energía>` antes del `GE` (`Fight.java:4889`, `:5148` y `:4917`).
+    const im = parseServer("Im034;110", DEFAULT_PARSE_CONTEXT);
+    expect(started().fight?.energyLost).toBeNull();
+    const s = run(started(), T0 + 900, im, END);
+    expect(s.fight?.energyLost).toBe(110);
+    // La línea de chat sigue saliendo.
+    expect(s.chat.lines.at(-1)?.info).toMatchObject({ type: 0, id: 34 });
+    const next = run(s, T0 + 2000, {
+      kind: "map.data",
+      mapId: 10000,
+      date: "0802221745",
+      key: "",
+    });
+    expect(next.lastFightResult).toEqual(s.fight?.result);
+    expect(next.lastFightEnergyLost).toBe(110);
+    // Fuera de pelea un `Im034` no se asocia a nada.
+    expect(run(world(), T0, im).lastFightEnergyLost).toBeNull();
+    // Una pelea nueva empieza sin energía perdida, aunque la anterior la tuviera.
+    expect(run(next, T0 + 3000, join()).fight?.energyLost).toBeNull();
+  });
+
+  it("fight: GICe leaves a fight chat line", () => {
+    // `GICe` (`SocketManager.java:629-638`, colocación rechazada): el Flash parpadea la casilla; aquí, una línea.
+    const s = run(
+      inFight(),
+      T0 + 100,
+      parseServer("GICe", DEFAULT_PARSE_CONTEXT),
+    );
+    const line = s.chat.lines.at(-1);
+    expect(line).toMatchObject({
+      at: T0 + 100,
+      kind: "fight",
+      channel: "i",
+      parts: [{ t: "text", v: "No puedes colocarte ahí" }],
+    });
+    // El estado de pelea no cambia.
+    expect(s.fight?.phase).toBe("placement");
+  });
+
   it("fight: GV leaves immediately", () => {
     const s = run(started(), T0, { kind: "fight.leave" });
     expect(s.fight).toBeNull();

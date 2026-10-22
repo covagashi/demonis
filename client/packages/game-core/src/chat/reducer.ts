@@ -50,6 +50,26 @@ function genericServerText(head: string): string {
 }
 
 /** Añade `line` (sin `id`) con el siguiente id y respeta el tope. */
+/**
+ * Línea local de pelea en el chat (`kind: "fight"`, canal `"i"`, como las del registro de la app,
+ * `docs/fight-ui.md` §7) para avisos del servidor que no son eventos de pelea (`GICe`).
+ */
+export function pushFightChatLine(
+  state: SessionState,
+  text: string,
+  now: number,
+): SessionState {
+  return {
+    ...state,
+    chat: push(state.chat, {
+      at: now,
+      channel: "i",
+      kind: "fight",
+      parts: [{ t: "text", v: text }],
+    }),
+  };
+}
+
 function push(chat: ChatState, line: Omit<ChatLine, "id">): ChatState {
   const last = chat.lines[chat.lines.length - 1];
   const next: ChatLine = { ...line, id: last === undefined ? 0 : last.id + 1 };

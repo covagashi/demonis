@@ -177,6 +177,7 @@
   "fight.result.defeat": "Derrota",
   "fight.result.won": "Combate ganado en {time}.",
   "fight.result.lost": "Combate perdido en {time}. Tu equipo ha caído y vuelves a tu punto de guardado.",
+  "fight.result.lostEnergy": "Combate perdido en {time}. Pierdes {energy} puntos de energía y vuelves a tu punto de guardado.",
   "fight.result.over": "Combate terminado en {time}.",
   "fight.result.aggression": "Combate de agresión: {time}.",
   "fight.result.stars": "Bonus de estrellas: {stars} %",
