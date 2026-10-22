@@ -3,7 +3,7 @@ HECHO
 # Sprint 17: combate en el núcleo
 
 Estado: **HECHO** (22-oct-2026). Hechas T1 a T7, la tarea extra T3b (de la revisión de T3), las revisiones
-OPUS de T3, T5 y T6 con su ronda de corrección y la revisión final. Los cinco criterios de aceptación pasan.
+OPUS de T3, T5 y T6 con su ronda de corrección y la revisión final (`s17_final`, Opus 5.5) con su ronda. Los cinco criterios de aceptación pasan.
 
 **Dependencias.** 14 y 16 en `HECHO`; 11 y 13 en `PARCIAL` solo por la comparación con el cliente
 Flash. El usuario autorizó el 21-oct-2026 empezar los sprints en esas condiciones.
@@ -102,7 +102,9 @@ Todo con el reloj de la sesión. Test primero (22 de 23 en rojo y después en ve
   Larva Azul de nivel 2) y `fight-duel.jsonl` (`dctest1` contra `dctest2`). Se reproducen en el reducer
   (`packages/game-core/test/scenarios/fight.test.ts`), y las líneas `out` que genera la sesión coinciden en orden
   con las grabadas.
-- Goldens `fixtures/golden/fight/{pvm,duel,rejoin}.jsonl`, sin `malformed` (`packages/protocol/test/golden/fight.test.ts`).
+- Goldens `fixtures/golden/fight/{pvm,duel,rejoin}.jsonl` (`packages/protocol/test/golden/fight.test.ts`): `pvm` y
+  `duel` sin `malformed`; `rejoin` con una excepción firmada (`KNOWN_MALFORMED`, exactamente 1: el `GM` de pelea
+  que llega antes del `GJK3`). Desviación de T2, que pedía `rejoin.jsonl` sin `malformed`.
 - E2E `tools/bot/e2e/sprint17-fight.e2e.ts`, ejecutado con `pnpm exec vitest run --project e2e sprint17`:
 
 ```
@@ -134,15 +136,50 @@ Hallazgos de la reincorporación (`rejoin.jsonl`, en el backlog): llega un `GM` 
 `GJK3`, que se parsea como `malformed` (el `GM` repetido después deja el estado bien), y `GTS` trae una duración
 enorme (1662832157) que el sprint 18 debe acotar.
 
+## Salidas en rojo antes de implementar (T3 a T6)
+
+Comando por tarea, con los tests escritos y sin la implementación (o con stubs que devuelven el estado sin
+cambios):
+
+| Tarea | Comando | Rojo |
+|---|---|---|
+| T3 | `pnpm exec vitest run packages/game-core/test/rules/lineOfSight.test.ts packages/game-core/test/rules/zones.test.ts` | 11 de 11: `TypeError: (0 , zoneInfo) is not a function` (y `lineOfSightTrace`) |
+| T3b | `pnpm exec vitest run packages/game-core/test/rules/lineOfSight.test.ts` | `lineOfSight: Java Math.round at 0.49999999999999994`: recorrido `[15, 30, 59, 74, 74]` frente a `[15, 30, 45, 59, 74, 74]`; `lineOfSight: modern terrain of map 31408 (GDM)`: «expected true to be false» |
+| T4 | `pnpm exec vitest run packages/game-core/test/rules/{spellCast,reach,tackle}.test.ts` | 3 ficheros, 15 de 15: los módulos `rules/{spellCast,reach,tackle}` no existían |
+| T5 | `pnpm exec vitest run --project game-core packages/game-core/test/fight` | 24 de 24 con stubs: aserciones como `expected false to be true` o `expected null to deeply equal { from: 99, to: 38 }` |
+| T6 | `pnpm exec vitest run packages/game-core/test/fight/intents.test.ts` | 22 de 23: `selectIsMyTurn is not a function` y las intenciones de pelea caían en `invalid`; el que ya pasaba es uno de rechazo, que con la intención desconocida también devolvía `ok: false` (el agente no anotó su nombre) |
+| Rondas | (T5 y T6) `pnpm exec vitest run packages/game-core/test/fight` con `src` en el estado anterior | 10 fallos, uno por hallazgo (lista en «T5») |
+
 ## Verificación final
 
 - `pnpm check`: 1.372 tests, ninguno saltado.
 - `pnpm exec vitest run packages/game-core/test/rules packages/game-core/test/fight packages/game-core/test/scenarios/fight.test.ts`: verde.
-- `pnpm exec vitest run packages/protocol/test/packets/fight.test.ts`: verde.
+- `pnpm exec vitest run packages/protocol/test/packets/fight.test.ts`: verde. El sprint citaba
+  `packages/protocol/test/fight.test.ts`, que no existe (convención `test/packets/`): corregido en el sprint.
 - `pnpm exec tsx tools/rules-ref/src/generate.ts`: regenera las tablas sin cambios (sustituye a
   `los-reference.ts`; el criterio de aceptación del sprint está corregido).
 - E2E `sprint17`: 3 de 3.
 - Contenedores parados.
+
+## Revisión final
+
+`s17_final` (Opus 5.5) confirmó que el escenario no es tautológico (el conductor lanza cada intención solo
+cuando la sesión ha enviado las líneas anteriores, y un `GKK`, `Gt` o `GC1` de menos o de más desfasa la
+comparación), que los goldens no tienen datos ajenos, que `fightMovement` y `serverHeight` llegan a todo lo de
+pelea y a nada fuera de ella, y que cada `!!` del arreglo del servidor está donde el Java también desreferencia.
+Cinco hallazgos, arreglados por el orquestador:
+
+1. `docs/CONTRACTS.md` (C5) no recogía T3b (`mapHeight` obligatorio, `ZoneInfo.targets`, campos y funciones
+   del terreno moderno).
+2. El criterio de aceptación y «Tests obligatorios» citaban `packages/protocol/test/fight.test.ts`; corregido a
+   `test/packets/` (y `test:e2e -- sprint17`, que no filtra).
+3. Faltaban las salidas en rojo de T3 a T6 (sección de arriba).
+4. `rejoin.jsonl` tiene un `malformed` firmado; el informe decía «sin `malformed`».
+5. El e2e fallaba al azar (1 % por lanzamiento) con un fallo crítico: esperaba solo `GA;300`; ahora admite
+   `302` (hechizo) y `305` (arma).
+
+De paso, `fight/duel.jsonl` es ya obligatorio en el golden y se quitaron los comentarios que daban el duelo por
+pendiente.
 
 ## Pendiente
 

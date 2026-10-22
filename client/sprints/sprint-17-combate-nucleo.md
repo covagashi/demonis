@@ -428,7 +428,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
   `leaveFight {}`, `kickFromFight { playerId }`, `challengePlayer { playerId }`,
   `acceptChallenge { playerId }`, `refuseChallenge { playerId }`.
 - **Ampliación de C5** (`packages/game-core/src/rules/`): `lineOfSight` según el algoritmo de arriba
-  (`occupied` = celdas con luchador visible); `zoneCells(zone, center, origin, mapWidth, mapHeight = 17, cellCount = cellCountFor(mapWidth, mapHeight))`
+  (`occupied` = celdas con luchador visible); `zoneCells(zone, center, origin, mapWidth, mapHeight, cellCount = cellCountFor(mapWidth, mapHeight))` (`mapHeight` obligatorio desde T3b)
   (los dos últimos parámetros opcionales) y `zoneInfo(...)` con la misma firma que devuelve
   `{ cells: number[]; exact: boolean; reason?: "A" | "R" | "T-unaligned" | "unknown" }`
   (`zoneCells` = `zoneInfo(...).cells`, con solo el centro cuando no es exacta);
@@ -671,7 +671,7 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
 
 | Test | Fichero | Qué comprueba |
 |---|---|---|
-| `parses GJK ...` a `emits fight lines` | `packages/protocol/test/fight.test.ts` | Formatos de pelea y control |
+| `parses GJK ...` a `emits fight lines` | `packages/protocol/test/packets/fight.test.ts` | Formatos de pelea y control |
 | `lineOfSight: *`, `zoneCells: *`, `zoneInfo: *` | `packages/game-core/test/rules/{lineOfSight,zones}.test.ts` | LdV del servidor y zonas |
 | `checkSpellCast: *`, `reachableCells: *`, `tackleEscapeChance: *`, `truncateAtTackle: *` | `packages/game-core/test/rules/{spellCast,reach,tackle}.test.ts` | Alcance, PM y placaje |
 | `fight: *` | `packages/game-core/test/fight/reducer.test.ts` | Máquina de pelea y control |
@@ -685,8 +685,8 @@ GE<duraciónMs>[;<estrellas>]|<idIniciador0>|<tipo>|<línea>|<línea>|...
 pnpm check                                                     # verde
 pnpm exec tsx tools/rules-ref/src/generate.ts                 # Java 21: escribe fixtures/rules/los-*.json, zones-*.json y terrain-*.json (T3b)
 pnpm vitest run packages/game-core/test/rules packages/game-core/test/fight packages/game-core/test/scenarios/fight.test.ts
-pnpm vitest run packages/protocol/test/fight.test.ts
-pnpm test:e2e -- sprint17                                      # 3 passed
+pnpm vitest run packages/protocol/test/packets/fight.test.ts
+pnpm exec vitest run --project e2e sprint17                    # 3 passed (`test:e2e -- x` no filtra)
 ```
 
 El informe incluye la salida en rojo de T3 a T6 antes de implementar, el monstruo usado en el PvM y

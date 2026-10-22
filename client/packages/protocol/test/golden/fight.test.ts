@@ -14,14 +14,13 @@ import {
 const named = (name: string): string | undefined =>
   Object.keys(goldenFiles).find((p) => goldenName(p) === name);
 
-// `fight/pvm.jsonl` es obligatorio; `rejoin.jsonl` y `duel.jsonl` se comprueban si existen. La
-// reincorporación salió de la pelea que deja abierta el NPE del duelo (`docs/server-issues.md`); el
-// duelo en sí sigue pendiente (`docs/backlog.md`).
+// `fight/pvm.jsonl` y `duel.jsonl` son obligatorios; `rejoin.jsonl` se comprueba si existe (salió de
+// la pelea que dejaba abierta el NPE del duelo, ya arreglado; `docs/server-issues.md`).
 const FILES = ["fight/pvm.jsonl", "fight/duel.jsonl", "fight/rejoin.jsonl"];
 
 for (const name of FILES) {
   const path = named(name);
-  if (path === undefined && name !== "fight/pvm.jsonl") continue;
+  if (path === undefined && name === "fight/rejoin.jsonl") continue;
   describe(`golden ${name}`, () => {
     const records = parseGoldenFile(goldenFiles[path ?? ""] ?? "");
 

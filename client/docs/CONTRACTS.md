@@ -526,14 +526,20 @@ T4; firmas exactas en `docs/fight.md` §9):
 
 ```ts
 lineOfSightTrace(map, from, to, occupied): LosTrace; lineOfSight(map, from, to, occupied): boolean   // algoritmo del servidor
-zoneInfo(zone, center, origin, mapWidth, mapHeight?, cellCount?): ZoneInfo; zoneCells(...): number[]; isValidCoordinate(x, y, w, h)
+zoneInfo(zone, center, origin, mapWidth, mapHeight, cellCount?): ZoneInfo   // ZoneInfo.targets: lista del servidor con repeticiones
+zoneCells(zone, center, origin, mapWidth, mapHeight, cellCount?): number[]; isValidCoordinate(x, y, w, h)
+serverHeight(cell): number; fightMovement(cell): number   // terreno moderno de la 1.8.102 (T3b)
+applyModernTerrain(...); admitModernTerrain(...); modernFloorHeight(floor)
 spellGrade(lang, spellId, level): SpellGradeData | null; effectivePoMax(poMin, poMax, poModifiable, poBonus)
 spellCooldown(casts, spellId, interval): number; checkSpellCast(input: SpellCastInput): SpellCastResult
 reachableCells(map, from, mp, occupied): ReadonlyMap<number, number>
 tackleEscapeChance(agiM, escapeM, agiP, tackleP, tacklerHasState95?); enemiesAround(cell, w, cellCount, enemyCells); truncateAtTackle(cells, map, enemyCells)
 ```
 
-La firma de `zoneCells` de C5 gana `mapHeight` y `cellCount` opcionales.
+`zoneInfo` y `zoneCells` llevan `mapHeight` obligatorio (los mapas modernos son 15x21; el 17 por defecto falseaba
+`isValidCoordinate`) y `cellCount` opcional. `CellData` gana `modernHeight`, `modernFightWalkable` y
+`modernRoleplayWalkable` (`null` en los mapas clásicos); la LdV lee `serverHeight` y las reglas de pelea
+`fightMovement` (T3b, `docs/fight.md` §9).
 
 ## C6. Assets (`assets-out/`)
 
@@ -942,7 +948,8 @@ export interface WorldActorAnim { name: string; loop: boolean; until: number | n
 | 22-oct-2026 | C4 | Revisión final del 16: `cME` pasa a línea de error con texto en español (`f`, `S`, `e`, `n`), `M1<id>` a línea informativa (`M10` = antiflood) e `IC<x>\|<y>` guarda `ChatState.compass?: { x, y }` (`IC\|` la borra); `reduce` enruta `info.server` e `info.compass`. La brújula alimenta la bandera del minimapa de `apps/desktop` | 16 revisión final |
 | 22-oct-2026 | C3 | Kinds de pelea (`fight.*`, `map.cellOverride`) y de control (`account.playedId`, `account.leaderInfo`, `spell.cooldown`, `spell.launchedCooldown`, `spell.option`, `demonis.controllableSummons`), `FightAction` y `parseFightAction`, `out.fight` (tipos en T1; parsers y emisores en T2) | 17 T1 |
 | 22-oct-2026 | C4 | `state/fight.ts` (`FightState`, `FighterState`, `SpellCastState`, `FightEvent`, `PendingFightState`, `DuelState` y constantes), `SessionState.lastFightResult` y `duel`, `PendingState.fight`, `PendingAck.kind "fightMove"`, `StatsState.range`, `createFightState`, `selectFight`/`selectPlayedId`/`selectPlayedFighter`, `FightIntent` y motivos de rechazo de pelea, `IntentResult.queued`. **Cambio:** `FightState.self` e `id` del sprint 16 desaparecen y el HUD lee `selectPlayedFighter`; `spectator` obligatorio. Contrato en `docs/fight.md` | 17 T1 |
-| 22-oct-2026 | C5 | `lineOfSightTrace`, `zoneInfo`, `isValidCoordinate`, `zoneCells` con `mapHeight` y `cellCount` opcionales, `spellGrade`, `effectivePoMax`, `spellCooldown`, `checkSpellCast`, `reachableCells`, `tackleEscapeChance`, `enemiesAround`, `truncateAtTackle` (firmas en T1; implementación en T3 y T4) | 17 T1 |
+| 22-oct-2026 | C5 | `lineOfSightTrace`, `zoneInfo`, `isValidCoordinate`, `zoneCells` (en T3b `mapHeight` pasa a obligatorio y `ZoneInfo` gana `targets`), `spellGrade`, `effectivePoMax`, `spellCooldown`, `checkSpellCast`, `reachableCells`, `tackleEscapeChance`, `enemiesAround`, `truncateAtTackle` (firmas en T1; implementación en T3 y T4) | 17 T1 |
+| 22-oct-2026 | C5 | Terreno moderno de la 1.8.102: `CellData.modernHeight`, `modernFightWalkable`, `modernRoleplayWalkable`; `serverHeight`, `fightMovement`, `applyModernTerrain`, `admitModernTerrain`, `modernFloorHeight` | 17 T3b |
 
 ## C9. Fixtures
 

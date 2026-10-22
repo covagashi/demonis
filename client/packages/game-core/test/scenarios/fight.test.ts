@@ -6,9 +6,8 @@
  * `ReplayTransport`, reloj falso y un conductor que lanza las intenciones grabadas
  * (`fightRecords.ts`).
  *
- * `fight-duel.jsonl` falta mientras el servidor no deje empezar un duelo (NPE de
- * `Fight.getMobGroup`, `docs/server-issues.md`): ese caso se activa solo cuando el fichero exista
- * (línea en `docs/backlog.md`).
+ * `fight-duel.jsonl` se grabó tras arreglar el NPE de `Fight.getMobGroup` en el servidor
+ * (`docs/server-issues.md`); los dos escenarios son obligatorios.
  */
 
 import { describe, expect, it } from "vitest";

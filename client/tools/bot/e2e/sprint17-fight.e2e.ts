@@ -216,10 +216,17 @@ async function safeReset(target: BotSession, gm: BotSession): Promise<void> {
 
 const ownId = (bs: BotSession): number => bs.state.character?.id ?? -1;
 
-const isAction = (type: number, actor: number) => (p: unknown) => {
-  const x = p as { kind: string; type?: number; actorId?: number | null };
-  return x.kind === "move.action" && x.type === type && x.actorId === actor;
-};
+const isAction =
+  (type: number | readonly number[], actor: number) => (p: unknown) => {
+    const x = p as { kind: string; type?: number; actorId?: number | null };
+    const types = typeof type === "number" ? [type] : type;
+    return (
+      x.kind === "move.action" &&
+      x.type !== undefined &&
+      types.includes(x.type) &&
+      x.actorId === actor
+    );
+  };
 
 function gaId(packet: unknown): number {
   const p = packet as { gaId: number | null };
@@ -291,10 +298,14 @@ async function castFirst(bs: BotSession, cell: number): Promise<number | null> {
     const r = bs.do({ type: "castSpell", spellId, cell });
     if (!r.ok) throw new Error(`castSpell rechazado: ${r.reason}`);
     await waitForOut(bs, new RegExp(`^GA300${spellId};${cell}$`), mark);
-    await bs.waitForPacket(isAction(300, selectPlayedId(bs.state) ?? -1), {
-      since: mark,
-      timeoutMs: 5_000,
-    });
+    // Lanzamiento (300) o fallo crítico (302, `Fight.java:3295-3298`).
+    await bs.waitForPacket(
+      isAction([300, 302], selectPlayedId(bs.state) ?? -1),
+      {
+        since: mark,
+        timeoutMs: 5_000,
+      },
+    );
     // `GA;102 -0` (o el cierre a los 1500 ms) deja libre el lanzamiento.
     await bs.waitForState(
       (s) => isEnded(s) || s.pending.fight.castOpenSince === null,
@@ -375,9 +386,9 @@ describe("sprint17", () => {
           ),
         ),
       ).catch((err: unknown) => {
-        // Con Frigost activo el servidor expulsa a los dos al aceptar (NPE en `Fight.getMobGroup`).
+        // El servidor expulsaba a los dos al aceptar (NPE en `Fight.getMobGroup`, arreglado el 22-oct-2026).
         throw new Error(
-          `el duelo no llegó a la colocación (¿NPE del servidor al aceptar? ver docs/server-issues.md, «Un duelo expulsa a los dos jugadores»): ${(err as Error).message}`,
+          `el duelo no llegó a la colocación (si vuelve el NPE del servidor, ver docs/server-issues.md, «Un duelo expulsa a los dos jugadores»): ${(err as Error).message}`,
         );
       });
       const joinA = lines(h, [a], start, "in").find((e) =>
@@ -596,7 +607,8 @@ describe("sprint17", () => {
               (p) =>
                 p.kind === "move.action" &&
                 p.actorId === ownId(gm) &&
-                (p.type === 303 || p.type === 300),
+                // Arma (303), fallo crítico de arma (305) o lanzamiento (300).
+                (p.type === 303 || p.type === 305 || p.type === 300),
               { since: attackMark, timeoutMs: 10_000 },
             ),
           ]);
