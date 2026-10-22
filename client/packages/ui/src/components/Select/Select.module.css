@@ -1,0 +1,110 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-muted);
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--h-control-l);
+  padding: 0 var(--space-3);
+  background: var(--c-field);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-m);
+  box-shadow: inset 0 var(--bw-2) calc(4 * var(--u)) var(--c-shade-15);
+  font-size: var(--fs-l);
+  color: var(--c-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-fast);
+}
+
+.trigger:hover {
+  border-color: var(--c-wood-500);
+}
+
+.trigger:focus-visible,
+.trigger[data-popup-open] {
+  border-color: var(--c-accent);
+  outline: none;
+}
+
+.field[data-disabled] .trigger {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  color: var(--c-wood-600);
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.help {
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.positioner {
+  z-index: calc(var(--z-popover) + 1);
+}
+
+.popup {
+  min-width: var(--anchor-width);
+  max-height: calc(240 * var(--u));
+  overflow-y: auto;
+  padding: var(--space-1);
+  background: var(--c-parch-50);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: calc(10 * var(--u));
+  box-shadow: var(--shadow-popover);
+  outline: none;
+}
+
+.item {
+  padding: calc(6 * var(--u)) calc(10 * var(--u));
+  border-radius: var(--radius-m);
+  font-size: var(--fs-m);
+  color: var(--c-text);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.item[data-highlighted] {
+  background: var(--c-accent);
+  color: var(--c-white);
+}
+
+.item[data-selected] {
+  font-weight: var(--fw-bold);
+}

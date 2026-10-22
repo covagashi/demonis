@@ -34,6 +34,8 @@ export type { ListKey, ListProps } from "./components/List";
 export { List } from "./components/List";
 export type { NumberInputProps } from "./components/NumberInput";
 export { NumberInput } from "./components/NumberInput";
+export type { SelectOption, SelectProps } from "./components/Select";
+export { Select } from "./components/Select";
 export type { TabItem, TabsProps } from "./components/Tabs";
 export { Tabs } from "./components/Tabs";
 export type { TextFieldProps } from "./components/TextField";
@@ -85,17 +87,26 @@ export {
 } from "./fight";
 export { formatNumber } from "./format";
 export type {
+  AccountDialogProps,
+  AccountInitial,
+  AccountServer,
+  AccountSubmit,
+  CompositionsSectionProps,
   ConnectionsSectionProps,
   HeroCardMode,
   HeroCardProps,
   HeroesPanelProps,
   HeroesTab,
+  ShortcutsTabProps,
 } from "./heroes";
 export {
+  AccountDialog,
+  CompositionsSection,
   ConnectionsSection,
   DEMO_HERO_CARDS,
   DEMO_HEROES_DISABLED,
   DEMO_HEROES_PREFERENCES,
+  DEMO_HEROES_ROSTER,
   DEMO_HEROES_SNAPSHOT,
   HeroCard,
   HeroesPanel,
@@ -104,6 +115,7 @@ export {
   isPlannedMaster,
   isSelectedForActions,
   portraitModifierPressed,
+  ShortcutsTab,
   withSelected,
   withToggledMaster,
 } from "./heroes";

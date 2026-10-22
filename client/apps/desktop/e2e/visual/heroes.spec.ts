@@ -11,6 +11,10 @@
  *   combate, «Elige personaje», conectando, error de conexión y desconectada), en una ventana de
  *   1280×1100 (la escala sigue en 1).
  * - `heroes-panel-disabled`: modo apagado, sección abierta y secundarias conservadas.
+ *
+ * T9: `heroes-shortcuts` (pestaña «Atajos» con un atajo vaciado con Retroceso y un error de
+ * duplicado), `heroes-account-dialog` (`AccountDialog` en edición sobre el panel) y
+ * `heroes-compositions` (pestaña Equipo con «Equipos guardados» abierta y dos equipos).
  */
 
 import { mkdtempSync, rmSync } from "node:fs";
@@ -67,7 +71,13 @@ async function open(height = 800): Promise<Launched> {
 
 async function show(
   page: Page,
-  variant: "team" | "disabled" | "cards",
+  variant:
+    | "team"
+    | "disabled"
+    | "cards"
+    | "shortcuts"
+    | "account"
+    | "compositions",
 ): Promise<void> {
   await page.evaluate((v) => window.__dcHeroesDemo?.(v), variant);
   await page.mouse.move(0, 0);
@@ -138,6 +148,78 @@ test("heroes: disabled panel", async () => {
       page.getByRole("button", { name: /Conexiones y ajustes/ }),
     ).toHaveAttribute("aria-expanded", "true");
     await expect(page).toHaveScreenshot("heroes-panel-disabled.png", shot);
+  } finally {
+    await closeApp(launched);
+  }
+});
+
+test("heroes: shortcuts tab", async () => {
+  let launched: Launched | undefined;
+  try {
+    launched = await open();
+    const { page } = launched;
+    await show(page, "shortcuts");
+    const panel = page.locator("[data-heroes-panel]");
+    // «Último consultado» queda vacío con Retroceso.
+    await panel.getByRole("button", { name: /^Último consultado: / }).click();
+    await page.keyboard.press("Backspace");
+    await expect(
+      panel.getByRole("button", { name: "Último consultado: Sin atajo" }),
+    ).toBeVisible();
+    // Alt+1 ya es el hueco 1: el error sale bajo la fila y el atajo no cambia.
+    await panel.getByRole("button", { name: /^Personaje anterior: / }).click();
+    await page.keyboard.press("Alt+1");
+    await expect(panel.getByRole("alert")).toContainText("ya está en uso");
+    await expect(
+      panel.getByRole("button", { name: "Personaje anterior: Alt+Left" }),
+    ).toBeVisible();
+    await page.mouse.move(0, 0);
+    await expect(page).toHaveScreenshot("heroes-shortcuts.png", shot);
+  } finally {
+    await closeApp(launched);
+  }
+});
+
+test("heroes: account dialog", async () => {
+  let launched: Launched | undefined;
+  try {
+    launched = await open();
+    const { page } = launched;
+    await show(page, "account");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole("textbox", { name: "Contraseña" }),
+    ).toHaveValue("");
+    await expect(dialog.getByRole("textbox", { name: "Cuenta" })).toHaveValue(
+      "loot-un",
+    );
+    await page.mouse.move(0, 0);
+    await expect(page).toHaveScreenshot("heroes-account-dialog.png", shot);
+  } finally {
+    await closeApp(launched);
+  }
+});
+
+test("heroes: compositions section", async () => {
+  let launched: Launched | undefined;
+  try {
+    launched = await open();
+    const { page } = launched;
+    await show(page, "compositions");
+    const section = page.locator('[data-heroes="compositions"]');
+    await expect(section).toBeVisible();
+    await expect(section.getByRole("option")).toHaveCount(2);
+    // El equipo actual (con principal) se guarda y entra en la lista.
+    await section.getByLabel("Nombre del equipo").fill("Los cuatro");
+    await section
+      .getByRole("button", { name: "Guardar el equipo actual" })
+      .click();
+    await expect(section.getByRole("option")).toHaveCount(3);
+    await section.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    await expect(page).toHaveScreenshot("heroes-compositions.png", shot);
   } finally {
     await closeApp(launched);
   }
