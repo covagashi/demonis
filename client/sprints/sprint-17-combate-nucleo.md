@@ -334,7 +334,7 @@ test se llama `checkSpellCast: server rule when PO bonus pushes max below min`.
 - Placaje (`common/Formulas.java:477-509`): `escape(agiM, huidaM, agiP, placajeP) =
   trunc(300 * (aM + 25) / (aM + aP + 50)) - 100` con `aM = max(0, agiM + huidaM)`,
   `aP = max(0, agiP + placajeP)`. Casos: `(0,0,0,0) = 50`, `(100,0,0,0) = 150`, `(0,0,100,0) = -50`,
-  `(100,0,100,0) = 50`, `(300,0,50,0) = 143`, `(10,5,20,10) = 35`. Estado 95 del placador → 100.
+  `(100,0,100,0) = 50`, `(300,0,50,0) = 143`, `(10,5,20,10) = 26` (corregido en T4: la tabla daba 35 por error de cálculo; `Formulas.java:503-509` da `300·40/95 − 100`). Estado 95 del placador → 100.
 - Corte del servidor (`PathFinding.java:455-475, 545-600, 2279-2335`): el camino se para en la primera
   celda, sin contar la de origen, que tiene entre 1 y 3 enemigos (del equipo contrario al del turno) en
   las 4 vecinas `b d f h`, **sin filtro de borde**; con 0 o 4 enemigos no se para.
