@@ -17,7 +17,13 @@ import {
   remove,
   TEST_LANG,
 } from "../actors/wires";
-import { charPickState, feed, SELECT_AND_ENTER } from "../helpers";
+import {
+  charPickState,
+  feed,
+  makeFight,
+  makeFighter,
+  SELECT_AND_ENTER,
+} from "../helpers";
 import { cellsOf, loadMapFixture, plainOf } from "../rules/mapFixtures";
 
 function gdmFull(id: number, data: string): string {
@@ -329,5 +335,58 @@ describe("actors in the world model (sprint 13 T3)", () => {
     expect(
       diffWorld(selectWorldModel(enteringMap(10000), lang), entering),
     ).toMatchObject([{ kind: "actor.added", actor: { id: 90 } }]);
+  });
+});
+
+describe("dead fighters leave the world (sprint 18, final review)", () => {
+  const lang = createActorLang(TEST_LANG);
+
+  function duel(): SessionState {
+    const state = reduce(
+      worldOf(10000),
+      gm(
+        add(player({ id: 60, cell: 120 })),
+        add(player({ id: 61, cell: 121 })),
+      ),
+      0,
+    );
+    return {
+      ...state,
+      fight: makeFight({
+        phase: "active",
+        fighters: new Map([
+          [60, makeFighter(60, { team: 0 })],
+          [61, makeFighter(61, { team: 1 })],
+        ]),
+      }),
+    };
+  }
+
+  it("selectWorldModel: a dead fighter has no actor in the model", () => {
+    const alive = duel();
+    const before = selectWorldModel(alive, lang);
+    expect([...before.actors.keys()].sort()).toEqual([60, 61]);
+    // El `dead` de `GA;103` o de `GTM` no toca `actors`: mismo Map, otros luchadores.
+    const killed: SessionState = {
+      ...alive,
+      fight: {
+        ...(alive.fight ?? makeFight()),
+        fighters: new Map([
+          [60, makeFighter(60, { team: 0 })],
+          [61, makeFighter(61, { team: 1, dead: true })],
+        ]),
+      },
+    };
+    expect(killed.actors).toBe(alive.actors);
+    const after = selectWorldModel(killed, lang);
+    expect([...after.actors.keys()]).toEqual([60]);
+    expect(after.actors.get(60)).toBe(before.actors.get(60));
+    expect(
+      diffWorld(before, after).filter((d) => d.kind.startsWith("actor.")),
+    ).toEqual([{ kind: "actor.removed", id: 61 }]);
+    // Fuera de pelea el actor vuelve a contar (no hay luchadores).
+    expect(
+      selectWorldModel({ ...killed, fight: null }, lang).actors.has(61),
+    ).toBe(true);
   });
 });

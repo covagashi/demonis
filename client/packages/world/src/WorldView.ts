@@ -15,13 +15,10 @@ import { ActorLayer } from "./actors/ActorLayer";
 import { Camera } from "./camera";
 import { Bubbles } from "./fight/Bubbles";
 import { Creatures } from "./fight/Creatures";
-import {
-  type FxKind,
-  FxSequencer,
-  type FxSequencerHost,
-} from "./fight/FxSequencer";
+import { FxSequencer, type FxSequencerHost } from "./fight/FxSequencer";
 import { Highlights } from "./fight/Highlights";
 import { Points } from "./fight/Points";
+import { RetainedChanges } from "./fight/Retained";
 import { FX_FPS, SpellFxPlayer } from "./fight/SpellFxPlayer";
 import { TeamMarks } from "./fight/TeamMarks";
 import { type InputHost, type PickResult, WorldInput } from "./input";
@@ -67,10 +64,6 @@ export interface WorldViewHooks {
   warn?(message: string): void;
 }
 
-/** Comandos tras los que espera un cambio de celda (§5). */
-const MOVE_KINDS: ReadonlySet<FxKind> = new Set(["slide", "teleport"]);
-/** Comandos tras los que espera una baja (§5). */
-const REMOVAL_KINDS: ReadonlySet<FxKind> = new Set(["casterAnim", "remove"]);
 /** Duración mínima de una animación de pelea pasajera antes de volver al reposo. */
 const CASTER_ANIM_MIN_MS = 1000;
 /** Cursor CSS de cada cursor de pelea. */
@@ -187,48 +180,18 @@ export function createWorldView(
    * Estado diferido (§5): actores cuyo cambio de celda o baja espera a su `slide`/`teleport` o
    * `casterAnim`/`remove` en la cola. Se suelta con el modelo vigente (`actors`).
    */
-  const heldMoves = new Set<number>();
-  const heldRemovals = new Set<number>();
-  /** Retenidos en este lote de diffs: se decide en una microtarea, tras su `fight.fx`. */
-  const undecided = new Set<number>();
-  let decideScheduled = false;
-
-  const releaseMove = (id: number): void => {
-    if (!heldMoves.delete(id)) return;
-    const model = actors.get(id);
-    if (model !== undefined) actorLayer?.change(model);
-    input.refreshHover();
-  };
-  const releaseRemoval = (id: number): void => {
-    if (!heldRemovals.delete(id)) return;
-    if (!actors.has(id)) actorLayer?.remove(id);
-    input.refreshHover();
-  };
-  const releaseAll = (): void => {
-    for (const id of [...heldMoves]) releaseMove(id);
-    for (const id of [...heldRemovals]) releaseRemoval(id);
-    undecided.clear();
-  };
-  const decide = (): void => {
-    decideScheduled = false;
-    for (const id of undecided) {
-      if (heldMoves.has(id) && !sequencer.hasPending(id, MOVE_KINDS)) {
-        releaseMove(id);
-      }
-      if (heldRemovals.has(id) && !sequencer.hasPending(id, REMOVAL_KINDS)) {
-        releaseRemoval(id);
-      }
-    }
-    undecided.clear();
-  };
-  const hold = (set: Set<number>, id: number): void => {
-    set.add(id);
-    undecided.add(id);
-    if (!decideScheduled) {
-      decideScheduled = true;
-      queueMicrotask(decide);
-    }
-  };
+  const retained = new RetainedChanges({
+    hasPending: (id, kinds) => sequencer.hasPending(id, kinds),
+    applyMove(id) {
+      const model = actors.get(id);
+      if (model !== undefined) actorLayer?.change(model);
+      input.refreshHover();
+    },
+    applyRemoval(id) {
+      if (!actors.has(id)) actorLayer?.remove(id);
+      input.refreshHover();
+    },
+  });
 
   const cellPos = (cell: number): { x: number; y: number } | null => {
     const map = renderer?.map;
@@ -280,7 +243,7 @@ export function createWorldView(
       bubbles?.extraClip(cmd, fxNow());
     },
     slide(actorId) {
-      heldMoves.delete(actorId);
+      retained.dropMove(actorId);
       const model = actors.get(actorId);
       if (model === undefined || actorLayer === null) return 0;
       const ms = actorLayer.slide(model);
@@ -288,12 +251,13 @@ export function createWorldView(
       return ms;
     },
     teleport(actorId) {
-      releaseMove(actorId);
+      retained.releaseMove(actorId);
     },
     remove(actorId) {
-      releaseRemoval(actorId);
+      retained.releaseRemoval(actorId);
     },
-    flushRetained: releaseAll,
+    flushRetained: () => retained.releaseAll(),
+    commandEnded: () => retained.settle(),
   };
   const sequencer = new FxSequencer(sequencerHost, fxNow);
 
@@ -313,9 +277,7 @@ export function createWorldView(
     player.clear();
     points?.clear();
     bubbles?.clear();
-    heldMoves.clear();
-    heldRemovals.clear();
-    undecided.clear();
+    retained.clear();
     applyCursor();
     applyFightModel();
   };
@@ -422,9 +384,7 @@ export function createWorldView(
     // Pelea: lo de la escena se va con ella (el estado de `fightScene` se queda).
     sequencer.reset();
     player.clear();
-    heldMoves.clear();
-    heldRemovals.clear();
-    undecided.clear();
+    retained.clear();
     highlights?.destroy();
     highlights = null;
     teamMarks?.destroy();
@@ -700,15 +660,15 @@ export function createWorldView(
       if (diff.kind === "actor.added" || diff.kind === "actor.changed") {
         actors.set(diff.actor.id, diff.actor);
         if (diff.kind === "actor.added") {
-          heldRemovals.delete(diff.actor.id);
+          retained.dropRemoval(diff.actor.id);
           actorLayer?.add(diff.actor);
         } else if (
           fighting &&
-          (heldMoves.has(diff.actor.id) ||
+          (retained.hasMove(diff.actor.id) ||
             actorLayer?.modelOf(diff.actor.id)?.cell !== diff.actor.cell)
         ) {
           // §5: el cambio de celda espera a su `slide`/`teleport` si lo hay en la cola.
-          hold(heldMoves, diff.actor.id);
+          retained.holdMove(diff.actor.id);
         } else {
           actorLayer?.change(diff.actor);
         }
@@ -717,7 +677,7 @@ export function createWorldView(
       }
       if (diff.kind === "actor.moved") {
         // Un camino normal (`GA;1`) no espera: su cambio de celda va ya.
-        releaseMove(diff.id);
+        retained.releaseMove(diff.id);
         actorLayer?.move(diff.id, diff.movement);
         return;
       }
@@ -727,10 +687,10 @@ export function createWorldView(
       }
       if (diff.kind === "actor.removed") {
         actors.delete(diff.id);
-        heldMoves.delete(diff.id);
+        retained.dropMove(diff.id);
         if (fighting) {
           // §5: la baja espera a su `casterAnim`/`remove` si los hay en la cola.
-          hold(heldRemovals, diff.id);
+          retained.holdRemoval(diff.id);
         } else {
           actorLayer?.remove(diff.id);
         }

@@ -55,6 +55,11 @@ export interface FxSequencerHost {
   remove(actorId: number): void;
   /** Desbordamiento o sin escena: suelta todo lo retenido (posiciones y bajas). */
   flushRetained(): void;
+  /**
+   * Ha terminado un comando que bloqueaba: el anfitrión suelta lo retenido que ya no tiene nada
+   * pendiente en la cola (revisión final del sprint 18; `docs/fight-ui.md` §5).
+   */
+  commandEnded?(): void;
 }
 
 interface Current {
@@ -179,6 +184,7 @@ export class FxSequencer implements WorldFx {
           ...(cur.playback?.path == null ? {} : { path: cur.playback.path }),
         });
         this.current = null;
+        this.host.commandEnded?.();
       }
       const cmd = this.queue.shift();
       if (cmd === undefined) break;

@@ -38,8 +38,12 @@ const actorModels = new WeakMap<Actor, ActorModelEntry>();
 interface ActorsEntry {
   lang: ActorLang;
   fighting: boolean;
+  /** Luchadores de la pelea (su `dead` saca al actor del mundo); `null` fuera de pelea. */
+  fighters: Fighters;
   actors: ReadonlyMap<number, WorldActorModel>;
 }
+
+type Fighters = NonNullable<SessionState["fight"]>["fighters"] | null;
 
 /** Resultado por identidad del `Map` de actores del estado. */
 const actorMaps = new WeakMap<ReadonlyMap<number, Actor>, ActorsEntry>();
@@ -82,23 +86,36 @@ function worldActorOf(
  * `anim` y `movement` del actor. Referencialmente estable: con el mismo `state.actors`, el mismo `lang` y el
  * mismo booleano de pelea devuelve el mismo `Map`; un actor cuyo `Actor` no cambió conserva su
  * `WorldActorModel`.
+ *
+ * En pelea se omiten los luchadores `dead` (revisión final del sprint 18): Demonis solo manda
+ * `GA;103` al morir, nunca `GM|-id` (`Fight.java:3862-3900`), y el `dead` de `GTM` no toca
+ * `actors`, así que el resultado depende también de la identidad de `fight.fighters`. La baja sale
+ * como `actor.removed` en el mismo lote que el `fight.fx` con `die` y `remove`, y la vista la retiene
+ * hasta el `remove` (`docs/fight-ui.md` §5).
  */
 export function selectWorldActors(
   state: SessionState,
   lang: ActorLang,
 ): ReadonlyMap<number, WorldActorModel> {
   const fighting = state.fight !== null;
+  const fighters: Fighters = state.fight?.fighters ?? null;
   const hit = actorMaps.get(state.actors);
-  if (hit !== undefined && hit.lang === lang && hit.fighting === fighting) {
+  if (
+    hit !== undefined &&
+    hit.lang === lang &&
+    hit.fighting === fighting &&
+    hit.fighters === fighters
+  ) {
     return hit.actors;
   }
   const out = new Map<number, WorldActorModel>();
   for (const actor of state.actors.values()) {
     if (actor.cell < 0) continue;
+    if (fighters?.get(actor.id)?.dead === true) continue;
     out.set(actor.id, worldActorOf(actor, state, lang, fighting));
   }
   const actors = out.size === 0 ? NO_WORLD_ACTORS : out;
-  actorMaps.set(state.actors, { lang, fighting, actors });
+  actorMaps.set(state.actors, { lang, fighting, fighters, actors });
   return actors;
 }
 
@@ -121,6 +138,8 @@ interface CacheEntry {
   source: SessionState["map"];
   /** `state.actors`, `lang` y booleano de pelea de los que salieron los actores del modelo. */
   actorsSource: SessionState["actors"];
+  /** `fight.fighters` de los que salieron los actores (los `dead` no están). */
+  fightersSource: Fighters;
   lang: ActorLang | undefined;
   fighting: boolean;
   model: WorldModel;
@@ -177,12 +196,14 @@ export function selectWorldModel(
   options?: WorldModelOptions,
 ): WorldModel {
   const fighting = state.fight !== null;
+  const fightersSource: Fighters = state.fight?.fighters ?? null;
   const fight = selectWorldFight(state, options);
   const cached = cache.get(state.sessionId);
   if (
     cached !== undefined &&
     cached.source === state.map &&
     cached.actorsSource === state.actors &&
+    (lang === undefined || cached.fightersSource === fightersSource) &&
     cached.lang === lang &&
     cached.model.fight === fight &&
     (lang === undefined || cached.fighting === fighting)
@@ -216,6 +237,7 @@ export function selectWorldModel(
   cache.set(state.sessionId, {
     source: state.map,
     actorsSource: state.actors,
+    fightersSource,
     lang,
     fighting,
     model,
