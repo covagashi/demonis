@@ -93,3 +93,21 @@ la captura del Flash por esos motivos se enmascara en `fixtures/visual/known-dif
 `rect` es `[x, y, ancho, alto]` en px de la captura normalizada. Un mapa que siga por encima del 4 %
 tras revisar las diferencias a mano solo pasa con `maxDiffRatio` y `reason` en su entrada; cada caso
 se anota en el informe del sprint 12.
+
+## 6. Pelea (sprint 18, T4 paso 8)
+
+Duelo `Dcuno` (`dctest1`) contra `Dcdos` (`dctest2`) en el mapa 10000, con el cliente Flash a 100 % de zoom y
+la ventana del mismo tamaño que en §2. Dcdos desafía a Dcuno y Dcuno acepta; en la colocación, Dcuno en la celda
+312 y Dcdos en la 311 (si el reparto de equipos lo impide, las celdas libres más cercanas de cada equipo, y se
+anota). Capturas, en `fixtures/visual/flash/fight/` con el sufijo de plataforma:
+
+| Fichero | Momento |
+|---|---|
+| `fight-placement.png` | Colocación, los dos en su celda, sin pulsar «Listo» |
+| `fight-move-reach.png` | Turno de Dcuno, ratón sobre una celda a 3 PM: alcance verde y camino |
+| `fight-spell-preview.png` | Turno de Dcuno, Presión (o el primer hechizo de daño de la barra) elegido, ratón sobre Dcdos |
+| `fight-creatures.png` | Mismo momento que `fight-move-reach.png` con el modo Criaturas activado |
+
+Se comparan con las capturas de `apps/desktop/e2e/visual/fight.spec.ts-snapshots/` con `pixelmatch`
+(`threshold 0.15`, como mucho 6 %); lo que falte por diferencias esperadas va a `fixtures/visual/known-diffs.json`
+con su motivo. Hasta tener estas capturas, la comparación del sprint 18 queda `BLOQUEADO`.
