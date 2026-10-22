@@ -235,6 +235,78 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: (m) => out.hud.removeItemShortcut(Number(g(m, 1))),
     sample: "OrR22",
   },
+  {
+    name: "out.fight.place",
+    match: /^Gp(\d+)$/,
+    build: (m) => out.fight.place(Number(g(m, 1))),
+    sample: "Gp312",
+  },
+  {
+    name: "out.fight.swap",
+    match: /^Gm(-?\d+)$/,
+    build: (m) => out.fight.swap(Number(g(m, 1))),
+    sample: "Gm5",
+  },
+  {
+    name: "out.fight.moveControlled",
+    match: /^Gm(-?\d+);(\d+)$/,
+    build: (m) => out.fight.moveControlled(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "Gm5;311",
+  },
+  {
+    name: "out.fight.ready",
+    match: /^GR([01])$/,
+    build: (m) => out.fight.ready(g(m, 1) === "1"),
+    sample: "GR1",
+  },
+  {
+    name: "out.fight.castSpell",
+    match: /^GA300(\d+);(\d+)$/,
+    build: (m) => out.fight.castSpell(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "GA300141;311",
+  },
+  {
+    name: "out.fight.weaponAttack",
+    match: /^GA303(\d+)$/,
+    build: (m) => out.fight.weaponAttack(Number(g(m, 1))),
+    sample: "GA303311",
+  },
+  {
+    name: "out.fight.pass",
+    match: /^Gt$/,
+    build: () => out.fight.pass(),
+    sample: "Gt",
+  },
+  {
+    name: "out.fight.leave",
+    match: /^GQ$/,
+    build: () => out.fight.leave(),
+    sample: "GQ",
+  },
+  {
+    name: "out.fight.kick",
+    match: /^GQ(-?\d+)$/,
+    build: (m) => out.fight.kick(Number(g(m, 1))),
+    sample: "GQ7",
+  },
+  {
+    name: "out.fight.challenge",
+    match: /^GA900(-?\d+)$/,
+    build: (m) => out.fight.challenge(Number(g(m, 1))),
+    sample: "GA9007",
+  },
+  {
+    name: "out.fight.acceptChallenge",
+    match: /^GA901(-?\d+)$/,
+    build: (m) => out.fight.acceptChallenge(Number(g(m, 1))),
+    sample: "GA9017",
+  },
+  {
+    name: "out.fight.refuseChallenge",
+    match: /^GA902(-?\d+)$/,
+    build: (m) => out.fight.refuseChallenge(Number(g(m, 1))),
+    sample: "GA9027",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */

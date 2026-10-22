@@ -38,8 +38,8 @@ describe("hud packets", () => {
       ],
     });
     expect(parse("SL")).toEqual({ kind: "spell.list", spells: [] });
-    // `SLA` (cooldowns en pelea) no es una lista: no se acepta como tal.
-    expect(parse("SLA1,2,3,4").kind).toBe("malformed");
+    // `SLA` (cooldowns en pelea) no es una lista: lo registra el sprint 17 (T2) aparte de `SL`.
+    expect(parse("SLA1,2,3,4").kind).toBe("spell.launchedCooldown");
   });
 
   it("parses SM and SR", () => {

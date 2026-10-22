@@ -9,6 +9,7 @@ describe("out", () => {
       "basic",
       "chat",
       "demonis",
+      "fight",
       "game",
       "hud",
       "login",

@@ -7,6 +7,7 @@ export {
   type ChatOut,
   type CreateCharacterArgs,
   type DemonisOut,
+  type FightOut,
   type GameLanguage,
   type GameOut,
   type HudOut,
@@ -152,6 +153,7 @@ export {
   type FightSpellAnim,
   type FightSummonActionType,
   type FightVisualActionType,
+  parseFightAction,
 } from "./packets/fightActions";
 export type { GameHelloPacket, GamePacket } from "./packets/game";
 export type {
