@@ -11,6 +11,11 @@
   inset: 0;
 }
 
+/* `focusWorld()` (sprint 19) le da el foco sin que se vea un contorno. */
+.world-canvas:focus {
+  outline: none;
+}
+
 .world-overlay {
   position: absolute;
   inset: 0;

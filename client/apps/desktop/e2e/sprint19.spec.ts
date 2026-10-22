@@ -1,0 +1,195 @@
+/**
+ * Sprint 19, T7: cambio de héroe por atajo contra Demonis local (Docker de `server/`), sin tráfico
+ * de red.
+ *
+ * La app entra con `dctest1` (`Dcuno`, la principal) por la interfaz del sprint 15. Como el panel
+ * Héroes (T8) aún no está, el test activa el modo y añade y conecta `dctest2` (`Dcdos`) con
+ * `window.__dcHeroes` (solo en modo de pruebas, `heroes/testHooks.ts`); el lanzador de T5 la lleva
+ * sola al mundo en segundo plano. Después solo usa el teclado: `Alt+Right` pasa a `h2`, `Alt+Up`
+ * vuelve a `h1` y `Alt+2` con el foco en el chat vuelve a `h2`. En cada cambio, el contador de
+ * `Transport.send` por sesión no se mueve y se anota el tiempo de `showSession`.
+ */
+
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+import { expect, type Page, test } from "@playwright/test";
+
+import { closeApp, type Launched, launchApp } from "./harness";
+import { expectMapDrawn, requireAssets } from "./worldHarness";
+
+const PASSWORD = process.env.DC_TEST_PASSWORD ?? "dctest";
+
+async function sizeWindow(launched: Launched): Promise<void> {
+  await expect(async () => {
+    await launched.app.evaluate(({ BrowserWindow }) => {
+      const win = BrowserWindow.getAllWindows()[0];
+      win?.unmaximize();
+      win?.setContentSize(1280, 800);
+    });
+    const size = await launched.page.evaluate(() => [innerWidth, innerHeight]);
+    expect(size).toEqual([1280, 800]);
+  }).toPass({ timeout: 10000 });
+}
+
+const sendCounts = (page: Page): Promise<Record<string, number>> =>
+  page.evaluate(() => window.__dcHeroes?.sendCounts() ?? {});
+
+/** Espera a que ninguna sesión mande nada durante `quietMs` y devuelve los contadores. */
+async function quietCounts(
+  page: Page,
+  quietMs = 1500,
+): Promise<Record<string, number>> {
+  let last = JSON.stringify(await sendCounts(page));
+  let since = Date.now();
+  const deadline = Date.now() + 20000;
+  while (Date.now() < deadline) {
+    await page.waitForTimeout(250);
+    const now = JSON.stringify(await sendCounts(page));
+    if (now !== last) {
+      last = now;
+      since = Date.now();
+    } else if (Date.now() - since >= quietMs) {
+      return JSON.parse(now) as Record<string, number>;
+    }
+  }
+  throw new Error(`las sesiones no paran de mandar: ${last}`);
+}
+
+/** Tiempo de la última `showSession` (síncrona y hasta `sceneReady`). */
+async function lastShow(
+  page: Page,
+  sessionId: string,
+): Promise<{ ms: number; readyMs: number }> {
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const last = window.__dcHeroes?.showSession().last ?? null;
+          return last === null || last.readyMs === null
+            ? null
+            : `${last.sessionId}`;
+        }),
+      { timeout: 15000 },
+    )
+    .toBe(sessionId);
+  return page.evaluate(() => {
+    const last = window.__dcHeroes?.showSession().last;
+    return { ms: last?.ms ?? -1, readyMs: last?.readyMs ?? -1 };
+  });
+}
+
+test("sprint19 switch hero", async () => {
+  test.setTimeout(180_000);
+  requireAssets();
+  const userData = mkdtempSync(join(tmpdir(), "dc-sprint19-"));
+  let launched: Launched | undefined;
+  try {
+    launched = await launchApp([`--dc-user-data=${userData}`], {
+      NODE_ENV: "test",
+    });
+    const { page } = launched;
+    await sizeWindow(launched);
+
+    // Principal: login a mano como en el sprint 15.
+    const shell = page.locator("[data-active-session]");
+    await expect(shell).toHaveAttribute("data-phase", "idle");
+    await expect(shell).toHaveAttribute("data-active-session", "h1");
+    await page.getByRole("textbox", { name: "Cuenta" }).fill("dctest1");
+    await page.getByRole("textbox", { name: "Contraseña" }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Conectar" }).click();
+    await expect(shell).toHaveAttribute("data-phase", "serverPick", {
+      timeout: 20000,
+    });
+    await page.getByRole("button", { name: "Jugar" }).click();
+    await expect(shell).toHaveAttribute("data-phase", "charPick", {
+      timeout: 20000,
+    });
+    await page.getByRole("radio", { name: /Dcuno/ }).dblclick();
+    await expect(shell).toHaveAttribute("data-phase", "world", {
+      timeout: 30000,
+    });
+    await expectMapDrawn(page);
+    const banner = page.locator('[data-slot="hud-bottom"]');
+    await expect(banner).toContainText("Dcuno");
+
+    // Héroes sin panel: activar, añadir `dctest2` y conectarla en segundo plano.
+    await page.waitForFunction(() => window.__dcHeroes !== undefined);
+    const id = await page.evaluate((password) => {
+      const heroes = window.__dcHeroes;
+      if (heroes === undefined) throw new Error("sin __dcHeroes");
+      heroes.enable();
+      return heroes.addAccount("dctest2", password);
+    }, PASSWORD);
+    expect(id).toBe("h2");
+    const connected = await page.evaluate(
+      (sessionId) => window.__dcHeroes?.connect(sessionId, true),
+      id,
+    );
+    expect(connected).toBe("ok");
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() =>
+            (window.__dcHeroes?.snapshot().sessions ?? []).map(
+              (s) => `${s.id}:${s.state}:${s.character?.map ?? ""}`,
+            ),
+          ),
+        { timeout: 40000 },
+      )
+      .toEqual([
+        expect.stringMatching(/^h1:world:\d+$/),
+        expect.stringMatching(/^h2:world:\d+$/),
+      ]);
+    // Sigue viéndose la principal.
+    await expect(shell).toHaveAttribute("data-active-session", "h1");
+
+    // Alt+Right: a `h2` sin mandar nada.
+    let before = await quietCounts(page);
+    await page.keyboard.press("Alt+ArrowRight");
+    await expect(shell).toHaveAttribute("data-active-session", "h2");
+    await expect(banner).toContainText("Dcdos");
+    await expectMapDrawn(page);
+    const toH2 = await lastShow(page, "h2");
+    expect(await sendCounts(page)).toEqual(before);
+    console.log(
+      `[s19] showSession h2: ${toH2.ms.toFixed(1)} ms; escena lista en ${toH2.readyMs.toFixed(1)} ms`,
+    );
+    expect(toH2.ms).toBeLessThan(100);
+
+    // Alt+Up: el último consultado (`h1`).
+    before = await quietCounts(page);
+    await page.keyboard.press("Alt+ArrowUp");
+    await expect(shell).toHaveAttribute("data-active-session", "h1");
+    await expect(banner).toContainText("Dcuno");
+    await expectMapDrawn(page);
+    const toH1 = await lastShow(page, "h1");
+    expect(await sendCounts(page)).toEqual(before);
+    console.log(
+      `[s19] showSession h1: ${toH1.ms.toFixed(1)} ms; escena lista en ${toH1.readyMs.toFixed(1)} ms`,
+    );
+    expect(toH1.ms).toBeLessThan(100);
+
+    // Alt+2 con el foco en el chat: también cambia y no escribe en el chat.
+    const chat = page.getByRole("textbox", { name: "Mensaje" });
+    await chat.click();
+    await expect(chat).toBeFocused();
+    before = await quietCounts(page);
+    await page.keyboard.press("Alt+2");
+    await expect(shell).toHaveAttribute("data-active-session", "h2");
+    await expect(banner).toContainText("Dcdos");
+    expect(await sendCounts(page)).toEqual(before);
+    // El foco va al mundo, sin clics simulados.
+    expect(
+      await page.evaluate(
+        () =>
+          document.activeElement?.classList.contains("world-canvas") ?? false,
+      ),
+    ).toBe(true);
+    expect(await chat.inputValue()).toBe("");
+  } finally {
+    await closeApp(launched);
+    rmSync(userData, { recursive: true, force: true });
+  }
+});

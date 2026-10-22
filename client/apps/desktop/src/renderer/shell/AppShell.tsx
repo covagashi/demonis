@@ -20,6 +20,8 @@ export interface AppShellProps {
   hudLeft?: ReactNode;
   /** Banner inferior (sprint 16). */
   hudBottom?: ReactNode;
+  /** Hueco derecho sobre el mundo: panel Héroes (sprint 19, `HeroesPanelSlot`). */
+  hudRight?: ReactNode;
   /** Paneles de pelea sobre el lienzo (sprint 18). */
   hudWindows?: ReactNode;
   /** UI de pelea sobre el mundo (sprint 18). */
@@ -40,6 +42,7 @@ export function AppShell({
   world,
   hudLeft,
   hudBottom,
+  hudRight,
   hudWindows,
   hudFight,
   fixedScale = false,
@@ -60,6 +63,7 @@ export function AppShell({
                   world={world}
                   hudLeft={hudLeft}
                   hudBottom={hudBottom}
+                  hudRight={hudRight}
                   hudWindows={hudWindows}
                   hudFight={hudFight}
                   perf={perf}

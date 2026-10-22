@@ -51,6 +51,8 @@ export interface PhaseRouterProps {
   hudLeft?: ReactNode;
   /** Banner inferior (`ActiveBanner`, sprint 16). */
   hudBottom?: ReactNode;
+  /** Panel Héroes (`HeroesPanelSlot`, sprint 19). */
+  hudRight?: ReactNode;
   /** Paneles de pelea sobre el lienzo (sprint 18). */
   hudWindows?: ReactNode;
   /** UI de pelea sobre el mundo (`ActiveFightHud`, sprint 18). */
@@ -67,24 +69,35 @@ export function PhaseRouter({
   world,
   hudLeft,
   hudBottom,
+  hudRight,
   hudWindows,
   hudFight,
   perf,
 }: PhaseRouterProps): ReactElement {
   const screen = useActiveSession(screenFor);
   const phase = useActiveSession((s) => s?.phase ?? "idle");
+  // Sesión que se ve (sprint 19): cambia con el héroe activo; con Héroes apagado es `h1`.
+  const sessionId = useActiveSession((s) => s?.sessionId ?? "");
+  // Cada sesión tiene sus propias pantallas previas: al cambiar de héroe se montan de nuevo.
+  const key = `${sessionId}:${screen}`;
   return (
-    <div className="phase-router" data-screen={screen} data-phase={phase}>
-      {screen === "login" && <LoginScreen />}
-      {screen === "queue" && <QueueScreen />}
-      {screen === "nickname" && <NicknameScreen />}
-      {screen === "servers" && <ServerSelectScreen />}
-      {screen === "characters" && <CharacterSelectScreen />}
-      {screen === "loading" && <LoadingScreen />}
+    <div
+      className="phase-router"
+      data-screen={screen}
+      data-phase={phase}
+      data-active-session={sessionId}
+    >
+      {screen === "login" && <LoginScreen key={key} />}
+      {screen === "queue" && <QueueScreen key={key} />}
+      {screen === "nickname" && <NicknameScreen key={key} />}
+      {screen === "servers" && <ServerSelectScreen key={key} />}
+      {screen === "characters" && <CharacterSelectScreen key={key} />}
+      {screen === "loading" && <LoadingScreen key={key} />}
       {screen === "game" && (
         <GameLayout
           world={world}
           hudLeft={hudLeft}
+          hudRight={hudRight}
           hudBottom={hudBottom}
           hudWindows={hudWindows}
           hudFight={hudFight}
