@@ -3,10 +3,11 @@
  * `fixtures/scenarios/fight-duel.jsonl` y `fight-pvm.jsonl` (sprint 17) cortados en momentos fijos.
  *
  * El reloj de la sesión va congelado (`DC_TEST_CLOCK`, como en el sprint 14) y la app corre en modo
- * de pruebas (`NODE_ENV=test`), que instala `window.__dcTest`. Mientras no exista la UI de combate
- * (T5), las marcas de celdas (colocación, alcance, previsualización) y los efectos se fijan por ese
- * gancho con las mismas claves, colores y capas que usará T5 (`HIGHLIGHT_STYLES`), y el reloj de
- * efectos se congela y se avanza fotograma a fotograma (`freezeFx` y `stepFx`).
+ * de pruebas (`NODE_ENV=test`), que instala `window.__dcTest`. Desde el merge de T5, las marcas de
+ * colocación y de alcance de movimiento las pinta la entrada de pelea desde el estado, y el camino sale
+ * de pasar el ratón por una celda; la previsualización de hechizo y los efectos se siguen fijando por el
+ * gancho (`HIGHLIGHT_STYLES`), y el reloj de efectos se congela y se avanza fotograma a fotograma
+ * (`freezeFx` y `stepFx`). El HUD (también el de pelea) se oculta: estas capturas son del mundo.
  */
 
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -169,8 +170,20 @@ async function fighters(page: Page, ids: number[]): Promise<void> {
 
 async function still(page: Page): Promise<void> {
   await page.mouse.move(0, 0);
+  await settle(page);
+}
+
+/** Espera sin mover el ratón (el camino de movimiento depende de la celda bajo el cursor). */
+async function settle(page: Page): Promise<void> {
   await page.waitForLoadState("networkidle");
   await page.waitForTimeout(1200);
+}
+
+/** Claves de las marcas pintadas ahora en la vista. */
+function drawnKeys(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    (window.__dcTest?.highlights() ?? []).map((h) => h.key),
+  );
 }
 
 const hostShot = (page: Page) => page.locator(".world-host");
@@ -184,17 +197,17 @@ test("visual/fight: placement cells, ready mark and no circles", async () => {
     );
     const { page } = launched;
     await fighters(page, [DCUNO, DCDOS]);
+    // Las marcas las pinta la entrada de pelea desde el estado (`GP`).
     const [team0, team1] = placementCells("fight-duel.jsonl");
-    await page.evaluate(
-      (list) => window.__dcTest?.setHighlights(list),
-      [mark("placement.team0", team0), mark("placement.team1", team1)],
-    );
+    expect(await page.evaluate(() => window.__dcTest?.mode())).toEqual({
+      kind: "placement",
+    });
     const drawn = await page.evaluate(
       () => window.__dcTest?.highlights() ?? [],
     );
-    expect(drawn.map((h) => h.key)).toEqual([
-      "placement.team0",
-      "placement.team1",
+    expect(drawn.map((h) => [h.key, [...h.cells].sort()])).toEqual([
+      ["placement.team0", [...team0].sort()],
+      ["placement.team1", [...team1].sort()],
     ]);
     await still(page);
     await expect(hostShot(page)).toHaveScreenshot("fight-placement.png", shot);
@@ -214,14 +227,20 @@ test("visual/fight: move reach and path after GS", async () => {
     const reach = reachableCells(map, 312, 3, new Set([311]));
     const far = [...reach.entries()].find(([, steps]) => steps === 3)?.[0];
     expect(far).toBeDefined();
-    await page.evaluate(
-      (list) => window.__dcTest?.setHighlights(list),
-      [
-        mark("move.reach", [...reach.keys()]),
-        mark("move.path", far === undefined ? [] : [far]),
-      ],
+    // El alcance sale del estado (modo `move` en mi turno); el camino, de pasar el ratón por `far`.
+    expect(await page.evaluate(() => window.__dcTest?.mode())).toEqual({
+      kind: "move",
+    });
+    const point = await page.evaluate(
+      (cell) => window.__dcTest?.cellToScreen(cell) ?? null,
+      far ?? -1,
     );
-    await still(page);
+    expect(point).not.toBeNull();
+    await page.mouse.move(point?.x ?? 0, point?.y ?? 0);
+    await expect
+      .poll(() => drawnKeys(page))
+      .toEqual(["move.reach", "move.path"]);
+    await settle(page);
     await expect(hostShot(page)).toHaveScreenshot("fight-move-reach.png", shot);
   } finally {
     await closeApp(launched);
@@ -253,6 +272,8 @@ test("visual/fight: spell preview with zone Cb over the rival", async () => {
       map.height,
       map.cellCount,
     );
+    // La entrada de pelea ya pinta el alcance de movimiento (mi turno): se borra y se fija la
+    // previsualización a mano, como haría el modo `spell`.
     await page.evaluate(
       ({ list }) => {
         window.__dcTest?.setHighlights(list);
@@ -260,6 +281,8 @@ test("visual/fight: spell preview with zone Cb over the rival", async () => {
       },
       {
         list: [
+          mark("move.reach", []),
+          mark("move.path", []),
           mark("spell.range", range),
           mark(
             "spell.allowed",
@@ -269,10 +292,11 @@ test("visual/fight: spell preview with zone Cb over the rival", async () => {
         ],
       },
     );
-    const keys = await page.evaluate(() =>
-      (window.__dcTest?.highlights() ?? []).map((h) => h.key),
-    );
-    expect(keys).toEqual(["spell.range", "spell.allowed", "spell.zone"]);
+    expect(await drawnKeys(page)).toEqual([
+      "spell.range",
+      "spell.allowed",
+      "spell.zone",
+    ]);
     await still(page);
     await expect(hostShot(page)).toHaveScreenshot(
       "fight-spell-preview.png",

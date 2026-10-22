@@ -26,6 +26,12 @@ export const PREGAME_LANG_FAMILIES: readonly string[] = ["servers", "classes"];
 /** Familias del HUD (sprint 16): mapas (zona, coordenadas y minimapa) y hechizos (nombres). */
 export const HUD_LANG_FAMILIES: readonly string[] = ["maps", "spells"];
 
+/** Familias de la pelea (sprint 18): estados (ficha del luchador) y retos (colocación). */
+export const FIGHT_LANG_FAMILIES: readonly string[] = [
+  "states",
+  "fightChallenge",
+];
+
 export const DEFAULT_LOCALE = "es";
 
 export async function loadLang(

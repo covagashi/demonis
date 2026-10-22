@@ -1,7 +1,7 @@
 /**
- * Botón de opciones de pelea (sprint 18, T6): redondo de 32, con una casilla «Modo criaturas»
+ * Botón de opciones de pelea (sprint 18, T6): cuadrado de 34, con una casilla «Modo criaturas»
  * (`settings.fight.creatures`, `DemonisFightCreatures` del Flash) y otra con el modo del resultado.
- * Va aparte de `TurnTimeline` para poder recolocarlo al integrar con T5. Solo se ve en pelea.
+ * Va en el hueco `options` de `FightHud` (T5), junto a la bandera «Abandonar». Solo se ve en pelea.
  */
 
 import type { SessionState } from "@dc/game-core";

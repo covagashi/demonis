@@ -34,11 +34,21 @@ import {
   useState,
 } from "react";
 
+import {
+  patchFightUi,
+  registerFightCommands,
+  resetFightUi,
+} from "../fight/fightUi";
+import { pushFightNotice } from "../hud/fightLog";
 import { useFightSettings } from "../hud/fightSettings";
 import { installWorldTestHooks } from "./testHooks";
 import "./world.css";
 import { PerfBadge } from "./PerfBadge";
-import { attachWorldInput, type WorldMenuRequest } from "./WorldInput";
+import {
+  attachWorldInput,
+  type WorldInputHandle,
+  type WorldMenuRequest,
+} from "./WorldInput";
 import { WorldOverlay } from "./WorldOverlay";
 import { type PopupEntry, WorldPopupMenu } from "./WorldPopupMenu";
 import { worldStatus } from "./worldStatus";
@@ -65,13 +75,16 @@ export interface WorldHostProps {
   now?: () => number;
   /** `false` congela las animaciones (capturas deterministas). */
   animate?: boolean;
-  /** Modo de pruebas (`NODE_ENV=test`): instala `window.__dcTest` sobre la vista (sprint 18). */
-  testHooks?: boolean;
   /** Para los tests sin WebGL. */
   createView?: (options: WorldViewOptions, hooks: WorldViewHooks) => WorldView;
   createLibrary?: (baseUrl: string) => TileLibrary;
   /** Biblioteca de sprites (una por ventana, sprint 13); `null` = sin actores. */
   createSprites?: ((baseUrl: string) => SpriteLibrary) | null;
+  /**
+   * Modo de pruebas (`NODE_ENV=test`, sprint 18): instala `window.__dcTest` sobre la vista y la
+   * entrada de pelea (`testHooks.ts`).
+   */
+  testHooks?: boolean;
 }
 
 interface MenuState {
@@ -117,11 +130,11 @@ export function WorldHost({
   now,
   animate = true,
   showPerf = false,
-  testHooks = false,
   createView = createWorldView,
   createLibrary = createTileLibrary,
   createSprites = createSpriteLibrary,
   lang = EMPTY_LANG,
+  testHooks = false,
 }: WorldHostProps): ReactElement {
   const canvasRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<WorldView | null>(null);
@@ -132,15 +145,33 @@ export function WorldHost({
   const generation = useRef(0);
   const hostRef = useRef<HTMLDivElement>(null);
   const [menu, setMenu] = useState<MenuState | null>(null);
+  const input = useRef<WorldInputHandle | null>(null);
+  // Sprint 18: el modo Criaturas y el lang completo (comandos de efectos) entran en el modelo; la
+  // entrada de pelea lee `advancedLos`.
+  const fightSettings = useFightSettings();
+  const { creatures } = fightSettings;
   // La lógica de clics lee siempre el estado, el lang y la salida más recientes.
-  const live = useRef({ state, lang, onIntent, onActorMenu });
-  live.current = { state, lang, onIntent, onActorMenu };
+  const clock = now ?? Date.now;
+  const live = useRef({
+    state,
+    lang,
+    onIntent,
+    onActorMenu,
+    fightSettings,
+    now: clock,
+  });
+  live.current = {
+    state,
+    lang,
+    onIntent,
+    onActorMenu,
+    fightSettings,
+    now: clock,
+  };
   const closeMenu = useCallback(() => setMenu(null), []);
 
   // Un `ActorLang` por lang: la memoización de los selectores de actores va por su identidad.
   const actorLang = useMemo(() => createActorLang(lang), [lang]);
-  // Sprint 18: el modo Criaturas y el lang completo (comandos de efectos) entran en el modelo.
-  const { creatures } = useFightSettings();
   const model = useMemo(
     () =>
       state === null
@@ -155,7 +186,6 @@ export function WorldHost({
     const parent = canvasRef.current;
     if (parent === null) return;
     let created: WorldView | null = null;
-    let uninstall: (() => void) | null = null;
     const timer = setTimeout(() => {
       const library = createLibrary(assetsBaseUrl);
       // Calienta `tiles.json` y los atlas antes de que llegue el primer mapa.
@@ -179,25 +209,15 @@ export function WorldHost({
       );
       created = next;
       void next.mount(parent);
-      if (testHooks) uninstall = installWorldTestHooks(next, parent);
       setView(next);
     }, 0);
     return () => {
       clearTimeout(timer);
-      uninstall?.();
       created?.destroy();
       shown.current = null;
       setView(null);
     };
-  }, [
-    assetsBaseUrl,
-    createView,
-    createLibrary,
-    createSprites,
-    animate,
-    now,
-    testHooks,
-  ]);
+  }, [assetsBaseUrl, createView, createLibrary, createSprites, animate, now]);
 
   // Modelo de la sesión activa a la vista.
   useEffect(() => {
@@ -227,13 +247,22 @@ export function WorldHost({
     }
   }, [view, model]);
 
-  // Clics del mundo a intenciones (sprint 14) y tecla `A`.
+  // Clics del mundo a intenciones (sprint 14), tecla `A` y modos de pelea (sprint 18).
   useEffect(() => {
     if (view === null) return;
     const handle = attachWorldInput({
       view,
       getState: () => live.current.state,
       getLang: () => live.current.lang,
+      getFightSettings: () => live.current.fightSettings,
+      now: () => live.current.now(),
+      notify: (text) => {
+        const sessionId = live.current.state?.sessionId;
+        if (sessionId !== undefined) {
+          pushFightNotice(sessionId, text, live.current.now());
+        }
+      },
+      fightUi: { patch: patchFightUi, register: registerFightCommands },
       run: (intent) =>
         live.current.onIntent?.(intent) ?? { ok: false, reason: "phase" },
       openActorMenu: (actorId, screen) => {
@@ -270,12 +299,43 @@ export function WorldHost({
       if (isEditable(e.target)) return;
       if (handle.keyDown(e)) e.preventDefault();
     };
+    const onKeyUp = (e: KeyboardEvent): void => {
+      if (isEditable(e.target)) return;
+      if (handle.keyUp(e)) e.preventDefault();
+    };
+    const onPointerDown = (): void => handle.pointerDown();
     window.addEventListener("keydown", onKey);
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("pointerdown", onPointerDown, true);
+    input.current = handle;
+    handle.sync();
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("pointerdown", onPointerDown, true);
+      if (input.current === handle) input.current = null;
       handle.dispose();
+      resetFightUi();
     };
   }, [view]);
+
+  // Sprint 18: el modo de pelea y las marcas salen del estado inmediato (también tras cambiar de
+  // héroe, V2). Va después del efecto que aplica el modelo a la vista: `showSession` borra las marcas.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `state`, `model` y los ajustes son los disparadores
+  useEffect(() => {
+    input.current?.sync();
+  }, [view, state, model, fightSettings.advancedLos]);
+
+  // Gancho de pruebas (solo `NODE_ENV=test`, sprint 18): vista, cámara, marcas, modo y efectos.
+  useEffect(() => {
+    const parent = canvasRef.current;
+    if (!testHooks || view === null || parent === null) return;
+    return installWorldTestHooks({
+      view,
+      canvasParent: parent,
+      mode: () => input.current?.mode() ?? { kind: "idle" },
+    });
+  }, [testHooks, view]);
 
   // El menú se cierra con el cambio de mapa o de sesión.
   const mapId = model.map?.mapId ?? null;

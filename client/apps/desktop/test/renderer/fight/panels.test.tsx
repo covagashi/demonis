@@ -8,6 +8,7 @@ import {
   screen,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, onTestFinished } from "vitest";
+import { FightOptionsButton } from "../../../src/renderer/fight/FightOptionsButton";
 import { FightPanels } from "../../../src/renderer/fight/FightPanels";
 import {
   openFightResult,
@@ -66,6 +67,7 @@ async function mount(initial: SessionState) {
       source={source}
       services={fakeServices()}
       world={<div />}
+      hudFight={<FightOptionsButton />}
       hudWindows={<FightPanels lang={{}} />}
       fixedScale
     />,
@@ -74,6 +76,8 @@ async function mount(initial: SessionState) {
   return source;
 }
 
+// El botón de opciones va en el hueco `options` de `FightHud` (merge de T5); aquí se monta suelto en
+// `hudFight` para probarlo sin el HUD de pelea entero.
 describe("FightPanels", () => {
   it("DuelHost: accept and refuse send intents with the other player id", async () => {
     const actors = new Map([

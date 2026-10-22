@@ -95,6 +95,14 @@
   --c-wood-600-33: #47382d55;
   --c-light-80: #ffffffcc;
 
+  /* Pelea (sprint 18, T5; maqueta v10 y TEAMS_COLOR_LIFE_BAR de dofus/Constants.as) */
+  --c-team-0: #e82c0c;
+  --c-team-1: #0c46e8;
+  --c-elem-neutral: #8a8478;
+  --c-elem-earth: #8b5a2b;
+  --c-light-20: #ffffff33;
+  --c-wood-950-70: #282620b3;
+
   /* Canales del chat (VERIFICADO-CLIENTE, dofus.Constants; sprint 16) */
   --c-chat-info: #009900;
   --c-chat-message: #111111;

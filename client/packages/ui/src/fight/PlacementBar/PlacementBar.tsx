@@ -1,5 +1,12 @@
 import type { PlacementView } from "@dc/game-core";
-import type { ReactElement } from "react";
+import { type ReactElement, useRef, useState } from "react";
+
+import { Button } from "../../components/Button";
+import { Tooltip } from "../../components/Tooltip";
+import { HudTip } from "../../hud/HudTip";
+import { t } from "../../i18n";
+import { FightClock, LeaveButton, useNow } from "../FightClock";
+import styles from "./PlacementBar.module.css";
 
 /** Datos de un reto para su tarjeta y su tooltip (lang `challenges`, lo resuelve la app). */
 export interface FightChallengeInfo {
@@ -30,10 +37,150 @@ export interface PlacementBarProps {
   onLeave: () => void;
 }
 
+function initials(name: string): string {
+  const words = name.split(/\s+/).filter((w) => w !== "");
+  return words
+    .slice(0, 2)
+    .map((w) => Array.from(w)[0] ?? "")
+    .join("")
+    .toUpperCase();
+}
+
+function ChallengeIcon({
+  icon,
+  name,
+}: {
+  icon: string | null | undefined;
+  name: string;
+}): ReactElement {
+  const [failed, setFailed] = useState(false);
+  if (icon === undefined || icon === null || failed) {
+    return <span className={styles.challengeInitials}>{initials(name)}</span>;
+  }
+  return (
+    <img
+      className={styles.challengeIcon}
+      src={icon}
+      alt=""
+      draggable={false}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 /**
- * Barra de colocación (sprint 18, T5; `docs/fight-ui.md` §2 y maqueta v10). Stub de T1: solo el
- * contenedor con su `data-session`.
+ * Colocación (sprint 18, T5; maqueta v10 «Colocación», que manda sobre el texto del sprint): abajo a
+ * la derecha del mundo, la fila de retos, la bandera «Abandonar», el aviso «Esperando a los
+ * demás…», la cuenta atrás redonda (oculta en duelo) y el botón «Listo» («No listo» si ya lo
+ * está). El espectador solo ve el reloj.
  */
-export function PlacementBar({ sessionId }: PlacementBarProps): ReactElement {
-  return <div data-session={sessionId} data-fight="placement-bar" />;
+export function PlacementBar({
+  sessionId,
+  view,
+  duel,
+  spectator,
+  ready,
+  waiting,
+  now = Date.now,
+  challengeInfo,
+  onReady,
+  onLeave,
+}: PlacementBarProps): ReactElement {
+  const counting = !duel && view.endsAt !== null;
+  const time = useNow(now, counting);
+  const remaining =
+    counting && view.endsAt !== null ? Math.max(0, view.endsAt - time) : null;
+  // Duración total para el anillo: la mayor que se ha visto (el `GJK` no llega a la UI).
+  const total = useRef(0);
+  if (remaining !== null && remaining > total.current) {
+    total.current = remaining;
+  }
+  return (
+    <div
+      className={styles.bar}
+      data-session={sessionId}
+      data-fight="placement-bar"
+      data-state={
+        spectator
+          ? "disabled"
+          : waiting
+            ? "waiting"
+            : ready
+              ? "ready"
+              : "normal"
+      }
+    >
+      {view.challenges.length > 0 && (
+        <ul
+          className={styles.challenges}
+          aria-label={t("fight.placement.challenges")}
+        >
+          {view.challenges.map((challenge) => {
+            const info = challengeInfo?.(challenge.type);
+            const name = info?.name ?? `#${challenge.type}`;
+            return (
+              <li key={challenge.type}>
+                <Tooltip
+                  content={
+                    <HudTip
+                      title={name}
+                      detail={
+                        <>
+                          {info?.objective ?? ""}
+                          <br />
+                          {t("fight.placement.challengeBonus", {
+                            xp: challenge.xpBonus,
+                            drop: challenge.dropBonus,
+                          })}
+                        </>
+                      }
+                    />
+                  }
+                >
+                  <span
+                    className={styles.challenge}
+                    data-status={challenge.status}
+                    aria-label={name}
+                    role="img"
+                  >
+                    <ChallengeIcon icon={info?.icon} name={name} />
+                  </span>
+                </Tooltip>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {!spectator && (
+        <div className={styles.flags}>
+          <LeaveButton onLeave={onLeave} />
+        </div>
+      )}
+      {waiting && !spectator && (
+        <p className={styles.waiting} role="status">
+          {t("fight.placement.waiting")}
+        </p>
+      )}
+      <div className={styles.row}>
+        {!duel && (
+          <FightClock
+            remainingMs={remaining}
+            totalMs={total.current > 0 ? total.current : null}
+          />
+        )}
+        {!spectator && (
+          <Button
+            variant={ready ? "secondary" : "confirm"}
+            size="l"
+            className={ready ? styles.notReady : styles.ready}
+            disabled={!view.canReady}
+            aria-pressed={ready}
+            onClick={() => onReady(!ready)}
+          >
+            {ready ? t("fight.placement.notReady") : t("fight.placement.ready")}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
 }

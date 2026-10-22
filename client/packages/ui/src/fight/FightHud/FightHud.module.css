@@ -1,0 +1,113 @@
+/* Capa de pelea sobre el mundo (1280 × 650; maqueta v10). Solo sus piezas reciben el ratón. */
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.top {
+  position: absolute;
+  /* Debajo de la pastilla «En combate» de `MapInfo` (sprint 16). */
+  top: calc(52 * var(--u));
+  right: var(--space-3);
+}
+
+/* Texto central (maqueta `.cb-banner`): no bloquea clics. */
+.center {
+  position: absolute;
+  top: calc(120 * var(--u));
+  left: 50%;
+  padding: calc(10 * var(--u)) calc(34 * var(--u));
+  font-size: calc(22 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  white-space: nowrap;
+  text-shadow: 0 var(--bw-1) 0 var(--c-shade-30);
+  background: var(--c-wood-600);
+  border: var(--bw-3) solid var(--c-parch-200);
+  border-radius: calc(14 * var(--u));
+  box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) var(--c-shade-45);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: banner-in var(--t-med) ease-out;
+}
+
+.center[data-tone="mine"] {
+  background: linear-gradient(var(--c-accent-soft), var(--c-accent));
+}
+
+@keyframes banner-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-10 * var(--u))) scale(0.9);
+  }
+}
+
+.corner {
+  position: absolute;
+  right: var(--space-4);
+  bottom: calc(44 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(10 * var(--u));
+}
+
+.effects {
+  display: flex;
+  gap: calc(6 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: auto;
+}
+
+/* Chip de efecto de la maqueta (`.cbf`). */
+.effect {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  background: var(--c-danger);
+  border: var(--bw-2) solid var(--c-light-80);
+  border-radius: calc(9 * var(--u));
+  box-shadow: 0 var(--bw-2) calc(6 * var(--u)) var(--c-shade-45);
+}
+
+.effect[data-positive] {
+  background: var(--c-ok-strong);
+}
+
+.effectIcon {
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+}
+
+.effectArrow {
+  font-size: var(--fs-m);
+  font-style: normal;
+  color: var(--c-white);
+}
+
+.effectTurns {
+  position: absolute;
+  right: calc(-5 * var(--u));
+  bottom: calc(-5 * var(--u));
+  display: grid;
+  place-items: center;
+  min-width: calc(17 * var(--u));
+  height: calc(17 * var(--u));
+  padding: 0 calc(3 * var(--u));
+  font-size: calc(10 * var(--u));
+  color: var(--c-white);
+  background: var(--c-wood-950);
+  border: var(--bw-1) solid var(--c-light-55);
+  border-radius: var(--radius-pill);
+}
+
+.flags {
+  display: flex;
+  gap: calc(6 * var(--u));
+  pointer-events: auto;
+}

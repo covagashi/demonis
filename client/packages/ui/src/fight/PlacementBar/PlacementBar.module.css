@@ -1,0 +1,88 @@
+/* Esquina inferior derecha del mundo (maqueta v10, `.cb-flags` y `.cb-turn`). */
+.bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+.challenges {
+  display: flex;
+  gap: calc(6 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.challenge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  overflow: hidden;
+  background: var(--c-parch-100);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: calc(9 * var(--u));
+  box-shadow: var(--shadow-raised);
+}
+
+.challenge[data-status="ok"] {
+  border-color: var(--c-ok);
+}
+
+.challenge[data-status="ko"] {
+  border-color: var(--c-danger);
+  opacity: 0.6;
+}
+
+.challengeIcon {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  object-fit: contain;
+}
+
+.challengeInitials {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.flags {
+  display: flex;
+  gap: calc(6 * var(--u));
+}
+
+.waiting {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-inverse);
+  background: var(--c-wood-950-80);
+  border-radius: var(--radius-pill);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+
+/* «Listo» de la maqueta: `.cb-turn .btn.go` (54 de alto, 18 de letra). */
+.row .ready.ready,
+.row .notReady.notReady {
+  height: calc(54 * var(--u));
+  padding: 0 calc(30 * var(--u));
+  font-size: calc(18 * var(--u));
+}
+
+.row .notReady.notReady {
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-pill);
+}

@@ -824,6 +824,18 @@ export function createWorldView(
         return p === null ? null : camera.mapToScreen(p.x, p.y);
       },
       creatureOf: (id) => actorLayer?.creatureOf(id) ?? null,
+      camera() {
+        const f = camera.clientFrame;
+        return {
+          scale: camera.stageScale / camera.zoom,
+          originX: camera.stageX - camera.panX,
+          originY: camera.stageY - camera.panY,
+          zoom: camera.zoom,
+          panX: camera.panX,
+          panY: camera.panY,
+          frame: { offsetX: f.offsetX, offsetY: f.offsetY, zoom: f.zoom },
+        };
+      },
     },
 
     onActorAnimEvent(cb) {

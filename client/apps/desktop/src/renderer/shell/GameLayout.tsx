@@ -13,6 +13,11 @@ export interface GameLayoutProps {
   hudBottom?: ReactNode;
   /** Paneles y diálogos sobre todo el lienzo (resultado de pelea, duelo; sprint 18). */
   hudWindows?: ReactNode;
+  /**
+   * UI de pelea sobre el mundo (sprint 18, `ActiveFightHud`): cubre el mundo bajo el chat y deja
+   * pasar los clics salvo en sus piezas.
+   */
+  hudFight?: ReactNode;
 }
 
 /**
@@ -26,12 +31,16 @@ export function GameLayout({
   hudRight,
   hudBottom,
   hudWindows,
+  hudFight,
 }: GameLayoutProps): ReactElement {
   return (
     <div className={styles.layout} data-layout="game">
       <div className={styles.world} data-slot="world">
         {world}
         <div className={styles.overlay}>
+          <div className={styles.fight} data-slot="hud-fight">
+            {hudFight}
+          </div>
           <div className={styles.left} data-slot="hud-left">
             {hudLeft}
           </div>

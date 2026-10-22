@@ -53,6 +53,8 @@ export interface PhaseRouterProps {
   hudBottom?: ReactNode;
   /** Paneles de pelea sobre el lienzo (sprint 18). */
   hudWindows?: ReactNode;
+  /** UI de pelea sobre el mundo (`ActiveFightHud`, sprint 18). */
+  hudFight?: ReactNode;
   /**
    * Contador de rendimiento fuera del juego (`DC_PERF=1`): `world-perf` mide con él los fps de la
    * app vacía. En el juego lo pinta el propio `WorldHost`.
@@ -66,6 +68,7 @@ export function PhaseRouter({
   hudLeft,
   hudBottom,
   hudWindows,
+  hudFight,
   perf,
 }: PhaseRouterProps): ReactElement {
   const screen = useActiveSession(screenFor);
@@ -84,6 +87,7 @@ export function PhaseRouter({
           hudLeft={hudLeft}
           hudBottom={hudBottom}
           hudWindows={hudWindows}
+          hudFight={hudFight}
         />
       )}
       {screen !== "game" && perf}

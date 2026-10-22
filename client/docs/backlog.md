@@ -379,3 +379,10 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   acabar su línea de tiempo; leer la duración del símbolo en `ActorView` si se nota un corte.
 - **Horneado de 20 y 21.** El horneado no separa el hijo `rotate`: se gira la raíz entera con el ángulo. Los
   efectos de 20/21 con programa (la mayoría) no lo necesitan.
+
+## Sprint 18, merge de T5 (UI de combate)
+
+- **Centrar la cámara al pulsar un luchador en la línea de turnos.** `TurnTimeline.onSelect` no se conecta:
+  `WorldView` no tiene API para centrar la cámara en una celda o actor (solo `setZoom`; el paneo es interno a
+  `Camera.panBy`). Hace falta un método nuevo en C7 (por ejemplo `centerOn(cell)`, que con zoom 1 no mueve nada
+  porque el mapa entra entero) y conectarlo en `ActiveFightHud` con la celda de `selectTimeline`.

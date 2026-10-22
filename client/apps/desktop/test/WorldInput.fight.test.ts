@@ -1,0 +1,299 @@
+/**
+ * Modos de interacción del mundo en pelea (sprint 18, T5; `docs/fight-ui.md` §2). Los selectores
+ * de previsualización y de lanzamiento se sustituyen por dobles: aquí se prueba el enrutado (qué
+ * intención sale, cuándo, y qué marcas se pintan), no la aritmética de T2.
+ */
+
+import {
+  EMPTY_LANG,
+  type FighterState,
+  type FightState,
+  type Intent,
+  type IntentResult,
+  type SessionState,
+} from "@dc/game-core";
+import type { CellHighlight, WorldEvent, WorldEventName } from "@dc/world";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const cast = vi.hoisted(() => ({
+  ok: new Set<number>(),
+}));
+
+vi.mock("@dc/game-core", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@dc/game-core")>();
+  return {
+    ...real,
+    selectSpellCast: (
+      _s: unknown,
+      _l: unknown,
+      _spell: number,
+      cell: number,
+    ) => (cast.ok.has(cell) ? { ok: true } : { ok: false, reason: "los" }),
+    selectSpellPreview: (
+      _s: unknown,
+      _l: unknown,
+      _spell: unknown,
+      hover: number | null,
+    ) => ({
+      rangeCells: [100, 101, 102],
+      allowedCells: [...cast.ok],
+      zoneCells: hover !== null && cast.ok.has(hover) ? [hover] : [],
+      canCast: hover !== null && cast.ok.has(hover),
+      reason: hover !== null && !cast.ok.has(hover) ? "los" : null,
+    }),
+    selectMovePreview: () => ({
+      reach: new Map([
+        [60, 1],
+        [61, 2],
+      ]),
+      path: null,
+      tackleRisk: false,
+      stopsAt: null,
+    }),
+    selectSpellBar: () => [
+      {
+        spellId: 141,
+        level: 1,
+        position: 1,
+        name: "Presión",
+        iconRef: 141,
+        availability: "ok",
+        cooldownTurns: 0,
+      },
+    ],
+  };
+});
+
+const { attachWorldInput } = await import("../src/renderer/world/WorldInput");
+
+const OWN = 38;
+const SUMMON = -7;
+const FOE = -1;
+
+function fighter(id: number, over: Partial<FighterState> = {}): FighterState {
+  return {
+    id,
+    team: 0,
+    cell: 0,
+    dir: 1,
+    hp: 50,
+    hpMax: 50,
+    ap: 6,
+    mp: 3,
+    dead: false,
+    hidden: false,
+    ready: false,
+    states: new Set(),
+    summonedBy: null,
+    carriedBy: null,
+    kind: "player",
+    ...over,
+  };
+}
+
+function fightState(over: Partial<FightState>): SessionState {
+  const fight = {
+    fightKey: "h1:10000:1",
+    phase: "active",
+    type: 4,
+    duel: false,
+    spectator: false,
+    canCancel: false,
+    placementEndsAt: null,
+    myTeam: 0,
+    placementCells: [
+      [40, 41, 42],
+      [300, 301],
+    ],
+    fighters: new Map([
+      [OWN, fighter(OWN, { cell: 40 })],
+      [SUMMON, fighter(SUMMON, { cell: 41, kind: "monster", summonedBy: OWN })],
+      [FOE, fighter(FOE, { team: 1, cell: 300, kind: "monster" })],
+    ]),
+    turnOrder: [OWN, FOE],
+    turn: {
+      actorId: OWN,
+      total: 1,
+      startedAt: 0,
+      durationMs: 30000,
+      passive: false,
+    },
+    turnSerial: 1,
+    controlledId: null,
+    controlledInfo: null,
+    summons: { count: 1, max: 1, controllable: [SUMMON] },
+    effects: [],
+    challenges: [],
+    zones: new Map(),
+    cellOverrides: new Map(),
+    spellCasts: new Map(),
+    events: [],
+    eventSeq: 0,
+    result: null,
+    ...over,
+  } as FightState;
+  return {
+    sessionId: "h1",
+    map: { id: 10000 },
+    character: { id: OWN, name: "Dcuno" },
+    actors: new Map(),
+    spells: { byId: new Map(), shortcuts: new Map([[1, 141]]) },
+    pending: { fight: { castOpenSince: null, passQueued: false } },
+    fight,
+  } as unknown as SessionState;
+}
+
+function event(over: Partial<WorldEvent>): WorldEvent {
+  return {
+    cellId: 10,
+    button: 0,
+    shift: false,
+    ctrl: false,
+    screen: { x: 5, y: 6 },
+    world: { x: 0, y: 0 },
+    ...over,
+  };
+}
+
+function setup(state: SessionState) {
+  const handlers = new Map<WorldEventName, (e: WorldEvent) => void>();
+  const intents: Intent[] = [];
+  const notices: string[] = [];
+  const highlights: CellHighlight[][] = [];
+  const cursors: string[] = [];
+  const handle = attachWorldInput({
+    view: {
+      on(name, cb) {
+        handlers.set(name, cb);
+        return () => handlers.delete(name);
+      },
+      flashCells: vi.fn(),
+      setHighlights: (list) => highlights.push([...list]),
+      setCursor: (kind) => cursors.push(kind),
+    },
+    getState: () => state,
+    getLang: () => EMPTY_LANG,
+    run: (intent): IntentResult => {
+      intents.push(intent);
+      return { ok: true };
+    },
+    openMenu: vi.fn(),
+    warn: vi.fn(),
+    notify: (text) => notices.push(text),
+  });
+  handle.sync();
+  const emit = (name: WorldEventName, over: Partial<WorldEvent>) =>
+    handlers.get(name)?.(event(over));
+  return { handle, emit, intents, notices, highlights, cursors };
+}
+
+const key = (k: string) => ({
+  key: k,
+  ctrlKey: false,
+  altKey: false,
+  metaKey: false,
+  shiftKey: false,
+});
+
+describe("WorldInput fight", () => {
+  beforeEach(() => {
+    cast.ok.clear();
+  });
+
+  it("WorldInput fight: spell mode click casts only when castable", () => {
+    const { handle, emit, intents, notices, cursors } = setup(fightState({}));
+    expect(handle.mode()).toEqual({ kind: "move" });
+    expect(handle.highlights().get("move.reach")).toEqual([60, 61]);
+    // Atajo 1: hechizo del hueco 1 de la barra.
+    expect(handle.keyDown(key("1"))).toBe(true);
+    expect(handle.mode()).toEqual({ kind: "spell", spellId: 141 });
+    expect(handle.highlights().get("move.reach")).toBeUndefined();
+    expect(handle.highlights().get("spell.range")).toEqual([100, 101, 102]);
+
+    // Celda sin línea de visión: no se envía nada y el motivo va al chat.
+    emit("cellHover", { cellId: 101 });
+    expect(cursors.at(-1)).toBe("forbidden");
+    emit("cellClick", { cellId: 101 });
+    expect(intents).toEqual([]);
+    expect(notices).toEqual(["No hay línea de visión"]);
+    expect(handle.mode()).toEqual({ kind: "spell", spellId: 141 });
+
+    // Celda válida (V4): `castSpell` y vuelta a `move`.
+    cast.ok.add(102);
+    emit("cellHover", { cellId: 102 });
+    expect(cursors.at(-1)).toBe("spell");
+    expect(handle.highlights().get("spell.zone")).toEqual([102]);
+    emit("cellClick", { cellId: 102 });
+    expect(intents).toEqual([{ type: "castSpell", spellId: 141, cell: 102 }]);
+    expect(handle.mode()).toEqual({ kind: "move" });
+    expect(handle.highlights().get("spell.zone")).toBeUndefined();
+
+    // Clic sobre un luchador en modo hechizo: apunta a su celda.
+    cast.ok.add(300);
+    handle.keyDown(key("1"));
+    emit("actorClick", { actorId: FOE, cellId: 299 });
+    expect(intents.at(-1)).toEqual({
+      type: "castSpell",
+      spellId: 141,
+      cell: 300,
+    });
+  });
+
+  it("WorldInput fight: escape returns to move", () => {
+    const { handle, emit, highlights, intents } = setup(fightState({}));
+    handle.keyDown(key("1"));
+    expect(handle.mode().kind).toBe("spell");
+    highlights.length = 0;
+    expect(handle.keyDown(key("Escape"))).toBe(true);
+    expect(handle.mode()).toEqual({ kind: "move" });
+    const cleared = highlights.flat().filter((h) => h.cells.length === 0);
+    // Se borra el alcance (las celdas válidas estaban vacías) y vuelven las alcanzables.
+    expect(cleared.map((h) => h.key)).toEqual(["spell.range"]);
+    expect(handle.highlights().get("move.reach")).toEqual([60, 61]);
+    expect(handle.highlights().get("spell.range")).toBeUndefined();
+    // Fuera de `spell`/`weapon`, `Esc` no es suyo (lo atienden las ventanas).
+    expect(handle.keyDown(key("Escape"))).toBe(false);
+    // El clic derecho también cancela, sin abrir el menú ni enviar nada.
+    handle.keyDown(key("1"));
+    emit("cellClick", { cellId: 5, button: 2 });
+    expect(handle.mode()).toEqual({ kind: "move" });
+    // En `move`, el clic en una celda alcanzable mueve.
+    emit("cellClick", { cellId: 61 });
+    expect(intents).toEqual([{ type: "fightMove", cell: 61 }]);
+  });
+
+  it("WorldInput fight: drag ally to free cell sends Gm id cell", () => {
+    const state = fightState({ phase: "placement", turn: null });
+    const { handle, emit, intents } = setup(state);
+    expect(handle.mode()).toEqual({ kind: "placement" });
+    expect(handle.highlights().get("placement.team0")).toEqual([40, 41, 42]);
+    expect(handle.highlights().get("placement.team1")).toEqual([300, 301]);
+    // Invocación controlable a una casilla libre de mi equipo: `Gm<id>|<celda>`.
+    emit("dragDrop", { cellId: 42, from: { cellId: 41, actorId: SUMMON } });
+    expect(intents).toEqual([
+      { type: "fightMoveControlled", fighterId: SUMMON, cell: 42 },
+    ]);
+    // El propio sobre un aliado: cambio de sitio.
+    emit("dragDrop", { cellId: 41, actorId: SUMMON, from: { cellId: 40 } });
+    expect(intents.at(-1)).toEqual({ type: "fightSwap", fighterId: SUMMON });
+    // Fuera de mis casillas o desde un rival: nada.
+    emit("dragDrop", { cellId: 301, from: { cellId: 40, actorId: OWN } });
+    emit("dragDrop", { cellId: 42, from: { cellId: 300, actorId: FOE } });
+    expect(intents).toHaveLength(2);
+    // Clic en una casilla de mi equipo: `fightPlace`.
+    emit("cellClick", { cellId: 42 });
+    expect(intents.at(-1)).toEqual({ type: "fightPlace", cell: 42 });
+  });
+
+  it("WorldInput fight: space released without dragging passes the turn", () => {
+    const { handle, intents } = setup(fightState({}));
+    handle.keyDown({ ...key(" "), code: "Space" });
+    handle.pointerDown();
+    expect(handle.keyUp({ key: " ", code: "Space" })).toBe(false);
+    handle.keyDown({ ...key(" "), code: "Space" });
+    expect(handle.keyUp({ key: " ", code: "Space" })).toBe(true);
+    expect(intents).toEqual([{ type: "passTurn" }]);
+    expect(handle.keyDown(key("F1"))).toBe(true);
+    expect(intents).toHaveLength(2);
+  });
+});

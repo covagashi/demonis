@@ -7,6 +7,7 @@ import type {
 } from "@dc/game-core";
 import {
   type DragEvent,
+  type MouseEvent,
   type ReactElement,
   useEffect,
   useRef,
@@ -78,11 +79,20 @@ export interface QuickBarProps {
   itemInfo?: (templateId: number) => QuickBarItemInfo | undefined;
   /**
    * Sprint 18: `"fight"` = barra de hechizos en pelea (pestaña «Hechizos» fija, disponibilidad por
-   * hueco). Por defecto `"world"`; stub de T1, el comportamiento lo pone T5.
+   * hueco). Por defecto `"world"`.
    */
   mode?: "world" | "fight";
   /** Sprint 18: disponibilidad por hechizo en modo `"fight"`; `undefined` = `"ok"`. */
   availability?: (spellId: number) => QuickBarAvailability | undefined;
+  /**
+   * Sprint 18: nombre de la entidad controlada (`controlledInfo.name`, `AI`/`Aa`): cabecera
+   * «Juegas: <nombre>» en modo `"fight"`. `null` o ausente = el propio personaje.
+   */
+  controlledName?: string | null;
+  /** Sprint 18: tecla que, pulsada al hacer clic en un hechizo, lo lanza en la celda propia. */
+  selfCastKey?: "Alt" | "Control" | "Shift";
+  /** Sprint 18: clic con `selfCastKey` pulsada en modo `"fight"` (sin ella, `onSpellActivate`). */
+  onSpellSelfCast?: (spellId: number) => void;
   /** Posiciones de la pestaña activa que se pintan pendientes desde fuera (historias). */
   forcePending?: readonly number[];
   className?: string;
@@ -95,6 +105,41 @@ function initials(name: string): string {
   const words = name.split(/\s+/).filter((w) => w !== "");
   const letters = words.slice(0, 2).map((w) => Array.from(w)[0] ?? "");
   return letters.join("").toUpperCase();
+}
+
+/** `selfCastKey` pulsada en el clic. */
+function selfCastPressed(
+  event: MouseEvent,
+  key: "Alt" | "Control" | "Shift",
+): boolean {
+  switch (key) {
+    case "Alt":
+      return event.altKey;
+    case "Control":
+      return event.ctrlKey;
+    case "Shift":
+      return event.shiftKey;
+  }
+}
+
+/** Motivo de un hueco no disponible (tooltip); `null` si se puede usar. */
+function reasonOf(entry: QuickBarAvailability | undefined): string | null {
+  switch (entry?.availability ?? "ok") {
+    case "ok":
+      return null;
+    case "ap":
+      return t("hud.quickBar.reason.ap");
+    case "state":
+      return t("hud.quickBar.reason.state");
+    case "perTurn":
+      return t("hud.quickBar.reason.perTurn");
+    case "cooldown":
+      return t("hud.quickBar.reason.cooldown", {
+        turns: entry?.cooldownTurns ?? 0,
+      });
+    case "notMyTurn":
+      return t("hud.quickBar.reason.notMyTurn");
+  }
 }
 
 function hasType(event: DragEvent, type: string): boolean {
@@ -126,10 +171,15 @@ function SlotIcon({
 /**
  * Barra de accesos rápidos del banner (sprint 16, T4): 2 filas por 10 huecos, páginas, pestañas
  * «Hechizos» y «Objetos», arrastrar y soltar con estado pendiente que revierte a los 3 s.
+ *
+ * En pelea (`mode="fight"`, sprint 18 T5) la pestaña «Hechizos» queda fija y cada hueco de hechizo
+ * pinta su disponibilidad: `ap`, `state` y `perTurn` al 45 % con el motivo en el tooltip,
+ * `cooldown` al 45 % con los turnos en grande y `notMyTurn` al 70 %. Con `controlledName`, la
+ * cabecera «Juegas: <nombre>». El clic con `selfCastKey` pulsada llama a `onSpellSelfCast`.
  */
 export function QuickBar({
   sessionId,
-  tab,
+  tab: tabProp,
   page,
   slots,
   onTabChange,
@@ -138,9 +188,16 @@ export function QuickBar({
   onSpellActivate,
   spellInfo,
   itemInfo,
+  mode = "world",
+  availability,
+  controlledName = null,
+  selfCastKey = "Alt",
+  onSpellSelfCast,
   forcePending = [],
   className,
 }: QuickBarProps): ReactElement {
+  const fight = mode === "fight";
+  const tab: QuickBarTab = fight ? "spells" : tabProp;
   const barRef = useRef<HTMLDivElement>(null);
   // Huecos a la espera de confirmación: clave `<pestaña>:<posición>` y firma del contenido al soltar.
   const [pending, setPending] = useState<ReadonlyMap<string, string>>(
@@ -298,13 +355,30 @@ export function QuickBar({
     if (content.kind === "spell") {
       const info = spellInfo?.(content.spellId);
       const name = info?.name ?? `#${content.spellId}`;
+      const entry = fight ? availability?.(content.spellId) : undefined;
+      const state = fight ? (entry?.availability ?? "ok") : undefined;
+      const reason = reasonOf(entry);
+      const cooldown =
+        state === "cooldown" && (entry?.cooldownTurns ?? 0) > 0
+          ? (entry?.cooldownTurns ?? 0)
+          : null;
       return (
         <Tooltip
           key={position}
           content={
             <HudTip
               title={name}
-              detail={t("hud.quickBar.spell", { name, level: content.level })}
+              detail={
+                reason === null ? (
+                  t("hud.quickBar.spell", { name, level: content.level })
+                ) : (
+                  <>
+                    {t("hud.quickBar.spell", { name, level: content.level })}
+                    <br />
+                    {reason}
+                  </>
+                )
+              }
             />
           }
         >
@@ -312,8 +386,20 @@ export function QuickBar({
             {...common}
             aria-label={name}
             data-kind="spell"
+            data-availability={state}
+            aria-description={reason ?? undefined}
             draggable
-            onClick={() => onSpellActivate?.(content.spellId)}
+            onClick={(event) => {
+              if (
+                fight &&
+                onSpellSelfCast !== undefined &&
+                selfCastPressed(event, selfCastKey)
+              ) {
+                onSpellSelfCast(content.spellId);
+                return;
+              }
+              onSpellActivate?.(content.spellId);
+            }}
             onDragStart={(event) => {
               event.dataTransfer.setData(
                 SPELL_DRAG_TYPE,
@@ -325,6 +411,11 @@ export function QuickBar({
           >
             <SlotIcon icon={info?.icon} name={name} />
             <span className={styles.level}>{content.level}</span>
+            {cooldown !== null && (
+              <span className={styles.cooldown} data-part="cooldown">
+                {cooldown}
+              </span>
+            )}
           </button>
         </Tooltip>
       );
@@ -373,8 +464,14 @@ export function QuickBar({
       className={[styles.bar, className].filter(Boolean).join(" ")}
       role="group"
       data-session={sessionId}
+      data-mode={mode}
       aria-label={t("hud.quickBar")}
     >
+      {fight && controlledName !== null && (
+        <span className={styles.controlled} data-part="controlled">
+          {t("hud.quickBar.controlled", { name: controlledName })}
+        </span>
+      )}
       <div className={styles.pages}>
         <button
           type="button"
@@ -424,7 +521,10 @@ export function QuickBar({
           type="button"
           className={styles.tab}
           aria-pressed={tab === "items"}
-          onClick={() => onTabChange("items")}
+          aria-disabled={fight || undefined}
+          onClick={() => {
+            if (!fight) onTabChange("items");
+          }}
         >
           {t("hud.quickBar.tabItems")}
         </button>

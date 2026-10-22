@@ -127,7 +127,8 @@ describe("WorldInput", () => {
 
   it("WorldInput: dispose removes the subscriptions", () => {
     const { handlers, handle } = setup();
-    expect(handlers.size).toBe(3);
+    // Sprint 18 (T5): además de los tres clics, `cellHover`, `actorHover` y `dragDrop` de la pelea.
+    expect(handlers.size).toBe(6);
     handle.dispose();
     expect(handlers.size).toBe(0);
   });

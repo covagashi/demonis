@@ -39,6 +39,7 @@ export type {
   ResolvedAccessory,
   WorldActorAnim,
   WorldActorModel,
+  WorldCameraState,
   WorldCursor,
   WorldDiff,
   WorldEvent,

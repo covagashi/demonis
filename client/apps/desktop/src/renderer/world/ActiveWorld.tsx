@@ -10,7 +10,7 @@ const selectState = (s: SessionState | null): SessionState | null => s;
 /** Lo que `ActiveWorld` deja ajustar a los tests (vista, bibliotecas) sin WebGL. */
 type HostOverrides = Pick<
   WorldHostProps,
-  "createView" | "createLibrary" | "createSprites" | "testHooks"
+  "createView" | "createLibrary" | "createSprites"
 >;
 
 /** `WorldHost` de la sesión activa, para el hueco del mundo de `GameLayout`. */
@@ -20,8 +20,11 @@ export function ActiveWorld({
   showPerf,
   now,
   animate,
+  testHooks = false,
   host = {},
 }: {
+  /** `window.__dcTest` para los e2e (`NODE_ENV=test`, sprint 18). */
+  testHooks?: boolean;
   assetsBaseUrl: string;
   lang: LangData;
   showPerf: boolean;
@@ -48,6 +51,7 @@ export function ActiveWorld({
       assetsBaseUrl={assetsBaseUrl}
       lang={lang}
       showPerf={showPerf}
+      testHooks={testHooks}
       onIntent={send}
       onActorMenu={openActorMenu}
       {...(now === undefined ? {} : { now })}

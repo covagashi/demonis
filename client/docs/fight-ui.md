@@ -278,11 +278,28 @@ creatureFor(source: CreatureSource): CreatureSprite | null
   `grabbing`) gana si no es `default`.
 - **`WorldView.debug` y `window.__dcTest`.** `WorldView.debug` (opcional en C7; `createWorldView` siempre lo
   da): `highlights()`, `cursor()`, `fxLog()`, `enqueueFx(commands)`, `freezeFx(on)`, `stepFx(frames)`,
-  `fxFrames()`, `cellToCanvas(cell)`, `actorToCanvas(id)` y `creatureOf(id)`. La app lo expone en
-  `window.__dcTest` (`apps/desktop/src/renderer/world/testHooks.ts`) solo si Electron se lanza con
-  `NODE_ENV=test` (el `main` lo lee en ejecución y pasa `test=1` en la query), con `setHighlights`,
-  `setCursor`, `fxIdle`, `cellToPage`/`actorToPage` (px de la página, con cámara y lienzo) y
-  `setCreatures(on)`. T5 y T7 lo amplían en el mismo fichero.
+  `fxFrames()`, `cellToCanvas(cell)`, `actorToCanvas(id)`, `creatureOf(id)` y `camera()` (añadido en el merge
+  de T5: escala y origen del ajuste, zoom, paneo y encuadre del mapa, `WorldCameraState`).
+
+**Gancho de pruebas unificado (merge de T5).** Un único `window.__dcTest`
+(`apps/desktop/src/renderer/world/testHooks.ts`, `DcTestApi`), instalado por `WorldHost` una vez por vista y
+solo si Electron se lanza con `NODE_ENV=test`. La bandera sigue una sola vía: el `main` la lee en ejecución
+(`isTestEnv`), `rendererQuery` pone `test=1` en la query, `parseBootQuery` da `boot.test` y `main.tsx` pasa
+`testHooks` a `ActiveWorld` y de ahí a `WorldHost`. Ofrece:
+
+| Miembro | Qué da | Origen |
+|---|---|---|
+| `camera()` | cámara real de la vista (`WorldView.debug.camera`) | T5, sobre la vista de T4 |
+| `highlights()` | marcas pintadas en la vista (`DrawnCellHighlight[]`: clave, capa, color y celdas), tanto las de la entrada de pelea como las fijadas a mano | T4 |
+| `setHighlights(list)`, `cursor()`, `setCursor(kind)` | marcas y cursor sin pasar por la entrada | T4 |
+| `mode()` | modo de la entrada de pelea (§2); `idle` fuera de pelea | T5 |
+| `fxLog()`, `fxIdle()`, `enqueueFx(commands)`, `freezeFx(on)`, `stepFx(frames)`, `fxFrames()` | secuenciador de efectos | T4 (`fxIdle` también T5) |
+| `cellToPage(cell)` y su alias `cellToScreen(cell)`, `actorToPage(id)` | px CSS de la página, con la cámara real y la posición del lienzo | T4 y T5 |
+| `creatureOf(id)`, `setCreatures(on)` | modo Criaturas | T4 |
+
+T5 daba `highlights()` como `Record<clave, celdas>` de su propio registro y calculaba la cámara de zoom 1 sin
+paneo; los dos se sustituyen por la vista (las marcas de la entrada pasan por `setHighlights`, así que la vista
+las tiene todas). T7 amplía este mismo fichero.
 
 ### T5: UI de combate y entrada (`packages/ui/src/fight/{FightHud,PlacementBar,TurnTimeline,TurnControls,FighterTooltip}/`, `packages/ui/src/hud/QuickBar/`, `apps/desktop/src/renderer/world/WorldInput.ts`, `apps/desktop/src/renderer/fight/`, `apps/desktop/src/renderer/hud/fightLog.ts`)
 
@@ -296,11 +313,15 @@ creatureFor(source: CreatureSource): CreatureSprite | null
 - Usa `useFightSettings`/`setFightSettings` (`resultMode`, `creatures`) sin cambiar el fichero.
 - El botón de opciones de pelea va en su propio fichero de `apps/desktop/src/renderer/fight/` y lo monta
   T5 en `FightHud` (prop opcional `options`), o T6 lo monta junto a la línea de turnos si T5 ya terminó.
+  Merge de T5: `FightOptionsButton` va en el hueco `options` de `FightHud` (`main.tsx` lo pasa a
+  `ActiveFightHud`), cuadrado de 34 como la bandera «Abandonar», con el menú hacia arriba; sale de
+  `FightPanels`.
 
 ### T7: e2e (`apps/desktop/e2e/sprint18-fight.spec.ts`)
 
 - `window.__dcTest` (solo `NODE_ENV=test`) expone la cámara, `cellToScreen`, las marcas vigentes de la
-  vista (claves y celdas) y el registro del `FxSequencer`; lo añade T4 (vista) y T5 (app).
+  vista (claves y celdas), el modo de entrada y el registro del `FxSequencer` (tabla de T4, «Gancho de
+  pruebas unificado»).
 
 ### Orden y paralelismo
 

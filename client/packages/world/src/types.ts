@@ -249,6 +249,23 @@ export interface WorldViewDebug {
   actorToCanvas(id: number): { x: number; y: number } | null;
   /** Criatura que dibuja cada actor en modo Criaturas (`gfx`), o `null`. */
   creatureOf(id: number): { kind: string; gfx: number } | null;
+  /** Cámara vigente: ajuste al lienzo, zoom de usuario, paneo y encuadre del mapa. */
+  camera(): WorldCameraState;
+}
+
+/** Estado de la cámara de la vista (`WorldViewDebug.camera`), en px CSS del lienzo. */
+export interface WorldCameraState {
+  /** Escala del escenario de 742x432 px de Flash a px CSS, sin el zoom de usuario. */
+  scale: number;
+  /** Origen del escenario ajustado en el lienzo. */
+  originX: number;
+  originY: number;
+  /** Zoom de usuario en `[1, 3]`. */
+  zoom: number;
+  panX: number;
+  panY: number;
+  /** Encuadre del mapa dentro del escenario (`clientFrame`). */
+  frame: { offsetX: number; offsetY: number; zoom: number };
 }
 
 /** Nombre de cada contenedor de capa, de abajo arriba (README, «Capas»). */

@@ -1,0 +1,35 @@
+/* Botón cuadrado de las opciones de combate (maqueta v10, `.cb-flags button`). */
+.flag {
+  display: grid;
+  place-items: center;
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  padding: 0;
+  color: var(--c-white);
+  background: var(--c-wood-950-80);
+  border: var(--bw-2) solid var(--c-light-20);
+  border-radius: calc(9 * var(--u));
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.flag:hover {
+  filter: brightness(1.15);
+}
+
+.icon {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+.pole {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.cloth {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+}

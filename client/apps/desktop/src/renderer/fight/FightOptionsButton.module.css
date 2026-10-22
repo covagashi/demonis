@@ -1,28 +1,28 @@
-/* Provisional: debajo de la línea de turnos, a la derecha; T5 puede recolocarlo al integrar. */
+/*
+ * Botón de opciones de pelea en el hueco `options` de `FightHud`, a la izquierda de la bandera
+ * «Abandonar», con el mismo aspecto (maqueta v10, `.cb-flags button`: cuadrado de 34). El menú se
+ * abre hacia arriba porque el hueco está sobre los controles del turno.
+ */
 .root {
-  position: absolute;
-  top: calc(96 * var(--u));
-  right: calc(12 * var(--u));
-  z-index: calc(var(--z-hud) + 1);
+  position: relative;
 }
 
 .button {
   display: grid;
   place-items: center;
-  width: calc(32 * var(--u));
-  height: calc(32 * var(--u));
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
   padding: 0;
-  background: var(--c-wood-600);
-  border: var(--bw-2) solid var(--c-wood-950);
-  border-radius: 50%;
-  box-shadow: var(--shadow-raised);
-  color: var(--c-text-inverse);
+  color: var(--c-white);
+  background: var(--c-wood-950-80);
+  border: var(--bw-2) solid var(--c-light-20);
+  border-radius: calc(9 * var(--u));
   cursor: pointer;
 }
 
 .button:hover,
 .button[aria-expanded="true"] {
-  background: var(--c-wood-800);
+  filter: brightness(1.15);
 }
 
 .button svg {
@@ -36,8 +36,9 @@
 
 .menu {
   position: absolute;
-  top: calc(38 * var(--u));
   right: 0;
+  bottom: calc(40 * var(--u));
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);

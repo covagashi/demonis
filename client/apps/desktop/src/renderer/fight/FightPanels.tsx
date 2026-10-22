@@ -1,13 +1,13 @@
 /**
- * Paneles de pelea de T6 para el hueco `hudWindows` de `GameLayout`: resultado, diálogo de duelo y
- * botón de opciones. Un único componente para que `GameLayout` solo lo incluya.
+ * Paneles de pelea de T6 para el hueco `hudWindows` de `GameLayout`: resultado y diálogo de duelo.
+ * Un único componente para que `GameLayout` solo lo incluya. El botón de opciones de pelea va en el
+ * hueco `options` de `FightHud` (`ActiveFightHud`).
  */
 
 import type { LangData } from "@dc/game-core";
 import type { ReactElement } from "react";
 
 import { DuelHost } from "./DuelHost";
-import { FightOptionsButton } from "./FightOptionsButton";
 import { FightResultHost } from "./FightResultHost";
 
 export function FightPanels({ lang }: { lang: LangData }): ReactElement {
@@ -15,7 +15,6 @@ export function FightPanels({ lang }: { lang: LangData }): ReactElement {
     <>
       <FightResultHost lang={lang} />
       <DuelHost />
-      <FightOptionsButton />
     </>
   );
 }

@@ -105,7 +105,7 @@ export async function expectStatus(
 export async function hideHud(page: Page): Promise<void> {
   await page.evaluate(() => {
     for (const el of document.querySelectorAll<HTMLElement>(
-      '[data-slot="hud-left"], [data-slot="hud-right"], [data-slot="hud-bottom"]',
+      '[data-slot="hud-left"], [data-slot="hud-right"], [data-slot="hud-bottom"], [data-slot="hud-fight"]',
     )) {
       el.style.visibility = "hidden";
     }

@@ -1,32 +1,43 @@
 /**
- * `window.__dcTest` (sprint 18, T4): ganchos de los tests de Playwright sobre la vista del mundo.
- * Solo se instalan en modo de pruebas (`NODE_ENV=test` al lanzar Electron, query `test=1`); en una
- * ejecución normal no existen. Los usa `e2e/visual/fight.spec.ts` (T4) para fijar marcas y lanzar
- * efectos sin la UI de combate (T5), y los e2e de T7 para leer las marcas y el registro de efectos.
+ * `window.__dcTest` (sprint 18, T4 y T5): ganchos de los tests de Playwright sobre la vista del mundo
+ * y la entrada de pelea. Solo se instalan en modo de pruebas (`NODE_ENV=test` al lanzar Electron, que
+ * el `main` pasa como `test=1` en la query); en una ejecución normal no existen. Los usan
+ * `e2e/visual/fight.spec.ts` (fijar marcas y lanzar efectos sin pasar por la UI) y los e2e de T7
+ * (leer marcas, modo, cámara y registro de efectos; trampa «Coordenadas del canvas en los e2e»).
  *
- * Coordenadas: `*ToPage` da px CSS de la página (para `page.mouse`), ya con la cámara y la posición
- * del lienzo; nunca hay que adivinar píxeles.
+ * Coordenadas: `cellToPage`, `cellToScreen` y `actorToPage` dan px CSS de la página (para
+ * `page.mouse`), ya con la cámara real de la vista y la posición del lienzo; nunca hay que adivinar
+ * píxeles.
  */
 
 import type {
   CellHighlight,
   DrawnCellHighlight,
   FxCommand,
+  WorldCameraState,
   WorldCursor,
   WorldFxLogEntry,
   WorldView,
 } from "@dc/world";
 
+import type { FightInputMode } from "../fight/fightUi";
 import { setFightSettings } from "../hud/fightSettings";
 
+type PagePoint = { x: number; y: number };
+
 export interface DcTestApi {
-  /** Marcas pintadas ahora (claves, capa y celdas). */
+  /** Cámara vigente de la vista (`WorldView.debug.camera`); `null` si la vista no da `debug`. */
+  camera(): WorldCameraState | null;
+  /** Marcas pintadas ahora en la vista (claves, capa y celdas), las de la entrada y las fijadas. */
   highlights(): DrawnCellHighlight[];
   setHighlights(list: readonly CellHighlight[]): void;
   cursor(): WorldCursor | null;
   setCursor(kind: WorldCursor): void;
+  /** Modo de la entrada de pelea (`docs/fight-ui.md` §2); `idle` fuera de pelea. */
+  mode(): FightInputMode;
   /** Registro del secuenciador de efectos. */
   fxLog(): readonly WorldFxLogEntry[];
+  /** El secuenciador de efectos está vacío (`WorldView.fx.idle()`). */
   fxIdle(): boolean;
   /** Encola comandos de efectos como si llegaran en un `fight.fx`. */
   enqueueFx(commands: readonly FxCommand[]): void;
@@ -36,13 +47,15 @@ export interface DcTestApi {
   stepFx(frames: number): void;
   /** Pasos de cada efecto en escena (1 = fotograma 0 pintado). */
   fxFrames(): number[];
-  /** Px CSS de la página del centro de una celda; `null` sin escena. */
-  cellToPage(cell: number): { x: number; y: number } | null;
+  /** Px CSS de la página del centro de una celda (con su altura); `null` sin escena. */
+  cellToPage(cell: number): PagePoint | null;
+  /** Lo mismo que `cellToPage` (nombre del contrato de T7). */
+  cellToScreen(cell: number): PagePoint | null;
   /** Px CSS de la página de los pies de un actor; `null` si no se dibuja. */
-  actorToPage(id: number): { x: number; y: number } | null;
+  actorToPage(id: number): PagePoint | null;
   /** Criatura que dibuja un actor en modo Criaturas. */
   creatureOf(id: number): { kind: string; gfx: number } | null;
-  /** Ajuste `settings.fight.creatures` (el botón de opciones de pelea es de T6). */
+  /** Ajuste `settings.fight.creatures`, sin pasar por el botón de opciones de pelea. */
   setCreatures(on: boolean): void;
 }
 
@@ -52,31 +65,37 @@ declare global {
   }
 }
 
-/** Instala `window.__dcTest` sobre `view` y su lienzo; devuelve la baja. */
-export function installWorldTestHooks(
-  view: WorldView,
-  canvasParent: HTMLElement,
-): () => void {
+/** Instala `window.__dcTest` sobre `view`, su lienzo y la entrada de pelea; devuelve la baja. */
+export function installWorldTestHooks(input: {
+  view: WorldView;
+  canvasParent: HTMLElement;
+  /** Modo de la entrada de pelea vigente (`WorldInputHandle.mode`). */
+  mode: () => FightInputMode;
+}): () => void {
+  const { view, canvasParent } = input;
   const debug = view.debug;
-  const toPage = (
-    p: { x: number; y: number } | null,
-  ): { x: number; y: number } | null => {
+  const toPage = (p: PagePoint | null): PagePoint | null => {
     if (p === null) return null;
     const r = canvasParent.getBoundingClientRect();
     return { x: r.left + p.x, y: r.top + p.y };
   };
+  const cellToPage = (cell: number): PagePoint | null =>
+    toPage(debug?.cellToCanvas(cell) ?? null);
   const api: DcTestApi = {
+    camera: () => debug?.camera() ?? null,
     highlights: () => debug?.highlights() ?? [],
     setHighlights: (list) => view.setHighlights(list),
     cursor: () => debug?.cursor() ?? null,
     setCursor: (kind) => view.setCursor(kind),
+    mode: input.mode,
     fxLog: () => debug?.fxLog() ?? [],
     fxIdle: () => view.fx.idle(),
     enqueueFx: (commands) => debug?.enqueueFx(commands),
     freezeFx: (on) => debug?.freezeFx(on),
     stepFx: (frames) => debug?.stepFx(frames),
     fxFrames: () => debug?.fxFrames() ?? [],
-    cellToPage: (cell) => toPage(debug?.cellToCanvas(cell) ?? null),
+    cellToPage,
+    cellToScreen: cellToPage,
     actorToPage: (id) => toPage(debug?.actorToCanvas(id) ?? null),
     creatureOf: (id) => debug?.creatureOf(id) ?? null,
     setCreatures: (on) => setFightSettings({ creatures: on }),
