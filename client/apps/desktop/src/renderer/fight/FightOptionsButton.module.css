@@ -1,0 +1,50 @@
+/* Provisional: debajo de la línea de turnos, a la derecha; T5 puede recolocarlo al integrar. */
+.root {
+  position: absolute;
+  top: calc(96 * var(--u));
+  right: calc(12 * var(--u));
+  z-index: calc(var(--z-hud) + 1);
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  padding: 0;
+  background: var(--c-wood-600);
+  border: var(--bw-2) solid var(--c-wood-950);
+  border-radius: 50%;
+  box-shadow: var(--shadow-raised);
+  color: var(--c-text-inverse);
+  cursor: pointer;
+}
+
+.button:hover,
+.button[aria-expanded="true"] {
+  background: var(--c-wood-800);
+}
+
+.button svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.menu {
+  position: absolute;
+  top: calc(38 * var(--u));
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: calc(180 * var(--u));
+  padding: var(--space-3);
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-popover);
+}

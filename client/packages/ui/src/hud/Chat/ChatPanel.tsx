@@ -22,6 +22,7 @@ export interface ChatPanelProps {
   onSetChannel: (letter: string, on: boolean) => void;
   onPosition?: (x: number, y: number) => void;
   onInviteToParty?: (name: string) => void;
+  onFightResult?: () => void;
   itemType?: (templateId: number) => string | undefined;
   /** Hora `[hh:mm]` en cada línea (ajuste local, apagado por defecto). */
   showTime?: boolean;
@@ -58,6 +59,7 @@ export function ChatPanel({
   onSetChannel,
   onPosition,
   onInviteToParty,
+  onFightResult,
   itemType,
   showTime,
   now = Date.now,
@@ -179,6 +181,7 @@ export function ChatPanel({
           {...(itemType === undefined ? {} : { itemType })}
           {...(onPosition === undefined ? {} : { onPosition })}
           {...(onInviteToParty === undefined ? {} : { onInviteToParty })}
+          {...(onFightResult === undefined ? {} : { onFightResult })}
           onWhisper={(name) => chatPrefill(sessionId, `/w ${name} `)}
         />
       )}

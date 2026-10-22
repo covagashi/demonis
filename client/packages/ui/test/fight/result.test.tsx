@@ -1,0 +1,299 @@
+import type { FightResultRow, FightResultView } from "@dc/game-core";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { WindowManager } from "../../src/components/Window";
+import { DuelDialog } from "../../src/fight/DuelDialog";
+import { FightResultCompact } from "../../src/fight/FightResultCompact";
+import { FightResultWindow } from "../../src/fight/FightResultWindow";
+
+const drop = (templateId: number, name: string, quantity: number) => ({
+  templateId,
+  name,
+  quantity,
+  rarity: null,
+});
+
+function row(over: Partial<FightResultRow> & { id: number }): FightResultRow {
+  return {
+    name: "Aldebrand",
+    level: 87,
+    dead: false,
+    isMe: false,
+    xp: { min: 1000, value: 2240, max: 4000, gained: 1240 },
+    guildXp: 0,
+    mountXp: 0,
+    kamas: 0,
+    drops: [],
+    honour: null,
+    dishonour: null,
+    ...over,
+  };
+}
+
+const own = row({
+  id: 1,
+  isMe: true,
+  kamas: 74,
+  drops: [drop(10, "Pan de Amakna", 3), drop(11, "Ortiga", 1)],
+});
+
+const view = (over: Partial<FightResultView> = {}): FightResultView => ({
+  won: true,
+  title: "Victoria · Aldebrand",
+  durationMs: 125_000,
+  stars: null,
+  aggression: false,
+  me: {
+    xp: 1250,
+    kamas: 1_234_567,
+    guildXp: 0,
+    mountXp: 0,
+    drops: [
+      drop(10, "Pan de Amakna", 3),
+      drop(11, "Ortiga", 1),
+      drop(12, "Raíz", 2),
+      drop(13, "Seta", 1),
+      drop(14, "Quinto", 1),
+    ],
+  },
+  winners: [
+    own,
+    row({ id: 2, name: "Erasmia", level: 42, kamas: 31, guildXp: 20 }),
+  ],
+  losers: [
+    row({
+      id: -5,
+      name: "Jalató Real",
+      level: 30,
+      dead: true,
+      xp: { min: 0, value: 0, max: 0, gained: 0 },
+    }),
+  ],
+  xpBar: own.xp,
+  ...over,
+});
+
+const wrap = (el: ReactElement): ReactElement => (
+  <WindowManager>{el}</WindowManager>
+);
+
+async function hover(el: HTMLElement): Promise<void> {
+  fireEvent.pointerEnter(el, { pointerType: "mouse" });
+  fireEvent.mouseEnter(el);
+  fireEvent.mouseMove(el);
+  await act(async () => {
+    vi.advanceTimersByTime(200);
+  });
+}
+
+describe("FightResultCompact", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("FightResultCompact: layout and loot tooltips", async () => {
+    render(
+      <FightResultCompact
+        sessionId="h1"
+        view={view()}
+        onExpand={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    const panel = screen.getByRole("region", { name: "Victoria · Aldebrand" });
+    expect(panel.style.width).toBe("calc(392 * var(--u))");
+    expect(panel.style.height).toBe("calc(82 * var(--u))");
+    expect(panel.style.left).toBe("calc(444 * var(--u))");
+    expect(panel.style.top).toBe("calc(280 * var(--u))");
+    expect(
+      screen.getByRole("heading", { name: "Victoria · Aldebrand" }),
+    ).toBeTruthy();
+    // Miles con espacio fino (Testing Library lo normaliza a un espacio).
+    expect(
+      within(
+        screen.getByRole("group", { name: "Experiencia ganada" }),
+      ).getByText("1 250"),
+    ).toBeTruthy();
+    expect(
+      within(screen.getByRole("group", { name: "Kamas ganadas" })).getByText(
+        "1 234 567",
+      ),
+    ).toBeTruthy();
+    // Cuatro huecos como mucho; el quinto objeto no se pinta.
+    const slots = screen.getAllByRole("button", { name: /^\d+ x / });
+    expect(slots).toHaveLength(4);
+    expect(screen.queryByRole("button", { name: /Quinto/ })).toBeNull();
+    const first = slots[0];
+    if (first === undefined) throw new Error("sin hueco");
+    await hover(first.parentElement as HTMLElement);
+    expect(screen.getByText("3 x Pan de Amakna")).toBeTruthy();
+  });
+
+  it("FightResultCompact: plus opens full", () => {
+    const onExpand = vi.fn();
+    const onClose = vi.fn();
+    render(
+      <FightResultCompact
+        sessionId="h1"
+        view={view()}
+        onExpand={onExpand}
+        onClose={onClose}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Resultado completo" }));
+    expect(onExpand).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("FightResultWindow", () => {
+  it("FightResultWindow: winners losers and own row", () => {
+    const onCompact = vi.fn();
+    const onClose = vi.fn();
+    render(
+      wrap(
+        <FightResultWindow
+          sessionId="h1"
+          view={view({ stars: 40 })}
+          onCompact={onCompact}
+          onClose={onClose}
+        />,
+      ),
+    );
+    expect(screen.getByRole("heading", { name: "Victoria" })).toBeTruthy();
+    expect(screen.getByText(/Combate ganado en 02:05/)).toBeTruthy();
+    expect(screen.getByText(/Bonus de estrellas: 40 %/)).toBeTruthy();
+    const winners = screen.getByRole("region", { name: "Ganadores" });
+    const losers = screen.getByRole("region", { name: "Perdedores" });
+    expect(within(winners).getAllByRole("row")).toHaveLength(3);
+    expect(within(losers).getAllByRole("row")).toHaveLength(2);
+    // Solo la fila del propio lleva la marca.
+    const marked = winners.querySelectorAll("tr[data-own]");
+    expect(marked).toHaveLength(1);
+    expect(
+      within(marked[0] as HTMLElement).getByText("Aldebrand"),
+    ).toBeTruthy();
+    expect(
+      within(marked[0] as HTMLElement).getByText("+74 kamas"),
+    ).toBeTruthy();
+    expect(
+      within(marked[0] as HTMLElement).getByText("+1 240 XP"),
+    ).toBeTruthy();
+    expect(within(winners).getByText("Gremio +20")).toBeTruthy();
+    expect(within(losers).getByText(/Nivel 30 · muerto/)).toBeTruthy();
+    expect(within(losers).getByText("Sin experiencia")).toBeTruthy();
+    // Botín: dos huecos con su cantidad.
+    expect(
+      within(marked[0] as HTMLElement).getAllByRole("button", {
+        name: /^\d+ x /,
+      }),
+    ).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Resultado compacto" }));
+    expect(onCompact).toHaveBeenCalledTimes(1);
+    // Sin `onReplay`, «Repetir combate» sale deshabilitado.
+    expect(
+      screen
+        .getByRole("button", { name: "Repetir combate" })
+        .getAttribute("aria-disabled"),
+    ).toBe("true");
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Cerrar" }).at(-1) as HTMLElement,
+    );
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it("FightResultWindow: states without loot or winners", () => {
+    render(
+      wrap(
+        <FightResultWindow
+          sessionId="h1"
+          view={view({ won: false, winners: [], me: null })}
+          onCompact={() => {}}
+          onClose={() => {}}
+        />,
+      ),
+    );
+    expect(screen.getByRole("heading", { name: "Derrota" })).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "Ganadores" })).toBeNull();
+    expect(screen.getByRole("region", { name: "Perdedores" })).toBeTruthy();
+  });
+
+  it("FightResultWindow: aggression shows honour", () => {
+    const honourRow = row({
+      id: 1,
+      isMe: true,
+      honour: { min: 0, value: 320, max: 500, gained: 120 },
+      dishonour: { value: 4, gained: 1 },
+    });
+    render(
+      wrap(
+        <FightResultWindow
+          sessionId="h1"
+          view={view({
+            aggression: true,
+            winners: [honourRow],
+            losers: [],
+          })}
+          onCompact={() => {}}
+          onClose={() => {}}
+        />,
+      ),
+    );
+    expect(screen.getByText(/Combate de agresión: 02:05/)).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "Honor" })).toBeTruthy();
+    expect(
+      screen.queryByRole("columnheader", { name: "Experiencia" }),
+    ).toBeNull();
+    expect(screen.getByText("+120 honor")).toBeTruthy();
+    expect(screen.getByText("1 deshonor")).toBeTruthy();
+    expect(screen.queryByText(/XP$/)).toBeNull();
+    const meter = screen.getByRole("meter", { name: "Honor" });
+    expect(meter.getAttribute("aria-valuenow")).toBe("320");
+  });
+});
+
+describe("DuelDialog", () => {
+  it("DuelDialog: accept and refuse call intents", () => {
+    const onAccept = vi.fn();
+    const onRefuse = vi.fn();
+    const { unmount } = render(
+      <DuelDialog
+        sessionId="h1"
+        {...{ role: "challenged" as const }}
+        otherName="Bellatix"
+        onAccept={onAccept}
+        onRefuse={onRefuse}
+      />,
+    );
+    expect(screen.getByText("Bellatix te desafía")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Aceptar" }));
+    expect(onAccept).toHaveBeenCalledTimes(1);
+    expect(onRefuse).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Rechazar" }));
+    expect(onRefuse).toHaveBeenCalledTimes(1);
+    unmount();
+
+    // El retador solo puede cancelar.
+    const cancel = vi.fn();
+    render(
+      <DuelDialog
+        sessionId="h1"
+        {...{ role: "challenger" as const }}
+        otherName="Bellatix"
+        onAccept={onAccept}
+        onRefuse={cancel}
+      />,
+    );
+    expect(screen.getByText("Has desafiado a Bellatix")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Aceptar" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(onAccept).toHaveBeenCalledTimes(1);
+  });
+});

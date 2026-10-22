@@ -63,6 +63,15 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
         intent: { type: "partyInvite", name },
       }
     : disabled("partyInvite", "Invitar al grupo", sprint(20));
+  const challenge: MenuItem = ctx.inFight
+    ? disabled("challenge", "Desafiar", "No disponible en pelea")
+    : ctx.availableIntents.has("challengePlayer")
+      ? {
+          id: "challenge",
+          label: "Desafiar",
+          intent: { type: "challengePlayer", playerId: actor.id },
+        }
+      : disabled("challenge", "Desafiar", sprint(18));
   return [
     {
       id: "whisper",
@@ -71,7 +80,7 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
     },
     invite,
     disabled("exchange", "Intercambiar", sprint(22)),
-    disabled("challenge", "Desafiar", sprint(18)),
+    challenge,
     disabled("sheet", "Ver ficha", sprint(23)),
   ];
 }

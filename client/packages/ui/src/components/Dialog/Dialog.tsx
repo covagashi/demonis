@@ -21,6 +21,8 @@ export interface DialogProps {
   tone?: "primary" | "danger";
   confirmDisabled?: boolean;
   confirmLoading?: boolean;
+  /** Solo el botón de cancelar (avisos con una única salida). */
+  hideConfirm?: boolean;
 }
 
 /** Diálogo modal de confirmación con velo (sprint 15, T3). */
@@ -36,6 +38,7 @@ export function Dialog({
   tone = "primary",
   confirmDisabled = false,
   confirmLoading = false,
+  hideConfirm = false,
 }: DialogProps): ReactElement {
   return (
     <BaseDialog.Root
@@ -60,14 +63,16 @@ export function Dialog({
             <Button variant="secondary" onClick={onCancel}>
               {cancelLabel ?? t("ui.dialog.cancel")}
             </Button>
-            <Button
-              variant={tone}
-              onClick={onConfirm}
-              disabled={confirmDisabled}
-              loading={confirmLoading}
-            >
-              {confirmLabel}
-            </Button>
+            {!hideConfirm && (
+              <Button
+                variant={tone}
+                onClick={onConfirm}
+                disabled={confirmDisabled}
+                loading={confirmLoading}
+              >
+                {confirmLabel}
+              </Button>
+            )}
           </div>
         </BaseDialog.Popup>
       </BaseDialog.Portal>

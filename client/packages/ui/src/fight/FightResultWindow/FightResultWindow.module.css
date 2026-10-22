@@ -1,0 +1,167 @@
+/* Maqueta v10 (`.dlg`): tabla Personaje / Experiencia / Kamas / Botín sobre pergamino. */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.summary {
+  margin: 0;
+  color: var(--c-text);
+  font-size: var(--fs-m);
+}
+
+.stars {
+  color: var(--c-accent-gold);
+  font-weight: var(--fw-bold);
+}
+
+.heading {
+  margin: 0 0 var(--space-1);
+  color: var(--c-wood-600);
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 calc(4 * var(--u));
+  table-layout: fixed;
+}
+
+.table th {
+  padding: 0 var(--space-2);
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-align: left;
+}
+
+.table th:nth-child(1) {
+  width: 26%;
+}
+
+.table th:nth-child(2) {
+  width: 28%;
+}
+
+.table th:nth-child(3) {
+  width: 14%;
+}
+
+.row td {
+  padding: var(--space-1) var(--space-2);
+  background: var(--c-parch-200);
+  vertical-align: middle;
+}
+
+.row td:first-child {
+  border-radius: var(--radius-m) 0 0 var(--radius-m);
+}
+
+.row td:last-child {
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+/* La fila del propio. */
+.row[data-own] td {
+  background: var(--c-parch-100);
+}
+
+.name {
+  display: block;
+  overflow: hidden;
+  color: var(--c-text);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sub {
+  display: block;
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+}
+
+.gainText {
+  color: var(--c-accent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.extra {
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+
+.none {
+  color: var(--c-danger);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.bar {
+  position: relative;
+  height: calc(8 * var(--u));
+  overflow: hidden;
+  background: var(--c-track);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-pill);
+}
+
+.base,
+.gain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.base {
+  left: 0;
+  background: var(--c-accent-gold);
+}
+
+.gain {
+  background: var(--c-accent);
+  box-shadow: inset 0 0 0 var(--bw-1) var(--c-accent-glow);
+}
+
+.bar[data-kind="honour"] .base {
+  background: var(--c-info);
+}
+
+.kamas {
+  color: var(--c-accent);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+}
+
+.loot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.more {
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.compact {
+  display: inline-flex;
+  margin-right: auto;
+}
+
+.replay {
+  display: inline-flex;
+}

@@ -1,0 +1,147 @@
+/* Medidas de `GameResultLight` del Flash: 392 x 82, contenido en (10, 30). */
+.panel {
+  position: absolute;
+  z-index: var(--z-window);
+  box-sizing: border-box;
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: calc(10 * var(--u));
+  box-shadow:
+    var(--shadow-panel),
+    inset 0 0 0 var(--bw-3) var(--c-parch-200);
+}
+
+.title {
+  position: absolute;
+  top: 0;
+  right: calc(52 * var(--u));
+  left: 0;
+  overflow: hidden;
+  height: calc(26 * var(--u));
+  margin: 0;
+  padding: 0 var(--space-2) 0 calc(10 * var(--u));
+  background: var(--c-wood-600);
+  border-radius: calc(7 * var(--u)) 0 0 0;
+  color: var(--c-text-inverse);
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  line-height: calc(26 * var(--u));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.button {
+  position: absolute;
+  top: calc(3 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  padding: 0;
+  border: var(--bw-2) solid var(--c-wood-950);
+  border-radius: 50%;
+  color: var(--c-white);
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.button svg {
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2.2;
+}
+
+.expand {
+  right: calc(34 * var(--u));
+  background: var(--c-wood-500);
+}
+
+.close {
+  right: calc(10 * var(--u));
+  background: var(--c-accent);
+}
+
+/* Las barras de título del Flash cubren todo el ancho; aquí la madera acaba en los botones. */
+.panel::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: calc(26 * var(--u));
+  background: var(--c-wood-600);
+  border-radius: calc(7 * var(--u)) calc(7 * var(--u)) 0 0;
+  content: "";
+}
+
+.title,
+.button {
+  z-index: 1;
+}
+
+.title {
+  background: transparent;
+}
+
+.content {
+  position: absolute;
+  top: calc(30 * var(--u));
+  left: calc(10 * var(--u));
+  right: calc(10 * var(--u));
+  height: calc(40 * var(--u));
+}
+
+.box {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: calc(40 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  background: var(--c-parch-400);
+  border-radius: var(--radius-m);
+  color: var(--c-wood-800);
+}
+
+.xp {
+  left: 0;
+  width: calc(120 * var(--u));
+}
+
+.kamas {
+  left: calc(128 * var(--u));
+  width: calc(110 * var(--u));
+}
+
+.amount {
+  overflow: hidden;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boxIcon {
+  flex: none;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+.loot {
+  position: absolute;
+  top: calc(4 * var(--u));
+  left: calc(246 * var(--u));
+  display: flex;
+  gap: 0;
+}
+
+.loot > * {
+  margin-right: 0;
+}
