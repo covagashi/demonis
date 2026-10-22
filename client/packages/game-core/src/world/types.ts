@@ -15,6 +15,7 @@ import type {
   FollowerLook,
 } from "../actors/types";
 import type { CellData } from "../rules/mapdata";
+import type { FightPhase, FightTeam } from "../state/fight";
 import type { SessionId } from "../transport";
 
 /**
@@ -86,6 +87,128 @@ export interface WorldModel {
   sessionId: SessionId;
   map: WorldMapModel | null;
   actors: ReadonlyMap<number, WorldActorModel>;
+  /** Sprint 18: escena de pelea de la sesión; `null` fuera de pelea (`docs/fight-ui.md` §4). */
+  fight: WorldFightModel | null;
+}
+
+/**
+ * Orden de presentación de la pelea (sprint 18, ampliación de C7). Lo produce
+ * `fightFxCommands` (T2) a partir de los `FightEvent` del núcleo y lo consume el `FxSequencer` de
+ * `@dc/world` (T4). Vive en `game-core` porque lo produce un selector y `game-core` no puede
+ * importar `@dc/world`; `@dc/world` lo reexporta. Reglas de bloqueo: `docs/fight-ui.md` §5.
+ *
+ * - `spell`: efecto de `GA;300` (`gfx` = carpeta de `spells/<gfx>/`, en texto); `casterAnim` =
+ *   `anim<n>`, la lista `a~b` o `null` (`-1`/`-2`). Bloquea hasta `end` del efecto o 20000 ms.
+ * - `visual`: efecto de `GA;208`/`228`.
+ * - `casterAnim`: animación de un actor (arma, golpe, muerte) que bloquea `blockMs`.
+ * - `points`: número flotante (`" -12"`, `"+8"`); no bloquea, cola propia por actor.
+ * - `bubble` y `extraClip`: no bloquean.
+ * - `slide` (bloquea su línea de tiempo), `teleport` (0 ms), `remove` (quita el actor de la escena).
+ */
+export type FxCommand =
+  | {
+      kind: "spell";
+      casterId: number;
+      casterCell: number;
+      cell: number;
+      gfx: string;
+      level: number;
+      displayType: number;
+      casterAnim: string | readonly string[] | null;
+      inFront: boolean;
+    }
+  | {
+      kind: "visual";
+      casterId: number;
+      cell: number;
+      gfx: string;
+      level: number;
+      displayType: number;
+    }
+  | { kind: "casterAnim"; actorId: number; anim: string; blockMs: number }
+  | {
+      kind: "points";
+      actorId: number;
+      text: string;
+      style: "damage" | "heal" | "ap" | "mp";
+    }
+  | { kind: "bubble"; actorId: number; text: string; durationMs: number }
+  | {
+      kind: "extraClip";
+      actorId: number;
+      clip: "critical" | "turn";
+      durationMs: number;
+    }
+  | { kind: "slide"; actorId: number; cell: number }
+  | { kind: "teleport"; actorId: number; cell: number }
+  | { kind: "remove"; actorId: number };
+
+/** Comandos de un `FightEvent` (su `seq`); `commands` puede ir vacío. */
+export interface WorldFxBatch {
+  seq: number;
+  commands: readonly FxCommand[];
+}
+
+/**
+ * Lo que el modo Criaturas necesita de un luchador (`docs/fight-ui.md` §8). Lo calcula
+ * `selectWorldModel` con el `FighterState` y el `ActorWire` del actor; `creatureFor` (T3, en
+ * `@dc/assets-runtime`) lo traduce a sprite.
+ *
+ * - `character`: luchador `player` (id >= 0) que no es invocación, con su `classId`.
+ * - `monster`: luchador `monster` que no es invocación, con su plantilla.
+ * - `none`: invocaciones, dobles, recaudadores, prismas y luchadores sin actor (sin cambio).
+ */
+export type CreatureSource =
+  | { kind: "character"; classId: number }
+  | { kind: "monster"; templateId: number }
+  | { kind: "none" };
+
+/** Sprite que sustituye al luchador: `sprites/<gfx>/` o `creatures/<gfx>/` (C6, sprint 18). */
+export interface CreatureSprite {
+  kind: "sprite" | "creature";
+  gfx: number;
+}
+
+/** Regla del modo Criaturas: la implementa `creatureFor` de `@dc/assets-runtime` (T3). */
+export type CreatureResolver = (
+  source: CreatureSource,
+) => CreatureSprite | null;
+
+/**
+ * Escena de pelea de una sesión (ampliación de C7, sprint 18; `docs/fight-ui.md` §4). La
+ * construye `selectWorldModel`; datos planos y referencialmente estables (con el mismo
+ * contenido, los mismos `Map`/`Set`).
+ *
+ * Los cinco primeros campos son los del sprint; los demás son desviaciones anotadas en
+ * `docs/fight-ui.md` §11 (los necesita la vista y no tiene otra fuente: no ve `SessionState`).
+ */
+export interface WorldFightModel {
+  /** Equipo de cada luchador, vivo o muerto (clave = id de actor). */
+  teams: ReadonlyMap<number, FightTeam>;
+  /** Luchadores con marca de listo (`GR1`); vacío fuera de la colocación. */
+  ready: ReadonlySet<number>;
+  /** Luchadores invisibles para este cliente (`GA;150`). */
+  hidden: ReadonlySet<number>;
+  /** Círculos de equipo bajo los luchadores: `true` desde `GS` (fase `active`). */
+  showTeamCircles: boolean;
+  /** Modo Criaturas (`settings.fight.creatures`). Solo cambia el sprite (V5). */
+  creatures: boolean;
+  /** `FightState.fightKey`: separa dos peleas seguidas (los `seq` vuelven a empezar). */
+  fightKey: string;
+  phase: FightPhase;
+  /** `selectPlayedId`: un invisible se ve al 40 % si es el jugado o de su equipo. */
+  playedId: number | null;
+  /** Equipo del jugado; `null` si aún no tiene luchador. */
+  playedTeam: FightTeam | null;
+  /** Origen del sprite de criatura por luchador (para `CreatureResolver`). */
+  sources: ReadonlyMap<number, CreatureSource>;
+  /** `FightState.eventSeq`: último `seq` asignado. */
+  lastSeq: number;
+  /**
+   * Comandos de los eventos retenidos, en orden de `seq`. Los consume `diffWorld` (`fight.fx`);
+   * `showSession` no los reproduce nunca (V2).
+   */
+  fx: readonly WorldFxBatch[];
 }
 
 /**
@@ -113,4 +236,15 @@ export type WorldDiff =
   /** Sprint 14: el actor tiene un movimiento nuevo (va detrás de su `actor.changed`). */
   | { kind: "actor.moved"; id: number; movement: ActorMovement | null }
   /** Sprint 14: animación forzada nueva o terminada (va detrás de su `actor.changed`). */
-  | { kind: "actor.anim"; id: number; anim: WorldActorAnim | null };
+  | { kind: "actor.anim"; id: number; anim: WorldActorAnim | null }
+  /**
+   * Sprint 18: escena de pelea nueva o cambiada (cualquier campo salvo `lastSeq` y `fx`). Va
+   * detrás de los de actores; `null` = fin de la pelea en la escena.
+   */
+  | { kind: "fight.model"; fight: WorldFightModel | null }
+  /**
+   * Sprint 18: comandos de los eventos con `seq` mayor que el `lastSeq` del modelo anterior (misma
+   * `fightKey`), concatenados en orden de `seq`; `fromSeq` = primer `seq` incluido. Va el último y
+   * solo si hay algún comando.
+   */
+  | { kind: "fight.fx"; fromSeq: number; commands: readonly FxCommand[] };

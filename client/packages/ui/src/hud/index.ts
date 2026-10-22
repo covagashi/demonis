@@ -32,6 +32,7 @@ export { MENU_PANELS, MenuButtons } from "./MenuButtons";
 export type { MinimapProps } from "./Minimap";
 export { Minimap } from "./Minimap";
 export type {
+  QuickBarAvailability,
   QuickBarIntent,
   QuickBarItemInfo,
   QuickBarProps,

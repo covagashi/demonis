@@ -58,6 +58,29 @@ export {
   Window,
   WindowManager,
 } from "./components/Window";
+export type {
+  DuelDialogProps,
+  FightChallengeInfo,
+  FighterEffectChip,
+  FighterTooltipData,
+  FighterTooltipProps,
+  FightHudProps,
+  FightResultCompactProps,
+  FightResultWindowProps,
+  PlacementBarProps,
+  TurnControlsProps,
+  TurnTimelineProps,
+} from "./fight";
+export {
+  DuelDialog,
+  FighterTooltip,
+  FightHud,
+  FightResultCompact,
+  FightResultWindow,
+  PlacementBar,
+  TurnControls,
+  TurnTimeline,
+} from "./fight";
 export { formatNumber } from "./format";
 export type {
   BannerProps,
@@ -73,6 +96,7 @@ export type {
   MenuPanel,
   MinimapProps,
   PanelId,
+  QuickBarAvailability,
   QuickBarIntent,
   QuickBarItemInfo,
   QuickBarProps,

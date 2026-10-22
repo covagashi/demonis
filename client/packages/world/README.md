@@ -871,3 +871,11 @@ sprint 13, T9.
 - `WorldView.flashCells(celdas, "trigger")`: en la capa `select`, rombo blanco al 50 % con borde blanco de
   2 px que se desvanece en 1500 ms (`map/flash.ts`).
 
+
+## 16. Pelea (sprint 18)
+
+Contrato en `docs/fight-ui.md`: `WorldModel.fight` y los diffs `fight.model` y `fight.fx` (§4), marcas de
+celdas con `setHighlights` y sus claves (§3), cursor de pelea (`setCursor`), secuenciador de efectos
+(`fx`, §5), modo Criaturas (§8) y el evento `dragDrop` de la colocación (§2). Constantes de pintado en
+`src/fight/constants.ts`; el render (`Highlights`, `TeamMarks`, `Points`, `FxSequencer`, `SpellFxPlayer`,
+`Creatures`) vive en `src/fight/` (T4).

@@ -3,6 +3,7 @@ import type {
   IntentResult,
   QuickBarSlot,
   QuickBarTab,
+  SpellBarEntry,
 } from "@dc/game-core";
 import {
   type DragEvent,
@@ -31,6 +32,15 @@ export interface QuickBarSpellInfo {
   /** URL del icono (`@dc/assets-runtime`); si falta o falla, iniciales del nombre. */
   icon?: string | null;
 }
+
+/**
+ * Disponibilidad de un hechizo en pelea (sprint 18, ampliación de C8): `availability` y
+ * `cooldownTurns` de `selectSpellBar` (`SpellBarEntry`).
+ */
+export type QuickBarAvailability = Pick<
+  SpellBarEntry,
+  "availability" | "cooldownTurns"
+>;
 
 export interface QuickBarItemInfo {
   name: string;
@@ -66,6 +76,13 @@ export interface QuickBarProps {
   onSpellActivate?: (spellId: number) => void;
   spellInfo?: (spellId: number) => QuickBarSpellInfo | undefined;
   itemInfo?: (templateId: number) => QuickBarItemInfo | undefined;
+  /**
+   * Sprint 18: `"fight"` = barra de hechizos en pelea (pestaña «Hechizos» fija, disponibilidad por
+   * hueco). Por defecto `"world"`; stub de T1, el comportamiento lo pone T5.
+   */
+  mode?: "world" | "fight";
+  /** Sprint 18: disponibilidad por hechizo en modo `"fight"`; `undefined` = `"ok"`. */
+  availability?: (spellId: number) => QuickBarAvailability | undefined;
   /** Posiciones de la pestaña activa que se pintan pendientes desde fuera (historias). */
   forcePending?: readonly number[];
   className?: string;

@@ -1,6 +1,8 @@
 import {
+  createSpellFxLibrary,
   createSpriteLibrary,
   createTileLibrary,
+  creatureFor,
   type SpriteLibrary,
   type TileLibrary,
 } from "@dc/assets-runtime";
@@ -32,6 +34,7 @@ import {
   useState,
 } from "react";
 
+import { useFightSettings } from "../hud/fightSettings";
 import "./world.css";
 import { PerfBadge } from "./PerfBadge";
 import { attachWorldInput, type WorldMenuRequest } from "./WorldInput";
@@ -90,6 +93,7 @@ const NO_SESSION: WorldModel = {
   sessionId: "none",
   map: null,
   actors: new Map(),
+  fight: null,
 };
 
 /**
@@ -131,9 +135,14 @@ export function WorldHost({
 
   // Un `ActorLang` por lang: la memoización de los selectores de actores va por su identidad.
   const actorLang = useMemo(() => createActorLang(lang), [lang]);
+  // Sprint 18: el modo Criaturas y el lang completo (comandos de efectos) entran en el modelo.
+  const { creatures } = useFightSettings();
   const model = useMemo(
-    () => (state === null ? NO_SESSION : selectWorldModel(state, actorLang)),
-    [state, actorLang],
+    () =>
+      state === null
+        ? NO_SESSION
+        : selectWorldModel(state, actorLang, { creatures, lang }),
+    [state, actorLang, creatures, lang],
   );
   const status = worldStatus(state);
 
@@ -152,6 +161,9 @@ export function WorldHost({
           animate,
           showGrid: gridRef.current,
           assets: library,
+          // Sprint 18: regla del modo Criaturas y efectos de hechizo (stubs hasta T3).
+          creatures: creatureFor,
+          spellFx: createSpellFxLibrary(assetsBaseUrl),
           ...(now === undefined ? {} : { now }),
           ...(sprites === undefined ? {} : { sprites }),
         },

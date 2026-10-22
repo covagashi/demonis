@@ -33,6 +33,7 @@ function world(a: WorldActorModel): WorldModel {
     sessionId: "h1",
     map: null,
     actors: new Map([[a.id, a]]),
+    fight: null,
   };
 }
 

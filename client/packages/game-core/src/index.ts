@@ -52,6 +52,12 @@ export {
   modernClassById,
 } from "./data/modernClasses";
 export {
+  DEFAULT_FIGHT_SETTINGS,
+  type FightSettings,
+  readFightSettings,
+  type SelfCastKey,
+} from "./fight/settings";
+export {
   type AcceptChallengeIntent,
   type AdminCommandIntent,
   type AttackGroupIntent,
@@ -142,6 +148,29 @@ export {
   selectSpellCast,
   selectSpellCooldown,
 } from "./selectors/fight";
+export { fightFxCommands } from "./selectors/fightFx";
+export { type FightLogLine, fightLogLines } from "./selectors/fightLog";
+export {
+  type FightResultBar,
+  type FightResultDrop,
+  type FightResultRow,
+  type FightResultView,
+  selectFightResultView,
+} from "./selectors/fightResult";
+export {
+  type MovePreview,
+  type PlacementView,
+  type SpellAvailability,
+  type SpellBarEntry,
+  type SpellPreview,
+  selectMovePreview,
+  selectPlacementView,
+  selectSpellBar,
+  selectSpellPreview,
+  selectTimeline,
+  selectTurnRemainingMs,
+  type TimelineRow,
+} from "./selectors/fightView";
 export {
   type BannerSheet,
   ITEM_SHORTCUT_MAX,
@@ -178,6 +207,10 @@ export {
   selectWorldActors,
   selectWorldModel,
 } from "./selectors/world";
+export {
+  selectWorldFight,
+  type WorldModelOptions,
+} from "./selectors/worldFight";
 export { autoReplies, type Effect } from "./session/autoReplies";
 export {
   type CreateSessionOptions,
@@ -191,14 +224,18 @@ export {
   FIGHT_DIE_ANIM_MS,
   FIGHT_EVENTS_MAX,
   FIGHT_READY_CAST_GUARD_MS,
+  type FightAction,
   type FightBuffEffect,
   type FightChallenge,
   type FightControlledInfo,
+  type FightDrop,
   type FightEvent,
   type FighterKind,
   type FighterState,
   type FightMarker,
   type FightPhase,
+  type FightResult,
+  type FightResultLine,
   type FightState,
   type FightSummons,
   type FightTeam,
@@ -276,9 +313,15 @@ export {
   type ReplayTransport,
 } from "./transport/replay";
 export type {
+  CreatureResolver,
+  CreatureSource,
+  CreatureSprite,
+  FxCommand,
   WorldActorAnim,
   WorldActorModel,
   WorldDiff,
+  WorldFightModel,
+  WorldFxBatch,
   WorldMapModel,
   WorldModel,
 } from "./world/types";

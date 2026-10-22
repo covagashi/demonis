@@ -1,0 +1,27 @@
+/**
+ * UI de pelea (sprint 18, ampliación de C8; `docs/fight-ui.md`). Componentes presentacionales con
+ * `sessionId` explícito (`data-session`): reciben datos ya seleccionados y devuelven intenciones
+ * por callbacks; el pegamento con la sesión vive en `apps/desktop`. Cada componente tiene su
+ * carpeta y su dueño (T5 o T6): este índice no se toca salvo para exportar algo nuevo.
+ */
+
+export type { DuelDialogProps } from "./DuelDialog";
+export { DuelDialog } from "./DuelDialog";
+export type {
+  FighterEffectChip,
+  FighterTooltipData,
+  FighterTooltipProps,
+} from "./FighterTooltip";
+export { FighterTooltip } from "./FighterTooltip";
+export type { FightHudProps } from "./FightHud";
+export { FightHud } from "./FightHud";
+export type { FightResultCompactProps } from "./FightResultCompact";
+export { FightResultCompact } from "./FightResultCompact";
+export type { FightResultWindowProps } from "./FightResultWindow";
+export { FightResultWindow } from "./FightResultWindow";
+export type { FightChallengeInfo, PlacementBarProps } from "./PlacementBar";
+export { PlacementBar } from "./PlacementBar";
+export type { TurnControlsProps } from "./TurnControls";
+export { TurnControls } from "./TurnControls";
+export type { TurnTimelineProps } from "./TurnTimeline";
+export { TurnTimeline } from "./TurnTimeline";

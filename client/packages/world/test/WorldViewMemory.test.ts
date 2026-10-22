@@ -19,6 +19,7 @@ describe("WorldView y la memoria de la biblioteca", () => {
       sessionId: "a",
       map: loadWorldMap(10000),
       actors: new Map(),
+      fight: null,
     });
     await view.sceneReady();
     const first = tiles.ownerLog.map((e) => e.owner);
@@ -33,6 +34,7 @@ describe("WorldView y la memoria de la biblioteca", () => {
       sessionId: "b",
       map: loadWorldMap(6),
       actors: new Map(),
+      fight: null,
     });
     await view.sceneReady();
     const second = tiles.ownerLog.slice(3);
@@ -51,11 +53,13 @@ describe("WorldView y la memoria de la biblioteca", () => {
       sessionId: "c",
       map: loadWorldMap(4),
       actors: new Map(),
+      fight: null,
     });
     view.showSession({
       sessionId: "d",
       map: loadWorldMap(7411),
       actors: new Map(),
+      fight: null,
     });
     await view.sceneReady();
     const released = tiles.ownerLog
@@ -70,13 +74,19 @@ describe("WorldView y la memoria de la biblioteca", () => {
 
     // Sin mapa (GDM corto) se sigue reteniendo lo anterior: volver al mismo mapa no recarga nada.
     const before = tiles.ownerLog.length;
-    view.showSession({ sessionId: "d", map: null, actors: new Map() });
+    view.showSession({
+      sessionId: "d",
+      map: null,
+      actors: new Map(),
+      fight: null,
+    });
     await view.sceneReady();
     expect(tiles.ownerLog.length).toBe(before);
     view.showSession({
       sessionId: "f",
       map: loadWorldMap(8954),
       actors: new Map(),
+      fight: null,
     });
     await view.sceneReady();
     const ownerF = tiles.ownerLog.at(-2)?.owner;

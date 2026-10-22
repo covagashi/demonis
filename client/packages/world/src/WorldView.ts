@@ -20,10 +20,14 @@ import { MapRenderer, preloadMap } from "./map/MapRenderer";
 import type {
   ActorAnimEvent,
   ActorOptions,
+  CellHighlight,
   WorldActorModel,
+  WorldCursor,
   WorldDiff,
   WorldEvent,
   WorldEventName,
+  WorldFightModel,
+  WorldFx,
   WorldModel,
   WorldView,
   WorldViewOptions,
@@ -126,6 +130,31 @@ export function createWorldView(
   const sessionNow = options.now ?? (() => Date.now());
   const emitAnim = (e: ActorAnimEvent): void => {
     for (const cb of animListeners) cb(e);
+  };
+
+  // Sprint 18 (T1): estado de pelea de la vista. Solo se guarda; lo pintan `Highlights`,
+  // `TeamMarks`, `Creatures` y `FxSequencer` de `src/fight/` (T4, `docs/fight-ui.md`).
+  const fightScene: {
+    model: WorldFightModel | null;
+    highlights: Map<string, CellHighlight>;
+    cursor: WorldCursor;
+  } = { model: null, highlights: new Map(), cursor: "default" };
+  const drainedListeners = new Set<() => void>();
+  /** Secuenciador de efectos: stub de T1 (cola siempre vacía) hasta T4. */
+  const fx: WorldFx = {
+    idle: () => true,
+    onDrained(cb) {
+      drainedListeners.add(cb);
+      return () => {
+        drainedListeners.delete(cb);
+      };
+    },
+  };
+  /** Escena nueva: sin marcas, cursor normal y la pelea del modelo sin reproducir nada (V2). */
+  const resetFight = (next: WorldFightModel | null): void => {
+    fightScene.model = next;
+    fightScene.highlights.clear();
+    fightScene.cursor = "default";
   };
 
   const emit = (name: WorldEventName, e: WorldEvent): void => {
@@ -410,6 +439,7 @@ export function createWorldView(
     showSession(model: WorldModel) {
       if (destroyed) return;
       actors = new Map(model.actors);
+      resetFight(model.fight);
       requestScene(model.map);
     },
 
@@ -418,7 +448,17 @@ export function createWorldView(
       if (diff.kind === "map.replaced") {
         // README §15.2: quita todos los actores; detrás llegan los `actor.added` del mapa nuevo.
         actors = new Map();
+        resetFight(null);
         requestScene(diff.map);
+        return;
+      }
+      if (diff.kind === "fight.model") {
+        if (diff.fight === null) resetFight(null);
+        else fightScene.model = diff.fight;
+        return;
+      }
+      if (diff.kind === "fight.fx") {
+        // T4: `FxSequencer.enqueue(diff.commands)`. Sin secuenciador no hay nada que esperar.
         return;
       }
       if (diff.kind === "actor.added" || diff.kind === "actor.changed") {
@@ -483,6 +523,19 @@ export function createWorldView(
       input.refreshHover();
     },
 
+    setHighlights(list) {
+      for (const h of list) {
+        if (h.cells.length === 0) fightScene.highlights.delete(h.key);
+        else fightScene.highlights.set(h.key, h);
+      }
+    },
+
+    setCursor(kind) {
+      fightScene.cursor = kind;
+    },
+
+    fx,
+
     onActorAnimEvent(cb) {
       animListeners.add(cb);
       return () => {
@@ -514,6 +567,8 @@ export function createWorldView(
       sceneOwner = null;
       listeners.clear();
       animListeners.clear();
+      drainedListeners.clear();
+      resetFight(null);
       hoverFilter?.destroy();
       hoverFilter = null;
       cameraNode.destroy({ children: true });

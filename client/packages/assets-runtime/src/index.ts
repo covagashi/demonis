@@ -1,6 +1,21 @@
 export const name = "@dc/assets-runtime";
 
 export { adaptAccessoryMeta, adaptSpriteMeta } from "./adapters/sprint08";
+export { adaptSpellFxMeta } from "./adapters/sprint09";
+export { creatureFor } from "./creatures";
+export { createSpellFxLibrary } from "./spellFx";
+export type {
+  SpellFxBakedSymbol,
+  SpellFxEvent,
+  SpellFxFrame,
+  SpellFxLibrary,
+  SpellFxMeta,
+  SpellFxProgram,
+  SpellFxProgramSymbol,
+  SpellFxSymbol,
+  SpellFxSymbolName,
+  TextureRef,
+} from "./spellFxTypes";
 export {
   animTextureNames,
   createSpriteLibrary,

@@ -16,6 +16,12 @@ import type {
   WorldMapModel,
   WorldModel,
 } from "../world/types";
+import {
+  newFxCommands,
+  sameFightScene,
+  selectWorldFight,
+  type WorldModelOptions,
+} from "./worldFight";
 
 /** Sin actores (compartido; no se muta). */
 const NO_WORLD_ACTORS: ReadonlyMap<number, WorldActorModel> = new Map();
@@ -161,18 +167,24 @@ function buildWorldMap(state: SessionState): WorldMapModel | null {
  * tests del mapa). La caché pasa a depender también de `state.actors`, de `lang` y del booleano
  * de pelea; la regla de estabilidad se extiende: mismo mapa y mismo `Map` de actores, mismo
  * `WorldModel`.
+ *
+ * Sprint 18 (T1): `fight = selectWorldFight(state, options)` (`docs/fight-ui.md` §4); la
+ * estabilidad exige además el mismo `WorldFightModel`.
  */
 export function selectWorldModel(
   state: SessionState,
   lang?: ActorLang,
+  options?: WorldModelOptions,
 ): WorldModel {
   const fighting = state.fight !== null;
+  const fight = selectWorldFight(state, options);
   const cached = cache.get(state.sessionId);
   if (
     cached !== undefined &&
     cached.source === state.map &&
     cached.actorsSource === state.actors &&
     cached.lang === lang &&
+    cached.model.fight === fight &&
     (lang === undefined || cached.fighting === fighting)
   ) {
     return cached.model;
@@ -189,12 +201,16 @@ export function selectWorldModel(
       ? prev.map === null
       : prev.map !== null && sameWorldMap(prev.map, map));
   const model: WorldModel =
-    prev !== undefined && sameMap && actors === prev.actors
+    prev !== undefined &&
+    sameMap &&
+    actors === prev.actors &&
+    fight === prev.fight
       ? prev
       : {
           sessionId: state.sessionId,
           map: prev !== undefined && sameMap ? prev.map : map,
           actors,
+          fight,
         };
   cache.delete(state.sessionId);
   cache.set(state.sessionId, {
@@ -288,7 +304,26 @@ function replaced(next: WorldModel): WorldDiff[] {
     ...[...next.actors.values()]
       .sort(bySeq)
       .map((actor): WorldDiff => ({ kind: "actor.added", actor })),
+    // Sprint 18: la escena nueva lleva su pelea, sin los comandos ya pasados (V2).
+    ...(next.fight === null
+      ? []
+      : [{ kind: "fight.model", fight: next.fight } satisfies WorldDiff]),
   ];
+}
+
+/** Diferencias de pelea (sprint 18, `docs/fight-ui.md` §4): `fight.model` y después `fight.fx`. */
+function diffFight(prev: WorldModel, next: WorldModel): WorldDiff[] {
+  const a = prev.fight;
+  const b = next.fight;
+  if (a === b) return [];
+  if (b === null) return [{ kind: "fight.model", fight: null }];
+  const out: WorldDiff[] = [];
+  if (a === null || !sameFightScene(a, b)) {
+    out.push({ kind: "fight.model", fight: b });
+  }
+  const fx = newFxCommands(a, b);
+  if (fx !== null) out.push({ kind: "fight.fx", ...fx });
+  return out;
 }
 
 /**
@@ -300,7 +335,8 @@ function replaced(next: WorldModel): WorldDiff[] {
  * creciente, y después los de actores: `actor.removed` (id creciente), `actor.changed` y
  * `actor.added` (por `addedSeq`). La presencia cuenta: una entrada nueva con frame 1 hace
  * `gotoAndStop(1)` y fija el frame de un `random_variant` o un `anim_loop` (README de
- * `@dc/world`, §4, §5 y §15.2).
+ * `@dc/world`, §4, §5 y §15.2). Sprint 18: al final, `fight.model` y `fight.fx` (`diffFight`; tras un
+ * `map.replaced`, solo `fight.model` de la pelea nueva, sin comandos: V2 de `docs/fight-ui.md`).
  */
 export function diffWorld(prev: WorldModel, next: WorldModel): WorldDiff[] {
   if (prev === next) return [];
@@ -309,7 +345,9 @@ export function diffWorld(prev: WorldModel, next: WorldModel): WorldDiff[] {
   if (prev.sessionId !== next.sessionId || (a === null) !== (b === null)) {
     return replaced(next);
   }
-  if (a === null || b === null) return diffActors(prev, next);
+  if (a === null || b === null) {
+    return [...diffActors(prev, next), ...diffFight(prev, next)];
+  }
   if (a.mapId !== b.mapId || a.cells !== b.cells) return replaced(next);
   const cells = new Set<number>([
     ...a.objectFrames.keys(),
@@ -334,5 +372,5 @@ export function diffWorld(prev: WorldModel, next: WorldModel): WorldDiff[] {
         : { kind: "map.objectFrame", cell, frame, interactive: known },
     );
   }
-  return [...diffs, ...diffActors(prev, next)];
+  return [...diffs, ...diffActors(prev, next), ...diffFight(prev, next)];
 }

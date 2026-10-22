@@ -50,6 +50,7 @@ function partText(part: ChatPart): string {
     case "text":
     case "emote":
     case "think":
+    case "fightResult":
       return part.v;
     case "item":
       return `[${part.name}]`;
@@ -201,6 +202,9 @@ export function ChatLog({
             {part.v}
           </span>
         );
+      case "fightResult":
+        // Sprint 18, T6: botón que reabre el resultado. Hasta entonces, texto.
+        return <span key={key}>{part.v}</span>;
       case "item":
         return (
           <ItemLink

@@ -464,6 +464,28 @@ selectFight(state); selectPlayedId(state): number | null; selectPlayedFighter(st
   intenciones, `handleIntent(state, intent, now, lang?)` y los `LocalEvent` `fight.passSent`,
   `fight.castTimeout` y `fight.gameCreateSent` (firmas en `docs/fight.md` §9).
 
+### Ampliaciones (sprint 18)
+
+Añaden, no cambian. Contrato completo en `docs/fight-ui.md` (§7 y §10).
+
+```ts
+// packages/game-core/src/selectors/fightView.ts, fightFx.ts, fightLog.ts, fightResult.ts (firmas T1, cuerpos T2)
+selectPlacementView(state): PlacementView; selectTimeline(state, lang): TimelineRow[]; selectTurnRemainingMs(state, now): number | null
+selectSpellBar(state, lang, now): SpellBarEntry[]; selectSpellPreview(state, lang, spell: number | "weapon", hoverCell): SpellPreview
+selectMovePreview(state, hoverCell): MovePreview; fightFxCommands(events, state, lang): FxCommand[]
+fightLogLines(events, state, lang): FightLogLine[]; selectFightResultView(result, state, lang): FightResultView
+// ChatLineKind gana "fight" (grupo info, --c-chat-info); ChatPart gana { t: "fightResult"; v: string }
+// packages/game-core/src/fight/settings.ts: clave settings.fight del almacén (C2)
+export interface FightSettings { resultMode: "full" | "compact"; creatures: boolean; advancedLos: boolean; selfCastKey: "Alt" | "Control" | "Shift" }
+export const DEFAULT_FIGHT_SETTINGS; // full, false, true, Alt
+export function readFightSettings(raw: unknown): FightSettings;
+```
+
+- `settings.fight` lo guarda la app (`apps/desktop/src/renderer/hud/fightSettings.ts`, mismo patrón que
+  `settings.chat`); el núcleo no lo lee.
+- Las líneas de pelea no van a `ChatState`: las guarda un registro de la app por sesión y se mezclan con
+  `selectChatLines` (`docs/fight-ui.md` §7).
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -771,6 +793,24 @@ Formato y reglas en `packages/world/README.md` §15.14; etapa `pnpm pipeline til
 - Las piezas que solo son máscara (`clip`) de un objeto compuesto se publican con sus rellenos
   opacos y sin trazos, como enmascara Flash.
 
+### Ampliaciones (sprint 18)
+
+Añaden, no cambian. Firmas en `docs/fight-ui.md` §10 (T3).
+
+```ts
+// packages/assets-runtime/src/spellFxTypes.ts y spellFx.ts
+export interface SpellFxLibrary { load(gfx: string): Promise<SpellFxMeta | null>; texture(ref: TextureRef): Texture | undefined }
+export function createSpellFxLibrary(baseUrl: string): SpellFxLibrary;
+export interface SpellFxMeta { gfx; cls; anchor; params; symbols: Partial<Record<"root" | "move" | "shoot" | "duplicate", SpellFxSymbol>>; program: SpellFxProgram | null }
+// adapters/sprint09.ts: adaptSpellFxMeta(meta, program): SpellFxMeta (único sitio que conoce el JSON del sprint 09)
+// creatures.ts: creatureFor(source: CreatureSource): CreatureSprite | null
+```
+
+- `creatures/<gfx>/` (criaturas de `clips/sprites/demonis-creatures/`, mismo formato que `sprites/`) se
+  lee con `SpriteLibrary.load("creature", gfx)`; nunca `sprites/1537` ni `sprites/1538` como criatura.
+- `program` es opaco en `assets-runtime` (no puede importar `effects-vm`); `@dc/world` lo convierte a
+  `EffectProgram`. Si hay programa, se reproduce el programa y no el horneado.
+
 ## C7. Mundo (`@dc/world`)
 
 ```ts
@@ -865,6 +905,34 @@ export interface WorldActorAnim { name: string; loop: boolean; until: number | n
 - `flashCells` pinta en la capa `select` un rombo blanco al 50 % con borde de 2 px que se desvanece
   en 1500 ms.
 
+### Ampliaciones (sprint 18)
+
+Añaden, no cambian (salvo `WorldModel`, que gana un campo obligatorio). Contrato completo en
+`docs/fight-ui.md` (§2 a §5).
+
+```ts
+// packages/game-core/src/world/types.ts (reexportado por @dc/world)
+// WorldModel gana: fight: WorldFightModel | null
+export type FxCommand = { kind: "spell" | "visual" | "casterAnim" | "points" | "bubble" | "extraClip" | "slide" | "teleport" | "remove"; ... };
+export interface WorldFightModel { teams; ready; hidden; showTeamCircles; creatures; fightKey; phase; playedId; playedTeam;
+  sources: ReadonlyMap<number, CreatureSource>; lastSeq: number; fx: readonly WorldFxBatch[] }
+export type CreatureResolver = (source: CreatureSource) => CreatureSprite | null;
+// WorldDiff gana: { kind: "fight.model"; fight: WorldFightModel | null } | { kind: "fight.fx"; fromSeq: number; commands: readonly FxCommand[] }
+// selectWorldModel(state, lang?, options?: { creatures?: boolean; lang?: LangData })
+// packages/world/src/types.ts
+export type HighlightLayer = "zone" | "select" | "pointer";
+export interface CellHighlight { key: string; layer: HighlightLayer; cells: readonly number[]; color: number; alpha: number }
+// WorldView gana: setHighlights(list); setCursor(kind: "default" | "spell" | "forbidden"); readonly fx: { idle(): boolean; onDrained(cb): () => void }
+// WorldViewOptions gana: creatures?: CreatureResolver; spellFx?: SpellFxLibrary
+// WorldEventName gana "dragDrop"; WorldEvent gana from?: { cellId: number | null; actorId?: number }
+// packages/world/src/fight/constants.ts: HIGHLIGHT_KEYS, HIGHLIGHT_STYLES, TEAM_COLORS, FX_TIMINGS
+```
+
+- `diffWorld` emite al final `fight.model` (si cambia la escena de pelea) y `fight.fx` (comandos de los
+  eventos con `seq` posterior al modelo anterior); tras `map.replaced`, solo `fight.model`.
+  `showSession` nunca reproduce comandos viejos (V2).
+- El secuenciador de efectos es solo de pantalla: nunca envía nada al servidor.
+
 ## C8. Interfaz (`@dc/ui`)
 
 - `useSession(sessionId, selector)` y `useActiveSession(selector)` sobre
@@ -891,6 +959,11 @@ export interface WorldActorAnim { name: string; loop: boolean; until: number | n
   - Ajustes locales del chat (`apps/desktop/src/renderer/hud/chatSettings.ts`, clave `settings.chat`
     del almacén): `generalWarned` y `showTime` (apagado por defecto). La bandera del minimapa
     (`hud/flagStore.ts`) la ponen los enlaces `[x,y]` del chat y la brújula `IC`; la última gana.
+
+- Pelea (sprint 18, `packages/ui/src/fight/`): `FightHud`, `PlacementBar`, `TurnTimeline`,
+  `TurnControls`, `FighterTooltip`, `FightResultWindow`, `FightResultCompact` y `DuelDialog`, todos con
+  `sessionId`; `QuickBar` gana `mode?: "world" | "fight"` y `availability?(spellId)` (opcionales; sin
+  ellas, el comportamiento del sprint 16). Props en cada componente y modos en `docs/fight-ui.md`.
 
 ## Ampliaciones aceptadas (registro)
 
@@ -950,6 +1023,10 @@ export interface WorldActorAnim { name: string; loop: boolean; until: number | n
 | 22-oct-2026 | C4 | `state/fight.ts` (`FightState`, `FighterState`, `SpellCastState`, `FightEvent`, `PendingFightState`, `DuelState` y constantes), `SessionState.lastFightResult` y `duel`, `PendingState.fight`, `PendingAck.kind "fightMove"`, `StatsState.range`, `createFightState`, `selectFight`/`selectPlayedId`/`selectPlayedFighter`, `FightIntent` y motivos de rechazo de pelea, `IntentResult.queued`. **Cambio:** `FightState.self` e `id` del sprint 16 desaparecen y el HUD lee `selectPlayedFighter`; `spectator` obligatorio. Contrato en `docs/fight.md` | 17 T1 |
 | 22-oct-2026 | C5 | `lineOfSightTrace`, `zoneInfo`, `isValidCoordinate`, `zoneCells` (en T3b `mapHeight` pasa a obligatorio y `ZoneInfo` gana `targets`), `spellGrade`, `effectivePoMax`, `spellCooldown`, `checkSpellCast`, `reachableCells`, `tackleEscapeChance`, `enemiesAround`, `truncateAtTackle` (firmas en T1; implementación en T3 y T4) | 17 T1 |
 | 22-oct-2026 | C5 | Terreno moderno de la 1.8.102: `CellData.modernHeight`, `modernFightWalkable`, `modernRoleplayWalkable`; `serverHeight`, `fightMovement`, `applyModernTerrain`, `admitModernTerrain`, `modernFloorHeight` | 17 T3b |
+| 22-oct-2026 | C4 | Selectores de presentación de pelea (firmas), `ChatLineKind "fight"`, `ChatPart "fightResult"`, `FightSettings` (`settings.fight`) y exportación de `FightAction`, `FightDrop`, `FightResult` y `FightResultLine` (`docs/fight-ui.md`) | 18 T1 |
+| 22-oct-2026 | C6 | `SpellFxLibrary`, `SpellFxMeta`, `TextureRef`, `createSpellFxLibrary`, `adaptSpellFxMeta` y `creatureFor(source)` (firmas; cuerpos en T3) | 18 T1 |
+| 22-oct-2026 | C7 | `WorldModel.fight`, `WorldFightModel`, `FxCommand`, `CreatureSource`/`CreatureSprite`/`CreatureResolver`, diffs `fight.model` y `fight.fx`, `selectWorldModel(state, lang?, options?)`, `CellHighlight`, `setHighlights`, `setCursor`, `fx`, `WorldViewOptions.creatures`/`spellFx`, evento `dragDrop` (`docs/fight-ui.md`, desviaciones en §11) | 18 T1 |
+| 22-oct-2026 | C8 | Componentes de pelea de `packages/ui/src/fight/` (stubs con props) y `QuickBar.mode`/`availability` | 18 T1 |
 
 ## C9. Fixtures
 

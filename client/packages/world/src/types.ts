@@ -4,23 +4,67 @@
  * reexporta y se añade lo propio de la vista. Semántica: `packages/world/README.md`.
  */
 
-import type { SpriteLibrary, TileLibrary } from "@dc/assets-runtime";
+import type {
+  SpellFxLibrary,
+  SpriteLibrary,
+  TileLibrary,
+} from "@dc/assets-runtime";
 import type { Container } from "pixi.js";
 
 export type {
   ActorLabel,
   ActorLook,
+  CreatureResolver,
+  CreatureSource,
+  CreatureSprite,
   FollowerLook,
+  FxCommand,
   MountLook,
   ResolvedAccessory,
   WorldActorAnim,
   WorldActorModel,
   WorldDiff,
+  WorldFightModel,
+  WorldFxBatch,
   WorldMapModel,
   WorldModel,
 } from "@dc/game-core";
 
-import type { WorldDiff, WorldModel } from "@dc/game-core";
+import type { CreatureResolver, WorldDiff, WorldModel } from "@dc/game-core";
+
+/**
+ * Capa de una marca de celdas en pelea (sprint 18, ampliación de C7). `zone` (500), `select`
+ * (600) y `pointer` (700) son las del README; una celda con objeto de capa 2 y `movement > 1`
+ * se pinta en `object2` con `zIndex = celda*100 + 2` (lo decide la vista, no quien la pide).
+ */
+export type HighlightLayer = "zone" | "select" | "pointer";
+
+/**
+ * Marca de celdas (`docs/fight-ui.md` §3). `key` identifica la marca (`placement.team0`,
+ * `move.reach`, `spell.zone`...): `setHighlights` sustituye las de la misma `key` y una lista
+ * vacía de `cells` la borra. `color` `0xRRGGBB`, `alpha` en `[0, 1]`.
+ */
+export interface CellHighlight {
+  key: string;
+  layer: HighlightLayer;
+  cells: readonly number[];
+  color: number;
+  alpha: number;
+}
+
+/** Cursor del lienzo en pelea: normal, hechizo elegido o lanzamiento imposible. */
+export type WorldCursor = "default" | "spell" | "forbidden";
+
+/**
+ * Estado del secuenciador de efectos de la vista (`FxSequencer`, T4; `docs/fight-ui.md` §5).
+ * Solo de pantalla: nunca envía nada al servidor.
+ */
+export interface WorldFx {
+  /** `true` si la cola está vacía y no hay nada bloqueando. */
+  idle(): boolean;
+  /** Avisa cada vez que la cola se vacía; devuelve la baja. */
+  onDrained(cb: () => void): () => void;
+}
 
 export interface WorldViewOptions {
   /** `false` deja todo en su frame inicial (capturas y tests visuales). */
@@ -43,6 +87,17 @@ export interface WorldViewOptions {
    * `Date.now` (el `systemClock`).
    */
   now?: () => number;
+  /**
+   * Regla del modo Criaturas (sprint 18): `creatureFor` de `@dc/assets-runtime`. Opcional (el
+   * sprint la daba obligatoria, `docs/fight-ui.md` §11): sin ella el modo Criaturas no cambia
+   * ningún sprite. La app siempre la pasa.
+   */
+  creatures?: CreatureResolver;
+  /**
+   * Efectos de hechizo (sprint 18, T3/T4): `createSpellFxLibrary`. Sin ella, todo `spell`/`visual`
+   * usa el efecto genérico.
+   */
+  spellFx?: SpellFxLibrary;
 }
 
 /** Opciones de actores que se pueden cambiar en caliente (`setActorOptions`). */
@@ -70,15 +125,19 @@ export type WorldEventName =
   | "cellHover"
   | "actorClick"
   | "actorHover"
-  | "objectClick";
+  | "objectClick"
+  /** Sprint 18: arrastre con el izquierdo soltado en otra celda (`from` = origen). */
+  | "dragDrop";
 
 export interface WorldEvent {
   /** Celda bajo el puntero (`pickCell` dentro de la máscara), o `null`. */
   cellId: number | null;
   /** `layerObject2Num` del objeto, solo en `objectClick`. */
   gfxId?: number;
-  /** Solo en `actorClick` y `actorHover` (sprint 13). */
+  /** Solo en `actorClick` y `actorHover` (sprint 13), y en `dragDrop` si se suelta sobre un actor. */
   actorId?: number;
+  /** Solo en `dragDrop` (sprint 18): celda y actor donde empezó el arrastre. */
+  from?: { cellId: number | null; actorId?: number };
   /** 0 izquierdo, 1 central, 2 derecho (`PointerEvent.button`); 0 en los `*Hover`. */
   button: 0 | 1 | 2;
   shift: boolean;
@@ -117,6 +176,16 @@ export interface WorldView {
    * sus texturas; si llega otro antes, espera a ese.
    */
   sceneReady(): Promise<void>;
+  /**
+   * Sprint 18: marcas de celdas de pelea. Cada elemento sustituye a la marca de su `key`; las
+   * demás `key` siguen como estaban. `showSession`, `map.replaced` y `fight.model` con
+   * `null` las borran todas.
+   */
+  setHighlights(list: readonly CellHighlight[]): void;
+  /** Sprint 18: cursor del lienzo (`default` al reconstruir la escena). */
+  setCursor(kind: WorldCursor): void;
+  /** Sprint 18: secuenciador de efectos de pelea (`docs/fight-ui.md` §5). */
+  readonly fx: WorldFx;
   destroy(): void;
 }
 

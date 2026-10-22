@@ -3,7 +3,8 @@
  * del lienzo a estas llamadas. Reglas en `packages/world/README.md` §10 y §11: clic = soltar el
  * mismo botón con menos de 4 px de recorrido; `objectClick` gana a `cellClick`; el central y
  * `Espacio` + izquierdo panean; doble clic central restablece la cámara; `cellHover` solo al
- * cambiar de celda.
+ * cambiar de celda. Sprint 18: soltar el izquierdo tras arrastrar (sin paneo) emite `dragDrop`
+ * si la celda de destino es otra (colocación, `docs/fight-ui.md` §2).
  */
 
 import type { Camera } from "./camera";
@@ -65,6 +66,8 @@ interface Press {
   lastY: number;
   panning: boolean;
   moved: boolean;
+  /** Celda y actor bajo el puntero al pulsar (izquierdo sin paneo); `null` si no aplica. */
+  from: { cellId: number | null; actorId: number | null } | null;
 }
 
 export class WorldInput {
@@ -104,6 +107,7 @@ export class WorldInput {
     }
     if (this.press !== null) return;
     const panning = p.button === 1 || (p.button === 0 && this.space);
+    const start = p.button === 0 && !panning ? this.host.pick(p.x, p.y) : null;
     this.press = {
       button: p.button,
       startX: p.x,
@@ -112,6 +116,10 @@ export class WorldInput {
       lastY: p.y,
       panning,
       moved: false,
+      from:
+        start === null
+          ? null
+          : { cellId: start.cellId, actorId: start.actorId ?? null },
     };
     if (panning) this.host.setCursor("grabbing");
   }
@@ -143,6 +151,8 @@ export class WorldInput {
       Math.hypot(p.x - press.startX, p.y - press.startY) >= CLICK_SLOP_PX;
     if (!press.panning && !moved && (p.button === 0 || p.button === 2)) {
       this.click(p);
+    } else if (!press.panning && moved && press.from !== null) {
+      this.drop(p, press.from);
     }
     this.refreshHover();
   }
@@ -231,6 +241,29 @@ export class WorldInput {
     this.lastHoverCell = null;
     this.lastHoverActor = null;
     this.refreshHover();
+  }
+
+  /** Sprint 18: arrastre con el izquierdo soltado en otra celda. */
+  private drop(
+    p: PointerSample,
+    from: { cellId: number | null; actorId: number | null },
+  ): void {
+    const pick = this.host.pick(p.x, p.y);
+    if (pick.cellId === null || pick.cellId === from.cellId) return;
+    const actorId = pick.actorId ?? null;
+    this.host.emit("dragDrop", {
+      cellId: pick.cellId,
+      ...(actorId === null ? {} : { actorId }),
+      button: 0,
+      shift: p.shift,
+      ctrl: p.ctrl,
+      screen: { x: p.x, y: p.y },
+      world: pick.world,
+      from: {
+        cellId: from.cellId,
+        ...(from.actorId === null ? {} : { actorId: from.actorId }),
+      },
+    });
   }
 
   private click(p: PointerSample): void {

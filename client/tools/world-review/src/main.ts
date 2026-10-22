@@ -258,7 +258,7 @@ async function run(): Promise<void> {
   const host = document.getElementById("world");
   if (host === null) throw new Error("falta #world");
   await view.mount(host);
-  const session = { sessionId: "review", map: model, actors };
+  const session = { sessionId: "review", map: model, actors, fight: null };
   view.showSession(session);
   await view.sceneReady();
   // Segunda construcción con las texturas ya cargadas (criterio de 50 ms del sprint).

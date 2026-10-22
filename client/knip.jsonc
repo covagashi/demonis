@@ -23,9 +23,6 @@
       // pixi.js se resuelve desde aquí al empaquetar @dc/world y @dc/assets-runtime.
       "ignoreDependencies": ["pixi.js"]
     },
-    "packages/assets-runtime": {
-      "ignoreDependencies": ["@dc/game-core"]
-    },
     "packages/ui": {
       // Las historias las carga Ladle; jsdom lo pide el proyecto "ui" de vitest.workspace.ts.
       "entry": ["src/**/*.stories.tsx"],

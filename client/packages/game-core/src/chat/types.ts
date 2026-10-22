@@ -26,7 +26,13 @@ export type ChatPart =
     }
   | { t: "pos"; x: number; y: number }
   | { t: "emote"; v: string }
-  | { t: "think"; v: string };
+  | { t: "think"; v: string }
+  /**
+   * Sprint 18: enlace que reabre el último resultado de pelea (`SessionState.lastFightResult`);
+   * `v` = texto del enlace. Lo produce `fightLogLines` con el hito `end` (T2) y lo hace
+   * clicable `ChatLog` (T6).
+   */
+  | { t: "fightResult"; v: string };
 
 export type ChatLineKind =
   | "message"
@@ -39,7 +45,9 @@ export type ChatLineKind =
   | "guild"
   | "event"
   | "whisperFrom"
-  | "whisperTo";
+  | "whisperTo"
+  /** Sprint 18: mensaje de pelea (`fightLogLines`), color `--c-chat-info`. */
+  | "fight";
 
 /** Una línea del chat. `channel` es la letra de red; el general se guarda como `*`. */
 export interface ChatLine {

@@ -162,3 +162,27 @@ describe("WorldView input (sprint 12, T6)", () => {
     expect(t.cameraChanges()).toBeGreaterThan(0);
   });
 });
+
+describe("WorldView input drag (sprint 18, T1)", () => {
+  it("WorldView: dragDrop only when dropped on another cell", () => {
+    const t = setup(10000);
+    const c250 = t.screenOf(250);
+    const c251 = t.screenOf(251);
+    t.input.pointerDown(t.at(c250));
+    t.input.pointerMove(t.at(c251));
+    t.input.pointerUp(t.at(c251));
+    // Vuelve a la celda de origen: no hay `dragDrop`.
+    t.input.pointerDown(t.at(c250));
+    t.input.pointerMove(t.at(c251));
+    t.input.pointerUp(t.at(c250));
+    // Con el derecho no se arrastra.
+    t.input.pointerDown(t.at(c250, 2));
+    t.input.pointerMove(t.at(c251, 2));
+    t.input.pointerUp(t.at(c251, 2));
+    const drops = t.events.filter(([n]) => n === "dragDrop");
+    expect(drops.map(([, e]) => [e.from?.cellId, e.cellId, e.button])).toEqual([
+      [250, 251, 0],
+    ]);
+    expect(t.events.filter(([n]) => n === "cellClick")).toHaveLength(0);
+  });
+});

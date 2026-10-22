@@ -70,6 +70,7 @@ export function lineGroup(line: ChatLine): ChatGroupId {
   switch (line.kind) {
     case "info":
     case "server":
+    case "fight":
       return "info";
     case "error":
       return "error";
