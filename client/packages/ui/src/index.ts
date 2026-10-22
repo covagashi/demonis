@@ -8,6 +8,8 @@ export type {
 export { Button } from "./components/Button";
 export type { CheckboxProps } from "./components/Checkbox";
 export { Checkbox } from "./components/Checkbox";
+export type { CollapsibleProps } from "./components/Collapsible";
+export { Collapsible } from "./components/Collapsible";
 export type {
   ContextMenuApi,
   ContextMenuProps,
@@ -82,6 +84,29 @@ export {
   TurnTimeline,
 } from "./fight";
 export { formatNumber } from "./format";
+export type {
+  ConnectionsSectionProps,
+  HeroCardMode,
+  HeroCardProps,
+  HeroesPanelProps,
+  HeroesTab,
+} from "./heroes";
+export {
+  ConnectionsSection,
+  DEMO_HERO_CARDS,
+  DEMO_HEROES_DISABLED,
+  DEMO_HEROES_PREFERENCES,
+  DEMO_HEROES_SNAPSHOT,
+  HeroCard,
+  HeroesPanel,
+  heroCardMode,
+  heroRef,
+  isPlannedMaster,
+  isSelectedForActions,
+  portraitModifierPressed,
+  withSelected,
+  withToggledMaster,
+} from "./heroes";
 export type {
   BannerProps,
   ChatFiltersProps,

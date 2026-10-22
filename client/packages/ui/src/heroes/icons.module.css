@@ -1,0 +1,58 @@
+.heart,
+.energy,
+.pods,
+.kamas,
+.pin {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.heart {
+  fill: var(--c-hp-ring);
+  stroke: var(--c-hp-ring-dark);
+  stroke-width: 1.2;
+}
+
+.energy {
+  fill: var(--c-energy);
+  stroke: var(--c-wood-600);
+  stroke-width: 1;
+}
+
+.bolt {
+  fill: var(--c-white);
+  stroke: none;
+}
+
+.pods {
+  fill: var(--c-wood-500);
+  stroke: var(--c-wood-600);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.kamas {
+  fill: var(--c-accent-gold);
+  stroke: var(--c-wood-600);
+  stroke-width: 1;
+}
+
+.k {
+  fill: none;
+  stroke: var(--c-white);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pin {
+  fill: var(--c-accent-soft);
+  stroke: var(--c-wood-600);
+  stroke-width: 1;
+}
+
+.pinHole {
+  fill: var(--c-parch-50);
+  stroke: none;
+}

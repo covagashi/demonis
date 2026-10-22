@@ -1,0 +1,148 @@
+/*
+ * Panel Héroes (sprint 19, T8): 440×800 anclado a la derecha del lienzo, por encima del mundo y
+ * del banner (`--z-window`). Cabecera de 44 en `--c-wood-750`, pestañas de 36 y cuerpo con scroll
+ * en `--c-parch-250` con relleno 16 (`mode-heros.png`, columna derecha).
+ */
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: var(--z-window);
+  display: flex;
+  flex-direction: column;
+  width: calc(440 * var(--u));
+  height: calc(800 * var(--u));
+  overflow: hidden;
+  background: var(--c-parch-250);
+  box-shadow: var(--shadow-window);
+  color: var(--c-text);
+  font-family: var(--font-ui);
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: calc(44 * var(--u));
+  padding: 0 var(--space-3) 0 var(--space-4);
+  background: var(--c-wood-750);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-inverse);
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  margin-left: auto;
+  padding: 0;
+  border: var(--bw-2) solid var(--c-wood-950);
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow:
+    inset 0 calc(-2 * var(--u)) 0 var(--c-shade-20),
+    inset 0 var(--bw-2) 0 var(--c-light-35);
+  color: var(--c-white);
+  cursor: pointer;
+}
+
+.close:hover {
+  filter: brightness(1.08);
+}
+
+.close svg {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2.2;
+}
+
+.tabs {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Cinco pestañas en 440: más bajas de letra y de relleno que las de una ventana. */
+.tabs > [role="tablist"] {
+  flex: none;
+  height: calc(36 * var(--u));
+  padding: var(--space-1) var(--space-2) 0;
+  background: var(--c-parch-400);
+}
+
+.tabs > [role="tablist"] > [role="tab"] {
+  flex: 1 1 auto;
+  height: 100%;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-xs);
+}
+
+.tabs > [role="tabpanel"] {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: var(--c-parch-250);
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.storeError {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--c-danger-bg);
+  border: var(--bw-1) solid var(--c-danger);
+  border-radius: var(--radius-m);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+}
+
+.notices ol {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.notices li:first-child {
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
+
+.notices li[data-kind="turn-active"] {
+  color: var(--c-accent);
+}
+
+.notices li[data-kind="connection-error"] {
+  color: var(--c-danger);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}

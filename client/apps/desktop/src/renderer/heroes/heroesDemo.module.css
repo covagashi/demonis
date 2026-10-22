@@ -1,0 +1,29 @@
+/* Capa del gancho de capturas: cubre el lienzo y deja pasar los clics salvo en el panel. */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-window);
+  pointer-events: none;
+}
+
+.layer > * {
+  pointer-events: auto;
+}
+
+/*
+ * Rejilla de tarjetas: tres columnas de 408 sobre pergamino, una tarjeta por estado. Fija a la
+ * ventana (no al lienzo) para que la captura pueda ser más alta que 800.
+ */
+.gallery {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, calc(408 * var(--u)));
+  align-content: start;
+  align-items: start;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  overflow: hidden;
+  background: var(--c-parch-200);
+}

@@ -28,3 +28,19 @@ export const Ring = (): ReactElement => (
     <Gauge kind="hp" variant="ring" value={0} max={0} ariaLabel="Vida" />
   </Stage>
 );
+
+/** Barra de 6 con el texto encima (tarjetas del panel Héroes, sprint 19). */
+export const Slim = (): ReactElement => (
+  <Stage width={360}>
+    <Gauge kind="hp" variant="slim" value={1176} max={1176} label="PV" />
+    <Gauge
+      kind="energy"
+      variant="slim"
+      value={7466}
+      max={10000}
+      label="Energía"
+    />
+    <Gauge kind="pods" variant="slim" value={10235} max={11191} label="Pods" />
+    <Gauge kind="pods" variant="slim" value={0} max={0} label="Pods" />
+  </Stage>
+);
