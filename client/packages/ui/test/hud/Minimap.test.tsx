@@ -10,7 +10,7 @@ describe("Minimap", () => {
     const cells = selectMinimap(demoState(), DEMO_LANG, [
       { x: 6, y: -20, kind: "flag" },
     ]);
-    const { container } = render(<Minimap cells={cells} />);
+    const { container } = render(<Minimap sessionId="s1" cells={cells} />);
     expect(container.querySelectorAll("[data-current]")).toHaveLength(1);
     const current = screen.getByTitle("Mapa 4, -19");
     expect(current.getAttribute("data-current")).toBe("true");
@@ -25,7 +25,7 @@ describe("Minimap", () => {
   });
 
   it("Minimap: without map renders an empty grid", () => {
-    const { container } = render(<Minimap cells={null} />);
+    const { container } = render(<Minimap sessionId="s1" cells={null} />);
     expect(container.querySelectorAll("i")).toHaveLength(35);
     expect(container.querySelector("[data-current]")).toBeNull();
   });

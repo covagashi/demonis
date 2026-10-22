@@ -77,4 +77,21 @@ describe("chat reducer", () => {
     // Sin cambios: mismo objeto de estado.
     expect(feed(reduce, s, ["cC+*"])).toBe(s);
   });
+
+  it("chat: cME, M and IC become lines or compass state", () => {
+    const s = feed(reduce, world(), ["cMEfNadie", "cMEx", "M10", "M17"]);
+    expect(s.chat.lines.map((l) => [l.kind, l.parts])).toEqual([
+      ["error", [{ t: "text", v: "Nadie no está conectado" }]],
+      ["error", [{ t: "text", v: "No se pudo enviar el mensaje a " }]],
+      [
+        "info",
+        [{ t: "text", v: "Espera un momento antes de volver a escribir" }],
+      ],
+      ["info", [{ t: "text", v: "Mensaje del servidor (M17)" }]],
+    ]);
+    const c = feed(reduce, s, ["IC12|-3"]);
+    expect(c.chat.compass).toEqual({ x: 12, y: -3 });
+    const cleared = feed(reduce, c, ["IC|"]);
+    expect("compass" in cleared.chat).toBe(false);
+  });
 });

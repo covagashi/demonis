@@ -803,6 +803,23 @@ export interface WorldActorAnim { name: string; loop: boolean; until: number | n
   de 1280×800.
 - Sistema de diseño (sprint 15): tokens en `packages/ui/src/tokens.css`. Las ventanas usan
   `<Window id title onClose>`. Ningún panel define colores o tamaños fuera de los tokens.
+- HUD (sprint 16): los componentes de `packages/ui/src/hud` son presentacionales; reciben datos ya
+  seleccionados y devuelven intenciones por callbacks, y el pegamento con la sesión activa vive en
+  `apps/desktop/src/renderer/hud` (`ActiveHudLeft`, `ActiveBanner`). Todos los que pintan estado de
+  una sesión llevan `sessionId` explícito (`data-session`): `Banner`, `MapInfo`, `Minimap`,
+  `QuickBar`, `ChatPanel`, `ChatInput`, `ChatLog`. Un cambio de sesión remonta el HUD (`key`).
+  - `ChatPanel { sessionId, lines, channels, ownName?, connected?, onSay(SayRequest), onSetChannel(letra, on), onPosition?, onInviteToParty?, itemType?, showTime?, isAdmin?, generalWarned?, onGeneralWarned?, onEscape? }`.
+  - `Banner { sessionId, sheet, hp, apMp, xp, fighting, minimap, menu, quickBar }`; `minimap` y
+    `quickBar` son las props de `Minimap` y `QuickBar` sin `sessionId` (lo pone el banner).
+  - `MapInfo { sessionId, info, fight? }`, `Minimap { sessionId, cells }` (`selectMinimap`),
+    `QuickBar { sessionId, tab, page, slots, onTabChange, onPageChange, onIntent, spellInfo?, itemInfo?, onSpellActivate?, forcePending? }`,
+    `MenuButtons { availablePanels?, onOpenPanel(PanelId) }`, `HeartGauge { hp }` (`selectDisplayedHp`).
+  - Bus del chat por sesión (`hud/Chat/bus.ts`): `chatInsertItem(sessionId, item: ChatItemRef)`
+    pone `[nombre]` en la entrada, `chatPrefill(sessionId, texto)` la rellena (por ejemplo
+    `/w <nombre> `) y `subscribeChatInput(sessionId, listener)` es lo que usa `ChatInput`.
+  - Ajustes locales del chat (`apps/desktop/src/renderer/hud/chatSettings.ts`, clave `settings.chat`
+    del almacén): `generalWarned` y `showTime` (apagado por defecto). La bandera del minimapa
+    (`hud/flagStore.ts`) la ponen los enlaces `[x,y]` del chat y la brújula `IC`; la última gana.
 
 ## Ampliaciones aceptadas (registro)
 
@@ -854,7 +871,10 @@ export interface WorldActorAnim { name: string; loop: boolean; until: number | n
 | 21-oct-2026 | C3 | Kinds `inventory.pods` (`Ow`), `stats.regenStart`/`stats.regenStop` (`ILS`/`ILF`), `spell.list` (`SL`), `spell.moved` (`SM`), `spell.removed` (`SR`), `item.shortcutAdded` (`OrA`), `item.shortcutRemoved` (`OrR`); `stats.full` (`As`) ya existía y ahora lo reduce `game-core`; emisores `out.hud.{moveSpell,removeSpell,setItemShortcut,moveItemShortcut,removeItemShortcut,partyInvite}` | 16 T3 |
 | 21-oct-2026 | C4 | `StatsState` concreto (`xp`, `hp`, `energy`, `ap`, `mp`, `regen`), `FightState.self`, `SpellsState.shortcuts`, `InventoryState.shortcuts`; intenciones `moveSpellShortcut`, `removeSpellShortcut`, `setItemShortcut`, `moveItemShortcut`, `removeItemShortcut`, `partyInvite`; `AVAILABLE_INTENTS`; selectores `selectDisplayedHp`, `selectApMp`, `selectXpProgress`, `selectBannerSheet(state, lang)`, `selectMapInfo`, `selectMinimap`, `selectQuickBar` (`selectors/hud.ts`) y `buildActorMenu` (`selectors/actorMenu.ts`) | 16 T3 |
 | 21-oct-2026 | C3 | Kinds `chat.message` (`cMK`), `chat.error` (`cME`), `chat.server` (`cs`), `chat.channels` (`cC`), `info.message` (`Im`), `info.server` (`M`) e `info.compass` (`IC`); emisores `out.chat.say` y `out.chat.channel` | 16 T1 |
-| 21-oct-2026 | C4 | `ChatState.lines: ChatLine[]` (máximo 500) con `ChatPart` mínimo (`{ t: "text" }`, lo amplía T2), `FightState.spectator?`, intenciones `say { channel, text, items? }` y `setChannel { letter, on }`, `IntentFailure` `channelOff`, `selfWhisper` y `tooLong` | 16 T1 |
+| 21-oct-2026 | C4 | `ChatState.lines: ChatLine[]` (máximo 500), `ChatState.lastSendAt` (último envío por canal, antiflood local de `*`) con `ChatPart` mínimo (`{ t: "text" }`, lo amplía T2), `FightState.spectator?`, intenciones `say { channel, text, items? }` y `setChannel { letter, on }`, `IntentFailure` `channelOff`, `selfWhisper` y `tooLong` | 16 T1 |
+| 22-oct-2026 | C4 | Chat de T2: `selectChatLines(state, lang)` (memoiza cada línea resuelta), `parseChatInput(text, ctx)`, `splitMessage(text, itemsData, lang)` (partes `item`, `pos`, `emote`, `think`), `resolveInfo(entry, lang)`, `sanitizeServerHtml(html)` (`cs` a partes `text` con `color`, `bold`, `italic`, `underline`, nunca HTML) y `linePrefix(channel, sender)`; `ChatPart` completo (`text`, `item { templateId, effects, name, level }`, `pos { x, y }`, `emote`, `think`); `ChatLine.text`, `ChatLine.itemsData` y `ChatLine.info` (datos crudos para re-trocear con el lang) y `ChatItemRef { templateId, name, effects? }` | 16 T2 |
+| 22-oct-2026 | C8 | `ChatPanel`, `ChatInput`, `ChatLog`, `ChatFilters`, `ItemLink`, `Banner`, `MapInfo`, `Minimap`, `QuickBar`, `MenuButtons` y `HeartGauge` con las props de la sección C8 (presentacionales, `sessionId` explícito; pegamento en `apps/desktop`), y el bus `chatInsertItem`, `chatPrefill` y `subscribeChatInput` | 16 T4, T5, T6 |
+| 22-oct-2026 | C4 | Revisión final del 16: `cME` pasa a línea de error con texto en español (`f`, `S`, `e`, `n`), `M1<id>` a línea informativa (`M10` = antiflood) e `IC<x>\|<y>` guarda `ChatState.compass?: { x, y }` (`IC\|` la borra); `reduce` enruta `info.server` e `info.compass`. La brújula alimenta la bandera del minimapa de `apps/desktop` | 16 revisión final |
 
 ## C9. Fixtures
 

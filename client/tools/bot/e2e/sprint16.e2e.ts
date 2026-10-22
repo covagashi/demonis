@@ -48,13 +48,20 @@ let gm: BotSession;
 let other: BotSession;
 let gmName = "";
 let otherName = "";
+/** Marca del log justo después de la entrada de `dctest1` al mundo (golden `hud/enter`). */
+let entryEnd = 0;
 
 /** Líneas de `sessions` desde `since`, sin las de la consola de admin (`BA`/`BAT`). */
-function lines(sessions: readonly BotSession[], since: number): LineEntry[] {
+function lines(
+  sessions: readonly BotSession[],
+  since: number,
+  until = Number.POSITIVE_INFINITY,
+): LineEntry[] {
   const ids = new Set(sessions.map((s) => s.id));
   return harness.log.entries.filter(
     (e): e is LineEntry =>
       e.seq >= since &&
+      e.seq < until &&
       e.kind === "line" &&
       ids.has(e.sessionId) &&
       !(e.dir === "out" && e.line.startsWith("BA")) &&
@@ -68,9 +75,10 @@ function writeGolden(
   sessions: readonly BotSession[],
   since: number,
   extra: readonly LineEntry[] = [],
+  until = Number.POSITIVE_INFINITY,
 ): void {
   if (!RECORD) return;
-  const sel = [...extra, ...lines(sessions, since)];
+  const sel = [...extra, ...lines(sessions, since, until)];
   const t0 = sel[0]?.t ?? 0;
   const text = sel
     .map((e) =>
@@ -119,11 +127,54 @@ const isChat =
         ([k, v]) => (p as unknown as Record<string, unknown>)[k] === v,
       ));
 
+const BREAD_TEMPLATE = 468;
+
+/** Guid del objeto de un `OAKO` (hexadecimal) o de un `OQ` (decimal, SocketManager.java:1506). */
+function guidOf(line: string): number {
+  return line.startsWith("OAKO")
+    ? Number.parseInt(line.slice(4).split("~")[0] ?? "", 16)
+    : Number.parseInt(line.slice(2).split("|")[0] ?? "", 10);
+}
+
+/**
+ * Deja un pan en la posición 1 de la barra de objetos de `dctest1` (se guarda en la BD) para que la
+ * entrada al mundo del golden `hud/enter` traiga un `OrA`. Usa un arnés aparte que se cierra antes
+ * de la entrada que se graba.
+ */
+async function seedItemShortcut(): Promise<void> {
+  const seed = createBotHarness();
+  const s = createBotSession(seed, "h1");
+  try {
+    await enterWorld(s, { account: "dctest1", character: "Dcuno" });
+    const name = s.state.character?.name ?? "Dcuno";
+    const mark = seed.log.mark();
+    await admin(s, `ITEM ${BREAD_TEMPLATE} 1 ${name}`, { quietMs: 300 });
+    const line = await waitForLine(seed.log, s.id, /^(OAKO|OQ)/, {
+      since: mark,
+      timeoutMs: 5_000,
+    });
+    expect(
+      s.do({ type: "setItemShortcut", position: 1, guid: guidOf(line) }).ok,
+    ).toBe(true);
+    await waitForLine(seed.log, s.id, /^OrA1;/, {
+      since: mark,
+      timeoutMs: 5_000,
+    });
+  } finally {
+    s.do({ type: "disconnect" });
+    await seed.close();
+  }
+}
+
 beforeAll(async () => {
+  await seedItemShortcut();
   harness = createBotHarness();
   gm = createBotSession(harness, "h1");
   other = createBotSession(harness, "h2");
   await enterWorld(gm, { account: "dctest1", character: "Dcuno" });
+  // Las últimas líneas de la entrada (`ILS`, `Ow`...) pueden llegar justo después de `GDK`.
+  await pause(600);
+  entryEnd = harness.log.mark();
   await enterWorld(other, { account: "dctest2", character: "Dcdos" });
   gmName = gm.state.character?.name ?? "Dcuno";
   otherName = other.state.character?.name ?? "Dcdos";
@@ -371,7 +422,81 @@ describe("sprint16 chat goldens", () => {
   });
 });
 
-describe("sprint16 chat between two characters", () => {
+/** Espera una línea de entrada de `gm` que cumpla `re` desde `since`. */
+function waitIn(re: RegExp, since: number): Promise<string> {
+  return waitForLine(harness.log, gm.id, re, { since, timeoutMs: 5_000 });
+}
+
+describe("sprint16 hud goldens", () => {
+  it("sprint16: entering the world sends As, SL, OrA, Ow and ILS", () => {
+    const entry = lines([gm], 0, entryEnd).filter((e) => e.dir === "in");
+    const prefixes = new Set(entry.map((e) => /^[A-Za-z]+/.exec(e.line)?.[0]));
+    for (const wanted of ["As", "SL", "OrA", "Ow", "ILS"]) {
+      expect(prefixes.has(wanted), wanted).toBe(true);
+    }
+    writeGolden("hud/enter.jsonl", [gm], 0, [], entryEnd);
+  });
+
+  it("sprint16: a spell shortcut is set, moved to page 2 and removed", async () => {
+    const spellId = [...gm.state.spells.byId.keys()][0];
+    expect(spellId).toBeDefined();
+    const mark = harness.log.mark();
+    expect(
+      gm.do({ type: "moveSpellShortcut", spellId: spellId ?? 0, position: 4 })
+        .ok,
+    ).toBe(true);
+    await waitIn(/^SM/, mark);
+    await pause(300);
+    expect(
+      gm.do({ type: "moveSpellShortcut", spellId: spellId ?? 0, position: 21 })
+        .ok,
+    ).toBe(true);
+    await pause(500);
+    expect(gm.state.spells.shortcuts.get(21)).toBe(spellId);
+    expect(gm.do({ type: "removeSpellShortcut", position: 21 }).ok).toBe(true);
+    await waitIn(/^SR21/, mark);
+    await pause(300);
+    expect(gm.state.spells.shortcuts.has(21)).toBe(false);
+    writeGolden("hud/spells.jsonl", [gm], mark);
+  });
+
+  it("sprint16: an item shortcut is set, moved and removed", async () => {
+    const stock = harness.log.mark();
+    await admin(gm, `ITEM ${BREAD_TEMPLATE} 1 ${gmName}`, { quietMs: 300 });
+    // El inventario aún no se guarda en el estado (sprint 21): el guid sale de `OAKO`/`OQ`.
+    const guid = guidOf(await waitIn(/^(OAKO|OQ)/, stock));
+    expect(guid).toBeGreaterThan(0);
+    const mark = harness.log.mark();
+    expect(gm.do({ type: "setItemShortcut", position: 1, guid }).ok).toBe(true);
+    await waitIn(/^OrA1;/, mark);
+    expect(gm.do({ type: "moveItemShortcut", from: 1, to: 22 }).ok).toBe(true);
+    await waitIn(/^OrA22;/, mark);
+    expect(gm.do({ type: "removeItemShortcut", position: 22 }).ok).toBe(true);
+    await waitIn(/^OrR22/, mark);
+    await pause(300);
+    expect(gm.state.inventory.shortcuts.size).toBe(0);
+    writeGolden("hud/items.jsonl", [gm], mark);
+  });
+
+  it("sprint16: sitting down and moving change the regeneration rate", async () => {
+    // `eU1` (GameClient.java:6089-6118) sienta y `Player.setSitted` manda `ILS250`
+    // (Player.java:1816-1826); un segundo `eU1` no levanta (el `||` de la línea 6099 lo vuelve a
+    // sentar, docs/server-issues.md): de pie se vuelve moviéndose (`GameClient.java:6694`), `ILS500`.
+    const mark = harness.log.mark();
+    harness.transport.send(gm.id, "eU1");
+    await waitIn(/^ILS250/, mark);
+    await pause(300);
+    expect(gm.state.stats?.regen?.msPerHp).toBe(250);
+    const moved = gm.do({ type: "moveTo", cell: 428 });
+    expect(moved, JSON.stringify(moved)).toMatchObject({ ok: true });
+    await waitIn(/^ILS500/, mark);
+    await pause(1500);
+    expect(gm.state.stats?.regen?.msPerHp).toBe(500);
+    writeGolden("hud/sit.jsonl", [gm], mark);
+  });
+});
+
+describe("sprint16 chat between two accounts", () => {
   it("sprint16: general message reaches the other and a linked item travels by whisper", async () => {
     await pause(700);
     // Un pan de Amakna en el inventario de quien habla (`ITEM <plantilla> <cantidad> <nombre>`).

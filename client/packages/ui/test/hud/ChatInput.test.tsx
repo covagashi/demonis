@@ -148,4 +148,17 @@ describe("ChatInput", () => {
     act(() => chatInsertItem("s2", { templateId: 1, name: "A", effects: "" }));
     expect(input.value).toBe("");
   });
+
+  it("ChatInput: escape on the channel button closes the menu and stops there", () => {
+    const outer = vi.fn();
+    document.addEventListener("keydown", outer);
+    render(<ChatInput sessionId="s1" onSay={vi.fn()} onLocalError={vi.fn()} />);
+    const button = screen.getByLabelText("Canal de la entrada");
+    fireEvent.click(button);
+    expect(screen.queryByRole("menu")).not.toBeNull();
+    fireEvent.keyDown(button, { key: "Escape" });
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(outer).not.toHaveBeenCalled();
+    document.removeEventListener("keydown", outer);
+  });
 });

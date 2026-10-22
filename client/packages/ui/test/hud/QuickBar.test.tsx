@@ -31,6 +31,7 @@ function renderBar(
 ) {
   const onIntent = vi.fn(() => ({ ok: true as const }));
   const props: QuickBarProps = {
+    sessionId: state.sessionId,
     tab,
     page: 1,
     slots: selectQuickBar(state, tab, 1),
@@ -158,6 +159,7 @@ describe("QuickBar", () => {
     view.unmount();
     const page2 = render(
       <QuickBar
+        sessionId="s1"
         tab="items"
         page={2}
         slots={selectQuickBar(demoState(), "items", 2)}
@@ -262,6 +264,7 @@ describe("QuickBar", () => {
   it("QuickBar: spells page 2 enables positions 21 to 31 only", () => {
     const view = render(
       <QuickBar
+        sessionId="s1"
         tab="spells"
         page={2}
         slots={selectQuickBar(demoState(), "spells", 2)}

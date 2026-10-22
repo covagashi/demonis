@@ -78,3 +78,7 @@ que usan `split("\\|", 2)` sí los reenvían (`chat/items.jsonl`). El sprint 16 
 
 Además, el servidor exige nivel 6 para `:` y `?` (`02-game/src/common/SocketManager.java:1313`, igual en el
 Kotlin, `SocketManager.kt:1336`) y solo entrega `^` a jugadores de Incarnam (área 45).
+
+## `eU1` no levanta al personaje sentado (sprint 16, revisión final, 22-oct-2026)
+
+`useEmote` (`02-game/src/game/GameClient.java:6099`) escribe `if (emote != 1 || emote != 19 && this.player.isSitted()) setSitted(false)`: con `emote == 1` y el personaje sentado la condición es verdadera, así que lo levanta (`ILS500`) y la línea 6106 (`setSitted(!isSitted())`) lo vuelve a sentar (`ILS250`). Un segundo `eU1` no levanta; de pie se vuelve moviéndose (`GameClient.java:6694`, `GA001` → `ILS500`). Captura: `fixtures/golden/hud/sit.jsonl` (sentar y mover). El cliente (sprint 23, emotes) debe levantar al personaje moviéndolo. Posible arreglo en el servidor: `&&` en lugar de `||`. No se toca el servidor sin permiso.

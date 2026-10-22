@@ -15,7 +15,7 @@ import {
   type SessionState,
 } from "@dc/game-core";
 import { chatPrefill, type MenuEntry, useContextMenu } from "@dc/ui";
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 /** Entrada de `@dc/ui` para un `MenuItem` de `game-core`. */
 export function toMenuEntry(
@@ -47,16 +47,25 @@ export interface ActorMenuDeps {
 /**
  * Devuelve `open(actorId, x, y)` con `x` e `y` en px de ventana (`clientX`, `clientY`). No abre
  * nada si el actor ya no está o su tipo no tiene menú (jugadores, PNJ y grupos de monstruos sí).
+ * El menú se cierra al cambiar `scope` (mapa y sesión activos, como el `WorldPopupMenu`), y una
+ * entrada elegida después de que la sesión activa cambiara no hace nada: `run` resuelve la sesión
+ * activa al hacer clic, no la de apertura.
  */
 export function useActorMenu(
   deps: ActorMenuDeps,
+  scope: string,
 ): (actorId: number, x: number, y: number) => boolean {
   const menu = useContextMenu();
   const live = useRef(deps);
   live.current = deps;
+  const { close } = menu;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `scope` es el disparador
+  useEffect(() => {
+    close();
+  }, [scope, close]);
   return useCallback(
     (actorId, x, y) => {
-      const { getState, getLang, run } = live.current;
+      const { getState, getLang } = live.current;
       const state = getState();
       const actor = state?.actors.get(actorId);
       if (state === null || actor === undefined) return false;
@@ -67,6 +76,11 @@ export function useActorMenu(
         inFight: state.fight != null,
       });
       if (items.length === 0) return false;
+      const openedIn = state.sessionId;
+      const run = (intent: Intent): IntentResult =>
+        live.current.getState()?.sessionId === openedIn
+          ? live.current.run(intent)
+          : { ok: false, reason: "phase" };
       menu.openAt(
         x,
         y,

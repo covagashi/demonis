@@ -205,6 +205,36 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: (m) => out.demonis.attackGroup(Number(g(m, 1))),
     sample: "YAM|-3",
   },
+  {
+    name: "out.hud.moveSpell",
+    match: /^SM(-?\d+)\|(-?\d+)$/,
+    build: (m) => out.hud.moveSpell(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "SM141|4",
+  },
+  {
+    name: "out.hud.removeSpell",
+    match: /^SR(-?\d+)$/,
+    build: (m) => out.hud.removeSpell(Number(g(m, 1))),
+    sample: "SR21",
+  },
+  {
+    name: "out.hud.setItemShortcut",
+    match: /^OrA(-?\d+);(-?\d+)$/,
+    build: (m) => out.hud.setItemShortcut(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "OrA1;517694",
+  },
+  {
+    name: "out.hud.moveItemShortcut",
+    match: /^OrM(-?\d+);(-?\d+)$/,
+    build: (m) => out.hud.moveItemShortcut(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "OrM1;22",
+  },
+  {
+    name: "out.hud.removeItemShortcut",
+    match: /^OrR(-?\d+)$/,
+    build: (m) => out.hud.removeItemShortcut(Number(g(m, 1))),
+    sample: "OrR22",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */

@@ -34,11 +34,14 @@ export function ActiveWorld({
   const send = useActiveSessionDo();
   const live = useRef(state);
   live.current = state;
-  const openActorMenu = useActorMenu({
-    getState: () => live.current,
-    getLang: () => lang,
-    run: send,
-  });
+  const openActorMenu = useActorMenu(
+    {
+      getState: () => live.current,
+      getLang: () => lang,
+      run: send,
+    },
+    `${state?.sessionId ?? ""}:${state?.map?.id ?? ""}`,
+  );
   return (
     <WorldHost
       state={state}

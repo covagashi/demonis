@@ -6,6 +6,8 @@ import { t } from "../../i18n";
 import styles from "./Minimap.module.css";
 
 export interface MinimapProps {
+  /** Sesión a la que pertenece (se refleja en `data-session`). */
+  sessionId: string;
   /** Resultado de `selectMinimap`; `null` sin mapa conocido (rejilla vacía). */
   cells: readonly MinimapCell[] | null;
   className?: string;
@@ -28,13 +30,18 @@ function describe(cell: MinimapCell): string {
  * Minimapa básico del banner (sprint 16, T4): rejilla de 7 por 5 casillas, la actual en naranja,
  * marcadores como punto (héroes) o bandera, y las coordenadas en una pastilla abajo a la derecha.
  */
-export function Minimap({ cells, className }: MinimapProps): ReactElement {
+export function Minimap({
+  sessionId,
+  cells,
+  className,
+}: MinimapProps): ReactElement {
   const current = cells?.find((c) => c.current);
   return (
     // biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario
     <div
       className={[styles.minimap, className].filter(Boolean).join(" ")}
       role="group"
+      data-session={sessionId}
       aria-label={t("hud.minimap")}
     >
       <div className={styles.grid}>

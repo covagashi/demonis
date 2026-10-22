@@ -27,23 +27,43 @@ import {
   useActiveSessionDo,
   useWindowManager,
 } from "@dc/ui";
-import { type ReactElement, useCallback, useEffect, useState } from "react";
+import {
+  type ReactElement,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
+import { setChatSettings, useChatSettings } from "./chatSettings";
 import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellName } from "./langLookup";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
-/** Mientras el personaje regenera vida, el corazón se repinta cada segundo. */
-function useTick(active: boolean, now: () => number): number {
+/**
+ * Mientras el personaje regenera vida, el corazón se repinta cada `min(1000, msPerHp)` ms (con
+ * `ILS250` sentado, cuatro veces por segundo) y al activarse la regeneración. `msPerHp` es `null`
+ * si no regenera.
+ */
+export function useTick(msPerHp: number | null, now: () => number): number {
   const [tick, setTick] = useState(() => now());
+  const active = msPerHp !== null && msPerHp > 0;
+  const period = active ? Math.min(1000, msPerHp) : 0;
   useEffect(() => {
     if (!active) return;
-    const timer = setInterval(() => setTick(now()), 1000);
+    setTick(now());
+    const timer = setInterval(() => setTick(now()), period);
     return () => clearInterval(timer);
-  }, [active, now]);
+  }, [active, period, now]);
   return active ? tick : now();
 }
+
+interface BarView {
+  tab: QuickBarTab;
+  page: 1 | 2;
+}
+const DEFAULT_BAR: BarView = { tab: "spells", page: 1 };
 
 /**
  * `Esc` en el orden del sprint: primero el menú contextual (lo cierra él mismo), después la ventana
@@ -77,6 +97,7 @@ export function ActiveHudLeft({
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
+  const { generalWarned, showTime } = useChatSettings();
   useHudEscape();
   // `selectChatLines` memoiza cada línea resuelta: solo se rehace la lista.
   const lines = state === null ? [] : selectChatLines(state, lang);
@@ -97,6 +118,7 @@ export function ActiveHudLeft({
     <>
       <div data-hud="map-info" style={{ pointerEvents: "none" }}>
         <MapInfo
+          sessionId={state.sessionId}
           info={info}
           {...(state.fight == null ? {} : { fight: "wait" as const })}
         />
@@ -111,6 +133,10 @@ export function ActiveHudLeft({
             ? {}
             : { ownName: state.character.name })}
           connected={state.phase === "world"}
+          isAdmin={state.chat.channels.includes("@")}
+          showTime={showTime}
+          generalWarned={generalWarned}
+          onGeneralWarned={() => setChatSettings({ generalWarned: true })}
           onSay={(request) => send({ type: "say", ...request })}
           onSetChannel={(letter, on) =>
             void send({ type: "setChannel", letter, on })
@@ -135,11 +161,30 @@ export function ActiveBanner({
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
-  const [tab, setTab] = useState<QuickBarTab>("spells");
-  const [page, setPage] = useState<1 | 2>(1);
+  // Pestaña y página de la barra por sesión: cambiar de héroe no arrastra la vista del anterior.
+  const [bars, setBars] = useState<Readonly<Record<string, BarView>>>({});
   const sessionId = state?.sessionId ?? "none";
+  const { tab, page } = bars[sessionId] ?? DEFAULT_BAR;
+  const patchBar = useCallback(
+    (patch: Partial<BarView>) =>
+      setBars((prev) => ({
+        ...prev,
+        [sessionId]: { ...(prev[sessionId] ?? DEFAULT_BAR), ...patch },
+      })),
+    [sessionId],
+  );
   const flag = useMapFlag(sessionId);
-  const clock = useTick(state?.stats?.regen != null, now);
+  const clock = useTick(state?.stats?.regen?.msPerHp ?? null, now);
+
+  // La brújula del servidor (`IC`) comparte la bandera del minimapa con los enlaces del chat: la
+  // última en llegar gana. Solo reacciona a cambios, no al montar sin brújula.
+  const compass = state?.chat.compass;
+  const lastCompass = useRef(compass);
+  useEffect(() => {
+    if (lastCompass.current === compass) return;
+    lastCompass.current = compass;
+    if (sessionId !== "none") setMapFlag(sessionId, compass ?? null);
+  }, [compass, sessionId]);
 
   const spellInfo = useCallback<NonNullable<QuickBarProps["spellInfo"]>>(
     (spellId) => {
@@ -171,6 +216,7 @@ export function ActiveBanner({
   );
   return (
     <Banner
+      key={state.sessionId}
       sessionId={state.sessionId}
       sheet={selectBannerSheet(state, lang)}
       hp={selectDisplayedHp(state, clock)}
@@ -191,8 +237,8 @@ export function ActiveBanner({
         tab,
         page,
         slots: selectQuickBar(state, tab, page),
-        onTabChange: setTab,
-        onPageChange: setPage,
+        onTabChange: (next) => patchBar({ tab: next }),
+        onPageChange: (next) => patchBar({ page: next }),
         onIntent: send,
         spellInfo,
         itemInfo,

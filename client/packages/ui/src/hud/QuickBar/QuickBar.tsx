@@ -52,6 +52,8 @@ export type QuickBarIntent = Extract<
 >;
 
 export interface QuickBarProps {
+  /** Sesión a la que pertenece (se refleja en `data-session`). */
+  sessionId: string;
   tab: QuickBarTab;
   page: 1 | 2;
   /** Resultado de `selectQuickBar(state, tab, page)`: 20 huecos. */
@@ -109,6 +111,7 @@ function SlotIcon({
  * «Hechizos» y «Objetos», arrastrar y soltar con estado pendiente que revierte a los 3 s.
  */
 export function QuickBar({
+  sessionId,
   tab,
   page,
   slots,
@@ -352,6 +355,7 @@ export function QuickBar({
       ref={barRef}
       className={[styles.bar, className].filter(Boolean).join(" ")}
       role="group"
+      data-session={sessionId}
       aria-label={t("hud.quickBar")}
     >
       <div className={styles.pages}>

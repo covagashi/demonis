@@ -144,16 +144,26 @@ export function ChatInput({
       cursor.current = after;
       setValue(after === -1 ? draft.current : (history.current[after] ?? ""));
     } else if (event.key === "Escape") {
-      if (menuOpen) setMenuOpen(false);
-      else {
-        inputRef.current?.blur();
-        onEscape?.();
-      }
+      // Con el menú de canales abierto, el `Esc` sube al contenedor, que lo cierra.
+      if (menuOpen) return;
+      inputRef.current?.blur();
+      onEscape?.();
     }
   };
 
+  // `Esc` con el menú de canales abierto, esté el foco en el botón, en un canal o en el campo: lo
+  // cierra él solo (sin que una ventana abierta lo reciba antes).
+  const onBarKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+    if (event.key !== "Escape" || !menuOpen) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setMenuOpen(false);
+    inputRef.current?.focus();
+  };
+
   return (
-    <div className={styles.bar}>
+    // biome-ignore lint/a11y/noStaticElementInteractions: solo recoge el `Esc` de sus hijos interactivos
+    <div className={styles.bar} onKeyDown={onBarKeyDown}>
       <button
         type="button"
         className={styles.channel}

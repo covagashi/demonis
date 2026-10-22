@@ -1,6 +1,6 @@
 /**
  * Reducer del chat (sprint 16, T1): `cMK`, `cME`, `cs` y `cC`. Puro: no lee reloj ni muta.
- * `Im` genera líneas con la entrada guardada; `M` e `IC` no pasan por aquí (T4). El reducer no
+ * `Im` genera líneas con la entrada guardada; `M` es una línea informativa e `IC` guarda la brújula. El reducer no
  * tiene el lang: las partes que guarda son provisionales y `selectChatLines` (`model.ts`) las
  * rehace con él.
  */
@@ -23,6 +23,31 @@ const INFO_KINDS = [
   "pvp",
   "guild",
 ] as const satisfies readonly ChatLineKind[];
+
+/** Texto de un `cME<código><nombre>` (`Chat.as:199-215`). */
+function chatErrorText(code: string, name: string): string {
+  switch (code) {
+    case "f":
+      return `${name} no está conectado`;
+    case "S":
+      return "Sintaxis incorrecta: /w <nombre> <mensaje>";
+    case "e":
+      return `${name} no está conectado, pero se intenta enviar el mensaje externo`;
+    case "n":
+      return `${name} no está conectado y el mensaje externo no se pudo entregar`;
+    default:
+      return `No se pudo enviar el mensaje a ${name}`;
+  }
+}
+
+/** Mensajes `M1<id>` conocidos; `M10` es el antiflood del general (500 ms). */
+const SERVER_MESSAGES: Readonly<Record<string, string>> = {
+  "10": "Espera un momento antes de volver a escribir",
+};
+
+function genericServerText(head: string): string {
+  return `Mensaje del servidor (M${head})`;
+}
 
 /** Añade `line` (sin `id`) con el siguiente id y respeta el tope. */
 function push(chat: ChatState, line: Omit<ChatLine, "id">): ChatState {
@@ -93,7 +118,7 @@ export function reduceChat(
       };
     }
     case "chat.error":
-      // Texto provisional (el nombre) hasta que T2 lo resuelva con el lang; ver docs/backlog.md.
+      // Chat.as:199-215. Los textos son los del lang (`USER_NOT_CONNECTED`, etc.) en español.
       return {
         ...state,
         chat: push(state.chat, {
@@ -101,7 +126,7 @@ export function reduceChat(
           channel: "",
           kind: "error",
           senderName: packet.name,
-          parts: [{ t: "text", v: packet.name }],
+          parts: [{ t: "text", v: chatErrorText(packet.code, packet.name) }],
         }),
       };
     case "chat.server":
@@ -135,6 +160,32 @@ export function reduceChat(
       );
       if (channels === state.chat.channels) return state;
       return { ...state, chat: { ...state.chat, channels } };
+    }
+    case "info.server": {
+      // `M1<id>` (SocketManager.java:2672) y `M145|<texto>` (:2212): texto libre tras la barra.
+      const bar = packet.raw.indexOf("|");
+      const head = bar === -1 ? packet.raw : packet.raw.slice(0, bar);
+      const free = bar === -1 ? "" : packet.raw.slice(bar + 1);
+      const text =
+        free !== "" ? free : (SERVER_MESSAGES[head] ?? genericServerText(head));
+      return {
+        ...state,
+        chat: push(state.chat, {
+          at: now,
+          channel: "",
+          kind: "info",
+          parts: [{ t: "text", v: text }],
+        }),
+      };
+    }
+    case "info.compass": {
+      // SocketManager.java:2379-2396: `IC<x>|<y>` pone la brújula y `IC|` la quita.
+      if ("clear" in packet) {
+        const { compass: _gone, ...chat } = state.chat;
+        return { ...state, chat };
+      }
+      const compass = { x: packet.x, y: packet.y };
+      return { ...state, chat: { ...state.chat, compass } };
     }
     default:
       return state;

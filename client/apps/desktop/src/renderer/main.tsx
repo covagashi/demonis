@@ -6,6 +6,7 @@ import { createSession, systemClock } from "@dc/game-core";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
+import { hydrateChatSettings } from "./hud/chatSettings";
 import { createElectronTransport } from "./net/electronTransport";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import {
@@ -54,6 +55,8 @@ async function start(): Promise<void> {
     assetsBaseUrl,
     store: window.dc?.store,
   });
+
+  void hydrateChatSettings(window.dc?.store);
 
   const showPerf = import.meta.env.DEV || boot.perf;
   createRoot(root).render(

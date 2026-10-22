@@ -21,3 +21,7 @@ Generado por `oracle-proxy index`. Origen de cada captura: T5 del sprint 01.
 | `chat/whisper.jsonl` | `cMK` |
 | `info/cs.jsonl` | `BN` `cs` |
 | `info/im.jsonl` | `Im` |
+| `hud/enter.jsonl` | `As` `ASK` `GDM` `ILS` `Im` `OrA` `Ow` `SL` `cC` `cs` y el resto de la entrada |
+| `hud/items.jsonl` | `OrA` `OrM` `OrR` |
+| `hud/sit.jsonl` | `BN` `GA` `ILS` `eU` `eUK` |
+| `hud/spells.jsonl` | `SL` `SM` `SR` |

@@ -101,6 +101,8 @@ export function reduce(
     case "chat.server":
     case "chat.channels":
     case "info.message":
+    case "info.server":
+    case "info.compass":
       return reduceChat(state, packet, now);
     case "basic.noop":
       return reduceNoop(state);

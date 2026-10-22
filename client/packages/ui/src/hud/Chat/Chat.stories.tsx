@@ -68,7 +68,7 @@ function Demo({
     <HudFrame
       world={
         <>
-          <MapInfo info={selectMapInfo(state, DEMO_LANG)} />
+          <MapInfo sessionId="demo" info={selectMapInfo(state, DEMO_LANG)} />
           <ChatPanel
             sessionId={state.sessionId}
             lines={demoSelectedLines(state)}

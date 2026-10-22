@@ -238,6 +238,8 @@ export interface ChatState {
   channels: string;
   /** Último envío por canal, en ms del reloj de la sesión (antiflood local de `*`). */
   lastSendAt: Readonly<Record<string, number>>;
+  /** Brújula del servidor (`IC<x>|<y>`); ausente tras `IC|`. Alimenta la bandera del minimapa. */
+  compass?: { x: number; y: number };
 }
 /** Intercambio; lo detalla el sprint 20. */
 export type ExchangeState = Readonly<Record<string, unknown>>;

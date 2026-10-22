@@ -48,6 +48,7 @@ function Demo({
     <HudFrame
       world={
         <MapInfo
+          sessionId={state.sessionId}
           info={selectMapInfo(state, DEMO_LANG)}
           {...(fighting ? { fight: "turn" as const } : {})}
         />

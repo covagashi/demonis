@@ -302,7 +302,6 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 ## Sprint 16, T1 (chat: protocolo y estado)
 
 - **Filtros del chat sin oráculo.** La tabla «grupo de filtro a letras de `cC`» queda la del sprint (inferida) porque el cliente Flash no estaba disponible: no hay `fixtures/golden/chat/filters.jsonl`. Confirmarla con el oráculo (pasos 1 y 2 de T1) antes de que T4 mande `cC` desde las casillas.
-- **Textos de `cME`, `M` e `IC`.** El reducer del chat no los convierte en líneas: `cME` guarda solo el nombre como texto provisional y `M` e `IC` se dejan fuera hasta que T4 los resuelva con el lang.
 - **`Im` en francés.** T2 ya genera las líneas `Im` (`resolveInfo`, con `selectChatLines(state, lang)`), pero muchas claves `INFOS_`/`ERROR_` del lang `es` están en francés hasta que haya traducción (no traducir a mano).
 - **`cMK` general sin datos de objetos.** El servidor descarta `datosObjetos` en `*` (ver `docs/server-issues.md`); el e2e del sprint 16 (T6) debe enlazar el objeto por privado.
 - **Partes con lang (T2).** El reducer no tiene el lang: guarda `text`, `itemsData` e `info` crudos en la línea y unas `parts` provisionales (sin nombre de objeto ni texto `Im` real). La vista debe usar `selectChatLines(state, lang)`, nunca `line.parts` directamente. `cs` conserva `<b>`, `<i>` y `<u>` como `bold`/`italic`/`underline` de la parte `text`.

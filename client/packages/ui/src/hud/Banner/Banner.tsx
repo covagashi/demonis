@@ -24,9 +24,9 @@ export interface BannerProps {
   /** Experiencia del bloque 0 de `As` (para el tooltip) y `selectXpProgress` en [0, 1]. */
   xp: { current: number; max: number; progress: number } | null;
   fighting: boolean;
-  minimap: MinimapProps;
+  minimap: Omit<MinimapProps, "sessionId">;
   menu: MenuButtonsProps;
-  quickBar: QuickBarProps;
+  quickBar: Omit<QuickBarProps, "sessionId">;
 }
 
 /** Barra de ficha: etiqueta, barra opcional y cifra, cada fila con su tooltip. */
@@ -136,7 +136,7 @@ export function Banner({
         </div>
       </Tooltip>
       <div className={styles.minimapSlot}>
-        <Minimap {...minimap} />
+        <Minimap sessionId={sessionId} {...minimap} />
       </div>
       <div className={styles.heartSlot}>
         <HeartGauge hp={hp} />
@@ -227,7 +227,7 @@ export function Banner({
         </div>
       )}
       <MenuButtons {...menu} />
-      <QuickBar {...quickBar} />
+      <QuickBar sessionId={sessionId} {...quickBar} />
     </section>
   );
 }
