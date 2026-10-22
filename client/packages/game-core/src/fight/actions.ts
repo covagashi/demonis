@@ -92,6 +92,15 @@ function applyMove(
   let next = moved.state;
   if (actor !== undefined) {
     next = patchFighter(next, actorId, { cell: actor.cell, dir: actor.dir });
+    // El servidor mueve al llevado con el porteador sin `GA` (`Fight.java:3807-3812`) y rompe
+    // el vínculo si se mueve el llevado (`Fight.java:3762-3774`).
+    const self = next.fight?.fighters.get(actorId);
+    if (self?.carriedBy != null) {
+      next = patchFighter(next, actorId, { carriedBy: null });
+    }
+    for (const f of next.fight?.fighters.values() ?? []) {
+      if (f.carriedBy === actorId) next = placeFighter(next, f.id, actor.cell);
+    }
   }
   // F2: solo el movimiento del jugado, una vez por `gaId`.
   if (
@@ -161,7 +170,10 @@ function applySummon(
 ): SessionState {
   const list: PacketOf<"actor.list"> = { kind: "actor.list", entries: [entry] };
   const next = syncFightersFromActorList(reduceActorList(state, list), list);
-  if (entry.op === "remove" || actorId === null) return next;
+  // La resurrección (`Effect.java:2509-2513`) trae como actor al propio resucitado.
+  if (entry.op === "remove" || actorId === null || actorId === entry.actor.id) {
+    return next;
+  }
   return patchFighter(next, entry.actor.id, { summonedBy: actorId });
 }
 
@@ -333,6 +345,23 @@ export function applyFightAction(
         parseServer(action.line, { ...DEFAULT_PARSE_CONTEXT, fighting: true }),
         now,
       );
+      break;
+    case "tackle":
+      // Placaje fallido: el servidor manda `GA;104`, `129` y `102` sin `GA;1` ni `GA;0`
+      // (`Fight.java:3693-3708`); el movimiento propio no se queda en `transmitting`.
+      if (
+        actorId !== null &&
+        actorId === selectPlayedId(state) &&
+        state.pending.move.status === "transmitting"
+      ) {
+        next = {
+          ...state,
+          pending: {
+            ...state.pending,
+            move: { ...state.pending.move, status: "idle" },
+          },
+        };
+      }
       break;
     case "reject":
       // Como en el sprint 14: solo cuenta mientras se transmite (puede ser de un esclavo).

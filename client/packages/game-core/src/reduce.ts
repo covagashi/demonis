@@ -68,11 +68,10 @@ export function reduce(
       return reduceCharacter(state, packet);
     case "account.restrictions":
       return reduceRestrictions(state, packet);
-    case "map.data":
-      return clearActorsOnNewMap(
-        clearEndedFight(state),
-        reduceMapData(clearEndedFight(state), packet),
-      );
+    case "map.data": {
+      const cleared = clearEndedFight(state);
+      return clearActorsOnNewMap(cleared, reduceMapData(cleared, packet));
+    }
     case "map.dataFull":
       return reduceMapDataFull(state, packet);
     case "map.objectFrames":

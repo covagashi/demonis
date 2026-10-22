@@ -7,8 +7,8 @@
  * Sprint 17 (`docs/fight.md` sección 7): en pelea también envía el `Gt` diferido (tras los acuses
  * propios y el `GA;102 -0` del lanzamiento, o a los 1500 ms), cierra el lanzamiento abierto y
  * envía `GC1` tras `GE` o `GV` cuando no quedan acuses. Los envíos inmediatos se hacen dentro de
- * `sync`, una vez por cambio de estado (el evento local que aplican cambia el estado y vuelve a
- * llamar a `sync`).
+ * `sync`, una vez por cambio de estado (`sync` no se vuelve a llamar por sí mismo: el que aplica el
+ * evento local es quien notifica el cambio y, en `createSession`, `notify()` vuelve a llamar a `sync`).
  *
  * `createSession` lo engancha en `notify()`: tras cada cambio de estado llama a `sync(state)`,
  * que programa un temporizador por acuse nuevo y cancela los de los acuses que desaparecen.
@@ -90,6 +90,7 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
     if (
       pf.passQueued &&
       idle &&
+      state.pending.move.status === "idle" &&
       pf.castOpenSince === null &&
       selectIsMyTurn(state)
     ) {

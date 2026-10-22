@@ -108,7 +108,7 @@ export function fightPlaceIntent(
   return ok(state, out.fight.place(intent.cell));
 }
 
-/** Aliado vivo distinto del jugado, o `null`. */
+/** Luchador del mismo equipo que el jugado (puede ser él mismo), o `null`. */
 function allyOf(state: SessionState, id: number) {
   const me = selectPlayedFighter(state);
   const other = state.fight?.fighters.get(id);
@@ -128,7 +128,13 @@ export function fightSwapIntent(
   if (selectPlayedFighter(state)?.ready === true || other?.ready === true) {
     return refuse(state, "ready");
   }
-  if (allyOf(state, intent.fighterId) === null) return refuse(state, "notAlly");
+  // Intercambiar con uno mismo no tiene sentido: se trata como no aliado.
+  if (
+    intent.fighterId === selectPlayedFighter(state)?.id ||
+    allyOf(state, intent.fighterId) === null
+  ) {
+    return refuse(state, "notAlly");
+  }
   return ok(state, out.fight.swap(intent.fighterId));
 }
 
@@ -215,9 +221,12 @@ export function weaponAttackIntent(
   const fight = gate(state, [intent.cell], "active");
   if (isOutcome(fight)) return fight;
   if (!selectIsMyTurn(state)) return refuse(state, "notMyTurn");
+  // Solo el movimiento abre `curAction` en el servidor (`Fight.java:3687, 3805`) y `gameTryCac`
+  // sale si no está vacía (`GameClient.java:6927`): `transmitting` también cuenta como ocupado.
   if (
     state.pending.fight.castOpenSince !== null ||
-    state.pending.acks.length > 0
+    state.pending.acks.length > 0 ||
+    state.pending.move.status !== "idle"
   ) {
     return refuse(state, "busy");
   }
@@ -239,7 +248,12 @@ export function passTurnIntent(
   const { castOpenSince } = state.pending.fight;
   const castOpen =
     castOpenSince !== null && now - castOpenSince < FIGHT_CAST_CLOSE_MS;
-  if (state.pending.acks.length > 0 || castOpen) {
+  // `playerPass` ignora el `Gt` sin responder con `curAction` abierta (`Fight.java:2542-2546`).
+  if (
+    state.pending.acks.length > 0 ||
+    state.pending.move.status !== "idle" ||
+    castOpen
+  ) {
     return ok(withPending(state, { passQueued: true }), null, { queued: true });
   }
   return ok(withPending(state, { passQueued: false }), out.fight.pass());

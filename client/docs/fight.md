@@ -81,7 +81,9 @@ Tests: `fight: own move in fight schedules GKK once per gaId`, `fight: other fig
 
 **(F3) `Gt` y `GC1` nunca salen con acuses propios pendientes.** «Acuses propios pendientes» =
 `pending.acks.length > 0`. Además `Gt` espera a que no haya lanzamiento abierto
-(`pending.fight.castOpenSince === null`) y solo sale si sigue siendo el turno del jugado. La intención
+(`pending.fight.castOpenSince === null`), a que el movimiento propio esté en `idle` (`transmitting` también
+cuenta: solo el movimiento abre `curAction`, `Fight.java:3687, 3805`, y `playerPass` ignora el `Gt` sin
+responder, `:2542-2546`) y solo sale si sigue siendo el turno del jugado. La intención
 `passTurn` no envía nada en esos casos: deja `passQueued = true` y el programador envía cuando se cumple
 (sección 7).
 Tests: `passTurn: queued until own GKK then sends Gt`, `passTurn: queued until GA102 -0 after cast`,
@@ -213,7 +215,7 @@ GA<n>;1;<jugado>;a...  → actor.movement, PendingAck{n, fin de la línea de tie
 castSpell  → GA300<h>;<c>
 GA;300;<jugado>;...    → spellCasts, castOpenSince = now
 GA;102;<jugado>;<jugado>,-0 (unos 800 ms después) → castOpenSince = null
-passTurn   → sin acuses ni lanzamiento abierto: Gt ya; si no: passQueued = true, { ok: true, queued: true }
+passTurn   → sin acuses, movimiento en idle ni lanzamiento abierto: Gt ya; si no: passQueued = true, { ok: true, queued: true }
   programador → Gt cuando acks = [] y castOpenSince = null y selectIsMyTurn; fight.passSent (passQueued = false)
   programador → a los 1500 ms de castOpenSince sin GA;102 -0: fight.castTimeout (castOpenSince = null)
 GTF / GTS  → turn cambia; el reducer pone passQueued = false (un Gt en cola nunca sale en otro turno)
@@ -466,8 +468,8 @@ gana el cuarto parámetro opcional `lang: LangData = EMPTY_LANG` y `createSessio
 | `fightReady { ready }` | `"phase"` | `GR1`/`GR0`; `lastReadyAt = now` |
 | `fightMove { cell }` | `"phase"` (no `active`), `"notMyTurn"`, `"busy"` (`move.status !== "idle"`), `"noMp"`, `"noPath"` (`selectFightPath` `null` o vacío) | `GA001` + `encodePath`, `move.requested` |
 | `castSpell { spellId, cell }` | `"phase"`, `"tooSoonAfterReady"` (`now - lastReadyAt < 500`), motivo de `selectSpellCast` | `GA300<h>;<c>` |
-| `weaponAttack { cell }` | `"phase"`, `"notMyTurn"`, `"busy"` (lanzamiento abierto o acuses pendientes) | `GA303<c>` |
-| `passTurn {}` | `"phase"`, `"notMyTurn"` | `Gt`, o `{ ok: true, queued: true }` con `passQueued = true` si hay acuses o `castOpenSince` con menos de `FIGHT_CAST_CLOSE_MS` |
+| `weaponAttack { cell }` | `"phase"`, `"notMyTurn"`, `"busy"` (lanzamiento abierto, acuses pendientes o `move.status !== "idle"`) | `GA303<c>` |
+| `passTurn {}` | `"phase"`, `"notMyTurn"` | `Gt`, o `{ ok: true, queued: true }` con `passQueued = true` si hay acuses, `move.status !== "idle"` o `castOpenSince` con menos de `FIGHT_CAST_CLOSE_MS` |
 | `leaveFight {}` | `"phase"` solo si `fight === null` | `GQ` |
 | `kickFromFight { playerId }` | `"phase"` (no `placement`) | `GQ<id>` |
 | `challengePlayer { playerId }` | `"fight"` (en pelea), `"sameMap"` (no está en `actors`) | `GA900<id>` |
@@ -530,6 +532,19 @@ T1 ──┬── T2 (protocolo) ───────────────�
 8. `PendingFightState` gana `fightCount` (contador de `fightKey`, sin otro contador en el estado).
 9. El glifo 307 trae `gfx` y `level` (`Glyph.java:72-75`), con espacios que se recortan.
 10. Emisores en `emit/fight.ts`, no `out/fight.ts`.
+11. I1 con luchador ya conocido: Demonis reenvía `GM|+<luchador>` en plena pelea al cambiar de control
+    (`GameMap.java:1469-1473`, `Fight.java:1976, 2003, 2036`), así que `add` y `alter` sobre un id que ya
+    está en `fighters` conservan `ready`, `states`, `summonedBy`, `carriedBy` y `hidden`; un `lpMax`
+    `null` del cable conserva el `hpMax` anterior. La resurrección `GA;181;<objetivo>;+...`
+    (`Effect.java:2509-2513`) trae al resucitado como actor y no toca `summonedBy`.
+12. `GV` vacía `actors` (el Flash hace `cleanMap` en `GCK`): si no, el `GDM` del mismo mapa no los quita.
+    No rearma `gameCreateDue` si la fase ya era `ended` (el `GC1` ya se envió tras `GE`).
+13. `GA;1` mueve también a los llevados por el actor a su celda final y suelta al que se mueve estando
+    llevado (`Fight.java:3807-3812`, `:3762-3774`). `GTM` con muerto suelta a sus llevados y lo quita de
+    `turnOrder`. `GA;104` del jugado cierra un `transmitting` (el placaje fallido no manda `GA;1` ni
+    `GA;0`, `Fight.java:3693-3708`).
+14. `weaponAttack` rechaza con `busy` durante un lanzamiento abierto aunque el servidor lo permitiría (lo
+    dice la tabla del sprint).
 
 ## 12. Preguntas abiertas
 

@@ -789,3 +789,53 @@ describe("fight session flow", () => {
 // Evita dejar `packet` e `reduce` sin usar si cambian los arneses.
 void packet;
 void reduce;
+
+describe("fight transmitting guard", () => {
+  const transmitting = (s: SessionState): SessionState => ({
+    ...s,
+    pending: {
+      ...s.pending,
+      move: { ...s.pending.move, status: "transmitting", transmittedAt: 1000 },
+    },
+  });
+
+  it("passTurn: queued while own move is transmitting", () => {
+    const r = rig(transmitting(activeState()));
+    const o = handleIntent(
+      r.state(),
+      { type: "passTurn" },
+      r.clock.now(),
+      lang,
+    );
+    expect(o.result).toEqual({ ok: true, queued: true });
+    expect(o.effects).toEqual([]);
+    r.set(o.state);
+    expect(r.sent).toEqual([]);
+    // El rechazo o el movimiento vuelven a `idle`: ahora sale el `Gt`.
+    r.set({
+      ...r.state(),
+      pending: {
+        ...r.state().pending,
+        move: { ...r.state().pending.move, status: "idle" },
+      },
+    });
+    expect(r.sent).toEqual([out.fight.pass()]);
+    r.stop();
+  });
+
+  it("weaponAttack: busy while own move is transmitting", () => {
+    expectRefused(
+      transmitting(activeState()),
+      { type: "weaponAttack", cell: 57 },
+      "busy",
+    );
+  });
+
+  it("fightSwap: refuses a swap with oneself", () => {
+    expectRefused(
+      placementState(),
+      { type: "fightSwap", fighterId: OWN_ID },
+      "notAlly",
+    );
+  });
+});

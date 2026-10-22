@@ -106,19 +106,21 @@ export function syncFightersFromActorList(
       const team = asTeam(stats.team);
       if (team === null) continue;
       fighters ??= new Map(fight.fighters);
-      const prev = entry.op === "alter" ? fighters.get(wire.id) : undefined;
+      // Demonis reenvía `GM|+<luchador>` en plena pelea al cambiar de control: un alta sobre un
+      // luchador conocido conserva lo que el cable no trae (desviación de I1, `docs/fight.md` 11).
+      const prev = fighters.get(wire.id);
       fighters.set(wire.id, {
         id: wire.id,
         team,
         cell: state.actors.get(wire.id)?.cell ?? wire.cell,
         dir: wire.dir,
         hp: stats.hp,
-        hpMax: stats.hpMax,
+        hpMax: stats.hpMax ?? prev?.hpMax ?? null,
         ap: stats.ap,
         mp: stats.mp,
         kind,
         dead: false,
-        hidden: false,
+        hidden: prev?.hidden ?? false,
         ready: prev?.ready ?? false,
         states: prev?.states ?? new Set(),
         summonedBy: prev?.summonedBy ?? null,
@@ -217,6 +219,19 @@ function reduceTurnStats(
   for (const entry of packet.entries) {
     if (entry.dead) {
       next = patchFighter(next, entry.id, { dead: true });
+      // Como `GA;103`: el llevado se suelta, y el muerto sale del orden de turnos.
+      next = withFight(next, (fight) => {
+        const fighters = new Map(fight.fighters);
+        for (const [id, f] of fighters) {
+          if (f.carriedBy === entry.id)
+            fighters.set(id, { ...f, carriedBy: null });
+        }
+        return {
+          ...fight,
+          fighters,
+          turnOrder: fight.turnOrder.filter((id) => id !== entry.id),
+        };
+      });
       continue;
     }
     next = patchFighter(next, entry.id, {
@@ -260,7 +275,11 @@ export function reduceFightPacket(
   if (packet.kind === "fight.join") return reduceJoin(state, packet, now);
   if (packet.kind === "fight.leave") {
     if (state.fight === null) return state;
-    return withPendingFight({ ...state, fight: null }, { gameCreateDue: true });
+    // El Flash hace `cleanMap` en `GCK`: los luchadores no son del mapa al que se vuelve.
+    return withPendingFight(
+      { ...state, fight: null, actors: NO_ACTORS },
+      { gameCreateDue: state.fight.phase !== "ended" },
+    );
   }
   if (state.fight === null) return state;
   switch (packet.kind) {
