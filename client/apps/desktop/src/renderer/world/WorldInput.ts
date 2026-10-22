@@ -35,6 +35,7 @@ import {
   selectObjectMenu,
   selectPlayedFighter,
   selectPlayedId,
+  selectPlayedTeam,
   selectSpellBar,
   selectSpellCast,
   selectSpellPreview,
@@ -45,6 +46,8 @@ import {
   HIGHLIGHT_KEYS,
   HIGHLIGHT_STYLES,
   type HighlightKey,
+  type HighlightStyle,
+  placementStyle,
   type WorldCursor,
   type WorldEvent,
   type WorldEventName,
@@ -167,6 +170,8 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
   let mapScene: string | null = null;
   let hoverCell: number | null = null;
   const painted = new Map<string, readonly number[]>();
+  /** Color pintado por clave: las casillas de colocación cambian de color con el equipo jugado. */
+  const paintedColor = new Map<string, number>();
   let cursor: WorldCursor = "default";
   let spaceHeld = false;
   let spaceDragged = false;
@@ -192,12 +197,17 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     const fight = state?.fight ?? null;
     const want = new Map<HighlightKey, readonly number[]>();
     for (const key of ALL_KEYS) want.set(key, []);
+    const styles = new Map<HighlightKey, HighlightStyle>();
     let nextCursor: WorldCursor = "default";
     let pathCost: number | null = null;
     if (state !== null && fight !== null) {
       if (fight.phase === "placement") {
         want.set(HIGHLIGHT_KEYS.placementTeam0, fight.placementCells[0]);
         want.set(HIGHLIGHT_KEYS.placementTeam1, fight.placementCells[1]);
+        // Propias azules y rivales rojas (maqueta v10); el espectador, por índice.
+        const own = selectPlayedTeam(state);
+        styles.set(HIGHLIGHT_KEYS.placementTeam0, placementStyle(0, own));
+        styles.set(HIGHLIGHT_KEYS.placementTeam1, placementStyle(1, own));
       }
       if (mode.kind === "move") {
         const preview = selectMovePreview(state, hoverCell);
@@ -227,11 +237,21 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     const changed: CellHighlight[] = [];
     for (const [key, cells] of want) {
       const before = painted.get(key) ?? [];
-      if (sameCells(before, cells)) continue;
-      const style = HIGHLIGHT_STYLES[key];
+      const style = styles.get(key) ?? HIGHLIGHT_STYLES[key];
+      if (
+        sameCells(before, cells) &&
+        (cells.length === 0 || paintedColor.get(key) === style.color)
+      ) {
+        continue;
+      }
       changed.push({ key, cells, ...style });
-      if (cells.length === 0) painted.delete(key);
-      else painted.set(key, cells);
+      if (cells.length === 0) {
+        painted.delete(key);
+        paintedColor.delete(key);
+      } else {
+        painted.set(key, cells);
+        paintedColor.set(key, style.color);
+      }
     }
     if (changed.length > 0) view.setHighlights?.(changed);
     setCursor(nextCursor);
@@ -253,6 +273,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       // Escena nueva: la vista ya no tiene marcas ni cursor de pelea.
       mapScene = map;
       painted.clear();
+      paintedColor.clear();
       cursor = "default";
       hoverCell = null;
     }
@@ -261,6 +282,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
         // Fin de la pelea: la vista borra sus marcas sola (`fight.model` `null`).
         fightScene = null;
         painted.clear();
+        paintedColor.clear();
         cursor = "default";
         mode = IDLE;
         deps.fightUi?.patch({

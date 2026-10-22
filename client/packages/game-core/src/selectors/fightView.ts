@@ -189,8 +189,23 @@ export function selectTurnRemainingMs(
   now: number,
 ): number | null {
   const turn = selectFight(state)?.turn;
+  const duration = selectTurnDurationMs(state);
+  if (turn === null || turn === undefined || duration === null) return null;
+  return Math.max(0, turn.startedAt + duration - now);
+}
+
+/** Tope de la duración de un turno que se pinta (`TurnTimeline`, `TurnControls`). */
+const FIGHT_TURN_MAX_MS = 60000;
+
+/**
+ * Duración del turno en curso para la UI, acotada a `FIGHT_TURN_MAX_MS`: Demonis manda a veces
+ * `GTS<id>|1662832157` (sprint 17, `docs/backlog.md`). Es el único sitio donde se acota; `null` sin
+ * turno.
+ */
+export function selectTurnDurationMs(state: SessionState): number | null {
+  const turn = selectFight(state)?.turn;
   if (turn === null || turn === undefined) return null;
-  return Math.max(0, turn.startedAt + turn.durationMs - now);
+  return Math.min(Math.max(0, turn.durationMs), FIGHT_TURN_MAX_MS);
 }
 
 /** Posición de cada hechizo en la barra (la más baja si estuviera repetido). */

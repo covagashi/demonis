@@ -24,6 +24,15 @@
   --team: var(--c-team-1);
 }
 
+/* Con equipo propio: el propio azul y el rival rojo (maqueta v10); sin él, por índice. */
+.card[data-side="own"] {
+  --team: var(--c-team-own);
+}
+
+.card[data-side="rival"] {
+  --team: var(--c-team-rival);
+}
+
 .name {
   font-size: var(--fs-m);
   color: var(--c-wood-600);

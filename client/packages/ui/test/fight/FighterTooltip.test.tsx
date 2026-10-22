@@ -58,4 +58,22 @@ describe("FighterTooltip", () => {
     expect(container.textContent).toContain("? PV");
     expect(container.querySelector("[data-element]")).toBeNull();
   });
+
+  it("FighterTooltip: life bar by relation to the played team", () => {
+    const side = (data: FighterTooltipData) => {
+      const { container, unmount } = render(
+        <FighterTooltip sessionId="h1" data={data} screen={{ x: 1, y: 1 }} />,
+      );
+      const el = container.querySelector<HTMLElement>(
+        '[data-fight="fighter-tooltip"]',
+      );
+      const out = el?.dataset.side ?? null;
+      unmount();
+      return out;
+    };
+    expect(side({ ...DATA, team: 0, ally: true })).toBe("own");
+    expect(side({ ...DATA, team: 1, ally: false })).toBe("rival");
+    const { ally: _ally, ...spectator } = DATA;
+    expect(side(spectator)).toBeNull();
+  });
 });

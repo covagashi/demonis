@@ -98,6 +98,9 @@
   /* Pelea (sprint 18, T5; maqueta v10 y TEAMS_COLOR_LIFE_BAR de dofus/Constants.as) */
   --c-team-0: #e82c0c;
   --c-team-1: #0c46e8;
+  /* Por relación con el equipo propio (maqueta v10, revisión final del sprint 18) */
+  --c-team-own: #0c46e8;
+  --c-team-rival: #e82c0c;
   --c-elem-neutral: #8a8478;
   --c-elem-earth: #8b5a2b;
   --c-light-20: #ffffff33;

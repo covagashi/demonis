@@ -20,6 +20,7 @@ import {
   selectSpellBar,
   selectSpellPreview,
   selectTimeline,
+  selectTurnDurationMs,
   selectTurnRemainingMs,
 } from "../../src/selectors/fightView";
 import type {
@@ -299,6 +300,33 @@ describe("selectTimeline", () => {
       selectTurnRemainingMs(withFight(s, { turn: null }), 5000),
     ).toBeNull();
     expect(selectTurnRemainingMs({ ...s, fight: null }, 5000)).toBeNull();
+  });
+
+  it("selectTurnDurationMs: clamps the turn to 60000 ms", () => {
+    // `GTS<id>|1662832157` (sprint 17, `docs/backlog.md`): duración absurda del servidor.
+    const s = withFight(active(), {
+      turn: {
+        actorId: OWN_ID,
+        total: 1,
+        startedAt: 1000,
+        durationMs: 1662832157,
+        passive: false,
+      },
+    });
+    expect(selectTurnDurationMs(s)).toBe(60000);
+    expect(selectTurnRemainingMs(s, 1000)).toBe(60000);
+    expect(selectTurnRemainingMs(s, 31000)).toBe(30000);
+    const normal = withFight(s, {
+      turn: {
+        actorId: OWN_ID,
+        total: 1,
+        startedAt: 0,
+        durationMs: 30000,
+        passive: false,
+      },
+    });
+    expect(selectTurnDurationMs(normal)).toBe(30000);
+    expect(selectTurnDurationMs(withFight(s, { turn: null }))).toBeNull();
   });
 
   it("selectTimeline: hides dead keeps hidden as unknown", () => {

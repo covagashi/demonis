@@ -80,6 +80,9 @@ export function FighterTooltip({
       data-session={sessionId}
       data-fight="fighter-tooltip"
       data-team={data.team}
+      data-side={
+        data.ally === undefined ? undefined : data.ally ? "own" : "rival"
+      }
       role="tooltip"
       style={{
         left: `calc(${Math.max(0, left)} * var(--u))`,

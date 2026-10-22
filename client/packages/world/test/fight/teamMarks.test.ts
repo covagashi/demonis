@@ -3,7 +3,14 @@
 import { Container } from "pixi.js";
 import { describe, expect, it } from "vitest";
 
-import { TEAM_COLORS } from "../../src/fight/constants";
+import {
+  HIGHLIGHT_STYLES,
+  OWN_TEAM_COLOR,
+  placementStyle,
+  RIVAL_TEAM_COLOR,
+  TEAM_COLORS,
+  teamColor,
+} from "../../src/fight/constants";
 import { HIDDEN_ALPHA, TeamMarks } from "../../src/fight/TeamMarks";
 import { fakeViews, fightModel } from "./fightFixtures";
 
@@ -41,8 +48,9 @@ describe("TeamMarks (sprint 18, T4)", () => {
     const c1 = marks.circleOf(1);
     const c2 = marks.circleOf(2);
     expect(c1?.parent).toBe(object2);
-    expect(c1?.label).toBe(`teamCircle:${TEAM_COLORS[0]}`);
-    expect(c2?.label).toBe(`teamCircle:${TEAM_COLORS[1]}`);
+    // El jugado es del equipo 0: el suyo azul y el rival rojo (maqueta v10).
+    expect(c1?.label).toBe(`teamCircle:${OWN_TEAM_COLOR}`);
+    expect(c2?.label).toBe(`teamCircle:${RIVAL_TEAM_COLOR}`);
     expect([c1?.x, c1?.y, c1?.zIndex]).toEqual([100, 50, 31229]);
     expect([c2?.x, c2?.y, c2?.zIndex]).toEqual([200, 80, 31129]);
     // Un actor que no lucha no lleva círculo.
@@ -74,5 +82,54 @@ describe("TeamMarks (sprint 18, T4)", () => {
     marks.setModel(null);
     expect(object2.children).toHaveLength(0);
     expect(overlay.children).toHaveLength(0);
+  });
+
+  it("TeamMarks: colours by relation to the played team, by index for spectators", () => {
+    const object2 = new Container();
+    const overlay = new Container();
+    const views = fakeViews([
+      { id: 1, x: 100, y: 50, z: 31230 },
+      { id: 2, x: 200, y: 80, z: 31130 },
+    ]);
+    const marks = new TeamMarks(object2, overlay, views);
+    const label = (id: number) => marks.circleOf(id)?.label;
+    // Jugado en el equipo 1: el equipo 1 sigue azul y el 0 rojo.
+    marks.setModel(
+      fightModel({ phase: "active", showTeamCircles: true, playedTeam: 1 }),
+    );
+    expect(label(1)).toBe(`teamCircle:${RIVAL_TEAM_COLOR}`);
+    expect(label(2)).toBe(`teamCircle:${OWN_TEAM_COLOR}`);
+    // Cambio de héroe a uno del equipo 0: se repintan.
+    marks.setModel(
+      fightModel({ phase: "active", showTeamCircles: true, playedTeam: 0 }),
+    );
+    expect(label(1)).toBe(`teamCircle:${OWN_TEAM_COLOR}`);
+    expect(label(2)).toBe(`teamCircle:${RIVAL_TEAM_COLOR}`);
+    // Espectador (sin equipo): por índice, como el Flash.
+    marks.setModel(
+      fightModel({ phase: "active", showTeamCircles: true, playedTeam: null }),
+    );
+    expect(label(1)).toBe(`teamCircle:${TEAM_COLORS[0]}`);
+    expect(label(2)).toBe(`teamCircle:${TEAM_COLORS[1]}`);
+  });
+});
+
+describe("team colours (sprint 18, final review)", () => {
+  it("teamColor and placementStyle: own blue, rival red, index without team", () => {
+    expect(OWN_TEAM_COLOR).toBe(0x0000ff);
+    expect(RIVAL_TEAM_COLOR).toBe(0xff0000);
+    expect(teamColor(0, 0)).toBe(0x0000ff);
+    expect(teamColor(1, 0)).toBe(0xff0000);
+    expect(teamColor(1, 1)).toBe(0x0000ff);
+    expect(teamColor(0, null)).toBe(0xff0000);
+    expect(teamColor(1, null)).toBe(0x0000ff);
+    expect(placementStyle(0, 0)).toEqual({
+      ...HIGHLIGHT_STYLES["placement.team0"],
+      color: 0x0000ff,
+    });
+    expect(placementStyle(1, 0).color).toBe(0xff0000);
+    expect(placementStyle(1, null)).toEqual(
+      HIGHLIGHT_STYLES["placement.team1"],
+    );
   });
 });

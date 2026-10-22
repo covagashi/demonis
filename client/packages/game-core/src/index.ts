@@ -144,6 +144,7 @@ export {
   selectOccupiedCells,
   selectPlayedFighter,
   selectPlayedId,
+  selectPlayedTeam,
   selectReachable,
   selectSpellCast,
   selectSpellCooldown,
@@ -168,6 +169,7 @@ export {
   selectSpellBar,
   selectSpellPreview,
   selectTimeline,
+  selectTurnDurationMs,
   selectTurnRemainingMs,
   type TimelineRow,
 } from "./selectors/fightView";

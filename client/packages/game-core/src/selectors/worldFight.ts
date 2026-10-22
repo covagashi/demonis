@@ -14,7 +14,7 @@ import type {
   WorldFightModel,
   WorldFxBatch,
 } from "../world/types";
-import { selectPlayedId } from "./fight";
+import { selectPlayedId, selectPlayedTeam } from "./fight";
 import { fightFxCommands } from "./fightFx";
 
 /** Opciones de `selectWorldModel` que no salen del estado de la sesión. */
@@ -178,7 +178,6 @@ export function selectWorldFight(
     if (f.hidden) hidden.add(f.id);
     sources.set(f.id, sourceOf(state, fight, f.id));
   }
-  const played = playedId === null ? undefined : fight.fighters.get(playedId);
 
   let fx: readonly WorldFxBatch[] = NO_FX;
   if (lang !== undefined) {
@@ -210,7 +209,7 @@ export function selectWorldFight(
     fightKey: fight.fightKey,
     phase: fight.phase,
     playedId,
-    playedTeam: played?.team ?? null,
+    playedTeam: selectPlayedTeam(state),
     sources:
       prev !== undefined && sameSources(prev.sources, sources)
         ? prev.sources

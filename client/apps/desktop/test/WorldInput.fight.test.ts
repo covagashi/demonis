@@ -285,6 +285,40 @@ describe("WorldInput fight", () => {
     expect(intents.at(-1)).toEqual({ type: "fightPlace", cell: 42 });
   });
 
+  it("WorldInput fight: placement cells are blue for my team and red for the rival", () => {
+    const colours = (state: SessionState) => {
+      const { highlights } = setup(state);
+      const drawn = new Map(
+        highlights.flat().map((h) => [h.key, h.color] as const),
+      );
+      return [drawn.get("placement.team0"), drawn.get("placement.team1")];
+    };
+    // Mi equipo es el 0: sus casillas azules (maqueta v10), las del 1 rojas.
+    expect(colours(fightState({ phase: "placement", turn: null }))).toEqual([
+      0x0000ff, 0xff0000,
+    ]);
+    // Mi equipo es el 1.
+    const other = fightState({
+      phase: "placement",
+      turn: null,
+      myTeam: 1,
+      fighters: new Map([
+        [OWN, fighter(OWN, { team: 1, cell: 300 })],
+        [FOE, fighter(FOE, { team: 0, cell: 40, kind: "monster" })],
+      ]),
+    });
+    expect(colours(other)).toEqual([0xff0000, 0x0000ff]);
+    // Espectador: por índice, como el Flash.
+    const watcher = fightState({
+      phase: "placement",
+      turn: null,
+      spectator: true,
+      myTeam: null,
+      fighters: new Map([[FOE, fighter(FOE, { team: 1, cell: 300 })]]),
+    });
+    expect(colours(watcher)).toEqual([0xff0000, 0x0000ff]);
+  });
+
   it("WorldInput fight: space released without dragging passes the turn", () => {
     const { handle, intents } = setup(fightState({}));
     handle.keyDown({ ...key(" "), code: "Space" });

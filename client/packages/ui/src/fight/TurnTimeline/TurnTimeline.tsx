@@ -20,6 +20,11 @@ export interface TurnTimelineProps {
   portrait?: (row: TimelineRow) => string | null;
   /** Clic en un elemento: la app centra la cámara en ese luchador. */
   onSelect?: (id: number) => void;
+  /**
+   * Equipo de quien juega (`selectPlayedTeam`): el propio sale azul y el rival rojo (maqueta v10);
+   * sin él (espectador), por índice como el Flash.
+   */
+  ownTeam?: 0 | 1 | null;
 }
 
 /** Luchadores visibles a la vez; con más, flechas de desplazamiento. */
@@ -62,7 +67,7 @@ function Portrait({
 /**
  * Línea de turnos (sprint 18, T5; maqueta v10 «Mi turno», arriba a la derecha del mundo): una
  * tarjeta por luchador vivo en orden de turno con el retrato, el borde y la barra de vida del color
- * de su equipo (`TEAMS_COLOR_LIFE_BAR`) y los contadores de bonus y malus; la actual, más grande,
+ * de su equipo (propio azul y rival rojo con `ownTeam`; si no, `TEAMS_COLOR_LIFE_BAR` por índice) y los contadores de bonus y malus; la actual, más grande,
  * con borde `--c-accent` y el anillo del reloj del turno; la jugada, con un punto `--c-accent`.
  */
 export function TurnTimeline({
@@ -74,6 +79,7 @@ export function TurnTimeline({
   buffCounts,
   portrait,
   onSelect,
+  ownTeam = null,
 }: TurnTimelineProps): ReactElement | null {
   const running =
     rows.length > 0 && turnStartedAt !== null && turnDurationMs !== null;
@@ -132,6 +138,13 @@ export function TurnTimeline({
                 className={styles.card}
                 data-fighter={row.id}
                 data-team={row.team}
+                data-side={
+                  ownTeam === null
+                    ? undefined
+                    : row.team === ownTeam
+                      ? "own"
+                      : "rival"
+                }
                 data-current={row.current || undefined}
                 data-played={row.isPlayed || undefined}
                 data-hidden={row.hidden || undefined}

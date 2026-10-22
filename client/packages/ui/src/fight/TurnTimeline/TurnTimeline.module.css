@@ -44,6 +44,15 @@
   --team: var(--c-team-1);
 }
 
+/* Con equipo propio: el propio azul y el rival rojo (maqueta v10); sin él, por índice. */
+.card[data-side="own"] {
+  --team: var(--c-team-own);
+}
+
+.card[data-side="rival"] {
+  --team: var(--c-team-rival);
+}
+
 /* El actual: más grande, borde naranja de 3 y halo (maqueta `.cb-tl button.cur`). */
 .card[data-current] {
   border: var(--bw-3) solid var(--c-accent);

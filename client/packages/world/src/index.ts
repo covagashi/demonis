@@ -12,6 +12,7 @@ export {
   HIGHLIGHT_STYLES,
   type HighlightKey,
   type HighlightStyle,
+  placementStyle,
   TEAM_COLORS,
 } from "./fight/constants";
 export * from "./layers";

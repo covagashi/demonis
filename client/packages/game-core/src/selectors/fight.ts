@@ -13,7 +13,7 @@ import {
   spellCooldown,
   spellGrade,
 } from "../rules";
-import type { FighterState, FightState } from "../state/fight";
+import type { FighterState, FightState, FightTeam } from "../state/fight";
 import { selectMapGrid } from "../state/selectors";
 import type { SessionState } from "../state/types";
 
@@ -34,6 +34,19 @@ export function selectPlayedFighter(state: SessionState): FighterState | null {
   const id = selectPlayedId(state);
   if (state.fight === null || id === null) return null;
   return state.fight.fighters.get(id) ?? null;
+}
+
+/**
+ * Equipo de quien juega la sesión: el del luchador jugado o, si aún no llegó su `GM`, el de `GP`;
+ * `null` fuera de pelea o como espectador. Los colores de equipo se pintan por relación con él
+ * (maqueta v10: propio azul y rival rojo; revisión final del sprint 18).
+ */
+export function selectPlayedTeam(state: SessionState): FightTeam | null {
+  const fight = state.fight;
+  if (fight === null) return null;
+  const played = selectPlayedFighter(state);
+  if (played !== null) return played.team;
+  return fight.spectator ? null : fight.myTeam;
 }
 
 /** Mi turno: pelea activa y `turn.actorId` es la entidad jugada (`AI`/`Aa` incluidos). */

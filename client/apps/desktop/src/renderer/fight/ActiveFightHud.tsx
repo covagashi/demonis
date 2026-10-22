@@ -14,7 +14,9 @@ import {
   selectPlacementView,
   selectPlayedFighter,
   selectPlayedId,
+  selectPlayedTeam,
   selectTimeline,
+  selectTurnDurationMs,
 } from "@dc/game-core";
 import {
   FightHud,
@@ -23,18 +25,11 @@ import {
   useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
-import {
-  type ReactElement,
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type ReactElement, type ReactNode, useCallback, useMemo } from "react";
 
 import { pushFightNotice } from "../hud/fightLog";
 import { fightReasonText } from "../world/WorldInput";
+import { useCenterText } from "./centerText";
 import {
   buffCounts,
   challengeInfo,
@@ -45,77 +40,6 @@ import {
 import { fightCommands, useFightUi } from "./fightUi";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
-
-/** Duración del texto central al empezar el combate y al empezar mi turno (sprint 18). */
-const CENTER_START_MS = 2000;
-const CENTER_MY_TURN_MS = 1200;
-
-interface Center {
-  text: string;
-  tone: "mine" | "neutral";
-}
-
-/**
- * Texto central efímero: «¡Que empiece el combate!» al pasar a `active` y «¡Te toca!» al empezar
- * un turno del jugado. Solo reacciona a cambios dentro de la misma sesión y pelea (cambiar de
- * héroe no lo dispara).
- */
-function useCenterText(state: SessionState | null): Center | null {
-  const [center, setCenter] = useState<Center | null>(null);
-  const prev = useRef<{
-    scene: string;
-    phase: string;
-    serial: number;
-  } | null>(null);
-  const fight = state?.fight ?? null;
-  const scene =
-    state === null || fight === null
-      ? null
-      : `${state.sessionId}|${fight.fightKey}`;
-  const phase = fight?.phase ?? null;
-  const serial = fight?.turnSerial ?? 0;
-  const mine = state === null ? false : selectIsMyTurn(state);
-  // El temporizador vive aparte de los efectos: un cambio que no trae texto nuevo no lo corta.
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const clear = useCallback(() => {
-    if (timer.current !== null) clearTimeout(timer.current);
-    timer.current = null;
-  }, []);
-  useEffect(() => clear, [clear]);
-  useEffect(() => {
-    if (scene === null || phase === null) {
-      prev.current = null;
-      clear();
-      setCenter(null);
-      return;
-    }
-    const before = prev.current;
-    prev.current = { scene, phase, serial };
-    if (before === null || before.scene !== scene) {
-      clear();
-      setCenter(null);
-      return;
-    }
-    let next: Center | null = null;
-    let ms = 0;
-    if (before.phase === "placement" && phase === "active") {
-      next = { text: t("fight.center.start"), tone: "neutral" };
-      ms = CENTER_START_MS;
-    }
-    if (serial !== before.serial && mine && phase === "active") {
-      next = { text: t("fight.center.myTurn"), tone: "mine" };
-      ms = CENTER_MY_TURN_MS;
-    }
-    if (next === null) return;
-    clear();
-    setCenter(next);
-    timer.current = setTimeout(() => {
-      timer.current = null;
-      setCenter(null);
-    }, ms);
-  }, [scene, phase, serial, mine, clear]);
-  return center;
-}
 
 /** HUD de pelea de la sesión activa, para el hueco `hud-fight` de `GameLayout`. */
 export function ActiveFightHud({
@@ -182,12 +106,8 @@ export function ActiveFightHud({
     !ready &&
     fight.myTeam !== null
   ) {
-    // Equipo 0 rojo y equipo 1 azul, como las casillas del mundo (`TEAMS_COLOR`).
-    centerText = t(
-      fight.myTeam === 1
-        ? "fight.placement.hintBlue"
-        : "fight.placement.hintRed",
-    );
+    // Las casillas propias son siempre azules (maqueta v10; `placementStyle` de `@dc/world`).
+    centerText = t("fight.placement.hintBlue");
     centerTone = "mine";
   }
 
@@ -216,16 +136,19 @@ export function ActiveFightHud({
       : null;
 
   const turn = fight.turn;
+  // Acotada a 60000 ms en un solo sitio (`selectTurnDurationMs`; `GTS<id>|1662832157`).
+  const turnDurationMs = selectTurnDurationMs(state);
   const timeline: FightHudProps["timeline"] =
     fight.phase === "placement"
       ? null
       : {
           rows,
           turnStartedAt: turn?.startedAt ?? null,
-          turnDurationMs: turn?.durationMs ?? null,
+          turnDurationMs,
           now,
           buffCounts: counts,
           portrait,
+          ownTeam: selectPlayedTeam(state),
         };
 
   const controls: FightHudProps["controls"] =
@@ -234,7 +157,7 @@ export function ActiveFightHud({
           myTurn: selectIsMyTurn(state),
           passing: state.pending.fight.passQueued,
           turnStartedAt: turn?.startedAt ?? null,
-          turnDurationMs: turn?.durationMs ?? null,
+          turnDurationMs,
           now,
           weaponActive: ui.mode.kind === "weapon",
           onPassTurn: () => fightCommands.passTurn(),

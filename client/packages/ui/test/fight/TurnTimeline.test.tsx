@@ -57,6 +57,39 @@ describe("TurnTimeline", () => {
     expect(onSelect).toHaveBeenCalledWith(-2);
   });
 
+  it("TurnTimeline: own team blue and rival red, by index without own team", () => {
+    const sides = (ownTeam?: 0 | 1 | null) => {
+      const { container, unmount } = render(
+        <TurnTimeline
+          sessionId="h1"
+          rows={[row(38), row(-1)]}
+          turnStartedAt={null}
+          turnDurationMs={null}
+          {...(ownTeam === undefined ? {} : { ownTeam })}
+        />,
+      );
+      const out = Array.from(
+        container.querySelectorAll<HTMLElement>("[data-fighter]"),
+      ).map((el) => [el.dataset.fighter, el.dataset.side ?? null]);
+      unmount();
+      return out;
+    };
+    // Mi equipo es el 1: el luchador del equipo 0 es rival (rojo) aunque sea un personaje.
+    expect(sides(1)).toEqual([
+      ["38", "rival"],
+      ["-1", "own"],
+    ]);
+    expect(sides(0)).toEqual([
+      ["38", "own"],
+      ["-1", "rival"],
+    ]);
+    // Espectador: sin lado, el color va por índice (`data-team`).
+    expect(sides(null)).toEqual([
+      ["38", null],
+      ["-1", null],
+    ]);
+  });
+
   it("TurnTimeline: dead fighter disappears", () => {
     const props = {
       sessionId: "h1",

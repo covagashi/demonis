@@ -17,7 +17,7 @@ import { type Container, Graphics } from "pixi.js";
 import type { ActorView } from "../actors/ActorView";
 import { labelBaseY } from "../actors/labels";
 import type { WorldFightModel } from "../types";
-import { TEAM_COLORS } from "./constants";
+import { teamColor } from "./constants";
 
 /** Semiejes del círculo de equipo (px de Flash). */
 export const TEAM_CIRCLE_RX = 15;
@@ -87,7 +87,7 @@ export class TeamMarks {
       if (model.showTeamCircles) {
         for (const [id, team] of model.teams) {
           if (!this.canSee(model, id)) continue;
-          circles.set(id, TEAM_COLORS[team]);
+          circles.set(id, teamColor(team, model.playedTeam));
         }
       }
       if (model.phase === "placement") {

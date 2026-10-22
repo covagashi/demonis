@@ -27,8 +27,24 @@ export interface HighlightStyle {
   alpha: number;
 }
 
-/** `TEAMS_COLOR`: equipo 0 rojo, equipo 1 azul. */
+/** `TEAMS_COLOR`: equipo 0 rojo, equipo 1 azul. Solo para el espectador (sin equipo propio). */
 export const TEAM_COLORS = [0xff0000, 0x0000ff] as const;
+
+/**
+ * Colores por relación con el equipo propio (maqueta v10 aprobada, que manda sobre el Flash; revisión
+ * final del sprint 18): casillas y círculos propios azules, rivales rojos.
+ */
+export const OWN_TEAM_COLOR = 0x0000ff;
+export const RIVAL_TEAM_COLOR = 0xff0000;
+
+/**
+ * Color del equipo `team` visto por quien juega en `own` (`WorldFightModel.playedTeam` o
+ * `selectPlayedTeam`): propio azul y rival rojo; sin equipo (espectador), por índice como el Flash.
+ */
+export function teamColor(team: 0 | 1, own: 0 | 1 | null): number {
+  if (own === null) return TEAM_COLORS[team];
+  return team === own ? OWN_TEAM_COLOR : RIVAL_TEAM_COLOR;
+}
 
 /** Alfa de `Zone.ALPHA` del Flash. */
 const ZONE_ALPHA = 0.3;
@@ -57,3 +73,10 @@ export const FX_TIMINGS = Object.freeze({
   /** `CRITICAL_HIT_DURATION`. */
   criticalMs: 5000,
 } as const);
+
+/** Estilo de las casillas de colocación del equipo `team` (`placement.team0`/`team1`) vistas desde `own`. */
+export function placementStyle(team: 0 | 1, own: 0 | 1 | null): HighlightStyle {
+  const base =
+    HIGHLIGHT_STYLES[team === 0 ? "placement.team0" : "placement.team1"];
+  return { ...base, color: teamColor(team, own) };
+}
