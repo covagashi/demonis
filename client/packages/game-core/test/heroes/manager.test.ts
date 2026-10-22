@@ -31,6 +31,7 @@ function setup(limit?: number) {
   const clock = createFakeClock(5000);
   const opens: PendingOpen[] = [];
   const closes: SessionId[] = [];
+  const closeEpochs: number[] = [];
   const manager = createHeroesManager({
     ...(limit === undefined ? {} : { limit }),
     clock,
@@ -42,8 +43,9 @@ function setup(limit?: number) {
           reject: (message) => reject(new Error(message)),
         });
       }),
-    closer: async (id) => {
+    closer: async (id, epoch) => {
       closes.push(id);
+      closeEpochs.push(epoch);
     },
   });
   const changes: HeroesSnapshot[] = [];
@@ -56,7 +58,16 @@ function setup(limit?: number) {
   manager.on("change", (s) => changes.push(s));
   manager.on("notice", (n) => notices.push(n));
   manager.on("prestige", (p) => prestiges.push(p));
-  return { clock, manager, opens, closes, changes, notices, prestiges };
+  return {
+    clock,
+    manager,
+    opens,
+    closes,
+    closeEpochs,
+    changes,
+    notices,
+    prestiges,
+  };
 }
 
 function row(m: HeroesManager, id: SessionId) {
@@ -326,16 +337,19 @@ describe("HeroesManager: tabla de reglas", () => {
   });
 
   it("connect: stale epoch result is closed", async () => {
-    const { manager, opens, closes } = setup();
+    const { manager, opens, closes, closeEpochs } = setup();
     manager.enable();
     const id = manager.add("b");
     const p = manager.connect(id);
     await flush();
     manager.disconnect(id);
     closes.length = 0;
+    closeEpochs.length = 0;
     opens[0]?.resolve();
     await p;
     expect(closes).toEqual([id]);
+    // El cierre lleva el epoch de la conexión caducada, no el de la fila.
+    expect(closeEpochs).toEqual([1]);
     expect(row(manager, id)).toMatchObject({
       attached: false,
       status: "disconnected",
@@ -929,7 +943,7 @@ describe("HeroesManager: tabla de reglas", () => {
     const manager = createHeroesManager({
       clock: createFakeClock(0),
       opener: async () => {},
-      closer: (id) => {
+      closer: (id, _epoch) => {
         closes.push(id);
         return Promise.reject(new Error("boom"));
       },

@@ -225,9 +225,9 @@ export function createHeroesManager(
     if (next) select(next);
   };
 
-  const closeLink = (id: SessionId): void => {
+  const closeLink = (id: SessionId, epoch: number): void => {
     try {
-      void closer(id).catch(() => {
+      void closer(id, epoch).catch(() => {
         /* El anfitrión se encarga de la liberación final (I4). */
       });
     } catch {
@@ -235,9 +235,12 @@ export function createHeroesManager(
     }
   };
 
-  const closeLinkAwaited = async (id: SessionId): Promise<void> => {
+  const closeLinkAwaited = async (
+    id: SessionId,
+    epoch: number,
+  ): Promise<void> => {
     try {
-      await closer(id);
+      await closer(id, epoch);
     } catch {
       /* Ignorado: el closer no debe rechazar. */
     }
@@ -246,6 +249,7 @@ export function createHeroesManager(
   const disconnectRow = (id: SessionId): void => {
     const r = requireRow(id);
     const wasAttached = r.attached;
+    const closedEpoch = r.epoch;
     r.epoch += 1;
     r.attached = false;
     r.status = "disconnected";
@@ -262,7 +266,7 @@ export function createHeroesManager(
       if (other) select(other.id);
     }
     changed();
-    if (wasAttached) closeLink(id);
+    if (wasAttached) closeLink(id, closedEpoch);
   };
 
   const applyEvent = (r: MutableRow, event: HeroEvent): boolean => {
@@ -376,7 +380,7 @@ export function createHeroesManager(
     return (async () => {
       let opened = false;
       try {
-        if (wasAttached) await closeLinkAwaited(id);
+        if (wasAttached) await closeLinkAwaited(id, epoch - 1);
         if (isStale()) return;
         await opener({
           id,
@@ -387,7 +391,7 @@ export function createHeroesManager(
         });
         opened = true;
         if (isStale()) {
-          await closeLinkAwaited(id);
+          await closeLinkAwaited(id, epoch);
           return;
         }
         r.attached = true;
