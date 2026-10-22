@@ -1,0 +1,316 @@
+/**
+ * Intenciones de pelea (sprint 17, T6). Cada una valida en local con las reglas del servidor
+ * antes de enviar (F5 de `docs/fight.md`: ninguna bloquea lo que el servidor permitiría, salvo
+ * `freeCell` y `walkable` del Flash y la guarda de 500 ms tras `GR`). Un rechazo no cambia el
+ * estado ni envía nada. Nada de temporizadores aquí: el `Gt` diferido y el `GC1` los envía el
+ * programador (`movement/scheduler.ts`).
+ *
+ * Líneas: `Gp`, `Gm`, `GR`, `GA001`, `GA300`, `GA303`, `Gt`, `GQ`, `GA900` a `GA902`
+ * (`game/GameClient.java:6390-6398, 6403-6421, 6809-6877, 6925-7003, 7432-7546`;
+ * `fight/Fight.java:3225-3249, 3665-3722, 4145-4257`).
+ */
+
+import { out } from "@dc/protocol";
+import type { LangData } from "../lang/types";
+import { reduceLocal } from "../movement/local";
+import { encodePath } from "../rules";
+import {
+  selectFightPath,
+  selectIsMyTurn,
+  selectOccupiedCells,
+  selectPlayedFighter,
+  selectSpellCast,
+} from "../selectors/fight";
+import type { Effect } from "../session/autoReplies";
+import {
+  FIGHT_CAST_CLOSE_MS,
+  FIGHT_READY_CAST_GUARD_MS,
+  type FightState,
+} from "../state/fight";
+import { selectMapGrid } from "../state/selectors";
+import type { SessionState } from "../state/types";
+import { refuse } from "./login";
+import type {
+  AcceptChallengeIntent,
+  CastSpellIntent,
+  ChallengePlayerIntent,
+  FightMoveControlledIntent,
+  FightMoveIntent,
+  FightPlaceIntent,
+  FightReadyIntent,
+  FightSwapIntent,
+  IntentOutcome,
+  KickFromFightIntent,
+  LeaveFightIntent,
+  PassTurnIntent,
+  RefuseChallengeIntent,
+  WeaponAttackIntent,
+} from "./types";
+
+const send = (line: string): Effect[] => [{ type: "send", line }];
+
+const ok = (
+  state: SessionState,
+  line: string | null,
+  extra: { queued?: boolean } = {},
+): IntentOutcome => ({
+  result: { ok: true, ...extra },
+  state,
+  effects: line === null ? [] : send(line),
+});
+
+const safeInt = (n: number): boolean => Number.isSafeInteger(n);
+
+/** Comprobaciones comunes: mundo con personaje, enteros válidos y pelea en la fase pedida. */
+function gate(
+  state: SessionState,
+  ints: readonly number[],
+  phase: FightState["phase"] | null,
+): IntentOutcome | FightState {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (!ints.every(safeInt)) return refuse(state, "invalid");
+  const { fight } = state;
+  if (fight === null || (phase !== null && fight.phase !== phase)) {
+    return refuse(state, "phase");
+  }
+  return fight;
+}
+
+const isOutcome = (v: IntentOutcome | FightState): v is IntentOutcome =>
+  "state" in v;
+
+function withPending(
+  state: SessionState,
+  patch: Partial<SessionState["pending"]["fight"]>,
+): SessionState {
+  return {
+    ...state,
+    pending: { ...state.pending, fight: { ...state.pending.fight, ...patch } },
+  };
+}
+
+/** `Gp<celda>`: colocación en una celda libre de las de mi equipo. */
+export function fightPlaceIntent(
+  state: SessionState,
+  intent: FightPlaceIntent,
+  _now: number,
+): IntentOutcome {
+  const fight = gate(state, [intent.cell], "placement");
+  if (isOutcome(fight)) return fight;
+  const cells = fight.myTeam === null ? [] : fight.placementCells[fight.myTeam];
+  if (!cells.includes(intent.cell)) return refuse(state, "notMyPlace");
+  if (selectOccupiedCells(state).has(intent.cell)) {
+    return refuse(state, "occupied");
+  }
+  if (selectPlayedFighter(state)?.ready === true) return refuse(state, "ready");
+  return ok(state, out.fight.place(intent.cell));
+}
+
+/** Aliado vivo distinto del jugado, o `null`. */
+function allyOf(state: SessionState, id: number) {
+  const me = selectPlayedFighter(state);
+  const other = state.fight?.fighters.get(id);
+  if (me === null || other === undefined || other.team !== me.team) return null;
+  return other;
+}
+
+/** `Gm<id>`: intercambia sitio con un aliado en colocación. */
+export function fightSwapIntent(
+  state: SessionState,
+  intent: FightSwapIntent,
+  _now: number,
+): IntentOutcome {
+  const fight = gate(state, [intent.fighterId], "placement");
+  if (isOutcome(fight)) return fight;
+  const other = fight.fighters.get(intent.fighterId);
+  if (selectPlayedFighter(state)?.ready === true || other?.ready === true) {
+    return refuse(state, "ready");
+  }
+  if (allyOf(state, intent.fighterId) === null) return refuse(state, "notAlly");
+  return ok(state, out.fight.swap(intent.fighterId));
+}
+
+/** `Gm<id>;<celda>`: coloca a un personaje propio (esclavo o del grupo) en colocación. */
+export function fightMoveControlledIntent(
+  state: SessionState,
+  intent: FightMoveControlledIntent,
+  _now: number,
+): IntentOutcome {
+  const fight = gate(state, [intent.fighterId, intent.cell], "placement");
+  if (isOutcome(fight)) return fight;
+  const other = fight.fighters.get(intent.fighterId);
+  if (selectPlayedFighter(state)?.ready === true || other?.ready === true) {
+    return refuse(state, "ready");
+  }
+  if (allyOf(state, intent.fighterId) === null) return refuse(state, "notAlly");
+  const cells = fight.myTeam === null ? [] : fight.placementCells[fight.myTeam];
+  if (!cells.includes(intent.cell)) return refuse(state, "notMyPlace");
+  return ok(state, out.fight.moveControlled(intent.fighterId, intent.cell));
+}
+
+/** `GR1`/`GR0`; guarda `lastReadyAt` para la guarda de 500 ms de `castSpell`. */
+export function fightReadyIntent(
+  state: SessionState,
+  intent: FightReadyIntent,
+  now: number,
+): IntentOutcome {
+  const fight = gate(state, [], "placement");
+  if (isOutcome(fight)) return fight;
+  return ok(
+    withPending(state, { lastReadyAt: now }),
+    out.fight.ready(intent.ready),
+  );
+}
+
+/** `GA001<camino>`: camino de 4 direcciones limitado por los PM de la entidad jugada. */
+export function fightMoveIntent(
+  state: SessionState,
+  intent: FightMoveIntent,
+  now: number,
+): IntentOutcome {
+  const fight = gate(state, [intent.cell], "active");
+  if (isOutcome(fight)) return fight;
+  if (!selectIsMyTurn(state)) return refuse(state, "notMyTurn");
+  if (state.pending.move.status !== "idle") return refuse(state, "busy");
+  const me = selectPlayedFighter(state);
+  if (me === null) return refuse(state, "notMyTurn");
+  if ((me.mp ?? 0) <= 0) return refuse(state, "noMp");
+  const grid = selectMapGrid(state);
+  const path = selectFightPath(state, intent.cell);
+  if (grid === null || path === null || path.length === 0) {
+    return refuse(state, "noPath");
+  }
+  return ok(
+    reduceLocal(state, { type: "move.requested", at: now }, now),
+    out.move.request(encodePath([me.cell, ...path], grid.width)),
+  );
+}
+
+/** `GA300<hechizo>;<celda>` tras `checkSpellCast` y la guarda de 500 ms tras `GR`. */
+export function castSpellIntent(
+  state: SessionState,
+  intent: CastSpellIntent,
+  now: number,
+  lang: LangData,
+): IntentOutcome {
+  const fight = gate(state, [intent.spellId, intent.cell], "active");
+  if (isOutcome(fight)) return fight;
+  const readyAt = state.pending.fight.lastReadyAt;
+  if (readyAt !== null && now - readyAt < FIGHT_READY_CAST_GUARD_MS) {
+    return refuse(state, "tooSoonAfterReady");
+  }
+  const check = selectSpellCast(state, lang, intent.spellId, intent.cell);
+  if (!check.ok) return refuse(state, check.reason);
+  return ok(state, out.fight.castSpell(intent.spellId, intent.cell));
+}
+
+/** `GA303<celda>`: solo en mi turno y sin lanzamiento abierto ni acuses pendientes. */
+export function weaponAttackIntent(
+  state: SessionState,
+  intent: WeaponAttackIntent,
+  _now: number,
+): IntentOutcome {
+  const fight = gate(state, [intent.cell], "active");
+  if (isOutcome(fight)) return fight;
+  if (!selectIsMyTurn(state)) return refuse(state, "notMyTurn");
+  if (
+    state.pending.fight.castOpenSince !== null ||
+    state.pending.acks.length > 0
+  ) {
+    return refuse(state, "busy");
+  }
+  return ok(state, out.fight.weaponAttack(intent.cell));
+}
+
+/**
+ * `Gt`. Con acuses propios pendientes o un lanzamiento abierto hace menos de 1500 ms no envía:
+ * deja `passQueued` y el programador lo envía cuando se cumple (F3).
+ */
+export function passTurnIntent(
+  state: SessionState,
+  _intent: PassTurnIntent,
+  now: number,
+): IntentOutcome {
+  const fight = gate(state, [], "active");
+  if (isOutcome(fight)) return fight;
+  if (!selectIsMyTurn(state)) return refuse(state, "notMyTurn");
+  const { castOpenSince } = state.pending.fight;
+  const castOpen =
+    castOpenSince !== null && now - castOpenSince < FIGHT_CAST_CLOSE_MS;
+  if (state.pending.acks.length > 0 || castOpen) {
+    return ok(withPending(state, { passQueued: true }), null, { queued: true });
+  }
+  return ok(withPending(state, { passQueued: false }), out.fight.pass());
+}
+
+/** `GQ`: abandonar (o cancelar en colocación); siempre se envía si hay pelea. */
+export function leaveFightIntent(
+  state: SessionState,
+  _intent: LeaveFightIntent,
+  _now: number,
+): IntentOutcome {
+  const fight = gate(state, [], null);
+  if (isOutcome(fight)) return fight;
+  return ok(state, out.fight.leave());
+}
+
+/** `GQ<id>`: expulsar de la colocación. */
+export function kickFromFightIntent(
+  state: SessionState,
+  intent: KickFromFightIntent,
+  _now: number,
+): IntentOutcome {
+  const fight = gate(state, [intent.playerId], "placement");
+  if (isOutcome(fight)) return fight;
+  return ok(state, out.fight.kick(intent.playerId));
+}
+
+/** Comprobaciones de los retos: mundo con personaje y enteros válidos. */
+function duelGate(state: SessionState, id: number): IntentOutcome | null {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  return safeInt(id) ? null : refuse(state, "invalid");
+}
+
+/** `GA900<id>`: retar a un jugador del mapa. */
+export function challengePlayerIntent(
+  state: SessionState,
+  intent: ChallengePlayerIntent,
+  _now: number,
+): IntentOutcome {
+  const bad = duelGate(state, intent.playerId);
+  if (bad !== null) return bad;
+  if (state.fight !== null) return refuse(state, "fight");
+  if (!state.actors.has(intent.playerId)) return refuse(state, "sameMap");
+  return ok(state, out.fight.challenge(intent.playerId));
+}
+
+const inDuel = (state: SessionState, id: number): boolean =>
+  state.duel !== null && (state.duel.from === id || state.duel.to === id);
+
+/** `GA901<id>`: aceptar el reto de `playerId`. */
+export function acceptChallengeIntent(
+  state: SessionState,
+  intent: AcceptChallengeIntent,
+  _now: number,
+): IntentOutcome {
+  const bad = duelGate(state, intent.playerId);
+  if (bad !== null) return bad;
+  if (!inDuel(state, intent.playerId)) return refuse(state, "noDuel");
+  return ok(state, out.fight.acceptChallenge(intent.playerId));
+}
+
+/** `GA902<id>`: rechazar el reto de `playerId`. */
+export function refuseChallengeIntent(
+  state: SessionState,
+  intent: RefuseChallengeIntent,
+  _now: number,
+): IntentOutcome {
+  const bad = duelGate(state, intent.playerId);
+  if (bad !== null) return bad;
+  if (!inDuel(state, intent.playerId)) return refuse(state, "noDuel");
+  return ok(state, out.fight.refuseChallenge(intent.playerId));
+}

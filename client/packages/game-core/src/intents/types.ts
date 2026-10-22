@@ -241,7 +241,8 @@ export type Intent =
   | AttackGroupIntent
   | ShowTriggersIntent
   | SayIntent
-  | SetChannelIntent;
+  | SetChannelIntent
+  | FightIntent;
 
 export type IntentFailure =
   | "phase"

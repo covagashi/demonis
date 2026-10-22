@@ -12,7 +12,21 @@ export type LocalEvent =
   | { type: "move.requested"; at: number }
   | { type: "move.cancelled"; gaId: number; cell: number }
   | { type: "ack.sent"; gaId: number }
-  | { type: "move.timeout" };
+  | { type: "move.timeout" }
+  // Sprint 17 (pelea, `docs/fight.md` sección 7): lo que el programador envía o da por cerrado.
+  | { type: "fight.passSent" }
+  | { type: "fight.castTimeout"; openedAt: number }
+  | { type: "fight.gameCreateSent" };
+
+function withFightPending(
+  state: SessionState,
+  patch: Partial<SessionState["pending"]["fight"]>,
+): SessionState {
+  return {
+    ...state,
+    pending: { ...state.pending, fight: { ...state.pending.fight, ...patch } },
+  };
+}
 
 function withMove(state: SessionState, patch: Partial<OwnMoveState>) {
   return {
@@ -95,5 +109,14 @@ export function reduceLocal(
     case "move.timeout":
       if (move.status !== "transmitting") return state;
       return withMove(state, { status: "idle", lastResult: "timeout" });
+    case "fight.passSent":
+      return withFightPending(state, { passQueued: false });
+    case "fight.castTimeout":
+      // Solo cierra el lanzamiento que abrió ese temporizador, no uno posterior.
+      return state.pending.fight.castOpenSince === ev.openedAt
+        ? withFightPending(state, { castOpenSince: null })
+        : state;
+    case "fight.gameCreateSent":
+      return withFightPending(state, { gameCreateDue: false });
   }
 }

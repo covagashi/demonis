@@ -314,7 +314,7 @@ export function createSession(opts: CreateSessionOptions): Session {
   }
 
   function applyIntent(intent: Intent): IntentResult {
-    const outcome = handleIntent(state, intent, clock.now());
+    const outcome = handleIntent(state, intent, clock.now(), opts.lang);
     if (!outcome.result.ok) {
       // Un rechazo normal deja `state` igual y sin efectos; el clic de movimiento que se detiene
       // ya envió `GKE` y `YAC` y los aplica igualmente.

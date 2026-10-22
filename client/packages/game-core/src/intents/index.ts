@@ -3,6 +3,7 @@
  * cubre login, personaje y comandos admin; cada sprint posterior añade su familia aquí.
  */
 
+import { EMPTY_LANG, type LangData } from "../lang/types";
 import type { SessionState } from "../state/types";
 import {
   createCharacterIntent,
@@ -12,6 +13,21 @@ import {
 } from "./account";
 import { adminCommandIntent, requestMapIntent } from "./basic";
 import { sayIntent, setChannelIntent } from "./chat";
+import {
+  acceptChallengeIntent,
+  castSpellIntent,
+  challengePlayerIntent,
+  fightMoveControlledIntent,
+  fightMoveIntent,
+  fightPlaceIntent,
+  fightReadyIntent,
+  fightSwapIntent,
+  kickFromFightIntent,
+  leaveFightIntent,
+  passTurnIntent,
+  refuseChallengeIntent,
+  weaponAttackIntent,
+} from "./fight";
 import {
   disconnectIntent,
   loginIntent,
@@ -35,20 +51,33 @@ import {
 import type { Intent, IntentOutcome } from "./types";
 
 export type {
+  AcceptChallengeIntent,
   AdminCommandIntent,
   AttackGroupIntent,
+  CastSpellIntent,
+  ChallengePlayerIntent,
   CreateCharacterIntent,
   DeleteCharacterIntent,
   DisconnectIntent,
+  FightIntent,
+  FightMoveControlledIntent,
+  FightMoveIntent,
+  FightPlaceIntent,
+  FightReadyIntent,
+  FightSwapIntent,
   Intent,
   IntentFailure,
   IntentOutcome,
   IntentResult,
+  KickFromFightIntent,
+  LeaveFightIntent,
   LoginIntent,
   MoveItemShortcutIntent,
   MoveSpellShortcutIntent,
   MoveToIntent,
   PartyInviteIntent,
+  PassTurnIntent,
+  RefuseChallengeIntent,
   RemoveItemShortcutIntent,
   RemoveSpellShortcutIntent,
   RequestMapIntent,
@@ -61,6 +90,7 @@ export type {
   ShowTriggersIntent,
   SubmitNicknameIntent,
   UseObjectIntent,
+  WeaponAttackIntent,
 } from "./types";
 
 /**
@@ -91,6 +121,19 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   partyInvite: true,
   say: true,
   setChannel: true,
+  fightPlace: true,
+  fightSwap: true,
+  fightMoveControlled: true,
+  fightReady: true,
+  fightMove: true,
+  castSpell: true,
+  weaponAttack: true,
+  passTurn: true,
+  leaveFight: true,
+  kickFromFight: true,
+  challengePlayer: true,
+  acceptChallenge: true,
+  refuseChallenge: true,
 };
 
 export const AVAILABLE_INTENTS: ReadonlySet<string> = new Set(
@@ -101,6 +144,7 @@ export function handleIntent(
   state: SessionState,
   intent: Intent,
   now: number,
+  lang: LangData = EMPTY_LANG,
 ): IntentOutcome {
   switch (intent.type) {
     case "login":
@@ -147,6 +191,32 @@ export function handleIntent(
       return sayIntent(state, intent, now);
     case "setChannel":
       return setChannelIntent(state, intent, now);
+    case "fightPlace":
+      return fightPlaceIntent(state, intent, now);
+    case "fightSwap":
+      return fightSwapIntent(state, intent, now);
+    case "fightMoveControlled":
+      return fightMoveControlledIntent(state, intent, now);
+    case "fightReady":
+      return fightReadyIntent(state, intent, now);
+    case "fightMove":
+      return fightMoveIntent(state, intent, now);
+    case "castSpell":
+      return castSpellIntent(state, intent, now, lang);
+    case "weaponAttack":
+      return weaponAttackIntent(state, intent, now);
+    case "passTurn":
+      return passTurnIntent(state, intent, now);
+    case "leaveFight":
+      return leaveFightIntent(state, intent, now);
+    case "kickFromFight":
+      return kickFromFightIntent(state, intent, now);
+    case "challengePlayer":
+      return challengePlayerIntent(state, intent, now);
+    case "acceptChallenge":
+      return acceptChallengeIntent(state, intent, now);
+    case "refuseChallenge":
+      return refuseChallengeIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {

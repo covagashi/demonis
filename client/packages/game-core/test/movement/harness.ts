@@ -76,9 +76,12 @@ export function enterWorld(
     clock?: FakeClock;
     ownCell?: number;
     mapId?: number;
+    /** Personaje de la sesión (38 por defecto); los héroes del sprint 17 usan otro. */
+    characterId?: number;
   } = {},
 ): World {
   const id = opts.id ?? "h1";
+  const charId = opts.characterId ?? OWN_ID;
   const clock = opts.clock ?? createFakeClock(1000);
   const fake = createFakeTransport();
   const session = createSession({
@@ -93,20 +96,22 @@ export function enterWorld(
     account: "dctest1",
     password: "s3cretPW",
     serverId: 2,
-    characterId: OWN_ID,
+    characterId: charId,
   });
   emit(`HC${KEY}`);
-  for (const line of [...LOGIN_OK.slice(1), ...TICKET_AND_LIST]) emit(line);
+  for (const line of [...LOGIN_OK.slice(1), ...TICKET_AND_LIST]) {
+    emit(line.replace("38;Dcuno", `${charId};Dcuno`));
+  }
   const mapId = opts.mapId ?? 10000;
   const fx = loadMapFixture(mapId);
   for (const line of [
-    "ASK|38|Dcuno|1|8|0|80|-1|-1|-1|",
+    `ASK|${charId}|Dcuno|1|8|0|80|-1|-1|-1|`,
     "GCK|1|Dcuno",
     "AR6bk",
     `GDM|${mapId}|${fx.date}|${fx.keyHex}`,
     `GDM|${mapId}|${fx.date}||${fx.width}|${fx.height}|341|128|0|1|1|${plainOf(mapId)}|1`,
     "GDK",
-    playerGm(OWN_ID, opts.ownCell ?? 28),
+    playerGm(charId, opts.ownCell ?? 28),
   ]) {
     emit(line);
   }

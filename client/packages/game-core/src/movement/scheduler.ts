@@ -4,6 +4,12 @@
  * sesión es la activa: así los héroes en segundo plano (que no se dibujan) cierran sus
  * movimientos y no se quedan bloqueados con `GA;0`.
  *
+ * Sprint 17 (`docs/fight.md` sección 7): en pelea también envía el `Gt` diferido (tras los acuses
+ * propios y el `GA;102 -0` del lanzamiento, o a los 1500 ms), cierra el lanzamiento abierto y
+ * envía `GC1` tras `GE` o `GV` cuando no quedan acuses. Los envíos inmediatos se hacen dentro de
+ * `sync`, una vez por cambio de estado (el evento local que aplican cambia el estado y vuelve a
+ * llamar a `sync`).
+ *
  * `createSession` lo engancha en `notify()`: tras cada cambio de estado llama a `sync(state)`,
  * que programa un temporizador por acuse nuevo y cancela los de los acuses que desaparecen.
  */
@@ -11,6 +17,8 @@
 import { out } from "@dc/protocol";
 
 import type { Clock, TimerHandle } from "../clock";
+import { selectIsMyTurn } from "../selectors/fight";
+import { FIGHT_CAST_CLOSE_MS } from "../state/fight";
 import type { SessionState } from "../state/types";
 import type { LocalEvent } from "./local";
 import { MOVE_TRANSMIT_TIMEOUT_MS } from "./reducer";
@@ -37,7 +45,13 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
   const { clock } = opts;
   const acks = new Map<string, TimerHandle>();
   let transmit: { at: number; handle: TimerHandle } | null = null;
+  let cast: { openedAt: number; handle: TimerHandle } | null = null;
   let disposed = false;
+
+  function clearCast(): void {
+    if (cast !== null) clock.clearTimeout(cast.handle);
+    cast = null;
+  }
 
   function clearTransmit(): void {
     if (transmit !== null) clock.clearTimeout(transmit.handle);
@@ -48,6 +62,46 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
     for (const handle of acks.values()) clock.clearTimeout(handle);
     acks.clear();
     clearTransmit();
+    clearCast();
+  }
+
+  /** Cierre del lanzamiento, `Gt` en cola y `GC1` (sprint 17). */
+  function syncFight(state: SessionState): void {
+    const pf = state.pending.fight;
+    // Cierre a 1500 ms del lanzamiento propio sin `GA;102 -0`.
+    if (pf.castOpenSince === null) {
+      clearCast();
+    } else if (cast?.openedAt !== pf.castOpenSince) {
+      clearCast();
+      const openedAt = pf.castOpenSince;
+      cast = {
+        openedAt,
+        handle: clock.setTimeout(
+          () => {
+            cast = null;
+            if (!disposed) opts.apply({ type: "fight.castTimeout", openedAt });
+          },
+          openedAt + FIGHT_CAST_CLOSE_MS - clock.now(),
+        ),
+      };
+    }
+    const idle = state.pending.acks.length === 0;
+    // F3: `Gt` solo sin acuses ni lanzamiento abierto y en mi turno.
+    if (
+      pf.passQueued &&
+      idle &&
+      pf.castOpenSince === null &&
+      selectIsMyTurn(state)
+    ) {
+      opts.send(out.fight.pass());
+      opts.apply({ type: "fight.passSent" });
+      return;
+    }
+    // Decisión 7: no hay `GV` después de `GE`, el `GC1` lo envía el cliente.
+    if (pf.gameCreateDue && idle) {
+      opts.send(out.game.gameCreate());
+      opts.apply({ type: "fight.gameCreateSent" });
+    }
   }
 
   return {
@@ -95,6 +149,7 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
       } else {
         clearTransmit();
       }
+      syncFight(state);
     },
     dispose() {
       disposed = true;
