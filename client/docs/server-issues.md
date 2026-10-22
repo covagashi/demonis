@@ -82,3 +82,17 @@ Kotlin, `SocketManager.kt:1336`) y solo entrega `^` a jugadores de Incarnam (ár
 ## `eU1` no levanta al personaje sentado (sprint 16, revisión final, 22-oct-2026)
 
 `useEmote` (`02-game/src/game/GameClient.java:6099`) escribe `if (emote != 1 || emote != 19 && this.player.isSitted()) setSitted(false)`: con `emote == 1` y el personaje sentado la condición es verdadera, así que lo levanta (`ILS500`) y la línea 6106 (`setSitted(!isSitted())`) lo vuelve a sentar (`ILS250`). Un segundo `eU1` no levanta; de pie se vuelve moviéndose (`GameClient.java:6694`, `GA001` → `ILS500`). Captura: `fixtures/golden/hud/sit.jsonl` (sentar y mover). El cliente (sprint 23, emotes) debe levantar al personaje moviéndolo. Posible arreglo en el servidor: `&&` en lugar de `||`. No se toca el servidor sin permiso.
+
+## PM al cortar por placaje (sprint 17, T4, 22-oct-2026)
+
+Cuando el camino de un luchador se corta, `PathFinding.isValidPath` devuelve los pasos con signo negativo:
+`return -Steps` si `ValidSinglePath` contesta `stop` (`02-game/src/common/PathFinding.java:60-64`; `-Steps - 10000`
+para `stoptp`, :69-73). El corte al empezar un tramo con enemigos o trampas devuelve `Steps` positivo (:42-55).
+`Fight.onFighterDeplace` solo rechaza `nStep > curPm || nStep == -1000` (`02-game/src/fight/Fight.java:3715`), así
+que un valor negativo pasa, y a continuación hace `setCurFighterPm(getCurFighterPm() - nStep)` y
+`curFighterUsedPm += nStep` (`Fight.java:3729-3730`): con `nStep < 0` **suma** PM en el servidor. El signo se
+normaliza después (`if (nStep < 0) nStep = nStep * (-1)`, `Fight.java:3800-3802`) solo para el
+`GA;129;<id>;<id>,-<n>` que se difunde, de modo que el paquete anuncia un gasto de `n` PM mientras el servidor
+los acredita. Leído en el código, sin comprobar contra el servidor en marcha (no se usó el Docker). El cliente
+no lo corrige: muestra lo que digan `GA;129` y `GTM`. Posible arreglo en el servidor: usar `Math.abs(nStep)` en
+`Fight.java:3729-3730`. No se toca el servidor sin permiso.

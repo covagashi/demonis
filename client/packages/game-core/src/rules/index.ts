@@ -7,5 +7,8 @@ export * from "./movement";
 export * from "./pathcodec";
 export * from "./pathfinding";
 export * from "./picking";
+export * from "./reach";
 export * from "./regen";
+export * from "./spellCast";
+export * from "./tackle";
 export * from "./zones";
