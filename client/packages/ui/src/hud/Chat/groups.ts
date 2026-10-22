@@ -44,6 +44,8 @@ export interface ChatChannel {
   letter: string;
   dest: string;
   color: string;
+  /** Solo se ofrece en el menú a administradores. */
+  admin?: boolean;
 }
 
 export const CHAT_CHANNELS: readonly ChatChannel[] = [
@@ -55,7 +57,13 @@ export const CHAT_CHANNELS: readonly ChatChannel[] = [
   { letter: "b", dest: ":", color: "--c-chat-trade" },
   { letter: "i", dest: "^", color: "--c-chat-meetic" },
   { letter: "t", dest: "#", color: "--c-chat-whisper" },
+  { letter: "q", dest: "@", color: "--c-chat-admin", admin: true },
 ];
+
+/** Las líneas locales (error de envío) llevan id negativo y no dependen de los filtros. */
+export function isLocalLine(line: ChatLine): boolean {
+  return line.id < 0;
+}
 
 /** Grupo de filtro de una línea. */
 export function lineGroup(line: ChatLine): ChatGroupId {

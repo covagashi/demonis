@@ -243,6 +243,7 @@
   "hud.chat.channel.b": "Comercio",
   "hud.chat.channel.i": "Incarnam",
   "hud.chat.channel.t": "Equipo",
+  "hud.chat.channel.q": "Administración",
   "hud.chat.error.unknownCommand": "Comando desconocido: /{command}",
   "hud.chat.error.missingName": "Falta el nombre: /w nombre mensaje",
   "hud.chat.error.tooLong": "El mensaje es demasiado largo",

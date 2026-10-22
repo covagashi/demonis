@@ -103,4 +103,33 @@ describe("ChatPanel", () => {
     );
     expect(screen.getByText("No hay mensajes")).toBeTruthy();
   });
+
+  it("ChatPanel: local send error stays visible with Errors unchecked and uses the clock", () => {
+    const onSay = vi.fn(() => ({
+      ok: false as const,
+      reason: "selfWhisper" as const,
+    }));
+    const state = demoChatState();
+    render(
+      <ContextMenuProvider>
+        <ChatPanel
+          sessionId={state.sessionId}
+          lines={demoSelectedLines(state)}
+          channels={DEMO_CHANNELS}
+          onSay={onSay as never}
+          onSetChannel={vi.fn()}
+          showTime
+          now={() => new Date(2026, 9, 22, 13, 45).getTime()}
+        />
+      </ContextMenuProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Errores" }));
+    const input = screen.getByLabelText("Mensaje");
+    fireEvent.change(input, { target: { value: "/w Aldebrand hola" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(
+      screen.getByText("No puedes enviarte mensajes a ti mismo"),
+    ).toBeTruthy();
+    expect(screen.getByText(/\[13:45\]/)).toBeTruthy();
+  });
 });

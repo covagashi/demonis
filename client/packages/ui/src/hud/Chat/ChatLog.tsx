@@ -14,7 +14,13 @@ import { type MenuEntry, useContextMenu } from "../../components/ContextMenu";
 import { t } from "../../i18n";
 import { useUiScale } from "../../scale";
 import styles from "./ChatLog.module.css";
-import { CHAT_GROUPS, type ChatGroupId, lineColor, lineGroup } from "./groups";
+import {
+  CHAT_GROUPS,
+  type ChatGroupId,
+  isLocalLine,
+  lineColor,
+  lineGroup,
+} from "./groups";
 import { ItemLink } from "./ItemLink";
 
 export interface ChatLogProps {
@@ -81,12 +87,13 @@ export function ChatLog({
   const scrollRef = useRef<HTMLDivElement>(null);
   const stuck = useRef(true);
   const prevCount = useRef(0);
+  const filterKey = useRef("");
   const [unseen, setUnseen] = useState(0);
 
   const q = query.trim().toLowerCase();
   const visible = lines.filter(
     (l) =>
-      !hiddenGroups.has(lineGroup(l)) &&
+      (isLocalLine(l) || !hiddenGroups.has(lineGroup(l))) &&
       (q === "" || lineText(l).toLowerCase().includes(q)),
   );
 
@@ -109,7 +116,10 @@ export function ChatLog({
   useLayoutEffect(() => {
     const el = scrollRef.current;
     const count = visible.length;
-    const added = count - prevCount.current;
+    const key = `${q}|${[...hiddenGroups].sort().join(",")}`;
+    // Un cambio de filtros o de búsqueda reordena lo visible: no son mensajes nuevos.
+    const added = key === filterKey.current ? count - prevCount.current : 0;
+    filterKey.current = key;
     prevCount.current = count;
     if (el === null) return;
     if (stuck.current) {
@@ -117,7 +127,7 @@ export function ChatLog({
     } else if (added > 0) {
       setUnseen((n) => n + added);
     }
-  }, [visible.length, total]);
+  }, [visible.length, total, q, hiddenGroups]);
 
   const onScroll = (): void => {
     const el = scrollRef.current;

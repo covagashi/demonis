@@ -25,6 +25,10 @@ export interface ChatPanelProps {
   itemType?: (templateId: number) => string | undefined;
   /** Hora `[hh:mm]` en cada línea (ajuste local, apagado por defecto). */
   showTime?: boolean;
+  /** Reloj inyectable (ms); por defecto `Date.now`. */
+  now?: () => number;
+  /** Ofrece el canal de administración (`/q`). */
+  isAdmin?: boolean;
   defaultCollapsed?: boolean;
   /** Búsqueda abierta al montar (historias y pruebas). */
   defaultSearch?: string;
@@ -56,6 +60,8 @@ export function ChatPanel({
   onInviteToParty,
   itemType,
   showTime,
+  now = Date.now,
+  isAdmin = false,
   defaultCollapsed = false,
   defaultSearch,
   defaultLocalHidden,
@@ -111,7 +117,7 @@ export function ChatPanel({
     seq.current += 1;
     const line: ChatLine = {
       id: -seq.current,
-      at: 0,
+      at: now(),
       channel: "",
       kind: "error",
       parts: [{ t: "text", v: message }],
@@ -181,6 +187,7 @@ export function ChatPanel({
         onSay={onSay}
         onLocalError={addLocalError}
         connected={connected}
+        isAdmin={isAdmin}
         {...(onEscape === undefined ? {} : { onEscape })}
       />
     </aside>

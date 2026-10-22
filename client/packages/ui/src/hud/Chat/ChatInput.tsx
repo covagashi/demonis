@@ -31,6 +31,8 @@ export interface ChatInputProps {
   onLocalError: (message: string) => void;
   /** Sin conexión: la entrada queda deshabilitada. */
   connected?: boolean;
+  /** Ofrece el canal de administración (`/q`) en el menú. */
+  isAdmin?: boolean;
   /** Quita el foco de la entrada (devuelve el teclado al mundo). */
   onEscape?: () => void;
 }
@@ -45,6 +47,7 @@ export function ChatInput({
   onSay,
   onLocalError,
   connected = true,
+  isAdmin = false,
   onEscape,
 }: ChatInputProps): ReactElement {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -54,19 +57,23 @@ export function ChatInput({
   const history = useRef<string[]>([]);
   const cursor = useRef(-1);
   const refs = useRef<ChatItemRef[]>([]);
+  const valueRef = useRef("");
+  const draft = useRef("");
+  valueRef.current = value;
 
   useEffect(
     () =>
       subscribeChatInput(sessionId, (command) => {
         if (command.type === "item") {
           const tag = `[${command.item.name}]`;
-          setValue((v) => {
-            const next =
-              v === "" || v.endsWith(" ") ? `${v}${tag}` : `${v} ${tag}`;
-            if (next.length > MAX_LENGTH) return v;
+          const v = valueRef.current;
+          const next =
+            v === "" || v.endsWith(" ") ? `${v}${tag}` : `${v} ${tag}`;
+          if (next.length <= MAX_LENGTH) {
             refs.current.push(command.item);
-            return next;
-          });
+            valueRef.current = next;
+            setValue(next);
+          }
         } else {
           setValue(command.text.slice(0, MAX_LENGTH));
         }
@@ -122,15 +129,20 @@ export function ChatInput({
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
     if (event.key === "Enter") {
       event.preventDefault();
+      if (event.nativeEvent.isComposing) return;
       submit();
     } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       event.preventDefault();
       const step = event.key === "ArrowUp" ? 1 : -1;
-      cursor.current = Math.max(
+      const before = cursor.current;
+      const after = Math.max(
         -1,
-        Math.min(history.current.length - 1, cursor.current + step),
+        Math.min(history.current.length - 1, before + step),
       );
-      setValue(history.current[cursor.current] ?? "");
+      if (after === before) return;
+      if (before === -1) draft.current = value;
+      cursor.current = after;
+      setValue(after === -1 ? draft.current : (history.current[after] ?? ""));
     } else if (event.key === "Escape") {
       if (menuOpen) setMenuOpen(false);
       else {
@@ -183,7 +195,9 @@ export function ChatInput({
           role="menu"
           aria-label={t("hud.chat.channels")}
         >
-          {CHAT_CHANNELS.filter((c) => c.letter !== "t").map((c) => (
+          {CHAT_CHANNELS.filter(
+            (c) => c.letter !== "t" && (isAdmin || c.admin !== true),
+          ).map((c) => (
             <button
               key={c.letter}
               type="button"

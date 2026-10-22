@@ -93,4 +93,59 @@ describe("ChatInput", () => {
     enter();
     expect(onLocalError).toHaveBeenLastCalledWith("Comando desconocido: /zzz");
   });
+
+  it("ChatInput: arrows keep the typed text when history does not move", () => {
+    const { type, enter, input } = setup();
+    type("borrador");
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    expect(input.value).toBe("borrador");
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(input.value).toBe("borrador");
+    type("uno");
+    enter();
+    type("medio escrito");
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    expect(input.value).toBe("uno");
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(input.value).toBe("medio escrito");
+  });
+
+  it("ChatInput: /q switches to the admin channel", () => {
+    const { type, enter } = setup();
+    type("/q");
+    enter();
+    expect(screen.getByLabelText("Canal de la entrada").textContent).toBe("/q");
+  });
+
+  it("ChatInput: admin channel only in the menu for admins", () => {
+    const { unmount } = render(
+      <ChatInput sessionId="s9" onSay={vi.fn()} onLocalError={vi.fn()} />,
+    );
+    fireEvent.click(screen.getByLabelText("Canal de la entrada"));
+    expect(screen.queryByText("Administración")).toBeNull();
+    unmount();
+    render(
+      <ChatInput
+        sessionId="s9"
+        isAdmin
+        onSay={vi.fn()}
+        onLocalError={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByLabelText("Canal de la entrada"));
+    expect(screen.getByText("Administración")).toBeTruthy();
+  });
+
+  it("ChatInput: enter during IME composition does not send", () => {
+    const { type, input, onSay } = setup();
+    type("hola");
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    expect(onSay).not.toHaveBeenCalled();
+  });
+
+  it("chatInsertItem: is isolated per session", () => {
+    const { input } = setup();
+    act(() => chatInsertItem("s2", { templateId: 1, name: "A", effects: "" }));
+    expect(input.value).toBe("");
+  });
 });

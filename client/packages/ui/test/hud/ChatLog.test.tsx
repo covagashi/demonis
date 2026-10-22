@@ -136,4 +136,43 @@ describe("ChatLog", () => {
     expect(log.scrollTop).toBe(1000);
     expect(screen.queryByText(/Mensajes nuevos/)).toBeNull();
   });
+
+  it("ChatLog: filter or search changes do not count as new messages", () => {
+    const lines = [
+      line(1, "message", "*", "uno"),
+      line(2, "message", ":", "dos"),
+      line(3, "message", "*", "tres"),
+    ];
+    const { container, rerender } = render(
+      wrap(
+        <ChatLog
+          sessionId="s"
+          lines={lines}
+          hiddenGroups={new Set(["trade"])}
+        />,
+      ),
+    );
+    const log = container.querySelector('[role="log"]') as HTMLElement;
+    Object.defineProperty(log, "scrollHeight", {
+      configurable: true,
+      value: 1000,
+    });
+    log.scrollTop = 100;
+    fireEvent.scroll(log);
+    rerender(
+      wrap(<ChatLog sessionId="s" lines={lines} hiddenGroups={new Set()} />),
+    );
+    expect(screen.queryByText(/Mensajes nuevos/)).toBeNull();
+    rerender(
+      wrap(
+        <ChatLog
+          sessionId="s"
+          lines={lines}
+          hiddenGroups={new Set()}
+          query="uno"
+        />,
+      ),
+    );
+    expect(screen.queryByText(/Mensajes nuevos/)).toBeNull();
+  });
 });
