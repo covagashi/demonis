@@ -324,6 +324,29 @@ los tipos.
     `.d.ts`. `knip.jsonc` ya no ignora `@dc/game-core` en `assets-runtime` porque ahora se usa.
 14. `FightAction`, `FightDrop`, `FightResult` y `FightResultLine` se exportan desde `@dc/game-core` (ya
     estaban reexportados en `state/fight.ts`) para que `ui` no tenga que conocer `@dc/protocol`.
+15. Notas de T2 (firmas sin cambios; helper interno nuevo `selectors/fightNames.ts`, no exportado del paquete):
+    - `fightLogLines`: las claves de lang (`LOST_LP`, `WIN_LP`, `DIE`...) se leen de la familia `lang`; como
+      `assets-out/` no está versionado y no se pudo comprobar el texto real, cada clave lleva una plantilla
+      en español de respaldo en `fightLog.ts` (`TEMPLATES`). Los parámetros son `%1` = nombre y `%2` =
+      cantidad o nombre del hechizo o estado. Las líneas de XP, kamas, XP de gremio y de montura del hito
+      `end` son plantillas propias («Experiencia ganada: 1.250»), no claves de lang. De los `message`
+      solo se comentan 105, 106 y 107 (`REDUCE_DAMAGES`, `RETURN_SPELL_OK/NO`, `RETURN_DAMAGES`); el
+      orden de parámetros de esos tres sale de la memoria del Flash y está por confirmar.
+    - `fightFxCommands`: el `weapon` usa `anim1` siempre (el lang de clase no trae animación de arma). El
+      texto de fallo crítico es fijo («¡Fallo crítico!»). `lang` no interviene hoy.
+    - `selectSpellPreview`: el arma tiene alcance 1 a 1 y zona de una celda, y se puede lanzar si es mi
+      turno y la celda está a distancia 1 (sin PA ni LdV, que no manda Demonis). Con `poMax >= 63` el
+      alcance es todo el mapa (como el Flash) aunque el hechizo sea solo en línea. `allowedCells` y `reason`
+      de un hechizo son los de `selectSpellCast`, es decir la LdV del servidor (sprint 17).
+    - `selectMovePreview`: `path` es el camino completo previsto y `stopsAt` la celda donde cortaría el
+      servidor (`truncateAtTackle`); `tackleRisk` es verdadero con 1 a 3 enemigos junto a la celda de
+      salida (con 4 el servidor no placa).
+    - `selectTimeline`: un invisible conserva nombre y nivel pero `hp` y `hpMax` van a `null`. `hpMax`
+      cae a `hp` hasta el primer `GTM`.
+    - `selectFightResultView`: los ganadores son las líneas con `result` distinto de 0 (2 y 5; el 5,
+      recaudador, queda por confirmar con una captura); el nombre del título es el del propio (o el
+      del personaje si no aparece en el resultado); `xpBar` sale de la línea propia (`xpMin`, `xp`,
+      `xpMax`, `xpWon`).
 
 ## 12. Preguntas abiertas
 

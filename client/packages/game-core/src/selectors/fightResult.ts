@@ -7,6 +7,7 @@
 import type { LangData } from "../lang/types";
 import type { FightResult } from "../state/fight";
 import type { SessionState } from "../state/types";
+import { actorLangOf, itemName } from "./fightNames";
 
 /** Objeto ganado, con el nombre del lang `items`. */
 export interface FightResultDrop {
@@ -67,10 +68,108 @@ export interface FightResultView {
   xpBar: FightResultBar | null;
 }
 
+type ResultLine = Exclude<FightResult["lines"][number], { kind: "chest" }>;
+
+function dropsOf(
+  lang: LangData,
+  drops: ResultLine["drops"],
+): FightResultDrop[] {
+  return drops.map((d) => ({
+    templateId: d.templateId,
+    name: itemName(lang, d.templateId),
+    quantity: d.quantity,
+    rarity: d.rarity,
+  }));
+}
+
+/** Nombre de una fila: un monstruo trae el id de plantilla como texto y se busca en el lang. */
+function rowName(lang: LangData, line: ResultLine): string {
+  if (line.id < 0 && /^\d+$/.test(line.name)) {
+    return actorLangOf(lang).monster(Number(line.name))?.name ?? line.name;
+  }
+  return line.name;
+}
+
+function rowOf(
+  lang: LangData,
+  line: ResultLine,
+  ownId: number | undefined,
+): FightResultRow {
+  const xp = {
+    min: line.xpMin,
+    value: line.xp,
+    max: line.xpMax,
+    gained: line.xpWon,
+  };
+  const common = {
+    id: line.id,
+    name: rowName(lang, line),
+    level: line.level,
+    dead: line.dead,
+    isMe: line.id === ownId,
+    kamas: line.kamas,
+    drops: dropsOf(lang, line.drops),
+  };
+  if (line.kind === "honor") {
+    return {
+      ...common,
+      xp,
+      guildXp: 0,
+      mountXp: 0,
+      honour: {
+        min: line.honorMin,
+        value: line.honor,
+        max: line.honorMax,
+        gained: line.honorWon,
+      },
+      dishonour: { value: line.dishonor, gained: line.dishonorWon },
+    };
+  }
+  return {
+    ...common,
+    xp,
+    guildXp: line.xpGuild,
+    mountXp: line.xpMount,
+    honour: null,
+    dishonour: null,
+  };
+}
+
+/**
+ * Vista del resultado (`GameResult` y `GameResultLight`). Los ganadores son las líneas con
+ * `result` 2 (y 5, recaudador, mientras no se confirme con una captura) y los perdedores las de
+ * `result` 0; las líneas de cofre no tienen fila. El título usa el nombre del personaje propio.
+ */
 export function selectFightResultView(
-  _result: FightResult,
-  _state: SessionState,
-  _lang: LangData,
+  result: FightResult,
+  state: SessionState,
+  lang: LangData,
 ): FightResultView {
-  throw new Error("sprint 18 T2: sin implementar");
+  const ownId = state.character?.id;
+  const lines = result.lines.filter((l): l is ResultLine => l.kind !== "chest");
+  const rows = lines.map((l) => ({ line: l, row: rowOf(lang, l, ownId) }));
+  const winners = rows.filter(({ line }) => line.result !== 0);
+  const own = rows.find(({ row }) => row.isMe);
+  const won = own !== undefined && own.line.result !== 0;
+  const name = own?.row.name ?? state.character?.name ?? "";
+  return {
+    won,
+    title: `${won ? "Victoria" : "Fin del combate"} · ${name}`,
+    durationMs: result.durationMs,
+    stars: result.stars,
+    aggression: result.type === 1,
+    me:
+      own === undefined
+        ? null
+        : {
+            xp: own.line.xpWon,
+            kamas: own.line.kamas,
+            guildXp: own.row.guildXp,
+            mountXp: own.row.mountXp,
+            drops: own.row.drops,
+          },
+    winners: winners.map(({ row }) => row),
+    losers: rows.filter(({ line }) => line.result === 0).map(({ row }) => row),
+    xpBar: own?.row.xp ?? null,
+  };
 }
