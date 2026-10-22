@@ -400,3 +400,10 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   `Fight.java:5178`) llega después.
 - **NPE intermitente al aceptar un duelo.** Documentado en `docs/server-issues.md`; el e2e de T7 lo sufre 3 de 8
   veces. Pendiente de permiso para tocar el servidor.
+
+## Sprint 18, e2e
+
+- **Preparación intermitente de `sprint18-fight`.** 1 de 4 ejecuciones (22-oct) falló antes del desafío: el bot
+  (`dctest2`) esperó 10 s en `waitForState` a ver a los personajes en sus celdas del mapa 10000 justo después del
+  `resetCharacter` de la ejecución anterior. Subir esa espera o esperar a que el login suelte las cuentas antes
+  de colocar.

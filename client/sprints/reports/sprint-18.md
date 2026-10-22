@@ -112,7 +112,7 @@ cd apps/desktop && pnpm exec playwright test --project=ui sprint18-fight
 `pnpm test:ui -- sprint18-fight` tal cual ejecuta antes el catálogo de Ladle; con la máquina en swap fallaron 8
 capturas del chat por tiempo, que repetidas en reposo pasan 8 de 8.
 
-E2E tras la ronda final: la réplica `replay fight-pvm shows timeline and result` pasa (30,4 s). El duelo en vivo no se pudo repetir: otra sesión de la máquina la dejó con carga de 45 a 150 y sin memoria, y el kernel mató por OOM el contenedor `demonis-game` en mitad del test (`OOMKilled=true`, 22-oct 19:11). Ver «Pendiente».
+E2E tras la ronda final (22-oct, con 64 GB de swap en disco añadidos a petición del usuario tras los OOM de la tarde): `cd apps/desktop && pnpm exec playwright test --project=ui sprint18-fight`, cuatro ejecuciones: 2 passed (25,7 s), 1 failed + 1 passed, 2 passed (24,3 s) y 2 passed (23,4 s). El fallo fue en la preparación, antes del desafío: el bot esperó 10 s a ver a los dos personajes en su celda del mapa 10000 justo después del reset de la ejecución anterior (anotado en el backlog).
 
 ## Capturas
 
@@ -140,6 +140,5 @@ modo Criaturas (por su clase), anotado en `fight-ui.md` §12.
 
 ## Pendiente
 
-- Repetir `cd apps/desktop && pnpm exec playwright test --project=ui sprint18-fight` dos veces con la máquina en reposo, tras los arreglos de la revisión final (`a54f7cb` a `d16c7f5`). Antes de ellos pasó 2 de 2, dos veces.
 - Comparación con capturas del Flash de pelea (`fixtures/visual/flash/fight/`, guion en
   `docs/visual-capture.md`): `BLOQUEADO` hasta que el usuario las aporte.
