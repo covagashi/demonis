@@ -30,6 +30,8 @@ export interface WindowProps {
   initialPosition?: Point;
   /** Atajo de teclado que se muestra en la cabecera («I», «S»…). */
   shortcut?: string;
+  /** Selector CSS del elemento que recibe el foco al abrir; por defecto, el primero del cuerpo. */
+  initialFocus?: string;
   children: ReactNode;
 }
 
@@ -50,6 +52,7 @@ export function Window({
   resizable = false,
   initialPosition,
   shortcut,
+  initialFocus,
   children,
 }: WindowProps): ReactElement {
   const manager = useWindowManager();
@@ -77,8 +80,12 @@ export function Window({
   const { register } = manager;
   useEffect(() => register(id, () => onCloseRef.current()), [register, id]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: el foco inicial solo cuenta al montar
   useEffect(() => {
     const first =
+      (initialFocus === undefined
+        ? null
+        : rootRef.current?.querySelector<HTMLElement>(initialFocus)) ??
       bodyRef.current?.querySelector<HTMLElement>(FOCUSABLE) ??
       rootRef.current?.querySelector<HTMLElement>(FOCUSABLE);
     first?.focus();

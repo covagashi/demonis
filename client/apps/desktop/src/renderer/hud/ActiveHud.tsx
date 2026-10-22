@@ -35,7 +35,9 @@ import {
   useState,
 } from "react";
 
+import { openFightResult } from "../fight/resultStore";
 import { setChatSettings, useChatSettings } from "./chatSettings";
+import { useFightSettings } from "./fightSettings";
 import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellName } from "./langLookup";
 
@@ -98,6 +100,7 @@ export function ActiveHudLeft({
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const { generalWarned, showTime } = useChatSettings();
+  const { resultMode } = useFightSettings();
   useHudEscape();
   // `selectChatLines` memoiza cada línea resuelta: solo se rehace la lista.
   const lines = state === null ? [] : selectChatLines(state, lang);
@@ -143,6 +146,7 @@ export function ActiveHudLeft({
           }
           onPosition={onPosition}
           onInviteToParty={(name) => void send({ type: "partyInvite", name })}
+          onFightResult={() => openFightResult(state.sessionId, resultMode)}
           itemType={itemType}
         />
       </div>

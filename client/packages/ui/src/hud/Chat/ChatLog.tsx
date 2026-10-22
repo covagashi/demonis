@@ -39,6 +39,8 @@ export interface ChatLogProps {
   onPosition?: (x: number, y: number) => void;
   onWhisper?: (name: string) => void;
   onInviteToParty?: (name: string) => void;
+  /** Enlace «Combate terminado» (sprint 18, T6): reabre el último resultado de pelea. */
+  onFightResult?: () => void;
 }
 
 /** Margen en unidades lógicas dentro del cual se considera que el registro está abajo. */
@@ -82,6 +84,7 @@ export function ChatLog({
   onPosition,
   onWhisper,
   onInviteToParty,
+  onFightResult,
 }: ChatLogProps): ReactElement {
   const scale = useUiScale();
   const menu = useContextMenu();
@@ -203,8 +206,20 @@ export function ChatLog({
           </span>
         );
       case "fightResult":
-        // Sprint 18, T6: botón que reabre el resultado. Hasta entonces, texto.
-        return <span key={key}>{part.v}</span>;
+        // Sprint 18, T6: botón que reabre el resultado; sin manejador, texto.
+        return onFightResult === undefined ? (
+          <span key={key}>{part.v}</span>
+        ) : (
+          <button
+            key={key}
+            type="button"
+            className={styles.pos}
+            title={t("hud.chat.fightResult")}
+            onClick={onFightResult}
+          >
+            {part.v}
+          </button>
+        );
       case "item":
         return (
           <ItemLink

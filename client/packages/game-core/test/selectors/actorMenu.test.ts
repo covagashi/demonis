@@ -52,11 +52,29 @@ describe("buildActorMenu", () => {
     });
     expect(invite?.disabledReason).toBeUndefined();
     expect(exchange?.disabledReason).toBe("Disponible en el sprint 22");
-    expect(challenge?.disabledReason).toBe("Disponible en el sprint 18");
+    expect(challenge?.disabledReason).toBeUndefined();
     expect(sheet?.disabledReason).toBe("Disponible en el sprint 23");
-    for (const m of [exchange, challenge, sheet]) {
+    for (const m of [exchange, sheet]) {
       expect(m?.intent).toBeUndefined();
     }
+  });
+
+  it("ActorMenu: challenge enabled", () => {
+    const menu = buildActorMenu(actorOf(player({ id: 5 })), ctx());
+    const challenge = menu.find((m) => m.id === "challenge");
+    expect(challenge?.disabledReason).toBeUndefined();
+    expect(challenge?.intent).toEqual({ type: "challengePlayer", playerId: 5 });
+    const inFight = buildActorMenu(
+      actorOf(player({ id: 5 })),
+      ctx({ inFight: true }),
+    ).find((m) => m.id === "challenge");
+    expect(inFight?.intent).toBeUndefined();
+    expect(inFight?.disabledReason).toBe("No disponible en pelea");
+    const missing = buildActorMenu(
+      actorOf(player({ id: 5 })),
+      ctx({ availableIntents: new Set() }),
+    ).find((m) => m.id === "challenge");
+    expect(missing?.disabledReason).toBe("Disponible en el sprint 18");
   });
 
   it("disables the party invite when the intent is not registered", () => {

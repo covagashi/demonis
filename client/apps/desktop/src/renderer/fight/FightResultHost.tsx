@@ -1,0 +1,81 @@
+/**
+ * Resultado de pelea de la sesión activa (sprint 18, T6). Al llegar `GE` (`FightState.result`, y
+ * `lastFightResult` cuando el mapa ya se ha recargado) abre la ventana completa o la compacta según
+ * `settings.fight.resultMode`; el enlace del chat la reabre. Es la ventana de `GameResult` y
+ * `GameResultLight` del Flash: el compacto sin datos del propio cae al completo.
+ */
+
+import {
+  type FightResult,
+  type LangData,
+  type SessionState,
+  selectFightResultView,
+} from "@dc/game-core";
+import {
+  FightResultCompact,
+  FightResultWindow,
+  useActiveSession,
+} from "@dc/ui";
+import { type ReactElement, useEffect, useRef } from "react";
+
+import { useFightSettings } from "../hud/fightSettings";
+import {
+  closeFightResult,
+  openFightResult,
+  useFightResultPanel,
+} from "./resultStore";
+
+const selectState = (s: SessionState | null): SessionState | null => s;
+
+/** Último resultado de la sesión: el de la pelea que acaba de terminar o el de la anterior. */
+export function currentFightResult(state: SessionState): FightResult | null {
+  return state.fight?.result ?? state.lastFightResult;
+}
+
+export function FightResultHost({
+  lang,
+}: {
+  lang: LangData;
+}): ReactElement | null {
+  const state = useActiveSession(selectState);
+  const { resultMode } = useFightSettings();
+  const sessionId = state?.sessionId ?? "";
+  const panel = useFightResultPanel(sessionId);
+  const result = state === null ? null : currentFightResult(state);
+  // Último resultado visto por sesión: al montar o cambiar de héroe no se abre el de una pelea vieja.
+  const seen = useRef(new Map<string, FightResult | null>());
+  useEffect(() => {
+    if (sessionId === "") return;
+    if (!seen.current.has(sessionId)) {
+      seen.current.set(sessionId, result);
+      return;
+    }
+    if (seen.current.get(sessionId) === result) return;
+    seen.current.set(sessionId, result);
+    if (result !== null) openFightResult(sessionId, resultMode);
+  }, [sessionId, result, resultMode]);
+
+  if (state === null || result === null || !panel.open) return null;
+  const view = selectFightResultView(result, state, lang);
+  const close = (): void => closeFightResult(sessionId);
+  if (panel.mode === "compact" && view.me !== null) {
+    return (
+      <FightResultCompact
+        key={sessionId}
+        sessionId={sessionId}
+        view={view}
+        onExpand={() => openFightResult(sessionId, "full")}
+        onClose={close}
+      />
+    );
+  }
+  return (
+    <FightResultWindow
+      key={sessionId}
+      sessionId={sessionId}
+      view={view}
+      onCompact={() => openFightResult(sessionId, "compact")}
+      onClose={close}
+    />
+  );
+}

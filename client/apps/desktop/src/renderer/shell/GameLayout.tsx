@@ -11,6 +11,8 @@ export interface GameLayoutProps {
   hudRight?: ReactNode;
   /** Banda inferior del HUD (sprint 16). */
   hudBottom?: ReactNode;
+  /** Paneles y diálogos sobre todo el lienzo (resultado de pelea, duelo; sprint 18). */
+  hudWindows?: ReactNode;
 }
 
 /**
@@ -23,6 +25,7 @@ export function GameLayout({
   hudLeft,
   hudRight,
   hudBottom,
+  hudWindows,
 }: GameLayoutProps): ReactElement {
   return (
     <div className={styles.layout} data-layout="game">
@@ -40,6 +43,7 @@ export function GameLayout({
       <div className={styles.bottom} data-slot="hud-bottom">
         {hudBottom}
       </div>
+      {hudWindows}
     </div>
   );
 }

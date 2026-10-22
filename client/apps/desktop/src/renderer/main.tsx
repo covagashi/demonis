@@ -5,6 +5,7 @@ import "./app.css";
 import { createSession, systemClock } from "@dc/game-core";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { FightPanels } from "./fight/FightPanels";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
 import { hydrateChatSettings } from "./hud/chatSettings";
 import { hydrateFightSettings } from "./hud/fightSettings";
@@ -68,6 +69,7 @@ async function start(): Promise<void> {
         services={services}
         hudLeft={<ActiveHudLeft lang={lang} />}
         hudBottom={<ActiveBanner lang={lang} now={worldNow(boot)} />}
+        hudWindows={<FightPanels lang={lang} />}
         world={
           <ActiveWorld
             assetsBaseUrl={assetsBaseUrl}
