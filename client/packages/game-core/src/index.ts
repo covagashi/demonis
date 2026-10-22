@@ -132,6 +132,7 @@ export {
   type QuickSetEntry,
   type RosterSlot,
   rosterWithSessions,
+  routeAudio,
   type ShortcutAction,
   type ShortcutKey,
   selectLast,
