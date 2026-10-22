@@ -1,0 +1,263 @@
+import type {
+  HeroCard as HeroCardData,
+  HeroesPreferences,
+  HeroesSnapshot,
+  HeroNotice,
+  HeroSessionView,
+  PortraitModifier,
+  SessionId,
+} from "@dc/game-core";
+import type { ReactElement, ReactNode } from "react";
+
+import { Tabs } from "../../components/Tabs";
+import { Tooltip } from "../../components/Tooltip";
+import { t } from "../../i18n";
+import { ConnectionsSection } from "../ConnectionsSection";
+import { HeroCard } from "../HeroCard";
+import {
+  isPlannedMaster,
+  isSelectedForActions,
+  withSelected,
+  withToggledMaster,
+} from "../preferences";
+import styles from "./HeroesPanel.module.css";
+
+export type HeroesTab =
+  | "team"
+  | "inventories"
+  | "characteristics"
+  | "spells"
+  | "shortcuts";
+
+export interface HeroesPanelProps {
+  /** `useHeroes()` (C8). */
+  snapshot: HeroesSnapshot;
+  /** `useHeroCard(id)` de cada sesión; una sesión sin entrada se pinta sin datos de tarjeta. */
+  cards: Readonly<Partial<Record<SessionId, HeroCardData | null>>>;
+  /** `heroes.preferences`: selección para las acciones y maestro previsto. */
+  preferences: HeroesPreferences;
+  /** `heroes.controls.portraitModifier`. */
+  portraitModifier: PortraitModifier;
+  /** Icono de clase de cada tarjeta; sin él, la inicial. */
+  portraitUrl?: (session: HeroSessionView) => string | null;
+  /** `heroesStore.load()` devolvió errores: «Ajustes de equipo no válidos; el fichero se conserva». */
+  storeError?: boolean;
+  /**
+   * Hay perfiles guardados desconectados para «Conectar el equipo». Por defecto, si alguna fila
+   * del gestor está desconectada.
+   */
+  teamConnectable?: boolean;
+  /** Pestaña visible (controlada); sin ella, el panel empieza en «Equipo». */
+  tab?: HeroesTab;
+  onTabChange?: (tab: HeroesTab) => void;
+  /** Contenido de la pestaña «Atajos» (`ShortcutsTab`, T9). */
+  shortcutsTab?: ReactNode;
+  /** «Herramientas → Equipos guardados» bajo las tarjetas (`CompositionsSection`, T9). */
+  compositionsSection?: ReactNode;
+  /** Botón cerrar (el host también cierra con `Alt+H` y `Esc`). */
+  onClose: () => void;
+  onSetEnabled: (enabled: boolean) => void;
+  /** Abre `AccountDialog` para una cuenta nueva (T9). */
+  onAddAccount: () => void;
+  onSetAutoSwitch: (value: boolean) => void;
+  onSetLocked: (value: boolean) => void;
+  onConnectTeam: () => void;
+  onSelect: (id: SessionId) => void;
+  onConnect: (id: SessionId) => void;
+  onDisconnect: (id: SessionId) => void;
+  onRemove: (id: SessionId) => void;
+  /** Abre `AccountDialog` en modo edición (T9). */
+  onEditAccount: (id: SessionId) => void;
+  /** Preferencias nuevas (selección o maestro); el host las valida y guarda. */
+  onPreferencesChange: (next: HeroesPreferences) => void;
+}
+
+const UNAVAILABLE: Readonly<Partial<Record<HeroesTab, number>>> = {
+  inventories: 20,
+  characteristics: 21,
+  spells: 21,
+};
+
+const TAB_ORDER: readonly HeroesTab[] = [
+  "team",
+  "inventories",
+  "characteristics",
+  "spells",
+  "shortcuts",
+];
+
+function noticeText(notice: HeroNotice): string {
+  if (notice.kind === "turn-active") return notice.text;
+  const base = `${notice.text}: ${notice.name}`;
+  return notice.detail === undefined ? base : `${base} (${notice.detail})`;
+}
+
+function CloseIcon(): ReactElement {
+  return (
+    <svg viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2 2l8 8M10 2l-8 8" />
+    </svg>
+  );
+}
+
+/**
+ * Panel Héroes (sprint 19, T8; `mode-heros.png`, columna derecha): 440×800 anclado a la derecha
+ * sobre el mundo, cabecera de madera, pestañas y la pestaña «Equipo» con «Conexiones y ajustes»,
+ * los avisos y una tarjeta por héroe. Presentacional: recibe el `HeroesSnapshot`, las tarjetas, las
+ * preferencias y callbacks; no conoce el gestor ni la red.
+ */
+export function HeroesPanel({
+  snapshot,
+  cards,
+  preferences,
+  portraitModifier,
+  portraitUrl,
+  storeError = false,
+  teamConnectable,
+  tab,
+  onTabChange,
+  shortcutsTab,
+  compositionsSection,
+  onClose,
+  onSetEnabled,
+  onAddAccount,
+  onSetAutoSwitch,
+  onSetLocked,
+  onConnectTeam,
+  onSelect,
+  onConnect,
+  onDisconnect,
+  onRemove,
+  onEditAccount,
+  onPreferencesChange,
+}: HeroesPanelProps): ReactElement {
+  const connectable =
+    teamConnectable ??
+    snapshot.sessions.some((s) => s.status === "disconnected");
+  const notices = [...snapshot.notices].reverse();
+
+  const team = (
+    <div className={styles.team}>
+      {storeError && (
+        <p className={styles.storeError} role="alert">
+          {t("heroes.storeError")}
+        </p>
+      )}
+      <ConnectionsSection
+        enabled={snapshot.enabled}
+        autoSwitch={snapshot.autoSwitch}
+        locked={snapshot.locked}
+        sessions={snapshot.sessions.length}
+        limit={snapshot.limit}
+        teamConnectable={connectable}
+        onSetEnabled={onSetEnabled}
+        onAddAccount={onAddAccount}
+        onSetAutoSwitch={onSetAutoSwitch}
+        onSetLocked={onSetLocked}
+        onConnectTeam={onConnectTeam}
+      />
+      {notices.length > 0 && (
+        <section className={styles.notices} aria-label={t("heroes.notices")}>
+          <ol>
+            {notices.map((notice) => (
+              <li
+                key={`${notice.at}-${notice.sessionId}-${notice.kind}`}
+                data-kind={notice.kind}
+              >
+                {noticeText(notice)}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <div className={styles.cards}>
+        {snapshot.sessions.map((session) => (
+          <HeroCard
+            key={session.id}
+            session={session}
+            card={cards[session.id] ?? null}
+            active={snapshot.activeId === session.id}
+            plannedMaster={isPlannedMaster(preferences, session)}
+            selectedForActions={isSelectedForActions(preferences, session)}
+            portraitUrl={portraitUrl?.(session) ?? null}
+            portraitModifier={portraitModifier}
+            canConnect={session.primary || snapshot.enabled}
+            onSelect={() => onSelect(session.id)}
+            onConnect={() => onConnect(session.id)}
+            onDisconnect={() => onDisconnect(session.id)}
+            onRemove={() => onRemove(session.id)}
+            onEditAccount={() => onEditAccount(session.id)}
+            onSelectedChange={(checked) =>
+              onPreferencesChange(withSelected(preferences, session, checked))
+            }
+            onToggleMaster={() =>
+              onPreferencesChange(withToggledMaster(preferences, session))
+            }
+          />
+        ))}
+        {snapshot.sessions.length <= 1 && !snapshot.enabled && (
+          <p className={styles.empty}>{t("heroes.empty")}</p>
+        )}
+      </div>
+      {compositionsSection}
+    </div>
+  );
+
+  const content: Record<HeroesTab, ReactNode> = {
+    team,
+    inventories: null,
+    characteristics: null,
+    spells: null,
+    shortcuts: shortcutsTab ?? null,
+  };
+
+  return (
+    <aside
+      className={styles.panel}
+      aria-label={t("heroes.title")}
+      data-heroes-panel=""
+      data-enabled={snapshot.enabled || undefined}
+    >
+      <header className={styles.header}>
+        <h2 className={styles.title}>{t("heroes.title")}</h2>
+        <button
+          type="button"
+          className={styles.close}
+          aria-label={t("heroes.close")}
+          onClick={onClose}
+        >
+          <CloseIcon />
+        </button>
+      </header>
+      <Tabs
+        className={styles.tabs ?? ""}
+        {...(tab === undefined ? { defaultValue: "team" } : { value: tab })}
+        {...(onTabChange === undefined
+          ? {}
+          : {
+              onValueChange: (next: string) => onTabChange(next as HeroesTab),
+            })}
+        items={TAB_ORDER.map((id) => {
+          const sprint = UNAVAILABLE[id];
+          const label = t(`heroes.tab.${id}`);
+          return {
+            value: id,
+            disabled: sprint !== undefined,
+            label:
+              sprint === undefined ? (
+                label
+              ) : (
+                <Tooltip
+                  content={t("heroes.tab.unavailable", { sprint })}
+                  side="bottom"
+                >
+                  <span>{label}</span>
+                </Tooltip>
+              ),
+            content: content[id],
+          };
+        })}
+      />
+    </aside>
+  );
+}

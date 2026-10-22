@@ -8,15 +8,18 @@
   min-width: calc(120 * var(--u));
 }
 
-.bar[data-kind="energy"] {
+.bar[data-kind="energy"],
+.slim[data-kind="energy"] {
   --gauge-color: var(--c-energy);
 }
 
-.bar[data-kind="pods"] {
+.bar[data-kind="pods"],
+.slim[data-kind="pods"] {
   --gauge-color: var(--c-pods);
 }
 
-.bar[data-kind="xp"] {
+.bar[data-kind="xp"],
+.slim[data-kind="xp"] {
   --gauge-color: var(--c-xp);
 }
 
@@ -127,4 +130,61 @@
 .ringMax {
   font-size: var(--fs-xs);
   color: var(--c-text-muted);
+}
+
+/* Variante slim (panel Héroes, `mode-heros.png`): icono a la izquierda, texto arriba, barra de 6. */
+.slim {
+  --gauge-color: var(--c-hp);
+
+  display: grid;
+  grid-template-columns: calc(18 * var(--u)) 1fr;
+  grid-template-rows: auto calc(6 * var(--u));
+  column-gap: var(--space-2);
+  row-gap: calc(2 * var(--u));
+  align-items: center;
+  width: 100%;
+}
+
+.slimIcon {
+  display: inline-flex;
+  grid-row: 1 / span 2;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+.slimIcon > svg,
+.slimIcon > img {
+  width: 100%;
+  height: 100%;
+}
+
+.slimText {
+  grid-column: 2;
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  color: var(--c-text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.slimTrack {
+  position: relative;
+  grid-column: 2;
+  height: calc(6 * var(--u));
+  background: var(--c-track);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.slimBare {
+  grid-template-columns: 1fr;
+}
+
+.slimBare > .slimText,
+.slimBare > .slimTrack {
+  grid-column: 1;
+}
+
+.slimTrack > .fill {
+  box-shadow: none;
 }

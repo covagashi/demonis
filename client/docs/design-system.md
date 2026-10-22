@@ -144,7 +144,7 @@ de las pantallas previas queda quieta).
 | `TextField` | `<input>` | etiqueta, ayuda, error (`aria-invalid`), contraseña con mostrar, contador | 15 T2 |
 | `Checkbox` | Base UI `Checkbox` | marcado, sin marcar, deshabilitado | 15 T2 |
 | `NumberInput` | Base UI `NumberField` | `min`, `max`, `step`, `Shift` ×10, recorte al perder el foco | 15 T2 |
-| `Gauge` | `role="meter"` | barra (`hp`, `energy`, `pods`, `xp`) y anillo; `max = 0` vacía | 15 T2 |
+| `Gauge` | `role="meter"` | barra (`hp`, `energy`, `pods`, `xp`), anillo y `slim` (barra de 6 con icono y texto encima, tarjetas de Héroes, 19 T8); `max = 0` vacía | 15 T2 |
 | `Tooltip` | Base UI `Tooltip` | abre a 120 ms, cierra a 180 ms | 15 T2 |
 | `Tabs` | Base UI `Tabs` | activa, inactiva, flechas | 15 T2 |
 | `Window` y `WindowManager` | propio | aspecto de la ventana v9 aprobada (cabecera de 38 en `--c-wood-600`, cerrar redondo de 28 en `--c-accent`, cuerpo `--c-parch-50`, `--shadow-panel`); arrastre limitado al lienzo, posición en `ui.layout`, `Esc` | 15 T3 |
@@ -155,6 +155,8 @@ de las pantallas previas queda quieta).
 | `Banner`, `HeartGauge`, `Minimap`, `MenuButtons`, `QuickBar` (`src/hud/`) | propio | presentacionales: reciben los datos ya seleccionados con `selectors/hud` de `@dc/game-core`; normal, sin personaje, en pelea, barra vacía, pendiente (revierte a los 3 s), error de assets (iniciales) | 16 T4 |
 | `ChatPanel`, `ChatFilters`, `ChatLog`, `ChatInput`, `ItemLink` (`src/hud/Chat/`) | propio, `@tanstack/react-virtual` | presentacionales; vacío, normal, filtrado, parcial, plegado, error de envío, sin conexión, búsqueda; fondo `--c-parch-50-62` con `backdrop-filter`; `chatInsertItem` con `Mayús+clic` | 16 T5 |
 | `MapInfo` (`src/hud/`) | propio | zona y coordenadas sobre el mundo; pastilla «En combate · tu turno» | 16 T4 |
+| `Collapsible` | Base UI `Collapsible` | cabecera `--c-parch-400` con flecha, abierta y cerrada | 19 T8 |
+| `HeroesPanel`, `HeroCard`, `ConnectionsSection` (`src/heroes/`) | propio | presentacionales: `HeroesSnapshot`, tarjetas de `selectHeroCard`, preferencias y callbacks; panel 440×800 a la derecha; tarjeta 408 (consultada `--c-parch-100` con borde 2 `--c-accent-soft`, turno activo borde 3 `--c-accent`); desconectada, conectando, esperando al usuario, mundo, combate, turnos y error de conexión | 19 T8 |
 
 ## Cifras
 

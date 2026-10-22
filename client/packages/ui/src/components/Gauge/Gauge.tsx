@@ -15,8 +15,11 @@ export interface GaugeProps {
   /** Nombre accesible si no hay `label`. */
   ariaLabel?: string;
   icon?: ReactNode;
-  /** `bar` (por defecto) o `ring`, el anillo circular del corazón del HUD (sprint 16). */
-  variant?: "bar" | "ring";
+  /**
+   * `bar` (por defecto), `ring` (anillo del corazón del HUD, sprint 16) o `slim` (barra de 6 con
+   * el icono y el texto encima, tarjetas del panel Héroes, sprint 19).
+   */
+  variant?: "bar" | "ring" | "slim";
   className?: string;
 }
 
@@ -82,6 +85,30 @@ export function Gauge({
           <span className={styles.ringValue}>{formatNumber(value)}</span>
           <span className={styles.ringMax}>{formatNumber(max)}</span>
         </span>
+      </div>
+    );
+  }
+  if (variant === "slim") {
+    return (
+      <div
+        {...common}
+        className={[
+          styles.slim,
+          icon === undefined ? styles.slimBare : undefined,
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {icon !== undefined && (
+          <span className={styles.slimIcon} aria-hidden="true">
+            {icon}
+          </span>
+        )}
+        <span className={styles.slimText}>{text}</span>
+        <div className={styles.slimTrack}>
+          <div className={styles.fill} style={{ width: `${ratio * 100}%` }} />
+        </div>
       </div>
     );
   }

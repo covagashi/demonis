@@ -8,6 +8,7 @@ import { createRoot } from "react-dom/client";
 import { ActiveFightHud } from "./fight/ActiveFightHud";
 import { FightOptionsButton } from "./fight/FightOptionsButton";
 import { FightPanels } from "./fight/FightPanels";
+import { installHeroesDemo } from "./heroes/heroesDemo";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
 import { hydrateChatSettings } from "./hud/chatSettings";
 import { hydrateFightSettings } from "./hud/fightSettings";
@@ -64,6 +65,9 @@ async function start(): Promise<void> {
 
   void hydrateChatSettings(window.dc?.store);
   void hydrateFightSettings(window.dc?.store);
+
+  // Capturas del panel Héroes (sprint 19, T8): solo en modo de pruebas.
+  if (boot.test === true) installHeroesDemo(assetsBaseUrl);
 
   const showPerf = import.meta.env.DEV || boot.perf;
   // Un único reloj de sesión para el mundo, el banner y la pelea (misma identidad).
