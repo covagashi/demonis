@@ -220,6 +220,7 @@ describe("FightResultWindow", () => {
       ),
     );
     expect(screen.getByRole("heading", { name: "Derrota" })).toBeTruthy();
+    expect(screen.getByRole("dialog").getAttribute("data-tone")).toBe("danger");
     expect(screen.queryByRole("region", { name: "Ganadores" })).toBeNull();
     expect(screen.getByRole("region", { name: "Perdedores" })).toBeTruthy();
   });
@@ -255,6 +256,98 @@ describe("FightResultWindow", () => {
     expect(screen.queryByText(/XP$/)).toBeNull();
     const meter = screen.getByRole("meter", { name: "Honor" });
     expect(meter.getAttribute("aria-valuenow")).toBe("320");
+  });
+});
+
+describe("Result loot parts", () => {
+  const rarityDrop = (rarity: number) => ({
+    templateId: 20 + rarity,
+    name: "Anillo",
+    quantity: 1,
+    rarity,
+  });
+
+  it("LootSlot: maps the raw Java rarity 101, 102 and 103", () => {
+    const { container } = render(
+      <FightResultCompact
+        sessionId="h1"
+        view={view({
+          me: {
+            xp: 1,
+            kamas: 1,
+            guildXp: 0,
+            mountXp: 0,
+            drops: [rarityDrop(101), rarityDrop(102), rarityDrop(103)],
+          },
+        })}
+        onExpand={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    const rarities = [...container.querySelectorAll("[data-rarity]")].map((e) =>
+      e.getAttribute("data-rarity"),
+    );
+    expect(rarities).toEqual(["rare", "epic", "legendary"]);
+  });
+
+  it("LootSlot: 0 to 5 and 100 are common (no rarity)", () => {
+    const { container } = render(
+      <FightResultCompact
+        sessionId="h1"
+        view={view({
+          me: {
+            xp: 1,
+            kamas: 1,
+            guildXp: 0,
+            mountXp: 0,
+            drops: [
+              rarityDrop(0),
+              rarityDrop(1),
+              rarityDrop(2),
+              rarityDrop(100),
+            ],
+          },
+        })}
+        onExpand={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    expect(container.querySelectorAll("[data-rarity]")).toHaveLength(0);
+  });
+
+  it("loot keys: same templateId twice does not warn about duplicate keys", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const twice = [drop(30, "Anillo", 1), drop(30, "Anillo", 1)];
+    const { unmount } = render(
+      <FightResultCompact
+        sessionId="h1"
+        view={view({
+          me: { xp: 1, kamas: 1, guildXp: 0, mountXp: 0, drops: twice },
+        })}
+        onExpand={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    expect(screen.getAllByRole("button", { name: /^1 x Anillo/ })).toHaveLength(
+      2,
+    );
+    unmount();
+    render(
+      wrap(
+        <FightResultWindow
+          sessionId="h1"
+          view={view({ winners: [row({ id: 1, isMe: true, drops: twice })] })}
+          onCompact={() => {}}
+          onClose={() => {}}
+        />,
+      ),
+    );
+    expect(screen.getAllByRole("button", { name: /^1 x Anillo/ })).toHaveLength(
+      2,
+    );
+    const dup = spy.mock.calls.filter((c) => String(c[0]).includes("same key"));
+    spy.mockRestore();
+    expect(dup).toHaveLength(0);
   });
 });
 

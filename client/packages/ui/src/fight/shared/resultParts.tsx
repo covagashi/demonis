@@ -18,18 +18,33 @@ export function formatDuration(ms: number): string {
   return `${two(Math.floor(total / 60))}:${two(total % 60)}`;
 }
 
-// Rareza de Demonis (campo 3 de cada objeto del `GE`): 1 raro, 2 épico, 3 legendario (por confirmar).
+// Rareza de Demonis (campo 3 de cada objeto del `GE`): valor crudo de `ItemRarity.java:12`
+// (COMMON 100, RARE 101, EPIC 102, LEGENDARY 103; `Fight.java:6379-6384`). El 0 a 5 antiguo y el
+// 100 son comunes y no llevan marca.
 function rarityOf(value: number | null): ItemRarity | undefined {
   switch (value) {
-    case 1:
+    case 101:
       return "rare";
-    case 2:
+    case 102:
       return "epic";
-    case 3:
+    case 103:
       return "legendary";
     default:
       return undefined;
   }
+}
+
+/**
+ * Claves estables para una lista de objetos: con rareza el servidor emite una entrada por unidad
+ * con el mismo `templateId`, así que se añade el número de aparición.
+ */
+export function lootKeys(drops: readonly FightResultDrop[]): string[] {
+  const seen = new Map<number, number>();
+  return drops.map((drop) => {
+    const n = seen.get(drop.templateId) ?? 0;
+    seen.set(drop.templateId, n + 1);
+    return `${drop.templateId}-${n}`;
+  });
 }
 
 /** Icono de experiencia (estrella de cinco puntas). */

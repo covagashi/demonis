@@ -33,6 +33,14 @@
   user-select: none;
 }
 
+.window[data-tone="danger"] {
+  border-color: var(--c-danger);
+}
+
+.window[data-tone="danger"] .header {
+  background: var(--c-danger);
+}
+
 .header:active {
   cursor: grabbing;
 }

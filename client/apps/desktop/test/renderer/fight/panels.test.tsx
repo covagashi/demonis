@@ -7,13 +7,13 @@ import {
   render,
   screen,
 } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
-
+import { afterEach, describe, expect, it, onTestFinished } from "vitest";
 import { FightPanels } from "../../../src/renderer/fight/FightPanels";
 import {
   openFightResult,
   resetFightResultPanels,
 } from "../../../src/renderer/fight/resultStore";
+import { ActiveHudLeft } from "../../../src/renderer/hud/ActiveHud";
 import {
   resetFightSettings,
   setFightSettings,
@@ -132,6 +132,96 @@ describe("FightPanels", () => {
       openFightResult("main", "full");
     });
     expect(screen.getByRole("dialog")).toBeTruthy();
+  });
+
+  it("FightResultHost: the chat link reopens the result", async () => {
+    setFightSettings({ resultMode: "full" });
+    const link = {
+      id: 1,
+      at: 0,
+      channel: "*",
+      kind: "message",
+      parts: [{ t: "fightResult", v: "Combate terminado" }],
+    } as never;
+    const initial = world({
+      lastFightResult: result,
+      chat: { lines: [link], channels: "*", lastSendAt: {} },
+    });
+    // jsdom no maqueta: el virtualizador del chat lee el tamaño de offsetWidth/offsetHeight.
+    const sizes = { offsetHeight: 240, offsetWidth: 380 };
+    const saved = Object.entries(sizes).map(
+      ([prop]) =>
+        [
+          prop,
+          Object.getOwnPropertyDescriptor(HTMLElement.prototype, prop),
+        ] as const,
+    );
+    for (const [prop, value] of Object.entries(sizes)) {
+      Object.defineProperty(HTMLElement.prototype, prop, {
+        configurable: true,
+        get: () => value,
+      });
+    }
+    onTestFinished(() => {
+      for (const [prop, desc] of saved) {
+        if (desc === undefined)
+          Reflect.deleteProperty(HTMLElement.prototype, prop);
+        else Object.defineProperty(HTMLElement.prototype, prop, desc);
+      }
+    });
+    const source = fakeSource(initial);
+    render(
+      <AppShell
+        source={source}
+        services={fakeServices()}
+        world={<div />}
+        hudLeft={<ActiveHudLeft lang={{}} />}
+        hudWindows={<FightPanels lang={{}} />}
+        fixedScale
+      />,
+    );
+    await act(async () => {});
+    // Al montar con un resultado previo no se abre solo.
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByText("Combate terminado"));
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(screen.getByText(/Combate ganado en 01:05/)).toBeTruthy();
+  });
+
+  it("FightResultHost: compact mode without own data opens the full window", async () => {
+    setFightSettings({ resultMode: "compact" });
+    const source = await mount(world({ character: null }));
+    await act(async () => {
+      source.set(world({ character: null, lastFightResult: result }));
+    });
+    expect(screen.queryByRole("region", { name: /Victoria/ })).toBeNull();
+    expect(screen.getByRole("dialog")).toBeTruthy();
+  });
+
+  it("FightResultHost: switching session with an old result does not reopen it", async () => {
+    setFightSettings({ resultMode: "full" });
+    const source = await mount(world());
+    await act(async () => {
+      source.set(world({ lastFightResult: result }));
+    });
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Cerrar" }).at(-1) as HTMLElement,
+    );
+    expect(screen.queryByRole("dialog")).toBeNull();
+    // Otra sesión que ya trae un resultado: no se abre.
+    await act(async () => {
+      source.set({
+        ...world({ lastFightResult: result }),
+        sessionId: "second",
+      });
+    });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    // Volver a la primera tampoco reabre el resultado ya visto.
+    await act(async () => {
+      source.set(world({ lastFightResult: result }));
+    });
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("FightOptionsButton: creatures checkbox changes the setting", async () => {

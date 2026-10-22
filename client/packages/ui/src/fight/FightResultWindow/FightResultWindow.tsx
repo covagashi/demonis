@@ -10,7 +10,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
-import { formatDuration, LootSlot } from "../shared/resultParts";
+import { formatDuration, LootSlot, lootKeys } from "../shared/resultParts";
 import styles from "./FightResultWindow.module.css";
 
 export interface FightResultWindowProps {
@@ -168,9 +168,9 @@ function Table({
                 </td>
                 <td>
                   <div className={styles.loot}>
-                    {shown.map((drop) => (
+                    {shown.map((drop, i) => (
                       <LootSlot
-                        key={drop.templateId}
+                        key={lootKeys(shown)[i]}
                         drop={drop}
                         {...(itemIcon === undefined ? {} : { itemIcon })}
                       />
@@ -215,6 +215,7 @@ export function FightResultWindow({
     <Window
       id="fight-result"
       title={t(view.won ? "fight.result.victory" : "fight.result.defeat")}
+      {...(view.won ? {} : { tone: "danger" as const })}
       width={640}
       height={420}
       onClose={onClose}

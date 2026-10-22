@@ -32,6 +32,8 @@ export interface WindowProps {
   shortcut?: string;
   /** Selector CSS del elemento que recibe el foco al abrir; por defecto, el primero del cuerpo. */
   initialFocus?: string;
+  /** Tono de la cabecera: `danger` la pinta de rojo (derrota de pelea, sprint 18). */
+  tone?: "danger";
   children: ReactNode;
 }
 
@@ -53,6 +55,7 @@ export function Window({
   initialPosition,
   shortcut,
   initialFocus,
+  tone,
   children,
 }: WindowProps): ReactElement {
   const manager = useWindowManager();
@@ -130,6 +133,7 @@ export function Window({
       aria-labelledby={titleId}
       data-window-id={id}
       data-top={isTop || undefined}
+      data-tone={tone}
       className={[styles.window, resizable ? styles.resizable : undefined]
         .filter(Boolean)
         .join(" ")}

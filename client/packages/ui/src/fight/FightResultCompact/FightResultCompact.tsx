@@ -4,7 +4,7 @@ import type { CSSProperties, ReactElement } from "react";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "../../scale";
-import { KamasIcon, LootSlot, XpIcon } from "../shared/resultParts";
+import { KamasIcon, LootSlot, lootKeys, XpIcon } from "../shared/resultParts";
 import styles from "./FightResultCompact.module.css";
 
 export interface FightResultCompactProps {
@@ -104,9 +104,9 @@ export function FightResultCompact({
           </span>
         </div>
         <div className={styles.loot} data-loot="">
-          {drops.map((drop) => (
+          {drops.map((drop, i) => (
             <LootSlot
-              key={drop.templateId}
+              key={lootKeys(drops)[i]}
               drop={drop}
               {...(itemIcon === undefined ? {} : { itemIcon })}
             />

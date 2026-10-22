@@ -348,6 +348,26 @@ los tipos.
       del personaje si no aparece en el resultado); `xpBar` sale de la línea propia (`xpMin`, `xp`,
       `xpMax`, `xpWon`).
 
+16. Decisiones abiertas de T6 (resultado de pelea):
+    - «Repetir combate» sale deshabilitado con su motivo: el protocolo no tiene esa acción.
+    - Energía perdida en la derrota: el servidor la manda solo como `Im034;<energía>`
+      (`Fight.java:1695`, `:1815`), que hoy acaba como línea de chat. La ventana usa el texto genérico
+      («Tu equipo ha caído y vuelves a tu punto de guardado») sin la cifra ni el nombre del punto de
+      guardado que muestra la maqueta v10. Mostrarla exige guardar el `Im034` en el estado de la sesión
+      (tarea de `game-core`, pendiente).
+    - Retratos de personaje en las filas: ausentes (la maqueta los pinta; el resultado del `GE` no trae
+      `gfxId` y el actor ya no está en el mapa).
+    - Columnas de XP de gremio y de montura: van como línea bajo la barra de experiencia, no como
+      columnas propias.
+    - Iconos de botín: salen como «?» hasta que haya resolución de iconos de objeto
+      (`assets-out/items/<n>-64.webp` son atlas por gfx, ver `docs/backlog.md`).
+    - La derrota usa `Window` con `tone="danger"` (cabecera roja) en lugar de la pestaña roja central de la
+      maqueta; la victoria conserva la cabecera de madera.
+    - Capturas de Ladle: `fight--result-{full,compact,defeat,aggression,only-losers,more-loot}` y
+      `fight--duel-dialog{,-challenger}` (nombres de historia en `Result.stories.tsx`), solo `-linux`.
+    - Rareza: el `GE` manda el valor crudo de `ItemRarity.java` (100 común, 101 raro, 102 épico, 103
+      legendario); los 0 a 5 antiguos son comunes.
+
 ## 12. Preguntas abiertas
 
 | # | Pregunta | Impacto | Opción provisional |

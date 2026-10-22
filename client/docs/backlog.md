@@ -356,3 +356,11 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   debería pintar esa duración sin acotarla a 60000 ms.
 - **Reincorporación de un luchador conectado de verdad.** El golden salió de una pelea sin jugadores conectados;
   repetirlo con un duelo sano cuando el servidor lo permita (mismo comando que el duelo).
+
+## Sprint 18, T6 (iconos de botín)
+
+- **Iconos de objeto en el resultado de pelea.** `FightResultHost` no pasa `itemIcon`, así que el botín sale con
+  «?». `assets-out/items/` guarda atlas por gfx (`<n>-64.webp` más su `.json` de frames) y ningún código del
+  renderer resuelve todavía un icono de objeto a partir del `templateId` (lang `items` para el gfx y recorte
+  del atlas). Resolverlo es trabajo del sprint 21 (inventario); después, cablear `itemIcon` en
+  `FightResultHost`.
