@@ -359,4 +359,24 @@ describe("launcher", () => {
       "connecting",
     ]);
   });
+  it("launcher: connectTeam passes the composition character over the saved slot", async () => {
+    const s = setup(
+      { "secondary-2": secret("dctest2") },
+      {
+        version: 1,
+        schemaRevision: 2,
+        slots: [{ profileKey: "secondary-2", label: "b", characterId: "1" }],
+        compositions: [],
+      },
+    );
+    s.manager.enable();
+    s.manager.add("b");
+    void s.launcher.connectTeam(
+      ["secondary-2"],
+      new Map([["secondary-2", "2"]]),
+    );
+    await flush();
+    const login = sent(s, "h2").find((x) => x.type === "login");
+    expect(login).toMatchObject({ type: "login", characterId: 2 });
+  });
 });

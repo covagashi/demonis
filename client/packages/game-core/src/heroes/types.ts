@@ -626,8 +626,13 @@ export interface HeroLauncher {
   /**
    * Conecta en orden los perfiles con fila en el gestor y desconectados, sin esperar a que uno
    * entre al mundo para empezar el siguiente; `background: true` salvo el primero.
+   * `expectedCharacters` (perfil → id de personaje, p. ej. los miembros de una composición) pasa
+   * como `expectedCharacter` de `connect` y manda sobre el `characterId` guardado en el hueco.
    */
-  connectTeam(profileKeys: readonly string[]): Promise<void>;
+  connectTeam(
+    profileKeys: readonly string[],
+    expectedCharacters?: ReadonlyMap<string, string>,
+  ): Promise<void>;
   /** Al activar el modo Héroes: `heroesEnable` a cada sesión que ya pasó por `ASK` (I7). */
   enableAll(): void;
   /** Suelta las suscripciones del lanzador. */

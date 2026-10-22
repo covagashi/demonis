@@ -140,7 +140,11 @@ export function HeroesPanelView({
 
   /** Crea las filas que falten y conecta los perfiles con el lanzador (escalonado, C1). */
   const connectProfiles = useCallback(
-    (profileKeys: readonly string[], labels?: ReadonlyMap<string, string>) => {
+    (
+      profileKeys: readonly string[],
+      labels?: ReadonlyMap<string, string>,
+      characters?: ReadonlyMap<string, string>,
+    ) => {
       if (!manager.enabled) api.setEnabled(true);
       restoreRows(
         manager,
@@ -148,7 +152,7 @@ export function HeroesPanelView({
         profileKeys,
         (key) => labels?.get(key) ?? key,
       );
-      void launcher.connectTeam(profileKeys).catch(() => {});
+      void launcher.connectTeam(profileKeys, characters).catch(() => {});
     },
     [api, launcher, manager, roster.slots],
   );
@@ -248,7 +252,12 @@ export function HeroesPanelView({
       const labels = new Map(
         composition.members.map((m) => [m.profileKey, m.label] as const),
       );
-      connectProfiles(keys, labels);
+      // Cada miembro entra con el personaje de la composición (`expectedCharacter`), no con el
+      // guardado en su hueco (`team-compositions.cjs::activate`).
+      const characters = new Map(
+        composition.members.map((m) => [m.profileKey, m.character] as const),
+      );
+      connectProfiles(keys, labels, characters);
     },
     [connectProfiles],
   );

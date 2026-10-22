@@ -563,6 +563,9 @@ export function heroesStore(store: HeroesStoreBackend): HeroesStore {
   ): Promise<ParseResult<T>> {
     const r = parse(value);
     if (!r.ok) return r;
+    // Fichero inválido al cargar: se conserva (el valor vive solo en memoria), como
+    // `roster-store.cjs` y `team-preferences.cjs`, que no escriben sobre un documento ilegible.
+    if (errors[key] !== undefined) return fail(INVALID_FILE);
     try {
       await store.set(key, r.value);
     } catch {

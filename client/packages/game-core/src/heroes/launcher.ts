@@ -256,15 +256,19 @@ export function createHeroLauncher(deps: HeroLauncherDeps): HeroLauncher {
   return {
     opener,
     closer,
-    async connectTeam(profileKeys) {
+    async connectTeam(profileKeys, expectedCharacters) {
       const rows = manager.snapshot().sessions;
       let first = true;
       const pending: Promise<void>[] = [];
       for (const key of profileKeys) {
         const row = rows.find((r) => r.profileKey === key);
         if (row === undefined || row.status !== "disconnected") continue;
+        const expected = expectedCharacters?.get(key);
         pending.push(
-          manager.connect(row.id, first ? {} : { background: true }),
+          manager.connect(row.id, {
+            ...(first ? {} : { background: true }),
+            ...(expected === undefined ? {} : { expectedCharacter: expected }),
+          }),
         );
         first = false;
       }

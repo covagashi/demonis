@@ -188,13 +188,14 @@ createHeroLauncher(deps: HeroLauncherDeps): HeroLauncher
 // HeroLauncherDeps = { manager; sessions: HeroSessionPort; secrets: HeroSecretsSource; roster: () => HeroesRoster; clock }
 // HeroSessionPort = { create(id, epoch): Session; get(id): Session | undefined; release(id): void }
 // HeroSecretsSource = { get(profileKey): Promise<string | undefined> }   // JSON de HeroSecret {v:1, account, password}
-interface HeroLauncher { opener; closer; connectTeam(profileKeys: readonly string[]): Promise<void>; enableAll(): void; dispose(): void }
+interface HeroLauncher { opener; closer; connectTeam(profileKeys: readonly string[], expectedCharacters?: ReadonlyMap<string, string>): Promise<void>; enableAll(): void; dispose(): void }
 // Intención (hecha en T1): { type: "heroesEnable" } → "YHQE1"
 ```
 
 `connectTeam` busca la fila del gestor de cada `profileKey` (las que no tienen fila o no están
 desconectadas se saltan) y llama a `connect` en orden, la primera sin `background` y el resto con
-`background: true`, sin esperar a que una entre al mundo. Antes de abrir, el lanzador comprueba que
+`background: true`, sin esperar a que una entre al mundo; si `expectedCharacters` trae el perfil, lo
+pasa como `expectedCharacter` (manda sobre el `characterId` del hueco). Antes de abrir, el lanzador comprueba que
 la cuenta del secreto no está ya conectada en otra sesión del gestor (trampa `AlEd`).
 
 ### T6: atajos, foco y audio
@@ -315,7 +316,9 @@ y los hooks de C8), `heroes/testHooks.ts` (`window.__dcHeroes`, solo en modo de 
   `storeError`, `secrets` y las acciones `close`, `saveRoster` (valor o función del roster vigente),
   `savePreferences`, `saveControls`, `setEnabled` y `setRecording`. Las tres de guardar validan con
   los `parse*` de T4, aplican al momento (los atajos nuevos valen desde la siguiente pulsación) y
-  escriben con `heroesStore`; si el almacén falla, el valor sigue en memoria.
+  escriben con `heroesStore`; si el almacén falla, el valor sigue en memoria. Una clave que no se pudo
+  cargar (fichero inválido) no se vuelve a escribir en toda la sesión: el fichero se conserva y los
+  cambios viven solo en memoria.
 - `useHeroesPanel()` da `{ open, setOpen }`, o `null` sin `HeroesHost`. Lo usa el botón «Héroes».
 - `useHeroes()` y `useHeroCard(sessionId)` (C8) están en `HeroesHost.tsx`, más `useHeroCards(ids)`
   (la misma derivación para todas las filas: el panel no puede llamar a `useHeroCard` en un bucle).
@@ -344,8 +347,8 @@ callbacks), `heroSecrets.ts` (credenciales), `heroesSettings.ts` (`settings.hero
 - **Conectar.** «Conectar el equipo» toma los perfiles guardados del roster cuya fila no existe o
   está desconectada, **sin la principal** (su contraseña va en la pantalla de login), crea las filas
   que falten y llama a `launcher.connectTeam` (escalonado por la cola de C1, la primera en primer
-  plano). «Conectar este equipo» de una composición hace lo mismo con sus miembros (y activa el
-  modo si estaba apagado).
+  plano). «Conectar este equipo» de una composición hace lo mismo con sus miembros, cada uno con el
+  personaje de la composición como `expectedCharacter` (y activa el modo si estaba apagado).
 - **Filas guardadas.** `restoreRows(manager, slots, profileKeys?)` crea sin conectar las filas que
   faltan, cada una en su hueco (`secondary-4` vuelve a `h4` aunque `h3` no esté guardada: rellena
   los huecos anteriores con filas temporales y las quita). Se llama al activar el modo y al

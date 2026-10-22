@@ -305,6 +305,23 @@ describe("heroesStore", () => {
     expect(data["heroes.roster"]).toBe(bad);
   });
 
+  it("heroesStore: keeps an invalid file after load", async () => {
+    const bad = { version: 9 };
+    const { b, data, writes } = backend({ "heroes.roster": bad });
+    const store = heroesStore(b);
+    await store.load();
+    const saved = await store.saveRoster(EMPTY_HEROES_ROSTER);
+    expect(saved).toEqual({
+      ok: false,
+      error: "Ajustes de equipo no válidos; el fichero se conserva",
+    });
+    expect(writes).toHaveLength(0);
+    expect(data["heroes.roster"]).toBe(bad);
+    // Las claves que se leyeron bien se siguen guardando.
+    expect((await store.saveControls(DEFAULT_HEROES_CONTROLS)).ok).toBe(true);
+    expect(writes).toEqual(["heroes.controls"]);
+  });
+
   it("read failure gives defaults and an error", async () => {
     const b: HeroesStoreBackend = {
       get: async () => {
