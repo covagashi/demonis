@@ -59,27 +59,17 @@ function int(value: unknown): number | null {
 }
 
 /**
- * Skills de oficio que el personaje puede usar: las de `JS` (`state.jobs`, sprint 21) y, si se pasa
- * el lang, todas las de `skills.SK` cuyo oficio (`j`) ha aprendido. Demonis no exige herramienta
- * (`DemonisJobs.TOOLLESS`, `GameClient.java:5441`). Sin oficios, vacío.
+ * Skills de oficio que el personaje puede usar: solo las de `JS` (`state.jobs`, sprint 21), porque
+ * el servidor las desbloquea por nivel (`JobStat.isValidMapAction`, `JobConstant.java:516-577`) y
+ * el Flash deja deshabilitadas las demás. Demonis no exige herramienta (`job/DemonisJobs.java:15`,
+ * usado en `GameClient.java:5491, 5500`). Sin oficios, vacío.
  */
 export function selectCurrentJobSkills(
   state: SessionState,
-  lang?: LangData,
 ): ReadonlySet<number> {
   const out = new Set<number>();
-  const jobIds = new Set<number>();
   for (const job of state.jobs.list) {
-    jobIds.add(job.jobId);
     for (const sk of job.skills) out.add(sk.skillId);
-  }
-  const all = rec(dig(lang, "skills", "SK"));
-  if (all !== null && jobIds.size > 0) {
-    for (const [key, value] of Object.entries(all)) {
-      const j = int(dig(value, "j"));
-      const id = int(key);
-      if (j !== null && id !== null && jobIds.has(j)) out.add(id);
-    }
   }
   return out;
 }
@@ -113,8 +103,9 @@ function worldFlags(
     };
   }
   if (type === CHEST_TYPE) {
-    const mine = [...state.world.houses.values()].some((h) => h.owned != null);
-    return { owner: mine, forSale: true, locked: false, novice: false };
+    // `owner` sale de `Map.isMyHome`, que solo pone `hI` y Demonis no lo manda
+    // (`DofusBattlefield.as:2570`): como en el Flash, nunca es del jugador.
+    return { owner: false, forSale: true, locked: false, novice: false };
   }
   if (type === PARK_TYPE) {
     const park = state.world.park;
@@ -163,7 +154,7 @@ export function selectObjectMenu(
   if (type === null || !Array.isArray(skills)) return { kind: "cell" };
   if (!MENU_TYPES.has(type)) return { kind: "cell" };
 
-  const jobSkills = selectCurrentJobSkills(state, lang);
+  const jobSkills = selectCurrentJobSkills(state);
   const world = worldFlags(state, lang, type, cell);
   const novice = character.level <= NOVICE_LEVEL;
   const entries: ObjectMenuEntry[] = [];

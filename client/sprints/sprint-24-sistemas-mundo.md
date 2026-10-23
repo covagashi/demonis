@@ -10,7 +10,7 @@
 
 ## Objetivo
 
-Al terminar, una sesión puede viajar por zaap y zaapi con la lista y el coste correctos, guardar su posición, recolectar con la barra de progreso y la cantidad obtenida, abrir un taller y fabricar (una vez o en serie) con un libro de recetas filtrado por oficio y casillas, ver y gestionar su montura (montar, renombrar, XP donada, castrar, liberar), usar un cercado (establo, cercado y certificados), entrar en casas con o sin código, comprar y vender casas y cercados, y abrir cofres con código. Se comprueba con goldens, tests de reducers y reglas, capturas aprobadas de seis ventanas y `pnpm test:e2e -- sprint24`.
+Al terminar, una sesión puede viajar por zaap y zaapi con la lista y el coste correctos, guardar su posición, recolectar con la barra de progreso y la cantidad obtenida, abrir un taller y fabricar (una vez o en serie) con un libro de recetas filtrado por oficio y casillas, ver y gestionar su montura (montar, renombrar, XP donada, castrar, liberar), usar un cercado (establo, cercado y certificados), entrar en casas con o sin código, comprar y vender casas y cercados, y abrir cofres con código. Se comprueba con goldens, tests de reducers y reglas, capturas aprobadas de ocho ventanas y estados y `pnpm test:e2e -- sprint24`.
 
 ## Contexto mínimo
 
@@ -220,6 +220,13 @@ El clic en el objeto y el envío `GA500<celda>;<skill>` son del sprint 14. Este 
 - **Pasos:** `tools/bot/e2e/sprint24-world.e2e.ts` con `dctest1`: guardar en un zaap y viajar a otro (comprueba kamas antes y después y el mapa de destino); zaapi en Bonta o Brakmar; recolectar un recurso (espera `IQ` y `JX`); fabricar una receta de nivel 1 una vez y en serie de 3 (resultado en el inventario); montar y desmontar la montura de prueba; entrar en el cercado y salir; comprar la casa de prueba, ponerle código, salir, entrar con el código y venderla. Deja kamas, inventario y posición como estaban (`resetCharacter()`).
 - **Checks nombrados:** `pnpm test:e2e -- sprint24` con `1 passed`.
 - **Test primero:** no.
+
+### T12: mapa del mundo (SONNET, UI; añadida por la revisión final, decisión 8)
+
+- **Lectura:** «Maqueta aprobada», punto «Mapa del mundo (M)»; `docs/maquetas/fuente/menu/menus.js`; `docs/design-system.md`.
+- **Pasos:** selector `selectWorldMap`/`selectWorldMapView` (`packages/game-core/src/selectors/worldMap.ts`) con las casillas exteriores del lang `maps` (superárea 0, sin mazmorras ni interiores); ventana `packages/ui/src/panels/worldMap/` con canvas 2D (zonas, bordes, nombres, arrastre, zoom de 50 % a 250 %, marca con doble clic) y panel lateral («Estás en», casilla bajo el ratón, capas, «Ir a», «Centrar en mí»); tecla M y botón del HUD.
+- **Checks nombrados:** `WorldMapWindow centers on player`, `WorldMapWindow shows hovered cell info`, `WorldMapWindow zooms within limits`; captura `sprint24-worldmap.png` aprobada.
+- **Fuera:** piloto automático (`YAP`) y capa de misiones con datos (sprint 29; backlog).
 
 ## Tests obligatorios
 

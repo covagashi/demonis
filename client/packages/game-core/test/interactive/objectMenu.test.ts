@@ -167,6 +167,16 @@ it("objectMenu: buy is enabled only on a house for sale of another player", () =
   );
 });
 
+it("objectMenu: chest owner is never set, as in the Flash", () => {
+  // `Map.isMyHome` solo lo pone `hI`, que Demonis no manda (`DofusBattlefield.as:2570`).
+  const base = stateWith(7350);
+  const withHouse = feed(reduce, base, ["hP12|Dctest1;0", "hL+|12;0;0;0"]);
+  const m = selectObjectMenu(withHouse, LANG_ES, CELL, click);
+  expect(m.kind).toBe("menu");
+  if (m.kind !== "menu") return;
+  expect(m.entries.map((e) => [e.skillId, e.enabled])).toEqual([[104, true]]);
+});
+
 it("objectMenu: chest shows open", () => {
   const m = selectObjectMenu(stateWith(7350), LANG_ES, CELL, click);
   expect(m.kind).toBe("menu");
@@ -216,11 +226,20 @@ it("objectMenu: job skill enabled when learned, disabled otherwise", () => {
   expect(
     entry(selectObjectMenu(learned, LANG_ES, CELL, click), 6),
   ).toMatchObject({ label: "Talar", enabled: true });
-  const byLang = feed(reduce, stateWith(7003), ["JS|2;6~1~10~0~1000"]);
-  expect(selectCurrentJobSkills(byLang, LANG_ES).has(101)).toBe(true);
+  // Las skills salen solo de `JS` (el servidor las desbloquea por nivel, `JobConstant.java:516-577`):
+  // 101 «Serrar» está en el `JS`; otra skill del mismo oficio que no esté no se habilita.
+  const workshop = feed(reduce, stateWith(7003), [
+    "JS|2;6~1~2~0~5950,101~2~0~0~50",
+  ]);
+  expect(selectCurrentJobSkills(workshop).has(101)).toBe(true);
   expect(
-    entry(selectObjectMenu(byLang, LANG_ES, CELL, click), 101)?.enabled,
+    entry(selectObjectMenu(workshop, LANG_ES, CELL, click), 101)?.enabled,
   ).toBe(true);
+  const noSaw = feed(reduce, stateWith(7003), ["JS|2;6~1~10~0~1000"]);
+  expect(selectCurrentJobSkills(noSaw).has(101)).toBe(false);
+  expect(
+    entry(selectObjectMenu(noSaw, LANG_ES, CELL, click), 101)?.enabled,
+  ).toBe(false);
   const other = feed(reduce, stateWith(7500), ["JS|11;50~1~10~0~1000"]);
   expect(entry(selectObjectMenu(other, LANG_ES, CELL, click), 6)).toMatchObject(
     { enabled: false, reasonKey: "skill.disabled.job" },
@@ -261,13 +280,13 @@ it("objectMenu: Entrar on a door sends GA500 and the KCK opens the pad", () => {
     digits: 8,
     target: "house",
   });
-  // El cierre del teclado suelta la skill.
+  // El `KCK` consume la skill y el `KV` cierra el teclado.
+  expect(w.session.getState().world.lastSkill).toBeNull();
   w.emit("KV");
   expect(w.session.getState().world.codePad).toBeNull();
-  expect(w.session.getState().world.lastSkill).toBeNull();
 });
 
-it("house dialog close (hV) releases lastSkill", () => {
+it("house sale dialog (hCK) consumes lastSkill", () => {
   const s = feed(
     reduce,
     { ...stateWith(6700), world: { ...stateWith(6700).world, lastSkill: 97 } },

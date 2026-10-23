@@ -51,8 +51,8 @@ describe("house state", () => {
   it("clears houses on map change", () => {
     const base = feed(reduce, withSkill(), [
       "hP12|Dcuno;0",
-      "hCK12|100",
       "KCK0|8",
+      "hCK12|100",
     ]);
     expect(base.world.houses.size).toBe(1);
     expect(base.world.houseDialog).not.toBeNull();
@@ -102,6 +102,26 @@ describe("house state", () => {
     expect(w.session.getState().world.lastSkill).toBeNull();
     w.emit("KCK0|8");
     expect(w.session.getState().world.codePad).toBeNull();
+  });
+
+  it("a late KV after KKE does not drop the skill sent again", () => {
+    // Captura real del e2e (23-oct-2026): el `KV` que acompaña a `KKE` llega después de que el
+    // cliente ya ha vuelto a mandar la skill 84; el `KCK` siguiente tiene que abrir el teclado.
+    const w = enterWorld({ mapId: 7411, ownCell: 311 });
+    w.session.do({ type: "useObject", cell: 297, skillId: 84 });
+    w.emit("KCK0|8");
+    w.emit("KKE");
+    w.session.do({ type: "closeCode" });
+    w.session.do({ type: "useObject", cell: 297, skillId: 84 });
+    w.emit("KV");
+    w.emit("KV");
+    w.emit("KCK0|8");
+    expect(w.session.getState().world.codePad).toMatchObject({
+      mode: "enter",
+      target: "house",
+    });
+    // El `KCK` consume la skill: otro `KCK` sin skill nueva no abre teclado.
+    expect(w.session.getState().world.lastSkill).toBeNull();
   });
 
   it("KKE marks the pad wrong and counts it", () => {

@@ -164,8 +164,10 @@ export function reduceHouse(
         },
       }));
     case "house.saleDialog":
+      // `hCK` responde a la skill de compra o venta: la consume, como el `KCK` (ver `reduceCode`).
       return setWorld(state, {
         houseDialog: { houseId: packet.houseId, price: packet.price },
+        lastSkill: null,
       });
     case "house.saleSet":
       return patchHouse(state, packet.houseId, (h) => ({
@@ -178,10 +180,9 @@ export function reduceHouse(
         },
       }));
     case "house.close":
-      // `hV` termina la acción de casa: también se suelta la skill enviada.
-      return state.world.houseDialog === null && state.world.lastSkill === null
+      return state.world.houseDialog === null
         ? state
-        : setWorld(state, { houseDialog: null, lastSkill: null });
+        : setWorld(state, { houseDialog: null });
     case "house.guild":
       return patchHouse(state, packet.houseId, (h) => ({
         ...h,
@@ -201,10 +202,11 @@ function reduceCode(
   packet: PacketOf<"house.code">,
 ): SessionState {
   if ("close" in packet) {
-    // `KV` cierra el teclado: la skill enviada ya no vale para el siguiente `KCK`.
-    return state.world.codePad === null && state.world.lastSkill === null
+    // `KV` cierra el teclado pero no toca `lastSkill`: el `KV` que acompaña a `KKE` puede llegar
+    // después de que el cliente haya vuelto a mandar la skill (captura del e2e, 23-oct-2026).
+    return state.world.codePad === null
       ? state
-      : setWorld(state, { codePad: null, lastSkill: null });
+      : setWorld(state, { codePad: null });
   }
   if ("wrong" in packet) {
     const pad = state.world.codePad;
@@ -216,6 +218,7 @@ function reduceCode(
   const target = codeTargetOf(state.world.lastSkill);
   // El `KCK` solo sale tras una skill de casa o cofre; sin ella no hay teclado válido.
   if (target === null) return state;
+  // El `KCK` consume la skill: otro `KCK` necesita una skill nueva (trampa `KK0|`).
   return setWorld(state, {
     codePad: {
       mode: packet.mode,
@@ -223,5 +226,6 @@ function reduceCode(
       wrong: false,
       target,
     },
+    lastSkill: null,
   });
 }

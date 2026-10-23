@@ -110,7 +110,7 @@ export function closeHouseDialogIntent(
   return send(
     {
       ...state,
-      world: { ...state.world, houseDialog: null, lastSkill: null },
+      world: { ...state.world, houseDialog: null },
     },
     out.house.closeDialog(),
   );
