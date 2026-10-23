@@ -230,7 +230,8 @@ export function ChatPanel({
         active={tab}
         onSelect={setWanted}
         onClose={(name) => {
-          setWanted("general");
+          if (wantedName?.toLowerCase() === name.toLowerCase())
+            setWanted("general");
           onClosePrivate?.(name);
         }}
         channels={channels}

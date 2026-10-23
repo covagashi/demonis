@@ -122,6 +122,36 @@ describe("ChatTabs", () => {
     ).toBe("true");
   });
 
+  it("ChatTabs keeps the active tab when closing another private and resets the selector on General", () => {
+    const onClosePrivate = vi.fn();
+    render(
+      <ContextMenuProvider>
+        <ChatPanel
+          sessionId="s"
+          channels="*$"
+          lines={[whisperFrom(1, "Ana", "hey")]}
+          privates={["Ana"]}
+          unread={new Map()}
+          defaultTab="party"
+          onClosePrivate={onClosePrivate}
+          onSay={vi.fn()}
+          onSetChannel={vi.fn()}
+        />
+      </ContextMenuProvider>,
+    );
+    const selector = screen.getByLabelText("Canal de la entrada");
+    expect(selector.textContent).toBe("/p");
+    fireEvent.click(
+      screen.getByRole("button", { name: "Cerrar la conversación con Ana" }),
+    );
+    expect(onClosePrivate).toHaveBeenCalledWith("Ana");
+    expect(
+      screen.getByRole("tab", { name: "Grupo" }).getAttribute("aria-selected"),
+    ).toBe("true");
+    fireEvent.click(screen.getByRole("tab", { name: "General" }));
+    expect(screen.getByLabelText("Canal de la entrada").textContent).toBe("/s");
+  });
+
   it("ChatTabs gear toggles channels", () => {
     const onSetChannel = vi.fn();
     render(

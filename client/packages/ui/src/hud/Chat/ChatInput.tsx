@@ -119,8 +119,14 @@ export function ChatInput({
     target !== undefined && target.length === 1
       ? CHAT_CHANNELS.find((c) => c.dest === target)?.letter
       : undefined;
+  // Al volver a una pestaña sin canal propio (General), el selector que fijó la anterior vuelve a
+  // `/s`; si el jugador ya eligió otro canal a mano, se respeta.
+  const prevTargetLetter = useRef(targetLetter);
   useEffect(() => {
+    const prev = prevTargetLetter.current;
+    prevTargetLetter.current = targetLetter;
     if (targetLetter !== undefined) setLetter(targetLetter);
+    else if (prev !== undefined) setLetter((cur) => (cur === prev ? "s" : cur));
   }, [targetLetter]);
   const whisperTo = target !== undefined && target.length > 1 ? target : null;
   const channel = CHAT_CHANNELS.find((c) => c.letter === letter);
