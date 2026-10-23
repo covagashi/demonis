@@ -26,6 +26,7 @@ import {
   CompositionsSection,
   FollowSection,
   HeroesPanel,
+  InventoriesTab,
   isSelectedForActions,
   ReadySection,
   ShortcutsTab,
@@ -40,6 +41,7 @@ import {
 } from "react";
 
 import { type HeroesPanelApi, useHeroCards, useHeroes } from "./HeroesHost";
+import { inventoryHeroes } from "./inventoryView";
 import { restoreRows } from "./restoreRows";
 
 /** Algo con `snapshot()` y `on("change")` (orquestadores del sprint 20). */
@@ -126,6 +128,7 @@ export function HeroesPanelView({
   assetsBaseUrl,
 }: HeroesPanelViewProps): ReactElement {
   const { controller, roster, preferences, controls, secrets, team } = api;
+  const transferSource = api.transfer ?? null;
   const { manager, launcher } = controller;
   const snapshot = useHeroes();
   const ids = useMemo(
@@ -312,6 +315,7 @@ export function HeroesPanelView({
   const planner = useOptionalSnapshot(team?.planner ?? null);
   const follow = useOptionalSnapshot(team?.follow ?? null);
   const preparation = useOptionalSnapshot(team?.preparation ?? null);
+  const transferProgress = useOptionalSnapshot(transferSource);
   const stopRef = useRef(false);
   const planControls = useMemo(() => {
     const orchestrator = team?.planner;
@@ -348,6 +352,14 @@ export function HeroesPanelView({
     };
   }, [worldFollow, snapshot.sessions, preferences]);
 
+  // Pestaña «Inventarios» (T12): los inventarios salen de las sesiones conectadas; el panel se
+  // vuelve a pintar con cualquier cambio de sesión (`useHeroCards`).
+  const inventories = inventoryHeroes(
+    snapshot.sessions,
+    (id) => controller.sessionState(id),
+    lang,
+  );
+
   return (
     <>
       <HeroesPanel
@@ -365,6 +377,19 @@ export function HeroesPanelView({
               void api.saveControls(next);
             }}
             onRecordingChange={api.setRecording}
+          />
+        }
+        inventoriesTab={
+          <InventoriesTab
+            heroes={inventories}
+            transfer={transferProgress}
+            onSend={
+              transferSource === null
+                ? null
+                : (request) => {
+                    void transferSource.run(request).catch(() => {});
+                  }
+            }
           />
         }
         readySection={

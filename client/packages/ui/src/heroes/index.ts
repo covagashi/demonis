@@ -23,6 +23,10 @@ export {
   DEMO_HEROES_SNAPSHOT,
 } from "./demoData";
 export {
+  DEMO_INVENTORY_HEROES,
+  DEMO_INVENTORY_PROGRESS,
+} from "./demoInventories";
+export {
   DEMO_FOLLOW_SNAPSHOT,
   DEMO_PLAN,
   DEMO_PLANNER_IDLE,
@@ -39,6 +43,12 @@ export type { HeroCardFollow, HeroCardMode, HeroCardProps } from "./HeroCard";
 export { HeroCard, heroCardMode, portraitModifierPressed } from "./HeroCard";
 export type { HeroesPanelProps, HeroesTab } from "./HeroesPanel";
 export { HeroesPanel } from "./HeroesPanel";
+export type {
+  InventoriesTabHero,
+  InventoriesTabItem,
+  InventoriesTabProps,
+} from "./InventoriesTab";
+export { InventoriesTab, itemMarker } from "./InventoriesTab";
 export {
   heroRef,
   isFollowMember,
