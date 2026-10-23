@@ -461,7 +461,6 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 ## Sprint 23: T6
 
-- `selectPlayerActions` (game-core, `social/playerActions.ts`) aún no está conectado al menú contextual del renderer (`buildActorMenu`/`useActorMenu`): ese menú no recibe `SessionState` y añadir amigo, enemigo e invitar al gremio cambia sus entradas (maquetación). Conectarlo en una pasada de UI: pasar el estado a `ActorMenuContext` o sustituir `playerMenu` por las acciones del selector.
 - `parseChatLinks` queda sin consumidor: `ChatLog` pinta `[x,y]` con `splitMessage`; los nombres de jugador clicables esperan a T10/T11 (la UI debe pasar los nombres conocidos: grupo, amigos, gremio y actores del mapa).
 
 ## Sprint 23: gremio (T9)

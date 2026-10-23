@@ -12,9 +12,11 @@ import {
   type IntentResult,
   type LangData,
   type MenuItem,
+  type PlayerAction,
   type SessionState,
+  selectPlayerActions,
 } from "@dc/game-core";
-import { chatPrefill, type MenuEntry, useContextMenu } from "@dc/ui";
+import { chatPrefill, type MenuEntry, t, useContextMenu } from "@dc/ui";
 import { useCallback, useEffect, useRef } from "react";
 
 /** Entrada de `@dc/ui` para un `MenuItem` de `game-core`. */
@@ -36,6 +38,44 @@ export function toMenuEntry(
       }
     },
   };
+}
+
+/** Ids de `playerMenu` que pasan a venir de `selectPlayerActions` (sprint 23, T6). */
+const SOCIAL_IDS: ReadonlySet<string> = new Set([
+  "whisper",
+  "partyInvite",
+  "exchange",
+]);
+
+/** Entrada del menú para una acción social: la etiqueta sale de `menu.player.<id>`. */
+export function playerActionItem(action: PlayerAction): MenuItem {
+  const item: MenuItem = {
+    id: action.id,
+    label: t(`menu.player.${action.id}`),
+  };
+  if (action.intent !== undefined) item.intent = action.intent;
+  if (action.ui !== undefined) item.ui = action.ui;
+  return item;
+}
+
+/**
+ * Menú de otro jugador: las entradas sociales (susurro, grupo, amigo, enemigo, gremio, intercambio)
+ * salen de `selectPlayerActions` y sustituyen a las de `buildActorMenu`; el resto (desafiar, ficha)
+ * se conserva detrás de ellas.
+ */
+export function mergePlayerMenu(
+  items: MenuItem[],
+  actor: { id: number; wire: { type: string; name?: string } },
+  state: SessionState,
+): MenuItem[] {
+  if (actor.wire.type !== "player" || actor.id === state.character?.id) {
+    return items;
+  }
+  const name = actor.wire.name ?? "";
+  const social = selectPlayerActions({ id: actor.id, name }, state).map(
+    playerActionItem,
+  );
+  return [...social, ...items.filter((i) => !SOCIAL_IDS.has(i.id))];
 }
 
 export interface ActorMenuDeps {
@@ -69,12 +109,16 @@ export function useActorMenu(
       const state = getState();
       const actor = state?.actors.get(actorId);
       if (state === null || actor === undefined) return false;
-      const items = buildActorMenu(actor, {
-        selfId: state.character?.id ?? -1,
-        lang: getLang(),
-        availableIntents: AVAILABLE_INTENTS,
-        inFight: state.fight != null,
-      });
+      const items = mergePlayerMenu(
+        buildActorMenu(actor, {
+          selfId: state.character?.id ?? -1,
+          lang: getLang(),
+          availableIntents: AVAILABLE_INTENTS,
+          inFight: state.fight != null,
+        }),
+        actor,
+        state,
+      );
       if (items.length === 0) return false;
       const openedIn = state.sessionId;
       const run = (intent: Intent): IntentResult =>
