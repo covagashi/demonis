@@ -660,7 +660,7 @@ export function GuildPanel({
   const selRank = rankSel ?? me?.rank ?? rankList[0]?.id ?? 1;
   const holders = members.filter((m) => m.rank === selRank);
   const target = holders.find((m) => m.id === memberSel) ?? holders[0];
-  const targetIsLeader = target?.rights === 1;
+  const targetIsLeader = target?.rights === 1 || target?.rank === 1;
   const canEditRights = target !== undefined && canRights && !targetIsLeader;
   const rightsPane = (
     <div className={styles.rights}>
