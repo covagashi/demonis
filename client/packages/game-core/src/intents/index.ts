@@ -56,6 +56,7 @@ import {
   weaponAttackIntent,
 } from "./fight";
 import {
+  addEnemyByAccountIntent,
   addEnemyIntent,
   addFriendByAccountIntent,
   addFriendIntent,
@@ -118,6 +119,7 @@ export type {
   AcceptChallengeIntent,
   AcceptPartyIntent,
   AcceptTradeIntent,
+  AddEnemyByAccountIntent,
   AddEnemyIntent,
   AddFriendByAccountIntent,
   AddFriendIntent,
@@ -222,6 +224,7 @@ export type {
 const INTENT_REGISTRY: Record<Intent["type"], true> = {
   addFriend: true,
   addFriendByAccount: true,
+  addEnemyByAccount: true,
   removeFriend: true,
   addEnemy: true,
   removeEnemy: true,
@@ -384,6 +387,8 @@ export function handleIntent(
       return locatePartyIntent(state, intent, now);
     case "addFriend":
       return addFriendIntent(state, intent, now);
+    case "addEnemyByAccount":
+      return addEnemyByAccountIntent(state, intent, now);
     case "addFriendByAccount":
       return addFriendByAccountIntent(state, intent, now);
     case "removeFriend":

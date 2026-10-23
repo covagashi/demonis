@@ -513,6 +513,11 @@ export interface AddFriendByAccountIntent {
   type: "addFriendByAccount";
   account: string;
 }
+/** `iA*<seudónimo>`: añade un enemigo por el seudónimo de su cuenta (`GameClient.java:8381-8389`). */
+export interface AddEnemyByAccountIntent {
+  type: "addEnemyByAccount";
+  account: string;
+}
 /** `FD*<cuenta>` o `FD%<nombre>` (hace falta uno de los dos). */
 export interface RemoveFriendIntent {
   type: "removeFriend";
@@ -546,6 +551,7 @@ export interface SetFriendNotifyIntent {
 export type FriendsIntent =
   | AddFriendIntent
   | AddFriendByAccountIntent
+  | AddEnemyByAccountIntent
   | RemoveFriendIntent
   | AddEnemyIntent
   | RemoveEnemyIntent

@@ -10,6 +10,7 @@ import { findKey, markRemoval, setNotify } from "../reducers/social";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
+  AddEnemyByAccountIntent,
   AddEnemyIntent,
   AddFriendByAccountIntent,
   AddFriendIntent,
@@ -110,6 +111,19 @@ export function addEnemyIntent(
   return send(
     state,
     out.friends.enemyAdd({ kind: "name", value: intent.name }),
+  );
+}
+
+export function addEnemyByAccountIntent(
+  state: SessionState,
+  intent: AddEnemyByAccountIntent,
+  _now: number,
+): IntentOutcome {
+  if (!inWorld(state)) return refuse(state, "phase");
+  if (!validText(intent.account)) return refuse(state, "invalid");
+  return send(
+    state,
+    out.friends.enemyAdd({ kind: "account", value: intent.account }),
   );
 }
 

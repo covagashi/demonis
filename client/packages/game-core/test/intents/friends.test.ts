@@ -12,6 +12,7 @@ describe("friends intents", () => {
       [{ type: "addFriend", name: "Aeren" }, "FA%Aeren"],
       [{ type: "addFriendByAccount", account: "Vevolan" }, "FA*Vevolan"],
       [{ type: "addEnemy", name: "Mala" }, "iA%Mala"],
+      [{ type: "addEnemyByAccount", account: "Cuenta" }, "iA*Cuenta"],
       [{ type: "refreshFriends" }, "FL"],
       [{ type: "refreshEnemies" }, "iL"],
       [{ type: "setFriendNotify", on: true }, "FO+"],
@@ -41,6 +42,7 @@ describe("friends intents", () => {
       { type: "addFriend", name: worldState().character?.name ?? "" },
       { type: "addFriendByAccount", account: "a\nb" },
       { type: "addEnemy", name: "" },
+      { type: "addEnemyByAccount", account: "a|b" },
       { type: "removeFriend" },
       { type: "removeEnemy", name: "a|b" },
     ];

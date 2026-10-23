@@ -273,6 +273,7 @@ export {
   type WorldFollowSnapshot,
 } from "./heroes/index";
 export type {
+  AddEnemyByAccountIntent,
   AddEnemyIntent,
   AddFriendByAccountIntent,
   AddFriendIntent,

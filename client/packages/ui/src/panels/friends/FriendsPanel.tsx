@@ -5,11 +5,17 @@
  * estado y acciones, y la casilla de avisos de conexión.
  *
  * Presentacional: lee `state.social` y `state.party` y solo llama a `onIntent` (`refreshFriends`,
- * `refreshEnemies`, `addFriend`, `addFriendByAccount`, `addEnemy`, `removeFriend`,
+ * `refreshEnemies`, `addFriend`, `addFriendByAccount`, `addEnemy`, `addEnemyByAccount`, `removeFriend`,
  * `removeEnemy`, `setFriendNotify`, `partyInvite`). El mensaje privado lo resuelve el llamador
  * (`onWhisper`). Desviaciones de la maqueta, porque el servidor no da el dato: no hay lista de
  * Ignorados (pestaña deshabilitada), `FL` no trae mapa ni «hace N» (estado «Conectado» o
  * «Desconectado») y «Unirse» sale deshabilitado.
+ *
+ * Particularidades del servidor (`docs/server-issues.md`): los errores de `iA`/`iD` llegan como
+ * `FDEf` y el reducer los marca como del lado Amigos, así que el panel recuerda el lado y la
+ * operación de la última orden enviada y atribuye el error a ese lado. `iAK` guarda el login de la
+ * cuenta como clave y `iD*<clave>` no lo encuentra; tras añadir un enemigo se pide `iL` una vez
+ * (cuando cambia la lista) para recuperar la clave canónica.
  */
 
 import type {
@@ -18,7 +24,7 @@ import type {
   IntentResult,
   SessionState,
 } from "@dc/game-core";
-import { type ReactElement, useEffect, useMemo, useState } from "react";
+import { type ReactElement, useEffect, useMemo, useRef, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { Checkbox } from "../../components/Checkbox";
@@ -137,6 +143,10 @@ export function FriendsPanel({
   const [tab, setTab] = useState<Tab>("friend");
   const [text, setText] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
+  // Última orden enviada: lado y operación, para atribuir los errores `FDEf` de enemigos.
+  const lastOp = useRef<{ side: Side; op: "add" | "remove" } | null>(null);
+  // Hay un alta de enemigo pendiente de confirmar: al cambiar la lista se pide `iL`.
+  const resync = useRef(false);
 
   // Al abrirse se piden las dos listas; el servidor responde con `FL` e `iL`.
   // biome-ignore lint/correctness/useExhaustiveDependencies: solo al montar; onIntent cambia de identidad
@@ -158,9 +168,45 @@ export function FriendsPanel({
   const rows = side === "enemy" ? enemies : friends;
   const loaded =
     side === "enemy" ? social.loaded.enemies : social.loaded.friends;
-  const error = social.lastError;
+  const rawError = social.lastError;
+  const error =
+    rawError === null
+      ? null
+      : rawError.side === "enemy" || lastOp.current === null
+        ? rawError
+        : { ...rawError, side: lastOp.current.side, op: lastOp.current.op };
+
+  // `iAK` guarda el login de la cuenta; `iL` devuelve la clave que `iD` sí encuentra.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: solo cuando cambia la lista de enemigos
+  useEffect(() => {
+    if (!resync.current) return;
+    resync.current = false;
+    onIntent({ type: "refreshEnemies" });
+  }, [social.enemies]);
+  useEffect(() => {
+    if (rawError !== null) resync.current = false;
+  }, [rawError]);
 
   function run(intent: Intent): void {
+    switch (intent.type) {
+      case "addEnemy":
+      case "addEnemyByAccount":
+        lastOp.current = { side: "enemy", op: "add" };
+        resync.current = true;
+        break;
+      case "removeEnemy":
+        lastOp.current = { side: "enemy", op: "remove" };
+        break;
+      case "addFriend":
+      case "addFriendByAccount":
+        lastOp.current = { side: "friend", op: "add" };
+        break;
+      case "removeFriend":
+        lastOp.current = { side: "friend", op: "remove" };
+        break;
+      default:
+        break;
+    }
     const result = onIntent(intent);
     setNotice(result.ok ? null : t("panels.friends.refused"));
   }
@@ -168,8 +214,14 @@ export function FriendsPanel({
   function submit(): void {
     const value = text.trim();
     if (value === "") return;
-    if (side === "enemy") run({ type: "addEnemy", name: value });
-    else if (value.startsWith("*") && value.length > 1) {
+    const byAccount = value.startsWith("*") && value.length > 1;
+    if (side === "enemy") {
+      run(
+        byAccount
+          ? { type: "addEnemyByAccount", account: value.slice(1) }
+          : { type: "addEnemy", name: value },
+      );
+    } else if (byAccount) {
       run({ type: "addFriendByAccount", account: value.slice(1) });
     } else run({ type: "addFriend", name: value });
     setText("");
