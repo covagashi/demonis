@@ -106,6 +106,16 @@
   --c-light-20: #ffffff33;
   --c-wood-950-70: #282620b3;
 
+  /* Características y elementos (sprint 21, T7; maqueta v9 `STATS`) */
+  --c-stat-str: #8b5a2b;
+  --c-stat-vit: #c8372b;
+  --c-stat-wis: #7a4fa0;
+  --c-stat-cha: #2f6db0;
+  --c-stat-agi: #3e9b3a;
+  --c-stat-int: #e0662a;
+  --c-ok-text: #3e7b27;
+  --c-ap: #0066ff;
+
   /* Canales del chat (VERIFICADO-CLIENTE, dofus.Constants; sprint 16) */
   --c-chat-info: #009900;
   --c-chat-message: #111111;
