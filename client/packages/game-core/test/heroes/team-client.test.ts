@@ -250,7 +250,7 @@ describe("TeamClient", () => {
     );
     const err = await a;
     expect(err.local).toBe("identity");
-    expect(err.status).toBe("refused");
+    expect(err.status).toBe("uncertain");
     expect(err.message).toContain("Estado no disponible por ahora");
 
     const b = client.request("action", "unfollow", ["g"]);

@@ -407,3 +407,10 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   (`dctest2`) esperó 10 s en `waitForState` a ver a los personajes en sus celdas del mapa 10000 justo después del
   `resetCharacter` de la ejecución anterior. Subir esa espera o esperar a que el login suelte las cuentas antes
   de colocar.
+
+## Sprint 20 (Héroes II)
+
+- Resolutor de iconos de objeto en `@dc/assets-runtime` (atlas `assets-out/items/<tipo>-64.webp` por gfx): la pestaña Inventarios usa un marcador con el id de plantilla (`iconUrl` como gancho). Sprint 21.
+- `OM` de equipar no tiene efecto en el servidor con personajes de nivel 1 o 2 (`docs/server-issues.md`, informe `sprint-20-t2.md`): el sprint 21 lo necesita.
+- Paginación de 42 en 42 de la pestaña Inventarios sin test ni captura.
+- Mejoras opcionales de la revisión final: límite local de 8 héroes en el planificador; `fight-start` comparando `fightKey`; `uncertain` del planificador cuando falta el `TeamClient` sin haber enviado nada.

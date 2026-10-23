@@ -77,11 +77,13 @@ export function createTeamClient(options: TeamClientOptions): TeamClient {
     state: SessionState,
   ): HeroTeamReply {
     if (reply.error !== null) {
+      // «Réponse indisponible» (`HeroTeamProtocol.java:30`) puede llegar con la acción ya
+      // ejecutada: para una acción es `uncertain`, como en `team-actions.cjs`.
       const text = translateServerMessage(reply.error);
       return local(
         entry.uuid,
         "identity",
-        "refused",
+        entry.kind === "action" ? "uncertain" : "refused",
         `El servidor no pudo responder: ${text}`,
       );
     }

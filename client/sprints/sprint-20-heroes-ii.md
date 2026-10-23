@@ -392,3 +392,7 @@ El informe incluye la salida en rojo de T5 a T9 antes de implementar, los tiempo
 | 4 | Credenciales de los héroes (D §6.1) | Bajo | `safeStorage`, ya decidido en el sprint 19 |
 | 5 | ¿Refrescar `read` cada 10 s con el panel abierto es suficiente? | Bajo | Sí; con el panel cerrado solo por eventos |
 | 6 | Traducción de mensajes del servidor no listados | Bajo | Se muestran tal cual con «(servidor)» y se anotan en `docs/backlog.md` |
+| 7 | Respuesta `YHT` con `error` (p. ej. «Réponse indisponible») a una acción: ¿`refused` o `uncertain`? | Bajo | `uncertain`, como `team-actions.cjs`: la acción pudo ejecutarse; el héroe queda bloqueado igual y nada se repite (orquestador, 23-oct-2026) |
+| 8 | Textos de suspensión del seguimiento por ocupación, que el sprint no daba | Bajo | «Suspendido: intercambio abierto», «diálogo con PNJ», «acción en curso» y «personaje muerto» (T1) |
+| 9 | Categoría de la pestaña Inventarios: tipo o supertipo del objeto | Bajo | Tipo del lang (`I.t[tipo].n`, p. ej. «Anillo»), porque el lang no trae nombres de supertipo |
+| 10 | Icono de objeto en la pestaña Inventarios sin resolutor de atlas | Bajo | Marcador SVG con el id de plantilla y gancho `iconUrl`; el resolutor queda para el sprint 21 |

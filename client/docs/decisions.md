@@ -218,6 +218,10 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 20 | 4 | Credenciales de los héroes (D §6.1) | `safeStorage`, ya decidido en el sprint 19 |
 | 20 | 5 | ¿Refrescar `read` cada 10 s con el panel abierto es suficiente? | Sí; con el panel cerrado solo por eventos |
 | 20 | 6 | Traducción de mensajes del servidor no listados | Se muestran tal cual con «(servidor)» y se anotan en `docs/backlog.md` |
+| 20 | 7 | Respuesta `YHT` con `error` (p. ej. «Réponse indisponible») a una acción: ¿`refused` o `uncertain`? | `uncertain`, como `team-actions.cjs`: la acción pudo ejecutarse; el héroe queda bloqueado igual y nada se repite (orquestador, 23-oct-2026) |
+| 20 | 8 | Textos de suspensión del seguimiento por ocupación, que el sprint no daba | «Suspendido: intercambio abierto», «diálogo con PNJ», «acción en curso» y «personaje muerto» (T1) |
+| 20 | 9 | Categoría de la pestaña Inventarios: tipo o supertipo del objeto | Tipo del lang (`I.t[tipo].n`, p. ej. «Anillo»), porque el lang no trae nombres de supertipo |
+| 20 | 10 | Icono de objeto en la pestaña Inventarios sin resolutor de atlas | Marcador SVG con el id de plantilla y gancho `iconUrl`; el resolutor queda para el sprint 21 |
 | 21 | 1 | ¿Las cuentas `dctest*` del sprint 01 tienen rango GM para `BA<cmd>`? | Si no, T1 añade el rango en el SQL idempotente de cuentas y lo anota |
 | 21 | 2 | Vista previa de coste de características para clases 21-27 (no están en `lang.classes`) | Sin vista previa: el `+` envía y la UI espera el `As` |
 | 21 | 3 | Regla de ausencia de `p2 = 0` en instancias (INFERIDA del aspecto del cliente Flash) | La de este sprint; si una captura de pantalla del Flash la contradice, se corrige con test |
