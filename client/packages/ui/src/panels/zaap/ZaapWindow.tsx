@@ -67,7 +67,7 @@ export function ZaapWindow({
   const rows = view.rows.filter(
     (row) => needle === "" || fold(row.name).includes(needle),
   );
-  const chosen = view.rows.find((row) => selected.has(row.mapId));
+  const chosen = rows.find((row) => selected.has(row.mapId));
   const canTravel = (row: ZaapRow | undefined): row is ZaapRow =>
     row !== undefined && !blocked && !row.current && row.affordable;
   const noKamas = chosen !== undefined && !chosen.current && !chosen.affordable;

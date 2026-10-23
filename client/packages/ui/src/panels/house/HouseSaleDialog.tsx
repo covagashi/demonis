@@ -78,6 +78,12 @@ export function HouseSaleDialog({
             help={t("house.sell.help")}
             error={invalid ? t("house.sell.invalid") : undefined}
             onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && price !== null) {
+                e.preventDefault();
+                onSell(price);
+              }
+            }}
           />
           <KamasIcon />
         </div>

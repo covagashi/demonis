@@ -1,8 +1,14 @@
-import type { CodePadState, HouseDialogView } from "@dc/game-core";
+import {
+  type CodePadState,
+  createInitialState,
+  type HouseDialogView,
+  type LangData,
+  type SessionState,
+} from "@dc/game-core";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
 import { CODE_SHAKE_MS, CodePad } from "../../src/panels/house/CodePad";
+import { HousePanel } from "../../src/panels/house/HousePanel";
 import { HouseSaleDialog } from "../../src/panels/house/HouseSaleDialog";
 
 const PAD: CodePadState = {
@@ -137,5 +143,28 @@ describe("HouseSaleDialog", () => {
     expect(screen.getByTestId("house-price").textContent).toMatch(/2.500.000/);
     fireEvent.click(screen.getByRole("button", { name: "Comprar" }));
     expect(onBuy).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("HousePanel", () => {
+  it("shows the wrong code notice when KKE and KV are reduced in one step", () => {
+    const base = createInitialState("h1");
+    const open: SessionState = {
+      ...base,
+      world: { ...base.world, codePad: PAD },
+    };
+    // `KKE` + `KV` en el mismo lote: el teclado desaparece y el contador sube a la vez.
+    const closed: SessionState = {
+      ...base,
+      world: { ...base.world, codePad: null, codeWrongCount: 1 },
+    };
+    const props = { lang: {} as LangData, onIntent: vi.fn() };
+    const { rerender } = render(<HousePanel {...props} state={open} />);
+    expect(screen.queryByText("Código incorrecto")).toBeNull();
+    rerender(<HousePanel {...props} state={closed} />);
+    expect(screen.getByText("Código incorrecto")).toBeTruthy();
+    expect(
+      screen.getByTestId("code-display").hasAttribute("data-shaking"),
+    ).toBe(true);
   });
 });

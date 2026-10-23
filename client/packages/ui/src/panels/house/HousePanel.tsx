@@ -32,31 +32,32 @@ export function HousePanel({
 }: HousePanelProps): ReactElement | null {
   const view = selectHouseView(state, lang);
   const pad = view?.codePad ?? null;
-  const wrongCount = view?.codeWrongCount ?? 0;
+  const wrongCount = state.world.codeWrongCount;
   const last = useRef<CodePadState | null>(null);
-  const seenWrong = useRef(wrongCount);
-  const [lingering, setLingering] = useState(false);
-  if (pad !== null) last.current = pad;
+  const [seenWrong, setSeenWrong] = useState(wrongCount);
+  const [linger, setLinger] = useState<CodePadState | null>(null);
+
+  // Todo se calcula durante el render: `KKE` y `KV` llegan en el mismo lote, así que `pad` pasa a
+  // null a la vez que sube `wrongCount` y el teclado se conserva ya en modo de error.
+  if (seenWrong !== wrongCount) setSeenWrong(wrongCount);
+  if (pad !== null) {
+    last.current = pad;
+    if (linger !== null) setLinger(null);
+  } else if (linger === null && last.current !== null) {
+    if (wrongCount !== seenWrong || last.current.wrong) {
+      setLinger({ ...last.current, wrong: true });
+    }
+    last.current = null;
+  }
 
   useEffect(() => {
-    if (wrongCount === seenWrong.current) return;
-    seenWrong.current = wrongCount;
-    if (pad !== null || last.current === null) return;
-    setLingering(true);
-    const timer = setTimeout(() => {
-      setLingering(false);
-      last.current = null;
-    }, CODE_LINGER_MS);
+    if (linger === null) return;
+    const timer = setTimeout(() => setLinger(null), CODE_LINGER_MS);
     return () => clearTimeout(timer);
-  }, [wrongCount, pad]);
+  }, [linger]);
 
-  // Un teclado nuevo (otra skill) sustituye al que se quedaba a la vista.
-  useEffect(() => {
-    if (pad !== null) setLingering(false);
-  }, [pad]);
-
-  if (view === null && !lingering) return null;
-  const shown = pad ?? (lingering ? last.current : null);
+  if (view === null && linger === null) return null;
+  const shown = pad ?? linger;
   return (
     <>
       {view?.dialog != null && (
@@ -75,12 +76,8 @@ export function HousePanel({
           closed={pad === null}
           onSubmit={(code) => onIntent({ type: "submitCode", code })}
           onClose={() => {
-            if (pad === null) {
-              setLingering(false);
-              last.current = null;
-            } else {
-              onIntent({ type: "closeCode" });
-            }
+            if (pad === null) setLinger(null);
+            else onIntent({ type: "closeCode" });
           }}
         />
       )}

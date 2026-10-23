@@ -8,8 +8,10 @@ import { feed, worldState } from "../helpers";
 const sent = (effects: { type: string; line?: string }[]) =>
   effects.filter((e) => e.type === "send").map((e) => e.line);
 
-const padOpen = (line = "KCK0|8"): SessionState =>
-  feed(reduce, worldState(), [line]);
+const padOpen = (line = "KCK0|8"): SessionState => {
+  const s = worldState();
+  return feed(reduce, { ...s, world: { ...s.world, lastSkill: 84 } }, [line]);
+};
 
 describe("house intents", () => {
   it("submitCode refuses without open pad", () => {
@@ -21,6 +23,13 @@ describe("house intents", () => {
     const closed = feed(reduce, padOpen(), ["KKE", "KV"]);
     expect(
       handleIntent(closed, { type: "submitCode", code: "1" }, 0).result,
+    ).toEqual({ ok: false, reason: "unavailable" });
+  });
+
+  it("submitCode refuses a pad that never opened (KCK without skill)", () => {
+    const s = feed(reduce, worldState(), ["KCK0|8"]);
+    expect(
+      handleIntent(s, { type: "submitCode", code: "1" }, 0).result,
     ).toEqual({ ok: false, reason: "unavailable" });
   });
 

@@ -64,7 +64,7 @@ export function selectHouseView(
   const mapId = state.map?.id;
   const type = mapId === undefined ? undefined : fam?.m?.[String(mapId)];
   const name = type === undefined ? null : (fam?.h?.[String(type)]?.n ?? null);
-  const me = state.character?.name;
+  const me = state.account?.nickname ?? null;
   const rowOf = (houseId: number): HouseRow | null => {
     const h = w.houses.get(houseId);
     if (h === undefined) return null;
@@ -74,7 +74,7 @@ export function selectHouseView(
       ownerPseudo: h.ownerPseudo,
       forSale: h.forSale,
       guildName: h.guild?.name ?? null,
-      own: h.owned !== null || (me !== undefined && h.ownerPseudo === me),
+      own: h.owned !== null || (me !== null && h.ownerPseudo === me),
       price: h.owned?.price ?? null,
     };
   };

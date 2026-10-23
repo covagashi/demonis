@@ -37,11 +37,17 @@ export function CodePad({
   closed = false,
 }: CodePadProps): ReactElement {
   const [code, setCode] = useState("");
-  const [shaking, setShaking] = useState(false);
+  const [shaking, setShaking] = useState(pad.wrong);
   const [showWrong, setShowWrong] = useState(pad.wrong);
   const seen = useRef(wrongCount);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Si monta ya en error (el `KV` llegó con el `KKE`), vibra y avisa desde el primer cuadro.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: solo al montar
+  useEffect(() => {
+    if (!pad.wrong) return;
+    timer.current = setTimeout(() => setShaking(false), CODE_SHAKE_MS);
+  }, []);
   useEffect(() => {
     if (wrongCount === seen.current) return;
     seen.current = wrongCount;
