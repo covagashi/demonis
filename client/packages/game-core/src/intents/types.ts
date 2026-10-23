@@ -320,6 +320,52 @@ export type ExchangeIntent =
   | ToggleReadyIntent
   | LeaveExchangeIntent;
 
+/** `OM<guid>|<posición>`: equipa en una posición de equipo (0 a 27, nunca -1). */
+export interface EquipItemIntent {
+  type: "equipItem";
+  guid: number;
+  position: number;
+}
+/** `OM<guid>|-1`: vuelve a la mochila. */
+export interface UnequipItemIntent {
+  type: "unequipItem";
+  guid: number;
+}
+/** `OM<guid>|<posición>[|<cantidad>]`; la cantidad solo viaja si se da. */
+export interface MoveItemIntent {
+  type: "moveItem";
+  guid: number;
+  position: number;
+  quantity?: number;
+}
+/** `Od<guid>|<cantidad>`. */
+export interface DestroyItemIntent {
+  type: "destroyItem";
+  guid: number;
+  quantity: number;
+}
+/** `OD<guid>|<cantidad>`. */
+export interface DropItemIntent {
+  type: "dropItem";
+  guid: number;
+  quantity: number;
+}
+/** `OU<guid>|<objetivo>|<celda>|<cantidad>`; es la única que vale en pelea. */
+export interface UseItemIntent {
+  type: "useItem";
+  guid: number;
+  targetId?: number;
+  cell?: number;
+  quantity: number;
+}
+export type ItemIntent =
+  | EquipItemIntent
+  | UnequipItemIntent
+  | MoveItemIntent
+  | DestroyItemIntent
+  | DropItemIntent
+  | UseItemIntent;
+
 export type Intent =
   | BoostStatIntent
   | UpgradeSpellIntent
@@ -354,7 +400,8 @@ export type Intent =
   | HeroQuestReplayIntent
   | TeamCommandIntent
   | FightIntent
-  | ExchangeIntent;
+  | ExchangeIntent
+  | ItemIntent;
 
 export type IntentFailure =
   | "phase"
@@ -389,6 +436,8 @@ export type IntentFailure =
   // Sprint 21 (ficha y grimorio)
   | "noCapital"
   | "noSpellPoints"
+  | "slot"
+  | "level"
   | "spellLevel"
   | "maxLevel";
 /**

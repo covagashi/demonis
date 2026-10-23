@@ -61,4 +61,32 @@ describe("item string", () => {
     });
     expect(parse("ORx").kind).toBe("malformed");
   });
+
+  it("parses several OAKO objects and blocks", () => {
+    const add = parse("OAKO1~10~1~~~100;2~11~3~~~100;*3~12~2~~~101;");
+    expect(add).toMatchObject({ kind: "item.add", item: { guid: 1 } });
+    if (add.kind !== "item.add") throw new Error("kind");
+    expect(add.items.map((i) => i.guid)).toEqual([1, 2, 3]);
+    expect(parse("OAKO").kind).toBe("malformed");
+  });
+
+  it("parses OAE OdE OT and OS", () => {
+    expect(parse("OAEL")).toEqual({ kind: "item.addError", code: "L" });
+    expect(parse("OdE")).toEqual({ kind: "item.deleteError" });
+    expect(parse("OT")).toEqual({ kind: "item.tool", jobId: null });
+    expect(parse("OT24")).toEqual({ kind: "item.tool", jobId: 24 });
+    expect(parse("OS+6|1000;1001|76#2#0#0#0d0+2,7d#1#0#0#0d0+1")).toEqual({
+      kind: "item.setBonus",
+      setId: 6,
+      active: true,
+      templateIds: [1000, 1001],
+      effects: "76#2#0#0#0d0+2,7d#1#0#0#0d0+1",
+    });
+    expect(parse("OS-6")).toMatchObject({
+      kind: "item.setBonus",
+      setId: 6,
+      active: false,
+    });
+    expect(parse("OSx").kind).not.toBe("item.setBonus");
+  });
 });

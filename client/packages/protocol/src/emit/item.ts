@@ -1,0 +1,48 @@
+import { wireInt } from "./numbers";
+
+/**
+ * Emisores del inventario (sprint 21 T3). Fuentes relativas a `02-game/src/` (1.8.102): el
+ * despacho por segunda letra está en `game/GameClient.java:8536-8590` (`parseObjectPacket`).
+ * Los guids van en decimal (el de `ASK`/`OAKO` llega en hex y el protocolo ya lo convierte).
+ */
+export interface ItemOut {
+  /**
+   * `OM<guid>|<posición>[|<cantidad>]`; posición `-1` = mochila. La cantidad solo viaja si se da
+   * (`game/GameClient.java:8752-8790`, `movementObject`).
+   */
+  move(guid: number, position: number, quantity?: number): string;
+  /** `Od<guid>|<cantidad>`: destruir (`game/GameClient.java:8652`, `destroyObject`). */
+  destroy(guid: number, quantity: number): string;
+  /** `OD<guid>|<cantidad>`: tirar al suelo (`game/GameClient.java:8693`, `dropObject`). */
+  drop(guid: number, quantity: number): string;
+  /**
+   * `OU<guid>|<idObjetivo o vacío>|<celda o vacío>|<cantidad>` (`game/GameClient.java:9312`,
+   * `useObject`).
+   */
+  use(
+    guid: number,
+    targetId: number | undefined,
+    cell: number | undefined,
+    quantity: number,
+  ): string;
+}
+
+export const item: ItemOut = Object.freeze({
+  move: (guid: number, position: number, quantity?: number) =>
+    `OM${wireInt(guid, "OM.guid")}|${wireInt(position, "OM.position")}${
+      quantity === undefined ? "" : `|${wireInt(quantity, "OM.quantity")}`
+    }`,
+  destroy: (guid: number, quantity: number) =>
+    `Od${wireInt(guid, "Od.guid")}|${wireInt(quantity, "Od.quantity")}`,
+  drop: (guid: number, quantity: number) =>
+    `OD${wireInt(guid, "OD.guid")}|${wireInt(quantity, "OD.quantity")}`,
+  use: (
+    guid: number,
+    targetId: number | undefined,
+    cell: number | undefined,
+    quantity: number,
+  ) =>
+    `OU${wireInt(guid, "OU.guid")}|${
+      targetId === undefined ? "" : wireInt(targetId, "OU.target")
+    }|${cell === undefined ? "" : wireInt(cell, "OU.cell")}|${wireInt(quantity, "OU.quantity")}`,
+});

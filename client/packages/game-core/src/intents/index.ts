@@ -50,6 +50,14 @@ import {
   teamCommandIntent,
 } from "./heroes";
 import {
+  destroyItemIntent,
+  dropItemIntent,
+  equipItemIntent,
+  moveItemIntent,
+  unequipItemIntent,
+  useItemIntent,
+} from "./item";
+import {
   disconnectIntent,
   loginIntent,
   selectServerIntent,
@@ -81,8 +89,11 @@ export type {
   ChallengePlayerIntent,
   CreateCharacterIntent,
   DeleteCharacterIntent,
+  DestroyItemIntent,
   DisconnectIntent,
   DowngradeSpellIntent,
+  DropItemIntent,
+  EquipItemIntent,
   ExchangeIntent,
   FightIntent,
   FightMoveControlledIntent,
@@ -101,10 +112,12 @@ export type {
   IntentFailure,
   IntentOutcome,
   IntentResult,
+  ItemIntent,
   KickFromFightIntent,
   LeaveExchangeIntent,
   LeaveFightIntent,
   LoginIntent,
+  MoveItemIntent,
   MoveItemShortcutIntent,
   MoveSpellShortcutIntent,
   MoveToIntent,
@@ -126,7 +139,9 @@ export type {
   SubmitNicknameIntent,
   TeamCommandIntent,
   ToggleReadyIntent,
+  UnequipItemIntent,
   UpgradeSpellIntent,
+  UseItemIntent,
   UseObjectIntent,
   WeaponAttackIntent,
 } from "./types";
@@ -187,6 +202,12 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   offerItem: true,
   toggleReady: true,
   leaveExchange: true,
+  equipItem: true,
+  unequipItem: true,
+  moveItem: true,
+  destroyItem: true,
+  dropItem: true,
+  useItem: true,
 };
 
 export const AVAILABLE_INTENTS: ReadonlySet<string> = new Set(
@@ -300,6 +321,18 @@ export function handleIntent(
       return toggleReadyIntent(state, intent, now);
     case "leaveExchange":
       return leaveExchangeIntent(state, intent, now);
+    case "equipItem":
+      return equipItemIntent(state, intent, now, lang);
+    case "unequipItem":
+      return unequipItemIntent(state, intent, now, lang);
+    case "moveItem":
+      return moveItemIntent(state, intent, now, lang);
+    case "destroyItem":
+      return destroyItemIntent(state, intent, now);
+    case "dropItem":
+      return dropItemIntent(state, intent, now);
+    case "useItem":
+      return useItemIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {

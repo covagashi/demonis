@@ -343,6 +343,41 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: () => out.exchange.leave(),
     sample: "EV",
   },
+  {
+    name: "out.item.move",
+    match: /^OM(\d+)\|(-?\d+)(?:\|(\d+))?$/,
+    build: (m) =>
+      out.item.move(
+        Number(g(m, 1)),
+        Number(g(m, 2)),
+        m[3] === undefined ? undefined : Number(m[3]),
+      ),
+    sample: "OM543571|2",
+  },
+  {
+    name: "out.item.destroy",
+    match: /^Od(\d+)\|(\d+)$/,
+    build: (m) => out.item.destroy(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "Od543672|2",
+  },
+  {
+    name: "out.item.drop",
+    match: /^OD(\d+)\|(\d+)$/,
+    build: (m) => out.item.drop(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "OD543672|1",
+  },
+  {
+    name: "out.item.use",
+    match: /^OU(\d+)\|(\d*)\|(\d*)\|(\d+)$/,
+    build: (m) =>
+      out.item.use(
+        Number(g(m, 1)),
+        g(m, 2) === "" ? undefined : Number(g(m, 2)),
+        g(m, 3) === "" ? undefined : Number(g(m, 3)),
+        Number(g(m, 4)),
+      ),
+    sample: "OU543672|||1",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */

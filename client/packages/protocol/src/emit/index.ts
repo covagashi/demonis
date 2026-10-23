@@ -27,6 +27,7 @@ import { type FightOut, fight } from "./fight";
 import { type GameOut, game } from "./game";
 import { type HeroesOut, heroes } from "./heroes";
 import { type HudOut, hud } from "./hud";
+import { type ItemOut, item } from "./item";
 import { type LoginOut, login } from "./login";
 import { type MoveOut, move } from "./move";
 
@@ -38,6 +39,7 @@ export type { FightOut } from "./fight";
 export type { CreateCharacterArgs, GameLanguage, GameOut } from "./game";
 export type { HeroesOut } from "./heroes";
 export type { HudOut } from "./hud";
+export type { ItemOut } from "./item";
 export type { LoginOut } from "./login";
 export type { MoveOut } from "./move";
 
@@ -52,6 +54,7 @@ export interface Out {
   readonly fight: FightOut;
   readonly heroes: HeroesOut;
   readonly exchange: ExchangeOut;
+  readonly item: ItemOut;
 }
 
 export const out: Out = Object.freeze({
@@ -65,4 +68,5 @@ export const out: Out = Object.freeze({
   fight,
   heroes,
   exchange,
+  item,
 });
