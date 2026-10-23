@@ -414,3 +414,13 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - `OM` de equipar no tiene efecto en el servidor con personajes de nivel 1 o 2 (`docs/server-issues.md`, informe `sprint-20-t2.md`): el sprint 21 lo necesita.
 - Paginación de 42 en 42 de la pestaña Inventarios sin test ni captura.
 - Mejoras opcionales de la revisión final: límite local de 8 héroes en el planificador; `fight-start` comparando `fightKey`; `uncertain` del planificador cuando falta el `TeamClient` sin haber enviado nada.
+
+## Sprint 21 (personaje)
+
+- Servidor: el bloque suelto de `movementObject` (`server/game/src/game/GameClient.kt:1505-1561`) no se ejecuta y equipar no responde `OM`; arreglo `run { }`, pendiente del permiso del usuario. Revisar los demás bloques sueltos con `server/tools/audit/lambda-blocks.py`.
+- Umbral de capturas más bajo para los paneles del personaje: el 1 % no detectó el color de los iconos ni la columna XP.
+- `OS+<id>|` con solo dos campos haría fallar el parser de `item.setBonus`.
+- Dos errores de inventario idénticos seguidos: el segundo no se vuelve a mostrar (`lastError` no cambia).
+- Barra de hechizos del HUD con letras en vez de iconos (sprint 16): usar el atlas `spellicons`.
+- Oficios: decidir si se ocultan los 33 oficios de nivel 1 sin XP que el servidor da a todo personaje.
+- Bonus de panoplia sin interpretar en el inventario (`setBonuses` guarda texto).
