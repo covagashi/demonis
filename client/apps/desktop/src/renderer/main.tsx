@@ -25,6 +25,7 @@ import { countSends } from "./net/countingTransport";
 import { createElectronTransport } from "./net/electronTransport";
 import { CharacterPanels } from "./panels/CharacterPanels";
 import { DialogHost } from "./panels/DialogHost";
+import { FriendsHost } from "./panels/FriendsHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
 import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
@@ -148,6 +149,7 @@ async function start(): Promise<void> {
             prices={itemPrices}
           />
           <TradeHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <FriendsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
