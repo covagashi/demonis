@@ -20,6 +20,7 @@ import {
   createHeroLauncher,
   createInitialState,
   deriveHeroEvents,
+  deriveHeroFightEvents,
   EMPTY_HEROES_ROSTER,
   type HeroesManager,
   type HeroesRoster,
@@ -117,7 +118,10 @@ export function createHeroesController(
       return n;
     };
     const feed = (next: SessionState): void => {
-      const events = deriveHeroEvents(prev, next, seq);
+      const events = [
+        ...deriveHeroEvents(prev, next, seq),
+        ...deriveHeroFightEvents(prev, next, seq),
+      ];
       prev = next;
       for (const ev of events) manager.receive(id, epoch, ev);
       notifySessions();

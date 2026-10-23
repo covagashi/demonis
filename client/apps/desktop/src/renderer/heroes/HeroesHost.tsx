@@ -58,6 +58,7 @@ import {
 import type { HeroSecrets } from "./heroSecrets";
 import { restoreRows } from "./restoreRows";
 import { installHeroesTestHooks } from "./testHooks";
+import { installTurnAttention, type WindowApi } from "./turnAttentionHost";
 import { useHeroShortcuts } from "./useHeroShortcuts";
 
 /** Lo que recibe el panel Héroes (T8) al montarse en `HeroesPanelSlot`. */
@@ -126,6 +127,8 @@ export interface HeroesHostProps {
    * vacío (`Alt+H` solo cambia el estado).
    */
   readonly renderPanel?: (api: HeroesPanelApi) => ReactNode;
+  /** `window.dc.window` (título y parpadeo con `turn-active`, T5); sin él, sin aviso. */
+  readonly windowApi?: WindowApi;
   /** Modo de pruebas: instala `window.__dcHeroes` (`testHooks.ts`). */
   readonly testHooks?: {
     sendCounts: () => Record<SessionId, number>;
@@ -141,6 +144,7 @@ export function HeroesHost({
   settings,
   secrets,
   renderPanel,
+  windowApi,
   testHooks,
   children,
 }: HeroesHostProps): ReactElement {
@@ -299,6 +303,16 @@ export function HeroesHost({
       focusWorld();
     },
   });
+
+  // Aviso de turno: título «Te toca: <nombre> · Demonis» y parpadeo si la ventana no tiene foco.
+  useEffect(() => {
+    if (windowApi === undefined || typeof window === "undefined") return;
+    return installTurnAttention({
+      manager: controller.manager,
+      win: windowApi,
+      focus: window,
+    });
+  }, [controller, windowApi]);
 
   const sendCounts = testHooks?.sendCounts;
   useEffect(() => {
