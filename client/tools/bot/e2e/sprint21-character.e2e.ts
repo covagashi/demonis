@@ -6,12 +6,12 @@
  * `sprint21 character flow`: prepara con la consola admin (`LEVEL 100`, `KAMAS`, `CAPITAL 20`,
  * `SPELLPOINT 10`), destruye 1 de una pila de 2 (`Od` y `OQ`), reparte `AB11|1` (`As` con
  * vitalidad +1), sube un hechizo (`SB` y `SUK`), coloca y quita de la barra (`SM`/`SR` y `SL`) y
- * comprueba el oficio minero en `JobsState`. Equipar el anillo comprueba que la intención envía
- * `OM<guid>|2`; el eco se espera con un plazo corto y, si no llega, se avisa y se sigue.
+ * comprueba el oficio minero en `JobsState`. Equipar el anillo exige el eco `OM<guid>|2` y desequiparlo
+ * `OM<guid>|-1`.
  *
  * `sprint21 equip ring round trip`: exige el eco `OM<guid>|2` al equipar y `OM<guid>|` al
- * desequipar. FALLA mientras el servidor tenga el bug de `OM` (`docs/server-issues.md`,
- * `GameClient.kt:1505-1561`); es a propósito (sin `.skip` ni `.fails`).
+ * desequipar (el servidor lo responde desde el arreglo del bloque suelto de `movementObject`,
+ * `docs/server-issues.md`).
  *
  * Al terminar destruye solo los objetos creados (nunca `DELINVENTORY`) y restaura el mundo con
  * `resetCharacter` y `restoreWorld`.
@@ -215,11 +215,8 @@ describe("sprint21", () => {
         mark,
         OM_ECHO_MS,
       );
-      if (echo === null) {
-        const warning = "servidor sin OM: ver docs/server-issues.md";
-        warnings.push(warning);
-        console.warn(`AVISO sprint21: ${warning}`);
-      } else {
+      expect(echo).not.toBeNull();
+      {
         await bs.waitForState(
           (s) => s.inventory.items.get(ring)?.position === RING_POSITION,
           { timeoutMs: 3000 },
@@ -363,7 +360,6 @@ describe("sprint21", () => {
       bs.do({ type: "equipItem", guid: ring, position: RING_POSITION }).ok,
     ).toBe(true);
     expect(outLines(run, mark)).toContain(`OM${ring}|${RING_POSITION}`);
-    // Falla de verdad mientras el servidor no conteste (docs/server-issues.md).
     const echo = await waitForLine(
       run.harness.log,
       bs.id,

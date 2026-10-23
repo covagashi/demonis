@@ -161,7 +161,9 @@ fallaría. No se ha aislado cuál de las dos es nula en las ejecuciones fallidas
 bien. El cliente no puede hacer nada salvo repetir el reto. No se toca el servidor sin permiso; cuando se
 aborde, valorar comprobar las dos celdas y cancelar el duelo con un aviso en lugar de lanzar.
 
-## `OM` de equipar y desequipar no hace nada: bloque convertido en lambda sin invocar (sprint 21, T1; causa confirmada)
+## ~~`OM` de equipar y desequipar no hace nada: bloque convertido en lambda sin invocar~~ RESUELTO (23-oct-2026, con permiso del usuario)
+
+Arreglado en `server/game/src/game/GameClient.kt:1505` con `run { }` (el bloque anónimo de `GameClient.java:9057`); `server/tools/audit/lambda-blocks.py` vigila ahora los bloques sueltos (era el único del servidor). E2E `sprint21 equip ring round trip` en verde. Texto original:
 
 El servidor Kotlin ignora `OM<guid>|<posición>` para equipar, desequipar o mover un objeto: no cambia la posición, no
 contesta `OM<guid>|<posición>` y solo manda lo que va después (`Ow`, `As`, `ZPR`, `OS-<panoplia>`; `Oa` y `OT` al

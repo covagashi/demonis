@@ -1,11 +1,11 @@
-PARCIAL
+HECHO
 
 # Sprint 21: personaje
 
-Estado: **PARCIAL** (23-oct-2026). Hechas T1 a T9 y la revisión final (`s21_final`, Opus 5.5) en una ronda.
-Solo falta que el servidor responda al equipar: el Kotlin no manda `OM` por un fallo de conversión desde el
-Java. Arreglarlo en `server/` necesita el permiso del usuario. Con ese único bloqueo, el e2e da
-`sprint21 character flow` passed y `sprint21 equip ring round trip` failed.
+Estado: **HECHO** (23-oct-2026). Hechas T1 a T9 y la revisión final (`s21_final`, Opus 5.5) en una ronda.
+El servidor Kotlin no respondía `OM` al equipar: un bloque anónimo del Java había quedado como lambda sin
+invocar. El usuario autorizó el arreglo el 23-oct-2026 (`run { }` en `server/game/src/game/GameClient.kt:1505`;
+ver «Arreglo del servidor»). Con él, el e2e da 2 de 2.
 
 **Dependencias.** 20 en `HECHO`.
 
@@ -19,7 +19,7 @@ Java. Arreglarlo en `server/` necesita el permiso del usuario. Con ese único bl
 | T6 panel Inventario | `s21_t6` (Sonnet 5.5) | worktree, `5f8d0ad`, `06b2381` (merge `b6f28be`) | HECHO |
 | T7 Características y Hechizos | `s21_t7` (Sonnet 5.5) | worktree, `0b12990` (merge `4ac231a`) | HECHO |
 | T8 panel Oficios | `s21_t8` (Sonnet 5.5) | worktree, `5bdb8e1` (merge `717038b`) | HECHO |
-| T9 e2e | `s21_t9` (Sonnet 5.5) | `main`, `b0258b1` | HECHO salvo equipar (servidor) |
+| T9 e2e | `s21_t9` (Sonnet 5.5) | `main`, `b0258b1`; equipar estricto tras el arreglo del servidor | HECHO |
 | Revisión final y visual de T6 a T8 | `s21_final` (Opus 5.5) | `main`, `aa56b58`, `3308f18` | HECHO |
 
 La revisión visual de T6, T7 y T8 la hizo `s21_final` en lugar de revisores por tarea.
@@ -39,9 +39,8 @@ Se grabaron 12 goldens y el escenario `fixtures/scenarios/sprint21-character.jso
   (`server/game/src/game/GameClient.kt:1505-1561`) es un `{ ... }` suelto del Java que en Kotlin queda como
   lambda sin invocar. En el Java 1.8.102 está en `GameClient.java:9059-9121`. El arreglo propuesto es
   `run { }`, anotado en `docs/server-issues.md`.
-- **Revisión del servidor bloqueada:** el orquestador lanzó un agente para revisar todos los bloques
-  sueltos del servidor y arreglarlos, y el control de permisos lo denegó por tocar un recurso compartido.
-  Queda pendiente del usuario.
+- **Revisión del servidor:** el primer intento de arreglarlo lo denegó el control de permisos porque
+  tocaba `server/` sin autorización. El usuario lo autorizó después (ver «Arreglo del servidor»).
 
 ## Test primero
 
@@ -95,12 +94,22 @@ Los hechizos de las clases modernas (21 a 27) ocultan «Subir», porque el servi
 
 Los checks nombrados existen y pasan: los 23 de T2 a T8 y `sprint21 character flow`.
 
+## Arreglo del servidor (con permiso del usuario, 23-oct-2026)
+
+- `server/game/src/game/GameClient.kt:1505`: el bloque anónimo de `GameClient.java:9057` pasa a ser
+  `run { ... }`.
+- `server/tools/audit/lambda-blocks.py` detecta ahora las líneas que empiezan por `{` justo detrás de `}`
+  o `;`. Con el Kotlin anterior marca `GameClient.kt:1505` y con el arreglo da 0. Era el único caso en
+  `game/src` y `login/src`. La comprobación va en el CI del servidor.
+- `./gradlew build detekt`: exit 0.
+- El e2e ahora exige el eco `OM` también en `character flow`.
+
 ## Comandos y salida
 
 ```
 pnpm check                                          # 274 ficheros, 1924 tests, exit 0
 pnpm exec playwright test --project=ui sprint21     # 4 passed (5 capturas)
-pnpm exec vitest run --project e2e sprint21         # character flow passed; equip ring round trip failed (servidor sin OM)
+pnpm exec vitest run --project e2e sprint21         # 2 passed (character flow y equip ring round trip)
 ```
 
 Con varios agentes a la vez, algunas pasadas dieron timeouts de UI ajenos. Repetidos solos pasan. Los e2e
@@ -121,13 +130,9 @@ restauran nivel, XP, kamas, capital, hechizos, oficios y objetos por SQL.
 
 ## Dudas abiertas
 
-- **Para el usuario:** permiso para arreglar en `server/` el bloque suelto de `OM` (y revisar los demás
-  bloques sueltos con `server/tools/audit/lambda-blocks.py`). Sin eso no se puede equipar contra el
-  servidor.
 - **Oficios:** la app muestra los 33 oficios paginados. Falta decidir si se ocultan los de nivel 1 sin XP.
 
 ## Pendiente
 
-- El arreglo de `OM` en el servidor y el e2e `sprint21 equip ring round trip`.
 - Capturas de Windows y macOS (regla 10).
 - Mejoras opcionales de la revisión, en `docs/backlog.md`.
