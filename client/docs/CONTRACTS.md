@@ -264,6 +264,42 @@ Añaden, no cambian. Fuentes en `packages/protocol/src/packets/guild.ts` (format
 - Emisores `out.guild.{create, closeCreate, info, invite, accept, refuse, kick, profile, editNote, editAnnounce, boost, boostSpell,
   placeCollector}`.
 
+### Ampliaciones (sprint 24)
+
+Añaden, no cambian. Tipos en `packages/protocol/src/packets/{zaap,job,mount,house,exchange,heroes}.ts`
+(T2 a T5) y registro en `packages/protocol/src/registry.ts`. Cada parser cita su origen Java.
+
+- **Zaap** (`zaap.ts`, T2): `zaap.list` (`WC<mapaGuardado>|<mapa>;<coste>|...`, el primer campo es el
+  mapa de guardado), `zaap.zaapiList` (`Wc<mapaActual>|<mapa>;<precio>|...|`, con `|` final),
+  `zaap.close` (`WV`), `zaap.zaapiClose` (`Wv`) y `zaap.error` (`WUE`).
+- **Oficios** (`job.ts`, T3): `job.craftResult` (`Ec`: `{ ok: true; templateId }` con `EcK;<plantilla>`,
+  o `{ ok: false; reason: "invalid" | "failed" }` con `EcEI` y `EcEF`), `job.craftRepeat` (`EA0` al
+  empezar, `{ event: "start" }`; `Ea<n>` al acabar, `{ event: "end"; result: "done" | "interrupted" | "broken" }`)
+  y `job.harvestEnd` (`YHQ|<mapa>|<celda>|<acción>`, `{ mapId, cell, actionId }`). `YHQ` comparte
+  prefijo con `heroes.questTicket` (`YHQ|<id>|<ticket>`): `packets/heroes.ts` los reparte por la forma.
+- **Información** (`job.ts`, T3): `info.quantity` (`IQ<jugador>|<cantidad>`, `{ actorId, quantity }`)
+  e `info.objectSign` (`IO`: `{ actorId, success, templateId }`; `IO<id>|+<plantilla>` éxito,
+  `IO<id>|-` receta no válida, `IO<id>|-<plantilla>` fallo).
+- **Montura** (`mount.ts`, T4): `mount.equipped` (`Re+<montura>`, `Re-` o `ReEr`, con `error`),
+  `mount.description` (`Rd<montura>`), `mount.ride` (`Rr+`/`Rr-`, `riding`), `mount.xp` (`Rx<porcentaje>`),
+  `mount.name` (`Rn<nombre>`), `mount.park` (`Rp<mapa>|<dueño>;<precio>;<tamaño>;<objetosMax>;<gremio>;<emblema>;0`),
+  `mount.parkSale` (`RD<mapa>|<precio>|0`) y `mount.parkClose` (`Rv`).
+- **Establo y cercado** (`mount.ts`, T4): `exchange.stableMove` (`Ee+`/`Ee~` añade o bebé, `Ee-<id>`
+  quita) y `exchange.parkMove` (`Ef+<montura>` entra, `Ef-<id>` sale).
+- **Casas** (`house.ts`, T5): `house.properties` (`hP`), `house.owned` (`hL+`), `house.saleDialog`
+  (`hCK<id>|<precio>`), `house.saleSet` (`hSK<id>|<precio>`), `house.close` (`hV`), `house.guild`
+  (`hG`, con `rights` en decimal) y `house.code` en tres formas: `{ mode: "enter" | "set"; digits }`
+  (`KCK0`/`KCK1`), `{ wrong: true }` (`KKE`) y `{ close: true }` (`KV`).
+- **Intercambio** (`exchange.ts`, T4): el campo opcional `mounts?: { stable, paddock }` de
+  `exchange.create` solo existe en `ECK16|<establo>~<cercado>`.
+
+**Desviaciones frente al spec** (`client/sprints/sprint-24-sistemas-mundo.md`, «Ampliaciones de contratos»):
+
+- No hay `job.craftMove` (`Em`) ni `job.harvest`. El objeto creado en el taller llega como `EmKO+`
+  (`exchange.distantMove`, sprint 22) y los ingredientes con `EMKO` (`exchange.localMove`, sprint 22); la
+  recolección usa `move.action` con tipo 501 (`GA;501`) del sprint 14. Razón en
+  `client/packages/game-core/src/state/craft.ts:6-19`.
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -608,6 +644,62 @@ createQuestSync({ manager, sessions }); createTeamPreparation({ manager, session
 - `Clock` se usa tal cual (`setTimeout` devuelve `TimerHandle`, `clearTimeout`); los tests usan
   `createFakeClock` y nunca `sleep`.
 - Las funciones lanzan `not implemented` hasta que su tarea las implemente.
+
+### Ampliaciones (sprint 24)
+
+Añaden, no cambian. `SessionState.world` (`WorldSystemsState`, `state/world.ts`) reúne los campos de
+T2 a T5; intenciones en `intents/{zaap,craft,mount,house}.ts`; motivos de rechazo en `intents/types.ts`.
+
+```ts
+// state/world.ts
+export interface WorldSystemsState extends HouseSystemsState, CraftSystemsState {
+  zaap: ZaapState;     // state/zaap.ts: ZaapOpenState | null
+  mount: MountState;   // state/mount.ts
+  park: ParkState;     // state/mount.ts: ParkInfo | null
+}
+```
+
+- **Zaap y zaapi** (`zaap`, `state/zaap.ts`): `kind: "zaap" | "zaapi"`, `saveMapId?` (solo en el zaap),
+  `currentMapId`, `entries: ZaapDestination[]` (`{ mapId, cost }`), `pending` (destino pedido con `WU`/`Wu`),
+  `pendingAt` (el `now` del envío, para la regla de silencio de 5 s), `error`. Constantes
+  `ZAAP_SILENCE_TIMEOUT_MS`, `ZAAP_UNAVAILABLE_ERROR` y `ZAAP_TIMEOUT_ERROR`.
+- **Montura** (`mount`, `state/mount.ts`): `equipped: Mount | null`, `riding`, `xpShare` (0 a 90) y
+  `lastDescription` (extra: último `Rd` pedido).
+- **Cercado** (`park`, `state/mount.ts`): `mapId`, `owner` (`0` en venta, `-1` público), `price`, `size`,
+  `maxObjects`, `guild`, `stable`, `paddock` y `saleDialog: { mapId, price } | null` (el `RD` abierto hasta
+  el `Rv`). `PARK_EXCHANGE_TYPE = 16` (`ECK16`). **Desviación:** el spec ubica `ParkState` en `state/park.ts`;
+  vive en `state/mount.ts`.
+- **Casas** (`HouseSystemsState`, `state/house.ts`): `houses: ReadonlyMap<number, HouseInfo>` (`houseId`,
+  `ownerPseudo`, `forSale`, `guild`, `owned`, `guildRights`), `houseDialog: { houseId, price } | null`,
+  `codePad: { mode, digits, wrong, target: "house" | "trunk" } | null`, `codeWrongCount` (extra: veces
+  que llegó `KKE`) y `lastSkill` (extra: última skill enviada con `GA500`, decide el `target`).
+- **Taller** (`craft: CraftState | null`, `state/craft.ts`): `skillId`, `slots`, `ingredients` (guid a
+  cantidad), `templates` (extra: guid a plantilla, para cuando la pila se agota), `result`, `repeat`
+  (`{ total, done } | null`), `pendingRepeat` (extra: `n` pedido con `EMR`), `repeatEnd` (extra),
+  `noRecipe` (extra), `crafted` (extra), `lastRecipe` (receta del último `EcK`, la usa `EL`).
+- **Recolección** (`harvest: HarvestState | null`, `state/craft.ts`): `cell`, `startedAt`, `durationMs`,
+  `endedAt` y `lastGain`.
+
+Intenciones nuevas (`type` de cada una):
+
+- `intents/zaap.ts`: `useZaap { mapId }` (`WU`), `useZaapi { mapId }` (`Wu`) y `closeZaap` (`WV` o `Wv`,
+  según la ventana). Rechazos posibles: `phase`, `fight`, `notFound`, `invalid`, `busy`, `current` y `kamas`.
+- `intents/craft.ts`: `addIngredient { guid, quantity }` (`EMO+`), `removeIngredient { guid, quantity }`
+  (`EMO-`), `craft` (`EK`), `craftRepeat { times }` (`EMR<n>`, 1 a 999), `stopRepeat` (`EMr`) y
+  `replayLastCraft` (`EL`). Rechazos posibles: `phase`, `fight`, `notFound`, `busy`, `invalid` y `limit`.
+- `intents/mount.ts`: `toggleRide` (`Rr`), `setMountXpShare { percent }` (`Rx`, 0 a 90), `renameMount { name }`
+  (`Rn`), `castrateMount` (`Rc`), `freeMount` (`Rf`), `describeMount { id, time? }` (`Rd` o `Rp`),
+  `moveStableMount { move, id }` (`Er`: `fromCertificate`, `toCertificate`, `equip`, `unequip`),
+  `moveParkMount { move, id }` (`Ef`: `toPark`, `toStable`), `buyPark` (`Rb`), `sellPark { price }` (`Rs`) y
+  `closeParkDialog` (`Rv`). Rechazos posibles: `noMount`, `notMountable`, `occupied`, `unavailable`, `invalid`,
+  `notFound`, `fight` y `phase`.
+- `intents/house.ts`: `submitCode { code }` (`KK0`/`KK1`), `closeCode` (`KV`), `buyHouse` (`hB`),
+  `sellHouse { price }` (`hS`), `closeHouseDialog` (`hV`) y `leaveHouse` (`hQ`). Rechazos posibles:
+  `unavailable`, `invalid`, `phase` y `fight`.
+
+Motivos de rechazo nuevos en `IntentFailure` (`intents/types.ts`, bloque «Sprint 24»): `noMount`,
+`notMountable` (montura sin capacidad de montar) y, en el zaap, `kamas` (no alcanza el coste) y `current`
+(destino igual al mapa actual). El resto de motivos que usan estas intenciones ya existían.
 
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
@@ -1187,6 +1279,8 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 22-oct-2026 | C8 | Firma de `useHeroTeam()` (`HeroTeamView`) | 20 T1 |
 | 23-oct-2026 | C3/C4 | Kinds `party.follow` (`PF`) e `info.highlight` (`IH`); emisores `out.hud.{partyAccept,partyRefuse,partyLeave,partyKick,partyFollow,partyFollowAll,partyLocate}`; `PartyState.following` y `PartyState.locations` (la brújula sigue en `ChatState.compass`); intenciones `acceptParty`, `refuseParty`, `leaveParty`, `kickFromParty`, `followMember`, `allFollow`, `locateParty`; `partyInvite` rechaza con `limit` si el grupo tiene 8 | 23 T2 |
 | 23-oct-2026 | C4 | Gremio (T5 del 23): `GuildState` ampliado sin renombrar `name` (`emblem`, `myRights`, `level`, `xp`, `haveTenMembers`, `note`, `announce`, `members: Map<id, GuildMember>`, `boosts`, `farms`, `houses`, `collectors`, `collectorFights`; las secciones son `null` hasta que llegan); `SocialState` gana `guildInvite` (la invitación llega sin gremio, por eso vive fuera de `guild`), `guildCreate` y `guildResult`; `guild/rights.ts` (`GUILD_RIGHTS`, `can`); intenciones `requestGuildInfo`, `inviteToGuild`, `acceptGuildInvite`, `refuseGuildInvite`, `kickFromGuild`, `setMemberProfile`, `editGuildNote`, `editGuildAnnounce`, `createGuild`, `closeGuildCreate`; `IntentFailure` `noRights`; kinds y emisores `guild.*` en C3 | 23 T5 |
+| 23-oct-2026 | C3 | Kinds `zaap.*` (`WC`, `Wc`, `WV`, `Wv`, `WUE`), `job.craftResult`, `job.craftRepeat`, `job.harvestEnd` (`YHQ`), `info.quantity` (`IQ`), `info.objectSign` (`IO`), `mount.*` (`Re`, `Rd`, `Rr`, `Rx`, `Rn`, `Rp`, `RD`, `Rv`), `exchange.stableMove` (`Ee`), `exchange.parkMove` (`Ef`), `house.*` (`hP`, `hL`, `hCK`, `hSK`, `hV`, `hG`, `KCK`/`KKE`/`KV`) y `mounts` en `exchange.create` (`ECK16`); sin `job.craftMove` ni `job.harvest` (se reutilizan `EmK`/`EMK` y `move.action` 501) | 24 T2 a T5 |
+| 23-oct-2026 | C4 | `SessionState.world` (`WorldSystemsState`: `zaap`, `mount`, `park`, `houses`, `codePad`, `craft`, `harvest`), intenciones de `zaap`, `craft`, `mount` y `house` y motivos `noMount`, `notMountable`, `kamas` y `current`; `ParkState` vive en `state/mount.ts` | 24 T2 a T5 |
 
 ## C9. Fixtures
 
