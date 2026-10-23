@@ -332,6 +332,22 @@ export type ExchangeIntent =
   | ToggleReadyIntent
   | LeaveExchangeIntent;
 
+/** `DC<idActor>`; rechazada en pelea, con intercambio o con un diálogo abierto. */
+export interface TalkToIntent {
+  type: "talkTo";
+  actorId: number;
+}
+/** `DR<pregunta>|<respuesta>`; solo respuestas ofrecidas y sin otra pendiente. */
+export interface AnswerIntent {
+  type: "answer";
+  answerId: number;
+}
+/** `DV`. */
+export interface LeaveDialogIntent {
+  type: "leaveDialog";
+}
+export type DialogIntent = TalkToIntent | AnswerIntent | LeaveDialogIntent;
+
 /** `OM<guid>|<posición>`: equipa en una posición de equipo (0 a 27, nunca -1). */
 export interface EquipItemIntent {
   type: "equipItem";
@@ -414,6 +430,7 @@ export type Intent =
   | TeamCommandIntent
   | FightIntent
   | ExchangeIntent
+  | DialogIntent
   | ItemIntent;
 
 export type IntentFailure =

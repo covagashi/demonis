@@ -505,7 +505,16 @@ describe("WorldFollow (sprint 20, T8)", () => {
 
   it("follow: stays suspended when resume off", async () => {
     const t = await setup({ heroes: 2, follow: { resume: false } });
-    t.hero("h2").patch({ dialog: { npcId: -1 } });
+    t.hero("h2").patch({
+      dialog: {
+        npcActorId: -1,
+        npcTemplateId: null,
+        questionId: null,
+        args: [],
+        answers: [],
+        pending: true,
+      },
+    });
     expect(text(t.follow, "h2")).toBe("Suspendido: diálogo con PNJ");
     t.masterWalks(100);
     t.clock.advance(200);

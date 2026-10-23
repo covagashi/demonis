@@ -45,6 +45,7 @@ import { BASIC_ENTRIES, type BasicPacket } from "./packets/basic";
 import { CHAR_ENTRIES, type CharPacket } from "./packets/char";
 import { CHAT_ENTRIES, type ChatPacket } from "./packets/chat";
 import { CONTROL_ENTRIES, type ControlPacket } from "./packets/control";
+import { DIALOG_ENTRIES, type DialogPacket } from "./packets/dialog";
 import { EXCHANGE_ENTRIES, type ExchangePacket } from "./packets/exchange";
 import { FIGHT_ENTRIES, type FightPacket } from "./packets/fight";
 import { GAME_ENTRIES, type GamePacket } from "./packets/game";
@@ -94,6 +95,7 @@ export type ServerPacket =
   | JobPacket
   | PartyPacket
   | ExchangePacket
+  | DialogPacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -144,6 +146,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...JOB_ENTRIES,
   ...PARTY_ENTRIES,
   ...EXCHANGE_ENTRIES,
+  ...DIALOG_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

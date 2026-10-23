@@ -368,8 +368,20 @@ export interface ExchangeState {
   /** Código de `ERE<c>` (`O`, `E`, `S`, `T`, `J`, `o`, `I`); `null` si no hubo. */
   lastError: string | null;
 }
-/** Diálogo con PNJ; lo detalla el sprint 20. */
-export type DialogState = Readonly<Record<string, unknown>>;
+/**
+ * Diálogo con PNJ (sprint 22 T2). `DCK` lo abre con `pending: true` (falta la pregunta), `DQ`
+ * pone la pregunta y `pending: false`, `DR` enviado lo vuelve a poner en `true` y `DV` lo cierra.
+ * `npcTemplateId` es `null` si el actor no es un PNJ (recaudador); `questionId`, `null` hasta
+ * recibir el primer `DQ`.
+ */
+export interface DialogState {
+  npcActorId: number;
+  npcTemplateId: number | null;
+  questionId: number | null;
+  args: readonly string[];
+  answers: readonly number[];
+  pending: boolean;
+}
 /**
  * Funciones propias de Demonis (`YH*`, `ZHA`...). `heroTeam` (sprint 20) guarda las respuestas
  * `YHT` y los tickets `YHQ` (`state/heroTeam.ts`); el resto son marcas sueltas por conexión

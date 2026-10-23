@@ -25,6 +25,11 @@ import { reduceMoveAction, reduceNoop } from "./movement/reducer";
 import { reduceAccount } from "./reducers/account";
 import { reduceCharacter, reduceRestrictions } from "./reducers/character";
 import {
+  reduceDialogCreate,
+  reduceDialogLeave,
+  reduceDialogQuestion,
+} from "./reducers/dialog";
+import {
   clearFinishedExchange,
   reduceExchangeCreate,
   reduceExchangeDistantMove,
@@ -257,6 +262,12 @@ function reducePacket(
       return reduceExchangeReady(state, packet);
     case "exchange.leave":
       return reduceExchangeLeave(state, packet);
+    case "dialog.create":
+      return reduceDialogCreate(state, packet);
+    case "dialog.question":
+      return reduceDialogQuestion(state, packet);
+    case "dialog.leave":
+      return reduceDialogLeave(state);
     case "basic.noop":
       return reduceNoop(state);
     default:

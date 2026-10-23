@@ -18,6 +18,7 @@ import {
   upgradeSpellIntent,
 } from "./character";
 import { sayIntent, setChannelIntent } from "./chat";
+import { answerIntent, leaveDialogIntent, talkToIntent } from "./dialog";
 import {
   acceptTradeIntent,
   leaveExchangeIntent,
@@ -84,6 +85,7 @@ export type {
   AcceptChallengeIntent,
   AcceptTradeIntent,
   AdminCommandIntent,
+  AnswerIntent,
   AttackGroupIntent,
   BoostStatIntent,
   CastSpellIntent,
@@ -91,6 +93,7 @@ export type {
   CreateCharacterIntent,
   DeleteCharacterIntent,
   DestroyItemIntent,
+  DialogIntent,
   DisconnectIntent,
   DowngradeSpellIntent,
   DropItemIntent,
@@ -115,6 +118,7 @@ export type {
   IntentResult,
   ItemIntent,
   KickFromFightIntent,
+  LeaveDialogIntent,
   LeaveExchangeIntent,
   LeaveFightIntent,
   LoginIntent,
@@ -139,6 +143,7 @@ export type {
   SetJobOptionsIntent,
   ShowTriggersIntent,
   SubmitNicknameIntent,
+  TalkToIntent,
   TeamCommandIntent,
   ToggleReadyIntent,
   UnequipItemIntent,
@@ -205,6 +210,9 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   offerItem: true,
   toggleReady: true,
   leaveExchange: true,
+  talkTo: true,
+  answer: true,
+  leaveDialog: true,
   equipItem: true,
   unequipItem: true,
   moveItem: true,
@@ -326,6 +334,12 @@ export function handleIntent(
       return toggleReadyIntent(state, intent, now);
     case "leaveExchange":
       return leaveExchangeIntent(state, intent, now);
+    case "talkTo":
+      return talkToIntent(state, intent, now);
+    case "answer":
+      return answerIntent(state, intent, now);
+    case "leaveDialog":
+      return leaveDialogIntent(state, intent, now);
     case "equipItem":
       return equipItemIntent(state, intent, now, lang);
     case "unequipItem":

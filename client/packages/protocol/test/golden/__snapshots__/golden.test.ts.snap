@@ -16132,12 +16132,16 @@ exports[`heroes/prepare.jsonl > matches snapshot 1`] = `
 exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
 [
   {
-    "kind": "unknown",
-    "raw": "DCK-2",
+    "actorId": -2,
+    "kind": "dialog.create",
   },
   {
-    "kind": "unknown",
-    "raw": "DQ3772|3400",
+    "answers": [
+      3400,
+    ],
+    "args": [],
+    "kind": "dialog.question",
+    "questionId": 3772,
   },
   {
     "entries": [
@@ -16194,8 +16198,7 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "DV",
+    "kind": "dialog.leave",
   },
   {
     "characterId": "38",
@@ -16203,8 +16206,7 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "ticket": "901fc14e-9de7-4587-b577-114bbb1b68ca",
   },
   {
-    "kind": "unknown",
-    "raw": "DV",
+    "kind": "dialog.leave",
   },
   {
     "entries": [
@@ -16261,12 +16263,10 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "DV",
+    "kind": "dialog.leave",
   },
   {
-    "kind": "unknown",
-    "raw": "DV",
+    "kind": "dialog.leave",
   },
   {
     "html": "<font color='#B9121B'>Misión Héroe sincronizada con tus propios prerrequisitos y recompensas.</font>",
@@ -16734,12 +16734,16 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "raw": "GDD777",
   },
   {
-    "kind": "unknown",
-    "raw": "DCK-2",
+    "actorId": -2,
+    "kind": "dialog.create",
   },
   {
-    "kind": "unknown",
-    "raw": "DQ3772|3400",
+    "answers": [
+      3400,
+    ],
+    "args": [],
+    "kind": "dialog.question",
+    "questionId": 3772,
   },
   {
     "entries": [
@@ -16796,8 +16800,7 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "DV",
+    "kind": "dialog.leave",
   },
   {
     "characterId": "38",
@@ -16805,8 +16808,7 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "ticket": "b0a3b13f-d929-4eb0-9c31-fb051087e202",
   },
   {
-    "kind": "unknown",
-    "raw": "DV",
+    "kind": "dialog.leave",
   },
   {
     "json": {
@@ -16901,12 +16903,10 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "DV",
+    "kind": "dialog.leave",
   },
   {
-    "kind": "unknown",
-    "raw": "DV",
+    "kind": "dialog.leave",
   },
   {
     "html": "<font color='#B9121B'>Misión Héroe sincronizada con tus propios prerrequisitos y recompensas.</font>",
