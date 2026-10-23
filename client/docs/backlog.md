@@ -476,3 +476,11 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 - `pnpm test:e2e` sin filtro (los 16 ficheros seguidos) deja 5 fallos que pasan sueltos (`sprint17-fight`, `sprint20-fight`, `sprint20-quest`, `sprint20-transfer`, `sprint22-exchange`): tras un `restoreWorld` la huella `objects` sigue distinta porque aparecen filas nuevas en `world.entity.objects` (posición -1) creadas por el game después de la foto. No es la parte social del sprint 23. Revisar qué crea esos objetos al arrancar o al entrar y si la huella debe ignorarlos.
 - El filtro del criterio de aceptación `pnpm test:e2e -- sprint23` no filtra (el `--` llega a vitest como separador); usar `pnpm test:e2e sprint23`.
+
+## Sprint 23: mejoras opcionales de las revisiones
+
+- Grupo: no pedir `PW` (`locateParty`) durante un combate; test de que `PartyHost` no lo pide con menos de 2 miembros.
+- Chat: no contar como no leídos mis propios mensajes que vuelven como `cMK` en las pestañas de canal; no marcar leída la pestaña con el panel plegado.
+- Menú de jugador: ofrecer «Invitar al gremio» solo cuando `guild.members` esté cargado (hoy el servidor contesta `gJEa` si ya es miembro).
+- `sanitizeServerHtml` devuelve los saltos como `\n`; unificar con el `{br:true}` que describe el sprint en `CONTRACTS.md`.
+- Falta `fixtures/scenarios/sprint23-social.jsonl`: las capturas montan su escenario en memoria, como en el 22.
