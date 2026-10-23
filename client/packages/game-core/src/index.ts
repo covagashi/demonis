@@ -299,6 +299,13 @@ export {
   type SkillStateCode,
   skillState,
 } from "./interactive/skillState";
+export {
+  type DescribedEffect,
+  describeItemEffects,
+  type EffectParam,
+  type EffectSource,
+  formatEffect,
+} from "./items/effectText";
 export { EMPTY_LANG, type LangData } from "./lang/types";
 export { type BuildMapResult, buildMapState } from "./map/mapState";
 export { type LocalEvent, reduceLocal } from "./movement/local";
