@@ -442,6 +442,5 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 ## Sprint 23: chat avanzado (T4)
 
-- Conectar `hasGuild` (`packages/game-core/src/intents/chat.ts`) a `state.social.guild` tras T3/T5: hoy devuelve `false` y `say` rechaza `%` con `noGuild`.
 - Conectar `isAligned` a la alineación definitiva si T1 aporta otra fuente: hoy usa `stats.alignment.id !== 0`.
 - Intención para cerrar una conversación privada (`x` de la pestaña, T10): no existe todavía; `ChatState.privates` solo crece.

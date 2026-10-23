@@ -41,12 +41,9 @@ function isFixedChannel(channel: string): boolean {
   return channel.length === 1 && FIXED_CHANNELS.includes(channel);
 }
 
-/**
- * Pertenencia a gremio. `state.social.guild` lo añaden T3/T5 del sprint 23 y aún no existe en este
- * árbol; hasta fusionarlo se asume que no hay gremio (ver `docs/backlog.md`).
- */
-function hasGuild(_state: SessionState): boolean {
-  return false;
+/** Pertenencia a gremio (`state.social.guild`, sprint 23 T3/T5). */
+function hasGuild(state: SessionState): boolean {
+  return state.social.guild !== null;
 }
 
 /** Alineación distinta de neutral (`GameClient.java:2467`, `get_align() == 0`). */

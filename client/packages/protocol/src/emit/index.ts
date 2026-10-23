@@ -25,6 +25,7 @@ import { type DemonisOut, demonis } from "./demonis";
 import { type DialogOut, dialog } from "./dialog";
 import { type ExchangeOut, exchange } from "./exchange";
 import { type FightOut, fight } from "./fight";
+import { type FriendsOut, friends } from "./friends";
 import { type GameOut, game } from "./game";
 import { type HeroesOut, heroes } from "./heroes";
 import { type HudOut, hud } from "./hud";
@@ -39,6 +40,7 @@ export type { DemonisOut } from "./demonis";
 export type { DialogOut } from "./dialog";
 export type { ExchangeOut } from "./exchange";
 export type { FightOut } from "./fight";
+export type { FriendRef, FriendsOut } from "./friends";
 export type { CreateCharacterArgs, GameLanguage, GameOut } from "./game";
 export type { HeroesOut } from "./heroes";
 export type { HudOut } from "./hud";
@@ -61,6 +63,7 @@ export interface Out {
   readonly item: ItemOut;
   readonly job: JobOut;
   readonly dialog: DialogOut;
+  readonly friends: FriendsOut;
 }
 
 export const out: Out = Object.freeze({
@@ -77,4 +80,5 @@ export const out: Out = Object.freeze({
   item,
   job,
   dialog,
+  friends,
 });

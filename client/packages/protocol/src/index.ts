@@ -9,6 +9,8 @@ export {
   type DemonisOut,
   type DialogOut,
   type FightOut,
+  type FriendRef,
+  type FriendsOut,
   type GameLanguage,
   type GameOut,
   type HeroesOut,
@@ -193,6 +195,23 @@ export {
   type FightVisualActionType,
   parseFightAction,
 } from "./packets/fightActions";
+export type {
+  FriendEntryWire,
+  FriendsAddErrorPacket,
+  FriendsAddPacket,
+  FriendsEnemyAddErrorPacket,
+  FriendsEnemyAddPacket,
+  FriendsEnemyListPacket,
+  FriendsEnemyRemoveErrorPacket,
+  FriendsEnemyRemovePacket,
+  FriendsListPacket,
+  FriendsNotifyPacket,
+  FriendsPacket,
+  FriendsRemoveErrorPacket,
+  FriendsRemovePacket,
+  FriendsSpousePacket,
+  SpouseWire,
+} from "./packets/friends";
 export type { GameHelloPacket, GamePacket } from "./packets/game";
 export type {
   HeroesPacket,

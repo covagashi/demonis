@@ -239,6 +239,18 @@ a §15.
   `packages/protocol/src/items/itemString.ts` (tipos en T1); `parseItemString` y `parseItemList`
   en T4.
 
+### Ampliaciones (sprint 23 T3)
+
+Añaden, no cambian. Fuentes y diferencias con el sprint en `packages/protocol/src/packets/friends.ts`.
+
+- Kinds `friends.list` (`FL`), `friends.add` (`FAK`), `friends.addError` (`FAE<c>`), `friends.remove` (`FDK`),
+  `friends.removeError` (`FDE<c>`), `friends.spouse` (`FS`), `friends.notify` (`FO+`/`FO-`, también llega al entrar al
+  mundo), `friends.enemyList` (`iL`), `friends.enemyAdd` (`iAK`, formato fijo heredado), `friends.enemyAddError`
+  (`iAE<c>.`), `friends.enemyRemove` (`iDK`), `friends.enemyRemoveError` (`iDE<c>`). Entrada:
+  `{account, online, name?, level?: number | null, alignment?, classId?, sex?, gfx?}` (`account` = seudónimo).
+- Emisores `out.friends.{list, add, remove, notify, enemyList, enemyAdd, enemyRemove}` con `FriendRef`
+  (`{kind: "name" | "account", value}` que se emite como `%` o `*`).
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -254,6 +266,7 @@ export interface SessionState {
   inventory: InventoryState;
   spells: SpellsState;
   party: PartyState | null;
+  social: SocialState;                   // sprint 23 T3: friends, enemies, notifyOnConnect, spouse, guild, loaded
   chat: ChatState;
   exchange: ExchangeState | null;
   dialog: DialogState | null;

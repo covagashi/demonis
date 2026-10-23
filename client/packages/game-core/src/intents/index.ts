@@ -55,6 +55,16 @@ import {
   weaponAttackIntent,
 } from "./fight";
 import {
+  addEnemyIntent,
+  addFriendByAccountIntent,
+  addFriendIntent,
+  refreshEnemiesIntent,
+  refreshFriendsIntent,
+  removeEnemyIntent,
+  removeFriendIntent,
+  setFriendNotifyIntent,
+} from "./friends";
+import {
   heroesEnableIntent,
   heroQuestReplayIntent,
   heroTeamActionIntent,
@@ -107,6 +117,9 @@ export type {
   AcceptChallengeIntent,
   AcceptPartyIntent,
   AcceptTradeIntent,
+  AddEnemyIntent,
+  AddFriendByAccountIntent,
+  AddFriendIntent,
   AdminCommandIntent,
   AllFollowIntent,
   AnswerIntent,
@@ -131,6 +144,7 @@ export type {
   FightReadyIntent,
   FightSwapIntent,
   FollowMemberIntent,
+  FriendsIntent,
   HeroesEnableIntent,
   HeroQuestReplayIntent,
   HeroTeamActionIntent,
@@ -161,8 +175,12 @@ export type {
   PartyInviteIntent,
   PassTurnIntent,
   ReadChatTabIntent,
+  RefreshEnemiesIntent,
+  RefreshFriendsIntent,
   RefuseChallengeIntent,
   RefusePartyIntent,
+  RemoveEnemyIntent,
+  RemoveFriendIntent,
   RemoveItemShortcutIntent,
   RemoveSpellShortcutIntent,
   RequestMapIntent,
@@ -173,6 +191,7 @@ export type {
   SelectServerIntent,
   SellIntent,
   SetChannelIntent,
+  SetFriendNotifyIntent,
   SetItemShortcutIntent,
   SetJobOptionsIntent,
   ShowTriggersIntent,
@@ -199,6 +218,14 @@ export type {
  * llevar una intención y cuáles quedan deshabilitadas hasta que otro sprint la añada.
  */
 const INTENT_REGISTRY: Record<Intent["type"], true> = {
+  addFriend: true,
+  addFriendByAccount: true,
+  removeFriend: true,
+  addEnemy: true,
+  removeEnemy: true,
+  refreshFriends: true,
+  refreshEnemies: true,
+  setFriendNotify: true,
   login: true,
   submitNickname: true,
   selectServer: true,
@@ -352,6 +379,22 @@ export function handleIntent(
       return allFollowIntent(state, intent, now);
     case "locateParty":
       return locatePartyIntent(state, intent, now);
+    case "addFriend":
+      return addFriendIntent(state, intent, now);
+    case "addFriendByAccount":
+      return addFriendByAccountIntent(state, intent, now);
+    case "removeFriend":
+      return removeFriendIntent(state, intent, now);
+    case "addEnemy":
+      return addEnemyIntent(state, intent, now);
+    case "removeEnemy":
+      return removeEnemyIntent(state, intent, now);
+    case "refreshFriends":
+      return refreshFriendsIntent(state, intent, now);
+    case "refreshEnemies":
+      return refreshEnemiesIntent(state, intent, now);
+    case "setFriendNotify":
+      return setFriendNotifyIntent(state, intent, now);
     case "say":
       return sayIntent(state, intent, now);
     case "setChannel":

@@ -8,6 +8,7 @@
 import type { ChatPacket } from "@dc/protocol";
 import { EMPTY_LANG } from "../lang/types";
 import type { ChatState, SessionState } from "../state/types";
+import { connectLineText, isConnectInfo } from "./friendConnect";
 import { resolveInfo, splitMessage } from "./inline";
 import { sanitizeServerHtml } from "./sanitize";
 import { findPrivateKey, privateTab, tabForChannel } from "./tabs";
@@ -201,6 +202,16 @@ export function reduceChat(
     case "info.message": {
       let chat = state.chat;
       for (const info of packet.entries) {
+        if (isConnectInfo(info)) {
+          // Aviso de conexión de un amigo (sprint 23 T3): evento sin HTML, canal `e`.
+          chat = push(chat, {
+            at: now,
+            channel: "e",
+            kind: "event",
+            parts: [{ t: "text", v: connectLineText(info) }],
+          });
+          continue;
+        }
         chat = push(chat, {
           at: now,
           channel: "",

@@ -216,3 +216,13 @@ plantillas que venden los PNJ (`npc_template.ventes`), 1272 tienen `prix` distin
 se habilita o deshabilita con ese precio (el servidor contesta `EBE` si faltan kamas). Arreglo posible en el servidor o en los
 datos: igualar `prix` al lang, o que el cliente lea `prix` de los datos del servidor en el pipeline. Decidido: el cliente lee `prix`.
 No se ha tocado `server/`.
+
+## Amigos y enemigos: `iAK` lleva el nombre de login y los errores de enemigos salen como `FDEf` (sprint 23, T3)
+
+`iAK` envía `pr.getAccount().getName()` (nombre de login de la cuenta) como primer campo
+(`Demonis/02-game/src/common/SocketManager.java:2294`), mientras que `FL`, `FAK` e `iL` usan `getPseudo()`
+(`client/Account.java:469-487,528-546`). Consecuencias: el nombre de login de otro jugador llega al cliente, y la clave
+de la entrada recién añadida no coincide con la de `iL`; además `iD*<cuenta>` busca por seudónimo (`GameClient.java:8417-8470`).
+Los errores de añadir y borrar enemigos salen como `FDEf` (`GameClient.java:8376-8470`) y el de enemigo repetido como `iAEA.`,
+sin distinguirse de los de amigos. El cliente lo absorbe: al llegar `iAK` sustituye la entrada que ya tuviera el mismo
+nombre de personaje, y la UI puede pedir `iL` (intención `refreshEnemies`) para recuperar la clave canónica. No se ha tocado `server/`.

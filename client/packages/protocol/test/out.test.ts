@@ -12,6 +12,7 @@ describe("out", () => {
       "dialog",
       "exchange",
       "fight",
+      "friends",
       "game",
       "heroes",
       "hud",
