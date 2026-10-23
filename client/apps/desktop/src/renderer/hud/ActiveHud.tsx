@@ -271,7 +271,7 @@ export function ActiveBanner({
       }
       minimap={{ cells }}
       menu={{
-        availablePanels: ["character", "spells"],
+        availablePanels: ["character", "spells", "jobs"],
         onOpenPanel: togglePanel,
         heroes: {
           open: heroesPanel?.open ?? false,
