@@ -143,6 +143,9 @@ async function start(): Promise<void> {
           ? {}
           : { store: window.dc.store, settings: window.dc.store })}
         secrets={heroSecrets}
+        {...(window.dc?.window === undefined
+          ? {}
+          : { windowApi: window.dc.window })}
         renderPanel={(api) => (
           <HeroesPanelView
             api={api}
