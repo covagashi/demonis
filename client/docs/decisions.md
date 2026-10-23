@@ -28,6 +28,9 @@ Bloquean solo las tareas que dependen de ellas; el resto del trabajo sigue.
 | 23 | Forma de `PartyState` si el sprint 20 ya la definió | Se amplía la existente con los campos que falten; no se redefine |
 | 23 | ¿`PartyState` guarda su propia brújula (`compass`) si `ChatState.compass` ya guarda el `IC` del sprint 16? | No se duplica: la brújula sigue en `ChatState.compass` (la usa el minimapa) y la UI de grupo la lee con un selector |
 | 23 | Gremio de test para el e2e de T11 | T1 no deja un gremio permanente; documenta cómo crearlo y borrarlo y el e2e lo crea y lo borra él mismo |
+| 23 | Variantes de gremio sin captura (`gJEo`, `gCEae`, `Im155`, `gIF`, `gIH`, `gITM`, `gITp`, `gITP` con datos) | Se implementan según el Java con `archivo:línea` y se marcan «del Java, sin captura»; no se insertan cercados, casas ni recaudadores por SQL en el servidor local |
+| 23 | `PIEf` (grupo lleno) sin captura: haría falta una novena cuenta | Se cubre con test de parser sobre el formato del Java y con el rechazo local a 8 miembros; no se crea otra cuenta de test |
+| 23 | Mapa de cada miembro del grupo para la opacidad «en otro mapa» (el servidor no lo manda en `PM`) | Se deduce de la última respuesta `IH` a `PW`, que el cliente pide al cambiar de mapa o de miembros; sin posición conocida se pinta como en mi mapa |
 | 29 | ¿Qué sprint implementa el cambio de control en combate? | El sprint 17 (núcleo: `SC/AB/AI/Aa/SL/SLA/XC`, `controlledId`) y el 18 (barra y cabecera de la entidad controlada). T7 lo usa tal cual |
 | 29 | Estado `gladiatroolPending` que bloquea `Session.do` | Se acepta como ampliación de C4 (anotada en `docs/CONTRACTS.md`) |
 
