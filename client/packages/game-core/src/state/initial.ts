@@ -1,6 +1,5 @@
 import type { SessionId } from "../transport";
 import type { FightState } from "./fight";
-import { createHouseSystemsState } from "./house";
 import type {
   AccountState,
   Language,
@@ -8,6 +7,7 @@ import type {
   SocialState,
   StatsState,
 } from "./types";
+import { createWorldSystemsState } from "./world";
 
 /** Amigos, enemigos y gremio vacíos (sprint 23 T3); `loaded` falso hasta el primer `FL`/`iL`. */
 export function createSocialState(): SocialState {
@@ -95,7 +95,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
     exchange: null,
     dialog: null,
     demonis: { heroTeam: { replies: new Map(), questTickets: [] } },
-    world: { ...createHouseSystemsState() },
+    world: createWorldSystemsState(),
     pending: {
       move: {
         status: "idle",

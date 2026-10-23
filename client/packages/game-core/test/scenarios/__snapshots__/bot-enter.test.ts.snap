@@ -192,6 +192,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "houseDialog": null,
     "houses": [],
     "lastSkill": null,
+    "zaap": null,
   },
 }
 `;

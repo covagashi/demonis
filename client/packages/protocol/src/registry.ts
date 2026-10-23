@@ -61,6 +61,7 @@ import { MAP_ENTRIES, type MapPacket } from "./packets/map";
 import { MOVE_ENTRIES, type MovePacket } from "./packets/move";
 import { PARTY_ENTRIES, type PartyPacket } from "./packets/party";
 import { STATS_ENTRIES, type StatsPacket } from "./packets/stats";
+import { ZAAP_ENTRIES, type ZaapPacket } from "./packets/zaap";
 
 export type { FamilyEntry } from "./entry";
 
@@ -102,6 +103,7 @@ export type ServerPacket =
   | FriendsPacket
   | GuildPacket
   | HousePacket
+  | ZaapPacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -156,6 +158,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...FRIENDS_ENTRIES,
   ...GUILD_ENTRIES,
   ...HOUSE_ENTRIES,
+  ...ZAAP_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

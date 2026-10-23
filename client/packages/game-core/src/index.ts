@@ -289,6 +289,7 @@ export type {
   CloseCodeIntent,
   CloseGuildCreateIntent,
   CloseHouseDialogIntent,
+  CloseZaapIntent,
   CreateGuildIntent,
   EditGuildAnnounceIntent,
   EditGuildNoteIntent,
@@ -390,8 +391,11 @@ export {
   type UpgradeSpellIntent,
   type UseItemIntent,
   type UseObjectIntent,
+  type UseZaapIntent,
+  type UseZaapiIntent,
   type WeaponAttackIntent,
   type WhisperIntent,
+  type ZaapIntent,
 } from "./intents/index";
 export {
   type ObjectMenu,
@@ -586,6 +590,11 @@ export {
   selectWorldFight,
   type WorldModelOptions,
 } from "./selectors/worldFight";
+export {
+  selectZaapView,
+  type ZaapRow,
+  type ZaapView,
+} from "./selectors/zaap";
 export { autoReplies, type Effect } from "./session/autoReplies";
 export {
   type CreateSessionOptions,
@@ -692,8 +701,16 @@ export type {
   SpellsState,
   SpouseState,
   StatsState,
-  WorldSystemsState,
 } from "./state/types";
+export { createWorldSystemsState, type WorldSystemsState } from "./state/world";
+export {
+  ZAAP_SILENCE_TIMEOUT_MS,
+  ZAAP_TIMEOUT_ERROR,
+  ZAAP_UNAVAILABLE_ERROR,
+  type ZaapDestination,
+  type ZaapOpenState,
+  type ZaapState,
+} from "./state/zaap";
 export {
   CONNECT_SPACING_MS,
   CONNECT_TIMEOUT_MS,

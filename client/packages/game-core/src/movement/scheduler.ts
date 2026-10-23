@@ -20,6 +20,7 @@ import type { Clock, TimerHandle } from "../clock";
 import { selectIsMyTurn } from "../selectors/fight";
 import { FIGHT_CAST_CLOSE_MS } from "../state/fight";
 import type { SessionState } from "../state/types";
+import { ZAAP_SILENCE_TIMEOUT_MS } from "../state/zaap";
 import type { LocalEvent } from "./local";
 import { MOVE_TRANSMIT_TIMEOUT_MS } from "./reducer";
 
@@ -46,6 +47,7 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
   const acks = new Map<string, TimerHandle>();
   let transmit: { at: number; handle: TimerHandle } | null = null;
   let cast: { openedAt: number; handle: TimerHandle } | null = null;
+  let zaapWait: { at: number; handle: TimerHandle } | null = null;
   let disposed = false;
 
   function clearCast(): void {
@@ -58,7 +60,33 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
     transmit = null;
   }
 
+  function clearZaapWait(): void {
+    if (zaapWait !== null) clock.clearTimeout(zaapWait.handle);
+    zaapWait = null;
+  }
+
+  /** Regla de silencio del zaap (sprint 24): 5 s sin `GDM` ni `WUE` tras `WU`/`Wu`. */
+  function syncZaap(state: SessionState): void {
+    const at = state.world.zaap?.pendingAt ?? null;
+    if (at === null) {
+      clearZaapWait();
+    } else if (zaapWait?.at !== at) {
+      clearZaapWait();
+      zaapWait = {
+        at,
+        handle: clock.setTimeout(
+          () => {
+            zaapWait = null;
+            if (!disposed) opts.apply({ type: "zaap.timeout", at });
+          },
+          at + ZAAP_SILENCE_TIMEOUT_MS - clock.now(),
+        ),
+      };
+    }
+  }
+
   function clearAll(): void {
+    clearZaapWait();
     for (const handle of acks.values()) clock.clearTimeout(handle);
     acks.clear();
     clearTransmit();
@@ -151,6 +179,7 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
         clearTransmit();
       }
       syncFight(state);
+      syncZaap(state);
     },
     dispose() {
       disposed = true;

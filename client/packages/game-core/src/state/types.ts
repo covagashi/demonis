@@ -34,7 +34,7 @@ import type {
   PendingFightState,
 } from "./fight";
 import type { HeroTeamState } from "./heroTeam";
-import type { HouseSystemsState } from "./house";
+import type { WorldSystemsState } from "./world";
 
 export type Phase =
   | "idle"
@@ -585,14 +585,7 @@ export interface PendingState {
   fight: PendingFightState;
 }
 
-export type { Actor, FightState };
-
-/**
- * Sistemas del mundo del sprint 24 (C4, ampliación). Cada tarea añade sus campos: T5 aporta las
- * casas y el teclado de código (`state/house.ts`); T2 (zaap), T3 (artesanía) y T4 (montura)
- * añaden los suyos aquí.
- */
-export interface WorldSystemsState extends HouseSystemsState {}
+export type { Actor, FightState, WorldSystemsState };
 
 export interface SessionState {
   sessionId: SessionId;
@@ -623,7 +616,7 @@ export interface SessionState {
   exchange: ExchangeState | null;
   dialog: DialogState | null;
   demonis: DemonisState;
-  /** Casas, cofres y teclado de código (sprint 24 T5); T2 a T4 añaden más. */
+  /** Sistemas del mundo (sprint 24; `state/world.ts`): zaap, casas y, en T3 y T4, el resto. */
   world: WorldSystemsState;
   pending: PendingState;
 }

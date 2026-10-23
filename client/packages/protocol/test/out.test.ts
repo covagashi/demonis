@@ -22,6 +22,7 @@ describe("out", () => {
       "job",
       "login",
       "move",
+      "zaap",
     ]);
     expect(Object.isFrozen(out.login)).toBe(true);
     expect(Object.isFrozen(out.game)).toBe(true);
