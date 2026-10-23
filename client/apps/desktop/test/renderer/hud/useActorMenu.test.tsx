@@ -80,4 +80,52 @@ describe("useActorMenu", () => {
     });
     expect(run).not.toHaveBeenCalled();
   });
+
+  const withGuild = (myRights: number): SessionState => {
+    const base = world("a");
+    return {
+      ...base,
+      social: {
+        ...base.social,
+        guild: { name: "G", myRights, members: null } as NonNullable<
+          SessionState["social"]["guild"]
+        >,
+      },
+    };
+  };
+  const openMenu = async (
+    state: SessionState,
+    run: (intent: Intent) => { ok: true },
+  ) => {
+    render(
+      <ContextMenuProvider>
+        <Probe getState={() => state} run={run} scope="a:1" />
+      </ContextMenuProvider>,
+    );
+    await screen.findByRole("menu");
+  };
+
+  it("useActorMenu: shows the guild invite only with the invite right", async () => {
+    await openMenu(
+      withGuild(8),
+      vi.fn(() => ({ ok: true as const })),
+    );
+    expect(screen.getByText("Invitar al gremio")).toBeTruthy();
+    cleanup();
+    await openMenu(
+      withGuild(2),
+      vi.fn(() => ({ ok: true as const })),
+    );
+    expect(screen.queryByText("Invitar al gremio")).toBeNull();
+    expect(screen.getAllByText("Intercambiar")).toHaveLength(1);
+  });
+
+  it("useActorMenu: add friend dispatches addFriend", async () => {
+    const run = vi.fn(() => ({ ok: true as const }));
+    await openMenu(world("a"), run);
+    await act(async () => {
+      fireEvent.click(screen.getByText("Añadir a amigos"));
+    });
+    expect(run).toHaveBeenCalledWith({ type: "addFriend", name: "Dcdos" });
+  });
 });

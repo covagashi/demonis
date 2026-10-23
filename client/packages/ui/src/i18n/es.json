@@ -1074,5 +1074,11 @@
   "panels.guild.invite.title": "Invitación de gremio",
   "panels.guild.invite.text": "{from} te invita a unirte al gremio «{guild}».",
   "panels.guild.invite.accept": "Aceptar",
-  "panels.guild.invite.refuse": "Rechazar"
+  "panels.guild.invite.refuse": "Rechazar",
+  "menu.player.whisper": "Mensaje privado",
+  "menu.player.partyInvite": "Invitar al grupo",
+  "menu.player.addFriend": "Añadir a amigos",
+  "menu.player.addEnemy": "Añadir a enemigos",
+  "menu.player.guildInvite": "Invitar al gremio",
+  "menu.player.exchange": "Intercambiar"
 }
