@@ -2,6 +2,7 @@ import type { LangData, SessionState } from "@dc/game-core";
 import { useActiveSession, useActiveSessionDo } from "@dc/ui";
 import { type ReactElement, useRef } from "react";
 
+import { useHeroWorldTeam } from "../heroes/HeroesHost";
 import { useActorMenu } from "../hud/useActorMenu";
 import { WorldHost, type WorldHostProps } from "./WorldHost";
 
@@ -35,6 +36,9 @@ export function ActiveWorld({
 }): ReactElement {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
+  // Sprint 20 (T8): gráficos del seguimiento y equipo para el modelo del mundo (sin modo Héroes,
+  // `undefined`).
+  const heroTeam = useHeroWorldTeam();
   const live = useRef(state);
   live.current = state;
   const openActorMenu = useActorMenu(
@@ -56,6 +60,7 @@ export function ActiveWorld({
       onActorMenu={openActorMenu}
       {...(now === undefined ? {} : { now })}
       {...(animate === undefined ? {} : { animate })}
+      {...(heroTeam === undefined ? {} : { heroTeam })}
       {...host}
       onRetry={() => send({ type: "requestMap" })}
     />

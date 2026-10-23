@@ -16,6 +16,7 @@ import {
   type SessionState,
   selectWorldModel,
   type WorldModel,
+  type WorldModelOptions,
 } from "@dc/game-core";
 import { t } from "@dc/ui";
 import {
@@ -87,6 +88,11 @@ export interface WorldHostProps {
    * entrada de pelea (`testHooks.ts`).
    */
   testHooks?: boolean;
+  /**
+   * Sprint 20 (T8, `docs/heroes.md` §13.9): gráficos del seguimiento e ids de personaje del equipo
+   * (`useHeroWorldTeam`); `selectWorldModel` añade el id propio. Sin él, como en el sprint 18.
+   */
+  heroTeam?: WorldModelOptions["heroTeam"];
 }
 
 interface MenuState {
@@ -137,6 +143,7 @@ export function WorldHost({
   createSprites = createSpriteLibrary,
   lang = EMPTY_LANG,
   testHooks = false,
+  heroTeam,
 }: WorldHostProps): ReactElement {
   const canvasRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<WorldView | null>(null);
@@ -178,8 +185,12 @@ export function WorldHost({
     () =>
       state === null
         ? NO_SESSION
-        : selectWorldModel(state, actorLang, { creatures, lang }),
-    [state, actorLang, creatures, lang],
+        : selectWorldModel(state, actorLang, {
+            creatures,
+            lang,
+            ...(heroTeam === undefined ? {} : { heroTeam }),
+          }),
+    [state, actorLang, creatures, lang, heroTeam],
   );
   const status = worldStatus(state);
 

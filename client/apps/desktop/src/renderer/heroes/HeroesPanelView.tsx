@@ -37,37 +37,16 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 
-import { type HeroesPanelApi, useHeroCards, useHeroes } from "./HeroesHost";
+import {
+  type HeroesPanelApi,
+  useHeroCards,
+  useHeroes,
+  useOptionalSnapshot,
+} from "./HeroesHost";
 import { inventoryHeroes } from "./inventoryView";
 import { restoreRows } from "./restoreRows";
-
-/** Algo con `snapshot()` y `on("change")` (orquestadores del sprint 20). */
-interface SnapshotSource<T> {
-  snapshot(): T;
-  on(event: "change", cb: (snapshot: T) => void): () => void;
-}
-
-const NO_SNAPSHOT = (): null => null;
-const NO_SUBSCRIBE = (): (() => void) => () => {};
-
-/** `useSyncExternalStore` sobre una fuente que puede faltar (orquestador aún no creado). */
-function useOptionalSnapshot<T>(source: SnapshotSource<T> | null): T | null {
-  const subscribe = useMemo(
-    () =>
-      source === null
-        ? NO_SUBSCRIBE
-        : (cb: () => void) => source.on("change", () => cb()),
-    [source],
-  );
-  const read = useMemo(
-    () => (source === null ? NO_SNAPSHOT : () => source.snapshot()),
-    [source],
-  );
-  return useSyncExternalStore(subscribe, read, read);
-}
 
 export interface HeroesPanelViewProps {
   readonly api: HeroesPanelApi;
@@ -316,6 +295,8 @@ export function HeroesPanelView({
   const follow = useOptionalSnapshot(team?.follow ?? null);
   const preparation = useOptionalSnapshot(team?.preparation ?? null);
   const transferProgress = useOptionalSnapshot(transferSource);
+  // Avisos «Misión sincronizada en N héroes» (T10) junto a los del gestor.
+  const questSync = useOptionalSnapshot(team?.questSync ?? null);
   const stopRef = useRef(false);
   const planControls = useMemo(() => {
     const orchestrator = team?.planner;
@@ -423,6 +404,7 @@ export function HeroesPanelView({
           />
         }
         follow={follow}
+        {...(questSync === null ? {} : { teamNotices: questSync.notices })}
         {...(worldFollow === null
           ? {}
           : { onResumeFollow: (id: SessionId) => worldFollow.resume(id) })}

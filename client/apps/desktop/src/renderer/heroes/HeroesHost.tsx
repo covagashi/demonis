@@ -16,12 +16,14 @@ import {
   DEFAULT_HEROES_CONTROLS,
   DEFAULT_HEROES_PREFERENCES,
   EMPTY_HEROES_ROSTER,
+  type FollowGraphics,
   type HeroCard,
   type HeroesControls,
   type HeroesPreferences,
   type HeroesRoster,
   type HeroesSnapshot,
   type HeroesStoreBackend,
+  type HeroTeamView,
   heroesStore,
   type InventoryTransfer,
   type LangData,
@@ -29,6 +31,7 @@ import {
   parseControls,
   parsePreferences,
   parseRoster,
+  type QuestSync,
   type RosterSlot,
   rosterWithSessions,
   type SessionId,
@@ -53,7 +56,7 @@ import {
 } from "react";
 
 import { setAudioGateSource } from "./audioGate";
-import type { HeroesController } from "./controller";
+import type { HeroesController, HeroTeamRuntime } from "./controller";
 import { focusWorld } from "./focus";
 import {
   type HeroesSettingsStore,
@@ -67,15 +70,16 @@ import { installTurnAttention, type WindowApi } from "./turnAttentionHost";
 import { useHeroShortcuts } from "./useHeroShortcuts";
 
 /**
- * Orquestadores del equipo (sprint 20; `docs/heroes.md` §11): planificador (T6), seguimiento a
- * pie (T8) y respaldo por comandos (T10). El host aún no los crea (falta el `TeamClient` por
- * conexión, §9.5); mientras, `HeroesPanelApi.team` es `null` y el panel deshabilita lo que
- * depende de ellos.
+ * Orquestadores del equipo (sprint 20; `docs/heroes.md` §9.5 y §11): planificador (T6),
+ * seguimiento a pie (T8), respaldo por comandos (T10) y avisos de misión sincronizada (T10). Los
+ * crea el controlador con el modo Héroes activo (`controller.team()`); con el modo apagado
+ * `HeroesPanelApi.team` es `null` y el panel deshabilita lo que depende de ellos.
  */
 export interface HeroTeamOrchestrators {
   readonly planner: TeamPlanner;
   readonly follow: WorldFollow | null;
   readonly preparation: TeamPreparation | null;
+  readonly questSync?: QuestSync | null;
 }
 
 /** Lo que recibe el panel Héroes (T8) al montarse en `HeroesPanelSlot`. */
@@ -89,7 +93,7 @@ export interface HeroesPanelApi {
   readonly roster: HeroesRoster;
   /** Credenciales (`window.dc.secrets` y memoria); `null` sin puente. */
   readonly secrets: HeroSecrets | null;
-  /** Sprint 20: orquestadores del equipo; `null` mientras el host no los cree. */
+  /** Sprint 20: orquestadores del equipo (`controller.team()`); `null` con el modo apagado. */
   readonly team: HeroTeamOrchestrators | null;
   /**
    * Sprint 20 (T12): transferencia de objetos entre héroes (`createInventoryTransfer`, T9). Sin
@@ -125,6 +129,8 @@ interface HeroesContextValue {
   setPanelOpen(open: boolean): void;
   readonly panel: HeroesPanelApi;
   readonly renderPanel: ((api: HeroesPanelApi) => ReactNode) | undefined;
+  /** Orquestadores vivos del controlador (sprint 20); `null` con el modo apagado. */
+  readonly runtime: HeroTeamRuntime | null;
 }
 
 const HeroesContext = createContext<HeroesContextValue | null>(null);
@@ -146,9 +152,12 @@ export interface HeroesHostProps {
   readonly settings?: HeroesSettingsStore;
   /** Credenciales para el diálogo de cuenta (`heroSecrets.ts`). */
   readonly secrets?: HeroSecrets;
-  /** Sprint 20: orquestadores del equipo (planificador, seguimiento, comandos); sin ellos, `null`. */
+  /**
+   * Sprint 20: sustituye a los orquestadores del controlador (`controller.team()`); solo para
+   * demos y pruebas. Sin la prop, el panel recibe los del controlador.
+   */
   readonly team?: HeroTeamOrchestrators;
-  /** Sprint 20 (T12): transferencia de objetos (T9); sin ella, la pestaña no puede enviar. */
+  /** Sprint 20 (T12): sustituye a la transferencia del controlador (demos y pruebas). */
   readonly transfer?: InventoryTransfer;
   /**
    * Panel Héroes (T8): lo monta `HeroesPanelSlot` mientras `panelOpen`. Sin él, el hueco queda
@@ -317,15 +326,34 @@ export function HeroesHost({
     return controller.manager.on("change", sync);
   }, [controller, loaded, saveRoster]);
 
+  // Sprint 20: orquestadores del equipo (existen solo con el modo activo). Leen las preferencias
+  // vigentes; el panel abierto refresca la foto `read` cada 10 s (T3, paso 5).
+  const runtime = useSyncExternalStore(
+    controller.subscribeTeam,
+    controller.team,
+    controller.team,
+  );
+  useEffect(() => {
+    controller.setPreferences(preferences);
+  }, [controller, preferences]);
+  useEffect(() => {
+    runtime?.dashboard.setPanelOpen(panelOpen);
+  }, [runtime, panelOpen]);
+  const runtimeRef = useRef(runtime);
+  runtimeRef.current = runtime;
+
   const togglePanel = useCallback(() => setPanelOpen((open) => !open), []);
   // Sprint 20 (T8, `docs/heroes.md` §13.10): el atajo `leader` recibe
-  // `confirmedMasterId: follow.leader()?.id ?? null` del `WorldFollow`. El host aún no crea
-  // `TeamClient` ni `WorldFollow` (los cablea T11 con `useHeroTeam`); hasta entonces vale el
-  // respaldo de `selectLeader` (previsto, si no la principal).
+  // `confirmedMasterId = follow.leader()?.id ?? null`. Es un getter: el listener lee las opciones
+  // en cada pulsación y así usa el maestro efectivo de ese momento. Sin `WorldFollow` (modo
+  // apagado), `null` y vale el respaldo de `selectLeader` (previsto, si no la principal).
   useHeroShortcuts({
     manager: controller.manager,
     controls,
     preferences,
+    get confirmedMasterId(): SessionId | null {
+      return runtimeRef.current?.follow.leader()?.id ?? null;
+    },
     panelOpen,
     suspended: recording,
     onTogglePanel: togglePanel,
@@ -358,8 +386,8 @@ export function HeroesHost({
       storeError,
       roster,
       secrets: secrets ?? null,
-      team: team ?? null,
-      transfer: transfer ?? null,
+      team: team ?? runtime,
+      transfer: transfer ?? runtime?.transfer ?? null,
       close: () => setPanelOpen(false),
       saveRoster,
       savePreferences,
@@ -376,6 +404,7 @@ export function HeroesHost({
       secrets,
       team,
       transfer,
+      runtime,
       saveRoster,
       savePreferences,
       saveControls,
@@ -391,8 +420,9 @@ export function HeroesHost({
       setPanelOpen,
       panel,
       renderPanel,
+      runtime,
     }),
-    [controller, lang, now, panelOpen, panel, renderPanel],
+    [controller, lang, now, panelOpen, panel, renderPanel, runtime],
   );
   return (
     <HeroesContext.Provider value={value}>{children}</HeroesContext.Provider>
@@ -531,4 +561,100 @@ export function useHeroCards(
     });
     return cards;
   }, [states, key, lang, now]);
+}
+
+/** Algo con `snapshot()` y `on("change")` (orquestadores del sprint 20). */
+export interface SnapshotSource<T> {
+  snapshot(): T;
+  on(event: "change", cb: (snapshot: T) => void): () => void;
+}
+
+const NO_SNAPSHOT = (): null => null;
+const NO_SUBSCRIBE = (): (() => void) => () => {};
+
+/** `useSyncExternalStore` sobre una fuente que puede faltar (orquestador aún no creado). */
+export function useOptionalSnapshot<T>(
+  source: SnapshotSource<T> | null,
+): T | null {
+  const subscribe = useMemo(
+    () =>
+      source === null
+        ? NO_SUBSCRIBE
+        : (cb: () => void) => source.on("change", () => cb()),
+    [source],
+  );
+  const read = useMemo(
+    () => (source === null ? NO_SNAPSHOT : () => source.snapshot()),
+    [source],
+  );
+  return useSyncExternalStore(subscribe, read, read);
+}
+
+/**
+ * C8 (sprint 20): instantáneas de la foto del equipo (T3), el plan (T6), el seguimiento (T8) y la
+ * transferencia (T9) de los orquestadores del controlador. `null` con el modo Héroes apagado
+ * (no existen) o sin `HeroesHost`. Mismo objeto mientras ninguna cambie.
+ */
+export function useHeroTeam(): HeroTeamView | null {
+  const value = useContext(HeroesContext);
+  const runtime = value?.runtime ?? null;
+  const dashboard = useOptionalSnapshot(runtime?.dashboard ?? null);
+  const plan = useOptionalSnapshot(runtime?.planner ?? null);
+  const follow = useOptionalSnapshot(runtime?.follow ?? null);
+  const transfer = useOptionalSnapshot(runtime?.transfer ?? null);
+  return useMemo(
+    () =>
+      dashboard === null ||
+      plan === null ||
+      follow === null ||
+      transfer === null
+        ? null
+        : { dashboard, plan, follow, transfer },
+    [dashboard, plan, follow, transfer],
+  );
+}
+
+/** Lo que `WorldHost` pasa a `selectWorldModel` como `heroTeam` (sprint 20, T8; §13.9). */
+export interface HeroWorldTeam {
+  readonly graphics: FollowGraphics;
+  readonly characterIds: ReadonlySet<number>;
+}
+
+/**
+ * Gráficos del seguimiento (`heroes.preferences.follow.graphics`) e ids de personaje del equipo
+ * conectado, para el modelo del mundo. `undefined` sin `HeroesHost` o con el modo apagado (el
+ * mundo se pinta como en el sprint 18). El conjunto conserva su identidad mientras no cambien los
+ * ids, porque `selectWorldModel` lo compara por identidad. El id propio lo añade el selector
+ * (`WorldHeroTeam.ownId`, personaje de la sesión mostrada).
+ */
+export function useHeroWorldTeam(): HeroWorldTeam | undefined {
+  const value = useContext(HeroesContext);
+  const manager = value?.controller.manager ?? null;
+  const subscribe = useCallback(
+    (cb: () => void) =>
+      manager === null ? () => {} : manager.on("change", cb),
+    [manager],
+  );
+  const read = useCallback((): string => {
+    if (manager === null) return "";
+    const snapshot = manager.snapshot();
+    if (!snapshot.enabled) return "";
+    const ids = snapshot.sessions
+      .filter((s) => s.status === "connected" && s.character !== null)
+      .map((s) => Number(s.character?.id))
+      .filter((id) => Number.isFinite(id))
+      .sort((a, b) => a - b);
+    return `on:${ids.join(",")}`;
+  }, [manager]);
+  const key = useSyncExternalStore(subscribe, read, read);
+  const graphics = value?.panel.preferences.follow.graphics ?? null;
+  const characterIds = useMemo(() => {
+    const list = key.slice(3);
+    return new Set<number>(list === "" ? [] : list.split(",").map(Number));
+  }, [key]);
+  return useMemo(
+    () =>
+      key === "" || graphics === null ? undefined : { graphics, characterIds },
+    [key, graphics, characterIds],
+  );
 }

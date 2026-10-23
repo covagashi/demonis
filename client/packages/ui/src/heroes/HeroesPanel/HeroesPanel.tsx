@@ -5,6 +5,7 @@ import type {
   HeroNotice,
   HeroSessionView,
   PortraitModifier,
+  QuestSyncNotice,
   SessionId,
   WorldFollowSnapshot,
 } from "@dc/game-core";
@@ -71,6 +72,11 @@ export interface HeroesPanelProps {
   follow?: WorldFollowSnapshot | null;
   /** «Reanudar» de una tarjeta suspendida (`WorldFollow.resume`). */
   onResumeFollow?: (id: SessionId) => void;
+  /**
+   * Sprint 20 (T10): avisos «Misión sincronizada en N héroes» (`QuestSync.snapshot().notices`).
+   * Se mezclan con los del gestor por hora, el más reciente arriba.
+   */
+  teamNotices?: readonly QuestSyncNotice[];
   /** Botón cerrar (el host también cierra con `Alt+H` y `Esc`). */
   onClose: () => void;
   onSetEnabled: (enabled: boolean) => void;
@@ -109,6 +115,38 @@ function noticeText(notice: HeroNotice): string {
   return notice.detail === undefined ? base : `${base} (${notice.detail})`;
 }
 
+const NO_TEAM_NOTICES: readonly QuestSyncNotice[] = [];
+
+interface NoticeLine {
+  readonly key: string;
+  readonly kind: string;
+  readonly text: string;
+  readonly at: number;
+}
+
+/** Avisos del gestor y de misión sincronizada, el más reciente arriba (empate: gestor primero). */
+function mergeNotices(
+  heroes: readonly HeroNotice[],
+  team: readonly QuestSyncNotice[],
+): NoticeLine[] {
+  const lines: NoticeLine[] = [
+    ...team.map((n) => ({
+      key: `quest-${n.ticket}`,
+      kind: n.kind,
+      text: n.text,
+      at: n.at,
+    })),
+    ...heroes.map((n) => ({
+      key: `${n.at}-${n.sessionId}-${n.kind}`,
+      kind: n.kind,
+      text: noticeText(n),
+      at: n.at,
+    })),
+  ];
+  // `reverse` + orden estable por hora descendente: dentro de cada fuente, el último llegado arriba.
+  return lines.reverse().sort((a, b) => b.at - a.at);
+}
+
 function CloseIcon(): ReactElement {
   return (
     <svg viewBox="0 0 12 12" aria-hidden="true">
@@ -140,6 +178,7 @@ export function HeroesPanel({
   followSection,
   follow,
   onResumeFollow,
+  teamNotices = NO_TEAM_NOTICES,
   onClose,
   onSetEnabled,
   onAddAccount,
@@ -156,7 +195,7 @@ export function HeroesPanel({
   const connectable =
     teamConnectable ??
     snapshot.sessions.some((s) => s.status === "disconnected");
-  const notices = [...snapshot.notices].reverse();
+  const notices = mergeNotices(snapshot.notices, teamNotices);
 
   const team = (
     <div className={styles.team}>
@@ -184,11 +223,8 @@ export function HeroesPanel({
         <section className={styles.notices} aria-label={t("heroes.notices")}>
           <ol>
             {notices.map((notice) => (
-              <li
-                key={`${notice.at}-${notice.sessionId}-${notice.kind}`}
-                data-kind={notice.kind}
-              >
-                {noticeText(notice)}
+              <li key={notice.key} data-kind={notice.kind}>
+                {notice.text}
               </li>
             ))}
           </ol>

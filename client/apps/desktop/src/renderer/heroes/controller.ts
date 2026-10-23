@@ -12,6 +12,10 @@
  *   notificación: `WorldHost` llama a `showSession` una vez, I3; el shell y el HUD leen la activa) y
  *   da el foco al mundo. Las sesiones en segundo plano no notifican al registro, así que sus
  *   cambios nunca llegan al mundo (I5).
+ * - Sprint 20 (`docs/heroes.md` §9.5 y §11): con el modo Héroes activo crea los orquestadores del
+ *   equipo (`HeroTeamRuntime`) y un `TeamClient` por conexión (sesión y `epoch`); los cierra al
+ *   desactivar el modo o con `dispose`. Con el modo apagado no existe ninguno, así que no sale
+ *   ningún `YHT`.
  */
 
 import {
@@ -19,18 +23,36 @@ import {
   createHeroesManager,
   createHeroLauncher,
   createInitialState,
+  createInventoryTransfer,
+  createQuestSync,
+  createTeamClient,
+  createTeamDashboard,
+  createTeamPlanner,
+  createTeamPreparation,
+  createWorldFollow,
+  DEFAULT_HEROES_PREFERENCES,
   deriveHeroEvents,
   deriveHeroFightEvents,
   EMPTY_HEROES_ROSTER,
   type HeroesManager,
+  type HeroesPreferences,
   type HeroesRoster,
   type HeroLauncher,
   type HeroSecretsSource,
+  type HeroSessionLookup,
   type HeroSessionPort,
+  type InventoryTransfer,
   PRIMARY_SESSION_ID,
+  type QuestSync,
   type Session,
   type SessionId,
   type SessionState,
+  type TeamClient,
+  type TeamClientSource,
+  type TeamDashboard,
+  type TeamPlanner,
+  type TeamPreparation,
+  type WorldFollow,
 } from "@dc/game-core";
 
 import type { SessionRegistry } from "../session/registry";
@@ -48,6 +70,23 @@ export interface HeroesControllerDeps {
   readonly clock: Clock;
   /** Foco al canvas tras un cambio de héroe (`focusWorld`, T6). */
   readonly focusWorld?: () => void;
+  /** Uuid de las peticiones `YHT` y de los planes; por defecto `crypto.randomUUID()`. */
+  readonly uuid?: () => string;
+}
+
+/**
+ * Orquestadores del equipo (sprint 20, `docs/heroes.md` §11), vivos solo con el modo Héroes
+ * activo. Ninguno tiene socket propio: todo sale por la `Session` del héroe al que afecta (I8).
+ */
+export interface HeroTeamRuntime {
+  /** `TeamClient` vigente de cada sesión (uno por conexión). */
+  readonly clients: TeamClientSource;
+  readonly dashboard: TeamDashboard;
+  readonly planner: TeamPlanner;
+  readonly follow: WorldFollow;
+  readonly preparation: TeamPreparation;
+  readonly transfer: InventoryTransfer;
+  readonly questSync: QuestSync;
 }
 
 export interface HeroesController {
@@ -62,6 +101,12 @@ export interface HeroesController {
   sessionState(id: SessionId): SessionState | null;
   /** Avisa con cualquier cambio de cualquier sesión (para `useHeroCard`). Devuelve la baja. */
   subscribeSessions(listener: () => void): () => void;
+  /** Orquestadores del equipo; `null` con el modo Héroes apagado. Misma identidad mientras vivan. */
+  team(): HeroTeamRuntime | null;
+  /** Avisa cuando se crean o se cierran los orquestadores. Devuelve la baja. */
+  subscribeTeam(listener: () => void): () => void;
+  /** `heroes.preferences` vigentes (las leen el planificador y el seguimiento). */
+  setPreferences(preferences: HeroesPreferences): void;
   dispose(): void;
 }
 
@@ -69,7 +114,11 @@ interface Tracked {
   readonly session: Session;
   readonly epoch: number;
   readonly off: () => void;
+  /** `TeamClient` de esta conexión mientras existen los orquestadores. */
+  client: TeamClient | null;
 }
+
+const defaultUuid = (): string => crypto.randomUUID();
 
 export function createHeroesController(
   deps: HeroesControllerDeps,
@@ -78,8 +127,14 @@ export function createHeroesController(
   const tracked = new Map<SessionId, Tracked>();
   const listeners = new Set<() => void>();
   let roster: HeroesRoster = EMPTY_HEROES_ROSTER;
+  let preferences: HeroesPreferences = DEFAULT_HEROES_PREFERENCES;
   let launcher: HeroLauncher | null = null;
+  let team: HeroTeamRuntime | null = null;
+  const teamListeners = new Set<() => void>();
+  /** Dentro de `enable()`: los orquestadores se crean después de mandar `YHQE1`. */
+  let enabling = false;
   let disposed = false;
+  const uuid = deps.uuid ?? defaultUuid;
 
   const notifySessions = (): void => {
     for (const l of [...listeners]) l();
@@ -123,20 +178,106 @@ export function createHeroesController(
         ...deriveHeroFightEvents(prev, next, seq),
       ];
       prev = next;
-      for (const ev of events) manager.receive(id, epoch, ev);
-      notifySessions();
+      // `YHQE1` antes de que el gestor vea la fila en el mundo: los orquestadores reaccionan a
+      // `receive` (el seguimiento manda `world-follow`) y el servidor ignora un `YHT` sin él.
       ensureHeroesEnabled(session, next);
+      for (const ev of events) {
+        if (manager.receive(id, epoch, ev)) team?.dashboard.notify(id, ev);
+      }
+      notifySessions();
     };
     const off = session.subscribe(feed);
-    tracked.set(id, { session, epoch, off });
+    tracked.set(id, {
+      session,
+      epoch,
+      off,
+      client: team === null ? null : newClient(session),
+    });
     const current = session.getState();
     if (current !== prev) feed(current);
   };
 
   const untrack = (id: SessionId): void => {
-    tracked.get(id)?.off();
+    const entry = tracked.get(id);
+    entry?.off();
+    entry?.client?.close();
     tracked.delete(id);
   };
+
+  /** `TeamClient` nuevo para una conexión: `seq` vuelve a 1, como en el servidor (§11). */
+  function newClient(session: Session): TeamClient {
+    return createTeamClient({ session, clock: deps.clock, uuid });
+  }
+
+  const clients: TeamClientSource = {
+    get: (id) => tracked.get(id)?.client ?? undefined,
+  };
+  const lookup: HeroSessionLookup = { get: (id) => registry.get(id) };
+
+  const notifyTeam = (): void => {
+    for (const l of [...teamListeners]) l();
+  };
+
+  function openTeam(): void {
+    if (team !== null || disposed) return;
+    for (const entry of tracked.values()) {
+      entry.client?.close();
+      entry.client = newClient(entry.session);
+    }
+    const { clock } = deps;
+    const prefs = (): HeroesPreferences => preferences;
+    const dashboard = createTeamDashboard({ manager, clients, clock });
+    const planner = createTeamPlanner({
+      manager,
+      clients,
+      dashboard,
+      prefs,
+      clock,
+      uuid,
+    });
+    const follow = createWorldFollow({
+      manager,
+      sessions: lookup,
+      clients,
+      dashboard,
+      prefs,
+      clock,
+    });
+    team = {
+      clients,
+      dashboard,
+      planner,
+      follow,
+      preparation: createTeamPreparation({ manager, sessions: lookup, clock }),
+      transfer: createInventoryTransfer({ manager, sessions: lookup, clock }),
+      questSync: createQuestSync({ manager, sessions: lookup }),
+    };
+    notifyTeam();
+  }
+
+  function closeTeam(): void {
+    const current = team;
+    if (current === null) return;
+    team = null;
+    current.questSync.close();
+    current.transfer.close();
+    current.preparation.close();
+    current.follow.close();
+    current.planner.close();
+    current.dashboard.close();
+    for (const entry of tracked.values()) {
+      entry.client?.close();
+      entry.client = null;
+    }
+    notifyTeam();
+  }
+
+  /** Los orquestadores siguen al modo: se crean al activarlo y se cierran al apagarlo. */
+  function syncTeam(): void {
+    if (disposed || enabling) return;
+    if (manager.enabled) openTeam();
+    else closeTeam();
+  }
 
   const port: HeroSessionPort = {
     create(id, epoch) {
@@ -203,7 +344,10 @@ export function createHeroesController(
     .sessions.find((r) => r.id === PRIMARY_SESSION_ID);
   track(primary, primaryRow?.epoch ?? 1);
   shownId = manager.snapshot().activeId;
-  const offChange = manager.on("change", () => syncActive());
+  const offChange = manager.on("change", () => {
+    syncTeam();
+    syncActive();
+  });
 
   return {
     manager,
@@ -213,11 +357,19 @@ export function createHeroesController(
       roster = next;
     },
     enable() {
-      manager.enable();
-      launcher?.enableAll();
-      for (const { session } of tracked.values()) {
-        ensureHeroesEnabled(session, session.getState());
+      // Primero `YHQE1` en todas las conexiones y después los orquestadores (el seguimiento
+      // manda `world-follow` al crearse).
+      enabling = true;
+      try {
+        manager.enable();
+        launcher?.enableAll();
+        for (const { session } of tracked.values()) {
+          ensureHeroesEnabled(session, session.getState());
+        }
+      } finally {
+        enabling = false;
       }
+      syncTeam();
     },
     sessionState: (id) => registry.get(id)?.getState() ?? null,
     subscribeSessions(listener) {
@@ -226,13 +378,25 @@ export function createHeroesController(
         listeners.delete(listener);
       };
     },
+    team: () => team,
+    subscribeTeam(listener) {
+      teamListeners.add(listener);
+      return () => {
+        teamListeners.delete(listener);
+      };
+    },
+    setPreferences(next) {
+      preferences = next;
+    },
     dispose() {
       if (disposed) return;
+      closeTeam();
       disposed = true;
       offChange();
       launcher?.dispose();
       for (const id of [...tracked.keys()]) untrack(id);
       listeners.clear();
+      teamListeners.clear();
     },
   };
 }

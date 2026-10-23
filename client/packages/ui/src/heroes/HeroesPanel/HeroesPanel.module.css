@@ -135,6 +135,10 @@
   color: var(--c-danger);
 }
 
+.notices li[data-kind="quest-sync"] {
+  color: var(--c-ok);
+}
+
 .cards {
   display: flex;
   flex-direction: column;

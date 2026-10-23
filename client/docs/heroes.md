@@ -398,19 +398,54 @@ Montaje en la app:
 - `HeroesPanelView` pinta las dos secciones con datos reales de lo que ya existe: maestro
   previsto, botín y preferencias de `follow` (formación, gráficos, reanudar, miembros) se guardan
   con `api.savePreferences`; tras guardar un `follow` distinto llama a `team.follow.invalidate()`.
-- `HeroesPanelApi.team: HeroTeamOrchestrators | null` (`{ planner, follow, preparation }`) y la prop
-  `team` de `HeroesHost`. **Hoy el host no los crea y vale `null`**: «Preparar la selección» y
-  «Agrupar en este mapa» salen deshabilitados («El planificador del equipo aún no está
-  disponible»), «Reunir a pie» deshabilitado, sin enlace de comandos clásicos ni línea de maestro
-  efectivo, y las tarjetas con «Sin seguimiento». Con `team`, el panel usa
-  `planner.plan/run/cancel` (con `shouldStop` para «Detener»), `follow.gather` (seleccionados
-  conectados menos el maestro efectivo), `follow.resume` y `preparation.run(includeDrop)`, y lee sus
-  instantáneas con `useSyncExternalStore`.
-- **Falta (lo cablea el orquestador):** un `TeamClient` por conexión (§11), `createTeamDashboard`,
-  `createTeamPlanner`, `createWorldFollow` (T8), `createTeamPreparation` (T10) e
-  `createInventoryTransfer` (T9) en el host, pasarlos en `team`, y `useHeroTeam()` (C8) sobre esas
-  instantáneas para T12. Los componentes ya reciben exactamente `PlannerSnapshot`,
-  `WorldFollowSnapshot` y `PreparationSnapshot`.
+- `HeroesPanelApi.team: HeroTeamOrchestrators | null` (`{ planner, follow, preparation,
+  questSync }`) y `HeroesPanelApi.transfer`. Con el modo apagado valen `null`: «Preparar la
+  selección» y «Agrupar en este mapa» salen deshabilitados («El planificador del equipo aún no
+  está disponible»), «Reunir a pie» deshabilitado, sin enlace de comandos clásicos ni línea de
+  maestro efectivo, las tarjetas con «Sin seguimiento» y «Enviar lo marcado» deshabilitado. Con
+  `team`, el panel usa `planner.plan/run/cancel` (con `shouldStop` para «Detener»),
+  `follow.gather` (seleccionados conectados menos el maestro efectivo), `follow.resume`,
+  `preparation.run(includeDrop)` y `transfer.run`, y lee sus instantáneas con
+  `useSyncExternalStore` (`useOptionalSnapshot`, exportado por `HeroesHost.tsx`). Las props `team`
+  y `transfer` de `HeroesHost` sustituyen a las del controlador; solo las usan demos y pruebas.
+
+Cableado (orquestador del sprint 20, `controller.ts` y `HeroesHost.tsx`):
+
+- **Ciclo de vida.** El controlador crea `HeroTeamRuntime` (`clients`, `dashboard`, `planner`,
+  `follow`, `preparation`, `transfer`, `questSync`) cuando el gestor pasa a `enabled` y lo cierra
+  entero (cada `close()` y el de cada `TeamClient`) con `manager.disable()` o `dispose()`. Con el
+  modo apagado no existe ningún orquestador ni `TeamClient`, así que no sale ningún `YHT` (test
+  `team: mode off creates nothing and sends no YHT`). `controller.team()` y
+  `controller.subscribeTeam(cb)` lo exponen; `HeroesHost` lo lee con `useSyncExternalStore`.
+- **`TeamClient` por conexión.** Va en la entrada de `track(session, epoch)`: uno nuevo cada vez
+  que el lanzador crea la sesión de una fila con otro `epoch` (y al abrir los orquestadores, uno
+  por cada conexión seguida); `untrack` lo cierra. `clients.get(id)` devuelve el vigente, así que
+  `seq` vuelve a 1 al reconectar (test `team: a new TeamClient per connection epoch`). La
+  principal que vuelve a entrar a mano en la misma sesión conserva su `epoch` y su cliente: el
+  `seq` sigue subiendo, lo que el servidor acepta (solo exige que crezca por `GameClient`,
+  `HeroTeamActions.java:62`).
+- **`YHQE1` antes de `YHT`.** En la suscripción de cada sesión, `ensureHeroesEnabled` va ahora
+  antes de `manager.receive`, y `enable()` manda `YHQE1` a todas las conexiones antes de crear
+  los orquestadores: `createWorldFollow` sincroniza `world-follow` en cuanto ve una fila en el
+  mundo y el servidor ignora un `YHT` sin `YHQE1` (`GameClient.java:407`).
+- **Foto del equipo.** Tras cada `manager.receive` aceptado, `dashboard.notify(id, ev)` (refresca en
+  `world` y `fight-end`); `HeroesHost` llama a `dashboard.setPanelOpen(panelOpen)` en cada cambio
+  del panel (refresco cada 10 s mientras está abierto). El planificador invalida al terminar.
+- **Preferencias.** `HeroesHost` pasa `heroes.preferences` al controlador
+  (`controller.setPreferences`); el planificador y el seguimiento las leen con `prefs()`.
+- **Uuid.** `deps.uuid` (por defecto `crypto.randomUUID()`) para los `TeamClient` y los planes.
+- **`useHeroTeam()`** (C8, en `HeroesHost.tsx`) devuelve `{ dashboard, plan, follow, transfer }`
+  con las instantáneas de los orquestadores vivos, el mismo objeto mientras ninguna cambie, o
+  `null` con el modo apagado o sin `HeroesHost`.
+- **Mundo.** `useHeroWorldTeam()` da `{ graphics, characterIds }` (`heroes.preferences.follow.
+  graphics` y los ids de personaje de las filas conectadas; el conjunto conserva su identidad
+  mientras no cambien los ids); `ActiveWorld` lo pasa a `WorldHost` (`heroTeam`) y este a
+  `selectWorldModel`, que añade `ownId` (§13.9). Sin modo Héroes, `undefined`.
+- **Atajo `leader`.** `useHeroShortcuts` recibe `confirmedMasterId` como getter
+  (`follow.leader()?.id ?? null`), leído en cada pulsación (§13.10).
+- **Avisos de misión.** `HeroesPanel` gana `teamNotices` (`questSync.snapshot().notices`):
+  «Misión sincronizada en N héroes» se mezcla por hora con los avisos del gestor
+  (`data-kind="quest-sync"`, color `--c-ok`).
 - `HeroesTurnQueueSlot` (en `HeroesHost.tsx`) monta `TurnQueueStrip` en `hudFight` de `GameLayout`,
   centrada arriba del mundo, con datos reales del gestor (`queue`, `servingId`, `locked`); clic en
   un retrato = `manager.select`. Orden: la `queue` y detrás los demás héroes en pelea.
