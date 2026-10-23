@@ -5,7 +5,12 @@
  */
 
 import type { LangData, SessionState } from "@dc/game-core";
-import { NpcShop, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import {
+  type ItemPrices,
+  NpcShop,
+  useActiveSession,
+  useActiveSessionDo,
+} from "@dc/ui";
 import type { ReactElement } from "react";
 
 import { useItemIconResolver } from "./itemIcons";
@@ -25,9 +30,12 @@ function npcNameOf(state: SessionState, lang: LangData): string {
 export function ShopHost({
   lang,
   assetsBaseUrl,
+  prices,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  /** `prix` del servidor (`session/itemPrices.ts`); `null` si no se pudo leer. */
+  prices?: ItemPrices | null;
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
@@ -49,6 +57,7 @@ export function ShopHost({
       lang={lang}
       npcName={npcNameOf(state, lang)}
       iconFor={iconFor}
+      {...(prices == null ? {} : { prices })}
       onIntent={send}
       onClose={() => void send({ type: "leaveExchange" })}
     />

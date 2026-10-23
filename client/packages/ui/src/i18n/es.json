@@ -873,6 +873,7 @@
   "panels.shop.price": "{n} K",
   "panels.shop.owned": "tienes {n}",
   "panels.shop.quantityOf": "Cantidad de {name}",
+  "panels.shop.unconfirmed": "Precio sin confirmar",
   "panels.shop.noKamas": "No tienes kamas suficientes",
   "panels.shop.loading": "Abriendo la tienda...",
   "panels.shop.empty": "Este PNJ no tiene nada a la venta",

@@ -1,2 +1,2 @@
-export type { NpcShopProps } from "./NpcShop";
-export { NpcShop, sellPriceOf } from "./NpcShop";
+export type { ItemPrices, NpcShopProps } from "./NpcShop";
+export { NpcShop, priceOf, sellPriceOf } from "./NpcShop";

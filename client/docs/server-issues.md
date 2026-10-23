@@ -204,6 +204,8 @@ ignorar un `ERE` que llegue con el intercambio ya abierto (`ECK` recibido antes)
 
 ## Precio de compra a PNJ: el servidor cobra `item_template.prix`, que no coincide con el `p` del lang (sprint 22, revisión final)
 
+**Resuelta en el cliente (23-oct-2026, pregunta 5 del sprint 22, firmada por el usuario):** la tienda lee `prix` de `assets-out/data/item-prices.json` (etapa `pnpm pipeline item-prices`, generada del dump `Demonis/00-kit/db-1.43.7/demonis_game.sql`); compra a `prix`, venta a `floor(prix / 10)`, y una plantilla ausente cae al `p` del lang con «Precio sin confirmar». El servidor no se ha tocado; el texto siguiente es el hallazgo original.
+
 `EB<plantilla>|<cantidad>` cobra `template.getPrice() * qua` (`Demonis/02-game/src/game/GameClient.java:3519`, columna
 `prix` de `item_template`) y `ES` paga `prix / 10` por unidad (`client/Player.java:3379`). El `EL` de la tienda no trae ese
 precio (solo `newPrice` si es > 0, que con `money = -1` no se cobra: `object/ObjectTemplate.java:952-955`), así que el cliente,
@@ -212,5 +214,5 @@ plantillas que venden los PNJ (`npc_template.ventes`), 1272 tienen `prix` distin
 «Rodillo de panadero»: lang 10, servidor 100; 1575 «Gremialogema»: lang 1000, servidor 1; 8558 «Sombrero del Cunejo»: lang
 1200, servidor 12000). Consecuencia: en esas plantillas la tienda enseña un precio que no es el cobrado y el botón «Comprar»
 se habilita o deshabilita con ese precio (el servidor contesta `EBE` si faltan kamas). Arreglo posible en el servidor o en los
-datos: igualar `prix` al lang, o que el cliente lea `prix` de los datos del servidor en el pipeline. Pendiente de decisión del
-usuario. No se ha tocado `server/`.
+datos: igualar `prix` al lang, o que el cliente lea `prix` de los datos del servidor en el pipeline. Decidido: el cliente lee `prix`.
+No se ha tocado `server/`.

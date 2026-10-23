@@ -30,6 +30,7 @@ import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
 import { TradeHost } from "./panels/TradeHost";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
+import { loadItemPrices } from "./session/itemPrices";
 import {
   ACTOR_LANG_FAMILIES,
   CHARACTER_LANG_FAMILIES,
@@ -68,6 +69,8 @@ async function start(): Promise<void> {
     ...FIGHT_LANG_FAMILIES,
     ...INVENTORY_LANG_FAMILIES,
   ]);
+  // `prix` del servidor para la tienda de PNJ (sprint 22, pregunta 5); sin él, la tienda usa el lang.
+  const itemPrices = await loadItemPrices(assetsBaseUrl);
   // Contador de `send` por sesión (sprint 19, T7): el cambio de héroe no manda nada.
   const counting = countSends(createElectronTransport());
   const transport = counting.transport;
@@ -139,7 +142,11 @@ async function start(): Promise<void> {
           <CharacterPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <InventoryPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <DialogHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
-          <ShopHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <ShopHost
+            lang={lang}
+            assetsBaseUrl={assetsBaseUrl}
+            prices={itemPrices}
+          />
           <TradeHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : <HeroesPanelSlot />}

@@ -13,6 +13,8 @@ import { describe, expect, it, vi } from "vitest";
 import { memoryStore, WindowManager } from "../../src/components/Window";
 import { NpcShop } from "../../src/panels/shop";
 
+const PRICES = { "311": 40, "6857": 1000, "2": 250 };
+
 const LANG: LangData = {
   items: {
     I: {
@@ -75,6 +77,7 @@ function makeState(
 function mount(
   state: SessionState,
   onIntent: (i: Intent) => IntentResult = () => ({ ok: true }),
+  prices: Record<string, number> = PRICES,
 ): void {
   render(
     <WindowManager store={memoryStore()}>
@@ -84,6 +87,7 @@ function mount(
         onIntent={onIntent}
         onClose={() => {}}
         npcName="Sotsiah Peh"
+        prices={prices}
       />
     </WindowManager>,
   );
@@ -150,5 +154,44 @@ describe("NpcShop", () => {
     expect(screen.getByRole("alert").textContent).toBe(
       "No se ha podido comprar",
     );
+  });
+
+  it("NpcShop uses the server prix when present and flags the lang price otherwise", () => {
+    const onIntent = vi.fn(() => ({ ok: true }) as IntentResult);
+    // Agua: lang 40, servidor 700 (no alcanza con 500 K). Cerveza (6857) y Pan (2): sin precio del servidor.
+    mount(makeState(500), onIntent, { "311": 700 });
+    const water = screen.getByRole("button", { name: "Comprar Agua" });
+    expect(water.getAttribute("aria-disabled")).toBe("true");
+    expect(screen.getByText("700 K").getAttribute("title")).toBeNull();
+    // La cerveza cae al `p` del lang (1000 K) y se marca.
+    expect(screen.getAllByTitle("Precio sin confirmar")).toHaveLength(1);
+    expect(screen.getByTitle("Precio sin confirmar").textContent).toMatch(
+      /^1\D?000 K\*$/,
+    );
+    fireEvent.click(screen.getByRole("tab", { name: "Vender" }));
+    // Pan sin precio del servidor: floor(250 / 10) = 25 K, marcado.
+    expect(screen.getByTitle("Precio sin confirmar").textContent).toBe("25 K*");
+  });
+
+  it("NpcShop sells at floor(prix / 10) of the server price", () => {
+    mount(makeState(500), undefined, { "2": 1239, "311": 40, "6857": 1000 });
+    fireEvent.click(screen.getByRole("tab", { name: "Vender" }));
+    const price = screen.getByText("123 K");
+    expect(price.getAttribute("title")).toBeNull();
+  });
+
+  it("NpcShop buy gray-out uses the server price", () => {
+    // Con el precio del lang (40 K) alcanzaría; el servidor cobra 600 K.
+    mount(makeState(500), undefined, { "311": 600, "6857": 1 });
+    expect(
+      screen
+        .getByRole("button", { name: "Comprar Agua" })
+        .getAttribute("aria-disabled"),
+    ).toBe("true");
+    expect(
+      screen
+        .getByRole("button", { name: "Comprar Cerveza de Astrub" })
+        .getAttribute("aria-disabled"),
+    ).toBeNull();
   });
 });

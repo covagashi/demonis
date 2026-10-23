@@ -1,11 +1,12 @@
 /**
  * Tienda de PNJ (sprint 22, T7; maqueta aprobada v14 `22-tienda-pnj`, `fuente/shop/comercio.js`).
  * Pestañas «Comprar» y «Vender»; cada fila lleva icono, nombre, tipo y nivel, precio, cantidad y
- * botón. El `EL` de la tienda no trae precio: compra y venta salen de la plantilla del lang
- * (`items.I.u[id].p`, el mismo `prix` que cobra el servidor: `template.getPrice() * qua`,
- * `GameClient.java:3519`; el precio opcional del `EL` es `newPrice` y no se cobra en kamas); el PNJ
- * paga `prix / 10` por unidad (`Player.java:3379`). Sin kamas suficientes el servidor responde `EBE`
- * (`GameClient.java:3522-3523`); el botón se deshabilita antes de enviar.
+ * botón. El `EL` de la tienda no trae precio: compra y venta salen de `prices` (`assets-out/data/item-prices.json`,
+ * columna `item_template.prix` del dump del servidor; pregunta 5 del sprint 22), el mismo `prix` que cobra el
+ * servidor: `template.getPrice() * qua` (`GameClient.java:3519`; el precio opcional del `EL` es `newPrice` y no
+ * se cobra en kamas). El PNJ paga `prix / 10` por unidad (`Player.java:3379`). Una plantilla que no está en
+ * `prices` cae al `p` del lang y se marca con «Precio sin confirmar». Sin kamas suficientes el servidor
+ * responde `EBE` (`GameClient.java:3522-3523`); el botón se deshabilita antes de enviar.
  *
  * Presentacional: lee el `ExchangeState` de la sesión y solo llama a `onIntent` (`buy`, `sell`).
  */
@@ -40,20 +41,46 @@ export interface NpcShopProps {
   onClose: () => void;
   /** Nombre del PNJ para el título. */
   npcName?: string;
+  /** `prix` del servidor por plantilla; sin él (o sin la plantilla) se usa el `p` del lang. */
+  prices?: ItemPrices;
   /** URL del icono de una plantilla; `null` mientras no ha cargado. */
   iconFor?: (templateId: number) => string | null;
 }
 
 const MAX_QTY = 999;
 
-function priceOf(lang: LangData, templateId: number): number {
+/** `prix` por plantilla del servidor (`assets-out/data/item-prices.json`). */
+export type ItemPrices = Readonly<Record<string, number>>;
+
+export interface UnitPrice {
+  /** Kamas por unidad. */
+  price: number;
+  /** `false` si la plantilla no está en `prices` y el precio es el `p` del lang. */
+  confirmed: boolean;
+}
+
+/** `prix` de la plantilla: el del servidor si existe; si no, el `p` del lang (sin confirmar). */
+export function priceOf(
+  lang: LangData,
+  templateId: number,
+  prices?: ItemPrices,
+): UnitPrice {
+  const server = prices?.[String(templateId)];
+  if (typeof server === "number" && Number.isFinite(server)) {
+    return { price: Math.max(0, server), confirmed: true };
+  }
   const p = itemTemplateOf(lang, templateId)?.p;
-  return typeof p === "number" && p > 0 ? p : 0;
+  return { price: typeof p === "number" && p > 0 ? p : 0, confirmed: false };
 }
 
 /** Kamas por unidad al vender a un PNJ: `prix / 10` con división entera. */
-export function sellPriceOf(lang: LangData, templateId: number): number {
-  return Math.floor(priceOf(lang, templateId) / 10);
+export function sellPriceOf(
+  lang: LangData,
+  templateId: number,
+  prices?: ItemPrices,
+): UnitPrice {
+  const unit = priceOf(lang, templateId, prices);
+  return { price: Math.floor(unit.price / 10), confirmed: unit.confirmed };
 }
 
 function clampQty(value: number, max: number): number {
@@ -66,6 +93,7 @@ interface RowProps {
   templateId: number;
   subtitle?: string;
   price: number;
+  confirmed: boolean;
   quantity: number;
   max: number;
   action: string;
@@ -81,6 +109,7 @@ function Row({
   templateId,
   subtitle,
   price,
+  confirmed,
   quantity,
   max,
   action,
@@ -115,8 +144,11 @@ function Row({
         <b>{name}</b>
         <small>{meta.join(" · ")}</small>
       </span>
-      <b className={styles.price}>
-        {t("panels.shop.price", { n: formatNumber(price) })}
+      <b
+        className={styles.price}
+        {...(confirmed ? {} : { title: t("panels.shop.unconfirmed") })}
+      >
+        {`${t("panels.shop.price", { n: formatNumber(price) })}${confirmed ? "" : "*"}`}
       </b>
       <input
         className={styles.qty}
@@ -152,6 +184,7 @@ export function NpcShop({
   onIntent,
   onClose,
   npcName,
+  prices,
   iconFor,
 }: NpcShopProps): ReactElement {
   const exchange = state.exchange;
@@ -188,7 +221,11 @@ export function NpcShop({
       <ul className={styles.list} aria-label={t("panels.shop.buy")}>
         {shop.map((entry) => {
           const key = `buy:${entry.templateId}`;
-          const unit = priceOf(lang, entry.templateId);
+          const { price: unit, confirmed } = priceOf(
+            lang,
+            entry.templateId,
+            prices,
+          );
           const quantity = qty(key);
           return (
             <Row
@@ -196,6 +233,7 @@ export function NpcShop({
               lang={lang}
               templateId={entry.templateId}
               price={unit}
+              confirmed={confirmed}
               quantity={quantity}
               max={MAX_QTY}
               action={t("panels.shop.buyAction")}
@@ -226,13 +264,15 @@ export function NpcShop({
         {bag.map((item) => {
           const key = `sell:${item.guid}`;
           const quantity = Math.min(qty(key), item.quantity);
+          const unit = sellPriceOf(lang, item.templateId, prices);
           return (
             <Row
               key={key}
               lang={lang}
               templateId={item.templateId}
               subtitle={t("panels.shop.owned", { n: item.quantity })}
-              price={sellPriceOf(lang, item.templateId)}
+              price={unit.price}
+              confirmed={unit.confirmed}
               quantity={quantity}
               max={item.quantity}
               action={t("panels.shop.sellAction")}

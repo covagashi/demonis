@@ -376,3 +376,4 @@ pnpm test:e2e -- sprint22      # 1 passed
 | 2 | Formato extra del `EL` de Rachet & B(l)ank (moneda especial, reventa) | Bajo | Se guarda la línea cruda y se pinta como tienda normal hasta tener la captura |
 | 3 | ¿"Ordenar" debe persistir en disco por personaje? | Bajo | Solo en memoria por sesión |
 | 4 | Ventana de envíos en vuelo de "Transferir todo" | Bajo | 1 (en serie) salvo que T1 demuestre que 4 no pierden nada |
+| 5 | Precio de compra y venta de la tienda de PNJ: el servidor cobra `item_template.prix` (`GameClient.java:3519`, `Player.java:3379`), no el `p` del lang (difiere en 1.272 de 5.765 plantillas) | Firmada (usuario, 23-oct-2026) | El cliente lee `prix` del dump del servidor (etapa `pnpm pipeline item-prices` a `assets-out/data/item-prices.json`); compra a `prix`, venta a `floor(prix / 10)`; una plantilla ausente cae al `p` del lang con «Precio sin confirmar» |
