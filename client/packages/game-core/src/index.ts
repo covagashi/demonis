@@ -22,6 +22,11 @@ export {
   type ResolvedAccessory,
 } from "./actors/types";
 export { type ChatInputResult, parseChatInput } from "./chat/commands";
+export {
+  type ConnectWho,
+  connectLineText,
+  extractConnectName,
+} from "./chat/friendConnect";
 export { resolveInfo, splitMessage } from "./chat/inline";
 export { linePrefix, selectChatLines } from "./chat/model";
 export { MAX_CHAT_LINES } from "./chat/reducer";
@@ -250,6 +255,17 @@ export {
   type WorldFollowOptions,
   type WorldFollowSnapshot,
 } from "./heroes/index";
+export type {
+  AddEnemyIntent,
+  AddFriendByAccountIntent,
+  AddFriendIntent,
+  FriendsIntent,
+  RefreshEnemiesIntent,
+  RefreshFriendsIntent,
+  RemoveEnemyIntent,
+  RemoveFriendIntent,
+  SetFriendNotifyIntent,
+} from "./intents/index";
 export {
   type AcceptChallengeIntent,
   type AcceptTradeIntent,
@@ -553,6 +569,7 @@ export {
   createAccountState,
   createFightState,
   createInitialState,
+  createSocialState,
   EMPTY_STATS_SHEET,
 } from "./state/initial";
 export { selectCanMoveAllDirections, selectMapGrid } from "./state/selectors";
@@ -569,6 +586,8 @@ export type {
   ExchangeSide,
   ExchangeState,
   ExchangeStorage,
+  FriendEntry,
+  GuildState,
   InventoryState,
   ItemEffect,
   ItemInstance,
@@ -593,8 +612,11 @@ export type {
   RegenState,
   ServerEntry,
   SessionState,
+  SocialError,
+  SocialState,
   SpellEntry,
   SpellsState,
+  SpouseState,
   StatsState,
 } from "./state/types";
 export {

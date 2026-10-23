@@ -15866,8 +15866,8 @@ exports[`fight/rejoin.jsonl > matches snapshot 1`] = `
     "used": 47,
   },
   {
-    "kind": "unknown",
-    "raw": "FO+",
+    "kind": "friends.notify",
+    "on": true,
   },
   {
     "kind": "spell.list",
@@ -29027,8 +29027,8 @@ exports[`hud/enter.jsonl > matches snapshot 1`] = `
     "used": 64,
   },
   {
-    "kind": "unknown",
-    "raw": "FO+",
+    "kind": "friends.notify",
+    "on": true,
   },
   {
     "kind": "spell.list",
@@ -32583,8 +32583,8 @@ exports[`item/inventory-basic.jsonl > matches snapshot 1`] = `
     "used": 82,
   },
   {
-    "kind": "unknown",
-    "raw": "FO+",
+    "kind": "friends.notify",
+    "on": true,
   },
   {
     "kind": "spell.list",

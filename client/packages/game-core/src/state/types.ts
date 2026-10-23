@@ -5,12 +5,14 @@
  */
 
 import type {
+  FriendEntryWire,
   ItemEffect,
   ItemInstance,
   ItemShortcut,
   ItemWire,
   PacketOf,
   ShopEntry,
+  SpouseWire,
   StatBlock,
 } from "@dc/protocol";
 
@@ -319,6 +321,40 @@ export interface PartyState {
   members: ReadonlyMap<number, PartyMember>;
   invite: PartyInvite | null;
 }
+/** Amigo o enemigo (`FL`/`iL`/`FAK`/`iAK`); la clave del mapa es `account`. */
+export type FriendEntry = FriendEntryWire;
+/** Cónyuge de `FS`. */
+export type SpouseState = SpouseWire;
+/**
+ * Gremio propio. Contrato congelado en el sprint 23 T3: T5 lo amplía sin renombrar `name`;
+ * T3 solo lo declara y lo deja en `null`.
+ */
+export interface GuildState {
+  name: string;
+}
+/** Último error de amigos o enemigos (`FAE`, `FDE`, `iAE`, `iDE`) para la UI (sprint 23 T3). */
+export interface SocialError {
+  op: "add" | "remove";
+  side: "friend" | "enemy";
+  code: string;
+}
+/**
+ * Amigos, enemigos y gremio (sprint 23, T3). `friends` y `enemies` van por la clave `account`
+ * (seudónimo de la cuenta). `loaded` pasa a `true` con el primer `FL`/`iL`; hasta entonces la UI
+ * muestra «cargando». `pendingRemoval` guarda la clave que la última intención de borrado
+ * pretende quitar, porque `FDK` e `iDK` no dicen cuál se borró.
+ */
+export interface SocialState {
+  friends: ReadonlyMap<string, FriendEntry>;
+  enemies: ReadonlyMap<string, FriendEntry>;
+  /** `FO+`/`FO-`: avisos de conexión de amigos. */
+  notifyOnConnect: boolean;
+  spouse: SpouseState | null;
+  guild: GuildState | null;
+  loaded: { friends: boolean; enemies: boolean };
+  pendingRemoval: { friend: string | null; enemy: string | null };
+  lastError: SocialError | null;
+}
 /** Chat; forma del sprint 16. */
 export interface ChatState {
   /** Máximo 500; las más antiguas se descartan (`chat/reducer.ts`). */
@@ -468,6 +504,8 @@ export interface SessionState {
   /** Oficios (`JS`/`JX`/`JO`/`JN`, sprint 21 T5). */
   jobs: JobsState;
   party: PartyState | null;
+  /** Amigos, enemigos y gremio (sprint 23 T3). */
+  social: SocialState;
   chat: ChatState;
   exchange: ExchangeState | null;
   dialog: DialogState | null;

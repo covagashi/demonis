@@ -1,6 +1,26 @@
 import type { SessionId } from "../transport";
 import type { FightState } from "./fight";
-import type { AccountState, Language, SessionState, StatsState } from "./types";
+import type {
+  AccountState,
+  Language,
+  SessionState,
+  SocialState,
+  StatsState,
+} from "./types";
+
+/** Amigos, enemigos y gremio vacíos (sprint 23 T3); `loaded` falso hasta el primer `FL`/`iL`. */
+export function createSocialState(): SocialState {
+  return {
+    friends: new Map(),
+    enemies: new Map(),
+    notifyOnConnect: false,
+    spouse: null,
+    guild: null,
+    loaded: { friends: false, enemies: false },
+    pendingRemoval: { friend: null, enemy: null },
+    lastError: null,
+  };
+}
 
 /** Campos de la ficha (`As`, sprint 21) de unas estadísticas todavía vacías. */
 export const EMPTY_STATS_SHEET: Pick<
@@ -60,6 +80,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
     },
     jobs: { list: [] },
     party: null,
+    social: createSocialState(),
     chat: { lines: [], channels: "", lastSendAt: {} },
     exchange: null,
     dialog: null,

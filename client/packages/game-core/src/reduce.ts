@@ -91,6 +91,7 @@ import {
   reducePartyMembers,
   reducePartyRefused,
 } from "./reducers/party";
+import { reduceFriendConnect, reduceSocial } from "./reducers/social";
 import type { SessionState } from "./state/types";
 
 function reducePacket(
@@ -180,7 +181,10 @@ function reducePacket(
     case "item.shortcutRemoved":
       return reduceItemShortcutRemoved(state, packet);
     case "info.message":
-      return noteFightEnergy(reduceChat(state, packet, now), packet);
+      return reduceFriendConnect(
+        noteFightEnergy(reduceChat(state, packet, now), packet),
+        packet.entries,
+      );
     case "chat.message":
     case "chat.error":
     case "chat.server":
@@ -251,6 +255,19 @@ function reducePacket(
       return reducePartyRefused(state);
     case "party.leave":
       return reducePartyLeave(state);
+    case "friends.list":
+    case "friends.add":
+    case "friends.addError":
+    case "friends.remove":
+    case "friends.removeError":
+    case "friends.spouse":
+    case "friends.notify":
+    case "friends.enemyList":
+    case "friends.enemyAdd":
+    case "friends.enemyAddError":
+    case "friends.enemyRemove":
+    case "friends.enemyRemoveError":
+      return reduceSocial(state, packet);
     case "exchange.request":
       return reduceExchangeRequest(state, packet);
     case "exchange.requestError":

@@ -155,6 +155,22 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
   },
   "phase": "world",
   "sessionId": "h1",
+  "social": {
+    "enemies": [],
+    "friends": [],
+    "guild": null,
+    "lastError": null,
+    "loaded": {
+      "enemies": false,
+      "friends": false,
+    },
+    "notifyOnConnect": false,
+    "pendingRemoval": {
+      "enemy": null,
+      "friend": null,
+    },
+    "spouse": null,
+  },
   "spells": {
     "boosts": [],
     "byId": [],

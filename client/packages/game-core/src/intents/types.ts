@@ -447,7 +447,58 @@ export type ItemIntent =
   | DropItemIntent
   | UseItemIntent;
 
+/** `FA%<nombre>`: añade un amigo por el nombre de su personaje conectado (sprint 23 T3). */
+export interface AddFriendIntent {
+  type: "addFriend";
+  name: string;
+}
+/** `FA*<cuenta>`: añade un amigo por el seudónimo de su cuenta conectada. */
+export interface AddFriendByAccountIntent {
+  type: "addFriendByAccount";
+  account: string;
+}
+/** `FD*<cuenta>` o `FD%<nombre>` (hace falta uno de los dos). */
+export interface RemoveFriendIntent {
+  type: "removeFriend";
+  account?: string;
+  name?: string;
+}
+/** `iA%<nombre>`. */
+export interface AddEnemyIntent {
+  type: "addEnemy";
+  name: string;
+}
+/** `iD*<cuenta>` o `iD%<nombre>` (hace falta uno de los dos). */
+export interface RemoveEnemyIntent {
+  type: "removeEnemy";
+  account?: string;
+  name?: string;
+}
+/** `FL`. */
+export interface RefreshFriendsIntent {
+  type: "refreshFriends";
+}
+/** `iL`. */
+export interface RefreshEnemiesIntent {
+  type: "refreshEnemies";
+}
+/** `FO+` / `FO-`. */
+export interface SetFriendNotifyIntent {
+  type: "setFriendNotify";
+  on: boolean;
+}
+export type FriendsIntent =
+  | AddFriendIntent
+  | AddFriendByAccountIntent
+  | RemoveFriendIntent
+  | AddEnemyIntent
+  | RemoveEnemyIntent
+  | RefreshFriendsIntent
+  | RefreshEnemiesIntent
+  | SetFriendNotifyIntent;
+
 export type Intent =
+  | FriendsIntent
   | BoostStatIntent
   | UpgradeSpellIntent
   | DowngradeSpellIntent
