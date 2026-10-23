@@ -613,6 +613,7 @@ export {
 export {
   buildMountView,
   type MountBar,
+  type MountBonus,
   type MountCapacityView,
   type MountSerenity,
   type MountView,

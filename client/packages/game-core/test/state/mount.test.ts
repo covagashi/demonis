@@ -217,6 +217,18 @@ describe("mount intents", () => {
 });
 
 describe("mount selectors", () => {
+  it("selectMountView: riding bonuses from effects lang", () => {
+    const s = feed(reduce, worldState(), [`Re+${M1}`]);
+    const lang: LangData = {
+      ...LANG,
+      effects: { E: { "125": { d: "+#1{~1~2 a }#2 a la vitalidad" } } },
+    };
+    expect(selectMountView(s, lang).mount?.bonuses).toEqual([
+      { effect: 125, value: 5, text: "+5 a la vitalidad" },
+    ]);
+    expect(selectMountView(s, LANG).mount?.bonuses).toEqual([]);
+  });
+
   it("selectMountView: race name from rides", () => {
     const s = feed(reduce, worldState(), [`Re+${M1}`, "Rx30"]);
     const view = selectMountView(s, LANG);

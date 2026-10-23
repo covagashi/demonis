@@ -1,8 +1,8 @@
 .portrait {
   display: grid;
   place-items: center;
-  width: calc(160 * var(--u));
-  height: calc(160 * var(--u));
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
   border: var(--bw-2) solid var(--c-wood-800);
   border-radius: var(--radius-m);
   box-shadow: inset 0 0 calc(18 * var(--u)) var(--c-shade-30);
