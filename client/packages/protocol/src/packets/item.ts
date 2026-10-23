@@ -1,5 +1,5 @@
 import type { FamilyEntry } from "../entry";
-import { int, rest, splitExact } from "../fields";
+import { fail, int, rest, splitExact } from "../fields";
 import { type ItemInstance, parseItemString } from "../items/itemString";
 
 /**
@@ -10,10 +10,15 @@ import { type ItemInstance, parseItemString } from "../items/itemString";
  * `OM` lo llevan en decimal.
  */
 
-/** `OAKO<objeto>`: objeto nuevo (o pila nueva) en el inventario. */
+/**
+ * `OAKO<objeto>`: objeto nuevo (o pila nueva) en el inventario. El Java manda un objeto, pero el
+ * AS2 acepta varios (objetos separados por `;` y bloques por `*`): `items` los trae todos y
+ * `item` es el primero.
+ */
 export interface ItemAddPacket {
   kind: "item.add";
   item: ItemInstance;
+  items: ItemInstance[];
 }
 
 /** `OCO<objeto>`: actualiza un objeto existente. */
@@ -42,16 +47,56 @@ export interface ItemMovePacket {
   position: number;
 }
 
+/** `OAE<c>`: no se pudo equipar. `L` nivel insuficiente; el cliente conoce también `F` y `A`. */
+export interface ItemAddErrorPacket {
+  kind: "item.addError";
+  code: string;
+}
+
+/** `OdE`: fallo al destruir un objeto. */
+export interface ItemDeleteErrorPacket {
+  kind: "item.deleteError";
+}
+
+/** `OT` (sin herramienta, `jobId` nulo) u `OT<idOficio>`: herramienta de oficio equipada. */
+export interface ItemToolPacket {
+  kind: "item.tool";
+  jobId: number | null;
+}
+
+/**
+ * `OS+<pano>|<plantillas;>|<efectos>` (panoplia activa) u `OS-<pano>` (ya no activa).
+ * `templateIds` son las piezas equipadas; `effects` el bonus sin interpretar.
+ */
+export interface ItemSetBonusPacket {
+  kind: "item.setBonus";
+  setId: number;
+  active: boolean;
+  templateIds: number[];
+  effects: string;
+}
+
 export type ItemPacket =
   | ItemAddPacket
   | ItemChangePacket
   | ItemRemovePacket
   | ItemQuantityPacket
-  | ItemMovePacket;
+  | ItemMovePacket
+  | ItemAddErrorPacket
+  | ItemDeleteErrorPacket
+  | ItemToolPacket
+  | ItemSetBonusPacket;
 
 // common/SocketManager.java:1511-1515
 function parseAdd(line: string): ItemAddPacket {
-  return { kind: "item.add", item: parseItemString(rest(line, "OAKO")) };
+  const items = rest(line, "OAKO")
+    .split("*")
+    .flatMap((block) => block.split(";"))
+    .filter((chunk) => chunk !== "")
+    .map((chunk) => parseItemString(chunk));
+  const [item] = items;
+  if (item === undefined) fail("OAKO: sin objetos");
+  return { kind: "item.add", item, items };
 }
 
 // common/SocketManager.java:238-244
@@ -84,7 +129,54 @@ function parseMove(line: string): ItemMovePacket {
   };
 }
 
-/** Entradas de la familia (`OAKO`, `OCO`, `OR`, `OQ`, `OM`). */
+// common/SocketManager.java:1569-1573
+function parseAddError(line: string): ItemAddErrorPacket {
+  return { kind: "item.addError", code: rest(line, "OAE") };
+}
+
+// common/SocketManager.java:1535-1539
+function parseDeleteError(line: string): ItemDeleteErrorPacket {
+  if (line !== "OdE") fail("OdE: texto de mas");
+  return { kind: "item.deleteError" };
+}
+
+// common/SocketManager.java:311-317
+function parseTool(line: string): ItemToolPacket {
+  const id = rest(line, "OT");
+  return { kind: "item.tool", jobId: id === "" ? null : int(id, "OT.jobId") };
+}
+
+// common/SocketManager.java:2005-2066
+function parseSetBonusOn(line: string): ItemSetBonusPacket {
+  const [setId, templates, effects] = splitExact(
+    rest(line, "OS+"),
+    "|",
+    3,
+    "OS+",
+  );
+  return {
+    kind: "item.setBonus",
+    setId: int(setId, "OS.setId"),
+    active: true,
+    templateIds:
+      templates === ""
+        ? []
+        : templates.split(";").map((t, i) => int(t, `OS.templates[${i}]`)),
+    effects,
+  };
+}
+
+function parseSetBonusOff(line: string): ItemSetBonusPacket {
+  return {
+    kind: "item.setBonus",
+    setId: int(rest(line, "OS-"), "OS.setId"),
+    active: false,
+    templateIds: [],
+    effects: "",
+  };
+}
+
+/** Entradas de la familia (`OAKO`, `OCO`, `OR`, `OQ`, `OM`, `OAE`, `OdE`, `OT`, `OS+`, `OS-`). */
 export const ITEM_ENTRIES: readonly FamilyEntry<ItemPacket>[] = [
   {
     prefix: "OAKO",
@@ -116,5 +208,35 @@ export const ITEM_ENTRIES: readonly FamilyEntry<ItemPacket>[] = [
     kind: "item.move",
     source: "common/SocketManager.java:1541-1548",
     parse: parseMove,
+  },
+  {
+    prefix: "OAE",
+    kind: "item.addError",
+    source: "common/SocketManager.java:1569-1573",
+    parse: parseAddError,
+  },
+  {
+    prefix: "OdE",
+    kind: "item.deleteError",
+    source: "common/SocketManager.java:1535-1539",
+    parse: parseDeleteError,
+  },
+  {
+    prefix: "OT",
+    kind: "item.tool",
+    source: "common/SocketManager.java:311-317",
+    parse: parseTool,
+  },
+  {
+    prefix: "OS+",
+    kind: "item.setBonus",
+    source: "common/SocketManager.java:2005-2066",
+    parse: parseSetBonusOn,
+  },
+  {
+    prefix: "OS-",
+    kind: "item.setBonus",
+    source: "common/SocketManager.java:2005-2066",
+    parse: parseSetBonusOff,
   },
 ];

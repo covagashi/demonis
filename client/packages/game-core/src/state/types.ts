@@ -231,8 +231,11 @@ export interface InventoryState {
   shortcuts: ReadonlyMap<number, ItemShortcut>;
   kamas: number;
   pods: { used: number; max: number };
-  setBonuses: ReadonlyMap<number, unknown>;
-  tool: ItemInstance | null;
+  /** Panoplias activas (`OS+`/`OS-`): id de panoplia -> `<plantillas;>|<efectos>` sin interpretar. */
+  setBonuses: ReadonlyMap<number, string>;
+  /** Oficio de la herramienta equipada (`OT`), o `null`. */
+  tool: number | null;
+  /** Último error de objetos: `equip:<código>` (`OAE`) o `delete` (`OdE`); se borra con un `OM`. */
   lastError: string | null;
 }
 /** Hechizo de `SL`. */

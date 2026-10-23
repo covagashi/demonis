@@ -203,12 +203,16 @@ export type {
   StatsRegenStopPacket,
 } from "./packets/hud";
 export type {
+  ItemAddErrorPacket,
   ItemAddPacket,
   ItemChangePacket,
+  ItemDeleteErrorPacket,
   ItemMovePacket,
   ItemPacket,
   ItemQuantityPacket,
   ItemRemovePacket,
+  ItemSetBonusPacket,
+  ItemToolPacket,
 } from "./packets/item";
 export type {
   LoginBan,

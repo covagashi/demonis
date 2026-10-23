@@ -53,10 +53,14 @@ import {
   reduceStatsFull,
 } from "./reducers/hud";
 import {
+  reduceItemAddError,
+  reduceItemDeleteError,
   reduceItemMove,
   reduceItemQuantity,
   reduceItemRemove,
   reduceItemSet,
+  reduceItemSetBonus,
+  reduceItemTool,
 } from "./reducers/inventory";
 import {
   reduceMapData,
@@ -201,6 +205,14 @@ function reducePacket(
       return reduceItemQuantity(state, packet);
     case "item.move":
       return reduceItemMove(state, packet);
+    case "item.addError":
+      return reduceItemAddError(state, packet);
+    case "item.deleteError":
+      return reduceItemDeleteError(state);
+    case "item.tool":
+      return reduceItemTool(state, packet);
+    case "item.setBonus":
+      return reduceItemSetBonus(state, packet);
     case "party.invite":
       return reducePartyInvite(state, packet);
     case "party.create":

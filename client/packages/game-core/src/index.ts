@@ -240,8 +240,11 @@ export {
   type ChallengePlayerIntent,
   type CreateCharacterIntent,
   type DeleteCharacterIntent,
+  type DestroyItemIntent,
   type DisconnectIntent,
   type DowngradeSpellIntent,
+  type DropItemIntent,
+  type EquipItemIntent,
   type ExchangeIntent,
   type FightIntent,
   type FightMoveControlledIntent,
@@ -261,10 +264,12 @@ export {
   type IntentFailure,
   type IntentOutcome,
   type IntentResult,
+  type ItemIntent,
   type KickFromFightIntent,
   type LeaveExchangeIntent,
   type LeaveFightIntent,
   type LoginIntent,
+  type MoveItemIntent,
   type MoveItemShortcutIntent,
   type MoveSpellShortcutIntent,
   type MoveToIntent,
@@ -286,7 +291,9 @@ export {
   type SubmitNicknameIntent,
   type TeamCommandIntent,
   type ToggleReadyIntent,
+  type UnequipItemIntent,
   type UpgradeSpellIntent,
+  type UseItemIntent,
   type UseObjectIntent,
   type WeaponAttackIntent,
 } from "./intents/index";
@@ -334,6 +341,15 @@ export {
   type CharacterNameResult,
   validateCharacterName,
 } from "./rules/characterName";
+export {
+  allowedPositionsOf,
+  checkEquip,
+  type EquipCheck,
+  itemLevelOf,
+  itemSuperTypeOf,
+  itemTemplateOf,
+  itemTypeOf,
+} from "./rules/equipment";
 export { regeneratedHp } from "./rules/regen";
 export {
   canUpgrade,
@@ -407,6 +423,13 @@ export {
   selectQuickBar,
   selectXpProgress,
 } from "./selectors/hud";
+export {
+  type BagFilter,
+  type BagSort,
+  type BagSortKey,
+  selectBag,
+  selectEquipped,
+} from "./selectors/inventory";
 export {
   type CharacterListItem,
   type LoginErrorView,
