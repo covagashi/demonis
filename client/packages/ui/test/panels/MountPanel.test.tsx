@@ -38,6 +38,7 @@ export const MOUNT: MountView = {
     { id: 2, name: "Portadora", description: null },
   ],
   effects: [],
+  bonuses: [],
   podsMax: 1340,
   mountable: true,
   wild: false,
@@ -113,6 +114,24 @@ describe("MountPanel", () => {
     expect(
       screen.getByText("No puedes gestionar la montura en pelea."),
     ).toBeTruthy();
+  });
+
+  it("MountPanel shows riding bonus", () => {
+    setup(
+      view({
+        mount: {
+          ...MOUNT,
+          bonuses: [
+            { effect: 125, value: 5, text: "+5 a la vitalidad" },
+            { effect: 124, value: 2, text: "+2 a la sabiduría" },
+          ],
+        },
+      }),
+    );
+    expect(screen.getByText("Bonus al montarla")).toBeTruthy();
+    const list = screen.getByTestId("mount-bonuses");
+    expect(list.textContent).toContain("+5 a la vitalidad");
+    expect(list.textContent).toContain("+2 a la sabiduría");
   });
 
   it("validates names", () => {

@@ -267,10 +267,10 @@ export function MountPanel({
     <Window
       id="mount"
       title={t("mount.title")}
-      width={380}
-      height={520}
+      width={700}
+      height={540}
       shortcut="D"
-      initialPosition={{ x: 440, y: 70 }}
+      initialPosition={{ x: 290, y: 40 }}
       initialFocus="[data-initial-focus]"
       onClose={onClose}
     >
@@ -292,9 +292,9 @@ export function MountPanel({
           </div>
         ) : (
           <>
-            <div className={styles.top}>
-              <RaceSwatch colors={mount.raceColors} size="portrait" />
-              <div className={styles.id}>
+            <div className={styles.cols}>
+              <div className={styles.left}>
+                <RaceSwatch colors={mount.raceColors} size="portrait" />
                 <NameEditor
                   key={mount.id}
                   name={mount.name}
@@ -305,8 +305,43 @@ export function MountPanel({
                   {mount.raceName ?? t("mount.unknownRace")} ·{" "}
                   {t(`mount.sex.${mount.sex}`)}
                 </small>
+                <div className={styles.actions}>
+                  <Tooltip
+                    content={t("mount.notMountable")}
+                    disabled={view.canRide}
+                  >
+                    <span>
+                      <Button
+                        variant="primary"
+                        data-initial-focus=""
+                        disabled={locked || !view.canRide}
+                        onClick={onToggleRide}
+                      >
+                        {view.riding ? t("mount.unride") : t("mount.ride")}
+                      </Button>
+                    </span>
+                  </Tooltip>
+                  {mount.fecund && (
+                    <Button
+                      disabled={locked}
+                      onClick={() => setConfirm("castrate")}
+                    >
+                      {t("mount.castrate")}
+                    </Button>
+                  )}
+                  <Button
+                    variant="danger"
+                    disabled={locked}
+                    onClick={() => setConfirm("free")}
+                  >
+                    {t("mount.free")}
+                  </Button>
+                </div>
+              </div>
+              <div className={styles.right}>
                 <h4 className={styles.level}>
-                  {t("mount.level", { level: mount.level })}
+                  {t("mount.level", { level: mount.level })}{" "}
+                  <span>{t("mount.level.of")}</span>
                 </h4>
                 <div
                   className={styles.xp}
@@ -324,103 +359,88 @@ export function MountPanel({
                   disabled={locked}
                   onShare={onShare}
                 />
+                <div className={styles.meters}>
+                  <Meter
+                    kind="energy"
+                    label={t("mount.bar.energy")}
+                    bar={mount.energy}
+                    tip={t("mount.tip.energy")}
+                  />
+                  <Meter
+                    kind="maturity"
+                    label={t("mount.bar.maturity")}
+                    bar={mount.maturity}
+                    tip={t("mount.tip.maturity")}
+                  />
+                  <Meter
+                    kind="love"
+                    label={t("mount.bar.love")}
+                    bar={mount.love}
+                    tip={t("mount.tip.love")}
+                  />
+                  <Meter
+                    kind="stamina"
+                    label={t("mount.bar.stamina")}
+                    bar={mount.stamina}
+                    tip={t("mount.tip.stamina")}
+                  />
+                  <Serenity mount={mount} />
+                </div>
+                <div className={styles.facts}>
+                  <div>
+                    <em>{t("mount.tiredness")}</em>
+                    {mount.tiredness.cur} / {mount.tiredness.max}
+                  </div>
+                  <div>
+                    <em>{t("mount.reproduction")}</em>
+                    {mount.reproductions.castrated
+                      ? t("mount.castrated")
+                      : mount.fecund
+                        ? t("mount.fecund")
+                        : t("mount.notFecund")}
+                  </div>
+                  <div>
+                    <em>{t("mount.pods")}</em>
+                    {formatNumber(mount.podsMax)}
+                  </div>
+                </div>
+                <h5 className={styles.heading}>{t("mount.capacities")}</h5>
+                <div className={styles.chips}>
+                  {mount.capacities.length === 0 && (
+                    <span className={styles.sub}>
+                      {t("mount.capacities.none")}
+                    </span>
+                  )}
+                  {mount.capacities.map((capacity) => (
+                    <Tooltip
+                      key={capacity.id}
+                      content={capacity.description ?? capacity.name ?? ""}
+                      disabled={
+                        capacity.description === null && capacity.name === null
+                      }
+                    >
+                      <button type="button" className={styles.chip}>
+                        {capacity.name ?? `#${capacity.id}`}
+                      </button>
+                    </Tooltip>
+                  ))}
+                </div>
+                {mount.bonuses.length > 0 && (
+                  <>
+                    <h5 className={styles.heading}>{t("mount.bonuses")}</h5>
+                    <ul className={styles.chips} data-testid="mount-bonuses">
+                      {mount.bonuses.map((bonus) => (
+                        <li
+                          key={`${bonus.effect}:${bonus.value}`}
+                          className={styles.bonus}
+                        >
+                          {bonus.text}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
-            </div>
-            <div className={styles.meters}>
-              <Meter
-                kind="energy"
-                label={t("mount.bar.energy")}
-                bar={mount.energy}
-                tip={t("mount.tip.energy")}
-              />
-              <Meter
-                kind="maturity"
-                label={t("mount.bar.maturity")}
-                bar={mount.maturity}
-                tip={t("mount.tip.maturity")}
-              />
-              <Meter
-                kind="love"
-                label={t("mount.bar.love")}
-                bar={mount.love}
-                tip={t("mount.tip.love")}
-              />
-              <Meter
-                kind="stamina"
-                label={t("mount.bar.stamina")}
-                bar={mount.stamina}
-                tip={t("mount.tip.stamina")}
-              />
-              <Serenity mount={mount} />
-            </div>
-            <div className={styles.facts}>
-              <div>
-                <em>{t("mount.tiredness")}</em>
-                {mount.tiredness.cur} / {mount.tiredness.max}
-              </div>
-              <div>
-                <em>{t("mount.reproduction")}</em>
-                {mount.reproductions.castrated
-                  ? t("mount.castrated")
-                  : mount.fecund
-                    ? t("mount.fecund")
-                    : t("mount.notFecund")}
-              </div>
-              <div>
-                <em>{t("mount.pods")}</em>
-                {formatNumber(mount.podsMax)}
-              </div>
-            </div>
-            <h5 className={styles.heading}>{t("mount.capacities")}</h5>
-            <div className={styles.chips}>
-              {mount.capacities.length === 0 && (
-                <span className={styles.sub}>{t("mount.capacities.none")}</span>
-              )}
-              {mount.capacities.map((capacity) => (
-                <Tooltip
-                  key={capacity.id}
-                  content={capacity.description ?? capacity.name ?? ""}
-                  disabled={
-                    capacity.description === null && capacity.name === null
-                  }
-                >
-                  <button type="button" className={styles.chip}>
-                    {capacity.name ?? `#${capacity.id}`}
-                  </button>
-                </Tooltip>
-              ))}
-            </div>
-            <div className={styles.actions}>
-              <Tooltip
-                content={t("mount.notMountable")}
-                disabled={view.canRide}
-              >
-                <span>
-                  <Button
-                    variant="primary"
-                    data-initial-focus=""
-                    disabled={locked || !view.canRide}
-                    onClick={onToggleRide}
-                  >
-                    {view.riding ? t("mount.unride") : t("mount.ride")}
-                  </Button>
-                </span>
-              </Tooltip>
-              {mount.fecund && (
-                <Button
-                  disabled={locked}
-                  onClick={() => setConfirm("castrate")}
-                >
-                  {t("mount.castrate")}
-                </Button>
-              )}
-              <Button
-                variant="danger"
-                disabled={locked}
-                onClick={() => setConfirm("free")}
-              >
-                {t("mount.free")}
-              </Button>
             </div>
             <Dialog
               open={confirm === "free"}

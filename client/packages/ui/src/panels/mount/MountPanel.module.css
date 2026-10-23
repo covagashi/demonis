@@ -1,4 +1,4 @@
-/* Maqueta v15 (montura): retrato a la izquierda, barras naranjas sobre pergamino, serenidad por zonas. */
+/* Maqueta v15 (montura): dos columnas, retrato grande a la izquierda, barras naranjas sobre pergamino, serenidad por zonas. */
 .root {
   display: flex;
   flex-direction: column;
@@ -50,18 +50,25 @@
   color: var(--c-text-muted);
 }
 
-.top {
-  display: flex;
-  flex: none;
-  gap: var(--space-3);
+.cols {
+  display: grid;
+  flex: 1;
+  grid-template-columns: calc(240 * var(--u)) 1fr;
+  gap: var(--space-4);
+  min-height: 0;
 }
 
-.id {
+.left,
+.right {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
   min-width: 0;
+}
+
+.left {
+  align-items: center;
+  text-align: center;
 }
 
 .nameRow {
@@ -129,8 +136,14 @@
 }
 
 .level {
-  margin: var(--space-1) 0 0;
-  font-size: var(--fs-m);
+  margin: 0;
+  font-size: var(--fs-l);
+}
+
+.level span {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--c-text-muted);
 }
 
 .xp {
@@ -159,9 +172,10 @@
 }
 
 .share {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: center;
   font-size: var(--fs-xs);
 }
 
@@ -303,6 +317,8 @@
 }
 
 .chips {
+  padding: 0;
+  margin: 0;
   display: flex;
   flex: none;
   flex-wrap: wrap;
@@ -322,10 +338,20 @@
 .actions {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
-  margin-top: auto;
-  padding-top: var(--space-2);
+  justify-content: center;
+}
+
+.bonus {
+  padding: calc(2 * var(--u)) var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  list-style: none;
+  background: var(--c-parch-250);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-pill);
 }
 
 .chip {

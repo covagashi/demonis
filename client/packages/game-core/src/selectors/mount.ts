@@ -6,6 +6,7 @@
 
 import type { GuildEmblemWire, Mount, MountEffect } from "@dc/protocol";
 
+import { formatEffect } from "../items/effectText";
 import type { LangData } from "../lang/types";
 import type { SessionState } from "../state/types";
 
@@ -33,6 +34,12 @@ export interface MountCapacityView {
   description: string | null;
 }
 
+export interface MountBonus {
+  effect: number;
+  value: number;
+  text: string;
+}
+
 export interface MountView {
   id: number;
   name: string;
@@ -54,6 +61,11 @@ export interface MountView {
   serenity: MountSerenity;
   capacities: readonly MountCapacityView[];
   effects: readonly MountEffect[];
+  /**
+   * Bonus al montarla: los `effects` de la cadena (`Mount.java:1124-1134`, `<id hex>#<valor hex>#0#0`,
+   * solo valores positivos) con el texto de `lang.effects.E[id].d`. Los efectos sin plantilla se omiten.
+   */
+  bonuses: readonly MountBonus[];
   podsMax: number;
   mountable: boolean;
   wild: boolean;
@@ -103,6 +115,26 @@ export function serenityZone(value: number): SerenityZone {
   if (value < -2000) return "aggressive";
   if (value > 2000) return "serene";
   return "balanced";
+}
+
+function bonusesOf(
+  effects: readonly MountEffect[],
+  lang: LangData,
+): MountBonus[] {
+  const table = (
+    lang.effects as { E?: Record<string, { d?: unknown }> } | undefined
+  )?.E;
+  const out: MountBonus[] = [];
+  for (const e of effects) {
+    const pattern = table?.[String(e.effect)]?.d;
+    if (typeof pattern !== "string") continue;
+    out.push({
+      effect: e.effect,
+      value: e.value,
+      text: formatEffect(pattern, [e.value, undefined, undefined, undefined]),
+    });
+  }
+  return out;
 }
 
 /** Vista de una montura con los nombres del lang. */
@@ -159,6 +191,7 @@ export function buildMountView(mount: Mount, lang: LangData): MountView {
       };
     }),
     effects: mount.effects,
+    bonuses: bonusesOf(mount.effects, lang),
     podsMax: mount.podsMax,
     mountable: mount.mountable,
     wild: mount.wild,

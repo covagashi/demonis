@@ -701,6 +701,8 @@
   "mount.rename.cancel": "Cancelar",
   "mount.rename.invalid": "De 1 a 20 caracteres, sin «|» ni «:».",
   "mount.level": "Nivel {level}",
+  "mount.level.of": "de 100",
+  "mount.bonuses": "Bonus al montarla",
   "mount.xpShare": "Le das el {percent} % de tu XP",
   "mount.xpShare.label": "XP donada a la montura",
   "mount.xp.value": "{percent} % del nivel",
