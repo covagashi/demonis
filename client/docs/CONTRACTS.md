@@ -226,7 +226,9 @@ a §15.
   `out.heroes.{teamRead, teamQuests, teamSets, teamConsumables, teamAction, questReplay}`.
 - Grupo con los nombres del sprint 23: `party.invite` (`PIK`), `party.inviteError` (`PIE`),
   `party.create` (`PCK`), `party.leader` (`PL`), `party.members` (`PM`), `party.refused` (`PR`),
-  `party.leave` (`PV`).
+  `party.leave` (`PV`), `party.follow` (`PF+<id>` / `PF-`) e `info.highlight` (`IH`, posiciones
+  del grupo; vacío las borra). Emisores `out.hud.{partyAccept,partyRefuse,partyLeave,partyKick,
+  partyFollow,partyFollowAll,partyLocate}`.
 - Intercambio con los nombres del sprint 22: `exchange.request` (`ERK`), `exchange.requestError`
   (`ERE`), `exchange.create` (`ECK`), `exchange.localMove` (`EMK`), `exchange.distantMove`
   (`EmK`), `exchange.ready` (`EK`), `exchange.leave` (`EV`).
@@ -1165,3 +1167,4 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
   oráculo (sprint 01) o el bot (sprint 04).
 - Antes de guardar se anonimizan: las contraseñas y el campo `#1...` se sustituyen por
   `#1<REDACTED>`.
+| 23-oct-2026 | C3/C4 | Kinds `party.follow` (`PF`) e `info.highlight` (`IH`); emisores `out.hud.{partyAccept,partyRefuse,partyLeave,partyKick,partyFollow,partyFollowAll,partyLocate}`; `PartyState.following` y `PartyState.locations` (la brújula sigue en `ChatState.compass`); intenciones `acceptParty`, `refuseParty`, `leaveParty`, `kickFromParty`, `followMember`, `allFollow`, `locateParty`; `partyInvite` rechaza con `limit` si el grupo tiene 8 | 23 T2 |

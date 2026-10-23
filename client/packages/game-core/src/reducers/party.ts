@@ -13,6 +13,8 @@ const EMPTY_PARTY: PartyState = {
   leaderName: null,
   members: new Map(),
   invite: null,
+  following: null,
+  locations: [],
 };
 
 function isInviteOnly(party: PartyState): boolean {
@@ -70,6 +72,17 @@ export function reducePartyMembers(
   const members = new Map(party.members);
   if (packet.op === "-") {
     for (const id of packet.ids) members.delete(id);
+    if (party.following !== null && !members.has(party.following)) {
+      return {
+        ...state,
+        party: {
+          ...party,
+          members,
+          following: null,
+          leaderName: leaderNameOf(party, members),
+        },
+      };
+    }
   } else {
     for (const m of packet.members) {
       members.set(m.id, {
@@ -102,4 +115,31 @@ export function reducePartyRefused(state: SessionState): SessionState {
 /** `PV` (sin id o con id de quien expulsa): el personaje ya no tiene grupo. */
 export function reducePartyLeave(state: SessionState): SessionState {
   return state.party === null ? state : { ...state, party: null };
+}
+
+/** `PF+<id>` / `PF-`: a quién sigo. Sin grupo no hay nada que anotar. */
+export function reducePartyFollow(
+  state: SessionState,
+  packet: PacketOf<"party.follow">,
+): SessionState {
+  if (state.party === null) return state;
+  return {
+    ...state,
+    party: { ...state.party, following: packet.on ? packet.targetId : null },
+  };
+}
+
+/** `IH`: posiciones del grupo (vacío las borra). Sin grupo no toca el estado. */
+export function reduceInfoHighlight(
+  state: SessionState,
+  packet: PacketOf<"info.highlight">,
+): SessionState {
+  if (state.party === null) return state;
+  return {
+    ...state,
+    party: {
+      ...state.party,
+      locations: packet.locations.map((l) => ({ ...l })),
+    },
+  };
 }

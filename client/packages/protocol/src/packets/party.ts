@@ -62,7 +62,29 @@ export interface PartyLeavePacket {
   kickerId: number | null;
 }
 
+/** `PF+<id>` (sigo a ese miembro) o `PF-` (dejo de seguir; sin id). */
+export type PartyFollowPacket =
+  | { kind: "party.follow"; on: true; targetId: number }
+  | { kind: "party.follow"; on: false };
+
+/** Posición de un miembro en `IH`: `<x>;<y>;<mapa>;2;<id>;<nombre>`. */
+export interface PartyLocationWire {
+  x: number;
+  y: number;
+  mapId: number;
+  id: number;
+  name: string;
+}
+
+/** `IH<loc>|<loc>...` (respuesta a `PW`); `IH` vacío borra las posiciones. */
+export interface InfoHighlightPacket {
+  kind: "info.highlight";
+  locations: PartyLocationWire[];
+}
+
 export type PartyPacket =
+  | PartyFollowPacket
+  | InfoHighlightPacket
   | PartyInvitePacket
   | PartyInviteErrorPacket
   | PartyCreatePacket
@@ -160,7 +182,42 @@ function parseRefused(line: string): PartyRefusedPacket {
   return { kind: "party.refused" };
 }
 
-/** Entradas de la familia (`PIK`, `PIE`, `PCK`, `PL`, `PM`, `PR`, `PV`). */
+// common/SocketManager.java:2498-2501 (GAME_SEND_PF); game/GameClient.java:9566-9599
+function parseFollow(line: string): PartyFollowPacket {
+  const body = rest(line, "PF");
+  if (body === "-") return { kind: "party.follow", on: false };
+  if (body.charAt(0) !== "+") fail(`PF: operacion invalida ${body}`);
+  return {
+    kind: "party.follow",
+    on: true,
+    targetId: int(body.slice(1), "PF+.id"),
+  };
+}
+
+// common/SocketManager.java:2373-2377 (GAME_SEND_IH_PACKET); game/GameClient.java:9722-9738
+// El campo 4 vale siempre `2` (el servidor lo escribe fijo) y no se guarda.
+function parseHighlight(line: string): InfoHighlightPacket {
+  const body = rest(line, "IH");
+  if (body === "") return { kind: "info.highlight", locations: [] };
+  return {
+    kind: "info.highlight",
+    locations: body.split("|").map((entry, i) => {
+      const f = entry.split(";");
+      if (f.length !== 6) {
+        fail(`IH[${i}]: se esperaban 6 campos, llegaron ${f.length}`);
+      }
+      return {
+        x: int(f[0], `IH[${i}].x`),
+        y: int(f[1], `IH[${i}].y`),
+        mapId: int(f[2], `IH[${i}].mapId`),
+        id: int(f[4], `IH[${i}].id`),
+        name: nonEmpty(f[5], `IH[${i}].name`),
+      };
+    }),
+  };
+}
+
+/** Entradas de la familia (`PIK`, `PIE`, `PCK`, `PL`, `PM`, `PR`, `PV`, `PF`, `IH`). */
 export const PARTY_ENTRIES: readonly FamilyEntry<PartyPacket>[] = [
   {
     prefix: "PIK",
@@ -206,5 +263,19 @@ export const PARTY_ENTRIES: readonly FamilyEntry<PartyPacket>[] = [
     source:
       "common/SocketManager.java:1701-1704; game/GameClient.java:9614-9643",
     parse: parseLeave,
+  },
+  {
+    prefix: "PF",
+    kind: "party.follow",
+    source:
+      "common/SocketManager.java:2498-2501; game/GameClient.java:9566-9599",
+    parse: parseFollow,
+  },
+  {
+    prefix: "IH",
+    kind: "info.highlight",
+    source:
+      "common/SocketManager.java:2373-2377; game/GameClient.java:9701,9718,9722-9738",
+    parse: parseHighlight,
   },
 ];

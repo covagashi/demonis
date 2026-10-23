@@ -79,7 +79,16 @@ import {
   showTriggersIntent,
   useObjectIntent,
 } from "./move";
-import { partyInviteIntent } from "./party";
+import {
+  acceptPartyIntent,
+  allFollowIntent,
+  followMemberIntent,
+  kickFromPartyIntent,
+  leavePartyIntent,
+  locatePartyIntent,
+  partyInviteIntent,
+  refusePartyIntent,
+} from "./party";
 import {
   moveItemShortcutIntent,
   moveSpellShortcutIntent,
@@ -91,8 +100,10 @@ import type { Intent, IntentOutcome } from "./types";
 
 export type {
   AcceptChallengeIntent,
+  AcceptPartyIntent,
   AcceptTradeIntent,
   AdminCommandIntent,
+  AllFollowIntent,
   AnswerIntent,
   AttackGroupIntent,
   BoostStatIntent,
@@ -114,6 +125,7 @@ export type {
   FightPlaceIntent,
   FightReadyIntent,
   FightSwapIntent,
+  FollowMemberIntent,
   HeroesEnableIntent,
   HeroQuestReplayIntent,
   HeroTeamActionIntent,
@@ -127,9 +139,12 @@ export type {
   IntentResult,
   ItemIntent,
   KickFromFightIntent,
+  KickFromPartyIntent,
   LeaveDialogIntent,
   LeaveExchangeIntent,
   LeaveFightIntent,
+  LeavePartyIntent,
+  LocatePartyIntent,
   LoginIntent,
   MoveItemIntent,
   MoveItemShortcutIntent,
@@ -141,6 +156,7 @@ export type {
   PartyInviteIntent,
   PassTurnIntent,
   RefuseChallengeIntent,
+  RefusePartyIntent,
   RemoveItemShortcutIntent,
   RemoveSpellShortcutIntent,
   RequestMapIntent,
@@ -198,6 +214,13 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   moveItemShortcut: true,
   removeItemShortcut: true,
   partyInvite: true,
+  acceptParty: true,
+  refuseParty: true,
+  leaveParty: true,
+  kickFromParty: true,
+  followMember: true,
+  allFollow: true,
+  locateParty: true,
   setJobOptions: true,
   say: true,
   setChannel: true,
@@ -304,6 +327,20 @@ export function handleIntent(
       return setJobOptionsIntent(state, intent, now);
     case "partyInvite":
       return partyInviteIntent(state, intent, now);
+    case "acceptParty":
+      return acceptPartyIntent(state, intent, now);
+    case "refuseParty":
+      return refusePartyIntent(state, intent, now);
+    case "leaveParty":
+      return leavePartyIntent(state, intent, now);
+    case "kickFromParty":
+      return kickFromPartyIntent(state, intent, now);
+    case "followMember":
+      return followMemberIntent(state, intent, now);
+    case "allFollow":
+      return allFollowIntent(state, intent, now);
+    case "locateParty":
+      return locatePartyIntent(state, intent, now);
     case "say":
       return sayIntent(state, intent, now);
     case "setChannel":
