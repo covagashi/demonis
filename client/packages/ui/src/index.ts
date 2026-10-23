@@ -193,6 +193,15 @@ export {
 } from "./hud";
 export type { I18nKey, I18nParams } from "./i18n";
 export { t } from "./i18n";
+export type {
+  CharacteristicsPanelProps,
+  SpellsPanelProps,
+} from "./panels";
+export {
+  BOOST_MULTI_MAX,
+  CharacteristicsPanel,
+  SpellsPanel,
+} from "./panels";
 export {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,

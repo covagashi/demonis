@@ -26,6 +26,9 @@ export const PREGAME_LANG_FAMILIES: readonly string[] = ["servers", "classes"];
 /** Familias del HUD (sprint 16): mapas (zona, coordenadas y minimapa) y hechizos (nombres). */
 export const HUD_LANG_FAMILIES: readonly string[] = ["maps", "spells"];
 
+/** Familias de los paneles del personaje (sprint 21): textos de efectos (hechizos y objetos). */
+export const CHARACTER_LANG_FAMILIES: readonly string[] = ["effects"];
+
 /** Familias de la pelea (sprint 18): estados (ficha del luchador) y retos (colocación). */
 export const FIGHT_LANG_FAMILIES: readonly string[] = [
   "states",
