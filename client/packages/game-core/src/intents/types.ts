@@ -332,6 +332,8 @@ export type Intent =
   | HeroTeamQueryIntent
   | HeroTeamQuestsIntent
   | HeroTeamActionIntent
+  | HeroQuestReplayIntent
+  | TeamCommandIntent
   | FightIntent;
 
 export type IntentFailure =
