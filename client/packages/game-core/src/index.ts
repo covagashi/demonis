@@ -52,6 +52,27 @@ export {
   modernClassById,
 } from "./data/modernClasses";
 export {
+  type BatchProgress,
+  type BatchRunner,
+  type BatchRunnerOptions,
+  type BatchTarget,
+  CONFIRM_TIMEOUT_MS,
+  createBatchRunner,
+  DEFAULT_EXCHANGE_SORT,
+  type ExchangeSort,
+  getExchangeSort,
+  MAX_IN_FLIGHT,
+  normalizeName,
+  planTransfer,
+  type SortDir,
+  type SortKey,
+  setExchangeSort,
+  sortView,
+  type TransferEntry,
+  type TransferFilter,
+  type TransferSource,
+} from "./exchange/batch";
+export {
   DEFAULT_FIGHT_SETTINGS,
   type FightSettings,
   readFightSettings,
