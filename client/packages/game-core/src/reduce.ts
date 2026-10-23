@@ -49,6 +49,7 @@ import {
   reduceSpellList,
   reduceSpellMoved,
   reduceSpellRemoved,
+  reduceSpellUpgradeError,
   reduceSpellUpgradeOk,
   reduceStatsFull,
 } from "./reducers/hud";
@@ -153,7 +154,7 @@ function reducePacket(
     case "spell.boost":
       return reduceSpellBoost(state, packet);
     case "spell.upgradeError":
-      return state;
+      return reduceSpellUpgradeError(state);
     case "stats.regenStart":
       return reduceRegenStart(state, packet, now);
     case "stats.regenStop":

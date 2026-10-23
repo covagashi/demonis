@@ -141,6 +141,14 @@ export function reduceSpellUpgradeOk(
   return { ...state, spells: { ...state.spells, byId } };
 }
 
+/** `SUE`: subida o bajada rechazada; solo se cuenta para que la UI avise. */
+export function reduceSpellUpgradeError(state: SessionState): SessionState {
+  return {
+    ...state,
+    spells: { ...state.spells, upgradeErrors: state.spells.upgradeErrors + 1 },
+  };
+}
+
 /** `SB<efecto>;<hechizo>;<valor>`: boost de hechizo; el valor 0 lo quita. */
 export function reduceSpellBoost(
   state: SessionState,

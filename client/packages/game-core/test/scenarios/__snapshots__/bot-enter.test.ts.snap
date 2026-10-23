@@ -159,6 +159,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "boosts": [],
     "byId": [],
     "shortcuts": [],
+    "upgradeErrors": 0,
   },
   "stats": null,
 }

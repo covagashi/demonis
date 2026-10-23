@@ -68,7 +68,7 @@ describe("inventory reducer", () => {
 
   it("applies several objects of one OAKO and clears the error on OM", () => {
     const base = feed(reduce, worldState(), [
-      "OAKO1~10~1~~~100;2~11~3~~~100;*3~12~2~~~101;",
+      "OAKO1~10~1~~~100;2~11~3~~~100;*O3~12~2~~~101;",
       "OAEL",
     ]);
     expect([...base.inventory.items.keys()].sort()).toEqual([1, 2, 3]);

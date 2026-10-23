@@ -84,6 +84,7 @@ function activeState(
       byId: new Map([[141, { id: 141, level: 1 }]]),
       shortcuts: new Map(),
       boosts: new Map(),
+      upgradeErrors: 0,
     },
     fight: makeFight({
       phase: "active",

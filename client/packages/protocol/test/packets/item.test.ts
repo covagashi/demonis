@@ -62,8 +62,10 @@ describe("item string", () => {
     expect(parse("ORx").kind).toBe("malformed");
   });
 
+  // AS2 `dofus/aks/DataProcessor.as:578` y `Items.as:217-259`: tras `OAK` van bloques separados
+  // por `*`, cada uno con su letra de tipo (`O` objetos separados por `;`, `G` se ignora).
   it("parses several OAKO objects and blocks", () => {
-    const add = parse("OAKO1~10~1~~~100;2~11~3~~~100;*3~12~2~~~101;");
+    const add = parse("OAKO1~10~1~~~100;2~11~3~~~100;*O3~12~2~~~101;*G5");
     expect(add).toMatchObject({ kind: "item.add", item: { guid: 1 } });
     if (add.kind !== "item.add") throw new Error("kind");
     expect(add.items.map((i) => i.guid)).toEqual([1, 2, 3]);

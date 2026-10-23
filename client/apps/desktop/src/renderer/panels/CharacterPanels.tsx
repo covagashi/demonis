@@ -161,6 +161,15 @@ function SpellsHost({
     },
     [],
   );
+  // `SUE` del servidor (subida o bajada rechazada): aviso con el mismo texto que el rechazo local.
+  const upgradeErrors = state.spells.upgradeErrors;
+  const seenErrors = useRef(upgradeErrors);
+  useEffect(() => {
+    if (upgradeErrors > seenErrors.current) {
+      say({ kind: "error", text: t("panels.spells.refused") });
+    }
+    seenErrors.current = upgradeErrors;
+  }, [upgradeErrors, say]);
   const className = useMemo(
     () => selectCharacterSheet(state, lang)?.className ?? "",
     [state, lang],

@@ -250,6 +250,8 @@ export interface SpellsState {
   shortcuts: ReadonlyMap<number, number>;
   /** Boosts de hechizo por equipo (`SB`): id de hechizo -> id de efecto -> valor. */
   boosts: ReadonlyMap<number, ReadonlyMap<number, number>>;
+  /** `SUE` recibidos en la sesión: el panel Hechizos avisa cuando sube (el paquete no trae datos). */
+  upgradeErrors: number;
 }
 /** Opciones de taller de un oficio (bits de `JO`: 1 barato, 2 gratis si falla, 4 sin recursos). */
 export interface JobOptions {

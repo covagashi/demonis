@@ -275,6 +275,7 @@ describe("sprint21", () => {
     const spell = [...bs.state.spells.byId.values()].find((s) => s.level === 1);
     if (spell === undefined) throw new Error("sin hechizos de nivel 1");
     {
+      const points = bs.state.stats?.spellPoints ?? 0;
       const mark = bs.mark();
       expect(bs.do({ type: "upgradeSpell", spellId: spell.id }).ok).toBe(true);
       expect(outLines(run, mark)).toContain(`SB${spell.id}`);
@@ -283,6 +284,11 @@ describe("sprint21", () => {
         timeoutMs: 5000,
       });
       await bs.waitForState((s) => s.spells.byId.get(spell.id)?.level === 2, {
+        timeoutMs: 3000,
+      });
+      // El servidor manda `As` tras `SUK` (`game/GameClient.java:10016-10018`): subir de nivel 1
+      // a 2 cuesta 1 punto.
+      await bs.waitForState((s) => s.stats?.spellPoints === points - 1, {
         timeoutMs: 3000,
       });
     }

@@ -37,8 +37,10 @@ describe("character reducers", () => {
     expect(s.character?.level).toBe(12);
     expect(s.spells.byId.get(141)?.level).toBe(2);
     expect(s.spells.shortcuts.get(2)).toBe(141);
-    // SUE no cambia nada.
-    expect(feed(reduce, s, ["SUE"])).toEqual(s);
+    // SUE solo cuenta el rechazo, para que el panel Hechizos avise (sprint 21 T7).
+    const refused = feed(reduce, s, ["SUE", "SUE"]);
+    expect(refused.spells.upgradeErrors).toBe(s.spells.upgradeErrors + 2);
+    expect(refused.spells.byId).toEqual(s.spells.byId);
   });
 
   it("adds and removes spell boosts with SB", () => {

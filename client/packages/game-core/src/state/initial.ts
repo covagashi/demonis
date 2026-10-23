@@ -52,7 +52,12 @@ export function createInitialState(sessionId: SessionId): SessionState {
       tool: null,
       lastError: null,
     },
-    spells: { byId: new Map(), shortcuts: new Map(), boosts: new Map() },
+    spells: {
+      byId: new Map(),
+      shortcuts: new Map(),
+      boosts: new Map(),
+      upgradeErrors: 0,
+    },
     jobs: { list: [] },
     party: null,
     chat: { lines: [], channels: "", lastSendAt: {} },

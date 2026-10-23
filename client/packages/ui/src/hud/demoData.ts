@@ -135,7 +135,12 @@ export function demoState(
       pods: { used: 2329, max: 3671 },
       shortcuts: itemBar,
     },
-    spells: { byId: spells, shortcuts: spellBar, boosts: new Map() },
+    spells: {
+      byId: spells,
+      shortcuts: spellBar,
+      boosts: new Map(),
+      upgradeErrors: 0,
+    },
   };
 }
 

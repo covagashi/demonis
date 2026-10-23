@@ -12,8 +12,8 @@ import { type ItemInstance, parseItemString } from "../items/itemString";
 
 /**
  * `OAKO<objeto>`: objeto nuevo (o pila nueva) en el inventario. El Java manda un objeto, pero el
- * AS2 acepta varios (objetos separados por `;` y bloques por `*`): `items` los trae todos y
- * `item` es el primero.
+ * AS2 acepta varios: tras `OAK` van bloques separados por `*`, cada uno con su letra de tipo (`O`
+ * objetos separados por `;`; `G` se ignora). `items` los trae todos y `item` es el primero.
  */
 export interface ItemAddPacket {
   kind: "item.add";
@@ -87,11 +87,16 @@ export type ItemPacket =
   | ItemToolPacket
   | ItemSetBonusPacket;
 
-// common/SocketManager.java:1511-1515
+// common/SocketManager.java:1511-1515; AS2 dofus/aks/DataProcessor.as:578, Items.as:217-259
 function parseAdd(line: string): ItemAddPacket {
-  const items = rest(line, "OAKO")
+  const items = rest(line, "OAK")
     .split("*")
-    .flatMap((block) => block.split(";"))
+    .flatMap((block, index) => {
+      const type = block.charAt(0);
+      if (type === "G") return [];
+      if (type !== "O") fail(`OAK: bloque ${index} de tipo desconocido`);
+      return block.slice(1).split(";");
+    })
     .filter((chunk) => chunk !== "")
     .map((chunk) => parseItemString(chunk));
   const [item] = items;
