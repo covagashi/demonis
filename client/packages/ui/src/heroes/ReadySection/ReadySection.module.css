@@ -1,0 +1,192 @@
+/*
+ * «Listo para salir» (sprint 20, T11 paso 1) y su diálogo de plan. Estados de resultado:
+ * confirmado `--c-ok` (no hay `--c-success`), ya hecho `--c-text-muted`, rechazado `--c-danger`,
+ * incierto y parcial `--c-accent-gold` (no hay `--c-warning`; es el ámbar más cercano).
+ */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+}
+
+.body > :first-child {
+  align-self: stretch;
+}
+
+.prepare {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.problem {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-1);
+}
+
+.stageHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-weight: var(--fw-bold);
+}
+
+.track {
+  height: calc(6 * var(--u));
+  overflow: hidden;
+  background: var(--c-track);
+  border-radius: var(--radius-pill);
+}
+
+.fill {
+  height: 100%;
+  background: var(--c-accent);
+  border-radius: var(--radius-pill);
+  transition: width var(--t-med) ease-out;
+}
+
+.results {
+  align-self: stretch;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+
+.caption {
+  padding-bottom: var(--space-1);
+  font-weight: var(--fw-bold);
+  text-align: left;
+}
+
+.results th {
+  padding: calc(2 * var(--u)) var(--space-1);
+  background: var(--c-wood-500);
+  color: var(--c-text-inverse);
+  font-weight: var(--fw-bold);
+  text-align: left;
+}
+
+.results td {
+  padding: calc(2 * var(--u)) var(--space-1);
+  vertical-align: top;
+}
+
+.results tbody:nth-of-type(odd) td {
+  background: var(--c-parch-300);
+}
+
+.results tbody:nth-of-type(even) td {
+  background: var(--c-parch-400);
+}
+
+.message {
+  color: var(--c-text-muted);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  fill: currentcolor;
+  stroke: var(--c-white);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.icon path {
+  fill: none;
+}
+
+[data-status="confirmed"] .status {
+  color: var(--c-ok);
+}
+
+[data-status="already"] .status {
+  color: var(--c-text-muted);
+}
+
+[data-status="refused"] .status {
+  color: var(--c-danger);
+}
+
+[data-status="uncertain"] .status,
+[data-status="partial"] .status {
+  color: var(--c-accent-gold);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--c-info);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  background: var(--c-parch-300);
+  border-radius: var(--radius-s);
+  font-size: var(--fs-xs);
+}
+
+.entry[data-problem] {
+  background: var(--c-danger-bg);
+}
+
+.entryName {
+  font-weight: var(--fw-bold);
+}

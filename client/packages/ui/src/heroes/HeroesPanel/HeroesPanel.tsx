@@ -6,6 +6,7 @@ import type {
   HeroSessionView,
   PortraitModifier,
   SessionId,
+  WorldFollowSnapshot,
 } from "@dc/game-core";
 import type { ReactElement, ReactNode } from "react";
 
@@ -15,8 +16,10 @@ import { t } from "../../i18n";
 import { ConnectionsSection } from "../ConnectionsSection";
 import { HeroCard } from "../HeroCard";
 import {
+  isFollowMember,
   isPlannedMaster,
   isSelectedForActions,
+  withFollowMember,
   withSelected,
   withToggledMaster,
 } from "../preferences";
@@ -54,6 +57,18 @@ export interface HeroesPanelProps {
   shortcutsTab?: ReactNode;
   /** «Herramientas → Equipos guardados» bajo las tarjetas (`CompositionsSection`, T9). */
   compositionsSection?: ReactNode;
+  /** Sprint 20: «Listo para salir» bajo «Conexiones y ajustes» (`ReadySection`, T11). */
+  readySection?: ReactNode;
+  /** Sprint 20: «Navegación y seguimiento» (`FollowSection`, T11). */
+  followSection?: ReactNode;
+  /**
+   * Sprint 20: seguimiento a pie en las tarjetas (`useHeroTeam().follow`, T8). Sin la prop, la
+   * tarjeta queda como en el sprint 19 («Sin seguimiento»); con `null` (aún sin orquestador) sale
+   * la casilla «Sigue» y el estado «Sin seguimiento».
+   */
+  follow?: WorldFollowSnapshot | null;
+  /** «Reanudar» de una tarjeta suspendida (`WorldFollow.resume`). */
+  onResumeFollow?: (id: SessionId) => void;
   /** Botón cerrar (el host también cierra con `Alt+H` y `Esc`). */
   onClose: () => void;
   onSetEnabled: (enabled: boolean) => void;
@@ -118,6 +133,10 @@ export function HeroesPanel({
   onTabChange,
   shortcutsTab,
   compositionsSection,
+  readySection,
+  followSection,
+  follow,
+  onResumeFollow,
   onClose,
   onSetEnabled,
   onAddAccount,
@@ -156,6 +175,8 @@ export function HeroesPanel({
         onSetLocked={onSetLocked}
         onConnectTeam={onConnectTeam}
       />
+      {readySection}
+      {followSection}
       {notices.length > 0 && (
         <section className={styles.notices} aria-label={t("heroes.notices")}>
           <ol>
@@ -182,6 +203,21 @@ export function HeroesPanel({
             portraitUrl={portraitUrl?.(session) ?? null}
             portraitModifier={portraitModifier}
             canConnect={session.primary || snapshot.enabled}
+            {...(follow === undefined
+              ? {}
+              : {
+                  follow: {
+                    status: follow?.rows.get(session.id) ?? null,
+                    member: isFollowMember(preferences, session),
+                    onMemberChange: (enabled: boolean) =>
+                      onPreferencesChange(
+                        withFollowMember(preferences, session, enabled),
+                      ),
+                    ...(onResumeFollow === undefined
+                      ? {}
+                      : { onResume: () => onResumeFollow(session.id) }),
+                  },
+                })}
             onSelect={() => onSelect(session.id)}
             onConnect={() => onConnect(session.id)}
             onDisconnect={() => onDisconnect(session.id)}

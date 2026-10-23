@@ -225,4 +225,45 @@ describe("HeroCard", () => {
     );
     expect(onDisconnect).toHaveBeenCalledTimes(1);
   });
+
+  it("HeroCard: suspended shows resume", () => {
+    const onResume = vi.fn();
+    const onMemberChange = vi.fn();
+    renderCard("h2", {
+      follow: {
+        status: {
+          kind: "suspended",
+          reason: "rejected",
+          text: "Suspendido: desplazamiento rechazado",
+        },
+        member: true,
+        onMemberChange,
+        onResume,
+      },
+    });
+    const card = screen.getByRole("article", { name: "Loot-Un" });
+    expect(
+      within(card).getByText("Suspendido: desplazamiento rechazado"),
+    ).toBeTruthy();
+    fireEvent.click(within(card).getByRole("button", { name: "Reanudar" }));
+    expect(onResume).toHaveBeenCalledTimes(1);
+    const follows = within(card).getByRole("checkbox", { name: "Sigue" });
+    expect(follows.getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(follows);
+    expect(onMemberChange).toHaveBeenCalledWith(false);
+  });
+
+  it("HeroCard: following has no resume", () => {
+    renderCard("h3", {
+      follow: {
+        status: { kind: "following", reason: null, text: "Sigue al maestro" },
+        member: false,
+        onMemberChange: vi.fn(),
+        onResume: vi.fn(),
+      },
+    });
+    const card = screen.getByRole("article", { name: "Loot-Deux" });
+    expect(within(card).getByText("Sigue al maestro")).toBeTruthy();
+    expect(within(card).queryByRole("button", { name: "Reanudar" })).toBeNull();
+  });
 });

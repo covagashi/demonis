@@ -1,0 +1,113 @@
+/*
+ * «Navegación y seguimiento» (sprint 20, T11 paso 2). Cinco botones de 72×72 con la formación
+ * dibujada sobre una rejilla de 7×7 rombos; la elegida con borde 2 en `--c-accent`.
+ */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+}
+
+.stretch {
+  align-self: stretch;
+}
+
+.formations {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.formationRow {
+  display: flex;
+  gap: calc(2 * var(--u));
+}
+
+.formation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--u));
+}
+
+.formationButton {
+  display: grid;
+  place-items: center;
+  width: calc(72 * var(--u));
+  height: calc(72 * var(--u));
+  padding: var(--space-1);
+  background: var(--c-parch-200);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+
+.formationButton:hover {
+  filter: brightness(1.06);
+}
+
+.formationButton[aria-pressed="true"] {
+  padding: calc(3 * var(--u));
+  background: var(--c-selected);
+  border: var(--bw-2) solid var(--c-accent);
+}
+
+.drawing {
+  width: 100%;
+  height: auto;
+}
+
+.cell {
+  fill: var(--c-parch-50);
+  stroke: var(--c-line);
+  stroke-width: 0.4;
+}
+
+.master {
+  fill: var(--c-wood-600);
+  stroke: var(--c-wood-600);
+  stroke-width: 0.4;
+}
+
+.dot {
+  fill: var(--c-accent);
+  stroke: var(--c-wood-600);
+  stroke-width: 0.4;
+}
+
+.formationLabel {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.formationButton[aria-pressed="true"] + .formationLabel {
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.leader {
+  margin: 0;
+  font-size: var(--fs-xs);
+}
+
+.problem {
+  margin: 0;
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+}

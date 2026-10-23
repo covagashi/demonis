@@ -73,3 +73,50 @@ export function withToggledMaster(
     master: isPlannedMaster(preferences, row) ? null : ref,
   };
 }
+
+/** La fila está en `follow.members` con `enabled` (casilla «Sigue» de la tarjeta, sprint 20). */
+export function isFollowMember(
+  preferences: HeroesPreferences,
+  row: HeroRow,
+): boolean {
+  const ref = heroRef(row);
+  return (
+    ref !== null &&
+    preferences.follow.members.some((m) => m.enabled && sameRef(m, ref))
+  );
+}
+
+/**
+ * Marca o desmarca la fila en `follow.members` (como mucho `HEROES_LIMITS.followMembers`). Un
+ * miembro que ya estaba conserva su sitio y solo cambia `enabled`.
+ */
+export function withFollowMember(
+  preferences: HeroesPreferences,
+  row: HeroRow,
+  enabled: boolean,
+): HeroesPreferences {
+  const ref = heroRef(row);
+  if (ref === null) return preferences;
+  const { members } = preferences.follow;
+  const index = members.findIndex((m) => sameRef(m, ref));
+  if (index >= 0) {
+    if (members[index]?.enabled === enabled) return preferences;
+    return {
+      ...preferences,
+      follow: {
+        ...preferences.follow,
+        members: members.map((m, i) => (i === index ? { ...m, enabled } : m)),
+      },
+    };
+  }
+  if (!enabled || members.length >= HEROES_LIMITS.followMembers) {
+    return preferences;
+  }
+  return {
+    ...preferences,
+    follow: {
+      ...preferences.follow,
+      members: [...members, { ...ref, enabled: true }],
+    },
+  };
+}

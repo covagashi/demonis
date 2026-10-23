@@ -27,3 +27,13 @@
   overflow: hidden;
   background: var(--c-parch-200);
 }
+
+/* Área del mundo (1280×650) para la cola de turnos del equipo (sprint 20, T11). */
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(1280 * var(--u));
+  height: calc(650 * var(--u));
+  pointer-events: none;
+}

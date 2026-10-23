@@ -8,28 +8,50 @@
  * tarjetas en rejilla, una por estado) y, de T9, `shortcuts` (pestaña «Atajos» con estado propio,
  * para grabar combinaciones), `account` (`AccountDialog` en edición sobre el panel) y
  * `compositions` (pestaña Equipo con «Equipos guardados» abierta y dos equipos).
+ *
+ * Sprint 20 (T11, `e2e/visual/heroes-ii.spec.ts`): `ready-empty` (sin selección: «Preparar la
+ * selección» deshabilitado con el motivo), `ready` (plan preparado al pulsar el botón),
+ * `plan-running` (etapa 2 de 5 con «Detener»), `plan-results` (resultados mixtos), `follow`
+ * («Navegación y seguimiento» abierta y Loot-Un suspendido) y `turn-queue` (pelea con tres héroes
+ * en la cola sobre el mundo).
  */
 
 import {
   DEFAULT_HEROES_CONTROLS,
+  type HeroCard as HeroCardData,
   type HeroesControls,
+  type HeroesPreferences,
   type HeroesRoster,
   type HeroSessionView,
+  type PlannerSnapshot,
+  type SessionId,
 } from "@dc/game-core";
 import {
   AccountDialog,
   CompositionsSection,
   ContextMenuProvider,
+  DEMO_FOLLOW_SNAPSHOT,
   DEMO_HERO_CARDS,
   DEMO_HEROES_DISABLED,
   DEMO_HEROES_PREFERENCES,
   DEMO_HEROES_ROSTER,
   DEMO_HEROES_SNAPSHOT,
+  DEMO_PLAN,
+  DEMO_PLANNER_IDLE,
+  DEMO_PLANNER_READY,
+  DEMO_PLANNER_RESULTS,
+  DEMO_PLANNER_RUNNING,
+  DEMO_TEAM_PREFERENCES,
+  DEMO_TEAM_SNAPSHOT,
+  DEMO_TURN_QUEUE_SNAPSHOT,
+  FollowSection,
   HeroCard,
   HeroesPanel,
   isPlannedMaster,
   isSelectedForActions,
+  ReadySection,
   ShortcutsTab,
+  TurnQueueStrip,
 } from "@dc/ui";
 import { type ReactElement, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -42,7 +64,28 @@ export type HeroesDemoVariant =
   | "cards"
   | "shortcuts"
   | "account"
-  | "compositions";
+  | "compositions"
+  | TeamDemoVariant;
+
+type TeamDemoVariant =
+  | "ready-empty"
+  | "ready"
+  | "plan-running"
+  | "plan-results"
+  | "follow"
+  | "turn-queue";
+
+const TEAM_VARIANTS: ReadonlySet<string> = new Set<TeamDemoVariant>([
+  "ready-empty",
+  "ready",
+  "plan-running",
+  "plan-results",
+  "follow",
+  "turn-queue",
+]);
+
+const isTeamVariant = (v: HeroesDemoVariant): v is TeamDemoVariant =>
+  TEAM_VARIANTS.has(v);
 
 declare global {
   interface Window {
@@ -89,7 +132,116 @@ function Demo({
       </div>
     );
   }
+  if (isTeamVariant(variant)) {
+    return <TeamDemo variant={variant} portraitUrl={portraitUrl} />;
+  }
   return <PanelDemo variant={variant} portraitUrl={portraitUrl} />;
+}
+
+/** Tarjetas del equipo en el mundo (las de `DEMO_HERO_CARDS` de h2 a h4 están en pelea). */
+const WORLD_CARDS: Readonly<Partial<Record<SessionId, HeroCardData>>> =
+  Object.fromEntries(
+    Object.entries(DEMO_HERO_CARDS).map(([id, card]) => [
+      id,
+      card === undefined ? card : { ...card, inFight: false },
+    ]),
+  );
+
+const INITIAL_PLANNER: Record<TeamDemoVariant, PlannerSnapshot> = {
+  "ready-empty": DEMO_PLANNER_IDLE,
+  ready: DEMO_PLANNER_IDLE,
+  "plan-running": DEMO_PLANNER_RUNNING,
+  "plan-results": DEMO_PLANNER_RESULTS,
+  follow: DEMO_PLANNER_IDLE,
+  "turn-queue": DEMO_PLANNER_IDLE,
+};
+
+/** Sprint 20 (T11): «Listo para salir», «Navegación y seguimiento» y la cola de turnos. */
+function TeamDemo({
+  variant,
+  portraitUrl,
+}: {
+  variant: TeamDemoVariant;
+  portraitUrl: (session: HeroSessionView) => string | null;
+}): ReactElement {
+  const [preferences, setPreferences] = useState<HeroesPreferences>(
+    variant === "ready-empty"
+      ? { ...DEMO_TEAM_PREFERENCES, selected: [] }
+      : DEMO_TEAM_PREFERENCES,
+  );
+  const [planner, setPlanner] = useState<PlannerSnapshot>(
+    INITIAL_PLANNER[variant],
+  );
+  const fight = variant === "turn-queue";
+  const snapshot = fight ? DEMO_TURN_QUEUE_SNAPSHOT : DEMO_TEAM_SNAPSHOT;
+  const readyOpen = variant !== "follow" && !fight;
+  const plan = {
+    planner,
+    now: () => 0,
+    onPlan: () => {
+      setPlanner(DEMO_PLANNER_READY);
+      return { ok: true as const, plan: DEMO_PLAN };
+    },
+    onRun: noop,
+    onCancelPlan: () => setPlanner(DEMO_PLANNER_IDLE),
+  };
+  return (
+    <>
+      {fight && (
+        <div className={styles.world} data-heroes-demo="world">
+          <TurnQueueStrip
+            snapshot={snapshot}
+            portraitUrl={portraitUrl}
+            onSelect={noop}
+          />
+        </div>
+      )}
+      <HeroesPanel
+        snapshot={snapshot}
+        cards={fight ? DEMO_HERO_CARDS : WORLD_CARDS}
+        preferences={preferences}
+        portraitModifier="Ctrl"
+        portraitUrl={portraitUrl}
+        readySection={
+          <ReadySection
+            enabled
+            defaultOpen={readyOpen}
+            sessions={snapshot.sessions}
+            preferences={preferences}
+            onPreferencesChange={setPreferences}
+            onStop={noop}
+            onClassicCommands={noop}
+            {...plan}
+          />
+        }
+        followSection={
+          <FollowSection
+            enabled
+            defaultOpen={variant === "follow"}
+            preferences={preferences}
+            onPreferencesChange={setPreferences}
+            follow={DEMO_FOLLOW_SNAPSHOT}
+            onGather={noop}
+            {...plan}
+          />
+        }
+        follow={fight ? null : DEMO_FOLLOW_SNAPSHOT}
+        onResumeFollow={noop}
+        onClose={noop}
+        onSetEnabled={noop}
+        onAddAccount={noop}
+        onSetAutoSwitch={noop}
+        onSetLocked={noop}
+        onConnectTeam={noop}
+        onSelect={noop}
+        onConnect={noop}
+        onDisconnect={noop}
+        onRemove={noop}
+        onEditAccount={noop}
+        onPreferencesChange={setPreferences}
+      />
+    </>
+  );
 }
 
 const SERVERS = [
@@ -101,7 +253,7 @@ function PanelDemo({
   variant,
   portraitUrl,
 }: {
-  variant: Exclude<HeroesDemoVariant, "cards">;
+  variant: Exclude<HeroesDemoVariant, "cards" | TeamDemoVariant>;
   portraitUrl: (session: HeroSessionView) => string | null;
 }): ReactElement {
   const [controls, setControls] = useState<HeroesControls>(
