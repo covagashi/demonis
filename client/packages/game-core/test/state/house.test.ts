@@ -2,8 +2,14 @@ import { describe, expect, it } from "vitest";
 import type { LangData } from "../../src/lang/types";
 import { reduce } from "../../src/reduce";
 import { selectHouseView } from "../../src/selectors/house";
+import type { SessionState } from "../../src/state/types";
 import { feed, worldState } from "../helpers";
 import { enterWorld } from "../movement/harness";
+
+const withSkill = (skill = 84): SessionState => {
+  const s = worldState();
+  return { ...s, world: { ...s.world, lastSkill: skill } };
+};
 
 describe("house state", () => {
   it("reduces hP, hL, hG and hSK into the map houses", () => {
@@ -43,7 +49,7 @@ describe("house state", () => {
   });
 
   it("clears houses on map change", () => {
-    const base = feed(reduce, worldState(), [
+    const base = feed(reduce, withSkill(), [
       "hP12|Dcuno;0",
       "hCK12|100",
       "KCK0|8",
@@ -75,8 +81,31 @@ describe("house state", () => {
     expect(w.session.getState().world.codePad).toBeNull();
   });
 
+  it("KCK without house or trunk skill is ignored", () => {
+    const none = feed(reduce, worldState(), ["KCK0|8"]);
+    expect(none.world.codePad).toBeNull();
+    const w = enterWorld({ mapId: 7411, ownCell: 311 });
+    w.session.do({ type: "useObject", cell: 297, skillId: 999 });
+    w.emit("KCK0|8");
+    expect(w.session.getState().world.codePad).toBeNull();
+    // Una skill de casa la abre; otra skill posterior la invalida; el cambio de mapa también.
+    w.session.do({ type: "useObject", cell: 297, skillId: 84 });
+    w.emit("KCK0|8");
+    expect(w.session.getState().world.codePad).not.toBeNull();
+    w.emit("KV");
+    w.session.do({ type: "useObject", cell: 297, skillId: 999 });
+    w.emit("KCK0|8");
+    expect(w.session.getState().world.codePad).toBeNull();
+    w.session.do({ type: "useObject", cell: 297, skillId: 84 });
+    expect(w.session.getState().world.lastSkill).toBe(84);
+    w.emit("GDM|7411|0802221745|3a045c1f");
+    expect(w.session.getState().world.lastSkill).toBeNull();
+    w.emit("KCK0|8");
+    expect(w.session.getState().world.codePad).toBeNull();
+  });
+
   it("KKE marks the pad wrong and counts it", () => {
-    const open = feed(reduce, worldState(), ["KCK0|8"]);
+    const open = feed(reduce, withSkill(), ["KCK0|8"]);
     expect(open.world.codePad).toEqual({
       mode: "enter",
       digits: 8,
@@ -101,6 +130,21 @@ describe("selectHouseView", () => {
       },
     },
   } as unknown as LangData;
+
+  it("own house is matched by the account nickname, not the character name", () => {
+    const base = worldState();
+    const state = feed(
+      reduce,
+      {
+        ...base,
+        account: base.account && { ...base.account, nickname: "Dctest1" },
+      } as SessionState,
+      ["hP12|Dctest1;0", "hP13|Dcotro;0", "hP14|Dcotro;1"],
+    );
+    expect(state.character?.name).not.toBe("Dctest1");
+    const rows = selectHouseView(state, LANG)?.houses;
+    expect(rows?.map((r) => r.own)).toEqual([true, false, false]);
+  });
 
   it("selectHouseView: name from houses lang", () => {
     const state = feed(reduce, worldState(), [

@@ -82,9 +82,11 @@ export function createHouseSystemsState(): HouseSystemsState {
   };
 }
 
-/** `"trunk"` para las skills de cofre; `"house"` para el resto (el `KCK` solo sale de casa o cofre). */
-export function codeTargetOf(skill: number | null): "house" | "trunk" {
-  return skill !== null && TRUNK_SKILLS.includes(skill) ? "trunk" : "house";
+/** `"trunk"` para las skills de cofre, `"house"` para las de casa y `null` para cualquier otra. */
+export function codeTargetOf(skill: number | null): "house" | "trunk" | null {
+  if (skill === null) return null;
+  if (TRUNK_SKILLS.includes(skill)) return "trunk";
+  return HOUSE_SKILLS.includes(skill) ? "house" : null;
 }
 
 function setWorld(
@@ -119,13 +121,19 @@ export function noteSkillSent(
 /** Cada `GDM` vacía las casas, el diálogo y el teclado: lo del mapa anterior ya no vale. */
 export function clearHousesOnNewMap(state: SessionState): SessionState {
   const w = state.world;
-  if (w.houses.size === 0 && w.houseDialog === null && w.codePad === null) {
+  if (
+    w.houses.size === 0 &&
+    w.houseDialog === null &&
+    w.codePad === null &&
+    w.lastSkill === null
+  ) {
     return state;
   }
   return setWorld(state, {
     houses: new Map(),
     houseDialog: null,
     codePad: null,
+    lastSkill: null,
   });
 }
 
@@ -203,12 +211,15 @@ function reduceCode(
       codeWrongCount: state.world.codeWrongCount + 1,
     });
   }
+  const target = codeTargetOf(state.world.lastSkill);
+  // El `KCK` solo sale tras una skill de casa o cofre; sin ella no hay teclado válido.
+  if (target === null) return state;
   return setWorld(state, {
     codePad: {
       mode: packet.mode,
       digits: packet.digits,
       wrong: false,
-      target: codeTargetOf(state.world.lastSkill),
+      target,
     },
   });
 }

@@ -122,6 +122,20 @@ describe("ZaapWindow", () => {
     expect(onTravel).toHaveBeenCalledWith(4263);
   });
 
+  it("ZaapWindow ignores a selected destination hidden by the search", () => {
+    const { onTravel } = mount(VIEW);
+    fireEvent.click(screen.getByRole("option", { name: /Castillo/u }));
+    const travel = screen.getByRole("button", { name: "Viajar" });
+    expect(travel.getAttribute("aria-disabled")).not.toBe("true");
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "pueblo" },
+    });
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    expect(travel.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(travel);
+    expect(onTravel).not.toHaveBeenCalled();
+  });
+
   it("ZaapWindow blocks the list while travelling and shows errors", () => {
     const { onTravel } = mount({
       ...VIEW,
