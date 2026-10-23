@@ -6,8 +6,8 @@
  *
  * - `cellClick` botón 0 mueve al personaje.
  * - `objectClick`: `selectObjectMenu` decide entre menú de habilidades, habilidad directa
- *   (`Mayús` o clic derecho) o un clic en la celda (`moveTo`). Puertas, cofres y cercados
- *   (`later`) se atienden en el sprint 24.
+ *   (`Mayús` o clic derecho) o un clic en la celda (`moveTo`). Puertas, cofres y cercados llevan
+ *   menú como el resto (sprint 24; el teclado de código lo abre el `KCK` posterior).
  * - `actorClick` botón 0 sobre un grupo de monstruos ataca; el resto de actores no hace nada con el
  *   izquierdo. El botón derecho abre el menú contextual del actor (sprint 16, `openActorMenu`).
  * - Tecla `A`: celdas de salida y destello.
@@ -491,8 +491,6 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       case "cell":
         // Lang sin cargar o sin skills: el objeto cuenta como una celda más.
         if (e.button === 0) deps.run({ type: "moveTo", cell });
-        return;
-      case "later":
         return;
     }
   };

@@ -266,7 +266,7 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
   escudo, y las peticiones del cliente `YPV|` (previsualización de combate), `YCF|` (fabricación desde el
   banco) y `YMP|` (precarga de mapa).
 
-- **Sprint 14 T4: criterios de skill con datos de casa y oficio.** `selectCurrentJobSkills` devuelve un conjunto vacío y las banderas `owner`, `forSale`, `locked` e `indoor` van a `false` hasta el sprint 24 (inventario con la herramienta equipada, oficios, casas y cercados). Hasta entonces las skills `J?V:-` salen deshabilitadas con `skill.disabled.job`.
+- **Sprint 14 T4: criterios de skill con datos de casa y oficio.** RESUELTO en el sprint 24 (revisión final): `selectCurrentJobSkills` sale de `state.jobs` (`JS`) y de `SK[id].j` frente a los oficios aprendidos (sin herramienta, como `DemonisJobs.TOOLLESS`); `owner`, `forSale` y `novice` salen de `world.houses` (`hP`/`hL+`, con `houses.H.d` para la puerta) y `world.park` (`Rp`); `locked` de casa y cofre sigue a `false` y decide el servidor. Puertas, cofres y cercados ya llevan menú.
 
 - **Sprint 14 T5: migrar `WorldPopupMenu` a `ContextMenu.openAt` en el sprint 24.** El menú del mundo
   (`apps/desktop/src/renderer/world/WorldPopupMenu.tsx`) es provisional con la maqueta del sprint (fondo
