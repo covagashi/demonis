@@ -257,8 +257,8 @@ async function fingerprintOf(
   ]);
 }
 
-/** `true` si el mundo actual difiere de la foto. */
-export async function worldChanged(snap: WorldSnapshot): Promise<boolean> {
+/** Huella actual del mundo de la foto. */
+async function currentFingerprint(snap: WorldSnapshot): Promise<string> {
   const set = quoted(snap.names);
   const ids = (
     await sql(`SELECT id FROM players WHERE name IN (${set}) ORDER BY id`)
@@ -269,8 +269,23 @@ export async function worldChanged(snap: WorldSnapshot): Promise<boolean> {
   const quests = await sql(
     `SELECT CONCAT('INSERT INTO \`world.entity.players.quests\` VALUES (',id,',',quest,',',finish,',',player,',',IFNULL(QUOTE(stepsValidation),'NULL'),');') FROM \`world.entity.players.quests\` WHERE player IN (${ids}) ORDER BY id`,
   );
-  const now = await fingerprintOf(set, quests, snap.maxObjectId);
-  return now !== snap.fingerprint;
+  return fingerprintOf(set, quests, snap.maxObjectId);
+}
+
+/** `true` si el mundo actual difiere de la foto. */
+export async function worldChanged(snap: WorldSnapshot): Promise<boolean> {
+  return (await currentFingerprint(snap)) !== snap.fingerprint;
+}
+
+const FINGERPRINT_PARTS = ["players", "quests", "objects", "banks", "social"];
+
+/** Partes de la huella que difieren de la foto (para el mensaje de error). */
+async function changedParts(snap: WorldSnapshot): Promise<string[]> {
+  const now = JSON.parse(await currentFingerprint(snap)) as unknown[];
+  const before = JSON.parse(snap.fingerprint) as unknown[];
+  return FINGERPRINT_PARTS.filter(
+    (_, i) => JSON.stringify(now[i]) !== JSON.stringify(before[i]),
+  );
 }
 
 const wait = (ms: number): Promise<void> =>
@@ -304,8 +319,11 @@ export async function restoreWorld(
   // El game se arranca siempre, también si el SQL falló.
   await startGame(uptimeBefore);
   if (sqlError !== null) throw sqlError;
-  if (await worldChanged(snap)) {
-    throw new Error("restoreWorld: el mundo sigue distinto tras restaurar");
+  const still = await changedParts(snap);
+  if (still.length > 0) {
+    throw new Error(
+      `restoreWorld: el mundo sigue distinto tras restaurar (${still.join(", ")})`,
+    );
   }
   const ms = Date.now() - t0;
   log(`restoreWorld: restaurado en ${(ms / 1000).toFixed(1)} s`);

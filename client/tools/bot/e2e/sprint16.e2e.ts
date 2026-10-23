@@ -397,9 +397,13 @@ describe("sprint16 chat goldens", () => {
     expect(other.do({ type: "say", channel: "^", text: "buenas" }).ok).toBe(
       true,
     );
-    expect(other.do({ type: "say", channel: "^", text: "otra vez" }).ok).toBe(
-      true,
-    );
+    // Desde el sprint 23 (T4) el antiflood local de `^` (30 s) frena el segundo mensaje antes de
+    // salir; se manda en crudo para seguir comprobando la respuesta del servidor.
+    expect(other.do({ type: "say", channel: "^", text: "otra vez" })).toEqual({
+      ok: false,
+      reason: "tooFast",
+    });
+    harness.transport.send(other.id, "BM^|otra vez|");
     const info = await other.waitForPacket("info.message", {
       since: mark,
       timeoutMs: 5_000,
