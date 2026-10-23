@@ -1502,7 +1502,8 @@ class GameClient {
 
                 // El reemplazo debe terminar la acción demandee en equipant el nouvel objeto
                 // apres avoir replace l'ancien dans l'inventaire!!.
-                {
+                // Bloque anónimo del Java (GameClient.java:9057); sin `run` sería una lambda que no se ejecuta.
+                run {
                     var obj2: GameObject? = null
                     //Se a un objeto similar
                     if (position == Constant.ITEM_POS_NO_EQUIPED && (player.getSimilarInventoryItem(`object`, `object`.getGuid()).also { obj2 = it }) != null) {
