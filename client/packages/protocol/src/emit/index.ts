@@ -22,6 +22,7 @@
 import { type BasicOut, basic } from "./basic";
 import { type ChatOut, chat } from "./chat";
 import { type DemonisOut, demonis } from "./demonis";
+import { type ExchangeOut, exchange } from "./exchange";
 import { type FightOut, fight } from "./fight";
 import { type GameOut, game } from "./game";
 import { type HeroesOut, heroes } from "./heroes";
@@ -32,6 +33,7 @@ import { type MoveOut, move } from "./move";
 export type { BasicOut } from "./basic";
 export type { ChatOut } from "./chat";
 export type { DemonisOut } from "./demonis";
+export type { ExchangeOut } from "./exchange";
 export type { FightOut } from "./fight";
 export type { CreateCharacterArgs, GameLanguage, GameOut } from "./game";
 export type { HeroesOut } from "./heroes";
@@ -49,6 +51,7 @@ export interface Out {
   readonly demonis: DemonisOut;
   readonly fight: FightOut;
   readonly heroes: HeroesOut;
+  readonly exchange: ExchangeOut;
 }
 
 export const out: Out = Object.freeze({
@@ -61,4 +64,5 @@ export const out: Out = Object.freeze({
   demonis,
   fight,
   heroes,
+  exchange,
 });

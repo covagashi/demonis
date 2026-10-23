@@ -334,7 +334,8 @@ export type Intent =
   | HeroTeamActionIntent
   | HeroQuestReplayIntent
   | TeamCommandIntent
-  | FightIntent;
+  | FightIntent
+  | ExchangeIntent;
 
 export type IntentFailure =
   | "phase"

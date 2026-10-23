@@ -3,9 +3,13 @@
  * máquina de fases del sprint 04.
  */
 
-import type { PacketOf } from "@dc/protocol";
+import { itemFromFields, type PacketOf } from "@dc/protocol";
 
-import type { CharacterState, SessionState } from "../state/types";
+import type {
+  CharacterState,
+  ItemInstance,
+  SessionState,
+} from "../state/types";
 
 function toCharacter(
   packet: PacketOf<"char.selected">,
@@ -24,6 +28,26 @@ function toCharacter(
   };
 }
 
+/** El campo 10 de `ASK` es el inventario completo (sprint 20 T4). */
+function withInventory(
+  state: SessionState,
+  packet: PacketOf<"char.selected">,
+): SessionState {
+  const items = new Map(
+    packet.items.map((wire) => {
+      let item: ItemInstance;
+      try {
+        item = itemFromFields(wire);
+      } catch {
+        // Efectos que el protocolo no sabe leer: el objeto entra igual, sin efectos.
+        item = itemFromFields({ ...wire, effects: "" });
+      }
+      return [item.guid, item] as const;
+    }),
+  );
+  return { ...state, inventory: { ...state.inventory, items } };
+}
+
 export function reduceCharacter(
   state: SessionState,
   packet: PacketOf<"char.selected">,
@@ -37,11 +61,11 @@ export function reduceCharacter(
     case "serverPick":
     case "charPick":
     case "entering":
-      return { ...state, phase: "entering", character };
+      return withInventory({ ...state, phase: "entering", character }, packet);
     // Modo una ventana: el servidor devuelve la interfaz al maestro
     // (02-game/src/fight/Fight.java:1983-2008).
     case "world":
-      return { ...state, character };
+      return withInventory({ ...state, character }, packet);
     default:
       return state;
   }
