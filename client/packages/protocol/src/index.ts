@@ -214,6 +214,17 @@ export type {
   ItemSetBonusPacket,
   ItemToolPacket,
 } from "./packets/item";
+export {
+  JOB_ENTRIES,
+  type JobLevelPacket,
+  type JobOptionsPacket,
+  type JobPacket,
+  type JobSkill,
+  type JobSkillsEntry,
+  type JobSkillsPacket,
+  type JobXpEntry,
+  type JobXpPacket,
+} from "./packets/job";
 export type {
   LoginBan,
   LoginErrorPacket,

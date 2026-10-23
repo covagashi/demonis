@@ -57,6 +57,7 @@ import {
   unequipItemIntent,
   useItemIntent,
 } from "./item";
+import { setJobOptionsIntent } from "./job";
 import {
   disconnectIntent,
   loginIntent,
@@ -135,6 +136,7 @@ export type {
   SelectServerIntent,
   SetChannelIntent,
   SetItemShortcutIntent,
+  SetJobOptionsIntent,
   ShowTriggersIntent,
   SubmitNicknameIntent,
   TeamCommandIntent,
@@ -175,6 +177,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   moveItemShortcut: true,
   removeItemShortcut: true,
   partyInvite: true,
+  setJobOptions: true,
   say: true,
   setChannel: true,
   fightPlace: true,
@@ -265,6 +268,8 @@ export function handleIntent(
       return moveItemShortcutIntent(state, intent, now);
     case "removeItemShortcut":
       return removeItemShortcutIntent(state, intent, now);
+    case "setJobOptions":
+      return setJobOptionsIntent(state, intent, now);
     case "partyInvite":
       return partyInviteIntent(state, intent, now);
     case "say":

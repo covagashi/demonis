@@ -28,6 +28,7 @@ import { type GameOut, game } from "./game";
 import { type HeroesOut, heroes } from "./heroes";
 import { type HudOut, hud } from "./hud";
 import { type ItemOut, item } from "./item";
+import { type JobOut, job } from "./job";
 import { type LoginOut, login } from "./login";
 import { type MoveOut, move } from "./move";
 
@@ -40,6 +41,7 @@ export type { CreateCharacterArgs, GameLanguage, GameOut } from "./game";
 export type { HeroesOut } from "./heroes";
 export type { HudOut } from "./hud";
 export type { ItemOut } from "./item";
+export type { JobOut } from "./job";
 export type { LoginOut } from "./login";
 export type { MoveOut } from "./move";
 
@@ -55,6 +57,7 @@ export interface Out {
   readonly heroes: HeroesOut;
   readonly exchange: ExchangeOut;
   readonly item: ItemOut;
+  readonly job: JobOut;
 }
 
 export const out: Out = Object.freeze({
@@ -69,4 +72,5 @@ export const out: Out = Object.freeze({
   heroes,
   exchange,
   item,
+  job,
 });

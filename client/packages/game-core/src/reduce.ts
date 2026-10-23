@@ -63,6 +63,12 @@ import {
   reduceItemTool,
 } from "./reducers/inventory";
 import {
+  reduceJobLevel,
+  reduceJobOptions,
+  reduceJobSkills,
+  reduceJobXp,
+} from "./reducers/jobs";
+import {
   reduceMapData,
   reduceMapDataFull,
   reduceMapLoaded,
@@ -103,8 +109,19 @@ function reducePacket(
     case "char.deleteError":
     case "char.selectError":
       return reduceAccount(state, packet);
-    case "char.selected":
-      return reduceCharacter(state, packet);
+    case "char.selected": {
+      // `JS`/`JX`/`JO` llegan justo después de `ASK` (client/Player.java:2427-2436).
+      const next = reduceCharacter(state, packet);
+      return next === state ? state : { ...next, jobs: { list: [] } };
+    }
+    case "job.skills":
+      return reduceJobSkills(state, packet);
+    case "job.xp":
+      return reduceJobXp(state, packet);
+    case "job.options":
+      return reduceJobOptions(state, packet);
+    case "job.level":
+      return reduceJobLevel(state, packet);
     case "account.restrictions":
       return reduceRestrictions(state, packet);
     case "map.data": {

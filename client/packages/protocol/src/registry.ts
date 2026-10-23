@@ -51,6 +51,7 @@ import { GAME_ENTRIES, type GamePacket } from "./packets/game";
 import { HEROES_ENTRIES, type HeroesPacket } from "./packets/heroes";
 import { HUD_ENTRIES, type HudPacket } from "./packets/hud";
 import { ITEM_ENTRIES, type ItemPacket } from "./packets/item";
+import { JOB_ENTRIES, type JobPacket } from "./packets/job";
 import { LOGIN_ENTRIES, type LoginPacket } from "./packets/login";
 import { MAP_ENTRIES, type MapPacket } from "./packets/map";
 import { MOVE_ENTRIES, type MovePacket } from "./packets/move";
@@ -90,6 +91,7 @@ export type ServerPacket =
   | ControlPacket
   | HeroesPacket
   | ItemPacket
+  | JobPacket
   | PartyPacket
   | ExchangePacket
   | UnknownPacket
@@ -139,6 +141,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...CONTROL_ENTRIES,
   ...HEROES_ENTRIES,
   ...ITEM_ENTRIES,
+  ...JOB_ENTRIES,
   ...PARTY_ENTRIES,
   ...EXCHANGE_ENTRIES,
 ]);

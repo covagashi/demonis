@@ -123,6 +123,18 @@ export interface RemoveItemShortcutIntent {
   type: "removeItemShortcut";
   position: number;
 }
+/**
+ * `JO<indiceCliente>|<bits>|<casillas>`: opciones de un oficio (sprint 21 T5). `jobId` es el id
+ * del oficio (`lang.jobs`); la intención lo traduce al índice de cliente.
+ */
+export interface SetJobOptionsIntent {
+  type: "setJobOptions";
+  jobId: number;
+  cheap: boolean;
+  freeOnFail: boolean;
+  noResource: boolean;
+  publicSlots: number;
+}
 /** `PI<nombre>`: invita a un jugador al grupo (sprint 16 T3). */
 export interface PartyInviteIntent {
   type: "partyInvite";
@@ -376,6 +388,7 @@ export type Intent =
   | MoveItemShortcutIntent
   | RemoveItemShortcutIntent
   | PartyInviteIntent
+  | SetJobOptionsIntent
   | LoginIntent
   | SubmitNicknameIntent
   | SelectServerIntent
