@@ -28,6 +28,7 @@ export {
   extractConnectName,
 } from "./chat/friendConnect";
 export { resolveInfo, splitMessage } from "./chat/inline";
+export { type ChatLinkSegment, parseChatLinks } from "./chat/links";
 export { linePrefix, selectChatLines } from "./chat/model";
 export { MAX_CHAT_LINES, MAX_PRIVATE_LINES } from "./chat/reducer";
 export {
@@ -585,6 +586,12 @@ export {
   type Session,
 } from "./session/createSession";
 export { reduceLink } from "./session/link";
+export {
+  type PlayerAction,
+  type PlayerActionId,
+  type PlayerTarget,
+  selectPlayerActions,
+} from "./social/playerActions";
 export {
   type DuelState,
   FIGHT_CAST_CLOSE_MS,
