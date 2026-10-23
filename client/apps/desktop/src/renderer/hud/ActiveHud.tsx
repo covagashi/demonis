@@ -122,6 +122,12 @@ export function ActiveHudLeft({
     (templateId: number) => itemTypeName(lang, templateId),
     [lang],
   );
+  // Una pestaña por conversación privada abierta (sprint 23, T10).
+  const privatesMap = state?.chat.privates;
+  const privateNames = useMemo(
+    () => (privatesMap === undefined ? [] : [...privatesMap.keys()]),
+    [privatesMap],
+  );
   const sessionId = state?.sessionId ?? null;
   const onPosition = useCallback(
     (x: number, y: number) => {
@@ -156,7 +162,14 @@ export function ActiveHudLeft({
           onGeneralWarned={() => setChatSettings({ generalWarned: true })}
           onSay={(request) => send({ type: "say", ...request })}
           onSetChannel={(letter, on) =>
-            void send({ type: "setChannel", letter, on })
+            void send({ type: "toggleChannel", letter, on })
+          }
+          privates={privateNames}
+          unread={state.chat.unread}
+          lastSent={state.chat.lastSendAt}
+          onReadTab={(tab) => void send({ type: "readChatTab", tab })}
+          onClosePrivate={(name) =>
+            void send({ type: "closePrivateChat", name })
           }
           onPosition={onPosition}
           onInviteToParty={(name) => void send({ type: "partyInvite", name })}

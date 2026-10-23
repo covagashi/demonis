@@ -18,6 +18,7 @@ import {
   upgradeSpellIntent,
 } from "./character";
 import {
+  closePrivateChatIntent,
   readChatTabIntent,
   sayIntent,
   setChannelIntent,
@@ -128,6 +129,7 @@ export type {
   BuyIntent,
   CastSpellIntent,
   ChallengePlayerIntent,
+  ClosePrivateChatIntent,
   CreateCharacterIntent,
   DeleteCharacterIntent,
   DestroyItemIntent,
@@ -262,6 +264,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   toggleChannel: true,
   whisper: true,
   readChatTab: true,
+  closePrivateChat: true,
   fightPlace: true,
   fightSwap: true,
   fightMoveControlled: true,
@@ -404,6 +407,8 @@ export function handleIntent(
       return whisperIntent(state, intent, now);
     case "readChatTab":
       return readChatTabIntent(state, intent, now);
+    case "closePrivateChat":
+      return closePrivateChatIntent(state, intent, now);
     case "fightPlace":
       return fightPlaceIntent(state, intent, now);
     case "fightSwap":

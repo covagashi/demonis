@@ -16,11 +16,12 @@ import {
   type OutgoingFailure,
   validateOutgoing,
 } from "../chat/rules";
-import { findPrivateKey, markChatTabRead } from "../chat/tabs";
+import { findPrivateKey, markChatTabRead, privateTab } from "../chat/tabs";
 import type { Effect } from "../session/autoReplies";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
+  ClosePrivateChatIntent,
   IntentFailure,
   IntentOutcome,
   ReadChatTabIntent,
@@ -184,6 +185,28 @@ export function readChatTabIntent(
   return {
     result: { ok: true },
     state: { ...state, chat: markChatTabRead(state.chat, intent.tab) },
+    effects: [],
+  };
+}
+
+/** Intención local, sin envío: cierra la conversación privada y descarta sus no leídos. */
+export function closePrivateChatIntent(
+  state: SessionState,
+  intent: ClosePrivateChatIntent,
+  _now: number,
+): IntentOutcome {
+  const key =
+    typeof intent.name === "string"
+      ? findPrivateKey(state.chat.privates, intent.name)
+      : undefined;
+  if (key === undefined) return refuse(state, "invalid");
+  const privates = new Map(state.chat.privates);
+  privates.delete(key);
+  const unread = new Map(state.chat.unread);
+  unread.delete(privateTab(key));
+  return {
+    result: { ok: true },
+    state: { ...state, chat: { ...state.chat, privates, unread } },
     effects: [],
   };
 }

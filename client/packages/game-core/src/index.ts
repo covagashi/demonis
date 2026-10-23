@@ -295,6 +295,7 @@ export {
   type BoostStatIntent,
   type CastSpellIntent,
   type ChallengePlayerIntent,
+  type ClosePrivateChatIntent,
   type CreateCharacterIntent,
   type DeleteCharacterIntent,
   type DestroyItemIntent,
