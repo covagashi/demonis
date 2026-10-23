@@ -4,8 +4,8 @@ HECHO
 
 Estado: **HECHO** (23-oct-2026). Hechas T1 a T11, las revisiones por tarea de T7 a T10, la conexión del menú de
 jugador con el selector de T6 y la revisión final (`s23_final`, Opus 5.5) con una ronda. Los criterios de
-aceptación pasan (con el filtro del e2e corregido, ver «Comandos»). Las cuatro capturas quedan a la espera de
-que el usuario las vea, como en los sprints anteriores.
+aceptación pasan (con el filtro del e2e corregido, ver «Comandos»). El usuario aprobó las cuatro capturas el
+23-oct-2026.
 
 **Dependencias.** 22 en `HECHO`.
 
@@ -159,7 +159,6 @@ node sprints/_decisiones.cjs . --check              # al día
 
 ## Pendiente
 
-- Que el usuario vea las cuatro capturas de grupo, amigos, gremio y chat.
 - Capturas de Windows y macOS (regla 10).
 - Serie e2e completa con la huella `objects` (backlog).
 - `parseChatLinks` sin consumidor; nombres de jugador clicables en el chat (backlog).
