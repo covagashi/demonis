@@ -927,5 +927,21 @@
   "panels.storage.aborted": "Detenido: {done} de {total} movidos",
   "panels.storage.nothing": "No hay nada que mover con este filtro",
   "panels.storage.error": "No se ha podido mover",
-  "panels.storage.errorServer": "El servidor ha rechazado la operación"
+  "panels.storage.errorServer": "El servidor ha rechazado la operación",
+  "party.title": "Grupo",
+  "party.leader": "Jefe del grupo",
+  "party.following": "Lo sigues",
+  "party.hp": "Vida",
+  "party.level": "Nivel {level}",
+  "party.elsewhere": "En otro mapa [{x},{y}]",
+  "party.menu.follow": "Seguir",
+  "party.menu.unfollow": "Dejar de seguir",
+  "party.menu.kick": "Expulsar del grupo",
+  "party.menu.whisper": "Susurrar",
+  "party.menu.locate": "Localizar",
+  "party.menu.leave": "Salir del grupo",
+  "party.invite.title": "Invitación al grupo",
+  "party.invite.text": "{name} te invita a unirte a su grupo.",
+  "party.invite.accept": "Aceptar",
+  "party.invite.refuse": "Rechazar"
 }

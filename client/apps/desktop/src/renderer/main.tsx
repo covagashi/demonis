@@ -29,6 +29,7 @@ import { InventoryPanels } from "./panels/InventoryPanels";
 import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
 import { TradeHost } from "./panels/TradeHost";
+import { PartyHost } from "./party/PartyHost";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import { loadItemPrices } from "./session/itemPrices";
 import {
@@ -121,7 +122,12 @@ async function start(): Promise<void> {
     <AppShell
       source={registry}
       services={services}
-      hudLeft={<ActiveHudLeft lang={lang} />}
+      hudLeft={
+        <>
+          <ActiveHudLeft lang={lang} />
+          <PartyHost assetsBaseUrl={assetsBaseUrl} />
+        </>
+      }
       hudBottom={<ActiveBanner lang={lang} now={sessionNow} />}
       hudFight={
         <>
