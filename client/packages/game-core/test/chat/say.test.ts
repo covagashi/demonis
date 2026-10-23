@@ -117,6 +117,21 @@ describe("say intent", () => {
     expect(other.result).toEqual({ ok: true });
   });
 
+  it("say: party channel needs a party, not just a pending invite", () => {
+    const me = worldState().character?.name ?? "";
+    const invited = chatWorld({
+      party: {
+        leaderId: null,
+        leaderName: null,
+        members: new Map(),
+        following: null,
+        invite: { from: "Jefe", to: me },
+        locations: [],
+      },
+    });
+    expect(handleIntent(invited, say("$", "hola"), 0).result.ok).toBe(false);
+  });
+
   it("say: refuses whisper to self", () => {
     const state = chatWorld();
     expect(state.character?.name).toBe("Dcuno");

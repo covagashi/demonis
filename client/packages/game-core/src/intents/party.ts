@@ -5,6 +5,7 @@
 
 import { out } from "@dc/protocol";
 
+import { reducePartyRefused } from "../reducers/party";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
@@ -82,7 +83,10 @@ export function acceptPartyIntent(
   return sendLine(state, out.hud.partyAccept());
 }
 
-/** `PR` (`game/GameClient.java:9677-9689`): rechaza la invitación pendiente. */
+/**
+ * `PR` (`game/GameClient.java:9677-9689`): rechaza la invitación pendiente. El servidor solo avisa
+ * al invitador, así que la invitación se borra aquí, como haría `PR` al llegar.
+ */
 export function refusePartyIntent(
   state: SessionState,
   _intent: RefusePartyIntent,
@@ -90,7 +94,7 @@ export function refusePartyIntent(
 ): IntentOutcome {
   if (!inWorld(state)) return refuse(state, "phase");
   if (state.party?.invite == null) return refuse(state, "notFound");
-  return sendLine(state, out.hud.partyRefuse());
+  return sendLine(reducePartyRefused(state), out.hud.partyRefuse());
 }
 
 /** `PV` (`game/GameClient.java:9691-9701`). */

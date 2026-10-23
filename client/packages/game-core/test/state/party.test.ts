@@ -144,6 +144,19 @@ describe("party intents", () => {
     });
   });
 
+  it("refuse clears local invite", () => {
+    const me = worldState().character?.name ?? "";
+    const invited = feedAll(worldState(), [`PIKJefe|${me}`]);
+    const out = handleIntent(invited, { type: "refuseParty" }, 0);
+    expect(sendLines(out.effects)).toEqual(["PR"]);
+    // El servidor no contesta al que rechaza: sin borrarla, la tarjeta se quedaría puesta.
+    expect(out.state.party).toBeNull();
+    expect(handleIntent(out.state, { type: "acceptParty" }, 0).result).toEqual({
+      ok: false,
+      reason: "notFound",
+    });
+  });
+
   it("leaves the party and locates it", () => {
     const s = partyOf(2);
     expect(

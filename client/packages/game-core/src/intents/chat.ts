@@ -81,7 +81,8 @@ function send(
     now,
     lastSent: state.chat.lastSendAt,
     level: state.character.level,
-    hasParty: state.party !== null,
+    // Una invitación pendiente crea `party` sin jefe: eso no es tener grupo.
+    hasParty: state.party !== null && state.party.leaderId !== null,
     hasGuild: hasGuild(state),
     aligned: isAligned(state),
   });
