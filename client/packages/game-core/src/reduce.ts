@@ -42,6 +42,7 @@ import {
   reduceExchangeShopResult,
   reduceExchangeStorageMove,
 } from "./reducers/exchange";
+import { reduceGuild } from "./reducers/guild";
 import {
   reduceHeroQuestTicket,
   reduceHeroTeamReply,
@@ -274,6 +275,25 @@ function reducePacket(
     case "friends.enemyRemove":
     case "friends.enemyRemoveError":
       return reduceSocial(state, packet);
+    case "guild.createOpen":
+    case "guild.createClose":
+    case "guild.createResult":
+    case "guild.stats":
+    case "guild.info":
+    case "guild.announce":
+    case "guild.members":
+    case "guild.boosts":
+    case "guild.farms":
+    case "guild.houses":
+    case "guild.collectors":
+    case "guild.collectorAttack":
+    case "guild.collectorDefense":
+    case "guild.collectorEvent":
+    case "guild.inviteResult":
+    case "guild.invited":
+    case "guild.joined":
+    case "guild.kick":
+      return reduceGuild(state, packet);
     case "exchange.request":
       return reduceExchangeRequest(state, packet);
     case "exchange.requestError":

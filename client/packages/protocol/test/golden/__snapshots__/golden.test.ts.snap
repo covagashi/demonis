@@ -16819,6 +16819,417 @@ exports[`fight/rejoin.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`guild/boosts-houses-farms.jsonl > matches snapshot 1`] = `
+[
+  {
+    "base": 100,
+    "capital": 0,
+    "collectorsMax": 0,
+    "kind": "guild.boosts",
+    "level": 1,
+    "pods": 1000,
+    "prospecting": 100,
+    "spells": [
+      {
+        "id": 451,
+        "level": 0,
+      },
+      {
+        "id": 452,
+        "level": 0,
+      },
+      {
+        "id": 453,
+        "level": 0,
+      },
+      {
+        "id": 454,
+        "level": 0,
+      },
+      {
+        "id": 455,
+        "level": 0,
+      },
+      {
+        "id": 456,
+        "level": 0,
+      },
+      {
+        "id": 457,
+        "level": 0,
+      },
+      {
+        "id": 458,
+        "level": 0,
+      },
+      {
+        "id": 459,
+        "level": 0,
+      },
+      {
+        "id": 460,
+        "level": 0,
+      },
+      {
+        "id": 461,
+        "level": 0,
+      },
+      {
+        "id": 462,
+        "level": 0,
+      },
+    ],
+    "wisdom": 100,
+  },
+  {
+    "farms": [],
+    "kind": "guild.farms",
+    "max": 0,
+  },
+  {
+    "houses": [],
+    "kind": "guild.houses",
+  },
+  {
+    "collectors": [],
+    "cost": 1010,
+    "current": 0,
+    "kind": "guild.collectors",
+    "max": 0,
+  },
+]
+`;
+
+exports[`guild/invite-join.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "guild.inviteResult",
+    "result": "notFound",
+  },
+  {
+    "kind": "guild.inviteResult",
+    "result": "notFound",
+  },
+  {
+    "fromId": 38,
+    "fromName": "Dcuno",
+    "guildName": "Pippoptest",
+    "kind": "guild.invited",
+  },
+  {
+    "kind": "guild.inviteResult",
+    "name": "Dctres",
+    "result": "sent",
+  },
+  {
+    "kind": "guild.inviteResult",
+    "result": "refused",
+  },
+  {
+    "fromId": 38,
+    "fromName": "Dcuno",
+    "guildName": "Pippoptest",
+    "kind": "guild.invited",
+  },
+  {
+    "kind": "guild.inviteResult",
+    "name": "Dcdos",
+    "result": "sent",
+  },
+  {
+    "kind": "guild.inviteResult",
+    "name": "Dcdos",
+    "result": "accepted",
+  },
+  {
+    "emblem": {
+      "background": 1,
+      "backgroundColor": 16711680,
+      "symbol": 5,
+      "symbolColor": 255,
+    },
+    "kind": "guild.stats",
+    "name": "Pippoptest",
+    "rights": 0,
+  },
+  {
+    "kind": "guild.joined",
+  },
+  {
+    "kind": "guild.inviteResult",
+    "result": "hasGuild",
+  },
+  {
+    "kind": "guild.inviteResult",
+    "result": "noRight",
+  },
+]
+`;
+
+exports[`guild/kick.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "guild.kick",
+    "result": "noRight",
+  },
+  {
+    "by": "Dcuno",
+    "kind": "guild.kick",
+    "result": "kicked",
+    "target": null,
+  },
+  {
+    "by": "Dcuno",
+    "kind": "guild.kick",
+    "result": "kicked",
+    "target": "Dcdos",
+  },
+  {
+    "by": "Dctres",
+    "kind": "guild.kick",
+    "result": "kicked",
+    "target": "Dctres",
+  },
+]
+`;
+
+exports[`guild/notes-profile.jsonl > matches snapshot 1`] = `
+[
+  {
+    "haveTenMembers": false,
+    "kind": "guild.info",
+    "level": 1,
+    "note": {
+      "author": "Dcuno",
+      "date": 1792746385906,
+      "text": "nota de prueba",
+    },
+    "xp": {
+      "cur": 0,
+      "max": 1100,
+      "min": 0,
+    },
+  },
+  {
+    "haveTenMembers": false,
+    "kind": "guild.info",
+    "level": 1,
+    "note": {
+      "author": "Dcuno",
+      "date": 1792746385906,
+      "text": "nota de prueba",
+    },
+    "xp": {
+      "cur": 0,
+      "max": 1100,
+      "min": 0,
+    },
+  },
+  {
+    "haveTenMembers": false,
+    "kind": "guild.info",
+    "level": 1,
+    "note": {
+      "author": "Dcuno",
+      "date": 1792746385906,
+      "text": "nota de prueba",
+    },
+    "xp": {
+      "cur": 0,
+      "max": 1100,
+      "min": 0,
+    },
+  },
+  {
+    "author": "Dcuno",
+    "date": 1792746386260,
+    "kind": "guild.announce",
+    "text": "anuncio de prueba",
+  },
+  {
+    "haveTenMembers": false,
+    "kind": "guild.info",
+    "level": 1,
+    "note": {
+      "author": "Dcuno",
+      "date": 1792746385906,
+      "text": "nota de prueba",
+    },
+    "xp": {
+      "cur": 0,
+      "max": 1100,
+      "min": 0,
+    },
+  },
+  {
+    "author": "Dcuno",
+    "date": 1792746386260,
+    "kind": "guild.announce",
+    "text": "anuncio de prueba",
+  },
+  {
+    "kind": "guild.members",
+    "members": [
+      {
+        "alignment": 0,
+        "gfx": 80,
+        "hoursSinceLastLogin": 0,
+        "id": 38,
+        "level": 9,
+        "name": "Dcuno",
+        "online": true,
+        "rank": 1,
+        "rights": 1,
+        "xpGave": 0,
+        "xpPercent": 0,
+      },
+      {
+        "alignment": 0,
+        "gfx": 80,
+        "hoursSinceLastLogin": 0,
+        "id": 39,
+        "level": 1,
+        "name": "Dcdos",
+        "online": true,
+        "rank": 0,
+        "rights": 0,
+        "xpGave": 0,
+        "xpPercent": 0,
+      },
+    ],
+  },
+  {
+    "emblem": {
+      "background": 1,
+      "backgroundColor": 16711680,
+      "symbol": 5,
+      "symbolColor": 255,
+    },
+    "kind": "guild.stats",
+    "name": "Pippoptest",
+    "rights": 29694,
+  },
+  {
+    "emblem": {
+      "background": 1,
+      "backgroundColor": 16711680,
+      "symbol": 5,
+      "symbolColor": 255,
+    },
+    "kind": "guild.stats",
+    "name": "Pippoptest",
+    "rights": 1,
+  },
+  {
+    "kind": "guild.members",
+    "members": [
+      {
+        "alignment": 0,
+        "gfx": 80,
+        "hoursSinceLastLogin": 0,
+        "id": 38,
+        "level": 9,
+        "name": "Dcuno",
+        "online": true,
+        "rank": 1,
+        "rights": 1,
+        "xpGave": 0,
+        "xpPercent": 0,
+      },
+      {
+        "alignment": 0,
+        "gfx": 80,
+        "hoursSinceLastLogin": 0,
+        "id": 39,
+        "level": 1,
+        "name": "Dcdos",
+        "online": true,
+        "rank": 2,
+        "rights": 29694,
+        "xpGave": 0,
+        "xpPercent": 10,
+      },
+    ],
+  },
+]
+`;
+
+exports[`guild/stats-info.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "guild.createOpen",
+  },
+  {
+    "kind": "guild.createResult",
+    "result": "nameTaken",
+  },
+  {
+    "emblem": {
+      "background": 1,
+      "backgroundColor": 16711680,
+      "symbol": 5,
+      "symbolColor": 255,
+    },
+    "kind": "guild.stats",
+    "name": "Pippoptest",
+    "rights": 1,
+  },
+  {
+    "kind": "guild.createResult",
+    "result": "ok",
+  },
+  {
+    "kind": "guild.createClose",
+  },
+  {
+    "kind": "guild.createResult",
+    "result": "hasGuild",
+  },
+  {
+    "haveTenMembers": false,
+    "kind": "guild.info",
+    "level": 1,
+    "note": {
+      "author": "",
+      "date": 0,
+      "text": "",
+    },
+    "xp": {
+      "cur": 0,
+      "max": 1100,
+      "min": 0,
+    },
+  },
+  {
+    "kind": "guild.members",
+    "members": [
+      {
+        "alignment": 0,
+        "gfx": 80,
+        "hoursSinceLastLogin": 0,
+        "id": 38,
+        "level": 9,
+        "name": "Dcuno",
+        "online": true,
+        "rank": 1,
+        "rights": 1,
+        "xpGave": 0,
+        "xpPercent": 0,
+      },
+    ],
+  },
+  {
+    "author": "",
+    "date": 0,
+    "kind": "guild.announce",
+    "text": "",
+  },
+  {
+    "kind": "guild.createClose",
+  },
+]
+`;
+
 exports[`heroes/commands.jsonl > matches snapshot 1`] = `
 [
   {

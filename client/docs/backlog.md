@@ -444,3 +444,10 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 - Conectar `isAligned` a la alineación definitiva si T1 aporta otra fuente: hoy usa `stats.alignment.id !== 0`.
 - Intención para cerrar una conversación privada (`x` de la pestaña, T10): no existe todavía; `ChatState.privates` solo crece.
+
+## Sprint 23: gremio (T5)
+
+- `guild.collectorEvent` (`gT`) se parsea pero el reducer lo ignora: T9 pide `gIT` de nuevo para refrescar recaudadores. Reducirlo si hace falta la alerta de ataque inmediata.
+- `gIF`, `gIH`, `gITM`, `gITp`, `gITP` con datos y `gJEo`, `gCEae` están parseados por el Java sin captura (ver informe de T1); contrastar si el usuario autoriza insertar datos por SQL.
+- Tras `gP` o `gJK` la lista `members` queda obsoleta (el servidor no manda `gIM-`); la UI de T9 debe pedir `gIM` otra vez.
+- Emisores `out.guild.boost`/`boostSpell`/`placeCollector` existen sin intención: añadirlos cuando T9 muestre capital o recaudadores.
