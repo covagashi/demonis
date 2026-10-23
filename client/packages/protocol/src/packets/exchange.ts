@@ -67,7 +67,10 @@ export type ExchangeDistantMove =
   | { what: "item"; op: "remove"; guid: number }
   | { what: "kamas"; kamas: number };
 
-/** `EmKO+<guid>|<cant>|<plantilla>|<efectos>|<rareza>`, `EmKO-<guid>`, `EmKG<kamas>`. */
+/**
+ * `EmKO+<guid>|<cant>|<plantilla>|<efectos>|<rareza>`, `EmKO+<guid>|<resto>|<plantilla>|<efectos>`
+ * (retirada parcial, sin rareza: `rarity` es `null`), `EmKO-<guid>`, `EmKG<kamas>`.
+ */
 export type ExchangeDistantMovePacket = {
   kind: "exchange.distantMove";
 } & ExchangeDistantMove;
@@ -250,8 +253,9 @@ function parseDistantMove(line: string): ExchangeDistantMovePacket {
       quantity: int(parts[1], "EmKO.quantity"),
     };
   }
-  if (parts.length !== 5)
-    fail(`EmKO+: se esperaban 2 o 5 campos, llegaron ${parts.length}`);
+  // 4 campos (sin rareza) al retirar parte de una oferta (PlayerExchange.java:379,394,408).
+  if (parts.length !== 4 && parts.length !== 5)
+    fail(`EmKO+: se esperaban 2, 4 o 5 campos, llegaron ${parts.length}`);
   return {
     kind: "exchange.distantMove",
     what: "item",

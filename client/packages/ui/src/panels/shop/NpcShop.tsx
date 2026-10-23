@@ -2,8 +2,10 @@
  * Tienda de PNJ (sprint 22, T7; maqueta aprobada v14 `22-tienda-pnj`, `fuente/shop/comercio.js`).
  * Pestañas «Comprar» y «Vender»; cada fila lleva icono, nombre, tipo y nivel, precio, cantidad y
  * botón. El `EL` de la tienda no trae precio: compra y venta salen de la plantilla del lang
- * (`items.I.u[id].p`); el PNJ paga `prix / 10` por unidad (`Player.java:3379`). Si no alcanzan las
- * kamas el servidor no responde nada, así que el botón se deshabilita antes de enviar.
+ * (`items.I.u[id].p`, el mismo `prix` que cobra el servidor: `template.getPrice() * qua`,
+ * `GameClient.java:3519`; el precio opcional del `EL` es `newPrice` y no se cobra en kamas); el PNJ
+ * paga `prix / 10` por unidad (`Player.java:3379`). Sin kamas suficientes el servidor responde `EBE`
+ * (`GameClient.java:3522-3523`); el botón se deshabilita antes de enviar.
  *
  * Presentacional: lee el `ExchangeState` de la sesión y solo llama a `onIntent` (`buy`, `sell`).
  */

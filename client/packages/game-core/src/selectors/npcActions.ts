@@ -12,8 +12,12 @@ import type { LangData } from "../lang/types";
 /** Acción 3 del lang `npc`: «Hablar» (`DC`). */
 export const NPC_ACTION_TALK = 3;
 
-/** Ids de acción del lang `npc` que abren la tienda: 1 = Comprar/Vender, 5 = Vender, 6 = Comprar. */
-const SHOP_ACTIONS: ReadonlySet<number> = new Set([1, 5, 6]);
+/**
+ * Acción 1 del lang `npc`: «Comprar/Vender» (tienda, `ER0|<id>`). La 5 «Vender» y la 6 «Comprar»
+ * son el mercadillo (`ER10`/`ER11`, AS2 `dofus/datacenter/NonPlayableCharacter.as:80-91`), del
+ * sprint 25: quedan sin intención.
+ */
+const NPC_ACTION_SHOP = 1;
 /** Acción 2 del lang `npc`: «Intercambiar» (trueque, `ER2|<id>`). */
 const NPC_ACTION_TRADE = 2;
 
@@ -40,7 +44,7 @@ function rec(value: unknown): Rec | null {
 
 function intentFor(id: number, actorId: number): NpcActionIntent | null {
   if (id === NPC_ACTION_TALK) return { kind: "talkTo", actorId };
-  if (SHOP_ACTIONS.has(id)) return { kind: "openNpcShop", actorId };
+  if (id === NPC_ACTION_SHOP) return { kind: "openNpcShop", actorId };
   if (id === NPC_ACTION_TRADE) return { kind: "npcTrade", actorId };
   return null;
 }

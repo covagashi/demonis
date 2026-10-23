@@ -38,6 +38,23 @@ describe("exchange intents", () => {
     ).toEqual(["EV"]);
   });
 
+  it("clears a pending request locally when leaving it", () => {
+    // Con la petición sin aceptar, `EV` solo avisa al otro: quien lo manda no recibe nada
+    // (game/GameClient.java:5946-5953), así que el estado se limpia aquí.
+    for (const erk of ["ERK40|38|1", "ERK38|40|1"]) {
+      const asked = feed(reduce, worldState(), [erk]);
+      expect(asked.exchange?.phase).toBe("requested");
+      const out = handleIntent(asked, { type: "leaveExchange" }, 0);
+      expect(lines(out.effects)).toEqual(["EV"]);
+      expect(out.state.exchange).toBeNull();
+    }
+    // Abierto, el servidor contesta `EV` a los dos: el estado espera a ese paquete.
+    const open = opened();
+    expect(
+      handleIntent(open, { type: "leaveExchange" }, 0).state.exchange,
+    ).toBe(open.exchange);
+  });
+
   it("offers a stack with a decimal guid and checks quantity and position", () => {
     const open = opened();
     const offer = (guid: number, quantity: number, s = open) =>

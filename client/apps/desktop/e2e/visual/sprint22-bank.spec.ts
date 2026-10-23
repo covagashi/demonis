@@ -28,6 +28,8 @@ const shot = {
 } as const;
 const CLOCK = 1_000_000;
 const temps: string[] = [];
+/** Última marca de tiempo del escenario que entra en la captura (antes de «2469», t 7730). */
+const REPLAY_CUT_T = 5000;
 
 test.afterEach(() => {
   for (const dir of temps.splice(0))
@@ -63,6 +65,9 @@ function bankVariant(): string {
   for (const raw of readFileSync(scenario, "utf8").split("\n")) {
     if (raw.trim() === "") continue;
     const record = JSON.parse(raw) as { t: number; dir: string; line: string };
+    // Se corta tras el primer objeto creado (t 4216, «610»): las líneas siguientes llegan con el
+    // reloj real del modo réplica y harían la captura distinta de una ejecución a otra.
+    if (record.t > REPLAY_CUT_T) break;
     out.push(raw);
     // Tras `GDD` (fin de la carga del mapa) el banco ya puede abrirse.
     if (!inserted && record.dir === "in" && record.line.startsWith("GDD")) {

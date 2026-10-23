@@ -43,6 +43,11 @@
   flex: none;
 }
 
+/* La casilla es solo decorativa (`disabled`): el icono se ve entero, como en la maqueta v14. */
+.icon > button[aria-disabled="true"] {
+  opacity: 1;
+}
+
 .name {
   display: flex;
   flex: 1;

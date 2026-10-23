@@ -88,6 +88,33 @@ describe("trade state machine", () => {
     }
   });
 
+  it("keeps the rarity when part of an offer is withdrawn", () => {
+    // `EMO-` parcial: `EMKO+<guid>|<resto>` al que retira y `EmKO+<guid>|<resto>|<plantilla>|<efectos>`
+    // al otro, los dos sin rareza (entity/exchange/PlayerExchange.java:379-409).
+    const giver = feed(reduce, hero(39, "Dcdos"), [
+      "ERK39|40|1",
+      "ECK1",
+      "EMKO+546471|3|100",
+      "EMKO+546471|2",
+    ]);
+    expect(exchangeOf(giver).local.items.get(546471)).toEqual({
+      qty: 2,
+      rarity: 100,
+    });
+    const taker = feed(reduce, hero(40, "Dctres"), [
+      "ERK39|40|1",
+      "ECK1",
+      "EmKO+546471|3|372||100",
+      "EmKO+546471|2|372|",
+    ]);
+    expect(exchangeOf(taker).distant.items.get(546471)).toEqual({
+      qty: 2,
+      templateId: 372,
+      effects: [],
+      rarity: 100,
+    });
+  });
+
   it("cancels without EVa on trade-cancel golden", () => {
     const s = feed(
       reduce,

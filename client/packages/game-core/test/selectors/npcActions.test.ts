@@ -57,10 +57,12 @@ describe("selectNpcActions", () => {
       { id: 3, label: "Hablar", intent: { kind: "talkTo", actorId: -5 } },
     ]);
     const two = selectNpcActions(actorOf(npc({ id: -6, templateId: 2 })), LANG);
-    expect(two.map((a) => [a.id, a.intent?.kind])).toEqual([
+    // 5 «Vender» y 6 «Comprar» son el mercadillo (`ER10`/`ER11`, AS2
+    // `dofus/datacenter/NonPlayableCharacter.as:88-91`), del sprint 25: sin intención.
+    expect(two.map((a) => [a.id, a.intent?.kind ?? null])).toEqual([
       [3, "talkTo"],
-      [5, "openNpcShop"],
-      [6, "openNpcShop"],
+      [5, null],
+      [6, null],
     ]);
   });
 

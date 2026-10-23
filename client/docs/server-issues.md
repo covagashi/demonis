@@ -201,3 +201,16 @@ no hacen `return` tras abrir el intercambio y el código siguiente (`if (exchang
 ejecuta ya con el intercambio puesto (Java 1.8.102 `Demonis/02-game/src/game/GameClient.java:5740-5743` (la comprobación) y `:5674-5684` (la rama 19); el
 Kotlin lo conserva igual). El intercambio queda abierto y funciona (`EMO+`, `EK`, `EVa`), así que el cliente tiene que
 ignorar un `ERE` que llegue con el intercambio ya abierto (`ECK` recibido antes). No se ha tocado `server/`.
+
+## Precio de compra a PNJ: el servidor cobra `item_template.prix`, que no coincide con el `p` del lang (sprint 22, revisión final)
+
+`EB<plantilla>|<cantidad>` cobra `template.getPrice() * qua` (`Demonis/02-game/src/game/GameClient.java:3519`, columna
+`prix` de `item_template`) y `ES` paga `prix / 10` por unidad (`client/Player.java:3379`). El `EL` de la tienda no trae ese
+precio (solo `newPrice` si es > 0, que con `money = -1` no se cobra: `object/ObjectTemplate.java:952-955`), así que el cliente,
+como el Flash, muestra el `p` de `items.I.u[id]` del lang. Comparado el 23-oct-2026 en el Docker de pruebas: de las 5765
+plantillas que venden los PNJ (`npc_template.ventes`), 1272 tienen `prix` distinto del `p` del lang (por ejemplo 492
+«Rodillo de panadero»: lang 10, servidor 100; 1575 «Gremialogema»: lang 1000, servidor 1; 8558 «Sombrero del Cunejo»: lang
+1200, servidor 12000). Consecuencia: en esas plantillas la tienda enseña un precio que no es el cobrado y el botón «Comprar»
+se habilita o deshabilita con ese precio (el servidor contesta `EBE` si faltan kamas). Arreglo posible en el servidor o en los
+datos: igualar `prix` al lang, o que el cliente lea `prix` de los datos del servidor en el pipeline. Pendiente de decisión del
+usuario. No se ha tocado `server/`.

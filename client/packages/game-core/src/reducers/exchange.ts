@@ -172,7 +172,9 @@ export function reduceExchangeLocalMove(
   } else {
     const items = new Map(side.items);
     if (packet.op === "add") {
-      items.set(packet.guid, { qty: packet.quantity, rarity: packet.rarity });
+      // Sin rareza en el paquete: se conserva la anterior (trampas del sprint 22).
+      const rarity = packet.rarity ?? items.get(packet.guid)?.rarity ?? null;
+      items.set(packet.guid, { qty: packet.quantity, rarity });
     } else if (packet.op === "qty") {
       const old = items.get(packet.guid);
       if (old !== undefined) {
@@ -206,7 +208,8 @@ export function reduceExchangeDistantMove(
         qty: packet.quantity,
         templateId: packet.templateId,
         effects: packet.effects,
-        rarity: packet.rarity,
+        // Retirada parcial (`EmKO+` de 4 campos): sin rareza, se conserva la anterior.
+        rarity: packet.rarity ?? items.get(packet.guid)?.rarity ?? null,
       });
     } else if (packet.op === "qty") {
       const old = items.get(packet.guid);

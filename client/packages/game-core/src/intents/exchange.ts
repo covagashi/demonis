@@ -132,8 +132,15 @@ export function leaveExchangeIntent(
   if (state.phase !== "world" || state.character === null) {
     return refuse(state, "phase");
   }
-  if (state.exchange === null) return refuse(state, "invalid");
-  return send(state, out.exchange.leave());
+  const exchange = state.exchange;
+  if (exchange === null) return refuse(state, "invalid");
+  const outcome = send(state, out.exchange.leave());
+  // Petición aún sin aceptar: el servidor manda `EV` solo al otro y a quien la deja no le contesta
+  // nada (game/GameClient.java:5946-5953), así que se limpia aquí.
+  if (exchange.phase === "requested" && exchange.result === undefined) {
+    return { ...outcome, state: { ...state, exchange: null } };
+  }
+  return outcome;
 }
 
 function openExchange(state: SessionState, types: readonly number[]) {
@@ -184,7 +191,8 @@ export function buyIntent(
   if (exchange === null) return refuse(state, "invalid");
   if (!positive(intent.quantity)) return refuse(state, "invalid");
   // Solo se compra lo que el catálogo ofrece. El precio no se conoce aquí (sale de la plantilla
-  // del lang): si no alcanzan las kamas el servidor no responde nada.
+  // del lang): si no alcanzan las kamas el servidor responde `EBE` (GameClient.java:3522-3523);
+  // más de 100000 unidades no tienen respuesta (:3466).
   if (!exchange.shop?.some((e) => e.templateId === intent.templateId)) {
     return refuse(state, "notFound");
   }

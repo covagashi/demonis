@@ -68,6 +68,21 @@ describe("exchange packets", () => {
     expect(parse("EmKG9")).toMatchObject({ what: "kamas", kamas: 9 });
   });
 
+  it("parses a partial withdrawal seen by the other side", () => {
+    // `EMO-` parcial: el otro recibe `EmKO+<guid>|<resto>|<plantilla>|<efectos>`, sin rareza
+    // (entity/exchange/PlayerExchange.java:379,394,408).
+    expect(parse("EmKO+546471|2|372|")).toEqual({
+      kind: "exchange.distantMove",
+      what: "item",
+      op: "add",
+      guid: 546471,
+      quantity: 2,
+      templateId: 372,
+      effects: [],
+      rarity: null,
+    });
+  });
+
   it("parses ready and leave", () => {
     expect(parse("EK139")).toEqual({
       kind: "exchange.ready",
