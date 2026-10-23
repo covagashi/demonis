@@ -27,6 +27,7 @@ import { CharacterPanels } from "./panels/CharacterPanels";
 import { DialogHost } from "./panels/DialogHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
 import { ShopHost } from "./panels/ShopHost";
+import { TradeHost } from "./panels/TradeHost";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import {
   ACTOR_LANG_FAMILIES,
@@ -138,6 +139,7 @@ async function start(): Promise<void> {
           <InventoryPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <DialogHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <ShopHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <TradeHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }

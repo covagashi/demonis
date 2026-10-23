@@ -214,6 +214,8 @@ export type { JobOptionsValue, JobsPanelProps } from "./panels/jobs";
 export { JobsPanel } from "./panels/jobs";
 export type { NpcShopProps } from "./panels/shop";
 export { NpcShop } from "./panels/shop";
+export type { TradePanelProps } from "./panels/trade";
+export { TradePanel } from "./panels/trade";
 export {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,

@@ -51,12 +51,14 @@ describe("buildActorMenu", () => {
       intent: { type: "partyInvite", name: "Pj5" },
     });
     expect(invite?.disabledReason).toBeUndefined();
-    expect(exchange?.disabledReason).toBe("Disponible en el sprint 22");
+    expect(exchange).toMatchObject({
+      label: "Intercambiar",
+      intent: { type: "requestTrade", playerId: 5 },
+    });
+    expect(exchange?.disabledReason).toBeUndefined();
     expect(challenge?.disabledReason).toBeUndefined();
     expect(sheet?.disabledReason).toBe("Disponible en el sprint 23");
-    for (const m of [exchange, sheet]) {
-      expect(m?.intent).toBeUndefined();
-    }
+    expect(sheet?.intent).toBeUndefined();
   });
 
   it("ActorMenu: challenge enabled", () => {
