@@ -7,6 +7,7 @@ export {
   type ChatOut,
   type CreateCharacterArgs,
   type DemonisOut,
+  type DialogOut,
   type FightOut,
   type GameLanguage,
   type GameOut,
@@ -123,6 +124,12 @@ export type {
   SpellLaunchedCooldownPacket,
   SpellOptionPacket,
 } from "./packets/control";
+export type {
+  DialogCreatePacket,
+  DialogLeavePacket,
+  DialogPacket,
+  DialogQuestionPacket,
+} from "./packets/dialog";
 export type {
   ExchangeCreatePacket,
   ExchangeDistantMove,

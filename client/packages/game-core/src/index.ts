@@ -233,6 +233,7 @@ export {
   type AcceptChallengeIntent,
   type AcceptTradeIntent,
   type AdminCommandIntent,
+  type AnswerIntent,
   type AttackGroupIntent,
   AVAILABLE_INTENTS,
   type BoostStatIntent,
@@ -241,6 +242,7 @@ export {
   type CreateCharacterIntent,
   type DeleteCharacterIntent,
   type DestroyItemIntent,
+  type DialogIntent,
   type DisconnectIntent,
   type DowngradeSpellIntent,
   type DropItemIntent,
@@ -266,6 +268,7 @@ export {
   type IntentResult,
   type ItemIntent,
   type KickFromFightIntent,
+  type LeaveDialogIntent,
   type LeaveExchangeIntent,
   type LeaveFightIntent,
   type LoginIntent,
@@ -290,6 +293,7 @@ export {
   type SetJobOptionsIntent,
   type ShowTriggersIntent,
   type SubmitNicknameIntent,
+  type TalkToIntent,
   type TeamCommandIntent,
   type ToggleReadyIntent,
   type UnequipItemIntent,
@@ -380,6 +384,7 @@ export {
   selectSpellBook,
   selectSpellDetail,
 } from "./selectors/character";
+export { type DialogView, selectDialogView } from "./selectors/dialog";
 export {
   selectEnemyCells,
   selectFight,

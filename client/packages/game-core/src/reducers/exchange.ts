@@ -79,8 +79,10 @@ export function reduceExchangeCreate(
   packet: PacketOf<"exchange.create">,
 ): SessionState {
   const base = state.exchange ?? emptyExchange(packet.type);
+  // El banco o la tienda sustituyen al diálogo que los abrió (sprint 22 T2).
   return {
     ...state,
+    dialog: null,
     exchange: { ...base, type: packet.type, phase: "open" },
   };
 }
