@@ -64,3 +64,18 @@ Generado por `oracle-proxy index`. Origen de cada captura: T5 del sprint 01.
 | `exchange/request-error.jsonl` | `DC` `DCK` `DQ` `DV` `ER` `EREE` `EREO` |
 | `exchange/trade-cancel.jsonl` | `EA` `ECK` `EK` `EMKO` `EMO` `ER` `ERK` `EV` `EmKO` |
 | `exchange/trade-full.jsonl` | `As` `EA` `ECK` `EK` `EMG` `EMKG` `EMKO` `EMO` `ER` `ERK` `EVa` `EmKG` `EmKO` `OAKO` `OR` `Ow` `ZPR` |
+| `chat/antiflood.jsonl` | `BM` `BN` `Im` `M` `cMK` `cs` |
+| `friends/add-list-remove.jsonl` | `BN` `FA` `FADcdos` `FADcuno` `FAEa` `FAEf` `FAKDctest` `FANoExisteNadie` `FD` `FDDcdos` `FDEf` `FDK` `FL` `FO` |
+| `friends/enemy.jsonl` | `FDEf` `iA` `iADcdos` `iAEA` `iAKdctest` `iD` `iDDcdos` `iDK` `iL` |
+| `friends/online-notice.jsonl` | `BN` `EW` `FADctres` `FADcuno` `FAKDctest` `FO` `GM` `cs` |
+| `guild/boosts-houses-farms.jsonl` | `gBp` `gIB` `gIF` `gIH` `gIT` `gITM` |
+| `guild/invite-join.jsonl` | `gJE` `gJEa` `gJEc` `gJEd` `gJEu` `gJK` `gJKaDcdos` `gJKj` `gJRDcdos` `gJRDctres` `gJRDcuno` `gJRNoExisteNadie` `gJr` `gSPippoptest` |
+| `guild/kick.jsonl` | `gKDcdos` `gKDctres` `gKDcuno` `gKEd` `gKKDctres` `gKKDcuno` `gKNoExisteNadie` |
+| `guild/notes-profile.jsonl` | `gEIanuncio` `gENnota` `gIG` `gII` `gIM` `gP` `gSPippoptest` |
+| `guild/stats-info.jsonl` | `gC` `gCEa` `gCEan` `gCK` `gIG` `gII` `gIM` `gSPippoptest` `gV` `gn` |
+| `party/follow.jsonl` | `IC` `Im` `PF` `PG` |
+| `party/invite-accept.jsonl` | `PA` `PCKDcuno` `PIDcdos` `PIDctres` `PIKDcuno` `PL` `PM` `PR` |
+| `party/invite-errors.jsonl` | `PIDcdos` `PIDcocho` `PIDctres` `PIDcuno` `PIEaDcdos` `PIEaDctres` `PIEnDcocho` `PIEnDcuno` `PIEnNoExisteNadie` `PINoExisteNadie` |
+| `party/invite-8members.jsonl` | `PIDcocho` `PIEaDcocho` `PIEnNoExisteNadie` `PINoExisteNadie` |
+| `party/kick-leave.jsonl` | `IH` `PM` `PV` |
+| `party/where.jsonl` | `IH` `PW` |

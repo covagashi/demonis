@@ -1,0 +1,19 @@
+{"t":0,"dir":"out","s":"h2","ch":"game","line":"BM*|rafaga 0|"}
+{"t":0,"dir":"out","s":"h2","ch":"game","line":"BM*|rafaga 1|"}
+{"t":1,"dir":"out","s":"h2","ch":"game","line":"BM*|rafaga 2|"}
+{"t":1,"dir":"out","s":"h2","ch":"game","line":"BM*|rafaga 3|"}
+{"t":265,"dir":"in","s":"h1","ch":"game","line":"cMK|39|Dcdos|rafaga 0"}
+{"t":279,"dir":"in","s":"h2","ch":"game","line":"cMK|39|Dcdos|rafaga 0"}
+{"t":314,"dir":"in","s":"h2","ch":"game","line":"M10"}
+{"t":318,"dir":"in","s":"h2","ch":"game","line":"M10"}
+{"t":318,"dir":"in","s":"h2","ch":"game","line":"M10"}
+{"t":906,"dir":"out","s":"h2","ch":"game","line":"BM:|vendo algo|"}
+{"t":956,"dir":"in","s":"h2","ch":"game","line":"cs<font color='#B9121B'>Este canal solo es accesible a partir del nivel <b>6</b>.</font>"}
+{"t":956,"dir":"in","s":"h2","ch":"game","line":"BN"}
+{"t":1308,"dir":"out","s":"h2","ch":"game","line":"BM:|vendo algo mas|"}
+{"t":1341,"dir":"in","s":"h2","ch":"game","line":"Im0115;50"}
+{"t":1911,"dir":"out","s":"h2","ch":"game","line":"BM^|incarnam uno|"}
+{"t":2110,"dir":"in","s":"h1","ch":"game","line":"cMK^|39|Dcdos|incarnam uno|"}
+{"t":2110,"dir":"in","s":"h2","ch":"game","line":"cMK^|39|Dcdos|incarnam uno|"}
+{"t":2312,"dir":"out","s":"h2","ch":"game","line":"BM^|incarnam dos|"}
+{"t":2409,"dir":"in","s":"h2","ch":"game","line":"Im0115;30"}

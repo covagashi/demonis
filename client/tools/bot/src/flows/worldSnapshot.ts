@@ -123,11 +123,13 @@ export async function snapshotWorld(
     await sql("SELECT MAX(id) FROM `world.entity.objects`"),
   );
   const banks = await bankRows(set);
+  const social = await socialRows(set);
   const restoreSql = [
     ...players.split("\n").filter((l) => l !== ""),
     `DELETE FROM \`world.entity.players.quests\` WHERE player IN (${idList});`,
     ...quests.split("\n").filter((l) => l !== ""),
     ...banks.split("\n").filter((l) => l !== ""),
+    ...social.restore,
     `DELETE FROM \`world.entity.objects\` WHERE id > ${maxObjectId};`,
   ];
   return {
@@ -143,6 +145,70 @@ async function bankRows(set: string): Promise<string> {
   return sql(
     `SELECT CONCAT('REPLACE INTO demonis_game.banks (id,kamas,items) VALUES (',id,',',kamas,',',QUOTE(items),');') FROM demonis_game.banks WHERE id IN (SELECT account FROM players WHERE name IN (${set})) ORDER BY id`,
   );
+}
+
+/**
+ * Estado social (sprint 23): amigos y enemigos (columnas de `accounts`), gremios
+ * (`world.entity.guilds`) y miembros (`demonis_game.guild_members`). Los gremios y miembros se
+ * guardan enteros (tablas pequeñas); `restore` los deja como estaban, `print` es la huella.
+ */
+async function socialRows(
+  set: string,
+): Promise<{ restore: string[]; print: string }> {
+  const accounts = await sql(
+    `SELECT CONCAT('UPDATE accounts SET friends=',QUOTE(friends),',enemy=',QUOTE(enemy),' WHERE guid=',guid,';') FROM accounts WHERE guid IN (SELECT account FROM players WHERE name IN (${set})) ORDER BY guid`,
+  );
+  const gcols = [
+    "id",
+    "name",
+    "emblem",
+    "lvl",
+    "xp",
+    "capital",
+    "maxCollectors",
+    "spells",
+    "stats",
+    "date",
+    "announce",
+    "announceDate",
+    "announceAuthor",
+    "note",
+    "noteDate",
+    "noteAuthor",
+  ];
+  const guilds = await sql(
+    `SELECT CONCAT('REPLACE INTO \`world.entity.guilds\` (${gcols.map((c) => `\`${c}\``).join(",")}) VALUES (',${gcols.map((c) => `IFNULL(QUOTE(\`${c}\`),'NULL')`).join(",',',")},');') FROM \`world.entity.guilds\` ORDER BY id`,
+  );
+  const guildIds = (
+    await sql("SELECT IFNULL(GROUP_CONCAT(id),'0') FROM `world.entity.guilds`")
+  ).trim();
+  const mcols = [
+    "guid",
+    "guild",
+    "name",
+    "level",
+    "gfxid",
+    "rank",
+    "xpdone",
+    "pxp",
+    "rights",
+    "align",
+    "lastConnection",
+  ];
+  const members = await sql(
+    `SELECT CONCAT('INSERT INTO demonis_game.guild_members VALUES (',${mcols.map((c) => `IFNULL(QUOTE(\`${c}\`),'NULL')`).join(",',',")},');') FROM demonis_game.guild_members ORDER BY guid`,
+  );
+  const lines = (x: string): string[] => x.split("\n").filter((l) => l !== "");
+  return {
+    restore: [
+      ...lines(accounts),
+      `DELETE FROM \`world.entity.guilds\` WHERE id NOT IN (${guildIds});`,
+      ...lines(guilds),
+      "DELETE FROM demonis_game.guild_members;",
+      ...lines(members),
+    ],
+    print: JSON.stringify([accounts, guilds, members]),
+  };
 }
 
 /**
@@ -182,7 +248,13 @@ async function fingerprintOf(
   const extra = await sql(
     `SELECT COUNT(*) FROM \`world.entity.objects\` WHERE id > ${maxObjectId}`,
   );
-  return JSON.stringify([rows, quests, extra, await bankRows(set)]);
+  return JSON.stringify([
+    rows,
+    quests,
+    extra,
+    await bankRows(set),
+    (await socialRows(set)).print,
+  ]);
 }
 
 /** `true` si el mundo actual difiere de la foto. */

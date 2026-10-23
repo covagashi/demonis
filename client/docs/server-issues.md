@@ -216,3 +216,14 @@ plantillas que venden los PNJ (`npc_template.ventes`), 1272 tienen `prix` distin
 se habilita o deshabilita con ese precio (el servidor contesta `EBE` si faltan kamas). Arreglo posible en el servidor o en los
 datos: igualar `prix` al lang, o que el cliente lea `prix` de los datos del servidor en el pipeline. Decidido: el cliente lee `prix`.
 No se ha tocado `server/`.
+
+## `Im0143` (amigo conectado) nunca llega: `Account.sendOnline` busca jugadores con ids de cuenta (sprint 23, T1)
+
+`Account.sendOnline` recorre `this.friends`, que guarda **ids de cuenta** (`parseFriendListToDB`; `addFriend(int id)` recibe
+`Account.getId()`), pero resuelve cada uno con `World.world.getPlayer(id)`, que busca por **id de personaje**
+(`Demonis/02-game/src/client/Account.java:401-407`; el Kotlin lo conserva en `server/game/src/client/Account.kt:315-320`). El
+aviso solo sale si el id de cuenta del amigo coincide por casualidad con el id de un personaje conectado que cumpla el resto de
+condiciones. Comprobado el 23-oct-2026 con dos cuentas amigas en los dos sentidos y `FO+` activo (Dcdos cuenta 17, Dctres cuenta
+18; los personajes son 39 y 40): al reconectar Dctres, Dcdos no recibe `Im0143` (`fixtures/golden/friends/online-notice.jsonl`).
+El formato del aviso solo se conoce del Java (`SocketManager.java:1963-1969`): el cliente lo implementa igual, pero no se puede
+probar contra el servidor local. No se ha tocado `server/`.
