@@ -641,6 +641,7 @@ export type GuildIntent =
   | CloseGuildCreateIntent;
 
 export type Intent =
+  | MountIntent
   | ZaapIntent
   | GuildIntent
   | FriendsIntent
@@ -729,6 +730,72 @@ export type HouseIntent =
   | CloseHouseDialogIntent
   | LeaveHouseIntent;
 
+/** `Rr`: montar o desmontar (sprint 24 T4). */
+export interface ToggleRideIntent {
+  type: "toggleRide";
+}
+/** `Rx<porcentaje>`: XP donada a la montura, 0 a 90. */
+export interface SetMountXpShareIntent {
+  type: "setMountXpShare";
+  percent: number;
+}
+/** `Rn<nombre>`: de 1 a 20 caracteres, sin `|` ni `:`. */
+export interface RenameMountIntent {
+  type: "renameMount";
+  name: string;
+}
+/** `Rc`: castrar la montura equipada. */
+export interface CastrateMountIntent {
+  type: "castrateMount";
+}
+/** `Rf`: liberar la montura equipada. */
+export interface FreeMountIntent {
+  type: "freeMount";
+}
+/** `Rd<id>|<tiempo>` (propias) o `Rp<id>` (cercado): pide la descripción de una montura conocida. */
+export interface DescribeMountIntent {
+  type: "describeMount";
+  id: number;
+  time?: number;
+}
+/** `Er<c><id>`: `id` es el guid del certificado en `fromCertificate` y el id de la montura en el resto. */
+export interface MoveStableMountIntent {
+  type: "moveStableMount";
+  move: "fromCertificate" | "toCertificate" | "equip" | "unequip";
+  id: number;
+}
+/** `Efp<id>` / `Efg<id>`. */
+export interface MoveParkMountIntent {
+  type: "moveParkMount";
+  move: "toPark" | "toStable";
+  id: number;
+}
+/** `Rb`: compra el cercado del diálogo. */
+export interface BuyParkIntent {
+  type: "buyPark";
+}
+/** `Rs<precio>`: vende el cercado del diálogo (1 a 2 000 000 000). */
+export interface SellParkIntent {
+  type: "sellPark";
+  price: number;
+}
+/** `Rv`: cierra el diálogo de compra o venta de cercado. */
+export interface CloseParkDialogIntent {
+  type: "closeParkDialog";
+}
+export type MountIntent =
+  | ToggleRideIntent
+  | SetMountXpShareIntent
+  | RenameMountIntent
+  | CastrateMountIntent
+  | FreeMountIntent
+  | DescribeMountIntent
+  | MoveStableMountIntent
+  | MoveParkMountIntent
+  | BuyParkIntent
+  | SellParkIntent
+  | CloseParkDialogIntent;
+
 export type IntentFailure =
   | "phase"
   | "invalid"
@@ -766,6 +833,9 @@ export type IntentFailure =
   | "tooSoonAfterReady"
   | "sameMap"
   | "noDuel"
+  // Sprint 24 (montura)
+  | "noMount"
+  | "notMountable"
   // Sprint 24 (zaap)
   | "kamas"
   | "current"

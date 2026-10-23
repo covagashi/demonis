@@ -5,12 +5,20 @@
  */
 
 import { createHouseSystemsState, type HouseSystemsState } from "./house";
+import { createMountState, type MountState, type ParkState } from "./mount";
 import type { ZaapState } from "./zaap";
 
 export interface WorldSystemsState extends HouseSystemsState {
   zaap: ZaapState;
+  mount: MountState;
+  park: ParkState;
 }
 
 export function createWorldSystemsState(): WorldSystemsState {
-  return { ...createHouseSystemsState(), zaap: null };
+  return {
+    ...createHouseSystemsState(),
+    zaap: null,
+    mount: createMountState(),
+    park: null,
+  };
 }

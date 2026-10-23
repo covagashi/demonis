@@ -1,6 +1,6 @@
 import type { ParseContext } from "../context";
 import type { FamilyEntry } from "../entry";
-import { fail, int, rest } from "../fields";
+import { fail, int, rest, splitExact } from "../fields";
 import {
   type ItemEffect,
   type ItemInstance,
@@ -8,6 +8,7 @@ import {
   parseItemEffects,
   parseItemString,
 } from "../items/itemString";
+import { type Mount, parseMountList } from "./mount";
 
 /**
  * Familia `exchange` (sprint 20 T4, nombres del sprint 22): intercambio entre jugadores. Fuentes
@@ -33,6 +34,11 @@ export interface ExchangeCreatePacket {
   kind: "exchange.create";
   type: number;
   data: string | null;
+  /**
+   * Solo en `ECK16|<establo>~<cercado>` (sprint 24 T4; `client/Player.java:4825-4862`): las
+   * monturas ya parseadas. En el resto de tipos la propiedad no existe.
+   */
+  mounts?: { stable: Mount[]; paddock: Mount[] };
 }
 
 /** Movimiento de un objeto o de kamas; `qty` = solo cambia la cantidad de la pila. */
@@ -176,11 +182,21 @@ function parseCreate(line: string): ExchangeCreatePacket {
   const body = rest(line, "ECK");
   const sep = body.indexOf("|");
   const typeText = sep < 0 ? body : body.slice(0, sep);
-  return {
-    kind: "exchange.create",
-    type: int(typeText, "ECK.type"),
-    data: sep < 0 ? null : body.slice(sep + 1),
-  };
+  const type = int(typeText, "ECK.type");
+  const data = sep < 0 ? null : body.slice(sep + 1);
+  if (type === 16 && data !== null) {
+    const [stable, paddock] = splitExact(data, "~", 2, "ECK16");
+    return {
+      kind: "exchange.create",
+      type,
+      data,
+      mounts: {
+        stable: parseMountList(stable),
+        paddock: parseMountList(paddock),
+      },
+    };
+  }
+  return { kind: "exchange.create", type, data };
 }
 
 function moveBody(

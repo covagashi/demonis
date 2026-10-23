@@ -192,6 +192,13 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "houseDialog": null,
     "houses": [],
     "lastSkill": null,
+    "mount": {
+      "equipped": null,
+      "lastDescription": null,
+      "riding": false,
+      "xpShare": 0,
+    },
+    "park": null,
     "zaap": null,
   },
 }
