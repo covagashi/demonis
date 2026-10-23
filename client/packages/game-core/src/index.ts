@@ -650,6 +650,18 @@ export {
   type WorldModelOptions,
 } from "./selectors/worldFight";
 export {
+  selectWorldMap,
+  selectWorldMapView,
+  type WorldMapCell,
+  type WorldMapData,
+  type WorldMapMarker,
+  type WorldMapPlayer,
+  type WorldMapView,
+  type WorldMapZone,
+  worldMapCellAt,
+  worldMapKey,
+} from "./selectors/worldMap";
+export {
   selectZaapView,
   type ZaapRow,
   type ZaapView,

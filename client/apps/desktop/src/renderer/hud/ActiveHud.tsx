@@ -289,6 +289,7 @@ export function ActiveBanner({
           "spells",
           "inventory",
           "jobs",
+          "worldMap",
           "friends",
           "guild",
         ],

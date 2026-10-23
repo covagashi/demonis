@@ -35,6 +35,7 @@ import { ParkHost } from "./panels/ParkHost";
 import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
 import { TradeHost } from "./panels/TradeHost";
+import { WorldMapHost } from "./panels/WorldMapHost";
 import { ZaapHost } from "./panels/ZaapHost";
 import { PartyHost } from "./party/PartyHost";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
@@ -170,6 +171,7 @@ async function start(): Promise<void> {
           <GuildHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <ZaapHost lang={lang} />
+          <WorldMapHost lang={lang} />
           <MountHost lang={lang} />
           <ParkHost lang={lang} />
           <CraftHost lang={lang} assetsBaseUrl={assetsBaseUrl} />

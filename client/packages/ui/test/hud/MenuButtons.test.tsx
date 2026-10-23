@@ -60,7 +60,6 @@ describe("MenuButtons", () => {
       ["Inventario", "I", 21],
       ["Oficios", "J", 21],
       ["Misiones", "Q", 29],
-      ["Mapa del mundo", "M", 24],
       ["Amigos", "F", 23],
       ["Gremio", "G", 23],
       ["Opciones", "O", 30],
@@ -87,6 +86,17 @@ describe("MenuButtons", () => {
     expect(character.getAttribute("aria-disabled")).toBeNull();
     fireEvent.click(character);
     expect(onOpenPanel).toHaveBeenCalledWith("character");
+  });
+
+  it("MenuButtons: world map button opens when available", () => {
+    const onOpenPanel = vi.fn();
+    render(
+      <MenuButtons availablePanels={["worldMap"]} onOpenPanel={onOpenPanel} />,
+    );
+    const button = screen.getByRole("button", { name: "Mapa del mundo" });
+    expect(button.getAttribute("aria-disabled")).toBeNull();
+    fireEvent.click(button);
+    expect(onOpenPanel).toHaveBeenCalledWith("worldMap");
   });
 
   it("MenuButtons: heroes button toggles the panel", () => {
