@@ -103,6 +103,10 @@ resistencia neutra y tierra de la ficha (fuego, agua y aire reutilizan `--c-hp-r
 `--c-ok`); `--c-light-20` (borde de los botones de opciones y del reloj) y `--c-wood-950-70` (fondo de
 la línea de turnos), los dos de la maqueta v10.
 
+Sprint 21 (T7, paneles Características y Hechizos, maqueta v9) añade `--c-stat-str`, `--c-stat-vit`,
+`--c-stat-wis`, `--c-stat-cha`, `--c-stat-agi` y `--c-stat-int` (puntos de color de las seis
+características), `--c-ok-text` (`#3E7B27`, bonus del equipo en verde) y `--c-ap` (`#0066FF`, icono de PA).
+
 ### Medidas, tipografía, capas y tiempos
 
 | Grupo | Tokens | Valores (unidades lógicas) |

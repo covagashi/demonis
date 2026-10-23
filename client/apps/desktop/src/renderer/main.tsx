@@ -23,9 +23,11 @@ import { hydrateChatSettings } from "./hud/chatSettings";
 import { hydrateFightSettings } from "./hud/fightSettings";
 import { countSends } from "./net/countingTransport";
 import { createElectronTransport } from "./net/electronTransport";
+import { CharacterPanels } from "./panels/CharacterPanels";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import {
   ACTOR_LANG_FAMILIES,
+  CHARACTER_LANG_FAMILIES,
   FIGHT_LANG_FAMILIES,
   HUD_LANG_FAMILIES,
   loadLang,
@@ -54,6 +56,7 @@ async function start(): Promise<void> {
     ...ACTOR_LANG_FAMILIES,
     ...PREGAME_LANG_FAMILIES,
     ...HUD_LANG_FAMILIES,
+    ...CHARACTER_LANG_FAMILIES,
     ...FIGHT_LANG_FAMILIES,
   ]);
   // Contador de `send` por sesión (sprint 19, T7): el cambio de héroe no manda nada.
@@ -124,6 +127,7 @@ async function start(): Promise<void> {
       hudWindows={
         <>
           <FightPanels lang={lang} />
+          <CharacterPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }

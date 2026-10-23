@@ -364,6 +364,20 @@ export {
   type MenuUiAction,
 } from "./selectors/actorMenu";
 export {
+  CHARACTERISTIC_STATS,
+  type CharacteristicRow,
+  type CharacterSheet,
+  firstFreeSpellPosition,
+  isAutomaticSpellClass,
+  type SpellBook,
+  type SpellDetail,
+  type SpellRow,
+  type SpellUpgradeBlock,
+  selectCharacterSheet,
+  selectSpellBook,
+  selectSpellDetail,
+} from "./selectors/character";
+export {
   selectEnemyCells,
   selectFight,
   selectFightPath,

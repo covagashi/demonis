@@ -40,6 +40,7 @@ import {
 import { fightCommands, useFightUi } from "../fight/fightUi";
 import { openFightResult } from "../fight/resultStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
+import { togglePanel } from "../panels/panelStore";
 import { setChatSettings, useChatSettings } from "./chatSettings";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { useFightSettings } from "./fightSettings";
@@ -270,8 +271,8 @@ export function ActiveBanner({
       }
       minimap={{ cells }}
       menu={{
-        availablePanels: [],
-        onOpenPanel: () => {},
+        availablePanels: ["character", "spells"],
+        onOpenPanel: togglePanel,
         heroes: {
           open: heroesPanel?.open ?? false,
           available: heroesPanel !== null,

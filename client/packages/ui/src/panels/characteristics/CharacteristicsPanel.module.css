@@ -1,0 +1,328 @@
+/* Maqueta v9 (.fc-*, ventanas.js): manda sobre el texto de T7. */
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: calc(10 * var(--u));
+}
+
+.portrait {
+  flex: none;
+  overflow: hidden;
+  width: calc(62 * var(--u));
+  height: calc(62 * var(--u));
+  border: var(--bw-3) solid var(--c-accent);
+  border-radius: 50%;
+  background: var(--c-parch-300);
+  box-shadow: inset 0 0 0 var(--bw-2) var(--c-parch-50);
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.who b {
+  font-size: calc(19 * var(--u));
+  color: var(--c-wood-600);
+}
+
+.who > span {
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.xp {
+  overflow: hidden;
+  width: calc(220 * var(--u));
+  height: calc(12 * var(--u));
+  margin-top: calc(6 * var(--u));
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-pill);
+  background: var(--c-parch-300);
+}
+
+.xp i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(var(--c-accent-soft), var(--c-accent-gold));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(6 * var(--u));
+  margin-bottom: calc(10 * var(--u));
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: calc(6 * var(--u)) var(--space-2);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: calc(9 * var(--u));
+  background: var(--c-parch-200);
+  font-size: var(--fs-s);
+  cursor: help;
+}
+
+.cell svg {
+  flex: none;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+.cell b {
+  margin-left: auto;
+  font-size: var(--fs-m);
+  color: var(--c-wood-600);
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--u));
+}
+
+.row {
+  display: grid;
+  grid-template-columns: calc(16 * var(--u)) 1fr calc(46 * var(--u)) calc(
+      50 *
+      var(--u)
+    ) calc(30 * var(--u));
+  align-items: center;
+  gap: var(--space-2);
+  height: calc(34 * var(--u));
+  padding: 0 calc(6 * var(--u)) 0 calc(10 * var(--u));
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: calc(9 * var(--u));
+  background: var(--c-parch-200);
+  font-size: calc(13 * var(--u));
+}
+
+.row i {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 50%;
+  box-shadow: 0 0 0 var(--bw-2) var(--c-light-55);
+}
+
+.total {
+  font-style: normal;
+  font-weight: var(--fw-bold);
+  text-align: right;
+  color: var(--c-wood-600);
+}
+
+.bonus {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-ok-text);
+}
+
+.bonus[data-negative] {
+  color: var(--c-danger);
+}
+
+.plus {
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  padding: 0;
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: 50%;
+  background: linear-gradient(var(--c-accent-soft), var(--c-accent-gold));
+  box-shadow: inset 0 calc(-2 * var(--u)) 0 var(--c-shade-20);
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  color: var(--c-white);
+  cursor: pointer;
+}
+
+.plus[aria-disabled="true"] {
+  border-color: var(--c-parch-400);
+  background: var(--c-parch-300);
+  box-shadow: none;
+  color: var(--c-parch-400);
+  cursor: not-allowed;
+}
+
+.multi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: var(--bw-1) dashed var(--c-wood-500);
+  border-radius: calc(9 * var(--u));
+  background: var(--c-selected);
+}
+
+.preview {
+  flex: 1 1 100%;
+  margin: 0;
+  order: 3;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.multiActions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.apply,
+.cancel {
+  height: var(--h-control-m);
+  padding: 0 var(--space-3);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.apply {
+  background: linear-gradient(var(--c-accent-soft), var(--c-accent-gold));
+  color: var(--c-white);
+}
+
+.apply:disabled {
+  background: var(--c-parch-400);
+  color: var(--c-text-muted);
+  cursor: not-allowed;
+}
+
+.cancel {
+  background: var(--c-parch-400);
+  color: var(--c-text);
+}
+
+.capital {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: calc(10 * var(--u));
+  padding: var(--space-2) var(--space-3);
+  border-radius: calc(10 * var(--u));
+  background: var(--c-wood-800);
+  font-size: var(--fs-s);
+  color: var(--c-parch-100);
+}
+
+.capital b {
+  font-size: calc(18 * var(--u));
+  color: var(--c-accent-soft);
+}
+
+.error {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+}
+
+.resistances {
+  display: flex;
+  flex-direction: column;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 calc(5 * var(--u));
+  font-size: calc(13 * var(--u));
+}
+
+.table th {
+  padding: 0 var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-align: right;
+  color: var(--c-text-muted);
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table td {
+  padding: calc(7 * var(--u)) var(--space-2);
+  background: var(--c-parch-200);
+  font-weight: var(--fw-bold);
+  text-align: right;
+  color: var(--c-wood-600);
+}
+
+.table td:first-child {
+  border-radius: calc(8 * var(--u)) 0 0 calc(8 * var(--u));
+  font-weight: normal;
+  text-align: left;
+  color: var(--c-text);
+}
+
+.table td:last-child {
+  border-radius: 0 calc(8 * var(--u)) calc(8 * var(--u)) 0;
+}
+
+.table td i {
+  display: inline-block;
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  margin-right: var(--space-2);
+  border-radius: 50%;
+}
+
+/* Convención Demonis (D §3.18): resistencia positiva en rojo, negativa en verde. */
+.table td[data-tone="positive"] {
+  color: var(--c-danger);
+}
+
+.table td[data-tone="negative"] {
+  color: var(--c-ok-text);
+}
+
+.subtitle {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.other {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-s);
+}
+
+.other li {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(4 * var(--u)) var(--space-2);
+  border-radius: calc(7 * var(--u));
+  background: var(--c-parch-200);
+}
+
+.other b {
+  color: var(--c-wood-600);
+}
