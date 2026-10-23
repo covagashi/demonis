@@ -50,3 +50,17 @@ Generado por `oracle-proxy index`. Origen de cada captura: T5 del sprint 01.
 | `spell/bar-remove.jsonl` | `SL` `SR` |
 | `job/learn-miner.jsonl` | `As` `JN` `JO` `JS` `JX` `Ow` `ZPR` |
 | `job/options.jsonl` | `JO` |
+| `dialog/args.jsonl` | `DC` `DCK` `DQ` `DR` `DV` |
+| `dialog/chain.jsonl` | `DC` `DCK` `DQ` `DR` `DV` |
+| `dialog/simple.jsonl` | `DC` `DCK` `DQ` `DV` |
+| `exchange/bank-burst-out.jsonl` | `EMO` `EsKO` `OAKO` `Ow` |
+| `exchange/bank-burst.jsonl` | `EMO` `EsKO` `OR` `Ow` |
+| `exchange/bank-move.jsonl` | `As` `DC` `DCK` `DQ` `DR` `DV` `ECK` `EL` `EMG` `EMO` `EV` `EsKG` `EsKO` `OAKO` `OQ` `OR` `Ow` `ZPR` |
+| `exchange/bank-open.jsonl` | `As` `DC` `DCK` `DQ` `DR` `DV` `ECK` `ELO` `Im` `Ow` `ZPR` |
+| `exchange/npc-shop-buy-sell.jsonl` | `As` `EB` `EBK` `ECK` `EL` `ER` `ES` `ESK` `EV` `OAKO` `OQ` `OR` `Ow` `ZPR` |
+| `exchange/npc-shop-errors.jsonl` | `EB` `EBE` `ECK` `EL` `ER` `ES` `ESE` `EV` |
+| `exchange/npc-shop-rachet-sell.jsonl` | `As` `ECK` `EK` `EMKO` `EMO` `ER` `EREO` `EV` `EVa` `EmKG` `GA` `OR` `Ow` `ZPR` `cs` |
+| `exchange/npc-shop-rachet.jsonl` | `ECK` `EL` `ER` `EV` |
+| `exchange/request-error.jsonl` | `DC` `DCK` `DQ` `DV` `ER` `EREE` `EREO` |
+| `exchange/trade-cancel.jsonl` | `EA` `ECK` `EK` `EMKO` `EMO` `ER` `ERK` `EV` `EmKO` |
+| `exchange/trade-full.jsonl` | `As` `EA` `ECK` `EK` `EMG` `EMKG` `EMKO` `EMO` `ER` `ERK` `EVa` `EmKG` `EmKO` `OAKO` `OR` `Ow` `ZPR` |

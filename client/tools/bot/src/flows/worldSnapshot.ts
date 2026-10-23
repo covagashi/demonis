@@ -122,10 +122,12 @@ export async function snapshotWorld(
   const maxObjectId = Number(
     await sql("SELECT MAX(id) FROM `world.entity.objects`"),
   );
+  const banks = await bankRows(set);
   const restoreSql = [
     ...players.split("\n").filter((l) => l !== ""),
     `DELETE FROM \`world.entity.players.quests\` WHERE player IN (${idList});`,
     ...quests.split("\n").filter((l) => l !== ""),
+    ...banks.split("\n").filter((l) => l !== ""),
     `DELETE FROM \`world.entity.objects\` WHERE id > ${maxObjectId};`,
   ];
   return {
@@ -134,6 +136,13 @@ export async function snapshotWorld(
     maxObjectId,
     fingerprint: await fingerprintOf(set, quests, maxObjectId),
   };
+}
+
+/** Bancos (`demonis_game.banks`, id = cuenta) de las cuentas de los personajes, como sentencias SQL. */
+async function bankRows(set: string): Promise<string> {
+  return sql(
+    `SELECT CONCAT('REPLACE INTO demonis_game.banks (id,kamas,items) VALUES (',id,',',kamas,',',QUOTE(items),');') FROM demonis_game.banks WHERE id IN (SELECT account FROM players WHERE name IN (${set})) ORDER BY id`,
+  );
 }
 
 /**
@@ -173,7 +182,7 @@ async function fingerprintOf(
   const extra = await sql(
     `SELECT COUNT(*) FROM \`world.entity.objects\` WHERE id > ${maxObjectId}`,
   );
-  return JSON.stringify([rows, quests, extra]);
+  return JSON.stringify([rows, quests, extra, await bankRows(set)]);
 }
 
 /** `true` si el mundo actual difiere de la foto. */

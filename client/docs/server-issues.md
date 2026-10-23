@@ -190,3 +190,12 @@ El game Kotlin devuelve los `message` de `YHT` a medias: «Plan autorizado duran
 «Mismo grupo requerido» en español, pero «Déjà sur la carte du maître», «Suivi actuel compatible» y «Personnage
 indisponible» en francés (`server/game/src/feature/heroes/HeroTeamActions.kt`). No es un bug de protocolo, pero
 `heroes/messages.ts` tiene que traducir las dos lenguas. Lista completa en `sprints/reports/sprint-20-t2.md`.
+
+## `ER19`, `ER17` y `ER20` mandan `ECK` y después `ERE O` (sprint 22, T1; mismo comportamiento que el Java, no es fallo de conversión)
+
+Al pedir la venta a un PNJ de recompra (`ER19|<npc>`, Rachet & B(l)ank), el servidor contesta `ECK2|<npc>` y a continuación
+un `EREO` espurio (`fixtures/golden/exchange/npc-shop-rachet-sell.jsonl`). Causa: las ramas `19`, `17` y `20` de `request`
+no hacen `return` tras abrir el intercambio y el código siguiente (`if (exchangeAction != null) { ERE 'O'; return }`) se
+ejecuta ya con el intercambio puesto (Java 1.8.102 `Demonis/02-game/src/game/GameClient.java:5740-5743` (la comprobación) y `:5674-5684` (la rama 19); el
+Kotlin lo conserva igual). El intercambio queda abierto y funciona (`EMO+`, `EK`, `EVa`), así que el cliente tiene que
+ignorar un `ERE` que llegue con el intercambio ya abierto (`ECK` recibido antes). No se ha tocado `server/`.
