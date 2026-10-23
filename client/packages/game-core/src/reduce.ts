@@ -85,6 +85,20 @@ import {
   reduceMapObjectFrames,
 } from "./reducers/map";
 import {
+  clearParkOnNewMap,
+  reduceMountDescription,
+  reduceMountEquipped,
+  reduceMountName,
+  reduceMountPark,
+  reduceMountParkClose,
+  reduceMountParkSale,
+  reduceMountRide,
+  reduceMountXp,
+  reduceParkCreate,
+  reduceParkMove,
+  reduceStableMove,
+} from "./reducers/mount";
+import {
   reduceInfoHighlight,
   reducePartyCreate,
   reducePartyFollow,
@@ -147,10 +161,12 @@ function reducePacket(
       return reduceRestrictions(state, packet);
     case "map.data": {
       const cleared = clearEndedFight(state);
-      return clearHousesOnNewMap(
-        clearActorsOnNewMap(
-          cleared,
-          reduceZaapMapChange(reduceMapData(cleared, packet)),
+      return clearParkOnNewMap(
+        clearHousesOnNewMap(
+          clearActorsOnNewMap(
+            cleared,
+            reduceZaapMapChange(reduceMapData(cleared, packet)),
+          ),
         ),
       );
     }
@@ -320,7 +336,27 @@ function reducePacket(
     case "exchange.requestError":
       return reduceExchangeRequestError(state, packet);
     case "exchange.create":
-      return reduceExchangeCreate(state, packet);
+      return reduceParkCreate(reduceExchangeCreate(state, packet), packet);
+    case "mount.equipped":
+      return reduceMountEquipped(state, packet);
+    case "mount.description":
+      return reduceMountDescription(state, packet);
+    case "mount.ride":
+      return reduceMountRide(state, packet);
+    case "mount.xp":
+      return reduceMountXp(state, packet);
+    case "mount.name":
+      return reduceMountName(state, packet);
+    case "mount.park":
+      return reduceMountPark(state, packet);
+    case "mount.parkSale":
+      return reduceMountParkSale(state, packet);
+    case "mount.parkClose":
+      return reduceMountParkClose(state);
+    case "exchange.stableMove":
+      return reduceStableMove(state, packet);
+    case "exchange.parkMove":
+      return reduceParkMove(state, packet);
     case "exchange.localMove":
       return reduceExchangeLocalMove(state, packet);
     case "exchange.distantMove":

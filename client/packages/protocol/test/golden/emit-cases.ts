@@ -552,6 +552,94 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: (m) => out.house.leave(Number(g(m, 1))),
     sample: "hQ38",
   },
+  // Sprint 24 T4: monturas, establo y cercado.
+  {
+    name: "out.mount.ride",
+    match: /^Rr$/,
+    build: () => out.mount.ride(),
+    sample: "Rr",
+  },
+  {
+    name: "out.mount.xpShare",
+    match: /^Rx(\d+)$/,
+    build: (m) => out.mount.xpShare(Number(g(m, 1))),
+    sample: "Rx50",
+  },
+  {
+    name: "out.mount.rename",
+    match: /^Rn(.+)$/,
+    build: (m) => out.mount.rename(g(m, 1)),
+    sample: "RnPippoplo",
+  },
+  {
+    name: "out.mount.castrate",
+    match: /^Rc$/,
+    build: () => out.mount.castrate(),
+    sample: "Rc",
+  },
+  {
+    name: "out.mount.free",
+    match: /^Rf$/,
+    build: () => out.mount.free(),
+    sample: "Rf",
+  },
+  {
+    name: "out.mount.describe",
+    match: /^Rd(\d+)\|(\d+)$/,
+    build: (m) => out.mount.describe(-Number(g(m, 1)), Number(g(m, 2))),
+    sample: "Rd6476|0",
+  },
+  {
+    name: "out.mount.describePark",
+    match: /^Rp(-?\d+)$/,
+    build: (m) => out.mount.describePark(Number(g(m, 1))),
+    sample: "Rp-6476",
+  },
+  {
+    name: "out.mount.stableMove",
+    match: /^Er([Ccgp])(-?\d+)$/,
+    build: (m) => {
+      const ops = {
+        C: "fromCertificate",
+        c: "toCertificate",
+        g: "equip",
+        p: "unequip",
+      } as const;
+      return out.mount.stableMove(
+        ops[g(m, 1) as keyof typeof ops],
+        Number(g(m, 2)),
+      );
+    },
+    sample: "ErC558474",
+  },
+  {
+    name: "out.mount.parkMove",
+    match: /^Ef([pg])(-?\d+)$/,
+    build: (m) =>
+      out.mount.parkMove(
+        g(m, 1) === "p" ? "toPark" : "toStable",
+        Number(g(m, 2)),
+      ),
+    sample: "Efp-6476",
+  },
+  {
+    name: "out.mount.buyPark",
+    match: /^Rb$/,
+    build: () => out.mount.buyPark(),
+    sample: "Rb",
+  },
+  {
+    name: "out.mount.sellPark",
+    match: /^Rs(\d+)$/,
+    build: (m) => out.mount.sellPark(Number(g(m, 1))),
+    sample: "Rs500000",
+  },
+  {
+    name: "out.mount.closePark",
+    match: /^Rv$/,
+    build: () => out.mount.closePark(),
+    sample: "Rv",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */

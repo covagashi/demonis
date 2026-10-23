@@ -21,6 +21,7 @@ describe("out", () => {
       "item",
       "job",
       "login",
+      "mount",
       "move",
       "zaap",
     ]);

@@ -1,0 +1,249 @@
+/**
+ * Intenciones de montura, establo y cercado (sprint 24 T4). Envían `R*`, `Er*` y `Ef*`
+ * (`game/GameClient.java:9707-9860` y `:5179+`, `:5326+`, en `02-game/src`). Ninguna vale en pelea.
+ * `toggleRide` exige montura equipada y montable; el servidor además pide nivel 60 y calla si no
+ * se cumple (sprint 24 T1), cosa que el cliente no comprueba.
+ */
+
+import { out } from "@dc/protocol";
+
+import { PARK_EXCHANGE_TYPE } from "../state/mount";
+import type { SessionState } from "../state/types";
+import { refuse } from "./login";
+import type {
+  BuyParkIntent,
+  CastrateMountIntent,
+  CloseParkDialogIntent,
+  DescribeMountIntent,
+  FreeMountIntent,
+  IntentOutcome,
+  MoveParkMountIntent,
+  MoveStableMountIntent,
+  RenameMountIntent,
+  SellParkIntent,
+  SetMountXpShareIntent,
+  ToggleRideIntent,
+} from "./types";
+
+export const MOUNT_NAME_MAX = 20;
+export const MOUNT_XP_SHARE_MAX = 90;
+export const PARK_PRICE_MAX = 2_000_000_000;
+
+function send(state: SessionState, line: string): IntentOutcome {
+  return { result: { ok: true }, state, effects: [{ type: "send", line }] };
+}
+
+/** Fase de mundo, personaje presente y fuera de pelea; `null` si todo va bien. */
+function gate(state: SessionState): IntentOutcome | null {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (state.fight !== null) return refuse(state, "fight");
+  return null;
+}
+
+/** `Rr`: montar o desmontar. */
+export function toggleRideIntent(
+  state: SessionState,
+  _intent: ToggleRideIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  const mount = state.world.mount.equipped;
+  if (mount === null) return refuse(state, "noMount");
+  if (!mount.mountable) return refuse(state, "notMountable");
+  return send(state, out.mount.ride());
+}
+
+/** `Rx<porcentaje>`: XP donada, entero de 0 a 90. */
+export function setMountXpShareIntent(
+  state: SessionState,
+  intent: SetMountXpShareIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  if (state.world.mount.equipped === null) return refuse(state, "noMount");
+  const { percent } = intent;
+  if (
+    !Number.isSafeInteger(percent) ||
+    percent < 0 ||
+    percent > MOUNT_XP_SHARE_MAX
+  ) {
+    return refuse(state, "invalid");
+  }
+  return send(state, out.mount.xpShare(percent));
+}
+
+/** `Rn<nombre>`: de 1 a 20 caracteres, sin `|` (separador del cable) ni `:` (el de la cadena de montura). */
+export function renameMountIntent(
+  state: SessionState,
+  intent: RenameMountIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  if (state.world.mount.equipped === null) return refuse(state, "noMount");
+  const { name } = intent;
+  if (
+    typeof name !== "string" ||
+    name.length < 1 ||
+    name.length > MOUNT_NAME_MAX ||
+    /[|:]/.test(name)
+  ) {
+    return refuse(state, "invalid");
+  }
+  return send(state, out.mount.rename(name));
+}
+
+/** `Rc`: castrar la montura equipada. */
+export function castrateMountIntent(
+  state: SessionState,
+  _intent: CastrateMountIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  if (state.world.mount.equipped === null) return refuse(state, "noMount");
+  return send(state, out.mount.castrate());
+}
+
+/** `Rf`: liberar la montura equipada (la UI pide confirmación). */
+export function freeMountIntent(
+  state: SessionState,
+  _intent: FreeMountIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  if (state.world.mount.equipped === null) return refuse(state, "noMount");
+  return send(state, out.mount.free());
+}
+
+/**
+ * Pide la descripción de una montura conocida (equipada, establo o cercado): `Rd<id>|<tiempo>` para
+ * las propias y `Rp<id>` para las del cercado. `id` es el de la montura (negativo).
+ */
+export function describeMountIntent(
+  state: SessionState,
+  intent: DescribeMountIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  const { id, time } = intent;
+  if (!Number.isSafeInteger(id)) return refuse(state, "invalid");
+  const world = state.world;
+  if (world.park?.paddock.some((m) => m.id === id) === true) {
+    return send(state, out.mount.describePark(id));
+  }
+  const own =
+    world.mount.equipped?.id === id ||
+    world.park?.stable.some((m) => m.id === id) === true;
+  if (!own) return refuse(state, "notFound");
+  const wait = time ?? 0;
+  if (!Number.isSafeInteger(wait) || wait < 0) return refuse(state, "invalid");
+  return send(state, out.mount.describe(id, wait));
+}
+
+function parkOpen(state: SessionState): boolean {
+  return (
+    state.exchange?.type === PARK_EXCHANGE_TYPE && state.world.park !== null
+  );
+}
+
+/**
+ * Movimientos del establo (`Er<c><id>`). Con `fromCertificate`, `id` es el guid del certificado
+ * (decimal); en el resto es el id de la montura. Exige el `ECK16` abierto.
+ */
+export function moveStableMountIntent(
+  state: SessionState,
+  intent: MoveStableMountIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  if (!parkOpen(state)) return refuse(state, "unavailable");
+  const { move, id } = intent;
+  if (!Number.isSafeInteger(id)) return refuse(state, "invalid");
+  const op = move;
+  const park = state.world.park;
+  const equipped = state.world.mount.equipped;
+  const inStable = park?.stable.some((m) => m.id === id) === true;
+  if (op === "toCertificate" || op === "equip") {
+    if (!inStable) return refuse(state, "notFound");
+    if (op === "equip" && equipped !== null) return refuse(state, "occupied");
+  } else if (op === "unequip") {
+    if (equipped === null || equipped.id !== id) {
+      return refuse(state, "notFound");
+    }
+  }
+  return send(state, out.mount.stableMove(op, id));
+}
+
+/** `Efp<id>` (establo -> cercado) o `Efg<id>` (cercado -> establo). */
+export function moveParkMountIntent(
+  state: SessionState,
+  intent: MoveParkMountIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  if (!parkOpen(state)) return refuse(state, "unavailable");
+  const { move, id } = intent;
+  if (!Number.isSafeInteger(id)) return refuse(state, "invalid");
+  const park = state.world.park;
+  const list = move === "toPark" ? park?.stable : park?.paddock;
+  if (list?.some((m) => m.id === id) !== true) return refuse(state, "notFound");
+  return send(state, out.mount.parkMove(move, id));
+}
+
+/** `Rb`: comprar el cercado del diálogo `RD` abierto. */
+export function buyParkIntent(
+  state: SessionState,
+  _intent: BuyParkIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  if (state.world.park?.saleDialog == null) return refuse(state, "unavailable");
+  return send(state, out.mount.buyPark());
+}
+
+/** `Rs<precio>`: poner en venta el cercado del diálogo abierto (1 a 2 000 000 000). */
+export function sellParkIntent(
+  state: SessionState,
+  intent: SellParkIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  if (state.world.park?.saleDialog == null) return refuse(state, "unavailable");
+  const { price } = intent;
+  if (!Number.isSafeInteger(price) || price < 1 || price > PARK_PRICE_MAX) {
+    return refuse(state, "invalid");
+  }
+  return send(state, out.mount.sellPark(price));
+}
+
+/** `Rv`: cierra el diálogo de compra o venta. */
+export function closeParkDialogIntent(
+  state: SessionState,
+  _intent: CloseParkDialogIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  const park = state.world.park;
+  if (park === null || park.saleDialog === null) {
+    return refuse(state, "unavailable");
+  }
+  return send(
+    {
+      ...state,
+      world: { ...state.world, park: { ...park, saleDialog: null } },
+    },
+    out.mount.closePark(),
+  );
+}

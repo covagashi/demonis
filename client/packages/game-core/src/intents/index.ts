@@ -111,6 +111,19 @@ import {
   submitNicknameIntent,
 } from "./login";
 import {
+  buyParkIntent,
+  castrateMountIntent,
+  closeParkDialogIntent,
+  describeMountIntent,
+  freeMountIntent,
+  moveParkMountIntent,
+  moveStableMountIntent,
+  renameMountIntent,
+  sellParkIntent,
+  setMountXpShareIntent,
+  toggleRideIntent,
+} from "./mount";
+import {
   attackGroupIntent,
   moveToIntent,
   showTriggersIntent,
@@ -152,16 +165,20 @@ export type {
   BoostStatIntent,
   BuyHouseIntent,
   BuyIntent,
+  BuyParkIntent,
+  CastrateMountIntent,
   CastSpellIntent,
   ChallengePlayerIntent,
   CloseCodeIntent,
   CloseGuildCreateIntent,
   CloseHouseDialogIntent,
+  CloseParkDialogIntent,
   ClosePrivateChatIntent,
   CloseZaapIntent,
   CreateCharacterIntent,
   CreateGuildIntent,
   DeleteCharacterIntent,
+  DescribeMountIntent,
   DestroyItemIntent,
   DialogIntent,
   DisconnectIntent,
@@ -178,6 +195,7 @@ export type {
   FightReadyIntent,
   FightSwapIntent,
   FollowMemberIntent,
+  FreeMountIntent,
   FriendsIntent,
   GuildIntent,
   HeroesEnableIntent,
@@ -204,9 +222,12 @@ export type {
   LeavePartyIntent,
   LocatePartyIntent,
   LoginIntent,
+  MountIntent,
   MoveItemIntent,
   MoveItemShortcutIntent,
+  MoveParkMountIntent,
   MoveSpellShortcutIntent,
+  MoveStableMountIntent,
   MoveToIntent,
   OfferItemIntent,
   OfferKamasIntent,
@@ -223,6 +244,7 @@ export type {
   RemoveFriendIntent,
   RemoveItemShortcutIntent,
   RemoveSpellShortcutIntent,
+  RenameMountIntent,
   RequestGuildInfoIntent,
   RequestMapIntent,
   RequestRandomNameIntent,
@@ -232,11 +254,13 @@ export type {
   SelectServerIntent,
   SellHouseIntent,
   SellIntent,
+  SellParkIntent,
   SetChannelIntent,
   SetFriendNotifyIntent,
   SetItemShortcutIntent,
   SetJobOptionsIntent,
   SetMemberProfileIntent,
+  SetMountXpShareIntent,
   ShowTriggersIntent,
   StoreItemIntent,
   StoreKamasIntent,
@@ -247,6 +271,7 @@ export type {
   TeamCommandIntent,
   ToggleChannelIntent,
   ToggleReadyIntent,
+  ToggleRideIntent,
   UnequipItemIntent,
   UpgradeSpellIntent,
   UseItemIntent,
@@ -265,6 +290,17 @@ export type {
  * llevar una intención y cuáles quedan deshabilitadas hasta que otro sprint la añada.
  */
 const INTENT_REGISTRY: Record<Intent["type"], true> = {
+  toggleRide: true,
+  setMountXpShare: true,
+  renameMount: true,
+  castrateMount: true,
+  freeMount: true,
+  describeMount: true,
+  moveStableMount: true,
+  moveParkMount: true,
+  buyPark: true,
+  sellPark: true,
+  closeParkDialog: true,
   useZaap: true,
   useZaapi: true,
   closeZaap: true,
@@ -473,6 +509,28 @@ export function handleIntent(
       return createGuildIntent(state, intent, now);
     case "closeGuildCreate":
       return closeGuildCreateIntent(state, intent, now);
+    case "toggleRide":
+      return toggleRideIntent(state, intent, now);
+    case "setMountXpShare":
+      return setMountXpShareIntent(state, intent, now);
+    case "renameMount":
+      return renameMountIntent(state, intent, now);
+    case "castrateMount":
+      return castrateMountIntent(state, intent, now);
+    case "freeMount":
+      return freeMountIntent(state, intent, now);
+    case "describeMount":
+      return describeMountIntent(state, intent, now);
+    case "moveStableMount":
+      return moveStableMountIntent(state, intent, now);
+    case "moveParkMount":
+      return moveParkMountIntent(state, intent, now);
+    case "buyPark":
+      return buyParkIntent(state, intent, now);
+    case "sellPark":
+      return sellParkIntent(state, intent, now);
+    case "closeParkDialog":
+      return closeParkDialogIntent(state, intent, now);
     case "submitCode":
       return submitCodeIntent(state, intent, now);
     case "closeCode":

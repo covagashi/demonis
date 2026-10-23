@@ -58,6 +58,7 @@ import { ITEM_ENTRIES, type ItemPacket } from "./packets/item";
 import { JOB_ENTRIES, type JobPacket } from "./packets/job";
 import { LOGIN_ENTRIES, type LoginPacket } from "./packets/login";
 import { MAP_ENTRIES, type MapPacket } from "./packets/map";
+import { MOUNT_ENTRIES, type MountPacket } from "./packets/mount";
 import { MOVE_ENTRIES, type MovePacket } from "./packets/move";
 import { PARTY_ENTRIES, type PartyPacket } from "./packets/party";
 import { STATS_ENTRIES, type StatsPacket } from "./packets/stats";
@@ -103,6 +104,7 @@ export type ServerPacket =
   | FriendsPacket
   | GuildPacket
   | HousePacket
+  | MountPacket
   | ZaapPacket
   | UnknownPacket
   | MalformedPacket;
@@ -158,6 +160,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...FRIENDS_ENTRIES,
   ...GUILD_ENTRIES,
   ...HOUSE_ENTRIES,
+  ...MOUNT_ENTRIES,
   ...ZAAP_ENTRIES,
 ]);
 

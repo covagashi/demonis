@@ -34,6 +34,7 @@ import { type HudOut, hud } from "./hud";
 import { type ItemOut, item } from "./item";
 import { type JobOut, job } from "./job";
 import { type LoginOut, login } from "./login";
+import { type MountOut, mount } from "./mount";
 import { type MoveOut, move } from "./move";
 import { type ZaapOut, zaap } from "./zaap";
 
@@ -57,6 +58,7 @@ export type { HudOut } from "./hud";
 export type { ItemOut } from "./item";
 export type { JobOut } from "./job";
 export type { LoginOut } from "./login";
+export type { MountOut, StableMoveOp } from "./mount";
 export type { MoveOut } from "./move";
 export type { ZaapOut } from "./zaap";
 
@@ -77,6 +79,7 @@ export interface Out {
   readonly friends: FriendsOut;
   readonly guild: GuildOut;
   readonly house: HouseOut;
+  readonly mount: MountOut;
   readonly zaap: ZaapOut;
 }
 
@@ -97,5 +100,6 @@ export const out: Out = Object.freeze({
   friends,
   guild,
   house,
+  mount,
   zaap,
 });
