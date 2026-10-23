@@ -1,5 +1,12 @@
-import type { ChatLine, IntentResult } from "@dc/game-core";
-import { type ReactElement, useMemo, useRef, useState } from "react";
+import {
+  type ChatLine,
+  type ChatTab,
+  type IntentResult,
+  privateTab,
+  privateTabName,
+  tabForChannel,
+} from "@dc/game-core";
+import { type ReactElement, useEffect, useMemo, useRef, useState } from "react";
 
 import { t } from "../../i18n";
 import { chatPrefill } from "./bus";
@@ -7,7 +14,8 @@ import { ChatFilters, isGroupChecked } from "./ChatFilters";
 import { ChatInput, type SayRequest } from "./ChatInput";
 import { ChatLog } from "./ChatLog";
 import styles from "./ChatPanel.module.css";
-import { CHAT_GROUPS, type ChatGroupId } from "./groups";
+import { ChatTabs } from "./ChatTabs";
+import { CHAT_GROUPS, type ChatGroupId, isLocalLine } from "./groups";
 
 export interface ChatPanelProps {
   sessionId: string;
@@ -38,6 +46,61 @@ export interface ChatPanelProps {
   generalWarned?: boolean;
   onGeneralWarned?: () => void;
   onEscape?: () => void;
+  /** Conversaciones privadas abiertas (`[...state.chat.privates.keys()]`), una pestaña cada una. */
+  privates?: readonly string[];
+  /** No leídos por pestaña (`state.chat.unread`). */
+  unread?: ReadonlyMap<string, number>;
+  /** Último envío por canal (`state.chat.lastSendAt`), para el antiflood local. */
+  lastSent?: Readonly<Record<string, number>>;
+  /** Intención `readChatTab`: la pestaña activa se marca leída. */
+  onReadTab?: (tab: ChatTab) => void;
+  /** Intención `closePrivateChat` (`x` de la pestaña). */
+  onClosePrivate?: (name: string) => void;
+  /** Pestaña inicial (historias y pruebas). */
+  defaultTab?: ChatTab;
+}
+
+const NO_UNREAD: ReadonlyMap<string, number> = new Map();
+
+/** ¿Pertenece la línea a la pestaña? Las locales (errores de envío) salen en todas. */
+function inTab(line: ChatLine, tab: ChatTab): boolean {
+  if (isLocalLine(line)) return true;
+  const name = privateTabName(tab);
+  if (name !== null) {
+    const own = line.senderName?.toLowerCase() === name.toLowerCase();
+    return (
+      own &&
+      (line.kind === "whisperFrom" ||
+        line.kind === "whisperTo" ||
+        line.kind === "error")
+    );
+  }
+  if (tab === "general") return true;
+  if (line.kind === "guild") return tab === "guild";
+  return (
+    (line.kind === "message" ||
+      line.kind === "emote" ||
+      line.kind === "think") &&
+    tabForChannel(line.channel) === tab
+  );
+}
+
+/** Destino de `BM` de una pestaña: letra de canal o nombre; `undefined` en general. */
+function tabTarget(tab: ChatTab): string | undefined {
+  const name = privateTabName(tab);
+  if (name !== null) return name;
+  switch (tab) {
+    case "party":
+      return "$";
+    case "guild":
+      return "%";
+    case "trade":
+      return ":";
+    case "recruit":
+      return "?";
+    default:
+      return undefined;
+  }
 }
 
 interface LocalLine {
@@ -70,6 +133,12 @@ export function ChatPanel({
   generalWarned,
   onGeneralWarned,
   onEscape,
+  privates = [],
+  unread = NO_UNREAD,
+  lastSent,
+  onReadTab,
+  onClosePrivate,
+  defaultTab = "general",
 }: ChatPanelProps): ReactElement {
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [searchOpen, setSearchOpen] = useState(defaultSearch !== undefined);
@@ -80,6 +149,23 @@ export function ChatPanel({
   const [locals, setLocals] = useState<readonly LocalLine[]>([]);
   const [clearedBefore, setClearedBefore] = useState(-1);
   const seq = useRef(0);
+  const [wanted, setWanted] = useState<ChatTab>(defaultTab);
+  // Una pestaña privada cerrada (o aún sin crear) cae a general; el nombre toma la grafía abierta.
+  const wantedName = privateTabName(wanted);
+  const openName =
+    wantedName === null
+      ? undefined
+      : privates.find((n) => n.toLowerCase() === wantedName.toLowerCase());
+  const tab: ChatTab =
+    wantedName === null
+      ? wanted
+      : openName === undefined
+        ? "general"
+        : privateTab(openName);
+  const activeUnread = unread.get(tab) ?? 0;
+  useEffect(() => {
+    if (activeUnread > 0) onReadTab?.(tab);
+  }, [tab, activeUnread, onReadTab]);
 
   const lastId = lines[lines.length - 1]?.id ?? -1;
 
@@ -107,6 +193,11 @@ export function ChatPanel({
     return out;
   }, [lines, locals, clearedBefore]);
 
+  const visible = useMemo(
+    () => merged.filter((line) => inTab(line, tab)),
+    [merged, tab],
+  );
+
   const hiddenGroups = useMemo(() => {
     const set = new Set<ChatGroupId>();
     for (const g of CHAT_GROUPS) {
@@ -133,6 +224,18 @@ export function ChatPanel({
       aria-label={t("hud.chat")}
       data-collapsed={collapsed}
     >
+      <ChatTabs
+        privates={privates}
+        unread={unread}
+        active={tab}
+        onSelect={setWanted}
+        onClose={(name) => {
+          setWanted("general");
+          onClosePrivate?.(name);
+        }}
+        channels={channels}
+        onSetChannel={onSetChannel}
+      />
       <ChatFilters
         channels={channels}
         localHidden={localHidden}
@@ -173,7 +276,7 @@ export function ChatPanel({
       {!collapsed && (
         <ChatLog
           sessionId={sessionId}
-          lines={merged}
+          lines={visible}
           hiddenGroups={hiddenGroups}
           query={query}
           {...(ownName === undefined ? {} : { ownName })}
@@ -187,7 +290,23 @@ export function ChatPanel({
       )}
       <ChatInput
         sessionId={sessionId}
-        onSay={onSay}
+        onSay={(request) => {
+          const result = onSay(request);
+          // Un susurro desde la barra o `/w` lleva a su conversación.
+          if (result.ok && request.channel.length > 1) {
+            setWanted(privateTab(request.channel));
+          }
+          return result;
+        }}
+        target={tabTarget(tab)}
+        onChannelChange={(dest) => {
+          const next = tabForChannel(dest);
+          setWanted(
+            next === "general" || tabTarget(next) === dest ? next : "general",
+          );
+        }}
+        {...(lastSent === undefined ? {} : { lastSent })}
+        now={now}
         onLocalError={addLocalError}
         connected={connected}
         isAdmin={isAdmin}

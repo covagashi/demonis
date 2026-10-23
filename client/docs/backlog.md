@@ -444,4 +444,11 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 - Conectar `hasGuild` (`packages/game-core/src/intents/chat.ts`) a `state.social.guild` tras T3/T5: hoy devuelve `false` y `say` rechaza `%` con `noGuild`.
 - Conectar `isAligned` a la alineación definitiva si T1 aporta otra fuente: hoy usa `stats.alignment.id !== 0`.
-- Intención para cerrar una conversación privada (`x` de la pestaña, T10): no existe todavía; `ChatState.privates` solo crece.
+
+## Sprint 23: chat avanzado (T10)
+
+- Chat redimensionable (420x220 hasta 640x400 en el texto de T10): no se hace, manda la maqueta v8 (390x320 fijo). Pedir al usuario si quiere el asa de tamaño.
+- Filtros por grupo de color y casillas del engranaje hacen lo mismo con `toggleChannel`; revisar si el engranaje debe sustituir a las casillas de color cuando haya captura del Flash.
+- Capturas del estado antiflood (entrada bloqueada con cuenta atrás): solo cubierto por test de componente, no hay captura porque el reloj de la réplica va congelado.
+- Tooltip de objeto del sprint 21 en los enlaces `[objeto]` del chat: sigue el globo del sprint 16 (`ItemLink`); unificarlo con el tooltip de inventario.
+- Pestañas Grupo, Gremio, Comercio y Reclutamiento no filtran por canal activo: aparecen siempre aunque el canal esté apagado.

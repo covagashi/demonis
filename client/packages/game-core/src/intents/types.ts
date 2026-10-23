@@ -208,6 +208,12 @@ export interface ReadChatTabIntent {
   tab: string;
 }
 
+/** Intención local, sin envío: cierra la conversación privada con `name` (`x` de su pestaña). */
+export interface ClosePrivateChatIntent {
+  type: "closePrivateChat";
+  name: string;
+}
+
 /**
  * Intenciones de pelea (sprint 17). T1 fija los tipos; T6 las implementa en `intents/fight.ts`
  * y añade `FightIntent` a `Intent`, al registro y a `handleIntent`. Motivos de rechazo y líneas:
@@ -534,6 +540,7 @@ export type Intent =
   | ToggleChannelIntent
   | WhisperIntent
   | ReadChatTabIntent
+  | ClosePrivateChatIntent
   | HeroesEnableIntent
   | HeroTeamReadIntent
   | HeroTeamQueryIntent

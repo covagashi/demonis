@@ -97,3 +97,15 @@
   font-family: inherit;
   color: var(--c-text-muted);
 }
+
+.field[data-blocked="true"] {
+  color: var(--c-danger);
+  background: var(--c-danger-bg);
+  border-color: var(--c-danger);
+  opacity: 1;
+}
+
+.field[data-blocked="true"]::placeholder {
+  color: var(--c-danger);
+  opacity: 1;
+}

@@ -1,4 +1,5 @@
 import {
+  ANTIFLOOD_MS,
   type ChatItemRef,
   type IntentResult,
   parseChatInput,
@@ -35,11 +36,37 @@ export interface ChatInputProps {
   isAdmin?: boolean;
   /** Quita el foco de la entrada (devuelve el teclado al mundo). */
   onEscape?: () => void;
+  /**
+   * Destino de la pestaña activa (sprint 23, T10): una letra de canal o el nombre de la
+   * conversación privada. Sin él, manda el canal elegido en el selector.
+   */
+  target?: string | undefined;
+  /** El jugador elige otro canal en el selector: la pestaña puede seguirlo. */
+  onChannelChange?: (dest: string) => void;
+  /** Último envío por canal (`ChatState.lastSendAt`), para la cuenta atrás del antiflood. */
+  lastSent?: Readonly<Record<string, number>>;
+  /** Reloj inyectable (ms); por defecto `Date.now`. */
+  now?: () => number;
 }
 
 const MAX_LENGTH = 200;
 const COUNTER_FROM = 180;
 const HISTORY = 20;
+/** El antiflood del general (0,5 s) no bloquea la entrada; los de 30 s o más sí. */
+const BLOCK_FROM_MS = 1000;
+const TICK_MS = 250;
+
+/** Milisegundos que faltan para poder escribir en `dest` (0 si ya se puede). */
+export function antifloodRemaining(
+  dest: string,
+  lastSent: Readonly<Record<string, number>>,
+  now: number,
+): number {
+  const wait = ANTIFLOOD_MS[dest];
+  const last = lastSent[dest];
+  if (wait === undefined || last === undefined) return 0;
+  return Math.max(0, wait - (now - last));
+}
 
 /** Entrada del chat (42 de alto): canal, texto, historial de 20 y contador. */
 export function ChatInput({
@@ -49,11 +76,16 @@ export function ChatInput({
   connected = true,
   isAdmin = false,
   onEscape,
+  target,
+  onChannelChange,
+  lastSent,
+  now = Date.now,
 }: ChatInputProps): ReactElement {
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState("");
   const [letter, setLetter] = useState("s");
   const [menuOpen, setMenuOpen] = useState(false);
+  const blockedRef = useRef(false);
   const history = useRef<string[]>([]);
   const cursor = useRef(-1);
   const refs = useRef<ChatItemRef[]>([]);
@@ -82,12 +114,46 @@ export function ChatInput({
     [sessionId],
   );
 
+  // La pestaña manda: una letra de canal elige el selector; un nombre es una conversación privada.
+  const targetLetter =
+    target !== undefined && target.length === 1
+      ? CHAT_CHANNELS.find((c) => c.dest === target)?.letter
+      : undefined;
+  useEffect(() => {
+    if (targetLetter !== undefined) setLetter(targetLetter);
+  }, [targetLetter]);
+  const whisperTo = target !== undefined && target.length > 1 ? target : null;
   const channel = CHAT_CHANNELS.find((c) => c.letter === letter);
-  const dest = channel?.dest ?? "*";
+  const dest = whisperTo ?? channel?.dest ?? "*";
+
+  // Antiflood local: cuenta atrás que bloquea la entrada y vuelve a habilitarla sola.
+  const [clock, setClock] = useState(() => now());
+  const remaining = antifloodRemaining(dest, lastSent ?? {}, clock);
+  const blocked =
+    remaining >= BLOCK_FROM_MS || (remaining > 0 && blockedRef.current);
+  blockedRef.current = blocked;
+  useEffect(() => {
+    setClock(now());
+    if (lastSent?.[dest] === undefined) return;
+    const timer = setInterval(() => {
+      const current = now();
+      setClock(current);
+      if (antifloodRemaining(dest, lastSent, current) === 0) {
+        clearInterval(timer);
+      }
+    }, TICK_MS);
+    return () => clearInterval(timer);
+  }, [dest, lastSent, now]);
+  const wasBlocked = useRef(false);
+  useEffect(() => {
+    if (wasBlocked.current && !blocked) inputRef.current?.focus();
+    wasBlocked.current = blocked;
+  }, [blocked]);
+  const seconds = Math.ceil(remaining / 1000);
 
   const submit = (): void => {
     const raw = value;
-    if (raw.trim() === "") return;
+    if (raw.trim() === "" || blocked) return;
     history.current = [raw, ...history.current].slice(0, HISTORY);
     cursor.current = -1;
     const parsed = parseChatInput(raw, dest);
@@ -104,6 +170,7 @@ export function ChatInput({
     if (parsed.kind === "setDefault") {
       const next = CHAT_CHANNELS.find((c) => c.dest === parsed.dest);
       if (next !== undefined) setLetter(next.letter);
+      onChannelChange?.(parsed.dest);
       setValue("");
       refs.current = [];
       return;
@@ -122,7 +189,14 @@ export function ChatInput({
     } else {
       const key = `hud.chat.error.${result.reason}`;
       const text = t(key);
-      onLocalError(text === key ? t("hud.chat.error.generic") : text);
+      const wait = antifloodRemaining(parsed.dest, lastSent ?? {}, now());
+      onLocalError(
+        result.reason === "tooFast" && wait > 0
+          ? t("hud.chat.error.wait", { seconds: Math.ceil(wait / 1000) })
+          : text === key
+            ? t("hud.chat.error.generic")
+            : text,
+      );
     }
   };
 
@@ -173,7 +247,7 @@ export function ChatInput({
         disabled={!connected}
         onClick={() => setMenuOpen((o) => !o)}
       >
-        /{letter}
+        {whisperTo === null ? `/${letter}` : "/w"}
       </button>
       <input
         ref={inputRef}
@@ -182,9 +256,16 @@ export function ChatInput({
         maxLength={MAX_LENGTH}
         autoComplete="off"
         spellCheck={false}
-        disabled={!connected}
+        disabled={!connected || blocked}
+        data-blocked={blocked}
         placeholder={
-          connected ? t("hud.chat.inputPlaceholder") : t("hud.chat.offline")
+          !connected
+            ? t("hud.chat.offline")
+            : blocked
+              ? t("hud.chat.error.wait", { seconds })
+              : whisperTo !== null
+                ? t("hud.chat.whisperPlaceholder", { name: whisperTo })
+                : t("hud.chat.inputPlaceholder")
         }
         aria-label={t("hud.chat.input")}
         onChange={(e) => {
@@ -216,6 +297,7 @@ export function ChatInput({
               style={{ "--c": `var(${c.color})` } as CSSProperties}
               onClick={() => {
                 setLetter(c.letter);
+                onChannelChange?.(c.dest);
                 setMenuOpen(false);
                 inputRef.current?.focus();
               }}
