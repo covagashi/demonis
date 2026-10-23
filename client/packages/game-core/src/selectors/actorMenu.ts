@@ -73,6 +73,15 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
           intent: { type: "challengePlayer", playerId: actor.id },
         }
       : disabled("challenge", "Desafiar", sprint(18));
+  const exchange: MenuItem = ctx.inFight
+    ? disabled("exchange", "Intercambiar", "No disponible en pelea")
+    : ctx.availableIntents.has("requestTrade")
+      ? {
+          id: "exchange",
+          label: "Intercambiar",
+          intent: { type: "requestTrade", playerId: actor.id },
+        }
+      : disabled("exchange", "Intercambiar", sprint(22));
   return [
     {
       id: "whisper",
@@ -80,7 +89,7 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
       ui: { type: "whisperTo", name },
     },
     invite,
-    disabled("exchange", "Intercambiar", sprint(22)),
+    exchange,
     challenge,
     disabled("sheet", "Ver ficha", sprint(23)),
   ];

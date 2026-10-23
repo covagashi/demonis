@@ -1,0 +1,135 @@
+/* Maqueta v14 (.ex, .ex-g, .bk-k, .ex-note de comercio.js): manda sobre el texto de T8. */
+.root {
+  --slot-m: calc(40 * var(--u));
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.col {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-l);
+  background: var(--c-parch-100);
+  transition: background var(--t-fast);
+}
+
+.col[data-ready] {
+  border-color: var(--c-ok);
+  background: var(--c-ok-bg);
+}
+
+.col h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
+
+.badge {
+  padding: 0 calc(7 * var(--u));
+  border-radius: calc(9 * var(--u));
+  background: var(--c-ok);
+  font-size: var(--fs-xs);
+  color: var(--c-text-inverse);
+}
+
+.grid {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  grid-template-columns: repeat(5, var(--slot-m));
+  gap: var(--space-1);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.grid[data-over] {
+  outline: var(--bw-3) solid var(--c-ok);
+  outline-offset: calc(-2 * var(--u));
+}
+
+.cell {
+  display: block;
+  width: var(--slot-m);
+  height: var(--slot-m);
+}
+
+.cell button[data-empty] {
+  border-style: dashed;
+  box-shadow: none;
+  background: var(--c-parch-50-55);
+}
+
+.kamas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.kamas b {
+  color: var(--c-text);
+}
+
+.kamas input {
+  width: calc(110 * var(--u));
+  height: calc(26 * var(--u));
+  padding: 0 var(--space-2);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: calc(7 * var(--u));
+  background: var(--c-field);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  text-align: right;
+  color: var(--c-text);
+}
+
+.note {
+  flex: 1;
+  align-self: center;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.note[data-locked] {
+  color: var(--c-danger);
+}
+
+.sent {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-m);
+  color: var(--c-text);
+}
+
+.sentActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(120 * var(--u));
+  left: 50%;
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-4);
+  transform: translateX(-50%);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: var(--radius-l);
+  background: var(--c-parch-50);
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
