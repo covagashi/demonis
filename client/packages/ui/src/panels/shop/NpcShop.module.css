@@ -1,0 +1,122 @@
+/* Maqueta v14 (.of-tabs, .sh-list, .sh-r, .sh-p, .of-btn, .hv-purse de comercio.js): manda sobre el texto de T7. */
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+.tabs {
+  flex: 1;
+  min-height: 0;
+}
+
+.tabs > div:last-child {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--c-parch-100);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-l);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+  min-width: 0;
+}
+
+.name b {
+  overflow: hidden;
+  font-size: var(--fs-m);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name small {
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price {
+  flex: none;
+  min-width: calc(64 * var(--u));
+  font-size: var(--fs-m);
+  text-align: right;
+}
+
+.qty {
+  flex: none;
+  width: calc(54 * var(--u));
+  height: var(--h-control-m);
+  font-family: inherit;
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  color: var(--c-text);
+  background: var(--c-field);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: var(--radius-m);
+}
+
+.qty::-webkit-inner-spin-button,
+.qty::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.empty {
+  margin: var(--space-5) 0;
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+.error {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+  background: var(--c-danger-bg);
+  border: var(--bw-2) solid var(--c-danger);
+  border-radius: var(--radius-m);
+}
+
+.purse {
+  flex: none;
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.purse b {
+  color: var(--c-text);
+}
