@@ -38,3 +38,15 @@ Generado por `oracle-proxy index`. Origen de cada captura: T5 del sprint 01.
 | `heroes/sets-consumables.jsonl` | `YHT` |
 | `heroes/world-follow.jsonl` | `YHT` |
 | `item/inventory-basic.jsonl` | `#` `1.43.7e|es` `AH` `AL` `ALK` `AQDELETE` `AR` `AS` `ASK` `AT` `ATK` `AV` `AX` `AYK` `Ac` `AdDctest` `Af` `Ages` `AlK` `As` `Ax` `AxK` `EW` `FO` `GC` `GCK` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `HCpzkdffoleksasikrezxprhsvicvrucuj` `HG` `ILS` `Im` `JO` `JS` `JX` `OAKO` `OM` `OQ` `OR` `OT` `Oa` `Od` `Ow` `Rx` `SL` `YAM` `YRC` `YSS` `ZHA` `ZPR` `ZS` `al` `cC` `cs` `dctest` `eL` `fC` |
+| `item/add-and-weight.jsonl` | `OAKO` `Ow` `cs` |
+| `item/equip-ring.jsonl` | `As` `OM` `OS` `OT` `Oa` `Ow` `ZPR` |
+| `item/destroy-partial.jsonl` | `As` `OQ` `Od` `Ow` `ZPR` |
+| `item/drop.jsonl` | `As` `GDO` `OD` `OQ` `Ow` `ZPR` |
+| `item/rarity.jsonl` | `OAKO` |
+| `stats/full-after-boost.jsonl` | `AB` `As` `Ow` `ZPR` |
+| `spell/upgrade-ok.jsonl` | `As` `Ow` `SB` `SUK` `ZPR` |
+| `spell/upgrade-error.jsonl` | `SB` `SUE` |
+| `spell/bar-move.jsonl` | `SL` `SM` |
+| `spell/bar-remove.jsonl` | `SL` `SR` |
+| `job/learn-miner.jsonl` | `As` `JN` `JO` `JS` `JX` `Ow` `ZPR` |
+| `job/options.jsonl` | `JO` |
