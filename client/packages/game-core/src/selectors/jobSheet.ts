@@ -1,12 +1,13 @@
 /**
  * Ficha de oficios para el panel (sprint 21 T8): tarjetas de oficio y especialización, recolección,
  * recetas y habilidades de un oficio con datos del lang (`jobs`, `skills`, `crafts`,
- * `interactiveobjects`, `items`) y de `JobsState`. La XP de recolección no viaja en el protocolo y
- * no se muestra.
+ * `interactiveobjects`, `items`) y de `JobsState`. La XP de recolección no viaja en el protocolo: sale
+ * de la tabla del servidor (`rules/jobHarvest.ts`).
  */
 
 import type { LangData } from "../lang/types";
 import { craftXp, JOB_XP_RATE, jobLevelForSlots } from "../rules/jobCraft";
+import { harvestXp } from "../rules/jobHarvest";
 import { JOB_MAX_LEVEL, jobWorkshopSlots } from "../rules/jobSlots";
 import type { JobEntry, JobOptions, SessionState } from "../state/types";
 import { jobName } from "./jobs";
@@ -109,6 +110,8 @@ export interface HarvestRow {
   max: number;
   /** Segundos de cosecha. */
   seconds: number;
+  /** XP por cosecha con el rate de Pippop; `null` si la habilidad no está en la tabla. */
+  xp: number | null;
 }
 
 export interface RecipeIngredient {
@@ -280,6 +283,7 @@ export function selectJobDetail(
         min: entry.min,
         max: entry.max,
         seconds: (entry.time ?? 0) / 1000,
+        xp: harvestXp(entry.skillId),
       });
       skills.push({ skillId: entry.skillId, name, workshop, kind: "harvest" });
       continue;

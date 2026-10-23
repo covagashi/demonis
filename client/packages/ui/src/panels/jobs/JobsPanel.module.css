@@ -321,8 +321,8 @@ button.card:hover {
   display: grid;
   flex: none;
   grid-template-columns: calc(40 * var(--u)) minmax(0, 1fr) repeat(
-      3,
-      calc(78 * var(--u))
+      4,
+      calc(70 * var(--u))
     );
   align-items: center;
   gap: calc(10 * var(--u));

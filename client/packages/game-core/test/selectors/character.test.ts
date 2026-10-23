@@ -36,7 +36,7 @@ const LANG: LangData = {
       "141": {
         n: "Presión",
         d: "Daños de tierra.",
-        i: { up: 141 },
+        i: { b: 1, bc: [7158042, 8341248, 16777215, 2039581], up: 141 },
         l1: [
           [[99, 9, 11, null, 0, 0, "", "1d3+8"]],
           [[99, 11, 13, null, 0, 0, "", "1d3+10"]],
@@ -172,6 +172,9 @@ describe("selectSpellBook", () => {
       upgrade: { ok: true, cost: 1, nextLevel: 2 },
     });
     expect(book?.rows[1]?.barPosition).toBeNull();
+    // Fondo del icono: los dos primeros colores de `i.bc` (maqueta v9, `tools/spells.py`).
+    expect(book?.rows[0]?.iconColors).toEqual([7158042, 8341248]);
+    expect(book?.rows[1]?.iconColors ?? null).toBeNull();
   });
 
   it("blocks the upgrade by points, level and automatic classes", () => {

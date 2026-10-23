@@ -151,6 +151,8 @@ export interface SpellRow {
   barPosition: number | null;
   /** Id del icono en el atlas `spellicons/up` (`i.up`). */
   iconId: number;
+  /** Fondo del icono: los dos primeros colores RGB de `i.bc`; `null` si el lang no los trae. */
+  iconColors: readonly [number, number] | null;
   /** PA del nivel actual (o del 1 si aún no lo tiene). */
   ap: number | null;
   upgrade:
@@ -170,6 +172,14 @@ export interface SpellBook {
 /** Clases 21 a 27: sus hechizos suben solos (`ModernSpellProgressionPolicy`) y no gastan puntos. */
 export function isAutomaticSpellClass(classId: number): boolean {
   return modernClassById(classId) !== undefined;
+}
+
+function iconColorsOf(bc: unknown): readonly [number, number] | null {
+  if (!Array.isArray(bc)) return null;
+  const [a, b] = bc as unknown[];
+  const first = num(a);
+  const second = num(b);
+  return first === null || second === null ? null : [first, second];
 }
 
 function spellEntry(lang: LangData, spellId: number): Rec | null {
@@ -233,6 +243,7 @@ export function selectSpellBook(
       learnLevel,
       barPosition: barPositionOf.get(id) ?? null,
       iconId: num(rec(entry?.i)?.up) ?? id,
+      iconColors: iconColorsOf(rec(entry?.i)?.bc),
       ap: grade?.ap ?? null,
       upgrade,
       downgradeRefund: level > 1 && !automatic ? level - 1 : 0,

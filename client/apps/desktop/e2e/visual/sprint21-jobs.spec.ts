@@ -34,9 +34,13 @@ test.afterEach(() => {
     rmSync(dir, { recursive: true, force: true });
 });
 
-/** Tres oficios de la maqueta: recolección (24), recetas (11) y una especialización (44). */
+/**
+ * Tres oficios de la maqueta: recolección (24), recetas (11) y una especialización (44). El `JS` del
+ * Minero 64 es el que da el servidor (`job/JobConstant.java:243-440`: mínimo 1, máximo con
+ * `nivel / 5`, tiempo `(12000 - nivel × 100) / 2` ms y probabilidad 79 % de `getChanceForMaxCase`).
+ */
 const JOB_LINES = [
-  "JS|24;24~1~14~0~5600,25~1~12~0~5600,26~1~10~0~5600,28~1~8~0~5600,29~1~6~0~5600,30~1~4~0~5600,32~6~0~0~74|11;20~5~0~0~74|44;113~3~0~0~12",
+  "JS|24;29~1~2~0~2800,55~1~4~0~2800,162~1~4~0~2800,56~1~6~0~2800,28~1~8~0~2800,26~1~10~0~2800,25~1~12~0~2800,24~1~14~0~2800,32~6~0~0~79|11;20~5~0~0~74|44;113~3~0~0~12",
   "JX|24;64;120175;122507;125671;|11;58;94175;94686;95937;|44;12;5800;6000;6900;",
   "JO0|0|0",
   "JO1|0|0",

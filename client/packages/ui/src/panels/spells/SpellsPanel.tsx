@@ -4,7 +4,12 @@ import {
   type SpellDetail,
   type SpellRow,
 } from "@dc/game-core";
-import { type ReactElement, type ReactNode, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+  useState,
+} from "react";
 
 import { Button } from "../../components/Button";
 import { Tooltip } from "../../components/Tooltip";
@@ -35,6 +40,18 @@ export interface SpellsPanelProps {
   initialPosition?: { x: number; y: number };
 }
 
+const hexColor = (rgb: number): string =>
+  `#${rgb.toString(16).padStart(6, "0")}`;
+
+/** Fondo del icono con los colores de `i.bc` del lang (maqueta v9: degradado radial). */
+function iconBackground(row: SpellRow): CSSProperties | undefined {
+  if (row.iconColors === null) return undefined;
+  const [outer, inner] = row.iconColors;
+  return {
+    background: `radial-gradient(circle at 40% 35%, ${hexColor(inner)}, ${hexColor(outer)})`,
+  };
+}
+
 function Icon({
   row,
   size,
@@ -48,6 +65,7 @@ function Icon({
     <span
       className={size > 40 ? styles.iconBig : styles.icon}
       data-locked={row.level === 0 || undefined}
+      style={iconBackground(row)}
     >
       {renderIcon?.(row, size) ?? (
         <span className={styles.initial} aria-hidden="true">

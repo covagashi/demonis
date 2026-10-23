@@ -68,6 +68,7 @@ export function spellRow(over: Partial<SpellRow> & { id: number }): SpellRow {
     learnLevel: 1,
     barPosition: null,
     iconId: over.id,
+    iconColors: null,
     ap: 3,
     upgrade: { ok: true, cost: 1, nextLevel: 2 },
     downgradeRefund: 0,

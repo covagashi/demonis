@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { LangData } from "../../src/lang/types";
 import { reduce } from "../../src/reduce";
 import { craftXp, jobLevelForSlots } from "../../src/rules/jobCraft";
+import { harvestXp } from "../../src/rules/jobHarvest";
 import {
   selectJobDetail,
   selectJobsOverview,
@@ -95,6 +96,7 @@ describe("job sheet selectors", () => {
         min: 1,
         max: 15,
         seconds: 5.6,
+        xp: null,
       },
       {
         skillId: 18,
@@ -105,9 +107,17 @@ describe("job sheet selectors", () => {
         min: 1,
         max: 13,
         seconds: 5.6,
+        xp: null,
       },
     ]);
     expect(detail?.recipeSkills).toEqual([]);
+  });
+
+  it("shows harvest XP from the server table times the job rate", () => {
+    // `job/JobConstant.java:437`: «Miner Fer» (skill 24) da 10 de XP base; Pippop, x3.
+    expect(harvestXp(24)).toBe(30);
+    expect(harvestXp(25)).toBe(45);
+    expect(harvestXp(32)).toBeNull();
   });
 
   it("lists recipes ordered by cases, with XP and slot fit", () => {

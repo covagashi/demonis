@@ -267,6 +267,10 @@ function Harvest({
               }),
             })}
           </span>
+          <span className={styles.kv}>
+            <em>{t("panels.jobs.harvest.xp")}</em>
+            {row.xp === null ? "?" : row.xp.toLocaleString("es")}
+          </span>
         </div>
       ))}
     </div>
