@@ -3,7 +3,7 @@ import { useActiveSession, useActiveSessionDo } from "@dc/ui";
 import { type ReactElement, useRef } from "react";
 
 import { useHeroWorldTeam } from "../heroes/HeroesHost";
-import { useActorMenu } from "../hud/useActorMenu";
+import { useActorMenu, useActorTalk } from "../hud/useActorMenu";
 import { WorldHost, type WorldHostProps } from "./WorldHost";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
@@ -49,6 +49,11 @@ export function ActiveWorld({
     },
     `${state?.sessionId ?? ""}:${state?.map?.id ?? ""}`,
   );
+  const talkToNpc = useActorTalk({
+    getState: () => live.current,
+    getLang: () => lang,
+    run: send,
+  });
   return (
     <WorldHost
       state={state}
@@ -58,6 +63,7 @@ export function ActiveWorld({
       testHooks={testHooks}
       onIntent={send}
       onActorMenu={openActorMenu}
+      onActorTalk={talkToNpc}
       {...(now === undefined ? {} : { now })}
       {...(animate === undefined ? {} : { animate })}
       {...(heroTeam === undefined ? {} : { heroTeam })}

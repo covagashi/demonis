@@ -101,15 +101,27 @@ describe("buildActorMenu", () => {
       ctx(),
     );
     expect(menu.map((m) => [m.id, m.label])).toEqual([
-      ["talk", "Hablar"],
       ["npc.action.1", "Comprar/Vender"],
       ["npc.action.2", "Intercambiar"],
+      ["talk", "Hablar"],
     ]);
-    // Ninguna de las intenciones de PNJ existe todavía (sprint 22).
+    // Sin las intenciones de PNJ (T2/T3) en `AVAILABLE_INTENTS`, todas salen deshabilitadas.
     for (const m of menu) {
-      expect(m.disabledReason).toBe("Disponible en el sprint 22");
+      expect(m.disabledReason).toBe("Disponible en breve");
       expect(m.intent).toBeUndefined();
     }
+  });
+
+  it("enables npc entries whose intent exists", () => {
+    const menu = buildActorMenu(
+      actorOf(npc({ id: -5, templateId: 23 })),
+      ctx({ availableIntents: new Set(["talkTo", "openNpcShop"]) }),
+    );
+    expect(menu.map((m) => [m.id, m.intent ?? m.disabledReason])).toEqual([
+      ["npc.action.1", { type: "openNpcShop", actorId: -5 }],
+      ["npc.action.2", "Disponible en breve"],
+      ["talk", { type: "talkTo", actorId: -5 }],
+    ]);
   });
 
   it("an npc without lang actions only talks", () => {

@@ -467,6 +467,12 @@ export {
   selectJobWorkshopSlots,
 } from "./selectors/jobs";
 export {
+  NPC_ACTION_TALK,
+  type NpcAction,
+  type NpcActionIntent,
+  selectNpcActions,
+} from "./selectors/npcActions";
+export {
   type CharacterListItem,
   type LoginErrorView,
   type ServerListItem,

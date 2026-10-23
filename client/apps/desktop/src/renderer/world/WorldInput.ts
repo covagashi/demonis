@@ -72,6 +72,9 @@ export interface WorldMenuRequest {
 }
 
 /** Puente con el estado de UI de pelea compartido (`fight/fightUi.ts`). */
+/** Ventana del doble clic sobre un PNJ, en ms del reloj de la sesión. */
+const NPC_DOUBLE_CLICK_MS = 400;
+
 export interface FightUiBridge {
   patch(patch: Partial<FightUiState>): void;
   register(commands: FightUiCommands): () => void;
@@ -87,6 +90,11 @@ export interface WorldInputDeps {
   openMenu(menu: WorldMenuRequest): void;
   /** Clic derecho sobre un actor (sprint 16): `screen` en px relativos al lienzo. */
   openActorMenu?(actorId: number, screen: { x: number; y: number }): void;
+  /**
+   * Doble clic izquierdo sobre un PNJ (sprint 22, T5): ejecuta «Hablar». Devuelve `false` si no
+   * pudo (la intención aún no existe, sesión cambiada); entonces el clic abre el menú.
+   */
+  talkToNpc?(actorId: number): boolean;
   /** Aviso de un fallo del selector (estado «error» del menú: no se abre y se registra). */
   warn(message: string): void;
   /** Sprint 18: ajustes de pelea (`advancedLos`); por defecto, se marcan las celdas válidas. */
@@ -489,6 +497,8 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     }
   };
 
+  let lastNpcClick: { id: number; at: number } | null = null;
+
   const onActor = (e: WorldEvent): void => {
     if (e.actorId === undefined) return;
     const fightState = inFight();
@@ -512,6 +522,18 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     }
     if (e.button !== 0) return;
     const actor = deps.getState()?.actors.get(e.actorId);
+    if (actor?.kind === "npc") {
+      // Sprint 22 (T5): un clic abre el menú del PNJ; el doble clic es «Hablar».
+      const t = now();
+      const double =
+        lastNpcClick !== null &&
+        lastNpcClick.id === actor.id &&
+        t - lastNpcClick.at <= NPC_DOUBLE_CLICK_MS;
+      lastNpcClick = double ? null : { id: actor.id, at: t };
+      if (double && deps.talkToNpc?.(actor.id) === true) return;
+      deps.openActorMenu?.(actor.id, e.screen);
+      return;
+    }
     if (actor?.kind !== "monsterGroup") return;
     deps.run({ type: "attackGroup", groupId: actor.id });
   };
