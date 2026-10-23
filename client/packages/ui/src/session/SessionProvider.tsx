@@ -68,3 +68,15 @@ export function useActiveSessionDo(): (intent: Intent) => IntentResult {
     [source],
   );
 }
+
+/** La sesión activa (para lotes que necesitan `getState` y `subscribe`, como `createBatchRunner`). */
+export function useActiveSessionHandle(): Session | undefined {
+  const source = useSource();
+  // Se relee en cada cambio de estado: la sesión activa puede cambiar (Héroes).
+  useSyncExternalStore(
+    source.subscribe,
+    source.activeState,
+    source.activeState,
+  );
+  return source.active();
+}
