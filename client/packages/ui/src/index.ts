@@ -204,6 +204,12 @@ export {
   InventoryPanel,
   SpellsPanel,
 } from "./panels";
+export type {
+  NpcDialogAnswer,
+  NpcDialogProps,
+  NpcDialogView,
+} from "./panels/dialog";
+export { NpcDialog } from "./panels/dialog";
 export type { JobOptionsValue, JobsPanelProps } from "./panels/jobs";
 export { JobsPanel } from "./panels/jobs";
 export {

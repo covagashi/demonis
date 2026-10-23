@@ -821,5 +821,9 @@
   "panels.spells.why.inFight": "No se bajan hechizos en combate",
   "panels.spells.refused": "No se pudo subir el hechizo",
   "panels.spells.refusedDown": "No se pudo bajar el hechizo",
-  "panels.spells.barFull": "La barra de hechizos está llena"
+  "panels.spells.barFull": "La barra de hechizos está llena",
+  "panels.dialog.endTalk": "Terminar la conversación",
+  "panels.dialog.skip": "Clic o Espacio para ver todo el texto",
+  "panels.dialog.answers": "Respuestas",
+  "panels.dialog.close": "Cerrar el diálogo"
 }

@@ -24,11 +24,13 @@ import { hydrateFightSettings } from "./hud/fightSettings";
 import { countSends } from "./net/countingTransport";
 import { createElectronTransport } from "./net/electronTransport";
 import { CharacterPanels } from "./panels/CharacterPanels";
+import { DialogHost } from "./panels/DialogHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import {
   ACTOR_LANG_FAMILIES,
   CHARACTER_LANG_FAMILIES,
+  DIALOG_LANG_FAMILIES,
   FIGHT_LANG_FAMILIES,
   HUD_LANG_FAMILIES,
   INVENTORY_LANG_FAMILIES,
@@ -59,6 +61,7 @@ async function start(): Promise<void> {
     ...PREGAME_LANG_FAMILIES,
     ...HUD_LANG_FAMILIES,
     ...CHARACTER_LANG_FAMILIES,
+    ...DIALOG_LANG_FAMILIES,
     ...FIGHT_LANG_FAMILIES,
     ...INVENTORY_LANG_FAMILIES,
   ]);
@@ -132,6 +135,7 @@ async function start(): Promise<void> {
           <FightPanels lang={lang} />
           <CharacterPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <InventoryPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <DialogHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }

@@ -1,0 +1,272 @@
+/* Maqueta v11 (.dl, .dl-face, .dl-art, .dl-name, .dl-talk, .dl-ans): manda sobre el texto de T6. */
+.dialog {
+  position: absolute;
+  top: calc(14 * var(--u));
+  left: calc(318 * var(--u));
+  z-index: var(--z-window);
+  display: flex;
+  align-items: flex-start;
+  width: calc(900 * var(--u));
+  font-family: var(--font-ui);
+  animation: dialog-in var(--t-med) ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-14 * var(--u)));
+  }
+}
+
+.face {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: calc(236 * var(--u));
+  margin-right: calc(-14 * var(--u));
+}
+
+.art {
+  position: relative;
+  height: calc(232 * var(--u));
+  overflow: hidden;
+  background: radial-gradient(
+    75% 70% at 50% 62%,
+    var(--c-parch-50),
+    var(--c-parch-300) 72%,
+    var(--c-parch-400)
+  );
+  border: calc(4 * var(--u)) solid var(--c-wood-600);
+  border-radius: calc(16 * var(--u));
+  box-shadow:
+    inset 0 0 0 var(--bw-3) var(--c-parch-200),
+    0 calc(8 * var(--u)) calc(20 * var(--u)) var(--c-shade-45);
+}
+
+.art img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: block;
+  width: calc(250 * var(--u));
+  transform: translateX(-50%);
+}
+
+.initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(96 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-500);
+}
+
+.name {
+  position: relative;
+  margin: calc(-22 * var(--u)) calc(14 * var(--u)) 0;
+  padding: calc(8 * var(--u)) calc(10 * var(--u));
+  font-size: calc(15 * var(--u));
+  font-weight: var(--fw-bold);
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: var(--c-text-inverse);
+  background: var(--c-wood-600);
+  border: var(--bw-3) solid var(--c-wood-950);
+  border-radius: calc(12 * var(--u));
+  box-shadow:
+    inset 0 var(--bw-2) 0 var(--c-light-15),
+    0 calc(4 * var(--u)) calc(10 * var(--u)) var(--c-shade-45);
+}
+
+.talk {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-top: calc(20 * var(--u));
+  padding: calc(18 * var(--u)) calc(22 * var(--u)) calc(14 * var(--u))
+    calc(34 * var(--u));
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: calc(16 * var(--u));
+  box-shadow:
+    0 0 0 calc(5 * var(--u)) var(--c-shade-15),
+    0 calc(14 * var(--u)) calc(30 * var(--u)) var(--c-shade-45),
+    inset 0 0 0 var(--bw-3) var(--c-parch-200);
+}
+
+/* Pico del bocadillo hacia el retrato. */
+.talk::before {
+  position: absolute;
+  top: calc(52 * var(--u));
+  left: calc(-15 * var(--u));
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  content: "";
+  background: var(--c-parch-50);
+  border-bottom: var(--bw-3) solid var(--c-wood-600);
+  border-left: var(--bw-3) solid var(--c-wood-600);
+  transform: rotate(45deg);
+}
+
+.close {
+  position: absolute;
+  top: calc(-13 * var(--u));
+  right: calc(-13 * var(--u));
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  cursor: pointer;
+  background: var(--c-accent);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 calc(-2 * var(--u)) 0 var(--c-shade-30),
+    inset 0 var(--bw-2) 0 var(--c-light-55);
+}
+
+.close:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent-glow);
+}
+
+.text {
+  max-height: calc(138 * var(--u));
+  padding-right: var(--space-2);
+  overflow: auto;
+  font-size: var(--fs-m);
+  line-height: 1.55;
+  color: var(--c-text);
+  white-space: pre-line;
+  cursor: default;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-wood-500) transparent;
+}
+
+.skip {
+  margin-top: var(--space-1);
+  font-size: calc(10 * var(--u));
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.answers {
+  display: grid;
+  gap: calc(5 * var(--u));
+  padding: calc(10 * var(--u)) 0 0;
+  margin: var(--space-3) 0 0;
+  list-style: none;
+  border-top: var(--bw-2) dashed var(--c-line);
+  opacity: 0;
+  transform: translateY(var(--space-1));
+  transition:
+    opacity var(--t-fast),
+    transform var(--t-fast);
+  pointer-events: none;
+}
+
+.answers[data-ready="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.answer {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  width: 100%;
+  padding: calc(6 * var(--u)) calc(10 * var(--u)) calc(6 * var(--u))
+    calc(6 * var(--u));
+  font: inherit;
+  font-size: calc(13 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+  text-align: left;
+  cursor: pointer;
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid transparent;
+  border-radius: calc(10 * var(--u));
+}
+
+.num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  font-size: var(--fs-xs);
+  color: var(--c-parch-50);
+  background: var(--c-wood-600);
+  border-radius: 50%;
+}
+
+.label {
+  flex: 1;
+}
+
+.tag {
+  flex: none;
+  padding: calc(2 * var(--u)) var(--space-2);
+  font-size: calc(10 * var(--u));
+  font-style: normal;
+  font-weight: var(--fw-bold);
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--c-parch-50);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-pill);
+}
+
+.answer:hover,
+.answer:focus-visible {
+  background: var(--c-selected);
+  border-color: var(--c-accent);
+  outline: none;
+}
+
+.answer:hover .num,
+.answer:focus-visible .num {
+  background: var(--c-accent);
+}
+
+.answer[data-kind="do"] .tag {
+  color: var(--c-white);
+  background: var(--c-accent-soft);
+  border-color: var(--c-accent-gold);
+}
+
+.answer[data-kind="end"] {
+  font-weight: 400;
+  color: var(--c-text-muted);
+  background: transparent;
+}
+
+.answer[data-kind="end"] .num {
+  background: var(--c-parch-400);
+}
+
+/* Esperando la respuesta del servidor: en gris y con cursor de espera. */
+.answer[data-pending="true"],
+.answer[data-pending="true"]:hover {
+  color: var(--c-text-muted);
+  cursor: wait;
+  background: var(--c-parch-300);
+  border-color: transparent;
+  opacity: 0.6;
+}
+
+.answer[data-pending="true"] .num,
+.answer[data-pending="true"]:hover .num {
+  background: var(--c-parch-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    animation: none;
+  }
+}
