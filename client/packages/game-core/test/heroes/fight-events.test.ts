@@ -80,7 +80,7 @@ const types = (events: readonly HeroEvent[]): string[] =>
   events.map((e) => e.type);
 
 describe("deriveHeroFightEvents", () => {
-  it("GJK emits fight-start", () => {
+  it("deriveHeroFightEvents: GJK emits fight-start", () => {
     const prev = state(null);
     const next = state(fightState({ phase: "placement" }));
     expect(deriveHeroFightEvents(prev, next, counter())).toEqual([
@@ -90,7 +90,7 @@ describe("deriveHeroFightEvents", () => {
     expect(deriveHeroFightEvents(next, { ...next }, counter())).toEqual([]);
   });
 
-  it("own GTS is controllable", () => {
+  it("deriveHeroFightEvents: own GTS is controllable", () => {
     const prev = state(fightState({ serial: 1, actor: -1 }));
     const next = state(fightState({ serial: 2, actor: 38 }));
     expect(deriveHeroFightEvents(prev, next, counter())).toEqual([
@@ -99,7 +99,7 @@ describe("deriveHeroFightEvents", () => {
     ]);
   });
 
-  it("other actor GTS is not controllable", () => {
+  it("deriveHeroFightEvents: other actor GTS is not controllable", () => {
     const prev = state(fightState({ serial: 0 }));
     const next = state(fightState({ serial: 1, actor: -1 }));
     expect(deriveHeroFightEvents(prev, next, counter())).toEqual([
@@ -110,7 +110,7 @@ describe("deriveHeroFightEvents", () => {
     expect(start).toMatchObject({ actorId: "39", controllable: false });
   });
 
-  it("controlled actor (AI) counts as controllable", () => {
+  it("deriveHeroFightEvents: controlled actor (AI) counts as controllable", () => {
     const prev = state(fightState({ serial: 1, actor: -1 }));
     // `GTS` de la invocación y `AI` ya aplicado.
     const next = state(fightState({ serial: 2, actor: -2, controlled: -2 }));
@@ -123,7 +123,7 @@ describe("deriveHeroFightEvents", () => {
     ]);
   });
 
-  it("spectator never controllable", () => {
+  it("deriveHeroFightEvents: spectator never controllable", () => {
     const prev = state(fightState({ serial: 0, spectator: true }));
     const next = state(
       fightState({ serial: 1, actor: 38, controlled: 38, spectator: true }),
@@ -133,7 +133,7 @@ describe("deriveHeroFightEvents", () => {
     ]);
   });
 
-  it("repeated actor still emits turn-start", () => {
+  it("deriveHeroFightEvents: repeated actor still emits turn-start", () => {
     const prev = state(fightState({ serial: 3, actor: 38 }));
     const next = state(fightState({ serial: 4, actor: 38 }));
     expect(deriveHeroFightEvents(prev, next, counter())).toEqual([
@@ -142,7 +142,7 @@ describe("deriveHeroFightEvents", () => {
     ]);
   });
 
-  it("turn-end before turn-start", () => {
+  it("deriveHeroFightEvents: turn-end before turn-start", () => {
     const open = state(fightState({ serial: 1, actor: 38 }));
     // GTF: turno cerrado.
     const closed = state(fightState({ serial: 1, actor: null }));
@@ -158,7 +158,7 @@ describe("deriveHeroFightEvents", () => {
     expect(deriveHeroFightEvents(closed, { ...closed }, counter())).toEqual([]);
   });
 
-  it("GE emits fight-end last", () => {
+  it("deriveHeroFightEvents: GE emits fight-end last", () => {
     const open = state(fightState({ serial: 2, actor: 38 }));
     const ended = state(fightState({ phase: "ended", serial: 2, actor: 38 }));
     expect(types(deriveHeroFightEvents(open, ended, counter()))).toEqual([
@@ -178,7 +178,7 @@ describe("deriveHeroFightEvents", () => {
 });
 
 describe("scenario fight-3", () => {
-  it("switches to playing hero and back to primary", async () => {
+  it("scenario fight-3 switches to playing hero and back to primary", async () => {
     const text = Object.values(raw)[0];
     expect(typeof text, "falta sprint20-fight-3.jsonl").toBe("string");
     const records = String(text)
@@ -273,7 +273,7 @@ describe("scenario fight-3", () => {
 });
 
 describe("turnAttention", () => {
-  it("flashes only when unfocused", () => {
+  it("turnAttention: flashes only when unfocused", () => {
     expect(
       turnAttention({ notice: "turn-active", focused: false, name: "Dcdos" }),
     ).toEqual({ title: "Te toca: Dcdos · Demonis", flash: true });

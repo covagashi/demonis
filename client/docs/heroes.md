@@ -563,7 +563,8 @@ Todo se exporta desde `@dc/game-core`. Hasta que cada tarea entregue su cuerpo, 
 5. **Intercambio observado por cambio.** `exchange` puede pasar por estados de un solo paquete
    (`result`, `ERE` sin intercambio, que se borran con el paquete siguiente). T9 observa cada
    cambio con `session.subscribe` y usa el sondeo de 200 ms solo para contar los 40 intentos de
-   cada etapa.
+   cada etapa. Un intercambio que ya tenía `result` al empezar (de una transferencia o un `ERE`
+   anterior, sin paquete después) no es de esta transferencia: T9 lo trata como ausente.
 6. **Grupo con solo invitación.** `PIK` donde el personaje es el invitado crea `PartyState` con
    `leaderId: null`, `leaderName: null`, `members` vacío e `invite`.
 7. **Transferencia, guids.** `TransferStack.guid` es el número del inventario (hex en `ASK` y
@@ -699,6 +700,7 @@ devuelven acciones por callbacks; el pegamento vive en `apps/desktop/src/rendere
 | D24 | `createQuestSync({ manager, sessions })` | Sin reloj: la hora del aviso es el `at` del ticket | El reducer ya la guarda |
 | D25 | `planStages` dentro de `plan()` | `planStages(kind, loot)` exportada y hecha en T1 | Tabla pura que también lee la UI (barra de etapa) |
 | D26 | `ItemInstance` en `game-core` | Tipos en `packages/protocol/src/items/itemString.ts`; `game-core` los reexporta. `InventoryState.tool` sigue `ItemInstance \| null` (el sprint 21 dice `number \| null`) | `parseItemString` está en `protocol`, que no importa `game-core`; `tool` es del sprint 21 |
+| D27 | Reducers mínimos en `packages/game-core/src/state/{party,exchange,inventory}.ts` | Están en `packages/game-core/src/reducers/{party,exchange,inventory}.ts`; los tipos, en `state/types.ts` | Es la carpeta de los reducers de la sesión (`account`, `map`, `hud`...); `state/` solo tiene tipos, estado inicial y selectores |
 
 ## 16. Preguntas abiertas (sprint 20)
 

@@ -275,6 +275,20 @@ export function createInventoryTransfer(
       return fail(TEXTS.connect, null);
     }
     const sides = [donor, recipient] as const;
+    /**
+     * Intercambio ya terminado al empezar (`result` puesto por un `EV`, `ERE` o `EVa` anterior que
+     * sigue en el estado hasta el paquete siguiente, §13.5): no es de esta transferencia.
+     */
+    const leftover = sides.map((side) => {
+      const exchange = side.session.getState().exchange;
+      return exchange !== null && exchange.result !== undefined
+        ? exchange
+        : null;
+    });
+    const exchangeOf = (i: number, state: SessionState) =>
+      state.exchange !== null && state.exchange === leftover[i]
+        ? null
+        : state.exchange;
     const seen: [Seen, Seen] = [
       {
         refused: null,
@@ -301,7 +315,7 @@ export function createInventoryTransfer(
         if (sessions.get(side.id) !== side.session) return;
         const state = side.session.getState();
         record.last = state;
-        const exchange = state.exchange;
+        const exchange = exchangeOf(i, state);
         if (exchange === null) return;
         if (exchange.lastError !== null && record.refused === null) {
           record.refused = exchange.lastError;
@@ -391,14 +405,16 @@ export function createInventoryTransfer(
         tick();
       });
 
-    const states = () =>
-      [donor.session.getState(), recipient.session.getState()] as const;
+    /** Intercambio de cada lado, sin el que ya estaba terminado al empezar. */
+    const exchanges = () =>
+      [
+        exchangeOf(0, donor.session.getState()),
+        exchangeOf(1, recipient.session.getState()),
+      ] as const;
 
     /** Contenido exacto en los dos lados: lo añadido y nada más, sin kamas. */
     const exact = (): boolean => {
-      const [a, b] = states();
-      const u = a.exchange;
-      const v = b.exchange;
+      const [u, v] = exchanges();
       return (
         u !== null &&
         v !== null &&
@@ -424,7 +440,7 @@ export function createInventoryTransfer(
       const sessionsView = sides.map((side, i): TransferDiagnosticSession => {
         const record = seen[i] as Seen;
         const state = record.last;
-        const exchange = state.exchange;
+        const exchange = exchangeOf(i, state);
         return {
           character: side.characterId,
           map: state.map?.id ?? null,
@@ -457,7 +473,8 @@ export function createInventoryTransfer(
     try {
       if (closed) throw new TransferFailure(TEXTS.closed);
       guard();
-      const [a, b] = states();
+      const a = donor.session.getState();
+      const b = recipient.session.getState();
       if (exchangeOpen(a) || exchangeOpen(b)) {
         throw new TransferFailure(TEXTS.open);
       }
@@ -473,10 +490,10 @@ export function createInventoryTransfer(
       requested = true;
       send(inviting, { type: "requestTrade", playerId: invited.characterNum });
       await wait(() => {
-        const [x, y] = states();
+        const [x, y] = exchanges();
         return (
-          x.exchange?.peerId === recipient.characterNum &&
-          y.exchange?.peerId === donor.characterNum
+          x?.peerId === recipient.characterNum &&
+          y?.peerId === donor.characterNum
         );
       });
 
@@ -484,8 +501,8 @@ export function createInventoryTransfer(
       enter("accept");
       send(invited, { type: "acceptTrade" });
       await wait(() => {
-        const [x, y] = states();
-        return x.exchange?.phase === "open" && y.exchange?.phase === "open";
+        const [x, y] = exchanges();
+        return x?.phase === "open" && y?.phase === "open";
       });
 
       // 3. Una pila cada vez, confirmada en los dos lados antes de la siguiente.
@@ -508,10 +525,7 @@ export function createInventoryTransfer(
       // 4. Listo del donante con el contenido exacto.
       enter("readySource");
       send(donor, { type: "toggleReady" });
-      await wait(
-        () =>
-          exact() && donor.session.getState().exchange?.ready.local === true,
-      );
+      await wait(() => exact() && exchanges()[0]?.ready.local === true);
 
       // 5. Listo del receptor: `EVa` en los dos.
       enter("readyTarget");

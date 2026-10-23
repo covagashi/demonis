@@ -517,6 +517,21 @@ describe("transfer", () => {
     expect(env.states.h3.inventory.items.size).toBe(2);
   });
 
+  it("transfer: ignores a finished exchange left from before", async () => {
+    // `EV`/`ERE`/`EVa` dejan el intercambio con `result` hasta el paquete siguiente (§13.5): si
+    // la sesión no recibe nada más, la transferencia nueva no puede tomarlo como suyo.
+    for (const leftover of ["EREE", "EV"]) {
+      const env = setup();
+      if (leftover === "EV") env.deliver("h3", "ERK39|40|1");
+      env.deliver("h3", leftover);
+      expect(env.states.h3.exchange?.result).toBe("cancelled");
+      simulate(env);
+      const done = env.transfer.run(request());
+      await env.clock.runUntilIdle();
+      await expect(done, leftover).resolves.toEqual({ ok: true, moved: 2 });
+    }
+  });
+
   it("transfer: never retries after refusal", async () => {
     const env = setup();
     simulate(env, { refuse: "O" });

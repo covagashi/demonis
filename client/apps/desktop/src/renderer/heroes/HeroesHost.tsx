@@ -265,10 +265,13 @@ export function HeroesHost({
     ): Promise<ParseResult<HeroesPreferences>> => {
       const parsed = parsePreferences(next);
       if (!parsed.ok) return parsed;
+      // Al controlador ya, sin esperar al efecto del render: quien espera esta promesa (p. ej.
+      // `follow.invalidate()` del panel) tiene que ver las preferencias nuevas.
+      controller.setPreferences(parsed.value);
       setPreferences(parsed.value);
       return persist === null ? parsed : persist.savePreferences(parsed.value);
     },
-    [persist],
+    [controller, persist],
   );
   const saveControls = useCallback(
     async (next: HeroesControls): Promise<ParseResult<HeroesControls>> => {

@@ -519,6 +519,51 @@ describe("WorldFollow (sprint 20, T8)", () => {
     expect(text(t.follow, "h2")).toBe("Mismo mapa");
   });
 
+  it("follow: settling on another cell suspends interrupted", async () => {
+    const t = await setup({ heroes: 2 });
+    t.masterWalks(100);
+    const line = t.moves("h2")[0] ?? "";
+    const g = t.grid("h2");
+    const cells =
+      expandPath(
+        decodePath(`a${cellToCode(28)}${line.slice(5)}`),
+        g.width,
+        g.cellCount,
+      ) ?? [];
+    const full = cells[0] === 28 ? cells : [28, ...cells];
+    const short = full.slice(0, -1);
+    expect(short.length).toBeGreaterThan(1);
+    // El servidor difunde un camino más corto: llega a otra celda del mismo mapa.
+    t.hero("h2").world.emit(
+      `GA9;1;40;a${cellToCode(28)}${encodePath(short, g.width)}`,
+    );
+    t.clock.advance(5000);
+    expect(text(t.follow, "h2")).toBe("Suspendido: trayecto interrumpido");
+    t.masterWalks(28, 8, 100);
+    t.clock.advance(5000);
+    expect(t.moves("h2")).toHaveLength(1);
+  });
+
+  it("follow: legacy graphics never walk on the same map", async () => {
+    const t = await setup({ heroes: 3, follow: { graphics: "legacy" } });
+    t.masterWalks(100);
+    t.clock.advance(500);
+    expect(t.moves("h2")).toHaveLength(0);
+    expect(t.moves("h3")).toHaveLength(0);
+  });
+
+  it("follow: gather moves only the given heroes even when disabled", async () => {
+    const t = await setup({ heroes: 3, follow: { enabled: false } });
+    t.follow.gather(["h3"]);
+    t.clock.advance(500);
+    expect(t.moves("h2")).toHaveLength(0);
+    expect(t.moves("h3")).toHaveLength(1);
+    expect(t.follow.snapshot().lastRoute).toMatchObject({
+      cell: 28,
+      only: ["h3"],
+    });
+  });
+
   it("follow: other map is desynchronized", async () => {
     const t = await setup({ heroes: 3, maps: { h3: 4 } });
     expect(text(t.follow, "h3")).toBe("Desincronizado: otro mapa");

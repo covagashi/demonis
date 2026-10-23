@@ -498,6 +498,59 @@ describe("TeamPlanner", () => {
     expect((await t.planner.run(c.token)).ok).toBe(false);
   });
 
+  it("run: stop sends nothing more and keeps results", async () => {
+    const t = setup();
+    let stop = false;
+    const base = defaultPolicy();
+    t.setPolicy((call) => {
+      if (call.session === "h2" && call.action === "travel") stop = true;
+      return base(call);
+    });
+    const out = await t.planner.run(prepared(t).token, {
+      shouldStop: () => stop,
+    });
+    expect(out.ok).toBe(false);
+    expect(t.actions()).toEqual([
+      "h1:grant",
+      "h1:group",
+      "h2:group",
+      "h3:group",
+      "h1:grant",
+      "h1:travel",
+      "h2:travel",
+    ]);
+    expect(statuses(t.planner.snapshot().last)).toEqual([
+      "h1:group:confirmed",
+      "h2:group:confirmed",
+      "h3:group:confirmed",
+      "h1:travel:confirmed",
+      "h2:travel:confirmed",
+    ]);
+    expect(t.planner.snapshot().running).toBe(false);
+  });
+
+  it("run: target identity change mid-run refuses that hero only", async () => {
+    const t = setup();
+    const base = defaultPolicy();
+    t.setPolicy((call) => {
+      if (call.session === "h1" && call.action === "travel") {
+        t.row(2).epoch = 2;
+        t.touch();
+      }
+      return base(call);
+    });
+    const out = await t.planner.run(prepared(t).token);
+    if (!out.ok) throw new Error(out.error);
+    expect(t.actions().filter((a) => a.startsWith("h3:"))).toEqual([
+      "h3:group",
+    ]);
+    expect(statuses(out.results.filter((r) => r.id === "h3"))).toEqual([
+      "h3:group:confirmed",
+      "h3:travel:refused",
+    ]);
+    expect(out.results.filter((r) => r.id === "h2")).toHaveLength(5);
+  });
+
   it("run: grant lists every target character", async () => {
     const t = setup(4);
     t.row(3).status = "disconnected";
