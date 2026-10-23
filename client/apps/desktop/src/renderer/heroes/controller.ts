@@ -99,6 +99,8 @@ export interface HeroesController {
   enable(): void;
   /** Estado de la sesión `id`, `null` si no existe. Misma identidad mientras no cambie. */
   sessionState(id: SessionId): SessionState | null;
+  /** Sesión `id` del registro, `null` si no existe (solo la usan los ganchos de pruebas). */
+  session(id: SessionId): Session | null;
   /** Avisa con cualquier cambio de cualquier sesión (para `useHeroCard`). Devuelve la baja. */
   subscribeSessions(listener: () => void): () => void;
   /** Orquestadores del equipo; `null` con el modo Héroes apagado. Misma identidad mientras vivan. */
@@ -372,6 +374,7 @@ export function createHeroesController(
       syncTeam();
     },
     sessionState: (id) => registry.get(id)?.getState() ?? null,
+    session: (id) => registry.get(id) ?? null,
     subscribeSessions(listener) {
       listeners.add(listener);
       return () => {
