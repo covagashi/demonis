@@ -509,9 +509,9 @@ export function handleIntent(
     case "removeIngredient":
       return removeIngredientIntent(state, intent, now);
     case "craft":
-      return craftIntent(state, intent, now);
+      return craftIntent(state, intent, now, lang);
     case "craftRepeat":
-      return craftRepeatIntent(state, intent, now);
+      return craftRepeatIntent(state, intent, now, lang);
     case "stopRepeat":
       return stopRepeatIntent(state, intent, now);
     case "replayLastCraft":

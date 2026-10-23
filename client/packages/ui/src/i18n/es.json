@@ -1217,6 +1217,7 @@
   "craft.unknownHint": "No es ninguna receta de este taller",
   "craft.invalid": "Esta combinación no es una receta",
   "craft.failed": "Fallo al fabricar",
+  "craft.cannotPlace": "No caben los ingredientes de esta receta en la mesa",
   "craft.success": "Éxito 100 %",
   "craft.successXp": "Éxito 100 % · {xp} XP por objeto",
   "craft.crafted": "Fabricado: {n} × {name}",

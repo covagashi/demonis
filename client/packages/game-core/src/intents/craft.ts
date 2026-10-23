@@ -7,6 +7,8 @@
 
 import { out } from "@dc/protocol";
 
+import { matchRecipe } from "../craft/recipes";
+import { EMPTY_LANG, type LangData } from "../lang/types";
 import type { CraftState } from "../state/craft";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
@@ -80,23 +82,53 @@ export function removeIngredientIntent(
   return send(state, out.exchange.removeItem(intent.guid, intent.quantity));
 }
 
+/** Si la mesa no coincide con ninguna receta del lang (sin lang, siempre). Ver `reduceCraftResult`. */
+function tableHasNoRecipe(craft: CraftState, lang: LangData): boolean {
+  const byTemplate = new Map<number, number>();
+  for (const [guid, qty] of craft.ingredients) {
+    const template = craft.templates.get(guid);
+    if (template === undefined) return true;
+    byTemplate.set(template, (byTemplate.get(template) ?? 0) + qty);
+  }
+  return matchRecipe(byTemplate, lang, craft.skillId) === null;
+}
+
+function withNoRecipe(
+  outcome: IntentOutcome,
+  craft: CraftState,
+  lang: LangData,
+): IntentOutcome {
+  return {
+    ...outcome,
+    state: {
+      ...outcome.state,
+      world: {
+        ...outcome.state.world,
+        craft: { ...craft, noRecipe: tableHasNoRecipe(craft, lang) },
+      },
+    },
+  };
+}
+
 /** `EK`: sin ingredientes se rechaza en local. */
 export function craftIntent(
   state: SessionState,
   _intent: CraftNowIntent,
   _now: number,
+  lang: LangData = EMPTY_LANG,
 ): IntentOutcome {
   const craft = open(state);
   if (typeof craft === "string") return refuse(state, craft);
   if (craft.ingredients.size === 0) return refuse(state, "invalid");
   if (craft.repeat !== null) return refuse(state, "busy");
-  return send(state, out.exchange.ready());
+  return withNoRecipe(send(state, out.exchange.ready()), craft, lang);
 }
 
 export function craftRepeatIntent(
   state: SessionState,
   intent: CraftRepeatIntent,
   _now: number,
+  lang: LangData = EMPTY_LANG,
 ): IntentOutcome {
   const craft = open(state);
   if (typeof craft === "string") return refuse(state, craft);
@@ -112,7 +144,11 @@ export function craftRepeatIntent(
       ...state,
       world: {
         ...state.world,
-        craft: { ...craft, pendingRepeat: intent.times },
+        craft: {
+          ...craft,
+          pendingRepeat: intent.times,
+          noRecipe: tableHasNoRecipe(craft, lang),
+        },
       },
     },
   };

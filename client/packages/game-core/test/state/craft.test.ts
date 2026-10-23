@@ -97,23 +97,68 @@ describe("craft state", () => {
   });
 
   it("reduces craft fail EcEI", () => {
+    // Mesa con receta válida (harina + agua = 468): el `EI` no vacía la mesa.
     const table = feed(reduce, bakery(), [
       "EMKO+557368|3|100",
       "EMKO+557368|1|100",
+      "EMKO+557369|1|100",
     ]);
-    expect(table.world.craft?.ingredients.get(FLOUR)).toBe(1);
-    const failed = feed(reduce, table, ["Ow333|10099", "EcEI", "IO38|-"]);
+    const sent = handleIntent(table, { type: "craft" }, 0, LANG);
+    expect(sent.state.world.craft?.noRecipe).toBe(false);
+    const failed = feed(reduce, sent.state, ["Ow333|10099", "EcEI", "IO38|-"]);
     expect(failed.world.craft?.result).toEqual({
       failed: true,
       reason: "invalid",
     });
-    // La receta no válida deja la mesa como estaba y no guarda receta.
     expect(failed.world.craft?.ingredients.get(FLOUR)).toBe(1);
     expect(failed.world.craft?.lastRecipe).toBeNull();
     // Quitar el último ingrediente vacía la pila.
-    const removed = feed(reduce, failed, ["EMKO-557368"]);
+    const removed = feed(reduce, failed, ["EMKO-557368", "EMKO-557369"]);
     expect(removed.world.craft?.ingredients.size).toBe(0);
     expect(removed.world.craft?.result).toBeNull();
+  });
+
+  it("empties the table on EcEI when no recipe matches", () => {
+    // `JobAction.java:364-368`: receta inexistente, el servidor vacía la mesa.
+    const table = feed(reduce, bakery(), ["EMKO+557368|1|100"]);
+    const sent = handleIntent(table, { type: "craft" }, 0, LANG);
+    expect(sent.state.world.craft?.noRecipe).toBe(true);
+    const failed = feed(reduce, sent.state, ["EcEI", "IO38|-"]);
+    expect(failed.world.craft?.ingredients.size).toBe(0);
+    expect(failed.world.craft?.templates.size).toBe(0);
+    expect(failed.world.craft?.result).toMatchObject({ failed: true });
+    // Sin lang tampoco se sabe: se vacía.
+    const blind = feed(
+      reduce,
+      handleIntent(table, { type: "craft" }, 0).state,
+      ["EcEI"],
+    );
+    expect(blind.world.craft?.ingredients.size).toBe(0);
+  });
+
+  it("releases pendingRepeat when the series does not start", () => {
+    const table = feed(reduce, bakery(), TABLE);
+    const sent = handleIntent(
+      table,
+      { type: "craftRepeat", times: 3 },
+      0,
+      LANG,
+    );
+    expect(sent.state.world.craft?.pendingRepeat).toBe(3);
+    const failed = feed(reduce, sent.state, ["EcEI"]);
+    expect(failed.world.craft?.pendingRepeat).toBeNull();
+  });
+
+  it("keeps interrupted when Ea1 follows Ea2", () => {
+    const table = feed(reduce, bakery(), TABLE);
+    const sent = handleIntent(
+      table,
+      { type: "craftRepeat", times: 3 },
+      0,
+      LANG,
+    );
+    const stopped = feed(reduce, sent.state, ["EA0", "Ea2", "Ea1"]);
+    expect(stopped.world.craft?.repeatEnd).toBe("interrupted");
   });
 
   it("tracks repeat progress", () => {
@@ -248,6 +293,12 @@ describe("harvest state", () => {
     const started = feed(reduce, worldState(), ["GA0;501;38;336,5950"], 10);
     const cut = feed(reduce, started, ["GA0;0;38"], 50);
     expect(cut.world.harvest?.endedAt).toBe(50);
+    // Cualquier acción propia que no sea la recolección la corta (p. ej. un hechizo, tipo 300).
+    const spell = feed(reduce, started, ["GA0;300;38;1"], 60);
+    expect(spell.world.harvest?.endedAt).toBe(60);
+    // Y empezar una pelea también.
+    const fight = feed(reduce, started, ["GJK2|1|1|0|0|0"], 70);
+    expect(fight.world.harvest?.endedAt).toBe(70);
   });
 });
 

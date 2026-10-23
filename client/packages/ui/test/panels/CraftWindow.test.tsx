@@ -85,13 +85,17 @@ function view(over: Partial<CraftView> = {}): CraftView {
   };
 }
 
-function mount(v: CraftView, onIntent = vi.fn(() => ({ ok: true }) as const)) {
+function mount(
+  v: CraftView,
+  onIntent = vi.fn(() => ({ ok: true }) as const),
+  inventory: ReadonlyMap<number, ItemInstance> = INVENTORY,
+) {
   const onClose = vi.fn();
   render(
     <WindowManager store={memoryStore()}>
       <CraftWindow
         view={v}
-        inventory={INVENTORY}
+        inventory={inventory}
         lang={LANG}
         objectName="Horno"
         onIntent={onIntent}
@@ -116,6 +120,62 @@ describe("CraftWindow", () => {
       { type: "addIngredient", guid: 1, quantity: 1 },
       { type: "addIngredient", guid: 2, quantity: 1 },
     ]);
+  });
+
+  it("places a recipe from split stacks", () => {
+    const split = new Map<number, ItemInstance>([
+      [1, item(1, 285, 3)],
+      [3, item(3, 285, 2)],
+      [2, item(2, 311, 25)],
+    ]);
+    const recipe = {
+      ...RECIPE,
+      ingredients: [
+        { templateId: 285, quantity: 5 },
+        { templateId: 311, quantity: 1 },
+      ],
+      craftable: 1,
+    };
+    const { onIntent } = mount(
+      view({ slots: 3, recipes: [recipe] }),
+      undefined,
+      split,
+    );
+    fireEvent.click(screen.getByRole("tab", { name: /Recetas/u }));
+    fireEvent.click(screen.getByTestId("craft-recipe"));
+    const calls = (onIntent.mock.calls as unknown as [Intent][]).map(
+      ([intent]) => intent,
+    );
+    expect(calls).toEqual([
+      { type: "addIngredient", guid: 1, quantity: 3 },
+      { type: "addIngredient", guid: 3, quantity: 2 },
+      { type: "addIngredient", guid: 2, quantity: 1 },
+    ]);
+  });
+
+  it("warns and sends nothing when split stacks do not fit the slots", () => {
+    const split = new Map<number, ItemInstance>([
+      [1, item(1, 285, 3)],
+      [3, item(3, 285, 2)],
+      [2, item(2, 311, 25)],
+    ]);
+    const recipe = {
+      ...RECIPE,
+      ingredients: [
+        { templateId: 285, quantity: 5 },
+        { templateId: 311, quantity: 1 },
+      ],
+      craftable: 1,
+    };
+    const { onIntent } = mount(
+      view({ slots: 2, recipes: [recipe] }),
+      undefined,
+      split,
+    );
+    fireEvent.click(screen.getByRole("tab", { name: /Recetas/u }));
+    fireEvent.click(screen.getByTestId("craft-recipe"));
+    expect(onIntent).not.toHaveBeenCalled();
+    expect(screen.getByTestId("craft-notice")).toBeTruthy();
   });
 
   it("puts one or ten from the bag and removes on right click", () => {
