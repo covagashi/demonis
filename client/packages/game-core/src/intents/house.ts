@@ -108,7 +108,10 @@ export function closeHouseDialogIntent(
   if (!inWorld(state)) return refuse(state, "phase");
   if (state.world.houseDialog === null) return refuse(state, "unavailable");
   return send(
-    { ...state, world: { ...state.world, houseDialog: null } },
+    {
+      ...state,
+      world: { ...state.world, houseDialog: null, lastSkill: null },
+    },
     out.house.closeDialog(),
   );
 }

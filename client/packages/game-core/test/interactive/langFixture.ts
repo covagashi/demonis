@@ -40,6 +40,9 @@ export const LANG_ES: LangData = {
       "111": { d: "Regenerarse", io: 60, j: 1 },
       "98": { c: "O&!S?V:X", d: "Vender", io: 70, j: 1 },
       "84": { d: "Entrar", io: 70, j: 1 },
+      "104": { d: "Abrir", io: 85, j: 1 },
+      "175": { c: "L?V:-", d: "Acceder", io: 120, j: 1 },
+      "176": { c: "!N&!O&S?V:X", d: "Comprar", io: 120, j: 1 },
     },
   },
 };

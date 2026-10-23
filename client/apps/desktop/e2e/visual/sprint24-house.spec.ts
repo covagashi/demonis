@@ -69,10 +69,7 @@ function variant(lines: readonly string[], delayMs = 0): string {
   return file;
 }
 
-async function open(
-  lines: readonly string[],
-  delayMs = 0,
-): Promise<Launched> {
+async function open(lines: readonly string[], delayMs = 0): Promise<Launched> {
   requireAssets();
   const userData = mkdtempSync(join(tmpdir(), "dc-s24-house-ud-"));
   temps.push(userData);
@@ -123,7 +120,12 @@ test("sprint24: code pad", async () => {
     const { page } = launched;
     // Skill 84 (entrar en casa, `GameCase.java:1120-1208`) sobre una celda junto al personaje.
     const sent = await page.evaluate(
-      () => window.__dcTest?.intent({ type: "useObject", cell: 299, skillId: 84 }) ?? null,
+      () =>
+        window.__dcTest?.intent({
+          type: "useObject",
+          cell: 299,
+          skillId: 84,
+        }) ?? null,
     );
     expect(sent).toMatchObject({ ok: true });
     const pad = page.getByTestId("code-pad");

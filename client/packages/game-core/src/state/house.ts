@@ -178,9 +178,10 @@ export function reduceHouse(
         },
       }));
     case "house.close":
-      return state.world.houseDialog === null
+      // `hV` termina la acción de casa: también se suelta la skill enviada.
+      return state.world.houseDialog === null && state.world.lastSkill === null
         ? state
-        : setWorld(state, { houseDialog: null });
+        : setWorld(state, { houseDialog: null, lastSkill: null });
     case "house.guild":
       return patchHouse(state, packet.houseId, (h) => ({
         ...h,
@@ -200,9 +201,10 @@ function reduceCode(
   packet: PacketOf<"house.code">,
 ): SessionState {
   if ("close" in packet) {
-    return state.world.codePad === null
+    // `KV` cierra el teclado: la skill enviada ya no vale para el siguiente `KCK`.
+    return state.world.codePad === null && state.world.lastSkill === null
       ? state
-      : setWorld(state, { codePad: null });
+      : setWorld(state, { codePad: null, lastSkill: null });
   }
   if ("wrong" in packet) {
     const pad = state.world.codePad;

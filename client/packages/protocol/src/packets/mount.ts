@@ -241,10 +241,12 @@ function parseRide(line: string): MountRidePacket {
   return { kind: "mount.ride", riding: body === "+" };
 }
 
+// common/SocketManager.java:229-233
 function parseXp(line: string): MountXpPacket {
   return { kind: "mount.xp", percent: int(rest(line, "Rx"), "Rx.percent") };
 }
 
+// common/SocketManager.java:235-238
 function parseName(line: string): MountNamePacket {
   return { kind: "mount.name", name: nonEmpty(rest(line, "Rn"), "Rn.name") };
 }
@@ -286,6 +288,7 @@ function parseParkSale(line: string): MountParkSalePacket {
   };
 }
 
+// common/SocketManager.java:2344 (GAME_SEND_R_PACKET), llamado desde game/GameClient.java:9770,9785,9886
 function parseParkClose(line: string): MountParkClosePacket {
   if (line !== "Rv") fail("Rv: sobran caracteres");
   return { kind: "mount.parkClose" };
@@ -349,13 +352,13 @@ export const MOUNT_ENTRIES: readonly FamilyEntry<MountPacket>[] = [
   {
     prefix: "Rx",
     kind: "mount.xp",
-    source: "game/GameClient.java:9707-9860",
+    source: "common/SocketManager.java:229-233",
     parse: parseXp,
   },
   {
     prefix: "Rn",
     kind: "mount.name",
-    source: "game/GameClient.java:9707-9860",
+    source: "common/SocketManager.java:235-238",
     parse: parseName,
   },
   {
@@ -373,7 +376,8 @@ export const MOUNT_ENTRIES: readonly FamilyEntry<MountPacket>[] = [
   {
     prefix: "Rv",
     kind: "mount.parkClose",
-    source: "game/GameClient.java:9707-9860",
+    source:
+      "common/SocketManager.java:2344,game/GameClient.java:9770,9785,9886",
     parse: parseParkClose,
   },
   {
