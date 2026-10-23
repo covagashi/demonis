@@ -98,14 +98,14 @@ describe("buildActorMenu", () => {
   it("buildActorMenu: npc actions from lang", () => {
     const menu = buildActorMenu(
       actorOf(npc({ id: -5, templateId: 23 })),
-      ctx(),
+      ctx({ availableIntents: new Set() }),
     );
     expect(menu.map((m) => [m.id, m.label])).toEqual([
       ["npc.action.1", "Comprar/Vender"],
       ["npc.action.2", "Intercambiar"],
       ["talk", "Hablar"],
     ]);
-    // Sin las intenciones de PNJ (T2/T3) en `AVAILABLE_INTENTS`, todas salen deshabilitadas.
+    // Sin las intenciones de PNJ en `availableIntents`, todas salen deshabilitadas.
     for (const m of menu) {
       expect(m.disabledReason).toBe("Disponible en breve");
       expect(m.intent).toBeUndefined();
