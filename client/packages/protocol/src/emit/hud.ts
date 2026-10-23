@@ -26,6 +26,20 @@ export interface HudOut {
   downgradeSpell(spellId: number): string;
   /** `PI<nombre>`, el nombre tal cual (`game/GameClient.java:9520-9522,9645-9650`). */
   partyInvite(name: string): string;
+  /** `PA`: acepta la invitación (`game/GameClient.java:9535-9564`). */
+  partyAccept(): string;
+  /** `PR`: rechaza la invitación (`game/GameClient.java:9677-9689`). */
+  partyRefuse(): string;
+  /** `PV`: salgo del grupo (`game/GameClient.java:9691-9701`). */
+  partyLeave(): string;
+  /** `PV<id>`: el jefe expulsa a un miembro (`game/GameClient.java:9702-9719`). */
+  partyKick(id: number): string;
+  /** `PF+<id>` / `PF-<id>`: seguir o dejar de seguir (`game/GameClient.java:9566-9599`). */
+  partyFollow(id: number, on: boolean): string;
+  /** `PG+<id>` / `PG-<id>`: todos siguen o dejan de seguir (`game/GameClient.java:9601-9643`). */
+  partyFollowAll(id: number, on: boolean): string;
+  /** `PW`: pide la posición del grupo, responde `IH` (`game/GameClient.java:9722-9738`). */
+  partyLocate(): string;
 }
 
 export const hud: HudOut = Object.freeze({
@@ -43,4 +57,13 @@ export const hud: HudOut = Object.freeze({
   upgradeSpell: (spellId: number) => `SB${wireInt(spellId, "SB.spellId")}`,
   downgradeSpell: (spellId: number) => `SD${wireInt(spellId, "SD.spellId")}`,
   partyInvite: (name: string) => `PI${name}`,
+  partyAccept: () => "PA",
+  partyRefuse: () => "PR",
+  partyLeave: () => "PV",
+  partyKick: (id: number) => `PV${wireInt(id, "PV.id")}`,
+  partyFollow: (id: number, on: boolean) =>
+    `PF${on ? "+" : "-"}${wireInt(id, "PF.id")}`,
+  partyFollowAll: (id: number, on: boolean) =>
+    `PG${on ? "+" : "-"}${wireInt(id, "PG.id")}`,
+  partyLocate: () => "PW",
 });

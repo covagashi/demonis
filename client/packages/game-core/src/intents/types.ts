@@ -140,6 +140,39 @@ export interface PartyInviteIntent {
   type: "partyInvite";
   name: string;
 }
+/** `PA`: acepta la invitación a grupo pendiente (sprint 23 T2). */
+export interface AcceptPartyIntent {
+  type: "acceptParty";
+}
+/** `PR`: rechaza la invitación a grupo pendiente. */
+export interface RefusePartyIntent {
+  type: "refuseParty";
+}
+/** `PV`: sale del grupo. */
+export interface LeavePartyIntent {
+  type: "leaveParty";
+}
+/** `PV<id>`: el jefe expulsa a un miembro. */
+export interface KickFromPartyIntent {
+  type: "kickFromParty";
+  id: number;
+}
+/** `PF+<id>` / `PF-<id>`: seguir o dejar de seguir a un miembro. */
+export interface FollowMemberIntent {
+  type: "followMember";
+  id: number;
+  on: boolean;
+}
+/** `PG+<id>` / `PG-<id>`: el jefe hace que todos sigan a un miembro. */
+export interface AllFollowIntent {
+  type: "allFollow";
+  id: number;
+  on: boolean;
+}
+/** `PW`: pide la posición de los miembros (llega `IH`). */
+export interface LocatePartyIntent {
+  type: "locateParty";
+}
 /**
  * Habla en un canal (sprint 16, `intents/chat.ts`). `channel` es una letra (`*`, `#`, `$`, `%`,
  * `!`, `:`, `?`, `^`, `@`) o un nombre de personaje (privado). `text` lleva `[Nombre]` donde van
@@ -457,6 +490,13 @@ export type Intent =
   | MoveItemShortcutIntent
   | RemoveItemShortcutIntent
   | PartyInviteIntent
+  | AcceptPartyIntent
+  | RefusePartyIntent
+  | LeavePartyIntent
+  | KickFromPartyIntent
+  | FollowMemberIntent
+  | AllFollowIntent
+  | LocatePartyIntent
   | SetJobOptionsIntent
   | LoginIntent
   | SubmitNicknameIntent

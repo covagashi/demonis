@@ -226,7 +226,9 @@ a §15.
   `out.heroes.{teamRead, teamQuests, teamSets, teamConsumables, teamAction, questReplay}`.
 - Grupo con los nombres del sprint 23: `party.invite` (`PIK`), `party.inviteError` (`PIE`),
   `party.create` (`PCK`), `party.leader` (`PL`), `party.members` (`PM`), `party.refused` (`PR`),
-  `party.leave` (`PV`).
+  `party.leave` (`PV`), `party.follow` (`PF+<id>` / `PF-`) e `info.highlight` (`IH`, posiciones
+  del grupo; vacío las borra). Emisores `out.hud.{partyAccept,partyRefuse,partyLeave,partyKick,
+  partyFollow,partyFollowAll,partyLocate}`.
 - Intercambio con los nombres del sprint 22: `exchange.request` (`ERK`), `exchange.requestError`
   (`ERE`), `exchange.create` (`ECK`), `exchange.localMove` (`EMK`), `exchange.distantMove`
   (`EmK`), `exchange.ready` (`EK`), `exchange.leave` (`EV`).
@@ -1156,6 +1158,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 23-oct-2026 | C3 | `ParseContext.exchangeType?`; kinds `exchange.list` (`EL`), `exchange.storageMove` (`EsK`), `exchange.buyOk`/`buyError`/`sellOk`/`sellError`; emisores `out.exchange.buy`/`sell`/`kamas` | 22 T3 |
 | 23-oct-2026 | C4 | `ExchangeState` gana `npcId`, `shop`, `storage`, `rawList`, `shopResult`; intenciones `openNpcShop`, `buy`, `sell`, `withdrawOffer`, `offerKamas`, `storeItem`, `takeItem`, `storeKamas` | 22 T3 |
 | 22-oct-2026 | C8 | Firma de `useHeroTeam()` (`HeroTeamView`) | 20 T1 |
+| 23-oct-2026 | C3/C4 | Kinds `party.follow` (`PF`) e `info.highlight` (`IH`); emisores `out.hud.{partyAccept,partyRefuse,partyLeave,partyKick,partyFollow,partyFollowAll,partyLocate}`; `PartyState.following` y `PartyState.locations` (la brújula sigue en `ChatState.compass`); intenciones `acceptParty`, `refuseParty`, `leaveParty`, `kickFromParty`, `followMember`, `allFollow`, `locateParty`; `partyInvite` rechaza con `limit` si el grupo tiene 8 | 23 T2 |
 
 ## C9. Fixtures
 

@@ -73,4 +73,27 @@ describe("party packets", () => {
     expect(parse("PV")).toEqual({ kind: "party.leave", kickerId: null });
     expect(parse("PV38")).toEqual({ kind: "party.leave", kickerId: 38 });
   });
+
+  it("parses PF follow and unfollow", () => {
+    expect(parse("PF+101")).toEqual({
+      kind: "party.follow",
+      on: true,
+      targetId: 101,
+    });
+    expect(parse("PF-")).toEqual({ kind: "party.follow", on: false });
+    expect(parse("PF+").kind).toBe("malformed");
+    expect(parse("PFx").kind).toBe("malformed");
+  });
+
+  it("parses IH locations and the empty IH", () => {
+    expect(parse("IH5;-3;7411;2;101;Aeren|1;1;100;2;102;Vevolan")).toEqual({
+      kind: "info.highlight",
+      locations: [
+        { x: 5, y: -3, mapId: 7411, id: 101, name: "Aeren" },
+        { x: 1, y: 1, mapId: 100, id: 102, name: "Vevolan" },
+      ],
+    });
+    expect(parse("IH")).toEqual({ kind: "info.highlight", locations: [] });
+    expect(parse("IH1;2;3").kind).toBe("malformed");
+  });
 });

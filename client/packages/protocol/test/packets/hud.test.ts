@@ -124,6 +124,15 @@ describe("hud packets", () => {
     expect(out.hud.moveItemShortcut(3, 5)).toBe("OrM3;5");
     expect(out.hud.removeItemShortcut(5)).toBe("OrR5");
     expect(out.hud.partyInvite("Dcuno")).toBe("PIDcuno");
+    expect(out.hud.partyAccept()).toBe("PA");
+    expect(out.hud.partyRefuse()).toBe("PR");
+    expect(out.hud.partyLeave()).toBe("PV");
+    expect(out.hud.partyKick(101)).toBe("PV101");
+    expect(out.hud.partyFollow(101, true)).toBe("PF+101");
+    expect(out.hud.partyFollow(101, false)).toBe("PF-101");
+    expect(out.hud.partyFollowAll(101, true)).toBe("PG+101");
+    expect(out.hud.partyFollowAll(101, false)).toBe("PG-101");
+    expect(out.hud.partyLocate()).toBe("PW");
     expect(() => out.hud.removeSpell(1.5)).toThrow(RangeError);
   });
 });

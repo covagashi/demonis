@@ -257,6 +257,8 @@ describe("party reducer", () => {
       leaderName: null,
       members: new Map(),
       invite: { from: "Dcdos", to: ME },
+      following: null,
+      locations: [],
     });
     expect(feed(reduce, invited, ["PR"]).party).toBeNull();
     // Quien invita no tiene grupo todavía: no se crea.

@@ -308,9 +308,17 @@ export interface PartyInvite {
   from: string;
   to: string;
 }
+/** Posición de un miembro del grupo (`IH`, respuesta a `PW`). */
+export interface PartyLocation {
+  x: number;
+  y: number;
+  mapId: number;
+  id: number;
+  name: string;
+}
 /**
- * Grupo (C4, sprint 20 T4, subconjunto del `PartyState` del sprint 23 con sus nombres). El
- * sprint 23 añade `following`, `compass` y `locations` sin renombrar nada. Con solo una
+ * Grupo (C4, sprint 20 T4, ampliado en el sprint 23 T2 sin renombrar nada). La brújula (`IC`) no
+ * está aquí: sigue en `ChatState.compass`. Con solo una
  * invitación (`PIK` sin grupo) existe con `leaderId === null` y `members` vacío.
  */
 export interface PartyState {
@@ -318,6 +326,10 @@ export interface PartyState {
   leaderName: string | null;
   members: ReadonlyMap<number, PartyMember>;
   invite: PartyInvite | null;
+  /** Miembro al que sigo (`PF+<id>`); `null` tras `PF-` (sprint 23 T2). */
+  following: number | null;
+  /** Posiciones de la última respuesta `IH` a `PW` (sprint 23 T2). */
+  locations: readonly PartyLocation[];
 }
 /** Chat; forma del sprint 16. */
 export interface ChatState {

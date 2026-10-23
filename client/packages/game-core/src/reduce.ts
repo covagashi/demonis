@@ -84,7 +84,9 @@ import {
   reduceMapObjectFrames,
 } from "./reducers/map";
 import {
+  reduceInfoHighlight,
   reducePartyCreate,
+  reducePartyFollow,
   reducePartyInvite,
   reducePartyLeader,
   reducePartyLeave,
@@ -251,6 +253,10 @@ function reducePacket(
       return reducePartyRefused(state);
     case "party.leave":
       return reducePartyLeave(state);
+    case "party.follow":
+      return reducePartyFollow(state, packet);
+    case "info.highlight":
+      return reduceInfoHighlight(state, packet);
     case "exchange.request":
       return reduceExchangeRequest(state, packet);
     case "exchange.requestError":

@@ -261,11 +261,14 @@ export type {
 } from "./packets/map";
 export type { MoveActionPacket, MovePacket } from "./packets/move";
 export type {
+  InfoHighlightPacket,
   PartyCreatePacket,
+  PartyFollowPacket,
   PartyInviteErrorPacket,
   PartyInvitePacket,
   PartyLeaderPacket,
   PartyLeavePacket,
+  PartyLocationWire,
   PartyMembersPacket,
   PartyMemberWire,
   PartyPacket,
