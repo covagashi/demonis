@@ -2,7 +2,9 @@
  * Intenciones del intercambio entre jugadores (sprint 20 T4, nombres del sprint 22):
  * `requestTrade` -> `ER1|<id>`, `acceptTrade` -> `EA`, `offerItem` -> `EMO+<guid>|<cantidad>`,
  * `toggleReady` -> `EK`, `leaveExchange` -> `EV` (`game/GameClient.java:3208-3262`, `:5440-5545`).
- * Reglas locales: no en pelea; cantidad entre 1 y la disponible; objeto con `position === -1`.
+ * `openNpcShop` -> `ER0|<actor>`, `buy` -> `EB`, `sell` -> `ES`, `withdrawOffer` -> `EMO-`,
+ * `offerKamas` -> `EMG`, `storeItem`/`takeItem` -> `EMO+`/`EMO-` y `storeKamas` -> `EMG<n>` con el
+ * banco (tipo 5) abierto (`game/GameClient.java:4139-4160,5396-5800`). Reglas locales: no en pelea; cantidad entre 1 y la disponible; objeto con `position === -1`.
  */
 
 import { out } from "@dc/protocol";
@@ -11,16 +13,27 @@ import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
   AcceptTradeIntent,
+  BuyIntent,
   IntentFailure,
   IntentOutcome,
   LeaveExchangeIntent,
   OfferItemIntent,
+  OfferKamasIntent,
+  OpenNpcShopIntent,
   RequestTradeIntent,
+  SellIntent,
+  StoreItemIntent,
+  StoreKamasIntent,
+  TakeItemIntent,
   ToggleReadyIntent,
+  WithdrawOfferIntent,
 } from "./types";
 
-/** Tipo de intercambio con otro jugador. */
+/** Tipos de intercambio (`ECK<tipo>`, sprint 22). */
+const NPC_SHOP = 0;
 const PLAYER_TRADE = 1;
+const NPC_SELL = 2;
+const STORAGE = 5;
 
 function gate(state: SessionState): IntentFailure | null {
   if (state.phase !== "world" || state.character === null) return "phase";
@@ -121,4 +134,167 @@ export function leaveExchangeIntent(
   }
   if (state.exchange === null) return refuse(state, "invalid");
   return send(state, out.exchange.leave());
+}
+
+function openExchange(state: SessionState, types: readonly number[]) {
+  const exchange = state.exchange;
+  if (
+    exchange === null ||
+    exchange.phase !== "open" ||
+    exchange.result !== undefined ||
+    !types.includes(exchange.type)
+  ) {
+    return null;
+  }
+  return exchange;
+}
+
+function positive(n: number): boolean {
+  return Number.isSafeInteger(n) && n >= 1;
+}
+
+export function openNpcShopIntent(
+  state: SessionState,
+  intent: OpenNpcShopIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  if (!Number.isSafeInteger(intent.actorId)) return refuse(state, "invalid");
+  if (
+    state.dialog !== null ||
+    (state.exchange !== null && state.exchange.result === undefined)
+  ) {
+    return refuse(state, "busy");
+  }
+  if (state.actors.get(intent.actorId)?.kind !== "npc") {
+    return refuse(state, "notFound");
+  }
+  return send(state, out.exchange.request(NPC_SHOP, intent.actorId));
+}
+
+export function buyIntent(
+  state: SessionState,
+  intent: BuyIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  const exchange = openExchange(state, [NPC_SHOP]);
+  if (exchange === null) return refuse(state, "invalid");
+  if (!positive(intent.quantity)) return refuse(state, "invalid");
+  // Solo se compra lo que el catálogo ofrece. El precio no se conoce aquí (sale de la plantilla
+  // del lang): si no alcanzan las kamas el servidor no responde nada.
+  if (!exchange.shop?.some((e) => e.templateId === intent.templateId)) {
+    return refuse(state, "notFound");
+  }
+  return send(state, out.exchange.buy(intent.templateId, intent.quantity));
+}
+
+export function sellIntent(
+  state: SessionState,
+  intent: SellIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  if (openExchange(state, [NPC_SHOP]) === null) return refuse(state, "invalid");
+  const item = state.inventory.items.get(intent.guid);
+  if (item === undefined) return refuse(state, "notFound");
+  if (item.position !== -1) return refuse(state, "invalid");
+  if (!positive(intent.quantity) || intent.quantity > item.quantity) {
+    return refuse(state, "invalid");
+  }
+  return send(state, out.exchange.sell(intent.guid, intent.quantity));
+}
+
+export function withdrawOfferIntent(
+  state: SessionState,
+  intent: WithdrawOfferIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  const exchange = openExchange(state, [PLAYER_TRADE, NPC_SELL]);
+  if (exchange === null) return refuse(state, "invalid");
+  const offered = exchange.local.items.get(intent.guid);
+  if (offered === undefined) return refuse(state, "notFound");
+  if (!positive(intent.quantity) || intent.quantity > offered.qty) {
+    return refuse(state, "invalid");
+  }
+  return send(state, out.exchange.removeItem(intent.guid, intent.quantity));
+}
+
+export function offerKamasIntent(
+  state: SessionState,
+  intent: OfferKamasIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  if (openExchange(state, [PLAYER_TRADE, NPC_SELL]) === null) {
+    return refuse(state, "invalid");
+  }
+  const { amount } = intent;
+  if (
+    !Number.isSafeInteger(amount) ||
+    amount < 0 ||
+    amount > state.inventory.kamas
+  ) {
+    return refuse(state, "invalid");
+  }
+  return send(state, out.exchange.kamas(amount));
+}
+
+export function storeItemIntent(
+  state: SessionState,
+  intent: StoreItemIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  if (openExchange(state, [STORAGE]) === null) return refuse(state, "invalid");
+  const item = state.inventory.items.get(intent.guid);
+  if (item === undefined) return refuse(state, "notFound");
+  if (item.position !== -1) return refuse(state, "invalid");
+  if (!positive(intent.quantity) || intent.quantity > item.quantity) {
+    return refuse(state, "invalid");
+  }
+  return send(state, out.exchange.addItem(intent.guid, intent.quantity));
+}
+
+export function takeItemIntent(
+  state: SessionState,
+  intent: TakeItemIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  const exchange = openExchange(state, [STORAGE]);
+  if (exchange === null) return refuse(state, "invalid");
+  const item = exchange.storage?.items.get(intent.guid);
+  if (item === undefined) return refuse(state, "notFound");
+  if (!positive(intent.quantity) || intent.quantity > item.quantity) {
+    return refuse(state, "invalid");
+  }
+  return send(state, out.exchange.removeItem(intent.guid, intent.quantity));
+}
+
+export function storeKamasIntent(
+  state: SessionState,
+  intent: StoreKamasIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  const exchange = openExchange(state, [STORAGE]);
+  if (exchange === null) return refuse(state, "invalid");
+  const { amount } = intent;
+  if (!Number.isSafeInteger(amount) || amount === 0) {
+    return refuse(state, "invalid");
+  }
+  const available =
+    amount > 0 ? state.inventory.kamas : (exchange.storage?.kamas ?? 0);
+  if (Math.abs(amount) > available) return refuse(state, "invalid");
+  return send(state, out.exchange.kamas(amount));
 }

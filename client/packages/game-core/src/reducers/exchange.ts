@@ -1,19 +1,21 @@
 /**
- * Reducer del intercambio entre jugadores (sprint 20 T4, subconjunto del sprint 22 T3): `ERK`,
- * `ERE`, `ECK`, `EMK`, `EmK`, `EK`, `EV`. Reglas en `docs/heroes.md` §13.5 y en el sprint 20, T4:
+ * Reducer del intercambio (sprint 20 T4 y sprint 22 T3): `ERK`, `ERE`, `ECK`, `EL`, `EMK`, `EmK`,
+ * `EsK`, `EK`, `EV`, `EBK`, `EBE`, `ESK`, `ESE`. Reglas en `docs/heroes.md` §13.5 y en el sprint 20, T4:
  * cualquier movimiento pone `ready` a falso en los dos lados; `EVa` deja `result: "done"`, `EV`
  * deja `"cancelled"` y el paquete siguiente (cualquiera) deja `exchange = null`
  * (`clearFinishedExchange`, lo llama `reduce` antes de cada paquete).
  */
 
-import type { PacketOf } from "@dc/protocol";
+import type { ItemInstance, PacketOf } from "@dc/protocol";
 
 import type {
   ExchangeDistantItem,
   ExchangeLocalItem,
   ExchangeSide,
   ExchangeState,
+  ExchangeStorage,
   SessionState,
+  ShopResultKind,
 } from "../state/types";
 
 function emptySide<T>(): ExchangeSide<T> {
@@ -71,6 +73,9 @@ export function reduceExchangeRequestError(
       },
     };
   }
+  // `ER19`, `ER17` y `ER20` mandan `ECK` y luego un `EREO` espurio con el intercambio ya
+  // abierto (GameClient.java:5674-5684, sin `return`; `docs/server-issues.md`): se ignora.
+  if (state.exchange.phase === "open") return state;
   return { ...state, exchange: { ...state.exchange, lastError: packet.code } };
 }
 
@@ -80,11 +85,72 @@ export function reduceExchangeCreate(
 ): SessionState {
   const base = state.exchange ?? emptyExchange(packet.type);
   // El banco o la tienda sustituyen al diálogo que los abrió (sprint 22 T2).
-  return {
-    ...state,
-    dialog: null,
-    exchange: { ...base, type: packet.type, phase: "open" },
-  };
+  const exchange: ExchangeState = { ...base, type: packet.type, phase: "open" };
+  // `ECK0|<actor>` (tienda) y `ECK2|<actor>` (venta a PNJ): el dato es el id del actor.
+  if ((packet.type === 0 || packet.type === 2) && packet.data !== null) {
+    const npcId = Number(packet.data);
+    if (Number.isSafeInteger(npcId)) exchange.npcId = npcId;
+  }
+  return { ...state, dialog: null, exchange };
+}
+
+export function reduceExchangeList(
+  state: SessionState,
+  packet: PacketOf<"exchange.list">,
+): SessionState {
+  const exchange = state.exchange;
+  if (exchange === null) return state;
+  if (packet.shop !== null) {
+    return { ...state, exchange: { ...exchange, shop: packet.shop } };
+  }
+  if (packet.storage !== null) {
+    const items = new Map<number, ItemInstance>();
+    for (const item of packet.storage.items) items.set(item.guid, item);
+    return {
+      ...state,
+      exchange: {
+        ...exchange,
+        storage: { items, kamas: packet.storage.kamas },
+      },
+    };
+  }
+  // Tipos 4, 6, 8 y 15: sin interpretar hasta sus sprints (`docs/backlog.md`, sprint 22 T3).
+  return { ...state, exchange: { ...exchange, rawList: packet.raw ?? "" } };
+}
+
+export function reduceExchangeStorageMove(
+  state: SessionState,
+  packet: PacketOf<"exchange.storageMove">,
+): SessionState {
+  const exchange = state.exchange;
+  if (exchange === null) return state;
+  const storage = exchange.storage ?? { items: new Map(), kamas: 0 };
+  let next: ExchangeStorage;
+  if (packet.what === "kamas") {
+    next = { ...storage, kamas: packet.kamas };
+  } else {
+    const items = new Map(storage.items);
+    if (packet.op === "add") items.set(packet.item.guid, packet.item);
+    else items.delete(packet.guid);
+    next = { ...storage, items };
+  }
+  return { ...state, exchange: { ...exchange, storage: next } };
+}
+
+export function reduceExchangeShopResult(
+  state: SessionState,
+  packet: PacketOf<
+    | "exchange.buyOk"
+    | "exchange.buyError"
+    | "exchange.sellOk"
+    | "exchange.sellError"
+  >,
+): SessionState {
+  const exchange = state.exchange;
+  if (exchange === null) return state;
+  const kind = packet.kind.slice("exchange.".length) as ShopResultKind;
+  const count = (exchange.shopResult?.count ?? 0) + 1;
+  return { ...state, exchange: { ...exchange, shopResult: { kind, count } } };
 }
 
 function notReady(exchange: ExchangeState): ExchangeState["ready"] {

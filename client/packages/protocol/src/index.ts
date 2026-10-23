@@ -135,12 +135,18 @@ export type {
   ExchangeDistantMove,
   ExchangeDistantMovePacket,
   ExchangeLeavePacket,
+  ExchangeListPacket,
   ExchangeLocalMove,
   ExchangeLocalMovePacket,
   ExchangePacket,
   ExchangeReadyPacket,
   ExchangeRequestErrorPacket,
   ExchangeRequestPacket,
+  ExchangeShopResultPacket,
+  ExchangeStorageMove,
+  ExchangeStorageMovePacket,
+  ShopEntry,
+  StorageList,
 } from "./packets/exchange";
 export type {
   FightActionsEndPacket,

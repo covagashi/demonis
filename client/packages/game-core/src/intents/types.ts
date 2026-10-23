@@ -325,12 +325,65 @@ export interface ToggleReadyIntent {
 export interface LeaveExchangeIntent {
   type: "leaveExchange";
 }
+/** Sprint 22 T3. `ER0|<actor>`: abrir la tienda de un PNJ. */
+export interface OpenNpcShopIntent {
+  type: "openNpcShop";
+  actorId: number;
+}
+/** `EB<plantilla>|<cantidad>`: la plantilla tiene que estar en el catálogo abierto. */
+export interface BuyIntent {
+  type: "buy";
+  templateId: number;
+  quantity: number;
+}
+/** `ES<guid>|<cantidad>`: objeto de la bolsa, no equipado. */
+export interface SellIntent {
+  type: "sell";
+  guid: number;
+  quantity: number;
+}
+/** `EMO-<guid>|<cantidad>` en un intercambio con jugador (o venta a PNJ del tipo 2). */
+export interface WithdrawOfferIntent {
+  type: "withdrawOffer";
+  guid: number;
+  quantity: number;
+}
+/** `EMG<kamas>`: kamas ofrecidas en total (el servidor las fija, no las suma). */
+export interface OfferKamasIntent {
+  type: "offerKamas";
+  amount: number;
+}
+/** `EMO+<guid>|<cantidad>` con el banco o cofre (tipo 5) abierto. */
+export interface StoreItemIntent {
+  type: "storeItem";
+  guid: number;
+  quantity: number;
+}
+/** `EMO-<guid>|<cantidad>` con el banco abierto; `guid` es el del banco. */
+export interface TakeItemIntent {
+  type: "takeItem";
+  guid: number;
+  quantity: number;
+}
+/** `EMG<n>` (guardar) o `EMG-<n>` (retirar, `amount` negativo) con el banco abierto. */
+export interface StoreKamasIntent {
+  type: "storeKamas";
+  amount: number;
+}
 export type ExchangeIntent =
   | RequestTradeIntent
   | AcceptTradeIntent
   | OfferItemIntent
   | ToggleReadyIntent
-  | LeaveExchangeIntent;
+  | LeaveExchangeIntent
+  | OpenNpcShopIntent
+  | BuyIntent
+  | SellIntent
+  | WithdrawOfferIntent
+  | OfferKamasIntent
+  | StoreItemIntent
+  | TakeItemIntent
+  | StoreKamasIntent;
 
 /** `DC<idActor>`; rechazada en pelea, con intercambio o con un diálogo abierto. */
 export interface TalkToIntent {

@@ -1153,6 +1153,8 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 22-oct-2026 | C8 | Firmas de `useHeroes()` y `useHeroCard(sessionId)` | 19 T1 |
 | 22-oct-2026 | C3 | Kinds `heroes.team`, `heroes.questTicket`, `party.*`, `exchange.*` e `item.*` del sprint 20 (sin `item.weight`: `Ow` sigue siendo `inventory.pods`), emisores `out.heroes.*` y tipos `ItemInstance`, `ItemEffect`, `ItemRarity` (`docs/heroes.md` §10 y D12) | 20 T1 |
 | 22-oct-2026 | C4 | Héroes II: `state/heroTeam.ts`, tipos de orquestadores en `heroes/types.ts`, `selectHeroFightView`, `PartyState`, `ExchangeState`, `ItemInstance` del sprint 21, intenciones `HeroTeamIntent` y `ExchangeIntent` (fuera de `Intent`). **Cambio:** `DemonisState` con `heroTeam` obligatorio (`docs/heroes.md` §10 a §15) | 20 T1 |
+| 23-oct-2026 | C3 | `ParseContext.exchangeType?`; kinds `exchange.list` (`EL`), `exchange.storageMove` (`EsK`), `exchange.buyOk`/`buyError`/`sellOk`/`sellError`; emisores `out.exchange.buy`/`sell`/`kamas` | 22 T3 |
+| 23-oct-2026 | C4 | `ExchangeState` gana `npcId`, `shop`, `storage`, `rawList`, `shopResult`; intenciones `openNpcShop`, `buy`, `sell`, `withdrawOffer`, `offerKamas`, `storeItem`, `takeItem`, `storeKamas` | 22 T3 |
 | 22-oct-2026 | C8 | Firma de `useHeroTeam()` (`HeroTeamView`) | 20 T1 |
 
 ## C9. Fixtures
