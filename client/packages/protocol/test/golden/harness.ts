@@ -17,7 +17,7 @@ export function parseGoldenFile(raw: string): FixtureRecord[] {
 }
 
 /**
- * Registros `in` parseados en orden. El contexto es el por defecto salvo `fighting`, que se deriva
+ * Registros `in` parseados en orden. El contexto es el por defecto salvo `exchangeType` (`ECK` hasta `EV`, sprint 22 T3) y `fighting`, que se deriva
  * del propio fichero como hace la sesión (`fight !== null`): pasa a `true` con un `GJK` y a
  * `false` con el `GDM` del mapa al que se vuelve (o con `GV`), no con `GE` (sprint 17).
  */
@@ -25,11 +25,18 @@ export function parseInLines(
   records: readonly FixtureRecord[],
 ): { line: string; packet: ServerPacket }[] {
   let fighting = false;
+  let exchangeType: number | undefined;
   const parsed: { line: string; packet: ServerPacket }[] = [];
   for (const r of records) {
     if (r.dir !== "in") continue;
-    const packet = parseServer(r.line, { ...DEFAULT_PARSE_CONTEXT, fighting });
+    const ctx =
+      exchangeType === undefined
+        ? { ...DEFAULT_PARSE_CONTEXT, fighting }
+        : { ...DEFAULT_PARSE_CONTEXT, fighting, exchangeType };
+    const packet = parseServer(r.line, ctx);
     parsed.push({ line: r.line, packet });
+    if (packet.kind === "exchange.create") exchangeType = packet.type;
+    else if (packet.kind === "exchange.leave") exchangeType = undefined;
     if (packet.kind === "fight.join") fighting = true;
     else if (packet.kind === "map.data" || packet.kind === "fight.leave") {
       fighting = false;

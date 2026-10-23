@@ -34,10 +34,13 @@ import {
   reduceExchangeCreate,
   reduceExchangeDistantMove,
   reduceExchangeLeave,
+  reduceExchangeList,
   reduceExchangeLocalMove,
   reduceExchangeReady,
   reduceExchangeRequest,
   reduceExchangeRequestError,
+  reduceExchangeShopResult,
+  reduceExchangeStorageMove,
 } from "./reducers/exchange";
 import {
   reduceHeroQuestTicket,
@@ -262,6 +265,15 @@ function reducePacket(
       return reduceExchangeReady(state, packet);
     case "exchange.leave":
       return reduceExchangeLeave(state, packet);
+    case "exchange.list":
+      return reduceExchangeList(state, packet);
+    case "exchange.storageMove":
+      return reduceExchangeStorageMove(state, packet);
+    case "exchange.buyOk":
+    case "exchange.buyError":
+    case "exchange.sellOk":
+    case "exchange.sellError":
+      return reduceExchangeShopResult(state, packet);
     case "dialog.create":
       return reduceDialogCreate(state, packet);
     case "dialog.question":

@@ -547,6 +547,7 @@ export type {
   ExchangeLocalItem,
   ExchangeSide,
   ExchangeState,
+  ExchangeStorage,
   InventoryState,
   ItemEffect,
   ItemInstance,

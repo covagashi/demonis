@@ -10,6 +10,7 @@ import type {
   ItemShortcut,
   ItemWire,
   PacketOf,
+  ShopEntry,
   StatBlock,
 } from "@dc/protocol";
 
@@ -347,6 +348,12 @@ export interface ExchangeSide<T> {
   items: ReadonlyMap<number, T>;
   kamas: number;
 }
+/** Banco o cofre abierto: objetos por guid del banco y kamas guardadas. */
+export interface ExchangeStorage {
+  items: ReadonlyMap<number, ItemInstance>;
+  kamas: number;
+}
+export type ShopResultKind = "buyOk" | "buyError" | "sellOk" | "sellError";
 /**
  * Intercambio (C4, sprint 20 T4, subconjunto del `ExchangeState` del sprint 22 T3 con sus
  * nombres; el 22 añade `npcId`, `shop` y `storage`). Reglas del reducer en el sprint 20, T4:
@@ -359,6 +366,16 @@ export interface ExchangeSide<T> {
 export interface ExchangeState {
   type: number;
   peerId?: number;
+  /** Id del actor PNJ de una tienda o venta (`ECK0|<actor>`, `ECK2|<actor>`; sprint 22 T3). */
+  npcId?: number;
+  /** Catálogo de la tienda de PNJ (`EL` con tipo 0). */
+  shop?: readonly ShopEntry[];
+  /** Contenido del banco o cofre (`EL` con tipo 5, luego `EsK`); guid decimal del banco. */
+  storage?: ExchangeStorage;
+  /** `EL` de un tipo aún sin interpretar (4, 6, 8, 15), tal cual (`docs/backlog.md`). */
+  rawList?: string;
+  /** Último resultado de `EBK`/`EBE`/`ESK`/`ESE`; `count` crece con cada uno. */
+  shopResult?: { kind: ShopResultKind; count: number };
   phase: "requested" | "open" | "closing";
   requestedBy?: number;
   local: ExchangeSide<ExchangeLocalItem>;

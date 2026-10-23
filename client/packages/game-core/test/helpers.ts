@@ -63,7 +63,14 @@ export function feed(
   now = 0,
 ): SessionState {
   let current = state;
-  for (const line of lines) current = reduce(current, packet(line), now);
+  for (const line of lines) {
+    const ex = current.exchange;
+    const ctx =
+      ex !== null && ex.phase === "open"
+        ? { ...DEFAULT_PARSE_CONTEXT, exchangeType: ex.type }
+        : DEFAULT_PARSE_CONTEXT;
+    current = reduce(current, parseServer(line, ctx), now);
+  }
   return current;
 }
 

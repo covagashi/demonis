@@ -19,7 +19,7 @@
  *   enlace que ya no puede avanzar).
  */
 
-import { DEFAULT_PARSE_CONTEXT, out, parseServer } from "@dc/protocol";
+import { out, parseServer } from "@dc/protocol";
 
 import type { Clock } from "../clock";
 import { handleIntent, type Intent, type IntentResult } from "../intents/index";
@@ -38,6 +38,7 @@ import type {
 } from "../transport";
 import { autoReplies, type Effect } from "./autoReplies";
 import { reduceLink } from "./link";
+import { parseContextOf } from "./parseContext";
 
 type Role = Endpoint["role"];
 
@@ -210,10 +211,7 @@ export function createSession(opts: CreateSessionOptions): Session {
         return;
       }
       if (state.phase === "idle" || state.phase === "closed") return;
-      const packet = parseServer(event.line, {
-        ...DEFAULT_PARSE_CONTEXT,
-        fighting: state.fight !== null,
-      });
+      const packet = parseServer(event.line, parseContextOf(state));
       const prev = state;
       const next = reduce(prev, packet, now);
       const effects = autoReplies(prev, next, packet);

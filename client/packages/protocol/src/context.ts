@@ -11,6 +11,12 @@ export interface ParseContext {
    * (docs/research/04-reglas-cliente.md §6.3); en el sprint 02 ningún parser lo usa.
    */
   readonly fighting: boolean;
+  /**
+   * Tipo del intercambio abierto (`ECK<tipo>`, sprint 22 T3). `EL` cambia de formato con el
+   * tipo (0 tienda de PNJ, 5 banco o cofre); la sesión lo pone mientras el intercambio está en
+   * `phase: "open"` y falta si no hay ninguno.
+   */
+  readonly exchangeType?: number;
 }
 
 /** Contexto fuera de pelea. Útil en tests y en el bot. */

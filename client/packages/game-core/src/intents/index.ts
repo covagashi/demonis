@@ -21,10 +21,18 @@ import { sayIntent, setChannelIntent } from "./chat";
 import { answerIntent, leaveDialogIntent, talkToIntent } from "./dialog";
 import {
   acceptTradeIntent,
+  buyIntent,
   leaveExchangeIntent,
   offerItemIntent,
+  offerKamasIntent,
+  openNpcShopIntent,
   requestTradeIntent,
+  sellIntent,
+  storeItemIntent,
+  storeKamasIntent,
+  takeItemIntent,
   toggleReadyIntent,
+  withdrawOfferIntent,
 } from "./exchange";
 import {
   acceptChallengeIntent,
@@ -88,6 +96,7 @@ export type {
   AnswerIntent,
   AttackGroupIntent,
   BoostStatIntent,
+  BuyIntent,
   CastSpellIntent,
   ChallengePlayerIntent,
   CreateCharacterIntent,
@@ -127,6 +136,8 @@ export type {
   MoveSpellShortcutIntent,
   MoveToIntent,
   OfferItemIntent,
+  OfferKamasIntent,
+  OpenNpcShopIntent,
   PartyInviteIntent,
   PassTurnIntent,
   RefuseChallengeIntent,
@@ -138,11 +149,15 @@ export type {
   SayIntent,
   SelectCharacterIntent,
   SelectServerIntent,
+  SellIntent,
   SetChannelIntent,
   SetItemShortcutIntent,
   SetJobOptionsIntent,
   ShowTriggersIntent,
+  StoreItemIntent,
+  StoreKamasIntent,
   SubmitNicknameIntent,
+  TakeItemIntent,
   TalkToIntent,
   TeamCommandIntent,
   ToggleReadyIntent,
@@ -151,6 +166,7 @@ export type {
   UseItemIntent,
   UseObjectIntent,
   WeaponAttackIntent,
+  WithdrawOfferIntent,
 } from "./types";
 
 /**
@@ -210,6 +226,14 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   offerItem: true,
   toggleReady: true,
   leaveExchange: true,
+  openNpcShop: true,
+  buy: true,
+  sell: true,
+  withdrawOffer: true,
+  offerKamas: true,
+  storeItem: true,
+  takeItem: true,
+  storeKamas: true,
   talkTo: true,
   answer: true,
   leaveDialog: true,
@@ -334,6 +358,22 @@ export function handleIntent(
       return toggleReadyIntent(state, intent, now);
     case "leaveExchange":
       return leaveExchangeIntent(state, intent, now);
+    case "openNpcShop":
+      return openNpcShopIntent(state, intent, now);
+    case "buy":
+      return buyIntent(state, intent, now);
+    case "sell":
+      return sellIntent(state, intent, now);
+    case "withdrawOffer":
+      return withdrawOfferIntent(state, intent, now);
+    case "offerKamas":
+      return offerKamasIntent(state, intent, now);
+    case "storeItem":
+      return storeItemIntent(state, intent, now);
+    case "takeItem":
+      return takeItemIntent(state, intent, now);
+    case "storeKamas":
+      return storeKamasIntent(state, intent, now);
     case "talkTo":
       return talkToIntent(state, intent, now);
     case "answer":

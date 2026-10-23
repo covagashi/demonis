@@ -1,6 +1,13 @@
+import type { ParseContext } from "../context";
 import type { FamilyEntry } from "../entry";
 import { fail, int, rest } from "../fields";
-import { type ItemEffect, parseItemEffects } from "../items/itemString";
+import {
+  type ItemEffect,
+  type ItemInstance,
+  itemFromFields,
+  parseItemEffects,
+  parseItemString,
+} from "../items/itemString";
 
 /**
  * Familia `exchange` (sprint 20 T4, nombres del sprint 22): intercambio entre jugadores. Fuentes
@@ -78,7 +85,56 @@ export interface ExchangeLeavePacket {
   done: boolean;
 }
 
+/** Artículo de una tienda de PNJ; `price` solo si el servidor lo manda (moneda especial). */
+export interface ShopEntry {
+  templateId: number;
+  effects: ItemEffect[];
+  price?: number;
+}
+
+/** Contenido del banco o del cofre (`EL` con tipo 5). */
+export interface StorageList {
+  items: ItemInstance[];
+  kamas: number;
+}
+
+/**
+ * `EL`, cuyo formato depende del tipo abierto (`ParseContext.exchangeType`): tipo 0 llena
+ * `shop`, tipo 5 llena `storage`; con cualquier otro tipo (o sin tipo) la línea queda en
+ * `raw` sin interpretar. Solo uno de los tres es distinto de `null`.
+ */
+export interface ExchangeListPacket {
+  kind: "exchange.list";
+  exchangeType: number | null;
+  shop: ShopEntry[] | null;
+  storage: StorageList | null;
+  raw: string | null;
+}
+
+/** Movimiento en el banco o cofre (`EsK`); `add` también sirve para fijar la cantidad restante. */
+export type ExchangeStorageMove =
+  | { what: "item"; op: "add"; item: ItemInstance }
+  | { what: "item"; op: "remove"; guid: number }
+  | { what: "kamas"; kamas: number };
+
+/** `EsKO+<guid>|<cant>|<plantilla>|<efectos>`, `EsKO-<guid>`, `EsKG<kamasBanco>`. */
+export type ExchangeStorageMovePacket = {
+  kind: "exchange.storageMove";
+} & ExchangeStorageMove;
+
+/** `EBK`, `EBE`, `ESK`, `ESE`: resultado de comprar o vender a un PNJ. */
+export interface ExchangeShopResultPacket {
+  kind:
+    | "exchange.buyOk"
+    | "exchange.buyError"
+    | "exchange.sellOk"
+    | "exchange.sellError";
+}
+
 export type ExchangePacket =
+  | ExchangeListPacket
+  | ExchangeStorageMovePacket
+  | ExchangeShopResultPacket
   | ExchangeRequestPacket
   | ExchangeRequestErrorPacket
   | ExchangeCreatePacket
@@ -228,7 +284,93 @@ function parseLeave(line: string): ExchangeLeavePacket {
   return { kind: "exchange.leave", done: code === "a" };
 }
 
-/** Entradas de la familia (`ERK`, `ERE`, `ECK`, `EMK`, `EmK`, `EK`, `EV`). */
+// entity/npc/NpcTemplate.java:273-279 (`EL<plantilla decimal>;<efectos>[;<precio>]|...`). En la
+// 1.8.102 real no hay `|` final ni precio: `EL6857;6e#1#0#0#0d0+2|311;|6765;|` (sprint 22 T1).
+function parseShop(body: string): ShopEntry[] {
+  const entries: ShopEntry[] = [];
+  for (const chunk of body.split("|")) {
+    if (chunk === "") continue;
+    const parts = chunk.split(";");
+    if (parts.length > 3) fail(`EL tienda: demasiados campos en ${chunk}`);
+    const entry: ShopEntry = {
+      templateId: int(parts[0], "EL.templateId"),
+      effects: parseItemEffects(parts[1] ?? "", "EL.effects"),
+    };
+    if ((parts[2] ?? "") !== "") entry.price = int(parts[2], "EL.price");
+    entries.push(entry);
+  }
+  return entries;
+}
+
+// client/Player.java:4571 (parseBankPacket); Trunk.java:198-206 (`EL` + `O<objeto>;`... + `G<kamas>`). El objeto
+// ya acaba en `;`, así que cada entrada termina en `;;` y al partir salen vacíos que se ignoran.
+function parseStorage(body: string): StorageList {
+  const items: ItemInstance[] = [];
+  let kamas = 0;
+  for (const piece of body.split(";")) {
+    if (piece === "") continue;
+    const tag = piece.charAt(0);
+    if (tag === "O") items.push(parseItemString(piece.slice(1)));
+    else if (tag === "G") kamas = int(piece.slice(1), "EL.kamas");
+    else fail(`EL banco: entrada desconocida ${piece}`);
+  }
+  return { items, kamas };
+}
+
+// common/SocketManager.java:1443,1853,1859,2471
+function parseList(line: string, ctx: ParseContext): ExchangeListPacket {
+  const body = rest(line, "EL");
+  const exchangeType = ctx.exchangeType ?? null;
+  const packet: ExchangeListPacket = {
+    kind: "exchange.list",
+    exchangeType,
+    shop: null,
+    storage: null,
+    raw: null,
+  };
+  if (exchangeType === 0) packet.shop = parseShop(body);
+  else if (exchangeType === 5) packet.storage = parseStorage(body);
+  else packet.raw = body;
+  return packet;
+}
+
+// common/SocketManager.java:1898-1899; client/Player.java:4598-4760 (guid y plantilla decimales)
+function parseStorageMove(line: string): ExchangeStorageMovePacket {
+  const { type, sign, parts } = moveBody(rest(line, "EsK"), "EsK");
+  if (type === "G") {
+    return {
+      kind: "exchange.storageMove",
+      what: "kamas",
+      kamas: int(parts[0], "EsKG.kamas"),
+    };
+  }
+  const guid = int(parts[0], "EsKO.guid");
+  if (sign === "-") {
+    return { kind: "exchange.storageMove", what: "item", op: "remove", guid };
+  }
+  if (parts.length < 4) {
+    fail(`EsKO+: se esperaban 4 campos, llegaron ${parts.length}`);
+  }
+  return {
+    kind: "exchange.storageMove",
+    what: "item",
+    op: "add",
+    item: itemFromFields({
+      guid,
+      templateId: int(parts[2], "EsKO.templateId"),
+      quantity: int(parts[1], "EsKO.quantity"),
+      position: -1,
+      effects: parts[3] ?? "",
+      rarity: null,
+    }),
+  };
+}
+
+function shopResult(kind: ExchangeShopResultPacket["kind"]) {
+  return (): ExchangeShopResultPacket => ({ kind });
+}
+
+/** Entradas de la familia (`ERK`, `ERE`, `ECK`, `EL`, `EMK`, `EmK`, `EsK`, `EK`, `EV`, `EBK`...). */
 export const EXCHANGE_ENTRIES: readonly FamilyEntry<ExchangePacket>[] = [
   {
     prefix: "ERK",
@@ -274,5 +416,42 @@ export const EXCHANGE_ENTRIES: readonly FamilyEntry<ExchangePacket>[] = [
     source:
       "common/SocketManager.java:1460-1464,1663-1667; entity/exchange/PlayerExchange.java:254-255",
     parse: parseLeave,
+  },
+  {
+    prefix: "EL",
+    kind: "exchange.list",
+    source:
+      "common/SocketManager.java:1443,1853,1859,2471; entity/npc/NpcTemplate.java:273-279",
+    parse: parseList,
+  },
+  {
+    prefix: "EsK",
+    kind: "exchange.storageMove",
+    source: "common/SocketManager.java:1898-1899; client/Player.java:4598-4760",
+    parse: parseStorageMove,
+  },
+  {
+    prefix: "EBK",
+    kind: "exchange.buyOk",
+    source: "common/SocketManager.java:1486-1522",
+    parse: shopResult("exchange.buyOk"),
+  },
+  {
+    prefix: "EBE",
+    kind: "exchange.buyError",
+    source: "common/SocketManager.java:1486-1522",
+    parse: shopResult("exchange.buyError"),
+  },
+  {
+    prefix: "ESK",
+    kind: "exchange.sellOk",
+    source: "common/SocketManager.java:1486-1522",
+    parse: shopResult("exchange.sellOk"),
+  },
+  {
+    prefix: "ESE",
+    kind: "exchange.sellError",
+    source: "common/SocketManager.java:1486-1522",
+    parse: shopResult("exchange.sellError"),
   },
 ];

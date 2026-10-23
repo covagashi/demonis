@@ -322,7 +322,7 @@ export const EMIT_CASES: readonly EmitCase[] = [
   },
   {
     name: "out.exchange.request",
-    match: /^ER(\d+)\|(\d+)$/,
+    match: /^ER(\d+)\|(-?\d+)$/,
     build: (m) => out.exchange.request(Number(g(m, 1)), Number(g(m, 2))),
     sample: "ER1|40",
   },
@@ -337,6 +337,30 @@ export const EMIT_CASES: readonly EmitCase[] = [
     match: /^EMO\+(\d+)\|(\d+)$/,
     build: (m) => out.exchange.addItem(Number(g(m, 1)), Number(g(m, 2))),
     sample: "EMO+539146|5",
+  },
+  {
+    name: "out.exchange.removeItem",
+    match: /^EMO-(\d+)\|(\d+)$/,
+    build: (m) => out.exchange.removeItem(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "EMO-539146|5",
+  },
+  {
+    name: "out.exchange.buy",
+    match: /^EB(\d+)\|(\d+)$/,
+    build: (m) => out.exchange.buy(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "EB311|5",
+  },
+  {
+    name: "out.exchange.sell",
+    match: /^ES(\d+)\|(\d+)$/,
+    build: (m) => out.exchange.sell(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "ES546170|3",
+  },
+  {
+    name: "out.exchange.kamas",
+    match: /^EMG(-?\d+)$/,
+    build: (m) => out.exchange.kamas(Number(g(m, 1))),
+    sample: "EMG-2000",
   },
   {
     name: "out.exchange.ready",

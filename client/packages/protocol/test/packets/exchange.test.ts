@@ -90,4 +90,111 @@ describe("exchange packets", () => {
     expect(out.exchange.leave()).toBe("EV");
     expect(() => out.exchange.addItem(1.5, 1)).toThrow(RangeError);
   });
+
+  // El nombre viene del sprint, pero la 1.8.102 real no termina en `|` ni trae precio
+  // (`sprints/reports/sprint-22-t1.md`, formato 1): se prueba el formato real y, aparte, la
+  // variante con `|` final y precio que describe la spec.
+  it("parses npc shop EL with trailing pipe", () => {
+    const shop = { ...DEFAULT_PARSE_CONTEXT, exchangeType: 0 };
+    expect(parseServer("EL6857;6e#1#0#0#0d0+2|311;|6765;|", shop)).toEqual({
+      kind: "exchange.list",
+      exchangeType: 0,
+      shop: [
+        {
+          templateId: 6857,
+          effects: [{ id: 0x6e, p1: 1, p2: 0, p3: 0, dice: "0d0+2" }],
+        },
+        { templateId: 311, effects: [] },
+        { templateId: 6765, effects: [] },
+      ],
+      storage: null,
+      raw: null,
+    });
+    // Sin `|` final, como llega de verdad.
+    expect(parseServer("EL6857;|311;", shop)).toMatchObject({
+      shop: [{ templateId: 6857 }, { templateId: 311 }],
+    });
+    expect(parseServer("EL311;;25|", shop)).toMatchObject({
+      shop: [{ templateId: 311, price: 25 }],
+    });
+    // Tienda vacía (Rachet).
+    expect(parseServer("EL", shop)).toMatchObject({ shop: [] });
+  });
+
+  it("parses bank EL with double semicolon", () => {
+    const bank = { ...DEFAULT_PARSE_CONTEXT, exchangeType: 5 };
+    const packet = parseServer("ELO855e0~173~7~~~100;;G3000", bank);
+    expect(packet).toMatchObject({
+      kind: "exchange.list",
+      exchangeType: 5,
+      shop: null,
+      raw: null,
+      storage: {
+        kamas: 3000,
+        items: [
+          {
+            guid: 0x855e0,
+            templateId: 0x173,
+            quantity: 7,
+            position: -1,
+            rarity: { raw: 100, tier: 0 },
+          },
+        ],
+      },
+    });
+    // Varias pilas sin kamas; banco vacío.
+    expect(
+      parseServer("ELO1~1~2~~~100;;O2~3~4~~6e#1#0#0#0d0+2~101;;", bank),
+    ).toMatchObject({ storage: { kamas: 0 } });
+    expect(parseServer("EL", bank)).toMatchObject({
+      storage: { items: [], kamas: 0 },
+    });
+  });
+
+  it("keeps EL raw for types without a parser yet", () => {
+    expect(
+      parseServer("EL1;2", { ...DEFAULT_PARSE_CONTEXT, exchangeType: 4 }),
+    ).toMatchObject({ exchangeType: 4, shop: null, storage: null, raw: "1;2" });
+    expect(parseServer("EL1;2", DEFAULT_PARSE_CONTEXT)).toMatchObject({
+      exchangeType: null,
+      raw: "1;2",
+    });
+  });
+
+  it("parses EsK storage moves", () => {
+    expect(parse("EsKO+546272|4|371|")).toMatchObject({
+      kind: "exchange.storageMove",
+      what: "item",
+      op: "add",
+      item: { guid: 546272, templateId: 371, quantity: 4, position: -1 },
+    });
+    expect(parse("EsKO-546271")).toEqual({
+      kind: "exchange.storageMove",
+      what: "item",
+      op: "remove",
+      guid: 546271,
+    });
+    expect(parse("EsKG3000")).toEqual({
+      kind: "exchange.storageMove",
+      what: "kamas",
+      kamas: 3000,
+    });
+    expect(parse("EsKO+1|2").kind).toBe("malformed");
+  });
+
+  it("parses shop results", () => {
+    expect(parse("EBK").kind).toBe("exchange.buyOk");
+    expect(parse("EBE").kind).toBe("exchange.buyError");
+    expect(parse("ESK").kind).toBe("exchange.sellOk");
+    expect(parse("ESE").kind).toBe("exchange.sellError");
+  });
+
+  it("emits the shop and bank lines", () => {
+    expect(out.exchange.request(0, -1)).toBe("ER0|-1");
+    expect(out.exchange.buy(311, 5)).toBe("EB311|5");
+    expect(out.exchange.sell(545970, 3)).toBe("ES545970|3");
+    expect(out.exchange.removeItem(546272, 3)).toBe("EMO-546272|3");
+    expect(out.exchange.kamas(5000)).toBe("EMG5000");
+    expect(out.exchange.kamas(-2000)).toBe("EMG-2000");
+  });
 });
