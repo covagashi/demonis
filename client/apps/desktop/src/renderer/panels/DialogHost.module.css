@@ -1,0 +1,30 @@
+/* Bocadillo sobre la cabeza del PNJ (maqueta v11, .dl-bub). */
+.bubble {
+  position: absolute;
+  /* Bajo el HUD (chat) y sobre el mundo. */
+  z-index: 5;
+  width: calc(30 * var(--u));
+  height: calc(26 * var(--u));
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: bob 1.4s ease-in-out infinite;
+}
+
+.bubble svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 calc(2 * var(--u)) 0 var(--c-shade-30));
+}
+
+@keyframes bob {
+  50% {
+    transform: translate(-50%, calc(-4 * var(--u)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+  }
+}

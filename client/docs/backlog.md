@@ -424,3 +424,6 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - Barra de hechizos del HUD con letras en vez de iconos (sprint 16): usar el atlas `spellicons`.
 - Oficios: decidir si se ocultan los 33 oficios de nivel 1 sin XP que el servidor da a todo personaje.
 - Bonus de panoplia sin interpretar en el inventario (`setBonuses` guarda texto).
+- Diálogo con PNJ (sprint 22, T6): las etiquetas «Fin», «Oficio», «Boda» y coste de la maqueta v11 salen de `npc_reponses_actions`, que ni el `DQ` ni el lang traen; `NpcDialog` ya acepta `tag` y `kind` por respuesta, pero hoy se pintan sin etiqueta. Hace falta que el servidor las mande o un volcado de esa tabla en el pipeline.
+- Diálogo con PNJ (sprint 22, T6): el retrato usa `artworks/big/<gfx del actor>.webp`; el `customArtwork` del `GM` (campo 13) no se consulta. Si falta el fichero se muestra la inicial del nombre.
+- Captura `sprint22-dialog.png`: el bocadillo sobre la cabeza del PNJ queda tapado por el chat en este escenario; sustituir por el golden `fixtures/golden/dialog/` cuando esté en main.

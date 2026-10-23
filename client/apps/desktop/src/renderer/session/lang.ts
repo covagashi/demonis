@@ -46,6 +46,9 @@ export const FIGHT_LANG_FAMILIES: readonly string[] = [
   "fightChallenge",
 ];
 
+/** Familias del diálogo con PNJ (sprint 22): preguntas y respuestas (`dialog.D.q` y `dialog.D.a`). */
+export const DIALOG_LANG_FAMILIES: readonly string[] = ["dialog"];
+
 export const DEFAULT_LOCALE = "es";
 
 export async function loadLang(
