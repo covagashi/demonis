@@ -966,6 +966,87 @@ exports[`actor/enter.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`chat/antiflood.jsonl > matches snapshot 1`] = `
+[
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 39,
+    "senderName": "Dcdos",
+    "text": "rafaga 0",
+  },
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 39,
+    "senderName": "Dcdos",
+    "text": "rafaga 0",
+  },
+  {
+    "kind": "info.server",
+    "raw": "10",
+  },
+  {
+    "kind": "info.server",
+    "raw": "10",
+  },
+  {
+    "kind": "info.server",
+    "raw": "10",
+  },
+  {
+    "html": "<font color='#B9121B'>Este canal solo es accesible a partir del nivel <b>6</b>.</font>",
+    "kind": "chat.server",
+  },
+  {
+    "kind": "basic.noop",
+    "text": "",
+  },
+  {
+    "entries": [
+      {
+        "id": 115,
+        "params": [
+          "50",
+        ],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "channel": "^",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 39,
+    "senderName": "Dcdos",
+    "text": "incarnam uno",
+  },
+  {
+    "channel": "^",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 39,
+    "senderName": "Dcdos",
+    "text": "incarnam uno",
+  },
+  {
+    "entries": [
+      {
+        "id": 115,
+        "params": [
+          "30",
+        ],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+]
+`;
+
 exports[`chat/channels.jsonl > matches snapshot 1`] = `
 [
   {
@@ -16815,6 +16896,318 @@ exports[`fight/rejoin.jsonl > matches snapshot 1`] = `
     "kind": "fight.turnStart",
     "passive": false,
     "total": null,
+  },
+]
+`;
+
+exports[`friends/add-list-remove.jsonl > matches snapshot 1`] = `
+[
+  {
+    "entries": [],
+    "kind": "friends.list",
+  },
+  {
+    "code": "f",
+    "kind": "friends.addError",
+  },
+  {
+    "code": "f",
+    "kind": "friends.addError",
+  },
+  {
+    "entry": {
+      "account": "Dctest2",
+      "alignment": -1,
+      "classId": 8,
+      "gfx": 80,
+      "level": null,
+      "name": "Dcdos",
+      "online": true,
+      "sex": 0,
+    },
+    "kind": "friends.add",
+  },
+  {
+    "code": "a",
+    "kind": "friends.addError",
+  },
+  {
+    "entry": {
+      "account": "Dctest3",
+      "alignment": -1,
+      "classId": 8,
+      "gfx": 80,
+      "level": null,
+      "name": "Dctres",
+      "online": true,
+      "sex": 0,
+    },
+    "kind": "friends.add",
+  },
+  {
+    "entries": [
+      {
+        "account": "Dctest2",
+        "alignment": -1,
+        "classId": 8,
+        "gfx": 80,
+        "level": null,
+        "name": "Dcdos",
+        "online": true,
+        "sex": 0,
+      },
+      {
+        "account": "Dctest3",
+        "alignment": -1,
+        "classId": 8,
+        "gfx": 80,
+        "level": null,
+        "name": "Dctres",
+        "online": true,
+        "sex": 0,
+      },
+    ],
+    "kind": "friends.list",
+  },
+  {
+    "kind": "basic.noop",
+    "text": "",
+  },
+  {
+    "kind": "basic.noop",
+    "text": "",
+  },
+  {
+    "kind": "friends.remove",
+  },
+  {
+    "code": "f",
+    "kind": "friends.removeError",
+  },
+  {
+    "entry": {
+      "account": "Dctest2",
+      "alignment": -1,
+      "classId": 8,
+      "gfx": 80,
+      "level": null,
+      "name": "Dcdos",
+      "online": true,
+      "sex": 0,
+    },
+    "kind": "friends.add",
+  },
+  {
+    "entries": [
+      {
+        "account": "Dctest3",
+        "alignment": -1,
+        "classId": 8,
+        "gfx": 80,
+        "level": null,
+        "name": "Dctres",
+        "online": true,
+        "sex": 0,
+      },
+      {
+        "account": "Dctest2",
+        "alignment": -1,
+        "classId": 8,
+        "gfx": 80,
+        "level": null,
+        "name": "Dcdos",
+        "online": true,
+        "sex": 0,
+      },
+    ],
+    "kind": "friends.list",
+  },
+  {
+    "kind": "friends.remove",
+  },
+  {
+    "kind": "friends.remove",
+  },
+  {
+    "entries": [],
+    "kind": "friends.list",
+  },
+]
+`;
+
+exports[`friends/enemy.jsonl > matches snapshot 1`] = `
+[
+  {
+    "entries": [],
+    "kind": "friends.enemyList",
+  },
+  {
+    "entry": {
+      "account": "dctest2",
+      "name": "Dcdos",
+      "online": true,
+    },
+    "kind": "friends.enemyAdd",
+  },
+  {
+    "code": "A",
+    "kind": "friends.enemyAddError",
+  },
+  {
+    "entries": [
+      {
+        "account": "Dctest2",
+        "alignment": -1,
+        "classId": 8,
+        "gfx": 80,
+        "level": null,
+        "name": "Dcdos",
+        "online": true,
+        "sex": 0,
+      },
+    ],
+    "kind": "friends.enemyList",
+  },
+  {
+    "kind": "friends.enemyRemove",
+  },
+  {
+    "code": "f",
+    "kind": "friends.removeError",
+  },
+  {
+    "entry": {
+      "account": "dctest3",
+      "name": "Dctres",
+      "online": true,
+    },
+    "kind": "friends.enemyAdd",
+  },
+  {
+    "entries": [
+      {
+        "account": "Dctest3",
+        "alignment": -1,
+        "classId": 8,
+        "gfx": 80,
+        "level": null,
+        "name": "Dctres",
+        "online": true,
+        "sex": 0,
+      },
+    ],
+    "kind": "friends.enemyList",
+  },
+  {
+    "kind": "friends.enemyRemove",
+  },
+  {
+    "entries": [],
+    "kind": "friends.enemyList",
+  },
+]
+`;
+
+exports[`friends/online-notice.jsonl > matches snapshot 1`] = `
+[
+  {
+    "html": "<font color='#B9121B'>Imposible añadir a un miembro del staff como amigo.</font>",
+    "kind": "chat.server",
+  },
+  {
+    "entry": {
+      "account": "Dctest3",
+      "alignment": -1,
+      "classId": 8,
+      "gfx": 80,
+      "level": null,
+      "name": "Dctres",
+      "online": true,
+      "sex": 0,
+    },
+    "kind": "friends.add",
+  },
+  {
+    "kind": "basic.noop",
+    "text": "",
+  },
+  {
+    "entries": [
+      {
+        "id": 40,
+        "op": "remove",
+      },
+    ],
+    "kind": "actor.list",
+  },
+  {
+    "entries": [
+      {
+        "actor": {
+          "accessories": [
+            null,
+            null,
+            null,
+            null,
+            null,
+          ],
+          "alignment": {
+            "fallen": false,
+            "grade": 0,
+            "index": 0,
+            "levelPlusId": 41,
+            "value": 0,
+          },
+          "aura": 0,
+          "cell": 314,
+          "classId": 8,
+          "colors": [
+            null,
+            null,
+            null,
+          ],
+          "dead": false,
+          "dir": 1,
+          "emote": "",
+          "emoteTimer": "",
+          "gfx": {
+            "allowGhost": true,
+            "followers": [],
+            "main": {
+              "gfxId": 80,
+              "scaleX": 100,
+              "scaleY": 100,
+            },
+            "noFlip": false,
+            "shape": "none",
+          },
+          "guild": null,
+          "id": 40,
+          "mount": null,
+          "name": "Dctres",
+          "raw": "314;1;0;40;Dctres;8;80^100;0;0,0,0,41;-1;-1;-1;,,,,;0;;;;;0;;0;",
+          "sex": 0,
+          "speed": 0,
+          "titleId": null,
+          "titleParam": null,
+          "type": "player",
+        },
+        "op": "add",
+      },
+    ],
+    "kind": "actor.list",
+  },
+  {
+    "kind": "unknown",
+    "raw": "EW+38|",
+  },
+  {
+    "kind": "unknown",
+    "raw": "EW+39|",
+  },
+  {
+    "kind": "unknown",
+    "raw": "EW+40|",
   },
 ]
 `;
@@ -37219,6 +37612,534 @@ exports[`move/walk.jsonl > matches snapshot 1`] = `
   {
     "kind": "basic.noop",
     "text": "",
+  },
+]
+`;
+
+exports[`party/follow.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "info.compass",
+    "x": -1,
+    "y": 2,
+  },
+  {
+    "kind": "party.follow",
+    "on": true,
+    "targetId": 38,
+  },
+  {
+    "entries": [
+      {
+        "id": 52,
+        "params": [
+          "Dcdos",
+        ],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "entries": [
+      {
+        "id": 53,
+        "params": [
+          "Dcdos",
+        ],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "clear": true,
+    "kind": "info.compass",
+  },
+  {
+    "kind": "party.follow",
+    "on": false,
+  },
+  {
+    "entries": [
+      {
+        "id": 178,
+        "params": [],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "entries": [
+      {
+        "id": 178,
+        "params": [],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "kind": "info.compass",
+    "x": -1,
+    "y": 2,
+  },
+  {
+    "kind": "party.follow",
+    "on": true,
+    "targetId": 39,
+  },
+  {
+    "kind": "info.compass",
+    "x": -1,
+    "y": 2,
+  },
+  {
+    "kind": "party.follow",
+    "on": true,
+    "targetId": 39,
+  },
+  {
+    "clear": true,
+    "kind": "info.compass",
+  },
+  {
+    "entries": [
+      {
+        "id": 53,
+        "params": [
+          "Dcuno",
+        ],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "entries": [
+      {
+        "id": 53,
+        "params": [
+          "Dctres",
+        ],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "kind": "party.follow",
+    "on": false,
+  },
+  {
+    "clear": true,
+    "kind": "info.compass",
+  },
+  {
+    "kind": "party.follow",
+    "on": false,
+  },
+]
+`;
+
+exports[`party/invite-8members.jsonl > matches snapshot 1`] = `
+[
+  {
+    "code": "a",
+    "kind": "party.inviteError",
+    "name": "Dcocho",
+  },
+  {
+    "code": "n",
+    "kind": "party.inviteError",
+    "name": "NoExisteNadie",
+  },
+]
+`;
+
+exports[`party/invite-accept.jsonl > matches snapshot 1`] = `
+[
+  {
+    "from": "Dcuno",
+    "kind": "party.invite",
+    "to": "Dcdos",
+  },
+  {
+    "from": "Dcuno",
+    "kind": "party.invite",
+    "to": "Dcdos",
+  },
+  {
+    "kind": "party.create",
+    "leaderName": "Dcuno",
+  },
+  {
+    "kind": "party.leader",
+    "leaderId": 38,
+  },
+  {
+    "kind": "party.members",
+    "members": [
+      {
+        "accessories": ",,,,",
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "gfx": 80,
+        "hp": {
+          "cur": 90,
+          "max": 90,
+        },
+        "id": 38,
+        "initiative": 8,
+        "level": 9,
+        "name": "Dcuno",
+        "prospection": 100,
+      },
+      {
+        "accessories": ",,,,",
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "gfx": 80,
+        "hp": {
+          "cur": 50,
+          "max": 50,
+        },
+        "id": 39,
+        "initiative": 0,
+        "level": 1,
+        "name": "Dcdos",
+        "prospection": 100,
+      },
+    ],
+    "op": "+",
+  },
+  {
+    "kind": "party.refused",
+  },
+  {
+    "kind": "party.create",
+    "leaderName": "Dcuno",
+  },
+  {
+    "kind": "party.leader",
+    "leaderId": 38,
+  },
+  {
+    "kind": "party.members",
+    "members": [
+      {
+        "accessories": ",,,,",
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "gfx": 80,
+        "hp": {
+          "cur": 90,
+          "max": 90,
+        },
+        "id": 38,
+        "initiative": 8,
+        "level": 9,
+        "name": "Dcuno",
+        "prospection": 100,
+      },
+      {
+        "accessories": ",,,,",
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "gfx": 80,
+        "hp": {
+          "cur": 50,
+          "max": 50,
+        },
+        "id": 39,
+        "initiative": 0,
+        "level": 1,
+        "name": "Dcdos",
+        "prospection": 100,
+      },
+    ],
+    "op": "+",
+  },
+  {
+    "from": "Dcuno",
+    "kind": "party.invite",
+    "to": "Dctres",
+  },
+  {
+    "from": "Dcuno",
+    "kind": "party.invite",
+    "to": "Dctres",
+  },
+  {
+    "kind": "party.refused",
+  },
+  {
+    "from": "Dcuno",
+    "kind": "party.invite",
+    "to": "Dctres",
+  },
+  {
+    "from": "Dcuno",
+    "kind": "party.invite",
+    "to": "Dctres",
+  },
+  {
+    "kind": "party.members",
+    "members": [
+      {
+        "accessories": ",,,,",
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "gfx": 80,
+        "hp": {
+          "cur": 50,
+          "max": 50,
+        },
+        "id": 40,
+        "initiative": 0,
+        "level": 1,
+        "name": "Dctres",
+        "prospection": 100,
+      },
+    ],
+    "op": "+",
+  },
+  {
+    "kind": "party.members",
+    "members": [
+      {
+        "accessories": ",,,,",
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "gfx": 80,
+        "hp": {
+          "cur": 50,
+          "max": 50,
+        },
+        "id": 40,
+        "initiative": 0,
+        "level": 1,
+        "name": "Dctres",
+        "prospection": 100,
+      },
+    ],
+    "op": "+",
+  },
+  {
+    "kind": "party.refused",
+  },
+  {
+    "kind": "party.create",
+    "leaderName": "Dcuno",
+  },
+  {
+    "kind": "party.leader",
+    "leaderId": 38,
+  },
+  {
+    "kind": "party.members",
+    "members": [
+      {
+        "accessories": ",,,,",
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "gfx": 80,
+        "hp": {
+          "cur": 90,
+          "max": 90,
+        },
+        "id": 38,
+        "initiative": 8,
+        "level": 9,
+        "name": "Dcuno",
+        "prospection": 100,
+      },
+      {
+        "accessories": ",,,,",
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "gfx": 80,
+        "hp": {
+          "cur": 50,
+          "max": 50,
+        },
+        "id": 39,
+        "initiative": 0,
+        "level": 1,
+        "name": "Dcdos",
+        "prospection": 100,
+      },
+      {
+        "accessories": ",,,,",
+        "colors": [
+          -1,
+          -1,
+          -1,
+        ],
+        "gfx": 80,
+        "hp": {
+          "cur": 50,
+          "max": 50,
+        },
+        "id": 40,
+        "initiative": 0,
+        "level": 1,
+        "name": "Dctres",
+        "prospection": 100,
+      },
+    ],
+    "op": "+",
+  },
+]
+`;
+
+exports[`party/invite-errors.jsonl > matches snapshot 1`] = `
+[
+  {
+    "code": "n",
+    "kind": "party.inviteError",
+    "name": "NoExisteNadie",
+  },
+  {
+    "code": "n",
+    "kind": "party.inviteError",
+    "name": "Dcuno",
+  },
+  {
+    "code": "n",
+    "kind": "party.inviteError",
+    "name": "Dcocho",
+  },
+  {
+    "code": "a",
+    "kind": "party.inviteError",
+    "name": "Dcdos",
+  },
+  {
+    "code": "a",
+    "kind": "party.inviteError",
+    "name": "Dctres",
+  },
+]
+`;
+
+exports[`party/kick-leave.jsonl > matches snapshot 1`] = `
+[
+  {
+    "ids": [
+      40,
+    ],
+    "kind": "party.members",
+    "op": "-",
+  },
+  {
+    "kickerId": 38,
+    "kind": "party.leave",
+  },
+  {
+    "kind": "info.highlight",
+    "locations": [],
+  },
+  {
+    "ids": [
+      40,
+    ],
+    "kind": "party.members",
+    "op": "-",
+  },
+  {
+    "kickerId": null,
+    "kind": "party.leave",
+  },
+  {
+    "kickerId": null,
+    "kind": "party.leave",
+  },
+  {
+    "kind": "info.highlight",
+    "locations": [],
+  },
+]
+`;
+
+exports[`party/where.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "info.highlight",
+    "locations": [
+      {
+        "id": 38,
+        "mapId": 10298,
+        "name": "Dcuno",
+        "x": -1,
+        "y": 2,
+      },
+      {
+        "id": 39,
+        "mapId": 10298,
+        "name": "Dcdos",
+        "x": -1,
+        "y": 2,
+      },
+      {
+        "id": 40,
+        "mapId": 10298,
+        "name": "Dctres",
+        "x": -1,
+        "y": 2,
+      },
+    ],
+  },
+  {
+    "kind": "info.highlight",
+    "locations": [
+      {
+        "id": 38,
+        "mapId": 10298,
+        "name": "Dcuno",
+        "x": -1,
+        "y": 2,
+      },
+      {
+        "id": 39,
+        "mapId": 10298,
+        "name": "Dcdos",
+        "x": -1,
+        "y": 2,
+      },
+      {
+        "id": 40,
+        "mapId": 10298,
+        "name": "Dctres",
+        "x": -1,
+        "y": 2,
+      },
+    ],
   },
 ]
 `;
