@@ -498,3 +498,5 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - Mapa del mundo (T12): el doble clic solo deja la bandera del minimapa; el Autopilot (`YAP`/`YAC`, antes citado en el sprint 16) no existe aún y queda para el sprint 29 (T8, `autopilotTo`).
 - Mapa del mundo (T12): la capa «Misiones en curso» va vacía porque el estado no guarda misiones hasta el sprint 29; `selectWorldMapView` ya devuelve `quests` para cuando existan.
 - Mapa del mundo (T12): las tintas de zona se reparten por tamaño, no igual que la maqueta (que seguía el orden del fichero de lang); la aprobación visual del usuario queda pendiente.
+- `useObject` manda `GA500` justo detrás de `GA001`, antes de que el personaje llegue; con el personaje lejos, el servidor a veces ignora la skill (visto en el zaapi del e2e, que por eso se coloca junto al objeto). Valorar esperar al fin del camino.
+- Taller: un `EMO+` mandado justo al abrir (`ECK3`) a veces no tiene respuesta; el e2e espera 600 ms tras abrir.

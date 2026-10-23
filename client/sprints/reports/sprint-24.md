@@ -4,8 +4,8 @@ HECHO
 
 Estado: **HECHO** (23-oct-2026), pendiente solo de que el usuario apruebe las ocho capturas. Hechas T1 a T11, las
 revisiones por tarea de T7 a T10 con una ronda de corrección cada una (T7 y T10 juntas, T8 y T9 por separado), la
-revisión final (`s24_final`, Opus 5.5) con una ronda, la tarea nueva T12 (mapa del mundo) que añadió esa revisión y la
-verificación de la ronda (`s24_r2-verify`, Opus 5.5).
+revisión final (`s24_final`, Opus 5.5) con dos rondas, la tarea nueva T12 (mapa del mundo) que añadió esa revisión y
+la verificación de la ronda 1 (`s24_r2-verify`, Opus 5.5).
 
 **Dependencias.** 21, 22 y 23 en `HECHO`.
 
@@ -25,6 +25,7 @@ verificación de la ronda (`s24_r2-verify`, Opus 5.5).
 | Captura del teclado tras la ronda 1 | orquestador | `572c5ce5` | HECHO |
 | Revisión final, ronda 1 | `s24_final` (Opus 5.5); arreglos `s24_final-fix1` (Sonnet 5.5) y `s24_contracts` (Haiku) | `3218980c` (merge `921f61e9`); `22fa9b09` (merge `3ba1d7f0`) | HECHO |
 | T12 mapa del mundo (añadida por la revisión final) | `s24_t12` (Sonnet 5.5) | worktree, `749a8738` (merge `29b8dd64`) | HECHO |
+| Revisión final, ronda 2 (`KV` tardío del e2e, N1 y N2 de la verificación) | orquestador | `e2fc6016` y el commit de cierre | HECHO |
 
 ## T1: capturas
 
@@ -121,10 +122,10 @@ cuenta, expulsar, vender). Restaura con `restoreWorld` y comprueba `worldChanged
 ## Comandos y salida
 
 ```
-pnpm check                                              # exit 0
+pnpm check                                              # exit 0 (tras la ronda 2)
   ✔ no dependency violations found (1340 modules, 4565 dependencies cruised)
   Test Files  317 passed (317)
-       Tests  2432 passed (2432)
+       Tests  2434 passed (2434)
 cd apps/desktop && pnpm exec playwright test --project=ui sprint24
   8 passed (51.1s)
 pnpm test:e2e sprint24                                  # ver abajo
@@ -132,9 +133,35 @@ CI=true pnpm exec vitest run --project protocol test/golden/golden.test.ts
   Tests  376 passed (376)
 ```
 
-E2E_PLACEHOLDER
+`pnpm test:e2e sprint24`, tras la ronda 2:
 
-VERIFY_PLACEHOLDER
+```
+sprint24: zaap ok (1540 ms)
+sprint24: zaapi ok (2788 ms)
+sprint24: recolección ok (7148 ms)
+sprint24: taller ok (8280 ms)
+sprint24: montura y cercado ok (8032 ms)
+sprint24: casa ok (4371 ms)
+restoreWorld: restaurado en 20.9 s
+ ✓ |e2e| tools/bot/e2e/sprint24-world.e2e.ts (1 test) 70678ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+```
+
+La ejecución anterior, tras la ronda 1, falló en la casa: el `KV` que acompaña a `KKE` llegó después de que el
+cliente volviera a mandar la skill 84, y la limpieza de `lastSkill` con `KV` de la ronda 1 dejó sin abrir el teclado
+siguiente. Se arregló en la ronda 2: el `KCK` y el `hCK` consumen la skill y `KV`, `hV` y `closeHouseDialog` ya no la
+tocan. El test `a late KV after KKE does not drop the skill sent again` reproduce la carrera (rojo antes:
+`expected null to match object { mode: 'enter', target: 'house' }`).
+
+**Verificación de la ronda 1** (`s24_r2-verify`, Opus 5.5): los cuatro hallazgos CERRADOS (menú de los sprints 14 y
+22 intacto en los demás tipos, banderas como el Flash, mapa del mundo sin mazmorras ni interiores y sin DOM en
+`game-core`, `CONTRACTS.md` coincide con el código, citas de `mount.ts` correctas). Abrió dos hallazgos nuevos,
+arreglados en la **ronda 2** (orquestador), ambos con su test en rojo antes:
+- N1: `selectCurrentJobSkills` habilitaba todas las skills del oficio aprendido aunque el nivel no las desbloquee;
+  ahora solo las de `JS` (`JobConstant.java:516-577`).
+- N2: el cofre se daba por propio si había una casa propia en el mapa; ahora `owner` es siempre falso, como el Flash
+  (`Map.isMyHome` solo lo pone `hI`, que Demonis no manda).
 
 ## Desviaciones
 
