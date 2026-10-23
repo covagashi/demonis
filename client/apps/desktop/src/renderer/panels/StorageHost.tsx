@@ -1,0 +1,61 @@
+/**
+ * Banco y cofre de la sesión activa (sprint 22, T9). Se abre solo con `ECK5` y se cierra con `EV`
+ * (o con la «x», que envía `leaveExchange`). Los «Transferir todo» crean un `BatchRunner` sobre la
+ * sesión activa con el reloj real; la UI solo recibe la fábrica.
+ */
+
+import {
+  createBatchRunner,
+  type LangData,
+  type SessionState,
+  systemClock,
+  type TransferEntry,
+} from "@dc/game-core";
+import {
+  StorageWindow,
+  useActiveSession,
+  useActiveSessionDo,
+  useActiveSessionHandle,
+} from "@dc/ui";
+import type { ReactElement } from "react";
+
+import { useItemIconResolver } from "./itemIcons";
+
+const selectState = (s: SessionState | null): SessionState | null => s;
+
+export function StorageHost({
+  lang,
+  assetsBaseUrl,
+}: {
+  lang: LangData;
+  assetsBaseUrl: string;
+}): ReactElement | null {
+  const state = useActiveSession(selectState);
+  const send = useActiveSessionDo();
+  const session = useActiveSessionHandle();
+  const iconFor = useItemIconResolver(lang, assetsBaseUrl);
+  const exchange = state?.exchange;
+  if (
+    state === null ||
+    session === undefined ||
+    exchange == null ||
+    exchange.type !== 5 ||
+    exchange.phase !== "open" ||
+    exchange.result !== undefined
+  ) {
+    return null;
+  }
+  return (
+    <StorageWindow
+      key={state.sessionId}
+      state={state}
+      lang={lang}
+      iconFor={iconFor}
+      onIntent={send}
+      createRunner={(plan: readonly TransferEntry[]) =>
+        createBatchRunner({ session, clock: systemClock, plan })
+      }
+      onClose={() => void send({ type: "leaveExchange" })}
+    />
+  );
+}
