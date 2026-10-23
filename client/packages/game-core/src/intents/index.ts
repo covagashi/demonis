@@ -12,6 +12,11 @@ import {
   selectCharacterIntent,
 } from "./account";
 import { adminCommandIntent, requestMapIntent } from "./basic";
+import {
+  boostStatIntent,
+  downgradeSpellIntent,
+  upgradeSpellIntent,
+} from "./character";
 import { sayIntent, setChannelIntent } from "./chat";
 import {
   acceptTradeIntent,
@@ -71,11 +76,13 @@ export type {
   AcceptTradeIntent,
   AdminCommandIntent,
   AttackGroupIntent,
+  BoostStatIntent,
   CastSpellIntent,
   ChallengePlayerIntent,
   CreateCharacterIntent,
   DeleteCharacterIntent,
   DisconnectIntent,
+  DowngradeSpellIntent,
   ExchangeIntent,
   FightIntent,
   FightMoveControlledIntent,
@@ -119,6 +126,7 @@ export type {
   SubmitNicknameIntent,
   TeamCommandIntent,
   ToggleReadyIntent,
+  UpgradeSpellIntent,
   UseObjectIntent,
   WeaponAttackIntent,
 } from "./types";
@@ -143,6 +151,9 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   useObject: true,
   attackGroup: true,
   showTriggers: true,
+  boostStat: true,
+  upgradeSpell: true,
+  downgradeSpell: true,
   moveSpellShortcut: true,
   removeSpellShortcut: true,
   setItemShortcut: true,
@@ -217,6 +228,12 @@ export function handleIntent(
       return attackGroupIntent(state, intent, now);
     case "showTriggers":
       return showTriggersIntent(state, intent, now);
+    case "boostStat":
+      return boostStatIntent(state, intent, now, lang);
+    case "upgradeSpell":
+      return upgradeSpellIntent(state, intent, now, lang);
+    case "downgradeSpell":
+      return downgradeSpellIntent(state, intent, now);
     case "moveSpellShortcut":
       return moveSpellShortcutIntent(state, intent, now);
     case "removeSpellShortcut":

@@ -7,6 +7,7 @@
 import type { PacketOf } from "@dc/protocol";
 
 import { regeneratedHp } from "../rules/regen";
+import { EMPTY_STATS_SHEET } from "../state/initial";
 import type {
   InventoryState,
   SessionState,
@@ -26,6 +27,7 @@ const EMPTY_STATS: StatsState = {
   mp: 0,
   range: 0,
   regen: null,
+  ...EMPTY_STATS_SHEET,
 };
 
 /** `As`: rebasa la vida y reinicia el reloj de la regeneración en curso. */
@@ -43,11 +45,29 @@ export function reduceStatsFull(
     mp: packet.stats[128]?.total ?? 0,
     range: packet.stats[117]?.total ?? 0,
     regen: previous === null ? null : { msPerHp: previous.msPerHp, since: now },
+    capital: packet.capital,
+    spellPoints: packet.spellPoints,
+    alignment: { ...packet.alignment },
+    initiative: packet.initiative,
+    prospecting: packet.prospecting,
+    effects: packet.stats,
   };
   return {
     ...state,
     stats,
     inventory: { ...state.inventory, kamas: packet.kamas },
+  };
+}
+
+/** `AN<nivel>`: el personaje sube de nivel; el `As` que sigue trae el resto. */
+export function reduceLevelUp(
+  state: SessionState,
+  packet: PacketOf<"stats.levelUp">,
+): SessionState {
+  if (state.character === null) return state;
+  return {
+    ...state,
+    character: { ...state.character, level: packet.level },
   };
 }
 
@@ -109,6 +129,30 @@ export function reduceSpellList(
     if (spell.position !== null) shortcuts.set(spell.position, spell.id);
   }
   return { ...state, spells: { ...state.spells, byId, shortcuts } };
+}
+
+/** `SUK<id>~<nivel>`: el hechizo pasa a ese nivel (los puntos los trae el `As` siguiente). */
+export function reduceSpellUpgradeOk(
+  state: SessionState,
+  packet: PacketOf<"spell.upgradeOk">,
+): SessionState {
+  const byId = new Map(state.spells.byId);
+  byId.set(packet.spellId, { id: packet.spellId, level: packet.level });
+  return { ...state, spells: { ...state.spells, byId } };
+}
+
+/** `SB<efecto>;<hechizo>;<valor>`: boost de hechizo; el valor 0 lo quita. */
+export function reduceSpellBoost(
+  state: SessionState,
+  packet: PacketOf<"spell.boost">,
+): SessionState {
+  const boosts = new Map(state.spells.boosts);
+  const forSpell = new Map(boosts.get(packet.spellId));
+  if (packet.value === 0) forSpell.delete(packet.effectId);
+  else forSpell.set(packet.effectId, packet.value);
+  if (forSpell.size === 0) boosts.delete(packet.spellId);
+  else boosts.set(packet.spellId, forSpell);
+  return { ...state, spells: { ...state.spells, boosts } };
 }
 
 /** `SM<id>|<pos>`: el hechizo se mueve (su hueco anterior queda libre). */

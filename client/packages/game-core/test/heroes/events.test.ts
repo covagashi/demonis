@@ -10,7 +10,7 @@ import { selectHeroCard } from "../../src/heroes/card";
 import { deriveHeroEvents } from "../../src/heroes/events";
 import type { HeroEvent } from "../../src/heroes/types";
 import { createSession } from "../../src/session/createSession";
-import { createInitialState } from "../../src/state/initial";
+import { createInitialState, EMPTY_STATS_SHEET } from "../../src/state/initial";
 import type { SessionState } from "../../src/state/types";
 import { createReplayTransport } from "../../src/transport/replay";
 import { HUD_LANG } from "../selectors/hudLang";
@@ -166,6 +166,7 @@ describe("selectHeroCard", () => {
         mp: 3,
         range: 0,
         regen: null,
+        ...EMPTY_STATS_SHEET,
       },
       inventory: {
         ...base.inventory,

@@ -1,6 +1,32 @@
 import type { SessionId } from "../transport";
 import type { FightState } from "./fight";
-import type { AccountState, Language, SessionState } from "./types";
+import type { AccountState, Language, SessionState, StatsState } from "./types";
+
+/** Campos de la ficha (`As`, sprint 21) de unas estadísticas todavía vacías. */
+export const EMPTY_STATS_SHEET: Pick<
+  StatsState,
+  | "capital"
+  | "spellPoints"
+  | "alignment"
+  | "initiative"
+  | "prospecting"
+  | "effects"
+> = Object.freeze({
+  capital: 0,
+  spellPoints: 0,
+  alignment: Object.freeze({
+    id: 0,
+    displayedId: 0,
+    level: 0,
+    grade: 0,
+    honor: 0,
+    dishonor: 0,
+    wings: false,
+  }),
+  initiative: 0,
+  prospecting: 0,
+  effects: Object.freeze({}),
+});
 
 /** Estado de una sesión recién creada (fase `idle`, sin cuenta ni enlace). */
 export function createInitialState(sessionId: SessionId): SessionState {
@@ -26,7 +52,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
       tool: null,
       lastError: null,
     },
-    spells: { byId: new Map(), shortcuts: new Map() },
+    spells: { byId: new Map(), shortcuts: new Map(), boosts: new Map() },
     party: null,
     chat: { lines: [], channels: "", lastSendAt: {} },
     exchange: null,

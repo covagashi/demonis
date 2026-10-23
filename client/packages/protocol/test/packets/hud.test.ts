@@ -42,6 +42,43 @@ describe("hud packets", () => {
     expect(parse("SLA1,2,3,4").kind).toBe("spell.launchedCooldown");
   });
 
+  it("parses SL hex bar positions", () => {
+    // Golden hud/spells.jsonl: `15` es hex (21 decimal), `_` es sin barra.
+    expect(parse("SL141~1~15;142~1~3;143~1~_;")).toEqual({
+      kind: "spell.list",
+      spells: [
+        { id: 141, level: 1, position: 21 },
+        { id: 142, level: 1, position: 3 },
+        { id: 143, level: 1, position: null },
+      ],
+    });
+    expect(parse("SL141~1~1f;").kind).toBe("spell.list");
+    expect(parse("SL141~1~zz;").kind).toBe("malformed");
+  });
+
+  it("parses SUK, SUE and SB", () => {
+    expect(parse("SUK161~3")).toEqual({
+      kind: "spell.upgradeOk",
+      spellId: 161,
+      level: 3,
+    });
+    expect(parse("SUE")).toEqual({ kind: "spell.upgradeError" });
+    expect(parse("SB121;161;0")).toEqual({
+      kind: "spell.boost",
+      effectId: 121,
+      spellId: 161,
+      value: 0,
+    });
+    expect(parse("SUK161").kind).toBe("malformed");
+    expect(parse("SB1;2").kind).toBe("malformed");
+  });
+
+  it("emits AB, SB and SD", () => {
+    expect(out.hud.boostStat(15, 3)).toBe("AB15|3");
+    expect(out.hud.upgradeSpell(161)).toBe("SB161");
+    expect(out.hud.downgradeSpell(161)).toBe("SD161");
+  });
+
   it("parses SM and SR", () => {
     expect(parse("SM141|20")).toEqual({
       kind: "spell.moved",

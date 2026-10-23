@@ -57,6 +57,29 @@ export interface SpellRemovedPacket {
   position: number;
 }
 
+/** `SUK<id>~<nivel>`: subida o bajada de hechizo aceptada (`common/SocketManager.java:1169-1173`). */
+export interface SpellUpgradeOkPacket {
+  kind: "spell.upgradeOk";
+  spellId: number;
+  level: number;
+}
+
+/** `SUE`: subida o bajada rechazada (`common/SocketManager.java:1162-1166`). */
+export interface SpellUpgradeErrorPacket {
+  kind: "spell.upgradeError";
+}
+
+/**
+ * `SB<efecto>;<hechizo>;<valor>`: boost de hechizo por equipo (`common/SocketManager.java:1048-1051`;
+ * `client/Player.java:4005-4010`, el valor 0 lo quita).
+ */
+export interface SpellBoostPacket {
+  kind: "spell.boost";
+  effectId: number;
+  spellId: number;
+  value: number;
+}
+
 export type ItemShortcut =
   | { kind: "item"; templateId: number; effects: string }
   | { kind: "quickSet"; index: number };
@@ -84,6 +107,9 @@ export type HudPacket =
   | SpellListPacket
   | SpellMovedPacket
   | SpellRemovedPacket
+  | SpellUpgradeOkPacket
+  | SpellUpgradeErrorPacket
+  | SpellBoostPacket
   | ItemShortcutAddedPacket
   | ItemShortcutRemovedPacket;
 
@@ -151,6 +177,37 @@ function parseSpellRemoved(line: string): SpellRemovedPacket {
   return {
     kind: "spell.removed",
     position: int(rest(line, "SR"), "SR.position"),
+  };
+}
+
+// common/SocketManager.java:1169-1173
+function parseSpellUpgradeOk(line: string): SpellUpgradeOkPacket {
+  const parts = rest(line, "SUK").split("~");
+  if (parts.length !== 2)
+    fail(`SUK: se esperaban 2 campos, llegaron ${parts.length}`);
+  return {
+    kind: "spell.upgradeOk",
+    spellId: int(parts[0], "SUK.spellId"),
+    level: int(parts[1], "SUK.level"),
+  };
+}
+
+// common/SocketManager.java:1162-1166
+function parseSpellUpgradeError(line: string): SpellUpgradeErrorPacket {
+  rest(line, "SUE");
+  return { kind: "spell.upgradeError" };
+}
+
+// common/SocketManager.java:1048-1051
+function parseSpellBoost(line: string): SpellBoostPacket {
+  const parts = rest(line, "SB").split(";");
+  if (parts.length !== 3)
+    fail(`SB: se esperaban 3 campos, llegaron ${parts.length}`);
+  return {
+    kind: "spell.boost",
+    effectId: int(parts[0], "SB.effectId"),
+    spellId: int(parts[1], "SB.spellId"),
+    value: int(parts[2], "SB.value"),
   };
 }
 
@@ -224,6 +281,26 @@ export const HUD_ENTRIES: readonly FamilyEntry<HudPacket>[] = [
     kind: "spell.removed",
     source: "game/GameClient.java:10079-10098",
     parse: parseSpellRemoved,
+  },
+  {
+    prefix: "SUK",
+    kind: "spell.upgradeOk",
+    source:
+      "common/SocketManager.java:1169-1173; game/GameClient.java:10013-10045",
+    parse: parseSpellUpgradeOk,
+  },
+  {
+    prefix: "SUE",
+    kind: "spell.upgradeError",
+    source:
+      "common/SocketManager.java:1162-1166; game/GameClient.java:10013-10045",
+    parse: parseSpellUpgradeError,
+  },
+  {
+    prefix: "SB",
+    kind: "spell.boost",
+    source: "common/SocketManager.java:1048-1051; client/Player.java:4005-4010",
+    parse: parseSpellBoost,
   },
   {
     prefix: "OrA",

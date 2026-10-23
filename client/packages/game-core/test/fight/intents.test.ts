@@ -83,6 +83,7 @@ function activeState(
     spells: {
       byId: new Map([[141, { id: 141, level: 1 }]]),
       shortcuts: new Map(),
+      boosts: new Map(),
     },
     fight: makeFight({
       phase: "active",

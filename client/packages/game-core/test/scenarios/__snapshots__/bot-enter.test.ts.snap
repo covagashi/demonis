@@ -153,6 +153,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
   "phase": "world",
   "sessionId": "h1",
   "spells": {
+    "boosts": [],
     "byId": [],
     "shortcuts": [],
   },

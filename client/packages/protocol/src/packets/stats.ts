@@ -53,7 +53,13 @@ export interface StatsFullPacket {
   stats: Record<number, StatBlock>;
 }
 
-export type StatsPacket = StatsFullPacket;
+/** `AN<nivel>`: el personaje sube de nivel (`common/SocketManager.java:1575-1578`). */
+export interface StatsLevelUpPacket {
+  kind: "stats.levelUp";
+  level: number;
+}
+
+export type StatsPacket = StatsFullPacket | StatsLevelUpPacket;
 
 function intTuple<N extends number>(
   text: string | undefined,
@@ -110,12 +116,23 @@ function parseStats(line: string): StatsFullPacket {
   };
 }
 
-/** Entradas de la familia (`As`). */
+// common/SocketManager.java:1575-1578
+function parseLevelUp(line: string): StatsLevelUpPacket {
+  return { kind: "stats.levelUp", level: int(rest(line, "AN"), "AN.level") };
+}
+
+/** Entradas de la familia (`As`, `AN`). */
 export const STATS_ENTRIES: readonly FamilyEntry<StatsPacket>[] = [
   {
     prefix: "As",
     kind: "stats.full",
     source: "client/Player.java:2877-2925",
     parse: parseStats,
+  },
+  {
+    prefix: "AN",
+    kind: "stats.levelUp",
+    source: "common/SocketManager.java:1575-1578",
+    parse: parseLevelUp,
   },
 ];

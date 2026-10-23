@@ -192,10 +192,13 @@ export type {
   ItemShortcut,
   ItemShortcutAddedPacket,
   ItemShortcutRemovedPacket,
+  SpellBoostPacket,
   SpellListEntry,
   SpellListPacket,
   SpellMovedPacket,
   SpellRemovedPacket,
+  SpellUpgradeErrorPacket,
+  SpellUpgradeOkPacket,
   StatsRegenStartPacket,
   StatsRegenStopPacket,
 } from "./packets/hud";
@@ -244,6 +247,7 @@ export {
   STATS_EFFECT_ORDER,
   type StatBlock,
   type StatsFullPacket,
+  type StatsLevelUpPacket,
   type StatsPacket,
 } from "./packets/stats";
 export {
