@@ -91,6 +91,7 @@ export function CraftWindow({
   const [tab, setTab] = useState("bag");
   const [making, setMaking] = useState(false);
   const [glow, setGlow] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const pending = useRef<readonly Placement[] | null>(null);
 
   const onTable = useMemo(
@@ -171,13 +172,42 @@ export function CraftWindow({
     for (const ing of view.ingredients) remove(ing.guid, ing.quantity);
   };
 
-  const place = (placement: readonly Placement[]): void => {
+  /**
+   * Reparte cada ingrediente entre las pilas de la bolsa (de mayor a menor libre), una casilla por
+   * pila. `null` si no hay existencias o las pilas no caben en las casillas.
+   */
+  const plan = (
+    placement: readonly Placement[],
+  ): { guid: number; quantity: number }[] | null => {
+    const steps: { guid: number; quantity: number }[] = [];
     for (const piece of placement) {
-      const stack = bag
+      const stacks = bag
         .filter((row) => row.item.templateId === piece.templateId)
-        .sort((a, b) => b.free - a.free)[0];
-      if (stack !== undefined) add(stack.item.guid, piece.quantity);
+        .sort((a, b) => b.free - a.free);
+      let left = piece.quantity;
+      for (const stack of stacks) {
+        if (left <= 0) break;
+        const take = Math.min(left, stack.free);
+        steps.push({ guid: stack.item.guid, quantity: take });
+        left -= take;
+      }
+      if (left > 0) return null;
     }
+    const guids = new Set([
+      ...view.ingredients.map((i) => i.guid),
+      ...steps.map((s) => s.guid),
+    ]);
+    return guids.size > view.slots ? null : steps;
+  };
+
+  const place = (placement: readonly Placement[]): void => {
+    const steps = plan(placement);
+    if (steps === null) {
+      setNotice(t("craft.cannotPlace"));
+      return;
+    }
+    setNotice(null);
+    for (const step of steps) add(step.guid, step.quantity);
   };
 
   // Ingredientes de una receta colocados cuando la mesa ya está vacía.
@@ -506,6 +536,11 @@ export function CraftWindow({
             <span className={styles.resultText}>
               <b>{resultInfo.head}</b>
               {resultInfo.sub !== "" && <small>{resultInfo.sub}</small>}
+              {notice !== null && (
+                <small role="alert" data-testid="craft-notice">
+                  {notice}
+                </small>
+              )}
             </span>
           </div>
           {serie && view.repeat !== null && (

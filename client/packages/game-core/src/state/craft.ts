@@ -11,7 +11,7 @@
  *   (`JobAction.java:784-828`).
  * - `EmKO+<guid>|1|<plantilla>|<efectos>` es el objeto creado (`JobAction.java:455, 553, 606`).
  * - Tras `EcK` la mesa queda vacía (el siguiente `EMKO+` trae el total desde 1); tras `EcEI` los
- *   ingredientes siguen en la mesa.
+ *   ingredientes siguen en la mesa salvo receta inexistente (ver `reduceCraftResult`).
  * - Una serie (`EMR<n>`) llega de golpe: `EA0`, `n` fabricaciones (un `EmKO+` cada una), una sola
  *   `EcK` y `Ea1`; `EMr` da `Ea2` y `Ea1` (`JobCraft.java:39-63`).
  *
@@ -48,6 +48,11 @@ export interface CraftState {
   pendingRepeat: number | null;
   /** Cómo acabó la última serie (`Ea1`, `Ea2` o `Ea4`); `null` si no ha acabado ninguna. */
   repeatEnd: "done" | "interrupted" | "broken" | null;
+  /**
+   * La mesa de la última orden `EK`/`EMR` no coincidía con ninguna receta del lang (o no había lang).
+   * Lo fija el intent (el reducer no tiene el lang); lo lee `reduceCraftResult`. Empieza en `true`.
+   */
+  noRecipe: boolean;
   /** Unidades fabricadas por el último `EK` o la última serie (cero tras tocar la mesa). */
   crafted: number;
   /** Receta (plantilla -> cantidad) del último `EcK`; la usa `EL`. */
@@ -161,10 +166,18 @@ function reduceCraftResult(
   packet: PacketOf<"job.craftResult">,
 ): SessionState {
   if (!packet.ok) {
-    // La receta no válida deja la mesa como estaba (`craft-fail.jsonl`).
+    // El paquete `EcEI` no dice la causa. En `job/JobAction.java:364-368` y `:482-486` (receta
+    // inexistente o no apta para el oficio) el servidor hace `this.ingredients.clear()`: su mesa
+    // queda vacía. Las otras causas de `EI` (`:341` ingrediente que ya no se tiene, `:376-395`
+    // objeto desaparecido o faltan existencias) no la vacían. Heurística: si la mesa que se envió
+    // no coincidía con ninguna receta (`noRecipe`, calculado en el intent con el lang, o sin lang)
+    // es «receta inexistente» y se vacía la mesa; si coincidía, se conserva.
+    // Una serie que no arranca (`EcEI` sin `EA0`) libera también `pendingRepeat`.
+    const table = craft.noRecipe ? emptyTable(craft) : craft;
     return withCraft(state, {
-      ...craft,
+      ...table,
       result: { failed: true, reason: packet.reason },
+      pendingRepeat: null,
       crafted: 0,
     });
   }
@@ -175,6 +188,7 @@ function reduceCraftResult(
       : undefined;
   return withCraft(state, {
     ...emptyTable(craft),
+    pendingRepeat: null,
     lastRecipe: recipeOf(craft),
     result:
       guid === undefined
@@ -201,7 +215,11 @@ function reduceRepeat(
     ...craft,
     repeat: null,
     pendingRepeat: null,
-    repeatEnd: packet.result,
+    // `Ea1` tras `Ea2` no pisa «interrumpida».
+    repeatEnd:
+      packet.result === "done" && craft.repeatEnd === "interrupted"
+        ? "interrupted"
+        : packet.result,
   });
 }
 
@@ -220,6 +238,7 @@ function reduceCraft(state: SessionState, packet: ServerPacket): SessionState {
       repeat: null,
       pendingRepeat: null,
       repeatEnd: null,
+      noRecipe: true,
       crafted: 0,
       lastRecipe: null,
     });
@@ -278,15 +297,16 @@ function reduceHarvest(
         });
       }
       // Otra acción propia (movimiento, cambio de mapa...) corta la recolección en curso.
-      return packet.type === 0 || packet.type === 1 || packet.type === 2
-        ? endHarvest(state, now, null)
-        : state;
+      return endHarvest(state, now, null);
     }
     case "info.quantity":
       return packet.actorId === me
         ? endHarvest(state, now, packet.quantity)
         : state;
     case "job.harvestEnd":
+      return endHarvest(state, now, null);
+    case "fight.join":
+    case "fight.start":
       return endHarvest(state, now, null);
     case "map.data":
       return state.world.harvest === null ? state : withHarvest(state, null);
