@@ -14,6 +14,13 @@ import {
 import { adminCommandIntent, requestMapIntent } from "./basic";
 import { sayIntent, setChannelIntent } from "./chat";
 import {
+  acceptTradeIntent,
+  leaveExchangeIntent,
+  offerItemIntent,
+  requestTradeIntent,
+  toggleReadyIntent,
+} from "./exchange";
+import {
   acceptChallengeIntent,
   castSpellIntent,
   challengePlayerIntent,
@@ -160,6 +167,11 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   heroTeamQuery: true,
   heroTeamQuests: true,
   heroTeamAction: true,
+  requestTrade: true,
+  acceptTrade: true,
+  offerItem: true,
+  toggleReady: true,
+  leaveExchange: true,
 };
 
 export const AVAILABLE_INTENTS: ReadonlySet<string> = new Set(
@@ -253,6 +265,16 @@ export function handleIntent(
       return heroTeamQuestsIntent(state, intent, now);
     case "heroTeamAction":
       return heroTeamActionIntent(state, intent, now);
+    case "requestTrade":
+      return requestTradeIntent(state, intent, now);
+    case "acceptTrade":
+      return acceptTradeIntent(state, intent, now);
+    case "offerItem":
+      return offerItemIntent(state, intent, now);
+    case "toggleReady":
+      return toggleReadyIntent(state, intent, now);
+    case "leaveExchange":
+      return leaveExchangeIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {

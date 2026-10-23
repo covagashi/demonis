@@ -1,0 +1,76 @@
+import { describe, expect, it } from "vitest";
+
+import { DEFAULT_PARSE_CONTEXT } from "../../src/context";
+import { parseServer, type ServerPacket } from "../../src/registry";
+
+const parse = (line: string): ServerPacket =>
+  parseServer(line, DEFAULT_PARSE_CONTEXT);
+
+describe("party packets", () => {
+  it("parses PM colors as decimal", () => {
+    const p = parse(
+      "PM+101;Aeren;10;16711680;0;255;,,,,;245,245;12;300;100;0|102;Vevolan;20;-1;-1;-1;,,,,;180,180;10;250;100;0",
+    );
+    expect(p).toEqual({
+      kind: "party.members",
+      op: "+",
+      members: [
+        {
+          id: 101,
+          name: "Aeren",
+          gfx: 10,
+          colors: [16711680, 0, 255],
+          accessories: ",,,,",
+          hp: { cur: 245, max: 245 },
+          level: 12,
+          initiative: 300,
+          prospection: 100,
+        },
+        {
+          id: 102,
+          name: "Vevolan",
+          gfx: 20,
+          colors: [-1, -1, -1],
+          accessories: ",,,,",
+          hp: { cur: 180, max: 180 },
+          level: 10,
+          initiative: 250,
+          prospection: 100,
+        },
+      ],
+    });
+  });
+
+  it("parses PM change and removal", () => {
+    expect(parse("PM~38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0")).toMatchObject(
+      { kind: "party.members", op: "~" },
+    );
+    expect(parse("PM-38")).toEqual({
+      kind: "party.members",
+      op: "-",
+      ids: [38],
+    });
+    expect(parse("PM+38;Dcuno").kind).toBe("malformed");
+  });
+
+  it("parses invitations, leader, refusal and leave", () => {
+    expect(parse("PIKDcuno|Dcdos")).toEqual({
+      kind: "party.invite",
+      from: "Dcuno",
+      to: "Dcdos",
+    });
+    expect(parse("PIEaDcdos")).toEqual({
+      kind: "party.inviteError",
+      code: "a",
+      name: "Dcdos",
+    });
+    expect(parse("PCKDcuno")).toEqual({
+      kind: "party.create",
+      leaderName: "Dcuno",
+    });
+    expect(parse("PL38")).toEqual({ kind: "party.leader", leaderId: 38 });
+    expect(parse("PR")).toEqual({ kind: "party.refused" });
+    expect(parse("PV")).toEqual({ kind: "party.leave", kickerId: null });
+    expect(parse("PV38")).toEqual({ kind: "party.leave", kickerId: 38 });
+  });
+});

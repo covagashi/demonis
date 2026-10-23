@@ -313,6 +313,36 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: (m) => out.fight.refuseChallenge(Number(g(m, 1))),
     sample: "GA9027",
   },
+  {
+    name: "out.exchange.request",
+    match: /^ER(\d+)\|(\d+)$/,
+    build: (m) => out.exchange.request(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "ER1|40",
+  },
+  {
+    name: "out.exchange.accept",
+    match: /^EA$/,
+    build: () => out.exchange.accept(),
+    sample: "EA",
+  },
+  {
+    name: "out.exchange.addItem",
+    match: /^EMO\+(\d+)\|(\d+)$/,
+    build: (m) => out.exchange.addItem(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "EMO+539146|5",
+  },
+  {
+    name: "out.exchange.ready",
+    match: /^EK$/,
+    build: () => out.exchange.ready(),
+    sample: "EK",
+  },
+  {
+    name: "out.exchange.leave",
+    match: /^EV$/,
+    build: () => out.exchange.leave(),
+    sample: "EV",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */

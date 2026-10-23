@@ -45,13 +45,16 @@ import { BASIC_ENTRIES, type BasicPacket } from "./packets/basic";
 import { CHAR_ENTRIES, type CharPacket } from "./packets/char";
 import { CHAT_ENTRIES, type ChatPacket } from "./packets/chat";
 import { CONTROL_ENTRIES, type ControlPacket } from "./packets/control";
+import { EXCHANGE_ENTRIES, type ExchangePacket } from "./packets/exchange";
 import { FIGHT_ENTRIES, type FightPacket } from "./packets/fight";
 import { GAME_ENTRIES, type GamePacket } from "./packets/game";
 import { HEROES_ENTRIES, type HeroesPacket } from "./packets/heroes";
 import { HUD_ENTRIES, type HudPacket } from "./packets/hud";
+import { ITEM_ENTRIES, type ItemPacket } from "./packets/item";
 import { LOGIN_ENTRIES, type LoginPacket } from "./packets/login";
 import { MAP_ENTRIES, type MapPacket } from "./packets/map";
 import { MOVE_ENTRIES, type MovePacket } from "./packets/move";
+import { PARTY_ENTRIES, type PartyPacket } from "./packets/party";
 import { STATS_ENTRIES, type StatsPacket } from "./packets/stats";
 
 export type { FamilyEntry } from "./entry";
@@ -86,6 +89,9 @@ export type ServerPacket =
   | FightPacket
   | ControlPacket
   | HeroesPacket
+  | ItemPacket
+  | PartyPacket
+  | ExchangePacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -132,6 +138,9 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...FIGHT_ENTRIES,
   ...CONTROL_ENTRIES,
   ...HEROES_ENTRIES,
+  ...ITEM_ENTRIES,
+  ...PARTY_ENTRIES,
+  ...EXCHANGE_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

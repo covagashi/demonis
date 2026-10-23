@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+
+import { handleIntent } from "../../src/intents/index";
+import { reduce } from "../../src/reduce";
+import type { SessionState } from "../../src/state/types";
+import { feed, worldState } from "../helpers";
+
+const lines = (effects: { type: string; line?: string }[]) =>
+  effects.filter((e) => e.type === "send").map((e) => e.line);
+
+function opened(): SessionState {
+  return feed(reduce, worldState(), [
+    "OAKO83a0a~1d4~5~~~100;",
+    "OAKO83a0b~121~7~2~~100;",
+    "ERK38|40|1",
+    "ECK1",
+  ]);
+}
+
+describe("exchange intents", () => {
+  it("sends the request, accept, ready and leave lines", () => {
+    const base = worldState();
+    expect(
+      lines(
+        handleIntent(base, { type: "requestTrade", playerId: 40 }, 0).effects,
+      ),
+    ).toEqual(["ER1|40"]);
+    const asked = feed(reduce, base, ["ERK40|38|1"]);
+    expect(
+      lines(handleIntent(asked, { type: "acceptTrade" }, 0).effects),
+    ).toEqual(["EA"]);
+    const open = opened();
+    expect(
+      lines(handleIntent(open, { type: "toggleReady" }, 0).effects),
+    ).toEqual(["EK"]);
+    expect(
+      lines(handleIntent(open, { type: "leaveExchange" }, 0).effects),
+    ).toEqual(["EV"]);
+  });
+
+  it("offers a stack with a decimal guid and checks quantity and position", () => {
+    const open = opened();
+    const offer = (guid: number, quantity: number, s = open) =>
+      handleIntent(s, { type: "offerItem", guid, quantity }, 0);
+    expect(lines(offer(539146, 5).effects)).toEqual(["EMO+539146|5"]);
+    expect(offer(539146, 6).result).toEqual({ ok: false, reason: "invalid" });
+    expect(offer(539146, 0).result).toEqual({ ok: false, reason: "invalid" });
+    // Equipado (posición 2): no se puede ofrecer.
+    expect(offer(539147, 1).result).toEqual({ ok: false, reason: "invalid" });
+    expect(offer(1, 1).result).toEqual({ ok: false, reason: "notFound" });
+    // Lo ya ofrecido no cuenta como disponible.
+    const partly = feed(reduce, open, ["EMKO+539146|3|100"]);
+    expect(offer(539146, 3, partly).result).toEqual({
+      ok: false,
+      reason: "invalid",
+    });
+    expect(offer(539146, 2, partly).result).toEqual({ ok: true });
+  });
+
+  it("refuses while fighting and outside the world", () => {
+    const fighting = { ...opened(), fight: {} } as unknown as SessionState;
+    expect(
+      handleIntent(fighting, { type: "requestTrade", playerId: 40 }, 0).result,
+    ).toEqual({ ok: false, reason: "fight" });
+    expect(handleIntent(fighting, { type: "toggleReady" }, 0).result).toEqual({
+      ok: false,
+      reason: "fight",
+    });
+    expect(
+      handleIntent(
+        { ...worldState(), phase: "login" },
+        { type: "requestTrade", playerId: 40 },
+        0,
+      ).result,
+    ).toEqual({ ok: false, reason: "phase" });
+    expect(
+      handleIntent(worldState(), { type: "requestTrade", playerId: 38 }, 0)
+        .result,
+    ).toEqual({ ok: false, reason: "invalid" });
+  });
+});

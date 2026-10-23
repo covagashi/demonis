@@ -1,3 +1,5 @@
+import { fail, hex, int } from "../fields";
+
 /**
  * Objeto de inventario con la firma exacta del sprint 21 (T2), fijada por el sprint 20 (T1) para
  * que `InventoryState.items` y el intercambio entre héroes la usen ya. `parseItemString` y
@@ -30,4 +32,114 @@ export interface ItemInstance {
   rarity: ItemRarity;
   /** Bloque original, sin el `;` final. */
   raw: string;
+}
+
+/** Id del pseudoefecto de rareza `f186` (0xF186 = 61830; no es el efecto 186). */
+const RARITY_EFFECT_ID = 0xf186;
+
+function tierOf(raw: number): 0 | 1 | 2 | 3 {
+  return raw >= 100 && raw <= 103 ? ((raw - 100) as 0 | 1 | 2 | 3) : 0;
+}
+
+function optionalHex(
+  text: string | undefined,
+  what: string,
+): number | undefined {
+  return text === undefined || text === "" ? undefined : hex(text, what);
+}
+
+/**
+ * Lista de efectos `<idHex>#<p1Hex>#<p2Hex>#<p3Hex o texto>[#<dados>]` separados por `,`
+ * (`object/GameObject.java:867-874`, `parseStatsString`). Un parámetro vacío queda ausente. El
+ * pseudoefecto `f186` se conserva aquí; `parseItemString` lo quita de `effects` y lo usa como
+ * rareza de reserva.
+ */
+export function parseItemEffects(text: string, what = "effects"): ItemEffect[] {
+  if (text === "") return [];
+  return text.split(",").map((chunk, index): ItemEffect => {
+    const w = `${what}[${index}]`;
+    const parts = chunk.split("#");
+    const effect: ItemEffect = { id: hex(parts[0], `${w}.id`) };
+    const p1 = optionalHex(parts[1], `${w}.p1`);
+    if (p1 !== undefined) effect.p1 = p1;
+    const p2 = optionalHex(parts[2], `${w}.p2`);
+    if (p2 !== undefined) effect.p2 = p2;
+    const p3 = parts[3];
+    if (p3 !== undefined && p3 !== "") {
+      effect.p3 = /^[0-9a-fA-F]+$/.test(p3) ? hex(p3, `${w}.p3`) : p3;
+    }
+    if (parts.length > 5) fail(`${w}: demasiados parametros`);
+    const dice = parts[4];
+    if (dice !== undefined && dice !== "") effect.dice = dice;
+    return effect;
+  });
+}
+
+/**
+ * Un objeto `<guidHex>~<plantillaHex>~<cantidadHex>~<posicionHex o vacio>~<efectos>[~<rareza
+ * decimal>]`, con o sin el `;` final (`object/GameObject.java:902-909`). Los campos tras la
+ * rareza (metadatos `RUI1:` de los escudos de runas) se ignoran. Sin sexto campo, la rareza sale
+ * del pseudoefecto `f186`.
+ */
+export function parseItemString(text: string): ItemInstance {
+  const raw = text.endsWith(";") ? text.slice(0, -1) : text;
+  const parts = raw.split("~");
+  if (parts.length < 5) {
+    fail(`item: se esperaban 5 campos como minimo, llegaron ${parts.length}`);
+  }
+  return buildItem(
+    {
+      guid: hex(parts[0], "item.guid"),
+      templateId: hex(parts[1], "item.templateId"),
+      quantity: hex(parts[2], "item.quantity"),
+      position: (parts[3] ?? "") === "" ? -1 : hex(parts[3], "item.position"),
+      effects: parts[4] ?? "",
+      rarity: (parts[5] ?? "") === "" ? null : int(parts[5], "item.rarity"),
+    },
+    raw,
+  );
+}
+
+/** Objeto ya partido en campos numericos (el `ItemWire` de `ASK`). */
+export interface ItemFields {
+  guid: number;
+  templateId: number;
+  quantity: number;
+  position: number;
+  /** Efectos sin interpretar. */
+  effects: string;
+  rarity: number | null;
+}
+
+function buildItem(f: ItemFields, raw: string): ItemInstance {
+  const all = parseItemEffects(f.effects, "item.effects");
+  const effects = all.filter((e) => e.id !== RARITY_EFFECT_ID);
+  const rarityRaw =
+    f.rarity ?? all.find((e) => e.id === RARITY_EFFECT_ID)?.p1 ?? 0;
+  return {
+    guid: f.guid,
+    templateId: f.templateId,
+    quantity: f.quantity,
+    position: f.position,
+    effects,
+    rarity: { raw: rarityRaw, tier: tierOf(rarityRaw) },
+    raw,
+  };
+}
+
+/** `ItemInstance` a partir del `ItemWire` que ya parsea `ASK` (reconstruye `raw`). */
+export function itemFromFields(f: ItemFields): ItemInstance {
+  const pos = f.position === -1 ? "" : f.position.toString(16);
+  const raw = `${f.guid.toString(16)}~${f.templateId.toString(16)}~${f.quantity.toString(16)}~${pos}~${f.effects}${f.rarity === null ? "" : `~${f.rarity}`}`;
+  return buildItem(f, raw);
+}
+
+/** Lista de objetos concatenados, cada uno terminado en `;` (campo 10 de `ASK`). */
+export function parseItemList(text: string): ItemInstance[] {
+  if (text === "") return [];
+  if (!text.endsWith(";")) fail("items: la lista no acaba en ;");
+  return text
+    .slice(0, -1)
+    .split(";")
+    .map((item) => parseItemString(item));
 }

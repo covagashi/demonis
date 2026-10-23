@@ -33,6 +33,13 @@ export type {
   ItemInstance,
   ItemRarity,
 } from "./items/itemString";
+export {
+  type ItemFields,
+  itemFromFields,
+  parseItemEffects,
+  parseItemList,
+  parseItemString,
+} from "./items/itemString";
 export type {
   AccountCommunityPacket,
   AccountNicknamePacket,
@@ -117,6 +124,18 @@ export type {
   SpellOptionPacket,
 } from "./packets/control";
 export type {
+  ExchangeCreatePacket,
+  ExchangeDistantMove,
+  ExchangeDistantMovePacket,
+  ExchangeLeavePacket,
+  ExchangeLocalMove,
+  ExchangeLocalMovePacket,
+  ExchangePacket,
+  ExchangeReadyPacket,
+  ExchangeRequestErrorPacket,
+  ExchangeRequestPacket,
+} from "./packets/exchange";
+export type {
   FightActionsEndPacket,
   FightActionsStartPacket,
   FightChallengePacket,
@@ -181,6 +200,14 @@ export type {
   StatsRegenStopPacket,
 } from "./packets/hud";
 export type {
+  ItemAddPacket,
+  ItemChangePacket,
+  ItemMovePacket,
+  ItemPacket,
+  ItemQuantityPacket,
+  ItemRemovePacket,
+} from "./packets/item";
+export type {
   LoginBan,
   LoginErrorPacket,
   LoginGameServerPacket,
@@ -202,6 +229,17 @@ export type {
   MapPacket,
 } from "./packets/map";
 export type { MoveActionPacket, MovePacket } from "./packets/move";
+export type {
+  PartyCreatePacket,
+  PartyInviteErrorPacket,
+  PartyInvitePacket,
+  PartyLeaderPacket,
+  PartyLeavePacket,
+  PartyMembersPacket,
+  PartyMemberWire,
+  PartyPacket,
+  PartyRefusedPacket,
+} from "./packets/party";
 export {
   STATS_EFFECT_ORDER,
   type StatBlock,

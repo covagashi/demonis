@@ -25,6 +25,16 @@ import { reduceMoveAction, reduceNoop } from "./movement/reducer";
 import { reduceAccount } from "./reducers/account";
 import { reduceCharacter, reduceRestrictions } from "./reducers/character";
 import {
+  clearFinishedExchange,
+  reduceExchangeCreate,
+  reduceExchangeDistantMove,
+  reduceExchangeLeave,
+  reduceExchangeLocalMove,
+  reduceExchangeReady,
+  reduceExchangeRequest,
+  reduceExchangeRequestError,
+} from "./reducers/exchange";
+import {
   reduceHeroQuestTicket,
   reduceHeroTeamReply,
 } from "./reducers/heroTeam";
@@ -40,14 +50,28 @@ import {
   reduceStatsFull,
 } from "./reducers/hud";
 import {
+  reduceItemMove,
+  reduceItemQuantity,
+  reduceItemRemove,
+  reduceItemSet,
+} from "./reducers/inventory";
+import {
   reduceMapData,
   reduceMapDataFull,
   reduceMapLoaded,
   reduceMapObjectFrames,
 } from "./reducers/map";
+import {
+  reducePartyCreate,
+  reducePartyInvite,
+  reducePartyLeader,
+  reducePartyLeave,
+  reducePartyMembers,
+  reducePartyRefused,
+} from "./reducers/party";
 import type { SessionState } from "./state/types";
 
-export function reduce(
+function reducePacket(
   state: SessionState,
   packet: ServerPacket,
   now: number,
@@ -157,9 +181,56 @@ export function reduce(
       return reduceHeroTeamReply(state, packet, now);
     case "heroes.questTicket":
       return reduceHeroQuestTicket(state, packet, now);
+    case "item.add":
+    case "item.change":
+      return reduceItemSet(state, packet);
+    case "item.remove":
+      return reduceItemRemove(state, packet);
+    case "item.quantity":
+      return reduceItemQuantity(state, packet);
+    case "item.move":
+      return reduceItemMove(state, packet);
+    case "party.invite":
+      return reducePartyInvite(state, packet);
+    case "party.create":
+      return reducePartyCreate(state, packet);
+    case "party.leader":
+      return reducePartyLeader(state, packet);
+    case "party.members":
+      return reducePartyMembers(state, packet);
+    case "party.refused":
+      return reducePartyRefused(state);
+    case "party.leave":
+      return reducePartyLeave(state);
+    case "exchange.request":
+      return reduceExchangeRequest(state, packet);
+    case "exchange.requestError":
+      return reduceExchangeRequestError(state, packet);
+    case "exchange.create":
+      return reduceExchangeCreate(state, packet);
+    case "exchange.localMove":
+      return reduceExchangeLocalMove(state, packet);
+    case "exchange.distantMove":
+      return reduceExchangeDistantMove(state, packet);
+    case "exchange.ready":
+      return reduceExchangeReady(state, packet);
+    case "exchange.leave":
+      return reduceExchangeLeave(state, packet);
     case "basic.noop":
       return reduceNoop(state);
     default:
       return state;
   }
+}
+
+/**
+ * `reduce` raíz. Antes de cada paquete borra el intercambio que ya dejó un resultado (`EV`,
+ * `EVa`, `ERE` sin intercambio): vive exactamente un paquete (`docs/heroes.md` §13.5).
+ */
+export function reduce(
+  state: SessionState,
+  packet: ServerPacket,
+  now: number,
+): SessionState {
+  return reducePacket(clearFinishedExchange(state), packet, now);
 }
