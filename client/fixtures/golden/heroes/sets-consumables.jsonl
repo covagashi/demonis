@@ -1,0 +1,8 @@
+{"t":0,"dir":"out","s":"h1","ch":"game","line":"YHT|2bebfe2e-0686-427a-87f5-a02f8aa8b319|sets"}
+{"t":1,"dir":"in","s":"h1","ch":"game","line":"YHT|2bebfe2e-0686-427a-87f5-a02f8aa8b319|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Ensembles natifs relus\",\"sets\":[]}"}
+{"t":2,"dir":"out","s":"h1","ch":"game","line":"YHT|a2a0e8d5-6a46-4860-b4cf-feddd7376377|consumables"}
+{"t":13,"dir":"in","s":"h1","ch":"game","line":"YHT|a2a0e8d5-6a46-4860-b4cf-feddd7376377|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Consommables autorisés relus\",\"items\":[{\"id\":\"517694\",\"template\":468,\"name\":\"Pain d'Amakna\",\"quantity\":22}]}"}
+{"t":13,"dir":"out","s":"h2","ch":"game","line":"YHT|6783b94c-db75-413d-a400-5babe79b3f08|sets"}
+{"t":14,"dir":"in","s":"h2","ch":"game","line":"YHT|6783b94c-db75-413d-a400-5babe79b3f08|{\"character\":\"39\",\"status\":\"confirmed\",\"message\":\"Ensembles natifs relus\",\"sets\":[]}"}
+{"t":14,"dir":"out","s":"h2","ch":"game","line":"YHT|e2b9e16b-366c-428b-b962-c6d6d7f326fc|consumables"}
+{"t":14,"dir":"in","s":"h2","ch":"game","line":"YHT|e2b9e16b-366c-428b-b962-c6d6d7f326fc|{\"character\":\"39\",\"status\":\"confirmed\",\"message\":\"Consommables autorisés relus\",\"items\":[]}"}

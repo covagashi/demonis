@@ -1,0 +1,34 @@
+{"t":0,"dir":"out","s":"h1","ch":"game","line":"YHT|33b48e98-599a-4d64-a88f-f542aa2dd173|grant|1|group|39%2C40"}
+{"t":62,"dir":"in","s":"h1","ch":"game","line":"YHT|33b48e98-599a-4d64-a88f-f542aa2dd173|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Plan autorizado durante 30 segundos\",\"grant\":\"688bb1b9-2b8d-46ed-9b8a-1fbac391a349\"}"}
+{"t":67,"dir":"out","s":"h2","ch":"game","line":"YHT|d5140d2e-d7dd-46a3-99d8-2e98e58309d6|group|1|688bb1b9-2b8d-46ed-9b8a-1fbac391a349"}
+{"t":102,"dir":"in","s":"h1","ch":"game","line":"PCKDcuno"}
+{"t":103,"dir":"in","s":"h1","ch":"game","line":"PL38"}
+{"t":260,"dir":"in","s":"h1","ch":"game","line":"PM+38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0|39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":540,"dir":"in","s":"h1","ch":"game","line":"PR"}
+{"t":541,"dir":"in","s":"h2","ch":"game","line":"PCKDcuno"}
+{"t":541,"dir":"in","s":"h2","ch":"game","line":"PL38"}
+{"t":541,"dir":"in","s":"h2","ch":"game","line":"PM+38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0|39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":541,"dir":"in","s":"h2","ch":"game","line":"YHT|d5140d2e-d7dd-46a3-99d8-2e98e58309d6|{\"character\":\"39\",\"status\":\"confirmed\",\"message\":\"Grupo unido\"}"}
+{"t":543,"dir":"out","s":"h3","ch":"game","line":"YHT|c339daa4-d024-4de7-b30f-3cdef6352d88|group|1|688bb1b9-2b8d-46ed-9b8a-1fbac391a349"}
+{"t":674,"dir":"in","s":"h2","ch":"game","line":"PM+40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":674,"dir":"in","s":"h1","ch":"game","line":"PM+40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":907,"dir":"in","s":"h1","ch":"game","line":"PR"}
+{"t":908,"dir":"in","s":"h3","ch":"game","line":"PCKDcuno"}
+{"t":949,"dir":"in","s":"h3","ch":"game","line":"PL38"}
+{"t":952,"dir":"in","s":"h3","ch":"game","line":"PM+38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0|39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0|40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":952,"dir":"in","s":"h3","ch":"game","line":"YHT|c339daa4-d024-4de7-b30f-3cdef6352d88|{\"character\":\"40\",\"status\":\"confirmed\",\"message\":\"Grupo unido\"}"}
+{"t":1912,"dir":"out","s":"h1","ch":"game","line":"YHT|b74ca487-b789-4acb-9ac1-2ab086b82f0f|read"}
+{"t":2080,"dir":"in","s":"h2","ch":"game","line":"PM~38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0"}
+{"t":2080,"dir":"in","s":"h3","ch":"game","line":"PM~38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0"}
+{"t":2169,"dir":"in","s":"h1","ch":"game","line":"PM~38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0"}
+{"t":2169,"dir":"in","s":"h1","ch":"game","line":"YHT|b74ca487-b789-4acb-9ac1-2ab086b82f0f|{\"character\":\"38\",\"name\":\"Dcuno\",\"level\":9,\"observedAt\":1792701331154,\"hp\":90,\"hpMax\":90,\"energy\":10000,\"energyMax\":10000,\"pods\":212,\"podsMax\":10099,\"kamas\":\"2744\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[38,39,40],\"chief\":38,\"master\":null,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}
+{"t":2626,"dir":"out","s":"h2","ch":"game","line":"YHT|c74cfae2-589b-4336-b2df-b3d30b21a2e6|read"}
+{"t":2764,"dir":"in","s":"h3","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":2765,"dir":"in","s":"h1","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":2792,"dir":"in","s":"h2","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":2793,"dir":"in","s":"h2","ch":"game","line":"YHT|c74cfae2-589b-4336-b2df-b3d30b21a2e6|{\"character\":\"39\",\"name\":\"Dcdos\",\"level\":2,\"observedAt\":1792701331867,\"hp\":55,\"hpMax\":55,\"energy\":10000,\"energyMax\":10000,\"pods\":59,\"podsMax\":10099,\"kamas\":\"244\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[38,39,40],\"chief\":38,\"master\":null,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}
+{"t":3246,"dir":"out","s":"h3","ch":"game","line":"YHT|185a8d26-f7b1-44b3-b41c-7c1c52a1a9de|read"}
+{"t":3292,"dir":"in","s":"h2","ch":"game","line":"PM~40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":3292,"dir":"in","s":"h1","ch":"game","line":"PM~40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":3306,"dir":"in","s":"h3","ch":"game","line":"PM~40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":3306,"dir":"in","s":"h3","ch":"game","line":"YHT|185a8d26-f7b1-44b3-b41c-7c1c52a1a9de|{\"character\":\"40\",\"name\":\"Dctres\",\"level\":2,\"observedAt\":1792701332484,\"hp\":55,\"hpMax\":55,\"energy\":10000,\"energyMax\":10000,\"pods\":52,\"podsMax\":10099,\"kamas\":\"232\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[38,39,40],\"chief\":38,\"master\":null,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}

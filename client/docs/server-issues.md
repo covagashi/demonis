@@ -160,3 +160,21 @@ explícito). Con una celda de salida nula, el `getCell().addFighter(...)` siguie
 fallaría. No se ha aislado cuál de las dos es nula en las ejecuciones fallidas; el resto de veces el duelo arranca
 bien. El cliente no puede hacer nada salvo repetir el reto. No se toca el servidor sin permiso; cuando se
 aborde, valorar comprobar las dos celdas y cancelar el duelo con un aviso en lugar de lanzar.
+
+## `OM` de equipar no mueve el objeto ni responde (sprint 20, T2; causa sin confirmar)
+
+Con Dcdos (nivel 1 o 2, clase 8) se mandó `OM<guid>|<posición>` con un amuleto (plantilla 39, posición 0), un anillo
+(118, 2), unas botas (297, 5) y una capa (677, 7), todos de nivel 1 y sin condiciones. El servidor solo contesta `Ow`,
+`As` y `ZPR` (y `Oa`, `OT` al mandar `OM<guid>|-1`), nunca `OM<guid>|<posición>`, y el objeto sigue en la mochila: un
+`Od<guid>|1` posterior lo borra, cosa que `destroyObject` rechaza con un objeto equipado
+(`server/game/src/game/handler/ObjectPackets.kt:176`). `movementObject` (`game/GameClient.kt:1207-1690`) debería mandar
+`GAME_SEND_OBJET_MOVE_PACKET` (`:1546`); el `return` silencioso no se localizó. Captura:
+`fixtures/golden/item/inventory-basic.jsonl` (salidas `OM…|0` y `OM…|-1`). El sprint 21 (equipar con `OM`) tendrá que
+resolverlo o comprobarlo con otro personaje.
+
+## Textos de `YHT` y `YHQ` en español y francés mezclados (sprint 20, T2)
+
+El game Kotlin devuelve los `message` de `YHT` a medias: «Plan autorizado durante 30 segundos», «Grupo unido» y
+«Mismo grupo requerido» en español, pero «Déjà sur la carte du maître», «Suivi actuel compatible» y «Personnage
+indisponible» en francés (`server/game/src/feature/heroes/HeroTeamActions.kt`). No es un bug de protocolo, pero
+`heroes/messages.ts` tiene que traducir las dos lenguas. Lista completa en `sprints/reports/sprint-20-t2.md`.
