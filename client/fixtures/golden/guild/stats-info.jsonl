@@ -1,0 +1,17 @@
+{"t":0,"dir":"in","s":"h1","ch":"game","line":"gn"}
+{"t":805,"dir":"out","s":"h1","ch":"game","line":"gC1|16711680|5|255|Mal nombre 1"}
+{"t":810,"dir":"in","s":"h1","ch":"game","line":"gCEan"}
+{"t":1162,"dir":"out","s":"h1","ch":"game","line":"gC1|16711680|5|255|Pippoptest"}
+{"t":1261,"dir":"in","s":"h1","ch":"game","line":"gSPippoptest|1|9y6tc|5|73|1"}
+{"t":1261,"dir":"in","s":"h1","ch":"game","line":"gCK"}
+{"t":1261,"dir":"in","s":"h1","ch":"game","line":"gV"}
+{"t":2418,"dir":"out","s":"h1","ch":"game","line":"gC1|16711680|5|255|Otro"}
+{"t":2420,"dir":"in","s":"h1","ch":"game","line":"gCEa"}
+{"t":2772,"dir":"out","s":"h1","ch":"game","line":"gIG"}
+{"t":2805,"dir":"in","s":"h1","ch":"game","line":"gIG0|1|0|0|1100|0||"}
+{"t":3157,"dir":"out","s":"h1","ch":"game","line":"gIM"}
+{"t":3423,"dir":"in","s":"h1","ch":"game","line":"gIM+38;Dcuno;9;80;1;0;0;1;1;0;0"}
+{"t":3775,"dir":"out","s":"h1","ch":"game","line":"gII"}
+{"t":3805,"dir":"in","s":"h1","ch":"game","line":"gII0||"}
+{"t":4157,"dir":"out","s":"h1","ch":"game","line":"gV"}
+{"t":4157,"dir":"in","s":"h1","ch":"game","line":"gV"}
