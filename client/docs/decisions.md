@@ -26,6 +26,8 @@ Bloquean solo las tareas que dependen de ellas; el resto del trabajo sigue.
 | 20 | `PartyState` y `ExchangeState` mínimos | Este sprint los crea con los nombres de los sprints 22 y 23; esos sprints los amplían y no los redefinen |
 | 22 | Nombres de los kinds de intercambio si el sprint 20 ya creó alguno | Se adoptan los nombres existentes del sprint 20 y se amplía; no se renombra nada |
 | 23 | Forma de `PartyState` si el sprint 20 ya la definió | Se amplía la existente con los campos que falten; no se redefine |
+| 23 | ¿`PartyState` guarda su propia brújula (`compass`) si `ChatState.compass` ya guarda el `IC` del sprint 16? | No se duplica: la brújula sigue en `ChatState.compass` (la usa el minimapa) y la UI de grupo la lee con un selector |
+| 23 | Gremio de test para el e2e de T11 | T1 no deja un gremio permanente; documenta cómo crearlo y borrarlo y el e2e lo crea y lo borra él mismo |
 | 29 | ¿Qué sprint implementa el cambio de control en combate? | El sprint 17 (núcleo: `SC/AB/AI/Aa/SL/SLA/XC`, `controlledId`) y el 18 (barra y cabecera de la entidad controlada). T7 lo usa tal cual |
 | 29 | Estado `gladiatroolPending` que bloquea `Session.do` | Se acepta como ampliación de C4 (anotada en `docs/CONTRACTS.md`) |
 

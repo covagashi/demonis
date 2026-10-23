@@ -366,3 +366,5 @@ pnpm test:e2e -- sprint23      # 1 passed
 | 2 | Formatos de `gIB`, `gIF`, `gIH`, `gIT*`, `gJ*`, `gK*`, `gC*` | Bajo | Se capturan en T1; T5 espera a esa tabla |
 | 3 | Assets de emblemas de gremio (`clips/emblems/`, 178) en el pipeline | Bajo | Círculo con iniciales hasta que el pipeline los exporte |
 | 4 | ¿El chat guarda historial en disco entre sesiones? | Bajo | No; solo memoria (1000 mensajes) |
+| 5 | ¿`PartyState` guarda su propia brújula (`compass`) si `ChatState.compass` ya guarda el `IC` del sprint 16? | Resuelta (orquestador, 23-oct-2026) | No se duplica: la brújula sigue en `ChatState.compass` (la usa el minimapa) y la UI de grupo la lee con un selector |
+| 6 | Gremio de test para el e2e de T11 | Resuelta (orquestador, 23-oct-2026) | T1 no deja un gremio permanente; documenta cómo crearlo y borrarlo y el e2e lo crea y lo borra él mismo |
