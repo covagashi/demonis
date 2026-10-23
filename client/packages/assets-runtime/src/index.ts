@@ -3,6 +3,13 @@ export const name = "@dc/assets-runtime";
 export { adaptAccessoryMeta, adaptSpriteMeta } from "./adapters/sprint08";
 export { adaptSpellFxMeta } from "./adapters/sprint09";
 export { creatureFor } from "./creatures";
+export type {
+  AtlasFrame,
+  ItemIconLibrary,
+  ItemIconLibraryOptions,
+  ItemIconLoader,
+} from "./itemIcons";
+export { atlasFrames, createItemIconLibrary } from "./itemIcons";
 export { createSpellFxLibrary } from "./spellFx";
 export type {
   SpellFxBakedSymbol,

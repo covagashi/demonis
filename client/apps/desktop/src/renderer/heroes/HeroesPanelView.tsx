@@ -38,7 +38,7 @@ import {
   useRef,
   useState,
 } from "react";
-
+import { useItemIconResolver } from "../panels/itemIcons";
 import {
   type HeroesPanelApi,
   useHeroCards,
@@ -107,6 +107,7 @@ export function HeroesPanelView({
   assetsBaseUrl,
 }: HeroesPanelViewProps): ReactElement {
   const { controller, roster, preferences, controls, secrets, team } = api;
+  const itemIcon = useItemIconResolver(lang, assetsBaseUrl);
   const transferSource = api.transfer ?? null;
   const { manager, launcher } = controller;
   const snapshot = useHeroes();
@@ -363,6 +364,7 @@ export function HeroesPanelView({
         inventoriesTab={
           <InventoriesTab
             heroes={inventories}
+            iconUrl={itemIcon}
             transfer={transferProgress}
             onSend={
               transferSource === null

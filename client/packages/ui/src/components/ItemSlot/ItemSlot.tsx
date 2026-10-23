@@ -13,6 +13,8 @@ export type ItemRarity = "common" | "rare" | "epic" | "legendary";
 export interface ItemSlotItem {
   /** URL del icono (`clips/items/<tipo>/<gfx>`, vía `@dc/assets-runtime`). */
   icon: string;
+  /** Texto corto que se pinta en lugar del icono cuando `icon` está vacío (icono aún sin cargar). */
+  marker?: string;
   name?: string;
   quantity?: number;
   rarity?: ItemRarity;
@@ -106,8 +108,11 @@ export function ItemSlot({
         onDrop(data, event);
       }}
     >
-      {!empty && (
+      {!empty && item.icon !== "" && (
         <img className={styles.icon} src={item.icon} alt="" draggable={false} />
+      )}
+      {!empty && item.icon === "" && (
+        <span className={styles.marker}>{item.marker ?? "?"}</span>
       )}
       {quantity > 1 && (
         <span className={styles.quantity}>{formatNumber(quantity)}</span>

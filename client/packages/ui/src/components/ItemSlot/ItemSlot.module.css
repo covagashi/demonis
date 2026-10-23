@@ -24,8 +24,9 @@
 }
 
 .m {
-  width: calc(44 * var(--u));
-  height: calc(44 * var(--u));
+  /* `--slot-m` permite a un contenedor (inventario, sprint 21) usar otro lado sin otro tamaño. */
+  width: var(--slot-m, calc(44 * var(--u)));
+  height: var(--slot-m, calc(44 * var(--u)));
 }
 
 .l {
@@ -62,6 +63,13 @@
   width: 86%;
   height: 86%;
   object-fit: contain;
+  pointer-events: none;
+}
+
+.marker {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-muted);
   pointer-events: none;
 }
 

@@ -195,11 +195,13 @@ export type { I18nKey, I18nParams } from "./i18n";
 export { t } from "./i18n";
 export type {
   CharacteristicsPanelProps,
+  InventoryPanelProps,
   SpellsPanelProps,
 } from "./panels";
 export {
   BOOST_MULTI_MAX,
   CharacteristicsPanel,
+  InventoryPanel,
   SpellsPanel,
 } from "./panels";
 export {
