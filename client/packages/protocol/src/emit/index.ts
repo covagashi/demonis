@@ -27,6 +27,7 @@ import { type ExchangeOut, exchange } from "./exchange";
 import { type FightOut, fight } from "./fight";
 import { type FriendsOut, friends } from "./friends";
 import { type GameOut, game } from "./game";
+import { type GuildOut, guild } from "./guild";
 import { type HeroesOut, heroes } from "./heroes";
 import { type HudOut, hud } from "./hud";
 import { type ItemOut, item } from "./item";
@@ -42,6 +43,12 @@ export type { ExchangeOut } from "./exchange";
 export type { FightOut } from "./fight";
 export type { FriendRef, FriendsOut } from "./friends";
 export type { CreateCharacterArgs, GameLanguage, GameOut } from "./game";
+export type {
+  CreateGuildArgs,
+  GuildBoostKey,
+  GuildInfoSection,
+  GuildOut,
+} from "./guild";
 export type { HeroesOut } from "./heroes";
 export type { HudOut } from "./hud";
 export type { ItemOut } from "./item";
@@ -64,6 +71,7 @@ export interface Out {
   readonly job: JobOut;
   readonly dialog: DialogOut;
   readonly friends: FriendsOut;
+  readonly guild: GuildOut;
 }
 
 export const out: Out = Object.freeze({
@@ -81,4 +89,5 @@ export const out: Out = Object.freeze({
   job,
   dialog,
   friends,
+  guild,
 });

@@ -1,4 +1,8 @@
-import type { GameLanguage } from "../../src/emit/index";
+import type {
+  GameLanguage,
+  GuildBoostKey,
+  GuildInfoSection,
+} from "../../src/emit/index";
 import { out } from "../../src/emit/index";
 
 /**
@@ -408,6 +412,85 @@ export const EMIT_CASES: readonly EmitCase[] = [
         Number(g(m, 4)),
       ),
     sample: "OU543672|||1",
+  },
+  {
+    name: "out.guild.create",
+    match: /^gC(-?\d+)\|(-?\d+)\|(-?\d+)\|(-?\d+)\|(.*)$/,
+    build: (m) =>
+      out.guild.create({
+        background: Number(g(m, 1)),
+        backgroundColor: Number(g(m, 2)),
+        symbol: Number(g(m, 3)),
+        symbolColor: Number(g(m, 4)),
+        name: g(m, 5),
+      }),
+    sample: "gC1|16711680|5|255|Pippoptest",
+  },
+  {
+    name: "out.guild.closeCreate",
+    match: /^gV$/,
+    build: () => out.guild.closeCreate(),
+    sample: "gV",
+  },
+  {
+    name: "out.guild.info",
+    match: /^gI([GMBFHTI])$/,
+    build: (m) => out.guild.info(g(m, 1) as GuildInfoSection),
+    sample: "gIM",
+  },
+  {
+    name: "out.guild.invite",
+    match: /^gJR(.+)$/,
+    build: (m) => out.guild.invite(g(m, 1)),
+    sample: "gJRDcdos",
+  },
+  {
+    name: "out.guild.accept",
+    match: /^gJK(-?\d+)$/,
+    build: (m) => out.guild.accept(Number(g(m, 1))),
+    sample: "gJK38",
+  },
+  {
+    name: "out.guild.refuse",
+    match: /^gJE(-?\d+)$/,
+    build: (m) => out.guild.refuse(Number(g(m, 1))),
+    sample: "gJE38",
+  },
+  {
+    name: "out.guild.kick",
+    match: /^gK(.+)$/,
+    build: (m) => out.guild.kick(g(m, 1)),
+    sample: "gKDcdos",
+  },
+  {
+    name: "out.guild.profile",
+    match: /^gP(-?\d+)\|(-?\d+)\|(-?\d+)\|(-?\d+)$/,
+    build: (m) =>
+      out.guild.profile(
+        Number(g(m, 1)),
+        Number(g(m, 2)),
+        Number(g(m, 3)),
+        Number(g(m, 4)),
+      ),
+    sample: "gP39|2|10|29694",
+  },
+  {
+    name: "out.guild.editNote",
+    match: /^gEN(.*)$/,
+    build: (m) => out.guild.editNote(g(m, 1)),
+    sample: "gENnota de prueba",
+  },
+  {
+    name: "out.guild.editAnnounce",
+    match: /^gEI(.*)$/,
+    build: (m) => out.guild.editAnnounce(g(m, 1)),
+    sample: "gEIanuncio de prueba",
+  },
+  {
+    name: "out.guild.boost",
+    match: /^gB([pxok])$/,
+    build: (m) => out.guild.boost(g(m, 1) as GuildBoostKey),
+    sample: "gBp",
   },
 ];
 

@@ -101,6 +101,12 @@ export {
   type SelfCastKey,
 } from "./fight/settings";
 export {
+  can,
+  GUILD_LEADER_RIGHTS,
+  GUILD_RIGHTS,
+  type GuildRightName,
+} from "./guild/rights";
+export {
   type ActionStatus,
   type AudioBus,
   type AudioRoute,
@@ -273,16 +279,27 @@ export {
   type WorldFollowSnapshot,
 } from "./heroes/index";
 export type {
+  AcceptGuildInviteIntent,
   AddEnemyByAccountIntent,
   AddEnemyIntent,
   AddFriendByAccountIntent,
   AddFriendIntent,
+  CloseGuildCreateIntent,
+  CreateGuildIntent,
+  EditGuildAnnounceIntent,
+  EditGuildNoteIntent,
   FriendsIntent,
+  GuildIntent,
+  InviteToGuildIntent,
+  KickFromGuildIntent,
   RefreshEnemiesIntent,
   RefreshFriendsIntent,
+  RefuseGuildInviteIntent,
   RemoveEnemyIntent,
   RemoveFriendIntent,
+  RequestGuildInfoIntent,
   SetFriendNotifyIntent,
+  SetMemberProfileIntent,
 } from "./intents/index";
 export {
   type AcceptChallengeIntent,
@@ -616,7 +633,13 @@ export type {
   ExchangeState,
   ExchangeStorage,
   FriendEntry,
+  GuildCollectorFight,
+  GuildCreateState,
+  GuildInvite,
+  GuildMember,
+  GuildResult,
   GuildState,
+  GuildText,
   InventoryState,
   ItemEffect,
   ItemInstance,

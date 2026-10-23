@@ -451,3 +451,10 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - Capturas del estado antiflood (entrada bloqueada con cuenta atrás): solo cubierto por test de componente, no hay captura porque el reloj de la réplica va congelado.
 - Tooltip de objeto del sprint 21 en los enlaces `[objeto]` del chat: sigue el globo del sprint 16 (`ItemLink`); unificarlo con el tooltip de inventario.
 - Pestañas Grupo, Gremio, Comercio y Reclutamiento no filtran por canal activo: aparecen siempre aunque el canal esté apagado.
+
+## Sprint 23: gremio (T5)
+
+- `guild.collectorEvent` (`gT`) se parsea pero el reducer lo ignora: T9 pide `gIT` de nuevo para refrescar recaudadores. Reducirlo si hace falta la alerta de ataque inmediata.
+- `gIF`, `gIH`, `gITM`, `gITp`, `gITP` con datos y `gJEo`, `gCEae` están parseados por el Java sin captura (ver informe de T1); contrastar si el usuario autoriza insertar datos por SQL.
+- Tras `gP` o `gJK` la lista `members` queda obsoleta (el servidor no manda `gIM-`); la UI de T9 debe pedir `gIM` otra vez.
+- Emisores `out.guild.boost`/`boostSpell`/`placeCollector` existen sin intención: añadirlos cuando T9 muestre capital o recaudadores.

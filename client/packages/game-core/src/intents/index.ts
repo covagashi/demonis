@@ -67,6 +67,18 @@ import {
   setFriendNotifyIntent,
 } from "./friends";
 import {
+  acceptGuildInviteIntent,
+  closeGuildCreateIntent,
+  createGuildIntent,
+  editGuildAnnounceIntent,
+  editGuildNoteIntent,
+  inviteToGuildIntent,
+  kickFromGuildIntent,
+  refuseGuildInviteIntent,
+  requestGuildInfoIntent,
+  setMemberProfileIntent,
+} from "./guild";
+import {
   heroesEnableIntent,
   heroQuestReplayIntent,
   heroTeamActionIntent,
@@ -117,6 +129,7 @@ import type { Intent, IntentOutcome } from "./types";
 
 export type {
   AcceptChallengeIntent,
+  AcceptGuildInviteIntent,
   AcceptPartyIntent,
   AcceptTradeIntent,
   AddEnemyByAccountIntent,
@@ -131,14 +144,18 @@ export type {
   BuyIntent,
   CastSpellIntent,
   ChallengePlayerIntent,
+  CloseGuildCreateIntent,
   ClosePrivateChatIntent,
   CreateCharacterIntent,
+  CreateGuildIntent,
   DeleteCharacterIntent,
   DestroyItemIntent,
   DialogIntent,
   DisconnectIntent,
   DowngradeSpellIntent,
   DropItemIntent,
+  EditGuildAnnounceIntent,
+  EditGuildNoteIntent,
   EquipItemIntent,
   ExchangeIntent,
   FightIntent,
@@ -149,6 +166,7 @@ export type {
   FightSwapIntent,
   FollowMemberIntent,
   FriendsIntent,
+  GuildIntent,
   HeroesEnableIntent,
   HeroQuestReplayIntent,
   HeroTeamActionIntent,
@@ -160,8 +178,10 @@ export type {
   IntentFailure,
   IntentOutcome,
   IntentResult,
+  InviteToGuildIntent,
   ItemIntent,
   KickFromFightIntent,
+  KickFromGuildIntent,
   KickFromPartyIntent,
   LeaveDialogIntent,
   LeaveExchangeIntent,
@@ -182,11 +202,13 @@ export type {
   RefreshEnemiesIntent,
   RefreshFriendsIntent,
   RefuseChallengeIntent,
+  RefuseGuildInviteIntent,
   RefusePartyIntent,
   RemoveEnemyIntent,
   RemoveFriendIntent,
   RemoveItemShortcutIntent,
   RemoveSpellShortcutIntent,
+  RequestGuildInfoIntent,
   RequestMapIntent,
   RequestRandomNameIntent,
   RequestTradeIntent,
@@ -198,6 +220,7 @@ export type {
   SetFriendNotifyIntent,
   SetItemShortcutIntent,
   SetJobOptionsIntent,
+  SetMemberProfileIntent,
   ShowTriggersIntent,
   StoreItemIntent,
   StoreKamasIntent,
@@ -222,6 +245,16 @@ export type {
  * llevar una intención y cuáles quedan deshabilitadas hasta que otro sprint la añada.
  */
 const INTENT_REGISTRY: Record<Intent["type"], true> = {
+  requestGuildInfo: true,
+  inviteToGuild: true,
+  acceptGuildInvite: true,
+  refuseGuildInvite: true,
+  kickFromGuild: true,
+  setMemberProfile: true,
+  editGuildNote: true,
+  editGuildAnnounce: true,
+  createGuild: true,
+  closeGuildCreate: true,
   addFriend: true,
   addFriendByAccount: true,
   addEnemyByAccount: true,
@@ -385,6 +418,26 @@ export function handleIntent(
       return allFollowIntent(state, intent, now);
     case "locateParty":
       return locatePartyIntent(state, intent, now);
+    case "requestGuildInfo":
+      return requestGuildInfoIntent(state, intent, now);
+    case "inviteToGuild":
+      return inviteToGuildIntent(state, intent, now);
+    case "acceptGuildInvite":
+      return acceptGuildInviteIntent(state, intent, now);
+    case "refuseGuildInvite":
+      return refuseGuildInviteIntent(state, intent, now);
+    case "kickFromGuild":
+      return kickFromGuildIntent(state, intent, now);
+    case "setMemberProfile":
+      return setMemberProfileIntent(state, intent, now);
+    case "editGuildNote":
+      return editGuildNoteIntent(state, intent, now);
+    case "editGuildAnnounce":
+      return editGuildAnnounceIntent(state, intent, now);
+    case "createGuild":
+      return createGuildIntent(state, intent, now);
+    case "closeGuildCreate":
+      return closeGuildCreateIntent(state, intent, now);
     case "addFriend":
       return addFriendIntent(state, intent, now);
     case "addEnemyByAccount":

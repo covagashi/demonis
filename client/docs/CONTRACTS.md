@@ -251,6 +251,19 @@ Añaden, no cambian. Fuentes y diferencias con el sprint en `packages/protocol/s
 - Emisores `out.friends.{list, add, remove, notify, enemyList, enemyAdd, enemyRemove}` con `FriendRef`
   (`{kind: "name" | "account", value}` que se emite como `%` o `*`).
 
+### Ampliaciones (sprint 23 T5)
+
+Añaden, no cambian. Fuentes en `packages/protocol/src/packets/guild.ts` (formatos del informe `sprints/reports/sprint-23-t1.md`).
+
+- Kinds `guild.createOpen` (`gn`), `guild.createClose` (`gV`), `guild.createResult` (`gC<K|Ea|Ean|Eae>`), `guild.stats` (`gS`, todo en
+  base 36), `guild.info` (`gIG`), `guild.announce` (`gII`), `guild.members` (`gIM+`, 11 campos, ids y derechos en decimal; **`gIM-` no
+  existe**), `guild.boosts` (`gIB`), `guild.farms` (`gIF`), `guild.houses` (`gIH+`), `guild.collectors` (`gITM+`),
+  `guild.collectorAttack` (`gITp+`), `guild.collectorDefense` (`gITP+` / `gITP-`), `guild.collectorEvent` (`gT`),
+  `guild.inviteResult` (`gJR`, `gJE<u|o|a|d|c>`, `gJKa`), `guild.invited` (`gJr`), `guild.joined` (`gJKj`) y `guild.kick`
+  (`gKK`, `gKEa`, `gKEd`).
+- Emisores `out.guild.{create, closeCreate, info, invite, accept, refuse, kick, profile, editNote, editAnnounce, boost, boostSpell,
+  placeCollector}`.
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -266,7 +279,7 @@ export interface SessionState {
   inventory: InventoryState;
   spells: SpellsState;
   party: PartyState | null;
-  social: SocialState;                   // sprint 23 T3: friends, enemies, notifyOnConnect, spouse, guild, loaded
+  social: SocialState;                   // sprint 23 T3/T5: friends, enemies, notifyOnConnect, spouse, guild, guildInvite, guildCreate, guildResult, loaded
   chat: ChatState;
   exchange: ExchangeState | null;
   dialog: DialogState | null;
@@ -1173,6 +1186,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 23-oct-2026 | C4 | `ExchangeState` gana `npcId`, `shop`, `storage`, `rawList`, `shopResult`; intenciones `openNpcShop`, `buy`, `sell`, `withdrawOffer`, `offerKamas`, `storeItem`, `takeItem`, `storeKamas` | 22 T3 |
 | 22-oct-2026 | C8 | Firma de `useHeroTeam()` (`HeroTeamView`) | 20 T1 |
 | 23-oct-2026 | C3/C4 | Kinds `party.follow` (`PF`) e `info.highlight` (`IH`); emisores `out.hud.{partyAccept,partyRefuse,partyLeave,partyKick,partyFollow,partyFollowAll,partyLocate}`; `PartyState.following` y `PartyState.locations` (la brújula sigue en `ChatState.compass`); intenciones `acceptParty`, `refuseParty`, `leaveParty`, `kickFromParty`, `followMember`, `allFollow`, `locateParty`; `partyInvite` rechaza con `limit` si el grupo tiene 8 | 23 T2 |
+| 23-oct-2026 | C4 | Gremio (T5 del 23): `GuildState` ampliado sin renombrar `name` (`emblem`, `myRights`, `level`, `xp`, `haveTenMembers`, `note`, `announce`, `members: Map<id, GuildMember>`, `boosts`, `farms`, `houses`, `collectors`, `collectorFights`; las secciones son `null` hasta que llegan); `SocialState` gana `guildInvite` (la invitación llega sin gremio, por eso vive fuera de `guild`), `guildCreate` y `guildResult`; `guild/rights.ts` (`GUILD_RIGHTS`, `can`); intenciones `requestGuildInfo`, `inviteToGuild`, `acceptGuildInvite`, `refuseGuildInvite`, `kickFromGuild`, `setMemberProfile`, `editGuildNote`, `editGuildAnnounce`, `createGuild`, `closeGuildCreate`; `IntentFailure` `noRights`; kinds y emisores `guild.*` en C3 | 23 T5 |
 
 ## C9. Fixtures
 

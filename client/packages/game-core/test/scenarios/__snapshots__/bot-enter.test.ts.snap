@@ -161,6 +161,12 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "enemies": [],
     "friends": [],
     "guild": null,
+    "guildCreate": {
+      "error": null,
+      "open": false,
+    },
+    "guildInvite": null,
+    "guildResult": null,
     "lastError": null,
     "loaded": {
       "enemies": false,

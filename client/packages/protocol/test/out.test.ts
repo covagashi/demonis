@@ -14,6 +14,7 @@ describe("out", () => {
       "fight",
       "friends",
       "game",
+      "guild",
       "heroes",
       "hud",
       "item",

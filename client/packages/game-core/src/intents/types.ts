@@ -559,7 +559,74 @@ export type FriendsIntent =
   | RefreshEnemiesIntent
   | SetFriendNotifyIntent;
 
+/** `gI<sección>`: pide una sección del gremio (sprint 23 T5). */
+export interface RequestGuildInfoIntent {
+  type: "requestGuildInfo";
+  section: "G" | "M" | "B" | "F" | "H" | "T" | "I";
+}
+/** `gJR<nombre>`: requiere el derecho de invitar. */
+export interface InviteToGuildIntent {
+  type: "inviteToGuild";
+  name: string;
+}
+/** `gJK<id>` de la invitación pendiente. */
+export interface AcceptGuildInviteIntent {
+  type: "acceptGuildInvite";
+}
+/** `gJE<id>` de la invitación pendiente. */
+export interface RefuseGuildInviteIntent {
+  type: "refuseGuildInvite";
+}
+/** `gK<nombre>`: expulsar; con el nombre propio es salir. */
+export interface KickFromGuildIntent {
+  type: "kickFromGuild";
+  name: string;
+}
+/** `gP<id>|<rango>|<%xp>|<derechos>`. */
+export interface SetMemberProfileIntent {
+  type: "setMemberProfile";
+  id: number;
+  rank: number;
+  xpPercent: number;
+  rights: number;
+}
+/** `gEN<texto>`. */
+export interface EditGuildNoteIntent {
+  type: "editGuildNote";
+  text: string;
+}
+/** `gEI<texto>`. */
+export interface EditGuildAnnounceIntent {
+  type: "editGuildAnnounce";
+  text: string;
+}
+/** `gC<fondo>|<colorFondo>|<símbolo>|<colorSímbolo>|<nombre>` (decimal). */
+export interface CreateGuildIntent {
+  type: "createGuild";
+  bg: number;
+  bgColor: number;
+  symbol: number;
+  symbolColor: number;
+  name: string;
+}
+/** `gV`: cierra el panel de creación. */
+export interface CloseGuildCreateIntent {
+  type: "closeGuildCreate";
+}
+export type GuildIntent =
+  | RequestGuildInfoIntent
+  | InviteToGuildIntent
+  | AcceptGuildInviteIntent
+  | RefuseGuildInviteIntent
+  | KickFromGuildIntent
+  | SetMemberProfileIntent
+  | EditGuildNoteIntent
+  | EditGuildAnnounceIntent
+  | CreateGuildIntent
+  | CloseGuildCreateIntent;
+
 export type Intent =
+  | GuildIntent
   | FriendsIntent
   | BoostStatIntent
   | UpgradeSpellIntent
@@ -635,6 +702,8 @@ export type IntentFailure =
   | "noParty"
   | "noGuild"
   | "noAlignment"
+  // Sprint 23 (gremio; `guild/rights.ts`)
+  | "noRights"
   // Sprint 17 (pelea; `docs/fight.md`, T6)
   | SpellCastFailure
   | "notMyPlace"

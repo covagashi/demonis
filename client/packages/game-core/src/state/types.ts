@@ -6,6 +6,13 @@
 
 import type {
   FriendEntryWire,
+  GuildBoostsPacket,
+  GuildCollectorAttackerWire,
+  GuildCollectorDefenderWire,
+  GuildCollectorWire,
+  GuildFarmWire,
+  GuildHouseWire,
+  GuildMemberWire,
   ItemEffect,
   ItemInstance,
   ItemShortcut,
@@ -337,13 +344,85 @@ export interface PartyState {
 export type FriendEntry = FriendEntryWire;
 /** Cónyuge de `FS`. */
 export type SpouseState = SpouseWire;
+/** Miembro de `gIM+` (11 campos); la clave del mapa `members` es `id`. */
+export type GuildMember = GuildMemberWire;
+/** Fecha (ms epoch, `0` = sin texto), autor y texto de la nota o del anuncio (`gIG`, `gII`). */
+export interface GuildText {
+  date: number;
+  author: string;
+  text: string;
+}
+/** Combate de un recaudador del gremio (`gITp+`, `gITP`). */
+export interface GuildCollectorFight {
+  attackers: readonly GuildCollectorAttackerWire[];
+  defenders: readonly GuildCollectorDefenderWire[];
+}
 /**
- * Gremio propio. Contrato congelado en el sprint 23 T3: T5 lo amplía sin renombrar `name`;
- * T3 solo lo declara y lo deja en `null`.
+ * Gremio propio (sprint 23 T5). Existe desde el `gS` (nombre, emblema y derechos) y es `null`
+ * sin gremio. Las secciones que se piden aparte (`level`/`xp`/`note` con `gIG`, `announce` con
+ * `gII`, `members` con `gIM`, `boosts`, `farms`, `houses` y `collectors`) valen `null` hasta que
+ * llegan. La invitación pendiente vive fuera (`SocialState.guildInvite`) porque llega sin gremio.
  */
 export interface GuildState {
   name: string;
+  emblem: {
+    bg: number;
+    bgColor: number;
+    symbol: number;
+    symbolColor: number;
+  };
+  /** Derechos propios; `1` = líder, lo puede todo (`guild/rights.ts`). */
+  myRights: number;
+  level: number | null;
+  /** `max` es `null` en el nivel máximo. */
+  xp: { min: number; cur: number; max: number | null } | null;
+  haveTenMembers: boolean;
+  note: GuildText | null;
+  announce: GuildText | null;
+  members: ReadonlyMap<number, GuildMember> | null;
+  boosts: Omit<GuildBoostsPacket, "kind"> | null;
+  farms: { max: number; farms: readonly GuildFarmWire[] } | null;
+  houses: readonly GuildHouseWire[] | null;
+  collectors: {
+    current: number;
+    max: number;
+    cost: number;
+    list: readonly GuildCollectorWire[];
+  } | null;
+  /** Combates de recaudadores por id de recaudador. */
+  collectorFights: ReadonlyMap<number, GuildCollectorFight>;
 }
+/** Invitación de gremio recibida (`gJr`); `fromId` es el que se manda en `gJK`/`gJE`. */
+export interface GuildInvite {
+  fromId: number;
+  fromName: string;
+  guildName: string;
+}
+/** Panel de creación de gremio (`gn`, `gC`, `gV`). */
+export interface GuildCreateState {
+  open: boolean;
+  error: "hasGuild" | "nameTaken" | "emblemTaken" | null;
+}
+/** Último resultado de invitar o expulsar (`gJ*`, `gK*`) para la UI. */
+export type GuildResult =
+  | {
+      op: "invite";
+      result:
+        | "sent"
+        | "notFound"
+        | "busy"
+        | "hasGuild"
+        | "noRight"
+        | "refused"
+        | "accepted";
+      name: string | null;
+    }
+  | {
+      op: "kick";
+      result: "kicked" | "notMember" | "noRight";
+      by: string | null;
+      target: string | null;
+    };
 /** Último error de amigos o enemigos (`FAE`, `FDE`, `iAE`, `iDE`) para la UI (sprint 23 T3). */
 export interface SocialError {
   op: "add" | "remove";
@@ -363,6 +442,10 @@ export interface SocialState {
   notifyOnConnect: boolean;
   spouse: SpouseState | null;
   guild: GuildState | null;
+  /** Invitación a un gremio pendiente de aceptar (sprint 23 T5). */
+  guildInvite: GuildInvite | null;
+  guildCreate: GuildCreateState;
+  guildResult: GuildResult | null;
   loaded: { friends: boolean; enemies: boolean };
   pendingRemoval: { friend: string | null; enemy: string | null };
   lastError: SocialError | null;
