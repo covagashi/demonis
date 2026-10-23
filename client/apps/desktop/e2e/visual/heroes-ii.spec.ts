@@ -14,6 +14,9 @@
  * - `heroes-follow-card`: la misma vista bajada hasta Loot-Un, suspendido con «Reanudar», y
  *   Loot-Deux, que sigue al maestro (el panel de 800 no deja ver la sección y las tarjetas a la vez).
  * - `heroes-turn-queue`: pelea con tres héroes en la cola sobre el mundo; juega Loot-Un.
+ * - `heroes-inventories`: pestaña «Inventarios» (T12) de Loot-Un a Mully con cinco pilas marcadas.
+ * - `heroes-inventories-progress`: la misma, con la transferencia a medias (3 de 5) y la rejilla
+ *   bloqueada.
  */
 
 import { mkdtempSync, rmSync } from "node:fs";
@@ -183,4 +186,30 @@ test("heroes-ii: turn queue", async () => {
     );
     await expect(strip).toContainText("Juega: Loot-Un");
   });
+});
+
+test("heroes-ii: inventories", async () => {
+  await capture("inventories", "heroes-inventories.png", async (page) => {
+    const tab = page.locator('[data-heroes="inventories"]');
+    await expect(tab).toBeVisible();
+    await expect(tab.locator("[data-marked]")).toHaveCount(5);
+    await expect(tab).toContainText("5 pilas marcadas");
+    await expect(
+      tab.getByRole("button", { name: "Enviar lo marcado" }),
+    ).not.toHaveAttribute("aria-disabled", "true");
+  });
+});
+
+test("heroes-ii: inventories transferring", async () => {
+  await capture(
+    "inventories-progress",
+    "heroes-inventories-progress.png",
+    async (page) => {
+      const progress = page.locator('[data-heroes="inventories-progress"]');
+      await expect(progress).toContainText("3 de 5 pilas");
+      await expect(
+        page.getByRole("button", { name: "Enviar lo marcado" }),
+      ).toHaveAttribute("aria-disabled", "true");
+    },
+  );
 });

@@ -57,6 +57,8 @@ export interface HeroesPanelProps {
   shortcutsTab?: ReactNode;
   /** «Herramientas → Equipos guardados» bajo las tarjetas (`CompositionsSection`, T9). */
   compositionsSection?: ReactNode;
+  /** Sprint 20: contenido de la pestaña «Inventarios» (`InventoriesTab`, T12); con él se habilita. */
+  inventoriesTab?: ReactNode;
   /** Sprint 20: «Listo para salir» bajo «Conexiones y ajustes» (`ReadySection`, T11). */
   readySection?: ReactNode;
   /** Sprint 20: «Navegación y seguimiento» (`FollowSection`, T11). */
@@ -132,6 +134,7 @@ export function HeroesPanel({
   tab,
   onTabChange,
   shortcutsTab,
+  inventoriesTab,
   compositionsSection,
   readySection,
   followSection,
@@ -241,7 +244,7 @@ export function HeroesPanel({
 
   const content: Record<HeroesTab, ReactNode> = {
     team,
-    inventories: null,
+    inventories: inventoriesTab ?? null,
     characteristics: null,
     spells: null,
     shortcuts: shortcutsTab ?? null,
@@ -274,7 +277,10 @@ export function HeroesPanel({
               onValueChange: (next: string) => onTabChange(next as HeroesTab),
             })}
         items={TAB_ORDER.map((id) => {
-          const sprint = UNAVAILABLE[id];
+          const sprint =
+            id === "inventories" && inventoriesTab !== undefined
+              ? undefined
+              : UNAVAILABLE[id];
           const label = t(`heroes.tab.${id}`);
           return {
             value: id,

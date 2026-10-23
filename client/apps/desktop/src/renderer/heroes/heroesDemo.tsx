@@ -14,6 +14,9 @@
  * `plan-running` (etapa 2 de 5 con «Detener»), `plan-results` (resultados mixtos), `follow`
  * («Navegación y seguimiento» abierta y Loot-Un suspendido) y `turn-queue` (pelea con tres héroes
  * en la cola sobre el mundo).
+ *
+ * Sprint 20 (T12): `inventories` (pestaña «Inventarios» con Loot-Un y dos pilas marcadas) e
+ * `inventories-progress` (transferencia a medias, rejilla bloqueada).
  */
 
 import {
@@ -36,6 +39,8 @@ import {
   DEMO_HEROES_PREFERENCES,
   DEMO_HEROES_ROSTER,
   DEMO_HEROES_SNAPSHOT,
+  DEMO_INVENTORY_HEROES,
+  DEMO_INVENTORY_PROGRESS,
   DEMO_PLAN,
   DEMO_PLANNER_IDLE,
   DEMO_PLANNER_READY,
@@ -47,6 +52,7 @@ import {
   FollowSection,
   HeroCard,
   HeroesPanel,
+  InventoriesTab,
   isPlannedMaster,
   isSelectedForActions,
   ReadySection,
@@ -65,6 +71,8 @@ export type HeroesDemoVariant =
   | "shortcuts"
   | "account"
   | "compositions"
+  | "inventories"
+  | "inventories-progress"
   | TeamDemoVariant;
 
 type TeamDemoVariant =
@@ -134,6 +142,9 @@ function Demo({
   }
   if (isTeamVariant(variant)) {
     return <TeamDemo variant={variant} portraitUrl={portraitUrl} />;
+  }
+  if (variant === "inventories" || variant === "inventories-progress") {
+    return <InventoriesDemo variant={variant} portraitUrl={portraitUrl} />;
   }
   return <PanelDemo variant={variant} portraitUrl={portraitUrl} />;
 }
@@ -244,6 +255,50 @@ function TeamDemo({
   );
 }
 
+/** Sprint 20 (T12): pestaña «Inventarios» sobre el equipo de prueba. */
+function InventoriesDemo({
+  variant,
+  portraitUrl,
+}: {
+  variant: "inventories" | "inventories-progress";
+  portraitUrl: (session: HeroSessionView) => string | null;
+}): ReactElement {
+  const [preferences, setPreferences] = useState<HeroesPreferences>(
+    DEMO_TEAM_PREFERENCES,
+  );
+  const running = variant === "inventories-progress";
+  return (
+    <HeroesPanel
+      snapshot={DEMO_TEAM_SNAPSHOT}
+      cards={WORLD_CARDS}
+      preferences={preferences}
+      portraitModifier="Ctrl"
+      portraitUrl={portraitUrl}
+      tab="inventories"
+      inventoriesTab={
+        <InventoriesTab
+          heroes={DEMO_INVENTORY_HEROES}
+          transfer={running ? DEMO_INVENTORY_PROGRESS : null}
+          onSend={noop}
+          initialMarks={[101, 104, 108, 109, 113]}
+        />
+      }
+      onClose={noop}
+      onSetEnabled={noop}
+      onAddAccount={noop}
+      onSetAutoSwitch={noop}
+      onSetLocked={noop}
+      onConnectTeam={noop}
+      onSelect={noop}
+      onConnect={noop}
+      onDisconnect={noop}
+      onRemove={noop}
+      onEditAccount={noop}
+      onPreferencesChange={setPreferences}
+    />
+  );
+}
+
 const SERVERS = [
   { id: 1, name: "Jiva" },
   { id: 2, name: "Pippop" },
@@ -253,7 +308,10 @@ function PanelDemo({
   variant,
   portraitUrl,
 }: {
-  variant: Exclude<HeroesDemoVariant, "cards" | TeamDemoVariant>;
+  variant: Exclude<
+    HeroesDemoVariant,
+    "cards" | "inventories" | "inventories-progress" | TeamDemoVariant
+  >;
   portraitUrl: (session: HeroSessionView) => string | null;
 }): ReactElement {
   const [controls, setControls] = useState<HeroesControls>(

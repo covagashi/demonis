@@ -23,6 +23,7 @@ import {
   type HeroesSnapshot,
   type HeroesStoreBackend,
   heroesStore,
+  type InventoryTransfer,
   type LangData,
   type ParseResult,
   parseControls,
@@ -90,6 +91,11 @@ export interface HeroesPanelApi {
   readonly secrets: HeroSecrets | null;
   /** Sprint 20: orquestadores del equipo; `null` mientras el host no los cree. */
   readonly team: HeroTeamOrchestrators | null;
+  /**
+   * Sprint 20 (T12): transferencia de objetos entre héroes (`createInventoryTransfer`, T9). Sin
+   * ella (`null` o ausente), la pestaña «Inventarios» deja «Enviar» deshabilitado.
+   */
+  readonly transfer?: InventoryTransfer | null;
   close(): void;
   /**
    * Valida, aplica al momento y guarda con `heroesStore` (sin almacén, solo en memoria). Si el
@@ -142,6 +148,8 @@ export interface HeroesHostProps {
   readonly secrets?: HeroSecrets;
   /** Sprint 20: orquestadores del equipo (planificador, seguimiento, comandos); sin ellos, `null`. */
   readonly team?: HeroTeamOrchestrators;
+  /** Sprint 20 (T12): transferencia de objetos (T9); sin ella, la pestaña no puede enviar. */
+  readonly transfer?: InventoryTransfer;
   /**
    * Panel Héroes (T8): lo monta `HeroesPanelSlot` mientras `panelOpen`. Sin él, el hueco queda
    * vacío (`Alt+H` solo cambia el estado).
@@ -164,6 +172,7 @@ export function HeroesHost({
   settings,
   secrets,
   team,
+  transfer,
   renderPanel,
   windowApi,
   testHooks,
@@ -350,6 +359,7 @@ export function HeroesHost({
       roster,
       secrets: secrets ?? null,
       team: team ?? null,
+      transfer: transfer ?? null,
       close: () => setPanelOpen(false),
       saveRoster,
       savePreferences,
@@ -365,6 +375,7 @@ export function HeroesHost({
       roster,
       secrets,
       team,
+      transfer,
       saveRoster,
       savePreferences,
       saveControls,
