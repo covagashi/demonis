@@ -177,7 +177,7 @@ export function selectMountView(
     mount: equipped === null ? null : buildMountView(equipped, lang),
     riding,
     xpShare,
-    canRide: equipped?.mountable,
+    canRide: equipped?.mountable === true,
   };
 }
 
