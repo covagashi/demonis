@@ -210,6 +210,8 @@ export type {
   NpcDialogView,
 } from "./panels/dialog";
 export { NpcDialog } from "./panels/dialog";
+export type { FriendsPanelProps } from "./panels/friends";
+export { FriendsPanel } from "./panels/friends";
 export type { JobOptionsValue, JobsPanelProps } from "./panels/jobs";
 export { JobsPanel } from "./panels/jobs";
 export type { PartyFramesProps } from "./panels/party";

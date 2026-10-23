@@ -67,6 +67,7 @@ function usePanelShortcuts(active: boolean): void {
       if (key === "c") togglePanel("character");
       else if (key === "s") togglePanel("spells");
       else if (key === "j") togglePanel("jobs");
+      else if (key === "f") togglePanel("friends");
       else return;
       event.preventDefault();
     };
