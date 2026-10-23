@@ -43,6 +43,7 @@ import {
 import { registerWorldContainer } from "../heroes/focus";
 import { pushFightNotice } from "../hud/fightLog";
 import { useFightSettings } from "../hud/fightSettings";
+import { HarvestLayer } from "./HarvestLayer";
 import { recordSceneReady, recordShowSession } from "./showStats";
 import { installWorldTestHooks } from "./testHooks";
 import "./world.css";
@@ -416,6 +417,7 @@ export function WorldHost({
           }}
         />
       )}
+      <HarvestLayer state={state} view={view} lang={lang} now={clock} />
       {showPerf ? <PerfBadge stats={stats} /> : null}
     </div>
   );

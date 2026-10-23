@@ -204,6 +204,8 @@ export {
   InventoryPanel,
   SpellsPanel,
 } from "./panels";
+export type { CraftWindowProps, HarvestBarProps } from "./panels/craft";
+export { CraftWindow, HARVEST_GAIN_MS, HarvestBar } from "./panels/craft";
 export type {
   NpcDialogAnswer,
   NpcDialogProps,
