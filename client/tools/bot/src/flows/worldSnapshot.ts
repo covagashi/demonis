@@ -24,6 +24,8 @@ export interface WorldSnapshot {
   readonly restoreSql: readonly string[];
   /** Mayor id de `world.entity.objects` al hacer la foto (lo posterior es de la prueba). */
   readonly maxObjectId: number;
+  /** Menor y mayor id de `world.entity.mounts` al hacer la foto; se borran las nuevas de los personajes de la foto (el game crea otras para la casa de subastas). */
+  readonly mountIds: readonly [number, number];
   /** Texto comparable de las filas guardadas. */
   readonly fingerprint: string;
 }
@@ -59,11 +61,19 @@ async function sql(statement: string): Promise<string> {
     "-B",
     "demonis_login",
     "-e",
-    statement,
+    `SET SESSION group_concat_max_len=1073741824; ${statement}`,
   ]);
   if (r.code !== 0) throw new Error(`SQL falló: ${r.output.trim()}`);
   return r.output.trim();
 }
+
+/**
+ * Objetos de la casa de subastas: el game genera ventas automáticas (`AutoHdvManager`) mientras
+ * está encendido, con objetos nuevos que no son de la prueba y que `hdvs_items` y
+ * `demonis_system_hdv_entries` referencian; no se cuentan ni se borran.
+ */
+const NOT_HDV =
+  "id NOT IN (SELECT itemID FROM demonis_game.hdvs_items) AND id NOT IN (SELECT item_id FROM demonis_game.demonis_system_hdv_entries)";
 
 const COLUMNS = [
   "level",
@@ -81,6 +91,8 @@ const COLUMNS = [
   "energy",
   "map",
   "cell",
+  "mount",
+  "mountxpgive",
 ] as const;
 const TEXT_COLUMNS = [
   "spells",
@@ -88,6 +100,8 @@ const TEXT_COLUMNS = [
   "deadInformation",
   "jobs",
   "inventory_shortcuts",
+  "savepos",
+  "zaaps",
 ] as const;
 
 const quoted = (names: readonly string[]): string =>
@@ -124,20 +138,166 @@ export async function snapshotWorld(
   );
   const banks = await bankRows(set);
   const social = await socialRows(set);
+  const systems = await systemRows();
+  const own = await ownObjectRows(set);
+  const mountIds = await mountBounds();
   const restoreSql = [
     ...players.split("\n").filter((l) => l !== ""),
     `DELETE FROM \`world.entity.players.quests\` WHERE player IN (${idList});`,
     ...quests.split("\n").filter((l) => l !== ""),
     ...banks.split("\n").filter((l) => l !== ""),
     ...social.restore,
-    `DELETE FROM \`world.entity.objects\` WHERE id > ${maxObjectId};`,
+    ...systems.restore,
+    ...own.restore,
+    `DELETE FROM \`world.entity.mounts\` WHERE (id < ${mountIds[0]} OR id > ${mountIds[1]}) AND owner IN (${idList});`,
+    `DELETE FROM \`world.entity.objects\` WHERE id > ${maxObjectId} AND ${NOT_HDV};`,
   ];
   return {
     names,
     restoreSql,
     maxObjectId,
-    fingerprint: await fingerprintOf(set, quests, maxObjectId),
+    mountIds,
+    fingerprint: await fingerprintOf(set, quests, maxObjectId, mountIds),
   };
+}
+
+/** Menor y mayor id de `world.entity.mounts` (los ids de monturas son negativos y las nuevas bajan). */
+async function mountBounds(): Promise<[number, number]> {
+  const [lo, hi] = (
+    await sql("SELECT MIN(id),MAX(id) FROM `world.entity.mounts`")
+  )
+    .split("\t")
+    .map(Number);
+  return [lo ?? 0, hi ?? 0];
+}
+
+/**
+ * Objetos que llevan los personajes (`players.objets`): las pilas existentes cambian de cantidad
+ * (pan que se fabrica, recursos que se gastan) y se pueden consumir. `restore` repone cada fila
+ * con `REPLACE`; `print` es la huella (cuenta y MD5).
+ */
+async function ownObjectRows(
+  set: string,
+): Promise<{ restore: string[]; print: string }> {
+  const cols = [
+    "id",
+    "template",
+    "quantity",
+    "position",
+    "stats",
+    "puit",
+    "rarity",
+    "mimibiote",
+    "rune_shield_state",
+  ];
+  const from = `\`world.entity.objects\` o JOIN players p ON FIND_IN_SET(o.id, REPLACE(p.objets,'|',',')) WHERE p.name IN (${set})`;
+  const names = cols.map((c) => `\`${c}\``).join(",");
+  const values = cols
+    .map((c) => `IFNULL(QUOTE(o.\`${c}\`),'NULL')`)
+    .join(",',',");
+  const rows = (
+    await sql(`SELECT CONCAT('(',${values},')') FROM ${from} ORDER BY o.id`)
+  )
+    .split("\n")
+    .filter((l) => l !== "");
+  const print = await sql(
+    `SELECT CONCAT(COUNT(*),':',IFNULL(MD5(GROUP_CONCAT(CONCAT_WS('|',${cols.map((c) => `o.\`${c}\``).join(",")}) ORDER BY o.id SEPARATOR '#')),'')) FROM ${from}`,
+  );
+  return {
+    restore:
+      rows.length === 0
+        ? []
+        : [
+            `REPLACE INTO \`world.entity.objects\` (${names}) VALUES ${rows.join(",")};`,
+          ],
+    print,
+  };
+}
+
+/** Valores de una fila como literales SQL (`NULL`, número o cadena escapada). */
+const lit = (c: string): string => `IFNULL(QUOTE(\`${c}\`),'NULL')`;
+
+/**
+ * Sistemas del mundo (sprint 24): casas (`demonis_game.houses`), cofres de casa
+ * (`demonis_game.coffres`) y cercados (`demonis_game.mountpark_data`), tablas enteras. `restore`
+ * las repone con `REPLACE` y borra lo añadido; `print` es la huella (un MD5 por tabla).
+ */
+async function systemRows(): Promise<{ restore: string[]; print: string }> {
+  const tables: { name: string; key: string; cols: string[] }[] = [
+    {
+      name: "demonis_game.houses",
+      key: "id",
+      cols: [
+        "id",
+        "owner_id",
+        "sale",
+        "guild_id",
+        "access",
+        "key",
+        "guild_rights",
+      ],
+    },
+    {
+      name: "demonis_game.coffres",
+      key: "id",
+      cols: ["id", "object", "kamas", "key", "owner_id"],
+    },
+    {
+      name: "demonis_game.mountpark_data",
+      key: "mapid",
+      cols: [
+        "mapid",
+        "owner",
+        "guild",
+        "price",
+        "data",
+        "enclos",
+        "ObjetPlacer",
+        "durabilite",
+      ],
+    },
+  ];
+  const restore: string[] = [];
+  const prints: string[] = [];
+  for (const t of tables) {
+    const names = t.cols.map((c) => `\`${c}\``).join(",");
+    const rows = (
+      await sql(
+        `SELECT CONCAT('(',${t.cols.map(lit).join(",',',")},')') FROM ${t.name} ORDER BY \`${t.key}\``,
+      )
+    )
+      .split("\n")
+      .filter((l) => l !== "");
+    const keys = (
+      await sql(`SELECT IFNULL(GROUP_CONCAT(\`${t.key}\`),'0') FROM ${t.name}`)
+    ).trim();
+    restore.push(`DELETE FROM ${t.name} WHERE \`${t.key}\` NOT IN (${keys});`);
+    // Las filas pueden llevar saltos de línea escapados; QUOTE los deja como \n literal.
+    let chunk: string[] = [];
+    let size = 0;
+    for (const row of rows) {
+      chunk.push(row);
+      size += row.length;
+      if (size > 60_000) {
+        restore.push(
+          `REPLACE INTO ${t.name} (${names}) VALUES ${chunk.join(",")};`,
+        );
+        chunk = [];
+        size = 0;
+      }
+    }
+    if (chunk.length > 0) {
+      restore.push(
+        `REPLACE INTO ${t.name} (${names}) VALUES ${chunk.join(",")};`,
+      );
+    }
+    prints.push(
+      await sql(
+        `SELECT CONCAT(COUNT(*),':',IFNULL(MD5(GROUP_CONCAT(CONCAT_WS('|',${t.cols.map((c) => `\`${c}\``).join(",")}) ORDER BY \`${t.key}\` SEPARATOR '#')),'')) FROM ${t.name}`,
+      ),
+    );
+  }
+  return { restore, print: JSON.stringify(prints) };
 }
 
 /** Bancos (`demonis_game.banks`, id = cuenta) de las cuentas de los personajes, como sentencias SQL. */
@@ -219,6 +379,7 @@ async function fingerprintOf(
   set: string,
   quests: string,
   maxObjectId: number,
+  mountIds: readonly [number, number],
 ): Promise<string> {
   const cols = [
     ...COLUMNS,
@@ -226,6 +387,8 @@ async function fingerprintOf(
     "deadInformation",
     "jobs",
     "inventory_shortcuts",
+    "savepos",
+    "zaaps",
   ]
     .map((c) => `\`${c}\``)
     .join(",'|',");
@@ -246,7 +409,10 @@ async function fingerprintOf(
       return `${row.slice(0, at)}#${objets}`;
     });
   const extra = await sql(
-    `SELECT COUNT(*) FROM \`world.entity.objects\` WHERE id > ${maxObjectId}`,
+    `SELECT COUNT(*) FROM \`world.entity.objects\` WHERE id > ${maxObjectId} AND ${NOT_HDV}`,
+  );
+  const newMounts = await sql(
+    `SELECT COUNT(*) FROM \`world.entity.mounts\` WHERE (id < ${mountIds[0]} OR id > ${mountIds[1]}) AND owner IN (SELECT id FROM players WHERE name IN (${set}))`,
   );
   return JSON.stringify([
     rows,
@@ -254,6 +420,8 @@ async function fingerprintOf(
     extra,
     await bankRows(set),
     (await socialRows(set)).print,
+    [(await systemRows()).print, newMounts],
+    (await ownObjectRows(set)).print,
   ]);
 }
 
@@ -269,7 +437,7 @@ async function currentFingerprint(snap: WorldSnapshot): Promise<string> {
   const quests = await sql(
     `SELECT CONCAT('INSERT INTO \`world.entity.players.quests\` VALUES (',id,',',quest,',',finish,',',player,',',IFNULL(QUOTE(stepsValidation),'NULL'),');') FROM \`world.entity.players.quests\` WHERE player IN (${ids}) ORDER BY id`,
   );
-  return fingerprintOf(set, quests, snap.maxObjectId);
+  return fingerprintOf(set, quests, snap.maxObjectId, snap.mountIds);
 }
 
 /** `true` si el mundo actual difiere de la foto. */
@@ -277,10 +445,18 @@ export async function worldChanged(snap: WorldSnapshot): Promise<boolean> {
   return (await currentFingerprint(snap)) !== snap.fingerprint;
 }
 
-const FINGERPRINT_PARTS = ["players", "quests", "objects", "banks", "social"];
+const FINGERPRINT_PARTS = [
+  "players",
+  "quests",
+  "objects",
+  "banks",
+  "social",
+  "systems",
+  "ownObjects",
+];
 
 /** Partes de la huella que difieren de la foto (para el mensaje de error). */
-async function changedParts(snap: WorldSnapshot): Promise<string[]> {
+export async function changedParts(snap: WorldSnapshot): Promise<string[]> {
   const now = JSON.parse(await currentFingerprint(snap)) as unknown[];
   const before = JSON.parse(snap.fingerprint) as unknown[];
   return FINGERPRINT_PARTS.filter(
@@ -312,7 +488,19 @@ export async function restoreWorld(
   }
   let sqlError: unknown = null;
   try {
-    for (const statement of snap.restoreSql) await sql(statement);
+    // Se agrupan las sentencias en llamadas de hasta unos 90 KB (el argumento de `-e` tiene tope).
+    let batch: string[] = [];
+    let size = 0;
+    for (const statement of snap.restoreSql) {
+      if (size + statement.length > 90_000 && batch.length > 0) {
+        await sql(batch.join("\n"));
+        batch = [];
+        size = 0;
+      }
+      batch.push(statement);
+      size += statement.length + 1;
+    }
+    if (batch.length > 0) await sql(batch.join("\n"));
   } catch (err) {
     sqlError = err;
   }
