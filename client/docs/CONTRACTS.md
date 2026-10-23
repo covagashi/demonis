@@ -1158,6 +1158,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 23-oct-2026 | C3 | `ParseContext.exchangeType?`; kinds `exchange.list` (`EL`), `exchange.storageMove` (`EsK`), `exchange.buyOk`/`buyError`/`sellOk`/`sellError`; emisores `out.exchange.buy`/`sell`/`kamas` | 22 T3 |
 | 23-oct-2026 | C4 | `ExchangeState` gana `npcId`, `shop`, `storage`, `rawList`, `shopResult`; intenciones `openNpcShop`, `buy`, `sell`, `withdrawOffer`, `offerKamas`, `storeItem`, `takeItem`, `storeKamas` | 22 T3 |
 | 22-oct-2026 | C8 | Firma de `useHeroTeam()` (`HeroTeamView`) | 20 T1 |
+| 23-oct-2026 | C3/C4 | Kinds `party.follow` (`PF`) e `info.highlight` (`IH`); emisores `out.hud.{partyAccept,partyRefuse,partyLeave,partyKick,partyFollow,partyFollowAll,partyLocate}`; `PartyState.following` y `PartyState.locations` (la brújula sigue en `ChatState.compass`); intenciones `acceptParty`, `refuseParty`, `leaveParty`, `kickFromParty`, `followMember`, `allFollow`, `locateParty`; `partyInvite` rechaza con `limit` si el grupo tiene 8 | 23 T2 |
 
 ## C9. Fixtures
 
@@ -1167,4 +1168,3 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
   oráculo (sprint 01) o el bot (sprint 04).
 - Antes de guardar se anonimizan: las contraseñas y el campo `#1...` se sustituyen por
   `#1<REDACTED>`.
-| 23-oct-2026 | C3/C4 | Kinds `party.follow` (`PF`) e `info.highlight` (`IH`); emisores `out.hud.{partyAccept,partyRefuse,partyLeave,partyKick,partyFollow,partyFollowAll,partyLocate}`; `PartyState.following` y `PartyState.locations` (la brújula sigue en `ChatState.compass`); intenciones `acceptParty`, `refuseParty`, `leaveParty`, `kickFromParty`, `followMember`, `allFollow`, `locateParty`; `partyInvite` rechaza con `limit` si el grupo tiene 8 | 23 T2 |
