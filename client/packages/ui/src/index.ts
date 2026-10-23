@@ -218,6 +218,22 @@ export type {
   GuildRankInfo,
 } from "./panels/guild";
 export { GuildInviteDialog, GuildPanel } from "./panels/guild";
+export type {
+  CodePadProps,
+  HousePanelProps,
+  HouseSaleDialogProps,
+  HouseTagProps,
+} from "./panels/house";
+export {
+  CODE_LINGER_MS,
+  CODE_SHAKE_MS,
+  CodePad,
+  HousePanel,
+  HouseSaleDialog,
+  HouseTag,
+  houseTagText,
+  parseHousePrice,
+} from "./panels/house";
 export type { JobOptionsValue, JobsPanelProps } from "./panels/jobs";
 export { JobsPanel } from "./panels/jobs";
 export type { PartyFramesProps } from "./panels/party";

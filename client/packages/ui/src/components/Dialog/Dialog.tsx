@@ -1,5 +1,5 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import type { ReactElement, ReactNode } from "react";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 import { t } from "../../i18n";
 import { Button } from "../Button";
@@ -23,6 +23,12 @@ export interface DialogProps {
   confirmLoading?: boolean;
   /** Solo el botón de cancelar (avisos con una única salida). */
   hideConfirm?: boolean;
+  /** Ancho en px lógicos (por defecto 420). */
+  width?: number;
+  /** Alto mínimo en px lógicos. */
+  minHeight?: number;
+  /** Atributos de prueba o de estado del popup (por ejemplo `data-testid`). */
+  popupProps?: Record<`data-${string}`, string | undefined>;
 }
 
 /** Diálogo modal de confirmación con velo (sprint 15, T3). */
@@ -39,7 +45,13 @@ export function Dialog({
   confirmDisabled = false,
   confirmLoading = false,
   hideConfirm = false,
+  width,
+  minHeight,
+  popupProps,
 }: DialogProps): ReactElement {
+  const size: CSSProperties = {};
+  if (width !== undefined) size.width = `calc(${width} * var(--u))`;
+  if (minHeight !== undefined) size.minHeight = `calc(${minHeight} * var(--u))`;
   return (
     <BaseDialog.Root
       open={open}
@@ -49,7 +61,7 @@ export function Dialog({
     >
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.backdrop} />
-        <BaseDialog.Popup className={styles.popup}>
+        <BaseDialog.Popup className={styles.popup} style={size} {...popupProps}>
           <BaseDialog.Title className={styles.title}>{title}</BaseDialog.Title>
           {description !== undefined && (
             <BaseDialog.Description className={styles.description}>

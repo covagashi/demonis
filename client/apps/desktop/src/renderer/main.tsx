@@ -27,6 +27,7 @@ import { CharacterPanels } from "./panels/CharacterPanels";
 import { DialogHost } from "./panels/DialogHost";
 import { FriendsHost } from "./panels/FriendsHost";
 import { GuildHost } from "./panels/GuildHost";
+import { HouseHost } from "./panels/HouseHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
 import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
@@ -40,6 +41,7 @@ import {
   DIALOG_LANG_FAMILIES,
   FIGHT_LANG_FAMILIES,
   GUILD_LANG_FAMILIES,
+  HOUSE_LANG_FAMILIES,
   HUD_LANG_FAMILIES,
   INVENTORY_LANG_FAMILIES,
   loadLang,
@@ -73,6 +75,7 @@ async function start(): Promise<void> {
     ...FIGHT_LANG_FAMILIES,
     ...INVENTORY_LANG_FAMILIES,
     ...GUILD_LANG_FAMILIES,
+    ...HOUSE_LANG_FAMILIES,
   ]);
   // `prix` del servidor para la tienda de PNJ (sprint 22, pregunta 5); sin él, la tienda usa el lang.
   const itemPrices = await loadItemPrices(assetsBaseUrl);
@@ -158,6 +161,7 @@ async function start(): Promise<void> {
             prices={itemPrices}
           />
           <TradeHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <HouseHost lang={lang} />
           <FriendsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <GuildHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
