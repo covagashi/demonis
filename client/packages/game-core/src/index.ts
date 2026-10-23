@@ -282,6 +282,7 @@ export {
   type SelectServerIntent,
   type SetChannelIntent,
   type SetItemShortcutIntent,
+  type SetJobOptionsIntent,
   type ShowTriggersIntent,
   type SubmitNicknameIntent,
   type TeamCommandIntent,
@@ -334,6 +335,7 @@ export {
   type CharacterNameResult,
   validateCharacterName,
 } from "./rules/characterName";
+export { JOB_MAX_LEVEL, jobWorkshopSlots } from "./rules/jobSlots";
 export { regeneratedHp } from "./rules/regen";
 export {
   canUpgrade,
@@ -408,6 +410,13 @@ export {
   selectXpProgress,
 } from "./selectors/hud";
 export {
+  JOBS_PER_PAGE,
+  type JobsPage,
+  jobName,
+  selectJobsPage,
+  selectJobWorkshopSlots,
+} from "./selectors/jobs";
+export {
   type CharacterListItem,
   type LoginErrorView,
   type ServerListItem,
@@ -480,6 +489,10 @@ export type {
   InventoryState,
   ItemEffect,
   ItemInstance,
+  JobEntry,
+  JobOptions,
+  JobSkillEntry,
+  JobsState,
   Language,
   LinkEvent,
   LinkState,

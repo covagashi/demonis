@@ -14,6 +14,7 @@ describe("out", () => {
       "game",
       "heroes",
       "hud",
+      "job",
       "login",
       "move",
     ]);

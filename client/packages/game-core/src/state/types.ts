@@ -248,6 +248,39 @@ export interface SpellsState {
   /** Boosts de hechizo por equipo (`SB`): id de hechizo -> id de efecto -> valor. */
   boosts: ReadonlyMap<number, ReadonlyMap<number, number>>;
 }
+/** Opciones de taller de un oficio (bits de `JO`: 1 barato, 2 gratis si falla, 4 sin recursos). */
+export interface JobOptions {
+  cheap: boolean;
+  freeOnFail: boolean;
+  noResource: boolean;
+}
+/** Habilidad de un oficio (`JS`); `craft` = receta, si no recolección. */
+export interface JobSkillEntry {
+  skillId: number;
+  /** Recolección: cantidad mínima. Receta: casillas del taller. */
+  min: number;
+  max: number;
+  /** Solo recolección, en milisegundos. */
+  time?: number;
+  /** Solo receta, en porcentaje. */
+  chance?: number;
+  craft: boolean;
+}
+/** Un oficio del personaje. */
+export interface JobEntry {
+  jobId: number;
+  /** Posición en el primer `JS`; es el índice que usa `JO` en los dos sentidos. */
+  clientIndex: number;
+  level: number;
+  xp: { min: number; cur: number; next: number };
+  skills: readonly JobSkillEntry[];
+  options: JobOptions;
+  publicSlots: number;
+}
+/** Oficios; `list` conserva el orden de llegada (`clientIndex`). */
+export interface JobsState {
+  list: readonly JobEntry[];
+}
 /**
  * Miembro del grupo (`PM+`/`PM~`, `common/SocketManager.java:1708-1745`), con los nombres del
  * sprint 23 (T2). Colores en decimal (`-1` = sin color).
@@ -398,6 +431,8 @@ export interface SessionState {
   stats: StatsState | null;
   inventory: InventoryState;
   spells: SpellsState;
+  /** Oficios (`JS`/`JX`/`JO`/`JN`, sprint 21 T5). */
+  jobs: JobsState;
   party: PartyState | null;
   chat: ChatState;
   exchange: ExchangeState | null;

@@ -224,6 +224,13 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "SR21",
   },
   {
+    name: "out.job.options",
+    match: /^JO(\d+)\|(\d+)\|(\d+)$/,
+    build: (m) =>
+      out.job.options(Number(g(m, 1)), Number(g(m, 2)), Number(g(m, 3))),
+    sample: "JO1|5|3",
+  },
+  {
     name: "out.hud.setItemShortcut",
     match: /^OrA(-?\d+);(-?\d+)$/,
     build: (m) => out.hud.setItemShortcut(Number(g(m, 1)), Number(g(m, 2))),
