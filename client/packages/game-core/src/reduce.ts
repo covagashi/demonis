@@ -41,12 +41,15 @@ import {
 import {
   reduceItemShortcutAdded,
   reduceItemShortcutRemoved,
+  reduceLevelUp,
   reducePods,
   reduceRegenStart,
   reduceRegenStop,
+  reduceSpellBoost,
   reduceSpellList,
   reduceSpellMoved,
   reduceSpellRemoved,
+  reduceSpellUpgradeOk,
   reduceStatsFull,
 } from "./reducers/hud";
 import {
@@ -122,6 +125,14 @@ function reducePacket(
         : reduceFightAction(state, packet, now, reduce);
     case "stats.full":
       return reduceStatsFull(state, packet, now);
+    case "stats.levelUp":
+      return reduceLevelUp(state, packet);
+    case "spell.upgradeOk":
+      return reduceSpellUpgradeOk(state, packet);
+    case "spell.boost":
+      return reduceSpellBoost(state, packet);
+    case "spell.upgradeError":
+      return state;
     case "stats.regenStart":
       return reduceRegenStart(state, packet, now);
     case "stats.regenStop":

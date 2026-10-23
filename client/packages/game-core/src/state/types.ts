@@ -10,6 +10,7 @@ import type {
   ItemShortcut,
   ItemWire,
   PacketOf,
+  StatBlock,
 } from "@dc/protocol";
 
 import type { Actor } from "../actors/types";
@@ -200,6 +201,23 @@ export interface StatsState {
   /** Total (quinto valor) del bloque de efecto 117 (alcance, PO); 0 si no viene (sprint 17). */
   readonly range: number;
   readonly regen: RegenState | null;
+  /** Capital de características por repartir (`AB`). */
+  readonly capital: number;
+  /** Puntos de hechizo por repartir (`SB`/`SD`). */
+  readonly spellPoints: number;
+  readonly alignment: {
+    readonly id: number;
+    readonly displayedId: number;
+    readonly level: number;
+    readonly grade: number;
+    readonly honor: number;
+    readonly dishonor: number;
+    readonly wings: boolean;
+  };
+  readonly initiative: number;
+  readonly prospecting: number;
+  /** Los 42 bloques de `As` por id de efecto (111, 128, ...): `base, equipment, gifts, buff, total`. */
+  readonly effects: Readonly<Record<number, StatBlock>>;
 }
 /**
  * Objeto del inventario con la firma del sprint 21 (T2), fijada por el sprint 20 (T1):
@@ -227,6 +245,8 @@ export interface SpellsState {
   byId: ReadonlyMap<number, SpellEntry>;
   /** Barra de hechizos (`SL`/`SM`/`SR`): posición 1 a 31 -> id de hechizo. */
   shortcuts: ReadonlyMap<number, number>;
+  /** Boosts de hechizo por equipo (`SB`): id de hechizo -> id de efecto -> valor. */
+  boosts: ReadonlyMap<number, ReadonlyMap<number, number>>;
 }
 /**
  * Miembro del grupo (`PM+`/`PM~`, `common/SocketManager.java:1708-1745`), con los nombres del

@@ -5,7 +5,11 @@
  */
 
 import type { LangData, QuickBarContent, SessionState } from "@dc/game-core";
-import { createFightState, createInitialState } from "@dc/game-core";
+import {
+  createFightState,
+  createInitialState,
+  EMPTY_STATS_SHEET,
+} from "@dc/game-core";
 
 import type { QuickBarItemInfo, QuickBarSpellInfo } from "./QuickBar";
 
@@ -123,6 +127,7 @@ export function demoState(
       mp: 4,
       range: 0,
       regen: null,
+      ...EMPTY_STATS_SHEET,
     },
     inventory: {
       ...base.inventory,
@@ -130,7 +135,7 @@ export function demoState(
       pods: { used: 2329, max: 3671 },
       shortcuts: itemBar,
     },
-    spells: { byId: spells, shortcuts: spellBar },
+    spells: { byId: spells, shortcuts: spellBar, boosts: new Map() },
   };
 }
 

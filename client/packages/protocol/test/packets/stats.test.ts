@@ -112,6 +112,54 @@ describe("stats packets", () => {
     }
   });
 
+  it("parses As with 42 effect blocks", () => {
+    // Entrada al mundo de fixtures/golden/hud/enter.jsonl (nivel 1, sin equipo): 42 bloques.
+    const blocks = [
+      "6,0,0,0,6",
+      "3,0,0,0,3",
+      ...Array.from({ length: 40 }, () => "0,0,0,0,0"),
+    ];
+    const p = parse(
+      `As0,0,110|0|0|0|0~0,0,1,0,0,0|50,50|10000,10000|0|100|${blocks.join("|")}|`,
+    );
+    expect(p).toMatchObject({
+      kind: "stats.full",
+      xp: { current: 0, min: 0, max: 110 },
+      capital: 0,
+      spellPoints: 0,
+      hp: { current: 50, max: 50 },
+      initiative: 0,
+      prospecting: 100,
+    });
+    if (p.kind !== "stats.full") return;
+    expect(Object.keys(p.stats)).toHaveLength(42);
+    expect(p.stats[111]).toEqual({
+      base: 6,
+      equipment: 0,
+      gifts: 0,
+      buff: 0,
+      total: 6,
+    });
+    expect(p.stats[128]?.total).toBe(3);
+    expect(p.stats[253]).toEqual({
+      base: 0,
+      equipment: 0,
+      gifts: 0,
+      buff: 0,
+      total: 0,
+    });
+    expect(
+      parse(
+        `As0,0,110|0|0|0|0~0,0,1,0,0,0|50,50|10000,10000|0|100|${blocks.slice(0, 41).join("|")}|`,
+      ).kind,
+    ).toBe("malformed");
+  });
+
+  it("parses AN level up", () => {
+    expect(parse("AN12")).toEqual({ kind: "stats.levelUp", level: 12 });
+    expect(parse("ANx").kind).toBe("malformed");
+  });
+
   it("As is distinct from ASK and ASE", () => {
     expect(parse("ASE").kind).toBe("char.selectError");
     expect(parse("ASK|1|a|1|1|0|1|-1|-1|-1|").kind).toBe("char.selected");

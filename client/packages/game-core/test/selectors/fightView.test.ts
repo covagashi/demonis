@@ -185,6 +185,7 @@ function active(o: Setup = {}): SessionState {
     spells: {
       byId: new Map(spells.map((id) => [id, { id, level: 1 }])),
       shortcuts: new Map(spells.map((id, i) => [i + 1, id])),
+      boosts: new Map(),
     },
     fight: makeFight({
       phase: "active",

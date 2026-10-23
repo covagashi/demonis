@@ -235,11 +235,13 @@ export {
   type AdminCommandIntent,
   type AttackGroupIntent,
   AVAILABLE_INTENTS,
+  type BoostStatIntent,
   type CastSpellIntent,
   type ChallengePlayerIntent,
   type CreateCharacterIntent,
   type DeleteCharacterIntent,
   type DisconnectIntent,
+  type DowngradeSpellIntent,
   type ExchangeIntent,
   type FightIntent,
   type FightMoveControlledIntent,
@@ -284,6 +286,7 @@ export {
   type SubmitNicknameIntent,
   type TeamCommandIntent,
   type ToggleReadyIntent,
+  type UpgradeSpellIntent,
   type UseObjectIntent,
   type WeaponAttackIntent,
 } from "./intents/index";
@@ -311,11 +314,26 @@ export {
 export { selectOwnLogicalCell } from "./movement/selectors";
 export { reduce } from "./reduce";
 export {
+  BOOST_EFFECT_OF_STAT,
+  BOOST_STAT_IDS,
+  type BoostPreview,
+  type BoostTier,
+  boostTiersOf,
+  previewBoost,
+  tierFor,
+} from "./rules/boostCost";
+export {
   type CharacterNameFailure,
   type CharacterNameResult,
   validateCharacterName,
 } from "./rules/characterName";
 export { regeneratedHp } from "./rules/regen";
+export {
+  canUpgrade,
+  downgradeRefund,
+  SPELL_MAX_LEVEL,
+  type SpellUpgradeCheck,
+} from "./rules/spellUpgrade";
 export {
   type ActorMenuContext,
   buildActorMenu,
@@ -437,6 +455,7 @@ export {
   createAccountState,
   createFightState,
   createInitialState,
+  EMPTY_STATS_SHEET,
 } from "./state/initial";
 export { selectCanMoveAllDirections, selectMapGrid } from "./state/selectors";
 export type {

@@ -87,6 +87,22 @@ export interface RemoveSpellShortcutIntent {
   type: "removeSpellShortcut";
   position: number;
 }
+/** `AB<stat>|<puntos>`: reparte capital en una característica, stat 10 a 15 (sprint 21 T4). */
+export interface BoostStatIntent {
+  type: "boostStat";
+  statId: number;
+  points: number;
+}
+/** `SB<hechizo>`: sube el hechizo un nivel (sprint 21 T4). */
+export interface UpgradeSpellIntent {
+  type: "upgradeSpell";
+  spellId: number;
+}
+/** `SD<hechizo>`: baja el hechizo un nivel; no en pelea (sprint 21 T4). */
+export interface DowngradeSpellIntent {
+  type: "downgradeSpell";
+  spellId: number;
+}
 /**
  * `OrA<posición>;<guid decimal>`. `guid` es el del inventario (que `ASK` y `OAKO` mandan en hex y
  * el protocolo ya convierte a número); `-1` a `-10` es un conjunto rápido.
@@ -305,6 +321,9 @@ export type ExchangeIntent =
   | LeaveExchangeIntent;
 
 export type Intent =
+  | BoostStatIntent
+  | UpgradeSpellIntent
+  | DowngradeSpellIntent
   | MoveSpellShortcutIntent
   | RemoveSpellShortcutIntent
   | SetItemShortcutIntent
@@ -366,7 +385,12 @@ export type IntentFailure =
   | "noMp"
   | "tooSoonAfterReady"
   | "sameMap"
-  | "noDuel";
+  | "noDuel"
+  // Sprint 21 (ficha y grimorio)
+  | "noCapital"
+  | "noSpellPoints"
+  | "spellLevel"
+  | "maxLevel";
 /**
  * `moved: false` = el clic cuenta como hecho pero no hubo nada que mover (camino vacío).
  * `queued: true` = aceptada y en cola (`passTurn` con acuses o lanzamiento abiertos, sprint 17).

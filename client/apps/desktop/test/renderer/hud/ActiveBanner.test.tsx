@@ -1,5 +1,9 @@
 // @vitest-environment jsdom
-import type { SessionState, StatsState } from "@dc/game-core";
+import {
+  EMPTY_STATS_SHEET,
+  type SessionState,
+  type StatsState,
+} from "@dc/game-core";
 import {
   act,
   cleanup,
@@ -35,6 +39,7 @@ function stats(msPerHp: number, since: number): StatsState {
     mp: 3,
     range: 0,
     regen: { msPerHp, since },
+    ...EMPTY_STATS_SHEET,
   };
 }
 
