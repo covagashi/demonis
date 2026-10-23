@@ -185,6 +185,8 @@ export interface ParkMountRow {
   id: number;
   name: string;
   raceName: string | null;
+  /** Colores de la raza (`-1` = color original); `null` sin raza en el lang. */
+  raceColors: readonly [number, number, number] | null;
   level: number;
   sex: "male" | "female";
   fecund: boolean;
@@ -210,10 +212,15 @@ export interface ParkView {
 }
 
 function row(mount: Mount, lang: LangData): ParkMountRow {
+  const race = ridesOf(lang).RI?.[String(mount.color)];
+  const c1 = colorNumber(race?.c1);
+  const c2 = colorNumber(race?.c2);
+  const c3 = colorNumber(race?.c3);
   return {
     id: mount.id,
     name: mount.name,
-    raceName: ridesOf(lang).RI?.[String(mount.color)]?.n ?? null,
+    raceName: race?.n ?? null,
+    raceColors: c1 === null || c2 === null || c3 === null ? null : [c1, c2, c3],
     level: mount.level,
     sex: mount.sex === 1 ? "female" : "male",
     fecund: mount.fecund,

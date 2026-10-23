@@ -29,6 +29,8 @@ import { FriendsHost } from "./panels/FriendsHost";
 import { GuildHost } from "./panels/GuildHost";
 import { HouseHost } from "./panels/HouseHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
+import { MountHost } from "./panels/MountHost";
+import { ParkHost } from "./panels/ParkHost";
 import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
 import { TradeHost } from "./panels/TradeHost";
@@ -167,6 +169,8 @@ async function start(): Promise<void> {
           <GuildHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <ZaapHost lang={lang} />
+          <MountHost lang={lang} />
+          <ParkHost lang={lang} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }

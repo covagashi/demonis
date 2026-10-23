@@ -1,0 +1,336 @@
+/* Maqueta v15 (montura): retrato a la izquierda, barras naranjas sobre pergamino, serenidad por zonas. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden auto;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+  background: var(--c-danger-bg);
+  border: var(--bw-2) solid var(--c-danger);
+  border-radius: var(--radius-m);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--fs-s);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+}
+
+.sub {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.top {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+}
+
+.id {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.name {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--fs-l);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pencil {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  padding: 0;
+  color: var(--c-text-inverse);
+  cursor: pointer;
+  background: var(--c-accent);
+  border: var(--bw-2) solid var(--c-wood-800);
+  border-radius: var(--radius-m);
+}
+
+.pencil:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.pencil svg {
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  fill: currentcolor;
+}
+
+.nameInput {
+  flex: 1;
+  min-width: 0;
+  height: calc(26 * var(--u));
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: var(--fs-s);
+  color: var(--c-text);
+  background: var(--c-field);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-m);
+}
+
+.nameInput[aria-invalid="true"] {
+  border-color: var(--c-danger);
+}
+
+.nameError {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-danger);
+}
+
+.level {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-m);
+}
+
+.xp {
+  position: relative;
+  height: calc(16 * var(--u));
+  overflow: hidden;
+  background: var(--c-track);
+  border-radius: var(--radius-pill);
+}
+
+.xp i {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+}
+
+.xp span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-inverse);
+  text-shadow: 0 0 calc(2 * var(--u)) var(--c-black);
+}
+
+.share {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--fs-xs);
+}
+
+.share input {
+  width: 100%;
+  accent-color: var(--c-accent);
+}
+
+.meters {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.meter,
+.serenity {
+  display: grid;
+  grid-template-columns: calc(78 * var(--u)) 1fr calc(86 * var(--u));
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--fs-xs);
+}
+
+.meterLabel {
+  font-weight: var(--fw-bold);
+}
+
+.meterValue {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.track {
+  height: calc(10 * var(--u));
+  overflow: hidden;
+  background: var(--c-track);
+  border-radius: var(--radius-pill);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+}
+
+.fill[data-kind="energy"] {
+  background: var(--c-energy);
+}
+
+.serenityBody {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1 * var(--u));
+}
+
+.serenityBar {
+  position: relative;
+  display: flex;
+  height: calc(12 * var(--u));
+  overflow: hidden;
+  border: var(--bw-1) solid var(--c-wood-800);
+  border-radius: var(--radius-pill);
+}
+
+.zoneAggressive {
+  flex: 40;
+  background: var(--c-danger);
+}
+
+.zoneBalanced {
+  flex: 20;
+  background: var(--c-track);
+}
+
+.zoneSerene {
+  flex: 40;
+  background: var(--c-ok);
+}
+
+.zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--bw-1);
+  background: var(--c-wood-900);
+}
+
+.marker {
+  position: absolute;
+  top: calc(-1 * var(--bw-1));
+  bottom: calc(-1 * var(--bw-1));
+  width: calc(4 * var(--u));
+  margin-left: calc(-2 * var(--u));
+  background: var(--c-white);
+  border: var(--bw-1) solid var(--c-wood-900);
+  border-radius: var(--radius-s);
+}
+
+.zoneLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(9 * var(--u));
+  color: var(--c-text-muted);
+}
+
+.facts {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  background: var(--c-parch-250);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
+}
+
+.facts em {
+  font-size: calc(9 * var(--u));
+  font-style: normal;
+  font-weight: 400;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.chip {
+  padding: calc(2 * var(--u)) var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  cursor: help;
+  background: var(--c-parch-250);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-pill);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.chip {
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: inherit;
+}
