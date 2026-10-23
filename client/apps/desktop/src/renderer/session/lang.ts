@@ -49,6 +49,9 @@ export const FIGHT_LANG_FAMILIES: readonly string[] = [
 /** Familias del diálogo con PNJ (sprint 22): preguntas y respuestas (`dialog.D.q` y `dialog.D.a`). */
 export const DIALOG_LANG_FAMILIES: readonly string[] = ["dialog"];
 
+/** Familias del gremio (sprint 23): nombres de rango (`ranks.R[id] = { n, o }`). */
+export const GUILD_LANG_FAMILIES: readonly string[] = ["ranks"];
+
 export const DEFAULT_LOCALE = "es";
 
 export async function loadLang(

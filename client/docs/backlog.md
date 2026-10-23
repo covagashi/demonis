@@ -463,3 +463,12 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 - `selectPlayerActions` (game-core, `social/playerActions.ts`) aún no está conectado al menú contextual del renderer (`buildActorMenu`/`useActorMenu`): ese menú no recibe `SessionState` y añadir amigo, enemigo e invitar al gremio cambia sus entradas (maquetación). Conectarlo en una pasada de UI: pasar el estado a `ActorMenuContext` o sustituir `playerMenu` por las acciones del selector.
 - `parseChatLinks` queda sin consumidor: `ChatLog` pinta `[x,y]` con `splitMessage`; los nombres de jugador clicables esperan a T10/T11 (la UI debe pasar los nombres conocidos: grupo, amigos, gremio y actores del mapa).
+
+## Sprint 23: gremio (T9)
+
+- Recaudadores: sin botón «Defender» ni kamas, pods y XP (la maqueta los pinta; `gIT` solo trae estado, coordenadas y quién lo puso). Falta una intención de defensa (`gITP`/`GA`) y el nombre del recaudador (`nameId1`/`nameId2`); hasta entonces se muestra «Recaudador N».
+- Sin pestañas Casas ni Cercados (la maqueta v13 no las tiene): `gIH`/`gIF` se parsean pero la UI no los pide. Añadir si el usuario las quiere.
+- Sin invitar al gremio desde la ventana (la maqueta no tiene campo): lo cubre el menú de jugador de T6 con `inviteToGuild`. Mejoras (`gIB`, capital) y panel de creación (`gn`) sin UI.
+- Rangos y derechos: el servidor guarda los derechos por miembro (`gP`), no por rango; la pestaña edita los del miembro elegido. Cambiar el rango o el % de XP de un miembro no tiene control todavía (la intención `setMemberProfile` ya los acepta).
+- Emblema: círculo con iniciales y colores del emblema hasta que el pipeline exporte `clips/emblems/` (decisión 3 del sprint).
+- `guild.collectorEvent` (`gT`) sigue sin reducirse: el panel solo refresca recaudadores al abrir la pestaña.
