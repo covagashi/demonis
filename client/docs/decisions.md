@@ -35,6 +35,7 @@ Bloquean solo las tareas que dependen de ellas; el resto del trabajo sigue.
 | 24 | ¿El campo `c` de `lang.skills` es la lista de recetas de la habilidad? | No: `c` es una condición (`J?V:-`); la lista de resultados es `cl`, cruzada con `CR` |
 | 24 | `EcEI` vacía la mesa del servidor solo si la receta no existe (`JobAction.java:364-368, 482-486`) y no en las otras causas, y el paquete no las distingue | El cliente vacía su mesa si al fabricar los ingredientes no coincidían con ninguna receta del lang (`CraftState.noRecipe`); si coincidían, la conserva |
 | 24 | Cofres con código (skills 104/105) no funcionan en el servidor | Anotado en `docs/server-issues.md`; el cliente implementa el teclado según el Java y no se toca el servidor |
+| 24 | Mapa del mundo (M) de la maqueta v13: ninguna tarea lo cubría y el botón del HUD lo prometía para el sprint 24 | Se hace en este sprint como T12 (tarea añadida por la revisión final); su captura es la octava del criterio de aceptación |
 | 29 | ¿Qué sprint implementa el cambio de control en combate? | El sprint 17 (núcleo: `SC/AB/AI/Aa/SL/SLA/XC`, `controlledId`) y el 18 (barra y cabecera de la entidad controlada). T7 lo usa tal cual |
 | 29 | Estado `gladiatroolPending` que bloquea `Session.do` | Se acepta como ampliación de C4 (anotada en `docs/CONTRACTS.md`) |
 
