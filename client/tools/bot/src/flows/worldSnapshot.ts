@@ -82,7 +82,13 @@ const COLUMNS = [
   "map",
   "cell",
 ] as const;
-const TEXT_COLUMNS = ["spells", "objets", "deadInformation"] as const;
+const TEXT_COLUMNS = [
+  "spells",
+  "objets",
+  "deadInformation",
+  "jobs",
+  "inventory_shortcuts",
+] as const;
 
 const quoted = (names: readonly string[]): string =>
   names.map((n) => `'${n.replace(/[^A-Za-z0-9_]/g, "")}'`).join(",");
@@ -139,7 +145,13 @@ async function fingerprintOf(
   quests: string,
   maxObjectId: number,
 ): Promise<string> {
-  const cols = [...COLUMNS, "spells", "deadInformation"]
+  const cols = [
+    ...COLUMNS,
+    "spells",
+    "deadInformation",
+    "jobs",
+    "inventory_shortcuts",
+  ]
     .map((c) => `\`${c}\``)
     .join(",'|',");
   const rows = (

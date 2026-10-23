@@ -161,16 +161,28 @@ fallaría. No se ha aislado cuál de las dos es nula en las ejecuciones fallidas
 bien. El cliente no puede hacer nada salvo repetir el reto. No se toca el servidor sin permiso; cuando se
 aborde, valorar comprobar las dos celdas y cancelar el duelo con un aviso en lugar de lanzar.
 
-## `OM` de equipar no mueve el objeto ni responde (sprint 20, T2; causa sin confirmar)
+## `OM` de equipar y desequipar no hace nada: bloque convertido en lambda sin invocar (sprint 21, T1; causa confirmada)
 
-Con Dcdos (nivel 1 o 2, clase 8) se mandó `OM<guid>|<posición>` con un amuleto (plantilla 39, posición 0), un anillo
-(118, 2), unas botas (297, 5) y una capa (677, 7), todos de nivel 1 y sin condiciones. El servidor solo contesta `Ow`,
-`As` y `ZPR` (y `Oa`, `OT` al mandar `OM<guid>|-1`), nunca `OM<guid>|<posición>`, y el objeto sigue en la mochila: un
-`Od<guid>|1` posterior lo borra, cosa que `destroyObject` rechaza con un objeto equipado
-(`server/game/src/game/handler/ObjectPackets.kt:176`). `movementObject` (`game/GameClient.kt:1207-1690`) debería mandar
-`GAME_SEND_OBJET_MOVE_PACKET` (`:1546`); el `return` silencioso no se localizó. Captura:
-`fixtures/golden/item/inventory-basic.jsonl` (salidas `OM…|0` y `OM…|-1`). El sprint 21 (equipar con `OM`) tendrá que
-resolverlo o comprobarlo con otro personaje.
+El servidor Kotlin ignora `OM<guid>|<posición>` para equipar, desequipar o mover un objeto: no cambia la posición, no
+contesta `OM<guid>|<posición>` y solo manda lo que va después (`Ow`, `As`, `ZPR`, `OS-<panoplia>`; `Oa` y `OT` al
+desequipar un arma). Se reprodujo con Dcuno a nivel 100 (`LEVEL 100`, descarta el nivel como causa) con el anillo Gelano
+(2469, posición 2) y el Amuleto en Crabe (610, posición 0), sin condiciones: `fixtures/golden/item/equip-ring.jsonl`. El
+objeto sigue en la mochila (`OS-6` indica 0 piezas de la panoplia 6 puestas).
+
+Causa: en `server/game/src/game/GameClient.kt:1505-1561` (`movementObject`) el bloque que reubica el objeto y manda
+`GAME_SEND_OBJET_MOVE_PACKET` es un bloque suelto `{ ... }` tras el `if (exObj != null) { ... }` anterior. En Java un
+bloque suelto se ejecuta (`Demonis/02-game/src/game/GameClient.java:9059-9121`, 1.8.102, con el comentario «Le remplacement
+doit terminer l'action demandee en equipant le nouvel objet», `:9057-9058`), pero en Kotlin `{ ... }` suelto es una lambda
+literal que nunca se invoca, así que el código queda muerto. Las comprobaciones previas (posición válida, condiciones,
+nivel, `hasEquipedExcept`) sí se ejecutan, por eso los avisos `Im119`/`OAEL` y los rechazos funcionan, y el final del método
+(`refreshStats`, `GAME_SEND_STATS_PACKET`, `OS`) sí se ejecuta, lo que da la mezcla de paquetes vista. Arreglo: invocar el
+bloque con `run { ... }` (o quitar las llaves). Equipar solo funciona por la rama de alimentar mascota, la de
+alimentar Dragodinda y la de Obvijevan, que tienen su propio código fuera de ese bloque.
+
+Efecto en el cliente: el e2e y el panel de inventario de los sprints 21 y siguientes no pueden equipar contra el servidor
+hasta que se arregle. El golden `item/equip-ring.jsonl` documenta el comportamiento real (salida `OM…|2`, entrada sin
+`OM`); la respuesta esperada por el Java, `OM<guid>|<posición>` seguido de `As`, `OS+` y `Ow`, se prueba con tests
+sintéticos. No se ha tocado `server/`.
 
 ## Textos de `YHT` y `YHQ` en español y francés mezclados (sprint 20, T2)
 
