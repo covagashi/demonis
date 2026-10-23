@@ -7,6 +7,7 @@
 import type { Actor } from "../actors/types";
 import type { Intent } from "../intents/types";
 import type { LangData } from "../lang/types";
+import { NPC_ACTION_TALK, selectNpcActions } from "./npcActions";
 
 /** Acción solo de interfaz: `whisperTo` pone `/w <nombre> ` en la entrada del chat. */
 export interface MenuUiAction {
@@ -85,32 +86,40 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   ];
 }
 
-/** Acción 3 del lang `npc` (`N.a[3]`): «Hablar», la que abre el diálogo (`DC`). */
-const NPC_ACTION_TALK = 3;
+const SOON = "Disponible en breve";
 
+/**
+ * Entradas del PNJ en el orden del lang (sprint 22, T5; `selectNpcActions`). Una acción con
+ * intención se habilita solo si `availableIntents` conoce su `type`; si no (o si es desconocida)
+ * sale deshabilitada con «Disponible en breve». Un PNJ sin «Hablar» en el lang lo recibe al
+ * principio. Las ids son `talk` y `npc.action.<id>`.
+ */
 function npcMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   if (actor.wire.type !== "npc") return [];
-  const npc = rec(ctx.lang.npc)?.N;
-  const actions = rec(rec(rec(npc)?.d)?.[String(actor.wire.templateId)])?.a;
-  const texts = rec(rec(npc)?.a);
-  const ids = Array.isArray(actions)
-    ? actions.filter((a): a is number => typeof a === "number")
-    : [];
-  const text = (id: number): string | null => {
-    const t = texts?.[String(id)];
-    return typeof t === "string" && t !== "" ? t : null;
-  };
-  // Las intenciones de diálogo e intercambio con PNJ son del sprint 22: hasta entonces todas las
-  // entradas salen deshabilitadas (backlog: «Sprint 16 T3: acciones de PNJ»).
-  const items: MenuItem[] = [
-    disabled("talk", text(NPC_ACTION_TALK) ?? "Hablar", sprint(22)),
-  ];
-  for (const id of ids) {
-    const label = text(id);
-    if (id === NPC_ACTION_TALK || label === null) continue;
-    items.push(disabled(`npc.action.${id}`, label, sprint(22)));
+  const actions = selectNpcActions(actor, ctx.lang);
+  if (!actions.some((a) => a.id === NPC_ACTION_TALK)) {
+    const label = rec(rec(rec(ctx.lang.npc)?.N)?.a)?.[String(NPC_ACTION_TALK)];
+    actions.unshift({
+      id: NPC_ACTION_TALK,
+      label: typeof label === "string" && label !== "" ? label : "Hablar",
+      intent: { kind: "talkTo", actorId: actor.id },
+    });
   }
-  return items;
+  return actions.map((action): MenuItem => {
+    const id =
+      action.id === NPC_ACTION_TALK ? "talk" : `npc.action.${action.id}`;
+    const spec = action.intent;
+    if (spec === null || !ctx.availableIntents.has(spec.kind)) {
+      return disabled(id, action.label, SOON);
+    }
+    // Las intenciones de PNJ (T2/T3) amplían `Intent`; `kind` pasa a ser su `type`.
+    const { kind, ...rest } = spec;
+    return {
+      id,
+      label: action.label,
+      intent: { type: kind, ...rest } as unknown as Intent,
+    };
+  });
 }
 
 function monsterGroupMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {

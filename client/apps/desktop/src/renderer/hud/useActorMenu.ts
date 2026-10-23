@@ -92,3 +92,36 @@ export function useActorMenu(
     [menu],
   );
 }
+
+/**
+ * Doble clic sobre un PNJ (sprint 22, T5): ejecuta su entrada «Hablar» si está habilitada. La
+ * intención `talkTo` (T2) no existe hasta que el orquestador la integra: entonces devuelve `false`
+ * y el clic abre el menú. Cierra el menú que abrió el primer clic.
+ */
+export function useActorTalk(
+  deps: ActorMenuDeps,
+): (actorId: number) => boolean {
+  const { close } = useContextMenu();
+  const live = useRef(deps);
+  live.current = deps;
+  return useCallback(
+    (actorId) => {
+      const { getState, getLang, run } = live.current;
+      const state = getState();
+      const actor = state?.actors.get(actorId);
+      if (state === null || actor === undefined || actor.kind !== "npc") {
+        return false;
+      }
+      const talk = buildActorMenu(actor, {
+        selfId: state.character?.id ?? -1,
+        lang: getLang(),
+        availableIntents: AVAILABLE_INTENTS,
+        inFight: state.fight != null,
+      }).find((item) => item.id === "talk");
+      if (talk?.intent === undefined) return false;
+      close();
+      return run(talk.intent).ok;
+    },
+    [close],
+  );
+}

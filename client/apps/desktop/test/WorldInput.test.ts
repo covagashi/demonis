@@ -96,6 +96,44 @@ describe("WorldInput", () => {
     expect(openActorMenu).toHaveBeenCalledWith(6, { x: 5, y: 6 });
   });
 
+  it("WorldInput: left click on an npc opens its menu, double click talks", () => {
+    const handlers = new Map<WorldEventName, (e: WorldEvent) => void>();
+    const openActorMenu = vi.fn();
+    const talkToNpc = vi.fn(() => true);
+    let t = 1000;
+    attachWorldInput({
+      view: {
+        on(name, cb) {
+          handlers.set(name, cb);
+          return () => handlers.delete(name);
+        },
+        flashCells: vi.fn(),
+      },
+      getState: () =>
+        ({
+          actors: new Map([[-3, { id: -3, kind: "npc" }]]),
+        }) as unknown as SessionState,
+      getLang: () => EMPTY_LANG,
+      run: () => ({ ok: true }),
+      openMenu: vi.fn(),
+      openActorMenu,
+      talkToNpc,
+      now: () => t,
+      warn: vi.fn(),
+    });
+    const click = handlers.get("actorClick");
+    click?.(event({ actorId: -3 }));
+    expect(openActorMenu).toHaveBeenCalledTimes(1);
+    t += 200;
+    click?.(event({ actorId: -3 }));
+    expect(talkToNpc).toHaveBeenCalledWith(-3);
+    expect(openActorMenu).toHaveBeenCalledTimes(1);
+    // Fuera de ventana vuelve a ser un clic simple.
+    t += 1000;
+    click?.(event({ actorId: -3 }));
+    expect(openActorMenu).toHaveBeenCalledTimes(2);
+  });
+
   it("WorldInput: an object without lang data counts as a cell click", () => {
     const { handlers, intents } = setup(
       () => ({ ok: true }),

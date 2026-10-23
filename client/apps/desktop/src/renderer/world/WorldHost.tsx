@@ -74,6 +74,8 @@ export interface WorldHostProps {
    * `ContextMenu.openAt`. Sin él, el botón derecho no hace nada.
    */
   onActorMenu?: (actorId: number, x: number, y: number) => void;
+  /** Doble clic sobre un PNJ (sprint 22): «Hablar». `false` si no pudo y debe abrirse el menú. */
+  onActorTalk?: (actorId: number) => boolean;
   /** Reloj de la sesión (`Clock.now`): dónde dibujar a un actor en movimiento. */
   now?: () => number;
   /** `false` congela las animaciones (capturas deterministas). */
@@ -135,6 +137,7 @@ export function WorldHost({
   onRetry,
   onIntent,
   onActorMenu,
+  onActorTalk,
   now,
   animate = true,
   showPerf = false,
@@ -166,6 +169,7 @@ export function WorldHost({
     lang,
     onIntent,
     onActorMenu,
+    onActorTalk,
     fightSettings,
     now: clock,
   });
@@ -174,6 +178,7 @@ export function WorldHost({
     lang,
     onIntent,
     onActorMenu,
+    onActorTalk,
     fightSettings,
     now: clock,
   };
@@ -296,6 +301,7 @@ export function WorldHost({
           (rect?.top ?? 0) + screen.y,
         );
       },
+      talkToNpc: (actorId) => live.current.onActorTalk?.(actorId) ?? false,
       openMenu: (request) => {
         const rect = hostRef.current?.getBoundingClientRect();
         setMenu({
