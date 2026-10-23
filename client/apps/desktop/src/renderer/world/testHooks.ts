@@ -10,6 +10,7 @@
  * píxeles.
  */
 
+import type { Intent, IntentResult } from "@dc/game-core";
 import type {
   CellHighlight,
   DrawnCellHighlight,
@@ -57,6 +58,11 @@ export interface DcTestApi {
   creatureOf(id: number): { kind: string; gfx: number } | null;
   /** Ajuste `settings.fight.creatures`, sin pasar por el botón de opciones de pelea. */
   setCreatures(on: boolean): void;
+  /**
+   * Manda una intención por `session.do` (sprint 24): las capturas en réplica lo usan para enviar
+   * la skill de casa que deja válido el `KCK` siguiente (`world.lastSkill`).
+   */
+  intent(intent: Intent): IntentResult;
 }
 
 declare global {
@@ -71,6 +77,8 @@ export function installWorldTestHooks(input: {
   canvasParent: HTMLElement;
   /** Modo de la entrada de pelea vigente (`WorldInputHandle.mode`). */
   mode: () => FightInputMode;
+  /** `session.do` de la sesión activa. */
+  intent: (intent: Intent) => IntentResult;
 }): () => void {
   const { view, canvasParent } = input;
   const debug = view.debug;
@@ -99,6 +107,7 @@ export function installWorldTestHooks(input: {
     actorToPage: (id) => toPage(debug?.actorToCanvas(id) ?? null),
     creatureOf: (id) => debug?.creatureOf(id) ?? null,
     setCreatures: (on) => setFightSettings({ creatures: on }),
+    intent: input.intent,
   };
   window.__dcTest = api;
   return () => {

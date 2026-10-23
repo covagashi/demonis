@@ -39,8 +39,14 @@ const HOUSE_LINES = [
   "hCK13|2500000",
 ];
 const CODE_LINES = ["KCK0|8"];
+/**
+ * Retraso del `KCK` respecto al `GDD` (ms del registro): el teclado solo se abre tras una skill de
+ * casa o cofre enviada por el cliente (`world.lastSkill`), que la captura manda antes con
+ * `__dcTest.intent`.
+ */
+const CODE_DELAY_MS = 6000;
 
-function variant(lines: readonly string[]): string {
+function variant(lines: readonly string[], delayMs = 0): string {
   const dir = mkdtempSync(join(tmpdir(), "dc-s24-house-"));
   temps.push(dir);
   const out: string[] = [];
@@ -51,7 +57,8 @@ function variant(lines: readonly string[]): string {
     out.push(raw);
     if (!inserted && record.dir === "in" && record.line.startsWith("GDD")) {
       inserted = true;
-      for (const line of lines) out.push(JSON.stringify({ ...record, line }));
+      for (const line of lines)
+        out.push(JSON.stringify({ ...record, t: record.t + delayMs, line }));
       // Se corta aquí: las líneas posteriores llegan con el reloj y harían la captura inestable.
       break;
     }
@@ -62,13 +69,16 @@ function variant(lines: readonly string[]): string {
   return file;
 }
 
-async function open(lines: readonly string[]): Promise<Launched> {
+async function open(
+  lines: readonly string[],
+  delayMs = 0,
+): Promise<Launched> {
   requireAssets();
   const userData = mkdtempSync(join(tmpdir(), "dc-s24-house-ud-"));
   temps.push(userData);
   const launched = await launchApp(
-    [`--replay=${variant(lines)}`, `--dc-user-data=${userData}`],
-    { DC_TEST_CLOCK: String(CLOCK) },
+    [`--replay=${variant(lines, delayMs)}`, `--dc-user-data=${userData}`],
+    { DC_TEST_CLOCK: String(CLOCK), NODE_ENV: "test" },
   );
   await expect(async () => {
     await launched.app.evaluate(({ BrowserWindow }) => {
@@ -109,8 +119,13 @@ test("sprint24: house purchase dialog", async () => {
 test("sprint24: code pad", async () => {
   let launched: Launched | undefined;
   try {
-    launched = await open(CODE_LINES);
+    launched = await open(CODE_LINES, CODE_DELAY_MS);
     const { page } = launched;
+    // Skill 84 (entrar en casa, `GameCase.java:1120-1208`) sobre una celda junto al personaje.
+    const sent = await page.evaluate(
+      () => window.__dcTest?.intent({ type: "useObject", cell: 299, skillId: 84 }) ?? null,
+    );
+    expect(sent).toMatchObject({ ok: true });
     const pad = page.getByTestId("code-pad");
     await expect(pad).toBeVisible({ timeout: 15000 });
     await expect(pad).toContainText("Introduce el código");

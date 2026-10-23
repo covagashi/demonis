@@ -364,6 +364,8 @@ export function WorldHost({
       view,
       canvasParent: parent,
       mode: () => input.current?.mode() ?? { kind: "idle" },
+      intent: (intent) =>
+        live.current.onIntent?.(intent) ?? { ok: false, reason: "phase" },
     });
   }, [testHooks, view]);
 
