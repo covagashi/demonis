@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-
+import type { LangData } from "../../src/lang/types";
 import { reduce } from "../../src/reduce";
+import { selectHouseView } from "../../src/selectors/house";
 import { feed, worldState } from "../helpers";
 import { enterWorld } from "../movement/harness";
 
@@ -88,5 +89,40 @@ describe("house state", () => {
     const closed = feed(reduce, wrong, ["KV"]);
     expect(closed.world.codePad).toBeNull();
     expect(closed.world.codeWrongCount).toBe(1);
+  });
+});
+
+describe("selectHouseView", () => {
+  const LANG = {
+    houses: {
+      H: {
+        h: { "74": { n: "Casa pequeña de Piedra", d: "..." } },
+        m: { "10298": 74 },
+      },
+    },
+  } as unknown as LangData;
+
+  it("selectHouseView: name from houses lang", () => {
+    const state = feed(reduce, worldState(), [
+      "hP12|Dcuno;0;Pippoptest;1,9y6tc,5,73",
+      "hP13|;1",
+      "hL+|12;1;0;0",
+      "hCK13|2500000",
+    ]);
+    const view = selectHouseView(state, LANG);
+    expect(view?.houses.map((h) => h.name)).toEqual([
+      "Casa pequeña de Piedra",
+      "Casa pequeña de Piedra",
+    ]);
+    expect(view?.houses[0]).toMatchObject({
+      ownerPseudo: "Dcuno",
+      own: true,
+      guildName: "Pippoptest",
+      forSale: false,
+    });
+    expect(view?.houses[1]).toMatchObject({ ownerPseudo: null, forSale: true });
+    expect(view?.dialog).toMatchObject({ price: 2500000, mode: "buy" });
+    expect(selectHouseView(state, {} as LangData)?.houses[0]?.name).toBeNull();
+    expect(selectHouseView(worldState(), LANG)).toBeNull();
   });
 });

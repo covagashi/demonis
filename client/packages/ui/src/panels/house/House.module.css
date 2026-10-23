@@ -1,0 +1,186 @@
+.houseName {
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
+
+.sub {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-m);
+  color: var(--c-text-muted);
+}
+
+.price b {
+  font-size: var(--fs-l);
+  color: var(--c-accent-gold);
+}
+
+.price svg,
+.priceField > svg {
+  flex: none;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  color: var(--c-accent-gold);
+}
+
+.priceField {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.priceField > :first-child {
+  flex: 1;
+}
+
+.priceField > svg {
+  margin-top: calc(24 * var(--u));
+}
+
+/* Etiqueta sobre la puerta */
+.tag {
+  z-index: var(--z-popover);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  padding: calc(4 * var(--u)) var(--space-2);
+  font-size: var(--fs-s);
+  color: var(--c-text-inverse);
+  pointer-events: none;
+  background: var(--c-wood-800);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-popover);
+  transform: translate(-50%, -100%);
+}
+
+.tag span {
+  font-size: var(--fs-xs);
+  color: var(--c-parch-300);
+}
+
+.tag[data-for-sale] b {
+  color: var(--c-accent-soft);
+}
+
+/* Teclado de código */
+.display {
+  display: flex;
+  justify-content: center;
+  gap: calc(4 * var(--u));
+}
+
+.display[data-shaking] {
+  animation: shake 300ms linear;
+}
+
+.cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(24 * var(--u));
+  height: calc(28 * var(--u));
+  background: var(--c-field);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-s);
+}
+
+.display[data-wrong] .cell {
+  border-color: var(--c-danger);
+  background: var(--c-danger-bg);
+}
+
+.dot {
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  background: var(--c-text);
+  border-radius: 50%;
+}
+
+.wrong {
+  margin: 0;
+  min-height: calc(18 * var(--u));
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  color: var(--c-danger);
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, calc(64 * var(--u)));
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.key {
+  height: calc(40 * var(--u));
+  font: inherit;
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+  cursor: pointer;
+  background: var(--c-parch-400);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: var(--radius-m);
+  box-shadow: inset 0 calc(2 * var(--u)) 0 var(--c-light-35);
+}
+
+.key:hover:not(:disabled) {
+  background: var(--c-parch-300);
+}
+
+.key:active:not(:disabled) {
+  box-shadow: inset 0 calc(2 * var(--u)) 0 var(--c-shade-15);
+}
+
+.key:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+  outline-offset: calc(2 * var(--u));
+}
+
+.key:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.key[data-kind="delete"] {
+  font-size: var(--fs-s);
+}
+
+.key[data-kind="accept"] {
+  font-size: var(--fs-s);
+  color: var(--c-white);
+  background: var(--c-accent);
+  border-color: var(--c-accent-gold);
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(calc(-6 * var(--u)));
+  }
+  40% {
+    transform: translateX(calc(6 * var(--u)));
+  }
+  60% {
+    transform: translateX(calc(-4 * var(--u)));
+  }
+  80% {
+    transform: translateX(calc(4 * var(--u)));
+  }
+}

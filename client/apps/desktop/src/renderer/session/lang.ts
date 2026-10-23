@@ -52,6 +52,9 @@ export const DIALOG_LANG_FAMILIES: readonly string[] = ["dialog"];
 /** Familias del gremio (sprint 23): nombres de rango (`ranks.R[id] = { n, o }`). */
 export const GUILD_LANG_FAMILIES: readonly string[] = ["ranks"];
 
+/** Familias de casas (sprint 24 T10): nombres por tipo (`houses.H.h`) y por mapa (`houses.H.m`). */
+export const HOUSE_LANG_FAMILIES: readonly string[] = ["houses"];
+
 export const DEFAULT_LOCALE = "es";
 
 export async function loadLang(

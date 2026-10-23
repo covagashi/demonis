@@ -519,6 +519,12 @@ export {
 } from "./selectors/fightView";
 export { selectHeroFightView } from "./selectors/heroFight";
 export {
+  type HouseDialogView,
+  type HouseRow,
+  type HouseView,
+  selectHouseView,
+} from "./selectors/house";
+export {
   type BannerSheet,
   ITEM_SHORTCUT_MAX,
   type MapInfo,
