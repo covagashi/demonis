@@ -189,6 +189,8 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
   "world": {
     "codePad": null,
     "codeWrongCount": 0,
+    "craft": null,
+    "harvest": null,
     "houseDialog": null,
     "houses": [],
     "lastSkill": null,

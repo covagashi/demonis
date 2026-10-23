@@ -693,6 +693,7 @@ export type Intent =
   | ExchangeIntent
   | DialogIntent
   | ItemIntent
+  | CraftIntent
   | HouseIntent;
 
 /** `KK0|` en `enter`, `KK1|` en `set`: envía el código del teclado abierto (sprint 24 T5). */
@@ -722,6 +723,43 @@ export interface LeaveHouseIntent {
   type: "leaveHouse";
   id: number;
 }
+/** `EMO+<guid>|<cantidad>`: pone ingredientes en la mesa del taller (sprint 24 T3). */
+export interface AddIngredientIntent {
+  type: "addIngredient";
+  guid: number;
+  quantity: number;
+}
+/** `EMO-<guid>|<cantidad>`: quita ingredientes de la mesa. */
+export interface RemoveIngredientIntent {
+  type: "removeIngredient";
+  guid: number;
+  quantity: number;
+}
+/** `EK`: fabrica una vez (rechazo local sin ingredientes). */
+export interface CraftNowIntent {
+  type: "craft";
+}
+/** `EMR<n>`: fabrica `n` veces (1 a 999). */
+export interface CraftRepeatIntent {
+  type: "craftRepeat";
+  times: number;
+}
+/** `EMr`: interrumpe la serie. */
+export interface StopRepeatIntent {
+  type: "stopRepeat";
+}
+/** `EL`: vuelve a poner los ingredientes de la última receta (solo con `lastRecipe`). */
+export interface ReplayLastCraftIntent {
+  type: "replayLastCraft";
+}
+export type CraftIntent =
+  | AddIngredientIntent
+  | RemoveIngredientIntent
+  | CraftNowIntent
+  | CraftRepeatIntent
+  | StopRepeatIntent
+  | ReplayLastCraftIntent;
+
 export type HouseIntent =
   | SubmitCodeIntent
   | CloseCodeIntent

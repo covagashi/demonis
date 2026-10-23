@@ -290,7 +290,12 @@ export type {
   ItemToolPacket,
 } from "./packets/item";
 export {
+  type InfoObjectSignPacket,
+  type InfoQuantityPacket,
   JOB_ENTRIES,
+  type JobCraftRepeatPacket,
+  type JobCraftResultPacket,
+  type JobHarvestEndPacket,
   type JobLevelPacket,
   type JobOptionsPacket,
   type JobPacket,

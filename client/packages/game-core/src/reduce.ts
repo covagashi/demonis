@@ -116,6 +116,7 @@ import {
   reduceZaapList,
   reduceZaapMapChange,
 } from "./reducers/zaap";
+import { reduceCraftAndHarvest } from "./state/craft";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
 import type { SessionState } from "./state/types";
 
@@ -406,5 +407,9 @@ export function reduce(
   packet: ServerPacket,
   now: number,
 ): SessionState {
-  return reducePacket(clearFinishedExchange(state), packet, now);
+  return reduceCraftAndHarvest(
+    reducePacket(clearFinishedExchange(state), packet, now),
+    packet,
+    now,
+  );
 }

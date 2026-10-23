@@ -39094,12 +39094,15 @@ exports[`job/craft-fail.jsonl > matches snapshot 1`] = `
     "used": 333,
   },
   {
-    "kind": "unknown",
-    "raw": "EcEI",
+    "kind": "job.craftResult",
+    "ok": false,
+    "reason": "invalid",
   },
   {
-    "kind": "unknown",
-    "raw": "IO38|-",
+    "actorId": 38,
+    "kind": "info.objectSign",
+    "success": false,
+    "templateId": null,
   },
   {
     "done": false,
@@ -39201,12 +39204,15 @@ exports[`job/craft-once.jsonl > matches snapshot 1`] = `
     "kind": "job.xp",
   },
   {
-    "kind": "unknown",
-    "raw": "EcK;468",
+    "kind": "job.craftResult",
+    "ok": true,
+    "templateId": 468,
   },
   {
-    "kind": "unknown",
-    "raw": "IO38|+468",
+    "actorId": 38,
+    "kind": "info.objectSign",
+    "success": true,
+    "templateId": 468,
   },
   {
     "done": false,
@@ -39257,8 +39263,8 @@ exports[`job/craft-repeat.jsonl > matches snapshot 1`] = `
     "kind": "chat.server",
   },
   {
-    "kind": "unknown",
-    "raw": "EA0",
+    "event": "start",
+    "kind": "job.craftRepeat",
   },
   {
     "kind": "inventory.pods",
@@ -40230,16 +40236,20 @@ exports[`job/craft-repeat.jsonl > matches snapshot 1`] = `
     "kind": "job.xp",
   },
   {
-    "kind": "unknown",
-    "raw": "EcK;468",
+    "kind": "job.craftResult",
+    "ok": true,
+    "templateId": 468,
   },
   {
-    "kind": "unknown",
-    "raw": "IO38|+468",
+    "actorId": 38,
+    "kind": "info.objectSign",
+    "success": true,
+    "templateId": 468,
   },
   {
-    "kind": "unknown",
-    "raw": "Ea1",
+    "event": "end",
+    "kind": "job.craftRepeat",
+    "result": "done",
   },
   {
     "guid": 557368,
@@ -40262,12 +40272,14 @@ exports[`job/craft-repeat.jsonl > matches snapshot 1`] = `
     "kind": "chat.server",
   },
   {
-    "kind": "unknown",
-    "raw": "Ea2",
+    "event": "end",
+    "kind": "job.craftRepeat",
+    "result": "interrupted",
   },
   {
-    "kind": "unknown",
-    "raw": "Ea1",
+    "event": "end",
+    "kind": "job.craftRepeat",
+    "result": "done",
   },
   {
     "done": false,
@@ -40339,8 +40351,9 @@ exports[`job/harvest.jsonl > matches snapshot 1`] = `
     "kind": "item.add",
   },
   {
-    "kind": "unknown",
-    "raw": "IQ38|2",
+    "actorId": 38,
+    "kind": "info.quantity",
+    "quantity": 2,
   },
   {
     "kind": "inventory.pods",
@@ -40348,10 +40361,10 @@ exports[`job/harvest.jsonl > matches snapshot 1`] = `
     "used": 299,
   },
   {
-    "error": "YHQ: ticket invalido "336|0"",
-    "kind": "malformed",
-    "prefix": "YHQ|",
-    "raw": "YHQ|10304|336|0",
+    "actionId": 0,
+    "cell": 336,
+    "kind": "job.harvestEnd",
+    "mapId": 10304,
   },
   {
     "jobs": [
@@ -41968,12 +41981,15 @@ exports[`job/replay.jsonl > matches snapshot 1`] = `
     "kind": "job.xp",
   },
   {
-    "kind": "unknown",
-    "raw": "EcK;468",
+    "kind": "job.craftResult",
+    "ok": true,
+    "templateId": 468,
   },
   {
-    "kind": "unknown",
-    "raw": "IO38|+468",
+    "actorId": 38,
+    "kind": "info.objectSign",
+    "success": true,
+    "templateId": 468,
   },
   {
     "guid": 557368,
@@ -42045,12 +42061,15 @@ exports[`job/replay.jsonl > matches snapshot 1`] = `
     "kind": "job.xp",
   },
   {
-    "kind": "unknown",
-    "raw": "EcK;468",
+    "kind": "job.craftResult",
+    "ok": true,
+    "templateId": 468,
   },
   {
-    "kind": "unknown",
-    "raw": "IO38|+468",
+    "actorId": 38,
+    "kind": "info.objectSign",
+    "success": true,
+    "templateId": 468,
   },
   {
     "done": false,

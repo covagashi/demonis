@@ -1,5 +1,6 @@
 import type { FamilyEntry } from "../entry";
-import { fail } from "../fields";
+import { fail, int } from "../fields";
+import type { JobHarvestEndPacket } from "./job";
 
 /**
  * Paquetes del modo Héroes de Demonis (prefijo `Y`, sprint 20, T3). Fuentes relativas a
@@ -31,7 +32,10 @@ export interface HeroesQuestTicketPacket {
   ticket: string;
 }
 
-export type HeroesPacket = HeroesTeamPacket | HeroesQuestTicketPacket;
+export type HeroesPacket =
+  | HeroesTeamPacket
+  | HeroesQuestTicketPacket
+  | JobHarvestEndPacket;
 
 // feature/heroes/HeroTeamProtocol.java:29
 function parseTeam(line: string): HeroesTeamPacket {
@@ -53,8 +57,21 @@ function parseTeam(line: string): HeroesTeamPacket {
 }
 
 // feature/heroes/HeroQuestSync.java:61
-function parseQuestTicket(line: string): HeroesQuestTicketPacket {
+// job/JobAction.java:299: `YHQ|<mapa>|<celda>|<idAcción>` (tres números) es el fin de una
+// recolección de Demonis, no un ticket.
+function parseQuestTicket(
+  line: string,
+): HeroesQuestTicketPacket | JobHarvestEndPacket {
   const body = line.slice(4);
+  const nums = /^(\d+)\|(\d+)\|(\d+)$/.exec(body);
+  if (nums !== null) {
+    return {
+      kind: "job.harvestEnd",
+      mapId: int(nums[1], "YHQ.map"),
+      cell: int(nums[2], "YHQ.cell"),
+      actionId: int(nums[3], "YHQ.action"),
+    };
+  }
   const sep = body.indexOf("|");
   if (sep < 0) fail("YHQ: falta el ticket");
   const characterId = body.slice(0, sep);
@@ -78,7 +95,8 @@ export const HEROES_ENTRIES: readonly FamilyEntry<HeroesPacket>[] = [
   {
     prefix: "YHQ|",
     kind: "heroes.questTicket",
-    source: "feature/heroes/HeroQuestSync.java:61",
+    also: ["job.harvestEnd"],
+    source: "feature/heroes/HeroQuestSync.java:61; job/JobAction.java:299",
     parse: parseQuestTicket,
   },
 ];

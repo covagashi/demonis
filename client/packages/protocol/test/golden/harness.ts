@@ -50,15 +50,9 @@ export function parseInLines(
  * formato. En una reincorporacion (`GJK` estado 3) Demonis manda un primer `GM` en formato de
  * pelea antes del `GJK3`, cuando la sesion aun no esta en pelea (`docs/backlog.md`, sprint 17 T7);
  * el `GM` que repite despues del `GJK3` si se parsea. Clave = ruta relativa a `fixtures/golden`.
- *
- * `job/harvest.jsonl` (sprint 24, T1): al terminar una recoleccion `JobAction.endAction`
- * (`JobAction.java:299`) manda `YHQ|<mapa>|<celda>|<idAccion>`, un aviso de la cola de la UI de
- * Demonis que comparte prefijo con el ticket de misiones de Heroes (`YHQ|<idPersonaje>|<uuid>`,
- * `HeroQuestSync.java:61`). El parser actual solo conoce el segundo: lo resuelve el T3 del sprint 24.
  */
 export const KNOWN_MALFORMED: Readonly<Record<string, readonly RegExp[]>> = {
   "fight/rejoin.jsonl": [/^"GM\|\+\d+;.*GM\.accessories\[12\]\[0\]/],
-  "job/harvest.jsonl": [/^"YHQ\|\d+\|\d+\|\d+": YHQ: ticket invalido/],
 };
 
 /** Descripcion de cada linea `in` que dio `malformed` (vacio = todo bien). */

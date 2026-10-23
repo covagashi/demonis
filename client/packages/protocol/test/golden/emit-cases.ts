@@ -252,6 +252,24 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "Wv",
   },
   {
+    name: "out.job.craftRepeat",
+    match: /^EMR(\d+)$/,
+    build: (m) => out.job.craftRepeat(Number(g(m, 1))),
+    sample: "EMR5",
+  },
+  {
+    name: "out.job.stopRepeat",
+    match: /^EMr$/,
+    build: () => out.job.stopRepeat(),
+    sample: "EMr",
+  },
+  {
+    name: "out.job.replay",
+    match: /^EL$/,
+    build: () => out.job.replay(),
+    sample: "EL",
+  },
+  {
     name: "out.job.options",
     match: /^JO(\d+)\|(\d+)\|(\d+)$/,
     build: (m) =>
