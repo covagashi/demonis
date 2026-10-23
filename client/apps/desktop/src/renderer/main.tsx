@@ -31,6 +31,7 @@ import { InventoryPanels } from "./panels/InventoryPanels";
 import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
 import { TradeHost } from "./panels/TradeHost";
+import { ZaapHost } from "./panels/ZaapHost";
 import { PartyHost } from "./party/PartyHost";
 import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
 import { loadItemPrices } from "./session/itemPrices";
@@ -161,6 +162,7 @@ async function start(): Promise<void> {
           <FriendsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <GuildHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <ZaapHost lang={lang} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }

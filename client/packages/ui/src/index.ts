@@ -228,6 +228,8 @@ export type { StorageWindowProps } from "./panels/storage";
 export { StorageWindow } from "./panels/storage";
 export type { TradePanelProps } from "./panels/trade";
 export { TradePanel } from "./panels/trade";
+export type { ZaapWindowProps } from "./panels/zaap";
+export { ZaapWindow } from "./panels/zaap";
 export {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,

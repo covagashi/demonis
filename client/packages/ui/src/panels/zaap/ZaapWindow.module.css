@@ -1,0 +1,148 @@
+/* Maqueta v13 (lista de destinos de los menús): madera, pergamino y naranja. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+.error {
+  flex: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+  background: var(--c-danger-bg);
+  border: var(--bw-2) solid var(--c-danger);
+  border-radius: var(--radius-m);
+}
+
+.search {
+  flex: none;
+  height: calc(28 * var(--u));
+  padding: 0 var(--space-2);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: calc(7 * var(--u));
+  background: var(--c-field);
+  font: inherit;
+  font-size: var(--fs-s);
+  color: var(--c-text);
+}
+
+.search:disabled {
+  opacity: 0.5;
+}
+
+.note {
+  flex: none;
+  margin: 0;
+  font-size: var(--fs-s);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.listBox {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.listBox > * {
+  flex: 1;
+}
+
+.listBox[data-locked] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.row {
+  display: flex;
+  flex: 1;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  min-width: 0;
+}
+
+.row[data-disabled] .name {
+  opacity: 0.55;
+}
+
+.nameText {
+  overflow: hidden;
+  font-weight: var(--fw-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coords {
+  flex: none;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.house {
+  flex: none;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  align-self: center;
+  fill: var(--c-accent);
+}
+
+.cost,
+.here {
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-1);
+  align-items: center;
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.here {
+  font-size: var(--fs-xs);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.cost[data-short] {
+  color: var(--c-danger);
+}
+
+.kamasIcon {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  color: var(--c-accent);
+}
+
+.foot {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background: var(--c-wood-800);
+  border-radius: var(--radius-m);
+}
+
+.kamas {
+  flex: 1;
+  font-size: var(--fs-s);
+  color: var(--c-parch-100);
+}
+
+.kamas b {
+  font-variant-numeric: tabular-nums;
+}

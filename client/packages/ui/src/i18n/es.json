@@ -1080,5 +1080,18 @@
   "menu.player.addFriend": "Añadir a amigos",
   "menu.player.addEnemy": "Añadir a enemigos",
   "menu.player.guildInvite": "Invitar al gremio",
-  "menu.player.exchange": "Intercambiar"
+  "menu.player.exchange": "Intercambiar",
+  "panels.zaap.title": "Zaap",
+  "panels.zaap.titleZaapi": "Zaapi",
+  "panels.zaap.search": "Buscar destino",
+  "panels.zaap.list": "Destinos",
+  "panels.zaap.empty": "No conoces ningún otro zaap en esta zona",
+  "panels.zaap.noMatch": "Ningún destino coincide",
+  "panels.zaap.here": "Aquí",
+  "panels.zaap.saved": "Posición guardada",
+  "panels.zaap.kamas": "Tus kamas:",
+  "panels.zaap.traveling": "Viajando…",
+  "panels.zaap.noKamas": "No tienes kamas suficientes",
+  "panels.zaap.travel": "Viajar",
+  "panels.zaap.close": "Cerrar"
 }
