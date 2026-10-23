@@ -24,6 +24,7 @@ import { hydrateFightSettings } from "./hud/fightSettings";
 import { countSends } from "./net/countingTransport";
 import { createElectronTransport } from "./net/electronTransport";
 import { CharacterPanels } from "./panels/CharacterPanels";
+import { CraftHost } from "./panels/CraftHost";
 import { DialogHost } from "./panels/DialogHost";
 import { FriendsHost } from "./panels/FriendsHost";
 import { GuildHost } from "./panels/GuildHost";
@@ -171,6 +172,7 @@ async function start(): Promise<void> {
           <ZaapHost lang={lang} />
           <MountHost lang={lang} />
           <ParkHost lang={lang} />
+          <CraftHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }

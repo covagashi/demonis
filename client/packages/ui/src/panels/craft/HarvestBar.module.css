@@ -1,0 +1,44 @@
+/* Capa sobre el mundo: sin eventos de puntero, para no tapar los clics del mapa. */
+.root {
+  position: absolute;
+  z-index: var(--z-hud);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  font-family: var(--font-ui);
+}
+
+.bar {
+  position: absolute;
+  left: calc(-32 * var(--u));
+  top: 0;
+  width: calc(64 * var(--u));
+  height: calc(6 * var(--u));
+  overflow: hidden;
+  background: var(--c-wood-950-80);
+  border: var(--bw-1) solid var(--c-wood-950);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-raised);
+  box-sizing: border-box;
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+}
+
+.gain {
+  position: absolute;
+  left: 0;
+  top: calc(-14 * var(--u));
+  white-space: nowrap;
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  color: var(--c-accent-glow);
+  text-shadow:
+    0 var(--bw-1) 0 var(--c-wood-950),
+    var(--bw-1) 0 0 var(--c-wood-950),
+    calc(-1 * var(--u)) 0 0 var(--c-wood-950),
+    0 calc(-1 * var(--u)) 0 var(--c-wood-950);
+}
