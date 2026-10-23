@@ -128,3 +128,16 @@ pnpm exec tsx tools/bot/scripts/export-map-fixtures.ts 10000 --dump ../Demonis/0
 pnpm exec tsx tools/bot/scripts/path-parity.ts fixtures/golden/move
 # exact=<n> sameLength=<m> mismatches=<k>   (salida 0 ok, 1 discrepancias, 3 faltan muestras)
 ```
+
+## Capturas de Héroes II (sprint 20)
+
+```bash
+pnpm exec tsx tools/bot/scripts/record-sprint20.ts [paso ...]
+# pasos: read rate grant prepare refused world-follow sets-consumables quests commands
+#        quest-sync transfer inventory fight controlinvo   (sin argumentos, todos)
+```
+
+Tres sesiones (`dctest1` MJ, `dctest2`, `dctest3`) con `YHQE1`; graba las líneas crudas en
+`fixtures/golden/{heroes,exchange,item}/` y `fixtures/scenarios/sprint20-fight-3.jsonl`. Utilidades en
+`tools/bot/scripts/sprint20-lib.ts`. Las peleas dan XP, kamas y botín a los personajes: ver
+`sprints/reports/sprint-20-t2.md` para restaurarlos.

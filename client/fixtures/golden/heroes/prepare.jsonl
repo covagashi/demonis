@@ -1,0 +1,102 @@
+{"t":0,"dir":"out","s":"h1","ch":"game","line":"YHT|3fb205f4-a9d5-44b6-9466-0319f7727e77|read"}
+{"t":10,"dir":"in","s":"h1","ch":"game","line":"YHT|3fb205f4-a9d5-44b6-9466-0319f7727e77|{\"character\":\"38\",\"name\":\"Dcuno\",\"level\":9,\"observedAt\":1792701336756,\"hp\":90,\"hpMax\":90,\"energy\":10000,\"energyMax\":10000,\"pods\":212,\"podsMax\":10099,\"kamas\":\"2744\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[],\"chief\":null,\"master\":null,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}
+{"t":464,"dir":"out","s":"h2","ch":"game","line":"YHT|9387a4e4-b3a5-4e5c-9f86-17856c6c12c7|read"}
+{"t":474,"dir":"in","s":"h2","ch":"game","line":"YHT|9387a4e4-b3a5-4e5c-9f86-17856c6c12c7|{\"character\":\"39\",\"name\":\"Dcdos\",\"level\":2,\"observedAt\":1792701337220,\"hp\":55,\"hpMax\":55,\"energy\":10000,\"energyMax\":10000,\"pods\":59,\"podsMax\":10099,\"kamas\":\"244\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[],\"chief\":null,\"master\":null,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}
+{"t":932,"dir":"out","s":"h3","ch":"game","line":"YHT|6aef3e22-a9bf-4bf5-b766-93322f1a3e38|read"}
+{"t":948,"dir":"in","s":"h3","ch":"game","line":"YHT|6aef3e22-a9bf-4bf5-b766-93322f1a3e38|{\"character\":\"40\",\"name\":\"Dctres\",\"level\":2,\"observedAt\":1792701337691,\"hp\":55,\"hpMax\":55,\"energy\":10000,\"energyMax\":10000,\"pods\":52,\"podsMax\":10099,\"kamas\":\"232\",\"job\":null,\"map\":{\"id\":10000,\"x\":-66,\"y\":-102},\"group\":[],\"chief\":null,\"master\":null,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":400,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}
+{"t":949,"dir":"out","s":"h1","ch":"game","line":"YHT|ed425102-9aab-470f-901f-5f670a1774cb|grant|1|group|39%2C40"}
+{"t":954,"dir":"in","s":"h1","ch":"game","line":"YHT|ed425102-9aab-470f-901f-5f670a1774cb|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Plan autorizado durante 30 segundos\",\"grant\":\"41ee0269-4c5b-482e-8ead-7c5ad4e5543a\"}"}
+{"t":954,"dir":"out","s":"h2","ch":"game","line":"YHT|1ace17dc-9f78-4a93-adc1-758193bb5ce8|group|1|41ee0269-4c5b-482e-8ead-7c5ad4e5543a"}
+{"t":956,"dir":"in","s":"h1","ch":"game","line":"PCKDcuno"}
+{"t":956,"dir":"in","s":"h1","ch":"game","line":"PL38"}
+{"t":1063,"dir":"in","s":"h1","ch":"game","line":"PM+38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0|39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":1179,"dir":"in","s":"h1","ch":"game","line":"PR"}
+{"t":1180,"dir":"in","s":"h2","ch":"game","line":"PCKDcuno"}
+{"t":1180,"dir":"in","s":"h2","ch":"game","line":"PL38"}
+{"t":1184,"dir":"in","s":"h2","ch":"game","line":"PM+38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0|39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":1184,"dir":"in","s":"h2","ch":"game","line":"YHT|1ace17dc-9f78-4a93-adc1-758193bb5ce8|{\"character\":\"39\",\"status\":\"confirmed\",\"message\":\"Grupo unido\"}"}
+{"t":1186,"dir":"out","s":"h3","ch":"game","line":"YHT|acd16814-7687-4bc5-a262-bd90fabe5341|group|1|41ee0269-4c5b-482e-8ead-7c5ad4e5543a"}
+{"t":1284,"dir":"in","s":"h1","ch":"game","line":"PM+40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":1285,"dir":"in","s":"h2","ch":"game","line":"PM+40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":1518,"dir":"in","s":"h1","ch":"game","line":"PR"}
+{"t":1518,"dir":"in","s":"h3","ch":"game","line":"PCKDcuno"}
+{"t":1518,"dir":"in","s":"h3","ch":"game","line":"PL38"}
+{"t":1518,"dir":"in","s":"h3","ch":"game","line":"PM+38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0|39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0|40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":1518,"dir":"in","s":"h3","ch":"game","line":"YHT|acd16814-7687-4bc5-a262-bd90fabe5341|{\"character\":\"40\",\"status\":\"confirmed\",\"message\":\"Grupo unido\"}"}
+{"t":1823,"dir":"out","s":"h1","ch":"game","line":"YHT|2acd552a-49ff-424f-bf5d-42f5f163d7c1|grant|2|travel|39%2C40"}
+{"t":1827,"dir":"in","s":"h1","ch":"game","line":"YHT|2acd552a-49ff-424f-bf5d-42f5f163d7c1|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Plan autorizado durante 30 segundos\",\"grant\":\"89c86f68-a556-4b2c-b257-0a549e0baa1d\"}"}
+{"t":1827,"dir":"out","s":"h2","ch":"game","line":"YHT|43555f62-ec81-4cde-baa3-24240c39fab6|travel|2|89c86f68-a556-4b2c-b257-0a549e0baa1d"}
+{"t":1833,"dir":"in","s":"h2","ch":"game","line":"YHT|43555f62-ec81-4cde-baa3-24240c39fab6|{\"character\":\"39\",\"status\":\"already\",\"message\":\"Déjà sur la carte du maître\"}"}
+{"t":1833,"dir":"out","s":"h3","ch":"game","line":"YHT|374bab42-f25d-413c-86cc-e1aa81a53fea|travel|2|89c86f68-a556-4b2c-b257-0a549e0baa1d"}
+{"t":1851,"dir":"in","s":"h1","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":1852,"dir":"in","s":"h2","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":1854,"dir":"in","s":"h3","ch":"game","line":"GA;2;40;"}
+{"t":1854,"dir":"in","s":"h3","ch":"game","line":"GM|-40"}
+{"t":1854,"dir":"in","s":"h3","ch":"game","line":"GDM|10298|0802221745|7F7930253262516B317E52262F75726C3D5C7577475D545F51695123513134615A6C7F7B7260396F4E6C38762A23793779513D55656E60595A217D36713B287355223474516F35357054687832617A424E393F6C58264B767A4B6B59712868605F7D24393A2532624820407A7D585223774F5F472C253262412F36606467295F2D3B435F497D31214F4F6452655E5A3D6D702D6C6648"}
+{"t":1854,"dir":"out","s":"h3","ch":"game","line":"GD"}
+{"t":1855,"dir":"out","s":"h3","ch":"game","line":"GI"}
+{"t":1855,"dir":"in","s":"h3","ch":"game","line":"YHT|374bab42-f25d-413c-86cc-e1aa81a53fea|{\"character\":\"40\",\"status\":\"confirmed\",\"message\":\"Carte du maître rejointe (sans coût)\"}"}
+{"t":1856,"dir":"in","s":"h3","ch":"game","line":"GDM|10298|0802221745||15|17|433|0|0|1|777|HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae7HaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGae5OaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaaeaaa7yHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaa5_HhGaeaaaX7HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae7MaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaae5iHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaae5oa7AHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaae5iHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGae5oaaaHhGae5maaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaX7HhaaeaaaaaHhaaeaaaaaHhGae5UiaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaa7DHhaaeaaaaaHhGae5oaaaHhGaeaaaaaHhaaeaae5jHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeJga7DHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhqaeaaa_4HhGaeaaaaaHhGaeaaaaaHhGae5maaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaX5HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaae5jHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeHlaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaa6IHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae5qaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaa5THhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaa|1"}
+{"t":1899,"dir":"in","s":"h1","ch":"game","line":"EW+38|"}
+{"t":1899,"dir":"in","s":"h1","ch":"game","line":"EW+39|"}
+{"t":1899,"dir":"in","s":"h1","ch":"game","line":"EW+40|"}
+{"t":1899,"dir":"in","s":"h2","ch":"game","line":"EW+38|"}
+{"t":1899,"dir":"in","s":"h2","ch":"game","line":"EW+39|"}
+{"t":1899,"dir":"in","s":"h2","ch":"game","line":"EW+40|"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"GM|+314;1;0;38;Dcuno;8;80^100;0;0,0,0,47;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"GM|+314;1;0;39;Dcdos;8;80^100;0;0,0,0,41;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"YAM|"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"GM|+364;1;0;-1;875;-4;9059^100;0;860000;3792b9;fed880;0,0,0,0,0;-1;0"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"GDF"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"GDK"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"fC0"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"EW+38|"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"EW+39|"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"EW+40|"}
+{"t":1900,"dir":"in","s":"h3","ch":"game","line":"GDD777"}
+{"t":2157,"dir":"out","s":"h1","ch":"game","line":"YHT|c83d000d-35d6-481d-809f-467471e0da50|grant|3|unfollow|39%2C40"}
+{"t":2159,"dir":"in","s":"h1","ch":"game","line":"YHT|c83d000d-35d6-481d-809f-467471e0da50|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Plan autorizado durante 30 segundos\",\"grant\":\"6b4f276b-f1bd-4b8d-87d5-39e5965dfae6\"}"}
+{"t":2159,"dir":"out","s":"h2","ch":"game","line":"YHT|ab65da20-53e6-48a1-8275-44db9fb8cdd9|unfollow|3|6b4f276b-f1bd-4b8d-87d5-39e5965dfae6"}
+{"t":2160,"dir":"in","s":"h2","ch":"game","line":"YHT|ab65da20-53e6-48a1-8275-44db9fb8cdd9|{\"character\":\"39\",\"status\":\"already\",\"message\":\"Suivi actuel compatible\"}"}
+{"t":2161,"dir":"out","s":"h3","ch":"game","line":"YHT|0f88c008-96cd-4ce1-85d7-a9e6ba2ed39f|unfollow|3|6b4f276b-f1bd-4b8d-87d5-39e5965dfae6"}
+{"t":2162,"dir":"in","s":"h3","ch":"game","line":"YHT|0f88c008-96cd-4ce1-85d7-a9e6ba2ed39f|{\"character\":\"40\",\"status\":\"already\",\"message\":\"Suivi actuel compatible\"}"}
+{"t":2464,"dir":"out","s":"h1","ch":"game","line":"YHT|b0705b8e-d236-4a8e-aae2-f002d98d5ecd|grant|4|follow|39%2C40"}
+{"t":2465,"dir":"in","s":"h1","ch":"game","line":"YHT|b0705b8e-d236-4a8e-aae2-f002d98d5ecd|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Plan autorizado durante 30 segundos\",\"grant\":\"840edd12-e5e2-4582-aebe-e9a73781a666\"}"}
+{"t":2466,"dir":"out","s":"h2","ch":"game","line":"YHT|a9d6fcb7-b376-4ce3-9837-ec71256e3e11|follow|4|840edd12-e5e2-4582-aebe-e9a73781a666"}
+{"t":2468,"dir":"in","s":"h2","ch":"game","line":"YHT|a9d6fcb7-b376-4ce3-9837-ec71256e3e11|{\"character\":\"39\",\"status\":\"confirmed\",\"message\":\"Seguimiento y entrada en combate activados hacia Dcuno\"}"}
+{"t":2468,"dir":"out","s":"h3","ch":"game","line":"YHT|0e12b83b-96e7-4397-90db-5094b93380be|follow|4|840edd12-e5e2-4582-aebe-e9a73781a666"}
+{"t":2470,"dir":"in","s":"h3","ch":"game","line":"YHT|0e12b83b-96e7-4397-90db-5094b93380be|{\"character\":\"40\",\"status\":\"confirmed\",\"message\":\"Seguimiento y entrada en combate activados hacia Dcuno\"}"}
+{"t":2772,"dir":"out","s":"h1","ch":"game","line":"YHT|29db576b-c2b7-40d3-b720-fa362fd8206f|grant|5|loot-on|39%2C40"}
+{"t":2775,"dir":"in","s":"h1","ch":"game","line":"YHT|29db576b-c2b7-40d3-b720-fa362fd8206f|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Plan autorizado durante 30 segundos\",\"grant\":\"0a31ba56-50e4-4687-a7ee-3ad052c90c81\"}"}
+{"t":2775,"dir":"out","s":"h2","ch":"game","line":"YHT|9763751b-60c9-464a-8943-2b0ed9a6cf13|loot-on|5|0a31ba56-50e4-4687-a7ee-3ad052c90c81"}
+{"t":2776,"dir":"in","s":"h2","ch":"game","line":"YHT|9763751b-60c9-464a-8943-2b0ed9a6cf13|{\"character\":\"39\",\"status\":\"confirmed\",\"message\":\"Botín intercambiable hacia el maestro\"}"}
+{"t":2776,"dir":"out","s":"h3","ch":"game","line":"YHT|4ed0de02-2027-4b67-80ca-74c02d9505bd|loot-on|5|0a31ba56-50e4-4687-a7ee-3ad052c90c81"}
+{"t":2779,"dir":"in","s":"h3","ch":"game","line":"YHT|4ed0de02-2027-4b67-80ca-74c02d9505bd|{\"character\":\"40\",\"status\":\"confirmed\",\"message\":\"Botín intercambiable hacia el maestro\"}"}
+{"t":3082,"dir":"out","s":"h1","ch":"game","line":"YHT|8eb4667d-b7e8-4d1a-bf95-2db7470eb6e3|grant|6|follow|39%2C40"}
+{"t":3087,"dir":"in","s":"h1","ch":"game","line":"YHT|8eb4667d-b7e8-4d1a-bf95-2db7470eb6e3|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Plan autorizado durante 30 segundos\",\"grant\":\"b7861a2c-6c0c-4aeb-a3ae-a5670d088d35\"}"}
+{"t":3089,"dir":"out","s":"h2","ch":"game","line":"YHT|6b12ad9f-52f0-4477-954b-05398b05295a|follow|6|b7861a2c-6c0c-4aeb-a3ae-a5670d088d35"}
+{"t":3091,"dir":"in","s":"h2","ch":"game","line":"YHT|6b12ad9f-52f0-4477-954b-05398b05295a|{\"character\":\"39\",\"status\":\"already\",\"message\":\"Seguimiento ya activo\"}"}
+{"t":3092,"dir":"out","s":"h3","ch":"game","line":"YHT|1690da3c-10bd-41de-95c9-8bf84e7c1fac|follow|6|b7861a2c-6c0c-4aeb-a3ae-a5670d088d35"}
+{"t":3095,"dir":"in","s":"h3","ch":"game","line":"YHT|1690da3c-10bd-41de-95c9-8bf84e7c1fac|{\"character\":\"40\",\"status\":\"already\",\"message\":\"Seguimiento ya activo\"}"}
+{"t":3397,"dir":"out","s":"h1","ch":"game","line":"YHT|a165ca2e-532e-46f3-a97c-6e3721c975c0|grant|7|loot-off|39%2C40"}
+{"t":3403,"dir":"in","s":"h1","ch":"game","line":"YHT|a165ca2e-532e-46f3-a97c-6e3721c975c0|{\"character\":\"38\",\"status\":\"confirmed\",\"message\":\"Plan autorizado durante 30 segundos\",\"grant\":\"358f078f-66e9-4c76-a960-046705e0dde9\"}"}
+{"t":3404,"dir":"out","s":"h2","ch":"game","line":"YHT|9eaa1b1a-6af9-49b4-a3be-ba009671703a|loot-off|7|358f078f-66e9-4c76-a960-046705e0dde9"}
+{"t":3411,"dir":"in","s":"h2","ch":"game","line":"YHT|9eaa1b1a-6af9-49b4-a3be-ba009671703a|{\"character\":\"39\",\"status\":\"confirmed\",\"message\":\"Botín conservado por este personaje\"}"}
+{"t":3411,"dir":"out","s":"h3","ch":"game","line":"YHT|0a378a80-0a59-4e85-acf4-14019484490e|loot-off|7|358f078f-66e9-4c76-a960-046705e0dde9"}
+{"t":3416,"dir":"in","s":"h3","ch":"game","line":"YHT|0a378a80-0a59-4e85-acf4-14019484490e|{\"character\":\"40\",\"status\":\"confirmed\",\"message\":\"Botín conservado por este personaje\"}"}
+{"t":4171,"dir":"out","s":"h1","ch":"game","line":"YHT|ff396022-bbc1-4f66-8572-f12a0851bb70|read"}
+{"t":4266,"dir":"in","s":"h3","ch":"game","line":"PM~38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0"}
+{"t":4267,"dir":"in","s":"h2","ch":"game","line":"PM~38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0"}
+{"t":4288,"dir":"in","s":"h1","ch":"game","line":"PM~38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0"}
+{"t":4288,"dir":"in","s":"h1","ch":"game","line":"YHT|ff396022-bbc1-4f66-8572-f12a0851bb70|{\"character\":\"38\",\"name\":\"Dcuno\",\"level\":9,\"observedAt\":1792701340927,\"hp\":90,\"hpMax\":90,\"energy\":10000,\"energyMax\":10000,\"pods\":212,\"podsMax\":10099,\"kamas\":\"2744\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[38,39,40],\"chief\":38,\"master\":38,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}
+{"t":4743,"dir":"out","s":"h2","ch":"game","line":"YHT|fb63f2c8-6f14-41a3-80b8-6ad77f54dd51|read"}
+{"t":4869,"dir":"in","s":"h3","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":4871,"dir":"in","s":"h1","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":4875,"dir":"in","s":"h2","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":4875,"dir":"in","s":"h2","ch":"game","line":"YHT|fb63f2c8-6f14-41a3-80b8-6ad77f54dd51|{\"character\":\"39\",\"name\":\"Dcdos\",\"level\":2,\"observedAt\":1792701341509,\"hp\":55,\"hpMax\":55,\"energy\":10000,\"energyMax\":10000,\"pods\":59,\"podsMax\":10099,\"kamas\":\"244\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[38,39,40],\"chief\":38,\"master\":38,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}
+{"t":5328,"dir":"out","s":"h3","ch":"game","line":"YHT|7ca8930b-d024-43f4-9ca9-f184383d0738|read"}
+{"t":5404,"dir":"in","s":"h1","ch":"game","line":"PM~40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":5404,"dir":"in","s":"h2","ch":"game","line":"PM~40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":5436,"dir":"in","s":"h3","ch":"game","line":"PM~40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":5437,"dir":"in","s":"h3","ch":"game","line":"YHT|7ca8930b-d024-43f4-9ca9-f184383d0738|{\"character\":\"40\",\"name\":\"Dctres\",\"level\":2,\"observedAt\":1792701342085,\"hp\":55,\"hpMax\":55,\"energy\":10000,\"energyMax\":10000,\"pods\":52,\"podsMax\":10099,\"kamas\":\"232\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[38,39,40],\"chief\":38,\"master\":38,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}

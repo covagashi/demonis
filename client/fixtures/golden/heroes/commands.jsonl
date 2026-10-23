@@ -1,0 +1,100 @@
+{"t":0,"dir":"out","s":"h1","ch":"game","line":"BM*|.tp|"}
+{"t":1,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Error)</b> Comando no utilizable sin grupo</font>"}
+{"t":1,"dir":"in","s":"h1","ch":"game","line":"BN"}
+{"t":1207,"dir":"out","s":"h1","ch":"game","line":"BM*|.maitre|"}
+{"t":1207,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Error)</b> Comando no utilizable sin grupo</font>"}
+{"t":1208,"dir":"in","s":"h1","ch":"game","line":"BN"}
+{"t":2410,"dir":"out","s":"h1","ch":"game","line":"BM*|.groupe|"}
+{"t":2413,"dir":"in","s":"h2","ch":"game","line":"PCKDcuno"}
+{"t":2413,"dir":"in","s":"h2","ch":"game","line":"PL38"}
+{"t":2633,"dir":"in","s":"h2","ch":"game","line":"PM+38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0|39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":2633,"dir":"in","s":"h3","ch":"game","line":"PCKDcuno"}
+{"t":2633,"dir":"in","s":"h3","ch":"game","line":"PL38"}
+{"t":2673,"dir":"in","s":"h2","ch":"game","line":"PM+40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":2770,"dir":"in","s":"h3","ch":"game","line":"PM+38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0|39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0|40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":2770,"dir":"in","s":"h1","ch":"game","line":"PCKDcuno"}
+{"t":2770,"dir":"in","s":"h1","ch":"game","line":"PL38"}
+{"t":2770,"dir":"in","s":"h1","ch":"game","line":"PM+38;Dcuno;80;-1;-1;-1;,,,,;90,90;9;8;100;0|39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":2770,"dir":"in","s":"h1","ch":"game","line":"PR"}
+{"t":2770,"dir":"in","s":"h1","ch":"game","line":"PM+40;Dctres;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":2771,"dir":"in","s":"h1","ch":"game","line":"PR"}
+{"t":2771,"dir":"in","s":"h1","ch":"game","line":"BN"}
+{"t":3614,"dir":"out","s":"h1","ch":"game","line":"BM*|.groupe|"}
+{"t":3615,"dir":"in","s":"h1","ch":"game","line":"PIEaDcdos"}
+{"t":3615,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Warning)</b> Dcdos no puede unirse a ti porque ya está en tu grupo</font>"}
+{"t":3615,"dir":"in","s":"h1","ch":"game","line":"PIEaDctres"}
+{"t":3615,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Warning)</b> Dctres no puede unirse a ti porque ya está en tu grupo</font>"}
+{"t":3615,"dir":"in","s":"h1","ch":"game","line":"BN"}
+{"t":4820,"dir":"out","s":"h1","ch":"game","line":"BM*|.tp|"}
+{"t":4822,"dir":"in","s":"h3","ch":"game","line":"GA;2;40;"}
+{"t":4824,"dir":"in","s":"h3","ch":"game","line":"GM|-40"}
+{"t":4824,"dir":"in","s":"h3","ch":"game","line":"GDM|10298|0802221745|7F7930253262516B317E52262F75726C3D5C7577475D545F51695123513134615A6C7F7B7260396F4E6C38762A23793779513D55656E60595A217D36713B287355223474516F35357054687832617A424E393F6C58264B767A4B6B59712868605F7D24393A2532624820407A7D585223774F5F472C253262412F36606467295F2D3B435F497D31214F4F6452655E5A3D6D702D6C6648"}
+{"t":4824,"dir":"out","s":"h3","ch":"game","line":"GD"}
+{"t":4824,"dir":"out","s":"h3","ch":"game","line":"GI"}
+{"t":4827,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Dcdos : Déjà sur la carte du maître</font>"}
+{"t":4827,"dir":"in","s":"h2","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":4827,"dir":"in","s":"h1","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":4827,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Dctres : Carte du maître rejointe (sans coût)</font>"}
+{"t":4827,"dir":"in","s":"h1","ch":"game","line":"BN"}
+{"t":4832,"dir":"in","s":"h1","ch":"game","line":"EW+38|"}
+{"t":4832,"dir":"in","s":"h2","ch":"game","line":"EW+38|"}
+{"t":4834,"dir":"in","s":"h1","ch":"game","line":"EW+39|"}
+{"t":4834,"dir":"in","s":"h2","ch":"game","line":"EW+39|"}
+{"t":4835,"dir":"in","s":"h1","ch":"game","line":"EW+40|"}
+{"t":4835,"dir":"in","s":"h2","ch":"game","line":"EW+40|"}
+{"t":4836,"dir":"in","s":"h3","ch":"game","line":"GDM|10298|0802221745||15|17|433|0|0|1|777|HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae7HaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGae5OaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaaeaaa7yHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaa5_HhGaeaaaX7HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae7MaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaae5iHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaae5oa7AHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaae5iHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGae5oaaaHhGae5maaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaX7HhaaeaaaaaHhaaeaaaaaHhGae5UiaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaa7DHhaaeaaaaaHhGae5oaaaHhGaeaaaaaHhaaeaae5jHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeJga7DHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhqaeaaa_4HhGaeaaaaaHhGaeaaaaaHhGae5maaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaX5HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaae5jHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeHlaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaa6IHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae5qaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaa5THhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaa|1"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"GM|+314;1;0;38;Dcuno;8;80^100;0;0,0,0,47;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"GM|+314;1;0;39;Dcdos;8;80^100;0;0,0,0,41;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"YAM|"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"GM|+364;1;0;-1;875;-4;9059^100;0;860000;3792b9;fed880;0,0,0,0,0;-1;0"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"GDF"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"GDK"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"fC0"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"EW+38|"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"EW+39|"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"EW+40|"}
+{"t":4878,"dir":"in","s":"h3","ch":"game","line":"GDD777"}
+{"t":6021,"dir":"out","s":"h1","ch":"game","line":"BM*|.maitre|"}
+{"t":6023,"dir":"in","s":"h2","ch":"game","line":"GM|-39"}
+{"t":6024,"dir":"in","s":"h3","ch":"game","line":"GM|-39"}
+{"t":6025,"dir":"in","s":"h3","ch":"game","line":"GM|+314;1;0;39;Dcdos;8;80^100;0;0,0,0,41;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6025,"dir":"in","s":"h3","ch":"game","line":"GM|+314;1;0;39;Dcdos;8;80^100;0;0,0,0,41;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6025,"dir":"in","s":"h2","ch":"game","line":"GM|+314;1;0;39;Dcdos;8;80^100;0;0,0,0,41;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6026,"dir":"in","s":"h2","ch":"game","line":"cs<font color='#B9121B'><b>(Information) Dcuno </b> ahora es tu maestro !</font>"}
+{"t":6026,"dir":"in","s":"h3","ch":"game","line":"GM|-40"}
+{"t":6026,"dir":"in","s":"h2","ch":"game","line":"GM|-40"}
+{"t":6026,"dir":"in","s":"h2","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6026,"dir":"in","s":"h2","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6026,"dir":"in","s":"h3","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6027,"dir":"in","s":"h3","ch":"game","line":"cs<font color='#B9121B'><b>(Information) Dcuno </b> ahora es tu maestro !</font>"}
+{"t":6027,"dir":"in","s":"h1","ch":"game","line":"GM|-39"}
+{"t":6027,"dir":"in","s":"h1","ch":"game","line":"GM|+314;1;0;39;Dcdos;8;80^100;0;0,0,0,41;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6027,"dir":"in","s":"h1","ch":"game","line":"GM|+314;1;0;39;Dcdos;8;80^100;0;0,0,0,41;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6027,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Information) Dcdos </b> te seguirá & entrará en tus combates !</font>"}
+{"t":6027,"dir":"in","s":"h1","ch":"game","line":"GM|-40"}
+{"t":6027,"dir":"in","s":"h1","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6027,"dir":"in","s":"h1","ch":"game","line":"GM|+314;1;0;40;Dctres;8;80^100;0;0,0,0,42;-1;-1;-1;,,,,;0;;;;;0;;0;"}
+{"t":6027,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Information) Dctres </b> te seguirá & entrará en tus combates !</font>"}
+{"t":6027,"dir":"in","s":"h1","ch":"game","line":"BN"}
+{"t":7227,"dir":"out","s":"h1","ch":"game","line":"BM*|.maitre|"}
+{"t":7228,"dir":"in","s":"h2","ch":"game","line":"cs<font color='#B9121B'><b>(Information) Dcuno </b> ya es tu maestro !</font>"}
+{"t":7228,"dir":"in","s":"h3","ch":"game","line":"cs<font color='#B9121B'><b>(Information) Dcuno </b> ya es tu maestro !</font>"}
+{"t":7228,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Warning) Dcdos </b> ya tiene un maestro :Dcuno</font>"}
+{"t":7228,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Information) Dcdos </b> ya es tu esclavo !</font>"}
+{"t":7228,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Warning) Dctres </b> ya tiene un maestro :Dcuno</font>"}
+{"t":7228,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Information) Dctres </b> ya es tu esclavo !</font>"}
+{"t":7228,"dir":"in","s":"h1","ch":"game","line":"BN"}
+{"t":8885,"dir":"out","s":"h2","ch":"game","line":"YHT|5dfb0648-781b-4e2c-a536-93fe9a81a93a|read"}
+{"t":8898,"dir":"in","s":"h3","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":8898,"dir":"in","s":"h1","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":8902,"dir":"in","s":"h2","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":8902,"dir":"in","s":"h2","ch":"game","line":"YHT|5dfb0648-781b-4e2c-a536-93fe9a81a93a|{\"character\":\"39\",\"name\":\"Dcdos\",\"level\":2,\"observedAt\":1792701405942,\"hp\":55,\"hpMax\":55,\"energy\":10000,\"energyMax\":10000,\"pods\":59,\"podsMax\":10099,\"kamas\":\"244\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[38,39,40],\"chief\":38,\"master\":38,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}
+{"t":8902,"dir":"out","s":"h1","ch":"game","line":"BM*|.resetmaitre|"}
+{"t":8902,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>(Información)</b> Tu lista de seguidores ha sido reiniciada, si quieres recrearla usa .maitre</font>"}
+{"t":8943,"dir":"in","s":"h1","ch":"game","line":"BN"}
+{"t":10557,"dir":"out","s":"h2","ch":"game","line":"YHT|a94d08bc-98c4-48a4-8aea-b1c17808d471|read"}
+{"t":10577,"dir":"in","s":"h3","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":10577,"dir":"in","s":"h1","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":10578,"dir":"in","s":"h2","ch":"game","line":"PM~39;Dcdos;80;-1;-1;-1;,,,,;55,55;2;1;100;0"}
+{"t":10578,"dir":"in","s":"h2","ch":"game","line":"YHT|a94d08bc-98c4-48a4-8aea-b1c17808d471|{\"character\":\"39\",\"name\":\"Dcdos\",\"level\":2,\"observedAt\":1792701407613,\"hp\":55,\"hpMax\":55,\"energy\":10000,\"energyMax\":10000,\"pods\":59,\"podsMax\":10099,\"kamas\":\"244\",\"job\":null,\"map\":{\"id\":10298,\"x\":-1,\"y\":2},\"group\":[38,39,40],\"chief\":38,\"master\":null,\"worldManaged\":false,\"worldFollowing\":true,\"cell\":314,\"worldBusy\":null,\"fight\":null,\"pa\":null,\"pm\":null}"}

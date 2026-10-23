@@ -25,3 +25,16 @@ Generado por `oracle-proxy index`. Origen de cada captura: T5 del sprint 01.
 | `hud/items.jsonl` | `OrA` `OrM` `OrR` |
 | `hud/sit.jsonl` | `BN` `GA` `ILS` `eU` `eUK` |
 | `hud/spells.jsonl` | `SL` `SM` `SR` |
+| `exchange/hero-transfer.jsonl` | `As` `EA` `ECK` `EK` `EMKO` `EMO` `ER` `ERK` `EVa` `EmKO` `OAKO` `OR` `Ow` `ZPR` `cs` |
+| `heroes/commands.jsonl` | `BM` `BN` `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `PCKDcuno` `PIEaDcdos` `PIEaDctres` `PL` `PM` `PR` `YAM` `YHT` `cs` `fC` |
+| `heroes/controlinvo.jsonl` | `AB` `AI` `Aa` `As` `FC` `GA` `GAF` `GAS` `GDF` `GIC` `GIE` `GJK` `GM` `GPeQeReSfhfifjfLfM` `GR` `GS` `GTF` `GTL` `GTM` `GTR` `GTS` `Gd` `Gt` `ILF` `Im` `Ow` `SC` `SL` `XC` `YAC` `YAM` `ZPR` |
+| `heroes/grant-group.jsonl` | `PCKDcuno` `PL` `PM` `PR` `YHT` |
+| `heroes/prepare.jsonl` | `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `PCKDcuno` `PL` `PM` `PR` `YAM` `YHT` `fC` |
+| `heroes/quest-sync.jsonl` | `DC` `DCK` `DQ` `DR` `DV` `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `Im` `YAM` `YHQ` `YHT` `cs` `fC` |
+| `heroes/quests.jsonl` | `YHT` |
+| `heroes/read-rate.jsonl` | `YHT` |
+| `heroes/read.jsonl` | `AB` `AI` `Aa` `As` `EW` `FC` `GA` `GC` `GCK` `GD` `GDD` `GDF` `GDK` `GDM` `GE` `GI` `GIC` `GIE` `GJK` `GM` `GPaObscjc` `GR` `GS` `GTF` `GTL` `GTM` `GTR` `GTS` `Gd` `GdOK` `Gp` `ILF` `OAKO` `OQ` `Ow` `SC` `SL` `YAC` `YAM` `YHT` `ZPR` `fC` |
+| `heroes/refused.jsonl` | `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `PCKDcuno` `PL` `PM` `PR` `YAM` `YHT` `fC` |
+| `heroes/sets-consumables.jsonl` | `YHT` |
+| `heroes/world-follow.jsonl` | `YHT` |
+| `item/inventory-basic.jsonl` | `#` `1.43.7e|es` `AH` `AL` `ALK` `AQDELETE` `AR` `AS` `ASK` `AT` `ATK` `AV` `AX` `AYK` `Ac` `AdDctest` `Af` `Ages` `AlK` `As` `Ax` `AxK` `EW` `FO` `GC` `GCK` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `HCpzkdffoleksasikrezxprhsvicvrucuj` `HG` `ILS` `Im` `JO` `JS` `JX` `OAKO` `OM` `OQ` `OR` `OT` `Oa` `Od` `Ow` `Rx` `SL` `YAM` `YRC` `YSS` `ZHA` `ZPR` `ZS` `al` `cC` `cs` `dctest` `eL` `fC` |
