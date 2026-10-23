@@ -24,6 +24,14 @@ import {
   setChannelIntent,
   whisperIntent,
 } from "./chat";
+import {
+  addIngredientIntent,
+  craftIntent,
+  craftRepeatIntent,
+  removeIngredientIntent,
+  replayLastCraftIntent,
+  stopRepeatIntent,
+} from "./craft";
 import { answerIntent, leaveDialogIntent, talkToIntent } from "./dialog";
 import {
   acceptTradeIntent,
@@ -145,6 +153,7 @@ export type {
   AddEnemyIntent,
   AddFriendByAccountIntent,
   AddFriendIntent,
+  AddIngredientIntent,
   AdminCommandIntent,
   AllFollowIntent,
   AnswerIntent,
@@ -159,6 +168,9 @@ export type {
   CloseHouseDialogIntent,
   ClosePrivateChatIntent,
   CloseZaapIntent,
+  CraftIntent,
+  CraftNowIntent,
+  CraftRepeatIntent,
   CreateCharacterIntent,
   CreateGuildIntent,
   DeleteCharacterIntent,
@@ -221,8 +233,10 @@ export type {
   RefusePartyIntent,
   RemoveEnemyIntent,
   RemoveFriendIntent,
+  RemoveIngredientIntent,
   RemoveItemShortcutIntent,
   RemoveSpellShortcutIntent,
+  ReplayLastCraftIntent,
   RequestGuildInfoIntent,
   RequestMapIntent,
   RequestRandomNameIntent,
@@ -238,6 +252,7 @@ export type {
   SetJobOptionsIntent,
   SetMemberProfileIntent,
   ShowTriggersIntent,
+  StopRepeatIntent,
   StoreItemIntent,
   StoreKamasIntent,
   SubmitCodeIntent,
@@ -265,6 +280,12 @@ export type {
  * llevar una intención y cuáles quedan deshabilitadas hasta que otro sprint la añada.
  */
 const INTENT_REGISTRY: Record<Intent["type"], true> = {
+  addIngredient: true,
+  removeIngredient: true,
+  craft: true,
+  craftRepeat: true,
+  stopRepeat: true,
+  replayLastCraft: true,
   useZaap: true,
   useZaapi: true,
   closeZaap: true,
@@ -447,6 +468,18 @@ export function handleIntent(
       return allFollowIntent(state, intent, now);
     case "locateParty":
       return locatePartyIntent(state, intent, now);
+    case "addIngredient":
+      return addIngredientIntent(state, intent, now);
+    case "removeIngredient":
+      return removeIngredientIntent(state, intent, now);
+    case "craft":
+      return craftIntent(state, intent, now);
+    case "craftRepeat":
+      return craftRepeatIntent(state, intent, now);
+    case "stopRepeat":
+      return stopRepeatIntent(state, intent, now);
+    case "replayLastCraft":
+      return replayLastCraftIntent(state, intent, now);
     case "useZaap":
       return useZaapIntent(state, intent, now);
     case "useZaapi":

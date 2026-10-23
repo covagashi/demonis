@@ -67,11 +67,67 @@ export interface JobLevelPacket {
   level: number;
 }
 
+/**
+ * `Ec` (sprint 24 T3): resultado de `EK` en el taller. `EcK;<plantilla>` hecho, `EcEI` receta no
+ * válida, `EcEF` fallo (inalcanzable salvo en el reforjado, `job/JobAction.java:433`).
+ */
+export type JobCraftResultPacket = {
+  kind: "job.craftResult";
+} & (
+  | { ok: true; templateId: number }
+  | { ok: false; reason: "invalid" | "failed" }
+);
+
+/**
+ * Serie de `EMR<n>` (sprint 24 T1): `EA0` al empezar; `Ea1` al acabar, `Ea2` si la interrumpe
+ * `EMr` y `Ea4` si se rompe por otra causa (`job/JobCraft.java:47-63`).
+ */
+export type JobCraftRepeatPacket = {
+  kind: "job.craftRepeat";
+} & (
+  | { event: "start" }
+  | { event: "end"; result: "done" | "interrupted" | "broken" }
+);
+
+/** `IQ<idJugador>|<cantidad>`: cantidad recolectada (`common/SocketManager.java:1768-1772`). */
+export interface InfoQuantityPacket {
+  kind: "info.quantity";
+  actorId: number;
+  quantity: number;
+}
+
+/**
+ * `IO<idJugador>|+<plantilla>` éxito, `IO<id>|-` receta no válida, `IO<id>|-<plantilla>` fallo
+ * (`common/SocketManager.java:1947-1952`).
+ */
+export interface InfoObjectSignPacket {
+  kind: "info.objectSign";
+  actorId: number;
+  success: boolean;
+  templateId: number | null;
+}
+
+/**
+ * `YHQ|<mapa>|<celda>|<idAcción>`: fin de la recolección (`job/JobAction.java:299`). Comparte
+ * prefijo con `heroes.questTicket`; `packets/heroes.ts` lo reparte por la forma.
+ */
+export interface JobHarvestEndPacket {
+  kind: "job.harvestEnd";
+  mapId: number;
+  cell: number;
+  actionId: number;
+}
+
 export type JobPacket =
   | JobSkillsPacket
   | JobXpPacket
   | JobOptionsPacket
-  | JobLevelPacket;
+  | JobLevelPacket
+  | JobCraftResultPacket
+  | JobCraftRepeatPacket
+  | InfoQuantityPacket
+  | InfoObjectSignPacket
+  | JobHarvestEndPacket;
 
 function parseSkill(text: string): JobSkill {
   const f = text.split("~");
@@ -150,7 +206,69 @@ function parseLevel(line: string): JobLevelPacket {
   };
 }
 
-/** Entradas de la familia (`JS`, `JX`, `JO`, `JN`). */
+// job/JobAction.java:337-747 (`EcK;<plantilla>`, `EcEI`, `EcEF`)
+function parseCraftResult(line: string): JobCraftResultPacket {
+  const body = rest(line, "Ec");
+  if (body === "EI") {
+    return { kind: "job.craftResult", ok: false, reason: "invalid" };
+  }
+  if (body === "EF") {
+    return { kind: "job.craftResult", ok: false, reason: "failed" };
+  }
+  if (!body.startsWith("K;")) fail(`Ec: respuesta desconocida ${body}`);
+  return {
+    kind: "job.craftResult",
+    ok: true,
+    templateId: int(body.slice(2), "Ec.templateId"),
+  };
+}
+
+// job/JobCraft.java:47-63
+function parseCraftStart(line: string): JobCraftRepeatPacket {
+  if (rest(line, "EA") !== "0") fail("EA: se esperaba EA0");
+  return { kind: "job.craftRepeat", event: "start" };
+}
+
+// job/JobCraft.java:47-63
+function parseCraftEnd(line: string): JobCraftRepeatPacket {
+  const code = rest(line, "Ea");
+  const result =
+    code === "1"
+      ? "done"
+      : code === "2"
+        ? "interrupted"
+        : code === "4"
+          ? "broken"
+          : fail(`Ea: codigo desconocido ${code}`);
+  return { kind: "job.craftRepeat", event: "end", result };
+}
+
+// common/SocketManager.java:1768-1772
+function parseQuantity(line: string): InfoQuantityPacket {
+  const [id, qty] = splitExact(rest(line, "IQ"), "|", 2, "IQ");
+  return {
+    kind: "info.quantity",
+    actorId: int(id, "IQ.actor"),
+    quantity: int(qty, "IQ.quantity"),
+  };
+}
+
+// common/SocketManager.java:1947-1952
+function parseObjectSign(line: string): InfoObjectSignPacket {
+  const [id, sign] = splitExact(rest(line, "IO"), "|", 2, "IO");
+  if (sign.length < 1 || (sign[0] !== "+" && sign[0] !== "-")) {
+    fail(`IO: signo invalido ${JSON.stringify(sign)}`);
+  }
+  const template = sign.slice(1);
+  return {
+    kind: "info.objectSign",
+    actorId: int(id, "IO.actor"),
+    success: sign[0] === "+",
+    templateId: template === "" ? null : int(template, "IO.templateId"),
+  };
+}
+
+/** Entradas de la familia (`JS`, `JX`, `JO`, `JN`, `Ec`, `EA`, `Ea`, `IQ`, `IO`). */
 export const JOB_ENTRIES: readonly FamilyEntry<JobPacket>[] = [
   {
     prefix: "JS",
@@ -175,5 +293,35 @@ export const JOB_ENTRIES: readonly FamilyEntry<JobPacket>[] = [
     kind: "job.level",
     source: "common/SocketManager.java:1774-1778",
     parse: parseLevel,
+  },
+  {
+    prefix: "Ec",
+    kind: "job.craftResult",
+    source: "job/JobAction.java:337-747",
+    parse: parseCraftResult,
+  },
+  {
+    prefix: "EA",
+    kind: "job.craftRepeat",
+    source: "job/JobCraft.java:51",
+    parse: parseCraftStart,
+  },
+  {
+    prefix: "Ea",
+    kind: "job.craftRepeat",
+    source: "job/JobCraft.java:47,63",
+    parse: parseCraftEnd,
+  },
+  {
+    prefix: "IQ",
+    kind: "info.quantity",
+    source: "common/SocketManager.java:1768-1772; job/JobAction.java:282",
+    parse: parseQuantity,
+  },
+  {
+    prefix: "IO",
+    kind: "info.objectSign",
+    source: "common/SocketManager.java:1947-1952",
+    parse: parseObjectSign,
   },
 ];

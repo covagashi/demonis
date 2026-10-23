@@ -63,6 +63,13 @@ export {
   type TimerHandle,
 } from "./clock";
 export {
+  type CraftIngredient,
+  craftableCount,
+  matchRecipe,
+  type Recipe,
+  recipesForSkill,
+} from "./craft/recipes";
+export {
   CLASS_IDS,
   characterLook,
   classGfx,
@@ -279,17 +286,22 @@ export {
   type WorldFollowOptions,
   type WorldFollowSnapshot,
 } from "./heroes/index";
+export { CRAFT_REPEAT_MAX } from "./intents/craft";
 export type {
   AcceptGuildInviteIntent,
   AddEnemyByAccountIntent,
   AddEnemyIntent,
   AddFriendByAccountIntent,
   AddFriendIntent,
+  AddIngredientIntent,
   BuyHouseIntent,
   CloseCodeIntent,
   CloseGuildCreateIntent,
   CloseHouseDialogIntent,
   CloseZaapIntent,
+  CraftIntent,
+  CraftNowIntent,
+  CraftRepeatIntent,
   CreateGuildIntent,
   EditGuildAnnounceIntent,
   EditGuildNoteIntent,
@@ -304,10 +316,13 @@ export type {
   RefuseGuildInviteIntent,
   RemoveEnemyIntent,
   RemoveFriendIntent,
+  RemoveIngredientIntent,
+  ReplayLastCraftIntent,
   RequestGuildInfoIntent,
   SellHouseIntent,
   SetFriendNotifyIntent,
   SetMemberProfileIntent,
+  StopRepeatIntent,
   SubmitCodeIntent,
 } from "./intents/index";
 export {
@@ -479,6 +494,12 @@ export {
   selectSpellBook,
   selectSpellDetail,
 } from "./selectors/character";
+export {
+  type CraftRecipeRow,
+  type CraftSlotView,
+  type CraftView,
+  selectCraftView,
+} from "./selectors/craft";
 export { type DialogView, selectDialogView } from "./selectors/dialog";
 export {
   selectEnemyCells,
@@ -614,6 +635,12 @@ export {
   type PlayerTarget,
   selectPlayerActions,
 } from "./social/playerActions";
+export type {
+  CraftResult,
+  CraftResultItem,
+  CraftState,
+  HarvestState,
+} from "./state/craft";
 export {
   type DuelState,
   FIGHT_CAST_CLOSE_MS,

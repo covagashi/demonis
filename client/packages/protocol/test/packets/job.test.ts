@@ -84,3 +84,74 @@ describe("job packets", () => {
     expect(out.job.options(1, 5, 3)).toBe("JO1|5|3");
   });
 });
+
+describe("craft and harvest packets (sprint 24 T3)", () => {
+  it("parses Ec results", () => {
+    expect(parse("EcK;468")).toEqual({
+      kind: "job.craftResult",
+      ok: true,
+      templateId: 468,
+    });
+    expect(parse("EcEI")).toEqual({
+      kind: "job.craftResult",
+      ok: false,
+      reason: "invalid",
+    });
+    expect(parse("EcEF")).toEqual({
+      kind: "job.craftResult",
+      ok: false,
+      reason: "failed",
+    });
+    expect(parse("EcX").kind).toBe("malformed");
+  });
+
+  it("parses EA and Ea series markers", () => {
+    expect(parse("EA0")).toEqual({ kind: "job.craftRepeat", event: "start" });
+    expect(parse("Ea1")).toEqual({
+      kind: "job.craftRepeat",
+      event: "end",
+      result: "done",
+    });
+    expect(parse("Ea2")).toMatchObject({ result: "interrupted" });
+    expect(parse("Ea4")).toMatchObject({ result: "broken" });
+    expect(parse("Ea9").kind).toBe("malformed");
+  });
+
+  it("parses IQ and IO", () => {
+    expect(parse("IQ38|2")).toEqual({
+      kind: "info.quantity",
+      actorId: 38,
+      quantity: 2,
+    });
+    expect(parse("IO38|+468")).toEqual({
+      kind: "info.objectSign",
+      actorId: 38,
+      success: true,
+      templateId: 468,
+    });
+    expect(parse("IO38|-")).toEqual({
+      kind: "info.objectSign",
+      actorId: 38,
+      success: false,
+      templateId: null,
+    });
+  });
+
+  it("tells the harvest YHQ from the hero quest ticket", () => {
+    expect(parse("YHQ|10304|336|0")).toEqual({
+      kind: "job.harvestEnd",
+      mapId: 10304,
+      cell: 336,
+      actionId: 0,
+    });
+    expect(parse("YHQ|38|0123abcd-0123-4567-89ab-0123456789ab").kind).toBe(
+      "heroes.questTicket",
+    );
+  });
+
+  it("emits craft repeat, stop and replay", () => {
+    expect(out.job.craftRepeat(5)).toBe("EMR5");
+    expect(out.job.stopRepeat()).toBe("EMr");
+    expect(out.job.replay()).toBe("EL");
+  });
+});
