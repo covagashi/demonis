@@ -458,3 +458,8 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - `gIF`, `gIH`, `gITM`, `gITp`, `gITP` con datos y `gJEo`, `gCEae` están parseados por el Java sin captura (ver informe de T1); contrastar si el usuario autoriza insertar datos por SQL.
 - Tras `gP` o `gJK` la lista `members` queda obsoleta (el servidor no manda `gIM-`); la UI de T9 debe pedir `gIM` otra vez.
 - Emisores `out.guild.boost`/`boostSpell`/`placeCollector` existen sin intención: añadirlos cuando T9 muestre capital o recaudadores.
+
+## Sprint 23: T6
+
+- `selectPlayerActions` (game-core, `social/playerActions.ts`) aún no está conectado al menú contextual del renderer (`buildActorMenu`/`useActorMenu`): ese menú no recibe `SessionState` y añadir amigo, enemigo e invitar al gremio cambia sus entradas (maquetación). Conectarlo en una pasada de UI: pasar el estado a `ActorMenuContext` o sustituir `playerMenu` por las acciones del selector.
+- `parseChatLinks` queda sin consumidor: `ChatLog` pinta `[x,y]` con `splitMessage`; los nombres de jugador clicables esperan a T10/T11 (la UI debe pasar los nombres conocidos: grupo, amigos, gremio y actores del mapa).
