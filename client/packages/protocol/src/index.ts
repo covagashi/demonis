@@ -331,6 +331,16 @@ export {
   type StatsLevelUpPacket,
   type StatsPacket,
 } from "./packets/stats";
+export type {
+  ZaapClosePacket,
+  ZaapEntry,
+  ZaapErrorPacket,
+  ZaapiClosePacket,
+  ZaapiEntry,
+  ZaapiListPacket,
+  ZaapListPacket,
+  ZaapPacket,
+} from "./packets/zaap";
 export {
   createPacketParser,
   type MalformedPacket,

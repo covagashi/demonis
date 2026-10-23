@@ -6,6 +6,7 @@
  */
 
 import type { Actor, ActorMovement } from "../actors/types";
+import { reduceZaapTimeout } from "../reducers/zaap";
 import type { OwnMoveState, SessionState } from "../state/types";
 
 export type LocalEvent =
@@ -16,7 +17,9 @@ export type LocalEvent =
   // Sprint 17 (pelea, `docs/fight.md` sección 7): lo que el programador envía o da por cerrado.
   | { type: "fight.passSent" }
   | { type: "fight.castTimeout"; openedAt: number }
-  | { type: "fight.gameCreateSent" };
+  | { type: "fight.gameCreateSent" }
+  // Sprint 24 (zaap): el `WU`/`Wu` enviado en `at` no tuvo respuesta.
+  | { type: "zaap.timeout"; at: number };
 
 function withFightPending(
   state: SessionState,
@@ -118,5 +121,7 @@ export function reduceLocal(
         : state;
     case "fight.gameCreateSent":
       return withFightPending(state, { gameCreateDue: false });
+    case "zaap.timeout":
+      return reduceZaapTimeout(state, ev.at);
   }
 }

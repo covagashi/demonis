@@ -34,6 +34,7 @@ import type {
   PendingFightState,
 } from "./fight";
 import type { HeroTeamState } from "./heroTeam";
+import type { WorldSystemsState } from "./world";
 
 export type Phase =
   | "idle"
@@ -615,5 +616,7 @@ export interface SessionState {
   exchange: ExchangeState | null;
   dialog: DialogState | null;
   demonis: DemonisState;
+  /** Sistemas del mundo (sprint 24; `state/world.ts`): zaap y, en T3 a T5, el resto. */
+  world: WorldSystemsState;
   pending: PendingState;
 }

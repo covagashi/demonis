@@ -34,6 +34,7 @@ import { type ItemOut, item } from "./item";
 import { type JobOut, job } from "./job";
 import { type LoginOut, login } from "./login";
 import { type MoveOut, move } from "./move";
+import { type ZaapOut, zaap } from "./zaap";
 
 export type { BasicOut } from "./basic";
 export type { ChatOut } from "./chat";
@@ -55,6 +56,7 @@ export type { ItemOut } from "./item";
 export type { JobOut } from "./job";
 export type { LoginOut } from "./login";
 export type { MoveOut } from "./move";
+export type { ZaapOut } from "./zaap";
 
 export interface Out {
   readonly login: LoginOut;
@@ -72,6 +74,7 @@ export interface Out {
   readonly dialog: DialogOut;
   readonly friends: FriendsOut;
   readonly guild: GuildOut;
+  readonly zaap: ZaapOut;
 }
 
 export const out: Out = Object.freeze({
@@ -90,4 +93,5 @@ export const out: Out = Object.freeze({
   dialog,
   friends,
   guild,
+  zaap,
 });

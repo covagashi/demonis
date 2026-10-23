@@ -135,6 +135,21 @@ export interface SetJobOptionsIntent {
   noResource: boolean;
   publicSlots: number;
 }
+/** `WU<mapa>`: viaja en zaap a un destino de la lista `WC` (sprint 24 T2). */
+export interface UseZaapIntent {
+  type: "useZaap";
+  mapId: number;
+}
+/** `Wu<mapa>`: viaja en zaapi a un destino de la lista `Wc` (sprint 24 T2). */
+export interface UseZaapiIntent {
+  type: "useZaapi";
+  mapId: number;
+}
+/** `WV` (zaap) o `Wv` (zaapi) según la ventana abierta (sprint 24 T2). */
+export interface CloseZaapIntent {
+  type: "closeZaap";
+}
+export type ZaapIntent = UseZaapIntent | UseZaapiIntent | CloseZaapIntent;
 /** `PI<nombre>`: invita a un jugador al grupo (sprint 16 T3). */
 export interface PartyInviteIntent {
   type: "partyInvite";
@@ -626,6 +641,7 @@ export type GuildIntent =
   | CloseGuildCreateIntent;
 
 export type Intent =
+  | ZaapIntent
   | GuildIntent
   | FriendsIntent
   | BoostStatIntent
@@ -714,6 +730,9 @@ export type IntentFailure =
   | "tooSoonAfterReady"
   | "sameMap"
   | "noDuel"
+  // Sprint 24 (zaap)
+  | "kamas"
+  | "current"
   // Sprint 21 (ficha y grimorio)
   | "noCapital"
   | "noSpellPoints"

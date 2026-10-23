@@ -95,6 +95,13 @@ import {
   reducePartyRefused,
 } from "./reducers/party";
 import { reduceFriendConnect, reduceSocial } from "./reducers/social";
+import {
+  reduceZaapClose,
+  reduceZaapError,
+  reduceZaapiList,
+  reduceZaapList,
+  reduceZaapMapChange,
+} from "./reducers/zaap";
 import type { SessionState } from "./state/types";
 
 function reducePacket(
@@ -139,7 +146,10 @@ function reducePacket(
       return reduceRestrictions(state, packet);
     case "map.data": {
       const cleared = clearEndedFight(state);
-      return clearActorsOnNewMap(cleared, reduceMapData(cleared, packet));
+      return clearActorsOnNewMap(
+        cleared,
+        reduceZaapMapChange(reduceMapData(cleared, packet)),
+      );
     }
     case "map.dataFull":
       return reduceMapDataFull(state, packet);
@@ -323,6 +333,16 @@ function reducePacket(
       return reduceDialogQuestion(state, packet);
     case "dialog.leave":
       return reduceDialogLeave(state);
+    case "zaap.list":
+      return reduceZaapList(state, packet);
+    case "zaap.zaapiList":
+      return reduceZaapiList(state, packet);
+    case "zaap.close":
+      return reduceZaapClose(state, "zaap");
+    case "zaap.zaapiClose":
+      return reduceZaapClose(state, "zaapi");
+    case "zaap.error":
+      return reduceZaapError(state);
     case "basic.noop":
       return reduceNoop(state);
     default:

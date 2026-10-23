@@ -126,6 +126,7 @@ import {
   setItemShortcutIntent,
 } from "./shortcuts";
 import type { Intent, IntentOutcome } from "./types";
+import { closeZaapIntent, useZaapIntent, useZaapiIntent } from "./zaap";
 
 export type {
   AcceptChallengeIntent,
@@ -146,6 +147,7 @@ export type {
   ChallengePlayerIntent,
   CloseGuildCreateIntent,
   ClosePrivateChatIntent,
+  CloseZaapIntent,
   CreateCharacterIntent,
   CreateGuildIntent,
   DeleteCharacterIntent,
@@ -234,9 +236,12 @@ export type {
   UpgradeSpellIntent,
   UseItemIntent,
   UseObjectIntent,
+  UseZaapIntent,
+  UseZaapiIntent,
   WeaponAttackIntent,
   WhisperIntent,
   WithdrawOfferIntent,
+  ZaapIntent,
 } from "./types";
 
 /**
@@ -245,6 +250,9 @@ export type {
  * llevar una intención y cuáles quedan deshabilitadas hasta que otro sprint la añada.
  */
 const INTENT_REGISTRY: Record<Intent["type"], true> = {
+  useZaap: true,
+  useZaapi: true,
+  closeZaap: true,
   requestGuildInfo: true,
   inviteToGuild: true,
   acceptGuildInvite: true,
@@ -418,6 +426,12 @@ export function handleIntent(
       return allFollowIntent(state, intent, now);
     case "locateParty":
       return locatePartyIntent(state, intent, now);
+    case "useZaap":
+      return useZaapIntent(state, intent, now);
+    case "useZaapi":
+      return useZaapiIntent(state, intent, now);
+    case "closeZaap":
+      return closeZaapIntent(state, intent, now);
     case "requestGuildInfo":
       return requestGuildInfoIntent(state, intent, now);
     case "inviteToGuild":

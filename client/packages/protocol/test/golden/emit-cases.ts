@@ -228,6 +228,30 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "SR21",
   },
   {
+    name: "out.zaap.use",
+    match: /^WU(-?\d+)$/,
+    build: (m) => out.zaap.use(Number(g(m, 1))),
+    sample: "WU4263",
+  },
+  {
+    name: "out.zaap.close",
+    match: /^WV$/,
+    build: () => out.zaap.close(),
+    sample: "WV",
+  },
+  {
+    name: "out.zaap.useZaapi",
+    match: /^Wu(-?\d+)$/,
+    build: (m) => out.zaap.useZaapi(Number(g(m, 1))),
+    sample: "Wu7411",
+  },
+  {
+    name: "out.zaap.closeZaapi",
+    match: /^Wv$/,
+    build: () => out.zaap.closeZaapi(),
+    sample: "Wv",
+  },
+  {
     name: "out.job.options",
     match: /^JO(\d+)\|(\d+)\|(\d+)$/,
     build: (m) =>
