@@ -113,7 +113,7 @@ describe("say intent", () => {
     const third = handleIntent(first.state, say("*", "tres"), 1500);
     expect(third.result).toEqual({ ok: true });
     // Otros canales no tienen antiflood local.
-    const other = handleIntent(first.state, say("%", "gremio"), 1001);
+    const other = handleIntent(first.state, say(":", "venta"), 1001);
     expect(other.result).toEqual({ ok: true });
   });
 
@@ -130,7 +130,13 @@ describe("say intent", () => {
   it("say: refuses disabled general channel", () => {
     const state: SessionState = {
       ...chatWorld(),
-      chat: { lines: [], channels: "%", lastSendAt: {} },
+      chat: {
+        lines: [],
+        channels: "%",
+        lastSendAt: {},
+        privates: new Map(),
+        unread: new Map(),
+      },
     };
     const out = handleIntent(state, say("*", "hola"), 0);
     expect(out.result).toEqual({ ok: false, reason: "channelOff" });

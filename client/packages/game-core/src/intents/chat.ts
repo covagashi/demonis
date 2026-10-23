@@ -10,18 +10,25 @@
 import { out } from "@dc/protocol";
 
 import { mergeChannels } from "../chat/reducer";
-import type { ChatItemRef } from "../chat/types";
+import {
+  ANTIFLOOD_MS,
+  FORBIDDEN_CHARS,
+  type OutgoingFailure,
+  validateOutgoing,
+} from "../chat/rules";
+import { findPrivateKey, markChatTabRead } from "../chat/tabs";
 import type { Effect } from "../session/autoReplies";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
-import type { IntentOutcome, SayIntent, SetChannelIntent } from "./types";
-
-/** `dofus.Constants.MAX_MESSAGE_LENGTH`. */
-export const MAX_MESSAGE_LENGTH = 200;
-/** `dofus.Constants.MAX_DATA_LENGTH`; si se pasa, `Chat.as:76-79` corta a `MAX - 1`. */
-export const MAX_DATA_LENGTH = 1000;
-/** Antiflood del servidor en `*` (`GameClient.java:2279`). */
-export const GENERAL_ANTIFLOOD_MS = 500;
+import type {
+  IntentFailure,
+  IntentOutcome,
+  ReadChatTabIntent,
+  SayIntent,
+  SetChannelIntent,
+  ToggleChannelIntent,
+  WhisperIntent,
+} from "./types";
 
 /** Canales con letra propia; cualquier otro destino de más de un carácter es un nombre. */
 const FIXED_CHANNELS = "*#$%!:?^@";
@@ -30,32 +37,72 @@ const CHANNEL_LETTERS = "*#%!pi$:?^@";
 /** Estos canales no necesitan estar en la lista del personaje (`GameClient.java:2297-2319,2403-2411`). */
 const ALWAYS_ON = "^@";
 
-// Chat.as:25 (`|`); el game trocea por `ù` (`GameHandler.java:41-48`).
-const FORBIDDEN = /[|ù]/g;
-
 function isFixedChannel(channel: string): boolean {
   return channel.length === 1 && FIXED_CHANNELS.includes(channel);
 }
 
-/** `[Nombre]` por `°n` en orden y los datos `<id>!<efectos|.>` unidos por `!` (`Chat.as:52-72`). */
-function linkItems(
-  text: string,
-  items: readonly ChatItemRef[],
-): { text: string; data: string } | null {
-  let result = text;
-  const data: string[] = [];
-  for (const item of items) {
-    if (!Number.isSafeInteger(item.templateId) || item.templateId < 0) {
-      return null;
-    }
-    const tag = `[${item.name.replace(FORBIDDEN, "")}]`;
-    const at = result.indexOf(tag);
-    if (at === -1) continue;
-    result = `${result.slice(0, at)}°${data.length}${result.slice(at + tag.length)}`;
-    const effects = item.effects ?? "";
-    data.push(`${item.templateId}!${effects === "" ? "." : effects}`);
-  }
-  return { text: result, data: data.join("!") };
+/**
+ * Pertenencia a gremio. `state.social.guild` lo añaden T3/T5 del sprint 23 y aún no existe en este
+ * árbol; hasta fusionarlo se asume que no hay gremio (ver `docs/backlog.md`).
+ */
+function hasGuild(_state: SessionState): boolean {
+  return false;
+}
+
+/** Alineación distinta de neutral (`GameClient.java:2467`, `get_align() == 0`). */
+function isAligned(state: SessionState): boolean {
+  return (state.stats?.alignment.id ?? 0) !== 0;
+}
+
+const REASONS: Readonly<Record<OutgoingFailure, IntentFailure>> = {
+  empty: "invalid",
+  forbiddenChar: "invalid",
+  badItem: "invalid",
+  tooLong: "tooLong",
+  levelTooHigh: "levelTooHigh",
+  noParty: "noParty",
+  noGuild: "noGuild",
+  noAlignment: "noAlignment",
+  tooFast: "tooFast",
+};
+
+/** Validación común de `say` y `whisper` (`chat/rules.ts`); `channel` ya es el destino final. */
+function send(
+  state: SessionState,
+  channel: string,
+  rawText: string,
+  items: SayIntent["items"],
+  now: number,
+): IntentOutcome {
+  if (state.character === null) return refuse(state, "phase");
+  // Chat.as:25 quita `|` y `ù` antes de enviar; `validateOutgoing` rechaza lo que quede.
+  const checked = validateOutgoing({
+    channel,
+    text: rawText.replace(FORBIDDEN_CHARS, ""),
+    items: items ?? [],
+    now,
+    lastSent: state.chat.lastSendAt,
+    level: state.character.level,
+    hasParty: state.party !== null,
+    hasGuild: hasGuild(state),
+    aligned: isAligned(state),
+  });
+  if (!checked.ok) return refuse(state, REASONS[checked.reason]);
+  const effects: Effect[] = [{ type: "send", line: checked.line }];
+  const timed = ANTIFLOOD_MS[channel] !== undefined;
+  return {
+    result: { ok: true },
+    state: timed
+      ? {
+          ...state,
+          chat: {
+            ...state.chat,
+            lastSendAt: { ...state.chat.lastSendAt, [channel]: now },
+          },
+        }
+      : state,
+    effects,
+  };
 }
 
 export function sayIntent(
@@ -76,11 +123,10 @@ export function sayIntent(
   ) {
     return refuse(state, "invalid");
   }
-  const cleaned = intent.text.replace(FORBIDDEN, "");
-  if (cleaned.trim() === "") return refuse(state, "invalid");
-  const linked = linkItems(cleaned, intent.items ?? []);
-  if (linked === null) return refuse(state, "invalid");
-  if (linked.text.length > MAX_MESSAGE_LENGTH) return refuse(state, "tooLong");
+  // Chat.as:25: el texto sin `|` ni `ù` debe tener contenido.
+  if (intent.text.replace(FORBIDDEN_CHARS, "").trim() === "") {
+    return refuse(state, "invalid");
+  }
 
   if (
     wanted.length > 1 &&
@@ -101,35 +147,47 @@ export function sayIntent(
   ) {
     return refuse(state, "channelOff");
   }
-  const last = state.chat.lastSendAt["*"];
-  if (
-    channel === "*" &&
-    last !== undefined &&
-    now - last < GENERAL_ANTIFLOOD_MS
-  ) {
-    return refuse(state, "tooFast");
-  }
+  const sent = send(state, channel, intent.text, intent.items, now);
+  // Un susurro por `say` (destino de más de una letra) también abre la conversación.
+  return sent.result.ok && channel.length > 1
+    ? { ...sent, state: openPrivate(sent.state, channel) }
+    : sent;
+}
 
-  const data =
-    linked.data.length > MAX_DATA_LENGTH
-      ? linked.data.slice(0, MAX_DATA_LENGTH - 1)
-      : linked.data;
-  const effects: Effect[] = [
-    { type: "send", line: out.chat.say(channel, linked.text, data) },
-  ];
+/** Abre (vacía) la conversación privada con `name` si aún no existe. */
+function openPrivate(state: SessionState, name: string): SessionState {
+  if (findPrivateKey(state.chat.privates, name) !== undefined) return state;
+  const privates = new Map(state.chat.privates);
+  privates.set(name, []);
+  return { ...state, chat: { ...state.chat, privates } };
+}
+
+/** `BM<nombre>|<texto>|`; abre la conversación privada en el estado (`Chat.as:9-88`). */
+export function whisperIntent(
+  state: SessionState,
+  intent: WhisperIntent,
+  now: number,
+): IntentOutcome {
+  if (typeof intent.name !== "string" || typeof intent.text !== "string") {
+    return refuse(state, "invalid");
+  }
+  return sayIntent(
+    state,
+    { type: "say", channel: intent.name.trim(), text: intent.text },
+    now,
+  );
+}
+
+/** Intención local, sin envío: marca una pestaña como leída. */
+export function readChatTabIntent(
+  state: SessionState,
+  intent: ReadChatTabIntent,
+  _now: number,
+): IntentOutcome {
   return {
     result: { ok: true },
-    state:
-      channel === "*"
-        ? {
-            ...state,
-            chat: {
-              ...state.chat,
-              lastSendAt: { ...state.chat.lastSendAt, "*": now },
-            },
-          }
-        : state,
-    effects,
+    state: { ...state, chat: markChatTabRead(state.chat, intent.tab) },
+    effects: [],
   };
 }
 
@@ -139,7 +197,7 @@ export function sayIntent(
  */
 export function setChannelIntent(
   state: SessionState,
-  intent: SetChannelIntent,
+  intent: SetChannelIntent | ToggleChannelIntent,
   _now: number,
 ): IntentOutcome {
   if (state.phase !== "world" || state.character === null) {

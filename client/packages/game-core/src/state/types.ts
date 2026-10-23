@@ -333,12 +333,22 @@ export interface PartyState {
 }
 /** Chat; forma del sprint 16. */
 export interface ChatState {
-  /** Máximo 500; las más antiguas se descartan (`chat/reducer.ts`). */
+  /** Máximo 1000 (sprint 23); las más antiguas se descartan (`chat/reducer.ts`). */
   lines: readonly ChatLine[];
   /** Letras de canal activas (`cC`). */
   channels: string;
-  /** Último envío por canal, en ms del reloj de la sesión (antiflood local de `*`). */
+  /**
+   * Último envío por canal, en ms del reloj de la sesión (antiflood local, `chat/rules.ts`).
+   * Es el `lastSent` del plan del sprint 23 (desviación de nombre).
+   */
   lastSendAt: Readonly<Record<string, number>>;
+  /**
+   * Conversaciones privadas por nombre del otro jugador (sprint 23): las líneas `F` y `T`
+   * (`ChatLine`, desviación: no hay `ChatMessage`), máximo 200 por conversación.
+   */
+  privates: ReadonlyMap<string, readonly ChatLine[]>;
+  /** Mensajes sin leer por pestaña (`chat/tabs.ts`); `markChatTabRead` la pone a cero. */
+  unread: ReadonlyMap<string, number>;
   /** Brújula del servidor (`IC<x>|<y>`); ausente tras `IC|`. Alimenta la bandera del minimapa. */
   compass?: { x: number; y: number };
 }

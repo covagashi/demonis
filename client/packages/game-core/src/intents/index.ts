@@ -17,7 +17,12 @@ import {
   downgradeSpellIntent,
   upgradeSpellIntent,
 } from "./character";
-import { sayIntent, setChannelIntent } from "./chat";
+import {
+  readChatTabIntent,
+  sayIntent,
+  setChannelIntent,
+  whisperIntent,
+} from "./chat";
 import { answerIntent, leaveDialogIntent, talkToIntent } from "./dialog";
 import {
   acceptTradeIntent,
@@ -155,6 +160,7 @@ export type {
   OpenNpcShopIntent,
   PartyInviteIntent,
   PassTurnIntent,
+  ReadChatTabIntent,
   RefuseChallengeIntent,
   RefusePartyIntent,
   RemoveItemShortcutIntent,
@@ -176,12 +182,14 @@ export type {
   TakeItemIntent,
   TalkToIntent,
   TeamCommandIntent,
+  ToggleChannelIntent,
   ToggleReadyIntent,
   UnequipItemIntent,
   UpgradeSpellIntent,
   UseItemIntent,
   UseObjectIntent,
   WeaponAttackIntent,
+  WhisperIntent,
   WithdrawOfferIntent,
 } from "./types";
 
@@ -224,6 +232,9 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   setJobOptions: true,
   say: true,
   setChannel: true,
+  toggleChannel: true,
+  whisper: true,
+  readChatTab: true,
   fightPlace: true,
   fightSwap: true,
   fightMoveControlled: true,
@@ -344,7 +355,12 @@ export function handleIntent(
     case "say":
       return sayIntent(state, intent, now);
     case "setChannel":
+    case "toggleChannel":
       return setChannelIntent(state, intent, now);
+    case "whisper":
+      return whisperIntent(state, intent, now);
+    case "readChatTab":
+      return readChatTabIntent(state, intent, now);
     case "fightPlace":
       return fightPlaceIntent(state, intent, now);
     case "fightSwap":

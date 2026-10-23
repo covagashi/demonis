@@ -149,7 +149,13 @@ describe("FightPanels", () => {
     } as never;
     const initial = world({
       lastFightResult: result,
-      chat: { lines: [link], channels: "*", lastSendAt: {} },
+      chat: {
+        lines: [link],
+        channels: "*",
+        lastSendAt: {},
+        privates: new Map(),
+        unread: new Map(),
+      },
     });
     // jsdom no maqueta: el virtualizador del chat lee el tamaño de offsetWidth/offsetHeight.
     const sizes = { offsetHeight: 240, offsetWidth: 380 };

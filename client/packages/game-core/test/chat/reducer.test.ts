@@ -59,14 +59,14 @@ describe("chat reducer", () => {
     ]);
   });
 
-  it("chat: keeps at most 500 lines, oldest dropped", () => {
+  it("chat: keeps at most 1000 lines, oldest dropped", () => {
     let s = world();
-    for (let i = 0; i < 503; i++) {
+    for (let i = 0; i < 1003; i++) {
       s = feed(reduce, s, [`cMK|1|A|m${i}|`], i);
     }
-    expect(s.chat.lines).toHaveLength(500);
+    expect(s.chat.lines).toHaveLength(1000);
     expect(s.chat.lines[0]?.parts).toEqual([{ t: "text", v: "m3" }]);
-    expect(s.chat.lines[499]?.id).toBe(502);
+    expect(s.chat.lines[999]?.id).toBe(1002);
   });
 
   it("chat: cC adds and removes channel letters", () => {
