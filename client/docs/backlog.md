@@ -458,3 +458,12 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - `gIF`, `gIH`, `gITM`, `gITp`, `gITP` con datos y `gJEo`, `gCEae` están parseados por el Java sin captura (ver informe de T1); contrastar si el usuario autoriza insertar datos por SQL.
 - Tras `gP` o `gJK` la lista `members` queda obsoleta (el servidor no manda `gIM-`); la UI de T9 debe pedir `gIM` otra vez.
 - Emisores `out.guild.boost`/`boostSpell`/`placeCollector` existen sin intención: añadirlos cuando T9 muestre capital o recaudadores.
+
+## Sprint 23: gremio (T9)
+
+- Recaudadores: sin botón «Defender» ni kamas, pods y XP (la maqueta los pinta; `gIT` solo trae estado, coordenadas y quién lo puso). Falta una intención de defensa (`gITP`/`GA`) y el nombre del recaudador (`nameId1`/`nameId2`); hasta entonces se muestra «Recaudador N».
+- Sin pestañas Casas ni Cercados (la maqueta v13 no las tiene): `gIH`/`gIF` se parsean pero la UI no los pide. Añadir si el usuario las quiere.
+- Sin invitar al gremio desde la ventana (la maqueta no tiene campo): lo cubre el menú de jugador de T6 con `inviteToGuild`. Mejoras (`gIB`, capital) y panel de creación (`gn`) sin UI.
+- Rangos y derechos: el servidor guarda los derechos por miembro (`gP`), no por rango; la pestaña edita los del miembro elegido. Cambiar el rango o el % de XP de un miembro no tiene control todavía (la intención `setMemberProfile` ya los acepta).
+- Emblema: círculo con iniciales y colores del emblema hasta que el pipeline exporte `clips/emblems/` (decisión 3 del sprint).
+- `guild.collectorEvent` (`gT`) sigue sin reducirse: el panel solo refresca recaudadores al abrir la pestaña.

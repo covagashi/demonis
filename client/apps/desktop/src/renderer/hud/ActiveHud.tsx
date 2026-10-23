@@ -290,6 +290,7 @@ export function ActiveBanner({
           "inventory",
           "jobs",
           "friends",
+          "guild",
         ],
         onOpenPanel: togglePanel,
         heroes: {
