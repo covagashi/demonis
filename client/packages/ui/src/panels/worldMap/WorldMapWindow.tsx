@@ -3,7 +3,7 @@
  * Presentacional: recibe la vista de `selectWorldMapView` y dibuja las casillas del continente en
  * un canvas 2D (`draw.ts`). Arrastrar mueve, la rueda y los botones hacen zoom entre 50 % y 250 %,
  * el doble clic pone una marca (`onMark`) y el panel lateral enseña dónde estás, lo que hay bajo el
- * ratón, las capas, «Ir a» unas coordenadas y «Centrar en mí». El doble clic no activa el
+ * ratón, las capas, «Buscar coordenadas» (solo mueve la vista; «Ir a» queda para el Autopilot) y «Centrar en mí». El doble clic no activa el
  * Autopilot (`YAP`): llega con el sprint 29 (`docs/backlog.md`).
  */
 

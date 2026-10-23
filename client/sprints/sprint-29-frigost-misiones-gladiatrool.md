@@ -324,7 +324,7 @@ BD local con `mapData`.
   6. Selectores para el mundo: `selectEdgeOverlay(state)` → `{ dir, cell }[]` (vacío en combate o
      espectador); `selectArchimonsterMarkers(state)` → ids de actor de grupos presentes en
      `actors` y en `archimonsters` (vacío en combate). El `Minimap` del 16 gana la prop
-     `onCellDoubleClick(x, y)` cableada a `autopilotTo`.
+     `onCellDoubleClick(x, y)` cableada a `autopilotTo`. En el mapa del mundo del sprint 24 (T12), añadir el bloque «Ir a» (coordenadas y botón) que llama a `autopilotTo`, y que el doble clic, además de la marca, lo ofrezca; hoy el panel solo tiene «Buscar coordenadas», que mueve la vista (decisión del usuario, 23-oct-2026).
 - **Checks nombrados:** `parses YEM french directions`, `drops YEM of another map`,
   `parses YAM negative ids and empty`, `autopilot stops on own GA001`, `autopilot stops after 15s idle`,
   `sends GKK for server initiated own move`, `edgeGo refuses missing dir`; golden `demonis/nav-*` y

@@ -73,7 +73,7 @@ describe("WorldMapWindow", () => {
     if (x === undefined || y === undefined) throw new Error("faltan campos");
     fireEvent.change(x, { target: { value: "3" } });
     fireEvent.change(y, { target: { value: "-19" } });
-    fireEvent.click(screen.getByRole("button", { name: "Ir" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ver" }));
     expect(canvas.dataset.center).toBe("3,-19");
     fireEvent.click(screen.getByRole("button", { name: "Centrar en mí" }));
     expect(canvas.dataset.center).toBe("14,-19");

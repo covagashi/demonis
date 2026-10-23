@@ -495,7 +495,7 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - Taller: `ItemSlot` no pinta la cantidad 1, que la maqueta sí muestra; el estado «Esta combinación no es una receta» es casi inalcanzable porque «Fabricar» exige receta detectada.
 - Sin captura real (implementado según el Java): `EcEF`, `Ea4`, `Ee~` (crías), errores de `Er*`/`Ef*`, compra de cercado con éxito y `Rs`, `Im183` del zaapi.
 - Biome: aviso `noDescendingSpecificity` nuevo en `CraftWindow.module.css`, de la misma clase que los ya existentes en otras hojas.
-- Mapa del mundo (T12): el doble clic solo deja la bandera del minimapa; el Autopilot (`YAP`/`YAC`, antes citado en el sprint 16) no existe aún y queda para el sprint 29 (T8, `autopilotTo`).
+- Mapa del mundo (T12): «Ir a» se reserva para el Autopilot (el bloque actual se llama «Buscar coordenadas» y solo mueve la vista, decisión del usuario del 23-oct-2026); el doble clic solo deja la bandera del minimapa; el Autopilot (`YAP`/`YAC`, antes citado en el sprint 16) no existe aún y queda para el sprint 29 (T8, `autopilotTo`).
 - Mapa del mundo (T12): la capa «Misiones en curso» va vacía porque el estado no guarda misiones hasta el sprint 29; `selectWorldMapView` ya devuelve `quests` para cuando existan.
 - Mapa del mundo (T12): las tintas de zona se reparten por tamaño, no igual que la maqueta (que seguía el orden del fichero de lang); la aprobación visual del usuario queda pendiente.
 - `useObject` manda `GA500` justo detrás de `GA001`, antes de que el personaje llegue; con el personaje lejos, el servidor a veces ignora la skill (visto en el zaapi del e2e, que por eso se coloca junto al objeto). Valorar esperar al fin del camino.
