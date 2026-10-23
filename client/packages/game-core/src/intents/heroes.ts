@@ -7,10 +7,9 @@
  */
 
 import { out } from "@dc/protocol";
-
+import { GENERAL_ANTIFLOOD_MS } from "../chat/rules";
 import { TEAM_COMMANDS } from "../heroes/types";
 import type { SessionState } from "../state/types";
-import { GENERAL_ANTIFLOOD_MS } from "./chat";
 import { refuse } from "./login";
 import type {
   HeroesEnableIntent,

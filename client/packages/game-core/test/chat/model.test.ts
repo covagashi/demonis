@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { parseChatInput } from "../../src/chat/commands";
 import { resolveInfo, splitMessage } from "../../src/chat/inline";
 import { linePrefix, selectChatLines } from "../../src/chat/model";
-import { sanitizeServerHtml } from "../../src/chat/serverHtml";
+import { sanitizeServerHtml } from "../../src/chat/sanitize";
 import type { LangData } from "../../src/lang/types";
 import { reduce } from "../../src/reduce";
 import { deepFreeze, feed, worldState } from "../helpers";

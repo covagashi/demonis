@@ -9,11 +9,14 @@ import type { ChatPacket } from "@dc/protocol";
 import { EMPTY_LANG } from "../lang/types";
 import type { ChatState, SessionState } from "../state/types";
 import { resolveInfo, splitMessage } from "./inline";
-import { sanitizeServerHtml } from "./serverHtml";
+import { sanitizeServerHtml } from "./sanitize";
+import { findPrivateKey, privateTab, tabForChannel } from "./tabs";
 import type { ChatLine, ChatLineKind } from "./types";
 
-/** Máximo de líneas guardadas; las más antiguas se descartan. */
-export const MAX_CHAT_LINES = 500;
+/** Máximo de líneas guardadas (solo memoria, sprint 23); las más antiguas se descartan. */
+export const MAX_CHAT_LINES = 1000;
+/** Máximo de líneas por conversación privada. */
+export const MAX_PRIVATE_LINES = 200;
 
 const THINK = "!THINK!";
 
@@ -83,6 +86,35 @@ function push(chat: ChatState, line: Omit<ChatLine, "id">): ChatState {
   };
 }
 
+/** Mete la última línea de `chat` en la conversación privada de `name` (crea la clave si falta). */
+function routePrivate(
+  chat: ChatState,
+  name: string,
+  incoming: boolean,
+): ChatState {
+  const line = chat.lines[chat.lines.length - 1];
+  if (line === undefined) return chat;
+  const key = findPrivateKey(chat.privates, name) ?? name;
+  const previous = chat.privates.get(key) ?? [];
+  const list = [...previous, line];
+  const privates = new Map(chat.privates);
+  privates.set(
+    key,
+    list.length > MAX_PRIVATE_LINES
+      ? list.slice(list.length - MAX_PRIVATE_LINES)
+      : list,
+  );
+  return incoming
+    ? { ...chat, privates, unread: bump(chat, privateTab(key)) }
+    : { ...chat, privates };
+}
+
+function bump(chat: ChatState, tab: string): ReadonlyMap<string, number> {
+  const unread = new Map(chat.unread);
+  unread.set(tab, (unread.get(tab) ?? 0) + 1);
+  return unread;
+}
+
 function classify(
   channel: string,
   text: string,
@@ -122,33 +154,40 @@ export function reduceChat(
   switch (packet.kind) {
     case "chat.message": {
       const c = classify(packet.channel, packet.text);
-      return {
-        ...state,
-        chat: push(state.chat, {
-          at: now,
-          channel: c.channel,
-          kind: c.kind,
-          senderId: packet.senderId,
-          senderName: packet.senderName,
-          // Texto crudo (con el marcador de emote o pensamiento) para re-trocear con el lang.
-          text: packet.text,
-          itemsData: packet.itemsData,
-          parts: splitMessage(packet.text, packet.itemsData, EMPTY_LANG),
-        }),
-      };
+      let chat = push(state.chat, {
+        at: now,
+        channel: c.channel,
+        kind: c.kind,
+        senderId: packet.senderId,
+        senderName: packet.senderName,
+        // Texto crudo (con el marcador de emote o pensamiento) para re-trocear con el lang.
+        text: packet.text,
+        itemsData: packet.itemsData,
+        parts: splitMessage(packet.text, packet.itemsData, EMPTY_LANG),
+      });
+      // `F` y `T` traen el nombre del otro jugador (`whisper.jsonl`): conversación privada.
+      if (c.kind === "whisperFrom" || c.kind === "whisperTo") {
+        chat = routePrivate(chat, packet.senderName, c.kind === "whisperFrom");
+      } else if (c.kind === "message") {
+        chat = { ...chat, unread: bump(chat, tabForChannel(c.channel)) };
+      }
+      return { ...state, chat };
     }
-    case "chat.error":
+    case "chat.error": {
       // Chat.as:199-215. Los textos son los del lang (`USER_NOT_CONNECTED`, etc.) en español.
-      return {
-        ...state,
-        chat: push(state.chat, {
-          at: now,
-          channel: "",
-          kind: "error",
-          senderName: packet.name,
-          parts: [{ t: "text", v: chatErrorText(packet.code, packet.name) }],
-        }),
-      };
+      let chat = push(state.chat, {
+        at: now,
+        channel: "",
+        kind: "error",
+        senderName: packet.name,
+        parts: [{ t: "text", v: chatErrorText(packet.code, packet.name) }],
+      });
+      // Si hay una conversación abierta con ese nombre, el aviso también va a ella.
+      if (findPrivateKey(chat.privates, packet.name) !== undefined) {
+        chat = routePrivate(chat, packet.name, false);
+      }
+      return { ...state, chat };
+    }
     case "chat.server":
       return {
         ...state,

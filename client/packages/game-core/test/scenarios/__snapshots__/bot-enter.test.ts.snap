@@ -93,6 +93,8 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "channels": "",
     "lastSendAt": {},
     "lines": [],
+    "privates": [],
+    "unread": [],
   },
   "demonis": {
     "heroTeam": {

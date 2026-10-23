@@ -124,7 +124,13 @@ describe("preparation", () => {
 describe("teamCommand", () => {
   const world = (): SessionState => ({
     ...createInitialState("h1"),
-    chat: { lines: [], channels: "*", lastSendAt: {} },
+    chat: {
+      lines: [],
+      channels: "*",
+      lastSendAt: {},
+      privates: new Map(),
+      unread: new Map(),
+    },
     phase: "world",
     character: { name: "Dc0" } as never,
   });

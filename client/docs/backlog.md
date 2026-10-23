@@ -439,3 +439,9 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - Goldens reales del `EmKO+` de 4 campos (retirada parcial vista por el otro) y del `EV` sobre una petición pendiente.
 - Tienda: foco inicial en la pestaña y alto de los botones frente a la maqueta; borrar el aviso `EBE`/`ESE` al cambiar de pestaña o cantidad.
 - Captura de intercambio: cortar el escenario por tiempo como las otras tres.
+
+## Sprint 23: chat avanzado (T4)
+
+- Conectar `hasGuild` (`packages/game-core/src/intents/chat.ts`) a `state.social.guild` tras T3/T5: hoy devuelve `false` y `say` rechaza `%` con `noGuild`.
+- Conectar `isAligned` a la alineación definitiva si T1 aporta otra fuente: hoy usa `stats.alignment.id !== 0`.
+- Intención para cerrar una conversación privada (`x` de la pestaña, T10): no existe todavía; `ChatState.privates` solo crece.

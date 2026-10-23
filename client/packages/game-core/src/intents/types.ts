@@ -157,6 +157,23 @@ export interface SetChannelIntent {
   letter: string;
   on: boolean;
 }
+/** Alias de `setChannel` con el nombre del plan del sprint 23 (misma semántica y manejador). */
+export interface ToggleChannelIntent {
+  type: "toggleChannel";
+  letter: string;
+  on: boolean;
+}
+/** Susurro `BM<nombre>|<texto>|`; abre la conversación privada en `ChatState.privates` (sprint 23). */
+export interface WhisperIntent {
+  type: "whisper";
+  name: string;
+  text: string;
+}
+/** Intención local, sin envío: marca como leída una pestaña del chat (`chat/tabs.ts`). */
+export interface ReadChatTabIntent {
+  type: "readChatTab";
+  tab: string;
+}
 
 /**
  * Intenciones de pelea (sprint 17). T1 fija los tipos; T6 las implementa en `intents/fight.ts`
@@ -474,6 +491,9 @@ export type Intent =
   | ShowTriggersIntent
   | SayIntent
   | SetChannelIntent
+  | ToggleChannelIntent
+  | WhisperIntent
+  | ReadChatTabIntent
   | HeroesEnableIntent
   | HeroTeamReadIntent
   | HeroTeamQueryIntent
@@ -506,6 +526,11 @@ export type IntentFailure =
   | "channelOff"
   | "selfWhisper"
   | "tooLong"
+  // Sprint 23 (chat avanzado; `chat/rules.ts`)
+  | "levelTooHigh"
+  | "noParty"
+  | "noGuild"
+  | "noAlignment"
   // Sprint 17 (pelea; `docs/fight.md`, T6)
   | SpellCastFailure
   | "notMyPlace"

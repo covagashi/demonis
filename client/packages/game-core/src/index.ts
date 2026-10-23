@@ -24,8 +24,25 @@ export {
 export { type ChatInputResult, parseChatInput } from "./chat/commands";
 export { resolveInfo, splitMessage } from "./chat/inline";
 export { linePrefix, selectChatLines } from "./chat/model";
-export { MAX_CHAT_LINES } from "./chat/reducer";
-export { sanitizeServerHtml } from "./chat/serverHtml";
+export { MAX_CHAT_LINES, MAX_PRIVATE_LINES } from "./chat/reducer";
+export {
+  ANTIFLOOD_MS,
+  MAX_MESSAGE_LENGTH,
+  type OutgoingContext,
+  type OutgoingFailure,
+  type OutgoingResult,
+  validateOutgoing,
+} from "./chat/rules";
+export { sanitizeServerHtml } from "./chat/sanitize";
+export {
+  type ChatTab,
+  markChatTabRead,
+  PUBLIC_TABS,
+  type PublicChatTab,
+  privateTab,
+  privateTabName,
+  tabForChannel,
+} from "./chat/tabs";
 export type {
   ChatItemRef,
   ChatLine,
@@ -300,6 +317,7 @@ export {
   type OfferItemIntent,
   type PartyInviteIntent,
   type PassTurnIntent,
+  type ReadChatTabIntent,
   type RefuseChallengeIntent,
   type RemoveItemShortcutIntent,
   type RemoveSpellShortcutIntent,
@@ -316,12 +334,14 @@ export {
   type SubmitNicknameIntent,
   type TalkToIntent,
   type TeamCommandIntent,
+  type ToggleChannelIntent,
   type ToggleReadyIntent,
   type UnequipItemIntent,
   type UpgradeSpellIntent,
   type UseItemIntent,
   type UseObjectIntent,
   type WeaponAttackIntent,
+  type WhisperIntent,
 } from "./intents/index";
 export {
   type ObjectMenu,
