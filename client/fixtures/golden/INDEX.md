@@ -7,6 +7,19 @@ Generado por `oracle-proxy index`. Origen de cada captura: T5 del sprint 01.
 | `account/create-ok.jsonl` | `AAAeren` `AAEa` `AAK` `AAaa` `AD` `ADE` `ALK` `AP` `APKAeren` `AQDELETE` |
 | `actor/change.jsonl` | `BAT` `EW` `GA` `GDD` `GDF` `GDK` `GDM` `GM` `YAM` `fC` |
 | `actor/enter.jsonl` | `BAT` `EW` `GA` `GDD` `GDF` `GDK` `GDM` `GM` `YAM` `fC` `hP` |
+| `house/buy.jsonl` | `As` `GA` `Ow` `ZPR` `hB` `hCK` `hL` `hP` `hV` |
+| `house/code.jsonl` | `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `Im` `KCK` `KK` `KKE` `KV` `YAM` `fC` `hP` `hQ` |
+| `house/map-enter.jsonl` | `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `YAM` `fC` `hL` `hP` |
+| `house/sell.jsonl` | `GA` `hCK` `hL` `hP` `hS` `hSK` `hV` |
+| `house/trunk-code.jsonl` | `ECK` `EL` `EV` `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `KCK` `KK` `KV` `YAM` `fC` |
+| `job/craft-fail.jsonl` | `ECK` `EK` `EMKO` `EMO` `EV` `EcEI` `GA` `GDF` `IO` `Ow` |
+| `job/craft-once.jsonl` | `ECK` `EK` `EMKO` `EMO` `EV` `EcK` `EmKO` `GA` `GDF` `IO` `JX` `OQ` `Ow` |
+| `job/craft-repeat.jsonl` | `As` `EA` `ECK` `EMKO` `EMO` `EMR` `EMr` `EV` `Ea` `EcK` `EmKO` `GA` `GDF` `IO` `JN` `JO` `JS` `JX` `OQ` `Ow` `ZPR` `cs` |
+| `job/harvest.jsonl` | `GA` `GDF` `GKK` `IQ` `JX` `OAKO` `Ow` `YHQ` |
+| `job/replay.jsonl` | `ECK` `EK` `EL` `EMKO` `EMO` `EV` `EcK` `EmKO` `GA` `GDF` `IO` `JX` `OQ` `Ow` |
+| `mount/equipped.jsonl` | `As` `EV` `Ee` `Erg` `GM` `Ow` `Rc` `Rd` `Re` `Rf` `RnPippoplo` `Rr` `Rx` `ZPR` |
+| `mount/park-sale.jsonl` | `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `Im` `RD` `Rb` `Rp` `Rv` `YAM` `fC` `hP` |
+| `mount/park.jsonl` | `ECK` `Ee` `Ef` `Efg` `Efp` `ErC` `Erc` `Erg` `Erp` `GA` `GM` `OAKO` `OR` `Rd` `Re` `Rp` `Rx` |
 | `move/cancel.jsonl` | `BN` `GA` `GKE` `GKK` `YAC` |
 | `move/mapchange.jsonl` | `BN` `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GKK` `GM` `YAC` `YAM` `fC` |
 | `move/walk.jsonl` | `BN` `GA` `GKK` `YAC` |
@@ -79,3 +92,6 @@ Generado por `oracle-proxy index`. Origen de cada captura: T5 del sprint 01.
 | `party/invite-8members.jsonl` | `PIDcocho` `PIEaDcocho` `PIEnNoExisteNadie` `PINoExisteNadie` |
 | `party/kick-leave.jsonl` | `IH` `PM` `PV` |
 | `party/where.jsonl` | `IH` `PW` |
+| `zaap/save-list-use.jsonl` | `As` `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `Im` `Ow` `WC` `WU` `WV` `YAM` `ZPR` `fC` |
+| `zaap/use-error.jsonl` | `GA` `WC` `WU` `WUE` `WV` |
+| `zaap/zaapi.jsonl` | `As` `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `Ow` `Rp` `Wc` `Wu` `Wv` `YAM` `ZPR` `fC` `hP` |

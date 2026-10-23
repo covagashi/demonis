@@ -237,3 +237,24 @@ condiciones. Comprobado el 23-oct-2026 con dos cuentas amigas en los dos sentido
 18; los personajes son 39 y 40): al reconectar Dctres, Dcdos no recibe `Im0143` (`fixtures/golden/friends/online-notice.jsonl`).
 El formato del aviso solo se conoce del Java (`SocketManager.java:1963-1969`): el cliente lo implementa igual, pero no se puede
 probar contra el servidor local. No se ha tocado `server/`.
+
+## Códigos de cofre de casa: no se pueden poner ni comprobar (sprint 24, T1)
+
+Capturado el 23-oct-2026 (`fixtures/golden/house/trunk-code.jsonl`, Docker de pruebas):
+
+1. **Poner código al cofre (skill 105) cambia el código de la casa.** La habilidad envía `KCK1|8` (`area/map/GameCase.java:1191-1197`,
+   `Trunk.Lock`, `Trunk.java:172`), pero la respuesta `KK1|<código>` solo va a `Trunk.lock` si el jugador tiene la
+   `ExchangeAction` `IN_TRUNK` (`GameClient.java:8496-8520`, `sendKey`, rama `'1'`). `startAction` sale al principio si hay
+   cualquier `ExchangeAction` (`GameCase.java:917-918`), así que el skill 105 siempre llega sin ella y `sendKey` cae en
+   `HouseManager.lockIt` (`HouseManager.java:185-193`), que guarda el código en la **casa**. Comprobado: tras
+   `105` + `KK1|87654321`, Dcdos ya no entraba en la casa con `12345678` (`KKE`) y sí con `87654321`.
+2. **Un no dueño no puede abrir un cofre aunque sepa el código.** `Trunk.enter` (`Trunk.java:176-190`) manda `KCK0|8` a quien no
+   es dueño ni de la guilda con derecho, pero no deja ninguna `ExchangeAction`; el siguiente `KK0|<código>` solo llega a
+   `Trunk.open` si existe `IN_TRUNK`, y a `House.open` si `getInHouse() != null`. Tras entrar por la puerta con el código,
+   `House.open` ya ha llamado a `closeCode` y `inHouse` está en `null`, de modo que el servidor ignora el código sin
+   responder (ni `KKE` ni `ECK5`). El teclado se cierra solo con `KV` del cliente. El cofre sin código tiene `key = "-"`
+   (`Trunk.java`, `setKey("-")` en `GameCase.java:1165-1180`), y los MJ (`getGroupe().getId() > 0`) y el dueño de la casa lo abren sin código.
+
+Consecuencia para el sprint 24: el teclado de cofre (`KCK0|8` / `KCK1|8` al abrir o poner código a un cofre) debe esperar
+que la respuesta no llegue (cerrar con `KV`), y el cliente no puede ofrecer «poner código al cofre» como algo que funcione:
+el mismo envío cambia el de la casa. No se ha tocado `server/`.
