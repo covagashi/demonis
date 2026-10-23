@@ -8,15 +8,19 @@
 
 import { out } from "@dc/protocol";
 
+import { TEAM_COMMANDS } from "../heroes/types";
 import type { SessionState } from "../state/types";
+import { GENERAL_ANTIFLOOD_MS } from "./chat";
 import { refuse } from "./login";
 import type {
   HeroesEnableIntent,
+  HeroQuestReplayIntent,
   HeroTeamActionIntent,
   HeroTeamQueryIntent,
   HeroTeamQuestsIntent,
   HeroTeamReadIntent,
   IntentOutcome,
+  TeamCommandIntent,
 } from "./types";
 
 /** Marca en `SessionState.demonis`; `login` crea un estado nuevo, así que dura una conexión. */
@@ -120,4 +124,52 @@ export function heroTeamActionIntent(
   return sendTeamLine(state, () =>
     out.heroes.teamAction(intent.uuid, intent.action, intent.seq, intent.args),
   );
+}
+
+/** `YHQ|<idPersonajeOrigen>|<ticket>` desde una secundaria (`GameClient.java:407-408`). */
+export function heroQuestReplayIntent(
+  state: SessionState,
+  intent: HeroQuestReplayIntent,
+  _now: number,
+): IntentOutcome {
+  return sendTeamLine(state, () =>
+    out.heroes.questReplay(intent.characterId, intent.ticket),
+  );
+}
+
+/**
+ * Respaldo por comandos (sprint 20, T10): `BM*|<comando>|` con lista blanca. El servidor solo
+ * analiza el comando si el canal `*` está activo y respeta el antiflood de 500 ms
+ * (`game/GameClient.java:2276-2290`); aquí se evita provocar ambos rechazos silenciosos.
+ */
+export function teamCommandIntent(
+  state: SessionState,
+  intent: TeamCommandIntent,
+  now: number,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (
+    typeof intent.command !== "string" ||
+    !(TEAM_COMMANDS as readonly string[]).includes(intent.command)
+  ) {
+    return refuse(state, "invalid");
+  }
+  if (!state.chat.channels.includes("*")) return refuse(state, "channelOff");
+  const last = state.chat.lastSendAt["*"];
+  if (last !== undefined && now - last < GENERAL_ANTIFLOOD_MS) {
+    return refuse(state, "tooFast");
+  }
+  return {
+    result: { ok: true },
+    state: {
+      ...state,
+      chat: {
+        ...state.chat,
+        lastSendAt: { ...state.chat.lastSendAt, "*": now },
+      },
+    },
+    effects: [{ type: "send", line: out.chat.say("*", intent.command, "") }],
+  };
 }

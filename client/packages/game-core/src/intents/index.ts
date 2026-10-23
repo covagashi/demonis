@@ -30,10 +30,12 @@ import {
 } from "./fight";
 import {
   heroesEnableIntent,
+  heroQuestReplayIntent,
   heroTeamActionIntent,
   heroTeamQueryIntent,
   heroTeamQuestsIntent,
   heroTeamReadIntent,
+  teamCommandIntent,
 } from "./heroes";
 import {
   disconnectIntent,
@@ -160,6 +162,8 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   heroTeamQuery: true,
   heroTeamQuests: true,
   heroTeamAction: true,
+  heroQuestReplay: true,
+  teamCommand: true,
 };
 
 export const AVAILABLE_INTENTS: ReadonlySet<string> = new Set(
@@ -253,6 +257,10 @@ export function handleIntent(
       return heroTeamQuestsIntent(state, intent, now);
     case "heroTeamAction":
       return heroTeamActionIntent(state, intent, now);
+    case "heroQuestReplay":
+      return heroQuestReplayIntent(state, intent, now);
+    case "teamCommand":
+      return teamCommandIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {
