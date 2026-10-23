@@ -29,6 +29,12 @@ export const HUD_LANG_FAMILIES: readonly string[] = ["maps", "spells"];
 /** Familias de los paneles del personaje (sprint 21): textos de efectos (hechizos y objetos). */
 export const CHARACTER_LANG_FAMILIES: readonly string[] = ["effects"];
 
+/** Familias del inventario (sprint 21): panoplias y estadísticas base de los objetos (`effects` va arriba). */
+export const INVENTORY_LANG_FAMILIES: readonly string[] = [
+  "itemsets",
+  "itemstats",
+];
+
 /** Familias de la pelea (sprint 18): estados (ficha del luchador) y retos (colocación). */
 export const FIGHT_LANG_FAMILIES: readonly string[] = [
   "states",

@@ -1,0 +1,764 @@
+/**
+ * Panel Inventario (sprint 21, T6). Maqueta v9 aprobada (`docs/maquetas/capturas/21-ficha-inventario.webp`,
+ * `fuente/win/ventanas.js`): muñeco con las casillas de equipo y la fila de dofus, panoplias, rejilla
+ * de la mochila con pestañas y búsqueda, barra de pods, kamas y panel de detalle del objeto.
+ *
+ * Presentacional: lee `SessionState` con los selectores de `@dc/game-core` y solo llama a
+ * `onIntent` (`equipItem`, `unequipItem`, `useItem`, `dropItem`, `destroyItem`). El estado lo fija
+ * el servidor (`OM`, `OR`, `OQ`...); si la intención se rechaza, se enseña el motivo.
+ */
+
+import {
+  allowedPositionsOf,
+  checkEquip,
+  describeItemEffects,
+  type Intent,
+  type IntentResult,
+  type ItemInstance,
+  itemLevelOf,
+  itemSuperTypeOf,
+  type LangData,
+  type SessionState,
+  selectBag,
+  selectEquipped,
+} from "@dc/game-core";
+import {
+  type DragEvent,
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
+import { Button } from "../../components/Button";
+import { type MenuEntry, useContextMenu } from "../../components/ContextMenu";
+import { Dialog } from "../../components/Dialog";
+import {
+  ITEM_DRAG_TYPE,
+  type ItemRarity,
+  ItemSlot,
+  type ItemSlotItem,
+} from "../../components/ItemSlot";
+import { NumberInput } from "../../components/NumberInput";
+import { Tooltip } from "../../components/Tooltip";
+import { Window } from "../../components/Window";
+import { formatNumber } from "../../format";
+import { type I18nKey, t } from "../../i18n";
+import styles from "./InventoryPanel.module.css";
+import {
+  itemDescription,
+  itemName,
+  itemPods,
+  itemSetOf,
+  itemTypeName,
+} from "./lookup";
+import {
+  BAG_CATEGORIES,
+  type BagCategory,
+  CONSUMABLE_SUPERTYPE,
+  EQUIPMENT_SLOTS,
+  type EquipSlotDef,
+  SUPERTYPE_OF_CATEGORY,
+} from "./slots";
+
+export interface InventoryPanelProps {
+  state: SessionState;
+  lang: LangData;
+  /** `session.do` de la sesión activa. */
+  onIntent: (intent: Intent) => IntentResult;
+  onClose: () => void;
+  /** URL del icono de una plantilla (`@dc/assets-runtime`); `null` mientras no ha cargado. */
+  iconFor?: (templateId: number) => string | null;
+  /** Muñeco del personaje (canvas aparte montado por la app); sin él, el hueco queda vacío. */
+  doll?: ReactNode;
+}
+
+const RARITY: readonly (ItemRarity | undefined)[] = [
+  undefined,
+  "rare",
+  "epic",
+  "legendary",
+];
+
+const ERROR_MS = 4000;
+const MIN_CELLS = 36;
+const COLUMNS = 6;
+
+function errorText(reason: string): string {
+  const key = `inventory.error.${reason}` as I18nKey;
+  const text = t(key);
+  return text === key ? t("inventory.error.generic") : text;
+}
+
+function lastErrorText(code: string): string {
+  if (code === "delete") return t("inventory.error.delete");
+  if (code.startsWith("equip:")) {
+    return t("inventory.error.equip", { code: code.slice(6) });
+  }
+  return t("inventory.error.generic");
+}
+
+function guidData(guid: number): string {
+  return guid.toString(16);
+}
+
+interface QuantityRequest {
+  kind: "drop" | "destroy";
+  guid: number;
+}
+
+export function InventoryPanel({
+  state,
+  lang,
+  onIntent,
+  onClose,
+  iconFor,
+  doll,
+}: InventoryPanelProps): ReactElement {
+  const menu = useContextMenu();
+  const inFight = state.fight != null;
+  const loading = state.character === null || state.phase !== "world";
+  const [category, setCategory] = useState<BagCategory>("all");
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<number | null>(null);
+  const [dragGuid, setDragGuid] = useState<number | null>(null);
+  const [overGrid, setOverGrid] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [quantity, setQuantity] = useState<QuantityRequest | null>(null);
+  const [amount, setAmount] = useState(1);
+
+  const items = state.inventory.items;
+  const equipped = useMemo(() => selectEquipped(state), [state]);
+  const bag = useMemo(() => selectBag(state, {}, lang), [state, lang]);
+  const level = state.character?.level ?? 0;
+
+  // Un error se enseña 4 s; el del servidor (`lastError`) se enseña al cambiar.
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showError = (text: string | null): void => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    setError(text);
+    if (text !== null) {
+      timer.current = setTimeout(() => setError(null), ERROR_MS);
+    }
+  };
+  const lastError = state.inventory.lastError;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `showError` solo toca estado propio
+  useEffect(() => {
+    if (lastError !== null) showError(lastErrorText(lastError));
+  }, [lastError]);
+  useEffect(
+    () => () => {
+      if (timer.current !== null) clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  // El arrastre termina siempre con `dragend`: se apagan los resaltes.
+  useEffect(() => {
+    const end = (): void => {
+      setDragGuid(null);
+      setOverGrid(false);
+    };
+    window.addEventListener("dragend", end);
+    window.addEventListener("drop", end);
+    return () => {
+      window.removeEventListener("dragend", end);
+      window.removeEventListener("drop", end);
+    };
+  }, []);
+
+  const run = (intent: Intent): boolean => {
+    const result = onIntent(intent);
+    if (result.ok) {
+      showError(null);
+      return true;
+    }
+    showError(errorText(result.reason));
+    return false;
+  };
+
+  const matches = (item: ItemInstance): boolean => {
+    if (category === "equipment") {
+      if ((allowedPositionsOf(lang, item.templateId) ?? []).length === 0) {
+        return false;
+      }
+    } else if (category !== "all") {
+      if (
+        itemSuperTypeOf(lang, item.templateId) !==
+        SUPERTYPE_OF_CATEGORY[category]
+      ) {
+        return false;
+      }
+    }
+    const needle = query.trim().toLowerCase();
+    return (
+      needle === "" ||
+      itemName(lang, item.templateId).toLowerCase().includes(needle)
+    );
+  };
+  const visible = bag.filter(matches);
+  const cells = Math.max(
+    MIN_CELLS,
+    Math.ceil(visible.length / COLUMNS) * COLUMNS,
+  );
+
+  const toSlotItem = (item: ItemInstance): ItemSlotItem => {
+    const name = itemName(lang, item.templateId);
+    const rarity = RARITY[item.rarity.tier];
+    return {
+      icon: iconFor?.(item.templateId) ?? "",
+      marker: name.slice(0, 2),
+      name,
+      quantity: item.quantity,
+      ...(rarity === undefined ? {} : { rarity }),
+    };
+  };
+
+  const equip = (item: ItemInstance): void => {
+    const allowed = allowedPositionsOf(lang, item.templateId) ?? [];
+    if (allowed.length > 0) {
+      const target = allowed.find((p) => !equipped.has(p)) ?? allowed[0];
+      if (target !== undefined) {
+        run({ type: "equipItem", guid: item.guid, position: target });
+      }
+      return;
+    }
+    if (itemSuperTypeOf(lang, item.templateId) === CONSUMABLE_SUPERTYPE) {
+      run({ type: "useItem", guid: item.guid, quantity: 1 });
+    }
+  };
+  const unequip = (item: ItemInstance): void => {
+    run({ type: "unequipItem", guid: item.guid });
+  };
+
+  const dropOnSlot = (position: number, data: string): void => {
+    const guid = Number.parseInt(data, 16);
+    if (!items.has(guid)) return;
+    run({ type: "equipItem", guid, position });
+  };
+  const dropOnGrid = (event: DragEvent<HTMLElement>): void => {
+    event.preventDefault();
+    setOverGrid(false);
+    const data = event.dataTransfer.getData(ITEM_DRAG_TYPE);
+    const item = items.get(Number.parseInt(data, 16));
+    if (item !== undefined && item.position >= 0) unequip(item);
+  };
+
+  const validTarget = (def: EquipSlotDef): boolean => {
+    if (dragGuid === null) return false;
+    const item = items.get(dragGuid);
+    return (
+      item !== undefined &&
+      item.position !== def.position &&
+      checkEquip(lang, item.templateId, def.position, level).ok
+    );
+  };
+
+  const openMenu = (
+    event: { clientX: number; clientY: number; preventDefault(): void },
+    item: ItemInstance,
+  ): void => {
+    event.preventDefault();
+    setSelected(item.guid);
+    const allowed = allowedPositionsOf(lang, item.templateId) ?? [];
+    const entries: MenuEntry[] = [];
+    if (itemSuperTypeOf(lang, item.templateId) === CONSUMABLE_SUPERTYPE) {
+      entries.push({
+        id: "use",
+        label: t("inventory.action.use"),
+        onSelect: () => run({ type: "useItem", guid: item.guid, quantity: 1 }),
+      });
+    }
+    if (allowed.length > 0) {
+      entries.push(
+        item.position >= 0
+          ? {
+              id: "unequip",
+              label: t("inventory.action.unequip"),
+              disabled: inFight,
+              reason: t("inventory.fight"),
+              onSelect: () => unequip(item),
+            }
+          : {
+              id: "equip",
+              label: t("inventory.action.equip"),
+              disabled: inFight,
+              reason: t("inventory.fight"),
+              onSelect: () => equip(item),
+            },
+      );
+    }
+    entries.push(
+      {
+        id: "drop",
+        label: t("inventory.action.drop"),
+        disabled: inFight,
+        reason: t("inventory.fight"),
+        onSelect: () => askQuantity("drop", item),
+      },
+      {
+        id: "destroy",
+        label: t("inventory.action.destroy"),
+        disabled: inFight,
+        reason: t("inventory.fight"),
+        onSelect: () => askQuantity("destroy", item),
+      },
+    );
+    menu.openAt(
+      event.clientX,
+      event.clientY,
+      entries,
+      itemName(lang, item.templateId),
+    );
+  };
+
+  const askQuantity = (kind: QuantityRequest["kind"], item: ItemInstance) => {
+    setAmount(1);
+    setQuantity({ kind, guid: item.guid });
+  };
+  const quantityItem = quantity === null ? undefined : items.get(quantity.guid);
+  const confirmQuantity = (): void => {
+    if (quantity !== null && quantityItem !== undefined) {
+      run({
+        type: quantity.kind === "drop" ? "dropItem" : "destroyItem",
+        guid: quantity.guid,
+        quantity: amount,
+      });
+    }
+    setQuantity(null);
+  };
+
+  const selectedItem = selected === null ? undefined : items.get(selected);
+
+  const cellFor = (
+    item: ItemInstance,
+    dragOk: boolean,
+    size?: "m",
+  ): ReactElement => (
+    <ItemSlot
+      item={toSlotItem(item)}
+      selected={selected === item.guid}
+      {...(size === undefined ? {} : { size })}
+      {...(dragOk && !inFight ? { dragData: guidData(item.guid) } : {})}
+      onDragStart={() => setDragGuid(item.guid)}
+      onClick={() => setSelected(item.guid)}
+      onDoubleClick={() => (item.position >= 0 ? unequip(item) : equip(item))}
+      onContextMenu={(event) => openMenu(event, item)}
+    />
+  );
+
+  // Panoplias de las piezas equipadas: nombre y piezas llevadas sobre el total.
+  const sets = useMemo(() => {
+    const found = new Map<
+      number,
+      { name: string; count: number; total: number }
+    >();
+    for (const item of equipped.values()) {
+      const set = itemSetOf(lang, item.templateId);
+      if (set === null) continue;
+      const entry = found.get(set.id) ?? {
+        name: set.name,
+        count: 0,
+        total: set.templates.length,
+      };
+      entry.count++;
+      found.set(set.id, entry);
+    }
+    return [...found.values()];
+  }, [equipped, lang]);
+
+  return (
+    <Window
+      id="inventory"
+      title={t("inventory.title")}
+      shortcut="I"
+      width={884}
+      height={540}
+      initialPosition={{ x: 388, y: 40 }}
+      onClose={onClose}
+      initialFocus='[role="tab"][aria-selected="true"]'
+    >
+      <div className={styles.root} data-fight={inFight || undefined}>
+        <div className={styles.doll} data-doll>
+          <span className={styles.shadow} aria-hidden="true" />
+          <div className={styles.dollCanvas}>{doll}</div>
+          {EQUIPMENT_SLOTS.map((def) => {
+            const item = equipped.get(def.position);
+            const label = t(def.label);
+            return (
+              <div
+                key={def.position}
+                className={styles.equip}
+                data-dofus={def.dofus || undefined}
+                data-valid={validTarget(def) || undefined}
+                data-slot={def.position}
+                style={{
+                  left: `calc(${def.x} * var(--u))`,
+                  top: `calc(${def.y} * var(--u))`,
+                }}
+              >
+                {item === undefined ? (
+                  <>
+                    <ItemSlot
+                      ariaLabel={t("inventory.slot.empty", { slot: label })}
+                      onDrop={(data) => dropOnSlot(def.position, data)}
+                    />
+                    <span className={styles.slotLabel} aria-hidden="true">
+                      {label}
+                    </span>
+                  </>
+                ) : (
+                  <Tooltip content={<ItemTip item={item} lang={lang} />}>
+                    <span className={styles.tipTarget}>
+                      <ItemSlot
+                        item={toSlotItem(item)}
+                        selected={selected === item.guid}
+                        {...(inFight ? {} : { dragData: guidData(item.guid) })}
+                        onDragStart={() => setDragGuid(item.guid)}
+                        onClick={() => setSelected(item.guid)}
+                        onDoubleClick={() => unequip(item)}
+                        onContextMenu={(event) => openMenu(event, item)}
+                        onDrop={(data) => dropOnSlot(def.position, data)}
+                      />
+                    </span>
+                  </Tooltip>
+                )}
+              </div>
+            );
+          })}
+          <div className={styles.sets}>
+            {sets.length === 0 ? (
+              <span className={styles.muted}>{t("inventory.sets")}</span>
+            ) : (
+              sets.map((set) => (
+                <div key={set.name}>
+                  <b>{set.name}</b>{" "}
+                  {t("inventory.setCount", {
+                    count: set.count,
+                    total: set.total,
+                  })}
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+
+        <div className={styles.mid}>
+          <div
+            className={styles.tabs}
+            role="tablist"
+            aria-label={t("inventory.tabs")}
+          >
+            {BAG_CATEGORIES.map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                className={styles.tab}
+                aria-selected={category === id}
+                onClick={() => setCategory(id)}
+              >
+                {t(`inventory.tab.${id}` as I18nKey)}
+              </button>
+            ))}
+          </div>
+          <input
+            type="search"
+            className={styles.search}
+            placeholder={t("inventory.search")}
+            aria-label={t("inventory.search")}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          {(error !== null || inFight) && (
+            <div
+              className={styles.band}
+              role={error === null ? "status" : "alert"}
+              data-tone={error === null ? "info" : "error"}
+            >
+              {error ?? t("inventory.fight")}
+            </div>
+          )}
+          {/* biome-ignore lint/a11y/useSemanticElements: la rejilla recibe soltados y no es un conjunto de campos */}
+          <div
+            className={styles.grid}
+            data-over={overGrid || undefined}
+            data-valid={
+              dragGuid !== null && (items.get(dragGuid)?.position ?? -1) >= 0
+                ? true
+                : undefined
+            }
+            role="group"
+            aria-label={t("inventory.title")}
+            data-testid="inventory-grid"
+            aria-busy={loading || undefined}
+            onDragOver={(event) => {
+              if (!event.dataTransfer.types.includes(ITEM_DRAG_TYPE)) return;
+              event.preventDefault();
+              setOverGrid(true);
+            }}
+            onDragLeave={() => setOverGrid(false)}
+            onDrop={dropOnGrid}
+          >
+            {loading
+              ? Array.from({ length: MIN_CELLS }, (_, i) => (
+                  <div
+                    // biome-ignore lint/suspicious/noArrayIndexKey: esqueleto sin identidad
+                    key={i}
+                    className={styles.skeleton}
+                    aria-hidden="true"
+                  />
+                ))
+              : Array.from({ length: cells }, (_, i) => {
+                  const item = visible[i];
+                  if (item === undefined) {
+                    return (
+                      <div
+                        // biome-ignore lint/suspicious/noArrayIndexKey: casilla vacía
+                        key={`empty-${i}`}
+                        className={styles.cell}
+                      >
+                        <ItemSlot />
+                      </div>
+                    );
+                  }
+                  return (
+                    <Tooltip
+                      key={item.guid}
+                      content={<ItemTip item={item} lang={lang} />}
+                    >
+                      <span className={styles.cell}>{cellFor(item, true)}</span>
+                    </Tooltip>
+                  );
+                })}
+          </div>
+          {!loading && visible.length === 0 && (
+            <p className={styles.empty}>{t("inventory.empty")}</p>
+          )}
+          <div className={styles.foot}>
+            <div className={styles.pods}>
+              <b>{t("inventory.pods")}</b>
+              <PodsBar
+                used={state.inventory.pods.used}
+                max={state.inventory.pods.max}
+              />
+              <span>
+                {t("inventory.podsValue", {
+                  used: formatNumber(state.inventory.pods.used),
+                  max: formatNumber(state.inventory.pods.max),
+                })}
+              </span>
+            </div>
+            <div className={styles.kamas}>
+              <span>{t("inventory.kamas")}</span>
+              <b>{formatNumber(state.inventory.kamas)}</b>
+            </div>
+          </div>
+        </div>
+
+        <aside className={styles.detail} aria-live="polite">
+          {selectedItem === undefined ? (
+            <div className={styles.none}>
+              {t("inventory.detail.empty")}
+              <br />
+              <br />
+              {t("inventory.detail.hint")}
+            </div>
+          ) : (
+            <ItemDetail
+              item={selectedItem}
+              lang={lang}
+              icon={iconFor?.(selectedItem.templateId) ?? ""}
+              level={level}
+              action={
+                (allowedPositionsOf(lang, selectedItem.templateId) ?? [])
+                  .length > 0 ? (
+                  selectedItem.position >= 0 ? (
+                    <Button
+                      size="s"
+                      variant="secondary"
+                      onClick={() => unequip(selectedItem)}
+                    >
+                      {t("inventory.action.unequip")}
+                    </Button>
+                  ) : (
+                    <Button size="s" onClick={() => equip(selectedItem)}>
+                      {t("inventory.action.equip")}
+                    </Button>
+                  )
+                ) : itemSuperTypeOf(lang, selectedItem.templateId) ===
+                  CONSUMABLE_SUPERTYPE ? (
+                  <Button size="s" onClick={() => equip(selectedItem)}>
+                    {t("inventory.action.use")}
+                  </Button>
+                ) : null
+              }
+            />
+          )}
+        </aside>
+      </div>
+      <Dialog
+        open={quantity !== null}
+        onCancel={() => setQuantity(null)}
+        onConfirm={confirmQuantity}
+        title={t(
+          quantity?.kind === "drop"
+            ? "inventory.quantity.drop"
+            : "inventory.quantity.destroy",
+          {
+            name:
+              quantityItem === undefined
+                ? ""
+                : itemName(lang, quantityItem.templateId),
+          },
+        )}
+        description={t(
+          quantity?.kind === "drop"
+            ? "inventory.quantity.dropAsk"
+            : "inventory.quantity.destroyAsk",
+        )}
+        confirmLabel={t(
+          quantity?.kind === "drop"
+            ? "inventory.action.drop"
+            : "inventory.action.destroy",
+        )}
+        tone={quantity?.kind === "destroy" ? "danger" : "primary"}
+      >
+        <NumberInput
+          label={t("inventory.quantity.label")}
+          value={amount}
+          min={1}
+          max={quantityItem?.quantity ?? 1}
+          onValueChange={(value) => setAmount(value ?? 1)}
+        />
+      </Dialog>
+    </Window>
+  );
+}
+
+function PodsBar({ used, max }: { used: number; max: number }): ReactElement {
+  const ratio = max <= 0 ? 0 : used / max;
+  const tone = ratio > 1 ? "over" : ratio > 0.8 ? "high" : "ok";
+  return (
+    <span className={styles.bar} data-tone={tone}>
+      <i style={{ width: `${Math.min(100, ratio * 100)}%` }} />
+    </span>
+  );
+}
+
+function effectClass(kind: "normal" | "over" | "exo", text: string): string {
+  if (kind === "over") return styles.over ?? "";
+  if (kind === "exo") return styles.exo ?? "";
+  return text.trim().startsWith("-") ? (styles.neg ?? "") : "";
+}
+
+function Effects({
+  item,
+  lang,
+}: {
+  item: ItemInstance;
+  lang: LangData;
+}): ReactElement | null {
+  const effects = useMemo(() => {
+    const seen = new Map<string, number>();
+    return describeItemEffects(item, lang).map((effect) => {
+      const base = `${effect.id}:${effect.text}`;
+      const n = seen.get(base) ?? 0;
+      seen.set(base, n + 1);
+      return { ...effect, key: `${base}:${n}` };
+    });
+  }, [item, lang]);
+  if (effects.length === 0) return null;
+  return (
+    <ul className={styles.fx}>
+      {effects.map((effect) => (
+        <li key={effect.key} className={effectClass(effect.kind, effect.text)}>
+          {effect.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function rarityClass(item: ItemInstance): string {
+  return styles[`rarity${item.rarity.tier}`] ?? "";
+}
+
+function itemMeta(item: ItemInstance, lang: LangData): string {
+  return t("inventory.itemMeta", {
+    type: itemTypeName(lang, item.templateId),
+    level: itemLevelOf(lang, item.templateId) ?? 1,
+    pods: itemPods(lang, item.templateId),
+  });
+}
+
+/** Globo del objeto (componente del sprint 15): nombre en color de rareza, nivel, tipo y efectos. */
+function ItemTip({
+  item,
+  lang,
+}: {
+  item: ItemInstance;
+  lang: LangData;
+}): ReactElement {
+  const set = itemSetOf(lang, item.templateId);
+  return (
+    <div className={styles.tip}>
+      <b className={rarityClass(item)}>{itemName(lang, item.templateId)}</b>
+      <small>{itemMeta(item, lang)}</small>
+      <Effects item={item} lang={lang} />
+      {set !== null && <small className={styles.setName}>{set.name}</small>}
+    </div>
+  );
+}
+
+function ItemDetail({
+  item,
+  lang,
+  icon,
+  level,
+  action,
+}: {
+  item: ItemInstance;
+  lang: LangData;
+  icon: string;
+  level: number;
+  action: ReactNode;
+}): ReactElement {
+  const set = itemSetOf(lang, item.templateId);
+  const required = itemLevelOf(lang, item.templateId) ?? 0;
+  const description = itemDescription(lang, item.templateId);
+  return (
+    <>
+      <div className={styles.top}>
+        <div className={styles.bigIcon}>
+          {icon !== "" && <img src={icon} alt="" draggable={false} />}
+        </div>
+        <div>
+          <h4 className={rarityClass(item)}>
+            {itemName(lang, item.templateId)}
+          </h4>
+          <small data-level-bad={required > level || undefined}>
+            {itemMeta(item, lang)}
+          </small>
+          {item.quantity > 1 && (
+            <small>
+              {t("inventory.itemQuantity", {
+                count: formatNumber(item.quantity),
+              })}
+            </small>
+          )}
+        </div>
+      </div>
+      <Effects item={item} lang={lang} />
+      {set !== null && (
+        <div className={styles.setBox} title={t("inventory.setPieces")}>
+          <b>{set.name}</b> ({set.templates.length})
+        </div>
+      )}
+      {description !== "" && <p className={styles.desc}>{description}</p>}
+      {action !== null && <div className={styles.acts}>{action}</div>}
+    </>
+  );
+}

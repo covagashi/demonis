@@ -612,7 +612,7 @@
   "inventory.podsValue": "{used} / {max}",
   "inventory.kamas": "Kamas",
   "inventory.sets": "Sin panoplias",
-  "inventory.setCount": "{name} {count} / {total}",
+  "inventory.setCount": "{count} / {total}",
   "inventory.setPieces": "Piezas de la panoplia",
   "inventory.detail.empty": "Toca un objeto para ver sus efectos.",
   "inventory.detail.hint": "Doble clic: equipar, quitar o usar. Arrastra al muñeco para equipar, a la cuadrícula para quitar y a la barra de accesos para atajos.",
