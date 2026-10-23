@@ -89,6 +89,30 @@ export interface WorldModel {
   actors: ReadonlyMap<number, WorldActorModel>;
   /** Sprint 18: escena de pelea de la sesión; `null` fuera de pelea (`docs/fight-ui.md` §4). */
   fight: WorldFightModel | null;
+  /**
+   * Sprint 20 (T8): gráficos del seguimiento a pie (`docs/heroes.md` §13.9). Ausente o `null`
+   * fuera del modo Héroes; `diffWorld` lo lee del modelo nuevo.
+   */
+  heroTeam?: WorldHeroTeam | null;
+}
+
+/** Mismos valores que `FollowGraphics` (`heroes/types.ts`); copia local para no crear un ciclo. */
+export type WorldFollowGraphics =
+  | "complete"
+  | "light"
+  | "performance"
+  | "legacy";
+
+/**
+ * Gráficos del seguimiento en la vista de una sesión. `light`: los héroes del equipo
+ * (`characterIds`) siempre corren; `performance`: los movimientos de los otros héroes (todos
+ * menos `ownId`, el personaje de la sesión) se pintan como colocación directa en la celda final.
+ * Solo fuera de pelea.
+ */
+export interface WorldHeroTeam {
+  readonly graphics: WorldFollowGraphics;
+  readonly characterIds: ReadonlySet<number>;
+  readonly ownId: number | null;
 }
 
 /**

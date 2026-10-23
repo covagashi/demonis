@@ -12,6 +12,7 @@ import type {
   CreatureSource,
   FxCommand,
   WorldFightModel,
+  WorldFollowGraphics,
   WorldFxBatch,
 } from "../world/types";
 import { selectPlayedId, selectPlayedTeam } from "./fight";
@@ -23,6 +24,14 @@ export interface WorldModelOptions {
   creatures?: boolean;
   /** Lang completo para `fightFxCommands`; sin él, `fx` va vacío (bot, tests del mapa). */
   lang?: LangData;
+  /**
+   * Sprint 20 (T8): gráficos del seguimiento (`heroes.preferences.follow.graphics`) e ids de
+   * personaje del equipo. El modelo los copia en `heroTeam` con el personaje de la sesión.
+   */
+  heroTeam?: {
+    graphics: WorldFollowGraphics;
+    characterIds: ReadonlySet<number>;
+  };
 }
 
 const NO_FX: readonly WorldFxBatch[] = Object.freeze([]);

@@ -284,6 +284,10 @@ export function HeroesHost({
   }, [controller, loaded, saveRoster]);
 
   const togglePanel = useCallback(() => setPanelOpen((open) => !open), []);
+  // Sprint 20 (T8, `docs/heroes.md` §13.10): el atajo `leader` recibe
+  // `confirmedMasterId: follow.leader()?.id ?? null` del `WorldFollow`. El host aún no crea
+  // `TeamClient` ni `WorldFollow` (los cablea T11 con `useHeroTeam`); hasta entonces vale el
+  // respaldo de `selectLeader` (previsto, si no la principal).
   useHeroShortcuts({
     manager: controller.manager,
     controls,

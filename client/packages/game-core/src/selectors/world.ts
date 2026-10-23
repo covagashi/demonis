@@ -6,13 +6,15 @@
 
 import { selectActorLabel } from "../actors/label";
 import { selectActorFollowers, selectActorLook } from "../actors/look";
-import type { Actor, ActorLang } from "../actors/types";
+import type { Actor, ActorLang, ActorMovement } from "../actors/types";
+import { movementTimeline } from "../rules/movement";
 import { selectMapGrid } from "../state/selectors";
 import type { SessionState } from "../state/types";
 import type { SessionId } from "../transport";
 import type {
   WorldActorModel,
   WorldDiff,
+  WorldHeroTeam,
   WorldMapModel,
   WorldModel,
 } from "../world/types";
@@ -176,6 +178,34 @@ function buildWorldMap(state: SessionState): WorldMapModel | null {
 }
 
 /**
+ * `heroTeam` del modelo (sprint 20, T8): el de `options` con el personaje de la sesión. Devuelve
+ * `previous` si tiene los mismos valores (mismo conjunto por identidad), para no romper la
+ * estabilidad del modelo; `undefined` sin opción.
+ */
+function heroTeamOf(
+  state: SessionState,
+  options: WorldModelOptions | undefined,
+  previous: WorldHeroTeam | null | undefined,
+): WorldHeroTeam | undefined {
+  const option = options?.heroTeam;
+  if (option === undefined) return undefined;
+  const ownId = state.character?.id ?? null;
+  if (
+    previous != null &&
+    previous.graphics === option.graphics &&
+    previous.characterIds === option.characterIds &&
+    previous.ownId === ownId
+  ) {
+    return previous;
+  }
+  return {
+    graphics: option.graphics,
+    characterIds: option.characterIds,
+    ownId,
+  };
+}
+
+/**
  * `{ sessionId, map }` con `map` construido desde `selectMapGrid(state)`. Referencialmente
  * estable: si `state.sessionId` y `state.map` son los mismos objetos que en la llamada anterior,
  * devuelve el mismo `WorldModel` (misma identidad), para que el renderer no reconstruya nada.
@@ -199,6 +229,7 @@ export function selectWorldModel(
   const fightersSource: Fighters = state.fight?.fighters ?? null;
   const fight = selectWorldFight(state, options);
   const cached = cache.get(state.sessionId);
+  const team = heroTeamOf(state, options, cached?.model.heroTeam);
   if (
     cached !== undefined &&
     cached.source === state.map &&
@@ -206,6 +237,7 @@ export function selectWorldModel(
     (lang === undefined || cached.fightersSource === fightersSource) &&
     cached.lang === lang &&
     cached.model.fight === fight &&
+    cached.model.heroTeam === team &&
     (lang === undefined || cached.fighting === fighting)
   ) {
     return cached.model;
@@ -225,13 +257,15 @@ export function selectWorldModel(
     prev !== undefined &&
     sameMap &&
     actors === prev.actors &&
-    fight === prev.fight
+    fight === prev.fight &&
+    team === prev.heroTeam
       ? prev
       : {
           sessionId: state.sessionId,
           map: prev !== undefined && sameMap ? prev.map : map,
           actors,
           fight,
+          ...(team === undefined ? {} : { heroTeam: team }),
         };
   cache.delete(state.sessionId);
   cache.set(state.sessionId, {
@@ -264,6 +298,59 @@ function bySeq(a: WorldActorModel, b: WorldActorModel): number {
   return a.addedSeq - b.addedSeq || a.id - b.id;
 }
 
+/** Movimiento ya convertido a carrera, por identidad del original (gráficos `light`). */
+const runMovements = new WeakMap<ActorMovement, ActorMovement>();
+
+/** El mismo camino en modo `run`, con su línea de tiempo recalculada si hay rejilla. */
+function asRun(
+  movement: ActorMovement,
+  map: WorldMapModel | null,
+): ActorMovement {
+  const hit = runMovements.get(movement);
+  if (hit !== undefined) return hit;
+  const from = movement.timeline.steps[0]?.from;
+  const run: ActorMovement = {
+    ...movement,
+    mode: "run",
+    timeline:
+      map === null
+        ? movement.timeline
+        : movementTimeline(map, movement.cells, {
+            mode: "run",
+            mounted: movement.mounted,
+            ...(from === undefined ? {} : { from }),
+          }),
+  };
+  runMovements.set(movement, run);
+  return run;
+}
+
+/**
+ * Gráficos del seguimiento (sprint 20, T8; `docs/heroes.md` §13.9), fuera de pelea y solo para
+ * los héroes del equipo: `light` los hace correr; `performance` coloca a los otros héroes (no al
+ * personaje de la sesión) directamente en su celda final (`actor.moved` con `null`).
+ */
+function teamMovement(
+  model: WorldModel,
+  id: number,
+  movement: ActorMovement | null,
+): ActorMovement | null {
+  const team = model.heroTeam;
+  if (
+    team == null ||
+    movement === null ||
+    model.fight !== null ||
+    !team.characterIds.has(id)
+  ) {
+    return movement;
+  }
+  if (team.graphics === "performance" && id !== team.ownId) return null;
+  if (team.graphics === "light" && movement.mode === "walk") {
+    return asRun(movement, model.map);
+  }
+  return movement;
+}
+
 /** Diferencias de actores (sin `map.replaced`): removed por id, changed y added por `addedSeq`. */
 function diffActors(prev: WorldModel, next: WorldModel): WorldDiff[] {
   const removed: number[] = [];
@@ -281,7 +368,7 @@ function diffActors(prev: WorldModel, next: WorldModel): WorldDiff[] {
     else if (before !== actor) {
       changed.push(actor);
       if (before.movement !== actor.movement) {
-        moved.push({ id, movement: actor.movement });
+        moved.push({ id, movement: teamMovement(next, id, actor.movement) });
       }
       if (!sameAnim(before.anim, actor.anim)) {
         animated.push({ id, anim: actor.anim });

@@ -506,7 +506,10 @@ Todo se exporta desde `@dc/game-core`. Hasta que cada tarea entregue su cuerpo, 
    C5 (`selectMapGrid` encaja).
 9. **Gráficos del seguimiento** (T8): `WorldModelOptions` gana `heroTeam?: { graphics:
    FollowGraphics; characterIds: ReadonlySet<number> }`; el modelo lo copia y `diffWorld(prev,
-   next)` lo lee de `next` sin cambiar de firma.
+   next)` lo lee de `next` sin cambiar de firma. T8: el modelo guarda `WorldModel.heroTeam = { graphics,
+   characterIds, ownId }` (`ownId` = personaje de la sesión, para que `performance` no coloque al
+   propio) y solo actúa fuera de pelea sobre `actor.moved`: `light` pasa `walk` a `run` con la línea de
+   tiempo recalculada; `performance` manda `movement: null` (colocación en la celda final).
 10. **Atajo `leader`.** `selectLeader(snapshot, prefs, follow.leader()?.id ?? null)`.
 
 ## 14. Firmas por tarea (sprint 20)
