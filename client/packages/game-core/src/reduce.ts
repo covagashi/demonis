@@ -95,6 +95,7 @@ import {
   reducePartyRefused,
 } from "./reducers/party";
 import { reduceFriendConnect, reduceSocial } from "./reducers/social";
+import { clearHousesOnNewMap, reduceHouse } from "./state/house";
 import type { SessionState } from "./state/types";
 
 function reducePacket(
@@ -139,7 +140,9 @@ function reducePacket(
       return reduceRestrictions(state, packet);
     case "map.data": {
       const cleared = clearEndedFight(state);
-      return clearActorsOnNewMap(cleared, reduceMapData(cleared, packet));
+      return clearHousesOnNewMap(
+        clearActorsOnNewMap(cleared, reduceMapData(cleared, packet)),
+      );
     }
     case "map.dataFull":
       return reduceMapDataFull(state, packet);
@@ -294,6 +297,14 @@ function reducePacket(
     case "guild.joined":
     case "guild.kick":
       return reduceGuild(state, packet);
+    case "house.properties":
+    case "house.owned":
+    case "house.saleDialog":
+    case "house.saleSet":
+    case "house.close":
+    case "house.guild":
+    case "house.code":
+      return reduceHouse(state, packet);
     case "exchange.request":
       return reduceExchangeRequest(state, packet);
     case "exchange.requestError":

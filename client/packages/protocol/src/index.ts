@@ -18,6 +18,7 @@ export {
   type GuildInfoSection,
   type GuildOut,
   type HeroesOut,
+  type HouseOut,
   type HudOut,
   type LoginOut,
   type MoveOut,
@@ -249,6 +250,17 @@ export type {
   HeroesQuestTicketPacket,
   HeroesTeamPacket,
 } from "./packets/heroes";
+export type {
+  HouseClosePacket,
+  HouseCodePacket,
+  HouseGuildPacket,
+  HouseGuildWire,
+  HouseOwnedPacket,
+  HousePacket,
+  HousePropertiesPacket,
+  HouseSaleDialogPacket,
+  HouseSaleSetPacket,
+} from "./packets/house";
 export type {
   HudPacket,
   InventoryPodsPacket,

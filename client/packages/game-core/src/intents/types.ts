@@ -675,7 +675,43 @@ export type Intent =
   | FightIntent
   | ExchangeIntent
   | DialogIntent
-  | ItemIntent;
+  | ItemIntent
+  | HouseIntent;
+
+/** `KK0|` en `enter`, `KK1|` en `set`: envía el código del teclado abierto (sprint 24 T5). */
+export interface SubmitCodeIntent {
+  type: "submitCode";
+  code: string;
+}
+/** `KV`: cierra el teclado de código. */
+export interface CloseCodeIntent {
+  type: "closeCode";
+}
+/** `hB`: compra la casa del diálogo abierto. */
+export interface BuyHouseIntent {
+  type: "buyHouse";
+}
+/** `hS<precio>`: pone en venta la casa del diálogo abierto (1 a 2 000 000 000). */
+export interface SellHouseIntent {
+  type: "sellHouse";
+  price: number;
+}
+/** `hV`: cierra el diálogo de compra o venta. */
+export interface CloseHouseDialogIntent {
+  type: "closeHouseDialog";
+}
+/** `hQ<id>`: sale de la casa (id propio) o expulsa a otro jugador. */
+export interface LeaveHouseIntent {
+  type: "leaveHouse";
+  id: number;
+}
+export type HouseIntent =
+  | SubmitCodeIntent
+  | CloseCodeIntent
+  | BuyHouseIntent
+  | SellHouseIntent
+  | CloseHouseDialogIntent
+  | LeaveHouseIntent;
 
 export type IntentFailure =
   | "phase"

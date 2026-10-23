@@ -1,0 +1,214 @@
+/**
+ * Estado de casas, cofres y teclado de código (sprint 24 T5). Fuentes en `packets/house.ts` de
+ * `@dc/protocol`. Puro: los reducers no mutan.
+ *
+ * Reglas del servidor que condicionan el estado (Java 1.8.102, `02-game/src`):
+ * - Al entrar en un mapa llega un `hP` por casa (y un `hL+` si es del jugador); tras comprar,
+ *   vender o cambiar el precio se recargan todas las del mapa (`game/world/HouseManager.java:35-90,
+ *   158-175`). Por eso `houses` se vacía en cada `GDM`.
+ * - El teclado se abre con `KCK` desde las skills de casa (81/84/97) y de cofre (104/105/153),
+ *   que el cliente envió antes con `GA500<celda>;<skill>` (`area/map/GameCase.java:1120-1208`).
+ *   Un código erróneo llega como `KKE` seguido de `KV` (`area/map/entity/House.java:66-67`).
+ * - `KK0|<n>` también reparte puntos de característica si el servidor abrió el teclado para eso
+ *   (`game/GameClient.java:8499-8514`), así que `submitCode` solo vale con el teclado abierto por
+ *   un `KCK`.
+ */
+
+import type { GuildEmblemWire, PacketOf } from "@dc/protocol";
+
+import type { SessionState, WorldSystemsState } from "./types";
+
+/** Skills de casa que abren el teclado o el diálogo (`GameCase.java:1120-1208`). */
+export const HOUSE_SKILLS: readonly number[] = Object.freeze([
+  81, 84, 97, 98, 108,
+]);
+/** Skills de cofre (`GameCase.java:1152-1195`). */
+export const TRUNK_SKILLS: readonly number[] = Object.freeze([104, 105, 153]);
+
+/** Casa del mapa (`hP`), con lo que añaden `hL+` (dueño) y `hG` (gremio). */
+export interface HouseInfo {
+  houseId: number;
+  ownerPseudo: string | null;
+  forSale: boolean;
+  guild: { name: string; emblem: GuildEmblemWire | null } | null;
+  /** `hL+`: solo si la casa es del jugador. */
+  owned: { access: number; forSale: boolean; price: number } | null;
+  /** `hG`: derechos del gremio sobre la casa; `null` sin `hG` o sin gremio. */
+  guildRights: number | null;
+}
+
+/** Diálogo de compra o venta abierto por `hCK`. */
+export interface HouseDialogState {
+  houseId: number;
+  price: number;
+}
+
+/** Teclado de código (`KCK`). `wrong` pasa a `true` con `KKE` y vuelve a `false` al enviar. */
+export interface CodePadState {
+  mode: "enter" | "set";
+  digits: number;
+  wrong: boolean;
+  target: "house" | "trunk";
+}
+
+/** Parte de `WorldSystemsState` que pertenece a T5; T2, T3 y T4 añaden el resto. */
+export interface HouseSystemsState {
+  houses: ReadonlyMap<number, HouseInfo>;
+  houseDialog: HouseDialogState | null;
+  codePad: CodePadState | null;
+  /** Veces que el servidor dijo `KKE`; la UI lo observa porque `KKE` y `KV` llegan juntos. */
+  codeWrongCount: number;
+  /** Última skill enviada con `GA500` (`useObject`); decide el `target` del teclado. */
+  lastSkill: number | null;
+}
+
+export type HouseReducerPacket = PacketOf<
+  | "house.properties"
+  | "house.owned"
+  | "house.saleDialog"
+  | "house.saleSet"
+  | "house.close"
+  | "house.guild"
+  | "house.code"
+>;
+
+export function createHouseSystemsState(): HouseSystemsState {
+  return {
+    houses: new Map(),
+    houseDialog: null,
+    codePad: null,
+    codeWrongCount: 0,
+    lastSkill: null,
+  };
+}
+
+/** `"trunk"` para las skills de cofre; `"house"` para el resto (el `KCK` solo sale de casa o cofre). */
+export function codeTargetOf(skill: number | null): "house" | "trunk" {
+  return skill !== null && TRUNK_SKILLS.includes(skill) ? "trunk" : "house";
+}
+
+function setWorld(
+  state: SessionState,
+  patch: Partial<WorldSystemsState>,
+): SessionState {
+  return { ...state, world: { ...state.world, ...patch } };
+}
+
+function patchHouse(
+  state: SessionState,
+  houseId: number,
+  change: (house: HouseInfo) => HouseInfo,
+): SessionState {
+  const house = state.world.houses.get(houseId);
+  if (house === undefined) return state;
+  const houses = new Map(state.world.houses);
+  houses.set(houseId, change(house));
+  return setWorld(state, { houses });
+}
+
+/** Guarda la skill de un `GA500` enviado (la usa `useObjectIntent`). */
+export function noteSkillSent(
+  state: SessionState,
+  skill: number,
+): SessionState {
+  return state.world.lastSkill === skill
+    ? state
+    : setWorld(state, { lastSkill: skill });
+}
+
+/** Cada `GDM` vacía las casas, el diálogo y el teclado: lo del mapa anterior ya no vale. */
+export function clearHousesOnNewMap(state: SessionState): SessionState {
+  const w = state.world;
+  if (w.houses.size === 0 && w.houseDialog === null && w.codePad === null) {
+    return state;
+  }
+  return setWorld(state, {
+    houses: new Map(),
+    houseDialog: null,
+    codePad: null,
+  });
+}
+
+export function reduceHouse(
+  state: SessionState,
+  packet: HouseReducerPacket,
+): SessionState {
+  switch (packet.kind) {
+    case "house.properties": {
+      const houses = new Map(state.world.houses);
+      houses.set(packet.houseId, {
+        houseId: packet.houseId,
+        ownerPseudo: packet.ownerPseudo,
+        forSale: packet.forSale,
+        guild: packet.guild,
+        owned: null,
+        guildRights: null,
+      });
+      return setWorld(state, { houses });
+    }
+    case "house.owned":
+      return patchHouse(state, packet.houseId, (h) => ({
+        ...h,
+        owned: {
+          access: packet.access,
+          forSale: packet.forSale,
+          price: packet.price,
+        },
+      }));
+    case "house.saleDialog":
+      return setWorld(state, {
+        houseDialog: { houseId: packet.houseId, price: packet.price },
+      });
+    case "house.saleSet":
+      return patchHouse(state, packet.houseId, (h) => ({
+        ...h,
+        forSale: true,
+        owned: {
+          access: h.owned?.access ?? 0,
+          forSale: true,
+          price: packet.price,
+        },
+      }));
+    case "house.close":
+      return state.world.houseDialog === null
+        ? state
+        : setWorld(state, { houseDialog: null });
+    case "house.guild":
+      return patchHouse(state, packet.houseId, (h) => ({
+        ...h,
+        guild:
+          packet.guild === null
+            ? null
+            : { name: packet.guild.name, emblem: packet.guild.emblem },
+        guildRights: packet.guild === null ? null : packet.guild.rights,
+      }));
+    case "house.code":
+      return reduceCode(state, packet);
+  }
+}
+
+function reduceCode(
+  state: SessionState,
+  packet: PacketOf<"house.code">,
+): SessionState {
+  if ("close" in packet) {
+    return state.world.codePad === null
+      ? state
+      : setWorld(state, { codePad: null });
+  }
+  if ("wrong" in packet) {
+    const pad = state.world.codePad;
+    return setWorld(state, {
+      codePad: pad === null ? null : { ...pad, wrong: true },
+      codeWrongCount: state.world.codeWrongCount + 1,
+    });
+  }
+  return setWorld(state, {
+    codePad: {
+      mode: packet.mode,
+      digits: packet.digits,
+      wrong: false,
+      target: codeTargetOf(state.world.lastSkill),
+    },
+  });
+}

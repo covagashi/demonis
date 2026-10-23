@@ -1,5 +1,6 @@
 import type { SessionId } from "../transport";
 import type { FightState } from "./fight";
+import { createHouseSystemsState } from "./house";
 import type {
   AccountState,
   Language,
@@ -94,6 +95,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
     exchange: null,
     dialog: null,
     demonis: { heroTeam: { replies: new Map(), questTickets: [] } },
+    world: { ...createHouseSystemsState() },
     pending: {
       move: {
         status: "idle",

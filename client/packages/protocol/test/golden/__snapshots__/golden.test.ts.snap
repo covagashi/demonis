@@ -736,8 +736,11 @@ exports[`actor/enter.jsonl > matches snapshot 1`] = `
     "width": 15,
   },
   {
-    "kind": "unknown",
-    "raw": "hP654|;1",
+    "forSale": true,
+    "guild": null,
+    "houseId": 654,
+    "kind": "house.properties",
+    "ownerPseudo": null,
   },
   {
     "entries": [

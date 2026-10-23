@@ -88,6 +88,14 @@ import {
   teamCommandIntent,
 } from "./heroes";
 import {
+  buyHouseIntent,
+  closeCodeIntent,
+  closeHouseDialogIntent,
+  leaveHouseIntent,
+  sellHouseIntent,
+  submitCodeIntent,
+} from "./house";
+import {
   destroyItemIntent,
   dropItemIntent,
   equipItemIntent,
@@ -141,10 +149,13 @@ export type {
   AnswerIntent,
   AttackGroupIntent,
   BoostStatIntent,
+  BuyHouseIntent,
   BuyIntent,
   CastSpellIntent,
   ChallengePlayerIntent,
+  CloseCodeIntent,
   CloseGuildCreateIntent,
+  CloseHouseDialogIntent,
   ClosePrivateChatIntent,
   CreateCharacterIntent,
   CreateGuildIntent,
@@ -174,6 +185,7 @@ export type {
   HeroTeamQueryIntent,
   HeroTeamQuestsIntent,
   HeroTeamReadIntent,
+  HouseIntent,
   Intent,
   IntentFailure,
   IntentOutcome,
@@ -186,6 +198,7 @@ export type {
   LeaveDialogIntent,
   LeaveExchangeIntent,
   LeaveFightIntent,
+  LeaveHouseIntent,
   LeavePartyIntent,
   LocatePartyIntent,
   LoginIntent,
@@ -215,6 +228,7 @@ export type {
   SayIntent,
   SelectCharacterIntent,
   SelectServerIntent,
+  SellHouseIntent,
   SellIntent,
   SetChannelIntent,
   SetFriendNotifyIntent,
@@ -224,6 +238,7 @@ export type {
   ShowTriggersIntent,
   StoreItemIntent,
   StoreKamasIntent,
+  SubmitCodeIntent,
   SubmitNicknameIntent,
   TakeItemIntent,
   TalkToIntent,
@@ -255,6 +270,12 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   editGuildAnnounce: true,
   createGuild: true,
   closeGuildCreate: true,
+  submitCode: true,
+  closeCode: true,
+  buyHouse: true,
+  sellHouse: true,
+  closeHouseDialog: true,
+  leaveHouse: true,
   addFriend: true,
   addFriendByAccount: true,
   addEnemyByAccount: true,
@@ -438,6 +459,18 @@ export function handleIntent(
       return createGuildIntent(state, intent, now);
     case "closeGuildCreate":
       return closeGuildCreateIntent(state, intent, now);
+    case "submitCode":
+      return submitCodeIntent(state, intent, now);
+    case "closeCode":
+      return closeCodeIntent(state, intent, now);
+    case "buyHouse":
+      return buyHouseIntent(state, intent, now);
+    case "sellHouse":
+      return sellHouseIntent(state, intent, now);
+    case "closeHouseDialog":
+      return closeHouseDialogIntent(state, intent, now);
+    case "leaveHouse":
+      return leaveHouseIntent(state, intent, now);
     case "addFriend":
       return addFriendIntent(state, intent, now);
     case "addEnemyByAccount":
