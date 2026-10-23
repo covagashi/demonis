@@ -52,6 +52,7 @@ import { FRIENDS_ENTRIES, type FriendsPacket } from "./packets/friends";
 import { GAME_ENTRIES, type GamePacket } from "./packets/game";
 import { GUILD_ENTRIES, type GuildPacket } from "./packets/guild";
 import { HEROES_ENTRIES, type HeroesPacket } from "./packets/heroes";
+import { HOUSE_ENTRIES, type HousePacket } from "./packets/house";
 import { HUD_ENTRIES, type HudPacket } from "./packets/hud";
 import { ITEM_ENTRIES, type ItemPacket } from "./packets/item";
 import { JOB_ENTRIES, type JobPacket } from "./packets/job";
@@ -100,6 +101,7 @@ export type ServerPacket =
   | DialogPacket
   | FriendsPacket
   | GuildPacket
+  | HousePacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -153,6 +155,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...DIALOG_ENTRIES,
   ...FRIENDS_ENTRIES,
   ...GUILD_ENTRIES,
+  ...HOUSE_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

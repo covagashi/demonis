@@ -532,7 +532,7 @@ function parseAlignment(text: string, what: string): AlignmentWire {
 }
 
 /** `fondo,colorFondo,motivo,colorMotivo` en base 36, o `null` si no son cuatro enteros. */
-function parseEmblem(text: string): GuildEmblemWire | null {
+export function parseEmblem(text: string): GuildEmblemWire | null {
   const parts = text.split(",");
   if (parts.length !== 4 || !parts.every((p) => /^[0-9a-zA-Z]+$/.test(p))) {
     return null;

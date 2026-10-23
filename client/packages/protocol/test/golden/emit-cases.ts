@@ -492,6 +492,42 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: (m) => out.guild.boost(g(m, 1) as GuildBoostKey),
     sample: "gBp",
   },
+  {
+    name: "out.house.code",
+    match: /^KK([01])\|(\d+)$/,
+    build: (m) => out.house.code(g(m, 1) === "0" ? "enter" : "set", g(m, 2)),
+    sample: "KK1|12345678",
+  },
+  {
+    name: "out.house.closeCode",
+    match: /^KV$/,
+    build: () => out.house.closeCode(),
+    sample: "KV",
+  },
+  {
+    name: "out.house.buy",
+    match: /^hB(\d+)$/,
+    build: (m) => out.house.buy(Number(g(m, 1))),
+    sample: "hB1000000",
+  },
+  {
+    name: "out.house.sell",
+    match: /^hS(\d+)$/,
+    build: (m) => out.house.sell(Number(g(m, 1))),
+    sample: "hS2000000",
+  },
+  {
+    name: "out.house.closeDialog",
+    match: /^hV$/,
+    build: () => out.house.closeDialog(),
+    sample: "hV",
+  },
+  {
+    name: "out.house.leave",
+    match: /^hQ(\d+)$/,
+    build: (m) => out.house.leave(Number(g(m, 1))),
+    sample: "hQ38",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */

@@ -29,6 +29,7 @@ import { type FriendsOut, friends } from "./friends";
 import { type GameOut, game } from "./game";
 import { type GuildOut, guild } from "./guild";
 import { type HeroesOut, heroes } from "./heroes";
+import { type HouseOut, house } from "./house";
 import { type HudOut, hud } from "./hud";
 import { type ItemOut, item } from "./item";
 import { type JobOut, job } from "./job";
@@ -50,6 +51,7 @@ export type {
   GuildOut,
 } from "./guild";
 export type { HeroesOut } from "./heroes";
+export type { HouseOut } from "./house";
 export type { HudOut } from "./hud";
 export type { ItemOut } from "./item";
 export type { JobOut } from "./job";
@@ -72,6 +74,7 @@ export interface Out {
   readonly dialog: DialogOut;
   readonly friends: FriendsOut;
   readonly guild: GuildOut;
+  readonly house: HouseOut;
 }
 
 export const out: Out = Object.freeze({
@@ -90,4 +93,5 @@ export const out: Out = Object.freeze({
   dialog,
   friends,
   guild,
+  house,
 });

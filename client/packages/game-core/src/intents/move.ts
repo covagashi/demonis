@@ -19,6 +19,7 @@ import {
   SHOW_TRIGGERS_MIN_DELAY,
 } from "../rules";
 import type { Effect } from "../session/autoReplies";
+import { noteSkillSent } from "../state/house";
 import { selectCanMoveAllDirections, selectMapGrid } from "../state/selectors";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
@@ -153,12 +154,16 @@ export function useObjectIntent(
   if (state.pending.move.status === "transmitting") {
     return refuse(state, "busy");
   }
-  return thenSend(
+  const sent = thenSend(
     moveToIntent(state, { type: "moveTo", cell: intent.cell }, now, {
       stopWhenAdjacent: true,
     }),
     out.move.useObject(intent.cell, intent.skillId),
   );
+  // Sprint 24 T5: el `KCK` que sigue a una skill de casa o cofre decide su `target` con esta skill.
+  return sent.result.ok
+    ? { ...sent, state: noteSkillSent(sent.state, intent.skillId) }
+    : sent;
 }
 
 /**

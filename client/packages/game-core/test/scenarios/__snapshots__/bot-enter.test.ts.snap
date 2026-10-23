@@ -186,5 +186,12 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "upgradeErrors": 0,
   },
   "stats": null,
+  "world": {
+    "codePad": null,
+    "codeWrongCount": 0,
+    "houseDialog": null,
+    "houses": [],
+    "lastSkill": null,
+  },
 }
 `;
