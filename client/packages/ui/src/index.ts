@@ -204,6 +204,8 @@ export {
   InventoryPanel,
   SpellsPanel,
 } from "./panels";
+export type { JobOptionsValue, JobsPanelProps } from "./panels/jobs";
+export { JobsPanel } from "./panels/jobs";
 export {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,

@@ -1,0 +1,578 @@
+/* Maqueta Oficios v12 (.of, .of-card, .of-top, .of-hr, .of-rc): manda sobre el texto de T8. */
+.muted {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  height: 100%;
+  min-height: 0;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  height: 100%;
+  gap: var(--space-2);
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+.empty b {
+  font-size: var(--fs-l);
+  color: var(--c-wood-600);
+}
+
+.empty p {
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+/* Huecos de oficio y especialización */
+.slots {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(14 * var(--u));
+}
+
+.group h5 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin: 0 0 calc(4 * var(--u));
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-wood-600);
+}
+
+.group h5 small {
+  font-size: var(--fs-xs);
+  font-weight: normal;
+  color: var(--c-text-muted);
+}
+
+.pager {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pager button {
+  width: calc(20 * var(--u));
+  height: calc(18 * var(--u));
+  padding: 0;
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: calc(6 * var(--u));
+  background: var(--c-parch-100);
+  line-height: 1;
+  color: var(--c-wood-600);
+  cursor: pointer;
+}
+
+.pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(6 * var(--u));
+}
+
+.card {
+  display: grid;
+  grid-template-columns: calc(34 * var(--u)) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(6 * var(--u));
+  min-width: 0;
+  height: calc(56 * var(--u));
+  padding: calc(5 * var(--u)) calc(6 * var(--u));
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: calc(10 * var(--u));
+  background: var(--c-parch-200);
+  text-align: left;
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+button.card:hover {
+  background: var(--c-parch-100);
+}
+
+.card[aria-pressed="true"] {
+  border-color: var(--c-accent);
+  background: var(--c-parch-100);
+  box-shadow: 0 0 0 var(--bw-2) var(--c-accent-soft);
+}
+
+.emptyCard {
+  border-style: dashed;
+  border-color: var(--c-parch-400);
+  background: transparent;
+  cursor: default;
+}
+
+.emptyDot {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  border: var(--bw-2) dashed var(--c-parch-400);
+  border-radius: 50%;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: calc(1 * var(--u));
+}
+
+.cardText b {
+  overflow: hidden;
+  font-size: var(--fs-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--c-wood-600);
+}
+
+.cardText small {
+  font-size: calc(10 * var(--u));
+  line-height: 1.15;
+  color: var(--c-text-muted);
+}
+
+.emptyCard .cardText b {
+  color: var(--c-text-muted);
+}
+
+.miniBar {
+  display: block;
+  height: calc(5 * var(--u));
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--c-track);
+}
+
+.miniBar i {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+}
+
+.medallion {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.medallion img,
+.medallion svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.initial {
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+/* Cabecera del oficio seleccionado */
+.top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  padding: calc(10 * var(--u)) calc(14 * var(--u));
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-l);
+  background: var(--c-parch-200);
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: calc(5 * var(--u));
+}
+
+.who h4 {
+  margin: 0;
+  font-size: calc(18 * var(--u));
+  color: var(--c-wood-600);
+}
+
+.who h4 span {
+  font-size: var(--fs-s);
+  font-weight: normal;
+  color: var(--c-text-muted);
+}
+
+.xp {
+  position: relative;
+  height: calc(16 * var(--u));
+  overflow: hidden;
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-pill);
+  background: var(--c-track);
+}
+
+.xp i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--c-accent);
+}
+
+.xp span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-950);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--u));
+}
+
+.chip {
+  padding: calc(1 * var(--u)) calc(8 * var(--u));
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-pill);
+  background: var(--c-parch-100);
+  font-size: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+/* Pestañas y paneles */
+.tabs {
+  flex: 1;
+  min-height: 0;
+}
+
+.tabs small {
+  font-size: calc(10 * var(--u));
+  opacity: 0.65;
+}
+
+.harvest,
+.list,
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.itemIcon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: calc(8 * var(--u));
+  background: var(--c-parch-50);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name b {
+  overflow: hidden;
+  font-size: var(--fs-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--c-wood-600);
+}
+
+.name small {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.harvestRow {
+  display: grid;
+  flex: none;
+  grid-template-columns: calc(40 * var(--u)) minmax(0, 1fr) repeat(
+      3,
+      calc(78 * var(--u))
+    );
+  align-items: center;
+  gap: calc(10 * var(--u));
+  min-height: calc(46 * var(--u));
+  padding: calc(5 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u))
+    calc(6 * var(--u));
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: calc(10 * var(--u));
+  background: var(--c-parch-200);
+}
+
+.kv {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
+
+.kv em {
+  font-size: calc(9 * var(--u));
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+/* Recetas */
+.recipes {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  height: 100%;
+  min-height: 0;
+}
+
+.tool {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.skillName {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  color: var(--c-wood-600);
+}
+
+.skillName small {
+  font-weight: normal;
+  color: var(--c-text-muted);
+}
+
+.segmented {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: var(--space-1);
+}
+
+.segmented button {
+  padding: calc(4 * var(--u)) calc(10 * var(--u));
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-pill);
+  background: var(--c-parch-100);
+  font-size: var(--fs-xs);
+  color: var(--c-wood-600);
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+  border-color: var(--c-wood-600);
+  background: var(--c-wood-600);
+  color: var(--c-white);
+}
+
+.search {
+  flex: 1;
+  min-width: 0;
+  height: var(--h-control-m);
+  padding: 0 var(--space-3);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-m);
+  background: var(--c-field);
+  font: inherit;
+  font-size: var(--fs-s);
+  color: var(--c-text);
+}
+
+.search:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+  outline-offset: var(--bw-1);
+}
+
+.recipeRow {
+  display: grid;
+  flex: none;
+  grid-template-columns: calc(44 * var(--u)) minmax(0, 1.1fr) minmax(0, 1fr) calc(
+      132 *
+      var(--u)
+    );
+  align-items: center;
+  gap: calc(10 * var(--u));
+  min-height: calc(54 * var(--u));
+  padding: calc(5 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u))
+    calc(6 * var(--u));
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: calc(10 * var(--u));
+  background: var(--c-parch-200);
+}
+
+.recipeRow[data-locked] {
+  opacity: 0.55;
+}
+
+.ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(4 * var(--u));
+}
+
+.ingredient {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.ingredient b {
+  position: absolute;
+  right: calc(-2 * var(--u));
+  bottom: calc(-2 * var(--u));
+  min-width: calc(14 * var(--u));
+  padding: 0 calc(3 * var(--u));
+  border-radius: calc(7 * var(--u));
+  background: var(--c-wood-800);
+  font-size: calc(9 * var(--u));
+  line-height: calc(14 * var(--u));
+  text-align: center;
+  color: var(--c-white);
+}
+
+.ingredient[data-missing] > span {
+  border-color: var(--c-danger);
+  background: var(--c-danger-bg);
+}
+
+.go {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(3 * var(--u));
+}
+
+.go small,
+.need {
+  font-size: calc(10 * var(--u));
+  color: var(--c-text-muted);
+}
+
+/* Habilidades y opciones */
+.skillList {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skillList li {
+  display: flex;
+  flex-direction: column;
+  padding: calc(6 * var(--u)) calc(10 * var(--u));
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: calc(8 * var(--u));
+  background: var(--c-parch-200);
+}
+
+.skillList b {
+  font-size: var(--fs-s);
+  color: var(--c-wood-600);
+}
+
+.skillList small {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.options {
+  padding: calc(10 * var(--u)) calc(12 * var(--u));
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-l);
+  background: var(--c-parch-100);
+}
+
+.options h5 {
+  margin: 0 0 calc(8 * var(--u));
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-wood-600);
+}
+
+.optionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.notice {
+  margin: calc(6 * var(--u)) 0 0;
+  font-size: var(--fs-xs);
+}
+
+.notice[data-kind="error"] {
+  color: var(--c-danger);
+}
+
+.notice[data-kind="info"] {
+  color: var(--c-ok-text);
+}
+
+.recipeList {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs > [role="tabpanel"] {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.emptyCard .cardText small {
+  font-size: calc(9 * var(--u));
+  line-height: 1.1;
+}

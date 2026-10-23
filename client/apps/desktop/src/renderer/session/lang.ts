@@ -27,7 +27,12 @@ export const PREGAME_LANG_FAMILIES: readonly string[] = ["servers", "classes"];
 export const HUD_LANG_FAMILIES: readonly string[] = ["maps", "spells"];
 
 /** Familias de los paneles del personaje (sprint 21): textos de efectos (hechizos y objetos). */
-export const CHARACTER_LANG_FAMILIES: readonly string[] = ["effects"];
+export const CHARACTER_LANG_FAMILIES: readonly string[] = [
+  "effects",
+  // Oficios (T8): nombres y medallones, y recetas (`skills`, `items` e `interactiveobjects` ya van).
+  "jobs",
+  "crafts",
+];
 
 /** Familias del inventario (sprint 21): panoplias y estadísticas base de los objetos (`effects` va arriba). */
 export const INVENTORY_LANG_FAMILIES: readonly string[] = [

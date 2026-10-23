@@ -31,6 +31,7 @@ import {
   useState,
 } from "react";
 
+import { JobsHost } from "./JobsHost";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
 import { SpellIcon, useSpellIconAtlas } from "./spellIcons";
 
@@ -47,7 +48,7 @@ function isEditable(target: EventTarget | null): boolean {
   );
 }
 
-/** `C` y `S` abren y cierran Ficha y Hechizos (sin modificadores y fuera de los campos de texto). */
+/** `C`, `S` y `J` abren y cierran Ficha, Hechizos y Oficios (sin modificadores y fuera de los campos de texto). */
 function usePanelShortcuts(active: boolean): void {
   useEffect(() => {
     if (!active) return;
@@ -65,6 +66,7 @@ function usePanelShortcuts(active: boolean): void {
       const key = event.key.toLowerCase();
       if (key === "c") togglePanel("character");
       else if (key === "s") togglePanel("spells");
+      else if (key === "j") togglePanel("jobs");
       else return;
       event.preventDefault();
     };
@@ -241,6 +243,9 @@ export function CharacterPanels({
       )}
       {open.includes("spells") && (
         <SpellsHost state={state} lang={lang} assetsBaseUrl={assetsBaseUrl} />
+      )}
+      {open.includes("jobs") && (
+        <JobsHost state={state} lang={lang} assetsBaseUrl={assetsBaseUrl} />
       )}
     </>
   );

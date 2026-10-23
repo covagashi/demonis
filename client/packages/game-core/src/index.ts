@@ -351,6 +351,7 @@ export {
   itemTemplateOf,
   itemTypeOf,
 } from "./rules/equipment";
+export { craftXp, JOB_XP_RATE, jobLevelForSlots } from "./rules/jobCraft";
 export { JOB_MAX_LEVEL, jobWorkshopSlots } from "./rules/jobSlots";
 export { regeneratedHp } from "./rules/regen";
 export {
@@ -446,6 +447,18 @@ export {
   selectBag,
   selectEquipped,
 } from "./selectors/inventory";
+export {
+  type HarvestRow,
+  type JobCard,
+  type JobDetail,
+  type JobsOverview,
+  type RecipeIngredient,
+  type RecipeRow,
+  type RecipeSkill,
+  type SkillRow,
+  selectJobDetail,
+  selectJobsOverview,
+} from "./selectors/jobSheet";
 export {
   JOBS_PER_PAGE,
   type JobsPage,
