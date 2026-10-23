@@ -168,4 +168,62 @@ describe("FriendsPanel", () => {
       on: true,
     });
   });
+
+  function renderPanel(
+    state: SessionState,
+    onIntent: (i: Intent) => IntentResult,
+  ) {
+    const tree = (st: SessionState) => (
+      <WindowManager store={memoryStore()}>
+        <FriendsPanel state={st} onIntent={onIntent} onClose={() => {}} />
+      </WindowManager>
+    );
+    const view = render(tree(state));
+    return (next: SessionState) => view.rerender(tree(next));
+  }
+
+  it("FriendsPanel adds an enemy by account and resyncs once with iL", () => {
+    const onIntent = vi.fn(() => ({ ok: true }) as IntentResult);
+    const update = renderPanel(makeState(), onIntent);
+    fireEvent.click(screen.getByRole("tab", { name: /Enemigos/ }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Nombre" }), {
+      target: { value: "*Cuenta" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Añadir" }));
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "addEnemyByAccount",
+      account: "Cuenta",
+    });
+    onIntent.mockClear();
+    // Llega `iAK` con el login de la cuenta: se pide `iL` una sola vez.
+    const withEnemy = makeState({
+      enemies: new Map([friend("login", { ...ONLINE, name: "Mala" })]),
+    });
+    update(withEnemy);
+    expect(onIntent).toHaveBeenCalledTimes(1);
+    expect(onIntent).toHaveBeenCalledWith({ type: "refreshEnemies" });
+    // La respuesta de `iL` trae otra lista y no vuelve a pedirla.
+    update(
+      makeState({
+        enemies: new Map([friend("Seudo", { ...ONLINE, name: "Mala" })]),
+      }),
+    );
+    expect(onIntent).toHaveBeenCalledTimes(1);
+  });
+
+  it("FriendsPanel shows FDEf of an enemy operation in the Enemies tab", () => {
+    const onIntent = vi.fn(() => ({ ok: true }) as IntentResult);
+    const update = renderPanel(makeState(), onIntent);
+    fireEvent.click(screen.getByRole("tab", { name: /Enemigos/ }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Nombre" }), {
+      target: { value: "Nadie" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Añadir" }));
+    update(
+      makeState({ lastError: { op: "remove", side: "friend", code: "f" } }),
+    );
+    expect(screen.getByRole("alert").textContent).toBe(
+      "Ese jugador no está conectado o no existe",
+    );
+  });
 });
