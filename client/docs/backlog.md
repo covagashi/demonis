@@ -432,3 +432,10 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - `EL` de los tipos 4 (tienda de jugador), 6, 8 (recaudador) y 15 (montura) se guarda en `ExchangeState.rawList` sin interpretar; los rellenan los sprints que abran esas ventanas.
 - `EsK` no trae rareza: los objetos del banco que llegan por `EsKO+` salen con rareza 0 aunque el `EL` inicial la trajera (100); si la UI la necesita, conservar la del `EL` por guid.
 - `buy` no comprueba kamas (el precio sale de la plantilla del lang, no del `EL`); sin kamas suficientes el servidor no responde nada, y la UI de T7 debe comprobar el precio.
+
+## Sprint 22 (PNJ, tiendas, intercambio y banco)
+
+- La etapa `pnpm pipeline item-prices` (precios `prix` del servidor) no está en `pipeline all`: añadirla o documentarla en el arranque de cada checkout.
+- Goldens reales del `EmKO+` de 4 campos (retirada parcial vista por el otro) y del `EV` sobre una petición pendiente.
+- Tienda: foco inicial en la pestaña y alto de los botones frente a la maqueta; borrar el aviso `EBE`/`ESE` al cambiar de pestaña o cantidad.
+- Captura de intercambio: cortar el escenario por tiempo como las otras tres.
