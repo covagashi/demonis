@@ -484,3 +484,14 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - Menú de jugador: ofrecer «Invitar al gremio» solo cuando `guild.members` esté cargado (hoy el servidor contesta `gJEa` si ya es miembro).
 - `sanitizeServerHtml` devuelve los saltos como `\n`; unificar con el `{br:true}` que describe el sprint en `CONTRACTS.md`.
 - Falta `fixtures/scenarios/sprint23-social.jsonl`: las capturas montan su escenario en memoria, como en el 22.
+
+## Sprint 24: sistemas del mundo
+
+- Etiqueta de dueño sobre la puerta (`HouseTag`, pregunta 4): el componente existe pero no se monta, porque el protocolo no da la celda de la puerta (`hP` solo trae el id de la casa). Hace falta sacar las puertas de los datos del mapa (objeto interactivo con skill 84) y engancharlo al ratón del renderer.
+- Retrato de la montura (pregunta 3): `RaceSwatch` pinta los colores de la raza; falta hornear el sprite 7002 con las zonas `c_peau`, `c_ray` y `c_patte` separadas para teñirlo como en la maqueta.
+- Montura: «Bonus al montarla» usa el texto largo del lang (`+5 a la vitalidad`), la maqueta pone «+5 Vitalidad»; hace falta una tabla de nombres cortos de característica.
+- Montura: sin botón en el menú del HUD (solo tecla D) y sin «Al establo» en la ventana de montura (se hace desde el cercado).
+- Cercado: el certificado no muestra nivel ni sexo de la montura (el cliente no parsea esos efectos del objeto); la cabecera dice «Cercado de otro jugador» porque `Rp` solo trae el id del dueño.
+- Taller: `ItemSlot` no pinta la cantidad 1, que la maqueta sí muestra; el estado «Esta combinación no es una receta» es casi inalcanzable porque «Fabricar» exige receta detectada.
+- Sin captura real (implementado según el Java): `EcEF`, `Ea4`, `Ee~` (crías), errores de `Er*`/`Ef*`, compra de cercado con éxito y `Rs`, `Im183` del zaapi.
+- Biome: aviso `noDescendingSpecificity` nuevo en `CraftWindow.module.css`, de la misma clase que los ya existentes en otras hojas.

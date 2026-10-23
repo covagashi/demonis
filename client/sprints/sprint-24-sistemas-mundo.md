@@ -268,7 +268,10 @@ pnpm test:e2e -- sprint24      # 1 passed
 
 | # | Pregunta | Impacto | Opción provisional |
 |---|---|---|---|
-| 1 | Formatos de `EMR`/`EMr`, `Rr`, `Er*`, `Ef*`, `Ee`, `Ef` | Bajo | Se capturan en T1; T3 y T4 esperan a esa tabla |
-| 2 | ¿El campo `c` de `lang.skills` es la lista de recetas de la habilidad? | Bajo | T3 lo comprueba con el JSON; si no, se deriva de `CR` y del oficio |
-| 3 | Sprite de montura en el panel (sprint 13) frente a icono de raza | Bajo | Icono de raza si el sprite no está horneado |
-| 4 | ¿Mostrar la etiqueta de dueño sobre todas las puertas del mapa? | Bajo | Solo al pasar el ratón por la puerta |
+| 1 | Formatos de `EMR`/`EMr`, `Rr`, `Er*`, `Ef*`, `Ee`, `Ef` | Resuelta (T1, 23-oct-2026) | Capturados en `fixtures/golden/{job,mount}/`; tabla campo a campo en `reports/sprint-24-t1.md` |
+| 2 | ¿El campo `c` de `lang.skills` es la lista de recetas de la habilidad? | Resuelta (T3, 23-oct-2026) | No: `c` es una condición (`J?V:-`); la lista de resultados es `cl`, cruzada con `CR` |
+| 3 | Sprite de montura en el panel (sprint 13) frente a icono de raza | Bajo | Marcador con los colores de la raza (`RaceSwatch`) porque el 7002 no está horneado con zonas de color; el muñeco teñido queda en backlog |
+| 4 | ¿Mostrar la etiqueta de dueño sobre todas las puertas del mapa? | Bajo | Solo al pasar el ratón por la puerta; el componente `HouseTag` existe pero no se monta, porque el protocolo no da la celda de la puerta (`hP` solo trae el id de la casa). En backlog |
+| 5 | `EcEI` vacía la mesa del servidor solo si la receta no existe (`JobAction.java:364-368, 482-486`) y no en las otras causas, y el paquete no las distingue | Resuelta (orquestador, 23-oct-2026) | El cliente vacía su mesa si al fabricar los ingredientes no coincidían con ninguna receta del lang (`CraftState.noRecipe`); si coincidían, la conserva |
+| 6 | Cofres con código (skills 104/105) no funcionan en el servidor | Resuelta (orquestador, 23-oct-2026) | Anotado en `docs/server-issues.md`; el cliente implementa el teclado según el Java y no se toca el servidor |
+| 7 | Botón de montura en el menú del HUD | Bajo | Solo tecla D: el banner tiene los 9 botones fijos de la maqueta |

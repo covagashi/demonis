@@ -31,6 +31,10 @@ Bloquean solo las tareas que dependen de ellas; el resto del trabajo sigue.
 | 23 | Variantes de gremio sin captura (`gJEo`, `gCEae`, `Im155`, `gIF`, `gIH`, `gITM`, `gITp`, `gITP` con datos) | Se implementan según el Java con `archivo:línea` y se marcan «del Java, sin captura»; no se insertan cercados, casas ni recaudadores por SQL en el servidor local |
 | 23 | `PIEf` (grupo lleno) sin captura: haría falta una novena cuenta | Se cubre con test de parser sobre el formato del Java y con el rechazo local a 8 miembros; no se crea otra cuenta de test |
 | 23 | Mapa de cada miembro del grupo para la opacidad «en otro mapa» (el servidor no lo manda en `PM`) | Se deduce de la última respuesta `IH` a `PW`, que el cliente pide al cambiar de mapa o de miembros; sin posición conocida se pinta como en mi mapa |
+| 24 | Formatos de `EMR`/`EMr`, `Rr`, `Er*`, `Ef*`, `Ee`, `Ef` | Capturados en `fixtures/golden/{job,mount}/`; tabla campo a campo en `reports/sprint-24-t1.md` |
+| 24 | ¿El campo `c` de `lang.skills` es la lista de recetas de la habilidad? | No: `c` es una condición (`J?V:-`); la lista de resultados es `cl`, cruzada con `CR` |
+| 24 | `EcEI` vacía la mesa del servidor solo si la receta no existe (`JobAction.java:364-368, 482-486`) y no en las otras causas, y el paquete no las distingue | El cliente vacía su mesa si al fabricar los ingredientes no coincidían con ninguna receta del lang (`CraftState.noRecipe`); si coincidían, la conserva |
+| 24 | Cofres con código (skills 104/105) no funcionan en el servidor | Anotado en `docs/server-issues.md`; el cliente implementa el teclado según el Java y no se toca el servidor |
 | 29 | ¿Qué sprint implementa el cambio de control en combate? | El sprint 17 (núcleo: `SC/AB/AI/Aa/SL/SLA/XC`, `controlledId`) y el 18 (barra y cabecera de la entidad controlada). T7 lo usa tal cual |
 | 29 | Estado `gladiatroolPending` que bloquea `Session.do` | Se acepta como ampliación de C4 (anotada en `docs/CONTRACTS.md`) |
 
@@ -237,10 +241,9 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 23 | 2 | Formatos de `gIB`, `gIF`, `gIH`, `gIT*`, `gJ*`, `gK*`, `gC*` | Se capturan en T1; T5 espera a esa tabla |
 | 23 | 3 | Assets de emblemas de gremio (`clips/emblems/`, 178) en el pipeline | Círculo con iniciales hasta que el pipeline los exporte |
 | 23 | 4 | ¿El chat guarda historial en disco entre sesiones? | No; solo memoria (1000 mensajes) |
-| 24 | 1 | Formatos de `EMR`/`EMr`, `Rr`, `Er*`, `Ef*`, `Ee`, `Ef` | Se capturan en T1; T3 y T4 esperan a esa tabla |
-| 24 | 2 | ¿El campo `c` de `lang.skills` es la lista de recetas de la habilidad? | T3 lo comprueba con el JSON; si no, se deriva de `CR` y del oficio |
-| 24 | 3 | Sprite de montura en el panel (sprint 13) frente a icono de raza | Icono de raza si el sprite no está horneado |
-| 24 | 4 | ¿Mostrar la etiqueta de dueño sobre todas las puertas del mapa? | Solo al pasar el ratón por la puerta |
+| 24 | 3 | Sprite de montura en el panel (sprint 13) frente a icono de raza | Marcador con los colores de la raza (`RaceSwatch`) porque el 7002 no está horneado con zonas de color; el muñeco teñido queda en backlog |
+| 24 | 4 | ¿Mostrar la etiqueta de dueño sobre todas las puertas del mapa? | Solo al pasar el ratón por la puerta; el componente `HouseTag` existe pero no se monta, porque el protocolo no da la celda de la puerta (`hP` solo trae el id de la casa). En backlog |
+| 24 | 7 | Botón de montura en el menú del HUD | Solo tecla D: el banner tiene los 9 botones fijos de la maqueta |
 | 25 | 1 | ¿Se acepta que el pipeline lea `00-kit/db-1.43.7/demonis_game.sql` para completar referencias que falten en `ISTA` (D §6.5)? | Sí, solo la columna `statsTemplate`, generado offline y con hash en el manifest; solo si T3 encuentra huecos |
 | 25 | 2 | Formato de la lista de ofertas propias en modo venta (el envío está vacío en `SocketManager.java:2470-2471`) | T1 lo captura; si no llega nada, la UI muestra solo lo que el cliente puso en esta sesión y lo anota |
 | 25 | 3 | Fórmula exacta de la tasa en la vista previa | La de `Hdv` (T1 la copia con su línea); si no se encuentra, se muestra «Tasa: N %» sin importe |
