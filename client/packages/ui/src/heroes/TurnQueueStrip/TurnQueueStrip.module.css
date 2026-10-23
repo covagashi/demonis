@@ -1,0 +1,97 @@
+/*
+ * Cola de turnos del equipo (sprint 20, T11 paso 4): 32 de alto, centrada arriba del mundo, con el
+ * fondo de la línea de turnos de la pelea (`--c-wood-950-70`, maqueta v10). Va en la capa de
+ * pelea, que no recibe el ratón: solo los retratos lo reciben.
+ */
+.strip {
+  position: absolute;
+  top: var(--space-2);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: calc(32 * var(--u));
+  padding: 0 var(--space-3) 0 calc(2 * var(--u));
+  background: var(--c-wood-950-70);
+  border: var(--bw-1) solid var(--c-light-20);
+  border-radius: var(--radius-pill);
+  color: var(--c-text-inverse);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  padding: 0;
+  overflow: hidden;
+  background: var(--c-parch-50);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: 50%;
+  opacity: 0.7;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.portrait:hover {
+  opacity: 1;
+}
+
+.portrait[data-serving] {
+  border: var(--bw-3) solid var(--c-accent);
+  opacity: 1;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initial {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.serving {
+  font-weight: var(--fw-bold);
+}
+
+.locked {
+  display: inline-flex;
+}
+
+.lock {
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+}
+
+.lock rect {
+  fill: currentcolor;
+}
+
+.hidden {
+  position: absolute;
+  width: calc(1 * var(--u));
+  height: calc(1 * var(--u));
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

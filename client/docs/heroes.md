@@ -383,6 +383,38 @@ callbacks), `heroSecrets.ts` (credenciales), `heroesSettings.ts` (`settings.hero
   (`Dcuno` principal y `Dcdos`), «Ver» pasa a `h1` y `Ctrl+clic` en el retrato a `h2`, ambos sin
   tráfico; `Alt+H` cierra y abre, `Esc` cierra.
 
+### 9.5 Panel Equipo del sprint 20 (T11)
+
+Componentes presentacionales nuevos en `packages/ui/src/heroes/`: `ReadySection` («Listo para
+salir», con `PlanDialog` y `usePlanDialog`), `FollowSection` («Navegación y seguimiento», con
+`formationPreview`) y `TurnQueueStrip`. `HeroesPanel` gana props opcionales (sin ellas pinta lo
+mismo que en el sprint 19): `readySection` y `followSection` (huecos bajo «Conexiones y ajustes»),
+`follow` (`WorldFollowSnapshot | null`; con `null` la tarjeta saca la casilla «Sigue» y «Sin
+seguimiento») y `onResumeFollow`. `HeroCard` gana `follow` (`HeroCardFollow`: estado de T8,
+«Reanudar» con un estado «Suspendido» y casilla «Sigue» sobre `follow.members`).
+
+Montaje en la app:
+
+- `HeroesPanelView` pinta las dos secciones con datos reales de lo que ya existe: maestro
+  previsto, botín y preferencias de `follow` (formación, gráficos, reanudar, miembros) se guardan
+  con `api.savePreferences`; tras guardar un `follow` distinto llama a `team.follow.invalidate()`.
+- `HeroesPanelApi.team: HeroTeamOrchestrators | null` (`{ planner, follow, preparation }`) y la prop
+  `team` de `HeroesHost`. **Hoy el host no los crea y vale `null`**: «Preparar la selección» y
+  «Agrupar en este mapa» salen deshabilitados («El planificador del equipo aún no está
+  disponible»), «Reunir a pie» deshabilitado, sin enlace de comandos clásicos ni línea de maestro
+  efectivo, y las tarjetas con «Sin seguimiento». Con `team`, el panel usa
+  `planner.plan/run/cancel` (con `shouldStop` para «Detener»), `follow.gather` (seleccionados
+  conectados menos el maestro efectivo), `follow.resume` y `preparation.run(includeDrop)`, y lee sus
+  instantáneas con `useSyncExternalStore`.
+- **Falta (lo cablea el orquestador):** un `TeamClient` por conexión (§11), `createTeamDashboard`,
+  `createTeamPlanner`, `createWorldFollow` (T8), `createTeamPreparation` (T10) e
+  `createInventoryTransfer` (T9) en el host, pasarlos en `team`, y `useHeroTeam()` (C8) sobre esas
+  instantáneas para T12. Los componentes ya reciben exactamente `PlannerSnapshot`,
+  `WorldFollowSnapshot` y `PreparationSnapshot`.
+- `HeroesTurnQueueSlot` (en `HeroesHost.tsx`) monta `TurnQueueStrip` en `hudFight` de `GameLayout`,
+  centrada arriba del mundo, con datos reales del gestor (`queue`, `servingId`, `locked`); clic en
+  un retrato = `manager.select`. Orden: la `queue` y detrás los demás héroes en pelea.
+
 ## 10. Héroes II (sprint 20): dónde vive cada pieza
 
 Fuentes: `sprints/sprint-20-heroes-ii.md` («Contexto mínimo»), `docs/CONTRACTS.md` C3, C4 y C8

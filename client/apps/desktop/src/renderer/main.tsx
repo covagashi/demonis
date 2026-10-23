@@ -10,7 +10,11 @@ import { FightOptionsButton } from "./fight/FightOptionsButton";
 import { FightPanels } from "./fight/FightPanels";
 import { createHeroesController } from "./heroes/controller";
 import { focusWorld } from "./heroes/focus";
-import { HeroesHost, HeroesPanelSlot } from "./heroes/HeroesHost";
+import {
+  HeroesHost,
+  HeroesPanelSlot,
+  HeroesTurnQueueSlot,
+} from "./heroes/HeroesHost";
 import { HeroesPanelView } from "./heroes/HeroesPanelView";
 import { installHeroesDemo } from "./heroes/heroesDemo";
 import { createHeroSecrets } from "./heroes/heroSecrets";
@@ -105,12 +109,17 @@ async function start(): Promise<void> {
       hudLeft={<ActiveHudLeft lang={lang} />}
       hudBottom={<ActiveBanner lang={lang} now={sessionNow} />}
       hudFight={
-        <ActiveFightHud
-          lang={lang}
-          assetsBaseUrl={assetsBaseUrl}
-          now={sessionNow}
-          options={<FightOptionsButton />}
-        />
+        <>
+          <ActiveFightHud
+            lang={lang}
+            assetsBaseUrl={assetsBaseUrl}
+            now={sessionNow}
+            options={<FightOptionsButton />}
+          />
+          {heroes === null ? null : (
+            <HeroesTurnQueueSlot assetsBaseUrl={assetsBaseUrl} />
+          )}
+        </>
       }
       hudWindows={
         <>

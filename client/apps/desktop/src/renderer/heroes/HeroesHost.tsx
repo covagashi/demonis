@@ -33,7 +33,11 @@ import {
   type SessionId,
   type SessionState,
   selectHeroCard,
+  type TeamPlanner,
+  type TeamPreparation,
+  type WorldFollow,
 } from "@dc/game-core";
+import { TurnQueueStrip } from "@dc/ui";
 import {
   createContext,
   type ReactElement,
@@ -61,6 +65,18 @@ import { installHeroesTestHooks } from "./testHooks";
 import { installTurnAttention, type WindowApi } from "./turnAttentionHost";
 import { useHeroShortcuts } from "./useHeroShortcuts";
 
+/**
+ * Orquestadores del equipo (sprint 20; `docs/heroes.md` §11): planificador (T6), seguimiento a
+ * pie (T8) y respaldo por comandos (T10). El host aún no los crea (falta el `TeamClient` por
+ * conexión, §9.5); mientras, `HeroesPanelApi.team` es `null` y el panel deshabilita lo que
+ * depende de ellos.
+ */
+export interface HeroTeamOrchestrators {
+  readonly planner: TeamPlanner;
+  readonly follow: WorldFollow | null;
+  readonly preparation: TeamPreparation | null;
+}
+
 /** Lo que recibe el panel Héroes (T8) al montarse en `HeroesPanelSlot`. */
 export interface HeroesPanelApi {
   readonly controller: HeroesController;
@@ -72,6 +88,8 @@ export interface HeroesPanelApi {
   readonly roster: HeroesRoster;
   /** Credenciales (`window.dc.secrets` y memoria); `null` sin puente. */
   readonly secrets: HeroSecrets | null;
+  /** Sprint 20: orquestadores del equipo; `null` mientras el host no los cree. */
+  readonly team: HeroTeamOrchestrators | null;
   close(): void;
   /**
    * Valida, aplica al momento y guarda con `heroesStore` (sin almacén, solo en memoria). Si el
@@ -122,6 +140,8 @@ export interface HeroesHostProps {
   readonly settings?: HeroesSettingsStore;
   /** Credenciales para el diálogo de cuenta (`heroSecrets.ts`). */
   readonly secrets?: HeroSecrets;
+  /** Sprint 20: orquestadores del equipo (planificador, seguimiento, comandos); sin ellos, `null`. */
+  readonly team?: HeroTeamOrchestrators;
   /**
    * Panel Héroes (T8): lo monta `HeroesPanelSlot` mientras `panelOpen`. Sin él, el hueco queda
    * vacío (`Alt+H` solo cambia el estado).
@@ -143,6 +163,7 @@ export function HeroesHost({
   store,
   settings,
   secrets,
+  team,
   renderPanel,
   windowApi,
   testHooks,
@@ -328,6 +349,7 @@ export function HeroesHost({
       storeError,
       roster,
       secrets: secrets ?? null,
+      team: team ?? null,
       close: () => setPanelOpen(false),
       saveRoster,
       savePreferences,
@@ -342,6 +364,7 @@ export function HeroesHost({
       storeError,
       roster,
       secrets,
+      team,
       saveRoster,
       savePreferences,
       saveControls,
@@ -376,6 +399,48 @@ export function HeroesPanelSlot(): ReactElement | null {
     return null;
   }
   return <>{value.renderPanel(value.panel)}</>;
+}
+
+/**
+ * Cola de turnos del equipo (sprint 20, T11): `TurnQueueStrip` arriba del mundo, en la capa de
+ * pelea (`hudFight` de `GameLayout`). Solo pinta durante una pelea con héroes del equipo; un clic
+ * en un retrato es `manager.select`. Sin `HeroesHost` (modo réplica), nada.
+ */
+export function HeroesTurnQueueSlot({
+  assetsBaseUrl,
+}: {
+  assetsBaseUrl: string;
+}): ReactElement | null {
+  const value = useContext(HeroesContext);
+  if (value === null) return null;
+  return <TurnQueueView assetsBaseUrl={assetsBaseUrl} />;
+}
+
+function TurnQueueView({
+  assetsBaseUrl,
+}: {
+  assetsBaseUrl: string;
+}): ReactElement | null {
+  const { controller } = useHeroesContext();
+  const snapshot = useHeroes();
+  return (
+    <TurnQueueStrip
+      snapshot={snapshot}
+      portraitUrl={(session) => {
+        const classId = session.character?.classId ?? null;
+        return classId === null
+          ? null
+          : `${assetsBaseUrl}artworks/symbols/${classId}.webp`;
+      }}
+      onSelect={(id) => {
+        try {
+          controller.manager.select(id);
+        } catch {
+          // Fila no disponible: el clic no hace nada.
+        }
+      }}
+    />
+  );
 }
 
 /**

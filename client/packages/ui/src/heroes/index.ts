@@ -22,16 +22,35 @@ export {
   DEMO_HEROES_ROSTER,
   DEMO_HEROES_SNAPSHOT,
 } from "./demoData";
-export type { HeroCardMode, HeroCardProps } from "./HeroCard";
+export {
+  DEMO_FOLLOW_SNAPSHOT,
+  DEMO_PLAN,
+  DEMO_PLANNER_IDLE,
+  DEMO_PLANNER_READY,
+  DEMO_PLANNER_RESULTS,
+  DEMO_PLANNER_RUNNING,
+  DEMO_TEAM_PREFERENCES,
+  DEMO_TEAM_SNAPSHOT,
+  DEMO_TURN_QUEUE_SNAPSHOT,
+} from "./demoTeam";
+export type { FollowSectionProps, FormationSlot } from "./FollowSection";
+export { FORMATIONS, FollowSection, formationPreview } from "./FollowSection";
+export type { HeroCardFollow, HeroCardMode, HeroCardProps } from "./HeroCard";
 export { HeroCard, heroCardMode, portraitModifierPressed } from "./HeroCard";
 export type { HeroesPanelProps, HeroesTab } from "./HeroesPanel";
 export { HeroesPanel } from "./HeroesPanel";
 export {
   heroRef,
+  isFollowMember,
   isPlannedMaster,
   isSelectedForActions,
+  withFollowMember,
   withSelected,
   withToggledMaster,
 } from "./preferences";
+export type { ReadySectionProps, TeamPlanControls } from "./ReadySection";
+export { PlanDialog, ReadySection, usePlanDialog } from "./ReadySection";
 export type { ShortcutsTabProps } from "./ShortcutsTab";
 export { ShortcutsTab } from "./ShortcutsTab";
+export type { TurnQueueStripProps } from "./TurnQueueStrip";
+export { TurnQueueStrip, turnQueueOrder } from "./TurnQueueStrip";

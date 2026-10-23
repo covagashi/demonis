@@ -159,6 +159,7 @@ de las pantallas previas queda quieta).
 | `Select` | Base UI `Select` | etiqueta encima y disparador como `TextField`, lista en pergamino con la activa en `--c-accent`; cerrado y deshabilitado | 19 T9 |
 | `HeroesPanel`, `HeroCard`, `ConnectionsSection` (`src/heroes/`) | propio | presentacionales: `HeroesSnapshot`, tarjetas de `selectHeroCard`, preferencias y callbacks; panel 440×800 a la derecha; tarjeta 408 (consultada `--c-parch-100` con borde 2 `--c-accent-soft`, turno activo borde 3 `--c-accent`); desconectada, conectando, esperando al usuario, mundo, combate, turnos y error de conexión | 19 T8 |
 | `ShortcutsTab`, `AccountDialog`, `CompositionsSection` (`src/heroes/`) | propio | presentacionales: atajos grabables con error de `cleanControls` bajo la fila; diálogo de cuenta de 420 (contraseña vacía conserva la guardada, recordar deshabilitado sin `secrets`); equipos guardados con `putComposition` | 19 T9 |
+| `ReadySection`, `FollowSection`, `TurnQueueStrip` (`src/heroes/`) | propio | presentacionales (sprint 20 T11): plan vacío con motivo, plan preparado (diálogo de 420 con cuenta atrás), en marcha (barra de etapa y «Detener»), resultados con icono (confirmado `--c-ok`, ya hecho `--c-text-muted`, rechazado `--c-danger`, incierto y parcial `--c-accent-gold`: no hay `--c-success` ni `--c-warning`); formación en botones de 72 con la rejilla de 7×7 dibujada con `formationTarget`, elegida con borde 2 `--c-accent`; franja de turnos de 32 con retratos de 28, el que juega con borde 3 `--c-accent` y los demás al 70 % | 20 T11 |
 
 ## Cifras
 

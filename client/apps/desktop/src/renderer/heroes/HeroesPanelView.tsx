@@ -24,13 +24,48 @@ import {
   type AccountInitial,
   type AccountSubmit,
   CompositionsSection,
+  FollowSection,
   HeroesPanel,
+  isSelectedForActions,
+  ReadySection,
   ShortcutsTab,
 } from "@dc/ui";
-import { type ReactElement, useCallback, useMemo, useState } from "react";
+import {
+  type ReactElement,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 import { type HeroesPanelApi, useHeroCards, useHeroes } from "./HeroesHost";
 import { restoreRows } from "./restoreRows";
+
+/** Algo con `snapshot()` y `on("change")` (orquestadores del sprint 20). */
+interface SnapshotSource<T> {
+  snapshot(): T;
+  on(event: "change", cb: (snapshot: T) => void): () => void;
+}
+
+const NO_SNAPSHOT = (): null => null;
+const NO_SUBSCRIBE = (): (() => void) => () => {};
+
+/** `useSyncExternalStore` sobre una fuente que puede faltar (orquestador aún no creado). */
+function useOptionalSnapshot<T>(source: SnapshotSource<T> | null): T | null {
+  const subscribe = useMemo(
+    () =>
+      source === null
+        ? NO_SUBSCRIBE
+        : (cb: () => void) => source.on("change", () => cb()),
+    [source],
+  );
+  const read = useMemo(
+    () => (source === null ? NO_SNAPSHOT : () => source.snapshot()),
+    [source],
+  );
+  return useSyncExternalStore(subscribe, read, read);
+}
 
 export interface HeroesPanelViewProps {
   readonly api: HeroesPanelApi;
@@ -90,7 +125,7 @@ export function HeroesPanelView({
   lang,
   assetsBaseUrl,
 }: HeroesPanelViewProps): ReactElement {
-  const { controller, roster, preferences, controls, secrets } = api;
+  const { controller, roster, preferences, controls, secrets, team } = api;
   const { manager, launcher } = controller;
   const snapshot = useHeroes();
   const ids = useMemo(
@@ -264,10 +299,54 @@ export function HeroesPanelView({
 
   const onPreferencesChange = useCallback(
     (next: HeroesPreferences) => {
-      void api.savePreferences(next);
+      const followChanged = next.follow !== preferences.follow;
+      void api.savePreferences(next).then((saved) => {
+        // Formación, gráficos o miembros nuevos: `world-follow` se vuelve a sincronizar (T8).
+        if (saved.ok && followChanged) team?.follow?.invalidate();
+      });
     },
-    [api],
+    [api, preferences.follow, team],
   );
+
+  // Sprint 20 (T11): planificador, seguimiento y comandos clásicos, si el host ya los creó.
+  const planner = useOptionalSnapshot(team?.planner ?? null);
+  const follow = useOptionalSnapshot(team?.follow ?? null);
+  const preparation = useOptionalSnapshot(team?.preparation ?? null);
+  const stopRef = useRef(false);
+  const planControls = useMemo(() => {
+    const orchestrator = team?.planner;
+    if (orchestrator === undefined) return { planner: null };
+    return {
+      planner,
+      onPlan: (kind: Parameters<typeof orchestrator.plan>[0]) =>
+        orchestrator.plan(kind),
+      onRun: (token: string) => {
+        stopRef.current = false;
+        void orchestrator
+          .run(token, { shouldStop: () => stopRef.current })
+          .catch(() => {});
+      },
+      onCancelPlan: (token: string) => orchestrator.cancel(token),
+    };
+  }, [team, planner]);
+  const worldFollow = team?.follow ?? null;
+  const teamPreparation = team?.preparation ?? null;
+  /** «Reunir a pie»: los seleccionados para las acciones, menos el maestro efectivo. */
+  const gather = useMemo(() => {
+    if (worldFollow === null) return undefined;
+    return () => {
+      const leader = worldFollow.leader()?.id ?? null;
+      const ids = snapshot.sessions
+        .filter(
+          (s) =>
+            s.id !== leader &&
+            s.status === "connected" &&
+            isSelectedForActions(preferences, s),
+        )
+        .map((s) => s.id);
+      if (ids.length > 0) worldFollow.gather(ids);
+    };
+  }, [worldFollow, snapshot.sessions, preferences]);
 
   return (
     <>
@@ -288,6 +367,40 @@ export function HeroesPanelView({
             onRecordingChange={api.setRecording}
           />
         }
+        readySection={
+          <ReadySection
+            enabled={snapshot.enabled}
+            sessions={snapshot.sessions}
+            preferences={preferences}
+            onPreferencesChange={onPreferencesChange}
+            {...planControls}
+            onStop={() => {
+              stopRef.current = true;
+            }}
+            {...(teamPreparation === null
+              ? {}
+              : {
+                  onClassicCommands: (includeDrop: boolean) => {
+                    void teamPreparation.run(includeDrop).catch(() => {});
+                  },
+                  preparation,
+                })}
+          />
+        }
+        followSection={
+          <FollowSection
+            enabled={snapshot.enabled}
+            preferences={preferences}
+            onPreferencesChange={onPreferencesChange}
+            follow={follow}
+            {...planControls}
+            {...(gather === undefined ? {} : { onGather: gather })}
+          />
+        }
+        follow={follow}
+        {...(worldFollow === null
+          ? {}
+          : { onResumeFollow: (id: SessionId) => worldFollow.resume(id) })}
         compositionsSection={
           <CompositionsSection
             roster={roster}

@@ -1,4 +1,5 @@
 import type {
+  FollowRowStatus,
   HeroCard as HeroCardData,
   HeroSessionView,
   PortraitModifier,
@@ -70,6 +71,17 @@ export function portraitModifierPressed(
   );
 }
 
+/** Seguimiento a pie de la tarjeta (sprint 20, T11 paso 3). */
+export interface HeroCardFollow {
+  /** `WorldFollow.status(sessionId)` (T8); `null` sin orquestador: «Sin seguimiento». */
+  status: FollowRowStatus | null;
+  /** Está en `heroes.preferences.follow.members` con `enabled` (casilla «Sigue»). */
+  member: boolean;
+  onMemberChange: (enabled: boolean) => void;
+  /** «Reanudar»: `WorldFollow.resume(sessionId)`; el botón sale con un estado «Suspendido». */
+  onResume?: () => void;
+}
+
 export interface HeroCardProps {
   /** Fila del gestor (`snapshot().sessions[i]`). */
   session: HeroSessionView;
@@ -87,8 +99,10 @@ export interface HeroCardProps {
   portraitModifier: PortraitModifier;
   /** Se puede conectar (la principal siempre; las secundarias, con el modo Héroes activo). */
   canConnect: boolean;
-  /** Estado del seguimiento (sprint 20); por defecto «Sin seguimiento». */
+  /** Texto libre del seguimiento (sprint 19); por defecto «Sin seguimiento». */
   followStatus?: ReactNode;
+  /** Sprint 20: estado de T8, «Reanudar» y casilla «Sigue». Manda sobre `followStatus`. */
+  follow?: HeroCardFollow;
   onSelect: () => void;
   onConnect: () => void;
   /** «Desconectar» y «Cancelar» (al conectar). */
@@ -170,6 +184,7 @@ export function HeroCard({
   portraitModifier,
   canConnect,
   followStatus,
+  follow,
   onSelect,
   onConnect,
   onDisconnect,
@@ -429,7 +444,31 @@ export function HeroCard({
         </div>
       )}
       <div className={styles.status}>
-        <span>{followStatus ?? t("heroes.card.follow.none")}</span>
+        {follow === undefined ? (
+          <span>{followStatus ?? t("heroes.card.follow.none")}</span>
+        ) : (
+          <div
+            className={styles.follow}
+            data-follow={follow.status?.kind ?? "none"}
+          >
+            <span className={styles.followText}>
+              {follow.status?.text ?? t("heroes.card.follow.none")}
+            </span>
+            {follow.status?.kind === "suspended" &&
+              follow.onResume !== undefined && (
+                <Button size="s" variant="primary" onClick={follow.onResume}>
+                  {t("heroes.card.follow.resume")}
+                </Button>
+              )}
+            <Checkbox
+              className={styles.followMember ?? ""}
+              label={t("heroes.card.follow.member")}
+              checked={follow.member}
+              disabled={!hasCharacter}
+              onCheckedChange={follow.onMemberChange}
+            />
+          </div>
+        )}
         {stateLine}
       </div>
       <div className={styles.actions}>
