@@ -139,6 +139,7 @@ export {
   type ModelIndex,
   type ModelRef,
 } from "./hdv/models";
+export { hdvLotIndex, hdvTax, isHdvLot } from "./hdv/rules";
 export {
   type ActionStatus,
   type AudioBus,
@@ -337,6 +338,16 @@ export type {
   FreeMountIntent,
   FriendsIntent,
   GuildIntent,
+  HdvBuyIntent,
+  HdvHistoryPageIntent,
+  HdvIntent,
+  HdvMarketQueryIntent,
+  HdvOpenTypeIntent,
+  HdvSalesQueryIntent,
+  HdvSearchIntent,
+  HdvSelectIntent,
+  HdvSellIntent,
+  HdvWithdrawIntent,
   HouseIntent,
   InviteToGuildIntent,
   KickFromGuildIntent,
@@ -580,6 +591,23 @@ export {
   selectTurnRemainingMs,
   type TimelineRow,
 } from "./selectors/fightView";
+export {
+  type HdvBuyView,
+  type HdvItemSetView,
+  type HdvLotGroup,
+  type HdvModelRow,
+  type HdvOfferRow,
+  type HdvReadView,
+  type HdvSelectedView,
+  type HdvSellRow,
+  type HdvSellView,
+  hdvTaxPreview,
+  isHdvBuyPending,
+  selectHdvBuyView,
+  selectHdvHistory,
+  selectHdvSellView,
+  selectHdvStats,
+} from "./selectors/hdv";
 export { selectHeroFightView } from "./selectors/heroFight";
 export {
   type HouseDialogView,

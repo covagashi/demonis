@@ -28,6 +28,7 @@ import { type FightOut, fight } from "./fight";
 import { type FriendsOut, friends } from "./friends";
 import { type GameOut, game } from "./game";
 import { type GuildOut, guild } from "./guild";
+import { type HdvOut, hdv } from "./hdv";
 import { type HeroesOut, heroes } from "./heroes";
 import { type HouseOut, house } from "./house";
 import { type HudOut, hud } from "./hud";
@@ -52,6 +53,7 @@ export type {
   GuildInfoSection,
   GuildOut,
 } from "./guild";
+export type { HdvDays, HdvOut, HdvSource } from "./hdv";
 export type { HeroesOut } from "./heroes";
 export type { HouseOut } from "./house";
 export type { HudOut } from "./hud";
@@ -73,6 +75,7 @@ export interface Out {
   readonly fight: FightOut;
   readonly heroes: HeroesOut;
   readonly exchange: ExchangeOut;
+  readonly hdv: HdvOut;
   readonly item: ItemOut;
   readonly job: JobOut;
   readonly dialog: DialogOut;
@@ -94,6 +97,7 @@ export const out: Out = Object.freeze({
   fight,
   heroes,
   exchange,
+  hdv,
   item,
   job,
   dialog,

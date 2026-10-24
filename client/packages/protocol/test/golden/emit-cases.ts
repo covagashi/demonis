@@ -658,6 +658,92 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: () => out.mount.closePark(),
     sample: "Rv",
   },
+  // Sprint 25 (mercadillo). `EMO-<oferta>|<cantidad>` coincide con `out.exchange.removeItem`
+  // (mismo byte), así que `out.hdv.withdraw` se prueba en `test/packets/hdv.test.ts`.
+  {
+    name: "out.hdv.types",
+    match: /^EHT(\d+)$/,
+    build: (m) => out.hdv.types(Number(g(m, 1))),
+    sample: "EHT34",
+  },
+  {
+    name: "out.hdv.lines",
+    match: /^EHl(\d+)$/,
+    build: (m) => out.hdv.lines(Number(g(m, 1))),
+    sample: "EHl289",
+  },
+  {
+    name: "out.hdv.price",
+    match: /^EHP(\d+)$/,
+    build: (m) => out.hdv.price(Number(g(m, 1))),
+    sample: "EHP289",
+  },
+  {
+    name: "out.hdv.buy",
+    match: /^EHB(\d+)\|([123])\|([1-9]\d*)$/,
+    build: (m) =>
+      out.hdv.buy(
+        Number(g(m, 1)),
+        [1, 10, 100][Number(g(m, 2)) - 1] ?? 0,
+        Number(g(m, 3)),
+      ),
+    sample: "EHB0|1|5",
+  },
+  {
+    name: "out.hdv.search",
+    match: /^EHS(\d+)\|(\d+)$/,
+    build: (m) => out.hdv.search(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "EHS34|289",
+  },
+  {
+    name: "out.hdv.sell",
+    match: /^EMO\+(\d+)\|([123])\|([1-9]\d*)$/,
+    build: (m) =>
+      out.hdv.sell(
+        Number(g(m, 1)),
+        [1, 10, 100][Number(g(m, 2)) - 1] ?? 0,
+        Number(g(m, 3)),
+      ),
+    sample: "EMO+563729|3|1000",
+  },
+  {
+    name: "out.hdv.history",
+    match: /^YHV\|(\d{1,12})\|(\d{1,4}|10000)$/,
+    build: (m) => out.hdv.history(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "YHV|1|0",
+  },
+  {
+    name: "out.hdv.sales",
+    match:
+      /^YHM\|(\d{1,12})\|H\|([0-9]|[1-7][0-9]|8[0-3])\|(1|7|30)\|(\d{1,3}|1000)\|([^|]*)$/,
+    build: (m) =>
+      out.hdv.sales(
+        Number(g(m, 1)),
+        Number(g(m, 2)),
+        Number(g(m, 3)),
+        Number(g(m, 4)),
+        decodeURIComponent(g(m, 5)),
+      ),
+    sample: "YHM|2|H|0|1|0|Bl%C3%A9",
+  },
+  {
+    name: "out.hdv.market",
+    match: /^YHM\|(\d{1,12})\|M\|(\d+)\|(1|7|30)\|([012])$/,
+    build: (m) =>
+      out.hdv.market(
+        Number(g(m, 1)),
+        Number(g(m, 2)),
+        Number(g(m, 3)),
+        Number(g(m, 4)),
+      ),
+    sample: "YHM|6|M|289|1|0",
+  },
+  {
+    name: "out.hdv.itemSet",
+    match: /^YIS\|(\d{1,12})\|(\d+)$/,
+    build: (m) => out.hdv.itemSet(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "YIS|1|2475",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */

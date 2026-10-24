@@ -51,6 +51,7 @@ import { FIGHT_ENTRIES, type FightPacket } from "./packets/fight";
 import { FRIENDS_ENTRIES, type FriendsPacket } from "./packets/friends";
 import { GAME_ENTRIES, type GamePacket } from "./packets/game";
 import { GUILD_ENTRIES, type GuildPacket } from "./packets/guild";
+import { HDV_ENTRIES, type HdvPacket } from "./packets/hdv";
 import { HEROES_ENTRIES, type HeroesPacket } from "./packets/heroes";
 import { HOUSE_ENTRIES, type HousePacket } from "./packets/house";
 import { HUD_ENTRIES, type HudPacket } from "./packets/hud";
@@ -106,6 +107,7 @@ export type ServerPacket =
   | HousePacket
   | MountPacket
   | ZaapPacket
+  | HdvPacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -162,6 +164,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...HOUSE_ENTRIES,
   ...MOUNT_ENTRIES,
   ...ZAAP_ENTRIES,
+  ...HDV_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

@@ -1,5 +1,6 @@
 import type { SessionId } from "../transport";
 import type { FightState } from "./fight";
+import { createDemonisHdvState } from "./hdv";
 import type {
   AccountState,
   Language,
@@ -94,7 +95,10 @@ export function createInitialState(sessionId: SessionId): SessionState {
     },
     exchange: null,
     dialog: null,
-    demonis: { heroTeam: { replies: new Map(), questTickets: [] } },
+    demonis: {
+      heroTeam: { replies: new Map(), questTickets: [] },
+      hdv: createDemonisHdvState(),
+    },
     world: createWorldSystemsState(),
     pending: {
       move: {

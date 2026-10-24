@@ -8,6 +8,7 @@
 
 import type { ItemInstance, PacketOf } from "@dc/protocol";
 
+import { createHdvState } from "../state/hdv";
 import type {
   ExchangeDistantItem,
   ExchangeLocalItem,
@@ -85,7 +86,10 @@ export function reduceExchangeCreate(
 ): SessionState {
   const base = state.exchange ?? emptyExchange(packet.type);
   // El banco o la tienda sustituyen al diálogo que los abrió (sprint 22 T2).
-  const exchange: ExchangeState = { ...base, type: packet.type, phase: "open" };
+  const { hdv: _previous, ...rest } = base;
+  const exchange: ExchangeState = { ...rest, type: packet.type, phase: "open" };
+  // `ECK10`/`ECK11`: mercadillo (sprint 25 T5), con estado nuevo en cada apertura.
+  if (packet.hdv !== undefined) exchange.hdv = createHdvState(packet.hdv);
   // `ECK0|<actor>` (tienda) y `ECK2|<actor>` (venta a PNJ): el dato es el id del actor.
   if ((packet.type === 0 || packet.type === 2) && packet.data !== null) {
     const npcId = Number(packet.data);

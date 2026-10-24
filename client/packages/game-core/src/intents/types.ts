@@ -1,5 +1,7 @@
 /** Tipos de las intenciones del sprint 04 (C4). */
 
+import type { HdvDays, HdvLot, HdvSource } from "@dc/protocol";
+
 import type { ChatItemRef } from "../chat/types";
 import type { Effect } from "../session/autoReplies";
 import type { HeroTeamAction } from "../state/heroTeam";
@@ -150,6 +152,76 @@ export interface CloseZaapIntent {
   type: "closeZaap";
 }
 export type ZaapIntent = UseZaapIntent | UseZaapiIntent | CloseZaapIntent;
+
+// Sprint 25 (mercadillo; `intents/hdv.ts`). `lot` es el tamaño del lote en unidades (1, 10 o 100).
+/** `EHT<categoría>`: abre una categoría del HDV en modo compra. */
+export interface HdvOpenTypeIntent {
+  type: "hdvOpenType";
+  /** Tipo de objeto (uno de `exchange.hdv.info.types`). */
+  category: number;
+}
+/** `EHl<id>` y `EHP<id>` (y `YIS<id>` si el modelo tiene panoplia). */
+export interface HdvSelectIntent {
+  type: "hdvSelect";
+  templateId: number;
+}
+/** `EHB<línea>|<lote>|<precio>`; el precio se toma de la línea. */
+export interface HdvBuyIntent {
+  type: "hdvBuy";
+  lineId: number;
+  lot: HdvLot;
+}
+/** `EHS<categoría>|<id>`. */
+export interface HdvSearchIntent {
+  type: "hdvSearch";
+  category: number;
+  templateId: number;
+}
+/** `EMO+<guid>|<lote>|<precio del lote>`: pone a la venta (modo venta). */
+export interface HdvSellIntent {
+  type: "hdvSell";
+  guid: number;
+  lot: HdvLot;
+  price: number;
+}
+/** `EMO-<idOferta>|1`: retira una oferta propia (modo venta). */
+export interface HdvWithdrawIntent {
+  type: "hdvWithdraw";
+  offerId: number;
+}
+/** `YHV|<req>|<página>`: «Mis ventas». */
+export interface HdvHistoryPageIntent {
+  type: "hdvHistoryPage";
+  page: number;
+}
+/** `YHM|<req>|H|…`: ventas propias filtradas («Estadísticas»). */
+export interface HdvSalesQueryIntent {
+  type: "hdvSalesQuery";
+  page: number;
+  days: HdvDays;
+  /** Tipo de objeto, 0 = todos. */
+  itemType: number;
+  /** Texto sin codificar (≤ 64 caracteres codificados). */
+  search: string;
+}
+/** `YHM|<req>|M|…`: mercado de un modelo. */
+export interface HdvMarketQueryIntent {
+  type: "hdvMarketQuery";
+  templateId: number;
+  days: HdvDays;
+  /** 0 jugadores, 1 HDV automático, 2 ambos. */
+  source: HdvSource;
+}
+export type HdvIntent =
+  | HdvOpenTypeIntent
+  | HdvSelectIntent
+  | HdvBuyIntent
+  | HdvSearchIntent
+  | HdvSellIntent
+  | HdvWithdrawIntent
+  | HdvHistoryPageIntent
+  | HdvSalesQueryIntent
+  | HdvMarketQueryIntent;
 /** `PI<nombre>`: invita a un jugador al grupo (sprint 16 T3). */
 export interface PartyInviteIntent {
   type: "partyInvite";
@@ -643,6 +715,7 @@ export type GuildIntent =
 export type Intent =
   | MountIntent
   | ZaapIntent
+  | HdvIntent
   | GuildIntent
   | FriendsIntent
   | BoostStatIntent

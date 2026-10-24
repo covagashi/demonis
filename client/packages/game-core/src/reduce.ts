@@ -44,6 +44,21 @@ import {
 } from "./reducers/exchange";
 import { reduceGuild } from "./reducers/guild";
 import {
+  reduceHdvHistory,
+  reduceHdvInfo,
+  reduceHdvItemSet,
+  reduceHdvLines,
+  reduceHdvLineUpdate,
+  reduceHdvMarket,
+  reduceHdvOfferAdded,
+  reduceHdvOfferRemoved,
+  reduceHdvOffers,
+  reduceHdvPrice,
+  reduceHdvSearch,
+  reduceHdvTemplates,
+  reduceHdvTemplateUpdate,
+} from "./reducers/hdv";
+import {
   reduceHeroQuestTicket,
   reduceHeroTeamReply,
 } from "./reducers/heroTeam";
@@ -214,9 +229,12 @@ function reducePacket(
     case "item.shortcutRemoved":
       return reduceItemShortcutRemoved(state, packet);
     case "info.message":
-      return reduceFriendConnect(
-        noteFightEnergy(reduceChat(state, packet, now), packet),
-        packet.entries,
+      return reduceHdvInfo(
+        reduceFriendConnect(
+          noteFightEnergy(reduceChat(state, packet, now), packet),
+          packet.entries,
+        ),
+        packet,
       );
     case "chat.message":
     case "chat.error":
@@ -375,6 +393,30 @@ function reducePacket(
     case "exchange.sellOk":
     case "exchange.sellError":
       return reduceExchangeShopResult(state, packet);
+    case "exchange.hdvTemplates":
+      return reduceHdvTemplates(state, packet);
+    case "exchange.hdvLines":
+      return reduceHdvLines(state, packet);
+    case "exchange.hdvPrice":
+      return reduceHdvPrice(state, packet);
+    case "exchange.hdvLineUpdate":
+      return reduceHdvLineUpdate(state, packet);
+    case "exchange.hdvTemplateUpdate":
+      return reduceHdvTemplateUpdate(state, packet);
+    case "exchange.hdvSearch":
+      return reduceHdvSearch(state, packet);
+    case "exchange.hdvOffers":
+      return reduceHdvOffers(state, packet);
+    case "exchange.hdvOfferAdded":
+      return reduceHdvOfferAdded(state, packet);
+    case "exchange.hdvOfferRemoved":
+      return reduceHdvOfferRemoved(state, packet);
+    case "demonis.hdvHistory":
+      return reduceHdvHistory(state, packet, now);
+    case "demonis.hdvMarket":
+      return reduceHdvMarket(state, packet, now);
+    case "demonis.itemSet":
+      return reduceHdvItemSet(state, packet, now);
     case "dialog.create":
       return reduceDialogCreate(state, packet);
     case "dialog.question":
