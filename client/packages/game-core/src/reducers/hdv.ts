@@ -53,6 +53,7 @@ export function reduceHdvTemplates(
       type: packet.type,
       soulType: isSoulType(packet.type),
       templates: packet.templates,
+      templatesPending: false,
     };
   });
 }
@@ -68,7 +69,7 @@ export function reduceHdvLines(
     }
     const lines = new Map<number, HdvLineView>();
     for (const line of packet.lines) lines.set(line.lineId, line);
-    return { ...hdv, lines };
+    return { ...hdv, lines, linesPending: false };
   });
 }
 
@@ -135,6 +136,7 @@ export function reduceHdvTemplateUpdate(
       selected: null,
       lines: new Map(),
       average: null,
+      linesPending: false,
     };
   });
 }
@@ -144,7 +146,17 @@ export function reduceHdvSearch(
   state: SessionState,
   packet: PacketOf<"exchange.hdvSearch">,
 ): SessionState {
-  return withHdv(state, (hdv) => ({ ...hdv, searchFound: packet.found }));
+  // `EHS` sin resultado no trae `EHL` ni `EHl`: la lista y las ofertas dejan de cargar.
+  return withHdv(state, (hdv) =>
+    packet.found
+      ? { ...hdv, searchFound: true }
+      : {
+          ...hdv,
+          searchFound: false,
+          templatesPending: false,
+          linesPending: false,
+        },
+  );
 }
 
 /** `EL` del modo venta: la lista completa de ofertas propias. */

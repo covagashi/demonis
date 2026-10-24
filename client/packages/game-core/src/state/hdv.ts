@@ -97,6 +97,13 @@ export interface HdvState {
   lastMessage: HdvMessage | null;
   /** Resultado de la última búsqueda `EHS` (`null` mientras no haya respuesta). */
   searchFound: boolean | null;
+  /**
+   * Se ha pedido una categoría (`EHT` o `EHS`) y aún no ha llegado su `EHL` (ni un `EHS` sin
+   * resultado): la ventana pinta la lista cargando y no «categoría vacía» (sprint 25 T6).
+   */
+  templatesPending: boolean;
+  /** Se ha seleccionado un modelo y aún no ha llegado su `EHl` (ni `EHM-`): ofertas cargando. */
+  linesPending: boolean;
   sell: HdvSellState;
 }
 
@@ -112,6 +119,8 @@ export function createHdvState(info: HdvInfo): HdvState {
     pendingBuy: null,
     lastMessage: null,
     searchFound: null,
+    templatesPending: false,
+    linesPending: false,
     sell: { offers: [], listed: false, session: [] },
   };
 }

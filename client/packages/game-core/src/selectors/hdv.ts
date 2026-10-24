@@ -70,6 +70,8 @@ export interface HdvSelectedView {
   /** `null` en las almas (id de monstruo) o si el lang no conoce el modelo. */
   model: HdvModel | null;
   average: number | null;
+  /** Se pidió `EHl` y aún no ha llegado (la ficha pinta «cargando», no «sin ofertas»). */
+  loadingLines: boolean;
   /** Grupos x1, x10 y x100 (siempre los tres, a veces vacíos). */
   groups: readonly HdvLotGroup[];
   /** Panoplia del modelo (pestaña «Panoplia»); `null` si no se ha pedido. */
@@ -89,6 +91,8 @@ export interface HdvBuyView {
   models: readonly HdvModelRow[];
   /** Modelos de la categoría sin filtrar. */
   totalModels: number;
+  /** Se pidió una categoría (`EHT`/`EHS`) y su `EHL` aún no ha llegado. */
+  loadingModels: boolean;
   selected: HdvSelectedView | null;
   kamas: number;
   /** Hay una compra sin responder (y no ha caducado). */
@@ -194,6 +198,7 @@ function selectedView(
     templateId,
     model: hdv.soulType ? null : (index.get(templateId) ?? null),
     average: hdv.average,
+    loadingLines: hdv.linesPending,
     groups,
     itemSet,
   };
@@ -228,6 +233,7 @@ export function selectHdvBuyView(
     soulType: hdv.soulType,
     models,
     totalModels: hdv.templates.length,
+    loadingModels: hdv.templatesPending,
     selected: selectedView(state, index, now),
     kamas: state.inventory.kamas,
     buyPending: isHdvBuyPending(state, now),

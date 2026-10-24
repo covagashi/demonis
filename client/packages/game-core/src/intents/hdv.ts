@@ -153,6 +153,8 @@ export function hdvOpenTypeIntent(
     average: null,
     pendingBuy: null,
     searchFound: null,
+    templatesPending: true,
+    linesPending: false,
   };
   return sends(withHdv(state, next), out.hdv.types(category));
 }
@@ -178,6 +180,7 @@ export function hdvSelectIntent(
     selected: templateId,
     lines: new Map(),
     average: null,
+    linesPending: true,
   };
   const withSel = withHdv(state, next);
   const plan = planItemSet(withSel, next, templateId, now, lang);
@@ -253,6 +256,8 @@ export function hdvSearchIntent(
     average: null,
     pendingBuy: null,
     searchFound: null,
+    templatesPending: true,
+    linesPending: true,
   };
   const withSel = withHdv(state, next);
   const plan = planItemSet(withSel, next, templateId, now, lang);

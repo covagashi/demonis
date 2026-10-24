@@ -111,6 +111,32 @@ describe("selectHdvBuyView", () => {
     expect(sel?.groups[2]?.rows[0]?.unitPrice).toBe(900);
   });
 
+  it("reports loading models and lines until EHL and EHl arrive", () => {
+    let s = feed(reduce, worldState(), [
+      "ECK11|1,10,100;9;1.0;2000;400;-1;1500",
+    ]);
+    s = run(s, { type: "hdvOpenType", category: 9 });
+    expect(selectHdvBuyView(s, INDEX, NO_FILTER, 0)?.loadingModels).toBe(true);
+    s = feed(reduce, s, ["EHL9|2475;768"]);
+    expect(selectHdvBuyView(s, INDEX, NO_FILTER, 0)?.loadingModels).toBe(false);
+    s = run(s, { type: "hdvSelect", templateId: 768 });
+    expect(
+      selectHdvBuyView(s, INDEX, NO_FILTER, 0)?.selected?.loadingLines,
+    ).toBe(true);
+    // Un `EHl` de otro modelo no cierra la carga; el del seleccionado, sí (aunque venga vacío).
+    s = feed(reduce, s, ["EHl2475|1;;10;;;2475", "EHl768|"]);
+    const sel = selectHdvBuyView(s, INDEX, NO_FILTER, 0)?.selected;
+    expect(sel?.loadingLines).toBe(false);
+    expect(sel?.groups.every((g) => g.rows.length === 0)).toBe(true);
+    // `EHS` sin resultado no trae `EHL` ni `EHl`: deja de cargar.
+    s = run(s, { type: "hdvSearch", category: 9, templateId: 999 });
+    expect(selectHdvBuyView(s, INDEX, NO_FILTER, 0)?.loadingModels).toBe(true);
+    s = feed(reduce, s, ["EHS"]);
+    const after = selectHdvBuyView(s, INDEX, NO_FILTER, 0);
+    expect(after?.loadingModels).toBe(false);
+    expect(after?.selected?.loadingLines).toBe(false);
+  });
+
   it("reports pending buys until they expire", () => {
     let s = opened();
     s = run(s, { type: "hdvBuy", lineId: 8, lot: 1 }, 20_000);
