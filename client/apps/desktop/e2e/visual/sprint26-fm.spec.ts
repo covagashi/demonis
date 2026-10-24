@@ -15,6 +15,9 @@
  * 3. `history` (tras 40,4 s): el SN cuenta 1 y el conductor lanza el `seq` 3; el EC agota la runa y
  *    la serie para con «Runa agotada». Historial con tres tarjetas, la más reciente arriba.
  * 4. `uncertain` (70 s): velo sobre el centro con el aviso y solo «Cerrar».
+ *
+ * T7: segunda prueba, `sprint26-fm-native`: «Componentes especiales» pasa a `phase: "native"`, se
+ * ve el taller del sprint 24 con «Taller moderno» en su pie y la ventana moderna se oculta.
  */
 
 import { mkdtempSync, rmSync } from "node:fs";
@@ -128,6 +131,39 @@ test("sprint26: modern fm ready, series, history and uncertain", async () => {
     await expect(veil).toBeVisible({ timeout: 45000 });
     await still(page);
     await expect(page).toHaveScreenshot("sprint26-fm-uncertain.png", shot);
+  } finally {
+    await closeApp(launched);
+  }
+});
+
+test("sprint26: fm native phase shows craft with the modern button", async () => {
+  test.setTimeout(120_000);
+  let launched: Launched | undefined;
+  try {
+    launched = await open();
+    const { page } = launched;
+    const fm = page.getByRole("dialog", { name: "Forjamagia" });
+    const special = fm.getByRole("button", { name: "Componentes especiales" });
+    // Con el `ready` (1,2 s) el botón se habilita; la captura se hace antes de los 20 s del SC.
+    await expect(special).not.toHaveAttribute("aria-disabled", "true", {
+      timeout: 15000,
+    });
+    await special.click();
+
+    // T7: con `phase: "native"` solo se ve el taller del sprint 24, con «Taller moderno» a la
+    // izquierda de «Fabricar»; la moderna desaparece.
+    const craft = page.getByRole("dialog", { name: /^Taller/u });
+    await expect(craft).toBeVisible({ timeout: 10000 });
+    await expect(fm).toHaveCount(0);
+    const modern = craft.getByRole("button", { name: "Taller moderno" });
+    await expect(modern).toBeVisible();
+    await expect(modern).not.toHaveAttribute("aria-disabled", "true");
+    await expect(craft.getByRole("button", { name: "Fabricar" })).toBeVisible();
+    await still(page);
+    await expect(page).toHaveScreenshot("sprint26-fm-native.png", shot);
+    // La vuelta («Taller moderno» -> `fmToModern`) no se prueba aquí: con el reloj congelado el
+    // reducer la rechaza por `tooFast` (menos de 250 ms desde el último `S`); la cubre
+    // `fmCraftHosts.test.tsx`.
   } finally {
     await closeApp(launched);
   }

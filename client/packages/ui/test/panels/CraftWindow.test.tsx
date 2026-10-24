@@ -309,3 +309,59 @@ describe("HarvestBar", () => {
     expect(screen.queryByText("+2 Trigo")).toBeNull();
   });
 });
+
+describe("CraftWindow in the fm native phase", () => {
+  function mountFm(
+    v: CraftView,
+    modern: { enabled: boolean } | null,
+    onModern = vi.fn(),
+  ) {
+    render(
+      <WindowManager store={memoryStore()}>
+        <CraftWindow
+          view={v}
+          inventory={INVENTORY}
+          lang={LANG}
+          objectName="Horno"
+          onIntent={vi.fn(() => ({ ok: true }) as const)}
+          onClose={vi.fn()}
+          modern={modern}
+          onModern={onModern}
+        />
+      </WindowManager>,
+    );
+    return { onModern };
+  }
+
+  it("CraftWindow shows modern button in fm native phase", () => {
+    const { onModern } = mountFm(view(), { enabled: true });
+    const button = screen.getByRole("button", { name: "Taller moderno" });
+    expect(button.getAttribute("aria-disabled")).not.toBe("true");
+    // A la izquierda de «Fabricar» en el pie.
+    const make = screen.getByRole("button", { name: "Fabricar" });
+    expect(
+      button.compareDocumentPosition(make) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    fireEvent.click(button);
+    expect(onModern).toHaveBeenCalledTimes(1);
+  });
+
+  it("CraftWindow has no modern button outside the fm workshop", () => {
+    mountFm(view(), null);
+    expect(screen.queryByRole("button", { name: "Taller moderno" })).toBeNull();
+  });
+
+  it("CraftWindow modern button disabled with ingredients", () => {
+    const { onModern } = mountFm(
+      view({ ingredients: [{ guid: 1, templateId: 285, quantity: 2 }] }),
+      { enabled: false },
+    );
+    const button = screen.getByRole("button", { name: "Taller moderno" });
+    expect(
+      button.hasAttribute("disabled") ||
+        button.getAttribute("aria-disabled") === "true",
+    ).toBe(true);
+    fireEvent.click(button);
+    expect(onModern).not.toHaveBeenCalled();
+  });
+});

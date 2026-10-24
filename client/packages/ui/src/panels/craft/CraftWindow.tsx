@@ -33,6 +33,7 @@ import { Button } from "../../components/Button";
 import { ItemSlot } from "../../components/ItemSlot";
 import { NumberInput } from "../../components/NumberInput";
 import { Tabs } from "../../components/Tabs";
+import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
@@ -59,6 +60,13 @@ export interface CraftWindowProps {
   iconFor?: (templateId: number) => string | null;
   /** Medallón del oficio de la cabecera. */
   medallion?: ReactNode;
+  /**
+   * Taller de forjamagia de Demonis en fase nativa (sprint 26, T7): enseña «Taller moderno» a la
+   * izquierda de «Fabricar». `enabled` es `false` con ingredientes o serie en la mesa.
+   */
+  modern?: { enabled: boolean } | null;
+  /** «Taller moderno»: la app envía `fmToModern`. */
+  onModern?: () => void;
 }
 
 interface Placement {
@@ -85,6 +93,8 @@ export function CraftWindow({
   onClose,
   iconFor,
   medallion,
+  modern = null,
+  onModern,
 }: CraftWindowProps): ReactElement {
   const [times, setTimes] = useState(1);
   const [query, setQuery] = useState("");
@@ -591,6 +601,21 @@ export function CraftWindow({
               <Button disabled={busy || empty} onClick={clear}>
                 {t("craft.clear")}
               </Button>
+              {modern !== null && (
+                <Tooltip
+                  content={t("craft.modernLocked")}
+                  disabled={modern.enabled}
+                  side="top"
+                >
+                  <Button
+                    variant="primary"
+                    disabled={!modern.enabled}
+                    onClick={() => onModern?.()}
+                  >
+                    {t("craft.modern")}
+                  </Button>
+                </Tooltip>
+              )}
               {serie ? (
                 <Button
                   variant="danger"

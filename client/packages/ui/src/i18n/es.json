@@ -1233,6 +1233,8 @@
   "craft.make": "Fabricar",
   "craft.stop": "Detener",
   "craft.close": "Cerrar",
+  "craft.modern": "Taller moderno",
+  "craft.modernLocked": "Retira los componentes y detén la serie",
   "craft.tabBag": "Bolsa",
   "craft.tabRecipes": "Recetas ({n})",
   "craft.bagEmpty": "No llevas ingredientes de este taller",
