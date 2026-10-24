@@ -2,10 +2,10 @@ HECHO
 
 # Sprint 27: Demonis, logros, bestiario y enciclopedia
 
-Estado: **HECHO** (24-oct-2026), pendiente solo de que el usuario apruebe las capturas `sprint27-*` (y las cuatro
-de HUD y Héroes regeneradas por el botón «+») y de grabar con el Flash lo que manda el loader (T1, paso 4: no hay
-cliente Flash en la Ally). Hechas T1 a T9 y la revisión final (`s27_final`, Opus 5.5) con su ronda 1. Sin CI de
-GitHub (commits con `[skip ci]`); verificado en local.
+Estado: **HECHO** (24-oct-2026). El usuario aprobó el 24-oct-2026 las capturas `sprint27-*` y las regeneradas de
+HUD y Héroes. Pendiente solo de grabar con el Flash lo que manda el loader (T1, paso 4: no hay cliente Flash en la
+Ally). Hechas T1 a T9 y la revisión final (`s27_final`, Opus 5.5) con su ronda 1. Sin CI de GitHub (commits con
+`[skip ci]`); verificado en local.
 
 **Dependencias.** 26 en `HECHO`.
 
@@ -60,7 +60,7 @@ $ cd apps/desktop && xvfb-run -a pnpm exec playwright test --project=ui sprint27
  6 passed (8 capturas)
 ```
 
-## Capturas (pendientes de aprobación, solo Linux)
+## Capturas (aprobadas por el usuario el 24-oct-2026, solo Linux)
 
 - `sprint27-achievements.spec.ts-snapshots/`: `synthesis`, `category`, `rewards` y `pinned` (extra).
 - `sprint27-encyclopedia.spec.ts-snapshots/`: `bestiary-boss` (Glourséleste), `bestiary-drops`, `encyclopedia-items`.
@@ -106,6 +106,5 @@ El criterio pedía 7 capturas; son 8 por la del panel de seguidos.
 
 ## Pendiente
 
-- Aprobación del usuario de las capturas `sprint27-*` y de las regeneradas de HUD, Héroes y sprints 21 a 23.
 - T1 paso 4: grabar con el Flash las líneas `.succes` del loader (confirma `|` final y `recuperer`).
 - Mejoras opcionales de la revisión final en `docs/backlog.md`.
