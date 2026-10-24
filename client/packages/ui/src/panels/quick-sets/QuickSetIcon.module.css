@@ -1,0 +1,19 @@
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Sin fichero de icono: el número sobre el pergamino. */
+.number {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+  background: var(--c-parch-300);
+  border-radius: var(--radius-m);
+}

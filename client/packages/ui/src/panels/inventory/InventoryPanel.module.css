@@ -2,6 +2,7 @@
 .root {
   display: grid;
   grid-template-columns: calc(270 * var(--u)) calc(352 * var(--u)) 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--space-3);
   height: 100%;
 }
@@ -13,6 +14,8 @@
 /* Muñeco */
 .doll {
   position: relative;
+  grid-column: 1;
+  grid-row: 1;
   border: var(--bw-2) solid var(--c-line);
   border-radius: var(--radius-l);
   background: radial-gradient(
@@ -120,6 +123,8 @@
 /* Columna central */
 .mid {
   display: flex;
+  grid-column: 2;
+  grid-row: 1;
   min-height: 0;
   flex-direction: column;
 }
@@ -279,6 +284,8 @@
 /* Detalle */
 .detail {
   display: flex;
+  grid-column: 3;
+  grid-row: 1 / span 2;
   min-height: 0;
   flex-direction: column;
   gap: calc(6 * var(--u));
@@ -416,4 +423,10 @@
 
 .rarity3 {
   color: var(--c-rarity-legendary);
+}
+
+/* Tira de equipamientos rápidos (sprint 28): bajo la silueta y la mochila. */
+.quickSets {
+  grid-column: 1 / span 2;
+  grid-row: 2;
 }

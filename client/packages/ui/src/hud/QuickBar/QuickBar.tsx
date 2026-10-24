@@ -3,6 +3,7 @@ import type {
   IntentResult,
   QuickBarSlot,
   QuickBarTab,
+  QuickSetBlock,
   SpellBarEntry,
 } from "@dc/game-core";
 import {
@@ -27,6 +28,8 @@ export const QUICK_BAR_PENDING_MS = 3000;
 export const SPELL_DRAG_TYPE = "application/x-dc-spell";
 /** Acceso de objeto arrastrado de un hueco a otro: el dato es la posición de origen. */
 export const QUICK_ITEM_DRAG_TYPE = "application/x-dc-quick-item";
+/** Conjunto rápido arrastrado desde la tira del Inventario (sprint 28): el dato es su hueco 0..9. */
+export const QUICK_SET_DRAG_TYPE = "application/x-dc-quickset";
 
 export interface QuickBarSpellInfo {
   name: string;
@@ -58,7 +61,9 @@ export type QuickBarIntent = Extract<
       | "removeSpellShortcut"
       | "setItemShortcut"
       | "moveItemShortcut"
-      | "removeItemShortcut";
+      | "removeItemShortcut"
+      | "setQuickSetShortcut"
+      | "quickSetEquip";
   }
 >;
 
@@ -77,6 +82,10 @@ export interface QuickBarProps {
   onSpellActivate?: (spellId: number) => void;
   spellInfo?: (spellId: number) => QuickBarSpellInfo | undefined;
   itemInfo?: (templateId: number) => QuickBarItemInfo | undefined;
+  /** Sprint 28: URL del icono 1..30 de un conjunto; sin ella, las siglas «QS». */
+  quickSetIcon?: (icon: number) => string | null;
+  /** Sprint 28: motivo por el que no se puede equipar un conjunto ahora (`quickSetBlocked`). */
+  quickSetBlock?: QuickSetBlock | null;
   /**
    * Sprint 18: `"fight"` = barra de hechizos en pelea (pestaña «Hechizos» fija, disponibilidad por
    * hueco). Por defecto `"world"`.
@@ -188,6 +197,8 @@ export function QuickBar({
   onSpellActivate,
   spellInfo,
   itemInfo,
+  quickSetIcon,
+  quickSetBlock = null,
   mode = "world",
   availability,
   controlledName = null,
@@ -264,6 +275,13 @@ export function QuickBar({
       emit({ type: "moveSpellShortcut", spellId, position }, position);
       return;
     }
+    if (hasType(event, QUICK_SET_DRAG_TYPE)) {
+      const index = Number(data.getData(QUICK_SET_DRAG_TYPE));
+      if (!Number.isSafeInteger(index) || index < 0 || index > 9) return;
+      event.preventDefault();
+      emit({ type: "setQuickSetShortcut", position, index }, position);
+      return;
+    }
     if (hasType(event, QUICK_ITEM_DRAG_TYPE)) {
       const from = Number(data.getData(QUICK_ITEM_DRAG_TYPE));
       if (!Number.isSafeInteger(from) || from === position) return;
@@ -329,6 +347,7 @@ export function QuickBar({
           tab === "spells"
             ? hasType(event, SPELL_DRAG_TYPE)
             : hasType(event, QUICK_ITEM_DRAG_TYPE) ||
+              hasType(event, QUICK_SET_DRAG_TYPE) ||
               hasType(event, ITEM_DRAG_TYPE);
         if (!accepts) return;
         event.preventDefault();
@@ -423,16 +442,42 @@ export function QuickBar({
     const quickSet = content.kind === "quickSet";
     const info =
       content.kind === "item" ? itemInfo?.(content.templateId) : undefined;
-    const name = quickSet
-      ? t("hud.quickBar.quickSet", { index: content.index })
-      : (info?.name ?? `#${content.templateId}`);
+    const set = content.kind === "quickSet" ? content.set : undefined;
+    const name =
+      content.kind === "quickSet"
+        ? set === undefined
+          ? t("hud.quickBar.quickSet", { index: content.index })
+          : t("hud.quickBar.quickSetNamed", {
+              index: content.index,
+              name: set.name,
+            })
+        : (info?.name ?? `#${content.templateId}`);
     const quantity = info?.quantity;
+    const blocked = quickSet && quickSetBlock !== null;
+    const blockedReason =
+      blocked && quickSetBlock !== null
+        ? t(`inventory.quickSets.blocked.${quickSetBlock}`)
+        : null;
     return (
-      <Tooltip key={position} content={<HudTip title={name} />}>
+      <Tooltip
+        key={position}
+        content={
+          <HudTip
+            title={name}
+            {...(blockedReason === null ? {} : { detail: blockedReason })}
+          />
+        }
+      >
         <button
           {...common}
           aria-label={name}
           data-kind={quickSet ? "quickSet" : "item"}
+          data-disabled={blocked || undefined}
+          aria-disabled={blocked || undefined}
+          onClick={() => {
+            if (content.kind !== "quickSet" || blocked) return;
+            emit({ type: "quickSetEquip", index: content.index - 1 }, position);
+          }}
           draggable
           onDragStart={(event) => {
             event.dataTransfer.setData(QUICK_ITEM_DRAG_TYPE, String(position));
@@ -441,7 +486,7 @@ export function QuickBar({
           onDragEnd={(event) => onDragEndSlot(event, slot)}
         >
           <SlotIcon
-            icon={info?.icon}
+            icon={set === undefined ? info?.icon : quickSetIcon?.(set.icon)}
             name={quickSet ? t("hud.quickBar.quickSetTag") : name}
           />
           {quickSet && (

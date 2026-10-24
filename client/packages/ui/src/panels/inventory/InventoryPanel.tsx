@@ -18,6 +18,8 @@ import {
   itemLevelOf,
   itemSuperTypeOf,
   type LangData,
+  type QuickSetBlock,
+  quickSetBlocked,
   type SessionState,
   selectBag,
   selectEquipped,
@@ -46,6 +48,9 @@ import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { type I18nKey, t } from "../../i18n";
+import { QuickSetDialog } from "../quick-sets/QuickSetDialog";
+import { blockedText, QuickSetStrip } from "../quick-sets/QuickSetStrip";
+import { useQuickSetSlots } from "../quick-sets/useQuickSetSlots";
 import styles from "./InventoryPanel.module.css";
 import {
   itemDescription,
@@ -73,6 +78,10 @@ export interface InventoryPanelProps {
   iconFor?: (templateId: number) => string | null;
   /** Muñeco del personaje (canvas aparte montado por la app); sin él, el hueco queda vacío. */
   doll?: ReactNode;
+  /** Sprint 28: URL del icono 1..30 de un conjunto (`quickSetIconUrl`); sin ella, el número. */
+  quickSetIconFor?: (icon: number) => string | null;
+  /** Reloj de la sesión (para caducar el estado pendiente de un conjunto a los 3 s). */
+  now?: () => number;
 }
 
 const RARITY: readonly (ItemRarity | undefined)[] = [
@@ -116,6 +125,8 @@ export function InventoryPanel({
   onClose,
   iconFor,
   doll,
+  quickSetIconFor,
+  now,
 }: InventoryPanelProps): ReactElement {
   const menu = useContextMenu();
   const inFight = state.fight != null;
@@ -128,6 +139,14 @@ export function InventoryPanel({
   const [error, setError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<QuantityRequest | null>(null);
   const [amount, setAmount] = useState(1);
+
+  const [quickSetIndex, setQuickSetIndex] = useState<number | null>(null);
+  const quickSlots = useQuickSetSlots(state, now);
+  const blocked: QuickSetBlock | null = useMemo(
+    () => quickSetBlocked(state),
+    [state],
+  );
+  const quickSetError = state.inventory.quickSetError;
 
   const items = state.inventory.items;
   const equipped = useMemo(() => selectEquipped(state), [state]);
@@ -177,6 +196,17 @@ export function InventoryPanel({
     }
     showError(errorText(result.reason));
     return false;
+  };
+
+  const equipQuickSet = (index: number): void => {
+    const result = onIntent({ type: "quickSetEquip", index });
+    if (result.ok) {
+      showError(null);
+      return;
+    }
+    showError(
+      blocked !== null ? blockedText(blocked) : errorText(result.reason),
+    );
   };
 
   const matches = (item: ItemInstance): boolean => {
@@ -472,13 +502,17 @@ export function InventoryPanel({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
-          {(error !== null || inFight) && (
+          {(error !== null || quickSetError !== null || inFight) && (
             <div
               className={styles.band}
-              role={error === null ? "status" : "alert"}
-              data-tone={error === null ? "info" : "error"}
+              role={
+                error === null && quickSetError === null ? "status" : "alert"
+              }
+              data-tone={
+                error === null && quickSetError === null ? "info" : "error"
+              }
             >
-              {error ?? t("inventory.fight")}
+              {error ?? quickSetError ?? t("inventory.fight")}
             </div>
           )}
           {/* biome-ignore lint/a11y/useSemanticElements: la rejilla recibe soltados y no es un conjunto de campos */}
@@ -558,6 +592,18 @@ export function InventoryPanel({
           </div>
         </div>
 
+        <div className={styles.quickSets}>
+          <QuickSetStrip
+            slots={quickSlots}
+            blocked={blocked}
+            onEquip={equipQuickSet}
+            onOpen={setQuickSetIndex}
+            {...(quickSetIconFor === undefined
+              ? {}
+              : { iconFor: quickSetIconFor })}
+          />
+        </div>
+
         <aside className={styles.detail} aria-live="polite">
           {selectedItem === undefined ? (
             <div className={styles.none}>
@@ -599,6 +645,24 @@ export function InventoryPanel({
           )}
         </aside>
       </div>
+      <QuickSetDialog
+        open={quickSetIndex !== null}
+        index={quickSetIndex}
+        set={
+          quickSetIndex === null
+            ? null
+            : (quickSlots[quickSetIndex]?.set ?? null)
+        }
+        pending={
+          quickSetIndex === null
+            ? null
+            : (quickSlots[quickSetIndex]?.pending ?? null)
+        }
+        blocked={blocked}
+        onIntent={onIntent}
+        onClose={() => setQuickSetIndex(null)}
+        {...(quickSetIconFor === undefined ? {} : { iconFor: quickSetIconFor })}
+      />
       <Dialog
         open={quantity !== null}
         onCancel={() => setQuantity(null)}

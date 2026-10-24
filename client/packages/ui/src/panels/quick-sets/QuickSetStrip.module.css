@@ -1,0 +1,94 @@
+/* Tira de 10 botones de 36 con separación de 4 bajo la silueta del Inventario. */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: calc(9 * var(--u));
+  background: var(--c-parch-50);
+}
+
+.title {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  color: var(--c-text-muted);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(10, calc(36 * var(--u)));
+  gap: var(--space-1);
+}
+
+.slot {
+  position: relative;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  padding: 0;
+  overflow: hidden;
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: calc(7 * var(--u));
+  background: var(--c-parch-100);
+  box-shadow: inset 0 var(--bw-2) calc(3 * var(--u)) var(--c-shade-20);
+  cursor: pointer;
+}
+
+.slot[data-empty] {
+  border-style: dashed;
+  background: var(--c-parch-50-55);
+  box-shadow: none;
+}
+
+.slot[data-in-use] {
+  border: var(--bw-2) solid var(--c-accent);
+}
+
+.slot[data-pending] {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.slot[data-disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.slot:focus-visible {
+  outline: var(--bw-3) solid var(--c-accent);
+  outline-offset: var(--bw-1);
+}
+
+.icon {
+  position: absolute;
+  inset: calc(3 * var(--u));
+  display: block;
+}
+
+.plus {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+  color: var(--c-text-muted);
+}
+
+.index {
+  position: absolute;
+  top: var(--bw-1);
+  left: var(--bw-2);
+  font-size: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  text-shadow:
+    0 var(--bw-1) var(--bw-1) var(--c-black),
+    0 0 var(--bw-2) var(--c-black);
+}
+
+.slot[data-empty] .index {
+  color: var(--c-text-muted);
+  text-shadow: none;
+}

@@ -177,7 +177,11 @@ async function start(): Promise<void> {
         <>
           <FightPanels lang={lang} />
           <CharacterPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
-          <InventoryPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <InventoryPanels
+            lang={lang}
+            assetsBaseUrl={assetsBaseUrl}
+            now={sessionNow}
+          />
           <DialogHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <ShopHost
             lang={lang}
