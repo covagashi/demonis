@@ -6,7 +6,9 @@
  */
 
 import type { Actor, ActorMovement } from "../actors/types";
+import { reduceHdvRetryDue, reduceHdvSent } from "../reducers/hdv";
 import { reduceZaapTimeout } from "../reducers/zaap";
+import type { HdvReadClass } from "../state/hdv";
 import type { OwnMoveState, SessionState } from "../state/types";
 
 export type LocalEvent =
@@ -19,7 +21,11 @@ export type LocalEvent =
   | { type: "fight.castTimeout"; openedAt: number }
   | { type: "fight.gameCreateSent" }
   // Sprint 24 (zaap): el `WU`/`Wu` enviado en `at` no tuvo respuesta.
-  | { type: "zaap.timeout"; at: number };
+  | { type: "zaap.timeout"; at: number }
+  // Sprint 25 (mercadillo): vence el plazo de un reintento tras `busy` o de una petición
+  // diferida (`dueAt`), y el planificador avisa de que ya envió la de `reqId`.
+  | { type: "hdv.retryDue"; cls: HdvReadClass; dueAt: number }
+  | { type: "hdv.sent"; cls: HdvReadClass; reqId: number };
 
 function withFightPending(
   state: SessionState,
@@ -54,7 +60,7 @@ function truncate(movement: ActorMovement, cell: number): ActorMovement | null {
 export function reduceLocal(
   state: SessionState,
   ev: LocalEvent,
-  _now: number,
+  now: number,
 ): SessionState {
   const { move } = state.pending;
   switch (ev.type) {
@@ -123,5 +129,9 @@ export function reduceLocal(
       return withFightPending(state, { gameCreateDue: false });
     case "zaap.timeout":
       return reduceZaapTimeout(state, ev.at);
+    case "hdv.retryDue":
+      return reduceHdvRetryDue(state, ev.cls, ev.dueAt, now);
+    case "hdv.sent":
+      return reduceHdvSent(state, ev.cls, ev.reqId);
   }
 }

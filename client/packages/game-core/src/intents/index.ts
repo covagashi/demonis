@@ -87,6 +87,17 @@ import {
   setMemberProfileIntent,
 } from "./guild";
 import {
+  hdvBuyIntent,
+  hdvHistoryPageIntent,
+  hdvMarketQueryIntent,
+  hdvOpenTypeIntent,
+  hdvSalesQueryIntent,
+  hdvSearchIntent,
+  hdvSelectIntent,
+  hdvSellIntent,
+  hdvWithdrawIntent,
+} from "./hdv";
+import {
   heroesEnableIntent,
   heroQuestReplayIntent,
   heroTeamActionIntent,
@@ -210,6 +221,16 @@ export type {
   FreeMountIntent,
   FriendsIntent,
   GuildIntent,
+  HdvBuyIntent,
+  HdvHistoryPageIntent,
+  HdvIntent,
+  HdvMarketQueryIntent,
+  HdvOpenTypeIntent,
+  HdvSalesQueryIntent,
+  HdvSearchIntent,
+  HdvSelectIntent,
+  HdvSellIntent,
+  HdvWithdrawIntent,
   HeroesEnableIntent,
   HeroQuestReplayIntent,
   HeroTeamActionIntent,
@@ -325,6 +346,15 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   useZaap: true,
   useZaapi: true,
   closeZaap: true,
+  hdvOpenType: true,
+  hdvSelect: true,
+  hdvBuy: true,
+  hdvSearch: true,
+  hdvSell: true,
+  hdvWithdraw: true,
+  hdvHistoryPage: true,
+  hdvSalesQuery: true,
+  hdvMarketQuery: true,
   requestGuildInfo: true,
   inviteToGuild: true,
   acceptGuildInvite: true,
@@ -522,6 +552,24 @@ export function handleIntent(
       return useZaapiIntent(state, intent, now);
     case "closeZaap":
       return closeZaapIntent(state, intent, now);
+    case "hdvOpenType":
+      return hdvOpenTypeIntent(state, intent, now);
+    case "hdvSelect":
+      return hdvSelectIntent(state, intent, now, lang);
+    case "hdvBuy":
+      return hdvBuyIntent(state, intent, now);
+    case "hdvSearch":
+      return hdvSearchIntent(state, intent, now, lang);
+    case "hdvSell":
+      return hdvSellIntent(state, intent, now);
+    case "hdvWithdraw":
+      return hdvWithdrawIntent(state, intent, now);
+    case "hdvHistoryPage":
+      return hdvHistoryPageIntent(state, intent, now);
+    case "hdvSalesQuery":
+      return hdvSalesQueryIntent(state, intent, now);
+    case "hdvMarketQuery":
+      return hdvMarketQueryIntent(state, intent, now);
     case "requestGuildInfo":
       return requestGuildInfoIntent(state, intent, now);
     case "inviteToGuild":

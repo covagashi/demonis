@@ -300,6 +300,37 @@ Añaden, no cambian. Tipos en `packages/protocol/src/packets/{zaap,job,mount,hou
   recolección usa `move.action` con tipo 501 (`GA;501`) del sprint 14. Razón en
   `client/packages/game-core/src/state/craft.ts:6-19`.
 
+### Ampliaciones (sprint 25)
+
+Añaden, no cambian. Tipos y parsers en `packages/protocol/src/packets/hdv.ts` (T2), emisores en
+`packages/protocol/src/emit/hdv.ts` (`out.hdv`). Formatos verificados con `fixtures/golden/hdv/` y
+`sprints/reports/sprint-25-t1.md`; cada parser cita su origen Java.
+
+- **Mercadillo nativo**: `exchange.hdvTemplates` (`EHL<tipo>|<id>;…`), `exchange.hdvLines`
+  (`EHl<id>|<línea>|…`, línea `<idLínea>;<efectos>;<p1>;<p10>;<p100>;<idModelo>`, `f186` pasa a `rarity`),
+  `exchange.hdvPrice` (`EHP`), `exchange.hdvLineUpdate` (`EHm-<línea>` / `EHm+<línea con '|'>`),
+  `exchange.hdvTemplateUpdate` (`EHM-<id>`) y `exchange.hdvSearch` (`EHSK` / `EHS`, `found`).
+- **Modo venta**: `exchange.hdvOffers` (`EL` con el intercambio de tipo 10 abierto, ofertas
+  `<idLínea>;<lote>;<idModelo>;<efectos>;<precio del lote>;<horas>` separadas por `|`),
+  `exchange.hdvOfferAdded` (`EmK+<idLínea>|<lote>|<idModelo>|<efectos>|<precio>|<horas>`, respuesta a
+  `EMO+`) y `exchange.hdvOfferRemoved` (`EmK-<idOferta>`, respuesta a `EMO-`). `EL` sigue siendo
+  `exchange.list` con cualquier otro tipo (entrada con `also: ["exchange.hdvOffers"]`).
+- **Demonis**: `demonis.hdvHistory` (`YHV`), `demonis.hdvMarket` (`YHM`, `mode: "H" | "M"`) y
+  `demonis.itemSet` (`YIS`), todos con `reqId`, `playerId` y `status`; los campos de datos solo existen con
+  `status: "ok"`.
+- **`exchange.create`** gana `hdv?: HdvInfo` (`{ mode: "buy" | "sell", lots, types, tax, levelMax,
+  maxAccountItems, sellHours }`), solo en `ECK10` (venta) y `ECK11` (compra); el campo `-1` de la cabecera se descarta.
+- **Emisores** `out.hdv`: `types`, `lines`, `price`, `buy(lineId, lot, price)`, `search`,
+  `sell(guid, lot, price)`, `withdraw(offerId, quantity)`, `history`, `sales`, `market`, `itemSet`. `lot` es el
+  tamaño en unidades (1, 10 o 100); el emisor lo traduce al código 1/2/3 del protocolo. Lanzan `RangeError`
+  fuera del rango que acepta el servidor (días ∉ {1,7,30}, origen ∉ 0..2, página, búsqueda codificada > 64,
+  línea > 60/420/80).
+- `parseEffectsWithRarity` (`items/itemString.ts`): efectos sin `f186` más la rareza, para `EHl`, `EHm`, `EL` y `EmK+`.
+
+**Desviaciones frente al spec** (`sprints/sprint-25-hdv-moderno.md`): `EHM` también acepta `+`;
+`EHl` a secas (sin id) es `templateId: null`; las `prices` de una línea son `[p1, p10, p100]` con `null`
+para el lote que no existe; la tasa llega como `number` (porcentaje).
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -700,6 +731,29 @@ Intenciones nuevas (`type` de cada una):
 Motivos de rechazo nuevos en `IntentFailure` (`intents/types.ts`, bloque «Sprint 24»): `noMount`,
 `notMountable` (montura sin capacidad de montar) y, en el zaap, `kamas` (no alcanza el coste) y `current`
 (destino igual al mapa actual). El resto de motivos que usan estas intenciones ya existían.
+
+### Ampliaciones (sprint 25)
+
+Añaden, no cambian. Estado en `state/hdv.ts`, reducers en `reducers/hdv.ts`, intenciones en `intents/hdv.ts` y
+selectores de vista en `selectors/hdv.ts`; el detalle y las firmas están en `sprints/reports/sprint-25-t2t5.md`.
+
+- `ExchangeState.hdv?: HdvState`: existe solo mientras dura el intercambio `ECK10`/`ECK11` (estado nuevo en
+  cada apertura). Campos: `info`, `type`, `soulType`, `templates`, `selected`, `lines` (por `lineId`),
+  `average`, `pendingBuy`, `lastMessage`, `searchFound` y `sell: { offers, listed, session }`. `EHl` y `EHP` solo
+  se aplican si son del modelo seleccionado; `EHL`, si es de la categoría abierta.
+- `DemonisState.hdv: DemonisHdvState`: `nextReqId` (contador por sesión desde 1), una ranura por clase
+  (`history`, `sales`, `market`, `itemSet`) con `reqId`, `query`, `status`, `data`, `sentAt`, `retried`, `dueAt` y
+  `resend`, la caché `itemSets` por modelo y `lastSentAt` por ventana del servidor. Solo cuenta la respuesta
+  del último `reqId` de cada clase.
+- Eventos locales (`movement/local.ts`): `hdv.retryDue` y `hdv.sent`; los atiende `movement/scheduler.ts`
+  (reintento único tras `busy` y envíos diferidos de `YIS`).
+- Intenciones (`intents/hdv.ts`): `hdvOpenType { category }`, `hdvSelect { templateId }`, `hdvBuy { lineId, lot }`,
+  `hdvSearch { category, templateId }`, `hdvSell { guid, lot, price }`, `hdvWithdraw { offerId }`,
+  `hdvHistoryPage { page }`, `hdvSalesQuery { page, days, itemType, search }` y
+  `hdvMarketQuery { templateId, days, source }`. Rechazos: `phase`, `fight`, `invalid`, `notFound`, `busy`,
+  `kamas` y `limit` (ya existían). **Desviación:** el campo del tipo de objeto se llama `category` o `itemType`
+  porque `type` es el discriminante de la intención.
+- `hdv/rules.ts`: `hdvTax(price, tax)` (aritmética `float` de Java, truncada), `hdvLotIndex`, `isHdvLot`.
 
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
@@ -1281,6 +1335,8 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 23-oct-2026 | C4 | Gremio (T5 del 23): `GuildState` ampliado sin renombrar `name` (`emblem`, `myRights`, `level`, `xp`, `haveTenMembers`, `note`, `announce`, `members: Map<id, GuildMember>`, `boosts`, `farms`, `houses`, `collectors`, `collectorFights`; las secciones son `null` hasta que llegan); `SocialState` gana `guildInvite` (la invitación llega sin gremio, por eso vive fuera de `guild`), `guildCreate` y `guildResult`; `guild/rights.ts` (`GUILD_RIGHTS`, `can`); intenciones `requestGuildInfo`, `inviteToGuild`, `acceptGuildInvite`, `refuseGuildInvite`, `kickFromGuild`, `setMemberProfile`, `editGuildNote`, `editGuildAnnounce`, `createGuild`, `closeGuildCreate`; `IntentFailure` `noRights`; kinds y emisores `guild.*` en C3 | 23 T5 |
 | 23-oct-2026 | C3 | Kinds `zaap.*` (`WC`, `Wc`, `WV`, `Wv`, `WUE`), `job.craftResult`, `job.craftRepeat`, `job.harvestEnd` (`YHQ`), `info.quantity` (`IQ`), `info.objectSign` (`IO`), `mount.*` (`Re`, `Rd`, `Rr`, `Rx`, `Rn`, `Rp`, `RD`, `Rv`), `exchange.stableMove` (`Ee`), `exchange.parkMove` (`Ef`), `house.*` (`hP`, `hL`, `hCK`, `hSK`, `hV`, `hG`, `KCK`/`KKE`/`KV`) y `mounts` en `exchange.create` (`ECK16`); sin `job.craftMove` ni `job.harvest` (se reutilizan `EmK`/`EMK` y `move.action` 501) | 24 T2 a T5 |
 | 23-oct-2026 | C4 | `SessionState.world` (`WorldSystemsState`: `zaap`, `mount`, `park`, `houses`, `codePad`, `craft`, `harvest`), intenciones de `zaap`, `craft`, `mount` y `house` y motivos `noMount`, `notMountable`, `kamas` y `current`; `ParkState` vive en `state/mount.ts` | 24 T2 a T5 |
+| 24-oct-2026 | C3 | Kinds `exchange.hdvTemplates`, `exchange.hdvLines`, `exchange.hdvPrice`, `exchange.hdvLineUpdate`, `exchange.hdvTemplateUpdate`, `exchange.hdvSearch`, `exchange.hdvOffers` (`EL` con tipo 10), `exchange.hdvOfferAdded` (`EmK+`), `exchange.hdvOfferRemoved` (`EmK-`), `demonis.hdvHistory`, `demonis.hdvMarket`, `demonis.itemSet`; `hdv?: HdvInfo` en `exchange.create` (`ECK10`/`ECK11`); `out.hdv` | 25 T2 |
+| 24-oct-2026 | C4 | `ExchangeState.hdv` (`HdvState`), `DemonisState.hdv` (`DemonisHdvState`, correlación por `reqId`), eventos locales `hdv.retryDue`/`hdv.sent`, intenciones `hdv*` y selectores `selectHdvBuyView`/`selectHdvSellView`/`selectHdvHistory`/`selectHdvStats` | 25 T5 |
 
 ## C9. Fixtures
 

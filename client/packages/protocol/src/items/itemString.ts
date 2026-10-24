@@ -134,6 +134,23 @@ export function itemFromFields(f: ItemFields): ItemInstance {
   return buildItem(f, raw);
 }
 
+/**
+ * Efectos de una línea u oferta del HDV (`EHl`, `EHm`, `EL`, `EmK+`): lista de efectos sin el
+ * pseudoefecto `f186`, que se separa y se devuelve como rareza (`HdvLine.java:146-150`,
+ * `f186#<100 + tier hex>#0#0#0d0+0`). Sin `f186` la rareza es 0 (tier 0).
+ */
+export function parseEffectsWithRarity(
+  text: string,
+  what = "effects",
+): { effects: ItemEffect[]; rarity: ItemRarity } {
+  const all = parseItemEffects(text, what);
+  const rarityRaw = all.find((e) => e.id === RARITY_EFFECT_ID)?.p1 ?? 0;
+  return {
+    effects: all.filter((e) => e.id !== RARITY_EFFECT_ID),
+    rarity: { raw: rarityRaw, tier: tierOf(rarityRaw) },
+  };
+}
+
 /** Lista de objetos concatenados, cada uno terminado en `;` (campo 10 de `ASK`). */
 export function parseItemList(text: string): ItemInstance[] {
   if (text === "") return [];

@@ -19,6 +19,7 @@ import { out } from "@dc/protocol";
 import type { Clock, TimerHandle } from "../clock";
 import { selectIsMyTurn } from "../selectors/fight";
 import { FIGHT_CAST_CLOSE_MS } from "../state/fight";
+import { type HdvReadClass, hdvRequestLine } from "../state/hdv";
 import type { SessionState } from "../state/types";
 import { ZAAP_SILENCE_TIMEOUT_MS } from "../state/zaap";
 import type { LocalEvent } from "./local";
@@ -48,6 +49,7 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
   let transmit: { at: number; handle: TimerHandle } | null = null;
   let cast: { openedAt: number; handle: TimerHandle } | null = null;
   let zaapWait: { at: number; handle: TimerHandle } | null = null;
+  const hdvRetries = new Map<string, TimerHandle>();
   let disposed = false;
 
   function clearCast(): void {
@@ -85,7 +87,54 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
     }
   }
 
+  function clearHdv(): void {
+    for (const handle of hdvRetries.values()) clock.clearTimeout(handle);
+    hdvRetries.clear();
+  }
+
+  /**
+   * Sprint 25: reintento (una vez) tras un `busy` de `YHV`/`YHM`/`YIS` y peticiones diferidas por
+   * la ventana de 200 ms de `YIS`. Un temporizador por `dueAt` pendiente; al vencer, el reducer
+   * reserva el `reqId` y deja `resend`, y aquí se envía la línea y se avisa con `hdv.sent`.
+   */
+  function syncHdv(state: SessionState): void {
+    const hdv = state.demonis.hdv;
+    const wanted = new Set<string>();
+    for (const cls of ["history", "sales", "market", "itemSet"] as const) {
+      const slot = hdv[cls];
+      if (slot.resend && slot.reqId !== null) {
+        const line = hdvRequestLine(cls, slot);
+        if (line !== null) opts.send(line);
+        opts.apply({ type: "hdv.sent", cls, reqId: slot.reqId });
+      }
+      const dueAt = slot.dueAt;
+      if (dueAt === null) continue;
+      const key = `${cls}:${dueAt}`;
+      wanted.add(key);
+      if (hdvRetries.has(key)) continue;
+      hdvRetries.set(
+        key,
+        clock.setTimeout(() => {
+          hdvRetries.delete(key);
+          if (!disposed) {
+            opts.apply({
+              type: "hdv.retryDue",
+              cls: cls as HdvReadClass,
+              dueAt,
+            });
+          }
+        }, dueAt - clock.now()),
+      );
+    }
+    for (const [key, handle] of hdvRetries) {
+      if (wanted.has(key)) continue;
+      clock.clearTimeout(handle);
+      hdvRetries.delete(key);
+    }
+  }
+
   function clearAll(): void {
+    clearHdv();
     clearZaapWait();
     for (const handle of acks.values()) clock.clearTimeout(handle);
     acks.clear();
@@ -180,6 +229,7 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
       }
       syncFight(state);
       syncZaap(state);
+      syncHdv(state);
     },
     dispose() {
       disposed = true;

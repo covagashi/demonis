@@ -8,6 +8,12 @@ import {
   parseItemEffects,
   parseItemString,
 } from "../items/itemString";
+import {
+  type HdvInfo,
+  type HdvOffersPacket,
+  parseHdvInfo,
+  parseHdvOffers,
+} from "./hdv";
 import { type Mount, parseMountList } from "./mount";
 
 /**
@@ -39,6 +45,11 @@ export interface ExchangeCreatePacket {
    * monturas ya parseadas. En el resto de tipos la propiedad no existe.
    */
   mounts?: { stable: Mount[]; paddock: Mount[] };
+  /**
+   * Solo en `ECK10` (venta) y `ECK11` (compra) del mercadillo (sprint 25 T2;
+   * `SocketManager.java:1426-1432`, `Hdv.java:70-74,262-264`). En el resto de tipos no existe.
+   */
+  hdv?: HdvInfo;
 }
 
 /** Movimiento de un objeto o de kamas; `qty` = solo cambia la cantidad de la pila. */
@@ -142,6 +153,7 @@ export interface ExchangeShopResultPacket {
 
 export type ExchangePacket =
   | ExchangeListPacket
+  | HdvOffersPacket
   | ExchangeStorageMovePacket
   | ExchangeShopResultPacket
   | ExchangeRequestPacket
@@ -194,6 +206,14 @@ function parseCreate(line: string): ExchangeCreatePacket {
         stable: parseMountList(stable),
         paddock: parseMountList(paddock),
       },
+    };
+  }
+  if (type === 10 || type === 11) {
+    return {
+      kind: "exchange.create",
+      type,
+      data,
+      hdv: parseHdvInfo(type, data),
     };
   }
   return { kind: "exchange.create", type, data };
@@ -338,9 +358,14 @@ function parseStorage(body: string): StorageList {
 }
 
 // common/SocketManager.java:1443,1853,1859,2471
-function parseList(line: string, ctx: ParseContext): ExchangeListPacket {
+function parseList(
+  line: string,
+  ctx: ParseContext,
+): ExchangeListPacket | HdvOffersPacket {
   const body = rest(line, "EL");
   const exchangeType = ctx.exchangeType ?? null;
+  // Modo venta del mercadillo (sprint 25 T2): ofertas propias.
+  if (exchangeType === 10) return parseHdvOffers(body);
   const packet: ExchangeListPacket = {
     kind: "exchange.list",
     exchangeType,
@@ -440,8 +465,9 @@ export const EXCHANGE_ENTRIES: readonly FamilyEntry<ExchangePacket>[] = [
   {
     prefix: "EL",
     kind: "exchange.list",
+    also: ["exchange.hdvOffers"],
     source:
-      "common/SocketManager.java:1443,1853,1859,2471; entity/npc/NpcTemplate.java:273-279",
+      "common/SocketManager.java:1443,1853,1859,2470-2486; entity/npc/NpcTemplate.java:273-279",
     parse: parseList,
   },
   {

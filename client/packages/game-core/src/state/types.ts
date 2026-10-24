@@ -33,6 +33,7 @@ import type {
   FightState,
   PendingFightState,
 } from "./fight";
+import type { DemonisHdvState, HdvState } from "./hdv";
 import type { HeroTeamState } from "./heroTeam";
 import type { WorldSystemsState } from "./world";
 
@@ -514,6 +515,8 @@ export interface ExchangeState {
   shop?: readonly ShopEntry[];
   /** Contenido del banco o cofre (`EL` con tipo 5, luego `EsK`); guid decimal del banco. */
   storage?: ExchangeStorage;
+  /** Mercadillo (`ECK10` venta, `ECK11` compra; sprint 25 T5): existe mientras dure ese intercambio. */
+  hdv?: HdvState;
   /** `EL` de un tipo aún sin interpretar (4, 6, 8, 15), tal cual (`docs/backlog.md`). */
   rawList?: string;
   /** Último resultado de `EBK`/`EBE`/`ESK`/`ESE`; `count` crece con cada uno. */
@@ -548,6 +551,8 @@ export interface DialogState {
  */
 export interface DemonisState {
   readonly heroTeam: HeroTeamState;
+  /** Lecturas `YHV`/`YHM`/`YIS` del mercadillo, correladas por `reqId` (sprint 25 T5). */
+  readonly hdv: DemonisHdvState;
   readonly [flag: string]: unknown;
 }
 /**
