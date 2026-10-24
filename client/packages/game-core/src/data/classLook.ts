@@ -10,40 +10,28 @@ import type {
   ResolvedAccessory,
 } from "../actors/types";
 import type { CharacterListItem } from "../selectors/preGame";
-
-/**
- * Clases modernas: `ModernClassVisualRegistry.java:11-66` (`resolvePlayerGfxId`), `[masculino,
- * femenino]` por clase.
- */
-const MODERN_GFX: Readonly<Record<number, readonly [number, number]>> = {
-  21: [31405, 31407],
-  22: [31437, 31438],
-  23: [31663, 31664],
-  24: [33179, 33180],
-  25: [33285, 33286],
-  26: [33498, 33499],
-  27: [33221, 33633],
-};
+import { MODERN_CLASSES, resolvePlayerGfx } from "./modernClasses";
 
 /** Clases del juego: 1 a 12 y las modernas 21 a 27 (`ModernClassRegistry.java:20-26`). */
 export const CLASS_IDS: readonly number[] = [
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 21, 22, 23, 24, 25, 26, 27,
 ];
 
-/** Gfx del cuerpo: `clase * 10 + sexo` (Player.java) o el de la tabla moderna. */
+/**
+ * Gfx del cuerpo: `clase * 10 + sexo` (Player.java) o el de la tabla moderna
+ * (`resolvePlayerGfx`, sprint 28 T5).
+ */
 export function classGfx(classId: number, sex: number): number {
-  const modern = MODERN_GFX[classId];
-  if (modern !== undefined) return modern[sex === 1 ? 1 : 0];
-  return classId * 10 + (sex === 1 ? 1 : 0);
+  return resolvePlayerGfx(classId, sex, classId * 10 + (sex === 1 ? 1 : 0));
 }
 
 /** Clase y sexo de un gfx de personaje, o `null` si no es de ninguna clase. */
 export function classOfGfx(
   gfx: number,
 ): { classId: number; sex: number } | null {
-  for (const [id, pair] of Object.entries(MODERN_GFX)) {
-    const sex = pair.indexOf(gfx);
-    if (sex !== -1) return { classId: Number(id), sex };
+  for (const c of MODERN_CLASSES) {
+    if (c.gfx.male === gfx) return { classId: c.id, sex: 0 };
+    if (c.gfx.female === gfx) return { classId: c.id, sex: 1 };
   }
   const classId = Math.floor(gfx / 10);
   const sex = gfx % 10;
