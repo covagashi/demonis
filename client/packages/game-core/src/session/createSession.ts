@@ -22,6 +22,7 @@
 import { out, parseServer } from "@dc/protocol";
 
 import type { Clock } from "../clock";
+import { CommandQueue } from "../intents/commands";
 import { handleIntent, type Intent, type IntentResult } from "../intents/index";
 import type { LangData } from "../lang/types";
 import { type LocalEvent, reduceLocal } from "../movement/local";
@@ -153,6 +154,34 @@ export function createSession(opts: CreateSessionOptions): Session {
     apply: applyLocal,
   });
 
+  // Cola de comandos de chat (sprint 27, T2): comparte `chat.lastSendAt["*"]` con `say`.
+  const commands = new CommandQueue({
+    clock,
+    send: (line) => transport.send(id, line),
+    lastSentAt: () => state.chat.lastSendAt["*"],
+    markSent: (at) => {
+      state = {
+        ...state,
+        chat: {
+          ...state.chat,
+          lastSendAt: { ...state.chat.lastSendAt, "*": at },
+        },
+      };
+      if (processing) return;
+      processing = true;
+      try {
+        notify();
+        pump();
+      } finally {
+        processing = false;
+      }
+    },
+    canSend: () =>
+      state.phase === "world" &&
+      state.character !== null &&
+      state.chat.channels.includes("*"),
+  });
+
   function applyLocal(ev: LocalEvent): void {
     if (disposed) return;
     state = reduceLocal(state, ev, clock.now());
@@ -272,6 +301,9 @@ export function createSession(opts: CreateSessionOptions): Session {
       switch (effect.type) {
         case "send":
           transport.send(id, effect.line);
+          break;
+        case "command":
+          commands.enqueue(effect.text, { key: effect.key });
           break;
         case "sendCredentials": {
           const creds = credentials;
@@ -393,6 +425,7 @@ export function createSession(opts: CreateSessionOptions): Session {
       if (disposed) return;
       disposed = true;
       scheduler.dispose();
+      commands.dispose();
       offLine();
       offStatus();
       queue.length = 0;
