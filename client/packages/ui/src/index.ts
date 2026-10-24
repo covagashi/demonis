@@ -85,7 +85,7 @@ export {
   TurnControls,
   TurnTimeline,
 } from "./fight";
-export { formatNumber } from "./format";
+export { formatNumber, toRoman } from "./format";
 export type {
   AccountDialogProps,
   AccountInitial,
@@ -283,6 +283,8 @@ export type {
 export { ParkSaleDialog, ParkWindow } from "./panels/park";
 export type { PartyFramesProps } from "./panels/party";
 export { PARTY_MAX, PartyFrames } from "./panels/party";
+export type { PrestigeWindowProps } from "./panels/prestige";
+export { formatPrestigePercent, PrestigeWindow } from "./panels/prestige";
 export type { ItemPrices, NpcShopProps } from "./panels/shop";
 export { NpcShop } from "./panels/shop";
 export type { StorageWindowProps } from "./panels/storage";

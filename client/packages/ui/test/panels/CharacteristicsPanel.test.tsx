@@ -80,3 +80,51 @@ describe("CharacteristicsPanel", () => {
     expect(screen.getByText("Cargando la ficha…")).toBeTruthy();
   });
 });
+
+describe("CharacteristicsPanel prestige crown", () => {
+  const rank0 = { rank: 0, xp: 22, needed: 3_703_616_000 };
+  const props = {
+    prestige: rank0,
+    onBoost: () => {},
+    onClose: () => {},
+  };
+
+  it("CharacteristicsPanel: crown only at level 200 or rank above 0", () => {
+    const open = vi.fn();
+    const { unmount } = render(
+      <WindowManager store={memoryStore()}>
+        <CharacteristicsPanel
+          sheet={makeSheet()}
+          onOpenPrestige={open}
+          {...props}
+        />
+      </WindowManager>,
+    );
+    expect(screen.queryByRole("button", { name: "Prestigio" })).toBeNull();
+    unmount();
+
+    render(
+      <WindowManager store={memoryStore()}>
+        <CharacteristicsPanel
+          sheet={makeSheet({
+            level: 200,
+            xp: {
+              min: 0,
+              current: 1,
+              max: 2,
+              progress: 0.5,
+              mode: "prestige",
+              rank: 0,
+            },
+          })}
+          onOpenPrestige={open}
+          {...props}
+        />
+      </WindowManager>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Prestigio" }));
+    expect(open).toHaveBeenCalledTimes(1);
+    const bar = screen.getByRole("img", { name: /^Prestigio 0: / });
+    expect(bar.getAttribute("data-mode")).toBe("prestige");
+  });
+});

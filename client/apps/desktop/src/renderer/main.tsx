@@ -36,6 +36,7 @@ import { HouseHost } from "./panels/HouseHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
 import { MountHost } from "./panels/MountHost";
 import { ParkHost } from "./panels/ParkHost";
+import { PrestigeHost } from "./panels/PrestigeHost";
 import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
 import { TradeHost } from "./panels/TradeHost";
@@ -198,6 +199,7 @@ async function start(): Promise<void> {
           <FmHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <EncyclopediaHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <AchievementsHost assetsBaseUrl={assetsBaseUrl} />
+          <PrestigeHost />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }

@@ -97,3 +97,19 @@ export function RangeIcon(): ReactElement {
     </svg>
   );
 }
+
+/** Corona del acceso al Prestigio (sprint 28, T7). Decorativa. */
+export function CrownIcon(): ReactElement {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M3 18 2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11z"
+        fill="var(--c-accent-gold)"
+        stroke="var(--c-wood-600)"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <path d="M3 20.5h18" stroke="var(--c-wood-600)" strokeWidth="1.6" />
+    </svg>
+  );
+}

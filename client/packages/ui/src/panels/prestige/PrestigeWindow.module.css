@@ -1,0 +1,204 @@
+/*
+ * Ventana Prestigio (sprint 28, T7). Maqueta en unidades lógicas: ventana 420×520, cabecera de 64,
+ * barra de 380×16, diez medallas de 32 (separación 6) y dos tarjetas de 186×200.
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.band {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--bw-1) solid var(--c-accent);
+  border-radius: var(--radius-m);
+  background: var(--c-parch-300);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-accent);
+  text-align: center;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  height: calc(64 * var(--u));
+  padding: 0 var(--space-3);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-l);
+  background: var(--c-parch-200);
+}
+
+.head h2 {
+  margin: 0;
+  font-size: var(--fs-xl);
+  color: var(--c-wood-600);
+}
+
+.head span {
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.notice {
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--bw-1) dashed var(--c-line);
+  border-radius: var(--radius-m);
+  font-size: var(--fs-m);
+  color: var(--c-text-muted);
+  text-align: center;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.figures {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-s);
+}
+
+.figures b {
+  font-size: var(--fs-m);
+  color: var(--c-wood-600);
+}
+
+.bar {
+  box-sizing: border-box;
+  overflow: hidden;
+  width: calc(380 * var(--u));
+  max-width: 100%;
+  height: calc(16 * var(--u));
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-pill);
+  background: var(--c-track);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--c-accent-gold);
+}
+
+.remaining {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.medals {
+  display: flex;
+  gap: calc(6 * var(--u));
+  padding: calc(4 * var(--u));
+}
+
+.medal {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  padding: 0;
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: 50%;
+  background: var(--c-track);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+
+.medal[data-tone="done"] {
+  background: var(--c-accent-gold);
+  border-color: var(--c-wood-600);
+  color: var(--c-text-inverse);
+}
+
+.medal[data-tone="next"] {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.medal[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 var(--bw-2) var(--c-parch-50),
+    0 0 0 calc(4 * var(--u)) var(--c-wood-600);
+}
+
+.medal:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+  outline-offset: calc(3 * var(--u));
+}
+
+.cards {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.card {
+  box-sizing: border-box;
+  width: calc(186 * var(--u));
+  height: calc(200 * var(--u));
+  padding: var(--space-3);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-l);
+  background: var(--c-parch-100);
+}
+
+.card h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-m);
+  color: var(--c-wood-600);
+}
+
+.card ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card li {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(3 * var(--u)) 0;
+  border-bottom: var(--bw-1) solid var(--c-line-soft);
+  font-size: var(--fs-s);
+}
+
+.card b {
+  color: var(--c-wood-600);
+}
+
+.card b[data-zero] {
+  color: var(--c-text-muted);
+  font-weight: normal;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-accent);
+}
+
+.root[data-state="disabled"] .head,
+.root[data-state="disabled"] .progress,
+.root[data-state="disabled"] .medals,
+.root[data-state="disabled"] .cards {
+  opacity: 0.6;
+}

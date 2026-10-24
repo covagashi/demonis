@@ -65,6 +65,17 @@ function xpBarProps(bar: XpBar): {
   };
 }
 
+/** XP del tooltip: la del rango (`ZPR|S`) en modo Prestigio y la del nivel (`As`) en el resto. */
+function xpBarFigures(
+  state: SessionState,
+  level: { current: number; max: number },
+): { current: number; max: number } {
+  const prestige = state.demonis.prestige;
+  if (selectXpBar(state).mode === "prestige" && prestige !== null)
+    return { current: prestige.xp, max: prestige.needed };
+  return { current: level.current, max: level.max };
+}
+
 /**
  * Mientras el personaje regenera vida, el corazón se repinta cada `min(1000, msPerHp)` ms (con
  * `ILS250` sentado, cuatro veces por segundo) y al activarse la regeneración. `msPerHp` es `null`
@@ -294,8 +305,7 @@ export function ActiveBanner({
         stats === null
           ? null
           : {
-              current: stats.xp.current,
-              max: stats.xp.max,
+              ...xpBarFigures(state, stats.xp),
               ...xpBarProps(selectXpBar(state)),
             }
       }

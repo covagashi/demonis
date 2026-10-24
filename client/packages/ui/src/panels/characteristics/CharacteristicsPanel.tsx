@@ -1,6 +1,7 @@
 import {
   type CharacteristicRow,
   type CharacterSheet,
+  PRESTIGE_LEVEL,
   previewBoost,
 } from "@dc/game-core";
 import { type ReactElement, type ReactNode, useState } from "react";
@@ -9,12 +10,13 @@ import { NumberInput } from "../../components/NumberInput";
 import { Tabs } from "../../components/Tabs";
 import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
-import { formatNumber } from "../../format";
+import { formatNumber, toRoman } from "../../format";
 import { HudTip } from "../../hud/HudTip";
 import { t } from "../../i18n";
 import styles from "./CharacteristicsPanel.module.css";
 import {
   ApIcon,
+  CrownIcon,
   HpIcon,
   InitiativeIcon,
   MpIcon,
@@ -33,6 +35,13 @@ export interface CharacteristicsPanelProps {
   /** `AB<stat>|<puntos>`: se llama con el id de característica (10 a 15) y los puntos. */
   onBoost: (statId: number, points: number) => void;
   onClose: () => void;
+  /**
+   * Prestigio (sprint 28, T7): XP del rango (`ZPR|S`) para el tooltip de la barra en modo
+   * Prestigio y para decidir si se ve la corona (nivel 200 o `rank > 0`).
+   */
+  prestige?: { rank: number; xp: number; needed: number } | null;
+  /** Abre la ventana Prestigio; sin él no hay corona. */
+  onOpenPrestige?: () => void;
   /** Aviso en rojo bajo el capital (por ejemplo, una intención rechazada). */
   error?: string | null;
   initialPosition?: { x: number; y: number };
@@ -331,10 +340,25 @@ export function CharacteristicsPanel({
   onBoost,
   onClose,
   error,
+  prestige = null,
+  onOpenPrestige,
   initialPosition = { x: 8, y: 16 },
 }: CharacteristicsPanelProps): ReactElement {
   const [editing, setEditing] = useState<number | null>(null);
   const [tab, setTab] = useState("characteristics");
+  const prestigeBar = sheet?.xp.mode === "prestige" && sheet.xp.rank !== null;
+  const prestigeTip =
+    sheet === null || !prestigeBar
+      ? ""
+      : t("panels.character.xpPrestige", {
+          rank: toRoman(sheet.xp.rank ?? 0),
+          xp: formatNumber(prestige?.xp ?? sheet.xp.current),
+          max: formatNumber(prestige?.needed ?? sheet.xp.max),
+        });
+  const showCrown =
+    onOpenPrestige !== undefined &&
+    sheet !== null &&
+    (sheet.level >= PRESTIGE_LEVEL || (prestige?.rank ?? 0) > 0);
   return (
     <Window
       id="characteristics"
@@ -366,23 +390,47 @@ export function CharacteristicsPanel({
               </span>
               <Tooltip
                 content={
-                  <HudTip
-                    title={t("panels.character.xp")}
-                    detail={`${formatNumber(sheet.xp.current)} / ${formatNumber(sheet.xp.max)}`}
-                  />
+                  prestigeBar ? (
+                    <HudTip title={prestigeTip} />
+                  ) : (
+                    <HudTip
+                      title={t("panels.character.xp")}
+                      detail={`${formatNumber(sheet.xp.current)} / ${formatNumber(sheet.xp.max)}`}
+                    />
+                  )
                 }
               >
                 <div
                   className={styles.xp}
                   role="img"
-                  aria-label={t("panels.character.xpPercent", {
-                    percent: Math.round(sheet.xp.progress * 100),
-                  })}
+                  data-mode={prestigeBar ? "prestige" : "level"}
+                  aria-label={
+                    prestigeBar
+                      ? prestigeTip
+                      : t("panels.character.xpPercent", {
+                          percent: Math.round(sheet.xp.progress * 100),
+                        })
+                  }
                 >
                   <i style={{ width: `${sheet.xp.progress * 100}%` }} />
                 </div>
               </Tooltip>
             </div>
+            {showCrown && (
+              <Tooltip
+                content={<HudTip title={t("panels.character.prestige")} />}
+              >
+                <button
+                  type="button"
+                  className={styles.crown}
+                  data-part="prestige-crown"
+                  aria-label={t("panels.character.prestige")}
+                  onClick={onOpenPrestige}
+                >
+                  <CrownIcon />
+                </button>
+              </Tooltip>
+            )}
           </div>
           <Tabs
             value={tab}
