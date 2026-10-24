@@ -261,6 +261,37 @@ describe("QuickBar", () => {
     });
   });
 
+  it("QuickBar quick set slot equips", () => {
+    const base = demoState();
+    const state: SessionState = {
+      ...base,
+      inventory: {
+        ...base.inventory,
+        quickSets: new Map([
+          [0, { index: 0, icon: 7, name: "Tierra", items: null }],
+        ]),
+      },
+    };
+    const { slot, onIntent, getByLabelText } = renderBar("items", state, {
+      quickSetIcon: (icon) => `/icons/${icon}.svg`,
+    });
+    expect(getByLabelText("Conjunto 1: Tierra")).toBe(slot(2));
+    expect(slot(2).querySelector("img")?.getAttribute("src")).toBe(
+      "/icons/7.svg",
+    );
+    fireEvent.click(slot(2));
+    expect(onIntent).toHaveBeenCalledWith({ type: "quickSetEquip", index: 0 });
+  });
+
+  it("QuickBar quick set slot is disabled while blocked", () => {
+    const { slot, onIntent } = renderBar("items", demoState(), {
+      quickSetBlock: "exchange",
+    });
+    expect(slot(2).getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(slot(2));
+    expect(onIntent).not.toHaveBeenCalled();
+  });
+
   it("QuickBar: spells page 2 enables positions 21 to 31 only", () => {
     const view = render(
       <QuickBar

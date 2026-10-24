@@ -8,6 +8,7 @@
 import {
   type LangData,
   type QuickBarTab,
+  quickSetBlocked,
   type SessionState,
   selectApMp,
   selectBannerSheet,
@@ -25,6 +26,7 @@ import {
   ChatPanel,
   MapInfo,
   type QuickBarProps,
+  quickSetIconUrl,
   useActiveSession,
   useActiveSessionDo,
   useWindowManager,
@@ -263,6 +265,7 @@ export function ActiveBanner({
 
   if (state === null) return null;
   const fighting = state.fight != null;
+  const quickSetBlock = quickSetBlocked(state);
   const stats = state.stats;
   const cells = selectMinimap(
     state,
@@ -323,6 +326,13 @@ export function ActiveBanner({
         onIntent: send,
         spellInfo,
         itemInfo,
+        quickSetBlock,
+        ...(assetsBaseUrl === undefined
+          ? {}
+          : {
+              quickSetIcon: (icon: number) =>
+                quickSetIconUrl(assetsBaseUrl, icon),
+            }),
         ...(fighting
           ? {
               mode: "fight" as const,

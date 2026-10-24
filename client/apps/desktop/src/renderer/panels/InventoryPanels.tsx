@@ -10,8 +10,13 @@ import {
   type SessionState,
   selectActorLook,
 } from "@dc/game-core";
-import { InventoryPanel, useActiveSession, useActiveSessionDo } from "@dc/ui";
-import { type ReactElement, useEffect, useMemo } from "react";
+import {
+  InventoryPanel,
+  quickSetIconUrl,
+  useActiveSession,
+  useActiveSessionDo,
+} from "@dc/ui";
+import { type ReactElement, useCallback, useEffect, useMemo } from "react";
 
 import { ActorPreviewCanvas } from "../screens/ActorPreviewCanvas";
 import { useShell } from "../shell/ShellContext";
@@ -71,14 +76,21 @@ function Doll({ state }: { state: SessionState }): ReactElement | null {
 export function InventoryPanels({
   lang,
   assetsBaseUrl,
+  now,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  /** Reloj de la sesión (pendiente de los conjuntos rápidos). */
+  now?: () => number;
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useOpenPanels();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
+  const quickSetIconFor = useCallback(
+    (icon: number) => quickSetIconUrl(assetsBaseUrl, icon),
+    [assetsBaseUrl],
+  );
   useInventoryShortcut(state?.phase === "world");
   if (state === null || !open.includes("inventory")) return null;
   return (
@@ -87,6 +99,8 @@ export function InventoryPanels({
       lang={lang}
       onIntent={send}
       iconFor={iconFor}
+      quickSetIconFor={quickSetIconFor}
+      {...(now === undefined ? {} : { now })}
       doll={<Doll state={state} />}
       onClose={() => setPanelOpen("inventory", false)}
     />

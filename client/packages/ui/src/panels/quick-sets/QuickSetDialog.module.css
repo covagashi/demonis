@@ -1,0 +1,65 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Rejilla 6×5 de iconos de 40. */
+.icons {
+  display: grid;
+  grid-template-columns: repeat(6, calc(40 * var(--u)));
+  grid-auto-rows: calc(40 * var(--u));
+  gap: var(--space-1);
+  justify-content: center;
+}
+
+.icon {
+  padding: calc(3 * var(--u));
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: calc(7 * var(--u));
+  background: var(--c-parch-100);
+  cursor: pointer;
+}
+
+.icon[aria-checked="true"] {
+  border-color: var(--c-accent);
+  background: var(--c-accent-glow);
+  outline: var(--bw-3) solid var(--c-accent);
+  outline-offset: calc(-1 * var(--bw-1));
+}
+
+.icon:focus-visible {
+  outline: var(--bw-3) solid var(--c-accent);
+  outline-offset: var(--bw-1);
+}
+
+.help {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-s);
+  color: var(--c-danger);
+}
+
+.failure {
+  margin: 0;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-m);
+  background: var(--c-danger-bg);
+  font-size: var(--fs-s);
+  line-height: calc(24 * var(--u));
+  color: var(--c-danger);
+}

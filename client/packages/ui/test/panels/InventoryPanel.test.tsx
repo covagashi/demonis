@@ -108,6 +108,27 @@ function dragTransfer(guid: number) {
 }
 
 describe("InventoryPanel", () => {
+  it("InventoryPanel shows quickSetError in the error band and equips a set", () => {
+    const base = makeState([]);
+    const state: SessionState = {
+      ...base,
+      inventory: {
+        ...base.inventory,
+        quickSets: new Map([
+          [0, { index: 0, icon: 1, name: "Tierra", items: null }],
+        ]),
+        quickSetError: "Este conjunto está vacío.",
+      },
+    };
+    const onIntent = vi.fn((_: Intent): IntentResult => ({ ok: true }));
+    mount(state, onIntent);
+    expect(screen.getByRole("alert").textContent).toBe(
+      "Este conjunto está vacío.",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Conjunto 1: Tierra" }));
+    expect(onIntent).toHaveBeenCalledWith({ type: "quickSetEquip", index: 0 });
+  });
+
   it("InventoryPanel renders rarity frames and empty state", () => {
     mount(makeState([item(10, 1, 2), item(11, 2, 0, -1, 5)]));
     const ring = screen.getByRole("button", { name: "Anillo del Alba" });

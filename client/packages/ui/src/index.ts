@@ -192,6 +192,7 @@ export {
   PlusMenu,
   QUICK_BAR_PENDING_MS,
   QUICK_ITEM_DRAG_TYPE,
+  QUICK_SET_DRAG_TYPE,
   QuickBar,
   SPELL_DRAG_TYPE,
 } from "./hud";
@@ -283,6 +284,18 @@ export type {
 export { ParkSaleDialog, ParkWindow } from "./panels/park";
 export type { PartyFramesProps } from "./panels/party";
 export { PARTY_MAX, PartyFrames } from "./panels/party";
+export type {
+  QuickSetDialogProps,
+  QuickSetIconProps,
+  QuickSetStripProps,
+} from "./panels/quick-sets";
+export {
+  QuickSetDialog,
+  QuickSetIcon,
+  QuickSetStrip,
+  quickSetIconUrl,
+  useQuickSetSlots,
+} from "./panels/quick-sets";
 export type { ItemPrices, NpcShopProps } from "./panels/shop";
 export { NpcShop } from "./panels/shop";
 export type { StorageWindowProps } from "./panels/storage";
