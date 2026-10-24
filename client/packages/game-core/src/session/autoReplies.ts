@@ -14,6 +14,8 @@ import type { SessionState } from "../state/types";
 
 export type Effect =
   | { type: "send"; line: string }
+  /** Comando de chat `.xxx` para la cola de la sesión (sprint 27, T2); `key` deduplica. */
+  | { type: "command"; text: string; key?: string }
   /** El runtime pone cuenta y contraseña (nunca están en el estado). */
   | { type: "sendCredentials"; key: string }
   /** El runtime usa `opts.loginEndpoint`. */

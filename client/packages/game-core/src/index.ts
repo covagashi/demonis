@@ -348,6 +348,13 @@ export {
   type WorldFollowOptions,
   type WorldFollowSnapshot,
 } from "./heroes/index";
+export {
+  COMMAND_MAX_LENGTH,
+  COMMAND_SPACING_MS,
+  CommandQueue,
+  type CommandQueueDeps,
+  splitIdList,
+} from "./intents/commands";
 export { CRAFT_REPEAT_MAX } from "./intents/craft";
 export type {
   AcceptGuildInviteIntent,
@@ -519,6 +526,7 @@ export type {
   FmTimeoutIntent,
   FmToModernIntent,
   FmToNativeIntent,
+  RunCommandIntent,
 } from "./intents/types";
 export {
   type ObjectMenu,

@@ -285,6 +285,15 @@ export interface SayIntent {
   text: string;
   items?: ChatItemRef[];
 }
+/**
+ * Comando de chat `.xxx` por la cola de la sesión (sprint 27, T2; `intents/commands.ts`). El texto
+ * va sin `BM*|` ni `|` final; la cola respeta el antiflood del canal general.
+ */
+export interface RunCommandIntent {
+  type: "runCommand";
+  text: string;
+  key?: string | undefined;
+}
 /** Activa o desactiva canales (`cC`); `letter` puede traer varias letras, un paquete por letra. */
 export interface SetChannelIntent {
   type: "setChannel";
@@ -765,6 +774,7 @@ export type Intent =
   | AttackGroupIntent
   | ShowTriggersIntent
   | SayIntent
+  | RunCommandIntent
   | SetChannelIntent
   | ToggleChannelIntent
   | WhisperIntent
@@ -1024,6 +1034,9 @@ export type IntentFailure =
   | "channelOff"
   | "selfWhisper"
   | "tooLong"
+  // Sprint 27 (cola de comandos; `intents/commands.ts`)
+  | "charset"
+  | "length"
   // Sprint 23 (chat avanzado; `chat/rules.ts`)
   | "levelTooHigh"
   | "noParty"

@@ -24,6 +24,7 @@ import {
   setChannelIntent,
   whisperIntent,
 } from "./chat";
+import { runCommandIntent } from "./commands";
 import {
   addIngredientIntent,
   craftIntent,
@@ -447,6 +448,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   locateParty: true,
   setJobOptions: true,
   say: true,
+  runCommand: true,
   setChannel: true,
   toggleChannel: true,
   whisper: true,
@@ -709,6 +711,8 @@ export function handleIntent(
       return refreshEnemiesIntent(state, intent, now);
     case "setFriendNotify":
       return setFriendNotifyIntent(state, intent, now);
+    case "runCommand":
+      return runCommandIntent(state, intent, now);
     case "say":
       return sayIntent(state, intent, now);
     case "setChannel":
