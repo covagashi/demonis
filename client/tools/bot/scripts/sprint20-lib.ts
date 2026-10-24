@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import type { LangData } from "@dc/game-core";
 import { anonymizeRecord, serializeRecord } from "@dc/protocol";
 
 import { admin } from "../src/flows/admin";
@@ -56,7 +57,7 @@ export const ownId = (bs: BotSession): number => bs.state.character?.id ?? -1;
 
 /** Entra las tres cuentas (en serie, por el antiflood) y manda `YHQE1` después de `ASK`. */
 export async function openTeam(
-  opts: { heroes?: boolean; accounts?: number } = {},
+  opts: { heroes?: boolean; accounts?: number; lang?: LangData } = {},
 ): Promise<Team> {
   const h = createBotHarness();
   const list = ACCOUNTS.slice(0, opts.accounts ?? 3);
@@ -67,7 +68,11 @@ export async function openTeam(
       // espera unos segundos y se repite (hasta 3 intentos).
       let bs: BotSession | null = null;
       for (let attempt = 1; bs === null; attempt++) {
-        const candidate = createBotSession(h, acc.id);
+        const candidate = createBotSession(
+          h,
+          acc.id,
+          opts.lang === undefined ? {} : { lang: opts.lang },
+        );
         try {
           await enterWorld(candidate, {
             account: acc.account,
