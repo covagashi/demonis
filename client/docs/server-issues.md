@@ -300,3 +300,12 @@ en `91cc0460` (capturas regrabadas, ver el anexo de `sprints/reports/sprint-25-t
    `common/Formulas.java:843` y `:869`, `client/Player.java:2873-2885`). Efecto: un objeto con resistencia fija se ve con un
    elemento y resiste otro. Sin comprobar en combate; no se toca el servidor. El cliente muestra el texto del lang (pregunta 6
    del sprint 25).
+8. **`YFM` descarta los campos vacíos finales (sprint 26, T1).** `ModernFmRuntime.kt:91` usa `javaSplit("|")`, que descarta los
+   campos vacíos finales; el Java usa `packet.split("\\|",-1)` (`feature/maging/ModernFmRuntime.java:44`). Observado: `YFM|S|`
+   se trata como `YFM|S` y contesta `ready` (el Java contestaría `refused` «Session différente»), y
+   `YFM|C|<s>|<n>|<guid>|<runa>|` (firma vacía) da `refused` «Comando FM inválido.» sin reservar `seq` (el Java llega a
+   `number("")` y rechaza con «Identifiant invalide.» reservando `seq`). Sin impacto para un cliente que siempre manda `0` como
+   firma; en `fixtures/golden/fm/bot-edge.jsonl`. No se toca el servidor.
+9. **Diferencia, no fallo: textos de `YFM` traducidos.** El Kotlin traduce al español los `notice` y el `label` de rareza
+   (`Común` en vez de `Commun`; `ModernFmRuntime.kt:84-149`, tabla en `sprints/reports/sprint-26-t1.md`), salvo «Utilisez
+   l'amélioration dédiée du Bouclier Runique.» (`:120`). El cliente no debe comparar textos: usar `status`.
