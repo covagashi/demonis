@@ -13,6 +13,7 @@ import { stagePublish } from "./manifest/publish";
 import { stageShapesArtworks } from "./shapes/artworks";
 import { stageShapesAudio } from "./shapes/audio";
 import { stageShapesBackgrounds } from "./shapes/backgrounds";
+import { stageDemonisAchievements } from "./shapes/demonis-achievements";
 import { stageShapesDemonis } from "./shapes/demonis-images";
 import { stageShapesIcons } from "./shapes/icons";
 import { stageShapesItems } from "./shapes/items";
@@ -151,6 +152,8 @@ const STAGES: Record<string, Stage> = {
   "data-demonis": async (paths, opts) =>
     (await stageDataDemonis(paths, opts)).code,
   "demonis-bestiary": async (paths) => (await stageDemonisBestiary(paths)).code,
+  "demonis-achievements": async (paths) =>
+    (await stageDemonisAchievements(paths)).code,
   "item-prices": async (paths) => (await stageItemPrices(paths)).code,
   "itemstats-extra": async (paths) => (await stageItemStatsExtra(paths)).code,
   shapes: stageShapes,

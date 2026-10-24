@@ -21,6 +21,27 @@ export {
   NPC_ALIGNMENT_COLORS,
   type ResolvedAccessory,
 } from "./actors/types";
+export {
+  filterBestiary,
+  foldBestiaryText,
+  paginate,
+} from "./bestiary/filter";
+export {
+  ACHIEVEMENT_CATEGORY_SLUGS,
+  achievementIconFiles,
+  achievementIconPath,
+  BESTIARY_CACHE_SIZE,
+  type BestiaryJsonLoader,
+  type BestiaryLoader,
+  createBestiaryLoader,
+} from "./bestiary/loader";
+export type {
+  BestiaryFilter,
+  BestiaryIndexEntry,
+  BestiaryIndexFile,
+  BestiaryMonster,
+  BestiaryType,
+} from "./bestiary/types";
 export { type ChatInputResult, parseChatInput } from "./chat/commands";
 export {
   type ConnectWho,
