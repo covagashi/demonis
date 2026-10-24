@@ -1,5 +1,6 @@
 import { type ItemEffect, parseItemEffects } from "@dc/protocol";
 
+import { langSlot } from "../lang/slot";
 import type { LangData } from "../lang/types";
 
 /**
@@ -85,18 +86,7 @@ export interface EffectSource {
   effects: readonly ItemEffect[];
 }
 
-interface Slot {
-  readonly [key: string]: unknown;
-}
-
-function slot(root: unknown, ...path: string[]): unknown {
-  let cur = root;
-  for (const k of path) {
-    if (typeof cur !== "object" || cur === null) return undefined;
-    cur = (cur as Slot)[k];
-  }
-  return cur;
-}
+const slot = langSlot;
 
 /** Cero cuenta como ausente (efectos de plantilla; en instancias, p2 y p3). */
 const nz = <T>(v: T | undefined): T | undefined =>
