@@ -49,10 +49,14 @@ export function parseInLines(
  * Excepciones firmadas: lineas `in` que dan `malformed` por su orden en la captura y no por el
  * formato. En una reincorporacion (`GJK` estado 3) Demonis manda un primer `GM` en formato de
  * pelea antes del `GJK3`, cuando la sesion aun no esta en pelea (`docs/backlog.md`, sprint 17 T7);
- * el `GM` que repite despues del `GJK3` si se parsea. Clave = ruta relativa a `fixtures/golden`.
+ * el `GM` que repite despues del `GJK3` si se parsea. En el modo venta del HDV el servidor contesta a `EMO+`
+ * con `EmK+<linea>|<cantidad>|<plantilla>|<efectos>|<precio>|<horas>` (`GameClient.java:4817`,
+ * `HdvEntry.java:82-89`), un `EmK` con signo `+` que el parser del intercambio entre jugadores no conoce:
+ * lo implementa el sprint 25, T2 (`sprints/reports/sprint-25-t1.md`). Clave = ruta relativa a `fixtures/golden`.
  */
 export const KNOWN_MALFORMED: Readonly<Record<string, readonly RegExp[]>> = {
   "fight/rejoin.jsonl": [/^"GM\|\+\d+;.*GM\.accessories\[12\]\[0\]/],
+  "hdv/sell.jsonl": [/^"EmK\+\d+\|.*EmK: tipo de movimiento invalido/],
 };
 
 /** Descripcion de cada linea `in` que dio `malformed` (vacio = todo bien). */

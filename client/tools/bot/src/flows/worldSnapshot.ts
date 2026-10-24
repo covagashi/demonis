@@ -26,6 +26,8 @@ export interface WorldSnapshot {
   readonly maxObjectId: number;
   /** Menor y mayor id de `world.entity.mounts` al hacer la foto; se borran las nuevas de los personajes de la foto (el game crea otras para la casa de subastas). */
   readonly mountIds: readonly [number, number];
+  /** Plantillas cuyo `sold` y `avgPrice` (precio medio del HDV) se guardan y se restauran. */
+  readonly hdvTemplates?: readonly number[];
   /** Texto comparable de las filas guardadas. */
   readonly fingerprint: string;
 }
@@ -110,6 +112,7 @@ const quoted = (names: readonly string[]): string =>
 /** Foto de los personajes `names` (nombres de personaje, p. ej. `Dcuno`). */
 export async function snapshotWorld(
   names: readonly string[],
+  hdvTemplates: readonly number[] = [],
 ): Promise<WorldSnapshot> {
   const set = quoted(names);
   const parts = [
@@ -141,6 +144,7 @@ export async function snapshotWorld(
   const systems = await systemRows();
   const own = await ownObjectRows(set);
   const mountIds = await mountBounds();
+  const hdv = await hdvRows(set, hdvTemplates);
   const restoreSql = [
     ...players.split("\n").filter((l) => l !== ""),
     `DELETE FROM \`world.entity.players.quests\` WHERE player IN (${idList});`,
@@ -148,6 +152,7 @@ export async function snapshotWorld(
     ...banks.split("\n").filter((l) => l !== ""),
     ...social.restore,
     ...systems.restore,
+    ...hdv.restore,
     ...own.restore,
     `DELETE FROM \`world.entity.mounts\` WHERE (id < ${mountIds[0]} OR id > ${mountIds[1]}) AND owner IN (${idList});`,
     `DELETE FROM \`world.entity.objects\` WHERE id > ${maxObjectId} AND ${NOT_HDV};`,
@@ -157,7 +162,14 @@ export async function snapshotWorld(
     restoreSql,
     maxObjectId,
     mountIds,
-    fingerprint: await fingerprintOf(set, quests, maxObjectId, mountIds),
+    hdvTemplates,
+    fingerprint: await fingerprintOf(
+      set,
+      quests,
+      maxObjectId,
+      mountIds,
+      hdvTemplates,
+    ),
   };
 }
 
@@ -300,6 +312,100 @@ async function systemRows(): Promise<{ restore: string[]; print: string }> {
   return { restore, print: JSON.stringify(prints) };
 }
 
+/**
+ * Casa de subastas (sprint 25): ofertas de las cuentas de la foto (`demonis_game.hdvs_items`), recibos
+ * de venta donde son vendedoras o compradoras (`demonis_hdv_sales`) y las ventas y el precio medio de
+ * cada plantilla (`item_template.sold`, `avgPrice`, que el game reescribe al poner o comprar). Las
+ * ofertas del HDV automático no se tocan. Estas sentencias van antes de borrar los objetos nuevos, así
+ * que los objetos de las ofertas borradas dejan de estar referenciados y se borran también.
+ */
+async function hdvRows(
+  set: string,
+  templates: readonly number[],
+): Promise<{ restore: string[]; print: string }> {
+  const accounts = `SELECT account FROM players WHERE name IN (${set})`;
+  const lines = (x: string): string[] => x.split("\n").filter((l) => l !== "");
+  const q = (c: string): string => `\`${c}\``;
+  const offerCols = [
+    "id",
+    "map",
+    "ownerGuid",
+    "price",
+    "count",
+    "sellDate",
+    "itemID",
+    "seller_player",
+    "sale_key",
+  ];
+  const offerWhere = `ownerGuid IN (${accounts})`;
+  const offers = lines(
+    await sql(
+      `SELECT CONCAT('(',${offerCols.map(lit).join(",',',")},')') FROM demonis_game.hdvs_items WHERE ${offerWhere} ORDER BY id`,
+    ),
+  );
+  const offerIds = (
+    await sql(
+      `SELECT IFNULL(GROUP_CONCAT(id),'0') FROM demonis_game.hdvs_items WHERE ${offerWhere}`,
+    )
+  ).trim();
+  const saleCols = [
+    "sale_key",
+    "seller_player",
+    "seller_account",
+    "buyer_player",
+    "buyer_account",
+    "item_template",
+    "item_name",
+    "quantity",
+    "proceeds",
+    "sold_at",
+    "buyer_after",
+    "bank_after",
+    "original_item",
+    "recipient_item",
+    "recipient_quantity",
+    "item_type",
+    "market_kind",
+    "item_stats",
+  ];
+  const saleWhere = `(seller_account IN (${accounts}) OR buyer_account IN (${accounts}))`;
+  const sales = lines(
+    await sql(
+      `SELECT CONCAT('(',${saleCols.map(lit).join(",',',")},')') FROM demonis_game.demonis_hdv_sales WHERE ${saleWhere} ORDER BY sale_key`,
+    ),
+  );
+  const saleKeys = (
+    await sql(
+      `SELECT IFNULL(GROUP_CONCAT(QUOTE(sale_key)),"''") FROM demonis_game.demonis_hdv_sales WHERE ${saleWhere}`,
+    )
+  ).trim();
+  const tplWhere = `id IN (${templates.length === 0 ? "0" : templates.join(",")})`;
+  const tpl = lines(
+    await sql(
+      `SELECT CONCAT('UPDATE demonis_game.item_template SET sold=',sold,',avgPrice=',avgPrice,' WHERE id=',id,';') FROM demonis_game.item_template WHERE ${tplWhere} ORDER BY id`,
+    ),
+  );
+  const restore = [
+    `DELETE FROM demonis_game.hdvs_items WHERE ${offerWhere} AND id NOT IN (${offerIds});`,
+    ...(offers.length === 0
+      ? []
+      : [
+          `REPLACE INTO demonis_game.hdvs_items (${offerCols.map(q).join(",")}) VALUES ${offers.join(",")};`,
+        ]),
+    `DELETE FROM demonis_game.demonis_hdv_sales WHERE ${saleWhere} AND sale_key NOT IN (${saleKeys});`,
+    ...(sales.length === 0
+      ? []
+      : [
+          `REPLACE INTO demonis_game.demonis_hdv_sales (${saleCols.map(q).join(",")}) VALUES ${sales.join(",")};`,
+        ]),
+    ...tpl,
+  ];
+  const print = await sql(
+    `SELECT CONCAT((SELECT COUNT(*) FROM demonis_game.hdvs_items WHERE ${offerWhere}),':',(SELECT COUNT(*) FROM demonis_game.demonis_hdv_sales WHERE ${saleWhere}),':',(SELECT IFNULL(MD5(GROUP_CONCAT(CONCAT_WS(',',id,sold,avgPrice) ORDER BY id)),'') FROM demonis_game.item_template WHERE ${tplWhere}))`,
+  );
+  return { restore, print };
+}
+
 /** Bancos (`demonis_game.banks`, id = cuenta) de las cuentas de los personajes, como sentencias SQL. */
 async function bankRows(set: string): Promise<string> {
   return sql(
@@ -380,6 +486,7 @@ async function fingerprintOf(
   quests: string,
   maxObjectId: number,
   mountIds: readonly [number, number],
+  hdvTemplates: readonly number[],
 ): Promise<string> {
   const cols = [
     ...COLUMNS,
@@ -422,6 +529,7 @@ async function fingerprintOf(
     (await socialRows(set)).print,
     [(await systemRows()).print, newMounts],
     (await ownObjectRows(set)).print,
+    (await hdvRows(set, hdvTemplates)).print,
   ]);
 }
 
@@ -437,7 +545,13 @@ async function currentFingerprint(snap: WorldSnapshot): Promise<string> {
   const quests = await sql(
     `SELECT CONCAT('INSERT INTO \`world.entity.players.quests\` VALUES (',id,',',quest,',',finish,',',player,',',IFNULL(QUOTE(stepsValidation),'NULL'),');') FROM \`world.entity.players.quests\` WHERE player IN (${ids}) ORDER BY id`,
   );
-  return fingerprintOf(set, quests, snap.maxObjectId, snap.mountIds);
+  return fingerprintOf(
+    set,
+    quests,
+    snap.maxObjectId,
+    snap.mountIds,
+    snap.hdvTemplates ?? [],
+  );
 }
 
 /** `true` si el mundo actual difiere de la foto. */
@@ -453,6 +567,7 @@ const FINGERPRINT_PARTS = [
   "social",
   "systems",
   "ownObjects",
+  "hdv",
 ];
 
 /** Partes de la huella que difieren de la foto (para el mensaje de error). */
