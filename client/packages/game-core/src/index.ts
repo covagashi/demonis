@@ -109,6 +109,33 @@ export {
   type SelfCastKey,
 } from "./fight/settings";
 export {
+  diffEffects,
+  type FmAttemptEntry,
+  type FmDelta,
+  type FmHistoryEntry,
+  type FmObjectLike,
+  type FmRefusedEntry,
+  type FmResultLike,
+  historyEntryFromRefusal,
+  historyEntryFromResult,
+} from "./fm/history";
+export {
+  type BuildFmRowsInput,
+  buildFmRows,
+  type FmRow,
+  type FmRuneCell,
+  type FmStockLike,
+  isFmWeaponEffect,
+} from "./fm/rows";
+export {
+  FM_RUNES,
+  FM_SIGNATURE_TEMPLATE,
+  type FmRune,
+  type FmRuneTier,
+  runesForEffect,
+  runeTier,
+} from "./fm/runeTable";
+export {
   can,
   GUILD_LEADER_RIGHTS,
   GUILD_RIGHTS,
