@@ -212,6 +212,8 @@ export type {
   NpcDialogView,
 } from "./panels/dialog";
 export { NpcDialog } from "./panels/dialog";
+export type { FmHistoryProps, FmWindowProps } from "./panels/fm";
+export { FmHistory, FmWindow, formatModif, rarityOf } from "./panels/fm";
 export type { FriendsPanelProps } from "./panels/friends";
 export { FriendsPanel } from "./panels/friends";
 export type {

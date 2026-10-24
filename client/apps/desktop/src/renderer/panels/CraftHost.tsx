@@ -50,6 +50,10 @@ export function CraftHost({
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   if (state === null || state.phase !== "world") return null;
+  // Taller de forjamagia de Demonis (sprint 26): mientras exista el moderno, solo se ve el nativo
+  // en la fase `native` (T7 añade aquí el botón «Taller moderno»).
+  const fm = state.demonis.fm;
+  if (fm !== null && fm.phase !== "native") return null;
   const view = selectCraftView(state, lang);
   if (view === null) return null;
   const gfx = jobGfxOf(lang, view.jobId);

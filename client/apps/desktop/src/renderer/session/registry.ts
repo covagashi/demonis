@@ -13,6 +13,8 @@ export interface SessionRegistry {
   remove(id: string): void;
   setActive(id: string): void;
   get(id: string): Session | undefined;
+  /** Ids de las sesiones registradas, en orden de alta (sprint 26: conductores por sesión). */
+  ids(): string[];
   /** La sesión activa (para mandarle intenciones desde la UI, C8). */
   active(): Session | undefined;
   /** Estado de la sesión activa, `null` si no hay ninguna. Misma identidad mientras no cambie. */
@@ -54,6 +56,7 @@ export function createSessionRegistry(): SessionRegistry {
       notify();
     },
     get: (id) => sessions.get(id)?.session,
+    ids: () => [...sessions.keys()],
     active: () =>
       activeId === null ? undefined : sessions.get(activeId)?.session,
     activeState() {

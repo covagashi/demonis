@@ -505,3 +505,5 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - HDV (sprint 25): mercaderes y tienda de jugador (`ER4`, `ER6`).
 - HDV (sprint 25): «Precio medio» en el formulario del modo venta; todo `EH*` exige el modo compra, así que haría falta cambiar de modo o un `EHP` fuera de él.
 - HDV (sprint 25): elegir el lote al retirar una oferta; el servidor retira la primera oferta de la línea (`EMO-<idOferta>`).
+- Forjamagia (sprint 26, T6): el atajo `MERGE_RUNE` («Fusionar una vez») no queda registrado porque aún no hay sistema de acciones de atajos; `Enter` con el foco en la ventana del taller ya fusiona una vez. El sprint 30 debe registrar `mergeRune` (sin tecla por defecto) y llamar a la misma acción (`fmAttempt`).
+- Forjamagia (sprint 26, T6): las entradas `uncertain` del historial salen con el título «Rechazado» (el selector las trata como rechazos); estaría mejor «Resultado sin confirmar».

@@ -26,6 +26,7 @@ import { createElectronTransport } from "./net/electronTransport";
 import { CharacterPanels } from "./panels/CharacterPanels";
 import { CraftHost } from "./panels/CraftHost";
 import { DialogHost } from "./panels/DialogHost";
+import { FmHost } from "./panels/FmHost";
 import { FriendsHost } from "./panels/FriendsHost";
 import { GuildHost } from "./panels/GuildHost";
 import { HdvHost } from "./panels/HdvHost";
@@ -39,7 +40,13 @@ import { TradeHost } from "./panels/TradeHost";
 import { WorldMapHost } from "./panels/WorldMapHost";
 import { ZaapHost } from "./panels/ZaapHost";
 import { PartyHost } from "./party/PartyHost";
-import { bootReplaySession, parseBootQuery, worldNow } from "./session/boot";
+import {
+  bootReplaySession,
+  parseBootQuery,
+  sessionClock,
+  worldNow,
+} from "./session/boot";
+import { attachFmDrivers } from "./session/fmDrivers";
 import { loadItemPrices } from "./session/itemPrices";
 import {
   ACTOR_LANG_FAMILIES,
@@ -97,6 +104,9 @@ async function start(): Promise<void> {
     replaySession ??
       createSession({ id: "h1", transport, lang, clock: systemClock }),
   );
+
+  // Serie de forjamagia (sprint 26): un conductor por sesión, con el reloj de la sesión.
+  attachFmDrivers(registry, sessionClock(boot));
 
   // Héroes (sprint 19, `docs/heroes.md` §9): no en modo réplica (su sesión no es `h1`).
   // Credenciales: `window.dc.secrets` y la memoria (contraseñas sin recordar y las del e2e).
@@ -177,6 +187,7 @@ async function start(): Promise<void> {
           <MountHost lang={lang} />
           <ParkHost lang={lang} />
           <CraftHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <FmHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }

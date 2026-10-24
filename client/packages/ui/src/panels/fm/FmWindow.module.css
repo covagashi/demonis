@@ -1,0 +1,596 @@
+/*
+ * Taller de forjamagia moderno (sprint 26, T6). Maqueta en unidades lógicas del sprint (ventana
+ * 960×610, columnas 216 · centro · 192 separadas 12) sobre `forgemagie-moderne.png`.
+ */
+
+.root {
+  display: grid;
+  grid-template-columns: calc(216 * var(--u)) minmax(0, 1fr) calc(
+      192 *
+      var(--u)
+    );
+  gap: var(--space-3);
+  box-sizing: border-box;
+  /* El cuerpo de `Window` trae su relleno; la maqueta pide 12 en los cuatro lados. */
+  height: calc(100% + 26 * var(--u));
+  margin: calc(-12 * var(--u)) calc(-14 * var(--u)) calc(-14 * var(--u));
+  padding: var(--space-3);
+  font-family: var(--font-ui);
+  color: var(--c-text);
+  outline: none;
+}
+
+.tipTarget {
+  display: inline-flex;
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bw-2);
+}
+
+/* ---- Cajas con banderín ---- */
+
+.box {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid var(--c-wood-800);
+  border-radius: var(--radius-l);
+}
+
+.banner {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: calc(36 * var(--u));
+  padding: 0 var(--space-2) 0 var(--space-3);
+  background: var(--c-wood-800);
+  color: var(--c-text-inverse);
+}
+
+.banner h3 {
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: normal;
+}
+
+.special,
+.clear {
+  border-radius: var(--radius-l);
+}
+
+.special {
+  height: calc(28 * var(--u));
+  padding: 0 var(--space-4);
+  font-size: var(--fs-m);
+}
+
+.clear {
+  height: var(--h-control-s);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-s);
+}
+
+/* ---- Izquierda ---- */
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.left > .box:first-child {
+  flex: 1;
+}
+
+.runesBox {
+  flex: none;
+  height: calc(214 * var(--u));
+}
+
+.history {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-2);
+  overflow-y: auto;
+  list-style: none;
+}
+
+.historyEmpty {
+  margin: auto;
+  font-size: var(--fs-s);
+  font-style: italic;
+  color: var(--c-text-muted);
+  text-align: center;
+}
+
+.entry {
+  flex: none;
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  background: var(--c-parch-50);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
+}
+
+.entryHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.entryIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+}
+
+.entryIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.entryTitle {
+  font-size: var(--fs-m);
+  font-weight: normal;
+}
+
+.entry[data-tone="sc"] .entryTitle {
+  color: var(--c-ok);
+}
+
+.entry[data-tone="sn"] .entryTitle {
+  color: var(--c-text);
+}
+
+.entry[data-tone="ec"] .entryTitle {
+  color: var(--c-danger);
+}
+
+.entry[data-tone="refused"] .entryTitle {
+  color: var(--c-text-muted);
+}
+
+.entryLine {
+  margin: var(--bw-2) 0 0;
+  font-size: var(--fs-s);
+  overflow-wrap: anywhere;
+}
+
+.entryLine[data-tone="gain"] {
+  color: var(--c-ok-strong);
+}
+
+.entryLine[data-tone="loss"] {
+  color: var(--c-danger);
+}
+
+.entryLine[data-tone="muted"] {
+  color: var(--c-text-muted);
+}
+
+.runeGrid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(5, calc(32 * var(--u)));
+  grid-auto-rows: calc(32 * var(--u));
+  align-content: start;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-2);
+  overflow: hidden auto;
+}
+
+.runeGrid [aria-pressed="true"] {
+  border-color: var(--c-accent-soft);
+  box-shadow: 0 0 0 var(--bw-2) var(--c-accent-soft);
+}
+
+.gridEmpty {
+  grid-column: 1 / -1;
+  margin: var(--space-2) 0;
+  font-size: var(--fs-xs);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.skeletonSlot {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  background: var(--c-parch-300);
+  border-radius: var(--radius-m);
+  opacity: 0.6;
+}
+
+/* ---- Centro ---- */
+
+.center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 0;
+}
+
+.card {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+  align-items: flex-start;
+  height: calc(130 * var(--u));
+  padding: var(--space-3);
+  box-sizing: border-box;
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: var(--radius-l);
+}
+
+.objectIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(72 * var(--u));
+  height: calc(72 * var(--u));
+  background: var(--c-parch-300);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: var(--radius-m);
+}
+
+.objectIcon img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+.objectText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.objectName {
+  overflow: hidden;
+  font-size: var(--fs-l);
+  font-weight: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.residual {
+  margin-top: var(--space-3);
+  font-size: var(--fs-m);
+}
+
+.puit {
+  margin-top: var(--space-1);
+  font-size: var(--fs-xl);
+}
+
+.cardEmpty {
+  margin: auto 0;
+  padding-top: var(--space-5);
+  font-size: var(--fs-m);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.slots {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+  align-self: center;
+  margin-top: var(--space-3);
+}
+
+.slotBox {
+  --slot-m: calc(48 * var(--u));
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-s);
+}
+
+.actions {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.actions > * {
+  min-width: 0;
+}
+
+.merge {
+  width: 100%;
+  height: var(--h-control-l);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-l);
+}
+
+.runeLabel {
+  flex: none;
+  height: calc(24 * var(--u));
+  margin: 0;
+  padding: 0 var(--space-1);
+  font-size: var(--fs-m);
+  line-height: calc(24 * var(--u));
+}
+
+.runeLabel[data-empty] {
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.table {
+  --fm-cols: calc(44 * var(--u)) calc(44 * var(--u)) minmax(0, 1fr)
+    calc(48 * var(--u)) calc(44 * var(--u)) calc(44 * var(--u))
+    calc(44 * var(--u));
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  border-collapse: collapse;
+}
+
+.table thead {
+  display: block;
+  flex: none;
+}
+
+.head {
+  display: grid;
+  flex: none;
+  grid-template-columns: var(--fm-cols);
+  gap: var(--space-1);
+  align-items: center;
+  height: calc(32 * var(--u));
+  padding: 0 var(--space-2);
+  background: var(--c-wood-800);
+  border-radius: var(--radius-m);
+  color: var(--c-text-inverse);
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+}
+
+.head th {
+  padding: 0;
+  font-weight: var(--fw-bold);
+  text-align: left;
+}
+
+.head th:nth-child(n + 4) {
+  text-align: center;
+}
+
+.row td,
+.skeletonRow td {
+  padding: 0;
+}
+
+.rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 0;
+  padding-top: var(--space-1);
+  overflow-y: auto;
+}
+
+.row {
+  display: grid;
+  flex: none;
+  grid-template-columns: var(--fm-cols);
+  gap: var(--space-1);
+  align-items: center;
+  height: calc(48 * var(--u));
+  padding: 0 var(--space-2);
+  box-sizing: border-box;
+  background: var(--c-parch-300);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-m);
+  font-size: var(--fs-m);
+  cursor: pointer;
+}
+
+.row:nth-child(even) {
+  background: var(--c-parch-400);
+}
+
+.row:hover {
+  filter: brightness(1.04);
+}
+
+.row[data-selected] {
+  background: var(--c-accent-soft);
+  border-color: var(--c-accent);
+}
+
+.row[data-kind="weapon"] {
+  cursor: default;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.effect {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--c-ok-strong);
+  line-height: 1.25;
+}
+
+.modif {
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+.modif[data-sign="plus"] {
+  font-weight: var(--fw-bold);
+  color: var(--c-ok-strong);
+}
+
+.modif[data-sign="minus"] {
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+}
+
+.runeCell {
+  display: grid;
+  place-items: center;
+}
+
+.runeCell [aria-pressed="true"] {
+  border-color: var(--c-accent);
+}
+
+.cellBlank {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+}
+
+.skeletonRow {
+  flex: none;
+  height: calc(48 * var(--u));
+  background: var(--c-parch-300);
+  border-radius: var(--radius-m);
+  opacity: 0.6;
+}
+
+.empty {
+  display: block;
+  padding: var(--space-6) 0;
+  font-size: var(--fs-m);
+  font-style: italic;
+  color: var(--c-text-muted);
+  text-align: center;
+}
+
+.footer {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(24 * var(--u));
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-m);
+  font-size: var(--fs-s);
+}
+
+.footer > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer[data-tone="muted"] {
+  color: var(--c-text-muted);
+}
+
+.footer[data-tone="info"] {
+  color: var(--c-text);
+  background: var(--c-parch-100);
+}
+
+.footer[data-tone="danger"] {
+  color: var(--c-white);
+  background: var(--c-danger);
+}
+
+.veil {
+  position: absolute;
+  inset: calc(-4 * var(--u));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: var(--c-veil);
+  border-radius: var(--radius-l);
+}
+
+.veilCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: calc(380 * var(--u));
+  padding: var(--space-5);
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-danger);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-popover);
+  text-align: center;
+}
+
+.veilCard b {
+  font-size: var(--fs-l);
+  color: var(--c-danger);
+}
+
+.veilCard p {
+  margin: 0;
+  font-size: var(--fs-m);
+}
+
+/* ---- Derecha ---- */
+
+.right {
+  min-height: 0;
+}
+
+.equipGrid {
+  --slot-m: calc(40 * var(--u));
+
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, calc(40 * var(--u)));
+  grid-auto-rows: calc(40 * var(--u));
+  align-content: start;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 0;
+  padding: var(--space-2);
+  overflow-y: auto;
+}
+
+.equipGrid .skeletonSlot {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+}
+
+.purse {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border-top: var(--bw-1) solid var(--c-line);
+}
+
+.kamas {
+  align-self: flex-end;
+  font-size: var(--fs-m);
+  font-variant-numeric: tabular-nums;
+}
