@@ -145,6 +145,7 @@ export async function snapshotWorld(
   const own = await ownObjectRows(set);
   const mountIds = await mountBounds();
   const hdv = await hdvRows(set, hdvTemplates);
+  const fm = await fmReceiptRows(idList);
   const restoreSql = [
     ...players.split("\n").filter((l) => l !== ""),
     `DELETE FROM \`world.entity.players.quests\` WHERE player IN (${idList});`,
@@ -153,6 +154,7 @@ export async function snapshotWorld(
     ...social.restore,
     ...systems.restore,
     ...hdv.restore,
+    ...fm,
     ...own.restore,
     `DELETE FROM \`world.entity.mounts\` WHERE (id < ${mountIds[0]} OR id > ${mountIds[1]}) AND owner IN (${idList});`,
     `DELETE FROM \`world.entity.objects\` WHERE id > ${maxObjectId} AND ${NOT_HDV};`,
@@ -171,6 +173,22 @@ export async function snapshotWorld(
       hdvTemplates,
     ),
   };
+}
+
+/**
+ * Recibos de la forjamagia moderna (sprint 26): cada intento `YFM|C` confirmado deja una fila en
+ * `demonis_game.modern_fm_receipts` (`ModernFmStore.java:44`). Se borran los de los personajes de la
+ * foto que no estaban al hacerla.
+ */
+async function fmReceiptRows(idList: string): Promise<string[]> {
+  const keys = (
+    await sql(
+      `SELECT IFNULL(GROUP_CONCAT(QUOTE(attempt_key)),"''") FROM demonis_game.modern_fm_receipts WHERE player_id IN (${idList})`,
+    )
+  ).trim();
+  return [
+    `DELETE FROM demonis_game.modern_fm_receipts WHERE player_id IN (${idList}) AND attempt_key NOT IN (${keys});`,
+  ];
 }
 
 /** Menor y mayor id de `world.entity.mounts` (los ids de monturas son negativos y las nuevas bajan). */

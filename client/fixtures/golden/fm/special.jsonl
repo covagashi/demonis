@@ -1,0 +1,140 @@
+{"t":0,"dir":"out","s":"h1","ch":"game","line":"YFM|S"}
+{"t":2,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%22f9c106b4-a678-45c8-88a9-359090b90373%22%2C%22seq%22%3A8%2C%22status%22%3A%22ready%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A19%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%7D"}
+{"t":405,"dir":"out","s":"h1","ch":"game","line":"YFM|C|f9c106b4-a678-45c8-88a9-359090b90373|9|569096|1519|0"}
+{"t":413,"dir":"in","s":"h1","ch":"game","line":"OR569096"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Chances [SC 17%| SN 21%| EC 62%]</font>"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"OQ569099|18"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1.0 pozo</font>"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1 Fuerza</font>"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"OAKO8af08~1fbc~1~~7b#f#0#0#0d0+15,7d#b#0#0#0d0+11,f186#64#0#0#0d0+0~100;"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"Ow336|10126"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"EmKO+569096|1|8124|7b#f#0#0#0d0+15,7d#b#0#0#0d0+11,f186#64#0#0#0d0+0"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"IO38|-8124"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"EcEF"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"Im0183"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Resultado -> Echec | Puit restant : 0</font>"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"EMKO+569096|1|100"}
+{"t":414,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%22f9c106b4-a678-45c8-88a9-359090b90373%22%2C%22seq%22%3A9%2C%22status%22%3A%22confirmed%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A18%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%2C%22object%22%3A%7B%22guid%22%3A%22569096%22%2C%22template%22%3A8124%2C%22quantity%22%3A1%2C%22stats%22%3A%227b%23f%230%230%230d0%2B15%2C7d%23b%230%230%230d0%2B11%2Cf186%2364%230%230%230d0%2B0%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%22before%22%3A%7B%22guid%22%3A%22569096%22%2C%22template%22%3A8124%2C%22quantity%22%3A1%2C%22stats%22%3A%2276%231%230%230%230d0%2B1%2C7b%23f%230%230%230d0%2B15%2C7d%23b%230%230%230d0%2B11%2Cf186%2364%230%230%230d0%2B0%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%22rune%22%3A1519%2C%22effect%22%3A118%2C%22outcome%22%3A%22EC%22%2C%22source%22%3A%22inventory%22%7D"}
+{"t":816,"dir":"out","s":"h1","ch":"game","line":"EMO+569099|1"}
+{"t":818,"dir":"in","s":"h1","ch":"game","line":"EMKO+569099|1|100"}
+{"t":1170,"dir":"out","s":"h1","ch":"game","line":"EMO-569099|1"}
+{"t":1171,"dir":"in","s":"h1","ch":"game","line":"EMKO-569099"}
+{"t":1523,"dir":"out","s":"h1","ch":"game","line":"EMO-569096|1"}
+{"t":1524,"dir":"in","s":"h1","ch":"game","line":"EMKO-569096"}
+{"t":2176,"dir":"out","s":"h1","ch":"game","line":"YFM|S"}
+{"t":2178,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%22f9c106b4-a678-45c8-88a9-359090b90373%22%2C%22seq%22%3A9%2C%22status%22%3A%22ready%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A18%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%7D"}
+{"t":2581,"dir":"out","s":"h1","ch":"game","line":"YFM|X|f9c106b4-a678-45c8-88a9-359090b90373"}
+{"t":3787,"dir":"out","s":"h1","ch":"game","line":"EMO+569096|1"}
+{"t":3788,"dir":"in","s":"h1","ch":"game","line":"EMKO+569096|1|100"}
+{"t":4140,"dir":"out","s":"h1","ch":"game","line":"EMO+569099|1"}
+{"t":4141,"dir":"in","s":"h1","ch":"game","line":"EMKO+569099|1|100"}
+{"t":4492,"dir":"out","s":"h1","ch":"game","line":"EMO-569099|1"}
+{"t":4492,"dir":"in","s":"h1","ch":"game","line":"EMKO-569099"}
+{"t":4844,"dir":"out","s":"h1","ch":"game","line":"EMO-569096|1"}
+{"t":4845,"dir":"in","s":"h1","ch":"game","line":"EMKO-569096"}
+{"t":5499,"dir":"out","s":"h1","ch":"game","line":"YFM|S"}
+{"t":5501,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%225d7109f6-2a06-4093-b382-1edef39d8f43%22%2C%22seq%22%3A0%2C%22status%22%3A%22ready%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A18%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%7D"}
+{"t":5903,"dir":"out","s":"h1","ch":"game","line":"YFM|C|f9c106b4-a678-45c8-88a9-359090b90373|1|569096|1519|0"}
+{"t":5905,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%225d7109f6-2a06-4093-b382-1edef39d8f43%22%2C%22seq%22%3A0%2C%22status%22%3A%22refused%22%2C%22notice%22%3A%22Sesi%C3%B3n%20diferente%20%3B%20ning%C3%BAn%20intento%20efectuado.%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A18%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%7D"}
+{"t":6307,"dir":"out","s":"h1","ch":"game","line":"EMO+569096|1"}
+{"t":6308,"dir":"in","s":"h1","ch":"game","line":"EMKO+569096|1|100"}
+{"t":6660,"dir":"out","s":"h1","ch":"game","line":"EMO+569099|1"}
+{"t":6661,"dir":"in","s":"h1","ch":"game","line":"EMKO+569099|1|100"}
+{"t":7013,"dir":"out","s":"h1","ch":"game","line":"YFM|C|5d7109f6-2a06-4093-b382-1edef39d8f43|1|569096|1519|0"}
+{"t":7025,"dir":"in","s":"h1","ch":"game","line":"OR569096"}
+{"t":7025,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Chances [SC 18%| SN 23%| EC 59%]</font>"}
+{"t":7025,"dir":"in","s":"h1","ch":"game","line":"OQ569099|17"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1.0 pozo</font>"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1 Vitalidad</font>"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1 Suerte</font>"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"OAKO8af08~1fbc~1~~7b#e#0#0#0d0+14,7d#a#0#0#0d0+10,f186#64#0#0#0d0+0~100;"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"Ow335|10126"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"EmKO+569096|1|8124|7b#e#0#0#0d0+14,7d#a#0#0#0d0+10,f186#64#0#0#0d0+0"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"IO38|-8124"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"EcEF"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"Im0183"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Resultado -> Echec | Puit restant : 0</font>"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"EMKO+569096|1|100"}
+{"t":7026,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%225d7109f6-2a06-4093-b382-1edef39d8f43%22%2C%22seq%22%3A1%2C%22status%22%3A%22confirmed%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A17%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%2C%22object%22%3A%7B%22guid%22%3A%22569096%22%2C%22template%22%3A8124%2C%22quantity%22%3A1%2C%22stats%22%3A%227b%23e%230%230%230d0%2B14%2C7d%23a%230%230%230d0%2B10%2Cf186%2364%230%230%230d0%2B0%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%22before%22%3A%7B%22guid%22%3A%22569096%22%2C%22template%22%3A8124%2C%22quantity%22%3A1%2C%22stats%22%3A%227b%23f%230%230%230d0%2B15%2C7d%23b%230%230%230d0%2B11%2Cf186%2364%230%230%230d0%2B0%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%22rune%22%3A1519%2C%22effect%22%3A118%2C%22outcome%22%3A%22EC%22%2C%22source%22%3A%22inventory%22%7D"}
+{"t":7729,"dir":"out","s":"h1","ch":"game","line":"EMO+569099|4"}
+{"t":7730,"dir":"in","s":"h1","ch":"game","line":"EMKO+569099|4|100"}
+{"t":8082,"dir":"out","s":"h1","ch":"game","line":"EMR4"}
+{"t":8183,"dir":"out","s":"h1","ch":"game","line":"YFM|S"}
+{"t":8184,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%225d7109f6-2a06-4093-b382-1edef39d8f43%22%2C%22seq%22%3A1%2C%22status%22%3A%22ready%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A17%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%7D"}
+{"t":8285,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>La creación es instantánea, puede crear un bug de interfaz</font>"}
+{"t":8285,"dir":"in","s":"h1","ch":"game","line":"EA0"}
+{"t":8291,"dir":"in","s":"h1","ch":"game","line":"OR569096"}
+{"t":8291,"dir":"in","s":"h1","ch":"game","line":"JX|62;10;1911;2091;2330;"}
+{"t":8291,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Chances [SC 19%| SN 24%| EC 57%]</font>"}
+{"t":8292,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#009404'>+ 1 Fuerza</font>"}
+{"t":8294,"dir":"in","s":"h1","ch":"game","line":"OQ569099|16"}
+{"t":8296,"dir":"in","s":"h1","ch":"game","line":"OAKO8af08~1fbc~1~~76#1#0#0#0d0+1,7b#e#0#0#0d0+14,7d#a#0#0#0d0+10,f186#64#0#0#0d0+0~100;"}
+{"t":8296,"dir":"in","s":"h1","ch":"game","line":"Ow334|10126"}
+{"t":8296,"dir":"in","s":"h1","ch":"game","line":"EmKO+569096|1|8124|76#1#0#0#0d0+1,7b#e#0#0#0d0+14,7d#a#0#0#0d0+10,f186#64#0#0#0d0+0|100"}
+{"t":8296,"dir":"in","s":"h1","ch":"game","line":"IO38|+8124"}
+{"t":8296,"dir":"in","s":"h1","ch":"game","line":"EcK;8124"}
+{"t":8296,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Resultado -> Succes Critique | Puit restant : 0</font>"}
+{"t":8298,"dir":"in","s":"h1","ch":"game","line":"EMKO+569099|3|100"}
+{"t":8298,"dir":"in","s":"h1","ch":"game","line":"EMKO+569096|1|100"}
+{"t":8499,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>La creación es instantánea, puede crear un bug de interfaz</font>"}
+{"t":8500,"dir":"in","s":"h1","ch":"game","line":"EA0"}
+{"t":8505,"dir":"in","s":"h1","ch":"game","line":"OR569096"}
+{"t":8505,"dir":"in","s":"h1","ch":"game","line":"JX|62;10;1911;2121;2330;"}
+{"t":8505,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Chances [SC 18%| SN 22%| EC 60%]</font>"}
+{"t":8505,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1 Vitalidad</font>"}
+{"t":8505,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1 Suerte</font>"}
+{"t":8506,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#009404'>+ 1 Fuerza</font>"}
+{"t":8508,"dir":"in","s":"h1","ch":"game","line":"OQ569099|15"}
+{"t":8509,"dir":"in","s":"h1","ch":"game","line":"OAKO8af08~1fbc~1~~76#2#0#0#0d0+2,7b#d#0#0#0d0+13,7d#9#0#0#0d0+9,f186#64#0#0#0d0+0~100;"}
+{"t":8510,"dir":"in","s":"h1","ch":"game","line":"Ow333|10126"}
+{"t":8510,"dir":"in","s":"h1","ch":"game","line":"EmKO+569096|1|8124|76#2#0#0#0d0+2,7b#d#0#0#0d0+13,7d#9#0#0#0d0+9,f186#64#0#0#0d0+0"}
+{"t":8510,"dir":"in","s":"h1","ch":"game","line":"IO38|+8124"}
+{"t":8510,"dir":"in","s":"h1","ch":"game","line":"EcK;8124"}
+{"t":8510,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Resultado -> Succes Neutre | Puit restant : 0</font>"}
+{"t":8512,"dir":"in","s":"h1","ch":"game","line":"EMKO+569099|2|100"}
+{"t":8512,"dir":"in","s":"h1","ch":"game","line":"EMKO+569096|1|100"}
+{"t":8585,"dir":"out","s":"h1","ch":"game","line":"YFM|C|5d7109f6-2a06-4093-b382-1edef39d8f43|2|569096|1519|0"}
+{"t":8586,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%225d7109f6-2a06-4093-b382-1edef39d8f43%22%2C%22seq%22%3A1%2C%22status%22%3A%22refused%22%2C%22notice%22%3A%22Taller%20no%20disponible%20o%20serie%20nativa%20activa.%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A15%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%7D"}
+{"t":8713,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>La creación es instantánea, puede crear un bug de interfaz</font>"}
+{"t":8713,"dir":"in","s":"h1","ch":"game","line":"EA0"}
+{"t":8717,"dir":"in","s":"h1","ch":"game","line":"OR569096"}
+{"t":8718,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Chances [SC 17%| SN 21%| EC 62%]</font>"}
+{"t":8719,"dir":"in","s":"h1","ch":"game","line":"OQ569099|14"}
+{"t":8719,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1.0 pozo</font>"}
+{"t":8719,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1 Fuerza</font>"}
+{"t":8721,"dir":"in","s":"h1","ch":"game","line":"OAKO8af08~1fbc~1~~76#1#0#0#0d0+1,7b#d#0#0#0d0+13,7d#9#0#0#0d0+9,f186#64#0#0#0d0+0~100;"}
+{"t":8721,"dir":"in","s":"h1","ch":"game","line":"Ow332|10126"}
+{"t":8721,"dir":"in","s":"h1","ch":"game","line":"EmKO+569096|1|8124|76#1#0#0#0d0+1,7b#d#0#0#0d0+13,7d#9#0#0#0d0+9,f186#64#0#0#0d0+0"}
+{"t":8722,"dir":"in","s":"h1","ch":"game","line":"IO38|-8124"}
+{"t":8722,"dir":"in","s":"h1","ch":"game","line":"EcEF"}
+{"t":8722,"dir":"in","s":"h1","ch":"game","line":"Im0183"}
+{"t":8722,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Resultado -> Echec | Puit restant : 0</font>"}
+{"t":8722,"dir":"in","s":"h1","ch":"game","line":"EMKO+569099|1|100"}
+{"t":8722,"dir":"in","s":"h1","ch":"game","line":"EMKO+569096|1|100"}
+{"t":8923,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>La creación es instantánea, puede crear un bug de interfaz</font>"}
+{"t":8923,"dir":"in","s":"h1","ch":"game","line":"EA0"}
+{"t":8928,"dir":"in","s":"h1","ch":"game","line":"OR569096"}
+{"t":8929,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Chances [SC 18%| SN 23%| EC 59%]</font>"}
+{"t":8930,"dir":"in","s":"h1","ch":"game","line":"OQ569099|13"}
+{"t":8930,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1.0 pozo</font>"}
+{"t":8930,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#A82214'>- 1 Fuerza</font>"}
+{"t":8933,"dir":"in","s":"h1","ch":"game","line":"OAKO8af08~1fbc~1~~7b#d#0#0#0d0+13,7d#9#0#0#0d0+9,f186#64#0#0#0d0+0~100;"}
+{"t":8933,"dir":"in","s":"h1","ch":"game","line":"Ow331|10126"}
+{"t":8933,"dir":"in","s":"h1","ch":"game","line":"EmKO+569096|1|8124|7b#d#0#0#0d0+13,7d#9#0#0#0d0+9,f186#64#0#0#0d0+0"}
+{"t":8933,"dir":"in","s":"h1","ch":"game","line":"IO38|-8124"}
+{"t":8933,"dir":"in","s":"h1","ch":"game","line":"EcEF"}
+{"t":8933,"dir":"in","s":"h1","ch":"game","line":"Im0183"}
+{"t":8933,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#095DAB'>Resultado -> Echec | Puit restant : 0</font>"}
+{"t":8934,"dir":"in","s":"h1","ch":"game","line":"EMKO+569096|1|100"}
+{"t":8986,"dir":"out","s":"h1","ch":"game","line":"YFM|S"}
+{"t":8988,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%225d7109f6-2a06-4093-b382-1edef39d8f43%22%2C%22seq%22%3A1%2C%22status%22%3A%22refused%22%2C%22notice%22%3A%22Taller%20no%20disponible%20o%20serie%20nativa%20activa.%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A13%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%7D"}
+{"t":9134,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>La creación es instantánea, puede crear un bug de interfaz</font>"}
+{"t":9134,"dir":"in","s":"h1","ch":"game","line":"EA0"}
+{"t":9134,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Se requiere un objeto modificable y una runa válida.</font>"}
+{"t":9134,"dir":"in","s":"h1","ch":"game","line":"EcEI"}
+{"t":9134,"dir":"in","s":"h1","ch":"game","line":"IO38|-"}
+{"t":9134,"dir":"in","s":"h1","ch":"game","line":"Ea1"}
+{"t":9134,"dir":"in","s":"h1","ch":"game","line":"EmKO+569096|1|8124|7b#d#0#0#0d0+13,7d#9#0#0#0d0+9,f186#64#0#0#0d0+0"}
+{"t":9737,"dir":"out","s":"h1","ch":"game","line":"EMr"}
+{"t":10541,"dir":"out","s":"h1","ch":"game","line":"YFM|S"}
+{"t":10542,"dir":"in","s":"h1","ch":"game","line":"YFM|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%225d7109f6-2a06-4093-b382-1edef39d8f43%22%2C%22seq%22%3A1%2C%22status%22%3A%22ready%22%2C%22runes%22%3A%5B%7B%22template%22%3A1519%2C%22inventory%22%3A13%2C%22bank%22%3A0%2C%22effect%22%3A118%2C%22bonus%22%3A1%7D%5D%2C%22equipment%22%3A%5B%7B%22guid%22%3A%22569096%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227b%23b%23f%230%231d5%2B10%2C7d%23b%23f%230%231d5%2B10%22%7D%7D%2C%7B%22guid%22%3A%22569101%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%227d%232%230%230%230d0%2B2%22%7D%7D%2C%7B%22guid%22%3A%22512235%22%2C%22puit%22%3A0%2C%22rarity%22%3A%7B%22raw%22%3A100%2C%22tier%22%3A0%2C%22label%22%3A%22Com%C3%BAn%22%2C%22percent%22%3A100%2C%22color%22%3A%22%23FFFFFF%22%2C%22reference%22%3A%2276%231%232%230%231d2%2B0%2C77%231%232%230%231d2%2B0%2C7b%231%232%230%231d2%2B0%2C7c%231%232%230%231d2%2B0%2C7e%231%232%230%231d2%2B0%22%7D%7D%5D%7D"}
