@@ -17,6 +17,7 @@ import type {
   LangData,
   SessionState,
 } from "@dc/game-core";
+import { rarityName } from "@dc/game-core";
 import {
   type DragEvent,
   type ReactElement,
@@ -144,20 +145,12 @@ export function TradeWindow({
     tier: number | null,
   ): ItemSlotItem => {
     const name = itemName(lang, templateId);
-    const rarity =
-      tier === 1
-        ? ("rare" as const)
-        : tier === 2
-          ? ("epic" as const)
-          : tier === 3
-            ? ("legendary" as const)
-            : undefined;
     return {
       icon: iconFor?.(templateId) ?? "",
       marker: name.slice(0, 2),
       name,
       quantity: qty,
-      ...(rarity === undefined ? {} : { rarity }),
+      ...(tier === null ? {} : { rarity: rarityName(tier) }),
     };
   };
 

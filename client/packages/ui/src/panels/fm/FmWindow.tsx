@@ -22,6 +22,7 @@ import {
   type FmViewRune,
   type Intent,
   type IntentResult,
+  rarityName,
 } from "@dc/game-core";
 import type { KeyboardEvent, ReactElement } from "react";
 
@@ -45,12 +46,11 @@ export interface FmWindowProps {
   iconFor?: (templateId: number) => string | null;
 }
 
-const RARITIES: readonly ItemRarity[] = ["common", "rare", "epic", "legendary"];
 const SKELETON_ROWS = 4;
 const SKELETON_SLOTS = 10;
 
 export function rarityOf(tier: number): ItemRarity {
-  return RARITIES[Math.min(3, Math.max(0, Math.trunc(tier)))] ?? "common";
+  return rarityName(tier);
 }
 
 /** «+3», «-2» o «-» (sin Modif o dentro de los límites). */
