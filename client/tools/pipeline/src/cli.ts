@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 
 import { stageCensus } from "./census/census";
 import { type PipelinePaths, resolvePaths } from "./config";
+import { stageDemonisBestiary } from "./data/demonis-bestiary";
 import { stageDataDemonis } from "./data/demonis-xml";
 import { stageItemPrices } from "./data/item-prices";
 import { stageItemStatsExtra } from "./data/itemstats-extra";
@@ -65,8 +66,13 @@ async function stageData(
   const lang = await stageDataLang(paths, opts);
   const demonis = await stageDataDemonis(paths, opts);
   const maps = await stageDataMaps(paths, opts);
+  // después de data-lang: lee `lang/es/items.json` para repartir los objetos por pestaña
+  const bestiary = await stageDemonisBestiary(paths);
   const errores =
-    lang.errors.length + demonis.errors.length + maps.errors.length;
+    lang.errors.length +
+    demonis.errors.length +
+    maps.errors.length +
+    bestiary.errors.length;
   const langs = Object.entries(lang.counts)
     .map(([l, n]) => `${l}=${n}`)
     .join(" ");
@@ -144,6 +150,7 @@ const STAGES: Record<string, Stage> = {
   "data-maps": async (paths, opts) => (await stageDataMaps(paths, opts)).code,
   "data-demonis": async (paths, opts) =>
     (await stageDataDemonis(paths, opts)).code,
+  "demonis-bestiary": async (paths) => (await stageDemonisBestiary(paths)).code,
   "item-prices": async (paths) => (await stageItemPrices(paths)).code,
   "itemstats-extra": async (paths) => (await stageItemStatsExtra(paths)).code,
   shapes: stageShapes,
