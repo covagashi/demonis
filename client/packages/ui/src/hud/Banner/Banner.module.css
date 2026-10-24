@@ -196,3 +196,8 @@
   width: 100%;
   height: calc(9 * var(--u));
 }
+
+/* Sprint 27 (T8): con el menú «+» a la derecha, los botones de menú se apartan 44 + 8. */
+.banner .menuShifted {
+  right: calc(66 * var(--u));
+}
