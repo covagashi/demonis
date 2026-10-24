@@ -331,6 +331,21 @@ Añaden, no cambian. Tipos y parsers en `packages/protocol/src/packets/hdv.ts` (
 `EHl` a secas (sin id) es `templateId: null`; las `prices` de una línea son `[p1, p10, p100]` con `null`
 para el lote que no existe; la tasa llega como `number` (porcentaje).
 
+### Ampliaciones (sprint 26)
+
+Añaden, no cambian. Tipos y parser en `packages/protocol/src/packets/fm.ts` (T2), emisores en
+`packages/protocol/src/emit/demonis.ts` (`out.demonis`). Fuente: `feature/maging/ModernFmRuntime.java:42-143`.
+
+- **Kind `demonis.fm`** (`YFM|<json>`, JSON de `URLEncoder.encode` con `+` sustituido por `%20`):
+  `FmPacket { owner, session|null, seq|null, status: "ready"|"confirmed"|"refused"|"uncertain",
+  notice|null, runes: FmRuneStock[]|null, equipment: FmEquipment[]|null, result: FmResult|null }`.
+  `session`, `seq`, `runes` y `equipment` son `null` en el `refused` previo a la sesión; `result`
+  (`object`, `before`, `rune`, `effect`, `outcome` SC/SN/EC, `source` bank/inventory) solo con `confirmed`.
+  `guid` se convierte a número; los efectos de `FmObject` van sin `f186`; `schema !== 1` o JSON roto es `malformed`.
+- **Emisores** `out.demonis.fmRead()` (`YFM|S`), `fmAttempt(session, seq, objectGuid, runeTemplate,
+  signatureGuid)` (`YFM|C|…`, 7 campos) y `fmClose(session)` (`YFM|X|<session>`). Lanzan `RangeError` si un
+  número no cumple `^[0-9]{1,15}$`, si `session` no cumple `^[0-9a-f-]{36}$` o si la línea pasa de 250 caracteres.
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -1346,6 +1361,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 24-oct-2026 | C3 | Kinds `exchange.hdvTemplates`, `exchange.hdvLines`, `exchange.hdvPrice`, `exchange.hdvLineUpdate`, `exchange.hdvTemplateUpdate`, `exchange.hdvSearch`, `exchange.hdvOffers` (`EL` con tipo 10), `exchange.hdvOfferAdded` (`EmK+`), `exchange.hdvOfferRemoved` (`EmK-`), `demonis.hdvHistory`, `demonis.hdvMarket`, `demonis.itemSet`; `hdv?: HdvInfo` en `exchange.create` (`ECK10`/`ECK11`); `out.hdv` | 25 T2 |
 | 24-oct-2026 | C4 | `ExchangeState.hdv` (`HdvState`), `DemonisState.hdv` (`DemonisHdvState`, correlación por `reqId`), eventos locales `hdv.retryDue`/`hdv.sent`, intenciones `hdv*` y selectores `selectHdvBuyView`/`selectHdvSellView`/`selectHdvHistory`/`selectHdvStats` | 25 T5 |
 | 24-oct-2026 | C4 | `HdvState.templatesPending` y `HdvState.linesPending`; `HdvBuyView.loadingModels` y `HdvSelectedView.loadingLines` | 25 T6 |
+| 24-oct-2026 | C3 | Kind `demonis.fm` (prefijo `YFM`; `FmPacket`, `FmRuneStock`, `FmEquipment`, `FmRarity`, `FmResult`, `FmObject`) y emisores `out.demonis.{fmRead,fmAttempt,fmClose}` | 26 T2 |
 | 24-oct-2026 | C3/C4 | Emisor `out.hdv.open(mode)` (`ER11`/`ER10`); intención `hdvSwitchMode { mode }`; selectores `selectHdvSellable`, `selectHdvMarketQuery` y `hdvMarketSeries` (con `HdvSellableItem` y `HdvMarketSlot`); `HDV_HISTORY_WINDOW_MS`, `HDV_MARKET_WINDOW_MS` y `HdvMarketQuery` exportados | 25 T7 |
 
 ## C9. Fixtures

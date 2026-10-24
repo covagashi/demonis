@@ -48,6 +48,7 @@ import { CONTROL_ENTRIES, type ControlPacket } from "./packets/control";
 import { DIALOG_ENTRIES, type DialogPacket } from "./packets/dialog";
 import { EXCHANGE_ENTRIES, type ExchangePacket } from "./packets/exchange";
 import { FIGHT_ENTRIES, type FightPacket } from "./packets/fight";
+import { FM_ENTRIES, type FmPacket } from "./packets/fm";
 import { FRIENDS_ENTRIES, type FriendsPacket } from "./packets/friends";
 import { GAME_ENTRIES, type GamePacket } from "./packets/game";
 import { GUILD_ENTRIES, type GuildPacket } from "./packets/guild";
@@ -108,6 +109,7 @@ export type ServerPacket =
   | MountPacket
   | ZaapPacket
   | HdvPacket
+  | FmPacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -165,6 +167,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...MOUNT_ENTRIES,
   ...ZAAP_ENTRIES,
   ...HDV_ENTRIES,
+  ...FM_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

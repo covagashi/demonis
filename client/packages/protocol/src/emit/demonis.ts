@@ -13,6 +13,73 @@ export interface DemonisOut {
    * servidor ignora `YHT|` y `YHQ|` (`game/GameClient.java:406-408`, 1.8.102).
    */
   heroesEnable(): string;
+  /** `YFM|S`: lee o abre el taller moderno (`feature/maging/ModernFmRuntime.java:50-53`). */
+  fmRead(): string;
+  /**
+   * `YFM|C|<session>|<seq>|<guid>|<runa>|<firma o 0>` (7 campos, `ModernFmRuntime.java:56-60,65`).
+   * Lanza `RangeError` si un número no cumple `^[0-9]{1,15}$`, si `session` no cumple
+   * `^[0-9a-f-]{36}$` o si la línea pasa de 250 caracteres (el servidor la ignora, `:43`).
+   */
+  fmAttempt(
+    session: string,
+    seq: number,
+    objectGuid: number,
+    runeTemplate: number,
+    signatureGuid: number,
+  ): string;
+  /** `YFM|X|<session>`: cierra la sesión moderna, sin respuesta (`ModernFmRuntime.java:55`). */
+  fmClose(session: string): string;
+}
+
+const FM_MAX_LINE = 250;
+
+// feature/maging/ModernFmRuntime.java:65 (`number`: [0-9]{1,15})
+function fmNumber(value: number, what: string): string {
+  const text = String(value);
+  if (!Number.isSafeInteger(value) || !/^[0-9]{1,15}$/.test(text)) {
+    throw new RangeError(`${what}: numero invalido ${text}`);
+  }
+  return text;
+}
+
+// ModernFmRuntime.java:54 (el token es un UUID)
+function fmSession(session: string): string {
+  if (!/^[0-9a-f-]{36}$/.test(session)) {
+    throw new RangeError(`YFM.session: token invalido ${session}`);
+  }
+  return session;
+}
+
+function fmBounded(line: string): string {
+  if (line.length > FM_MAX_LINE) {
+    throw new RangeError(
+      `YFM: linea de ${line.length} caracteres (maximo ${FM_MAX_LINE})`,
+    );
+  }
+  return line;
+}
+
+// ModernFmRuntime.java:50 (`a.length==2&&a[1].equals("S")`)
+function fmRead(): string {
+  return "YFM|S";
+}
+
+// ModernFmRuntime.java:56-60
+function fmAttempt(
+  session: string,
+  seq: number,
+  objectGuid: number,
+  runeTemplate: number,
+  signatureGuid: number,
+): string {
+  return fmBounded(
+    `YFM|C|${fmSession(session)}|${fmNumber(seq, "YFM.seq")}|${fmNumber(objectGuid, "YFM.guid")}|${fmNumber(runeTemplate, "YFM.rune")}|${fmNumber(signatureGuid, "YFM.signature")}`,
+  );
+}
+
+// ModernFmRuntime.java:55
+function fmClose(session: string): string {
+  return fmBounded(`YFM|X|${fmSession(session)}`);
 }
 
 // game/GameClient.java:410-426 (comparación exacta con "YAC")
@@ -34,4 +101,7 @@ export const demonis: DemonisOut = Object.freeze({
   cancelAutopilot,
   attackGroup,
   heroesEnable,
+  fmRead,
+  fmAttempt,
+  fmClose,
 });
