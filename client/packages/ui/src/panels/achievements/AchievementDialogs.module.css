@@ -1,0 +1,165 @@
+/* Diálogos de detalle y cofre de la ventana Logros (sprint 27, T6). */
+
+.bar {
+  display: block;
+  height: calc(10 * var(--u));
+  overflow: hidden;
+  background: var(--c-wood-800);
+  border-radius: var(--radius-pill);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--c-accent-soft);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  overflow: auto;
+  font-size: var(--fs-m);
+  color: var(--c-text);
+}
+
+.detail p {
+  margin: 0;
+}
+
+.state {
+  align-self: flex-start;
+  padding: var(--bw-2) var(--space-3);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-inverse);
+  background: var(--c-wood-500);
+  border-radius: var(--radius-pill);
+}
+
+.state[data-state="1"] {
+  background: var(--c-info);
+}
+
+.state[data-state="2"] {
+  background: var(--c-ok);
+}
+
+.state[data-state="3"] {
+  background: var(--c-wood-500);
+}
+
+.description {
+  line-height: 1.4;
+}
+
+.heading {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.objectives,
+.conditions,
+.rewardList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.objectives li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.objectiveText {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.reward {
+  font-weight: var(--fw-bold);
+}
+
+.muted {
+  margin: 0;
+  color: var(--c-text-muted);
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.skeletonLine {
+  display: block;
+  height: calc(18 * var(--u));
+  background: var(--c-parch-300);
+  border-radius: var(--radius-m);
+}
+
+.skeletonLine:nth-child(odd) {
+  width: 80%;
+}
+
+.failure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--c-danger);
+  font-weight: var(--fw-bold);
+}
+
+.rewards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  font-size: var(--fs-m);
+  color: var(--c-text);
+}
+
+.rewardList {
+  max-height: calc(300 * var(--u));
+  overflow: auto;
+}
+
+.rewardList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  background: var(--c-parch-100);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
+}
+
+.rewardText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rewardText span {
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.summary {
+  margin: 0;
+  padding: var(--space-2);
+  font-size: var(--fs-s);
+  background: var(--c-ok-bg);
+  border-radius: var(--radius-m);
+}

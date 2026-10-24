@@ -208,6 +208,21 @@ export {
   InventoryPanel,
   SpellsPanel,
 } from "./panels";
+export type {
+  AchievementArt,
+  AchievementDetailDialogProps,
+  AchievementRewardsDialogProps,
+  AchievementsWindowProps,
+  PinnedAchievementsProps,
+} from "./panels/achievements";
+export {
+  ACHIEVEMENT_FILTERS,
+  ACHIEVEMENTS_TIMEOUT_MS,
+  AchievementDetailDialog,
+  AchievementRewardsDialog,
+  AchievementsWindow,
+  PinnedAchievements,
+} from "./panels/achievements";
 export type { CraftWindowProps, HarvestBarProps } from "./panels/craft";
 export { CraftWindow, HARVEST_GAIN_MS, HarvestBar } from "./panels/craft";
 export type {
