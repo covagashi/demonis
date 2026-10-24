@@ -227,7 +227,7 @@ export function selectSpellBook(
 ): SpellBook | null {
   const character = state.character;
   if (character === null) return null;
-  const automatic = isAutomaticSpellClass(character.classId);
+  const automaticClass = isAutomaticSpellClass(character.classId);
   const modern = modernCatalogOf(lang);
   const classSpells = rec(
     rec(rec(lang.classes)?.G)?.[String(character.classId)],
@@ -251,6 +251,13 @@ export function selectSpellBook(
   const rows: SpellRow[] = order.map((id) => {
     const entry = spellEntry(lang, id);
     const level = state.spells.byId.get(id)?.level ?? 0;
+    // El servidor decide por hechizo (`ModernSpellProgressionPolicy.canSpendSpellPoints(spellId)`,
+    // `client/Player.java:2006`): con doble clase el libro mezcla hechizos que suben solos (los del
+    // catálogo moderno) y otros que gastan puntos. Sin catálogo se usa la clase principal.
+    const automatic =
+      modern === null
+        ? automaticClass
+        : modern.spells[String(id)] !== undefined;
     const grade = spellGrade(lang, id, Math.max(1, level));
     const learnLevel = spellGrade(lang, id, 1)?.minLevel ?? null;
     let upgrade: SpellRow["upgrade"];
