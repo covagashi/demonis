@@ -95,6 +95,9 @@ const COLUMNS = [
   "cell",
   "mount",
   "mountxpgive",
+  "prestige",
+  "prestige_xp",
+  "prestige_accounted_xp",
 ] as const;
 const TEXT_COLUMNS = [
   "spells",
