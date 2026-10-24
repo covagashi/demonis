@@ -739,8 +739,11 @@ selectores de vista en `selectors/hdv.ts`; el detalle y las firmas están en `sp
 
 - `ExchangeState.hdv?: HdvState`: existe solo mientras dura el intercambio `ECK10`/`ECK11` (estado nuevo en
   cada apertura). Campos: `info`, `type`, `soulType`, `templates`, `selected`, `lines` (por `lineId`),
-  `average`, `pendingBuy`, `lastMessage`, `searchFound` y `sell: { offers, listed, session }`. `EHl` y `EHP` solo
-  se aplican si son del modelo seleccionado; `EHL`, si es de la categoría abierta.
+  `average`, `pendingBuy`, `lastMessage`, `searchFound`, `templatesPending`, `linesPending` y
+  `sell: { offers, listed, session }`. `EHl` y `EHP` solo se aplican si son del modelo seleccionado; `EHL`, si es
+  de la categoría abierta. `templatesPending` va de `EHT`/`EHS` a su `EHL` (o a un `EHS` sin resultado) y
+  `linesPending` de `hdvSelect`/`hdvSearch` a su `EHl` (o `EHM-`); la vista los da como `loadingModels` y
+  `selected.loadingLines` (sprint 25 T6).
 - `DemonisState.hdv: DemonisHdvState`: `nextReqId` (contador por sesión desde 1), una ranura por clase
   (`history`, `sales`, `market`, `itemSet`) con `reqId`, `query`, `status`, `data`, `sentAt`, `retried`, `dueAt` y
   `resend`, la caché `itemSets` por modelo y `lastSentAt` por ventana del servidor. Solo cuenta la respuesta
@@ -1337,6 +1340,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 23-oct-2026 | C4 | `SessionState.world` (`WorldSystemsState`: `zaap`, `mount`, `park`, `houses`, `codePad`, `craft`, `harvest`), intenciones de `zaap`, `craft`, `mount` y `house` y motivos `noMount`, `notMountable`, `kamas` y `current`; `ParkState` vive en `state/mount.ts` | 24 T2 a T5 |
 | 24-oct-2026 | C3 | Kinds `exchange.hdvTemplates`, `exchange.hdvLines`, `exchange.hdvPrice`, `exchange.hdvLineUpdate`, `exchange.hdvTemplateUpdate`, `exchange.hdvSearch`, `exchange.hdvOffers` (`EL` con tipo 10), `exchange.hdvOfferAdded` (`EmK+`), `exchange.hdvOfferRemoved` (`EmK-`), `demonis.hdvHistory`, `demonis.hdvMarket`, `demonis.itemSet`; `hdv?: HdvInfo` en `exchange.create` (`ECK10`/`ECK11`); `out.hdv` | 25 T2 |
 | 24-oct-2026 | C4 | `ExchangeState.hdv` (`HdvState`), `DemonisState.hdv` (`DemonisHdvState`, correlación por `reqId`), eventos locales `hdv.retryDue`/`hdv.sent`, intenciones `hdv*` y selectores `selectHdvBuyView`/`selectHdvSellView`/`selectHdvHistory`/`selectHdvStats` | 25 T5 |
+| 24-oct-2026 | C4 | `HdvState.templatesPending` y `HdvState.linesPending`; `HdvBuyView.loadingModels` y `HdvSelectedView.loadingLines` | 25 T6 |
 
 ## C9. Fixtures
 

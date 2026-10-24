@@ -28,6 +28,7 @@ import { CraftHost } from "./panels/CraftHost";
 import { DialogHost } from "./panels/DialogHost";
 import { FriendsHost } from "./panels/FriendsHost";
 import { GuildHost } from "./panels/GuildHost";
+import { HdvHost } from "./panels/HdvHost";
 import { HouseHost } from "./panels/HouseHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
 import { MountHost } from "./panels/MountHost";
@@ -165,6 +166,7 @@ async function start(): Promise<void> {
             assetsBaseUrl={assetsBaseUrl}
             prices={itemPrices}
           />
+          <HdvHost lang={lang} assetsBaseUrl={assetsBaseUrl} now={sessionNow} />
           <TradeHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <HouseHost lang={lang} />
           <FriendsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
