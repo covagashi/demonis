@@ -603,6 +603,14 @@ export {
   type EffectSource,
   formatEffect,
 } from "./items/effectText";
+export {
+  compareByRarity,
+  RARITY_NAMES,
+  type RarityLike,
+  type RarityName,
+  rarityName,
+  rarityStyle,
+} from "./items/rarity";
 export { EMPTY_LANG, type LangData } from "./lang/types";
 export { type BuildMapResult, buildMapState } from "./map/mapState";
 export { type LocalEvent, reduceLocal } from "./movement/local";

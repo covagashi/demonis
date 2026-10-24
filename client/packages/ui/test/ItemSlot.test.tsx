@@ -17,8 +17,17 @@ describe("ItemSlot", () => {
     );
   });
 
-  it("ItemSlot: rarity frame uses token per tier", () => {
-    for (const rarity of ["common", "rare", "epic", "legendary"] as const) {
+  it("ItemSlot rarity frame per tier", () => {
+    const { unmount: unmountCommon } = render(
+      <ItemSlot item={{ icon: "a.webp", name: "Comun", rarity: "common" }} />,
+    );
+    expect(
+      screen
+        .getByRole("button", { name: "Comun" })
+        .style.getPropertyValue("--slot-rarity"),
+    ).toBe("");
+    unmountCommon();
+    for (const rarity of ["rare", "epic", "legendary"] as const) {
       const { unmount } = render(
         <ItemSlot item={{ icon: "a.webp", name: "Botas", rarity }} />,
       );

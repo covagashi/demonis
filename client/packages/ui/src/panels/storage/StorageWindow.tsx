@@ -19,6 +19,7 @@ import {
   type ItemInstance,
   type LangData,
   planTransfer,
+  rarityName,
   type SessionState,
   type SortKey,
   setExchangeSort,
@@ -36,7 +37,7 @@ import {
 } from "react";
 
 import { Button } from "../../components/Button";
-import { type ItemRarity, ItemSlot } from "../../components/ItemSlot";
+import { ItemSlot } from "../../components/ItemSlot";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { type I18nKey, t } from "../../i18n";
@@ -73,12 +74,6 @@ const SORT_KEYS: readonly SortKey[] = [
   "name",
   "rarity",
   "quantity",
-];
-const RARITY: readonly (ItemRarity | undefined)[] = [
-  undefined,
-  "rare",
-  "epic",
-  "legendary",
 ];
 
 function parseAmount(text: string): number {
@@ -198,7 +193,7 @@ export function StorageWindow({
 
   const slotItem = (item: ItemInstance) => {
     const name = itemName(lang, item.templateId);
-    const rarity = RARITY[item.rarity.tier];
+    const rarity = rarityName(item.rarity.tier);
     return {
       icon: iconFor?.(item.templateId) ?? "",
       marker: name.slice(0, 2),

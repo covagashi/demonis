@@ -3,6 +3,7 @@
  * nombres y niveles, el lang `items` (`I.u`, `I.t`).
  */
 
+import { compareByRarity } from "../items/rarity";
 import { EMPTY_LANG, type LangData } from "../lang/types";
 import {
   itemLevelOf,
@@ -57,7 +58,7 @@ function compare(
     case "quantity":
       return a.quantity - b.quantity;
     case "rarity":
-      return a.rarity.tier - b.rarity.tier;
+      return compareByRarity(b.rarity, a.rarity);
   }
 }
 
