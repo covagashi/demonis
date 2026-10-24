@@ -76,6 +76,42 @@ export interface ItemSetBonusPacket {
   effects: string;
 }
 
+/**
+ * `xC<n>|<icono>|<nombre>`: conjunto creado, renombrado o guardado; `xC<n>|0|` lo borra (también
+ * llega para uno que no existía). Ojo: icono y luego nombre, al revés que `Os`.
+ */
+export interface ItemQuickSetPacket {
+  kind: "item.quickSet";
+  index: number;
+  icon: number;
+  name: string;
+  removed: boolean;
+}
+
+/** Objeto de un conjunto heredado: guid decimal y posición de equipo. */
+export interface QuickSetItemRef {
+  guid: number;
+  position: number;
+}
+
+/** Un bloque de `Os`. */
+export interface LegacyQuickSet {
+  index: number;
+  name: string;
+  icon: number;
+  items: QuickSetItemRef[];
+}
+
+/**
+ * `Os<n>|<nombre>|<icono>|<guid>,<pos>;…*` repetido, solo al entrar (el `Os` del cliente para el
+ * obvijevan es otro sentido y no pasa por aquí). El servidor añade siempre `0,17` (piedra de alma
+ * vacía): se descarta toda entrada con guid 0.
+ */
+export interface ItemQuickSetsLegacyPacket {
+  kind: "item.quickSetsLegacy";
+  sets: LegacyQuickSet[];
+}
+
 export type ItemPacket =
   | ItemAddPacket
   | ItemChangePacket
@@ -85,7 +121,9 @@ export type ItemPacket =
   | ItemAddErrorPacket
   | ItemDeleteErrorPacket
   | ItemToolPacket
-  | ItemSetBonusPacket;
+  | ItemSetBonusPacket
+  | ItemQuickSetPacket
+  | ItemQuickSetsLegacyPacket;
 
 // common/SocketManager.java:1511-1515; AS2 dofus/aks/DataProcessor.as:578, Items.as:217-259
 function parseAdd(line: string): ItemAddPacket {
@@ -181,7 +219,62 @@ function parseSetBonusOff(line: string): ItemSetBonusPacket {
   };
 }
 
-/** Entradas de la familia (`OAKO`, `OCO`, `OR`, `OQ`, `OM`, `OAE`, `OdE`, `OT`, `OS+`, `OS-`). */
+function quickSetIndex(text: string | undefined, what: string): number {
+  const index = int(text, what);
+  if (index < 0 || index > 9) fail(`${what}: fuera de 0..9: ${index}`);
+  return index;
+}
+
+// common/SocketManager.java:205-208; game/GameClient.java:1362-1394
+function parseQuickSet(line: string): ItemQuickSetPacket {
+  const [index, icon, ...name] = rest(line, "xC").split("|");
+  if (name.length === 0) fail("xC: faltan campos");
+  const iconValue = int(icon, "xC.icon");
+  if (iconValue < 0 || iconValue > 30) {
+    fail(`xC.icon: fuera de 0..30: ${iconValue}`);
+  }
+  return {
+    kind: "item.quickSet",
+    index: quickSetIndex(index, "xC.index"),
+    icon: iconValue,
+    name: name.join("|"),
+    removed: iconValue === 0,
+  };
+}
+
+// common/SocketManager.java:209-212; client/Player.java:6156-6174
+function parseQuickSetsLegacy(line: string): ItemQuickSetsLegacyPacket {
+  const sets = rest(line, "Os")
+    .split("*")
+    .filter((block) => block !== "")
+    .map((block, b): LegacyQuickSet => {
+      const [index, name, icon, items] = splitExact(block, "|", 4, `Os[${b}]`);
+      return {
+        index: quickSetIndex(index, `Os[${b}].index`),
+        name,
+        icon: int(icon, `Os[${b}].icon`),
+        items: items
+          .split(";")
+          .filter((chunk) => chunk !== "")
+          .map((chunk, i) => {
+            const [guid, position] = splitExact(
+              chunk,
+              ",",
+              2,
+              `Os[${b}].items[${i}]`,
+            );
+            return {
+              guid: int(guid, `Os[${b}].items[${i}].guid`),
+              position: int(position, `Os[${b}].items[${i}].position`),
+            };
+          })
+          .filter((ref) => ref.guid !== 0),
+      };
+    });
+  return { kind: "item.quickSetsLegacy", sets };
+}
+
+/** Entradas de la familia (`OAKO`, `OCO`, `OR`, `OQ`, `OM`, `OAE`, `OdE`, `OT`, `OS+`, `OS-`, `xC`, `Os`). */
 export const ITEM_ENTRIES: readonly FamilyEntry<ItemPacket>[] = [
   {
     prefix: "OAKO",
@@ -243,5 +336,17 @@ export const ITEM_ENTRIES: readonly FamilyEntry<ItemPacket>[] = [
     kind: "item.setBonus",
     source: "common/SocketManager.java:2005-2066",
     parse: parseSetBonusOff,
+  },
+  {
+    prefix: "xC",
+    kind: "item.quickSet",
+    source: "common/SocketManager.java:205-208; game/GameClient.java:1362-1394",
+    parse: parseQuickSet,
+  },
+  {
+    prefix: "Os",
+    kind: "item.quickSetsLegacy",
+    source: "common/SocketManager.java:209-212; client/Player.java:6156-6174",
+    parse: parseQuickSetsLegacy,
   },
 ];

@@ -9,6 +9,7 @@ import type { ItemShortcut } from "@dc/protocol";
 import { modernClassById } from "../data/modernClasses";
 import type { LangData } from "../lang/types";
 import { regeneratedHp } from "../rules/regen";
+import { type QuickSet, resolveQuickSetShortcut } from "../state/quickSets";
 import type { SessionState } from "../state/types";
 import { selectPlayedFighter } from "./fight";
 
@@ -262,7 +263,9 @@ export type QuickBarTab = "spells" | "items";
 
 export type QuickBarContent =
   | { kind: "spell"; spellId: number; level: number }
-  | ItemShortcut;
+  | Exclude<ItemShortcut, { kind: "quickSet" }>
+  // `set` es el conjunto del hueco `index - 1` (sprint 28 T3); falta si aún no se conoce.
+  | { kind: "quickSet"; index: number; set?: QuickSet };
 
 export interface QuickBarSlot {
   /** Posición en la barra del servidor (1 a 31 en hechizos, 1 a 30 en objetos). */
@@ -305,7 +308,13 @@ export function selectQuickBar(
         };
       }
     } else if (enabled) {
-      content = state.inventory.shortcuts.get(position) ?? null;
+      const shortcut = state.inventory.shortcuts.get(position) ?? null;
+      if (shortcut?.kind === "quickSet") {
+        const set = resolveQuickSetShortcut(state, shortcut.index);
+        content = set === null ? shortcut : { ...shortcut, set };
+      } else {
+        content = shortcut;
+      }
     }
     slots.push({ position, enabled, content });
   }

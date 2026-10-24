@@ -135,6 +135,11 @@ import { reduceAchievements } from "./state/achievements";
 import { reduceCraftAndHarvest } from "./state/craft";
 import { reduceFm } from "./state/fm";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
+import {
+  reduceQuickSet,
+  reduceQuickSetsLegacy,
+  reduceQuickSetText,
+} from "./state/quickSets";
 import type { SessionState } from "./state/types";
 
 function reducePacket(
@@ -238,9 +243,10 @@ function reducePacket(
         ),
         packet,
       );
+    case "chat.server":
+      return reduceQuickSetText(reduceChat(state, packet, now), packet.html);
     case "chat.message":
     case "chat.error":
-    case "chat.server":
     case "chat.channels":
     case "info.server":
     case "info.compass":
@@ -296,6 +302,10 @@ function reducePacket(
       return reduceItemTool(state, packet);
     case "item.setBonus":
       return reduceItemSetBonus(state, packet);
+    case "item.quickSet":
+      return reduceQuickSet(state, packet);
+    case "item.quickSetsLegacy":
+      return reduceQuickSetsLegacy(state, packet);
     case "party.invite":
       return reducePartyInvite(state, packet);
     case "party.create":

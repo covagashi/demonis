@@ -456,6 +456,31 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "OU543672|||1",
   },
   {
+    name: "out.item.quickSetEdit",
+    match: /^xE(\d+)\|(\d+)\|(.*)$/,
+    build: (m) =>
+      out.item.quickSetEdit(Number(g(m, 1)), Number(g(m, 2)), g(m, 3)),
+    sample: "xE0|1|Prueba",
+  },
+  {
+    name: "out.item.quickSetSave",
+    match: /^xS(\d+)$/,
+    build: (m) => out.item.quickSetSave(Number(g(m, 1))),
+    sample: "xS0",
+  },
+  {
+    name: "out.item.quickSetLoad",
+    match: /^xL(\d+)$/,
+    build: (m) => out.item.quickSetLoad(Number(g(m, 1))),
+    sample: "xL0",
+  },
+  {
+    name: "out.item.quickSetDelete",
+    match: /^xD(\d+)$/,
+    build: (m) => out.item.quickSetDelete(Number(g(m, 1))),
+    sample: "xD0",
+  },
+  {
     name: "out.guild.create",
     match: /^gC(-?\d+)\|(-?\d+)\|(-?\d+)\|(-?\d+)\|(.*)$/,
     build: (m) =>

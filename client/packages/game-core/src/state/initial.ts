@@ -77,6 +77,9 @@ export function createInitialState(sessionId: SessionId): SessionState {
       setBonuses: new Map(),
       tool: null,
       lastError: null,
+      quickSets: new Map(),
+      quickSetError: null,
+      quickSetPending: new Map(),
     },
     spells: {
       byId: new Map(),

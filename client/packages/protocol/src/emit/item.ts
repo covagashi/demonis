@@ -25,6 +25,17 @@ export interface ItemOut {
     cell: number | undefined,
     quantity: number,
   ): string;
+  /**
+   * `xE<n>|<icono>|<nombre>`: crea el conjunto `n` (0 a 9) o, si existe, solo lo renombra
+   * (`game/GameClient.java:1362-1394`).
+   */
+  quickSetEdit(index: number, icon: number, name: string): string;
+  /** `xS<n>`: guarda el equipo actual en un conjunto existente. */
+  quickSetSave(index: number): string;
+  /** `xL<n>`: equipa el conjunto. */
+  quickSetLoad(index: number): string;
+  /** `xD<n>`: borra el conjunto. */
+  quickSetDelete(index: number): string;
 }
 
 export const item: ItemOut = Object.freeze({
@@ -45,4 +56,9 @@ export const item: ItemOut = Object.freeze({
     `OU${wireInt(guid, "OU.guid")}|${
       targetId === undefined ? "" : wireInt(targetId, "OU.target")
     }|${cell === undefined ? "" : wireInt(cell, "OU.cell")}|${wireInt(quantity, "OU.quantity")}`,
+  quickSetEdit: (index: number, icon: number, name: string) =>
+    `xE${wireInt(index, "xE.index")}|${wireInt(icon, "xE.icon")}|${name}`,
+  quickSetSave: (index: number) => `xS${wireInt(index, "xS.index")}`,
+  quickSetLoad: (index: number) => `xL${wireInt(index, "xL.index")}`,
+  quickSetDelete: (index: number) => `xD${wireInt(index, "xD.index")}`,
 });

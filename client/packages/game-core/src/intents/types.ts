@@ -1060,7 +1060,55 @@ export type MountIntent =
   | MoveParkMountIntent
   | BuyParkIntent
   | SellParkIntent
-  | CloseParkDialogIntent;
+  | CloseParkDialogIntent
+  | QuickSetIntent;
+
+/**
+ * Equipamientos rápidos (sprint 28 T3, `intents/quickSets.ts`). `index` 0 a 9, `icon` 1 a 30,
+ * `name` 3 a 20 caracteres.
+ */
+/** `xE<n>|<icono>|<nombre>` sobre un hueco libre. */
+export interface QuickSetCreateIntent {
+  type: "quickSetCreate";
+  index: number;
+  icon: number;
+  name: string;
+}
+/** `xE<n>|<icono>|<nombre>` sobre un conjunto existente: conserva los objetos. */
+export interface QuickSetRenameIntent {
+  type: "quickSetRename";
+  index: number;
+  icon: number;
+  name: string;
+}
+/** `xS<n>`: guarda lo equipado. */
+export interface QuickSetSaveIntent {
+  type: "quickSetSave";
+  index: number;
+}
+/** `xL<n>`: equipa. */
+export interface QuickSetEquipIntent {
+  type: "quickSetEquip";
+  index: number;
+}
+/** `xD<n>`: borra. */
+export interface QuickSetDeleteIntent {
+  type: "quickSetDelete";
+  index: number;
+}
+/** `OrA<position>;-<index+1>`: acceso rápido (posición 1 a 30) a un conjunto. */
+export interface SetQuickSetShortcutIntent {
+  type: "setQuickSetShortcut";
+  position: number;
+  index: number;
+}
+export type QuickSetIntent =
+  | QuickSetCreateIntent
+  | QuickSetRenameIntent
+  | QuickSetSaveIntent
+  | QuickSetEquipIntent
+  | QuickSetDeleteIntent
+  | SetQuickSetShortcutIntent;
 
 export type IntentFailure =
   | "phase"
