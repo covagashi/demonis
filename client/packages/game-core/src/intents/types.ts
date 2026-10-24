@@ -294,6 +294,53 @@ export interface RunCommandIntent {
   text: string;
   key?: string | undefined;
 }
+/**
+ * Intenciones de logros (sprint 27 T3; `intents/achievements.ts`). Todas salen por la cola de
+ * comandos de chat como `.succes ...`.
+ */
+export interface AchievementsOpenIntent {
+  type: "achievementsOpen";
+}
+export interface AchievementsListIntent {
+  type: "achievementsList";
+  /** 0..999. */
+  page: number;
+  /** 0..(categorías - 1); 0 = Síntesis. */
+  category: number;
+  /** 0..7 (`AchievementPresentation.java:13-19`). */
+  filter: number;
+  /** Búsqueda libre; vacío o ausente = sin búsqueda. */
+  query?: string | undefined;
+}
+export interface AchievementDetailIntent {
+  type: "achievementDetail";
+  id: number;
+}
+export interface AchievementRewardsIntent {
+  type: "achievementRewards";
+}
+export interface AchievementClaimIntent {
+  type: "achievementClaim";
+  id: number;
+}
+export interface AchievementClaimAllIntent {
+  type: "achievementClaimAll";
+  /** 1 a 256 ids. */
+  ids: number[];
+}
+export interface AchievementPinnedRefreshIntent {
+  type: "achievementPinnedRefresh";
+  /** 0 a 3 ids (vacío solo limpia `pinned` en local). */
+  ids: number[];
+}
+export type AchievementIntent =
+  | AchievementsOpenIntent
+  | AchievementsListIntent
+  | AchievementDetailIntent
+  | AchievementRewardsIntent
+  | AchievementClaimIntent
+  | AchievementClaimAllIntent
+  | AchievementPinnedRefreshIntent;
 /** Activa o desactiva canales (`cC`); `letter` puede traer varias letras, un paquete por letra. */
 export interface SetChannelIntent {
   type: "setChannel";
@@ -736,6 +783,7 @@ export type GuildIntent =
   | CloseGuildCreateIntent;
 
 export type Intent =
+  | AchievementIntent
   | FmIntent
   | MountIntent
   | ZaapIntent

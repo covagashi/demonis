@@ -66,6 +66,7 @@ describe("ipc contract", () => {
       "heroes.controls": true,
       "heroes.preferences": true,
       "ui.layout": true,
+      "demonis.achievements": true,
     };
     expect([...STORE_KEYS].sort()).toEqual(Object.keys(all).sort());
     for (const k of STORE_KEYS) expect(isStoreKey(k)).toBe(true);

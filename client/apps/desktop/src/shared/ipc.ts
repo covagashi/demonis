@@ -75,6 +75,7 @@ export const STORE_KEYS: readonly StoreKey[] = Object.freeze([
   "heroes.controls",
   "heroes.preferences",
   "ui.layout",
+  "demonis.achievements",
 ] as const satisfies readonly StoreKey[]);
 
 /** Clave de perfil de `secrets`: minúsculas, dígitos y guiones, de 1 a 64. */

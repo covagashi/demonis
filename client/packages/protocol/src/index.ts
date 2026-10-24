@@ -3,6 +3,7 @@ export const name = "@dc/protocol";
 export { DEFAULT_PARSE_CONTEXT, type ParseContext } from "./context";
 export { cryptPassword, decryptPassword, HASH } from "./crypt";
 export {
+  type AchievementArgs,
   type BasicOut,
   type ChatOut,
   type CreateCharacterArgs,
@@ -63,6 +64,20 @@ export type {
   AccountTicketAcceptedPacket,
   AccountTicketRejectedPacket,
 } from "./packets/account";
+export type {
+  AchievementCategory,
+  AchievementCountPacket,
+  AchievementDetailPacket,
+  AchievementEntry,
+  AchievementListPacket,
+  AchievementObjective,
+  AchievementPacket,
+  AchievementPinnedEntry,
+  AchievementPinnedPacket,
+  AchievementRewardEntry,
+  AchievementRewardsPacket,
+  AchievementState,
+} from "./packets/achievements";
 export type {
   AccessoriesWire,
   AccessoryWire,
@@ -427,3 +442,4 @@ export {
   type ServerPacket,
   type UnknownPacket,
 } from "./registry";
+export { decodeJavaUrl, encodeJavaUrlQuery } from "./util/javaUrl";

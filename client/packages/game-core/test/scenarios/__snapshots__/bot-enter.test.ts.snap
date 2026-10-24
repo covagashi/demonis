@@ -97,6 +97,16 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "unread": [],
   },
   "demonis": {
+    "achievements": {
+      "claimable": null,
+      "detail": null,
+      "disabled": false,
+      "lastSummary": null,
+      "list": null,
+      "pinned": null,
+      "requested": null,
+      "rewards": null,
+    },
     "fm": null,
     "hdv": {
       "history": {

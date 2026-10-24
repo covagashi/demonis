@@ -1,3 +1,4 @@
+import { type AchievementArgs, achievementCommand } from "./achievements";
 import { wireInt } from "./numbers";
 
 /**
@@ -29,6 +30,11 @@ export interface DemonisOut {
   ): string;
   /** `YFM|X|<session>`: cierra la sesión moderna, sin respuesta (`ModernFmRuntime.java:55`). */
   fmClose(session: string): string;
+  /**
+   * Texto del comando `.succes ...` (sin `BM*|` ni `|` final: la cola de comandos arma la línea).
+   * `AchievementRuntime.java:184-202`.
+   */
+  achievementCommand(args: AchievementArgs): string;
 }
 
 const FM_MAX_LINE = 250;
@@ -104,4 +110,5 @@ export const demonis: DemonisOut = Object.freeze({
   fmRead,
   fmAttempt,
   fmClose,
+  achievementCommand,
 });

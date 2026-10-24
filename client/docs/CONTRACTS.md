@@ -86,7 +86,7 @@ export interface DcBridge {
   window: { setTitle(t: string): void; flashFrame(on: boolean): void; isFocused(): boolean };
   assetsBaseUrl: string;                            // "dca://assets/"
 }
-export type StoreKey = "settings" | "heroes.roster" | "heroes.controls" | "heroes.preferences" | "ui.layout";
+export type StoreKey = "settings" | "heroes.roster" | "heroes.controls" | "heroes.preferences" | "ui.layout" | "demonis.achievements";
 ```
 
 Canales IPC: `dc:net:*`, `dc:store:*`, `dc:secrets:*`, `dc:window:*`. El `main` valida cada
@@ -1395,6 +1395,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 24-oct-2026 | C3 | Kind `demonis.fm` (prefijo `YFM`; `FmPacket`, `FmRuneStock`, `FmEquipment`, `FmRarity`, `FmResult`, `FmObject`) y emisores `out.demonis.{fmRead,fmAttempt,fmClose}` | 26 T2 |
 | 24-oct-2026 | C3/C4 | Emisor `out.hdv.open(mode)` (`ER11`/`ER10`); intención `hdvSwitchMode { mode }`; selectores `selectHdvSellable`, `selectHdvMarketQuery` y `hdvMarketSeries` (con `HdvSellableItem` y `HdvMarketSlot`); `HDV_HISTORY_WINDOW_MS`, `HDV_MARKET_WINDOW_MS` y `HdvMarketQuery` exportados | 25 T7 |
 | 24-oct-2026 | C4 | `DemonisState.fm` (`FmState`), `reduceFm`, intenciones `fm*` y motivos `noWorkshop`, `selection`, `exhausted`, `uncertain`, `locked`, `nativeBusy`, `jobLevel`; `fm/series.ts` (`nextFmStep`, `attachFmSeriesDriver`); `selectFmView` y `FM_TEXTS`; el `CraftState` ignora el resultado nativo de un intento mientras `fm.phase !== "native"` (la mesa sí la sigue, revisión final) | 26 T4 y T5 |
+| 24-oct-2026 | C2/C3/C4 | `StoreKey` gana `"demonis.achievements"`; kinds `demonis.achievement{Count,List,Detail,Rewards,Pinned}` (`ZHA|N`, `ZHA|L2`, `ZHA|D`, `ZHA|R`, `ZHA|P`), `out.demonis.achievementCommand(args)` (texto del comando `.succes`), `decodeJavaUrl`/`encodeJavaUrlQuery`; `DemonisState.achievements` (`AchievementsState`, con `disabled`), `reduceAchievements`, intenciones `achievement*`, `pinnedStore`/`togglePinned` y selectores `selectAchievement*`/`selectClaimableBadge` | 27 T3 |
 
 ## C9. Fixtures
 

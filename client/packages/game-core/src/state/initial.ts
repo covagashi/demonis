@@ -1,4 +1,5 @@
 import type { SessionId } from "../transport";
+import { createAchievementsState } from "./achievements";
 import type { FightState } from "./fight";
 import { createDemonisHdvState } from "./hdv";
 import type {
@@ -99,6 +100,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
       heroTeam: { replies: new Map(), questTickets: [] },
       hdv: createDemonisHdvState(),
       fm: null,
+      achievements: createAchievementsState(),
     },
     world: createWorldSystemsState(),
     pending: {

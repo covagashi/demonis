@@ -39,6 +39,7 @@ import { type MountOut, mount } from "./mount";
 import { type MoveOut, move } from "./move";
 import { type ZaapOut, zaap } from "./zaap";
 
+export type { AchievementArgs } from "./achievements";
 export type { BasicOut } from "./basic";
 export type { ChatOut } from "./chat";
 export type { DemonisOut } from "./demonis";

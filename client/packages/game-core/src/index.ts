@@ -349,6 +349,11 @@ export {
   type WorldFollowSnapshot,
 } from "./heroes/index";
 export {
+  ACHIEVEMENT_BATCH_MAX,
+  ACHIEVEMENT_KEYS,
+  ACHIEVEMENT_PINNED_REFRESH_MAX,
+} from "./intents/achievements";
+export {
   COMMAND_MAX_LENGTH,
   COMMAND_SPACING_MS,
   CommandQueue,
@@ -510,6 +515,14 @@ export {
   PARK_PRICE_MAX,
 } from "./intents/mount";
 export type {
+  AchievementClaimAllIntent,
+  AchievementClaimIntent,
+  AchievementDetailIntent,
+  AchievementIntent,
+  AchievementPinnedRefreshIntent,
+  AchievementRewardsIntent,
+  AchievementsListIntent,
+  AchievementsOpenIntent,
   FmAttemptIntent,
   FmClearHistoryIntent,
   FmCloseIntent,
@@ -590,6 +603,16 @@ export {
   SPELL_MAX_LEVEL,
   type SpellUpgradeCheck,
 } from "./rules/spellUpgrade";
+export {
+  type AchievementCategoryView,
+  type AchievementPageView,
+  type ClaimableBadge,
+  selectAchievementCategories,
+  selectAchievementPage,
+  selectAchievements,
+  selectAchievementsDisabled,
+  selectClaimableBadge,
+} from "./selectors/achievements";
 export {
   type ActorMenuContext,
   buildActorMenu,
@@ -812,6 +835,24 @@ export {
   type PlayerTarget,
   selectPlayerActions,
 } from "./social/playerActions";
+export {
+  ACHIEVEMENT_PINNED_MAX,
+  ACHIEVEMENTS_DISABLED_NOTICES,
+  type AchievementDetail,
+  type AchievementList,
+  type AchievementPinned,
+  type AchievementRequest,
+  type AchievementRewards,
+  type AchievementsState,
+  type AchievementsStoreBackend,
+  type AchievementsStoreKey,
+  type AchievementsStoreValue,
+  createAchievementsState,
+  type PinnedStore,
+  pinnedStore,
+  reduceAchievements,
+  togglePinned,
+} from "./state/achievements";
 export type {
   CraftResult,
   CraftResultItem,
