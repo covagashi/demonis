@@ -1,7 +1,7 @@
 # Sprint 25, T1: capturas del HDV nativo y de los paquetes `YHV`, `YHM` e `YIS`
 
-Estado: **HECHO con una laguna**: no se pudo capturar una compra correcta (`EHm-`, `EHm+`, `As`, `Ow`, `Im068`) porque el servidor
-Kotlin expulsa al comprador al confirmarla (ver «Hallazgos que bloquean», fallo 1). Ejecutor: Sonnet 5.5. Fecha: 24-oct-2026.
+Estado: **HECHO**. La primera pasada no pudo capturar la compra correcta ni el retiro porque el servidor Kotlin tenía los fallos 1 a 4;
+se arreglaron en `91cc0460` y las capturas se regrabaron (anexo «Tras el arreglo del servidor (91cc0460)» al final). Ejecutor: Sonnet 5.5. Fecha: 24-oct-2026.
 
 Las líneas del Java son las de `Demonis/02-game/src` actual (1.8.102), no las de la 1.8.60 que cita el texto del sprint.
 
@@ -10,8 +10,9 @@ Las líneas del Java son las de `Demonis/02-game/src` actual (1.8.102), no las d
 - Script: `tools/bot/scripts/record-sprint25.ts` (pasos `sell`, `buy-browse`, `buy`, `buy-error`, `search`, `souls`, `history`, `market`,
   `itemset`, y `probe` que no graba). Se lanza desde `client/` con
   `pnpm exec tsx tools/bot/scripts/record-sprint25.ts [paso ...] [--no-restore] [--snap-file=<ruta>] [--restore-only]`.
-  Sin pasos corre todos en este orden: `buy-error`, `search`, `souls`, `buy-browse`, `itemset`, `sell`, `buy`, `history`, `market`. El orden
-  importa: `buy` deja a Dcdos sin poder entrar hasta reiniciar el game (fallo 1) y `history` y `market` leen el recibo que deja `buy`.
+  Sin pasos corre todos en este orden: `sell`, `buy-error`, `search`, `souls`, `buy-browse`, `itemset`, `buy`, `history`, `market`. El orden
+  importa: `sell` va primero para que el `EL` de la apertura salga sin ofertas (los `seedWheat` de los demás pasos dejan ofertas de Dcuno a 5 kamas, que
+  `restoreWorld` borra) y `history` y `market` leen el recibo que deja `buy`.
 - `tools/bot/src/flows/worldSnapshot.ts` ampliado (parte `hdv` de la huella): ofertas de las cuentas de la foto
   (`demonis_game.hdvs_items` por `ownerGuid`), recibos de venta (`demonis_hdv_sales` por vendedor o comprador) y `sold` y `avgPrice` de las
   plantillas que se venden (`snapshotWorld(names, hdvTemplates)`, aquí 289 y 2475; el HDV automático reescribe `item_template` de las demás, por
@@ -45,13 +46,13 @@ solo para `YIS`), una captura de jefe (monstruo 289 en el tipo 124, solo para al
 | Fichero | Líneas | `in` | Contenido |
 |---|---|---|---|
 | `buy-browse.jsonl` | 24 | 12 | `ER11`, `EHT34`, `EHl289`, `EHP289`, `EHT9`, `EHl2475`, `EHP2475`, `EHT999` (tipo que el HDV no tiene), `EHl999999` (`EHM-`), `EHP999999`, `EHl1000`, `EV` |
-| `buy-kick.jsonl` | 9 | 3 | `ER11`, `EHT34`, `EHl289`, `EHB0\|1\|5` **sin respuesta** (servidor Kotlin cierra la conexión), `EHl289` y `EV` sin respuesta. No es el `buy.jsonl` que pedía el sprint |
+| `buy.jsonl` | 21 | 15 | Dcdos compra el lote x1 de Dcuno: `ER11`, `EHT34`, `EHl289`, `EHB38209\|1\|5`, `Ow`, `As`, `ZPR`, `OAKO`, `EHm-`, `EHm+`, `Im068`, `EHl289`, `EV`; la sesión `h1` (Dcuno, vendedor) recibe `Im065` |
 | `buy-error.jsonl` | 25 | 12 | `Im172` (sin kamas), `cs` de precio que no existe, `cs` de línea inexistente, `EHB` con lote 4 (sin respuesta), `cs` al comprar la propia oferta |
 | `search.jsonl` | 20 | 13 | `EHS34\|289` (`EHSK`, `EHL`, `EHP`, `EHl`), `EHS` no encontrado (3 casos), `EHS9\|2475` encontrado |
-| `sell.jsonl` | 60 | 45 | `ECK10`, `EL`, cuatro `EMO+` (x1, x10, x100, anillo), `EMO-` con el id que dio `EmK+`, errores de `EMO+`, `Im176`, reapertura |
+| `sell.jsonl` | 74 | 56 | `ECK10`, `EL` vacío, cuatro `EMO+` (x1, x10, x100, anillo) con su `EmK+` y `EL`, `EMO-` correcto del anillo, errores de `EMO+`, `Im176`, reapertura con `EL` de ofertas, `EMO-` del lote x1, x10 y x100 y `EMO-` de id desconocido (`cs`) |
 | `souls.jsonl` | 18 | 10 | `EHT85` (vacío), `EHT124`, `EHl`, `EHP`, `EHS124`, `EHT125` (vacío) |
 | `history.jsonl` | 10 | 4 | `YHV` páginas 0 y 1, `busy`, y dos peticiones mal formadas sin respuesta |
-| `market.jsonl` | 47 | 22 | `YHM … H` (varios filtros), `YHM … M` con origen 0, 1 y 2 y días 1, 7 y 30, `invalid`, `busy`, silencios |
+| `market.jsonl` | 48 | 23 | `YHM … H` (varios filtros), `YHM … M` con origen 0, 1 y 2 y días 1, 7 y 30, `invalid`, `busy`, silencios |
 | `itemset.jsonl` | 21 | 13 | `YIS` ok (anillo con 1 pieza activa), `none`, panoplia 166 con condicionales, `busy`, mal formado, `OM` de equipar y quitar el anillo |
 
 Todos con líneas `in` y anonimizados (`anonymizeRecord`). Las 9 filas están en `fixtures/golden/INDEX.md`.
@@ -172,7 +173,7 @@ de unos 16 millones el producto en `float` pierde precisión y puede diferir en 
 8. **Origen de `YHM … M`** y cubetas coinciden con el sprint; la búsqueda vacía de `H` no funciona (fallo 4).
 9. **`EHM-`** solo se vio para un modelo inexistente; un modelo sin ofertas propias casi siempre tiene las del HDV automático.
 
-## Fallos del servidor que bloquean (también en `docs/server-issues.md`)
+## Fallos del servidor que bloqueaban (arreglados en `91cc0460`, ver el anexo del final; también en `docs/server-issues.md`)
 
 1. **`EHB` correcto expulsa al comprador** (`GameObject.kt:701-705` frente a `GameObject.java:756-760`). No hay captura de `EHm-`/`EHm+`/`Im068`, el e2e de T8 y la compra de T6 no
    pueden pasar contra este servidor, y el comprador no puede volver a entrar hasta reiniciar el game. **Sin arreglo en `server/` no se puede cerrar la compra real.**
@@ -183,9 +184,30 @@ de unos 16 millones el producto en `float` pierde precisión y puede diferir en 
 Los cuatro son conversiones mecánicas mal hechas; los arreglos son de una línea cada uno. Con el servidor arreglado, `record-sprint25.ts` ya graba el resto (`buy` pasa
 a llamarse `buy.jsonl` y el paso `sell` incluirá el `EL` con ofertas y el `EmK-`).
 
-## No capturado
+## No capturado (primera pasada; la compra y el retiro correctos ya se grabaron, ver el anexo)
 
 - Compra correcta (`EHm-`, `EHm+`, `As`, `Ow`, `Im068`) y `Im065` al vendedor: fallo 1.
 - Retiro correcto con `EMO-` y `EmK-`: fallo 3.
 - `Im058` (400 ofertas por cuenta) y `YHV … unavailable`, `YIS … missing`, `YIS` con panoplia de clase (`mixta = 1`): no se provocaron.
 - Tipos 85 y 125 sin ofertas (solo `EHL85|` y `EHL125|` vacíos); el único dato de almas es la captura de jefe del 124.
+
+## Tras el arreglo del servidor (91cc0460)
+
+El orquestador arregló en `server/` (con permiso del usuario) los fallos 1 a 4: la compra ya no expulsa, `lineId` incrementa, `EL` comparte el mapa de la cuenta
+y `YHV`/`YHM` conservan los campos vacíos. Se regrabaron todos los goldens con `record-sprint25.ts`; `buy-kick.jsonl` se borró y nace `buy.jsonl`. Lo observado:
+
+| Paquete | Formato real | Notas |
+|---|---|---|
+| `EHB<idLínea>\|<lote>\|<precio>` correcto | en este orden: `Ow<usados>\|<máx>`, `As…`, `ZPR…`, `OAKO<guid>~<plantilla>~<cantidad>~~~<posición>;` (el objeto comprado), `Ow`, `EHm-<idLínea>`, `EHm+<idLínea>\|<idModelo>\|<efectos>\|<p1>\|<p10>\|<p100>\|<idModelo>` (solo si la línea conserva ofertas), `Ow`, `Im068` | Capturado: `EHB38209\|1\|5` → `EHm-38209`, `EHm+38209\|289\|\|5\|10000\|3902\|289`, `Im068`. `EHm-` llega **antes** que `Im068`, así que `pendingBuy` se cierra con `EHm-` de su línea y `Im068` es redundante. Los precios que faltan en `EHm+` son campos vacíos |
+| `Im065;<precio>~<plantilla>~<plantilla>~<cantidad>` al vendedor | `Im065;5~289~289~1` | solo llega al vendedor conectado (sesión `h1` de `buy.jsonl`), justo antes del `Ow` del comprador. El reductor lo marca `sold` |
+| `EL` | `EL` a secas sin ofertas; con ofertas `EL<idLínea>;<lote>;<idModelo>;<efectos>;<precio>;350|…` en orden de alta | `EL38209;1;289;;1000;350\|38209;10;289;;10000;350\|38209;100;289;;100000;350\|54209;1;2475;76#1#0#0#0d0+1,…;50000;350`. Llega al abrir `ER10` y tras cada `EMO+`/`EMO-`. Los lotes de un mismo modelo y efectos **comparten `idLínea`** (la línea del HDV agrupa precios x1, x10 y x100) |
+| `EmK+<idLínea>\|…` | el `idLínea` ya no es 0 | tras `EmK+` siempre llega un `EL` con la lista completa |
+| `EMO-<idLínea>\|<cantidad>` | `EmK-<idLínea>` precedido de `OQ<guid>\|<cantidad nueva>` (o `OAKO` si la pila ya no existía) y seguido de `EL` con la lista nueva | el servidor retira **la primera oferta con ese `idLínea`**, sea cual sea la cantidad (`EMO-38209\|1` quitó el lote x1, luego `EMO-38209\|10` el x10 y `EMO-38209\|100` el x100, y el objeto vuelve en el tamaño del lote: `OQ…\|6`, `\|16`). `cantidad` ≤ 0: silencio. Id desconocido: el mismo `cs` de error de antes. Por eso el cliente puede mandar siempre `EMO-<id>\|1` |
+| `YHM\|<req>\|H\|0\|30\|0\|` (búsqueda vacía) | `YHM\|1\|38\|H\|ok\|1790495794103\|0\|289~Bl%C3%A9%20~1~5~1792822077564\|1\|1\|5` | responde con todas las ventas propias (antes, silencio). Ya está como primera petición de `market.jsonl` |
+| `EHl` tras comprar | `EHl289\|38209;;5;10000;3902;289` | la línea se conserva con los precios de las ofertas que quedan |
+
+Las ofertas viejas que aparecían en el `EL` de la primera captura (tres de Blé a 5 kamas) **no venían de la foto**: eran las `seedWheat` de `buy-error`, `search` y `buy-browse`, que
+corrían antes de `sell`. Ahora `sell` va primero y su `EL` inicial está vacío. Comprobado tras la corrida completa: `restoreWorld` deja a Dcuno y Dcdos con 0 ofertas en `hdvs_items`, 0 recibos en
+`demonis_hdv_sales`, sin objetos nuevos y con las mismas pilas y kamas de antes.
+
+Siguen sin provocarse: `Im058` (400 ofertas), `YHV … unavailable`, `YIS … missing`, `YIS` con panoplia de clase, y la compra de un lote x10 o x100.

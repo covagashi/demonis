@@ -7,11 +7,13 @@ import { type FixtureRecord, parseRecord } from "@dc/protocol";
 import { describe, expect, it } from "vitest";
 
 import { createFakeClock } from "../../src/clock";
+import { buildModelIndex } from "../../src/hdv/models";
 import { handleIntent } from "../../src/intents/index";
 import type { Intent, IntentOutcome } from "../../src/intents/types";
 import { type LocalEvent, reduceLocal } from "../../src/movement/local";
 import { createMoveScheduler } from "../../src/movement/scheduler";
 import { reduce } from "../../src/reduce";
+import { selectHdvSellView } from "../../src/selectors/hdv";
 import { HDV_SOUL_TYPES } from "../../src/state/hdv";
 import type { SessionState } from "../../src/state/types";
 import { makeLang } from "../hdv/helpers";
@@ -413,9 +415,8 @@ describe("hdv intents", () => {
     s = feed(reduce, s, ["EL"]);
     expect(hdvOf(s).sell).toMatchObject({ offers: [], listed: true });
     expect(refused(s, { type: "hdvWithdraw", offerId: 0 })).toBe("notFound");
-    // El Kotlin responde `EmK+0|…` y luego `EL` vacío: la sesión conserva la oferta.
-    s = feed(reduce, s, ["EmK+0|1|289||1000|350", "EL"]);
-    expect(hdvOf(s).sell.offers).toEqual([]);
+    // `EmK+` se anota en la sesión y el `EL` que lo sigue manda.
+    s = feed(reduce, s, ["EmK+0|1|289||1000|350"]);
     expect(hdvOf(s).sell.session).toHaveLength(1);
     expect(run(s, { type: "hdvWithdraw", offerId: 0 }).lines).toEqual([
       "EMO-0|1",
@@ -627,14 +628,19 @@ const raw = import.meta.glob("../../../../fixtures/golden/hdv/*.jsonl", {
   eager: true,
 });
 
-function inLines(file: string): string[] {
+function inLines(file: string, session?: string): string[] {
   const entry = Object.entries(raw).find(([path]) => path.endsWith(file));
   expect(entry, `falta hdv/${file}`).toBeDefined();
   return String((entry as [string, unknown])[1])
     .split("\n")
     .filter((l) => l.trim() !== "")
     .map((l): FixtureRecord => parseRecord(l))
-    .filter((r) => r.dir === "in" && r.ch === "game")
+    .filter(
+      (r) =>
+        r.dir === "in" &&
+        r.ch === "game" &&
+        (session === undefined || r.s === session),
+    )
     .map((r) => r.line);
 }
 
@@ -655,5 +661,69 @@ describe("hdv goldens", () => {
     s = feed(reduce, s, ["EHl289|0;;5;;3902;289", "EHP289|42"]);
     expect(hdvOf(s).lines.get(0)?.prices).toEqual([5, null, 3902]);
     expect(hdvOf(s).average).toBe(42);
+  });
+
+  it("sell.jsonl: EL lists the offers, EmK- removes the first of the line", () => {
+    const lines = inLines("sell.jsonl");
+    // ECK10 y el EL vacío de la apertura.
+    let s = feed(reduce, worldState(), lines.slice(0, 2));
+    expect(hdvOf(s).sell).toMatchObject({ offers: [], listed: true });
+    // Tras tres `EMO+` de Blé (lotes 1, 10 y 100) y el anillo: las cuatro ofertas, tres con el mismo lineId.
+    s = feed(reduce, s, lines.filter((l) => /^(EmK\+|EL)/.test(l)).slice(1, 9));
+    const offers = hdvOf(s).sell.offers;
+    expect(offers.map((o) => [o.templateId, o.lot, o.price])).toEqual([
+      [289, 1, 1000],
+      [289, 10, 10_000],
+      [289, 100, 100_000],
+      [2475, 1, 50_000],
+    ]);
+    const wheat = offers[0]?.lineId ?? -1;
+    expect(offers.slice(0, 3).every((o) => o.lineId === wheat)).toBe(true);
+    expect(offers[3]?.lineId).not.toBe(wheat);
+    // Retiro: EmK- quita solo la primera oferta de la línea (el lote 1); el EL que lo sigue manda.
+    const withdrawn = feed(reduce, s, [`EmK-${String(wheat)}`]);
+    expect(hdvOf(withdrawn).sell.offers.map((o) => o.lot)).toEqual([
+      10, 100, 1,
+    ]);
+  });
+
+  it("sell.jsonl: the whole capture ends with no offers and the view trusts the EL", () => {
+    const s = feed(reduce, worldState(), inLines("sell.jsonl"));
+    expect(s.exchange?.result).toBe("cancelled");
+    expect(hdvOf(s).sell.offers).toEqual([]);
+    expect(hdvOf(s).sell.listed).toBe(true);
+    expect(selectHdvSellView(s, buildModelIndex(LANG, [34]))?.source).toBe(
+      "server",
+    );
+  });
+
+  it("buy.jsonl: the real purchase closes pendingBuy with EHm- and refreshes the line", () => {
+    const lines = inLines("buy.jsonl", "h2");
+    const at = lines.findIndex((l) => l.startsWith("Ow"));
+    // ECK11, EHL34 y EHl289 antes de comprar.
+    let s = feed(reduce, worldState(), lines.slice(0, 1));
+    s = run(s, { type: "hdvOpenType", category: 34 }).state;
+    s = feed(reduce, s, lines.slice(1, 2));
+    s = run(s, { type: "hdvSelect", templateId: 289 }).state;
+    s = feed(reduce, s, lines.slice(2, 3));
+    s = withKamas(s, 100_000);
+    expect(hdvOf(s).lines.get(38209)?.prices).toEqual([5, 10_000, 3902]);
+    const bought = run(s, { type: "hdvBuy", lineId: 38209, lot: 1 }, 1_000);
+    expect(bought.lines).toEqual(["EHB38209|1|5"]);
+    expect(hdvOf(bought.state).pendingBuy).toMatchObject({ lineId: 38209 });
+    // Ow, As, OAKO, Ow: aún pendiente. EHm-: se cierra. EHm+: la línea sigue con otros precios.
+    const upToMinus = lines.findIndex((l) => l.startsWith("EHm-"));
+    expect(at).toBeGreaterThan(2);
+    const mid = feed(reduce, bought.state, lines.slice(3, upToMinus));
+    expect(hdvOf(mid).pendingBuy).not.toBeNull();
+    const after = feed(reduce, mid, lines.slice(upToMinus));
+    expect(hdvOf(after).pendingBuy).toBeNull();
+    expect(hdvOf(after).lastMessage).toBe("bought");
+    expect(hdvOf(after).lines.get(38209)?.prices).toEqual([5, 10_000, 3902]);
+  });
+
+  it("buy.jsonl: the seller receives Im065 as a sold message", () => {
+    const s = feed(reduce, sellState(), inLines("buy.jsonl", "h1"));
+    expect(hdvOf(s).lastMessage).toBe("sold");
   });
 });

@@ -65,12 +65,13 @@ Ejecutor: Sonnet 5.5. Fecha: 24-oct-2026.
 7. **`EHM-` del seleccionado** además deja `selected = null` y `average = null`.
 8. **Campos añadidos a `HdvState`**: `soulType`, `searchFound` y `sell.session` (ofertas puestas en esta sesión por `EmK+`; `sell.offers` es la última `EL`). El Kotlin manda `EL`
    vacío y `lineId` 0 (T1, fallos 2 y 3): hasta que se arregle, `selectHdvSellView` cae a `session` si `offers` está vacío (`source: "session"`). Con `lineId` 0 constante no se puede
-   distinguir una oferta de otra y `hdvWithdraw` falla en el servidor (`cs` de error).
-9. **Compra pendiente**: `pendingBuy` se cierra con `EHm-` de esa línea, `Im068` o `Im172`; si el servidor solo contesta con un `cs` (errores `[1]`/`[2]`), caduca a los 5 s
+   distinguir una oferta de otra y `hdvWithdraw` falla en el servidor (`cs` de error). **Resuelta** (T1b): el Kotlin arreglado manda `EL` con ofertas y `lineId` distintos por línea (91cc0460); `sell.session` queda como respaldo documentado antes del primer `EL`.
+9. **Compra pendiente**: `pendingBuy` se cierra con `EHm-` de esa línea, `Im068` o `Im172`; si el servidor solo contesta con un `cs` (errores `[1]`/`[2]`), caduca a los 5 s **Resuelta** (T1b): con el servidor arreglado (91cc0460) la respuesta real a `EHB` es `EHm-<línea>`, `EHm+`, `Im068`; `pendingBuy` se cierra con `EHm-` (antes que `Im068`) y hay test sobre `buy.jsonl`.
    (`HDV_BUY_TIMEOUT_MS`); `hdvBuy` ignora una pendiente caducada.
 10. **`DemonisState.hdv` es obligatorio**: `createInitialState` lo crea; el snapshot `bot-enter` se actualizó. Un test de héroes que fabrica `demonis` a mano usa un `as unknown`, sin cambios.
 11. `hdvSell` rechaza con `limit` si `maxAccountItems` ya está lleno y con `kamas` si no llega la tasa; no comprueba nivel máximo ni ligado (el cliente no sabe `isAttach`).
-12. `hdvWithdraw` envía siempre `EMO-<oferta>|1` (el Java solo exige cantidad > 0).
+12. `hdvWithdraw` envía siempre `EMO-<oferta>|1`: el Java solo exige cantidad > 0 y retira la primera oferta de la línea; confirmado con `sell.jsonl` (los lotes de una misma línea comparten `lineId`).
+13. (T1b) Con `EL` real: `EmK+` solo anota en `sell.session`; `EmK-` quita la primera oferta de ese `lineId` en `offers` y `session`; `selectHdvSellView` e `hdvSell` usan `offers` en cuanto ha llegado un `EL` (`listed`), aunque venga vacío, y caen a `session` solo antes del primer `EL`.
 
 ## API pública para T6 y T7 (todo se exporta desde `@dc/game-core`; los tipos de paquete, desde `@dc/protocol`)
 
@@ -142,8 +143,6 @@ objetos, lo pone quien dibuja (`HdvModelRow.name` es `null`). El texto de `Im068
 
 ## Hallazgos y pendientes
 
-- Sin `buy.jsonl` real: `EHm+`, `EHm-` tras comprar, `Im068` y `Im172` solo tienen pruebas sintéticas. Cuando el servidor deje de expulsar al comprador (T1, fallo 1), grabar `buy.jsonl` con
-  `tools/bot/scripts/record-sprint25.ts` y comprobar que el golden pasa sin cambios.
-- `hdvWithdraw` y la lista `EL` real dependen de los arreglos del servidor (T1, fallos 2 y 3); mientras, `sell.session` mantiene la lista visible.
+- `buy.jsonl`, `EL` y `EmK-` reales ya están (T1b, servidor 91cc0460) y hay tests de estado sobre ellos. `Im172` sigue cubierto por `buy-error.jsonl`; la compra de lotes x10 y x100 no se ha capturado.
 - Pregunta de T3 aún abierta (referencia de `ISTA` frente a `statsTemplate` del servidor): no afecta a esta tarea.
 - Comandos: `cd client && pnpm check` (con `assets-out` enlazado desde el checkout principal, no versionado).

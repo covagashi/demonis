@@ -236,14 +236,18 @@ export function selectHdvBuyView(
   };
 }
 
-/** Vista del modo venta: ofertas propias (del servidor o, si no llegan, las de la sesión). */
+/**
+ * Vista del modo venta: ofertas propias del `EL` del servidor. Solo si todavía no ha llegado ningún `EL`
+ * (`listed` falso) y no hay ofertas, cae a las puestas en esta sesión por `EmK+` (respaldo heredado del
+ * Kotlin anterior a 91cc0460, que mandaba `EL` vacío siempre).
+ */
 export function selectHdvSellView(
   state: SessionState,
   index: ModelIndex,
 ): HdvSellView | null {
   const hdv = state.exchange?.hdv;
   if (hdv === undefined || hdv.info.mode !== "sell") return null;
-  const fromServer = hdv.sell.offers.length > 0;
+  const fromServer = hdv.sell.listed || hdv.sell.offers.length > 0;
   const source = fromServer ? hdv.sell.offers : hdv.sell.session;
   const offers: HdvSellRow[] = source.map((o) => ({
     lineId: o.lineId,

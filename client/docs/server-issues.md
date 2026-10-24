@@ -262,10 +262,10 @@ el mismo envío cambia el de la casa. No se ha tocado `server/`.
 ## HDV nativo en Kotlin: la compra echa al comprador y otros fallos (sprint 25, T1)
 
 Capturado el 24-oct-2026 con el Docker de pruebas (`hdvGlobal = true`, `server/docker/game.config.properties:63`;
-`fixtures/golden/hdv/`). El Java de `Demonis/02-game` es la referencia; los fallos 1 a 4 son de la conversión a Kotlin. No se
-ha tocado `server/`.
+`fixtures/golden/hdv/`). El Java de `Demonis/02-game` es la referencia; los fallos 1 a 4 eran de la conversión a Kotlin y se arreglaron
+en `91cc0460` (capturas regrabadas, ver el anexo de `sprints/reports/sprint-25-t1.md`); los fallos 5 y 6 siguen como están.
 
-1. **Comprar (`EHB`) cierra la conexión del comprador y deja su cuenta bloqueada.** `HdvSaleRuntime.resolve` llama a
+1. **ARREGLADO en `91cc0460`.** **Comprar (`EHB`) cierra la conexión del comprador y deja su cuenta bloqueada.** `HdvSaleRuntime.resolve` llama a
    `GameObject.publishHdvState` (`server/game/src/object/GameObject.kt:701-705`), que asigna `this.quantity = ...` y
    `this.position = ...`. En Kotlin eso ejecuta los *setters* de la propiedad (`GameObject.kt:40-60`, que comprueban
    `QuestPersistenceFence.objectAllowed` y escriben en SQL), mientras que el Java asigna el campo directo
@@ -274,22 +274,21 @@ ha tocado `server/`.
    `IllegalStateException: Object reconciliation pending` y el catch de `buy` expulsa al comprador. La transacción SQL **ya
    está confirmada** (recibo en `demonis_hdv_sales`, kamas del comprador, banco del vendedor y objeto), pero no llegan `EHm-`,
    `EHm+`, `As`, `Ow` ni `Im068`, y el comprador no puede volver a entrar hasta reiniciar el game (`PENDING` en memoria,
-   «Achat HDV en attente de verification»). Evidencia: `fixtures/golden/hdv/buy-kick.jsonl` (el `EHB` queda sin respuesta y el
-   `EV` siguiente también). Arreglo: asignar `_quantity` y `_position` directamente, como el Java.
-2. **Todas las líneas del HDV tienen `lineId = 0`.** `HdvTemplate.kt:25` lee `World.world.nextLineHdvId` (el campo
+   «Achat HDV en attente de verification»). Evidencia original: `buy-kick.jsonl` (borrado); con el arreglo, `fixtures/golden/hdv/buy.jsonl` trae `EHm-`, `EHm+` e `Im068`. Arreglo: asignar `_quantity` y `_position` directamente, como el Java.
+2. **ARREGLADO en `91cc0460`.** **Todas las líneas del HDV tienen `lineId = 0`.** `HdvTemplate.kt:25` lee `World.world.nextLineHdvId` (el campo
    `@JvmField`) en vez de llamar a `getNextLineHdvId()` (`World.kt:1860`, que incrementa); el Java llama al método
    (`hdv/HdvTemplate.java:36`). Efecto: `EHl` devuelve siempre `0;...`, `EmK+` lleva `0` como id de oferta y `Hdv.path[0]` apunta a
    la última oferta añadida (también por el HDV automático, cada 60 s), así que `EHB0|...` solo resuelve bien la plantilla
    añadida en último lugar.
-3. **`EL` (ofertas propias en modo venta) llega siempre vacío.** `Account.kt:70` hace
+3. **ARREGLADO en `91cc0460`.** **`EL` (ofertas propias en modo venta) llega siempre vacío.** `Account.kt:70` hace
    `World.world.getMyItems(guid).toMutableMap()`, una copia superficial hecha al crear la cuenta (el Java comparte el mapa,
    `client/Account.java:64`), de modo que las listas que `World.addHdvItem` crea después no llegan al `getHdvEntries` de la
    cuenta. Comprobado: tras `EMO+` (que sí crea la fila en `hdvs_items`), `EL` sale vacío y sigue vacío tras reiniciar el game.
    Consecuencia: `EMO-` no puede retirar nada (`recoverItem` no encuentra la oferta) y contesta con el `cs` de error.
-4. **`YHM|<id>|H|...` con la búsqueda vacía no recibe respuesta.** `HdvMarketProtocol.kt:15` usa `javaSplit`, que descarta los
+4. **ARREGLADO en `91cc0460`.** **`YHM|<id>|H|...` con la búsqueda vacía no recibe respuesta.** `HdvMarketProtocol.kt:15` usa `javaSplit`, que descarta los
    campos vacíos finales; el Java usa `packet.split("\\|",-1)` (`feature/hdv/HdvMarketProtocol.java:16`). Con `H|0|30|0|` quedan
    6 campos en vez de 7, la rama de ventas propias no se ejecuta y tampoco hay `invalid`. Con una búsqueda de al menos un
-   carácter funciona. `fixtures/golden/hdv/market.jsonl`.
+   carácter funciona. `fixtures/golden/hdv/market.jsonl` (ya con la respuesta a la búsqueda vacía).
 5. **Diferencia, no fallo: horas de venta.** El Java nunca asigna `sellTime` en el constructor (`hdv/Hdv.java:40-47`), así que el
    último campo de `ECK10`/`ECK11` sería `0`; el Kotlin manda el de la tabla `hdvs` (`1500`). El cliente usa lo que llegue.
 6. **Comportamiento heredado del Java: la tasa se cobra aunque la venta falle.** `EMO+` descuenta la tasa

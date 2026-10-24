@@ -8,13 +8,13 @@ Generado por `oracle-proxy index`. Origen de cada captura: T5 del sprint 01.
 | `actor/change.jsonl` | `BAT` `EW` `GA` `GDD` `GDF` `GDK` `GDM` `GM` `YAM` `fC` |
 | `actor/enter.jsonl` | `BAT` `EW` `GA` `GDD` `GDF` `GDK` `GDM` `GM` `YAM` `fC` `hP` |
 | `hdv/buy-browse.jsonl` | `ECK` `EHL` `EHM` `EHP` `EHT` `EHl` `ER` `EV` |
+| `hdv/buy.jsonl` | `As` `ECK` `EHB` `EHL` `EHT` `EHl` `EHm` `ER` `EV` `Im` `OAKO` `Ow` `ZPR` |
 | `hdv/buy-error.jsonl` | `ECK` `EHB` `EHL` `EHT` `EHl` `ER` `EV` `Im` `cs` |
-| `hdv/buy-kick.jsonl` | `ECK` `EHB` `EHL` `EHT` `EHl` `ER` `EV` |
 | `hdv/history.jsonl` | `YHV` |
 | `hdv/itemset.jsonl` | `As` `OM` `OS` `OT` `Oa` `Ow` `YIS` `ZPR` |
 | `hdv/market.jsonl` | `YHM` |
 | `hdv/search.jsonl` | `ECK` `EHL` `EHP` `EHS` `EHSK` `EHl` `ER` `EV` |
-| `hdv/sell.jsonl` | `As` `ECK` `EL` `EMO` `ER` `EV` `EmK` `Im` `OQ` `OR` `Ow` `ZPR` `cs` |
+| `hdv/sell.jsonl` | `As` `ECK` `EL` `EMO` `ER` `EV` `EmK` `Im` `OAKO` `OQ` `OR` `Ow` `ZPR` `cs` |
 | `hdv/souls.jsonl` | `ECK` `EHL` `EHP` `EHS` `EHSK` `EHT` `EHl` `ER` `EV` |
 | `house/buy.jsonl` | `As` `GA` `Ow` `ZPR` `hB` `hCK` `hL` `hP` `hV` |
 | `house/code.jsonl` | `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `Im` `KCK` `KK` `KKE` `KV` `YAM` `fC` `hP` `hQ` |

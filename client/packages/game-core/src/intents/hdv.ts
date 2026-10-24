@@ -285,7 +285,9 @@ export function hdvSellIntent(
     return refuse(state, "invalid");
   }
   const listed =
-    o.hdv.sell.offers.length > 0 ? o.hdv.sell.offers : o.hdv.sell.session;
+    o.hdv.sell.listed || o.hdv.sell.offers.length > 0
+      ? o.hdv.sell.offers
+      : o.hdv.sell.session;
   if (listed.length >= o.hdv.info.maxAccountItems) {
     return refuse(state, "limit");
   }

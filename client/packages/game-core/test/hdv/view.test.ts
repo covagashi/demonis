@@ -177,15 +177,21 @@ describe("selectHdvSellView", () => {
     expect(hdvTaxPreview(worldState(), 1000)).toBe(0);
   });
 
-  it("falls back to the offers placed in this session", () => {
+  it("falls back to the offers placed in this session until an EL arrives", () => {
     let s = feed(reduce, worldState(), [
       "ECK10|1,10,100;9;5.0;2000;400;-1;1500",
     ]);
-    s = feed(reduce, s, ["EmK+0|1|768||900|350", "EL"]);
+    s = feed(reduce, s, ["EmK+7|1|768||900|350"]);
     expect(selectHdvSellView(s, INDEX)).toMatchObject({
       source: "session",
       full: false,
-      offers: [{ lineId: 0, templateId: 768, price: 900 }],
+      offers: [{ lineId: 7, templateId: 768, price: 900 }],
+    });
+    // Con el `EL` del servidor manda el servidor, aunque venga vacío (oferta vendida o retirada).
+    s = feed(reduce, s, ["EL"]);
+    expect(selectHdvSellView(s, INDEX)).toMatchObject({
+      source: "server",
+      offers: [],
     });
   });
 });

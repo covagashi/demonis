@@ -158,16 +158,19 @@ export function reduceHdvOffers(
   }));
 }
 
-function upsertOffer(
+/** Quita la primera oferta con ese `lineId` (el Java retira la primera entrada de la línea, `Account.recoverItem`). */
+function removeFirst(
   list: readonly HdvOfferView[],
-  offer: HdvOfferView,
+  lineId: number,
 ): HdvOfferView[] {
-  return [...list.filter((o) => o.lineId !== offer.lineId), offer];
+  const at = list.findIndex((o) => o.lineId === lineId);
+  return at === -1 ? [...list] : list.filter((_, i) => i !== at);
 }
 
 /**
- * `EmK+`: la oferta recién puesta. Se añade a `session` siempre y a `offers` (sustituyendo la de
- * su `lineId`); el `EL` que la sigue en el Java correcto sustituirá `offers` entera.
+ * `EmK+`: la oferta recién puesta, solo en `session`. El `EL` que la sigue siempre (capturado con el
+ * servidor arreglado, `hdv/sell.jsonl`) trae la lista definitiva en `offers`; `session` es el respaldo
+ * mientras no haya llegado ningún `EL`. Varios lotes de un mismo modelo y efectos comparten `lineId`.
  */
 export function reduceHdvOfferAdded(
   state: SessionState,
@@ -177,34 +180,27 @@ export function reduceHdvOfferAdded(
     ...hdv,
     sell: {
       ...hdv.sell,
-      offers: upsertOffer(hdv.sell.offers, packet.offer),
-      // Con el `lineId` 0 constante del Kotlin no se puede distinguir una oferta de otra: se
-      // conservan todas las de la sesión.
       session: [...hdv.sell.session, packet.offer],
     },
   }));
 }
 
-/** `EmK-`: retira la oferta (y una de la sesión con ese `lineId`). */
+/**
+ * `EmK-<idLínea>`: retira la primera oferta de esa línea (las de lotes distintos comparten
+ * `lineId`); el `EL` que la sigue trae la lista definitiva.
+ */
 export function reduceHdvOfferRemoved(
   state: SessionState,
   packet: PacketOf<"exchange.hdvOfferRemoved">,
 ): SessionState {
-  return withHdv(state, (hdv) => {
-    const at = hdv.sell.session.findIndex((o) => o.lineId === packet.offerId);
-    const session =
-      at === -1
-        ? hdv.sell.session
-        : hdv.sell.session.filter((_, i) => i !== at);
-    return {
-      ...hdv,
-      sell: {
-        ...hdv.sell,
-        offers: hdv.sell.offers.filter((o) => o.lineId !== packet.offerId),
-        session,
-      },
-    };
-  });
+  return withHdv(state, (hdv) => ({
+    ...hdv,
+    sell: {
+      ...hdv.sell,
+      offers: removeFirst(hdv.sell.offers, packet.offerId),
+      session: removeFirst(hdv.sell.session, packet.offerId),
+    },
+  }));
 }
 
 // Im068 comprado, Im172 error de compra, Im176 sin kamas para la tasa, Im058 máximo de ofertas,

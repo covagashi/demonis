@@ -6,9 +6,9 @@
  * (Estadísticas) y `YIS` (Panoplia), en formato C9 anonimizado, sin la consola de admin `BA`/`BAT`.
  * `dctest1`/Dcuno (MJ) hace de vendedor y de administrador; `dctest2`/Dcdos (sin rango) compra. Pasos:
  *
- *   sell        `hdv/sell`        (ECK10, EL, EMO+ con lote y precio, EMO-, errores)
+ *   sell        `hdv/sell`        (ECK10, EL, EMO+ con lote y precio, EmK-, errores). Va el primero: el EL inicial sale vacío
  *   buy-browse  `hdv/buy-browse`  (ECK11, EHT, EHL, EHl, EHP, EHM-)
- *   buy         `hdv/buy-kick`    (EHB bueno: el servidor Kotlin cierra la conexión del comprador, ver el informe)
+ *   buy         `hdv/buy`         (EHB bueno de Dcdos sobre una oferta de Dcuno: EHm-, EHm+, As, Ow, Im068; Dcuno, conectado, recibe Im065)
  *   buy-error   `hdv/buy-error`   (Im172 y mensajes `cs`)
  *   search      `hdv/search`      (EHS encontrado y no encontrado)
  *   souls       `hdv/souls`       (categorías de almas 85, 124 y 125)
@@ -18,9 +18,9 @@
  *
  * Opciones: `--no-restore`, `--snap-file=<ruta>` y `--restore-only` (solo restaura la foto de `--snap-file`).
  *
- * Sin argumentos ejecuta todos, en un orden que importa: `buy` deja a Dcdos sin poder entrar hasta que se
- * reinicia el game (la compra queda "pendiente de reconciliar" en memoria), así que va después de lo que usa a
- * Dcdos, y `history` y `market` leen el recibo que deja `buy`. Se ejecuta desde `client/`:
+ * Sin argumentos ejecuta todos, en un orden que importa: `sell` va primero (así el `EL` de la apertura sale sin
+ * ofertas; `seedWheat` de los pasos siguientes deja ofertas de Dcuno a `CHEAP` kamas que `restoreWorld` borra al
+ * final) y `history` y `market` leen el recibo que deja `buy`. Se ejecuta desde `client/`:
  * `pnpm exec tsx tools/bot/scripts/record-sprint25.ts [paso ...] [--no-restore] [--snap-file=<ruta>]`.
  * Requiere el Docker de `server/` levantado. Foto del mundo con `snapshotWorld` al empezar (personajes,
  * bancos, ofertas y recibos de las dos cuentas y el precio medio de las plantillas que se venden) y
@@ -251,6 +251,20 @@ function findLine(lines: string[], template: number, price: number): number {
   return -1;
 }
 
+/** Id de la última oferta que anunció un `EmK+<id>|…` desde `mark`. */
+async function lastOfferId(
+  t: Team,
+  bs: BotSession,
+  since: number,
+): Promise<string> {
+  const ids = lastLines(t, bs, since, /^EmK\+/).map(
+    (l) => /^EmK\+(\d+)/.exec(l)?.[1],
+  );
+  const id = ids.at(-1);
+  if (id === undefined) throw new Error("sin EmK+ para retirar");
+  return id;
+}
+
 // ---------------------------------------------------------------- sell
 async function stepSell(): Promise<void> {
   const t = await openTeam({ accounts: 1, heroes: false });
@@ -270,8 +284,14 @@ async function stepSell(): Promise<void> {
     await sellOne(t, t.a, wheat, 2, 10_000);
     await sellOne(t, t.a, wheat, 3, 100_000);
     await sellOne(t, t.a, ring, 1, 50_000);
-    // Retirar la oferta con el id que dio EmK+ (el servidor da siempre 0, ver el informe).
-    await exchange(t, t.a, "EMO-0|1", /^EmK-|^cs/, 600);
+    // Retirar la oferta con el id que dio EmK+ del anillo (el último): retiro correcto en caliente.
+    await exchange(
+      t,
+      t.a,
+      `EMO-${await lastOfferId(t, t.a, mark)}|1`,
+      /^EmK-|^cs/,
+      600,
+    );
     // Errores: precio 0 (silencio), objeto que no se tiene (silencio) y lote mayor que lo que queda.
     await exchange(t, t.a, `EMO+${wheat.guid}|1|0`, null, 400);
     await exchange(t, t.a, "EMO+99999999|1|100", null, 400);
@@ -312,7 +332,7 @@ async function stepSell(): Promise<void> {
     show(t, "sin kamas", mark2, t.a);
     await setKamas(t, t.a, 5000);
     // Retirar todo lo que quede.
-    const ids2 = lastLines(t, t.a, mark2, /^EL/);
+    const ids2 = lastLines(t, t.a, mark, /^EL/);
     console.log(`EL tras sin kamas: ${ids2.at(-1)}`);
     for (const f of (ids2.at(-1) ?? "EL")
       .slice(2)
@@ -382,7 +402,8 @@ async function stepBuy(): Promise<void> {
     await exchange(t, t.b, `EHl${WHEAT.template}`, /^EHl|^EHM/, 500);
     await leave(t, t.b);
     show(t, "buy", mark, t.b);
-    saved(dump(t, mark, [t.b], "golden/hdv/buy-kick.jsonl"));
+    show(t, "buy (vendedor)", mark, t.a);
+    saved(dump(t, mark, [t.b, t.a], "golden/hdv/buy.jsonl"));
   } finally {
     await closeTeam(t);
   }
@@ -543,7 +564,7 @@ async function stepMarket(): Promise<void> {
       return hit;
     };
     // Ventas propias (H): todo, con búsqueda codificada, por tipo y por periodo.
-    // Con la búsqueda vacía el servidor Kotlin no contesta (HdvMarketProtocol.kt usa javaSplit sin límite -1).
+    // Con la búsqueda vacía (primera línea) el servidor responde desde 91cc0460.
     await ask("YHM|#|H|0|30|0|", "^YHM\\|#\\|");
     await ask("YHM|#|H|0|1|0|Bl%C3%A9", "^YHM\\|#\\|");
     await ask("YHM|#|H|0|7|34|Bl", "^YHM\\|#\\|");
@@ -644,12 +665,12 @@ async function stepProbe(): Promise<void> {
 
 // ---------------------------------------------------------------- main
 const STEPS: Record<string, () => Promise<void>> = {
+  sell: stepSell,
   "buy-error": stepBuyError,
   search: stepSearch,
   souls: stepSouls,
   "buy-browse": stepBuyBrowse,
   itemset: stepItemset,
-  sell: stepSell,
   buy: stepBuy,
   history: stepHistory,
   market: stepMarket,
