@@ -9,6 +9,7 @@ import { HeartGauge } from "../HeartGauge";
 import { HudTip } from "../HudTip";
 import { MenuButtons, type MenuButtonsProps } from "../MenuButtons";
 import { Minimap, type MinimapProps } from "../Minimap";
+import { PlusMenu, type PlusMenuProps } from "../PlusMenu";
 import { QuickBar, type QuickBarProps } from "../QuickBar";
 import styles from "./Banner.module.css";
 
@@ -31,6 +32,8 @@ export interface BannerProps {
   mpCost?: number | null;
   minimap: Omit<MinimapProps, "sessionId">;
   menu: MenuButtonsProps;
+  /** Sprint 27 (T8): menú «+» a la derecha de los botones de menú; se oculta en pelea. */
+  plusMenu?: Omit<PlusMenuProps, "fighting">;
   quickBar: Omit<QuickBarProps, "sessionId">;
 }
 
@@ -104,6 +107,7 @@ export function Banner({
   mpCost = null,
   minimap,
   menu,
+  plusMenu,
   quickBar,
 }: BannerProps): ReactElement {
   const percent = xp === null ? 0 : Math.round(xp.progress * 100);
@@ -241,7 +245,16 @@ export function Banner({
           />
         </div>
       )}
-      <MenuButtons {...menu} />
+      <MenuButtons
+        {...menu}
+        className={[
+          menu.className,
+          plusMenu !== undefined && !fighting && styles.menuShifted,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      />
+      {plusMenu !== undefined && <PlusMenu {...plusMenu} fighting={fighting} />}
       <QuickBar sessionId={sessionId} {...quickBar} />
     </section>
   );

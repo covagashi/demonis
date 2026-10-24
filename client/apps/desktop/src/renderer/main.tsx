@@ -151,7 +151,13 @@ async function start(): Promise<void> {
           <PartyHost assetsBaseUrl={assetsBaseUrl} />
         </>
       }
-      hudBottom={<ActiveBanner lang={lang} now={sessionNow} />}
+      hudBottom={
+        <ActiveBanner
+          lang={lang}
+          now={sessionNow}
+          assetsBaseUrl={assetsBaseUrl}
+        />
+      }
       hudFight={
         <>
           <ActiveFightHud

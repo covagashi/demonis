@@ -12,6 +12,7 @@ import {
   selectApMp,
   selectBannerSheet,
   selectChatLines,
+  selectClaimableBadge,
   selectDisplayedHp,
   selectMapInfo,
   selectMinimap,
@@ -41,6 +42,7 @@ import { fightCommands, useFightUi } from "../fight/fightUi";
 import { openFightResult } from "../fight/resultStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
 import { togglePanel } from "../panels/panelStore";
+import { openWindow } from "../panels/windowStore";
 import { setChatSettings, useChatSettings } from "./chatSettings";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { useFightSettings } from "./fightSettings";
@@ -185,8 +187,11 @@ export function ActiveHudLeft({
 export function ActiveBanner({
   lang,
   now = Date.now,
+  assetsBaseUrl,
 }: {
   lang: LangData;
+  /** Base de `assets-out` para los iconos del menú «+» (sprint 27, T8). */
+  assetsBaseUrl?: string;
   /** Reloj de la sesión (`Clock.now`): regeneración de vida. */
   now?: () => number;
 }): ReactElement | null {
@@ -283,6 +288,11 @@ export function ActiveBanner({
           : null
       }
       minimap={{ cells }}
+      plusMenu={{
+        claimable: selectClaimableBadge(state),
+        onOpenWindow: openWindow,
+        ...(assetsBaseUrl === undefined ? {} : { assetsBaseUrl }),
+      }}
       menu={{
         availablePanels: [
           "character",
