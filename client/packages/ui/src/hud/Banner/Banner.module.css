@@ -22,6 +22,11 @@
   background: linear-gradient(var(--c-accent-soft), var(--c-accent-gold));
 }
 
+/* Sprint 28 (T7): la barra de XP en modo Prestigio es del dorado liso. */
+.xp[data-mode="prestige"] .xpFill {
+  background: var(--c-accent-gold);
+}
+
 .minimapSlot {
   position: absolute;
   left: calc(10 * var(--u));

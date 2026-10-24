@@ -34,6 +34,7 @@ import {
 import { JobsHost } from "./JobsHost";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
 import { SpellFileIcon, SpellIcon, useSpellIconAtlas } from "./spellIcons";
+import { openWindow } from "./windowStore";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
@@ -123,6 +124,8 @@ function CharacteristicsHost({
     <CharacteristicsPanel
       sheet={sheet}
       error={error}
+      prestige={state.demonis.prestige}
+      onOpenPrestige={() => openWindow("prestige")}
       portrait={
         gfx === null ? null : (
           <Portrait assetsBaseUrl={assetsBaseUrl} gfx={gfx} />

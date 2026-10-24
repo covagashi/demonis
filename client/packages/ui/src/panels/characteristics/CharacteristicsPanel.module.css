@@ -54,10 +54,33 @@
   background: var(--c-parch-300);
 }
 
+.crown {
+  flex: none;
+  align-self: flex-start;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  margin-left: auto;
+  padding: 0;
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-m);
+  background: var(--c-parch-100);
+  cursor: pointer;
+}
+
+.crown svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .xp i {
   display: block;
   height: 100%;
   background: linear-gradient(var(--c-accent-soft), var(--c-accent-gold));
+}
+
+.xp[data-mode="prestige"] i {
+  background: var(--c-accent-gold);
 }
 
 .grid {

@@ -3,7 +3,7 @@ import type { ReactElement, ReactNode } from "react";
 
 import { gaugeRatio } from "../../components/Gauge";
 import { Tooltip } from "../../components/Tooltip";
-import { formatNumber } from "../../format";
+import { formatNumber, toRoman } from "../../format";
 import { t } from "../../i18n";
 import { HeartGauge } from "../HeartGauge";
 import { HudTip } from "../HudTip";
@@ -25,7 +25,8 @@ export interface BannerProps {
   /**
    * Experiencia del bloque 0 de `As` (para el tooltip) y `progress` de `selectXpBar` en [0, 1].
    * `mode` y `rank` (sprint 28) dicen si la barra es la de nivel o la de Prestigio; ausentes =
-   * nivel. El color dorado y el tooltip del modo Prestigio los hace el sprint 28 T7.
+   * nivel. En modo Prestigio, `current` y `max` son la XP del rango y la necesaria (`ZPR|S`), la
+   * barra va en `--c-accent-gold` y el tooltip dice «Prestigio <romano>: <xp> / <necesaria>».
    */
   xp: {
     current: number;
@@ -121,21 +122,28 @@ export function Banner({
   quickBar,
 }: BannerProps): ReactElement {
   const percent = xp === null ? 0 : Math.round(xp.progress * 100);
+  const prestigeXp = xp?.mode === "prestige" && xp.rank != null;
   const xpTip =
     xp === null
       ? null
-      : sheet === null
-        ? t("hud.xp.tooltipNoLevel", {
+      : prestigeXp
+        ? t("hud.xp.prestige", {
+            rank: toRoman(xp.rank ?? 0),
             xp: formatNumber(xp.current),
             max: formatNumber(xp.max),
-            percent,
           })
-        : t("hud.xp.tooltip", {
-            level: sheet.level,
-            xp: formatNumber(xp.current),
-            max: formatNumber(xp.max),
-            percent,
-          });
+        : sheet === null
+          ? t("hud.xp.tooltipNoLevel", {
+              xp: formatNumber(xp.current),
+              max: formatNumber(xp.max),
+              percent,
+            })
+          : t("hud.xp.tooltip", {
+              level: sheet.level,
+              xp: formatNumber(xp.current),
+              max: formatNumber(xp.max),
+              percent,
+            });
   return (
     <section
       className={styles.banner}
@@ -148,7 +156,13 @@ export function Banner({
         side="top"
         content={<HudTip title={xpTip ?? ""} />}
       >
-        <div className={styles.xp}>
+        <div
+          className={styles.xp}
+          role="img"
+          aria-label={xpTip ?? undefined}
+          data-part="xp-bar"
+          data-mode={prestigeXp ? "prestige" : "level"}
+        >
           <i
             className={styles.xpFill}
             style={{ width: `${(xp?.progress ?? 0) * 100}%` }}
