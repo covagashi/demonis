@@ -5,7 +5,12 @@
  * memoria, porque construirlo en cada render es caro).
  */
 
-import type { HdvLot, ItemEffect, ItemRarity } from "@dc/protocol";
+import type {
+  HdvLot,
+  HdvMarketBucket,
+  ItemEffect,
+  ItemRarity,
+} from "@dc/protocol";
 
 import { type FilterCriteria, filterModels } from "../hdv/filters";
 import type { HdvModel, ModelIndex } from "../hdv/models";
@@ -15,6 +20,7 @@ import {
   type HdvHistoryData,
   type HdvItemSetData,
   type HdvMarketData,
+  type HdvMarketQuery,
   type HdvMessage,
   type HdvReadClass,
   type HdvReadStatus,
@@ -278,6 +284,60 @@ export function selectHdvSellView(
   };
 }
 
+/** Objeto de la bolsa que se puede poner a la venta en el mercadillo abierto (modo venta). */
+export interface HdvSellableItem {
+  guid: number;
+  templateId: number;
+  name: string;
+  type: number;
+  level: number;
+  quantity: number;
+  /** Lotes que permite la cantidad (de `info.lots`: 1, 10 y 100). */
+  lots: readonly HdvLot[];
+  effects: readonly ItemEffect[];
+  rarity: ItemRarity;
+}
+
+/**
+ * Bolsa del modo venta (sprint 25 T7): objetos sin equipar (`position === -1`) cuyo tipo está entre
+ * los del mercadillo (`info.types` de `ECK10`), con los lotes que permite su cantidad. Orden por
+ * nombre y después por guid. Vacío si no hay un mercadillo en modo venta abierto. El servidor
+ * comprueba además nivel máximo y ligado (`GameClient.java:4740-4763`); el cliente no los conoce.
+ */
+export function selectHdvSellable(
+  state: SessionState,
+  index: ModelIndex,
+): readonly HdvSellableItem[] {
+  const hdv = state.exchange?.hdv;
+  if (hdv === undefined || hdv.info.mode !== "sell") return [];
+  const types = new Set(hdv.info.types);
+  const rows: HdvSellableItem[] = [];
+  for (const item of state.inventory.items.values()) {
+    if (item.position !== -1 || item.quantity < 1) continue;
+    const model = index.get(item.templateId);
+    if (model === undefined || !types.has(model.type)) continue;
+    const lots = hdv.info.lots.filter(
+      (lot): lot is HdvLot =>
+        (lot === 1 || lot === 10 || lot === 100) && lot <= item.quantity,
+    );
+    if (lots.length === 0) continue;
+    rows.push({
+      guid: item.guid,
+      templateId: item.templateId,
+      name: model.name,
+      type: model.type,
+      level: model.level,
+      quantity: item.quantity,
+      lots,
+      effects: item.effects,
+      rarity: item.rarity,
+    });
+  }
+  return rows.sort(
+    (a, b) => a.name.localeCompare(b.name, "es") || a.guid - b.guid,
+  );
+}
+
 /** Tasa que costaría vender un lote a `price` en el HDV abierto (0 si no hay ninguno). */
 export function hdvTaxPreview(state: SessionState, price: number): number {
   const info = state.exchange?.hdv?.info;
@@ -318,4 +378,84 @@ export function selectHdvStats(state: SessionState): {
     sales: readView(state, "sales"),
     market: readView(state, "market"),
   };
+}
+
+/**
+ * Consulta de la última lectura `YHM … M` pedida (sprint 25 T7). Como solo se acepta la respuesta
+ * del último `reqId`, con `status: "ok"` y sin carga pendiente los datos de `selectHdvStats` son de
+ * esta consulta; la ventana de «Estadísticas» la usa para no pintar los de otro modelo o periodo.
+ */
+export function selectHdvMarketQuery(
+  state: SessionState,
+): HdvMarketQuery | null {
+  return state.demonis.hdv.market.query;
+}
+
+/** Duración de una cubeta de `YHM … M`: 1 h con 1 día, 1 día con 7 o 30 (`HdvSaleStore.java:177-196`). */
+function hdvBucketMs(days: number): number {
+  return days === 1 ? 3_600_000 : 86_400_000;
+}
+
+/** Una cubeta de la gráfica de «Estadísticas» (las que no traen ventas, a cero). */
+export interface HdvMarketSlot {
+  /** Inicio de la cubeta en ms desde 1970 (UTC), múltiplo de `bucketMs`. */
+  start: number;
+  units: number;
+  kamas: number;
+  /** Precio medio por unidad (`kamas / unidades`, redondeado); `null` sin ventas. */
+  average: number | null;
+}
+
+export interface HdvMarketSeries {
+  bucketMs: number;
+  slots: readonly HdvMarketSlot[];
+  /** Totales del periodo. */
+  units: number;
+  kamas: number;
+  /** Precio medio por unidad mínimo y máximo de las cubetas con ventas; `null` sin ventas. */
+  min: number | null;
+  max: number | null;
+}
+
+/**
+ * Serie continua de cubetas para la gráfica de «Estadísticas» (sprint 25 T7): de la cubeta de
+ * `since` a la de `until`, ambas incluidas, con las de la respuesta en su sitio y el resto a cero.
+ * Las cubetas del servidor empiezan en múltiplos de 1 h o de 1 día UTC (`FLOOR(time / tamaño)`,
+ * `HdvSaleStore.java:177-196`).
+ */
+export function hdvMarketSeries(
+  data: { since: number; until: number; buckets: readonly HdvMarketBucket[] },
+  days: number,
+): HdvMarketSeries {
+  const bucketMs = hdvBucketMs(days);
+  const first = Math.floor(data.since / bucketMs) * bucketMs;
+  const last = Math.max(first, Math.floor(data.until / bucketMs) * bucketMs);
+  const byStart = new Map<number, { units: number; kamas: number }>();
+  for (const b of data.buckets) {
+    const start = Math.floor(b.start / bucketMs) * bucketMs;
+    const prev = byStart.get(start);
+    byStart.set(start, {
+      units: (prev?.units ?? 0) + b.units,
+      kamas: (prev?.kamas ?? 0) + b.kamas,
+    });
+  }
+  const slots: HdvMarketSlot[] = [];
+  let units = 0;
+  let kamas = 0;
+  let min: number | null = null;
+  let max: number | null = null;
+  for (let start = first; start <= last; start += bucketMs) {
+    const b = byStart.get(start);
+    const u = b?.units ?? 0;
+    const k = b?.kamas ?? 0;
+    const average = u > 0 ? Math.round(k / u) : null;
+    units += u;
+    kamas += k;
+    if (average !== null) {
+      min = min === null ? average : Math.min(min, average);
+      max = max === null ? average : Math.max(max, average);
+    }
+    slots.push({ start, units: u, kamas: k, average });
+  }
+  return { bucketMs, slots, units, kamas, min, max };
 }

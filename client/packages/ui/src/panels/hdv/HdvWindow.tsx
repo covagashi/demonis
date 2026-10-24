@@ -11,14 +11,14 @@
  * (`buildModelIndex(lang, info.types)`) y los criterios, y solo llama a `onIntent` con
  * `hdvOpenType`, `hdvSelect` y `hdvBuy`. Cambiar filtros, nivel o búsqueda no manda nada.
  *
- * Ganchos para T7 (modo venta, «Mis ventas» y «Estadísticas»):
- * - `onSellMode`: «Modo venta». Cambiar de modo cierra este intercambio y abre el `ECK10` en el
- *   servidor (`GameClient.java:5576, 5647`); lo hace quien monta la ventana. Sin él, el botón
- *   sale deshabilitado.
- * - `onStats(templateId)`: «Estadísticas» del modelo seleccionado (diálogo de T7). Sin él, o sin
+ * Modo venta (T7): con `info.mode === "sell"` el cuerpo es `SellPanel` (bolsa, formulario con la tasa
+ * y «Tus objetos en venta») y el pie cambia a «Modo compra» y «Mis ventas».
+ * - `onSellMode` / `onBuyMode`: cambiar de modo. El servidor cierra este intercambio y abre el otro
+ *   (`ER10`/`ER11`, `GameClient.java:5627-5630, 5694-5699`); lo manda quien monta la ventana con
+ *   `hdvSwitchMode`. Sin ellos, el botón sale deshabilitado.
+ * - `onStats(templateId)`: «Estadísticas» del modelo seleccionado (`MarketStats`). Sin él, o sin
  *   modelo seleccionado, deshabilitado.
- * - `sellContent`: cuerpo del modo venta (`info.mode === "sell"`). T7 lo sustituye por su panel;
- *   mientras no llegue, la ventana de modo venta pinta solo el aviso `panels.hdv.sellPending`.
+ * - `onHistory`: «Mis ventas» (`SalesHistory`). Sin él, deshabilitado.
  */
 
 import {
@@ -55,6 +55,7 @@ import { HdvFilters } from "./HdvFilters";
 import { HdvSheet } from "./HdvSheet";
 import styles from "./HdvWindow.module.css";
 import { categoryName, monsterName } from "./hdvText";
+import { SellPanel } from "./SellPanel";
 import { useHdvCriteria } from "./useHdvCriteria";
 
 /** Tiempo que se ve el aviso «Compra hecha» (sprint 25, T6, estados). */
@@ -76,12 +77,14 @@ export interface HdvWindowProps {
   iconFor?: (templateId: number) => string | null;
   /** Lugar del mercadillo para el título («Mercadillo de Astrub»); sin él, «Mercadillo». */
   place?: string;
-  /** T7: «Modo venta». */
+  /** «Modo venta» (desde el modo compra). */
   onSellMode?: () => void;
-  /** T7: «Estadísticas» del modelo seleccionado. */
+  /** «Modo compra» (desde el modo venta). */
+  onBuyMode?: () => void;
+  /** «Estadísticas» del modelo seleccionado. */
   onStats?: (templateId: number) => void;
-  /** T7: cuerpo del modo venta. */
-  sellContent?: ReactNode;
+  /** «Mis ventas». */
+  onHistory?: () => void;
 }
 
 function modelName(
@@ -121,8 +124,9 @@ export function HdvWindow({
   iconFor,
   place,
   onSellMode,
+  onBuyMode,
   onStats,
-  sellContent,
+  onHistory,
 }: HdvWindowProps): ReactElement {
   const hdv = state.exchange?.hdv;
   const types = hdv?.info.types;
@@ -171,6 +175,25 @@ export function HdvWindow({
     level: hdv?.info.levelMax ?? 0,
   });
 
+  const sellFooter = (
+    <div className={styles.foot}>
+      <Button
+        variant="primary"
+        disabled={onBuyMode === undefined}
+        onClick={() => onBuyMode?.()}
+      >
+        {t("panels.hdv.buyMode")}
+      </Button>
+      <Button
+        variant="secondary"
+        disabled={onHistory === undefined}
+        onClick={() => onHistory?.()}
+      >
+        {t("panels.hdv.history.title")}
+      </Button>
+    </div>
+  );
+
   const footer = (
     <div className={styles.foot}>
       <Button
@@ -201,10 +224,17 @@ export function HdvWindow({
         width={1040}
         height={620}
         onClose={onClose}
-        footer={footer}
+        footer={hdv?.info.mode === "sell" ? sellFooter : footer}
       >
-        {sellContent ?? (
-          <p className={styles.placeholder}>{t("panels.hdv.sellPending")}</p>
+        {hdv?.info.mode === "sell" ? (
+          <SellPanel
+            state={state}
+            index={index}
+            onIntent={onIntent}
+            iconFor={iconFor}
+          />
+        ) : (
+          <p className={styles.placeholder}>{t("panels.hdv.closed")}</p>
         )}
       </Window>
     );

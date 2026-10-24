@@ -757,6 +757,11 @@ selectores de vista en `selectors/hdv.ts`; el detalle y las firmas están en `sp
   `kamas` y `limit` (ya existían). **Desviación:** el campo del tipo de objeto se llama `category` o `itemType`
   porque `type` es el discriminante de la intención.
 - `hdv/rules.ts`: `hdvTax(price, tax)` (aritmética `float` de Java, truncada), `hdvLotIndex`, `isHdvLot`.
+- (T7) `hdvSwitchMode { mode: "buy" | "sell" }` manda `ER11`/`ER10` con el mercadillo abierto en el otro modo;
+  el servidor cierra el intercambio con `EV` y abre el nuevo (`GameClient.java:5627-5630, 5694-5699`). Selectores
+  `selectHdvSellable(state, index)` (bolsa del modo venta: sin equipar, de los tipos del `ECK10`, con los lotes que
+  permite la cantidad), `selectHdvMarketQuery(state)` (consulta de la última `YHM … M`) y
+  `hdvMarketSeries(data, days)` (cubetas continuas de 1 h o 1 día con el precio medio por unidad y los totales).
 
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
@@ -1341,6 +1346,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 24-oct-2026 | C3 | Kinds `exchange.hdvTemplates`, `exchange.hdvLines`, `exchange.hdvPrice`, `exchange.hdvLineUpdate`, `exchange.hdvTemplateUpdate`, `exchange.hdvSearch`, `exchange.hdvOffers` (`EL` con tipo 10), `exchange.hdvOfferAdded` (`EmK+`), `exchange.hdvOfferRemoved` (`EmK-`), `demonis.hdvHistory`, `demonis.hdvMarket`, `demonis.itemSet`; `hdv?: HdvInfo` en `exchange.create` (`ECK10`/`ECK11`); `out.hdv` | 25 T2 |
 | 24-oct-2026 | C4 | `ExchangeState.hdv` (`HdvState`), `DemonisState.hdv` (`DemonisHdvState`, correlación por `reqId`), eventos locales `hdv.retryDue`/`hdv.sent`, intenciones `hdv*` y selectores `selectHdvBuyView`/`selectHdvSellView`/`selectHdvHistory`/`selectHdvStats` | 25 T5 |
 | 24-oct-2026 | C4 | `HdvState.templatesPending` y `HdvState.linesPending`; `HdvBuyView.loadingModels` y `HdvSelectedView.loadingLines` | 25 T6 |
+| 24-oct-2026 | C3/C4 | Emisor `out.hdv.open(mode)` (`ER11`/`ER10`); intención `hdvSwitchMode { mode }`; selectores `selectHdvSellable`, `selectHdvMarketQuery` y `hdvMarketSeries` (con `HdvSellableItem` y `HdvMarketSlot`); `HDV_HISTORY_WINDOW_MS`, `HDV_MARKET_WINDOW_MS` y `HdvMarketQuery` exportados | 25 T7 |
 
 ## C9. Fixtures
 

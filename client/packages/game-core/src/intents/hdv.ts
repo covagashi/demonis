@@ -37,6 +37,7 @@ import type {
   HdvSearchIntent,
   HdvSelectIntent,
   HdvSellIntent,
+  HdvSwitchModeIntent,
   HdvWithdrawIntent,
   IntentFailure,
   IntentOutcome,
@@ -300,6 +301,23 @@ export function hdvSellIntent(
     return refuse(state, "kamas");
   }
   return sends(state, out.hdv.sell(guid, lot, price));
+}
+
+/**
+ * «Modo venta» / «Modo compra»: `ER10` o `ER11` con el mercadillo abierto en el otro modo. El
+ * servidor acepta el cambio sin `EV` previo: cierra el intercambio actual con `EV` y abre el nuevo
+ * con `ECK10`/`ECK11` (`GameClient.java:5627-5630, 5694-5699`), así que basta un envío.
+ */
+export function hdvSwitchModeIntent(
+  state: SessionState,
+  intent: HdvSwitchModeIntent,
+  _now: number,
+): IntentOutcome {
+  const { mode } = intent;
+  if (mode !== "buy" && mode !== "sell") return refuse(state, "invalid");
+  const o = open(state, mode === "buy" ? "sell" : "buy");
+  if ("fail" in o) return refuse(state, o.fail);
+  return sends(state, out.hdv.open(mode));
 }
 
 /** `EMO-<idOferta>|1`: retira una oferta propia. */

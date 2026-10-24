@@ -8,6 +8,11 @@
  * más tres `EHm+` sintéticos con el formato Java (no hay golden de compra). Las ofertas llegan
  * 12 s después de `GDD`: antes, la prueba elige el modelo (`hdvSelect`), porque el reducer solo
  * acepta el `EHl` del modelo seleccionado y la réplica no espera a los envíos del cliente.
+ *
+ * T7: 30 s después de las ofertas llega `YHM|2|…|M|ok|…` (7 días, cubetas diarias sintéticas con el
+ * formato de `golden/hdv/market.jsonl`). Es la respuesta a la consulta que manda «Estadísticas» con el
+ * periodo y el origen por defecto (7 días, ambos): `reqId` 2, porque el 1 es el `YIS` de `hdvSelect`.
+ * La prueba pulsa «Estadísticas» antes de que llegue y saca `sprint25-hdv-stats.png`.
  */
 
 import { mkdtempSync, rmSync } from "node:fs";
@@ -65,8 +70,8 @@ async function still(page: Page): Promise<void> {
   await page.waitForTimeout(1500);
 }
 
-test("sprint25: hdv buy, set and filters", async () => {
-  test.setTimeout(120_000);
+test("sprint25: hdv buy, set, filters and stats", async () => {
+  test.setTimeout(150_000);
   let launched: Launched | undefined;
   try {
     launched = await open();
@@ -120,6 +125,19 @@ test("sprint25: hdv buy, set and filters", async () => {
     await expect(list.getByRole("option").first()).toBeVisible();
     await still(page);
     await expect(page).toHaveScreenshot("sprint25-hdv-filters.png", shot);
+
+    // T7: «Estadísticas» del modelo seleccionado (7 días, ambos orígenes).
+    await win.getByRole("button", { name: "Estadísticas" }).click();
+    const stats = page.getByRole("dialog", { name: "Estadísticas" });
+    await expect(stats).toBeVisible();
+    await expect(
+      stats.getByRole("img", {
+        name: "Unidades vendidas y precio medio por día",
+      }),
+    ).toBeVisible({ timeout: 45000 });
+    await expect(stats.getByText("Vendidos: 30")).toBeVisible();
+    await still(page);
+    await expect(page).toHaveScreenshot("sprint25-hdv-stats.png", shot);
   } finally {
     await closeApp(launched);
   }

@@ -184,6 +184,14 @@ export interface HdvSellIntent {
   lot: HdvLot;
   price: number;
 }
+/**
+ * `ER10`/`ER11` con el otro modo del mercadillo abierto: «Modo venta» y «Modo compra» (sprint 25
+ * T7). El servidor cierra el intercambio actual (`EV`) y abre el pedido (`ECK10`/`ECK11`).
+ */
+export interface HdvSwitchModeIntent {
+  type: "hdvSwitchMode";
+  mode: "buy" | "sell";
+}
 /** `EMO-<idOferta>|1`: retira una oferta propia (modo venta). */
 export interface HdvWithdrawIntent {
   type: "hdvWithdraw";
@@ -218,6 +226,7 @@ export type HdvIntent =
   | HdvBuyIntent
   | HdvSearchIntent
   | HdvSellIntent
+  | HdvSwitchModeIntent
   | HdvWithdrawIntent
   | HdvHistoryPageIntent
   | HdvSalesQueryIntent

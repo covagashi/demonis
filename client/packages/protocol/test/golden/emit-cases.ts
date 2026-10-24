@@ -661,6 +661,12 @@ export const EMIT_CASES: readonly EmitCase[] = [
   // Sprint 25 (mercadillo). `EMO-<oferta>|<cantidad>` coincide con `out.exchange.removeItem`
   // (mismo byte), así que `out.hdv.withdraw` se prueba en `test/packets/hdv.test.ts`.
   {
+    name: "out.hdv.open",
+    match: /^ER(1[01])$/,
+    build: (m) => out.hdv.open(g(m, 1) === "11" ? "buy" : "sell"),
+    sample: "ER10",
+  },
+  {
     name: "out.hdv.types",
     match: /^EHT(\d+)$/,
     build: (m) => out.hdv.types(Number(g(m, 1))),

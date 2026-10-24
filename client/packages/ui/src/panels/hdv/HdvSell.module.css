@@ -1,0 +1,170 @@
+/*
+ * Mercadillo, modo venta (sprint 25, T7). Maqueta aprobada v14 `25-mercadillo-venta`
+ * (.hv-sellm, .hv-put, .hv-h5, .hv-mine, .hv-mr de `fuente/template.html`). Reutiliza el
+ * esqueleto de `HdvWindow.module.css` (.root, .left, .head, .list, .right, .sheetTitle).
+ */
+
+.headHint {
+  flex: none;
+  font-size: var(--fs-xs);
+  opacity: 0.85;
+}
+
+.choose {
+  flex: none;
+  margin: 0;
+  padding: var(--space-5) var(--space-3);
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+  text-align: center;
+}
+
+.put {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: calc(10 * var(--u));
+  background: var(--c-parch-200);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.select {
+  height: var(--h-control-m);
+  min-width: calc(90 * var(--u));
+  padding: 0 var(--space-2);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-m);
+  background: var(--c-parch-50);
+  font-family: var(--font-ui);
+  font-size: var(--fs-s);
+  color: var(--c-text);
+}
+
+.price {
+  flex: 1;
+}
+
+.price > label {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+/* Sin los botones − y +: de uno en uno no sirven para un precio. */
+.price button {
+  display: none;
+}
+
+.price input {
+  flex: 1;
+  padding: 0 var(--space-2);
+  text-align: right;
+}
+
+.putButton {
+  flex: none;
+}
+
+.tax {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.tax b {
+  color: var(--c-wood-600);
+}
+
+.mineHead {
+  flex: none;
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+  text-transform: uppercase;
+  letter-spacing: calc(0.5 * var(--u));
+}
+
+.mineHead small {
+  font-size: var(--fs-xs);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.sessionNote {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.mine {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.mineRow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: var(--bw-1) solid var(--c-line-soft);
+  border-radius: calc(8 * var(--u));
+  background: var(--c-parch-200);
+}
+
+.mineName {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mineName b {
+  overflow: hidden;
+  font-size: var(--fs-s);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mineName small {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.minePrice {
+  font-size: var(--fs-m);
+  color: var(--c-wood-600);
+}
+
+.mineEmpty {
+  padding: var(--space-4);
+  font-size: var(--fs-s);
+  font-style: italic;
+  color: var(--c-text-muted);
+  text-align: center;
+}
