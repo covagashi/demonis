@@ -98,6 +98,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
     demonis: {
       heroTeam: { replies: new Map(), questTickets: [] },
       hdv: createDemonisHdvState(),
+      fm: null,
     },
     world: createWorldSystemsState(),
     pending: {

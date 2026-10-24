@@ -64,6 +64,23 @@ import {
   weaponAttackIntent,
 } from "./fight";
 import {
+  fmAttemptIntent,
+  fmClearHistoryIntent,
+  fmCloseIntent,
+  fmReadIntent,
+  fmReadResendIntent,
+  fmResendIntent,
+  fmSelectEffectIntent,
+  fmSelectObjectIntent,
+  fmSelectRuneIntent,
+  fmSelectSignatureIntent,
+  fmSeriesStartIntent,
+  fmSeriesStopIntent,
+  fmTimeoutIntent,
+  fmToModernIntent,
+  fmToNativeIntent,
+} from "./fm";
+import {
   addEnemyByAccountIntent,
   addEnemyIntent,
   addFriendByAccountIntent,
@@ -348,6 +365,21 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   useZaap: true,
   useZaapi: true,
   closeZaap: true,
+  fmRead: true,
+  fmReadResend: true,
+  fmSelectObject: true,
+  fmSelectRune: true,
+  fmSelectEffect: true,
+  fmSelectSignature: true,
+  fmAttempt: true,
+  fmSeriesStart: true,
+  fmSeriesStop: true,
+  fmResend: true,
+  fmTimeout: true,
+  fmToNative: true,
+  fmToModern: true,
+  fmClose: true,
+  fmClearHistory: true,
   hdvOpenType: true,
   hdvSelect: true,
   hdvBuy: true,
@@ -555,6 +587,36 @@ export function handleIntent(
       return useZaapiIntent(state, intent, now);
     case "closeZaap":
       return closeZaapIntent(state, intent, now);
+    case "fmRead":
+      return fmReadIntent(state, intent, now);
+    case "fmReadResend":
+      return fmReadResendIntent(state, intent, now);
+    case "fmSelectObject":
+      return fmSelectObjectIntent(state, intent, now);
+    case "fmSelectRune":
+      return fmSelectRuneIntent(state, intent, now);
+    case "fmSelectEffect":
+      return fmSelectEffectIntent(state, intent, now);
+    case "fmSelectSignature":
+      return fmSelectSignatureIntent(state, intent, now, lang);
+    case "fmAttempt":
+      return fmAttemptIntent(state, intent, now);
+    case "fmSeriesStart":
+      return fmSeriesStartIntent(state, intent, now);
+    case "fmSeriesStop":
+      return fmSeriesStopIntent(state, intent, now);
+    case "fmResend":
+      return fmResendIntent(state, intent, now);
+    case "fmTimeout":
+      return fmTimeoutIntent(state, intent, now);
+    case "fmToNative":
+      return fmToNativeIntent(state, intent, now);
+    case "fmToModern":
+      return fmToModernIntent(state, intent, now);
+    case "fmClose":
+      return fmCloseIntent(state, intent, now);
+    case "fmClearHistory":
+      return fmClearHistoryIntent(state, intent, now);
     case "hdvOpenType":
       return hdvOpenTypeIntent(state, intent, now);
     case "hdvSelect":

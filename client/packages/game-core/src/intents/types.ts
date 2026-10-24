@@ -4,6 +4,7 @@ import type { HdvDays, HdvLot, HdvSource } from "@dc/protocol";
 
 import type { ChatItemRef } from "../chat/types";
 import type { Effect } from "../session/autoReplies";
+import type { FmStopReason } from "../state/fm";
 import type { HeroTeamAction } from "../state/heroTeam";
 import type { Language, SessionState } from "../state/types";
 
@@ -726,6 +727,7 @@ export type GuildIntent =
   | CloseGuildCreateIntent;
 
 export type Intent =
+  | FmIntent
   | MountIntent
   | ZaapIntent
   | HdvIntent
@@ -846,6 +848,88 @@ export type CraftIntent =
   | StopRepeatIntent
   | ReplayLastCraftIntent;
 
+/** `YFM|S`: lee o abre el taller moderno (sprint 26 T4). */
+export interface FmReadIntent {
+  type: "fmRead";
+}
+/** Elige el equipamiento (guid de `equipment`). */
+export interface FmSelectObjectIntent {
+  type: "fmSelectObject";
+  guid: number;
+}
+/** Elige la runa por su plantilla (también fija el efecto de su fila). */
+export interface FmSelectRuneIntent {
+  type: "fmSelectRune";
+  template: number;
+}
+/** Elige la fila de efecto sin fusionar. */
+export interface FmSelectEffectIntent {
+  type: "fmSelectEffect";
+  effectId: number;
+}
+/** Pone o quita la firma (guid de una Runa de Signature del inventario). */
+export interface FmSelectSignatureIntent {
+  type: "fmSelectSignature";
+  guid: number | null;
+}
+/** `YFM|C|...`: un intento con `seq` + 1. */
+export interface FmAttemptIntent {
+  type: "fmAttempt";
+}
+/** Un intento y, mientras haya existencias y la selección no cambie, los siguientes. */
+export interface FmSeriesStartIntent {
+  type: "fmSeriesStart";
+}
+/** Detiene la serie; `reason` por defecto `user` (el conductor usa `session`). */
+export interface FmSeriesStopIntent {
+  type: "fmSeriesStop";
+  reason?: FmStopReason;
+}
+/** «Componentes especiales»: `YFM|X|<sesión>` y `phase: "native"`. */
+export interface FmToNativeIntent {
+  type: "fmToNative";
+}
+/** «Taller moderno»: `YFM|S` desde el taller nativo. */
+export interface FmToModernIntent {
+  type: "fmToModern";
+}
+/** `YFM|X|<sesión>` y después `EV`. */
+export interface FmCloseIntent {
+  type: "fmClose";
+}
+/** Vacía el historial (solo la vista). */
+export interface FmClearHistoryIntent {
+  type: "fmClearHistory";
+}
+/** Uso interno del conductor: reenvía el mismo `C` pendiente (una vez). */
+export interface FmResendIntent {
+  type: "fmResend";
+}
+/** Uso interno del conductor: reenvía `YFM|S` (una vez). */
+export interface FmReadResendIntent {
+  type: "fmReadResend";
+}
+/** Uso interno del conductor: el intento pendiente no tuvo respuesta; resultado incierto. */
+export interface FmTimeoutIntent {
+  type: "fmTimeout";
+}
+export type FmIntent =
+  | FmReadIntent
+  | FmSelectObjectIntent
+  | FmSelectRuneIntent
+  | FmSelectEffectIntent
+  | FmSelectSignatureIntent
+  | FmAttemptIntent
+  | FmSeriesStartIntent
+  | FmSeriesStopIntent
+  | FmToNativeIntent
+  | FmToModernIntent
+  | FmCloseIntent
+  | FmClearHistoryIntent
+  | FmResendIntent
+  | FmReadResendIntent
+  | FmTimeoutIntent;
+
 export type HouseIntent =
   | SubmitCodeIntent
   | CloseCodeIntent
@@ -965,6 +1049,14 @@ export type IntentFailure =
   | "current"
   // Sprint 25 (HDV: el precio de la línea cambió tras confirmar)
   | "changed"
+  // Sprint 26 (forjamagia moderna; `intents/fm.ts`)
+  | "noWorkshop"
+  | "selection"
+  | "exhausted"
+  | "uncertain"
+  | "locked"
+  | "nativeBusy"
+  | "jobLevel"
   // Sprint 21 (ficha y grimorio)
   | "noCapital"
   | "noSpellPoints"

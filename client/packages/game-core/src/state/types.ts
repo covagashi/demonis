@@ -33,6 +33,7 @@ import type {
   FightState,
   PendingFightState,
 } from "./fight";
+import type { FmState } from "./fm";
 import type { DemonisHdvState, HdvState } from "./hdv";
 import type { HeroTeamState } from "./heroTeam";
 import type { WorldSystemsState } from "./world";
@@ -553,6 +554,8 @@ export interface DemonisState {
   readonly heroTeam: HeroTeamState;
   /** Lecturas `YHV`/`YHM`/`YIS` del mercadillo, correladas por `reqId` (sprint 25 T5). */
   readonly hdv: DemonisHdvState;
+  /** Taller de forjamagia moderno (sprint 26 T4); `null` fuera de un taller de forjamagia. */
+  readonly fm: FmState | null;
   readonly [flag: string]: unknown;
 }
 /**

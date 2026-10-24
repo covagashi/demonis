@@ -778,6 +778,36 @@ selectores de vista en `selectors/hdv.ts`; el detalle y las firmas están en `sp
   permite la cantidad), `selectHdvMarketQuery(state)` (consulta de la última `YHM … M`) y
   `hdvMarketSeries(data, days)` (cubetas continuas de 1 h o 1 día con el precio medio por unidad y los totales).
 
+### Ampliaciones (sprint 26)
+
+Añaden, no cambian. Estado en `state/fm.ts`, intenciones en `intents/fm.ts`, conductor en `fm/series.ts` y vista en
+`selectors/fm.ts`; el detalle está en `sprints/reports/sprint-26-t4t5.md`.
+
+- `DemonisState.fm: FmState | null`: existe solo con un `ECK3` cuya skill está en `FM_WORKSHOP_TYPES` (talleres de
+  forjamagia) y lo borran el `EV` y cualquier otro intercambio. Campos: `skillId`, `expectedType`, `phase`
+  (`opening`, `ready`, `attempting`, `refusedLocked`, `uncertain`, `native`), `session`, `seq` (el último recibido, nunca
+  se supone 0), `runes`, `equipment`, `selected`, `notice`, `history` (máximo 200) con `historyTotal`, `series`
+  (`active`, `done`, `stopReason`), `pending` (`seq`, `sentAt`, `resent` y los tres datos del `C`) y `readPending`
+  para el reenvío único de `YFM|S`. Solo cuenta un `demonis.fm` del personaje de la sesión; un `confirmed` con un
+  `seq` ya visto (copia reenviada) se ignora y `uncertain` y `native` son pegajosos.
+- `reduceFm` se aplica antes del reducer del taller nativo. Mientras `fm.phase !== "native"`, el reducer del
+  `CraftState` (sprint 24) no reacciona a `exchange.localMove`, `exchange.distantMove`, `job.craftResult` ni
+  `job.craftRepeat`: el `craft` se crea con el `ECK3` pero su mesa queda intacta y la ventana `craft` solo debe verse
+  con `phase === "native"` (T7).
+- Intenciones: `fmRead`, `fmSelectObject { guid }`, `fmSelectRune { template }`, `fmSelectEffect { effectId }`,
+  `fmSelectSignature { guid | null }`, `fmAttempt`, `fmSeriesStart`, `fmSeriesStop { reason? }`, `fmToNative`,
+  `fmToModern`, `fmClose` y `fmClearHistory`; las del conductor son `fmResend`, `fmReadResend` y `fmTimeout`.
+  Motivos de rechazo nuevos en `IntentFailure`: `noWorkshop`, `selection`, `exhausted`, `uncertain`, `locked`,
+  `nativeBusy` y `jobLevel` (más `tooFast` y `busy`, que ya existían).
+- `fm/series.ts`: `nextFmStep(fm, now)` (pura: `attempt`, `resend`, `timeout`, `readResend` o `null`) y
+  `attachFmSeriesDriver(session, clock, { active? })`, que devuelve `{ detach(), setActive(boolean) }`; el host de
+  Héroes llama a `setActive(false)` cuando la sesión deja de ser la activa y la serie para con `session`.
+- `selectFmView(state, lang, text?)` (`selectors/fm.ts`) devuelve `FmView | null`. Los textos del historial son las
+  claves `fm.*` de `packages/ui/src/i18n/es.json`; `game-core` trae la misma tabla en `FM_TEXTS` y un test de la UI
+  comprueba que coinciden.
+- Escenario de réplica `fixtures/scenarios/sprint26-fm.jsonl` (goldens `fm/*` re-numerados, más un `uncertain`
+  sintético) y su test `scenario sprint26-fm reduces to snapshot`.
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -1363,6 +1393,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 24-oct-2026 | C4 | `HdvState.templatesPending` y `HdvState.linesPending`; `HdvBuyView.loadingModels` y `HdvSelectedView.loadingLines` | 25 T6 |
 | 24-oct-2026 | C3 | Kind `demonis.fm` (prefijo `YFM`; `FmPacket`, `FmRuneStock`, `FmEquipment`, `FmRarity`, `FmResult`, `FmObject`) y emisores `out.demonis.{fmRead,fmAttempt,fmClose}` | 26 T2 |
 | 24-oct-2026 | C3/C4 | Emisor `out.hdv.open(mode)` (`ER11`/`ER10`); intención `hdvSwitchMode { mode }`; selectores `selectHdvSellable`, `selectHdvMarketQuery` y `hdvMarketSeries` (con `HdvSellableItem` y `HdvMarketSlot`); `HDV_HISTORY_WINDOW_MS`, `HDV_MARKET_WINDOW_MS` y `HdvMarketQuery` exportados | 25 T7 |
+| 24-oct-2026 | C4 | `DemonisState.fm` (`FmState`), `reduceFm`, intenciones `fm*` y motivos `noWorkshop`, `selection`, `exhausted`, `uncertain`, `locked`, `nativeBusy`, `jobLevel`; `fm/series.ts` (`nextFmStep`, `attachFmSeriesDriver`); `selectFmView` y `FM_TEXTS`; el `CraftState` ignora los paquetes nativos de un intento mientras `fm.phase !== "native"` | 26 T4 y T5 |
 
 ## C9. Fixtures
 

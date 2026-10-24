@@ -1,0 +1,142 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`scenario sprint26-fm > scenario sprint26-fm reduces to snapshot 1`] = `
+{
+  "equipment": [
+    {
+      "guid": 569096,
+      "puit": 0,
+      "rarity": {
+        "color": "#FFFFFF",
+        "label": "Común",
+        "percent": 100,
+        "raw": 100,
+        "reference": "7b#b#f#0#1d5+10,7d#b#f#0#1d5+10",
+        "tier": 0,
+      },
+    },
+    {
+      "guid": 569101,
+      "puit": 0,
+      "rarity": {
+        "color": "#FFFFFF",
+        "label": "Común",
+        "percent": 100,
+        "raw": 100,
+        "reference": "7d#2#0#0#0d0+2",
+        "tier": 0,
+      },
+    },
+    {
+      "guid": 512235,
+      "puit": 0,
+      "rarity": {
+        "color": "#FFFFFF",
+        "label": "Común",
+        "percent": 100,
+        "raw": 100,
+        "reference": "76#1#2#0#1d2+0,77#1#2#0#1d2+0,7b#1#2#0#1d2+0,7c#1#2#0#1d2+0,7e#1#2#0#1d2+0",
+        "tier": 0,
+      },
+    },
+  ],
+  "expectedType": 10,
+  "history": [
+    {
+      "at": 15000,
+      "deltas": [
+        {
+          "after": 12,
+          "before": 11,
+          "effectId": 123,
+        },
+      ],
+      "kind": "attempt",
+      "objectGuid": 569096,
+      "outcome": "SC",
+      "puitAfter": 0,
+      "puitBefore": 0,
+      "runeTemplate": 1525,
+      "source": "inventory",
+    },
+    {
+      "at": 20000,
+      "deltas": [
+        {
+          "after": 17,
+          "before": 14,
+          "effectId": 123,
+        },
+        {
+          "after": 12,
+          "before": 13,
+          "effectId": 125,
+        },
+      ],
+      "kind": "attempt",
+      "objectGuid": 569096,
+      "outcome": "SN",
+      "puitAfter": 0,
+      "puitBefore": 0,
+      "runeTemplate": 1550,
+      "source": "inventory",
+    },
+    {
+      "at": 25000,
+      "deltas": [
+        {
+          "after": 15,
+          "before": 17,
+          "effectId": 123,
+        },
+        {
+          "after": 11,
+          "before": 12,
+          "effectId": 125,
+        },
+      ],
+      "kind": "attempt",
+      "objectGuid": 569096,
+      "outcome": "EC",
+      "puitAfter": 0,
+      "puitBefore": 0,
+      "runeTemplate": 1550,
+      "source": "inventory",
+    },
+    {
+      "at": 25000,
+      "kind": "refused",
+      "notice": "Resultado no confirmado. No relanzar ; reconecta tras la reconciliación.",
+    },
+  ],
+  "historyTotal": 4,
+  "lastReadAt": null,
+  "notice": "Resultado no confirmado. No relanzar ; reconecta tras la reconciliación.",
+  "pending": null,
+  "phase": "uncertain",
+  "readPending": null,
+  "runes": [
+    {
+      "bank": 0,
+      "bonus": 1,
+      "effect": 118,
+      "inventory": 20,
+      "template": 1519,
+    },
+  ],
+  "selected": {
+    "effectId": null,
+    "objectGuid": null,
+    "runeTemplate": null,
+    "signatureGuid": null,
+  },
+  "seq": 3,
+  "series": {
+    "active": false,
+    "done": 0,
+    "stopReason": null,
+  },
+  "session": "f9c106b4-a678-45c8-88a9-359090b90373",
+  "skillId": 164,
+}
+`;
