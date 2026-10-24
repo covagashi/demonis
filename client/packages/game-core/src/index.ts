@@ -900,13 +900,17 @@ export {
   selectPlayerActions,
 } from "./social/playerActions";
 export {
+  type GladiatroolSpellCatalog,
+  gladiatroolSpellsOf,
   type ModernSpellCatalog,
   modernCatalogOf,
+  parseGladiatroolSpells,
   parseModernSpellCatalog,
   type SpellIcon,
   type SpellInfo,
   type SpellLevelInfo,
   spellInfo,
+  withGladiatroolSpells,
   withModernSpells,
 } from "./spells/spellInfo";
 export {

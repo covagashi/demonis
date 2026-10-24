@@ -231,7 +231,11 @@ export type {
   NpcDialogProps,
   NpcDialogView,
 } from "./panels/dialog";
-export { NpcDialog } from "./panels/dialog";
+export {
+  dialogLocalAnswers,
+  LOCAL_DIALOG_ANSWER_IDS,
+  NpcDialog,
+} from "./panels/dialog";
 export type {
   DualClassInfo,
   DualClassSpell,

@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { stageCensus } from "./census/census";
 import { type PipelinePaths, resolvePaths } from "./config";
 import { stageDemonisBestiary } from "./data/demonis-bestiary";
+import { stageDemonisGladiatrool } from "./data/demonis-gladiatrool";
 import { stageDemonisModernSpells } from "./data/demonis-modern-spells";
 import { stageDataDemonis } from "./data/demonis-xml";
 import { stageItemPrices } from "./data/item-prices";
@@ -155,6 +156,8 @@ const STAGES: Record<string, Stage> = {
   "demonis-bestiary": async (paths) => (await stageDemonisBestiary(paths)).code,
   "demonis-achievements": async (paths) =>
     (await stageDemonisAchievements(paths)).code,
+  "demonis-gladiatrool": async (paths) =>
+    (await stageDemonisGladiatrool(paths)).code,
   "demonis-modern-spells": async (paths) =>
     (await stageDemonisModernSpells(paths)).code,
   "item-prices": async (paths) => (await stageItemPrices(paths)).code,
