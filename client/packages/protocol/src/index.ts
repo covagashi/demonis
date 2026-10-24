@@ -205,6 +205,15 @@ export {
   parseFightAction,
 } from "./packets/fightActions";
 export type {
+  FmEquipment,
+  FmObject,
+  FmPacket,
+  FmRarity,
+  FmResult,
+  FmRuneStock,
+  FmStatus,
+} from "./packets/fm";
+export type {
   FriendEntryWire,
   FriendsAddErrorPacket,
   FriendsAddPacket,
