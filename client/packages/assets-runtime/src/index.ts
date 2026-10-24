@@ -10,6 +10,8 @@ export type {
   ItemIconLoader,
 } from "./itemIcons";
 export { atlasFrames, createItemIconLibrary } from "./itemIcons";
+export type { ItemStatsExtra } from "./itemStatsExtra";
+export { mergeItemStatsExtra } from "./itemStatsExtra";
 export { createSpellFxLibrary } from "./spellFx";
 export type {
   SpellFxBakedSymbol,

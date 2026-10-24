@@ -115,6 +115,31 @@ export {
   type GuildRightName,
 } from "./guild/rights";
 export {
+  type CriteriaCheck,
+  DEFAULT_EFFECT_MIN,
+  type EffectCriterion,
+  type FilterCriteria,
+  filterModels,
+  LEVEL_MAX,
+  LEVEL_MIN,
+  MAX_EFFECT_CRITERIA,
+  validateCriteria,
+} from "./hdv/filters";
+export {
+  groupOfEffect,
+  HDV_GROUPS,
+  type HdvGroup,
+  type HdvGroupId,
+  type HdvSetOption,
+  setsForTemplates,
+} from "./hdv/groups";
+export {
+  buildModelIndex,
+  type HdvModel,
+  type ModelIndex,
+  type ModelRef,
+} from "./hdv/models";
+export {
   type ActionStatus,
   type AudioBus,
   type AudioRoute,

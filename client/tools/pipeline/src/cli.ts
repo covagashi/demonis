@@ -5,6 +5,7 @@ import { stageCensus } from "./census/census";
 import { type PipelinePaths, resolvePaths } from "./config";
 import { stageDataDemonis } from "./data/demonis-xml";
 import { stageItemPrices } from "./data/item-prices";
+import { stageItemStatsExtra } from "./data/itemstats-extra";
 import { stageDataLang } from "./data/lang";
 import { stageDataMaps } from "./data/maps";
 import { stagePublish } from "./manifest/publish";
@@ -144,6 +145,7 @@ const STAGES: Record<string, Stage> = {
   "data-demonis": async (paths, opts) =>
     (await stageDataDemonis(paths, opts)).code,
   "item-prices": async (paths) => (await stageItemPrices(paths)).code,
+  "itemstats-extra": async (paths) => (await stageItemStatsExtra(paths)).code,
   shapes: stageShapes,
   "shapes-tiles": async (paths, opts) =>
     (await stageShapesTiles(paths, shapesOpts(opts))).code,

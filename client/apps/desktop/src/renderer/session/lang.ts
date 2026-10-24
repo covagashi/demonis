@@ -5,6 +5,7 @@
  * dibujan igual, con los nombres y accesorios que falten en `null`.
  */
 
+import { type ItemStatsExtra, mergeItemStatsExtra } from "@dc/assets-runtime";
 import type { LangData } from "@dc/game-core";
 
 /** Familias de `createActorLang` (`packages/game-core/src/actors/lang.ts`). */
@@ -79,5 +80,38 @@ export async function loadLang(
       }
     }),
   );
-  return Object.freeze(data);
+  const frozen: LangData = Object.freeze(data);
+  if (!families.includes("itemstats")) return frozen;
+  // Sprint 25, T3: referencias de los modelos que `ISTA` no trae (etapa `itemstats-extra`).
+  return mergeItemStatsExtra(
+    frozen,
+    await loadItemStatsExtra(assetsBaseUrl, fetcher, warn),
+  );
+}
+
+/**
+ * Referencias de los modelos que el lang no trae (sprint 25, T3), de
+ * `<assetsBaseUrl>demonis/itemstats-extra.json` (etapa `pnpm pipeline itemstats-extra`). Es
+ * opcional: sin el fichero el filtro del HDV ignora esos modelos y se avisa.
+ */
+export async function loadItemStatsExtra(
+  assetsBaseUrl: string,
+  fetcher: (url: string) => Promise<Response> = (url) => fetch(url),
+  warn: (message: string) => void = (m) => console.warn(m),
+): Promise<ItemStatsExtra | null> {
+  const url = `${assetsBaseUrl}demonis/itemstats-extra.json`;
+  try {
+    const res = await fetcher(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = (await res.json()) as unknown;
+    if (data === null || typeof data !== "object" || Array.isArray(data)) {
+      throw new Error("no es un objeto");
+    }
+    return data as ItemStatsExtra;
+  } catch (error) {
+    warn(
+      `lang: no se pudo leer ${url}: ${error instanceof Error ? error.message : String(error)}`,
+    );
+    return null;
+  }
 }
