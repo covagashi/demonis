@@ -8,6 +8,10 @@ import {
   selectSpellBook,
   selectSpellDetail,
 } from "../../src/selectors/character";
+import {
+  type ModernSpellCatalog,
+  withModernSpells,
+} from "../../src/spells/spellInfo";
 import type { SessionState } from "../../src/state/types";
 import { packet, worldState } from "../helpers";
 
@@ -113,6 +117,11 @@ const LANG: LangData = {
   },
 };
 
+/** Fila `l1` de 141 (nivel mínimo 1), reutilizada como fila de un hechizo moderno. */
+const LANG_141_L1 = (
+  (LANG.spells as { S: Record<string, Record<string, unknown>> }).S["141"] ?? {}
+).l1 as unknown[];
+
 /** `As` con fuerza base 100 y total 164; PA 6 y PM 3. */
 function asLine(capital: number, spellPoints: number): string {
   const blocks = Array.from({ length: 42 }, () => "0,0,0,0,0");
@@ -194,6 +203,75 @@ describe("selectSpellBook", () => {
       ok: false,
       reason: "automatic",
     });
+  });
+
+  // Revisión final del sprint 28: con doble clase el libro mezcla hechizos históricos y modernos.
+  // El servidor decide por hechizo (`ModernSpellProgressionPolicy.canSpendSpellPoints(spellId)`,
+  // `client/Player.java:2006`), no por la clase principal.
+  it("decides automatic upgrades per spell with a dual class", () => {
+    const row = LANG_141_L1;
+    const catalog: ModernSpellCatalog = {
+      schema: 1,
+      classes: {
+        "22": {
+          assetKey: "zobal",
+          name: "Zobal",
+          spells: [22001],
+        },
+      },
+      spells: {
+        "22001": {
+          classId: 22,
+          order: 0,
+          name: "Ponteira",
+          description: "",
+          icon: "demonis/modern/icons/zobal/ponteira.webp",
+          ranks: [
+            {
+              rank: 1,
+              minLevel: 1,
+              ap: 3,
+              rangeMin: 1,
+              rangeMax: 5,
+              effects: [],
+              row,
+            },
+            {
+              rank: 2,
+              minLevel: 1,
+              ap: 3,
+              rangeMin: 1,
+              rangeMax: 5,
+              effects: [],
+              row,
+            },
+          ],
+        },
+      },
+    };
+    const lang = withModernSpells(LANG, catalog);
+    const dual = (classId: number): SessionState => {
+      let s = world(0, 5, classId, 60);
+      s = reduce(s, packet("SL141~1~2;22001~2~_"), 0);
+      return s;
+    };
+    // Yopuka con Zobal de secundaria: el moderno sube solo, el histórico gasta puntos.
+    const historic = selectSpellBook(dual(8), lang);
+    const byId = (book: typeof historic, id: number) =>
+      book?.rows.find((r) => r.id === id);
+    expect(byId(historic, 22001)?.upgrade).toMatchObject({
+      ok: false,
+      reason: "automatic",
+    });
+    expect(byId(historic, 22001)?.downgradeRefund).toBe(0);
+    expect(byId(historic, 141)?.upgrade).toMatchObject({ ok: true });
+    // Zobal con Yopuka de secundaria: al revés.
+    const modern = selectSpellBook(dual(22), lang);
+    expect(byId(modern, 22001)?.upgrade).toMatchObject({
+      ok: false,
+      reason: "automatic",
+    });
+    expect(byId(modern, 141)?.upgrade).toMatchObject({ ok: true });
   });
 
   it("finds the first free bar position", () => {
