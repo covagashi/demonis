@@ -285,7 +285,8 @@ export function runDataChecks(paths: PipelinePaths): DataReport {
     add(
       "bestiary: monstruos en el índice",
       1440,
-      readJson<unknown[]>(path.join(bestiary, "index.json")).length,
+      readJson<{ monsters: unknown[] }>(path.join(bestiary, "index.json"))
+        .monsters.length,
     );
     add(
       "bestiary: fichas",

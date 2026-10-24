@@ -21,7 +21,11 @@ import { JOBS, readJson, requireRc, tmpPaths } from "./helpers";
 let paths: PipelinePaths;
 let result: DemonisStageResult;
 
-const out = (...p: string[]) => path.join(paths.out, "demonis", ...p);
+// el bestiario tipado de esta etapa va a BUILD; OUT/demonis/bestiary es de `demonis-bestiary`
+const out = (...p: string[]) =>
+  p[0] === "bestiary"
+    ? path.join(paths.build, "demonis-xml", ...p)
+    : path.join(paths.out, "demonis", ...p);
 
 beforeAll(async () => {
   requireRc();

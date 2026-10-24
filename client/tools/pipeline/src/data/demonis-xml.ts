@@ -60,7 +60,9 @@ export async function stageDataDemonis(
   const census: XmlCensus = {};
   let xmlFiles = 0;
 
-  const outBestiary = path.join(paths.out, "demonis", "bestiary");
+  // el formato final de index.json y fichas lo escribe `demonis-bestiary` (sprint 27, T4) en
+  // OUT/demonis/bestiary; estas conversiones tipadas intermedias quedan en BUILD
+  const outBestiary = path.join(paths.build, "demonis-xml", "bestiary");
   const outMonsters = path.join(outBestiary, "monsters");
   const outEnc = path.join(paths.out, "demonis", "encyclopedia");
   ensureDir(outMonsters);
