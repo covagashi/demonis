@@ -701,7 +701,7 @@ open class GameObject {
     fun publishHdvState(quantity: Int, position: Int) {
         feature.frigost.quests.QuestPersistenceFence.assertExclusive()
         if (quantity <= 0 || quantity >= 100000) throw IllegalArgumentException("HDV quantity")
-        this.quantity = quantity; this.position = position; this.setModification()
+        _quantity = quantity; _position = position; this.setModification()
     }
 
     /** Publication mémoire d'une migration de pierre déjà confirmée en SQL (upstream 1.8.102, GameObject.java:773). */

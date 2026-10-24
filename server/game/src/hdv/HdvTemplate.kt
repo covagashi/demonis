@@ -22,7 +22,7 @@ class HdvTemplate(var templateId: Int, toAdd: HdvEntry) {
             //Bucle en todas los líneas para intentar encontrar de objetos de mémes stats
             if (line.addEntry(toAdd))//Si una línea el acepta, arréte la método.
                 return
-        val lineId = World.world.nextLineHdvId
+        val lineId = World.world.getNextLineHdvId()
         this.lines[lineId] = HdvLine(lineId, toAdd)
     }
 

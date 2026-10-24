@@ -67,7 +67,7 @@ class Account(guid: Int, name: String, pseudo: String,
     init {
         this.lastIP = lastIp
         this.lastConnectionDate = lastConnectionDate
-        this.hdvsItems = World.world.getMyItems(guid).toMutableMap()
+        this.hdvsItems = World.uncheckedCast(World.world.getMyItems(guid))
 
         if (heureVote.equals("", ignoreCase = true)) this.heureVote = 0
         else this.heureVote = heureVote.toLong()

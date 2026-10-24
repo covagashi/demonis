@@ -16,7 +16,7 @@ object HdvHistoryProtocol {
     @JvmStatic
     fun receive(player: Player?, packet: String?) {
         if (player == null || packet == null || packet.length > 60) return
-        val a = packet.javaSplit("|")
+        val a = packet.split("|") // Java split(regex, -1): keeps trailing empty fields
         if (a.size != 3 || a[0] != "YHV" || !a[1].matches(Regex("[0-9]{1,12}")) || !a[2].matches(Regex("[0-9]{1,5}"))) return
         val page = Integer.parseInt(a[2])
         if (page > 10000) return
@@ -51,8 +51,3 @@ object HdvHistoryProtocol {
         return out.toString()
     }
 }
-
-/** Java String.split parity: drops trailing empty segments (incl. "" -> [""], "," -> []). */
-private fun String.javaSplit(delim: String): kotlin.collections.List<String> =
-    split(delim).let { if (it.size == 1) it else it.dropLastWhile(String::isEmpty) }
-
