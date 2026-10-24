@@ -1,26 +1,31 @@
 /**
- * Mercadillo (HDV) de la sesión activa (sprint 25, T6). Se abre solo al recibir `ECK11` (compra) o
- * `ECK10` (venta) y se cierra con `EV` (o con la «x», que envía `leaveExchange`). `@dc/ui` es
+ * Mercadillo (HDV) de la sesión activa (sprint 25, T6 y T7). Se abre solo al recibir `ECK11` (compra)
+ * o `ECK10` (venta) y se cierra con `EV` (o con la «x», que envía `leaveExchange`). `@dc/ui` es
  * presentacional: aquí se lee el estado, las intenciones salen por `session.do` y los iconos por
  * el resolutor del sprint 21.
  *
- * Ganchos de T7: `onSellMode` y `onStats` son de momento funciones vacías (los botones se ven
- * activos, como en la maqueta); T7 conecta aquí el cambio a `ECK10` y el diálogo de estadísticas,
- * y pasa su panel de venta en `sellContent`.
+ * T7: «Modo venta» y «Modo compra» mandan `hdvSwitchMode` (`ER10`/`ER11`; el servidor contesta `EV` y
+ * el `ECK` del otro modo). «Estadísticas» (`MarketStats`) y «Mis ventas» (`SalesHistory`) son
+ * ventanas aparte, como en la maqueta; sobreviven al cambio de modo y se cierran cuando el
+ * mercadillo se cierra de verdad.
  */
 
 import type { LangData, SessionState } from "@dc/game-core";
-import { HdvWindow, useActiveSession, useActiveSessionDo } from "@dc/ui";
-import type { ReactElement } from "react";
+import {
+  HdvWindow,
+  MarketStats,
+  SalesHistory,
+  useActiveSession,
+  useActiveSessionDo,
+} from "@dc/ui";
+import { type ReactElement, useEffect, useRef, useState } from "react";
 
 import { useItemIconResolver } from "./itemIcons";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
-/** Tipos de intercambio del mercadillo: 10 venta, 11 compra (`GameClient.java:5576, 5647`). */
+/** Tipos de intercambio del mercadillo: 10 venta, 11 compra (`GameClient.java:5627, 5694`). */
 const HDV_EXCHANGE_TYPES: readonly number[] = [10, 11];
-
-const noop = (): void => {};
 
 export function HdvHost({
   lang,
@@ -35,27 +40,70 @@ export function HdvHost({
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
+  const [statsFor, setStatsFor] = useState<number | null>(null);
+  const [history, setHistory] = useState(false);
+  const switching = useRef(false);
   const exchange = state?.exchange;
-  if (
-    state === null ||
-    exchange == null ||
-    !HDV_EXCHANGE_TYPES.includes(exchange.type) ||
-    exchange.phase !== "open" ||
-    exchange.hdv === undefined
-  ) {
-    return null;
-  }
+  const open =
+    state !== null &&
+    exchange != null &&
+    HDV_EXCHANGE_TYPES.includes(exchange.type) &&
+    exchange.phase === "open" &&
+    exchange.hdv !== undefined;
+
+  // Entre el `EV` y el `ECK` del cambio de modo no hay mercadillo: las ventanas aparte siguen.
+  useEffect(() => {
+    if (open) {
+      switching.current = false;
+    } else if (!switching.current) {
+      setStatsFor(null);
+      setHistory(false);
+    }
+  }, [open]);
+
+  if (state === null) return null;
+  const switchMode = (mode: "buy" | "sell"): void => {
+    const result = send({ type: "hdvSwitchMode", mode });
+    if (result.ok) switching.current = true;
+  };
+
   return (
-    <HdvWindow
-      key={state.sessionId}
-      state={state}
-      lang={lang}
-      now={now}
-      iconFor={iconFor}
-      onIntent={send}
-      onClose={() => void send({ type: "leaveExchange" })}
-      onSellMode={noop}
-      onStats={noop}
-    />
+    <>
+      {open && (
+        <HdvWindow
+          key={state.sessionId}
+          state={state}
+          lang={lang}
+          now={now}
+          iconFor={iconFor}
+          onIntent={send}
+          onClose={() => void send({ type: "leaveExchange" })}
+          onSellMode={() => switchMode("sell")}
+          onBuyMode={() => switchMode("buy")}
+          onStats={setStatsFor}
+          onHistory={() => setHistory(true)}
+        />
+      )}
+      {history && (
+        <SalesHistory
+          state={state}
+          lang={lang}
+          onIntent={send}
+          iconFor={iconFor}
+          onClose={() => setHistory(false)}
+        />
+      )}
+      {statsFor !== null && (
+        <MarketStats
+          key={statsFor}
+          state={state}
+          lang={lang}
+          templateId={statsFor}
+          onIntent={send}
+          iconFor={iconFor}
+          onClose={() => setStatsFor(null)}
+        />
+      )}
+    </>
   );
 }

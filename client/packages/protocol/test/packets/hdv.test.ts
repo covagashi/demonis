@@ -408,6 +408,8 @@ describe("hdv Demonis packets", () => {
 
 describe("hdv emitters", () => {
   it("emits the native HDV requests with lot sizes", () => {
+    expect(out.hdv.open("buy")).toBe("ER11");
+    expect(out.hdv.open("sell")).toBe("ER10");
     expect(out.hdv.types(34)).toBe("EHT34");
     expect(out.hdv.lines(289)).toBe("EHl289");
     expect(out.hdv.price(289)).toBe("EHP289");

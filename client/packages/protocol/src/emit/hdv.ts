@@ -14,6 +14,11 @@ export type HdvDays = 1 | 7 | 30;
 export type HdvSource = 0 | 1 | 2;
 
 export interface HdvOut {
+  /**
+   * `ER11` (compra) o `ER10` (venta): abre el mercadillo. Con el otro modo abierto el servidor
+   * cierra ese intercambio (`EV`) y abre este (`game/GameClient.java:5627-5630, 5694-5699`).
+   */
+  open(mode: "buy" | "sell"): string;
   /** `EHT<tipo>`: modelos de una categoría (`game/GameClient.java:3658-3695`). */
   types(type: number): string;
   /** `EHl<id>`: líneas de un modelo (`game/GameClient.java:3626-3650`). */
@@ -94,6 +99,12 @@ function bounded(line: string, max: number, what: string): string {
 }
 
 export const hdv: HdvOut = Object.freeze({
+  open: (mode: "buy" | "sell") => {
+    if (mode !== "buy" && mode !== "sell") {
+      throw new RangeError(`modo de mercadillo invalido: ${String(mode)}`);
+    }
+    return mode === "buy" ? "ER11" : "ER10";
+  },
   types: (type: number) => `EHT${ranged(type, 0, MAX_NUMBER_9, "EHT.type")}`,
   lines: (templateId: number) =>
     `EHl${ranged(templateId, 0, MAX_NUMBER_9, "EHl.template")}`,

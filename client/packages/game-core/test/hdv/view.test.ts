@@ -8,10 +8,12 @@ import { handleIntent } from "../../src/intents/index";
 import type { Intent } from "../../src/intents/types";
 import { reduce } from "../../src/reduce";
 import {
+  hdvMarketSeries,
   hdvTaxPreview,
   isHdvBuyPending,
   selectHdvBuyView,
   selectHdvHistory,
+  selectHdvSellable,
   selectHdvSellView,
   selectHdvStats,
 } from "../../src/selectors/hdv";
@@ -248,5 +250,178 @@ describe("Demonis read views", () => {
       data: { page: 0 },
     });
     expect(selectHdvStats(s).sales.status).toBe("idle");
+  });
+});
+
+describe("selectHdvSellable (T7)", () => {
+  it("lists unequipped bag items of the HDV types with the lots their quantity allows", () => {
+    let s = feed(reduce, worldState(), [
+      "ECK10|1,10,100;9;1.0;2000;40;-1;1500",
+    ]);
+    const item = (
+      guid: number,
+      templateId: number,
+      quantity: number,
+      position = -1,
+    ) => ({
+      guid,
+      templateId,
+      quantity,
+      position,
+      effects: [],
+      rarity: { raw: 100, tier: 0 as const },
+      raw: "",
+    });
+    s = {
+      ...s,
+      inventory: {
+        ...s.inventory,
+        items: new Map([
+          [1, item(1, 8448, 1)],
+          [2, item(2, 768, 150)],
+          [3, item(3, 2475, 1, 2)], // equipado
+          [4, item(4, 99999, 5)], // el lang no lo conoce
+          [5, item(5, 768, 12)],
+        ]),
+      },
+    };
+    const rows = selectHdvSellable(s, INDEX);
+    expect(rows.map((r) => [r.guid, r.name, r.quantity, r.lots])).toEqual(
+      [
+        [5, "Anillo Débil", 12, [1, 10]],
+        [2, "Anillo Débil", 150, [1, 10, 100]],
+        [1, "Anillo Fuerte", 1, [1]],
+      ].sort(
+        (a, b) =>
+          String(a[1]).localeCompare(String(b[1]), "es") ||
+          Number(a[0]) - Number(b[0]),
+      ),
+    );
+    // Otro tipo de HDV: nada.
+    const other = feed(reduce, worldState(), [
+      "ECK10|1,10,100;1;1.0;2000;40;-1;1500",
+    ]);
+    expect(
+      selectHdvSellable(
+        { ...other, inventory: s.inventory },
+        buildModelIndex(LANG, [1]),
+      ),
+    ).toEqual([]);
+    expect(selectHdvSellable(opened(), INDEX)).toEqual([]);
+  });
+});
+
+describe("hdvMarketSeries (T7)", () => {
+  const HOUR = 3_600_000;
+  const DAY = 86_400_000;
+  it("fills hourly buckets for one day and computes the unit price", () => {
+    // `YHM|6|38|M|ok|…` de `golden/hdv/market.jsonl` (1 día, cubeta de 1 h).
+    const series = hdvMarketSeries(
+      {
+        since: 1792735689989,
+        until: 1792822089989,
+        buckets: [
+          { start: 1792821600000, units: 1, kamas: 5, last: 1792822077564 },
+        ],
+      },
+      1,
+    );
+    expect(series.bucketMs).toBe(HOUR);
+    expect(series.slots).toHaveLength(25);
+    expect(series.slots[0]?.start).toBe(
+      Math.floor(1792735689989 / HOUR) * HOUR,
+    );
+    expect(series.slots.at(-1)).toEqual({
+      start: 1792821600000,
+      units: 1,
+      kamas: 5,
+      average: 5,
+    });
+    expect(series.slots.filter((x) => x.units > 0)).toHaveLength(1);
+    expect([series.units, series.kamas, series.min, series.max]).toEqual([
+      1, 5, 5, 5,
+    ]);
+  });
+
+  it("uses daily buckets for 7 and 30 days and reports min and max", () => {
+    const until = 1792800000000 + 5 * HOUR;
+    const series = hdvMarketSeries(
+      {
+        since: until - 7 * DAY,
+        until,
+        buckets: [
+          { start: 1792800000000 - 2 * DAY, units: 4, kamas: 1000, last: 0 },
+          { start: 1792800000000, units: 3, kamas: 1200, last: 0 },
+        ],
+      },
+      7,
+    );
+    expect(series.bucketMs).toBe(DAY);
+    expect(series.slots).toHaveLength(8);
+    expect(series.slots.map((x) => x.average)).toEqual([
+      null,
+      null,
+      null,
+      null,
+      null,
+      250,
+      null,
+      400,
+    ]);
+    expect([series.units, series.kamas, series.min, series.max]).toEqual([
+      7, 2200, 250, 400,
+    ]);
+    const empty = hdvMarketSeries(
+      { since: until - 30 * DAY, until, buckets: [] },
+      30,
+    );
+    expect(empty.slots).toHaveLength(31);
+    expect([empty.units, empty.min, empty.max]).toEqual([0, null, null]);
+  });
+});
+
+describe("hdvSwitchMode (T7)", () => {
+  it("sends ER10 from buy mode and ER11 from sell mode, and refuses the open mode", () => {
+    const buy = feed(reduce, worldState(), [
+      "ECK11|1,10,100;9;1.0;2000;40;-1;1500",
+    ]);
+    const toSell = handleIntent(
+      buy,
+      { type: "hdvSwitchMode", mode: "sell" },
+      0,
+      LANG,
+    );
+    expect(toSell.result).toEqual({ ok: true });
+    expect(toSell.effects).toEqual([{ type: "send", line: "ER10" }]);
+    expect(
+      handleIntent(buy, { type: "hdvSwitchMode", mode: "buy" }, 0, LANG).result,
+    ).toEqual({ ok: false, reason: "invalid" });
+    const sell = feed(reduce, worldState(), [
+      "ECK10|1,10,100;9;1.0;2000;40;-1;1500",
+    ]);
+    expect(
+      handleIntent(sell, { type: "hdvSwitchMode", mode: "buy" }, 0, LANG)
+        .effects,
+    ).toEqual([{ type: "send", line: "ER11" }]);
+    expect(
+      handleIntent(
+        worldState(),
+        { type: "hdvSwitchMode", mode: "buy" },
+        0,
+        LANG,
+      ).result.ok,
+    ).toBe(false);
+  });
+
+  it("EV and ECK10 replace the buy exchange with the sell one", () => {
+    let s = feed(reduce, worldState(), [
+      "ECK11|1,10,100;9;1.0;2000;40;-1;1500",
+    ]);
+    s = feed(reduce, s, ["EV", "ECK10|1,10,100;9;1.0;2000;40;-1;1500", "EL"]);
+    expect(s.exchange?.type).toBe(10);
+    expect(selectHdvSellView(s, INDEX)).toMatchObject({
+      mode: "sell",
+      source: "server",
+    });
   });
 });

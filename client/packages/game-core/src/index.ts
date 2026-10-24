@@ -347,6 +347,7 @@ export type {
   HdvSearchIntent,
   HdvSelectIntent,
   HdvSellIntent,
+  HdvSwitchModeIntent,
   HdvWithdrawIntent,
   HouseIntent,
   InviteToGuildIntent,
@@ -595,16 +596,21 @@ export {
   type HdvBuyView,
   type HdvItemSetView,
   type HdvLotGroup,
+  type HdvMarketSlot,
   type HdvModelRow,
   type HdvOfferRow,
   type HdvReadView,
   type HdvSelectedView,
+  type HdvSellableItem,
   type HdvSellRow,
   type HdvSellView,
+  hdvMarketSeries,
   hdvTaxPreview,
   isHdvBuyPending,
   selectHdvBuyView,
   selectHdvHistory,
+  selectHdvMarketQuery,
+  selectHdvSellable,
   selectHdvSellView,
   selectHdvStats,
 } from "./selectors/hdv";
@@ -764,6 +770,11 @@ export {
   type PendingFightState,
   type SpellCastState,
 } from "./state/fight";
+export {
+  HDV_HISTORY_WINDOW_MS,
+  HDV_MARKET_WINDOW_MS,
+  type HdvMarketQuery,
+} from "./state/hdv";
 export {
   type CodePadState,
   HOUSE_SKILLS,

@@ -95,6 +95,7 @@ import {
   hdvSearchIntent,
   hdvSelectIntent,
   hdvSellIntent,
+  hdvSwitchModeIntent,
   hdvWithdrawIntent,
 } from "./hdv";
 import {
@@ -230,6 +231,7 @@ export type {
   HdvSearchIntent,
   HdvSelectIntent,
   HdvSellIntent,
+  HdvSwitchModeIntent,
   HdvWithdrawIntent,
   HeroesEnableIntent,
   HeroQuestReplayIntent,
@@ -351,6 +353,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   hdvBuy: true,
   hdvSearch: true,
   hdvSell: true,
+  hdvSwitchMode: true,
   hdvWithdraw: true,
   hdvHistoryPage: true,
   hdvSalesQuery: true,
@@ -562,6 +565,8 @@ export function handleIntent(
       return hdvSearchIntent(state, intent, now, lang);
     case "hdvSell":
       return hdvSellIntent(state, intent, now);
+    case "hdvSwitchMode":
+      return hdvSwitchModeIntent(state, intent, now);
     case "hdvWithdraw":
       return hdvWithdrawIntent(state, intent, now);
     case "hdvHistoryPage":
