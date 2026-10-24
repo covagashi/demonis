@@ -37,6 +37,7 @@ import type {
 import type { FmState } from "./fm";
 import type { DemonisHdvState, HdvState } from "./hdv";
 import type { HeroTeamState } from "./heroTeam";
+import type { QuickSet, QuickSetPending } from "./quickSets";
 import type { WorldSystemsState } from "./world";
 
 export type Phase =
@@ -251,6 +252,12 @@ export interface InventoryState {
   tool: number | null;
   /** Último error de objetos: `equip:<código>` (`OAE`) o `delete` (`OdE`); se borra con un `OM`. */
   lastError: string | null;
+  /** Equipamientos rápidos por hueco 0 a 9 (`xC`, `Os`; sprint 28 T3, `state/quickSets.ts`). */
+  quickSets: ReadonlyMap<number, QuickSet>;
+  /** Último `cs` de rechazo de conjuntos (para la franja de error del Inventario), o `null`. */
+  quickSetError: string | null;
+  /** Acción de conjunto sin respuesta por hueco; la UI la da por caducada a los 3 s. */
+  quickSetPending: ReadonlyMap<number, QuickSetPending>;
 }
 /** Hechizo de `SL`. */
 export interface SpellEntry {

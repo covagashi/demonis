@@ -187,6 +187,14 @@ import {
   refusePartyIntent,
 } from "./party";
 import {
+  quickSetCreateIntent,
+  quickSetDeleteIntent,
+  quickSetEquipIntent,
+  quickSetRenameIntent,
+  quickSetSaveIntent,
+  setQuickSetShortcutIntent,
+} from "./quickSets";
+import {
   moveItemShortcutIntent,
   moveSpellShortcutIntent,
   removeItemShortcutIntent,
@@ -296,6 +304,12 @@ export type {
   OpenNpcShopIntent,
   PartyInviteIntent,
   PassTurnIntent,
+  QuickSetCreateIntent,
+  QuickSetDeleteIntent,
+  QuickSetEquipIntent,
+  QuickSetIntent,
+  QuickSetRenameIntent,
+  QuickSetSaveIntent,
   ReadChatTabIntent,
   RefreshEnemiesIntent,
   RefreshFriendsIntent,
@@ -325,6 +339,7 @@ export type {
   SetJobOptionsIntent,
   SetMemberProfileIntent,
   SetMountXpShareIntent,
+  SetQuickSetShortcutIntent,
   ShowTriggersIntent,
   StopRepeatIntent,
   StoreItemIntent,
@@ -366,6 +381,12 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   buyPark: true,
   sellPark: true,
   closeParkDialog: true,
+  quickSetCreate: true,
+  quickSetRename: true,
+  quickSetSave: true,
+  quickSetEquip: true,
+  quickSetDelete: true,
+  setQuickSetShortcut: true,
   addIngredient: true,
   removeIngredient: true,
   craft: true,
@@ -697,6 +718,18 @@ export function handleIntent(
       return sellParkIntent(state, intent, now);
     case "closeParkDialog":
       return closeParkDialogIntent(state, intent, now);
+    case "quickSetCreate":
+      return quickSetCreateIntent(state, intent, now);
+    case "quickSetRename":
+      return quickSetRenameIntent(state, intent, now);
+    case "quickSetSave":
+      return quickSetSaveIntent(state, intent, now);
+    case "quickSetEquip":
+      return quickSetEquipIntent(state, intent, now);
+    case "quickSetDelete":
+      return quickSetDeleteIntent(state, intent, now);
+    case "setQuickSetShortcut":
+      return setQuickSetShortcutIntent(state, intent, now);
     case "submitCode":
       return submitCodeIntent(state, intent, now);
     case "closeCode":

@@ -339,9 +339,13 @@ export type {
   ItemMovePacket,
   ItemPacket,
   ItemQuantityPacket,
+  ItemQuickSetPacket,
+  ItemQuickSetsLegacyPacket,
   ItemRemovePacket,
   ItemSetBonusPacket,
   ItemToolPacket,
+  LegacyQuickSet,
+  QuickSetItemRef,
 } from "./packets/item";
 export {
   type InfoObjectSignPacket,

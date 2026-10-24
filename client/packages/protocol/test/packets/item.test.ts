@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { DEFAULT_PARSE_CONTEXT } from "../../src/context";
+import { out } from "../../src/emit/index";
 import { parseItemList, parseItemString } from "../../src/items/itemString";
 import { parseServer, type ServerPacket } from "../../src/registry";
 
@@ -90,5 +91,89 @@ describe("item string", () => {
       active: false,
     });
     expect(parse("OSx").kind).not.toBe("item.setBonus");
+  });
+});
+
+describe("quick sets (sprint 28 T3)", () => {
+  it("parses xC create with icon first and name second", () => {
+    expect(parse("xC0|1|Prueba")).toEqual({
+      kind: "item.quickSet",
+      index: 0,
+      icon: 1,
+      name: "Prueba",
+      removed: false,
+    });
+    expect(parse("xC9|30|Con espacios")).toMatchObject({
+      index: 9,
+      icon: 30,
+      name: "Con espacios",
+    });
+  });
+
+  it("parses xC delete as removal", () => {
+    expect(parse("xC0|0|")).toEqual({
+      kind: "item.quickSet",
+      index: 0,
+      icon: 0,
+      name: "",
+      removed: true,
+    });
+    expect(parse("xC3|0|")).toMatchObject({ index: 3, removed: true });
+  });
+
+  it("rejects malformed xC", () => {
+    for (const line of [
+      "xC",
+      "xC0",
+      "xC0|1",
+      "xCa|1|Nombre",
+      "xC10|1|Nombre",
+      "xC0|-1|Nombre",
+    ]) {
+      expect(parse(line).kind).toBe("malformed");
+    }
+  });
+
+  it("parses legacy Os blocks with decimal guids", () => {
+    expect(parse("Os1|Otro|3|602718,2;0,17*")).toEqual({
+      kind: "item.quickSetsLegacy",
+      sets: [
+        {
+          index: 1,
+          name: "Otro",
+          icon: 3,
+          items: [{ guid: 602718, position: 2 }],
+        },
+      ],
+    });
+  });
+
+  it("drops the soul stone entry with guid 0 and accepts an empty set", () => {
+    expect(parse("Os1|Otro|3|0,17*")).toMatchObject({
+      sets: [{ index: 1, name: "Otro", icon: 3, items: [] }],
+    });
+  });
+
+  it("parses several Os blocks and ignores the empty tail", () => {
+    const packet = parse("Os0|Uno|1|10,0;11,1*2|Tres|5|0,17*");
+    if (packet.kind !== "item.quickSetsLegacy") throw new Error("kind");
+    expect(packet.sets.map((s) => [s.index, s.name, s.items.length])).toEqual([
+      [0, "Uno", 2],
+      [2, "Tres", 0],
+    ]);
+  });
+
+  it("rejects malformed Os and keeps OS+ untouched", () => {
+    expect(parse("Os1|Otro|3|abc,2*").kind).toBe("malformed");
+    expect(parse("Os1|Otro*").kind).toBe("malformed");
+    expect(parse("OS-6").kind).toBe("item.setBonus");
+  });
+
+  it("emits the x commands", () => {
+    expect(out.item.quickSetEdit(0, 1, "Prueba")).toBe("xE0|1|Prueba");
+    expect(out.item.quickSetSave(9)).toBe("xS9");
+    expect(out.item.quickSetLoad(0)).toBe("xL0");
+    expect(out.item.quickSetDelete(2)).toBe("xD2");
+    expect(() => out.item.quickSetSave(1.5)).toThrow(RangeError);
   });
 });
