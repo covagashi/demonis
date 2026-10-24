@@ -28,6 +28,7 @@ import type { ChatLine } from "../chat/types";
 import type { CellData } from "../rules/mapdata";
 import type { LinkStatus, SessionId } from "../transport";
 import type { AchievementsState } from "./achievements";
+import type { DualClassState } from "./dualClass";
 import type {
   DuelState,
   FightResult,
@@ -37,6 +38,7 @@ import type {
 import type { FmState } from "./fm";
 import type { DemonisHdvState, HdvState } from "./hdv";
 import type { HeroTeamState } from "./heroTeam";
+import type { PrestigeState } from "./prestige";
 import type { WorldSystemsState } from "./world";
 
 export type Phase =
@@ -559,6 +561,10 @@ export interface DemonisState {
   readonly fm: FmState | null;
   /** Logros del personaje (`ZHA`, sprint 27 T3). */
   readonly achievements: AchievementsState;
+  /** Doble clase (`YDC`, sprint 28 T2); `null` hasta el primer `YDC`. */
+  readonly dualClass: DualClassState | null;
+  /** Prestigio (`ZPR`, sprint 28 T2); `null` hasta el primer `ZPR|S`. Lo lee el evento `prestige` de Héroes. */
+  readonly prestige: PrestigeState | null;
   readonly [flag: string]: unknown;
 }
 /**

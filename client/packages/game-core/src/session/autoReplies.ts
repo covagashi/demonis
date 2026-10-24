@@ -16,6 +16,17 @@ export type Effect =
   | { type: "send"; line: string }
   /** Comando de chat `.xxx` para la cola de la sesión (sprint 27, T2); `key` deduplica. */
   | { type: "command"; text: string; key?: string }
+  /**
+   * Línea con separación mínima por clave (sprint 28 T2, `YPR|*`): el runtime la manda ya o la
+   * programa con el `Clock` (`session/spacedSend.ts`); `weak` no sustituye a una pendiente.
+   */
+  | {
+      type: "sendSpaced";
+      key: string;
+      line: string;
+      gapMs: number;
+      weak?: boolean;
+    }
   /** El runtime pone cuenta y contraseña (nunca están en el estado). */
   | { type: "sendCredentials"; key: string }
   /** El runtime usa `opts.loginEndpoint`. */

@@ -44,6 +44,11 @@ import {
 } from "./craft";
 import { answerIntent, leaveDialogIntent, talkToIntent } from "./dialog";
 import {
+  dualClassChooseIntent,
+  dualClassQueryIntent,
+  dualClassRemoveIntent,
+} from "./dualClass";
+import {
   acceptTradeIntent,
   buyIntent,
   leaveExchangeIntent,
@@ -186,6 +191,7 @@ import {
   partyInviteIntent,
   refusePartyIntent,
 } from "./party";
+import { prestigeOpenIntent, prestigeRefreshIntent } from "./prestige";
 import {
   moveItemShortcutIntent,
   moveSpellShortcutIntent,
@@ -458,6 +464,11 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   setJobOptions: true,
   say: true,
   runCommand: true,
+  dualClassQuery: true,
+  dualClassChoose: true,
+  dualClassRemove: true,
+  prestigeOpen: true,
+  prestigeRefresh: true,
   achievementsOpen: true,
   achievementsList: true,
   achievementDetail: true,
@@ -729,6 +740,16 @@ export function handleIntent(
       return setFriendNotifyIntent(state, intent, now);
     case "runCommand":
       return runCommandIntent(state, intent, now);
+    case "dualClassQuery":
+      return dualClassQueryIntent(state, intent, now);
+    case "dualClassChoose":
+      return dualClassChooseIntent(state, intent, now);
+    case "dualClassRemove":
+      return dualClassRemoveIntent(state, intent, now);
+    case "prestigeOpen":
+      return prestigeOpenIntent(state, intent, now);
+    case "prestigeRefresh":
+      return prestigeRefreshIntent(state, intent, now);
     case "achievementsOpen":
       return achievementsOpenIntent(state, intent, now);
     case "achievementsList":

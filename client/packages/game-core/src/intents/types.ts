@@ -341,6 +341,36 @@ export type AchievementIntent =
   | AchievementClaimIntent
   | AchievementClaimAllIntent
   | AchievementPinnedRefreshIntent;
+/**
+ * Intenciones de doble clase y Prestigio (sprint 28 T2; `intents/dualClass.ts` y
+ * `intents/prestige.ts`). Rechazos: `phase` (no hay personaje en el mundo), `fight`, `unavailable`
+ * (sin `YDC` todavía), `busy` (petición de doble clase pendiente) e `invalid` (clase no
+ * permitida, ya hay secundaria o no hay secundaria que quitar).
+ */
+export interface DualClassQueryIntent {
+  type: "dualClassQuery";
+}
+export interface DualClassChooseIntent {
+  type: "dualClassChoose";
+  /** Debe estar en `dualClass.allowed`. */
+  classId: number;
+}
+export interface DualClassRemoveIntent {
+  type: "dualClassRemove";
+}
+/** `YPR|OPEN`: estado y catálogo. Mínimo 350 ms entre peticiones `YPR`. */
+export interface PrestigeOpenIntent {
+  type: "prestigeOpen";
+}
+/** `YPR|STATE`: solo estado; no pisa un `prestigeOpen` pendiente. */
+export interface PrestigeRefreshIntent {
+  type: "prestigeRefresh";
+}
+export type DualClassIntent =
+  | DualClassQueryIntent
+  | DualClassChooseIntent
+  | DualClassRemoveIntent;
+export type PrestigeIntent = PrestigeOpenIntent | PrestigeRefreshIntent;
 /** Activa o desactiva canales (`cC`); `letter` puede traer varias letras, un paquete por letra. */
 export interface SetChannelIntent {
   type: "setChannel";
@@ -783,6 +813,8 @@ export type GuildIntent =
   | CloseGuildCreateIntent;
 
 export type Intent =
+  | DualClassIntent
+  | PrestigeIntent
   | AchievementIntent
   | FmIntent
   | MountIntent

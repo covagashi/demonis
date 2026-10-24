@@ -150,6 +150,14 @@ export type {
   SpellLaunchedCooldownPacket,
   SpellOptionPacket,
 } from "./packets/control";
+export type { DualClassPacket } from "./packets/demonis/dualClass";
+export type {
+  PrestigeBonus,
+  PrestigeCatalogPacket,
+  PrestigePacket,
+  PrestigeStatePacket,
+  PrestigeTier,
+} from "./packets/demonis/prestige";
 export type {
   DialogCreatePacket,
   DialogLeavePacket,

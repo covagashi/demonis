@@ -49,6 +49,14 @@ import { BASIC_ENTRIES, type BasicPacket } from "./packets/basic";
 import { CHAR_ENTRIES, type CharPacket } from "./packets/char";
 import { CHAT_ENTRIES, type ChatPacket } from "./packets/chat";
 import { CONTROL_ENTRIES, type ControlPacket } from "./packets/control";
+import {
+  DUAL_CLASS_ENTRIES,
+  type DualClassPacket,
+} from "./packets/demonis/dualClass";
+import {
+  PRESTIGE_ENTRIES,
+  type PrestigePacket,
+} from "./packets/demonis/prestige";
 import { DIALOG_ENTRIES, type DialogPacket } from "./packets/dialog";
 import { EXCHANGE_ENTRIES, type ExchangePacket } from "./packets/exchange";
 import { FIGHT_ENTRIES, type FightPacket } from "./packets/fight";
@@ -115,6 +123,8 @@ export type ServerPacket =
   | HdvPacket
   | FmPacket
   | AchievementPacket
+  | DualClassPacket
+  | PrestigePacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -174,6 +184,8 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...HDV_ENTRIES,
   ...FM_ENTRIES,
   ...ACHIEVEMENT_ENTRIES,
+  ...DUAL_CLASS_ENTRIES,
+  ...PRESTIGE_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

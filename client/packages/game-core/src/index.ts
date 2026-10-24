@@ -539,6 +539,10 @@ export {
   MOUNT_XP_SHARE_MAX,
   PARK_PRICE_MAX,
 } from "./intents/mount";
+export {
+  PRESTIGE_REQUEST_GAP_MS,
+  PRESTIGE_REQUEST_KEY,
+} from "./intents/prestige";
 export type {
   AchievementClaimAllIntent,
   AchievementClaimIntent,
@@ -548,6 +552,10 @@ export type {
   AchievementRewardsIntent,
   AchievementsListIntent,
   AchievementsOpenIntent,
+  DualClassChooseIntent,
+  DualClassIntent,
+  DualClassQueryIntent,
+  DualClassRemoveIntent,
   FmAttemptIntent,
   FmClearHistoryIntent,
   FmCloseIntent,
@@ -564,6 +572,9 @@ export type {
   FmTimeoutIntent,
   FmToModernIntent,
   FmToNativeIntent,
+  PrestigeIntent,
+  PrestigeOpenIntent,
+  PrestigeRefreshIntent,
   RunCommandIntent,
 } from "./intents/types";
 export {
@@ -752,6 +763,7 @@ export {
   type MinimapCell,
   type MinimapMarker,
   type MinimapMarkerKind,
+  PRESTIGE_LEVEL,
   QUICK_BAR_PAGE_SIZE,
   type QuickBarContent,
   type QuickBarSlot,
@@ -763,7 +775,9 @@ export {
   selectMapInfo,
   selectMinimap,
   selectQuickBar,
+  selectXpBar,
   selectXpProgress,
+  type XpBar,
 } from "./selectors/hud";
 export {
   type BagFilter,
@@ -855,6 +869,11 @@ export {
 } from "./session/createSession";
 export { reduceLink } from "./session/link";
 export {
+  type SpacedRequest,
+  SpacedSender,
+  type SpacedSenderDeps,
+} from "./session/spacedSend";
+export {
   type PlayerAction,
   type PlayerActionId,
   type PlayerTarget,
@@ -894,6 +913,7 @@ export type {
   CraftState,
   HarvestState,
 } from "./state/craft";
+export { type DualClassState, reduceDualClass } from "./state/dualClass";
 export {
   type DuelState,
   FIGHT_CAST_CLOSE_MS,
@@ -969,6 +989,12 @@ export {
   type ParkInfo,
   type ParkState,
 } from "./state/mount";
+export {
+  type PrestigeBonus,
+  type PrestigeState,
+  type PrestigeTier,
+  reducePrestige,
+} from "./state/prestige";
 export { selectCanMoveAllDirections, selectMapGrid } from "./state/selectors";
 export type {
   AccountState,

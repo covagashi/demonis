@@ -101,6 +101,8 @@ export function createInitialState(sessionId: SessionId): SessionState {
       hdv: createDemonisHdvState(),
       fm: null,
       achievements: createAchievementsState(),
+      dualClass: null,
+      prestige: null,
     },
     world: createWorldSystemsState(),
     pending: {

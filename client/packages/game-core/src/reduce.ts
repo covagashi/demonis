@@ -133,8 +133,10 @@ import {
 } from "./reducers/zaap";
 import { reduceAchievements } from "./state/achievements";
 import { reduceCraftAndHarvest } from "./state/craft";
+import { reduceDualClass } from "./state/dualClass";
 import { reduceFm } from "./state/fm";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
+import { reducePrestige } from "./state/prestige";
 import type { SessionState } from "./state/types";
 
 function reducePacket(
@@ -453,11 +455,17 @@ export function reduce(
 ): SessionState {
   // El taller moderno va antes que el nativo: este último consulta su `phase` (sprint 26 T4).
   return reduceCraftAndHarvest(
-    reduceAchievements(
-      reduceFm(
-        reducePacket(clearFinishedExchange(state), packet, now),
+    reducePrestige(
+      reduceDualClass(
+        reduceAchievements(
+          reduceFm(
+            reducePacket(clearFinishedExchange(state), packet, now),
+            packet,
+            now,
+          ),
+          packet,
+        ),
         packet,
-        now,
       ),
       packet,
     ),

@@ -22,8 +22,18 @@ export interface BannerProps {
   hp: { current: number; max: number } | null;
   /** `selectApMp(state)`. */
   apMp: { ap: number; mp: number } | null;
-  /** Experiencia del bloque 0 de `As` (para el tooltip) y `selectXpProgress` en [0, 1]. */
-  xp: { current: number; max: number; progress: number } | null;
+  /**
+   * Experiencia del bloque 0 de `As` (para el tooltip) y `progress` de `selectXpBar` en [0, 1].
+   * `mode` y `rank` (sprint 28) dicen si la barra es la de nivel o la de Prestigio; ausentes =
+   * nivel. El color dorado y el tooltip del modo Prestigio los hace el sprint 28 T7.
+   */
+  xp: {
+    current: number;
+    max: number;
+    progress: number;
+    mode?: "level" | "prestige";
+    rank?: number | null;
+  } | null;
   fighting: boolean;
   /**
    * Sprint 18 (T5): PM que costaría el camino bajo el ratón en pelea; se pinta en naranja junto a

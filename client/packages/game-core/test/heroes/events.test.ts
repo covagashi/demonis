@@ -9,10 +9,13 @@ import { createFakeClock } from "../../src/clock";
 import { selectHeroCard } from "../../src/heroes/card";
 import { deriveHeroEvents } from "../../src/heroes/events";
 import type { HeroEvent } from "../../src/heroes/types";
+import { reduce } from "../../src/reduce";
 import { createSession } from "../../src/session/createSession";
 import { createInitialState, EMPTY_STATS_SHEET } from "../../src/state/initial";
+import type { PrestigeState } from "../../src/state/prestige";
 import type { SessionState } from "../../src/state/types";
 import { createReplayTransport } from "../../src/transport/replay";
+import { packet } from "../helpers";
 import { HUD_LANG } from "../selectors/hudLang";
 
 const raw = import.meta.glob(
@@ -36,6 +39,30 @@ const CHARACTER = {
   itemsWire: [],
   restrictions: 0,
 };
+
+const ZERO = {
+  vitality: 0,
+  attributes: 0,
+  damage: 0,
+  percentDamage: 0,
+  resistancePercent: 0,
+  range: 0,
+};
+
+function prestigeAt(rank: number): PrestigeState {
+  return {
+    rank,
+    max: 10,
+    xp: 0,
+    needed: 1,
+    remaining: 1,
+    percent: 0,
+    enabled: true,
+    bonus: ZERO,
+    next: ZERO,
+    tiers: null,
+  };
+}
 
 function withState(patch: Partial<SessionState>): SessionState {
   return { ...createInitialState("h1"), ...patch };
@@ -116,14 +143,30 @@ describe("deriveHeroEvents", () => {
     });
   });
 
-  it("emits prestige only when demonis.prestige exists and changes", () => {
+  it("derives prestige hero event on rank change", () => {
     const base = withState({ phase: "world", character: CHARACTER });
     expect(deriveHeroEvents(base, { ...base }, counter())).toEqual([]);
-    const next = { ...base, demonis: { ...base.demonis, prestige: 3 } };
+    const next = {
+      ...base,
+      demonis: { ...base.demonis, prestige: prestigeAt(3) },
+    };
     expect(deriveHeroEvents(base, next, counter())).toEqual([
       { type: "prestige", sequence: 1, characterId: "38", prestige: 3 },
     ]);
     expect(deriveHeroEvents(next, { ...next }, counter())).toEqual([]);
+    // Un ZPR|S con el mismo rango (llega tras cada As) no emite; subir de rango, sí.
+    const zpr = (rank: number): string =>
+      `ZPR|S|38|Dcuno|200|${rank}|10|0|3703616000|3703616000|0|1|0,0,0,0,0,0|100,10,0,0,0,0`;
+    const first = reduce(base, packet(zpr(0)), 0);
+    expect(deriveHeroEvents(base, first, counter())).toEqual([
+      { type: "prestige", sequence: 1, characterId: "38", prestige: 0 },
+    ]);
+    const same = reduce(first, packet(zpr(0)), 1);
+    expect(deriveHeroEvents(first, same, counter())).toEqual([]);
+    const up = reduce(same, packet(zpr(1)), 2);
+    expect(deriveHeroEvents(same, up, counter())).toEqual([
+      { type: "prestige", sequence: 1, characterId: "38", prestige: 1 },
+    ]);
   });
 
   it("sequence strictly increases", () => {
@@ -133,7 +176,7 @@ describe("deriveHeroEvents", () => {
       phase: "world",
       character: CHARACTER,
       map: MAP(1),
-      demonis: { ...prev.demonis, prestige: 2 },
+      demonis: { ...prev.demonis, prestige: prestigeAt(2) },
     });
     const events = deriveHeroEvents(prev, next, seq);
     expect(events.map((e) => e.type)).toEqual([
@@ -256,13 +299,24 @@ describe("scenario ui-pregame", () => {
     expect(result.ok).toBe(true);
     await clock.runUntilIdle();
     session.dispose();
-    expect(events.map((e) => e.type)).toEqual(["character", "world"]);
+    // `ZPR|S` llega en la ráfaga de entrada, antes de `GDM`: el rango 0 también es un evento.
+    expect(events.map((e) => e.type)).toEqual([
+      "character",
+      "prestige",
+      "world",
+    ]);
     expect(events[0]).toMatchObject({
       characterId: "38",
       name: "Dcuno",
       classId: 8,
       level: 1,
     });
-    expect(events[1]).toEqual({ type: "world", sequence: 2, map: "10298" });
+    expect(events[1]).toEqual({
+      type: "prestige",
+      sequence: 2,
+      characterId: "38",
+      prestige: 0,
+    });
+    expect(events[2]).toEqual({ type: "world", sequence: 3, map: "10298" });
   });
 });

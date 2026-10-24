@@ -107,6 +107,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "requested": null,
       "rewards": null,
     },
+    "dualClass": null,
     "fm": null,
     "hdv": {
       "history": {
@@ -161,6 +162,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "questTickets": [],
       "replies": [],
     },
+    "prestige": null,
   },
   "dialog": null,
   "duel": null,
