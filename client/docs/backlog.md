@@ -500,3 +500,8 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - Mapa del mundo (T12): las tintas de zona se reparten por tamaño, no igual que la maqueta (que seguía el orden del fichero de lang); la aprobación visual del usuario queda pendiente.
 - `useObject` manda `GA500` justo detrás de `GA001`, antes de que el personaje llegue; con el personaje lejos, el servidor a veces ignora la skill (visto en el zaapi del e2e, que por eso se coloca junto al objeto). Valorar esperar al fin del camino.
 - Taller: un `EMO+` mandado justo al abrir (`ECK3`) a veces no tiene respuesta; el e2e espera 600 ms tras abrir.
+- HDV (sprint 25): HDV automático y su panel de administrador (`YHM` origen 1 sale en «Estadísticas», pero no hay pantalla para configurarlo).
+- HDV (sprint 25): tienda de Rachet & B(l)ank y vendedores de piedras (otras tiendas de PNJ con el mismo diseño moderno).
+- HDV (sprint 25): mercaderes y tienda de jugador (`ER4`, `ER6`).
+- HDV (sprint 25): «Precio medio» en el formulario del modo venta; todo `EH*` exige el modo compra, así que haría falta cambiar de modo o un `EHP` fuera de él.
+- HDV (sprint 25): elegir el lote al retirar una oferta; el servidor retira la primera oferta de la línea (`EMO-<idOferta>`).

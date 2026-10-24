@@ -23,7 +23,7 @@ import type { ReactElement } from "react";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { memoryStore, WindowManager } from "../../src/components/Window";
-import { HdvWindow } from "../../src/panels/hdv";
+import { type HdvSnapshot, HdvWindow } from "../../src/panels/hdv";
 
 type HdvState = NonNullable<ExchangeState["hdv"]>;
 
@@ -280,6 +280,73 @@ describe("HdvWindow", () => {
     expect(onIntent).not.toHaveBeenCalled();
   });
 
+  it("HdvWindow keeps filters after sell mode round trip", async () => {
+    let snap: HdvSnapshot | undefined;
+    const onSnapshot = (next: HdvSnapshot): void => {
+      snap = next;
+    };
+    const onIntent = vi.fn((_: Intent): IntentResult => ({ ok: true }));
+    const withSnap = (state: SessionState, initial?: HdvSnapshot) => (
+      <WindowManager store={memoryStore()}>
+        <HdvWindow
+          state={state}
+          lang={LANG}
+          now={() => 0}
+          onIntent={onIntent}
+          onClose={() => {}}
+          initial={initial}
+          onSnapshot={onSnapshot}
+        />
+      </WindowManager>
+    );
+    // Modo compra: el jugador busca, añade un criterio y tiene el modelo 2475 seleccionado.
+    const buy = render(withSnap(makeState(withOffers())));
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "anillo" },
+    });
+    fireEvent.change(
+      screen.getByRole("combobox", {
+        name: "Añadir un efecto a Características principales",
+      }),
+      { target: { value: "118" } },
+    );
+    await waitFor(() => {
+      expect(snap?.draft.text).toBe("anillo");
+      expect(snap?.draft.effects.map((e) => e.effectId)).toEqual([118]);
+    });
+    expect(snap).toMatchObject({ category: 9, model: 2475 });
+    // Modo venta: el `EV` desmonta la ventana.
+    buy.unmount();
+    // `ECK11` de vuelta: sin categoría ni selección, con lo guardado como arranque.
+    const back = render(
+      withSnap(
+        makeState(hdvState({ type: null, templates: [], selected: null })),
+        snap,
+      ),
+    );
+    expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe(
+      "anillo",
+    );
+    expect(screen.getByLabelText("Mínimo de Fuerza")).toBeTruthy();
+    await waitFor(() =>
+      expect(onIntent).toHaveBeenCalledWith({
+        type: "hdvOpenType",
+        category: 9,
+      }),
+    );
+    expect(onIntent).not.toHaveBeenCalledWith(
+      expect.objectContaining({ type: "hdvSelect" }),
+    );
+    // Llega la `EHL`: se vuelve a seleccionar el modelo.
+    back.rerender(withSnap(makeState(hdvState({ selected: null })), snap));
+    await waitFor(() =>
+      expect(onIntent).toHaveBeenCalledWith({
+        type: "hdvSelect",
+        templateId: 2475,
+      }),
+    );
+  });
+
   it("HdvWindow add effect validates min max", async () => {
     mount(makeState(hdvState()));
     fireEvent.change(
@@ -343,6 +410,7 @@ describe("HdvWindow", () => {
       type: "hdvBuy",
       lineId: 0,
       lot: 1,
+      price: 5642,
     });
     // Sin kamas, «Comprar» queda deshabilitado y no abre nada.
     onIntent.mockClear();
@@ -355,6 +423,53 @@ describe("HdvWindow", () => {
     fireEvent.click(button);
     expect(screen.queryByRole("dialog", { name: /¿Comprar/ })).toBeNull();
     expect(onIntent).not.toHaveBeenCalled();
+  });
+
+  it("HdvWindow keeps the dialog open when the price changed", () => {
+    // El servidor-simulado rechaza el precio viejo como lo haría `hdvBuyIntent`.
+    const onIntent = vi.fn(
+      (i: Intent): IntentResult =>
+        i.type === "hdvBuy" && i.price !== 7000
+          ? { ok: false, reason: "changed" }
+          : { ok: true },
+    );
+    const { rerender } = mount(makeState(withOffers(), 10_000), onIntent);
+    const cheapest = screen
+      .getAllByRole("row")
+      .find((r) => r.dataset.line === "0") as HTMLElement;
+    fireEvent.click(within(cheapest).getByRole("button", { name: "Comprar" }));
+    const dialog = screen.getByRole("dialog", { name: /¿Comprar/ });
+    expect(dialog.textContent).toMatch(/Por 5\s642 kamas/);
+    // Llega un `EHm+` con el precio nuevo mientras el diálogo sigue abierto.
+    const base = withOffers();
+    const line = base.lines.get(0);
+    if (line === undefined) throw new Error("sin línea 0");
+    const moved = hdvState({
+      ...base,
+      lines: new Map(base.lines).set(0, {
+        ...line,
+        prices: [7000, null, null],
+      }),
+    });
+    rerender(ui(makeState(moved, 10_000), onIntent));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Comprar" }));
+    expect(onIntent).toHaveBeenLastCalledWith({
+      type: "hdvBuy",
+      lineId: 0,
+      lot: 1,
+      price: 5642,
+    });
+    const again = screen.getByRole("dialog", { name: /¿Comprar/ });
+    expect(again.textContent).toContain("El precio ha cambiado.");
+    expect(again.textContent).toMatch(/Por 7\s000 kamas/);
+    fireEvent.click(within(again).getByRole("button", { name: "Comprar" }));
+    expect(onIntent).toHaveBeenLastCalledWith({
+      type: "hdvBuy",
+      lineId: 0,
+      lot: 1,
+      price: 7000,
+    });
+    expect(screen.queryByRole("dialog", { name: /¿Comprar/ })).toBeNull();
   });
 
   it("HdvWindow no offers keeps sheet", () => {

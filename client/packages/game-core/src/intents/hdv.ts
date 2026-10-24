@@ -191,9 +191,10 @@ export function hdvSelectIntent(
 }
 
 /**
- * `EHB`: compra el lote `lot` de la línea con el precio que la línea tiene ahora. Rechaza sin
- * enviar si falta la línea o el lote, si ya hay una compra sin responder (caduca a los 5 s) o si
- * las kamas no llegan.
+ * `EHB`: compra el lote `lot` de la línea al precio `intent.price` (el confirmado por el jugador).
+ * Rechaza sin enviar si falta la línea o el lote, si el precio actual de la línea ya no es el
+ * confirmado (`changed`), si ya hay una compra sin responder (caduca a los 5 s) o si las kamas no
+ * llegan.
  */
 export function hdvBuyIntent(
   state: SessionState,
@@ -207,6 +208,7 @@ export function hdvBuyIntent(
   if (line === undefined) return refuse(state, "notFound");
   const price = line.prices[hdvLotIndex(intent.lot)];
   if (price === null || price === undefined) return refuse(state, "invalid");
+  if (price !== intent.price) return refuse(state, "changed");
   const pending = o.hdv.pendingBuy;
   if (pending !== null && now - pending.at < HDV_BUY_TIMEOUT_MS) {
     return refuse(state, "busy");

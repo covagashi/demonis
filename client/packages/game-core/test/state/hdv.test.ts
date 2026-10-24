@@ -219,7 +219,11 @@ describe("hdv state", () => {
 
   it("closes the pending buy with EHm minus, Im068 and Im172", () => {
     const base = feed(reduce, selected289(100), ["EHl289|3;;5;;3902;289"]);
-    const bought = run(base, { type: "hdvBuy", lineId: 3, lot: 1 }, 20_000);
+    const bought = run(
+      base,
+      { type: "hdvBuy", lineId: 3, lot: 1, price: 5 },
+      20_000,
+    );
     expect(bought.lines).toEqual(["EHB3|1|5"]);
     expect(hdvOf(bought.state).pendingBuy).toMatchObject({
       lineId: 3,
@@ -244,27 +248,49 @@ describe("hdv state", () => {
 describe("hdv intents", () => {
   it("buy refused locally without kamas", () => {
     const base = feed(reduce, selected289(4), ["EHl289|3;;5;;3902;289"]);
-    expect(refused(base, { type: "hdvBuy", lineId: 3, lot: 1 })).toBe("kamas");
-    expect(refused(base, { type: "hdvBuy", lineId: 3, lot: 100 })).toBe(
+    expect(refused(base, { type: "hdvBuy", lineId: 3, lot: 1, price: 5 })).toBe(
       "kamas",
     );
+    expect(
+      refused(base, { type: "hdvBuy", lineId: 3, lot: 100, price: 3902 }),
+    ).toBe("kamas");
     // Sin ese lote.
-    expect(refused(base, { type: "hdvBuy", lineId: 3, lot: 10 })).toBe(
-      "invalid",
-    );
-    expect(refused(base, { type: "hdvBuy", lineId: 77, lot: 1 })).toBe(
-      "notFound",
-    );
+    expect(
+      refused(base, { type: "hdvBuy", lineId: 3, lot: 10, price: 10_000 }),
+    ).toBe("invalid");
+    expect(
+      refused(base, { type: "hdvBuy", lineId: 77, lot: 1, price: 5 }),
+    ).toBe("notFound");
     const rich = withKamas(base, 5);
-    const r = run(rich, { type: "hdvBuy", lineId: 3, lot: 1 }, 50_000);
+    const r = run(
+      rich,
+      { type: "hdvBuy", lineId: 3, lot: 1, price: 5 },
+      50_000,
+    );
     expect(r.lines).toEqual(["EHB3|1|5"]);
     // Con una compra pendiente, otra se rechaza hasta que caduque (5 s).
     expect(
-      refused(r.state, { type: "hdvBuy", lineId: 3, lot: 1 }, 52_000),
+      refused(r.state, { type: "hdvBuy", lineId: 3, lot: 1, price: 5 }, 52_000),
     ).toBe("busy");
     expect(
-      run(r.state, { type: "hdvBuy", lineId: 3, lot: 1 }, 55_000).lines,
+      run(r.state, { type: "hdvBuy", lineId: 3, lot: 1, price: 5 }, 55_000)
+        .lines,
     ).toEqual(["EHB3|1|5"]);
+  });
+
+  it("buy refuses a price that changed after EHm+", () => {
+    const base = withKamas(
+      feed(reduce, selected289(100), ["EHl289|3;;5;;3902;289"]),
+      1_000_000,
+    );
+    // El jugador confirmó 5 y llega un EHm+ con 50 para la misma línea.
+    const moved = feed(reduce, base, ["EHm+3|289||50||3902|289"]);
+    expect(hdvOf(moved).lines.get(3)?.prices[0]).toBe(50);
+    const stale = { type: "hdvBuy", lineId: 3, lot: 1, price: 5 } as const;
+    expect(refused(moved, stale)).toBe("changed");
+    expect(run(moved, { ...stale, price: 50 }, 9_000).lines).toEqual([
+      "EHB3|1|50",
+    ]);
   });
 
   it("requires the right mode and an open exchange", () => {
@@ -708,7 +734,11 @@ describe("hdv goldens", () => {
     s = feed(reduce, s, lines.slice(2, 3));
     s = withKamas(s, 100_000);
     expect(hdvOf(s).lines.get(38209)?.prices).toEqual([5, 10_000, 3902]);
-    const bought = run(s, { type: "hdvBuy", lineId: 38209, lot: 1 }, 1_000);
+    const bought = run(
+      s,
+      { type: "hdvBuy", lineId: 38209, lot: 1, price: 5 },
+      1_000,
+    );
     expect(bought.lines).toEqual(["EHB38209|1|5"]);
     expect(hdvOf(bought.state).pendingBuy).toMatchObject({ lineId: 38209 });
     // Ow, As, OAKO, Ow: aún pendiente. EHm-: se cierra. EHm+: la línea sigue con otros precios.

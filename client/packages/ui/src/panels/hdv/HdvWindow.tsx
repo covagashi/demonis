@@ -39,6 +39,7 @@ import {
   type ReactNode,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -56,7 +57,17 @@ import { HdvSheet } from "./HdvSheet";
 import styles from "./HdvWindow.module.css";
 import { categoryName, monsterName } from "./hdvText";
 import { SellPanel } from "./SellPanel";
-import { useHdvCriteria } from "./useHdvCriteria";
+import { type CriteriaDraft, useHdvCriteria } from "./useHdvCriteria";
+
+/**
+ * Lo que el modo compra conserva al pasar por el modo venta (la ventana se desmonta entre el `EV` y
+ * el `ECK` del otro modo): borrador de filtros, categoría y modelo seleccionados.
+ */
+export interface HdvSnapshot {
+  draft: CriteriaDraft;
+  category: number | null;
+  model: number | null;
+}
 
 /** Tiempo que se ve el aviso «Compra hecha» (sprint 25, T6, estados). */
 export const HDV_BOUGHT_NOTICE_MS = 2000;
@@ -85,6 +96,10 @@ export interface HdvWindowProps {
   onStats?: (templateId: number) => void;
   /** «Mis ventas». */
   onHistory?: () => void;
+  /** Filtros, categoría y modelo con los que arranca el modo compra (ver `HdvSnapshot`). */
+  initial?: HdvSnapshot | undefined;
+  /** Se llama en el modo compra cada vez que cambia el borrador, la categoría o el modelo. */
+  onSnapshot?: (snapshot: HdvSnapshot) => void;
 }
 
 function modelName(
@@ -127,6 +142,8 @@ export function HdvWindow({
   onBuyMode,
   onStats,
   onHistory,
+  initial,
+  onSnapshot,
 }: HdvWindowProps): ReactElement {
   const hdv = state.exchange?.hdv;
   const types = hdv?.info.types;
@@ -134,13 +151,57 @@ export function HdvWindow({
     () => buildModelIndex(lang, types ?? []),
     [lang, types],
   );
-  const { draft, setDraft, check, applied, reset } = useHdvCriteria();
+  const { draft, setDraft, check, applied, reset } = useHdvCriteria(
+    initial?.draft,
+  );
   const [open, setOpen] = useState<Readonly<Record<string, boolean>>>({
     main: true,
   });
   const [confirm, setConfirm] = useState<HdvOfferRow | null>(null);
+  /** La oferta confirmada cambió de precio (`EHm+`) y el diálogo enseña el nuevo. */
+  const [priceChanged, setPriceChanged] = useState(false);
   const view = selectHdvBuyView(state, index, applied, now());
   const lastMessage = view?.lastMessage ?? null;
+
+  // Restauración tras volver del modo venta: pide la categoría (`EHT`), y cuando llega la `EHL`
+  // selecciona el modelo si sigue en ella. Mientras queda algo por restaurar no se guarda nada.
+  const restore = useRef<{ category: number | null; model: number | null }>({
+    category: initial?.category ?? null,
+    model: initial?.model ?? null,
+  });
+  const viewType = view?.type;
+  const loadingModels = view?.loadingModels === true;
+  const selectedId = view?.selected?.templateId ?? null;
+  const [restoring, setRestoring] = useState(
+    restore.current.category !== null || restore.current.model !== null,
+  );
+  const hasView = view !== null;
+  useEffect(() => {
+    if (!hasView) return;
+    const r = restore.current;
+    if (r.category !== null) {
+      const category = r.category;
+      r.category = null;
+      if (viewType !== null) {
+        r.model = null;
+      } else if (!onIntent({ type: "hdvOpenType", category }).ok) {
+        r.model = null;
+      }
+      if (r.model === null) setRestoring(false);
+      return;
+    }
+    if (r.model !== null && viewType !== null && !loadingModels) {
+      if (hdv?.templates.includes(r.model) === true) {
+        onIntent({ type: "hdvSelect", templateId: r.model });
+      }
+      r.model = null;
+    }
+    if (r.category === null && r.model === null) setRestoring(false);
+  });
+  useEffect(() => {
+    if (!hasView || restoring) return;
+    onSnapshot?.({ draft, category: viewType ?? null, model: selectedId });
+  }, [hasView, restoring, onSnapshot, draft, viewType, selectedId]);
   const [bought, setBought] = useState(false);
 
   // «Compra hecha» durante 2 s cada vez que llega un `Im068` (la compra deja `lastMessage` a `null`).
@@ -467,7 +528,10 @@ export function HdvWindow({
               selected={view.selected}
               lang={lang}
               iconFor={iconFor}
-              onBuy={setConfirm}
+              onBuy={(row) => {
+                setPriceChanged(false);
+                setConfirm(row);
+              }}
             />
           )}
         </div>
@@ -484,19 +548,34 @@ export function HdvWindow({
                 monsterName(lang, view.selected.templateId),
             },
           )}
-          description={t("panels.hdv.confirmText", {
-            price: formatNumber(confirm.price),
-            left: formatNumber(view.kamas - confirm.price),
-          })}
+          description={`${priceChanged ? `${t("panels.hdv.priceChanged")} ` : ""}${t(
+            "panels.hdv.confirmText",
+            {
+              price: formatNumber(confirm.price),
+              left: formatNumber(view.kamas - confirm.price),
+            },
+          )}`}
           confirmLabel={t("panels.hdv.buy")}
           confirmDisabled={view.kamas < confirm.price || view.buyPending}
           onCancel={() => setConfirm(null)}
           onConfirm={() => {
-            onIntent({
+            const result = onIntent({
               type: "hdvBuy",
               lineId: confirm.lineId,
               lot: confirm.lot,
+              price: confirm.price,
             });
+            if (!result.ok && result.reason === "changed") {
+              // Llegó un `EHm+` tras abrir el diálogo: se enseña el precio nuevo y se vuelve a pedir.
+              const fresh = view.selected?.groups
+                .find((g) => g.lot === confirm.lot)
+                ?.rows.find((r) => r.lineId === confirm.lineId);
+              if (fresh !== undefined) {
+                setPriceChanged(true);
+                setConfirm(fresh);
+                return;
+              }
+            }
             setConfirm(null);
           }}
         />

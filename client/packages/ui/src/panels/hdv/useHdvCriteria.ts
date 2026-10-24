@@ -64,12 +64,14 @@ export interface HdvCriteria {
   reset: () => void;
 }
 
-export function useHdvCriteria(): HdvCriteria {
-  const [draft, setDraftState] = useState<CriteriaDraft>(EMPTY_DRAFT);
+export function useHdvCriteria(
+  initial: CriteriaDraft = EMPTY_DRAFT,
+): HdvCriteria {
+  const [draft, setDraftState] = useState<CriteriaDraft>(initial);
   const criteria = useMemo(() => toCriteria(draft), [draft]);
   const check = useMemo(() => validateCriteria(criteria), [criteria]);
   const [applied, setApplied] = useState<FilterCriteria>(() =>
-    toCriteria(EMPTY_DRAFT),
+    toCriteria(initial),
   );
   const first = useRef(true);
 

@@ -12,13 +12,20 @@
 
 import type { LangData, SessionState } from "@dc/game-core";
 import {
+  type HdvSnapshot,
   HdvWindow,
   MarketStats,
   SalesHistory,
   useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
-import { type ReactElement, useEffect, useRef, useState } from "react";
+import {
+  type ReactElement,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { useItemIconResolver } from "./itemIcons";
 
@@ -43,6 +50,12 @@ export function HdvHost({
   const [statsFor, setStatsFor] = useState<number | null>(null);
   const [history, setHistory] = useState(false);
   const switching = useRef(false);
+  // Filtros, categoría y modelo del modo compra: la ventana se desmonta entre el `EV` y el `ECK`
+  // del cambio de modo y se restauran al volver (maqueta `comercio.js`, estado `H`).
+  const snapshot = useRef<HdvSnapshot | undefined>(undefined);
+  const onSnapshot = useCallback((next: HdvSnapshot): void => {
+    snapshot.current = next;
+  }, []);
   const exchange = state?.exchange;
   const open =
     state !== null &&
@@ -56,6 +69,7 @@ export function HdvHost({
     if (open) {
       switching.current = false;
     } else if (!switching.current) {
+      snapshot.current = undefined;
       setStatsFor(null);
       setHistory(false);
     }
@@ -82,6 +96,8 @@ export function HdvHost({
           onBuyMode={() => switchMode("buy")}
           onStats={setStatsFor}
           onHistory={() => setHistory(true)}
+          initial={snapshot.current}
+          onSnapshot={onSnapshot}
         />
       )}
       {history && (

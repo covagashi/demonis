@@ -141,7 +141,7 @@ describe("selectHdvBuyView", () => {
 
   it("reports pending buys until they expire", () => {
     let s = opened();
-    s = run(s, { type: "hdvBuy", lineId: 8, lot: 1 }, 20_000);
+    s = run(s, { type: "hdvBuy", lineId: 8, lot: 1, price: 300 }, 20_000);
     expect(isHdvBuyPending(s, 21_000)).toBe(true);
     expect(isHdvBuyPending(s, 25_000)).toBe(false);
     const view = selectHdvBuyView(s, INDEX, NO_FILTER, 21_000);

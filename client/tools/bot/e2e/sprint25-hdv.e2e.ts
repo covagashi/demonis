@@ -207,7 +207,7 @@ async function flow(t: Team, lang: LangData): Promise<void> {
 
   // 3. Dcdos compra.
   const kamasBefore = b.state.inventory.kamas;
-  must(b, { type: "hdvBuy", lineId: line.lineId, lot: 1 });
+  must(b, { type: "hdvBuy", lineId: line.lineId, lot: 1, price: PRICE });
   await until(b, (s) => s.exchange?.hdv?.pendingBuy === null, T);
   await until(b, (s) => s.inventory.kamas === kamasBefore - PRICE, T);
   await until(

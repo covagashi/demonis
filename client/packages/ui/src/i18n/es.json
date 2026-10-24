@@ -1368,6 +1368,7 @@
   "panels.hdv.confirm": "¿Comprar {name}?",
   "panels.hdv.confirmLot": "¿Comprar {lot} × {name}?",
   "panels.hdv.confirmText": "Por {price} kamas. Te quedarán {left}.",
+  "panels.hdv.priceChanged": "El precio ha cambiado.",
   "panels.hdv.bought": "Compra hecha.",
   "panels.hdv.buyError": "No se ha podido comprar: la oferta ya no está o ha cambiado de precio.",
   "panels.hdv.closed": "El mercadillo se está abriendo…",
