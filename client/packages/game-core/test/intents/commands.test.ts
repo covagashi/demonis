@@ -94,23 +94,39 @@ describe("CommandQueue", () => {
     t.queue.enqueue(".succes 1 0 0", { key: "ach.list" });
     t.queue.enqueue(".succes voir 3", { key: "ach.detail" });
     t.queue.enqueue(".succes 2 0 0", { key: "ach.list" });
-    // el primero salió ya; los demás esperan y la clave repetida deja solo el último, en la posición del primero
+    // el primero salió ya; los demás esperan y la clave repetida deja solo el último, al final
     expect(t.queue.size).toBe(2);
     t.clock.advance(5000);
     expect(t.sent.map((s) => s.line)).toEqual([
       "BM*|.succes 0 0 0|",
-      "BM*|.succes 2 0 0|",
       "BM*|.succes voir 3|",
+      "BM*|.succes 2 0 0|",
     ]);
   });
 
-  it("CommandQueue: replacing keeps the queue position", () => {
+  it("CommandQueue: replacing moves the command to the end", () => {
     const t = setup(1000);
     t.queue.enqueue("a", { key: "k" });
     t.queue.enqueue("b");
     t.queue.enqueue("c", { key: "k" });
     t.clock.advance(5000);
-    expect(t.sent.map((s) => s.line)).toEqual(["BM*|c|", "BM*|b|"]);
+    expect(t.sent.map((s) => s.line)).toEqual(["BM*|b|", "BM*|c|"]);
+  });
+
+  it("CommandQueue: claim relist goes after the claim with a list pending", () => {
+    // Sprint 27, revisión final: lista pedida y reclamación en menos de 550 ms. La relista de
+    // `achievementClaim` debe salir después de `recuperer`, que responde con la página 0 de
+    // Síntesis (`AchievementRuntime.java:195`); si sustituyera a la pendiente en su sitio, la
+    // última respuesta sería esa página 0 y no la vista pedida.
+    const t = setup(1000);
+    t.queue.enqueue(".succes 1 3 0", { key: "ach.list" });
+    t.queue.enqueue(".succes recuperer 4");
+    t.queue.enqueue(".succes 1 3 0", { key: "ach.list" });
+    t.clock.advance(5000);
+    expect(t.sent.map((s) => s.line)).toEqual([
+      "BM*|.succes recuperer 4|",
+      "BM*|.succes 1 3 0|",
+    ]);
   });
 
   it("CommandQueue: drops pending commands when it cannot send", () => {

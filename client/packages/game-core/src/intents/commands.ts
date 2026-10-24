@@ -37,7 +37,10 @@ interface Pending {
   key: string | undefined;
 }
 
-/** Cola FIFO por sesión. Con `key`, un comando pendiente con la misma clave se sustituye. */
+/**
+ * Cola FIFO por sesión. Con `key`, un comando pendiente con la misma clave se sustituye por el
+ * nuevo, que ocupa el último puesto (el del momento en que se pidió).
+ */
 export class CommandQueue {
   private readonly pending: Pending[] = [];
   private timer: TimerHandle | null = null;
@@ -53,10 +56,13 @@ export class CommandQueue {
   enqueue(text: string, opts?: { key?: string | undefined }): void {
     if (this.disposed) return;
     const key = opts?.key;
+    // El pendiente con la misma clave se quita y el nuevo va al final: sale después de todo lo
+    // pedido antes que él. Conservar el sitio del viejo adelantaría la relista de
+    // `achievementClaim` a su `recuperer`, que deja al servidor en la página 0 de Síntesis.
     const at =
       key === undefined ? -1 : this.pending.findIndex((p) => p.key === key);
-    if (at === -1) this.pending.push({ text, key });
-    else this.pending[at] = { text, key };
+    if (at !== -1) this.pending.splice(at, 1);
+    this.pending.push({ text, key });
     this.pump();
   }
 
