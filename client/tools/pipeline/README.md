@@ -1,0 +1,97 @@
+# tools/pipeline
+
+Conversión offline de los recursos del retrocliente (`RC`) a `assets-out/`. Se lanza con
+`pnpm pipeline <etapa> [--rc <ruta>]`; la lista de etapas sale con `pnpm pipeline` sin argumentos.
+Cada subcarpeta de `src/` tiene sus etapas (`data/`, `shapes/`, `sprites/`, `spells/`, ...) y los
+README de `src/spells/` y `src/sprites/` explican esas dos familias.
+
+## Catálogo moderno en loader.swf (sprint 28, T4)
+
+Etapa `demonis-modern-spells` (`src/data/demonis-modern-spells.ts`). Necesita `lang/es/effects.json`
+de `data-lang` y escribe:
+
+- `assets-out/demonis/modern/spells.json`
+- `assets-out/demonis/modern/icons/<assetKey>/<slug>.webp` (todos los PNG de
+  `RC/demonis/images/sorts/<assetKey>/`, 308 en total)
+
+Imprime `demonis-modern-spells: 7 clases, 154 hechizos, <k> iconos`.
+
+### Dónde están los datos
+
+Los hechizos de las clases 21 a 27 no son datos de un SWF de idioma: son **métodos AS2** de
+`dofus.utils.DofusTranslator`, en su `DoInitAction` de `loader.swf` (sprite 20828 en el loader del
+pack 1.8.102, 1 MB de código y 1113 métodos en el prototipo). Las cadenas
+`demonisModernSpell<clase><nnn>R64` que se ven en el SWF no son exportaciones de símbolos sino
+nombres de métodos.
+
+| Método | Qué hace |
+|---|---|
+| `getSpellText(id)` | Punto de entrada del Flash: prueba `demonisModernSpellText1210(id)` y, si da `undefined`, `lang.spells.S[id]` |
+| `demonisModernSpellText1210(id)` | `floor(id / 1000)` elige `demonisModernSpellClass<21..27>R64(id)`, que a su vez llama a `demonisModernSpell<id>R64()` |
+| `demonisModernSpell<id>R64()` | 308 métodos, ids `<clase>001` a `<clase>044`. Arma cada fila de nivel con `demonisModernSpellLevel1210(...)` y termina en `demonisModernSpellBuild1210(id, nombre, descripción, iconoRespaldo, filas)` |
+| `demonisModernSpellLevel1210(nAP, nPoMin, nPoMax, nCrit, bLine, bLOS, bEmpty, bPoModif, nMaxTurn, nMaxTarget, nCD, nLevel, nClassID, sZone)` | Devuelve una fila con el formato de `lang.spells.S[id].l<n>` (21 elementos; índice 11 = clase, 18 = nivel mínimo) con los efectos vacíos |
+| `demonisModernSpellBuild1210(...)` | Rellena los efectos normales y críticos de cada fila (`demonisModernSpellEffects1216(id, nivel, crítico)`, que reparte en `demonisModernSpellEffects178_<id>`), sus zonas y el filtro del grimorio, y devuelve `{ n, d, i, l1..lk }` |
+| `demonisModernEffect1216(id, p1, p2, p3, turnos)` | Un efecto: `[id, p1, p2, p3, turnos, 0, "", p4]` (para 32990 a 32995, `p1` va en la posición del `p4`) |
+| `getEffectText(id)` | Plantilla del efecto: `demonisRoublardGrimoireEffectText184(id)`, los 32990 a 32995, `lang.effects.E[id]` y por último `demonisModernEffectText1216(id)` (efectos propios de Demonis, 32xxx y 34xxx, en francés) |
+| `demonisModernGrimoireIsActive113(id)` | `true` para los 22 hechizos por clase que muestra el grimorio (154 en total) |
+| `getClassText(clase)` | Para 21 a 27 rellena `{ ln, sn, d, sd, s, b10..b15 }`; `s` son los 44 ids de la clase |
+| `getDemonisModernSpellAsset131(id)` | Ruta del icono: `demonis/images/sorts/<assetKey>/<slug>.png` |
+| `getDemonisModernClassLogo131(clase)` | `demonis/images/personnage/logos/logo-<assetKey>.png` |
+
+El texto «Especialidad» del cartel de clase está en otra clase, `dofus.graphics.gapi.ui.Banner`
+(`DoInitAction` 20760): `demonisRole1543(clase)` devuelve, por ejemplo, `Masques - boucliers` (22).
+
+### Cómo se lee
+
+El evaluador del sprint 06 (`avm1/eval.ts`) solo ejecuta código en línea recta. Estos métodos tienen
+ramas, bucles y llamadas entre ellos, así que se ejecutan con `avm1/interp.ts`: recoge los
+`DefineFunction2` del bloque de la clase y ejecuta uno con `this` = esos métodos más un enlace
+nativo `getValueFromSOXtra` (`E` = `lang/es/effects.json`, `S` y `G` vacíos para que nada salga del
+lang). Cualquier instrucción, variable o llamada no modelada lanza un error; la etapa lo anota y
+sale con código 1, nunca inventa valores.
+
+### Ids
+
+Las claves son los ids que el servidor manda al cliente en `SL` y en combate (21001 a 27044, el
+`legacy_spell_id` de `demonis_login.demonis_modern_spell_legacy_bridge`), no el
+`demonis_spell_id` de `demonis_modern_spell_definition` (13386 a 24219), que solo usa la BD
+(`client/Player.java:1481-1503`, `parseSpells` en `:1527-1570`). La correspondencia está en la
+fixture `test/fixtures/modern-spell-ids.json`, que genera `tools/bot/scripts/export-modern-spell-ids.ts`
+y comprueba `test/rc/demonis-modern-spells.rc.test.ts`.
+
+### Forma de `spells.json`
+
+```jsonc
+{
+  "schema": 1,
+  "classes": {
+    "21": {
+      "assetKey": "roublard",            // de getDemonisModernClassLogo131
+      "name": "Roublard",                // getClassText(21).ln
+      "role": "Bombes - placement",      // Banner.demonisRole1543(21)
+      "spells": [21001, 21003, ...]      // getClassText(21).s filtrado por demonisModernGrimoireIsActive113
+    }
+  },
+  "spells": {
+    "21001": {
+      "classId": 21,
+      "order": 0,                        // posición en classes[..].spells
+      "name": "Explobombe",
+      "description": "Pose une Bombe ...",
+      "icon": "demonis/modern/icons/roublard/explobombe.webp",  // relativo a assets-out/
+      "ranks": [
+        {
+          "rank": 1, "minLevel": 1, "ap": 2, "rangeMin": 1, "rangeMax": 6,
+          "effects": ["Daños: 13 a 15 (fuego)", "Bonus Combo : ..."],
+          "criticalEffects": ["..."],
+          "row": [/* fila l1 tal cual, formato lang.spells.S[id].l<n> */]
+        }
+      ]
+    }
+  }
+}
+```
+
+Los textos de efecto se rellenan con las reglas de `ank/utils/PatternDecoder.as` y los parámetros de
+`dofus.datacenter.Effect` (`p4` = posición 7 del efecto). Nombres, descripciones y efectos propios
+de Demonis están en francés en el loader; los efectos estándar salen del lang en español.

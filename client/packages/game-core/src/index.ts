@@ -857,6 +857,16 @@ export {
   selectPlayerActions,
 } from "./social/playerActions";
 export {
+  type ModernSpellCatalog,
+  modernCatalogOf,
+  parseModernSpellCatalog,
+  type SpellIcon,
+  type SpellInfo,
+  type SpellLevelInfo,
+  spellInfo,
+  withModernSpells,
+} from "./spells/spellInfo";
+export {
   ACHIEVEMENT_PINNED_MAX,
   ACHIEVEMENTS_DISABLED_NOTICES,
   type AchievementDetail,

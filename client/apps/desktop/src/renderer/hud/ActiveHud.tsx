@@ -47,7 +47,7 @@ import { setChatSettings, useChatSettings } from "./chatSettings";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { useFightSettings } from "./fightSettings";
 import { setMapFlag, useMapFlag } from "./flagStore";
-import { itemName, itemTypeName, spellName } from "./langLookup";
+import { itemName, itemTypeName, spellBarInfo } from "./langLookup";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
@@ -237,11 +237,15 @@ export function ActiveBanner({
   }, [compass, sessionId]);
 
   const spellInfo = useCallback<NonNullable<QuickBarProps["spellInfo"]>>(
+    // Sprint 28, T4: `spellInfo` (lang o catálogo moderno); los modernos traen su icono suelto.
     (spellId) => {
-      const name = spellName(lang, spellId);
-      return name === undefined ? undefined : { name, icon: null };
+      const info = spellBarInfo(lang, spellId, assetsBaseUrl ?? "");
+      if (info === undefined) return undefined;
+      return assetsBaseUrl === undefined
+        ? { name: info.name, icon: null }
+        : info;
     },
-    [lang],
+    [lang, assetsBaseUrl],
   );
   const items = state?.inventory.items;
   const itemInfo = useCallback<NonNullable<QuickBarProps["itemInfo"]>>(
