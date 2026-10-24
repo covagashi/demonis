@@ -2,7 +2,7 @@ HECHO
 
 # Sprint 28: Demonis, clases modernas, doble clase, Prestigio y equipamientos rápidos
 
-Estado: **HECHO** (24-oct-2026), pendiente solo de que el usuario apruebe las capturas `sprint28-*` y de las
+Estado: **HECHO** (24-oct-2026). El usuario aprobó las capturas `sprint28-*` el 24-oct-2026. Pendiente solo de las
 comparaciones con el cliente Flash (T1 paso 5 y T5 pasos 3 y 4: no hay cliente Flash en la Ally). Hechas T1 a T9 y la
 revisión final (`s28_final`, Opus 5.5) con su ronda 1, que cubrió además la revisión por tarea de T4 y T5. Sin CI de
 GitHub (commits con `[skip ci]`); verificado en local.
@@ -68,7 +68,7 @@ $ cd apps/desktop && xvfb-run -a pnpm exec playwright test --project=ui sprint28
 
 `pnpm test:pipeline -- demonis-modern-spells` no filtra (lanza todo `pipeline-rc`): el test se ejecuta pasando la ruta.
 
-## Capturas (pendientes de aprobación, solo Linux)
+## Capturas (aprobadas por el usuario el 24-oct-2026, solo Linux)
 
 - `sprint28-modern-preview`: 14 combinaciones clase y sexo más 7 teñidas.
 - `sprint28-modern-bomb` y su ampliación.
@@ -107,7 +107,6 @@ lo decide hechizo a hechizo (`Player.java:2006`). Ahora un hechizo del catálogo
 
 ## Pendiente
 
-- Aprobación del usuario de las capturas `sprint28-*` y de la regenerada `sprint27-plus-menu`.
 - Con el cliente Flash: grabar las ventanas «Classe secondaire» y Prestigio (T1 paso 5), la vista previa de las 7
   clases y la bomba (T5), y comparar con SSIM; confirmar que el Flash también enseña grises las clases 22 a 27 con los
   colores originales.
