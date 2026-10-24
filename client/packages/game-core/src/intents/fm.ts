@@ -15,6 +15,7 @@
 
 import { out } from "@dc/protocol";
 
+import { historyEntryFromUncertain } from "../fm/history";
 import { FM_RUNES, FM_SIGNATURE_TEMPLATE } from "../fm/runeTable";
 import { EMPTY_LANG, type LangData } from "../lang/types";
 import {
@@ -24,6 +25,7 @@ import {
   type FmState,
   fmJobLevel,
   fmRuneTotal,
+  pushFmHistory,
   stopFmSeries,
   withFm,
 } from "../state/fm";
@@ -384,12 +386,15 @@ export function fmResendIntent(
 export function fmTimeoutIntent(
   state: SessionState,
   _intent: FmTimeoutIntent,
-  _now: number,
+  now: number,
 ): IntentOutcome {
   const fm = state.demonis.fm;
   if (fm === null || fm.pending === null) return refuse(state, "invalid");
   const next = stopFmSeries(
-    { ...fm, phase: "uncertain", pending: null, notice: FM_TIMEOUT_NOTICE },
+    pushFmHistory(
+      { ...fm, phase: "uncertain", pending: null, notice: FM_TIMEOUT_NOTICE },
+      historyEntryFromUncertain(FM_TIMEOUT_NOTICE, now),
+    ),
     "timeout",
   );
   return silent(withFm(state, next));

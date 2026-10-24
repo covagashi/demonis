@@ -225,15 +225,17 @@ function reduceRepeat(
 
 /**
  * Con el taller moderno de forjamagia en uso (`demonis.fm`, sprint 26), la secuencia nativa que
- * precede a cada `YFM|confirmed` (`EmKO+`, `EMKO+`, `EcK`, `EcEF`...) no debe tocar la mesa nativa
- * ni abrir su resultado: el `CraftState` se crea con el `ECK3` pero queda intacto hasta que el
- * jugador pasa al taller nativo (`phase === "native"`).
+ * precede a cada `YFM|confirmed` (`EmKO+`, `EcK`, `EcEF`...) no debe abrir el resultado del taller
+ * nativo: el `CraftState` se crea con el `ECK3` y su ventana no se ve hasta que el jugador pasa al
+ * taller nativo (`phase === "native"`). La mesa (`EMKO+`/`EMKO-`, `exchange.localMove`) sí se
+ * sigue: tras cada intento el servidor vuelve a poner el objeto en ella (`modifIngredient2`,
+ * `job/JobAction.java:1807`), y el nativo y la comprobación `nativeBusy` de `fmToModern` deben ver
+ * la mesa real (revisión final del sprint 26, e2e `sprint26 fm native round trip`).
  */
 function isModernFmNoise(state: SessionState, packet: ServerPacket): boolean {
   const fm = state.demonis.fm;
   if (fm === null || fm.phase === "native") return false;
   switch (packet.kind) {
-    case "exchange.localMove":
     case "exchange.distantMove":
     case "job.craftResult":
     case "job.craftRepeat":

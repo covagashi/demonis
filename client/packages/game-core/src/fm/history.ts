@@ -51,7 +51,14 @@ export interface FmRefusedEntry {
   notice: string;
 }
 
-export type FmHistoryEntry = FmAttemptEntry | FmRefusedEntry;
+/** Resultado sin confirmar: `uncertain` del servidor o plazo agotado en el cliente. */
+export interface FmUncertainEntry {
+  at: number;
+  kind: "uncertain";
+  notice: string;
+}
+
+export type FmHistoryEntry = FmAttemptEntry | FmRefusedEntry | FmUncertainEntry;
 
 function sums(effects: readonly ItemEffect[]): Map<number, number> {
   const out = new Map<number, number>();
@@ -104,4 +111,11 @@ export function historyEntryFromRefusal(
   now: number,
 ): FmRefusedEntry {
   return { at: now, kind: "refused", notice };
+}
+
+export function historyEntryFromUncertain(
+  notice: string,
+  now: number,
+): FmUncertainEntry {
+  return { at: now, kind: "uncertain", notice };
 }

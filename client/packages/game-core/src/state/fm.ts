@@ -20,6 +20,7 @@ import {
   type FmHistoryEntry,
   historyEntryFromRefusal,
   historyEntryFromResult,
+  historyEntryFromUncertain,
 } from "../fm/history";
 import { langSlot } from "../lang/slot";
 import type { LangData } from "../lang/types";
@@ -213,7 +214,7 @@ export function stopFmSeries(fm: FmState, reason: FmStopReason): FmState {
   return { ...fm, series: { ...fm.series, active: false, stopReason: reason } };
 }
 
-function pushHistory(fm: FmState, entry: FmHistoryEntry): FmState {
+export function pushFmHistory(fm: FmState, entry: FmHistoryEntry): FmState {
   const history = [...fm.history, entry];
   if (history.length > FM_HISTORY_MAX) {
     history.splice(0, history.length - FM_HISTORY_MAX);
@@ -313,7 +314,7 @@ function reduceFmPacket(
         fm.selected.objectGuid === result.before.guid
           ? { ...fm.selected, objectGuid: result.object.guid }
           : fm.selected;
-      let next: FmState = pushHistory(
+      let next: FmState = pushFmHistory(
         {
           ...absorb(fm, packet),
           phase: "ready",
@@ -334,7 +335,7 @@ function reduceFmPacket(
       if (fm.phase === "uncertain" || fm.phase === "native") return state;
       if (fm.pending !== null || (packet.seq !== null && packet.seq > fm.seq)) {
         // Respuesta a un intento: el `seq` queda reservado aunque se rechace.
-        let next: FmState = pushHistory(
+        let next: FmState = pushFmHistory(
           {
             ...absorb(fm, packet),
             phase: packet.session === null ? "refusedLocked" : "ready",
@@ -367,7 +368,7 @@ function reduceFmPacket(
     case "uncertain": {
       const notice = packet.notice ?? "";
       const next = stopFmSeries(
-        pushHistory(
+        pushFmHistory(
           {
             ...absorb(fm, packet),
             phase: "uncertain",
@@ -375,7 +376,7 @@ function reduceFmPacket(
             pending: null,
             readPending: null,
           },
-          historyEntryFromRefusal(notice, now),
+          historyEntryFromUncertain(notice, now),
         ),
         "uncertain",
       );

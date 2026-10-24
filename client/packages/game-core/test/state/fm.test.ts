@@ -392,7 +392,7 @@ describe("fm state", () => {
     expect(fmOf(cleared).historyTotal).toBe(FM_HISTORY_MAX + 5);
   });
 
-  it("native packets of an attempt leave the native craft untouched while modern", () => {
+  it("native packets of an attempt keep the native table but no craft result while modern", () => {
     let s = armed();
     s = run(s, { type: "fmAttempt" }).state;
     const natives = [
@@ -402,12 +402,36 @@ describe("fm state", () => {
       "EMKO+569096|1|100",
     ];
     const modern = feed(reduce, s, natives);
-    expect(modern.world.craft).toEqual(s.world.craft);
-    expect(modern.world.craft?.ingredients.size).toBe(0);
+    // El servidor deja el objeto en la mesa nativa (`JobAction.java:1807`): el cliente la sigue.
+    expect([...(modern.world.craft?.ingredients ?? new Map())]).toEqual([
+      [569096, 1],
+    ]);
     expect(modern.world.craft?.result).toBeNull();
+    // Con la mesa ocupada no se vuelve al moderno hasta retirarla.
+    const answered = feed(reduce, modern, [
+      confirmed({
+        seq: 1,
+        before: BEFORE,
+        after: AFTER,
+        rune: 1550,
+        effect: 123,
+        runes: [RUNE_PA_CHA],
+      }),
+    ]);
+    expect(fmOf(answered).phase).toBe("ready");
+    const native = run(answered, { type: "fmToNative" }).state;
+    expect(refusal(native, { type: "fmToModern" }, 20_000)).toBe("nativeBusy");
+    const emptied = feed(reduce, native, ["EMKO-569096"]);
+    expect(emptied.world.craft?.ingredients.size).toBe(0);
+    expect(run(emptied, { type: "fmToModern" }, 20_000).lines).toEqual([
+      "YFM|S",
+    ]);
+  });
+
+  it("native packets count in the native phase", () => {
     // En el taller nativo, los mismos paquetes sí cuentan.
-    const native = run(readyWorld(), { type: "fmToNative" }).state;
-    const nat = feed(reduce, native, ["EMKO+569096|1|100"]);
+    const nativeOnly = run(readyWorld(), { type: "fmToNative" }).state;
+    const nat = feed(reduce, nativeOnly, ["EMKO+569096|1|100"]);
     expect(nat.world.craft?.ingredients.size).toBe(1);
   });
 
@@ -454,7 +478,7 @@ describe("scenario sprint26-fm", () => {
       "attempt",
       "attempt",
       "attempt",
-      "refused",
+      "uncertain",
     ]);
     expect(toPlain(fm)).toMatchSnapshot();
   });

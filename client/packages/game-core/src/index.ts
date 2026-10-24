@@ -116,8 +116,10 @@ export {
   type FmObjectLike,
   type FmRefusedEntry,
   type FmResultLike,
+  type FmUncertainEntry,
   historyEntryFromRefusal,
   historyEntryFromResult,
+  historyEntryFromUncertain,
 } from "./fm/history";
 export {
   type BuildFmRowsInput,

@@ -105,7 +105,7 @@ exports[`scenario sprint26-fm > scenario sprint26-fm reduces to snapshot 1`] = `
     },
     {
       "at": 25000,
-      "kind": "refused",
+      "kind": "uncertain",
       "notice": "Resultado no confirmado. No relanzar ; reconecta tras la reconciliación.",
     },
   ],
