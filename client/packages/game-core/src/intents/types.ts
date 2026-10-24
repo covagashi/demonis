@@ -165,11 +165,15 @@ export interface HdvSelectIntent {
   type: "hdvSelect";
   templateId: number;
 }
-/** `EHB<línea>|<lote>|<precio>`; el precio se toma de la línea. */
+/**
+ * `EHB<línea>|<lote>|<precio>`. `price` es el precio que el jugador ha visto y confirmado: si la
+ * línea ya no lo tiene (llegó un `EHm+` entre medias) se rechaza con `changed` y no se envía nada.
+ */
 export interface HdvBuyIntent {
   type: "hdvBuy";
   lineId: number;
   lot: HdvLot;
+  price: number;
 }
 /** `EHS<categoría>|<id>`. */
 export interface HdvSearchIntent {
@@ -959,6 +963,8 @@ export type IntentFailure =
   // Sprint 24 (zaap)
   | "kamas"
   | "current"
+  // Sprint 25 (HDV: el precio de la línea cambió tras confirmar)
+  | "changed"
   // Sprint 21 (ficha y grimorio)
   | "noCapital"
   | "noSpellPoints"

@@ -1,6 +1,6 @@
 /**
  * Fechas y porcentajes del mercadillo (sprint 25, T7). Las horas de Demonis llegan en ms desde
- * 1970 (UTC) y se muestran en la hora local del jugador.
+ * 1970 (UTC) y se muestran en la hora local del jugador (salvo las cubetas diarias, en UTC).
  */
 
 const two = (n: number): string => String(n).padStart(2, "0");
@@ -17,10 +17,10 @@ export function formatDate(ms: number): string {
   return `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}`;
 }
 
-/** `dd/mm` en hora local (eje de días de «Estadísticas»). */
+/** `dd/mm` en UTC: las cubetas diarias de «Estadísticas» empiezan a medianoche UTC. */
 export function formatDayMonth(ms: number): string {
   const d = new Date(ms);
-  return `${two(d.getDate())}/${two(d.getMonth() + 1)}`;
+  return `${two(d.getUTCDate())}/${two(d.getUTCMonth() + 1)}`;
 }
 
 /** Hora local en punto (eje de horas de «Estadísticas»). */

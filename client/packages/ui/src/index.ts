@@ -220,7 +220,7 @@ export type {
   GuildRankInfo,
 } from "./panels/guild";
 export { GuildInviteDialog, GuildPanel } from "./panels/guild";
-export type { HdvWindowProps } from "./panels/hdv";
+export type { HdvSnapshot, HdvWindowProps } from "./panels/hdv";
 export { HdvWindow, MarketStats, SalesHistory } from "./panels/hdv";
 export type {
   CodePadProps,

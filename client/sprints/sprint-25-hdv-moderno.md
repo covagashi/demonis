@@ -88,10 +88,10 @@ Mercadillo v14 (20-oct-2026), hecho sobre `hdv-moderne.png` con el estilo del re
 | Características principales | Vitalidad 125, Sabiduría 124, Fuerza 118, Inteligencia 126, Suerte 123, Agilidad 119, PA 111, PM 128, Alcance 117, Invocaciones 182, Iniciativa 174, Prospección 176, Pods 158 (`:69-114`) |
 | Características secundarias | Golpes críticos 115, Curas 178, Reenvío de daños 220, Daños de trampa 225, % daños de trampa 226, Esquiva PA 160, Esquiva PM 161 (`:72-130`) |
 | Daños | Daños 112, % daños 138, Daños físicos 142, Dominio de arma 165, y daños y robos de arma 91 a 100 (`kernel/Constant.java:497`) |
-| Resistencias | % tierra 210, % agua 211, % aire 212, % fuego 213, % neutra 214; fijas: fuego 240, neutra 241, tierra 242, agua 243, aire 244; PvP % 250 a 254 y PvP fijas 260 a 264 en el mismo orden que las % (`:118-155`) |
+| Resistencias | % tierra 210, % agua 211, % aire 212, % fuego 213, % neutra 214; fijas, según el texto del lang `es`/`fr` que ve el jugador: tierra 240, agua 241, aire 242, fuego 243, neutra 244 (el Java del servidor las trata en otro orden, ver la trampa); PvP % 250 a 254 y PvP fijas 260 a 264 en el mismo orden que las % (`:118-155`) |
 | Panoplias | Lista de `lang.itemsets.IS` con modelos en la categoría actual |
 
-Ojo con las resistencias fijas: el orden de ids (240 fuego, 241 neutra, 242 tierra, 243 agua, 244 aire) **no** sigue el de las % (210 tierra… 214 neutra). La tabla manda.
+Ojo con las resistencias fijas 240 a 244: el lang (`es`/`fr`) las rotula 240 tierra, 241 agua, 242 aire, 243 fuego, 244 neutra, y la UI usa el lang. El Java del servidor las trata como 240 fuego, 241 neutra, 242 tierra, 243 agua, 244 aire (`EffectConstant.java:131-135`, `Formulas.java:843` y `:869`, `Player.java:2873-2885`): posible fallo de upstream anotado en `docs/server-issues.md` (7); no se toca el servidor.
 
 ## Entregables
 
@@ -231,7 +231,7 @@ El informe incluye la salida de `check-itemstats`, la salida en rojo de T4 y la 
 - **Origen de `YHM … M`**: `0` son jugadores, no «todos». Por defecto la UI pide `2`.
 - **Cubetas**: 1 h con 1 día, 1 día con 7 o 30; el inicio va en ms desde 1970 (UTC).
 - **`busy` es silencioso en coste pero no en datos**: no confundir `busy` con «sin datos».
-- **Resistencias fijas 240 a 244** tienen un orden de elementos distinto al de las % (tabla del contexto).
+- **Resistencias fijas 240 a 244**: el lang y el Java del servidor discrepan en el elemento de cada id (ver la tabla de grupos). El cliente muestra el texto del lang.
 - **Nombres en `YHV`** van con `URLEncoder` y `+` sustituido por `%20`: decodificar con `decodeURIComponent`.
 - **El modo venta y el de compra son dos intercambios distintos** (`ECK10`/`ECK11`): cambiar de modo cierra uno y abre otro en el servidor (`GameClient.java:5576, 5647`).
 
@@ -240,6 +240,8 @@ El informe incluye la salida de `check-itemstats`, la salida en rojo de T4 y la 
 | # | Pregunta | Impacto | Opción provisional |
 |---|---|---|---|
 | 1 | ¿Se acepta que el pipeline lea `00-kit/db-1.43.7/demonis_game.sql` para completar referencias que falten en `ISTA` (D §6.5)? | Bajo | Sí, solo la columna `statsTemplate`, generado offline y con hash en el manifest; solo si T3 encuentra huecos |
-| 2 | Formato de la lista de ofertas propias en modo venta (el envío está vacío en `SocketManager.java:2470-2471`) | Bajo | T1 lo captura; si no llega nada, la UI muestra solo lo que el cliente puso en esta sesión y lo anota |
-| 3 | Fórmula exacta de la tasa en la vista previa | Bajo | La de `Hdv` (T1 la copia con su línea); si no se encuentra, se muestra «Tasa: N %» sin importe |
+| 2 | Formato de la lista de ofertas propias en modo venta (el envío estaba vacío en `SocketManager.java:2470-2471`) | Resuelta (revisión final, 24-oct-2026) | El Java 1.8.102 sí manda `EL` (`SocketManager.java:2470-2486`); llegaba vacío por un fallo del servidor Kotlin, arreglado en `91cc0460`, y el formato está capturado tras el arreglo. La UI muestra lo que manda el servidor |
+| 3 | Fórmula exacta de la tasa en la vista previa | Resuelta (revisión final, 24-oct-2026) | La tasa del `ECK10`/`ECK11` se aplica truncada, como el servidor (`GameClient.java:4774`); la vista previa calcula igual |
 | 4 | Gráfica de estadísticas con librería (por ejemplo una de gráficas) o SVG propio | Bajo | SVG propio, para no añadir dependencias |
+| 5 | El filtro del HDV usa las referencias `ISTA` del lang, no el `statsTemplate` del servidor, y difieren en 1680 modelos (19 %) | Medio | Mantener `ISTA`, como dice el sprint; no bloquea. Pendiente de firma del usuario |
+| 6 | Etiqueta de las resistencias fijas 240 a 244: el lang (`es`/`fr`) dice tierra, agua, aire, fuego, neutra y el Java del servidor las trata como fuego, neutra, tierra, agua, aire | Medio | Usar el texto del lang, que es lo que ve el jugador; el posible fallo de upstream está en `docs/server-issues.md` (7) y no se toca el servidor |

@@ -294,3 +294,9 @@ en `91cc0460` (capturas regrabadas, ver el anexo de `sprints/reports/sprint-25-t
 6. **Comportamiento heredado del Java: la tasa se cobra aunque la venta falle.** `EMO+` descuenta la tasa
    (`GameClient.java:4793`) antes de comprobar que hay cantidad para el lote (`:4798`): x100 con 11 unidades no pone nada a la
    venta y cuesta la tasa. Comprobado: 3390 a 3380 kamas con precio 1000 y tasa 1,0 %.
+7. **Posible fallo de upstream: resistencias fijas 240 a 244 en otro orden que el lang.** El lang `es`/`fr` (`lang.effects.E`) rotula
+   240 tierra, 241 agua, 242 aire, 243 fuego y 244 neutra (el mismo orden que las % 210 a 214). El Java del servidor las trata
+   como 240 fuego, 241 neutra, 242 tierra, 243 agua y 244 aire (`Demonis/02-game/src/fight/spells/EffectConstant.java:131-135`,
+   `common/Formulas.java:843` y `:869`, `client/Player.java:2873-2885`). Efecto: un objeto con resistencia fija se ve con un
+   elemento y resiste otro. Sin comprobar en combate; no se toca el servidor. El cliente muestra el texto del lang (pregunta 6
+   del sprint 25).
