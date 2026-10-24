@@ -216,6 +216,16 @@ export type {
   NpcDialogView,
 } from "./panels/dialog";
 export { NpcDialog } from "./panels/dialog";
+export type {
+  EncyclopediaData,
+  EncyclopediaItem,
+  EncyclopediaWindowProps,
+  ItemTab,
+} from "./panels/encyclopedia";
+export {
+  createEncyclopediaData,
+  EncyclopediaWindow,
+} from "./panels/encyclopedia";
 export type { FmHistoryProps, FmWindowProps } from "./panels/fm";
 export { FmHistory, FmWindow, formatModif, rarityOf } from "./panels/fm";
 export type { FriendsPanelProps } from "./panels/friends";
