@@ -1,0 +1,88 @@
+{"t":0,"dir":"out","s":"h1","ch":"game","line":"xS9"}
+{"t":2,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Nombra primero este conjunto.</font>"}
+{"t":905,"dir":"out","s":"h1","ch":"game","line":"xE0|1|ab"}
+{"t":906,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Conjunto inválido : emplazamiento, icono o nombre incorrecto.</font>"}
+{"t":1810,"dir":"out","s":"h1","ch":"game","line":"xL9"}
+{"t":1811,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Este conjunto está vacío.</font>"}
+{"t":2715,"dir":"out","s":"h1","ch":"game","line":"xE0|1|Prueba"}
+{"t":2717,"dir":"in","s":"h1","ch":"game","line":"xC0|1|Prueba"}
+{"t":2717,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Ensemble « Prueba » registrado por el servidor.</font>"}
+{"t":3619,"dir":"out","s":"h1","ch":"game","line":"xL0"}
+{"t":3620,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Tu equipo rápido 'Prueba' ha sido equipado</font>"}
+{"t":4524,"dir":"out","s":"h1","ch":"game","line":"xD0"}
+{"t":4525,"dir":"in","s":"h1","ch":"game","line":"xC0|0|"}
+{"t":5428,"dir":"out","s":"h1","ch":"game","line":"xE0|1|Prueba"}
+{"t":5430,"dir":"in","s":"h1","ch":"game","line":"xC0|1|Prueba"}
+{"t":5430,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Ensemble « Prueba » registrado por el servidor.</font>"}
+{"t":6330,"dir":"out","s":"h1","ch":"game","line":"xS0"}
+{"t":6333,"dir":"in","s":"h1","ch":"game","line":"xC0|1|Prueba"}
+{"t":6333,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Ensemble « Prueba » registrado por el servidor.</font>"}
+{"t":7237,"dir":"in","s":"h1","ch":"game","line":"GM|+314;7;0;-2;31;-3;1563^100;2;-1,-1,-1;0,0,0,0"}
+{"t":7237,"dir":"in","s":"h1","ch":"game","line":"YAM|"}
+{"t":7742,"dir":"out","s":"h1","ch":"game","line":"YAC"}
+{"t":7742,"dir":"out","s":"h1","ch":"game","line":"YAM|-2"}
+{"t":7757,"dir":"in","s":"h1","ch":"game","line":"GJK2|0|1|0|45000|4"}
+{"t":7759,"dir":"in","s":"h1","ch":"game","line":"GDF|"}
+{"t":7759,"dir":"in","s":"h1","ch":"game","line":"GPeQeReSfhfifjfLfM|eCeDe5e6fwfxfZf0|0"}
+{"t":7759,"dir":"in","s":"h1","ch":"game","line":"GA;950;38;38,8,0"}
+{"t":7760,"dir":"in","s":"h1","ch":"game","line":"GA;950;38;38,3,0"}
+{"t":7760,"dir":"in","s":"h1","ch":"game","line":"GA;950;-1;-1,8,0"}
+{"t":7760,"dir":"in","s":"h1","ch":"game","line":"GA;950;-1;-1,3,0"}
+{"t":7760,"dir":"in","s":"h1","ch":"game","line":"ILF0"}
+{"t":7760,"dir":"in","s":"h1","ch":"game","line":"GM|+285;1;0;-1;31;-2;1563^100;1;-1;-1;-1;0,0,0,0;10;4;2;1;5;5;-9;-9;5;3;1|+300;1;0;38;Dcuno;8;80^100;0;200;0,0,0,238;-1;-1;-1;,,,,;1045;8;4;0;0;0;0;0;0;0;0;;"}
+{"t":7760,"dir":"out","s":"h1","ch":"game","line":"Gp298"}
+{"t":7761,"dir":"in","s":"h1","ch":"game","line":"GIC|38;298;1"}
+{"t":8262,"dir":"out","s":"h1","ch":"game","line":"GR1"}
+{"t":8282,"dir":"in","s":"h1","ch":"game","line":"FC"}
+{"t":8282,"dir":"in","s":"h1","ch":"game","line":"GIC|-1;285;1|38;298;1|"}
+{"t":8282,"dir":"in","s":"h1","ch":"game","line":"GS"}
+{"t":8282,"dir":"in","s":"h1","ch":"game","line":"GTL|38|-1"}
+{"t":8282,"dir":"in","s":"h1","ch":"game","line":"GTM|-1;0;10;4;2;285;;10|38;0;1045;8;4;298;;1045"}
+{"t":8283,"dir":"in","s":"h1","ch":"game","line":"Gd43;0;;30;0;30;0;"}
+{"t":8283,"dir":"in","s":"h1","ch":"game","line":"GTS38|60000|1"}
+{"t":8283,"dir":"out","s":"h1","ch":"game","line":"xL0"}
+{"t":8284,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Equipamiento rápido : Personnage en combat</font>"}
+{"t":9489,"dir":"out","s":"h1","ch":"game","line":"xS0"}
+{"t":9491,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Equipamiento rápido : Personnage en combat</font>"}
+{"t":10690,"dir":"out","s":"h1","ch":"game","line":"xE2|4|Combate"}
+{"t":10690,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'>Equipamiento rápido : Personnage en combat</font>"}
+{"t":11982,"dir":"in","s":"h1","ch":"game","line":"GdOK43"}
+{"t":11982,"dir":"in","s":"h1","ch":"game","line":"SC"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"AB38|Dcuno|200|8|0|80|-1|-1|-1|80389~19ba~1~~~100;7fcc3~283~2~~~100;8038c~1990~1~~~100;8038d~19a2~1~~~100;8038e~19b6~2~~~100;9325e~9a5~1~2~6f#1#0#0#0d0+1,f186#64#0#0#0d0+0~100;7f2db~76a~7~~~100;7f99b~19bd~1~~~100;7d0e7~9a9~1~~76#2#0#0#0d0+2,77#2#0#0#0d0+2,7b#2#0#0#0d0+2,7c#2#0#0#0d0+2,7e#2#0#0#0d0+2,f186#64#0#0#0d0+0~100;831aa~2d7~1~~~100;831ad~1cff~3~~~100;7f26f~19c0~1~~~100;7d0ed~27df~1~~325#7ea#398#6b0,,32e#0#0#2311,32e#0#0#20f7,32e#0#0#230f,32e#0#0#71eb,32e#0#0#20f4,32e#0#0#1fcb,32e#0#0#1c90,32e#0#0#71e9,32e#0#0#241f,32e#0#0#1fcf,32e#0#0#71ea,32e#0#0#2cd2,32e#0#0#1f89,32e#0#0#1d85,32e#0#0#1ef6,32e#0#0#71df,32e#0#0#71e1,32e#0#0#20f5,32e#0#0#71e7,32e#0#0#1c8f,32e#0#0#71e2,32e#0#0#1ae4,32e#0#0#2097,32e#0#0#1c8e,32e#0#0#1d57,32e#0#0#71e3,32e#0#0#71e8,32e#0#0#2cd3,32e#0#0#1fce,32e#0#0#71e6,32e#0#0#230b,32e#0#0#1fdc,32e#0#0#2096,32e#0#0#622,32e#0#0#620,32e#0#0#1ef4,32e#0#0#71e5,32e#0#0#1ee4,32e#0#0#20f6,32e#0#0#71e4,32e#0#0#2080,32e#0#0#22d5,32e#0#0#2420,32e#0#0#1c8d,32e#0#0#1fdc,32e#0#0#621,32e#0#0#1ef7,32e#0#0#2426,32e#0#0#2161,32e#0#0#71dd,32e#0#0#230c,32e#0#0#71de,32e#0#0#1fc7~0;7d0ec~9ae~1~~76#2#0#0#0d0+2,77#2#0#0#0d0+2,7b#2#0#0#0d0+2,7c#2#0#0#0d0+2,7e#2#0#0#0d0+2,f186#64#0#0#0d0+0~100;7d0eb~9ad~1~~76#2#0#0#0d0+2,77#2#0#0#0d0+2,7b#2#0#0#0d0+2,7c#2#0#0#0d0+2,7e#2#0#0#0d0+2,f186#64#0#0#0d0+0~100;7d0ea~9ac~1~~76#2#0#0#0d0+2,77#2#0#0#0d0+2,7b#2#0#0#0d0+2,7c#2#0#0#0d0+2,7e#2#0#0#0d0+2,f186#64#0#0#0d0+0~100;7d0e9~9ab~1~~76#2#0#0#0d0+2,77#2#0#0#0d0+2,7b#2#0#0#0d0+2,7c#2#0#0#0d0+2,7e#2#0#0#0d0+2,f186#64#0#0#0d0+0~100;7d0e8~9aa~1~~76#2#0#0#0d0+2,77#2#0#0#0d0+2,7b#2#0#0#0d0+2,7c#2#0#0#0d0+2,7e#2#0#0#0d0+2,f186#64#0#0#0d0+0~100;83738~1b01~1~~74#2#0#0#0d0+2,7c#9#0#0#0d0+9,7d#c#0#0#0d0+12,ae#c#0#0#0d0+12,f186#65#0#0#0d0+0~101;7f273~432d~5~~~100;7f272~16a~3c~~~100;8393d~3a9~1~~7b#1#0#0#0d0+1,f186#64#0#0#0d0+0~100;7f271~1999~1~~~100;8653e~1993~1~~~100;7f270~207~5d~~~100;7e63e~1d4~28~~6e#a#0#0#0d0+10~100;800b6~9aa~1~~76#1#0#0#0d0+1,77#2#0#0#0d0+2,7b#1#0#0#0d0+1,7c#2#0#0#0d0+2,7e#1#0#0#0d0+1,f186#64#0#0#0d0+0~100;83a76~1b03~1~~b2#1#0#0#0d0+1,7b#9#0#0#0d0+9,f186#64#0#0#0d0+0~100;"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"Ow300|10099"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"As7407232000,7407232000,7407232000|2992|996|199|0~0,0,1,0,0,0|1045,1045|10000,10000|247|100|7,1,0,0,8|4,0,0,0,4|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|1,0,0,0,1|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"ZPR|S|38|Dcuno|200|0|10|0|3703616000|3703616000|0|1|0,0,0,0,0,0|100,10,0,0,0,0"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"AI38"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"SL141~1~_;142~1~3;143~1~1;144~1~_;145~1~_;146~1~_;147~1~_;148~1~_;149~1~_;150~1~_;151~1~_;152~1~_;153~1~_;154~1~_;155~1~_;156~1~_;157~1~_;158~1~_;159~1~_;160~1~_;1908~1~_"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"Aa38"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"OQ520816|96"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"OQ520818|63"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"Ow306|10099"}
+{"t":11983,"dir":"in","s":"h1","ch":"game","line":"As7407232000,7407232000,7407232000|2992|996|199|0~0,0,1,0,0,0|1045,1045|10000,10000|247|100|7,1,0,0,8|4,0,0,0,4|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|1,0,0,0,1|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|"}
+{"t":11984,"dir":"in","s":"h1","ch":"game","line":"ZPR|S|38|Dcuno|200|0|10|22|3703616000|3703615978|0|1|0,0,0,0,0,0|100,10,0,0,0,0"}
+{"t":11984,"dir":"in","s":"h1","ch":"game","line":"Ow306|10099"}
+{"t":11984,"dir":"in","s":"h1","ch":"game","line":"As7407232000,7407232000,7407232000|3122|996|199|0~0,0,1,0,0,0|1045,1045|10000,10000|247|100|7,1,0,0,8|4,0,0,0,4|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|1,0,0,0,1|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|"}
+{"t":11984,"dir":"in","s":"h1","ch":"game","line":"ZPR|S|38|Dcuno|200|0|10|22|3703616000|3703615978|0|1|0,0,0,0,0,0|100,10,0,0,0,0"}
+{"t":11984,"dir":"in","s":"h1","ch":"game","line":"GE3645;0|38|0|2;38;Dcuno;200;160;0;7407232000;7407232000;7407232000;22;;;519~3,362~3;130|0;-1;31;2;0;1;0;0;0;;;;|"}
+{"t":11984,"dir":"out","s":"h1","ch":"game","line":"GC1"}
+{"t":11986,"dir":"in","s":"h1","ch":"game","line":"GCK|1|Dcuno"}
+{"t":12028,"dir":"in","s":"h1","ch":"game","line":"Ow306|10099"}
+{"t":12028,"dir":"in","s":"h1","ch":"game","line":"As7407232000,7407232000,7407232000|3122|996|199|0~0,0,1,0,0,0|1045,1045|10000,10000|247|100|7,1,0,0,8|4,0,0,0,4|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|1,0,0,0,1|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|0,0,0,0,0|"}
+{"t":12029,"dir":"in","s":"h1","ch":"game","line":"ZPR|S|38|Dcuno|200|0|10|22|3703616000|3703615978|0|1|0,0,0,0,0,0|100,10,0,0,0,0"}
+{"t":12029,"dir":"in","s":"h1","ch":"game","line":"GDM|10298|0802221745|7F7930253262516B317E52262F75726C3D5C7577475D545F51695123513134615A6C7F7B7260396F4E6C38762A23793779513D55656E60595A217D36713B287355223474516F35357054687832617A424E393F6C58264B767A4B6B59712868605F7D24393A2532624820407A7D585223774F5F472C253262412F36606467295F2D3B435F497D31214F4F6452655E5A3D6D702D6C6648"}
+{"t":12029,"dir":"out","s":"h1","ch":"game","line":"GD"}
+{"t":12029,"dir":"out","s":"h1","ch":"game","line":"GI"}
+{"t":12029,"dir":"in","s":"h1","ch":"game","line":"fC0"}
+{"t":12034,"dir":"in","s":"h1","ch":"game","line":"GDM|10298|0802221745||15|17|433|0|0|1|777|HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae7HaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGae5OaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaaeaaa7yHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaa5_HhGaeaaaX7HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae7MaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaae5iHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaae5oa7AHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaae5iHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGae5oaaaHhGae5maaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaX7HhaaeaaaaaHhaaeaaaaaHhGae5UiaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaa7DHhaaeaaaaaHhGae5oaaaHhGaeaaaaaHhaaeaae5jHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeJga7DHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhqaeaaa_4HhGaeaaaaaHhGaeaaaaaHhGae5maaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaX5HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaae5jHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeHlaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaa6IHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae5qaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaa5THhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaa|1"}
+{"t":12075,"dir":"in","s":"h1","ch":"game","line":"GM|+314;1;0;38;Dcuno;8;80^100;0;0,0,0,238;-1;-1;-1;,,,,;2;;;;;0;;0;"}
+{"t":12076,"dir":"in","s":"h1","ch":"game","line":"YAM|"}
+{"t":12076,"dir":"in","s":"h1","ch":"game","line":"GM|+364;1;0;-1;875;-4;9059^100;0;860000;3792b9;fed880;0,0,0,0,0;-1;0"}
+{"t":12076,"dir":"in","s":"h1","ch":"game","line":"GDF"}
+{"t":12076,"dir":"in","s":"h1","ch":"game","line":"GDK"}
+{"t":12076,"dir":"in","s":"h1","ch":"game","line":"fC0"}
+{"t":12076,"dir":"in","s":"h1","ch":"game","line":"EW+38|"}
+{"t":12076,"dir":"in","s":"h1","ch":"game","line":"GDD777"}
+{"t":12788,"dir":"out","s":"h1","ch":"game","line":"xD0"}
+{"t":12791,"dir":"in","s":"h1","ch":"game","line":"xC0|0|"}
+{"t":13693,"dir":"out","s":"h1","ch":"game","line":"xD2"}
+{"t":13694,"dir":"in","s":"h1","ch":"game","line":"xC2|0|"}
