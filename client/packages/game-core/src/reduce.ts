@@ -132,6 +132,7 @@ import {
   reduceZaapMapChange,
 } from "./reducers/zaap";
 import { reduceCraftAndHarvest } from "./state/craft";
+import { reduceFm } from "./state/fm";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
 import type { SessionState } from "./state/types";
 
@@ -449,8 +450,13 @@ export function reduce(
   packet: ServerPacket,
   now: number,
 ): SessionState {
+  // El taller moderno va antes que el nativo: este último consulta su `phase` (sprint 26 T4).
   return reduceCraftAndHarvest(
-    reducePacket(clearFinishedExchange(state), packet, now),
+    reduceFm(
+      reducePacket(clearFinishedExchange(state), packet, now),
+      packet,
+      now,
+    ),
     packet,
     now,
   );

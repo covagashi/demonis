@@ -1439,5 +1439,13 @@
   "panels.hdv.stats.days.30": "30 días",
   "panels.hdv.stats.origin.0": "Jugadores",
   "panels.hdv.stats.origin.1": "Automático",
-  "panels.hdv.stats.origin.2": "Ambos"
+  "panels.hdv.stats.origin.2": "Ambos",
+  "fm.history.title": "{outcome} · {rune}",
+  "fm.history.delta": "{sign}{amount} {effect} ({before} → {after})",
+  "fm.history.pit": "Pozo: {before} → {after} · {source}",
+  "fm.history.refused": "Rechazado",
+  "fm.source.bank": "Banco",
+  "fm.source.inventory": "Inventario",
+  "fm.effect.unknown": "Efecto {id}",
+  "fm.object.unknown": "Objeto {id}"
 }

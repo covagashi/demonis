@@ -223,6 +223,26 @@ function reduceRepeat(
   });
 }
 
+/**
+ * Con el taller moderno de forjamagia en uso (`demonis.fm`, sprint 26), la secuencia nativa que
+ * precede a cada `YFM|confirmed` (`EmKO+`, `EMKO+`, `EcK`, `EcEF`...) no debe tocar la mesa nativa
+ * ni abrir su resultado: el `CraftState` se crea con el `ECK3` pero queda intacto hasta que el
+ * jugador pasa al taller nativo (`phase === "native"`).
+ */
+function isModernFmNoise(state: SessionState, packet: ServerPacket): boolean {
+  const fm = state.demonis.fm;
+  if (fm === null || fm.phase === "native") return false;
+  switch (packet.kind) {
+    case "exchange.localMove":
+    case "exchange.distantMove":
+    case "job.craftResult":
+    case "job.craftRepeat":
+      return true;
+    default:
+      return false;
+  }
+}
+
 function reduceCraft(state: SessionState, packet: ServerPacket): SessionState {
   if (packet.kind === "exchange.create") {
     if (packet.type !== 3) {
@@ -245,6 +265,7 @@ function reduceCraft(state: SessionState, packet: ServerPacket): SessionState {
   }
   const craft = state.world.craft;
   if (craft === null) return state;
+  if (isModernFmNoise(state, packet)) return state;
   switch (packet.kind) {
     case "exchange.leave":
       return withCraft(state, null);

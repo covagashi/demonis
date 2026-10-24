@@ -97,6 +97,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "unread": [],
   },
   "demonis": {
+    "fm": null,
     "hdv": {
       "history": {
         "data": null,
