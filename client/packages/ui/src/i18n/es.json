@@ -1734,5 +1734,13 @@
   "panels.prestige.stat.percentDamage": "% daños",
   "panels.prestige.stat.resistancePercent": "% resistencias",
   "panels.prestige.stat.range": "Alcance",
-  "panels.prestige.refused": "No se pudo consultar el Prestigio ahora"
+  "panels.prestige.refused": "No se pudo consultar el Prestigio ahora",
+  "dialog.answer.53000": "Ver Gladiatrool",
+  "dialog.answer.53001": "Aceptar el Maratón",
+  "dialog.answer.53002": "Reclamar el Maratón",
+  "dialog.answer.53003": "Aceptar Los Doce",
+  "dialog.answer.53004": "Reclamar Los Doce",
+  "dialog.answer.53005": "Reclamar Karnage",
+  "dialog.answer.53006": "Aceptar el Sacheur",
+  "dialog.answer.53007": "Reclamar el Sacheur"
 }

@@ -2,7 +2,9 @@
  * Vista del diálogo con PNJ (sprint 22 T2): nombre del PNJ (`N.d[plantilla].n`), pregunta
  * (`dialog.D.q[id]`) y respuestas (`dialog.D.a[id]`) con `#n` sustituidos por los argumentos del
  * `DQ` (`formatEffect`). Los ids que el lang no conoce se muestran como `Pregunta <id>` y
- * `Respuesta <id>` (`docs/backlog.md`).
+ * `Respuesta <id>` (`docs/backlog.md`). Si el id no está en `dialog.D.a` y `localAnswers` lo trae
+ * (respuestas que añade el servidor, como las de Gladiatrool 53000..53007, sprint 29 T5), se
+ * muestra ese texto.
  */
 
 import { formatEffect } from "../items/effectText";
@@ -31,6 +33,7 @@ function text(value: unknown): string | null {
 export function selectDialogView(
   state: SessionState,
   lang: LangData,
+  localAnswers: Readonly<Record<number, string>> = {},
 ): DialogView | null {
   const dialog = state.dialog;
   if (dialog === null || dialog.questionId === null) return null;
@@ -48,10 +51,10 @@ export function selectDialogView(
         : formatEffect(question, dialog.args),
     answers: dialog.answers.map((id) => {
       const raw = text(dig(lang, "dialog", "D", "a", id));
-      return {
-        id,
-        text: raw === null ? `Respuesta ${id}` : formatEffect(raw, dialog.args),
-      };
+      if (raw === null) {
+        return { id, text: localAnswers[id] ?? `Respuesta ${id}` };
+      }
+      return { id, text: formatEffect(raw, dialog.args) };
     }),
   };
 }
