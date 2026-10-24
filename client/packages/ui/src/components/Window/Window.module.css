@@ -80,6 +80,18 @@
   cursor: pointer;
 }
 
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.actions + .close {
+  margin-left: 0;
+}
+
 .close:hover {
   filter: brightness(1.08);
 }

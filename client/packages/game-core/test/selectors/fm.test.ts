@@ -181,6 +181,7 @@ describe("selectFmView", () => {
       {
         id: 0,
         outcome: "SC",
+        runeTemplate: 1525,
         title: "SC · Runa Cha",
         lines: ["+1 Suerte (11 → 12)", "Pozo: 4 → 2 · Inventario"],
         tone: "sc",
@@ -207,9 +208,11 @@ describe("selectFmView", () => {
     s = run(s, { type: "fmAttempt" }).state;
     s = feed(reduce, s, [refused(2, "Nivel de oficio insuficiente.")]);
     const v = view(s);
-    expect(v.history.map((h) => [h.id, h.tone, h.title])).toEqual([
-      [0, "ec", "EC · Runa Pa Cha"],
-      [1, "refused", "Rechazado"],
+    expect(
+      v.history.map((h) => [h.id, h.tone, h.title, h.runeTemplate]),
+    ).toEqual([
+      [0, "ec", "EC · Runa Pa Cha", 1550],
+      [1, "refused", "Rechazado", null],
     ]);
     expect(v.history[0]?.lines).toEqual([
       "-2 Suerte (12 → 10)",

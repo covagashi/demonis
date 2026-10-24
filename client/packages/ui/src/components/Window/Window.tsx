@@ -34,6 +34,8 @@ export interface WindowProps {
   initialFocus?: string;
   /** Tono de la cabecera: `danger` la pinta de rojo (derrota de pelea, sprint 18). */
   tone?: "danger";
+  /** Botones de la cabecera, a la izquierda del de cerrar (sprint 26: «Componentes especiales»). */
+  headerActions?: ReactNode;
   children: ReactNode;
 }
 
@@ -56,6 +58,7 @@ export function Window({
   shortcut,
   initialFocus,
   tone,
+  headerActions,
   children,
 }: WindowProps): ReactElement {
   const manager = useWindowManager();
@@ -154,6 +157,9 @@ export function Window({
         </h2>
         {shortcut !== undefined && (
           <kbd className={styles.shortcut}>{shortcut}</kbd>
+        )}
+        {headerActions !== undefined && (
+          <div className={styles.actions}>{headerActions}</div>
         )}
         <button
           type="button"

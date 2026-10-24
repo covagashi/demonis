@@ -94,6 +94,8 @@ export interface FmViewHistoryEntry {
   /** Estable mientras la entrada exista (cuenta desde la apertura del taller). */
   id: number;
   outcome: "SC" | "SN" | "EC" | null;
+  /** Runa del intento (icono de la tarjeta); `null` en los rechazos. */
+  runeTemplate: number | null;
   title: string;
   lines: string[];
   tone: "sc" | "sn" | "ec" | "refused";
@@ -212,6 +214,7 @@ function attemptView(
   return {
     id,
     outcome: entry.outcome,
+    runeTemplate: entry.runeTemplate,
     title: text("fm.history.title", {
       outcome: entry.outcome,
       rune: runeName(lang, entry.runeTemplate),
@@ -232,6 +235,7 @@ function historyView(
   return {
     id,
     outcome: null,
+    runeTemplate: null,
     title: text("fm.history.refused"),
     lines: [entry.notice],
     tone: "refused",
