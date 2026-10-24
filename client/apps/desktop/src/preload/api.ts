@@ -38,4 +38,5 @@ export type StoreKey =
   | "heroes.roster"
   | "heroes.controls"
   | "heroes.preferences"
-  | "ui.layout";
+  | "ui.layout"
+  | "demonis.achievements";

@@ -40,6 +40,10 @@
  */
 import type { ParseContext } from "./context";
 import { ACCOUNT_ENTRIES, type AccountPacket } from "./packets/account";
+import {
+  ACHIEVEMENT_ENTRIES,
+  type AchievementPacket,
+} from "./packets/achievements";
 import { ACTOR_ENTRIES, type ActorPacket } from "./packets/actor";
 import { BASIC_ENTRIES, type BasicPacket } from "./packets/basic";
 import { CHAR_ENTRIES, type CharPacket } from "./packets/char";
@@ -110,6 +114,7 @@ export type ServerPacket =
   | ZaapPacket
   | HdvPacket
   | FmPacket
+  | AchievementPacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -168,6 +173,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...ZAAP_ENTRIES,
   ...HDV_ENTRIES,
   ...FM_ENTRIES,
+  ...ACHIEVEMENT_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

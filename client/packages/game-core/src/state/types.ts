@@ -27,6 +27,7 @@ import type { Actor } from "../actors/types";
 import type { ChatLine } from "../chat/types";
 import type { CellData } from "../rules/mapdata";
 import type { LinkStatus, SessionId } from "../transport";
+import type { AchievementsState } from "./achievements";
 import type {
   DuelState,
   FightResult,
@@ -556,6 +557,8 @@ export interface DemonisState {
   readonly hdv: DemonisHdvState;
   /** Taller de forjamagia moderno (sprint 26 T4); `null` fuera de un taller de forjamagia. */
   readonly fm: FmState | null;
+  /** Logros del personaje (`ZHA`, sprint 27 T3). */
+  readonly achievements: AchievementsState;
   readonly [flag: string]: unknown;
 }
 /**

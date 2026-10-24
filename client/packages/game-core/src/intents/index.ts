@@ -11,6 +11,15 @@ import {
   requestRandomNameIntent,
   selectCharacterIntent,
 } from "./account";
+import {
+  achievementClaimAllIntent,
+  achievementClaimIntent,
+  achievementDetailIntent,
+  achievementPinnedRefreshIntent,
+  achievementRewardsIntent,
+  achievementsListIntent,
+  achievementsOpenIntent,
+} from "./achievements";
 import { adminCommandIntent, requestMapIntent } from "./basic";
 import {
   boostStatIntent,
@@ -449,6 +458,13 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   setJobOptions: true,
   say: true,
   runCommand: true,
+  achievementsOpen: true,
+  achievementsList: true,
+  achievementDetail: true,
+  achievementRewards: true,
+  achievementClaim: true,
+  achievementClaimAll: true,
+  achievementPinnedRefresh: true,
   setChannel: true,
   toggleChannel: true,
   whisper: true,
@@ -713,6 +729,20 @@ export function handleIntent(
       return setFriendNotifyIntent(state, intent, now);
     case "runCommand":
       return runCommandIntent(state, intent, now);
+    case "achievementsOpen":
+      return achievementsOpenIntent(state, intent, now);
+    case "achievementsList":
+      return achievementsListIntent(state, intent, now);
+    case "achievementDetail":
+      return achievementDetailIntent(state, intent, now);
+    case "achievementRewards":
+      return achievementRewardsIntent(state, intent, now);
+    case "achievementClaim":
+      return achievementClaimIntent(state, intent, now);
+    case "achievementClaimAll":
+      return achievementClaimAllIntent(state, intent, now);
+    case "achievementPinnedRefresh":
+      return achievementPinnedRefreshIntent(state, intent, now);
     case "say":
       return sayIntent(state, intent, now);
     case "setChannel":
