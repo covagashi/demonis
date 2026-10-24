@@ -500,6 +500,22 @@ describe("actor packets", () => {
     });
   });
 
+  it("parses GM fighter monster with the Roublard bomb marker after the team", () => {
+    // SINTÉTICO: `feature/modernclass/combat/RoublardBombManager.java:126-127` añade
+    // `;DM1857=PASSIVE_BOMB` al GM de la bomba (`fight/Fighter.java:1761-1778`, tipo 2).
+    const line =
+      "GM|+55;1;0;-2;21001;-2;31562^100;1;-1;-1;-1;0,0,0,0;30;0;0;0;0;0;0;0;0;0;0;DM1857=PASSIVE_BOMB";
+    expect(firstActor(parse(line, FIGHT))).toMatchObject({
+      type: "fighterMonster",
+      id: -2,
+      templateId: 21001,
+      gfx: gfx100(31562),
+      lp: 30,
+      team: 0,
+      lpMax: null,
+    });
+  });
+
   it("parses GM fighter collector", () => {
     const line = "GM|+160;1;0;-5;1,1;-6;6000^100;12;1;2;4;6;6;6;6;6;6;6;1";
     expect(parse(line, FIGHT)).toEqual({

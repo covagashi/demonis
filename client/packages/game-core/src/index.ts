@@ -100,7 +100,11 @@ export {
 export {
   MODERN_CLASSES,
   type ModernClass,
+  type ModernClassGfx,
   modernClassById,
+  ROUBLARD_WALL_CELL_SKIN,
+  resolvePlayerGfx,
+  SPELL_CLIP_ENTITIES,
 } from "./data/modernClasses";
 export {
   type BatchProgress,

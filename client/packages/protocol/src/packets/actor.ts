@@ -811,8 +811,19 @@ function parseFighterMonster(f: readonly string[], base: ActorBase): ActorWire {
     mp: reqInt(f, 14, "GM.mp"),
     resistances: long ? numbersAt(f, 15, 7, "GM.resistance") : [],
     team: reqInt(f, long ? 22 : 15, "GM.team"),
-    lpMax: nullableInt(f, long ? 23 : 16, "GM.lpMax"),
+    lpMax: monsterLpMax(f, long ? 23 : 16),
   };
+}
+
+/**
+ * Vida máxima opcional tras el equipo. Demonis pone ahí además marcas de texto: la bomba del
+ * Roublard llega con `;DM1857=PASSIVE_BOMB` (`feature/modernclass/combat/RoublardBombManager.java:126-127`),
+ * que el Flash copia sin validar a `LPmax` (`dofus/aks/extend/GameIn.as:199`). Una marca `DM…` es
+ * `null`; cualquier otro texto no numérico sigue siendo un error.
+ */
+function monsterLpMax(f: readonly string[], i: number): number | null {
+  if (/^DM\d+=/.test(field(f, i))) return null;
+  return nullableInt(f, i, "GM.lpMax");
 }
 
 // fight/Fighter.java:1771-1781 (tipo 5)
