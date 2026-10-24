@@ -528,7 +528,7 @@ pnpm test:e2e -- sprint27                   # 1 passed contra Demonis en docker
 
 | # | Pregunta | Impacto | Opción provisional |
 |---|---|---|---|
-| 1 | Correspondencia exacta entre supertipos de objeto y las pestañas Equipos / Consumibles / Recursos / Cosméticos del Flash (INFERIDA) | Bajo | La tabla del contexto; si una captura del Flash la contradice, se corrige con test |
-| 2 | Regla del loader para elegir el icono de un logro (163 de 184 sin SWF propio) | Bajo | `<sourceId>` → `monsters/<sourceId>` → icono de categoría |
-| 3 | ¿El loader manda `BM*|.succes …|` con `|` final o sin él? | Bajo | Con `|` final (formato de `say`); T1 paso 4 lo confirma |
-| 4 | Significado de `context` (`multiplier`, `prospecting`, `pity`) en la ficha del bestiario | Bajo | Se muestran como datos con etiqueta literal, sin interpretar |
+| 1 | Correspondencia exacta entre supertipos de objeto y las pestañas Equipos / Consumibles / Recursos / Cosméticos del Flash (INFERIDA) | Resuelta (revisión final, 24-oct-2026), provisional hasta capturar el Flash | Se aplica la tabla del contexto: los 3 780 ids caen en una pestaña sin ninguno sin supertipo (equipment 1 750, resource 1 445, consumable 541, cosmetic 44) |
+| 2 | Regla del loader para elegir el icono de un logro (163 de 184 sin SWF propio) | Resuelta (revisión final, 24-oct-2026), provisional hasta capturar el Flash | `achievements/<sourceId>` → `achievements/monsters/<sourceId>` → `category-icons/<slug>` de la categoría pedida; en Síntesis sin icono propio, marcador genérico. Solo consulta `manifest.json` |
+| 3 | ¿El loader manda `BM*\|.succes …\|` con `\|` final o sin él? | Resuelta (T1, 24-oct-2026), provisional hasta capturar el Flash | Con `\|` final: el servidor responde bien a todas las variantes grabadas (goldens `demonis/achievements-*`) |
+| 4 | Significado de `context` (`multiplier`, `prospecting`, `pity`) en la ficha del bestiario | Resuelta (T7, 24-oct-2026) | Se muestran como datos con etiqueta literal en la cabecera de SmartLoot, sin interpretar |
