@@ -1,0 +1,87 @@
+/* Logros seguidos (sprint 27, T6): panel flotante de 260 arriba a la derecha, bajo MapInfo. */
+
+.panel {
+  position: absolute;
+  top: calc(56 * var(--u));
+  right: var(--space-4);
+  z-index: var(--z-hud);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: calc(260 * var(--u));
+  font-family: var(--font-ui);
+  pointer-events: none;
+}
+
+.block {
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  color: var(--c-wpm-text);
+  background: var(--c-wpm-bg);
+  border: var(--bw-1) solid var(--c-wpm-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-wpm);
+  pointer-events: auto;
+}
+
+.block[data-state="2"] {
+  border-color: var(--c-ok);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-m);
+  color: var(--c-wpm-title);
+}
+
+.head b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unpin {
+  flex: none;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  padding: 0;
+  font-size: var(--fs-m);
+  line-height: 1;
+  color: var(--c-wpm-text);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-s);
+}
+
+.unpin:hover,
+.unpin:focus-visible {
+  background: var(--c-wpm-hover);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bw-2);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  font-size: var(--fs-s);
+  list-style: none;
+}
+
+.lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.lines li span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

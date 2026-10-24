@@ -23,6 +23,7 @@ import { hydrateChatSettings } from "./hud/chatSettings";
 import { hydrateFightSettings } from "./hud/fightSettings";
 import { countSends } from "./net/countingTransport";
 import { createElectronTransport } from "./net/electronTransport";
+import { AchievementsHost } from "./panels/AchievementsHost";
 import { CharacterPanels } from "./panels/CharacterPanels";
 import { CraftHost } from "./panels/CraftHost";
 import { DialogHost } from "./panels/DialogHost";
@@ -194,6 +195,7 @@ async function start(): Promise<void> {
           <ParkHost lang={lang} />
           <CraftHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <FmHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <AchievementsHost assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }
