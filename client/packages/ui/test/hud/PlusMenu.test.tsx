@@ -87,19 +87,15 @@ describe("PlusMenu", () => {
     expect(onOpenWindow).toHaveBeenLastCalledWith("encyclopedia");
 
     openMenu();
-    const dual = screen.getByRole("menuitem", { name: "Doble clase" });
-    const commands = screen.getByRole("menuitem", { name: "Comandos" });
-    expect(dual.getAttribute("aria-disabled")).toBe("true");
-    expect(commands.getAttribute("aria-disabled")).toBe("true");
-    fireEvent.click(dual);
-    fireEvent.click(commands);
-    expect(onOpenWindow).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Doble clase" }));
+    expect(onOpenWindow).toHaveBeenLastCalledWith("dual-class");
 
-    hover(dual);
-    await act(async () => {
-      vi.advanceTimersByTime(140);
-    });
-    expect(screen.getAllByText("Disponible en el sprint 28").length).toBe(1);
+    openMenu();
+    const commands = screen.getByRole("menuitem", { name: "Comandos" });
+    expect(commands.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(commands);
+    expect(onOpenWindow).toHaveBeenCalledTimes(3);
+
     hover(commands);
     await act(async () => {
       vi.advanceTimersByTime(400);

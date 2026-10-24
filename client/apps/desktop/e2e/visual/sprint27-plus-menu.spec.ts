@@ -4,7 +4,7 @@
  *
  * Escenario `fixtures/scenarios/sprint27-achievements.jsonl` (T1): `ZHA|N|38|11` tras entrar en el
  * mapa, así que Logros lleva la insignia «11». La prueba abre el menú y pasa el ratón por
- * «Doble clase» para enseñar su tooltip.
+ * «Comandos» para enseñar su tooltip.
  */
 
 import { mkdtempSync, rmSync } from "node:fs";
@@ -78,8 +78,8 @@ test("sprint27: plus menu open with claimable badge", async () => {
     await expect(menu).toBeVisible();
     await expect(menu.getByRole("menuitem")).toHaveCount(4);
     await expect(menu.locator('[data-part="claimable"]')).toHaveText("11");
-    await menu.getByRole("menuitem", { name: "Doble clase" }).hover();
-    await expect(page.getByText("Disponible en el sprint 28")).toBeVisible();
+    await menu.getByRole("menuitem", { name: "Comandos" }).hover();
+    await expect(page.getByText("Pendiente (backlog)")).toBeVisible();
     await still(page);
     await expect(page).toHaveScreenshot("sprint27-plus-menu.png", shot);
   } finally {

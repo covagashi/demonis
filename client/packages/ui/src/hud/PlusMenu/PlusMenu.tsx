@@ -6,7 +6,7 @@ import { HudTip } from "../HudTip";
 import styles from "./PlusMenu.module.css";
 
 /** Ventanas que el menú «+» pide abrir, por el `id` con el que se registran en `WindowManager`. */
-export type PlusWindowId = "achievements" | "encyclopedia";
+export type PlusWindowId = "achievements" | "encyclopedia" | "dual-class";
 
 interface PlusEntry {
   id: "achievements" | "encyclopedia" | "dualClass" | "commands";
@@ -25,7 +25,7 @@ export const PLUS_ENTRIES: readonly PlusEntry[] = [
   {
     id: "dualClass",
     icon: "dualclass.webp",
-    disabledKey: "hud.plus.dualClassSoon",
+    window: "dual-class",
   },
   {
     id: "commands",

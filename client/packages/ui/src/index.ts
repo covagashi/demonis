@@ -232,6 +232,12 @@ export type {
 } from "./panels/dialog";
 export { NpcDialog } from "./panels/dialog";
 export type {
+  DualClassInfo,
+  DualClassSpell,
+  DualClassWindowProps,
+} from "./panels/dual-class";
+export { DUAL_CLASS_PAGE_SIZE, DualClassWindow } from "./panels/dual-class";
+export type {
   EncyclopediaData,
   EncyclopediaItem,
   EncyclopediaWindowProps,
