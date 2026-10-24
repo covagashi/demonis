@@ -18,7 +18,7 @@ import {
   spellLevelRow,
 } from "../spells/spellInfo";
 import type { SessionState } from "../state/types";
-import { selectXpProgress } from "./hud";
+import { selectXpBar } from "./hud";
 
 type Rec = Readonly<Record<string, unknown>>;
 
@@ -63,7 +63,18 @@ export interface CharacterSheet {
   classId: number;
   className: string;
   level: number;
-  xp: { current: number; min: number; max: number; progress: number };
+  /**
+   * `progress` sale de `selectXpBar` (sprint 28): en modo `prestige` es el porcentaje del rango
+   * y `rank` el rango actual; en modo `level`, `rank` es `null`.
+   */
+  xp: {
+    current: number;
+    min: number;
+    max: number;
+    progress: number;
+    mode: "level" | "prestige";
+    rank: number | null;
+  };
   energy: { current: number; max: number };
   hp: { current: number; max: number };
   ap: number;
@@ -88,6 +99,19 @@ function className(classId: number, lang: LangData): string {
 }
 
 /** Ficha de personaje; `null` mientras no hay personaje o no ha llegado el primer `As`. */
+function xpBarFields(state: SessionState): {
+  progress: number;
+  mode: "level" | "prestige";
+  rank: number | null;
+} {
+  const bar = selectXpBar(state);
+  return {
+    progress: bar.progress,
+    mode: bar.mode,
+    rank: bar.mode === "prestige" ? bar.rank : null,
+  };
+}
+
 export function selectCharacterSheet(
   state: SessionState,
   lang: LangData,
@@ -118,7 +142,7 @@ export function selectCharacterSheet(
     classId: character.classId,
     className: className(character.classId, lang),
     level: character.level,
-    xp: { ...stats.xp, progress: selectXpProgress(state) },
+    xp: { ...stats.xp, ...xpBarFields(state) },
     energy: stats.energy,
     hp: stats.hp,
     ap: stats.ap,

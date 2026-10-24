@@ -35,6 +35,21 @@ export interface DemonisOut {
    * `AchievementRuntime.java:184-202`.
    */
   achievementCommand(args: AchievementArgs): string;
+  /** `YDQ`: pide el estado de la doble clase; responde `YDC` (`game/GameClient.java:482-485`). */
+  dualClassQuery(): string;
+  /**
+   * `YDS|<classId>`: elige la clase secundaria (`GameClient.java:487-501`). Lanza `RangeError`
+   * si `classId` no es un entero seguro.
+   */
+  dualClassChoose(classId: number): string;
+  /** `YDR`: quita la clase secundaria (`GameClient.java:502-505`). */
+  dualClassRemove(): string;
+  /**
+   * `YPR|OPEN` (estado y catálogo) o `YPR|STATE` (solo estado), `GameClient.java:389` y
+   * `feature/prestige/PrestigeRuntime.java:45-48`. El servidor ignora una petición a menos de
+   * 300 ms de la anterior.
+   */
+  prestige(open: boolean): string;
 }
 
 const FM_MAX_LINE = 250;
@@ -103,6 +118,26 @@ function heroesEnable(): string {
   return "YHQE1";
 }
 
+// game/GameClient.java:482 (comparación exacta con "YDQ")
+function dualClassQuery(): string {
+  return "YDQ";
+}
+
+// game/GameClient.java:487-495 (`Integer.parseInt(data[1])`)
+function dualClassChoose(classId: number): string {
+  return `YDS|${wireInt(classId, "YDS.classId")}`;
+}
+
+// game/GameClient.java:502 (comparación exacta con "YDR")
+function dualClassRemove(): string {
+  return "YDR";
+}
+
+// feature/prestige/PrestigeRuntime.java:45-48
+function prestige(open: boolean): string {
+  return open ? "YPR|OPEN" : "YPR|STATE";
+}
+
 export const demonis: DemonisOut = Object.freeze({
   cancelAutopilot,
   attackGroup,
@@ -111,4 +146,8 @@ export const demonis: DemonisOut = Object.freeze({
   fmAttempt,
   fmClose,
   achievementCommand,
+  dualClassQuery,
+  dualClassChoose,
+  dualClassRemove,
+  prestige,
 });

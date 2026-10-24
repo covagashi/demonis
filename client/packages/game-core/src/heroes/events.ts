@@ -7,8 +7,8 @@ import type { SessionState } from "../state/types";
 import type { HeroEvent } from "./types";
 
 function prestigeOf(state: SessionState): number | null {
-  const value = state.demonis.prestige;
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
+  const rank = state.demonis.prestige?.rank;
+  return typeof rank === "number" && Number.isFinite(rank) ? rank : null;
 }
 
 /**
@@ -18,7 +18,7 @@ function prestigeOf(state: SessionState): number | null {
  *
  * - `character`: el personaje pasa de `null` a uno con id (tras `ASK`) o cambia su `id`.
  * - `world`: fase `world` con mapa y (entra en `world` o cambia el id del mapa).
- * - `prestige`: solo si `demonis.prestige` es un número que cambia (lo añade el sprint 28).
+ * - `prestige`: cuando cambia `demonis.prestige?.rank` (`ZPR|S`, sprint 28); dato `prestige = rank`.
  * - `disconnect`: la fase pasa a `closed`.
  */
 export function deriveHeroEvents(

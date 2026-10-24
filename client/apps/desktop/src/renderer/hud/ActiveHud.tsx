@@ -18,7 +18,8 @@ import {
   selectMinimap,
   selectQuickBar,
   selectSpellBar,
-  selectXpProgress,
+  selectXpBar,
+  type XpBar,
 } from "@dc/game-core";
 import {
   Banner,
@@ -50,6 +51,19 @@ import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellBarInfo } from "./langLookup";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
+
+/** Campos de `Banner.xp` que salen de `selectXpBar` (modo nivel o Prestigio, sprint 28). */
+function xpBarProps(bar: XpBar): {
+  progress: number;
+  mode: "level" | "prestige";
+  rank: number | null;
+} {
+  return {
+    progress: bar.progress,
+    mode: bar.mode,
+    rank: bar.mode === "prestige" ? bar.rank : null,
+  };
+}
 
 /**
  * Mientras el personaje regenera vida, el corazón se repinta cada `min(1000, msPerHp)` ms (con
@@ -282,7 +296,7 @@ export function ActiveBanner({
           : {
               current: stats.xp.current,
               max: stats.xp.max,
-              progress: selectXpProgress(state),
+              ...xpBarProps(selectXpBar(state)),
             }
       }
       fighting={fighting}

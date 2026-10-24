@@ -40,6 +40,7 @@ import type {
 import { autoReplies, type Effect } from "./autoReplies";
 import { reduceLink } from "./link";
 import { parseContextOf } from "./parseContext";
+import { SpacedSender } from "./spacedSend";
 
 type Role = Endpoint["role"];
 
@@ -182,6 +183,12 @@ export function createSession(opts: CreateSessionOptions): Session {
       state.chat.channels.includes("*"),
   });
 
+  // Envíos con separación mínima (sprint 28 T2): `YPR|OPEN` y `YPR|STATE` a 350 ms entre sí.
+  const spaced = new SpacedSender({
+    clock,
+    send: (line) => transport.send(id, line),
+  });
+
   function applyLocal(ev: LocalEvent): void {
     if (disposed) return;
     state = reduceLocal(state, ev, clock.now());
@@ -305,6 +312,14 @@ export function createSession(opts: CreateSessionOptions): Session {
         case "command":
           commands.enqueue(effect.text, { key: effect.key });
           break;
+        case "sendSpaced":
+          spaced.request({
+            key: effect.key,
+            line: effect.line,
+            gapMs: effect.gapMs,
+            ...(effect.weak === true ? { weak: true } : {}),
+          });
+          break;
         case "sendCredentials": {
           const creds = credentials;
           // La contraseña se borra tras el primer `HC`, haya o no cifrado.
@@ -426,6 +441,7 @@ export function createSession(opts: CreateSessionOptions): Session {
       disposed = true;
       scheduler.dispose();
       commands.dispose();
+      spaced.dispose();
       offLine();
       offStatus();
       queue.length = 0;

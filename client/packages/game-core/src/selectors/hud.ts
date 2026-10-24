@@ -68,6 +68,37 @@ export function selectXpProgress(state: SessionState): number {
   return Math.min(1, Math.max(0, (current - min) / (max - min)));
 }
 
+/** Barra de experiencia del banner y de Características (sprint 28 T2). */
+export type XpBar =
+  | { mode: "level"; progress: number }
+  | { mode: "prestige"; rank: number; progress: number };
+
+/** Nivel máximo: a partir de él la barra muestra el Prestigio (`PrestigePolicy.java:10`). */
+export const PRESTIGE_LEVEL = 200;
+
+/**
+ * Qué barra pintar. Modo Prestigio solo con nivel 200, Prestigio activo (`enabled`) y
+ * `rank < max`; `progress` es `percent / 10000` en [0, 1]. En cualquier otro caso, la barra de
+ * nivel (`selectXpProgress`).
+ */
+export function selectXpBar(state: SessionState): XpBar {
+  const prestige = state.demonis.prestige;
+  if (
+    prestige !== null &&
+    state.character !== null &&
+    state.character.level >= PRESTIGE_LEVEL &&
+    prestige.enabled &&
+    prestige.rank < prestige.max
+  ) {
+    return {
+      mode: "prestige",
+      rank: prestige.rank,
+      progress: Math.min(1, Math.max(0, prestige.percent / 10000)),
+    };
+  }
+  return { mode: "level", progress: selectXpProgress(state) };
+}
+
 export interface BannerSheet {
   name: string;
   className: string;
