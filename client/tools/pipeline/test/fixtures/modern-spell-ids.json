@@ -1,0 +1,1084 @@
+{
+  "schema": 1,
+  "source": "demonis_login.demonis_modern_spell_definition + demonis_modern_spell_legacy_bridge",
+  "spells": [
+    {
+      "demonisSpellId": 13444,
+      "classId": 21,
+      "name": "Explobombe",
+      "legacySpellId": 21001,
+      "position": 1
+    },
+    {
+      "demonisSpellId": 13435,
+      "classId": 21,
+      "name": "Tornabombe",
+      "legacySpellId": 21003,
+      "position": 2
+    },
+    {
+      "demonisSpellId": 13436,
+      "classId": 21,
+      "name": "Bombe à Eau",
+      "legacySpellId": 21005,
+      "position": 3
+    },
+    {
+      "demonisSpellId": 13491,
+      "classId": 21,
+      "name": "Sismobombe",
+      "legacySpellId": 21007,
+      "position": 4
+    },
+    {
+      "demonisSpellId": 13432,
+      "classId": 21,
+      "name": "Détonateur",
+      "legacySpellId": 21009,
+      "position": 5
+    },
+    {
+      "demonisSpellId": 13442,
+      "classId": 21,
+      "name": "Pulsar",
+      "legacySpellId": 21011,
+      "position": 6
+    },
+    {
+      "demonisSpellId": 13440,
+      "classId": 21,
+      "name": "Espingole",
+      "legacySpellId": 21013,
+      "position": 7
+    },
+    {
+      "demonisSpellId": 13434,
+      "classId": 21,
+      "name": "Botte",
+      "legacySpellId": 21015,
+      "position": 8
+    },
+    {
+      "demonisSpellId": 13477,
+      "classId": 21,
+      "name": "Recel",
+      "legacySpellId": 21017,
+      "position": 9
+    },
+    {
+      "demonisSpellId": 14415,
+      "classId": 21,
+      "name": "Bombarde",
+      "legacySpellId": 21019,
+      "position": 10
+    },
+    {
+      "demonisSpellId": 13437,
+      "classId": 21,
+      "name": "Aimantation",
+      "legacySpellId": 21021,
+      "position": 11
+    },
+    {
+      "demonisSpellId": 13439,
+      "classId": 21,
+      "name": "Entourloupe",
+      "legacySpellId": 21023,
+      "position": 12
+    },
+    {
+      "demonisSpellId": 13429,
+      "classId": 21,
+      "name": "Roublabot",
+      "legacySpellId": 21025,
+      "position": 13
+    },
+    {
+      "demonisSpellId": 13438,
+      "classId": 21,
+      "name": "Dagues Boomerang",
+      "legacySpellId": 21027,
+      "position": 14
+    },
+    {
+      "demonisSpellId": 13431,
+      "classId": 21,
+      "name": "Roublardise",
+      "legacySpellId": 21029,
+      "position": 15
+    },
+    {
+      "demonisSpellId": 13433,
+      "classId": 21,
+      "name": "Extraction",
+      "legacySpellId": 21031,
+      "position": 16
+    },
+    {
+      "demonisSpellId": 13445,
+      "classId": 21,
+      "name": "Rémission",
+      "legacySpellId": 21033,
+      "position": 17
+    },
+    {
+      "demonisSpellId": 13473,
+      "classId": 21,
+      "name": "Mousquet",
+      "legacySpellId": 21035,
+      "position": 18
+    },
+    {
+      "demonisSpellId": 13441,
+      "classId": 21,
+      "name": "Poudre",
+      "legacySpellId": 21037,
+      "position": 19
+    },
+    {
+      "demonisSpellId": 13443,
+      "classId": 21,
+      "name": "Resquille",
+      "legacySpellId": 21039,
+      "position": 20
+    },
+    {
+      "demonisSpellId": 13446,
+      "classId": 21,
+      "name": "Dernier Souffle",
+      "legacySpellId": 21041,
+      "position": 21
+    },
+    {
+      "demonisSpellId": 13450,
+      "classId": 21,
+      "name": "Kaboom",
+      "legacySpellId": 21043,
+      "position": 22
+    },
+    {
+      "demonisSpellId": 13425,
+      "classId": 22,
+      "name": "Brincadeira",
+      "legacySpellId": 22001,
+      "position": 1
+    },
+    {
+      "demonisSpellId": 13420,
+      "classId": 22,
+      "name": "Catalepsie",
+      "legacySpellId": 22003,
+      "position": 2
+    },
+    {
+      "demonisSpellId": 13391,
+      "classId": 22,
+      "name": "Parafuso",
+      "legacySpellId": 22005,
+      "position": 3
+    },
+    {
+      "demonisSpellId": 13415,
+      "classId": 22,
+      "name": "Cavalcade",
+      "legacySpellId": 22007,
+      "position": 4
+    },
+    {
+      "demonisSpellId": 13386,
+      "classId": 22,
+      "name": "Masque de l'Intrépide",
+      "legacySpellId": 22009,
+      "position": 5
+    },
+    {
+      "demonisSpellId": 13397,
+      "classId": 22,
+      "name": "Plastron",
+      "legacySpellId": 22011,
+      "position": 6
+    },
+    {
+      "demonisSpellId": 13403,
+      "classId": 22,
+      "name": "Appui",
+      "legacySpellId": 22013,
+      "position": 7
+    },
+    {
+      "demonisSpellId": 13387,
+      "classId": 22,
+      "name": "Masque du Pleutre",
+      "legacySpellId": 22015,
+      "position": 8
+    },
+    {
+      "demonisSpellId": 13422,
+      "classId": 22,
+      "name": "Ponteira",
+      "legacySpellId": 22017,
+      "position": 9
+    },
+    {
+      "demonisSpellId": 13388,
+      "classId": 22,
+      "name": "Masque du Psychopathe",
+      "legacySpellId": 22019,
+      "position": 10
+    },
+    {
+      "demonisSpellId": 13394,
+      "classId": 22,
+      "name": "Furia",
+      "legacySpellId": 22021,
+      "position": 11
+    },
+    {
+      "demonisSpellId": 13398,
+      "classId": 22,
+      "name": "Tortoruga",
+      "legacySpellId": 22023,
+      "position": 12
+    },
+    {
+      "demonisSpellId": 13395,
+      "classId": 22,
+      "name": "Cabriole",
+      "legacySpellId": 22025,
+      "position": 13
+    },
+    {
+      "demonisSpellId": 13401,
+      "classId": 22,
+      "name": "Débandade",
+      "legacySpellId": 22027,
+      "position": 14
+    },
+    {
+      "demonisSpellId": 13423,
+      "classId": 22,
+      "name": "Inferno",
+      "legacySpellId": 22029,
+      "position": 15
+    },
+    {
+      "demonisSpellId": 13400,
+      "classId": 22,
+      "name": "Reuche",
+      "legacySpellId": 22031,
+      "position": 16
+    },
+    {
+      "demonisSpellId": 13393,
+      "classId": 22,
+      "name": "Apathie",
+      "legacySpellId": 22033,
+      "position": 17
+    },
+    {
+      "demonisSpellId": 13396,
+      "classId": 22,
+      "name": "Boliche",
+      "legacySpellId": 22035,
+      "position": 18
+    },
+    {
+      "demonisSpellId": 13402,
+      "classId": 22,
+      "name": "Fougue",
+      "legacySpellId": 22037,
+      "position": 19
+    },
+    {
+      "demonisSpellId": 13399,
+      "classId": 22,
+      "name": "Transe",
+      "legacySpellId": 22039,
+      "position": 20
+    },
+    {
+      "demonisSpellId": 13424,
+      "classId": 22,
+      "name": "Grimace",
+      "legacySpellId": 22041,
+      "position": 21
+    },
+    {
+      "demonisSpellId": 18651,
+      "classId": 22,
+      "name": "Carnavalo",
+      "legacySpellId": 22043,
+      "position": 22
+    },
+    {
+      "demonisSpellId": 13875,
+      "classId": 23,
+      "name": "Longue-vue",
+      "legacySpellId": 23026,
+      "position": 1
+    },
+    {
+      "demonisSpellId": 13866,
+      "classId": 23,
+      "name": "Amarrage",
+      "legacySpellId": 23002,
+      "position": 2
+    },
+    {
+      "demonisSpellId": 13834,
+      "classId": 23,
+      "name": "Torpille",
+      "legacySpellId": 23042,
+      "position": 3
+    },
+    {
+      "demonisSpellId": 13836,
+      "classId": 23,
+      "name": "Sabotage",
+      "legacySpellId": 23033,
+      "position": 4
+    },
+    {
+      "demonisSpellId": 13824,
+      "classId": 23,
+      "name": "Harponneuse",
+      "legacySpellId": 23025,
+      "position": 5
+    },
+    {
+      "demonisSpellId": 13826,
+      "classId": 23,
+      "name": "Évolution",
+      "legacySpellId": 23018,
+      "position": 6
+    },
+    {
+      "demonisSpellId": 13869,
+      "classId": 23,
+      "name": "Gardienne",
+      "legacySpellId": 23022,
+      "position": 7
+    },
+    {
+      "demonisSpellId": 13867,
+      "classId": 23,
+      "name": "Aspiration",
+      "legacySpellId": 23004,
+      "position": 8
+    },
+    {
+      "demonisSpellId": 13821,
+      "classId": 23,
+      "name": "Marée",
+      "legacySpellId": 23027,
+      "position": 9
+    },
+    {
+      "demonisSpellId": 13849,
+      "classId": 23,
+      "name": "Turbine",
+      "legacySpellId": 23043,
+      "position": 10
+    },
+    {
+      "demonisSpellId": 13862,
+      "classId": 23,
+      "name": "Tactirelle",
+      "legacySpellId": 23041,
+      "position": 11
+    },
+    {
+      "demonisSpellId": 13827,
+      "classId": 23,
+      "name": "Scaphandre",
+      "legacySpellId": 23035,
+      "position": 12
+    },
+    {
+      "demonisSpellId": 13823,
+      "classId": 23,
+      "name": "Foène",
+      "legacySpellId": 23020,
+      "position": 13
+    },
+    {
+      "demonisSpellId": 13861,
+      "classId": 23,
+      "name": "Ressac",
+      "legacySpellId": 23032,
+      "position": 14
+    },
+    {
+      "demonisSpellId": 13833,
+      "classId": 23,
+      "name": "Sonar",
+      "legacySpellId": 23037,
+      "position": 15
+    },
+    {
+      "demonisSpellId": 13864,
+      "classId": 23,
+      "name": "Courant",
+      "legacySpellId": 23014,
+      "position": 16
+    },
+    {
+      "demonisSpellId": 13872,
+      "classId": 23,
+      "name": "Secourisme",
+      "legacySpellId": 23036,
+      "position": 17
+    },
+    {
+      "demonisSpellId": 13857,
+      "classId": 23,
+      "name": "Ancrage",
+      "legacySpellId": 23003,
+      "position": 18
+    },
+    {
+      "demonisSpellId": 13835,
+      "classId": 23,
+      "name": "Plongée",
+      "legacySpellId": 23030,
+      "position": 19
+    },
+    {
+      "demonisSpellId": 13868,
+      "classId": 23,
+      "name": "Compas",
+      "legacySpellId": 23012,
+      "position": 20
+    },
+    {
+      "demonisSpellId": 13865,
+      "classId": 23,
+      "name": "Assistance",
+      "legacySpellId": 23005,
+      "position": 21
+    },
+    {
+      "demonisSpellId": 13829,
+      "classId": 23,
+      "name": "Brise l'Âme",
+      "legacySpellId": 23009,
+      "position": 22
+    },
+    {
+      "demonisSpellId": 14602,
+      "classId": 24,
+      "name": "Affront",
+      "legacySpellId": 24002,
+      "position": 1
+    },
+    {
+      "demonisSpellId": 14603,
+      "classId": 24,
+      "name": "Audace",
+      "legacySpellId": 24004,
+      "position": 2
+    },
+    {
+      "demonisSpellId": 14582,
+      "classId": 24,
+      "name": "Commotion",
+      "legacySpellId": 24011,
+      "position": 3
+    },
+    {
+      "demonisSpellId": 14584,
+      "classId": 24,
+      "name": "Rayon de Wakfu",
+      "legacySpellId": 24033,
+      "position": 4
+    },
+    {
+      "demonisSpellId": 14577,
+      "classId": 24,
+      "name": "Portail",
+      "legacySpellId": 24031,
+      "position": 5
+    },
+    {
+      "demonisSpellId": 14615,
+      "classId": 24,
+      "name": "Neutral",
+      "legacySpellId": 24024,
+      "position": 6
+    },
+    {
+      "demonisSpellId": 14581,
+      "classId": 24,
+      "name": "Persiflage",
+      "legacySpellId": 24029,
+      "position": 7
+    },
+    {
+      "demonisSpellId": 14574,
+      "classId": 24,
+      "name": "Cicatrisation",
+      "legacySpellId": 24009,
+      "position": 8
+    },
+    {
+      "demonisSpellId": 14585,
+      "classId": 24,
+      "name": "Outrage",
+      "legacySpellId": 24028,
+      "position": 9
+    },
+    {
+      "demonisSpellId": 14592,
+      "classId": 24,
+      "name": "Odyssée",
+      "legacySpellId": 24025,
+      "position": 10
+    },
+    {
+      "demonisSpellId": 14637,
+      "classId": 24,
+      "name": "Insolence",
+      "legacySpellId": 24021,
+      "position": 11
+    },
+    {
+      "demonisSpellId": 14605,
+      "classId": 24,
+      "name": "Cabale",
+      "legacySpellId": 24006,
+      "position": 12
+    },
+    {
+      "demonisSpellId": 14583,
+      "classId": 24,
+      "name": "Brimade",
+      "legacySpellId": 24005,
+      "position": 13
+    },
+    {
+      "demonisSpellId": 14638,
+      "classId": 24,
+      "name": "Sillage",
+      "legacySpellId": 24038,
+      "position": 14
+    },
+    {
+      "demonisSpellId": 14594,
+      "classId": 24,
+      "name": "Thérapie",
+      "legacySpellId": 24041,
+      "position": 15
+    },
+    {
+      "demonisSpellId": 14610,
+      "classId": 24,
+      "name": "Distribution",
+      "legacySpellId": 24014,
+      "position": 16
+    },
+    {
+      "demonisSpellId": 14575,
+      "classId": 24,
+      "name": "Affliction",
+      "legacySpellId": 24001,
+      "position": 17
+    },
+    {
+      "demonisSpellId": 14613,
+      "classId": 24,
+      "name": "Transcendance",
+      "legacySpellId": 24042,
+      "position": 18
+    },
+    {
+      "demonisSpellId": 14614,
+      "classId": 24,
+      "name": "Raillerie",
+      "legacySpellId": 24032,
+      "position": 19
+    },
+    {
+      "demonisSpellId": 14580,
+      "classId": 24,
+      "name": "Résonance",
+      "legacySpellId": 24035,
+      "position": 20
+    },
+    {
+      "demonisSpellId": 14589,
+      "classId": 24,
+      "name": "Extinction",
+      "legacySpellId": 24019,
+      "position": 21
+    },
+    {
+      "demonisSpellId": 14587,
+      "classId": 24,
+      "name": "Entraide",
+      "legacySpellId": 24015,
+      "position": 22
+    },
+    {
+      "demonisSpellId": 13678,
+      "classId": 25,
+      "name": "Éther",
+      "legacySpellId": 25015,
+      "position": 1
+    },
+    {
+      "demonisSpellId": 13682,
+      "classId": 25,
+      "name": "Onde Sismique",
+      "legacySpellId": 25025,
+      "position": 2
+    },
+    {
+      "demonisSpellId": 13680,
+      "classId": 25,
+      "name": "Lance-flamme",
+      "legacySpellId": 25019,
+      "position": 3
+    },
+    {
+      "demonisSpellId": 13695,
+      "classId": 25,
+      "name": "Stalagmite",
+      "legacySpellId": 25035,
+      "position": 4
+    },
+    {
+      "demonisSpellId": 13684,
+      "classId": 25,
+      "name": "Runification",
+      "legacySpellId": 25033,
+      "position": 5
+    },
+    {
+      "demonisSpellId": 13674,
+      "classId": 25,
+      "name": "Drain Élémentaire",
+      "legacySpellId": 25013,
+      "position": 6
+    },
+    {
+      "demonisSpellId": 13683,
+      "classId": 25,
+      "name": "Météore",
+      "legacySpellId": 25023,
+      "position": 7
+    },
+    {
+      "demonisSpellId": 13716,
+      "classId": 25,
+      "name": "Lame Astrale",
+      "legacySpellId": 25018,
+      "position": 8
+    },
+    {
+      "demonisSpellId": 13710,
+      "classId": 25,
+      "name": "Cycle Élémentaire",
+      "legacySpellId": 25010,
+      "position": 9
+    },
+    {
+      "demonisSpellId": 13714,
+      "classId": 25,
+      "name": "Lance Solaire",
+      "legacySpellId": 25020,
+      "position": 10
+    },
+    {
+      "demonisSpellId": 13713,
+      "classId": 25,
+      "name": "Déluge",
+      "legacySpellId": 25012,
+      "position": 11
+    },
+    {
+      "demonisSpellId": 13722,
+      "classId": 25,
+      "name": "Traversée",
+      "legacySpellId": 25042,
+      "position": 12
+    },
+    {
+      "demonisSpellId": 13667,
+      "classId": 25,
+      "name": "Contribution",
+      "legacySpellId": 25007,
+      "position": 13
+    },
+    {
+      "demonisSpellId": 13697,
+      "classId": 25,
+      "name": "Trait Ardent",
+      "legacySpellId": 25041,
+      "position": 14
+    },
+    {
+      "demonisSpellId": 13696,
+      "classId": 25,
+      "name": "Glacier",
+      "legacySpellId": 25017,
+      "position": 15
+    },
+    {
+      "demonisSpellId": 13721,
+      "classId": 25,
+      "name": "Rafale",
+      "legacySpellId": 25031,
+      "position": 16
+    },
+    {
+      "demonisSpellId": 13720,
+      "classId": 25,
+      "name": "Orage",
+      "legacySpellId": 25026,
+      "position": 17
+    },
+    {
+      "demonisSpellId": 13668,
+      "classId": 25,
+      "name": "Bouclier Élémentaire",
+      "legacySpellId": 25003,
+      "position": 18
+    },
+    {
+      "demonisSpellId": 13679,
+      "classId": 25,
+      "name": "Polarité",
+      "legacySpellId": 25028,
+      "position": 19
+    },
+    {
+      "demonisSpellId": 13715,
+      "classId": 25,
+      "name": "Surcharge Runique",
+      "legacySpellId": 25038,
+      "position": 20
+    },
+    {
+      "demonisSpellId": 13727,
+      "classId": 25,
+      "name": "Propagation",
+      "legacySpellId": 25030,
+      "position": 21
+    },
+    {
+      "demonisSpellId": 13726,
+      "classId": 25,
+      "name": "Supernova",
+      "legacySpellId": 25037,
+      "position": 22
+    },
+    {
+      "demonisSpellId": 13763,
+      "classId": 26,
+      "name": "Molosse",
+      "legacySpellId": 26029,
+      "position": 1
+    },
+    {
+      "demonisSpellId": 13791,
+      "classId": 26,
+      "name": "Os à Moelle",
+      "legacySpellId": 26032,
+      "position": 2
+    },
+    {
+      "demonisSpellId": 13792,
+      "classId": 26,
+      "name": "Charogne",
+      "legacySpellId": 26014,
+      "position": 3
+    },
+    {
+      "demonisSpellId": 14357,
+      "classId": 26,
+      "name": "Traque",
+      "legacySpellId": 26043,
+      "position": 4
+    },
+    {
+      "demonisSpellId": 13773,
+      "classId": 26,
+      "name": "Proie",
+      "legacySpellId": 26037,
+      "position": 5
+    },
+    {
+      "demonisSpellId": 13758,
+      "classId": 26,
+      "name": "Convergence",
+      "legacySpellId": 26016,
+      "position": 6
+    },
+    {
+      "demonisSpellId": 13798,
+      "classId": 26,
+      "name": "Lance-roquet",
+      "legacySpellId": 26026,
+      "position": 7
+    },
+    {
+      "demonisSpellId": 13766,
+      "classId": 26,
+      "name": "Amarok",
+      "legacySpellId": 26005,
+      "position": 8
+    },
+    {
+      "demonisSpellId": 13760,
+      "classId": 26,
+      "name": "Cubitus",
+      "legacySpellId": 26017,
+      "position": 9
+    },
+    {
+      "demonisSpellId": 13804,
+      "classId": 26,
+      "name": "Arcanin",
+      "legacySpellId": 26008,
+      "position": 10
+    },
+    {
+      "demonisSpellId": 13803,
+      "classId": 26,
+      "name": "Rabattage",
+      "legacySpellId": 26038,
+      "position": 11
+    },
+    {
+      "demonisSpellId": 13806,
+      "classId": 26,
+      "name": "Carcasse",
+      "legacySpellId": 26012,
+      "position": 12
+    },
+    {
+      "demonisSpellId": 13789,
+      "classId": 26,
+      "name": "Pelage Protecteur",
+      "legacySpellId": 26034,
+      "position": 13
+    },
+    {
+      "demonisSpellId": 13802,
+      "classId": 26,
+      "name": "Chasse",
+      "legacySpellId": 26015,
+      "position": 14
+    },
+    {
+      "demonisSpellId": 13805,
+      "classId": 26,
+      "name": "Tibia",
+      "legacySpellId": 26042,
+      "position": 15
+    },
+    {
+      "demonisSpellId": 13799,
+      "classId": 26,
+      "name": "Apaisement",
+      "legacySpellId": 26006,
+      "position": 16
+    },
+    {
+      "demonisSpellId": 13797,
+      "classId": 26,
+      "name": "Dogue",
+      "legacySpellId": 26020,
+      "position": 17
+    },
+    {
+      "demonisSpellId": 13757,
+      "classId": 26,
+      "name": "Panique",
+      "legacySpellId": 26033,
+      "position": 18
+    },
+    {
+      "demonisSpellId": 13787,
+      "classId": 26,
+      "name": "Aboiement",
+      "legacySpellId": 26002,
+      "position": 19
+    },
+    {
+      "demonisSpellId": 13795,
+      "classId": 26,
+      "name": "Limier",
+      "legacySpellId": 26027,
+      "position": 20
+    },
+    {
+      "demonisSpellId": 13790,
+      "classId": 26,
+      "name": "Flair",
+      "legacySpellId": 26022,
+      "position": 21
+    },
+    {
+      "demonisSpellId": 13755,
+      "classId": 26,
+      "name": "Appel de la Meute",
+      "legacySpellId": 26007,
+      "position": 22
+    },
+    {
+      "demonisSpellId": 23735,
+      "classId": 27,
+      "name": "Trident de la Mer",
+      "legacySpellId": 27041,
+      "position": 1
+    },
+    {
+      "demonisSpellId": 23741,
+      "classId": 27,
+      "name": "Effondrement",
+      "legacySpellId": 27007,
+      "position": 2
+    },
+    {
+      "demonisSpellId": 23824,
+      "classId": 27,
+      "name": "Estoc Brûlant",
+      "legacySpellId": 27011,
+      "position": 3
+    },
+    {
+      "demonisSpellId": 23834,
+      "classId": 27,
+      "name": "Volée d'Airain",
+      "legacySpellId": 27043,
+      "position": 4
+    },
+    {
+      "demonisSpellId": 23386,
+      "classId": 27,
+      "name": "Épilogue",
+      "legacySpellId": 27010,
+      "position": 5
+    },
+    {
+      "demonisSpellId": 23747,
+      "classId": 27,
+      "name": "Charge Héroïque",
+      "legacySpellId": 27002,
+      "position": 6
+    },
+    {
+      "demonisSpellId": 23434,
+      "classId": 27,
+      "name": "Lance du Lac",
+      "legacySpellId": 27023,
+      "position": 7
+    },
+    {
+      "demonisSpellId": 23742,
+      "classId": 27,
+      "name": "Lance-pierre",
+      "legacySpellId": 27024,
+      "position": 8
+    },
+    {
+      "demonisSpellId": 23738,
+      "classId": 27,
+      "name": "Phalange",
+      "legacySpellId": 27033,
+      "position": 9
+    },
+    {
+      "demonisSpellId": 23734,
+      "classId": 27,
+      "name": "Lance à Incendie",
+      "legacySpellId": 27021,
+      "position": 10
+    },
+    {
+      "demonisSpellId": 23330,
+      "classId": 27,
+      "name": "Javeline de Myr",
+      "legacySpellId": 27017,
+      "position": 11
+    },
+    {
+      "demonisSpellId": 23393,
+      "classId": 27,
+      "name": "Balestra",
+      "legacySpellId": 27001,
+      "position": 12
+    },
+    {
+      "demonisSpellId": 23401,
+      "classId": 27,
+      "name": "Talon d'Argile",
+      "legacySpellId": 27039,
+      "position": 13
+    },
+    {
+      "demonisSpellId": 24219,
+      "classId": 27,
+      "name": "Kyrja",
+      "legacySpellId": 27020,
+      "position": 14
+    },
+    {
+      "demonisSpellId": 23829,
+      "classId": 27,
+      "name": "Muspel",
+      "legacySpellId": 27028,
+      "position": 15
+    },
+    {
+      "demonisSpellId": 23319,
+      "classId": 27,
+      "name": "Prélude au Fer",
+      "legacySpellId": 27036,
+      "position": 16
+    },
+    {
+      "demonisSpellId": 23838,
+      "classId": 27,
+      "name": "Terre du Milieu",
+      "legacySpellId": 27040,
+      "position": 17
+    },
+    {
+      "demonisSpellId": 23736,
+      "classId": 27,
+      "name": "Chevalerie",
+      "legacySpellId": 27003,
+      "position": 18
+    },
+    {
+      "demonisSpellId": 23263,
+      "classId": 27,
+      "name": "Jormun",
+      "legacySpellId": 27019,
+      "position": 19
+    },
+    {
+      "demonisSpellId": 23826,
+      "classId": 27,
+      "name": "Poinçon",
+      "legacySpellId": 27035,
+      "position": 20
+    },
+    {
+      "demonisSpellId": 23750,
+      "classId": 27,
+      "name": "Noa",
+      "legacySpellId": 27029,
+      "position": 21
+    },
+    {
+      "demonisSpellId": 23391,
+      "classId": 27,
+      "name": "Éclipse",
+      "legacySpellId": 27006,
+      "position": 22
+    }
+  ]
+}

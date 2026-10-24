@@ -7,6 +7,7 @@
 import { createActorLang } from "../actors/lang";
 import type { ActorLang } from "../actors/types";
 import type { LangData } from "../lang/types";
+import { modernCatalogOf, spellInfo } from "../spells/spellInfo";
 import type { SessionState } from "../state/types";
 
 type Rec = Readonly<Record<string, unknown>>;
@@ -114,10 +115,15 @@ export function stateName(lang: LangData, stateId: number): string {
   return typeof n === "string" && n !== "" ? n : `estado ${stateId}`;
 }
 
-/** Nombre de un hechizo: `spells.S[id].n`; si falta, «hechizo <id>». */
+/**
+ * Nombre de un hechizo: `spellInfo` (`spells.S[id].n` o el catálogo moderno del sprint 28); si no
+ * está en ninguno, «hechizo <id>».
+ */
 export function spellName(lang: LangData, spellId: number): string {
-  const n = rec(rec(rec(lang.spells)?.S)?.[String(spellId)])?.n;
-  return typeof n === "string" && n !== "" ? n : `hechizo ${spellId}`;
+  const info = spellInfo(spellId, lang, modernCatalogOf(lang));
+  return info.source !== "unknown" && info.name !== ""
+    ? info.name
+    : `hechizo ${spellId}`;
 }
 
 /** Nombre de un objeto: `items.I.u[id].n`; si falta, «objeto <id>». */

@@ -7,11 +7,16 @@
 import type { StatBlock } from "@dc/protocol";
 
 import { modernClassById } from "../data/modernClasses";
-import { formatEffect } from "../items/effectText";
 import type { LangData } from "../lang/types";
 import { type BoostTier, boostTiersOf, tierFor } from "../rules/boostCost";
 import { spellGrade } from "../rules/spellCast";
 import { canUpgrade, SPELL_MAX_LEVEL } from "../rules/spellUpgrade";
+import {
+  modernCatalogOf,
+  modernClassSpells,
+  spellInfo,
+  spellLevelRow,
+} from "../spells/spellInfo";
 import type { SessionState } from "../state/types";
 import { selectXpProgress } from "./hud";
 
@@ -151,6 +156,11 @@ export interface SpellRow {
   barPosition: number | null;
   /** Id del icono en el atlas `spellicons/up` (`i.up`). */
   iconId: number;
+  /**
+   * Icono suelto, ruta relativa a `assets-out/` (hechizos modernos del catálogo del sprint 28);
+   * no está si el icono va en el atlas.
+   */
+  iconPath?: string;
   /** Fondo del icono: los dos primeros colores RGB de `i.bc`; `null` si el lang no los trae. */
   iconColors: readonly [number, number] | null;
   /** PA del nivel actual (o del 1 si aún no lo tiene). */
@@ -194,6 +204,7 @@ export function selectSpellBook(
   const character = state.character;
   if (character === null) return null;
   const automatic = isAutomaticSpellClass(character.classId);
+  const modern = modernCatalogOf(lang);
   const classSpells = rec(
     rec(rec(lang.classes)?.G)?.[String(character.classId)],
   )?.s;
@@ -201,6 +212,9 @@ export function selectSpellBook(
   if (Array.isArray(classSpells)) {
     for (const id of classSpells) if (typeof id === "number") order.push(id);
   }
+  // Clases 21 a 27: no están en `lang.classes`; su lista sale del catálogo moderno (sprint 28).
+  if (order.length === 0)
+    order.push(...modernClassSpells(character.classId, modern));
   for (const id of state.spells.byId.keys()) {
     if (!order.includes(id)) order.push(id);
   }
@@ -236,13 +250,15 @@ export function selectSpellBook(
         };
       }
     }
+    const info = spellInfo(id, lang, modern);
     return {
       id,
-      name: str(entry?.n) ?? `#${id}`,
+      name: info.name,
       level,
       learnLevel,
       barPosition: barPositionOf.get(id) ?? null,
-      iconId: num(rec(entry?.i)?.up) ?? id,
+      iconId: info.icon?.kind === "atlas" ? info.icon.iconId : id,
+      ...(info.icon?.kind === "file" ? { iconPath: info.icon.path } : {}),
       iconColors: iconColorsOf(rec(entry?.i)?.bc),
       ap: grade?.ap ?? null,
       upgrade,
@@ -276,23 +292,10 @@ export interface SpellDetail {
   criticalEffects: readonly string[];
 }
 
-function effectLines(lang: LangData, list: unknown): string[] {
-  if (!Array.isArray(list)) return [];
-  const effects = rec(rec(lang.effects)?.E);
-  const out: string[] = [];
-  for (const e of list) {
-    if (!Array.isArray(e)) continue;
-    const id = num(e[0]);
-    const template = id === null ? null : str(rec(effects?.[String(id)])?.d);
-    if (template === null) continue;
-    const p = (i: number): number | undefined => num(e[i]) ?? undefined;
-    const text = formatEffect(template, [p(1), p(2), p(3), undefined]).trim();
-    if (text !== "") out.push(text);
-  }
-  return out;
-}
-
-/** Detalle de un nivel (1 a 6) de un hechizo, del lang `spells`; `null` si no existe. */
+/**
+ * Detalle de un nivel (1 a 6) de un hechizo, de `spellInfo` (lang `spells` o catálogo moderno);
+ * `null` si no existe.
+ */
 export function selectSpellDetail(
   lang: LangData,
   spellId: number,
@@ -300,13 +303,14 @@ export function selectSpellDetail(
 ): SpellDetail | null {
   if (level < 1 || level > SPELL_MAX_LEVEL) return null;
   const grade = spellGrade(lang, spellId, level);
-  const entry = spellEntry(lang, spellId);
-  const row = entry?.[`l${level}`];
-  if (grade === null || !Array.isArray(row)) return null;
+  const row = spellLevelRow(spellId, level, lang);
+  if (grade === null || row === null) return null;
+  const info = spellInfo(spellId, lang, modernCatalogOf(lang));
+  const texts = info.levels.find((l) => l.level === level);
   return {
     id: spellId,
     level,
-    description: str(entry?.d) ?? "",
+    description: info.description,
     ap: grade.ap,
     poMin: grade.poMin,
     poMax: grade.poMax,
@@ -317,8 +321,8 @@ export function selectSpellDetail(
     lineOnly: grade.lineOnly,
     needLos: grade.needLos,
     minLevel: grade.minLevel,
-    effects: effectLines(lang, row[0]),
-    criticalEffects: effectLines(lang, row[1]),
+    effects: texts?.effects ?? [],
+    criticalEffects: texts?.criticalEffects ?? [],
   };
 }
 

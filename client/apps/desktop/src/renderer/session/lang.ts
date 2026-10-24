@@ -6,7 +6,12 @@
  */
 
 import { type ItemStatsExtra, mergeItemStatsExtra } from "@dc/assets-runtime";
-import type { LangData } from "@dc/game-core";
+import {
+  type LangData,
+  type ModernSpellCatalog,
+  parseModernSpellCatalog,
+  withModernSpells,
+} from "@dc/game-core";
 
 /** Familias de `createActorLang` (`packages/game-core/src/actors/lang.ts`). */
 export const ACTOR_LANG_FAMILIES: readonly string[] = [
@@ -80,13 +85,45 @@ export async function loadLang(
       }
     }),
   );
-  const frozen: LangData = Object.freeze(data);
+  let frozen: LangData = Object.freeze(data);
+  // Sprint 28, T4: los hechizos de las clases 21 a 27 no están en `lang.spells`.
+  if (families.includes("spells")) {
+    frozen = withModernSpells(
+      frozen,
+      await loadModernSpells(assetsBaseUrl, fetcher, warn),
+    );
+  }
   if (!families.includes("itemstats")) return frozen;
   // Sprint 25, T3: referencias de los modelos que `ISTA` no trae (etapa `itemstats-extra`).
   return mergeItemStatsExtra(
     frozen,
     await loadItemStatsExtra(assetsBaseUrl, fetcher, warn),
   );
+}
+
+/**
+ * Catálogo de hechizos modernos (sprint 28, T4), de `<assetsBaseUrl>demonis/modern/spells.json`
+ * (etapa `pnpm pipeline demonis-modern-spells`). Es opcional: sin el fichero los hechizos de las
+ * clases 21 a 27 salen como «Hechizo <id>» y se avisa.
+ */
+export async function loadModernSpells(
+  assetsBaseUrl: string,
+  fetcher: (url: string) => Promise<Response> = (url) => fetch(url),
+  warn: (message: string) => void = (m) => console.warn(m),
+): Promise<ModernSpellCatalog | null> {
+  const url = `${assetsBaseUrl}demonis/modern/spells.json`;
+  try {
+    const res = await fetcher(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const catalog = parseModernSpellCatalog((await res.json()) as unknown);
+    if (catalog === null) throw new Error("formato inesperado");
+    return catalog;
+  } catch (error) {
+    warn(
+      `lang: no se pudo leer ${url}: ${error instanceof Error ? error.message : String(error)}`,
+    );
+    return null;
+  }
 }
 
 /**

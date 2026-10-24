@@ -13,6 +13,7 @@
 
 import type { SpellCastFailure } from "../intents/types";
 import type { LangData } from "../lang/types";
+import { spellLevelRow } from "../spells/spellInfo";
 import type { SpellCastState } from "../state/fight";
 import { HASH } from "./constants";
 import { cellToXY, distance } from "./grid";
@@ -43,12 +44,6 @@ export interface SpellGradeData {
   minLevel: number;
 }
 
-type Rec = Readonly<Record<string, unknown>>;
-
-function rec(value: unknown): Rec | null {
-  return typeof value === "object" && value !== null ? (value as Rec) : null;
-}
-
 const num = (v: unknown, fallback = 0): number => {
   if (typeof v === "number" && Number.isFinite(v)) return v;
   if (typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v))) {
@@ -77,14 +72,17 @@ function parseZones(v: unknown): SpellZone[] {
   return zones;
 }
 
-/** `lang.spells.S[id]["l" + level]`; `null` si falta. */
+/**
+ * `lang.spells.S[id]["l" + level]` o, para los hechizos modernos que no están en el lang, la fila
+ * del catálogo colgado del lang (`spellLevelRow`, sprint 28); `null` si falta.
+ */
 export function spellGrade(
   lang: LangData,
   spellId: number,
   level: number,
 ): SpellGradeData | null {
-  const row = rec(rec(rec(lang.spells)?.S)?.[String(spellId)])?.[`l${level}`];
-  if (!Array.isArray(row)) return null;
+  const row = spellLevelRow(spellId, level, lang);
+  if (row === null) return null;
   return {
     ap: num(row[2]),
     poMin: num(row[3]),

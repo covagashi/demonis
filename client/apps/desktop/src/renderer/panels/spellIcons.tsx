@@ -95,3 +95,27 @@ export function SpellIcon({
     />
   );
 }
+
+/** Icono suelto de hechizo (catálogo moderno del sprint 28) a `size` unidades lógicas de lado. */
+export function SpellFileIcon({
+  src,
+  size,
+}: {
+  src: string;
+  size: number;
+}): ReactElement {
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      style={{
+        display: "block",
+        width: `calc(${size} * var(--u))`,
+        height: `calc(${size} * var(--u))`,
+        objectFit: "contain",
+      }}
+    />
+  );
+}

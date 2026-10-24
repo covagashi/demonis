@@ -33,7 +33,7 @@ import {
 
 import { JobsHost } from "./JobsHost";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
-import { SpellIcon, useSpellIconAtlas } from "./spellIcons";
+import { SpellFileIcon, SpellIcon, useSpellIconAtlas } from "./spellIcons";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
@@ -185,9 +185,17 @@ function SpellsHost({
       book={book}
       className={className}
       detailOf={detailOf}
-      renderIcon={(row: SpellRow, size: number) => (
-        <SpellIcon atlas={atlas} iconId={row.iconId} size={size - 8} />
-      )}
+      renderIcon={(row: SpellRow, size: number) =>
+        // Sprint 28, T4: los hechizos modernos traen icono suelto (`demonis/modern/icons/...`).
+        row.iconPath !== undefined ? (
+          <SpellFileIcon
+            src={`${assetsBaseUrl}${row.iconPath}`}
+            size={size - 8}
+          />
+        ) : (
+          <SpellIcon atlas={atlas} iconId={row.iconId} size={size - 8} />
+        )
+      }
       notice={notice}
       onUpgrade={(spellId) => {
         const result = send({ type: "upgradeSpell", spellId });
