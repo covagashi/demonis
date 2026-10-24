@@ -158,6 +158,22 @@ describe("FmWindow", () => {
     expect(out.textContent).toBe("-");
   });
 
+  it("FmWindow special components button sends fmToNative per canNative", () => {
+    const first = mount(ready({ canNative: true }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Componentes especiales" }),
+    );
+    expect(first.intents()).toEqual([{ type: "fmToNative" }]);
+    cleanup();
+    const locked = mount(ready({ canNative: false }));
+    const button = screen.getByRole("button", {
+      name: "Componentes especiales",
+    });
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(button);
+    expect(locked.intents()).toEqual([]);
+  });
+
   it("FmWindow row click does not attempt", () => {
     const { intents } = mount(ready());
     fireEvent.click(screen.getByText("+17 a la vitalidad"));

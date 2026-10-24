@@ -8,10 +8,12 @@ import {
   type LangData,
   type SessionState,
   selectCraftView,
+  selectFmView,
 } from "@dc/game-core";
 import { CraftWindow, useActiveSession, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
 
+import { closeFmWorkshop, useFmClosing } from "./fmClosing";
 import { useItemIconResolver } from "./itemIcons";
 import { JobMedallion } from "./jobIcons";
 
@@ -49,14 +51,22 @@ export function CraftHost({
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
+  const closing = useFmClosing();
   if (state === null || state.phase !== "world") return null;
-  // Taller de forjamagia de Demonis (sprint 26): mientras exista el moderno, solo se ve el nativo
-  // en la fase `native` (T7 añade aquí el botón «Taller moderno»).
+  // Taller de forjamagia de Demonis (sprint 26, T7): mientras exista `FmState`, la fase decide qué
+  // ventana se ve. El nativo solo con `native`, con el botón «Taller moderno» en su pie, y su cierre
+  // pasa por `fmClose` (`YFM|X` y `EV`), igual que el de la moderna.
   const fm = state.demonis.fm;
-  if (fm !== null && fm.phase !== "native") return null;
+  if (fm !== null && (fm.phase !== "native" || closing === state.sessionId)) {
+    return null;
+  }
   const view = selectCraftView(state, lang);
   if (view === null) return null;
   const gfx = jobGfxOf(lang, view.jobId);
+  const modern =
+    fm === null
+      ? null
+      : { enabled: selectFmView(state, lang)?.canModern ?? false };
   return (
     <CraftWindow
       key={state.sessionId}
@@ -69,7 +79,13 @@ export function CraftHost({
         gfx === null ? null : <JobMedallion baseUrl={assetsBaseUrl} gfx={gfx} />
       }
       onIntent={send}
-      onClose={() => void send({ type: "leaveExchange" })}
+      modern={modern}
+      onModern={() => void send({ type: "fmToModern" })}
+      onClose={() =>
+        fm === null
+          ? void send({ type: "leaveExchange" })
+          : closeFmWorkshop(state.sessionId, send)
+      }
     />
   );
 }
