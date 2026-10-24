@@ -27,6 +27,7 @@ import { AchievementsHost } from "./panels/AchievementsHost";
 import { CharacterPanels } from "./panels/CharacterPanels";
 import { CraftHost } from "./panels/CraftHost";
 import { DialogHost } from "./panels/DialogHost";
+import { DualClassHost } from "./panels/DualClassHost";
 import { EncyclopediaHost } from "./panels/EncyclopediaHost";
 import { FmHost } from "./panels/FmHost";
 import { FriendsHost } from "./panels/FriendsHost";
@@ -202,6 +203,7 @@ async function start(): Promise<void> {
           <FmHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <EncyclopediaHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <AchievementsHost assetsBaseUrl={assetsBaseUrl} />
+          <DualClassHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }
