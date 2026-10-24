@@ -193,6 +193,10 @@ describe("attachFmSeriesDriver", () => {
     expect(fm.notice).toBe(FM_TIMEOUT_NOTICE);
     expect(fm.pending).toBeNull();
     expect(fm.series).toMatchObject({ active: false, stopReason: "timeout" });
+    expect(fm.history.at(-1)).toMatchObject({
+      kind: "uncertain",
+      notice: FM_TIMEOUT_NOTICE,
+    });
     clock.advance(60_000);
     expect(attempts()).toHaveLength(2);
     expect(clock.pending()).toBe(0);

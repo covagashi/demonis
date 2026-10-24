@@ -1446,6 +1446,7 @@
   "fm.history.delta": "{sign}{amount} {effect} ({before} → {after})",
   "fm.history.pit": "Pozo: {before} → {after} · {source}",
   "fm.history.refused": "Rechazado",
+  "fm.history.uncertain": "Sin confirmar",
   "fm.source.bank": "Banco",
   "fm.source.inventory": "Inventario",
   "fm.effect.unknown": "Efecto {id}",

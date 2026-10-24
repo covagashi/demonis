@@ -39,6 +39,7 @@ export const FM_TEXTS: Readonly<Record<string, string>> = {
   "fm.history.delta": "{sign}{amount} {effect} ({before} → {after})",
   "fm.history.pit": "Pozo: {before} → {after} · {source}",
   "fm.history.refused": "Rechazado",
+  "fm.history.uncertain": "Sin confirmar",
   "fm.source.bank": "Banco",
   "fm.source.inventory": "Inventario",
   "fm.effect.unknown": "Efecto {id}",
@@ -236,7 +237,11 @@ function historyView(
     id,
     outcome: null,
     runeTemplate: null,
-    title: text("fm.history.refused"),
+    title: text(
+      entry.kind === "uncertain"
+        ? "fm.history.uncertain"
+        : "fm.history.refused",
+    ),
     lines: [entry.notice],
     tone: "refused",
   };

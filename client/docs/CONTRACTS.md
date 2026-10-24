@@ -791,9 +791,10 @@ Añaden, no cambian. Estado en `state/fm.ts`, intenciones en `intents/fm.ts`, co
   para el reenvío único de `YFM|S`. Solo cuenta un `demonis.fm` del personaje de la sesión; un `confirmed` con un
   `seq` ya visto (copia reenviada) se ignora y `uncertain` y `native` son pegajosos.
 - `reduceFm` se aplica antes del reducer del taller nativo. Mientras `fm.phase !== "native"`, el reducer del
-  `CraftState` (sprint 24) no reacciona a `exchange.localMove`, `exchange.distantMove`, `job.craftResult` ni
-  `job.craftRepeat`: el `craft` se crea con el `ECK3` pero su mesa queda intacta y la ventana `craft` solo debe verse
-  con `phase === "native"` (T7).
+  `CraftState` (sprint 24) no reacciona a `exchange.distantMove`, `job.craftResult` ni `job.craftRepeat`: el `craft`
+  se crea con el `ECK3`, no abre resultado y la ventana `craft` solo debe verse con `phase === "native"` (T7). La mesa
+  (`exchange.localMove`, `EMKO+`/`EMKO-`) sí se sigue, porque tras cada intento moderno el servidor deja el objeto en
+  ella (`JobAction.java:1807`); `fmToModern` exige vaciarla (revisión final del sprint 26).
 - Intenciones: `fmRead`, `fmSelectObject { guid }`, `fmSelectRune { template }`, `fmSelectEffect { effectId }`,
   `fmSelectSignature { guid | null }`, `fmAttempt`, `fmSeriesStart`, `fmSeriesStop { reason? }`, `fmToNative`,
   `fmToModern`, `fmClose` y `fmClearHistory`; las del conductor son `fmResend`, `fmReadResend` y `fmTimeout`.
@@ -1393,7 +1394,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 24-oct-2026 | C4 | `HdvState.templatesPending` y `HdvState.linesPending`; `HdvBuyView.loadingModels` y `HdvSelectedView.loadingLines` | 25 T6 |
 | 24-oct-2026 | C3 | Kind `demonis.fm` (prefijo `YFM`; `FmPacket`, `FmRuneStock`, `FmEquipment`, `FmRarity`, `FmResult`, `FmObject`) y emisores `out.demonis.{fmRead,fmAttempt,fmClose}` | 26 T2 |
 | 24-oct-2026 | C3/C4 | Emisor `out.hdv.open(mode)` (`ER11`/`ER10`); intención `hdvSwitchMode { mode }`; selectores `selectHdvSellable`, `selectHdvMarketQuery` y `hdvMarketSeries` (con `HdvSellableItem` y `HdvMarketSlot`); `HDV_HISTORY_WINDOW_MS`, `HDV_MARKET_WINDOW_MS` y `HdvMarketQuery` exportados | 25 T7 |
-| 24-oct-2026 | C4 | `DemonisState.fm` (`FmState`), `reduceFm`, intenciones `fm*` y motivos `noWorkshop`, `selection`, `exhausted`, `uncertain`, `locked`, `nativeBusy`, `jobLevel`; `fm/series.ts` (`nextFmStep`, `attachFmSeriesDriver`); `selectFmView` y `FM_TEXTS`; el `CraftState` ignora los paquetes nativos de un intento mientras `fm.phase !== "native"` | 26 T4 y T5 |
+| 24-oct-2026 | C4 | `DemonisState.fm` (`FmState`), `reduceFm`, intenciones `fm*` y motivos `noWorkshop`, `selection`, `exhausted`, `uncertain`, `locked`, `nativeBusy`, `jobLevel`; `fm/series.ts` (`nextFmStep`, `attachFmSeriesDriver`); `selectFmView` y `FM_TEXTS`; el `CraftState` ignora el resultado nativo de un intento mientras `fm.phase !== "native"` (la mesa sí la sigue, revisión final) | 26 T4 y T5 |
 
 ## C9. Fixtures
 

@@ -19,6 +19,7 @@ import {
   readyWorld,
   refused,
   run,
+  uncertain,
 } from "../fm/fmHelpers";
 import { feed, worldState } from "../helpers";
 
@@ -220,6 +221,16 @@ describe("selectFmView", () => {
     ]);
     // El aviso del servidor se muestra tal cual.
     expect(v.history[1]?.lines).toEqual(["Nivel de oficio insuficiente."]);
+  });
+
+  it("selectFmView: uncertain entry is titled as unconfirmed, not refused", () => {
+    let s = armed();
+    s = run(s, { type: "fmAttempt" }).state;
+    s = feed(reduce, s, [uncertain(1)]);
+    const entry = view(s).history.at(-1);
+    expect(entry?.title).toBe("Sin confirmar");
+    expect(entry?.tone).toBe("refused");
+    expect(entry?.lines).toEqual([fmOf(s).notice]);
   });
 
   it("selectFmView: history texts go through the given text function", () => {

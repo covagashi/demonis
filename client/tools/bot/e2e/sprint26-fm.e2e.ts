@@ -15,6 +15,10 @@
  *  5. `fmClose` -> `YFM|X` y `EV`.
  *  6. `restoreWorld` y `worldChanged` = false.
  *
+ * `sprint26 fm native round trip` (revisión final): un intento, `fmToNative` (solo `YFM|X`), la
+ * mesa nativa con el objeto que el servidor deja en ella, `fmToModern` rechazado hasta retirarlo,
+ * `fmToModern` -> `ready` con token nuevo y un intento con su `seq + 1`.
+ *
  * Mapa, celdas, skill y oficio: `sprints/reports/sprint-26-t1.md`, `tools/bot/scripts/record-sprint26.ts`.
  */
 
@@ -255,26 +259,141 @@ async function flow(t: Team): Promise<void> {
   expect(x).toBeLessThan(outs.indexOf("EV"));
 }
 
+/**
+ * `sprint26 fm native round trip` (revisión final): «Componentes especiales» y «Taller moderno»
+ * contra el servidor real. Tras un intento moderno el servidor vuelve a poner el objeto en la mesa
+ * nativa (`EMKO+`, `modifIngredient2` en `JobAction.java:1807`); el cliente tiene que verlo al pasar
+ * al nativo y vaciar la mesa antes de volver. `fmToNative` manda solo `YFM|X|<token>`; `fmToModern`
+ * manda `YFM|S` y el `ready` trae token nuevo; el intento siguiente usa su `seq + 1`.
+ */
+async function roundTrip(t: Team): Promise<void> {
+  const { a } = t;
+  const name = a.state.character?.name ?? "";
+  await admin(a, `LJOB ${WS.job} ${name}`, { quietMs: 400 });
+  await admin(a, `XPJOB ${WS.job} ${XP_LVL10} ${name}`, { quietMs: 400 });
+  const beltGuid = await give(t, a, BELT, 1);
+  await give(t, a, RUNE_CHA, 2);
+
+  await tp(t, a, WS.map, WS.stand);
+  await sleep(t.h, 700);
+  const driver = attachFmSeriesDriver(a.session, a.clock);
+  const first = a.mark();
+  must(a, { type: "useObject", cell: WS.obj, skillId: WS.skill });
+  await waitForLine(t.h.log, a.id, /^ECK3/, { since: first, timeoutMs: 6000 });
+  await until(a, (s) => s.demonis.fm !== null);
+  must(a, { type: "fmRead" });
+  await until(a, (s) => s.demonis.fm?.phase === "ready");
+  const token1 = a.state.demonis.fm?.session ?? "";
+  must(a, { type: "fmSelectObject", guid: beltGuid });
+  must(a, { type: "fmSelectRune", template: RUNE_CHA });
+  must(a, { type: "fmAttempt" });
+  await until(
+    a,
+    (s) => s.demonis.fm?.phase === "ready" && s.demonis.fm.history.length === 1,
+  );
+  const objectGuid = a.state.demonis.fm?.selected.objectGuid ?? -1;
+  expect(objectGuid).toBeGreaterThan(0);
+
+  // «Componentes especiales»: `YFM|X|<token>` sin `EV`; el taller nativo ve la mesa real.
+  const nativeMark = a.mark();
+  must(a, { type: "fmToNative" });
+  expect(a.state.demonis.fm?.phase).toBe("native");
+  await sleep(t.h, 500);
+  expect(a.state.exchange?.type).toBe(3);
+  const outsNative = a.log.entries.flatMap((e) =>
+    e.kind === "line" &&
+    e.dir === "out" &&
+    e.seq >= nativeMark &&
+    e.sessionId === a.id
+      ? [e.line]
+      : [],
+  );
+  expect(outsNative).toEqual([`YFM|X|${token1}`]);
+  expect([...(a.state.world.craft?.ingredients.keys() ?? [])]).toEqual([
+    objectGuid,
+  ]);
+
+  // «Taller moderno»: rechazado con la mesa ocupada; se retira el objeto y se vuelve.
+  expect(a.do({ type: "fmToModern" })).toEqual({
+    ok: false,
+    reason: "nativeBusy",
+  });
+  must(a, { type: "removeIngredient", guid: objectGuid, quantity: 1 });
+  await until(a, (s) => s.world.craft?.ingredients.size === 0);
+  const modernMark = a.mark();
+  must(a, { type: "fmToModern" });
+  expect(a.state.demonis.fm?.phase).toBe("opening");
+  await until(a, (s) => s.demonis.fm?.phase === "ready");
+  const back = a.state.demonis.fm;
+  expect(back?.session).toEqual(expect.any(String));
+  expect(back?.session).not.toBe(token1);
+  const seq2 = back?.seq ?? -1;
+  expect(back?.selected.objectGuid).toBe(objectGuid);
+
+  // Intento tras la vuelta: `seq` del `ready` nuevo + 1 y `confirmed`.
+  must(a, { type: "fmAttempt" });
+  await until(
+    a,
+    (s) => s.demonis.fm?.phase === "ready" && s.demonis.fm.history.length === 2,
+  );
+  expect(a.state.demonis.fm?.seq).toBe(seq2 + 1);
+  driver.detach();
+  const tail = a.log.entries.flatMap((e) =>
+    e.kind === "line" && e.seq >= modernMark && e.sessionId === a.id ? [e] : [],
+  );
+  const outs = tail.filter((e) => e.dir === "out").map((e) => e.line);
+  expect(outs[0]).toBe("YFM|S");
+  const c = outs.find((l) => l.startsWith("YFM|C|"));
+  expect(c?.split("|").slice(2, 4)).toEqual([back?.session, String(seq2 + 1)]);
+  const statuses = tail
+    .filter((e) => e.dir === "in" && e.line.startsWith("YFM|"))
+    .map((e) => yfmJson(e.line).status);
+  expect(statuses).toEqual(["ready", "confirmed"]);
+  console.log(
+    `sprint26: vuelta al moderno con token nuevo; seq ${seq2} -> ${seq2 + 1}`,
+  );
+
+  const closeMark = a.mark();
+  must(a, { type: "fmClose" });
+  await waitForLine(t.h.log, a.id, /^EV/, {
+    since: closeMark,
+    timeoutMs: 5000,
+  });
+  await until(a, (s) => s.demonis.fm === null && s.exchange === null);
+}
+
+async function withWorld(
+  label: string,
+  body: (t: Team) => Promise<void>,
+): Promise<void> {
+  const snap: WorldSnapshot = await snapshotWorld(["Dcuno"]);
+  const t = await openTeam({ accounts: 1, heroes: false });
+  const t0 = Date.now();
+  try {
+    await body(t);
+  } catch (err) {
+    console.error(
+      `${label}: fallo; fm=${JSON.stringify(t.a.state.demonis.fm)} craft=${JSON.stringify(
+        [...(t.a.state.world.craft?.ingredients ?? new Map()).entries()],
+      )}`,
+    );
+    throw err;
+  } finally {
+    await closeTeam(t);
+    await new Promise((r) => setTimeout(r, 4000));
+    const r = await restoreWorld(snap);
+    console.log(
+      `${label}: restauración cambió=${r.changed} ${r.ms} ms; total ${Date.now() - t0} ms`,
+    );
+  }
+  expect(await worldChanged(snap)).toBe(false);
+}
+
 describe("sprint26", () => {
-  it("sprint26 modern fm", async () => {
-    const snap: WorldSnapshot = await snapshotWorld(["Dcuno"]);
-    const t = await openTeam({ accounts: 1, heroes: false });
-    const t0 = Date.now();
-    try {
-      await flow(t);
-    } catch (err) {
-      console.error(
-        `sprint26: fallo; fm=${JSON.stringify(t.a.state.demonis.fm)}`,
-      );
-      throw err;
-    } finally {
-      await closeTeam(t);
-      await new Promise((r) => setTimeout(r, 4000));
-      const r = await restoreWorld(snap);
-      console.log(
-        `sprint26: restauración cambió=${r.changed} ${r.ms} ms; total ${Date.now() - t0} ms`,
-      );
-    }
-    expect(await worldChanged(snap)).toBe(false);
-  }, 300_000);
+  it("sprint26 modern fm", () => withWorld("sprint26", flow), 300_000);
+  it(
+    "sprint26 fm native round trip",
+    () => withWorld("sprint26 vuelta", roundTrip),
+    300_000,
+  );
 });
