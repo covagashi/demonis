@@ -15,6 +15,7 @@ import { type ReactElement, useEffect, useMemo } from "react";
 
 import { setMapFlag } from "../hud/flagStore";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
+import { setWorldMapPin, useWorldMapPin } from "./worldMapPin";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
@@ -65,6 +66,13 @@ export function WorldMapHost({
   useWorldMapShortcut(inWorld);
   const mapId = state?.map?.id;
   const sessionId = state?.sessionId;
+  const pin = useWorldMapPin(sessionId ?? null);
+  // Cerrar el mapa (también con `M`) suelta la casilla pedida por el diario de misiones.
+  const hasPin = pin !== null;
+  useEffect(() => {
+    if (!open && hasPin && sessionId !== undefined)
+      setWorldMapPin(sessionId, null);
+  }, [open, hasPin, sessionId]);
   // Solo cambia con el mapa: no se recalcula en cada paquete de la sesión.
   // biome-ignore lint/correctness/useExhaustiveDependencies: depende de `mapId`, no del estado entero
   const view = useMemo(
@@ -74,8 +82,9 @@ export function WorldMapHost({
   if (!open || view === null || sessionId === undefined) return null;
   return (
     <WorldMapWindow
-      key={sessionId}
+      key={`${sessionId}:${pin?.nonce ?? 0}`}
       view={view}
+      initialPin={pin === null ? null : { x: pin.x, y: pin.y }}
       onMark={(x, y) => setMapFlag(sessionId, { x, y })}
       onAutopilotTo={(x, y) => send({ type: "autopilotTo", x, y })}
       onClose={() => setPanelOpen("worldMap", false)}

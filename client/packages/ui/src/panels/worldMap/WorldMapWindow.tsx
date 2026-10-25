@@ -48,6 +48,8 @@ export interface WorldMapWindowProps {
    * doble clic. Devuelve el resultado de la intención para enseñar el motivo del rechazo.
    */
   onAutopilotTo?: (x: number, y: number) => AutopilotResult;
+  /** Casilla marcada y centrada al abrir (enlace de posición del diario de misiones, sprint 29). */
+  initialPin?: { x: number; y: number } | null;
   onClose: () => void;
 }
 
@@ -68,15 +70,17 @@ export function WorldMapWindow({
   view,
   onMark,
   onAutopilotTo,
+  initialPin = null,
   onClose,
 }: WorldMapWindowProps): ReactElement {
   const { model, me, quests } = view;
   const scale = useUiScale();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const home: Point = me ?? {
-    x: Math.round((model.minX + model.maxX) / 2),
-    y: Math.round((model.minY + model.maxY) / 2),
-  };
+  const home: Point = initialPin ??
+    me ?? {
+      x: Math.round((model.minX + model.maxX) / 2),
+      y: Math.round((model.minY + model.maxY) / 2),
+    };
   const [camera, setCamera] = useState<Camera>(() =>
     centerOn(model, home.x, home.y, DEFAULT_ZOOM),
   );
@@ -88,7 +92,7 @@ export function WorldMapWindow({
     names: true,
   });
   const [hover, setHover] = useState<Point | null>(null);
-  const [pin, setPin] = useState<Point | null>(null);
+  const [pin, setPin] = useState<Point | null>(initialPin);
   const [goX, setGoX] = useState(String(home.x));
   const [goY, setGoY] = useState(String(home.y));
   const [pulse, setPulse] = useState(0);

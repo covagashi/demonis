@@ -29,6 +29,8 @@ export type {
   CompanionBadgeSign,
 } from "./CompanionBadge";
 export { CompanionBadge } from "./CompanionBadge";
+export type { FrigostSearchButtonProps } from "./FrigostSearchButton";
+export { FrigostSearchButton } from "./FrigostSearchButton";
 export type { HeartGaugeProps } from "./HeartGauge";
 export { HeartGauge } from "./HeartGauge";
 export type { MapInfoProps } from "./MapInfo";

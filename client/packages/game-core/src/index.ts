@@ -669,6 +669,14 @@ export {
 } from "./movement/scheduler";
 export { selectOwnLogicalCell } from "./movement/selectors";
 export {
+  FRIGOST_AREA_ID,
+  FRIGOST_QUEST_MAX,
+  FRIGOST_QUEST_MIN,
+  hasFrigostQuestRunning,
+  isFrigostMap,
+  selectFrigostSearchVisible,
+} from "./quests/frigostSearch";
+export {
   objectiveText,
   type QuestObjectiveDef,
 } from "./quests/objectiveText";

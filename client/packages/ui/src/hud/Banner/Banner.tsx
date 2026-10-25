@@ -6,6 +6,10 @@ import { Tooltip } from "../../components/Tooltip";
 import { formatNumber, toRoman } from "../../format";
 import { t } from "../../i18n";
 import { CompanionBadge, type CompanionBadgeProps } from "../CompanionBadge";
+import {
+  FrigostSearchButton,
+  type FrigostSearchButtonProps,
+} from "../FrigostSearchButton";
 import { HeartGauge } from "../HeartGauge";
 import { HudTip } from "../HudTip";
 import { MenuButtons, type MenuButtonsProps } from "../MenuButtons";
@@ -46,6 +50,8 @@ export interface BannerProps {
   menu: MenuButtonsProps;
   /** Sprint 27 (T8): menú «+» a la derecha de los botones de menú; se oculta en pelea. */
   plusMenu?: Omit<PlusMenuProps, "fighting">;
+  /** Sprint 29 (T4): botón `.fouiller` sobre el menú «+»; sin la prop no se pinta. */
+  frigostSearch?: Omit<FrigostSearchButtonProps, "fighting">;
   quickBar: Omit<QuickBarProps, "sessionId">;
   /** Sprint 29 (T7): insignia del compañero de Frigost junto al nombre; sin signos no se pinta. */
   companion?: CompanionBadgeProps;
@@ -122,6 +128,7 @@ export function Banner({
   minimap,
   menu,
   plusMenu,
+  frigostSearch,
   quickBar,
   companion,
 }: BannerProps): ReactElement {
@@ -288,6 +295,9 @@ export function Banner({
           .join(" ")}
       />
       {plusMenu !== undefined && <PlusMenu {...plusMenu} fighting={fighting} />}
+      {frigostSearch !== undefined && (
+        <FrigostSearchButton {...frigostSearch} fighting={fighting} />
+      )}
       <QuickBar sessionId={sessionId} {...quickBar} />
     </section>
   );

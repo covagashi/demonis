@@ -18,6 +18,7 @@ import {
   selectChatLines,
   selectClaimableBadge,
   selectDisplayedHp,
+  selectFrigostSearchVisible,
   selectMapInfo,
   selectMinimap,
   selectQuickBar,
@@ -356,12 +357,21 @@ export function ActiveBanner({
         onOpenWindow: openWindow,
         ...(assetsBaseUrl === undefined ? {} : { assetsBaseUrl }),
       }}
+      frigostSearch={{
+        visible: selectFrigostSearchVisible(
+          state.map?.id ?? null,
+          state.quests,
+          lang,
+        ),
+        onSearch: () => void send({ type: "searchSpot" }),
+      }}
       menu={{
         availablePanels: [
           "character",
           "spells",
           "inventory",
           "jobs",
+          "quests",
           "worldMap",
           "friends",
           "guild",
