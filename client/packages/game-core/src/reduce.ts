@@ -135,6 +135,7 @@ import { reduceAchievements } from "./state/achievements";
 import { reduceCraftAndHarvest } from "./state/craft";
 import { reduceDualClass } from "./state/dualClass";
 import { reduceFm } from "./state/fm";
+import { reduceGladiatrool } from "./state/gladiatrool";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
 import { reducePrestige } from "./state/prestige";
 import {
@@ -459,6 +460,16 @@ function reducePacket(
  * `EVa`, `ERE` sin intercambio): vive exactamente un paquete (`docs/heroes.md` §13.5).
  */
 export function reduce(
+  state: SessionState,
+  packet: ServerPacket,
+  now: number,
+): SessionState {
+  // Gladiatrool va fuera del todo: necesita el estado previo (el `BN` esperado lo descuenta el
+  // reducer del movimiento).
+  return reduceGladiatrool(reduceBase(state, packet, now), state, packet, now);
+}
+
+function reduceBase(
   state: SessionState,
   packet: ServerPacket,
   now: number,

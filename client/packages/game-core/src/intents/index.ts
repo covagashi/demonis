@@ -107,6 +107,11 @@ import {
   setFriendNotifyIntent,
 } from "./friends";
 import {
+  gladiaActionIntent,
+  gladiaExitIntent,
+  gladiaViewIntent,
+} from "./gladiatrool";
+import {
   acceptGuildInviteIntent,
   closeGuildCreateIntent,
   createGuildIntent,
@@ -490,6 +495,9 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   dualClassRemove: true,
   prestigeOpen: true,
   prestigeRefresh: true,
+  gladiaAction: true,
+  gladiaView: true,
+  gladiaExit: true,
   achievementsOpen: true,
   achievementsList: true,
   achievementDetail: true,
@@ -783,6 +791,12 @@ export function handleIntent(
       return prestigeOpenIntent(state, intent, now);
     case "prestigeRefresh":
       return prestigeRefreshIntent(state, intent, now);
+    case "gladiaAction":
+      return gladiaActionIntent(state, intent, now);
+    case "gladiaView":
+      return gladiaViewIntent(state, intent, now);
+    case "gladiaExit":
+      return gladiaExitIntent(state, intent, now);
     case "achievementsOpen":
       return achievementsOpenIntent(state, intent, now);
     case "achievementsList":

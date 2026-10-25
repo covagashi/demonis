@@ -54,6 +54,10 @@ import {
   type DualClassPacket,
 } from "./packets/demonis/dualClass";
 import {
+  GLADIATROOL_ENTRIES,
+  type GladiaPacket,
+} from "./packets/demonis/gladiatrool";
+import {
   PRESTIGE_ENTRIES,
   type PrestigePacket,
 } from "./packets/demonis/prestige";
@@ -125,6 +129,7 @@ export type ServerPacket =
   | AchievementPacket
   | DualClassPacket
   | PrestigePacket
+  | GladiaPacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -186,6 +191,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...ACHIEVEMENT_ENTRIES,
   ...DUAL_CLASS_ENTRIES,
   ...PRESTIGE_ENTRIES,
+  ...GLADIATROOL_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

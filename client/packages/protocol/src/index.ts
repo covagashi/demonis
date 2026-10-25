@@ -152,6 +152,22 @@ export type {
 } from "./packets/control";
 export type { DualClassPacket } from "./packets/demonis/dualClass";
 export type {
+  GladiaActions,
+  GladiaLegacyReward,
+  GladiaOffer,
+  GladiaPacket,
+  GladiaPhase,
+  GladiaQuest,
+  GladiaReward,
+  GladiaRun,
+  GladiaSpellInfo,
+  GladiaStatePacket,
+  GladiaTonic,
+  GladiaTonicGrade,
+  GladiaTonicKind,
+  GladiaView,
+} from "./packets/demonis/gladiatrool";
+export type {
   PrestigeBonus,
   PrestigeCatalogPacket,
   PrestigePacket,

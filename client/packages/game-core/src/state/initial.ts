@@ -1,6 +1,7 @@
 import type { SessionId } from "../transport";
 import { createAchievementsState } from "./achievements";
 import type { FightState } from "./fight";
+import { createGladiatroolState } from "./gladiatrool";
 import { createDemonisHdvState } from "./hdv";
 import type {
   AccountState,
@@ -106,6 +107,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
       achievements: createAchievementsState(),
       dualClass: null,
       prestige: null,
+      gladiatrool: createGladiatroolState(),
     },
     world: createWorldSystemsState(),
     pending: {

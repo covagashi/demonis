@@ -371,6 +371,35 @@ export type DualClassIntent =
   | DualClassChooseIntent
   | DualClassRemoveIntent;
 export type PrestigeIntent = PrestigeOpenIntent | PrestigeRefreshIntent;
+/**
+ * Gladiatrool (sprint 29 T6; `intents/gladiatrool.ts`). `gladiaAction` es una transacción
+ * `YGA|<acción>|<idPetición>|<revisión>|<arg>|<hueco>`: cierra la puerta de salida de la sesión
+ * hasta el siguiente `YGS`. `requestId` lo rellena `Session.do` con el generador inyectado
+ * (`CreateSessionOptions.gladiaRequestId`) si falta. Rechazos: `phase`, `unavailable` (aún sin
+ * `YGS`), `gladiatroolPending` (ya hay una transacción abierta), `slot` (hueco fuera de -2..3),
+ * `tooLong` (`arg` de más de 120 caracteres) e `invalid` (acción, `arg` con `|` o id inválidos).
+ * `gladiaView` sale con un mínimo de 300 ms entre dos; `gladiaExit` se rechaza en combate (`fight`).
+ */
+export interface GladiaActionIntent {
+  type: "gladiaAction";
+  /** `start`, `wallet`, `reward`, `buy`, `replace`, `sell`, `merge`, `reroll`, `next`. */
+  action: string;
+  /** Por defecto vacío. */
+  arg?: string;
+  /** Hueco -2..3; por defecto 0. */
+  slot?: number;
+  requestId?: string;
+}
+export interface GladiaViewIntent {
+  type: "gladiaView";
+}
+export interface GladiaExitIntent {
+  type: "gladiaExit";
+}
+export type GladiatroolIntent =
+  | GladiaActionIntent
+  | GladiaViewIntent
+  | GladiaExitIntent;
 /** Activa o desactiva canales (`cC`); `letter` puede traer varias letras, un paquete por letra. */
 export interface SetChannelIntent {
   type: "setChannel";
@@ -815,6 +844,7 @@ export type GuildIntent =
 export type Intent =
   | DualClassIntent
   | PrestigeIntent
+  | GladiatroolIntent
   | AchievementIntent
   | FmIntent
   | MountIntent
@@ -1204,7 +1234,9 @@ export type IntentFailure =
   | "slot"
   | "level"
   | "spellLevel"
-  | "maxLevel";
+  | "maxLevel"
+  // Sprint 29 (puerta de salida de Gladiatrool; `session/outboundGate.ts`)
+  | "gladiatroolPending";
 /**
  * `moved: false` = el clic cuenta como hecho pero no hubo nada que mover (camino vacío).
  * `queued: true` = aceptada y en cola (`passTurn` con acuses o lanzamiento abiertos, sprint 17).
