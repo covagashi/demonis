@@ -11,7 +11,7 @@
 import { out, type ServerPacket } from "@dc/protocol";
 
 import { questRefreshEffects } from "../intents/quests";
-import { isUnexpectedBn } from "../state/gladiatrool";
+import { isServerPendingAwaiting } from "../state/gladiatrool";
 import { isQuestStalePacket } from "../state/quests";
 import type { SessionState } from "../state/types";
 
@@ -39,6 +39,32 @@ export type Effect =
   | { type: "closeLink" };
 
 const send = (line: string): Effect => ({ type: "send", line });
+
+/**
+ * `YGA|view` cuando el paquete abre una espera de Gladiatrool que viene del servidor: un `BN`
+ * inesperado o un `cs` de resultado SQL incierto (`reduceGladiatrool`, revisión T6). Se deduce
+ * del cambio de estado para no repetir la regla (y su ventana de chat, que necesita `now`).
+ */
+function gladiaServerPendingView(
+  prev: SessionState,
+  next: SessionState,
+): Effect[] {
+  const awaiting = next.demonis.gladiatrool.awaiting;
+  if (
+    awaiting === prev.demonis.gladiatrool.awaiting ||
+    !isServerPendingAwaiting(awaiting)
+  ) {
+    return [];
+  }
+  return [
+    {
+      type: "sendSpaced",
+      key: "gladia-view",
+      line: out.demonis.gladiaView(),
+      gapMs: 300,
+    },
+  ];
+}
 
 /** Versión del cliente que anuncia al login (`01-login/.../login/packet/Version.java:11-20`). */
 const CLIENT_VERSION = "1.43.7e";
@@ -139,25 +165,19 @@ export function autoReplies(
     // misión o de búsqueda) pide `QL` (y `QS` de la abierta) con el hueco de 1 s por clave.
     case "info.message":
     case "chat.server":
-      return next.quests.open &&
+      return [
+        ...(next.quests.open &&
         next.phase === "world" &&
         isQuestStalePacket(packet)
-        ? questRefreshEffects(next.quests)
-        : [];
+          ? questRefreshEffects(next.quests)
+          : []),
+        ...gladiaServerPendingView(prev, next),
+      ];
     // Sprint 29 T6: un `BN` que ningún `GKK` explica, con partida de Gladiatrool, delata una
     // transacción pendiente del servidor (02-game/src/game/GameClient.java:190-194). Solo
     // `YGA|view` la resuelve; el estado (`reduceGladiatrool`) ya cerró la espera y la puerta.
     case "basic.noop":
-      return isUnexpectedBn(prev, packet)
-        ? [
-            {
-              type: "sendSpaced",
-              key: "gladia-view",
-              line: out.demonis.gladiaView(),
-              gapMs: 300,
-            },
-          ]
-        : [];
+      return gladiaServerPendingView(prev, next);
 
     default:
       return [];

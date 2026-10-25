@@ -10,6 +10,12 @@
  * - Un `BN` que el cliente no esperaba, con partida en curso y la puerta abierta, indica una
  *   transacción pendiente del servidor que el cliente no conoce: deja una espera `unexpectedBn`
  *   (la sesión envía `YGA|view`, ver `autoReplies`).
+ * - Revisión T6: el `cs` «Gladiatrool : Resultado SQL incierto…» (`GladiaStore.Uncertain`) no es
+ *   un error sin transacción: el servidor deja la transacción pendiente
+ *   (`GladiaRuntime.java:191`) y responde `BN` a todo salvo `YGA|view`. Abre (o mantiene) una
+ *   espera `server-pending`. Mientras la espera la abrió el servidor (`unexpected-bn` o
+ *   `server-pending`), solo un `YGS` la cierra: un `cs` de error es la vista que no logró
+ *   confirmar.
  * - `char.selected` y la vuelta al login reinician el estado.
  */
 
@@ -38,6 +44,28 @@ export interface GladiatroolState {
 export const GLADIATROOL_CS_PREFIX = "Gladiatrool : ";
 /** `requestId` de la espera abierta por un `BN` inesperado (no es un id de petición real). */
 export const UNEXPECTED_BN_REQUEST_ID = "unexpected-bn";
+/** `requestId` de la espera abierta por un `cs` de resultado SQL incierto. */
+export const SERVER_PENDING_REQUEST_ID = "server-pending";
+/**
+ * Un `BN` que llega hasta este tiempo después de un envío de chat lo explica el chat: los
+ * comandos `.xxx` contestan `BN` (`game/handler/BasicsPackets.kt:116-118`).
+ */
+export const CHAT_BN_WINDOW_MS = 2000;
+/** Fases con partida en curso (`GladiaState.Run.active()`); tras salir, `run` sigue en la vista. */
+const ACTIVE_RUN_PHASES: readonly string[] = ["READY", "FIGHT", "SHOP"];
+/** `GladiaStore.Uncertain`: `GladiaStore.java:27` (francés) y `GladiaStore.kt:38` (español). */
+const UNCERTAIN_RE = /SQL (incierto|incertain)/i;
+
+/** Esperas que abrió el servidor y no una acción del cliente: solo las cierra un `YGS`. */
+export function isServerPendingAwaiting(
+  awaiting: GladiatroolAwaiting | null,
+): boolean {
+  return (
+    awaiting !== null &&
+    (awaiting.requestId === UNEXPECTED_BN_REQUEST_ID ||
+      awaiting.requestId === SERVER_PENDING_REQUEST_ID)
+  );
+}
 
 export function createGladiatroolState(): GladiatroolState {
   return { view: null, awaiting: null, lastError: null, lastCs: null };
@@ -105,15 +133,27 @@ export function resetGladiatrool(state: SessionState): SessionState {
 export function isUnexpectedBn(
   prev: SessionState,
   packet: ServerPacket,
+  now?: number,
 ): boolean {
   if (packet.kind !== "basic.noop") return false;
   const g = prev.demonis.gladiatrool;
-  return (
-    g.view?.run !== undefined &&
-    g.awaiting === null &&
-    prev.pending.awaitingBn === 0 &&
-    prev.pending.move.status !== "transmitting"
+  const run = g.view?.run;
+  if (
+    run === undefined ||
+    !ACTIVE_RUN_PHASES.includes(run.phase) ||
+    g.awaiting !== null ||
+    prev.pending.awaitingBn !== 0 ||
+    prev.pending.move.status === "transmitting"
+  ) {
+    return false;
+  }
+  if (now === undefined) return true;
+  // Revisión T6: el `BN` de un comando de chat reciente no delata nada.
+  const lastChat = Math.max(
+    Number.NEGATIVE_INFINITY,
+    ...Object.values(prev.chat.lastSendAt),
   );
+  return now - lastChat > CHAT_BN_WINDOW_MS;
 }
 
 /**
@@ -140,14 +180,27 @@ export function reduceGladiatrool(
     case "chat.server": {
       const text = gladiatroolErrorText(packet.html);
       if (text === null) return state;
+      if (UNCERTAIN_RE.test(text)) {
+        return withGladia(state, {
+          ...current,
+          awaiting: {
+            requestId: SERVER_PENDING_REQUEST_ID,
+            action: current.awaiting?.action ?? "serverPending",
+            sentAt: now,
+          },
+          lastCs: text,
+        });
+      }
       return withGladia(state, {
         ...current,
-        awaiting: null,
+        awaiting: isServerPendingAwaiting(current.awaiting)
+          ? current.awaiting
+          : null,
         lastCs: text,
       });
     }
     case "basic.noop":
-      if (!isUnexpectedBn(prev, packet)) return state;
+      if (!isUnexpectedBn(prev, packet, now)) return state;
       return withGladia(state, {
         ...current,
         awaiting: {

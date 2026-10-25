@@ -555,8 +555,13 @@ export function selectOwnLogicalCell(state: SessionState, now: number): number |
   `demonis.gladiatrool.awaiting`: cerrada mientras haya una transacción de Gladiatrool sin `YGS`.
   Si una intención aceptada produce un envío (`send`, `sendSpaced` o `command`) que `allow` no
   permite (solo `YGA|view`), `Session.do` la descarta entera, sin cambiar el estado, y devuelve
-  `{ ok: false, reason: "gladiatroolPending" }`; nada retenido se reenvía al abrir. Los envíos de
-  respuestas automáticas y del planificador de `GKK` no pasan por la puerta. Reintentos de
+  `{ ok: false, reason: "gladiatroolPending" }`; nada retenido se reenvía al abrir. Las respuestas
+  automáticas a un paquete (`GD`/`GI`, `YEQ`, `QL`) no pasan por la puerta. Los envíos de los
+  temporizadores de la sesión (acuses `GKK`, `Gt`/`GC1` del planificador, cola de comandos y
+  envíos separados) que vencen con la puerta cerrada se retienen y salen en orden al abrirla
+  (revisión T6); se descartan si la sesión sale del mundo. El `cs` «Gladiatrool : Resultado SQL
+  incierto…» abre o mantiene una espera `server-pending` y pide `YGA|view`; una espera abierta por
+  el servidor (`unexpected-bn`, `server-pending`) solo la cierra un `YGS`. Reintentos de
   `YGA|view` cada 3 s (hasta 5) con el reloj de la sesión; `CreateSessionOptions.gladiaRequestId`
   inyecta el generador de `requestId`.
 
