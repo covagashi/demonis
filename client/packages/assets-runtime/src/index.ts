@@ -12,6 +12,17 @@ export type {
 export { atlasFrames, createItemIconLibrary } from "./itemIcons";
 export type { ItemStatsExtra } from "./itemStatsExtra";
 export { mergeItemStatsExtra } from "./itemStatsExtra";
+export type {
+  ModernDecor,
+  ModernDecorOptions,
+  ModernDecorSource,
+} from "./modernDecor";
+export {
+  createModernDecorSource,
+  MODERN_DECOR_DIR,
+  MODERN_FOREGROUND_OBJECT,
+  MODERN_SUN_OBJECT,
+} from "./modernDecor";
 export { createSpellFxLibrary } from "./spellFx";
 export type {
   SpellFxBakedSymbol,

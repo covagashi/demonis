@@ -1291,6 +1291,31 @@ export interface WorldMarker { actorId: number; kind: "archimonster" }
 - `edgeClick` gana a actores, objetos y celdas (sin `cellClick`); `WorldHost` lo convierte en
   `edgeGo` (`YED|<dir>`). En pelea no hay barras ni logos.
 
+### Ampliaciones (sprint 29, T13: decorados de los mapas modernos)
+
+Añaden, no cambian: sin la opción nueva (o con un mapa que el loader no admite) todo es como
+antes. Semántica en `packages/world/README.md` §18.
+
+```ts
+// packages/assets-runtime/src/modernDecor.ts (C6, lectura)
+export interface ModernDecor {
+  mapId: number; tiles: TileLibrary; foregroundObject: number | null;
+  suns: readonly number[]; groundLevels: ReadonlyMap<number, number>;
+}
+export interface ModernDecorSource { decorFor(map): Promise<ModernDecor | null> }
+export function createModernDecorSource(baseUrl: string, options?): ModernDecorSource;
+// packages/game-core/src/rules/modernDecor.ts (C5)
+export function admitModernDecor(map, graphics): boolean; // DemonisModernTerrain.admit
+export function modernDecorGroundLevel(floor: number): number; // 7 + floor * 27 / 860
+// packages/world/src/types.ts
+// WorldViewOptions gana: modernDecor?: ModernDecorSource
+// packages/world/src/camera.ts: boundsFrame(b), Camera.setMaskBounds(b)
+```
+
+- C6 gana `assets-out/demonis/modern-terrain/index.json` y, por mapa,
+  `demonis/modern-terrain/<id>/{map.json, tiles/tiles.json, tiles/atlas/*, backgrounds/index.json}`
+  (etapa `demonis-modern-terrain`; formato de `tiles/` y objeto `0` = primer plano).
+
 ## C8. Interfaz (`@dc/ui`)
 
 - `useSession(sessionId, selector)` y `useActiveSession(selector)` sobre
@@ -1356,6 +1381,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 10-oct-2026 | C4 | `LocalEvent` y `reduceLocal(state, event)` para registrar envíos y acuses del cliente | 14 |
 | 10-oct-2026 | C4 | `IntentResult.reason = "gladiatroolPending"`: `Session.do` rechaza intenciones mientras hay una transacción de Gladiatrool pendiente | 29 |
 | 25-oct-2026 | C4 | `OutboundGate` integrada en `Session.do`; `DemonisState.gladiatrool`; intenciones `gladiaAction`, `gladiaView`, `gladiaExit`; `CreateSessionOptions.gladiaRequestId`; kind `demonis.gladiaState` y emisores `out.demonis.gladia*` | 29 T6 |
+| 25-oct-2026 | C5, C6, C7 | Decorados de los mapas modernos: `admitModernDecor` y `modernDecorGroundLevel`; `demonis/modern-terrain/` y `createModernDecorSource` (`ModernDecor`, `ModernDecorSource`); `WorldViewOptions.modernDecor`, `boundsFrame` y `Camera.setMaskBounds` | 29 T13 |
 | 10-oct-2026 | C6 | `riders/<gfx>/`, `creatures/<gfx>/` y `tools/pipeline/schemas/{sprite-meta,accessory-meta}.schema.json` | 08 |
 | 11-oct-2026 | C6 | `auras/<id>/` (`kind: "aura"`), `SpriteMeta` con `subs` (sublíneas animadas), `cond` en eventos y `bakedFrames` grabados por tick; `AccessoryMeta.default` (sprint 08 T1, provisional) | 08 |
 | 11-oct-2026 | C6 | `SpriteMeta` schema 2 en `meta.json.gz`: tablas `mats`, `cxs`, `places`, `poses` y `track` por índice; todo en modo `parts` salvo filtros de colocación o del envoltorio, más de 1.000 piezas, piezas de más de 4.096 px o que arakne no exporta (`bakedFallback`); `res` por pieza; máscara `<tex>m` también bajo subs con zona (revisión T8 del sprint 08, provisional del orquestador) | 08 |

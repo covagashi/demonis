@@ -17,6 +17,7 @@ import { stageShapesAudio } from "./shapes/audio";
 import { stageShapesBackgrounds } from "./shapes/backgrounds";
 import { stageDemonisAchievements } from "./shapes/demonis-achievements";
 import { stageShapesDemonis } from "./shapes/demonis-images";
+import { stageDemonisModernTerrain } from "./shapes/demonis-modern-terrain";
 import { stageShapesIcons } from "./shapes/icons";
 import { stageShapesItems } from "./shapes/items";
 import { stageShapesReview } from "./shapes/review";
@@ -160,6 +161,8 @@ const STAGES: Record<string, Stage> = {
     (await stageDemonisGladiatrool(paths)).code,
   "demonis-modern-spells": async (paths) =>
     (await stageDemonisModernSpells(paths)).code,
+  "demonis-modern-terrain": async (paths, opts) =>
+    (await stageDemonisModernTerrain(paths, shapesOpts(opts))).code,
   "item-prices": async (paths) => (await stageItemPrices(paths)).code,
   "itemstats-extra": async (paths) => (await stageItemStatsExtra(paths)).code,
   shapes: stageShapes,

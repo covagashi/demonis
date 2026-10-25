@@ -39,6 +39,13 @@ export const Z_FIRST_SPRITE = 30;
 export const MAX_SPRITES_ON_CELL = 100;
 /** Actores en vista fantasma: encima de todo el mapa (sprint 13). */
 export const Z_GHOST = 100_000;
+/**
+ * Mapas modernos de Demonis (sprint 29, T13): el sol `i` de `suns` va a profundidad
+ * `100000 + i` en `Object2` y el primer plano a `1000000` (`loader.swf`, `build` sustituido,
+ * offsets `0x061b` y `0x069b`): encima de objetos y actores.
+ */
+export const Z_MODERN_SUN = 100_000;
+export const Z_MODERN_FOREGROUND = 1_000_000;
 
 export function object2ZIndex(cellId: number): number {
   return cellId * Z_PER_CELL + Z_OBJECT2;

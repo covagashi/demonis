@@ -7,6 +7,7 @@
 // sincronización estáticas en lugar de `new Function`.
 import "pixi.js/unsafe-eval";
 
+import type { ModernDecor, TileLibrary } from "@dc/assets-runtime";
 import type { WorldMapModel } from "@dc/game-core";
 import { cellToScreen, pickCell, spriteYOffset } from "@dc/game-core/rules";
 import {
@@ -31,6 +32,7 @@ import { type InputHost, type PickResult, WorldInput } from "./input";
 import { HOVER_COLOR_MATRIX } from "./layers";
 import { CellFlashes } from "./map/flash";
 import { MapRenderer, preloadMap } from "./map/MapRenderer";
+import { preloadModernDecor, withModernDecor } from "./map/modern";
 import { ArchimonsterMarkers } from "./overlays/archimonster";
 import { EdgeOverlay } from "./overlays/edges";
 import type {
@@ -148,10 +150,14 @@ export function createWorldView(
    */
   let retiredActors: Array<(after: Promise<unknown>) => void> = [];
   const sprites = options.sprites;
+  /** Sprint 29 (T13): biblioteca del mapa moderno que retiene cada dueño de escena. */
+  const modernOwners = new Map<object, TileLibrary>();
   /** Suelta lo retenido por una escena: tiles y piezas de sus objetos compuestos (T10). */
   const releaseOwner = (owner: object): void => {
     tiles.release(owner);
     sprites?.release(owner);
+    modernOwners.get(owner)?.release(owner);
+    modernOwners.delete(owner);
   };
   const now = (): number => performance.now() - mountTime;
   const sessionNow = options.now ?? (() => Date.now());
@@ -375,10 +381,14 @@ export function createWorldView(
     const world = camera.screenToMap(x, y);
     const r = renderer;
     if (r === null) return { world, cellId: null, object: null };
-    const maxX = (r.map.width - 1) * 53;
-    const maxY = (r.map.height - 1) * 27;
+    const m = r.mask;
     // README §9: solo se elige dentro del rectángulo de la máscara (lo enmascarado no recibe clics).
-    if (world.x < 0 || world.y < 0 || world.x > maxX || world.y > maxY) {
+    if (
+      world.x < m.left ||
+      world.y < m.top ||
+      world.x > m.right ||
+      world.y > m.bottom
+    ) {
       return { world, cellId: null, object: null };
     }
     return {
@@ -497,8 +507,29 @@ export function createWorldView(
     input.sceneChanged();
     building = (async () => {
       const t0 = performance.now();
+      let decor: ModernDecor | null = null;
       try {
-        if (map !== null) await preloadMap(map, tiles, owner, sprites);
+        if (map !== null) {
+          // Sprint 29 (T13): mapa moderno de Demonis con biblioteca propia (README §18).
+          decor =
+            (await options.modernDecor
+              ?.decorFor(map)
+              .catch((error: unknown) => {
+                warn(
+                  `world: decorado moderno del mapa ${map.mapId}: ${error instanceof Error ? error.message : String(error)}`,
+                );
+                return null;
+              })) ?? null;
+          if (decor !== null) {
+            modernOwners.set(owner, decor.tiles);
+            await Promise.all([
+              preloadMap(map, decor.tiles, owner, sprites),
+              preloadModernDecor(decor, tiles, owner),
+            ]);
+          } else {
+            await preloadMap(map, tiles, owner, sprites);
+          }
+        }
       } catch (error) {
         hooks.warn?.(
           `world: fallo al cargar el mapa ${map?.mapId}: ${error instanceof Error ? error.message : String(error)}`,
@@ -513,18 +544,33 @@ export function createWorldView(
         releaseOwner(owner);
         return;
       }
-      const current = pendingMap;
-      if (current === null) return;
+      const pending = pendingMap;
+      if (pending === null) return;
+      // El modelo pedido puede haber cambiado durante la carga (`GDF`): se aplica el decorado a
+      // ese, que es el que se dibuja (también para actores, picking y superposiciones).
+      const current =
+        decor === null ? pending : withModernDecor(pending, decor);
       const t1 = performance.now();
-      const built = new MapRenderer(current, tiles, {
+      const built = new MapRenderer(current, decor?.tiles ?? tiles, {
         animate: options.animate,
         showGrid,
         ...(hooks.warn !== undefined ? { warn: hooks.warn } : {}),
         ...(sprites !== undefined ? { sprites } : {}),
+        ...(decor !== null
+          ? {
+              modern: {
+                foregroundObject: decor.foregroundObject,
+                suns: decor.suns,
+                sunTiles: tiles,
+              },
+            }
+          : {}),
       });
       const t2 = performance.now();
       renderer = built;
       pendingMap = null;
+      // Sprint 29 (T13): encuadre del rectángulo de la máscara moderna (`DemonisModernRecette`).
+      if (decor !== null) camera.setMaskBounds(built.mask);
       cameraNode.addChild(built.root);
       applyCamera();
       if (options.animate) built.tick(performance.now() - mountTime);
@@ -550,10 +596,12 @@ export function createWorldView(
       flashes = new CellFlashes(built.layers().select, current);
       buildFight(built, layer);
       // Sprint 29 (T8): barras de borde y logos, al fondo de `overlay` (debajo de nombres y números).
+      // En un mapa moderno los soles del mapa son los de `suns` (T13), no las celdas trigger.
       edgeOverlay = new EdgeOverlay(
         built.layers().overlay,
         current,
         options.edgeColor,
+        decor === null ? undefined : new Set(decor.suns),
       );
       markerOverlay = new ArchimonsterMarkers(
         built.layers().overlay,

@@ -4,6 +4,7 @@ export * from "./directions";
 export * from "./grid";
 export * from "./lineOfSight";
 export * from "./mapdata";
+export * from "./modernDecor";
 export * from "./modernTerrain";
 export * from "./movement";
 export * from "./pathcodec";

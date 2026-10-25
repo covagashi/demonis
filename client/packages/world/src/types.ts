@@ -5,6 +5,7 @@
  */
 
 import type {
+  ModernDecorSource,
   SpellFxLibrary,
   SpriteLibrary,
   TileLibrary,
@@ -117,6 +118,13 @@ export interface WorldViewOptions {
    * dibuja el logo (tests y arnés del mapa); la app siempre la pasa.
    */
   archimonsterUrl?: string;
+  /**
+   * Sprint 29 (T13, README §18): decorado propio de los mapas modernos de Demonis
+   * (`createModernDecorSource`). Si admite el mapa, sus suelos y objetos salen de la biblioteca
+   * del mapa y se añaden el primer plano y los soles; si no (o sin la opción), todo va con
+   * `assets`, como hasta ahora.
+   */
+  modernDecor?: ModernDecorSource;
 }
 
 /** Opciones de actores que se pueden cambiar en caliente (`setActorOptions`). */

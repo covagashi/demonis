@@ -235,6 +235,8 @@ BD local con `mapData`.
 | `packages/ui/src/panels/quests/*`, `gladiatrool/*`, `packages/ui/src/hud/{CompanionBadge,FrigostSearchButton,AutopilotChip}/*` | UI |
 | `apps/desktop/e2e/visual/sprint29-*.spec.ts`, `fixtures/visual/flash/frigost/*.png` | Capturas |
 | `tools/bot/e2e/sprint29-*.e2e.ts` | E2E |
+| `tools/pipeline/src/shapes/{dmp,modern-loader,demonis-modern-terrain,demonis-modern-terrain-worker}.ts`, `assets-out/demonis/modern-terrain/` | Decorados de los mapas modernos (T13) |
+| `packages/game-core/src/rules/modernDecor.ts`, `packages/assets-runtime/src/modernDecor.ts`, `packages/world/src/map/modern.ts` | Admisión, lectura y dibujo de los mapas modernos (T13) |
 | `sprints/reports/sprint-29.md` | Informe |
 
 ## Tareas
@@ -551,6 +553,27 @@ BD local con `mapData`.
 - **Checks nombrados:** `pnpm test:e2e -- sprint29` con `2 passed`.
 - **Test primero:** no.
 
+### T13: decorados de los mapas modernos (OPUS, renderer y etapa del pipeline)
+
+Añadida tras T11-fix (`sprints/reports/sprint-29-t11-fix.md`): en los mapas que admite
+`DemonisModernTerrain` el Flash dibuja suelos, objetos y primer plano propios de cada mapa,
+servidos desde `clips/gfx/modern-packs/<id>.dmp`.
+
+- **Lectura:** `sprints/reports/sprint-29-t11-fix.md`, `packages/world/README.md` (§5, §8, §17),
+  `tools/pipeline/README.md`, `Demonis/03-retro/resources/app/modern-resource-store.cjs` (solo
+  lectura) y el desensamblado de `loader.swf` (`tools/pipeline/src/avm1/disasm.ts`).
+- **Pasos:**
+  1. Lector de los bancos `DMR1` y del catálogo del loader; etapa `demonis-modern-terrain` que
+     publica una biblioteca por mapa en `assets-out/demonis/modern-terrain/<id>/`.
+  2. `packages/world` usa esa biblioteca cuando el loader admite el mapa, con primer plano, soles,
+     máscara y encuadre del loader, sin cambiar los mapas no modernos ni duplicar los soles de T8.
+  3. Regenera `frigost-20605` y `frigost-20620` y mide el SSIM informativo del 20605.
+- **Checks nombrados:** `tools/pipeline/test/unit/demonis-modern-terrain.test.ts`,
+  `packages/game-core/test/rules/modernDecor.test.ts`, `packages/assets-runtime/test/modernDecor.test.ts`,
+  `packages/world/test/modernDecor.test.ts` («modern map draws grounds and objects from its own
+  library, with no background») y `pnpm test:ui -- sprint29-frigost`.
+- **Test primero:** no (regla nueva sin implementación previa; las capturas fijan el antes).
+
 ## Tests obligatorios
 
 | Test | Fichero | Qué comprueba |
@@ -618,3 +641,7 @@ pnpm test:e2e -- sprint29                # 2 passed contra Demonis en docker
 | 7 | ¿Un sol por cada celda del `YEM`? Las celdas trigger (gfx 1029/1030/4088) ya pintan su sol en el mapa y el `YEM` de 20605 trae 17 celdas en `bas` | Bajo | Las celdas trigger no se repintan (solo reciben el clic); si ninguna celda del borde es trigger, un único sol dibujado con `Graphics` en su celda central (T8). No hay imagen del sol en `retroclient/demonis/` ni en `assets-out/demonis/ui` |
 | 8 | Tamaño del logo de archimonstruo en pantalla (la imagen es de 73x96 px) | Bajo | 32 unidades de alto, con el pie 2 unidades sobre la base de la etiqueta del actor (T8) |
 | 9 | Prioridad del clic sobre una barra de borde | Bajo | La barra y sus soles ganan a actores, objetos y celdas, con los dos botones (el derecho no hace nada en la app); en pelea no existen (T8) |
+| 10 | ¿Qué mapas se dibujan con decorado propio: los 1.685 del servidor (`rules/modernTerrain.ts`) o los del loader? | Bajo | Los del loader (T13): `DemonisModernTerrain.admit` solo admite los 152 mapas de `DemonisModernTerrain.maps` con sus `graphics`; los otros 1.533 bancos de `modern-packs` no los usa el Flash y no se publican. La regla vive en `rules/modernDecor.ts`, aparte de la del servidor |
+| 11 | `frigost.png` de Demonis no coincide con el decorado que publica el loader para 20605 (otro encuadre, objetos en otro sitio) | Bajo | Se sigue el loader (T13): el render que el propio Demonis guarda de 20605 como vecino (`clips/gfx/modern-context/54172969.swf`) coincide con nuestro dibujo pieza a pieza. El SSIM contra `frigost.png` sigue siendo informativo; se anota también contra ese render |
+| 12 | Barras de borde (T8) en los mapas modernos | Bajo | Se mantienen las franjas; los soles del mapa son los de `suns` (reciben el clic de su borde) y la vista no dibuja soles propios, porque el loader quita esa capa en estos mapas (`DemonisModernRecette.markersWrapper`, T13) |
+| 13 | Márgenes de los mapas modernos: el loader rellena lo que queda fuera de la máscara con los mapas vecinos (`modern-context`) | Bajo | Fuera de T13 (`docs/backlog.md`): la máscara y el encuadre sí son los del loader (`bounds`, zoom 0,682 en un 15x21 llano) y los márgenes quedan en negro |
