@@ -266,6 +266,9 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 29 | 4 | Regla del loader para abrir la ventana de Gladiatrool al recibir `YGS` (INFERIDA) | La de T10 |
 | 29 | 5 | Resolución de parámetros de objetivos de misión de tipos 5, 10, 11 y 13 (INFERIDA) | La tabla del contexto con texto tal cual si no resuelve |
 | 29 | 6 | Significado del hueco -2 de `YGA` | No se usa |
+| 29 | T8.1 | ¿Un sol por cada celda del `YEM`? Las celdas trigger (gfx 1029/1030/4088) ya pintan su sol en el mapa y el `YEM` de 20605 trae 17 celdas en `bas` | Las celdas trigger no se repintan (solo reciben el clic); si ningún celda del borde es trigger, un único sol dibujado con `Graphics` en su celda central. No hay imagen del sol en `retroclient/demonis/` ni en `assets-out/demonis/ui` |
+| 29 | T8.2 | Tamaño del logo de archimonstruo en pantalla (la imagen es de 73x96 px) | 32 unidades de alto, con el pie 2 unidades sobre la base de la etiqueta del actor |
+| 29 | T8.3 | Prioridad del clic sobre una barra de borde | La barra y sus soles ganan a actores, objetos y celdas, con los dos botones (el derecho no hace nada en la app); en pelea no existen |
 | 30 | 1 | ¿Qué música suena en combate? `AUMC` tiene `FIGHT_*` por zona, pero la regla del Flash no está documentada | Se mantiene la del mapa; T8 o T2 anotan la regla si aparece en el AS2 |
 | 30 | 2 | Sonido de mensaje de gremio (`OPTION_GUILDMESSAGESOUND`): no se sabe qué efecto usa | La opción no se ofrece hasta encontrar el nombre; backlog |
 | 30 | 3 | Defectos de atajos: distribución 3 (EE. UU.) del lang traducida a teclas físicas, también para teclados españoles | Sí; el usuario los reasigna en la pestaña Atajos |

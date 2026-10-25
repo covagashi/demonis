@@ -64,6 +64,14 @@ describe("WorldInput", () => {
     expect(intents).toEqual([{ type: "moveTo", cell: 42 }]);
   });
 
+  it("WorldInput: left click on an edge bar sends edgeGo (sprint 29, T8)", () => {
+    const { handlers, intents } = setup();
+    handlers.get("edgeClick")?.(event({ dir: "top" }));
+    handlers.get("edgeClick")?.(event({ dir: "left", button: 2 }));
+    handlers.get("edgeClick")?.(event({}));
+    expect(intents).toEqual([{ type: "edgeGo", dir: "top" }]);
+  });
+
   it("WorldInput: left click on a monster group attacks it, other actors do nothing", () => {
     const { handlers, intents } = setup(() => ({ ok: true }), groupState);
     handlers.get("actorClick")?.(event({ actorId: 5 }));
@@ -166,7 +174,8 @@ describe("WorldInput", () => {
   it("WorldInput: dispose removes the subscriptions", () => {
     const { handlers, handle } = setup();
     // Sprint 18 (T5): además de los tres clics, `cellHover`, `actorHover` y `dragDrop` de la pelea.
-    expect(handlers.size).toBe(6);
+    // Sprint 29 (T8): y `edgeClick` de las barras de borde.
+    expect(handlers.size).toBe(7);
     handle.dispose();
     expect(handlers.size).toBe(0);
   });

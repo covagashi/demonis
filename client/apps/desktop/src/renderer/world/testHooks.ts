@@ -18,6 +18,7 @@ import type {
   WorldCameraState,
   WorldCursor,
   WorldFxLogEntry,
+  WorldOverlaysState,
   WorldView,
 } from "@dc/world";
 
@@ -63,6 +64,8 @@ export interface DcTestApi {
    * la skill de casa que deja válido el `KCK` siguiente (`world.lastSkill`).
    */
   intent(intent: Intent): IntentResult;
+  /** Sprint 29 (T8): barras de borde y logos de archimonstruo pintados (`debug.overlays`). */
+  overlays(): WorldOverlaysState;
 }
 
 declare global {
@@ -108,6 +111,7 @@ export function installWorldTestHooks(input: {
     creatureOf: (id) => debug?.creatureOf(id) ?? null,
     setCreatures: (on) => setFightSettings({ creatures: on }),
     intent: input.intent,
+    overlays: () => debug?.overlays() ?? { edges: [], markers: [] },
   };
   window.__dcTest = api;
   return () => {

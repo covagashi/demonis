@@ -134,6 +134,21 @@ export class ActorLayer {
     return this.entries.get(id)?.main.view;
   }
 
+  /**
+   * Sprint 29 (T8): punto sobre la cabeza del actor (la base de su etiqueta, §15.9) en el espacio
+   * del mapa, donde va el logo de archimonstruo; `null` si no tiene vista o no se dibuja.
+   */
+  headOf(id: number): { x: number; y: number } | null {
+    const e = this.entries.get(id);
+    if (e === undefined || this.destroyed) return null;
+    const root = e.main.view.root;
+    if (!root.visible) return null;
+    return {
+      x: root.x,
+      y: labelBaseY(root.y, e.main.view.labelTop(), e.model.look.scaleY),
+    };
+  }
+
   /** Vistas enlazadas (seguidores y miembros) de un actor. */
   linkedViews(id: number): readonly ActorView[] {
     return this.entries.get(id)?.linked.map((p) => p.view) ?? [];

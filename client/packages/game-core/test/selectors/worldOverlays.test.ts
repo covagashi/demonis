@@ -1,0 +1,107 @@
+/**
+ * Sprint 29 T8: `WorldModel.edges` y `markers` (ampliación de C7) y sus diferencias
+ * `overlay.edges` / `overlay.markers`. Líneas de `fixtures/golden/demonis/nav-edges.jsonl` y
+ * `archimonster.jsonl` sobre el mapa 10000 del arnés de movimiento.
+ */
+
+import { describe, expect, it } from "vitest";
+
+import { diffWorld, selectWorldModel } from "../../src/selectors/world";
+import { makeFight } from "../helpers";
+import { enterWorld } from "../movement/harness";
+import { loadMapFixture } from "../rules/mapFixtures";
+
+const GROUP_6 = "GM|+100;7;0;-6;2273;-3;1226^100;42;-1,-1,-1;0,0,0,0";
+const GROUP_7 = "GM|+120;1;0;-7;2270;-3;1445^100;80;-1,-1,-1;0,0,0,0";
+
+describe("world model overlays (sprint 29, T8)", () => {
+  it("edges come from YEM of the current map and diff as overlay.edges", () => {
+    const w = enterWorld({ id: "ov1" });
+    const before = selectWorldModel(w.session.getState());
+    expect(before.edges).toBeUndefined();
+    w.emit("YEM|10000|bas:456,droite:376,gauche:247,haut:22");
+    const after = selectWorldModel(w.session.getState());
+    expect(after.edges).toEqual([
+      { dir: "bottom", cell: 456 },
+      { dir: "right", cell: 376 },
+      { dir: "left", cell: 247 },
+      { dir: "top", cell: 22 },
+    ]);
+    expect(diffWorld(before, after)).toEqual([
+      { kind: "overlay.edges", edges: after.edges },
+    ]);
+    // Mismo estado: mismo modelo.
+    expect(selectWorldModel(w.session.getState())).toBe(after);
+    // Un `YEM` tardío de otro mapa no cambia nada.
+    w.emit("YEM|7411|bas:456,haut:22");
+    const late = selectWorldModel(w.session.getState());
+    expect(late.edges).toBe(after.edges);
+    expect(diffWorld(after, late)).toEqual([]);
+  });
+
+  it("markers follow YAM for groups on the map, by actorId", () => {
+    const w = enterWorld({ id: "ov2" });
+    w.emit(GROUP_6);
+    w.emit(GROUP_7);
+    const plain = selectWorldModel(w.session.getState());
+    expect(plain.markers).toBeUndefined();
+    w.emit("YAM|-7,-6");
+    const marked = selectWorldModel(w.session.getState());
+    expect(marked.markers).toEqual([
+      { actorId: -7, kind: "archimonster" },
+      { actorId: -6, kind: "archimonster" },
+    ]);
+    expect(diffWorld(plain, marked)).toContainEqual({
+      kind: "overlay.markers",
+      markers: marked.markers,
+    });
+    // El mismo `YAM` otra vez: los mismos arrays.
+    w.emit("YAM|-7,-6");
+    const again = selectWorldModel(w.session.getState());
+    expect(again.markers).toBe(marked.markers);
+    w.emit("YAM|-6");
+    const one = selectWorldModel(w.session.getState());
+    expect(diffWorld(marked, one)).toContainEqual({
+      kind: "overlay.markers",
+      markers: [{ actorId: -6, kind: "archimonster" }],
+    });
+    w.emit("YAM|");
+    const none = selectWorldModel(w.session.getState());
+    expect(none.markers).toBeUndefined();
+    expect(diffWorld(one, none)).toContainEqual({
+      kind: "overlay.markers",
+      markers: [],
+    });
+  });
+
+  it("a fight empties edges and markers", () => {
+    const w = enterWorld({ id: "ov3" });
+    w.emit("YEM|10000|haut:22");
+    w.emit(GROUP_6);
+    w.emit("YAM|-6");
+    const state = w.session.getState();
+    const out = selectWorldModel(state);
+    expect(out.edges).toHaveLength(1);
+    expect(out.markers).toHaveLength(1);
+    const fighting = selectWorldModel({ ...state, fight: makeFight() });
+    expect(fighting.edges).toBeUndefined();
+    expect(fighting.markers).toBeUndefined();
+    const diffs = diffWorld(out, fighting);
+    expect(diffs).toContainEqual({ kind: "overlay.edges", edges: [] });
+    expect(diffs).toContainEqual({ kind: "overlay.markers", markers: [] });
+  });
+
+  it("a new map is replaced without the old overlays", () => {
+    const w = enterWorld({ id: "ov4" });
+    w.emit("YEM|10000|haut:22");
+    const before = selectWorldModel(w.session.getState());
+    expect(before.edges).toHaveLength(1);
+    const fx = loadMapFixture(10000);
+    w.emit(`GDM|10000|${fx.date}|${fx.keyHex}`);
+    const next = selectWorldModel(w.session.getState());
+    expect(next.edges).toBeUndefined();
+    const kinds = diffWorld(before, next).map((d) => d.kind);
+    expect(kinds).toContain("map.replaced");
+    expect(kinds).not.toContain("overlay.edges");
+  });
+});

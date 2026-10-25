@@ -879,3 +879,36 @@ celdas con `setHighlights` y sus claves (§3), cursor de pelea (`setCursor`), se
 (`fx`, §5), modo Criaturas (§8) y el evento `dragDrop` de la colocación (§2). Constantes de pintado en
 `src/fight/constants.ts`; el render (`Highlights`, `TeamMarks`, `Points`, `FxSequencer`, `SpellFxPlayer`,
 `Creatures`) vive en `src/fight/` (T4).
+
+## 17. Superposiciones de Demonis (sprint 29, T8)
+
+Barras de borde (`YEM`) y logo de archimonstruo (`YAM`). Contrato en `docs/CONTRACTS.md` C7,
+«Ampliaciones (sprint 29, T8)»; decisiones en `docs/decisions.md` (29, T8.1 a T8.3).
+
+| Pieza | Fichero |
+|---|---|
+| `WorldModel.edges`, `WorldModel.markers`, diffs `overlay.edges` y `overlay.markers` | `packages/game-core/src/world/types.ts`, `selectors/world.ts` (de `selectEdgeOverlay` y `selectArchimonsterMarkers`, T3) |
+| `EdgeOverlay` (franjas y soles, clic y hover) | `src/overlays/edges.ts` |
+| `ArchimonsterMarkers` (logo sobre la cabeza) | `src/overlays/archimonster.ts` |
+
+- **Capa:** dos contenedores al fondo de `overlay` (índices 0 y 1): encima de los actores, debajo de
+  nombres, burbujas, números y marcas de pelea. Se crean con cada escena y se pueblan desde el estado
+  guardado en la vista (como la pelea).
+- **Franjas:** una por borde con salida, de `EDGE_STRIP = 24` unidades dentro del rectángulo de la
+  máscara (izquierda `x ∈ [0, 24]`, derecha `x ∈ [w - 24, w]`, arriba y abajo igual en `y`), color
+  `edgeColor` (la app pasa `--c-accent-soft`; por defecto `0xf29d38`) con alfa 0,25 y 0,45 con el
+  puntero sobre la franja o uno de sus soles.
+- **Soles:** las celdas trigger del `YEM` (`isTrigger`) ya pintan el suyo y no se repintan; si ninguna
+  celda de ese borde es trigger, un sol de `EDGE_SUN = 28` unidades (achatado a la mitad) dibujado con
+  `Graphics` en la celda central del borde. Todos reciben el clic (elipse de 16 x 9 unidades).
+- **Clic:** `edgeClick { dir }` gana a actores, objetos y celdas: ese clic no emite `cellClick`. En el
+  hover también gana (cursor `pointer`, sin hover de actor ni de objeto). `WorldHost` lo convierte en
+  `session.do({ type: "edgeGo", dir })`.
+- **Logo:** `archimonsterUrl` (`demonis/archimonstre.webp`, 73 x 96 px) se carga una vez por vista al
+  primer `markers` no vacío; sprite de `MARKER_HEIGHT = 32` unidades con el pie `MARKER_GAP = 2` sobre
+  la base de la etiqueta del actor (`ActorLayer.headOf`), recolocado en cada fotograma después de los
+  actores (sigue al grupo al caminar).
+- **Ciclo de vida:** `showSession` toma `edges` y `markers` del modelo; `map.replaced` los vacía (los
+  del mapa nuevo llegan con su `YEM` y su `YAM`); `fight.model` al entrar en pelea los vacía y, mientras
+  dura, todo queda oculto y sin clic. Un `YEM` tardío de otro mapa lo descarta el reducer (T3) y no
+  produce diff.

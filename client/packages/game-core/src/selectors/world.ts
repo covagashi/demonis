@@ -14,10 +14,13 @@ import type { SessionId } from "../transport";
 import type {
   WorldActorModel,
   WorldDiff,
+  WorldEdge,
   WorldHeroTeam,
   WorldMapModel,
+  WorldMarker,
   WorldModel,
 } from "../world/types";
+import { selectArchimonsterMarkers, selectEdgeOverlay } from "./navigation";
 import {
   newFxCommands,
   sameFightScene,
@@ -162,6 +165,66 @@ function sameWorldMap(a: WorldMapModel, b: WorldMapModel): boolean {
   );
 }
 
+/**
+ * `edges` y `markers` del modelo (sprint 29, T8): `undefined` si no hay ninguno; si tienen los
+ * mismos valores que los del modelo anterior, los mismos arrays (estabilidad del modelo).
+ */
+function overlaysOf(
+  state: SessionState,
+  previous: WorldModel | undefined,
+): {
+  edges: readonly WorldEdge[] | undefined;
+  markers: readonly WorldMarker[] | undefined;
+} {
+  const exits = selectEdgeOverlay(state);
+  const prevEdges = previous?.edges;
+  const edges =
+    exits.length === 0
+      ? undefined
+      : prevEdges !== undefined && sameEdges(prevEdges, exits)
+        ? prevEdges
+        : exits;
+  const ids = selectArchimonsterMarkers(state);
+  const prevMarkers = previous?.markers;
+  const markers =
+    ids.length === 0
+      ? undefined
+      : prevMarkers !== undefined &&
+          prevMarkers.length === ids.length &&
+          prevMarkers.every((m, i) => m.actorId === ids[i])
+        ? prevMarkers
+        : ids.map(
+            (actorId): WorldMarker => ({ actorId, kind: "archimonster" }),
+          );
+  return { edges, markers };
+}
+
+function sameEdges(
+  a: readonly WorldEdge[] | undefined,
+  b: readonly WorldEdge[] | undefined,
+): boolean {
+  if (a === b) return true;
+  const x = a ?? [];
+  const y = b ?? [];
+  return (
+    x.length === y.length &&
+    x.every((e, i) => e.dir === y[i]?.dir && e.cell === y[i]?.cell)
+  );
+}
+
+function sameMarkers(
+  a: readonly WorldMarker[] | undefined,
+  b: readonly WorldMarker[] | undefined,
+): boolean {
+  if (a === b) return true;
+  const x = a ?? [];
+  const y = b ?? [];
+  return (
+    x.length === y.length &&
+    x.every((m, i) => m.actorId === y[i]?.actorId && m.kind === y[i]?.kind)
+  );
+}
+
 function buildWorldMap(state: SessionState): WorldMapModel | null {
   const grid = selectMapGrid(state);
   if (grid === null || grid.error !== undefined) return null;
@@ -230,6 +293,7 @@ export function selectWorldModel(
   const fight = selectWorldFight(state, options);
   const cached = cache.get(state.sessionId);
   const team = heroTeamOf(state, options, cached?.model.heroTeam);
+  const overlays = overlaysOf(state, cached?.model);
   if (
     cached !== undefined &&
     cached.source === state.map &&
@@ -238,6 +302,8 @@ export function selectWorldModel(
     cached.lang === lang &&
     cached.model.fight === fight &&
     cached.model.heroTeam === team &&
+    cached.model.edges === overlays.edges &&
+    cached.model.markers === overlays.markers &&
     (lang === undefined || cached.fighting === fighting)
   ) {
     return cached.model;
@@ -258,7 +324,9 @@ export function selectWorldModel(
     sameMap &&
     actors === prev.actors &&
     fight === prev.fight &&
-    team === prev.heroTeam
+    team === prev.heroTeam &&
+    overlays.edges === prev.edges &&
+    overlays.markers === prev.markers
       ? prev
       : {
           sessionId: state.sessionId,
@@ -266,6 +334,10 @@ export function selectWorldModel(
           actors,
           fight,
           ...(team === undefined ? {} : { heroTeam: team }),
+          ...(overlays.edges === undefined ? {} : { edges: overlays.edges }),
+          ...(overlays.markers === undefined
+            ? {}
+            : { markers: overlays.markers }),
         };
   cache.delete(state.sessionId);
   cache.set(state.sessionId, {
@@ -407,12 +479,29 @@ function sameAnim(a: WorldActorModel["anim"], b: WorldActorModel["anim"]) {
   return a.name === b.name && a.loop === b.loop && a.until === b.until;
 }
 
+/**
+ * Diferencias de superposiciones (sprint 29, T8): `overlay.edges` y `overlay.markers` si cambian
+ * sus valores (ausente = vacío).
+ */
+function diffOverlays(prev: WorldModel, next: WorldModel): WorldDiff[] {
+  const out: WorldDiff[] = [];
+  if (!sameEdges(prev.edges, next.edges)) {
+    out.push({ kind: "overlay.edges", edges: next.edges ?? [] });
+  }
+  if (!sameMarkers(prev.markers, next.markers)) {
+    out.push({ kind: "overlay.markers", markers: next.markers ?? [] });
+  }
+  return out;
+}
+
 function replaced(next: WorldModel): WorldDiff[] {
   return [
     { kind: "map.replaced", map: next.map },
     ...[...next.actors.values()]
       .sort(bySeq)
       .map((actor): WorldDiff => ({ kind: "actor.added", actor })),
+    // Sprint 29: el `map.replaced` borra las superposiciones; solo se mandan si hay alguna.
+    ...diffOverlays({ ...next, edges: [], markers: [] }, next),
     // Sprint 18: la escena nueva lleva su pelea, sin los comandos ya pasados (V2).
     ...(next.fight === null
       ? []
@@ -455,7 +544,11 @@ export function diffWorld(prev: WorldModel, next: WorldModel): WorldDiff[] {
     return replaced(next);
   }
   if (a === null || b === null) {
-    return [...diffActors(prev, next), ...diffFight(prev, next)];
+    return [
+      ...diffActors(prev, next),
+      ...diffOverlays(prev, next),
+      ...diffFight(prev, next),
+    ];
   }
   if (a.mapId !== b.mapId || a.cells !== b.cells) return replaced(next);
   const cells = new Set<number>([
@@ -481,5 +574,10 @@ export function diffWorld(prev: WorldModel, next: WorldModel): WorldDiff[] {
         : { kind: "map.objectFrame", cell, frame, interactive: known },
     );
   }
-  return [...diffs, ...diffActors(prev, next), ...diffFight(prev, next)];
+  return [
+    ...diffs,
+    ...diffActors(prev, next),
+    ...diffOverlays(prev, next),
+    ...diffFight(prev, next),
+  ];
 }
