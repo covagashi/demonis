@@ -118,6 +118,16 @@ export function autoReplies(
     case "map.data":
       return [send(out.game.mapFull()), send(out.game.extraInfo())];
 
+    // Sprint 29: el servidor no manda `YEM` solo; `YEQ` tras cada carga de mapa fuera de pelea
+    // (02-game/src/game/GameClient.java:477-479, 542-545: sin respuesta en pelea).
+    case "map.loaded":
+      return prev.map?.loaded !== true &&
+        next.map?.loaded === true &&
+        next.phase === "world" &&
+        next.fight === null
+        ? [send(out.demonis.edgeQuery())]
+        : [];
+
     // 02-game/src/game/GameHandler.java:129-139 (comentado en el servidor; defensivo)
     case "basic.rping":
       return [send(out.basic.rpong(packet.payload))];

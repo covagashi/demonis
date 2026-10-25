@@ -2,6 +2,7 @@ import type { SessionId } from "../transport";
 import { createAchievementsState } from "./achievements";
 import type { FightState } from "./fight";
 import { createDemonisHdvState } from "./hdv";
+import { IDLE_AUTOPILOT, NO_ARCHIMONSTERS } from "./navigation";
 import type {
   AccountState,
   Language,
@@ -106,6 +107,9 @@ export function createInitialState(sessionId: SessionId): SessionState {
       achievements: createAchievementsState(),
       dualClass: null,
       prestige: null,
+      edges: null,
+      archimonsters: NO_ARCHIMONSTERS,
+      autopilot: IDLE_AUTOPILOT,
     },
     world: createWorldSystemsState(),
     pending: {

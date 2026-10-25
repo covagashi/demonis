@@ -559,10 +559,14 @@ export type {
   AchievementRewardsIntent,
   AchievementsListIntent,
   AchievementsOpenIntent,
+  AutopilotCancelIntent,
+  AutopilotToIntent,
   DualClassChooseIntent,
   DualClassIntent,
   DualClassQueryIntent,
   DualClassRemoveIntent,
+  EdgeGoIntent,
+  EdgeQueryIntent,
   FmAttemptIntent,
   FmClearHistoryIntent,
   FmCloseIntent,
@@ -579,6 +583,7 @@ export type {
   FmTimeoutIntent,
   FmToModernIntent,
   FmToNativeIntent,
+  NavigationIntent,
   PrestigeIntent,
   PrestigeOpenIntent,
   PrestigeRefreshIntent,
@@ -849,6 +854,10 @@ export {
   serenityZone,
 } from "./selectors/mount";
 export {
+  selectArchimonsterMarkers,
+  selectEdgeOverlay,
+} from "./selectors/navigation";
+export {
   NPC_ACTION_TALK,
   type NpcAction,
   type NpcActionIntent,
@@ -1021,6 +1030,13 @@ export {
   type ParkInfo,
   type ParkState,
 } from "./state/mount";
+export {
+  AUTOPILOT_IDLE_MS,
+  AUTOPILOT_STOP_RULES,
+  type AutopilotState,
+  autopilotStopsOn,
+  type EdgesState,
+} from "./state/navigation";
 export {
   type PrestigeBonus,
   type PrestigeState,

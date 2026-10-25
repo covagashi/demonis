@@ -88,6 +88,7 @@ export const ENTER_SENT_PREFIXES = [
   "GC1",
   "GD",
   "GI",
+  "YEQ",
 ] as const;
 
 /** Pasa el estado a datos planos: `Map` y `Set` se convierten en listas de pares. */

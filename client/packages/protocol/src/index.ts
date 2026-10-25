@@ -152,6 +152,13 @@ export type {
 } from "./packets/control";
 export type { DualClassPacket } from "./packets/demonis/dualClass";
 export type {
+  ArchimonstersPacket,
+  EdgeDir,
+  EdgeExit,
+  EdgeExitsPacket,
+  NavigationPacket,
+} from "./packets/demonis/navigation";
+export type {
   PrestigeBonus,
   PrestigeCatalogPacket,
   PrestigePacket,

@@ -309,7 +309,7 @@ describe("session map flow", () => {
     expect(state.phase).toBe("world");
     expect(selectMapGrid(state)?.cellCount).toBe(479);
     expect(selectCanMoveAllDirections(state)).toBe(true);
-    // El GDM completo no vuelve a pedir nada (ni GD ni GI).
-    expect(fake.linesOf("h1").slice(-3)).toEqual(["GC1", "GD", "GI"]);
+    // El GDM completo no vuelve a pedir nada (ni GD ni GI); el GDK añade el `YEQ` (sprint 29).
+    expect(fake.linesOf("h1").slice(-4)).toEqual(["GC1", "GD", "GI", "YEQ"]);
   });
 });

@@ -9,6 +9,7 @@ import type { Actor, ActorMovement } from "../actors/types";
 import { reduceHdvRetryDue, reduceHdvSent } from "../reducers/hdv";
 import { reduceZaapTimeout } from "../reducers/zaap";
 import type { HdvReadClass } from "../state/hdv";
+import { reduceAutopilotIdle } from "../state/navigation";
 import type { OwnMoveState, SessionState } from "../state/types";
 
 export type LocalEvent =
@@ -25,7 +26,9 @@ export type LocalEvent =
   // Sprint 25 (mercadillo): vence el plazo de un reintento tras `busy` o de una petición
   // diferida (`dueAt`), y el planificador avisa de que ya envió la de `reqId`.
   | { type: "hdv.retryDue"; cls: HdvReadClass; dueAt: number }
-  | { type: "hdv.sent"; cls: HdvReadClass; reqId: number };
+  | { type: "hdv.sent"; cls: HdvReadClass; reqId: number }
+  // Sprint 29 (Autopilot): 15 s sin `GA` propio del servidor desde `since`.
+  | { type: "autopilot.idle"; since: number };
 
 function withFightPending(
   state: SessionState,
@@ -133,5 +136,7 @@ export function reduceLocal(
       return reduceHdvRetryDue(state, ev.cls, ev.dueAt, now);
     case "hdv.sent":
       return reduceHdvSent(state, ev.cls, ev.reqId);
+    case "autopilot.idle":
+      return reduceAutopilotIdle(state, ev.since);
   }
 }

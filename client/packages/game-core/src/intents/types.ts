@@ -1,6 +1,6 @@
 /** Tipos de las intenciones del sprint 04 (C4). */
 
-import type { HdvDays, HdvLot, HdvSource } from "@dc/protocol";
+import type { EdgeDir, HdvDays, HdvLot, HdvSource } from "@dc/protocol";
 
 import type { ChatItemRef } from "../chat/types";
 import type { Effect } from "../session/autoReplies";
@@ -371,6 +371,30 @@ export type DualClassIntent =
   | DualClassChooseIntent
   | DualClassRemoveIntent;
 export type PrestigeIntent = PrestigeOpenIntent | PrestigeRefreshIntent;
+/** `YEQ`: pide las salidas de borde; responde `YEM` (sprint 29 T3). Fuera de pelea. */
+export interface EdgeQueryIntent {
+  type: "edgeQuery";
+}
+/** `YED|<dir>`: ruta de un salto al borde `dir`; solo si el último `YEM` la ofrece (sprint 29 T3). */
+export interface EdgeGoIntent {
+  type: "edgeGo";
+  dir: EdgeDir;
+}
+/** `YAP|x|y`: Autopilot a las coordenadas del mapa; rechaza las actuales (sprint 29 T3). */
+export interface AutopilotToIntent {
+  type: "autopilotTo";
+  x: number;
+  y: number;
+}
+/** `YAC`: cancela el Autopilot; solo si está activo (sprint 29 T3). */
+export interface AutopilotCancelIntent {
+  type: "autopilotCancel";
+}
+export type NavigationIntent =
+  | EdgeQueryIntent
+  | EdgeGoIntent
+  | AutopilotToIntent
+  | AutopilotCancelIntent;
 /** Activa o desactiva canales (`cC`); `letter` puede traer varias letras, un paquete por letra. */
 export interface SetChannelIntent {
   type: "setChannel";
@@ -813,6 +837,7 @@ export type GuildIntent =
   | CloseGuildCreateIntent;
 
 export type Intent =
+  | NavigationIntent
   | DualClassIntent
   | PrestigeIntent
   | AchievementIntent

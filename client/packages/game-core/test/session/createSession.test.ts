@@ -303,11 +303,11 @@ describe("createSession (flujos)", () => {
     emitAll(fake, SELECT_AND_ENTER);
     expect(session.getState().phase).toBe("world");
     expect(fake.linesOf("h1").slice(-5)).toEqual([
-      "AS38",
       "YSS1",
       "GC1",
       "GD",
       "GI",
+      "YEQ",
     ]);
     expect(session.do({ type: "adminCommand", command: "WHO" })).toEqual({
       ok: true,

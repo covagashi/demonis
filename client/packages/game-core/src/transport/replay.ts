@@ -247,7 +247,9 @@ export function createReplayTransport(
     if (session === undefined) return;
     session.sentCount += line
       .split("\n")
-      .filter((chunk) => chunk !== "").length;
+      // El `YEQ` automático tras cada carga de mapa (sprint 29) no está en las grabaciones
+      // anteriores: no cuenta para la puerta.
+      .filter((chunk) => chunk !== "" && chunk !== "YEQ").length;
     const link = links.get(sessionId);
     if (link?.gateWaiting && session.sentCount >= session.expectedOut) {
       // Se reanuda en otra tarea para que `send` no entregue líneas antes de volver.

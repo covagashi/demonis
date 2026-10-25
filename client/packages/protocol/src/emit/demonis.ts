@@ -1,3 +1,4 @@
+import { EDGE_WIRE_BY_DIR, type EdgeDir } from "../packets/demonis/navigation";
 import { type AchievementArgs, achievementCommand } from "./achievements";
 import { wireInt } from "./numbers";
 
@@ -7,6 +8,20 @@ import { wireInt } from "./numbers";
 export interface DemonisOut {
   /** `YAC`: cancela el Autopilot (`game/GameClient.java:410-426`). */
   cancelAutopilot(): string;
+  /** `YAC`: alias de `cancelAutopilot` con el nombre del sprint 29 (`GameClient.java:410-426`). */
+  autopilotCancel(): string;
+  /** `YEQ`: pide las salidas de borde; responde `YEM` (`game/GameClient.java:477-479`). */
+  edgeQuery(): string;
+  /**
+   * `YED|<gauche|droite|haut|bas>`: ruta de un salto hasta el borde (`GameClient.java:469-475`,
+   * `WorldNavigation.java:636-663`). Lanza `RangeError` con una dirección desconocida.
+   */
+  edgeGo(dir: EdgeDir): string;
+  /**
+   * `YAP|<x>|<y>`: Autopilot a las coordenadas del mapa, admite negativos (`GameClient.java:451-467`).
+   * Lanza `RangeError` si no son enteros seguros.
+   */
+  autopilotTo(x: number, y: number): string;
   /** `YAM|<idGrupo>`: ataca un grupo de monstruos (`game/GameClient.java:428-449`). */
   attackGroup(groupId: number): string;
   /**
@@ -108,6 +123,29 @@ function cancelAutopilot(): string {
   return "YAC";
 }
 
+// game/GameClient.java:410-426 (mismo literal que `cancelAutopilot`)
+function autopilotCancel(): string {
+  return "YAC";
+}
+
+// game/GameClient.java:477 (comparación exacta con "YEQ")
+function edgeQuery(): string {
+  return "YEQ";
+}
+
+// game/GameClient.java:469-475 (`split("\\|")` con 2 campos)
+function edgeGo(dir: EdgeDir): string {
+  const wire = EDGE_WIRE_BY_DIR[dir];
+  if (wire === undefined)
+    throw new RangeError(`YED.dir: direccion invalida ${dir}`);
+  return `YED|${wire}`;
+}
+
+// game/GameClient.java:451-467 (`Integer.parseInt` de cada coordenada)
+function autopilotTo(x: number, y: number): string {
+  return `YAP|${wireInt(x, "YAP.x")}|${wireInt(y, "YAP.y")}`;
+}
+
 // game/GameClient.java:428-449 (`Integer.parseInt(packet.substring(4))`)
 function attackGroup(groupId: number): string {
   return `YAM|${wireInt(groupId, "YAM.groupId")}`;
@@ -140,6 +178,10 @@ function prestige(open: boolean): string {
 
 export const demonis: DemonisOut = Object.freeze({
   cancelAutopilot,
+  autopilotCancel,
+  edgeQuery,
+  edgeGo,
+  autopilotTo,
   attackGroup,
   heroesEnable,
   fmRead,

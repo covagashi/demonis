@@ -204,6 +204,32 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "YAC",
   },
   {
+    name: "out.demonis.edgeQuery",
+    match: /^YEQ$/,
+    build: () => out.demonis.edgeQuery(),
+    sample: "YEQ",
+  },
+  {
+    name: "out.demonis.edgeGo",
+    match: /^YED\|(gauche|droite|haut|bas)$/,
+    build: (m) => {
+      const dirs = {
+        gauche: "left",
+        droite: "right",
+        haut: "top",
+        bas: "bottom",
+      } as const;
+      return out.demonis.edgeGo(dirs[g(m, 1) as keyof typeof dirs]);
+    },
+    sample: "YED|haut",
+  },
+  {
+    name: "out.demonis.autopilotTo",
+    match: /^YAP\|(-?\d+)\|(-?\d+)$/,
+    build: (m) => out.demonis.autopilotTo(Number(g(m, 1)), Number(g(m, 2))),
+    sample: "YAP|4|-17",
+  },
+  {
     name: "out.demonis.attackGroup",
     match: /^YAM\|(-?\d+)$/,
     build: (m) => out.demonis.attackGroup(Number(g(m, 1))),

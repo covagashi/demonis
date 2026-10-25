@@ -389,6 +389,9 @@ describe("session over real TCP (logic of the sprint04 e2e)", () => {
     // El servidor falso corta la conexión del game.
     const closed = bs.waitForPhase("closed", { timeoutMs: 3000 });
     await new Promise<void>((resolve) => setImmediate(resolve));
+    // Sprint 29: el `YEQ` tras la carga del mapa debe llegar al servidor falso antes de cerrar
+    // (si no, el cierre con datos sin leer da `error` en vez de `remote`).
+    await new Promise<void>((resolve) => setTimeout(resolve, 100));
     // Se cierran los sockets del servidor desde fuera: el cliente ve `remote`.
     for (const close of closers.splice(0)) await close();
     const state = await closed;

@@ -136,6 +136,7 @@ import { reduceCraftAndHarvest } from "./state/craft";
 import { reduceDualClass } from "./state/dualClass";
 import { reduceFm } from "./state/fm";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
+import { reduceNavigation } from "./state/navigation";
 import { reducePrestige } from "./state/prestige";
 import {
   reduceQuickSet,
@@ -464,20 +465,24 @@ export function reduce(
   now: number,
 ): SessionState {
   // El taller moderno va antes que el nativo: este último consulta su `phase` (sprint 26 T4).
-  return reduceCraftAndHarvest(
-    reducePrestige(
-      reduceDualClass(
-        reduceAchievements(
-          reduceFm(
-            reducePacket(clearFinishedExchange(state), packet, now),
+  return reduceNavigation(
+    reduceCraftAndHarvest(
+      reducePrestige(
+        reduceDualClass(
+          reduceAchievements(
+            reduceFm(
+              reducePacket(clearFinishedExchange(state), packet, now),
+              packet,
+              now,
+            ),
             packet,
-            now,
           ),
           packet,
         ),
         packet,
       ),
       packet,
+      now,
     ),
     packet,
     now,

@@ -38,6 +38,7 @@ import type {
 import type { FmState } from "./fm";
 import type { DemonisHdvState, HdvState } from "./hdv";
 import type { HeroTeamState } from "./heroTeam";
+import type { AutopilotState, EdgesState } from "./navigation";
 import type { PrestigeState } from "./prestige";
 import type { QuickSet, QuickSetPending } from "./quickSets";
 import type { WorldSystemsState } from "./world";
@@ -572,6 +573,12 @@ export interface DemonisState {
   readonly dualClass: DualClassState | null;
   /** Prestigio (`ZPR`, sprint 28 T2); `null` hasta el primer `ZPR|S`. Lo lee el evento `prestige` de Héroes. */
   readonly prestige: PrestigeState | null;
+  /** Salidas de borde (`YEM`, sprint 29 T3); `null` sin `YEM` del mapa actual o en pelea. */
+  readonly edges: EdgesState | null;
+  /** Ids de grupo marcados como archimonstruo por `YAM` (sprint 29 T3). */
+  readonly archimonsters: ReadonlySet<number>;
+  /** Autopilot (`YAP`/`YED`/`YAC`, sprint 29 T3). */
+  readonly autopilot: AutopilotState;
   readonly [flag: string]: unknown;
 }
 /**

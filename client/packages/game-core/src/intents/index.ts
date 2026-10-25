@@ -182,6 +182,12 @@ import {
   useObjectIntent,
 } from "./move";
 import {
+  autopilotCancelIntent,
+  autopilotToIntent,
+  edgeGoIntent,
+  edgeQueryIntent,
+} from "./navigation";
+import {
   acceptPartyIntent,
   allFollowIntent,
   followMemberIntent,
@@ -488,6 +494,10 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   dualClassQuery: true,
   dualClassChoose: true,
   dualClassRemove: true,
+  edgeQuery: true,
+  edgeGo: true,
+  autopilotTo: true,
+  autopilotCancel: true,
   prestigeOpen: true,
   prestigeRefresh: true,
   achievementsOpen: true,
@@ -779,6 +789,14 @@ export function handleIntent(
       return dualClassChooseIntent(state, intent, now);
     case "dualClassRemove":
       return dualClassRemoveIntent(state, intent, now);
+    case "edgeQuery":
+      return edgeQueryIntent(state, intent, now);
+    case "edgeGo":
+      return edgeGoIntent(state, intent, now);
+    case "autopilotTo":
+      return autopilotToIntent(state, intent, now, lang);
+    case "autopilotCancel":
+      return autopilotCancelIntent(state, intent, now);
     case "prestigeOpen":
       return prestigeOpenIntent(state, intent, now);
     case "prestigeRefresh":

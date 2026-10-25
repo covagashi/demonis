@@ -109,6 +109,12 @@
   text-align: center;
 }
 
+.error {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-danger);
+}
+
 .note {
   margin: 0;
   font-size: var(--fs-xs);
