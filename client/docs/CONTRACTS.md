@@ -550,6 +550,15 @@ export function selectOwnLogicalCell(state: SessionState, now: number): number |
   `tooFast` o `unwalkable` ya envió `GKE` y `YAC`); en los rechazos de siempre el estado no cambia
   y no hay efectos.
 - `PendingState` pasa de tipo provisional a esta forma; `createInitialState` lo inicializa.
+- Puerta de salida (sprint 29 T6, pregunta abierta 2 resuelta): `OutboundGate`
+  (`session/outboundGate.ts`, `close(reason, allow)`/`open()`) vive en `createSession` y sigue a
+  `demonis.gladiatrool.awaiting`: cerrada mientras haya una transacción de Gladiatrool sin `YGS`.
+  Si una intención aceptada produce un envío (`send`, `sendSpaced` o `command`) que `allow` no
+  permite (solo `YGA|view`), `Session.do` la descarta entera, sin cambiar el estado, y devuelve
+  `{ ok: false, reason: "gladiatroolPending" }`; nada retenido se reenvía al abrir. Los envíos de
+  respuestas automáticas y del planificador de `GKK` no pasan por la puerta. Reintentos de
+  `YGA|view` cada 3 s (hasta 5) con el reloj de la sesión; `CreateSessionOptions.gladiaRequestId`
+  inyecta el generador de `requestId`.
 
 Interacción con objetos (T4, `packages/game-core/src/{intents/move.ts,interactive/objectMenu.ts}`):
 
@@ -1320,6 +1329,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 |---|---|---|---|
 | 10-oct-2026 | C4 | `LocalEvent` y `reduceLocal(state, event)` para registrar envíos y acuses del cliente | 14 |
 | 10-oct-2026 | C4 | `IntentResult.reason = "gladiatroolPending"`: `Session.do` rechaza intenciones mientras hay una transacción de Gladiatrool pendiente | 29 |
+| 25-oct-2026 | C4 | `OutboundGate` integrada en `Session.do`; `DemonisState.gladiatrool`; intenciones `gladiaAction`, `gladiaView`, `gladiaExit`; `CreateSessionOptions.gladiaRequestId`; kind `demonis.gladiaState` y emisores `out.demonis.gladia*` | 29 T6 |
 | 10-oct-2026 | C6 | `riders/<gfx>/`, `creatures/<gfx>/` y `tools/pipeline/schemas/{sprite-meta,accessory-meta}.schema.json` | 08 |
 | 11-oct-2026 | C6 | `auras/<id>/` (`kind: "aura"`), `SpriteMeta` con `subs` (sublíneas animadas), `cond` en eventos y `bakedFrames` grabados por tick; `AccessoryMeta.default` (sprint 08 T1, provisional) | 08 |
 | 11-oct-2026 | C6 | `SpriteMeta` schema 2 en `meta.json.gz`: tablas `mats`, `cxs`, `places`, `poses` y `track` por índice; todo en modo `parts` salvo filtros de colocación o del envoltorio, más de 1.000 piezas, piezas de más de 4.096 px o que arakne no exporta (`bakedFallback`); `res` por pieza; máscara `<tex>m` también bajo subs con zona (revisión T8 del sprint 08, provisional del orquestador) | 08 |

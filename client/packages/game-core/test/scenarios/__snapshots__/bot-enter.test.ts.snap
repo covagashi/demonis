@@ -109,6 +109,12 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     },
     "dualClass": null,
     "fm": null,
+    "gladiatrool": {
+      "awaiting": null,
+      "lastCs": null,
+      "lastError": null,
+      "view": null,
+    },
     "hdv": {
       "history": {
         "data": null,
