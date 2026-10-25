@@ -31,6 +31,7 @@ import { DualClassHost } from "./panels/DualClassHost";
 import { EncyclopediaHost } from "./panels/EncyclopediaHost";
 import { FmHost } from "./panels/FmHost";
 import { FriendsHost } from "./panels/FriendsHost";
+import { GladiatroolHost } from "./panels/GladiatroolHost";
 import { GuildHost } from "./panels/GuildHost";
 import { HdvHost } from "./panels/HdvHost";
 import { HouseHost } from "./panels/HouseHost";
@@ -208,6 +209,11 @@ async function start(): Promise<void> {
           <AchievementsHost assetsBaseUrl={assetsBaseUrl} />
           <DualClassHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <PrestigeHost />
+          <GladiatroolHost
+            lang={lang}
+            assetsBaseUrl={assetsBaseUrl}
+            now={sessionNow}
+          />
           {heroes === null ? null : <HeroesPanelSlot />}
         </>
       }

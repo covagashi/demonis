@@ -29,6 +29,7 @@ import { type LocalEvent, reduceLocal } from "../movement/local";
 import { createMoveScheduler } from "../movement/scheduler";
 import { reduce } from "../reduce";
 import { markGladiaTimeout, resetGladiatrool } from "../state/gladiatrool";
+import { noteGladiaOpenTriggers } from "../state/gladiatroolOpen";
 import { createInitialState } from "../state/initial";
 import type { LoginErrorInfo, SessionState } from "../state/types";
 import type {
@@ -500,7 +501,14 @@ export function createSession(opts: CreateSessionOptions): Session {
       // Lo que aún llegue del enlace anterior (su `closed` por IPC, líneas en vuelo) se descarta.
       epoch += 1;
     }
-    state = outcome.state;
+    // Regla de apertura de la ventana Gladiatrool (sprint 29 T10): `DR…|53000` o `YGA|…`.
+    state = noteGladiaOpenTriggers(
+      outcome.state,
+      outcome.effects.flatMap((e) =>
+        e.type === "send" || e.type === "sendSpaced" ? [e.line] : [],
+      ),
+      clock.now(),
+    );
     if (intent.type === "disconnect") {
       credentials = null;
       held.length = 0;

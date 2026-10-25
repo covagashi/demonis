@@ -122,6 +122,11 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "lastError": null,
       "view": null,
     },
+    "gladiatroolOpen": {
+      "requested": false,
+      "seq": 0,
+      "triggerAt": null,
+    },
     "hdv": {
       "history": {
         "data": null,

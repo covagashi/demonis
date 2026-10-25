@@ -37,6 +37,7 @@ import type {
 } from "./fight";
 import type { FmState } from "./fm";
 import type { GladiatroolState } from "./gladiatrool";
+import type { GladiatroolOpenState } from "./gladiatroolOpen";
 import type { DemonisHdvState, HdvState } from "./hdv";
 import type { HeroTeamState } from "./heroTeam";
 import type { AutopilotState, EdgesState } from "./navigation";
@@ -577,6 +578,8 @@ export interface DemonisState {
   readonly prestige: PrestigeState | null;
   /** Gladiatrool (`YGS`, sprint 29 T6): vista, espera de confirmación y errores. */
   readonly gladiatrool: GladiatroolState;
+  /** Regla de apertura de la ventana Gladiatrool con cada `YGS` (sprint 29 T10). */
+  readonly gladiatroolOpen: GladiatroolOpenState;
   /** Salidas de borde (`YEM`, sprint 29 T3); `null` sin `YEM` del mapa actual o en pelea. */
   readonly edges: EdgesState | null;
   /** Ids de grupo marcados como archimonstruo por `YAM` (sprint 29 T3). */

@@ -259,6 +259,16 @@ export type { FmHistoryProps, FmWindowProps } from "./panels/fm";
 export { FmHistory, FmWindow, formatModif, rarityOf } from "./panels/fm";
 export type { FriendsPanelProps } from "./panels/friends";
 export { FriendsPanel } from "./panels/friends";
+export {
+  buySlot as gladiatroolBuySlot,
+  GLADIA_AWAIT_LATE_MS,
+  GLADIA_SHOP_PAGE,
+  GLADIATROOL_DEFAULT_RESOLVERS,
+  type GladiatroolResolvers,
+  GladiatroolWindow,
+  type GladiatroolWindowProps,
+  phaseLabel as gladiatroolPhaseLabel,
+} from "./panels/gladiatrool";
 export type {
   GuildInviteDialogProps,
   GuildPanelProps,
