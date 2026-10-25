@@ -174,3 +174,29 @@ test("sprint29 archimonster: the Frigost group keeps its logo after walking", as
     await closeApp(launched);
   }
 });
+
+// Revisión final del sprint 29: entregable `AutopilotChip`. Doble clic en una casilla del minimapa
+// (`autopilotTo`, `YAP`): la réplica no contesta y el reloj está congelado, así que el aviso queda.
+test("sprint29 autopilot: chip after a minimap double click", async () => {
+  requireAssets();
+  let launched: Launched | undefined;
+  try {
+    launched = await launch("sprint29-edges-7411.jsonl");
+    const { page } = launched;
+    await expectMapDrawn(page);
+    await page.evaluate(() => document.fonts.ready);
+    const cell = page
+      .locator('[role="group"] i[data-exists]:not([data-current])')
+      .first();
+    await cell.dblclick();
+    const chip = page.getByTestId("autopilot-chip");
+    await expect(chip).toBeVisible();
+    await expect(chip).toContainText("Autopilot hacia");
+    await page.mouse.move(0, 0);
+    await expect(chip).toHaveScreenshot("sprint29-autopilot-chip.png", shot);
+    await chip.getByRole("button", { name: "Cancelar" }).click();
+    await expect(chip).toHaveCount(0);
+  } finally {
+    await closeApp(launched);
+  }
+});

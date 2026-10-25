@@ -11,7 +11,10 @@
 import { out, type ServerPacket } from "@dc/protocol";
 
 import { questRefreshEffects } from "../intents/quests";
-import { isServerPendingAwaiting } from "../state/gladiatrool";
+import {
+  ENTERING_BN_ACTION,
+  isServerPendingAwaiting,
+} from "../state/gladiatrool";
 import { isQuestStalePacket } from "../state/quests";
 import type { SessionState } from "../state/types";
 
@@ -178,6 +181,14 @@ export function autoReplies(
     // `YGA|view` la resuelve; el estado (`reduceGladiatrool`) ya cerró la espera y la puerta.
     case "basic.noop":
       return gladiaServerPendingView(prev, next);
+    // Revisión final del sprint 29: el `YGS` que resuelve una confirmación pendiente detectada
+    // durante la entrada (`isEnteringBn`) deja repetir `YSS1` y `GC1`, que el servidor descartó.
+    case "demonis.gladiaState":
+      return prev.phase === "entering" &&
+        next.phase === "entering" &&
+        prev.demonis.gladiatrool.awaiting?.action === ENTERING_BN_ACTION
+        ? [send(out.game.soulStoneSlot()), send(out.game.gameCreate())]
+        : [];
 
     default:
       return [];

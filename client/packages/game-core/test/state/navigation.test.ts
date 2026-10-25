@@ -302,6 +302,18 @@ describe("autopilot server texts", () => {
     "cs<font color='#B9121B'><b>Autopilot :</b> indisponible depuis un donjon.</font>",
     "cs<font color='#B9121B'><b>Autopilot :</b> ruta imposible.</font>",
     "cs<font color='#B9121B'><b>Autopilot :</b> llegada al destino.</font>",
+    // Revisión final: paradas reales del Kotlin (`AutopilotManager.kt:104, 233, 317-463`).
+    "cs<font color='#B9121B'><b>Autopilot :</b> ya hay un cálculo de ruta en curso. Reintenta en unos segundos.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> el cálculo de la ruta fue interrumpido por un error interno.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> combate iniciado.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> acuse de fin de movimiento no recibido.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> carga del nuevo mapa no confirmada por el cliente.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> map inattendue.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> route desynchronisee.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> sortie inaccessible.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> transition interrompue.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> la celda no ha cambiado de mapa.</font>",
+    "cs<font color='#B9121B'><b>Autopilot :</b> mouvement interrompu.</font>",
   ];
   const KEEPS = [
     "cs<font color='#B9121B'><b>Autopilot activo :</b> 2 cambio(s) de mapa previsto(s).</font>",

@@ -5,6 +5,9 @@
 
 import { describe, expect, it } from "vitest";
 
+import { createFakeClock } from "../../src/clock";
+import { EMPTY_LANG } from "../../src/lang/types";
+import { createSession } from "../../src/session/createSession";
 import { OutboundGate } from "../../src/session/outboundGate";
 import {
   idleView,
@@ -14,7 +17,9 @@ import {
   UNCERTAIN_CS,
   ygs,
 } from "../gladia/lines";
+import { KEY, LOGIN_OK, TICKET_AND_LIST } from "../helpers";
 import { enterWorld, gaMove, OWN_ID, type World } from "../movement/harness";
+import { createFakeTransport } from "./fakeTransport";
 
 const REQUEST_ID = "gtest0000000001a";
 
@@ -304,5 +309,64 @@ describe("session outbound gate (revisión T6)", () => {
     expect(w.session.getState().demonis.gladiatrool.awaiting?.action).toBe(
       "unexpectedBn",
     );
+  });
+});
+
+/**
+ * Revisión final del sprint 29: reconexión con una confirmación pendiente. El servidor guarda la
+ * espera por personaje en memoria (`GladiaRuntime.kt:243`, no se borra al desconectar) y, ya
+ * elegido el personaje, contesta `BN` a `YSS1` y `GC1` (`GameClient.java:190-194`).
+ */
+describe("session outbound gate (reconexión)", () => {
+  function entering(): World {
+    const clock = createFakeClock(1000);
+    const fake = createFakeTransport();
+    const session = createSession({
+      id: "h1",
+      transport: fake,
+      lang: EMPTY_LANG,
+      clock,
+    });
+    const emit = (line: string): void => fake.emitLine("h1", line);
+    session.do({
+      type: "login",
+      account: "dctest1",
+      password: "s3cretPW",
+      serverId: 2,
+      characterId: OWN_ID,
+    });
+    emit(`HC${KEY}`);
+    for (const line of [...LOGIN_OK.slice(1), ...TICKET_AND_LIST]) emit(line);
+    emit(`ASK|${OWN_ID}|Dcuno|1|8|0|80|-1|-1|-1|`);
+    const w: World = {
+      id: "h1",
+      fake,
+      session,
+      clock,
+      emit,
+      sent: () => fake.linesOf("h1"),
+    };
+    expect(w.sent().slice(-2)).toEqual(["YSS1", "GC1"]);
+    fake.sent.length = 0;
+    return w;
+  }
+
+  it("BN while entering asks view and enters again after the YGS", () => {
+    const w = entering();
+    w.emit("BN");
+    w.emit("BN");
+    expect(w.session.getState().phase).toBe("entering");
+    expect(w.session.getState().demonis.gladiatrool.awaiting).not.toBeNull();
+    expect(views(w)).toEqual(["YGA|view"]);
+    w.fake.sent.length = 0;
+    w.emit(ygs(idleView()));
+    expect(w.session.getState().demonis.gladiatrool.awaiting).toBeNull();
+    expect(w.sent()).toEqual(["YSS1", "GC1"]);
+  });
+
+  it("a normal entry without BN does not ask view or enter again", () => {
+    const w = entering();
+    w.emit(ygs(idleView()));
+    expect(w.sent()).toEqual([]);
   });
 });

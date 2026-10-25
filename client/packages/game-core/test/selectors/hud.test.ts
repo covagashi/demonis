@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { reduce } from "../../src/reduce";
 import {
+  mapZoneTitle,
   selectApMp,
   selectBannerSheet,
   selectDisplayedHp,
@@ -187,6 +188,27 @@ describe("selectMapInfo", () => {
       x: 4,
       y: -19,
     });
+  });
+
+  it("drops area names that the lang gives as the text null (Frigost)", () => {
+    const info = selectMapInfo(onMap(20605), HUD_LANG);
+    expect(info).toEqual({
+      areaName: "",
+      subareaName: "La Bourgade",
+      x: -78,
+      y: -41,
+    });
+    expect(info && mapZoneTitle(info)).toBe("La Bourgade");
+  });
+
+  it("mapZoneTitle joins area and subarea and omits empty names", () => {
+    expect(mapZoneTitle({ areaName: "Astrub", subareaName: "Ciudad" })).toBe(
+      "Astrub (Ciudad)",
+    );
+    expect(mapZoneTitle({ areaName: "Astrub", subareaName: "" })).toBe(
+      "Astrub",
+    );
+    expect(mapZoneTitle({ areaName: "null", subareaName: "null" })).toBe("");
   });
 
   it("is null for a map outside the lang or without map", () => {

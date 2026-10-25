@@ -1,0 +1,38 @@
+/* Arriba en el centro del mundo, a la altura de la pastilla de combate de `MapInfo`. */
+.chip {
+  position: absolute;
+  left: 50%;
+  top: calc(14 * var(--u));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: calc(4 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u))
+    calc(14 * var(--u));
+  font-size: calc(13 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  background: var(--c-info);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 var(--bw-2) 0 var(--c-shade-30);
+  pointer-events: auto;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+.cancel {
+  padding: calc(3 * var(--u)) calc(10 * var(--u));
+  font: inherit;
+  color: var(--c-wood-950);
+  background: var(--c-white);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.cancel:hover {
+  background: var(--c-accent-glow);
+}

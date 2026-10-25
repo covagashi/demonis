@@ -155,7 +155,7 @@ test("hud: right click on the other player opens the context menu", async () => 
     await expect(menu.getByText("Invitar al grupo")).toBeVisible();
     await expect(
       menu.getByRole("menuitem", { name: /Intercambiar/ }),
-    ).toHaveAttribute("aria-disabled", "true");
+    ).not.toHaveAttribute("aria-disabled", "true");
     await page.mouse.move(0, 0);
     await expect(page).toHaveScreenshot("hud-actor-menu.png", shot);
     // `Esc` cierra el menú y no toca nada más.

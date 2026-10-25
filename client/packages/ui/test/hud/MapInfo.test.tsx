@@ -13,6 +13,17 @@ describe("MapInfo", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
+  it("MapInfo: omits an empty area name (Frigost, area null in the lang)", () => {
+    render(
+      <MapInfo
+        sessionId="s1"
+        info={{ areaName: "", subareaName: "La Bourgade", x: -78, y: -41 }}
+      />,
+    );
+    expect(screen.getByText("La Bourgade")).toBeTruthy();
+    expect(screen.queryByText(/\(/)).toBeNull();
+  });
+
   it("MapInfo: fight turn shows the pill", () => {
     render(<MapInfo sessionId="s1" info={info} fight="turn" />);
     expect(screen.getByRole("status").textContent).toBe(
