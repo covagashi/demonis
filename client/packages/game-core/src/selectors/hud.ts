@@ -193,8 +193,8 @@ function buildMapsIndex(ma: Rec): MapsIndex {
       x,
       y,
       superarea,
-      areaName: str(area?.n) ?? "",
-      subareaName: str(subarea?.n) ?? "",
+      areaName: langName(area?.n),
+      subareaName: langName(subarea?.n),
     });
     let cells = cellsBySuperarea.get(superarea);
     if (cells === undefined) {
@@ -211,6 +211,28 @@ export interface MapInfo {
   subareaName: string;
   x: number;
   y: number;
+}
+
+/**
+ * Nombre de zona del lang `maps`; `""` si falta o si el lang trae el texto `"null"` (el área 48,
+ * Frigost, se llama así en el lang es).
+ */
+export function langName(value: unknown): string {
+  return typeof value === "string" && value !== "null" ? value : "";
+}
+
+/**
+ * Título de la zona: «Área (Subárea)», o solo el nombre que exista. Omite los vacíos y los
+ * `"null"` del lang (revisión final del sprint 29: «null (La Bourgade)» en Frigost).
+ */
+export function mapZoneTitle(info: {
+  areaName: string;
+  subareaName: string;
+}): string {
+  const area = langName(info.areaName);
+  const sub = langName(info.subareaName);
+  if (area !== "" && sub !== "") return `${area} (${sub})`;
+  return area !== "" ? area : sub;
 }
 
 /** Zona y coordenadas del mapa actual; `null` sin mapa o si el lang no lo conoce. */

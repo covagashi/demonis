@@ -55,6 +55,18 @@ export const AUTOPILOT_STOP_RULES: {
     "atteinte",
     "llegada",
     "llegado",
+    // Revisión final del sprint 29: el resto de paradas del Kotlin (`AutopilotManager.kt:104,
+    // 233, 317-463`; `removeSession` con aviso siempre termina la ruta).
+    "inaccessible",
+    "interromp",
+    "interrump",
+    "inattendu",
+    "desynchronis",
+    "no recibido",
+    "no confirmada",
+    "no ha cambiado",
+    "ya hay",
+    "combate",
   ],
 });
 

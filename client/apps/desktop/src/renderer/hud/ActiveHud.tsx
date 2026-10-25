@@ -27,6 +27,7 @@ import {
   type XpBar,
 } from "@dc/game-core";
 import {
+  AutopilotChip,
   Banner,
   ChatPanel,
   MapInfo,
@@ -189,6 +190,14 @@ export function ActiveHudLeft({
           sessionId={state.sessionId}
           info={info}
           {...(state.fight == null ? {} : { fight: "wait" as const })}
+        />
+      </div>
+      {/* Sprint 29 (revisión final): Autopilot en curso, con «Cancelar» (`YAC`). */}
+      <div data-hud="autopilot">
+        <AutopilotChip
+          active={state.demonis.autopilot.active}
+          target={state.demonis.autopilot.target}
+          onCancel={() => void send({ type: "autopilotCancel" })}
         />
       </div>
       <div data-hud="chat" style={{ pointerEvents: "auto" }}>

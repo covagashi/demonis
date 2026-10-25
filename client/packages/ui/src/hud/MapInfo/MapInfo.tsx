@@ -1,4 +1,4 @@
-import type { MapInfo as MapInfoData } from "@dc/game-core";
+import { type MapInfo as MapInfoData, mapZoneTitle } from "@dc/game-core";
 import type { ReactElement } from "react";
 
 import { t } from "../../i18n";
@@ -31,9 +31,7 @@ export function MapInfo({
     >
       {info !== null && (
         <div className={styles.zone}>
-          <b className={styles.area}>
-            {info.areaName} ({info.subareaName})
-          </b>
+          <b className={styles.area}>{mapZoneTitle(info)}</b>
           <span className={styles.coords}>
             {t("hud.mapInfo.coords", { x: info.x, y: info.y })}
           </span>

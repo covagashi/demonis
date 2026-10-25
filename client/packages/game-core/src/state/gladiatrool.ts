@@ -156,6 +156,28 @@ export function isUnexpectedBn(
   return now - lastChat > CHAT_BN_WINDOW_MS;
 }
 
+/** `action` de la espera abierta por un `BN` durante la entrada al mundo (ver `isEnteringBn`). */
+export const ENTERING_BN_ACTION = "enteringBn";
+
+/**
+ * Revisión final del sprint 29: `BN` con el personaje ya elegido y antes de cargar el mapa. En la
+ * entrada normal no llega ninguno (`ASK` a `GDK` en los goldens); el servidor solo lo manda a
+ * `YSS1`/`GC1` si el personaje tiene una confirmación de Gladiatrool pendiente de una conexión
+ * anterior (la espera vive en memoria y no se borra al desconectar, `GladiaRuntime.kt:243`;
+ * `GameClient.java:190-194`). La sesión pide `YGA|view` y, con el `YGS`, repite la entrada.
+ */
+export function isEnteringBn(
+  prev: SessionState,
+  packet: ServerPacket,
+): boolean {
+  return (
+    packet.kind === "basic.noop" &&
+    prev.phase === "entering" &&
+    prev.character !== null &&
+    prev.demonis.gladiatrool.awaiting === null
+  );
+}
+
 /**
  * Reducer de `YGS`, `cs` de error y `BN` inesperado. Se aplica después del reducer principal;
  * `prev` es el estado anterior al paquete (el reducer del movimiento descuenta `awaitingBn`).
@@ -200,6 +222,16 @@ export function reduceGladiatrool(
       });
     }
     case "basic.noop":
+      if (isEnteringBn(prev, packet)) {
+        return withGladia(state, {
+          ...current,
+          awaiting: {
+            requestId: SERVER_PENDING_REQUEST_ID,
+            action: ENTERING_BN_ACTION,
+            sentAt: now,
+          },
+        });
+      }
       if (!isUnexpectedBn(prev, packet, now)) return state;
       return withGladia(state, {
         ...current,

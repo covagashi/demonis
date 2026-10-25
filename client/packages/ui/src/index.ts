@@ -146,6 +146,7 @@ export {
   withToggledMaster,
 } from "./heroes";
 export type {
+  AutopilotChipProps,
   BannerProps,
   ChatFiltersProps,
   ChatGroupId,
@@ -173,6 +174,7 @@ export type {
   SayRequest,
 } from "./hud";
 export {
+  AutopilotChip,
   Banner,
   CHAT_CHANNELS,
   CHAT_GROUPS,

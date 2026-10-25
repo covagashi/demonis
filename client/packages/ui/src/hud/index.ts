@@ -1,3 +1,6 @@
+// Sprint 29 (revisión final): aviso del Autopilot.
+export type { AutopilotChipProps } from "./AutopilotChip";
+export { AutopilotChip } from "./AutopilotChip";
 export type { BannerProps } from "./Banner";
 export { Banner } from "./Banner";
 export type {

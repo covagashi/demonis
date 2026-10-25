@@ -8,6 +8,7 @@
 
 import type { LangData } from "../lang/types";
 import type { SessionState } from "../state/types";
+import { langName, mapZoneTitle } from "./hud";
 
 export interface WorldMapCell {
   x: number;
@@ -191,12 +192,12 @@ function locatePlayer(
   const y = num(m?.y);
   if (x === null || y === null) return null;
   const sub = rec(rec(ma?.sa)?.[String(num(m?.sa))]);
-  const area = str(rec(rec(ma?.a)?.[String(num(sub?.a))])?.n);
-  const subName = str(sub?.n);
-  const name =
-    area !== null && subName !== null
-      ? `${area} (${subName})`
-      : (area ?? subName ?? `Mapa ${state.map.id}`);
+  // Revisión final del sprint 29: sin nombres `"null"` del lang (Frigost, área 48).
+  const title = mapZoneTitle({
+    areaName: langName(rec(rec(ma?.a)?.[String(num(sub?.a))])?.n),
+    subareaName: langName(sub?.n),
+  });
+  const name = title !== "" ? title : `Mapa ${state.map.id}`;
   return { mapId: state.map.id, x, y, name };
 }
 

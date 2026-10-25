@@ -19,12 +19,15 @@ const SMALL: LangData = {
         "1": { n: "Astrub", sua: 0 },
         "2": { n: "Mazmorra de prueba", sua: 0 },
         "3": { n: "Incarnam", sua: 3 },
+        // Frigost: nombre de área "null" en el lang real.
+        "48": { n: "null", sua: 0 },
       },
       sa: {
         "10": { n: "Pradera", a: 0 },
         "11": { n: "Ciudad", a: 1 },
         "12": { n: "Sala", a: 2 },
         "13": { n: "Templo", a: 3 },
+        "800": { n: "La Bourgade", a: 48 },
       },
       m: {
         "100": { x: 0, y: 0, sa: 10 },
@@ -35,6 +38,7 @@ const SMALL: LangData = {
         "105": { x: 5, y: 5, sa: 12 },
         "106": { x: 6, y: 6, sa: 13 },
         "107": { x: 900, y: 0, sa: 10 },
+        "20605": { x: -78, y: -41, sa: 800 },
       },
     },
   },
@@ -78,6 +82,12 @@ describe("selectWorldMap", () => {
     });
     expect(view.quests).toEqual([]);
     expect(selectWorldMapView({ ...state, map: null }, SMALL).me).toBeNull();
+  });
+
+  it("selectWorldMapView omits an area named null (Frigost)", () => {
+    const base = worldState();
+    const state = { ...base, map: base.map && { ...base.map, id: 20605 } };
+    expect(selectWorldMapView(state, SMALL).me?.name).toBe("La Bourgade");
   });
 });
 
