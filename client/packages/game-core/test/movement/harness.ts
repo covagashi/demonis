@@ -78,6 +78,8 @@ export function enterWorld(
     mapId?: number;
     /** Personaje de la sesión (38 por defecto); los héroes del sprint 17 usan otro. */
     characterId?: number;
+    /** Generador del `requestId` de `gladiaAction` (sprint 29 T6). */
+    gladiaRequestId?: () => string;
   } = {},
 ): World {
   const id = opts.id ?? "h1";
@@ -89,6 +91,9 @@ export function enterWorld(
     transport: fake,
     lang: EMPTY_LANG,
     clock,
+    ...(opts.gladiaRequestId === undefined
+      ? {}
+      : { gladiaRequestId: opts.gladiaRequestId }),
   });
   const emit = (line: string): void => fake.emitLine(id, line);
   session.do({

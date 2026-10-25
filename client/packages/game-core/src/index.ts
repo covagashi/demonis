@@ -391,6 +391,13 @@ export {
   SEARCH_SPOT_COMMAND,
   SEARCH_SPOT_KEY,
 } from "./intents/frigost";
+export {
+  GLADIA_ARG_MAX,
+  GLADIA_SLOT_MAX,
+  GLADIA_SLOT_MIN,
+  GLADIA_VIEW_GAP_MS,
+  GLADIA_VIEW_KEY,
+} from "./intents/gladiatrool";
 export type {
   AcceptGuildInviteIntent,
   AddEnemyByAccountIntent,
@@ -589,6 +596,10 @@ export type {
   FmTimeoutIntent,
   FmToModernIntent,
   FmToNativeIntent,
+  GladiaActionIntent,
+  GladiaExitIntent,
+  GladiatroolIntent,
+  GladiaViewIntent,
   PrestigeIntent,
   PrestigeOpenIntent,
   PrestigeRefreshIntent,
@@ -785,6 +796,12 @@ export {
   selectFmView,
 } from "./selectors/fm";
 export {
+  GLADIATROOL_MAX_CLASS,
+  GLADIATROOL_MIN_LEVEL,
+  type GladiatroolSelection,
+  selectGladiatrool,
+} from "./selectors/gladiatrool";
+export {
   type HdvBuyView,
   type HdvItemSetView,
   type HdvLotGroup,
@@ -924,9 +941,17 @@ export { autoReplies, type Effect } from "./session/autoReplies";
 export {
   type CreateSessionOptions,
   createSession,
+  GLADIA_MAX_RETRIES,
+  GLADIA_RETRY_MS,
   type Session,
 } from "./session/createSession";
 export { reduceLink } from "./session/link";
+export {
+  allowGladiaView,
+  type GateAllow,
+  OutboundGate,
+  type OutboundGateReason,
+} from "./session/outboundGate";
 export {
   type SpacedRequest,
   SpacedSender,
@@ -1026,6 +1051,17 @@ export {
   isFmExhaustedNotice,
   reduceFm,
 } from "./state/fm";
+export {
+  createGladiatroolState,
+  GLADIATROOL_CS_PREFIX,
+  type GladiatroolAwaiting,
+  type GladiatroolState,
+  gladiatroolErrorText,
+  isUnexpectedBn,
+  reduceGladiatrool,
+  stripHtml,
+  UNEXPECTED_BN_REQUEST_ID,
+} from "./state/gladiatrool";
 export {
   HDV_HISTORY_WINDOW_MS,
   HDV_MARKET_WINDOW_MS,

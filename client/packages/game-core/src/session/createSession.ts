@@ -21,13 +21,14 @@
 
 import { out, parseServer } from "@dc/protocol";
 
-import type { Clock } from "../clock";
+import type { Clock, TimerHandle } from "../clock";
 import { CommandQueue } from "../intents/commands";
 import { handleIntent, type Intent, type IntentResult } from "../intents/index";
 import type { LangData } from "../lang/types";
 import { type LocalEvent, reduceLocal } from "../movement/local";
 import { createMoveScheduler } from "../movement/scheduler";
 import { reduce } from "../reduce";
+import { markGladiaTimeout, resetGladiatrool } from "../state/gladiatrool";
 import { createInitialState } from "../state/initial";
 import type { LoginErrorInfo, SessionState } from "../state/types";
 import type {
@@ -38,7 +39,9 @@ import type {
   TransportOpenError,
 } from "../transport";
 import { autoReplies, type Effect } from "./autoReplies";
+import { randomGladiaRequestId } from "./gladiaRequestId";
 import { reduceLink } from "./link";
+import { allowGladiaView, OutboundGate } from "./outboundGate";
 import { parseContextOf } from "./parseContext";
 import { SpacedSender } from "./spacedSend";
 
@@ -62,7 +65,17 @@ export interface CreateSessionOptions {
   clock: Clock;
   /** Destino del login; por defecto `127.0.0.1:1135`. */
   loginEndpoint?: { host: string; port: number };
+  /**
+   * Generador del `requestId` de `gladiaAction` (sprint 29 T6); por defecto `"g"` y 16
+   * caracteres `[a-z0-9]` aleatorios. Los tests inyectan uno determinista.
+   */
+  gladiaRequestId?: () => string;
 }
+
+/** Espera sin `YGS` antes de pedir la vista y entre reintentos (sprint 29 T6). */
+export const GLADIA_RETRY_MS = 3000;
+/** Reintentos de `YGA|view` antes de dejar `lastError = "timeout"`. */
+export const GLADIA_MAX_RETRIES = 5;
 
 const DEFAULT_LOGIN_ENDPOINT = Object.freeze({
   host: "127.0.0.1",
@@ -106,6 +119,13 @@ export function createSession(opts: CreateSessionOptions): Session {
   let processing = false;
   const queue: QueuedEvent[] = [];
   const listeners: Array<(s: SessionState) => void> = [];
+
+  // Puerta de salida (sprint 29 T6): cerrada mientras `gladiatrool.awaiting` no sea `null`.
+  const gate = new OutboundGate();
+  const newRequestId = opts.gladiaRequestId ?? randomGladiaRequestId;
+  let gladiaTimer: TimerHandle | null = null;
+  let gladiaKey: string | null = null;
+  let gladiaRetries = 0;
 
   // Credenciales: memoria privada, nunca en el estado.
   let credentials: { account: string; password: string } | null = null;
@@ -189,6 +209,67 @@ export function createSession(opts: CreateSessionOptions): Session {
     send: (line) => transport.send(id, line),
   });
 
+  function clearGladiaTimer(): void {
+    if (gladiaTimer !== null) clock.clearTimeout(gladiaTimer);
+    gladiaTimer = null;
+  }
+
+  function scheduleGladiaRetry(delayMs: number): void {
+    clearGladiaTimer();
+    gladiaTimer = clock.setTimeout(onGladiaTimer, delayMs);
+  }
+
+  /**
+   * Alinea la puerta y el reloj de reintentos con `gladiatrool.awaiting` (sprint 29 T6): cerrada
+   * y con reintentos mientras haya una espera; abierta y sin reloj si no. Se llama tras cada
+   * cambio de `state`.
+   */
+  function syncGladia(): void {
+    const awaiting = state.demonis.gladiatrool.awaiting;
+    if (awaiting === null) {
+      gate.open();
+      clearGladiaTimer();
+      gladiaKey = null;
+      return;
+    }
+    gate.close("gladiatroolPending", allowGladiaView);
+    const key = `${awaiting.requestId}@${awaiting.sentAt}`;
+    if (gladiaKey === key) return;
+    gladiaKey = key;
+    gladiaRetries = 0;
+    scheduleGladiaRetry(awaiting.sentAt + GLADIA_RETRY_MS - clock.now());
+  }
+
+  function onGladiaTimer(): void {
+    gladiaTimer = null;
+    if (disposed || state.demonis.gladiatrool.awaiting === null) return;
+    if (gladiaRetries >= GLADIA_MAX_RETRIES) {
+      applyState(markGladiaTimeout);
+      return;
+    }
+    gladiaRetries += 1;
+    spaced.request({
+      key: "gladia-view",
+      line: out.demonis.gladiaView(),
+      gapMs: 300,
+    });
+    scheduleGladiaRetry(GLADIA_RETRY_MS);
+  }
+
+  function applyState(fn: (s: SessionState) => SessionState): void {
+    if (disposed) return;
+    state = fn(state);
+    syncGladia();
+    if (processing) return;
+    processing = true;
+    try {
+      notify();
+      pump();
+    } finally {
+      processing = false;
+    }
+  }
+
   function applyLocal(ev: LocalEvent): void {
     if (disposed) return;
     state = reduceLocal(state, ev, clock.now());
@@ -252,6 +333,7 @@ export function createSession(opts: CreateSessionOptions): Session {
       const next = reduce(prev, packet, now);
       const effects = autoReplies(prev, next, packet);
       state = next;
+      syncGladia();
       runEffects(effects);
       return;
     }
@@ -274,7 +356,11 @@ export function createSession(opts: CreateSessionOptions): Session {
       },
       now,
     );
-    if (state.phase === "closed" || state.phase === "idle") credentials = null;
+    if (state.phase === "closed" || state.phase === "idle") {
+      credentials = null;
+      state = resetGladiatrool(state);
+      syncGladia();
+    }
   }
 
   function open(role: Role, endpoint: { host: string; port: number }): void {
@@ -358,12 +444,32 @@ export function createSession(opts: CreateSessionOptions): Session {
     }
   }
 
-  function applyIntent(intent: Intent): IntentResult {
+  /** Envíos que la puerta cerrada no deja salir (los `command` no tienen línea conocida). */
+  function blockedByGate(effects: readonly Effect[]): boolean {
+    return effects.some(
+      (e) =>
+        e.type === "command" ||
+        ((e.type === "send" || e.type === "sendSpaced") &&
+          !gate.allows(e.line)),
+    );
+  }
+
+  function applyIntent(rawIntent: Intent): IntentResult {
+    const intent: Intent =
+      rawIntent.type === "gladiaAction" && rawIntent.requestId === undefined
+        ? { ...rawIntent, requestId: newRequestId() }
+        : rawIntent;
     const outcome = handleIntent(state, intent, clock.now(), opts.lang);
+    // Puerta cerrada (sprint 29 T6): lo que no sea `YGA|view` recibiría `BN` del servidor. La
+    // intención entera se descarta, con su cambio de estado, y no se reenvía al abrir.
+    if (gate.isClosed && blockedByGate(outcome.effects)) {
+      return { ok: false, reason: "gladiatroolPending" };
+    }
     if (!outcome.result.ok) {
       // Un rechazo normal deja `state` igual y sin efectos; el clic de movimiento que se detiene
       // ya envió `GKE` y `YAC` y los aplica igualmente.
       state = outcome.state;
+      syncGladia();
       runEffects(outcome.effects);
       return outcome.result;
     }
@@ -373,7 +479,11 @@ export function createSession(opts: CreateSessionOptions): Session {
       epoch += 1;
     }
     state = outcome.state;
-    if (intent.type === "disconnect") credentials = null;
+    if (intent.type === "disconnect") {
+      credentials = null;
+      state = resetGladiatrool(state);
+    }
+    syncGladia();
     runEffects(outcome.effects);
     return outcome.result;
   }
@@ -440,6 +550,7 @@ export function createSession(opts: CreateSessionOptions): Session {
       if (disposed) return;
       disposed = true;
       scheduler.dispose();
+      clearGladiaTimer();
       commands.dispose();
       spaced.dispose();
       offLine();

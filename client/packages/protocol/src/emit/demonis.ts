@@ -50,6 +50,24 @@ export interface DemonisOut {
    * 300 ms de la anterior.
    */
   prestige(open: boolean): string;
+  /** `YGA|view`: pide el estado de Gladiatrool (`GladiaProtocol.java:20`, 250 ms entre dos). */
+  gladiaView(): string;
+  /** `YGA|exit`: abandona la partida, fuera de combate (`GladiaProtocol.java:21`). */
+  gladiaExit(): string;
+  /**
+   * `YGA|<acción>|<idPetición>|<revisión>|<arg>|<hueco>`: exactamente 6 campos
+   * (`GladiaProtocol.java:22-25`). Lanza `RangeError` si `action` no es `[a-z]{1,20}`, si
+   * `requestId` no cumple `[A-Za-z0-9_-]{8,80}`, si `revision` no es un entero seguro >= 0, si
+   * `arg` pasa de 120 caracteres o lleva `|`, si `slot` no es un entero de -2 a 3 o si la línea
+   * pasa de 600 caracteres.
+   */
+  gladiaAction(
+    action: string,
+    requestId: string,
+    revision: number,
+    arg: string,
+    slot: number,
+  ): string;
 }
 
 const FM_MAX_LINE = 250;
@@ -138,6 +156,48 @@ function prestige(open: boolean): string {
   return open ? "YPR|OPEN" : "YPR|STATE";
 }
 
+// feature/gladiatrool/GladiaProtocol.java:20
+function gladiaView(): string {
+  return "YGA|view";
+}
+
+// feature/gladiatrool/GladiaProtocol.java:21
+function gladiaExit(): string {
+  return "YGA|exit";
+}
+
+// feature/gladiatrool/GladiaProtocol.java:22-25 (`packet.length()>600`, 6 campos, regex del id)
+function gladiaAction(
+  action: string,
+  requestId: string,
+  revision: number,
+  arg: string,
+  slot: number,
+): string {
+  if (!/^[a-z]{1,20}$/.test(action)) {
+    throw new RangeError(`YGA.action: accion invalida ${action}`);
+  }
+  if (!/^[A-Za-z0-9_-]{8,80}$/.test(requestId)) {
+    throw new RangeError("YGA.requestId: id de peticion invalido");
+  }
+  if (!Number.isSafeInteger(revision) || revision < 0) {
+    throw new RangeError(`YGA.revision: revision invalida ${revision}`);
+  }
+  if (arg.length > 120 || arg.includes("|")) {
+    throw new RangeError("YGA.arg: argumento invalido");
+  }
+  if (!Number.isInteger(slot) || slot < -2 || slot > 3) {
+    throw new RangeError(`YGA.slot: hueco fuera de rango ${slot}`);
+  }
+  const line = `YGA|${action}|${requestId}|${revision}|${arg}|${slot}`;
+  if (line.length > 600) {
+    throw new RangeError(
+      `YGA: linea de ${line.length} caracteres (maximo 600)`,
+    );
+  }
+  return line;
+}
+
 export const demonis: DemonisOut = Object.freeze({
   cancelAutopilot,
   attackGroup,
@@ -150,4 +210,7 @@ export const demonis: DemonisOut = Object.freeze({
   dualClassChoose,
   dualClassRemove,
   prestige,
+  gladiaView,
+  gladiaExit,
+  gladiaAction,
 });

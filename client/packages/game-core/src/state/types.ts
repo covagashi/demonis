@@ -36,6 +36,7 @@ import type {
   PendingFightState,
 } from "./fight";
 import type { FmState } from "./fm";
+import type { GladiatroolState } from "./gladiatrool";
 import type { DemonisHdvState, HdvState } from "./hdv";
 import type { HeroTeamState } from "./heroTeam";
 import type { PrestigeState } from "./prestige";
@@ -573,6 +574,8 @@ export interface DemonisState {
   readonly dualClass: DualClassState | null;
   /** Prestigio (`ZPR`, sprint 28 T2); `null` hasta el primer `ZPR|S`. Lo lee el evento `prestige` de Héroes. */
   readonly prestige: PrestigeState | null;
+  /** Gladiatrool (`YGS`, sprint 29 T6): vista, espera de confirmación y errores. */
+  readonly gladiatrool: GladiatroolState;
   readonly [flag: string]: unknown;
 }
 /**

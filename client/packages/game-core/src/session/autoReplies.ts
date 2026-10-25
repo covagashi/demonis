@@ -11,6 +11,7 @@
 import { out, type ServerPacket } from "@dc/protocol";
 
 import { questRefreshEffects } from "../intents/quests";
+import { isUnexpectedBn } from "../state/gladiatrool";
 import { isQuestStalePacket } from "../state/quests";
 import type { SessionState } from "../state/types";
 
@@ -132,6 +133,20 @@ export function autoReplies(
         next.phase === "world" &&
         isQuestStalePacket(packet)
         ? questRefreshEffects(next.quests)
+        : [];
+    // Sprint 29 T6: un `BN` que ningún `GKK` explica, con partida de Gladiatrool, delata una
+    // transacción pendiente del servidor (02-game/src/game/GameClient.java:190-194). Solo
+    // `YGA|view` la resuelve; el estado (`reduceGladiatrool`) ya cerró la espera y la puerta.
+    case "basic.noop":
+      return isUnexpectedBn(prev, packet)
+        ? [
+            {
+              type: "sendSpaced",
+              key: "gladia-view",
+              line: out.demonis.gladiaView(),
+              gapMs: 300,
+            },
+          ]
         : [];
 
     default:
