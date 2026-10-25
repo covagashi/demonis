@@ -3,6 +3,7 @@
  * cubre login, personaje y comandos admin; cada sprint posterior añade su familia aquí.
  */
 
+import { toggleCompanionIntent } from "../frigost/companions";
 import { EMPTY_LANG, type LangData } from "../lang/types";
 import type { SessionState } from "../state/types";
 import {
@@ -544,6 +545,8 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   destroyItem: true,
   dropItem: true,
   useItem: true,
+  // Sprint 29 (T7)
+  toggleCompanion: true,
 };
 
 export const AVAILABLE_INTENTS: ReadonlySet<string> = new Set(
@@ -892,6 +895,9 @@ export function handleIntent(
       return dropItemIntent(state, intent, now);
     case "useItem":
       return useItemIntent(state, intent, now);
+    // Sprint 29 (T7)
+    case "toggleCompanion":
+      return toggleCompanionIntent(state, intent, now);
     default:
       // Intención desconocida (un llamador sin tipos): nada que hacer.
       return {

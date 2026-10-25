@@ -8,6 +8,7 @@
  * cuelga del lang con `withModernSpells`; los selectores lo recuperan con `modernCatalogOf`.
  */
 
+import { companionSpellIconPath } from "../frigost/companions";
 import { formatEffect } from "../items/effectText";
 import type { LangData } from "../lang/types";
 
@@ -227,11 +228,16 @@ export function spellInfo(
       });
     }
     const up = num(rec(entry.i)?.up);
+    // Sprint 29 (T7): los hechizos de compañero no tienen cuadro en `spellicons/up`.
+    const companionIcon = up === null ? companionSpellIconPath(id) : null;
     return {
       id,
       name: str(entry.n) ?? `Hechizo ${id}`,
       description: str(entry.d) ?? "",
-      icon: { kind: "atlas", iconId: up ?? id },
+      icon:
+        companionIcon !== null
+          ? { kind: "file", path: companionIcon }
+          : { kind: "atlas", iconId: up ?? id },
       levels,
       source: fromLang !== null ? "lang" : "gladiatrool",
       classId: null,

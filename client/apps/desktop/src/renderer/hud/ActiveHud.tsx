@@ -6,6 +6,9 @@
  */
 
 import {
+  COMPANION_MAX_LEVEL,
+  COMPANION_MIN_LEVEL,
+  companionSigns,
   type LangData,
   type QuickBarTab,
   quickSetBlocked,
@@ -44,6 +47,7 @@ import {
 import { fightCommands, useFightUi } from "../fight/fightUi";
 import { openFightResult } from "../fight/resultStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
+import { useItemIconResolver } from "../panels/itemIcons";
 import { togglePanel } from "../panels/panelStore";
 import { openWindow } from "../panels/windowStore";
 import { setChatSettings, useChatSettings } from "./chatSettings";
@@ -51,6 +55,17 @@ import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { useFightSettings } from "./fightSettings";
 import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellBarInfo } from "./langLookup";
+
+// Sprint 29 (T7): insignia del compañero de Frigost.
+function companionBlockedKey(state: SessionState): string | null {
+  if (state.fight !== null) return "hud.companion.blockedFight";
+  if (state.exchange !== null) return "hud.companion.blockedBusy";
+  const level = state.character?.level ?? 0;
+  if (level < COMPANION_MIN_LEVEL || level > COMPANION_MAX_LEVEL) {
+    return "hud.companion.blockedLevel";
+  }
+  return null;
+}
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
@@ -288,8 +303,20 @@ export function ActiveBanner({
     [lang, items],
   );
 
+  const signIcon = useItemIconResolver(lang, assetsBaseUrl ?? "");
+
   if (state === null) return null;
   const fighting = state.fight != null;
+  const companion = {
+    signs: companionSigns(state.inventory).map((s) => ({
+      guid: s.guid,
+      name: s.companion.name,
+      active: s.active,
+      iconUrl: assetsBaseUrl === undefined ? null : signIcon(s.templateId),
+    })),
+    blockedKey: companionBlockedKey(state),
+    onToggle: (guid: number) => send({ type: "toggleCompanion", guid }),
+  };
   const quickSetBlock = quickSetBlocked(state);
   const stats = state.stats;
   const cells = selectMinimap(
@@ -319,6 +346,7 @@ export function ActiveBanner({
           : null
       }
       minimap={{ cells }}
+      companion={companion}
       plusMenu={{
         claimable: selectClaimableBadge(state),
         onOpenWindow: openWindow,

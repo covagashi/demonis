@@ -202,6 +202,14 @@
   height: calc(9 * var(--u));
 }
 
+/* Sprint 29 (T7): insignia del compañero, en la esquina superior derecha de la ficha. */
+.companionSlot {
+  position: absolute;
+  left: calc(688 * var(--u));
+  top: var(--space-4);
+  z-index: 2;
+}
+
 /* Sprint 27 (T8): con el menú «+» a la derecha, los botones de menú se apartan 44 + 8. */
 .banner .menuShifted {
   right: calc(66 * var(--u));
