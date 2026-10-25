@@ -53,6 +53,7 @@ import {
   HeroCard,
   HeroesPanel,
   InventoriesTab,
+  ItemSlot,
   isPlannedMaster,
   isSelectedForActions,
   ReadySection,
@@ -73,6 +74,7 @@ export type HeroesDemoVariant =
   | "compositions"
   | "inventories"
   | "inventories-progress"
+  | "rarity-slots"
   | TeamDemoVariant;
 
 type TeamDemoVariant =
@@ -140,6 +142,7 @@ function Demo({
       </div>
     );
   }
+  if (variant === "rarity-slots") return <RaritySlotsDemo />;
   if (isTeamVariant(variant)) {
     return <TeamDemo variant={variant} portraitUrl={portraitUrl} />;
   }
@@ -376,6 +379,39 @@ function PanelDemo({
 }
 
 /** Instala el gancho; devuelve la baja. */
+const RARITY_DEMO: readonly (readonly [
+  "common" | "rare" | "epic" | "legendary",
+  string,
+])[] = [
+  ["common", "Común"],
+  ["rare", "Rara"],
+  ["epic", "Épica"],
+  ["legendary", "Legendaria"],
+];
+
+/** Sprint 29, T9: un hueco por rareza en los tres tamaños, para `sprint29-rarity.spec.ts`. */
+function RaritySlotsDemo(): ReactElement {
+  return (
+    <div className={styles.raritySlots} data-heroes-demo="rarity-slots">
+      {(["s", "m", "l"] as const).map((size) =>
+        RARITY_DEMO.map(([rarity, label]) => (
+          <ItemSlot
+            key={`${size}-${rarity}`}
+            size={size}
+            item={{
+              icon: "",
+              marker: label.slice(0, 2),
+              name: label,
+              rarity,
+              quantity: size === "m" ? 12 : 1,
+            }}
+          />
+        )),
+      )}
+    </div>
+  );
+}
+
 export function installHeroesDemo(assetsBaseUrl: string): () => void {
   let root: Root | null = null;
   let host: HTMLDivElement | null = null;

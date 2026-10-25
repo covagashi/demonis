@@ -79,13 +79,49 @@ export interface SpellInfo {
   readonly icon: SpellIcon | null;
   readonly levels: readonly SpellLevelInfo[];
   /** De dónde sale: `lang.spells`, el catálogo moderno o ninguno («Hechizo <id>»). */
-  readonly source: "lang" | "modern" | "unknown";
+  readonly source: "lang" | "modern" | "gladiatrool" | "unknown";
   /** Clase del catálogo moderno; `null` para los del lang. */
   readonly classId: number | null;
 }
 
 /** Clave del lang bajo la que el renderer cuelga el catálogo moderno. */
 const MODERN_SPELLS_LANG_KEY = "demonisModernSpells";
+/** Clave del lang bajo la que el renderer cuelga los hechizos de Gladiatrool (sprint 29, T5). */
+const GLADIA_SPELLS_LANG_KEY = "demonisGladiatroolSpells";
+
+/**
+ * `assets-out/demonis/gladiatrool/spells.json` (sprint 29, T5): ids 30000+ en el formato de
+ * `lang.spells.S[id]` (`n`, `d`, `i.up`, `l1..l6`), con claves numéricas en la raíz.
+ */
+export type GladiatroolSpellCatalog = Readonly<Record<string, unknown>>;
+
+/** Valida la forma mínima de `gladiatrool/spells.json`; `null` si no lo es. */
+export function parseGladiatroolSpells(
+  raw: unknown,
+): GladiatroolSpellCatalog | null {
+  const r = rec(raw);
+  if (r === null) return null;
+  for (const [key, entry] of Object.entries(r)) {
+    if (!/^\d+$/.test(key) || rec(entry) === null) return null;
+  }
+  return r;
+}
+
+/** El lang con los hechizos de Gladiatrool colgados (o el mismo lang si no hay catálogo). */
+export function withGladiatroolSpells(
+  lang: LangData,
+  catalog: GladiatroolSpellCatalog | null,
+): LangData {
+  if (catalog === null) return lang;
+  return Object.freeze({ ...lang, [GLADIA_SPELLS_LANG_KEY]: catalog });
+}
+
+/** Hechizos de Gladiatrool colgados del lang; `null` si no se cargaron. */
+export function gladiatroolSpellsOf(
+  lang: LangData,
+): GladiatroolSpellCatalog | null {
+  return parseGladiatroolSpells(lang[GLADIA_SPELLS_LANG_KEY]);
+}
 
 /** Valida la forma mínima de `spells.json`; `null` si no lo es. */
 export function parseModernSpellCatalog(
@@ -113,6 +149,11 @@ export function modernCatalogOf(lang: LangData): ModernSpellCatalog | null {
 
 function langEntry(lang: LangData, id: number): Rec | null {
   return rec(rec(rec(lang.spells)?.S)?.[String(id)]);
+}
+
+/** Entrada de `gladiatrool/spells.json` (mismo formato que la del lang). */
+function gladiaEntry(lang: LangData, id: number): Rec | null {
+  return rec(rec(lang[GLADIA_SPELLS_LANG_KEY])?.[String(id)]);
 }
 
 /** Textos de una lista de efectos del lang (`l<n>[0]` o `l<n>[1]`) con `lang.effects.E`. */
@@ -147,8 +188,13 @@ export function spellLevelRow(
     const row = entry[`l${level}`];
     return Array.isArray(row) ? row : null;
   }
-  const rank = modern?.spells[String(id)]?.ranks.find((r) => r.rank === level);
-  return rank?.row ?? null;
+  const modernSpell = modern?.spells[String(id)];
+  if (modernSpell !== undefined) {
+    return modernSpell.ranks.find((r) => r.rank === level)?.row ?? null;
+  }
+  // Gladiatrool (sprint 29, T5): mismo formato que el lang.
+  const row = gladiaEntry(lang, id)?.[`l${level}`];
+  return Array.isArray(row) ? row : null;
 }
 
 /**
@@ -160,7 +206,11 @@ export function spellInfo(
   lang: LangData,
   modern: ModernSpellCatalog | null,
 ): SpellInfo {
-  const entry = langEntry(lang, id);
+  // Orden: lang, catálogo moderno, Gladiatrool.
+  const fromLang = langEntry(lang, id);
+  const modernSpell = modern?.spells[String(id)];
+  const entry =
+    fromLang ?? (modernSpell === undefined ? gladiaEntry(lang, id) : null);
   if (entry !== null) {
     const levels: SpellLevelInfo[] = [];
     for (let level = 1; level <= 6; level++) {
@@ -183,11 +233,11 @@ export function spellInfo(
       description: str(entry.d) ?? "",
       icon: { kind: "atlas", iconId: up ?? id },
       levels,
-      source: "lang",
+      source: fromLang !== null ? "lang" : "gladiatrool",
       classId: null,
     };
   }
-  const spell = modern?.spells[String(id)];
+  const spell = modernSpell;
   if (spell !== undefined) {
     return {
       id,

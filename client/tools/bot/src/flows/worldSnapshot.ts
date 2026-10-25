@@ -149,6 +149,7 @@ export async function snapshotWorld(
   const mountIds = await mountBounds();
   const hdv = await hdvRows(set, hdvTemplates);
   const fm = await fmReceiptRows(idList);
+  const whole = await wholeTableRows();
   const restoreSql = [
     ...players.split("\n").filter((l) => l !== ""),
     `DELETE FROM \`world.entity.players.quests\` WHERE player IN (${idList});`,
@@ -158,6 +159,7 @@ export async function snapshotWorld(
     ...systems.restore,
     ...hdv.restore,
     ...fm,
+    ...whole.restore,
     ...own.restore,
     `DELETE FROM \`world.entity.mounts\` WHERE (id < ${mountIds[0]} OR id > ${mountIds[1]}) AND owner IN (${idList});`,
     `DELETE FROM \`world.entity.objects\` WHERE id > ${maxObjectId} AND ${NOT_HDV};`,
@@ -192,6 +194,95 @@ async function fmReceiptRows(idList: string): Promise<string[]> {
   return [
     `DELETE FROM demonis_game.modern_fm_receipts WHERE player_id IN (${idList}) AND attempt_key NOT IN (${keys});`,
   ];
+}
+
+/**
+ * Tablas pequeñas que el game reescribe al jugar y que se guardan enteras (sprint 29): estado y recibos
+ * de las misiones de Frigost (`FrigostQuestRuntime`) y cuentas y recibos de Gladiatrool (`GladiaStore`).
+ * `restore` las vacía y las repone; `print` es la huella (cuenta y MD5 por tabla).
+ */
+const WHOLE_TABLES: readonly { name: string; key: string; cols: string[] }[] = [
+  {
+    name: "demonis_login.demonis_frigost_quest_state",
+    key: "player_id,quest_id",
+    cols: [
+      "player_id",
+      "quest_id",
+      "revision",
+      "cycle",
+      "native_row_id",
+      "state_json",
+    ],
+  },
+  {
+    name: "demonis_login.demonis_frigost_receipt",
+    key: "player_id,operation_key",
+    cols: [
+      "player_id",
+      "operation_key",
+      "quest_id",
+      "receipt_json",
+      "pending_reconcile",
+      "created_at",
+    ],
+  },
+  {
+    name: "demonis_game.demonis_gladia_accounts",
+    key: "server_id,account_id",
+    cols: ["server_id", "account_id", "revision", "state_json"],
+  },
+  {
+    name: "demonis_game.demonis_gladia_receipts",
+    key: "server_id,account_id,request_id",
+    cols: [
+      "server_id",
+      "account_id",
+      "request_id",
+      "payload_sha",
+      "revision",
+      "created_at",
+    ],
+  },
+];
+
+async function wholeTableRows(): Promise<{ restore: string[]; print: string }> {
+  // Primero los DELETE en orden inverso (los recibos de Gladiatrool dependen de las cuentas), luego los INSERT.
+  const deletes = WHOLE_TABLES.map((t) => `DELETE FROM ${t.name};`).reverse();
+  const restore: string[] = [];
+  const prints: string[] = [];
+  for (const t of WHOLE_TABLES) {
+    const names = t.cols.map((c) => `\`${c}\``).join(",");
+    const rows = (
+      await sql(
+        `SELECT CONCAT('(',${t.cols.map(lit).join(",',',")},')') FROM ${t.name} ORDER BY ${t.key}`,
+      )
+    )
+      .split("\n")
+      .filter((l) => l !== "");
+    let chunk: string[] = [];
+    let size = 0;
+    for (const row of rows) {
+      chunk.push(row);
+      size += row.length;
+      if (size > 60_000) {
+        restore.push(
+          `INSERT INTO ${t.name} (${names}) VALUES ${chunk.join(",")};`,
+        );
+        chunk = [];
+        size = 0;
+      }
+    }
+    if (chunk.length > 0)
+      restore.push(
+        `INSERT INTO ${t.name} (${names}) VALUES ${chunk.join(",")};`,
+      );
+    prints.push(
+      await sql(
+        `SELECT CONCAT(COUNT(*),':',IFNULL(MD5(GROUP_CONCAT(CONCAT_WS('|',${t.cols.map((c) => `\`${c}\``).join(",")}) ORDER BY ${t.key} SEPARATOR '#')),'')) FROM ${t.name}`,
+      ),
+    );
+  }
+  return { restore: [...deletes, ...restore], print: JSON.stringify(prints) };
 }
 
 /** Menor y mayor id de `world.entity.mounts` (los ids de monturas son negativos y las nuevas bajan). */
@@ -551,6 +642,7 @@ async function fingerprintOf(
     [(await systemRows()).print, newMounts],
     (await ownObjectRows(set)).print,
     (await hdvRows(set, hdvTemplates)).print,
+    (await wholeTableRows()).print,
   ]);
 }
 
@@ -589,6 +681,7 @@ const FINGERPRINT_PARTS = [
   "systems",
   "ownObjects",
   "hdv",
+  "frigostGladia",
 ];
 
 /** Partes de la huella que difieren de la foto (para el mensaje de error). */

@@ -28,6 +28,19 @@
   background: var(--c-parch-200);
 }
 
+/* Sprint 29, T9: rejilla de huecos por rareza (cuatro columnas, una fila por tamaño). */
+.raritySlots {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: var(--c-parch-200);
+}
+
 /* Área del mundo (1280×650) para la cola de turnos del equipo (sprint 20, T11). */
 .world {
   position: absolute;

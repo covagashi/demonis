@@ -16,7 +16,12 @@ import {
   selectMapGrid,
 } from "@dc/game-core";
 import { cellToScreen } from "@dc/game-core/rules";
-import { NpcDialog, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import {
+  dialogLocalAnswers,
+  NpcDialog,
+  useActiveSession,
+  useActiveSessionDo,
+} from "@dc/ui";
 import { clientFrame, fitStage } from "@dc/world";
 import { type ReactElement, useMemo, useState } from "react";
 
@@ -82,7 +87,10 @@ export function DialogHost({
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const view = useMemo(
-    () => (state === null ? null : selectDialogView(state, lang)),
+    () =>
+      state === null
+        ? null
+        : selectDialogView(state, lang, dialogLocalAnswers()),
     [state, lang],
   );
   const dialog = state?.dialog ?? null;

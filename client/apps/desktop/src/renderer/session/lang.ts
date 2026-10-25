@@ -7,9 +7,12 @@
 
 import { type ItemStatsExtra, mergeItemStatsExtra } from "@dc/assets-runtime";
 import {
+  type GladiatroolSpellCatalog,
   type LangData,
   type ModernSpellCatalog,
+  parseGladiatroolSpells,
   parseModernSpellCatalog,
+  withGladiatroolSpells,
   withModernSpells,
 } from "@dc/game-core";
 
@@ -99,6 +102,11 @@ export async function loadLang(
       frozen,
       await loadModernSpells(assetsBaseUrl, fetcher, warn),
     );
+    // Sprint 29, T5: los hechizos 30000+ de Gladiatrool tampoco están en `lang.spells`.
+    frozen = withGladiatroolSpells(
+      frozen,
+      await loadGladiatroolSpells(assetsBaseUrl, fetcher, warn),
+    );
   }
   if (!families.includes("itemstats")) return frozen;
   // Sprint 25, T3: referencias de los modelos que `ISTA` no trae (etapa `itemstats-extra`).
@@ -131,6 +139,115 @@ export async function loadModernSpells(
     );
     return null;
   }
+}
+
+/** Nombres de los cinco catálogos de `<assetsBaseUrl>demonis/gladiatrool/<nombre>.json`. */
+export type GladiatroolCatalogName =
+  | "enemies"
+  | "spells"
+  | "rewards"
+  | "tonics"
+  | "weapons";
+
+/**
+ * Los cinco catálogos de Gladiatrool (sprint 29, T5; etapa `pnpm pipeline demonis-gladiatrool`).
+ * `enemies` tiene el formato de `lang.monsters` y `spells` el de `lang.spells`, ambos con claves
+ * numéricas; `rewards` es `{ items, rides }`; `tonics` es `{ schema: 1, definitions }` y `weapons`
+ * `{ schema: 1, weapons }`. Un catálogo que no se pudo leer queda en `null`.
+ */
+export interface GladiatroolCatalogs {
+  enemies: Readonly<Record<string, Readonly<Record<string, unknown>>>> | null;
+  spells: GladiatroolSpellCatalog | null;
+  rewards: {
+    readonly items: Readonly<Record<string, unknown>>;
+    readonly rides: Readonly<Record<string, unknown>>;
+  } | null;
+  tonics: {
+    readonly schema: 1;
+    readonly definitions: readonly Readonly<Record<string, unknown>>[];
+  } | null;
+  weapons: {
+    readonly schema: 1;
+    readonly weapons: readonly Readonly<Record<string, unknown>>[];
+  } | null;
+}
+
+async function loadGladiatroolJson(
+  assetsBaseUrl: string,
+  name: GladiatroolCatalogName,
+  fetcher: (url: string) => Promise<Response>,
+  warn: (message: string) => void,
+): Promise<unknown> {
+  const url = `${assetsBaseUrl}demonis/gladiatrool/${name}.json`;
+  try {
+    const res = await fetcher(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()) as unknown;
+  } catch (error) {
+    warn(
+      `lang: no se pudo leer ${url}: ${error instanceof Error ? error.message : String(error)}`,
+    );
+    return null;
+  }
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+/**
+ * Hechizos de Gladiatrool (sprint 29, T5), de `<assetsBaseUrl>demonis/gladiatrool/spells.json`.
+ * Opcional: sin el fichero `spellInfo` los resuelve como «Hechizo <id>» y se avisa.
+ */
+export async function loadGladiatroolSpells(
+  assetsBaseUrl: string,
+  fetcher: (url: string) => Promise<Response> = (url) => fetch(url),
+  warn: (message: string) => void = (m) => console.warn(m),
+): Promise<GladiatroolSpellCatalog | null> {
+  const raw = await loadGladiatroolJson(assetsBaseUrl, "spells", fetcher, warn);
+  if (raw === null) return null;
+  const catalog = parseGladiatroolSpells(raw);
+  if (catalog === null)
+    warn("lang: gladiatrool/spells.json con formato inesperado");
+  return catalog;
+}
+
+/** Los cinco catálogos de Gladiatrool para la ventana (T10); cada uno es `null` si falla. */
+export async function loadGladiatroolCatalogs(
+  assetsBaseUrl: string,
+  fetcher: (url: string) => Promise<Response> = (url) => fetch(url),
+  warn: (message: string) => void = (m) => console.warn(m),
+): Promise<GladiatroolCatalogs> {
+  const get = (name: GladiatroolCatalogName) =>
+    loadGladiatroolJson(assetsBaseUrl, name, fetcher, warn);
+  const [enemies, rewards, tonics, weapons, spells] = await Promise.all([
+    get("enemies"),
+    get("rewards"),
+    get("tonics"),
+    get("weapons"),
+    loadGladiatroolSpells(assetsBaseUrl, fetcher, warn),
+  ]);
+  return {
+    enemies: isRecord(enemies)
+      ? (enemies as GladiatroolCatalogs["enemies"])
+      : null,
+    spells,
+    rewards:
+      isRecord(rewards) && isRecord(rewards.items) && isRecord(rewards.rides)
+        ? (rewards as unknown as GladiatroolCatalogs["rewards"])
+        : null,
+    tonics:
+      isRecord(tonics) &&
+      tonics.schema === 1 &&
+      Array.isArray(tonics.definitions)
+        ? (tonics as unknown as GladiatroolCatalogs["tonics"])
+        : null,
+    weapons:
+      isRecord(weapons) &&
+      weapons.schema === 1 &&
+      Array.isArray(weapons.weapons)
+        ? (weapons as unknown as GladiatroolCatalogs["weapons"])
+        : null,
+  };
 }
 
 /**

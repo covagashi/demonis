@@ -20,6 +20,7 @@ import {
   type LangData,
   type QuickSetBlock,
   quickSetBlocked,
+  rarityName,
   type SessionState,
   selectBag,
   selectEquipped,
@@ -39,7 +40,6 @@ import { type MenuEntry, useContextMenu } from "../../components/ContextMenu";
 import { Dialog } from "../../components/Dialog";
 import {
   ITEM_DRAG_TYPE,
-  type ItemRarity,
   ItemSlot,
   type ItemSlotItem,
 } from "../../components/ItemSlot";
@@ -83,13 +83,6 @@ export interface InventoryPanelProps {
   /** Reloj de la sesión (para caducar el estado pendiente de un conjunto a los 3 s). */
   now?: () => number;
 }
-
-const RARITY: readonly (ItemRarity | undefined)[] = [
-  undefined,
-  "rare",
-  "epic",
-  "legendary",
-];
 
 const ERROR_MS = 4000;
 const MIN_CELLS = 36;
@@ -236,7 +229,7 @@ export function InventoryPanel({
 
   const toSlotItem = (item: ItemInstance): ItemSlotItem => {
     const name = itemName(lang, item.templateId);
-    const rarity = RARITY[item.rarity.tier];
+    const rarity = rarityName(item.rarity.tier);
     return {
       icon: iconFor?.(item.templateId) ?? "",
       marker: name.slice(0, 2),

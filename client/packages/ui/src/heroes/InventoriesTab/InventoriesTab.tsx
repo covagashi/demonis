@@ -5,10 +5,11 @@ import type {
   TransferStack,
   TransferStage,
 } from "@dc/game-core";
+import { compareByRarity, rarityName } from "@dc/game-core";
 import { type ReactElement, useEffect, useMemo, useState } from "react";
 
 import { Button } from "../../components/Button";
-import { type ItemRarity, ItemSlot } from "../../components/ItemSlot";
+import { ItemSlot } from "../../components/ItemSlot";
 import { NumberInput } from "../../components/NumberInput";
 import { Select } from "../../components/Select";
 import { TextField } from "../../components/TextField";
@@ -73,7 +74,6 @@ const SORTS: readonly SortValue[] = [
   "rarity.asc",
   "rarity.desc",
 ];
-const RARITIES: readonly ItemRarity[] = ["common", "rare", "epic", "legendary"];
 const ALL = "";
 const EMPTY_MARKS: ReadonlyMap<number, number> = new Map();
 
@@ -104,7 +104,7 @@ function compare(
     case "quantity":
       return a.quantity - b.quantity;
     case "rarity":
-      return a.rarity - b.rarity;
+      return compareByRarity(b.rarity, a.rarity);
   }
 }
 
@@ -395,7 +395,7 @@ export function InventoriesTab({
                         itemMarker(item.templateId),
                       name: item.name,
                       quantity: item.quantity,
-                      rarity: RARITIES[item.rarity] ?? "common",
+                      rarity: rarityName(item.rarity),
                     }}
                     ariaLabel={t("heroes.inv.slot", {
                       name: item.name,

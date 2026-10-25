@@ -58,6 +58,21 @@ describe("dialog", () => {
     expect(feed(reduce, opened(), ["ECK5"]).dialog).toBeNull();
   });
 
+  it("dialog shows local text for answer 53000", () => {
+    const state = opened("DQ3254;Aeren|53000;2945");
+    const local = { 53000: "Ver Gladiatrool" };
+    // sin textos locales, el id desconocido sigue saliendo como «Respuesta <id>»
+    expect(selectDialogView(state, LANG)?.answers[0]).toEqual({
+      id: 53000,
+      text: "Respuesta 53000",
+    });
+    // con textos locales sale el local; el lang manda cuando conoce el id
+    expect(selectDialogView(state, LANG, local)?.answers).toEqual([
+      { id: 53000, text: "Ver Gladiatrool" },
+      { id: 2945, text: "Ver el mapa" },
+    ]);
+  });
+
   it("selects the view with lang and #n arguments", () => {
     const view = selectDialogView(opened(), LANG);
     expect(view).toEqual({

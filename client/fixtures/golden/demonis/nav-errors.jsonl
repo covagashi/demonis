@@ -1,0 +1,7 @@
+{"t":0,"dir":"out","s":"h1","ch":"game","line":"YAP|999|999"}
+{"t":3,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>Autopilot :</b> ningún mapa accesible en [999,999].</font>"}
+{"t":804,"dir":"out","s":"h1","ch":"game","line":"YAP|x|y"}
+{"t":805,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>Autopilot :</b> coordonnees invalides.</font>"}
+{"t":1608,"dir":"out","s":"h1","ch":"game","line":"YED|zzz"}
+{"t":1609,"dir":"in","s":"h1","ch":"game","line":"cs<font color='#B9121B'><b>Navegación :</b> ninguna salida accesible en este borde. Usa .navinfo para mostrar las transiciones detectadas.</font>"}
+{"t":2412,"dir":"out","s":"h1","ch":"game","line":"YAC"}
