@@ -115,6 +115,18 @@ function isEditable(target: EventTarget | null): boolean {
   );
 }
 
+/**
+ * Color `#rrggbb` de una variable CSS del documento como `edgeColor` de la vista (el renderer no
+ * lee CSS); `{}` si no está definida o no es un hex de 6 cifras (la vista usa su valor por defecto).
+ */
+function cssColorOption(name: string): { edgeColor?: number } {
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+  const m = /^#([0-9a-f]{6})$/i.exec(raw);
+  return m?.[1] === undefined ? {} : { edgeColor: Number.parseInt(m[1], 16) };
+}
+
 /** Modelo sin mapa para limpiar la escena cuando no hay sesión. */
 const NO_SESSION: WorldModel = {
   sessionId: "none",
@@ -218,6 +230,9 @@ export function WorldHost({
           // Sprint 18: regla del modo Criaturas y efectos de hechizo (stubs hasta T3).
           creatures: creatureFor,
           spellFx: createSpellFxLibrary(assetsBaseUrl),
+          // Sprint 29 (T8): barras de borde con `--c-accent-soft` y logo de archimonstruo.
+          ...cssColorOption("--c-accent-soft"),
+          archimonsterUrl: `${assetsBaseUrl}demonis/archimonstre.webp`,
           ...(now === undefined ? {} : { now }),
           ...(sprites === undefined ? {} : { sprites }),
         },

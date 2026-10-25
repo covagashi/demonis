@@ -59,6 +59,30 @@ export function planDemonis(files: string[]): DemonisPlan {
   return plan;
 }
 
+/**
+ * Imágenes que el cliente usa reducidas (alto en px; el ancho sigue la proporción). Sprint 29,
+ * T8 (ampliación de C6): el logo de archimonstruo (1095x1437, 1 MB) va sobre la cabeza del grupo.
+ */
+export const DEMONIS_RESIZED: Readonly<Record<string, { height: number }>> = {
+  "archimonstre.png": { height: 96 },
+};
+
+/** PNG o JPG de `demonis/` convertido a WebP, reducido si está en `DEMONIS_RESIZED`. */
+export async function demonisImageWebp(
+  rel: string,
+  input: Buffer,
+): Promise<Buffer> {
+  const resize = DEMONIS_RESIZED[rel];
+  const source =
+    resize === undefined
+      ? input
+      : await sharp(input)
+          .resize({ height: resize.height, fit: "inside" })
+          .png()
+          .toBuffer();
+  return encodeWebp(source, WEBP_ARTWORK);
+}
+
 const webpName = (rel: string): string =>
   rel.replace(/\.(png|jpe?g)$/i, ".webp");
 
@@ -90,7 +114,7 @@ export async function stageShapesDemonis(
   const tag = "demonis-1";
   const wanted = new Set<string>();
 
-  // 1) PNG/JPG -> WebP con el mismo tamaño
+  // 1) PNG/JPG -> WebP con el mismo tamaño (salvo `DEMONIS_RESIZED`)
   let images = 0;
   for (const rel of plan.images) {
     const abs = path.join(root, ...rel.split("/"));
@@ -99,7 +123,9 @@ export async function stageShapesDemonis(
     const out = webpName(rel);
     wanted.add(out);
     const outAbs = path.join(outRoot, ...out.split("/"));
-    const stamp = path.join(cache, `${sha1(`${tag}:${rel}:${sha}`)}.ok`);
+    const resized = DEMONIS_RESIZED[rel];
+    const key = resized === undefined ? rel : `${rel}:h${resized.height}`;
+    const stamp = path.join(cache, `${sha1(`${tag}:${key}:${sha}`)}.ok`);
     if (fs.existsSync(outAbs) && fs.existsSync(stamp)) {
       images++;
       continue;
@@ -108,7 +134,7 @@ export async function stageShapesDemonis(
       ensureDir(path.dirname(outAbs));
       fs.writeFileSync(
         outAbs,
-        await encodeWebp(fs.readFileSync(abs), WEBP_ARTWORK),
+        await demonisImageWebp(rel, fs.readFileSync(abs)),
       );
       fs.writeFileSync(stamp, "");
       images++;

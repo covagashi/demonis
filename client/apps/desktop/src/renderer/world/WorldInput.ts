@@ -450,6 +450,15 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     deps.run({ type: "moveTo", cell: e.cellId });
   };
 
+  /**
+   * Sprint 29 (T8): clic en una barra de borde o su sol, `YED|<dir>` (`edgeGo`, T3). El mundo no
+   * emite `cellClick` por ese clic; en pelea no hay barras.
+   */
+  const onEdge = (e: WorldEvent): void => {
+    if (e.button !== 0 || e.dir === undefined || inFight() !== null) return;
+    deps.run({ type: "edgeGo", dir: e.dir });
+  };
+
   const onObject = (e: WorldEvent): void => {
     const cell = e.cellId;
     const state = deps.getState();
@@ -592,6 +601,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     ["cellHover", onCellHover],
     ["actorHover", onActorHover],
     ["dragDrop", onDragDrop],
+    ["edgeClick", onEdge],
   ];
   const offs = subscriptions.map(([name, cb]) => view.on(name, cb));
 

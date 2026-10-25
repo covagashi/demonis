@@ -1274,8 +1274,11 @@ export type {
   WorldActorAnim,
   WorldActorModel,
   WorldDiff,
+  WorldEdge,
+  WorldEdgeDir,
   WorldFightModel,
   WorldFxBatch,
   WorldMapModel,
+  WorldMarker,
   WorldModel,
 } from "./world/types";

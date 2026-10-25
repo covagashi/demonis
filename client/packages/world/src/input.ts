@@ -8,7 +8,7 @@
  */
 
 import type { Camera } from "./camera";
-import type { WorldEvent, WorldEventName } from "./types";
+import type { WorldEdgeDir, WorldEvent, WorldEventName } from "./types";
 
 /** Recorrido máximo (px CSS) entre `pointerdown` y `pointerup` para que cuente como clic. */
 export const CLICK_SLOP_PX = 4;
@@ -43,6 +43,11 @@ export interface PickResult {
    * `null` si no hay ninguno.
    */
   actorId?: number | null;
+  /**
+   * Barra de borde o sol bajo el punto (sprint 29, T8): gana a actores, objetos y celdas en el
+   * clic y en el hover. Ausente o `null` si no hay ninguno.
+   */
+  edge?: WorldEdgeDir | null;
 }
 
 export interface InputHost {
@@ -52,6 +57,8 @@ export interface InputHost {
   setHoverObject(cellId: number | null): void;
   /** Actor bajo el puntero (etiqueta visible), o ninguno (sprint 13). */
   setHoverActor?(actorId: number | null): void;
+  /** Barra de borde bajo el puntero (sprint 29, T8), o ninguna. */
+  setHoverEdge?(dir: WorldEdgeDir | null): void;
   emit(name: WorldEventName, e: WorldEvent): void;
   /** La cámara cambió: hay que volver a aplicar su matriz. */
   cameraChanged(): void;
@@ -202,14 +209,19 @@ export class WorldInput {
     const pick = ptr === null ? null : this.host.pick(ptr.x, ptr.y);
     const cellId = pick?.cellId ?? null;
     const panning = this.press?.panning === true;
-    const actorId = panning ? null : (pick?.actorId ?? null);
+    // Sprint 29: la barra de borde gana a todo (está dibujada encima de los actores).
+    const edge = panning ? null : (pick?.edge ?? null);
+    const actorId = panning || edge !== null ? null : (pick?.actorId ?? null);
     // README §15.10: el actor gana al objeto, también en el hover.
     this.host.setHoverObject(
-      panning || actorId !== null ? null : (pick?.object?.cellId ?? null),
+      panning || edge !== null || actorId !== null
+        ? null
+        : (pick?.object?.cellId ?? null),
     );
     this.host.setHoverActor?.(actorId);
+    this.host.setHoverEdge?.(edge);
     if (panning) this.host.setCursor("grabbing");
-    else if (actorId !== null || pick?.object != null) {
+    else if (edge !== null || actorId !== null || pick?.object != null) {
       this.host.setCursor("pointer");
     } else this.host.setCursor(this.space ? "grab" : "default");
     if (actorId !== this.lastHoverActor) {
@@ -277,7 +289,11 @@ export class WorldInput {
       world: pick.world,
     };
     const actorId = pick.actorId ?? null;
-    if (actorId !== null) {
+    const edge = pick.edge ?? null;
+    if (edge !== null) {
+      // Sprint 29 (T8): la barra o su sol se comen el clic (sin `cellClick`).
+      this.host.emit("edgeClick", { ...base, cellId: pick.cellId, dir: edge });
+    } else if (actorId !== null) {
       this.host.emit("actorClick", { ...base, cellId: pick.cellId, actorId });
     } else if (pick.object !== null) {
       this.host.emit("objectClick", {

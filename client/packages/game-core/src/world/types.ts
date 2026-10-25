@@ -94,6 +94,32 @@ export interface WorldModel {
    * fuera del modo Héroes; `diffWorld` lo lee del modelo nuevo.
    */
   heroTeam?: WorldHeroTeam | null;
+  /**
+   * Sprint 29 (T8, ampliación de C7): salidas de borde de Demonis (`YEM`, `selectEdgeOverlay`),
+   * una por celda; la dirección puede repetirse. Ausente = ninguna (en pelea, sin `YEM` o con el
+   * `YEM` de otro mapa).
+   */
+  edges?: readonly WorldEdge[];
+  /**
+   * Sprint 29 (T8, ampliación de C7): marcas sobre actores (grupos de archimonstruos de `YAM`,
+   * `selectArchimonsterMarkers`), por `actorId` creciente. Ausente = ninguna (siempre en pelea).
+   */
+  markers?: readonly WorldMarker[];
+}
+
+/** Borde del mapa (mismos valores que `EdgeDir` de `@dc/protocol`; copia para no importar red). */
+export type WorldEdgeDir = "left" | "right" | "top" | "bottom";
+
+/** Salida de borde: franja en el borde `dir` y sol en la celda `cell` (sprint 29, T8). */
+export interface WorldEdge {
+  readonly dir: WorldEdgeDir;
+  readonly cell: number;
+}
+
+/** Marca dibujada sobre la cabeza de un actor (sprint 29, T8). */
+export interface WorldMarker {
+  readonly actorId: number;
+  readonly kind: "archimonster";
 }
 
 /** Mismos valores que `FollowGraphics` (`heroes/types.ts`); copia local para no crear un ciclo. */
@@ -266,6 +292,13 @@ export type WorldDiff =
    * detrás de los de actores; `null` = fin de la pelea en la escena.
    */
   | { kind: "fight.model"; fight: WorldFightModel | null }
+  /**
+   * Sprint 29 (T8): salidas de borde nuevas (lista completa; vacía = ninguna). Van detrás de los
+   * de actores y antes de los de pelea; tras un `map.replaced`, solo si el modelo nuevo tiene alguna.
+   */
+  | { kind: "overlay.edges"; edges: readonly WorldEdge[] }
+  /** Sprint 29 (T8): marcas sobre actores nuevas (lista completa; vacía = ninguna), como `overlay.edges`. */
+  | { kind: "overlay.markers"; markers: readonly WorldMarker[] }
   /**
    * Sprint 18: comandos de los eventos con `seq` mayor que el `lastSeq` del modelo anterior (misma
    * `fightKey`), concatenados en orden de `seq`; `fromSeq` = primer `seq` incluido. Va el último y

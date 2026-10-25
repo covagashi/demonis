@@ -24,9 +24,12 @@ export type {
   WorldActorAnim,
   WorldActorModel,
   WorldDiff,
+  WorldEdge,
+  WorldEdgeDir,
   WorldFightModel,
   WorldFxBatch,
   WorldMapModel,
+  WorldMarker,
   WorldModel,
 } from "@dc/game-core";
 
@@ -34,6 +37,7 @@ import type {
   CreatureResolver,
   FxCommand,
   WorldDiff,
+  WorldEdgeDir,
   WorldModel,
 } from "@dc/game-core";
 
@@ -103,6 +107,16 @@ export interface WorldViewOptions {
    * usa el efecto genérico.
    */
   spellFx?: SpellFxLibrary;
+  /**
+   * Sprint 29 (T8): color `0xRRGGBB` de las barras de borde. La app pasa `--c-accent-soft` (el
+   * renderer no lee CSS); por defecto, su valor de `tokens.css`.
+   */
+  edgeColor?: number;
+  /**
+   * Sprint 29 (T8): URL de `demonis/archimonstre.webp` (logo de archimonstruo). Sin ella no se
+   * dibuja el logo (tests y arnés del mapa); la app siempre la pasa.
+   */
+  archimonsterUrl?: string;
 }
 
 /** Opciones de actores que se pueden cambiar en caliente (`setActorOptions`). */
@@ -132,7 +146,12 @@ export type WorldEventName =
   | "actorHover"
   | "objectClick"
   /** Sprint 18: arrastre con el izquierdo soltado en otra celda (`from` = origen). */
-  | "dragDrop";
+  | "dragDrop"
+  /**
+   * Sprint 29 (T8): clic en una barra de borde o en su sol (`dir`). Gana a actores, objetos y
+   * celdas: ese clic no emite `cellClick`.
+   */
+  | "edgeClick";
 
 export interface WorldEvent {
   /** Celda bajo el puntero (`pickCell` dentro de la máscara), o `null`. */
@@ -143,6 +162,8 @@ export interface WorldEvent {
   actorId?: number;
   /** Solo en `dragDrop` (sprint 18): celda y actor donde empezó el arrastre. */
   from?: { cellId: number | null; actorId?: number };
+  /** Solo en `edgeClick` (sprint 29): borde de la salida. */
+  dir?: WorldEdgeDir;
   /** 0 izquierdo, 1 central, 2 derecho (`PointerEvent.button`); 0 en los `*Hover`. */
   button: 0 | 1 | 2;
   shift: boolean;
@@ -251,6 +272,31 @@ export interface WorldViewDebug {
   creatureOf(id: number): { kind: string; gfx: number } | null;
   /** Cámara vigente: ajuste al lienzo, zoom de usuario, paneo y encuadre del mapa. */
   camera(): WorldCameraState;
+  /**
+   * Sprint 29 (T8): barras de borde y logos de archimonstruo tal como están pintados (vacío sin
+   * escena; las barras, vacías en pelea).
+   */
+  overlays(): WorldOverlaysState;
+}
+
+/** Superposiciones pintadas (`WorldViewDebug.overlays`). Coordenadas del espacio del mapa. */
+export interface WorldOverlaysState {
+  edges: Array<{
+    dir: WorldEdgeDir;
+    rect: { x: number; y: number; width: number; height: number };
+    alpha: number;
+    /** Sol dibujado por la vista (como mucho uno por borde). */
+    suns: readonly number[];
+    /** Celdas trigger de la salida: su sol ya lo pinta el mapa. */
+    nativeSuns: readonly number[];
+  }>;
+  markers: Array<{
+    actorId: number;
+    kind: "archimonster";
+    x: number | null;
+    y: number | null;
+    visible: boolean;
+  }>;
 }
 
 /** Estado de la cámara de la vista (`WorldViewDebug.camera`), en px CSS del lienzo. */

@@ -9,7 +9,13 @@ import "pixi.js/unsafe-eval";
 
 import type { WorldMapModel } from "@dc/game-core";
 import { cellToScreen, pickCell, spriteYOffset } from "@dc/game-core/rules";
-import { Application, ColorMatrixFilter, Container } from "pixi.js";
+import {
+  Application,
+  Assets,
+  ColorMatrixFilter,
+  Container,
+  type Texture,
+} from "pixi.js";
 
 import { ActorLayer } from "./actors/ActorLayer";
 import { Camera } from "./camera";
@@ -25,6 +31,8 @@ import { type InputHost, type PickResult, WorldInput } from "./input";
 import { HOVER_COLOR_MATRIX } from "./layers";
 import { CellFlashes } from "./map/flash";
 import { MapRenderer, preloadMap } from "./map/MapRenderer";
+import { ArchimonsterMarkers } from "./overlays/archimonster";
+import { EdgeOverlay } from "./overlays/edges";
 import type {
   ActorAnimEvent,
   ActorOptions,
@@ -32,10 +40,12 @@ import type {
   WorldActorModel,
   WorldCursor,
   WorldDiff,
+  WorldEdge,
   WorldEvent,
   WorldEventName,
   WorldFightModel,
   WorldFx,
+  WorldMarker,
   WorldModel,
   WorldView,
   WorldViewOptions,
@@ -176,6 +186,45 @@ export function createWorldView(
   let teamMarks: TeamMarks | null = null;
   let points: Points | null = null;
   let bubbles: Bubbles | null = null;
+  /**
+   * Sprint 29 (T8): superposiciones del modelo vigente (sobreviven a la reconstrucción de la
+   * escena; `showSession` y `map.replaced` las sustituyen) y sus renderers de la escena.
+   */
+  const overlayState: {
+    edges: readonly WorldEdge[];
+    markers: readonly WorldMarker[];
+  } = { edges: [], markers: [] };
+  let edgeOverlay: EdgeOverlay | null = null;
+  let markerOverlay: ArchimonsterMarkers | null = null;
+  /** Logo de archimonstruo: se pide una vez por vista, la primera vez que hace falta. */
+  let markerTexture: Texture | null = null;
+  let markerLoad: Promise<void> | null = null;
+  const ensureMarkerTexture = (): void => {
+    const url = options.archimonsterUrl;
+    if (url === undefined || markerLoad !== null) return;
+    markerLoad = Assets.load<Texture>(url).then(
+      (texture) => {
+        if (destroyed) return;
+        markerTexture = texture;
+        markerOverlay?.setTexture(texture);
+      },
+      (error: unknown) => {
+        warn(
+          `world: no se pudo cargar ${url}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      },
+    );
+  };
+  /** Pinta las superposiciones guardadas; en pelea, ocultas (y sin clics). */
+  const applyOverlays = (): void => {
+    const fighting = fightScene.model !== null;
+    edgeOverlay?.set(overlayState.edges);
+    edgeOverlay?.setVisible(!fighting);
+    if (overlayState.markers.length > 0) ensureMarkerTexture();
+    markerOverlay?.set(overlayState.markers);
+    markerOverlay?.setHidden(fighting);
+    input.refreshHover();
+  };
   /**
    * Estado diferido (§5): actores cuyo cambio de celda o baja espera a su `slide`/`teleport` o
    * `casterAnim`/`remove` en la cola. Se suelta con el modelo vigente (`actors`).
@@ -337,6 +386,7 @@ export function createWorldView(
       cellId: pickCell(r.map, world.x, world.y),
       object: r.objectAt(world.x, world.y),
       actorId: actorLayer?.actorAt(world.x, world.y) ?? null,
+      edge: edgeOverlay?.hit(world.x, world.y) ?? null,
     };
   };
 
@@ -348,6 +398,9 @@ export function createWorldView(
     },
     setHoverActor(actorId) {
       actorLayer?.setHover(actorId);
+    },
+    setHoverEdge(dir) {
+      edgeOverlay?.setHover(dir);
     },
     emit,
     cameraChanged: applyCamera,
@@ -381,6 +434,10 @@ export function createWorldView(
     }
     flashes?.destroy();
     flashes = null;
+    edgeOverlay?.destroy();
+    edgeOverlay = null;
+    markerOverlay?.destroy();
+    markerOverlay = null;
     // Pelea: lo de la escena se va con ella (el estado de `fightScene` se queda).
     sequencer.reset();
     player.clear();
@@ -492,6 +549,18 @@ export function createWorldView(
       }
       flashes = new CellFlashes(built.layers().select, current);
       buildFight(built, layer);
+      // Sprint 29 (T8): barras de borde y logos, al fondo de `overlay` (debajo de nombres y números).
+      edgeOverlay = new EdgeOverlay(
+        built.layers().overlay,
+        current,
+        options.edgeColor,
+      );
+      markerOverlay = new ArchimonsterMarkers(
+        built.layers().overlay,
+        { headOf: (id) => layer?.headOf(id) ?? null },
+        markerTexture,
+      );
+      applyOverlays();
       input.sceneChanged();
       const actorsReady = layer === null ? Promise.resolve() : layer.ready();
       // Las capas de actores retiradas se sueltan cuando esta retiene lo suyo.
@@ -520,6 +589,8 @@ export function createWorldView(
     renderer?.tick(t);
     // Con `animate: false` también: las vistas dibujan su frame 0 al terminar de cargar.
     actorLayer?.tick(t);
+    // Después de los actores: el logo sigue la posición de este fotograma.
+    markerOverlay?.tick();
     flashes?.tick(t);
     tickFight();
   };
@@ -627,6 +698,8 @@ export function createWorldView(
     showSession(model: WorldModel) {
       if (destroyed) return;
       actors = new Map(model.actors);
+      overlayState.edges = model.edges ?? [];
+      overlayState.markers = model.markers ?? [];
       // La escena vieja se destruye primero: la pelea nueva no toca su capa de actores.
       requestScene(model.map);
       resetFight(model.fight);
@@ -637,8 +710,21 @@ export function createWorldView(
       if (diff.kind === "map.replaced") {
         // README §15.2: quita todos los actores; detrás llegan los `actor.added` del mapa nuevo.
         actors = new Map();
+        // Sprint 29: el mapa nuevo empieza sin barras ni logos (llegan con su `YEM` y su `YAM`).
+        overlayState.edges = [];
+        overlayState.markers = [];
         requestScene(diff.map);
         resetFight(null);
+        return;
+      }
+      if (diff.kind === "overlay.edges") {
+        overlayState.edges = diff.edges;
+        applyOverlays();
+        return;
+      }
+      if (diff.kind === "overlay.markers") {
+        overlayState.markers = diff.markers;
+        applyOverlays();
         return;
       }
       if (diff.kind === "fight.model") {
@@ -646,9 +732,17 @@ export function createWorldView(
           // Fin de la pelea: lo que quede en cola no se reproduce, pero el estado final sí.
           sequencer.flush();
           resetFight(null);
+          applyOverlays();
         } else {
+          // Sprint 29: al entrar en pelea se borran barras y logos (el modelo ya los vacía).
+          const entering = fightScene.model === null;
           fightScene.model = diff.fight;
           applyFightModel();
+          if (entering) {
+            overlayState.edges = [];
+            overlayState.markers = [];
+            applyOverlays();
+          }
         }
         return;
       }
@@ -784,6 +878,10 @@ export function createWorldView(
         return p === null ? null : camera.mapToScreen(p.x, p.y);
       },
       creatureOf: (id) => actorLayer?.creatureOf(id) ?? null,
+      overlays: () => ({
+        edges: edgeOverlay?.drawn() ?? [],
+        markers: markerOverlay?.drawn() ?? [],
+      }),
       camera() {
         const f = camera.clientFrame;
         return {
@@ -830,6 +928,10 @@ export function createWorldView(
       listeners.clear();
       animListeners.clear();
       resetFight(null);
+      overlayState.edges = [];
+      overlayState.markers = [];
+      // El logo (73x96 px) se queda en la caché de `Assets`: la vista siguiente lo reutiliza.
+      markerTexture = null;
       hoverFilter?.destroy();
       hoverFilter = null;
       cameraNode.destroy({ children: true });

@@ -1270,6 +1270,27 @@ export interface CellHighlight { key: string; layer: HighlightLayer; cells: read
   `showSession` nunca reproduce comandos viejos (V2).
 - El secuenciador de efectos es solo de pantalla: nunca envía nada al servidor.
 
+### Ampliaciones (sprint 29, T8)
+
+Añaden, no cambian (los dos campos nuevos de `WorldModel` son opcionales: ausente = ninguno).
+Semántica en `packages/world/README.md` §17.
+
+```ts
+// packages/game-core/src/world/types.ts (reexportado por @dc/world)
+export type WorldEdgeDir = "left" | "right" | "top" | "bottom";
+export interface WorldEdge { dir: WorldEdgeDir; cell: number }
+export interface WorldMarker { actorId: number; kind: "archimonster" }
+// WorldModel gana: edges?: readonly WorldEdge[] (selectEdgeOverlay); markers?: readonly WorldMarker[] (selectArchimonsterMarkers)
+// WorldDiff gana: { kind: "overlay.edges"; edges } | { kind: "overlay.markers"; markers } (detrás de los de actores, antes de los de pelea)
+// packages/world/src/types.ts
+// WorldEventName gana "edgeClick"; WorldEvent gana dir?: WorldEdgeDir
+// WorldViewOptions gana: edgeColor?: number (0xRRGGBB, la app pasa --c-accent-soft); archimonsterUrl?: string
+// WorldViewDebug gana: overlays(): WorldOverlaysState
+```
+
+- `edgeClick` gana a actores, objetos y celdas (sin `cellClick`); `WorldHost` lo convierte en
+  `edgeGo` (`YED|<dir>`). En pelea no hay barras ni logos.
+
 ## C8. Interfaz (`@dc/ui`)
 
 - `useSession(sessionId, selector)` y `useActiveSession(selector)` sobre
