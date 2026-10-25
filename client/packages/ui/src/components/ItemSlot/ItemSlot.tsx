@@ -69,7 +69,7 @@ export function ItemSlot({
       data-over={over || undefined}
       data-rarity={rarity}
       style={
-        rarity === undefined
+        rarity === undefined || rarity === "common"
           ? undefined
           : ({ "--slot-rarity": `var(--c-rarity-${rarity})` } as CSSProperties)
       }

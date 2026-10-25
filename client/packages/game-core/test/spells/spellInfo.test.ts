@@ -5,10 +5,14 @@ import { spellGrade } from "../../src/rules/spellCast";
 import { selectSpellDetail } from "../../src/selectors/character";
 import { spellName } from "../../src/selectors/fightNames";
 import {
+  gladiatroolSpellsOf,
   type ModernSpellCatalog,
   modernCatalogOf,
+  parseGladiatroolSpells,
   parseModernSpellCatalog,
   spellInfo,
+  spellLevelRow,
+  withGladiatroolSpells,
   withModernSpells,
 } from "../../src/spells/spellInfo";
 
@@ -105,7 +109,40 @@ const LANG: LangData = {
   effects: { E: { "99": { d: "Daños: #1{~1~2 a }#2 (fuego)" } } },
 };
 
+// Entrada de `gladiatrool/spells.json` (formato `lang.spells`): Bénédiction Osamodas, ids 30000+.
+const GLADIA = {
+  "30000": {
+    n: "Bénédiction Osamodas",
+    d: "Tous les alliés gagnent des PA.",
+    i: { up: 221 },
+    l1: ROW,
+  },
+};
+
 describe("spellInfo", () => {
+  it("spellInfo resolves gladiatrool spell 30000", () => {
+    expect(parseGladiatroolSpells({ x: {} })).toBeNull();
+    const lang = withGladiatroolSpells(LANG, GLADIA);
+    expect(gladiatroolSpellsOf(lang)).toBe(GLADIA);
+    expect(gladiatroolSpellsOf(LANG)).toBeNull();
+    const info = spellInfo(30000, lang, MODERN);
+    expect(info).toMatchObject({
+      id: 30000,
+      name: "Bénédiction Osamodas",
+      description: "Tous les alliés gagnent des PA.",
+      icon: { kind: "atlas", iconId: 221 },
+      source: "gladiatrool",
+      classId: null,
+    });
+    expect(info.levels[0]).toMatchObject({ level: 1, ap: 2, rangeMax: 6 });
+    expect(info.levels[0]?.effects).toEqual(["Daños: 13 a 15 (fuego)"]);
+    expect(spellLevelRow(30000, 1, lang)).toBe(ROW);
+    // lang y catálogo moderno mandan sobre Gladiatrool; sin catálogo, «Hechizo <id>»
+    expect(spellInfo(161, lang, MODERN).source).toBe("lang");
+    expect(spellInfo(21001, lang, MODERN).source).toBe("modern");
+    expect(spellInfo(30000, LANG, MODERN).source).toBe("unknown");
+  });
+
   it("spellInfo falls back to modern catalog", () => {
     // del lang cuando está ahí
     const lang = spellInfo(161, LANG, MODERN);

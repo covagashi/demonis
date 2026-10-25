@@ -17,6 +17,7 @@
 
 import type { Clock, TimerHandle } from "../clock";
 import type { Intent } from "../intents/types";
+import { compareByRarity } from "../items/rarity";
 import { EMPTY_LANG, type LangData } from "../lang/types";
 import {
   itemLevelOf,
@@ -346,7 +347,7 @@ function compareBy(
         "es",
       );
     case "rarity":
-      return a.rarity.tier - b.rarity.tier;
+      return compareByRarity(b.rarity, a.rarity);
     case "quantity":
       return a.quantity - b.quantity;
   }

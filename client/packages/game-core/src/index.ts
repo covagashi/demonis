@@ -614,6 +614,14 @@ export {
   type EffectSource,
   formatEffect,
 } from "./items/effectText";
+export {
+  compareByRarity,
+  RARITY_NAMES,
+  type RarityLike,
+  type RarityName,
+  rarityName,
+  rarityStyle,
+} from "./items/rarity";
 export { EMPTY_LANG, type LangData } from "./lang/types";
 export { type BuildMapResult, buildMapState } from "./map/mapState";
 export { type LocalEvent, reduceLocal } from "./movement/local";
@@ -925,13 +933,17 @@ export {
   selectPlayerActions,
 } from "./social/playerActions";
 export {
+  type GladiatroolSpellCatalog,
+  gladiatroolSpellsOf,
   type ModernSpellCatalog,
   modernCatalogOf,
+  parseGladiatroolSpells,
   parseModernSpellCatalog,
   type SpellIcon,
   type SpellInfo,
   type SpellLevelInfo,
   spellInfo,
+  withGladiatroolSpells,
   withModernSpells,
 } from "./spells/spellInfo";
 export {

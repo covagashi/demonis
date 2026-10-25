@@ -24,4 +24,25 @@ describe("ItemLink", () => {
     fireEvent.mouseMove(link);
     expect(await screen.findByText("Nivel 7 · Pan")).toBeTruthy();
   });
+
+  it("ItemLink colored by f186 tier", () => {
+    const expected = ["common", "rare", "epic", "legendary"];
+    expected.forEach((name, i) => {
+      const { unmount } = render(
+        <ItemLink
+          sessionId="s1"
+          item={{
+            templateId: 1,
+            name: `Objeto ${i}`,
+            effects: `f186#${(0x64 + i).toString(16)}#0#0#0d0+0`,
+            level: 1,
+          }}
+        />,
+      );
+      expect(
+        screen.getByText(`[Objeto ${i}]`).getAttribute("data-rarity"),
+      ).toBe(name);
+      unmount();
+    });
+  });
 });
