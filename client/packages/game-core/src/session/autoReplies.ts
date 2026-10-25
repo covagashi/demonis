@@ -10,6 +10,8 @@
 
 import { out, type ServerPacket } from "@dc/protocol";
 
+import { questRefreshEffects } from "../intents/quests";
+import { isQuestStalePacket } from "../state/quests";
 import type { SessionState } from "../state/types";
 
 export type Effect =
@@ -121,6 +123,16 @@ export function autoReplies(
     // 02-game/src/game/GameHandler.java:129-139 (comentado en el servidor; defensivo)
     case "basic.rping":
       return [send(out.basic.rpong(packet.payload))];
+
+    // Sprint 29 T2: con el diario abierto, un aviso de misión (`Im054/055/056`, `cs` de fin de
+    // misión o de búsqueda) pide `QL` (y `QS` de la abierta) con el hueco de 1 s por clave.
+    case "info.message":
+    case "chat.server":
+      return next.quests.open &&
+        next.phase === "world" &&
+        isQuestStalePacket(packet)
+        ? questRefreshEffects(next.quests)
+        : [];
 
     default:
       return [];

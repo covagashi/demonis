@@ -75,6 +75,7 @@ import { MAP_ENTRIES, type MapPacket } from "./packets/map";
 import { MOUNT_ENTRIES, type MountPacket } from "./packets/mount";
 import { MOVE_ENTRIES, type MovePacket } from "./packets/move";
 import { PARTY_ENTRIES, type PartyPacket } from "./packets/party";
+import { QUEST_ENTRIES, type QuestPacket } from "./packets/quest";
 import { STATS_ENTRIES, type StatsPacket } from "./packets/stats";
 import { ZAAP_ENTRIES, type ZaapPacket } from "./packets/zaap";
 
@@ -125,6 +126,7 @@ export type ServerPacket =
   | AchievementPacket
   | DualClassPacket
   | PrestigePacket
+  | QuestPacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -186,6 +188,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...ACHIEVEMENT_ENTRIES,
   ...DUAL_CLASS_ENTRIES,
   ...PRESTIGE_ENTRIES,
+  ...QUEST_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];

@@ -24,6 +24,7 @@ describe("out", () => {
       "login",
       "mount",
       "move",
+      "quest",
       "zaap",
     ]);
     expect(Object.isFrozen(out.login)).toBe(true);

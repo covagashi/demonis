@@ -137,6 +137,7 @@ import { reduceDualClass } from "./state/dualClass";
 import { reduceFm } from "./state/fm";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
 import { reducePrestige } from "./state/prestige";
+import { reduceQuests } from "./state/quests";
 import {
   reduceQuickSet,
   reduceQuickSetsLegacy,
@@ -464,7 +465,8 @@ export function reduce(
   now: number,
 ): SessionState {
   // El taller moderno va antes que el nativo: este último consulta su `phase` (sprint 26 T4).
-  return reduceCraftAndHarvest(
+  // Diario de misiones (sprint 29 T2): bloque propio, tras el resto.
+  const base = reduceCraftAndHarvest(
     reducePrestige(
       reduceDualClass(
         reduceAchievements(
@@ -482,4 +484,5 @@ export function reduce(
     packet,
     now,
   );
+  return reduceQuests(base, packet);
 }

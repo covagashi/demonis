@@ -371,6 +371,34 @@ export type DualClassIntent =
   | DualClassChooseIntent
   | DualClassRemoveIntent;
 export type PrestigeIntent = PrestigeOpenIntent | PrestigeRefreshIntent;
+/**
+ * Diario de misiones (sprint 29 T2; `intents/quests.ts`). `questsOpen` abre el diario y manda
+ * `QL`; `questsClose` lo cierra; `questDetail` manda `QS<id>` (solo ids de la lista; rechazo
+ * `notFound`); `questsRefresh` manda `QL` y `QS<openId>` como mucho una vez por segundo.
+ */
+export interface QuestsOpenIntent {
+  type: "questsOpen";
+}
+export interface QuestsCloseIntent {
+  type: "questsClose";
+}
+export interface QuestDetailIntent {
+  type: "questDetail";
+  id: number;
+}
+export interface QuestsRefreshIntent {
+  type: "questsRefresh";
+}
+/** `.fouiller` por la cola de comandos (sprint 29 T2; `intents/frigost.ts`). */
+export interface SearchSpotIntent {
+  type: "searchSpot";
+}
+export type QuestIntent =
+  | QuestsOpenIntent
+  | QuestsCloseIntent
+  | QuestDetailIntent
+  | QuestsRefreshIntent
+  | SearchSpotIntent;
 /** Activa o desactiva canales (`cC`); `letter` puede traer varias letras, un paquete por letra. */
 export interface SetChannelIntent {
   type: "setChannel";
@@ -815,6 +843,7 @@ export type GuildIntent =
 export type Intent =
   | DualClassIntent
   | PrestigeIntent
+  | QuestIntent
   | AchievementIntent
   | FmIntent
   | MountIntent

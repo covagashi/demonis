@@ -64,6 +64,13 @@ export const GUILD_LANG_FAMILIES: readonly string[] = ["ranks"];
 /** Familias de casas (sprint 24 T10): nombres por tipo (`houses.H.h`) y por mapa (`houses.H.m`). */
 export const HOUSE_LANG_FAMILIES: readonly string[] = ["houses"];
 
+/**
+ * Familias del diario de misiones (sprint 29 T2): `Q.q` (nombres), `Q.s` (etapas), `Q.o`
+ * (objetivos) y `Q.t` (plantillas). PNJ, objetos, monstruos y subáreas salen de `npc`, `items`,
+ * `monsters` y `maps`, que ya se cargan.
+ */
+export const QUEST_LANG_FAMILIES: readonly string[] = ["quests"];
+
 export const DEFAULT_LOCALE = "es";
 
 export async function loadLang(
