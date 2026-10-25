@@ -141,6 +141,10 @@ export interface QuestListItem {
   done: boolean;
   /** Es la misión abierta en el diario. */
   open: boolean;
+  /** Nombre de la etapa actual si ya llegó su `QS`; `null` si no. */
+  stepName: string | null;
+  /** Objetivos hechos y totales de la etapa actual si ya llegó su `QS`; `null` si no. */
+  progress: { done: number; total: number } | null;
 }
 
 /** Lo que pinta el diario (T4): lista con nombres y la misión abierta. */
@@ -163,12 +167,25 @@ export function selectQuestJournal(
   lang: LangData,
 ): QuestJournalView {
   const items = (quests.list ?? [])
-    .map((q) => ({
-      id: q.id,
-      name: questName(q.id, lang),
-      done: q.done,
-      open: q.id === quests.openId,
-    }))
+    .map((q): QuestListItem => {
+      const detail = quests.details.get(q.id);
+      const step =
+        detail === undefined ? null : stepName(detail.currentStep, lang);
+      return {
+        id: q.id,
+        name: questName(q.id, lang),
+        done: q.done,
+        open: q.id === quests.openId,
+        stepName: step === null || step === "" ? null : step,
+        progress:
+          detail === undefined
+            ? null
+            : {
+                done: detail.objectives.filter((o) => o.done).length,
+                total: detail.objectives.length,
+              },
+      };
+    })
     .sort(
       (a, b) =>
         Number(a.done) - Number(b.done) || a.name.localeCompare(b.name, "es"),

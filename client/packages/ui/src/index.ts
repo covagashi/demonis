@@ -152,6 +152,7 @@ export type {
   ChatInputProps,
   ChatLogProps,
   ChatPanelProps,
+  FrigostSearchButtonProps,
   HeartGaugeProps,
   ItemLinkProps,
   MapInfoProps,
@@ -179,6 +180,7 @@ export {
   ChatPanel,
   chatInsertItem,
   chatPrefill,
+  FrigostSearchButton,
   HeartGauge,
   ItemLink,
   isGroupChecked,
@@ -296,6 +298,12 @@ export type { PartyFramesProps } from "./panels/party";
 export { PARTY_MAX, PartyFrames } from "./panels/party";
 export type { PrestigeWindowProps } from "./panels/prestige";
 export { formatPrestigePercent, PrestigeWindow } from "./panels/prestige";
+export type { QuestJournalWindowProps } from "./panels/quests";
+export {
+  QUEST_PAGE_SIZE,
+  QUEST_TIMEOUT_MS,
+  QuestJournalWindow,
+} from "./panels/quests";
 export type {
   QuickSetDialogProps,
   QuickSetIconProps,

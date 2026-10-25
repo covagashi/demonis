@@ -1,0 +1,425 @@
+/*
+ * Diario de misiones (sprint 29, T4). Maqueta v13 en unidades lógicas: ventana 820×580, columna de
+ * lista de 270 y detalle a la derecha, sobre `29-misiones.webp`.
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+/* ---- Pestañas ---- */
+
+.tabs {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+  border-bottom: var(--bw-2) solid var(--c-wood-500);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: calc(150 * var(--u));
+  height: calc(36 * var(--u));
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+  background: var(--c-parch-400);
+  border: 0;
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-bottom-color: var(--c-parch-200);
+  margin-bottom: calc(-2 * var(--u));
+}
+
+.count {
+  font-size: var(--fs-xs);
+  font-weight: normal;
+  color: var(--c-text-muted);
+}
+
+/* ---- Columnas ---- */
+
+.columns {
+  display: flex;
+  flex: 1;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.left {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: calc(270 * var(--u));
+  min-height: 0;
+}
+
+.right {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.search {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(30 * var(--u));
+  padding: 0 var(--space-3);
+  font-family: inherit;
+  font-size: var(--fs-s);
+  color: var(--c-text);
+  background: var(--c-field);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: var(--radius-m);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0 var(--space-1) 0 0;
+  overflow: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--u));
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(7 * var(--u)) calc(10 * var(--u));
+  font-family: inherit;
+  color: var(--c-text);
+  text-align: left;
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid transparent;
+  border-radius: calc(10 * var(--u));
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--c-parch-100);
+}
+
+.row[aria-selected="true"] {
+  background: var(--c-selected);
+  border-color: var(--c-accent);
+}
+
+.rowName {
+  font-size: var(--fs-s);
+  color: var(--c-wood-600);
+}
+
+.rowStep {
+  min-height: calc(13 * var(--u));
+  font-size: calc(10 * var(--u));
+  color: var(--c-text-muted);
+}
+
+.bar {
+  display: block;
+  height: calc(4 * var(--u));
+  overflow: hidden;
+  background: var(--c-parch-400);
+  border-radius: calc(2 * var(--u));
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+}
+
+.pager {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.pageText {
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+/* ---- Detalle ---- */
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2) 0 calc(2 * var(--u));
+}
+
+.title {
+  margin: 0 0 calc(6 * var(--u));
+  font-size: var(--fs-xl);
+  font-weight: normal;
+  color: var(--c-wood-600);
+}
+
+.progress {
+  position: relative;
+  height: calc(16 * var(--u));
+  overflow: hidden;
+  background: var(--c-parch-400);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: calc(8 * var(--u));
+}
+
+.progress i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, var(--c-accent-gold), var(--c-accent));
+}
+
+.progress span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-950);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.step {
+  padding: calc(2 * var(--u)) var(--space-2);
+  font-size: calc(10 * var(--u));
+  color: var(--c-text-muted);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-pill);
+}
+
+.step[data-tone="ok"] {
+  color: var(--c-ok-strong);
+  background: var(--c-ok-bg);
+  border-color: var(--c-ok);
+}
+
+.step[data-tone="now"] {
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+  background: var(--c-selected);
+  border-color: var(--c-accent);
+}
+
+.heading {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.description {
+  margin: 0;
+  font-size: calc(13 * var(--u));
+  line-height: 1.5;
+}
+
+.objectives {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.objective {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: calc(5 * var(--u)) var(--space-2);
+  font-size: var(--fs-s);
+  background: var(--c-parch-100);
+  border-radius: calc(8 * var(--u));
+}
+
+.objective[data-state="now"] {
+  font-weight: var(--fw-bold);
+  background: var(--c-field);
+}
+
+.objective[data-state="done"] {
+  color: var(--c-text-muted);
+  text-decoration: line-through;
+  background: var(--c-selected);
+}
+
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  box-sizing: border-box;
+  font-size: var(--fs-xs);
+  font-style: normal;
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: calc(5 * var(--u));
+}
+
+.objective[data-state="done"] .check {
+  background: var(--c-ok);
+  border-color: var(--c-ok-strong);
+}
+
+.objectiveText {
+  flex: 1;
+  min-width: 0;
+}
+
+.pin {
+  flex: none;
+  padding: calc(2 * var(--u)) var(--space-2);
+  font-family: inherit;
+  font-size: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  background: var(--c-info);
+  border: var(--bw-1) solid var(--c-wood-600);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.pin:hover {
+  filter: brightness(1.15);
+}
+
+.rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.reward {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) calc(10 * var(--u));
+  font-size: var(--fs-s);
+  background: var(--c-parch-200);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: calc(8 * var(--u));
+}
+
+.reward b {
+  color: var(--c-wood-600);
+}
+
+.rewardIcon {
+  display: block;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+}
+
+/* ---- Estados ---- */
+
+.empty,
+.pick,
+.notice {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+  text-align: center;
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--c-danger);
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.skeleton {
+  display: block;
+  height: calc(52 * var(--u));
+  background: var(--c-parch-300);
+  border-radius: calc(10 * var(--u));
+}
+
+.skeletonTitle {
+  width: 60%;
+  height: calc(24 * var(--u));
+  margin-bottom: var(--space-3);
+}
+
+.skeletonBlock {
+  height: calc(180 * var(--u));
+}
+
+.refresh {
+  display: grid;
+  place-items: center;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  color: var(--c-text-inverse);
+}
+
+.refresh svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: quest-spin 1s linear infinite;
+}
+
+@keyframes quest-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refresh svg {
+    animation: none;
+  }
+}
