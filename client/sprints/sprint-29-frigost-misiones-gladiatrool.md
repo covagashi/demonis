@@ -612,6 +612,6 @@ pnpm test:e2e -- sprint29                # 2 passed contra Demonis en docker
 | 1 | ¿Qué sprint implementa el cambio de control en combate? | Resuelta (orquestador, 10-oct-2026) | El sprint 17 (núcleo: `SC/AB/AI/Aa/SL/SLA/XC`, `controlledId`) y el 18 (barra y cabecera de la entidad controlada). T7 lo usa tal cual |
 | 2 | Estado `gladiatroolPending` que bloquea `Session.do` | Resuelta (orquestador, 10-oct-2026) | Se acepta como ampliación de C4 (anotada en `docs/CONTRACTS.md`) |
 | 3 | Los sprints 11, 12 y 16 asignaban barras de borde y Autopilot al 24; aquí se especifican en el 29 | Bajo | Si el 24 ya los hizo, T3 y T8 solo completan; si no, se hacen aquí |
-| 4 | Regla del loader para abrir la ventana de Gladiatrool al recibir `YGS` (INFERIDA) | Bajo | La de T10 |
+| 4 | Regla del loader para abrir la ventana de Gladiatrool al recibir `YGS` (INFERIDA) | Bajo | La de T10, aplicada (T10, 25-oct-2026): el núcleo anota el último `DR…\|53000` o `YGA\|…` enviado y cada `YGS` decide `requested` con el reloj (`state/gladiatroolOpen.ts`); el host guarda por sesión el `run.id` en que se cerró a mano. Partida activa = fase READY, FIGHT o SHOP |
 | 5 | Resolución de parámetros de objetivos de misión de tipos 5, 10, 11 y 13 (INFERIDA) | Bajo | La tabla del contexto con texto tal cual si no resuelve |
-| 6 | Significado del hueco -2 de `YGA` | Bajo | No se usa |
+| 6 | Significado del hueco -2 de `YGA` | Bajo | No se usa. Visto en T10: `GladiaEngine.buy` lo trata como «primer hueco libre» (`GladiaEngine.java:133`); el cliente manda el hueco explícito |

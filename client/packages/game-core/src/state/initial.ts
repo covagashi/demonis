@@ -2,6 +2,7 @@ import type { SessionId } from "../transport";
 import { createAchievementsState } from "./achievements";
 import type { FightState } from "./fight";
 import { createGladiatroolState } from "./gladiatrool";
+import { createGladiatroolOpenState } from "./gladiatroolOpen";
 import { createDemonisHdvState } from "./hdv";
 import { IDLE_AUTOPILOT, NO_ARCHIMONSTERS } from "./navigation";
 import { createQuestsState } from "./quests";
@@ -110,6 +111,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
       dualClass: null,
       prestige: null,
       gladiatrool: createGladiatroolState(),
+      gladiatroolOpen: createGladiatroolOpenState(),
       edges: null,
       archimonsters: NO_ARCHIMONSTERS,
       autopilot: IDLE_AUTOPILOT,

@@ -1097,6 +1097,16 @@ export {
   UNEXPECTED_BN_REQUEST_ID,
 } from "./state/gladiatrool";
 export {
+  createGladiatroolOpenState,
+  GLADIA_OPEN_TRIGGER_MS,
+  type GladiatroolOpenState,
+  isGladiaOpenTrigger,
+  isGladiaRunActive,
+  noteGladiaOpenTriggers,
+  reduceGladiatroolOpen,
+  shouldOpenGladiatrool,
+} from "./state/gladiatroolOpen";
+export {
   HDV_HISTORY_WINDOW_MS,
   HDV_MARKET_WINDOW_MS,
   type HdvMarketQuery,

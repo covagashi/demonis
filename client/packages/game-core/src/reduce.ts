@@ -136,6 +136,7 @@ import { reduceCraftAndHarvest } from "./state/craft";
 import { reduceDualClass } from "./state/dualClass";
 import { reduceFm } from "./state/fm";
 import { reduceGladiatrool } from "./state/gladiatrool";
+import { reduceGladiatroolOpen } from "./state/gladiatroolOpen";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
 import { reduceNavigation } from "./state/navigation";
 import { reducePrestige } from "./state/prestige";
@@ -468,7 +469,12 @@ export function reduce(
 ): SessionState {
   // Gladiatrool va fuera del todo: necesita el estado previo (el `BN` esperado lo descuenta el
   // reducer del movimiento).
-  return reduceGladiatrool(reduceBase(state, packet, now), state, packet, now);
+  // Detrás, la regla de apertura de la ventana (sprint 29 T10), que solo mira el paquete.
+  return reduceGladiatroolOpen(
+    reduceGladiatrool(reduceBase(state, packet, now), state, packet, now),
+    packet,
+    now,
+  );
 }
 
 function reduceBase(
