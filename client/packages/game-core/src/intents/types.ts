@@ -763,6 +763,11 @@ export interface UseItemIntent {
   cell?: number;
   quantity: number;
 }
+/** Sprint 29 (T7): usa un signo de compañero de Frigost (`useItem`, `OU<guid>|||1`). */
+export interface ToggleCompanionIntent {
+  type: "toggleCompanion";
+  guid: number;
+}
 export type ItemIntent =
   | EquipItemIntent
   | UnequipItemIntent
@@ -955,6 +960,8 @@ export type Intent =
   | ExchangeIntent
   | DialogIntent
   | ItemIntent
+  // Sprint 29 (T7)
+  | ToggleCompanionIntent
   | CraftIntent
   | HouseIntent;
 

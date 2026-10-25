@@ -23,6 +23,12 @@ export {
   itemRarity,
   lineText,
 } from "./Chat";
+// Sprint 29 (T7)
+export type {
+  CompanionBadgeProps,
+  CompanionBadgeSign,
+} from "./CompanionBadge";
+export { CompanionBadge } from "./CompanionBadge";
 export type { HeartGaugeProps } from "./HeartGauge";
 export { HeartGauge } from "./HeartGauge";
 export type { MapInfoProps } from "./MapInfo";

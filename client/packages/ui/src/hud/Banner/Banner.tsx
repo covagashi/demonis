@@ -5,6 +5,7 @@ import { gaugeRatio } from "../../components/Gauge";
 import { Tooltip } from "../../components/Tooltip";
 import { formatNumber, toRoman } from "../../format";
 import { t } from "../../i18n";
+import { CompanionBadge, type CompanionBadgeProps } from "../CompanionBadge";
 import { HeartGauge } from "../HeartGauge";
 import { HudTip } from "../HudTip";
 import { MenuButtons, type MenuButtonsProps } from "../MenuButtons";
@@ -46,6 +47,8 @@ export interface BannerProps {
   /** Sprint 27 (T8): menú «+» a la derecha de los botones de menú; se oculta en pelea. */
   plusMenu?: Omit<PlusMenuProps, "fighting">;
   quickBar: Omit<QuickBarProps, "sessionId">;
+  /** Sprint 29 (T7): insignia del compañero de Frigost junto al nombre; sin signos no se pinta. */
+  companion?: CompanionBadgeProps;
 }
 
 /** Barra de ficha: etiqueta, barra opcional y cifra, cada fila con su tooltip. */
@@ -120,6 +123,7 @@ export function Banner({
   menu,
   plusMenu,
   quickBar,
+  companion,
 }: BannerProps): ReactElement {
   const percent = xp === null ? 0 : Math.round(xp.progress * 100);
   const prestigeXp = xp?.mode === "prestige" && xp.rank != null;
@@ -267,6 +271,11 @@ export function Banner({
             figure={formatNumber(sheet.kamas)}
             gold
           />
+        </div>
+      )}
+      {companion !== undefined && companion.signs.length > 0 && (
+        <div className={styles.companionSlot}>
+          <CompanionBadge {...companion} />
         </div>
       )}
       <MenuButtons

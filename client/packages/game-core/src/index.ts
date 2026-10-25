@@ -169,6 +169,20 @@ export {
   type FmStep,
   nextFmStep,
 } from "./fm/series";
+// Sprint 29 (T7): compañeros de Frigost.
+export {
+  COMPANION_MAX_LEVEL,
+  COMPANION_MIN_LEVEL,
+  COMPANION_SIGNS,
+  type CompanionSign,
+  companionSignOf,
+  companionSigns,
+  companionSpellIconPath,
+  isCompanionSpell,
+  type OwnedCompanionSign,
+  selectActiveCompanion,
+  toggleCompanionIntent,
+} from "./frigost/companions";
 export {
   can,
   GUILD_LEADER_RIGHTS,
@@ -615,6 +629,7 @@ export type {
   QuestsRefreshIntent,
   RunCommandIntent,
   SearchSpotIntent,
+  ToggleCompanionIntent,
 } from "./intents/types";
 export {
   type ObjectMenu,
