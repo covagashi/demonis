@@ -11,12 +11,13 @@
  * `mc/Container.as:68-100` (máscara), `mc/InteractiveObject.as:18-31` (hover).
  */
 
-import type {
-  SpriteLibrary,
-  SpriteMeta,
-  TileInfo,
-  TileLayer,
-  TileLibrary,
+import {
+  MODERN_SUN_OBJECT,
+  type SpriteLibrary,
+  type SpriteMeta,
+  type TileInfo,
+  type TileLayer,
+  type TileLibrary,
 } from "@dc/assets-runtime";
 import type { WorldMapModel } from "@dc/game-core";
 import { cellPolygon, cellToScreen } from "@dc/game-core/rules";
@@ -41,9 +42,12 @@ import {
   MASKED_LAYERS,
   object2ZIndex,
   TILE_FPS,
+  Z_MODERN_FOREGROUND,
+  Z_MODERN_SUN,
 } from "../layers";
 import { PartsClip } from "../sprite/PartsClip";
 import type { WorldLayerName, WorldLayers } from "../types";
+import { defaultMaskBounds, type MaskBounds, modernMaskBounds } from "./modern";
 import {
   effectiveInteractive,
   groundFrame,
@@ -70,6 +74,21 @@ export interface MapRendererOptions {
    * `preloadMap` con la misma biblioteca ya subió sus páginas). Sin ella, horneados.
    */
   sprites?: SpriteLibrary;
+  /**
+   * Sprint 29 (T13, README §18): mapa moderno de Demonis. La `TileLibrary` del constructor es ya
+   * la del mapa; esto añade su primer plano y los soles (de `sunTiles`, la biblioteca global).
+   */
+  modern?: ModernSceneDecor;
+}
+
+/** Primer plano y soles de un mapa moderno (README §18). */
+export interface ModernSceneDecor {
+  /** Objeto de la biblioteca del mapa con el primer plano, o `null`. */
+  foregroundObject: number | null;
+  /** Celdas con sol, en el orden del loader (`zIndex = Z_MODERN_SUN + i`). */
+  suns: readonly number[];
+  /** Biblioteca global: el sol es su objeto `MODERN_SUN_OBJECT` (1030). */
+  sunTiles: TileLibrary;
 }
 
 /** Animación única de un objeto compuesto (`tiles/composed/<id>/`, sprint 13 T9). */
@@ -212,6 +231,8 @@ export class MapRenderer {
   private readonly containers: Record<WorldLayerName, Container>;
   private readonly maskShape: Graphics;
   private readonly masked: Container;
+  /** Rectángulo de la máscara en el espacio del mapa (picking y cámara). */
+  readonly mask: MaskBounds;
   private readonly tiles: TileLibrary;
   private readonly options: MapRendererOptions;
   private readonly objects = new Map<number, Object2Entry>();
@@ -247,14 +268,21 @@ export class MapRenderer {
     for (const name of MASKED_LAYERS) this.masked.addChild(containers[name]);
     this.root.addChild(this.maskShape, this.masked, containers.overlay);
 
-    const maskW = (map.width - 1) * 53;
-    const maskH = (map.height - 1) * 27;
-    this.maskShape.rect(0, 0, maskW, maskH).fill(0xffffff);
+    // Sprint 29 (T13): en un mapa moderno la máscara es el rectángulo `bounds` del loader.
+    this.mask =
+      options.modern !== undefined
+        ? modernMaskBounds(map)
+        : defaultMaskBounds(map);
+    const m = this.mask;
+    this.maskShape
+      .rect(m.left, m.top, m.right - m.left, m.bottom - m.top)
+      .fill(0xffffff);
     this.masked.mask = this.maskShape;
     this.root.eventMode = "none";
 
     this.buildBackground();
     this.buildCells();
+    if (options.modern !== undefined) this.buildModern(options.modern);
     this.buildGrid();
     containers.grid.visible = options.showGrid;
   }
@@ -621,6 +649,44 @@ export class MapRenderer {
       interactive,
       gdfFrame,
     };
+  }
+
+  /**
+   * Soles y primer plano de un mapa moderno (README §18; `loader.swf`, `build` sustituido,
+   * offsets `0x05a0` a `0x0877`): un `attachMovie("1030")` por celda de `suns` en la posición de la
+   * celda, a profundidad `100000 + i`, y `foreground.swf` en `(0, 0)` a `1000000`, los dos en
+   * `Object2` (encima de objetos y actores, dentro de la máscara). Sin clic ni hover.
+   */
+  private buildModern(decor: ModernSceneDecor): void {
+    const { object2 } = this.containers;
+    const { width, cells } = this.map;
+    decor.suns.forEach((cellId, i) => {
+      const cell = cells[cellId];
+      if (cell === undefined) return;
+      const tex = decor.sunTiles.texture("object", MODERN_SUN_OBJECT, 1);
+      if (tex === undefined) return;
+      const sprite = new Sprite({ label: `modernSun:${cellId}` });
+      setSpriteTexture(sprite, tex);
+      const pos = cellToScreen(cellId, width, cell.groundLevel);
+      sprite.position.set(pos.x, pos.y);
+      sprite.zIndex = Z_MODERN_SUN + i;
+      object2.addChild(sprite);
+    });
+    if (decor.foregroundObject !== null) {
+      const tex = this.tiles.texture("object", decor.foregroundObject, 1);
+      if (tex !== undefined) {
+        const sprite = new Sprite({ label: "modernForeground" });
+        setSpriteTexture(sprite, tex);
+        sprite.position.set(0, 0);
+        sprite.zIndex = Z_MODERN_FOREGROUND;
+        object2.addChild(sprite);
+      }
+    }
+  }
+
+  /** Celdas con sol del mapa moderno (vacío si no lo es); las usa la barra de borde (T8). */
+  modernSuns(): readonly number[] {
+    return this.options.modern?.suns ?? [];
   }
 
   /** Contorno de cada celda activa (`cellPolygon`), blanco al 30 %. */

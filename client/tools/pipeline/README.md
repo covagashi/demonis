@@ -95,3 +95,55 @@ y comprueba `test/rc/demonis-modern-spells.rc.test.ts`.
 Los textos de efecto se rellenan con las reglas de `ank/utils/PatternDecoder.as` y los parámetros de
 `dofus.datacenter.Effect` (`p4` = posición 7 del efecto). Nombres, descripciones y efectos propios
 de Demonis están en francés en el loader; los efectos estándar salen del lang en español.
+
+## Decorados de los mapas modernos (sprint 29, T13)
+
+Etapa `demonis-modern-terrain` (`src/shapes/demonis-modern-terrain.ts`, worker
+`demonis-modern-terrain-worker.ts`). No depende del censo. Necesita PHP con arakne (`vendor`) y
+lee `RC/loader.swf` y `RC/clips/gfx/modern-packs/` (solo lectura).
+
+```
+pnpm pipeline demonis-modern-terrain [--only 20605,20620 | --only '206*'] [--limit N] [--jobs N]
+```
+
+### Bancos `.dmp` (`src/shapes/dmp.ts`)
+
+Los sirve al Flash `resources/app/modern-resource-store.cjs` (proceso principal de Electron) bajo
+`clips/gfx/modern-native/<id>/...`. Sin cifrado:
+
+| Parte | Formato |
+|---|---|
+| `INDEX.json` | `{ format: "demonis-modern-resource-banks-1", maps: { "<id>": { sha256, bytes, files } } }` (1.685 bancos, 6,8 GB) |
+| Cabecera | `"DMR1"`, longitud `n` (u32 LE, de 2 a 8 MiB), JSON `{ format: 1, map, files: [[nombre, desplazamiento, empaquetado, bytes, comprimido, sha256]] }` |
+| Datos | desde `8 + n`; `comprimido = 1` es deflate sin cabecera (`inflateRaw`); tamaño y sha256 por recurso |
+| Nombres | `g/<n>.swf`, `o/<n>.swf`, `ground.swf`, `objects.swf`, `foreground.swf` |
+
+### Qué mapas (`src/shapes/modern-loader.ts`)
+
+Los 152 de `_global.DemonisModernTerrain.maps` del loader (datos en línea recta, evaluados con un
+intérprete mínimo): `graphics`, `floors` y `suns`, con los soles sustituidos por el bloque de
+`DemonisModernContext1887` y, si lo trae, por `DemonisFrigostRecette131026`. Los otros 1.533 bancos
+no los usa el Flash. De cada mapa se rasterizan solo los SWF que nombra `graphics` y su
+`foreground.swf`.
+
+### Salida
+
+- `assets-out/demonis/modern-terrain/index.json`: `{ schema: 1, maps: { "<id>": { foreground, ground, object } } }`,
+  rehecho con todo lo publicado (también lo de ejecuciones anteriores con `--only`).
+- `assets-out/demonis/modern-terrain/<id>/tiles/tiles.json` y `tiles/atlas/{ground,object}-<n>.{json,webp}`:
+  mismo formato que `tiles/` (`static`, un frame, páginas de 2.048 llenadas de una en una; el
+  objeto `0` es el primer plano) y `backgrounds/index.json` vacío.
+- `assets-out/demonis/modern-terrain/<id>/map.json`: `{ schema, mapId, graphics, floors, suns, foreground, missing }`.
+- `_build/demonis-modern-terrain-summary.txt` y `<caché>/demonis-modern-terrain/sources.json`
+  (`loader.swf` por sha1 y cada banco por el sha256 de `INDEX.json`).
+
+Raster: frame 1 de la línea de tiempo raíz de cada SWF con arakne (`exportTimeline`), el mismo
+camino que las formas estáticas del sprint 07 (`fixHairlines`, `padToGrid`, resvg a escala 2,
+recorte). La caché es por sha256 del SWF (`<caché>/demonis-modern-terrain/<etiqueta>/`): un SWF
+compartido entre mapas se rasteriza una vez. El worker saca del banco cada tanda de SWF a
+`<caché>/demonis-modern-terrain/tmp/` y la borra al terminar (los 9.181 SWF distintos pesan unos
+4 GB). La caché no cabe en un `/tmp` en RAM: en la Ally se usó `/var/tmp/s29_t13-cache`.
+
+Pasada completa (152 mapas): `UV_THREADPOOL_SIZE=16 pnpm pipeline demonis-modern-terrain --jobs 12`.
+Sin `UV_THREADPOOL_SIZE` sharp codifica como mucho 4 páginas WebP a la vez y la pasada tarda más de
+una hora; los mapas se construyen de 6 en 6 (`MAP_LANES`).

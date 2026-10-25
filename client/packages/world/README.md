@@ -912,3 +912,48 @@ Barras de borde (`YEM`) y logo de archimonstruo (`YAM`). Contrato en `docs/CONTR
   del mapa nuevo llegan con su `YEM` y su `YAM`); `fight.model` al entrar en pelea los vacía y, mientras
   dura, todo queda oculto y sin clic. Un `YEM` tardío de otro mapa lo descarta el reducer (T3) y no
   produce diff.
+
+## 18. Mapas modernos de Demonis (sprint 29, T13)
+
+El loader del pack 1.8.102 sustituye `MapHandler.prototype.build` (`_global.DemonisModernTerrain`,
+offset `0x31ad33` de `loader.swf`) y dibuja 152 mapas (Frigost: 20600 a 20698, 31368 a 31432,
+32000 a 32011) con suelos, objetos y primer plano propios de cada mapa, servidos desde los bancos
+`clips/gfx/modern-packs/<id>.dmp`. La etapa `demonis-modern-terrain` los publica como una
+biblioteca por mapa (`assets-out/demonis/modern-terrain/<id>/`, formato de `tiles/`) y
+`createModernDecorSource` (`@dc/assets-runtime`) los sirve. Contrato en `docs/CONTRACTS.md` C7,
+«Ampliaciones (sprint 29, T13)».
+
+| Pieza | Fichero |
+|---|---|
+| `admitModernDecor`, `modernDecorGroundLevel` | `packages/game-core/src/rules/modernDecor.ts` |
+| `createModernDecorSource`, `ModernDecor`, `MODERN_FOREGROUND_OBJECT`, `MODERN_SUN_OBJECT` | `packages/assets-runtime/src/modernDecor.ts` |
+| `withModernDecor`, `modernMaskBounds`, `preloadModernDecor` | `src/map/modern.ts` |
+| Soles y primer plano (`buildModern`), máscara | `src/map/MapRenderer.ts` |
+| Encuadre (`boundsFrame`, `Camera.setMaskBounds`) | `src/camera.ts` |
+
+- **Admisión** (`DemonisModernTerrain.admit`, `0x31a8ff`): el mapa está en el índice, mide 15x21,
+  tiene 595 celdas y en cada una `layerGroundNum == graphics[i][0]`, `layerObject1Num == 0` y
+  `layerObject2Num == graphics[i][1]` (`graphics` está en `map.json`). Si no, o si
+  `WorldViewOptions.modernDecor` falta, el mapa va con la biblioteca global como siempre. No es la
+  condición del servidor (`rules/modernTerrain.ts`, 1.685 mapas): el loader solo trae 152.
+- **Piezas:** suelos y objetos salen de `ModernDecor.tiles` con las reglas de §5 (los SWF del banco
+  son de un frame; todo es `static`). El mapa se dibuja sin fondo (`backgroundNum = 0`) y con
+  `groundLevel = 7 + floor * 27 / 860` en las celdas de `floors` (`withModernDecor`, que también
+  usan actores, picking y superposiciones).
+- **Soles** (`0x05a0`): el objeto 1030 de la biblioteca global en cada celda de `suns`, en
+  `object2` con `zIndex = Z_MODERN_SUN + i` (100000 + i), encima de objetos y actores. `suns` es el
+  de `DemonisFrigostRecette` si lo trae; si no, el del bloque de contexto (`DemonisModernContext1887`).
+- **Primer plano** (`0x069b`, `0x085b`): el objeto `0` de la biblioteca del mapa en `(0, 0)` de
+  `object2` con `zIndex = Z_MODERN_FOREGROUND` (1000000). El Flash lo oculta en modo táctico, que
+  este cliente aún no tiene.
+- **Máscara y encuadre** (`DemonisModernRecette`, bloque 3617): la máscara es `bounds(map)` (de
+  `(-26.5, -80)`-`(768.5, 553.5)` ampliado con cada celda activa a `x ± 26.5`, `y - 80`, `y + 13.5`)
+  y la cámara la encuadra con `zoom = min(432 / alto, 742 / ancho, 1)`, centrada (`boundsFrame`). En
+  un 15x21 llano: 795 x 633,5 a zoom 0,682.
+- **Barras de borde (T8):** las franjas siguen; los soles del mapa son los de `suns` (reciben el clic
+  de su borde) y la vista no dibuja ninguno propio, porque el Flash quita esa capa en estos mapas
+  (`DemonisModernRecette.markersWrapper`).
+- **Memoria:** cada mapa tiene su `TileLibrary` sin caché propia (`cacheBudgetBytes: 0`): sus
+  páginas se descargan al soltar la escena. 20605 sube 17 páginas (unos 208 MB RGBA).
+- **Fuera:** el decorado de los márgenes con los mapas vecinos (`clips/gfx/modern-context/`,
+  `DemonisModernContext`) está en `docs/backlog.md`.

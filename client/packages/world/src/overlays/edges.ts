@@ -125,6 +125,12 @@ export class EdgeOverlay {
     layer: Container,
     private readonly map: WorldMapModel,
     private readonly color: number = EDGE_DEFAULT_COLOR,
+    /**
+     * Sprint 29 (T13): celdas donde el mapa ya pinta un sol. Por defecto, las trigger
+     * (`isTrigger`); en un mapa moderno, las de `suns` del loader (README §18), y entonces la
+     * vista no dibuja ningún sol propio (el Flash quita esa capa en esos mapas).
+     */
+    private readonly mapSuns?: ReadonlySet<number>,
   ) {
     this.root.eventMode = "none";
     // Al fondo de `overlay`: por debajo de nombres, burbujas y números.
@@ -158,7 +164,11 @@ export class EdgeOverlay {
       // central del borde (un `YEM` de Frigost trae hasta 17 celdas por borde).
       for (const cell of cells) {
         const c = sunCenter(this.map, cell);
-        if (c === null || this.map.cells[cell]?.isTrigger !== true) continue;
+        const painted =
+          this.mapSuns !== undefined
+            ? this.mapSuns.has(cell)
+            : this.map.cells[cell]?.isTrigger === true;
+        if (c === null || !painted) continue;
         entry.native.push({ cell, x: c.x, y: c.y });
       }
       const sorted = [...cells]
@@ -166,7 +176,14 @@ export class EdgeOverlay {
         .sort((a, b) => a - b);
       const cell = sorted[Math.floor((sorted.length - 1) / 2)];
       const c = cell === undefined ? null : sunCenter(this.map, cell);
-      if (entry.native.length === 0 && cell !== undefined && c !== null) {
+      // En un mapa moderno el Flash quita la capa de soles de borde de Demonis
+      // (`DemonisModernRecette.markersWrapper`, bloque 3617 del loader): solo quedan los del mapa.
+      if (
+        this.mapSuns === undefined &&
+        entry.native.length === 0 &&
+        cell !== undefined &&
+        c !== null
+      ) {
         const node = new Graphics({ label: `edgeSun:${dir}:${cell}` });
         drawSun(node);
         node.position.set(c.x, c.y);

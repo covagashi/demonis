@@ -67,6 +67,30 @@ export function clientFrame(width: number, height: number): ClientFrame {
   };
 }
 
+/** Rectángulo de una máscara en el espacio del mapa. */
+export interface FrameBounds {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+/**
+ * Encuadre de un mapa moderno de Demonis (sprint 29, T13; `DemonisModernRecette`, bloque 3617 del
+ * loader): `getZoomFactor = min(100 * screenHeight / alto, 100 * screenWidth / ancho, 100)` del
+ * rectángulo `bounds`, y `center` lo centra en el escenario.
+ */
+export function boundsFrame(b: FrameBounds): ClientFrame {
+  const w = b.right - b.left;
+  const h = b.bottom - b.top;
+  const zoom = Math.min(STAGE_H / h, STAGE_W / w, 1);
+  return {
+    offsetX: (STAGE_W - w * zoom) / 2 - b.left * zoom,
+    offsetY: (STAGE_H - h * zoom) / 2 - b.top * zoom,
+    zoom,
+  };
+}
+
 /** Escenario ajustado y centrado en un lienzo de `W x H` px CSS. */
 export function fitStage(viewW: number, viewH: number): StageFit {
   const scale = Math.min(viewW / STAGE_W, viewH / STAGE_H);
@@ -105,6 +129,8 @@ export class Camera {
     DEFAULT_MAP_WIDTH,
     DEFAULT_MAP_HEIGHT,
   );
+  /** Esquina superior izquierda de la máscara en el espacio del mapa (`(0, 0)` salvo T13). */
+  private maskOrigin: [number, number] = [0, 0];
 
   constructor(viewW: number, viewH: number) {
     this.viewW = viewW;
@@ -116,6 +142,18 @@ export class Camera {
   setMap(width: number, height: number): void {
     this.frame = clientFrame(width, height);
     this.mask = maskSize(width, height);
+    this.maskOrigin = [0, 0];
+    this.reset();
+  }
+
+  /**
+   * Mapa moderno de Demonis (sprint 29, T13): máscara y encuadre del rectángulo `bounds` del
+   * loader (`boundsFrame`). Vuelve a zoom 1 sin paneo.
+   */
+  setMaskBounds(b: FrameBounds): void {
+    this.frame = boundsFrame(b);
+    this.mask = [b.right - b.left, b.bottom - b.top];
+    this.maskOrigin = [b.left, b.top];
     this.reset();
   }
 
@@ -183,7 +221,7 @@ export class Camera {
 
   /** Rectángulo de la máscara del mapa en px CSS del lienzo. */
   maskRect(): Rect {
-    const tl = this.mapToScreen(0, 0);
+    const tl = this.mapToScreen(this.maskOrigin[0], this.maskOrigin[1]);
     const k = this.mapScale;
     return {
       x: tl.x,
@@ -242,14 +280,14 @@ export class Camera {
       this.viewW,
       this.mask[0] * k,
       this.fit.originX,
-      this.frame.offsetX,
+      this.frame.offsetX + this.maskOrigin[0] * this.frame.zoom,
       this.panX,
     );
     this.panY = axis(
       this.viewH,
       this.mask[1] * k,
       this.fit.originY,
-      this.frame.offsetY,
+      this.frame.offsetY + this.maskOrigin[1] * this.frame.zoom,
       this.panY,
     );
   }

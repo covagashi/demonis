@@ -1,8 +1,10 @@
 import {
+  createModernDecorSource,
   createSpellFxLibrary,
   createSpriteLibrary,
   createTileLibrary,
   creatureFor,
+  type ModernDecorSource,
   type SpriteLibrary,
   type TileLibrary,
 } from "@dc/assets-runtime";
@@ -87,6 +89,11 @@ export interface WorldHostProps {
   /** Biblioteca de sprites (una por ventana, sprint 13); `null` = sin actores. */
   createSprites?: ((baseUrl: string) => SpriteLibrary) | null;
   /**
+   * Sprint 29 (T13): decorado propio de los mapas modernos de Demonis
+   * (`demonis/modern-terrain/`); `null` = todos con la biblioteca global (tests).
+   */
+  createModernDecor?: ((baseUrl: string) => ModernDecorSource) | null;
+  /**
    * Modo de pruebas (`NODE_ENV=test`, sprint 18): instala `window.__dcTest` sobre la vista y la
    * entrada de pelea (`testHooks.ts`).
    */
@@ -157,6 +164,7 @@ export function WorldHost({
   createView = createWorldView,
   createLibrary = createTileLibrary,
   createSprites = createSpriteLibrary,
+  createModernDecor = createModernDecorSource,
   lang = EMPTY_LANG,
   testHooks = false,
   heroTeam,
@@ -222,6 +230,7 @@ export function WorldHost({
       // Calienta `tiles.json` y los atlas antes de que llegue el primer mapa.
       void library.ready().catch(() => {});
       const sprites = createSprites?.(assetsBaseUrl);
+      const modernDecor = createModernDecor?.(assetsBaseUrl);
       const next = createView(
         {
           animate,
@@ -235,6 +244,7 @@ export function WorldHost({
           archimonsterUrl: `${assetsBaseUrl}demonis/archimonstre.webp`,
           ...(now === undefined ? {} : { now }),
           ...(sprites === undefined ? {} : { sprites }),
+          ...(modernDecor === undefined ? {} : { modernDecor }),
         },
         {
           onSceneBuilt: setStats,
@@ -251,7 +261,15 @@ export function WorldHost({
       shown.current = null;
       setView(null);
     };
-  }, [assetsBaseUrl, createView, createLibrary, createSprites, animate, now]);
+  }, [
+    assetsBaseUrl,
+    createView,
+    createLibrary,
+    createSprites,
+    createModernDecor,
+    animate,
+    now,
+  ]);
 
   // Destino de `focusWorld()` tras un cambio de héroe (sprint 19, T6 y T7).
   useEffect(() => registerWorldContainer(canvasRef.current), []);
