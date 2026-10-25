@@ -6,8 +6,15 @@
 import { describe, expect, it } from "vitest";
 
 import { OutboundGate } from "../../src/session/outboundGate";
-import { idleView, OFFER_ID, STALE_CS, shopView, ygs } from "../gladia/lines";
-import { enterWorld, type World } from "../movement/harness";
+import {
+  idleView,
+  OFFER_ID,
+  STALE_CS,
+  shopView,
+  UNCERTAIN_CS,
+  ygs,
+} from "../gladia/lines";
+import { enterWorld, gaMove, OWN_ID, type World } from "../movement/harness";
 
 const REQUEST_ID = "gtest0000000001a";
 
@@ -217,5 +224,85 @@ describe("session outbound gate", () => {
     w.session.do({ type: "gladiaAction", action: "reroll" });
     const line = w.sent()[0] ?? "";
     expect(line).toMatch(/^YGA\|reroll\|g[a-z0-9]{16}\|5\|\|0$/);
+  });
+});
+
+describe("session outbound gate (revisión T6)", () => {
+  it("holds the GKK of a running move while the gate is closed", () => {
+    // Con una confirmación pendiente real el servidor contesta `BN` al `GKK` y no lo procesa
+    // (`GameClient.java:190-194`): el personaje se quedaría en la celda de origen en el
+    // servidor. El acuse se retiene y sale al abrir la puerta.
+    const w = gladiaWorld();
+    w.emit(gaMove(9, OWN_ID, 28, "cbwdbK"));
+    buy(w);
+    w.clock.advance(559);
+    expect(w.sent()).toEqual([]);
+    w.emit(ygs(shopView(6)));
+    expect(w.sent()).toEqual(["GKK9"]);
+    w.emit("BN");
+    expect(w.session.getState().pending.awaitingBn).toBe(0);
+    expect(w.session.getState().demonis.gladiatrool.awaiting).toBeNull();
+  });
+
+  it("uncertain SQL cs keeps the gate closed and asks view", () => {
+    // `GladiaStore.Uncertain` deja la transacción pendiente en el servidor y llega como
+    // `cs` «Gladiatrool : Resultado SQL incierto…» (`GladiaRuntime.java:191`).
+    const w = gladiaWorld();
+    buy(w);
+    w.emit(UNCERTAIN_CS);
+    const g = w.session.getState().demonis.gladiatrool;
+    expect(g.awaiting).not.toBeNull();
+    expect(g.lastCs).toMatch(/^Gladiatrool : Resultado SQL incierto/);
+    expect(w.sent()).toEqual(["YGA|view"]);
+    expect(w.session.do({ type: "moveTo", cell: 100 }).ok).toBe(false);
+    // La vista que no logra confirmar contesta con otro `cs`: la puerta sigue cerrada.
+    w.emit(
+      "cs<font color='#B9121B'>Gladiatrool : Communications link failure</font>",
+    );
+    expect(w.session.getState().demonis.gladiatrool.awaiting).not.toBeNull();
+    w.emit(ygs(shopView(6)));
+    expect(w.session.getState().demonis.gladiatrool.awaiting).toBeNull();
+    expect(w.session.do({ type: "moveTo", cell: 100 })).toEqual({ ok: true });
+  });
+
+  it("uncertain SQL cs without a client transaction closes the gate", () => {
+    // Compras de Gladiatroc por diálogo: el cliente no abrió espera, pero el servidor sí.
+    const w = enterWorld({ gladiaRequestId: () => REQUEST_ID });
+    w.emit(ygs(idleView()));
+    w.fake.sent.length = 0;
+    w.emit(UNCERTAIN_CS);
+    expect(w.session.getState().demonis.gladiatrool.awaiting).not.toBeNull();
+    expect(w.sent()).toEqual(["YGA|view"]);
+    expect(w.session.do({ type: "moveTo", cell: 100 }).ok).toBe(false);
+  });
+
+  it("BN after leaving the run is not unexpected", () => {
+    const w = enterWorld({ gladiaRequestId: () => REQUEST_ID });
+    const view = shopView(4) as { run: Record<string, unknown> };
+    view.run = { ...view.run, phase: "ABANDONED" };
+    w.emit(ygs(view));
+    w.fake.sent.length = 0;
+    w.emit("BN");
+    expect(w.session.getState().demonis.gladiatrool.awaiting).toBeNull();
+    expect(w.sent()).toEqual([]);
+  });
+
+  it("BN answering a chat command is not unexpected", () => {
+    // `BM*|.cmd|` contesta `BN` (`BasicsPackets.kt:116-118`).
+    const w = gladiaWorld();
+    w.emit("cC+*");
+    expect(w.session.do({ type: "runCommand", text: ".navinfo" }).ok).toBe(
+      true,
+    );
+    expect(w.sent()).toHaveLength(1);
+    w.clock.advance(50);
+    w.emit("BN");
+    expect(w.session.getState().demonis.gladiatrool.awaiting).toBeNull();
+    // Mucho después, un `BN` sin explicación sí delata una transacción pendiente.
+    w.clock.advance(5000);
+    w.emit("BN");
+    expect(w.session.getState().demonis.gladiatrool.awaiting?.action).toBe(
+      "unexpectedBn",
+    );
   });
 });

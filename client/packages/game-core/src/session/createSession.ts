@@ -126,6 +126,24 @@ export function createSession(opts: CreateSessionOptions): Session {
   let gladiaTimer: TimerHandle | null = null;
   let gladiaKey: string | null = null;
   let gladiaRetries = 0;
+  // Revisión T6: envíos automáticos (acuses `GKK`, `Gt`/`GC1` del planificador, cola de comandos y
+  // envíos separados) que vencen con la puerta cerrada. Con una confirmación pendiente real el
+  // servidor los contestaría con `BN` sin procesarlos (`GameClient.java:190-194`) y el `GA` se
+  // quedaría abierto en el servidor; se retienen y salen en orden al abrir la puerta.
+  const held: string[] = [];
+
+  /** Envío de los temporizadores de la sesión: retenido mientras la puerta no lo deje pasar. */
+  function sendAuto(line: string): void {
+    if (gate.allows(line)) transport.send(id, line);
+    else held.push(line);
+  }
+
+  function flushHeld(): void {
+    while (held.length > 0 && !gate.isClosed && !disposed) {
+      const line = held.shift();
+      if (line !== undefined) transport.send(id, line);
+    }
+  }
 
   // Credenciales: memoria privada, nunca en el estado.
   let credentials: { account: string; password: string } | null = null;
@@ -171,14 +189,14 @@ export function createSession(opts: CreateSessionOptions): Session {
   // depender de ningún renderer ni de que la sesión sea la activa.
   const scheduler = createMoveScheduler({
     clock,
-    send: (line) => transport.send(id, line),
+    send: sendAuto,
     apply: applyLocal,
   });
 
   // Cola de comandos de chat (sprint 27, T2): comparte `chat.lastSendAt["*"]` con `say`.
   const commands = new CommandQueue({
     clock,
-    send: (line) => transport.send(id, line),
+    send: sendAuto,
     lastSentAt: () => state.chat.lastSendAt["*"],
     markSent: (at) => {
       state = {
@@ -206,7 +224,7 @@ export function createSession(opts: CreateSessionOptions): Session {
   // Envíos con separación mínima (sprint 28 T2): `YPR|OPEN` y `YPR|STATE` a 350 ms entre sí.
   const spaced = new SpacedSender({
     clock,
-    send: (line) => transport.send(id, line),
+    send: sendAuto,
   });
 
   function clearGladiaTimer(): void {
@@ -230,6 +248,9 @@ export function createSession(opts: CreateSessionOptions): Session {
       gate.open();
       clearGladiaTimer();
       gladiaKey = null;
+      // Fuera del mundo (baja, cierre) lo retenido ya no tiene enlace al que ir.
+      if (state.phase === "world") flushHeld();
+      else held.length = 0;
       return;
     }
     gate.close("gladiatroolPending", allowGladiaView);
@@ -358,6 +379,7 @@ export function createSession(opts: CreateSessionOptions): Session {
     );
     if (state.phase === "closed" || state.phase === "idle") {
       credentials = null;
+      held.length = 0;
       state = resetGladiatrool(state);
       syncGladia();
     }
@@ -481,6 +503,7 @@ export function createSession(opts: CreateSessionOptions): Session {
     state = outcome.state;
     if (intent.type === "disconnect") {
       credentials = null;
+      held.length = 0;
       state = resetGladiatrool(state);
     }
     syncGladia();
@@ -551,6 +574,7 @@ export function createSession(opts: CreateSessionOptions): Session {
       disposed = true;
       scheduler.dispose();
       clearGladiaTimer();
+      held.length = 0;
       commands.dispose();
       spaced.dispose();
       offLine();

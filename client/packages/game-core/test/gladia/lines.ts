@@ -80,3 +80,7 @@ export const ygs = (view: Record<string, unknown>): string =>
 
 export const STALE_CS =
   "cs<font color='#B9121B'>Gladiatrool : Vista obsoleta : actualiza antes de reintentar</font>";
+
+/** `GladiaStore.Uncertain` (`GladiaStore.kt:38`) tal como lo manda `GladiaProtocol.receive`. */
+export const UNCERTAIN_CS =
+  "cs<font color='#B9121B'>Gladiatrool : Resultado SQL incierto : reconciliar el recibo antes de cualquier nueva operación</font>";

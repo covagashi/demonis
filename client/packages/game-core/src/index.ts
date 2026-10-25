@@ -1081,8 +1081,10 @@ export {
   type GladiatroolAwaiting,
   type GladiatroolState,
   gladiatroolErrorText,
+  isServerPendingAwaiting,
   isUnexpectedBn,
   reduceGladiatrool,
+  SERVER_PENDING_REQUEST_ID,
   stripHtml,
   UNEXPECTED_BN_REQUEST_ID,
 } from "./state/gladiatrool";
