@@ -20,6 +20,7 @@ import type { Clock, TimerHandle } from "../clock";
 import { selectIsMyTurn } from "../selectors/fight";
 import { FIGHT_CAST_CLOSE_MS } from "../state/fight";
 import { type HdvReadClass, hdvRequestLine } from "../state/hdv";
+import { AUTOPILOT_IDLE_MS } from "../state/navigation";
 import type { SessionState } from "../state/types";
 import { ZAAP_SILENCE_TIMEOUT_MS } from "../state/zaap";
 import type { LocalEvent } from "./local";
@@ -49,6 +50,7 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
   let transmit: { at: number; handle: TimerHandle } | null = null;
   let cast: { openedAt: number; handle: TimerHandle } | null = null;
   let zaapWait: { at: number; handle: TimerHandle } | null = null;
+  let autopilotWait: { since: number; handle: TimerHandle } | null = null;
   const hdvRetries = new Map<string, TimerHandle>();
   let disposed = false;
 
@@ -82,6 +84,31 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
             if (!disposed) opts.apply({ type: "zaap.timeout", at });
           },
           at + ZAAP_SILENCE_TIMEOUT_MS - clock.now(),
+        ),
+      };
+    }
+  }
+
+  function clearAutopilotWait(): void {
+    if (autopilotWait !== null) clock.clearTimeout(autopilotWait.handle);
+    autopilotWait = null;
+  }
+
+  /** Sprint 29: el Autopilot activo se da por parado tras 15 s sin `GA` propio (`since`). */
+  function syncAutopilot(state: SessionState): void {
+    const { active, since } = state.demonis.autopilot;
+    if (!active) {
+      clearAutopilotWait();
+    } else if (autopilotWait?.since !== since) {
+      clearAutopilotWait();
+      autopilotWait = {
+        since,
+        handle: clock.setTimeout(
+          () => {
+            autopilotWait = null;
+            if (!disposed) opts.apply({ type: "autopilot.idle", since });
+          },
+          since + AUTOPILOT_IDLE_MS - clock.now(),
         ),
       };
     }
@@ -136,6 +163,7 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
   function clearAll(): void {
     clearHdv();
     clearZaapWait();
+    clearAutopilotWait();
     for (const handle of acks.values()) clock.clearTimeout(handle);
     acks.clear();
     clearTransmit();
@@ -230,6 +258,7 @@ export function createMoveScheduler(opts: MoveSchedulerOptions): MoveScheduler {
       syncFight(state);
       syncZaap(state);
       syncHdv(state);
+      syncAutopilot(state);
     },
     dispose() {
       disposed = true;

@@ -20,6 +20,7 @@ import {
 } from "../rules";
 import type { Effect } from "../session/autoReplies";
 import { noteSkillSent } from "../state/house";
+import { stopAutopilot } from "../state/navigation";
 import { selectCanMoveAllDirections, selectMapGrid } from "../state/selectors";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
@@ -66,6 +67,8 @@ export function moveToIntent(
   }
   // 2. Cancela el Autopilot.
   effects.push({ type: "send", line: out.demonis.cancelAutopilot() });
+  // Sprint 29: el `YAC` y el `GA001` propios paran el Autopilot (`GameClient.java:6495-6500`).
+  next = stopAutopilot(next);
   const stopped = (
     reason: "unwalkable" | "noPath" | "tooFast",
   ): IntentOutcome => ({

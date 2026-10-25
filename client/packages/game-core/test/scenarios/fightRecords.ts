@@ -222,7 +222,9 @@ export async function runFightScenario(
   const sentBy = (id: string): string[] =>
     replay.sent
       .filter((s) => s.sessionId === id)
-      .flatMap((s) => s.line.split("\n"));
+      .flatMap((s) => s.line.split("\n"))
+      // Sprint 29: el `YEQ` automático tras cada carga de mapa no está en las grabaciones.
+      .filter((line) => line !== "YEQ");
 
   for (let step = 0; step < MAX_STEPS; step++) {
     clock.advance(STEP_MS);

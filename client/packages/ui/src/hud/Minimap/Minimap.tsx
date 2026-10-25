@@ -11,6 +11,11 @@ export interface MinimapProps {
   /** Resultado de `selectMinimap`; `null` sin mapa conocido (rejilla vacía). */
   cells: readonly MinimapCell[] | null;
   className?: string;
+  /**
+   * Doble clic en una casilla del minimapa (sprint 29 T3): el host la cablea a `autopilotTo`
+   * (`YAP`). Solo reaccionan las casillas que existen y no son la actual.
+   */
+  onCellDoubleClick?: (x: number, y: number) => void;
 }
 
 const EMPTY_KEYS = Array.from(
@@ -34,6 +39,7 @@ export function Minimap({
   sessionId,
   cells,
   className,
+  onCellDoubleClick,
 }: MinimapProps): ReactElement {
   const current = cells?.find((c) => c.current);
   return (
@@ -56,6 +62,11 @@ export function Minimap({
                 data-marker={cell.marker}
                 aria-current={cell.current ? "location" : undefined}
                 title={describe(cell)}
+                {...(onCellDoubleClick !== undefined &&
+                cell.exists &&
+                !cell.current
+                  ? { onDoubleClick: () => onCellDoubleClick(cell.x, cell.y) }
+                  : {})}
               />
             ))}
       </div>

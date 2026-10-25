@@ -168,6 +168,13 @@ export type {
   GladiaView,
 } from "./packets/demonis/gladiatrool";
 export type {
+  ArchimonstersPacket,
+  EdgeDir,
+  EdgeExit,
+  EdgeExitsPacket,
+  NavigationPacket,
+} from "./packets/demonis/navigation";
+export type {
   PrestigeBonus,
   PrestigeCatalogPacket,
   PrestigePacket,

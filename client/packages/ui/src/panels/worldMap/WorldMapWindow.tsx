@@ -3,8 +3,9 @@
  * Presentacional: recibe la vista de `selectWorldMapView` y dibuja las casillas del continente en
  * un canvas 2D (`draw.ts`). Arrastrar mueve, la rueda y los botones hacen zoom entre 50 % y 250 %,
  * el doble clic pone una marca (`onMark`) y el panel lateral enseña dónde estás, lo que hay bajo el
- * ratón, las capas, «Buscar coordenadas» (solo mueve la vista; «Ir a» queda para el Autopilot) y «Centrar en mí». El doble clic no activa el
- * Autopilot (`YAP`): llega con el sprint 29 (`docs/backlog.md`).
+ * ratón, las capas, «Buscar coordenadas» (solo mueve la vista) y «Centrar en mí». Sprint 29 T3: el
+ * bloque «Ir a» (coordenadas y botón) llama a `onAutopilotTo` (`autopilotTo`, `YAP`), y el doble clic,
+ * además de la marca, ofrece ir a esa casilla con el Autopilot (decisión del usuario, 23-oct-2026).
  */
 
 import { type WorldMapView, worldMapCellAt } from "@dc/game-core";
@@ -42,10 +43,18 @@ export interface WorldMapWindowProps {
   view: WorldMapView;
   /** Doble clic en una casilla: la app la guarda como bandera del minimapa. */
   onMark?: (x: number, y: number) => void;
+  /**
+   * Autopilot a esas coordenadas (`autopilotTo`). Sin ella no hay bloque «Ir a» ni oferta tras el
+   * doble clic. Devuelve el resultado de la intención para enseñar el motivo del rechazo.
+   */
+  onAutopilotTo?: (x: number, y: number) => AutopilotResult;
   onClose: () => void;
 }
 
 const DEFAULT_ZOOM = 0.75;
+
+/** Resultado mínimo de `autopilotTo` que entiende la ventana (`reason`: `current`, `fight`...). */
+export type AutopilotResult = { ok: true } | { ok: false; reason: string };
 
 type Point = { x: number; y: number };
 
@@ -58,6 +67,7 @@ function parseCoord(text: string): number | null {
 export function WorldMapWindow({
   view,
   onMark,
+  onAutopilotTo,
   onClose,
 }: WorldMapWindowProps): ReactElement {
   const { model, me, quests } = view;
@@ -82,6 +92,11 @@ export function WorldMapWindow({
   const [goX, setGoX] = useState(String(home.x));
   const [goY, setGoY] = useState(String(home.y));
   const [pulse, setPulse] = useState(0);
+  const [apX, setApX] = useState(String(home.x));
+  const [apY, setApY] = useState(String(home.y));
+  /** Casilla del último doble clic, ofrecida para el Autopilot. */
+  const [offer, setOffer] = useState<Point | null>(null);
+  const [apError, setApError] = useState<string | null>(null);
 
   // Latido de la posición; con movimiento reducido se queda quieto.
   useEffect(() => {
@@ -190,6 +205,36 @@ export function WorldMapWindow({
     const cell = cellFromPoint(model, cameraRef.current, p.x, p.y);
     setPin(cell);
     onMark?.(cell.x, cell.y);
+    setOffer(cell);
+    setApX(String(cell.x));
+    setApY(String(cell.y));
+    setApError(null);
+  };
+
+  /** Lanza el Autopilot y enseña el motivo si la intención se rechaza. */
+  const autopilot = (x: number, y: number): void => {
+    if (onAutopilotTo === undefined) return;
+    const result = onAutopilotTo(x, y);
+    setApError(
+      result.ok
+        ? null
+        : t(
+            result.reason === "current"
+              ? "panels.worldMap.autopilotCurrent"
+              : result.reason === "fight"
+                ? "panels.worldMap.autopilotFight"
+                : "panels.worldMap.autopilotRefused",
+          ),
+    );
+  };
+  const goAutopilot = (): void => {
+    const x = parseCoord(apX);
+    const y = parseCoord(apY);
+    if (x === null || y === null) {
+      setApError(t("panels.worldMap.autopilotInvalid"));
+      return;
+    }
+    autopilot(x, y);
   };
 
   const centerAt = (x: number, y: number): void =>
@@ -315,6 +360,55 @@ export function WorldMapWindow({
               {t("panels.worldMap.go")}
             </Button>
           </div>
+          {onAutopilotTo !== undefined && (
+            <>
+              <h5 className={styles.heading}>
+                {t("panels.worldMap.autopilot")}
+              </h5>
+              <div className={styles.go}>
+                <input
+                  className={styles.coord}
+                  inputMode="numeric"
+                  value={apX}
+                  aria-label={t("panels.worldMap.autopilotX")}
+                  onChange={(event) => setApX(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") goAutopilot();
+                  }}
+                />
+                <input
+                  className={styles.coord}
+                  inputMode="numeric"
+                  value={apY}
+                  aria-label={t("panels.worldMap.autopilotY")}
+                  onChange={(event) => setApY(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") goAutopilot();
+                  }}
+                />
+                <Button size="s" onClick={goAutopilot}>
+                  {t("panels.worldMap.autopilotGo")}
+                </Button>
+              </div>
+              {offer !== null && (
+                <Button
+                  size="s"
+                  data-testid="worldmap-offer"
+                  onClick={() => autopilot(offer.x, offer.y)}
+                >
+                  {t("panels.worldMap.autopilotOffer", {
+                    x: offer.x,
+                    y: offer.y,
+                  })}
+                </Button>
+              )}
+              {apError !== null && (
+                <p className={styles.error} role="alert">
+                  {apError}
+                </p>
+              )}
+            </>
+          )}
           <div className={styles.zoom}>
             <Button
               size="s"

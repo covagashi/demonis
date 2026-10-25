@@ -1,6 +1,6 @@
 import { selectMinimap } from "@dc/game-core";
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { DEMO_LANG, demoState } from "../../src/hud/demoData";
 import { Minimap } from "../../src/hud/Minimap";
@@ -22,6 +22,23 @@ describe("Minimap", () => {
       screen.getByTitle("Bandera en 6, -20").getAttribute("data-marker"),
     ).toBe("flag");
     expect(screen.getByText("4, -19")).toBeTruthy();
+  });
+
+  it("Minimap: double click on another cell asks for the autopilot", () => {
+    const cells = selectMinimap(demoState(), DEMO_LANG, []);
+    const onCellDoubleClick = vi.fn();
+    render(
+      <Minimap
+        sessionId="s1"
+        cells={cells}
+        onCellDoubleClick={onCellDoubleClick}
+      />,
+    );
+    // La casilla actual no hace nada; una vecina que existe pide el Autopilot.
+    fireEvent.doubleClick(screen.getByTitle("Mapa 4, -19"));
+    expect(onCellDoubleClick).not.toHaveBeenCalled();
+    fireEvent.doubleClick(screen.getByTitle("Mapa 5, -19"));
+    expect(onCellDoubleClick).toHaveBeenCalledWith(5, -19);
   });
 
   it("Minimap: without map renders an empty grid", () => {

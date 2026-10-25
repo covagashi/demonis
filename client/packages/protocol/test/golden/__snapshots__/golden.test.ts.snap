@@ -664,8 +664,8 @@ exports[`actor/change.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [],
@@ -800,8 +800,8 @@ exports[`actor/enter.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -2666,8 +2666,11 @@ exports[`demonis/archimonster.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|-6,-5",
+    "groupIds": [
+      -6,
+      -5,
+    ],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -2710,8 +2713,12 @@ exports[`demonis/archimonster.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|-7,-6,-5",
+    "groupIds": [
+      -7,
+      -6,
+      -5,
+    ],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -2754,8 +2761,12 @@ exports[`demonis/archimonster.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|-7,-6,-5",
+    "groupIds": [
+      -7,
+      -6,
+      -5,
+    ],
+    "kind": "demonis.archimonsters",
   },
   {
     "forSale": true,
@@ -3002,8 +3013,12 @@ exports[`demonis/archimonster.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|-7,-6,-5",
+    "groupIds": [
+      -7,
+      -6,
+      -5,
+    ],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -5339,8 +5354,11 @@ exports[`demonis/archimonster.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|-7,-5",
+    "groupIds": [
+      -7,
+      -5,
+    ],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -8660,8 +8678,8 @@ exports[`demonis/gladia-shop.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -10728,8 +10746,8 @@ exports[`demonis/gladia-shop.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -11242,8 +11260,8 @@ exports[`demonis/gladia-shop.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "kind": "spell.list",
@@ -14674,8 +14692,8 @@ exports[`demonis/gladia-start-exit.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -15561,8 +15579,8 @@ exports[`demonis/gladia-start-exit.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -16340,8 +16358,8 @@ exports[`demonis/nav-autopilot.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -16607,8 +16625,8 @@ exports[`demonis/nav-autopilot.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -16697,8 +16715,26 @@ exports[`demonis/nav-autopilot.jsonl > matches snapshot 1`] = `
     "kind": "chat.server",
   },
   {
-    "kind": "unknown",
-    "raw": "YEM|7413|bas:456,droite:231,gauche:247,haut:21",
+    "exits": [
+      {
+        "cell": 456,
+        "dir": "bottom",
+      },
+      {
+        "cell": 231,
+        "dir": "right",
+      },
+      {
+        "cell": 247,
+        "dir": "left",
+      },
+      {
+        "cell": 21,
+        "dir": "top",
+      },
+    ],
+    "kind": "demonis.edgeExits",
+    "mapId": 7413,
   },
 ]
 `;
@@ -16735,8 +16771,26 @@ exports[`demonis/nav-autopilot-cancel.jsonl > matches snapshot 1`] = `
     "type": 1,
   },
   {
-    "kind": "unknown",
-    "raw": "YEM|7411|bas:456,droite:376,gauche:247,haut:22",
+    "exits": [
+      {
+        "cell": 456,
+        "dir": "bottom",
+      },
+      {
+        "cell": 376,
+        "dir": "right",
+      },
+      {
+        "cell": 247,
+        "dir": "left",
+      },
+      {
+        "cell": 22,
+        "dir": "top",
+      },
+    ],
+    "kind": "demonis.edgeExits",
+    "mapId": 7411,
   },
 ]
 `;
@@ -16744,8 +16798,26 @@ exports[`demonis/nav-autopilot-cancel.jsonl > matches snapshot 1`] = `
 exports[`demonis/nav-edges.jsonl > matches snapshot 1`] = `
 [
   {
-    "kind": "unknown",
-    "raw": "YEM|7411|bas:456,droite:376,gauche:247,haut:22",
+    "exits": [
+      {
+        "cell": 456,
+        "dir": "bottom",
+      },
+      {
+        "cell": 376,
+        "dir": "right",
+      },
+      {
+        "cell": 247,
+        "dir": "left",
+      },
+      {
+        "cell": 22,
+        "dir": "top",
+      },
+    ],
+    "kind": "demonis.edgeExits",
+    "mapId": 7411,
   },
   {
     "html": "<font color='#B9121B'><b>Navigation :</b> sortie haut selectionnee.</font>",
@@ -17056,8 +17128,8 @@ exports[`demonis/nav-edges.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -17144,8 +17216,26 @@ exports[`demonis/nav-edges.jsonl > matches snapshot 1`] = `
     "kind": "chat.server",
   },
   {
-    "kind": "unknown",
-    "raw": "YEM|7410|bas:457,droite:260,gauche:276,haut:21",
+    "exits": [
+      {
+        "cell": 457,
+        "dir": "bottom",
+      },
+      {
+        "cell": 260,
+        "dir": "right",
+      },
+      {
+        "cell": 276,
+        "dir": "left",
+      },
+      {
+        "cell": 21,
+        "dir": "top",
+      },
+    ],
+    "kind": "demonis.edgeExits",
+    "mapId": 7410,
   },
 ]
 `;
@@ -27360,8 +27450,8 @@ exports[`fight/duel.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [],
@@ -27571,8 +27661,8 @@ exports[`fight/pvm.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "canCancel": false,
@@ -31745,8 +31835,8 @@ exports[`fight/pvm.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [],
@@ -49290,8 +49380,8 @@ exports[`heroes/commands.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -50308,8 +50398,8 @@ exports[`heroes/controlinvo.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "canCancel": false,
@@ -53227,8 +53317,8 @@ exports[`heroes/prepare.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -54319,8 +54409,8 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -55572,8 +55662,8 @@ exports[`heroes/read.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [],
@@ -55635,8 +55725,8 @@ exports[`heroes/read.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "canCancel": false,
@@ -58279,8 +58369,8 @@ exports[`heroes/read.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [],
@@ -59357,8 +59447,8 @@ exports[`heroes/refused.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [],
@@ -60652,8 +60742,8 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -60850,8 +60940,8 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -61097,8 +61187,8 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -61570,8 +61660,8 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -62065,8 +62155,8 @@ exports[`house/map-enter.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -62285,8 +62375,8 @@ exports[`house/map-enter.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -62780,8 +62870,8 @@ exports[`house/map-enter.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -63243,8 +63333,8 @@ exports[`house/trunk-code.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -65291,8 +65381,8 @@ exports[`hud/enter.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -69183,8 +69273,8 @@ exports[`item/inventory-basic.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -71699,8 +71789,8 @@ exports[`item/quickset-errors.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "canCancel": false,
@@ -73707,8 +73797,8 @@ exports[`item/quickset-errors.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -76065,8 +76155,8 @@ exports[`item/quickset-login.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -81444,8 +81534,8 @@ exports[`mount/park-sale.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -82165,8 +82255,8 @@ exports[`move/mapchange.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [],
@@ -87649,8 +87739,8 @@ exports[`zaap/save-list-use.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [
@@ -88757,8 +88847,8 @@ exports[`zaap/zaapi.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "YAM|",
+    "groupIds": [],
+    "kind": "demonis.archimonsters",
   },
   {
     "entries": [

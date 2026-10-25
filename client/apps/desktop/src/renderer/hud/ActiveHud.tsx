@@ -318,7 +318,11 @@ export function ActiveBanner({
           ? fightUi.pathCost
           : null
       }
-      minimap={{ cells }}
+      minimap={{
+        cells,
+        // Sprint 29 T3: doble clic en el minimapa = Autopilot a esas coordenadas (`YAP`).
+        onCellDoubleClick: (x, y) => void send({ type: "autopilotTo", x, y }),
+      }}
       plusMenu={{
         claimable: selectClaimableBadge(state),
         onOpenWindow: openWindow,

@@ -137,6 +137,7 @@ import { reduceDualClass } from "./state/dualClass";
 import { reduceFm } from "./state/fm";
 import { reduceGladiatrool } from "./state/gladiatrool";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
+import { reduceNavigation } from "./state/navigation";
 import { reducePrestige } from "./state/prestige";
 import { reduceQuests } from "./state/quests";
 import {
@@ -476,21 +477,25 @@ function reduceBase(
   now: number,
 ): SessionState {
   // El taller moderno va antes que el nativo: este último consulta su `phase` (sprint 26 T4).
-  // Diario de misiones (sprint 29 T2): bloque propio, tras el resto.
-  const base = reduceCraftAndHarvest(
-    reducePrestige(
-      reduceDualClass(
-        reduceAchievements(
-          reduceFm(
-            reducePacket(clearFinishedExchange(state), packet, now),
+  // Diario de misiones (sprint 29 T2) y navegación (sprint 29 T3): bloques propios, tras el resto.
+  const base = reduceNavigation(
+    reduceCraftAndHarvest(
+      reducePrestige(
+        reduceDualClass(
+          reduceAchievements(
+            reduceFm(
+              reducePacket(clearFinishedExchange(state), packet, now),
+              packet,
+              now,
+            ),
             packet,
-            now,
           ),
           packet,
         ),
         packet,
       ),
       packet,
+      now,
     ),
     packet,
     now,

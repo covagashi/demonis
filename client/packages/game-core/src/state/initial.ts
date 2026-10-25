@@ -3,6 +3,7 @@ import { createAchievementsState } from "./achievements";
 import type { FightState } from "./fight";
 import { createGladiatroolState } from "./gladiatrool";
 import { createDemonisHdvState } from "./hdv";
+import { IDLE_AUTOPILOT, NO_ARCHIMONSTERS } from "./navigation";
 import { createQuestsState } from "./quests";
 import type {
   AccountState,
@@ -109,6 +110,9 @@ export function createInitialState(sessionId: SessionId): SessionState {
       dualClass: null,
       prestige: null,
       gladiatrool: createGladiatroolState(),
+      edges: null,
+      archimonsters: NO_ARCHIMONSTERS,
+      autopilot: IDLE_AUTOPILOT,
     },
     world: createWorldSystemsState(),
     quests: createQuestsState(),

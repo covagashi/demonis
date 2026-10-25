@@ -107,7 +107,14 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "requested": null,
       "rewards": null,
     },
+    "archimonsters": [],
+    "autopilot": {
+      "active": false,
+      "since": 0,
+      "target": null,
+    },
     "dualClass": null,
+    "edges": null,
     "fm": null,
     "gladiatrool": {
       "awaiting": null,

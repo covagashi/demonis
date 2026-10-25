@@ -1,2 +1,2 @@
-export type { WorldMapWindowProps } from "./WorldMapWindow";
+export type { AutopilotResult, WorldMapWindowProps } from "./WorldMapWindow";
 export { WorldMapWindow } from "./WorldMapWindow";

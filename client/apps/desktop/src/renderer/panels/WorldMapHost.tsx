@@ -1,7 +1,8 @@
 /**
  * Mapa del mundo de la sesión activa (sprint 24, T12). Se abre y cierra con `M` y con el botón
  * «Mapa del mundo» del menú del banner (`panelStore`). El doble clic en una casilla la deja como
- * bandera del minimapa (`flagStore`), igual que los enlaces de posición del chat.
+ * bandera del minimapa (`flagStore`), igual que los enlaces de posición del chat, y ofrece ir con
+ * el Autopilot; el bloque «Ir a» llama a `autopilotTo` (sprint 29 T3).
  */
 
 import {
@@ -9,7 +10,7 @@ import {
   type SessionState,
   selectWorldMapView,
 } from "@dc/game-core";
-import { useActiveSession, WorldMapWindow } from "@dc/ui";
+import { useActiveSession, useActiveSessionDo, WorldMapWindow } from "@dc/ui";
 import { type ReactElement, useEffect, useMemo } from "react";
 
 import { setMapFlag } from "../hud/flagStore";
@@ -58,6 +59,7 @@ export function WorldMapHost({
   lang: LangData;
 }): ReactElement | null {
   const state = useActiveSession(selectState);
+  const send = useActiveSessionDo();
   const open = useOpenPanels().includes("worldMap");
   const inWorld = state !== null && state.phase === "world";
   useWorldMapShortcut(inWorld);
@@ -75,6 +77,7 @@ export function WorldMapHost({
       key={sessionId}
       view={view}
       onMark={(x, y) => setMapFlag(sessionId, { x, y })}
+      onAutopilotTo={(x, y) => send({ type: "autopilotTo", x, y })}
       onClose={() => setPanelOpen("worldMap", false)}
     />
   );
