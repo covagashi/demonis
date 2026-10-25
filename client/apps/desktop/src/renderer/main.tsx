@@ -63,6 +63,7 @@ import {
   INVENTORY_LANG_FAMILIES,
   loadLang,
   PREGAME_LANG_FAMILIES,
+  QUEST_LANG_FAMILIES,
 } from "./session/lang";
 import { createSessionRegistry } from "./session/registry";
 import { AppShell } from "./shell/AppShell";
@@ -93,6 +94,7 @@ async function start(): Promise<void> {
     ...INVENTORY_LANG_FAMILIES,
     ...GUILD_LANG_FAMILIES,
     ...HOUSE_LANG_FAMILIES,
+    ...QUEST_LANG_FAMILIES,
   ]);
   // `prix` del servidor para la tienda de PNJ (sprint 22, pregunta 5); sin él, la tienda usa el lang.
   const itemPrices = await loadItemPrices(assetsBaseUrl);

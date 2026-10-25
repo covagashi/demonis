@@ -386,6 +386,11 @@ export {
   splitIdList,
 } from "./intents/commands";
 export { CRAFT_REPEAT_MAX } from "./intents/craft";
+// Sprint 29 T2: diario de misiones y `.fouiller`.
+export {
+  SEARCH_SPOT_COMMAND,
+  SEARCH_SPOT_KEY,
+} from "./intents/frigost";
 export type {
   AcceptGuildInviteIntent,
   AddEnemyByAccountIntent,
@@ -550,6 +555,11 @@ export {
   PRESTIGE_REQUEST_GAP_MS,
   PRESTIGE_REQUEST_KEY,
 } from "./intents/prestige";
+export {
+  QUEST_REFRESH_GAP_MS,
+  QUEST_REFRESH_KEYS,
+  questRefreshEffects,
+} from "./intents/quests";
 export type {
   AchievementClaimAllIntent,
   AchievementClaimIntent,
@@ -582,7 +592,13 @@ export type {
   PrestigeIntent,
   PrestigeOpenIntent,
   PrestigeRefreshIntent,
+  QuestDetailIntent,
+  QuestIntent,
+  QuestsCloseIntent,
+  QuestsOpenIntent,
+  QuestsRefreshIntent,
   RunCommandIntent,
+  SearchSpotIntent,
 } from "./intents/types";
 export {
   type ObjectMenu,
@@ -613,6 +629,21 @@ export {
   type MoveSchedulerOptions,
 } from "./movement/scheduler";
 export { selectOwnLogicalCell } from "./movement/selectors";
+export {
+  objectiveText,
+  type QuestObjectiveDef,
+} from "./quests/objectiveText";
+export {
+  type QuestJournalView,
+  type QuestListItem,
+  type QuestObjectiveView,
+  type QuestRewardItem,
+  type QuestStepView,
+  type QuestView,
+  questName,
+  questView,
+  selectQuestJournal,
+} from "./quests/questView";
 export { reduce } from "./reduce";
 export {
   BOOST_EFFECT_OF_STAT,
@@ -1015,6 +1046,16 @@ export {
   type PrestigeTier,
   reducePrestige,
 } from "./state/prestige";
+export {
+  createQuestsState,
+  isQuestStalePacket,
+  QUEST_STALE_INFO_IDS,
+  QUEST_STALE_NOTICES,
+  type QuestDetail,
+  type QuestEntry,
+  type QuestsState,
+  reduceQuests,
+} from "./state/quests";
 export {
   equippedQuickSetItems,
   QUICK_SET_EQUIP_MAX_POSITION,

@@ -39,6 +39,7 @@ import type { FmState } from "./fm";
 import type { DemonisHdvState, HdvState } from "./hdv";
 import type { HeroTeamState } from "./heroTeam";
 import type { PrestigeState } from "./prestige";
+import type { QuestsState } from "./quests";
 import type { QuickSet, QuickSetPending } from "./quickSets";
 import type { WorldSystemsState } from "./world";
 
@@ -642,5 +643,7 @@ export interface SessionState {
   demonis: DemonisState;
   /** Sistemas del mundo (sprint 24; `state/world.ts`): zaap, casas y, en T3 y T4, el resto. */
   world: WorldSystemsState;
+  /** Diario de misiones nativo (`QL`/`QS`, sprint 29 T2; `state/quests.ts`). */
+  quests: QuestsState;
   pending: PendingState;
 }

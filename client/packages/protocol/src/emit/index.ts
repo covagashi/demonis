@@ -37,6 +37,7 @@ import { type JobOut, job } from "./job";
 import { type LoginOut, login } from "./login";
 import { type MountOut, mount } from "./mount";
 import { type MoveOut, move } from "./move";
+import { type QuestOut, quest } from "./quest";
 import { type ZaapOut, zaap } from "./zaap";
 
 export type { AchievementArgs } from "./achievements";
@@ -63,6 +64,7 @@ export type { JobOut } from "./job";
 export type { LoginOut } from "./login";
 export type { MountOut, StableMoveOp } from "./mount";
 export type { MoveOut } from "./move";
+export type { QuestOut } from "./quest";
 export type { ZaapOut } from "./zaap";
 
 export interface Out {
@@ -85,6 +87,7 @@ export interface Out {
   readonly house: HouseOut;
   readonly mount: MountOut;
   readonly zaap: ZaapOut;
+  readonly quest: QuestOut;
 }
 
 export const out: Out = Object.freeze({
@@ -107,4 +110,5 @@ export const out: Out = Object.freeze({
   house,
   mount,
   zaap,
+  quest,
 });

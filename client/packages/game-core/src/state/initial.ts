@@ -2,6 +2,7 @@ import type { SessionId } from "../transport";
 import { createAchievementsState } from "./achievements";
 import type { FightState } from "./fight";
 import { createDemonisHdvState } from "./hdv";
+import { createQuestsState } from "./quests";
 import type {
   AccountState,
   Language,
@@ -108,6 +109,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
       prestige: null,
     },
     world: createWorldSystemsState(),
+    quests: createQuestsState(),
     pending: {
       move: {
         status: "idle",

@@ -221,6 +221,13 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     },
   },
   "phase": "world",
+  "quests": {
+    "details": [],
+    "list": null,
+    "open": false,
+    "openId": null,
+    "stale": false,
+  },
   "sessionId": "h1",
   "social": {
     "enemies": [],

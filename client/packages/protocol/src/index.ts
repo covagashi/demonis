@@ -425,6 +425,13 @@ export type {
   PartyPacket,
   PartyRefusedPacket,
 } from "./packets/party";
+export type {
+  QuestDetailPacket,
+  QuestListEntry,
+  QuestListPacket,
+  QuestObjectiveRef,
+  QuestPacket,
+} from "./packets/quest";
 export {
   STATS_EFFECT_ORDER,
   type StatBlock,

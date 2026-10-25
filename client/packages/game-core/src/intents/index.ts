@@ -106,6 +106,7 @@ import {
   removeFriendIntent,
   setFriendNotifyIntent,
 } from "./friends";
+import { searchSpotIntent } from "./frigost";
 import {
   acceptGuildInviteIntent,
   closeGuildCreateIntent,
@@ -192,6 +193,12 @@ import {
   refusePartyIntent,
 } from "./party";
 import { prestigeOpenIntent, prestigeRefreshIntent } from "./prestige";
+import {
+  questDetailIntent,
+  questsCloseIntent,
+  questsOpenIntent,
+  questsRefreshIntent,
+} from "./quests";
 import {
   quickSetCreateIntent,
   quickSetDeleteIntent,
@@ -490,6 +497,12 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   dualClassRemove: true,
   prestigeOpen: true,
   prestigeRefresh: true,
+  // Sprint 29 T2
+  questsOpen: true,
+  questsClose: true,
+  questDetail: true,
+  questsRefresh: true,
+  searchSpot: true,
   achievementsOpen: true,
   achievementsList: true,
   achievementDetail: true,
@@ -783,6 +796,17 @@ export function handleIntent(
       return prestigeOpenIntent(state, intent, now);
     case "prestigeRefresh":
       return prestigeRefreshIntent(state, intent, now);
+    // Sprint 29 T2
+    case "questsOpen":
+      return questsOpenIntent(state, intent, now);
+    case "questsClose":
+      return questsCloseIntent(state, intent, now);
+    case "questDetail":
+      return questDetailIntent(state, intent, now);
+    case "questsRefresh":
+      return questsRefreshIntent(state, intent, now);
+    case "searchSpot":
+      return searchSpotIntent(state, intent, now);
     case "achievementsOpen":
       return achievementsOpenIntent(state, intent, now);
     case "achievementsList":

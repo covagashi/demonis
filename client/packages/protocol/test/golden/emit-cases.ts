@@ -775,6 +775,19 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: (m) => out.hdv.itemSet(Number(g(m, 1)), Number(g(m, 2))),
     sample: "YIS|1|2475",
   },
+  // Sprint 29 T2: diario de misiones.
+  {
+    name: "out.quest.list",
+    match: /^QL$/,
+    build: () => out.quest.list(),
+    sample: "QL",
+  },
+  {
+    name: "out.quest.detail",
+    match: /^QS(\d{1,9})$/,
+    build: (m) => out.quest.detail(Number(g(m, 1))),
+    sample: "QS613",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */
