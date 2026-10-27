@@ -49,4 +49,29 @@ describe("web audio deps", () => {
     });
     expect(await deps.fetchBuffer("dca://assets/audio/x.mp3")).toBe("decoded");
   });
+
+  it("music element streams its url unless streamMusic is off", () => {
+    const urls: Array<string | undefined> = [];
+    class FakeAudio {
+      preload = "";
+      constructor(url?: string) {
+        urls.push(url);
+      }
+    }
+    const win = {
+      AudioContext: class {} as never,
+      fetch: (async () => new Response()) as never,
+      setTimeout,
+      clearTimeout,
+      Audio: FakeAudio as never,
+      performance,
+    };
+    const live = createWebAudioDeps(win).createMediaElement("dca://m.mp3");
+    const silent = createWebAudioDeps(win, {
+      streamMusic: false,
+    }).createMediaElement("dca://m.mp3");
+    expect(urls).toEqual(["dca://m.mp3", undefined]);
+    expect((live as unknown as FakeAudio).preload).toBe("auto");
+    expect((silent as unknown as FakeAudio).preload).toBe("none");
+  });
 });

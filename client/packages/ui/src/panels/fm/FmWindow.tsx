@@ -9,7 +9,8 @@
  *
  * Presentacional: recibe `selectFmView` y solo manda intenciones `fm*` por `onIntent`. Clic en una
  * fila elige el efecto sin fusionar; clic en una celda Runa, Pa o Ra elige esa runa. El atajo `mergeRune`
- * (sin tecla por defecto, configurable) es «Fusionar una vez»; `Esc` y la «x» llaman a `onClose`
+ * (`Enter` por defecto, configurable) con el foco en la ventana y fuera de un control es «Fusionar
+ * una vez», como en el sprint 26; `Esc` y la «x» llaman a `onClose`
  * (la app manda `fmClose`). Con un resultado incierto un velo tapa el centro y solo queda «Cerrar».
  */
 
@@ -101,8 +102,22 @@ export function FmWindow({
     onIntent({ type: "fmAttempt" });
   };
 
-  // Atajo `mergeRune` (sin tecla por defecto, sprint 30): «Fusionar una vez» con la ventana abierta.
-  useShortcut("mergeRune", () => attempt(), { context: "fm" });
+  // Atajo `mergeRune` (`Enter` por defecto, sprint 30): «Fusionar una vez» solo con el foco dentro
+  // del taller; en un botón o un campo la tecla es suya (elegir la runa, la fila…), como en el
+  // sprint 26. Fuera del taller (el mundo, otra ventana) no se fusiona.
+  useShortcut(
+    "mergeRune",
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return false;
+      if (target.closest("[data-fm-root]") === null) return false;
+      if (target.closest("button, input, textarea, select, tr") !== null) {
+        return false;
+      }
+      attempt();
+    },
+    { context: "fm" },
+  );
 
   // Pie: aviso del servidor, motivo de parada de la serie o el texto por defecto.
   const footer = ((): { text: string; tone: "danger" | "muted" | "info" } => {

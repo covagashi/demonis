@@ -332,13 +332,22 @@ describe("FmWindow", () => {
     const root = document.querySelector("[data-fm-root]") as HTMLElement;
     expect(document.activeElement).toBe(root);
     expect(root.dataset.shortcutContext).toBe("fm");
-    // Sin tecla por defecto: `Enter` ya no fusiona; lo hace el atajo `mergeRune`.
-    fireEvent.keyDown(root, { key: "Enter" });
-    expect(intents()).toEqual([]);
-    act(() => void pressShortcut("mergeRune"));
+    // `Enter` (defecto de `mergeRune`) con el foco en el taller fusiona una vez, como en el sprint 26.
+    act(() => void pressShortcut("mergeRune", { key: "Enter" }, root));
     expect(intents()).toEqual([{ type: "fmAttempt" }]);
     fireEvent.keyDown(root, { key: "Escape" });
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("FmWindow mergeRune leaves Enter to its controls and to the rest of the app", () => {
+    const { intents } = mount(ready());
+    const button = screen.getByRole("button", { name: "Fusionar una vez" });
+    expect(pressShortcut("mergeRune", { key: "Enter" }, button)).toBe(false);
+    expect(pressShortcut("mergeRune", { key: "Enter" }, document.body)).toBe(
+      false,
+    );
+    expect(pressShortcut("mergeRune", { key: "Enter" })).toBe(false);
+    expect(intents()).toEqual([]);
   });
 
   it("FmWindow shows the states without object, rune or equipment", () => {

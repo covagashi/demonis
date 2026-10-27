@@ -169,6 +169,10 @@ test("sprint30: language switches to French without restart", async () => {
   try {
     launched = await openReplay(tempDir());
     const { page } = launched;
+    // Dato de juego del lang (clase 8 de Dcuno): «Yopuka» en es, «Iop» en fr.
+    await expect(page.getByText(/^Yopuka · /).first()).toBeVisible({
+      timeout: 30000,
+    });
     const win = await openOptions(page);
     await expect(win.getByRole("tab", { name: "General" })).toBeVisible();
     await win.getByRole("combobox", { name: "Idioma" }).click();
@@ -179,6 +183,11 @@ test("sprint30: language switches to French without restart", async () => {
     await expect(page.getByRole("dialog", { name: "Opciones" })).toHaveCount(0);
     // La misma ventana, sin recargar: la sesión sigue en el mundo.
     await expectMapDrawn(page);
+    // Los datos del juego también cambian de idioma sin reiniciar (`LangData` recargado).
+    await expect(page.getByText(/^Iop · /).first()).toBeVisible({
+      timeout: 10000,
+    });
+    await expect(page.getByText(/^Yopuka · /)).toHaveCount(0);
   } finally {
     await closeApp(launched);
   }

@@ -94,6 +94,31 @@ describe("resolveAction", () => {
     expect(resolveAction(up, world, shortcuts)).toBe("quickSlot1");
   });
 
+  it("resolveAction: Enter merges a rune in fm and a dialog over fm wins", () => {
+    const enter = key({ code: "Enter", key: "Enter" });
+    expect(
+      resolveAction(
+        enter,
+        { active: ["fm", "world"], typing: false },
+        DEFAULT_SHORTCUTS,
+      ),
+    ).toBe("mergeRune");
+    expect(
+      resolveAction(
+        enter,
+        { active: ["dialog", "fm", "world"], typing: false },
+        DEFAULT_SHORTCUTS,
+      ),
+    ).toBe("acceptDialog");
+    expect(
+      resolveAction(
+        enter,
+        { active: ["chatInput", "fm", "world"], typing: true },
+        DEFAULT_SHORTCUTS,
+      ),
+    ).toBe("chatSend");
+  });
+
   it("resolveAction: typing blocks letters but not F1", () => {
     const typing = { active: ["world" as const], typing: true };
     expect(resolveAction(key({}), typing, DEFAULT_SHORTCUTS)).toBeNull();

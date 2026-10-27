@@ -72,6 +72,10 @@ const { registerWorldShortcuts } = await import(
   "../src/renderer/world/worldShortcuts"
 );
 const { getShortcutHandler } = await import("@dc/ui");
+const { attachShortcutDispatcher } = await import(
+  "../src/renderer/shortcuts/ShortcutDispatcher"
+);
+const { DEFAULT_SHORTCUTS } = await import("@dc/game-core");
 
 const OWN = 38;
 const SUMMON = -7;
@@ -337,11 +341,46 @@ describe("WorldInput fight", () => {
   it("WorldInput fight: space released without dragging passes the turn", () => {
     const { handle, intents } = setup(fightState({}));
     handle.keyDown({ ...key(" "), code: "Space" });
+    handle.armSpacePass();
     handle.pointerDown();
     expect(handle.keyUp({ key: " ", code: "Space" })).toBe(false);
+    // Sin el atajo `passTurn` armado, el `Espacio` solo panea.
     handle.keyDown({ ...key(" "), code: "Space" });
+    expect(handle.keyUp({ key: " ", code: "Space" })).toBe(false);
+    handle.keyDown({ ...key(" "), code: "Space" });
+    handle.armSpacePass();
     expect(handle.keyUp({ key: " ", code: "Space" })).toBe(true);
     expect(intents).toEqual([{ type: "passTurn" }]);
+  });
+
+  it("passTurn space follows the shortcut assignment", () => {
+    const { handle, intents } = setup(fightState({}));
+    const off = registerWorldShortcuts(handle);
+    let shortcuts = DEFAULT_SHORTCUTS;
+    const detach = attachShortcutDispatcher({
+      getShortcuts: () => shortcuts,
+      getContext: () => ({ active: ["world"], typing: false }),
+    });
+    // Lo que hacen el despachador y los oyentes de `WorldHost` con una pulsación real.
+    const tap = (init: KeyboardEventInit): void => {
+      window.dispatchEvent(new KeyboardEvent("keydown", init));
+      handle.keyDown({ ...key(init.key ?? ""), code: init.code ?? "" });
+      handle.keyUp({ key: init.key ?? "", code: init.code ?? "" });
+    };
+    tap({ key: " ", code: "Space" });
+    expect(intents).toEqual([{ type: "passTurn" }]);
+    // `Mayús+Espacio` no es el atajo: no pasa.
+    tap({ key: " ", code: "Space", shiftKey: true });
+    expect(intents).toHaveLength(1);
+    // Alternativo quitado en la pestaña Atajos: el `Espacio` ya no pasa el turno.
+    shortcuts = {
+      ...DEFAULT_SHORTCUTS,
+      passTurn: { main: DEFAULT_SHORTCUTS.passTurn?.main ?? null, alt: null },
+    };
+    tap({ key: " ", code: "Space" });
+    expect(intents).toHaveLength(1);
+    detach();
+    off();
   });
 
   it("passTurn key sends pass in own turn", () => {

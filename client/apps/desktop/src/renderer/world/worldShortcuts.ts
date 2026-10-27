@@ -17,7 +17,7 @@ function isEditable(target: EventTarget | null): boolean {
 
 /** Registra los manejadores; devuelve la función que los quita. */
 export function registerWorldShortcuts(
-  input: Pick<WorldInputHandle, "showTriggers" | "cancelMode">,
+  input: Pick<WorldInputHandle, "showTriggers" | "cancelMode" | "armSpacePass">,
 ): () => void {
   const offs = [
     registerShortcutHandler("showTriggers", () => input.showTriggers(), {
@@ -29,11 +29,16 @@ export function registerWorldShortcuts(
       (e) => (isEditable(e.target) ? false : input.cancelMode()),
       { context: "all" },
     ),
-    // El `Espacio` alternativo lo atiende `WorldInput` al soltarlo (paneo del sprint 12).
+    // `Espacio` (alternativo por defecto) pasa el turno al soltarlo sin arrastrar (paneo del sprint
+    // 12): aquí solo se arma y `WorldInput` decide en el `keyup`. Si el jugador quita `Espacio` de
+    // `passTurn`, el despachador ya no llega aquí y el `Espacio` solo panea.
     registerShortcutHandler(
       "passTurn",
       (e) => {
-        if (e.code === "Space") return false;
+        if (e.code === "Space") {
+          input.armSpacePass();
+          return false;
+        }
         fightCommands.passTurn();
       },
       { context: "world" },

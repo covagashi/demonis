@@ -57,6 +57,11 @@ export interface Session {
   do(intent: Intent): IntentResult;
   /** Baja del transporte, cierra el enlace y no procesa nada más. */
   dispose(): void;
+  /**
+   * Cambia el `LangData` de las intenciones siguientes (sprint 30: cambio de idioma sin reiniciar).
+   * El estado y los paquetes ya recibidos no se tocan ni se piden de nuevo.
+   */
+  setLang?(lang: LangData): void;
 }
 
 export interface CreateSessionOptions {
@@ -113,6 +118,7 @@ interface PendingOpen {
 export function createSession(opts: CreateSessionOptions): Session {
   const { id, transport, clock } = opts;
   const loginEndpoint = opts.loginEndpoint ?? DEFAULT_LOGIN_ENDPOINT;
+  let lang: LangData = opts.lang;
 
   let state: SessionState = createInitialState(id);
   let notified: SessionState = state;
@@ -482,7 +488,7 @@ export function createSession(opts: CreateSessionOptions): Session {
       rawIntent.type === "gladiaAction" && rawIntent.requestId === undefined
         ? { ...rawIntent, requestId: newRequestId() }
         : rawIntent;
-    const outcome = handleIntent(state, intent, clock.now(), opts.lang);
+    const outcome = handleIntent(state, intent, clock.now(), lang);
     // Puerta cerrada (sprint 29 T6): lo que no sea `YGA|view` recibiría `BN` del servidor. La
     // intención entera se descarta, con su cambio de estado, y no se reenvía al abrir.
     if (gate.isClosed && blockedByGate(outcome.effects)) {
@@ -557,6 +563,9 @@ export function createSession(opts: CreateSessionOptions): Session {
   return {
     id,
     getState: () => state,
+    setLang(next) {
+      lang = next;
+    },
     subscribe(listener) {
       listeners.push(listener);
       return () => {

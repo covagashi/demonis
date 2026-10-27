@@ -26,6 +26,12 @@ export interface DialogProps {
   cancelLabel?: ReactNode;
   /** `danger` para acciones destructivas (borrar). */
   tone?: "primary" | "danger";
+  /**
+   * `Enter` (`acceptDialog`) confirma el diálogo. Por defecto sí, salvo con `tone="danger"`: una
+   * acción destructiva (borrar un personaje, abandonar el combate, liberar una montura…) solo se
+   * confirma con el botón, para que un `Enter` suelto no la dispare.
+   */
+  acceptOnEnter?: boolean;
   confirmDisabled?: boolean;
   confirmLoading?: boolean;
   /** Solo el botón de cancelar (avisos con una única salida). */
@@ -49,6 +55,7 @@ export function Dialog({
   confirmLabel,
   cancelLabel,
   tone = "primary",
+  acceptOnEnter = tone !== "danger",
   confirmDisabled = false,
   confirmLoading = false,
   hideConfirm = false,
@@ -64,7 +71,7 @@ export function Dialog({
     blocked: confirmDisabled || confirmLoading,
   };
   useEffect(() => {
-    if (!open) return;
+    if (!open || !acceptOnEnter) return;
     return registerShortcutHandler(
       "acceptDialog",
       (e) => {
@@ -79,7 +86,7 @@ export function Dialog({
       },
       { context: "dialog" },
     );
-  }, [open]);
+  }, [open, acceptOnEnter]);
   const size: CSSProperties = {};
   if (width !== undefined) size.width = `calc(${width} * var(--u))`;
   if (minHeight !== undefined) size.minHeight = `calc(${minHeight} * var(--u))`;

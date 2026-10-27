@@ -537,7 +537,7 @@ El ajuste existe en `SettingsV1` y se guarda, pero no tiene consumidor en el cli
 - `combat.hideLevelPopup` (`DemonisHideLevelPopup`): el cliente no tiene ventana de subida de nivel; se activa cuando exista.
 - `chat.censorship` (`OPTION_CENSORSHIP_FILTER`): no hay filtro de palabras ofensivas en el chat; hace falta la lista de palabras (lang) y un filtro en `ChatLog`.
 - (Resuelto en T6b) La ventana «Opciones» ya tenía las filas de pantalla y combate (T7); T6b solo oculta las de `HIDDEN_SETTINGS`.
-- `general.language`: cambia en caliente el texto de la interfaz (T5/T7) y el idioma del login para conexiones nuevas, pero los datos del juego (`LangData`) se cargan al arrancar con el idioma guardado; recargarlos en caliente exige que las sesiones acepten un `LangData` nuevo.
+- (Resuelto en la revisión final) `general.language`: además del texto de la interfaz (T5/T7) y del idioma del login para conexiones nuevas, los datos del juego (`LangData`) se recargan en caliente (`session/langSwitch.ts`, `Session.setLang`); ver «Sprint 30, revisión final» para lo que queda.
 - Los héroes extra (`launcher.ts`) conectan con el idioma `es` por defecto, no con `general.language`.
 
 ## Sprint 30, T6b: acciones del registro de atajos sin consumidor
@@ -555,7 +555,14 @@ La acción está en el registro y es configurable en la pestaña Atajos, pero ni
 
 Otras notas de T6b:
 
-- `passTurn` con `Espacio` alternativo: el atajo deja pasar el `Espacio` en `keydown` (devuelve `false`) porque `WorldInput` lo trata al soltarlo para no romper el paneo del sprint 12. Quitar el alternativo no desactiva ese gesto; si se quiere configurable, hay que mover el paneo con `Espacio` a una acción propia.
-- `mergeRune` no tiene tecla por defecto en el registro (Flash `MERGE_RUNE`): el `Enter` que fusionaba una vez en el taller (sprint 26) ya no hace nada hasta que el jugador asigne una tecla.
+- (Resuelto en la revisión final) `passTurn` con `Espacio` alternativo: el atajo arma el pase en `keydown` (`armSpacePass`) y `WorldInput` pasa el turno al soltar sin arrastrar solo si estaba armado, así que quitar o cambiar el alternativo en la pestaña Atajos lo desactiva. El paneo con `Espacio` (sprint 12) sigue fijo, sin acción propia en el registro.
+- (Resuelto en la revisión final) `mergeRune` tiene `Enter` por defecto (ampliado; el lang no trae tecla) y solo fusiona con el foco dentro del taller y fuera de un control, como en el sprint 26.
+- `Dialog` confirma con `Enter` (`acceptDialog`) salvo con `tone="danger"` (`acceptOnEnter`, revisión final): borrar personaje, abandonar el combate, liberar o castrar una montura, expulsar o dejar el gremio y quitar héroes o equipos solo se confirman con el botón.
 - Las acciones de Combate comparten el contexto `world` (el tipo `Context` de `game-core` no tiene `fight`); cada consumidor comprueba la pelea.
 - `escape` es fija: la ventana superior se cierra en captura (`useHudEscape`, `WindowManager`), el chat quita el foco con su `Esc` y solo después el despachador, ya sin `Esc` atendida, sale del modo hechizo o arma.
+
+## Sprint 30, revisión final
+
+- Música de combate (pregunta abierta 1 del sprint 30): el cliente mantiene la música del mapa durante la pelea. La regla del Flash, que T8 encontró en el AS2 y no se implementó: al empezar la pelea (`GS`, `Game.onStartToPlay`, `dofus/aks/Game.as:279-283`) suena una música al azar de la lista `m` de la subárea del mapa en el lang `maps` (`AudioEvents.onGameStart`, `dofus/sounds/AudioEvents.as:21-29`; `DofusMap.musics`, `dofus/datacenter/DofusMap.as:37-41`), sin bucle; al terminar (`GameManager.terminateFight`, `dofus/managers/GameManager.as:223-230`) vuelve `Map.musicID`, y durante la pelea construir un mapa no cambia la música. Hace falta que `selectMusic` o el `bridge` del audio sepan de la pelea y de la lista `m` de la subárea.
+- Sonido de mensaje de gremio (`OPTION_GUILDMESSAGESOUND`, pregunta abierta 2 del sprint 30): la opción no se ofrece hasta saber qué efecto usa el Flash.
+- Recarga del idioma en caliente (revisión final): `LangData` se recarga y llega a las sesiones (`Session.setLang`) y a los hosts, pero los textos ya compuestos en el estado (líneas del chat recibidas, títulos guardados) se quedan en el idioma en que llegaron, y los héroes en marcha no reconectan con el idioma nuevo (solo las conexiones nuevas lo mandan en el login).

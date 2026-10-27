@@ -42,6 +42,7 @@ import {
   type HeroSessionLookup,
   type HeroSessionPort,
   type InventoryTransfer,
+  type Language,
   PRIMARY_SESSION_ID,
   type QuestSync,
   type Session,
@@ -72,6 +73,8 @@ export interface HeroesControllerDeps {
   readonly focusWorld?: () => void;
   /** Uuid de las peticiones `YHT` y de los planes; por defecto `crypto.randomUUID()`. */
   readonly uuid?: () => string;
+  /** Idioma del login de los héroes (`general.language`); por defecto `es`. */
+  readonly language?: () => Language;
 }
 
 /**
@@ -321,6 +324,7 @@ export function createHeroesController(
     secrets: deps.secrets,
     roster: () => roster,
     clock: deps.clock,
+    ...(deps.language === undefined ? {} : { language: deps.language }),
   });
 
   let shownId: SessionId | null = null;

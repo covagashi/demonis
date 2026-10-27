@@ -12,6 +12,7 @@ import {
 } from "@dc/game-core";
 import { getSettings, subscribeSettings } from "@dc/ui";
 import type { ActorAnimEvent } from "@dc/world";
+import { useSyncExternalStore } from "react";
 
 import { audioGate } from "../heroes/audioGate";
 import type { SessionRegistry } from "../session/registry";
@@ -85,6 +86,11 @@ export interface StartAudioDeps {
   warn?: (message: string) => void;
   /** Modo de pruebas: instala `window.__dcAudio` con `stats()` (como `__dcTest` y `__dcHeroes`). */
   test?: boolean;
+  /**
+   * Descargar la música (`<audio>` en streaming). Por defecto, salvo en modo de pruebas; la app
+   * lo apaga también con el reloj fijo de las capturas (`DC_TEST_CLOCK`).
+   */
+  streamMusic?: boolean;
 }
 
 const NO_HEROES: HeroesSnapshot = {
@@ -105,6 +111,37 @@ declare global {
     /** Solo en modo de pruebas (`NODE_ENV=test`): `AudioManager.stats()` para los e2e. */
     __dcAudio?: { stats(): AudioStats };
   }
+}
+
+// ---- AudioManager en marcha (lo lee la ventana «Opciones» para «Probar sonido») ----
+
+let runningManager: AudioManager | null = null;
+const managerListeners = new Set<() => void>();
+
+function setRunningManager(manager: AudioManager | null): void {
+  runningManager = manager;
+  for (const cb of [...managerListeners]) cb();
+}
+
+function subscribeRunningManager(cb: () => void): () => void {
+  managerListeners.add(cb);
+  return () => {
+    managerListeners.delete(cb);
+  };
+}
+
+/** `AudioManager` arrancado por `startAudio`, o `null` sin salida de audio (o aún sin índice). */
+export function getAudioManager(): AudioManager | null {
+  return runningManager;
+}
+
+/** Igual que `getAudioManager`, como hook: se repinta cuando el audio arranca o se para. */
+export function useAudioManager(): AudioManager | null {
+  return useSyncExternalStore(
+    subscribeRunningManager,
+    getAudioManager,
+    getAudioManager,
+  );
 }
 
 export interface RunningAudio {
@@ -138,7 +175,10 @@ export async function startAudio(
   const manager =
     deps.createManager?.(index) ??
     createAudioManager({
-      ...createWebAudioDeps(),
+      // En pruebas y capturas la música no se descarga (ver `WebAudioOptions.streamMusic`).
+      ...createWebAudioDeps(undefined, {
+        streamMusic: deps.streamMusic ?? deps.test !== true,
+      }),
       index,
       settings: audioSettingsFromStore(),
       gate: audioGate,
@@ -169,11 +209,13 @@ export async function startAudio(
   const onBlur = (): void => manager.setFocused(false);
   win.addEventListener("focus", onFocus);
   win.addEventListener("blur", onBlur);
+  setRunningManager(manager);
   return {
     manager,
     bridge,
     stop() {
       if (deps.test === true) delete window.__dcAudio;
+      if (runningManager === manager) setRunningManager(null);
       win.removeEventListener("focus", onFocus);
       win.removeEventListener("blur", onBlur);
       bridge.dispose();

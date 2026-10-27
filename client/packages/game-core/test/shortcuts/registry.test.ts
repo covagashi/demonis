@@ -70,8 +70,17 @@ describe("registry", () => {
       const entry = LANG.SSK[`3|${action.flashId}`];
       expect(entry, action.id).toBeDefined();
       if (entry === undefined) continue;
-      if (entry.k === undefined) {
-        // Sin tecla en el lang (MERGE_RUNE, SHOW_CELL): sin atajo por defecto.
+      if (action.id === "mergeRune") {
+        // Ampliado (revisión final): el lang no trae tecla, se conserva el `Enter` del sprint 26.
+        expect(entry.k).toBeUndefined();
+        expect(action.defaults.main).toEqual({
+          key: "Enter",
+          ctrl: false,
+          shift: false,
+          alt: false,
+        });
+      } else if (entry.k === undefined) {
+        // Sin tecla en el lang (SHOW_CELL): sin atajo por defecto.
         expect(action.defaults.main, action.id).toBeNull();
       } else {
         expect(action.defaults.main, action.id).toEqual(

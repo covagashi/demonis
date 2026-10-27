@@ -119,16 +119,16 @@ test("world-host: replay of map 7411 draws the map and highlights the zaap", asy
     // El filtro de hover (x0,6 + 80) cambia el brillo del zaap.
     expect(Math.abs(after - before)).toBeGreaterThan(1);
 
-    // Ctrl+G alterna la rejilla.
+    // `toggleGrid` (`Mayús+5`, sprint 30; sustituye al `Ctrl+G` de desarrollo) alterna la rejilla.
     await page.mouse.move(empty.x, empty.y);
     const area = { x: empty.x - 120, y: empty.y - 80, width: 240, height: 160 };
     const noGrid = await meanLuma(page, await page.screenshot({ clip: area }));
-    await page.keyboard.press("Control+G");
+    await page.keyboard.press("Shift+Digit5");
     await expect
       .poll(async () => meanLuma(page, await page.screenshot({ clip: area })))
       .not.toBeCloseTo(noGrid, 1);
     await reportShot(page, "t7-replay-7411-grid");
-    await page.keyboard.press("Control+G");
+    await page.keyboard.press("Shift+Digit5");
     await expect
       .poll(async () => meanLuma(page, await page.screenshot({ clip: area })))
       .toBeCloseTo(noGrid, 0);

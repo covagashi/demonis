@@ -23,7 +23,7 @@ import type {
   HeroTeamSnapshot,
   PlanAction,
 } from "../state/heroTeam";
-import type { SessionState } from "../state/types";
+import type { Language, SessionState } from "../state/types";
 import type { SessionId } from "../transport";
 
 export type { SessionId };
@@ -626,6 +626,8 @@ export interface HeroLauncherDeps {
   /** Roster vigente (servidor y personaje guardados por perfil). */
   readonly roster: () => HeroesRoster;
   readonly clock: Clock;
+  /** Idioma del login de cada conexión nueva (`general.language`, sprint 30); por defecto `es`. */
+  readonly language?: () => Language;
 }
 
 /**

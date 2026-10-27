@@ -2,7 +2,7 @@
  * Registro de acciones con atajo (sprint 30, T4). Defectos de la distribución 3 de `SSK`
  * (`lang/es/shortcuts.json`, teclado inglés de EE. UU.) traducidos a teclas canónicas, más las
  * decisiones del orquestador: `openOptions` = `O`, `openJobs` = `J`, `replyLastWhisper` = `R`,
- * `passTurn` = `F1` con `Space` alternativo. Sin DOM.
+ * `passTurn` = `F1` con `Space` alternativo y `mergeRune` = `Enter`. Sin DOM.
  */
 
 /** Combinación de teclas: `key` es la tecla canónica de `canonicalKey`. */
@@ -488,9 +488,13 @@ const SPECS: readonly Spec[] = [
     flashId: "CODE_CLEAR",
   },
   // Forjamagia
+  // `Enter` ampliado: el lang no trae tecla para `MERGE_RUNE`, pero el taller del sprint 26 fusionaba
+  // con `Enter` y se conserva (revisión final del sprint 30). No choca: `fm` no solapa con `dialog` ni
+  // con `chatInput`, y el consumidor solo fusiona con el foco dentro del taller.
   {
     id: "mergeRune",
     category: "forge",
+    main: bd("Enter"),
     context: "fm",
     whileTyping: false,
     flashId: "MERGE_RUNE",

@@ -2,9 +2,21 @@ import "@dc/ui/tokens.css";
 import "@dc/ui/base.css";
 import "./app.css";
 
-import { createSession, systemClock } from "@dc/game-core";
-import { getSettings } from "@dc/ui";
-import { type ReactElement, StrictMode } from "react";
+import {
+  createActorLang,
+  createSession,
+  type LangData,
+  type Session,
+  systemClock,
+} from "@dc/game-core";
+import { getSettings, useSetting } from "@dc/ui";
+import {
+  type ReactElement,
+  StrictMode,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import { createRoot } from "react-dom/client";
 import { startAudio } from "./audio/startAudio";
 import { ActiveFightHud } from "./fight/ActiveFightHud";
@@ -68,8 +80,10 @@ import {
   PREGAME_LANG_FAMILIES,
   QUEST_LANG_FAMILIES,
 } from "./session/lang";
+import { createLangSwitcher } from "./session/langSwitch";
 import { createSessionRegistry } from "./session/registry";
 import { AppShell } from "./shell/AppShell";
+import type { ShellServices } from "./shell/ShellContext";
 import { createShellServices } from "./shell/services";
 import { bootSettings, useSettingsRuntime } from "./shell/settingsRuntime";
 import { ActiveWorld } from "./world/ActiveWorld";
@@ -89,8 +103,9 @@ const assetsBaseUrl = window.dc?.assetsBaseUrl ?? "dca://assets/";
 async function start(): Promise<void> {
   // Ajustes (sprint 30): almacén cargado y atajos montados antes de pintar.
   const settingsStore = await bootSettings(window.dc);
-  // El lang (actores, servidores y clases) antes de abrir la sesión, en el idioma guardado.
-  const lang = await loadLang(assetsBaseUrl, getSettings().general.language, [
+  // El lang (actores, servidores y clases) antes de abrir la sesión, en el idioma guardado. Al
+  // cambiar `general.language` se recarga y se reparte a las sesiones sin reiniciar (`langSwitch`).
+  const langFamilies = [
     ...ACTOR_LANG_FAMILIES,
     ...PREGAME_LANG_FAMILIES,
     ...HUD_LANG_FAMILIES,
@@ -101,7 +116,19 @@ async function start(): Promise<void> {
     ...GUILD_LANG_FAMILIES,
     ...HOUSE_LANG_FAMILIES,
     ...QUEST_LANG_FAMILIES,
-  ]);
+  ];
+  const bootLanguage = getSettings().general.language;
+  const langSwitcher = createLangSwitcher({
+    language: bootLanguage,
+    lang: await loadLang(assetsBaseUrl, bootLanguage, langFamilies),
+    load: (language) => loadLang(assetsBaseUrl, language, langFamilies),
+    sessions: () =>
+      registry
+        .ids()
+        .map((id) => registry.get(id))
+        .filter((s): s is Session => s !== undefined),
+  });
+  const lang = langSwitcher.current();
   // `prix` del servidor para la tienda de PNJ (sprint 22, pregunta 5); sin él, la tienda usa el lang.
   const itemPrices = await loadItemPrices(assetsBaseUrl);
   // Contador de `send` por sesión (sprint 19, T7): el cambio de héroe no manda nada.
@@ -128,16 +155,22 @@ async function start(): Promise<void> {
       ? createHeroesController({
           registry,
           createSession: (id) =>
-            createSession({ id, transport, lang, clock: systemClock }),
+            createSession({
+              id,
+              transport,
+              lang: langSwitcher.current(),
+              clock: systemClock,
+            }),
           secrets: heroSecrets.source,
           clock: systemClock,
+          language: () => getSettings().general.language,
           focusWorld: () => {
             focusWorld();
           },
         })
       : null;
 
-  const services = createShellServices({
+  const bootServices = createShellServices({
     version,
     lang,
     assetsBaseUrl,
@@ -150,6 +183,9 @@ async function start(): Promise<void> {
     registry,
     heroes: heroes === null ? null : heroes.manager,
     test: boot.test === true,
+    // Pruebas y capturas (reloj fijo): sin streaming de música, que no dejaría llegar a
+    // `networkidle`; el gestor sigue llevando la música que toca (`stats()`).
+    streamMusic: boot.test !== true && (boot.clock ?? null) === null,
   });
 
   // Capturas del panel Héroes (sprint 19, T8): solo en modo de pruebas.
@@ -160,7 +196,10 @@ async function start(): Promise<void> {
   const sessionNow = worldNow(boot);
   // Se vuelve a construir en cada render de `Root`: así un cambio de idioma repinta todo el árbol
   // (los elementos nuevos evitan que React se salte los hijos) sin desmontar nada.
-  const buildShell = (): ReactElement => (
+  const buildShell = (
+    lang: LangData,
+    services: ShellServices,
+  ): ReactElement => (
     <AppShell
       source={registry}
       services={services}
@@ -244,9 +283,9 @@ async function start(): Promise<void> {
       perf={showPerf ? <PerfBadge stats={null} /> : undefined}
     />
   );
-  const buildApp = (): ReactElement =>
+  const buildApp = (lang: LangData, services: ShellServices): ReactElement =>
     heroes === null ? (
-      buildShell()
+      buildShell(lang, services)
     ) : (
       <HeroesHost
         controller={heroes}
@@ -270,12 +309,31 @@ async function start(): Promise<void> {
           ? { testHooks: { sendCounts: counting.counts } }
           : {})}
       >
-        {buildShell()}
+        {buildShell(lang, services)}
       </HeroesHost>
     );
   function Root(): ReactElement {
     useSettingsRuntime(settingsStore);
-    return buildApp();
+    const language = useSetting("general.language");
+    useEffect(() => {
+      void langSwitcher.switchTo(language);
+    }, [language]);
+    const current = useSyncExternalStore(
+      langSwitcher.subscribe,
+      langSwitcher.current,
+    );
+    const services = useMemo(
+      (): ShellServices =>
+        current === lang
+          ? bootServices
+          : {
+              ...bootServices,
+              lang: current,
+              actorLang: createActorLang(current),
+            },
+      [current],
+    );
+    return buildApp(current, services);
   }
   createRoot(root).render(
     <StrictMode>

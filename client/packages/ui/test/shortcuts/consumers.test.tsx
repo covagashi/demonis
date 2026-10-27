@@ -60,6 +60,40 @@ describe("Dialog acceptDialog", () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
+  it("acceptDialog key does not confirm destructive dialogs", () => {
+    const onConfirm = vi.fn();
+    const danger = (props: { acceptOnEnter?: boolean }) => (
+      <Dialog
+        open
+        tone="danger"
+        onCancel={() => {}}
+        onConfirm={onConfirm}
+        title="Borrar"
+        confirmLabel="Borrar"
+        {...props}
+      />
+    );
+    const { rerender } = render(danger({}));
+    expect(pressShortcut("acceptDialog")).toBe(false);
+    expect(onConfirm).not.toHaveBeenCalled();
+    // Se puede pedir a mano en uno destructivo, y quitar en uno normal.
+    rerender(danger({ acceptOnEnter: true }));
+    act(() => void pressShortcut("acceptDialog"));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    rerender(
+      <Dialog
+        open
+        acceptOnEnter={false}
+        onCancel={() => {}}
+        onConfirm={onConfirm}
+        title="Seguro"
+        confirmLabel="Aceptar"
+      />,
+    );
+    expect(pressShortcut("acceptDialog")).toBe(false);
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
   it("acceptDialog key does nothing with the dialog closed or the confirm disabled", () => {
     const onConfirm = vi.fn();
     const { rerender } = render(dialog(false, onConfirm));

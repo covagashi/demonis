@@ -37,13 +37,14 @@ describe("shortcutContext", () => {
     expect(shortcutContext()).toEqual({ active: ["world"], typing: true });
   });
 
-  it("codePad, fm and dialog follow their open windows, most specific first", () => {
+  it("codePad, dialog and fm follow their open windows, most specific first", () => {
     document.body.innerHTML =
       '<div data-world-status="ready"></div><div data-shortcut-context="dialog"></div><div data-shortcut-context="codePad"></div><div data-shortcut-context="fm"></div>';
+    // Un diálogo modal va por encima de la ventana del taller: su `Enter` gana al de `mergeRune`.
     expect(shortcutContext().active).toEqual([
       "codePad",
-      "fm",
       "dialog",
+      "fm",
       "world",
     ]);
   });

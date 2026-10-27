@@ -28,8 +28,12 @@ import {
 } from "../shortcuts/ShortcutDispatcher";
 import { toggleFullscreen } from "./fullscreen";
 
-/** Contextos que una ventana abierta declara con `data-shortcut-context`, de más a menos específico. */
-const WINDOW_CONTEXTS = ["codePad", "fm", "dialog"] as const;
+/**
+ * Contextos que una ventana abierta declara con `data-shortcut-context`, de más a menos específico.
+ * `dialog` va antes que `fm`: un diálogo modal tapa el taller y su `Enter` (`acceptDialog`) debe
+ * ganar al `Enter` de `mergeRune`.
+ */
+const WINDOW_CONTEXTS = ["codePad", "dialog", "fm"] as const;
 
 /**
  * Contexto activo de los atajos: `chatInput` con el foco dentro del campo del chat, `codePad`, `fm`

@@ -349,8 +349,10 @@ El informe incluye la tabla de cableado de T6, la regla de `docs/daynight.md` co
 
 | # | Pregunta | Impacto | Opción provisional |
 |---|---|---|---|
-| 1 | ¿Qué música suena en combate? `AUMC` tiene `FIGHT_*` por zona, pero la regla del Flash no está documentada | Bajo | Se mantiene la del mapa; T8 o T2 anotan la regla si aparece en el AS2 |
-| 2 | Sonido de mensaje de gremio (`OPTION_GUILDMESSAGESOUND`): no se sabe qué efecto usa | Bajo | La opción no se ofrece hasta encontrar el nombre; backlog |
-| 3 | Defectos de atajos: distribución 3 (EE. UU.) del lang traducida a teclas físicas, también para teclados españoles | Bajo | Sí; el usuario los reasigna en la pestaña Atajos |
-| 4 | Significado de `o` en `SSK` («desactivado mientras se escribe») | Bajo | Se aplica como `whileTyping = !o`; un test por acción lo fija |
-| 5 | Volúmenes por defecto (80, 60, 80, 60, 70) | Bajo | Esos; se ajustan con el usuario tras el e2e |
+| 1 | ¿Qué música suena en combate? `AUMC` tiene `FIGHT_*` por zona, pero la regla del Flash no está documentada | Bajo | Se mantiene la del mapa, aplicada (T2, 27-oct-2026): la música no cambia al entrar en pelea. T8 encontró la regla del AS2 (al empezar la pelea, una música al azar de la lista `m` de la subárea, `AudioEvents.onGameStart`; al terminar vuelve la del mapa) y no se implementó; queda en `docs/backlog.md` («Sprint 30, revisión final») |
+| 2 | Sonido de mensaje de gremio (`OPTION_GUILDMESSAGESOUND`): no se sabe qué efecto usa | Bajo | La opción no se ofrece hasta encontrar el nombre, aplicada (T3 y T7, 27-oct-2026): `SettingsV1` no la tiene; backlog |
+| 3 | Defectos de atajos: distribución 3 (EE. UU.) del lang traducida a teclas físicas, también para teclados españoles | Bajo | Sí, aplicada (T4, 27-oct-2026), con las ampliaciones del orquestador (`openOptions` `O`, `openJobs` `J`, `replyLastWhisper` `R`, `passTurn` con `Espacio` alternativo) y `mergeRune` `Enter` (revisión final, el lang no trae tecla) |
+| 4 | Significado de `o` en `SSK` («desactivado mientras se escribe») | Bajo | Se aplica como `whileTyping = !o`, aplicada (T4, 27-oct-2026): lo fija el test `derives whileTyping from the lang (!o) except where the sprint fixes it`; salvo `toggleFightInfos`, `codeNext`, `codePrevious` y `codeClear`, que el sprint fija en «sí». Además, con el foco en un campo ninguna combinación que escriba un carácter dispara |
+| 5 | Volúmenes por defecto (80, 60, 80, 60, 70) | Bajo | Esos, aplicada (T3, 27-oct-2026); se ajustan con el usuario tras el e2e |
+| 6 | ¿`Enter` (`acceptDialog`) confirma también los diálogos destructivos? | Bajo | No (revisión final, 27-oct-2026): `Dialog` acepta con `Enter` salvo con `tone="danger"` (prop `acceptOnEnter`); borrar personaje, abandonar el combate, liberar o castrar una montura, expulsar o dejar el gremio y quitar héroes o equipos solo se confirman con el botón |
+| 7 | Opacidad del chat por defecto (`chat.opacity`) | Bajo | 70 %, la de la maqueta aprobada (`menus.js`), aplicada (T3 y T6a): el fondo del chat pasa del 62 % fijo del sprint 16 al 70 %; las historias `hud--chat--*` del catálogo se regeneraron en la revisión final |

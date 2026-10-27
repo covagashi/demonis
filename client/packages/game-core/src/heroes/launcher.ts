@@ -134,6 +134,7 @@ export function createHeroLauncher(deps: HeroLauncherDeps): HeroLauncher {
         type: "login",
         account: secret.account,
         password: secret.password,
+        ...(deps.language === undefined ? {} : { language: deps.language() }),
         ...(slot?.serverId === undefined ? {} : { serverId: slot.serverId }),
         ...(wantedCharacter === null
           ? {}

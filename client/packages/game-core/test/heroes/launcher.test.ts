@@ -94,6 +94,7 @@ function setup(
     slots: [],
     compositions: [],
   },
+  language?: () => "es" | "fr",
 ): Setup {
   const clock = createFakeClock(0);
   const sessions = new Map<SessionId, FakeSession>();
@@ -128,6 +129,7 @@ function setup(
     secrets: { get: async (key) => secrets[key] },
     roster: () => roster,
     clock,
+    ...(language === undefined ? {} : { language }),
   });
   return { manager, launcher, sessions, created, released };
 }
@@ -157,6 +159,22 @@ const TWO_CHARACTERS = [
 ] as never;
 
 describe("launcher", () => {
+  it("launcher: hero login uses the language setting of each new connection", async () => {
+    let language: "es" | "fr" = "fr";
+    const s = setup(
+      { "secondary-2": secret("dctest2") },
+      undefined,
+      () => language,
+    );
+    s.manager.enable();
+    const id = s.manager.add("b");
+    void s.manager.connect(id, { background: true });
+    await flush();
+    expect(sent(s, id)[0]).toMatchObject({ type: "login", language: "fr" });
+    language = "es";
+    expect(sent(s, id)[0]).toMatchObject({ language: "fr" });
+  });
+
   it("launcher: picks only server with characters", async () => {
     const s = setup({ "secondary-2": secret("dctest2") });
     s.manager.enable();

@@ -127,7 +127,13 @@ export interface WorldInputHandle {
   cancelMode(): boolean;
   /** Atajo `showTriggers`: pide y destella las casillas de salida. */
   showTriggers(): void;
-  /** Tecla soltada (sprint 18: `Espacio` sin arrastrar = «Pasar turno»). */
+  /**
+   * El atajo `passTurn` coincidió con `Espacio` (su alternativo por defecto): al soltar sin arrastrar
+   * se pasará el turno. Sin esta llamada el `Espacio` solo panea, así que quitar o cambiar el
+   * alternativo en la pestaña Atajos lo desactiva de verdad.
+   */
+  armSpacePass(): void;
+  /** Tecla soltada (sprint 18: `Espacio` sin arrastrar = «Pasar turno» si el atajo lo armó). */
   keyUp(
     e: Pick<KeyboardEvent, "key"> & Partial<Pick<KeyboardEvent, "code">>,
   ): boolean;
@@ -194,6 +200,8 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
   let cursor: WorldCursor = "default";
   let spaceHeld = false;
   let spaceDragged = false;
+  /** El despachador reconoció `Espacio` como atajo de `passTurn` en esta pulsación. */
+  let spacePassArmed = false;
 
   const now = (): number => deps.now?.() ?? Date.now();
   const notify = (reason: string): void => {
@@ -654,6 +662,9 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       setMode(MOVE);
       return true;
     },
+    armSpacePass() {
+      spacePassArmed = true;
+    },
     showTriggers() {
       const result = deps.run({ type: "showTriggers" });
       if (result.ok && result.cells !== undefined && result.cells.length > 0) {
@@ -661,9 +672,14 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       }
     },
     keyUp(e) {
-      if (!isSpace(e) || !spaceHeld) return false;
+      if (!isSpace(e)) return false;
+      const armed = spacePassArmed;
+      spacePassArmed = false;
+      if (!spaceHeld) return false;
       spaceHeld = false;
-      if (spaceDragged || inFight()?.fight?.phase !== "active") return false;
+      if (!armed || spaceDragged || inFight()?.fight?.phase !== "active") {
+        return false;
+      }
       passTurn();
       return true;
     },
