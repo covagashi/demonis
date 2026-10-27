@@ -55,7 +55,7 @@ A partir del sprint 12 se sigue en serie, en orden numérico.
 | 28 | Demonis: clases modernas, doble clase, Prestige y equipamientos rápidos | SONNET + OPUS | No |
 | 29 | Demonis: Frigost, misiones, compañeros, SmartLoot y Gladiatrool | SONNET | No |
 | 30 | Audio, ajustes, atajos de teclado e i18n | SONNET | Indirecto |
-| 31 | Empaquetado: instalador de Windows, distribución de assets y actualización | SONNET | No |
+| 31 | Empaquetado para Windows, macOS y Linux, distribución de assets y actualización | SONNET | No |
 | 32 | Paridad final y retirada del cliente Flash | OPUS (revisión) + SONNET | Cierre |
 
 Primer corte de producto: **fin del sprint 18** (login, mapa, movimiento y pelea en la app).
