@@ -32,21 +32,17 @@ describe("audio", () => {
     const id = index.effectNames.HIT_DEFAUT;
     expect(id).toBe(466);
     expect(index.effects[String(id)]).toEqual({
-      file: "audio/fx/fx_466.mp3",
+      file: "fx/fx_466.mp3",
       volume: 70,
       loop: false,
     });
     expect(fs.existsSync(out("audio", "fx", "fx_466.mp3"))).toBe(true);
-    expect(index.musics["128"]?.file.startsWith("audio/music/")).toBe(true);
+    expect(index.musics["128"]?.file.startsWith("music/")).toBe(true);
     expect(Object.keys(index.ambiances).length).toBe(20);
   });
 
-  it("only speakingItems 1..3 are missing", () => {
+  it("only speakingItems 1..3 and EVENT are missing", () => {
     const index = readJson<AudioIndex>(out("audio", "index.json"));
-    expect(index.missing).toEqual([
-      "speakingItems_1",
-      "speakingItems_2",
-      "speakingItems_3",
-    ]);
+    expect(index.missing).toEqual([758, 759, 760, 766]);
   });
 });

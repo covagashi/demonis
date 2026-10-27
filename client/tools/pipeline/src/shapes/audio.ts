@@ -86,73 +86,132 @@ export function extractSounds(
 export interface AudioLang {
   AUE: Record<string, { f: string; v: number; l: boolean }>;
   AUEC: Record<string, number>;
-  AUM: Record<string, { f: string; l: boolean }>;
+  AUM: Record<string, { f: string; v: number; l: boolean }>;
+  AUMC: Record<string, number>;
   AUA: Record<
     string,
     { n: number[]; bg: number[]; mind: number; maxd: number }
   >;
+  AUAC: Record<string, number>;
 }
 
+/** `assets-out/audio/index.json` (ampliación de C6, sprint 30). Rutas relativas a `audio/`. */
 export interface AudioIndex {
+  version: 1;
   effects: Record<string, { file: string; volume: number; loop: boolean }>;
   effectNames: Record<string, number>;
-  musics: Record<string, { file: string; loop: boolean }>;
+  musics: Record<string, { file: string; volume: number; loop: boolean }>;
+  musicNames: Record<string, number>;
   ambiances: Record<
     string,
     {
       noises: number[];
-      background: number[];
-      minDelay: number;
-      maxDelay: number;
+      backgrounds: number[];
+      minDelaySec: number;
+      maxDelaySec: number;
     }
   >;
-  missing: string[];
+  ambianceNames: Record<string, number>;
+  /** Ids de efecto sin fichero o sin sonido real (`EVENT`), orden numérico. */
+  missing: number[];
 }
+
+/** `GAME_EVENT` apunta a `f: "EVENT"`, que no es un efecto de juego: se trata como sin fichero. */
+const IGNORED_EFFECT_FILE = "EVENT";
 
 const byNumber = (a: string, b: string): number => Number(a) - Number(b);
 
-/** Índice de audio a partir de la familia `audio` de `lang/es` (sprint 06). */
+/**
+ * Índice de audio a partir de la familia `audio` de `lang/es` (sprint 06). `effectFiles` y
+ * `musicFiles` van del campo `f` del lang (`fx_466.mp3`) al nombre real del fichero.
+ */
 export function buildAudioIndex(
   lang: AudioLang,
   effectFiles: Map<string, string>,
   musicFiles: Map<string, string>,
 ): AudioIndex {
   const index: AudioIndex = {
+    version: 1,
     effects: {},
     effectNames: { ...lang.AUEC },
     musics: {},
+    musicNames: { ...lang.AUMC },
     ambiances: {},
+    ambianceNames: { ...lang.AUAC },
     missing: [],
   };
   for (const id of Object.keys(lang.AUE).sort(byNumber)) {
     const e = lang.AUE[id] as { f: string; v: number; l: boolean };
-    const file = effectFiles.get(e.f);
+    const file = e.f === IGNORED_EFFECT_FILE ? undefined : effectFiles.get(e.f);
     if (file === undefined) {
-      index.missing.push(e.f);
+      index.missing.push(Number(id));
       continue;
     }
-    index.effects[id] = { file: `audio/fx/${file}`, volume: e.v, loop: e.l };
+    index.effects[id] = { file: `fx/${file}`, volume: e.v, loop: e.l };
   }
   for (const id of Object.keys(lang.AUM).sort(byNumber)) {
-    const m = lang.AUM[id] as { f: string; l: boolean };
+    const m = lang.AUM[id] as { f: string; v: number; l: boolean };
     const file = musicFiles.get(m.f);
-    if (file === undefined) {
-      index.missing.push(m.f);
-      continue;
-    }
-    index.musics[id] = { file: `audio/music/${file}`, loop: m.l };
+    if (file === undefined) continue;
+    index.musics[id] = { file: `music/${file}`, volume: m.v, loop: m.l };
   }
-  index.missing.sort();
   for (const id of Object.keys(lang.AUA).sort(byNumber)) {
     const a = lang.AUA[id] as AudioLang["AUA"][string];
     index.ambiances[id] = {
       noises: a.n,
-      background: a.bg,
-      minDelay: a.mind,
-      maxDelay: a.maxd,
+      backgrounds: a.bg,
+      minDelaySec: a.mind,
+      maxDelaySec: a.maxd,
     };
   }
   return index;
+}
+
+function readAudioLang(paths: PipelinePaths): AudioLang {
+  const langPath = path.join(paths.out, "lang", "es", "audio.json");
+  if (!fs.existsSync(langPath)) {
+    throw new Error(
+      `falta ${langPath}: ejecuta antes \`pnpm pipeline data-lang\``,
+    );
+  }
+  return JSON.parse(fs.readFileSync(langPath, "utf8")) as AudioLang;
+}
+
+/**
+ * Etapa `audio-index`: reconstruye solo `audio/index.json` desde `lang/es/audio.json` y el
+ * listado real de `audio/fx` y `audio/music`, sin tocar ni reconvertir ningún MP3.
+ */
+export async function stageAudioIndex(
+  paths: PipelinePaths,
+): Promise<AudioStageResult> {
+  // El campo `f` del lang puede venir con o sin `.mp3` (como el nombre de export del SWF).
+  const list = (dir: string): Map<string, string> =>
+    new Map(
+      fs
+        .readdirSync(path.join(paths.out, "audio", dir))
+        .filter((f) => f.endsWith(".mp3"))
+        .flatMap((f) => [
+          [f, f],
+          [f.slice(0, -".mp3".length), f],
+        ]) as [string, string][],
+    );
+  const fx = list("fx");
+  const music = list("music");
+  const index = buildAudioIndex(readAudioLang(paths), fx, music);
+  fs.writeFileSync(
+    path.join(paths.out, "audio", "index.json"),
+    stableStringify(index),
+  );
+  console.log(
+    `audio-index: ${Object.keys(index.effects).length} efectos, ${Object.keys(index.musics).length} músicas, ${index.missing.length} sin fichero`,
+  );
+  return {
+    code: 0,
+    effects: fx.size,
+    musics: music.size,
+    errors: [],
+    missing: index.missing,
+  };
 }
 
 export interface AudioStageResult {
@@ -160,7 +219,7 @@ export interface AudioStageResult {
   effects: number;
   musics: number;
   errors: string[];
-  missing: string[];
+  missing: number[];
 }
 
 /** Etapa `shapes-audio`: MP3 sin recodificar y `audio/index.json`. */
@@ -187,13 +246,7 @@ export async function stageShapesAudio(
   const fx = run("audio/effects.swf", fxDir);
   const music = run("audio/musics.swf", musicDir);
 
-  const langPath = path.join(paths.out, "lang", "es", "audio.json");
-  if (!fs.existsSync(langPath)) {
-    throw new Error(
-      `falta ${langPath}: ejecuta antes \`pnpm pipeline data-lang\``,
-    );
-  }
-  const lang = JSON.parse(fs.readFileSync(langPath, "utf8")) as AudioLang;
+  const lang = readAudioLang(paths);
   const index = buildAudioIndex(
     lang,
     new Map(fx.map((s) => [s.name, s.file])),

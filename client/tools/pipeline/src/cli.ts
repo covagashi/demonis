@@ -13,7 +13,7 @@ import { stageDataLang } from "./data/lang";
 import { stageDataMaps } from "./data/maps";
 import { stagePublish } from "./manifest/publish";
 import { stageShapesArtworks } from "./shapes/artworks";
-import { stageShapesAudio } from "./shapes/audio";
+import { stageAudioIndex, stageShapesAudio } from "./shapes/audio";
 import { stageShapesBackgrounds } from "./shapes/backgrounds";
 import { stageDemonisAchievements } from "./shapes/demonis-achievements";
 import { stageShapesDemonis } from "./shapes/demonis-images";
@@ -179,6 +179,7 @@ const STAGES: Record<string, Stage> = {
   "shapes-review": async (paths) => (await stageShapesReview(paths)).code,
   "ui-art": async (paths) => (await stageUiArt(paths)).code,
   "shapes-audio": async (paths) => (await stageShapesAudio(paths)).code,
+  "audio-index": async (paths) => (await stageAudioIndex(paths)).code,
   "shapes-demonis": async (paths, opts) =>
     (await stageShapesDemonis(paths, shapesOpts(opts))).code,
   sprites: async (paths, opts) =>
