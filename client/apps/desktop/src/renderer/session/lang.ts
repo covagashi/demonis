@@ -15,6 +15,7 @@ import {
   withGladiatroolSpells,
   withModernSpells,
 } from "@dc/game-core";
+import { getLangOverrides } from "@dc/ui";
 
 /** Familias de `createActorLang` (`packages/game-core/src/actors/lang.ts`). */
 export const ACTOR_LANG_FAMILIES: readonly string[] = [
@@ -73,28 +74,60 @@ export const QUEST_LANG_FAMILIES: readonly string[] = ["quests"];
 
 export const DEFAULT_LOCALE = "es";
 
+/** Idioma de respaldo de las familias que faltan en el idioma pedido (A §5.3, INFERIDO). */
+export const FALLBACK_LOCALE = "fr";
+
+/** Lee `<assetsBaseUrl>lang/<idioma>/<familia>.json`; lanza si no se puede leer. */
+async function fetchFamily(
+  assetsBaseUrl: string,
+  locale: string,
+  family: string,
+  fetcher: (url: string) => Promise<Response>,
+): Promise<{ url: string; data: unknown }> {
+  const url = `${assetsBaseUrl}lang/${locale}/${family}.json`;
+  const res = await fetcher(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return { url, data: (await res.json()) as unknown };
+}
+
+/**
+ * Carga las familias del idioma pedido. Una familia que falta en ese idioma se toma de `fr`
+ * (sprint 30, T5) y, si tampoco está, se omite con un aviso. Sobre la familia `lang` se fusionan
+ * los textos de `lang-overrides/<idioma>.json` (`overrides`, por defecto los de `@dc/ui`).
+ */
 export async function loadLang(
   assetsBaseUrl: string,
   locale: string = DEFAULT_LOCALE,
   families: readonly string[] = ACTOR_LANG_FAMILIES,
   fetcher: (url: string) => Promise<Response> = (url) => fetch(url),
   warn: (message: string) => void = (m) => console.warn(m),
+  overrides: Readonly<Record<string, string>> = getLangOverrides(locale),
 ): Promise<LangData> {
   const data: Record<string, unknown> = {};
   await Promise.all(
     families.map(async (family) => {
-      const url = `${assetsBaseUrl}lang/${locale}/${family}.json`;
       try {
-        const res = await fetcher(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        data[family] = (await res.json()) as unknown;
+        try {
+          data[family] = (
+            await fetchFamily(assetsBaseUrl, locale, family, fetcher)
+          ).data;
+        } catch (error) {
+          if (locale === FALLBACK_LOCALE) throw error;
+          data[family] = (
+            await fetchFamily(assetsBaseUrl, FALLBACK_LOCALE, family, fetcher)
+          ).data;
+        }
       } catch (error) {
         warn(
-          `lang: no se pudo leer ${url}: ${error instanceof Error ? error.message : String(error)}`,
+          `lang: no se pudo leer ${assetsBaseUrl}lang/${locale}/${family}.json: ${error instanceof Error ? error.message : String(error)}`,
         );
       }
     }),
   );
+  const base = data.lang;
+  if (isRecord(base) && Object.keys(overrides).length > 0) {
+    data.lang = { ...base, ...overrides };
+  }
   let frozen: LangData = Object.freeze(data);
   // Sprint 28, T4: los hechizos de las clases 21 a 27 no están en `lang.spells`.
   if (families.includes("spells")) {

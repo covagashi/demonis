@@ -1,3 +1,4 @@
+import { t } from "@dc/ui";
 import type { ReactElement } from "react";
 
 import type { WorldStatus } from "./worldStatus";
@@ -22,7 +23,7 @@ export function WorldOverlay({
     case "empty":
       return (
         <div className="world-overlay world-overlay--solid">
-          <p className="world-message">Sin personaje conectado</p>
+          <p className="world-message">{t("world.overlay.empty")}</p>
         </div>
       );
     case "loading":
@@ -31,7 +32,7 @@ export function WorldOverlay({
           <div
             className="world-spinner"
             role="status"
-            aria-label="Cargando el mapa"
+            aria-label={t("world.overlay.loading")}
           />
         </div>
       );
@@ -39,11 +40,11 @@ export function WorldOverlay({
       return (
         <div className="world-overlay world-overlay--solid">
           <p className="world-message">
-            No se pudo cargar el mapa {status.mapId}
+            {t("world.overlay.error", { mapId: status.mapId })}
           </p>
           <p className="world-detail">{status.detail}</p>
           <button type="button" className="world-retry" onClick={onRetry}>
-            Reintentar
+            {t("world.overlay.retry")}
           </button>
         </div>
       );
@@ -53,7 +54,7 @@ export function WorldOverlay({
           <div
             className="world-spinner"
             role="status"
-            aria-label="Cargando el mapa"
+            aria-label={t("world.overlay.loading")}
           />
         </div>
       ) : null;

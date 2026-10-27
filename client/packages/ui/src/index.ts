@@ -85,7 +85,7 @@ export {
   TurnControls,
   TurnTimeline,
 } from "./fight";
-export { formatNumber, toRoman } from "./format";
+export { toRoman } from "./format";
 export type {
   AccountDialogProps,
   AccountInitial,
@@ -203,8 +203,16 @@ export {
   QuickBar,
   SPELL_DRAG_TYPE,
 } from "./hud";
-export type { I18nKey, I18nParams } from "./i18n";
-export { t } from "./i18n";
+export type { I18nKey, I18nParams, Language } from "./i18n";
+export {
+  getLanguage,
+  LANGUAGES,
+  setLanguage,
+  t,
+  useLanguage,
+} from "./i18n";
+export { formatDate, formatNumber } from "./i18n/format";
+export { getLangOverrides } from "./i18n/langOverrides";
 export type {
   CharacteristicsPanelProps,
   InventoryPanelProps,
