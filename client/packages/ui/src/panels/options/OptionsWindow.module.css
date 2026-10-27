@@ -1,0 +1,140 @@
+/* Maqueta v13 `30-opciones`: ventana 720×560, navegación de 160 y filas de pergamino. */
+.tabs {
+  height: 100%;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+.section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.heading {
+  flex: none;
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+}
+
+.rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  padding-right: var(--space-1);
+  overflow-y: auto;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: calc(46 * var(--u));
+  padding: 0 var(--space-4);
+  background: var(--c-parch-100);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-l);
+}
+
+.row > * {
+  flex: 1;
+}
+
+.sliderRow {
+  display: grid;
+  grid-template-columns: calc(130 * var(--u)) 1fr calc(40 * var(--u));
+  gap: var(--space-3);
+}
+
+.rowLabel {
+  font-size: var(--fs-m);
+}
+
+.sliderValue {
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.banner {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--c-danger-bg);
+  border: var(--bw-2) solid var(--c-danger);
+  border-radius: var(--radius-m);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+}
+
+.testRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--space-3);
+}
+
+.footnote {
+  flex: 1;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+/* ---- Pestaña Atajos (solo lectura) ---- */
+
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-s);
+}
+
+.table thead th {
+  padding: var(--space-1) var(--space-2);
+  background: var(--c-wood-500);
+  color: var(--c-text-inverse);
+  text-align: left;
+}
+
+.table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: var(--bw-1) solid var(--c-line);
+}
+
+.category {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  font-size: var(--fs-s);
+  text-align: left;
+  color: var(--c-text-muted);
+}
+
+.key {
+  padding: 0 var(--space-2);
+  background: var(--c-field);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-s);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+}

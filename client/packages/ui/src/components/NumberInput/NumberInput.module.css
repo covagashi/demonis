@@ -60,3 +60,18 @@
   opacity: 0.5;
   cursor: default;
 }
+
+/* Variante en fila (maqueta de Opciones): etiqueta a la izquierda, campo a la derecha. */
+.inline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.inline .label {
+  font-size: var(--fs-m);
+  font-weight: normal;
+  color: var(--c-text);
+}

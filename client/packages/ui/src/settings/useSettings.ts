@@ -5,6 +5,7 @@
 
 import {
   type SettingPath,
+  type SettingsSection,
   type SettingsV1,
   type SettingValue,
   systemClock,
@@ -98,4 +99,9 @@ export function setSetting<P extends SettingPath>(
   value: SettingValue<P>,
 ): SetResult {
   return current().set(path, value);
+}
+
+/** Vuelve a los defectos una sección (botón «Restablecer esta sección» de Opciones). */
+export function resetSettings(section?: SettingsSection): void {
+  current().reset(section);
 }

@@ -401,7 +401,13 @@ export function WorldHost({
   // biome-ignore lint/correctness/useExhaustiveDependencies: `state`, `model` y los ajustes son los disparadores
   useEffect(() => {
     input.current?.sync();
-  }, [view, state, model, fightSettings.advancedLos]);
+  }, [
+    view,
+    state,
+    model,
+    fightSettings.advancedLos,
+    fightSettings.showMoveRange,
+  ]);
 
   // Gancho de pruebas (solo `NODE_ENV=test`, sprint 18): vista, cámara, marcas, modo y efectos.
   useEffect(() => {

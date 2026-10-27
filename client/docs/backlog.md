@@ -527,3 +527,15 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - Gladiatrool (sprint 29, revisión final): `YEQ` (y `GD`/`GI`) salen como respuesta automática aunque la puerta esté cerrada; con una confirmación pendiente real el servidor los contesta con `BN`. Inofensivo hoy (el `BN` no se toma por inesperado con la espera abierta), pero `YEQ` podría retenerse como los envíos de los temporizadores.
 - Mapa del mundo (sprint 29, revisión final): la capa «Misiones en curso» sigue vacía; ya hay diario (`state.quests`) y coordenadas de objetivos en `questView`, así que se puede rellenar.
 - Gladiatrool (sprint 29, revisión de T6): `arg` con caracteres de control no se rechaza en local; `onGladiaTimer` repite `"gladia-view"` y `300` en vez de las constantes; la cola retenida de la puerta no tiene tope.
+
+## Sprint 30, T6a: opciones ocultas (`HIDDEN_SETTINGS` en `packages/ui/src/settings/uiSchema.ts`)
+
+El ajuste existe en `SettingsV1` y se guarda, pero no tiene consumidor en el cliente, así que no se enseña en «Opciones»:
+
+- `display.transparentPlayers` (`OPTION_TRANSPARENCY`): el renderer del mundo no tiene transparencia de jugadores (sprint 13 solo hizo `showAllNames` y `viewAllMonstersInGroup`). Hace falta un `setActorOptions({ transparentPlayers })` en `@dc/world` con alfa sobre los actores `player`.
+- `combat.fightAnimations` (`OPTION_FIGHT_ANIMATIONS`): el secuenciador de efectos (`WorldFx`) no distingue una pelea «sin animaciones»; hace falta un modo que salte los movimientos y proyectiles y aplique solo el resultado.
+- `combat.hideLevelPopup` (`DemonisHideLevelPopup`): el cliente no tiene ventana de subida de nivel; se activa cuando exista.
+- `chat.censorship` (`OPTION_CENSORSHIP_FILTER`): no hay filtro de palabras ofensivas en el chat; hace falta la lista de palabras (lang) y un filtro en `ChatLog`.
+- Pendiente de T7/T9: la ventana «Opciones» no tiene filas para `display.showGrid`, `showCoords`, `showAllMonsters`, `dayNight` ni para los interruptores de combate (`fightAnimations`, `hideFightResult`, `lightEndFight`, `showMoveRange`, `highlightTargets`, `turnStartSound`, `chatFightInfo`); los consumidores ya leen el almacén.
+- `general.language`: cambia en caliente el texto de la interfaz (T5/T7) y el idioma del login para conexiones nuevas, pero los datos del juego (`LangData`) se cargan al arrancar con el idioma guardado; recargarlos en caliente exige que las sesiones acepten un `LangData` nuevo.
+- Los héroes extra (`launcher.ts`) conectan con el idioma `es` por defecto, no con `general.language`.

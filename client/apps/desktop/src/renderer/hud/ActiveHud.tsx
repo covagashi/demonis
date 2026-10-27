@@ -54,7 +54,7 @@ import { openFightResult } from "../fight/resultStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
 import { useItemIconResolver } from "../panels/itemIcons";
 import { togglePanel } from "../panels/panelStore";
-import { openWindow } from "../panels/windowStore";
+import { openWindow, toggleWindow } from "../panels/windowStore";
 import { useFightSettings } from "../settings/useFightSettings";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { setMapFlag, useMapFlag } from "./flagStore";
@@ -400,8 +400,11 @@ export function ActiveBanner({
           "worldMap",
           "friends",
           "guild",
+          "options",
         ],
-        onOpenPanel: togglePanel,
+        // «Opciones» es una ventana de `windowStore` (sprint 30, T7); el resto, de `panelStore`.
+        onOpenPanel: (id) =>
+          id === "options" ? toggleWindow("options") : togglePanel(id),
         heroes: {
           open: heroesPanel?.open ?? false,
           available: heroesPanel !== null,

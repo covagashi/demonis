@@ -40,3 +40,44 @@
 .panel {
   padding: var(--space-3) 0;
 }
+
+/* Navegación vertical (maqueta de Opciones): pestañas a la izquierda, panel a la derecha. */
+.vertical {
+  flex-direction: row;
+  gap: var(--space-4);
+}
+
+.vertical .list {
+  flex: none;
+  flex-direction: column;
+  width: calc(160 * var(--u));
+  border-bottom: 0;
+}
+
+.vertical .tab {
+  height: calc(36 * var(--u));
+  border-radius: var(--radius-l);
+  background: var(--c-parch-100);
+  font-size: var(--fs-m);
+  text-align: left;
+}
+
+.vertical .tab:hover:not([data-active]):not([data-disabled]) {
+  background: var(--c-parch-300);
+}
+
+.vertical .tab[data-active] {
+  background: var(--c-wood-800);
+}
+
+.vertical .panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.vertical .panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
