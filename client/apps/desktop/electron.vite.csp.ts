@@ -7,14 +7,14 @@ import type { Plugin } from "vite";
  * Sin `unsafe-eval`: `@dc/world` importa `pixi.js/unsafe-eval`.
  */
 export const T4_CSP =
-  "default-src 'self'; img-src 'self' data: dca:; script-src 'self'; worker-src 'self' blob:; connect-src 'self' dca:";
+  "default-src 'self'; img-src 'self' data: dca:; script-src 'self'; worker-src 'self' blob:; media-src 'self' dca:; connect-src 'self' dca:";
 
 /**
  * CSP relajada solo en `serve`: el preámbulo de React refresh es un script inline
  * y el HMR de Vite habla por ws://localhost:* y http://localhost:*.
  */
 export const DEV_CSP =
-  "default-src 'self'; img-src 'self' data: dca:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self' dca: ws://localhost:* http://localhost:*";
+  "default-src 'self'; img-src 'self' data: dca:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; media-src 'self' dca:; connect-src 'self' dca: ws://localhost:* http://localhost:*";
 
 export function relaxCspForDev(html: string): string {
   return html.replace(T4_CSP, DEV_CSP);
