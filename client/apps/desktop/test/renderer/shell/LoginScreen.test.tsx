@@ -1,4 +1,7 @@
 // @vitest-environment jsdom
+
+import { createFakeClock } from "@dc/game-core";
+import { createSettingsStore, installSettingsStore } from "@dc/ui";
 import { act, cleanup, fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -31,6 +34,28 @@ describe("LoginScreen", () => {
     expect(source.intents).toEqual([]);
   });
 
+  it("general.language goes to the login intent for new connections", async () => {
+    const store = createSettingsStore(undefined, createFakeClock());
+    installSettingsStore(store);
+    store.set("general.language", "fr");
+    const source = fakeSource(stateWith("idle", null));
+    await renderShell(source);
+    type("Cuenta", "dctest1");
+    type("Contraseña", "secreto");
+    fireEvent.submit(
+      screen.getByLabelText("Contraseña").closest("form") as HTMLFormElement,
+    );
+    expect(source.intents).toEqual([
+      {
+        type: "login",
+        account: "dctest1",
+        password: "secreto",
+        language: "fr",
+      },
+    ]);
+    installSettingsStore(undefined);
+  });
+
   it("LoginScreen: Enter submits", async () => {
     const services = fakeServices();
     const source = fakeSource(stateWith("idle", null));
@@ -41,7 +66,12 @@ describe("LoginScreen", () => {
       screen.getByLabelText("Contraseña").closest("form") as HTMLFormElement,
     );
     expect(source.intents).toEqual([
-      { type: "login", account: "dctest1", password: "secreto" },
+      {
+        type: "login",
+        account: "dctest1",
+        password: "secreto",
+        language: "es",
+      },
     ]);
     expect(services.saveLoginSettings).toHaveBeenCalledWith({
       rememberedAccount: "dctest1",

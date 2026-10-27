@@ -25,6 +25,7 @@ function event(over: Partial<WorldEvent>): WorldEvent {
 function setup(
   run: (intent: Intent) => IntentResult = () => ({ ok: true }),
   state: SessionState | null = null,
+  ignoreFastClicks?: boolean,
 ) {
   const handlers = new Map<WorldEventName, (e: WorldEvent) => void>();
   const flashCells = vi.fn();
@@ -45,6 +46,9 @@ function setup(
     },
     openMenu: vi.fn(),
     warn: vi.fn(),
+    ...(ignoreFastClicks === undefined
+      ? {}
+      : { getIgnoreFastClicks: () => ignoreFastClicks }),
   });
   return { handlers, flashCells, intents, handle };
 }
@@ -62,6 +66,17 @@ describe("WorldInput", () => {
     handlers.get("cellClick")?.(event({ cellId: 42 }));
     handlers.get("cellClick")?.(event({ cellId: 43, button: 2 }));
     expect(intents).toEqual([{ type: "moveTo", cell: 42 }]);
+  });
+
+  it("ignoreFastClicks off lets moveTo skip the 800 ms guard", () => {
+    const off = setup(undefined, null, false);
+    off.handlers.get("cellClick")?.(event({ cellId: 42 }));
+    expect(off.intents).toEqual([
+      { type: "moveTo", cell: 42, allowFast: true },
+    ]);
+    const on = setup(undefined, null, true);
+    on.handlers.get("cellClick")?.(event({ cellId: 42 }));
+    expect(on.intents).toEqual([{ type: "moveTo", cell: 42 }]);
   });
 
   it("WorldInput: left click on an edge bar sends edgeGo (sprint 29, T8)", () => {

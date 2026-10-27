@@ -3,7 +3,8 @@
  * Por sesión guarda las líneas `kind: "fight"` de `fightLogLines` de los eventos con `seq` mayor que
  * el último visto de esa pelea (`fightKey`) y los avisos de las intenciones rechazadas, cada una con
  * un `id` propio en un rango que no choca con el del reducer del chat. `ChatPanel` recibe la mezcla
- * con `selectChatLines` por `at` (`mergeChatLines`). Sobrevive al fin de la pelea.
+ * con `selectChatLines` por `at` (`mergeChatLines`). Sobrevive al fin de la pelea. `eventsToo = false` (`combat.chatFightInfo` apagado) deja solo los
+ * avisos de rechazo de intenciones.
  */
 
 import {
@@ -20,6 +21,8 @@ export const FIGHT_LOG_ID_BASE = 1_000_000_000;
 
 interface SessionLog {
   lines: readonly ChatLine[];
+  /** Solo los avisos de rechazo (sin los mensajes de eventos): `combat.chatFightInfo` apagado. */
+  notices: readonly ChatLine[];
   /** Último `seq` registrado por `fightKey`. */
   seen: Map<string, number>;
 }
@@ -36,18 +39,32 @@ function emit(): void {
 function logOf(sessionId: string): SessionLog {
   let log = logs.get(sessionId);
   if (log === undefined) {
-    log = { lines: EMPTY, seen: new Map() };
+    log = { lines: EMPTY, notices: EMPTY, seen: new Map() };
     logs.set(sessionId, log);
   }
   return log;
 }
 
-function append(log: SessionLog, added: readonly Omit<ChatLine, "id">[]): void {
+function append(
+  log: SessionLog,
+  added: readonly Omit<ChatLine, "id">[],
+  notice = false,
+): void {
   if (added.length === 0) return;
   const lines = [...log.lines];
-  for (const line of added) lines.push({ ...line, id: nextId++ });
+  const fresh: ChatLine[] = [];
+  for (const line of added) {
+    const withId = { ...line, id: nextId++ };
+    lines.push(withId);
+    fresh.push(withId);
+  }
   log.lines =
     lines.length > MAX_CHAT_LINES ? lines.slice(-MAX_CHAT_LINES) : lines;
+  if (notice) {
+    const kept = [...log.notices, ...fresh];
+    log.notices =
+      kept.length > MAX_CHAT_LINES ? kept.slice(-MAX_CHAT_LINES) : kept;
+  }
 }
 
 /**
@@ -75,14 +92,20 @@ export function pushFightNotice(
   text: string,
   at: number,
 ): void {
-  append(logOf(sessionId), [
-    { at, channel: "i", kind: "fight", parts: [{ t: "text", v: text }] },
-  ]);
+  append(
+    logOf(sessionId),
+    [{ at, channel: "i", kind: "fight", parts: [{ t: "text", v: text }] }],
+    true,
+  );
   emit();
 }
 
-export function fightLogOf(sessionId: string): readonly ChatLine[] {
-  return logs.get(sessionId)?.lines ?? EMPTY;
+export function fightLogOf(
+  sessionId: string,
+  eventsToo = true,
+): readonly ChatLine[] {
+  const log = logs.get(sessionId);
+  return (eventsToo ? log?.lines : log?.notices) ?? EMPTY;
 }
 
 function subscribe(listener: () => void): () => void {
@@ -91,10 +114,13 @@ function subscribe(listener: () => void): () => void {
 }
 
 /** Líneas del registro de la sesión (misma identidad mientras no cambien). */
-export function useFightLog(sessionId: string | null): readonly ChatLine[] {
+export function useFightLog(
+  sessionId: string | null,
+  eventsToo = true,
+): readonly ChatLine[] {
   return useSyncExternalStore(
     subscribe,
-    () => (sessionId === null ? EMPTY : fightLogOf(sessionId)),
+    () => (sessionId === null ? EMPTY : fightLogOf(sessionId, eventsToo)),
     () => EMPTY,
   );
 }

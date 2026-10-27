@@ -10,7 +10,12 @@
   overflow: hidden;
   font-family: var(--font-ui);
   color: var(--c-text);
-  background: var(--c-parch-50-62);
+  /* `chat.opacity` (sprint 30, T6a): la fija el contenedor del chat; 70 por defecto. */
+  background: color-mix(
+    in srgb,
+    var(--c-parch-50) calc(var(--chat-opacity, 70) * 1%),
+    transparent
+  );
   border: var(--bw-2) solid var(--c-wood-600-33);
   border-radius: var(--radius-l);
   box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) var(--c-shade-20);
@@ -26,7 +31,11 @@
 
 .panel:hover,
 .panel:focus-within {
-  background: var(--c-parch-50-92);
+  background: color-mix(
+    in srgb,
+    var(--c-parch-50) calc(min(100, var(--chat-opacity, 70) + 22) * 1%),
+    transparent
+  );
   border-color: var(--c-wood-500);
 }
 

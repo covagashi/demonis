@@ -1,5 +1,5 @@
 import type { LangData, SessionState } from "@dc/game-core";
-import { useActiveSession, useActiveSessionDo } from "@dc/ui";
+import { useActiveSession, useActiveSessionDo, useSetting } from "@dc/ui";
 import { type ReactElement, useRef } from "react";
 
 import { useHeroWorldTeam } from "../heroes/HeroesHost";
@@ -36,6 +36,8 @@ export function ActiveWorld({
 }): ReactElement {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
+  // Sprint 30 (T6a): `display.dayNight` en caliente (T8).
+  const dayNight = useSetting("display.dayNight");
   // Sprint 20 (T8): gráficos del seguimiento y equipo para el modelo del mundo (sin modo Héroes,
   // `undefined`).
   const heroTeam = useHeroWorldTeam();
@@ -61,6 +63,7 @@ export function ActiveWorld({
       lang={lang}
       showPerf={showPerf}
       testHooks={testHooks}
+      dayNight={dayNight}
       onIntent={send}
       onActorMenu={openActorMenu}
       onActorTalk={talkToNpc}

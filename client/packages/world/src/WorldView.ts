@@ -134,6 +134,7 @@ export function createWorldView(
   let token = 0;
   let building: Promise<void> = Promise.resolve();
   let showGrid = options.showGrid;
+  let fpsCap = 0;
   let mountTime = 0;
   let destroyed = false;
   const cleanups: Array<() => void> = [];
@@ -681,6 +682,7 @@ export function createWorldView(
         return;
       }
       app = created;
+      created.ticker.maxFPS = fpsCap;
       hoverFilter = new ColorMatrixFilter();
       hoverFilter.matrix = [...HOVER_COLOR_MATRIX] as typeof hoverFilter.matrix;
       created.stage.eventMode = "none";
@@ -885,6 +887,11 @@ export function createWorldView(
     setDaylight(tint) {
       daylight = { ...tint };
       applyDaylight();
+    },
+
+    setFpsCap(cap) {
+      fpsCap = Number.isFinite(cap) && cap > 0 ? cap : 0;
+      if (app !== null) app.ticker.maxFPS = fpsCap;
     },
 
     setZoom(z) {

@@ -20,7 +20,7 @@ import {
   type WorldModel,
   type WorldModelOptions,
 } from "@dc/game-core";
-import { t } from "@dc/ui";
+import { getSettings, setSetting, t, useSetting } from "@dc/ui";
 import {
   createWorldView,
   type SceneStats,
@@ -36,7 +36,7 @@ import {
   useRef,
   useState,
 } from "react";
-
+import { setAudioWorldView } from "../audio/startAudio";
 import {
   patchFightUi,
   registerFightCommands,
@@ -44,7 +44,7 @@ import {
 } from "../fight/fightUi";
 import { registerWorldContainer } from "../heroes/focus";
 import { pushFightNotice } from "../hud/fightLog";
-import { useFightSettings } from "../hud/fightSettings";
+import { useFightSettings } from "../settings/useFightSettings";
 import { HarvestLayer } from "./HarvestLayer";
 import { recordSceneReady, recordShowSession } from "./showStats";
 import { installWorldTestHooks } from "./testHooks";
@@ -180,7 +180,6 @@ export function WorldHost({
   const [view, setView] = useState<WorldView | null>(null);
   const [building, setBuilding] = useState(false);
   const [stats, setStats] = useState<SceneStats | null>(null);
-  const gridRef = useRef(false);
   const shown = useRef<{ view: WorldView; model: WorldModel } | null>(null);
   const generation = useRef(0);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -188,8 +187,13 @@ export function WorldHost({
   const input = useRef<WorldInputHandle | null>(null);
   // Sprint 18: el modo Criaturas y el lang completo (comandos de efectos) entran en el modelo; la
   // entrada de pelea lee `advancedLos`.
-  const fightSettings = useFightSettings();
+  const fightSettings = useFightSettings(state?.fight?.fighters.size);
   const { creatures } = fightSettings;
+  // Sprint 30 (T6a): ajustes de pantalla y de clics en caliente.
+  const showGrid = useSetting("display.showGrid");
+  const fpsCap = useSetting("display.fpsCap");
+  const showAllMonsters = useSetting("display.showAllMonsters");
+  const ignoreFastClicks = useSetting("general.ignoreFastClicks");
   // La lógica de clics lee siempre el estado, el lang y la salida más recientes.
   const clock = now ?? Date.now;
   const live = useRef({
@@ -199,6 +203,7 @@ export function WorldHost({
     onActorMenu,
     onActorTalk,
     fightSettings,
+    ignoreFastClicks,
     now: clock,
   });
   live.current = {
@@ -208,6 +213,7 @@ export function WorldHost({
     onActorMenu,
     onActorTalk,
     fightSettings,
+    ignoreFastClicks,
     now: clock,
   };
   const closeMenu = useCallback(() => setMenu(null), []);
@@ -241,7 +247,7 @@ export function WorldHost({
       const next = createView(
         {
           animate,
-          showGrid: gridRef.current,
+          showGrid: getSettings().display.showGrid,
           assets: library,
           // Sprint 18: regla del modo Criaturas y efectos de hechizo (stubs hasta T3).
           creatures: creatureFor,
@@ -324,6 +330,7 @@ export function WorldHost({
       getState: () => live.current.state,
       getLang: () => live.current.lang,
       getFightSettings: () => live.current.fightSettings,
+      getIgnoreFastClicks: () => live.current.ignoreFastClicks,
       now: () => live.current.now(),
       notify: (text) => {
         const sessionId = live.current.state?.sessionId;
@@ -427,20 +434,34 @@ export function WorldHost({
     },
   });
 
-  // Ctrl+G: rejilla (atajo de desarrollo).
+  // Sprint 30 (T6a): rejilla (`display.showGrid`), tope de fotogramas (`display.fpsCap`) y
+  // monstruos de grupo (`display.showAllMonsters`), aplicados en caliente a la vista.
   useEffect(() => {
-    if (view === null) return;
-    view.setGridVisible(gridRef.current);
+    view?.setGridVisible(showGrid);
+  }, [view, showGrid]);
+  useEffect(() => {
+    view?.setFpsCap(fpsCap);
+  }, [view, fpsCap]);
+  // El puente de audio escucha los eventos `sound` de la vista activa (T2).
+  useEffect(() => {
+    setAudioWorldView(view);
+    return () => setAudioWorldView(null);
+  }, [view]);
+  useEffect(() => {
+    view?.setActorOptions({ viewAllMonstersInGroup: showAllMonsters });
+  }, [view, showAllMonsters]);
+
+  // Ctrl+G: rejilla (atajo de desarrollo); el atajo configurable `toggleGrid` (T6b) hace lo mismo.
+  useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (e.ctrlKey && !e.altKey && !e.shiftKey && e.code === "KeyG") {
         e.preventDefault();
-        gridRef.current = !gridRef.current;
-        view.setGridVisible(gridRef.current);
+        setSetting("display.showGrid", !getSettings().display.showGrid);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [view]);
+  }, []);
 
   return (
     <div className="world-host" data-world-status={status.kind} ref={hostRef}>

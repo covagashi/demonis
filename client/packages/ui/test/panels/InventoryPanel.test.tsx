@@ -1,4 +1,5 @@
 import {
+  createFakeClock,
   createInitialState,
   type Intent,
   type IntentResult,
@@ -12,6 +13,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ContextMenuProvider } from "../../src/components/ContextMenu";
 import { ITEM_DRAG_TYPE } from "../../src/components/ItemSlot";
 import { memoryStore, WindowManager } from "../../src/components/Window";
+import { createSettingsStore, installSettingsStore } from "../../src/index";
 import { InventoryPanel } from "../../src/panels";
 
 const LANG: LangData = {
@@ -186,6 +188,45 @@ describe("InventoryPanel", () => {
       screen.getByRole("button", { name: "Anillo del Alba" }).draggable,
     ).toBe(false);
     expect(screen.getByText("En combate")).toBeTruthy();
+  });
+
+  it("confirmDropItem asks before OD", () => {
+    const onIntent = vi.fn((_: Intent): IntentResult => ({ ok: true }));
+    const store = createSettingsStore(undefined, createFakeClock());
+    installSettingsStore(store);
+    mount(makeState([item(11, 2, 0, -1, 1)]), onIntent);
+    const bread = screen.getByRole("button", { name: "Pan de Amakna" });
+    fireEvent.contextMenu(bread);
+    fireEvent.click(screen.getByRole("menuitem", { name: "Tirar" }));
+    // Con la confirmación (defecto) nada sale hasta confirmar.
+    expect(onIntent).not.toHaveBeenCalled();
+    expect(screen.getByText("Tirar Pan de Amakna")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Tirar" }));
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "dropItem",
+      guid: 11,
+      quantity: 1,
+    });
+    installSettingsStore(undefined);
+  });
+
+  it("confirmDropItem off drops a single item without asking", () => {
+    const onIntent = vi.fn((_: Intent): IntentResult => ({ ok: true }));
+    const store = createSettingsStore(undefined, createFakeClock());
+    installSettingsStore(store);
+    store.set("general.confirmDropItem", false);
+    mount(makeState([item(11, 2, 0, -1, 1)]), onIntent);
+    fireEvent.contextMenu(
+      screen.getByRole("button", { name: "Pan de Amakna" }),
+    );
+    fireEvent.click(screen.getByRole("menuitem", { name: "Tirar" }));
+    expect(screen.queryByText("Tirar Pan de Amakna")).toBeNull();
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "dropItem",
+      guid: 11,
+      quantity: 1,
+    });
+    installSettingsStore(undefined);
   });
 });
 

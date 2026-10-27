@@ -33,11 +33,14 @@ import {
   MapInfo,
   type QuickBarProps,
   quickSetIconUrl,
+  setSetting,
   useActiveSession,
   useActiveSessionDo,
+  useSetting,
   useWindowManager,
 } from "@dc/ui";
 import {
+  type CSSProperties,
   type ReactElement,
   useCallback,
   useEffect,
@@ -52,9 +55,8 @@ import { useHeroesPanel } from "../heroes/HeroesHost";
 import { useItemIconResolver } from "../panels/itemIcons";
 import { togglePanel } from "../panels/panelStore";
 import { openWindow } from "../panels/windowStore";
-import { setChatSettings, useChatSettings } from "./chatSettings";
+import { useFightSettings } from "../settings/useFightSettings";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
-import { useFightSettings } from "./fightSettings";
 import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellBarInfo } from "./langLookup";
 
@@ -151,14 +153,19 @@ export function ActiveHudLeft({
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
-  const { generalWarned, showTime } = useChatSettings();
+  // Sprint 30 (T6a): ajustes de chat y de pelea desde el almacén de ajustes.
+  const generalWarned = useSetting("chat.generalWarned");
+  const showTime = useSetting("chat.timestamps");
+  const chatOpacity = useSetting("chat.opacity");
+  const chatFightInfo = useSetting("combat.chatFightInfo");
+  const showCoords = useSetting("display.showCoords");
   const { resultMode } = useFightSettings();
   useHudEscape();
   // Sprint 18: los mensajes de pelea viven en el registro de la app y se mezclan por `at`.
   useEffect(() => {
     if (state !== null) recordFightLog(state, lang);
   }, [state, lang]);
-  const fightLines = useFightLog(state?.sessionId ?? null);
+  const fightLines = useFightLog(state?.sessionId ?? null, chatFightInfo);
   // `selectChatLines` memoiza cada línea resuelta: solo se rehace la lista.
   const lines =
     state === null
@@ -189,6 +196,7 @@ export function ActiveHudLeft({
         <MapInfo
           sessionId={state.sessionId}
           info={info}
+          showCoords={showCoords}
           {...(state.fight == null ? {} : { fight: "wait" as const })}
         />
       </div>
@@ -200,7 +208,15 @@ export function ActiveHudLeft({
           onCancel={() => void send({ type: "autopilotCancel" })}
         />
       </div>
-      <div data-hud="chat" style={{ pointerEvents: "auto" }}>
+      <div
+        data-hud="chat"
+        style={
+          {
+            pointerEvents: "auto",
+            "--chat-opacity": chatOpacity,
+          } as CSSProperties
+        }
+      >
         <ChatPanel
           key={state.sessionId}
           sessionId={state.sessionId}
@@ -213,7 +229,7 @@ export function ActiveHudLeft({
           isAdmin={state.chat.channels.includes("@")}
           showTime={showTime}
           generalWarned={generalWarned}
-          onGeneralWarned={() => setChatSettings({ generalWarned: true })}
+          onGeneralWarned={() => setSetting("chat.generalWarned", true)}
           onSay={(request) => send({ type: "say", ...request })}
           onSetChannel={(letter, on) =>
             void send({ type: "toggleChannel", letter, on })

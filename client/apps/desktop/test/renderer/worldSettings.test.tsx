@@ -1,0 +1,118 @@
+// @vitest-environment jsdom
+import { createFakeClock, createInitialState } from "@dc/game-core";
+import {
+  createSettingsStore,
+  installSettingsStore,
+  type SettingsStore,
+} from "@dc/ui";
+import type { WorldView } from "@dc/world";
+import { act, cleanup, render } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { WorldHost } from "../../src/renderer/world/WorldHost";
+
+let store: SettingsStore;
+
+beforeEach(() => {
+  store = createSettingsStore(undefined, createFakeClock());
+  installSettingsStore(store);
+});
+
+afterEach(() => {
+  cleanup();
+  installSettingsStore(undefined);
+});
+
+/** Vista falsa que apunta las llamadas que interesan a los ajustes. */
+function fakeView() {
+  const calls: Array<[string, unknown]> = [];
+  const view = {
+    mount: async () => {},
+    showSession: () => {},
+    apply: () => {},
+    sceneReady: async () => {},
+    setGridVisible: (on: boolean) => calls.push(["grid", on]),
+    setFpsCap: (cap: number) => calls.push(["fps", cap]),
+    setActorOptions: (o: unknown) => calls.push(["actors", o]),
+    setDaylight: () => {},
+    setHighlights: () => {},
+    setCursor: () => {},
+    flashCells: () => {},
+    destroy: () => {},
+    on: () => () => {},
+    onActorAnimEvent: () => () => {},
+    fx: {},
+  } as unknown as WorldView;
+  return { view, calls };
+}
+
+async function mount() {
+  const fake = fakeView();
+  render(
+    <WorldHost
+      state={createInitialState("h1")}
+      assetsBaseUrl="dca://assets/"
+      onRetry={() => {}}
+      createView={() => fake.view}
+      createLibrary={() => ({ ready: async () => {} }) as never}
+      createSprites={() => undefined as never}
+      createModernDecor={() => undefined as never}
+      animate={false}
+    />,
+  );
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 5));
+  });
+  return fake.calls;
+}
+
+const last = (calls: Array<[string, unknown]>, name: string) =>
+  [...calls].reverse().find(([n]) => n === name)?.[1];
+
+describe("WorldHost settings", () => {
+  it("showGrid setting toggles world grid", async () => {
+    const calls = await mount();
+    expect(last(calls, "grid")).toBe(false);
+    await act(async () => {
+      store.set("display.showGrid", true);
+    });
+    expect(last(calls, "grid")).toBe(true);
+    await act(async () => {
+      store.set("display.showGrid", false);
+    });
+    expect(last(calls, "grid")).toBe(false);
+  });
+
+  it("fpsCap 30 sets ticker max fps", async () => {
+    const calls = await mount();
+    expect(last(calls, "fps")).toBe(60);
+    await act(async () => {
+      store.set("display.fpsCap", 30);
+    });
+    expect(last(calls, "fps")).toBe(30);
+    await act(async () => {
+      store.set("display.fpsCap", 0);
+    });
+    expect(last(calls, "fps")).toBe(0);
+  });
+
+  it("showAllMonsters setting sets viewAllMonstersInGroup", async () => {
+    const calls = await mount();
+    expect(last(calls, "actors")).toEqual({ viewAllMonstersInGroup: false });
+    await act(async () => {
+      store.set("display.showAllMonsters", true);
+    });
+    expect(last(calls, "actors")).toEqual({ viewAllMonstersInGroup: true });
+  });
+
+  it("Ctrl+G flips display.showGrid in the store", async () => {
+    const calls = await mount();
+    await act(async () => {
+      window.dispatchEvent(
+        new KeyboardEvent("keydown", { code: "KeyG", ctrlKey: true }),
+      );
+    });
+    expect(store.get().display.showGrid).toBe(true);
+    expect(last(calls, "grid")).toBe(true);
+  });
+});

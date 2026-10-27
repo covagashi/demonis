@@ -98,7 +98,14 @@ export interface WorldInputDeps {
   /** Aviso de un fallo del selector (estado «error» del menú: no se abre y se registra). */
   warn(message: string): void;
   /** Sprint 18: ajustes de pelea (`advancedLos`); por defecto, se marcan las celdas válidas. */
-  getFightSettings?(): Pick<FightSettings, "advancedLos">;
+  getFightSettings?(): Partial<
+    Pick<FightSettings, "advancedLos" | "showMoveRange">
+  >;
+  /**
+   * Sprint 30 (T6a): `general.ignoreFastClicks`. `false` deja pasar los clics de movimiento a menos
+   * de 800 ms del anterior; por defecto (`true`) se ignoran, como en el Flash.
+   */
+  getIgnoreFastClicks?(): boolean;
   /** Sprint 18: línea `"fight"` en el chat de la sesión activa (motivo de un rechazo). */
   notify?(text: string): void;
   /** Sprint 18: estado de UI de pelea compartido con el HUD. */
@@ -219,7 +226,10 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       }
       if (mode.kind === "move") {
         const preview = selectMovePreview(state, hoverCell);
-        want.set(HIGHLIGHT_KEYS.moveReach, [...preview.reach.keys()]);
+        // Sprint 30 (T6a): `combat.showMoveRange` (`OPTION_SPRITEMOVE`) apaga solo el alcance.
+        if (deps.getFightSettings?.().showMoveRange ?? true) {
+          want.set(HIGHLIGHT_KEYS.moveReach, [...preview.reach.keys()]);
+        }
         if (preview.path !== null && preview.path.length > 0) {
           const start = selectPlayedFighter(state)?.cell;
           const path = preview.path.filter((cell) => cell !== start);
@@ -440,6 +450,11 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
   };
 
   // ---- Eventos del mundo ----
+  const moveIntent = (cell: number): Intent =>
+    deps.getIgnoreFastClicks?.() === false
+      ? { type: "moveTo", cell, allowFast: true }
+      : { type: "moveTo", cell };
+
   const onCell = (e: WorldEvent): void => {
     const fightState = inFight();
     if (fightState !== null) {
@@ -447,7 +462,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       return;
     }
     if (e.button !== 0 || e.cellId === null) return;
-    deps.run({ type: "moveTo", cell: e.cellId });
+    deps.run(moveIntent(e.cellId));
   };
 
   /**
@@ -499,7 +514,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
         return;
       case "cell":
         // Lang sin cargar o sin skills: el objeto cuenta como una celda más.
-        if (e.button === 0) deps.run({ type: "moveTo", cell });
+        if (e.button === 0) deps.run(moveIntent(cell));
         return;
     }
   };

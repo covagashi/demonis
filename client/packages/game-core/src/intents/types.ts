@@ -68,6 +68,11 @@ export interface RequestServerTimeIntent {
 export interface MoveToIntent {
   type: "moveTo";
   cell: number;
+  /**
+   * Sprint 30 (T6a, `general.ignoreFastClicks` apagado): no descarta el clic aunque pase menos de
+   * 800 ms desde el último `GA001`. Ausente o `false` = se ignora (comportamiento del Flash).
+   */
+  allowFast?: boolean;
 }
 
 /** Usa la skill `skillId` del objeto de `cell`: clic en la celda y `GA500` (sprint 14 T4). */

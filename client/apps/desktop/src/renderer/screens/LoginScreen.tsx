@@ -6,6 +6,7 @@ import {
   t,
   useActiveSession,
   useActiveSessionDo,
+  useSetting,
 } from "@dc/ui";
 import {
   type FormEvent,
@@ -58,6 +59,8 @@ const selectState = (s: SessionState | null): SessionState | null => s;
 /** Inicio de sesión (maqueta v4): carrusel a la izquierda, logo y tarjeta «Conéctate» a la derecha. */
 export function LoginScreen(): ReactElement {
   const services = useShell();
+  // Sprint 30 (T6a): idioma del login (`1.43.7e|<idioma>`); solo afecta a conexiones nuevas.
+  const language = useSetting("general.language");
   const send = useActiveSessionDo();
   const state = useActiveSession(selectState);
   const view = loginView(state);
@@ -134,7 +137,7 @@ export function LoginScreen(): ReactElement {
       rememberedAccount: remember ? account : null,
     });
     setDismissed(false);
-    send({ type: "login", account, password });
+    send({ type: "login", account, password, language });
   };
 
   const edit = (setter: (v: string) => void) => (value: string) => {

@@ -1,0 +1,167 @@
+/**
+ * Montaje del audio real (sprint 30, T6a): `AudioManager` con Web Audio, ajustes del almacén
+ * (`settings.audio` más `combat.turnStartSound`), registro de sesiones, Héroes y el `WorldView`
+ * activo. Se llama una vez desde `main.tsx`; el `WorldView` lo crea `WorldHost`, que lo registra con
+ * `setAudioWorldView`.
+ */
+
+import {
+  type AudioIndex,
+  type HeroesSnapshot,
+  PRIMARY_SESSION_ID,
+} from "@dc/game-core";
+import { getSettings, subscribeSettings } from "@dc/ui";
+import type { ActorAnimEvent } from "@dc/world";
+
+import { audioGate } from "../heroes/audioGate";
+import type { SessionRegistry } from "../session/registry";
+import { type AudioManager, createAudioManager } from "./AudioManager";
+import { type AudioBridge, createAudioBridge } from "./bridge";
+import {
+  setAudioSettingsSource,
+  subscribeSettingsAudio,
+} from "./settingsSource";
+import type { AudioSettings } from "./types";
+import { createWebAudioDeps } from "./webAudio";
+
+/** Ajustes de audio vigentes a partir del almacén de ajustes. */
+export function audioSettingsFromStore(): AudioSettings {
+  const s = getSettings();
+  return { ...s.audio, turnStartSound: s.combat.turnStartSound };
+}
+
+// ---- WorldView activo (lo registra WorldHost) ----
+
+interface WorldViewLike {
+  onActorAnimEvent(cb: (e: ActorAnimEvent) => void): () => void;
+}
+
+let currentView: WorldViewLike | null = null;
+const animListeners = new Set<(e: ActorAnimEvent) => void>();
+let offView: (() => void) | null = null;
+
+function attachView(): void {
+  offView?.();
+  offView =
+    currentView === null
+      ? null
+      : currentView.onActorAnimEvent((e) => {
+          for (const cb of [...animListeners]) cb(e);
+        });
+}
+
+/** `WorldHost` registra su vista al crearla y `null` al destruirla. */
+export function setAudioWorldView(view: WorldViewLike | null): void {
+  currentView = view;
+  attachView();
+}
+
+const worldViewProxy: WorldViewLike = {
+  onActorAnimEvent(cb) {
+    animListeners.add(cb);
+    return () => {
+      animListeners.delete(cb);
+    };
+  },
+};
+
+// ---- Arranque ----
+
+export interface StartAudioDeps {
+  assetsBaseUrl: string;
+  registry: SessionRegistry;
+  /** Gestor de Héroes; `null` sin modo Héroes. */
+  heroes: {
+    snapshot(): HeroesSnapshot;
+    on(event: "change", cb: () => void): () => void;
+  } | null;
+  win?: Pick<Window, "addEventListener" | "removeEventListener">;
+  loadIndex?: (url: string) => Promise<AudioIndex>;
+  createManager?: (index: AudioIndex) => AudioManager;
+  warn?: (message: string) => void;
+}
+
+const NO_HEROES: HeroesSnapshot = {
+  enabled: false,
+  autoSwitch: false,
+  locked: false,
+  activeId: null,
+  lastConsultedId: null,
+  servingId: null,
+  limit: 0,
+  queue: [],
+  notices: [],
+  sessions: [],
+};
+
+export interface RunningAudio {
+  manager: AudioManager;
+  bridge: AudioBridge;
+  stop(): void;
+}
+
+/** Arranca el audio; `null` si el índice no se puede leer (la app sigue sin sonido). */
+export async function startAudio(
+  deps: StartAudioDeps,
+): Promise<RunningAudio | null> {
+  const warn = deps.warn ?? ((m: string) => console.warn(m));
+  const win = deps.win ?? window;
+  const loadIndex =
+    deps.loadIndex ??
+    (async (url: string) => {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`audio index ${res.status}`);
+      return (await res.json()) as AudioIndex;
+    });
+  let index: AudioIndex;
+  try {
+    index = await loadIndex(`${deps.assetsBaseUrl}audio/index.json`);
+  } catch (error) {
+    warn(
+      `audio: sin índice, la app queda en silencio (${error instanceof Error ? error.message : String(error)})`,
+    );
+    return null;
+  }
+  const manager =
+    deps.createManager?.(index) ??
+    createAudioManager({
+      ...createWebAudioDeps(),
+      index,
+      settings: audioSettingsFromStore(),
+      gate: audioGate,
+    });
+
+  setAudioSettingsSource({
+    get: audioSettingsFromStore,
+    subscribe: subscribeSettings,
+  });
+  const { registry, heroes } = deps;
+  const bridge = createAudioBridge({
+    audio: manager,
+    subscribeSettingsAudio,
+    getHeroesSnapshot: () => heroes?.snapshot() ?? NO_HEROES,
+    subscribeHeroes: (cb) => heroes?.on("change", cb) ?? (() => undefined),
+    worldView: worldViewProxy,
+    sessions: {
+      ids: () => registry.ids(),
+      get: (id) => registry.get(id),
+      subscribe: (cb) => registry.subscribe(cb),
+      activeId: () => registry.active()?.id ?? PRIMARY_SESSION_ID,
+    },
+  });
+  const onFocus = (): void => manager.setFocused(true);
+  const onBlur = (): void => manager.setFocused(false);
+  win.addEventListener("focus", onFocus);
+  win.addEventListener("blur", onBlur);
+  return {
+    manager,
+    bridge,
+    stop() {
+      win.removeEventListener("focus", onFocus);
+      win.removeEventListener("blur", onBlur);
+      bridge.dispose();
+      setAudioSettingsSource(null);
+      manager.dispose();
+    },
+  };
+}

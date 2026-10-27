@@ -204,6 +204,11 @@ export interface WorldView {
    * ajuste la toma quien llama (`daylightFor`).
    */
   setDaylight(tint: DaylightTint): void;
+  /**
+   * Sprint 30 (T6a, `display.fpsCap`): tope de fotogramas por segundo del ticker de Pixi (`maxFPS`).
+   * `0` = sin límite. Se conserva si se llama antes de `mount`.
+   */
+  setFpsCap(cap: number): void;
   /** Zoom de usuario en `[1, 3]` sobre el ajuste; se recorta al intervalo. */
   setZoom(z: number): void;
   /**

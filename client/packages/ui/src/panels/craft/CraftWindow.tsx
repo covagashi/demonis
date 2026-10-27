@@ -30,6 +30,7 @@ import {
 } from "react";
 
 import { Button } from "../../components/Button";
+import { Dialog } from "../../components/Dialog";
 import { ItemSlot } from "../../components/ItemSlot";
 import { NumberInput } from "../../components/NumberInput";
 import { Tabs } from "../../components/Tabs";
@@ -37,6 +38,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
+import { useSetting } from "../../settings/useSettings";
 import { itemName } from "../inventory/lookup";
 import styles from "./CraftWindow.module.css";
 
@@ -245,14 +247,26 @@ export function CraftWindow({
     clear();
   };
 
-  const make = (): void => {
-    if (busy || empty || view.detected === null) return;
+  // Sprint 30 (T6a): `general.confirmUnknownRecipe` (`OPTION_WRONG_CRAFT_CONFIRM`).
+  const confirmUnknownRecipe = useSetting("general.confirmUnknownRecipe");
+  const [askUnknown, setAskUnknown] = useState(false);
+
+  const run = (): void => {
     setMaking(true);
     const result =
       shownTimes > 1
         ? onIntent({ type: "craftRepeat", times: shownTimes })
         : onIntent({ type: "craft" });
     if (!result.ok) setMaking(false);
+  };
+
+  const make = (): void => {
+    if (busy || empty) return;
+    if (view.detected === null && confirmUnknownRecipe) {
+      setAskUnknown(true);
+      return;
+    }
+    run();
   };
 
   const title = t("craft.title", {
@@ -626,7 +640,7 @@ export function CraftWindow({
               ) : (
                 <Button
                   variant="primary"
-                  disabled={busy || empty || view.detected === null}
+                  disabled={busy || empty}
                   onClick={make}
                 >
                   {t("craft.make")}
@@ -651,6 +665,17 @@ export function CraftWindow({
           />
         </div>
       </div>
+      <Dialog
+        open={askUnknown}
+        onCancel={() => setAskUnknown(false)}
+        onConfirm={() => {
+          setAskUnknown(false);
+          run();
+        }}
+        title={t("craft.unknownConfirm.title")}
+        description={t("craft.unknownConfirm.ask")}
+        confirmLabel={t("craft.make")}
+      />
     </Window>
   );
 }

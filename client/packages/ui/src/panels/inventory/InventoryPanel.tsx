@@ -48,6 +48,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { type I18nKey, t } from "../../i18n";
+import { useSetting } from "../../settings/useSettings";
 import { QuickSetDialog } from "../quick-sets/QuickSetDialog";
 import { blockedText, QuickSetStrip } from "../quick-sets/QuickSetStrip";
 import { useQuickSetSlots } from "../quick-sets/useQuickSetSlots";
@@ -122,6 +123,8 @@ export function InventoryPanel({
   now,
 }: InventoryPanelProps): ReactElement {
   const menu = useContextMenu();
+  // Sprint 30 (T6a): `general.confirmDropItem` (`OPTION_CONFIRM_DROPITEM`).
+  const confirmDropItem = useSetting("general.confirmDropItem");
   const inFight = state.fight != null;
   const loading = state.character === null || state.phase !== "world";
   const [category, setCategory] = useState<BagCategory>("all");
@@ -338,6 +341,11 @@ export function InventoryPanel({
   };
 
   const askQuantity = (kind: QuantityRequest["kind"], item: ItemInstance) => {
+    // Sin confirmación y con una sola unidad no hay nada que preguntar: `OD` directo.
+    if (kind === "drop" && !confirmDropItem && item.quantity <= 1) {
+      run({ type: "dropItem", guid: item.guid, quantity: 1 });
+      return;
+    }
     setAmount(1);
     setQuantity({ kind, guid: item.guid });
   };

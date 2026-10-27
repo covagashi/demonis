@@ -355,6 +355,7 @@ export {
   computeUiScale,
   MAX_UI_SCALE,
   MIN_UI_SCALE,
+  resolveUiScale,
   setUiScale,
   startUiScale,
   useUiScale,
@@ -374,9 +375,12 @@ export {
   type SettingsStore,
   WRITE_DELAY_MS,
 } from "./settings/store";
+export { HIDDEN_SETTINGS } from "./settings/uiSchema";
 export {
+  getSettings,
   installSettingsStore,
   setSetting,
+  subscribeSettings,
   useSetting,
   useSettings,
   useSettingsStatus,
