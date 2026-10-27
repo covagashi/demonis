@@ -149,6 +149,7 @@ async function start(): Promise<void> {
     assetsBaseUrl,
     registry,
     heroes: heroes === null ? null : heroes.manager,
+    test: boot.test === true,
   });
 
   // Capturas del panel Héroes (sprint 19, T8): solo en modo de pruebas.

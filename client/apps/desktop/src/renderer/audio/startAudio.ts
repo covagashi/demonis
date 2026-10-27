@@ -15,7 +15,11 @@ import type { ActorAnimEvent } from "@dc/world";
 
 import { audioGate } from "../heroes/audioGate";
 import type { SessionRegistry } from "../session/registry";
-import { type AudioManager, createAudioManager } from "./AudioManager";
+import {
+  type AudioManager,
+  type AudioStats,
+  createAudioManager,
+} from "./AudioManager";
 import { type AudioBridge, createAudioBridge } from "./bridge";
 import {
   setAudioSettingsSource,
@@ -79,6 +83,8 @@ export interface StartAudioDeps {
   loadIndex?: (url: string) => Promise<AudioIndex>;
   createManager?: (index: AudioIndex) => AudioManager;
   warn?: (message: string) => void;
+  /** Modo de pruebas: instala `window.__dcAudio` con `stats()` (como `__dcTest` y `__dcHeroes`). */
+  test?: boolean;
 }
 
 const NO_HEROES: HeroesSnapshot = {
@@ -93,6 +99,13 @@ const NO_HEROES: HeroesSnapshot = {
   notices: [],
   sessions: [],
 };
+
+declare global {
+  interface Window {
+    /** Solo en modo de pruebas (`NODE_ENV=test`): `AudioManager.stats()` para los e2e. */
+    __dcAudio?: { stats(): AudioStats };
+  }
+}
 
 export interface RunningAudio {
   manager: AudioManager;
@@ -149,6 +162,9 @@ export async function startAudio(
       activeId: () => registry.active()?.id ?? PRIMARY_SESSION_ID,
     },
   });
+  if (deps.test === true) {
+    window.__dcAudio = { stats: () => manager.stats() };
+  }
   const onFocus = (): void => manager.setFocused(true);
   const onBlur = (): void => manager.setFocused(false);
   win.addEventListener("focus", onFocus);
@@ -157,6 +173,7 @@ export async function startAudio(
     manager,
     bridge,
     stop() {
+      if (deps.test === true) delete window.__dcAudio;
       win.removeEventListener("focus", onFocus);
       win.removeEventListener("blur", onBlur);
       bridge.dispose();
