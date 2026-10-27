@@ -1003,6 +1003,22 @@ export {
   type SpacedSenderDeps,
 } from "./session/spacedSend";
 export {
+  type AudioSettings,
+  type ChatSettings,
+  type CombatSettings,
+  DEFAULT_SETTINGS,
+  type DisplaySettings,
+  type GeneralSettings,
+  type ParsedSettings,
+  parseSettings,
+  type ScalarSettingPath,
+  type SettingPath,
+  type SettingsError,
+  type SettingsSection,
+  type SettingsV1,
+  type SettingValue,
+} from "./settings/index";
+export {
   type ActiveContext,
   type Binding,
   type Context,

@@ -111,6 +111,13 @@ Añaden, no cambian. Tipos en `apps/desktop/src/shared/ipc.ts`; semántica en `d
   `127.0.0.1:1135`), `--game-endpoint=<host:port>` (repetible, por defecto ninguno),
   `--replay=<ruta.jsonl>`, `--replay-speed=<n>` (por defecto 1) y `--dc-user-data=<dir>` (tests).
 
+### Ampliaciones (sprint 30, T3: ajustes)
+
+La clave `settings` de `StoreKey` guarda `SettingsV1` (sprint 30, `game-core/src/settings/schema.ts`), el blob entero: `version: 1`, `general`, `display`, `combat`,
+`chat`, `audio`, `shortcuts` y `rememberedAccount: string | null`. `rememberedAccount` es una clave tolerada de nivel superior: el login la lee y escribe por
+`shell/settings.ts` y el almacén de ajustes nunca la pisa (al escribir relee el blob y conserva la que haya). `parseSettings` migra las claves antiguas
+(`chat.showTime`, `fight.*` de los sprints 16 y 18) y descarta las desconocidas. No se añade ninguna clave al puente.
+
 ## C3. Paquetes (`@dc/protocol`)
 
 ```ts
@@ -864,6 +871,19 @@ export function nextAmbientNoise(ambiance: AudioAmbiance, rng: () => number, now
   (`Alt+H` reservado; los atajos de `heroes.controls` en formato `Alt+2` se convierten a `Binding`; `portraitModifier` no cuenta). Dos acciones chocan si sus
   contextos se solapan (`all` con cualquiera). `fixed` lista las acciones fijas cambiadas o vacías.
 
+### Ampliaciones (sprint 30, T3: ajustes)
+
+`game-core/src/settings/` (puro), exportado desde `@dc/game-core`:
+
+- `SettingsV1`, `DEFAULT_SETTINGS` (congelado), `SettingPath` (`"audio.music"`, `"shortcuts"`, `"shortcuts.<acción>"`, `"rememberedAccount"`) y `SettingValue<P>`.
+- `parseSettings(raw, heroesControls = DEFAULT_HEROES_CONTROLS) → { settings, errors: { path, reason }[] }`. Nunca lanza; sin `version` es v1; claves desconocidas
+  se descartan sin error; tipo erróneo o fuera de rango vuelve al defecto con error. `shortcuts` conserva solo ids de `SHORTCUT_ACTIONS`, valida cada `Binding`
+  (`null` vale) y pasa por `validateBindings`: un conflicto entre acciones se conserva sin error; una acción fija cambiada vuelve a su defecto con error.
+  Rangos: `uiScale` `"auto"` o 0.75 a 2 en pasos de 0.05; `fpsCap` 30, 60 o 0; `creaturesMode` 0 a 64; `audio.*` 0 a 100; `chat.opacity` 20 a 100 (defecto 70);
+  `combat.selfCastKey` `"Alt" | "Control" | "Shift"` (defecto `"Alt"`); `chat.generalWarned` sin control en la UI.
+- Migración previa a la validación (solo rellena claves nuevas ausentes): `chat.showTime` a `chat.timestamps`; `fight.resultMode === "compact"` a `combat.lightEndFight`;
+  `fight.creatures === true` a `combat.creaturesMode = 1`; `fight.advancedLos` a `combat.highlightTargets`; `fight.selfCastKey` a `combat.selfCastKey`.
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -1476,6 +1496,18 @@ getLangOverrides(locale: string): Readonly<Record<string, string>>
 - `check-i18n` (`pnpm check`) falla con claves inexistentes, sin uso o fuera de `es.json`, y con texto
   JSX literal; excepciones con `{/* i18n-ignore */}`, claves dinámicas con `// i18n-dynamic: <prefijo>`.
 
+### Ampliaciones (sprint 30, T3: ajustes)
+
+Exportado desde `@dc/ui` (`packages/ui/src/settings/`):
+
+- `createSettingsStore(bridge, clock, heroesControls?) → SettingsStore`, con `bridge = { store: { get, set } }` (la mitad `store` de C2) o `undefined` (solo memoria).
+  `load()` lee una vez; `get()`, `subscribe()`, `status()` (`{ loaded, corrupt, errors }`), `corrupt` y `errors`; `set(path, value)` valida el objeto resultante con
+  `parseSettings` y devuelve `{ ok: true }` o `{ ok: false, error }` sin cambiar nada (ruta desconocida y `set` antes de `load` también se rechazan);
+  `reset(section?)` (sin argumento conserva `rememberedAccount`); `flush()`. La escritura se agrupa con retardo de 300 ms (`WRITE_DELAY_MS`): relee el blob, lo mezcla con
+  los ajustes y conserva `rememberedAccount`. Si `get` o `set` rechazan con `"corrupt"`, `corrupt` pasa a `true`, los valores quedan en memoria y no se escribe más.
+- `installSettingsStore(store | undefined)` registra el almacén real (sin él, defectos en memoria); `useSettings()`, `useSetting(path)`, `useSettingsStatus()` y
+  `setSetting(path, value)`.
+
 ## Ampliaciones aceptadas (registro)
 
 | Fecha | Contrato | Ampliación | Sprint que la introduce |
@@ -1484,6 +1516,7 @@ getLangOverrides(locale: string): Readonly<Record<string, string>>
 | 10-oct-2026 | C4 | `IntentResult.reason = "gladiatroolPending"`: `Session.do` rechaza intenciones mientras hay una transacción de Gladiatrool pendiente | 29 |
 | 25-oct-2026 | C4 | `OutboundGate` integrada en `Session.do`; `DemonisState.gladiatrool`; intenciones `gladiaAction`, `gladiaView`, `gladiaExit`; `CreateSessionOptions.gladiaRequestId`; kind `demonis.gladiaState` y emisores `out.demonis.gladia*` | 29 T6 |
 | 27-oct-2026 | C4, C6 | `game-core/src/audio/` (`resolveSound`, `selectMusic`, `selectAmbiance`, `nextAmbientNoise`) y nueva forma de `audio/index.json` (`version`, `musicNames`, `ambianceNames`, `backgrounds`, `minDelaySec`, `maxDelaySec`, `missing` por id); etapa `audio-index` | 30 T1 |
+| 27-oct-2026 | C2, C4, C8 | `settings` guarda `SettingsV1` (con `rememberedAccount` tolerado); `game-core/src/settings/` (`parseSettings`, `DEFAULT_SETTINGS`); `createSettingsStore`, `installSettingsStore`, `useSettings`, `useSetting`, `setSetting` | 30 T3 |
 | 25-oct-2026 | C5, C6, C7 | Decorados de los mapas modernos: `admitModernDecor` y `modernDecorGroundLevel`; `demonis/modern-terrain/` y `createModernDecorSource` (`ModernDecor`, `ModernDecorSource`); `WorldViewOptions.modernDecor`, `boundsFrame` y `Camera.setMaskBounds` | 29 T13 |
 | 10-oct-2026 | C6 | `riders/<gfx>/`, `creatures/<gfx>/` y `tools/pipeline/schemas/{sprite-meta,accessory-meta}.schema.json` | 08 |
 | 11-oct-2026 | C6 | `auras/<id>/` (`kind: "aura"`), `SpriteMeta` con `subs` (sublíneas animadas), `cond` en eventos y `bakedFrames` grabados por tick; `AccessoryMeta.default` (sprint 08 T1, provisional) | 08 |

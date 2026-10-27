@@ -367,6 +367,21 @@ export {
   useActiveSessionHandle,
 } from "./session";
 export {
+  createSettingsStore,
+  type SetResult,
+  type SettingsBridge,
+  type SettingsStatus,
+  type SettingsStore,
+  WRITE_DELAY_MS,
+} from "./settings/store";
+export {
+  installSettingsStore,
+  setSetting,
+  useSetting,
+  useSettings,
+  useSettingsStatus,
+} from "./settings/useSettings";
+export {
   getShortcutHandler,
   registerShortcutHandler,
   type ShortcutEntry,
