@@ -36,3 +36,9 @@ export const WithDisabled = (): ReactElement => (
     />
   </Stage>
 );
+
+export const Vertical = (): ReactElement => (
+  <Stage width={520}>
+    <Tabs items={items} orientation="vertical" />
+  </Stage>
+);

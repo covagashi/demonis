@@ -37,6 +37,7 @@ import { HdvHost } from "./panels/HdvHost";
 import { HouseHost } from "./panels/HouseHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
 import { MountHost } from "./panels/MountHost";
+import { OptionsHost } from "./panels/OptionsHost";
 import { ParkHost } from "./panels/ParkHost";
 import { PrestigeHost } from "./panels/PrestigeHost";
 import { QuestsHost } from "./panels/QuestsHost";
@@ -70,6 +71,7 @@ import {
 import { createSessionRegistry } from "./session/registry";
 import { AppShell } from "./shell/AppShell";
 import { createShellServices } from "./shell/services";
+import { bootSettings, useSettingsRuntime } from "./shell/settingsRuntime";
 import { ActiveWorld } from "./world/ActiveWorld";
 import { PerfBadge } from "./world/PerfBadge";
 
@@ -140,6 +142,9 @@ async function start(): Promise<void> {
     store: window.dc?.store,
   });
 
+  // Ajustes (sprint 30): almacén cargado y atajos montados antes de pintar. T6 sustituirá
+  // `hydrateChatSettings` y `hydrateFightSettings` por el almacén nuevo.
+  const settingsStore = await bootSettings(window.dc);
   void hydrateChatSettings(window.dc?.store);
   void hydrateFightSettings(window.dc?.store);
 
@@ -149,7 +154,9 @@ async function start(): Promise<void> {
   const showPerf = import.meta.env.DEV || boot.perf;
   // Un único reloj de sesión para el mundo, el banner y la pelea (misma identidad).
   const sessionNow = worldNow(boot);
-  const shell = (
+  // Se vuelve a construir en cada render de `Root`: así un cambio de idioma repinta todo el árbol
+  // (los elementos nuevos evitan que React se salte los hijos) sin desmontar nada.
+  const buildShell = (): ReactElement => (
     <AppShell
       source={registry}
       services={services}
@@ -210,6 +217,7 @@ async function start(): Promise<void> {
           <AchievementsHost assetsBaseUrl={assetsBaseUrl} />
           <DualClassHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <PrestigeHost />
+          <OptionsHost />
           <QuestsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <GladiatroolHost
             lang={lang}
@@ -232,9 +240,9 @@ async function start(): Promise<void> {
       perf={showPerf ? <PerfBadge stats={null} /> : undefined}
     />
   );
-  const app: ReactElement =
+  const buildApp = (): ReactElement =>
     heroes === null ? (
-      shell
+      buildShell()
     ) : (
       <HeroesHost
         controller={heroes}
@@ -258,10 +266,18 @@ async function start(): Promise<void> {
           ? { testHooks: { sendCounts: counting.counts } }
           : {})}
       >
-        {shell}
+        {buildShell()}
       </HeroesHost>
     );
-  createRoot(root).render(<StrictMode>{app}</StrictMode>);
+  function Root(): ReactElement {
+    useSettingsRuntime(settingsStore);
+    return buildApp();
+  }
+  createRoot(root).render(
+    <StrictMode>
+      <Root />
+    </StrictMode>,
+  );
 }
 
 void start();

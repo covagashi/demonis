@@ -37,3 +37,18 @@ export const Disabled = (): ReactElement => (
     />
   </Stage>
 );
+
+export const Inline = (): ReactElement => (
+  <Stage width={400}>
+    <Select
+      inline
+      label="Idioma"
+      value="es"
+      onValueChange={() => undefined}
+      options={[
+        { value: "es", label: "Español" },
+        { value: "fr", label: "Français" },
+      ]}
+    />
+  </Stage>
+);
