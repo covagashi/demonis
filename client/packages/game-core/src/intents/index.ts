@@ -21,7 +21,11 @@ import {
   achievementsListIntent,
   achievementsOpenIntent,
 } from "./achievements";
-import { adminCommandIntent, requestMapIntent } from "./basic";
+import {
+  adminCommandIntent,
+  requestMapIntent,
+  requestServerTimeIntent,
+} from "./basic";
 import {
   boostStatIntent,
   downgradeSpellIntent,
@@ -351,6 +355,7 @@ export type {
   RequestGuildInfoIntent,
   RequestMapIntent,
   RequestRandomNameIntent,
+  RequestServerTimeIntent,
   RequestTradeIntent,
   SayIntent,
   SelectCharacterIntent,
@@ -480,6 +485,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   requestRandomName: true,
   adminCommand: true,
   requestMap: true,
+  requestServerTime: true,
   disconnect: true,
   moveTo: true,
   useObject: true,
@@ -609,6 +615,8 @@ export function handleIntent(
       return adminCommandIntent(state, intent, now);
     case "requestMap":
       return requestMapIntent(state, intent, now);
+    case "requestServerTime":
+      return requestServerTimeIntent(state, intent, now);
     case "disconnect":
       return disconnectIntent(state, intent, now);
     case "moveTo":

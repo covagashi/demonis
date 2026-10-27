@@ -20,6 +20,7 @@ import {
 
 import { ActorLayer } from "./actors/ActorLayer";
 import { Camera } from "./camera";
+import { DAYLIGHT_DAY, type DaylightTint, daylightMatrix } from "./daylight";
 import { Bubbles } from "./fight/Bubbles";
 import { Creatures } from "./fight/Creatures";
 import { FxSequencer, type FxSequencerHost } from "./fight/FxSequencer";
@@ -120,6 +121,9 @@ export function createWorldView(
 
   let app: Application | null = null;
   let hoverFilter: ColorMatrixFilter | null = null;
+  /** Sprint 30 (T8): transformación del ciclo día/noche vigente y su filtro (perezoso). */
+  let daylight: DaylightTint = DAYLIGHT_DAY;
+  let daylightFilter: ColorMatrixFilter | null = null;
   let renderer: MapRenderer | null = null;
   let pendingMap: WorldMapModel | null = null;
   /**
@@ -377,6 +381,19 @@ export function createWorldView(
     }
   };
 
+  /** Sprint 30 (T8): pone el filtro del ciclo día/noche en la escena actual (o lo quita). */
+  const applyDaylight = (): void => {
+    if (renderer === null) return;
+    const matrix = daylightMatrix(daylight);
+    if (matrix === null) {
+      renderer.setDaylightFilter(null);
+      return;
+    }
+    daylightFilter ??= new ColorMatrixFilter();
+    daylightFilter.matrix = matrix as typeof daylightFilter.matrix;
+    renderer.setDaylightFilter(daylightFilter);
+  };
+
   const pick = (x: number, y: number): PickResult => {
     const world = camera.screenToMap(x, y);
     const r = renderer;
@@ -568,6 +585,7 @@ export function createWorldView(
       });
       const t2 = performance.now();
       renderer = built;
+      applyDaylight();
       pendingMap = null;
       // Sprint 29 (T13): encuadre del rectángulo de la máscara moderna (`DemonisModernRecette`).
       if (decor !== null) camera.setMaskBounds(built.mask);
@@ -864,6 +882,11 @@ export function createWorldView(
       renderer?.setGridVisible(on);
     },
 
+    setDaylight(tint) {
+      daylight = { ...tint };
+      applyDaylight();
+    },
+
     setZoom(z) {
       camera.setZoom(z);
       applyCamera();
@@ -930,6 +953,7 @@ export function createWorldView(
         edges: edgeOverlay?.drawn() ?? [],
         markers: markerOverlay?.drawn() ?? [],
       }),
+      daylight: () => (renderer === null ? null : { ...daylight }),
       camera() {
         const f = camera.clientFrame;
         return {
@@ -982,6 +1006,8 @@ export function createWorldView(
       markerTexture = null;
       hoverFilter?.destroy();
       hoverFilter = null;
+      daylightFilter?.destroy();
+      daylightFilter = null;
       cameraNode.destroy({ children: true });
       // `removeView` quita el lienzo; las texturas son de la biblioteca y no se tocan.
       app?.destroy({ removeView: true }, { children: false, texture: false });

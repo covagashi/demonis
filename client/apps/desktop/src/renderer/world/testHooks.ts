@@ -13,6 +13,7 @@
 import type { Intent, IntentResult } from "@dc/game-core";
 import type {
   CellHighlight,
+  DaylightTint,
   DrawnCellHighlight,
   FxCommand,
   WorldCameraState,
@@ -66,6 +67,8 @@ export interface DcTestApi {
   intent(intent: Intent): IntentResult;
   /** Sprint 29 (T8): barras de borde y logos de archimonstruo pintados (`debug.overlays`). */
   overlays(): WorldOverlaysState;
+  /** Sprint 30 (T8): transformación del ciclo día/noche aplicada (`debug.daylight`). */
+  daylight(): DaylightTint | null;
 }
 
 declare global {
@@ -112,6 +115,7 @@ export function installWorldTestHooks(input: {
     setCreatures: (on) => setFightSettings({ creatures: on }),
     intent: input.intent,
     overlays: () => debug?.overlays() ?? { edges: [], markers: [] },
+    daylight: () => debug?.daylight() ?? null,
   };
   window.__dcTest = api;
   return () => {

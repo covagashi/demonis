@@ -146,6 +146,7 @@ import {
   reduceQuickSetsLegacy,
   reduceQuickSetText,
 } from "./state/quickSets";
+import { reduceServerTime } from "./state/serverTime";
 import type { SessionState } from "./state/types";
 
 function reducePacket(
@@ -506,5 +507,6 @@ function reduceBase(
     packet,
     now,
   );
-  return reduceQuests(base, packet);
+  // Hora del servidor (sprint 30 T8): el desfase de `BT` con el `Clock`.
+  return reduceServerTime(reduceQuests(base, packet), packet, now);
 }

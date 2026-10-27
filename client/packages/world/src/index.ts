@@ -7,6 +7,12 @@ export {
   type StageFit,
 } from "./camera";
 export {
+  DAYLIGHT_DAY,
+  type DaylightTint,
+  daylightFor,
+  sameDaylight,
+} from "./daylight";
+export {
   FX_TIMINGS,
   HIGHLIGHT_KEYS,
   HIGHLIGHT_STYLES,

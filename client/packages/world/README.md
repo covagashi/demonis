@@ -957,3 +957,15 @@ biblioteca por mapa (`assets-out/demonis/modern-terrain/<id>/`, formato de `tile
   páginas se descargan al soltar la escena. 20605 sube 17 páginas (unos 208 MB RGBA).
 - **Fuera:** el decorado de los márgenes con los mapas vecinos (`clips/gfx/modern-context/`,
   `DemonisModernContext`) está en `docs/backlog.md`.
+
+## 19. Ciclo día/noche (sprint 30, T8)
+
+Regla del Flash (`dofus.managers.NightManager`) y tabla en `docs/daynight.md`; contrato en
+`docs/CONTRACTS.md`, C7, «Ampliaciones (sprint 30, T8)».
+
+- `src/daylight/`: `NIGHT_SEQUENCE` (lang `timezones` v1141, `T.tz`), `daylightAt(serverMs)`,
+  `daylightFor({ serverMs, outdoor, enabled })`, `daylightMatrix(tint)` y `sameDaylight`. Puras.
+- `WorldView.setDaylight(tint)`: `ColorMatrixFilter` en `masked` (mapa, actores, rejilla y marcas),
+  nunca en `overlay`. Se reaplica sola tras reconstruir la escena; la neutra quita el filtro (sin
+  pasada de render de día ni en interiores).
+- Quién decide exterior, ajuste y hora: la app (`useDaylight`), con `serverNow` de `game-core`.

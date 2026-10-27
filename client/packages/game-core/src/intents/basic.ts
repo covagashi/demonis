@@ -5,12 +5,14 @@
 
 import { out } from "@dc/protocol";
 
+import { serverTimeRequestDue, withServerTime } from "../state/serverTime";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
   AdminCommandIntent,
   IntentOutcome,
   RequestMapIntent,
+  RequestServerTimeIntent,
 } from "./types";
 
 export function adminCommandIntent(
@@ -61,5 +63,27 @@ export function requestMapIntent(
     result: { ok: true },
     state: { ...state, map: header },
     effects,
+  };
+}
+
+/**
+ * Intención `requestServerTime` (sprint 30, T8): manda `BD` (`02-game/src/game/GameClient.java:2241-2247`,
+ * contesta `BD` y `BT`) si todavía no hay `BT` y no hay otra petición de menos de 60 s
+ * (`state/serverTime.ts`).
+ */
+export function requestServerTimeIntent(
+  state: SessionState,
+  _intent: RequestServerTimeIntent,
+  now: number,
+): IntentOutcome {
+  if (state.phase !== "world") return refuse(state, "phase");
+  if (!serverTimeRequestDue(state, now)) return refuse(state, "busy");
+  return {
+    result: { ok: true },
+    state: withServerTime(state, {
+      ...state.world.serverTime,
+      requestedAt: now,
+    }),
+    effects: [{ type: "send", line: out.basic.date() }],
   };
 }

@@ -297,6 +297,14 @@ export class MapRenderer {
   }
 
   /**
+   * Sprint 30 (T8): filtro del ciclo día/noche sobre `masked` (mapa y actores, sin `overlay`);
+   * `null` lo quita. Equivale a `Battlefield.setColor` sobre `_mcMainContainer` del Flash.
+   */
+  setDaylightFilter(filter: Filter | null): void {
+    this.masked.filters = filter === null ? null : [filter];
+  }
+
+  /**
    * `GDF` sobre la escena construida: cambia la textura (y el ancla) del objeto de capa 2 de la
    * celda y su interactividad; nada más. `interactive` ausente = el bit de la celda.
    */

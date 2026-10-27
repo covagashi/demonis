@@ -23,6 +23,7 @@ function fakeView() {
     apply: () => {},
     sceneReady: async () => {},
     setGridVisible: () => {},
+    setDaylight: () => {},
     flashCells: () => {},
     destroy: () => {},
     on(name: WorldEventName, cb: (e: WorldEvent) => void) {

@@ -291,6 +291,10 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "xpShare": 0,
     },
     "park": null,
+    "serverTime": {
+      "offsetMs": null,
+      "requestedAt": null,
+    },
     "zaap": null,
   },
 }

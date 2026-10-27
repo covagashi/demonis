@@ -11,6 +11,8 @@ export interface BasicOut {
   rpong(payload: string): string;
   /** `BA<cmd>`, sin validar el comando (`game/GameClient.java:2180-2181,2210-2223`). */
   adminCommand(cmd: string): string;
+  /** `BD`: pide la fecha; el servidor contesta `BD...` y `BT...` (`game/GameClient.java:2241-2247`). */
+  date(): string;
 }
 
 // game/GameClient.java:178-181
@@ -33,9 +35,15 @@ function adminCommand(cmd: string): string {
   return `BA${cmd}`;
 }
 
+// game/GameClient.java:2241-2247
+function date(): string {
+  return "BD";
+}
+
 export const basic: BasicOut = Object.freeze({
   ping,
   qping,
   rpong,
   adminCommand,
+  date,
 });

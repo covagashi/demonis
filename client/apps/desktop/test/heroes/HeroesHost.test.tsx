@@ -116,6 +116,7 @@ function fakeView() {
     apply,
     sceneReady: async () => {},
     setGridVisible: () => {},
+    setDaylight: () => {},
     setHighlights: () => {},
     setCursor: () => {},
     flashCells: () => {},
