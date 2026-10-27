@@ -181,7 +181,7 @@ pnpm test:e2e                                 # todos los e2e del bot en verde
 pnpm test:ui                                  # todos los e2e y capturas de la app en verde
 pnpm perf -- --compare                        # dentro de presupuesto y sin regresiones > 10 %
 pnpm soak -- --heroes 8 --minutes 30          # 0 unknown, 0 malformed, 0 disconnects
-pnpm --filter @dc/release start scan-package --dir apps/desktop/dist/win-unpacked   # OK
+pnpm --filter @dc/release start scan-package --dir apps/desktop/dist/linux-unpacked   # OK (o la carpeta *-unpacked de la plataforma)
 ```
 
 Además: `docs/parity/review.md` sin P0 abiertos y `docs/flash-retirement.md` firmado.
@@ -191,7 +191,7 @@ Además: `docs/parity/review.md` sin P0 abiertos y `docs/flash-retirement.md` fi
 - Funciones que el Flash tiene y Demonis no usa (Kolizeo, Almanax, tienda dentro del juego; D §3.20): exclusiones, no paridad.
 - Mejoras P1 y P2 de la revisión: `docs/backlog.md`.
 - Cambios en el servidor Demonis o en su web: solo como pasos propuestos en `docs/flash-retirement.md`, con permiso del usuario.
-- macOS y Linux (sprint 31, backlog).
+- Paquetes de Windows y macOS construidos en su máquina: los cubre el sprint 31 (T9, pendiente de plataforma).
 
 ## Trampas conocidas
 
