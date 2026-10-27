@@ -101,3 +101,8 @@ test("sprint30: options combat", async () => {
   test.setTimeout(120_000);
   await capture("Combate", "sprint30-options-combat.png");
 });
+
+test("sprint30: options shortcuts", async () => {
+  test.setTimeout(120_000);
+  await capture("Atajos", "sprint30-options-shortcuts.png");
+});

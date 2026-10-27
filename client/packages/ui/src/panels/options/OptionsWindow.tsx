@@ -8,8 +8,8 @@
  * deshabilitada en pelea (`lockedInFight` con `inFight`, ninguna en v1).
  */
 
-import type { SettingsSection } from "@dc/game-core";
-import { type ReactElement, type ReactNode, useState } from "react";
+import type { HeroesControls, LayoutMap, SettingsSection } from "@dc/game-core";
+import { type ReactElement, type ReactNode, useEffect, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { Tabs } from "../../components/Tabs";
@@ -32,6 +32,10 @@ export interface OptionsWindowProps {
   audio?: OptionsAudio | null;
   /** En pelea se deshabilitan las filas con `lockedInFight` (ninguna en v1). */
   inFight?: boolean;
+  /** `heroes.controls` vigentes para la sección de solo lectura de Atajos. */
+  heroesControls?: HeroesControls;
+  /** Abre el panel Héroes desde «Editar en el panel Héroes». */
+  onEditHeroes?: () => void;
 }
 
 type SectionId =
@@ -315,15 +319,41 @@ function renderRows(rows: readonly RowDef[], inFight: boolean): ReactNode {
     ));
 }
 
+/** `navigator.keyboard.getLayoutMap()` (Chromium) para el nombre de las teclas físicas. */
+function useLayoutMap(): LayoutMap | undefined {
+  const [map, setMap] = useState<LayoutMap | undefined>(undefined);
+  useEffect(() => {
+    const keyboard = (
+      navigator as Navigator & {
+        keyboard?: { getLayoutMap?: () => Promise<LayoutMap> };
+      }
+    ).keyboard;
+    let live = true;
+    keyboard?.getLayoutMap?.().then(
+      (got) => {
+        if (live) setMap(got);
+      },
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
+  return map;
+}
+
 export function OptionsWindow({
   onClose,
   audio = null,
   inFight = false,
+  heroesControls,
+  onEditHeroes,
 }: OptionsWindowProps): ReactElement {
   // Al elegir otro idioma la propia ventana se repinta (la raíz de la app también lo hace).
   useLanguage();
   const [active, setActive] = useState<SectionId>("general");
   const status = useSettingsStatus();
+  const layoutMap = useLayoutMap();
   const current = SECTIONS.find((s) => s.id === active) ?? SECTIONS[0];
 
   const section = (def: SectionDef): ReactElement => {
@@ -374,7 +404,13 @@ export function OptionsWindow({
         body = renderRows(combatRows(), inFight);
         break;
       case "shortcuts":
-        body = <OptionsShortcutsTab />;
+        body = (
+          <OptionsShortcutsTab
+            layoutMap={layoutMap}
+            heroesControls={heroesControls}
+            onEditHeroes={onEditHeroes}
+          />
+        );
         break;
     }
     return (
@@ -398,7 +434,11 @@ export function OptionsWindow({
             variant="secondary"
             onClick={() => resetSettings(current?.settings)}
           >
-            {t("options.reset")}
+            {t(
+              current?.id === "shortcuts"
+                ? "options.reset.shortcuts"
+                : "options.reset",
+            )}
           </Button>
           <small className={styles.footnote}>{t("options.footnote")}</small>
           <Button variant="primary" onClick={onClose}>

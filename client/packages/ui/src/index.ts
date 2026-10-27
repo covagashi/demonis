@@ -391,6 +391,10 @@ export {
   useSettingsStatus,
 } from "./settings/useSettings";
 export {
+  isShortcutRecording,
+  setShortcutRecording,
+} from "./shortcuts/recording";
+export {
   getShortcutHandler,
   registerShortcutHandler,
   type ShortcutEntry,

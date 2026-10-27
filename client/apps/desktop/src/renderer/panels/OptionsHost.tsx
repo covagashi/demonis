@@ -7,6 +7,7 @@
 import { type OptionsAudio, OptionsWindow, useShortcut } from "@dc/ui";
 import type { ReactElement } from "react";
 
+import { useHeroesPanel } from "../heroes/HeroesHost";
 import { setWindowOpen, toggleWindow, useWindowOpen } from "./windowStore";
 
 export function OptionsHost({
@@ -15,11 +16,21 @@ export function OptionsHost({
   audio?: OptionsAudio | null;
 }): ReactElement | null {
   const open = useWindowOpen("options");
+  const heroes = useHeroesPanel();
   useShortcut("openOptions", () => toggleWindow("options"));
   if (!open) return null;
   return (
     <OptionsWindow
       audio={audio}
+      {...(heroes === null
+        ? {}
+        : {
+            heroesControls: heroes.controls,
+            onEditHeroes: () => {
+              setWindowOpen("options", false);
+              heroes.setOpen(true);
+            },
+          })}
       onClose={() => setWindowOpen("options", false)}
     />
   );
