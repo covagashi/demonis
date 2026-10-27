@@ -358,3 +358,11 @@ export {
   useActiveSessionDo,
   useActiveSessionHandle,
 } from "./session";
+export {
+  getShortcutHandler,
+  registerShortcutHandler,
+  type ShortcutEntry,
+  type ShortcutHandler,
+  type ShortcutOptions,
+  useShortcut,
+} from "./shortcuts/useShortcut";

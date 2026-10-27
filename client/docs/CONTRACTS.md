@@ -844,6 +844,26 @@ export function selectAmbiance(state: AudioMapState, index: AudioIndex): (AudioA
 export function nextAmbientNoise(ambiance: AudioAmbiance, rng: () => number, now: number): AmbientNoise | null;
 ```
 
+### Ampliaciones (sprint 30, T4: atajos)
+
+`game-core/src/shortcuts/` (puro, sin DOM), exportado desde `@dc/game-core`:
+
+- Tipos: `Binding { key, ctrl, shift, alt }` (`key` es la tecla canónica), `ShortcutBindings = Record<actionId, { main: Binding | null, alt: Binding | null }>`,
+  `Context = "world" | "chatInput" | "dialog" | "codePad" | "fm" | "all"`, `KeyLike { code, key, ctrlKey, shiftKey, altKey, metaKey }` (un `KeyboardEvent` encaja tal cual),
+  `ShortcutDef` (`id`, `category`, `defaults`, `context`, `whileTyping`, `fixed`, `hold`, `fightOnly`, `flashId?`) y `ActiveContext { active: Context[], typing: boolean }`.
+- Registro: `SHORTCUT_ACTIONS` (lista inmutable, 64 acciones) y `DEFAULT_SHORTCUTS`. Defectos de la distribución 3 de `SSK`; el test
+  `registry defaults match lang SSK layout 3` los compara. Acciones nuevas frente al lang: `openOptions` (`O`), `openJobs` (`J`), `replyLastWhisper` (`R`) y el
+  alternativo `Space` de `passTurn`. `whileTyping` sale de `!o` del lang salvo `toggleFightInfos` y las de `codePad`, que fija el sprint.
+- `canonicalKey(e): string | null` (letra latina en mayúscula si `code` es `KeyX` y `key` es una letra A a Z; si no, `code`; `null` si es solo un modificador),
+  `eventToBinding(e): Binding | null` (`null` con `Meta`), `formatBinding(binding, layoutMap?)` en español.
+- `matchBinding(e, binding)` (modificadores exactos, `Meta` nunca coincide), `sameBinding(a, b)` y `resolveAction(e, ctx, shortcuts): string | null`.
+  Precedencia: contextos específicos en el orden de `ctx.active`, luego `all`, luego `world`. Con `typing` solo cuentan las acciones `whileTyping` y, además,
+  nunca una combinación sin Ctrl ni Alt que escriba un carácter (letra, dígito, `Space`): así el `Space` alternativo de `passTurn` no pasa turno al escribir.
+  Un id ausente de `shortcuts` usa su defecto.
+- `validateBindings(shortcuts, heroesControls): { conflicts: { a, b, binding }[], fixed: string[] }`. `b` es otra acción o `heroes.next|previous|last|leader|slot1..8|panel`
+  (`Alt+H` reservado; los atajos de `heroes.controls` en formato `Alt+2` se convierten a `Binding`; `portraitModifier` no cuenta). Dos acciones chocan si sus
+  contextos se solapan (`all` con cualquiera). `fixed` lista las acciones fijas cambiadas o vacías.
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -1419,6 +1439,15 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 - Cada instantánea es estable (mismo objeto mientras no cambia) para `useSyncExternalStore`.
 - `ReadySection`, `FollowSection`, `InventoriesTab` y `TurnQueueStrip` (`packages/ui/src/heroes/`)
   son presentacionales, con `sessionId` explícito donde pintan una sesión.
+
+### Ampliaciones (sprint 30, T4: atajos)
+
+- `useShortcut(actionId, handler, { context?, onRelease? })` registra el manejador mientras el componente está montado (siempre se llama a la última versión). Registro de
+  módulo: `registerShortcutHandler(actionId, handler, opts)` (devuelve la función que lo quita) y `getShortcutHandler(actionId)`; el último registrado de una acción es el
+  vigente. `context` limita el manejador a ese contexto activo; `onRelease` es el `keyup` de las acciones de «mantener» (`monsterTooltips`, `hideSprites`).
+- `apps/desktop/src/renderer/shortcuts/ShortcutDispatcher.ts`: `attachShortcutDispatcher({ getShortcuts, getContext, target? })`. Un `keydown` en burbuja sobre `window`
+  (Héroes va en captura), `keyup` para «mantener» y `blur` suelta lo pulsado. `getShortcuts()` y `getContext(): { active, typing }` los inyecta quien lo monta (el almacén de
+  ajustes es de T3); `typing` se completa con el foco real en `input`, `textarea` o `contenteditable`. Sin manejador registrado la tecla sigue su curso.
 
 ## Ampliaciones aceptadas (registro)
 

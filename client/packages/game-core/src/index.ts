@@ -1003,6 +1003,28 @@ export {
   type SpacedSenderDeps,
 } from "./session/spacedSend";
 export {
+  type ActiveContext,
+  type Binding,
+  type Context,
+  canonicalKey,
+  DEFAULT_SHORTCUTS,
+  eventToBinding,
+  formatBinding,
+  type KeyLike,
+  type LayoutMap,
+  matchBinding,
+  resolveAction,
+  SHORTCUT_ACTIONS,
+  type ShortcutBindings,
+  type ShortcutCategory,
+  type ShortcutConflict,
+  type ShortcutDef,
+  type ShortcutPair,
+  type ShortcutValidation,
+  sameBinding,
+  validateBindings,
+} from "./shortcuts/index";
+export {
   type PlayerAction,
   type PlayerActionId,
   type PlayerTarget,
