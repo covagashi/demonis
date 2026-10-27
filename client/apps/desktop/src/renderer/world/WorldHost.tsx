@@ -48,6 +48,7 @@ import { useFightSettings } from "../hud/fightSettings";
 import { HarvestLayer } from "./HarvestLayer";
 import { recordSceneReady, recordShowSession } from "./showStats";
 import { installWorldTestHooks } from "./testHooks";
+import { useDaylight } from "./useDaylight";
 import "./world.css";
 import { PerfBadge } from "./PerfBadge";
 import {
@@ -103,6 +104,11 @@ export interface WorldHostProps {
    * (`useHeroWorldTeam`); `selectWorldModel` añade el id propio. Sin él, como en el sprint 18.
    */
   heroTeam?: WorldModelOptions["heroTeam"];
+  /**
+   * Sprint 30 (T8): ciclo día/noche en los mapas exteriores (`docs/daynight.md`). T6 lo conecta al
+   * ajuste `display.dayNight`; por defecto activado (`OptionsManager.as:6`, `NightMode: true`).
+   */
+  dayNight?: boolean;
 }
 
 interface MenuState {
@@ -168,6 +174,7 @@ export function WorldHost({
   lang = EMPTY_LANG,
   testHooks = false,
   heroTeam,
+  dayNight = true,
 }: WorldHostProps): ReactElement {
   const canvasRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<WorldView | null>(null);
@@ -408,6 +415,17 @@ export function WorldHost({
   useEffect(() => {
     setMenu(null);
   }, [mapId, model.sessionId]);
+
+  // Sprint 30 (T8): ciclo día/noche (una vez por minuto y al cambiar de mapa).
+  useDaylight({
+    view,
+    state,
+    now: clock,
+    enabled: dayNight,
+    requestServerTime: () => {
+      live.current.onIntent?.({ type: "requestServerTime" });
+    },
+  });
 
   // Ctrl+G: rejilla (atajo de desarrollo).
   useEffect(() => {

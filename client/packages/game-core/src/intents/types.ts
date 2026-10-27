@@ -56,6 +56,13 @@ export interface DisconnectIntent {
 export interface RequestMapIntent {
   type: "requestMap";
 }
+/**
+ * Pide la hora del servidor (`BD`; contesta `BD` y `BT`) para el ciclo día/noche (sprint 30 T8).
+ * Rechaza con `busy` si ya se conoce o hay una petición de menos de 60 s.
+ */
+export interface RequestServerTimeIntent {
+  type: "requestServerTime";
+}
 
 /** Clic en una celda fuera de pelea (sprint 14, `intents/move.ts`). */
 export interface MoveToIntent {
@@ -937,6 +944,7 @@ export type Intent =
   | RequestRandomNameIntent
   | AdminCommandIntent
   | RequestMapIntent
+  | RequestServerTimeIntent
   | DisconnectIntent
   | MoveToIntent
   | UseObjectIntent

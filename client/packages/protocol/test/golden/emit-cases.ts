@@ -162,6 +162,12 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "BABATP 8954 145",
   },
   {
+    name: "out.basic.date",
+    match: /^BD$/,
+    build: () => out.basic.date(),
+    sample: "BD",
+  },
+  {
     name: "out.move.request",
     match: /^GA001(.*)$/,
     build: (m) => out.move.request(g(m, 1)),

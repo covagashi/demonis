@@ -353,6 +353,18 @@ Añaden, no cambian. Tipos y parser en `packages/protocol/src/packets/fm.ts` (T2
   signatureGuid)` (`YFM|C|…`, 7 campos) y `fmClose(session)` (`YFM|X|<session>`). Lanzan `RangeError` si un
   número no cumple `^[0-9]{1,15}$`, si `session` no cumple `^[0-9a-f-]{36}$` o si la línea pasa de 250 caracteres.
 
+### Ampliaciones (sprint 30)
+
+Añaden, no cambian (T8, ciclo día/noche; `docs/daynight.md`). Tipos y parsers en
+`packages/protocol/src/packets/basic.ts`, emisor en `packages/protocol/src/emit/basic.ts`.
+
+- **Kind `basic.serverTime`** (`BT<ms>`): `{ ms }`, el valor tal cual (`Date.getTime() + 3600000`,
+  `02-game/src/game/GameClient.java:2241-2247`).
+- **Kind `basic.date`** (`BD<año>|<mes 0-11>|<día>`): `{ year, month, day }` (`GameClient.java:2241-2245`).
+- **Emisor** `out.basic.date()` (`BD`): el servidor contesta `BD` y `BT`; es la única forma de recibir `BT`.
+- Sin golden: ninguna captura de `fixtures/golden/` tiene `BT` ni `BD` (el Flash solo pide `BD` con `As`
+  tras 60 s); el formato sale del Java.
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -884,6 +896,18 @@ export function nextAmbientNoise(ambiance: AudioAmbiance, rng: () => number, now
 - Migración previa a la validación (solo rellena claves nuevas ausentes): `chat.showTime` a `chat.timestamps`; `fight.resultMode === "compact"` a `combat.lightEndFight`;
   `fight.creatures === true` a `combat.creaturesMode = 1`; `fight.advancedLos` a `combat.highlightTargets`; `fight.selfCastKey` a `combat.selfCastKey`.
 
+### Ampliaciones (sprint 30, T8: hora del servidor)
+
+Añaden, no cambian (T8). Estado en `packages/game-core/src/state/serverTime.ts`.
+
+- `WorldSystemsState.serverTime: ServerTimeState { offsetMs: number | null; requestedAt: number | null }`:
+  `basic.serverTime` guarda `offsetMs = BT - now` (el `now` del `Clock` que recibe `reduce`).
+- `serverNow(state, clockNow): number | null` (exportada): hora del servidor en la escala de `BT`.
+- Intención `requestServerTime` (fase `world`): manda `BD` y anota `requestedAt`; rechaza con `busy` si ya
+  hay `BT` o una petición de menos de 60 s. La lanza el mundo de la app (`useDaylight`) solo en mapas
+  exteriores con el ciclo activo; la sesión no la manda sola, así que el bot y las réplicas envían lo mismo
+  que antes.
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -1402,6 +1426,31 @@ export function modernDecorGroundLevel(floor: number): number; // 7 + floor * 27
   `demonis/modern-terrain/<id>/{map.json, tiles/tiles.json, tiles/atlas/*, backgrounds/index.json}`
   (etapa `demonis-modern-terrain`; formato de `tiles/` y objeto `0` = primer plano).
 
+### Ampliaciones (sprint 30, T8: ciclo día/noche)
+
+**Cambia** la firma prevista en el sprint 30 (`setDaylight(level: number)`, 0 noche y 1 día): la regla del
+Flash es una tabla de transformaciones de color por canal (`docs/daynight.md` §3), no un nivel, y un número
+no la reproduce. «Nivel 1» es `DAYLIGHT_DAY`, la transformación neutra.
+
+```ts
+// packages/world/src/daylight/ (exportado por @dc/world salvo lo marcado)
+export interface DaylightTint { ra: number; rb: number; ga: number; gb: number; ba: number; bb: number } // Color.setTransform
+export const DAYLIGHT_DAY: Readonly<DaylightTint>;                 // {100,0,100,0,100,0}
+export function daylightFor(i: { serverMs: number | null; outdoor: boolean; enabled: boolean }): DaylightTint;
+export function sameDaylight(a: DaylightTint, b: DaylightTint): boolean;
+// internos (tests): NIGHT_SEQUENCE (lang timezones T.tz), daylightAt(serverMs), daylightMatrix(tint)
+// packages/world/src/types.ts
+// WorldView gana: setDaylight(tint: DaylightTint): void
+// WorldViewDebug gana: daylight(): DaylightTint | null
+```
+
+- `setDaylight` pone un `ColorMatrixFilter` en el contenedor `masked` (suelo, capas 1 y 2, actores, rejilla
+  y marcas) y nunca en `overlay` (nombres, burbujas, números, barras de borde) ni en la interfaz. Se conserva
+  al reconstruir la escena; la neutra quita el filtro.
+- La app (`apps/desktop/src/renderer/world/useDaylight.ts`) recalcula con `daylightFor` al cambiar de sesión,
+  de mapa, de `BT` o de ajuste y una vez por minuto. `WorldHost` gana la prop `dayNight?: boolean` (por defecto
+  `true`), que T6 conecta a `display.dayNight`.
+
 ## C8. Interfaz (`@dc/ui`)
 
 - `useSession(sessionId, selector)` y `useActiveSession(selector)` sobre
@@ -1594,6 +1643,7 @@ Exportado desde `@dc/ui` (`packages/ui/src/settings/`):
 | 24-oct-2026 | C3/C4 | Emisor `out.hdv.open(mode)` (`ER11`/`ER10`); intención `hdvSwitchMode { mode }`; selectores `selectHdvSellable`, `selectHdvMarketQuery` y `hdvMarketSeries` (con `HdvSellableItem` y `HdvMarketSlot`); `HDV_HISTORY_WINDOW_MS`, `HDV_MARKET_WINDOW_MS` y `HdvMarketQuery` exportados | 25 T7 |
 | 24-oct-2026 | C4 | `DemonisState.fm` (`FmState`), `reduceFm`, intenciones `fm*` y motivos `noWorkshop`, `selection`, `exhausted`, `uncertain`, `locked`, `nativeBusy`, `jobLevel`; `fm/series.ts` (`nextFmStep`, `attachFmSeriesDriver`); `selectFmView` y `FM_TEXTS`; el `CraftState` ignora el resultado nativo de un intento mientras `fm.phase !== "native"` (la mesa sí la sigue, revisión final) | 26 T4 y T5 |
 | 24-oct-2026 | C2/C3/C4 | `StoreKey` gana `"demonis.achievements"`; kinds `demonis.achievement{Count,List,Detail,Rewards,Pinned}` (`ZHA|N`, `ZHA|L2`, `ZHA|D`, `ZHA|R`, `ZHA|P`), `out.demonis.achievementCommand(args)` (texto del comando `.succes`), `decodeJavaUrl`/`encodeJavaUrlQuery`; `DemonisState.achievements` (`AchievementsState`, con `disabled`), `reduceAchievements`, intenciones `achievement*`, `pinnedStore`/`togglePinned` y selectores `selectAchievement*`/`selectClaimableBadge` | 27 T3 |
+| 27-oct-2026 | C3/C4/C7 | Ciclo día/noche: kinds `basic.serverTime` (`BT`) y `basic.date` (`BD`), `out.basic.date()`; `WorldSystemsState.serverTime`, `serverNow` e intención `requestServerTime`; `DaylightTint`, `DAYLIGHT_DAY`, `daylightFor`, `sameDaylight`, `WorldView.setDaylight(tint)` (no `level`) y `WorldViewDebug.daylight` | 30 T8 |
 
 ## C9. Fixtures
 

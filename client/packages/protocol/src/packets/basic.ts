@@ -1,5 +1,5 @@
 import type { FamilyEntry } from "../entry";
-import { int, matchOrFail, rest } from "../fields";
+import { int, matchOrFail, rest, splitExact } from "../fields";
 
 /**
  * Familia `basic`. Fuentes relativas a `02-game/src/`.
@@ -39,11 +39,31 @@ export interface BasicConsolePacket {
   text: string;
 }
 
+/**
+ * `BT<ms>`: hora de referencia del servidor, respuesta a `BD` (`game/GameClient.java:2241-2247`:
+ * `Date.getTime() + 3600000`, es decir, la UTC+1 del servidor). El Flash la guarda en
+ * `Basics.onReferenceTime` y de ella sale el ciclo día/noche (`docs/daynight.md`).
+ */
+export interface BasicServerTimePacket {
+  kind: "basic.serverTime";
+  ms: number;
+}
+
+/** `BD<año>|<mes 0-11>|<día>`: fecha del servidor, antes de `BT` (`game/GameClient.java:2241-2245`). */
+export interface BasicDatePacket {
+  kind: "basic.date";
+  year: number;
+  month: number;
+  day: number;
+}
+
 export type BasicPacket =
   | BasicNoopPacket
   | BasicPongPacket
   | BasicRpingPacket
-  | BasicConsolePacket;
+  | BasicConsolePacket
+  | BasicServerTimePacket
+  | BasicDatePacket;
 
 // common/SocketManager.java:1116-1126,2930-2933; client/Player.java:7542,7546
 function parseNoop(line: string): BasicNoopPacket {
@@ -77,7 +97,23 @@ function parseConsole(line: string): BasicConsolePacket {
   };
 }
 
-/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`). */
+// game/GameClient.java:2246 (GameServer.java:63-65 tiene otra variante, +2 h, que no se usa)
+function parseServerTime(line: string): BasicServerTimePacket {
+  return { kind: "basic.serverTime", ms: int(rest(line, "BT"), "BT.ms") };
+}
+
+// game/GameClient.java:2245 (Calendar.MONTH va de 0 a 11)
+function parseDate(line: string): BasicDatePacket {
+  const [year, month, day] = splitExact(rest(line, "BD"), "|", 3, "BD");
+  return {
+    kind: "basic.date",
+    year: int(year, "BD.year"),
+    month: int(month, "BD.month"),
+    day: int(day, "BD.day"),
+  };
+}
+
+/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`, `BT`, `BD`). */
 export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
   {
     prefix: "BN",
@@ -110,5 +146,17 @@ export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
     source:
       "command/administration/AdminUser.java:81-96; common/SocketManager.java:2578-2584",
     parse: parseConsole,
+  },
+  {
+    prefix: "BT",
+    kind: "basic.serverTime",
+    source: "game/GameClient.java:2241-2247",
+    parse: parseServerTime,
+  },
+  {
+    prefix: "BD",
+    kind: "basic.date",
+    source: "game/GameClient.java:2241-2245",
+    parse: parseDate,
   },
 ];

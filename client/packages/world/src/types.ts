@@ -12,6 +12,8 @@ import type {
 } from "@dc/assets-runtime";
 import type { Container } from "pixi.js";
 
+import type { DaylightTint } from "./daylight/table";
+
 export type {
   ActorLabel,
   ActorLook,
@@ -194,6 +196,14 @@ export interface WorldView {
   apply(diff: WorldDiff): void;
   on(event: WorldEventName, cb: (e: WorldEvent) => void): () => void;
   setGridVisible(on: boolean): void;
+  /**
+   * Sprint 30 (T8, ampliación de C7): transformación de color del ciclo día/noche
+   * (`docs/daynight.md`) sobre el contenedor `masked` (suelo, capas 1 y 2, actores, rejilla y
+   * marcas); nunca sobre `overlay` (nombres, burbujas, números) ni la interfaz. Se conserva al
+   * reconstruir la escena. `DAYLIGHT_DAY` (nivel 1) quita el filtro. La decisión de exterior y
+   * ajuste la toma quien llama (`daylightFor`).
+   */
+  setDaylight(tint: DaylightTint): void;
   /** Zoom de usuario en `[1, 3]` sobre el ajuste; se recorta al intervalo. */
   setZoom(z: number): void;
   /**
@@ -285,6 +295,11 @@ export interface WorldViewDebug {
    * escena; las barras, vacías en pelea).
    */
   overlays(): WorldOverlaysState;
+  /**
+   * Sprint 30 (T8): transformación del ciclo día/noche aplicada a la escena actual; `null` sin
+   * escena construida.
+   */
+  daylight(): DaylightTint | null;
 }
 
 /** Superposiciones pintadas (`WorldViewDebug.overlays`). Coordenadas del espacio del mapa. */
