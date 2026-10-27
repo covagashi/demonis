@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 import {
   createReplayTransport,
@@ -21,7 +21,9 @@ import {
 } from "electron";
 
 import { ARGS_EXIT_CODE, ArgsError, parseArgs, resolveUserPath } from "./args";
-import { ASSETS_SCHEME, assetMime, resolveAssetPath } from "./assetsPath";
+import { type AssetSource, createAssetHandler } from "./assets/AssetServer";
+import { createAssetStore } from "./assets/AssetStore";
+import { ASSETS_SCHEME } from "./assetsPath";
 import { registerBridgeHandlers } from "./bridgeHandlers";
 import {
   createEndpointPolicy,
@@ -101,57 +103,35 @@ function loadReplay(path: string): FixtureRecord[] {
 }
 
 /**
- * Carpeta que sirve `dca://assets/`: `--assets <dir>`; empaquetada, `resources/assets`; en
- * desarrollo, `assets-out/` de la raíz del repositorio (`out/main/index.js` está cuatro niveles
- * por debajo).
+ * Origen de `dca://assets/`: `--assets <dir>` o, sin empaquetar, `assets-out/` de la raíz del
+ * repositorio (`out/main/index.js` está cuatro niveles por debajo); empaquetada, el almacén por
+ * contenido de `userData/assets` (sprint 31).
  */
-function assetsRoot(): string {
-  if (args.assets !== null) return resolveUserPath(args.assets);
-  if (app.isPackaged) return join(process.resourcesPath, "assets");
-  return resolve(
-    dirname(fileURLToPath(import.meta.url)),
-    "../../../../assets-out",
-  );
+function assetSource(): AssetSource {
+  if (args.assets !== null) {
+    return { kind: "dev", root: resolveUserPath(args.assets) };
+  }
+  if (!app.isPackaged) {
+    return {
+      kind: "dev",
+      root: resolve(
+        dirname(fileURLToPath(import.meta.url)),
+        "../../../../assets-out",
+      ),
+    };
+  }
+  return {
+    kind: "store",
+    store: createAssetStore({ dir: join(app.getPath("userData"), "assets") }),
+  };
 }
 
 function registerAssetsProtocol(): void {
-  const root = assetsRoot();
-  const headers = (
-    extra: Record<string, string> = {},
-  ): Record<string, string> => ({
-    // La página es otro origen (`http://localhost` en desarrollo, `file://` empaquetada).
-    "Access-Control-Allow-Origin": "*",
-    ...extra,
+  const handler = createAssetHandler({
+    source: assetSource(),
+    fetchFile: (url, init) => net.fetch(url, init),
   });
-  const notFound = (): Response =>
-    new Response("not found", { status: 404, headers: headers() });
-  protocol.handle(ASSETS_SCHEME, async (request) => {
-    const file = resolveAssetPath(root, request.url);
-    if (file === null) return notFound();
-    try {
-      // `Range` se reenvía: el `<audio>` de la música (sprint 30) necesita buscar para el bucle.
-      const range = request.headers.get("range");
-      const upstream = await net.fetch(
-        pathToFileURL(file).toString(),
-        range === null ? undefined : { headers: { range } },
-      );
-      if (!upstream.ok) return notFound();
-      const extra: Record<string, string> = {
-        "Content-Type": assetMime(file),
-        "Accept-Ranges": "bytes",
-      };
-      for (const name of ["content-range", "accept-ranges", "content-length"]) {
-        const value = upstream.headers.get(name);
-        if (value !== null && range !== null) extra[name] = value;
-      }
-      return new Response(upstream.body, {
-        status: upstream.status,
-        headers: headers(extra),
-      });
-    } catch {
-      return notFound();
-    }
-  });
+  protocol.handle(ASSETS_SCHEME, handler);
 }
 
 /**

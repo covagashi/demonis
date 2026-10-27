@@ -187,15 +187,18 @@ y solo queda `message`. Por eso:
 
 ## Protocolo `dca://` (assets)
 
-Sprint 12, T7 (`apps/desktop/src/main/index.ts` y `assetsPath.ts`). No es IPC: el renderer pide los
+Sprint 12, T7 (`assetsPath.ts`); desde el sprint 31, T2, lo sirve `apps/desktop/src/main/assets/AssetServer.ts`. No es IPC: el renderer pide los
 assets con `fetch` y `Assets.load` de Pixi a `window.dc.assetsBaseUrl` (`"dca://assets/"`).
 
 - El `main` registra `dca` como esquema privilegiado **antes** de `app.whenReady()` (`standard`,
   `secure`, `supportFetchAPI`, `corsEnabled`, `stream`) y lo sirve con `protocol.handle` y
   `net.fetch(pathToFileURL(...))`.
-- Raíz: `--assets <dir>`; empaquetada, `resources/assets`; en desarrollo, `assets-out/` del
-  repositorio.
-- `resolveAssetPath(root, url)` solo acepta `dca://assets/<ruta>` dentro de la raíz: otro host,
+- Origen: `--assets <dir>` o, sin empaquetar, `assets-out/` del repositorio (modo `dev`, se sirve
+  tal cual). Empaquetada, almacén por contenido (modo `store`): `files[ruta]` del manifiesto de
+  `userData/assets/current.json` -> `objects/<aa>/<sha1>`, con la ruta exacta (sensible a
+  mayúsculas). Sin versión instalada responde 503; ruta fuera de `files`, 404. Sprint 31 retira la
+  raíz empaquetada `resources/assets`. El `Range` se reenvía (la música del sprint 30 lo necesita).
+- `parseAssetKey(url)` (clave de `files`) y `resolveAssetPath(root, url)` (modo `dev`) solo aceptan `dca://assets/<ruta>` dentro de la raíz: otro host,
   usuario o puerto, `..` (también codificado), barras invertidas, `:` y NUL dan 404, igual que un
   fichero que no existe.
 - Respuesta con `Access-Control-Allow-Origin: *` (la página es otro origen y WebGL rechaza imágenes
