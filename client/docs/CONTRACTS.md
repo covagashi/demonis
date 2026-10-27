@@ -1449,6 +1449,33 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
   (Héroes va en captura), `keyup` para «mantener» y `blur` suelta lo pulsado. `getShortcuts()` y `getContext(): { active, typing }` los inyecta quien lo monta (el almacén de
   ajustes es de T3); `typing` se completa con el foco real en `input`, `textarea` o `contenteditable`. Sin manejador registrado la tecla sigue su curso.
 
+### Ampliaciones (sprint 30, T5: i18n)
+
+Añaden, no cambian. Todo se exporta por `@dc/ui`; el código vive en `packages/ui/src/i18n/`.
+
+```ts
+t(key: I18nKey | string, params?: I18nParams): string   // con plurales y respaldo
+setLanguage(lang: Language): void                        // "es" | "fr"; notifica a los suscriptores
+getLanguage(): Language
+useLanguage(): Language                                  // useSyncExternalStore
+LANGUAGES: readonly Language[]
+formatNumber(value: number): string                      // espacio fino U+202F como separador de miles
+formatDate(value: Date | number, options?: Intl.DateTimeFormatOptions, lang?: Language): string
+getLangOverrides(locale: string): Readonly<Record<string, string>>
+```
+
+- Plurales: con `params.count` numérico, `t` busca `<clave>_one` o `<clave>_other` (`Intl.PluralRules`
+  del idioma activo; cualquier otra categoría cuenta como `other`) y, si no existen, la clave sin sufijo.
+- Respaldo: idioma activo, luego `es`, luego la propia clave (aviso `console.warn` solo en desarrollo,
+  una vez por clave).
+- Repintado: los componentes llaman a `t()` al renderizar, así que basta con que la raíz de la app
+  (`AppShell`) llame a `useLanguage()`.
+- `formatNumber` pasa a vivir en `i18n/format.ts` (`src/format.ts` la reexporta); su salida no cambia.
+- `loadLang` (`apps/desktop/src/renderer/session/lang.ts`) toma de `fr` la familia que falta en el idioma
+  pedido y fusiona `lang-overrides/<idioma>.json` sobre la familia `lang`.
+- `check-i18n` (`pnpm check`) falla con claves inexistentes, sin uso o fuera de `es.json`, y con texto
+  JSX literal; excepciones con `{/* i18n-ignore */}`, claves dinámicas con `// i18n-dynamic: <prefijo>`.
+
 ## Ampliaciones aceptadas (registro)
 
 | Fecha | Contrato | Ampliación | Sprint que la introduce |

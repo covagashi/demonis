@@ -1,0 +1,12 @@
+{
+  "ERROR_265": "Esta acción es imposible en tu estado actual.",
+  "ERROR_ACTION_IMPOSSIBLE_SPELL_NOT_OWNED": "Acción imposible: no posees este hechizo.",
+  "ERROR_BUY_VIP": "No se ha podido realizar la compra porque faltan %1 ogrinas.",
+  "ERROR_BUY_WITH_OGRINES": "No tienes suficientes ogrinas para comprar este objeto.",
+  "ERROR_NO_PORT_AVAILABLE_BEYOND_1024": "No hay ningún puerto de red disponible más allá del 1024.",
+  "INFOS_206": "Entras, no sin esfuerzo, en la guarida del amo del lugar y te sientes cansado.",
+  "INFOS_8": "Has ganado <b>%1</b> puntos de experiencia.",
+  "INFOS_14": "Has ganado <b>%1</b> puntos de inteligencia.",
+  "ERROR_1": "No cumples algunas de las condiciones necesarias.",
+  "INFOS_21": "Has obtenido %1 «%2»."
+}

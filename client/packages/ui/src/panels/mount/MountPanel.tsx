@@ -201,6 +201,7 @@ function NameEditor({
         aria-label={t("mount.rename.save")}
         onClick={commit}
       >
+        {/* i18n-ignore */}
         OK
       </Button>
       {!valid && (

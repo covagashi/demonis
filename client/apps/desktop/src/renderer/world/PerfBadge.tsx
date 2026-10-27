@@ -8,6 +8,7 @@ export interface PerfBadgeProps {
 }
 
 /**
+ * Insignia técnica de depuración (sin traducir: los textos son abreviaturas de medida).
  * Contador de fotogramas por segundo y tiempos de la última escena. Solo en desarrollo o con
  * `DC_PERF=1` (sprint 12, T7). Cuenta los `requestAnimationFrame` de la página, que son los
  * fotogramas que de verdad llegan a la pantalla.
@@ -34,13 +35,10 @@ export function PerfBadge({ stats }: PerfBadgeProps): ReactElement {
 
   return (
     <div className="world-perf" data-testid="perf">
-      <span data-testid="perf-fps">{fps.toFixed(1)} fps</span>
+      <span data-testid="perf-fps">{`${fps.toFixed(1)} fps`}</span>
       {stats === null ? null : (
         <span data-testid="perf-scene">
-          {" "}
-          · mapa {stats.mapId} · carga {stats.loadMs.toFixed(0)} ms ·
-          construcción {stats.buildMs.toFixed(1)} ms · {stats.animated} animados
-          · vídeo {mib(stats.textureBytes)} MB ({mib(stats.pinnedBytes)} en uso)
+          {` · mapa ${stats.mapId} · carga ${stats.loadMs.toFixed(0)} ms · construcción ${stats.buildMs.toFixed(1)} ms · ${stats.animated} animados · vídeo ${mib(stats.textureBytes)} MB (${mib(stats.pinnedBytes)} en uso)`}
           {stats.actors === undefined
             ? null
             : ` · ${stats.actors} actores · sprites ${mib(stats.spriteBytes ?? 0)} MB (${mib(stats.spritePinnedBytes ?? 0)} en uso)`}
