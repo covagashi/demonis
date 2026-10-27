@@ -2,10 +2,10 @@
  * Resolución de rutas del protocolo `dca://` (sprint 12, T7). Pura y sin Electron: el `main` solo
  * llama a `protocol.handle` y a `net.fetch` con lo que devuelve esto.
  *
- * `dca://assets/<ruta>` se sirve desde una carpeta raíz (`assets-out/` en desarrollo, la de
- * recursos empaquetada o `--assets <dir>`). Se rechaza todo lo que no sea una ruta relativa
- * dentro de la raíz: otro host, `..`, barras invertidas, unidades de disco, NUL y codificaciones
- * dobles.
+ * `dca://assets/<ruta>` se sirve desde una carpeta raíz en desarrollo (`assets-out/` o
+ * `--assets <dir>`) o, empaquetada, desde el almacén por contenido de `userData/assets` (sprint 31,
+ * `AssetServer`). Se rechaza todo lo que no sea una ruta relativa: otro host, `..`, barras
+ * invertidas, unidades de disco, NUL y codificaciones dobles.
  */
 
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -14,13 +14,11 @@ export const ASSETS_SCHEME = "dca";
 export const ASSETS_HOST = "assets";
 
 /**
- * Ruta absoluta del fichero que pide `requestUrl`, o `null` si no se debe servir. No mira el
- * disco: que exista lo decide quien lee.
+ * Clave de asset (`tiles/tiles.json`) que pide `requestUrl`, o `null` si la petición no es válida:
+ * otro host, usuario o puerto, `..`, `.`, `\`, `:`, NUL, codificaciones dobles o ruta vacía. Es la
+ * clave exacta de `files` del manifiesto (sensible a mayúsculas) y la base de `resolveAssetPath`.
  */
-export function resolveAssetPath(
-  root: string,
-  requestUrl: string,
-): string | null {
+export function parseAssetKey(requestUrl: string): string | null {
   let url: URL;
   try {
     url = new URL(requestUrl);
@@ -50,8 +48,21 @@ export function resolveAssetPath(
   const parts = decoded.split("/").filter((part) => part !== "");
   if (parts.length === 0) return null;
   if (parts.some((part) => part === ".." || part === ".")) return null;
+  return parts.join("/");
+}
+
+/**
+ * Ruta absoluta del fichero que pide `requestUrl` bajo `root` (modo desarrollo), o `null` si no se
+ * debe servir. No mira el disco: que exista lo decide quien lee.
+ */
+export function resolveAssetPath(
+  root: string,
+  requestUrl: string,
+): string | null {
+  const key = parseAssetKey(requestUrl);
+  if (key === null) return null;
   const base = resolve(root);
-  const target = resolve(join(base, ...parts));
+  const target = resolve(join(base, ...key.split("/")));
   const rel = relative(base, target);
   if (rel === "" || rel.startsWith("..") || isAbsolute(rel)) return null;
   if (!target.startsWith(base + sep)) return null;
