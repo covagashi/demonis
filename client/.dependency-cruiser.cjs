@@ -229,6 +229,22 @@ module.exports = {
       to: { path: "^tools/pipeline/|@dc/pipeline" },
     },
     {
+      name: "release-sin-internas",
+      comment: "tools/release solo usa node:* y no importa nada del proyecto",
+      severity: "error",
+      from: { path: "^tools/release" },
+      to: {
+        path: "^packages/|^tools/(oracle-proxy|bot|pipeline|world-review)/|^apps/|@dc/",
+      },
+    },
+    {
+      name: "nadie-importa-release",
+      comment: "nada fuera de tools/release importa @dc/release",
+      severity: "error",
+      from: { pathNot: "^tools/release" },
+      to: { path: "^tools/release/|@dc/release" },
+    },
+    {
       name: "sin-ciclos",
       comment: "no se admiten dependencias circulares",
       severity: "error",

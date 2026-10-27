@@ -34,6 +34,7 @@
 | `tools/oracle-proxy` | Proxy TCP que graba sesiones del cliente Flash ↔ Demonis | `protocol` | (ninguno) |
 | `tools/bot` | Cliente headless CLI (sin UI) para e2e y diagnóstico | `protocol`, `game-core`, `net-node` | DOM |
 | `tools/pipeline` | SWF → SVG/PNG/WebP/JSON (Node + PHP `arakne/swf`) | (ninguno) | ser importado por el runtime |
+| `tools/release` (`@dc/release`) | Publicación (`publish`, `diff`), servidor local de pruebas con `Range` y fallos inyectables (`serve`) y, en T6, el escáner del paquete. Sprint 31 | `node:*` | ser importado por cualquier paquete de runtime; importar el proyecto |
 | `tools/world-review` | Arnés de revisión visual del mundo (sprint 12): Vite y Chromium de Playwright con WebGL dibujan mapas reales con `@dc/world` y guardan capturas en `assets-out/_build/review/`; `compare` las compara con las del cliente Flash (T8) | `world`, `game-core`, `assets-runtime` | ser importado por nadie; no se distribuye |
 
 La regla de capas se comprueba con `dependency-cruiser` en `pnpm check`. Transporte e IPC

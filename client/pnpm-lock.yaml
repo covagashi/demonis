@@ -245,6 +245,12 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  tools/release:
+    devDependencies:
+      '@types/node':
+        specifier: 24.19.0
+        version: 24.19.0
+
   tools/rules-ref:
     dependencies:
       '@dc/game-core':

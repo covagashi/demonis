@@ -70,6 +70,7 @@ export default defineWorkspace([
   },
   unit("oracle-proxy", "tools/oracle-proxy"),
   unit("bot", "tools/bot"),
+  unit("release", "tools/release"),
   {
     test: {
       name: "pipeline",

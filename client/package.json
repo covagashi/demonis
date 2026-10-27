@@ -19,7 +19,10 @@
     "dev": "pnpm --filter @dc/desktop dev",
     "pipeline": "pnpm --filter @dc/pipeline start",
     "db:test-accounts": "tsx tools/bot/scripts/db-apply.ts tools/bot/sql/test-accounts.sql",
-    "bot": "tsx tools/bot/src/cli.ts"
+    "bot": "tsx tools/bot/src/cli.ts",
+    "release:publish": "tsx tools/release/src/cli.ts publish",
+    "release:diff": "tsx tools/release/src/cli.ts diff",
+    "serve": "tsx tools/release/src/cli.ts serve"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",
