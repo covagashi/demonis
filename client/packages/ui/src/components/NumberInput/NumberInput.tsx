@@ -18,6 +18,8 @@ export interface NumberInputProps {
   disabled?: boolean;
   name?: string;
   className?: string;
+  /** Etiqueta a la izquierda y el campo a la derecha (filas de «Opciones», sprint 30). */
+  inline?: boolean;
 }
 
 /**
@@ -28,6 +30,7 @@ export function NumberInput({
   label,
   step = 1,
   className,
+  inline,
   onValueChange,
   ...rest
 }: NumberInputProps): ReactElement {
@@ -41,7 +44,9 @@ export function NumberInput({
       largeStep={step * 10}
       locale={NUMBER_LOCALE}
       format={{ maximumFractionDigits: 0 }}
-      className={[styles.root, className].filter(Boolean).join(" ")}
+      className={[styles.root, inline ? styles.inline : undefined, className]
+        .filter(Boolean)
+        .join(" ")}
       {...(onValueChange === undefined
         ? {}
         : { onValueChange: (value: number | null) => onValueChange(value) })}

@@ -30,3 +30,14 @@ export const Large = (): ReactElement => (
     <Checkbox size="l" label="Recordar la cuenta" />
   </Stage>
 );
+
+export const Switch = (): ReactElement => (
+  <Stage>
+    <Checkbox
+      size="switch"
+      label="Pedir confirmación al salir"
+      defaultChecked
+    />
+    <Checkbox size="switch" label="Mostrar consejos al cargar" />
+  </Stage>
+);

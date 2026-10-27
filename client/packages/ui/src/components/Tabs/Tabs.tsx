@@ -15,7 +15,9 @@ export interface TabsProps {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  className?: string;
+  className?: string | undefined;
+  /** `vertical`: lista de pestañas a la izquierda (navegación de «Opciones», sprint 30). */
+  orientation?: "horizontal" | "vertical";
 }
 
 /** Pestañas: activa en madera, inactivas en pergamino; las flechas cambian de pestaña (sprint 15, T2). */
@@ -25,10 +27,18 @@ export function Tabs({
   defaultValue,
   onValueChange,
   className,
+  orientation = "horizontal",
 }: TabsProps): ReactElement {
   return (
     <BaseTabs.Root
-      className={[styles.root, className].filter(Boolean).join(" ")}
+      className={[
+        styles.root,
+        orientation === "vertical" ? styles.vertical : undefined,
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      orientation={orientation}
       {...(value === undefined ? {} : { value })}
       defaultValue={defaultValue ?? items[0]?.value}
       {...(onValueChange === undefined

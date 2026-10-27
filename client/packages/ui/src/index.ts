@@ -36,6 +36,8 @@ export type { NumberInputProps } from "./components/NumberInput";
 export { NumberInput } from "./components/NumberInput";
 export type { SelectOption, SelectProps } from "./components/Select";
 export { Select } from "./components/Select";
+export type { SliderProps } from "./components/Slider";
+export { Slider } from "./components/Slider";
 export type { TabItem, TabsProps } from "./components/Tabs";
 export { Tabs } from "./components/Tabs";
 export type { TextFieldProps } from "./components/TextField";
@@ -309,6 +311,8 @@ export type { JobOptionsValue, JobsPanelProps } from "./panels/jobs";
 export { JobsPanel } from "./panels/jobs";
 export type { MountPanelProps } from "./panels/mount";
 export { isValidMountName, MountPanel } from "./panels/mount";
+export type { OptionsAudio, OptionsWindowProps } from "./panels/options";
+export { OptionsWindow } from "./panels/options";
 export type {
   ParkCertificate,
   ParkMove,
@@ -376,6 +380,7 @@ export {
 } from "./settings/store";
 export {
   installSettingsStore,
+  resetSettings,
   setSetting,
   useSetting,
   useSettings,

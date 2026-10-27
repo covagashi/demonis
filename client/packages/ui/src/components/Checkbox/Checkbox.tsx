@@ -11,8 +11,11 @@ export interface CheckboxProps {
   disabled?: boolean;
   name?: string;
   className?: string;
-  /** `l`: casilla de 22 rellena de `--c-accent` con la marca blanca (maqueta `.chk` del login). */
-  size?: "m" | "l";
+  /**
+   * `l`: casilla de 22 rellena de `--c-accent` con la marca blanca (maqueta `.chk` del login).
+   * `switch`: interruptor con la etiqueta a la izquierda (filas de «Opciones», sprint 30).
+   */
+  size?: "m" | "l" | "switch";
 }
 
 /** Casilla de 16 unidades con la marca en `--c-accent` y la etiqueta clicable (sprint 15, T2). */
@@ -29,6 +32,7 @@ export function Checkbox({
       className={[
         styles.root,
         size === "l" ? styles.large : undefined,
+        size === "switch" ? styles.switch : undefined,
         className,
       ]
         .filter(Boolean)

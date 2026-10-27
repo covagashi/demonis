@@ -17,6 +17,8 @@ export interface SelectProps<V extends string> {
   /** Texto de ayuda bajo el campo. */
   help?: ReactNode;
   className?: string;
+  /** Etiqueta a la izquierda y disparador de ancho fijo a la derecha (filas de «Opciones»). */
+  inline?: boolean;
 }
 
 /**
@@ -32,13 +34,16 @@ export function Select<V extends string>({
   disabled,
   help,
   className,
+  inline,
 }: SelectProps<V>): ReactElement {
   const id = useId();
   const helpId = `${id}-help`;
   const items = options.map((o) => ({ value: o.value, label: o.label }));
   return (
     <div
-      className={[styles.field, className].filter(Boolean).join(" ")}
+      className={[styles.field, inline ? styles.inline : undefined, className]
+        .filter(Boolean)
+        .join(" ")}
       data-disabled={disabled || undefined}
     >
       <span className={styles.label} id={`${id}-label`}>

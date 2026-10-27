@@ -29,10 +29,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 /** Prefijos de claves construidas dinámicamente que no llevan comentario junto a la llamada. */
-export const DYNAMIC_PREFIXES: readonly string[] = [
-  // Pestañas de la ventana de Opciones: las monta T6 (sprint 30) con `t(\`options.tab.${id}\`)`.
-  "options.",
-];
+export const DYNAMIC_PREFIXES: readonly string[] = [];
 
 export interface SourceScan {
   /** Claves literales de `t("…")` con su línea. */

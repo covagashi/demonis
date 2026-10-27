@@ -108,3 +108,28 @@
 .item[data-selected] {
   font-weight: var(--fw-bold);
 }
+
+/* Variante en fila (maqueta de Opciones): etiqueta a la izquierda, disparador de 160. */
+.inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.inline .label {
+  font-size: var(--fs-m);
+  font-weight: normal;
+  color: var(--c-text);
+}
+
+.inline .trigger {
+  width: calc(160 * var(--u));
+  height: var(--h-control-m);
+  font-size: var(--fs-m);
+}
+
+.inline .help {
+  flex-basis: 100%;
+}
