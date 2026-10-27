@@ -1,0 +1,226 @@
+/**
+ * Ajustes del usuario (sprint 30, T3): forma de `SettingsV1`, defectos y especificación de cada
+ * clave. Son globales: ninguno depende de la sesión. Sin DOM.
+ */
+
+import type { SelfCastKey } from "../fight/settings";
+import { DEFAULT_SHORTCUTS, type ShortcutBindings } from "../shortcuts/index";
+
+export interface GeneralSettings {
+  language: "es" | "fr";
+  confirmDropItem: boolean;
+  confirmUnknownRecipe: boolean;
+  ignoreFastClicks: boolean;
+}
+
+export interface DisplaySettings {
+  /** `"auto"` o un factor de 0.75 a 2 en pasos de 0.05. */
+  uiScale: "auto" | number;
+  /** 0 = sin límite. */
+  fpsCap: 30 | 60 | 0;
+  showGrid: boolean;
+  showCoords: boolean;
+  transparentPlayers: boolean;
+  showAllMonsters: boolean;
+  dayNight: boolean;
+}
+
+export interface CombatSettings {
+  fightAnimations: boolean;
+  /** 0 = nunca; N = pasar a modo criaturas con N luchadores o más. */
+  creaturesMode: number;
+  hideFightResult: boolean;
+  lightEndFight: boolean;
+  hideLevelPopup: boolean;
+  showMoveRange: boolean;
+  highlightTargets: boolean;
+  turnStartSound: boolean;
+  chatFightInfo: boolean;
+  selfCastKey: SelfCastKey;
+}
+
+export interface ChatSettings {
+  timestamps: boolean;
+  censorship: boolean;
+  /** Opacidad del chat flotante, entero de 20 a 100. */
+  opacity: number;
+  /** Aviso de «el general sigue visible» ya enseñado (sin control en la UI). */
+  generalWarned: boolean;
+}
+
+export interface AudioSettings {
+  master: number;
+  music: number;
+  sfx: number;
+  ambient: number;
+  ui: number;
+  muteMusic: boolean;
+  muteSounds: boolean;
+  muteWhenUnfocused: boolean;
+}
+
+export interface SettingsV1 {
+  version: 1;
+  general: GeneralSettings;
+  display: DisplaySettings;
+  combat: CombatSettings;
+  chat: ChatSettings;
+  audio: AudioSettings;
+  shortcuts: ShortcutBindings;
+  /** Cuenta recordada del login: la gestiona `shell/settings.ts`; aquí solo se tolera. */
+  rememberedAccount: string | null;
+}
+
+export const DEFAULT_SETTINGS: SettingsV1 = Object.freeze({
+  version: 1,
+  general: Object.freeze({
+    language: "es",
+    confirmDropItem: true,
+    confirmUnknownRecipe: true,
+    ignoreFastClicks: true,
+  }),
+  display: Object.freeze({
+    uiScale: "auto",
+    fpsCap: 60,
+    showGrid: false,
+    showCoords: true,
+    transparentPlayers: false,
+    showAllMonsters: false,
+    dayNight: true,
+  }),
+  combat: Object.freeze({
+    fightAnimations: true,
+    creaturesMode: 0,
+    hideFightResult: false,
+    lightEndFight: false,
+    hideLevelPopup: false,
+    showMoveRange: true,
+    highlightTargets: true,
+    turnStartSound: true,
+    chatFightInfo: true,
+    selfCastKey: "Alt",
+  }),
+  chat: Object.freeze({
+    timestamps: false,
+    censorship: false,
+    opacity: 70,
+    generalWarned: false,
+  }),
+  audio: Object.freeze({
+    master: 80,
+    music: 60,
+    sfx: 80,
+    ambient: 60,
+    ui: 70,
+    muteMusic: false,
+    muteSounds: false,
+    muteWhenUnfocused: false,
+  }),
+  shortcuts: DEFAULT_SHORTCUTS,
+  rememberedAccount: null,
+});
+
+export type SettingsSection =
+  | "general"
+  | "display"
+  | "combat"
+  | "chat"
+  | "audio"
+  | "shortcuts";
+
+type Check = (v: unknown) => boolean;
+
+const bool: Check = (v) => typeof v === "boolean";
+const intIn =
+  (min: number, max: number): Check =>
+  (v) =>
+    typeof v === "number" && Number.isInteger(v) && v >= min && v <= max;
+const oneOf =
+  (...options: readonly unknown[]): Check =>
+  (v) =>
+    options.includes(v);
+
+const uiScale: Check = (v) =>
+  v === "auto" ||
+  (typeof v === "number" &&
+    Number.isFinite(v) &&
+    v >= 0.75 &&
+    v <= 2 &&
+    Math.abs(v * 20 - Math.round(v * 20)) < 1e-9);
+
+/** Validador de cada clave escalar de las secciones (todas menos `shortcuts`). */
+export const SCALAR_CHECKS: Readonly<
+  Record<Exclude<SettingsSection, "shortcuts">, Readonly<Record<string, Check>>>
+> = {
+  general: {
+    language: oneOf("es", "fr"),
+    confirmDropItem: bool,
+    confirmUnknownRecipe: bool,
+    ignoreFastClicks: bool,
+  },
+  display: {
+    uiScale,
+    fpsCap: oneOf(30, 60, 0),
+    showGrid: bool,
+    showCoords: bool,
+    transparentPlayers: bool,
+    showAllMonsters: bool,
+    dayNight: bool,
+  },
+  combat: {
+    fightAnimations: bool,
+    creaturesMode: intIn(0, 64),
+    hideFightResult: bool,
+    lightEndFight: bool,
+    hideLevelPopup: bool,
+    showMoveRange: bool,
+    highlightTargets: bool,
+    turnStartSound: bool,
+    chatFightInfo: bool,
+    selfCastKey: oneOf("Alt", "Control", "Shift"),
+  },
+  chat: {
+    timestamps: bool,
+    censorship: bool,
+    opacity: intIn(20, 100),
+    generalWarned: bool,
+  },
+  audio: {
+    master: intIn(0, 100),
+    music: intIn(0, 100),
+    sfx: intIn(0, 100),
+    ambient: intIn(0, 100),
+    ui: intIn(0, 100),
+    muteMusic: bool,
+    muteSounds: bool,
+    muteWhenUnfocused: bool,
+  },
+};
+
+/** Rutas `seccion.clave` de los ajustes escalares, tipadas. */
+export type ScalarSettingPath = {
+  [S in Exclude<
+    SettingsSection,
+    "shortcuts"
+  >]: `${S}.${keyof SettingsV1[S] & string}`;
+}[Exclude<SettingsSection, "shortcuts">];
+
+export type SettingPath =
+  | ScalarSettingPath
+  | "shortcuts"
+  | `shortcuts.${string}`
+  | "rememberedAccount";
+
+export type SettingValue<P extends string> = P extends "shortcuts"
+  ? SettingsV1["shortcuts"]
+  : P extends `shortcuts.${string}`
+    ? SettingsV1["shortcuts"][string]
+    : P extends "rememberedAccount"
+      ? string | null
+      : P extends `${infer S}.${infer K}`
+        ? S extends Exclude<SettingsSection, "shortcuts">
+          ? K extends keyof SettingsV1[S]
+            ? SettingsV1[S][K]
+            : never
+          : never
+        : never;
