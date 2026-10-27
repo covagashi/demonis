@@ -129,11 +129,24 @@ function registerAssetsProtocol(): void {
     const file = resolveAssetPath(root, request.url);
     if (file === null) return notFound();
     try {
-      const upstream = await net.fetch(pathToFileURL(file).toString());
+      // `Range` se reenvía: el `<audio>` de la música (sprint 30) necesita buscar para el bucle.
+      const range = request.headers.get("range");
+      const upstream = await net.fetch(
+        pathToFileURL(file).toString(),
+        range === null ? undefined : { headers: { range } },
+      );
       if (!upstream.ok) return notFound();
+      const extra: Record<string, string> = {
+        "Content-Type": assetMime(file),
+        "Accept-Ranges": "bytes",
+      };
+      for (const name of ["content-range", "accept-ranges", "content-length"]) {
+        const value = upstream.headers.get(name);
+        if (value !== null && range !== null) extra[name] = value;
+      }
       return new Response(upstream.body, {
-        status: 200,
-        headers: headers({ "Content-Type": assetMime(file) }),
+        status: upstream.status,
+        headers: headers(extra),
       });
     } catch {
       return notFound();
@@ -182,6 +195,8 @@ function createWindow(): void {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      // Sprint 30: la música arranca sin gesto previo (`HTMLAudioElement` y `AudioContext`).
+      autoplayPolicy: "no-user-gesture-required",
     },
   });
   const contents = win.webContents;

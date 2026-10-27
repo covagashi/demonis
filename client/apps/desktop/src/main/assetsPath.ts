@@ -64,6 +64,7 @@ const MIME: Readonly<Record<string, string>> = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".jpg": "image/jpeg",
+  ".mp3": "audio/mpeg",
 };
 
 /** `Content-Type` por extensión; `application/octet-stream` si no se conoce. */

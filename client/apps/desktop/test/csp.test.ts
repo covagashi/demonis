@@ -38,6 +38,10 @@ describe("csp", () => {
     // Sprint 12 T7: sin `worker-src` la carga de Pixi se cuelga sin error.
     expect(T4_CSP).toContain("worker-src 'self' blob:");
     expect(T4_CSP).toContain("connect-src 'self' dca:");
+    // Sprint 30 T2: audio por `fetch` (efectos) y por `<audio>` (música).
+    for (const csp of [T4_CSP, DEV_CSP, indexHtml]) {
+      expect(csp).toContain("media-src 'self' dca:");
+    }
     expect(T4_CSP).toContain("img-src 'self' data: dca:");
     for (const csp of [T4_CSP, DEV_CSP, indexHtml]) {
       expect(csp).not.toContain("unsafe-eval");
