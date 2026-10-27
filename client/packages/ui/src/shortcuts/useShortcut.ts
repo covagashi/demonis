@@ -7,7 +7,11 @@
 import type { Context } from "@dc/game-core";
 import { useEffect, useRef } from "react";
 
-export type ShortcutHandler = (event: KeyboardEvent) => void;
+/**
+ * Manejador de un atajo. Si devuelve `false`, el despachador no hace `preventDefault`: la tecla
+ * sigue su curso (por ejemplo `Enter` sobre un botón enfocado).
+ */
+export type ShortcutHandler = (event: KeyboardEvent) => void | boolean;
 
 export interface ShortcutOptions {
   /** El manejador solo vale mientras este contexto esté activo. */
@@ -79,4 +83,30 @@ export function useShortcut(
       }),
     [actionId, context, hasRelease],
   );
+}
+
+/**
+ * Como `useShortcut`, para un grupo de acciones que comparten manejador (la barra rápida, los
+ * menús). El manejador recibe el id de la acción que disparó.
+ */
+export function useShortcuts(
+  actionIds: readonly string[],
+  handler: (actionId: string, event: KeyboardEvent) => void | boolean,
+  opts: ShortcutOptions = {},
+): void {
+  const handlerRef = useRef(handler);
+  handlerRef.current = handler;
+  const context = opts.context;
+  const key = actionIds.join("|");
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `key` resume el contenido de `actionIds`
+  useEffect(() => {
+    const offs = actionIds.map((id) =>
+      registerShortcutHandler(id, (e) => handlerRef.current(id, e), {
+        context,
+      }),
+    );
+    return () => {
+      for (const off of offs) off();
+    };
+  }, [key, context]);
 }

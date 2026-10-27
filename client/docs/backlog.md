@@ -536,6 +536,26 @@ El ajuste existe en `SettingsV1` y se guarda, pero no tiene consumidor en el cli
 - `combat.fightAnimations` (`OPTION_FIGHT_ANIMATIONS`): el secuenciador de efectos (`WorldFx`) no distingue una pelea «sin animaciones»; hace falta un modo que salte los movimientos y proyectiles y aplique solo el resultado.
 - `combat.hideLevelPopup` (`DemonisHideLevelPopup`): el cliente no tiene ventana de subida de nivel; se activa cuando exista.
 - `chat.censorship` (`OPTION_CENSORSHIP_FILTER`): no hay filtro de palabras ofensivas en el chat; hace falta la lista de palabras (lang) y un filtro en `ChatLog`.
-- Pendiente de T7/T9: la ventana «Opciones» no tiene filas para `display.showGrid`, `showCoords`, `showAllMonsters`, `dayNight` ni para los interruptores de combate (`fightAnimations`, `hideFightResult`, `lightEndFight`, `showMoveRange`, `highlightTargets`, `turnStartSound`, `chatFightInfo`); los consumidores ya leen el almacén.
+- (Resuelto en T6b) La ventana «Opciones» ya tenía las filas de pantalla y combate (T7); T6b solo oculta las de `HIDDEN_SETTINGS`.
 - `general.language`: cambia en caliente el texto de la interfaz (T5/T7) y el idioma del login para conexiones nuevas, pero los datos del juego (`LangData`) se cargan al arrancar con el idioma guardado; recargarlos en caliente exige que las sesiones acepten un `LangData` nuevo.
 - Los héroes extra (`launcher.ts`) conectan con el idioma `es` por defecto, no con `general.language`.
+
+## Sprint 30, T6b: acciones del registro de atajos sin consumidor
+
+La acción está en el registro y es configurable en la pestaña Atajos, pero ningún manejador la atiende (no se inventa la función):
+
+- `monsterTooltips` (`Z`, mantener) y `hideSprites` (`E`, mantener): el mundo no tiene tooltips de monstruos al mantener ni modo «ocultar sprites». Hace falta un `setActorOptions({ hideSprites })` en `@dc/world` y un tooltip de grupo. El despachador ya entrega `keydown` y `keyup` (`onRelease`).
+- `chatMinimize` y `chatMaximize` (`NumpadSubtract`, `NumpadAdd`): el chat flotante del sprint 16 no tiene estados minimizado y maximizado.
+- `whisperHistoryUp` y `whisperHistoryDown` (`Mayús+↑/↓`, `Re Pág`/`Av Pág`): el campo del chat no recorre los destinatarios de privados anteriores. `autocomplete` (`Ctrl+→`): no hay autocompletado de nombres.
+- `toggleTransparency` (`Mayús+2`): sin transparencia de jugadores en el renderer (ver `display.transparentPlayers`).
+- `toggleBuffs`, `toggleTurnIllustration`, `toggleSpriteInfos` (`Mayús+6`, `Mayús+1`, `Mayús+3`) y `toggleFightInfos` (`Ctrl+I`): la UI de pelea del sprint 18 no tiene esos conmutadores (buffs sobre los luchadores, ilustración del turno, información de sprites, panel de información de combate).
+- `openConsole` (`Ctrl+Acento grave`): no existe la consola de administración en el cliente (solo el canal `@` del chat).
+- `showCell` (sin tecla): resaltar una casilla en pelea no existe.
+- `codeNext` y `codePrevious` (`→`, `←`): el teclado de código es secuencial (no tiene cursor entre cifras); `codeClear` sí vacía el visor.
+
+Otras notas de T6b:
+
+- `passTurn` con `Espacio` alternativo: el atajo deja pasar el `Espacio` en `keydown` (devuelve `false`) porque `WorldInput` lo trata al soltarlo para no romper el paneo del sprint 12. Quitar el alternativo no desactiva ese gesto; si se quiere configurable, hay que mover el paneo con `Espacio` a una acción propia.
+- `mergeRune` no tiene tecla por defecto en el registro (Flash `MERGE_RUNE`): el `Enter` que fusionaba una vez en el taller (sprint 26) ya no hace nada hasta que el jugador asigne una tecla.
+- Las acciones de Combate comparten el contexto `world` (el tipo `Context` de `game-core` no tiene `fight`); cada consumidor comprueba la pelea.
+- `escape` es fija: la ventana superior se cierra en captura (`useHudEscape`, `WindowManager`), el chat quita el foco con su `Esc` y solo después el despachador, ya sin `Esc` atendida, sale del modo hechizo o arma.

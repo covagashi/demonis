@@ -1,7 +1,14 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import type { CSSProperties, ReactElement, ReactNode } from "react";
+import {
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+  useRef,
+} from "react";
 
 import { t } from "../../i18n";
+import { registerShortcutHandler } from "../../shortcuts/useShortcut";
 import { Button } from "../Button";
 import styles from "./Dialog.module.css";
 
@@ -49,6 +56,30 @@ export function Dialog({
   minHeight,
   popupProps,
 }: DialogProps): ReactElement {
+  // Atajo `acceptDialog` (`Enter`, sprint 30): confirma el diálogo abierto (el último abierto
+  // manda). Sobre un botón o un enlace, `Enter` es del control enfocado y no se cancela.
+  const confirmRef = useRef({ onConfirm, blocked: false });
+  confirmRef.current = {
+    onConfirm,
+    blocked: confirmDisabled || confirmLoading,
+  };
+  useEffect(() => {
+    if (!open) return;
+    return registerShortcutHandler(
+      "acceptDialog",
+      (e) => {
+        if (confirmRef.current.blocked || e.isComposing) return false;
+        if (
+          e.target instanceof Element &&
+          e.target.closest("button, a, [role=button]") !== null
+        ) {
+          return false;
+        }
+        confirmRef.current.onConfirm();
+      },
+      { context: "dialog" },
+    );
+  }, [open]);
   const size: CSSProperties = {};
   if (width !== undefined) size.width = `calc(${width} * var(--u))`;
   if (minHeight !== undefined) size.minHeight = `calc(${minHeight} * var(--u))`;
@@ -61,7 +92,12 @@ export function Dialog({
     >
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.backdrop} />
-        <BaseDialog.Popup className={styles.popup} style={size} {...popupProps}>
+        <BaseDialog.Popup
+          className={styles.popup}
+          style={size}
+          data-shortcut-context="dialog"
+          {...popupProps}
+        >
           <BaseDialog.Title className={styles.title}>{title}</BaseDialog.Title>
           {description !== undefined && (
             <BaseDialog.Description className={styles.description}>

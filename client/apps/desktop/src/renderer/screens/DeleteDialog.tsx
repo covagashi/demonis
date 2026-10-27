@@ -98,7 +98,10 @@ export function DeleteDialog({
             autoFocus
             onChange={(e) => setAnswer(e.currentTarget.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") confirm();
+              if (e.key !== "Enter") return;
+              // Ya atendida aquí: el despachador (`acceptDialog`) no la repite.
+              e.preventDefault();
+              confirm();
             }}
           />
         </div>

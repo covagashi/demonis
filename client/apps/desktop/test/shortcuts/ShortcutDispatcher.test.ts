@@ -127,3 +127,27 @@ describe("dispatcher", () => {
     expect(a).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("dispatcher (T6b)", () => {
+  it("dispatcher: handler returning false keeps the default action", () => {
+    setup();
+    cleanups.push(registerShortcutHandler("openInventory", () => false));
+    const e = press("keydown", { code: "KeyI", key: "i" });
+    expect(e.defaultPrevented).toBe(false);
+  });
+
+  it("dispatcher: ignores keys already handled (defaultPrevented)", () => {
+    setup();
+    const handler = vi.fn();
+    cleanups.push(registerShortcutHandler("openInventory", handler));
+    const e = new KeyboardEvent("keydown", {
+      code: "KeyI",
+      key: "i",
+      bubbles: true,
+      cancelable: true,
+    });
+    e.preventDefault();
+    window.dispatchEvent(e);
+    expect(handler).not.toHaveBeenCalled();
+  });
+});

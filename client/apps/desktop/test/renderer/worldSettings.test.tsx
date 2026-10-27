@@ -2,6 +2,7 @@
 import { createFakeClock, createInitialState } from "@dc/game-core";
 import {
   createSettingsStore,
+  getShortcutHandler,
   installSettingsStore,
   type SettingsStore,
 } from "@dc/ui";
@@ -105,14 +106,21 @@ describe("WorldHost settings", () => {
     expect(last(calls, "actors")).toEqual({ viewAllMonstersInGroup: true });
   });
 
-  it("Ctrl+G flips display.showGrid in the store", async () => {
+  it("toggleGrid key flips display.showGrid in the store", async () => {
     const calls = await mount();
     await act(async () => {
-      window.dispatchEvent(
-        new KeyboardEvent("keydown", { code: "KeyG", ctrlKey: true }),
-      );
+      getShortcutHandler("toggleGrid")?.handler(new KeyboardEvent("keydown"));
     });
     expect(store.get().display.showGrid).toBe(true);
     expect(last(calls, "grid")).toBe(true);
+  });
+
+  it("toggleCoords key flips display.showCoords in the store", async () => {
+    await mount();
+    expect(store.get().display.showCoords).toBe(true);
+    await act(async () => {
+      getShortcutHandler("toggleCoords")?.handler(new KeyboardEvent("keydown"));
+    });
+    expect(store.get().display.showCoords).toBe(false);
   });
 });

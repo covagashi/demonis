@@ -10,6 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CODE_SHAKE_MS, CodePad } from "../../src/panels/house/CodePad";
 import { HousePanel } from "../../src/panels/house/HousePanel";
 import { HouseSaleDialog } from "../../src/panels/house/HouseSaleDialog";
+import { pressShortcut } from "../shortcuts/press";
 
 const PAD: CodePadState = {
   mode: "enter",
@@ -43,8 +44,14 @@ describe("CodePad", () => {
     expect(screen.getByTestId("code-display").getAttribute("aria-label")).toBe(
       "Código: 3 de 8 cifras",
     );
-    fireEvent.keyDown(document, { key: "Enter" });
+    act(() => void pressShortcut("acceptDialog"));
     expect(onSubmit).toHaveBeenCalledExactlyOnceWith("124");
+    // Espacio (`codeClear`) vacía el visor.
+    act(() => void pressShortcut("codeClear"));
+    expect(screen.getByTestId("code-display").getAttribute("aria-label")).toBe(
+      "Código: 0 de 8 cifras",
+    );
+    for (const k of "12") fireEvent.keyDown(document, { key: k });
     fireEvent.click(screen.getByRole("button", { name: "Aceptar" }));
     expect(onSubmit).toHaveBeenCalledTimes(2);
   });
@@ -61,7 +68,7 @@ describe("CodePad", () => {
     );
     expect(screen.getByText("Elige un código nuevo")).toBeTruthy();
     for (const k of "123456") fireEvent.keyDown(document, { key: k });
-    fireEvent.keyDown(document, { key: "Enter" });
+    act(() => void pressShortcut("acceptDialog"));
     expect(onSubmit).toHaveBeenCalledWith("1234");
   });
 

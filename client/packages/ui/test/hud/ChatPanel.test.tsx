@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { ContextMenuProvider } from "../../src/components/ContextMenu";
@@ -9,6 +9,7 @@ import {
   demoItemType,
   demoSelectedLines,
 } from "../../src/hud/Chat/demo";
+import { pressShortcut } from "../shortcuts/press";
 
 const saved = new Map<string, PropertyDescriptor | undefined>();
 
@@ -76,7 +77,7 @@ describe("ChatPanel", () => {
     render(panel(onSay as never));
     const input = screen.getByLabelText("Mensaje");
     fireEvent.change(input, { target: { value: "/w Aldebrand hola" } });
-    fireEvent.keyDown(input, { key: "Enter" });
+    act(() => void pressShortcut("chatSend"));
     expect(
       screen.getByText("No puedes enviarte mensajes a ti mismo"),
     ).toBeTruthy();
@@ -126,7 +127,7 @@ describe("ChatPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Errores" }));
     const input = screen.getByLabelText("Mensaje");
     fireEvent.change(input, { target: { value: "/w Aldebrand hola" } });
-    fireEvent.keyDown(input, { key: "Enter" });
+    act(() => void pressShortcut("chatSend"));
     expect(
       screen.getByText("No puedes enviarte mensajes a ti mismo"),
     ).toBeTruthy();

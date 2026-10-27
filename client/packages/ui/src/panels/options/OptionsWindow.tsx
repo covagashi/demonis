@@ -126,6 +126,11 @@ function generalRows(): RowDef[] {
   ];
 }
 
+/** Fila sin consumidor en el cliente (`HIDDEN_SETTINGS`, T6a): no se pinta. */
+function isHidden(path: string): boolean {
+  return (HIDDEN_SETTINGS as readonly string[]).includes(path);
+}
+
 function graphicsRows(): RowDef[] {
   return [
     {
@@ -175,6 +180,7 @@ function graphicsRows(): RowDef[] {
     ).map(
       ([key, label]): RowDef => ({
         id: key,
+        hidden: isHidden(`display.${key}`),
         render: (d) => (
           <SwitchRow path={`display.${key}`} label={label} disabled={d} />
         ),
@@ -233,7 +239,7 @@ function chatRows(): RowDef[] {
     {
       id: "censorship",
       // Sin filtro de palabras en el chat (T6a, `HIDDEN_SETTINGS`): la fila no se pinta.
-      hidden: HIDDEN_SETTINGS.includes("chat.censorship"),
+      hidden: isHidden("chat.censorship"),
       render: (d) => (
         <SwitchRow
           path="chat.censorship"
@@ -270,6 +276,7 @@ function combatRows(): RowDef[] {
   ] as const;
   const switchRow = ([key, label]: (typeof switches)[number]): RowDef => ({
     id: key,
+    hidden: isHidden(`combat.${key}`),
     render: (d) => (
       <SwitchRow path={`combat.${key}`} label={label} disabled={d} />
     ),

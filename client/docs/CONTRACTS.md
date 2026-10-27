@@ -1517,6 +1517,9 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 - `apps/desktop/src/renderer/shortcuts/ShortcutDispatcher.ts`: `attachShortcutDispatcher({ getShortcuts, getContext, target? })`. Un `keydown` en burbuja sobre `window`
   (Héroes va en captura), `keyup` para «mantener» y `blur` suelta lo pulsado. `getShortcuts()` y `getContext(): { active, typing }` los inyecta quien lo monta (el almacén de
   ajustes es de T3); `typing` se completa con el foco real en `input`, `textarea` o `contenteditable`. Sin manejador registrado la tecla sigue su curso.
+- T6b: el manejador puede devolver `false` (tecla no atendida: no se hace `preventDefault`) y el despachador ignora los `keydown` ya marcados con `preventDefault`. `useShortcuts(ids, handler, opts)`
+  registra un grupo de acciones. El contexto activo sale del DOM (`shortcutContext` en `shell/settingsRuntime.ts`): `data-shortcut-context="chatInput" | "dialog" | "codePad" | "fm"` en
+  el campo o la ventana, y `data-world-status` para `world`.
 
 ### Ampliaciones (sprint 30, T5: i18n)
 

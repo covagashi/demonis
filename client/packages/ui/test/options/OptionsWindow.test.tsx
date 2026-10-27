@@ -122,4 +122,33 @@ describe("OptionsWindow", () => {
     fireEvent.keyDown(document, { key: "Escape" });
     expect(onClose).toHaveBeenCalled();
   });
+
+  it("OptionsWindow Gráficos and Combate show the wired rows and hide the ones without consumer", async () => {
+    await loadedStore();
+    renderOptions();
+    const rows = () =>
+      [...document.querySelectorAll("[data-row]")].map((el) =>
+        el.getAttribute("data-row"),
+      );
+    fireEvent.click(screen.getByRole("tab", { name: "Gráficos" }));
+    expect(rows()).toEqual([
+      "uiScale",
+      "fpsCap",
+      "showGrid",
+      "showCoords",
+      "showAllMonsters",
+      "dayNight",
+    ]);
+    fireEvent.click(screen.getByRole("tab", { name: "Combate" }));
+    expect(rows()).toEqual([
+      "creaturesMode",
+      "hideFightResult",
+      "lightEndFight",
+      "showMoveRange",
+      "highlightTargets",
+      "turnStartSound",
+      "chatFightInfo",
+      "selfCastKey",
+    ]);
+  });
 });

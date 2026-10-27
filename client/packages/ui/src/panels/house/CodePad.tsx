@@ -1,7 +1,7 @@
 /**
  * Teclado de código de casas y cofres (sprint 24, T10): visor de `digits` casillas con puntos,
- * rejilla 3x4 (1-9, «Borrar», 0, «Aceptar») y teclado físico (dígitos, Retroceso, Enter; Esc lo
- * recoge el `Dialog`). Con `KKE` (`wrongCount` sube) el visor vibra 300 ms y avisa «Código
+ * rejilla 3x4 (1-9, «Borrar», 0, «Aceptar») y teclado físico (dígitos y Retroceso aquí; `Enter` es
+ * el atajo `acceptDialog` y `codeClear` borra todo el código; Esc lo recoge el `Dialog`). Con `KKE` (`wrongCount` sube) el visor vibra 300 ms y avisa «Código
  * incorrecto». El servidor manda `KV` justo después de `KKE`, así que `closed` deja el teclado a
  * la vista un momento sin aceptar más cifras.
  */
@@ -11,6 +11,7 @@ import { type ReactElement, useEffect, useRef, useState } from "react";
 
 import { Dialog } from "../../components/Dialog";
 import { t } from "../../i18n";
+import { useShortcut } from "../../shortcuts/useShortcut";
 import styles from "./House.module.css";
 
 export const CODE_SHAKE_MS = 300;
@@ -69,17 +70,17 @@ export function CodePad({
     setShowWrong(false);
     setCode((c) => (c.length < pad.digits ? c + digit : c));
   };
-  const erase = (): void => {
+  const erase = (all = false): void => {
     if (closed) return;
     setShowWrong(false);
-    setCode((c) => c.slice(0, -1));
+    setCode((c) => (all ? "" : c.slice(0, -1)));
   };
   const accept = (): void => {
     if (closed || code.length === 0) return;
     onSubmit(code);
   };
 
-  // Teclado físico. Se atiende en captura para que Enter no pulse además el botón enfocado.
+  // Teclado físico. Se atiende en captura para que los dígitos no pulsen además el botón enfocado.
   const latest = useRef({ push, erase, accept });
   latest.current = { push, erase, accept };
   useEffect(() => {
@@ -91,14 +92,17 @@ export function CodePad({
       } else if (e.key === "Backspace") {
         e.preventDefault();
         latest.current.erase();
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        latest.current.accept();
       }
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
   }, []);
+
+  // Atajos del teclado de código (sprint 30, T6b). `acceptDialog` se registra aquí, después del
+  // `Dialog` que lo contiene, para que `Enter` acepte aunque el foco esté en una tecla de la
+  // rejilla; `codeClear` (`Espacio`, `Supr`) vacía el visor.
+  useShortcut("acceptDialog", () => accept(), { context: "dialog" });
+  useShortcut("codeClear", () => erase(true), { context: "codePad" });
 
   const cells = Array.from({ length: pad.digits }, (_, i) => i);
   return (
@@ -123,6 +127,7 @@ export function CodePad({
           max: pad.digits,
         })}
         data-testid="code-display"
+        data-shortcut-context="codePad"
         data-shaking={shaking ? "" : undefined}
         data-wrong={showWrong ? "" : undefined}
       >
@@ -156,7 +161,7 @@ export function CodePad({
           className={styles.key}
           data-kind="delete"
           disabled={closed}
-          onClick={erase}
+          onClick={() => erase()}
         >
           {t("codePad.delete")}
         </button>

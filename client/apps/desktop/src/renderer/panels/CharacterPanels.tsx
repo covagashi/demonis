@@ -21,6 +21,7 @@ import {
   t,
   useActiveSession,
   useActiveSessionDo,
+  useShortcuts,
 } from "@dc/ui";
 import {
   type ReactElement,
@@ -38,44 +39,27 @@ import { openWindow } from "./windowStore";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
-function isEditable(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    target.isContentEditable
-  );
-}
+const PANEL_SHORTCUTS: Readonly<
+  Record<string, "character" | "spells" | "jobs" | "friends" | "guild">
+> = {
+  openCharacteristics: "character",
+  openSpells: "spells",
+  openJobs: "jobs",
+  openFriends: "friends",
+  openGuild: "guild",
+};
 
-/** `C`, `S` y `J` abren y cierran Ficha, Hechizos y Oficios (sin modificadores y fuera de los campos de texto). */
+/** Atajos `openCharacteristics` (`C`), `openSpells` (`S`), `openJobs` (`J`), `openFriends` (`F`) y `openGuild` (`G`). */
 function usePanelShortcuts(active: boolean): void {
-  useEffect(() => {
-    if (!active) return;
-    const onKey = (event: KeyboardEvent): void => {
-      if (
-        event.defaultPrevented ||
-        event.ctrlKey ||
-        event.altKey ||
-        event.metaKey ||
-        event.shiftKey ||
-        isEditable(event.target)
-      ) {
-        return;
-      }
-      const key = event.key.toLowerCase();
-      if (key === "c") togglePanel("character");
-      else if (key === "s") togglePanel("spells");
-      else if (key === "j") togglePanel("jobs");
-      else if (key === "f") togglePanel("friends");
-      else if (key === "g") togglePanel("guild");
-      else return;
-      event.preventDefault();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [active]);
+  useShortcuts(
+    Object.keys(PANEL_SHORTCUTS),
+    (id) => {
+      const panel = PANEL_SHORTCUTS[id];
+      if (!active || panel === undefined) return false;
+      togglePanel(panel);
+    },
+    { context: "world" },
+  );
 }
 
 /** Retrato de la ficha: la cara del personaje (`artworks/faces/<gfx>.webp`) recortada. */

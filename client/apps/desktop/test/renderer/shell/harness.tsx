@@ -114,7 +114,11 @@ export async function renderShell(
   source: FakeSource,
   services: ShellServices = fakeServices(),
   world: ReactElement = <div data-testid="world" />,
-  hud: { hudLeft?: ReactElement; hudBottom?: ReactElement } = {},
+  hud: {
+    hudLeft?: ReactElement;
+    hudBottom?: ReactElement;
+    hudWindows?: ReactElement;
+  } = {},
 ) {
   const result = render(
     <AppShell

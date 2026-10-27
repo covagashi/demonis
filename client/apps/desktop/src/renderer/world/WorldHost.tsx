@@ -20,7 +20,7 @@ import {
   type WorldModel,
   type WorldModelOptions,
 } from "@dc/game-core";
-import { getSettings, setSetting, t, useSetting } from "@dc/ui";
+import { getSettings, setSetting, t, useSetting, useShortcut } from "@dc/ui";
 import {
   createWorldView,
   type SceneStats,
@@ -58,6 +58,7 @@ import {
 } from "./WorldInput";
 import { WorldOverlay } from "./WorldOverlay";
 import { type PopupEntry, WorldPopupMenu } from "./WorldPopupMenu";
+import { registerWorldShortcuts } from "./worldShortcuts";
 import { worldStatus } from "./worldStatus";
 
 export interface WorldHostProps {
@@ -384,12 +385,14 @@ export function WorldHost({
     window.addEventListener("keydown", onKey);
     window.addEventListener("keyup", onKeyUp);
     window.addEventListener("pointerdown", onPointerDown, true);
+    const offShortcuts = registerWorldShortcuts(handle);
     input.current = handle;
     handle.sync();
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("pointerdown", onPointerDown, true);
+      offShortcuts();
       if (input.current === handle) input.current = null;
       handle.dispose();
       resetFightUi();
@@ -457,17 +460,21 @@ export function WorldHost({
     view?.setActorOptions({ viewAllMonstersInGroup: showAllMonsters });
   }, [view, showAllMonsters]);
 
-  // Ctrl+G: rejilla (atajo de desarrollo); el atajo configurable `toggleGrid` (T6b) hace lo mismo.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.ctrlKey && !e.altKey && !e.shiftKey && e.code === "KeyG") {
-        e.preventDefault();
-        setSetting("display.showGrid", !getSettings().display.showGrid);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  // Atajos configurables `toggleGrid` (`Mayús+5`) y `toggleCoords` (`Mayús+7`): escriben el ajuste.
+  useShortcut(
+    "toggleGrid",
+    () => {
+      setSetting("display.showGrid", !getSettings().display.showGrid);
+    },
+    { context: "world" },
+  );
+  useShortcut(
+    "toggleCoords",
+    () => {
+      setSetting("display.showCoords", !getSettings().display.showCoords);
+    },
+    { context: "world" },
+  );
 
   return (
     <div className="world-host" data-world-status={status.kind} ref={hostRef}>

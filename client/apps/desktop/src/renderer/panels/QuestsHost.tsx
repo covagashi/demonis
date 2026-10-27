@@ -16,6 +16,7 @@ import {
   useActiveSession,
   useActiveSessionDo,
   useActiveSessionHandle,
+  useShortcut,
 } from "@dc/ui";
 import { type ReactElement, useCallback, useEffect, useMemo } from "react";
 
@@ -26,39 +27,16 @@ import { setWorldMapPin } from "./worldMapPin";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
-function isEditable(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    target.isContentEditable
-  );
-}
-
-/** `Q` abre y cierra el diario (sin modificadores y fuera de los campos de texto). */
+/** Atajo `openQuests` (`Q`): abre y cierra el diario con el mundo en pantalla. */
 function useQuestsShortcut(active: boolean): void {
-  useEffect(() => {
-    if (!active) return;
-    const onKey = (event: KeyboardEvent): void => {
-      if (
-        event.defaultPrevented ||
-        event.ctrlKey ||
-        event.altKey ||
-        event.metaKey ||
-        event.shiftKey ||
-        isEditable(event.target) ||
-        event.key.toLowerCase() !== "q"
-      ) {
-        return;
-      }
+  useShortcut(
+    "openQuests",
+    () => {
+      if (!active) return false;
       togglePanel("quests");
-      event.preventDefault();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [active]);
+    },
+    { context: "world" },
+  );
 }
 
 export function QuestsHost({

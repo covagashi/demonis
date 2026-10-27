@@ -10,6 +10,7 @@ import {
   COMPANION_MIN_LEVEL,
   companionSigns,
   type LangData,
+  QUICK_BAR_PAGE_SIZE,
   type QuickBarTab,
   quickSetBlocked,
   type SessionState,
@@ -30,6 +31,7 @@ import {
   AutopilotChip,
   Banner,
   ChatPanel,
+  chatPrefill,
   MapInfo,
   type QuickBarProps,
   quickSetIconUrl,
@@ -37,6 +39,8 @@ import {
   useActiveSession,
   useActiveSessionDo,
   useSetting,
+  useShortcut,
+  useShortcuts,
   useWindowManager,
 } from "@dc/ui";
 import {
@@ -59,6 +63,7 @@ import { useFightSettings } from "../settings/useFightSettings";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellBarInfo } from "./langLookup";
+import { lastWhisperFrom } from "./lastWhisper";
 
 // Sprint 29 (T7): insignia del compañero de Frigost.
 function companionBlockedKey(state: SessionState): string | null {
@@ -120,6 +125,10 @@ interface BarView {
   page: 1 | 2;
 }
 const DEFAULT_BAR: BarView = { tab: "spells", page: 1 };
+const QUICK_SLOT_IDS = Array.from(
+  { length: QUICK_BAR_PAGE_SIZE },
+  (_, i) => `quickSlot${i + 1}`,
+);
 
 /**
  * `Esc` en el orden del sprint: primero el menú contextual (lo cierra él mismo), después la ventana
@@ -161,6 +170,16 @@ export function ActiveHudLeft({
   const showCoords = useSetting("display.showCoords");
   const { resultMode } = useFightSettings();
   useHudEscape();
+  // Sprint 30 (T6b): `replyLastWhisper` (`R`) deja `/w <nombre> ` en la entrada del chat.
+  useShortcut(
+    "replyLastWhisper",
+    () => {
+      const name = state === null ? null : lastWhisperFrom(state);
+      if (state === null || name === null) return false;
+      chatPrefill(state.sessionId, `/w ${name} `);
+    },
+    { context: "world" },
+  );
   // Sprint 18: los mensajes de pelea viven en el registro de la app y se mezclan por `at`.
   useEffect(() => {
     if (state !== null) recordFightLog(state, lang);
@@ -330,6 +349,38 @@ export function ActiveBanner({
   );
 
   const signIcon = useItemIconResolver(lang, assetsBaseUrl ?? "");
+
+  // Sprint 30 (T6b): `quickSlot1`..`quickSlot20` activan el hueco de la página visible (en pelea,
+  // elige el hechizo; fuera, equipa el conjunto rápido) y `quickBarSwap` cambia de pestaña.
+  useShortcuts(
+    QUICK_SLOT_IDS,
+    (id) => {
+      if (state === null) return false;
+      const position =
+        Number(id.slice("quickSlot".length)) + (page - 1) * QUICK_BAR_PAGE_SIZE;
+      if (state.fight != null) {
+        if (state.fight.phase !== "active") return false;
+        const spellId = state.spells.shortcuts.get(position);
+        if (spellId !== undefined) fightCommands.selectSpell(spellId, false);
+        return;
+      }
+      if (tab !== "items") return false;
+      const shortcut = state.inventory.shortcuts.get(position);
+      if (shortcut?.kind !== "quickSet" || quickSetBlocked(state) !== null) {
+        return false;
+      }
+      void send({ type: "quickSetEquip", index: shortcut.index - 1 });
+    },
+    { context: "world" },
+  );
+  useShortcut(
+    "quickBarSwap",
+    () => {
+      if (state === null || state.fight != null) return false;
+      patchBar({ tab: tab === "spells" ? "items" : "spells" });
+    },
+    { context: "world" },
+  );
 
   if (state === null) return null;
   const fighting = state.fight != null;
