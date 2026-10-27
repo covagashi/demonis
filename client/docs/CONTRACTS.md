@@ -823,6 +823,27 @@ Añaden, no cambian. Estado en `state/fm.ts`, intenciones en `intents/fm.ts`, co
 - Escenario de réplica `fixtures/scenarios/sprint26-fm.jsonl` (goldens `fm/*` re-numerados, más un `uncertain`
   sintético) y su test `scenario sprint26-fm reduces to snapshot`.
 
+### Ampliaciones (sprint 30)
+
+Añaden, no cambian. Todo puro, sin DOM; los tipos y las funciones salen de `@dc/game-core`.
+
+```ts
+// packages/game-core/src/audio/ (formas de assets-out/audio/index.json: C6, sprint 30)
+export interface AudioIndex { version: 1; effects; effectNames; musics; musicNames; ambiances; ambianceNames; missing: number[] }
+export interface ResolvedSound { id: number; file: string; volume: number; loop: boolean }
+export interface AudioMapState { musicId: number; ambianceId: number }   // lo que usa de MapState
+export interface AmbientNoise { effectId: number; at: number }           // `at` en ms del reloj inyectado
+
+// sounds.ts: número o texto numérico = id; texto = effectNames[nombre.toUpperCase()]. null si no existe o está en `missing`
+export function resolveSound(nameOrId: string | number, index: AudioIndex): ResolvedSound | null;
+// music.ts: musicId > 0 y presente en `musics`; si no, null (se mantiene la que suena: lo decide el AudioManager)
+export function selectMusic(state: AudioMapState, index: AudioIndex): ResolvedSound | null;
+export function selectAmbiance(state: AudioMapState, index: AudioIndex): (AudioAmbiance & { id: number }) | null;
+// ambient.ts: at = now + (minDelaySec + rng() * (maxDelaySec - minDelaySec)) * 1000;
+// effectId = noises[floor(rng() * noises.length)]; rng se consume primero para el retardo. null sin ruidos
+export function nextAmbientNoise(ambiance: AudioAmbiance, rng: () => number, now: number): AmbientNoise | null;
+```
+
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
 Constantes (R §1): `CELL_W = 53`, `CELL_H = 27`, `LEVEL_H = 20`; número de celdas
@@ -1148,6 +1169,31 @@ export interface SpellFxMeta { gfx; cls; anchor; params; symbols: Partial<Record
 - `program` es opaco en `assets-runtime` (no puede importar `effects-vm`); `@dc/world` lo convierte a
   `EffectProgram`. Si hay programa, se reproduce el programa y no el horneado.
 
+### Ampliaciones (sprint 30)
+
+Añaden, no cambian. `assets-out/audio/index.json` pasa a esta forma (JSON estable, claves y ficheros por id; la genera
+`pnpm pipeline shapes-audio` y, sin reconvertir ningún MP3, `pnpm pipeline audio-index`). Las rutas son relativas a
+`audio/` (se piden como `dca://assets/audio/<file>`):
+
+```json
+{ "version": 1,
+  "effects":   { "<id>": { "file": "fx/fx_<id>.mp3", "volume": 100, "loop": false } },
+  "effectNames": { "<NOMBRE>": <id> },
+  "musics":    { "<id>": { "file": "music/<nombre>.mp3", "volume": 100, "loop": true } },
+  "musicNames": { "<NOMBRE>": <id> },
+  "ambiances": { "<id>": { "noises": [<idEfecto>], "backgrounds": [<idEfecto>], "minDelaySec": 15, "maxDelaySec": 30 } },
+  "ambianceNames": { "<NOMBRE>": <id> },
+  "missing": [<idEfecto sin fichero>] }
+```
+
+- `volume` es el porcentaje del lang (`v`, de 10 a 150). Cambios respecto a la forma del sprint 07: `version`, `musicNames`,
+  `ambianceNames`, `volume` en músicas, `background`, `minDelay` y `maxDelay` pasan a `backgrounds`, `minDelaySec` y
+  `maxDelaySec`, las rutas dejan de llevar el prefijo `audio/` y `missing` lista ids (antes nombres de export).
+- Los ficheros de efecto se llaman `fx_<id>.mp3` salvo los de nombre propio del lang (`Otomai_*`, `speakingItems_*`); el
+  nombre de fichero real es el que figura en `file`.
+- `missing` (4 ids en el export actual): 758 a 760 (`speakingItems_1..3`, el SWF las exporta en minúsculas) y 766
+  (`GAME_EVENT`, cuyo `f` es `EVENT`, que no es un sonido de juego). Un id en `missing` no tiene entrada en `effects`.
+
 ## C7. Mundo (`@dc/world`)
 
 ```ts
@@ -1381,6 +1427,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 | 10-oct-2026 | C4 | `LocalEvent` y `reduceLocal(state, event)` para registrar envíos y acuses del cliente | 14 |
 | 10-oct-2026 | C4 | `IntentResult.reason = "gladiatroolPending"`: `Session.do` rechaza intenciones mientras hay una transacción de Gladiatrool pendiente | 29 |
 | 25-oct-2026 | C4 | `OutboundGate` integrada en `Session.do`; `DemonisState.gladiatrool`; intenciones `gladiaAction`, `gladiaView`, `gladiaExit`; `CreateSessionOptions.gladiaRequestId`; kind `demonis.gladiaState` y emisores `out.demonis.gladia*` | 29 T6 |
+| 27-oct-2026 | C4, C6 | `game-core/src/audio/` (`resolveSound`, `selectMusic`, `selectAmbiance`, `nextAmbientNoise`) y nueva forma de `audio/index.json` (`version`, `musicNames`, `ambianceNames`, `backgrounds`, `minDelaySec`, `maxDelaySec`, `missing` por id); etapa `audio-index` | 30 T1 |
 | 25-oct-2026 | C5, C6, C7 | Decorados de los mapas modernos: `admitModernDecor` y `modernDecorGroundLevel`; `demonis/modern-terrain/` y `createModernDecorSource` (`ModernDecor`, `ModernDecorSource`); `WorldViewOptions.modernDecor`, `boundsFrame` y `Camera.setMaskBounds` | 29 T13 |
 | 10-oct-2026 | C6 | `riders/<gfx>/`, `creatures/<gfx>/` y `tools/pipeline/schemas/{sprite-meta,accessory-meta}.schema.json` | 08 |
 | 11-oct-2026 | C6 | `auras/<id>/` (`kind: "aura"`), `SpriteMeta` con `subs` (sublíneas animadas), `cond` en eventos y `bakedFrames` grabados por tick; `AccessoryMeta.default` (sprint 08 T1, provisional) | 08 |

@@ -21,6 +21,17 @@ export {
   NPC_ALIGNMENT_COLORS,
   type ResolvedAccessory,
 } from "./actors/types";
+export type { AmbientNoise } from "./audio/ambient";
+export { nextAmbientNoise } from "./audio/ambient";
+export type { AudioMapState, SelectedAmbiance } from "./audio/music";
+export { selectAmbiance, selectMusic } from "./audio/music";
+export type { ResolvedSound } from "./audio/sounds";
+export { resolveSound } from "./audio/sounds";
+export type {
+  AudioAmbiance,
+  AudioEntry,
+  AudioIndex,
+} from "./audio/types";
 export {
   filterBestiary,
   foldBestiaryText,
