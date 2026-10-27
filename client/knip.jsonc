@@ -44,6 +44,10 @@
     "tools/oracle-proxy": {
       "entry": ["scripts/*.ts"]
     },
+    "tools/release": {
+      // CLI que lanzan los scripts release:publish, release:diff y serve de la raíz.
+      "entry": ["src/cli.ts"]
+    },
     "tools/pipeline": {
       // Workers que las etapas cargan por ruta y el spike que se lanza con tsx.
       "entry": [
