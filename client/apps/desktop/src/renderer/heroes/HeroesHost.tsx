@@ -41,7 +41,7 @@ import {
   type TeamPreparation,
   type WorldFollow,
 } from "@dc/game-core";
-import { TurnQueueStrip } from "@dc/ui";
+import { isShortcutRecording, TurnQueueStrip } from "@dc/ui";
 import {
   createContext,
   type ReactElement,
@@ -358,7 +358,10 @@ export function HeroesHost({
       return runtimeRef.current?.follow.leader()?.id ?? null;
     },
     panelOpen,
-    suspended: recording,
+    // La grabación del panel Héroes o la de la pestaña Atajos de Opciones (sprint 30, T9).
+    get suspended(): boolean {
+      return recording || isShortcutRecording();
+    },
     onTogglePanel: togglePanel,
     focusWorld: () => {
       focusWorld();
@@ -494,10 +497,16 @@ function TurnQueueView({
 export function useHeroesPanel(): {
   open: boolean;
   setOpen(open: boolean): void;
+  /** `heroes.controls` vigentes (la pestaña Atajos de Opciones los enseña, sprint 30). */
+  controls: HeroesControls;
 } | null {
   const value = useContext(HeroesContext);
   if (value === null) return null;
-  return { open: value.panelOpen, setOpen: value.setPanelOpen };
+  return {
+    open: value.panelOpen,
+    setOpen: value.setPanelOpen,
+    controls: value.panel.controls,
+  };
 }
 
 /** C8 (sprint 19): snapshot del gestor con `useSyncExternalStore` sobre `on("change")`. */

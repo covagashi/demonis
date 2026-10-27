@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { DEFAULT_SHORTCUTS } from "@dc/game-core";
-import { registerShortcutHandler } from "@dc/ui";
+import { registerShortcutHandler, setShortcutRecording } from "@dc/ui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -36,6 +36,20 @@ function press(type: "keydown" | "keyup", init: KeyboardEventInit) {
 }
 
 describe("dispatcher", () => {
+  it("dispatcher: does not act while a shortcut is being recorded", () => {
+    setup();
+    const handler = vi.fn();
+    cleanups.push(registerShortcutHandler("showTriggers", handler));
+    setShortcutRecording(true);
+    cleanups.push(() => setShortcutRecording(false));
+    const e = press("keydown", { code: "KeyA", key: "a" });
+    expect(e.defaultPrevented).toBe(false);
+    expect(handler).not.toHaveBeenCalled();
+    setShortcutRecording(false);
+    press("keydown", { code: "KeyA", key: "a" });
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+
   it("dispatcher: hold action gets keyup", () => {
     setup();
     const down = vi.fn();

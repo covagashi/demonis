@@ -12,7 +12,11 @@ import {
   SHORTCUT_ACTIONS,
   type ShortcutBindings,
 } from "@dc/game-core";
-import { getShortcutHandler, type ShortcutEntry } from "@dc/ui";
+import {
+  getShortcutHandler,
+  isShortcutRecording,
+  type ShortcutEntry,
+} from "@dc/ui";
 
 export type DispatcherContext = ActiveContext;
 
@@ -42,6 +46,8 @@ export function attachShortcutDispatcher(
 
   const onKeyDown = (e: Event): void => {
     const ev = e as KeyboardEvent;
+    // La pestaña Atajos está grabando una combinación: la tecla es para la grabación.
+    if (isShortcutRecording()) return;
     const base = opts.getContext();
     const ctx: DispatcherContext = {
       active: base.active,
