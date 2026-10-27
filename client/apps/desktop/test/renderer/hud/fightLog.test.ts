@@ -60,3 +60,14 @@ describe("fightLog", () => {
     expect(fightLogOf("h1")).toEqual([]);
   });
 });
+
+describe("fightLog chatFightInfo", () => {
+  afterEach(() => resetFightLog());
+
+  it("chatFightInfo off leaves only the rejection notices", () => {
+    pushFightNotice("h1", "No es tu turno", 15);
+    expect(fightLogOf("h1", true)).toHaveLength(1);
+    expect(fightLogOf("h1", false)).toHaveLength(1);
+    expect(fightLogOf("h2", false)).toEqual([]);
+  });
+});

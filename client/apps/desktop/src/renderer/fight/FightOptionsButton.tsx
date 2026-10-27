@@ -1,21 +1,20 @@
 /**
  * Botón de opciones de pelea (sprint 18, T6): cuadrado de 34, con una casilla «Modo criaturas»
- * (`settings.fight.creatures`, `DemonisFightCreatures` del Flash) y otra con el modo del resultado.
+ * (`combat.creaturesMode`: activa 1, apaga 0; el umbral fino está en Opciones) y otra con el modo del resultado.
  * Va en el hueco `options` de `FightHud` (T5), junto a la bandera «Abandonar». Solo se ve en pelea.
  */
 
 import type { SessionState } from "@dc/game-core";
-import { Checkbox, useActiveSession } from "@dc/ui";
+import { Checkbox, setSetting, useActiveSession, useSettings } from "@dc/ui";
 import { type ReactElement, useEffect, useRef, useState } from "react";
 
-import { setFightSettings, useFightSettings } from "../hud/fightSettings";
 import styles from "./FightOptionsButton.module.css";
 
 const selectInFight = (s: SessionState | null): boolean => s?.fight != null;
 
 export function FightOptionsButton(): ReactElement | null {
   const inFight = useActiveSession(selectInFight);
-  const { creatures, resultMode } = useFightSettings();
+  const { creaturesMode, lightEndFight } = useSettings().combat;
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
@@ -58,16 +57,16 @@ export function FightOptionsButton(): ReactElement | null {
         >
           <Checkbox
             label="Modo criaturas"
-            checked={creatures}
+            checked={creaturesMode > 0}
             onCheckedChange={(checked) =>
-              setFightSettings({ creatures: checked })
+              setSetting("combat.creaturesMode", checked ? 1 : 0)
             }
           />
           <Checkbox
             label="Resultado compacto"
-            checked={resultMode === "compact"}
+            checked={lightEndFight}
             onCheckedChange={(checked) =>
-              setFightSettings({ resultMode: checked ? "compact" : "full" })
+              setSetting("combat.lightEndFight", checked)
             }
           />
         </div>

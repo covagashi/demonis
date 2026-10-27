@@ -11,6 +11,8 @@ export interface MapInfoProps {
   info: MapInfoData | null;
   /** En pelea: `turn` si es tu turno, `wait` en el resto. Ausente fuera de pelea. */
   fight?: "turn" | "wait";
+  /** `display.showCoords` (sprint 30): `false` oculta la zona y las coordenadas. Por defecto `true`. */
+  showCoords?: boolean;
   className?: string;
 }
 
@@ -22,6 +24,7 @@ export function MapInfo({
   sessionId,
   info,
   fight,
+  showCoords = true,
   className,
 }: MapInfoProps): ReactElement {
   return (
@@ -29,7 +32,7 @@ export function MapInfo({
       className={[styles.mapInfo, className].filter(Boolean).join(" ")}
       data-session={sessionId}
     >
-      {info !== null && (
+      {info !== null && showCoords && (
         <div className={styles.zone}>
           <b className={styles.area}>{mapZoneTitle(info)}</b>
           <span className={styles.coords}>

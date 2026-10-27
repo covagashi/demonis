@@ -15,6 +15,7 @@ import { Button } from "../../components/Button";
 import { Tabs } from "../../components/Tabs";
 import { Window } from "../../components/Window";
 import { type I18nKey, setLanguage, t, useLanguage } from "../../i18n";
+import { HIDDEN_SETTINGS } from "../../settings/uiSchema";
 import { resetSettings, useSettingsStatus } from "../../settings/useSettings";
 import { OptionsShortcutsTab } from "./OptionsShortcutsTab";
 import styles from "./OptionsWindow.module.css";
@@ -227,6 +228,8 @@ function chatRows(): RowDef[] {
     },
     {
       id: "censorship",
+      // Sin filtro de palabras en el chat (T6a, `HIDDEN_SETTINGS`): la fila no se pinta.
+      hidden: HIDDEN_SETTINGS.includes("chat.censorship"),
       render: (d) => (
         <SwitchRow
           path="chat.censorship"

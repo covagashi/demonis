@@ -3,8 +3,10 @@ import "@dc/ui/base.css";
 import "./app.css";
 
 import { createSession, systemClock } from "@dc/game-core";
+import { getSettings } from "@dc/ui";
 import { type ReactElement, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { startAudio } from "./audio/startAudio";
 import { ActiveFightHud } from "./fight/ActiveFightHud";
 import { FightOptionsButton } from "./fight/FightOptionsButton";
 import { FightPanels } from "./fight/FightPanels";
@@ -19,8 +21,6 @@ import { HeroesPanelView } from "./heroes/HeroesPanelView";
 import { installHeroesDemo } from "./heroes/heroesDemo";
 import { createHeroSecrets } from "./heroes/heroSecrets";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
-import { hydrateChatSettings } from "./hud/chatSettings";
-import { hydrateFightSettings } from "./hud/fightSettings";
 import { countSends } from "./net/countingTransport";
 import { createElectronTransport } from "./net/electronTransport";
 import { AchievementsHost } from "./panels/AchievementsHost";
@@ -87,8 +87,10 @@ const registry = createSessionRegistry();
 const assetsBaseUrl = window.dc?.assetsBaseUrl ?? "dca://assets/";
 
 async function start(): Promise<void> {
-  // El lang (actores, servidores y clases) antes de abrir la sesión.
-  const lang = await loadLang(assetsBaseUrl, undefined, [
+  // Ajustes (sprint 30): almacén cargado y atajos montados antes de pintar.
+  const settingsStore = await bootSettings(window.dc);
+  // El lang (actores, servidores y clases) antes de abrir la sesión, en el idioma guardado.
+  const lang = await loadLang(assetsBaseUrl, getSettings().general.language, [
     ...ACTOR_LANG_FAMILIES,
     ...PREGAME_LANG_FAMILIES,
     ...HUD_LANG_FAMILIES,
@@ -142,11 +144,12 @@ async function start(): Promise<void> {
     store: window.dc?.store,
   });
 
-  // Ajustes (sprint 30): almacén cargado y atajos montados antes de pintar. T6 sustituirá
-  // `hydrateChatSettings` y `hydrateFightSettings` por el almacén nuevo.
-  const settingsStore = await bootSettings(window.dc);
-  void hydrateChatSettings(window.dc?.store);
-  void hydrateFightSettings(window.dc?.store);
+  // Audio real (sprint 30, T6a): ajustes del almacén, sesiones, Héroes y el mundo activo.
+  void startAudio({
+    assetsBaseUrl,
+    registry,
+    heroes: heroes === null ? null : heroes.manager,
+  });
 
   // Capturas del panel Héroes (sprint 19, T8): solo en modo de pruebas.
   if (boot.test === true) installHeroesDemo(assetsBaseUrl);

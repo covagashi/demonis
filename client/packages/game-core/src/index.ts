@@ -138,12 +138,8 @@ export {
   type TransferFilter,
   type TransferSource,
 } from "./exchange/batch";
-export {
-  DEFAULT_FIGHT_SETTINGS,
-  type FightSettings,
-  readFightSettings,
-  type SelfCastKey,
-} from "./fight/settings";
+export type { FightSettings, SelfCastKey } from "./fight/settings";
+export { deriveFightSettings } from "./fight/viewSettings";
 export {
   diffEffects,
   type FmAttemptEntry,

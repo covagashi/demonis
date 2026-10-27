@@ -24,6 +24,9 @@ function fakeView() {
     sceneReady: async () => {},
     setGridVisible: () => {},
     setDaylight: () => {},
+    setFpsCap: () => {},
+    onActorAnimEvent: () => () => {},
+    setActorOptions: () => {},
     flashCells: () => {},
     destroy: () => {},
     on(name: WorldEventName, cb: (e: WorldEvent) => void) {

@@ -189,6 +189,18 @@ describe("movement machine", () => {
     expect(pending(w).acks).toEqual([]);
   });
 
+  it("ignoreFastClicks off: allowFast sends GA001 under 800 ms", () => {
+    const w = enterWorld({ ownCell: 400 });
+    w.session.do({ type: "moveTo", cell: 428 });
+    w.emit(gaMove(3, OWN_ID, 400, encodePath([400, 414, 428], W)));
+    w.fake.sent.length = 0;
+    w.clock.advance(500);
+    expect(
+      w.session.do({ type: "moveTo", cell: 457, allowFast: true }),
+    ).toEqual({ ok: true });
+    expect(w.sent().some((line) => line.startsWith("GA001"))).toBe(true);
+  });
+
   it("move: blockers are other players only with fallback", () => {
     // Un jugador en 57 desvía el camino; un PNJ en la misma celda no.
     const w = enterWorld();

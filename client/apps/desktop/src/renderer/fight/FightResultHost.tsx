@@ -1,7 +1,7 @@
 /**
  * Resultado de pelea de la sesión activa (sprint 18, T6). Al llegar `GE` (`FightState.result`, y
  * `lastFightResult` cuando el mapa ya se ha recargado) abre la ventana completa o la compacta según
- * `settings.fight.resultMode`; el enlace del chat la reabre. Es la ventana de `GameResult` y
+ * `combat.lightEndFight`; el enlace del chat la reabre. Es la ventana de `GameResult` y
  * `GameResultLight` del Flash: el compacto sin datos del propio cae al completo.
  */
 
@@ -15,10 +15,11 @@ import {
   FightResultCompact,
   FightResultWindow,
   useActiveSession,
+  useSetting,
 } from "@dc/ui";
 import { type ReactElement, useEffect, useRef } from "react";
 
-import { useFightSettings } from "../hud/fightSettings";
+import { useFightSettings } from "../settings/useFightSettings";
 import {
   closeFightResult,
   openFightResult,
@@ -39,6 +40,8 @@ export function FightResultHost({
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const { resultMode } = useFightSettings();
+  // Sprint 30 (T6a): `combat.hideFightResult` no abre la ventana sola; el enlace del chat la reabre.
+  const hideFightResult = useSetting("combat.hideFightResult");
   const sessionId = state?.sessionId ?? "";
   const panel = useFightResultPanel(sessionId);
   const result = state === null ? null : currentFightResult(state);
@@ -52,8 +55,10 @@ export function FightResultHost({
     }
     if (seen.current.get(sessionId) === result) return;
     seen.current.set(sessionId, result);
-    if (result !== null) openFightResult(sessionId, resultMode);
-  }, [sessionId, result, resultMode]);
+    if (result !== null && !hideFightResult) {
+      openFightResult(sessionId, resultMode);
+    }
+  }, [sessionId, result, resultMode, hideFightResult]);
 
   if (state === null || result === null || !panel.open) return null;
   const view = selectFightResultView(result, state, lang);

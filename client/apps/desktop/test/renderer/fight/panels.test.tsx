@@ -1,5 +1,10 @@
 // @vitest-environment jsdom
-import type { FightResult, SessionState } from "@dc/game-core";
+import {
+  createFakeClock,
+  type FightResult,
+  type SessionState,
+} from "@dc/game-core";
+import { createSettingsStore, installSettingsStore, setSetting } from "@dc/ui";
 import {
   act,
   cleanup,
@@ -7,7 +12,14 @@ import {
   render,
   screen,
 } from "@testing-library/react";
-import { afterEach, describe, expect, it, onTestFinished } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+} from "vitest";
 import { FightOptionsButton } from "../../../src/renderer/fight/FightOptionsButton";
 import { FightPanels } from "../../../src/renderer/fight/FightPanels";
 import {
@@ -15,17 +27,17 @@ import {
   resetFightResultPanels,
 } from "../../../src/renderer/fight/resultStore";
 import { ActiveHudLeft } from "../../../src/renderer/hud/ActiveHud";
-import {
-  resetFightSettings,
-  setFightSettings,
-} from "../../../src/renderer/hud/fightSettings";
 import { AppShell } from "../../../src/renderer/shell/AppShell";
 import { fakeServices, fakeSource, stateWith } from "../shell/harness";
+
+beforeEach(() => {
+  installSettingsStore(createSettingsStore(undefined, createFakeClock()));
+});
 
 afterEach(() => {
   cleanup();
   resetFightResultPanels();
-  resetFightSettings();
+  installSettingsStore(undefined);
 });
 
 const me = { id: 1, name: "Dcuno", classId: 1, level: 1 } as never;
@@ -114,7 +126,7 @@ describe("FightPanels", () => {
   });
 
   it("FightResultHost: opens on GE by resultMode and reopens from the chat link", async () => {
-    setFightSettings({ resultMode: "compact" });
+    setSetting("combat.lightEndFight", true);
     const source = await mount(world());
     expect(screen.queryByText(/Victoria/)).toBeNull();
     await act(async () => {
@@ -138,8 +150,18 @@ describe("FightPanels", () => {
     expect(screen.getByRole("dialog")).toBeTruthy();
   });
 
+  it("hideFightResult setting keeps the result closed on GE", async () => {
+    setSetting("combat.hideFightResult", true);
+    const source = await mount(world());
+    await act(async () => {
+      source.set(world({ lastFightResult: result }));
+    });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("region", { name: /Victoria/ })).toBeNull();
+  });
+
   it("FightResultHost: the chat link reopens the result", async () => {
-    setFightSettings({ resultMode: "full" });
+    setSetting("combat.lightEndFight", false);
     const link = {
       id: 1,
       at: 0,
@@ -199,7 +221,7 @@ describe("FightPanels", () => {
   });
 
   it("FightResultHost: compact mode without own data opens the full window", async () => {
-    setFightSettings({ resultMode: "compact" });
+    setSetting("combat.lightEndFight", true);
     const source = await mount(world({ character: null }));
     await act(async () => {
       source.set(world({ character: null, lastFightResult: result }));
@@ -209,7 +231,7 @@ describe("FightPanels", () => {
   });
 
   it("FightResultHost: switching session with an old result does not reopen it", async () => {
-    setFightSettings({ resultMode: "full" });
+    setSetting("combat.lightEndFight", false);
     const source = await mount(world());
     await act(async () => {
       source.set(world({ lastFightResult: result }));

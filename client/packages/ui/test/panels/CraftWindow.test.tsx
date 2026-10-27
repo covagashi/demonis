@@ -5,10 +5,11 @@ import type {
   ItemInstance,
   LangData,
 } from "@dc/game-core";
+import { createFakeClock } from "@dc/game-core";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
 import { memoryStore, WindowManager } from "../../src/components/Window";
+import { createSettingsStore, installSettingsStore } from "../../src/index";
 import { CraftWindow, HarvestBar } from "../../src/panels/craft";
 
 const LANG: LangData = {
@@ -363,5 +364,37 @@ describe("CraftWindow in the fm native phase", () => {
     ).toBe(true);
     fireEvent.click(button);
     expect(onModern).not.toHaveBeenCalled();
+  });
+
+  it("confirmUnknownRecipe asks before crafting an unknown combination", () => {
+    const store = createSettingsStore(undefined, createFakeClock());
+    installSettingsStore(store);
+    const table = view({
+      ingredients: [{ guid: 1, templateId: 285, quantity: 1 }],
+      detected: null,
+    });
+    const { onIntent } = mount(table);
+    fireEvent.click(screen.getByRole("button", { name: "Fabricar" }));
+    expect(onIntent).not.toHaveBeenCalled();
+    expect(screen.getByText("Receta desconocida")).toBeTruthy();
+    const buttons = screen.getAllByRole("button", { name: "Fabricar" });
+    fireEvent.click(buttons[buttons.length - 1] as HTMLElement);
+    expect(onIntent).toHaveBeenLastCalledWith({ type: "craft" });
+    installSettingsStore(undefined);
+  });
+
+  it("confirmUnknownRecipe off crafts an unknown combination at once", () => {
+    const store = createSettingsStore(undefined, createFakeClock());
+    installSettingsStore(store);
+    store.set("general.confirmUnknownRecipe", false);
+    const table = view({
+      ingredients: [{ guid: 1, templateId: 285, quantity: 1 }],
+      detected: null,
+    });
+    const { onIntent } = mount(table);
+    fireEvent.click(screen.getByRole("button", { name: "Fabricar" }));
+    expect(screen.queryByText("Receta desconocida")).toBeNull();
+    expect(onIntent).toHaveBeenLastCalledWith({ type: "craft" });
+    installSettingsStore(undefined);
   });
 });

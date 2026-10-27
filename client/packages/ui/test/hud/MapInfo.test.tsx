@@ -45,4 +45,17 @@ describe("MapInfo", () => {
     render(<MapInfo sessionId="s1" info={null} />);
     expect(container.textContent).toBe("En combate · tu turno");
   });
+
+  it("showCoords hides MapInfo", () => {
+    render(<MapInfo sessionId="s1" info={info} showCoords={false} />);
+    expect(screen.queryByText("Astrub (Ciudad)")).toBeNull();
+    expect(screen.queryByText("Coordenadas: 4, -19")).toBeNull();
+  });
+
+  it("showCoords off keeps the fight pill", () => {
+    render(
+      <MapInfo sessionId="s1" info={info} showCoords={false} fight="wait" />,
+    );
+    expect(screen.getByRole("status").textContent).toBe("En combate");
+  });
 });

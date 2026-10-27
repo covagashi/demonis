@@ -112,7 +112,13 @@ export function moveToIntent(
 
   // 4. Menos de 800 ms desde el último `GA001`: el personaje ya se paró, no se envía.
   const last = move.lastRequestAt;
-  if (last !== null && now - last < CLICK_MIN_DELAY) return stopped("tooFast");
+  if (
+    intent.allowFast !== true &&
+    last !== null &&
+    now - last < CLICK_MIN_DELAY
+  ) {
+    return stopped("tooFast");
+  }
 
   // 5. Ya está en el destino: no se envía, pero el clic cuenta como hecho.
   if (path.length === 0) {

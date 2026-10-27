@@ -11,6 +11,7 @@
  */
 
 import type { Intent, IntentResult } from "@dc/game-core";
+import { setSetting } from "@dc/ui";
 import type {
   CellHighlight,
   DaylightTint,
@@ -24,7 +25,6 @@ import type {
 } from "@dc/world";
 
 import type { FightInputMode } from "../fight/fightUi";
-import { setFightSettings } from "../hud/fightSettings";
 
 type PagePoint = { x: number; y: number };
 
@@ -58,7 +58,7 @@ export interface DcTestApi {
   actorToPage(id: number): PagePoint | null;
   /** Criatura que dibuja un actor en modo Criaturas. */
   creatureOf(id: number): { kind: string; gfx: number } | null;
-  /** Ajuste `settings.fight.creatures`, sin pasar por el botón de opciones de pelea. */
+  /** Ajuste `combat.creaturesMode`, sin pasar por el botón de opciones de pelea. */
   setCreatures(on: boolean): void;
   /**
    * Manda una intención por `session.do` (sprint 24): las capturas en réplica lo usan para enviar
@@ -112,7 +112,9 @@ export function installWorldTestHooks(input: {
     cellToScreen: cellToPage,
     actorToPage: (id) => toPage(debug?.actorToCanvas(id) ?? null),
     creatureOf: (id) => debug?.creatureOf(id) ?? null,
-    setCreatures: (on) => setFightSettings({ creatures: on }),
+    setCreatures: (on) => {
+      setSetting("combat.creaturesMode", on ? 1 : 0);
+    },
     intent: input.intent,
     overlays: () => debug?.overlays() ?? { edges: [], markers: [] },
     daylight: () => debug?.daylight() ?? null,

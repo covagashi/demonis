@@ -62,20 +62,36 @@ function getIn(settings: SettingsV1, path: string): unknown {
   return value;
 }
 
+/** Ajustes vigentes para código que no es React (el almacén instalado o los defectos). */
+export function getSettings(): SettingsV1 {
+  return current().get();
+}
+
+/** Avisa de cada cambio de ajustes (o de almacén instalado). Devuelve la baja. */
+export function subscribeSettings(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
 export function useSettings(): SettingsV1 {
-  return useSyncExternalStore(subscribe, () => current().get());
+  return useSyncExternalStore(
+    subscribe,
+    () => current().get(),
+    () => current().get(),
+  );
 }
 
 export function useSetting<P extends SettingPath>(path: P): SettingValue<P> {
-  return useSyncExternalStore(
-    subscribe,
-    () => getIn(current().get(), path) as SettingValue<P>,
-  );
+  const read = () => getIn(current().get(), path) as SettingValue<P>;
+  return useSyncExternalStore(subscribe, read, read);
 }
 
 /** Estado de la carga: fichero corrupto y errores de lectura (aviso de la pestaña General). */
 export function useSettingsStatus(): SettingsStatus {
-  return useSyncExternalStore(subscribe, () => current().status());
+  return useSyncExternalStore(
+    subscribe,
+    () => current().status(),
+    () => current().status(),
+  );
 }
 
 export function setSetting<P extends SettingPath>(

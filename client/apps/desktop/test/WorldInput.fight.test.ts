@@ -155,7 +155,10 @@ function event(over: Partial<WorldEvent>): WorldEvent {
   };
 }
 
-function setup(state: SessionState) {
+function setup(
+  state: SessionState,
+  fightSettings?: { showMoveRange?: boolean },
+) {
   const handlers = new Map<WorldEventName, (e: WorldEvent) => void>();
   const intents: Intent[] = [];
   const notices: string[] = [];
@@ -180,6 +183,9 @@ function setup(state: SessionState) {
     openMenu: vi.fn(),
     warn: vi.fn(),
     notify: (text) => notices.push(text),
+    ...(fightSettings === undefined
+      ? {}
+      : { getFightSettings: () => fightSettings }),
   });
   handle.sync();
   const emit = (name: WorldEventName, over: Partial<WorldEvent>) =>
@@ -329,5 +335,14 @@ describe("WorldInput fight", () => {
     expect(intents).toEqual([{ type: "passTurn" }]);
     expect(handle.keyDown(key("F1"))).toBe(true);
     expect(intents).toHaveLength(2);
+  });
+
+  it("showMoveRange setting paints or hides the move reach", () => {
+    const reach = (list: CellHighlight[][]) =>
+      list.flat().some((h) => h.cells.join() === "60,61");
+    const on = setup(fightState({}), { showMoveRange: true });
+    expect(reach(on.highlights)).toBe(true);
+    const off = setup(fightState({}), { showMoveRange: false });
+    expect(reach(off.highlights)).toBe(false);
   });
 });
