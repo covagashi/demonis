@@ -8,8 +8,8 @@
  * Runa · Pa · Ra (centro); equipamientos admisibles, pods y kamas (derecha).
  *
  * Presentacional: recibe `selectFmView` y solo manda intenciones `fm*` por `onIntent`. Clic en una
- * fila elige el efecto sin fusionar; clic en una celda Runa, Pa o Ra elige esa runa. `Enter` con el
- * foco en la ventana (fuera de un botón) es «Fusionar una vez»; `Esc` y la «x» llaman a `onClose`
+ * fila elige el efecto sin fusionar; clic en una celda Runa, Pa o Ra elige esa runa. El atajo `mergeRune`
+ * (sin tecla por defecto, configurable) es «Fusionar una vez»; `Esc` y la «x» llaman a `onClose`
  * (la app manda `fmClose`). Con un resultado incierto un velo tapa el centro y solo queda «Cerrar».
  */
 
@@ -24,7 +24,7 @@ import {
   type IntentResult,
   rarityName,
 } from "@dc/game-core";
-import type { KeyboardEvent, ReactElement } from "react";
+import type { ReactElement } from "react";
 
 import { Button } from "../../components/Button";
 import { Gauge } from "../../components/Gauge";
@@ -33,6 +33,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
+import { useShortcut } from "../../shortcuts/useShortcut";
 import { FmHistory } from "./FmHistory";
 import styles from "./FmWindow.module.css";
 
@@ -100,14 +101,8 @@ export function FmWindow({
     onIntent({ type: "fmAttempt" });
   };
 
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
-    if (event.key !== "Enter" || event.defaultPrevented) return;
-    const target = event.target as HTMLElement;
-    // En un botón o un campo, Enter es suyo (elegir la runa, la fila…).
-    if (target.closest("button, input, textarea, select, tr")) return;
-    event.preventDefault();
-    attempt();
-  };
+  // Atajo `mergeRune` (sin tecla por defecto, sprint 30): «Fusionar una vez» con la ventana abierta.
+  useShortcut("mergeRune", () => attempt(), { context: "fm" });
 
   // Pie: aviso del servidor, motivo de parada de la serie o el texto por defecto.
   const footer = ((): { text: string; tone: "danger" | "muted" | "info" } => {
@@ -336,13 +331,12 @@ export function FmWindow({
       headerActions={specialButton}
       onClose={onClose}
     >
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: solo recoge el Enter de la ventana (atajo «Fusionar una vez») */}
       <div
         className={styles.root}
         data-fm-root=""
         data-phase={view.phase}
+        data-shortcut-context="fm"
         tabIndex={-1}
-        onKeyDown={onKeyDown}
       >
         {/* ---- Izquierda: historial y runas ---- */}
         <div className={styles.left}>

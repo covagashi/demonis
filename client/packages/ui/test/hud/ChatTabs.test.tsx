@@ -6,6 +6,7 @@ import { ContextMenuProvider } from "../../src/components/ContextMenu";
 import { ChatInput } from "../../src/hud/Chat/ChatInput";
 import { ChatLog } from "../../src/hud/Chat/ChatLog";
 import { ChatPanel } from "../../src/hud/Chat/ChatPanel";
+import { pressShortcut } from "../shortcuts/press";
 
 const saved = new Map<string, PropertyDescriptor | undefined>();
 
@@ -68,7 +69,7 @@ describe("ChatTabs", () => {
     expect(screen.queryByRole("tab", { name: /Nelweyn/ })).toBeNull();
     const input = screen.getByLabelText("Mensaje");
     fireEvent.change(input, { target: { value: "/w Nelweyn hola" } });
-    fireEvent.keyDown(input, { key: "Enter" });
+    act(() => void pressShortcut("chatSend"));
     expect(onSay).toHaveBeenCalledWith({ channel: "Nelweyn", text: "hola" });
     // El núcleo abre la conversación al despachar `say`: la pestaña aparece y queda activa.
     rerender(tree(["Nelweyn"], [whisperTo(1, "Nelweyn", "hola")]));
@@ -219,7 +220,7 @@ describe("ChatInput antiflood", () => {
     );
     const input = screen.getByLabelText("Mensaje");
     fireEvent.change(input, { target: { value: "hola" } });
-    fireEvent.keyDown(input, { key: "Enter" });
+    act(() => void pressShortcut("chatSend"));
     expect(onLocalError).toHaveBeenCalledWith("Espera 1 s");
   });
 });

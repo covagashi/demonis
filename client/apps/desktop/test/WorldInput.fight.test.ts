@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * Modos de interacción del mundo en pelea (sprint 18, T5; `docs/fight-ui.md` §2). Los selectores
  * de previsualización y de lanzamiento se sustituyen por dobles: aquí se prueba el enrutado (qué
@@ -65,6 +66,12 @@ vi.mock("@dc/game-core", async (importOriginal) => {
 });
 
 const { attachWorldInput } = await import("../src/renderer/world/WorldInput");
+const { fightCommands, patchFightUi, registerFightCommands, resetFightUi } =
+  await import("../src/renderer/fight/fightUi");
+const { registerWorldShortcuts } = await import(
+  "../src/renderer/world/worldShortcuts"
+);
+const { getShortcutHandler } = await import("@dc/ui");
 
 const OWN = 38;
 const SUMMON = -7;
@@ -183,6 +190,7 @@ function setup(
     openMenu: vi.fn(),
     warn: vi.fn(),
     notify: (text) => notices.push(text),
+    fightUi: { patch: patchFightUi, register: registerFightCommands },
     ...(fightSettings === undefined
       ? {}
       : { getFightSettings: () => fightSettings }),
@@ -204,6 +212,7 @@ const key = (k: string) => ({
 describe("WorldInput fight", () => {
   beforeEach(() => {
     cast.ok.clear();
+    resetFightUi();
   });
 
   it("WorldInput fight: spell mode click casts only when castable", () => {
@@ -211,7 +220,7 @@ describe("WorldInput fight", () => {
     expect(handle.mode()).toEqual({ kind: "move" });
     expect(handle.highlights().get("move.reach")).toEqual([60, 61]);
     // Atajo 1: hechizo del hueco 1 de la barra.
-    expect(handle.keyDown(key("1"))).toBe(true);
+    fightCommands.selectSpell(141, false);
     expect(handle.mode()).toEqual({ kind: "spell", spellId: 141 });
     expect(handle.highlights().get("move.reach")).toBeUndefined();
     expect(handle.highlights().get("spell.range")).toEqual([100, 101, 102]);
@@ -236,7 +245,7 @@ describe("WorldInput fight", () => {
 
     // Clic sobre un luchador en modo hechizo: apunta a su celda.
     cast.ok.add(300);
-    handle.keyDown(key("1"));
+    fightCommands.selectSpell(141, false);
     emit("actorClick", { actorId: FOE, cellId: 299 });
     expect(intents.at(-1)).toEqual({
       type: "castSpell",
@@ -247,10 +256,10 @@ describe("WorldInput fight", () => {
 
   it("WorldInput fight: escape returns to move", () => {
     const { handle, emit, highlights, intents } = setup(fightState({}));
-    handle.keyDown(key("1"));
+    fightCommands.selectSpell(141, false);
     expect(handle.mode().kind).toBe("spell");
     highlights.length = 0;
-    expect(handle.keyDown(key("Escape"))).toBe(true);
+    expect(handle.cancelMode()).toBe(true);
     expect(handle.mode()).toEqual({ kind: "move" });
     const cleared = highlights.flat().filter((h) => h.cells.length === 0);
     // Se borra el alcance (las celdas válidas estaban vacías) y vuelven las alcanzables.
@@ -258,9 +267,9 @@ describe("WorldInput fight", () => {
     expect(handle.highlights().get("move.reach")).toEqual([60, 61]);
     expect(handle.highlights().get("spell.range")).toBeUndefined();
     // Fuera de `spell`/`weapon`, `Esc` no es suyo (lo atienden las ventanas).
-    expect(handle.keyDown(key("Escape"))).toBe(false);
+    expect(handle.cancelMode()).toBe(false);
     // El clic derecho también cancela, sin abrir el menú ni enviar nada.
-    handle.keyDown(key("1"));
+    fightCommands.selectSpell(141, false);
     emit("cellClick", { cellId: 5, button: 2 });
     expect(handle.mode()).toEqual({ kind: "move" });
     // En `move`, el clic en una celda alcanzable mueve.
@@ -333,8 +342,55 @@ describe("WorldInput fight", () => {
     handle.keyDown({ ...key(" "), code: "Space" });
     expect(handle.keyUp({ key: " ", code: "Space" })).toBe(true);
     expect(intents).toEqual([{ type: "passTurn" }]);
-    expect(handle.keyDown(key("F1"))).toBe(true);
-    expect(intents).toHaveLength(2);
+  });
+
+  it("passTurn key sends pass in own turn", () => {
+    const { handle, intents } = setup(fightState({}));
+    const off = registerWorldShortcuts(handle);
+    const press = (init?: KeyboardEventInit) =>
+      getShortcutHandler("passTurn")?.handler(
+        new KeyboardEvent("keydown", init),
+      );
+    press({ code: "F1" });
+    expect(intents).toEqual([{ type: "passTurn" }]);
+    // El `Espacio` alternativo lo atiende `WorldInput` al soltarlo: el atajo lo deja pasar.
+    expect(press({ code: "Space" })).toBe(false);
+    expect(intents).toHaveLength(1);
+    off();
+    expect(getShortcutHandler("passTurn")).toBeUndefined();
+  });
+
+  it("passTurn key in placement toggles ready (GR1)", () => {
+    const { handle, intents } = setup(
+      fightState({ phase: "placement", turn: null }),
+    );
+    const off = registerWorldShortcuts(handle);
+    getShortcutHandler("passTurn")?.handler(new KeyboardEvent("keydown"));
+    expect(intents).toEqual([{ type: "fightReady", ready: true }]);
+    off();
+  });
+
+  it("weaponAttack key toggles weapon mode", () => {
+    const { handle } = setup(fightState({}));
+    const off = registerWorldShortcuts(handle);
+    getShortcutHandler("weaponAttack")?.handler(new KeyboardEvent("keydown"));
+    expect(handle.mode()).toEqual({ kind: "weapon" });
+    getShortcutHandler("weaponAttack")?.handler(new KeyboardEvent("keydown"));
+    expect(handle.mode()).toEqual({ kind: "move" });
+    off();
+  });
+
+  it("escape key leaves spell mode and lets other Esc pass", () => {
+    const { handle } = setup(fightState({}));
+    const off = registerWorldShortcuts(handle);
+    const esc = () =>
+      getShortcutHandler("escape")?.handler(new KeyboardEvent("keydown"));
+    expect(esc()).toBe(false);
+    fightCommands.selectSpell(141, false);
+    expect(handle.mode().kind).toBe("spell");
+    expect(esc()).toBe(true);
+    expect(handle.mode()).toEqual({ kind: "move" });
+    off();
   });
 
   it("showMoveRange setting paints or hides the move reach", () => {

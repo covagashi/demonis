@@ -401,4 +401,5 @@ export {
   type ShortcutHandler,
   type ShortcutOptions,
   useShortcut,
+  useShortcuts,
 } from "./shortcuts/useShortcut";

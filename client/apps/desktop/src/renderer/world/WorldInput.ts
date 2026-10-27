@@ -1,6 +1,6 @@
 /**
  * Enrutado de los clics del mundo a intenciones de la sesión (sprint 14, T5). Los eventos de
- * `WorldView` (`cellClick`, `objectClick`, `actorClick`) y la tecla `A` se convierten en
+ * `WorldView` (`cellClick`, `objectClick`, `actorClick`) y el atajo `showTriggers` se convierten en
  * `moveTo`, `useObject`, `attackGroup` y `showTriggers`; el renderer del mundo no sabe nada de
  * sesiones ni de paquetes.
  *
@@ -10,7 +10,7 @@
  *   menú como el resto (sprint 24; el teclado de código lo abre el `KCK` posterior).
  * - `actorClick` botón 0 sobre un grupo de monstruos ataca; el resto de actores no hace nada con el
  *   izquierdo. El botón derecho abre el menú contextual del actor (sprint 16, `openActorMenu`).
- * - Tecla `A`: celdas de salida y destello.
+ * - Atajo `showTriggers` (`A`, sprint 30): celdas de salida y destello.
  *
  * En pelea (sprint 18, T5; `docs/fight-ui.md` §2) los mismos eventos, más `cellHover`,
  * `actorHover` y `dragDrop`, siguen el modo de interacción (`placement`, `move`, `spell`,
@@ -121,8 +121,12 @@ type KeyLike = Pick<
   Partial<Pick<KeyboardEvent, "code">>;
 
 export interface WorldInputHandle {
-  /** Tecla pulsada con el mundo enfocado (`A` = salidas). Devuelve `true` si la atendió. */
+  /** Tecla pulsada con el mundo enfocado: solo el `Espacio` de pelea (paneo o «Pasar turno»). */
   keyDown(e: KeyLike): boolean;
+  /** `Esc` en pelea: sale del modo hechizo o arma. Devuelve `true` si había algo que cancelar. */
+  cancelMode(): boolean;
+  /** Atajo `showTriggers`: pide y destella las casillas de salida. */
+  showTriggers(): void;
   /** Tecla soltada (sprint 18: `Espacio` sin arrastrar = «Pasar turno»). */
   keyUp(
     e: Pick<KeyboardEvent, "key"> & Partial<Pick<KeyboardEvent, "code">>,
@@ -382,7 +386,15 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
   };
 
   const passTurn = (): void => {
-    if (inFight() === null) return;
+    const state = inFight();
+    if (state === null) return;
+    // En la colocación, «Pasar turno» es «Listo» (`GR1`), como el botón de la barra de colocación.
+    if (state.fight?.phase === "placement") {
+      const me = selectPlayedFighter(state);
+      if (me === null || state.fight.spectator) return;
+      report(deps.run({ type: "fightReady", ready: !me.ready }));
+      return;
+    }
     report(deps.run({ type: "passTurn" }));
   };
 
@@ -625,40 +637,28 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
 
   return {
     keyDown(e) {
+      // Solo queda el `Espacio` de pelea: sigue paneando (sprint 12) y «Pasar turno» va al soltarlo
+      // sin arrastrar. El resto de teclas son atajos configurables (`worldShortcuts.ts`).
       const state = inFight();
-      if (state !== null && state.fight?.phase === "active") {
-        if (isSpace(e)) {
-          // El `Espacio` sigue paneando (sprint 12): «Pasar turno» va al soltarlo sin arrastrar.
-          if (!spaceHeld) {
-            spaceHeld = true;
-            spaceDragged = false;
-          }
-          return false;
-        }
-        if (e.key === "Escape") {
-          if (mode.kind !== "spell" && mode.kind !== "weapon") return false;
-          setMode(MOVE);
-          return true;
-        }
-        if (e.key === "F1") {
-          passTurn();
-          return true;
-        }
-        const modified = e.ctrlKey || e.altKey || e.metaKey || e.shiftKey;
-        if (!modified && /^[0-9]$/.test(e.key)) {
-          const position = e.key === "0" ? 10 : Number(e.key);
-          const spellId = state.spells.shortcuts.get(position);
-          if (spellId !== undefined) selectSpell(spellId, false);
-          return true;
-        }
+      if (state === null || state.fight?.phase !== "active") return false;
+      if (!isSpace(e)) return false;
+      if (!spaceHeld) {
+        spaceHeld = true;
+        spaceDragged = false;
       }
-      if (e.key.toLowerCase() !== "a") return false;
-      if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return false;
+      return false;
+    },
+    cancelMode() {
+      if (inFight()?.fight?.phase !== "active") return false;
+      if (mode.kind !== "spell" && mode.kind !== "weapon") return false;
+      setMode(MOVE);
+      return true;
+    },
+    showTriggers() {
       const result = deps.run({ type: "showTriggers" });
       if (result.ok && result.cells !== undefined && result.cells.length > 0) {
         view.flashCells([...result.cells], "trigger");
       }
-      return true;
     },
     keyUp(e) {
       if (!isSpace(e) || !spaceHeld) return false;

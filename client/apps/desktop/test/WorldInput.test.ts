@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import {
   createInitialState,
   EMPTY_LANG,
@@ -5,10 +6,11 @@ import {
   type IntentResult,
   type SessionState,
 } from "@dc/game-core";
+import { getShortcutHandler } from "@dc/ui";
 import type { WorldEvent, WorldEventName } from "@dc/world";
 import { describe, expect, it, vi } from "vitest";
-
 import { attachWorldInput } from "../src/renderer/world/WorldInput";
+import { registerWorldShortcuts } from "../src/renderer/world/worldShortcuts";
 
 function event(over: Partial<WorldEvent>): WorldEvent {
   return {
@@ -166,24 +168,17 @@ describe("WorldInput", () => {
     expect(intents).toEqual([{ type: "moveTo", cell: 297 }]);
   });
 
-  it("WorldInput: key A asks for the trigger cells and flashes them", () => {
+  it("showTriggers key asks for the trigger cells and flashes them", () => {
     const { handle, flashCells, intents } = setup(() => ({
       ok: true,
       cells: [22, 193],
     }));
-    const key = {
-      ctrlKey: false,
-      altKey: false,
-      metaKey: false,
-      shiftKey: false,
-    };
-    expect(handle.keyDown({ key: "a", ...key })).toBe(true);
+    const off = registerWorldShortcuts(handle);
+    getShortcutHandler("showTriggers")?.handler(new KeyboardEvent("keydown"));
     expect(intents).toEqual([{ type: "showTriggers" }]);
     expect(flashCells).toHaveBeenCalledWith([22, 193], "trigger");
-    // Con modificador, o refusado, no hace nada.
-    expect(handle.keyDown({ key: "a", ...key, ctrlKey: true })).toBe(false);
-    expect(handle.keyDown({ key: "b", ...key })).toBe(false);
-    expect(intents).toHaveLength(1);
+    off();
+    expect(getShortcutHandler("showTriggers")).toBeUndefined();
   });
 
   it("WorldInput: dispose removes the subscriptions", () => {

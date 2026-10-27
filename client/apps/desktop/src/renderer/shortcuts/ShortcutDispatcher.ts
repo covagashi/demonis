@@ -48,6 +48,8 @@ export function attachShortcutDispatcher(
     const ev = e as KeyboardEvent;
     // La pestaña Atajos está grabando una combinación: la tecla es para la grabación.
     if (isShortcutRecording()) return;
+    // Una tecla que un campo o un panel ya atendió (y marcó con `preventDefault`) no se reparte.
+    if (ev.defaultPrevented) return;
     const base = opts.getContext();
     const ctx: DispatcherContext = {
       active: base.active,
@@ -60,13 +62,16 @@ export function attachShortcutDispatcher(
     if (entry.context !== undefined && entry.context !== "all") {
       if (!ctx.active.includes(entry.context)) return;
     }
-    ev.preventDefault();
     if (HOLD.has(id)) {
       // La repetición automática del teclado no vuelve a disparar.
-      if (ev.repeat || held.has(ev.code)) return;
+      if (ev.repeat || held.has(ev.code)) {
+        ev.preventDefault();
+        return;
+      }
       held.set(ev.code, { entry });
     }
-    entry.handler(ev);
+    // `false` = no atendida: la tecla sigue su curso (no se cancela la acción por defecto).
+    if (entry.handler(ev) !== false) ev.preventDefault();
   };
 
   const release = (code: string, ev: KeyboardEvent): void => {

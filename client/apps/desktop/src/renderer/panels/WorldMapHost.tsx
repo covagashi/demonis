@@ -10,7 +10,12 @@ import {
   type SessionState,
   selectWorldMapView,
 } from "@dc/game-core";
-import { useActiveSession, useActiveSessionDo, WorldMapWindow } from "@dc/ui";
+import {
+  useActiveSession,
+  useActiveSessionDo,
+  useShortcut,
+  WorldMapWindow,
+} from "@dc/ui";
 import { type ReactElement, useEffect, useMemo } from "react";
 
 import { setMapFlag } from "../hud/flagStore";
@@ -19,39 +24,16 @@ import { setWorldMapPin, useWorldMapPin } from "./worldMapPin";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
-function isEditable(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    target.isContentEditable
-  );
-}
-
-/** `M` abre y cierra el mapa del mundo (sin modificadores y fuera de los campos de texto). */
+/** Atajo `openWorldMap` (`M`): abre y cierra el mapa del mundo con el mundo en pantalla. */
 function useWorldMapShortcut(active: boolean): void {
-  useEffect(() => {
-    if (!active) return;
-    const onKey = (event: KeyboardEvent): void => {
-      if (
-        event.defaultPrevented ||
-        event.ctrlKey ||
-        event.altKey ||
-        event.metaKey ||
-        event.shiftKey ||
-        isEditable(event.target) ||
-        event.key.toLowerCase() !== "m"
-      ) {
-        return;
-      }
+  useShortcut(
+    "openWorldMap",
+    () => {
+      if (!active) return false;
       togglePanel("worldMap");
-      event.preventDefault();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [active]);
+    },
+    { context: "world" },
+  );
 }
 
 export function WorldMapHost({

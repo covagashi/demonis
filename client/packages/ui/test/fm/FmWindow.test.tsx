@@ -1,5 +1,6 @@
 import type { FmView, FmViewObject, FmViewRow, Intent } from "@dc/game-core";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -10,6 +11,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { memoryStore, WindowManager } from "../../src/components/Window";
 import { FmWindow, formatModif } from "../../src/panels/fm";
+import { pressShortcut } from "../shortcuts/press";
 
 const COMMON: FmViewObject["rarity"] = {
   raw: 100,
@@ -325,11 +327,15 @@ describe("FmWindow", () => {
     ]);
   });
 
-  it("FmWindow enter merges once and escape closes", () => {
+  it("FmWindow mergeRune key merges once and escape closes", () => {
     const { intents, onClose } = mount(ready());
     const root = document.querySelector("[data-fm-root]") as HTMLElement;
     expect(document.activeElement).toBe(root);
+    expect(root.dataset.shortcutContext).toBe("fm");
+    // Sin tecla por defecto: `Enter` ya no fusiona; lo hace el atajo `mergeRune`.
     fireEvent.keyDown(root, { key: "Enter" });
+    expect(intents()).toEqual([]);
+    act(() => void pressShortcut("mergeRune"));
     expect(intents()).toEqual([{ type: "fmAttempt" }]);
     fireEvent.keyDown(root, { key: "Escape" });
     expect(onClose).toHaveBeenCalledTimes(1);

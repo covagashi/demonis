@@ -6,14 +6,15 @@ import {
 } from "@dc/game-core";
 import {
   type CSSProperties,
-  type KeyboardEvent,
   type ReactElement,
+  type KeyboardEvent as ReactKeyboardEvent,
   useEffect,
   useRef,
   useState,
 } from "react";
 
 import { t } from "../../i18n";
+import { useShortcut } from "../../shortcuts/useShortcut";
 import { subscribeChatInput } from "./bus";
 import styles from "./ChatInput.module.css";
 import { CHAT_CHANNELS } from "./groups";
@@ -157,12 +158,13 @@ export function ChatInput({
   }, [blocked]);
   const seconds = Math.ceil(remaining / 1000);
 
-  const submit = (): void => {
+  /** Envía el texto; `channelDest` fuerza el canal (equipo o gremio) sin cambiar el selector. */
+  const submit = (channelDest?: string): void => {
     const raw = value;
     if (raw.trim() === "" || blocked) return;
     history.current = [raw, ...history.current].slice(0, HISTORY);
     cursor.current = -1;
-    const parsed = parseChatInput(raw, dest);
+    const parsed = parseChatInput(raw, channelDest ?? dest);
     if (parsed.kind === "error") {
       if (parsed.reason === "unknownCommand") {
         onLocalError(
@@ -206,24 +208,52 @@ export function ChatInput({
     }
   };
 
-  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      if (event.nativeEvent.isComposing) return;
+  const browseHistory = (step: 1 | -1): void => {
+    const before = cursor.current;
+    const after = Math.max(
+      -1,
+      Math.min(history.current.length - 1, before + step),
+    );
+    if (after === before) return;
+    if (before === -1) draft.current = value;
+    cursor.current = after;
+    setValue(after === -1 ? draft.current : (history.current[after] ?? ""));
+  };
+
+  // Atajos del campo (sprint 30, T6b): solo disparan con el foco en él (`data-shortcut-context`).
+  useShortcut(
+    "chatSend",
+    (e) => {
+      if (e.isComposing) return false;
       submit();
-    } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-      event.preventDefault();
-      const step = event.key === "ArrowUp" ? 1 : -1;
-      const before = cursor.current;
-      const after = Math.max(
-        -1,
-        Math.min(history.current.length - 1, before + step),
-      );
-      if (after === before) return;
-      if (before === -1) draft.current = value;
-      cursor.current = after;
-      setValue(after === -1 ? draft.current : (history.current[after] ?? ""));
-    } else if (event.key === "Escape") {
+    },
+    { context: "chatInput" },
+  );
+  useShortcut(
+    "chatTeam",
+    (e) => {
+      if (e.isComposing) return false;
+      submit("$");
+    },
+    { context: "chatInput" },
+  );
+  useShortcut(
+    "chatGuild",
+    (e) => {
+      if (e.isComposing) return false;
+      submit("%");
+    },
+    { context: "chatInput" },
+  );
+  useShortcut("chatHistoryUp", () => browseHistory(1), {
+    context: "chatInput",
+  });
+  useShortcut("chatHistoryDown", () => browseHistory(-1), {
+    context: "chatInput",
+  });
+
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>): void => {
+    if (event.key === "Escape") {
       // Con el menú de canales abierto, el `Esc` sube al contenedor, que lo cierra.
       if (menuOpen) return;
       inputRef.current?.blur();
@@ -233,7 +263,7 @@ export function ChatInput({
 
   // `Esc` con el menú de canales abierto, esté el foco en el botón, en un canal o en el campo: lo
   // cierra él solo (sin que una ventana abierta lo reciba antes).
-  const onBarKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+  const onBarKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>): void => {
     if (event.key !== "Escape" || !menuOpen) return;
     event.preventDefault();
     event.stopPropagation();
@@ -274,6 +304,7 @@ export function ChatInput({
                 : t("hud.chat.inputPlaceholder")
         }
         aria-label={t("hud.chat.input")}
+        data-shortcut-context="chatInput"
         onChange={(e) => {
           setValue(e.target.value);
           cursor.current = -1;

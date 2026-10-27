@@ -1,6 +1,6 @@
 /**
- * Ventana de montura de la sesión activa (sprint 24, T9). Se abre y se cierra con la tecla D (sin
- * modificadores y fuera de los campos de texto); el menú del banner no tiene botón de montura.
+ * Ventana de montura de la sesión activa (sprint 24, T9). Se abre y se cierra con el atajo `openMount`
+ * (`D`) y `mounting` (`Mayús+D`) monta o desmonta; el menú del banner no tiene botón de montura.
  * `@dc/ui` es presentacional: aquí se leen el selector y las intenciones.
  */
 
@@ -10,21 +10,16 @@ import {
   type SessionState,
   selectMountView,
 } from "@dc/game-core";
-import { MountPanel, t, useActiveSession, useActiveSessionDo } from "@dc/ui";
-import { type ReactElement, useEffect, useMemo, useState } from "react";
+import {
+  MountPanel,
+  t,
+  useActiveSession,
+  useActiveSessionDo,
+  useShortcut,
+} from "@dc/ui";
+import { type ReactElement, useMemo, useState } from "react";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
-
-function isEditable(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    target.isContentEditable
-  );
-}
 
 function refusedText(result: IntentResult): string | null {
   if (result.ok) return null;
@@ -49,27 +44,24 @@ export function MountHost({ lang }: { lang: LangData }): ReactElement | null {
   const [error, setError] = useState<string | null>(null);
   const inWorld = state?.phase === "world";
 
-  useEffect(() => {
-    if (!inWorld) return;
-    const onKey = (event: KeyboardEvent): void => {
-      if (
-        event.defaultPrevented ||
-        event.ctrlKey ||
-        event.altKey ||
-        event.metaKey ||
-        event.shiftKey ||
-        isEditable(event.target) ||
-        event.key.toLowerCase() !== "d"
-      ) {
-        return;
-      }
-      event.preventDefault();
+  // Atajos `openMount` (`D`, abre y cierra la ventana) y `mounting` (`Mayús+D`, montar o desmontar).
+  useShortcut(
+    "openMount",
+    () => {
+      if (!inWorld) return false;
       setError(null);
       setOpen((value) => !value);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [inWorld]);
+    },
+    { context: "world" },
+  );
+  useShortcut(
+    "mounting",
+    () => {
+      if (!inWorld) return false;
+      setError(refusedText(send({ type: "toggleRide" })));
+    },
+    { context: "world" },
+  );
 
   const view = useMemo(
     () => (state === null || !inWorld ? null : selectMountView(state, lang)),

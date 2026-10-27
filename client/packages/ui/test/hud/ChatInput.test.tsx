@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { chatInsertItem } from "../../src/hud/Chat/bus";
 import { ChatInput } from "../../src/hud/Chat/ChatInput";
 import { ItemLink } from "../../src/hud/Chat/ItemLink";
+import { pressShortcut } from "../shortcuts/press";
 
 function setup(onSay = vi.fn(() => ({ ok: true as const }))) {
   const onLocalError = vi.fn();
@@ -19,7 +20,7 @@ function setup(onSay = vi.fn(() => ({ ok: true as const }))) {
   const input = screen.getByLabelText("Mensaje") as HTMLInputElement;
   const type = (value: string) =>
     fireEvent.change(input, { target: { value } });
-  const enter = () => fireEvent.keyDown(input, { key: "Enter" });
+  const enter = () => act(() => void pressShortcut("chatSend"));
   return { input, type, enter, onSay, onLocalError };
 }
 
@@ -47,13 +48,13 @@ describe("ChatInput", () => {
     enter();
     type("dos");
     enter();
-    fireEvent.keyDown(input, { key: "ArrowUp" });
+    act(() => void pressShortcut("chatHistoryUp"));
     expect(input.value).toBe("dos");
-    fireEvent.keyDown(input, { key: "ArrowUp" });
+    act(() => void pressShortcut("chatHistoryUp"));
     expect(input.value).toBe("uno");
-    fireEvent.keyDown(input, { key: "ArrowDown" });
+    act(() => void pressShortcut("chatHistoryDown"));
     expect(input.value).toBe("dos");
-    fireEvent.keyDown(input, { key: "ArrowDown" });
+    act(() => void pressShortcut("chatHistoryDown"));
     expect(input.value).toBe("");
   });
 
@@ -97,16 +98,16 @@ describe("ChatInput", () => {
   it("ChatInput: arrows keep the typed text when history does not move", () => {
     const { type, enter, input } = setup();
     type("borrador");
-    fireEvent.keyDown(input, { key: "ArrowUp" });
+    act(() => void pressShortcut("chatHistoryUp"));
     expect(input.value).toBe("borrador");
-    fireEvent.keyDown(input, { key: "ArrowDown" });
+    act(() => void pressShortcut("chatHistoryDown"));
     expect(input.value).toBe("borrador");
     type("uno");
     enter();
     type("medio escrito");
-    fireEvent.keyDown(input, { key: "ArrowUp" });
+    act(() => void pressShortcut("chatHistoryUp"));
     expect(input.value).toBe("uno");
-    fireEvent.keyDown(input, { key: "ArrowDown" });
+    act(() => void pressShortcut("chatHistoryDown"));
     expect(input.value).toBe("medio escrito");
   });
 
@@ -139,7 +140,7 @@ describe("ChatInput", () => {
   it("ChatInput: enter during IME composition does not send", () => {
     const { type, input, onSay } = setup();
     type("hola");
-    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    act(() => void pressShortcut("chatSend", { isComposing: true }));
     expect(onSay).not.toHaveBeenCalled();
   });
 
@@ -160,5 +161,20 @@ describe("ChatInput", () => {
     expect(screen.queryByRole("menu")).toBeNull();
     expect(outer).not.toHaveBeenCalled();
     document.removeEventListener("keydown", outer);
+  });
+
+  it("chatTeam and chatGuild keys send to the party and guild channels", () => {
+    const { type, onSay } = setup();
+    type("a los dos");
+    act(() => void pressShortcut("chatTeam"));
+    expect(onSay).toHaveBeenLastCalledWith({ channel: "$", text: "a los dos" });
+    type("al gremio");
+    act(() => void pressShortcut("chatGuild"));
+    expect(onSay).toHaveBeenLastCalledWith({ channel: "%", text: "al gremio" });
+  });
+
+  it("chat shortcuts only exist while the field is mounted", () => {
+    const { input } = setup();
+    expect(input.dataset.shortcutContext).toBe("chatInput");
   });
 });
