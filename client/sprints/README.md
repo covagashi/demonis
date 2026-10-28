@@ -57,6 +57,7 @@ A partir del sprint 12 se sigue en serie, en orden numérico.
 | 30 | Audio, ajustes, atajos de teclado e i18n | SONNET | Indirecto |
 | 31 | Empaquetado para Windows, macOS y Linux, distribución de assets y actualización | SONNET | No |
 | 32 | Paridad final y retirada del cliente Flash | OPUS (revisión) + SONNET | Cierre |
+| 33 | Comparación funcional con las capturas del Flash (referencia, no 1:1) | SONNET + OPUS (revisión) | No |
 
 Primer corte de producto: **fin del sprint 18** (login, mapa, movimiento y pelea en la app).
 Corte del objetivo: **fin del sprint 20** (equipo de héroes jugando en una sola ventana).
