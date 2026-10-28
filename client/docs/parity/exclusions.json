@@ -3,432 +3,834 @@
     "prefix": "k",
     "dir": "out",
     "reason": "Kolizeum del cliente 1.43.7: el servidor lo trata como no-op (GameClient.java:300-322); P §6.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "z",
     "dir": "out",
     "reason": "Almanax y encuestas del cliente 1.43.7: el servidor lo trata como no-op (GameClient.java:300-322); P §6.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "I",
     "dir": "out",
     "reason": "Ventana `Ir` del cliente 1.43.7: el servidor no hace nada (`case 'I': break`, GameClient.java:304-305); P §6.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "BK",
     "dir": "out",
     "reason": "Sanción por palabra del cliente 1.43.7: el servidor solo responde BN (GameClient.java:2186-2188); P §6.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "BR",
     "dir": "out",
     "reason": "Reporte de mensaje del cliente 1.43.7: el servidor lo ignora (GameClient.java:2192); P §6.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Ai",
     "dir": "out",
     "reason": "Identidad del cliente 1.43.7: método vacío en el servidor (GameClient.java:2088); P §6.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "HT",
     "dir": "out",
     "reason": "Paquete del cliente 1.43.7 sin manejador en el servidor: el `case 'H'` solo atiende `HS` (GameClient.java:306-312); P §6. El catálogo no tiene fila `HT`.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CA",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CB",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CB",
     "dir": "out",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CD",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CF",
     "dir": "out",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CI",
     "dir": "out",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CIJ",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CIV",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CP",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CS",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CW",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "CW",
     "dir": "out",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Cb",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Cb",
     "dir": "out",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Cp",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "aM",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "am",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Wp",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Wp",
     "dir": "out",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Ww",
     "dir": "in",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Ww",
     "dir": "out",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "GA512",
     "dir": "out",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "GA912",
     "dir": "out",
     "reason": "Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "w",
     "dir": "in",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "wC",
     "dir": "out",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "wG",
     "dir": "out",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "wL",
     "dir": "out",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "wa",
     "dir": "out",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "wc",
     "dir": "out",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "wg",
     "dir": "out",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "wl",
     "dir": "out",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "wmm",
     "dir": "out",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "wn",
     "dir": "out",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "bOC",
     "dir": "in",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "bV",
     "dir": "in",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "bn",
     "dir": "in",
     "reason": "Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send(\"w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XC",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XE",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XM",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XN",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XS",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XT",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XV",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Xc",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Xe",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Xs",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Xt",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Xv",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Xw",
     "dir": "out",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XE",
     "dir": "in",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XF",
     "dir": "in",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "XR",
     "dir": "in",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Xr",
     "dir": "in",
     "reason": "El loader 1.43.7 no envía ningún `X*` (búsqueda de `send(\"X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "ZC",
     "dir": "in",
     "reason": "`GAME_SEND_ZC_PACKET` (SocketManager.java:2140) no tiene llamadas en el Java: el servidor no lo manda.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "ÑJ",
     "dir": "in",
     "reason": "Solo responde a un comando de MJ (`ENVIAR_NJ_STATS_DEFECTO_MOB`, CommandAdmin.java:4649 y 4668); herramienta de administración sin pantalla en el Flash.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Ab",
     "dir": "in",
     "reason": "Solo lo manda `ENVIAR_Ak_KAMAS_PDV_EXP_PJ`, cuya única llamada está comentada (Player.java:3593).",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Ak",
     "dir": "in",
     "reason": "Solo lo manda `ENVIAR_Ak_KAMAS_PDV_EXP_PJ`, cuya única llamada está comentada (Player.java:3593).",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Ak",
     "dir": "out",
     "reason": "Llaves de cuenta del 1.43.7: el servidor no lo atiende (`case 'k'` con el cuerpo comentado en `parseAccountPacket`, GameClient.java:1798).",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Aps",
     "dir": "out",
     "reason": "El loader no lo envía: solo `Apc` y `Apk` desde la ficha (`StatsJob.as:727`).",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "AEc",
     "dir": "out",
     "reason": "Respuesta de la ventana de edición de personaje, que solo se abre con `AE*` S→C; el Java no manda `AE*` en ningún sitio, así que no hay de dónde enviarlo.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "AEi",
     "dir": "out",
     "reason": "Respuesta de la ventana de mimibiote, que solo se abre con `AEi` S→C (`DataProcessor.as:181`); el Java no manda `AE*` en ningún sitio.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Om",
     "dir": "out",
     "reason": "El loader 1.43.7 no lo envía (búsqueda de `send(\"Om` en el AS2).",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "Ou",
     "dir": "out",
     "reason": "El loader 1.43.7 no lo envía (búsqueda de `send(\"Ou` en el AS2).",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "OS",
     "dir": "out",
     "reason": "El loader 1.43.7 no lo envía (búsqueda de `send(\"OS` en el AS2).",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "GA034",
     "dir": "out",
     "reason": "El loader no manda la acción 34: `sendActions` del AS2 solo usa 500, 507, 512, 618, 619, 900 a 903, 906, 909, 910, 912, 920 y 976.",
-    "signedBy": null
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "AC",
+    "dir": "in",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Apc",
+    "dir": "out",
+    "reason": "Diferido (P2, H47): reinicio de características; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Apk",
+    "dir": "out",
+    "reason": "Diferido (P2, H47): reinicio de características; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "BS",
+    "dir": "out",
+    "reason": "Diferido (P2, H34): caritas; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "BW",
+    "dir": "out",
+    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "BWK",
+    "dir": "in",
+    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "BYA",
+    "dir": "out",
+    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "BYI",
+    "dir": "out",
+    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "BaM",
+    "dir": "out",
+    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "TC",
+    "dir": "in",
+    "reason": "Diferido (P1, H17): minijuego del PNJ de pago; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "TV",
+    "dir": "out",
+    "reason": "Diferido (P1, H17): minijuego del PNJ de pago; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "eD",
+    "dir": "out",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "eU",
+    "dir": "out",
+    "reason": "Diferido (P1, H24): gestos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "eUE",
+    "dir": "in",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "AG",
+    "dir": "out",
+    "reason": "Diferido (P1, H12): regalos de cuenta; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "AR",
+    "dir": "out",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "cS",
+    "dir": "in",
+    "reason": "Diferido (P2, H34): caritas; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "EP",
+    "dir": "out",
+    "reason": "Diferido (P1, H21): mercantes; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "EQ",
+    "dir": "out",
+    "reason": "Diferido (P1, H21): mercantes; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Ew",
+    "dir": "in",
+    "reason": "Diferido (P2, H40): árbol de monturas y cercado; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "GP",
+    "dir": "out",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Gd",
+    "dir": "out",
+    "reason": "Diferido (P2, H43): retos y casilla marcada; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Gf",
+    "dir": "out",
+    "reason": "Diferido (P2, H43): retos y casilla marcada; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Go",
+    "dir": "in",
+    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "fD",
+    "dir": "in",
+    "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "fD",
+    "dir": "out",
+    "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "fH",
+    "dir": "out",
+    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "fL",
+    "dir": "in",
+    "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "fL",
+    "dir": "out",
+    "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "fN",
+    "dir": "out",
+    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "fP",
+    "dir": "out",
+    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "fS",
+    "dir": "out",
+    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "FJ",
+    "dir": "out",
+    "reason": "Diferido (P2, H50): ir junto a la pareja; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "gA",
+    "dir": "in",
+    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "gF",
+    "dir": "out",
+    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "gT",
+    "dir": "out",
+    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "gU",
+    "dir": "in",
+    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "gf",
+    "dir": "out",
+    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "gh",
+    "dir": "out",
+    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "HS",
+    "dir": "in",
+    "reason": "Diferido (P1, H15): menú de juego y cambio de personaje; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "HS",
+    "dir": "out",
+    "reason": "Diferido (P1, H15): menú de juego y cambio de personaje; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "hG",
+    "dir": "out",
+    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "dCK",
+    "dir": "in",
+    "reason": "Diferido (P1, H16): carteles, libros y pistas; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "dV",
+    "dir": "out",
+    "reason": "Diferido (P1, H16): carteles, libros y pistas; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "OCK",
+    "dir": "in",
+    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Of",
+    "dir": "out",
+    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Ol",
+    "dir": "out",
+    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "OrM",
+    "dir": "in",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Os",
+    "dir": "out",
+    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Ox",
+    "dir": "out",
+    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "EJ",
+    "dir": "in",
+    "reason": "Diferido (P2, H39): libro de artesanos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "EJ",
+    "dir": "out",
+    "reason": "Diferido (P2, H39): libro de artesanos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "EW",
+    "dir": "out",
+    "reason": "Diferido (P2, H39): libro de artesanos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Ej",
+    "dir": "in",
+    "reason": "Diferido (P2, H39): libro de artesanos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "GA507",
+    "dir": "out",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "GA618",
+    "dir": "out",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "GA619",
+    "dir": "out",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "GA903",
+    "dir": "out",
+    "reason": "Diferido (P1, H19): unirse a una pelea ajena; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "GA906",
+    "dir": "out",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "GA909",
+    "dir": "out",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "GDE",
+    "dir": "in",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "GF",
+    "dir": "out",
+    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Eq",
+    "dir": "in",
+    "reason": "Diferido (P1, H21): mercantes; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Eq",
+    "dir": "out",
+    "reason": "Diferido (P1, H21): mercantes; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "Ro",
+    "dir": "out",
+    "reason": "Diferido (P2, H40): árbol de monturas y cercado; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "SF",
+    "dir": "in",
+    "reason": "Diferido (P1, H04): olvidar hechizo en el Dopeul; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+  },
+  {
+    "prefix": "SF",
+    "dir": "out",
+    "reason": "Diferido (P1, H04): olvidar hechizo en el Dopeul; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   }
 ]

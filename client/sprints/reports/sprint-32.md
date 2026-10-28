@@ -1,11 +1,11 @@
-PARCIAL
+HECHO
 
 # Sprint 32: paridad final y retirada del cliente Flash
 
-Estado: **PARCIAL** (28-oct-2026). Hechas T1 a T6 y T8, T7 con la propuesta escrita y sin firma, y la revisión final
-(`s32_final`, Opus 5.5) con una sola ronda. Lo único que impide `HECHO` es la firma del usuario en T7 (exclusiones,
-diferidos, exención del cambio de mapa, criterios, fechas y pasos E1 a E10 de `docs/flash-retirement.md`, sección «Para
-firmar»); sin ella no hay etiqueta `v1.0.0`. El usuario estaba ausente: las preguntas abiertas se decidieron por heurística y
+Estado: **HECHO** (28-oct-2026), etiqueta `v1.0.0`. Hechas T1 a T8 y la revisión final (`s32_final`, Opus 5.5) con
+una sola ronda. La firma de T7 la delegó el usuario («toma la decisión heurísticamente»): se firmaron las
+recomendaciones de T7, ajustadas a que el servidor no tiene jugadores (sin convivencia, C7 no aplica; ver «Firmas» en
+`docs/flash-retirement.md`). El usuario estaba ausente: las preguntas abiertas se decidieron por heurística y
 van marcadas como «decisión». Capturas revisadas por el ejecutor y el orquestador, aprobadas por delegación del usuario
 (24-oct-2026). Sin CI de GitHub (`[skip ci]`); verificado en local en Linux.
 
@@ -21,7 +21,7 @@ van marcadas como «decisión». Capturas revisadas por el ejecutor y el orquest
 | T4.3 huecos P0 `OC\|` y `Gf` | `s32_t4.3` (Sonnet 5.5) | `c3df5fff` (`5551b30e`) | HECHO |
 | T5 importador del Héroes Flash | `s32_t5` (Sonnet 5.5) | `5c841312` (`bd43caf2`) | HECHO (falta probarlo con la carpeta real, C7) |
 | T6 banco de rendimiento y resistencia | `s32_t6` (Sonnet 5.5) | `c149b799` (`49096fbb`) | HECHO (resistencia en verde tras T4.3) |
-| T7 plan de retirada del Flash | orquestador (Opus 5.5) | `07fde9e8` (en `main`) | PARCIAL: sin firma |
+| T7 plan de retirada del Flash | orquestador (Opus 5.5) | `07fde9e8` y `sprint-32: paridad final` (en `main`) | HECHO (firma delegada) |
 | T8 traducción del lang al español | `s32_t8` (Sonnet 5.5) y lotes `tra` a `trd` (Haiku 5.5) | `462bdd10` (`fd36a81b`), lotes `25e07ebb`, `6dad18ff`, `17e1ff03`, `d81d3246`; unión `d247df5b` | HECHO (7198/7198 claves) |
 | Revisión final, ronda 1 | `s32_final` (Opus 5.5) | `ec3daa97` (en `main`) | HECHO, sin ronda 2 |
 
@@ -29,9 +29,9 @@ Detalle en `sprint-32-t1.md` a `sprint-32-t8-trd.md` y `sprint-32-final.md`.
 
 ## Qué hay
 
-- `pnpm parity` y `docs/parity/protocol.md`: 428 filas (257 `ok`, 33 `sinGolden`, 67 `falta`, 71 `excluido`, 0
-  `desconocido`). Los 67 `falta` son P1 y P2, están en `docs/backlog.md` y se proponen como diferidos en el grupo B de «Para
-  firmar»; las 72 exclusiones de `exclusions.json` esperan la firma (grupos A1 a A5).
+- `pnpm parity` y `docs/parity/protocol.md`: 428 filas (257 `ok`, 33 `sinGolden`, 0 `falta`, 138 `excluido`, 0
+  `desconocido`), código 0. `exclusions.json` tiene 139 entradas firmadas: las 72 exclusiones (grupos A1 a A5) y los 67
+  huecos P1 y P2 diferidos (grupo B), que siguen en `docs/backlog.md`.
 - Inventario de pantallas del Flash (`docs/parity/panels.md`) y revisión por pantalla (`docs/parity/review.md`) sin P0
   abiertos: los 11 P0 se implementaron en T4.1 a T4.3 con parser, reducer, test y golden real.
 - Importador del Héroes Flash en Ajustes: vista previa, «Reemplazar» o «Combinar» con confirmación, solo ficheros regulares
@@ -63,18 +63,15 @@ $ xvfb-run -a pnpm exec playwright test --project=ui
   6 skipped (SSIM contra el Flash, sin capturas del Flash)
   142 passed (18,7 min)
 $ pnpm test:golden                               1 failed | 10 passed (solo path-parity, falta captura del Flash)
-$ pnpm parity                                    428 filas; 257 ok, 33 sinGolden, 67 falta, 71 excluido; código 1
+$ pnpm parity                                    428 filas; 257 ok, 33 sinGolden, 0 falta, 138 excluido; código 0
 $ pnpm pipeline lang-translate check --strict    7198/7198 (100,0 %); 0 fallos de glosario
 $ scan-package --all                             OK 290 ficheros, 303827155 bytes
 ```
 
-`pnpm parity` termina en 1 hasta que se firmen las exclusiones y los diferidos de T7.
 
 ## Pendiente
 
-- T7: firma del usuario (sección «Para firmar» de `docs/flash-retirement.md`). Con ella el sprint pasa a `HECHO` y se etiqueta
-  `v1.0.0`.
-- C7: importar la carpeta real del Héroes Flash del usuario.
+- Fase 3 de la retirada (solo el cliente nuevo en la descarga pública): cuando C4 y C6 se repitan en Windows.
 - `path-parity golden`: captura del oráculo con el cliente Flash (`fixtures/golden/move`).
 - Windows y macOS (sprint 31, T9) y la medida de rendimiento en el PC de referencia (pregunta 7).
 - Opcionales de la revisión final en `docs/backlog.md`.

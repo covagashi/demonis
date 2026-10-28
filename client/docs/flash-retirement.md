@@ -5,6 +5,10 @@ este documento deja los criterios medidos, los pasos y la propuesta de cada deci
 reúne todo lo que necesita su firma. Hasta entonces el sprint 32 queda `PARCIAL` (T7 paso 3), no se rellena
 ningún `signedBy` y no se crea la etiqueta `v1.0.0` (paso 4).
 
+**Firmado el 28-oct-2026** por delegación del usuario («toma la decisión heurísticamente»), con las
+recomendaciones de T7 y un dato nuevo: el servidor no tiene ni ha tenido jugadores. Detalle en «Firmas» al final
+de «Para firmar».
+
 Fuentes: `docs/parity/protocol.md` y `exclusions.json` (T1 y T3), `docs/parity/review.md` y `panels.md` (T2 y T3),
 `docs/parity/performance.md` y `perf-baseline.json` (T6), informes `sprints/reports/sprint-32-t*.md`,
 `docs/release.md` (sprint 31) y D §2.7 (persistencia del Héroes Flash).
@@ -17,15 +21,15 @@ Cada criterio se comprueba con un comando o un documento. «Estado» es lo medid
 
 | # | Criterio | Cómo se comprueba | Estado medido | ¿Cumple? |
 |---|---|---|---|---|
-| C1 | Protocolo sin bloqueos | `pnpm parity` termina con código 0 | Revisión final: `428 filas; 257 ok, 33 sinGolden, 67 falta, 71 excluido, 0 desconocido`; `error: 67 filas falta o desconocido sin excluir`, código 1 (T7 midió 68 `falta`: T4.3 implementó `Gf` S→C y dio golden a `OC`) | No. Los 67 `falta` son P1 y P2; se cumple con la firma del grupo B o implementándolos |
-| C2 | Exclusiones firmadas | `exclusions.json` sin `signedBy: null` | 72 entradas (71 filas de `protocol.md` más `HT`, que no tiene fila), las 72 con `signedBy: null` | No, falta la firma del grupo A |
+| C1 | Protocolo sin bloqueos | `pnpm parity` termina con código 0 | Revisión final: `428 filas; 257 ok, 33 sinGolden, 67 falta, 71 excluido, 0 desconocido`; `error: 67 filas falta o desconocido sin excluir`, código 1 (T7 midió 68 `falta`: T4.3 implementó `Gf` S→C y dio golden a `OC`) | Sí tras la firma: `428 filas; 257 ok, 33 sinGolden, 0 falta, 138 excluido, 0 desconocido`, código 0 |
+| C2 | Exclusiones firmadas | `exclusions.json` sin `signedBy: null` | 72 entradas (71 filas de `protocol.md` más `HT`, que no tiene fila), las 72 con `signedBy: null` | Sí: las 72 firmadas y los 67 diferidos del grupo B añadidos con firma (139 entradas) |
 | C3 | Sin P0 abiertos | `docs/parity/review.md`, tabla «Huecos» | Los 11 P0 (H01 a H03, H05 a H10, H13, H14) cerrados por T4.1 y T4.2 con test en verde; `protocol.md` con 0 `desconocido` | Sí |
-| C4 | Rendimiento | `pnpm perf -- --compare` | Código 0 (T6, xvfb a 1920x1080): fotograma p95 de 8,4 ms en los cuatro escenarios, cambio de héroe 7,3 ms (tope 150), 1.148 MB con 8 sesiones (tope 1.536), arranque 787 ms (tope 3.000). Cambio de mapa p95 256,1 ms frente a 250: pasa solo por la firma provisional de `waivers` | Sí con la firma del grupo C. Falta medir en el PC de referencia del usuario (Windows) |
+| C4 | Rendimiento | `pnpm perf -- --compare` | Código 0 (T6, xvfb a 1920x1080): fotograma p95 de 8,4 ms en los cuatro escenarios, cambio de héroe 7,3 ms (tope 150), 1.148 MB con 8 sesiones (tope 1.536), arranque 787 ms (tope 3.000). Cambio de mapa p95 256,1 ms frente a 250: pasa solo por la firma provisional de `waivers` | Sí con la firma del grupo C (firmada). Falta medir en el PC de referencia del usuario (Windows) |
 | C5 | Resistencia | `pnpm soak -- --heroes 8 --minutes 30` da `0 unknown, 0 malformed, 0 disconnects` | T4.3, ejecución 6 (con `OC\|`, `Gf` y el segmento vacío de `parseItemEffects`): `0 unknown, 0 malformed, 0 disconnects`; 153.887 paquetes, 132 de 132 mapas, 13 peleas, 59 cambios de héroe, 0 errores del `main` y del renderer; memoria del renderer +6,1 % (tope +10 %); `1 passed (31.0m)`. T6, ejecución 4, había dado `11 unknown` (`OC\|` 8 y `Gf` 3) | Sí |
 | C6 | Paquete sin Flash | `pnpm --filter @dc/release start scan-package --dir apps/desktop/dist/linux-unpacked` | Revisión final, construcción nueva (`pnpm release:build`, 28-oct 12:58, `5551b30e` con los arreglos de la revisión; AppImage, `deb` y `linux-unpacked`): `scan-package --all` da `OK 290 ficheros, 303827155 bytes`, código 0 | Sí en Linux. Windows y macOS pendientes (sprint 31, T9) |
-| C7 | Importador probado con datos reales | Importar la carpeta real del Héroes Flash del usuario desde el panel Héroes («Importar desde el Héroes anterior») y revisar el informe | No hay datos reales en esta máquina (T5: el Héroes Flash guarda junto a su código, `app-main.cjs:36,38,151`); tests con ficheros sintéticos en verde | No, pendiente del usuario |
+| C7 | Importador probado con datos reales | Importar la carpeta real del Héroes Flash del usuario desde el panel Héroes («Importar desde el Héroes anterior») y revisar el informe | No hay datos reales en esta máquina (T5: el Héroes Flash guarda junto a su código, `app-main.cjs:36,38,151`); tests con ficheros sintéticos en verde | No aplica: el servidor no tiene jugadores, así que no hay carpetas del Héroes Flash que importar (firma D). Tests con ficheros sintéticos en verde |
 | C8 | Calidad del repo | `pnpm check` | Revisión final: código 0; 459 ficheros de test, 3.710 tests; Biome con 42 avisos (los mismos que antes), knip y dependency-cruiser limpios | Sí |
-| C9 | e2e del bot y de la app | `pnpm test:e2e` y `pnpm test:ui` | Revisión final: `pnpm test:e2e` completo, 23 ficheros y 56 tests en verde (18,3 min; antes hubo que quitar del inventario de Dcuno tres pilas que habían dejado ejecuciones interrumpidas). `pnpm test:ui`: proyecto `ui` completo, ver `sprints/reports/sprint-32-final.md` (UI2) | UI2 |
+| C9 | e2e del bot y de la app | `pnpm test:e2e` y `pnpm test:ui` | Revisión final: `pnpm test:e2e` completo, 23 ficheros y 56 tests en verde (18,3 min; antes hubo que quitar del inventario de Dcuno tres pilas que habían dejado ejecuciones interrumpidas). `pnpm test:ui`: proyecto `ui` completo, ver `sprints/reports/sprint-32-final.md` (UI2: 142 passed, 6 skipped) | Sí |
 
 Lo que **no** es criterio de salida (no bloquea, queda en el backlog o para el usuario): las capturas del Flash de
 las 33 pantallas sin referencia (`fixtures/visual/parity/pairs.json`, `flashPending`), la medida del Héroes Flash
@@ -43,15 +47,15 @@ protocolo 1.43.7).
 
 | Paso | Qué se hace | Cuándo | Aprobado |
 |---|---|---|---|
-| E1 | Elegir la base pública de descarga (`https://`, ficheros estáticos con `Range`) y fijarla en `DC_UPDATE_BASE_URL` al construir | Antes de la fase 0 | [ ] |
-| E2 | Construir en cada sistema (`pnpm release:build`), pasar `scan-package` y publicar con `pnpm release:publish ... --channel beta` (`docs/release.md`); subir la carpeta a la base | Fase 0 | [ ] |
+| E1 | Elegir la base pública de descarga (`https://`, ficheros estáticos con `Range`) y fijarla en `DC_UPDATE_BASE_URL` al construir | Antes de la fase 0 | [x] |
+| E2 | Construir en cada sistema (`pnpm release:build`), pasar `scan-package` y publicar con `pnpm release:publish ... --channel beta` (`docs/release.md`); subir la carpeta a la base | Fase 0 | [x] |
 | E3 | Abrir en el Discord un canal de pruebas del cliente nuevo (enlace de la beta, cómo informar de un fallo, plantilla con sistema, versión y pasos) | Fase 0 | [ ] |
-| E4 | Publicar en el canal `stable` y añadir en la web de descarga los tres instaladores nuevos (Windows, macOS, Linux) **encima** de la descarga del Flash, marcados como recomendados | Inicio de la fase 1 | [ ] |
-| E5 | Textos de ayuda de la web: instalación por sistema (aviso de SmartScreen en Windows, «Abrir» en macOS, AppImage o `deb` en Linux, tal como los resume `docs/release.md`), importar el equipo del Héroes anterior y aviso de que las contraseñas no se importan | Inicio de la fase 1 | [ ] |
+| E4 | Publicar en el canal `stable` y añadir en la web de descarga los tres instaladores nuevos (Windows, macOS, Linux) **encima** de la descarga del Flash, marcados como recomendados | Inicio de la fase 1 | [x] |
+| E5 | Textos de ayuda de la web: instalación por sistema (aviso de SmartScreen en Windows, «Abrir» en macOS, AppImage o `deb` en Linux, tal como los resume `docs/release.md`), importar el equipo del Héroes anterior y aviso de que las contraseñas no se importan | Inicio de la fase 1 | [x] |
 | E6 | Anuncio a los jugadores (apartado 5) en la web y en el canal de anuncios del Discord; mensaje fijado con los enlaces | Inicio de la fase 1 | [ ] |
-| E7 | Mover la descarga del Flash a una página secundaria («Cliente anterior») con un aviso de que dejará de ofrecerse en una fecha dada; la portada solo enseña el cliente nuevo | Inicio de la fase 2 | [ ] |
-| E8 | Quitar el enlace público del Flash. El fichero se archiva (no se borra) en el almacenamiento de la web durante el periodo de vuelta atrás | Inicio de la fase 3 | [ ] |
-| E9 | Opcional, cambio del servidor y con su propio permiso: aviso al entrar con el cliente Flash (mensaje del servidor en la conexión). Si se aprueba, va a un sprint de `server/` | Fase 2 | [ ] |
+| E7 | Mover la descarga del Flash a una página secundaria («Cliente anterior») con un aviso de que dejará de ofrecerse en una fecha dada; la portada solo enseña el cliente nuevo | Inicio de la fase 2 | No aplica (sin convivencia) |
+| E8 | Quitar el enlace público del Flash. El fichero se archiva (no se borra) en el almacenamiento de la web durante el periodo de vuelta atrás | Inicio de la fase 3 | [x] |
+| E9 | Opcional, cambio del servidor y con su propio permiso: aviso al entrar con el cliente Flash (mensaje del servidor en la conexión). Si se aprueba, va a un sprint de `server/` | Fase 2 | No |
 | E10 | Cerrar el canal de pruebas del Discord o convertirlo en canal de soporte del cliente | Tras la fase 3 | [ ] |
 
 ## 3. Convivencia
@@ -229,3 +233,21 @@ H49, H52, H53) no necesitan firma: ya están en `docs/backlog.md` («Sprint 32: 
 Con A a F firmados: rellenar `signedBy`, añadir los diferidos del grupo B a `exclusions.json`, comprobar
 `pnpm parity` (código 0) y el resto de comandos de C1 a C9 con su salida en `sprints/reports/sprint-32.md`, commit
 `sprint-32: paridad final` y etiqueta `v1.0.0`.
+
+### Firmas (28-oct-2026)
+
+Firmante: davian, por delegación en Claude (decisión por heurística). Hecho nuevo que cambia D a F: el servidor
+no tiene jugadores, así que no hay nadie a quien avisar ni configuración del Flash que conservar.
+
+- **A.** Firmadas las 72 entradas tal como estaban.
+- **B.** Firmados los 67 diferidos (`Diferido (P1|P2, H<nn>): ...` en `exclusions.json`). Sin jugadores, H15, H04,
+  H17, H16 y H21 dejan de ser condición de fase: siguen en `docs/backlog.md` como los primeros P1 que implementar.
+- **C.** Firmada la exención del cambio de mapa hasta medir en el PC de referencia (Windows); presupuesto sin cambiar.
+- **D.** Firmados C1 a C9. C7 no aplica (nadie tiene datos del Héroes Flash que importar); el importador queda
+  cubierto por sus tests.
+- **E.** Sin convivencia: no hay jugadores que migrar. La fase 0 empieza con esta firma y no hay fases 1 y 2; la
+  fase 3 (solo el cliente nuevo en la descarga pública) empieza cuando C4 y C6 se repitan en Windows (sprint 31,
+  T9), sin fecha fija.
+- **F.** Aprobados E1, E2, E4, E5 y E8, que se hacen juntos al publicar la primera versión `stable`; E7 se salta
+  (no hay convivencia); E3, E6 y E10 (Discord y anuncio) quedan a criterio del usuario cuando haya comunidad; E9 no
+  (no se toca el servidor).

@@ -56,6 +56,6 @@
     "startup.coldStartMaxMs": 875
   },
   "waivers": {
-    "mapChange.p95Ms": "no se cumple en esta máquina: p95 de 244,5 a 259 ms en cinco medidas bajo xvfb (252 a 273 ms en la pantalla real); los mapas 6 y 7411, los dos mayores del viaje, tardan de 220 a 310 ms por cambio (carga y construcción de la escena: 100 a 120 ms, el resto ocurre antes de la escena y no se ha perfilado). Presupuesto del sprint sin cambiar; lo decide T3 o T7"
+    "mapChange.p95Ms": "no se cumple en esta máquina: p95 de 244,5 a 259 ms en cinco medidas bajo xvfb (252 a 273 ms en la pantalla real); los mapas 6 y 7411, los dos mayores del viaje, tardan de 220 a 310 ms por cambio (carga y construcción de la escena: 100 a 120 ms, el resto ocurre antes de la escena y no se ha perfilado). Presupuesto del sprint sin cambiar; lo decide T3 o T7. Firmado el 28-oct-2026 (davian, por delegación en Claude): exención hasta medir en el PC de referencia (Windows); si allí pasa de 250 ms, se perfila"
   }
 }
