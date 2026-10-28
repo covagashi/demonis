@@ -4,6 +4,7 @@ import { applyOverrides } from "../../src/data/lang-overrides";
 import {
   type Batch,
   buildBatches,
+  buildGlossary,
   checkLangTranslate,
   collectFilledStrings,
   coverage,
@@ -157,5 +158,24 @@ describe("lang-translate: data-lang applies overrides", () => {
     expect(n).toBe(1);
     expect(es.SK[1].d).toBe("Cosechar");
     expect(es.SK[2].d).toBe("Minar");
+  });
+});
+
+describe("buildGlossary", () => {
+  it("lang-translate: glossary skips null Spanish names", () => {
+    const sources = {
+      maps: {
+        es: {
+          MA: { a: { "48": { n: "null" }, "49": { n: "Isla de Otomai" } } },
+        },
+        fr: {
+          MA: {
+            a: { "48": { n: "Ile de Frigost" }, "49": { n: "Ile d'Otomaï" } },
+          },
+        },
+      },
+    };
+    const g = buildGlossary(sources as never, [], []);
+    expect(g.terms).toEqual([{ fr: "Ile d'Otomaï", es: "Isla de Otomai" }]);
   });
 });
