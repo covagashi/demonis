@@ -3,6 +3,7 @@ import "@dc/ui/base.css";
 import "./app.css";
 
 import {
+  type CreateSessionOptions,
   createActorLang,
   createSession,
   type LangData,
@@ -44,6 +45,7 @@ import { createHeroSecrets } from "./heroes/heroSecrets";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
 import { countSends } from "./net/countingTransport";
 import { createElectronTransport } from "./net/electronTransport";
+import { createProtocolStats } from "./net/protocolStats";
 import { AchievementsHost } from "./panels/AchievementsHost";
 import { CharacterPanels } from "./panels/CharacterPanels";
 import { CraftHost } from "./panels/CraftHost";
@@ -160,7 +162,17 @@ async function start(): Promise<void> {
   const itemPrices = await loadItemPrices(assetsBaseUrl);
   // Contador de `send` por sesión (sprint 19, T7): el cambio de héroe no manda nada.
   const counting = countSends(createElectronTransport());
-  const transport = counting.transport;
+  // Contadores de protocolo del modo de pruebas (sprint 32, T6): `window.__dcProtocol`.
+  const protocolStats = boot.test === true ? createProtocolStats() : null;
+  if (protocolStats !== null) window.__dcProtocol = protocolStats;
+  const transport =
+    protocolStats === null
+      ? counting.transport
+      : protocolStats.tap(counting.transport);
+  const observed = (id: string): Pick<CreateSessionOptions, "observePacket"> =>
+    protocolStats === null
+      ? {}
+      : { observePacket: protocolStats.observePacket(id) };
 
   // Modo réplica: la sesión va sola al mundo con las elecciones del escenario. Si no, una sesión
   // `h1` en `idle` que abre la pantalla de login (sprint 15); el sprint 19 añade `h2` a `h8` a
@@ -168,7 +180,13 @@ async function start(): Promise<void> {
   const replaySession = bootReplaySession(boot, transport, lang);
   registry.add(
     replaySession ??
-      createSession({ id: "h1", transport, lang, clock: systemClock }),
+      createSession({
+        id: "h1",
+        transport,
+        lang,
+        clock: systemClock,
+        ...observed("h1"),
+      }),
   );
 
   // Serie de forjamagia (sprint 26): un conductor por sesión, con el reloj de la sesión.
@@ -187,6 +205,7 @@ async function start(): Promise<void> {
               transport,
               lang: langSwitcher.current(),
               clock: systemClock,
+              ...observed(id),
             }),
           secrets: heroSecrets.source,
           clock: systemClock,

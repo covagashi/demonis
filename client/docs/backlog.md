@@ -574,3 +574,11 @@ Otras notas de T6b:
 - Descarga de objetos sin tope de tamaño: si `sizes.json` trae el tamaño, `Downloader` podría cortar el cuerpo al pasarlo (hoy lo descarta al verificar el `sha1`, pero un servidor comprometido puede llenar el disco antes).
 - `apply()` («Aplicar ahora», sin botón todavía) con una descarga en curso: el `gc` posterior al `commit` borra los objetos ya bajados de la versión en curso, que quedaría pendiente con objetos que faltan (el `commit` del arranque siguiente lo rechaza y se vuelven a bajar). Cuando se añada el botón, que `apply()` espere a que no haya ejecución o que `gc` respete la versión en curso.
 - Contraseñas guardadas tras el cambio de `userData` de `@dc/desktop` a `Demonis`: la migración copia `secrets.json`, pero la clave de `safeStorage` del llavero va por nombre de app y puede no descifrarse con el nombre nuevo (se vuelven a pedir). Comprobarlo con un llavero real en Linux, Windows y macOS.
+
+## Sprint 32, T6: rendimiento y resistencia
+
+- Perfilar el cambio de mapa (p95 de 244 a 259 ms; presupuesto de 250 ms): de 100 a 120 ms son la carga y la construcción de la escena; el resto ocurre entre la llegada del `GDM` y el inicio de la escena (mapas 6 y 7411, los mayores). Firmado en `waivers` de `docs/parity/perf-baseline.json`.
+- Medir en el PC de referencia del usuario (Windows, GPU real y pantalla real): `pnpm perf -- --update-baseline` allí sustituye la línea base de la Ally. Bajo xvfb los fotogramas salen a 120 Hz fijos y el p95 no distingue una escena pesada de una ligera; la CPU y la carga de escena son lo único útil.
+- Referencia del Flash (paso 4): el usuario lanza `tools/bot/scripts/measure-processes.ts` con el Héroes Flash y las 8 cuentas y pega la fila en `docs/parity/performance.md`.
+- Los 11 `unknown` que deja la resistencia tras T4.1 y T4.2: `OC|<objeto>` (`GAME_SEND_UPDATE_ITEM`, SocketManager.java:113-118; el registro solo conoce `OCO`) y `Gf<id>|<celda>` (SocketManager.java:1904-1921): implementar o excluir con motivo.
+- La planificación de Héroes rechaza agrupar a un héroe «en combate» tras un teletransporte a un mapa con grupo agresivo; la resistencia lo evita jugando la pelea, pero una pelea ajena en pleno «Preparar la selección» deja a ese héroe fuera del plan (sin reintento automático).

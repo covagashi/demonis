@@ -76,6 +76,23 @@ Rendimiento del mundo: `pnpm --filter @dc/desktop exec playwright test --project
 fps de la app vacía en la misma ventana, porque el techo lo pone el sistema (en el PC de desarrollo,
 Chromium con ventana da unos 56 fps con una página en negro y un monitor a 74 Hz).
 
+## Rendimiento y resistencia (sprint 32, T6)
+
+- `pnpm perf [-- --compare] [-- --update-baseline] [-- --only <filtro>] [-- --no-build]`: banco de
+  `apps/desktop/e2e/perf/` a 1920x1080 (proyecto `perf` de Playwright). Escenarios de réplica
+  `fixtures/scenarios/perf-map-busy.jsonl`, `perf-fight-16.jsonl` y `perf-map-20.jsonl` (los genera
+  `pnpm exec tsx tools/bot/scripts/make-perf-scenarios.ts`), arranque en frío, cambio de mapa y
+  `perf-heroes-8` (la app con las 8 cuentas contra Demonis local, no es una réplica). Presupuestos en
+  `apps/desktop/e2e/perf/budgets.ts`; línea base y firmas en `docs/parity/perf-baseline.json`;
+  tabla y datos de la máquina en `docs/parity/performance.md`. En Linux sin `DISPLAY` usa
+  `xvfb-run -a -s "-screen 0 1920x1080x24"`. Con la máquina ocupada las medidas se ensucian:
+  `performance.md` anota la carga (`uptime`) de la medida de referencia.
+- `pnpm soak -- --heroes 8 --minutes 30`: resistencia de la app con 8 cuentas contra Demonis local
+  (`apps/desktop/e2e/perf/soak.long.ts`, proyecto `soak`; el CLI es `tools/bot/scripts/soak.ts`). Las
+  exclusiones de `unknown` salen de `docs/parity/exclusions.json` (entradas `in`) y de `tools/bot/e2e/soak-excluded.json` (`[{prefix, reason}]`). Deja el
+  mundo como estaba (`resetCharacter` por cuenta y `restoreWorld`). Resumen en
+  `apps/desktop/.perf-out/soak/summary.json`.
+
 ## Reglas para los tests
 
 - Nombre de test = comportamiento: `parses GM player with mount colors`.

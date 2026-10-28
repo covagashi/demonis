@@ -16,6 +16,8 @@
     "test:golden": "vitest run --project protocol-golden --project transport-golden",
     "test:pipeline": "vitest run --project pipeline-rc",
     "test:ui": "node apps/desktop/scripts/test-ui.mjs",
+    "perf": "tsx apps/desktop/scripts/perf.ts",
+    "soak": "tsx tools/bot/scripts/soak.ts",
     "dev": "pnpm --filter @dc/desktop dev",
     "pipeline": "pnpm --filter @dc/pipeline start",
     "db:test-accounts": "tsx tools/bot/scripts/db-apply.ts tools/bot/sql/test-accounts.sql",
