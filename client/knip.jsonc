@@ -24,9 +24,8 @@
       // e icono se lanzan con node.
       "entry": ["scripts/*.{cjs,mjs}"],
       // pixi.js se resuelve desde aquí al empaquetar @dc/world y @dc/assets-runtime.
-      // electron-builder se invoca con `pnpm exec` desde release-build.mjs; electron-updater lo
-      // importará el actualizador del `main` (sprint 31, T3) y hasta entonces no lo ve nadie.
-      "ignoreDependencies": ["pixi.js", "electron-builder", "electron-updater"]
+      // electron-builder se invoca con `pnpm exec` desde release-build.mjs.
+      "ignoreDependencies": ["pixi.js", "electron-builder"]
     },
     "packages/ui": {
       // Las historias las carga Ladle; jsdom lo pide el proyecto "ui" de vitest.workspace.ts.

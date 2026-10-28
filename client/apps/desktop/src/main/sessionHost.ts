@@ -43,6 +43,8 @@ export interface NetEventTarget {
 }
 
 export interface SessionHost {
+  /** Sesiones abiertas ahora (el actualizador las cuenta antes de pedir un reinicio). */
+  connectedCount(): number;
   /** Cierra todos los enlaces vivos (recarga, caída o cierre del renderer, salida). */
   closeAll(): void;
   /** Cierra los enlaces, se da de baja del backend y quita los manejadores IPC. */
@@ -198,6 +200,7 @@ export function createSessionHost(opts: {
 
   return {
     closeAll,
+    connectedCount: () => roles.size,
     dispose() {
       closeAll();
       offLine();

@@ -42,6 +42,11 @@ export const IPC = Object.freeze({
   secretsDelete: "dc:secrets:delete", // invoke(profileKey) -> SecretsDeleteResult
   windowSetTitle: "dc:window:setTitle", // send(title)
   windowFlashFrame: "dc:window:flashFrame", // send(on)
+  updatesStatus: "dc:updates:status", // invoke() -> UpdatesStatusResult
+  updatesEvent: "dc:updates:event", // main -> renderer: UpdateStatus
+  updatesRestartNow: "dc:updates:restartNow", // send()
+  updatesLater: "dc:updates:later", // send()
+  updatesOpenDownload: "dc:updates:openDownload", // send()
 } as const);
 
 export type IpcChannel = (typeof IPC)[keyof typeof IPC];
@@ -137,3 +142,36 @@ export type SecretsSetResult = IpcVoidReply<SecretsErrorCode>;
 export type SecretsDeleteResult = IpcVoidReply<
   IpcCommonErrorCode | "invalidKey"
 >;
+
+// ---------------------------------------------------------------------------------------------
+// updates (sprint 31, T5)
+// ---------------------------------------------------------------------------------------------
+
+/** Cómo se actualiza esta instalación (tabla «Actualización de la app» del sprint 31). */
+export type UpdateMode = "auto" | "notify" | "disabled";
+/** `available` = hay versión nueva en modo `notify`; `ready` = descargada, lista para reiniciar. */
+export type UpdateState =
+  | "idle"
+  | "checking"
+  | "downloading"
+  | "ready"
+  | "available"
+  | "error"
+  | "disabled";
+
+export interface UpdateStatus {
+  state: UpdateState;
+  mode: UpdateMode;
+  /** Versión nueva (en `available`, `downloading` y `ready`), si se conoce. */
+  version: string | null;
+  /** Porcentaje 0 a 100 de la descarga, solo en `downloading`. */
+  progress: number | null;
+  /** Sesiones abiertas ahora (Héroes): el aviso de reinicio las muestra. */
+  sessionsConnected: number;
+  /** `true` tras `later()`: el aviso se silencia hasta la siguiente comprobación. */
+  dismissed: boolean;
+  /** Código corto del último fallo (sin mensajes ni rutas), o `null`. */
+  errorCode: string | null;
+}
+
+export type UpdatesStatusResult = IpcReply<UpdateStatus, IpcCommonErrorCode>;

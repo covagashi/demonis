@@ -24,6 +24,8 @@ export interface ParsedArgs {
   replayInteractive: boolean;
   assets: string | null;
   userData: string | null;
+  /** `--update-base-url=<url>` (tests, sprint 31): sustituye la base de `dc-release.json`. */
+  updateBaseUrl: string | null;
 }
 
 export const DEFAULT_LOGIN_ENDPOINT: HostPort = Object.freeze({
@@ -97,6 +99,7 @@ const VALUE_FLAGS: ReadonlySet<string> = new Set([
   "--replay-speed",
   "--assets",
   "--dc-user-data",
+  "--update-base-url",
 ]);
 
 function joinSeparatedValues(argv: readonly string[]): string[] {
@@ -123,6 +126,7 @@ export function parseArgs(rawArgv: readonly string[]): ParsedArgs {
   let replayInteractive = false;
   let assets: string | null = null;
   let userData: string | null = null;
+  let updateBaseUrl: string | null = null;
 
   for (const arg of argv) {
     if (!arg.startsWith("--")) continue;
@@ -158,6 +162,9 @@ export function parseArgs(rawArgv: readonly string[]): ParsedArgs {
       case "--dc-user-data":
         userData = nonEmpty(flag, value);
         break;
+      case "--update-base-url":
+        updateBaseUrl = nonEmpty(flag, value);
+        break;
       default:
         break;
     }
@@ -174,5 +181,6 @@ export function parseArgs(rawArgv: readonly string[]): ParsedArgs {
     replayInteractive,
     assets,
     userData,
+    updateBaseUrl,
   };
 }

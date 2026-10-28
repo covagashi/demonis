@@ -84,6 +84,7 @@ export interface DcBridge {
     delete(profileKey: string): Promise<void>;
   };
   window: { setTitle(t: string): void; flashFrame(on: boolean): void; isFocused(): boolean };
+  updates?: { /* sprint 31, T5: status, onStatus, restartNow, later, openDownload; ver docs/ipc.md */ };
   assetsBaseUrl: string;                            // "dca://assets/"
 }
 export type StoreKey = "settings" | "heroes.roster" | "heroes.controls" | "heroes.preferences" | "ui.layout" | "demonis.achievements";
@@ -1569,6 +1570,7 @@ Exportado desde `@dc/ui` (`packages/ui/src/settings/`):
 | 25-oct-2026 | C4 | `OutboundGate` integrada en `Session.do`; `DemonisState.gladiatrool`; intenciones `gladiaAction`, `gladiaView`, `gladiaExit`; `CreateSessionOptions.gladiaRequestId`; kind `demonis.gladiaState` y emisores `out.demonis.gladia*` | 29 T6 |
 | 27-oct-2026 | C4, C6 | `game-core/src/audio/` (`resolveSound`, `selectMusic`, `selectAmbiance`, `nextAmbientNoise`) y nueva forma de `audio/index.json` (`version`, `musicNames`, `ambianceNames`, `backgrounds`, `minDelaySec`, `maxDelaySec`, `missing` por id); etapa `audio-index` | 30 T1 |
 | 27-oct-2026 | C2, C4, C8 | `settings` guarda `SettingsV1` (con `rememberedAccount` tolerado); `game-core/src/settings/` (`parseSettings`, `DEFAULT_SETTINGS`); `createSettingsStore`, `installSettingsStore`, `useSettings`, `useSetting`, `setSetting` | 30 T3 |
+| 28-oct-2026 | C2 | `DcBridge.updates?` (`status`, `onStatus`, `restartNow`, `later`, `openDownload`), canales `dc:updates:*`, tipos `UpdateStatus`/`UpdateMode`/`UpdateState`; `SessionHost.connectedCount()`; argumento `--update-base-url` | 31 T5 |
 | 25-oct-2026 | C5, C6, C7 | Decorados de los mapas modernos: `admitModernDecor` y `modernDecorGroundLevel`; `demonis/modern-terrain/` y `createModernDecorSource` (`ModernDecor`, `ModernDecorSource`); `WorldViewOptions.modernDecor`, `boundsFrame` y `Camera.setMaskBounds` | 29 T13 |
 | 10-oct-2026 | C6 | `riders/<gfx>/`, `creatures/<gfx>/` y `tools/pipeline/schemas/{sprite-meta,accessory-meta}.schema.json` | 08 |
 | 11-oct-2026 | C6 | `auras/<id>/` (`kind: "aura"`), `SpriteMeta` con `subs` (sublíneas animadas), `cond` en eventos y `bakedFrames` grabados por tick; `AccessoryMeta.default` (sprint 08 T1, provisional) | 08 |

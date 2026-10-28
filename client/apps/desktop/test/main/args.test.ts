@@ -32,6 +32,7 @@ describe("args", () => {
       replayInteractive: false,
       assets: "C:\\assets",
       userData: "C:\\tmp\\dc",
+      updateBaseUrl: null,
     });
   });
 
@@ -44,6 +45,7 @@ describe("args", () => {
       replayInteractive: false,
       assets: null,
       userData: null,
+      updateBaseUrl: null,
     });
   });
 
@@ -55,6 +57,15 @@ describe("args", () => {
     ]);
     expect(parsed.replay).toBe("fixtures/scenarios/ui-pregame.jsonl");
     expect(parsed.replayInteractive).toBe(true);
+  });
+
+  it("args: --update-base-url takes a value", () => {
+    expect(
+      parseArgs(["--update-base-url=http://127.0.0.1:9"]).updateBaseUrl,
+    ).toBe("http://127.0.0.1:9");
+    expect(
+      parseArgs(["--update-base-url", "http://localhost:1"]).updateBaseUrl,
+    ).toBe("http://localhost:1");
   });
 
   it("args accept values separated by a space", () => {

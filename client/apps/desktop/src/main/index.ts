@@ -20,6 +20,7 @@ import {
   protocol,
   safeStorage,
 } from "electron";
+import { IPC } from "../shared/ipc";
 import { appMenuTemplate } from "./appMenu";
 import { ARGS_EXIT_CODE, ArgsError, parseArgs, resolveUserPath } from "./args";
 import { type AssetSource, createAssetHandler } from "./assets/AssetServer";
@@ -42,6 +43,9 @@ import { createSecrets } from "./secrets";
 import { createSessionHost, type IpcMainLike } from "./sessionHost";
 import { focusExistingWindow } from "./singleInstance";
 import { createStore } from "./store";
+import { createAppUpdater } from "./updates/createAppUpdater";
+import type { Updater } from "./updates/Updater";
+import { registerUpdatesHandlers } from "./updates/updatesHandlers";
 import { createWindowApi } from "./windowApi";
 
 function fail(message: string): never {
@@ -166,6 +170,8 @@ function adaptIpc(): IpcMainLike {
 }
 
 let mainWindow: BrowserWindow | null = null;
+let sessionHost: ReturnType<typeof createSessionHost> | null = null;
+let updater: Updater | null = null;
 
 function createWindow(): void {
   const win = new BrowserWindow({
@@ -230,7 +236,16 @@ function createWindow(): void {
     },
     policy,
   });
+  sessionHost = host;
   const userData = app.getPath("userData");
+  const unregisterUpdates =
+    updater === null
+      ? () => undefined
+      : registerUpdatesHandlers({ ipc, windowId: contents.id, updater });
+  const offUpdates =
+    updater?.onStatus((status) => {
+      if (!contents.isDestroyed()) contents.send(IPC.updatesEvent, status);
+    }) ?? (() => undefined);
   const unregister = registerBridgeHandlers({
     ipc,
     windowId: contents.id,
@@ -248,8 +263,11 @@ function createWindow(): void {
   app.on("before-quit", () => host.closeAll());
   win.on("closed", () => {
     mainWindow = null;
+    sessionHost = null;
     host.dispose();
     unregister();
+    unregisterUpdates();
+    offUpdates();
   });
 
   const devUrl = process.env.ELECTRON_RENDERER_URL;
@@ -275,7 +293,21 @@ if (!app.requestSingleInstanceLock()) {
     const menu = appMenuTemplate(process.platform);
     if (menu !== null) Menu.setApplicationMenu(Menu.buildFromTemplate(menu));
     registerAssetsProtocol();
-    createWindow();
+    void createAppUpdater({
+      updateBaseUrl: args.updateBaseUrl,
+      sessionsConnected: () => sessionHost?.connectedCount() ?? 0,
+    })
+      .then((created) => {
+        updater = created;
+        created.start();
+      })
+      .catch((err: unknown) => {
+        console.error(
+          "updates: no se pudo crear el actualizador",
+          err instanceof Error ? err.name : typeof err,
+        );
+      })
+      .finally(() => createWindow());
   });
 }
 

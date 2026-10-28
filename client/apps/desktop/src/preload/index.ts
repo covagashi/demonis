@@ -31,6 +31,7 @@ import {
   type NetEvent,
   type OpenResult,
   TransportOpenError,
+  type UpdateStatus,
 } from "../shared/ipc";
 import type { DcBridge, StoreKey } from "./api";
 
@@ -70,6 +71,19 @@ ipcRenderer.on(IPC.netEvents, (_event, batch: unknown) => {
           console.error("dc.net: status listener threw", describe(err));
         }
       }
+    }
+  }
+});
+
+const updateListeners: Array<(status: UpdateStatus) => void> = [];
+
+ipcRenderer.on(IPC.updatesEvent, (_event, status: unknown) => {
+  if (typeof status !== "object" || status === null) return;
+  for (const cb of [...updateListeners]) {
+    try {
+      cb(status as UpdateStatus);
+    } catch (err) {
+      console.error("dc.updates: listener threw", describe(err));
     }
   }
 });
@@ -173,6 +187,20 @@ const bridge: DcBridge = {
     },
   },
   assetsBaseUrl: ASSETS_BASE_URL,
+  updates: {
+    status: async (): Promise<UpdateStatus> =>
+      (await call(IPC.updatesStatus)) as UpdateStatus,
+    onStatus: (cb) => subscribe(updateListeners, cb),
+    restartNow(): void {
+      ipcRenderer.send(IPC.updatesRestartNow);
+    },
+    later(): void {
+      ipcRenderer.send(IPC.updatesLater);
+    },
+    openDownload(): void {
+      ipcRenderer.send(IPC.updatesOpenDownload);
+    },
+  },
 };
 
 contextBridge.exposeInMainWorld("dc", bridge);
