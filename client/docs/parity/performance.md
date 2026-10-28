@@ -113,8 +113,8 @@ La app real con `dctest1` a `dctest8` contra Demonis local durante 30 minutos (x
 T4.2 fusionados, carga de la máquina de 0,6 a 1,2): 12 rondas de seguimiento por 10 mapas (120 mapas, los
 8 héroes convergen en los 120), 12 peleas compartidas de 8 héroes contra un grupo débil, 59 cambios de
 héroe (uno cada 30 s) y un reposo de 1 minuto por ronda. Resumen completo en
-`apps/desktop/.perf-out/soak/summary.json` (fuera de git). Veredicto del comando: **falla, solo por 11
-paquetes `unknown`**; todo lo demás cumple.
+`apps/desktop/.perf-out/soak/summary.json` (fuera de git). Veredicto del comando tras T4.3 (ejecución 6, tabla de historia): **verde, 0 `unknown`, 0 `malformed`, 0
+desconexiones**. La tabla siguiente es la de la ejecución 4, anterior a T4.3 (11 `unknown`, ya corregidos).
 
 | Comprobación | Resultado | Estado |
 |---|---|---|
@@ -144,7 +144,9 @@ Historia de las ejecuciones (todas con 8 héroes y 30 minutos):
 | 1 | sin T4 | 67.924 en 9 familias | media de 4 muestras cada 30 s: 814 MB a 959 MB, +17,7 % | 3 de 140 mapas sin converger: un héroe en una pelea ajena |
 | 2 | sin T4 | 59.649 en 10 familias (`EW` 57.566, `GDD`, `Gt`, `Gc`, `YRC`, `ZS`, `al`, `eL`, `OC`, `Gf`) | mediana de muestras cada 10 s: 854 MB a 836 MB, −2,1 % | peleas ajenas jugadas hasta el final; 120 de 120 mapas |
 | 3 | con T4.1 y T4.2 | 11 (`OC`, `Gf`) | mediana cada 10 s: 811 MB a 1.040 MB, +28,3 % | |
-| 4 | con T4.1 y T4.2 | 11 (`OC`, `Gf`) | mediana cada 10 s con `gc()` antes de la muestra: 854 MB a 922 MB, +8,0 % | la de la tabla |
+| 4 | con T4.1 y T4.2 | 11 (`OC`, `Gf`) | mediana cada 10 s con `gc()` antes de la muestra: 854 MB a 922 MB, +8,0 % | la de la tabla anterior |
+| 5 | con T4.3 (`OC\|`, `Gf`) | 0, pero 8 `malformed` (`OC\|` con un segmento vacío `,,` en los efectos) | 850 MB a 924 MB, +8,7 % | |
+| 6 | con T4.3 completo | **0 `unknown`, 0 `malformed`, 0 desconexiones**; 153.887 paquetes, 132 de 132 mapas | 801 MB a 849 MB, +6,1 % | veredicto del comando: verde. Ver `sprints/reports/sprint-32-t4c.md` |
 
 La memoria del renderer (conjunto de trabajo) oscila ±200 MB entre muestras seguidas y entre ejecuciones
 (−2 % a +28 % con el mismo código), así que el tope del +10 % está dentro del ruido de la medida. Con
