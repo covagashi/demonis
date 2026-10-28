@@ -261,10 +261,17 @@ importers:
         version: 4.23.15
 
   tools/release:
+    dependencies:
+      '@electron/asar':
+        specifier: 3.4.1
+        version: 3.4.1
     devDependencies:
       '@types/node':
         specifier: 24.19.0
         version: 24.19.0
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
 
   tools/rules-ref:
     dependencies:

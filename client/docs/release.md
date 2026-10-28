@@ -27,6 +27,16 @@ pnpm serve --dir <dir> --port 8080 [--fail '*/objects/*:2'] [--fail '*/objects/a
 - `release:diff` lista rutas nuevas (`+`), cambiadas (`~`) y borradas (`-`) y los bytes que descargaría una app que tiene el primero (cada `sha1` nuevo cuenta una vez). Lee los tamaños de `<v2>.sizes.json`, o de `--assets <carpeta>` si no existe.
 - `serve` es un servidor estático de pruebas en `127.0.0.1` con `Range` y `HEAD`. `GET /_stats` devuelve el número de peticiones por ruta. `--fail <patrón>:<n>[:500|cut]` hace fallar las `n` primeras peticiones cuya ruta case con el patrón (`*` comodín): `500` responde error y `cut` corta la conexión a mitad del cuerpo. El contador es de la regla, no de cada ruta. En producción la base tiene que ser `https://`; la app solo acepta `http://` para `127.0.0.1` y `localhost`.
 
+## Escáner del paquete y construcción manual
+
+```bash
+pnpm exec tsx tools/release/src/cli.ts scan-package --dir apps/desktop/dist/linux-unpacked
+pnpm exec tsx tools/release/src/cli.ts scan-package --all [--dist apps/desktop/dist]
+```
+
+- Acepta `*-unpacked`, `mac/Demonis.app` y `mac-arm64/Demonis.app` (busca `app.asar` en `resources/` o `Contents/Resources/`). Falla si hay `.swf`, `pepflashplayer*`, `ruffle*`, `flash*.dll`, `assets-out`, `fixtures`, `.map` o secretos (`.env`, `secrets.json`), tanto en disco como dentro del asar. Imprime `OK <n> ficheros, <bytes>`.
+- `.github/workflows/client-release.yml` solo tiene `workflow_dispatch` (matriz de Linux, Windows y macOS: `pnpm check`, `pnpm release:build`, escáner y artefactos). No se lanza mientras no haya minutos de CI; la firma solo se activa si existen los secretos `CSC_LINK`, `CSC_KEY_PASSWORD` y `APPLE_*`.
+
 ## Variables
 
 | Variable | Para qué |
