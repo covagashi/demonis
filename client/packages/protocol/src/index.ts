@@ -484,4 +484,8 @@ export {
   type ServerPacket,
   type UnknownPacket,
 } from "./registry";
+export {
+  OUT_REGISTRY,
+  type OutRegistryEntry,
+} from "./registry/outRegistry";
 export { decodeJavaUrl, encodeJavaUrlQuery } from "./util/javaUrl";

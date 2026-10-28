@@ -1,0 +1,44 @@
+[
+  {
+    "prefix": "k",
+    "dir": "out",
+    "reason": "Kolizeum del cliente 1.43.7: el servidor lo trata como no-op (GameClient.java:300-322); P §6.",
+    "signedBy": null
+  },
+  {
+    "prefix": "z",
+    "dir": "out",
+    "reason": "Almanax y encuestas del cliente 1.43.7: el servidor lo trata como no-op (GameClient.java:300-322); P §6.",
+    "signedBy": null
+  },
+  {
+    "prefix": "I",
+    "dir": "out",
+    "reason": "Ventana `Ir` del cliente 1.43.7: el servidor no hace nada (`case 'I': break`, GameClient.java:304-305); P §6.",
+    "signedBy": null
+  },
+  {
+    "prefix": "BK",
+    "dir": "out",
+    "reason": "Sanción por palabra del cliente 1.43.7: el servidor solo responde BN (GameClient.java:2186-2188); P §6.",
+    "signedBy": null
+  },
+  {
+    "prefix": "BR",
+    "dir": "out",
+    "reason": "Reporte de mensaje del cliente 1.43.7: el servidor lo ignora (GameClient.java:2192); P §6.",
+    "signedBy": null
+  },
+  {
+    "prefix": "Ai",
+    "dir": "out",
+    "reason": "Identidad del cliente 1.43.7: método vacío en el servidor (GameClient.java:2088); P §6.",
+    "signedBy": null
+  },
+  {
+    "prefix": "HT",
+    "dir": "out",
+    "reason": "Paquete del cliente 1.43.7 sin manejador en el servidor: el `case 'H'` solo atiende `HS` (GameClient.java:306-312); P §6. El catálogo no tiene fila `HT`.",
+    "signedBy": null
+  }
+]
