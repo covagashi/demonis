@@ -31,6 +31,8 @@ import { stageSpritesReview } from "./sprites/review";
 import { exportRiders } from "./sprites/riders";
 import { stageSprites } from "./sprites/stage";
 import { stageUiArt } from "./ui/art";
+import { stageUiInventory } from "./ui/inventory";
+import { stagePanelsMap } from "./ui/panels-map";
 import { stageVendor } from "./vendor/vendor";
 import { stageVerify } from "./verify/stage";
 
@@ -178,6 +180,8 @@ const STAGES: Record<string, Stage> = {
     (await stageShapesIcons(paths, shapesOpts(opts))).code,
   "shapes-review": async (paths) => (await stageShapesReview(paths)).code,
   "ui-art": async (paths) => (await stageUiArt(paths)).code,
+  "ui-inventory": async (paths) => (await stageUiInventory(paths)).code,
+  "panels-map": async (paths) => (await stagePanelsMap(paths)).code,
   "shapes-audio": async (paths) => (await stageShapesAudio(paths)).code,
   "audio-index": async (paths) => (await stageAudioIndex(paths)).code,
   "shapes-demonis": async (paths, opts) =>
