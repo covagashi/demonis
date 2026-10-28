@@ -12,6 +12,7 @@
     "test",
     "electron.vite.config.ts",
     "electron.vite.csp.ts",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "scripts/perf.ts"
   ]
 }

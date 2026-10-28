@@ -19,7 +19,7 @@
  *   enlace que ya no puede avanzar).
  */
 
-import { out, parseServer } from "@dc/protocol";
+import { out, parseServer, type ServerPacket } from "@dc/protocol";
 
 import type { Clock, TimerHandle } from "../clock";
 import { CommandQueue } from "../intents/commands";
@@ -76,6 +76,11 @@ export interface CreateSessionOptions {
    * caracteres `[a-z0-9]` aleatorios. Los tests inyectan uno determinista.
    */
   gladiaRequestId?: () => string;
+  /**
+   * Observador de cada paquete tras `parseServer` y antes de `reduce` (sprint 32, T6): la prueba
+   * de resistencia cuenta con él los `unknown` y `malformed`. No cambia el estado ni el orden.
+   */
+  observePacket?: (packet: ServerPacket, line: string) => void;
 }
 
 /** Espera sin `YGS` antes de pedir la vista y entre reintentos (sprint 29 T6). */
@@ -357,6 +362,7 @@ export function createSession(opts: CreateSessionOptions): Session {
       }
       if (state.phase === "idle" || state.phase === "closed") return;
       const packet = parseServer(event.line, parseContextOf(state));
+      opts.observePacket?.(packet, event.line);
       const prev = state;
       const next = reduce(prev, packet, now);
       const effects = autoReplies(prev, next, packet);

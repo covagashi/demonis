@@ -60,6 +60,12 @@ export interface DcHeroesTestApi {
    * Devuelve una línea por resultado (`id/acción=estado`) o lanza si el plan no se puede preparar.
    */
   prepare(loot?: boolean): Promise<string[]>;
+  /** Como `prepare`, con el mensaje de cada resultado (sprint 32, T6: diagnóstico de la resistencia). */
+  prepareDetailed(
+    loot?: boolean,
+  ): Promise<
+    Array<{ id: string; action: string; status: string; message: string }>
+  >;
   /** Líneas mandadas por sesión desde que arrancó la app (`Transport.send`). */
   sendCounts(): Record<SessionId, number>;
   /** Llamadas a `WorldView.showSession` y tiempos de la última. */
@@ -151,6 +157,10 @@ export function installHeroesTestHooks(input: {
       return result.ok ? "ok" : String(result.reason);
     },
     async prepare(loot = false) {
+      const detailed = await api.prepareDetailed(loot);
+      return detailed.map((r) => `${r.id}/${r.action}=${r.status}`);
+    },
+    async prepareDetailed(loot = false) {
       const team = controller.team();
       if (team === null) throw new Error("modo Héroes apagado");
       const refs: HeroRef[] = manager
@@ -170,7 +180,12 @@ export function installHeroesTestHooks(input: {
       if (!plan.ok) throw new Error(plan.error);
       const run = await team.planner.run(plan.plan.token);
       if (!run.ok) throw new Error(run.error);
-      return run.results.map((r) => `${r.id}/${r.action}=${r.status}`);
+      return run.results.map((r) => ({
+        id: r.id,
+        action: r.action,
+        status: r.status,
+        message: r.message,
+      }));
     },
     sendCounts: input.sendCounts,
     showSession: showSessionStats,
