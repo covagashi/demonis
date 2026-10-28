@@ -11,7 +11,11 @@ export type {
   AccountSubmit,
 } from "./AccountDialog";
 export { AccountDialog } from "./AccountDialog";
-export type { CompositionsSectionProps } from "./CompositionsSection";
+export type {
+  CompositionsSectionProps,
+  HeroesFlashImportFlow,
+  HeroesFlashImportReportEntry,
+} from "./CompositionsSection";
 export { CompositionsSection } from "./CompositionsSection";
 export type { ConnectionsSectionProps } from "./ConnectionsSection";
 export { ConnectionsSection } from "./ConnectionsSection";

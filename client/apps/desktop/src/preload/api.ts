@@ -11,7 +11,13 @@
 
 import type { Transport } from "@dc/game-core/transport";
 
-import type { AssetStatus, UpdateStatus } from "../shared/ipc";
+import type {
+  AssetStatus,
+  ImportHeroesFlashApplied,
+  ImportHeroesFlashPreview,
+  ImportMode,
+  UpdateStatus,
+} from "../shared/ipc";
 
 // C2, texto literal
 export interface DcBridge {
@@ -54,6 +60,13 @@ export interface DcBridge {
     restartNow(confirmedSessions?: number): void;
     later(): void;
     openDownload(): void; // solo en mode "notify"
+  };
+  /** Sprint 32, T5: importador de los datos del Héroes Flash. Opcional en dobles de test. */
+  importer?: {
+    /** Abre el selector de carpeta, lee los ficheros y devuelve el informe. Rechaza `cancelled`. */
+    previewHeroesFlash(): Promise<ImportHeroesFlashPreview>;
+    /** Guarda lo previsualizado; el `main` solo escribe tras esta llamada. */
+    applyHeroesFlash(mode: ImportMode): Promise<ImportHeroesFlashApplied>;
   };
 }
 export type StoreKey =

@@ -53,6 +53,8 @@ export const IPC = Object.freeze({
   assetsRetry: "dc:assets:retry", // send()
   assetsApply: "dc:assets:apply", // invoke() -> AssetsApplyResult
   assetsProgress: "dc:assets:progress", // main -> renderer: AssetStatus
+  importHeroesFlashPreview: "dc:import:heroesFlashPreview", // invoke() -> ImportHeroesFlashPreviewResult
+  importHeroesFlashApply: "dc:import:heroesFlashApply", // invoke(mode) -> ImportHeroesFlashApplyResult
 } as const);
 
 export type IpcChannel = (typeof IPC)[keyof typeof IPC];
@@ -282,3 +284,47 @@ export function parseAppVersion(
   }
   return fallback;
 }
+
+// ---------------------------------------------------------------------------------------------
+// import (sprint 32, T5): importador del Héroes Flash
+// ---------------------------------------------------------------------------------------------
+
+/** Entrada del informe (misma forma que `ImportFileReport` de game-core). */
+export interface ImportReportEntry {
+  file: string;
+  imported: number;
+  skipped: Array<{ path: string; reason: string }>;
+}
+
+export type ImportMode = "replace" | "merge";
+
+export interface ImportHeroesFlashPreview {
+  report: ImportReportEntry[];
+  /** Ya hay equipos, preferencias o atajos de Héroes guardados en este cliente. */
+  hasExisting: boolean;
+}
+
+/** Valores guardados tras aplicar (el renderer los copia a su estado en memoria). */
+export interface ImportHeroesFlashApplied {
+  roster: unknown;
+  preferences: unknown;
+  controls: unknown;
+  /** `settings` cambió: se verá al reiniciar el cliente. */
+  settingsChanged: boolean;
+}
+
+export type ImportErrorCode =
+  | IpcCommonErrorCode
+  | "cancelled"
+  | "noFiles"
+  | "noPending"
+  | "storeError";
+
+export type ImportHeroesFlashPreviewResult = IpcReply<
+  ImportHeroesFlashPreview,
+  ImportErrorCode
+>;
+export type ImportHeroesFlashApplyResult = IpcReply<
+  ImportHeroesFlashApplied,
+  ImportErrorCode
+>;

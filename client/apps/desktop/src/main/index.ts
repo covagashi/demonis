@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,6 +13,7 @@ import { type FixtureRecord, parseRecord } from "@dc/protocol";
 import {
   app,
   BrowserWindow,
+  dialog,
   type IpcMainEvent,
   type IpcMainInvokeEvent,
   ipcMain,
@@ -45,6 +47,8 @@ import {
   REMOTE_DEBUG_SWITCHES,
   remoteDebugArgs,
 } from "./hardening";
+import { createHeroesFlashImporter } from "./import/heroesFlash";
+import { registerImportHandlers } from "./import/importHandlers";
 import {
   isTestEnv,
   parseTestClock,
@@ -324,10 +328,34 @@ function createWindow(): void {
     updater?.onStatus((status) => {
       if (!contents.isDestroyed()) contents.send(IPC.updatesEvent, status);
     }) ?? (() => undefined);
+  const store = createStore({ dir: userData, fs: nodeFs });
+  const unregisterImport = registerImportHandlers({
+    ipc,
+    windowId: contents.id,
+    importer: createHeroesFlashImporter({
+      store,
+      fs: {
+        size: async (path) => {
+          try {
+            return (await stat(path)).size;
+          } catch {
+            return null;
+          }
+        },
+        readText: (path) => nodeFs.readText(path),
+      },
+      pickFolder: async () => {
+        const picked = await dialog.showOpenDialog(win, {
+          properties: ["openDirectory"],
+        });
+        return picked.canceled ? null : (picked.filePaths[0] ?? null);
+      },
+    }),
+  });
   const unregister = registerBridgeHandlers({
     ipc,
     windowId: contents.id,
-    store: createStore({ dir: userData, fs: nodeFs }),
+    store,
     secrets: createSecrets({ dir: userData, fs: nodeFs, safeStorage }),
     windowApi: createWindowApi(win),
   });
@@ -344,6 +372,7 @@ function createWindow(): void {
     host.dispose();
     unregister();
     unregisterUpdates();
+    unregisterImport();
     offUpdates();
     unregisterAssets();
   });

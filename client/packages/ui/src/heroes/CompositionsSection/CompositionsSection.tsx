@@ -16,6 +16,10 @@ import { List } from "../../components/List";
 import { TextField } from "../../components/TextField";
 import { t } from "../../i18n";
 import styles from "./CompositionsSection.module.css";
+import {
+  HeroesFlashImport,
+  type HeroesFlashImportFlow,
+} from "./HeroesFlashImport";
 
 export interface CompositionsSectionProps {
   /** `heroes.roster`: de aquí salen las composiciones guardadas. */
@@ -28,6 +32,8 @@ export interface CompositionsSectionProps {
   onRosterChange: (next: HeroesRoster) => void;
   /** «Conectar este equipo»: el host conecta sus perfiles con el lanzador. */
   onConnectComposition: (composition: Composition) => void;
+  /** Sprint 32, T5: con él sale «Importar desde el Héroes anterior». */
+  importFlow?: HeroesFlashImportFlow;
   /** Sección abierta de partida. */
   defaultOpen?: boolean;
 }
@@ -62,6 +68,7 @@ export function CompositionsSection({
   preferences,
   onRosterChange,
   onConnectComposition,
+  importFlow,
   defaultOpen,
 }: CompositionsSectionProps): ReactElement {
   const [name, setName] = useState("");
@@ -165,6 +172,9 @@ export function CompositionsSection({
         <Button variant="primary" size="s" onClick={save}>
           {t("heroes.compositions.save")}
         </Button>
+        {importFlow === undefined ? null : (
+          <HeroesFlashImport flow={importFlow} />
+        )}
       </div>
       <Dialog
         open={deleting !== null}

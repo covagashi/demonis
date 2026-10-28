@@ -99,6 +99,8 @@ export type {
   HeroCardFollow,
   HeroCardMode,
   HeroCardProps,
+  HeroesFlashImportFlow,
+  HeroesFlashImportReportEntry,
   HeroesPanelProps,
   HeroesTab,
   InventoriesTabHero,

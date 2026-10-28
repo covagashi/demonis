@@ -28,7 +28,7 @@ describe("ipc contract", () => {
     expect(new Set(channels).size).toBe(channels.length);
     for (const ch of channels) {
       expect(ch).toMatch(
-        /^dc:(net|store|secrets|window|assets|updates):[a-zA-Z]+$/,
+        /^dc:(net|store|secrets|window|assets|updates|import):[a-zA-Z]+$/,
       );
     }
     expect(IPC.netEvents).toBe("dc:net:events");
@@ -64,6 +64,7 @@ describe("ipc contract", () => {
       | "assetsBaseUrl"
       | "updates"
       | "assets"
+      | "importer"
     >();
   });
 
