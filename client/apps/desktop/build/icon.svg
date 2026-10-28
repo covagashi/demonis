@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Demonis">
+  <title>Demonis</title>
+  <!-- Icono provisional: monograma D con los colores wood-950 y parch-50 de tokens.css. -->
+  <rect width="1024" height="1024" rx="200" fill="#282620"/>
+  <path fill="#e7e2cd" fill-rule="evenodd" d="M300 240H520C740 240 800 380 800 512C800 644 740 784 520 784H300ZM410 340V684H510C640 684 690 610 690 512C690 414 640 340 510 340Z"/>
+</svg>
