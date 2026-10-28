@@ -16,6 +16,11 @@ fijación (corte: 26-sep-2026), siempre exacta (sin `^` ni `~`) y con lockfile v
 | pixi.js | 8.21.0 | 17-sep-2026 | 10-oct-2026 |
 | electron | 44.4.5 | 23-sep-2026 | 10-oct-2026 |
 | electron-vite | 5.0.0 | 07-dic-2025 | 10-oct-2026 |
+| electron-builder (`apps/desktop`, sprint 31) | 26.17.0 | 26-sep-2026 | 28-oct-2026 |
+| electron-updater (`dependencies` de `apps/desktop`, sprint 31) | 6.8.10 | 26-sep-2026 | 28-oct-2026 |
+| @electron/fuses (`apps/desktop`, sprint 31) | 2.1.3 | 29-jun-2026 | 28-oct-2026 |
+| yaml (test de la configuración de electron-builder) | 2.9.1 | ya en el lockfile (knip) | 28-oct-2026 |
+| @resvg/resvg-js (`apps/desktop`, icono; misma versión que `tools/pipeline`) | 2.6.2 | ya en el lockfile | 28-oct-2026 |
 | vite | 7.3.6 | 25-jun-2026 | 10-oct-2026 |
 | @vitejs/plugin-react | 5.2.0 | 12-mar-2026 | 10-oct-2026 |
 | vitest | 3.2.7 | 06-jul-2026 | 10-oct-2026 |
@@ -47,6 +52,10 @@ Notas de elección:
 - `pixelmatch` se queda en 7.2.0: la 8.0.0 se publicó el 6-oct-2026, menos de 2 semanas antes de la fijación.
 - `vitest` se queda en 3.x: el entregable `vitest.workspace.ts` dejó de soportarse en Vitest 4
   (sustituido por `test.projects` en el config). Revisar al migrar.
+- `electron-builder` y `electron-updater` se quedan en 26.17.0 y 6.8.10: las 26.18.0 y 6.8.11 se publicaron el 26-oct-2026,
+  menos de 2 semanas antes de la fijación.
+- `pixi.js`, `react` y `react-dom` pasan a `devDependencies` de `@dc/desktop` (sprint 31): los empaqueta Vite en el
+  renderer y así no entran en `app.asar`; la versión no cambia.
 - `@vitejs/plugin-react` se queda en 5.2.0: la 6.x exige `vite ^8` y `electron-vite@5.0.0`
   admite `vite ^5 || ^6 || ^7`.
 - `typescript` se queda en 5.9.x: mínimo del sprint y rama probada; TS 6/7 ya existen pero

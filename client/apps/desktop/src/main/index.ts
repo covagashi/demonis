@@ -15,11 +15,12 @@ import {
   type IpcMainEvent,
   type IpcMainInvokeEvent,
   ipcMain,
+  Menu,
   net,
   protocol,
   safeStorage,
 } from "electron";
-
+import { appMenuTemplate } from "./appMenu";
 import { ARGS_EXIT_CODE, ArgsError, parseArgs, resolveUserPath } from "./args";
 import { type AssetSource, createAssetHandler } from "./assets/AssetServer";
 import { createAssetStore } from "./assets/AssetStore";
@@ -39,6 +40,7 @@ import {
 } from "./replayInfo";
 import { createSecrets } from "./secrets";
 import { createSessionHost, type IpcMainLike } from "./sessionHost";
+import { focusExistingWindow } from "./singleInstance";
 import { createStore } from "./store";
 import { createWindowApi } from "./windowApi";
 
@@ -163,6 +165,8 @@ function adaptIpc(): IpcMainLike {
   };
 }
 
+let mainWindow: BrowserWindow | null = null;
+
 function createWindow(): void {
   const win = new BrowserWindow({
     width: 1280,
@@ -179,6 +183,7 @@ function createWindow(): void {
       autoplayPolicy: "no-user-gesture-required",
     },
   });
+  mainWindow = win;
   const contents = win.webContents;
 
   let backend: Transport;
@@ -242,6 +247,7 @@ function createWindow(): void {
   contents.on("destroyed", () => host.closeAll());
   app.on("before-quit", () => host.closeAll());
   win.on("closed", () => {
+    mainWindow = null;
     host.dispose();
     unregister();
   });
@@ -257,10 +263,21 @@ function createWindow(): void {
   }
 }
 
-void app.whenReady().then(() => {
-  registerAssetsProtocol();
-  createWindow();
-});
+// Instancia única por directorio de datos (tests con `--dc-user-data` no se estorban). La
+// segunda ejecución termina y la primera enfoca su ventana.
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on("second-instance", () => {
+    focusExistingWindow(mainWindow);
+  });
+  void app.whenReady().then(() => {
+    const menu = appMenuTemplate(process.platform);
+    if (menu !== null) Menu.setApplicationMenu(Menu.buildFromTemplate(menu));
+    registerAssetsProtocol();
+    createWindow();
+  });
+}
 
 app.on("window-all-closed", () => {
   app.quit();

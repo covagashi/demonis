@@ -226,10 +226,20 @@ assets con `fetch` y `Assets.load` de Pixi a `window.dc.assetsBaseUrl` (`"dca://
 - El `main` nunca evalúa contenido, solo lee `AYK` con una regex anclada.
 - Sin logs de líneas ni de secretos (S11).
 
-## Empaquetado (aviso para T5)
+## Empaquetado (aviso para T5 y sprint 31, T1)
 
 `electron-vite` 5 externaliza por defecto (`build.externalizeDeps: true`) todo lo que está en
 `dependencies` del `package.json` de `@dc/desktop` en `main` y `preload`. Un paquete del
 workspace externalizado no carga (sus `exports` apuntan a `.ts`) y el preload con sandbox no
 puede hacer `require` de nada salvo `electron`. Por eso los paquetes `@dc/*` van en
 `devDependencies` de `@dc/desktop` (se empaquetan dentro del bundle).
+
+Sprint 31, T1: `electron-builder` (`apps/desktop/electron-builder.yml`) empaqueta `out/**` y
+`package.json` en `app.asar`; `electron-updater` es el único `dependencies` de `@dc/desktop` (el
+`main` lo externaliza y electron-builder lo copia con sus dependencias). `pixi.js`, `react` y
+`react-dom` van en `devDependencies` porque solo los usa el renderer, que Vite empaqueta. Los
+fusibles de Electron se fijan en `scripts/afterPack.cjs`: sin `RunAsNode`, sin
+`NODE_OPTIONS` ni `--inspect`, con validación de integridad del asar (Windows y macOS) y
+`OnlyLoadAppFromAsar`. `requestSingleInstanceLock()` va tras fijar `userData`, de modo que
+`--dc-user-data` da una instancia por directorio. El menú de aplicación solo existe en macOS
+(`appMenuTemplate`).
