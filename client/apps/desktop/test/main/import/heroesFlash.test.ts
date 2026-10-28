@@ -1,4 +1,5 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -9,6 +10,7 @@ import {
   createHeroesFlashImporter,
   ImportError,
   MAX_IMPORT_FILE_BYTES,
+  nodeImportFs,
 } from "../../../src/main/import/heroesFlash";
 import { createStore } from "../../../src/main/store";
 
@@ -43,13 +45,7 @@ async function setup(pick: "dir" | null = "dir") {
   const store = createStore({ dir: userData, fs: nodeFs });
   const importer = createHeroesFlashImporter({
     store,
-    fs: {
-      size: async (p) => {
-        const t = await nodeFs.readText(p);
-        return t === null ? null : Buffer.byteLength(t);
-      },
-      readText: (p) => nodeFs.readText(p),
-    },
+    fs: nodeImportFs,
     pickFolder: async () => (pick === null ? null : source),
   });
   return { source, store, importer };
@@ -144,5 +140,40 @@ describe("main heroes flash importer", () => {
         "no es un JSON legible",
       ]),
     );
+  });
+
+  it("reads only regular files, never a fifo or a directory", async () => {
+    const { source, importer } = await setup();
+    await mkdir(join(source, "saved-team.json"));
+    await writeFile(join(source, "heroes-controls.json"), "{}");
+    if (process.platform !== "win32") {
+      // Una FIFO sin escritor bloquearía `readFile` para siempre (y el canal, con `busy`).
+      execFileSync("mkfifo", [join(source, "team-preferences.json")]);
+    }
+    const preview = await importer.preview();
+    const reasons = Object.fromEntries(
+      preview.report.map((r) => [r.file, r.skipped[0]?.reason]),
+    );
+    expect(reasons["saved-team.json"]).toBe("no es un fichero");
+    if (process.platform !== "win32") {
+      expect(reasons["team-preferences.json"]).toBe("no es un fichero");
+    }
+  }, 5000);
+
+  it("reads at most the limit and reports missing files", async () => {
+    const dir = await temp();
+    const path = join(dir, "x.json");
+    expect(await nodeImportFs.read(path, MAX_IMPORT_FILE_BYTES)).toEqual({
+      kind: "missing",
+    });
+    await writeFile(path, "y".repeat(MAX_IMPORT_FILE_BYTES + 10));
+    expect((await nodeImportFs.read(path, MAX_IMPORT_FILE_BYTES)).kind).toBe(
+      "tooLarge",
+    );
+    await writeFile(path, '{"a":1}');
+    expect(await nodeImportFs.read(path, MAX_IMPORT_FILE_BYTES)).toEqual({
+      kind: "ok",
+      text: '{"a":1}',
+    });
   });
 });

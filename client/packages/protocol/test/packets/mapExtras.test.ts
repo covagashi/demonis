@@ -69,6 +69,20 @@ describe("map extras packets", () => {
     expect(parse("GDO+299;289").kind).toBe("malformed");
   });
 
+  it("parses a park object without durability record", () => {
+    // `GameMap.getObjects` escribe `<celda>;<plantilla>;1;` + `getObjDurable(celda)`, que es ""
+    // si la celda no está en `objDurab` (se cargan por separado, `MountPark.java:49-89`).
+    expect(parse("GDO+10;7033;1;|20;7034;1;80;6")).toEqual({
+      kind: "map.groundObjects",
+      op: "add",
+      objects: [
+        { cell: 10, templateId: 7033, mode: 1 },
+        { cell: 20, templateId: 7034, mode: 1, durability: [80, 6] },
+      ],
+    });
+    expect(parse("GDO+10;7033;1;5").kind).toBe("malformed");
+  });
+
   it("parses Oa with empty and filled accessories", () => {
     expect(parse("Oa38|,,,,")).toEqual({
       kind: "actor.accessories",

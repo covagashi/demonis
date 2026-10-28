@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,7 +46,7 @@ import {
   REMOTE_DEBUG_SWITCHES,
   remoteDebugArgs,
 } from "./hardening";
-import { createHeroesFlashImporter } from "./import/heroesFlash";
+import { createHeroesFlashImporter, nodeImportFs } from "./import/heroesFlash";
 import { registerImportHandlers } from "./import/importHandlers";
 import {
   isTestEnv,
@@ -334,16 +333,7 @@ function createWindow(): void {
     windowId: contents.id,
     importer: createHeroesFlashImporter({
       store,
-      fs: {
-        size: async (path) => {
-          try {
-            return (await stat(path)).size;
-          } catch {
-            return null;
-          }
-        },
-        readText: (path) => nodeFs.readText(path),
-      },
+      fs: nodeImportFs,
       pickFolder: async () => {
         const picked = await dialog.showOpenDialog(win, {
           properties: ["openDirectory"],

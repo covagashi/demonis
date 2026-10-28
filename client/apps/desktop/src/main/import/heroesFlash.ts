@@ -7,6 +7,9 @@
  * confirmación del usuario) escribe en el `store`.
  */
 
+import { constants } from "node:fs";
+import { open, stat } from "node:fs/promises";
+
 import {
   EMPTY_HEROES_ROSTER,
   HEROES_FLASH_FILES,
@@ -39,11 +42,60 @@ export class ImportError extends Error {
   }
 }
 
+export type ImportRead =
+  | { kind: "missing" }
+  | { kind: "notFile" }
+  | { kind: "tooLarge" }
+  | { kind: "ok"; text: string };
+
 export interface ImportFs {
-  /** Tamaño en bytes, o `null` si no existe. */
-  size(path: string): Promise<number | null>;
-  readText(path: string): Promise<string | null>;
+  /** Lee un fichero regular de como mucho `maxBytes` (nunca más, aunque crezca mientras se lee). */
+  read(path: string, maxBytes: number): Promise<ImportRead>;
 }
+
+/**
+ * Lectura real (revisión final del sprint 32): solo ficheros regulares (una FIFO o un dispositivo
+ * con tamaño 0 bloquearían `readFile` o no acabarían nunca), abiertos sin bloquear y leídos hasta
+ * `maxBytes + 1` bytes.
+ */
+export const nodeImportFs: ImportFs = {
+  async read(path, maxBytes) {
+    let info: Awaited<ReturnType<typeof stat>>;
+    try {
+      info = await stat(path);
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code === "ENOENT") {
+        return { kind: "missing" };
+      }
+      throw err;
+    }
+    if (!info.isFile()) return { kind: "notFile" };
+    if (info.size > maxBytes) return { kind: "tooLarge" };
+    const handle = await open(
+      path,
+      constants.O_RDONLY | (constants.O_NONBLOCK ?? 0),
+    );
+    try {
+      if (!(await handle.stat()).isFile()) return { kind: "notFile" };
+      const buffer = Buffer.alloc(maxBytes + 1);
+      let length = 0;
+      while (length < buffer.length) {
+        const { bytesRead } = await handle.read(
+          buffer,
+          length,
+          buffer.length - length,
+          length,
+        );
+        if (bytesRead === 0) break;
+        length += bytesRead;
+      }
+      if (length > maxBytes) return { kind: "tooLarge" };
+      return { kind: "ok", text: buffer.toString("utf8", 0, length) };
+    } finally {
+      await handle.close();
+    }
+  },
+};
 
 export interface HeroesFlashImporter {
   /** Abre el selector, lee, importa y deja el resultado pendiente. */
@@ -89,15 +141,17 @@ export function createHeroesFlashImporter(opts: {
       for (const name of Object.values(HEROES_FLASH_FILES)) {
         const path = joinPath(dir, name);
         try {
-          const size = await fs.size(path);
-          if (size === null) continue;
-          if (size > MAX_IMPORT_FILE_BYTES) {
+          const read = await fs.read(path, MAX_IMPORT_FILE_BYTES);
+          if (read.kind === "missing") continue;
+          if (read.kind === "notFile") {
+            unreadable.push({ path: name, reason: "no es un fichero" });
+            continue;
+          }
+          if (read.kind === "tooLarge") {
             unreadable.push({ path: name, reason: "el fichero supera 1 MB" });
             continue;
           }
-          const text = await fs.readText(path);
-          if (text === null) continue;
-          files[name] = JSON.parse(text) as unknown;
+          files[name] = JSON.parse(read.text) as unknown;
         } catch {
           unreadable.push({ path: name, reason: "no es un JSON legible" });
         }

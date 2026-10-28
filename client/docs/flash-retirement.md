@@ -12,19 +12,20 @@ Fuentes: `docs/parity/protocol.md` y `exclusions.json` (T1 y T3), `docs/parity/r
 ## 1. Criterios de salida
 
 Cada criterio se comprueba con un comando o un documento. «Estado» es lo medido el 28-oct-2026 en la ROG Ally
-(Linux), `main` en `49096fbb` (T1 a T6 y T8 fusionados; T4.3, que arregla `OC` y `Gf`, sigue en su worktree).
+(Linux). T7 midió sobre `main` en `49096fbb` (T1 a T6 y T8 fusionados; T4.3 en su worktree); la revisión final
+(ronda 1) repitió C1, C6, C8 y C9 sobre `5551b30e` (con T4.3) más sus arreglos y pasó a C5 la ejecución final de T4.3.
 
 | # | Criterio | Cómo se comprueba | Estado medido | ¿Cumple? |
 |---|---|---|---|---|
-| C1 | Protocolo sin bloqueos | `pnpm parity` termina con código 0 | `428 filas; 255 ok, 34 sinGolden, 68 falta, 71 excluido, 0 desconocido`; `error: 68 filas falta o desconocido sin excluir`, código 1 (`pnpm parity -- --check`, 28-oct 11:25) | No. Los 68 `falta` son P1 y P2; se cumple con la firma del grupo B o implementándolos |
+| C1 | Protocolo sin bloqueos | `pnpm parity` termina con código 0 | Revisión final: `428 filas; 257 ok, 33 sinGolden, 67 falta, 71 excluido, 0 desconocido`; `error: 67 filas falta o desconocido sin excluir`, código 1 (T7 midió 68 `falta`: T4.3 implementó `Gf` S→C y dio golden a `OC`) | No. Los 67 `falta` son P1 y P2; se cumple con la firma del grupo B o implementándolos |
 | C2 | Exclusiones firmadas | `exclusions.json` sin `signedBy: null` | 72 entradas (71 filas de `protocol.md` más `HT`, que no tiene fila), las 72 con `signedBy: null` | No, falta la firma del grupo A |
 | C3 | Sin P0 abiertos | `docs/parity/review.md`, tabla «Huecos» | Los 11 P0 (H01 a H03, H05 a H10, H13, H14) cerrados por T4.1 y T4.2 con test en verde; `protocol.md` con 0 `desconocido` | Sí |
 | C4 | Rendimiento | `pnpm perf -- --compare` | Código 0 (T6, xvfb a 1920x1080): fotograma p95 de 8,4 ms en los cuatro escenarios, cambio de héroe 7,3 ms (tope 150), 1.148 MB con 8 sesiones (tope 1.536), arranque 787 ms (tope 3.000). Cambio de mapa p95 256,1 ms frente a 250: pasa solo por la firma provisional de `waivers` | Sí con la firma del grupo C. Falta medir en el PC de referencia del usuario (Windows) |
-| C5 | Resistencia | `pnpm soak -- --heroes 8 --minutes 30` da `0 unknown, 0 malformed, 0 disconnects` | `11 unknown, 0 malformed, 0 disconnects` (T6, ejecución 4): `OC\|` 8 y `Gf` 3; 0 errores del `main` y del renderer; 120 de 120 mapas; memoria del renderer +8,0 % (tope +10 %) | No. T4.3 implementa `OC\|` y `Gf` S→C y relanza la prueba |
-| C6 | Paquete sin Flash | `pnpm --filter @dc/release start scan-package --dir apps/desktop/dist/linux-unpacked` | `OK 290 ficheros, 303742122 bytes` (28-oct 11:25, sobre la construcción de las 01:51, anterior a T4, T5 y T6) | Sí en Linux. Repetir sobre la construcción candidata; Windows y macOS pendientes (sprint 31, T9) |
+| C5 | Resistencia | `pnpm soak -- --heroes 8 --minutes 30` da `0 unknown, 0 malformed, 0 disconnects` | T4.3, ejecución 6 (con `OC\|`, `Gf` y el segmento vacío de `parseItemEffects`): `0 unknown, 0 malformed, 0 disconnects`; 153.887 paquetes, 132 de 132 mapas, 13 peleas, 59 cambios de héroe, 0 errores del `main` y del renderer; memoria del renderer +6,1 % (tope +10 %); `1 passed (31.0m)`. T6, ejecución 4, había dado `11 unknown` (`OC\|` 8 y `Gf` 3) | Sí |
+| C6 | Paquete sin Flash | `pnpm --filter @dc/release start scan-package --dir apps/desktop/dist/linux-unpacked` | Revisión final, construcción nueva (`pnpm release:build`, 28-oct 12:58, `5551b30e` con los arreglos de la revisión; AppImage, `deb` y `linux-unpacked`): `scan-package --all` da `OK 290 ficheros, 303827155 bytes`, código 0 | Sí en Linux. Windows y macOS pendientes (sprint 31, T9) |
 | C7 | Importador probado con datos reales | Importar la carpeta real del Héroes Flash del usuario desde el panel Héroes («Importar desde el Héroes anterior») y revisar el informe | No hay datos reales en esta máquina (T5: el Héroes Flash guarda junto a su código, `app-main.cjs:36,38,151`); tests con ficheros sintéticos en verde | No, pendiente del usuario |
-| C8 | Calidad del repo | `pnpm check` | Verde en el último merge medido (T6: 456 ficheros de test, 3.675 tests) | Sí |
-| C9 | e2e del bot y de la app | `pnpm test:e2e` y `pnpm test:ui` | No se lanzaron en T7: usan el mismo Docker que la prueba de resistencia de T4.3 en curso, y ninguna tarea del sprint 32 los ha lanzado completos | Sin medir; se repiten con la versión candidata |
+| C8 | Calidad del repo | `pnpm check` | Revisión final: código 0; 459 ficheros de test, 3.710 tests; Biome con 42 avisos (los mismos que antes), knip y dependency-cruiser limpios | Sí |
+| C9 | e2e del bot y de la app | `pnpm test:e2e` y `pnpm test:ui` | Revisión final: `pnpm test:e2e` completo, 23 ficheros y 56 tests en verde (18,3 min; antes hubo que quitar del inventario de Dcuno tres pilas que habían dejado ejecuciones interrumpidas). `pnpm test:ui`: proyecto `ui` completo, ver `sprints/reports/sprint-32-final.md` (UI2) | UI2 |
 
 Lo que **no** es criterio de salida (no bloquea, queda en el backlog o para el usuario): las capturas del Flash de
 las 33 pantallas sin referencia (`fixtures/visual/parity/pairs.json`, `flashPending`), la medida del Héroes Flash
@@ -163,7 +164,7 @@ Lista exacta de lo que el usuario firma. Cada grupo lleva la recomendación de T
 Recomendación de conjunto: firmar las 72. Todas tienen cita del Java o del AS2 y ninguna llega en juego normal
 (la prueba de resistencia de 30 minutos no vio ninguna).
 
-### B. Los 68 `falta` P1 y P2 (pregunta 5 del sprint)
+### B. Los 67 `falta` P1 y P2 (pregunta 5 del sprint; T7 contó 68)
 
 Propuesta: diferirlos con firma para que `pnpm parity` salga en 0 y pueda empezar la fase 0, con condiciones de
 fase para los P1 que dejan al personaje bloqueado o quitan una función de uso diario.
@@ -186,11 +187,11 @@ fase para los P1 que dejan al personaje bloqueado o quitan una función de uso d
 | H38, objetos vivos | P2 | `Of`, `Os`, `Ox`, `Ol` C→S; `OCK` S→C | 5 | Diferir |
 | H39, libro de artesanos | P2 | `EJ` S→C y C→S; `Ej` S→C; `EW` C→S | 4 | Diferir |
 | H40, árbol de monturas y cercado | P2 | `Ew` S→C, `Ro` C→S | 2 | Diferir |
-| H43, retos y casilla marcada | P2 | `Gd` C→S; `Gf` S→C y C→S | 3 | Diferir. T4.3 implementa `Gf` S→C (sale de esta lista si se fusiona) |
+| H43, retos y casilla marcada | P2 | `Gd` y `Gf` C→S | 2 | Diferir. `Gf` S→C ya está implementado (T4.3) |
 | H47, reinicio de características | P2 | `Apc`, `Apk` C→S | 2 | Diferir |
 | H50, ir junto a la pareja | P2 | `FJ` C→S | 1 | Diferir |
 | H51, acciones menores del mundo | P2 | `GA507`, `GA618`, `GA619`, `GA906`, `GA909`, `GP`, `GF`, `AR`, `eD` C→S; `GDE`, `AC`, `OrM`, `eUE` S→C | 13 | Diferir |
-| **Total** | | P1 24, P2 44 | **68** | |
+| **Total** | | P1 24, P2 43 | **67** | |
 
 Los huecos P1 y P2 sin prefijo `falta` (H11, H22, H23, H25 a H29, H31 a H33, H35, H36, H41, H42, H44 a H46, H48,
 H49, H52, H53) no necesitan firma: ya están en `docs/backlog.md` («Sprint 32: huecos de paridad»).

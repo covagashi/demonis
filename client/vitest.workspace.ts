@@ -33,7 +33,8 @@ export default defineWorkspace([
     },
   },
   {
-    // PENDIENTE-USUARIO: tests de transporte y bot que leen fixtures/golden/login/ok.jsonl.
+    // Tests de transporte y bot sobre capturas reales (los goldens de login, cuenta y entrada los
+    // grabó el bot en la revisión final del sprint 32); `path-parity` sigue PENDIENTE-USUARIO.
     test: {
       name: "transport-golden",
       include: [

@@ -36,10 +36,11 @@ test("bridge exposes only the C2 surface", async () => {
     launched = await launchApp();
     const { page } = launched;
     const keys = await page.evaluate(() => Object.keys(window.dc).sort());
-    // Sprint 31 amplía C2 con `assets` y `updates` (T3 y T5).
+    // Sprint 31 amplía C2 con `assets` y `updates` (T3 y T5); el sprint 32, con `importer` (T5).
     expect(keys).toEqual([
       "assets",
       "assetsBaseUrl",
+      "importer",
       "net",
       "secrets",
       "store",

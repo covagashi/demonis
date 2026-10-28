@@ -1,0 +1,37 @@
+{
+  "dialog": {
+    "D/a/31121": "Entregar 2 Campanilla de invierno a Bisale Vinlenta",
+    "D/a/31139": "Entregar 40 Ortide a Éric Azaraille",
+    "D/a/31140": "Entregar 5 Misterbe a Éric Azaraille",
+    "D/a/31143": "Entregar 5 Tamarindo Gard a Éric Azaraille",
+    "D/a/31150": "Entregar 10 Campanilla de invierno fresca a Éric Azaraille",
+    "D/a/31833": "Entregar 2 Campanilla de invierno",
+    "D/a/32093": "Fabricar Pan de Frostiz — Panadero 100: 1 Frostiz, 2 Campanilla de invierno, 1 Agua calma",
+    "D/a/32094": "Fabricar Poción Torboyo — Alquimista 100: 2 Frostiz, 1 Campanilla de invierno, 1 Agua calma",
+    "D/a/32095": "Fabricar Pescaílla en fricasé — Pescadero 100: 2 Campanilla de invierno, 1 Pescaílla, 1 Agua calma",
+    "D/q/32044": "Busco flores para nuestros estudios botánicos. Las dos búsquedas son excluyentes: aceptar las semillas cierra las misiones de flores, y viceversa. Los ejemplares comunes están en las criaturas indicadas. Para los raros, tu diario indica las coordenadas: usa .fouiller en cada mapa. Solo una recolección por lugar y por misión. El encargo también recuerda los lugares que faltan. Trae los objetos aquí para completar cada misión. Propongo también un abastecimiento diario a los maestros alquimistas (nivel 100). Tu diario indica cinco mapas de recolección. Usa .fouiller en cada uno; las muestras son personales y el oficio sigue siendo necesario. Trae después el total aquí. El mismo contrato puede retomarse veinticuatro horas después de su fin. Para las investigaciones de Albert, te daré el ajenjo tras las disculpas de Gneux. Llévaselo a cambio de su agua de mar. Esta criatura de los estanques supera mis conocimientos. Para «Un volcán se apaga», busca a Kimiya fuera de Frigost, en Otomai [-49,9]. Para «Calefacción a bajo coste», confíame el Atomístico escoltado desde Pleni. Lo guardo mientras reúnes diez Rosas para Lysa: Atomísticos (100 %), Sapos y Solfatáricos (20 %) de las Lágrimas. Después encuentra cinco Rosas Ejoséphine en los lugares indicados en tu diario, con .fouiller. Judas, liberado del maleficio, espera aquí; háblale tras las entregas y acompáñalo de vuelta con Pleni. Para el suero de la verdad, trae la piedra llena de Kaniglou, y luego toma el Suero de Mansot con Albert [-80,-45]. Tras esta conversación: .fouiller en el puerto [-85,-36] para el guano, cerca del ayuntamiento [-77,-42] para dos Campanillas de invierno, y en el templo Zurcarák [-1,-5] para la Hierba gatera. Estas recolecciones Demonis están limitadas a los suministros de esta misión y no añaden ninguna cosecha de oficio. Luego entrégame los cuatro ingredientes, por separado y en el orden del diario. Para el Amuleto Ementario, consulta a Mago de Zo en su emplazamiento nativo de Retro [-5,-12]. Mi taller fabrica la Cuerda de escalada con 30 Cáñamos y 6 Hilos de Seda: el Hilo de Nefileuse moderno ausente se reemplaza por un Hilo de Seda adicional. El Frasco de elemento sigue vendiéndose en los alquimistas nativos. Para Imagarihs, trae cinco residuos recogidos tras su rescate, luego las hojas de las murallas [-62,-73], luego los pétalos de Bisale. Cada entrega se consume una sola vez; el último ingrediente da el antídoto. Para Emma, trae las galletas que confió Mina y luego escucha mi análisis.",
+    "D/q/32057": "Unas ratas bougris han invadido los alrededores de mi sótano y mi pobre Kiki está en peligro. Acepta mi petición y luego elige cazar al grupo. Hay que vencer a las ocho ratas juntas. Si fracasas, vuelve a verme para intentarlo de nuevo. Tus compañeros pueden ayudarte. Vuelve a hablarme tras la victoria. Para Albert, después de nuestra conversación, usa .fouiller aquí para tomar una botella de mi frisvino artesanal. Esta reserva exterior sustituye al sótano moderno ausente; no se simula ningún combate contra ratas. Para el zumo, también vendo el Frisvino común a dos kamas la botella tras tu encuentro con Gormor; esta venta es una adaptación Demonis distinta de la botella personal para Albert.",
+    "D/q/32084": " Para «Apilar pinos», te confío una carga de troncos personales. Entrégala al Jefe Rhonté en [-76,-33], luego vuelve aquí [-65,-50] a por la siguiente. Hacen falta cuatro cargas: solo puedes llevar una a la vez. Tras la cuarta, trae el recibo fechado del Jefe para cobrar tu recompensa. No tienes que cortar ningún pino nuevo: estos troncos de misión salen de mis existencias. En Demonis, hacen falta veinticuatro horas tras el fin antes de retomar esta ronda diaria. Tras nuestra conversación para Albert, cambio un Écumouth vivo por cinco Pelos de Smilomouth y cinco Cueros de Sanglacier. Mi taller para alquimistas de nivel 30 exprime el zumo con un Écumouth vivo, una Bellota del Écumouth, diez Aguas tranquilas, cinco Frigrowkas y cinco Frisvino. Todos los ingredientes se consumen juntos; sin experiencia de oficio. El tiempo narrativo de prensado no es una espera en juego.",
+    "D/q/32100": " Los incidentes me recuerdan los antiguos sabotajes de la obra de Harebourg. Consulta las revistas conservadas por Hyppolite [-79,-42]; mencionan a Dolores Kimo. Aún no has terminado tus penas. Tras la llegada de los colonos, los espíritus se han mostrado cada vez más distantes. Hoy en día permanecen a salvo de las miradas y solo se manifiestan en muy raras ocasiones. Por suerte, sé cómo llamar su atención. Toma estos recursos y úsalos como ofrendas en los lugares que te indicaré. Adaptación Demonis: para «Quien dice bálsamo», realizo el ensamblaje sin oficio a cambio de los ocho ingredientes originales, todos consumidos: Huesos sagrados×1, Obsidiana×7, Campanilla de invierno×1, Pan de Frostiz×1, Piruta×1, Madera de Tremble×7, Vómer de Apériglours×1, Corteza de Abrazif×1. Entrego los cuchillos y las cuatro ofrendas una sola vez. Ritos sucesivos: Mansot [-59,-57], Givrefoux [-76,-78], Silvano [-79,-68], Glourson [-71,-75]; .fouiller y luego hablar con el punto espiritual. Mi taller y sus demás servicios no se trasladan."
+  },
+  "items": {
+    "I/u/172546/d": "Esta lágrima, sin ninguna relación con la Lubina Mericana, simboliza la irreductibilidad ante la opresión.",
+    "I/u/172602/n": "Campanilla de invierno fresca"
+  },
+  "npc": {
+    "N/d/98706/n": "Zobie la espuma"
+  },
+  "quests": {
+    "Q/o/4093/p/0": "Entregar 2 Campanilla de invierno a Bisale Vinlenta (.fouiller: [-79,-48] [-74,-47])",
+    "Q/o/4104/p/0": "Entregar 40 Ortide a Éric Azaraille",
+    "Q/o/4105/p/0": "Entregar 5 Misterbe a Éric Azaraille (.fouiller: [-78,-69] [-78,-70] [-79,-69] [-78,-68] [-77,-69])",
+    "Q/o/4107/p/0": "Entregar 5 Tamarindo Gard a Éric Azaraille (.fouiller: [-66,-66] [-65,-66] [-66,-65] [-66,-67] [-67,-66])",
+    "Q/o/4111/p/0": "Entregar 10 Campanilla de invierno fresca a Éric Azaraille (.fouiller: [-70,-45] [-66,-52] [-68,-54] [-71,-45] [-68,-55])",
+    "Q/o/4368/p/0": "Entregar 5 Piruta a Bambelle",
+    "Q/o/4438/p/0": "Reclutamiento: Zobie la espuma",
+    "Q/o/4547/p/0": "Recoger el frisvino artesanal: .fouiller junto a Grand-père (reserva exterior Demonis)",
+    "Q/o/4548/p/0": "Entregar 1 Frisvino artesanal a Albert Paisse",
+    "Q/o/4831/p/0": "Entregar 2 Campanilla de invierno",
+    "Q/o/5112/p/0": "Entregar 20 Frisvino a la Séninchale"
+  }
+}

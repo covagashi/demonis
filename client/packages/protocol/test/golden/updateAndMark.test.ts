@@ -4,9 +4,10 @@ import { goldenFiles } from "./files";
 import { parseGoldenFile, parseInLines } from "./harness";
 
 // Sprint 32, T4.3 (`OC|` y `Gf`, hallados por la prueba de resistencia de T6): cada línea `in` de
-// las capturas que empieza por estos prefijos debe tener parser. Los ejemplos de
-// `item/update.jsonl` y `fight/cellmark.jsonl` están construidos con el formato exacto del Java
-// (`SocketManager.java:113-118`, `1904-1921`); no existía captura real.
+// las capturas que empieza por estos prefijos debe tener parser. Las dos capturas son reales:
+// `item/update.jsonl`, de la prueba de resistencia; `fight/cellmark.jsonl`, grabada con
+// `tools/bot/scripts/record-cellmark.ts` (revisión final del sprint 32, que quitó las líneas
+// construidas a mano).
 const PREFIXES = ["OC|", "Gf"] as const;
 
 describe("golden item update and cell mark", () => {

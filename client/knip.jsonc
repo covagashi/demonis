@@ -7,8 +7,9 @@
     "types": "warn",
     "duplicates": "warn"
   },
-  // Binarios del sistema que el pipeline y tools/rules-ref lanzan como procesos.
-  "ignoreBinaries": ["php", "uv", "java", "javac"],
+  // Binarios del sistema que el pipeline y tools/rules-ref lanzan como procesos; `mkfifo`, el test
+  // del importador del Héroes Flash (Linux y macOS).
+  "ignoreBinaries": ["php", "uv", "java", "javac", "mkfifo"],
   "ignore": [
     // Material de investigación y scripts de documentación, fuera del código.
     "docs/research/**",

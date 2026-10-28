@@ -322,6 +322,9 @@ function parseGroundObjects(line: string): MapGroundObjectsPacket {
   const objects: MapGroundObject[] = [];
   for (const raw of body.slice(1).split("|")) {
     const f = raw.split(";");
+    // `<celda>;<plantilla>;1;` sin durabilidad: `getObjDurable` devuelve "" si la celda no está en
+    // `objDurab` (`area/map/GameMap.java:2236-2237,2244-2253`); revisión final del sprint 32.
+    if (f.length === 4 && f[3] === "") f.pop();
     if (f.length !== 3 && f.length !== 5) {
       fail(`GDO: se esperaban 3 o 5 campos, llegaron ${f.length}`);
     }

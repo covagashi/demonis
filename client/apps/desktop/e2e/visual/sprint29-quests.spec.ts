@@ -20,7 +20,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import { closeApp, type Launched, launchApp } from "../harness";
 import { expectMapDrawn, requireAssets } from "../worldHarness";
@@ -106,6 +106,20 @@ async function openJournal(page: Page) {
   return win;
 }
 
+/**
+ * Elige la misión de Frigost (objetivos con posición y recompensas). La lista va por nombre: con el
+ * lang traducido del sprint 32 (T8) «Sembrar mentiras» ya no es la primera.
+ */
+async function selectFrigostQuest(win: Locator) {
+  await win
+    .getByTestId("quest-row")
+    .filter({ hasText: "Sembrar mentiras" })
+    .click();
+  await expect(win.getByTestId("quest-detail")).toContainText(
+    "Sembrar mentiras",
+  );
+}
+
 test("sprint29: quests journal", async () => {
   test.setTimeout(120_000);
   let launched: Launched | undefined;
@@ -115,6 +129,7 @@ test("sprint29: quests journal", async () => {
     const win = await openJournal(page);
     await expect(win.getByTestId("quest-row")).toHaveCount(2);
     await expect(win.getByTestId("quest-detail")).toBeVisible();
+    await selectFrigostQuest(win);
     // El botón `.fouiller` se ve en el banner: el mapa 20605 es de Frigost.
     await expect(page.getByTestId("frigost-search")).toBeVisible();
     await still(page);
@@ -146,6 +161,7 @@ test("sprint29: quests position link opens the world map", async () => {
     launched = await open(scenario);
     const { page } = launched;
     const win = await openJournal(page);
+    await selectFrigostQuest(win);
     const pin = win.getByTestId("quest-pin").first();
     await expect(pin).toBeVisible();
     await pin.click();

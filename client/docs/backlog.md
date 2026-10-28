@@ -312,7 +312,7 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - **`Im` en francés.** T2 ya genera las líneas `Im` (`resolveInfo`, con `selectChatLines(state, lang)`), pero muchas claves `INFOS_`/`ERROR_` del lang `es` están en francés hasta que haya traducción (no traducir a mano).
 - **`cMK` general sin datos de objetos.** El servidor descarta `datosObjetos` en `*` (ver `docs/server-issues.md`); el e2e del sprint 16 (T6) debe enlazar el objeto por privado.
 - **Partes con lang (T2).** El reducer no tiene el lang: guarda `text`, `itemsData` e `info` crudos en la línea y unas `parts` provisionales (sin nombre de objeto ni texto `Im` real). La vista debe usar `selectChatLines(state, lang)`, nunca `line.parts` directamente. `cs` conserva `<b>`, `<i>` y `<u>` como `bold`/`italic`/`underline` de la parte `text`.
-- **Snapshot `bot-enter.golden` desfasado.** `scenario bot-enter-dctest1 matches snapshot` (excluido de `pnpm check`) ya no coincide: `channels` y las líneas `Im` de la entrada al mundo; regenerar con `-u` cuando se capturen los goldens de login.
+- (Resuelto en la revisión final del sprint 32) **Snapshot `bot-enter.golden` desfasado.** Regenerado con `-u` al grabar los goldens de login con el bot.
 
 ## Sprint 16, T5 (chat: vista)
 
@@ -580,8 +580,14 @@ Otras notas de T6b:
 - Perfilar el cambio de mapa (p95 de 244 a 259 ms; presupuesto de 250 ms): de 100 a 120 ms son la carga y la construcción de la escena; el resto ocurre entre la llegada del `GDM` y el inicio de la escena (mapas 6 y 7411, los mayores). Firmado en `waivers` de `docs/parity/perf-baseline.json`.
 - Medir en el PC de referencia del usuario (Windows, GPU real y pantalla real): `pnpm perf -- --update-baseline` allí sustituye la línea base de la Ally. Bajo xvfb los fotogramas salen a 120 Hz fijos y el p95 no distingue una escena pesada de una ligera; la CPU y la carga de escena son lo único útil.
 - Referencia del Flash (paso 4): el usuario lanza `tools/bot/scripts/measure-processes.ts` con el Héroes Flash y las 8 cuentas y pega la fila en `docs/parity/performance.md`.
-- Los 11 `unknown` que deja la resistencia tras T4.1 y T4.2: `OC|<objeto>` (`GAME_SEND_UPDATE_ITEM`, SocketManager.java:113-118; el registro solo conoce `OCO`) y `Gf<id>|<celda>` (SocketManager.java:1904-1921): implementar o excluir con motivo.
+- (Resuelto en T4.3: la ejecución 6 de la resistencia dio `0 unknown, 0 malformed, 0 disconnects`) Los 11 `unknown` que deja la resistencia tras T4.1 y T4.2: `OC|<objeto>` (`GAME_SEND_UPDATE_ITEM`, SocketManager.java:113-118; el registro solo conoce `OCO`) y `Gf<id>|<celda>` (SocketManager.java:1904-1921): implementar o excluir con motivo.
 - La planificación de Héroes rechaza agrupar a un héroe «en combate» tras un teletransporte a un mapa con grupo agresivo; la resistencia lo evita jugando la pelea, pero una pelea ajena en pleno «Preparar la selección» deja a ese héroe fuera del plan (sin reintento automático).
+
+## Sprint 32, revisión final
+
+- `pnpm test:golden` sigue con un rojo: `path-parity golden` necesita `fixtures/golden/move/*.jsonl` con `GA001` calculados por el cliente Flash (mapas 10000, 7411 y 6, sprint 11 T6). El bot no sirve (usa nuestro buscador de caminos): es una captura del oráculo con el Flash que solo puede lanzar el usuario (`tools/oracle-proxy/CAPTURAS.md`).
+- Coherencia de nombres de objeto en las traducciones de T8: la revisión unificó en `tools/pipeline/lang-es-manual.json` los 27 textos donde un objeto traducido por T8 aparecía con su nombre francés o con otro nombre (`Perce-neige`, `Campanilla de Nieve`, `Friswein`, `Ortyde`, `Mysterbe`, `Tamarin Gard`, `Zobie la mousse`, `Pyrute`, `Bar Rikain`). Quedan sin revisar los nombres de monstruos y de PNJ citados en diálogos y misiones (el glosario de T8 solo cubre clases, zonas y nombres propios) y los genéricos como `Chacha` o `Chienchien`, que T8 tradujo como palabras.
+- Importador del Héroes Flash, «Combinar»: los conflictos de los atajos nativos importados se resuelven contra los atajos por defecto y los de Héroes importados, no contra los que el usuario ya tenía cambiados en `settings.shortcuts`; un choque así no rompe la carga (`parseSettings` solo corrige las acciones fijas), pero deja dos acciones con la misma tecla hasta que el usuario lo cambie en Opciones.
 
 ## Sprint 32: huecos de paridad
 
