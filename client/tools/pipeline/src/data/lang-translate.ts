@@ -628,7 +628,14 @@ export function buildGlossary(
     for (const [key, f] of fr) {
       if (!pats.some((p) => p.test(normalizeKey(key)))) continue;
       const e = es.get(key);
-      if (e === undefined || e.trim() === "" || f.trim() === "") continue;
+      // El lang es trae nombres «null» (área 48, Frigost): no son traducciones.
+      if (
+        e === undefined ||
+        e.trim() === "" ||
+        e.trim() === "null" ||
+        f.trim() === ""
+      )
+        continue;
       const t = f.trim();
       if (t.length < 4 || !/^\p{Lu}/u.test(t) || t.startsWith("/")) continue;
       if (!t.includes(" ") && lower.has(t.toLowerCase())) continue;

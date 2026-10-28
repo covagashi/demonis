@@ -679,16 +679,30 @@ exports[`actor/change.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD1",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 1,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
 ]
 `;
@@ -959,12 +973,24 @@ exports[`actor/enter.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD49",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 49,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": true,
+    "noMerchant": true,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
 ]
 `;
@@ -3176,12 +3202,24 @@ exports[`demonis/archimonster.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD49",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 49,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": true,
+    "noMerchant": true,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "canCancel": false,
@@ -5516,12 +5554,24 @@ exports[`demonis/archimonster.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD49",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 49,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": true,
+    "noMerchant": true,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
 ]
 `;
@@ -8735,12 +8785,24 @@ exports[`demonis/gladia-shop.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD255",
+    "arena": true,
+    "dungeon": true,
+    "kind": "map.capabilities",
+    "mask": 255,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": true,
+    "noMerchant": true,
+    "noPrism": true,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": true,
   },
   {
     "actorId": 38,
@@ -10803,12 +10865,24 @@ exports[`demonis/gladia-shop.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD255",
+    "arena": true,
+    "dungeon": true,
+    "kind": "map.capabilities",
+    "mask": 255,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": true,
+    "noMerchant": true,
+    "noPrism": true,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": true,
   },
   {
     "kind": "demonis.gladiaState",
@@ -14749,12 +14823,24 @@ exports[`demonis/gladia-start-exit.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD255",
+    "arena": true,
+    "dungeon": true,
+    "kind": "map.capabilities",
+    "mask": 255,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": true,
+    "noMerchant": true,
+    "noPrism": true,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": true,
   },
   {
     "actorId": 40,
@@ -15673,12 +15759,24 @@ exports[`demonis/gladia-start-exit.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD255",
+    "arena": true,
+    "dungeon": true,
+    "kind": "map.capabilities",
+    "mask": 255,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": true,
+    "noMerchant": true,
+    "noPrism": true,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": true,
   },
 ]
 `;
@@ -16467,12 +16565,24 @@ exports[`demonis/nav-autopilot.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD17",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 17,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": true,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "actorId": 38,
@@ -16703,12 +16813,24 @@ exports[`demonis/nav-autopilot.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD1",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 1,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "html": "<font color='#B9121B'><b>Autopilot :</b> destination atteinte.</font>",
@@ -17204,12 +17326,24 @@ exports[`demonis/nav-edges.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD131",
+    "arena": true,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 131,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": true,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "html": "<font color='#B9121B'><b>Autopilot :</b> destination atteinte.</font>",
@@ -27522,20 +27656,36 @@ exports[`fight/duel.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD1",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 1,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
     "html": "<font color='#B9121B'>(<b>Infos</b>) : Le WorldBoss '<b>Dragon Cochon</b>' ¡acaba de aparecer en Hotomani! ¿Estarás a la altura para vencerle?</font>",
@@ -31894,12 +32044,24 @@ exports[`fight/pvm.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD1",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 1,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
 ]
 `;
@@ -31977,8 +32139,9 @@ exports[`fight/rejoin.jsonl > matches snapshot 1`] = `
     "percent": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "YRC1|base|true",
+    "colorMode": "base",
+    "enabled": true,
+    "kind": "demonis.runeShield",
   },
   {
     "classId": 8,
@@ -33154,8 +33317,8 @@ exports[`fight/rejoin.jsonl > matches snapshot 1`] = `
     "publicSlots": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "ZS0",
+    "alignment": 0,
+    "kind": "char.alignment",
   },
   {
     "kind": "chat.channels",
@@ -33163,12 +33326,1780 @@ exports[`fight/rejoin.jsonl > matches snapshot 1`] = `
     "on": true,
   },
   {
-    "kind": "unknown",
-    "raw": "al|0;0|1;0|2;0|3;0|4;0|5;0|6;0|7;0|8;0|9;0|10;0|11;0|12;0|13;0|14;0|15;0|16;0|17;0|18;0|19;0|20;0|21;0|22;0|23;0|25;0|26;0|27;0|28;0|29;0|30;0|31;0|32;0|33;0|34;0|35;0|37;0|38;0|39;0|41;0|42;0|43;0|44;0|45;0|46;0|47;0|48;0|49;0|50;0|51;0|53;0|54;0|55;0|56;0|57;0|59;0|61;0|62;0|63;0|64;0|65;0|66;0|67;0|68;0|69;0|70;0|71;0|72;0|73;0|74;0|75;0|76;0|1100;0|77;0|1101;0|78;0|1102;0|79;0|1103;0|80;0|1104;0|81;0|1105;0|82;0|1106;0|83;0|1107;0|84;0|1108;0|85;0|1109;0|86;0|1110;0|87;0|1111;0|88;0|1112;0|89;0|1113;0|1114;0|91;0|1115;0|92;0|1116;0|93;0|1117;0|94;0|1118;0|95;0|1119;0|96;0|1120;0|97;0|1121;0|98;0|1122;0|99;0|1123;0|100;0|1124;0|101;0|1125;0|102;0|1126;0|103;0|1127;0|1128;0|105;0|1129;0|106;0|1130;0|107;0|1131;0|108;0|1132;0|109;0|1133;0|110;0|1134;0|111;0|1135;0|112;0|1136;0|113;0|114;0|115;0|116;0|117;0|118;0|119;0|120;0|121;0|122;0|123;0|124;0|125;0|126;0|127;0|128;0|129;0|130;0|131;0|132;0|133;0|134;0|135;0|136;0|137;0|138;0|139;0|140;0|141;0|143;0|144;0|145;0|146;0|147;0|148;0|149;0|150;0|151;0|152;0|153;0|154;0|155;0|156;0|157;0|158;0|159;0|161;0|162;0|163;0|164;0|165;0|166;0|167;0|168;0|169;0|170;0|171;0|173;0|174;0|175;0|177;0|178;0|179;0|180;0|181;0|182;0|200;0|201;0|202;0|203;0|204;0|205;0|206;0|207;0|208;0|209;0|210;0|211;0|212;0|213;0|214;0|215;0|216;0|217;0|218;0|219;0|220;0|221;0|222;0|223;0|224;0|225;0|226;0|227;0|228;0|229;0|230;0|231;0|232;0|233;0|234;0|235;0|236;0|243;0|244;0|245;0|246;0|247;0|248;0|249;0|250;0|251;0|252;0|253;0|254;0|255;0|256;0|257;0|258;0|259;0|260;0|261;0|266;0|267;0|268;0|269;0|270;0|271;0|272;0|273;0|274;0|275;0|276;0|277;0|278;0|279;0|280;0|281;0|284;0|285;0|286;0|287;0|288;0|289;0|290;0|291;0|292;0|293;0|294;0|295;0|296;0|297;0|298;0|299;0|300;0|301;0|302;0|303;0|304;0|306;0|307;0|308;0|309;0|310;0|311;0|312;0|313;0|314;0|315;0|316;0|317;0|318;0|319;0|320;0|321;0|322;0|323;0|324;0|325;0|326;0|327;0|328;0|329;0|330;0|331;0|332;0|333;0|334;0|335;0|336;0|337;0|338;0|339;0|440;0|441;0|442;0|443;0|444;0|445;0|446;0|447;0|448;0|449;0|450;0|451;0|452;0|453;0|454;0|455;0|457;0|459;0|460;0|461;0|462;0|463;0|464;0|465;0|466;0|467;0|468;0|469;0|470;0|471;0|472;0|474;0|476;0|477;0|478;0|479;0|480;0|481;0|482;0|483;0|484;0|485;0|486;0|487;0|488;0|490;0|491;0|492;0|493;0|494;0|495;0|496;0|497;0|498;0|499;0|500;0|501;0|502;0|503;0|504;0|505;0|506;0|507;0|508;0|509;0|510;0|511;0|512;0|513;0|514;0|515;0|536;0|800;0|801;0|802;0|803;0|804;0|805;0|806;0|807;0|808;0|809;0|810;0|811;0|812;0|813;0|814;0|815;0|816;0|817;0|818;0|819;0|820;0|821;0|822;0|823;0|824;0|825;0|826;0|1021;0|1023;0",
+    "kind": "conquest.subareas",
+    "subareas": [
+      {
+        "alignment": 0,
+        "subareaId": 0,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 2,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 3,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 4,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 5,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 6,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 7,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 8,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 9,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 10,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 11,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 12,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 13,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 14,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 15,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 16,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 17,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 18,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 19,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 20,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 21,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 22,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 23,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 25,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 26,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 27,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 28,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 29,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 30,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 31,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 32,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 33,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 34,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 35,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 37,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 38,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 39,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 41,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 42,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 43,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 44,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 45,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 46,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 47,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 48,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 49,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 50,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 51,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 53,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 54,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 55,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 56,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 57,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 59,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 61,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 62,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 63,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 64,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 65,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 66,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 67,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 68,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 69,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 70,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 71,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 72,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 73,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 74,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 75,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 76,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1100,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 77,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1101,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 78,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1102,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 79,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1103,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 80,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1104,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 81,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1105,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 82,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1106,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 83,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1107,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 84,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1108,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 85,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1109,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 86,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1110,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 87,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1111,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 88,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1112,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 89,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1113,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1114,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 91,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1115,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 92,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1116,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 93,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1117,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 94,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1118,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 95,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1119,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 96,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1120,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 97,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1121,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 98,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1122,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 99,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1123,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 100,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1124,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 101,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1125,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 102,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1126,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 103,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1127,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1128,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 105,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1129,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 106,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1130,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 107,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1131,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 108,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1132,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 109,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1133,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 110,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1134,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 111,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1135,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 112,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1136,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 113,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 114,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 115,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 116,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 117,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 118,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 119,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 120,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 121,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 122,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 123,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 124,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 125,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 126,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 127,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 128,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 129,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 130,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 131,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 132,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 133,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 134,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 135,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 136,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 137,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 138,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 139,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 140,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 141,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 143,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 144,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 145,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 146,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 147,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 148,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 149,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 150,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 151,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 152,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 153,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 154,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 155,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 156,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 157,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 158,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 159,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 161,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 162,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 163,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 164,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 165,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 166,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 167,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 168,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 169,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 170,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 171,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 173,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 174,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 175,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 177,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 178,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 179,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 180,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 181,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 182,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 200,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 201,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 202,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 203,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 204,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 205,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 206,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 207,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 208,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 209,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 210,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 211,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 212,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 213,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 214,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 215,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 216,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 217,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 218,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 219,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 220,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 221,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 222,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 223,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 224,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 225,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 226,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 227,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 228,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 229,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 230,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 231,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 232,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 233,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 234,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 235,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 236,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 243,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 244,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 245,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 246,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 247,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 248,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 249,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 250,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 251,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 252,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 253,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 254,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 255,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 256,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 257,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 258,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 259,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 260,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 261,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 266,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 267,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 268,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 269,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 270,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 271,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 272,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 273,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 274,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 275,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 276,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 277,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 278,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 279,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 280,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 281,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 284,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 285,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 286,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 287,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 288,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 289,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 290,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 291,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 292,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 293,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 294,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 295,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 296,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 297,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 298,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 299,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 300,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 301,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 302,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 303,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 304,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 306,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 307,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 308,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 309,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 310,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 311,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 312,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 313,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 314,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 315,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 316,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 317,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 318,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 319,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 320,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 321,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 322,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 323,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 324,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 325,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 326,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 327,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 328,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 329,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 330,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 331,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 332,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 333,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 334,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 335,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 336,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 337,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 338,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 339,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 440,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 441,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 442,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 443,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 444,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 445,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 446,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 447,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 448,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 449,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 450,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 451,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 452,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 453,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 454,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 455,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 457,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 459,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 460,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 461,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 462,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 463,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 464,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 465,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 466,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 467,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 468,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 469,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 470,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 471,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 472,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 474,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 476,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 477,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 478,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 479,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 480,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 481,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 482,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 483,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 484,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 485,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 486,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 487,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 488,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 490,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 491,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 492,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 493,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 494,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 495,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 496,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 497,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 498,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 499,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 500,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 501,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 502,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 503,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 504,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 505,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 506,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 507,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 508,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 509,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 510,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 511,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 512,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 513,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 514,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 515,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 536,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 800,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 801,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 802,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 803,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 804,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 805,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 806,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 807,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 808,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 809,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 810,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 811,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 812,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 813,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 814,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 815,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 816,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 817,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 818,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 819,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 820,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 821,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 822,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 823,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 824,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 825,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 826,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1021,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1023,
+      },
+    ],
   },
   {
-    "kind": "unknown",
-    "raw": "eL-2145386498|0",
+    "emotes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      32,
+    ],
+    "kind": "char.emotes",
+    "mask": -2145386498,
   },
   {
     "kind": "account.restrictions",
@@ -41420,16 +43351,22 @@ exports[`friends/online-notice.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
 ]
 `;
@@ -49229,28 +51166,40 @@ exports[`heroes/commands.jsonl > matches snapshot 1`] = `
     "text": "",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
     "ambianceId": 0,
@@ -49494,20 +51443,36 @@ exports[`heroes/commands.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD777",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 777,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": true,
+    "noTeleport": true,
+    "subscribersOnly": false,
   },
   {
     "entries": [
@@ -53179,28 +55144,40 @@ exports[`heroes/prepare.jsonl > matches snapshot 1`] = `
     "width": 15,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
     "entries": [
@@ -53431,20 +55408,36 @@ exports[`heroes/prepare.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD777",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 777,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": true,
+    "noTeleport": true,
+    "subscribersOnly": false,
   },
   {
     "json": {
@@ -54218,28 +56211,40 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
     "ambianceId": 17,
@@ -54523,20 +56528,36 @@ exports[`heroes/quest-sync.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD777",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 777,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": true,
+    "noTeleport": true,
+    "subscribersOnly": false,
   },
   {
     "actorId": -2,
@@ -55734,12 +57755,24 @@ exports[`heroes/read.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD1",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 1,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "entries": [
@@ -58441,12 +60474,24 @@ exports[`heroes/read.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD1",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 1,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "json": {
@@ -59519,12 +61564,24 @@ exports[`heroes/refused.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+40|",
+    "actorId": 40,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD1",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 1,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "json": {
@@ -60337,12 +62394,16 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "actor.list",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
     "ambianceId": 6,
@@ -60862,16 +62923,30 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD0",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 0,
+    "noAggression": false,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "digits": 8,
@@ -61018,12 +63093,24 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD128",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 128,
+    "noAggression": false,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": true,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "actorId": 38,
@@ -61109,12 +63196,16 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "house.code",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
     "ambianceId": 0,
@@ -61265,16 +63356,30 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD128",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 128,
+    "noAggression": false,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": true,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "actorId": 39,
@@ -61780,12 +63885,24 @@ exports[`house/code.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD0",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 0,
+    "noAggression": false,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
 ]
 `;
@@ -62275,12 +64392,24 @@ exports[`house/map-enter.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD0",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 0,
+    "noAggression": false,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "actorId": 38,
@@ -62489,16 +64618,30 @@ exports[`house/map-enter.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD777",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 777,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": true,
+    "noTeleport": true,
+    "subscribersOnly": false,
   },
   {
     "actorId": 38,
@@ -62990,12 +65133,24 @@ exports[`house/map-enter.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD0",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 0,
+    "noAggression": false,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "actorId": -2,
@@ -63255,12 +65410,16 @@ exports[`house/trunk-code.jsonl > matches snapshot 1`] = `
     "kind": "house.code",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
     "ambianceId": 0,
@@ -63411,16 +65570,30 @@ exports[`house/trunk-code.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD128",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 128,
+    "noAggression": false,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": true,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "digits": 8,
@@ -63536,8 +65709,9 @@ exports[`hud/enter.jsonl > matches snapshot 1`] = `
     "percent": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "YRC1|base|true",
+    "colorMode": "base",
+    "enabled": true,
+    "kind": "demonis.runeShield",
   },
   {
     "classId": 8,
@@ -64721,8 +66895,8 @@ exports[`hud/enter.jsonl > matches snapshot 1`] = `
     "publicSlots": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "ZS0",
+    "alignment": 0,
+    "kind": "char.alignment",
   },
   {
     "kind": "chat.channels",
@@ -64730,12 +66904,1780 @@ exports[`hud/enter.jsonl > matches snapshot 1`] = `
     "on": true,
   },
   {
-    "kind": "unknown",
-    "raw": "al|0;0|1;0|2;0|3;0|4;0|5;0|6;0|7;0|8;0|9;0|10;0|11;0|12;0|13;0|14;0|15;0|16;0|17;0|18;0|19;0|20;0|21;0|22;0|23;0|25;0|26;0|27;0|28;0|29;0|30;0|31;0|32;0|33;0|34;0|35;0|37;0|38;0|39;0|41;0|42;0|43;0|44;0|45;0|46;0|47;0|48;0|49;0|50;0|51;0|53;0|54;0|55;0|56;0|57;0|59;0|61;0|62;0|63;0|64;0|65;0|66;0|67;0|68;0|69;0|70;0|71;0|72;0|73;0|74;0|75;0|76;0|1100;0|77;0|1101;0|78;0|1102;0|79;0|1103;0|80;0|1104;0|81;0|1105;0|82;0|1106;0|83;0|1107;0|84;0|1108;0|85;0|1109;0|86;0|1110;0|87;0|1111;0|88;0|1112;0|89;0|1113;0|1114;0|91;0|1115;0|92;0|1116;0|93;0|1117;0|94;0|1118;0|95;0|1119;0|96;0|1120;0|97;0|1121;0|98;0|1122;0|99;0|1123;0|100;0|1124;0|101;0|1125;0|102;0|1126;0|103;0|1127;0|1128;0|105;0|1129;0|106;0|1130;0|107;0|1131;0|108;0|1132;0|109;0|1133;0|110;0|1134;0|111;0|1135;0|112;0|1136;0|113;0|114;0|115;0|116;0|117;0|118;0|119;0|120;0|121;0|122;0|123;0|124;0|125;0|126;0|127;0|128;0|129;0|130;0|131;0|132;0|133;0|134;0|135;0|136;0|137;0|138;0|139;0|140;0|141;0|143;0|144;0|145;0|146;0|147;0|148;0|149;0|150;0|151;0|152;0|153;0|154;0|155;0|156;0|157;0|158;0|159;0|161;0|162;0|163;0|164;0|165;0|166;0|167;0|168;0|169;0|170;0|171;0|173;0|174;0|175;0|177;0|178;0|179;0|180;0|181;0|182;0|200;0|201;0|202;0|203;0|204;0|205;0|206;0|207;0|208;0|209;0|210;0|211;0|212;0|213;0|214;0|215;0|216;0|217;0|218;0|219;0|220;0|221;0|222;0|223;0|224;0|225;0|226;0|227;0|228;0|229;0|230;0|231;0|232;0|233;0|234;0|235;0|236;0|243;0|244;0|245;0|246;0|247;0|248;0|249;0|250;0|251;0|252;0|253;0|254;0|255;0|256;0|257;0|258;0|259;0|260;0|261;0|266;0|267;0|268;0|269;0|270;0|271;0|272;0|273;0|274;0|275;0|276;0|277;0|278;0|279;0|280;0|281;0|284;0|285;0|286;0|287;0|288;0|289;0|290;0|291;0|292;0|293;0|294;0|295;0|296;0|297;0|298;0|299;0|300;0|301;0|302;0|303;0|304;0|306;0|307;0|308;0|309;0|310;0|311;0|312;0|313;0|314;0|315;0|316;0|317;0|318;0|319;0|320;0|321;0|322;0|323;0|324;0|325;0|326;0|327;0|328;0|329;0|330;0|331;0|332;0|333;0|334;0|335;0|336;0|337;0|338;0|339;0|440;0|441;0|442;0|443;0|444;0|445;0|446;0|447;0|448;0|449;0|450;0|451;0|452;0|453;0|454;0|455;0|457;0|459;0|460;0|461;0|462;0|463;0|464;0|465;0|466;0|467;0|468;0|469;0|470;0|471;0|472;0|474;0|476;0|477;0|478;0|479;0|480;0|481;0|482;0|483;0|484;0|485;0|486;0|487;0|488;0|490;0|491;0|492;0|493;0|494;0|495;0|496;0|497;0|498;0|499;0|500;0|501;0|502;0|503;0|504;0|505;0|506;0|507;0|508;0|509;0|510;0|511;0|512;0|513;0|514;0|515;0|536;0|800;0|801;0|802;0|803;0|804;0|805;0|806;0|807;0|808;0|809;0|810;0|811;0|812;0|813;0|814;0|815;0|816;0|817;0|818;0|819;0|820;0|821;0|822;0|823;0|824;0|825;0|826;0|1021;0|1023;0",
+    "kind": "conquest.subareas",
+    "subareas": [
+      {
+        "alignment": 0,
+        "subareaId": 0,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 2,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 3,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 4,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 5,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 6,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 7,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 8,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 9,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 10,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 11,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 12,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 13,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 14,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 15,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 16,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 17,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 18,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 19,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 20,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 21,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 22,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 23,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 25,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 26,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 27,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 28,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 29,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 30,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 31,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 32,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 33,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 34,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 35,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 37,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 38,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 39,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 41,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 42,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 43,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 44,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 45,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 46,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 47,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 48,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 49,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 50,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 51,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 53,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 54,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 55,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 56,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 57,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 59,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 61,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 62,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 63,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 64,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 65,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 66,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 67,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 68,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 69,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 70,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 71,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 72,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 73,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 74,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 75,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 76,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1100,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 77,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1101,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 78,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1102,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 79,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1103,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 80,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1104,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 81,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1105,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 82,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1106,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 83,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1107,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 84,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1108,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 85,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1109,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 86,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1110,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 87,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1111,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 88,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1112,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 89,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1113,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1114,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 91,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1115,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 92,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1116,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 93,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1117,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 94,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1118,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 95,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1119,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 96,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1120,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 97,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1121,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 98,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1122,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 99,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1123,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 100,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1124,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 101,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1125,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 102,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1126,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 103,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1127,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1128,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 105,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1129,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 106,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1130,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 107,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1131,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 108,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1132,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 109,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1133,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 110,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1134,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 111,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1135,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 112,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1136,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 113,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 114,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 115,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 116,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 117,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 118,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 119,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 120,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 121,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 122,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 123,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 124,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 125,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 126,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 127,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 128,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 129,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 130,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 131,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 132,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 133,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 134,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 135,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 136,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 137,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 138,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 139,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 140,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 141,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 143,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 144,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 145,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 146,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 147,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 148,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 149,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 150,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 151,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 152,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 153,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 154,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 155,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 156,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 157,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 158,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 159,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 161,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 162,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 163,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 164,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 165,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 166,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 167,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 168,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 169,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 170,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 171,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 173,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 174,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 175,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 177,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 178,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 179,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 180,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 181,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 182,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 200,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 201,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 202,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 203,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 204,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 205,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 206,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 207,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 208,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 209,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 210,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 211,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 212,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 213,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 214,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 215,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 216,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 217,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 218,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 219,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 220,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 221,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 222,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 223,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 224,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 225,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 226,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 227,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 228,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 229,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 230,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 231,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 232,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 233,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 234,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 235,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 236,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 243,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 244,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 245,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 246,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 247,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 248,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 249,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 250,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 251,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 252,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 253,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 254,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 255,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 256,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 257,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 258,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 259,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 260,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 261,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 266,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 267,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 268,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 269,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 270,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 271,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 272,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 273,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 274,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 275,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 276,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 277,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 278,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 279,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 280,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 281,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 284,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 285,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 286,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 287,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 288,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 289,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 290,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 291,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 292,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 293,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 294,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 295,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 296,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 297,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 298,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 299,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 300,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 301,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 302,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 303,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 304,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 306,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 307,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 308,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 309,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 310,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 311,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 312,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 313,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 314,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 315,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 316,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 317,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 318,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 319,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 320,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 321,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 322,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 323,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 324,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 325,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 326,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 327,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 328,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 329,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 330,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 331,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 332,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 333,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 334,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 335,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 336,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 337,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 338,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 339,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 440,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 441,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 442,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 443,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 444,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 445,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 446,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 447,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 448,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 449,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 450,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 451,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 452,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 453,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 454,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 455,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 457,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 459,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 460,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 461,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 462,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 463,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 464,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 465,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 466,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 467,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 468,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 469,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 470,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 471,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 472,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 474,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 476,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 477,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 478,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 479,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 480,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 481,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 482,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 483,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 484,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 485,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 486,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 487,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 488,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 490,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 491,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 492,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 493,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 494,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 495,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 496,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 497,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 498,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 499,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 500,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 501,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 502,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 503,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 504,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 505,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 506,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 507,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 508,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 509,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 510,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 511,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 512,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 513,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 514,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 515,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 536,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 800,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 801,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 802,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 803,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 804,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 805,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 806,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 807,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 808,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 809,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 810,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 811,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 812,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 813,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 814,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 815,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 816,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 817,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 818,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 819,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 820,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 821,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 822,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 823,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 824,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 825,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 826,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1021,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1023,
+      },
+    ],
   },
   {
-    "kind": "unknown",
-    "raw": "eL-2145386498|0",
+    "emotes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      32,
+    ],
+    "kind": "char.emotes",
+    "mask": -2145386498,
   },
   {
     "kind": "account.restrictions",
@@ -65495,12 +69437,24 @@ exports[`hud/enter.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD777",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 777,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": true,
+    "noTeleport": true,
+    "subscribersOnly": false,
   },
 ]
 `;
@@ -67350,8 +71304,9 @@ exports[`item/inventory-basic.jsonl > matches snapshot 1`] = `
     "percent": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "YRC1|base|true",
+    "colorMode": "base",
+    "enabled": true,
+    "kind": "demonis.runeShield",
   },
   {
     "classId": 8,
@@ -68575,8 +72530,8 @@ exports[`item/inventory-basic.jsonl > matches snapshot 1`] = `
     "publicSlots": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "ZS0",
+    "alignment": 0,
+    "kind": "char.alignment",
   },
   {
     "kind": "chat.channels",
@@ -68584,12 +72539,1780 @@ exports[`item/inventory-basic.jsonl > matches snapshot 1`] = `
     "on": true,
   },
   {
-    "kind": "unknown",
-    "raw": "al|0;0|1;0|2;0|3;0|4;0|5;0|6;0|7;0|8;0|9;0|10;0|11;0|12;0|13;0|14;0|15;0|16;0|17;0|18;0|19;0|20;0|21;0|22;0|23;0|25;0|26;0|27;0|28;0|29;0|30;0|31;0|32;0|33;0|34;0|35;0|37;0|38;0|39;0|41;0|42;0|43;0|44;0|45;0|46;0|47;0|48;0|49;0|50;0|51;0|53;0|54;0|55;0|56;0|57;0|59;0|61;0|62;0|63;0|64;0|65;0|66;0|67;0|68;0|69;0|70;0|71;0|72;0|73;0|74;0|75;0|76;0|1100;0|77;0|1101;0|78;0|1102;0|79;0|1103;0|80;0|1104;0|81;0|1105;0|82;0|1106;0|83;0|1107;0|84;0|1108;0|85;0|1109;0|86;0|1110;0|87;0|1111;0|88;0|1112;0|89;0|1113;0|1114;0|91;0|1115;0|92;0|1116;0|93;0|1117;0|94;0|1118;0|95;0|1119;0|96;0|1120;0|97;0|1121;0|98;0|1122;0|99;0|1123;0|100;0|1124;0|101;0|1125;0|102;0|1126;0|103;0|1127;0|1128;0|105;0|1129;0|106;0|1130;0|107;0|1131;0|108;0|1132;0|109;0|1133;0|110;0|1134;0|111;0|1135;0|112;0|1136;0|113;0|114;0|115;0|116;0|117;0|118;0|119;0|120;0|121;0|122;0|123;0|124;0|125;0|126;0|127;0|128;0|129;0|130;0|131;0|132;0|133;0|134;0|135;0|136;0|137;0|138;0|139;0|140;0|141;0|143;0|144;0|145;0|146;0|147;0|148;0|149;0|150;0|151;0|152;0|153;0|154;0|155;0|156;0|157;0|158;0|159;0|161;0|162;0|163;0|164;0|165;0|166;0|167;0|168;0|169;0|170;0|171;0|173;0|174;0|175;0|177;0|178;0|179;0|180;0|181;0|182;0|200;0|201;0|202;0|203;0|204;0|205;0|206;0|207;0|208;0|209;0|210;0|211;0|212;0|213;0|214;0|215;0|216;0|217;0|218;0|219;0|220;0|221;0|222;0|223;0|224;0|225;0|226;0|227;0|228;0|229;0|230;0|231;0|232;0|233;0|234;0|235;0|236;0|243;0|244;0|245;0|246;0|247;0|248;0|249;0|250;0|251;0|252;0|253;0|254;0|255;0|256;0|257;0|258;0|259;0|260;0|261;0|266;0|267;0|268;0|269;0|270;0|271;0|272;0|273;0|274;0|275;0|276;0|277;0|278;0|279;0|280;0|281;0|284;0|285;0|286;0|287;0|288;0|289;0|290;0|291;0|292;0|293;0|294;0|295;0|296;0|297;0|298;0|299;0|300;0|301;0|302;0|303;0|304;0|306;0|307;0|308;0|309;0|310;0|311;0|312;0|313;0|314;0|315;0|316;0|317;0|318;0|319;0|320;0|321;0|322;0|323;0|324;0|325;0|326;0|327;0|328;0|329;0|330;0|331;0|332;0|333;0|334;0|335;0|336;0|337;0|338;0|339;0|440;0|441;0|442;0|443;0|444;0|445;0|446;0|447;0|448;0|449;0|450;0|451;0|452;0|453;0|454;0|455;0|457;0|459;0|460;0|461;0|462;0|463;0|464;0|465;0|466;0|467;0|468;0|469;0|470;0|471;0|472;0|474;0|476;0|477;0|478;0|479;0|480;0|481;0|482;0|483;0|484;0|485;0|486;0|487;0|488;0|490;0|491;0|492;0|493;0|494;0|495;0|496;0|497;0|498;0|499;0|500;0|501;0|502;0|503;0|504;0|505;0|506;0|507;0|508;0|509;0|510;0|511;0|512;0|513;0|514;0|515;0|536;0|800;0|801;0|802;0|803;0|804;0|805;0|806;0|807;0|808;0|809;0|810;0|811;0|812;0|813;0|814;0|815;0|816;0|817;0|818;0|819;0|820;0|821;0|822;0|823;0|824;0|825;0|826;0|1021;0|1023;0",
+    "kind": "conquest.subareas",
+    "subareas": [
+      {
+        "alignment": 0,
+        "subareaId": 0,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 2,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 3,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 4,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 5,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 6,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 7,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 8,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 9,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 10,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 11,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 12,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 13,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 14,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 15,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 16,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 17,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 18,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 19,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 20,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 21,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 22,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 23,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 25,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 26,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 27,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 28,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 29,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 30,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 31,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 32,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 33,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 34,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 35,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 37,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 38,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 39,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 41,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 42,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 43,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 44,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 45,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 46,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 47,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 48,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 49,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 50,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 51,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 53,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 54,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 55,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 56,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 57,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 59,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 61,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 62,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 63,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 64,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 65,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 66,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 67,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 68,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 69,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 70,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 71,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 72,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 73,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 74,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 75,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 76,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1100,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 77,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1101,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 78,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1102,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 79,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1103,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 80,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1104,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 81,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1105,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 82,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1106,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 83,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1107,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 84,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1108,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 85,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1109,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 86,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1110,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 87,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1111,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 88,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1112,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 89,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1113,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1114,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 91,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1115,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 92,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1116,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 93,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1117,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 94,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1118,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 95,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1119,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 96,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1120,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 97,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1121,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 98,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1122,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 99,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1123,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 100,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1124,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 101,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1125,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 102,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1126,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 103,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1127,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1128,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 105,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1129,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 106,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1130,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 107,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1131,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 108,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1132,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 109,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1133,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 110,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1134,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 111,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1135,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 112,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1136,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 113,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 114,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 115,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 116,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 117,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 118,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 119,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 120,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 121,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 122,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 123,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 124,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 125,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 126,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 127,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 128,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 129,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 130,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 131,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 132,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 133,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 134,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 135,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 136,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 137,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 138,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 139,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 140,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 141,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 143,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 144,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 145,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 146,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 147,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 148,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 149,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 150,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 151,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 152,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 153,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 154,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 155,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 156,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 157,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 158,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 159,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 161,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 162,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 163,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 164,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 165,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 166,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 167,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 168,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 169,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 170,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 171,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 173,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 174,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 175,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 177,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 178,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 179,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 180,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 181,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 182,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 200,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 201,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 202,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 203,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 204,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 205,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 206,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 207,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 208,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 209,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 210,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 211,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 212,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 213,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 214,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 215,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 216,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 217,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 218,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 219,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 220,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 221,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 222,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 223,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 224,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 225,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 226,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 227,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 228,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 229,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 230,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 231,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 232,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 233,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 234,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 235,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 236,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 243,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 244,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 245,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 246,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 247,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 248,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 249,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 250,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 251,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 252,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 253,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 254,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 255,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 256,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 257,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 258,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 259,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 260,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 261,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 266,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 267,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 268,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 269,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 270,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 271,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 272,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 273,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 274,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 275,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 276,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 277,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 278,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 279,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 280,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 281,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 284,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 285,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 286,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 287,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 288,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 289,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 290,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 291,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 292,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 293,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 294,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 295,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 296,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 297,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 298,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 299,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 300,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 301,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 302,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 303,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 304,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 306,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 307,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 308,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 309,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 310,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 311,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 312,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 313,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 314,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 315,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 316,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 317,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 318,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 319,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 320,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 321,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 322,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 323,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 324,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 325,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 326,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 327,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 328,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 329,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 330,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 331,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 332,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 333,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 334,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 335,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 336,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 337,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 338,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 339,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 440,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 441,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 442,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 443,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 444,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 445,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 446,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 447,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 448,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 449,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 450,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 451,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 452,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 453,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 454,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 455,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 457,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 459,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 460,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 461,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 462,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 463,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 464,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 465,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 466,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 467,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 468,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 469,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 470,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 471,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 472,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 474,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 476,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 477,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 478,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 479,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 480,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 481,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 482,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 483,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 484,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 485,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 486,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 487,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 488,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 490,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 491,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 492,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 493,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 494,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 495,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 496,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 497,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 498,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 499,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 500,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 501,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 502,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 503,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 504,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 505,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 506,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 507,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 508,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 509,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 510,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 511,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 512,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 513,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 514,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 515,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 536,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 800,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 801,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 802,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 803,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 804,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 805,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 806,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 807,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 808,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 809,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 810,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 811,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 812,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 813,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 814,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 815,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 816,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 817,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 818,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 819,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 820,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 821,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 822,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 823,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 824,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 825,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 826,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1021,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1023,
+      },
+    ],
   },
   {
-    "kind": "unknown",
-    "raw": "eL-2145386498|0",
+    "emotes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      32,
+    ],
+    "kind": "char.emotes",
+    "mask": -2145386498,
   },
   {
     "kind": "account.restrictions",
@@ -69402,16 +75125,30 @@ exports[`item/inventory-basic.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+39|",
+    "actorId": 39,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD777",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 777,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": true,
+    "noTeleport": true,
+    "subscribersOnly": false,
   },
   {
     "guid": 539148,
@@ -73940,12 +79677,24 @@ exports[`item/quickset-errors.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD777",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 777,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": true,
+    "noTeleport": true,
+    "subscribersOnly": false,
   },
   {
     "icon": 0,
@@ -74066,8 +79815,9 @@ exports[`item/quickset-login.jsonl > matches snapshot 1`] = `
     "percent": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "YRC1|base|true",
+    "colorMode": "base",
+    "enabled": true,
+    "kind": "demonis.runeShield",
   },
   {
     "classId": 8,
@@ -75420,8 +81170,8 @@ exports[`item/quickset-login.jsonl > matches snapshot 1`] = `
     "publicSlots": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "ZS0",
+    "alignment": 0,
+    "kind": "char.alignment",
   },
   {
     "kind": "chat.channels",
@@ -75429,12 +81179,1780 @@ exports[`item/quickset-login.jsonl > matches snapshot 1`] = `
     "on": true,
   },
   {
-    "kind": "unknown",
-    "raw": "al|0;0|1;0|2;0|3;0|4;0|5;0|6;0|7;0|8;0|9;0|10;0|11;0|12;0|13;0|14;0|15;0|16;0|17;0|18;0|19;0|20;0|21;0|22;0|23;0|25;0|26;0|27;0|28;0|29;0|30;0|31;0|32;0|33;0|34;0|35;0|37;0|38;0|39;0|41;0|42;0|43;0|44;0|45;0|46;0|47;0|48;0|49;0|50;0|51;0|53;0|54;0|55;0|56;0|57;0|59;0|61;0|62;0|63;0|64;0|65;0|66;0|67;0|68;0|69;0|70;0|71;0|72;0|73;0|74;0|75;0|76;0|1100;0|77;0|1101;0|78;0|1102;0|79;0|1103;0|80;0|1104;0|81;0|1105;0|82;0|1106;0|83;0|1107;0|84;0|1108;0|85;0|1109;0|86;0|1110;0|87;0|1111;0|88;0|1112;0|89;0|1113;0|1114;0|91;0|1115;0|92;0|1116;0|93;0|1117;0|94;0|1118;0|95;0|1119;0|96;0|1120;0|97;0|1121;0|98;0|1122;0|99;0|1123;0|100;0|1124;0|101;0|1125;0|102;0|1126;0|103;0|1127;0|1128;0|105;0|1129;0|106;0|1130;0|107;0|1131;0|108;0|1132;0|109;0|1133;0|110;0|1134;0|111;0|1135;0|112;0|1136;0|113;0|114;0|115;0|116;0|117;0|118;0|119;0|120;0|121;0|122;0|123;0|124;0|125;0|126;0|127;0|128;0|129;0|130;0|131;0|132;0|133;0|134;0|135;0|136;0|137;0|138;0|139;0|140;0|141;0|143;0|144;0|145;0|146;0|147;0|148;0|149;0|150;0|151;0|152;0|153;0|154;0|155;0|156;0|157;0|158;0|159;0|161;0|162;0|163;0|164;0|165;0|166;0|167;0|168;0|169;0|170;0|171;0|173;0|174;0|175;0|177;0|178;0|179;0|180;0|181;0|182;0|200;0|201;0|202;0|203;0|204;0|205;0|206;0|207;0|208;0|209;0|210;0|211;0|212;0|213;0|214;0|215;0|216;0|217;0|218;0|219;0|220;0|221;0|222;0|223;0|224;0|225;0|226;0|227;0|228;0|229;0|230;0|231;0|232;0|233;0|234;0|235;0|236;0|243;0|244;0|245;0|246;0|247;0|248;0|249;0|250;0|251;0|252;0|253;0|254;0|255;0|256;0|257;0|258;0|259;0|260;0|261;0|266;0|267;0|268;0|269;0|270;0|271;0|272;0|273;0|274;0|275;0|276;0|277;0|278;0|279;0|280;0|281;0|284;0|285;0|286;0|287;0|288;0|289;0|290;0|291;0|292;0|293;0|294;0|295;0|296;0|297;0|298;0|299;0|300;0|301;0|302;0|303;0|304;0|306;0|307;0|308;0|309;0|310;0|311;0|312;0|313;0|314;0|315;0|316;0|317;0|318;0|319;0|320;0|321;0|322;0|323;0|324;0|325;0|326;0|327;0|328;0|329;0|330;0|331;0|332;0|333;0|334;0|335;0|336;0|337;0|338;0|339;0|440;0|441;0|442;0|443;0|444;0|445;0|446;0|447;0|448;0|449;0|450;0|451;0|452;0|453;0|454;0|455;0|457;0|459;0|460;0|461;0|462;0|463;0|464;0|465;0|466;0|467;0|468;0|469;0|470;0|471;0|472;0|474;0|476;0|477;0|478;0|479;0|480;0|481;0|482;0|483;0|484;0|485;0|486;0|487;0|488;0|490;0|491;0|492;0|493;0|494;0|495;0|496;0|497;0|498;0|499;0|500;0|501;0|502;0|503;0|504;0|505;0|506;0|507;0|508;0|509;0|510;0|511;0|512;0|513;0|514;0|515;0|536;0|800;0|801;0|802;0|803;0|804;0|805;0|806;0|807;0|808;0|809;0|810;0|811;0|812;0|813;0|814;0|815;0|816;0|817;0|818;0|819;0|820;0|821;0|822;0|823;0|824;0|825;0|826;0|1021;0|1023;0",
+    "kind": "conquest.subareas",
+    "subareas": [
+      {
+        "alignment": 0,
+        "subareaId": 0,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 2,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 3,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 4,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 5,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 6,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 7,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 8,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 9,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 10,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 11,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 12,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 13,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 14,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 15,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 16,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 17,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 18,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 19,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 20,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 21,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 22,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 23,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 25,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 26,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 27,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 28,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 29,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 30,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 31,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 32,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 33,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 34,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 35,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 37,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 38,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 39,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 41,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 42,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 43,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 44,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 45,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 46,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 47,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 48,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 49,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 50,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 51,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 53,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 54,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 55,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 56,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 57,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 59,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 61,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 62,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 63,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 64,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 65,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 66,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 67,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 68,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 69,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 70,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 71,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 72,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 73,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 74,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 75,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 76,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1100,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 77,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1101,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 78,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1102,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 79,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1103,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 80,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1104,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 81,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1105,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 82,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1106,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 83,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1107,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 84,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1108,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 85,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1109,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 86,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1110,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 87,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1111,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 88,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1112,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 89,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1113,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1114,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 91,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1115,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 92,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1116,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 93,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1117,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 94,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1118,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 95,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1119,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 96,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1120,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 97,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1121,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 98,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1122,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 99,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1123,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 100,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1124,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 101,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1125,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 102,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1126,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 103,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1127,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1128,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 105,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1129,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 106,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1130,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 107,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1131,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 108,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1132,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 109,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1133,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 110,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1134,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 111,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1135,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 112,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1136,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 113,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 114,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 115,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 116,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 117,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 118,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 119,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 120,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 121,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 122,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 123,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 124,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 125,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 126,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 127,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 128,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 129,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 130,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 131,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 132,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 133,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 134,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 135,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 136,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 137,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 138,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 139,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 140,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 141,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 143,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 144,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 145,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 146,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 147,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 148,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 149,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 150,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 151,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 152,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 153,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 154,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 155,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 156,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 157,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 158,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 159,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 161,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 162,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 163,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 164,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 165,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 166,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 167,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 168,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 169,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 170,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 171,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 173,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 174,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 175,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 177,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 178,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 179,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 180,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 181,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 182,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 200,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 201,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 202,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 203,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 204,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 205,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 206,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 207,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 208,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 209,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 210,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 211,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 212,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 213,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 214,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 215,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 216,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 217,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 218,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 219,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 220,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 221,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 222,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 223,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 224,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 225,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 226,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 227,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 228,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 229,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 230,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 231,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 232,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 233,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 234,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 235,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 236,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 243,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 244,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 245,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 246,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 247,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 248,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 249,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 250,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 251,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 252,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 253,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 254,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 255,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 256,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 257,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 258,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 259,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 260,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 261,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 266,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 267,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 268,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 269,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 270,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 271,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 272,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 273,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 274,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 275,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 276,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 277,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 278,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 279,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 280,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 281,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 284,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 285,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 286,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 287,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 288,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 289,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 290,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 291,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 292,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 293,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 294,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 295,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 296,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 297,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 298,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 299,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 300,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 301,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 302,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 303,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 304,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 306,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 307,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 308,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 309,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 310,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 311,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 312,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 313,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 314,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 315,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 316,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 317,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 318,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 319,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 320,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 321,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 322,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 323,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 324,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 325,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 326,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 327,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 328,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 329,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 330,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 331,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 332,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 333,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 334,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 335,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 336,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 337,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 338,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 339,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 440,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 441,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 442,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 443,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 444,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 445,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 446,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 447,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 448,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 449,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 450,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 451,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 452,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 453,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 454,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 455,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 457,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 459,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 460,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 461,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 462,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 463,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 464,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 465,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 466,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 467,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 468,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 469,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 470,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 471,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 472,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 474,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 476,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 477,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 478,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 479,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 480,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 481,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 482,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 483,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 484,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 485,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 486,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 487,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 488,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 490,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 491,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 492,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 493,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 494,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 495,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 496,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 497,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 498,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 499,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 500,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 501,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 502,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 503,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 504,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 505,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 506,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 507,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 508,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 509,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 510,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 511,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 512,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 513,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 514,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 515,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 536,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 800,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 801,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 802,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 803,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 804,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 805,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 806,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 807,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 808,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 809,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 810,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 811,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 812,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 813,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 814,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 815,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 816,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 817,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 818,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 819,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 820,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 821,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 822,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 823,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 824,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 825,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 826,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1021,
+      },
+      {
+        "alignment": 0,
+        "subareaId": 1023,
+      },
+    ],
   },
   {
-    "kind": "unknown",
-    "raw": "eL-2145386498|0",
+    "emotes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      32,
+    ],
+    "kind": "char.emotes",
+    "mask": -2145386498,
   },
   {
     "kind": "account.restrictions",
@@ -76298,12 +83816,24 @@ exports[`item/quickset-login.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD777",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 777,
+    "noAggression": true,
+    "noChallenge": true,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": true,
+    "noTeleport": true,
+    "subscribersOnly": false,
   },
 ]
 `;
@@ -81732,12 +89262,24 @@ exports[`mount/park-sale.jsonl > matches snapshot 1`] = `
     "size": 3,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD0",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 0,
+    "noAggression": false,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "entries": [
@@ -82356,12 +89898,24 @@ exports[`move/mapchange.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD1",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 1,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
 ]
 `;
@@ -87846,12 +95400,24 @@ exports[`zaap/save-list-use.jsonl > matches snapshot 1`] = `
     "kind": "map.fightCount",
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD1",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 1,
+    "noAggression": true,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "entries": [
@@ -89045,12 +96611,24 @@ exports[`zaap/zaapi.jsonl > matches snapshot 1`] = `
     "size": 3,
   },
   {
-    "kind": "unknown",
-    "raw": "EW+38|",
+    "actorId": 38,
+    "kind": "job.publicCrafts",
+    "skills": [],
+    "visible": true,
   },
   {
-    "kind": "unknown",
-    "raw": "GDD0",
+    "arena": false,
+    "dungeon": false,
+    "kind": "map.capabilities",
+    "mask": 0,
+    "noAggression": false,
+    "noChallenge": false,
+    "noCollector": false,
+    "noMerchant": false,
+    "noPrism": false,
+    "noSaveTeleport": false,
+    "noTeleport": false,
+    "subscribersOnly": false,
   },
   {
     "currentMapId": 4216,

@@ -141,6 +141,27 @@ export interface MapGroundObjectsPacket {
   objects: readonly MapGroundObject[];
 }
 
+/**
+ * `GDD<máscara>`: capacidades del mapa tras cargarlo (`game/GameClient.java:7354`;
+ * `area/map/GameMap.java:1090-1115`, `getCapabilitiesCompiled`). Bits: 1 sin agresión, 2 arena,
+ * 4 mazmorra, 8 sin desafío, 16 sin recaudador, 32 sin mercante, 64 solo abonados, 128 sin
+ * prisma, 256 sin guardar teletransporte, 512 sin teletransporte.
+ */
+export interface MapCapabilitiesPacket {
+  kind: "map.capabilities";
+  mask: number;
+  noAggression: boolean;
+  arena: boolean;
+  dungeon: boolean;
+  noChallenge: boolean;
+  noCollector: boolean;
+  noMerchant: boolean;
+  subscribersOnly: boolean;
+  noPrism: boolean;
+  noSaveTeleport: boolean;
+  noTeleport: boolean;
+}
+
 export type MapPacket =
   | MapDataPacket
   | MapDataFullPacket
@@ -150,7 +171,8 @@ export type MapPacket =
   | MapFightFlagAddPacket
   | MapFightFlagRemovePacket
   | MapFightTeamPacket
-  | MapGroundObjectsPacket;
+  | MapGroundObjectsPacket
+  | MapCapabilitiesPacket;
 
 // common/SocketManager.java:332-349; area/map/GameMap.java:1150-1152
 function parseData(line: string): MapDataPacket | MapDataFullPacket {
@@ -301,8 +323,35 @@ function parseGroundObjects(line: string): MapGroundObjectsPacket {
   };
 }
 
-/** Entradas de la familia (`GDM`, `GDK`, `GDF`, `fC`, `Gc+`, `Gc-`, `Gt`, `GDO`). */
+// game/GameClient.java:7354; area/map/GameMap.java:1090-1115
+function parseCapabilities(line: string): MapCapabilitiesPacket {
+  const mask = int(rest(line, "GDD"), "GDD.mask");
+  if (mask < 0 || mask > 0xffff) fail("GDD.mask: fuera de rango");
+  const has = (bit: number) => (mask & bit) !== 0;
+  return {
+    kind: "map.capabilities",
+    mask,
+    noAggression: has(1),
+    arena: has(2),
+    dungeon: has(4),
+    noChallenge: has(8),
+    noCollector: has(16),
+    noMerchant: has(32),
+    subscribersOnly: has(64),
+    noPrism: has(128),
+    noSaveTeleport: has(256),
+    noTeleport: has(512),
+  };
+}
+
+/** Entradas de la familia (`GDM`, `GDK`, `GDF`, `fC`, `GDD`, `Gc+`, `Gc-`, `Gt`, `GDO`). */
 export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
+  {
+    prefix: "GDD",
+    kind: "map.capabilities",
+    source: "game/GameClient.java:7354; area/map/GameMap.java:1090-1115",
+    parse: parseCapabilities,
+  },
   {
     prefix: "GDM",
     kind: "map.data",

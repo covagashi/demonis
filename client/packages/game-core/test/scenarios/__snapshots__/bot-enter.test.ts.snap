@@ -302,5 +302,12 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     },
     "zaap": null,
   },
+  "worldEntry": {
+    "alignment": 0,
+    "emotes": [],
+    "mapCapabilities": null,
+    "publicCrafts": [],
+    "runeShield": null,
+  },
 }
 `;
