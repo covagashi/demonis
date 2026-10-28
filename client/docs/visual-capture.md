@@ -111,3 +111,32 @@ anota). Capturas, en `fixtures/visual/flash/fight/` con el sufijo de plataforma:
 Se comparan con las capturas de `apps/desktop/e2e/visual/fight.spec.ts-snapshots/` con `pixelmatch`
 (`threshold 0.15`, como mucho 6 %); lo que falte por diferencias esperadas va a `fixtures/visual/known-diffs.json`
 con su motivo. Hasta tener estas capturas, la comparación del sprint 18 queda `BLOQUEADO`.
+
+## 7. Pantallas (sprint 32, T3)
+
+Referencia del Flash para la revisión de paridad por pantalla (`docs/parity/review.md`). La lista completa, con la
+captura propia de cada pantalla, está en `fixtures/visual/parity/pairs.json`: cada entrada con `flashPending` espera un
+fichero en esa ruta (`fixtures/visual/flash/panels/<id>.png`). Las 8 que ya tienen referencia (`hdv`, `fm`,
+`encyclopedia`, `achievements`, `dual-class`, `heroes`, `create-character`, `frigost`) salen de
+`Demonis/docs/screenshots/` y no hace falta repetirlas.
+
+1. Preparación como en §2, con `dctest1` (`Dcuno`, MJ) y la ventana del mismo tamaño. Una captura por pantalla, de la
+   ventana entera (no hace falta recortar: la comparación de T3 es a ojo, lado a lado).
+2. Cómo llegar a cada una:
+
+| `id` | Cómo abrirla en el Flash |
+|---|---|
+| `login`, `servers`, `characters`, `nickname`, `queue` | Pantallas previas al juego (el apodo solo con una cuenta nueva; la cola, si aparece, se captura sin más) |
+| `hud`, `chat` | Ya en el mapa 10000 (`TP 10000 400`), sin ventanas abiertas; el chat con una línea de cada canal |
+| `dialogs` | Cualquier confirmación (por ejemplo, destruir un objeto) y la ventana de cantidad al tirar varios |
+| `characteristics`, `spells`, `jobs`, `inventory`, `quick-sets`, `quests`, `options`, `friends`, `guild`, `world-map` | Botones del menú del banner (o sus teclas) |
+| `party` | Invitar a `Dcdos` (`dctest2`) al grupo |
+| `dialog`, `shop`, `storage` | Hablar con un PNJ, abrir una tienda de PNJ y el banco |
+| `trade` | Intercambio con `Dcdos` con un objeto ofrecido |
+| `craft`, `house`, `mount`, `park`, `zaap` | Un taller, una casa, la montura (tecla D), un cercado y un zaap |
+| `prestige`, `gladiatrool` | Ventanas de Demonis: ficha, botón Prestigio, y el PNJ de Gladiatrool |
+| `fight-placement`, `fight-turn`, `fight-result` | Duelo de §6: colocación, turno propio y ventana de resultado |
+
+3. Guarda cada una como `fixtures/visual/flash/panels/<id>.png` (la ruta de `flashPending`; el Flash solo corre en Windows, así que no lleva sufijo de plataforma). Con ellas, T3 o el
+   sprint siguiente rehace los pares de `fixtures/visual/parity/` con el mismo `magick` (720 px de alto, Flash a la
+   izquierda) y anota las diferencias en `review.md`.

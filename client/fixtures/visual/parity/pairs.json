@@ -1,0 +1,554 @@
+{
+  "schema": 1,
+  "note": "Capturas propias en modo réplica (aprobadas en su sprint) y referencia del Flash. `pair` es la composición Flash (izquierda) y propia (derecha) a 720 px de alto. `flashPending` es la ruta donde el usuario deja la captura del Flash (docs/visual-capture.md §7).",
+  "screens": [
+    {
+      "id": "login",
+      "flashClasses": [
+        "Login"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/preGame.spec.ts-snapshots/pregame-login-normal-ui-linux.png",
+        "apps/desktop/e2e/visual/preGame.spec.ts-snapshots/pregame-login-loading-ui-linux.png",
+        "apps/desktop/e2e/visual/preGame.spec.ts-snapshots/pregame-login-error-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/login.png",
+      "pair": null
+    },
+    {
+      "id": "nickname",
+      "flashClasses": [
+        "ChooseNickName"
+      ],
+      "ours": [],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/nickname.png",
+      "pair": null
+    },
+    {
+      "id": "servers",
+      "flashClasses": [
+        "ChooseServer",
+        "ServerList"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/preGame.spec.ts-snapshots/pregame-servers-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/servers.png",
+      "pair": null
+    },
+    {
+      "id": "queue",
+      "flashClasses": [
+        "WaitingQueue"
+      ],
+      "ours": [],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/queue.png",
+      "pair": null
+    },
+    {
+      "id": "characters",
+      "flashClasses": [
+        "ChooseCharacter"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/preGame.spec.ts-snapshots/pregame-characters-ui-linux.png",
+        "apps/desktop/e2e/visual/preGame.spec.ts-snapshots/pregame-characters-empty-ui-linux.png",
+        "apps/desktop/e2e/visual/preGame.spec.ts-snapshots/pregame-delete-dialog-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/characters.png",
+      "pair": null
+    },
+    {
+      "id": "create-character",
+      "flashClasses": [
+        "CreateCharacter"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/preGame.spec.ts-snapshots/pregame-create-ui-linux.png",
+        "apps/desktop/e2e/visual/preGame.spec.ts-snapshots/pregame-create-error-ui-linux.png"
+      ],
+      "flash": "Demonis/docs/screenshots/classes-modernes.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/create-character.jpg"
+    },
+    {
+      "id": "hud",
+      "flashClasses": [
+        "Banner",
+        "MapInfos"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/hud.spec.ts-snapshots/hud-world-ui-linux.png",
+        "apps/desktop/e2e/visual/hud.spec.ts-snapshots/hud-empty-bar-ui-linux.png",
+        "apps/desktop/e2e/visual/hud.spec.ts-snapshots/hud-actor-menu-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/hud.png",
+      "pair": null
+    },
+    {
+      "id": "chat",
+      "flashClasses": [
+        "chat.ChatReplacementPanelsManager"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint23-chat.spec.ts-snapshots/sprint23-chat-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint23-chat.spec.ts-snapshots/sprint23-chat-private-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint23-chat.spec.ts-snapshots/sprint23-chat-links-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/chat.png",
+      "pair": null
+    },
+    {
+      "id": "characteristics",
+      "flashClasses": [
+        "StatsJob"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint21-character-panels.spec.ts-snapshots/sprint21-characteristics-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/characteristics.png",
+      "pair": null
+    },
+    {
+      "id": "spells",
+      "flashClasses": [
+        "Spells",
+        "SpellInfos"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint21-character-panels.spec.ts-snapshots/sprint21-spells-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/spells.png",
+      "pair": null
+    },
+    {
+      "id": "jobs",
+      "flashClasses": [
+        "StatsJob"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint21-jobs.spec.ts-snapshots/sprint21-jobs-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint21-jobs.spec.ts-snapshots/sprint21-jobs-recipes-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/jobs.png",
+      "pair": null
+    },
+    {
+      "id": "inventory",
+      "flashClasses": [
+        "Inventory",
+        "InventorySearch"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint21-inventory.spec.ts-snapshots/sprint21-inventory-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/inventory.png",
+      "pair": null
+    },
+    {
+      "id": "quick-sets",
+      "flashClasses": [
+        "customset.CustomSet",
+        "customset.CustomSetEdit"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint28-quicksets.spec.ts-snapshots/sprint28-quicksets-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint28-quicksets.spec.ts-snapshots/sprint28-quickset-dialog-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/quick-sets.png",
+      "pair": null
+    },
+    {
+      "id": "dialog",
+      "flashClasses": [
+        "NpcDialog"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint22-dialog.spec.ts-snapshots/sprint22-dialog-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/dialog.png",
+      "pair": null
+    },
+    {
+      "id": "shop",
+      "flashClasses": [
+        "NpcShop"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint22-shop.spec.ts-snapshots/sprint22-shop-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/shop.png",
+      "pair": null
+    },
+    {
+      "id": "trade",
+      "flashClasses": [
+        "Exchange"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint22-trade.spec.ts-snapshots/sprint22-trade-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/trade.png",
+      "pair": null
+    },
+    {
+      "id": "storage",
+      "flashClasses": [
+        "Storage"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint22-bank.spec.ts-snapshots/sprint22-bank-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/storage.png",
+      "pair": null
+    },
+    {
+      "id": "friends",
+      "flashClasses": [
+        "Friends"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint23-friends.spec.ts-snapshots/sprint23-friends-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint23-friends.spec.ts-snapshots/sprint23-friends-error-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/friends.png",
+      "pair": null
+    },
+    {
+      "id": "guild",
+      "flashClasses": [
+        "Guild",
+        "GuildMemberInfos"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint23-guild.spec.ts-snapshots/sprint23-guild-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint23-guild.spec.ts-snapshots/sprint23-guild-invite-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/guild.png",
+      "pair": null
+    },
+    {
+      "id": "party",
+      "flashClasses": [
+        "Party"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint23-party.spec.ts-snapshots/sprint23-party-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint23-party.spec.ts-snapshots/sprint23-party-invite-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/party.png",
+      "pair": null
+    },
+    {
+      "id": "craft",
+      "flashClasses": [
+        "Craft",
+        "Decraft"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint24-craft.spec.ts-snapshots/sprint24-craft-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint24-craft.spec.ts-snapshots/sprint24-harvest-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/craft.png",
+      "pair": null
+    },
+    {
+      "id": "house",
+      "flashClasses": [
+        "HouseIndoor",
+        "HouseSale",
+        "KeyCode"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint24-house.spec.ts-snapshots/sprint24-house-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint24-house.spec.ts-snapshots/sprint24-codepad-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/house.png",
+      "pair": null
+    },
+    {
+      "id": "mount",
+      "flashClasses": [
+        "Mount",
+        "MountViewer"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint24-mount.spec.ts-snapshots/sprint24-mount-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/mount.png",
+      "pair": null
+    },
+    {
+      "id": "park",
+      "flashClasses": [
+        "MountStorage",
+        "MountParkSale"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint24-mount.spec.ts-snapshots/sprint24-park-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/park.png",
+      "pair": null
+    },
+    {
+      "id": "zaap",
+      "flashClasses": [
+        "Waypoints",
+        "Subway"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint24-zaap.spec.ts-snapshots/sprint24-zaap-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/zaap.png",
+      "pair": null
+    },
+    {
+      "id": "world-map",
+      "flashClasses": [
+        "MapExplorer"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint24-worldmap.spec.ts-snapshots/sprint24-worldmap-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/world-map.png",
+      "pair": null
+    },
+    {
+      "id": "hdv",
+      "flashClasses": [
+        "BigStoreBuy",
+        "BigStoreSearch",
+        "BigStoreSell"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint25-hdv.spec.ts-snapshots/sprint25-hdv-buy-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint25-hdv.spec.ts-snapshots/sprint25-hdv-filters-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint25-hdv.spec.ts-snapshots/sprint25-hdv-stats-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint25-hdv-sell.spec.ts-snapshots/sprint25-hdv-sell-ui-linux.png"
+      ],
+      "flash": "Demonis/docs/screenshots/hdv-moderne.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/hdv.jpg"
+    },
+    {
+      "id": "fm",
+      "flashClasses": [
+        "ForgemagusCraft"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint26-fm.spec.ts-snapshots/sprint26-fm-ready-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint26-fm.spec.ts-snapshots/sprint26-fm-history-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint26-fm.spec.ts-snapshots/sprint26-fm-uncertain-ui-linux.png"
+      ],
+      "flash": "Demonis/docs/screenshots/forgemagie-moderne.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/fm.jpg"
+    },
+    {
+      "id": "encyclopedia",
+      "flashClasses": [
+        "KnownledgeBase"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint27-encyclopedia.spec.ts-snapshots/sprint27-bestiary-boss-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint27-encyclopedia.spec.ts-snapshots/sprint27-encyclopedia-items-ui-linux.png"
+      ],
+      "flash": "Demonis/docs/screenshots/encyclopedie.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/encyclopedia.jpg"
+    },
+    {
+      "id": "achievements",
+      "flashClasses": [
+        "(Demonis, sin clase AS2)"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint27-achievements.spec.ts-snapshots/sprint27-achievements-synthesis-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint27-achievements.spec.ts-snapshots/sprint27-achievements-category-ui-linux.png"
+      ],
+      "flash": "Demonis/docs/screenshots/succes.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/achievements.jpg"
+    },
+    {
+      "id": "dual-class",
+      "flashClasses": [
+        "(Demonis, sin clase AS2)"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint28-dual-class.spec.ts-snapshots/sprint28-dual-class-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint28-dual-class.spec.ts-snapshots/sprint28-dual-class-presentation-ui-linux.png"
+      ],
+      "flash": "Demonis/docs/screenshots/classes-secondaires.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/dual-class.jpg"
+    },
+    {
+      "id": "prestige",
+      "flashClasses": [
+        "(Demonis, sin clase AS2)"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint28-prestige.spec.ts-snapshots/sprint28-prestige-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint28-prestige.spec.ts-snapshots/sprint28-prestige-rank3-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/prestige.png",
+      "pair": null
+    },
+    {
+      "id": "gladiatrool",
+      "flashClasses": [
+        "(Demonis, sin clase AS2)"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint29-gladiatrool.spec.ts-snapshots/sprint29-gladia-awaiting-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint29-gladiatrool.spec.ts-snapshots/sprint29-gladia-run-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint29-gladiatrool.spec.ts-snapshots/sprint29-gladia-shop-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/gladiatrool.png",
+      "pair": null
+    },
+    {
+      "id": "quests",
+      "flashClasses": [
+        "Quests"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint29-quests.spec.ts-snapshots/sprint29-quests-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint29-quests.spec.ts-snapshots/sprint29-quests-empty-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/quests.png",
+      "pair": null
+    },
+    {
+      "id": "options",
+      "flashClasses": [
+        "Options",
+        "Shortcuts"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint30-options.spec.ts-snapshots/sprint30-options-general-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint30-options.spec.ts-snapshots/sprint30-options-combat-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint30-options.spec.ts-snapshots/sprint30-options-sound-ui-linux.png",
+        "apps/desktop/e2e/visual/sprint30-options.spec.ts-snapshots/sprint30-options-shortcuts-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/options.png",
+      "pair": null
+    },
+    {
+      "id": "heroes",
+      "flashClasses": [
+        "(panel HTML del Héroes Flash)"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/heroes.spec.ts-snapshots/heroes-panel-team-ui-linux.png",
+        "apps/desktop/e2e/visual/heroes.spec.ts-snapshots/heroes-panel-disabled-ui-linux.png",
+        "apps/desktop/e2e/visual/heroes.spec.ts-snapshots/heroes-card-states-ui-linux.png"
+      ],
+      "flash": "Demonis/docs/screenshots/mode-heros.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/heroes.jpg"
+    },
+    {
+      "id": "frigost",
+      "flashClasses": [
+        "(mapas)"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/sprint29-frigost.spec.ts-snapshots/frigost-20605-ui-linux.png"
+      ],
+      "flash": "Demonis/docs/screenshots/frigost.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/frigost.jpg"
+    },
+    {
+      "id": "fight-placement",
+      "flashClasses": [
+        "ChallengeMenu",
+        "FightChallenge"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/fightHud.spec.ts-snapshots/fight-hud-placement-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/fight-placement.png",
+      "pair": null
+    },
+    {
+      "id": "fight-turn",
+      "flashClasses": [
+        "Timeline",
+        "Buff",
+        "PlayerInfos"
+      ],
+      "ours": [
+        "apps/desktop/e2e/visual/fightHud.spec.ts-snapshots/fight-hud-turn-mine-ui-linux.png",
+        "apps/desktop/e2e/visual/fightHud.spec.ts-snapshots/fight-hud-turn-other-ui-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/fight-turn.png",
+      "pair": null
+    },
+    {
+      "id": "fight-result",
+      "flashClasses": [
+        "GameResult",
+        "GameResultLight"
+      ],
+      "ours": [
+        "packages/ui/visual/__screenshots__/fight--result-full-linux.png",
+        "packages/ui/visual/__screenshots__/fight--result-compact-linux.png",
+        "packages/ui/visual/__screenshots__/fight--result-defeat-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/fight-result.png",
+      "pair": null
+    },
+    {
+      "id": "dialogs",
+      "flashClasses": [
+        "AskYesNo",
+        "AskOk",
+        "AskCancel",
+        "PopupQuantity"
+      ],
+      "ours": [
+        "packages/ui/visual/__screenshots__/componentes--dialog--confirm-linux.png",
+        "packages/ui/visual/__screenshots__/componentes--dialog--danger-linux.png",
+        "packages/ui/visual/__screenshots__/componentes--numberinput--normal-linux.png"
+      ],
+      "flash": null,
+      "flashPending": "fixtures/visual/flash/panels/dialogs.png",
+      "pair": null
+    }
+  ]
+}

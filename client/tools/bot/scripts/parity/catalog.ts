@@ -249,6 +249,28 @@ const EXTRA_ROWS: readonly CatalogRow[] = [
     java: "game/GameClient.java:8433",
     note: "KK<tipo>|<codigo> enviar código",
   },
+  // Revisión de T3 (sprint 32): S→C que P y D no listan y que el Java manda en juego normal.
+  {
+    prefix: "YRC",
+    dir: "in",
+    family: "demonis",
+    java: "client/Player.java:2418",
+    note: "YRC1|<modo de color>|<activo> escudo rúnico, al entrar",
+  },
+  {
+    prefix: "dCK",
+    dir: "in",
+    family: "info",
+    java: "area/map/entity/InteractiveObject.java:240",
+    note: "dCK<id>_<fecha> abrir documento (carteles, libros, pistas de caza)",
+  },
+  {
+    prefix: "TC",
+    dir: "in",
+    family: "basic",
+    java: "other/Action.java:1278",
+    note: "TC<id>|<celdas> empezar tutorial o minijuego (respuesta TV)",
+  },
 ];
 
 /** Familia (kinds de C3) según la primera letra del prefijo; la regla más específica gana. */
