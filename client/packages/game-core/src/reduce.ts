@@ -100,6 +100,15 @@ import {
   reduceMapObjectFrames,
 } from "./reducers/map";
 import {
+  clearMapSceneOnNewMap,
+  reduceActorAccessories,
+  reduceActorEmote,
+  reduceFightFlagAdd,
+  reduceFightFlagRemove,
+  reduceFightTeam,
+  reduceGroundObjects,
+} from "./reducers/mapScene";
+import {
   clearParkOnNewMap,
   reduceMountDescription,
   reduceMountEquipped,
@@ -191,11 +200,13 @@ function reducePacket(
       return reduceRestrictions(state, packet);
     case "map.data": {
       const cleared = clearEndedFight(state);
-      return clearParkOnNewMap(
-        clearHousesOnNewMap(
-          clearActorsOnNewMap(
-            cleared,
-            reduceZaapMapChange(reduceMapData(cleared, packet)),
+      return clearMapSceneOnNewMap(
+        clearParkOnNewMap(
+          clearHousesOnNewMap(
+            clearActorsOnNewMap(
+              cleared,
+              reduceZaapMapChange(reduceMapData(cleared, packet)),
+            ),
           ),
         ),
       );
@@ -212,6 +223,18 @@ function reducePacket(
         : syncFightersFromActorList(reduceActorList(state, packet), packet);
     case "actor.direction":
       return reduceActorDirection(state, packet);
+    case "actor.accessories":
+      return reduceActorAccessories(state, packet);
+    case "actor.emote":
+      return reduceActorEmote(state, packet);
+    case "map.fightFlagAdd":
+      return reduceFightFlagAdd(state, packet);
+    case "map.fightFlagRemove":
+      return reduceFightFlagRemove(state, packet);
+    case "map.fightTeam":
+      return reduceFightTeam(state, packet);
+    case "map.groundObjects":
+      return reduceGroundObjects(state, packet);
     case "move.action":
       return state.fight === null
         ? reduceDuel(reduceMoveAction(state, packet, now), packet)

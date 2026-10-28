@@ -386,7 +386,32 @@ export interface ActorDirectionPacket {
   dir: number;
 }
 
-export type ActorPacket = ActorListPacket | ActorDirectionPacket;
+/**
+ * `Oa<id>|<accesorios>`: accesorios nuevos de un actor tras equipar (`Player.parseToOa`,
+ * `client/Player.java:2636-2639`). Mismo formato que el campo de accesorios del `GM` (cinco huecos
+ * `arma,sombrero,capa,mascota,escudo`, `getGMStuffString`, `client/Player.java:2716-2797`).
+ */
+export interface ActorAccessoriesPacket {
+  kind: "actor.accessories";
+  id: number;
+  accessories: AccessoriesWire;
+}
+
+/**
+ * `eUK<id>|<gesto>`: gesto de un actor en el mapa (`SocketManager.java:777-782`; los PNJ móviles
+ * también, `entity/npc/NpcMovable.java:34`). `emote` es el número de gesto; `0` lo termina.
+ */
+export interface ActorEmotePacket {
+  kind: "actor.emote";
+  id: number;
+  emote: number;
+}
+
+export type ActorPacket =
+  | ActorListPacket
+  | ActorDirectionPacket
+  | ActorAccessoriesPacket
+  | ActorEmotePacket;
 
 // ---------------------------------------------------------------------------------------------
 // Ayudas de parseo (privadas). Un campo ausente se lee como "".
@@ -941,6 +966,32 @@ export function parseActorDirection(
  * Entradas del registro. T2 implementa los parsers de arriba y no toca esta lista (prefijos,
  * kinds y fuentes quedan fijados aquí).
  */
+// client/Player.java:2636-2639 (`parseToOa`), client/Player.java:2716-2797
+export function parseActorAccessories(
+  line: string,
+  _ctx: ParseContext,
+): ActorAccessoriesPacket {
+  const [id, accessories] = splitExact(rest(line, "Oa"), "|", 2, "Oa");
+  return {
+    kind: "actor.accessories",
+    id: int(id, "Oa.id"),
+    accessories: parseAccessories(accessories, "Oa.accessories"),
+  };
+}
+
+// common/SocketManager.java:777-782; entity/npc/NpcMovable.java:34
+export function parseActorEmote(
+  line: string,
+  _ctx: ParseContext,
+): ActorEmotePacket {
+  const [id, emote] = splitExact(rest(line, "eUK"), "|", 2, "eUK");
+  return {
+    kind: "actor.emote",
+    id: int(id, "eUK.id"),
+    emote: int(emote, "eUK.emote"),
+  };
+}
+
 export const ACTOR_ENTRIES: readonly FamilyEntry<ActorPacket>[] = [
   {
     prefix: "GM",
@@ -954,5 +1005,17 @@ export const ACTOR_ENTRIES: readonly FamilyEntry<ActorPacket>[] = [
     kind: "actor.direction",
     source: "common/SocketManager.java:1419-1424",
     parse: parseActorDirection,
+  },
+  {
+    prefix: "Oa",
+    kind: "actor.accessories",
+    source: "client/Player.java:2636-2639; client/Player.java:2716-2797",
+    parse: parseActorAccessories,
+  },
+  {
+    prefix: "eUK",
+    kind: "actor.emote",
+    source: "common/SocketManager.java:777-782; entity/npc/NpcMovable.java:34",
+    parse: parseActorEmote,
   },
 ];

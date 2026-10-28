@@ -1,0 +1,40 @@
+/**
+ * Extras de escena del mapa (sprint 32, T4.2): espadas de peleas, equipos de esas espadas y
+ * objetos en el suelo o del cercado. Solo datos planos; el dibujo en el mundo es H19 y H25 del
+ * backlog. Se vacían en cada `GDM` (`reducers/mapScene.ts`).
+ */
+
+import type {
+  MapFightFlagSide,
+  MapFightTeamMember,
+  MapGroundObject,
+} from "@dc/protocol";
+
+/** Espadas de una pelea (`Gc+`). */
+export interface MapFightFlag {
+  fightId: number;
+  /** `0` duelo o agresión, `4` contra monstruos, `5` contra recaudador. */
+  type: number;
+  sides: readonly [MapFightFlagSide, MapFightFlagSide];
+}
+
+export interface MapSceneState {
+  /** Peleas visibles del mapa por id de pelea. */
+  fightFlags: ReadonlyMap<number, MapFightFlag>;
+  /** Miembros por id de equipo (`Gt`); el equipo es el id del jefe del bando. */
+  fightTeams: ReadonlyMap<number, readonly MapFightTeamMember[]>;
+  /** Objetos del suelo y del cercado por celda (`GDO`). */
+  groundObjects: ReadonlyMap<number, MapGroundObject>;
+}
+
+export interface MapSceneSystemsState {
+  mapScene: MapSceneState;
+}
+
+export function createMapSceneState(): MapSceneState {
+  return {
+    fightFlags: new Map(),
+    fightTeams: new Map(),
+    groundObjects: new Map(),
+  };
+}

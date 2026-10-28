@@ -284,6 +284,11 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "houseDialog": null,
     "houses": [],
     "lastSkill": null,
+    "mapScene": {
+      "fightFlags": [],
+      "fightTeams": [],
+      "groundObjects": [],
+    },
     "mount": {
       "equipped": null,
       "lastDescription": null,
