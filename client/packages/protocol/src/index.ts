@@ -414,6 +414,7 @@ export type {
 } from "./packets/login";
 export type {
   MapCapabilitiesPacket,
+  MapCellMarkPacket,
   MapDataFullPacket,
   MapDataPacket,
   MapFightCountPacket,

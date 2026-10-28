@@ -142,6 +142,18 @@ export interface MapGroundObjectsPacket {
 }
 
 /**
+ * `Gf<idLuchador>|<celda>`: marca una celda en la pelea para el equipo
+ * (`common/SocketManager.java:1904-1921`, `GAME_SEND_FIGHT_SHOW_CASE` y su variante por equipos;
+ * `dynamic/Start.java:79,82` lo manda con id `-1`). El id es el del luchador que señala y puede
+ * ser negativo (monstruos).
+ */
+export interface MapCellMarkPacket {
+  kind: "map.cellMark";
+  fighterId: number;
+  cell: number;
+}
+
+/**
  * `GDD<máscara>`: capacidades del mapa tras cargarlo (`game/GameClient.java:7354`;
  * `area/map/GameMap.java:1090-1115`, `getCapabilitiesCompiled`). Bits: 1 sin agresión, 2 arena,
  * 4 mazmorra, 8 sin desafío, 16 sin recaudador, 32 sin mercante, 64 solo abonados, 128 sin
@@ -172,6 +184,7 @@ export type MapPacket =
   | MapFightFlagRemovePacket
   | MapFightTeamPacket
   | MapGroundObjectsPacket
+  | MapCellMarkPacket
   | MapCapabilitiesPacket;
 
 // common/SocketManager.java:332-349; area/map/GameMap.java:1150-1152
@@ -291,6 +304,16 @@ function parseFightTeam(line: string): MapFightTeamPacket {
   };
 }
 
+// common/SocketManager.java:1904-1921
+function parseCellMark(line: string): MapCellMarkPacket {
+  const [fighterId, cell] = splitExact(rest(line, "Gf"), "|", 2, "Gf");
+  return {
+    kind: "map.cellMark",
+    fighterId: int(fighterId, "Gf.fighterId"),
+    cell: int(cell, "Gf.cell"),
+  };
+}
+
 // common/SocketManager.java:2125-2138; area/map/GameMap.java:2228-2252
 function parseGroundObjects(line: string): MapGroundObjectsPacket {
   const body = rest(line, "GDO");
@@ -344,7 +367,7 @@ function parseCapabilities(line: string): MapCapabilitiesPacket {
   };
 }
 
-/** Entradas de la familia (`GDM`, `GDK`, `GDF`, `fC`, `GDD`, `Gc+`, `Gc-`, `Gt`, `GDO`). */
+/** Entradas de la familia (`GDM`, `GDK`, `GDF`, `fC`, `GDD`, `Gc+`, `Gc-`, `Gt`, `GDO`, `Gf`). */
 export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
   {
     prefix: "GDD",
@@ -403,5 +426,11 @@ export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
     source:
       "common/SocketManager.java:693-698,2125-2138; area/map/GameMap.java:2228-2252",
     parse: parseGroundObjects,
+  },
+  {
+    prefix: "Gf",
+    kind: "map.cellMark",
+    source: "common/SocketManager.java:1904-1921; dynamic/Start.java:79,82",
+    parse: parseCellMark,
   },
 ];

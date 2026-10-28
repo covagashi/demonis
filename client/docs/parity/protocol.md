@@ -16,13 +16,13 @@ Cruza los catálogos `server-packets.json` y `client-packets.json` (tablas de P 
 | demonis | 37 | 2 | 0 | 36 | 0 | 75 |
 | dialog | 6 | 0 | 0 | 0 | 0 | 6 |
 | exchange | 23 | 1 | 3 | 0 | 0 | 27 |
-| fight | 17 | 4 | 13 | 0 | 0 | 34 |
+| fight | 18 | 4 | 12 | 0 | 0 | 34 |
 | friends | 15 | 1 | 1 | 0 | 0 | 17 |
 | guild | 17 | 3 | 6 | 0 | 0 | 26 |
 | heroes | 0 | 0 | 2 | 0 | 0 | 2 |
 | house | 7 | 1 | 1 | 0 | 0 | 9 |
 | info | 8 | 0 | 2 | 1 | 0 | 11 |
-| item | 16 | 5 | 6 | 3 | 0 | 30 |
+| item | 17 | 4 | 6 | 3 | 0 | 30 |
 | job | 9 | 0 | 4 | 0 | 0 | 13 |
 | login | 1 | 0 | 0 | 0 | 0 | 1 |
 | map | 19 | 5 | 8 | 3 | 0 | 35 |
@@ -31,9 +31,9 @@ Cruza los catálogos `server-packets.json` y `client-packets.json` (tablas de P 
 | quest | 4 | 0 | 0 | 0 | 0 | 4 |
 | spell | 9 | 3 | 2 | 0 | 0 | 14 |
 | zaap | 9 | 0 | 0 | 4 | 0 | 13 |
-| **total** | 255 | 34 | 68 | 71 | 0 | 428 |
+| **total** | 257 | 33 | 67 | 71 | 0 | 428 |
 
-Resumen por familia: account: 5 ok/1 sinGolden/3 falta/7 excluido/0 desconocido; basic: 4 ok/6 sinGolden/11 falta/2 excluido/0 desconocido; char: 9 ok/1 sinGolden/2 falta/0 excluido/0 desconocido; chat: 5 ok/0 sinGolden/1 falta/0 excluido/0 desconocido; conquest: 0 ok/0 sinGolden/0 falta/15 excluido/0 desconocido; demonis: 37 ok/2 sinGolden/0 falta/36 excluido/0 desconocido; dialog: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; exchange: 23 ok/1 sinGolden/3 falta/0 excluido/0 desconocido; fight: 17 ok/4 sinGolden/13 falta/0 excluido/0 desconocido; friends: 15 ok/1 sinGolden/1 falta/0 excluido/0 desconocido; guild: 17 ok/3 sinGolden/6 falta/0 excluido/0 desconocido; heroes: 0 ok/0 sinGolden/2 falta/0 excluido/0 desconocido; house: 7 ok/1 sinGolden/1 falta/0 excluido/0 desconocido; info: 8 ok/0 sinGolden/2 falta/1 excluido/0 desconocido; item: 16 ok/5 sinGolden/6 falta/3 excluido/0 desconocido; job: 9 ok/0 sinGolden/4 falta/0 excluido/0 desconocido; login: 1 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; map: 19 ok/5 sinGolden/8 falta/3 excluido/0 desconocido; mount: 20 ok/1 sinGolden/3 falta/0 excluido/0 desconocido; party: 15 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; quest: 4 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; spell: 9 ok/3 sinGolden/2 falta/0 excluido/0 desconocido; zaap: 9 ok/0 sinGolden/0 falta/4 excluido/0 desconocido.
+Resumen por familia: account: 5 ok/1 sinGolden/3 falta/7 excluido/0 desconocido; basic: 4 ok/6 sinGolden/11 falta/2 excluido/0 desconocido; char: 9 ok/1 sinGolden/2 falta/0 excluido/0 desconocido; chat: 5 ok/0 sinGolden/1 falta/0 excluido/0 desconocido; conquest: 0 ok/0 sinGolden/0 falta/15 excluido/0 desconocido; demonis: 37 ok/2 sinGolden/0 falta/36 excluido/0 desconocido; dialog: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; exchange: 23 ok/1 sinGolden/3 falta/0 excluido/0 desconocido; fight: 18 ok/4 sinGolden/12 falta/0 excluido/0 desconocido; friends: 15 ok/1 sinGolden/1 falta/0 excluido/0 desconocido; guild: 17 ok/3 sinGolden/6 falta/0 excluido/0 desconocido; heroes: 0 ok/0 sinGolden/2 falta/0 excluido/0 desconocido; house: 7 ok/1 sinGolden/1 falta/0 excluido/0 desconocido; info: 8 ok/0 sinGolden/2 falta/1 excluido/0 desconocido; item: 17 ok/4 sinGolden/6 falta/3 excluido/0 desconocido; job: 9 ok/0 sinGolden/4 falta/0 excluido/0 desconocido; login: 1 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; map: 19 ok/5 sinGolden/8 falta/3 excluido/0 desconocido; mount: 20 ok/1 sinGolden/3 falta/0 excluido/0 desconocido; party: 15 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; quest: 4 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; spell: 9 ok/3 sinGolden/2 falta/0 excluido/0 desconocido; zaap: 9 ok/0 sinGolden/0 falta/4 excluido/0 desconocido.
 
 ## account
 
@@ -277,7 +277,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/3 falta/7 excluido/0 desconocido;
 | `Gc` | S→C | `common/SocketManager.java:518-539` | map.fightFlagAdd, map.fightFlagRemove | 1 | ok |
 | `Gd` | S→C | `common/SocketManager.java:2625-2645` | fight.challenge, fight.challengeResult | 13 | ok |
 | `Gd` | C→S | `game/GameClient.java:7212` | - | 0 | falta |
-| `Gf` | S→C | `common/SocketManager.java:1904-1921` | - | 0 | falta |
+| `Gf` | S→C | `common/SocketManager.java:1904-1921` | map.cellMark | 2 | ok |
 | `Gf` | C→S | `game/GameClient.java:7222` | - | 0 | falta |
 | `Gm` | C→S | `game/GameClient.java:6403` | fight.moveControlled, fight.swap | 0 | sinGolden |
 | `Go` | S→C | `common/SocketManager.java:713-719` | - | 0 | falta |
@@ -390,7 +390,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/3 falta/7 excluido/0 desconocido;
 |---|---|---|---|---:|---|
 | `OAEL` | S→C | `common/SocketManager.java:1569-1573` | item.addError | 0 | sinGolden |
 | `OAKO` | S→C | `common/SocketManager.java:1511-1515` | item.add | 61 | ok |
-| `OC` | S→C | `common/SocketManager.java:113-118` | item.change | 0 | sinGolden |
+| `OC` | S→C | `common/SocketManager.java:113-118` | item.change | 1 | ok |
 | `OCK` | S→C | `common/SocketManager.java:128-143` | - | 0 | falta |
 | `OCO` | S→C | `common/SocketManager.java:241-245` | item.change | 0 | sinGolden |
 | `OD` | C→S | `game/GameClient.java:8622` | item.drop | 1 | ok |
