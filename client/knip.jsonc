@@ -20,6 +20,8 @@
   "workspaces": {
     ".": {},
     "apps/desktop": {
+      // Proceso hijo que lanza downloader.test.ts (mata la descarga con SIGKILL).
+      "entry": ["test/main/assets/killChild.ts"],
       // pixi.js se resuelve desde aquí al empaquetar @dc/world y @dc/assets-runtime.
       "ignoreDependencies": ["pixi.js"]
     },

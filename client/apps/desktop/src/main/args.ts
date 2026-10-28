@@ -4,11 +4,14 @@
  * `--game-endpoint=<host:port>` (repetible; por defecto ninguno), `--replay=<ruta.jsonl>`,
  * `--replay-speed=<n>` (por defecto 1), `--replay-interactive` (sprint 15: la réplica no abre sola la
  * sesión y espera a los envíos del cliente, para recorrer las pantallas previas), `--assets=<dir>` (carpeta que sirve `dca://assets/`; sprint 12)
+ * `--update-base-url=<url>` (sprint 31: base de distribución; https, o http hacia 127.0.0.1 o localhost)
  * y `--dc-user-data=<dir>` (tests). Los valores también se aceptan separados (`--replay <ruta>`).
  * Los argumentos desconocidos (los de Electron y Chromium) se ignoran.
  */
 
 import { resolve } from "node:path";
+
+import { normalizeBaseUrl } from "./assets/baseUrl";
 
 export interface HostPort {
   host: string;
@@ -24,6 +27,8 @@ export interface ParsedArgs {
   replayInteractive: boolean;
   assets: string | null;
   userData: string | null;
+  /** Base de distribución normalizada (sin barra final), o `null` si no se pasó. */
+  updateBaseUrl: string | null;
 }
 
 export const DEFAULT_LOGIN_ENDPOINT: HostPort = Object.freeze({
@@ -97,6 +102,7 @@ const VALUE_FLAGS: ReadonlySet<string> = new Set([
   "--replay-speed",
   "--assets",
   "--dc-user-data",
+  "--update-base-url",
 ]);
 
 function joinSeparatedValues(argv: readonly string[]): string[] {
@@ -123,6 +129,7 @@ export function parseArgs(rawArgv: readonly string[]): ParsedArgs {
   let replayInteractive = false;
   let assets: string | null = null;
   let userData: string | null = null;
+  let updateBaseUrl: string | null = null;
 
   for (const arg of argv) {
     if (!arg.startsWith("--")) continue;
@@ -158,6 +165,16 @@ export function parseArgs(rawArgv: readonly string[]): ParsedArgs {
       case "--dc-user-data":
         userData = nonEmpty(flag, value);
         break;
+      case "--update-base-url": {
+        const normalized = normalizeBaseUrl(nonEmpty(flag, value));
+        if (normalized === null) {
+          throw new ArgsError(
+            `${flag}: se esperaba una URL https (o http hacia 127.0.0.1 o localhost), llegó "${value}"`,
+          );
+        }
+        updateBaseUrl = normalized;
+        break;
+      }
       default:
         break;
     }
@@ -174,5 +191,6 @@ export function parseArgs(rawArgv: readonly string[]): ParsedArgs {
     replayInteractive,
     assets,
     userData,
+    updateBaseUrl,
   };
 }

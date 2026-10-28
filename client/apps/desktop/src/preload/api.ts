@@ -11,6 +11,8 @@
 
 import type { Transport } from "@dc/game-core/transport";
 
+import type { AssetStatus } from "../shared/ipc";
+
 // C2, texto literal
 export interface DcBridge {
   version: string;
@@ -32,6 +34,18 @@ export interface DcBridge {
     isFocused(): boolean;
   };
   assetsBaseUrl: string; // "dca://assets/"
+  /** Ampliación del sprint 31: descarga diferencial de assets (docs/ipc.md, «`assets`»). */
+  assets?: {
+    status(): Promise<AssetStatus>;
+    /** Cada cambio de estado y, descargando, el avance (como mucho cada 250 ms). */
+    onProgress(cb: (status: AssetStatus) => void): () => void;
+    /** Arranca (o reanuda) la comprobación y la descarga; vuelve al arrancar. */
+    start(): Promise<void>;
+    pause(): void;
+    retry(): void;
+    /** «Aplicar ahora»: rechaza con `busy` si hay sesiones conectadas. */
+    apply(): Promise<void>;
+  };
 }
 export type StoreKey =
   | "settings"

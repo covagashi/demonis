@@ -42,6 +42,12 @@ export const IPC = Object.freeze({
   secretsDelete: "dc:secrets:delete", // invoke(profileKey) -> SecretsDeleteResult
   windowSetTitle: "dc:window:setTitle", // send(title)
   windowFlashFrame: "dc:window:flashFrame", // send(on)
+  assetsStatus: "dc:assets:status", // invoke() -> AssetsStatusResult
+  assetsStart: "dc:assets:start", // invoke() -> AssetsVoidResult (vuelve al arrancar; el avance llega por assetsProgress)
+  assetsPause: "dc:assets:pause", // send()
+  assetsRetry: "dc:assets:retry", // send()
+  assetsApply: "dc:assets:apply", // invoke() -> AssetsApplyResult
+  assetsProgress: "dc:assets:progress", // main -> renderer: AssetStatus
 } as const);
 
 export type IpcChannel = (typeof IPC)[keyof typeof IPC];
@@ -137,3 +143,72 @@ export type SecretsSetResult = IpcVoidReply<SecretsErrorCode>;
 export type SecretsDeleteResult = IpcVoidReply<
   IpcCommonErrorCode | "invalidKey"
 >;
+
+// ---------------------------------------------------------------------------------------------
+// assets (sprint 31, T3): descarga diferencial de recursos
+// ---------------------------------------------------------------------------------------------
+
+/** Estados de la descarga de assets (docs/ipc.md, «`assets`»). */
+export type AssetState =
+  | "idle"
+  | "checking"
+  | "downloading"
+  | "paused"
+  | "verifying"
+  | "ready"
+  | "offline"
+  | "appTooOld"
+  | "incompatible"
+  | "noSpace"
+  | "error";
+
+export const ASSET_STATES: readonly AssetState[] = Object.freeze([
+  "idle",
+  "checking",
+  "downloading",
+  "paused",
+  "verifying",
+  "ready",
+  "offline",
+  "appTooOld",
+  "incompatible",
+  "noSpace",
+  "error",
+] as const satisfies readonly AssetState[]);
+
+export interface AssetProgress {
+  doneFiles: number;
+  totalFiles: number;
+  doneBytes: number;
+  totalBytes: number;
+  /** Ruta de `files` del último objeto que se empezó a descargar. */
+  currentPath: string | null;
+}
+
+/** Estado completo; es también la carga de `dc:assets:progress` (como mucho cada 250 ms). */
+export interface AssetStatus {
+  state: AssetState;
+  /** Versión del manifiesto en uso (`current.json`), o `null` si no hay ninguna instalada. */
+  installedVersion: string | null;
+  /** Versión del canal que se descarga o se descargó. */
+  targetVersion: string | null;
+  /** `true` si la versión nueva ya está descargada y espera a `apply()` o al siguiente arranque. */
+  pendingApply: boolean;
+  progress: AssetProgress;
+  /** Ruta que falló tras los reintentos (`state: "error"`). */
+  errorPath: string | null;
+  /** Código corto de la causa (`network`, `manifestSha1`, `download`...), sin datos personales. */
+  detail: string | null;
+  /** `minApp` del canal cuando `state` es `appTooOld`. */
+  minApp: string | null;
+}
+
+export type AssetsErrorCode = IpcCommonErrorCode;
+export type AssetsApplyErrorCode =
+  | IpcCommonErrorCode
+  | "busy"
+  | "nothingPending"
+  | "failed";
+export type AssetsStatusResult = IpcReply<AssetStatus, AssetsErrorCode>;
+export type AssetsVoidResult = IpcVoidReply<AssetsErrorCode>;
+export type AssetsApplyResult = IpcVoidReply<AssetsApplyErrorCode>;

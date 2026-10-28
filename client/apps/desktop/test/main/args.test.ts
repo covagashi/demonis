@@ -32,6 +32,7 @@ describe("args", () => {
       replayInteractive: false,
       assets: "C:\\assets",
       userData: "C:\\tmp\\dc",
+      updateBaseUrl: null,
     });
   });
 
@@ -44,7 +45,22 @@ describe("args", () => {
       replayInteractive: false,
       assets: null,
       userData: null,
+      updateBaseUrl: null,
     });
+  });
+
+  it("args: --update-base-url accepts https and local http only", () => {
+    expect(
+      parseArgs(["--update-base-url=http://127.0.0.1:8080/"]).updateBaseUrl,
+    ).toBe("http://127.0.0.1:8080");
+    expect(
+      parseArgs(["--update-base-url", "https://cdn.example.org/d"])
+        .updateBaseUrl,
+    ).toBe("https://cdn.example.org/d");
+    expect(() => parseArgs(["--update-base-url=http://example.org"])).toThrow(
+      ArgsError,
+    );
+    expect(() => parseArgs(["--update-base-url="])).toThrow(ArgsError);
   });
 
   it("args: --replay-interactive turns on the UI-driven replay", () => {
