@@ -1,411 +1,2013 @@
 {
   "id": "quests-2",
   "glossary": [
-    {"es":"Salteadorillo","fr":"Brigandin"},
-    {"es":"Cangrejo","fr":"Crabe"},
-    {"es":"Forjador de Escudos","fr":"Forgeur de Boucliers"},
-    {"es":"Forjador de Dagas","fr":"Forgeur de Dagues"},
-    {"es":"Forjador de Hachas","fr":"Forgeur de Haches"},
-    {"es":"Forjador de Martillos","fr":"Forgeur de Marteaux"},
-    {"es":"Forjador de Palas","fr":"Forgeur de Pelles"},
-    {"es":"Goblins","fr":"Gobelins"},
-    {"es":"Osamodas","fr":"Osamodas"},
-    {"es":"Otomai","fr":"Otomaï"},
-    {"es":"Escultor de Arcos","fr":"Sculpteur d'Arcs"},
-    {"es":"Escultor de Varitas","fr":"Sculpteur de Baguettes"},
-    {"es":"Escultor de Bastones","fr":"Sculpteur de Bâtons"},
-    {"es":"Wogew Lewmitanyo","fr":"Wogew l'hewmite"}
+    {
+      "es": "Salteadorillo",
+      "fr": "Brigandin"
+    },
+    {
+      "es": "Cangrejo",
+      "fr": "Crabe"
+    },
+    {
+      "es": "Forjador de Escudos",
+      "fr": "Forgeur de Boucliers"
+    },
+    {
+      "es": "Forjador de Dagas",
+      "fr": "Forgeur de Dagues"
+    },
+    {
+      "es": "Forjador de Hachas",
+      "fr": "Forgeur de Haches"
+    },
+    {
+      "es": "Forjador de Martillos",
+      "fr": "Forgeur de Marteaux"
+    },
+    {
+      "es": "Forjador de Palas",
+      "fr": "Forgeur de Pelles"
+    },
+    {
+      "es": "Goblins",
+      "fr": "Gobelins"
+    },
+    {
+      "es": "Osamodas",
+      "fr": "Osamodas"
+    },
+    {
+      "es": "Otomai",
+      "fr": "Otomaï"
+    },
+    {
+      "es": "Escultor de Arcos",
+      "fr": "Sculpteur d'Arcs"
+    },
+    {
+      "es": "Escultor de Varitas",
+      "fr": "Sculpteur de Baguettes"
+    },
+    {
+      "es": "Escultor de Bastones",
+      "fr": "Sculpteur de Bâtons"
+    },
+    {
+      "es": "Wogew Lewmitanyo",
+      "fr": "Wogew l'hewmite"
+    }
   ],
   "items": [
-    {"k":"aee357bfb9","fr":"Vous devez remettre discrètement la lettre à Bisale Vinlenta.","es":null},
-    {"k":"4e8aea950d","fr":"Remettre la lettre à Bisale Vinlenta","es":null},
-    {"k":"7188906718","fr":"Vous devez remettre discrètement la lettre au Capitaine Gneux.","es":null},
-    {"k":"0d40aa7891","fr":"Remettre la lettre au Capitaine Gneux","es":null},
-    {"k":"99e56c8a04","fr":"Vous devez remettre discrètement la lettre à Quentin Flush.","es":null},
-    {"k":"1a7d6c59fc","fr":"Remettre la lettre à Quentin Flush","es":null},
-    {"k":"42f4f9ec09","fr":"Vous devez remettre discrètement la lettre à Mac Givré.","es":null},
-    {"k":"2a51e5c8a6","fr":"Remettre la lettre à Mac Givré","es":null},
-    {"k":"b255fcbc55","fr":"Vous devez remettre discrètement la lettre à Larry Thutte.","es":null},
-    {"k":"f244963484","fr":"Remettre la lettre à Larry Tutthe","es":null},
-    {"k":"f7e8d82c73","fr":"Vous devez remettre discrètement la lettre à Germain Danlsak.","es":null},
-    {"k":"13c2725831","fr":"Remettre la lettre à Germain Danlsak","es":null},
-    {"k":"ea93c10671","fr":"Vous devez remettre discrètement la lettre à Clarisse Tosha.","es":null},
-    {"k":"a1664cfa38","fr":"Remettre la lettre à Clarisse Tosha","es":null},
-    {"k":"92fd99b261","fr":"Vous devez remettre discrètement la lettre à Albert Paisse.","es":null},
-    {"k":"33d1fb70f8","fr":"Remettre la lettre à Albert Paisse","es":null},
-    {"k":"80fec8288a","fr":"Vous devez remettre discrètement la lettre à Baka Laïve.","es":null},
-    {"k":"f95e042ee5","fr":"Remettre la lettre à Baka Laïve","es":null},
-    {"k":"7d63cfe09a","fr":"Vous devez remettre discrètement la lettre à Aimé Ryckeno.","es":null},
-    {"k":"ee13e8ae60","fr":"Remettre la lettre à Aimé Ryckeno","es":null},
-    {"k":"f060bd7c85","fr":"Vous devez remettre discrètement la lettre à  Surlah Taite.","es":null},
-    {"k":"5dcbc09e8c","fr":"Remettre la lettre à Surlah Taite","es":null},
-    {"k":"5d7f305310","fr":"Vous devez remettre discrètement la lettre à Salah Connol.","es":null},
-    {"k":"538cb1e33e","fr":"Remettre la lettre à Salah Connol","es":null},
-    {"k":"2b866ac5cc","fr":"Vous devez trouver une solution à l'invasion de tiques qui parasitent les boufmouths.","es":null},
-    {"k":"d40a48e410","fr":"Thérapeutique","es":null},
-    {"k":"e6f9231323","fr":"Wogew l'hewmite pense qu'Otomaï peut l'aider dans ses recherches et vous envoie lui apporter des documents pour ce faire.","es":null},
-    {"k":"9cbad266a1","fr":"Tique psychodyslep","es":null},
-    {"k":"215166934d","fr":"Ogivol Victor a besoin de votre aide pour prélever de l'eau minérale afin de l'analyser et de la rendre potable.","es":null},
-    {"k":"7909e164f6","fr":"L'eau d'Ogivol Victor est une chance","es":null},
-    {"k":"0afb2aecaf","fr":"Un alchimiste pourra vous aider à mieux cerner l'identité de la créature trouvée dans les larmes d'Ouronigride.","es":null},
-    {"k":"09f369f2cf","fr":"Un être s'éveille","es":null},
-    {"k":"94aececc42","fr":"Germain Danlsak souhaite savoir où son défunt père a caché son butin.","es":null},
-    {"k":"0b6c5ae079","fr":"Il se laisse aller sur les flots","es":null},
-    {"k":"5d59ade3f6","fr":"Lafairé Danlsak a accepté de vous révéler l'emplacement de son butin si vous réussissez à libérer son âme.","es":null},
-    {"k":"ab8470b084","fr":"Il rêvait d'un long voyage sur un bateau","es":null},
-    {"k":"49d4849c9a","fr":"Le naturaliste Pleni l'Ancien est porté disparu dans les larmes d'Ouronigride. A la demande de son neveu, Pleni le Jeune, Hyppolite Tairmy vous a engagé pour le retrouver.","es":null},
-    {"k":"28288d16c9","fr":"Centrale à vapeur","es":null},
-    {"k":"592ebdca7d","fr":"Annette Daimpeau souhaite que vous retrouviez son fiancé Dan Lavy, disparu avant la glaciation, et que vous lui remettiez une lettre.","es":null},
-    {"k":"8fcbc988b0","fr":"La lettre d'Annette","es":null},
-    {"k":"f6ede151ee","fr":"Annette veut se venger de la mort de Dan Lavy.","es":null},
-    {"k":"58aa66a681","fr":"La vengeance d'Annette","es":null},
-    {"k":"a8650ddcf6","fr":"Adaptation Demonis : retrouve le Capitaine Ardier au Port de givre [-80,-38]. Écoute à quai son récit du Sanguin, de la glaciation, des habitants et du Comte Harebourg. Les quatre conversations remplacent les scènes de traversée absentes ; aucun voyage n’est déclenché. Le capitaine te remettra le véritable Guide du Broutard.","es":null},
-    {"k":"e0535e3821","fr":"Le peuple migrateur","es":null},
-    {"k":"c62027b035","fr":"Albert Paisse compte sur une analyse du sang du Royalmouth pour lui fournir des indications sur un éventuel vaccin permanent contre le rube. Demonis : consulte le journal pour chaque acquisition. La réserve de Grand-père est fouillée à l’extérieur ; le choix céréale/plante se fait chez Bisale après Cassiopée. Gormor propose le troc et la recette réelle. Les racines se fouillent en [-64,-48], puis sont remises à Albert. Aucun état de maladie ou d’immunité n’est simulé.","es":null},
-    {"k":"cc4225a9b9","fr":"Serre toi, c'est gratuit","es":null},
-    {"k":"b5c0511f64","fr":"Albert Paisse a dressé une liste des ressources nécessaires à la confection d'un nouveau vaccin. Demonis : consulte le journal pour chaque acquisition. La réserve de Grand-père est fouillée à l’extérieur ; le choix céréale/plante se fait chez Bisale après Cassiopée. Gormor propose le troc et la recette réelle. Les racines se fouillent en [-64,-48], puis sont remises à Albert. Aucun état de maladie ou d’immunité n’est simulé.","es":null},
-    {"k":"8a4acd1be5","fr":"Vers une solution immunitaire","es":null},
-    {"k":"0eaaef4b45","fr":"Albert Paisse a besoin d'échantillons de sang de boufmouth pour continuer la fabrication du vaccin contre le rube.","es":null},
-    {"k":"7123e590ef","fr":"Plein la mouth","es":null},
-    {"k":"954a4de973","fr":"Albert Paisse a besoin de différentes fournitures pour préparer un convoi humanitaire à destination du village enseveli, au nord de l'île.","es":null},
-    {"k":"cc2efd3a59","fr":"Aider son prochain","es":null},
-    {"k":"3ec7267c03","fr":"Albert Paisse a besoin de prélèvements issus des corps des Frigostiens prisonniers de la glace.","es":null},
-    {"k":"9cbda42abb","fr":"Cri au génie","es":null},
-    {"k":"313bdede64","fr":"Albert Paisse, las de ses échecs pour sauver des vies, a besoin de ressources pour de nouvelles expériences.","es":null},
-    {"k":"f65f07be1e","fr":"Plantes magiques","es":null},
-    {"k":"d17cbdf4b8","fr":"Albert Paisse vous a confié du courrier à remettre aux alchimistes de Frigost.","es":null},
-    {"k":"5dda19e73d","fr":"Facteur à ses heures","es":null},
-    {"k":"e308063bcb","fr":"Albert Paisse a besoin de prélèvements de bléros.","es":null},
-    {"k":"fd245df72a","fr":"Don du sang","es":null},
-    {"k":"43fc480263","fr":"Albert Paisse vous a fait un chèque pour vous permettre de prendre un peu de bon temps. Espérons que rien de fâcheux ne se produira entre temps.","es":null},
-    {"k":"de07b1e041","fr":"Pourvu que ça dure","es":null},
-    {"k":"202115ba6a","fr":"Albert Paisse a conçu une créature pour détruire le Comte Harebourg, mais elle a échappé à son contrôle. Vous devez la neutraliser avant qu'il soit trop tard.","es":null},
-    {"k":"e25ae4e7d2","fr":"La créature d'Albert Paisse","es":null},
-    {"k":"3121cb3efc","fr":"Votre première mission en tant que future recrue de la Garde du Jour sans fin : une promenade sur les remparts du château Harebourg. Vous avez la trouille des patrouilles ? Serrez les dents ainsi que les fesses, et dites-vous que tout se passera bien. L'auto-persuasion fait des miracles.","es":null},
-    {"k":"8e374d5b38","fr":"Le Baron d'Ouillard souhaite mettre vos talents de combattant à l'épreuve. Vous allez pouvoir ajouter de nouvelles victimes à la longue liste des créatures qui figurent sur votre tableau de chasse.","es":null},
-    {"k":"e5e07298dd","fr":"Sylargh le Brigandin pourrait bien avoir une idée derrière la tête. Pour en avoir le cœur net, vous allez tenter de comprendre ce qu'il a écrit sur le message que vous avez intercepté. Eh oui, sur Frigost, les grands méchants sont instruits. Voilà qui vous change des brutes habituelles que vous côtoyez tous les jours.","es":null},
-    {"k":"254fbeaa60","fr":"Klime le Cordonnier est impliqué dans les projets de conquête de Missiz Frizz. Montrez-lui qu'il n'est pas de taille en le battant à plate couture.","es":null},
-    {"k":"5e0b91bea2","fr":"Après avoir tiré les oreilles de Sylargh et puni Klime comme il le méritait, il vous reste un adversaire à combattre : Missiz Frizz la Forgemage. Vous pourrez ensuite goûter un repos bien mérité, soit dans une auberge, soit au cimetière, suivant la qualité de votre performance.","es":null},
-    {"k":"0db165051f","fr":"Craignant son extinction, Ken Tucky souhaite recueillir des mamansots afin de préserver l'espèce.","es":null},
-    {"k":"98405bb044","fr":"Mansoétude","es":null},
-    {"k":"3057a28b03","fr":"Vous devez fabriquer une combinaison pour venir en aide à des pêcheurs disparus dans les entrailles du lac gelé.","es":null},
-    {"k":"1bf31bc6c6","fr":"Il vous est conseillé de recruter des compagnons pour vous aventurer dans les profondeurs du lac gelé.","es":null},
-    {"k":"d628ae0f9e","fr":"Vous devez retrouver Richard Cutier, enlevé par le YeCh'Ti et emmené dans la Crevasse Perge.","es":null},
-    {"k":"356f6f8fd4","fr":"YeCh'Tire-au-flanc","es":null},
-    {"k":"0f13715d1a","fr":"L'enlèvement de Richard Cutier a été maquillé pour faire croire que le YeCh'Ti en était l'auteur. Richard Cutier vous a demandé de découvrir l'identité des vrais responsables.","es":null},
-    {"k":"0bc4c4f8ae","fr":"Séance de maquillage","es":null},
-    {"k":"b5b9ef0b9c","fr":"Pour en savoir plus sur Quentin Flush, Bonnie Barrow vous a suggéré d'écouter les potins de Clarisse Tosha.","es":null},
-    {"k":"99570f48d8","fr":"Un anneau pour les trouver","es":null},
-    {"k":"c9258474d9","fr":"Jozébo Vez vous a rapporté une violente altercation entre Richard Cutier et Gormor l'Equarrisseur, à la Taverne du Paradis Frigostien. Richard Cutier pourra vous en dire plus.","es":null},
-    {"k":"9d925dd59b","fr":"Altercation entre deux cuites","es":null},
-    {"k":"e4d4e2b29a","fr":"Seul le voisinage de Clarisse Tosha pourra confirmer ses dires, à condition de trouver des témoins.","es":null},
-    {"k":"fc7fc6b530","fr":"Impasse et simple","es":null},
-    {"k":"44a824f634","fr":"Ernest Laye a avoué son implication dans l'enlèvement de Richard Cutier. Reste à connaître les motivations de ses complices.","es":null},
-    {"k":"9ed5afc658","fr":"La vérité au grand jour","es":null},
-    {"k":"1c93181f32","fr":"Vous devez remplir avec succès les trois missions confiées par les prophètes du S.L.I.P. pour être accepté dans leurs rangs et obtenir leur aide.","es":null},
-    {"k":"c0faed4022","fr":"Il fait beau, mais chaud, mais beau","es":null},
-    {"k":"0cf9d1ec66","fr":"Moutou Louse et Albert Lioz ont dû abandonner des caisses dans la forêt pétrifiée pour sauver leur vie. Vous êtes chargé de les récupérer.","es":null},
-    {"k":"c0112d8480","fr":"Lâcher une caisse","es":null},
-    {"k":"690af6ac7b","fr":"Selon Moutou Louse, personne ne s'intéresse aux bruits étranges de la forêt pétrifiée, considérée comme hantée. Pour en savoir plus, vous ne pouvez compter que sur vous-même.","es":null},
-    {"k":"924c8f090c","fr":"La forêt de l'angoisse","es":null},
-    {"k":"ea98774901","fr":"De par son insouciance, Lulu Cotte sera peut-être encline à vous aider. Reste à la convaincre.","es":null},
-    {"k":"f76545ca21","fr":"Charme à deux kamas","es":null},
-    {"k":"ba17a496ba","fr":"Asselo peut vous aider à délivrer les bûcherons prisonniers de la glace, à condition de suivre ses consignes.","es":null},
-    {"k":"5ea48e6879","fr":"Hibernatus","es":null},
-    {"k":"ccfae643d3","fr":"Selon Baka Laïve, Francis est décédé quelque part dans les crocs de verre. Vous devez le prouver.","es":null},
-    {"k":"7361dda99c","fr":"Mort-vivant","es":null},
-    {"k":"ff4a63f8d0","fr":"Vous avez tout en main pour mener à bien votre mission de sauvetage.","es":null},
-    {"k":"5f35afa464","fr":"Médicoptère","es":null},
-    {"k":"3777e78e6e","fr":"Albert Lioz est sans nouvelle de Maya et vous demande de la retrouver dans la ruche des gloursons.","es":null},
-    {"k":"624d0a65fa","fr":"Chasse aux rayons","es":null},
-    {"k":"ade0101db3","fr":"Maya veut détourner une partie de la production de miel des gloursons pour les villageois. Elle compte sur votre aide pour y parvenir.","es":null},
-    {"k":"ac6584f42a","fr":"Vol détourné","es":null},
-    {"k":"3a1fe62848","fr":"Vous avez retrouvé Maya au sommet de la ruche des gloursons, ce qui ne présage rien de bon.","es":null},
-    {"k":"a8b50e055d","fr":"Plus dure sera la chute","es":null},
-    {"k":"1bc608a9d3","fr":"Agnès Péha offre des timansots orphelins en échange de poisskailles.","es":null},
-    {"k":"9e1de6aca5","fr":"Ingratitude enfantine","es":null},
-    {"k":"12c287d01f","fr":"Groméo et Ginette ne peuvent pas se marier à cause d'un différent opposant leurs familles. Ils vous implorent de trouver une solution.","es":null},
-    {"k":"4112b31365","fr":"Amour impossible","es":null},
-    {"k":"6fd83d5b40","fr":"Ginette a un plan pour découvrir ce qui s'est réellement passé concernant le vol et c'est vous qui allez le découvrir.","es":null},
-    {"k":"c053567403","fr":"La vérité sort aussi de la bouche des adultes","es":null},
-    {"k":"6b32ff7f79","fr":"Les Capoués semblent n'avoir rien à se reprocher concernant le vol de céréales, mais quelque chose cloche. Reste à découvrir quoi.","es":null},
-    {"k":"c050813236","fr":"Réconciliation houleuse","es":null},
-    {"k":"19cad9bdd0","fr":"Ginette a été enlevée par un kaniglou. Groméo a tenté de la sauver, en vain. Il vous supplie de la délivrer.","es":null},
-    {"k":"f9873ff26e","fr":"Ginette, l'imperfection au féminin","es":null},
-    {"k":"0cd4f8e785","fr":"Trouver et apporter des planches de différentes essences de bois.","es":null},
-    {"k":"3b40bbc2fa","fr":"Entre 4 planches","es":null},
-    {"k":"ecf90a7cde","fr":"Trouver des outils pour confectionner les skis.","es":null},
-    {"k":"5c5456cc45","fr":"La philanthropie de l'ouvrier charpentier","es":null},
-    {"k":"4ec5c2d5fc","fr":"Trouver un cordonnier pour confectionner les chaussures.","es":null},
-    {"k":"872e3c453e","fr":"Mise à pieds","es":null},
-    {"k":"f9dfcdf8c2","fr":"Vendre les paires de skis.","es":null},
-    {"k":"1d3968f2ea","fr":"Pour les skis, des fonds","es":null},
-    {"k":"d39b9ee23b","fr":"Lili Crindacier vous a demandé de démasquer des disciples des Douze qui se font passer pour des Nimbos. Ces vils nimposteurs mériteraient d'être tondus en place publique, mais vous vous contenterez de leur flanquer une bonne rouste.","es":null},
-    {"k":"4e9842e1d3","fr":"La forêt pétrifiée cache peut-être des trésors enfouis. A vous de le découvrir.","es":null},
-    {"k":"3debc8a025","fr":"Biologie expérimentale","es":null},
-    {"k":"aa7f4fca3f","fr":"Pour vous montrer sa reconnaissance, Oynop a décidé d'améliorer votre Amulette Ementaire.","es":null},
-    {"k":"5a3b7c7306","fr":"Le dernier maître des éléments","es":null},
-    {"k":"419c76d646","fr":"Vous devez vous procurer une Fiole à élément, une Corde d'escalade et un ami avant d'entamer l'ascension des massifs de Cania.","es":null},
-    {"k":"bbe4cc56ad","fr":"Oh hisse, la saucisse","es":null},
-    {"k":"2482569c2b","fr":"Apporter à Oynop les dernières ressources dont elle a besoin.","es":null},
-    {"k":"acfdf43bdc","fr":"Larmes aux poings","es":null},
-    {"k":"83aaa5ddd0","fr":"Darwin Chester vous a demandé de retrouver le Professeur Imagarihs.","es":null},
-    {"k":"77fe01f86a","fr":"Pour vous rendre utile, Karla Shnikoff vous a demandé de rejoindre Idrissa Boteur.","es":null},
-    {"k":"503584e7d6","fr":"Le Baron d'Ouillard vous a demandé de retrouver sa fille.","es":null},
-    {"k":"0572c5dada","fr":"Mina Spirite compte sur vous pour assurer la réussite d'un exorcisme.","es":null},
-    {"k":"5e685884fb","fr":"Hazieff Taroun, inquiet pour son ami Jean Neige, vous a demandé de le retrouver.","es":null},
-    {"k":"b3cbd8c61c","fr":"La trahison d'un membre de la Garde du jour sans fin et l'enlèvement d'Emma Sculai sont des coups durs pour le Baron d'Ouillard. Vous devez finir l'enquête que vous avez commencé.","es":null},
-    {"k":"24e736f722","fr":"Mina Spirite vous a demandé de vous adresser aux membres de la Garde du Jour sans fin pour leur prêter main forte.","es":null},
-    {"k":"f809d43dda","fr":"Contrairement à vous, cette caserne ne manque pas d'esprit : il y a même un problème de surpopulation spectrale. Un brin de ménage ne ferait pas de mal.","es":null},
-    {"k":"c4b46c10c8","fr":"Vous avez proposé au capitaine Pol Ouatnos de l'aider à nettoyer le Roc des Salbatroces.","es":null},
-    {"k":"5b3e3b37b2","fr":"Ninae Charpe a besoin de réaliser des tests pour mieux connaître les krobes. Elle vous a demandé de prélever du kroboplasme sur les macro-organismes qui prolifèrent sur le roc des Salbatroces et dans le ventre de la Baleine.","es":null},
-    {"k":"80de530dde","fr":"Jangakuq a besoin de votre aide pour apaiser les souffrances de Kidibom.","es":null},
-    {"k":"f431aca322","fr":"Vous devez trouver un moyen d'ouvrir la porte pour avoir ensuite accès au royaume des Martegel et commencer à sympathiser (ou à vous battre) avec les Nimbos.","es":null},
-    {"k":"ed1e3af53b","fr":"Lamoria a mauvaise mine : depuis que des Gobelins des glaces rôdent dans les environs, elle ne dort plus la nuit. Aidez-la à retrouver le sommeil en patrouillant dans le royaume des Martegel.","es":null},
-    {"k":"e5232248ab","fr":"La pauvre Planche-Neige s'est fait voler son stock de skis par sept Nimbos. Comme vous tenez davantage du prince charmant que de la méchante reine, vous avez accepté de l'aider à retrouver sa marchandise.","es":null},
-    {"k":"54db755a1d","fr":"Lambik souhaite remettre la Barbarbe au goût du jour. Après plusieurs années de recherche, il pense avoir découvert la composition de cette bière légendaire, mais il lui manque certains des ingrédients nécessaires pour tester la recette... Si vous lisez ces lignes, vous connaissez l'identité de l'aventurier qui s'est porté volontaire pour l'aider.","es":null},
-    {"k":"719927eb67","fr":"Dundivad se pose beaucoup de questions sur lui-même : est-il un Nimbos ordinaire, une force de la nature ou une monstruosité ? Aidez-le à voir le super-héros qui sommeille en lui.","es":null},
-    {"k":"a8a8334bf2","fr":"Brikke est débordée de travail à cause d'une commande urgente faite par un officier nimbos. Allez donc voir le général Boll pour essayer d'obtenir un délai, vous serez alors en mesure de discuter sereinement avec la forgeronne.","es":null},
-    {"k":"be37b5f4ae","fr":"Le général Dourak est retenu contre son gré par des Ninsoumis : vous devez apaiser la situation pour obtenir la libération du doyen afin de pouvoir vous entretenir avec lui et obtenir des précisions sur l'histoire de Gulnimborstik.","es":null},
-    {"k":"8ccf1253de","fr":"Après avoir jeté un coup d'œil au livre du roi Dazak, vous avez sélectionné trois affronts pour lesquels vous devez obtenir réparation. Les fautifs sont le conseil municipal de la Bourgade, Sylargh et ses Brikoléreux, ainsi que le Nimbos Ystrion Bannisterre. Faites le nécessaire, et le souverain des Martegel sera mieux disposé à votre égard.","es":null},
-    {"k":"7d944c8227","fr":"Vous avez été chargé de découvrir la raison de la colère du roi Dazak Martegel. Si par la même occasion, vous trouviez un moyen de calmer le souverain afin que les Nimbos cessent leurs attaques contre la Garde du Jour sans fin, cela serait fort appréciable.","es":null},
-    {"k":"7ebbe9b578","fr":"Vous avez accès à une carte secrète de l'Hypogée de l'Obsidiantre. Mieux vaut ne pas vous y aventurer seul.","es":null},
-    {"k":"dd5c2ed40c","fr":"L'épreuve du feu","es":null},
-    {"k":"c2ad6322a9","fr":"Vous avez accès à une carte secrète de la crevasse Perge. Mieux vaut ne pas vous y aventurer seul.","es":null},
-    {"k":"37abba948c","fr":"L'épreuve de l'eau","es":null},
-    {"k":"1821fa5d97","fr":"Vous avez accès à une carte secrète de la forêt pétrifiée. Mieux vaut ne pas vous y aventurer seul.","es":null},
-    {"k":"1b1e6942b4","fr":"L'épreuve de la terre","es":null},
-    {"k":"e570fa9dd6","fr":"Vous avez accès à une carte secrète des crocs de verre. Mieux vaut ne pas vous y aventurer seul.","es":null},
-    {"k":"b542a0862c","fr":"L'épreuve de l'air","es":null},
-    {"k":"51ed162645","fr":"Parler à Maire Cantile","es":null},
-    {"k":"c354f3c597","fr":"Entrer dans la salle de Royalmouth","es":null},
-    {"k":"a36f5606fd","fr":"Vaincre Royalmouth","es":null},
-    {"k":"6991266528","fr":"Rapporter 1 Moumoute du Royalmouth à Truffo","es":null},
-    {"k":"83b0f705ea","fr":"Entrer dans la salle de Mansot Royal","es":null},
-    {"k":"187f13e20f","fr":"Vaincre Mansot Royal","es":null},
-    {"k":"0cc6738bdc","fr":"Rapporter 1 Poisskaille royal à Waldos FieldChester Potcobble","es":null},
-    {"k":"56db46f6cb","fr":"Bonmonstres de Sufur et Elcaste.","es":null},
-    {"k":"990acc7099","fr":"Bonmonstre de Nico.","es":null},
-    {"k":"e9303bdbee","fr":"Bonmonstre de Joe Froid.","es":null},
-    {"k":"1069116e50","fr":"Bonmonstre de Jojo Akim.","es":null},
-    {"k":"b44dd4160d","fr":"Bonmonstre de Klétor.","es":null},
-    {"k":"4c466e81aa","fr":"Parler à Nico","es":null},
-    {"k":"07f9c4ed71","fr":"Entrer dans la salle de Ben le Ripate","es":null},
-    {"k":"f224db3531","fr":"Vaincre Ben le Ripate","es":null},
-    {"k":"1a60fd4294","fr":"Rapporter 1 Prothèse de Ben le Ripate à Fantômahawk","es":null},
-    {"k":"a4e9278600","fr":"Entrer dans la salle de Obsidiantre","es":null},
-    {"k":"38517f11c4","fr":"Vaincre Obsidiantre","es":null},
-    {"k":"72899a49af","fr":"Rapporter 1 Crâne enfoncé à Lave Azza","es":null},
-    {"k":"a7e19ade9a","fr":"Parler à Baka Laïve","es":null},
-    {"k":"c86e4e252a","fr":"Parler à Aimé Ryckeno","es":null},
-    {"k":"a57adda1bd","fr":"Parler à Père Doby","es":null},
-    {"k":"2557675984","fr":"Parler à Grobidet","es":null},
-    {"k":"17b31a8b19","fr":"Parler à Asselo","es":null},
-    {"k":"0ee5ccd7ca","fr":"Parler à Salah Connol","es":null},
-    {"k":"5d51a5a9c4","fr":"Parler à Albert Lioz","es":null},
-    {"k":"03a641dcd5","fr":"Parler à Moutou Louse","es":null},
-    {"k":"aa21c8f5e1","fr":"Parler à Gaby Yarno","es":null},
-    {"k":"a6e3ad61c2","fr":"Entrer dans la salle de Tengu Givrefoux","es":null},
-    {"k":"8ba5454f54","fr":"Vaincre Tengu Givrefoux","es":null},
-    {"k":"ac0b267aaa","fr":"Entrer dans la salle de Korriandre","es":null},
-    {"k":"4234b4868e","fr":"Vaincre Korriandre","es":null},
-    {"k":"19b5374c82","fr":"Entrer dans la salle de Kolosso","es":null},
-    {"k":"68eced8a80","fr":"Vaincre Kolosso","es":null},
-    {"k":"674bb869e5","fr":"Entrer dans la salle de Glourséleste","es":null},
-    {"k":"872e4c9b96","fr":"Vaincre Glourséleste","es":null},
-    {"k":"92024c9eeb","fr":"Vaincre Nileza","es":null},
-    {"k":"f521c7702c","fr":"Examiner cet emplacement","es":null},
-    {"k":"2a3bf16447","fr":"Vaincre Sylargh","es":null},
-    {"k":"479f6a95d5","fr":"Vaincre Klime","es":null},
-    {"k":"d949ca4e41","fr":"Vaincre Missiz Frizz","es":null},
-    {"k":"bf55cfd8b9","fr":"Vaincre Comte Harebourg","es":null},
-    {"k":"aa552f6570","fr":"Rapporter 50 Dent de sagesse de Boufmouth à Clyde Parker","es":null},
-    {"k":"b0fd0f2e5f","fr":"Rapporter 50 Viscères congelés à Clyde Parker","es":null},
-    {"k":"b85964a035","fr":"Rapporter 50 Pied de Mansot à Clyde Parker","es":null},
-    {"k":"618046313c","fr":"Rapporter 50 Crâne éthéré à Clyde Parker","es":null},
-    {"k":"0c211ec4d0","fr":"Rapporter 50 Larme au Rikain à Clyde Parker","es":null},
-    {"k":"0779e7cc72","fr":"Rapporter 50 Larme magmatique à Clyde Parker","es":null},
-    {"k":"310160e561","fr":"Rapporter 50 Givranchy à Baka Laïve","es":null},
-    {"k":"e39e2308dd","fr":"Rapporter 50 Lichen pétrifié à Baka Laïve","es":null},
-    {"k":"323173504f","fr":"Rapporter 50 Objet bizarre à Baka Laïve","es":null},
-    {"k":"05e12554c7","fr":"Rapporter 50 Cuillère à Baka Laïve","es":null},
-    {"k":"27ca78479e","fr":"Rapporter 50 Cendres élémentaires à Darwin Chester","es":null},
-    {"k":"1e53569e7e","fr":"Rapporter 50 Planche renforcée à Darwin Chester","es":null},
-    {"k":"5b9a47ad5b","fr":"Rapporter 50 Cuir épais à Darwin Chester","es":null},
-    {"k":"3c7f472897","fr":"Rapporter 50 Frosplasme à Darwin Chester","es":null},
-    {"k":"665e3cb920","fr":"Rapporter 50 Mécanisme cassé à Darwin Chester","es":null},
-    {"k":"17a0f4df38","fr":"Revisiter la dernière salle du donjon","es":null},
-    {"k":"a4055f658c","fr":"Rapporter 40 Graine de Pois à Cassiopée Hisane","es":null},
-    {"k":"026181745e","fr":"Rapporter 5 Graine d'Engrain à Cassiopée Hisane — .fouiller : [-79,-47] [-78,-47] [-79,-48] [-80,-47] [-77,-47]","es":null},
-    {"k":"7de595a109","fr":"Rapporter 10 Frostiz à Cassiopée Hisane — .fouiller : [-78,-47] [-77,-47] [-76,-47] [-82,-47] [-75,-47]","es":null},
-    {"k":"108308c1a8","fr":"Rapporter 40 Graine Ola à Cassiopée Hisane","es":null},
-    {"k":"5e1f3a5795","fr":"Rapporter 5 Graine Deupin à Cassiopée Hisane — .fouiller : [-64,-58] [-57,-58] [-58,-57] [-61,-62] [-63,-60]","es":null},
-    {"k":"8e088edc4f","fr":"Rapporter 40 Graine de Lentille à Cassiopée Hisane","es":null},
-    {"k":"bc38b87bb0","fr":"Rapporter 40 Grain de Sel à Cassiopée Hisane","es":null},
-    {"k":"c0a442511e","fr":"Rapporter 40 Graine Hade à Cassiopée Hisane","es":null},
-    {"k":"f31c4ed7fd","fr":"Rapporter 5 Graine Haye à Cassiopée Hisane — .fouiller : [-69,-85] [-68,-85] [-69,-84] [-69,-86] [-70,-85]","es":null},
-    {"k":"0bce882cc4","fr":"Rapporter 40 Graine de Basalte à Cassiopée Hisane","es":null},
-    {"k":"4457cce79c","fr":"Rapporter 1 Graine Houille à Cassiopée Hisane — .fouiller : [-64,-86]","es":null},
-    {"k":"752765aeb0","fr":"Rapporter 40 Grain de Malice à Circé Réal","es":null},
-    {"k":"c5af2210bb","fr":"Rapporter 5 Graine de Star à Circé Réal — .fouiller : [-77,-80] [-76,-80] [-77,-79] [-77,-81] [-78,-80]","es":null},
-    {"k":"ff32f39dd4","fr":"Rapporter 40 Graine de Ricin à Circé Réal","es":null},
-    {"k":"f13b1cd995","fr":"Rapporter 5 Graine de Vesce à Circé Réal — .fouiller : [-78,-69] [-78,-70] [-79,-69] [-78,-68] [-77,-69]","es":null},
-    {"k":"2daf1a2b4f","fr":"Rapporter 40 Graine de Comique à Circé Réal","es":null},
-    {"k":"7cc051a32f","fr":"Rapporter 5 Graine de Destinée à Circé Réal — .fouiller : [-66,-66] [-65,-66] [-66,-65] [-66,-67] [-67,-66]","es":null},
-    {"k":"02a7538bef","fr":"Rapporter 40 Graine Pops à Circé Réal","es":null},
-    {"k":"dd678b7054","fr":"Rapporter 5 Graine de Lupin à Circé Réal — .fouiller : [-65,-73] [-64,-73] [-65,-74] [-66,-73] [-64,-74]","es":null},
-    {"k":"1ba614ceb2","fr":"Rapporter 40 Yucca Lélé à Bisale Vinlenta","es":null},
-    {"k":"bd637fc110","fr":"Rapporter 5 Tulipe Ossucion à Bisale Vinlenta — .fouiller : [-79,-47] [-78,-47] [-79,-48] [-80,-47] [-77,-47]","es":null},
-    {"k":"3338a5d113","fr":"Rapporter 2 Perce-Neige à Bisale Vinlenta — .fouiller : [-79,-48] [-74,-47]","es":null},
-    {"k":"9b19cd36ae","fr":"Rapporter 40 Rose Nelson à Bisale Vinlenta","es":null},
-    {"k":"aa71027efc","fr":"Rapporter 5 Mime Osamodas à Bisale Vinlenta — .fouiller : [-64,-58] [-57,-58] [-58,-57] [-61,-62] [-63,-60]","es":null},
-    {"k":"b48691df02","fr":"Rapporter 40 Rhubarbe à papa à Bisale Vinlenta","es":null},
-    {"k":"939f14baab","fr":"Rapporter 40 Saule en si à Bisale Vinlenta","es":null},
-    {"k":"e096acd45f","fr":"Rapporter 40 Rose à lys Cullen à Bisale Vinlenta","es":null},
-    {"k":"9a6b993c3b","fr":"Rapporter 5 Rose Delima à Bisale Vinlenta — .fouiller : [-69,-85] [-68,-85] [-69,-84] [-69,-86] [-70,-85]","es":null},
-    {"k":"e569c43722","fr":"Rapporter 40 Ellébore d'Hel à Bisale Vinlenta","es":null},
-    {"k":"4b5962acee","fr":"Rapporter 1 Bétoine Agayne à Bisale Vinlenta — .fouiller : [-64,-86]","es":null},
-    {"k":"36d1da8dc5","fr":"Rapporter 40 Lys Ander à Éric Azaraille","es":null},
-    {"k":"d087e8ca08","fr":"Rapporter 5 Lys Onbobet à Éric Azaraille — .fouiller : [-77,-80] [-76,-80] [-77,-79] [-77,-81] [-78,-80]","es":null},
-    {"k":"4ee1c82037","fr":"Rapporter 40 Ortyde à Éric Azaraille","es":null},
-    {"k":"83a5fc18c5","fr":"Rapporter 5 Mysterbe à Éric Azaraille — .fouiller : [-78,-69] [-78,-70] [-79,-69] [-78,-68] [-77,-69]","es":null},
-    {"k":"818fded49a","fr":"Rapporter 40 Muguet Ridon à Éric Azaraille","es":null},
-    {"k":"7d5308b4cc","fr":"Rapporter 5 Tamarin Gard à Éric Azaraille — .fouiller : [-66,-66] [-65,-66] [-66,-65] [-66,-67] [-67,-66]","es":null},
-    {"k":"3c44af36bf","fr":"Rapporter 40 Pétunia Fron à Éric Azaraille","es":null},
-    {"k":"9bca8cffc2","fr":"Rapporter 5 Réséda Lida à Éric Azaraille — .fouiller : [-65,-73] [-64,-73] [-65,-74] [-66,-73] [-64,-74]","es":null},
-    {"k":"634dc6f5b0","fr":"Rapporter 15 Frostiz frais à Frigostine — .fouiller : [-78,-47] [-77,-47] [-76,-47] [-82,-47] [-75,-47]","es":null},
-    {"k":"ca27c4aa78","fr":"Rapporter 10 Perce-Neige fraîche à Éric Azaraille — .fouiller : [-70,-45] [-66,-52] [-68,-54] [-71,-45] [-68,-55]","es":null},
-    {"k":"65a7f6495a","fr":"Rapporter 10 Poisskaille frais à Clarisse Tosha — .fouiller : [-70,-53] [-68,-54] [-69,-53] [-70,-52] [-67,-54]","es":null},
-    {"k":"4dcb37386e","fr":"Rapporter 10 Obsidienne gelée à Laurent Gebleuh — .fouiller : [-69,-85] [-68,-85] [-69,-84] [-69,-86] [-70,-85]","es":null},
-    {"k":"68bcba9f69","fr":"Rapporter 10 Viande fraîche à Al Shab","es":null},
-    {"k":"73c2f4d845","fr":"Rapporter 10 Bois de Tremble frais à Chef Rhonté — .fouiller : [-72,-49] [-71,-54] [-72,-53] [-73,-52] [-74,-49]","es":null},
-    {"k":"99d24c9de3","fr":"Terminer un nouveau contrat de récolte de la bourgade puis le faire consigner auprès de Maire Cantile","es":null},
-    {"k":"5d5f49ed45","fr":"Récupérer un Sac pour Bijoutier avec .fouiller en [-86,-37]","es":null},
-    {"k":"5492bb172c","fr":"Récupérer un Sac pour Bijoutier avec .fouiller en [-70,-53]","es":null},
-    {"k":"757af4b506","fr":"Récupérer un Sac pour Bijoutier avec .fouiller en [-59,-55]","es":null},
-    {"k":"7a881bde47","fr":"Rapporter 3 Sac pour Bijoutier à Isidor Fèvre","es":null},
-    {"k":"af178c8c34","fr":"Fabriquer Collier pour chienchien auprès de Isidor Fèvre : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de bijoutier frigostien","es":null},
-    {"k":"9be3ed8f39","fr":"Rapporter 1 Collier pour chienchien à Isidor Fèvre","es":null},
-    {"k":"8d5a1effc6","fr":"Récupérer un Sac pour Boucher avec .fouiller en [-72,-31]","es":null},
-    {"k":"7793654dec","fr":"Récupérer un Sac pour Boucher avec .fouiller en [-65,-61]","es":null},
-    {"k":"00e9ef5812","fr":"Récupérer un Sac pour Boucher avec .fouiller en [-63,-53]","es":null},
-    {"k":"9e601d4cb6","fr":"Rapporter 3 Sac pour Boucher à Al Shab","es":null},
-    {"k":"6d34b5df93","fr":"Fabriquer Plat cuisiné auprès de Al Shab : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de boucher frigostien","es":null},
-    {"k":"9e6bdb1471","fr":"Rapporter 1 Plat cuisiné à Al Shab","es":null},
-    {"k":"0c7f6255d8","fr":"Récupérer un Sac pour Boulanger avec .fouiller en [-68,-42]","es":null},
-    {"k":"bc63d4e4c6","fr":"Récupérer un Sac pour Boulanger avec .fouiller en [-60,-58]","es":null},
-    {"k":"709a144611","fr":"Récupérer un Sac pour Boulanger avec .fouiller en [-63,-63]","es":null},
-    {"k":"e8e18e2ee6","fr":"Rapporter 3 Sac pour Boulanger à Frigostine","es":null},
-    {"k":"04c9a39705","fr":"Fabriquer Friandise frigostienne auprès de Frigostine : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de boulanger frigostien","es":null},
-    {"k":"db844dbc7a","fr":"Rapporter 1 Friandise frigostienne à Frigostine","es":null},
-    {"k":"fec95b65e3","fr":"Récupérer un Sac pour Bricoleur avec .fouiller en [-86,-42]","es":null},
-    {"k":"4961f90fcc","fr":"Récupérer un Sac pour Bricoleur avec .fouiller en [-72,-55]","es":null},
-    {"k":"a291b10953","fr":"Récupérer un Sac pour Bricoleur avec .fouiller en [-64,-57]","es":null},
-    {"k":"9bb48a12a5","fr":"Rapporter 3 Sac pour Bricoleur à Francky","es":null},
-    {"k":"6d1ac5e4e0","fr":"Fabriquer Caisse de matériaux auprès de Francky : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de bricoleur frigostien","es":null},
-    {"k":"a6790f32a1","fr":"Rapporter 1 Caisse de matériaux à Francky","es":null},
-    {"k":"fd429a99e8","fr":"Récupérer un Sac pour Cordonnier avec .fouiller en [-68,-36]","es":null},
-    {"k":"2151f35eef","fr":"Récupérer un Sac pour Cordonnier avec .fouiller en [-66,-53]","es":null},
-    {"k":"b8ea8101e1","fr":"Récupérer un Sac pour Cordonnier avec .fouiller en [-54,-58]","es":null},
-    {"k":"f39cf149d1","fr":"Rapporter 3 Sac pour Cordonnier à Dutch","es":null},
-    {"k":"0321652a19","fr":"Fabriquer Paire de crampons frigostiens auprès de Dutch : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de cordonnier frigostien","es":null},
-    {"k":"dcd910169b","fr":"Rapporter 1 Paire de crampons frigostiens à Dutch","es":null},
-    {"k":"eb4f3b0500","fr":"Récupérer un Sac pour Forgeur d'Épées avec .fouiller en [-83,-47]","es":null},
-    {"k":"4e822a0385","fr":"Récupérer un Sac pour Forgeur d'Épées avec .fouiller en [-68,-47]","es":null},
-    {"k":"bd5bb901d9","fr":"Récupérer un Sac pour Forgeur d'Épées avec .fouiller en [-60,-56]","es":null},
-    {"k":"5c72f8246d","fr":"Rapporter 3 Sac pour Forgeur d'Épées à Brokkeitri","es":null},
-    {"k":"e852a01f9b","fr":"Fabriquer Épée Tunkou auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur d'épées frigostien","es":null},
-    {"k":"3bef1552f2","fr":"Rapporter 1 Épée Tunkou à Brokkeitri","es":null},
-    {"k":"3efa7c297a","fr":"Récupérer un Sac pour Forgeur de Boucliers avec .fouiller en [-85,-44]","es":null},
-    {"k":"2988939535","fr":"Récupérer un Sac pour Forgeur de Boucliers avec .fouiller en [-65,-57]","es":null},
-    {"k":"4b3d23a242","fr":"Récupérer un Sac pour Forgeur de Boucliers avec .fouiller en [-63,-49]","es":null},
-    {"k":"ca7e97604b","fr":"Rapporter 3 Sac pour Forgeur de Boucliers à Laurent Part","es":null},
-    {"k":"d532ced943","fr":"Fabriquer Bouclier frigostien auprès de Laurent Part : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de boucliers frigostien","es":null},
-    {"k":"fcd70e701e","fr":"Rapporter 1 Bouclier frigostien à Laurent Part","es":null},
-    {"k":"dfa45502d4","fr":"Récupérer un Sac pour Forgeur de Dagues avec .fouiller en [-84,-48]","es":null},
-    {"k":"a6120064c9","fr":"Récupérer un Sac pour Forgeur de Dagues avec .fouiller en [-72,-51]","es":null},
-    {"k":"367b0210f0","fr":"Récupérer un Sac pour Forgeur de Dagues avec .fouiller en [-61,-55]","es":null},
-    {"k":"8d78a3eddd","fr":"Rapporter 3 Sac pour Forgeur de Dagues à Brokkeitri","es":null},
-    {"k":"e55e9823c6","fr":"Fabriquer Dépeceur Sourire auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de dagues frigostien","es":null},
-    {"k":"375f96bfab","fr":"Rapporter 1 Dépeceur Sourire à Brokkeitri","es":null},
-    {"k":"4dc3333e2f","fr":"Récupérer un Sac pour Forgeur de Haches avec .fouiller en [-82,-49]","es":null},
-    {"k":"7f6d4991b5","fr":"Récupérer un Sac pour Forgeur de Haches avec .fouiller en [-67,-55]","es":null},
-    {"k":"062acb39f3","fr":"Récupérer un Sac pour Forgeur de Haches avec .fouiller en [-65,-60]","es":null},
-    {"k":"be5c14fd8e","fr":"Rapporter 3 Sac pour Forgeur de Haches à Brokkeitri","es":null},
-    {"k":"c2e51606d8","fr":"Fabriquer Scie Bill auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de haches frigostien","es":null},
-    {"k":"68426136b0","fr":"Rapporter 1 Scie Bill à Brokkeitri","es":null},
-    {"k":"0fa008bdb4","fr":"Récupérer un Sac pour Forgeur de Marteaux avec .fouiller en [-69,-34]","es":null},
-    {"k":"c2c899aba2","fr":"Récupérer un Sac pour Forgeur de Marteaux avec .fouiller en [-66,-54]","es":null},
-    {"k":"e768c3596d","fr":"Récupérer un Sac pour Forgeur de Marteaux avec .fouiller en [-54,-59]","es":null},
-    {"k":"a3a1739d05","fr":"Rapporter 3 Sac pour Forgeur de Marteaux à Brokkeitri","es":null},
-    {"k":"d8231a006e","fr":"Fabriquer Tapette Essapu auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de marteaux frigostien","es":null},
-    {"k":"b561cf8e6e","fr":"Rapporter 1 Tapette Essapu à Brokkeitri","es":null},
-    {"k":"e204ba3235","fr":"Récupérer un Sac pour Forgeur de Pelles avec .fouiller en [-79,-47]","es":null},
-    {"k":"3314758cb6","fr":"Récupérer un Sac pour Forgeur de Pelles avec .fouiller en [-63,-54]","es":null},
-    {"k":"1d597b24d8","fr":"Récupérer un Sac pour Forgeur de Pelles avec .fouiller en [-57,-57]","es":null},
-    {"k":"d994894268","fr":"Rapporter 3 Sac pour Forgeur de Pelles à Brokkeitri","es":null},
-    {"k":"b7421d213c","fr":"Fabriquer Pelle Sbelsse auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de pelles frigostien","es":null},
-    {"k":"1728200a9b","fr":"Rapporter 1 Pelle Sbelsse à Brokkeitri","es":null},
-    {"k":"7a5d04a7cb","fr":"Récupérer un Sac pour Poissonnier avec .fouiller en [-68,-38]","es":null},
-    {"k":"bc47bdc354","fr":"Récupérer un Sac pour Poissonnier avec .fouiller en [-68,-54]","es":null},
-    {"k":"baf9340c0b","fr":"Récupérer un Sac pour Poissonnier avec .fouiller en [-58,-56]","es":null},
-    {"k":"b4ebcf6e70","fr":"Rapporter 3 Sac pour Poissonnier à Clarisse Tosha","es":null},
-    {"k":"907934ca42","fr":"Fabriquer Fromage de poisskaille auprès de Clarisse Tosha : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de poissonnier frigostien","es":null},
-    {"k":"05eadc976c","fr":"Rapporter 1 Fromage de poisskaille à Clarisse Tosha","es":null},
-    {"k":"23f6a6557f","fr":"Récupérer un Sac pour Sculpteur d'Arcs avec .fouiller en [-69,-36]","es":null},
-    {"k":"9241868885","fr":"Récupérer un Sac pour Sculpteur d'Arcs avec .fouiller en [-65,-55]","es":null},
-    {"k":"1409ef3af4","fr":"Récupérer un Sac pour Sculpteur d'Arcs avec .fouiller en [-59,-62]","es":null},
-    {"k":"f6d3ced4b0","fr":"Rapporter 3 Sac pour Sculpteur d'Arcs à Annette Daimpeau","es":null},
-    {"k":"0483a03f83","fr":"Fabriquer Sac de munitions auprès de Annette Daimpeau : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de sculpteur d'arcs frigostien","es":null},
-    {"k":"5fdc709ae3","fr":"Rapporter 1 Sac de munitions à Annette Daimpeau","es":null},
-    {"k":"4d85fe2243","fr":"Récupérer un Sac pour Sculpteur de Baguettes avec .fouiller en [-87,-41]","es":null},
-    {"k":"7d370a41da","fr":"Récupérer un Sac pour Sculpteur de Baguettes avec .fouiller en [-68,-52]","es":null},
-    {"k":"54f967bf91","fr":"Récupérer un Sac pour Sculpteur de Baguettes avec .fouiller en [-68,-60]","es":null},
-    {"k":"13031b12f8","fr":"Rapporter 3 Sac pour Sculpteur de Baguettes à Annette Daimpeau","es":null},
-    {"k":"d9db9ac1fa","fr":"Fabriquer Cravache Hâlée auprès de Annette Daimpeau : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de sculpteur de baguettes frigostien","es":null},
-    {"k":"f09cde3f32","fr":"Rapporter 1 Cravache Hâlée à Annette Daimpeau","es":null},
-    {"k":"05852de05e","fr":"Récupérer un Sac pour Sculpteur de Bâtons avec .fouiller en [-86,-45]","es":null},
-    {"k":"78ac13a17b","fr":"Récupérer un Sac pour Sculpteur de Bâtons avec .fouiller en [-64,-50]","es":null},
-    {"k":"663d13b7e2","fr":"Récupérer un Sac pour Sculpteur de Bâtons avec .fouiller en [-61,-57]","es":null},
-    {"k":"39d892af90","fr":"Rapporter 3 Sac pour Sculpteur de Bâtons à Annette Daimpeau","es":null},
-    {"k":"e09f75f376","fr":"Fabriquer Bois du jeu du Slibou auprès de Annette Daimpeau : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de sculpteur de bâtons frigostien","es":null},
-    {"k":"d4faba1bbe","fr":"Rapporter 1 Bois du jeu du Slibou à Annette Daimpeau","es":null},
-    {"k":"efabab6152","fr":"Récupérer un Sac pour Tailleur avec .fouiller en [-87,-40]","es":null},
-    {"k":"888b88c67e","fr":"Récupérer un Sac pour Tailleur avec .fouiller en [-69,-49]","es":null},
-    {"k":"be01edb7a0","fr":"Récupérer un Sac pour Tailleur avec .fouiller en [-60,-55]","es":null},
-    {"k":"15e7075982","fr":"Rapporter 3 Sac pour Tailleur à Carla Garfield","es":null},
-    {"k":"1f3a82f077","fr":"Fabriquer Veste pour pêcheurs auprès de Carla Garfield : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de tailleur frigostien","es":null},
-    {"k":"e8ac5eb792","fr":"Rapporter 1 Veste pour pêcheurs à Carla Garfield","es":null},
-    {"k":"08b55ec792","fr":"Terminer un nouveau contrat d’artisanat de la bourgade puis le faire consigner auprès de Maire Cantile","es":null},
-    {"k":"aa507666f7","fr":"Vaincre les huit Rats Bougris délavés ensemble ; demander le combat à Grand-père en [-79,-42]","es":null},
-    {"k":"8e5ea15609","fr":"Rassurer Grand-père après la victoire","es":null},
-    {"k":"07d5e0e235","fr":"Rapporter 6 Echantillon de sang de Boufmouth à Albert Paisse","es":null},
-    {"k":"580da139c4","fr":"Parler à Capitaine Gneux","es":null},
-    {"k":"9b3f2f1181","fr":"Parler à Éric Azaraille","es":null},
-    {"k":"37ad9346aa","fr":"Convenir avec Gneux d’un rendez-vous à la taverne (créneau mémorisé, heure de Paris)","es":null},
-    {"k":"68979d3533","fr":"Retrouver Gneux à la taverne [-77,-38] au créneau choisi : .fouiller trois fois, dix secondes entre les tournées","es":null},
-    {"k":"4e91932a6e","fr":"Rapporter 1 Armoise à Capitaine Gneux","es":null},
-    {"k":"41cec944b4","fr":"Rapporter 1 Eau de mer isotonique à Albert Paisse","es":null},
-    {"k":"e663873249","fr":"Demander à Albert de combattre La Bête, gagner puis lui remettre le sang","es":null},
-    {"k":"8e6f6a0a08","fr":"Rapporter 1 Seringue de vaccin contre le rube à Barin enrubé","es":null},
-    {"k":"229a730966","fr":"Rapporter 1 Seringue de vaccin contre le rube à Docker enrubé","es":null},
-    {"k":"40f1bf9e89","fr":"Rapporter 1 Seringue de vaccin contre le rube à Ken Tucky","es":null},
-    {"k":"8464052081","fr":"Rapporter 1 Seringue de vaccin contre le rube à Ernest Laye","es":null},
-    {"k":"f7828cb2f0","fr":"Rapporter 1 Seringue de vaccin contre le rube à Circé Réal","es":null},
-    {"k":"16d965d412","fr":"Rapporter 1 Seringue de vaccin contre le rube à Bambelle","es":null},
-    {"k":"97393db3dc","fr":"Rapporter 1 Seringue de vaccin contre le rube à Jarvi Jukkas","es":null},
-    {"k":"511c6e4da8","fr":"Parler à Albert Paisse","es":null},
-    {"k":"4841e9e983","fr":"Rapporter 35 Bois de Tremble à Damar","es":null},
-    {"k":"bfed57c091","fr":"Rapporter 30 Laine de Boufmouth à Damar","es":null},
-    {"k":"8d6991a99a","fr":"Rapporter 15 Laine de Boufmouth légendaire à Damar","es":null},
-    {"k":"f861001421","fr":"Rapporter 1 Laine du Royalmouth à Damar","es":null},
-    {"k":"076a23b144","fr":"Rapporter 5 Défense du Sanglacier à Damar","es":null},
-    {"k":"d1ec5acb29","fr":"Rapporter 5 Dent de Smilomouth à Damar","es":null},
-    {"k":"a921b063e2","fr":"Rapporter 50 Graisse de mansot à Damar","es":null},
-    {"k":"5d660673a0","fr":"Rapporter 1 Liste de fournitures de Damar à Valy Domidat","es":null},
-    {"k":"a73f49339e","fr":"Parler à Damar","es":null},
-    {"k":"357775c2ec","fr":"Récupérer l’Alliance de Damar sur le Mansot Royal et la remettre à Valy","es":null},
-    {"k":"4865f1ade7","fr":"Vaincre toute la vague de mansots déclenchée par Mel","es":null},
-    {"k":"60a47e47d0","fr":"Faire le rapport de la victoire à Mel","es":null}
+    {
+      "k": "aee357bfb9",
+      "fr": "Vous devez remettre discrètement la lettre à Bisale Vinlenta.",
+      "es": "Debes entregar la carta discretamente a Bisale Vinlenta."
+    },
+    {
+      "k": "4e8aea950d",
+      "fr": "Remettre la lettre à Bisale Vinlenta",
+      "es": "Entregar la carta a Bisale Vinlenta"
+    },
+    {
+      "k": "7188906718",
+      "fr": "Vous devez remettre discrètement la lettre au Capitaine Gneux.",
+      "es": "Debes entregar la carta discretamente al Capitán Gneux."
+    },
+    {
+      "k": "0d40aa7891",
+      "fr": "Remettre la lettre au Capitaine Gneux",
+      "es": "Entregar la carta al Capitán Gneux"
+    },
+    {
+      "k": "99e56c8a04",
+      "fr": "Vous devez remettre discrètement la lettre à Quentin Flush.",
+      "es": "Debes entregar la carta discretamente a Quentin Flush."
+    },
+    {
+      "k": "1a7d6c59fc",
+      "fr": "Remettre la lettre à Quentin Flush",
+      "es": "Entregar la carta a Quentin Flush"
+    },
+    {
+      "k": "42f4f9ec09",
+      "fr": "Vous devez remettre discrètement la lettre à Mac Givré.",
+      "es": "Debes entregar la carta discretamente a Mac Givré."
+    },
+    {
+      "k": "2a51e5c8a6",
+      "fr": "Remettre la lettre à Mac Givré",
+      "es": "Entregar la carta a Mac Givré"
+    },
+    {
+      "k": "b255fcbc55",
+      "fr": "Vous devez remettre discrètement la lettre à Larry Thutte.",
+      "es": "Debes entregar la carta discretamente a Larry Thutte."
+    },
+    {
+      "k": "f244963484",
+      "fr": "Remettre la lettre à Larry Tutthe",
+      "es": "Entregar la carta a Larry Tutthe"
+    },
+    {
+      "k": "f7e8d82c73",
+      "fr": "Vous devez remettre discrètement la lettre à Germain Danlsak.",
+      "es": "Debes entregar la carta discretamente a Germain Danlsak."
+    },
+    {
+      "k": "13c2725831",
+      "fr": "Remettre la lettre à Germain Danlsak",
+      "es": "Entregar la carta a Germain Danlsak"
+    },
+    {
+      "k": "ea93c10671",
+      "fr": "Vous devez remettre discrètement la lettre à Clarisse Tosha.",
+      "es": "Debes entregar la carta discretamente a Clarisse Tosha."
+    },
+    {
+      "k": "a1664cfa38",
+      "fr": "Remettre la lettre à Clarisse Tosha",
+      "es": "Entregar la carta a Clarisse Tosha"
+    },
+    {
+      "k": "92fd99b261",
+      "fr": "Vous devez remettre discrètement la lettre à Albert Paisse.",
+      "es": "Debes entregar la carta discretamente a Albert Paisse."
+    },
+    {
+      "k": "33d1fb70f8",
+      "fr": "Remettre la lettre à Albert Paisse",
+      "es": "Entregar la carta a Albert Paisse"
+    },
+    {
+      "k": "80fec8288a",
+      "fr": "Vous devez remettre discrètement la lettre à Baka Laïve.",
+      "es": "Debes entregar la carta discretamente a Baka Laïve."
+    },
+    {
+      "k": "f95e042ee5",
+      "fr": "Remettre la lettre à Baka Laïve",
+      "es": "Entregar la carta a Baka Laïve"
+    },
+    {
+      "k": "7d63cfe09a",
+      "fr": "Vous devez remettre discrètement la lettre à Aimé Ryckeno.",
+      "es": "Debes entregar la carta discretamente a Aimé Ryckeno."
+    },
+    {
+      "k": "ee13e8ae60",
+      "fr": "Remettre la lettre à Aimé Ryckeno",
+      "es": "Entregar la carta a Aimé Ryckeno"
+    },
+    {
+      "k": "f060bd7c85",
+      "fr": "Vous devez remettre discrètement la lettre à  Surlah Taite.",
+      "es": "Debes entregar la carta discretamente a Surlah Taite."
+    },
+    {
+      "k": "5dcbc09e8c",
+      "fr": "Remettre la lettre à Surlah Taite",
+      "es": "Entregar la carta a Surlah Taite"
+    },
+    {
+      "k": "5d7f305310",
+      "fr": "Vous devez remettre discrètement la lettre à Salah Connol.",
+      "es": "Debes entregar la carta discretamente a Salah Connol."
+    },
+    {
+      "k": "538cb1e33e",
+      "fr": "Remettre la lettre à Salah Connol",
+      "es": "Entregar la carta a Salah Connol"
+    },
+    {
+      "k": "2b866ac5cc",
+      "fr": "Vous devez trouver une solution à l'invasion de tiques qui parasitent les boufmouths.",
+      "es": "Debes encontrar una solución a la invasión de garrapatas que parasitan a los boufmouths."
+    },
+    {
+      "k": "d40a48e410",
+      "fr": "Thérapeutique",
+      "es": "Terapéutica"
+    },
+    {
+      "k": "e6f9231323",
+      "fr": "Wogew l'hewmite pense qu'Otomaï peut l'aider dans ses recherches et vous envoie lui apporter des documents pour ce faire.",
+      "es": "Wogew Lewmitanyo cree que Otomai puede ayudarle en sus investigaciones y te envía a llevarle documentos para ello."
+    },
+    {
+      "k": "9cbad266a1",
+      "fr": "Tique psychodyslep",
+      "es": "Garrapata psicodislep"
+    },
+    {
+      "k": "215166934d",
+      "fr": "Ogivol Victor a besoin de votre aide pour prélever de l'eau minérale afin de l'analyser et de la rendre potable.",
+      "es": "Ogivol Victor necesita tu ayuda para extraer agua mineral con el fin de analizarla y hacerla potable."
+    },
+    {
+      "k": "7909e164f6",
+      "fr": "L'eau d'Ogivol Victor est une chance",
+      "es": "El agua de Ogivol Victor es una suerte"
+    },
+    {
+      "k": "0afb2aecaf",
+      "fr": "Un alchimiste pourra vous aider à mieux cerner l'identité de la créature trouvée dans les larmes d'Ouronigride.",
+      "es": "Un alquimista podrá ayudarte a precisar la identidad de la criatura encontrada en las lágrimas de Ouronigride."
+    },
+    {
+      "k": "09f369f2cf",
+      "fr": "Un être s'éveille",
+      "es": "Un ser despierta"
+    },
+    {
+      "k": "94aececc42",
+      "fr": "Germain Danlsak souhaite savoir où son défunt père a caché son butin.",
+      "es": "Germain Danlsak quiere saber dónde escondió su difunto padre su botín."
+    },
+    {
+      "k": "0b6c5ae079",
+      "fr": "Il se laisse aller sur les flots",
+      "es": "Se deja llevar por las olas"
+    },
+    {
+      "k": "5d59ade3f6",
+      "fr": "Lafairé Danlsak a accepté de vous révéler l'emplacement de son butin si vous réussissez à libérer son âme.",
+      "es": "Lafairé Danlsak ha aceptado revelarte la ubicación de su botín si logras liberar su alma."
+    },
+    {
+      "k": "ab8470b084",
+      "fr": "Il rêvait d'un long voyage sur un bateau",
+      "es": "Soñaba con un largo viaje en barco"
+    },
+    {
+      "k": "49d4849c9a",
+      "fr": "Le naturaliste Pleni l'Ancien est porté disparu dans les larmes d'Ouronigride. A la demande de son neveu, Pleni le Jeune, Hyppolite Tairmy vous a engagé pour le retrouver.",
+      "es": "El naturalista Pleni el Viejo está desaparecido en las lágrimas de Ouronigride. A petición de su sobrino, Pleni el Joven, Hyppolite Tairmy te ha contratado para encontrarlo."
+    },
+    {
+      "k": "28288d16c9",
+      "fr": "Centrale à vapeur",
+      "es": "Central de vapor"
+    },
+    {
+      "k": "592ebdca7d",
+      "fr": "Annette Daimpeau souhaite que vous retrouviez son fiancé Dan Lavy, disparu avant la glaciation, et que vous lui remettiez une lettre.",
+      "es": "Annette Daimpeau quiere que encuentres a su prometido Dan Lavy, desaparecido antes de la glaciación, y que le entregues una carta."
+    },
+    {
+      "k": "8fcbc988b0",
+      "fr": "La lettre d'Annette",
+      "es": "La carta de Annette"
+    },
+    {
+      "k": "f6ede151ee",
+      "fr": "Annette veut se venger de la mort de Dan Lavy.",
+      "es": "Annette quiere vengarse de la muerte de Dan Lavy."
+    },
+    {
+      "k": "58aa66a681",
+      "fr": "La vengeance d'Annette",
+      "es": "La venganza de Annette"
+    },
+    {
+      "k": "a8650ddcf6",
+      "fr": "Adaptation Demonis : retrouve le Capitaine Ardier au Port de givre [-80,-38]. Écoute à quai son récit du Sanguin, de la glaciation, des habitants et du Comte Harebourg. Les quatre conversations remplacent les scènes de traversée absentes ; aucun voyage n’est déclenché. Le capitaine te remettra le véritable Guide du Broutard.",
+      "es": "Adaptación Demonis: busca al Capitán Ardier en el Puerto de escarcha [-80,-38]. Escucha en el muelle su relato del Sanguin, de la glaciación, de los habitantes y del Conde Harebourg. Las cuatro conversaciones sustituyen las escenas de travesía ausentes; no se activa ningún viaje. El capitán te entregará la verdadera Guía del Broutard."
+    },
+    {
+      "k": "e0535e3821",
+      "fr": "Le peuple migrateur",
+      "es": "El pueblo migratorio"
+    },
+    {
+      "k": "c62027b035",
+      "fr": "Albert Paisse compte sur une analyse du sang du Royalmouth pour lui fournir des indications sur un éventuel vaccin permanent contre le rube. Demonis : consulte le journal pour chaque acquisition. La réserve de Grand-père est fouillée à l’extérieur ; le choix céréale/plante se fait chez Bisale après Cassiopée. Gormor propose le troc et la recette réelle. Les racines se fouillent en [-64,-48], puis sont remises à Albert. Aucun état de maladie ou d’immunité n’est simulé.",
+      "es": "Albert Paisse cuenta con un análisis de la sangre del Royalmouth para obtener pistas sobre una posible vacuna permanente contra el rube. Demonis: consulta el diario en cada adquisición. La reserva del abuelo se registra por fuera; la elección cereal/planta se hace con Bisale tras Cassiopée. Gormor propone el trueque y la receta real. Las raíces se buscan en [-64,-48] y luego se entregan a Albert. No se simula ningún estado de enfermedad o inmunidad."
+    },
+    {
+      "k": "cc4225a9b9",
+      "fr": "Serre toi, c'est gratuit",
+      "es": "Agárrate, que es gratis"
+    },
+    {
+      "k": "b5c0511f64",
+      "fr": "Albert Paisse a dressé une liste des ressources nécessaires à la confection d'un nouveau vaccin. Demonis : consulte le journal pour chaque acquisition. La réserve de Grand-père est fouillée à l’extérieur ; le choix céréale/plante se fait chez Bisale après Cassiopée. Gormor propose le troc et la recette réelle. Les racines se fouillent en [-64,-48], puis sont remises à Albert. Aucun état de maladie ou d’immunité n’est simulé.",
+      "es": "Albert Paisse ha elaborado una lista de recursos necesarios para la preparación de una nueva vacuna. Demonis: consulta el diario en cada adquisición. La reserva del abuelo se registra por fuera; la elección cereal/planta se hace con Bisale tras Cassiopée. Gormor propone el trueque y la receta real. Las raíces se buscan en [-64,-48] y luego se entregan a Albert. No se simula ningún estado de enfermedad o inmunidad."
+    },
+    {
+      "k": "8a4acd1be5",
+      "fr": "Vers une solution immunitaire",
+      "es": "Hacia una solución inmunitaria"
+    },
+    {
+      "k": "0eaaef4b45",
+      "fr": "Albert Paisse a besoin d'échantillons de sang de boufmouth pour continuer la fabrication du vaccin contre le rube.",
+      "es": "Albert Paisse necesita muestras de sangre de boufmouth para seguir fabricando la vacuna contra el rube."
+    },
+    {
+      "k": "7123e590ef",
+      "fr": "Plein la mouth",
+      "es": "Lleno de mouth"
+    },
+    {
+      "k": "954a4de973",
+      "fr": "Albert Paisse a besoin de différentes fournitures pour préparer un convoi humanitaire à destination du village enseveli, au nord de l'île.",
+      "es": "Albert Paisse necesita diversos suministros para preparar un convoy humanitario con destino a la aldea sepultada, al norte de la isla."
+    },
+    {
+      "k": "cc2efd3a59",
+      "fr": "Aider son prochain",
+      "es": "Ayudar al prójimo"
+    },
+    {
+      "k": "3ec7267c03",
+      "fr": "Albert Paisse a besoin de prélèvements issus des corps des Frigostiens prisonniers de la glace.",
+      "es": "Albert Paisse necesita muestras tomadas de los cuerpos de los frigostianos prisioneros del hielo."
+    },
+    {
+      "k": "9cbda42abb",
+      "fr": "Cri au génie",
+      "es": "Grito de genio"
+    },
+    {
+      "k": "313bdede64",
+      "fr": "Albert Paisse, las de ses échecs pour sauver des vies, a besoin de ressources pour de nouvelles expériences.",
+      "es": "Albert Paisse, cansado de sus fracasos para salvar vidas, necesita recursos para nuevos experimentos."
+    },
+    {
+      "k": "f65f07be1e",
+      "fr": "Plantes magiques",
+      "es": "Plantas mágicas"
+    },
+    {
+      "k": "d17cbdf4b8",
+      "fr": "Albert Paisse vous a confié du courrier à remettre aux alchimistes de Frigost.",
+      "es": "Albert Paisse te ha confiado correo que entregar a los alquimistas de Frigost."
+    },
+    {
+      "k": "5dda19e73d",
+      "fr": "Facteur à ses heures",
+      "es": "Cartero en sus ratos libres"
+    },
+    {
+      "k": "e308063bcb",
+      "fr": "Albert Paisse a besoin de prélèvements de bléros.",
+      "es": "Albert Paisse necesita muestras de bléros."
+    },
+    {
+      "k": "fd245df72a",
+      "fr": "Don du sang",
+      "es": "Donación de sangre"
+    },
+    {
+      "k": "43fc480263",
+      "fr": "Albert Paisse vous a fait un chèque pour vous permettre de prendre un peu de bon temps. Espérons que rien de fâcheux ne se produira entre temps.",
+      "es": "Albert Paisse te ha extendido un cheque para que te den un poco de buen tiempo. Esperemos que no ocurra nada desagradable mientras tanto."
+    },
+    {
+      "k": "de07b1e041",
+      "fr": "Pourvu que ça dure",
+      "es": "Ojalá dure"
+    },
+    {
+      "k": "202115ba6a",
+      "fr": "Albert Paisse a conçu une créature pour détruire le Comte Harebourg, mais elle a échappé à son contrôle. Vous devez la neutraliser avant qu'il soit trop tard.",
+      "es": "Albert Paisse ha creado una criatura para destruir al Conde Harebourg, pero se le ha escapado de control. Debes neutralizarla antes de que sea demasiado tarde."
+    },
+    {
+      "k": "e25ae4e7d2",
+      "fr": "La créature d'Albert Paisse",
+      "es": "La criatura de Albert Paisse"
+    },
+    {
+      "k": "3121cb3efc",
+      "fr": "Votre première mission en tant que future recrue de la Garde du Jour sans fin : une promenade sur les remparts du château Harebourg. Vous avez la trouille des patrouilles ? Serrez les dents ainsi que les fesses, et dites-vous que tout se passera bien. L'auto-persuasion fait des miracles.",
+      "es": "Tu primera misión como futuro recluta de la Guardia del Día sin fin: un paseo por las murallas del castillo Harebourg. ¿Tienes miedo de las patrullas? Aprieta los dientes y también el culo, y dite que todo saldrá bien. La autosugestión hace milagros."
+    },
+    {
+      "k": "8e374d5b38",
+      "fr": "Le Baron d'Ouillard souhaite mettre vos talents de combattant à l'épreuve. Vous allez pouvoir ajouter de nouvelles victimes à la longue liste des créatures qui figurent sur votre tableau de chasse.",
+      "es": "El Barón d'Ouillard quiere poner a prueba tus habilidades de combatiente. Podrás añadir nuevas víctimas a la larga lista de criaturas que figuran en tu tablero de caza."
+    },
+    {
+      "k": "e5e07298dd",
+      "fr": "Sylargh le Brigandin pourrait bien avoir une idée derrière la tête. Pour en avoir le cœur net, vous allez tenter de comprendre ce qu'il a écrit sur le message que vous avez intercepté. Eh oui, sur Frigost, les grands méchants sont instruits. Voilà qui vous change des brutes habituelles que vous côtoyez tous les jours.",
+      "es": "Sylargh el Salteadorillo podría tener algo entre manos. Para averiguarlo, intentarás comprender lo que escribió en el mensaje que interceptaste. Sí, en Frigost los grandes malvados están instruidos. Esto te cambia de los brutos habituales con los que tratas a diario."
+    },
+    {
+      "k": "254fbeaa60",
+      "fr": "Klime le Cordonnier est impliqué dans les projets de conquête de Missiz Frizz. Montrez-lui qu'il n'est pas de taille en le battant à plate couture.",
+      "es": "Klime el Zapatero está implicado en los proyectos de conquista de Missiz Frizz. Demuéstrale que no está a tu altura derrotándolo de lleno."
+    },
+    {
+      "k": "5e0b91bea2",
+      "fr": "Après avoir tiré les oreilles de Sylargh et puni Klime comme il le méritait, il vous reste un adversaire à combattre : Missiz Frizz la Forgemage. Vous pourrez ensuite goûter un repos bien mérité, soit dans une auberge, soit au cimetière, suivant la qualité de votre performance.",
+      "es": "Tras tirar de las orejas a Sylargh y castigar a Klime como merecía, te queda un adversario: Missiz Frizz la Forjamaga. Después podrás disfrutar de un merecido descanso, en una posada o en el cementerio, según la calidad de tu actuación."
+    },
+    {
+      "k": "0db165051f",
+      "fr": "Craignant son extinction, Ken Tucky souhaite recueillir des mamansots afin de préserver l'espèce.",
+      "es": "Temiendo su extinción, Ken Tucky quiere recoger mamamansots para preservar la especie."
+    },
+    {
+      "k": "98405bb044",
+      "fr": "Mansoétude",
+      "es": "Mansoestudio"
+    },
+    {
+      "k": "3057a28b03",
+      "fr": "Vous devez fabriquer une combinaison pour venir en aide à des pêcheurs disparus dans les entrailles du lac gelé.",
+      "es": "Debes fabricar un traje para ayudar a pescadores desaparecidos en las entrañas del lago helado."
+    },
+    {
+      "k": "1bf31bc6c6",
+      "fr": "Il vous est conseillé de recruter des compagnons pour vous aventurer dans les profondeurs du lac gelé.",
+      "es": "Se te aconseja reclutar compañeros para aventurarte en las profundidades del lago helado."
+    },
+    {
+      "k": "d628ae0f9e",
+      "fr": "Vous devez retrouver Richard Cutier, enlevé par le YeCh'Ti et emmené dans la Crevasse Perge.",
+      "es": "Debes encontrar a Richard Cutier, raptado por el YeCh'Ti y llevado a la grieta Perge."
+    },
+    {
+      "k": "356f6f8fd4",
+      "fr": "YeCh'Tire-au-flanc",
+      "es": "YeCh'Gandul"
+    },
+    {
+      "k": "0f13715d1a",
+      "fr": "L'enlèvement de Richard Cutier a été maquillé pour faire croire que le YeCh'Ti en était l'auteur. Richard Cutier vous a demandé de découvrir l'identité des vrais responsables.",
+      "es": "El secuestro de Richard Cutier fue disfrazado para hacer creer que el YeCh'Ti era el autor. Richard Cutier te ha pedido que descubras la identidad de los verdaderos responsables."
+    },
+    {
+      "k": "0bc4c4f8ae",
+      "fr": "Séance de maquillage",
+      "es": "Sesión de maquillaje"
+    },
+    {
+      "k": "b5b9ef0b9c",
+      "fr": "Pour en savoir plus sur Quentin Flush, Bonnie Barrow vous a suggéré d'écouter les potins de Clarisse Tosha.",
+      "es": "Para saber más de Quentin Flush, Bonnie Barrow te ha sugerido que escuches los cotilleos de Clarisse Tosha."
+    },
+    {
+      "k": "99570f48d8",
+      "fr": "Un anneau pour les trouver",
+      "es": "Un anillo para encontrarlos"
+    },
+    {
+      "k": "c9258474d9",
+      "fr": "Jozébo Vez vous a rapporté une violente altercation entre Richard Cutier et Gormor l'Equarrisseur, à la Taverne du Paradis Frigostien. Richard Cutier pourra vous en dire plus.",
+      "es": "Jozébo Vez te ha informado de una violenta disputa entre Richard Cutier y Gormor el Descuartizador, en la Taberna del Paraíso frigostiano. Richard Cutier podrá contarte más."
+    },
+    {
+      "k": "9d925dd59b",
+      "fr": "Altercation entre deux cuites",
+      "es": "Disputa entre dos borrachos"
+    },
+    {
+      "k": "e4d4e2b29a",
+      "fr": "Seul le voisinage de Clarisse Tosha pourra confirmer ses dires, à condition de trouver des témoins.",
+      "es": "Solo el vecindario de Clarisse Tosha podrá confirmar sus palabras, siempre que encuentres testigos."
+    },
+    {
+      "k": "fc7fc6b530",
+      "fr": "Impasse et simple",
+      "es": "Callejón sin salida, y sencillo"
+    },
+    {
+      "k": "44a824f634",
+      "fr": "Ernest Laye a avoué son implication dans l'enlèvement de Richard Cutier. Reste à connaître les motivations de ses complices.",
+      "es": "Ernest Laye ha confesado su implicación en el secuestro de Richard Cutier. Falta saber los motivos de sus cómplices."
+    },
+    {
+      "k": "9ed5afc658",
+      "fr": "La vérité au grand jour",
+      "es": "La verdad a la luz del día"
+    },
+    {
+      "k": "1c93181f32",
+      "fr": "Vous devez remplir avec succès les trois missions confiées par les prophètes du S.L.I.P. pour être accepté dans leurs rangs et obtenir leur aide.",
+      "es": "Debes cumplir con éxito las tres misiones encomendadas por los profetas del S.L.I.P. para ser aceptado en sus filas y obtener su ayuda."
+    },
+    {
+      "k": "c0faed4022",
+      "fr": "Il fait beau, mais chaud, mais beau",
+      "es": "Hace buen tiempo, pero calor, pero buen tiempo"
+    },
+    {
+      "k": "0cf9d1ec66",
+      "fr": "Moutou Louse et Albert Lioz ont dû abandonner des caisses dans la forêt pétrifiée pour sauver leur vie. Vous êtes chargé de les récupérer.",
+      "es": "Moutou Louse y Albert Lioz tuvieron que abandonar cajas en el bosque petrificado para salvar la vida. Te toca recuperarlas."
+    },
+    {
+      "k": "c0112d8480",
+      "fr": "Lâcher une caisse",
+      "es": "Soltar una caja"
+    },
+    {
+      "k": "690af6ac7b",
+      "fr": "Selon Moutou Louse, personne ne s'intéresse aux bruits étranges de la forêt pétrifiée, considérée comme hantée. Pour en savoir plus, vous ne pouvez compter que sur vous-même.",
+      "es": "Según Moutou Louse, nadie se interesa por los extraños ruidos del bosque petrificado, considerado embrujado. Para saber más, solo puedes contar contigo mismo."
+    },
+    {
+      "k": "924c8f090c",
+      "fr": "La forêt de l'angoisse",
+      "es": "El bosque de la angustia"
+    },
+    {
+      "k": "ea98774901",
+      "fr": "De par son insouciance, Lulu Cotte sera peut-être encline à vous aider. Reste à la convaincre.",
+      "es": "Por su despreocupación, Lulu Cotte quizá esté dispuesta a ayudarte. Falta convencerla."
+    },
+    {
+      "k": "f76545ca21",
+      "fr": "Charme à deux kamas",
+      "es": "Encanto por dos kamas"
+    },
+    {
+      "k": "ba17a496ba",
+      "fr": "Asselo peut vous aider à délivrer les bûcherons prisonniers de la glace, à condition de suivre ses consignes.",
+      "es": "Asselo puede ayudarte a liberar a los leñadores prisioneros del hielo, siempre que sigas sus consignas."
+    },
+    {
+      "k": "5ea48e6879",
+      "fr": "Hibernatus",
+      "es": "Hibernatus"
+    },
+    {
+      "k": "ccfae643d3",
+      "fr": "Selon Baka Laïve, Francis est décédé quelque part dans les crocs de verre. Vous devez le prouver.",
+      "es": "Según Baka Laïve, Francis murió en algún lugar de los colmillos de cristal. Debes demostrarlo."
+    },
+    {
+      "k": "7361dda99c",
+      "fr": "Mort-vivant",
+      "es": "Muerto viviente"
+    },
+    {
+      "k": "ff4a63f8d0",
+      "fr": "Vous avez tout en main pour mener à bien votre mission de sauvetage.",
+      "es": "Lo tienes todo a mano para llevar a buen término tu misión de rescate."
+    },
+    {
+      "k": "5f35afa464",
+      "fr": "Médicoptère",
+      "es": "Medicóptero"
+    },
+    {
+      "k": "3777e78e6e",
+      "fr": "Albert Lioz est sans nouvelle de Maya et vous demande de la retrouver dans la ruche des gloursons.",
+      "es": "Albert Lioz no tiene noticias de Maya y te pide que la encuentres en la colmena de los gloursons."
+    },
+    {
+      "k": "624d0a65fa",
+      "fr": "Chasse aux rayons",
+      "es": "Caza de rayos"
+    },
+    {
+      "k": "ade0101db3",
+      "fr": "Maya veut détourner une partie de la production de miel des gloursons pour les villageois. Elle compte sur votre aide pour y parvenir.",
+      "es": "Maya quiere desviar parte de la producción de miel de los gloursons para los aldeanos. Cuenta con tu ayuda para lograrlo."
+    },
+    {
+      "k": "ac6584f42a",
+      "fr": "Vol détourné",
+      "es": "Robo desviado"
+    },
+    {
+      "k": "3a1fe62848",
+      "fr": "Vous avez retrouvé Maya au sommet de la ruche des gloursons, ce qui ne présage rien de bon.",
+      "es": "Has encontrado a Maya en lo alto de la colmena de los gloursons, lo que no augura nada bueno."
+    },
+    {
+      "k": "a8b50e055d",
+      "fr": "Plus dure sera la chute",
+      "es": "Cuanto más dura la caída"
+    },
+    {
+      "k": "1bc608a9d3",
+      "fr": "Agnès Péha offre des timansots orphelins en échange de poisskailles.",
+      "es": "Agnès Péha ofrece timansots huérfanos a cambio de poisskailles."
+    },
+    {
+      "k": "9e1de6aca5",
+      "fr": "Ingratitude enfantine",
+      "es": "Ingratitud infantil"
+    },
+    {
+      "k": "12c287d01f",
+      "fr": "Groméo et Ginette ne peuvent pas se marier à cause d'un différent opposant leurs familles. Ils vous implorent de trouver une solution.",
+      "es": "Groméo y Ginette no pueden casarse por una disputa que enfrenta a sus familias. Te suplican que encuentres una solución."
+    },
+    {
+      "k": "4112b31365",
+      "fr": "Amour impossible",
+      "es": "Amor imposible"
+    },
+    {
+      "k": "6fd83d5b40",
+      "fr": "Ginette a un plan pour découvrir ce qui s'est réellement passé concernant le vol et c'est vous qui allez le découvrir.",
+      "es": "Ginette tiene un plan para descubrir lo que pasó realmente con el robo, y serás tú quien lo descubra."
+    },
+    {
+      "k": "c053567403",
+      "fr": "La vérité sort aussi de la bouche des adultes",
+      "es": "La verdad también sale de la boca de los adultos"
+    },
+    {
+      "k": "6b32ff7f79",
+      "fr": "Les Capoués semblent n'avoir rien à se reprocher concernant le vol de céréales, mais quelque chose cloche. Reste à découvrir quoi.",
+      "es": "Los Capoués parecen no tener nada que reprocharse por el robo de cereales, pero algo no encaja. Falta descubrir qué."
+    },
+    {
+      "k": "c050813236",
+      "fr": "Réconciliation houleuse",
+      "es": "Reconciliación agitada"
+    },
+    {
+      "k": "19cad9bdd0",
+      "fr": "Ginette a été enlevée par un kaniglou. Groméo a tenté de la sauver, en vain. Il vous supplie de la délivrer.",
+      "es": "Ginette ha sido raptada por un kaniglou. Groméo intentó salvarla, en vano. Te suplica que la liberes."
+    },
+    {
+      "k": "f9873ff26e",
+      "fr": "Ginette, l'imperfection au féminin",
+      "es": "Ginette, la imperfección en femenino"
+    },
+    {
+      "k": "0cd4f8e785",
+      "fr": "Trouver et apporter des planches de différentes essences de bois.",
+      "es": "Encontrar y traer tablas de distintas especies de madera."
+    },
+    {
+      "k": "3b40bbc2fa",
+      "fr": "Entre 4 planches",
+      "es": "Entre 4 tablas"
+    },
+    {
+      "k": "ecf90a7cde",
+      "fr": "Trouver des outils pour confectionner les skis.",
+      "es": "Encontrar herramientas para fabricar los esquís."
+    },
+    {
+      "k": "5c5456cc45",
+      "fr": "La philanthropie de l'ouvrier charpentier",
+      "es": "La filantropía del carpintero"
+    },
+    {
+      "k": "4ec5c2d5fc",
+      "fr": "Trouver un cordonnier pour confectionner les chaussures.",
+      "es": "Encontrar un zapatero que fabrique los zapatos."
+    },
+    {
+      "k": "872e3c453e",
+      "fr": "Mise à pieds",
+      "es": "Pies fuera"
+    },
+    {
+      "k": "f9dfcdf8c2",
+      "fr": "Vendre les paires de skis.",
+      "es": "Vender los pares de esquís."
+    },
+    {
+      "k": "1d3968f2ea",
+      "fr": "Pour les skis, des fonds",
+      "es": "Para los esquís, fondos"
+    },
+    {
+      "k": "d39b9ee23b",
+      "fr": "Lili Crindacier vous a demandé de démasquer des disciples des Douze qui se font passer pour des Nimbos. Ces vils nimposteurs mériteraient d'être tondus en place publique, mais vous vous contenterez de leur flanquer une bonne rouste.",
+      "es": "Lili Crindacier te ha pedido que desenmascares a discípulos de los Doce que se hacen pasar por Nimbos. Estos viles nimpostores merecerían ser rapados en la plaza pública, pero te conformarás con darles una buena paliza."
+    },
+    {
+      "k": "4e9842e1d3",
+      "fr": "La forêt pétrifiée cache peut-être des trésors enfouis. A vous de le découvrir.",
+      "es": "El bosque petrificado quizá oculte tesoros enterrados. Te toca descubrirlos."
+    },
+    {
+      "k": "3debc8a025",
+      "fr": "Biologie expérimentale",
+      "es": "Biología experimental"
+    },
+    {
+      "k": "aa7f4fca3f",
+      "fr": "Pour vous montrer sa reconnaissance, Oynop a décidé d'améliorer votre Amulette Ementaire.",
+      "es": "Para mostrarte su agradecimiento, Oynop ha decidido mejorar tu Amuleto Ementario."
+    },
+    {
+      "k": "5a3b7c7306",
+      "fr": "Le dernier maître des éléments",
+      "es": "El último maestro de los elementos"
+    },
+    {
+      "k": "419c76d646",
+      "fr": "Vous devez vous procurer une Fiole à élément, une Corde d'escalade et un ami avant d'entamer l'ascension des massifs de Cania.",
+      "es": "Debes procurarte un Frasco de elemento, una Cuerda de escalada y un amigo antes de emprender la ascensión de los macizos de Cania."
+    },
+    {
+      "k": "bbe4cc56ad",
+      "fr": "Oh hisse, la saucisse",
+      "es": "Ay, arriba, la salchicha"
+    },
+    {
+      "k": "2482569c2b",
+      "fr": "Apporter à Oynop les dernières ressources dont elle a besoin.",
+      "es": "Llevar a Oynop los últimos recursos que necesita."
+    },
+    {
+      "k": "acfdf43bdc",
+      "fr": "Larmes aux poings",
+      "es": "Lágrimas en los puños"
+    },
+    {
+      "k": "83aaa5ddd0",
+      "fr": "Darwin Chester vous a demandé de retrouver le Professeur Imagarihs.",
+      "es": "Darwin Chester te ha pedido que encuentres al Profesor Imagarihs."
+    },
+    {
+      "k": "77fe01f86a",
+      "fr": "Pour vous rendre utile, Karla Shnikoff vous a demandé de rejoindre Idrissa Boteur.",
+      "es": "Para hacerte útil, Karla Shnikoff te ha pedido que te unas a Idrissa Boteur."
+    },
+    {
+      "k": "503584e7d6",
+      "fr": "Le Baron d'Ouillard vous a demandé de retrouver sa fille.",
+      "es": "El Barón d'Ouillard te ha pedido que encuentres a su hija."
+    },
+    {
+      "k": "0572c5dada",
+      "fr": "Mina Spirite compte sur vous pour assurer la réussite d'un exorcisme.",
+      "es": "Mina Spirite cuenta contigo para asegurar el éxito de un exorcismo."
+    },
+    {
+      "k": "5e685884fb",
+      "fr": "Hazieff Taroun, inquiet pour son ami Jean Neige, vous a demandé de le retrouver.",
+      "es": "Hazieff Taroun, preocupado por su amigo Jean Neige, te ha pedido que lo encuentres."
+    },
+    {
+      "k": "b3cbd8c61c",
+      "fr": "La trahison d'un membre de la Garde du jour sans fin et l'enlèvement d'Emma Sculai sont des coups durs pour le Baron d'Ouillard. Vous devez finir l'enquête que vous avez commencé.",
+      "es": "La traición de un miembro de la Guardia del día sin fin y el secuestro de Emma Sculai son golpes duros para el Barón d'Ouillard. Debes terminar la investigación que empezaste."
+    },
+    {
+      "k": "24e736f722",
+      "fr": "Mina Spirite vous a demandé de vous adresser aux membres de la Garde du Jour sans fin pour leur prêter main forte.",
+      "es": "Mina Spirite te ha pedido que te dirijas a los miembros de la Guardia del Día sin fin para prestarles ayuda."
+    },
+    {
+      "k": "f809d43dda",
+      "fr": "Contrairement à vous, cette caserne ne manque pas d'esprit : il y a même un problème de surpopulation spectrale. Un brin de ménage ne ferait pas de mal.",
+      "es": "A diferencia de ti, este cuartel no carece de espíritu: incluso hay un problema de superpoblación espectral. Una limpieza no vendría mal."
+    },
+    {
+      "k": "c4b46c10c8",
+      "fr": "Vous avez proposé au capitaine Pol Ouatnos de l'aider à nettoyer le Roc des Salbatroces.",
+      "es": "Has propuesto al capitán Pol Ouatnos ayudarle a limpiar el Peñón de los Salbatroces."
+    },
+    {
+      "k": "5b3e3b37b2",
+      "fr": "Ninae Charpe a besoin de réaliser des tests pour mieux connaître les krobes. Elle vous a demandé de prélever du kroboplasme sur les macro-organismes qui prolifèrent sur le roc des Salbatroces et dans le ventre de la Baleine.",
+      "es": "Ninae Charpe necesita hacer pruebas para conocer mejor a los krobes. Te ha pedido que recojas kroboplasma de los macroorganismos que proliferan en el peñón de los Salbatroces y en el vientre de la Ballena."
+    },
+    {
+      "k": "80de530dde",
+      "fr": "Jangakuq a besoin de votre aide pour apaiser les souffrances de Kidibom.",
+      "es": "Jangakuq necesita tu ayuda para aliviar los sufrimientos de Kidibom."
+    },
+    {
+      "k": "f431aca322",
+      "fr": "Vous devez trouver un moyen d'ouvrir la porte pour avoir ensuite accès au royaume des Martegel et commencer à sympathiser (ou à vous battre) avec les Nimbos.",
+      "es": "Debes encontrar la forma de abrir la puerta para acceder después al reino de los Martegel y empezar a simpatizar (o a pelear) con los Nimbos."
+    },
+    {
+      "k": "ed1e3af53b",
+      "fr": "Lamoria a mauvaise mine : depuis que des Gobelins des glaces rôdent dans les environs, elle ne dort plus la nuit. Aidez-la à retrouver le sommeil en patrouillant dans le royaume des Martegel.",
+      "es": "Lamoria tiene mala cara: desde que los Goblins de hielo rondan por los alrededores, no duerme por las noches. Ayúdala a recuperar el sueño patrullando en el reino de los Martegel."
+    },
+    {
+      "k": "e5232248ab",
+      "fr": "La pauvre Planche-Neige s'est fait voler son stock de skis par sept Nimbos. Comme vous tenez davantage du prince charmant que de la méchante reine, vous avez accepté de l'aider à retrouver sa marchandise.",
+      "es": "A la pobre Tabla-Nieve le han robado sus existencias de esquís siete Nimbos. Como tienes más de príncipe encantador que de reina malvada, has aceptado ayudarle a recuperar su mercancía."
+    },
+    {
+      "k": "54db755a1d",
+      "fr": "Lambik souhaite remettre la Barbarbe au goût du jour. Après plusieurs années de recherche, il pense avoir découvert la composition de cette bière légendaire, mais il lui manque certains des ingrédients nécessaires pour tester la recette... Si vous lisez ces lignes, vous connaissez l'identité de l'aventurier qui s'est porté volontaire pour l'aider.",
+      "es": "Lambik quiere devolver la Barbarbe a la actualidad. Tras varios años de investigación, cree haber descubierto la composición de esta cerveza legendaria, pero le faltan algunos ingredientes para probar la receta... Si lees estas líneas, conoces la identidad del aventurero que se ofreció voluntario para ayudarle."
+    },
+    {
+      "k": "719927eb67",
+      "fr": "Dundivad se pose beaucoup de questions sur lui-même : est-il un Nimbos ordinaire, une force de la nature ou une monstruosité ? Aidez-le à voir le super-héros qui sommeille en lui.",
+      "es": "Dundivad se hace muchas preguntas sobre sí mismo: ¿es un Nimbo corriente, una fuerza de la naturaleza o una monstruosidad? Ayúdale a ver el superhéroe que duerme en él."
+    },
+    {
+      "k": "a8a8334bf2",
+      "fr": "Brikke est débordée de travail à cause d'une commande urgente faite par un officier nimbos. Allez donc voir le général Boll pour essayer d'obtenir un délai, vous serez alors en mesure de discuter sereinement avec la forgeronne.",
+      "es": "Brikke está desbordada de trabajo por un encargo urgente de un oficial nimbo. Ve a ver al general Boll para intentar conseguir un plazo; así podrás hablar tranquilamente con la herrera."
+    },
+    {
+      "k": "be37b5f4ae",
+      "fr": "Le général Dourak est retenu contre son gré par des Ninsoumis : vous devez apaiser la situation pour obtenir la libération du doyen afin de pouvoir vous entretenir avec lui et obtenir des précisions sur l'histoire de Gulnimborstik.",
+      "es": "El general Dourak está retenido contra su voluntad por Ninsumisos: debes apaciguar la situación para conseguir la liberación del decano y poder hablar con él y obtener detalles sobre la historia de Gulnimborstik."
+    },
+    {
+      "k": "8ccf1253de",
+      "fr": "Après avoir jeté un coup d'œil au livre du roi Dazak, vous avez sélectionné trois affronts pour lesquels vous devez obtenir réparation. Les fautifs sont le conseil municipal de la Bourgade, Sylargh et ses Brikoléreux, ainsi que le Nimbos Ystrion Bannisterre. Faites le nécessaire, et le souverain des Martegel sera mieux disposé à votre égard.",
+      "es": "Tras echar un vistazo al libro del rey Dazak, has seleccionado tres afrentas por las que debes obtener reparación. Los culpables son el consejo municipal de la Bourgade, Sylargh y sus Brikoléreux, así como el Nimbo Ystrion Bannisterre. Haz lo necesario y el soberano de los Martegel se mostrará más dispuesto contigo."
+    },
+    {
+      "k": "7d944c8227",
+      "fr": "Vous avez été chargé de découvrir la raison de la colère du roi Dazak Martegel. Si par la même occasion, vous trouviez un moyen de calmer le souverain afin que les Nimbos cessent leurs attaques contre la Garde du Jour sans fin, cela serait fort appréciable.",
+      "es": "Se te ha encargado descubrir la razón de la ira del rey Dazak Martegel. Si de paso encuentras la forma de calmar al soberano para que los Nimbos dejen de atacar a la Guardia del Día sin fin, te lo agradeceremos."
+    },
+    {
+      "k": "7ebbe9b578",
+      "fr": "Vous avez accès à une carte secrète de l'Hypogée de l'Obsidiantre. Mieux vaut ne pas vous y aventurer seul.",
+      "es": "Tienes acceso a un mapa secreto del Hipogeo del Obsidiantre. Mejor no aventurarse solo."
+    },
+    {
+      "k": "dd5c2ed40c",
+      "fr": "L'épreuve du feu",
+      "es": "La prueba del fuego"
+    },
+    {
+      "k": "c2ad6322a9",
+      "fr": "Vous avez accès à une carte secrète de la crevasse Perge. Mieux vaut ne pas vous y aventurer seul.",
+      "es": "Tienes acceso a un mapa secreto de la grieta Perge. Mejor no aventurarse solo."
+    },
+    {
+      "k": "37abba948c",
+      "fr": "L'épreuve de l'eau",
+      "es": "La prueba del agua"
+    },
+    {
+      "k": "1821fa5d97",
+      "fr": "Vous avez accès à une carte secrète de la forêt pétrifiée. Mieux vaut ne pas vous y aventurer seul.",
+      "es": "Tienes acceso a un mapa secreto del bosque petrificado. Mejor no aventurarse solo."
+    },
+    {
+      "k": "1b1e6942b4",
+      "fr": "L'épreuve de la terre",
+      "es": "La prueba de la tierra"
+    },
+    {
+      "k": "e570fa9dd6",
+      "fr": "Vous avez accès à une carte secrète des crocs de verre. Mieux vaut ne pas vous y aventurer seul.",
+      "es": "Tienes acceso a un mapa secreto de los colmillos de cristal. Mejor no aventurarse solo."
+    },
+    {
+      "k": "b542a0862c",
+      "fr": "L'épreuve de l'air",
+      "es": "La prueba del aire"
+    },
+    {
+      "k": "51ed162645",
+      "fr": "Parler à Maire Cantile",
+      "es": "Hablar con el Alcalde Cantile"
+    },
+    {
+      "k": "c354f3c597",
+      "fr": "Entrer dans la salle de Royalmouth",
+      "es": "Entrar en la sala de Royalmouth"
+    },
+    {
+      "k": "a36f5606fd",
+      "fr": "Vaincre Royalmouth",
+      "es": "Vencer a Royalmouth"
+    },
+    {
+      "k": "6991266528",
+      "fr": "Rapporter 1 Moumoute du Royalmouth à Truffo",
+      "es": "Entregar 1 Peluca de Royalmouth a Truffo"
+    },
+    {
+      "k": "83b0f705ea",
+      "fr": "Entrer dans la salle de Mansot Royal",
+      "es": "Entrar en la sala del Mansot Real"
+    },
+    {
+      "k": "187f13e20f",
+      "fr": "Vaincre Mansot Royal",
+      "es": "Vencer al Mansot Real"
+    },
+    {
+      "k": "0cc6738bdc",
+      "fr": "Rapporter 1 Poisskaille royal à Waldos FieldChester Potcobble",
+      "es": "Entregar 1 Poisskaille real a Waldos FieldChester Potcobble"
+    },
+    {
+      "k": "56db46f6cb",
+      "fr": "Bonmonstres de Sufur et Elcaste.",
+      "es": "Bonmonstruos de Sufur y Elcaste."
+    },
+    {
+      "k": "990acc7099",
+      "fr": "Bonmonstre de Nico.",
+      "es": "Bonmonstruo de Nico."
+    },
+    {
+      "k": "e9303bdbee",
+      "fr": "Bonmonstre de Joe Froid.",
+      "es": "Bonmonstruo de Joe Froid."
+    },
+    {
+      "k": "1069116e50",
+      "fr": "Bonmonstre de Jojo Akim.",
+      "es": "Bonmonstruo de Jojo Akim."
+    },
+    {
+      "k": "b44dd4160d",
+      "fr": "Bonmonstre de Klétor.",
+      "es": "Bonmonstruo de Klétor."
+    },
+    {
+      "k": "4c466e81aa",
+      "fr": "Parler à Nico",
+      "es": "Hablar con Nico"
+    },
+    {
+      "k": "07f9c4ed71",
+      "fr": "Entrer dans la salle de Ben le Ripate",
+      "es": "Entrar en la sala de Ben le Ripate"
+    },
+    {
+      "k": "f224db3531",
+      "fr": "Vaincre Ben le Ripate",
+      "es": "Vencer a Ben le Ripate"
+    },
+    {
+      "k": "1a60fd4294",
+      "fr": "Rapporter 1 Prothèse de Ben le Ripate à Fantômahawk",
+      "es": "Entregar 1 Prótesis de Ben le Ripate a Fantômahawk"
+    },
+    {
+      "k": "a4e9278600",
+      "fr": "Entrer dans la salle de Obsidiantre",
+      "es": "Entrar en la sala del Obsidiantre"
+    },
+    {
+      "k": "38517f11c4",
+      "fr": "Vaincre Obsidiantre",
+      "es": "Vencer al Obsidiantre"
+    },
+    {
+      "k": "72899a49af",
+      "fr": "Rapporter 1 Crâne enfoncé à Lave Azza",
+      "es": "Entregar 1 Cráneo hundido a Lave Azza"
+    },
+    {
+      "k": "a7e19ade9a",
+      "fr": "Parler à Baka Laïve",
+      "es": "Hablar con Baka Laïve"
+    },
+    {
+      "k": "c86e4e252a",
+      "fr": "Parler à Aimé Ryckeno",
+      "es": "Hablar con Aimé Ryckeno"
+    },
+    {
+      "k": "a57adda1bd",
+      "fr": "Parler à Père Doby",
+      "es": "Hablar con Padre Doby"
+    },
+    {
+      "k": "2557675984",
+      "fr": "Parler à Grobidet",
+      "es": "Hablar con Grobidet"
+    },
+    {
+      "k": "17b31a8b19",
+      "fr": "Parler à Asselo",
+      "es": "Hablar con Asselo"
+    },
+    {
+      "k": "0ee5ccd7ca",
+      "fr": "Parler à Salah Connol",
+      "es": "Hablar con Salah Connol"
+    },
+    {
+      "k": "5d51a5a9c4",
+      "fr": "Parler à Albert Lioz",
+      "es": "Hablar con Albert Lioz"
+    },
+    {
+      "k": "03a641dcd5",
+      "fr": "Parler à Moutou Louse",
+      "es": "Hablar con Moutou Louse"
+    },
+    {
+      "k": "aa21c8f5e1",
+      "fr": "Parler à Gaby Yarno",
+      "es": "Hablar con Gaby Yarno"
+    },
+    {
+      "k": "a6e3ad61c2",
+      "fr": "Entrer dans la salle de Tengu Givrefoux",
+      "es": "Entrar en la sala del Tengu Givrefoux"
+    },
+    {
+      "k": "8ba5454f54",
+      "fr": "Vaincre Tengu Givrefoux",
+      "es": "Vencer al Tengu Givrefoux"
+    },
+    {
+      "k": "ac0b267aaa",
+      "fr": "Entrer dans la salle de Korriandre",
+      "es": "Entrar en la sala de Korriandre"
+    },
+    {
+      "k": "4234b4868e",
+      "fr": "Vaincre Korriandre",
+      "es": "Vencer a Korriandre"
+    },
+    {
+      "k": "19b5374c82",
+      "fr": "Entrer dans la salle de Kolosso",
+      "es": "Entrar en la sala de Kolosso"
+    },
+    {
+      "k": "68eced8a80",
+      "fr": "Vaincre Kolosso",
+      "es": "Vencer a Kolosso"
+    },
+    {
+      "k": "674bb869e5",
+      "fr": "Entrer dans la salle de Glourséleste",
+      "es": "Entrar en la sala de Glourséleste"
+    },
+    {
+      "k": "872e4c9b96",
+      "fr": "Vaincre Glourséleste",
+      "es": "Vencer a Glourséleste"
+    },
+    {
+      "k": "92024c9eeb",
+      "fr": "Vaincre Nileza",
+      "es": "Vencer a Nileza"
+    },
+    {
+      "k": "f521c7702c",
+      "fr": "Examiner cet emplacement",
+      "es": "Examinar este emplazamiento"
+    },
+    {
+      "k": "2a3bf16447",
+      "fr": "Vaincre Sylargh",
+      "es": "Vencer a Sylargh"
+    },
+    {
+      "k": "479f6a95d5",
+      "fr": "Vaincre Klime",
+      "es": "Vencer a Klime"
+    },
+    {
+      "k": "d949ca4e41",
+      "fr": "Vaincre Missiz Frizz",
+      "es": "Vencer a Missiz Frizz"
+    },
+    {
+      "k": "bf55cfd8b9",
+      "fr": "Vaincre Comte Harebourg",
+      "es": "Vencer al Conde Harebourg"
+    },
+    {
+      "k": "aa552f6570",
+      "fr": "Rapporter 50 Dent de sagesse de Boufmouth à Clyde Parker",
+      "es": "Entregar 50 Muela del juicio de boufmouth a Clyde Parker"
+    },
+    {
+      "k": "b0fd0f2e5f",
+      "fr": "Rapporter 50 Viscères congelés à Clyde Parker",
+      "es": "Entregar 50 Vísceras congeladas a Clyde Parker"
+    },
+    {
+      "k": "b85964a035",
+      "fr": "Rapporter 50 Pied de Mansot à Clyde Parker",
+      "es": "Entregar 50 Pie de mansot a Clyde Parker"
+    },
+    {
+      "k": "618046313c",
+      "fr": "Rapporter 50 Crâne éthéré à Clyde Parker",
+      "es": "Entregar 50 Cráneo etéreo a Clyde Parker"
+    },
+    {
+      "k": "0c211ec4d0",
+      "fr": "Rapporter 50 Larme au Rikain à Clyde Parker",
+      "es": "Entregar 50 Lágrima de Rikain a Clyde Parker"
+    },
+    {
+      "k": "0779e7cc72",
+      "fr": "Rapporter 50 Larme magmatique à Clyde Parker",
+      "es": "Entregar 50 Lágrima magmática a Clyde Parker"
+    },
+    {
+      "k": "310160e561",
+      "fr": "Rapporter 50 Givranchy à Baka Laïve",
+      "es": "Entregar 50 Givranchy a Baka Laïve"
+    },
+    {
+      "k": "e39e2308dd",
+      "fr": "Rapporter 50 Lichen pétrifié à Baka Laïve",
+      "es": "Entregar 50 Liquen petrificado a Baka Laïve"
+    },
+    {
+      "k": "323173504f",
+      "fr": "Rapporter 50 Objet bizarre à Baka Laïve",
+      "es": "Entregar 50 Objeto extraño a Baka Laïve"
+    },
+    {
+      "k": "05e12554c7",
+      "fr": "Rapporter 50 Cuillère à Baka Laïve",
+      "es": "Entregar 50 Cuchara a Baka Laïve"
+    },
+    {
+      "k": "27ca78479e",
+      "fr": "Rapporter 50 Cendres élémentaires à Darwin Chester",
+      "es": "Entregar 50 Cenizas elementales a Darwin Chester"
+    },
+    {
+      "k": "1e53569e7e",
+      "fr": "Rapporter 50 Planche renforcée à Darwin Chester",
+      "es": "Entregar 50 Tabla reforzada a Darwin Chester"
+    },
+    {
+      "k": "5b9a47ad5b",
+      "fr": "Rapporter 50 Cuir épais à Darwin Chester",
+      "es": "Entregar 50 Cuero grueso a Darwin Chester"
+    },
+    {
+      "k": "3c7f472897",
+      "fr": "Rapporter 50 Frosplasme à Darwin Chester",
+      "es": "Entregar 50 Frosplasma a Darwin Chester"
+    },
+    {
+      "k": "665e3cb920",
+      "fr": "Rapporter 50 Mécanisme cassé à Darwin Chester",
+      "es": "Entregar 50 Mecanismo roto a Darwin Chester"
+    },
+    {
+      "k": "17a0f4df38",
+      "fr": "Revisiter la dernière salle du donjon",
+      "es": "Volver a visitar la última sala de la mazmorra"
+    },
+    {
+      "k": "a4055f658c",
+      "fr": "Rapporter 40 Graine de Pois à Cassiopée Hisane",
+      "es": "Entregar 40 Semilla de Guisante a Cassiopée Hisane"
+    },
+    {
+      "k": "026181745e",
+      "fr": "Rapporter 5 Graine d'Engrain à Cassiopée Hisane — .fouiller : [-79,-47] [-78,-47] [-79,-48] [-80,-47] [-77,-47]",
+      "es": "Entregar 5 Semilla de Engrain a Cassiopée Hisane (.fouiller: [-79,-47] [-78,-47] [-79,-48] [-80,-47] [-77,-47])"
+    },
+    {
+      "k": "7de595a109",
+      "fr": "Rapporter 10 Frostiz à Cassiopée Hisane — .fouiller : [-78,-47] [-77,-47] [-76,-47] [-82,-47] [-75,-47]",
+      "es": "Entregar 10 Frostiz a Cassiopée Hisane (.fouiller: [-78,-47] [-77,-47] [-76,-47] [-82,-47] [-75,-47])"
+    },
+    {
+      "k": "108308c1a8",
+      "fr": "Rapporter 40 Graine Ola à Cassiopée Hisane",
+      "es": "Entregar 40 Semilla Ola a Cassiopée Hisane"
+    },
+    {
+      "k": "5e1f3a5795",
+      "fr": "Rapporter 5 Graine Deupin à Cassiopée Hisane — .fouiller : [-64,-58] [-57,-58] [-58,-57] [-61,-62] [-63,-60]",
+      "es": "Entregar 5 Semilla Deupin a Cassiopée Hisane (.fouiller: [-64,-58] [-57,-58] [-58,-57] [-61,-62] [-63,-60])"
+    },
+    {
+      "k": "8e088edc4f",
+      "fr": "Rapporter 40 Graine de Lentille à Cassiopée Hisane",
+      "es": "Entregar 40 Semilla de Lenteja a Cassiopée Hisane"
+    },
+    {
+      "k": "bc38b87bb0",
+      "fr": "Rapporter 40 Grain de Sel à Cassiopée Hisane",
+      "es": "Entregar 40 Grano de Sal a Cassiopée Hisane"
+    },
+    {
+      "k": "c0a442511e",
+      "fr": "Rapporter 40 Graine Hade à Cassiopée Hisane",
+      "es": "Entregar 40 Semilla Hade a Cassiopée Hisane"
+    },
+    {
+      "k": "f31c4ed7fd",
+      "fr": "Rapporter 5 Graine Haye à Cassiopée Hisane — .fouiller : [-69,-85] [-68,-85] [-69,-84] [-69,-86] [-70,-85]",
+      "es": "Entregar 5 Semilla Haye a Cassiopée Hisane (.fouiller: [-69,-85] [-68,-85] [-69,-84] [-69,-86] [-70,-85])"
+    },
+    {
+      "k": "0bce882cc4",
+      "fr": "Rapporter 40 Graine de Basalte à Cassiopée Hisane",
+      "es": "Entregar 40 Semilla de Basalto a Cassiopée Hisane"
+    },
+    {
+      "k": "4457cce79c",
+      "fr": "Rapporter 1 Graine Houille à Cassiopée Hisane — .fouiller : [-64,-86]",
+      "es": "Entregar 1 Semilla de Hulla a Cassiopée Hisane (.fouiller: [-64,-86])"
+    },
+    {
+      "k": "752765aeb0",
+      "fr": "Rapporter 40 Grain de Malice à Circé Réal",
+      "es": "Entregar 40 Grano de Malicia a Circé Réal"
+    },
+    {
+      "k": "c5af2210bb",
+      "fr": "Rapporter 5 Graine de Star à Circé Réal — .fouiller : [-77,-80] [-76,-80] [-77,-79] [-77,-81] [-78,-80]",
+      "es": "Entregar 5 Semilla de Star a Circé Réal (.fouiller: [-77,-80] [-76,-80] [-77,-79] [-77,-81] [-78,-80])"
+    },
+    {
+      "k": "ff32f39dd4",
+      "fr": "Rapporter 40 Graine de Ricin à Circé Réal",
+      "es": "Entregar 40 Semilla de Ricino a Circé Réal"
+    },
+    {
+      "k": "f13b1cd995",
+      "fr": "Rapporter 5 Graine de Vesce à Circé Réal — .fouiller : [-78,-69] [-78,-70] [-79,-69] [-78,-68] [-77,-69]",
+      "es": "Entregar 5 Semilla de Veza a Circé Réal (.fouiller: [-78,-69] [-78,-70] [-79,-69] [-78,-68] [-77,-69])"
+    },
+    {
+      "k": "2daf1a2b4f",
+      "fr": "Rapporter 40 Graine de Comique à Circé Réal",
+      "es": "Entregar 40 Semilla de Cómica a Circé Réal"
+    },
+    {
+      "k": "7cc051a32f",
+      "fr": "Rapporter 5 Graine de Destinée à Circé Réal — .fouiller : [-66,-66] [-65,-66] [-66,-65] [-66,-67] [-67,-66]",
+      "es": "Entregar 5 Semilla de Destino a Circé Réal (.fouiller: [-66,-66] [-65,-66] [-66,-65] [-66,-67] [-67,-66])"
+    },
+    {
+      "k": "02a7538bef",
+      "fr": "Rapporter 40 Graine Pops à Circé Réal",
+      "es": "Entregar 40 Semilla Pops a Circé Réal"
+    },
+    {
+      "k": "dd678b7054",
+      "fr": "Rapporter 5 Graine de Lupin à Circé Réal — .fouiller : [-65,-73] [-64,-73] [-65,-74] [-66,-73] [-64,-74]",
+      "es": "Entregar 5 Semilla de Altramuz a Circé Réal (.fouiller: [-65,-73] [-64,-73] [-65,-74] [-66,-73] [-64,-74])"
+    },
+    {
+      "k": "1ba614ceb2",
+      "fr": "Rapporter 40 Yucca Lélé à Bisale Vinlenta",
+      "es": "Entregar 40 Yuca Lélé a Bisale Vinlenta"
+    },
+    {
+      "k": "bd637fc110",
+      "fr": "Rapporter 5 Tulipe Ossucion à Bisale Vinlenta — .fouiller : [-79,-47] [-78,-47] [-79,-48] [-80,-47] [-77,-47]",
+      "es": "Entregar 5 Tulipán Ossucion a Bisale Vinlenta (.fouiller: [-79,-47] [-78,-47] [-79,-48] [-80,-47] [-77,-47])"
+    },
+    {
+      "k": "3338a5d113",
+      "fr": "Rapporter 2 Perce-Neige à Bisale Vinlenta — .fouiller : [-79,-48] [-74,-47]",
+      "es": "Entregar 2 Campanilla de Nieve a Bisale Vinlenta (.fouiller: [-79,-48] [-74,-47])"
+    },
+    {
+      "k": "9b19cd36ae",
+      "fr": "Rapporter 40 Rose Nelson à Bisale Vinlenta",
+      "es": "Entregar 40 Rosa Nelson a Bisale Vinlenta"
+    },
+    {
+      "k": "aa71027efc",
+      "fr": "Rapporter 5 Mime Osamodas à Bisale Vinlenta — .fouiller : [-64,-58] [-57,-58] [-58,-57] [-61,-62] [-63,-60]",
+      "es": "Entregar 5 Mimo Osamodas a Bisale Vinlenta (.fouiller: [-64,-58] [-57,-58] [-58,-57] [-61,-62] [-63,-60])"
+    },
+    {
+      "k": "b48691df02",
+      "fr": "Rapporter 40 Rhubarbe à papa à Bisale Vinlenta",
+      "es": "Entregar 40 Ruibarbo de papá a Bisale Vinlenta"
+    },
+    {
+      "k": "939f14baab",
+      "fr": "Rapporter 40 Saule en si à Bisale Vinlenta",
+      "es": "Entregar 40 Sauce en sí a Bisale Vinlenta"
+    },
+    {
+      "k": "e096acd45f",
+      "fr": "Rapporter 40 Rose à lys Cullen à Bisale Vinlenta",
+      "es": "Entregar 40 Rosa de lis Cullen a Bisale Vinlenta"
+    },
+    {
+      "k": "9a6b993c3b",
+      "fr": "Rapporter 5 Rose Delima à Bisale Vinlenta — .fouiller : [-69,-85] [-68,-85] [-69,-84] [-69,-86] [-70,-85]",
+      "es": "Entregar 5 Rosa Delima a Bisale Vinlenta (.fouiller: [-69,-85] [-68,-85] [-69,-84] [-69,-86] [-70,-85])"
+    },
+    {
+      "k": "e569c43722",
+      "fr": "Rapporter 40 Ellébore d'Hel à Bisale Vinlenta",
+      "es": "Entregar 40 Eléboro de Hel a Bisale Vinlenta"
+    },
+    {
+      "k": "4b5962acee",
+      "fr": "Rapporter 1 Bétoine Agayne à Bisale Vinlenta — .fouiller : [-64,-86]",
+      "es": "Entregar 1 Betónica Agayne a Bisale Vinlenta (.fouiller: [-64,-86])"
+    },
+    {
+      "k": "36d1da8dc5",
+      "fr": "Rapporter 40 Lys Ander à Éric Azaraille",
+      "es": "Entregar 40 Lirio Ander a Éric Azaraille"
+    },
+    {
+      "k": "d087e8ca08",
+      "fr": "Rapporter 5 Lys Onbobet à Éric Azaraille — .fouiller : [-77,-80] [-76,-80] [-77,-79] [-77,-81] [-78,-80]",
+      "es": "Entregar 5 Lirio Onbobet a Éric Azaraille (.fouiller: [-77,-80] [-76,-80] [-77,-79] [-77,-81] [-78,-80])"
+    },
+    {
+      "k": "4ee1c82037",
+      "fr": "Rapporter 40 Ortyde à Éric Azaraille",
+      "es": "Entregar 40 Ortyde a Éric Azaraille"
+    },
+    {
+      "k": "83a5fc18c5",
+      "fr": "Rapporter 5 Mysterbe à Éric Azaraille — .fouiller : [-78,-69] [-78,-70] [-79,-69] [-78,-68] [-77,-69]",
+      "es": "Entregar 5 Mysterbe a Éric Azaraille (.fouiller: [-78,-69] [-78,-70] [-79,-69] [-78,-68] [-77,-69])"
+    },
+    {
+      "k": "818fded49a",
+      "fr": "Rapporter 40 Muguet Ridon à Éric Azaraille",
+      "es": "Entregar 40 Muguete Ridon a Éric Azaraille"
+    },
+    {
+      "k": "7d5308b4cc",
+      "fr": "Rapporter 5 Tamarin Gard à Éric Azaraille — .fouiller : [-66,-66] [-65,-66] [-66,-65] [-66,-67] [-67,-66]",
+      "es": "Entregar 5 Tamarin Gard a Éric Azaraille (.fouiller: [-66,-66] [-65,-66] [-66,-65] [-66,-67] [-67,-66])"
+    },
+    {
+      "k": "3c44af36bf",
+      "fr": "Rapporter 40 Pétunia Fron à Éric Azaraille",
+      "es": "Entregar 40 Petunia Fron a Éric Azaraille"
+    },
+    {
+      "k": "9bca8cffc2",
+      "fr": "Rapporter 5 Réséda Lida à Éric Azaraille — .fouiller : [-65,-73] [-64,-73] [-65,-74] [-66,-73] [-64,-74]",
+      "es": "Entregar 5 Reseda Lida a Éric Azaraille (.fouiller: [-65,-73] [-64,-73] [-65,-74] [-66,-73] [-64,-74])"
+    },
+    {
+      "k": "634dc6f5b0",
+      "fr": "Rapporter 15 Frostiz frais à Frigostine — .fouiller : [-78,-47] [-77,-47] [-76,-47] [-82,-47] [-75,-47]",
+      "es": "Entregar 15 Frostiz fresco a Frigostine (.fouiller: [-78,-47] [-77,-47] [-76,-47] [-82,-47] [-75,-47])"
+    },
+    {
+      "k": "ca27c4aa78",
+      "fr": "Rapporter 10 Perce-Neige fraîche à Éric Azaraille — .fouiller : [-70,-45] [-66,-52] [-68,-54] [-71,-45] [-68,-55]",
+      "es": "Entregar 10 Campanilla de Nieve fresca a Éric Azaraille (.fouiller: [-70,-45] [-66,-52] [-68,-54] [-71,-45] [-68,-55])"
+    },
+    {
+      "k": "65a7f6495a",
+      "fr": "Rapporter 10 Poisskaille frais à Clarisse Tosha — .fouiller : [-70,-53] [-68,-54] [-69,-53] [-70,-52] [-67,-54]",
+      "es": "Entregar 10 Poisskaille fresco a Clarisse Tosha (.fouiller: [-70,-53] [-68,-54] [-69,-53] [-70,-52] [-67,-54])"
+    },
+    {
+      "k": "4dcb37386e",
+      "fr": "Rapporter 10 Obsidienne gelée à Laurent Gebleuh — .fouiller : [-69,-85] [-68,-85] [-69,-84] [-69,-86] [-70,-85]",
+      "es": "Entregar 10 Obsidiana helada a Laurent Gebleuh (.fouiller: [-69,-85] [-68,-85] [-69,-84] [-69,-86] [-70,-85])"
+    },
+    {
+      "k": "68bcba9f69",
+      "fr": "Rapporter 10 Viande fraîche à Al Shab",
+      "es": "Entregar 10 Carne fresca a Al Shab"
+    },
+    {
+      "k": "73c2f4d845",
+      "fr": "Rapporter 10 Bois de Tremble frais à Chef Rhonté — .fouiller : [-72,-49] [-71,-54] [-72,-53] [-73,-52] [-74,-49]",
+      "es": "Entregar 10 Madera de álamo temblón fresca a Jefe Rhonté (.fouiller: [-72,-49] [-71,-54] [-72,-53] [-73,-52] [-74,-49])"
+    },
+    {
+      "k": "99d24c9de3",
+      "fr": "Terminer un nouveau contrat de récolte de la bourgade puis le faire consigner auprès de Maire Cantile",
+      "es": "Terminar un nuevo contrato de cosecha de la bourgade y luego hacer que lo registre el Alcalde Cantile"
+    },
+    {
+      "k": "5d5f49ed45",
+      "fr": "Récupérer un Sac pour Bijoutier avec .fouiller en [-86,-37]",
+      "es": "Recuperar una Bolsa para Joyero con .fouiller en [-86,-37]"
+    },
+    {
+      "k": "5492bb172c",
+      "fr": "Récupérer un Sac pour Bijoutier avec .fouiller en [-70,-53]",
+      "es": "Recuperar una Bolsa para Joyero con .fouiller en [-70,-53]"
+    },
+    {
+      "k": "757af4b506",
+      "fr": "Récupérer un Sac pour Bijoutier avec .fouiller en [-59,-55]",
+      "es": "Recuperar una Bolsa para Joyero con .fouiller en [-59,-55]"
+    },
+    {
+      "k": "7a881bde47",
+      "fr": "Rapporter 3 Sac pour Bijoutier à Isidor Fèvre",
+      "es": "Entregar 3 Bolsas para Joyero a Isidor Fèvre"
+    },
+    {
+      "k": "af178c8c34",
+      "fr": "Fabriquer Collier pour chienchien auprès de Isidor Fèvre : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de bijoutier frigostien",
+      "es": "Fabricar Collar para chienchien con Isidor Fèvre: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de joyero frigostiano"
+    },
+    {
+      "k": "9be3ed8f39",
+      "fr": "Rapporter 1 Collier pour chienchien à Isidor Fèvre",
+      "es": "Entregar 1 Collar para chienchien a Isidor Fèvre"
+    },
+    {
+      "k": "8d5a1effc6",
+      "fr": "Récupérer un Sac pour Boucher avec .fouiller en [-72,-31]",
+      "es": "Recuperar una Bolsa para Carnicero con .fouiller en [-72,-31]"
+    },
+    {
+      "k": "7793654dec",
+      "fr": "Récupérer un Sac pour Boucher avec .fouiller en [-65,-61]",
+      "es": "Recuperar una Bolsa para Carnicero con .fouiller en [-65,-61]"
+    },
+    {
+      "k": "00e9ef5812",
+      "fr": "Récupérer un Sac pour Boucher avec .fouiller en [-63,-53]",
+      "es": "Recuperar una Bolsa para Carnicero con .fouiller en [-63,-53]"
+    },
+    {
+      "k": "9e601d4cb6",
+      "fr": "Rapporter 3 Sac pour Boucher à Al Shab",
+      "es": "Entregar 3 Bolsas para Carnicero a Al Shab"
+    },
+    {
+      "k": "6d34b5df93",
+      "fr": "Fabriquer Plat cuisiné auprès de Al Shab : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de boucher frigostien",
+      "es": "Fabricar Plato cocinado con Al Shab: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de carnicero frigostiano"
+    },
+    {
+      "k": "9e6bdb1471",
+      "fr": "Rapporter 1 Plat cuisiné à Al Shab",
+      "es": "Entregar 1 Plato cocinado a Al Shab"
+    },
+    {
+      "k": "0c7f6255d8",
+      "fr": "Récupérer un Sac pour Boulanger avec .fouiller en [-68,-42]",
+      "es": "Recuperar una Bolsa para Panadero con .fouiller en [-68,-42]"
+    },
+    {
+      "k": "bc63d4e4c6",
+      "fr": "Récupérer un Sac pour Boulanger avec .fouiller en [-60,-58]",
+      "es": "Recuperar una Bolsa para Panadero con .fouiller en [-60,-58]"
+    },
+    {
+      "k": "709a144611",
+      "fr": "Récupérer un Sac pour Boulanger avec .fouiller en [-63,-63]",
+      "es": "Recuperar una Bolsa para Panadero con .fouiller en [-63,-63]"
+    },
+    {
+      "k": "e8e18e2ee6",
+      "fr": "Rapporter 3 Sac pour Boulanger à Frigostine",
+      "es": "Entregar 3 Bolsas para Panadero a Frigostine"
+    },
+    {
+      "k": "04c9a39705",
+      "fr": "Fabriquer Friandise frigostienne auprès de Frigostine : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de boulanger frigostien",
+      "es": "Fabricar Golosina frigostiana con Frigostine: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de panadero frigostiano"
+    },
+    {
+      "k": "db844dbc7a",
+      "fr": "Rapporter 1 Friandise frigostienne à Frigostine",
+      "es": "Entregar 1 Golosina frigostiana a Frigostine"
+    },
+    {
+      "k": "fec95b65e3",
+      "fr": "Récupérer un Sac pour Bricoleur avec .fouiller en [-86,-42]",
+      "es": "Recuperar una Bolsa para Manitas con .fouiller en [-86,-42]"
+    },
+    {
+      "k": "4961f90fcc",
+      "fr": "Récupérer un Sac pour Bricoleur avec .fouiller en [-72,-55]",
+      "es": "Recuperar una Bolsa para Manitas con .fouiller en [-72,-55]"
+    },
+    {
+      "k": "a291b10953",
+      "fr": "Récupérer un Sac pour Bricoleur avec .fouiller en [-64,-57]",
+      "es": "Recuperar una Bolsa para Manitas con .fouiller en [-64,-57]"
+    },
+    {
+      "k": "9bb48a12a5",
+      "fr": "Rapporter 3 Sac pour Bricoleur à Francky",
+      "es": "Entregar 3 Bolsas para Manitas a Francky"
+    },
+    {
+      "k": "6d1ac5e4e0",
+      "fr": "Fabriquer Caisse de matériaux auprès de Francky : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de bricoleur frigostien",
+      "es": "Fabricar Caja de materiales con Francky: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de manitas frigostiano"
+    },
+    {
+      "k": "a6790f32a1",
+      "fr": "Rapporter 1 Caisse de matériaux à Francky",
+      "es": "Entregar 1 Caja de materiales a Francky"
+    },
+    {
+      "k": "fd429a99e8",
+      "fr": "Récupérer un Sac pour Cordonnier avec .fouiller en [-68,-36]",
+      "es": "Recuperar una Bolsa para Zapatero con .fouiller en [-68,-36]"
+    },
+    {
+      "k": "2151f35eef",
+      "fr": "Récupérer un Sac pour Cordonnier avec .fouiller en [-66,-53]",
+      "es": "Recuperar una Bolsa para Zapatero con .fouiller en [-66,-53]"
+    },
+    {
+      "k": "b8ea8101e1",
+      "fr": "Récupérer un Sac pour Cordonnier avec .fouiller en [-54,-58]",
+      "es": "Recuperar una Bolsa para Zapatero con .fouiller en [-54,-58]"
+    },
+    {
+      "k": "f39cf149d1",
+      "fr": "Rapporter 3 Sac pour Cordonnier à Dutch",
+      "es": "Entregar 3 Bolsas para Zapatero a Dutch"
+    },
+    {
+      "k": "0321652a19",
+      "fr": "Fabriquer Paire de crampons frigostiens auprès de Dutch : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de cordonnier frigostien",
+      "es": "Fabricar Par de crampones frigostianos con Dutch: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de zapatero frigostiano"
+    },
+    {
+      "k": "dcd910169b",
+      "fr": "Rapporter 1 Paire de crampons frigostiens à Dutch",
+      "es": "Entregar 1 Par de crampones frigostianos a Dutch"
+    },
+    {
+      "k": "eb4f3b0500",
+      "fr": "Récupérer un Sac pour Forgeur d'Épées avec .fouiller en [-83,-47]",
+      "es": "Recuperar una Bolsa para Forjador de Espadas con .fouiller en [-83,-47]"
+    },
+    {
+      "k": "4e822a0385",
+      "fr": "Récupérer un Sac pour Forgeur d'Épées avec .fouiller en [-68,-47]",
+      "es": "Recuperar una Bolsa para Forjador de Espadas con .fouiller en [-68,-47]"
+    },
+    {
+      "k": "bd5bb901d9",
+      "fr": "Récupérer un Sac pour Forgeur d'Épées avec .fouiller en [-60,-56]",
+      "es": "Recuperar una Bolsa para Forjador de Espadas con .fouiller en [-60,-56]"
+    },
+    {
+      "k": "5c72f8246d",
+      "fr": "Rapporter 3 Sac pour Forgeur d'Épées à Brokkeitri",
+      "es": "Entregar 3 Bolsas para Forjador de Espadas a Brokkeitri"
+    },
+    {
+      "k": "e852a01f9b",
+      "fr": "Fabriquer Épée Tunkou auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur d'épées frigostien",
+      "es": "Fabricar Espada Tunkou con Brokkeitri: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de forjador de espadas frigostiano"
+    },
+    {
+      "k": "3bef1552f2",
+      "fr": "Rapporter 1 Épée Tunkou à Brokkeitri",
+      "es": "Entregar 1 Espada Tunkou a Brokkeitri"
+    },
+    {
+      "k": "3efa7c297a",
+      "fr": "Récupérer un Sac pour Forgeur de Boucliers avec .fouiller en [-85,-44]",
+      "es": "Recuperar una Bolsa para Forjador de Escudos con .fouiller en [-85,-44]"
+    },
+    {
+      "k": "2988939535",
+      "fr": "Récupérer un Sac pour Forgeur de Boucliers avec .fouiller en [-65,-57]",
+      "es": "Recuperar una Bolsa para Forjador de Escudos con .fouiller en [-65,-57]"
+    },
+    {
+      "k": "4b3d23a242",
+      "fr": "Récupérer un Sac pour Forgeur de Boucliers avec .fouiller en [-63,-49]",
+      "es": "Recuperar una Bolsa para Forjador de Escudos con .fouiller en [-63,-49]"
+    },
+    {
+      "k": "ca7e97604b",
+      "fr": "Rapporter 3 Sac pour Forgeur de Boucliers à Laurent Part",
+      "es": "Entregar 3 Bolsas para Forjador de Escudos a Laurent Part"
+    },
+    {
+      "k": "d532ced943",
+      "fr": "Fabriquer Bouclier frigostien auprès de Laurent Part : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de boucliers frigostien",
+      "es": "Fabricar Escudo frigostiano con Laurent Part: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de forjador de escudos frigostiano"
+    },
+    {
+      "k": "fcd70e701e",
+      "fr": "Rapporter 1 Bouclier frigostien à Laurent Part",
+      "es": "Entregar 1 Escudo frigostiano a Laurent Part"
+    },
+    {
+      "k": "dfa45502d4",
+      "fr": "Récupérer un Sac pour Forgeur de Dagues avec .fouiller en [-84,-48]",
+      "es": "Recuperar una Bolsa para Forjador de Dagas con .fouiller en [-84,-48]"
+    },
+    {
+      "k": "a6120064c9",
+      "fr": "Récupérer un Sac pour Forgeur de Dagues avec .fouiller en [-72,-51]",
+      "es": "Recuperar una Bolsa para Forjador de Dagas con .fouiller en [-72,-51]"
+    },
+    {
+      "k": "367b0210f0",
+      "fr": "Récupérer un Sac pour Forgeur de Dagues avec .fouiller en [-61,-55]",
+      "es": "Recuperar una Bolsa para Forjador de Dagas con .fouiller en [-61,-55]"
+    },
+    {
+      "k": "8d78a3eddd",
+      "fr": "Rapporter 3 Sac pour Forgeur de Dagues à Brokkeitri",
+      "es": "Entregar 3 Bolsas para Forjador de Dagas a Brokkeitri"
+    },
+    {
+      "k": "e55e9823c6",
+      "fr": "Fabriquer Dépeceur Sourire auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de dagues frigostien",
+      "es": "Fabricar Descuartizador Sonrisa con Brokkeitri: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de forjador de dagas frigostiano"
+    },
+    {
+      "k": "375f96bfab",
+      "fr": "Rapporter 1 Dépeceur Sourire à Brokkeitri",
+      "es": "Entregar 1 Descuartizador Sonrisa a Brokkeitri"
+    },
+    {
+      "k": "4dc3333e2f",
+      "fr": "Récupérer un Sac pour Forgeur de Haches avec .fouiller en [-82,-49]",
+      "es": "Recuperar una Bolsa para Forjador de Hachas con .fouiller en [-82,-49]"
+    },
+    {
+      "k": "7f6d4991b5",
+      "fr": "Récupérer un Sac pour Forgeur de Haches avec .fouiller en [-67,-55]",
+      "es": "Recuperar una Bolsa para Forjador de Hachas con .fouiller en [-67,-55]"
+    },
+    {
+      "k": "062acb39f3",
+      "fr": "Récupérer un Sac pour Forgeur de Haches avec .fouiller en [-65,-60]",
+      "es": "Recuperar una Bolsa para Forjador de Hachas con .fouiller en [-65,-60]"
+    },
+    {
+      "k": "be5c14fd8e",
+      "fr": "Rapporter 3 Sac pour Forgeur de Haches à Brokkeitri",
+      "es": "Entregar 3 Bolsas para Forjador de Hachas a Brokkeitri"
+    },
+    {
+      "k": "c2e51606d8",
+      "fr": "Fabriquer Scie Bill auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de haches frigostien",
+      "es": "Fabricar Sierra Bill con Brokkeitri: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de forjador de hachas frigostiano"
+    },
+    {
+      "k": "68426136b0",
+      "fr": "Rapporter 1 Scie Bill à Brokkeitri",
+      "es": "Entregar 1 Sierra Bill a Brokkeitri"
+    },
+    {
+      "k": "0fa008bdb4",
+      "fr": "Récupérer un Sac pour Forgeur de Marteaux avec .fouiller en [-69,-34]",
+      "es": "Recuperar una Bolsa para Forjador de Martillos con .fouiller en [-69,-34]"
+    },
+    {
+      "k": "c2c899aba2",
+      "fr": "Récupérer un Sac pour Forgeur de Marteaux avec .fouiller en [-66,-54]",
+      "es": "Recuperar una Bolsa para Forjador de Martillos con .fouiller en [-66,-54]"
+    },
+    {
+      "k": "e768c3596d",
+      "fr": "Récupérer un Sac pour Forgeur de Marteaux avec .fouiller en [-54,-59]",
+      "es": "Recuperar una Bolsa para Forjador de Martillos con .fouiller en [-54,-59]"
+    },
+    {
+      "k": "a3a1739d05",
+      "fr": "Rapporter 3 Sac pour Forgeur de Marteaux à Brokkeitri",
+      "es": "Entregar 3 Bolsas para Forjador de Martillos a Brokkeitri"
+    },
+    {
+      "k": "d8231a006e",
+      "fr": "Fabriquer Tapette Essapu auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de marteaux frigostien",
+      "es": "Fabricar Matamoscas Essapu con Brokkeitri: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de forjador de martillos frigostiano"
+    },
+    {
+      "k": "b561cf8e6e",
+      "fr": "Rapporter 1 Tapette Essapu à Brokkeitri",
+      "es": "Entregar 1 Matamoscas Essapu a Brokkeitri"
+    },
+    {
+      "k": "e204ba3235",
+      "fr": "Récupérer un Sac pour Forgeur de Pelles avec .fouiller en [-79,-47]",
+      "es": "Recuperar una Bolsa para Forjador de Palas con .fouiller en [-79,-47]"
+    },
+    {
+      "k": "3314758cb6",
+      "fr": "Récupérer un Sac pour Forgeur de Pelles avec .fouiller en [-63,-54]",
+      "es": "Recuperar una Bolsa para Forjador de Palas con .fouiller en [-63,-54]"
+    },
+    {
+      "k": "1d597b24d8",
+      "fr": "Récupérer un Sac pour Forgeur de Pelles avec .fouiller en [-57,-57]",
+      "es": "Recuperar una Bolsa para Forjador de Palas con .fouiller en [-57,-57]"
+    },
+    {
+      "k": "d994894268",
+      "fr": "Rapporter 3 Sac pour Forgeur de Pelles à Brokkeitri",
+      "es": "Entregar 3 Bolsas para Forjador de Palas a Brokkeitri"
+    },
+    {
+      "k": "b7421d213c",
+      "fr": "Fabriquer Pelle Sbelsse auprès de Brokkeitri : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de forgeur de pelles frigostien",
+      "es": "Fabricar Pala Sbelsse con Brokkeitri: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de forjador de palas frigostiano"
+    },
+    {
+      "k": "1728200a9b",
+      "fr": "Rapporter 1 Pelle Sbelsse à Brokkeitri",
+      "es": "Entregar 1 Pala Sbelsse a Brokkeitri"
+    },
+    {
+      "k": "7a5d04a7cb",
+      "fr": "Récupérer un Sac pour Poissonnier avec .fouiller en [-68,-38]",
+      "es": "Recuperar una Bolsa para Pescadero con .fouiller en [-68,-38]"
+    },
+    {
+      "k": "bc47bdc354",
+      "fr": "Récupérer un Sac pour Poissonnier avec .fouiller en [-68,-54]",
+      "es": "Recuperar una Bolsa para Pescadero con .fouiller en [-68,-54]"
+    },
+    {
+      "k": "baf9340c0b",
+      "fr": "Récupérer un Sac pour Poissonnier avec .fouiller en [-58,-56]",
+      "es": "Recuperar una Bolsa para Pescadero con .fouiller en [-58,-56]"
+    },
+    {
+      "k": "b4ebcf6e70",
+      "fr": "Rapporter 3 Sac pour Poissonnier à Clarisse Tosha",
+      "es": "Entregar 3 Bolsas para Pescadero a Clarisse Tosha"
+    },
+    {
+      "k": "907934ca42",
+      "fr": "Fabriquer Fromage de poisskaille auprès de Clarisse Tosha : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de poissonnier frigostien",
+      "es": "Fabricar Queso de poisskaille con Clarisse Tosha: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de pescadero frigostiano"
+    },
+    {
+      "k": "05eadc976c",
+      "fr": "Rapporter 1 Fromage de poisskaille à Clarisse Tosha",
+      "es": "Entregar 1 Queso de poisskaille a Clarisse Tosha"
+    },
+    {
+      "k": "23f6a6557f",
+      "fr": "Récupérer un Sac pour Sculpteur d'Arcs avec .fouiller en [-69,-36]",
+      "es": "Recuperar una Bolsa para Escultor de Arcos con .fouiller en [-69,-36]"
+    },
+    {
+      "k": "9241868885",
+      "fr": "Récupérer un Sac pour Sculpteur d'Arcs avec .fouiller en [-65,-55]",
+      "es": "Recuperar una Bolsa para Escultor de Arcos con .fouiller en [-65,-55]"
+    },
+    {
+      "k": "1409ef3af4",
+      "fr": "Récupérer un Sac pour Sculpteur d'Arcs avec .fouiller en [-59,-62]",
+      "es": "Recuperar una Bolsa para Escultor de Arcos con .fouiller en [-59,-62]"
+    },
+    {
+      "k": "f6d3ced4b0",
+      "fr": "Rapporter 3 Sac pour Sculpteur d'Arcs à Annette Daimpeau",
+      "es": "Entregar 3 Bolsas para Escultor de Arcos a Annette Daimpeau"
+    },
+    {
+      "k": "0483a03f83",
+      "fr": "Fabriquer Sac de munitions auprès de Annette Daimpeau : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de sculpteur d'arcs frigostien",
+      "es": "Fabricar Bolsa de munición con Annette Daimpeau: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de escultor de arcos frigostiano"
+    },
+    {
+      "k": "5fdc709ae3",
+      "fr": "Rapporter 1 Sac de munitions à Annette Daimpeau",
+      "es": "Entregar 1 Bolsa de munición a Annette Daimpeau"
+    },
+    {
+      "k": "4d85fe2243",
+      "fr": "Récupérer un Sac pour Sculpteur de Baguettes avec .fouiller en [-87,-41]",
+      "es": "Recuperar una Bolsa para Escultor de Varitas con .fouiller en [-87,-41]"
+    },
+    {
+      "k": "7d370a41da",
+      "fr": "Récupérer un Sac pour Sculpteur de Baguettes avec .fouiller en [-68,-52]",
+      "es": "Recuperar una Bolsa para Escultor de Varitas con .fouiller en [-68,-52]"
+    },
+    {
+      "k": "54f967bf91",
+      "fr": "Récupérer un Sac pour Sculpteur de Baguettes avec .fouiller en [-68,-60]",
+      "es": "Recuperar una Bolsa para Escultor de Varitas con .fouiller en [-68,-60]"
+    },
+    {
+      "k": "13031b12f8",
+      "fr": "Rapporter 3 Sac pour Sculpteur de Baguettes à Annette Daimpeau",
+      "es": "Entregar 3 Bolsas para Escultor de Varitas a Annette Daimpeau"
+    },
+    {
+      "k": "d9db9ac1fa",
+      "fr": "Fabriquer Cravache Hâlée auprès de Annette Daimpeau : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de sculpteur de baguettes frigostien",
+      "es": "Fabricar Fusta Hâlée con Annette Daimpeau: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de escultor de varitas frigostiano"
+    },
+    {
+      "k": "f09cde3f32",
+      "fr": "Rapporter 1 Cravache Hâlée à Annette Daimpeau",
+      "es": "Entregar 1 Fusta Hâlée a Annette Daimpeau"
+    },
+    {
+      "k": "05852de05e",
+      "fr": "Récupérer un Sac pour Sculpteur de Bâtons avec .fouiller en [-86,-45]",
+      "es": "Recuperar una Bolsa para Escultor de Bastones con .fouiller en [-86,-45]"
+    },
+    {
+      "k": "78ac13a17b",
+      "fr": "Récupérer un Sac pour Sculpteur de Bâtons avec .fouiller en [-64,-50]",
+      "es": "Recuperar una Bolsa para Escultor de Bastones con .fouiller en [-64,-50]"
+    },
+    {
+      "k": "663d13b7e2",
+      "fr": "Récupérer un Sac pour Sculpteur de Bâtons avec .fouiller en [-61,-57]",
+      "es": "Recuperar una Bolsa para Escultor de Bastones con .fouiller en [-61,-57]"
+    },
+    {
+      "k": "39d892af90",
+      "fr": "Rapporter 3 Sac pour Sculpteur de Bâtons à Annette Daimpeau",
+      "es": "Entregar 3 Bolsas para Escultor de Bastones a Annette Daimpeau"
+    },
+    {
+      "k": "e09f75f376",
+      "fr": "Fabriquer Bois du jeu du Slibou auprès de Annette Daimpeau : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de sculpteur de bâtons frigostien",
+      "es": "Fabricar Madera del juego del Slibou con Annette Daimpeau: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de escultor de bastones frigostiano"
+    },
+    {
+      "k": "d4faba1bbe",
+      "fr": "Rapporter 1 Bois du jeu du Slibou à Annette Daimpeau",
+      "es": "Entregar 1 Madera del juego del Slibou a Annette Daimpeau"
+    },
+    {
+      "k": "efabab6152",
+      "fr": "Récupérer un Sac pour Tailleur avec .fouiller en [-87,-40]",
+      "es": "Recuperar una Bolsa para Sastre con .fouiller en [-87,-40]"
+    },
+    {
+      "k": "888b88c67e",
+      "fr": "Récupérer un Sac pour Tailleur avec .fouiller en [-69,-49]",
+      "es": "Recuperar una Bolsa para Sastre con .fouiller en [-69,-49]"
+    },
+    {
+      "k": "be01edb7a0",
+      "fr": "Récupérer un Sac pour Tailleur avec .fouiller en [-60,-55]",
+      "es": "Recuperar una Bolsa para Sastre con .fouiller en [-60,-55]"
+    },
+    {
+      "k": "15e7075982",
+      "fr": "Rapporter 3 Sac pour Tailleur à Carla Garfield",
+      "es": "Entregar 3 Bolsas para Sastre a Carla Garfield"
+    },
+    {
+      "k": "1f3a82f077",
+      "fr": "Fabriquer Veste pour pêcheurs auprès de Carla Garfield : 1 Poil de Chachachovage, 1 Pince de Crabe Hijacob, 1 Plume de Gélikan, 1 Étoffe de Rat Bougri, 1 Eau calme, 1 Sac de tailleur frigostien",
+      "es": "Fabricar Chaqueta para pescadores con Carla Garfield: 1 Pelo de Chachachovage, 1 Pinza de Cangrejo Hijacob, 1 Pluma de Gélikan, 1 Tela de Rata Bougri, 1 Agua calma, 1 Bolsa de sastre frigostiano"
+    },
+    {
+      "k": "e8ac5eb792",
+      "fr": "Rapporter 1 Veste pour pêcheurs à Carla Garfield",
+      "es": "Entregar 1 Chaqueta para pescadores a Carla Garfield"
+    },
+    {
+      "k": "08b55ec792",
+      "fr": "Terminer un nouveau contrat d’artisanat de la bourgade puis le faire consigner auprès de Maire Cantile",
+      "es": "Terminar un nuevo contrato de artesanía de la bourgade y luego hacer que lo registre el Alcalde Cantile"
+    },
+    {
+      "k": "aa507666f7",
+      "fr": "Vaincre les huit Rats Bougris délavés ensemble ; demander le combat à Grand-père en [-79,-42]",
+      "es": "Vencer a los ocho Rats Bougris desvaídos a la vez; pedir el combate a Grand-père en [-79,-42]"
+    },
+    {
+      "k": "8e5ea15609",
+      "fr": "Rassurer Grand-père après la victoire",
+      "es": "Tranquilizar a Grand-père tras la victoria"
+    },
+    {
+      "k": "07d5e0e235",
+      "fr": "Rapporter 6 Echantillon de sang de Boufmouth à Albert Paisse",
+      "es": "Entregar 6 Muestras de sangre de boufmouth a Albert Paisse"
+    },
+    {
+      "k": "580da139c4",
+      "fr": "Parler à Capitaine Gneux",
+      "es": "Hablar con Capitán Gneux"
+    },
+    {
+      "k": "9b3f2f1181",
+      "fr": "Parler à Éric Azaraille",
+      "es": "Hablar con Éric Azaraille"
+    },
+    {
+      "k": "37ad9346aa",
+      "fr": "Convenir avec Gneux d’un rendez-vous à la taverne (créneau mémorisé, heure de Paris)",
+      "es": "Acordar con Gneux una cita en la taberna (franja memorizada, hora de París)"
+    },
+    {
+      "k": "68979d3533",
+      "fr": "Retrouver Gneux à la taverne [-77,-38] au créneau choisi : .fouiller trois fois, dix secondes entre les tournées",
+      "es": "Encontrarte con Gneux en la taberna [-77,-38] en la franja elegida: .fouiller tres veces, diez segundos entre las rondas"
+    },
+    {
+      "k": "4e91932a6e",
+      "fr": "Rapporter 1 Armoise à Capitaine Gneux",
+      "es": "Entregar 1 Artemisa a Capitán Gneux"
+    },
+    {
+      "k": "41cec944b4",
+      "fr": "Rapporter 1 Eau de mer isotonique à Albert Paisse",
+      "es": "Entregar 1 Agua de mar isotónica a Albert Paisse"
+    },
+    {
+      "k": "e663873249",
+      "fr": "Demander à Albert de combattre La Bête, gagner puis lui remettre le sang",
+      "es": "Pedir a Albert que combata a La Bestia, ganar y luego entregarle la sangre"
+    },
+    {
+      "k": "8e6f6a0a08",
+      "fr": "Rapporter 1 Seringue de vaccin contre le rube à Barin enrubé",
+      "es": "Entregar 1 Jeringa de vacuna contra el rube a Barin enrubado"
+    },
+    {
+      "k": "229a730966",
+      "fr": "Rapporter 1 Seringue de vaccin contre le rube à Docker enrubé",
+      "es": "Entregar 1 Jeringa de vacuna contra el rube a Docker enrubado"
+    },
+    {
+      "k": "40f1bf9e89",
+      "fr": "Rapporter 1 Seringue de vaccin contre le rube à Ken Tucky",
+      "es": "Entregar 1 Jeringa de vacuna contra el rube a Ken Tucky"
+    },
+    {
+      "k": "8464052081",
+      "fr": "Rapporter 1 Seringue de vaccin contre le rube à Ernest Laye",
+      "es": "Entregar 1 Jeringa de vacuna contra el rube a Ernest Laye"
+    },
+    {
+      "k": "f7828cb2f0",
+      "fr": "Rapporter 1 Seringue de vaccin contre le rube à Circé Réal",
+      "es": "Entregar 1 Jeringa de vacuna contra el rube a Circé Réal"
+    },
+    {
+      "k": "16d965d412",
+      "fr": "Rapporter 1 Seringue de vaccin contre le rube à Bambelle",
+      "es": "Entregar 1 Jeringa de vacuna contra el rube a Bambelle"
+    },
+    {
+      "k": "97393db3dc",
+      "fr": "Rapporter 1 Seringue de vaccin contre le rube à Jarvi Jukkas",
+      "es": "Entregar 1 Jeringa de vacuna contra el rube a Jarvi Jukkas"
+    },
+    {
+      "k": "511c6e4da8",
+      "fr": "Parler à Albert Paisse",
+      "es": "Hablar con Albert Paisse"
+    },
+    {
+      "k": "4841e9e983",
+      "fr": "Rapporter 35 Bois de Tremble à Damar",
+      "es": "Entregar 35 Madera de álamo temblón a Damar"
+    },
+    {
+      "k": "bfed57c091",
+      "fr": "Rapporter 30 Laine de Boufmouth à Damar",
+      "es": "Entregar 30 Lana de boufmouth a Damar"
+    },
+    {
+      "k": "8d6991a99a",
+      "fr": "Rapporter 15 Laine de Boufmouth légendaire à Damar",
+      "es": "Entregar 15 Lana de boufmouth legendaria a Damar"
+    },
+    {
+      "k": "f861001421",
+      "fr": "Rapporter 1 Laine du Royalmouth à Damar",
+      "es": "Entregar 1 Lana de Royalmouth a Damar"
+    },
+    {
+      "k": "076a23b144",
+      "fr": "Rapporter 5 Défense du Sanglacier à Damar",
+      "es": "Entregar 5 Defensa de Sanglacier a Damar"
+    },
+    {
+      "k": "d1ec5acb29",
+      "fr": "Rapporter 5 Dent de Smilomouth à Damar",
+      "es": "Entregar 5 Diente de smilomouth a Damar"
+    },
+    {
+      "k": "a921b063e2",
+      "fr": "Rapporter 50 Graisse de mansot à Damar",
+      "es": "Entregar 50 Grasa de mansot a Damar"
+    },
+    {
+      "k": "5d660673a0",
+      "fr": "Rapporter 1 Liste de fournitures de Damar à Valy Domidat",
+      "es": "Entregar 1 Lista de suministros de Damar a Valy Domidat"
+    },
+    {
+      "k": "a73f49339e",
+      "fr": "Parler à Damar",
+      "es": "Hablar con Damar"
+    },
+    {
+      "k": "357775c2ec",
+      "fr": "Récupérer l’Alliance de Damar sur le Mansot Royal et la remettre à Valy",
+      "es": "Recuperar la Alianza de Damar en el Mansot Real y entregársela a Valy"
+    },
+    {
+      "k": "4865f1ade7",
+      "fr": "Vaincre toute la vague de mansots déclenchée par Mel",
+      "es": "Vencer toda la oleada de mansots desatada por Mel"
+    },
+    {
+      "k": "60a47e47d0",
+      "fr": "Faire le rapport de la victoire à Mel",
+      "es": "Informar de la victoria a Mel"
+    }
   ]
 }

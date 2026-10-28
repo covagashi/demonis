@@ -1,198 +1,955 @@
 {
   "id": "monsters-1",
   "glossary": [
-    {"es":"Cangrejo","fr":"Crabe"},
-    {"es":"Crujidor","fr":"Craqueleur"},
-    {"es":"Goblin","fr":"Gobelin"},
-    {"es":"Guerrero","fr":"Guerrier"},
-    {"es":"Ondina","fr":"Ondine"},
-    {"es":"Mochila animada","fr":"Sac Animé"},
-    {"es":"Sram","fr":"Sram"}
+    {
+      "es": "Cangrejo",
+      "fr": "Crabe"
+    },
+    {
+      "es": "Crujidor",
+      "fr": "Craqueleur"
+    },
+    {
+      "es": "Goblin",
+      "fr": "Gobelin"
+    },
+    {
+      "es": "Guerrero",
+      "fr": "Guerrier"
+    },
+    {
+      "es": "Ondina",
+      "fr": "Ondine"
+    },
+    {
+      "es": "Mochila animada",
+      "fr": "Sac Animé"
+    },
+    {
+      "es": "Sram",
+      "fr": "Sram"
+    }
   ],
   "items": [
-    {"k":"be5a7ad9b9","fr":"Créatures de l’île de Frigost","es":null},
-    {"k":"14513fa5dc","fr":"Monstres de Frigost","es":null},
-    {"k":"c39cb8d278","fr":"Gélikan","es":null},
-    {"k":"f2dedd6ff0","fr":"Crabe Hijacob","es":null},
-    {"k":"6ce3c69b0b","fr":"Chachachovage","es":null},
-    {"k":"a22bc9177b","fr":"Rat Bougri","es":null},
-    {"k":"91039d597a","fr":"Bouftonmouth","es":null},
-    {"k":"4a6d48ac54","fr":"Boufmouth","es":null},
-    {"k":"ed96123314","fr":"Boufmouth légendaire","es":null},
-    {"k":"d3f3438a7a","fr":"Boufmouth de guerre","es":null},
-    {"k":"bce8f63e8c","fr":"Royalmouth","es":null},
-    {"k":"353b338e91","fr":"Timansot","es":null},
-    {"k":"8ecd1dbfe6","fr":"Mamansot","es":null},
-    {"k":"9e445a92f0","fr":"Mansobèse","es":null},
-    {"k":"e789a98bb3","fr":"Shamansot","es":null},
-    {"k":"c0670c9859","fr":"Fu Mansot","es":null},
-    {"k":"bbf7630ba9","fr":"Mansot Royal","es":null},
-    {"k":"8edfdbee39","fr":"Écumouth","es":null},
-    {"k":"81f9618c31","fr":"Smilomouth","es":null},
-    {"k":"9c16d31790","fr":"Fricochère","es":null},
-    {"k":"57c856c600","fr":"Sanglacier","es":null},
-    {"k":"9c786aafe9","fr":"Kaniglou","es":null},
-    {"k":"66f1f3398e","fr":"Fancrôme","es":null},
-    {"k":"1b9909d930","fr":"Fantomalamère","es":null},
-    {"k":"e9a465dcad","fr":"Vigie Pirate","es":null},
-    {"k":"ce35ad218c","fr":"Fantômat","es":null},
-    {"k":"f77306b319","fr":"Fantimonier","es":null},
-    {"k":"f9dae4099a","fr":"Harpirate","es":null},
-    {"k":"f475491a49","fr":"Pitraille","es":null},
-    {"k":"5248cc8fbc","fr":"Ben le Ripate","es":null},
-    {"k":"f7b0c2d136","fr":"Fumrirolle","es":null},
-    {"k":"2b3bd4cadc","fr":"Solfataré","es":null},
-    {"k":"76b8413f9e","fr":"Atomystique","es":null},
-    {"k":"db875846cf","fr":"Crapeur","es":null},
-    {"k":"cbd81c0d35","fr":"Mofette","es":null},
-    {"k":"0897faf4a0","fr":"Obsidiantre","es":null},
-    {"k":"56d408b5d9","fr":"Soryo Givrefoux","es":null},
-    {"k":"ca42f6a991","fr":"Kami Givrefoux","es":null},
-    {"k":"0d012e5f8b","fr":"Yokaï Givrefoux","es":null},
-    {"k":"4410f056b5","fr":"Maho Givrefoux","es":null},
-    {"k":"a5a333280b","fr":"Yomi Givrefoux","es":null},
-    {"k":"61461782fb","fr":"Tengu Givrefoux","es":null},
-    {"k":"314f6f067d","fr":"Fuji Givrefoux","es":null},
-    {"k":"dd735ccad5","fr":"Mérulette","es":null},
-    {"k":"4fd1d5d867","fr":"Dramanite","es":null},
-    {"k":"4a9914a8e1","fr":"Fongeur","es":null},
-    {"k":"44bb51ef67","fr":"Fistulor","es":null},
-    {"k":"e6bcbd284c","fr":"Abrazif","es":null},
-    {"k":"f24fa90ff4","fr":"Motte","es":null},
-    {"k":"fb31905e2a","fr":"Korriandre","es":null},
-    {"k":"62900c0e9c","fr":"Blérauve","es":null},
-    {"k":"48ae7efb5b","fr":"Blérom","es":null},
-    {"k":"ec7b6ed760","fr":"Blérice","es":null},
-    {"k":"ba91d51a9c","fr":"Fleuro","es":null},
-    {"k":"2953ecb268","fr":"Croleur","es":null},
-    {"k":"31153b57f7","fr":"Wolvero","es":null},
-    {"k":"043dd6b7e2","fr":"Kolosso","es":null},
-    {"k":"c3b4080212","fr":"Professeur Xa","es":null},
-    {"k":"c9edd22152","fr":"Bléro","es":null},
-    {"k":"864ecd1a9a","fr":"Apériglours","es":null},
-    {"k":"fe7e100388","fr":"Boulglours","es":null},
-    {"k":"f549eef212","fr":"Glouragan","es":null},
-    {"k":"06fab0b36b","fr":"Glourmand","es":null},
-    {"k":"522e360db0","fr":"Gloursaya","es":null},
-    {"k":"91946c8ec8","fr":"Méliglours","es":null},
-    {"k":"56b1e7fd10","fr":"Glourséleste","es":null},
-    {"k":"f589fdfcf5","fr":"Foreur de Sakaï","es":null},
-    {"k":"30dbd27386","fr":"Pilleur de Sakaï","es":null},
-    {"k":"eb784461f6","fr":"Pinceur de Sakaï","es":null},
-    {"k":"3239bb89d8","fr":"Perkü","es":null},
-    {"k":"b310ddbdc0","fr":"Gobosteur","es":null},
-    {"k":"df31c871ba","fr":"Gobuseur","es":null},
-    {"k":"ef9562f900","fr":"Grolloum","es":null},
-    {"k":"b44d2f5182","fr":"Termystique","es":null},
-    {"k":"71f4139b36","fr":"Nessil","es":null},
-    {"k":"784ce1a21c","fr":"Krakal","es":null},
-    {"k":"8e5b3bddd0","fr":"Dodox","es":null},
-    {"k":"caff715260","fr":"Drosérâle","es":null},
-    {"k":"29f6023160","fr":"Nileza","es":null},
-    {"k":"d71cb09fe5","fr":"Cuirboule","es":null},
-    {"k":"ce5e1f7ff7","fr":"Harrogant","es":null},
-    {"k":"839c08fb2b","fr":"Grodruche","es":null},
-    {"k":"1653077177","fr":"Empaillé","es":null},
-    {"k":"ad15724152","fr":"Peunch","es":null},
-    {"k":"fc1e4d0d6c","fr":"Klime","es":null},
-    {"k":"c6ae72fa9e","fr":"Cortinarius","es":null},
-    {"k":"03ccaa4a3e","fr":"Kanimate","es":null},
-    {"k":"94d71f2eea","fr":"Mansordide","es":null},
-    {"k":"fbb0e53029","fr":"Brikoglours","es":null},
-    {"k":"d97bf9f993","fr":"Mécanofoux","es":null},
-    {"k":"eda967c93c","fr":"Mérulor","es":null},
-    {"k":"6aebbf1e7d","fr":"Sylargh","es":null},
-    {"k":"422bf384ee","fr":"Stalak","es":null},
-    {"k":"c5eb236ac0","fr":"Ventrublion","es":null},
-    {"k":"960baf394c","fr":"Karkanik","es":null},
-    {"k":"608aa684ec","fr":"Verglasseur","es":null},
-    {"k":"3adb43dedf","fr":"Frimar","es":null},
-    {"k":"ccd95d7855","fr":"Missiz Frizz","es":null},
-    {"k":"e10ae1babd","fr":"Granduk","es":null},
-    {"k":"e5c55c7ba8","fr":"Strigide","es":null},
-    {"k":"8c475a966b","fr":"Cycloïde","es":null},
-    {"k":"3a9ce1ebb6","fr":"Sinistrofu","es":null},
-    {"k":"b7237c45f8","fr":"Nocturlabe","es":null},
-    {"k":"062fe4b9ca","fr":"Comte Harebourg","es":null},
-    {"k":"17616d015f","fr":"Hamrack","es":null},
-    {"k":"5df8dd08a0","fr":"Koalak","es":null},
-    {"k":"83870a2ebe","fr":"Gobus","es":null},
-    {"k":"5c47d4d770","fr":"Pougnette","es":null},
-    {"k":"6c913aafee","fr":"Rat Bougri délavé","es":null},
-    {"k":"55bff4ae9a","fr":"La Bête","es":null},
-    {"k":"d81fba36ae","fr":"Dolores Kimo","es":null},
-    {"k":"c4747d90f8","fr":"Créature de gaz","es":null},
-    {"k":"5fb314b557","fr":"Lafairé Danlsak","es":null},
-    {"k":"06efe0daa0","fr":"Esprit rebelle","es":null},
-    {"k":"a4ed96e48e","fr":"Gros Med","es":null},
-    {"k":"b124ed6180","fr":"Tsume-bozu","es":null},
-    {"k":"c23977d271","fr":"La Créature","es":null},
-    {"k":"4da098fc0e","fr":"Messager Grippé","es":null},
-    {"k":"2b6e202347","fr":"Craqueleur de Glace","es":null},
-    {"k":"3c2b15e4b4","fr":"Boufmouth dressé","es":null},
-    {"k":"fb3745156a","fr":"Kanimodo","es":null},
-    {"k":"bd6af39dfb","fr":"Kordis","es":null},
-    {"k":"a10efb2403","fr":"Biofiente","es":null},
-    {"k":"bce1dbab8f","fr":"Ravisseur Kanimate","es":null},
-    {"k":"64d85a5923","fr":"Frimaraudeur","es":null},
-    {"k":"312ac0b19e","fr":"Stalak errant","es":null},
-    {"k":"0267bb002d","fr":"Emma Sculai","es":null},
-    {"k":"5d3de869f5","fr":"Ectorche","es":null},
-    {"k":"964c63c85d","fr":"Esprigné","es":null},
-    {"k":"f8d9d82fbb","fr":"Feutôme","es":null},
-    {"k":"f2ce74c2f8","fr":"Crâme","es":null},
-    {"k":"73bc138a17","fr":"Tabacille","es":null},
-    {"k":"d24262c5d8","fr":"Verminocule","es":null},
-    {"k":"a1628190e2","fr":"Bacterrib","es":null},
-    {"k":"195200cec2","fr":"Virustine","es":null},
-    {"k":"5923be12df","fr":"Pataugerme","es":null},
-    {"k":"d5134b2679","fr":"Protozorreur","es":null},
-    {"k":"e838d35ef8","fr":"Tanklume","es":null},
-    {"k":"61101c2a4d","fr":"Barbélier","es":null},
-    {"k":"96772dac4c","fr":"Gobelin Sapeur","es":null},
-    {"k":"f99548d05a","fr":"Gobelin Ouilleur","es":null},
-    {"k":"58cc3cd6c0","fr":"Gobelin Marôdeur","es":null},
-    {"k":"ad20cdb5fd","fr":"Gobelin Piocheur","es":null},
-    {"k":"113414ac12","fr":"Aventurière démasquée","es":null},
-    {"k":"633128d4a2","fr":"Aventurier pris sur le fait","es":null},
-    {"k":"5f06be6cbd","fr":"Aventurier repéré","es":null},
-    {"k":"dfc298b117","fr":"Glutin Égaré","es":null},
-    {"k":"ca3c6ed48f","fr":"Nimbos Guilleret","es":null},
-    {"k":"1ec2ef2a78","fr":"Nimbos Somnolent","es":null},
-    {"k":"d23a96c99d","fr":"Nimbos Ronchon","es":null},
-    {"k":"b4f45898b8","fr":"Nimbos Enrubé","es":null},
-    {"k":"556a592ac3","fr":"Nimbos Réservé","es":null},
-    {"k":"166c3121d1","fr":"Nimbos Ninstruit","es":null},
-    {"k":"0763a8f37c","fr":"Mineur du Jour sans fin","es":null},
-    {"k":"67014f76a5","fr":"Sac Animé du Mineur","es":null},
-    {"k":"9373b43c8f","fr":"Blérauve de Xa","es":null},
-    {"k":"a283867cb4","fr":"Blérom de Xa","es":null},
-    {"k":"3815b8e53a","fr":"Croleur de Xa","es":null},
-    {"k":"58a06ff78c","fr":"Fleuro de Xa","es":null},
-    {"k":"4ab4525b34","fr":"Monsieur Glace","es":null},
-    {"k":"e5d0834ad4","fr":"Griffe de verre","es":null},
-    {"k":"22c387a745","fr":"Dundivad","es":null},
-    {"k":"524fafe91d","fr":"Dazak Martegel","es":null},
-    {"k":"1a7d306b57","fr":"Chasseuse de reliques","es":null},
-    {"k":"e6e5c05543","fr":"Agent de Srambad","es":null},
-    {"k":"09b86fd65c","fr":"Serviteur de Sram","es":null},
-    {"k":"91b1d3a6dc","fr":"Ratse","es":null},
-    {"k":"98fe310160","fr":"Grenne","es":null},
-    {"k":"a348126db0","fr":"Yoner","es":null},
-    {"k":"401db5f6bf","fr":"Edolor","es":null},
-    {"k":"3a700752c0","fr":"Verglasseur violent","es":null},
-    {"k":"1388adc8ec","fr":"Ventrublion cruel","es":null},
-    {"k":"efcb45981d","fr":"Stalak belliqueux","es":null},
-    {"k":"e778118401","fr":"Karkanik impitoyable","es":null},
-    {"k":"1452bc34ce","fr":"Frimar agressif","es":null},
-    {"k":"79024e2440","fr":"Guerrier Martegel","es":null},
-    {"k":"1f9c2d0e4f","fr":"Combattant Martegel","es":null},
-    {"k":"f61f4f2351","fr":"Ninsoumis au discours percutant","es":null},
-    {"k":"2f8cb7421d","fr":"Ninsoumis au discours tranchant","es":null},
-    {"k":"8e88590c32","fr":"Junlak Mechanlon","es":null},
-    {"k":"f28ed24c16","fr":"Attendrisseur de viande","es":null},
-    {"k":"0beafcb53c","fr":"Trancheur de poisskaille","es":null},
-    {"k":"c38bb38798","fr":"Pougnette enragée","es":null},
-    {"k":"53cfb3c904","fr":"Ondine démoniaque","es":null}
+    {
+      "k": "be5a7ad9b9",
+      "fr": "Créatures de l’île de Frigost",
+      "es": "Criaturas de la isla de Frigost"
+    },
+    {
+      "k": "14513fa5dc",
+      "fr": "Monstres de Frigost",
+      "es": "Monstruos de Frigost"
+    },
+    {
+      "k": "c39cb8d278",
+      "fr": "Gélikan",
+      "es": "Gélikan"
+    },
+    {
+      "k": "f2dedd6ff0",
+      "fr": "Crabe Hijacob",
+      "es": "Cangrejo Hijacob"
+    },
+    {
+      "k": "6ce3c69b0b",
+      "fr": "Chachachovage",
+      "es": "Chachachovage"
+    },
+    {
+      "k": "a22bc9177b",
+      "fr": "Rat Bougri",
+      "es": "Rat Bougri"
+    },
+    {
+      "k": "91039d597a",
+      "fr": "Bouftonmouth",
+      "es": "Bouftonmouth"
+    },
+    {
+      "k": "4a6d48ac54",
+      "fr": "Boufmouth",
+      "es": "Boufmouth"
+    },
+    {
+      "k": "ed96123314",
+      "fr": "Boufmouth légendaire",
+      "es": "Boufmouth legendario"
+    },
+    {
+      "k": "d3f3438a7a",
+      "fr": "Boufmouth de guerre",
+      "es": "Boufmouth de guerra"
+    },
+    {
+      "k": "bce8f63e8c",
+      "fr": "Royalmouth",
+      "es": "Royalmouth"
+    },
+    {
+      "k": "353b338e91",
+      "fr": "Timansot",
+      "es": "Timansot"
+    },
+    {
+      "k": "8ecd1dbfe6",
+      "fr": "Mamansot",
+      "es": "Mamansot"
+    },
+    {
+      "k": "9e445a92f0",
+      "fr": "Mansobèse",
+      "es": "Mansobeso"
+    },
+    {
+      "k": "e789a98bb3",
+      "fr": "Shamansot",
+      "es": "Shamansot"
+    },
+    {
+      "k": "c0670c9859",
+      "fr": "Fu Mansot",
+      "es": "Fu Mansot"
+    },
+    {
+      "k": "bbf7630ba9",
+      "fr": "Mansot Royal",
+      "es": "Mansot Real"
+    },
+    {
+      "k": "8edfdbee39",
+      "fr": "Écumouth",
+      "es": "Écumouth"
+    },
+    {
+      "k": "81f9618c31",
+      "fr": "Smilomouth",
+      "es": "Smilomouth"
+    },
+    {
+      "k": "9c16d31790",
+      "fr": "Fricochère",
+      "es": "Fricochère"
+    },
+    {
+      "k": "57c856c600",
+      "fr": "Sanglacier",
+      "es": "Sanglacier"
+    },
+    {
+      "k": "9c786aafe9",
+      "fr": "Kaniglou",
+      "es": "Kaniglou"
+    },
+    {
+      "k": "66f1f3398e",
+      "fr": "Fancrôme",
+      "es": "Fancrôme"
+    },
+    {
+      "k": "1b9909d930",
+      "fr": "Fantomalamère",
+      "es": "Fantomalamère"
+    },
+    {
+      "k": "e9a465dcad",
+      "fr": "Vigie Pirate",
+      "es": "Vigía pirata"
+    },
+    {
+      "k": "ce35ad218c",
+      "fr": "Fantômat",
+      "es": "Fantômat"
+    },
+    {
+      "k": "f77306b319",
+      "fr": "Fantimonier",
+      "es": "Fantimonier"
+    },
+    {
+      "k": "f9dae4099a",
+      "fr": "Harpirate",
+      "es": "Harpirate"
+    },
+    {
+      "k": "f475491a49",
+      "fr": "Pitraille",
+      "es": "Pitraille"
+    },
+    {
+      "k": "5248cc8fbc",
+      "fr": "Ben le Ripate",
+      "es": "Ben le Ripate"
+    },
+    {
+      "k": "f7b0c2d136",
+      "fr": "Fumrirolle",
+      "es": "Fumrirolle"
+    },
+    {
+      "k": "2b3bd4cadc",
+      "fr": "Solfataré",
+      "es": "Solfatara"
+    },
+    {
+      "k": "76b8413f9e",
+      "fr": "Atomystique",
+      "es": "Atomística"
+    },
+    {
+      "k": "db875846cf",
+      "fr": "Crapeur",
+      "es": "Crapeur"
+    },
+    {
+      "k": "cbd81c0d35",
+      "fr": "Mofette",
+      "es": "Mofette"
+    },
+    {
+      "k": "0897faf4a0",
+      "fr": "Obsidiantre",
+      "es": "Obsidiantre"
+    },
+    {
+      "k": "56d408b5d9",
+      "fr": "Soryo Givrefoux",
+      "es": "Soryo Givrefoux"
+    },
+    {
+      "k": "ca42f6a991",
+      "fr": "Kami Givrefoux",
+      "es": "Kami Givrefoux"
+    },
+    {
+      "k": "0d012e5f8b",
+      "fr": "Yokaï Givrefoux",
+      "es": "Yokaï Givrefoux"
+    },
+    {
+      "k": "4410f056b5",
+      "fr": "Maho Givrefoux",
+      "es": "Maho Givrefoux"
+    },
+    {
+      "k": "a5a333280b",
+      "fr": "Yomi Givrefoux",
+      "es": "Yomi Givrefoux"
+    },
+    {
+      "k": "61461782fb",
+      "fr": "Tengu Givrefoux",
+      "es": "Tengu Givrefoux"
+    },
+    {
+      "k": "314f6f067d",
+      "fr": "Fuji Givrefoux",
+      "es": "Fuji Givrefoux"
+    },
+    {
+      "k": "dd735ccad5",
+      "fr": "Mérulette",
+      "es": "Mérulette"
+    },
+    {
+      "k": "4fd1d5d867",
+      "fr": "Dramanite",
+      "es": "Dramanite"
+    },
+    {
+      "k": "4a9914a8e1",
+      "fr": "Fongeur",
+      "es": "Fongeur"
+    },
+    {
+      "k": "44bb51ef67",
+      "fr": "Fistulor",
+      "es": "Fistulor"
+    },
+    {
+      "k": "e6bcbd284c",
+      "fr": "Abrazif",
+      "es": "Abrazif"
+    },
+    {
+      "k": "f24fa90ff4",
+      "fr": "Motte",
+      "es": "Motte"
+    },
+    {
+      "k": "fb31905e2a",
+      "fr": "Korriandre",
+      "es": "Korriandre"
+    },
+    {
+      "k": "62900c0e9c",
+      "fr": "Blérauve",
+      "es": "Blérauve"
+    },
+    {
+      "k": "48ae7efb5b",
+      "fr": "Blérom",
+      "es": "Blérom"
+    },
+    {
+      "k": "ec7b6ed760",
+      "fr": "Blérice",
+      "es": "Blérice"
+    },
+    {
+      "k": "ba91d51a9c",
+      "fr": "Fleuro",
+      "es": "Fleuro"
+    },
+    {
+      "k": "2953ecb268",
+      "fr": "Croleur",
+      "es": "Croleur"
+    },
+    {
+      "k": "31153b57f7",
+      "fr": "Wolvero",
+      "es": "Wolvero"
+    },
+    {
+      "k": "043dd6b7e2",
+      "fr": "Kolosso",
+      "es": "Kolosso"
+    },
+    {
+      "k": "c3b4080212",
+      "fr": "Professeur Xa",
+      "es": "Profesor Xa"
+    },
+    {
+      "k": "c9edd22152",
+      "fr": "Bléro",
+      "es": "Bléro"
+    },
+    {
+      "k": "864ecd1a9a",
+      "fr": "Apériglours",
+      "es": "Apériglours"
+    },
+    {
+      "k": "fe7e100388",
+      "fr": "Boulglours",
+      "es": "Boulglours"
+    },
+    {
+      "k": "f549eef212",
+      "fr": "Glouragan",
+      "es": "Glouragan"
+    },
+    {
+      "k": "06fab0b36b",
+      "fr": "Glourmand",
+      "es": "Glourmand"
+    },
+    {
+      "k": "522e360db0",
+      "fr": "Gloursaya",
+      "es": "Gloursaya"
+    },
+    {
+      "k": "91946c8ec8",
+      "fr": "Méliglours",
+      "es": "Méliglours"
+    },
+    {
+      "k": "56b1e7fd10",
+      "fr": "Glourséleste",
+      "es": "Glourséleste"
+    },
+    {
+      "k": "f589fdfcf5",
+      "fr": "Foreur de Sakaï",
+      "es": "Perforador de Sakaï"
+    },
+    {
+      "k": "30dbd27386",
+      "fr": "Pilleur de Sakaï",
+      "es": "Saqueador de Sakaï"
+    },
+    {
+      "k": "eb784461f6",
+      "fr": "Pinceur de Sakaï",
+      "es": "Pinzador de Sakaï"
+    },
+    {
+      "k": "3239bb89d8",
+      "fr": "Perkü",
+      "es": "Perkü"
+    },
+    {
+      "k": "b310ddbdc0",
+      "fr": "Gobosteur",
+      "es": "Gobosteur"
+    },
+    {
+      "k": "df31c871ba",
+      "fr": "Gobuseur",
+      "es": "Gobuseur"
+    },
+    {
+      "k": "ef9562f900",
+      "fr": "Grolloum",
+      "es": "Grolloum"
+    },
+    {
+      "k": "b44d2f5182",
+      "fr": "Termystique",
+      "es": "Termística"
+    },
+    {
+      "k": "71f4139b36",
+      "fr": "Nessil",
+      "es": "Nessil"
+    },
+    {
+      "k": "784ce1a21c",
+      "fr": "Krakal",
+      "es": "Krakal"
+    },
+    {
+      "k": "8e5b3bddd0",
+      "fr": "Dodox",
+      "es": "Dodox"
+    },
+    {
+      "k": "caff715260",
+      "fr": "Drosérâle",
+      "es": "Drosérâle"
+    },
+    {
+      "k": "29f6023160",
+      "fr": "Nileza",
+      "es": "Nileza"
+    },
+    {
+      "k": "d71cb09fe5",
+      "fr": "Cuirboule",
+      "es": "Cuirboule"
+    },
+    {
+      "k": "ce5e1f7ff7",
+      "fr": "Harrogant",
+      "es": "Harrogant"
+    },
+    {
+      "k": "839c08fb2b",
+      "fr": "Grodruche",
+      "es": "Grodruche"
+    },
+    {
+      "k": "1653077177",
+      "fr": "Empaillé",
+      "es": "Empaillé"
+    },
+    {
+      "k": "ad15724152",
+      "fr": "Peunch",
+      "es": "Peunch"
+    },
+    {
+      "k": "fc1e4d0d6c",
+      "fr": "Klime",
+      "es": "Klime"
+    },
+    {
+      "k": "c6ae72fa9e",
+      "fr": "Cortinarius",
+      "es": "Cortinarius"
+    },
+    {
+      "k": "03ccaa4a3e",
+      "fr": "Kanimate",
+      "es": "Kanimate"
+    },
+    {
+      "k": "94d71f2eea",
+      "fr": "Mansordide",
+      "es": "Mansordide"
+    },
+    {
+      "k": "fbb0e53029",
+      "fr": "Brikoglours",
+      "es": "Brikoglours"
+    },
+    {
+      "k": "d97bf9f993",
+      "fr": "Mécanofoux",
+      "es": "Mécanofoux"
+    },
+    {
+      "k": "eda967c93c",
+      "fr": "Mérulor",
+      "es": "Mérulor"
+    },
+    {
+      "k": "6aebbf1e7d",
+      "fr": "Sylargh",
+      "es": "Sylargh"
+    },
+    {
+      "k": "422bf384ee",
+      "fr": "Stalak",
+      "es": "Stalak"
+    },
+    {
+      "k": "c5eb236ac0",
+      "fr": "Ventrublion",
+      "es": "Ventrublion"
+    },
+    {
+      "k": "960baf394c",
+      "fr": "Karkanik",
+      "es": "Karkanik"
+    },
+    {
+      "k": "608aa684ec",
+      "fr": "Verglasseur",
+      "es": "Verglasseur"
+    },
+    {
+      "k": "3adb43dedf",
+      "fr": "Frimar",
+      "es": "Frimar"
+    },
+    {
+      "k": "ccd95d7855",
+      "fr": "Missiz Frizz",
+      "es": "Missiz Frizz"
+    },
+    {
+      "k": "e10ae1babd",
+      "fr": "Granduk",
+      "es": "Granduk"
+    },
+    {
+      "k": "e5c55c7ba8",
+      "fr": "Strigide",
+      "es": "Strigide"
+    },
+    {
+      "k": "8c475a966b",
+      "fr": "Cycloïde",
+      "es": "Cicloide"
+    },
+    {
+      "k": "3a9ce1ebb6",
+      "fr": "Sinistrofu",
+      "es": "Sinistrofu"
+    },
+    {
+      "k": "b7237c45f8",
+      "fr": "Nocturlabe",
+      "es": "Nocturlabio"
+    },
+    {
+      "k": "062fe4b9ca",
+      "fr": "Comte Harebourg",
+      "es": "Conde Harebourg"
+    },
+    {
+      "k": "17616d015f",
+      "fr": "Hamrack",
+      "es": "Hamrack"
+    },
+    {
+      "k": "5df8dd08a0",
+      "fr": "Koalak",
+      "es": "Koalak"
+    },
+    {
+      "k": "83870a2ebe",
+      "fr": "Gobus",
+      "es": "Gobus"
+    },
+    {
+      "k": "5c47d4d770",
+      "fr": "Pougnette",
+      "es": "Pougnette"
+    },
+    {
+      "k": "6c913aafee",
+      "fr": "Rat Bougri délavé",
+      "es": "Rat Bougri desvaído"
+    },
+    {
+      "k": "55bff4ae9a",
+      "fr": "La Bête",
+      "es": "La Bestia"
+    },
+    {
+      "k": "d81fba36ae",
+      "fr": "Dolores Kimo",
+      "es": "Dolores Kimo"
+    },
+    {
+      "k": "c4747d90f8",
+      "fr": "Créature de gaz",
+      "es": "Criatura de gas"
+    },
+    {
+      "k": "5fb314b557",
+      "fr": "Lafairé Danlsak",
+      "es": "Lafairé Danlsak"
+    },
+    {
+      "k": "06efe0daa0",
+      "fr": "Esprit rebelle",
+      "es": "Espíritu rebelde"
+    },
+    {
+      "k": "a4ed96e48e",
+      "fr": "Gros Med",
+      "es": "Gros Med"
+    },
+    {
+      "k": "b124ed6180",
+      "fr": "Tsume-bozu",
+      "es": "Tsume-bozu"
+    },
+    {
+      "k": "c23977d271",
+      "fr": "La Créature",
+      "es": "La Criatura"
+    },
+    {
+      "k": "4da098fc0e",
+      "fr": "Messager Grippé",
+      "es": "Mensajero Gripado"
+    },
+    {
+      "k": "2b6e202347",
+      "fr": "Craqueleur de Glace",
+      "es": "Crujidor de Hielo"
+    },
+    {
+      "k": "3c2b15e4b4",
+      "fr": "Boufmouth dressé",
+      "es": "Boufmouth amaestrado"
+    },
+    {
+      "k": "fb3745156a",
+      "fr": "Kanimodo",
+      "es": "Kanimodo"
+    },
+    {
+      "k": "bd6af39dfb",
+      "fr": "Kordis",
+      "es": "Kordis"
+    },
+    {
+      "k": "a10efb2403",
+      "fr": "Biofiente",
+      "es": "Biofiente"
+    },
+    {
+      "k": "bce1dbab8f",
+      "fr": "Ravisseur Kanimate",
+      "es": "Raptor Kanimate"
+    },
+    {
+      "k": "64d85a5923",
+      "fr": "Frimaraudeur",
+      "es": "Frimaraudeur"
+    },
+    {
+      "k": "312ac0b19e",
+      "fr": "Stalak errant",
+      "es": "Stalak errante"
+    },
+    {
+      "k": "0267bb002d",
+      "fr": "Emma Sculai",
+      "es": "Emma Sculai"
+    },
+    {
+      "k": "5d3de869f5",
+      "fr": "Ectorche",
+      "es": "Ectorche"
+    },
+    {
+      "k": "964c63c85d",
+      "fr": "Esprigné",
+      "es": "Esprigné"
+    },
+    {
+      "k": "f8d9d82fbb",
+      "fr": "Feutôme",
+      "es": "Feutôme"
+    },
+    {
+      "k": "f2ce74c2f8",
+      "fr": "Crâme",
+      "es": "Crâme"
+    },
+    {
+      "k": "73bc138a17",
+      "fr": "Tabacille",
+      "es": "Tabacille"
+    },
+    {
+      "k": "d24262c5d8",
+      "fr": "Verminocule",
+      "es": "Verminocule"
+    },
+    {
+      "k": "a1628190e2",
+      "fr": "Bacterrib",
+      "es": "Bacterrib"
+    },
+    {
+      "k": "195200cec2",
+      "fr": "Virustine",
+      "es": "Virustine"
+    },
+    {
+      "k": "5923be12df",
+      "fr": "Pataugerme",
+      "es": "Pataugerme"
+    },
+    {
+      "k": "d5134b2679",
+      "fr": "Protozorreur",
+      "es": "Protozorreur"
+    },
+    {
+      "k": "e838d35ef8",
+      "fr": "Tanklume",
+      "es": "Tanklume"
+    },
+    {
+      "k": "61101c2a4d",
+      "fr": "Barbélier",
+      "es": "Barbélier"
+    },
+    {
+      "k": "96772dac4c",
+      "fr": "Gobelin Sapeur",
+      "es": "Goblin Zapador"
+    },
+    {
+      "k": "f99548d05a",
+      "fr": "Gobelin Ouilleur",
+      "es": "Goblin Pastor"
+    },
+    {
+      "k": "58cc3cd6c0",
+      "fr": "Gobelin Marôdeur",
+      "es": "Goblin Merodeador"
+    },
+    {
+      "k": "ad20cdb5fd",
+      "fr": "Gobelin Piocheur",
+      "es": "Goblin Picador"
+    },
+    {
+      "k": "113414ac12",
+      "fr": "Aventurière démasquée",
+      "es": "Aventurera desenmascarada"
+    },
+    {
+      "k": "633128d4a2",
+      "fr": "Aventurier pris sur le fait",
+      "es": "Aventurero pillado in fraganti"
+    },
+    {
+      "k": "5f06be6cbd",
+      "fr": "Aventurier repéré",
+      "es": "Aventurero avistado"
+    },
+    {
+      "k": "dfc298b117",
+      "fr": "Glutin Égaré",
+      "es": "Glutin Extraviado"
+    },
+    {
+      "k": "ca3c6ed48f",
+      "fr": "Nimbos Guilleret",
+      "es": "Nimbos Alegre"
+    },
+    {
+      "k": "1ec2ef2a78",
+      "fr": "Nimbos Somnolent",
+      "es": "Nimbos Somnoliento"
+    },
+    {
+      "k": "d23a96c99d",
+      "fr": "Nimbos Ronchon",
+      "es": "Nimbos Gruñón"
+    },
+    {
+      "k": "b4f45898b8",
+      "fr": "Nimbos Enrubé",
+      "es": "Nimbos Resfriado"
+    },
+    {
+      "k": "556a592ac3",
+      "fr": "Nimbos Réservé",
+      "es": "Nimbos Reservado"
+    },
+    {
+      "k": "166c3121d1",
+      "fr": "Nimbos Ninstruit",
+      "es": "Nimbos Ninstruido"
+    },
+    {
+      "k": "0763a8f37c",
+      "fr": "Mineur du Jour sans fin",
+      "es": "Minero del Día sin fin"
+    },
+    {
+      "k": "67014f76a5",
+      "fr": "Sac Animé du Mineur",
+      "es": "Mochila animada del Minero"
+    },
+    {
+      "k": "9373b43c8f",
+      "fr": "Blérauve de Xa",
+      "es": "Blérauve de Xa"
+    },
+    {
+      "k": "a283867cb4",
+      "fr": "Blérom de Xa",
+      "es": "Blérom de Xa"
+    },
+    {
+      "k": "3815b8e53a",
+      "fr": "Croleur de Xa",
+      "es": "Croleur de Xa"
+    },
+    {
+      "k": "58a06ff78c",
+      "fr": "Fleuro de Xa",
+      "es": "Fleuro de Xa"
+    },
+    {
+      "k": "4ab4525b34",
+      "fr": "Monsieur Glace",
+      "es": "Monsieur Glace"
+    },
+    {
+      "k": "e5d0834ad4",
+      "fr": "Griffe de verre",
+      "es": "Garra de cristal"
+    },
+    {
+      "k": "22c387a745",
+      "fr": "Dundivad",
+      "es": "Dundivad"
+    },
+    {
+      "k": "524fafe91d",
+      "fr": "Dazak Martegel",
+      "es": "Dazak Martegel"
+    },
+    {
+      "k": "1a7d306b57",
+      "fr": "Chasseuse de reliques",
+      "es": "Cazarreliquias"
+    },
+    {
+      "k": "e6e5c05543",
+      "fr": "Agent de Srambad",
+      "es": "Agente de Srambad"
+    },
+    {
+      "k": "09b86fd65c",
+      "fr": "Serviteur de Sram",
+      "es": "Sirviente de Sram"
+    },
+    {
+      "k": "91b1d3a6dc",
+      "fr": "Ratse",
+      "es": "Ratse"
+    },
+    {
+      "k": "98fe310160",
+      "fr": "Grenne",
+      "es": "Grenne"
+    },
+    {
+      "k": "a348126db0",
+      "fr": "Yoner",
+      "es": "Yoner"
+    },
+    {
+      "k": "401db5f6bf",
+      "fr": "Edolor",
+      "es": "Edolor"
+    },
+    {
+      "k": "3a700752c0",
+      "fr": "Verglasseur violent",
+      "es": "Ventrublion violento"
+    },
+    {
+      "k": "1388adc8ec",
+      "fr": "Ventrublion cruel",
+      "es": "Ventrublion cruel"
+    },
+    {
+      "k": "efcb45981d",
+      "fr": "Stalak belliqueux",
+      "es": "Stalak belicoso"
+    },
+    {
+      "k": "e778118401",
+      "fr": "Karkanik impitoyable",
+      "es": "Karkanik despiadado"
+    },
+    {
+      "k": "1452bc34ce",
+      "fr": "Frimar agressif",
+      "es": "Frimar agresivo"
+    },
+    {
+      "k": "79024e2440",
+      "fr": "Guerrier Martegel",
+      "es": "Guerrero Martegel"
+    },
+    {
+      "k": "1f9c2d0e4f",
+      "fr": "Combattant Martegel",
+      "es": "Combatiente Martegel"
+    },
+    {
+      "k": "f61f4f2351",
+      "fr": "Ninsoumis au discours percutant",
+      "es": "Ninsumiso de discurso contundente"
+    },
+    {
+      "k": "2f8cb7421d",
+      "fr": "Ninsoumis au discours tranchant",
+      "es": "Ninsumiso de discurso cortante"
+    },
+    {
+      "k": "8e88590c32",
+      "fr": "Junlak Mechanlon",
+      "es": "Junlak Mechanlon"
+    },
+    {
+      "k": "f28ed24c16",
+      "fr": "Attendrisseur de viande",
+      "es": "Ablandador de carne"
+    },
+    {
+      "k": "0beafcb53c",
+      "fr": "Trancheur de poisskaille",
+      "es": "Trinchador de poisskaille"
+    },
+    {
+      "k": "c38bb38798",
+      "fr": "Pougnette enragée",
+      "es": "Pougnette enfurecida"
+    },
+    {
+      "k": "53cfb3c904",
+      "fr": "Ondine démoniaque",
+      "es": "Ondina demoníaca"
+    }
   ]
 }

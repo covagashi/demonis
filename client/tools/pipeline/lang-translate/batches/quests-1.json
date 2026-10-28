@@ -1,401 +1,1973 @@
 {
   "id": "quests-1",
   "glossary": [
-    {"es":"Bonta","fr":"Bonta"},
-    {"es":"Brakmar","fr":"Brâkmar"},
-    {"es":"Feca","fr":"Féca"},
-    {"es":"Xelor","fr":"Xélor"}
+    {
+      "es": "Bonta",
+      "fr": "Bonta"
+    },
+    {
+      "es": "Brakmar",
+      "fr": "Brâkmar"
+    },
+    {
+      "es": "Feca",
+      "fr": "Féca"
+    },
+    {
+      "es": "Xelor",
+      "fr": "Xélor"
+    }
   ],
   "items": [
-    {"k":"64a98e78cd","fr":"La marche de l'impératrice","es":null},
-    {"k":"cd53ac74b1","fr":"Gène et tique","es":null},
-    {"k":"c1c6d856db","fr":"Un gros cube, un p'ti cube","es":null},
-    {"k":"f21ef15c14","fr":"En semant se ment","es":null},
-    {"k":"e50976b6f1","fr":"Pomdeupin vaut mieux que trois tu l'auras","es":null},
-    {"k":"a3aebd1abf","fr":"Massacre au hakapik","es":null},
-    {"k":"53205c35cc","fr":"Mettre son grain de sel","es":null},
-    {"k":"7b2b13d43c","fr":"Mauvaise graine","es":null},
-    {"k":"02fba005b7","fr":"Champ Pomy","es":null},
-    {"k":"a1e73d2dbd","fr":"Gant graine","es":null},
-    {"k":"4d3d873d7f","fr":"Cent vingt trois fleurs, point comme les autres","es":null},
-    {"k":"059dff5533","fr":"Botanique-nique-nique","es":null},
-    {"k":"b6ad62597d","fr":"A fleur de peau","es":null},
-    {"k":"0312f6f771","fr":"Mes lys fleurs","es":null},
-    {"k":"282152ca5f","fr":"Rose à lys, Rose à lys, oh !","es":null},
-    {"k":"792c1d3b42","fr":"Fleuries mais rougissent","es":null},
-    {"k":"142e3e2cc0","fr":"Heureux qui, comme les lys","es":null},
-    {"k":"ae4cfdd015","fr":"Pêche en eaux gelées","es":null},
-    {"k":"4c430a7bd7","fr":"La pêche à Mel","es":null},
-    {"k":"01ee641a6e","fr":"Il est frais mon pichon","es":null},
-    {"k":"0c57dd03ff","fr":"Vacances sur glace","es":null},
-    {"k":"5ece5888e5","fr":"Hôtel de glace","es":null},
-    {"k":"496bb691e1","fr":"La fonte des glaces","es":null},
-    {"k":"56f9473335","fr":"L'ombre et la glace","es":null},
-    {"k":"64ecdcc859","fr":"Adoption éphémère","es":null},
-    {"k":"a85dccbaab","fr":"Bricole Girl","es":null},
-    {"k":"591f7d1f2a","fr":"Promenons-nous dans les bois","es":null},
-    {"k":"5576889d29","fr":"Les chasseurs","es":null},
-    {"k":"e1f1b3b11a","fr":"Il préfère la mort en mer","es":null},
-    {"k":"682fdf0d1f","fr":"Chauffage à moindre frais","es":null},
-    {"k":"704a9ee09e","fr":"À la recherche de Dan Lavy","es":null},
-    {"k":"ec35094115","fr":"À qui profite le boufmouth","es":null},
-    {"k":"1ba291405f","fr":"Souvenir, souvenir","es":null},
-    {"k":"c9c11b6d6d","fr":"Bricoleur de génie","es":null},
-    {"k":"44b977bd29","fr":"Bijoux de famille","es":null},
-    {"k":"75a4190d31","fr":"Obscurantisme","es":null},
-    {"k":"fef8637c08","fr":"La terre banquise","es":null},
-    {"k":"5a079a4583","fr":"La maire de glace","es":null},
-    {"k":"69b87bdc4f","fr":"Les monologues du vaccin","es":null},
-    {"k":"040fc8a284","fr":"Faire le tas de pins","es":null},
-    {"k":"09eb88ee13","fr":"Scierie Bambelle","es":null},
-    {"k":"952b651346","fr":"Semer ses graines","es":null},
-    {"k":"06f77189e4","fr":"Antiroyaliste","es":null},
-    {"k":"004ac6bfa2","fr":"Les joyeux de la couronne","es":null},
-    {"k":"c34906ce8f","fr":"Fais dodo, t'auras du gâteau","es":null},
-    {"k":"9e5d2c7713","fr":"Lavomatique","es":null},
-    {"k":"822f9c0c3d","fr":"Mel odieuse","es":null},
-    {"k":"5c8c42d294","fr":"Mel au drame","es":null},
-    {"k":"cc460a27cc","fr":"Épis d'Emi","es":null},
-    {"k":"22a361b3a7","fr":"Groméo et Ginette","es":null},
-    {"k":"440dcec10e","fr":"Une blague vaseuse ?","es":null},
-    {"k":"a02354ec69","fr":"Blessure de chasse","es":null},
-    {"k":"3bc7b4c1db","fr":"Chasse dangereuse","es":null},
-    {"k":"afb45622f2","fr":"Rentrer brocouille","es":null},
-    {"k":"6e9100150c","fr":"Un chasseur qui a du coffre","es":null},
-    {"k":"fc6a4b9efc","fr":"Un volcan s'éteint","es":null},
-    {"k":"2abb8147b8","fr":"L'abominable YeCh'Ti","es":null},
-    {"k":"35a91af36a","fr":"Bonmonstres de neige","es":null},
-    {"k":"4bf9a19dc1","fr":"Manque de re-peau","es":null},
-    {"k":"113094d595","fr":"Le convoi, le sage aussi","es":null},
-    {"k":"045dae7598","fr":"Mer il et foux !","es":null},
-    {"k":"eb796093b5","fr":"C'est frais, mais c'est pas grave","es":null},
-    {"k":"2b51cf7fd3","fr":"Sans ma barbe, quelle barbe","es":null},
-    {"k":"b972178c95","fr":"Là-haut sur la montagne","es":null},
-    {"k":"ef8abab881","fr":"Le pic qui glace","es":null},
-    {"k":"0903bbdd1b","fr":"Il faut mettre un terme aux maîtres","es":null},
-    {"k":"dee6d648d8","fr":"Un comte de faits divers","es":null},
-    {"k":"55fa10d55f","fr":"Complètement givré","es":null},
-    {"k":"8b3246472c","fr":"L'appel de la forêt","es":null},
-    {"k":"26616b427f","fr":"Crocs en jambe","es":null},
-    {"k":"297b0b9aa7","fr":"Ourse molle","es":null},
-    {"k":"d9eea2d124","fr":"Le cinquième élément","es":null},
-    {"k":"81af0288b3","fr":"Pousse mousse","es":null},
-    {"k":"32ebadf893","fr":"Blouson noir","es":null},
-    {"k":"0cc3474f10","fr":"Boîte de conserve","es":null},
-    {"k":"8ef753f7ea","fr":"Trop sinistre","es":null},
-    {"k":"11397a8211","fr":"Porte, Royalmouth, trésor","es":null},
-    {"k":"0db93a5cbd","fr":"Porte, Mansot Royal, trésor","es":null},
-    {"k":"9127698cf2","fr":"Porte, Ben le Ripate, trésor","es":null},
-    {"k":"d8adc3ea73","fr":"Porte, Obsidiantre, trésor","es":null},
-    {"k":"1330a4afab","fr":"Porte, Tengu Givrefoux, trésor","es":null},
-    {"k":"834b2013de","fr":"Porte, Korriandre, trésor","es":null},
-    {"k":"8cd4283893","fr":"Porte, Kolosso, trésor","es":null},
-    {"k":"c794083822","fr":"Porte, Glourséleste, trésor","es":null},
-    {"k":"00ecbc9111","fr":"Porte, Nileza, trésor","es":null},
-    {"k":"cb67367556","fr":"Porte, Sylargh, trésor","es":null},
-    {"k":"8e6ccbb614","fr":"Porte, Klime, trésor","es":null},
-    {"k":"4d5278f2b7","fr":"Porte, Missiz Frizz, trésor","es":null},
-    {"k":"1e936fb0e8","fr":"Porte, Comte Harebourg, trésor","es":null},
-    {"k":"b6b4ed2b68","fr":"Les graines de la discorde","es":null},
-    {"k":"eadb8e992b","fr":"Le champ des héros","es":null},
-    {"k":"f71d6c9d95","fr":"Champ borde le château","es":null},
-    {"k":"b6a4e02a08","fr":"Le nom de la mycose","es":null},
-    {"k":"c650109f51","fr":"Crocs n'en bourrent","es":null},
-    {"k":"89d73514b4","fr":"Ville fleurie","es":null},
-    {"k":"32099c5628","fr":"Le calendrier des récoltes","es":null},
-    {"k":"fd196a90f2","fr":"Une famille en or","es":null},
-    {"k":"dfe3981758","fr":"Du plomb dans la cervelle","es":null},
-    {"k":"e93372f7cb","fr":"C'est bon pour le moral","es":null},
-    {"k":"2d41f3d590","fr":"Caisse qui dit ?","es":null},
-    {"k":"a56b152413","fr":"Marche ou tombe","es":null},
-    {"k":"5f89f03399","fr":"Aux armes, citoyens !","es":null},
-    {"k":"23c372fb32","fr":"L'ultime rempart","es":null},
-    {"k":"56fe4ae857","fr":"Couic ! Quand tu nous tiens","es":null},
-    {"k":"888b7a799f","fr":"Scie sans soixante si","es":null},
-    {"k":"cfea2ce337","fr":"Monsieur n'est pas une tapette","es":null},
-    {"k":"fffa3ef0d1","fr":"Tourner ma neige","es":null},
-    {"k":"5751f029ea","fr":"Gastronomie en culotte courte","es":null},
-    {"k":"0f10aacfba","fr":"Tir au but","es":null},
-    {"k":"dbeb6c1a26","fr":"Mener à la baguette","es":null},
-    {"k":"18e0f357f0","fr":"Le jeu du Slibou","es":null},
-    {"k":"d419ac937b","fr":"Dessine-moi un bouton","es":null},
-    {"k":"05e593626e","fr":"J'aurais voulu être un artisan","es":null},
-    {"k":"e621d8f2df","fr":"Bienvenue à Frigost","es":null},
-    {"k":"99784dbdff","fr":"L'essentiel est dans Lac Gelé","es":null},
-    {"k":"7edc497f95","fr":"Frigost, une île pas comme les autres","es":null},
-    {"k":"6902dba32b","fr":"Art nacre","es":null},
-    {"k":"51f0c1b79d","fr":"Passer du Cocalane","es":null},
-    {"k":"37da82dd82","fr":"Le jour de la serviette","es":null},
-    {"k":"b0754429f5","fr":"Un string de caractère","es":null},
-    {"k":"3e151efe1c","fr":"Voila où ça nous mène","es":null},
-    {"k":"284c8e1530","fr":"Y'a pas écrit la poste","es":null},
-    {"k":"58b572b94c","fr":"L'arène et le roi","es":null},
-    {"k":"284e8c2148","fr":"Monarchie absolue","es":null},
-    {"k":"d7272f0fe8","fr":"Monarchie parlementaire","es":null},
-    {"k":"b333db02af","fr":"Piwates des sept mers et demies","es":null},
-    {"k":"a6f9accbc0","fr":"Pour qui sonne le glagla","es":null},
-    {"k":"becc1ad2ab","fr":"Guerriers foux","es":null},
-    {"k":"c61c613ad3","fr":"Donjon sans dragon","es":null},
-    {"k":"9214958b71","fr":"C'est Rébro","es":null},
-    {"k":"cece0b085f","fr":"Glourson et lumière","es":null},
-    {"k":"cdd3d35323","fr":"Collecte sanglante","es":null},
-    {"k":"2a7d4e5300","fr":"La transe du crystal","es":null},
-    {"k":"05ae0c2d33","fr":"Glourmandise","es":null},
-    {"k":"11d9806483","fr":"Qu'est-ce qu'on a fait des tuyaux ?","es":null},
-    {"k":"e934744770","fr":"Lâcher les gaz","es":null},
-    {"k":"459bcc860c","fr":"Fight club","es":null},
-    {"k":"6750ec2cac","fr":"Premier postage","es":null},
-    {"k":"4daa672a3d","fr":"Deuxième postage","es":null},
-    {"k":"08854ce5c9","fr":"Troisième postage","es":null},
-    {"k":"ffed677e89","fr":"Quatrième postage","es":null},
-    {"k":"087c97ac25","fr":"Cinquième postage","es":null},
-    {"k":"b3bb73ee5d","fr":"Sixième postage","es":null},
-    {"k":"b9812198fa","fr":"Septième postage","es":null},
-    {"k":"9f95fa3046","fr":"Huitième postage","es":null},
-    {"k":"3ca3d62411","fr":"Neuvième postage","es":null},
-    {"k":"bed1a2f928","fr":"Dixième postage","es":null},
-    {"k":"03abed34fa","fr":"Onzième postage","es":null},
-    {"k":"17534d2fa4","fr":"Douzième postage","es":null},
-    {"k":"9485fe31e6","fr":"Treizième postage","es":null},
-    {"k":"1863a5cb0e","fr":"Quatorzième postage","es":null},
-    {"k":"6a0aeb31a8","fr":"Le mal a dit","es":null},
-    {"k":"3a9401d053","fr":"Pas de vaccin pour les vilains","es":null},
-    {"k":"be22693998","fr":"Convoi humanitaire","es":null},
-    {"k":"2ec15496a5","fr":"Sang dessus-dessous","es":null},
-    {"k":"bff0c3fa0f","fr":"Un remède à tous les maux","es":null},
-    {"k":"6bc1cd917b","fr":"Le tour de guet","es":null},
-    {"k":"b467399f68","fr":"Guerre froide","es":null},
-    {"k":"284bc3cf7a","fr":"Les desseins de Sylargh","es":null},
-    {"k":"a63d6bc390","fr":"Vous avez demandé la peau lisse ?","es":null},
-    {"k":"c10492331f","fr":"La dernière carte","es":null},
-    {"k":"e55810116b","fr":"Lumière sur l'ombre","es":null},
-    {"k":"c1ddffaaee","fr":"Chaud du S.L.I.P.","es":null},
-    {"k":"802ed0d753","fr":"Dépôt de ravitaillement","es":null},
-    {"k":"2bedc9ce15","fr":"Un ami qui ne vous veut pas que du bien","es":null},
-    {"k":"03da8186b8","fr":"Maya la belle","es":null},
-    {"k":"88b2d05425","fr":"Star ski et Dutch","es":null},
-    {"k":"91cadf4317","fr":"Le gang des postiches","es":null},
-    {"k":"f58f669a28","fr":"Monstre aux plantes","es":null},
-    {"k":"a4bc88cf9b","fr":"Et l'emmental ?","es":null},
-    {"k":"4e1d1b440d","fr":"Rappel à la vie","es":null},
-    {"k":"85ce919930","fr":"Moteur à explosion","es":null},
-    {"k":"058f37c384","fr":"La fifille à son papa","es":null},
-    {"k":"eba54dc042","fr":"Mutinerie chez les Armutins","es":null},
-    {"k":"0d64a6d2b2","fr":"Au-delà du mur","es":null},
-    {"k":"7811e9bbfa","fr":"Crise d'ex-Emma","es":null},
-    {"k":"b98c92bfb6","fr":"Les derniers rescapés","es":null},
-    {"k":"a2860aa6a4","fr":"La garde meurt mais ne se rend pas","es":null},
-    {"k":"29e0fa2238","fr":"Grand corps malade","es":null},
-    {"k":"739bb38553","fr":"Ponctions létales","es":null},
-    {"k":"079bb4efae","fr":"Qui dit baume","es":null},
-    {"k":"06ac29f3bf","fr":"Frappez, ami, et entrez","es":null},
-    {"k":"cae968f376","fr":"Lâches de glace","es":null},
-    {"k":"13333369d7","fr":"Planche-Neige et les Sept Nimb'","es":null},
-    {"k":"7cf517fb07","fr":"La dernière barbe avant la fin du monde","es":null},
-    {"k":"e1364b70f0","fr":"Nincassable","es":null},
-    {"k":"17e4680cc5","fr":"Les ennemis de mes ennemis sont mes ennemis","es":null},
-    {"k":"85ee69a84e","fr":"Les Ninsoumis","es":null},
-    {"k":"837f528412","fr":"La bible des rancunes","es":null},
-    {"k":"0b3e39e4e5","fr":"De Brikke et de Brokke","es":null},
-    {"k":"6a69f7a5a0","fr":"Inferno","es":null},
-    {"k":"d0f93dd9b2","fr":"Tous pour un","es":null},
-    {"k":"962bdca1dc","fr":"Voleur en tout genre","es":null},
-    {"k":"9bcd21f02b","fr":"Le travail c'est la santé","es":null},
-    {"k":"5533e38b32","fr":"Vous avez décidé de rendre visite aux maîtres-artisans du château de Harebourg pour leur botter les fesses. Vous ignorez comment vous est venue cette idée, sûrement que cette petite voix dans votre tête qui vous pousse à massacrer tout ce qui se trouve sur votre passage n'y est pas étrangère.","es":null},
-    {"k":"72d9b22b76","fr":"Vous êtes pris d'une soudaine envie de frapper sur le Comte Harebourg juste pour vous calmer les nerfs. À moins que vous ne souhaitiez lui faire payer le temps passé à massacrer des monstres pour atteindre le haut de sa tour.","es":null},
-    {"k":"3da1a1a8bf","fr":"Vous devez vaincre le Korriandre chez lui et sortir vivant de son antre.","es":null},
-    {"k":"d5dfabd465","fr":"Vous devez vaincre le Kolosso chez lui et sortir vivant de ses cavernes.","es":null},
-    {"k":"0909e32792","fr":"Vous devez vaincre le Glourséleste chez lui et sortir vivant de son antichambre.","es":null},
-    {"k":"cdfc334238","fr":"Vous devez vaincre Nileza et sortir vivant de son laboratoire.","es":null},
-    {"k":"2bc962f7a9","fr":"Vous devez vaincre Sylargh et sortir vivant de son transporteur.","es":null},
-    {"k":"2408530093","fr":"Vous devez vaincre Klime et sortir vivant de ses salons privés.","es":null},
-    {"k":"c27ea9b690","fr":"Vous devez vaincre Missiz Frizz et sortir vivant de sa forgefroide.","es":null},
-    {"k":"8a16738c01","fr":"Vous devez vaincre le Comte Harebourg  et sortir vivant de son donjon.","es":null},
-    {"k":"897ad16b52","fr":"Afin de créer des espèces de céréales plus résistantes au froid, Cassiopée Hisane vous a demandé de lui apporter plusieurs types de graines.","es":null},
-    {"k":"b6158eaa20","fr":"Graines des champs","es":null},
-    {"k":"2607e14d01","fr":"Cassioppée Hisane souhaite diversifier la production issue de la culture de céréales et a besoin de nouvelles variétés de graines, que l'on trouve dans la forêt des pins perdus.","es":null},
-    {"k":"7ef4576f75","fr":"Pin ou baguette ?","es":null},
-    {"k":"a2d47d5a9e","fr":"Les mansots semblent plus résistants grâce à une alimentation riche en fer. Cassiopée Hisane vous a demandé d'en massacrer plein pour récupérer leur réserve de graines.","es":null},
-    {"k":"852941ac51","fr":"Une santé de fer","es":null},
-    {"k":"f565430721","fr":"Le manque de sel a entraîné de nombreux cas d'astrubisme chez les Frigostiens. Afin d'endiguer ce fléau, Cassiopée Hisane veut essayer de cultiver des grains de sel dans une serre adaptée.","es":null},
-    {"k":"c6af4a8375","fr":"Le sel de la terre","es":null},
-    {"k":"71646b683b","fr":"Cassiopée Hisane veut croiser les frostizs avec les graines hades et hayes pour résister naturellement contre les parasites et les mauvaises herbes.","es":null},
-    {"k":"133931f635","fr":"Altercations céréalières","es":null},
-    {"k":"0bd9e6a5b4","fr":"Cassiopée Hisane veut des graines de basalte pour renforcer la résistance aux changements brusques de température des frostizs, et des graines houilles pour les croiser avec des grains de sel.","es":null},
-    {"k":"e61f661fa8","fr":"Renforcement génétique","es":null},
-    {"k":"a2d82ed277","fr":"Circé Réal veut expérimenter de nouveaux croisements de céréales et requiert votre aide.","es":null},
-    {"k":"cdfdce99b7","fr":"Céréales de nouvelle génération","es":null},
-    {"k":"a044c9369b","fr":"Circé Réal a obtenu du maire que vous puissiez accéder à la forêt pétrifiée pour y récupérer des graines magiques.","es":null},
-    {"k":"b1f812bc1d","fr":"L'agriculture, c'est magique","es":null},
-    {"k":"f51da612b2","fr":"Insatisfaite des résultats précédents, Circé Réal a besoin de nouvelles graines provenant des crocs de verre.","es":null},
-    {"k":"4c28d6daeb","fr":"Les héros ramassent les orties","es":null},
-    {"k":"ad6d743184","fr":"Circé Réal souhaite développer davantage l'agriculture en se basant sur les céréales des gloursons du mont Torrideau.","es":null},
-    {"k":"07c1eaae54","fr":"Miel en colique","es":null},
-    {"k":"3e4c08be84","fr":"Bisale Vinlenta a besoin de fleurs en grande quantité pour son projet alternatif à l'agriculture.","es":null},
-    {"k":"8e23c15ec4","fr":"Champs boulet","es":null},
-    {"k":"1b1f85b8eb","fr":"Bisale Vinlenta est à la recherche de plantes pré-glaciation pour faire des croisements.","es":null},
-    {"k":"e88ff2a397","fr":"S'en aller, tout simplement","es":null},
-    {"k":"2c75324901","fr":"Pour améliorer le goût des plantes, Bisale Vinlenta veut utiliser de la rhubarbe à papa, que seuls les mansots détiennent.","es":null},
-    {"k":"a453c12ea1","fr":"La famille des rhubarbes à papa","es":null},
-    {"k":"8f53b05b1a","fr":"Pour donner un coup de main au médecin de Frigost, Bisale Vinlenta a besoin de 40  Saules en si.","es":null},
-    {"k":"62f8dc9141","fr":"Marée basse","es":null},
-    {"k":"da343c00b1","fr":"Bisale Vinlenta a besoin de nouvelles plantes qui poussent uniquement dans les larmes d'Ouronigride.","es":null},
-    {"k":"401939dce2","fr":"Rose à lys, Rose à lys, ah !","es":null},
-    {"k":"4e501b2a2e","fr":"Pour anticiper une éventuelle période chaude, Bisale Vinlenta veut croiser les espèces de plantes actuelles avec celles de l'hypogée de l'Obsidiantre.","es":null},
-    {"k":"1ffe519f2a","fr":"Voyage au centre du tunnel","es":null},
-    {"k":"53256013c2","fr":"Eric Azaraille compte sur vous pour récupérer des lys dans la crevasse Perge.","es":null},
-    {"k":"69ee689cfa","fr":"Faire un bon voyage","es":null},
-    {"k":"4f45ad5839","fr":"Eric Azaraille souhaite mettre à profit votre voyage dans la forêt pétrifiée.","es":null},
-    {"k":"7f43511d55","fr":"Evolution végétale","es":null},
-    {"k":"fc41625c7f","fr":"Eric Azaraille vous a demandé des plantes provenant des crocs de verre.","es":null},
-    {"k":"cf4a15cac5","fr":"Le soleil des crocs pique","es":null},
-    {"k":"6b386722ff","fr":"Eric Azaraille convoite les fleurs du mont Torrideau qu'il utilisait couramment avant la glaciation.","es":null},
-    {"k":"b73eebb244","fr":"Comme une fleur","es":null},
-    {"k":"d2781c8f00","fr":"Fidèle à son habitude, Annette Daimpeau est partie dormir au lieu de ravitailler Frigostine. La boulangère vous a donc demandé de remplacer son employée.","es":null},
-    {"k":"f41c8b1ed0","fr":"Collecte de céréales","es":null},
-    {"k":"d9419a7cdd","fr":"Ne pouvant laisser son atelier sans surveillance, Eric Azaraille vous a demandé de lui servir de fournisseur.","es":null},
-    {"k":"d9d3df60e7","fr":"Collecte de fleurs","es":null},
-    {"k":"d4e9f84df6","fr":"Avec l'arrivée massive d'aventuriers, les réserves de poisskailles diminuent à vue d'oeil. C'est pourquoi Clarisse Tosha vous a demandé de la ravitailler.","es":null},
-    {"k":"a4163196b7","fr":"Collecte de poissons","es":null},
-    {"k":"ed663bbc13","fr":"L'exploitation des mines a pratiquement cessé depuis plusieurs décennies, et les réserves d'obsidienne servant à la fonte d'alliage sont à sec. Laurent Gebleuh vous a donc proposé de l'aider à renflouer ses stocks.","es":null},
-    {"k":"195a484de4","fr":"Collecte de minerai","es":null},
-    {"k":"fb8c981a1f","fr":"Avec l'arrivée massive d'aventuriers, les stocks de viandes diminuent à vue d'oeil. C'est pourquoi Al Shab vous a demandé de le ravitailler.","es":null},
-    {"k":"8b2f3edbce","fr":"Collecte de viandes","es":null},
-    {"k":"0852de02e8","fr":"Le Chef Rhonté a besoin d'une quantité astronomique de bois pour servir de combustible au système de dégel du port. Il vous a demandé un petit coup de main.","es":null},
-    {"k":"eec9d11286","fr":"Collecte de bois","es":null},
-    {"k":"eb860836df","fr":"Vous devez accomplir l'une des quêtes confiées aux maîtres récolteurs.","es":null},
-    {"k":"658821c617","fr":"Le temps des récoltes","es":null},
-    {"k":"0ea5dbf57d","fr":"Isidor Fèvre a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"00cf34fb2e","fr":"Al Shab a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"ca48f79c42","fr":"Frigostine a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"0996e2a88e","fr":"Francky a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"724706b746","fr":"Dutch a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"a3590fbdad","fr":"Brokkeitri a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"49b47723a3","fr":"Laurent Part a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"0adbe4188d","fr":"Clarisse Tosha a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"a70b1d4735","fr":"Annette Daimpeau a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"018c67fcd2","fr":"Carla Garfield a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.","es":null},
-    {"k":"faf717307b","fr":"Vous devez accomplir l'une des quêtes confiées aux maîtres artisans.","es":null},
-    {"k":"e9ab5b534b","fr":"Aller dans la cave de Grand-père et exterminer la menace.","es":null},
-    {"k":"2a7b71d5b4","fr":"La cave infestée","es":null},
-    {"k":"267377a977","fr":"Reparler à Grand-père et lui montrer les restes de rat bougri.","es":null},
-    {"k":"d9c222833d","fr":"Récompense méritée","es":null},
-    {"k":"e63445f8f3","fr":"Vous devez apporter à Albert Paisse des échantillons de sang de boufmouth malade.","es":null},
-    {"k":"224b9e7be8","fr":"Rube Eole","es":null},
-    {"k":"d01cdf9e61","fr":"Albert Paisse a besoin d'eau de mer isotonique. Seul le Capitaine Gneux sait comment s'en procurer.","es":null},
-    {"k":"f3705edd8a","fr":"Susceptibilité à fleur de peau","es":null},
-    {"k":"85d149499a","fr":"Vous devez réussir à prélever un échantillon de sang sur le cobaye d'Albert Paisse.","es":null},
-    {"k":"546bbb5485","fr":"Affronter La Bête","es":null},
-    {"k":"118ae0c697","fr":"Albert paisse craint une épidémie de rube et vous demande de vacciner les malades.","es":null},
-    {"k":"63afc1ce3f","fr":"Alerte à Frigost","es":null},
-    {"k":"8c21a885ea","fr":"Damar, le chef des pêcheurs du lac gelé, a besoin de matériaux pour réparer le matériel de pêche.","es":null},
-    {"k":"aef949f0f5","fr":"La faune et la fore","es":null},
-    {"k":"6e89195aa1","fr":"Damar a besoin de l'aide de Valy Domidat, la bricoleuse de Frigost.","es":null},
-    {"k":"583e2e6653","fr":"Faux témoignage","es":null},
-    {"k":"8e88c0d85d","fr":"Les mansots menacent les pêcheurs. Lance cette vague auprès de Mel, remporte le combat puis fais-lui ton rapport. Adaptation Demonis : après une défaite, tu peux te soigner et demander une nouvelle tentative. Un combat ordinaire ne remplace pas cette mission.","es":null},
-    {"k":"55499c12bb","fr":"Éclaireurs mansots","es":null},
-    {"k":"d141c019ba","fr":"Guerriers mansots","es":null},
-    {"k":"96699ffd7d","fr":"Vétérans mansots","es":null},
-    {"k":"e548bb11ba","fr":"Damar veut profiter de la démoralisation des mansots pour rouvrir les lignes de ravitaillement en pichons.","es":null},
-    {"k":"a5395a7198","fr":"Distribution de pichon","es":null},
-    {"k":"4817a71996","fr":"Adaptation Demonis : aide Albert Paisse à créer le vaccin, termine la tournée de vaccination, les Bonmonstres de neige et Mer il et foux ! Fais ensuite consigner tes quatre missions puis ton rapport à Maire Cantile.","es":null},
-    {"k":"02d6e6e340","fr":"Une bourgade chaleureuse","es":null},
-    {"k":"bc4fd99b72","fr":"Adaptation Demonis : termine toute l’aide aux pêcheurs, de Pêche en eaux gelées jusqu’au convoi Il est frais mon pichon, puis reviens auprès de Maire Cantile.","es":null},
-    {"k":"ac31693c4d","fr":"On se gèle","es":null},
-    {"k":"3e12ea6697","fr":"Lucette Brifian vous a indiqué plusieurs lieux importants de l'île. Dans Demonis, les visites suivent les coordonnées du journal ; certains lieux intérieurs sont représentés par leur carte extérieure correspondante.","es":null},
-    {"k":"02e7a9f42a","fr":"Tourisme sauvage","es":null},
-    {"k":"e5526d18b8","fr":"Cette peluche Féca doit bien appartenir à quelqu'un, mais qui ? Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"283f85978e","fr":"Un dopeul inoffensif","es":null},
-    {"k":"a41a404d57","fr":"La gomme à mâcher est un outil indispensable pour le Xélor Mac Givré. Il sera ravi d'en recevoir. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"25374e627c","fr":"Gomme à tout faire","es":null},
-    {"k":"6ebcc57cda","fr":"Le propriétaire du coffre familial récompensera sûrement quiconque le lui restituera. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"8b2e4160e7","fr":"Le coffre et la demande","es":null},
-    {"k":"d75a350624","fr":"Vous pouvez donner le livre scellé à Hugo Frais l'archiviste ou Hyppolite Tairmy le bibliothécaire. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"a546cb5850","fr":"Livre à domicile","es":null},
-    {"k":"c906bad8ea","fr":"Trouver la personne idéale à qui offrir la Broche en nacre. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"d4fa6be5d0","fr":"Cadeau pour une inconnue","es":null},
-    {"k":"59c64739d8","fr":"Vous devez trouver qui serait intéressé par une Bouteille de Cocalane dans les environs du château de Harebourg. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"0f2e6e66cc","fr":"Vous devez trouver qui a égaré sa serviette dans les environs du château de Harebourg. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"caa2e79fff","fr":"Vous devez trouver le propriétaire du String en poils de nez dans les environs du château de Harebourg. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"ffa400f7e8","fr":"Vous devez trouver qui serait intéressé par un Vieux magazine dans les environs du château de Harebourg, voire même au village enseveli. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"435ebae959","fr":"Vous devez trouver où poster la Lettre de noblesse dans les environs du château de Harebourg. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.","es":null},
-    {"k":"86c0731025","fr":"Aide Aurore à réhabiliter le village : rapporte 70 bois de Tremble et une Planche de Gravure. Atelier adapté disponible auprès d’Aurore ; une semaine entre deux remises complètes.","es":null},
-    {"k":"f74b23c469","fr":"640, année exotique","es":null},
-    {"k":"ab735e724d","fr":"Aurore Boréale projette d'ouvrir un hôtel entièrement taillé dans la glace. Afin d'y parvenir, elle a besoin de nombreux outils.","es":null},
-    {"k":"8ca233ef8d","fr":"Fondations","es":null},
-    {"k":"e484f7b548","fr":"Les Frigostiens ont monté une expédition punitive pour se débarrasser du YeCh'Ti. Ils ont besoin de Fourrures intactes de Givrefoux pour tromper sa vigilance.","es":null},
-    {"k":"766ed94da5","fr":"YeCh'Ti Bodoudou","es":null},
-    {"k":"b1cd852f9b","fr":"Pour servir votre cité, vous devez aider à la capture des plus terribles créatures de Frigost. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.","es":null},
-    {"k":"5c796be6e0","fr":"Légion étrangère","es":null},
-    {"k":"cf2541395b","fr":"Vous devez vaincre le Royalmouth pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.","es":null},
-    {"k":"d5097cd825","fr":"L'abolition des privilèges","es":null},
-    {"k":"07b06a8547","fr":"Vous devez vaincre le Mansot Royal pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.","es":null},
-    {"k":"6d3bb2080c","fr":"La royauté en péril","es":null},
-    {"k":"78bb7e673f","fr":"Vous devez vaincre Ben le Ripate pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.","es":null},
-    {"k":"d0f5f3ea0f","fr":"Mutinerie","es":null},
-    {"k":"6393c3ef10","fr":"Vous devez vaincre l'Obsidiantre pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.","es":null},
-    {"k":"dd4d310d1f","fr":"L'hiver sera chaud","es":null},
-    {"k":"5bb8800907","fr":"Vous devez vaincre le Tengu Givrefoux pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.","es":null},
-    {"k":"4612267617","fr":"Parce que Givrefolles, ça le fait moins","es":null},
-    {"k":"3d65f1f7ef","fr":"Vous devez vaincre le Korriandre pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.","es":null},
-    {"k":"0d806c387c","fr":"Règles avancées","es":null},
-    {"k":"56c7758f92","fr":"Vous devez vaincre le Kolosso pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.","es":null},
-    {"k":"661d6e949f","fr":"La gêne des mutants","es":null},
-    {"k":"1c7ca1eb08","fr":"Vous devez vaincre le Glourséleste pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.","es":null},
-    {"k":"36853a5dfb","fr":"Ruche en vitamines","es":null},
-    {"k":"0b11df8a2d","fr":"Le Chef Rhonté a besoin d'énormes quantités de bois pour alimenter le chauffage des canons à vapeur.","es":null},
-    {"k":"55c7f4698f","fr":"Pin perdu, mais pas pour tout le monde","es":null},
-    {"k":"241228b220","fr":"Du pin mais pas de jeu","es":null},
-    {"k":"b3efd826c4","fr":"Défense individuelle adaptée Demonis : après acceptation, vaincre Fuji dans la dernière salle de la Tanière Givrefoux et gagner dix Dentiers de Givrefoux dans le Village enseveli. Baka propose des patrouilles de cinq ennemis. Rapporter les dix dentiers après ces deux actions. Aucun état d’invasion global n’est modifié.","es":null},
-    {"k":"489261889c","fr":"Dans les dents","es":null},
-    {"k":"66c9bdb759","fr":"Vous devez escorter un chasseur blessé jusqu'à la bourgade de Frigost, pour qu'il soit pris en charge par le médecin Albert Paisse.","es":null},
-    {"k":"80f4c70147","fr":"Escorter le blessé","es":null},
-    {"k":"d53e69562b","fr":"Escorter le pas doué","es":null},
-    {"k":"49c334ace2","fr":"Escorter le mauvais chasseur","es":null},
-    {"k":"52403b2a8b","fr":"Des givrefoux complètement givrés s'en prennent aux voyageurs. Vous devez les vaincre.","es":null},
-    {"k":"60d7bf4d19","fr":"Givrefoux givrés","es":null},
-    {"k":"4d7c6c91fa","fr":"Valy Domidat, la bricoleuse en chef, a disparu en allant réparer la tuyauterie de l'atelier des paysans. Francky, son employé, vous a demandé de la retrouver. Dans Demonis : utilise .fouiller en [-69,-39], puis retourne auprès de Francky à l’atelier [-75,-38].","es":null},
-    {"k":"bbdd72daaa","fr":"Problème de tuyauterie","es":null},
-    {"k":"5bdfdf7471","fr":"Jean-Pierre Kofkof est intervenu après la dispute entre Valy Domidat et une étrangère. Il a peut-être remarqué quelque chose d'inhabituel. Dans Demonis : parle à Jean-Pierre en [-77,-38], applique ses instructions avec .fouiller en [-68,-40], puis retrouve Valy à son atelier [-75,-38]. Les PNJ de service restent à leur emplacement habituel.","es":null},
-    {"k":"ad7102f480","fr":"Le glouglou qui fait glagla","es":null},
-    {"k":"a8b51507c9","fr":"Plusieurs Frigostiens employés par le Chef Rhonté ont disparu dans la forêt des pins perdus. Vous devez découvrir ce qui leur est arrivé. Demonis : réserve [-59,-52], retour de chaque compagnon auprès du Chef Rhonté [-76,-33]. Tout combat fait fuir le compagnon courant, à reprendre à la réserve ; les sauvetages précédents restent acquis. Trois smilomouths doivent être vaincus pour le dernier départ.","es":null},
-    {"k":"0e34423d49","fr":"Fantastique balade en forêt","es":null},
-    {"k":"609a35d6a7","fr":"Vous avez trouvé les rescapés, victimes d'un étrange maléfice. Vous devez les escorter en ville, un par un. Demonis : réserve [-59,-52], retour de chaque compagnon auprès du Chef Rhonté [-76,-33]. Tout combat fait fuir le compagnon courant, à reprendre à la réserve ; les sauvetages précédents restent acquis. Trois smilomouths doivent être vaincus pour le dernier départ.","es":null},
-    {"k":"632d9ddf94","fr":"Quatre fantastiques retours en ville","es":null},
-    {"k":"e725b37c25","fr":"Le chasseur Gérard a disparu. Clyde Parker, le chef de la milice, vous a chargé de le retrouver. Demonis : interroge Damar [-67,-54], Aurore [-61,-58] et Mel [-64,-55]. Inspecte les abords avec .fouiller puis vaincs le Mansot Royal dans sa salle finale pour rapporter la preuve à Clyde [-76,-42].","es":null},
-    {"k":"d73ad7492b","fr":"Mauvais chasseur","es":null},
-    {"k":"826f230902","fr":"Bambelle a besoin de votre aide pour demander conseil auprès du bricoleur Francky. Demonis : les distractions et relevés sont nécessaires chez les deux propriétaires. Les recherches et réglages utilisent .fouiller aux positions du journal ; aucun PNJ de service n’est déplacé.","es":null},
-    {"k":"13ad64a490","fr":"Forêt en sursis","es":null},
-    {"k":"208f7f65ce","fr":"Bambelle a besoin d'une copie des plans des canalisations à proximité de sa scierie. Des originaux se trouvent en possession d'Hugo Frais l'archiviste et Valy Domidat la bricoleuse. Demonis : les distractions et relevés sont nécessaires chez les deux propriétaires. Les recherches et réglages utilisent .fouiller aux positions du journal ; aucun PNJ de service n’est déplacé.","es":null},
-    {"k":"9a5be547cf","fr":"Détournement de fond de cuve","es":null},
-    {"k":"692935859e","fr":"Pour lutter contre la déforestation, Panoramist vous a demandé de planter des graines. Demonis : onze visites suivies chacune de .fouiller pour planter, puis retour auprès de Panoramist. Pas de modification des récoltes du monde.","es":null},
-    {"k":"e8beaa91ec","fr":"Reforestation","es":null},
-    {"k":"c467d7c649","fr":"L'esprit Zonier veut se venger de l'agriculteur qui l'a assassiné. Il vous a demandé d'être son bras vengeur. Demonis : branche de dénonciation, enquête sur les traces de l’embuscade plutôt qu’un combat non documenté. Rendez-vous avec .fouiller en [-85,-42] de 19 h à minuit, heure de Paris.","es":null},
-    {"k":"2ffd68fa59","fr":"Meurtre de sang-froid","es":null},
-    {"k":"1d7ad5fb9d","fr":"Pendant que Djauns surveille son trésor, vous devez récupérer un attelage de chienchiens des neiges et le lui apporter. Le temps vous est compté. Demonis : trente minutes depuis acceptation, aller-retour inclus. Retrait .fouiller [-81,-46], rapport à Djauns [-54,-74]. Après expiration, nouveau départ chez Djauns. Transport personnel sans compagnon affiché ; délai et reprise adaptés.","es":null},
-    {"k":"fffeb513ac","fr":"A vive allure","es":null},
-    {"k":"ce9dff2699","fr":"Larry Tutthe a besoin d'un nouvel assistant et il vous a chargé du recrutement. Demonis : Gaston te suit jusqu’à Larry, sans combat ; après la remise, il reste à son poste. Les quatre inspections se font avec .fouiller, avant le rapport, la caisse de Valy et sa livraison.","es":null},
-    {"k":"a754ce9d38","fr":"Mets tes bottes","es":null},
-    {"k":"f7535f87c4","fr":"Larry Tutthe est débordé et a besoin d'un coup de main. Demonis : Gaston te suit jusqu’à Larry, sans combat ; après la remise, il reste à son poste. Les quatre inspections se font avec .fouiller, avant le rapport, la caisse de Valy et sa livraison.","es":null},
-    {"k":"5d217485d8","fr":"Extrait d'une inspection","es":null},
-    {"k":"bd91c38711","fr":"Vous avez remarqué que le crystal de résonance vibrait plus fort dans les crocs de verre. Demonis : recherche acceptée chez Asselo avant de combattre pour trouver le crystal. Présente-le sans le donner, effectue les trois résonances avec .fouiller aux coordonnées du journal, puis remets-le définitivement à Asselo.","es":null},
-    {"k":"7c95fb4734","fr":"La mémoire du crystal","es":null},
-    {"k":"c96b56e4e6","fr":"Les cristaux des crocs de verre sont entrés en résonance. Il vous faut à présent trouver quelqu'un capable de vous expliquer ce phénomène. Demonis : recherche acceptée chez Asselo avant de combattre pour trouver le crystal. Présente-le sans le donner, effectue les trois résonances avec .fouiller aux coordonnées du journal, puis remets-le définitivement à Asselo.","es":null},
-    {"k":"829012b4d2","fr":"La chanteuse crystal","es":null},
-    {"k":"527b195030","fr":"Mac Givré a besoin de main-d'oeuvre qualifiée. Vous devez convaincre la Maire de Frigost de le laisser prospecter dans la bourgade.","es":null},
-    {"k":"086b027c50","fr":"Hiver un jour, hiver toujours","es":null},
-    {"k":"31dcafa46f","fr":"Craignant la propagation du rube, Mac Givré a besoin de plusieurs vaccins.","es":null},
-    {"k":"e0582b31f0","fr":"Vous devez trouver une utilité à l'oeuf de larve dans la ruche des gloursons.","es":null},
-    {"k":"2074189bc5","fr":"Visite de l'hexagone","es":null},
-    {"k":"5a8031ddbc","fr":"L'agent de la compagnie Asfog et Fils a été agressé près des chaudières et vous a demandé d'enquêter.","es":null},
-    {"k":"a962a6c5ce","fr":"Dolores Kimo vous a avoué qu'elle a enseigné des méthodes de sabotage à des ouvriers du lac. L'enquête continue.","es":null},
-    {"k":"50397c6548","fr":"Vous avez trouvé une Plume Vibrante de mansot, mais impossible de connaître son utilité. Heureusement, vous avez entendu certains pêcheurs en parler en citant Kyrie Lawache. Peut-être pourra-t-elle vous en dire plus.","es":null},
-    {"k":"d13f7e64f8","fr":"C'est l'heure de l'apéwicube","es":null},
-    {"k":"7a1cb3a1d6","fr":"Vous devez vaincre votre adversaire en un seul combat. Bonne chance.","es":null},
-    {"k":"0831050b80","fr":"Combat loyal","es":null},
-    {"k":"9892e5ba02","fr":"Vous devez remettre discrètement la lettre à Abdhoul Heure.","es":null},
-    {"k":"f8671bfca9","fr":"Remettre la lettre à Abdhoul Heure","es":null},
-    {"k":"f55b5852bb","fr":"Vous devez remettre discrètement la lettre à Jean-Pierre Kofkof.","es":null},
-    {"k":"9e77f26838","fr":"Remettre la lettre à Jean-Pierre Kofkof","es":null}
+    {
+      "k": "64a98e78cd",
+      "fr": "La marche de l'impératrice",
+      "es": "La marcha de la emperatriz"
+    },
+    {
+      "k": "cd53ac74b1",
+      "fr": "Gène et tique",
+      "es": "Gen y garrapata"
+    },
+    {
+      "k": "c1c6d856db",
+      "fr": "Un gros cube, un p'ti cube",
+      "es": "Un cubo grande, un cubito"
+    },
+    {
+      "k": "f21ef15c14",
+      "fr": "En semant se ment",
+      "es": "Sembrar mentiras"
+    },
+    {
+      "k": "e50976b6f1",
+      "fr": "Pomdeupin vaut mieux que trois tu l'auras",
+      "es": "Pomdeupin vale más que tres, ya lo verás"
+    },
+    {
+      "k": "a3aebd1abf",
+      "fr": "Massacre au hakapik",
+      "es": "Masacre al hakapik"
+    },
+    {
+      "k": "53205c35cc",
+      "fr": "Mettre son grain de sel",
+      "es": "Meter su granito de sal"
+    },
+    {
+      "k": "7b2b13d43c",
+      "fr": "Mauvaise graine",
+      "es": "Mala semilla"
+    },
+    {
+      "k": "02fba005b7",
+      "fr": "Champ Pomy",
+      "es": "Campo Pomy"
+    },
+    {
+      "k": "a1e73d2dbd",
+      "fr": "Gant graine",
+      "es": "Guante de semillas"
+    },
+    {
+      "k": "4d3d873d7f",
+      "fr": "Cent vingt trois fleurs, point comme les autres",
+      "es": "Ciento veintitrés flores, no como las demás"
+    },
+    {
+      "k": "059dff5533",
+      "fr": "Botanique-nique-nique",
+      "es": "Botánico-nique-nique"
+    },
+    {
+      "k": "b6ad62597d",
+      "fr": "A fleur de peau",
+      "es": "A flor de piel"
+    },
+    {
+      "k": "0312f6f771",
+      "fr": "Mes lys fleurs",
+      "es": "Mis lirios"
+    },
+    {
+      "k": "282152ca5f",
+      "fr": "Rose à lys, Rose à lys, oh !",
+      "es": "Rosa de lis, ¡oh, rosa de lis!"
+    },
+    {
+      "k": "792c1d3b42",
+      "fr": "Fleuries mais rougissent",
+      "es": "Floridas pero ruborizadas"
+    },
+    {
+      "k": "142e3e2cc0",
+      "fr": "Heureux qui, comme les lys",
+      "es": "Dichoso quien, como los lirios"
+    },
+    {
+      "k": "ae4cfdd015",
+      "fr": "Pêche en eaux gelées",
+      "es": "Pesca en aguas heladas"
+    },
+    {
+      "k": "4c430a7bd7",
+      "fr": "La pêche à Mel",
+      "es": "La pesca de Mel"
+    },
+    {
+      "k": "01ee641a6e",
+      "fr": "Il est frais mon pichon",
+      "es": "¡Qué fresco está mi pichón!"
+    },
+    {
+      "k": "0c57dd03ff",
+      "fr": "Vacances sur glace",
+      "es": "Vacaciones sobre hielo"
+    },
+    {
+      "k": "5ece5888e5",
+      "fr": "Hôtel de glace",
+      "es": "Hotel de hielo"
+    },
+    {
+      "k": "496bb691e1",
+      "fr": "La fonte des glaces",
+      "es": "El deshielo"
+    },
+    {
+      "k": "56f9473335",
+      "fr": "L'ombre et la glace",
+      "es": "La sombra y el hielo"
+    },
+    {
+      "k": "64ecdcc859",
+      "fr": "Adoption éphémère",
+      "es": "Adopción efímera"
+    },
+    {
+      "k": "a85dccbaab",
+      "fr": "Bricole Girl",
+      "es": "Manitas Girl"
+    },
+    {
+      "k": "591f7d1f2a",
+      "fr": "Promenons-nous dans les bois",
+      "es": "Vamos a pasear por el bosque"
+    },
+    {
+      "k": "5576889d29",
+      "fr": "Les chasseurs",
+      "es": "Los cazadores"
+    },
+    {
+      "k": "e1f1b3b11a",
+      "fr": "Il préfère la mort en mer",
+      "es": "Prefiere la muerte en el mar"
+    },
+    {
+      "k": "682fdf0d1f",
+      "fr": "Chauffage à moindre frais",
+      "es": "Calefacción a menor coste"
+    },
+    {
+      "k": "704a9ee09e",
+      "fr": "À la recherche de Dan Lavy",
+      "es": "En busca de Dan Lavy"
+    },
+    {
+      "k": "ec35094115",
+      "fr": "À qui profite le boufmouth",
+      "es": "¿A quién le beneficia el boufmouth?"
+    },
+    {
+      "k": "1ba291405f",
+      "fr": "Souvenir, souvenir",
+      "es": "Recuerdo, recuerdo"
+    },
+    {
+      "k": "c9c11b6d6d",
+      "fr": "Bricoleur de génie",
+      "es": "Manitas de genio"
+    },
+    {
+      "k": "44b977bd29",
+      "fr": "Bijoux de famille",
+      "es": "Joyas de familia"
+    },
+    {
+      "k": "75a4190d31",
+      "fr": "Obscurantisme",
+      "es": "Oscurantismo"
+    },
+    {
+      "k": "fef8637c08",
+      "fr": "La terre banquise",
+      "es": "La tierra banquisa"
+    },
+    {
+      "k": "5a079a4583",
+      "fr": "La maire de glace",
+      "es": "La alcaldesa de hielo"
+    },
+    {
+      "k": "69b87bdc4f",
+      "fr": "Les monologues du vaccin",
+      "es": "Los monólogos de la vacuna"
+    },
+    {
+      "k": "040fc8a284",
+      "fr": "Faire le tas de pins",
+      "es": "Hacer el montón de pinos"
+    },
+    {
+      "k": "09eb88ee13",
+      "fr": "Scierie Bambelle",
+      "es": "Aserradero Bambelle"
+    },
+    {
+      "k": "952b651346",
+      "fr": "Semer ses graines",
+      "es": "Sembrar sus semillas"
+    },
+    {
+      "k": "06f77189e4",
+      "fr": "Antiroyaliste",
+      "es": "Antimonárquico"
+    },
+    {
+      "k": "004ac6bfa2",
+      "fr": "Les joyeux de la couronne",
+      "es": "Los alegres de la corona"
+    },
+    {
+      "k": "c34906ce8f",
+      "fr": "Fais dodo, t'auras du gâteau",
+      "es": "Duerme, duerme, tendrás pastel"
+    },
+    {
+      "k": "9e5d2c7713",
+      "fr": "Lavomatique",
+      "es": "Lavomatic"
+    },
+    {
+      "k": "822f9c0c3d",
+      "fr": "Mel odieuse",
+      "es": "Mel odiosa"
+    },
+    {
+      "k": "5c8c42d294",
+      "fr": "Mel au drame",
+      "es": "Mel y el drama"
+    },
+    {
+      "k": "cc460a27cc",
+      "fr": "Épis d'Emi",
+      "es": "Espigas de Emi"
+    },
+    {
+      "k": "22a361b3a7",
+      "fr": "Groméo et Ginette",
+      "es": "Groméo y Ginette"
+    },
+    {
+      "k": "440dcec10e",
+      "fr": "Une blague vaseuse ?",
+      "es": "¿Una broma sosa?"
+    },
+    {
+      "k": "a02354ec69",
+      "fr": "Blessure de chasse",
+      "es": "Herida de caza"
+    },
+    {
+      "k": "3bc7b4c1db",
+      "fr": "Chasse dangereuse",
+      "es": "Caza peligrosa"
+    },
+    {
+      "k": "afb45622f2",
+      "fr": "Rentrer brocouille",
+      "es": "Volver brocouille"
+    },
+    {
+      "k": "6e9100150c",
+      "fr": "Un chasseur qui a du coffre",
+      "es": "Un cazador con buen pecho"
+    },
+    {
+      "k": "fc6a4b9efc",
+      "fr": "Un volcan s'éteint",
+      "es": "Un volcán se apaga"
+    },
+    {
+      "k": "2abb8147b8",
+      "fr": "L'abominable YeCh'Ti",
+      "es": "El abominable YeCh'Ti"
+    },
+    {
+      "k": "35a91af36a",
+      "fr": "Bonmonstres de neige",
+      "es": "Bonmonstruos de nieve"
+    },
+    {
+      "k": "4bf9a19dc1",
+      "fr": "Manque de re-peau",
+      "es": "Falta de re-piel"
+    },
+    {
+      "k": "113094d595",
+      "fr": "Le convoi, le sage aussi",
+      "es": "El convoy, el sabio también"
+    },
+    {
+      "k": "045dae7598",
+      "fr": "Mer il et foux !",
+      "es": "Mar, él está loco"
+    },
+    {
+      "k": "eb796093b5",
+      "fr": "C'est frais, mais c'est pas grave",
+      "es": "Está fresco, pero no es grave"
+    },
+    {
+      "k": "2b51cf7fd3",
+      "fr": "Sans ma barbe, quelle barbe",
+      "es": "Sin mi barba, qué barba"
+    },
+    {
+      "k": "b972178c95",
+      "fr": "Là-haut sur la montagne",
+      "es": "Allá arriba en la montaña"
+    },
+    {
+      "k": "ef8abab881",
+      "fr": "Le pic qui glace",
+      "es": "El pico que hiela"
+    },
+    {
+      "k": "0903bbdd1b",
+      "fr": "Il faut mettre un terme aux maîtres",
+      "es": "Hay que poner fin a los maestros"
+    },
+    {
+      "k": "dee6d648d8",
+      "fr": "Un comte de faits divers",
+      "es": "Un conde de hechos diversos"
+    },
+    {
+      "k": "55fa10d55f",
+      "fr": "Complètement givré",
+      "es": "Completamente congelado"
+    },
+    {
+      "k": "8b3246472c",
+      "fr": "L'appel de la forêt",
+      "es": "La llamada del bosque"
+    },
+    {
+      "k": "26616b427f",
+      "fr": "Crocs en jambe",
+      "es": "Zancadilla"
+    },
+    {
+      "k": "297b0b9aa7",
+      "fr": "Ourse molle",
+      "es": "Osa blanda"
+    },
+    {
+      "k": "d9eea2d124",
+      "fr": "Le cinquième élément",
+      "es": "El quinto elemento"
+    },
+    {
+      "k": "81af0288b3",
+      "fr": "Pousse mousse",
+      "es": "Crece musgo"
+    },
+    {
+      "k": "32ebadf893",
+      "fr": "Blouson noir",
+      "es": "Cazadora negra"
+    },
+    {
+      "k": "0cc3474f10",
+      "fr": "Boîte de conserve",
+      "es": "Lata de conserva"
+    },
+    {
+      "k": "8ef753f7ea",
+      "fr": "Trop sinistre",
+      "es": "Demasiado siniestro"
+    },
+    {
+      "k": "11397a8211",
+      "fr": "Porte, Royalmouth, trésor",
+      "es": "Puerta, Royalmouth, tesoro"
+    },
+    {
+      "k": "0db93a5cbd",
+      "fr": "Porte, Mansot Royal, trésor",
+      "es": "Puerta, Mansot Royal, tesoro"
+    },
+    {
+      "k": "9127698cf2",
+      "fr": "Porte, Ben le Ripate, trésor",
+      "es": "Puerta, Ben le Ripate, tesoro"
+    },
+    {
+      "k": "d8adc3ea73",
+      "fr": "Porte, Obsidiantre, trésor",
+      "es": "Puerta, Obsidiantre, tesoro"
+    },
+    {
+      "k": "1330a4afab",
+      "fr": "Porte, Tengu Givrefoux, trésor",
+      "es": "Puerta, Tengu Givrefoux, tesoro"
+    },
+    {
+      "k": "834b2013de",
+      "fr": "Porte, Korriandre, trésor",
+      "es": "Puerta, Korriandre, tesoro"
+    },
+    {
+      "k": "8cd4283893",
+      "fr": "Porte, Kolosso, trésor",
+      "es": "Puerta, Kolosso, tesoro"
+    },
+    {
+      "k": "c794083822",
+      "fr": "Porte, Glourséleste, trésor",
+      "es": "Puerta, Glourséleste, tesoro"
+    },
+    {
+      "k": "00ecbc9111",
+      "fr": "Porte, Nileza, trésor",
+      "es": "Puerta, Nileza, tesoro"
+    },
+    {
+      "k": "cb67367556",
+      "fr": "Porte, Sylargh, trésor",
+      "es": "Puerta, Sylargh, tesoro"
+    },
+    {
+      "k": "8e6ccbb614",
+      "fr": "Porte, Klime, trésor",
+      "es": "Puerta, Klime, tesoro"
+    },
+    {
+      "k": "4d5278f2b7",
+      "fr": "Porte, Missiz Frizz, trésor",
+      "es": "Puerta, Missiz Frizz, tesoro"
+    },
+    {
+      "k": "1e936fb0e8",
+      "fr": "Porte, Comte Harebourg, trésor",
+      "es": "Puerta, Conde Harebourg, tesoro"
+    },
+    {
+      "k": "b6b4ed2b68",
+      "fr": "Les graines de la discorde",
+      "es": "Las semillas de la discordia"
+    },
+    {
+      "k": "eadb8e992b",
+      "fr": "Le champ des héros",
+      "es": "El campo de los héroes"
+    },
+    {
+      "k": "f71d6c9d95",
+      "fr": "Champ borde le château",
+      "es": "El campo bordea el castillo"
+    },
+    {
+      "k": "b6a4e02a08",
+      "fr": "Le nom de la mycose",
+      "es": "El nombre de la micosis"
+    },
+    {
+      "k": "c650109f51",
+      "fr": "Crocs n'en bourrent",
+      "es": "Crocs sin relleno"
+    },
+    {
+      "k": "89d73514b4",
+      "fr": "Ville fleurie",
+      "es": "Ciudad florida"
+    },
+    {
+      "k": "32099c5628",
+      "fr": "Le calendrier des récoltes",
+      "es": "El calendario de las cosechas"
+    },
+    {
+      "k": "fd196a90f2",
+      "fr": "Une famille en or",
+      "es": "Una familia de oro"
+    },
+    {
+      "k": "dfe3981758",
+      "fr": "Du plomb dans la cervelle",
+      "es": "Plomo en el cerebro"
+    },
+    {
+      "k": "e93372f7cb",
+      "fr": "C'est bon pour le moral",
+      "es": "Es bueno para la moral"
+    },
+    {
+      "k": "2d41f3d590",
+      "fr": "Caisse qui dit ?",
+      "es": "¿La caja habla?"
+    },
+    {
+      "k": "a56b152413",
+      "fr": "Marche ou tombe",
+      "es": "Marcha o muere"
+    },
+    {
+      "k": "5f89f03399",
+      "fr": "Aux armes, citoyens !",
+      "es": "¡Al arma, ciudadanos!"
+    },
+    {
+      "k": "23c372fb32",
+      "fr": "L'ultime rempart",
+      "es": "El último baluarte"
+    },
+    {
+      "k": "56fe4ae857",
+      "fr": "Couic ! Quand tu nous tiens",
+      "es": "¡Clac! Cuando te tenemos"
+    },
+    {
+      "k": "888b7a799f",
+      "fr": "Scie sans soixante si",
+      "es": "Sierra sin sesenta sí"
+    },
+    {
+      "k": "cfea2ce337",
+      "fr": "Monsieur n'est pas une tapette",
+      "es": "El señor no es una nenaza"
+    },
+    {
+      "k": "fffa3ef0d1",
+      "fr": "Tourner ma neige",
+      "es": "Girando mi nieve"
+    },
+    {
+      "k": "5751f029ea",
+      "fr": "Gastronomie en culotte courte",
+      "es": "Gastronomía en pantalón corto"
+    },
+    {
+      "k": "0f10aacfba",
+      "fr": "Tir au but",
+      "es": "Tiro al gol"
+    },
+    {
+      "k": "dbeb6c1a26",
+      "fr": "Mener à la baguette",
+      "es": "Llevar con la batuta"
+    },
+    {
+      "k": "18e0f357f0",
+      "fr": "Le jeu du Slibou",
+      "es": "El juego del Slibou"
+    },
+    {
+      "k": "d419ac937b",
+      "fr": "Dessine-moi un bouton",
+      "es": "Dibújame un botón"
+    },
+    {
+      "k": "05e593626e",
+      "fr": "J'aurais voulu être un artisan",
+      "es": "Habría querido ser artesano"
+    },
+    {
+      "k": "e621d8f2df",
+      "fr": "Bienvenue à Frigost",
+      "es": "Bienvenido a Frigost"
+    },
+    {
+      "k": "99784dbdff",
+      "fr": "L'essentiel est dans Lac Gelé",
+      "es": "Lo esencial está en el Lago Helado"
+    },
+    {
+      "k": "7edc497f95",
+      "fr": "Frigost, une île pas comme les autres",
+      "es": "Frigost, una isla diferente a las demás"
+    },
+    {
+      "k": "6902dba32b",
+      "fr": "Art nacre",
+      "es": "Arte nácar"
+    },
+    {
+      "k": "51f0c1b79d",
+      "fr": "Passer du Cocalane",
+      "es": "Pasar del Cocalane"
+    },
+    {
+      "k": "37da82dd82",
+      "fr": "Le jour de la serviette",
+      "es": "El día de la toalla"
+    },
+    {
+      "k": "b0754429f5",
+      "fr": "Un string de caractère",
+      "es": "Un tanga de carácter"
+    },
+    {
+      "k": "3e151efe1c",
+      "fr": "Voila où ça nous mène",
+      "es": "Mira adónde nos lleva esto"
+    },
+    {
+      "k": "284c8e1530",
+      "fr": "Y'a pas écrit la poste",
+      "es": "No dice «correos» por ninguna parte"
+    },
+    {
+      "k": "58b572b94c",
+      "fr": "L'arène et le roi",
+      "es": "La arena y el rey"
+    },
+    {
+      "k": "284e8c2148",
+      "fr": "Monarchie absolue",
+      "es": "Monarquía absoluta"
+    },
+    {
+      "k": "d7272f0fe8",
+      "fr": "Monarchie parlementaire",
+      "es": "Monarquía parlamentaria"
+    },
+    {
+      "k": "b333db02af",
+      "fr": "Piwates des sept mers et demies",
+      "es": "Piratas de los siete mares y medio"
+    },
+    {
+      "k": "a6f9accbc0",
+      "fr": "Pour qui sonne le glagla",
+      "es": "¿Por quién suena el glagla?"
+    },
+    {
+      "k": "becc1ad2ab",
+      "fr": "Guerriers foux",
+      "es": "Guerreros locos"
+    },
+    {
+      "k": "c61c613ad3",
+      "fr": "Donjon sans dragon",
+      "es": "Mazmorra sin dragón"
+    },
+    {
+      "k": "9214958b71",
+      "fr": "C'est Rébro",
+      "es": "Es Rébro"
+    },
+    {
+      "k": "cece0b085f",
+      "fr": "Glourson et lumière",
+      "es": "Glourson y luz"
+    },
+    {
+      "k": "cdd3d35323",
+      "fr": "Collecte sanglante",
+      "es": "Recolección sangrienta"
+    },
+    {
+      "k": "2a7d4e5300",
+      "fr": "La transe du crystal",
+      "es": "El trance del cristal"
+    },
+    {
+      "k": "05ae0c2d33",
+      "fr": "Glourmandise",
+      "es": "Glotonería"
+    },
+    {
+      "k": "11d9806483",
+      "fr": "Qu'est-ce qu'on a fait des tuyaux ?",
+      "es": "¿Qué hemos hecho con las tuberías?"
+    },
+    {
+      "k": "e934744770",
+      "fr": "Lâcher les gaz",
+      "es": "Soltar los gases"
+    },
+    {
+      "k": "459bcc860c",
+      "fr": "Fight club",
+      "es": "Club de la lucha"
+    },
+    {
+      "k": "6750ec2cac",
+      "fr": "Premier postage",
+      "es": "Primer envío"
+    },
+    {
+      "k": "4daa672a3d",
+      "fr": "Deuxième postage",
+      "es": "Segundo envío"
+    },
+    {
+      "k": "08854ce5c9",
+      "fr": "Troisième postage",
+      "es": "Tercer envío"
+    },
+    {
+      "k": "ffed677e89",
+      "fr": "Quatrième postage",
+      "es": "Cuarto envío"
+    },
+    {
+      "k": "087c97ac25",
+      "fr": "Cinquième postage",
+      "es": "Quinto envío"
+    },
+    {
+      "k": "b3bb73ee5d",
+      "fr": "Sixième postage",
+      "es": "Sexto envío"
+    },
+    {
+      "k": "b9812198fa",
+      "fr": "Septième postage",
+      "es": "Séptimo envío"
+    },
+    {
+      "k": "9f95fa3046",
+      "fr": "Huitième postage",
+      "es": "Octavo envío"
+    },
+    {
+      "k": "3ca3d62411",
+      "fr": "Neuvième postage",
+      "es": "Noveno envío"
+    },
+    {
+      "k": "bed1a2f928",
+      "fr": "Dixième postage",
+      "es": "Décimo envío"
+    },
+    {
+      "k": "03abed34fa",
+      "fr": "Onzième postage",
+      "es": "Undécimo envío"
+    },
+    {
+      "k": "17534d2fa4",
+      "fr": "Douzième postage",
+      "es": "Duodécimo envío"
+    },
+    {
+      "k": "9485fe31e6",
+      "fr": "Treizième postage",
+      "es": "Decimotercer envío"
+    },
+    {
+      "k": "1863a5cb0e",
+      "fr": "Quatorzième postage",
+      "es": "Decimocuarto envío"
+    },
+    {
+      "k": "6a0aeb31a8",
+      "fr": "Le mal a dit",
+      "es": "El mal ha hablado"
+    },
+    {
+      "k": "3a9401d053",
+      "fr": "Pas de vaccin pour les vilains",
+      "es": "Sin vacuna para los villanos"
+    },
+    {
+      "k": "be22693998",
+      "fr": "Convoi humanitaire",
+      "es": "Convoy humanitario"
+    },
+    {
+      "k": "2ec15496a5",
+      "fr": "Sang dessus-dessous",
+      "es": "Sangre revuelta"
+    },
+    {
+      "k": "bff0c3fa0f",
+      "fr": "Un remède à tous les maux",
+      "es": "Un remedio para todos los males"
+    },
+    {
+      "k": "6bc1cd917b",
+      "fr": "Le tour de guet",
+      "es": "La ronda de guardia"
+    },
+    {
+      "k": "b467399f68",
+      "fr": "Guerre froide",
+      "es": "Guerra fría"
+    },
+    {
+      "k": "284bc3cf7a",
+      "fr": "Les desseins de Sylargh",
+      "es": "Los designios de Sylargh"
+    },
+    {
+      "k": "a63d6bc390",
+      "fr": "Vous avez demandé la peau lisse ?",
+      "es": "¿Pidieron la piel lisa?"
+    },
+    {
+      "k": "c10492331f",
+      "fr": "La dernière carte",
+      "es": "La última carta"
+    },
+    {
+      "k": "e55810116b",
+      "fr": "Lumière sur l'ombre",
+      "es": "Luz sobre la sombra"
+    },
+    {
+      "k": "c1ddffaaee",
+      "fr": "Chaud du S.L.I.P.",
+      "es": "¡Caliente el S.L.I.P.!"
+    },
+    {
+      "k": "802ed0d753",
+      "fr": "Dépôt de ravitaillement",
+      "es": "Depósito de suministros"
+    },
+    {
+      "k": "2bedc9ce15",
+      "fr": "Un ami qui ne vous veut pas que du bien",
+      "es": "Un amigo que no te desea solo lo bueno"
+    },
+    {
+      "k": "03da8186b8",
+      "fr": "Maya la belle",
+      "es": "Maya la bella"
+    },
+    {
+      "k": "88b2d05425",
+      "fr": "Star ski et Dutch",
+      "es": "Star ski y Dutch"
+    },
+    {
+      "k": "91cadf4317",
+      "fr": "Le gang des postiches",
+      "es": "La banda de los postizos"
+    },
+    {
+      "k": "f58f669a28",
+      "fr": "Monstre aux plantes",
+      "es": "Monstruo de las plantas"
+    },
+    {
+      "k": "a4bc88cf9b",
+      "fr": "Et l'emmental ?",
+      "es": "¿Y el emmental?"
+    },
+    {
+      "k": "4e1d1b440d",
+      "fr": "Rappel à la vie",
+      "es": "Vuelta a la vida"
+    },
+    {
+      "k": "85ce919930",
+      "fr": "Moteur à explosion",
+      "es": "Motor de explosión"
+    },
+    {
+      "k": "058f37c384",
+      "fr": "La fifille à son papa",
+      "es": "La niña de su papá"
+    },
+    {
+      "k": "eba54dc042",
+      "fr": "Mutinerie chez les Armutins",
+      "es": "Motín entre los Armutines"
+    },
+    {
+      "k": "0d64a6d2b2",
+      "fr": "Au-delà du mur",
+      "es": "Más allá del muro"
+    },
+    {
+      "k": "7811e9bbfa",
+      "fr": "Crise d'ex-Emma",
+      "es": "Crisis de la ex-Emma"
+    },
+    {
+      "k": "b98c92bfb6",
+      "fr": "Les derniers rescapés",
+      "es": "Los últimos supervivientes"
+    },
+    {
+      "k": "a2860aa6a4",
+      "fr": "La garde meurt mais ne se rend pas",
+      "es": "La guardia muere pero no se rinde"
+    },
+    {
+      "k": "29e0fa2238",
+      "fr": "Grand corps malade",
+      "es": "Gran cuerpo enfermo"
+    },
+    {
+      "k": "739bb38553",
+      "fr": "Ponctions létales",
+      "es": "Punciones letales"
+    },
+    {
+      "k": "079bb4efae",
+      "fr": "Qui dit baume",
+      "es": "Quien dice bálsamo"
+    },
+    {
+      "k": "06ac29f3bf",
+      "fr": "Frappez, ami, et entrez",
+      "es": "Llamad, amigo, y entrad"
+    },
+    {
+      "k": "cae968f376",
+      "fr": "Lâches de glace",
+      "es": "Cobardes de hielo"
+    },
+    {
+      "k": "13333369d7",
+      "fr": "Planche-Neige et les Sept Nimb'",
+      "es": "Tabla-Nieve y los Siete Nimb'"
+    },
+    {
+      "k": "7cf517fb07",
+      "fr": "La dernière barbe avant la fin du monde",
+      "es": "La última barba antes del fin del mundo"
+    },
+    {
+      "k": "e1364b70f0",
+      "fr": "Nincassable",
+      "es": "Indestructible"
+    },
+    {
+      "k": "17e4680cc5",
+      "fr": "Les ennemis de mes ennemis sont mes ennemis",
+      "es": "Los enemigos de mis enemigos son mis enemigos"
+    },
+    {
+      "k": "85ee69a84e",
+      "fr": "Les Ninsoumis",
+      "es": "Los Ninsumisos"
+    },
+    {
+      "k": "837f528412",
+      "fr": "La bible des rancunes",
+      "es": "La biblia de los rencores"
+    },
+    {
+      "k": "0b3e39e4e5",
+      "fr": "De Brikke et de Brokke",
+      "es": "De Brikke y de Brokke"
+    },
+    {
+      "k": "6a69f7a5a0",
+      "fr": "Inferno",
+      "es": "Infierno"
+    },
+    {
+      "k": "d0f93dd9b2",
+      "fr": "Tous pour un",
+      "es": "Todos por uno"
+    },
+    {
+      "k": "962bdca1dc",
+      "fr": "Voleur en tout genre",
+      "es": "Ladrón de todo tipo"
+    },
+    {
+      "k": "9bcd21f02b",
+      "fr": "Le travail c'est la santé",
+      "es": "El trabajo es salud"
+    },
+    {
+      "k": "5533e38b32",
+      "fr": "Vous avez décidé de rendre visite aux maîtres-artisans du château de Harebourg pour leur botter les fesses. Vous ignorez comment vous est venue cette idée, sûrement que cette petite voix dans votre tête qui vous pousse à massacrer tout ce qui se trouve sur votre passage n'y est pas étrangère.",
+      "es": "Has decidido visitar a los maestros artesanos del castillo de Harebourg para patearles el trasero. No sabes cómo se te ocurrió esta idea, seguramente esa vocecita en tu cabeza que te empuja a masacrar todo lo que encuentras a tu paso no es ajena a ello."
+    },
+    {
+      "k": "72d9b22b76",
+      "fr": "Vous êtes pris d'une soudaine envie de frapper sur le Comte Harebourg juste pour vous calmer les nerfs. À moins que vous ne souhaitiez lui faire payer le temps passé à massacrer des monstres pour atteindre le haut de sa tour.",
+      "es": "Te entran de repente ganas de pegarle al Conde Harebourg solo para calmar los nervios. A menos que quieras hacerle pagar el tiempo perdido matando monstruos para llegar a lo alto de su torre."
+    },
+    {
+      "k": "3da1a1a8bf",
+      "fr": "Vous devez vaincre le Korriandre chez lui et sortir vivant de son antre.",
+      "es": "Debes vencer a Korriandre en su casa y salir vivo de su guarida."
+    },
+    {
+      "k": "d5dfabd465",
+      "fr": "Vous devez vaincre le Kolosso chez lui et sortir vivant de ses cavernes.",
+      "es": "Debes vencer a Kolosso en su casa y salir vivo de sus cavernas."
+    },
+    {
+      "k": "0909e32792",
+      "fr": "Vous devez vaincre le Glourséleste chez lui et sortir vivant de son antichambre.",
+      "es": "Debes vencer a Glourséleste en su casa y salir vivo de su antecámara."
+    },
+    {
+      "k": "cdfc334238",
+      "fr": "Vous devez vaincre Nileza et sortir vivant de son laboratoire.",
+      "es": "Debes vencer a Nileza y salir vivo de su laboratorio."
+    },
+    {
+      "k": "2bc962f7a9",
+      "fr": "Vous devez vaincre Sylargh et sortir vivant de son transporteur.",
+      "es": "Debes vencer a Sylargh y salir vivo de su transportador."
+    },
+    {
+      "k": "2408530093",
+      "fr": "Vous devez vaincre Klime et sortir vivant de ses salons privés.",
+      "es": "Debes vencer a Klime y salir vivo de sus salones privados."
+    },
+    {
+      "k": "c27ea9b690",
+      "fr": "Vous devez vaincre Missiz Frizz et sortir vivant de sa forgefroide.",
+      "es": "Debes vencer a Missiz Frizz y salir vivo de su forjafría."
+    },
+    {
+      "k": "8a16738c01",
+      "fr": "Vous devez vaincre le Comte Harebourg  et sortir vivant de son donjon.",
+      "es": "Debes vencer al Conde Harebourg y salir vivo de su mazmorra."
+    },
+    {
+      "k": "897ad16b52",
+      "fr": "Afin de créer des espèces de céréales plus résistantes au froid, Cassiopée Hisane vous a demandé de lui apporter plusieurs types de graines.",
+      "es": "Para crear especies de cereales más resistentes al frío, Cassiopée Hisane te ha pedido que le traigas varios tipos de semillas."
+    },
+    {
+      "k": "b6158eaa20",
+      "fr": "Graines des champs",
+      "es": "Semillas de los campos"
+    },
+    {
+      "k": "2607e14d01",
+      "fr": "Cassioppée Hisane souhaite diversifier la production issue de la culture de céréales et a besoin de nouvelles variétés de graines, que l'on trouve dans la forêt des pins perdus.",
+      "es": "Cassiopée Hisane desea diversificar la producción de cereales y necesita nuevas variedades de semillas, que se encuentran en el bosque de los pinos perdidos."
+    },
+    {
+      "k": "7ef4576f75",
+      "fr": "Pin ou baguette ?",
+      "es": "¿Pino o baguette?"
+    },
+    {
+      "k": "a2d47d5a9e",
+      "fr": "Les mansots semblent plus résistants grâce à une alimentation riche en fer. Cassiopée Hisane vous a demandé d'en massacrer plein pour récupérer leur réserve de graines.",
+      "es": "Los mansots parecen más resistentes gracias a una alimentación rica en hierro. Cassiopée Hisane te ha pedido que masacres a muchos para recuperar sus reservas de semillas."
+    },
+    {
+      "k": "852941ac51",
+      "fr": "Une santé de fer",
+      "es": "Una salud de hierro"
+    },
+    {
+      "k": "f565430721",
+      "fr": "Le manque de sel a entraîné de nombreux cas d'astrubisme chez les Frigostiens. Afin d'endiguer ce fléau, Cassiopée Hisane veut essayer de cultiver des grains de sel dans une serre adaptée.",
+      "es": "La falta de sal ha provocado numerosos casos de astrubismo entre los frigostianos. Para atajar esta plaga, Cassiopée Hisane quiere intentar cultivar granos de sal en un invernadero adaptado."
+    },
+    {
+      "k": "c6af4a8375",
+      "fr": "Le sel de la terre",
+      "es": "La sal de la tierra"
+    },
+    {
+      "k": "71646b683b",
+      "fr": "Cassiopée Hisane veut croiser les frostizs avec les graines hades et hayes pour résister naturellement contre les parasites et les mauvaises herbes.",
+      "es": "Cassiopée Hisane quiere cruzar los frostizs con las semillas hades y hayes para resistir de forma natural a los parásitos y las malas hierbas."
+    },
+    {
+      "k": "133931f635",
+      "fr": "Altercations céréalières",
+      "es": "Altercados cerealeros"
+    },
+    {
+      "k": "0bd9e6a5b4",
+      "fr": "Cassiopée Hisane veut des graines de basalte pour renforcer la résistance aux changements brusques de température des frostizs, et des graines houilles pour les croiser avec des grains de sel.",
+      "es": "Cassiopée Hisane quiere semillas de basalto para reforzar la resistencia de los frostizs a los cambios bruscos de temperatura, y semillas de hulla para cruzarlas con granos de sal."
+    },
+    {
+      "k": "e61f661fa8",
+      "fr": "Renforcement génétique",
+      "es": "Refuerzo genético"
+    },
+    {
+      "k": "a2d82ed277",
+      "fr": "Circé Réal veut expérimenter de nouveaux croisements de céréales et requiert votre aide.",
+      "es": "Circé Réal quiere experimentar con nuevos cruces de cereales y necesita tu ayuda."
+    },
+    {
+      "k": "cdfdce99b7",
+      "fr": "Céréales de nouvelle génération",
+      "es": "Cereales de nueva generación"
+    },
+    {
+      "k": "a044c9369b",
+      "fr": "Circé Réal a obtenu du maire que vous puissiez accéder à la forêt pétrifiée pour y récupérer des graines magiques.",
+      "es": "Circé Réal ha conseguido del alcalde que puedas acceder al bosque petrificado para recoger semillas mágicas."
+    },
+    {
+      "k": "b1f812bc1d",
+      "fr": "L'agriculture, c'est magique",
+      "es": "La agricultura es mágica"
+    },
+    {
+      "k": "f51da612b2",
+      "fr": "Insatisfaite des résultats précédents, Circé Réal a besoin de nouvelles graines provenant des crocs de verre.",
+      "es": "Insatisfecha con los resultados anteriores, Circé Réal necesita nuevas semillas procedentes de los colmillos de cristal."
+    },
+    {
+      "k": "4c28d6daeb",
+      "fr": "Les héros ramassent les orties",
+      "es": "Los héroes recogen ortigas"
+    },
+    {
+      "k": "ad6d743184",
+      "fr": "Circé Réal souhaite développer davantage l'agriculture en se basant sur les céréales des gloursons du mont Torrideau.",
+      "es": "Circé Réal quiere desarrollar aún más la agricultura basándose en los cereales de los gloursons del monte Torrideau."
+    },
+    {
+      "k": "07c1eaae54",
+      "fr": "Miel en colique",
+      "es": "Miel con cólico"
+    },
+    {
+      "k": "3e4c08be84",
+      "fr": "Bisale Vinlenta a besoin de fleurs en grande quantité pour son projet alternatif à l'agriculture.",
+      "es": "Bisale Vinlenta necesita flores en gran cantidad para su proyecto alternativo a la agricultura."
+    },
+    {
+      "k": "8e23c15ec4",
+      "fr": "Champs boulet",
+      "es": "Campos pesados"
+    },
+    {
+      "k": "1b1f85b8eb",
+      "fr": "Bisale Vinlenta est à la recherche de plantes pré-glaciation pour faire des croisements.",
+      "es": "Bisale Vinlenta busca plantas de antes de la glaciación para hacer cruces."
+    },
+    {
+      "k": "e88ff2a397",
+      "fr": "S'en aller, tout simplement",
+      "es": "Irse, sencillamente"
+    },
+    {
+      "k": "2c75324901",
+      "fr": "Pour améliorer le goût des plantes, Bisale Vinlenta veut utiliser de la rhubarbe à papa, que seuls les mansots détiennent.",
+      "es": "Para mejorar el sabor de las plantas, Bisale Vinlenta quiere usar ruibarbo de papá, que solo tienen los mansots."
+    },
+    {
+      "k": "a453c12ea1",
+      "fr": "La famille des rhubarbes à papa",
+      "es": "La familia del ruibarbo de papá"
+    },
+    {
+      "k": "8f53b05b1a",
+      "fr": "Pour donner un coup de main au médecin de Frigost, Bisale Vinlenta a besoin de 40  Saules en si.",
+      "es": "Para echar una mano al médico de Frigost, Bisale Vinlenta necesita 40 Sauces en sí."
+    },
+    {
+      "k": "62f8dc9141",
+      "fr": "Marée basse",
+      "es": "Marea baja"
+    },
+    {
+      "k": "da343c00b1",
+      "fr": "Bisale Vinlenta a besoin de nouvelles plantes qui poussent uniquement dans les larmes d'Ouronigride.",
+      "es": "Bisale Vinlenta necesita nuevas plantas que solo crecen en las lágrimas de Ouronigride."
+    },
+    {
+      "k": "401939dce2",
+      "fr": "Rose à lys, Rose à lys, ah !",
+      "es": "Rosa de lis, rosa de lis, ¡ah!"
+    },
+    {
+      "k": "4e501b2a2e",
+      "fr": "Pour anticiper une éventuelle période chaude, Bisale Vinlenta veut croiser les espèces de plantes actuelles avec celles de l'hypogée de l'Obsidiantre.",
+      "es": "Para anticiparse a un posible periodo cálido, Bisale Vinlenta quiere cruzar las especies de plantas actuales con las del hipogeo del Obsidiantre."
+    },
+    {
+      "k": "1ffe519f2a",
+      "fr": "Voyage au centre du tunnel",
+      "es": "Viaje al centro del túnel"
+    },
+    {
+      "k": "53256013c2",
+      "fr": "Eric Azaraille compte sur vous pour récupérer des lys dans la crevasse Perge.",
+      "es": "Eric Azaraille cuenta contigo para recoger lirios en la grieta Perge."
+    },
+    {
+      "k": "69ee689cfa",
+      "fr": "Faire un bon voyage",
+      "es": "Hacer un buen viaje"
+    },
+    {
+      "k": "4f45ad5839",
+      "fr": "Eric Azaraille souhaite mettre à profit votre voyage dans la forêt pétrifiée.",
+      "es": "Eric Azaraille quiere aprovechar tu viaje por el bosque petrificado."
+    },
+    {
+      "k": "7f43511d55",
+      "fr": "Evolution végétale",
+      "es": "Evolución vegetal"
+    },
+    {
+      "k": "fc41625c7f",
+      "fr": "Eric Azaraille vous a demandé des plantes provenant des crocs de verre.",
+      "es": "Eric Azaraille te ha pedido plantas procedentes de los colmillos de cristal."
+    },
+    {
+      "k": "cf4a15cac5",
+      "fr": "Le soleil des crocs pique",
+      "es": "El sol de los colmillos pica"
+    },
+    {
+      "k": "6b386722ff",
+      "fr": "Eric Azaraille convoite les fleurs du mont Torrideau qu'il utilisait couramment avant la glaciation.",
+      "es": "Eric Azaraille codicia las flores del monte Torrideau que usaba habitualmente antes de la glaciación."
+    },
+    {
+      "k": "b73eebb244",
+      "fr": "Comme une fleur",
+      "es": "Como una flor"
+    },
+    {
+      "k": "d2781c8f00",
+      "fr": "Fidèle à son habitude, Annette Daimpeau est partie dormir au lieu de ravitailler Frigostine. La boulangère vous a donc demandé de remplacer son employée.",
+      "es": "Fiel a su costumbre, Annette Daimpeau se ha ido a dormir en vez de abastecer Frigostine. Por eso la panadera te ha pedido que sustituyas a su empleada."
+    },
+    {
+      "k": "f41c8b1ed0",
+      "fr": "Collecte de céréales",
+      "es": "Recogida de cereales"
+    },
+    {
+      "k": "d9419a7cdd",
+      "fr": "Ne pouvant laisser son atelier sans surveillance, Eric Azaraille vous a demandé de lui servir de fournisseur.",
+      "es": "Como no puede dejar su taller sin vigilancia, Eric Azaraille te ha pedido que le sirvas de proveedor."
+    },
+    {
+      "k": "d9d3df60e7",
+      "fr": "Collecte de fleurs",
+      "es": "Recogida de flores"
+    },
+    {
+      "k": "d4e9f84df6",
+      "fr": "Avec l'arrivée massive d'aventuriers, les réserves de poisskailles diminuent à vue d'oeil. C'est pourquoi Clarisse Tosha vous a demandé de la ravitailler.",
+      "es": "Con la llegada masiva de aventureros, las reservas de poisskailles disminuyen a ojos vistas. Por eso Clarisse Tosha te ha pedido que la abastezcas."
+    },
+    {
+      "k": "a4163196b7",
+      "fr": "Collecte de poissons",
+      "es": "Recogida de pescado"
+    },
+    {
+      "k": "ed663bbc13",
+      "fr": "L'exploitation des mines a pratiquement cessé depuis plusieurs décennies, et les réserves d'obsidienne servant à la fonte d'alliage sont à sec. Laurent Gebleuh vous a donc proposé de l'aider à renflouer ses stocks.",
+      "es": "La explotación de las minas prácticamente se ha detenido desde hace décadas, y las reservas de obsidiana que sirven para fundir aleaciones están agotadas. Laurent Gebleuh te ha propuesto que le ayudes a reponer sus existencias."
+    },
+    {
+      "k": "195a484de4",
+      "fr": "Collecte de minerai",
+      "es": "Recogida de mineral"
+    },
+    {
+      "k": "fb8c981a1f",
+      "fr": "Avec l'arrivée massive d'aventuriers, les stocks de viandes diminuent à vue d'oeil. C'est pourquoi Al Shab vous a demandé de le ravitailler.",
+      "es": "Con la llegada masiva de aventureros, las existencias de carne disminuyen a ojos vistas. Por eso Al Shab te ha pedido que lo abastezcas."
+    },
+    {
+      "k": "8b2f3edbce",
+      "fr": "Collecte de viandes",
+      "es": "Recogida de carne"
+    },
+    {
+      "k": "0852de02e8",
+      "fr": "Le Chef Rhonté a besoin d'une quantité astronomique de bois pour servir de combustible au système de dégel du port. Il vous a demandé un petit coup de main.",
+      "es": "El jefe Rhonté necesita una cantidad astronómica de madera para alimentar como combustible el sistema de deshielo del puerto. Te ha pedido una pequeña ayuda."
+    },
+    {
+      "k": "eec9d11286",
+      "fr": "Collecte de bois",
+      "es": "Recogida de madera"
+    },
+    {
+      "k": "eb860836df",
+      "fr": "Vous devez accomplir l'une des quêtes confiées aux maîtres récolteurs.",
+      "es": "Debes completar una de las misiones encargadas a los maestros recolectores."
+    },
+    {
+      "k": "658821c617",
+      "fr": "Le temps des récoltes",
+      "es": "El tiempo de las cosechas"
+    },
+    {
+      "k": "0ea5dbf57d",
+      "fr": "Isidor Fèvre a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Isidor Fèvre necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "00cf34fb2e",
+      "fr": "Al Shab a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Al Shab necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "ca48f79c42",
+      "fr": "Frigostine a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Frigostine necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "0996e2a88e",
+      "fr": "Francky a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Francky necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "724706b746",
+      "fr": "Dutch a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Dutch necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "a3590fbdad",
+      "fr": "Brokkeitri a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Brokkeitri necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "49b47723a3",
+      "fr": "Laurent Part a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Laurent Part necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "0adbe4188d",
+      "fr": "Clarisse Tosha a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Clarisse Tosha necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "a70b1d4735",
+      "fr": "Annette Daimpeau a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Annette Daimpeau necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "018c67fcd2",
+      "fr": "Carla Garfield a besoin de votre aide pour récupérer des ressources. Il y a fort à parier que sa demande ne se limitera pas à ça.",
+      "es": "Carla Garfield necesita tu ayuda para recoger recursos. Es muy probable que su petición no se limite a eso."
+    },
+    {
+      "k": "faf717307b",
+      "fr": "Vous devez accomplir l'une des quêtes confiées aux maîtres artisans.",
+      "es": "Debes completar una de las misiones encargadas a los maestros artesanos."
+    },
+    {
+      "k": "e9ab5b534b",
+      "fr": "Aller dans la cave de Grand-père et exterminer la menace.",
+      "es": "Ve a la bodega del abuelo y extermina la amenaza."
+    },
+    {
+      "k": "2a7b71d5b4",
+      "fr": "La cave infestée",
+      "es": "La bodega infestada"
+    },
+    {
+      "k": "267377a977",
+      "fr": "Reparler à Grand-père et lui montrer les restes de rat bougri.",
+      "es": "Vuelve a hablar con el abuelo y enséñale los restos de rata bougri."
+    },
+    {
+      "k": "d9c222833d",
+      "fr": "Récompense méritée",
+      "es": "Recompensa merecida"
+    },
+    {
+      "k": "e63445f8f3",
+      "fr": "Vous devez apporter à Albert Paisse des échantillons de sang de boufmouth malade.",
+      "es": "Debes llevar a Albert Paisse muestras de sangre de boufmouth enfermo."
+    },
+    {
+      "k": "224b9e7be8",
+      "fr": "Rube Eole",
+      "es": "Rube Eole"
+    },
+    {
+      "k": "d01cdf9e61",
+      "fr": "Albert Paisse a besoin d'eau de mer isotonique. Seul le Capitaine Gneux sait comment s'en procurer.",
+      "es": "Albert Paisse necesita agua de mar isotónica. Solo el Capitán Gneux sabe cómo conseguirla."
+    },
+    {
+      "k": "f3705edd8a",
+      "fr": "Susceptibilité à fleur de peau",
+      "es": "Susceptibilidad a flor de piel"
+    },
+    {
+      "k": "85d149499a",
+      "fr": "Vous devez réussir à prélever un échantillon de sang sur le cobaye d'Albert Paisse.",
+      "es": "Debes lograr extraer una muestra de sangre del conejillo de indias de Albert Paisse."
+    },
+    {
+      "k": "546bbb5485",
+      "fr": "Affronter La Bête",
+      "es": "Enfrentarse a La Bestia"
+    },
+    {
+      "k": "118ae0c697",
+      "fr": "Albert paisse craint une épidémie de rube et vous demande de vacciner les malades.",
+      "es": "Albert Paisse teme una epidemia de rube y te pide que vacunes a los enfermos."
+    },
+    {
+      "k": "63afc1ce3f",
+      "fr": "Alerte à Frigost",
+      "es": "Alerta en Frigost"
+    },
+    {
+      "k": "8c21a885ea",
+      "fr": "Damar, le chef des pêcheurs du lac gelé, a besoin de matériaux pour réparer le matériel de pêche.",
+      "es": "Damar, jefe de los pescadores del lago helado, necesita materiales para reparar el equipo de pesca."
+    },
+    {
+      "k": "aef949f0f5",
+      "fr": "La faune et la fore",
+      "es": "La fauna y la flora"
+    },
+    {
+      "k": "6e89195aa1",
+      "fr": "Damar a besoin de l'aide de Valy Domidat, la bricoleuse de Frigost.",
+      "es": "Damar necesita la ayuda de Valy Domidat, la manitas de Frigost."
+    },
+    {
+      "k": "583e2e6653",
+      "fr": "Faux témoignage",
+      "es": "Falso testimonio"
+    },
+    {
+      "k": "8e88c0d85d",
+      "fr": "Les mansots menacent les pêcheurs. Lance cette vague auprès de Mel, remporte le combat puis fais-lui ton rapport. Adaptation Demonis : après une défaite, tu peux te soigner et demander une nouvelle tentative. Un combat ordinaire ne remplace pas cette mission.",
+      "es": "Los mansots amenazan a los pescadores. Lanza esta ola contra Mel, gana el combate y luego infórmale. Adaptación Demonis: tras una derrota, puedes curarte y pedir un nuevo intento. Un combate normal no sustituye a esta misión."
+    },
+    {
+      "k": "55499c12bb",
+      "fr": "Éclaireurs mansots",
+      "es": "Exploradores mansots"
+    },
+    {
+      "k": "d141c019ba",
+      "fr": "Guerriers mansots",
+      "es": "Guerreros mansots"
+    },
+    {
+      "k": "96699ffd7d",
+      "fr": "Vétérans mansots",
+      "es": "Veteranos mansots"
+    },
+    {
+      "k": "e548bb11ba",
+      "fr": "Damar veut profiter de la démoralisation des mansots pour rouvrir les lignes de ravitaillement en pichons.",
+      "es": "Damar quiere aprovechar la desmoralización de los mansots para reabrir las líneas de abastecimiento de pichones."
+    },
+    {
+      "k": "a5395a7198",
+      "fr": "Distribution de pichon",
+      "es": "Reparto de pichón"
+    },
+    {
+      "k": "4817a71996",
+      "fr": "Adaptation Demonis : aide Albert Paisse à créer le vaccin, termine la tournée de vaccination, les Bonmonstres de neige et Mer il et foux ! Fais ensuite consigner tes quatre missions puis ton rapport à Maire Cantile.",
+      "es": "Adaptación Demonis: ayuda a Albert Paisse a crear la vacuna, termina la ronda de vacunación, Bonmonstruos de nieve y Mar, él está loco. Después haz registrar tus cuatro misiones y luego tu informe al Alcalde Cantile."
+    },
+    {
+      "k": "02d6e6e340",
+      "fr": "Une bourgade chaleureuse",
+      "es": "Una aldea acogedora"
+    },
+    {
+      "k": "bc4fd99b72",
+      "fr": "Adaptation Demonis : termine toute l’aide aux pêcheurs, de Pêche en eaux gelées jusqu’au convoi Il est frais mon pichon, puis reviens auprès de Maire Cantile.",
+      "es": "Adaptación Demonis: completa toda la ayuda a los pescadores, desde Pesca en aguas heladas hasta el convoy ¡Qué fresco está mi pichón!, y luego vuelve con el Alcalde Cantile."
+    },
+    {
+      "k": "ac31693c4d",
+      "fr": "On se gèle",
+      "es": "Nos congelamos"
+    },
+    {
+      "k": "3e12ea6697",
+      "fr": "Lucette Brifian vous a indiqué plusieurs lieux importants de l'île. Dans Demonis, les visites suivent les coordonnées du journal ; certains lieux intérieurs sont représentés par leur carte extérieure correspondante.",
+      "es": "Lucette Brifian te ha indicado varios lugares importantes de la isla. En Demonis, las visitas siguen las coordenadas del diario; algunos lugares interiores se representan por su mapa exterior correspondiente."
+    },
+    {
+      "k": "02e7a9f42a",
+      "fr": "Tourisme sauvage",
+      "es": "Turismo salvaje"
+    },
+    {
+      "k": "e5526d18b8",
+      "fr": "Cette peluche Féca doit bien appartenir à quelqu'un, mais qui ? Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "Este peluche Feca debe pertenecer a alguien, pero ¿a quién? Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "283f85978e",
+      "fr": "Un dopeul inoffensif",
+      "es": "Un dopeul inofensivo"
+    },
+    {
+      "k": "a41a404d57",
+      "fr": "La gomme à mâcher est un outil indispensable pour le Xélor Mac Givré. Il sera ravi d'en recevoir. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "El chicle es una herramienta indispensable para el Xelor Mac Givré. Le encantará recibirlo. Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "25374e627c",
+      "fr": "Gomme à tout faire",
+      "es": "Goma para todo"
+    },
+    {
+      "k": "6ebcc57cda",
+      "fr": "Le propriétaire du coffre familial récompensera sûrement quiconque le lui restituera. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "El propietario del cofre familiar recompensará seguramente a quien se lo devuelva. Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "8b2e4160e7",
+      "fr": "Le coffre et la demande",
+      "es": "El cofre y la petición"
+    },
+    {
+      "k": "d75a350624",
+      "fr": "Vous pouvez donner le livre scellé à Hugo Frais l'archiviste ou Hyppolite Tairmy le bibliothécaire. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "Puedes entregar el libro sellado al archivista Hugo Frais o al bibliotecario Hyppolite Tairmy. Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "a546cb5850",
+      "fr": "Livre à domicile",
+      "es": "Libro a domicilio"
+    },
+    {
+      "k": "c906bad8ea",
+      "fr": "Trouver la personne idéale à qui offrir la Broche en nacre. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "Encontrar a la persona ideal a la que regalar la Broche de nácar. Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "d4fa6be5d0",
+      "fr": "Cadeau pour une inconnue",
+      "es": "Regalo para una desconocida"
+    },
+    {
+      "k": "59c64739d8",
+      "fr": "Vous devez trouver qui serait intéressé par une Bouteille de Cocalane dans les environs du château de Harebourg. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "Debes averiguar quién estaría interesado en una Botella de Cocalane por los alrededores del castillo de Harebourg. Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "0f2e6e66cc",
+      "fr": "Vous devez trouver qui a égaré sa serviette dans les environs du château de Harebourg. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "Debes averiguar quién ha perdido su toalla por los alrededores del castillo de Harebourg. Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "caa2e79fff",
+      "fr": "Vous devez trouver le propriétaire du String en poils de nez dans les environs du château de Harebourg. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "Debes averiguar quién es el dueño del tanga de pelos de nariz por los alrededores del castillo de Harebourg. Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "ffa400f7e8",
+      "fr": "Vous devez trouver qui serait intéressé par un Vieux magazine dans les environs du château de Harebourg, voire même au village enseveli. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "Debes averiguar quién estaría interesado en una Revista vieja por los alrededores del castillo de Harebourg, incluso en el pueblo sepultado. Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "435ebae959",
+      "fr": "Vous devez trouver où poster la Lettre de noblesse dans les environs du château de Harebourg. Demonis : accepte la recherche auprès du PNJ, trouve l’objet en remportant des combats contre sa famille de monstres, puis rapporte-le. Aucun objet n’est offert au démarrage.",
+      "es": "Debes averiguar dónde enviar la Carta de nobleza por los alrededores del castillo de Harebourg. Demonis: acepta la búsqueda con el PNJ, consigue el objeto ganando combates contra su familia de monstruos y luego entrégalo. Ningún objeto se ofrece al empezar."
+    },
+    {
+      "k": "86c0731025",
+      "fr": "Aide Aurore à réhabiliter le village : rapporte 70 bois de Tremble et une Planche de Gravure. Atelier adapté disponible auprès d’Aurore ; une semaine entre deux remises complètes.",
+      "es": "Ayuda a Aurore a rehabilitar el pueblo: entrega 70 madera de álamo temblón y una Tabla de grabado. Taller adaptado disponible con Aurore; una semana entre dos entregas completas."
+    },
+    {
+      "k": "f74b23c469",
+      "fr": "640, année exotique",
+      "es": "640, año exótico"
+    },
+    {
+      "k": "ab735e724d",
+      "fr": "Aurore Boréale projette d'ouvrir un hôtel entièrement taillé dans la glace. Afin d'y parvenir, elle a besoin de nombreux outils.",
+      "es": "Aurore Boréale proyecta abrir un hotel tallado enteramente en hielo. Para conseguirlo, necesita numerosas herramientas."
+    },
+    {
+      "k": "8ca233ef8d",
+      "fr": "Fondations",
+      "es": "Cimientos"
+    },
+    {
+      "k": "e484f7b548",
+      "fr": "Les Frigostiens ont monté une expédition punitive pour se débarrasser du YeCh'Ti. Ils ont besoin de Fourrures intactes de Givrefoux pour tromper sa vigilance.",
+      "es": "Los frigostianos han organizado una expedición punitiva para deshacerse del YeCh'Ti. Necesitan pieles intactas de Givrefoux para burlar su vigilancia."
+    },
+    {
+      "k": "766ed94da5",
+      "fr": "YeCh'Ti Bodoudou",
+      "es": "YeCh'Ti Bodoudou"
+    },
+    {
+      "k": "b1cd852f9b",
+      "fr": "Pour servir votre cité, vous devez aider à la capture des plus terribles créatures de Frigost. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.",
+      "es": "Para servir a tu ciudad, debes ayudar a capturar a las criaturas más terribles de Frigost. Adaptación Demonis: los agentes de Bonta y de Brakmar siguen en [-76,-46]. Acude al de tu bando actual. La captura y el transporte son narrativos; la victoria real e informar siguen siendo obligatorios."
+    },
+    {
+      "k": "5c796be6e0",
+      "fr": "Légion étrangère",
+      "es": "Legión extranjera"
+    },
+    {
+      "k": "cf2541395b",
+      "fr": "Vous devez vaincre le Royalmouth pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.",
+      "es": "Debes vencer a Royalmouth para permitir su captura. Adaptación Demonis: los agentes de Bonta y de Brakmar siguen en [-76,-46]. Acude al de tu bando actual. La captura y el transporte son narrativos; la victoria real e informar siguen siendo obligatorios."
+    },
+    {
+      "k": "d5097cd825",
+      "fr": "L'abolition des privilèges",
+      "es": "La abolición de los privilegios"
+    },
+    {
+      "k": "07b06a8547",
+      "fr": "Vous devez vaincre le Mansot Royal pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.",
+      "es": "Debes vencer al Mansot Real para permitir su captura. Adaptación Demonis: los agentes de Bonta y de Brakmar siguen en [-76,-46]. Acude al de tu bando actual. La captura y el transporte son narrativos; la victoria real e informar siguen siendo obligatorios."
+    },
+    {
+      "k": "6d3bb2080c",
+      "fr": "La royauté en péril",
+      "es": "La realeza en peligro"
+    },
+    {
+      "k": "78bb7e673f",
+      "fr": "Vous devez vaincre Ben le Ripate pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.",
+      "es": "Debes vencer a Ben le Ripate para permitir su captura. Adaptación Demonis: los agentes de Bonta y de Brakmar siguen en [-76,-46]. Acude al de tu bando actual. La captura y el transporte son narrativos; la victoria real e informar siguen siendo obligatorios."
+    },
+    {
+      "k": "d0f5f3ea0f",
+      "fr": "Mutinerie",
+      "es": "Motín"
+    },
+    {
+      "k": "6393c3ef10",
+      "fr": "Vous devez vaincre l'Obsidiantre pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.",
+      "es": "Debes vencer al Obsidiantre para permitir su captura. Adaptación Demonis: los agentes de Bonta y de Brakmar siguen en [-76,-46]. Acude al de tu bando actual. La captura y el transporte son narrativos; la victoria real e informar siguen siendo obligatorios."
+    },
+    {
+      "k": "dd4d310d1f",
+      "fr": "L'hiver sera chaud",
+      "es": "El invierno será cálido"
+    },
+    {
+      "k": "5bb8800907",
+      "fr": "Vous devez vaincre le Tengu Givrefoux pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.",
+      "es": "Debes vencer al Tengu Givrefoux para permitir su captura. Adaptación Demonis: los agentes de Bonta y de Brakmar siguen en [-76,-46]. Acude al de tu bando actual. La captura y el transporte son narrativos; la victoria real e informar siguen siendo obligatorios."
+    },
+    {
+      "k": "4612267617",
+      "fr": "Parce que Givrefolles, ça le fait moins",
+      "es": "Porque los Givrefolles ya no impresionan tanto"
+    },
+    {
+      "k": "3d65f1f7ef",
+      "fr": "Vous devez vaincre le Korriandre pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.",
+      "es": "Debes vencer a Korriandre para permitir su captura. Adaptación Demonis: los agentes de Bonta y de Brakmar siguen en [-76,-46]. Acude al de tu bando actual. La captura y el transporte son narrativos; la victoria real e informar siguen siendo obligatorios."
+    },
+    {
+      "k": "0d806c387c",
+      "fr": "Règles avancées",
+      "es": "Reglas avanzadas"
+    },
+    {
+      "k": "56c7758f92",
+      "fr": "Vous devez vaincre le Kolosso pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.",
+      "es": "Debes vencer a Kolosso para permitir su captura. Adaptación Demonis: los agentes de Bonta y de Brakmar siguen en [-76,-46]. Acude al de tu bando actual. La captura y el transporte son narrativos; la victoria real e informar siguen siendo obligatorios."
+    },
+    {
+      "k": "661d6e949f",
+      "fr": "La gêne des mutants",
+      "es": "La molestia de los mutantes"
+    },
+    {
+      "k": "1c7ca1eb08",
+      "fr": "Vous devez vaincre le Glourséleste pour permettre sa capture. Adaptation Demonis : les agents de Bonta et de Brâkmar restent en [-76,-46]. Adresse-toi à celui de ton camp actuel. La capture et le transport sont narratifs ; victoire réelle et rapport restent obligatoires.",
+      "es": "Debes vencer a Glourséleste para permitir su captura. Adaptación Demonis: los agentes de Bonta y de Brakmar siguen en [-76,-46]. Acude al de tu bando actual. La captura y el transporte son narrativos; la victoria real e informar siguen siendo obligatorios."
+    },
+    {
+      "k": "36853a5dfb",
+      "fr": "Ruche en vitamines",
+      "es": "Colmena en vitaminas"
+    },
+    {
+      "k": "0b11df8a2d",
+      "fr": "Le Chef Rhonté a besoin d'énormes quantités de bois pour alimenter le chauffage des canons à vapeur.",
+      "es": "El jefe Rhonté necesita enormes cantidades de madera para alimentar la calefacción de los cañones de vapor."
+    },
+    {
+      "k": "55c7f4698f",
+      "fr": "Pin perdu, mais pas pour tout le monde",
+      "es": "Pino perdido, pero no para todos"
+    },
+    {
+      "k": "241228b220",
+      "fr": "Du pin mais pas de jeu",
+      "es": "Pino, pero no es un juego"
+    },
+    {
+      "k": "b3efd826c4",
+      "fr": "Défense individuelle adaptée Demonis : après acceptation, vaincre Fuji dans la dernière salle de la Tanière Givrefoux et gagner dix Dentiers de Givrefoux dans le Village enseveli. Baka propose des patrouilles de cinq ennemis. Rapporter les dix dentiers après ces deux actions. Aucun état d’invasion global n’est modifié.",
+      "es": "Defensa individual adaptada Demonis: tras aceptar, vence a Fuji en la última sala de la Guarida Givrefoux y gana diez Dientes de Givrefoux en el Pueblo sepultado. Baka propone patrullas de cinco enemigos. Entrega los diez dientes tras estas dos acciones. Ningún estado de invasión global cambia."
+    },
+    {
+      "k": "489261889c",
+      "fr": "Dans les dents",
+      "es": "En los dientes"
+    },
+    {
+      "k": "66c9bdb759",
+      "fr": "Vous devez escorter un chasseur blessé jusqu'à la bourgade de Frigost, pour qu'il soit pris en charge par le médecin Albert Paisse.",
+      "es": "Debes escoltar a un cazador herido hasta la aldea de Frigost, para que lo atienda el médico Albert Paisse."
+    },
+    {
+      "k": "80f4c70147",
+      "fr": "Escorter le blessé",
+      "es": "Escoltar al herido"
+    },
+    {
+      "k": "d53e69562b",
+      "fr": "Escorter le pas doué",
+      "es": "Escoltar al torpe"
+    },
+    {
+      "k": "49c334ace2",
+      "fr": "Escorter le mauvais chasseur",
+      "es": "Escoltar al mal cazador"
+    },
+    {
+      "k": "52403b2a8b",
+      "fr": "Des givrefoux complètement givrés s'en prennent aux voyageurs. Vous devez les vaincre.",
+      "es": "Unos givrefoux completamente congelados atacan a los viajeros. Debes vencerlos."
+    },
+    {
+      "k": "60d7bf4d19",
+      "fr": "Givrefoux givrés",
+      "es": "Givrefoux congelados"
+    },
+    {
+      "k": "4d7c6c91fa",
+      "fr": "Valy Domidat, la bricoleuse en chef, a disparu en allant réparer la tuyauterie de l'atelier des paysans. Francky, son employé, vous a demandé de la retrouver. Dans Demonis : utilise .fouiller en [-69,-39], puis retourne auprès de Francky à l’atelier [-75,-38].",
+      "es": "Valy Domidat, la manitas jefa, ha desaparecido al ir a reparar la tubería del taller de los campesinos. Francky, su empleado, te ha pedido que la encuentres. En Demonis: usa .fouiller en [-69,-39], luego vuelve con Francky al taller [-75,-38]."
+    },
+    {
+      "k": "bbdd72daaa",
+      "fr": "Problème de tuyauterie",
+      "es": "Problema de tuberías"
+    },
+    {
+      "k": "5bdfdf7471",
+      "fr": "Jean-Pierre Kofkof est intervenu après la dispute entre Valy Domidat et une étrangère. Il a peut-être remarqué quelque chose d'inhabituel. Dans Demonis : parle à Jean-Pierre en [-77,-38], applique ses instructions avec .fouiller en [-68,-40], puis retrouve Valy à son atelier [-75,-38]. Les PNJ de service restent à leur emplacement habituel.",
+      "es": "Jean-Pierre Kofkof intervino tras la discusión entre Valy Domidat y una extranjera. Quizá notó algo inusual. En Demonis: habla con Jean-Pierre en [-77,-38], aplica sus instrucciones con .fouiller en [-68,-40], luego encuentra a Valy en su taller [-75,-38]. Los PNJ de servicio permanecen en su lugar habitual."
+    },
+    {
+      "k": "ad7102f480",
+      "fr": "Le glouglou qui fait glagla",
+      "es": "El glugluteo que hace glagla"
+    },
+    {
+      "k": "a8b51507c9",
+      "fr": "Plusieurs Frigostiens employés par le Chef Rhonté ont disparu dans la forêt des pins perdus. Vous devez découvrir ce qui leur est arrivé. Demonis : réserve [-59,-52], retour de chaque compagnon auprès du Chef Rhonté [-76,-33]. Tout combat fait fuir le compagnon courant, à reprendre à la réserve ; les sauvetages précédents restent acquis. Trois smilomouths doivent être vaincus pour le dernier départ.",
+      "es": "Varios frigostianos empleados por el jefe Rhonté han desaparecido en el bosque de los pinos perdidos. Debes descubrir qué les ha pasado. Demonis: reserva [-59,-52], regreso de cada compañero junto al jefe Rhonté [-76,-33]. Todo combate hace huir al compañero actual, que hay que retomar en la reserva; los rescates anteriores siguen válidos. Hay que vencer a tres smilomouths para la última partida."
+    },
+    {
+      "k": "0e34423d49",
+      "fr": "Fantastique balade en forêt",
+      "es": "Fantástico paseo por el bosque"
+    },
+    {
+      "k": "609a35d6a7",
+      "fr": "Vous avez trouvé les rescapés, victimes d'un étrange maléfice. Vous devez les escorter en ville, un par un. Demonis : réserve [-59,-52], retour de chaque compagnon auprès du Chef Rhonté [-76,-33]. Tout combat fait fuir le compagnon courant, à reprendre à la réserve ; les sauvetages précédents restent acquis. Trois smilomouths doivent être vaincus pour le dernier départ.",
+      "es": "Has encontrado a los supervivientes, víctimas de un extraño maleficio. Debes escoltarlos a la ciudad, uno a uno. Demonis: reserva [-59,-52], regreso de cada compañero junto al jefe Rhonté [-76,-33]. Todo combate hace huir al compañero actual, que hay que retomar en la reserva; los rescates anteriores siguen válidos. Hay que vencer a tres smilomouths para la última partida."
+    },
+    {
+      "k": "632d9ddf94",
+      "fr": "Quatre fantastiques retours en ville",
+      "es": "Cuatro fantásticos regresos a la ciudad"
+    },
+    {
+      "k": "e725b37c25",
+      "fr": "Le chasseur Gérard a disparu. Clyde Parker, le chef de la milice, vous a chargé de le retrouver. Demonis : interroge Damar [-67,-54], Aurore [-61,-58] et Mel [-64,-55]. Inspecte les abords avec .fouiller puis vaincs le Mansot Royal dans sa salle finale pour rapporter la preuve à Clyde [-76,-42].",
+      "es": "El cazador Gérard ha desaparecido. Clyde Parker, el jefe de la milicia, te ha encargado encontrarlo. Demonis: interroga a Damar [-67,-54], Aurore [-61,-58] y Mel [-64,-55]. Inspecciona los alrededores con .fouiller y luego vence al Mansot Real en su sala final para llevar la prueba a Clyde [-76,-42]."
+    },
+    {
+      "k": "d73ad7492b",
+      "fr": "Mauvais chasseur",
+      "es": "Mal cazador"
+    },
+    {
+      "k": "826f230902",
+      "fr": "Bambelle a besoin de votre aide pour demander conseil auprès du bricoleur Francky. Demonis : les distractions et relevés sont nécessaires chez les deux propriétaires. Les recherches et réglages utilisent .fouiller aux positions du journal ; aucun PNJ de service n’est déplacé.",
+      "es": "Bambelle necesita tu ayuda para pedir consejo al manitas Francky. Demonis: las distracciones y lecturas son necesarias en casa de los dos propietarios. Las búsquedas y ajustes usan .fouiller en las posiciones del diario; ningún PNJ de servicio se desplaza."
+    },
+    {
+      "k": "13ad64a490",
+      "fr": "Forêt en sursis",
+      "es": "Bosque en peligro"
+    },
+    {
+      "k": "208f7f65ce",
+      "fr": "Bambelle a besoin d'une copie des plans des canalisations à proximité de sa scierie. Des originaux se trouvent en possession d'Hugo Frais l'archiviste et Valy Domidat la bricoleuse. Demonis : les distractions et relevés sont nécessaires chez les deux propriétaires. Les recherches et réglages utilisent .fouiller aux positions du journal ; aucun PNJ de service n’est déplacé.",
+      "es": "Bambelle necesita una copia de los planos de las canalizaciones cerca de su aserradero. Los originales están en poder del archivista Hugo Frais y de la manitas Valy Domidat. Demonis: las distracciones y lecturas son necesarias en casa de los dos propietarios. Las búsquedas y ajustes usan .fouiller en las posiciones del diario; ningún PNJ de servicio se desplaza."
+    },
+    {
+      "k": "9a5be547cf",
+      "fr": "Détournement de fond de cuve",
+      "es": "Desvío de fondos de la cuba"
+    },
+    {
+      "k": "692935859e",
+      "fr": "Pour lutter contre la déforestation, Panoramist vous a demandé de planter des graines. Demonis : onze visites suivies chacune de .fouiller pour planter, puis retour auprès de Panoramist. Pas de modification des récoltes du monde.",
+      "es": "Para luchar contra la deforestación, Panoramist te ha pedido que plantes semillas. Demonis: once visitas seguidas cada una de .fouiller para plantar, luego regreso junto a Panoramist. Sin cambios en las cosechas del mundo."
+    },
+    {
+      "k": "e8beaa91ec",
+      "fr": "Reforestation",
+      "es": "Reforestación"
+    },
+    {
+      "k": "c467d7c649",
+      "fr": "L'esprit Zonier veut se venger de l'agriculteur qui l'a assassiné. Il vous a demandé d'être son bras vengeur. Demonis : branche de dénonciation, enquête sur les traces de l’embuscade plutôt qu’un combat non documenté. Rendez-vous avec .fouiller en [-85,-42] de 19 h à minuit, heure de Paris.",
+      "es": "El espíritu Zonier quiere vengarse del agricultor que lo asesinó. Te ha pedido que seas su brazo vengador. Demonis: rama de denuncia, investiga las huellas de la emboscada en lugar de un combate no documentado. Cita con .fouiller en [-85,-42] de 19 h a medianoche, hora de París."
+    },
+    {
+      "k": "2ffd68fa59",
+      "fr": "Meurtre de sang-froid",
+      "es": "Asesinato a sangre fría"
+    },
+    {
+      "k": "1d7ad5fb9d",
+      "fr": "Pendant que Djauns surveille son trésor, vous devez récupérer un attelage de chienchiens des neiges et le lui apporter. Le temps vous est compté. Demonis : trente minutes depuis acceptation, aller-retour inclus. Retrait .fouiller [-81,-46], rapport à Djauns [-54,-74]. Après expiration, nouveau départ chez Djauns. Transport personnel sans compagnon affiché ; délai et reprise adaptés.",
+      "es": "Mientras Djauns vigila su tesoro, debes recuperar un tiro de perritos de nieve y llevárselo. El tiempo corre. Demonis: treinta minutos desde la aceptación, ida y vuelta incluidas. Recogida con .fouiller [-81,-46], informe a Djauns [-54,-74]. Tras expirar, nuevo comienzo con Djauns. Transporte personal sin compañero visible; plazo y reanudación adaptados."
+    },
+    {
+      "k": "fffeb513ac",
+      "fr": "A vive allure",
+      "es": "A toda velocidad"
+    },
+    {
+      "k": "ce9dff2699",
+      "fr": "Larry Tutthe a besoin d'un nouvel assistant et il vous a chargé du recrutement. Demonis : Gaston te suit jusqu’à Larry, sans combat ; après la remise, il reste à son poste. Les quatre inspections se font avec .fouiller, avant le rapport, la caisse de Valy et sa livraison.",
+      "es": "Larry Tutthe necesita un nuevo ayudante y te ha encargado la contratación. Demonis: Gaston te sigue hasta Larry, sin combate; tras la entrega, se queda en su puesto. Las cuatro inspecciones se hacen con .fouiller, antes del informe, la caja de Valy y su entrega."
+    },
+    {
+      "k": "a754ce9d38",
+      "fr": "Mets tes bottes",
+      "es": "Ponte tus botas"
+    },
+    {
+      "k": "f7535f87c4",
+      "fr": "Larry Tutthe est débordé et a besoin d'un coup de main. Demonis : Gaston te suit jusqu’à Larry, sans combat ; après la remise, il reste à son poste. Les quatre inspections se font avec .fouiller, avant le rapport, la caisse de Valy et sa livraison.",
+      "es": "Larry Tutthe está desbordado y necesita una mano. Demonis: Gaston te sigue hasta Larry, sin combate; tras la entrega, se queda en su puesto. Las cuatro inspecciones se hacen con .fouiller, antes del informe, la caja de Valy y su entrega."
+    },
+    {
+      "k": "5d217485d8",
+      "fr": "Extrait d'une inspection",
+      "es": "Extracto de una inspección"
+    },
+    {
+      "k": "bd91c38711",
+      "fr": "Vous avez remarqué que le crystal de résonance vibrait plus fort dans les crocs de verre. Demonis : recherche acceptée chez Asselo avant de combattre pour trouver le crystal. Présente-le sans le donner, effectue les trois résonances avec .fouiller aux coordonnées du journal, puis remets-le définitivement à Asselo.",
+      "es": "Has notado que el cristal de resonancia vibraba más fuerte en los colmillos de cristal. Demonis: búsqueda aceptada con Asselo antes de combatir para encontrar el cristal. Preséntalo sin entregarlo, realiza las tres resonancias con .fouiller en las coordenadas del diario, luego entrégaselo definitivamente a Asselo."
+    },
+    {
+      "k": "7c95fb4734",
+      "fr": "La mémoire du crystal",
+      "es": "La memoria del cristal"
+    },
+    {
+      "k": "c96b56e4e6",
+      "fr": "Les cristaux des crocs de verre sont entrés en résonance. Il vous faut à présent trouver quelqu'un capable de vous expliquer ce phénomène. Demonis : recherche acceptée chez Asselo avant de combattre pour trouver le crystal. Présente-le sans le donner, effectue les trois résonances avec .fouiller aux coordonnées du journal, puis remets-le définitivement à Asselo.",
+      "es": "Los cristales de los colmillos de cristal han entrado en resonancia. Ahora debes encontrar a alguien capaz de explicarte este fenómeno. Demonis: búsqueda aceptada con Asselo antes de combatir para encontrar el cristal. Preséntalo sin entregarlo, realiza las tres resonancias con .fouiller en las coordenadas del diario, luego entrégaselo definitivamente a Asselo."
+    },
+    {
+      "k": "829012b4d2",
+      "fr": "La chanteuse crystal",
+      "es": "La cantante cristal"
+    },
+    {
+      "k": "527b195030",
+      "fr": "Mac Givré a besoin de main-d'oeuvre qualifiée. Vous devez convaincre la Maire de Frigost de le laisser prospecter dans la bourgade.",
+      "es": "Mac Givré necesita mano de obra cualificada. Debes convencer a la alcaldesa de Frigost para que le deje prospectar en la aldea."
+    },
+    {
+      "k": "086b027c50",
+      "fr": "Hiver un jour, hiver toujours",
+      "es": "Invierno un día, invierno siempre"
+    },
+    {
+      "k": "31dcafa46f",
+      "fr": "Craignant la propagation du rube, Mac Givré a besoin de plusieurs vaccins.",
+      "es": "Temiendo la propagación del rube, Mac Givré necesita varias vacunas."
+    },
+    {
+      "k": "e0582b31f0",
+      "fr": "Vous devez trouver une utilité à l'oeuf de larve dans la ruche des gloursons.",
+      "es": "Debes encontrar una utilidad al huevo de larva de la colmena de los gloursons."
+    },
+    {
+      "k": "2074189bc5",
+      "fr": "Visite de l'hexagone",
+      "es": "Visita al hexágono"
+    },
+    {
+      "k": "5a8031ddbc",
+      "fr": "L'agent de la compagnie Asfog et Fils a été agressé près des chaudières et vous a demandé d'enquêter.",
+      "es": "El agente de la compañía Asfog e Hijos fue agredido cerca de las calderas y te ha pedido que investigues."
+    },
+    {
+      "k": "a962a6c5ce",
+      "fr": "Dolores Kimo vous a avoué qu'elle a enseigné des méthodes de sabotage à des ouvriers du lac. L'enquête continue.",
+      "es": "Dolores Kimo te ha confesado que enseñó métodos de sabotaje a obreros del lago. La investigación continúa."
+    },
+    {
+      "k": "50397c6548",
+      "fr": "Vous avez trouvé une Plume Vibrante de mansot, mais impossible de connaître son utilité. Heureusement, vous avez entendu certains pêcheurs en parler en citant Kyrie Lawache. Peut-être pourra-t-elle vous en dire plus.",
+      "es": "Has encontrado una Pluma Vibrante de mansot, pero es imposible saber para qué sirve. Afortunadamente, oíste a algunos pescadores hablar de ella citando a Kyrie Lawache. Quizá ella pueda decirte más."
+    },
+    {
+      "k": "d13f7e64f8",
+      "fr": "C'est l'heure de l'apéwicube",
+      "es": "Es hora del apéwicubo"
+    },
+    {
+      "k": "7a1cb3a1d6",
+      "fr": "Vous devez vaincre votre adversaire en un seul combat. Bonne chance.",
+      "es": "Debes vencer a tu adversario en un solo combate. Buena suerte."
+    },
+    {
+      "k": "0831050b80",
+      "fr": "Combat loyal",
+      "es": "Combate limpio"
+    },
+    {
+      "k": "9892e5ba02",
+      "fr": "Vous devez remettre discrètement la lettre à Abdhoul Heure.",
+      "es": "Debes entregar la carta discretamente a Abdhoul Heure."
+    },
+    {
+      "k": "f8671bfca9",
+      "fr": "Remettre la lettre à Abdhoul Heure",
+      "es": "Entregar la carta a Abdhoul Heure"
+    },
+    {
+      "k": "f55b5852bb",
+      "fr": "Vous devez remettre discrètement la lettre à Jean-Pierre Kofkof.",
+      "es": "Debes entregar la carta discretamente a Jean-Pierre Kofkof."
+    },
+    {
+      "k": "9e77f26838",
+      "fr": "Remettre la lettre à Jean-Pierre Kofkof",
+      "es": "Entregar la carta a Jean-Pierre Kofkof"
+    }
   ]
 }

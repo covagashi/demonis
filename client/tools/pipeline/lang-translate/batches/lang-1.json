@@ -2,228 +2,1120 @@
   "id": "lang-1",
   "glossary": [],
   "items": [
-    {"k":"c2bb0abd85","fr":"Permet d'afficher temporairement votre personnage à un niveau modulé.","es":null},
-    {"k":"56e7f3b3dd","fr":"Réinitialiser les caractéristiques du personnage.","es":null},
-    {"k":"ac61c270c0","fr":"La Sagesse améliore notamment les gains d'expérience et les esquives.","es":null},
-    {"k":"7298d9657e","fr":"Niveau actuel","es":null},
-    {"k":"4ed06b3335","fr":"Cette opération libérera un emplacement de vente.","es":null},
-    {"k":"e8225d3d67","fr":"Valeur totale mise en vente","es":null},
-    {"k":"342d3014e6","fr":"Action impossible : votre personnage est occupé.","es":null},
-    {"k":"69724900ec","fr":"Vérification des versions...","es":null},
-    {"k":"3be8c1d8dc","fr":"Vérification de la dernière version","es":null},
-    {"k":"a83c13621b","fr":"Choisissez une réponse","es":null},
-    {"k":"2b9e32eb87","fr":"Choisissez une configuration","es":null},
-    {"k":"c2bfd37e4e","fr":"Cliquer pour rejoindre le combat en spectateur","es":null},
-    {"k":"805470cef6","fr":"Informations complémentaires","es":null},
-    {"k":"754164850f","fr":"Configuration","es":null},
-    {"k":"a5fac40f2d","fr":"Fichier de configuration chargé","es":null},
-    {"k":"9ca38e9df2","fr":"Voulez-vous verrouiller cet objet ?","es":null},
-    {"k":"5bc606a4f7","fr":"Voulez-vous réinitialiser vos caractéristiques ?","es":null},
-    {"k":"20d11bbfb4","fr":"Confirmer la réinitialisation complète des caractéristiques et du parchotage ?","es":null},
-    {"k":"65d578fb30","fr":"Confirmer la réinitialisation des caractéristiques en conservant le parchotage ?","es":null},
-    {"k":"3dcf3134cb","fr":"Équilibre global","es":null},
-    {"k":"129ffff9f5","fr":"Continuer","es":null},
-    {"k":"c95cec08b4","fr":"Copier les journaux","es":null},
-    {"k":"9868c4a524","fr":"Le fichier %1 téléchargé depuis %2 est corrompu (%3 octets).","es":null},
-    {"k":"8892e05ec9","fr":"Configuration actuelle : %1","es":null},
-    {"k":"ac5e915289","fr":"Version actuelle du fichier de langue : %1","es":null},
-    {"k":"cf9b3e0735","fr":"Cette modification rendrait l'ensemble personnalisé invalide.","es":null},
-    {"k":"3783b32a9c","fr":"Sondage du %1","es":null},
-    {"k":"deddabbd81","fr":"Mode débogage activé","es":null},
-    {"k":"15ed9de142","fr":"Voulez-vous réinitialiser tous les classements ?","es":null},
-    {"k":"53a07d8c6f","fr":"Voulez-vous réinitialiser ce classement ?","es":null},
-    {"k":"dc7af0fadc","fr":"Classement des donjons selon les performances enregistrées.","es":null},
-    {"k":"06d7e88967","fr":"Cette action est impossible dans votre état actuel.","es":null},
-    {"k":"7aa2a999ad","fr":"Action impossible : vous ne possédez pas ce sort.","es":null},
-    {"k":"245ad0e4be","fr":"Aucun port réseau disponible au-delà du port 1024.","es":null},
-    {"k":"268302efb7","fr":"Expire le %1","es":null},
-    {"k":"30a51df8b2","fr":"Ce cadeau expire le %1.","es":null},
-    {"k":"811639b50a","fr":"Ces cadeaux expirent le %1.","es":null},
-    {"k":"bb09d550e8","fr":"Fin du combat","es":null},
-    {"k":"e1246e187e","fr":"L'historique de ce combat n'est plus disponible.","es":null},
-    {"k":"ae4ddad144","fr":"Fichier %1 chargé depuis %2","es":null},
-    {"k":"653e9a01a0","fr":"en vente à %1","es":null},
-    {"k":"d45089940c","fr":"Fragments","es":null},
-    {"k":"6240e3408d","fr":"Règles de conduite de la guilde","es":null},
-    {"k":"258362336c","fr":"Se téléporter vers cette maison de guilde","es":null},
-    {"k":"89778475ca","fr":"Aucune information de guilde n'a été renseignée.","es":null},
-    {"k":"443f387e19","fr":"Informations visibles par les membres de la guilde.","es":null},
-    {"k":"d8cdd6f251","fr":"%1 effectue un coup critique avec %2.","es":null},
-    {"k":"14b21ed17a","fr":"Défendre le percepteur","es":null},
-    {"k":"9b028cc1bc","fr":"Utilisez les parchemins de sort pour améliorer votre capital de points de sort.","es":null},
-    {"k":"abc5aff4c5","fr":"Indice permettant de trouver la clé","es":null},
-    {"k":"a21317bcae","fr":"Maison","es":null},
-    {"k":"acb3b6fa47","fr":"Impossible de télécharger le fichier %1 depuis %2.","es":null},
-    {"k":"5951c488d7","fr":"Impossible de récupérer le fichier %1.","es":null},
-    {"k":"78f0731938","fr":"Impossible de joindre le serveur %1.","es":null},
-    {"k":"0eb5ed506e","fr":"Information","es":null},
-    {"k":"c675272b88","fr":"Hérité de %1","es":null},
-    {"k":"a39ec8294c","fr":"Initialisation terminée","es":null},
-    {"k":"0cb15b01f5","fr":"Invasion","es":null},
-    {"k":"692a909cbc","fr":"Classement des invasions selon les performances enregistrées.","es":null},
-    {"k":"2b016a9b5e","fr":"%1 se trouve en jeu sur %2 (%3).","es":null},
-    {"k":"b6887056a8","fr":"%1 : équipé","es":null},
-    {"k":"2380c08c40","fr":"Cet objet lié ne peut pas être vendu.","es":null},
-    {"k":"6f91255e8f","fr":"%1 : non équipé","es":null},
-    {"k":"0b8a4d1519","fr":"Donjons encore disponibles avec le trousseau :","es":null},
-    {"k":"4b0a69e1dd","fr":"Aucun donjon n’est actuellement disponible avec le trousseau.","es":null},
-    {"k":"439c564338","fr":"Le trousseau se réinitialise chaque semaine, tous les 7 jours, lors de votre connexion.","es":null},
-    {"k":"40a1dd8272","fr":"Aide","es":null},
-    {"k":"59b5ef4c92","fr":"Joindre mon historique de discussion","es":null},
-    {"k":"9d4358b41d","fr":"Ajoute l'historique récent de discussion au signalement.","es":null},
-    {"k":"6cc2855d1f","fr":"Chargement du fichier de configuration","es":null},
-    {"k":"21ed9f9fba","fr":"Chargement du fichier de langue","es":null},
-    {"k":"1927148af7","fr":"Chargement des modules","es":null},
-    {"k":"5271c052cd","fr":"Chargement des fichiers supplémentaires","es":null},
-    {"k":"eacca7b7c3","fr":"Verrouillé","es":null},
-    {"k":"65b9ee952e","fr":"Verrouiller l'objet","es":null},
-    {"k":"2917a448d3","fr":"Verrouiller l'objet pendant 1 mois","es":null},
-    {"k":"27e9b94a7f","fr":"Verrouiller l'objet pendant 1 semaine","es":null},
-    {"k":"d712688bfe","fr":"Donjon","es":null},
-    {"k":"0c97c37444","fr":"Marquer le signalement sélectionné","es":null},
-    {"k":"b812c1ff17","fr":"Marquer tous les signalements","es":null},
-    {"k":"ab4ae14d2b","fr":"Modifié le %1 par %2","es":null},
-    {"k":"61df2f8556","fr":"Prix moyen : %1","es":null},
-    {"k":"8649472c15","fr":"Module chargé : %1","es":null},
-    {"k":"d6b0226b29","fr":"%1 places, %2 objets d'élevage maximum","es":null},
-    {"k":"ac90426543","fr":"Objets à détruire : %1 / %2","es":null},
-    {"k":"1b58d4ef21","fr":"Concasseur de monstres","es":null},
-    {"k":"3337f91bc3","fr":"Tours totaux","es":null},
-    {"k":"26fbb93589","fr":"Une nouvelle version du fichier de langue est disponible : %1","es":null},
-    {"k":"df234dd5f5","fr":"Changer l'état","es":null},
-    {"k":"46cb7f7f1d","fr":"Nouvel état","es":null},
-    {"k":"f890f8cc1e","fr":"Ajouter au signalement de modération","es":null},
-    {"k":"e107979204","fr":"Menu d'administration sur","es":null},
-    {"k":"e0a5541e9a","fr":"Retour aux catégories","es":null},
-    {"k":"9d6ee5c300","fr":"Contexte de la cible","es":null},
-    {"k":"add610ed22","fr":"Quitter le signalement","es":null},
-    {"k":"679c6b10ea","fr":"Conversation liée","es":null},
-    {"k":"1d77431d55","fr":"Marquer tous les signalements de la catégorie","es":null},
-    {"k":"fd186f89ea","fr":"Signalement suivant","es":null},
-    {"k":"8d8552b80b","fr":"Ouvrir le menu d'administration de la cible","es":null},
-    {"k":"9bb4a71f3b","fr":"Ouvrir le menu d'administration du rapporteur","es":null},
-    {"k":"8fd04bf3a1","fr":"Sélectionnez une catégorie","es":null},
-    {"k":"ef2db461ac","fr":"Signalement précédent","es":null},
-    {"k":"5c6d952ee3","fr":"Contexte du rapporteur","es":null},
-    {"k":"42d66add09","fr":"Note du rapporteur","es":null},
-    {"k":"f72ac60f2c","fr":"Rapporteur","es":null},
-    {"k":"3bc2b4f4d7","fr":"Signalements déjà traités","es":null},
-    {"k":"6b38300a25","fr":"Catégorie","es":null},
-    {"k":"a88b7150b5","fr":"Nombre de signalements","es":null},
-    {"k":"64cd94a9e5","fr":"Signalements à traiter","es":null},
-    {"k":"06b4c0d8e8","fr":"Signalement sélectionné","es":null},
-    {"k":"dc64df7ed9","fr":"Score total","es":null},
-    {"k":"7624749f0e","fr":"Accès non débloqué","es":null},
-    {"k":"6e454ccfd1","fr":"Aucune description n'est disponible pour cette catégorie.","es":null},
-    {"k":"e9702858de","fr":"Aucun fichier %1 local n'a été trouvé pour %2.","es":null},
-    {"k":"29010ee87e","fr":"Aucune nouvelle version disponible","es":null},
-    {"k":"ba5d3b3b5f","fr":"Sans propriétaire","es":null},
-    {"k":"aae9aa203b","fr":"Objectif %1 terminé","es":null},
-    {"k":"c9b28a8216","fr":"Objectif %1 non terminé","es":null},
-    {"k":"01a5e69078","fr":"Animations de combat","es":null},
-    {"k":"cf9642c7d1","fr":"Surcharge","es":null},
-    {"k":"f53a5e18f3","fr":"Sorts de parchomancie","es":null},
-    {"k":"1eede0cb94","fr":"Passif","es":null},
-    {"k":"464d6e8540","fr":"Défenseur prioritaire","es":null},
-    {"k":"4998031d01","fr":"Suivi de progression","es":null},
-    {"k":"05f88b0448","fr":"Quête %1 terminée","es":null},
-    {"k":"d33c88f77c","fr":"Quête %1 en cours","es":null},
-    {"k":"99f65bf263","fr":"Quête %1 non terminée","es":null},
-    {"k":"903b45357a","fr":"Quête %1 non commencée","es":null},
-    {"k":"ed10452eb2","fr":"Classement","es":null},
-    {"k":"a76054216b","fr":"Raffiner","es":null},
-    {"k":"805ae62d81","fr":"L'inscription a échoué.","es":null},
-    {"k":"e8fffefad5","fr":"Relique","es":null},
-    {"k":"ac959fb35c","fr":"Retirer l'apparence cérémonielle","es":null},
-    {"k":"ff2390b9a8","fr":"Joueur signalé","es":null},
-    {"k":"37108aeb69","fr":"Voulez-vous signaler ce joueur à la modération ?","es":null},
-    {"k":"da78673da2","fr":"Le signalement a bien été transmis à la modération.","es":null},
-    {"k":"9ec4827bc0","fr":"Réinitialiser tous les filtres","es":null},
-    {"k":"de7b8fe5d6","fr":"Réinitialiser le familier","es":null},
-    {"k":"1a6d9376c4","fr":"Voulez-vous réinitialiser ce familier ?","es":null},
-    {"k":"4bf4628de1","fr":"Réinitialiser les caractéristiques","es":null},
-    {"k":"22560d8110","fr":"Choisissez le mode de réinitialisation.\n\nOui : Réinitialiser en conservant le parchotage.\nNon : Réinitialiser complètement, parchotage compris.","es":null},
-    {"k":"bfb3a6eeef","fr":"Réinitialiser le sondage","es":null},
-    {"k":"cda8534b0f","fr":"Clic droit pour afficher les détails de l'objet.","es":null},
-    {"k":"dede4488fc","fr":"Classement Rushu selon les performances enregistrées.","es":null},
-    {"k":"fc9c050a8f","fr":"Enregistrer le sondage","es":null},
-    {"k":"489f487724","fr":"Score","es":null},
-    {"k":"9707019404","fr":"Serveur","es":null},
-    {"k":"a78c2c32b5","fr":"Le serveur est complet et votre compte ne dispose pas de l'accès prioritaire requis.","es":null},
-    {"k":"65716dcf32","fr":"Afficher les journaux","es":null},
-    {"k":"7ab9b9007b","fr":"Deck de sorts","es":null},
-    {"k":"07efa0d30b","fr":"Ce sort est équipé dans le deck actuel.","es":null},
-    {"k":"63f57c3d44","fr":"Vous ne possédez pas ce sort.","es":null},
-    {"k":"0baf9d2a20","fr":"Vous possédez ce sort.","es":null},
-    {"k":"93edf5afa0","fr":"Démarrage","es":null},
-    {"k":"ac8952a1ac","fr":"Étape %1 terminée","es":null},
-    {"k":"c8ac3c0ef9","fr":"Étape %1 en cours","es":null},
-    {"k":"28e39c2740","fr":"Étape %1 non terminée","es":null},
-    {"k":"40c4ef0749","fr":"Étape %1 non commencée","es":null},
-    {"k":"f597504447","fr":"Probabilité de réussite","es":null},
-    {"k":"aa7c93479a","fr":"Sondage","es":null},
-    {"k":"de900bd9fe","fr":"Clé trouvée","es":null},
-    {"k":"b583769670","fr":"Clé pas encore trouvée","es":null},
-    {"k":"fa399a469b","fr":"Étape terminée","es":null},
-    {"k":"c5e92be44b","fr":"Étape pas encore terminée","es":null},
-    {"k":"b41e6c43dd","fr":"Cette étape n'est pas encore débloquée.","es":null},
-    {"k":"3766074369","fr":"Progressez dans les étapes précédentes pour débloquer celle-ci.","es":null},
-    {"k":"324b2c848d","fr":"Percepteur","es":null},
-    {"k":"33a34dde8c","fr":"Ce percepteur appartient à votre guilde.","es":null},
-    {"k":"d9422ad20d","fr":"Consultez les règles spécifiques de ce serveur Temporis avant de poursuivre.","es":null},
-    {"k":"7f0fa77789","fr":"Tempotons","es":null},
-    {"k":"d997995601","fr":"Les récompenses","es":null},
-    {"k":"bc7088f624","fr":"Points de vie totaux : %1","es":null},
-    {"k":"e325677f7d","fr":"Informations sur les sorts de classe disponibles pour cette édition Temporis.","es":null},
-    {"k":"cc5cc25950","fr":"Composez votre deck avec les sorts débloqués dans votre collection.","es":null},
-    {"k":"1af2432b79","fr":"Retirer ce sort du deck","es":null},
-    {"k":"fadaffe588","fr":"Aucun sort ne correspond aux filtres sélectionnés.","es":null},
-    {"k":"90a2831a1d","fr":"Progression de la collection","es":null},
-    {"k":"8447a2f4e3","fr":"Afficher les sorts possédés","es":null},
-    {"k":"a5f1fd7d67","fr":"Afficher les sorts non possédés","es":null},
-    {"k":"aeaa7d6579","fr":"Afficher les sorts équipés","es":null},
-    {"k":"ddef0831aa","fr":"Afficher tous les sorts","es":null},
-    {"k":"eb840d5682","fr":"Temps d'invasion actuel : %1","es":null},
-    {"k":"d32c1ac598","fr":"Ajouter des fragments","es":null},
-    {"k":"a9770b7da0","fr":"Ajouter %1","es":null},
-    {"k":"c6bb87bf9b","fr":"Ajouter une relique","es":null},
-    {"k":"cdd737b17c","fr":"Choisissez un donjon","es":null},
-    {"k":"96622a8944","fr":"Choisissez une zone d'invasion","es":null},
-    {"k":"6d80319d0a","fr":"Coût : %1 fragments pour le palier %2","es":null},
-    {"k":"6f29af0f69","fr":"Temps : %1","es":null},
-    {"k":"d4c7d668b9","fr":"Sélectionnez un donjon pour consulter sa progression et son classement.","es":null},
-    {"k":"300c48e7db","fr":"Équipement maître","es":null},
-    {"k":"60177e445b","fr":"Sélectionnez une invasion pour consulter sa progression.","es":null},
-    {"k":"41dbf82865","fr":"Cette zone n'est pas encore validée.","es":null},
-    {"k":"37f2ed0ab6","fr":"Temps avant l'invasion : %1","es":null},
-    {"k":"36f9bc885d","fr":"Amélioration impossible : objet requis manquant.","es":null},
-    {"k":"711e784bc0","fr":"Amélioration impossible : quantité de fragments insuffisante.","es":null},
-    {"k":"4b3dd8603c","fr":"Amélioration impossible : relique requise manquante.","es":null},
-    {"k":"4e8ecf6259","fr":"Amélioration impossible : palier non débloqué.","es":null},
-    {"k":"022236a3ed","fr":"Amélioration impossible dans l'état actuel.","es":null},
-    {"k":"2c1193b015","fr":"Zone validée.","es":null},
-    {"k":"75f6425b91","fr":"Boss de la zone validé.","es":null},
-    {"k":"bc62920c7f","fr":"Monstres de la zone validés.","es":null},
-    {"k":"b5e7720ed3","fr":"Type de nœud inconnu","es":null},
-    {"k":"c2a80736e6","fr":"Déverrouiller l'objet","es":null},
-    {"k":"e5a1f1ee24","fr":"Mise à jour du fichier %1","es":null},
-    {"k":"f61e195647","fr":"Mise à jour de %1 terminée depuis %2","es":null},
-    {"k":"bfe81f224d","fr":"Améliorer","es":null},
-    {"k":"be4220f720","fr":"Valider","es":null},
-    {"k":"74e0b9c80d","fr":"Attention","es":null},
-    {"k":"9b7f5d2546","fr":"Ouvrir le sondage","es":null},
-    {"k":"45c518aeeb","fr":"Animer la barre de points de vie","es":null},
-    {"k":"31957133bb","fr":"Rendre anonymes les événements de jeu","es":null},
-    {"k":"6303b22fbf","fr":"Style d'affichage des points","es":null},
-    {"k":"2824633677","fr":"Regrouper les dégâts","es":null},
-    {"k":"88a6d87196","fr":"Afficher les points de vie sous forme de barre","es":null},
-    {"k":"21d58b2b77","fr":"Classique","es":null},
-    {"k":"1c49180510","fr":"Moderne","es":null},
-    {"k":"7f61de8755","fr":"Se téléporter","es":null},
-    {"k":"9549701329","fr":"Utilisez le raccourci dédié pour lancer ce sort sur vous-même","es":null},
-    {"k":"815276e147","fr":"Non désenvoûtable","es":null},
-    {"k":"357e2cca89","fr":"Détails des caractéristiques","es":null},
-    {"k":"e468241127","fr":"Améliorable","es":null},
-    {"k":"12d7d51800","fr":"supplémentaire","es":null}
+    {
+      "k": "c2bb0abd85",
+      "fr": "Permet d'afficher temporairement votre personnage à un niveau modulé.",
+      "es": "Permite mostrar temporalmente tu personaje a un nivel modulado."
+    },
+    {
+      "k": "56e7f3b3dd",
+      "fr": "Réinitialiser les caractéristiques du personnage.",
+      "es": "Restablecer las características del personaje."
+    },
+    {
+      "k": "ac61c270c0",
+      "fr": "La Sagesse améliore notamment les gains d'expérience et les esquives.",
+      "es": "La Sabiduría mejora, entre otras cosas, las ganancias de experiencia y las esquivas."
+    },
+    {
+      "k": "7298d9657e",
+      "fr": "Niveau actuel",
+      "es": "Nivel actual"
+    },
+    {
+      "k": "4ed06b3335",
+      "fr": "Cette opération libérera un emplacement de vente.",
+      "es": "Esta operación liberará un espacio de venta."
+    },
+    {
+      "k": "e8225d3d67",
+      "fr": "Valeur totale mise en vente",
+      "es": "Valor total puesto a la venta"
+    },
+    {
+      "k": "342d3014e6",
+      "fr": "Action impossible : votre personnage est occupé.",
+      "es": "Acción imposible: tu personaje está ocupado."
+    },
+    {
+      "k": "69724900ec",
+      "fr": "Vérification des versions...",
+      "es": "Comprobando versiones..."
+    },
+    {
+      "k": "3be8c1d8dc",
+      "fr": "Vérification de la dernière version",
+      "es": "Comprobando la última versión"
+    },
+    {
+      "k": "a83c13621b",
+      "fr": "Choisissez une réponse",
+      "es": "Elige una respuesta"
+    },
+    {
+      "k": "2b9e32eb87",
+      "fr": "Choisissez une configuration",
+      "es": "Elige una configuración"
+    },
+    {
+      "k": "c2bfd37e4e",
+      "fr": "Cliquer pour rejoindre le combat en spectateur",
+      "es": "Haz clic para unirte al combate como espectador"
+    },
+    {
+      "k": "805470cef6",
+      "fr": "Informations complémentaires",
+      "es": "Información complementaria"
+    },
+    {
+      "k": "754164850f",
+      "fr": "Configuration",
+      "es": "Configuración"
+    },
+    {
+      "k": "a5fac40f2d",
+      "fr": "Fichier de configuration chargé",
+      "es": "Archivo de configuración cargado"
+    },
+    {
+      "k": "9ca38e9df2",
+      "fr": "Voulez-vous verrouiller cet objet ?",
+      "es": "¿Quieres bloquear este objeto?"
+    },
+    {
+      "k": "5bc606a4f7",
+      "fr": "Voulez-vous réinitialiser vos caractéristiques ?",
+      "es": "¿Quieres restablecer tus características?"
+    },
+    {
+      "k": "20d11bbfb4",
+      "fr": "Confirmer la réinitialisation complète des caractéristiques et du parchotage ?",
+      "es": "¿Confirmas el restablecimiento completo de las características y del parchoteo?"
+    },
+    {
+      "k": "65d578fb30",
+      "fr": "Confirmer la réinitialisation des caractéristiques en conservant le parchotage ?",
+      "es": "¿Confirmas el restablecimiento de las características conservando el parchoteo?"
+    },
+    {
+      "k": "3dcf3134cb",
+      "fr": "Équilibre global",
+      "es": "Equilibrio global"
+    },
+    {
+      "k": "129ffff9f5",
+      "fr": "Continuer",
+      "es": "Continuar"
+    },
+    {
+      "k": "c95cec08b4",
+      "fr": "Copier les journaux",
+      "es": "Copiar los registros"
+    },
+    {
+      "k": "9868c4a524",
+      "fr": "Le fichier %1 téléchargé depuis %2 est corrompu (%3 octets).",
+      "es": "El archivo %1 descargado desde %2 está dañado (%3 bytes)."
+    },
+    {
+      "k": "8892e05ec9",
+      "fr": "Configuration actuelle : %1",
+      "es": "Configuración actual: %1"
+    },
+    {
+      "k": "ac5e915289",
+      "fr": "Version actuelle du fichier de langue : %1",
+      "es": "Versión actual del archivo de idioma: %1"
+    },
+    {
+      "k": "cf9b3e0735",
+      "fr": "Cette modification rendrait l'ensemble personnalisé invalide.",
+      "es": "Este cambio dejaría el conjunto personalizado inválido."
+    },
+    {
+      "k": "3783b32a9c",
+      "fr": "Sondage du %1",
+      "es": "Encuesta del %1"
+    },
+    {
+      "k": "deddabbd81",
+      "fr": "Mode débogage activé",
+      "es": "Modo depuración activado"
+    },
+    {
+      "k": "15ed9de142",
+      "fr": "Voulez-vous réinitialiser tous les classements ?",
+      "es": "¿Quieres restablecer todas las clasificaciones?"
+    },
+    {
+      "k": "53a07d8c6f",
+      "fr": "Voulez-vous réinitialiser ce classement ?",
+      "es": "¿Quieres restablecer esta clasificación?"
+    },
+    {
+      "k": "dc7af0fadc",
+      "fr": "Classement des donjons selon les performances enregistrées.",
+      "es": "Clasificación de mazmorras según los resultados registrados."
+    },
+    {
+      "k": "06d7e88967",
+      "fr": "Cette action est impossible dans votre état actuel.",
+      "es": "Esta acción no es posible en tu estado actual."
+    },
+    {
+      "k": "7aa2a999ad",
+      "fr": "Action impossible : vous ne possédez pas ce sort.",
+      "es": "Acción imposible: no posees este hechizo."
+    },
+    {
+      "k": "245ad0e4be",
+      "fr": "Aucun port réseau disponible au-delà du port 1024.",
+      "es": "No hay ningún puerto de red disponible por encima del 1024."
+    },
+    {
+      "k": "268302efb7",
+      "fr": "Expire le %1",
+      "es": "Caduca el %1"
+    },
+    {
+      "k": "30a51df8b2",
+      "fr": "Ce cadeau expire le %1.",
+      "es": "Este regalo caduca el %1."
+    },
+    {
+      "k": "811639b50a",
+      "fr": "Ces cadeaux expirent le %1.",
+      "es": "Estos regalos caducan el %1."
+    },
+    {
+      "k": "bb09d550e8",
+      "fr": "Fin du combat",
+      "es": "Fin del combate"
+    },
+    {
+      "k": "e1246e187e",
+      "fr": "L'historique de ce combat n'est plus disponible.",
+      "es": "El historial de este combate ya no está disponible."
+    },
+    {
+      "k": "ae4ddad144",
+      "fr": "Fichier %1 chargé depuis %2",
+      "es": "Archivo %1 cargado desde %2"
+    },
+    {
+      "k": "653e9a01a0",
+      "fr": "en vente à %1",
+      "es": "en venta a %1"
+    },
+    {
+      "k": "d45089940c",
+      "fr": "Fragments",
+      "es": "Fragmentos"
+    },
+    {
+      "k": "6240e3408d",
+      "fr": "Règles de conduite de la guilde",
+      "es": "Reglas de conducta del gremio"
+    },
+    {
+      "k": "258362336c",
+      "fr": "Se téléporter vers cette maison de guilde",
+      "es": "Teletransportarse a esta casa de gremio"
+    },
+    {
+      "k": "89778475ca",
+      "fr": "Aucune information de guilde n'a été renseignée.",
+      "es": "No se ha indicado ninguna información del gremio."
+    },
+    {
+      "k": "443f387e19",
+      "fr": "Informations visibles par les membres de la guilde.",
+      "es": "Información visible para los miembros del gremio."
+    },
+    {
+      "k": "d8cdd6f251",
+      "fr": "%1 effectue un coup critique avec %2.",
+      "es": "%1 realiza un golpe crítico con %2."
+    },
+    {
+      "k": "14b21ed17a",
+      "fr": "Défendre le percepteur",
+      "es": "Defender al recaudador"
+    },
+    {
+      "k": "9b028cc1bc",
+      "fr": "Utilisez les parchemins de sort pour améliorer votre capital de points de sort.",
+      "es": "Usa los pergaminos de hechizo para mejorar tu capital de puntos de hechizo."
+    },
+    {
+      "k": "abc5aff4c5",
+      "fr": "Indice permettant de trouver la clé",
+      "es": "Pista para encontrar la llave"
+    },
+    {
+      "k": "a21317bcae",
+      "fr": "Maison",
+      "es": "Casa"
+    },
+    {
+      "k": "acb3b6fa47",
+      "fr": "Impossible de télécharger le fichier %1 depuis %2.",
+      "es": "No se ha podido descargar el archivo %1 desde %2."
+    },
+    {
+      "k": "5951c488d7",
+      "fr": "Impossible de récupérer le fichier %1.",
+      "es": "No se ha podido recuperar el archivo %1."
+    },
+    {
+      "k": "78f0731938",
+      "fr": "Impossible de joindre le serveur %1.",
+      "es": "No se ha podido conectar con el servidor %1."
+    },
+    {
+      "k": "0eb5ed506e",
+      "fr": "Information",
+      "es": "Información"
+    },
+    {
+      "k": "c675272b88",
+      "fr": "Hérité de %1",
+      "es": "Heredado de %1"
+    },
+    {
+      "k": "a39ec8294c",
+      "fr": "Initialisation terminée",
+      "es": "Inicialización terminada"
+    },
+    {
+      "k": "0cb15b01f5",
+      "fr": "Invasion",
+      "es": "Invasión"
+    },
+    {
+      "k": "692a909cbc",
+      "fr": "Classement des invasions selon les performances enregistrées.",
+      "es": "Clasificación de invasiones según los resultados registrados."
+    },
+    {
+      "k": "2b016a9b5e",
+      "fr": "%1 se trouve en jeu sur %2 (%3).",
+      "es": "%1 se encuentra en juego en %2 (%3)."
+    },
+    {
+      "k": "b6887056a8",
+      "fr": "%1 : équipé",
+      "es": "%1: equipado"
+    },
+    {
+      "k": "2380c08c40",
+      "fr": "Cet objet lié ne peut pas être vendu.",
+      "es": "Este objeto vinculado no se puede vender."
+    },
+    {
+      "k": "6f91255e8f",
+      "fr": "%1 : non équipé",
+      "es": "%1: no equipado"
+    },
+    {
+      "k": "0b8a4d1519",
+      "fr": "Donjons encore disponibles avec le trousseau :",
+      "es": "Mazmorras todavía disponibles con el manojo:"
+    },
+    {
+      "k": "4b0a69e1dd",
+      "fr": "Aucun donjon n’est actuellement disponible avec le trousseau.",
+      "es": "Ninguna mazmorra está disponible actualmente con el manojo."
+    },
+    {
+      "k": "439c564338",
+      "fr": "Le trousseau se réinitialise chaque semaine, tous les 7 jours, lors de votre connexion.",
+      "es": "El manojo se restablece cada semana, cada 7 días, al conectarte."
+    },
+    {
+      "k": "40a1dd8272",
+      "fr": "Aide",
+      "es": "Ayuda"
+    },
+    {
+      "k": "59b5ef4c92",
+      "fr": "Joindre mon historique de discussion",
+      "es": "Adjuntar mi historial de chat"
+    },
+    {
+      "k": "9d4358b41d",
+      "fr": "Ajoute l'historique récent de discussion au signalement.",
+      "es": "Añade el historial reciente de chat a la denuncia."
+    },
+    {
+      "k": "6cc2855d1f",
+      "fr": "Chargement du fichier de configuration",
+      "es": "Cargando el archivo de configuración"
+    },
+    {
+      "k": "21ed9f9fba",
+      "fr": "Chargement du fichier de langue",
+      "es": "Cargando el archivo de idioma"
+    },
+    {
+      "k": "1927148af7",
+      "fr": "Chargement des modules",
+      "es": "Cargando los módulos"
+    },
+    {
+      "k": "5271c052cd",
+      "fr": "Chargement des fichiers supplémentaires",
+      "es": "Cargando los archivos adicionales"
+    },
+    {
+      "k": "eacca7b7c3",
+      "fr": "Verrouillé",
+      "es": "Bloqueado"
+    },
+    {
+      "k": "65b9ee952e",
+      "fr": "Verrouiller l'objet",
+      "es": "Bloquear el objeto"
+    },
+    {
+      "k": "2917a448d3",
+      "fr": "Verrouiller l'objet pendant 1 mois",
+      "es": "Bloquear el objeto durante 1 mes"
+    },
+    {
+      "k": "27e9b94a7f",
+      "fr": "Verrouiller l'objet pendant 1 semaine",
+      "es": "Bloquear el objeto durante 1 semana"
+    },
+    {
+      "k": "d712688bfe",
+      "fr": "Donjon",
+      "es": "Mazmorra"
+    },
+    {
+      "k": "0c97c37444",
+      "fr": "Marquer le signalement sélectionné",
+      "es": "Marcar la denuncia seleccionada"
+    },
+    {
+      "k": "b812c1ff17",
+      "fr": "Marquer tous les signalements",
+      "es": "Marcar todas las denuncias"
+    },
+    {
+      "k": "ab4ae14d2b",
+      "fr": "Modifié le %1 par %2",
+      "es": "Modificado el %1 por %2"
+    },
+    {
+      "k": "61df2f8556",
+      "fr": "Prix moyen : %1",
+      "es": "Precio medio: %1"
+    },
+    {
+      "k": "8649472c15",
+      "fr": "Module chargé : %1",
+      "es": "Módulo cargado: %1"
+    },
+    {
+      "k": "d6b0226b29",
+      "fr": "%1 places, %2 objets d'élevage maximum",
+      "es": "%1 plazas, %2 objetos de cría como máximo"
+    },
+    {
+      "k": "ac90426543",
+      "fr": "Objets à détruire : %1 / %2",
+      "es": "Objetos a destruir: %1 / %2"
+    },
+    {
+      "k": "1b58d4ef21",
+      "fr": "Concasseur de monstres",
+      "es": "Triturador de monstruos"
+    },
+    {
+      "k": "3337f91bc3",
+      "fr": "Tours totaux",
+      "es": "Turnos totales"
+    },
+    {
+      "k": "26fbb93589",
+      "fr": "Une nouvelle version du fichier de langue est disponible : %1",
+      "es": "Hay una nueva versión del archivo de idioma disponible: %1"
+    },
+    {
+      "k": "df234dd5f5",
+      "fr": "Changer l'état",
+      "es": "Cambiar el estado"
+    },
+    {
+      "k": "46cb7f7f1d",
+      "fr": "Nouvel état",
+      "es": "Nuevo estado"
+    },
+    {
+      "k": "f890f8cc1e",
+      "fr": "Ajouter au signalement de modération",
+      "es": "Añadir a la denuncia de moderación"
+    },
+    {
+      "k": "e107979204",
+      "fr": "Menu d'administration sur",
+      "es": "Menú de administración activado en"
+    },
+    {
+      "k": "e0a5541e9a",
+      "fr": "Retour aux catégories",
+      "es": "Volver a las categorías"
+    },
+    {
+      "k": "9d6ee5c300",
+      "fr": "Contexte de la cible",
+      "es": "Contexto del objetivo"
+    },
+    {
+      "k": "add610ed22",
+      "fr": "Quitter le signalement",
+      "es": "Salir de la denuncia"
+    },
+    {
+      "k": "679c6b10ea",
+      "fr": "Conversation liée",
+      "es": "Conversación vinculada"
+    },
+    {
+      "k": "1d77431d55",
+      "fr": "Marquer tous les signalements de la catégorie",
+      "es": "Marcar todas las denuncias de la categoría"
+    },
+    {
+      "k": "fd186f89ea",
+      "fr": "Signalement suivant",
+      "es": "Denuncia siguiente"
+    },
+    {
+      "k": "8d8552b80b",
+      "fr": "Ouvrir le menu d'administration de la cible",
+      "es": "Abrir el menú de administración del objetivo"
+    },
+    {
+      "k": "9bb4a71f3b",
+      "fr": "Ouvrir le menu d'administration du rapporteur",
+      "es": "Abrir el menú de administración del denunciante"
+    },
+    {
+      "k": "8fd04bf3a1",
+      "fr": "Sélectionnez une catégorie",
+      "es": "Selecciona una categoría"
+    },
+    {
+      "k": "ef2db461ac",
+      "fr": "Signalement précédent",
+      "es": "Denuncia anterior"
+    },
+    {
+      "k": "5c6d952ee3",
+      "fr": "Contexte du rapporteur",
+      "es": "Contexto del denunciante"
+    },
+    {
+      "k": "42d66add09",
+      "fr": "Note du rapporteur",
+      "es": "Nota del denunciante"
+    },
+    {
+      "k": "f72ac60f2c",
+      "fr": "Rapporteur",
+      "es": "Denunciante"
+    },
+    {
+      "k": "3bc2b4f4d7",
+      "fr": "Signalements déjà traités",
+      "es": "Denuncias ya tramitadas"
+    },
+    {
+      "k": "6b38300a25",
+      "fr": "Catégorie",
+      "es": "Categoría"
+    },
+    {
+      "k": "a88b7150b5",
+      "fr": "Nombre de signalements",
+      "es": "Número de denuncias"
+    },
+    {
+      "k": "64cd94a9e5",
+      "fr": "Signalements à traiter",
+      "es": "Denuncias pendientes"
+    },
+    {
+      "k": "06b4c0d8e8",
+      "fr": "Signalement sélectionné",
+      "es": "Denuncia seleccionada"
+    },
+    {
+      "k": "dc64df7ed9",
+      "fr": "Score total",
+      "es": "Puntuación total"
+    },
+    {
+      "k": "7624749f0e",
+      "fr": "Accès non débloqué",
+      "es": "Acceso no desbloqueado"
+    },
+    {
+      "k": "6e454ccfd1",
+      "fr": "Aucune description n'est disponible pour cette catégorie.",
+      "es": "No hay descripción disponible para esta categoría."
+    },
+    {
+      "k": "e9702858de",
+      "fr": "Aucun fichier %1 local n'a été trouvé pour %2.",
+      "es": "No se ha encontrado ningún archivo %1 local para %2."
+    },
+    {
+      "k": "29010ee87e",
+      "fr": "Aucune nouvelle version disponible",
+      "es": "No hay ninguna versión nueva disponible"
+    },
+    {
+      "k": "ba5d3b3b5f",
+      "fr": "Sans propriétaire",
+      "es": "Sin propietario"
+    },
+    {
+      "k": "aae9aa203b",
+      "fr": "Objectif %1 terminé",
+      "es": "Objetivo %1 completado"
+    },
+    {
+      "k": "c9b28a8216",
+      "fr": "Objectif %1 non terminé",
+      "es": "Objetivo %1 no completado"
+    },
+    {
+      "k": "01a5e69078",
+      "fr": "Animations de combat",
+      "es": "Animaciones de combate"
+    },
+    {
+      "k": "cf9642c7d1",
+      "fr": "Surcharge",
+      "es": "Sobrecarga"
+    },
+    {
+      "k": "f53a5e18f3",
+      "fr": "Sorts de parchomancie",
+      "es": "Hechizos de parchomancia"
+    },
+    {
+      "k": "1eede0cb94",
+      "fr": "Passif",
+      "es": "Pasivo"
+    },
+    {
+      "k": "464d6e8540",
+      "fr": "Défenseur prioritaire",
+      "es": "Defensor prioritario"
+    },
+    {
+      "k": "4998031d01",
+      "fr": "Suivi de progression",
+      "es": "Seguimiento de progreso"
+    },
+    {
+      "k": "05f88b0448",
+      "fr": "Quête %1 terminée",
+      "es": "Misión %1 completada"
+    },
+    {
+      "k": "d33c88f77c",
+      "fr": "Quête %1 en cours",
+      "es": "Misión %1 en curso"
+    },
+    {
+      "k": "99f65bf263",
+      "fr": "Quête %1 non terminée",
+      "es": "Misión %1 no completada"
+    },
+    {
+      "k": "903b45357a",
+      "fr": "Quête %1 non commencée",
+      "es": "Misión %1 no iniciada"
+    },
+    {
+      "k": "ed10452eb2",
+      "fr": "Classement",
+      "es": "Clasificación"
+    },
+    {
+      "k": "a76054216b",
+      "fr": "Raffiner",
+      "es": "Refinar"
+    },
+    {
+      "k": "805ae62d81",
+      "fr": "L'inscription a échoué.",
+      "es": "La inscripción ha fallado."
+    },
+    {
+      "k": "e8fffefad5",
+      "fr": "Relique",
+      "es": "Reliquia"
+    },
+    {
+      "k": "ac959fb35c",
+      "fr": "Retirer l'apparence cérémonielle",
+      "es": "Quitar el aspecto ceremonial"
+    },
+    {
+      "k": "ff2390b9a8",
+      "fr": "Joueur signalé",
+      "es": "Jugador denunciado"
+    },
+    {
+      "k": "37108aeb69",
+      "fr": "Voulez-vous signaler ce joueur à la modération ?",
+      "es": "¿Quieres denunciar a este jugador a moderación?"
+    },
+    {
+      "k": "da78673da2",
+      "fr": "Le signalement a bien été transmis à la modération.",
+      "es": "La denuncia se ha enviado a moderación."
+    },
+    {
+      "k": "9ec4827bc0",
+      "fr": "Réinitialiser tous les filtres",
+      "es": "Restablecer todos los filtros"
+    },
+    {
+      "k": "de7b8fe5d6",
+      "fr": "Réinitialiser le familier",
+      "es": "Restablecer la mascota"
+    },
+    {
+      "k": "1a6d9376c4",
+      "fr": "Voulez-vous réinitialiser ce familier ?",
+      "es": "¿Quieres restablecer esta mascota?"
+    },
+    {
+      "k": "4bf4628de1",
+      "fr": "Réinitialiser les caractéristiques",
+      "es": "Restablecer las características"
+    },
+    {
+      "k": "22560d8110",
+      "fr": "Choisissez le mode de réinitialisation.\n\nOui : Réinitialiser en conservant le parchotage.\nNon : Réinitialiser complètement, parchotage compris.",
+      "es": "Elige el modo de restablecimiento.\n\nSí: restablecer conservando el parchoteo.\nNo: restablecer por completo, incluido el parchoteo."
+    },
+    {
+      "k": "bfb3a6eeef",
+      "fr": "Réinitialiser le sondage",
+      "es": "Restablecer la encuesta"
+    },
+    {
+      "k": "cda8534b0f",
+      "fr": "Clic droit pour afficher les détails de l'objet.",
+      "es": "Clic derecho para ver los detalles del objeto."
+    },
+    {
+      "k": "dede4488fc",
+      "fr": "Classement Rushu selon les performances enregistrées.",
+      "es": "Clasificación Rushu según los resultados registrados."
+    },
+    {
+      "k": "fc9c050a8f",
+      "fr": "Enregistrer le sondage",
+      "es": "Guardar la encuesta"
+    },
+    {
+      "k": "489f487724",
+      "fr": "Score",
+      "es": "Puntuación"
+    },
+    {
+      "k": "9707019404",
+      "fr": "Serveur",
+      "es": "Servidor"
+    },
+    {
+      "k": "a78c2c32b5",
+      "fr": "Le serveur est complet et votre compte ne dispose pas de l'accès prioritaire requis.",
+      "es": "El servidor está completo y tu cuenta no dispone del acceso prioritario necesario."
+    },
+    {
+      "k": "65716dcf32",
+      "fr": "Afficher les journaux",
+      "es": "Mostrar los registros"
+    },
+    {
+      "k": "7ab9b9007b",
+      "fr": "Deck de sorts",
+      "es": "Mazo de hechizos"
+    },
+    {
+      "k": "07efa0d30b",
+      "fr": "Ce sort est équipé dans le deck actuel.",
+      "es": "Este hechizo está equipado en el mazo actual."
+    },
+    {
+      "k": "63f57c3d44",
+      "fr": "Vous ne possédez pas ce sort.",
+      "es": "No posees este hechizo."
+    },
+    {
+      "k": "0baf9d2a20",
+      "fr": "Vous possédez ce sort.",
+      "es": "Posees este hechizo."
+    },
+    {
+      "k": "93edf5afa0",
+      "fr": "Démarrage",
+      "es": "Inicio"
+    },
+    {
+      "k": "ac8952a1ac",
+      "fr": "Étape %1 terminée",
+      "es": "Paso %1 completado"
+    },
+    {
+      "k": "c8ac3c0ef9",
+      "fr": "Étape %1 en cours",
+      "es": "Paso %1 en curso"
+    },
+    {
+      "k": "28e39c2740",
+      "fr": "Étape %1 non terminée",
+      "es": "Paso %1 no completado"
+    },
+    {
+      "k": "40c4ef0749",
+      "fr": "Étape %1 non commencée",
+      "es": "Paso %1 no iniciado"
+    },
+    {
+      "k": "f597504447",
+      "fr": "Probabilité de réussite",
+      "es": "Probabilidad de éxito"
+    },
+    {
+      "k": "aa7c93479a",
+      "fr": "Sondage",
+      "es": "Encuesta"
+    },
+    {
+      "k": "de900bd9fe",
+      "fr": "Clé trouvée",
+      "es": "Llave encontrada"
+    },
+    {
+      "k": "b583769670",
+      "fr": "Clé pas encore trouvée",
+      "es": "Llave aún no encontrada"
+    },
+    {
+      "k": "fa399a469b",
+      "fr": "Étape terminée",
+      "es": "Paso completado"
+    },
+    {
+      "k": "c5e92be44b",
+      "fr": "Étape pas encore terminée",
+      "es": "Paso aún no completado"
+    },
+    {
+      "k": "b41e6c43dd",
+      "fr": "Cette étape n'est pas encore débloquée.",
+      "es": "Este paso aún no está desbloqueado."
+    },
+    {
+      "k": "3766074369",
+      "fr": "Progressez dans les étapes précédentes pour débloquer celle-ci.",
+      "es": "Avanza en los pasos anteriores para desbloquear este."
+    },
+    {
+      "k": "324b2c848d",
+      "fr": "Percepteur",
+      "es": "Recaudador"
+    },
+    {
+      "k": "33a34dde8c",
+      "fr": "Ce percepteur appartient à votre guilde.",
+      "es": "Este recaudador pertenece a tu gremio."
+    },
+    {
+      "k": "d9422ad20d",
+      "fr": "Consultez les règles spécifiques de ce serveur Temporis avant de poursuivre.",
+      "es": "Consulta las reglas específicas de este servidor Temporis antes de continuar."
+    },
+    {
+      "k": "7f0fa77789",
+      "fr": "Tempotons",
+      "es": "Tempotones"
+    },
+    {
+      "k": "d997995601",
+      "fr": "Les récompenses",
+      "es": "Las recompensas"
+    },
+    {
+      "k": "bc7088f624",
+      "fr": "Points de vie totaux : %1",
+      "es": "Puntos de vida totales: %1"
+    },
+    {
+      "k": "e325677f7d",
+      "fr": "Informations sur les sorts de classe disponibles pour cette édition Temporis.",
+      "es": "Información sobre los hechizos de clase disponibles en esta edición Temporis."
+    },
+    {
+      "k": "cc5cc25950",
+      "fr": "Composez votre deck avec les sorts débloqués dans votre collection.",
+      "es": "Compón tu mazo con los hechizos desbloqueados en tu colección."
+    },
+    {
+      "k": "1af2432b79",
+      "fr": "Retirer ce sort du deck",
+      "es": "Quitar este hechizo del mazo"
+    },
+    {
+      "k": "fadaffe588",
+      "fr": "Aucun sort ne correspond aux filtres sélectionnés.",
+      "es": "Ningún hechizo coincide con los filtros seleccionados."
+    },
+    {
+      "k": "90a2831a1d",
+      "fr": "Progression de la collection",
+      "es": "Progreso de la colección"
+    },
+    {
+      "k": "8447a2f4e3",
+      "fr": "Afficher les sorts possédés",
+      "es": "Mostrar los hechizos que posees"
+    },
+    {
+      "k": "a5f1fd7d67",
+      "fr": "Afficher les sorts non possédés",
+      "es": "Mostrar los hechizos que no posees"
+    },
+    {
+      "k": "aeaa7d6579",
+      "fr": "Afficher les sorts équipés",
+      "es": "Mostrar los hechizos equipados"
+    },
+    {
+      "k": "ddef0831aa",
+      "fr": "Afficher tous les sorts",
+      "es": "Mostrar todos los hechizos"
+    },
+    {
+      "k": "eb840d5682",
+      "fr": "Temps d'invasion actuel : %1",
+      "es": "Tiempo de invasión actual: %1"
+    },
+    {
+      "k": "d32c1ac598",
+      "fr": "Ajouter des fragments",
+      "es": "Añadir fragmentos"
+    },
+    {
+      "k": "a9770b7da0",
+      "fr": "Ajouter %1",
+      "es": "Añadir %1"
+    },
+    {
+      "k": "c6bb87bf9b",
+      "fr": "Ajouter une relique",
+      "es": "Añadir una reliquia"
+    },
+    {
+      "k": "cdd737b17c",
+      "fr": "Choisissez un donjon",
+      "es": "Elige una mazmorra"
+    },
+    {
+      "k": "96622a8944",
+      "fr": "Choisissez une zone d'invasion",
+      "es": "Elige una zona de invasión"
+    },
+    {
+      "k": "6d80319d0a",
+      "fr": "Coût : %1 fragments pour le palier %2",
+      "es": "Coste: %1 fragmentos para el nivel %2"
+    },
+    {
+      "k": "6f29af0f69",
+      "fr": "Temps : %1",
+      "es": "Tiempo: %1"
+    },
+    {
+      "k": "d4c7d668b9",
+      "fr": "Sélectionnez un donjon pour consulter sa progression et son classement.",
+      "es": "Selecciona una mazmorra para consultar su progreso y su clasificación."
+    },
+    {
+      "k": "300c48e7db",
+      "fr": "Équipement maître",
+      "es": "Equipo maestro"
+    },
+    {
+      "k": "60177e445b",
+      "fr": "Sélectionnez une invasion pour consulter sa progression.",
+      "es": "Selecciona una invasión para consultar su progreso."
+    },
+    {
+      "k": "41dbf82865",
+      "fr": "Cette zone n'est pas encore validée.",
+      "es": "Esta zona todavía no está validada."
+    },
+    {
+      "k": "37f2ed0ab6",
+      "fr": "Temps avant l'invasion : %1",
+      "es": "Tiempo antes de la invasión: %1"
+    },
+    {
+      "k": "36f9bc885d",
+      "fr": "Amélioration impossible : objet requis manquant.",
+      "es": "Mejora imposible: falta el objeto requerido."
+    },
+    {
+      "k": "711e784bc0",
+      "fr": "Amélioration impossible : quantité de fragments insuffisante.",
+      "es": "Mejora imposible: cantidad de fragmentos insuficiente."
+    },
+    {
+      "k": "4b3dd8603c",
+      "fr": "Amélioration impossible : relique requise manquante.",
+      "es": "Mejora imposible: falta la reliquia requerida."
+    },
+    {
+      "k": "4e8ecf6259",
+      "fr": "Amélioration impossible : palier non débloqué.",
+      "es": "Mejora imposible: nivel no desbloqueado."
+    },
+    {
+      "k": "022236a3ed",
+      "fr": "Amélioration impossible dans l'état actuel.",
+      "es": "Mejora imposible en el estado actual."
+    },
+    {
+      "k": "2c1193b015",
+      "fr": "Zone validée.",
+      "es": "Zona validada."
+    },
+    {
+      "k": "75f6425b91",
+      "fr": "Boss de la zone validé.",
+      "es": "Jefe de la zona validado."
+    },
+    {
+      "k": "bc62920c7f",
+      "fr": "Monstres de la zone validés.",
+      "es": "Monstruos de la zona validados."
+    },
+    {
+      "k": "b5e7720ed3",
+      "fr": "Type de nœud inconnu",
+      "es": "Tipo de nodo desconocido"
+    },
+    {
+      "k": "c2a80736e6",
+      "fr": "Déverrouiller l'objet",
+      "es": "Desbloquear el objeto"
+    },
+    {
+      "k": "e5a1f1ee24",
+      "fr": "Mise à jour du fichier %1",
+      "es": "Actualización del archivo %1"
+    },
+    {
+      "k": "f61e195647",
+      "fr": "Mise à jour de %1 terminée depuis %2",
+      "es": "Actualización de %1 terminada desde %2"
+    },
+    {
+      "k": "bfe81f224d",
+      "fr": "Améliorer",
+      "es": "Mejorar"
+    },
+    {
+      "k": "be4220f720",
+      "fr": "Valider",
+      "es": "Validar"
+    },
+    {
+      "k": "74e0b9c80d",
+      "fr": "Attention",
+      "es": "Atención"
+    },
+    {
+      "k": "9b7f5d2546",
+      "fr": "Ouvrir le sondage",
+      "es": "Abrir la encuesta"
+    },
+    {
+      "k": "45c518aeeb",
+      "fr": "Animer la barre de points de vie",
+      "es": "Animar la barra de puntos de vida"
+    },
+    {
+      "k": "31957133bb",
+      "fr": "Rendre anonymes les événements de jeu",
+      "es": "Hacer anónimos los eventos de juego"
+    },
+    {
+      "k": "6303b22fbf",
+      "fr": "Style d'affichage des points",
+      "es": "Estilo de visualización de puntos"
+    },
+    {
+      "k": "2824633677",
+      "fr": "Regrouper les dégâts",
+      "es": "Agrupar los daños"
+    },
+    {
+      "k": "88a6d87196",
+      "fr": "Afficher les points de vie sous forme de barre",
+      "es": "Mostrar los puntos de vida como barra"
+    },
+    {
+      "k": "21d58b2b77",
+      "fr": "Classique",
+      "es": "Clásico"
+    },
+    {
+      "k": "1c49180510",
+      "fr": "Moderne",
+      "es": "Moderno"
+    },
+    {
+      "k": "7f61de8755",
+      "fr": "Se téléporter",
+      "es": "Teletransportarse"
+    },
+    {
+      "k": "9549701329",
+      "fr": "Utilisez le raccourci dédié pour lancer ce sort sur vous-même",
+      "es": "Usa el atajo específico para lanzar este hechizo sobre ti mismo"
+    },
+    {
+      "k": "815276e147",
+      "fr": "Non désenvoûtable",
+      "es": "No desencantable"
+    },
+    {
+      "k": "357e2cca89",
+      "fr": "Détails des caractéristiques",
+      "es": "Detalles de las características"
+    },
+    {
+      "k": "e468241127",
+      "fr": "Améliorable",
+      "es": "Mejorable"
+    },
+    {
+      "k": "12d7d51800",
+      "fr": "supplémentaire",
+      "es": "adicional"
+    }
   ]
 }
