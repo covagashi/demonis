@@ -62,3 +62,5 @@ Notas de elección:
   no hacen falta aquí.
 - Acciones de CI fijadas por SHA en `.github/workflows/check.yml`:
   `actions/checkout` v7.0.1, `pnpm/action-setup` v6.1.0, `actions/setup-node` v7.1.0.
+- `@electron/asar` 3.4.1 en `tools/release` (escáner del paquete): la misma versión que ya traía electron-builder.
+  `actions/upload-artifact` v7.0.1 (`043fb46d1a93c77aae656e7c1c64a875d1fc6a0a`) en `client-release.yml`.
