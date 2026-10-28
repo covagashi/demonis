@@ -7,9 +7,8 @@
 import { systemClock } from "@dc/game-core";
 import { app, net, shell } from "electron";
 import electronUpdater from "electron-updater";
-
+import { normalizeBaseUrl } from "../assets/baseUrl";
 import { isTestEnv } from "../replayInfo";
-import { normalizeBaseUrl } from "./baseUrl";
 import { createUpdater, type Updater } from "./Updater";
 import { readPolicyInputs, updatePolicy } from "./updatePolicy";
 
@@ -25,9 +24,8 @@ export async function createAppUpdater(opts: {
     env: process.env,
   });
   const override = opts.updateBaseUrl !== null;
-  const baseUrl = normalizeBaseUrl(
-    override ? opts.updateBaseUrl : release.baseUrl,
-  );
+  const rawBase = override ? opts.updateBaseUrl : release.baseUrl;
+  const baseUrl = rawBase === null ? null : normalizeBaseUrl(rawBase);
   // Con `--update-base-url` los tests también ejercitan el actualizador sin empaquetar solo si
   // el paquete lo está; sin empaquetar sigue `disabled`.
   const mode = updatePolicy(input);

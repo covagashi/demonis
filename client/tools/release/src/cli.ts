@@ -1,11 +1,13 @@
 import { parseArgs } from "node:util";
 import { diff } from "./diff";
 import { publish } from "./publish";
+import { findPackages, scanPackage } from "./scan";
 import { parseFailRule, startServer } from "./serve";
 
 const USAGE = `Uso:
   release publish --out <dir> [--assets assets-out] [--app apps/desktop/dist] [--channel stable] [--min-app 0.0.0]
   release diff --from <manifest> --to <manifest> [--assets <dir>]
+  release scan-package (--dir <carpeta> | --all [--dist apps/desktop/dist])
   release serve --dir <dir> [--port 8080] [--fail <patrón>:<n>[:500|cut]]... [--slow <ms>]`;
 
 function need(value: string | undefined, name: string): string {
@@ -30,6 +32,8 @@ async function main(argv: string[]): Promise<void> {
       port: { type: "string" },
       fail: { type: "string", multiple: true },
       slow: { type: "string" },
+      all: { type: "boolean" },
+      dist: { type: "string" },
     },
   });
   switch (command) {
@@ -70,6 +74,23 @@ async function main(argv: string[]): Promise<void> {
       console.log(
         `sirviendo ${values.dir} en ${server.url} (estadísticas en /_stats)`,
       );
+      return;
+    }
+    case "scan-package": {
+      const dirs = values.all
+        ? await findPackages(values.dist ?? "apps/desktop/dist")
+        : [need(values.dir, "dir")];
+      if (dirs.length === 0)
+        throw new Error("no hay paquetes desempaquetados en dist/");
+      let failed = false;
+      for (const dir of dirs) {
+        const result = await scanPackage(dir);
+        console.log(`${dir}: ${result.asar}`);
+        for (const v of result.violations) console.log(`  PROHIBIDO ${v}`);
+        if (result.violations.length > 0) failed = true;
+        else console.log(`OK ${result.files} ficheros, ${result.bytes} bytes`);
+      }
+      if (failed) throw new Error("el paquete contiene ficheros prohibidos");
       return;
     }
     default:

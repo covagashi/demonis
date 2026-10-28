@@ -27,7 +27,9 @@ describe("ipc contract", () => {
     const channels = Object.values(IPC);
     expect(new Set(channels).size).toBe(channels.length);
     for (const ch of channels) {
-      expect(ch).toMatch(/^dc:(net|store|secrets|window|updates):[a-zA-Z]+$/);
+      expect(ch).toMatch(
+        /^dc:(net|store|secrets|window|assets|updates):[a-zA-Z]+$/,
+      );
     }
     expect(IPC.netEvents).toBe("dc:net:events");
     expect(ASSETS_BASE_URL).toBe("dca://assets/");
@@ -61,6 +63,7 @@ describe("ipc contract", () => {
       | "window"
       | "assetsBaseUrl"
       | "updates"
+      | "assets"
     >();
   });
 

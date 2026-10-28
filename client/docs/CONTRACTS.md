@@ -40,6 +40,13 @@ Implementaciones: `ElectronTransport` (renderer, sobre `window.dc.net`), `NodeTc
 banean la IP. Toda implementación con TCP real espacia sus `open()` al mismo `host:port`
 como mínimo `CONNECT_SPACING_MS = 750` ms, con una cola FIFO.
 
+### Ampliación (sprint 31, T3): `assets`
+
+`DcBridge.assets?` (opcional en el tipo; el preload siempre lo expone): `status(): Promise<AssetStatus>`,
+`onProgress(cb): () => void`, `start(): Promise<void>`, `pause(): void`, `retry(): void` y, añadido por T3,
+`apply(): Promise<void>` («Aplicar ahora»). Tipos en `apps/desktop/src/shared/ipc.ts`; semántica en
+`docs/ipc.md` («`assets`»). La parte `updates` de la ampliación queda para T5.
+
 ### Ampliaciones (sprint 03)
 
 Añaden, no cambian. Semántica completa (reglas S1-S12) en `docs/ipc.md`.
@@ -90,7 +97,7 @@ export interface DcBridge {
 export type StoreKey = "settings" | "heroes.roster" | "heroes.controls" | "heroes.preferences" | "ui.layout" | "demonis.achievements";
 ```
 
-Canales IPC: `dc:net:*`, `dc:store:*`, `dc:secrets:*`, `dc:window:*`. El `main` valida cada
+Canales IPC: `dc:net:*`, `dc:store:*`, `dc:secrets:*`, `dc:window:*` y `dc:assets:*` (sprint 31). El `main` valida cada
 argumento (tipo y longitud de línea ≤ 8192) y nunca evalúa contenido.
 
 ### Ampliaciones (sprint 03)

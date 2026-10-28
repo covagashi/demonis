@@ -21,8 +21,8 @@
     ".": {},
     "apps/desktop": {
       // Scripts de empaquetado (sprint 31): electron-builder carga `afterPack.cjs`; `release-build.mjs`
-      // e icono se lanzan con node.
-      "entry": ["scripts/*.{cjs,mjs}"],
+      // e icono se lanzan con node. `killChild.ts` es el proceso hijo de downloader.test.ts (SIGKILL).
+      "entry": ["scripts/*.{cjs,mjs}", "test/main/assets/killChild.ts"],
       // pixi.js se resuelve desde aquí al empaquetar @dc/world y @dc/assets-runtime.
       // electron-builder se invoca con `pnpm exec` desde release-build.mjs.
       "ignoreDependencies": ["pixi.js", "electron-builder"]

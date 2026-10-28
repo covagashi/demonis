@@ -14,7 +14,8 @@ Fecha: 28-oct-2026. Ejecutor: `s31_t5` (Sonnet). Estado: HECHO.
   `electron`/`electron-updater`; no se prueba con vitest, lo cubre el e2e de T8).
 - `main/index.ts`: crea el actualizador en `ready` (antes de la ventana) y registra los manejadores y el reenvío de estado en `createWindow`.
 - `shared/ipc.ts`: canales y tipos `UpdateStatus`, `UpdateMode`, `UpdateState`, `UpdatesStatusResult`. `preload`: `window.dc.updates`.
-- `SessionHost.connectedCount()` (sesiones abiertas) y argumento `--update-base-url=<url>` en `args.ts`.
+- Tras `git merge main` (T3 ya había añadido `SessionHost.activeSessions()` y `--update-base-url` normalizado): se usan los de T3, se retiró mi
+  `connectedCount()` y mi `normalizeBaseUrl` (el actualizador usa `main/assets/baseUrl.ts`; `updates/baseUrl.ts` conserva solo `isAllowedUpdateUrl`).
 - Docs: `docs/ipc.md` (canales y sección `dc:updates:*`), `docs/CONTRACTS.md` (fila de cambios de C2). `knip.jsonc`: `electron-updater` ya
   no está en `ignoreDependencies`.
 
@@ -24,7 +25,7 @@ Fecha: 28-oct-2026. Ejecutor: `s31_t5` (Sonnet). Estado: HECHO.
 pnpm exec vitest run --project desktop  -> tras ajustar args.test.ts (campo nuevo updateBaseUrl): 55 ficheros en verde
 pnpm exec tsc --noEmit -p apps/desktop  -> sin errores
 (apps/desktop) pnpm build               -> verde; out/main/index.js importa electron-updater por defecto
-pnpm check                              -> exit 0, 432 ficheros de test, 3532 tests
+pnpm check (antes y después del merge de main) -> exit 0; tras el merge 436 ficheros, 3564 tests
 ```
 
 Tests nuevos (`apps/desktop/test/main/updates/`): `updatePolicy table`, `updater checks after 30s and every 6h`,
@@ -39,7 +40,7 @@ código corto, `setFeedURL`, remitente en los manejadores) y `normalizeBaseUrl`.
   declararlo. El preload siempre lo expone; T7 debe usar `window.dc.updates?.`.
 - `UpdateStatus` lleva `dismissed` (tras `later()`, hasta la siguiente comprobación) y `errorCode` (código corto de Node o de
   electron-updater, o `unknown`; nunca mensajes ni rutas).
-- «Sesiones conectadas» = sesiones abiertas en el `SessionHost` (entran al pedir `open`, salen en `closed`). Es la aproximación
+- «Sesiones conectadas» = `SessionHost.activeSessions()` (entran al pedir `open`, salen en `closed`). Es la aproximación
   conservadora (cuenta también las que están conectando).
 - Si la base de actualizaciones no es válida (`dc-release.json` ausente o con esquema no admitido) el modo efectivo es `disabled`.
 - Con la descarga en curso o terminada no se vuelve a comprobar (se reprograma a 6 h).
@@ -59,5 +60,5 @@ Ninguna abierta.
   Con sesiones conectadas, el `Dialog` de confirmación es del renderer: `restartNow()` no pregunta.
 - T8: lanzar la app con `--update-base-url=http://127.0.0.1:<puerto>`; sin empaquetar el modo es `disabled`. Con `NODE_ENV=test`,
   `openDownload` solo registra `open-download` con la URL en el log del `main`.
-- T3 (assets): al fusionar, `shared/ipc.ts`, `preload/api.ts`, `preload/index.ts`, `test/ipc.contract.test.ts` (regex de canales y
-  `keyof DcBridge`) y `main/index.ts` tendrán líneas a conservar de ambos lados.
+- El merge con T3 tuvo conflictos en `shared/ipc.ts`, `preload/*`, `ipc.contract.test.ts`, `main/index.ts`, `args.ts`, `sessionHost.ts` y `docs/ipc.md`; resueltos conservando ambas partes.
+- `window.dc.updates` y `window.dc.assets` conviven; `updates` se crea antes que la ventana (`createAppUpdater` en `ready`).

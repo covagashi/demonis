@@ -134,6 +134,12 @@ El renderer no puede abrir sockets a cualquier sitio. Se compara con `endpointKe
 | `updatesRestartNow` | `dc:updates:restartNow` | send | (ninguno) | (ninguna) |
 | `updatesLater` | `dc:updates:later` | send | (ninguno) | (ninguna) |
 | `updatesOpenDownload` | `dc:updates:openDownload` | send | (ninguno) | (ninguna) |
+| `assetsStatus` | `dc:assets:status` | invoke | (ninguna) | `AssetsStatusResult` |
+| `assetsStart` | `dc:assets:start` | invoke | (ninguna) | `AssetsVoidResult` |
+| `assetsPause` | `dc:assets:pause` | send | (ninguna) | (ninguna) |
+| `assetsRetry` | `dc:assets:retry` | send | (ninguna) | (ninguna) |
+| `assetsApply` | `dc:assets:apply` | invoke | (ninguna) | `AssetsApplyResult` |
+| `assetsProgress` | `dc:assets:progress` | main → renderer | `AssetStatus` | (ninguna) |
 
 `DcBridge.version` (de `package.json`), `assetsBaseUrl` (`ASSETS_BASE_URL`) y
 `window.isFocused()` (`document.hasFocus()`) se resuelven en el preload, sin IPC.
@@ -189,6 +195,32 @@ y solo queda `message`. Por eso:
 - Los secretos nunca viajan por `dc:net:*` ni se registran; el `main` no los descifra salvo en
   `dc:secrets:get`.
 - `window.setTitle` recorta a `MAX_TITLE_LENGTH` y quita caracteres de control en el `main`.
+
+### `assets` (sprint 31, T3)
+
+Descarga diferencial de recursos (`apps/desktop/src/main/assets/Downloader.ts`, reglas en el sprint 31).
+`window.dc.assets` es opcional en el tipo `DcBridge`, pero el preload siempre lo expone; en desarrollo
+(`assets-out/` o `--assets`) el `main` responde un estado fijo `ready` con `installedVersion: "dev"`.
+
+- `status()` devuelve `AssetStatus`: `state` (`idle | checking | downloading | paused | verifying |
+  ready | offline | appTooOld | incompatible | noSpace | error`), `installedVersion`, `targetVersion`,
+  `pendingApply`, `progress` (`doneFiles`, `totalFiles`, `doneBytes`, `totalBytes`, `currentPath`),
+  `errorPath`, `detail` (`network`, `manifestSha1`, `manifestVersion`, `manifestInvalid`,
+  `channelInvalid`, `download`, `noBaseUrl`, `unexpected`) y `minApp`.
+- `onProgress(cb)` recibe el `AssetStatus` completo en cada cambio de estado y, descargando, como
+  mucho cada 250 ms. Devuelve la función de baja.
+- `start()` vuelve en cuanto la descarga arranca (el avance llega por `onProgress`); `pause()` cancela
+  las peticiones y deja los `.part`; `retry()` equivale a `start()` tras un error, y `start()` también
+  reanuda una pausa. `pause` y `retry` son `send` y no contestan.
+- `apply()` activa una versión nueva ya descargada (`pendingApply: true`). Rechaza con `busy` si hay
+  sesiones conectadas, `nothingPending` si no hay nada y `failed` si la activación falla. Una versión
+  nueva se descarga con la app abierta pero no se activa sola: se aplica con `apply()` o al
+  arrancar (`applyPendingAtBoot`, antes de abrir la ventana). La primera instalación se activa sola.
+- El `main` arranca la comprobación al abrir la ventana. Sin versión instalada y sin red, `state` es
+  `error` con `detail: "network"`; con versión instalada, `offline`.
+- Se rechazan con `invalid` los argumentos de más y con `forbidden` el remitente que no es la ventana.
+- Base de distribución: `--update-base-url=<url>` o `baseUrl` de `resources/dc-release.json` (https, o
+  http hacia `127.0.0.1` o `localhost`).
 
 ### `dc:updates:*` (sprint 31, T5)
 
