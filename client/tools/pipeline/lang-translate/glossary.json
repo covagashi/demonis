@@ -1,0 +1,1397 @@
+{
+  "manual": [],
+  "terms": [
+    {
+      "es": "Abrazolargo Sixgarras",
+      "fr": "Abrazelon Sixgriffe"
+    },
+    {
+      "es": "Alit Elfminate",
+      "fr": "Alit Elfminate"
+    },
+    {
+      "es": "Alkatraz",
+      "fr": "Alkatraz"
+    },
+    {
+      "es": "Amakna",
+      "fr": "Amakna"
+    },
+    {
+      "es": "Antro del Dragocerdo",
+      "fr": "Antre du Dragon Cochon"
+    },
+    {
+      "es": "Antro del Kralamar Gigante",
+      "fr": "Antre du Kralamoure Géant"
+    },
+    {
+      "es": "Astrub",
+      "fr": "Astrub"
+    },
+    {
+      "es": "Bahía de Cania",
+      "fr": "Baie de Cania"
+    },
+    {
+      "es": "Mirador de Ilyzaelle",
+      "fr": "Belvédère d'Ilyzaelle"
+    },
+    {
+      "es": "Biblioteca del Maestro Cuerbok",
+      "fr": "Bibliothèque du Maître Corbac"
+    },
+    {
+      "es": "Bosque de Litneg",
+      "fr": "Bois de Litneg"
+    },
+    {
+      "es": "Bonta",
+      "fr": "Bonta"
+    },
+    {
+      "es": "Linde del Bosque Maléfico",
+      "fr": "Bord de la fôret maléfique"
+    },
+    {
+      "es": "Alrededores de Airedala",
+      "fr": "Bordure d'Aerdala"
+    },
+    {
+      "es": "Alrededores de Akwadala",
+      "fr": "Bordure d'Akwadala"
+    },
+    {
+      "es": "Alrededores de Bonta",
+      "fr": "Bordure de Bonta"
+    },
+    {
+      "es": "Alrededores de Brakmar",
+      "fr": "Bordure de Brâkmar"
+    },
+    {
+      "es": "Alrededores de Fuegodala",
+      "fr": "Bordure de Feudala"
+    },
+    {
+      "es": "Alrededores de Tierradala",
+      "fr": "Bordure de Terrdala"
+    },
+    {
+      "es": "Bowis",
+      "fr": "Bowisse"
+    },
+    {
+      "es": "Salteadorillo",
+      "fr": "Brigandin"
+    },
+    {
+      "es": "Brakmar",
+      "fr": "Brâkmar"
+    },
+    {
+      "es": "Bworker",
+      "fr": "Bworker"
+    },
+    {
+      "es": "Calas de Astrub",
+      "fr": "Calanques d'Astrub"
+    },
+    {
+      "es": "Cala del Arca de Otomai",
+      "fr": "Cale de l'arche d'Otomaï"
+    },
+    {
+      "es": "Campamento de los bandidos mancos",
+      "fr": "Campement des Bandits Manchots"
+    },
+    {
+      "es": "Campamento de los bworks",
+      "fr": "Campement des Bworks"
+    },
+    {
+      "es": "Campamento de los goblins",
+      "fr": "Campement des Gobelins"
+    },
+    {
+      "es": "Canopea del Kimbo",
+      "fr": "Canopée du Kimbo"
+    },
+    {
+      "es": "Cañón Salvaje",
+      "fr": "Canyon sauvage"
+    },
+    {
+      "es": "Cueva de las Bulbas",
+      "fr": "Caverne des Bulbes"
+    },
+    {
+      "es": "Caverna de los Fongos",
+      "fr": "Caverne des Fungus"
+    },
+    {
+      "es": "Cueva del Trankitronko",
+      "fr": "Caverne du Koulosse"
+    },
+    {
+      "es": "Centro",
+      "fr": "Centre-ville"
+    },
+    {
+      "es": "Chafer",
+      "fr": "Chafer"
+    },
+    {
+      "es": "Chafers",
+      "fr": "Chafers"
+    },
+    {
+      "es": "Champbis",
+      "fr": "Champbis"
+    },
+    {
+      "es": "Campos de Astrub",
+      "fr": "Champs d'Astrub"
+    },
+    {
+      "es": "Roble Blando",
+      "fr": "Chêne Mou"
+    },
+    {
+      "es": "Cimes de Cania",
+      "fr": "Cimes de Cania"
+    },
+    {
+      "es": "Cementerio de Bonta",
+      "fr": "Cimetière de Bonta"
+    },
+    {
+      "es": "Cementerio de la Isla de Otomai",
+      "fr": "Cimetière de l'île d'Otomaï"
+    },
+    {
+      "es": "Cementerio de la Isla del Minotauroro.",
+      "fr": "Cimetière de l'île du Minotoror"
+    },
+    {
+      "es": "Cementerio de los Torturados",
+      "fr": "Cimetière des Torturés"
+    },
+    {
+      "es": "Cementerio del pueblo de los zoths.",
+      "fr": "Cimetière du village des Zoths"
+    },
+    {
+      "es": "Cementerio primitivo",
+      "fr": "Cimetière primitif"
+    },
+    {
+      "es": "Ciudad de Astrub",
+      "fr": "Cité d'Astrub"
+    },
+    {
+      "es": "Claro",
+      "fr": "Clairière"
+    },
+    {
+      "es": "Claro de Brus Bulguro",
+      "fr": "Clairière de Brouce Boulgour"
+    },
+    {
+      "es": "Alrededores de Astrub",
+      "fr": "Contour d'Astrub"
+    },
+    {
+      "es": "Cuerbok",
+      "fr": "Corbac"
+    },
+    {
+      "es": "null",
+      "fr": "Coupe"
+    },
+    {
+      "es": "Cangrejo",
+      "fr": "Crabe"
+    },
+    {
+      "es": "Crujidor",
+      "fr": "Craqueleur"
+    },
+    {
+      "es": "Crocabulia",
+      "fr": "Crocabulia"
+    },
+    {
+      "es": "Costa de Rano",
+      "fr": "Côte d'Asse"
+    },
+    {
+      "es": "Danathor",
+      "fr": "Danathor"
+    },
+    {
+      "es": "Mazmorra Abráknida",
+      "fr": "Donjon Abraknyde"
+    },
+    {
+      "es": "Mazmorra Jalató",
+      "fr": "Donjon Bouftou"
+    },
+    {
+      "es": "Mazmorra Enarenada",
+      "fr": "Donjon Ensablé"
+    },
+    {
+      "es": "Mazmorra de los Fongos",
+      "fr": "Donjon Fungus"
+    },
+    {
+      "es": "Mazmorra de los Blops",
+      "fr": "Donjon des Blops"
+    },
+    {
+      "es": "Mazmorra de los Jalatós",
+      "fr": "Donjon des Bouftous"
+    },
+    {
+      "es": "Mazmorra de los Bworks",
+      "fr": "Donjon des Bworks"
+    },
+    {
+      "es": "Mazmorra de los Cánidos",
+      "fr": "Donjon des Canidés"
+    },
+    {
+      "es": "Mazmorra de los Campos",
+      "fr": "Donjon des Champs"
+    },
+    {
+      "es": "Mazmorra de los Crujidores",
+      "fr": "Donjon des Craqueleurs"
+    },
+    {
+      "es": "Mazmorra de los Dragohuevos",
+      "fr": "Donjon des Dragoeufs"
+    },
+    {
+      "es": "Mazmorra de los Firefux",
+      "fr": "Donjon des Firefoux"
+    },
+    {
+      "es": "Mazmorra de los Firefux - Sala 1",
+      "fr": "Donjon des Firefoux - Salle 1"
+    },
+    {
+      "es": "Mazmorra de los Firefux - Sala 2",
+      "fr": "Donjon des Firefoux - Salle 2"
+    },
+    {
+      "es": "Mazmorra de los Firefux - Sala 3",
+      "fr": "Donjon des Firefoux - Salle 3"
+    },
+    {
+      "es": "Mazmorra de los Firefux - Sala 4",
+      "fr": "Donjon des Firefoux - Salle 4"
+    },
+    {
+      "es": "Mazmorra de los Firefux - Sala 5",
+      "fr": "Donjon des Firefoux - Salle 5"
+    },
+    {
+      "es": "Mazmorra de los Firefux - Sala 6",
+      "fr": "Donjon des Firefoux - Salle 6"
+    },
+    {
+      "es": "Mazmorra de los Firefux - Sala 7",
+      "fr": "Donjon des Firefoux - Salle 7"
+    },
+    {
+      "es": "Mazmorra de los Herreros",
+      "fr": "Donjon des Forgerons"
+    },
+    {
+      "es": "Mazmorra de los Kitsunes - Guarida del Tanukui",
+      "fr": "Donjon des Kitsounes - Repaire du Tanukouï"
+    },
+    {
+      "es": "Mazmorra de los Kitsunes - Sala 1",
+      "fr": "Donjon des Kitsounes - Salle 1"
+    },
+    {
+      "es": "Mazmorra de los Kitsunes - Sala 2",
+      "fr": "Donjon des Kitsounes - Salle 2"
+    },
+    {
+      "es": "Mazmorra de los Kitsunes - Sala 3",
+      "fr": "Donjon des Kitsounes - Salle 3"
+    },
+    {
+      "es": "Mazmorra de los Kitsunes - Sala 4",
+      "fr": "Donjon des Kitsounes - Salle 4"
+    },
+    {
+      "es": "Mazmorra de los Kitsunes - Sala 7",
+      "fr": "Donjon des Kitsounes - Salle 5"
+    },
+    {
+      "es": "Mazmorra de los Kitsunes - Sala 8",
+      "fr": "Donjon des Kitsounes - Salle 6"
+    },
+    {
+      "es": "Mazmorra de las Larvas",
+      "fr": "Donjon des Larves"
+    },
+    {
+      "es": "Mazmorra de las Ratas de Bonta",
+      "fr": "Donjon des Rats de Bonta"
+    },
+    {
+      "es": "Mazmorra de las Ratas de Brakmar",
+      "fr": "Donjon des Rats de Brâkmar"
+    },
+    {
+      "es": "Mazmorra de las Ratas del Castillo de Amakna",
+      "fr": "Donjon des Rats du Château d'Amakna"
+    },
+    {
+      "es": "Mazmorra de los Escarahojas",
+      "fr": "Donjon des Scarafeuilles"
+    },
+    {
+      "es": "Mazmorra de los Tofus",
+      "fr": "Donjon des Tofus"
+    },
+    {
+      "es": "Mazmorra de los Campos",
+      "fr": "Donjon des champs"
+    },
+    {
+      "es": "Mazmorra del Bworker",
+      "fr": "Donjon du Bworker"
+    },
+    {
+      "es": "Mazmorra del Dragocerdo",
+      "fr": "Donjon du Dragon Cochon"
+    },
+    {
+      "es": "Dragopavo",
+      "fr": "Dragodinde"
+    },
+    {
+      "es": "Dragohuevo Guerrero",
+      "fr": "Dragoeuf Guerrier"
+    },
+    {
+      "es": "Zurcarák",
+      "fr": "Ecaflip"
+    },
+    {
+      "es": "Alcantarillas de Bonta",
+      "fr": "Egout de Bonta"
+    },
+    {
+      "es": "Alcantarillas de Brakmar",
+      "fr": "Egout de Brâkmar"
+    },
+    {
+      "es": "Criaderos de jalatós del castillo de Amakna",
+      "fr": "Elevage de Bouftous du Château d'Amakna"
+    },
+    {
+      "es": "Aniripsa",
+      "fr": "Eniripsa"
+    },
+    {
+      "es": "Anutrof",
+      "fr": "Enutrof"
+    },
+    {
+      "es": "Explotación minera de Astrub",
+      "fr": "Exploitation minière d'Astrub"
+    },
+    {
+      "es": "Muralla de Brakmar",
+      "fr": "Façade de Brâkmar"
+    },
+    {
+      "es": "Las ramas del árbol Hakam",
+      "fr": "Feuillage de L'arbre Hakam"
+    },
+    {
+      "es": "Feria del Trool",
+      "fr": "Foire du Trool"
+    },
+    {
+      "es": "Forjador de Escudos",
+      "fr": "Forgeur de Boucliers"
+    },
+    {
+      "es": "Forjador de Dagas",
+      "fr": "Forgeur de Dagues"
+    },
+    {
+      "es": "Forjador de Hachas",
+      "fr": "Forgeur de Haches"
+    },
+    {
+      "es": "Forjador de Martillos",
+      "fr": "Forgeur de Marteaux"
+    },
+    {
+      "es": "Forjador de Palas",
+      "fr": "Forgeur de Pelles"
+    },
+    {
+      "es": "Fortificación de Bonta",
+      "fr": "Fortification de Bonta"
+    },
+    {
+      "es": "Bosque de Astrub",
+      "fr": "Forêt d'Astrub"
+    },
+    {
+      "es": "Bosque de Cania",
+      "fr": "Forêt de Cania"
+    },
+    {
+      "es": "Bosque de kaliptos",
+      "fr": "Forêt de Kaliptus"
+    },
+    {
+      "es": "Bosque de Pandala",
+      "fr": "Forêt de Pandala"
+    },
+    {
+      "es": "Bosque de los Abráknidos",
+      "fr": "Forêt des Abraknydes"
+    },
+    {
+      "es": "Bosque de abráknidos oscuros",
+      "fr": "Forêt des Abraknydes Sombres"
+    },
+    {
+      "es": "Feca",
+      "fr": "Féca"
+    },
+    {
+      "es": "Guarnición de Amakna",
+      "fr": "Garnison d'Amakna"
+    },
+    {
+      "es": "Guemado Elwapo",
+      "fr": "Gemfé Labelle"
+    },
+    {
+      "es": "Gisgul, el pueblo devastado",
+      "fr": "Gisgoul, le village devasté"
+    },
+    {
+      "es": "Gladiatrool",
+      "fr": "Gladiatrool"
+    },
+    {
+      "es": "Goblin",
+      "fr": "Gobelin"
+    },
+    {
+      "es": "Goblins",
+      "fr": "Gobelins"
+    },
+    {
+      "es": "Boca del Rasgabola",
+      "fr": "Goulet du Rasboul"
+    },
+    {
+      "es": "Gultarminator",
+      "fr": "Goultarminator"
+    },
+    {
+      "es": "Desván-Calabozo de Pandala Aire",
+      "fr": "Grenier-Cachot de Pandala Air"
+    },
+    {
+      "es": "Gruta Grut'Hesqua",
+      "fr": "Grotte Hesque"
+    },
+    {
+      "es": "Guerrero",
+      "fr": "Guerrier"
+    },
+    {
+      "es": "Isla de Otomai",
+      "fr": "Ile d'Otomaï"
+    },
+    {
+      "es": "null",
+      "fr": "Ile de Frigost"
+    },
+    {
+      "es": "Isla de los Wabbits",
+      "fr": "Ile des Wabbits"
+    },
+    {
+      "es": "Isla de los Wabbits Esqueletos",
+      "fr": "Ile des Wabbits Squelettes"
+    },
+    {
+      "es": "Isla de los Náufragos",
+      "fr": "Ile des naufragés"
+    },
+    {
+      "es": "Islote de los Wabbits",
+      "fr": "Ilot des Wabbits"
+    },
+    {
+      "es": "Ilyzaelle",
+      "fr": "Ilyzaelle"
+    },
+    {
+      "es": "Incarnam",
+      "fr": "Incarnam"
+    },
+    {
+      "es": "Oscura Jungla",
+      "fr": "Jungle obscure"
+    },
+    {
+      "es": "Kaníbolas de la Isla de Moon",
+      "fr": "Kannibouls de l'île de Moon"
+    },
+    {
+      "es": "Kasrakol",
+      "fr": "Kaskargo"
+    },
+    {
+      "es": "Kimbo",
+      "fr": "Kimbo"
+    },
+    {
+      "es": "Kimiya",
+      "fr": "Kimiya"
+    },
+    {
+      "es": "Koli",
+      "fr": "Koli"
+    },
+    {
+      "es": "El Arca de Otomai",
+      "fr": "L'arche d'Otomaï"
+    },
+    {
+      "es": "La Isla de Grobe",
+      "fr": "L'île de Grobe"
+    },
+    {
+      "es": "La Isla de Moon",
+      "fr": "L'île de Moon"
+    },
+    {
+      "es": "La Isla de Nawidad",
+      "fr": "L'île de Nowel"
+    },
+    {
+      "es": "La Isla de los Wabbits",
+      "fr": "L'île des Wabbits"
+    },
+    {
+      "es": "La Isla del Minotauroro",
+      "fr": "L'île du Minotoror"
+    },
+    {
+      "es": "El Islote Estitch",
+      "fr": "L'îlot Estitch"
+    },
+    {
+      "es": "La Mililameda",
+      "fr": "La Millifutaie"
+    },
+    {
+      "es": "La Biblioteca del Maestro Cuerbok",
+      "fr": "La bibliothèque du Maître Corbac"
+    },
+    {
+      "es": "El campo",
+      "fr": "La campagne"
+    },
+    {
+      "es": "El claro floribundo",
+      "fr": "La clairière de Floribonde"
+    },
+    {
+      "es": "El bosque de Amakna",
+      "fr": "La forêt d'Amakna"
+    },
+    {
+      "es": "El Bosque Maléfico",
+      "fr": "La forêt maléfique"
+    },
+    {
+      "es": "La Gelexta Dimensión",
+      "fr": "La gelaxième dimension"
+    },
+    {
+      "es": "La selva profunda de Moon",
+      "fr": "La jungle profonde de Moon"
+    },
+    {
+      "es": "La montaña de los crujidores",
+      "fr": "La montagne des Craqueleurs"
+    },
+    {
+      "es": "La playa de Moon",
+      "fr": "La plage de Moon"
+    },
+    {
+      "es": "La Peninsulita de los Dragohuevos",
+      "fr": "La presqu'île des Dragoeufs"
+    },
+    {
+      "es": "La península de las gelatinas",
+      "fr": "La péninsule des gelées"
+    },
+    {
+      "es": "Laberinto del Dragocerdo",
+      "fr": "Labyrinthe du Dragon Cochon"
+    },
+    {
+      "es": "Laberinto del Minotauroro",
+      "fr": "Labyrinthe du Minotoror"
+    },
+    {
+      "es": "Lagos encantados",
+      "fr": "Lacs enchantés"
+    },
+    {
+      "es": "Landa de Sidimote",
+      "fr": "Lande de Sidimote"
+    },
+    {
+      "es": "El Bosquecillo del Pequeño Talud",
+      "fr": "Le Bosquet du petit talus"
+    },
+    {
+      "es": "El Campo del Descanso",
+      "fr": "Le Champ du Repos"
+    },
+    {
+      "es": "El Oso",
+      "fr": "Le Ours"
+    },
+    {
+      "es": "El barco pirata",
+      "fr": "Le bateau pirate"
+    },
+    {
+      "es": "La cuna",
+      "fr": "Le berceau"
+    },
+    {
+      "es": "El campo de los Ingals",
+      "fr": "Le champ des Ingalsses"
+    },
+    {
+      "es": "El Campo del Descanso",
+      "fr": "Le champ du repos"
+    },
+    {
+      "es": "El ferrocarril abandonado",
+      "fr": "Le chemin de fer abandonné"
+    },
+    {
+      "es": "El camino hacia Moon",
+      "fr": "Le chemin vers Moon"
+    },
+    {
+      "es": "El castillo de Amakna",
+      "fr": "Le château d'Amakna"
+    },
+    {
+      "es": "El cementerio",
+      "fr": "Le cimetière"
+    },
+    {
+      "es": "El Rincón de los Boos",
+      "fr": "Le coin des Boos"
+    },
+    {
+      "es": "El Rincón de los Jalatós",
+      "fr": "Le coin des Bouftous"
+    },
+    {
+      "es": "El Rincón de los Tofus",
+      "fr": "Le coin des Tofus"
+    },
+    {
+      "es": "La Mazmorra de Nawidad",
+      "fr": "Le donjon de Nowel"
+    },
+    {
+      "es": "El Laboratorio Secreto",
+      "fr": "Le laboratoire caché"
+    },
+    {
+      "es": "El Laboratorio del Tynril",
+      "fr": "Le laboratoire du Tynril"
+    },
+    {
+      "es": "El laberinto del Dragocerdo",
+      "fr": "Le labyrinthe du Dragon Cochon"
+    },
+    {
+      "es": "El laberinto del Minotauroro",
+      "fr": "Le labyrinthe du Minotoror"
+    },
+    {
+      "es": "El pantano",
+      "fr": "Le marécage"
+    },
+    {
+      "es": "La guarida de los tymadores",
+      "fr": "Le repaire des Roublards"
+    },
+    {
+      "es": "El templo de Ocra",
+      "fr": "Le temple Crâ"
+    },
+    {
+      "es": "El templo de Zurcarák",
+      "fr": "Le temple Ecaflip"
+    },
+    {
+      "es": "El templo de Aniripsa",
+      "fr": "Le temple Eniripsa"
+    },
+    {
+      "es": "El templo de Anutrof",
+      "fr": "Le temple Enutrof"
+    },
+    {
+      "es": "El templo de Feca",
+      "fr": "Le temple Féca"
+    },
+    {
+      "es": "El templo de Yopuka",
+      "fr": "Le temple Iop"
+    },
+    {
+      "es": "El templo de Osamodas",
+      "fr": "Le temple Osamodas"
+    },
+    {
+      "es": "El templo de Sacrógrito",
+      "fr": "Le temple Sacrieur"
+    },
+    {
+      "es": "El templo de Sadida",
+      "fr": "Le temple Sadida"
+    },
+    {
+      "es": "El templo de Sram",
+      "fr": "Le temple Sram"
+    },
+    {
+      "es": "El templo de Xelor",
+      "fr": "Le temple Xélor"
+    },
+    {
+      "es": "El pueblo",
+      "fr": "Le village"
+    },
+    {
+      "es": "El pueblo costero",
+      "fr": "Le village côtier"
+    },
+    {
+      "es": "El pueblo de los ganaderos",
+      "fr": "Le village des éleveurs"
+    },
+    {
+      "es": "Los campos de Cania",
+      "fr": "Les Champs de Cania"
+    },
+    {
+      "es": "Las criptas",
+      "fr": "Les cryptes"
+    },
+    {
+      "es": "Lily",
+      "fr": "Lily"
+    },
+    {
+      "es": "Mago de Zo",
+      "fr": "Mage Ax"
+    },
+    {
+      "es": "Marquís",
+      "fr": "Marquis"
+    },
+    {
+      "es": "Pantanos nauseabundos",
+      "fr": "Marécages nauséabonds"
+    },
+    {
+      "es": "Pantanos sin fondo",
+      "fr": "Marécages sans fond"
+    },
+    {
+      "es": "Sierra de Cania",
+      "fr": "Massif de Cania"
+    },
+    {
+      "es": "Maxilubo",
+      "fr": "Meulou"
+    },
+    {
+      "es": "Mini Nuit",
+      "fr": "Mini Nuit'"
+    },
+    {
+      "es": "Minotot",
+      "fr": "Minotot"
+    },
+    {
+      "es": "Piedemonte de los crujidores",
+      "fr": "Montagne basse des Craqueleurs"
+    },
+    {
+      "es": "Montaña de los Koalaks",
+      "fr": "Montagne des Koalaks"
+    },
+    {
+      "es": "Moon",
+      "fr": "Moon"
+    },
+    {
+      "es": "Milubo",
+      "fr": "Mulou"
+    },
+    {
+      "es": "Oli Venders",
+      "fr": "Oli Venders"
+    },
+    {
+      "es": "Ondina",
+      "fr": "Ondine"
+    },
+    {
+      "es": "Linde de la Mililameda",
+      "fr": "Orée de la Millifutaie"
+    },
+    {
+      "es": "Lindes del bosque de los abráknidos",
+      "fr": "Orée de la forêt des Abraknydes"
+    },
+    {
+      "es": "Osamodas",
+      "fr": "Osamodas"
+    },
+    {
+      "es": "Yokashi",
+      "fr": "Oshimo"
+    },
+    {
+      "es": "Oto Mustam",
+      "fr": "Oto Mustam"
+    },
+    {
+      "es": "Otomai",
+      "fr": "Otomaï"
+    },
+    {
+      "es": "Pandala Aire",
+      "fr": "Pandala Air"
+    },
+    {
+      "es": "Pandala Mazmorra",
+      "fr": "Pandala Donjon"
+    },
+    {
+      "es": "Pandala Agua",
+      "fr": "Pandala Eau"
+    },
+    {
+      "es": "Pandala Fuego",
+      "fr": "Pandala Feu"
+    },
+    {
+      "es": "Pandala Neutral",
+      "fr": "Pandala Neutre"
+    },
+    {
+      "es": "Pandala Tierra",
+      "fr": "Pandala Terre"
+    },
+    {
+      "es": "Pandawa",
+      "fr": "Pandawa"
+    },
+    {
+      "es": "Pasaje hacia Brakmar",
+      "fr": "Passage vers Brâkmar"
+    },
+    {
+      "es": "Pido el Greñas",
+      "fr": "Pioufe la Maquillée"
+    },
+    {
+      "es": "Picos Rocosos",
+      "fr": "Pitons rocheux"
+    },
+    {
+      "es": "Playa de Coral",
+      "fr": "Plage de Corail"
+    },
+    {
+      "es": "Llanura de Cania",
+      "fr": "Plaine de Cania"
+    },
+    {
+      "es": "Llanura de los puerkazos",
+      "fr": "Plaine des Porkass"
+    },
+    {
+      "es": "Llanura de los escarahojas",
+      "fr": "Plaine des Scarafeuilles"
+    },
+    {
+      "es": "Llanuras Rocosas",
+      "fr": "Plaines Rocheuses"
+    },
+    {
+      "es": "Llanuras Herbosas",
+      "fr": "Plaines herbeuses"
+    },
+    {
+      "es": "Puente de Grobe",
+      "fr": "Pont de Grobe"
+    },
+    {
+      "es": "Puente de Pandala",
+      "fr": "Pont de Pandala"
+    },
+    {
+      "es": "Puerto de Madrestam",
+      "fr": "Port de Madrestam"
+    },
+    {
+      "es": "Puerta de Airedala",
+      "fr": "Porte Aerdala"
+    },
+    {
+      "es": "Puerta de Akwadala",
+      "fr": "Porte Akwadala"
+    },
+    {
+      "es": "Puerta de Fuegodala",
+      "fr": "Porte Feudala"
+    },
+    {
+      "es": "Puerta de Tierradala",
+      "fr": "Porte Terrdala"
+    },
+    {
+      "es": "Puerta de Sufokia",
+      "fr": "Porte de Sufokia"
+    },
+    {
+      "es": "Prado",
+      "fr": "Prairie"
+    },
+    {
+      "es": "Pradera de los blops",
+      "fr": "Prairie des Blops"
+    },
+    {
+      "es": "Praderas de Astrub",
+      "fr": "Prairies d'Astrub"
+    },
+    {
+      "es": "Primera plataforma",
+      "fr": "Première plate-forme"
+    },
+    {
+      "es": "Primera sala del prisma",
+      "fr": "Première salle du prisme"
+    },
+    {
+      "es": "Prisma de Airedala",
+      "fr": "Prisme Aerdala"
+    },
+    {
+      "es": "Prisma de Akwadala",
+      "fr": "Prisme Akwadala"
+    },
+    {
+      "es": "Prisma salteadorillo",
+      "fr": "Prisme Brigandin"
+    },
+    {
+      "es": "Prisma de Fuegodala",
+      "fr": "Prisme Feudala"
+    },
+    {
+      "es": "Prisma de Tierradala",
+      "fr": "Prisme Terrdala"
+    },
+    {
+      "es": "Prisma zothero",
+      "fr": "Prisme Zothier"
+    },
+    {
+      "es": "Prisma de los dopeuls",
+      "fr": "Prisme des Dopeuls"
+    },
+    {
+      "es": "Morada del Cuerbok",
+      "fr": "Pénates du Corbac"
+    },
+    {
+      "es": "Pescador",
+      "fr": "Pêcheur"
+    },
+    {
+      "es": "Barrio de la milicia",
+      "fr": "Quartier de la Milice"
+    },
+    {
+      "es": "Barrio de la milicia",
+      "fr": "Quartier de la milice"
+    },
+    {
+      "es": "Barrio de los joyeros",
+      "fr": "Quartier des Bijoutiers"
+    },
+    {
+      "es": "Barrio de los carniceros",
+      "fr": "Quartier des Bouchers"
+    },
+    {
+      "es": "Barrio de los panaderos",
+      "fr": "Quartier des Boulangers"
+    },
+    {
+      "es": "Barrio de los manitas",
+      "fr": "Quartier des Bricoleurs"
+    },
+    {
+      "es": "Barrio de los leñadores",
+      "fr": "Quartier des Bûcherons"
+    },
+    {
+      "es": "Barrio de los herreros",
+      "fr": "Quartier des Forgerons"
+    },
+    {
+      "es": "Barrio de los sastres",
+      "fr": "Quartier des Tailleurs"
+    },
+    {
+      "es": "Barrio de los joyeros",
+      "fr": "Quartier des bijoutiers"
+    },
+    {
+      "es": "Barrio de los carniceros",
+      "fr": "Quartier des bouchers"
+    },
+    {
+      "es": "Barrio de los panaderos",
+      "fr": "Quartier des boulangers"
+    },
+    {
+      "es": "Barrio de los manitas",
+      "fr": "Quartier des bricoleurs"
+    },
+    {
+      "es": "Barrio de los leñadores",
+      "fr": "Quartier des bûcherons"
+    },
+    {
+      "es": "Barrio de los herreros",
+      "fr": "Quartier des forgerons"
+    },
+    {
+      "es": "Barrio de los sastres",
+      "fr": "Quartier des tailleurs"
+    },
+    {
+      "es": "Cuarta sala del prisma",
+      "fr": "Quatrième salle du prisme"
+    },
+    {
+      "es": "Ramón Santo",
+      "fr": "Raymond Santho"
+    },
+    {
+      "es": "Rekojle",
+      "fr": "Rekojel"
+    },
+    {
+      "es": "Guarida de Skonk",
+      "fr": "Repaire de Skeunk"
+    },
+    {
+      "es": "Guarida de los Pandikazes - Quinta plataforma",
+      "fr": "Repaire des Pandikazes - Cinquième plate-forme"
+    },
+    {
+      "es": "Guarida de los Pandikazes - Octava plataforma",
+      "fr": "Repaire des Pandikazes - Huitième plate-forme"
+    },
+    {
+      "es": "Guarida de los Pandikazes - Plataforma final",
+      "fr": "Repaire des Pandikazes - Plate-forme finale"
+    },
+    {
+      "es": "Guarida de los Pandikazes - Primera plataforma",
+      "fr": "Repaire des Pandikazes - Première plate-forme"
+    },
+    {
+      "es": "Guarida de los Pandikazes - Cuarta plataforma",
+      "fr": "Repaire des Pandikazes - Quatrième plate-forme"
+    },
+    {
+      "es": "Guarida de los Pandikazes - Segunda plataforma",
+      "fr": "Repaire des Pandikazes - Seconde plate-forme"
+    },
+    {
+      "es": "Guarida de los Pandikazes - Séptima plataforma",
+      "fr": "Repaire des Pandikazes - Septième plate-forme"
+    },
+    {
+      "es": "Guarida de los Pandikazes - Sexta plataforma",
+      "fr": "Repaire des Pandikazes - Sixième plate-forme"
+    },
+    {
+      "es": "Guarida de los Pandikazes - Tercera plataforma",
+      "fr": "Repaire des Pandikazes - Troisième plate-forme"
+    },
+    {
+      "es": "Ribera del golfo sufokiano",
+      "fr": "Rivage du golfe sufokien"
+    },
+    {
+      "es": "Río Kawaii",
+      "fr": "Rivière Kawaii"
+    },
+    {
+      "es": "Ruta de Bonta",
+      "fr": "Route de Bonta"
+    },
+    {
+      "es": "Mochila animada",
+      "fr": "Sac Animé"
+    },
+    {
+      "es": "Sacrógrito",
+      "fr": "Sacrieur"
+    },
+    {
+      "es": "Sadida",
+      "fr": "Sadida"
+    },
+    {
+      "es": "Santuario Hotomani",
+      "fr": "Sanctuaire Hotomani"
+    },
+    {
+      "es": "Santuario de Qu'Tan",
+      "fr": "Sanctuaire de Qu'Tan"
+    },
+    {
+      "es": "Santuario de los Dragohuevos",
+      "fr": "Sanctuaire des Dragoeufs"
+    },
+    {
+      "es": "Santuario de las Mascotas",
+      "fr": "Sanctuaire des Familiers"
+    },
+    {
+      "es": "Scorbuto",
+      "fr": "Scorbute"
+    },
+    {
+      "es": "Escultor de Arcos",
+      "fr": "Sculpteur d'Arcs"
+    },
+    {
+      "es": "Escultor de Varitas",
+      "fr": "Sculpteur de Baguettes"
+    },
+    {
+      "es": "Escultor de Bastones",
+      "fr": "Sculpteur de Bâtons"
+    },
+    {
+      "es": "Segunda plataforma",
+      "fr": "Seconde plate-forme"
+    },
+    {
+      "es": "Segunda sala del prisma",
+      "fr": "Seconde salle du prisme"
+    },
+    {
+      "es": "Subterráneo de los dragohuevos",
+      "fr": "Sous terrain des Dragoeufs"
+    },
+    {
+      "es": "Subterráneos de los wabbits",
+      "fr": "Sous-terrains des Wabbits"
+    },
+    {
+      "es": "Subterráneo de Astrub",
+      "fr": "Souterrain d'Astrub"
+    },
+    {
+      "es": "Subterráneo del castillo de Amakna",
+      "fr": "Souterrain du Château d'Amakna"
+    },
+    {
+      "es": "Subterráneo misterioso",
+      "fr": "Souterrain mystérieux"
+    },
+    {
+      "es": "Subterráneo profundo de Astrub",
+      "fr": "Souterrain profond d'Astrub"
+    },
+    {
+      "es": "Subterráneos de Amakna",
+      "fr": "Souterrains d'Amakna"
+    },
+    {
+      "es": "Sparo",
+      "fr": "Sparo"
+    },
+    {
+      "es": "Sram",
+      "fr": "Sram"
+    },
+    {
+      "es": "Sufokia",
+      "fr": "Sufokia"
+    },
+    {
+      "es": "Tainela",
+      "fr": "Tainéla"
+    },
+    {
+      "es": "Territorio de los bandidos",
+      "fr": "Territoire des Bandits"
+    },
+    {
+      "es": "Territorio de los Dopeuls",
+      "fr": "Territoire des Dopeuls"
+    },
+    {
+      "es": "Territorio de los dragopavos salvajes",
+      "fr": "Territoire des Dragodindes Sauvages"
+    },
+    {
+      "es": "Territorio de los porcos",
+      "fr": "Territoire des Porcos"
+    },
+    {
+      "es": "Tofu",
+      "fr": "Tofu"
+    },
+    {
+      "es": "Tofu Real",
+      "fr": "Tofu Royal"
+    },
+    {
+      "es": "Torre de las Órdenes",
+      "fr": "Tour des ordres"
+    },
+    {
+      "es": "Turbera nauseabunda",
+      "fr": "Tourbière nauséabonde"
+    },
+    {
+      "es": "Turbera abismal",
+      "fr": "Tourbière sans fond"
+    },
+    {
+      "es": "El Pueblo",
+      "fr": "Tournoi Monde du Jeu"
+    },
+    {
+      "es": "Tercera sala del prisma",
+      "fr": "Troisième salle du prisme"
+    },
+    {
+      "es": "Tronco del árbol Hakam",
+      "fr": "Tronc de l'arbre Hakam"
+    },
+    {
+      "es": "Valle de la Muertekemata",
+      "fr": "Vallée de la Morh'Kitu"
+    },
+    {
+      "es": "Airedala",
+      "fr": "Village d'Aerdala"
+    },
+    {
+      "es": "Akwadala",
+      "fr": "Village d'Akwadala"
+    },
+    {
+      "es": "Fuegodala",
+      "fr": "Village de Feudala"
+    },
+    {
+      "es": "Pueblo de Pandala",
+      "fr": "Village de Pandala"
+    },
+    {
+      "es": "Tierradala",
+      "fr": "Village de Terrdala"
+    },
+    {
+      "es": "Pueblo de la canopea",
+      "fr": "Village de la Canopée"
+    },
+    {
+      "es": "Pueblo de los Salteadorillos",
+      "fr": "Village des Brigandins"
+    },
+    {
+      "es": "Pueblo de los bworks",
+      "fr": "Village des Bworks"
+    },
+    {
+      "es": "Pueblo de los dragohuevos",
+      "fr": "Village des Dragoeufs"
+    },
+    {
+      "es": "Pueblo de los ganaderos",
+      "fr": "Village des Eleveurs"
+    },
+    {
+      "es": "Pueblo de los Zoths",
+      "fr": "Village des Zoths"
+    },
+    {
+      "es": "Wabbit",
+      "fr": "Wabbit"
+    },
+    {
+      "es": "Wogew Lewmitanyo",
+      "fr": "Wogew l'hewmite"
+    },
+    {
+      "es": "Xelor",
+      "fr": "Xélor"
+    },
+    {
+      "es": "Zeurg",
+      "fr": "Zeurg"
+    },
+    {
+      "es": "Zona ártica",
+      "fr": "Zone arctique"
+    },
+    {
+      "es": "Isla del Castillo de los Wabbits",
+      "fr": "Île du château des Wabbits"
+    }
+  ]
+}

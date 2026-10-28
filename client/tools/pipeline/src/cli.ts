@@ -10,6 +10,7 @@ import { stageDataDemonis } from "./data/demonis-xml";
 import { stageItemPrices } from "./data/item-prices";
 import { stageItemStatsExtra } from "./data/itemstats-extra";
 import { stageDataLang } from "./data/lang";
+import { stageLangTranslate } from "./data/lang-translate";
 import { stageDataMaps } from "./data/maps";
 import { stagePublish } from "./manifest/publish";
 import { stageShapesArtworks } from "./shapes/artworks";
@@ -57,6 +58,12 @@ export interface StageOpts {
   levers?: boolean;
   writeSample?: boolean;
   noE2e?: boolean;
+  /** subcomando de `lang-translate` (extract, merge, check, glossary) */
+  sub?: string;
+  /** `lang-translate check --strict`: falla si falta alguna traducción */
+  strict?: boolean;
+  /** `lang-translate extract --batch-size N` */
+  batchSize?: number;
 }
 
 type Stage = (
@@ -153,6 +160,12 @@ const STAGES: Record<string, Stage> = {
   vendor: stageVendor,
   data: stageData,
   "data-lang": async (paths, opts) => (await stageDataLang(paths, opts)).code,
+  "lang-translate": async (paths, opts) =>
+    stageLangTranslate(paths, {
+      sub: opts.sub,
+      ...(opts.strict ? { strict: true } : {}),
+      ...(opts.batchSize !== undefined ? { batchSize: opts.batchSize } : {}),
+    }),
   "data-maps": async (paths, opts) => (await stageDataMaps(paths, opts)).code,
   "data-demonis": async (paths, opts) =>
     (await stageDataDemonis(paths, opts)).code,
@@ -285,7 +298,8 @@ async function stageAll(
 
 function usage(): string {
   return [
-    "uso: pnpm pipeline <etapa> [--rc <ruta>] [--out <ruta>] [--cache <ruta>] [--jobs N] [--only <glob>] [--limit N] [--langs es,fr|all] [--skip-verify] [--tests 9.2,9.9] [--repro] [--repro-dir <ruta>] [--repro-compare <A>,<B>] [--levers] [--write-sample] [--no-e2e]",
+    "uso: pnpm pipeline <etapa> [--rc <ruta>] [--out <ruta>] [--cache <ruta>] [--jobs N] [--only <glob>] [--limit N] [--langs es,fr|all] [--skip-verify] [--tests 9.2,9.9] [--repro] [--repro-dir <ruta>] [--repro-compare <A>,<B>] [--levers] [--write-sample] [--no-e2e] [--strict] [--batch-size N]",
+    "lang-translate <extract|merge|check|glossary>: ver tools/pipeline/lang-translate/README.md",
     `etapas válidas: ${Object.keys(STAGES).join(", ")}`,
   ].join("\n");
 }
@@ -320,6 +334,11 @@ function parseArgs(argv: string[]): {
     else if (a === "--levers") opts.levers = true;
     else if (a === "--write-sample") opts.writeSample = true;
     else if (a === "--no-e2e") opts.noE2e = true;
+    else if (a === "--strict") opts.strict = true;
+    else if (a === "--batch-size")
+      opts.batchSize = Math.max(1, Number(take()) || 1);
+    else if (!a.startsWith("-") && stage === "lang-translate" && !opts.sub)
+      opts.sub = a;
     else throw new Error(`opción desconocida: ${a}`);
   }
   return { stage, opts };

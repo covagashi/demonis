@@ -1,0 +1,23 @@
+{
+  "interactiveobjects": {
+    "IO/d/132/n": "Frostiz",
+    "IO/d/133/n": "Campanilla de invierno",
+    "IO/d/134/n": "Poisskaille",
+    "IO/d/135/n": "Álamo",
+    "IO/d/136/n": "Obsidiana"
+  },
+  "skills": {
+    "SK/200/d": "Cosechar",
+    "SK/201/d": "Recolectar",
+    "SK/202/d": "Pescar",
+    "SK/203/d": "Cortar",
+    "SK/204/d": "Minar"
+  },
+  "titles": {
+    "PT/69/t": "Belleza de Demonis",
+    "PT/70/t": "Maestro de los Elementos",
+    "PT/71/t": "Maestra de los Elementos",
+    "PT/72/t": "Gran Maestro de los Elementos",
+    "PT/73/t": "Gran Maestra de los Elementos"
+  }
+}
