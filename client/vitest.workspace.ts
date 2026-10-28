@@ -34,7 +34,7 @@ export default defineWorkspace([
   },
   {
     // Tests de transporte y bot sobre capturas reales (los goldens de login, cuenta y entrada los
-    // grabó el bot en la revisión final del sprint 32); `path-parity` sigue PENDIENTE-USUARIO.
+    // grabó el bot en la revisión final del sprint 32); `path-parity` usa la captura del Flash del 28-oct-2026 (`move/flash-oracle.jsonl`).
     test: {
       name: "transport-golden",
       include: [

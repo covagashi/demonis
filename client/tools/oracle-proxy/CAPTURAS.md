@@ -291,3 +291,36 @@ Cuando hayas terminado todas las capturas:
   banean la IP hasta reiniciar el servidor. No abras y cierres el Flash en
   bucle; espera unos segundos entre capturas.
 - Las cuentas `sl1`…`sl8` y `test` no se tocan.
+
+## 4. Linux (Bazzite, Proton) sin Windows
+
+Probado el 28-oct-2026 en la ROG Ally (sprint 32): el Flash de `Demonis/03-retro` funciona con Proton
+y se puede manejar con `xdotool` dentro de un Xvfb, sin tocar el escritorio. Diferencias con Windows:
+
+1. `config.json` del Flash: en esta copia solo hay `config.json.example`. Se crea temporalmente
+   `resources/app/retroclient/config.json` desde el ejemplo con `login.port` 11135 y `server.ports`
+   `[25555]`, y se borra al acabar (`Demonis/` es de solo lectura).
+2. Pantalla virtual y lanzamiento (GNOME en Wayland no deja inyectar clics en Xwayland):
+
+   ```bash
+   Xvfb :77 -screen 0 1280x900x24 -nolisten tcp &
+   cd ../Demonis/03-retro
+   env -u WAYLAND_DISPLAY DISPLAY=:77 WINEPREFIX=$HOME/.local/share/demonis-flash-prefix GAMEID=0 \
+     PROTONPATH="$HOME/.local/share/Steam/steamapps/common/Proton - Experimental" \
+     setsid umu-run "./Dofus Retro.exe" &
+   ```
+
+   La ventana sale a 742x556 en (269,185) de la pantalla y las coordenadas de Flash del mapa coinciden
+   con las de la ventana (celda `c` en `cellToScreen(c, ancho, nivel)` + (269,185)).
+3. Almacenamiento local: los datos del juego ocupan unos 200 KB y Flash pide permiso una y otra vez
+   (sus paneles salen sin texto en Wine) y el login no conecta. Con el Flash cerrado, se sube el límite
+   a 1 GB cambiando el doble `klimit` (y `defaultklimit`) de 100 a 1000000 en
+   `AppData/Roaming/Dofus Retro/Pepper Data/Shockwave Flash/WritableRoot/#SharedObjects/*/macromedia.com/support/flashplayer/sys/{settings.sol,#local/settings.sol}`.
+4. El cliente de Demonis envía cada paquete como `ù<firma>ù<paquete>`; el game solo usa la tercera
+   parte (`GameHandler.kt:41-47`). Al curar un golden se deja la tercera parte, que es el paquete real.
+5. Teletransporte entre capturas con el bot (desconecta al Flash, que vuelve a entrar con «Yes»):
+   `pnpm bot admin "TP <mapa> <celda> Dcuno" --account dctest1`.
+
+`fixtures/golden/move/flash-oracle.jsonl` salió así: 28 `GA001` del Flash en los mapas 10000, 7411 y 6,
+sin las líneas `YMP|` (precarga de mapa de Demonis 1.8.102, que el Flash pide con `YMP|HELLO` y este
+cliente no usa; en el backlog) ni las 3 líneas vacías que el game manda tras un `GM`.

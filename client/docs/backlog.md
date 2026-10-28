@@ -585,7 +585,8 @@ Otras notas de T6b:
 
 ## Sprint 32, revisión final
 
-- `pnpm test:golden` sigue con un rojo: `path-parity golden` necesita `fixtures/golden/move/*.jsonl` con `GA001` calculados por el cliente Flash (mapas 10000, 7411 y 6, sprint 11 T6). El bot no sirve (usa nuestro buscador de caminos): es una captura del oráculo con el Flash que solo puede lanzar el usuario (`tools/oracle-proxy/CAPTURAS.md`).
+- RESUELTO (28-oct-2026): `pnpm test:golden` en verde. `fixtures/golden/move/flash-oracle.jsonl` tiene 28 `GA001` del cliente Flash en los mapas 10000, 7411 y 6, grabados en la Ally con Proton (`tools/oracle-proxy/CAPTURAS.md`, apartado 4): `exact=28 sameLength=0 mismatches=0`.
+- `YMP|` (precarga de mapa de Demonis 1.8.102): el Flash la pide con `YMP|HELLO` y el game contesta `YMP|<seq>|<id>|<mapa>|...` en cada movimiento. No está en el catálogo de `pnpm parity` ni en el cliente; se quitó del golden de movimiento.
 - Coherencia de nombres de objeto en las traducciones de T8: la revisión unificó en `tools/pipeline/lang-es-manual.json` los 27 textos donde un objeto traducido por T8 aparecía con su nombre francés o con otro nombre (`Perce-neige`, `Campanilla de Nieve`, `Friswein`, `Ortyde`, `Mysterbe`, `Tamarin Gard`, `Zobie la mousse`, `Pyrute`, `Bar Rikain`). Quedan sin revisar los nombres de monstruos y de PNJ citados en diálogos y misiones (el glosario de T8 solo cubre clases, zonas y nombres propios) y los genéricos como `Chacha` o `Chienchien`, que T8 tradujo como palabras.
 - Importador del Héroes Flash, «Combinar»: los conflictos de los atajos nativos importados se resuelven contra los atajos por defecto y los de Héroes importados, no contra los que el usuario ya tenía cambiados en `settings.shortcuts`; un choque así no rompe la carga (`parseSettings` solo corrige las acciones fijas), pero deja dos acciones con la misma tecla hasta que el usuario lo cambie en Opciones.
 

@@ -1,7 +1,7 @@
 /**
- * PENDIENTE-USUARIO: paridad de caminos contra las capturas del oráculo (sprint 11 T6). Lee
+ * Paridad de caminos contra las capturas del oráculo (sprint 11 T6). Lee
  * `fixtures/golden/move/*.jsonl` (al menos 20 `GA001` del cliente Flash en los mapas 10000, 7411
- * y 6); falla con un mensaje claro mientras no existan. Proyecto Vitest `transport-golden`
+ * y 6; `flash-oracle.jsonl` trae 28, grabados el 28-oct-2026); falla con un mensaje claro si faltan. Proyecto Vitest `transport-golden`
  * (`pnpm test:golden`); `pnpm check` lo excluye. La lógica la cubre `pathParity.test.ts` con una
  * captura sintética.
  */

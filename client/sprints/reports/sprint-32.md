@@ -62,16 +62,33 @@ $ pnpm test:e2e                                  23 passed, 56 tests (18,3 min)
 $ xvfb-run -a pnpm exec playwright test --project=ui
   6 skipped (SSIM contra el Flash, sin capturas del Flash)
   142 passed (18,7 min)
-$ pnpm test:golden                               1 failed | 10 passed (solo path-parity, falta captura del Flash)
+$ pnpm test:golden                               11 passed (path-parity con la captura del Flash, ver abajo)
 $ pnpm parity                                    428 filas; 257 ok, 33 sinGolden, 0 falta, 138 excluido; código 0
 $ pnpm pipeline lang-translate check --strict    7198/7198 (100,0 %); 0 fallos de glosario
 $ scan-package --all                             OK 290 ficheros, 303827155 bytes
 ```
 
 
+## Captura del Flash para `path-parity` (después del cierre)
+
+El mismo 28-oct-2026, con el permiso del usuario («hazlo»), se grabó la sesión del oráculo que faltaba desde el sprint 11
+sin Windows: el Flash de `Demonis/03-retro` con Proton dentro de un Xvfb, manejado con `xdotool` y pasando por
+`oracle-proxy record`. Resultado: `fixtures/golden/move/flash-oracle.jsonl`, con 28 `GA001` del Flash en los mapas 10000
+(13), 7411 (7) y 6 (8), y `path-parity` da `exact=28 sameLength=0 mismatches=0`: nuestro A* elige los mismos caminos que
+el Flash. Cómo repetirlo y qué hubo que resolver (fuentes de Flash, límite de almacenamiento, firma `ù` de los paquetes
+del cliente) en `tools/oracle-proxy/CAPTURAS.md`, apartado 4. `config.json` del Flash se creó solo para la sesión y se borró.
+
+```
+$ pnpm exec tsx tools/bot/scripts/path-parity.ts fixtures/golden/move
+muestras=28 ignoradas: pelea=0 rechazadas=0 sinMapa=0
+exact=28 sameLength=0 mismatches=0
+$ pnpm test:golden        Test Files 6 passed; Tests 11 passed
+$ pnpm parity             428 filas; 260 ok, 30 sinGolden, 0 falta, 138 excluido, 0 desconocido; código 0
+$ pnpm check              Test Files 459 passed; Tests 3714 passed
+```
+
 ## Pendiente
 
 - Fase 3 de la retirada (solo el cliente nuevo en la descarga pública): cuando C4 y C6 se repitan en Windows.
-- `path-parity golden`: captura del oráculo con el cliente Flash (`fixtures/golden/move`).
 - Windows y macOS (sprint 31, T9) y la medida de rendimiento en el PC de referencia (pregunta 7).
 - Opcionales de la revisión final en `docs/backlog.md`.

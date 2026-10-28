@@ -132,6 +132,7 @@ Generado por `oracle-proxy index`. Origen de cada captura: T5 del sprint 01.
 | `mount/park-sale.jsonl` | `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GM` `Im` `RD` `Rb` `Rp` `Rv` `YAM` `fC` `hP` |
 | `mount/park.jsonl` | `ECK` `Ee` `Ef` `Efg` `Efp` `ErC` `Erc` `Erg` `Erp` `GA` `GM` `OAKO` `OR` `Rd` `Re` `Rp` `Rx` |
 | `move/cancel.jsonl` | `BN` `GA` `GKE` `GKK` `YAC` |
+| `move/flash-oracle.jsonl` | `AL` `ALK` `AR` `AS` `ASK` `AT` `ATK` `AV` `Af` `Agen` `Ak` `As` `BD` `BN` `BT` `CW` `CWJ` `EW` `FO` `G` `GA` `GC` `GCK` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GKK` `GM` `HG` `ILS` `Im` `JO` `JS` `JX` `Ow` `Rx` `SL` `YAC` `YAM` `YDC` `YDQ` `YEM` `YEQ` `YRC` `YSS` `ZHA` `ZPR` `ZS` `al` `cC` `cs` `eL` `fC` `hP` |
 | `move/mapchange.jsonl` | `BN` `EW` `GA` `GD` `GDD` `GDF` `GDK` `GDM` `GI` `GKK` `GM` `YAC` `YAM` `fC` |
 | `move/walk.jsonl` | `BN` `GA` `GKK` `YAC` |
 | `party/follow.jsonl` | `IC` `Im` `PF` `PG` |
