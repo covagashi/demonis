@@ -8,12 +8,12 @@ Cruza los catálogos `server-packets.json` y `client-packets.json` (tablas de P 
 
 | Familia | ok | sinGolden | falta | excluido | desconocido | total |
 |---|---:|---:|---:|---:|---:|---:|
-| account | 5 | 1 | 9 | 1 | 0 | 16 |
-| basic | 2 | 6 | 10 | 2 | 2 | 22 |
+| account | 5 | 1 | 3 | 7 | 0 | 16 |
+| basic | 2 | 6 | 11 | 2 | 2 | 23 |
 | char | 9 | 1 | 2 | 0 | 0 | 12 |
 | chat | 5 | 0 | 1 | 0 | 0 | 6 |
-| conquest | 0 | 0 | 15 | 0 | 0 | 15 |
-| demonis | 34 | 2 | 34 | 2 | 2 | 74 |
+| conquest | 0 | 0 | 0 | 15 | 0 | 15 |
+| demonis | 34 | 2 | 0 | 36 | 3 | 75 |
 | dialog | 6 | 0 | 0 | 0 | 0 | 6 |
 | exchange | 23 | 1 | 3 | 0 | 0 | 27 |
 | fight | 15 | 4 | 13 | 0 | 2 | 34 |
@@ -21,19 +21,19 @@ Cruza los catálogos `server-packets.json` y `client-packets.json` (tablas de P 
 | guild | 17 | 3 | 6 | 0 | 0 | 26 |
 | heroes | 0 | 0 | 2 | 0 | 0 | 2 |
 | house | 7 | 1 | 1 | 0 | 0 | 9 |
-| info | 8 | 0 | 1 | 1 | 0 | 10 |
-| item | 15 | 5 | 9 | 0 | 1 | 30 |
+| info | 8 | 0 | 2 | 1 | 0 | 11 |
+| item | 15 | 5 | 6 | 3 | 1 | 30 |
 | job | 8 | 0 | 4 | 0 | 1 | 13 |
 | login | 1 | 0 | 0 | 0 | 0 | 1 |
-| map | 17 | 5 | 11 | 0 | 2 | 35 |
+| map | 17 | 5 | 8 | 3 | 2 | 35 |
 | mount | 20 | 1 | 3 | 0 | 0 | 24 |
 | party | 15 | 0 | 0 | 0 | 0 | 15 |
 | quest | 4 | 0 | 0 | 0 | 0 | 4 |
 | spell | 9 | 3 | 2 | 0 | 0 | 14 |
-| zaap | 9 | 0 | 4 | 0 | 0 | 13 |
-| **total** | 244 | 34 | 131 | 6 | 10 | 425 |
+| zaap | 9 | 0 | 0 | 4 | 0 | 13 |
+| **total** | 244 | 34 | 68 | 71 | 11 | 428 |
 
-Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido; basic: 2 ok/6 sinGolden/10 falta/2 excluido/2 desconocido; char: 9 ok/1 sinGolden/2 falta/0 excluido/0 desconocido; chat: 5 ok/0 sinGolden/1 falta/0 excluido/0 desconocido; conquest: 0 ok/0 sinGolden/15 falta/0 excluido/0 desconocido; demonis: 34 ok/2 sinGolden/34 falta/2 excluido/2 desconocido; dialog: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; exchange: 23 ok/1 sinGolden/3 falta/0 excluido/0 desconocido; fight: 15 ok/4 sinGolden/13 falta/0 excluido/2 desconocido; friends: 15 ok/1 sinGolden/1 falta/0 excluido/0 desconocido; guild: 17 ok/3 sinGolden/6 falta/0 excluido/0 desconocido; heroes: 0 ok/0 sinGolden/2 falta/0 excluido/0 desconocido; house: 7 ok/1 sinGolden/1 falta/0 excluido/0 desconocido; info: 8 ok/0 sinGolden/1 falta/1 excluido/0 desconocido; item: 15 ok/5 sinGolden/9 falta/0 excluido/1 desconocido; job: 8 ok/0 sinGolden/4 falta/0 excluido/1 desconocido; login: 1 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; map: 17 ok/5 sinGolden/11 falta/0 excluido/2 desconocido; mount: 20 ok/1 sinGolden/3 falta/0 excluido/0 desconocido; party: 15 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; quest: 4 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; spell: 9 ok/3 sinGolden/2 falta/0 excluido/0 desconocido; zaap: 9 ok/0 sinGolden/4 falta/0 excluido/0 desconocido.
+Resumen por familia: account: 5 ok/1 sinGolden/3 falta/7 excluido/0 desconocido; basic: 2 ok/6 sinGolden/11 falta/2 excluido/2 desconocido; char: 9 ok/1 sinGolden/2 falta/0 excluido/0 desconocido; chat: 5 ok/0 sinGolden/1 falta/0 excluido/0 desconocido; conquest: 0 ok/0 sinGolden/0 falta/15 excluido/0 desconocido; demonis: 34 ok/2 sinGolden/0 falta/36 excluido/3 desconocido; dialog: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; exchange: 23 ok/1 sinGolden/3 falta/0 excluido/0 desconocido; fight: 15 ok/4 sinGolden/13 falta/0 excluido/2 desconocido; friends: 15 ok/1 sinGolden/1 falta/0 excluido/0 desconocido; guild: 17 ok/3 sinGolden/6 falta/0 excluido/0 desconocido; heroes: 0 ok/0 sinGolden/2 falta/0 excluido/0 desconocido; house: 7 ok/1 sinGolden/1 falta/0 excluido/0 desconocido; info: 8 ok/0 sinGolden/2 falta/1 excluido/0 desconocido; item: 15 ok/5 sinGolden/6 falta/3 excluido/1 desconocido; job: 8 ok/0 sinGolden/4 falta/0 excluido/1 desconocido; login: 1 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; map: 17 ok/5 sinGolden/8 falta/3 excluido/2 desconocido; mount: 20 ok/1 sinGolden/3 falta/0 excluido/0 desconocido; party: 15 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; quest: 4 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; spell: 9 ok/3 sinGolden/2 falta/0 excluido/0 desconocido; zaap: 9 ok/0 sinGolden/0 falta/4 excluido/0 desconocido.
 
 ## account
 
@@ -42,18 +42,18 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 | `AB` | S→C | `common/SocketManager.java:3037-3090` | account.leaderInfo | 7 | ok |
 | `AB` | C→S | `game/GameClient.java:1961` | hud.boostStat | 1 | ok |
 | `AC` | S→C | `common/SocketManager.java:2935-2938` | - | 0 | falta |
-| `AEc` | C→S | `game/GameClient.java:1769-1774` | - | 0 | falta |
-| `AEi` | C→S | `game/GameClient.java:859` | - | 0 | falta |
+| `AEc` | C→S | `game/GameClient.java:1769-1774` | - | 0 | excluido |
+| `AEi` | C→S | `game/GameClient.java:859` | - | 0 | excluido |
 | `AI` | S→C | `common/SocketManager.java:2950-2953` | account.playedId | 7 | ok |
 | `AN` | S→C | `common/SocketManager.java:1575-1578` | stats.levelUp | 0 | sinGolden |
 | `Aa` | S→C | `common/SocketManager.java:3037-3090` | account.playedId | 7 | ok |
-| `Ab` | S→C | `common/SocketManager.java:1580-1588` | - | 0 | falta |
+| `Ab` | S→C | `common/SocketManager.java:1580-1588` | - | 0 | excluido |
 | `Ai` | C→S | `game/GameClient.java:2088` | - | 0 | excluido |
-| `Ak` | S→C | `common/SocketManager.java:1580-1588` | - | 0 | falta |
-| `Ak` | C→S | `game/GameClient.java:1798` | - | 0 | falta |
+| `Ak` | S→C | `common/SocketManager.java:1580-1588` | - | 0 | excluido |
+| `Ak` | C→S | `game/GameClient.java:1798` | - | 0 | excluido |
 | `Apc` | C→S | `game/GameClient.java:1807-1852` | - | 0 | falta |
 | `Apk` | C→S | `game/GameClient.java:1807-1852` | - | 0 | falta |
-| `Aps` | C→S | `game/GameClient.java:1807-1852` | - | 0 | falta |
+| `Aps` | C→S | `game/GameClient.java:1807-1852` | - | 0 | excluido |
 | `As` | S→C | `client/Player.java:2877-2921` | stats.full | 94 | ok |
 
 ## basic
@@ -75,6 +75,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 | `BYA` | C→S | `game/GameClient.java:2553` | - | 0 | falta |
 | `BYI` | C→S | `game/GameClient.java:2553` | - | 0 | falta |
 | `BaM` | C→S | `game/GameClient.java:2577` | - | 0 | falta |
+| `TC` | S→C | `other/Action.java:1278` | - | 0 | falta |
 | `TV` | C→S | `game/GameClient.java:10111` | - | 0 | falta |
 | `eD` | S→C | `common/SocketManager.java:1419-1424` | actor.direction | 0 | sinGolden |
 | `eD` | C→S | `game/GameClient.java:6016` | - | 0 | falta |
@@ -115,44 +116,44 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 
 | Prefijo | Dir | Java | Parser o emisor | Goldens | Estado |
 |---|---|---|---|---:|---|
-| `CA` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
-| `CB` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
-| `CB` | C→S | `game/GameClient.java:2684` | - | 0 | falta |
-| `CD` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
-| `CF` | C→S | `game/GameClient.java:2719` | - | 0 | falta |
-| `CI` | C→S | `game/GameClient.java:2704` | - | 0 | falta |
-| `CIJ` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
-| `CIV` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
-| `CP` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
-| `CS` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
-| `CW` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
-| `CW` | C→S | `game/GameClient.java:2692` | - | 0 | falta |
-| `Cb` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
-| `Cb` | C→S | `game/GameClient.java:2672` | - | 0 | falta |
-| `Cp` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | falta |
+| `CA` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
+| `CB` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
+| `CB` | C→S | `game/GameClient.java:2684` | - | 0 | excluido |
+| `CD` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
+| `CF` | C→S | `game/GameClient.java:2719` | - | 0 | excluido |
+| `CI` | C→S | `game/GameClient.java:2704` | - | 0 | excluido |
+| `CIJ` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
+| `CIV` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
+| `CP` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
+| `CS` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
+| `CW` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
+| `CW` | C→S | `game/GameClient.java:2692` | - | 0 | excluido |
+| `Cb` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
+| `Cb` | C→S | `game/GameClient.java:2672` | - | 0 | excluido |
+| `Cp` | S→C | `common/SocketManager.java:2749-2827` | - | 0 | excluido |
 
 ## demonis
 
 | Prefijo | Dir | Java | Parser o emisor | Goldens | Estado |
 |---|---|---|---|---:|---|
 | `XC` | S→C | `common/SocketManager.java:3127-3142` | demonis.controllableSummons | 1 | ok |
-| `XC` | C→S | `game/GameClient.java:10268` | - | 0 | falta |
-| `XE` | S→C | `game/GameClient.java:1649` | - | 0 | falta |
-| `XE` | C→S | `game/GameClient.java:1494` | - | 0 | falta |
-| `XF` | S→C | `game/GameClient.java:1649` | - | 0 | falta |
-| `XM` | C→S | `game/GameClient.java:1014` | - | 0 | falta |
-| `XN` | C→S | `game/GameClient.java:1656` | - | 0 | falta |
-| `XR` | S→C | `game/GameClient.java:1649` | - | 0 | falta |
-| `XS` | C→S | `game/GameClient.java:1452` | - | 0 | falta |
-| `XT` | C→S | `game/GameClient.java:1002-1009` | - | 0 | falta |
-| `XV` | C→S | `game/GameClient.java:1675` | - | 0 | falta |
-| `Xc` | C→S | `game/GameClient.java:10268` | - | 0 | falta |
-| `Xe` | C→S | `game/GameClient.java:1494` | - | 0 | falta |
-| `Xr` | S→C | `game/GameClient.java:1649` | - | 0 | falta |
-| `Xs` | C→S | `game/GameClient.java:1452` | - | 0 | falta |
-| `Xt` | C→S | `game/GameClient.java:1002-1009` | - | 0 | falta |
-| `Xv` | C→S | `game/GameClient.java:1675` | - | 0 | falta |
-| `Xw` | C→S | `game/GameClient.java:1002-1009` | - | 0 | falta |
+| `XC` | C→S | `game/GameClient.java:10268` | - | 0 | excluido |
+| `XE` | S→C | `game/GameClient.java:1649` | - | 0 | excluido |
+| `XE` | C→S | `game/GameClient.java:1494` | - | 0 | excluido |
+| `XF` | S→C | `game/GameClient.java:1649` | - | 0 | excluido |
+| `XM` | C→S | `game/GameClient.java:1014` | - | 0 | excluido |
+| `XN` | C→S | `game/GameClient.java:1656` | - | 0 | excluido |
+| `XR` | S→C | `game/GameClient.java:1649` | - | 0 | excluido |
+| `XS` | C→S | `game/GameClient.java:1452` | - | 0 | excluido |
+| `XT` | C→S | `game/GameClient.java:1002-1009` | - | 0 | excluido |
+| `XV` | C→S | `game/GameClient.java:1675` | - | 0 | excluido |
+| `Xc` | C→S | `game/GameClient.java:10268` | - | 0 | excluido |
+| `Xe` | C→S | `game/GameClient.java:1494` | - | 0 | excluido |
+| `Xr` | S→C | `game/GameClient.java:1649` | - | 0 | excluido |
+| `Xs` | C→S | `game/GameClient.java:1452` | - | 0 | excluido |
+| `Xt` | C→S | `game/GameClient.java:1002-1009` | - | 0 | excluido |
+| `Xv` | C→S | `game/GameClient.java:1675` | - | 0 | excluido |
+| `Xw` | C→S | `game/GameClient.java:1002-1009` | - | 0 | excluido |
 | `YAC` | C→S | `game/GameClient.java:396-412` | demonis.autopilotCancel, demonis.cancelAutopilot | 15 | ok |
 | `YAM` | S→C | `game/GameClient.java:528-549` | demonis.archimonsters | 43 | ok |
 | `YAM` | C→S | `game/GameClient.java:414-435` | demonis.attackGroup | 6 | ok |
@@ -180,35 +181,36 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 | `YIS` | S→C | `object/ItemSetPreview.java:15-58` | demonis.itemSet | 6 | ok |
 | `YIS` | C→S | `object/ItemSetPreview.java:15-58` | hdv.itemSet | 7 | ok |
 | `YPR` | C→S | `feature/prestige/PrestigeRuntime.java:45-48` | demonis.prestige | 2 | ok |
-| `ZC` | S→C | `common/SocketManager.java:281-297` | - | 0 | falta |
+| `YRC` | S→C | `client/Player.java:2418` | - | 4 | desconocido |
+| `ZC` | S→C | `common/SocketManager.java:281-297` | - | 0 | excluido |
 | `ZHA` | S→C | `feature/achievements/AchievementRuntime.java:159-224` | demonis.achievementCount, demonis.achievementDetail, demonis.achievementList +2 | 20 | ok |
 | `ZPR` | S→C | `PrestigeRuntime.java:41-42` | demonis.prestigeCatalog, demonis.prestigeState | 104 | ok |
 | `ZS` | S→C | `common/SocketManager.java:281-297` | - | 4 | desconocido |
-| `aM` | S→C | `common/SocketManager.java:281-297` | - | 0 | falta |
+| `aM` | S→C | `common/SocketManager.java:281-297` | - | 0 | excluido |
 | `al` | S→C | `common/SocketManager.java:281-297` | - | 4 | desconocido |
-| `am` | S→C | `common/SocketManager.java:281-297` | - | 0 | falta |
-| `bOC` | S→C | `game/GameClient.java:671-674` | - | 0 | falta |
-| `bV` | S→C | `game/GameClient.java:671-674` | - | 0 | falta |
-| `bn` | S→C | `game/GameClient.java:671-674` | - | 0 | falta |
+| `am` | S→C | `common/SocketManager.java:281-297` | - | 0 | excluido |
+| `bOC` | S→C | `game/GameClient.java:671-674` | - | 0 | excluido |
+| `bV` | S→C | `game/GameClient.java:671-674` | - | 0 | excluido |
+| `bn` | S→C | `game/GameClient.java:671-674` | - | 0 | excluido |
 | `k` | C→S | `game/GameClient.java:300-307` | - | 0 | excluido |
 | `r` | C→S | `game/GameClient.java:300-307` | basic.rpong | 0 | sinGolden |
-| `w` | S→C | `game/GameClient.java:588-759` | - | 0 | falta |
-| `wC` | C→S | `game/GameClient.java:588` | - | 0 | falta |
-| `wG` | C→S | `game/GameClient.java:588` | - | 0 | falta |
-| `wL` | C→S | `game/GameClient.java:588` | - | 0 | falta |
-| `wa` | C→S | `game/GameClient.java:588` | - | 0 | falta |
-| `wc` | C→S | `game/GameClient.java:588` | - | 0 | falta |
-| `wg` | C→S | `game/GameClient.java:588` | - | 0 | falta |
-| `wl` | C→S | `game/GameClient.java:588` | - | 0 | falta |
-| `wmm` | C→S | `game/GameClient.java:588` | - | 0 | falta |
-| `wn` | C→S | `game/GameClient.java:588` | - | 0 | falta |
+| `w` | S→C | `game/GameClient.java:588-759` | - | 0 | excluido |
+| `wC` | C→S | `game/GameClient.java:588` | - | 0 | excluido |
+| `wG` | C→S | `game/GameClient.java:588` | - | 0 | excluido |
+| `wL` | C→S | `game/GameClient.java:588` | - | 0 | excluido |
+| `wa` | C→S | `game/GameClient.java:588` | - | 0 | excluido |
+| `wc` | C→S | `game/GameClient.java:588` | - | 0 | excluido |
+| `wg` | C→S | `game/GameClient.java:588` | - | 0 | excluido |
+| `wl` | C→S | `game/GameClient.java:588` | - | 0 | excluido |
+| `wmm` | C→S | `game/GameClient.java:588` | - | 0 | excluido |
+| `wn` | C→S | `game/GameClient.java:588` | - | 0 | excluido |
 | `xC` | S→C | `common/SocketManager.java:205-214` | item.quickSet | 11 | ok |
 | `xD` | C→S | `game/GameClient.java:1362` | item.quickSetDelete | 4 | ok |
 | `xE` | C→S | `game/GameClient.java:1362` | item.quickSetEdit | 6 | ok |
 | `xL` | C→S | `game/GameClient.java:1362` | item.quickSetLoad | 4 | ok |
 | `xS` | C→S | `game/GameClient.java:1362` | item.quickSetSave | 4 | ok |
 | `z` | C→S | `game/GameClient.java:300-307` | - | 0 | excluido |
-| `ÑJ` | S→C | `common/SocketManager.java:1111-1114` | - | 0 | falta |
+| `ÑJ` | S→C | `common/SocketManager.java:1111-1114` | - | 0 | excluido |
 
 ## dialog
 
@@ -379,6 +381,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 | `IQ` | S→C | `common/SocketManager.java:1768-1772` | info.quantity | 1 | ok |
 | `Im` | S→C | `common/SocketManager.java:758-795` | info.message | 55 | ok |
 | `M` | S→C | `common/SocketManager.java:2211-2243` | info.server | 4 | ok |
+| `dCK` | S→C | `area/map/entity/InteractiveObject.java:240` | - | 0 | falta |
 | `dV` | C→S | `game/GameClient.java:3159` | - | 0 | falta |
 
 ## item
@@ -396,7 +399,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 | `OQ` | S→C | `common/SocketManager.java:1504-1509` | item.quantity | 48 | ok |
 | `OR` | S→C | `common/SocketManager.java:1529-1533` | item.remove | 52 | ok |
 | `OS` | S→C | `common/SocketManager.java:2005-2066` | item.setBonus | 6 | ok |
-| `OS` | C→S | `game/GameClient.java:9166` | - | 0 | falta |
+| `OS` | C→S | `game/GameClient.java:9166` | - | 0 | excluido |
 | `OT` | S→C | `common/SocketManager.java:311-317` | item.tool | 4 | ok |
 | `OU` | C→S | `game/GameClient.java:9242` | item.use | 0 | sinGolden |
 | `Oa` | S→C | `common/SocketManager.java:606-627` | - | 4 | desconocido |
@@ -404,7 +407,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 | `OdE` | S→C | `common/SocketManager.java:1535-1539` | item.deleteError | 0 | sinGolden |
 | `Of` | C→S | `game/GameClient.java:9310` | - | 0 | falta |
 | `Ol` | C→S | `game/GameClient.java:809` | - | 0 | falta |
-| `Om` | C→S | `game/GameClient.java:809` | - | 0 | falta |
+| `Om` | C→S | `game/GameClient.java:809` | - | 0 | excluido |
 | `OrA` | S→C | `client/Player.java:223-245` | item.shortcutAdded | 5 | ok |
 | `OrA` | C→S | `game/GameClient.java:8512` | hud.setItemShortcut | 2 | ok |
 | `OrM` | S→C | `game/GameClient.java:8505-8577` | - | 0 | falta |
@@ -412,7 +415,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 | `OrR` | S→C | `client/Player.java:223-245` | item.shortcutRemoved | 4 | ok |
 | `OrR` | C→S | `game/GameClient.java:8512` | hud.removeItemShortcut | 1 | ok |
 | `Os` | C→S | `game/GameClient.java:9310` | - | 0 | falta |
-| `Ou` | C→S | `game/GameClient.java:9242` | - | 0 | falta |
+| `Ou` | C→S | `game/GameClient.java:9242` | - | 0 | excluido |
 | `Ow` | S→C | `common/SocketManager.java:305-309` | inventory.pods | 199 | ok |
 | `Ox` | C→S | `game/GameClient.java:9310` | - | 0 | falta |
 
@@ -446,12 +449,12 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 |---|---|---|---|---:|---|
 | `GA` | S→C | `common/SocketManager.java:683-691` | fight.actionsEnd, fight.actionsStart, move.action | 131 | ok |
 | `GA001` | C→S | `game/GameClient.java:6636` | move.request | 11 | ok |
-| `GA034` | C→S | `game/GameClient.java:6800` | - | 0 | falta |
+| `GA034` | C→S | `game/GameClient.java:6800` | - | 0 | excluido |
 | `GA300` | C→S | `game/GameClient.java:6809` | fight.castSpell | 6 | ok |
 | `GA303` | C→S | `game/GameClient.java:6859` | fight.weaponAttack | 0 | sinGolden |
 | `GA500` | C→S | `game/GameClient.java:6879` | move.useObject | 34 | ok |
 | `GA507` | C→S | `game/GameClient.java:6906` | - | 0 | falta |
-| `GA512` | C→S | `game/GameClient.java:6474-6478` | - | 0 | falta |
+| `GA512` | C→S | `game/GameClient.java:6474-6478` | - | 0 | excluido |
 | `GA618` | C→S | `game/GameClient.java:6480-6497` | - | 0 | falta |
 | `GA619` | C→S | `game/GameClient.java:6480-6497` | - | 0 | falta |
 | `GA900` | C→S | `game/GameClient.java:6925` | fight.challenge | 1 | ok |
@@ -460,7 +463,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 | `GA903` | C→S | `game/GameClient.java:7005` | - | 0 | falta |
 | `GA906` | C→S | `game/GameClient.java:7096` | - | 0 | falta |
 | `GA909` | C→S | `game/GameClient.java:7160` | - | 0 | falta |
-| `GA912` | C→S | `game/GameClient.java:7188` | - | 0 | falta |
+| `GA912` | C→S | `game/GameClient.java:7188` | - | 0 | excluido |
 | `GAF` | S→C | `common/SocketManager.java:988-1000` | fight.actionsEnd, move.action | 13 | ok |
 | `GAS` | S→C | `common/SocketManager.java:988-1000` | fight.actionsStart, move.action | 13 | ok |
 | `GC` | C→S | `game/GameClient.java:6319-6322` | game.gameCreate | 10 | ok |
@@ -567,30 +570,93 @@ Resumen por familia: account: 5 ok/1 sinGolden/9 falta/1 excluido/0 desconocido;
 | `WV` | S→C | `common/SocketManager.java:2251-2273` | zaap.close | 3 | ok |
 | `WV` | C→S | `game/GameClient.java:10051` | zaap.close | 2 | ok |
 | `Wc` | S→C | `common/SocketManager.java:2257-2267` | zaap.zaapiList | 3 | ok |
-| `Wp` | S→C | `common/SocketManager.java:2731-2739` | - | 0 | falta |
-| `Wp` | C→S | `game/GameClient.java:10086` | - | 0 | falta |
+| `Wp` | S→C | `common/SocketManager.java:2731-2739` | - | 0 | excluido |
+| `Wp` | C→S | `game/GameClient.java:10086` | - | 0 | excluido |
 | `Wu` | C→S | `game/GameClient.java:10069` | zaap.useZaapi | 1 | ok |
 | `Wv` | S→C | `common/SocketManager.java:2257-2267` | zaap.zaapiClose | 3 | ok |
 | `Wv` | C→S | `game/GameClient.java:10069` | zaap.closeZaapi | 2 | ok |
-| `Ww` | S→C | `common/SocketManager.java:2731-2739` | - | 0 | falta |
-| `Ww` | C→S | `game/GameClient.java:10086` | - | 0 | falta |
+| `Ww` | S→C | `common/SocketManager.java:2731-2739` | - | 0 | excluido |
+| `Ww` | C→S | `game/GameClient.java:10086` | - | 0 | excluido |
 
 ## Exclusiones
 
 | Prefijo | Dir | Motivo | Firma |
 |---|---|---|---|
+| `AEc` | C→S | Respuesta de la ventana de edición de personaje, que solo se abre con `AE*` S→C; el Java no manda `AE*` en ningún sitio, así que no hay de dónde enviarlo. | sin firmar |
+| `AEi` | C→S | Respuesta de la ventana de mimibiote, que solo se abre con `AEi` S→C (`DataProcessor.as:181`); el Java no manda `AE*` en ningún sitio. | sin firmar |
+| `Ab` | S→C | Solo lo manda `ENVIAR_Ak_KAMAS_PDV_EXP_PJ`, cuya única llamada está comentada (Player.java:3593). | sin firmar |
 | `Ai` | C→S | Identidad del cliente 1.43.7: método vacío en el servidor (GameClient.java:2088); P §6. | sin firmar |
+| `Ak` | S→C | Solo lo manda `ENVIAR_Ak_KAMAS_PDV_EXP_PJ`, cuya única llamada está comentada (Player.java:3593). | sin firmar |
+| `Ak` | C→S | Llaves de cuenta del 1.43.7: el servidor no lo atiende (`case 'k'` con el cuerpo comentado en `parseAccountPacket`, GameClient.java:1798). | sin firmar |
+| `Aps` | C→S | El loader no lo envía: solo `Apc` y `Apk` desde la ficha (`StatsJob.as:727`). | sin firmar |
 | `BK` | C→S | Sanción por palabra del cliente 1.43.7: el servidor solo responde BN (GameClient.java:2186-2188); P §6. | sin firmar |
 | `BR` | C→S | Reporte de mensaje del cliente 1.43.7: el servidor lo ignora (GameClient.java:2192); P §6. | sin firmar |
+| `CA` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CB` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CB` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CD` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CF` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CI` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CIJ` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CIV` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CP` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CS` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CW` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `CW` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `Cb` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `Cb` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `Cp` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `GA034` | C→S | El loader no manda la acción 34: `sendActions` del AS2 solo usa 500, 507, 512, 618, 619, 900 a 903, 906, 909, 910, 912, 920 y 976. | sin firmar |
+| `GA512` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `GA912` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
 | `HT` | C→S | Paquete del cliente 1.43.7 sin manejador en el servidor: el `case 'H'` solo atiende `HS` (GameClient.java:306-312); P §6. El catálogo no tiene fila `HT`. | sin firmar |
 | `I` | C→S | Ventana `Ir` del cliente 1.43.7: el servidor no hace nada (`case 'I': break`, GameClient.java:304-305); P §6. | sin firmar |
+| `OS` | C→S | El loader 1.43.7 no lo envía (búsqueda de `send("OS` en el AS2). | sin firmar |
+| `Om` | C→S | El loader 1.43.7 no lo envía (búsqueda de `send("Om` en el AS2). | sin firmar |
+| `Ou` | C→S | El loader 1.43.7 no lo envía (búsqueda de `send("Ou` en el AS2). | sin firmar |
+| `Wp` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `Wp` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `Ww` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `Ww` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `XC` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `XE` | S→C | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `XE` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `XF` | S→C | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `XM` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `XN` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `XR` | S→C | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `XS` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `XT` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `XV` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `Xc` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `Xe` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `Xr` | S→C | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `Xs` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `Xt` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `Xv` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `Xw` | C→S | El loader 1.43.7 no envía ningún `X*` (búsqueda de `send("X` en el AS2): bestiario antiguo, títulos, mercaderes y cambio de nombre heredados (D §3.7 y §3.20). Las respuestas S→C solo llegan tras esas peticiones. | sin firmar |
+| `ZC` | S→C | `GAME_SEND_ZC_PACKET` (SocketManager.java:2140) no tiene llamadas en el Java: el servidor no lo manda. | sin firmar |
+| `aM` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `am` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7349) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | sin firmar |
+| `bOC` | S→C | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `bV` | S→C | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `bn` | S→C | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
 | `k` | C→S | Kolizeum del cliente 1.43.7: el servidor lo trata como no-op (GameClient.java:300-322); P §6. | sin firmar |
+| `w` | S→C | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `wC` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `wG` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `wL` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `wa` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `wc` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `wg` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `wl` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `wmm` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
+| `wn` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:588-760, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | sin firmar |
 | `z` | C→S | Almanax y encuestas del cliente 1.43.7: el servidor lo trata como no-op (GameClient.java:300-322); P §6. | sin firmar |
+| `ÑJ` | S→C | Solo responde a un comando de MJ (`ENVIAR_NJ_STATS_DEFECTO_MOB`, CommandAdmin.java:4649 y 4668); herramienta de administración sin pantalla en el Flash. | sin firmar |
 
 Exclusiones sin fila en el catálogo: `HT` (C→S).
 
 ## Líneas unknown sin fila
 
-| Primeros 3 caracteres | Dir | Líneas |
-|---|---|---:|
-| `YRC` | S→C | 23 |
+Ninguna.

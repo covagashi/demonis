@@ -1,31 +1,31 @@
 [
   {
     "class": "AskAlertServer",
-    "note": "",
+    "note": "Alerta del XML de configuración de Ankama en el login (`Login.as:580`); Demonis no la sirve.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "AskCancel",
-    "note": "",
-    "ours": null,
+    "note": "Diálogo genérico con «Cancelar» (`Kernel.as:344`): `Dialog` del sistema de diseño.",
+    "ours": "components/Dialog",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "AskCustomShortcut",
-    "note": "",
-    "ours": null,
+    "note": "Captura de tecla en la pestaña Atajos.",
+    "ours": "panels/options",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 30,
+    "status": "hecho"
   },
   {
     "class": "AskGameBegin",
-    "note": "",
+    "note": "Inicio de tutorial o minijuego (`TC`); va con `Tutorial` (P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -33,15 +33,15 @@
   },
   {
     "class": "AskLinkWarning",
-    "note": "",
+    "note": "Aviso antes de abrir un enlace externo del banner (`Banner.as`); el cliente no abre enlaces externos desde el juego.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "AskMainMenu",
-    "note": "",
+    "note": "Confirmación de salir o desconectar del menú principal (P1, con `MainMenu`).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -49,191 +49,191 @@
   },
   {
     "class": "AskOk",
-    "note": "",
-    "ours": null,
+    "note": "Avisos con «Aceptar» de cada ventana (errores de HDV, montura, intercambio).",
+    "ours": "components/Dialog",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "AskOkWait",
-    "note": "",
-    "ours": null,
+    "note": "Aviso modal de espera: `Dialog` sin botón y pantallas de carga.",
+    "ours": "components/Dialog",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "AskPrivateChat",
-    "note": "",
-    "ours": null,
+    "note": "Abrir privado por nombre: comando `/w` y menú de jugador.",
+    "ours": "hud/Chat",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 23,
+    "status": "hecho"
   },
   {
     "class": "AskReportMessage",
-    "note": "",
+    "note": "Reporte de mensaje a moderación: el servidor ignora `BR` (exclusión de P §6).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "AskSecretAnswer",
-    "note": "",
-    "ours": null,
+    "note": "Respuesta secreta al borrar personaje.",
+    "ours": "screens/DeleteDialog",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "AskYesNo",
-    "note": "",
-    "ours": null,
+    "note": "Confirmaciones (borrar, abandonar combate, castrar, expulsar).",
+    "ours": "components/Dialog",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "AskYesNoIgnore",
-    "note": "",
-    "ours": null,
+    "note": "Peticiones de intercambio, grupo, gremio y duelo sin la casilla «Ignorar a este jugador» (P2).",
+    "ours": "components/Dialog",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 22,
+    "status": "parcial"
   },
   {
     "class": "AskYesNoWithString",
-    "note": "",
+    "note": "Solo lo usa la administración de reportes (`NewModReportAdmin.as:490`).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "AutomaticServer",
-    "note": "",
+    "note": "Elección automática de servidor de Ankama; Demonis tiene un solo game y la pantalla de servidores lo cubre.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "Banner",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Barra inferior; huecos en `review.md` (iconos de la barra rápida, botón de montura).",
     "ours": "hud/Banner",
     "screenshot": null,
-    "sprint": 28,
+    "sprint": 16,
     "status": "parcial"
   },
   {
     "class": "BigStoreBuy",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Comparado con `hdv-moderne.png` (par en `fixtures/visual/parity/`).",
     "ours": "panels/hdv",
     "screenshot": "Demonis/docs/screenshots/hdv-moderne.png",
     "sprint": 25,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "BigStoreSearch",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Buscador y filtros del HDV moderno.",
     "ours": "panels/hdv",
     "screenshot": null,
     "sprint": 25,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "BigStoreSell",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Modo venta (`sprint25-hdv-sell`).",
     "ours": "panels/hdv",
     "screenshot": null,
     "sprint": 25,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "Buff",
-    "note": "",
-    "ours": null,
+    "note": "Barra de estados del personaje: en pelea sí; sin conmutador `toggleBuffs` (P2).",
+    "ours": "fight/FightHud",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "BuffInfos",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "CardsCollection",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "CardsRecycler",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "CardsUpgrader",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "CenterInfo",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "CenterText",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "ChallengeMenu",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "CharactersMigration",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "ChooseCharacter",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
-    "ours": "screens/CharacterSelectScreen",
-    "screenshot": null,
-    "sprint": null,
+    "sprint": 18,
     "status": "parcial"
   },
   {
+    "class": "BuffInfos",
+    "note": "Detalle de un estado: tooltip del HUD de pelea.",
+    "ours": "fight/FightHud",
+    "screenshot": null,
+    "sprint": 18,
+    "status": "parcial"
+  },
+  {
+    "class": "CardsCollection",
+    "note": "Juego de cartas de Temporis (`Ttg.as`); Demonis no lo tiene.",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "CardsRecycler",
+    "note": "Juego de cartas de Temporis (`Ttg.as`).",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "CardsUpgrader",
+    "note": "Juego de cartas de Temporis (`Ttg.as`).",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "CenterInfo",
+    "note": "El loader no la carga en ningún sitio.",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "CenterText",
+    "note": "Textos centrados de pelea («¡Te toca!»); los de documento y conexión no existen (P2).",
+    "ours": "fight/FightHud",
+    "screenshot": null,
+    "sprint": 18,
+    "status": "parcial"
+  },
+  {
+    "class": "ChallengeMenu",
+    "note": "Menú de colocación y retos (`Game.as:171`).",
+    "ours": "fight/PlacementBar",
+    "screenshot": null,
+    "sprint": 18,
+    "status": "hecho"
+  },
+  {
+    "class": "CharactersMigration",
+    "note": "Migración de personajes entre servidores de Ankama (`AM`); no existe en Demonis.",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "ChooseCharacter",
+    "note": "Capturas `pregame-characters*`.",
+    "ours": "screens/CharacterSelectScreen",
+    "screenshot": null,
+    "sprint": 15,
+    "status": "hecho"
+  },
+  {
     "class": "ChooseFeed",
-    "note": "",
+    "note": "Alimentar objeto vivo (`Of`, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -241,7 +241,7 @@
   },
   {
     "class": "ChooseItemSkin",
-    "note": "",
+    "note": "Apariencia de objeto vivo (`Os`, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -249,31 +249,31 @@
   },
   {
     "class": "ChooseNickName",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Apodo de la cuenta; sin captura propia (P2).",
     "ours": "screens/NicknameScreen",
     "screenshot": null,
     "sprint": 15,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "ChooseReward",
-    "note": "",
+    "note": "Recompensas de Temporis (`aks/ChooseReward.as`).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "ChooseServer",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Captura `pregame-servers`.",
     "ours": "screens/ServerSelectScreen",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "Cinematic",
-    "note": "",
+    "note": "Cinemáticas `GA;2` (molino del pueblo brigandino, `InteractiveObject.java:205`; P2, backlog del sprint 05).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -281,23 +281,23 @@
   },
   {
     "class": "Conquest",
-    "note": "",
+    "note": "Conquista y prismas: exclusiones propuestas en `exclusions.json`.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "Craft",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Taller y recetas (`sprint24-craft`).",
     "ours": "panels/craft",
     "screenshot": null,
     "sprint": 24,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "CrafterCard",
-    "note": "",
+    "note": "Ficha de artesano del libro de oficios (`EJ`, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -305,7 +305,7 @@
   },
   {
     "class": "CrafterList",
-    "note": "",
+    "note": "Libro de artesanos (`EJ`/`Ej`, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -313,15 +313,15 @@
   },
   {
     "class": "CreateCharacter",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Comparación con `classes-modernes.png` hecha; falta la vista de hechizos de la clase (P2).",
     "ours": "screens/CharacterCreateScreen",
     "screenshot": "Demonis/docs/screenshots/classes-modernes.png",
-    "sprint": null,
+    "sprint": 28,
     "status": "parcial"
   },
   {
     "class": "CreateGuild",
-    "note": "",
+    "note": "Crear gremio con emblema (`gn`/`gC`): sin ventana (P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -329,7 +329,7 @@
   },
   {
     "class": "Debug",
-    "note": "",
+    "note": "Consola de MJ (`openConsole` sin consumidor, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -337,15 +337,15 @@
   },
   {
     "class": "Decraft",
-    "note": "",
-    "ours": null,
+    "note": "Skill 181 abre el taller genérico, sin vista propia de rotura (P2).",
+    "ours": "panels/craft",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 24,
+    "status": "parcial"
   },
   {
     "class": "DirectionChooser",
-    "note": "",
+    "note": "Elegir dirección para un gesto (`eD`, P2, con emotes).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -353,7 +353,7 @@
   },
   {
     "class": "DocumentBook",
-    "note": "",
+    "note": "Documento tipo libro (`dCK`, P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -361,7 +361,7 @@
   },
   {
     "class": "DocumentParchment",
-    "note": "",
+    "note": "Documento tipo pergamino (`dCK`, P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -369,7 +369,7 @@
   },
   {
     "class": "DocumentRoadSign",
-    "note": "",
+    "note": "Cartel de camino y pistas de caza (`dCK`, P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -377,31 +377,31 @@
   },
   {
     "class": "EditPlayer",
-    "note": "",
+    "note": "Solo se abre con `AE*` S→C, que el Java no manda.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "Exchange",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Intercambio entre jugadores (`sprint22-trade`).",
     "ours": "panels/trade",
     "screenshot": null,
     "sprint": 22,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "FightChallenge",
-    "note": "",
-    "ours": null,
+    "note": "Retos visibles; sin «mostrar objetivo» (`Gdi`, P2).",
+    "ours": "fight/PlacementBar",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 18,
+    "status": "parcial"
   },
   {
     "class": "FightOptionButtons",
-    "note": "",
+    "note": "Bloquear pelea, solo grupo, ayuda y espectadores (`fN`/`fP`/`fH`/`fS`, `Go`; P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -409,7 +409,7 @@
   },
   {
     "class": "FightsInfos",
-    "note": "",
+    "note": "Lista de peleas del mapa y espectar (`fL`/`fD`, P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -417,55 +417,55 @@
   },
   {
     "class": "FloatingTips",
-    "note": "",
+    "note": "Consejos de principiante del `TipsManager`, sin paquete; el cliente usa sus propios tooltips.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "ForgemagusCraft",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Comparado con `forgemagie-moderne.png` (par en `fixtures/visual/parity/`).",
     "ours": "panels/fm",
     "screenshot": "Demonis/docs/screenshots/forgemagie-moderne.png",
     "sprint": 26,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "Friends",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Capturas `sprint23-friends*`.",
     "ours": "panels/friends",
     "screenshot": null,
     "sprint": 23,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "GameOver",
-    "note": "",
+    "note": "Solo con el modo heroico (`Player.setGhost`, Player.java:6293); Demonis corre sin `HEROIC`.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "GameResult",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Resultado completo de pelea.",
     "ours": "fight/FightResultWindow",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "GameResultLight",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Resultado compacto de Demonis.",
     "ours": "fight/FightResultCompact",
     "screenshot": null,
     "sprint": 18,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "Gifts",
-    "note": "",
+    "note": "Regalos de cuenta en la elección de personaje (`Ag`/`AG`, P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -473,7 +473,7 @@
   },
   {
     "class": "Guild",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Sin casas, cercados, mejoras ni defensa de recaudadores (P2).",
     "ours": "panels/guild",
     "screenshot": null,
     "sprint": 23,
@@ -481,7 +481,7 @@
   },
   {
     "class": "GuildHouseRights",
-    "note": "",
+    "note": "Derechos de casa de gremio (`hG`, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -489,71 +489,71 @@
   },
   {
     "class": "GuildMemberInfos",
-    "note": "",
-    "ours": null,
+    "note": "Derechos del miembro sí; rango y % de XP sin control (P2).",
+    "ours": "panels/guild",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 23,
+    "status": "parcial"
   },
   {
     "class": "HistoryViewerOnCreate",
-    "note": "",
-    "ours": null,
+    "note": "Historia de la clase en la creación.",
+    "ours": "screens/CharacterCreateScreen",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "HouseIndoor",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Menú de casa por dentro.",
     "ours": "panels/house",
     "screenshot": null,
     "sprint": 24,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "HouseSale",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Compra y venta de casa.",
     "ours": "panels/house",
     "screenshot": null,
     "sprint": 24,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "Indicator",
-    "note": "",
+    "note": "Flecha del `TipsManager` para principiantes, sin paquete.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "Inventory",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Capturas `sprint21-inventory` y `sprint29-rarity-slots`.",
     "ours": "panels/inventory",
     "screenshot": null,
     "sprint": 21,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "InventorySearch",
-    "note": "",
-    "ours": null,
+    "note": "Buscador del inventario.",
+    "ours": "panels/inventory",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 21,
+    "status": "hecho"
   },
   {
     "class": "ItemFound",
-    "note": "",
+    "note": "El loader no la carga en ningún sitio.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "ItemSelector",
-    "note": "",
+    "note": "Herramienta de MJ (`AdminManager.as`, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -561,7 +561,7 @@
   },
   {
     "class": "ItemSummoner",
-    "note": "",
+    "note": "Herramienta de MJ para crear objetos (`AdminManager.as:826`, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -569,55 +569,55 @@
   },
   {
     "class": "ItemUtility",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "ItemViewer",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "JoinFriend",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "KeyCode",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "KnownledgeBase",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Usos de un objeto: la enciclopedia lo cubre, sin acceso desde el menú del objeto (P2).",
     "ours": "panels/encyclopedia",
-    "screenshot": "Demonis/docs/screenshots/encyclopedie.png",
+    "screenshot": null,
     "sprint": 27,
     "status": "parcial"
   },
   {
-    "class": "Login",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
-    "ours": "screens/LoginScreen",
+    "class": "ItemViewer",
+    "note": "Ver un objeto desde el clic derecho: tooltip y ficha, sin ventana propia (P2).",
+    "ours": "panels/encyclopedia",
     "screenshot": null,
-    "sprint": 15,
+    "sprint": 27,
     "status": "parcial"
   },
   {
+    "class": "JoinFriend",
+    "note": "Buscar el servidor de un amigo; Demonis tiene un solo game.",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "KeyCode",
+    "note": "Teclado de código de casas y cofres (`sprint24-codepad`).",
+    "ours": "panels/house",
+    "screenshot": null,
+    "sprint": 24,
+    "status": "hecho"
+  },
+  {
+    "class": "KnownledgeBase",
+    "note": "Comparado con `encyclopedie.png` (par en `fixtures/visual/parity/`).",
+    "ours": "panels/encyclopedia",
+    "screenshot": "Demonis/docs/screenshots/encyclopedie.png",
+    "sprint": 27,
+    "status": "hecho"
+  },
+  {
+    "class": "Login",
+    "note": "Capturas `pregame-login-*` (normal, cargando, error).",
+    "ours": "screens/LoginScreen",
+    "screenshot": null,
+    "sprint": 15,
+    "status": "hecho"
+  },
+  {
     "class": "MainMenu",
-    "note": "",
+    "note": "Menú principal: desconectar, cambiar de personaje (`HS`) y salir (P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -625,39 +625,39 @@
   },
   {
     "class": "MakeMimibiote",
-    "note": "",
+    "note": "Solo se abre con `AEi` S→C, que el Java no manda.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "MakeReport",
-    "note": "",
+    "note": "Reportes a moderación: el servidor ignora `BR`.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "MapExplorer",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Mapa del mundo (`sprint24-worldmap`).",
     "ours": "panels/worldMap",
     "screenshot": null,
     "sprint": 24,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "MapInfos",
-    "note": "",
-    "ours": null,
+    "note": "Nombre y coordenadas del mapa.",
+    "ours": "hud/MapInfo",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 16,
+    "status": "hecho"
   },
   {
     "class": "MonsterAndLookSelector",
-    "note": "",
+    "note": "Herramienta de MJ (`AdminManager.as`, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -665,15 +665,15 @@
   },
   {
     "class": "Mount",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Ficha de montura (`sprint24-mount`).",
     "ours": "panels/mount",
     "screenshot": null,
     "sprint": 24,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "MountAncestorsViewer",
-    "note": "",
+    "note": "Árbol genealógico de la montura (P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -681,31 +681,31 @@
   },
   {
     "class": "MountParkSale",
-    "note": "",
-    "ours": null,
+    "note": "Compra y venta de cercado.",
+    "ours": "panels/park",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 24,
+    "status": "hecho"
   },
   {
     "class": "MountStorage",
-    "note": "",
-    "ours": null,
+    "note": "Establo y cercado (`sprint24-park`).",
+    "ours": "panels/park",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 24,
+    "status": "hecho"
   },
   {
     "class": "MountViewer",
-    "note": "",
-    "ours": null,
+    "note": "Vista de una montura ajena o de certificado.",
+    "ours": "panels/mount",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 24,
+    "status": "hecho"
   },
   {
     "class": "MovableContainerBar",
-    "note": "",
+    "note": "Barras de accesos móviles (`MOVABLEBAR*` sin registrar, P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -713,7 +713,7 @@
   },
   {
     "class": "NpcDialog",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Sin etiquetas de respuesta (Fin, Oficio, Boda) porque el servidor no las manda (P2).",
     "ours": "panels/dialog",
     "screenshot": null,
     "sprint": 22,
@@ -721,15 +721,15 @@
   },
   {
     "class": "NpcShop",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Tienda de PNJ (`sprint22-shop`).",
     "ours": "panels/shop",
     "screenshot": null,
     "sprint": 22,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "Options",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Cuatro opciones ocultas sin consumidor (P2, backlog del sprint 30).",
     "ours": "panels/options",
     "screenshot": null,
     "sprint": 30,
@@ -737,47 +737,47 @@
   },
   {
     "class": "Party",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Marcos de grupo (`sprint23-party`).",
     "ours": "panels/party",
     "screenshot": null,
     "sprint": 23,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "PayZone",
-    "note": "",
+    "note": "Zona de pago de Ankama.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "PayZoneDialog",
-    "note": "",
+    "note": "Zona de pago de Ankama.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "PayZoneDialog2",
-    "note": "",
+    "note": "Zona de pago de Ankama.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "PlayerInfos",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
-    "ours": "panels/characteristics",
+    "note": "Ficha de un luchador desde la línea de turnos; sin lista de efectos detallada (P2).",
+    "ours": "fight/FighterTooltip",
     "screenshot": null,
-    "sprint": 28,
+    "sprint": 18,
     "status": "parcial"
   },
   {
     "class": "PlayerShop",
-    "note": "",
+    "note": "Comprar a un mercante (`ECK4`, `EL` sin interpretar; P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -785,7 +785,7 @@
   },
   {
     "class": "PlayerShopModifier",
-    "note": "",
+    "note": "Preparar la tienda de mercante y modo mercante (`EP`, `EQ`, `Eq`; P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -793,7 +793,7 @@
   },
   {
     "class": "PopupHexa",
-    "note": "",
+    "note": "Selector de color hexadecimal del emblema (P1, con `CreateGuild`).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -801,55 +801,55 @@
   },
   {
     "class": "PopupQuantity",
-    "note": "",
-    "ours": null,
+    "note": "Cantidades al tirar, destruir, ofrecer y retirar.",
+    "ours": "components/NumberInput",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 21,
+    "status": "hecho"
   },
   {
     "class": "PopupQuantityWithDescription",
-    "note": "",
-    "ours": null,
+    "note": "Cantidad en tienda y banco.",
+    "ours": "components/NumberInput",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 22,
+    "status": "hecho"
   },
   {
     "class": "PopupText",
-    "note": "",
-    "ours": null,
+    "note": "Texto libre del miembro de gremio; sin uso en la ventana (P2).",
+    "ours": "panels/guild",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "Quests",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
-    "ours": "panels/quests",
-    "screenshot": null,
-    "sprint": 29,
+    "sprint": 23,
     "status": "parcial"
   },
   {
+    "class": "Quests",
+    "note": "Diario (`sprint29-quests*`).",
+    "ours": "panels/quests",
+    "screenshot": null,
+    "sprint": 29,
+    "status": "hecho"
+  },
+  {
     "class": "Register",
-    "note": "",
+    "note": "Alta de cuenta de Ankama; la web de Demonis la sustituye.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "ReportPlayerToModeration",
-    "note": "",
+    "note": "Reportes a moderación: el servidor ignora `BR`.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "SecureCraft",
-    "note": "",
+    "note": "Taller de artesano público con cliente (P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -857,39 +857,39 @@
   },
   {
     "class": "ServerInformations",
-    "note": "",
-    "ours": null,
+    "note": "Datos del servidor en su tarjeta.",
+    "ours": "screens/ServerSelectScreen",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "ServerList",
-    "note": "",
-    "ours": null,
+    "note": "Lista de servidores.",
+    "ours": "screens/ServerSelectScreen",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "ServersManagerRetry",
-    "note": "",
+    "note": "El loader no la carga en ningún sitio.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "Shortcuts",
-    "note": "",
-    "ours": null,
+    "note": "Pestaña Atajos (`sprint30-options-shortcuts`).",
+    "ours": "panels/options",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 30,
+    "status": "hecho"
   },
   {
     "class": "SpellForget",
-    "note": "",
+    "note": "Olvidar un hechizo con el Dopeul (`SF`, P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -897,15 +897,15 @@
   },
   {
     "class": "SpellInfos",
-    "note": "",
-    "ours": null,
+    "note": "Ficha del hechizo en el grimorio.",
+    "ours": "panels/spells",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 21,
+    "status": "hecho"
   },
   {
     "class": "SpellViewerOnCreate",
-    "note": "",
+    "note": "Hechizos de la clase en la creación (P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -913,39 +913,39 @@
   },
   {
     "class": "Spells",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Grimorio (`sprint21-spells`).",
     "ours": "panels/spells",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 21,
+    "status": "hecho"
   },
   {
     "class": "SpellsCollection",
-    "note": "",
+    "note": "Mazos de hechizos de Temporis (`Temporis.episodeTwo`).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "StatsJob",
-    "note": "",
-    "ours": null,
+    "note": "Ficha y oficios (`sprint21-characteristics`, `sprint21-jobs`); reinicio `Apc`/`Apk` sin botón (P2).",
+    "ours": "panels/characteristics",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 21,
+    "status": "hecho"
   },
   {
     "class": "Storage",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Banco y cofres (`sprint22-bank`).",
     "ours": "panels/storage",
     "screenshot": null,
     "sprint": 22,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "StringCourse",
-    "note": "",
+    "note": "Nombre del actor al pasar el ratón (P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -953,39 +953,39 @@
   },
   {
     "class": "Subway",
-    "note": "",
-    "ours": null,
+    "note": "Zaapis (`Wc`, `Wu`, `Wv`).",
+    "ours": "panels/zaap",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 24,
+    "status": "hecho"
   },
   {
     "class": "Survey",
-    "note": "",
+    "note": "Encuestas de Ankama (`z` no-op).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "SurveyNotification",
-    "note": "",
+    "note": "Encuestas de Ankama.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "SurveyQuestionItem",
-    "note": "",
+    "note": "Encuestas de Ankama.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "TaxCollectorStorage",
-    "note": "",
+    "note": "Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar; P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -993,39 +993,39 @@
   },
   {
     "class": "Temporis",
-    "note": "",
+    "note": "Temporada Temporis de Ankama.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "Timeline",
-    "note": "",
-    "ours": null,
+    "note": "Línea de turnos; sin centrar la cámara al pulsar (P2).",
+    "ours": "fight/TurnTimeline",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "Tips",
-    "note": "",
+    "note": "Consejos del `TipsManager`, sin paquete.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "TitleDisplayer",
-    "note": "",
+    "note": "El loader no la carga; títulos (`Xt`) excluidos.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "Tutorial",
-    "note": "",
+    "note": "Tutorial o minijuego del PNJ (`TC`/`TV`, P1: sin respuesta el personaje queda en estado de tutorial).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -1033,111 +1033,111 @@
   },
   {
     "class": "Waiting",
-    "note": "",
-    "ours": null,
+    "note": "Espera de conexión.",
+    "ours": "screens/LoadingScreen",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "WaitingMessage",
-    "note": "",
-    "ours": null,
+    "note": "Mensaje de espera.",
+    "ours": "screens/LoadingScreen",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "WaitingQueue",
-    "note": "",
-    "ours": null,
+    "note": "Cola de entrada; sin captura propia (P2).",
+    "ours": "screens/QueueScreen",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 15,
+    "status": "hecho"
   },
   {
     "class": "Waypoints",
-    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "note": "Zaaps (`sprint24-zaap`).",
     "ours": "panels/zaap",
     "screenshot": null,
     "sprint": 24,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "Zoom",
-    "note": "",
+    "note": "Lupa del Flash; el mundo hace zoom con su propia cámara (sprint 12).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "banner.BannerCircleXtra",
-    "note": "subcomponente de Banner",
+    "note": "Subcomponente de Banner.",
     "ours": "hud/Banner",
     "screenshot": null,
-    "sprint": 28,
+    "sprint": 16,
     "status": "parcial"
   },
   {
     "class": "banner.BannerGauge",
-    "note": "subcomponente de Banner",
+    "note": "Barras de PV, PA y PM.",
     "ours": "hud/Banner",
     "screenshot": null,
-    "sprint": 28,
-    "status": "parcial"
+    "sprint": 16,
+    "status": "hecho"
   },
   {
     "class": "bigstore.BigStorePriceItem",
-    "note": "",
-    "ours": null,
+    "note": "Filas de precio x1, x10 y x100.",
+    "ours": "panels/hdv",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 25,
+    "status": "hecho"
   },
   {
     "class": "bigstore.BigStorePricesGrid",
-    "note": "",
-    "ours": null,
+    "note": "Rejilla de precios.",
+    "ours": "panels/hdv",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 25,
+    "status": "hecho"
   },
   {
     "class": "bigstore.BigStoreSellFilter",
-    "note": "",
-    "ours": null,
+    "note": "Filtros del modo venta.",
+    "ours": "panels/hdv",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 25,
+    "status": "hecho"
   },
   {
     "class": "charactersmigration.CharactersMigrationItem",
-    "note": "subcomponente de CharactersMigration",
+    "note": "Subcomponente de CharactersMigration.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "chat.ChatReplacementPanelsManager",
-    "note": "",
-    "ours": null,
+    "note": "Chat flotante; huecos en `review.md` (minimizar, historial de privados).",
+    "ours": "hud/Chat",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "chooseserver.ChooseServerListItem",
-    "note": "subcomponente de ChooseServer",
-    "ours": "screens/ServerSelectScreen",
-    "screenshot": null,
-    "sprint": null,
+    "sprint": 16,
     "status": "parcial"
   },
   {
+    "class": "chooseserver.ChooseServerListItem",
+    "note": "Subcomponente de ChooseServer.",
+    "ours": "screens/ServerSelectScreen",
+    "screenshot": null,
+    "sprint": 15,
+    "status": "hecho"
+  },
+  {
     "class": "crafterlist.CrafterListItem",
-    "note": "subcomponente de CrafterList",
+    "note": "Subcomponente de CrafterList (P2).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -1145,23 +1145,23 @@
   },
   {
     "class": "customset.CustomSet",
-    "note": "",
-    "ours": null,
+    "note": "Conjuntos rápidos (`sprint28-quicksets`).",
+    "ours": "panels/quick-sets",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 28,
+    "status": "hecho"
   },
   {
     "class": "customset.CustomSetEdit",
-    "note": "",
-    "ours": null,
+    "note": "Editar conjunto (`sprint28-quickset-dialog`).",
+    "ours": "panels/quick-sets",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 28,
+    "status": "hecho"
   },
   {
     "class": "fightsinfos.FightsInfosFightItem",
-    "note": "subcomponente de FightsInfos",
+    "note": "Subcomponente de FightsInfos (P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -1169,7 +1169,7 @@
   },
   {
     "class": "fightsinfos.FightsInfosPlayerItem",
-    "note": "subcomponente de FightsInfos",
+    "note": "Subcomponente de FightsInfos (P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -1177,87 +1177,87 @@
   },
   {
     "class": "friends.FriendsConnectedItem",
-    "note": "subcomponente de Friends",
+    "note": "Subcomponente de Friends.",
     "ours": "panels/friends",
     "screenshot": null,
     "sprint": 23,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "friends.FriendsDisconnectedItem",
-    "note": "subcomponente de Friends",
+    "note": "Subcomponente de Friends.",
     "ours": "panels/friends",
     "screenshot": null,
     "sprint": 23,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "gameresult.GameResultPlayer",
-    "note": "subcomponente de GameResult",
+    "note": "Subcomponente de GameResult.",
     "ours": "fight/FightResultWindow",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "gameresult.GameResultPlayerLight",
-    "note": "subcomponente de GameResult",
-    "ours": "fight/FightResultWindow",
+    "note": "Subcomponente de GameResultLight.",
+    "ours": "fight/FightResultCompact",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "gameresult.GameResultPlayerLightPVP",
-    "note": "subcomponente de GameResult",
-    "ours": "fight/FightResultWindow",
+    "note": "Subcomponente de GameResultLight (honor de PvP).",
+    "ours": "fight/FightResultCompact",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "gameresult.GameResultPlayerPVP",
-    "note": "subcomponente de GameResult",
+    "note": "Subcomponente de GameResult (honor de PvP).",
     "ours": "fight/FightResultWindow",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "gameresult.GameResultTeam",
-    "note": "subcomponente de GameResult",
+    "note": "Subcomponente de GameResult.",
     "ours": "fight/FightResultWindow",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "gameresult.GameResultTeamLight",
-    "note": "subcomponente de GameResult",
-    "ours": "fight/FightResultWindow",
+    "note": "Subcomponente de GameResultLight.",
+    "ours": "fight/FightResultCompact",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "gameresult.GameResultTeamLightPVP",
-    "note": "subcomponente de GameResult",
-    "ours": "fight/FightResultWindow",
+    "note": "Subcomponente de GameResultLight.",
+    "ours": "fight/FightResultCompact",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "gameresult.GameResultTeamPVP",
-    "note": "subcomponente de GameResult",
+    "note": "Subcomponente de GameResult.",
     "ours": "fight/FightResultWindow",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 18,
+    "status": "hecho"
   },
   {
     "class": "gifts.GiftItem",
-    "note": "subcomponente de Gifts",
+    "note": "Subcomponente de Gifts (P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -1265,7 +1265,7 @@
   },
   {
     "class": "gifts.GiftsSprite",
-    "note": "subcomponente de Gifts",
+    "note": "Subcomponente de Gifts (P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -1273,135 +1273,135 @@
   },
   {
     "class": "inventory.ContainerBackground",
-    "note": "subcomponente de Inventory",
+    "note": "Subcomponente de Inventory.",
     "ours": "panels/inventory",
     "screenshot": null,
     "sprint": 21,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "inventory.ContainerHighlight",
-    "note": "subcomponente de Inventory",
+    "note": "Subcomponente de Inventory.",
     "ours": "panels/inventory",
     "screenshot": null,
     "sprint": 21,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "knownledgebase.KnownledgeBaseCategoryItem",
-    "note": "subcomponente de KnownledgeBase",
+    "note": "Subcomponente de KnownledgeBase.",
     "ours": "panels/encyclopedia",
     "screenshot": null,
     "sprint": 27,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "knownledgebase.KnownledgeBaseItem",
-    "note": "subcomponente de KnownledgeBase",
+    "note": "Subcomponente de KnownledgeBase.",
     "ours": "panels/encyclopedia",
     "screenshot": null,
     "sprint": 27,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "login.LoginNewsItem",
-    "note": "subcomponente de Login",
+    "note": "Carrusel del login.",
     "ours": "screens/LoginScreen",
     "screenshot": null,
     "sprint": 15,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "mountstorage.MountStorageMountItem",
-    "note": "subcomponente de MountStorage",
-    "ours": null,
+    "note": "Subcomponente de MountStorage.",
+    "ours": "panels/park",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 24,
+    "status": "hecho"
   },
   {
     "class": "nmr.ModReportCategoryItem",
-    "note": "",
+    "note": "Reportes a moderación.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "nmr.ModReportObjectItem",
-    "note": "",
+    "note": "Reportes a moderación.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "nmr.NewModReportAdmin",
-    "note": "",
+    "note": "Reportes a moderación.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "party.PartyItem",
-    "note": "subcomponente de Party",
+    "note": "Subcomponente de Party.",
     "ours": "panels/party",
     "screenshot": null,
     "sprint": 23,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "playerinfos.PlayerInfosEffectsItem",
-    "note": "subcomponente de PlayerInfos",
-    "ours": "panels/characteristics",
+    "note": "Efectos del luchador (P2).",
+    "ours": "fight/FighterTooltip",
     "screenshot": null,
-    "sprint": 28,
+    "sprint": 18,
     "status": "parcial"
   },
   {
     "class": "quests.QuestsObjectiveItem",
-    "note": "subcomponente de Quests",
+    "note": "Subcomponente de Quests.",
     "ours": "panels/quests",
     "screenshot": null,
     "sprint": 29,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "quests.QuestsQuestItem",
-    "note": "subcomponente de Quests",
+    "note": "Subcomponente de Quests.",
     "ours": "panels/quests",
     "screenshot": null,
     "sprint": 29,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "quests.QuestsStepItem",
-    "note": "subcomponente de Quests",
+    "note": "Subcomponente de Quests.",
     "ours": "panels/quests",
     "screenshot": null,
     "sprint": 29,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "quests.QuestsStepRewardItem",
-    "note": "subcomponente de Quests",
+    "note": "Subcomponente de Quests.",
     "ours": "panels/quests",
     "screenshot": null,
     "sprint": 29,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "shortcuts.ShortcutsItem",
-    "note": "subcomponente de Shortcuts",
-    "ours": null,
+    "note": "Subcomponente de Shortcuts.",
+    "ours": "panels/options",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 30,
+    "status": "hecho"
   },
   {
     "class": "spellforget.SpellForgetItem",
-    "note": "subcomponente de SpellForget",
+    "note": "Subcomponente de SpellForget (P1).",
     "ours": null,
     "screenshot": null,
     "sprint": null,
@@ -1409,74 +1409,74 @@
   },
   {
     "class": "spells.SpellsItem",
-    "note": "subcomponente de Spells",
+    "note": "Subcomponente de Spells.",
     "ours": "panels/spells",
     "screenshot": null,
-    "sprint": null,
-    "status": "parcial"
+    "sprint": 21,
+    "status": "hecho"
   },
   {
     "class": "spellscollection.SpellUnwrap",
-    "note": "subcomponente de SpellsCollection",
+    "note": "Temporis.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "spellscollection.SpellsCollectionItem",
-    "note": "subcomponente de SpellsCollection",
+    "note": "Temporis.",
     "ours": null,
     "screenshot": null,
     "sprint": null,
-    "status": "falta"
+    "status": "noAplica"
   },
   {
     "class": "subway.SubwayItem",
-    "note": "subcomponente de Subway",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "temporis2.Temporis2TowerStepItem",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "temporis3.TemporisDungeonItem",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "temporis3.TemporisInvadeAreaItem",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "temporis3.TemporisInvadeRankItem",
-    "note": "",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
-  },
-  {
-    "class": "waypoints.WaypointsItem",
-    "note": "subcomponente de Waypoints",
+    "note": "Subcomponente de Subway.",
     "ours": "panels/zaap",
     "screenshot": null,
     "sprint": 24,
-    "status": "parcial"
+    "status": "hecho"
+  },
+  {
+    "class": "temporis2.Temporis2TowerStepItem",
+    "note": "Temporis.",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "temporis3.TemporisDungeonItem",
+    "note": "Temporis.",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "temporis3.TemporisInvadeAreaItem",
+    "note": "Temporis.",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "temporis3.TemporisInvadeRankItem",
+    "note": "Temporis.",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "noAplica"
+  },
+  {
+    "class": "waypoints.WaypointsItem",
+    "note": "Subcomponente de Waypoints.",
+    "ours": "panels/zaap",
+    "screenshot": null,
+    "sprint": 24,
+    "status": "hecho"
   }
 ]

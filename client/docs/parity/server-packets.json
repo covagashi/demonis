@@ -1008,6 +1008,13 @@
     "note": "SUK<id>~<nivel> / error"
   },
   {
+    "prefix": "TC",
+    "dir": "in",
+    "family": "basic",
+    "java": "other/Action.java:1278",
+    "note": "TC<id>|<celdas> empezar tutorial o minijuego (respuesta TV)"
+  },
+  {
     "prefix": "WC",
     "dir": "in",
     "family": "zaap",
@@ -1162,6 +1169,13 @@
     "note": "Pestaña «Panoplia» de la ficha de objeto"
   },
   {
+    "prefix": "YRC",
+    "dir": "in",
+    "family": "demonis",
+    "java": "client/Player.java:2418",
+    "note": "YRC1|<modo de color>|<activo> escudo rúnico, al entrar"
+  },
+  {
     "prefix": "ZC",
     "dir": "in",
     "family": "demonis",
@@ -1265,6 +1279,13 @@
     "family": "chat",
     "java": "common/SocketManager.java:797-815",
     "note": "cs<html> mensaje de servidor (ej. <font color='#..'>...</font>)"
+  },
+  {
+    "prefix": "dCK",
+    "dir": "in",
+    "family": "info",
+    "java": "area/map/entity/InteractiveObject.java:240",
+    "note": "dCK<id>_<fecha> abrir documento (carteles, libros, pistas de caza)"
   },
   {
     "prefix": "eD",
