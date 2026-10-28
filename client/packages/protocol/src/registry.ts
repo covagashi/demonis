@@ -65,6 +65,10 @@ import {
   PRESTIGE_ENTRIES,
   type PrestigePacket,
 } from "./packets/demonis/prestige";
+import {
+  RUNE_SHIELD_ENTRIES,
+  type RuneShieldConfigPacket,
+} from "./packets/demonis/runeShield";
 import { DIALOG_ENTRIES, type DialogPacket } from "./packets/dialog";
 import { EXCHANGE_ENTRIES, type ExchangePacket } from "./packets/exchange";
 import { FIGHT_ENTRIES, type FightPacket } from "./packets/fight";
@@ -85,6 +89,10 @@ import { MOVE_ENTRIES, type MovePacket } from "./packets/move";
 import { PARTY_ENTRIES, type PartyPacket } from "./packets/party";
 import { QUEST_ENTRIES, type QuestPacket } from "./packets/quest";
 import { STATS_ENTRIES, type StatsPacket } from "./packets/stats";
+import {
+  WORLD_ENTRY_ENTRIES,
+  type WorldEntryPacket,
+} from "./packets/worldEntry";
 import { ZAAP_ENTRIES, type ZaapPacket } from "./packets/zaap";
 
 export type { FamilyEntry } from "./entry";
@@ -137,6 +145,8 @@ export type ServerPacket =
   | QuestPacket
   | GladiaPacket
   | NavigationPacket
+  | RuneShieldConfigPacket
+  | WorldEntryPacket
   | UnknownPacket
   | MalformedPacket;
 
@@ -201,6 +211,8 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...QUEST_ENTRIES,
   ...GLADIATROOL_ENTRIES,
   ...NAVIGATION_ENTRIES,
+  ...RUNE_SHIELD_ENTRIES,
+  ...WORLD_ENTRY_ENTRIES,
 ]);
 
 const RESERVED_KINDS: readonly string[] = ["unknown", "malformed"];
