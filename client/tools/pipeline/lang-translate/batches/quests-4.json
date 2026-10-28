@@ -1,401 +1,1970 @@
 {
   "id": "quests-4",
   "glossary": [
-    {"es":"Alit Elfminate","fr":"Alit Elfminate"},
-    {"es":"Bowis","fr":"Bowisse"},
-    {"es":"Guemado Elwapo","fr":"Gemfé Labelle"},
-    {"es":"Mago de Zo","fr":"Mage Ax"},
-    {"es":"Marquís","fr":"Marquis"},
-    {"es":"Pescador","fr":"Pêcheur"},
-    {"es":"Sram","fr":"Sram"}
+    {
+      "es": "Alit Elfminate",
+      "fr": "Alit Elfminate"
+    },
+    {
+      "es": "Bowis",
+      "fr": "Bowisse"
+    },
+    {
+      "es": "Guemado Elwapo",
+      "fr": "Gemfé Labelle"
+    },
+    {
+      "es": "Mago de Zo",
+      "fr": "Mage Ax"
+    },
+    {
+      "es": "Marquís",
+      "fr": "Marquis"
+    },
+    {
+      "es": "Pescador",
+      "fr": "Pêcheur"
+    },
+    {
+      "es": "Sram",
+      "fr": "Sram"
+    }
   ],
   "items": [
-    {"k":"1934d9159e","fr":"Confronter Quentin à sa déclaration","es":null},
-    {"k":"f8aeb20748","fr":"Confier l’anneau à Bonnie comme pièce à conviction","es":null},
-    {"k":"e6b02c289f","fr":"Demander à Quentin pourquoi il refuse de parler","es":null},
-    {"k":"f760f6fbf8","fr":"Demander à Bonnie une autre piste","es":null},
-    {"k":"9f0beb06e2","fr":"Demander à Clarisse les potins sur Quentin","es":null},
-    {"k":"90a661687a","fr":"Convaincre Quentin de parler de ses sentiments","es":null},
-    {"k":"24531e93cc","fr":"Apprendre pourquoi Quentin a offert l’anneau à Agnès","es":null},
-    {"k":"1e7eb82e3c","fr":"Questionner Agnès sur l’anneau perdu","es":null},
-    {"k":"65c9799495","fr":"Demander à Jozébo qui en voulait à Richard","es":null},
-    {"k":"75969475e4","fr":"Questionner Richard sur sa dispute avec Gormor","es":null},
-    {"k":"91642da217","fr":"Recueillir l’alibi de Gormor","es":null},
-    {"k":"c9e561157f","fr":"Vérifier l’alibi auprès de Bambelle","es":null},
-    {"k":"e99a5160a5","fr":"Confronter Gormor aux contradictions","es":null},
-    {"k":"7cee37b13a","fr":"Vérifier l’alibi de Gormor auprès de Ken","es":null},
-    {"k":"5e4b9a5e35","fr":"Interroger Agnès sur sa dispute avec Ken","es":null},
-    {"k":"259a3c2232","fr":"Questionner Ken après le départ d’Agnès","es":null},
-    {"k":"9457ac8122","fr":"Interroger Clarisse sur ses livraisons","es":null},
-    {"k":"8cc73e9ea6","fr":"Enquêter dans le voisinage de Clarisse : .fouiller en [-82,-42]","es":null},
-    {"k":"282f18b092","fr":"Demander à Mamie ce qu’Ernest faisait ce jour-là","es":null},
-    {"k":"0a72701809","fr":"Obtenir les aveux d’Ernest sur l’enlèvement","es":null},
-    {"k":"17a14dfeca","fr":"Confronter Ken aux aveux d’Ernest","es":null},
-    {"k":"7188cfaba4","fr":"Confronter Clarisse aux aveux d’Ernest","es":null},
-    {"k":"72c9ed71eb","fr":"Confronter Gormor aux aveux d’Ernest","es":null},
-    {"k":"744c004805","fr":"Écouter les accusations d’Agnès contre Richard","es":null},
-    {"k":"7713f39884","fr":"Révéler à Richard l’identité de ses ravisseurs","es":null},
-    {"k":"4904d5b099","fr":"Écouter l’épreuve du parfum","es":null},
-    {"k":"7452629c27","fr":"Récolter une plante soufrière : .fouiller en [27,-46] (site Demonis)","es":null},
-    {"k":"cff0ef7e7d","fr":"Récolter une plante soufrière : .fouiller en [-20,22] (site Demonis)","es":null},
-    {"k":"ee8f4efeb0","fr":"Vaincre l’Obsidiantre dans sa dernière salle pour récupérer la troisième plante","es":null},
-    {"k":"13d51aac2b","fr":"Remettre : Plante soufrière","es":null},
-    {"k":"667cb0a00e","fr":"Remettre : Parfum soufrier","es":null},
-    {"k":"45b3067f47","fr":"Écouter l’épreuve du Royalmouth","es":null},
-    {"k":"0eefa59b80","fr":"Vaincre le Royalmouth dans sa serre avec pour seul équipement un sous-vêtement autorisé","es":null},
-    {"k":"6da643a54c","fr":"Faire reconnaître la victoire en sous-vêtement","es":null},
-    {"k":"a8c817a4a9","fr":"Écouter l’épreuve de confection","es":null},
-    {"k":"7807cb5e1c","fr":"Remettre : Laine de Yokaï Givrefoux","es":null},
-    {"k":"4fe34c7ef2","fr":"Remettre : Malléole de Yomi Givrefoux","es":null},
-    {"k":"2f0f81f195","fr":"Remettre : Queue de Yomi Givrefoux","es":null},
-    {"k":"e1d9c28c6e","fr":"Remettre : Laine de Maho Givrefoux","es":null},
-    {"k":"4dde9675f9","fr":"Remettre : Cuir de Maho Givrefoux","es":null},
-    {"k":"6e9dfefdae","fr":"Remettre : Lamelle de Dramanite","es":null},
-    {"k":"bd62cd9a25","fr":"Remettre : Pédoncule de Fongeur","es":null},
-    {"k":"74ed611dc3","fr":"Récupérer le modèle fabriqué par Bowisse","es":null},
-    {"k":"6429ffd2c7","fr":"Remettre : Nouveau modèle de Caleçon Frigostien","es":null},
-    {"k":"088c6529f9","fr":"Recevoir l’initiation et la potion pour les bûcherons","es":null},
-    {"k":"f481eb8d22","fr":"Récupérer les caisses : .fouiller","es":null},
-    {"k":"6a60287c77","fr":"Remettre : Caisse de Moutou Louse","es":null},
-    {"k":"88d50d4f83","fr":"Recueillir les indices d’Adélaïde","es":null},
-    {"k":"34eed4daf7","fr":"Demander à Moutou qui pourrait aider Adélaïde","es":null},
-    {"k":"fd41330ec2","fr":"Parler à Lulu Cotte","es":null},
-    {"k":"21d5b43234","fr":"Rejoindre Lulu Cotte dans l'hypogée de l'Obsidiantre, la nuit : .fouiller en [-71,-83], de19h à minuit Paris (abords Demonis)","es":null},
-    {"k":"5dc52ccf14","fr":"Faire consigner l’aide obtenue du S.L.I.P.","es":null},
-    {"k":"34281c5809","fr":"Montrer la potion du S.L.I.P.","es":null},
-    {"k":"4064e2b30c","fr":"Récupérer 1 Bouton d'Or : .fouiller","es":null},
-    {"k":"c3917a5476","fr":"Remettre : Bouton d'Or","es":null},
-    {"k":"d44be00636","fr":"Délivrer le bûcheron prisonnier de la glace : .fouiller","es":null},
-    {"k":"6763198079","fr":"Remettre : Potion du S.L.I.P.","es":null},
-    {"k":"28c4abbf6d","fr":"Parler à Bûcheron pétrifié","es":null},
-    {"k":"1f0c5c984c","fr":"Trouver Francis vivant dans le refuge du Kolosso","es":null},
-    {"k":"daaa727c10","fr":"Remettre 35 Bois de Tremble","es":null},
-    {"k":"00000b20e4","fr":"Remettre 10 Cuir de Wolvero","es":null},
-    {"k":"3a12efb236","fr":"Remettre 10 Sang de Wolvero","es":null},
-    {"k":"f485766414","fr":"Remettre 10 Poil de Blérom","es":null},
-    {"k":"62e165f3fd","fr":"Remettre 10 Cervelle de Fleuro","es":null},
-    {"k":"88a87cae4a","fr":"Remettre 10 Corne de Blérice","es":null},
-    {"k":"1b07b5131a","fr":"Remettre 10 Museau de Blérauve","es":null},
-    {"k":"7ebcf9d012","fr":"Remettre 10 Museau de Croleur","es":null},
-    {"k":"7db89bfd63","fr":"Retourner auprès de Francis dans la salle native du Kolosso","es":null},
-    {"k":"63142e89dc","fr":"Soigner Francis puis lui confier la civière pour son retour","es":null},
-    {"k":"3adef8d6dc","fr":"Parler à Moira","es":null},
-    {"k":"786978b6dc","fr":"Chercher Maya devant la ruche : .fouiller en [-63,-75] (Demonis)","es":null},
-    {"k":"a956e264cd","fr":"Parler à Maya de la prochaine intervention","es":null},
-    {"k":"341bd32e0c","fr":"Rejoindre le raccord extérieur 1 [-63,-74] (Demonis)","es":null},
-    {"k":"bc291a88eb","fr":"Régler avec .fouiller le raccord extérieur 1 [-63,-74] (Demonis)","es":null},
-    {"k":"c2adde3474","fr":"Rejoindre le raccord extérieur 2 [-64,-74] (Demonis)","es":null},
-    {"k":"17ca20d699","fr":"Régler avec .fouiller le raccord extérieur 2 [-64,-74] (Demonis)","es":null},
-    {"k":"13a6bb5c1e","fr":"Rejoindre le raccord extérieur 3 [-64,-73] (Demonis)","es":null},
-    {"k":"06a05e28b4","fr":"Régler avec .fouiller le raccord extérieur 3 [-64,-73] (Demonis)","es":null},
-    {"k":"7675def447","fr":"Rejoindre le raccord extérieur 4 [-64,-72] (Demonis)","es":null},
-    {"k":"715af39b44","fr":"Régler avec .fouiller le raccord extérieur 4 [-64,-72] (Demonis)","es":null},
-    {"k":"6fa29cc359","fr":"Rejoindre le raccord extérieur 5 [-63,-72] (Demonis)","es":null},
-    {"k":"ea8c036318","fr":"Régler avec .fouiller le raccord extérieur 5 [-63,-72] (Demonis)","es":null},
-    {"k":"690ddd99bf","fr":"Rejoindre le raccord extérieur 6 [-63,-71] (Demonis)","es":null},
-    {"k":"3271161eb1","fr":"Régler avec .fouiller le raccord extérieur 6 [-63,-71] (Demonis)","es":null},
-    {"k":"c046bd3a32","fr":"Rejoindre le raccord extérieur 7 [-64,-71] (Demonis)","es":null},
-    {"k":"d7856625b8","fr":"Régler avec .fouiller le raccord extérieur 7 [-64,-71] (Demonis)","es":null},
-    {"k":"7fc7486905","fr":"Rejoindre le contrôleur en [-63,-75] (Demonis)","es":null},
-    {"k":"483d84e80a","fr":"Inverser les paramètres du contrôleur : .fouiller en [-63,-75] (Demonis)","es":null},
-    {"k":"f4359c99d2","fr":"Constater l’écoulement du miel en [-63,-74] (Demonis)","es":null},
-    {"k":"95fcd748d6","fr":"Prévenir Albert que le miel peut être récupéré","es":null},
-    {"k":"be31c0faf2","fr":"Inspecter les abords élevés avant le sauvetage : .fouiller en [-63,-75] (Demonis)","es":null},
-    {"k":"26ea6b3b15","fr":"Sauver Maya : vaincre ensemble les quatre Gloursayas de sa rencontre","es":null},
-    {"k":"73688d79a6","fr":"Parler à Maya après sa libération","es":null},
-    {"k":"a3274139d3","fr":"Confier un Poisskaille à Agnès pour adopter un Timansot","es":null},
-    {"k":"3827796e61","fr":".fouiller : Parler aux marins du port","es":null},
-    {"k":"dccf1bfeba","fr":"Parler à Ginette Capoué","es":null},
-    {"k":"b940796025","fr":"Remettre UNE pierre pleine contenant un Kaniglou à Éric (toutes ses âmes consommées)","es":null},
-    {"k":"b8f8875465","fr":"Remettre 1 Sérum de Mansot","es":null},
-    {"k":"60910c36d0","fr":"Remettre 1 Guano de Gélikan cristallisé","es":null},
-    {"k":"4804dd18a9","fr":"Remettre 2 Perce-Neige","es":null},
-    {"k":"d8a2893612","fr":"Remettre 1 Herbe à chacha","es":null},
-    {"k":"75b99f4071","fr":"Parler à Alit Elfminate","es":null},
-    {"k":"54a4157b91","fr":"Utiliser le sérum de vérité lors de l’entrevue avec le Vieux Capoué","es":null},
-    {"k":"5e52b9148c","fr":"Rejoindre : Rendez-vous avec Groméo et Ginette.","es":null},
-    {"k":"40dd60ea01","fr":"Parler à Groméo Montay","es":null},
-    {"k":"5fd66d0697","fr":".fouiller : Consulter les archives de la bibliothèque","es":null},
-    {"k":"d5c1364b4a","fr":"Parler à Robin Marimoni","es":null},
-    {"k":"70974762cf","fr":"Parler à Heike Holo","es":null},
-    {"k":"9e41bb3afb","fr":".fouiller : Dérober les clefs à Gemfé Labelle","es":null},
-    {"k":"79c53b5a5e","fr":"Libérer Heike avec la clef de Gemfé","es":null},
-    {"k":"58ced630b5","fr":"Conduire Heike au bateau et lui parler [9,-2]","es":null},
-    {"k":"1e2dcfa9fe","fr":"Remettre le dossier Santho à Groméo [-82,-43]","es":null},
-    {"k":"bc1387598f","fr":"Rejoindre : Traces de Ginette.","es":null},
-    {"k":"ef79fe13af","fr":".fouiller : Environs du lieu de disparition.","es":null},
-    {"k":"d0ba95477a","fr":"Sauver Ginette : vaincre Kanimodo de sa rencontre","es":null},
-    {"k":"4123a25751","fr":"Conclure avec Groméo et Ginette après le sauvetage","es":null},
-    {"k":"08592dc8ee","fr":"Remettre 2 Planche à Repasser","es":null},
-    {"k":"4c38d9fb1e","fr":"Remettre 2 Planche de Salut","es":null},
-    {"k":"4f7d95a32a","fr":"Remettre 2 Planche à Pain","es":null},
-    {"k":"01d63160fd","fr":"Remettre 2 Planche à Pâtisserie","es":null},
-    {"k":"b8612017a9","fr":"Parler à Justin Dwa","es":null},
-    {"k":"40eabe8d7a","fr":"Remettre 1 Brosse à farter","es":null},
-    {"k":"2f8efc6524","fr":"Remettre 1 Ciseau à bois en obsidienne","es":null},
-    {"k":"7b874a6864","fr":"Remettre 1 Rabot double lames","es":null},
-    {"k":"ba86469d3d","fr":"Parler à Dutch","es":null},
-    {"k":"90a6bf43dd","fr":"Vendre les skis rustiques — remettre la paire au destinataire indiqué","es":null},
-    {"k":"2a854b4873","fr":"Vendre les skis glissants — remettre la paire au destinataire indiqué","es":null},
-    {"k":"7d1b22c537","fr":"Vendre les skis sombres — remettre la paire au destinataire indiqué","es":null},
-    {"k":"ae0c83385d","fr":"Vendre les skis souples — remettre la paire au destinataire indiqué","es":null},
-    {"k":"daddc2b791","fr":"Ninterroger le premier suspect","es":null},
-    {"k":"bc97bfa886","fr":"Ninterroger la deuxième suspecte","es":null},
-    {"k":"5d7a225a90","fr":"Démasquer Aventurière démasquée : .fouiller au poste indiqué","es":null},
-    {"k":"9e7dbb94a4","fr":"Ninterroger le troisième suspect","es":null},
-    {"k":"330ed928f3","fr":"Démasquer Aventurier pris sur le fait : .fouiller au poste indiqué","es":null},
-    {"k":"8bd5490171","fr":"Ninterroger la quatrième suspecte","es":null},
-    {"k":"2d92a60c2f","fr":"Ninterroger le cinquième suspect","es":null},
-    {"k":"3f44e404e4","fr":"Démasquer Aventurier repéré : .fouiller au poste indiqué","es":null},
-    {"k":"1420f94723","fr":"Rapporter les trois duels à Lili Crindacier","es":null},
-    {"k":"3e751dca2e","fr":".fouiller : trouver le passage dans la Forêt pétrifiée [-74,-67]","es":null},
-    {"k":"8f35c5852c","fr":".fouiller puis vaincre Kordis de cette rencontre [-74,-67]","es":null},
-    {"k":"14a837e0a8","fr":"Parler à Éric pour la potion","es":null},
-    {"k":"07594f3b8a","fr":"Parler à Mage Ax à son emplacement Retro [-5,-12]","es":null},
-    {"k":"5bc3e23f45","fr":"Rejoindre le site de brise adapté Demonis [-22,-27]","es":null},
-    {"k":"02282da951","fr":".fouiller en [-22,-27] avec Corde d’escalade et Fiole à élément ; seule la fiole sera consommée","es":null},
-    {"k":"40d95d14b7","fr":"Remettre 1 Potion de brise quadramentale à Oynop","es":null},
-    {"k":"6044f0f7da","fr":"Remettre 5 Pierre d'Atomystique à Oynop","es":null},
-    {"k":"d58b0c49bc","fr":"Remettre 1 Téphra d'Atomystique à Oynop","es":null},
-    {"k":"1e18a70871","fr":"Remettre 5 Cœur de Crapeur à Oynop","es":null},
-    {"k":"29eebbbc48","fr":"Remettre 1 Œuf de Crapeur à Oynop","es":null},
-    {"k":"03a9ec85e9","fr":"Remettre 5 Résidu de Solfataré à Oynop","es":null},
-    {"k":"9851556dcc","fr":"Remettre 1 Ulna de Solfataré à Oynop","es":null},
-    {"k":"9d35570b96","fr":"Confirmer : remettre l’Amulette Ementaire déséquipée (jets et forgemagie perdus)","es":null},
-    {"k":"b7b136305a","fr":"Visiter les remparts [-62,-73]","es":null},
-    {"k":"72b99d244b","fr":"Chercher le carnet : .fouiller aux remparts [-62,-73]","es":null},
-    {"k":"41faadb68d","fr":"Lire l’Extrait du Carnet du Professeur Imagarihs depuis ton inventaire","es":null},
-    {"k":"7f23000e06","fr":"Rejoindre Imagarihs aux abords [-60,-75] (Demonis)","es":null},
-    {"k":"716a042510","fr":"Parler à Professeur Imagarihs","es":null},
-    {"k":"ce49e727e8","fr":"Vaincre 1 Biofiente : .fouiller sur le lieu de la rencontre","es":null},
-    {"k":"f389283f71","fr":"Remettre 5 Résidu d'alchillusion","es":null},
-    {"k":"bf69d7dff2","fr":"Récupérer les feuilles de paie : .fouiller aux bacs des remparts [-62,-73] (Demonis)","es":null},
-    {"k":"bccb68f0ed","fr":"Remettre 1 Feuilles de paie","es":null},
-    {"k":"ee1600f9d7","fr":"Parler à Bisale Vinlenta","es":null},
-    {"k":"1b85fd951b","fr":"Remettre 1 Pétales Ofsynfonia","es":null},
-    {"k":"867576def4","fr":"Remettre 1 Antidote pour le Professeur Imagarihs","es":null},
-    {"k":"c40fc6ec05","fr":"Parler à Darwin Chester","es":null},
-    {"k":"932d403ce8","fr":"Prendre Idrissa en charge au départ [-54,-76]","es":null},
-    {"k":"d6d9c79bf6","fr":"Confirmer l’arrivée d’Idrissa au lieu de diversion [-52,-81]","es":null},
-    {"k":"82218c3c51","fr":"Fouiller le lieu de l'embuscade : .fouiller (lieu Demonis indiqué par Idrissa)","es":null},
-    {"k":"3ee1353f12","fr":"Vaincre 3 Ravisseur Kanimate : .fouiller sur le lieu de la rencontre","es":null},
-    {"k":"38d463c9b6","fr":"Parler à Idrissa Boteur","es":null},
-    {"k":"8bdbb6d523","fr":"Récupérer la caisse d'explosifs : .fouiller (lieu Demonis indiqué par Idrissa)","es":null},
-    {"k":"5a98dcaa9c","fr":"Récupérer la caisse d'outils : .fouiller (lieu Demonis indiqué par Idrissa)","es":null},
-    {"k":"687becbc88","fr":"Remettre 1 Caisse d'explosifs","es":null},
-    {"k":"2c295a807c","fr":"Remettre 1 Caisse d'outils","es":null},
-    {"k":"bb5f513652","fr":"Confirmer l’arrivée d’Idrissa au ravitaillement [-52,-83]","es":null},
-    {"k":"e0857bd16c","fr":"Faire diversion pour couvrir les agissements d'Idrissa Boteur : .fouiller (lieu Demonis indiqué par Idrissa)","es":null},
-    {"k":"6814eb01fe","fr":"Parler à Karla Shnikoff","es":null},
-    {"k":"6cf23e04b7","fr":"Parler à Ness Gessé","es":null},
-    {"k":"55d3a014ca","fr":"Parler à Pilote de la compagnie Asfog et Fils","es":null},
-    {"k":"b9be3ca95b","fr":"Chercher Diana : .fouiller dans la salle finale native de Klime","es":null},
-    {"k":"b6e9cc30bc","fr":"Parler à Walter Aygo","es":null},
-    {"k":"8d97682885","fr":"Parler à Germain Danlsak","es":null},
-    {"k":"e5a86fa2a0","fr":"Visiter les abords du Marquis [-80,-44], cave adaptée Demonis","es":null},
-    {"k":"f43dc5edd9","fr":"Fouiller les abords du Marquis [-80,-44]","es":null},
-    {"k":"16bada781d","fr":"Parler à Serviteur du Marquis","es":null},
-    {"k":"04a8483d0b","fr":"Prendre la chachatte empaillée : .fouiller aux abords du Marquis [-80,-44]","es":null},
-    {"k":"def1d735aa","fr":"Remettre 1 Chachatte Rousse empaillée","es":null},
-    {"k":"bad724e110","fr":"Parler à Merrin Lencastré","es":null},
-    {"k":"63e580afba","fr":"Utiliser la bougie : .fouiller au rituel [-68,-83] (Demonis)","es":null},
-    {"k":"3290f77f03","fr":"Montrer 1 Caisse de la Statuette de Pashushu","es":null},
-    {"k":"1fdc1fa602","fr":"Parler à Judas Sticau","es":null},
-    {"k":"6aa0acbced","fr":"Remettre 1 Caisse de la Statuette de Pashushu","es":null},
-    {"k":"db4ef7c216","fr":"Aider à l’exorcisme : .fouiller au rituel [-68,-83]","es":null},
-    {"k":"0dda0b6fe1","fr":"Parler à Fantôme de Merrin","es":null},
-    {"k":"ee099733c1","fr":"Demander l’aide de Kasper Erra [-62,-10]","es":null},
-    {"k":"8a74847a79","fr":"Retourner au rituel [-68,-83]","es":null},
-    {"k":"0df68b30bd","fr":"Vaincre 1 Frimaraudeur : .fouiller sur le lieu de la rencontre","es":null},
-    {"k":"7542c5c086","fr":"Parler à Kasper Erra","es":null},
-    {"k":"2f275caf72","fr":"Parler à Mina Spirite","es":null},
-    {"k":"c806e97ee3","fr":"Chercher des traces du passage de Jean Neige dans le Laboratoire de Nileza : .fouiller (site natif Demonis)","es":null},
-    {"k":"90d744aa26","fr":"Vaincre Nileza dans sa salle finale native après la recherche","es":null},
-    {"k":"c695f2eff6","fr":"Parler à Nileza","es":null},
-    {"k":"b20ecadcc3","fr":"Parler à Hiroze","es":null},
-    {"k":"f56d3e59fc","fr":"Entrepôt de pièces détachées (site natif Demonis)","es":null},
-    {"k":"599abc7c17","fr":"Fouiller l'entrepôt des pièces détachées : .fouiller (site natif Demonis)","es":null},
-    {"k":"d513670520","fr":"Parler à Domie Natrix","es":null},
-    {"k":"49b193359e","fr":"Parler à Hazieff Taroun","es":null},
-    {"k":"5cb5198880","fr":"Remettre 1 Invitation d'Hazieff Taroun","es":null},
-    {"k":"5be2498479","fr":"Interroger les invités : .fouiller (site natif Demonis)","es":null},
-    {"k":"8cce742205","fr":"Parler à Noo","es":null},
-    {"k":"c5f5aa291f","fr":"Chercher Jean Neige dans le bastion des froides légions. (site natif Demonis)","es":null},
-    {"k":"a1ed0f4504","fr":"Vaincre 1 Stalak errant : .fouiller sur le lieu de la rencontre","es":null},
-    {"k":"6733a477f8","fr":"Parler à Esprit de Jean Neige","es":null},
-    {"k":"282d55d01e","fr":"Phénix du Château de Harebourg (site natif Demonis)","es":null},
-    {"k":"510fb04b26","fr":"Parler à Jean Neige","es":null},
-    {"k":"6f8077046e","fr":"Remettre 1 Biscuits de Mina Spirite","es":null},
-    {"k":"36c2d7c463","fr":"Chercher Idrissa Boteur entre les crocs de verre et la forêt pétrifiée : .fouiller (site natif Demonis)","es":null},
-    {"k":"3848dc0a0d","fr":"Fouiller la Tour de la Clepsydre à la recherche d'Emma Sculai : .fouiller (site natif Demonis)","es":null},
-    {"k":"6014f516a4","fr":"Continuer les fouilles dans la Tour de la Clepsydre : .fouiller (site natif Demonis)","es":null},
-    {"k":"c5810e93e5","fr":"Vaincre 1 Emma Sculai : .fouiller sur le lieu de la rencontre","es":null},
-    {"k":"a1703c3cc7","fr":"Parler à Emma Sculai","es":null},
-    {"k":"07ba0e52f4","fr":"Faire consigner : Rappel à la vie","es":null},
-    {"k":"bc2e9ca56e","fr":"Faire consigner : Moteur à explosion","es":null},
-    {"k":"746b17f8cc","fr":"Faire consigner : La fifille à son papa","es":null},
-    {"k":"e4757059fa","fr":"Faire consigner : Mutinerie chez les Armutins","es":null},
-    {"k":"41f4fda696","fr":"Faire consigner : Au-delà du mur","es":null},
-    {"k":"43dbefd488","fr":"Faire consigner : Crise d'ex-Emma","es":null},
-    {"k":"6369d90c80","fr":"Vaincre10 Ectorche : .fouiller deux fois à [-69,-82] (Demonis)","es":null},
-    {"k":"fa1846decb","fr":"Vaincre10 Esprigné : .fouiller deux fois à [-69,-82] (Demonis)","es":null},
-    {"k":"b79a784b10","fr":"Vaincre10 Feutôme : .fouiller deux fois à [-69,-82] (Demonis)","es":null},
-    {"k":"9d770554bf","fr":"Vaincre10 Crâme : .fouiller deux fois à [-69,-82] (Demonis)","es":null},
-    {"k":"c8b7dd7ae8","fr":"Vaincre un premier groupe d'armutins dans la caserne : .fouiller à [-69,-82] (patrouille Demonis)","es":null},
-    {"k":"3245098b23","fr":"Vaincre un deuxième groupe d'armutins dans la caserne : .fouiller à [-69,-82] (patrouille Demonis)","es":null},
-    {"k":"43962d7b55","fr":"Vaincre un troisième groupe d'armutins dans la caserne : .fouiller à [-69,-82] (patrouille Demonis)","es":null},
-    {"k":"5f3caac7bf","fr":"Faire le rapport au Pêcheur du Jour sans fin [-67,-75] (poste Demonis)","es":null},
-    {"k":"1ee97e3de1","fr":"Nettoyer le site côtier adapté [-52,-70] avec .fouiller","es":null},
-    {"k":"68489356ca","fr":"Nettoyer le site côtier adapté [-52,-71] avec .fouiller","es":null},
-    {"k":"00a9098eb5","fr":"Nettoyer le site côtier adapté [-57,-75] avec .fouiller","es":null},
-    {"k":"033fc55515","fr":"Parler à Capitaine Pol Ouatnos","es":null},
-    {"k":"2ef5616863","fr":"Parler à Ninae Charpe","es":null},
-    {"k":"3f95dbf2dd","fr":"Récolter Plante Ureuse : .fouiller dans la salle finale de Nileza [-61,-74]","es":null},
-    {"k":"1bbfaf9ed9","fr":"Récolter Herbe Usse : .fouiller dans la salle finale de Nileza [-61,-74]","es":null},
-    {"k":"a112df4478","fr":"Remettre la Plante Ureuse à Albert Paisse pour le soin","es":null},
-    {"k":"90ae566f0e","fr":"Donner l’Herbe Usse et recevoir l’inoculateur","es":null},
-    {"k":"36a69e7124","fr":"Livrer l’inoculateur à Disney au poste côtier [-52,-71]","es":null},
-    {"k":"20afec8c36","fr":"Remettre5 Kroboplasme de Virustine à Ninae","es":null},
-    {"k":"1c49092fde","fr":"Remettre5 Kroboplasme de Bacterrib à Ninae","es":null},
-    {"k":"d9aecc91b2","fr":"Remettre5 Kroboplasme de Tabacille à Ninae","es":null},
-    {"k":"7764f93a0b","fr":"Remettre5 Kroboplasme de Verminocule à Ninae","es":null},
-    {"k":"89af7e5c38","fr":"Vaporiser la solution sur le spécimen isolé : .fouiller au poste [-52,-71] (Demonis)","es":null},
-    {"k":"c14ee267b1","fr":"Faire soigner ta krobification par Ninae","es":null},
-    {"k":"3ba6406267","fr":"Rendre le ponctionneur et faire le bilan","es":null},
-    {"k":"e2adeb8341","fr":"Récupérer un déchet toxique : .fouiller au site côtier [-52,-70] (Demonis)","es":null},
-    {"k":"7eb34aac91","fr":"Récupérer un déchet toxique : .fouiller au site côtier [-52,-71] (Demonis)","es":null},
-    {"k":"9e64fac2fc","fr":"Récupérer un déchet toxique : .fouiller au site côtier [-52,-72] (Demonis)","es":null},
-    {"k":"62efb58194","fr":"Rapporter les trois déchets à Jangakuq","es":null},
-    {"k":"ff432cd0bd","fr":"Assembler les Couteaux sacrés et recevoir les quatre offrandes chez Otto (atelier Demonis, huit ingrédients)","es":null},
-    {"k":"3986313628","fr":"Invoquer l'esprit Mansot : .fouiller avec l’offrande et les Couteaux sacrés dans le sac","es":null},
-    {"k":"8fd7ed4230","fr":"Recevoir la bénédiction ou poursuivre le rituel","es":null},
-    {"k":"7314717af3","fr":"Invoquer l'esprit Givrefoux : .fouiller avec l’offrande et les Couteaux sacrés dans le sac","es":null},
-    {"k":"dc04f3474d","fr":"Invoquer l'esprit Sylvain : .fouiller avec l’offrande et les Couteaux sacrés dans le sac","es":null},
-    {"k":"acd91f4067","fr":"Invoquer l'esprit Glourson : .fouiller avec l’offrande et les Couteaux sacrés dans le sac","es":null},
-    {"k":"7003140762","fr":"Remettre Couteaux sacrés à Jangakuq","es":null},
-    {"k":"2c2027d182","fr":"Vaincre le Protozorreur de l’expédition : .fouiller au poste [-52,-72] (combat Demonis)","es":null},
-    {"k":"c9c22dbbc1","fr":"Rejoindre l’Esprit de Kidibom au poste côtier [-52,-71] (sortie adaptée)","es":null},
-    {"k":"d77983c450","fr":"Remettre Boursouflure de Protozorreur à Jangakuq","es":null},
-    {"k":"296507d22a","fr":"Tenter le passage de Ferfroid : .fouiller au poste [-70,-74] (Demonis)","es":null},
-    {"k":"99f721b6b2","fr":"Interroger Deor sur l’accès à l’avant-poste","es":null},
-    {"k":"7001f11941","fr":"Rencontrer Brise-glace et les Nimbos au poste [-71,-74]","es":null},
-    {"k":"8dc326ca55","fr":"Gagner l’épreuve des deux Nimbos : .fouiller à [-71,-74] (Demonis)","es":null},
-    {"k":"be64b9e004","fr":"Rejoindre le comptoir du Bateau ivre [-70,-75] (adaptation Demonis)","es":null},
-    {"k":"5589660bef","fr":"Discuter des tournées avec Lambik","es":null},
-    {"k":"9c96a2a8cc","fr":"Payer les deux tournées à Lambik (2000kamas) puis présenter la Chope de l’amitié","es":null},
-    {"k":"d14465ac86","fr":"Confirmer l’amitié des Nimbos auprès de Deor","es":null},
-    {"k":"d4d4e6a6eb","fr":"Patrouiller dans les mines des Nimbos : .fouiller à [-72,-76] (poste Demonis)","es":null},
-    {"k":"5f0cbf4323","fr":"Patrouiller près de la vieille forge : .fouiller à [-72,-77] (poste Demonis)","es":null},
-    {"k":"b415a25811","fr":"Patrouiller près de la piste d'envol : .fouiller à [-71,-77] (poste Demonis)","es":null},
-    {"k":"ea82854d6e","fr":"Patrouiller près de l'enclos gelé : .fouiller à [-71,-76] (poste Demonis)","es":null},
-    {"k":"0ef18d3e48","fr":"Patrouiller près de la salle du marteau : .fouiller à [-70,-77] (poste Demonis)","es":null},
-    {"k":"f807e334b4","fr":"Patrouiller près de la porte de Ferfroid : .fouiller à [-70,-74] (poste Demonis)","es":null},
-    {"k":"7c3ff30c9a","fr":"Patrouiller près du Bateau ivre : .fouiller à [-70,-75] (poste Demonis)","es":null},
-    {"k":"33710fbe89","fr":"Rapporter les sept victoires à Lamoria [-72,-76]","es":null},
-    {"k":"b0520b91a1","fr":"Parler au Nimbos nigaud pour retrouver les skis","es":null},
-    {"k":"54e3c206d4","fr":"Rendre Caisse de skis souples à Planche-Neige [-70,-75]","es":null},
-    {"k":"16c4b124c4","fr":"Parler au Nimbos enrubé pour retrouver les skis","es":null},
-    {"k":"141eb67769","fr":"Vaincre les Nimbos enrubé et ronchon : .fouiller au site indiqué","es":null},
-    {"k":"086ed36b93","fr":"Rendre Caisse de skis sombres à Planche-Neige [-70,-75]","es":null},
-    {"k":"9dcf8349dc","fr":"Parler au Nimbos guilleret pour retrouver les skis","es":null},
-    {"k":"07be110068","fr":"Vaincre les Nimbos guilleret, réservé et somnolent : .fouiller au site indiqué","es":null},
-    {"k":"12db2d5ee7","fr":"Rendre Caisse de skis rustiques à Planche-Neige [-70,-75]","es":null},
-    {"k":"265ab73bc0","fr":"Parler au Nimbos ninstruit pour retrouver les skis","es":null},
-    {"k":"3ae8e1b99e","fr":"Vaincre le Nimbos ninstruit : .fouiller au site indiqué","es":null},
-    {"k":"abf48c4cd7","fr":"Rendre Caisse de skis glissants à Planche-Neige [-70,-75]","es":null},
-    {"k":"ccdf4d940c","fr":"Remettre 10 Miel de Boulglours à Lambik","es":null},
-    {"k":"3dd4b5711b","fr":"Remettre 4 Poudre de Korriandre à Lambik","es":null},
-    {"k":"b170f58bd4","fr":"Présenter sans consommer 10 Orange amère à Lambik","es":null},
-    {"k":"e09e6d011d","fr":"Présenter sans consommer 4 Sucre glace à Lambik","es":null},
-    {"k":"817d1e8628","fr":"Présenter sans consommer 1 Eau-de-vie vernale à Lambik","es":null},
-    {"k":"12571e14a4","fr":"Distiller la liqueur :10oranges+4sucres+1eau-de-vie (sans métier)","es":null},
-    {"k":"0ce94dc4e9","fr":"Remettre 1 Liqueur d'orange amère à Lambik","es":null},
-    {"k":"538dd1657d","fr":"Prendre Dundivad en charge pour le conduire chez Xa [-66,-68]","es":null},
-    {"k":"e54bfc8201","fr":"Confirmer l’arrivée de Dundivad auprès de Xa","es":null},
-    {"k":"083d75843d","fr":"Tester les capacités de Dundivad en affrontant les Bléros du Professeur Xa : .fouiller sur cette carte","es":null},
-    {"k":"2d9c4ee043","fr":"Faire le bilan à Xa et repartir avec Dundivad vers [-71,-77]","es":null},
-    {"k":"0e9bc64e65","fr":"Confirmer l’arrivée de Dundivad à la mine adaptée [-71,-77]","es":null},
-    {"k":"d069b292fc","fr":"Écouter Dundivad désigner le mineur","es":null},
-    {"k":"5b76eb0b61","fr":"Interroger le Mineur du Jour sans fin désigné","es":null},
-    {"k":"cb91647c01","fr":"Affronter le mineur avec l'aide de Dundivad : .fouiller sur cette carte","es":null},
-    {"k":"d6d7b2639a","fr":"Parler à Dundivad et partir avec lui vers [-69,-70]","es":null},
-    {"k":"ca4d3d6235","fr":"Confirmer l’arrivée de Dundivad dans les Crocs de verre [-69,-70]","es":null},
-    {"k":"ca64788c2f","fr":"Confronter Monsieur Glace","es":null},
-    {"k":"4c06e140f0","fr":"Combattre aux côtés de Dundivad pour vaincre Monsieur Glace : .fouiller sur cette carte","es":null},
-    {"k":"86eaf0f22c","fr":"Conclure Nincassable auprès de Dundivad","es":null},
-    {"k":"dd83e3fc90","fr":"Parler à Général Boll","es":null},
-    {"k":"2044f3c0ea","fr":"Discuter avec le chef des éclaireurs","es":null},
-    {"k":"7d263acb98","fr":"Trouver un moyen pour que les éclaireurs et les Nimbos cessent de se battre","es":null},
-    {"k":"4e6d951f7c","fr":"Faire consacrer8Métaux maudits par Mina","es":null},
-    {"k":"fe2c34f70e","fr":"Parler à Ratse","es":null},
-    {"k":"b2423cc75d","fr":"Remporter la confrontation : .fouiller [-68,-76]","es":null},
-    {"k":"543e79b277","fr":"Retourner au poste de la bataille Demonis [-72,-76]","es":null},
-    {"k":"ed5a729a2d","fr":"Déposer8Métaux consacrés et prononcer forgefroide : .fouiller [-72,-76]","es":null},
-    {"k":"50c1f75e70","fr":"Combattre les Armutins avec l'aide des éclaireurs et des Nimbos : .fouiller [-72,-76]","es":null},
-    {"k":"5593e699ae","fr":"Parler à Edolor","es":null},
-    {"k":"edc9ed5d22","fr":"Rejoindre le poste des Ninsoumis (Demonis) [-72,-77]","es":null},
-    {"k":"48cd992937","fr":"Parler au chef des Ninsoumis","es":null},
-    {"k":"bd4b830018","fr":"Trouver la réserve du cuisinier (Demonis) [-70,-75]","es":null},
-    {"k":"752b7ddf30","fr":"Implorer le cuisinier de nourrir les Ninsoumis : .fouiller [-70,-75]","es":null},
-    {"k":"f9c234f3fc","fr":"Livrer le lot de pains chauds avant10minutes","es":null},
-    {"k":"34ff1fbc58","fr":"Livrer les couvertures : .fouiller à la Tannerie [-61,-84]","es":null},
-    {"k":"47f879e840","fr":"Discuter brièvement avec le général Dourak","es":null},
-    {"k":"b192d4c980","fr":"Parler à Junlak Mechanlon","es":null},
-    {"k":"4fde9e6b8b","fr":"Obtenir la libération du général grâce à la parole boxée : .fouiller [-72,-77]","es":null},
-    {"k":"f99dc2bed8","fr":"Remettre20Morceaux de Brikoléreux à Dazak","es":null},
-    {"k":"cf1164141e","fr":"Évoquer avec Plénie la question des dédommagements envers le clan Martegel","es":null},
-    {"k":"13d428c59e","fr":"Retirer le coffre scellé autorisé par Maire Cantile : .fouiller [-77,-41]","es":null},
-    {"k":"d8e2088b64","fr":"Remettre le coffre scellé au trésorier","es":null},
-    {"k":"d8b99fab52","fr":"Remettre20 Poisskaille en Fricassée à la Séninchale","es":null},
-    {"k":"15def8bc26","fr":"Remettre20 Pain de Frostiz à la Séninchale","es":null},
-    {"k":"0ba3868c5d","fr":"Remettre20 Pizza au boudin de boufmouth à la Séninchale","es":null},
-    {"k":"e3b8f3acf7","fr":"Remettre20 Friswein à la Séninchale","es":null},
-    {"k":"fea0d9f7da","fr":"Trouver Ystrion au poste de forge [-71,-77]","es":null},
-    {"k":"53e0f70202","fr":"Parler à Ystrion Bannisterre","es":null},
-    {"k":"a434ba086d","fr":"Parler à Shea","es":null},
-    {"k":"d9eb2a8fca","fr":"Prendre une caisse de transport : .fouiller [-70,-75]","es":null},
-    {"k":"e4ced6649c","fr":"Prendre les outils pour percer la caisse : .fouiller [-71,-77]","es":null},
-    {"k":"3b8bcf59ee","fr":"Percer la caisse, assommer Ystrion et préparer son transport personnel","es":null},
-    {"k":"13663b8c73","fr":"Remettre la caisse d’Ystrion à Deor","es":null},
-    {"k":"31ef117254","fr":"Trouver Brikke au poste de forge Demonis [-71,-77]","es":null},
-    {"k":"b345ded455","fr":"Parler à Brikke","es":null},
-    {"k":"3c79c45ba8","fr":"Terminer Les ennemis de mes ennemis sont mes ennemis puis faire le compte rendu","es":null},
-    {"k":"98d57a0c13","fr":"Parler à l'un des généraux pour rencontrer leur doyen","es":null},
-    {"k":"c454f313c4","fr":"Terminer Les Ninsoumis puis faire le compte rendu","es":null},
-    {"k":"18ff302596","fr":"Parler à Général Dourak","es":null},
-    {"k":"069655bba2","fr":"Parler à Plénie Potentiel","es":null},
-    {"k":"08b5347809","fr":"Parler à Kerubim Crépin","es":null},
-    {"k":"71da71a5af","fr":"Trouver Volkaragnar et entendre sa version de l'histoire","es":null},
-    {"k":"c1de01c44a","fr":"Parler au dragon mentionné par Volkaragnar","es":null},
-    {"k":"eee69ce072","fr":"Parler à Aisling","es":null},
-    {"k":"30e2dc7348","fr":"Lire le livre « Le Crépuscule de jade » (ouvrir le livre personnel dans l’inventaire)","es":null},
-    {"k":"2eebd97b55","fr":"Lire le document « Les Sept Clans » (ouvrir le livre personnel dans l’inventaire)","es":null},
-    {"k":"713e74a429","fr":"Parler à René Gossian","es":null},
-    {"k":"ab0e0dadcf","fr":"Trouver l'acheteuse décrite par René Gossian","es":null},
-    {"k":"1ec3ba3509","fr":"Vaincre les Srams pour s'emparer du marteau : .fouiller [-71,-74]","es":null},
-    {"k":"6a4d9cfe26","fr":"Lire la note confidentielle trouvée sur la Sram (ouvrir le livre personnel dans l’inventaire)","es":null},
-    {"k":"e79834dced","fr":"Présenter le marteau brisé (conservé pour réparation)","es":null},
-    {"k":"87fc5b935e","fr":"Réparer le marteau : morceaux+3Eaux (atelier narratif Demonis)","es":null},
-    {"k":"16a1240495","fr":"Rejoindre le comptoir du roi Dazak (Demonis) [-70,-75]","es":null},
-    {"k":"2cd65f91c1","fr":"Demander violemment une audience avec le roi Dazak Martegel : .fouiller [-70,-75]","es":null},
-    {"k":"08f2dab5b7","fr":"Parler à Dazak Martegel","es":null},
-    {"k":"e8a0b76492","fr":"Terminer La bible des rancunes puis faire le compte rendu","es":null},
-    {"k":"579cce036a","fr":"Rejoindre le site Demonis [-71,-83] de l’épreuve (salle secrète adaptée)","es":null},
-    {"k":"40ee49380e","fr":"Vaincre le gardien : .fouiller en [-71,-83] (Demonis)","es":null},
-    {"k":"6c4dd72fdd","fr":"Montrer la caisse de « Inferno » à Mamie Rexpress [-77,-45]","es":null},
-    {"k":"7fa9554c17","fr":"Remettre la caisse de « Inferno » à Mamie Rexpress [-77,-45]","es":null},
-    {"k":"129e877c20","fr":"Remettre 25Kamas de glace à Mamie Rexpress [-77,-45]","es":null},
-    {"k":"f6f8b7433c","fr":"Rejoindre le site Demonis [-78,-78] de l’épreuve (salle secrète adaptée)","es":null},
-    {"k":"c76f461d2c","fr":"Vaincre le gardien : .fouiller en [-78,-78] (Demonis)","es":null},
-    {"k":"bc89c6369b","fr":"Montrer la caisse de « Tous pour un » à Mamie Rexpress [-77,-45]","es":null},
-    {"k":"888ba7879d","fr":"Remettre la caisse de « Tous pour un » à Mamie Rexpress [-77,-45]","es":null},
-    {"k":"9c269d0d51","fr":"Rejoindre le site Demonis [-82,-72] de l’épreuve (salle secrète adaptée)","es":null},
-    {"k":"3d8f04d47e","fr":"Ouvrir la grille Demonis avec .fouiller en [-82,-72] : deux personnages du même groupe connectés et disponibles sur cette carte","es":null},
-    {"k":"aab38a100d","fr":"Montrer la caisse de « Voleur en tout genre » à Mamie Rexpress [-77,-45]","es":null},
-    {"k":"c31a2a8ca3","fr":"Remettre la caisse de « Voleur en tout genre » à Mamie Rexpress [-77,-45]","es":null},
-    {"k":"8ff5479a99","fr":"Rejoindre le site Demonis [-65,-67] de l’épreuve (salle secrète adaptée)","es":null},
-    {"k":"94bcc8d5dd","fr":"Ouvrir la grille Demonis avec .fouiller en [-65,-67] : deux personnages du même groupe connectés et disponibles sur cette carte","es":null},
-    {"k":"4d815deb4b","fr":"Montrer la caisse de « Le travail c'est la santé » à Mamie Rexpress [-77,-45]","es":null},
-    {"k":"cba8528c30","fr":"Remettre la caisse de « Le travail c'est la santé » à Mamie Rexpress [-77,-45]","es":null}
+    {
+      "k": "1934d9159e",
+      "fr": "Confronter Quentin à sa déclaration",
+      "es": "Confrontar a Quentin con su declaración"
+    },
+    {
+      "k": "f8aeb20748",
+      "fr": "Confier l’anneau à Bonnie comme pièce à conviction",
+      "es": "Confiar el anillo a Bonnie como prueba"
+    },
+    {
+      "k": "e6b02c289f",
+      "fr": "Demander à Quentin pourquoi il refuse de parler",
+      "es": "Preguntar a Quentin por qué se niega a hablar"
+    },
+    {
+      "k": "f760f6fbf8",
+      "fr": "Demander à Bonnie une autre piste",
+      "es": "Pedir a Bonnie otra pista"
+    },
+    {
+      "k": "9f0beb06e2",
+      "fr": "Demander à Clarisse les potins sur Quentin",
+      "es": "Pedir a Clarisse los cotilleos sobre Quentin"
+    },
+    {
+      "k": "90a661687a",
+      "fr": "Convaincre Quentin de parler de ses sentiments",
+      "es": "Convencer a Quentin de que hable de sus sentimientos"
+    },
+    {
+      "k": "24531e93cc",
+      "fr": "Apprendre pourquoi Quentin a offert l’anneau à Agnès",
+      "es": "Averiguar por qué Quentin regaló el anillo a Agnès"
+    },
+    {
+      "k": "1e7eb82e3c",
+      "fr": "Questionner Agnès sur l’anneau perdu",
+      "es": "Interrogar a Agnès sobre el anillo perdido"
+    },
+    {
+      "k": "65c9799495",
+      "fr": "Demander à Jozébo qui en voulait à Richard",
+      "es": "Preguntar a Jozébo quién tenía algo contra Richard"
+    },
+    {
+      "k": "75969475e4",
+      "fr": "Questionner Richard sur sa dispute avec Gormor",
+      "es": "Interrogar a Richard sobre su disputa con Gormor"
+    },
+    {
+      "k": "91642da217",
+      "fr": "Recueillir l’alibi de Gormor",
+      "es": "Recoger la coartada de Gormor"
+    },
+    {
+      "k": "c9e561157f",
+      "fr": "Vérifier l’alibi auprès de Bambelle",
+      "es": "Verificar la coartada con Bambelle"
+    },
+    {
+      "k": "e99a5160a5",
+      "fr": "Confronter Gormor aux contradictions",
+      "es": "Confrontar a Gormor con las contradicciones"
+    },
+    {
+      "k": "7cee37b13a",
+      "fr": "Vérifier l’alibi de Gormor auprès de Ken",
+      "es": "Verificar la coartada de Gormor con Ken"
+    },
+    {
+      "k": "5e4b9a5e35",
+      "fr": "Interroger Agnès sur sa dispute avec Ken",
+      "es": "Interrogar a Agnès sobre su disputa con Ken"
+    },
+    {
+      "k": "259a3c2232",
+      "fr": "Questionner Ken après le départ d’Agnès",
+      "es": "Interrogar a Ken tras la marcha de Agnès"
+    },
+    {
+      "k": "9457ac8122",
+      "fr": "Interroger Clarisse sur ses livraisons",
+      "es": "Interrogar a Clarisse sobre sus entregas"
+    },
+    {
+      "k": "8cc73e9ea6",
+      "fr": "Enquêter dans le voisinage de Clarisse : .fouiller en [-82,-42]",
+      "es": "Investigar en el vecindario de Clarisse: .fouiller en [-82,-42]"
+    },
+    {
+      "k": "282f18b092",
+      "fr": "Demander à Mamie ce qu’Ernest faisait ce jour-là",
+      "es": "Preguntar a Mamie qué hacía Ernest aquel día"
+    },
+    {
+      "k": "0a72701809",
+      "fr": "Obtenir les aveux d’Ernest sur l’enlèvement",
+      "es": "Obtener la confesión de Ernest sobre el secuestro"
+    },
+    {
+      "k": "17a14dfeca",
+      "fr": "Confronter Ken aux aveux d’Ernest",
+      "es": "Confrontar a Ken con la confesión de Ernest"
+    },
+    {
+      "k": "7188cfaba4",
+      "fr": "Confronter Clarisse aux aveux d’Ernest",
+      "es": "Confrontar a Clarisse con la confesión de Ernest"
+    },
+    {
+      "k": "72c9ed71eb",
+      "fr": "Confronter Gormor aux aveux d’Ernest",
+      "es": "Confrontar a Gormor con la confesión de Ernest"
+    },
+    {
+      "k": "744c004805",
+      "fr": "Écouter les accusations d’Agnès contre Richard",
+      "es": "Escuchar las acusaciones de Agnès contra Richard"
+    },
+    {
+      "k": "7713f39884",
+      "fr": "Révéler à Richard l’identité de ses ravisseurs",
+      "es": "Revelar a Richard la identidad de sus raptores"
+    },
+    {
+      "k": "4904d5b099",
+      "fr": "Écouter l’épreuve du parfum",
+      "es": "Escuchar la prueba del perfume"
+    },
+    {
+      "k": "7452629c27",
+      "fr": "Récolter une plante soufrière : .fouiller en [27,-46] (site Demonis)",
+      "es": "Recoger una planta sulfurosa: .fouiller en [27,-46] (sitio Demonis)"
+    },
+    {
+      "k": "cff0ef7e7d",
+      "fr": "Récolter une plante soufrière : .fouiller en [-20,22] (site Demonis)",
+      "es": "Recoger una planta sulfurosa: .fouiller en [-20,22] (sitio Demonis)"
+    },
+    {
+      "k": "ee8f4efeb0",
+      "fr": "Vaincre l’Obsidiantre dans sa dernière salle pour récupérer la troisième plante",
+      "es": "Vencer al Obsidiantre en su última sala para conseguir la tercera planta"
+    },
+    {
+      "k": "13d51aac2b",
+      "fr": "Remettre : Plante soufrière",
+      "es": "Entregar: Planta sulfurosa"
+    },
+    {
+      "k": "667cb0a00e",
+      "fr": "Remettre : Parfum soufrier",
+      "es": "Entregar: Perfume sulfuroso"
+    },
+    {
+      "k": "45b3067f47",
+      "fr": "Écouter l’épreuve du Royalmouth",
+      "es": "Escuchar la prueba del Royalmouth"
+    },
+    {
+      "k": "0eefa59b80",
+      "fr": "Vaincre le Royalmouth dans sa serre avec pour seul équipement un sous-vêtement autorisé",
+      "es": "Vencer al Royalmouth en su invernadero con como único equipo una ropa interior permitida"
+    },
+    {
+      "k": "6da643a54c",
+      "fr": "Faire reconnaître la victoire en sous-vêtement",
+      "es": "Hacer reconocer la victoria en ropa interior"
+    },
+    {
+      "k": "a8c817a4a9",
+      "fr": "Écouter l’épreuve de confection",
+      "es": "Escuchar la prueba de confección"
+    },
+    {
+      "k": "7807cb5e1c",
+      "fr": "Remettre : Laine de Yokaï Givrefoux",
+      "es": "Entregar: Lana de Yokaï Givrefoux"
+    },
+    {
+      "k": "4fe34c7ef2",
+      "fr": "Remettre : Malléole de Yomi Givrefoux",
+      "es": "Entregar: Maléolo de Yomi Givrefoux"
+    },
+    {
+      "k": "2f0f81f195",
+      "fr": "Remettre : Queue de Yomi Givrefoux",
+      "es": "Entregar: Cola de Yomi Givrefoux"
+    },
+    {
+      "k": "e1d9c28c6e",
+      "fr": "Remettre : Laine de Maho Givrefoux",
+      "es": "Entregar: Lana de Maho Givrefoux"
+    },
+    {
+      "k": "4dde9675f9",
+      "fr": "Remettre : Cuir de Maho Givrefoux",
+      "es": "Entregar: Cuero de Maho Givrefoux"
+    },
+    {
+      "k": "6e9dfefdae",
+      "fr": "Remettre : Lamelle de Dramanite",
+      "es": "Entregar: Lámina de Dramanita"
+    },
+    {
+      "k": "bd62cd9a25",
+      "fr": "Remettre : Pédoncule de Fongeur",
+      "es": "Entregar: Pedúnculo de Fongeur"
+    },
+    {
+      "k": "74ed611dc3",
+      "fr": "Récupérer le modèle fabriqué par Bowisse",
+      "es": "Recoger el modelo fabricado por Bowis"
+    },
+    {
+      "k": "6429ffd2c7",
+      "fr": "Remettre : Nouveau modèle de Caleçon Frigostien",
+      "es": "Entregar: Nuevo modelo de Calzoncillo frigostiano"
+    },
+    {
+      "k": "088c6529f9",
+      "fr": "Recevoir l’initiation et la potion pour les bûcherons",
+      "es": "Recibir la iniciación y la poción para los leñadores"
+    },
+    {
+      "k": "f481eb8d22",
+      "fr": "Récupérer les caisses : .fouiller",
+      "es": "Recoger las cajas: .fouiller"
+    },
+    {
+      "k": "6a60287c77",
+      "fr": "Remettre : Caisse de Moutou Louse",
+      "es": "Entregar: Caja de Moutou Louse"
+    },
+    {
+      "k": "88d50d4f83",
+      "fr": "Recueillir les indices d’Adélaïde",
+      "es": "Reunir las pistas de Adélaïde"
+    },
+    {
+      "k": "34eed4daf7",
+      "fr": "Demander à Moutou qui pourrait aider Adélaïde",
+      "es": "Preguntar a Moutou quién podría ayudar a Adélaïde"
+    },
+    {
+      "k": "fd41330ec2",
+      "fr": "Parler à Lulu Cotte",
+      "es": "Hablar con Lulu Cotte"
+    },
+    {
+      "k": "21d5b43234",
+      "fr": "Rejoindre Lulu Cotte dans l'hypogée de l'Obsidiantre, la nuit : .fouiller en [-71,-83], de19h à minuit Paris (abords Demonis)",
+      "es": "Reunirte con Lulu Cotte en el hipogeo del Obsidiantre, de noche: .fouiller en [-71,-83], de 19 h a medianoche (hora de París; alrededores Demonis)"
+    },
+    {
+      "k": "5dc52ccf14",
+      "fr": "Faire consigner l’aide obtenue du S.L.I.P.",
+      "es": "Registrar la ayuda obtenida del S.L.I.P."
+    },
+    {
+      "k": "34281c5809",
+      "fr": "Montrer la potion du S.L.I.P.",
+      "es": "Mostrar la poción del S.L.I.P."
+    },
+    {
+      "k": "4064e2b30c",
+      "fr": "Récupérer 1 Bouton d'Or : .fouiller",
+      "es": "Recoger 1 Botón de oro: .fouiller"
+    },
+    {
+      "k": "c3917a5476",
+      "fr": "Remettre : Bouton d'Or",
+      "es": "Entregar: Botón de oro"
+    },
+    {
+      "k": "d44be00636",
+      "fr": "Délivrer le bûcheron prisonnier de la glace : .fouiller",
+      "es": "Liberar al leñador prisionero del hielo: .fouiller"
+    },
+    {
+      "k": "6763198079",
+      "fr": "Remettre : Potion du S.L.I.P.",
+      "es": "Entregar: Poción del S.L.I.P."
+    },
+    {
+      "k": "28c4abbf6d",
+      "fr": "Parler à Bûcheron pétrifié",
+      "es": "Hablar con Leñador petrificado"
+    },
+    {
+      "k": "1f0c5c984c",
+      "fr": "Trouver Francis vivant dans le refuge du Kolosso",
+      "es": "Encontrar a Francis vivo en el refugio del Kolosso"
+    },
+    {
+      "k": "daaa727c10",
+      "fr": "Remettre 35 Bois de Tremble",
+      "es": "Entregar 35 Madera de álamo temblón"
+    },
+    {
+      "k": "00000b20e4",
+      "fr": "Remettre 10 Cuir de Wolvero",
+      "es": "Entregar 10 Piel de Wolvero"
+    },
+    {
+      "k": "3a12efb236",
+      "fr": "Remettre 10 Sang de Wolvero",
+      "es": "Entregar 10 Sangre de Wolvero"
+    },
+    {
+      "k": "f485766414",
+      "fr": "Remettre 10 Poil de Blérom",
+      "es": "Entregar 10 Pelo de Blérom"
+    },
+    {
+      "k": "62e165f3fd",
+      "fr": "Remettre 10 Cervelle de Fleuro",
+      "es": "Entregar 10 Sesos de Fleuro"
+    },
+    {
+      "k": "88a87cae4a",
+      "fr": "Remettre 10 Corne de Blérice",
+      "es": "Entregar 10 Cuerno de Blérice"
+    },
+    {
+      "k": "1b07b5131a",
+      "fr": "Remettre 10 Museau de Blérauve",
+      "es": "Entregar 10 Hocico de Blérauve"
+    },
+    {
+      "k": "7ebcf9d012",
+      "fr": "Remettre 10 Museau de Croleur",
+      "es": "Entregar 10 Hocico de Croleur"
+    },
+    {
+      "k": "7db89bfd63",
+      "fr": "Retourner auprès de Francis dans la salle native du Kolosso",
+      "es": "Volver con Francis a la sala de origen del Kolosso"
+    },
+    {
+      "k": "63142e89dc",
+      "fr": "Soigner Francis puis lui confier la civière pour son retour",
+      "es": "Curar a Francis y luego confiarle la camilla para su regreso"
+    },
+    {
+      "k": "3adef8d6dc",
+      "fr": "Parler à Moira",
+      "es": "Hablar con Moira"
+    },
+    {
+      "k": "786978b6dc",
+      "fr": "Chercher Maya devant la ruche : .fouiller en [-63,-75] (Demonis)",
+      "es": "Buscar a Maya delante de la colmena: .fouiller en [-63,-75] (Demonis)"
+    },
+    {
+      "k": "a956e264cd",
+      "fr": "Parler à Maya de la prochaine intervention",
+      "es": "Hablar con Maya sobre la próxima intervención"
+    },
+    {
+      "k": "341bd32e0c",
+      "fr": "Rejoindre le raccord extérieur 1 [-63,-74] (Demonis)",
+      "es": "Llegar a la conexión exterior 1 [-63,-74] (Demonis)"
+    },
+    {
+      "k": "bc291a88eb",
+      "fr": "Régler avec .fouiller le raccord extérieur 1 [-63,-74] (Demonis)",
+      "es": "Ajustar con .fouiller la conexión exterior 1 [-63,-74] (Demonis)"
+    },
+    {
+      "k": "c2adde3474",
+      "fr": "Rejoindre le raccord extérieur 2 [-64,-74] (Demonis)",
+      "es": "Llegar a la conexión exterior 2 [-64,-74] (Demonis)"
+    },
+    {
+      "k": "17ca20d699",
+      "fr": "Régler avec .fouiller le raccord extérieur 2 [-64,-74] (Demonis)",
+      "es": "Ajustar con .fouiller la conexión exterior 2 [-64,-74] (Demonis)"
+    },
+    {
+      "k": "13a6bb5c1e",
+      "fr": "Rejoindre le raccord extérieur 3 [-64,-73] (Demonis)",
+      "es": "Llegar a la conexión exterior 3 [-64,-73] (Demonis)"
+    },
+    {
+      "k": "06a05e28b4",
+      "fr": "Régler avec .fouiller le raccord extérieur 3 [-64,-73] (Demonis)",
+      "es": "Ajustar con .fouiller la conexión exterior 3 [-64,-73] (Demonis)"
+    },
+    {
+      "k": "7675def447",
+      "fr": "Rejoindre le raccord extérieur 4 [-64,-72] (Demonis)",
+      "es": "Llegar a la conexión exterior 4 [-64,-72] (Demonis)"
+    },
+    {
+      "k": "715af39b44",
+      "fr": "Régler avec .fouiller le raccord extérieur 4 [-64,-72] (Demonis)",
+      "es": "Ajustar con .fouiller la conexión exterior 4 [-64,-72] (Demonis)"
+    },
+    {
+      "k": "6fa29cc359",
+      "fr": "Rejoindre le raccord extérieur 5 [-63,-72] (Demonis)",
+      "es": "Llegar a la conexión exterior 5 [-63,-72] (Demonis)"
+    },
+    {
+      "k": "ea8c036318",
+      "fr": "Régler avec .fouiller le raccord extérieur 5 [-63,-72] (Demonis)",
+      "es": "Ajustar con .fouiller la conexión exterior 5 [-63,-72] (Demonis)"
+    },
+    {
+      "k": "690ddd99bf",
+      "fr": "Rejoindre le raccord extérieur 6 [-63,-71] (Demonis)",
+      "es": "Llegar a la conexión exterior 6 [-63,-71] (Demonis)"
+    },
+    {
+      "k": "3271161eb1",
+      "fr": "Régler avec .fouiller le raccord extérieur 6 [-63,-71] (Demonis)",
+      "es": "Ajustar con .fouiller la conexión exterior 6 [-63,-71] (Demonis)"
+    },
+    {
+      "k": "c046bd3a32",
+      "fr": "Rejoindre le raccord extérieur 7 [-64,-71] (Demonis)",
+      "es": "Llegar a la conexión exterior 7 [-64,-71] (Demonis)"
+    },
+    {
+      "k": "d7856625b8",
+      "fr": "Régler avec .fouiller le raccord extérieur 7 [-64,-71] (Demonis)",
+      "es": "Ajustar con .fouiller la conexión exterior 7 [-64,-71] (Demonis)"
+    },
+    {
+      "k": "7fc7486905",
+      "fr": "Rejoindre le contrôleur en [-63,-75] (Demonis)",
+      "es": "Llegar al controlador en [-63,-75] (Demonis)"
+    },
+    {
+      "k": "483d84e80a",
+      "fr": "Inverser les paramètres du contrôleur : .fouiller en [-63,-75] (Demonis)",
+      "es": "Invertir los parámetros del controlador: .fouiller en [-63,-75] (Demonis)"
+    },
+    {
+      "k": "f4359c99d2",
+      "fr": "Constater l’écoulement du miel en [-63,-74] (Demonis)",
+      "es": "Comprobar la salida de la miel en [-63,-74] (Demonis)"
+    },
+    {
+      "k": "95fcd748d6",
+      "fr": "Prévenir Albert que le miel peut être récupéré",
+      "es": "Avisar a Albert de que la miel puede recogerse"
+    },
+    {
+      "k": "be31c0faf2",
+      "fr": "Inspecter les abords élevés avant le sauvetage : .fouiller en [-63,-75] (Demonis)",
+      "es": "Inspeccionar las zonas elevadas antes del rescate: .fouiller en [-63,-75] (Demonis)"
+    },
+    {
+      "k": "26ea6b3b15",
+      "fr": "Sauver Maya : vaincre ensemble les quatre Gloursayas de sa rencontre",
+      "es": "Salvar a Maya: vencer juntos a los cuatro Gloursayas de su encuentro"
+    },
+    {
+      "k": "73688d79a6",
+      "fr": "Parler à Maya après sa libération",
+      "es": "Hablar con Maya tras su liberación"
+    },
+    {
+      "k": "a3274139d3",
+      "fr": "Confier un Poisskaille à Agnès pour adopter un Timansot",
+      "es": "Confiar un Poisskaille a Agnès para adoptar un Timansot"
+    },
+    {
+      "k": "3827796e61",
+      "fr": ".fouiller : Parler aux marins du port",
+      "es": ".fouiller: Hablar con los marineros del puerto"
+    },
+    {
+      "k": "dccf1bfeba",
+      "fr": "Parler à Ginette Capoué",
+      "es": "Hablar con Ginette Capoué"
+    },
+    {
+      "k": "b940796025",
+      "fr": "Remettre UNE pierre pleine contenant un Kaniglou à Éric (toutes ses âmes consommées)",
+      "es": "Entregar UNA piedra llena que contenga un Kaniglou a Éric (todas sus almas consumidas)"
+    },
+    {
+      "k": "b8f8875465",
+      "fr": "Remettre 1 Sérum de Mansot",
+      "es": "Entregar 1 Suero de Mansot"
+    },
+    {
+      "k": "60910c36d0",
+      "fr": "Remettre 1 Guano de Gélikan cristallisé",
+      "es": "Entregar 1 Guano de Gélikan cristalizado"
+    },
+    {
+      "k": "4804dd18a9",
+      "fr": "Remettre 2 Perce-Neige",
+      "es": "Entregar 2 Campanilla de Nieve"
+    },
+    {
+      "k": "d8a2893612",
+      "fr": "Remettre 1 Herbe à chacha",
+      "es": "Entregar 1 Hierba para chacha"
+    },
+    {
+      "k": "75b99f4071",
+      "fr": "Parler à Alit Elfminate",
+      "es": "Hablar con Alit Elfminate"
+    },
+    {
+      "k": "54a4157b91",
+      "fr": "Utiliser le sérum de vérité lors de l’entrevue avec le Vieux Capoué",
+      "es": "Usar el suero de la verdad en la entrevista con el Viejo Capoué"
+    },
+    {
+      "k": "5e52b9148c",
+      "fr": "Rejoindre : Rendez-vous avec Groméo et Ginette.",
+      "es": "Reunirte: Cita con Groméo y Ginette."
+    },
+    {
+      "k": "40dd60ea01",
+      "fr": "Parler à Groméo Montay",
+      "es": "Hablar con Groméo Montay"
+    },
+    {
+      "k": "5fd66d0697",
+      "fr": ".fouiller : Consulter les archives de la bibliothèque",
+      "es": ".fouiller: Consultar los archivos de la biblioteca"
+    },
+    {
+      "k": "d5c1364b4a",
+      "fr": "Parler à Robin Marimoni",
+      "es": "Hablar con Robin Marimoni"
+    },
+    {
+      "k": "70974762cf",
+      "fr": "Parler à Heike Holo",
+      "es": "Hablar con Heike Holo"
+    },
+    {
+      "k": "9e41bb3afb",
+      "fr": ".fouiller : Dérober les clefs à Gemfé Labelle",
+      "es": ".fouiller: Robar las llaves a Guemado Elwapo"
+    },
+    {
+      "k": "79c53b5a5e",
+      "fr": "Libérer Heike avec la clef de Gemfé",
+      "es": "Liberar a Heike con la llave de Guemado"
+    },
+    {
+      "k": "58ced630b5",
+      "fr": "Conduire Heike au bateau et lui parler [9,-2]",
+      "es": "Llevar a Heike al barco y hablar con ella [9,-2]"
+    },
+    {
+      "k": "1e2dcfa9fe",
+      "fr": "Remettre le dossier Santho à Groméo [-82,-43]",
+      "es": "Entregar el expediente Santho a Groméo [-82,-43]"
+    },
+    {
+      "k": "bc1387598f",
+      "fr": "Rejoindre : Traces de Ginette.",
+      "es": "Reunirte: Rastros de Ginette."
+    },
+    {
+      "k": "ef79fe13af",
+      "fr": ".fouiller : Environs du lieu de disparition.",
+      "es": ".fouiller: Alrededores del lugar de la desaparición."
+    },
+    {
+      "k": "d0ba95477a",
+      "fr": "Sauver Ginette : vaincre Kanimodo de sa rencontre",
+      "es": "Salvar a Ginette: vencer a Kanimodo en su encuentro"
+    },
+    {
+      "k": "4123a25751",
+      "fr": "Conclure avec Groméo et Ginette après le sauvetage",
+      "es": "Concluir con Groméo y Ginette tras el rescate"
+    },
+    {
+      "k": "08592dc8ee",
+      "fr": "Remettre 2 Planche à Repasser",
+      "es": "Entregar 2 Tabla de planchar"
+    },
+    {
+      "k": "4c38d9fb1e",
+      "fr": "Remettre 2 Planche de Salut",
+      "es": "Entregar 2 Tabla de Salvación"
+    },
+    {
+      "k": "4f7d95a32a",
+      "fr": "Remettre 2 Planche à Pain",
+      "es": "Entregar 2 Tabla de pan"
+    },
+    {
+      "k": "01d63160fd",
+      "fr": "Remettre 2 Planche à Pâtisserie",
+      "es": "Entregar 2 Tabla de pastelería"
+    },
+    {
+      "k": "b8612017a9",
+      "fr": "Parler à Justin Dwa",
+      "es": "Hablar con Justin Dwa"
+    },
+    {
+      "k": "40eabe8d7a",
+      "fr": "Remettre 1 Brosse à farter",
+      "es": "Entregar 1 Cepillo para encerar"
+    },
+    {
+      "k": "2f8efc6524",
+      "fr": "Remettre 1 Ciseau à bois en obsidienne",
+      "es": "Entregar 1 Cincel de madera de obsidiana"
+    },
+    {
+      "k": "7b874a6864",
+      "fr": "Remettre 1 Rabot double lames",
+      "es": "Entregar 1 Cepillo de doble hoja"
+    },
+    {
+      "k": "ba86469d3d",
+      "fr": "Parler à Dutch",
+      "es": "Hablar con Dutch"
+    },
+    {
+      "k": "90a6bf43dd",
+      "fr": "Vendre les skis rustiques — remettre la paire au destinataire indiqué",
+      "es": "Vender los esquís rústicos: entregar el par al destinatario indicado"
+    },
+    {
+      "k": "2a854b4873",
+      "fr": "Vendre les skis glissants — remettre la paire au destinataire indiqué",
+      "es": "Vender los esquís deslizantes: entregar el par al destinatario indicado"
+    },
+    {
+      "k": "7d1b22c537",
+      "fr": "Vendre les skis sombres — remettre la paire au destinataire indiqué",
+      "es": "Vender los esquís oscuros: entregar el par al destinatario indicado"
+    },
+    {
+      "k": "ae0c83385d",
+      "fr": "Vendre les skis souples — remettre la paire au destinataire indiqué",
+      "es": "Vender los esquís flexibles: entregar el par al destinatario indicado"
+    },
+    {
+      "k": "daddc2b791",
+      "fr": "Ninterroger le premier suspect",
+      "es": "Interrogar al primer sospechoso"
+    },
+    {
+      "k": "bc97bfa886",
+      "fr": "Ninterroger la deuxième suspecte",
+      "es": "Interrogar a la segunda sospechosa"
+    },
+    {
+      "k": "5d7a225a90",
+      "fr": "Démasquer Aventurière démasquée : .fouiller au poste indiqué",
+      "es": "Desenmascarar a Aventurera desenmascarada: .fouiller en el puesto indicado"
+    },
+    {
+      "k": "9e7dbb94a4",
+      "fr": "Ninterroger le troisième suspect",
+      "es": "Interrogar al tercer sospechoso"
+    },
+    {
+      "k": "330ed928f3",
+      "fr": "Démasquer Aventurier pris sur le fait : .fouiller au poste indiqué",
+      "es": "Desenmascarar a Aventurero sorprendido in fraganti: .fouiller en el puesto indicado"
+    },
+    {
+      "k": "8bd5490171",
+      "fr": "Ninterroger la quatrième suspecte",
+      "es": "Interrogar a la cuarta sospechosa"
+    },
+    {
+      "k": "2d92a60c2f",
+      "fr": "Ninterroger le cinquième suspect",
+      "es": "Interrogar al quinto sospechoso"
+    },
+    {
+      "k": "3f44e404e4",
+      "fr": "Démasquer Aventurier repéré : .fouiller au poste indiqué",
+      "es": "Desenmascarar a Aventurero avistado: .fouiller en el puesto indicado"
+    },
+    {
+      "k": "1420f94723",
+      "fr": "Rapporter les trois duels à Lili Crindacier",
+      "es": "Entregar los tres duelos a Lili Crindacier"
+    },
+    {
+      "k": "3e751dca2e",
+      "fr": ".fouiller : trouver le passage dans la Forêt pétrifiée [-74,-67]",
+      "es": ".fouiller: encontrar el paso en el bosque petrificado [-74,-67]"
+    },
+    {
+      "k": "8f35c5852c",
+      "fr": ".fouiller puis vaincre Kordis de cette rencontre [-74,-67]",
+      "es": ".fouiller y luego vencer a Kordis en este encuentro [-74,-67]"
+    },
+    {
+      "k": "14a837e0a8",
+      "fr": "Parler à Éric pour la potion",
+      "es": "Hablar con Éric sobre la poción"
+    },
+    {
+      "k": "07594f3b8a",
+      "fr": "Parler à Mage Ax à son emplacement Retro [-5,-12]",
+      "es": "Hablar con Mago de Zo en su posición Retro [-5,-12]"
+    },
+    {
+      "k": "5bc3e23f45",
+      "fr": "Rejoindre le site de brise adapté Demonis [-22,-27]",
+      "es": "Llegar al lugar de brisa adaptado Demonis [-22,-27]"
+    },
+    {
+      "k": "02282da951",
+      "fr": ".fouiller en [-22,-27] avec Corde d’escalade et Fiole à élément ; seule la fiole sera consommée",
+      "es": ".fouiller en [-22,-27] con Cuerda de escalada y Frasco de elemento; solo se consumirá el frasco"
+    },
+    {
+      "k": "40d95d14b7",
+      "fr": "Remettre 1 Potion de brise quadramentale à Oynop",
+      "es": "Entregar 1 Poción de brisa cuadrimental a Oynop"
+    },
+    {
+      "k": "6044f0f7da",
+      "fr": "Remettre 5 Pierre d'Atomystique à Oynop",
+      "es": "Entregar 5 Piedra de Atomística a Oynop"
+    },
+    {
+      "k": "d58b0c49bc",
+      "fr": "Remettre 1 Téphra d'Atomystique à Oynop",
+      "es": "Entregar 1 Tefra de Atomística a Oynop"
+    },
+    {
+      "k": "1e18a70871",
+      "fr": "Remettre 5 Cœur de Crapeur à Oynop",
+      "es": "Entregar 5 Corazón de Crapeur a Oynop"
+    },
+    {
+      "k": "29eebbbc48",
+      "fr": "Remettre 1 Œuf de Crapeur à Oynop",
+      "es": "Entregar 1 Huevo de Crapeur a Oynop"
+    },
+    {
+      "k": "03a9ec85e9",
+      "fr": "Remettre 5 Résidu de Solfataré à Oynop",
+      "es": "Entregar 5 Residuo de Solfatara a Oynop"
+    },
+    {
+      "k": "9851556dcc",
+      "fr": "Remettre 1 Ulna de Solfataré à Oynop",
+      "es": "Entregar 1 Ulna de Solfatara a Oynop"
+    },
+    {
+      "k": "9d35570b96",
+      "fr": "Confirmer : remettre l’Amulette Ementaire déséquipée (jets et forgemagie perdus)",
+      "es": "Confirmar: entregar el Amuleto Ementario desequipado (tiradas y forjamagia perdidas)"
+    },
+    {
+      "k": "b7b136305a",
+      "fr": "Visiter les remparts [-62,-73]",
+      "es": "Visitar las murallas [-62,-73]"
+    },
+    {
+      "k": "72b99d244b",
+      "fr": "Chercher le carnet : .fouiller aux remparts [-62,-73]",
+      "es": "Buscar el cuaderno: .fouiller en las murallas [-62,-73]"
+    },
+    {
+      "k": "41faadb68d",
+      "fr": "Lire l’Extrait du Carnet du Professeur Imagarihs depuis ton inventaire",
+      "es": "Leer el Extracto del Cuaderno del Profesor Imagarihs desde tu inventario"
+    },
+    {
+      "k": "7f23000e06",
+      "fr": "Rejoindre Imagarihs aux abords [-60,-75] (Demonis)",
+      "es": "Llegar a Imagarihs en los alrededores [-60,-75] (Demonis)"
+    },
+    {
+      "k": "716a042510",
+      "fr": "Parler à Professeur Imagarihs",
+      "es": "Hablar con Profesor Imagarihs"
+    },
+    {
+      "k": "ce49e727e8",
+      "fr": "Vaincre 1 Biofiente : .fouiller sur le lieu de la rencontre",
+      "es": "Vencer a 1 Biofiente: .fouiller en el lugar del encuentro"
+    },
+    {
+      "k": "f389283f71",
+      "fr": "Remettre 5 Résidu d'alchillusion",
+      "es": "Entregar 5 Residuo de alquilusión"
+    },
+    {
+      "k": "bf69d7dff2",
+      "fr": "Récupérer les feuilles de paie : .fouiller aux bacs des remparts [-62,-73] (Demonis)",
+      "es": "Recoger las nóminas: .fouiller en los cajones de las murallas [-62,-73] (Demonis)"
+    },
+    {
+      "k": "bccb68f0ed",
+      "fr": "Remettre 1 Feuilles de paie",
+      "es": "Entregar 1 Nóminas"
+    },
+    {
+      "k": "ee1600f9d7",
+      "fr": "Parler à Bisale Vinlenta",
+      "es": "Hablar con Bisale Vinlenta"
+    },
+    {
+      "k": "1b85fd951b",
+      "fr": "Remettre 1 Pétales Ofsynfonia",
+      "es": "Entregar 1 Pétalos Ofsynfonia"
+    },
+    {
+      "k": "867576def4",
+      "fr": "Remettre 1 Antidote pour le Professeur Imagarihs",
+      "es": "Entregar 1 Antídoto para el Profesor Imagarihs"
+    },
+    {
+      "k": "c40fc6ec05",
+      "fr": "Parler à Darwin Chester",
+      "es": "Hablar con Darwin Chester"
+    },
+    {
+      "k": "932d403ce8",
+      "fr": "Prendre Idrissa en charge au départ [-54,-76]",
+      "es": "Recoger a Idrissa en la salida [-54,-76]"
+    },
+    {
+      "k": "d6d9c79bf6",
+      "fr": "Confirmer l’arrivée d’Idrissa au lieu de diversion [-52,-81]",
+      "es": "Confirmar la llegada de Idrissa al lugar de desvío [-52,-81]"
+    },
+    {
+      "k": "82218c3c51",
+      "fr": "Fouiller le lieu de l'embuscade : .fouiller (lieu Demonis indiqué par Idrissa)",
+      "es": "Registrar el lugar de la emboscada: .fouiller (lugar Demonis indicado por Idrissa)"
+    },
+    {
+      "k": "3ee1353f12",
+      "fr": "Vaincre 3 Ravisseur Kanimate : .fouiller sur le lieu de la rencontre",
+      "es": "Vencer a 3 Raptor Kanimate: .fouiller en el lugar del encuentro"
+    },
+    {
+      "k": "38d463c9b6",
+      "fr": "Parler à Idrissa Boteur",
+      "es": "Hablar con Idrissa Boteur"
+    },
+    {
+      "k": "8bdbb6d523",
+      "fr": "Récupérer la caisse d'explosifs : .fouiller (lieu Demonis indiqué par Idrissa)",
+      "es": "Recoger la caja de explosivos: .fouiller (lugar Demonis indicado por Idrissa)"
+    },
+    {
+      "k": "5a98dcaa9c",
+      "fr": "Récupérer la caisse d'outils : .fouiller (lieu Demonis indiqué par Idrissa)",
+      "es": "Recoger la caja de herramientas: .fouiller (lugar Demonis indicado por Idrissa)"
+    },
+    {
+      "k": "687becbc88",
+      "fr": "Remettre 1 Caisse d'explosifs",
+      "es": "Entregar 1 Caja de explosivos"
+    },
+    {
+      "k": "2c295a807c",
+      "fr": "Remettre 1 Caisse d'outils",
+      "es": "Entregar 1 Caja de herramientas"
+    },
+    {
+      "k": "bb5f513652",
+      "fr": "Confirmer l’arrivée d’Idrissa au ravitaillement [-52,-83]",
+      "es": "Confirmar la llegada de Idrissa al abastecimiento [-52,-83]"
+    },
+    {
+      "k": "e0857bd16c",
+      "fr": "Faire diversion pour couvrir les agissements d'Idrissa Boteur : .fouiller (lieu Demonis indiqué par Idrissa)",
+      "es": "Distraer para encubrir las acciones de Idrissa Boteur: .fouiller (lugar Demonis indicado por Idrissa)"
+    },
+    {
+      "k": "6814eb01fe",
+      "fr": "Parler à Karla Shnikoff",
+      "es": "Hablar con Karla Shnikoff"
+    },
+    {
+      "k": "6cf23e04b7",
+      "fr": "Parler à Ness Gessé",
+      "es": "Hablar con Ness Gessé"
+    },
+    {
+      "k": "55d3a014ca",
+      "fr": "Parler à Pilote de la compagnie Asfog et Fils",
+      "es": "Hablar con Piloto de la compañía Asfog e Hijos"
+    },
+    {
+      "k": "b9be3ca95b",
+      "fr": "Chercher Diana : .fouiller dans la salle finale native de Klime",
+      "es": "Buscar a Diana: .fouiller en la sala final original de Klime"
+    },
+    {
+      "k": "b6e9cc30bc",
+      "fr": "Parler à Walter Aygo",
+      "es": "Hablar con Walter Aygo"
+    },
+    {
+      "k": "8d97682885",
+      "fr": "Parler à Germain Danlsak",
+      "es": "Hablar con Germain Danlsak"
+    },
+    {
+      "k": "e5a86fa2a0",
+      "fr": "Visiter les abords du Marquis [-80,-44], cave adaptée Demonis",
+      "es": "Visitar los alrededores del Marquís [-80,-44], sótano adaptado Demonis"
+    },
+    {
+      "k": "f43dc5edd9",
+      "fr": "Fouiller les abords du Marquis [-80,-44]",
+      "es": "Registrar los alrededores del Marquís [-80,-44]"
+    },
+    {
+      "k": "16bada781d",
+      "fr": "Parler à Serviteur du Marquis",
+      "es": "Hablar con Sirviente del Marquís"
+    },
+    {
+      "k": "04a8483d0b",
+      "fr": "Prendre la chachatte empaillée : .fouiller aux abords du Marquis [-80,-44]",
+      "es": "Coger la chachatte disecada: .fouiller en los alrededores del Marquís [-80,-44]"
+    },
+    {
+      "k": "def1d735aa",
+      "fr": "Remettre 1 Chachatte Rousse empaillée",
+      "es": "Entregar 1 Chachatte Rojiza disecada"
+    },
+    {
+      "k": "bad724e110",
+      "fr": "Parler à Merrin Lencastré",
+      "es": "Hablar con Merrin Lencastré"
+    },
+    {
+      "k": "63e580afba",
+      "fr": "Utiliser la bougie : .fouiller au rituel [-68,-83] (Demonis)",
+      "es": "Usar la vela: .fouiller en el ritual [-68,-83] (Demonis)"
+    },
+    {
+      "k": "3290f77f03",
+      "fr": "Montrer 1 Caisse de la Statuette de Pashushu",
+      "es": "Mostrar 1 Caja de la Estatuilla de Pashushu"
+    },
+    {
+      "k": "1fdc1fa602",
+      "fr": "Parler à Judas Sticau",
+      "es": "Hablar con Judas Sticau"
+    },
+    {
+      "k": "6aa0acbced",
+      "fr": "Remettre 1 Caisse de la Statuette de Pashushu",
+      "es": "Entregar 1 Caja de la Estatuilla de Pashushu"
+    },
+    {
+      "k": "db4ef7c216",
+      "fr": "Aider à l’exorcisme : .fouiller au rituel [-68,-83]",
+      "es": "Ayudar en el exorcismo: .fouiller en el ritual [-68,-83]"
+    },
+    {
+      "k": "0dda0b6fe1",
+      "fr": "Parler à Fantôme de Merrin",
+      "es": "Hablar con Fantasma de Merrin"
+    },
+    {
+      "k": "ee099733c1",
+      "fr": "Demander l’aide de Kasper Erra [-62,-10]",
+      "es": "Pedir la ayuda de Kasper Erra [-62,-10]"
+    },
+    {
+      "k": "8a74847a79",
+      "fr": "Retourner au rituel [-68,-83]",
+      "es": "Volver al ritual [-68,-83]"
+    },
+    {
+      "k": "0df68b30bd",
+      "fr": "Vaincre 1 Frimaraudeur : .fouiller sur le lieu de la rencontre",
+      "es": "Vencer a 1 Frimaraudeur: .fouiller en el lugar del encuentro"
+    },
+    {
+      "k": "7542c5c086",
+      "fr": "Parler à Kasper Erra",
+      "es": "Hablar con Kasper Erra"
+    },
+    {
+      "k": "2f275caf72",
+      "fr": "Parler à Mina Spirite",
+      "es": "Hablar con Mina Spirite"
+    },
+    {
+      "k": "c806e97ee3",
+      "fr": "Chercher des traces du passage de Jean Neige dans le Laboratoire de Nileza : .fouiller (site natif Demonis)",
+      "es": "Buscar rastros del paso de Jean Neige en el Laboratorio de Nileza: .fouiller (sitio original Demonis)"
+    },
+    {
+      "k": "90d744aa26",
+      "fr": "Vaincre Nileza dans sa salle finale native après la recherche",
+      "es": "Vencer a Nileza en su sala final original tras la búsqueda"
+    },
+    {
+      "k": "c695f2eff6",
+      "fr": "Parler à Nileza",
+      "es": "Hablar con Nileza"
+    },
+    {
+      "k": "b20ecadcc3",
+      "fr": "Parler à Hiroze",
+      "es": "Hablar con Hiroze"
+    },
+    {
+      "k": "f56d3e59fc",
+      "fr": "Entrepôt de pièces détachées (site natif Demonis)",
+      "es": "Almacén de piezas de recambio (sitio original Demonis)"
+    },
+    {
+      "k": "599abc7c17",
+      "fr": "Fouiller l'entrepôt des pièces détachées : .fouiller (site natif Demonis)",
+      "es": "Registrar el almacén de piezas de recambio: .fouiller (sitio original Demonis)"
+    },
+    {
+      "k": "d513670520",
+      "fr": "Parler à Domie Natrix",
+      "es": "Hablar con Domie Natrix"
+    },
+    {
+      "k": "49b193359e",
+      "fr": "Parler à Hazieff Taroun",
+      "es": "Hablar con Hazieff Taroun"
+    },
+    {
+      "k": "5cb5198880",
+      "fr": "Remettre 1 Invitation d'Hazieff Taroun",
+      "es": "Entregar 1 Invitación de Hazieff Taroun"
+    },
+    {
+      "k": "5be2498479",
+      "fr": "Interroger les invités : .fouiller (site natif Demonis)",
+      "es": "Interrogar a los invitados: .fouiller (sitio original Demonis)"
+    },
+    {
+      "k": "8cce742205",
+      "fr": "Parler à Noo",
+      "es": "Hablar con Noo"
+    },
+    {
+      "k": "c5f5aa291f",
+      "fr": "Chercher Jean Neige dans le bastion des froides légions. (site natif Demonis)",
+      "es": "Buscar a Jean Neige en el bastión de las legiones heladas. (sitio original Demonis)"
+    },
+    {
+      "k": "a1ed0f4504",
+      "fr": "Vaincre 1 Stalak errant : .fouiller sur le lieu de la rencontre",
+      "es": "Vencer a 1 Stalak errante: .fouiller en el lugar del encuentro"
+    },
+    {
+      "k": "6733a477f8",
+      "fr": "Parler à Esprit de Jean Neige",
+      "es": "Hablar con Espíritu de Jean Neige"
+    },
+    {
+      "k": "282d55d01e",
+      "fr": "Phénix du Château de Harebourg (site natif Demonis)",
+      "es": "Fénix del Castillo de Harebourg (sitio original Demonis)"
+    },
+    {
+      "k": "510fb04b26",
+      "fr": "Parler à Jean Neige",
+      "es": "Hablar con Jean Neige"
+    },
+    {
+      "k": "6f8077046e",
+      "fr": "Remettre 1 Biscuits de Mina Spirite",
+      "es": "Entregar 1 Galletas de Mina Spirite"
+    },
+    {
+      "k": "36c2d7c463",
+      "fr": "Chercher Idrissa Boteur entre les crocs de verre et la forêt pétrifiée : .fouiller (site natif Demonis)",
+      "es": "Buscar a Idrissa Boteur entre los colmillos de cristal y el bosque petrificado: .fouiller (sitio original Demonis)"
+    },
+    {
+      "k": "3848dc0a0d",
+      "fr": "Fouiller la Tour de la Clepsydre à la recherche d'Emma Sculai : .fouiller (site natif Demonis)",
+      "es": "Registrar la Torre de la Clepsidra en busca de Emma Sculai: .fouiller (sitio original Demonis)"
+    },
+    {
+      "k": "6014f516a4",
+      "fr": "Continuer les fouilles dans la Tour de la Clepsydre : .fouiller (site natif Demonis)",
+      "es": "Seguir registrando la Torre de la Clepsidra: .fouiller (sitio original Demonis)"
+    },
+    {
+      "k": "c5810e93e5",
+      "fr": "Vaincre 1 Emma Sculai : .fouiller sur le lieu de la rencontre",
+      "es": "Vencer a 1 Emma Sculai: .fouiller en el lugar del encuentro"
+    },
+    {
+      "k": "a1703c3cc7",
+      "fr": "Parler à Emma Sculai",
+      "es": "Hablar con Emma Sculai"
+    },
+    {
+      "k": "07ba0e52f4",
+      "fr": "Faire consigner : Rappel à la vie",
+      "es": "Registrar: Vuelta a la vida"
+    },
+    {
+      "k": "bc2e9ca56e",
+      "fr": "Faire consigner : Moteur à explosion",
+      "es": "Registrar: Motor de explosión"
+    },
+    {
+      "k": "746b17f8cc",
+      "fr": "Faire consigner : La fifille à son papa",
+      "es": "Registrar: La niña de su papá"
+    },
+    {
+      "k": "e4757059fa",
+      "fr": "Faire consigner : Mutinerie chez les Armutins",
+      "es": "Registrar: Motín entre los Armutines"
+    },
+    {
+      "k": "41f4fda696",
+      "fr": "Faire consigner : Au-delà du mur",
+      "es": "Registrar: Más allá del muro"
+    },
+    {
+      "k": "43dbefd488",
+      "fr": "Faire consigner : Crise d'ex-Emma",
+      "es": "Registrar: Crisis de la ex-Emma"
+    },
+    {
+      "k": "6369d90c80",
+      "fr": "Vaincre10 Ectorche : .fouiller deux fois à [-69,-82] (Demonis)",
+      "es": "Vencer a 10 Ectorche: .fouiller dos veces en [-69,-82] (Demonis)"
+    },
+    {
+      "k": "fa1846decb",
+      "fr": "Vaincre10 Esprigné : .fouiller deux fois à [-69,-82] (Demonis)",
+      "es": "Vencer a 10 Esprigné: .fouiller dos veces en [-69,-82] (Demonis)"
+    },
+    {
+      "k": "b79a784b10",
+      "fr": "Vaincre10 Feutôme : .fouiller deux fois à [-69,-82] (Demonis)",
+      "es": "Vencer a 10 Feutôme: .fouiller dos veces en [-69,-82] (Demonis)"
+    },
+    {
+      "k": "9d770554bf",
+      "fr": "Vaincre10 Crâme : .fouiller deux fois à [-69,-82] (Demonis)",
+      "es": "Vencer a 10 Crâme: .fouiller dos veces en [-69,-82] (Demonis)"
+    },
+    {
+      "k": "c8b7dd7ae8",
+      "fr": "Vaincre un premier groupe d'armutins dans la caserne : .fouiller à [-69,-82] (patrouille Demonis)",
+      "es": "Vencer a un primer grupo de armutines en el cuartel: .fouiller en [-69,-82] (patrulla Demonis)"
+    },
+    {
+      "k": "3245098b23",
+      "fr": "Vaincre un deuxième groupe d'armutins dans la caserne : .fouiller à [-69,-82] (patrouille Demonis)",
+      "es": "Vencer a un segundo grupo de armutines en el cuartel: .fouiller en [-69,-82] (patrulla Demonis)"
+    },
+    {
+      "k": "43962d7b55",
+      "fr": "Vaincre un troisième groupe d'armutins dans la caserne : .fouiller à [-69,-82] (patrouille Demonis)",
+      "es": "Vencer a un tercer grupo de armutines en el cuartel: .fouiller en [-69,-82] (patrulla Demonis)"
+    },
+    {
+      "k": "5f3caac7bf",
+      "fr": "Faire le rapport au Pêcheur du Jour sans fin [-67,-75] (poste Demonis)",
+      "es": "Informar al Pescador del Día sin fin [-67,-75] (puesto Demonis)"
+    },
+    {
+      "k": "1ee97e3de1",
+      "fr": "Nettoyer le site côtier adapté [-52,-70] avec .fouiller",
+      "es": "Limpiar el sitio costero adaptado [-52,-70] con .fouiller"
+    },
+    {
+      "k": "68489356ca",
+      "fr": "Nettoyer le site côtier adapté [-52,-71] avec .fouiller",
+      "es": "Limpiar el sitio costero adaptado [-52,-71] con .fouiller"
+    },
+    {
+      "k": "00a9098eb5",
+      "fr": "Nettoyer le site côtier adapté [-57,-75] avec .fouiller",
+      "es": "Limpiar el sitio costero adaptado [-57,-75] con .fouiller"
+    },
+    {
+      "k": "033fc55515",
+      "fr": "Parler à Capitaine Pol Ouatnos",
+      "es": "Hablar con Capitán Pol Ouatnos"
+    },
+    {
+      "k": "2ef5616863",
+      "fr": "Parler à Ninae Charpe",
+      "es": "Hablar con Ninae Charpe"
+    },
+    {
+      "k": "3f95dbf2dd",
+      "fr": "Récolter Plante Ureuse : .fouiller dans la salle finale de Nileza [-61,-74]",
+      "es": "Recoger Planta Ureuse: .fouiller en la sala final de Nileza [-61,-74]"
+    },
+    {
+      "k": "1bbfaf9ed9",
+      "fr": "Récolter Herbe Usse : .fouiller dans la salle finale de Nileza [-61,-74]",
+      "es": "Recoger Hierba Usse: .fouiller en la sala final de Nileza [-61,-74]"
+    },
+    {
+      "k": "a112df4478",
+      "fr": "Remettre la Plante Ureuse à Albert Paisse pour le soin",
+      "es": "Entregar la Planta Ureuse a Albert Paisse para el tratamiento"
+    },
+    {
+      "k": "90ae566f0e",
+      "fr": "Donner l’Herbe Usse et recevoir l’inoculateur",
+      "es": "Dar la Hierba Usse y recibir el inoculador"
+    },
+    {
+      "k": "36a69e7124",
+      "fr": "Livrer l’inoculateur à Disney au poste côtier [-52,-71]",
+      "es": "Entregar el inoculador a Disney en el puesto costero [-52,-71]"
+    },
+    {
+      "k": "20afec8c36",
+      "fr": "Remettre5 Kroboplasme de Virustine à Ninae",
+      "es": "Entregar 5 Kroboplasma de Virustine a Ninae"
+    },
+    {
+      "k": "1c49092fde",
+      "fr": "Remettre5 Kroboplasme de Bacterrib à Ninae",
+      "es": "Entregar 5 Kroboplasma de Bacterrib a Ninae"
+    },
+    {
+      "k": "d9aecc91b2",
+      "fr": "Remettre5 Kroboplasme de Tabacille à Ninae",
+      "es": "Entregar 5 Kroboplasma de Tabacille a Ninae"
+    },
+    {
+      "k": "7764f93a0b",
+      "fr": "Remettre5 Kroboplasme de Verminocule à Ninae",
+      "es": "Entregar 5 Kroboplasma de Verminocule a Ninae"
+    },
+    {
+      "k": "89af7e5c38",
+      "fr": "Vaporiser la solution sur le spécimen isolé : .fouiller au poste [-52,-71] (Demonis)",
+      "es": "Vaporizar la solución sobre el espécimen aislado: .fouiller en el puesto [-52,-71] (Demonis)"
+    },
+    {
+      "k": "c14ee267b1",
+      "fr": "Faire soigner ta krobification par Ninae",
+      "es": "Hacer que Ninae cure tu krobificación"
+    },
+    {
+      "k": "3ba6406267",
+      "fr": "Rendre le ponctionneur et faire le bilan",
+      "es": "Devolver el punzón y hacer el balance"
+    },
+    {
+      "k": "e2adeb8341",
+      "fr": "Récupérer un déchet toxique : .fouiller au site côtier [-52,-70] (Demonis)",
+      "es": "Recoger un residuo tóxico: .fouiller en el sitio costero [-52,-70] (Demonis)"
+    },
+    {
+      "k": "7eb34aac91",
+      "fr": "Récupérer un déchet toxique : .fouiller au site côtier [-52,-71] (Demonis)",
+      "es": "Recoger un residuo tóxico: .fouiller en el sitio costero [-52,-71] (Demonis)"
+    },
+    {
+      "k": "9e64fac2fc",
+      "fr": "Récupérer un déchet toxique : .fouiller au site côtier [-52,-72] (Demonis)",
+      "es": "Recoger un residuo tóxico: .fouiller en el sitio costero [-52,-72] (Demonis)"
+    },
+    {
+      "k": "62efb58194",
+      "fr": "Rapporter les trois déchets à Jangakuq",
+      "es": "Entregar los tres residuos a Jangakuq"
+    },
+    {
+      "k": "ff432cd0bd",
+      "fr": "Assembler les Couteaux sacrés et recevoir les quatre offrandes chez Otto (atelier Demonis, huit ingrédients)",
+      "es": "Montar los Cuchillos sagrados y recibir las cuatro ofrendas en casa de Otto (taller Demonis, ocho ingredientes)"
+    },
+    {
+      "k": "3986313628",
+      "fr": "Invoquer l'esprit Mansot : .fouiller avec l’offrande et les Couteaux sacrés dans le sac",
+      "es": "Invocar el espíritu Mansot: .fouiller con la ofrenda y los Cuchillos sagrados en el saco"
+    },
+    {
+      "k": "8fd7ed4230",
+      "fr": "Recevoir la bénédiction ou poursuivre le rituel",
+      "es": "Recibir la bendición o continuar el ritual"
+    },
+    {
+      "k": "7314717af3",
+      "fr": "Invoquer l'esprit Givrefoux : .fouiller avec l’offrande et les Couteaux sacrés dans le sac",
+      "es": "Invocar el espíritu Givrefoux: .fouiller con la ofrenda y los Cuchillos sagrados en el saco"
+    },
+    {
+      "k": "dc04f3474d",
+      "fr": "Invoquer l'esprit Sylvain : .fouiller avec l’offrande et les Couteaux sacrés dans le sac",
+      "es": "Invocar el espíritu Silvano: .fouiller con la ofrenda y los Cuchillos sagrados en el saco"
+    },
+    {
+      "k": "acd91f4067",
+      "fr": "Invoquer l'esprit Glourson : .fouiller avec l’offrande et les Couteaux sacrés dans le sac",
+      "es": "Invocar el espíritu Glourson: .fouiller con la ofrenda y los Cuchillos sagrados en el saco"
+    },
+    {
+      "k": "7003140762",
+      "fr": "Remettre Couteaux sacrés à Jangakuq",
+      "es": "Entregar los Cuchillos sagrados a Jangakuq"
+    },
+    {
+      "k": "2c2027d182",
+      "fr": "Vaincre le Protozorreur de l’expédition : .fouiller au poste [-52,-72] (combat Demonis)",
+      "es": "Vencer al Protozorreur de la expedición: .fouiller en el puesto [-52,-72] (combate Demonis)"
+    },
+    {
+      "k": "c9c22dbbc1",
+      "fr": "Rejoindre l’Esprit de Kidibom au poste côtier [-52,-71] (sortie adaptée)",
+      "es": "Llegar al Espíritu de Kidibom en el puesto costero [-52,-71] (salida adaptada)"
+    },
+    {
+      "k": "d77983c450",
+      "fr": "Remettre Boursouflure de Protozorreur à Jangakuq",
+      "es": "Entregar Hinchazón de Protozorreur a Jangakuq"
+    },
+    {
+      "k": "296507d22a",
+      "fr": "Tenter le passage de Ferfroid : .fouiller au poste [-70,-74] (Demonis)",
+      "es": "Intentar el paso de Ferfroid: .fouiller en el puesto [-70,-74] (Demonis)"
+    },
+    {
+      "k": "99f721b6b2",
+      "fr": "Interroger Deor sur l’accès à l’avant-poste",
+      "es": "Interrogar a Deor sobre el acceso al puesto avanzado"
+    },
+    {
+      "k": "7001f11941",
+      "fr": "Rencontrer Brise-glace et les Nimbos au poste [-71,-74]",
+      "es": "Encontrarse con Rompehielos y los Nimbos en el puesto [-71,-74]"
+    },
+    {
+      "k": "8dc326ca55",
+      "fr": "Gagner l’épreuve des deux Nimbos : .fouiller à [-71,-74] (Demonis)",
+      "es": "Ganar la prueba de los dos Nimbos: .fouiller en [-71,-74] (Demonis)"
+    },
+    {
+      "k": "be64b9e004",
+      "fr": "Rejoindre le comptoir du Bateau ivre [-70,-75] (adaptation Demonis)",
+      "es": "Llegar a la barra del Barco ebrio [-70,-75] (adaptación Demonis)"
+    },
+    {
+      "k": "5589660bef",
+      "fr": "Discuter des tournées avec Lambik",
+      "es": "Hablar de las rondas con Lambik"
+    },
+    {
+      "k": "9c96a2a8cc",
+      "fr": "Payer les deux tournées à Lambik (2000kamas) puis présenter la Chope de l’amitié",
+      "es": "Pagar las dos rondas a Lambik (2000 kamas) y luego presentar la Jarra de la amistad"
+    },
+    {
+      "k": "d14465ac86",
+      "fr": "Confirmer l’amitié des Nimbos auprès de Deor",
+      "es": "Confirmar la amistad de los Nimbos con Deor"
+    },
+    {
+      "k": "d4d4e6a6eb",
+      "fr": "Patrouiller dans les mines des Nimbos : .fouiller à [-72,-76] (poste Demonis)",
+      "es": "Patrullar las minas de los Nimbos: .fouiller en [-72,-76] (puesto Demonis)"
+    },
+    {
+      "k": "5f0cbf4323",
+      "fr": "Patrouiller près de la vieille forge : .fouiller à [-72,-77] (poste Demonis)",
+      "es": "Patrullar cerca de la vieja forja: .fouiller en [-72,-77] (puesto Demonis)"
+    },
+    {
+      "k": "b415a25811",
+      "fr": "Patrouiller près de la piste d'envol : .fouiller à [-71,-77] (poste Demonis)",
+      "es": "Patrullar cerca de la pista de despegue: .fouiller en [-71,-77] (puesto Demonis)"
+    },
+    {
+      "k": "ea82854d6e",
+      "fr": "Patrouiller près de l'enclos gelé : .fouiller à [-71,-76] (poste Demonis)",
+      "es": "Patrullar cerca del corral helado: .fouiller en [-71,-76] (puesto Demonis)"
+    },
+    {
+      "k": "0ef18d3e48",
+      "fr": "Patrouiller près de la salle du marteau : .fouiller à [-70,-77] (poste Demonis)",
+      "es": "Patrullar cerca de la sala del martillo: .fouiller en [-70,-77] (puesto Demonis)"
+    },
+    {
+      "k": "f807e334b4",
+      "fr": "Patrouiller près de la porte de Ferfroid : .fouiller à [-70,-74] (poste Demonis)",
+      "es": "Patrullar cerca de la puerta de Ferfroid: .fouiller en [-70,-74] (puesto Demonis)"
+    },
+    {
+      "k": "7c3ff30c9a",
+      "fr": "Patrouiller près du Bateau ivre : .fouiller à [-70,-75] (poste Demonis)",
+      "es": "Patrullar cerca del Barco ebrio: .fouiller en [-70,-75] (puesto Demonis)"
+    },
+    {
+      "k": "33710fbe89",
+      "fr": "Rapporter les sept victoires à Lamoria [-72,-76]",
+      "es": "Entregar las siete victorias a Lamoria [-72,-76]"
+    },
+    {
+      "k": "b0520b91a1",
+      "fr": "Parler au Nimbos nigaud pour retrouver les skis",
+      "es": "Hablar con el Nimbo bobo para recuperar los esquís"
+    },
+    {
+      "k": "54e3c206d4",
+      "fr": "Rendre Caisse de skis souples à Planche-Neige [-70,-75]",
+      "es": "Devolver Caja de esquís flexibles a Tabla-Nieve [-70,-75]"
+    },
+    {
+      "k": "16c4b124c4",
+      "fr": "Parler au Nimbos enrubé pour retrouver les skis",
+      "es": "Hablar con el Nimbo resfriado para recuperar los esquís"
+    },
+    {
+      "k": "141eb67769",
+      "fr": "Vaincre les Nimbos enrubé et ronchon : .fouiller au site indiqué",
+      "es": "Vencer al Nimbo resfriado y gruñón: .fouiller en el sitio indicado"
+    },
+    {
+      "k": "086ed36b93",
+      "fr": "Rendre Caisse de skis sombres à Planche-Neige [-70,-75]",
+      "es": "Devolver Caja de esquís oscuros a Tabla-Nieve [-70,-75]"
+    },
+    {
+      "k": "9dcf8349dc",
+      "fr": "Parler au Nimbos guilleret pour retrouver les skis",
+      "es": "Hablar con el Nimbo alegre para recuperar los esquís"
+    },
+    {
+      "k": "07be110068",
+      "fr": "Vaincre les Nimbos guilleret, réservé et somnolent : .fouiller au site indiqué",
+      "es": "Vencer a los Nimbos alegre, reservado y somnoliento: .fouiller en el sitio indicado"
+    },
+    {
+      "k": "12db2d5ee7",
+      "fr": "Rendre Caisse de skis rustiques à Planche-Neige [-70,-75]",
+      "es": "Devolver Caja de esquís rústicos a Tabla-Nieve [-70,-75]"
+    },
+    {
+      "k": "265ab73bc0",
+      "fr": "Parler au Nimbos ninstruit pour retrouver les skis",
+      "es": "Hablar con el Nimbo ninstruido para recuperar los esquís"
+    },
+    {
+      "k": "3ae8e1b99e",
+      "fr": "Vaincre le Nimbos ninstruit : .fouiller au site indiqué",
+      "es": "Vencer al Nimbo ninstruido: .fouiller en el sitio indicado"
+    },
+    {
+      "k": "abf48c4cd7",
+      "fr": "Rendre Caisse de skis glissants à Planche-Neige [-70,-75]",
+      "es": "Devolver Caja de esquís deslizantes a Tabla-Nieve [-70,-75]"
+    },
+    {
+      "k": "ccdf4d940c",
+      "fr": "Remettre 10 Miel de Boulglours à Lambik",
+      "es": "Entregar 10 Miel de Boulglours a Lambik"
+    },
+    {
+      "k": "3dd4b5711b",
+      "fr": "Remettre 4 Poudre de Korriandre à Lambik",
+      "es": "Entregar 4 Polvo de Korriandre a Lambik"
+    },
+    {
+      "k": "b170f58bd4",
+      "fr": "Présenter sans consommer 10 Orange amère à Lambik",
+      "es": "Presentar sin consumir 10 Naranja amarga a Lambik"
+    },
+    {
+      "k": "e09e6d011d",
+      "fr": "Présenter sans consommer 4 Sucre glace à Lambik",
+      "es": "Presentar sin consumir 4 Azúcar glas a Lambik"
+    },
+    {
+      "k": "817d1e8628",
+      "fr": "Présenter sans consommer 1 Eau-de-vie vernale à Lambik",
+      "es": "Presentar sin consumir 1 Aguardiente vernal a Lambik"
+    },
+    {
+      "k": "12571e14a4",
+      "fr": "Distiller la liqueur :10oranges+4sucres+1eau-de-vie (sans métier)",
+      "es": "Destilar el licor: 10 naranjas + 4 azúcares + 1 aguardiente (sin oficio)"
+    },
+    {
+      "k": "0ce94dc4e9",
+      "fr": "Remettre 1 Liqueur d'orange amère à Lambik",
+      "es": "Entregar 1 Licor de naranja amarga a Lambik"
+    },
+    {
+      "k": "538dd1657d",
+      "fr": "Prendre Dundivad en charge pour le conduire chez Xa [-66,-68]",
+      "es": "Recoger a Dundivad para llevarlo a casa de Xa [-66,-68]"
+    },
+    {
+      "k": "e54bfc8201",
+      "fr": "Confirmer l’arrivée de Dundivad auprès de Xa",
+      "es": "Confirmar la llegada de Dundivad junto a Xa"
+    },
+    {
+      "k": "083d75843d",
+      "fr": "Tester les capacités de Dundivad en affrontant les Bléros du Professeur Xa : .fouiller sur cette carte",
+      "es": "Probar las capacidades de Dundivad enfrentándolo a los Bléros del Profesor Xa: .fouiller en este mapa"
+    },
+    {
+      "k": "2d9c4ee043",
+      "fr": "Faire le bilan à Xa et repartir avec Dundivad vers [-71,-77]",
+      "es": "Informar a Xa y partir con Dundivad hacia [-71,-77]"
+    },
+    {
+      "k": "0e9bc64e65",
+      "fr": "Confirmer l’arrivée de Dundivad à la mine adaptée [-71,-77]",
+      "es": "Confirmar la llegada de Dundivad a la mina adaptada [-71,-77]"
+    },
+    {
+      "k": "d069b292fc",
+      "fr": "Écouter Dundivad désigner le mineur",
+      "es": "Escuchar a Dundivad señalar al minero"
+    },
+    {
+      "k": "5b76eb0b61",
+      "fr": "Interroger le Mineur du Jour sans fin désigné",
+      "es": "Interrogar al Minero del Día sin fin señalado"
+    },
+    {
+      "k": "cb91647c01",
+      "fr": "Affronter le mineur avec l'aide de Dundivad : .fouiller sur cette carte",
+      "es": "Enfrentarse al minero con la ayuda de Dundivad: .fouiller en este mapa"
+    },
+    {
+      "k": "d6d7b2639a",
+      "fr": "Parler à Dundivad et partir avec lui vers [-69,-70]",
+      "es": "Hablar con Dundivad y partir con él hacia [-69,-70]"
+    },
+    {
+      "k": "ca4d3d6235",
+      "fr": "Confirmer l’arrivée de Dundivad dans les Crocs de verre [-69,-70]",
+      "es": "Confirmar la llegada de Dundivad a los colmillos de cristal [-69,-70]"
+    },
+    {
+      "k": "ca64788c2f",
+      "fr": "Confronter Monsieur Glace",
+      "es": "Enfrentarse a Monsieur Glace"
+    },
+    {
+      "k": "4c06e140f0",
+      "fr": "Combattre aux côtés de Dundivad pour vaincre Monsieur Glace : .fouiller sur cette carte",
+      "es": "Combatir junto a Dundivad para vencer a Monsieur Glace: .fouiller en este mapa"
+    },
+    {
+      "k": "86eaf0f22c",
+      "fr": "Conclure Nincassable auprès de Dundivad",
+      "es": "Terminar Indestructible con Dundivad"
+    },
+    {
+      "k": "dd83e3fc90",
+      "fr": "Parler à Général Boll",
+      "es": "Hablar con General Boll"
+    },
+    {
+      "k": "2044f3c0ea",
+      "fr": "Discuter avec le chef des éclaireurs",
+      "es": "Hablar con el jefe de los exploradores"
+    },
+    {
+      "k": "7d263acb98",
+      "fr": "Trouver un moyen pour que les éclaireurs et les Nimbos cessent de se battre",
+      "es": "Encontrar la forma de que los exploradores y los Nimbos dejen de pelear"
+    },
+    {
+      "k": "4e6d951f7c",
+      "fr": "Faire consacrer8Métaux maudits par Mina",
+      "es": "Hacer consagrar 8 Metales malditos por Mina"
+    },
+    {
+      "k": "fe2c34f70e",
+      "fr": "Parler à Ratse",
+      "es": "Hablar con Ratse"
+    },
+    {
+      "k": "b2423cc75d",
+      "fr": "Remporter la confrontation : .fouiller [-68,-76]",
+      "es": "Ganar la confrontación: .fouiller [-68,-76]"
+    },
+    {
+      "k": "543e79b277",
+      "fr": "Retourner au poste de la bataille Demonis [-72,-76]",
+      "es": "Volver al puesto de la batalla Demonis [-72,-76]"
+    },
+    {
+      "k": "ed5a729a2d",
+      "fr": "Déposer8Métaux consacrés et prononcer forgefroide : .fouiller [-72,-76]",
+      "es": "Depositar 8 Metales consagrados y pronunciar forjafría: .fouiller [-72,-76]"
+    },
+    {
+      "k": "50c1f75e70",
+      "fr": "Combattre les Armutins avec l'aide des éclaireurs et des Nimbos : .fouiller [-72,-76]",
+      "es": "Combatir a los armutines con la ayuda de los exploradores y los Nimbos: .fouiller [-72,-76]"
+    },
+    {
+      "k": "5593e699ae",
+      "fr": "Parler à Edolor",
+      "es": "Hablar con Edolor"
+    },
+    {
+      "k": "edc9ed5d22",
+      "fr": "Rejoindre le poste des Ninsoumis (Demonis) [-72,-77]",
+      "es": "Llegar al puesto de los Ninsumisos (Demonis) [-72,-77]"
+    },
+    {
+      "k": "48cd992937",
+      "fr": "Parler au chef des Ninsoumis",
+      "es": "Hablar con el jefe de los Ninsumisos"
+    },
+    {
+      "k": "bd4b830018",
+      "fr": "Trouver la réserve du cuisinier (Demonis) [-70,-75]",
+      "es": "Encontrar la despensa del cocinero (Demonis) [-70,-75]"
+    },
+    {
+      "k": "752b7ddf30",
+      "fr": "Implorer le cuisinier de nourrir les Ninsoumis : .fouiller [-70,-75]",
+      "es": "Suplicar al cocinero que alimente a los Ninsumisos: .fouiller [-70,-75]"
+    },
+    {
+      "k": "f9c234f3fc",
+      "fr": "Livrer le lot de pains chauds avant10minutes",
+      "es": "Entregar el lote de panes calientes antes de 10 minutos"
+    },
+    {
+      "k": "34ff1fbc58",
+      "fr": "Livrer les couvertures : .fouiller à la Tannerie [-61,-84]",
+      "es": "Entregar las mantas: .fouiller en la Curtiduría [-61,-84]"
+    },
+    {
+      "k": "47f879e840",
+      "fr": "Discuter brièvement avec le général Dourak",
+      "es": "Hablar brevemente con el general Dourak"
+    },
+    {
+      "k": "b192d4c980",
+      "fr": "Parler à Junlak Mechanlon",
+      "es": "Hablar con Junlak Mechanlon"
+    },
+    {
+      "k": "4fde9e6b8b",
+      "fr": "Obtenir la libération du général grâce à la parole boxée : .fouiller [-72,-77]",
+      "es": "Conseguir la liberación del general mediante la palabra boxeada: .fouiller [-72,-77]"
+    },
+    {
+      "k": "f99dc2bed8",
+      "fr": "Remettre20Morceaux de Brikoléreux à Dazak",
+      "es": "Entregar 20 Trozos de Brikoléreux a Dazak"
+    },
+    {
+      "k": "cf1164141e",
+      "fr": "Évoquer avec Plénie la question des dédommagements envers le clan Martegel",
+      "es": "Tratar con Plénie la cuestión de las indemnizaciones al clan Martegel"
+    },
+    {
+      "k": "13d428c59e",
+      "fr": "Retirer le coffre scellé autorisé par Maire Cantile : .fouiller [-77,-41]",
+      "es": "Retirar el cofre sellado autorizado por el Alcalde Cantile: .fouiller [-77,-41]"
+    },
+    {
+      "k": "d8e2088b64",
+      "fr": "Remettre le coffre scellé au trésorier",
+      "es": "Entregar el cofre sellado al tesorero"
+    },
+    {
+      "k": "d8b99fab52",
+      "fr": "Remettre20 Poisskaille en Fricassée à la Séninchale",
+      "es": "Entregar 20 Poisskaille en Fricasé a la Séninchale"
+    },
+    {
+      "k": "15def8bc26",
+      "fr": "Remettre20 Pain de Frostiz à la Séninchale",
+      "es": "Entregar 20 Pan de Frostiz a la Séninchale"
+    },
+    {
+      "k": "0ba3868c5d",
+      "fr": "Remettre20 Pizza au boudin de boufmouth à la Séninchale",
+      "es": "Entregar 20 Pizza de morcilla de boufmouth a la Séninchale"
+    },
+    {
+      "k": "e3b8f3acf7",
+      "fr": "Remettre20 Friswein à la Séninchale",
+      "es": "Entregar 20 Friswein a la Séninchale"
+    },
+    {
+      "k": "fea0d9f7da",
+      "fr": "Trouver Ystrion au poste de forge [-71,-77]",
+      "es": "Encontrar a Ystrion en el puesto de la forja [-71,-77]"
+    },
+    {
+      "k": "53e0f70202",
+      "fr": "Parler à Ystrion Bannisterre",
+      "es": "Hablar con Ystrion Bannisterre"
+    },
+    {
+      "k": "a434ba086d",
+      "fr": "Parler à Shea",
+      "es": "Hablar con Shea"
+    },
+    {
+      "k": "d9eb2a8fca",
+      "fr": "Prendre une caisse de transport : .fouiller [-70,-75]",
+      "es": "Coger una caja de transporte: .fouiller [-70,-75]"
+    },
+    {
+      "k": "e4ced6649c",
+      "fr": "Prendre les outils pour percer la caisse : .fouiller [-71,-77]",
+      "es": "Coger las herramientas para abrir la caja: .fouiller [-71,-77]"
+    },
+    {
+      "k": "3b8bcf59ee",
+      "fr": "Percer la caisse, assommer Ystrion et préparer son transport personnel",
+      "es": "Abrir la caja, dejar inconsciente a Ystrion y preparar su transporte personal"
+    },
+    {
+      "k": "13663b8c73",
+      "fr": "Remettre la caisse d’Ystrion à Deor",
+      "es": "Entregar la caja de Ystrion a Deor"
+    },
+    {
+      "k": "31ef117254",
+      "fr": "Trouver Brikke au poste de forge Demonis [-71,-77]",
+      "es": "Encontrar a Brikke en el puesto de la forja Demonis [-71,-77]"
+    },
+    {
+      "k": "b345ded455",
+      "fr": "Parler à Brikke",
+      "es": "Hablar con Brikke"
+    },
+    {
+      "k": "3c79c45ba8",
+      "fr": "Terminer Les ennemis de mes ennemis sont mes ennemis puis faire le compte rendu",
+      "es": "Terminar Los enemigos de mis enemigos son mis enemigos y luego informar"
+    },
+    {
+      "k": "98d57a0c13",
+      "fr": "Parler à l'un des généraux pour rencontrer leur doyen",
+      "es": "Hablar con uno de los generales para conocer a su decano"
+    },
+    {
+      "k": "c454f313c4",
+      "fr": "Terminer Les Ninsoumis puis faire le compte rendu",
+      "es": "Terminar Los Ninsumisos y luego informar"
+    },
+    {
+      "k": "18ff302596",
+      "fr": "Parler à Général Dourak",
+      "es": "Hablar con General Dourak"
+    },
+    {
+      "k": "069655bba2",
+      "fr": "Parler à Plénie Potentiel",
+      "es": "Hablar con Plénie Potentiel"
+    },
+    {
+      "k": "08b5347809",
+      "fr": "Parler à Kerubim Crépin",
+      "es": "Hablar con Kerubim Crépin"
+    },
+    {
+      "k": "71da71a5af",
+      "fr": "Trouver Volkaragnar et entendre sa version de l'histoire",
+      "es": "Encontrar a Volkaragnar y escuchar su versión de la historia"
+    },
+    {
+      "k": "c1de01c44a",
+      "fr": "Parler au dragon mentionné par Volkaragnar",
+      "es": "Hablar con el dragón mencionado por Volkaragnar"
+    },
+    {
+      "k": "eee69ce072",
+      "fr": "Parler à Aisling",
+      "es": "Hablar con Aisling"
+    },
+    {
+      "k": "30e2dc7348",
+      "fr": "Lire le livre « Le Crépuscule de jade » (ouvrir le livre personnel dans l’inventaire)",
+      "es": "Leer el libro «El Crepúsculo de jade» (abrir el libro personal en el inventario)"
+    },
+    {
+      "k": "2eebd97b55",
+      "fr": "Lire le document « Les Sept Clans » (ouvrir le livre personnel dans l’inventaire)",
+      "es": "Leer el documento «Los Siete Clanes» (abrir el libro personal en el inventario)"
+    },
+    {
+      "k": "713e74a429",
+      "fr": "Parler à René Gossian",
+      "es": "Hablar con René Gossian"
+    },
+    {
+      "k": "ab0e0dadcf",
+      "fr": "Trouver l'acheteuse décrite par René Gossian",
+      "es": "Encontrar a la compradora descrita por René Gossian"
+    },
+    {
+      "k": "1ec3ba3509",
+      "fr": "Vaincre les Srams pour s'emparer du marteau : .fouiller [-71,-74]",
+      "es": "Vencer a los Srams para apoderarse del martillo: .fouiller [-71,-74]"
+    },
+    {
+      "k": "6a4d9cfe26",
+      "fr": "Lire la note confidentielle trouvée sur la Sram (ouvrir le livre personnel dans l’inventaire)",
+      "es": "Leer la nota confidencial encontrada en la Sram (abrir el libro personal en el inventario)"
+    },
+    {
+      "k": "e79834dced",
+      "fr": "Présenter le marteau brisé (conservé pour réparation)",
+      "es": "Presentar el martillo roto (conservado para reparación)"
+    },
+    {
+      "k": "87fc5b935e",
+      "fr": "Réparer le marteau : morceaux+3Eaux (atelier narratif Demonis)",
+      "es": "Reparar el martillo: trozos + 3 Aguas (taller narrativo Demonis)"
+    },
+    {
+      "k": "16a1240495",
+      "fr": "Rejoindre le comptoir du roi Dazak (Demonis) [-70,-75]",
+      "es": "Llegar al puesto del rey Dazak (Demonis) [-70,-75]"
+    },
+    {
+      "k": "2cd65f91c1",
+      "fr": "Demander violemment une audience avec le roi Dazak Martegel : .fouiller [-70,-75]",
+      "es": "Exigir con violencia una audiencia con el rey Dazak Martegel: .fouiller [-70,-75]"
+    },
+    {
+      "k": "08f2dab5b7",
+      "fr": "Parler à Dazak Martegel",
+      "es": "Hablar con Dazak Martegel"
+    },
+    {
+      "k": "e8a0b76492",
+      "fr": "Terminer La bible des rancunes puis faire le compte rendu",
+      "es": "Terminar La biblia de los rencores y luego informar"
+    },
+    {
+      "k": "579cce036a",
+      "fr": "Rejoindre le site Demonis [-71,-83] de l’épreuve (salle secrète adaptée)",
+      "es": "Llegar al sitio Demonis [-71,-83] de la prueba (sala secreta adaptada)"
+    },
+    {
+      "k": "40ee49380e",
+      "fr": "Vaincre le gardien : .fouiller en [-71,-83] (Demonis)",
+      "es": "Vencer al guardián: .fouiller en [-71,-83] (Demonis)"
+    },
+    {
+      "k": "6c4dd72fdd",
+      "fr": "Montrer la caisse de « Inferno » à Mamie Rexpress [-77,-45]",
+      "es": "Mostrar la caja de «Inferno» a Mamie Rexpress [-77,-45]"
+    },
+    {
+      "k": "7fa9554c17",
+      "fr": "Remettre la caisse de « Inferno » à Mamie Rexpress [-77,-45]",
+      "es": "Entregar la caja de «Inferno» a Mamie Rexpress [-77,-45]"
+    },
+    {
+      "k": "129e877c20",
+      "fr": "Remettre 25Kamas de glace à Mamie Rexpress [-77,-45]",
+      "es": "Entregar 25 Kamas de hielo a Mamie Rexpress [-77,-45]"
+    },
+    {
+      "k": "f6f8b7433c",
+      "fr": "Rejoindre le site Demonis [-78,-78] de l’épreuve (salle secrète adaptée)",
+      "es": "Llegar al sitio Demonis [-78,-78] de la prueba (sala secreta adaptada)"
+    },
+    {
+      "k": "c76f461d2c",
+      "fr": "Vaincre le gardien : .fouiller en [-78,-78] (Demonis)",
+      "es": "Vencer al guardián: .fouiller en [-78,-78] (Demonis)"
+    },
+    {
+      "k": "bc89c6369b",
+      "fr": "Montrer la caisse de « Tous pour un » à Mamie Rexpress [-77,-45]",
+      "es": "Mostrar la caja de «Todos por uno» a Mamie Rexpress [-77,-45]"
+    },
+    {
+      "k": "888ba7879d",
+      "fr": "Remettre la caisse de « Tous pour un » à Mamie Rexpress [-77,-45]",
+      "es": "Entregar la caja de «Todos por uno» a Mamie Rexpress [-77,-45]"
+    },
+    {
+      "k": "9c269d0d51",
+      "fr": "Rejoindre le site Demonis [-82,-72] de l’épreuve (salle secrète adaptée)",
+      "es": "Llegar al sitio Demonis [-82,-72] de la prueba (sala secreta adaptada)"
+    },
+    {
+      "k": "3d8f04d47e",
+      "fr": "Ouvrir la grille Demonis avec .fouiller en [-82,-72] : deux personnages du même groupe connectés et disponibles sur cette carte",
+      "es": "Abrir la reja Demonis con .fouiller en [-82,-72]: dos personajes del mismo grupo conectados y disponibles en este mapa"
+    },
+    {
+      "k": "aab38a100d",
+      "fr": "Montrer la caisse de « Voleur en tout genre » à Mamie Rexpress [-77,-45]",
+      "es": "Mostrar la caja de «Ladrón de todo tipo» a Mamie Rexpress [-77,-45]"
+    },
+    {
+      "k": "c31a2a8ca3",
+      "fr": "Remettre la caisse de « Voleur en tout genre » à Mamie Rexpress [-77,-45]",
+      "es": "Entregar la caja de «Ladrón de todo tipo» a Mamie Rexpress [-77,-45]"
+    },
+    {
+      "k": "8ff5479a99",
+      "fr": "Rejoindre le site Demonis [-65,-67] de l’épreuve (salle secrète adaptée)",
+      "es": "Llegar al sitio Demonis [-65,-67] de la prueba (sala secreta adaptada)"
+    },
+    {
+      "k": "94bcc8d5dd",
+      "fr": "Ouvrir la grille Demonis avec .fouiller en [-65,-67] : deux personnages du même groupe connectés et disponibles sur cette carte",
+      "es": "Abrir la reja Demonis con .fouiller en [-65,-67]: dos personajes del mismo grupo conectados y disponibles en este mapa"
+    },
+    {
+      "k": "4d815deb4b",
+      "fr": "Montrer la caisse de « Le travail c'est la santé » à Mamie Rexpress [-77,-45]",
+      "es": "Mostrar la caja de «El trabajo es salud» a Mamie Rexpress [-77,-45]"
+    },
+    {
+      "k": "cba8528c30",
+      "fr": "Remettre la caisse de « Le travail c'est la santé » à Mamie Rexpress [-77,-45]",
+      "es": "Entregar la caja de «El trabajo es salud» a Mamie Rexpress [-77,-45]"
+    }
   ]
 }
