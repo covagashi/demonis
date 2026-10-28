@@ -8,6 +8,7 @@ import { sha1, sha1File } from "../util/hash";
 import { stableStringify } from "../util/json";
 import { runPool } from "../util/pool";
 import { StageCache, writeDataSummary, writeSources } from "./common";
+import { applyOverrides, loadOverrides } from "./lang-overrides";
 import type { LangItem, LangResult } from "./lang-worker";
 
 const WORKER = fileURLToPath(new URL("./lang-worker.ts", import.meta.url));
@@ -18,6 +19,8 @@ export const DEFAULT_LANGS = ["es", "fr"] as const;
 export interface LangFamilyEntry {
   /** Claves que no trae el idioma y se copiaron del francés (`fillMissing`). */
   filledFromFr?: number;
+  /** De ellas, cadenas que `lang-es-overrides.json` sustituyó por su traducción. */
+  translated?: number;
   version: number;
   sourceSwf: string;
   sourceSha1: string;
@@ -300,6 +303,8 @@ export async function stageDataLang(
 
   // Español: las claves que solo trae el francés (contenido de Demonis) se copian en francés.
   const filled: Record<string, number> = {};
+  const overrides = loadOverrides();
+  let translatedTotal = 0;
   const es = manifests.es;
   const fr = manifests.fr;
   if (es !== undefined && fr !== undefined) {
@@ -308,11 +313,13 @@ export async function stageDataLang(
       const esAbs = path.join(paths.out, "lang", "es", `${family}.json`);
       const frAbs = path.join(paths.out, "lang", "fr", `${family}.json`);
       const target = JSON.parse(fs.readFileSync(esAbs, "utf8")) as JsonObject;
-      const added = fillMissing(
-        target,
-        JSON.parse(fs.readFileSync(frAbs, "utf8")) as JsonObject,
-      );
+      const frData = JSON.parse(fs.readFileSync(frAbs, "utf8")) as JsonObject;
+      const added = fillMissing(target, frData);
       if (added === 0) continue;
+      // Traducciones de `lang-es-overrides.json` (etapa lang-translate): solo donde sigue el francés.
+      const translated = applyOverrides(target, frData, overrides[family]);
+      if (translated > 0) entry.translated = translated;
+      translatedTotal += translated;
       const buf = Buffer.from(stableStringify(target), "utf8");
       fs.writeFileSync(esAbs, buf);
       entry.jsonSha1 = sha1(buf);
@@ -356,6 +363,11 @@ export async function stageDataLang(
   const lines = ["lang:"];
   for (const l of langs) {
     lines.push(`  ${l}: ${counts[l]} familias, ${bytes[l]} bytes de JSON`);
+  }
+  if (translatedTotal > 0) {
+    lines.push(
+      `  de ellas traducidas con lang-es-overrides.json: ${translatedTotal}`,
+    );
   }
   const filledTotal = Object.values(filled).reduce((a, b) => a + b, 0);
   if (filledTotal > 0) {

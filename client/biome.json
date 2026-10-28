@@ -15,7 +15,11 @@
       "!fixtures",
       "!**/dist",
       "!**/out",
-      "!tools/pipeline/reference"
+      "!tools/pipeline/reference",
+      "!tools/pipeline/lang-translate/batches",
+      "!tools/pipeline/lang-translate/index.json",
+      "!tools/pipeline/lang-translate/glossary.json",
+      "!tools/pipeline/lang-es-overrides.json"
     ]
   },
   "formatter": {
