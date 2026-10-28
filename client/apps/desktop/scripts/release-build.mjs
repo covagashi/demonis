@@ -8,10 +8,15 @@
  *   paquete y lo lee el actualizador para elegir entre `auto` y `notify`.
  * - Firma solo con las variables de entorno de electron-builder; sin ellas, construye sin firmar
  *   (macOS con firma ad hoc).
+ * - `--version <x.y.z>`: fija la versión del paquete (`-c.extraMetadata.version`); los e2e de
+ *   actualización construyen así dos versiones del mismo código.
+ * - `--out <dir>`: carpeta de salida en lugar de `dist/` (`-c.directories.output`).
+ * - `--only <appimage|deb>` (Linux): omite la otra pasada.
  * - `DC_UPDATE_BASE_URL`: base de distribución (`https://`, o `http://127.0.0.1` en pruebas).
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const desktopDir = fileURLToPath(new URL("..", import.meta.url));
@@ -65,6 +70,12 @@ function passes(platform) {
   return [{ packageType: platform === "win32" ? "nsis" : "mac", targets: [] }];
 }
 
+/** Valor de `--<name> <valor>`, o `undefined`. */
+function option(argv, name) {
+  const at = argv.indexOf(`--${name}`);
+  return at === -1 ? undefined : argv[at + 1];
+}
+
 function run(command, args, env) {
   const result = spawnSync(command, args, {
     cwd: desktopDir,
@@ -76,7 +87,17 @@ function run(command, args, env) {
 }
 
 function main() {
-  const platform = pickPlatform(process.argv.slice(2), process.platform);
+  const argv = process.argv.slice(2);
+  const platform = pickPlatform(argv, process.platform);
+  const version = option(argv, "version");
+  if (
+    version !== undefined &&
+    !/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(version)
+  ) {
+    throw new Error(`--version no es una versión: ${version}`);
+  }
+  const only = option(argv, "only");
+  const out = option(argv, "out");
   const env = { ...process.env };
   if (!env.DC_UPDATE_BASE_URL) {
     process.stderr.write(
@@ -89,7 +110,11 @@ function main() {
   const signed = isSigned(platform, env);
 
   mkdirSync(`${desktopDir}build`, { recursive: true });
-  for (const pass of passes(platform)) {
+  const selected = passes(platform).filter(
+    (pass) => only === undefined || pass.packageType === only,
+  );
+  if (selected.length === 0) throw new Error(`--only sin pasada: ${only}`);
+  for (const pass of selected) {
     writeFileSync(
       `${desktopDir}build/dc-release.json`,
       `${JSON.stringify({ baseUrl, signed, packageType: pass.packageType }, null, 2)}\n`,
@@ -101,6 +126,8 @@ function main() {
       "--publish",
       "never",
     ];
+    if (out !== undefined) args.push(`-c.directories.output=${resolve(out)}`);
+    if (version !== undefined) args.push(`-c.extraMetadata.version=${version}`);
     if (platform === "darwin" && signed) {
       args.push(
         "-c.mac.hardenedRuntime=true",

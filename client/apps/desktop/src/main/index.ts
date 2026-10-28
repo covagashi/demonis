@@ -20,7 +20,7 @@ import {
   protocol,
   safeStorage,
 } from "electron";
-import { IPC } from "../shared/ipc";
+import { APP_VERSION_ARG, IPC } from "../shared/ipc";
 import { appMenuTemplate } from "./appMenu";
 import { ARGS_EXIT_CODE, ArgsError, parseArgs, resolveUserPath } from "./args";
 import { type AssetSource, createAssetHandler } from "./assets/AssetServer";
@@ -221,6 +221,7 @@ function createWindow(): void {
       sandbox: true,
       // Sprint 30: la música arranca sin gesto previo (`HTMLAudioElement` y `AudioContext`).
       autoplayPolicy: "no-user-gesture-required",
+      additionalArguments: [`${APP_VERSION_ARG}${app.getVersion()}`],
     },
   });
   mainWindow = win;

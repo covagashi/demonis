@@ -36,6 +36,14 @@ const config = parse(
 ) as BuilderConfig;
 
 describe("electron-builder config", () => {
+  it("package.json productName gives userData the folder name Demonis", () => {
+    const pkg = JSON.parse(
+      readFileSync(resolve(desktopDir, "package.json"), "utf8"),
+    ) as { productName?: string };
+    // Electron deriva `userData` de `productName`: sin él sería `@dc/desktop`.
+    expect(pkg.productName).toBe("Demonis");
+  });
+
   it("electron-builder config covers three platforms", () => {
     expect(config.appId).toBe("es.demonis.cliente");
     expect(config.asar).toBe(true);

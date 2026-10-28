@@ -25,7 +25,7 @@ pnpm serve --dir <dir> --port 8080 [--fail '*/objects/*:2'] [--fail '*/objects/a
 ```
 
 - `release:diff` lista rutas nuevas (`+`), cambiadas (`~`) y borradas (`-`) y los bytes que descargaría una app que tiene el primero (cada `sha1` nuevo cuenta una vez). Lee los tamaños de `<v2>.sizes.json`, o de `--assets <carpeta>` si no existe.
-- `serve` es un servidor estático de pruebas en `127.0.0.1` con `Range` y `HEAD`. `GET /_stats` devuelve el número de peticiones por ruta. `--fail <patrón>:<n>[:500|cut]` hace fallar las `n` primeras peticiones cuya ruta case con el patrón (`*` comodín): `500` responde error y `cut` corta la conexión a mitad del cuerpo. El contador es de la regla, no de cada ruta. En producción la base tiene que ser `https://`; la app solo acepta `http://` para `127.0.0.1` y `localhost`.
+- `serve` es un servidor estático de pruebas en `127.0.0.1` con `Range` y `HEAD`. `GET /_stats` devuelve el número de peticiones por ruta. `--fail <patrón>:<n>[:500|cut]` hace fallar las `n` primeras peticiones cuya ruta case con el patrón (`*` comodín): `500` responde error y `cut` corta la conexión a mitad del cuerpo. El contador es de la regla, no de cada ruta. Las peticiones con cabecera `Range` se cuentan además bajo `range:<ruta>`. En producción la base tiene que ser `https://`; la app solo acepta `http://` para `127.0.0.1` y `localhost`.
 
 ## Escáner del paquete y construcción manual
 
@@ -59,3 +59,16 @@ Sin certificado se construye sin firmar (en macOS, firma ad hoc y `signed: false
 - **macOS** (`Demonis-<v>-<arch>.dmg`): sin firma de desarrollador, la primera vez se abre con clic derecho y «Abrir» (macOS 14 y anteriores), o en Ajustes del Sistema, «Privacidad y seguridad», «Abrir igualmente» (macOS 15 y posteriores). Sin firma, la app avisa de las versiones nuevas y abre la descarga en lugar de actualizarse sola.
 - **Linux AppImage**: `chmod +x Demonis-<v>-x86_64.AppImage && ./Demonis-<v>-x86_64.AppImage`. Se actualiza sola si el fichero y su carpeta se pueden escribir.
 - **Linux deb**: `sudo apt install ./demonis_<v>_amd64.deb`. Avisa de las versiones nuevas y abre la descarga.
+
+## e2e del paquete (Linux)
+
+```bash
+xvfb-run -a pnpm test:ui -- sprint31 --grep @release   # solo el e2e del paquete (unos 2 min 20 s)
+xvfb-run -a pnpm test:ui -- sprint31                   # además la instancia única y las capturas
+```
+
+- `apps/desktop/e2e/sprint31.spec.ts` construye la AppImage 0.31.0 y la 0.31.1 con `scripts/release-build.mjs` (`--version`, `--only appimage`, `--out`; es la misma construcción que `pnpm release:build`, sin el `deb` ni `dist/`), publica con `release publish` en una carpeta temporal y sirve con `release serve`. HOME y `XDG_CONFIG_HOME` apuntan a una carpeta temporal; no toca `~/.config`.
+- Los assets son un subconjunto de `assets-out` (idioma `es`, UI y catálogos que pide el login, unos 150 ficheros) más ficheros propios en `e2e/`; las versiones B, C y D solo cambian o añaden ficheros `e2e/`. Necesita `assets-out/manifest.json`.
+- La AppImage se conecta con `chromium.connectOverCDP` a `--remote-debugging-port` (los fusibles quitan `--inspect`). El relanzado de electron-updater no conserva los argumentos: el spec comprueba la sustitución por el `sha512` de la AppImage y vuelve a lanzar a mano.
+- Windows y macOS: un adaptador por sistema en `apps/desktop/e2e/release/` (T9).
+

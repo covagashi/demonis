@@ -250,3 +250,23 @@ export type AssetsApplyErrorCode =
 export type AssetsStatusResult = IpcReply<AssetStatus, AssetsErrorCode>;
 export type AssetsVoidResult = IpcVoidReply<AssetsErrorCode>;
 export type AssetsApplyResult = IpcVoidReply<AssetsApplyErrorCode>;
+
+/** Argumento con el que el `main` pasa la versión real de la app al preload (sprint 31, T8). */
+export const APP_VERSION_ARG = "--dc-app-version=";
+
+/**
+ * Versión de la app que lee el preload: la del `main` (`app.getVersion()`, que refleja
+ * `-c.extraMetadata.version` de electron-builder) y, si no llega o no es una versión, la del
+ * `package.json` con el que se compiló el preload.
+ */
+export function parseAppVersion(
+  argv: readonly string[],
+  fallback: string,
+): string {
+  for (const arg of argv) {
+    if (!arg.startsWith(APP_VERSION_ARG)) continue;
+    const value = arg.slice(APP_VERSION_ARG.length);
+    if (/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(value)) return value;
+  }
+  return fallback;
+}

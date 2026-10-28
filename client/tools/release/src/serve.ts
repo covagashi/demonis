@@ -121,6 +121,11 @@ export async function startServer(opts: ServeOptions): Promise<RunningServer> {
       return;
     }
     counts.set(pathname, (counts.get(pathname) ?? 0) + 1);
+    // Las peticiones con `Range` (reanudaciones) se cuentan aparte, con la clave `range:<ruta>`.
+    if (req.headers.range) {
+      const key = `range:${pathname}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
     if (opts.slow) await new Promise((r) => setTimeout(r, opts.slow));
     if (method !== "GET" && method !== "HEAD") {
       res.writeHead(405, { allow: "GET, HEAD" }).end();

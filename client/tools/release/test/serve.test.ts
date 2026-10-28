@@ -84,4 +84,14 @@ describe("release serve", () => {
     });
     expect(s.stats()["/assets/objects/f.bin"]).toBe(2);
   });
+
+  it("serve counts resumed requests under range:<path>", async () => {
+    const s = await serve();
+    await fetch(`${s.url}/assets/objects/f.bin`);
+    await fetch(`${s.url}/assets/objects/f.bin`, {
+      headers: { range: "bytes=1-" },
+    });
+    expect(s.stats()["/assets/objects/f.bin"]).toBe(2);
+    expect(s.stats()["range:/assets/objects/f.bin"]).toBe(1);
+  });
 });

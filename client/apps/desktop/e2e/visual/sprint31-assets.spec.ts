@@ -30,7 +30,9 @@ test.afterEach(() => {
 async function open(demo: Record<string, string>): Promise<Launched> {
   const userData = mkdtempSync(join(tmpdir(), "s31_t7-ud-"));
   temps.push(userData);
-  const launched = await launchApp([`--dc-user-data=${userData}`]);
+  const launched = await launchApp([`--dc-user-data=${userData}`], {
+    NODE_ENV: "test",
+  });
   await expect(async () => {
     await launched.app.evaluate(({ BrowserWindow }) => {
       const win = BrowserWindow.getAllWindows()[0];

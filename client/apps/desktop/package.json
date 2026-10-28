@@ -1,5 +1,6 @@
 {
   "name": "@dc/desktop",
+  "productName": "Demonis",
   "version": "0.0.0",
   "description": "Cliente de escritorio de Demonis",
   "homepage": "https://demonis.invalid",

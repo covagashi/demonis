@@ -31,6 +31,7 @@ import {
   MAX_TITLE_LENGTH,
   type NetEvent,
   type OpenResult,
+  parseAppVersion,
   TransportOpenError,
   type UpdateStatus,
 } from "../shared/ipc";
@@ -159,7 +160,7 @@ ipcRenderer.on(IPC.assetsProgress, (_event, status: unknown) => {
 });
 
 const bridge: DcBridge = {
-  version: pkg.version,
+  version: parseAppVersion(process.argv, pkg.version),
   net,
   store: {
     async get<T>(key: StoreKey): Promise<T | undefined> {
