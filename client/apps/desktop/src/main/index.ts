@@ -15,11 +15,12 @@ import {
   type IpcMainEvent,
   type IpcMainInvokeEvent,
   ipcMain,
+  Menu,
   net,
   protocol,
   safeStorage,
 } from "electron";
-
+import { appMenuTemplate } from "./appMenu";
 import { ARGS_EXIT_CODE, ArgsError, parseArgs, resolveUserPath } from "./args";
 import { type AssetSource, createAssetHandler } from "./assets/AssetServer";
 import { type AssetStore, createAssetStore } from "./assets/AssetStore";
@@ -45,6 +46,7 @@ import {
 } from "./replayInfo";
 import { createSecrets } from "./secrets";
 import { createSessionHost, type IpcMainLike } from "./sessionHost";
+import { focusExistingWindow } from "./singleInstance";
 import { createStore } from "./store";
 import { createWindowApi } from "./windowApi";
 
@@ -198,6 +200,7 @@ function adaptIpc(): IpcMainLike {
 /** Descarga de assets y su puente; el `main` la arranca tras abrir la ventana. */
 let assetsController: AssetsController = createDevAssetsController();
 let activeSessions: () => number = () => 0;
+let mainWindow: BrowserWindow | null = null;
 
 function createWindow(): void {
   const win = new BrowserWindow({
@@ -215,6 +218,7 @@ function createWindow(): void {
       autoplayPolicy: "no-user-gesture-required",
     },
   });
+  mainWindow = win;
   const contents = win.webContents;
 
   let backend: Transport;
@@ -288,6 +292,7 @@ function createWindow(): void {
   contents.on("destroyed", () => host.closeAll());
   app.on("before-quit", () => host.closeAll());
   win.on("closed", () => {
+    mainWindow = null;
     host.dispose();
     unregister();
     unregisterAssets();
@@ -304,24 +309,35 @@ function createWindow(): void {
   }
 }
 
-void app.whenReady().then(async () => {
-  let downloader: ReturnType<typeof createDownloader> | null = null;
-  if (usesAssetStore()) {
-    downloader = createDownloader({
-      store: assetStore(),
-      baseUrl: updateBaseUrl(),
-      appVersion: app.getVersion(),
-      hasSessions: () => activeSessions() > 0,
-    });
-    assetsController = downloader;
-    // Una versión descargada en la ejecución anterior se activa ahora, antes de que haya sesiones.
-    await downloader.applyPendingAtBoot().catch(() => undefined);
-  }
-  registerAssetsProtocol();
-  createWindow();
-  // Con versión instalada la app ya abre con ella; se comprueba el canal en segundo plano.
-  void downloader?.start();
-});
+// Instancia única por directorio de datos (tests con `--dc-user-data` no se estorban). La
+// segunda ejecución termina y la primera enfoca su ventana.
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on("second-instance", () => {
+    focusExistingWindow(mainWindow);
+  });
+  void app.whenReady().then(async () => {
+    const menu = appMenuTemplate(process.platform);
+    if (menu !== null) Menu.setApplicationMenu(Menu.buildFromTemplate(menu));
+    let downloader: ReturnType<typeof createDownloader> | null = null;
+    if (usesAssetStore()) {
+      downloader = createDownloader({
+        store: assetStore(),
+        baseUrl: updateBaseUrl(),
+        appVersion: app.getVersion(),
+        hasSessions: () => activeSessions() > 0,
+      });
+      assetsController = downloader;
+      // Una versión descargada en la ejecución anterior se activa ahora, antes de que haya sesiones.
+      await downloader.applyPendingAtBoot().catch(() => undefined);
+    }
+    registerAssetsProtocol();
+    createWindow();
+    // Con versión instalada la app ya abre con ella; se comprueba el canal en segundo plano.
+    void downloader?.start();
+  });
+}
 
 app.on("window-all-closed", () => {
   app.quit();

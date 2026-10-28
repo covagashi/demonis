@@ -1,0 +1,62 @@
+# Sprint 31, T1: configuración común y por plataforma. Los assets nunca van en el paquete
+# (se descargan en el primer arranque). Lo que depende del entorno (URL base, firma) lo pasa
+# `scripts/release-build.mjs`.
+appId: es.demonis.cliente
+productName: Demonis
+copyright: Demonis
+directories:
+  output: dist
+  buildResources: build
+asar: true
+afterPack: scripts/afterPack.cjs
+files:
+  - out/**
+  - package.json
+  - "!**/*.map"
+extraResources:
+  - from: build/dc-release.json
+    to: dc-release.json
+publish:
+  provider: generic
+  url: ${env.DC_UPDATE_BASE_URL}/app
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
+  artifactName: Demonis-Setup-${version}.${ext}
+
+mac:
+  category: public.app-category.role-playing-games
+  hardenedRuntime: false
+  # El zip usa este nombre; el dmg lo sustituye con su propio artifactName.
+  artifactName: Demonis-${version}-mac-${arch}.${ext}
+  target:
+    - target: zip
+      arch: [x64, arm64]
+    - target: dmg
+      arch: [x64, arm64]
+dmg:
+  artifactName: Demonis-${version}-${arch}.${ext}
+
+linux:
+  category: Game
+  executableName: demonis
+  syncDesktopName: true
+  maintainer: Demonis <noreply@demonis.invalid>
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+appImage:
+  artifactName: Demonis-${version}-${arch}.${ext}
+deb:
+  artifactName: demonis_${version}_${arch}.${ext}

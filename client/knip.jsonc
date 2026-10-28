@@ -20,10 +20,13 @@
   "workspaces": {
     ".": {},
     "apps/desktop": {
-      // Proceso hijo que lanza downloader.test.ts (mata la descarga con SIGKILL).
-      "entry": ["test/main/assets/killChild.ts"],
+      // Scripts de empaquetado (sprint 31): electron-builder carga `afterPack.cjs`; `release-build.mjs`
+      // e icono se lanzan con node. `killChild.ts` es el proceso hijo de downloader.test.ts (SIGKILL).
+      "entry": ["scripts/*.{cjs,mjs}", "test/main/assets/killChild.ts"],
       // pixi.js se resuelve desde aquí al empaquetar @dc/world y @dc/assets-runtime.
-      "ignoreDependencies": ["pixi.js"]
+      // electron-builder se invoca con `pnpm exec` desde release-build.mjs; electron-updater lo
+      // importará el actualizador del `main` (sprint 31, T3) y hasta entonces no lo ve nadie.
+      "ignoreDependencies": ["pixi.js", "electron-builder", "electron-updater"]
     },
     "packages/ui": {
       // Las historias las carga Ladle; jsdom lo pide el proyecto "ui" de vitest.workspace.ts.
