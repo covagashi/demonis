@@ -582,3 +582,55 @@ Otras notas de T6b:
 - Referencia del Flash (paso 4): el usuario lanza `tools/bot/scripts/measure-processes.ts` con el Héroes Flash y las 8 cuentas y pega la fila en `docs/parity/performance.md`.
 - Los 11 `unknown` que deja la resistencia tras T4.1 y T4.2: `OC|<objeto>` (`GAME_SEND_UPDATE_ITEM`, SocketManager.java:113-118; el registro solo conoce `OCO`) y `Gf<id>|<celda>` (SocketManager.java:1904-1921): implementar o excluir con motivo.
 - La planificación de Héroes rechaza agrupar a un héroe «en combate» tras un teletransporte a un mapa con grupo agresivo; la resistencia lo evita jugando la pelea, pero una pelea ajena en pleno «Preparar la selección» deja a ese héroe fuera del plan (sin reintento automático).
+
+## Sprint 32: huecos de paridad
+
+Huecos P1 y P2 de la tabla «Huecos» de `docs/parity/review.md` (T3), con su número y gravedad. Copiados por T7 (T4 no lo hizo). Los prefijos `falta` de cada hueco siguen `falta` en `docs/parity/protocol.md` hasta que se implementen o el usuario firme su diferido (pregunta 5 del sprint 32, `docs/flash-retirement.md`, «Para firmar», grupo B).
+
+P1 (molesto, hay alternativa):
+
+- H04 (P1), SpellForget, `SF`: Olvidar un hechizo en el Dopeul (`Dopeul.java:97`): sin ventana; el personaje queda en `FORGETTING_SPELL` hasta reconectar.
+- H11 (P1), CreateGuild, PopupHexa: Crear gremio y su emblema: el estado ya reduce `guild.createOpen`, pero no hay ventana.
+- H12 (P1), Gifts, `Ag`, `AG`: Regalos de cuenta en la elección de personaje (`GameClient.java:2036`).
+- H15 (P1), MainMenu, AskMainMenu, `HS`: Sin menú de juego para desconectar, cambiar de personaje (`HS`, D §3.20 «Necesario») o salir; solo cerrando la ventana.
+- H16 (P1), DocumentBook, DocumentParchment, DocumentRoadSign, `dCK`, `dV`: Carteles, libros y pistas de caza (`InteractiveObject.java:240-305`) no se abren.
+- H17 (P1), Tutorial, AskGameBegin, `TC`, `TV`: El minijuego del PNJ de pago (respuesta 1273, acción 36) deja al personaje en `IN_TUTORIAL` y ausente hasta reconectar, porque nadie contesta `TV`.
+- H18 (P1), FightsInfos, `fL`, `fD`: Lista de peleas del mapa y espectar.
+- H19 (P1), `GA903`, espadas en el mapa: Unirse a la pelea de otro jugador pulsando sus espadas (dibujar `Gc`/`Gt` y mandar `GA903`).
+- H20 (P1), FightOptionButtons, `fN`, `fP`, `fH`, `fS`, `Go`: Bloquear la pelea, solo grupo, pedir ayuda y espectadores.
+- H21 (P1), PlayerShop, PlayerShopModifier, `EP`, `EQ`, `Eq`: Comprar a un mercante, preparar la tienda y el modo mercante (`EL` de tipo 4 y 6 sin interpretar).
+- H22 (P1), TaxCollectorStorage: Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar).
+- H23 (P1), SecureCraft: Taller del artesano público con un cliente.
+- H24 (P1), Gestos, `eU`, sentarse: Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16.
+- H25 (P1), `GDO` en el mundo: Dibujar los objetos del suelo y los del cercado (tras H13).
+- H26 (P1), `Oa` en el mundo: Repintar el actor con los accesorios nuevos (tras H10).
+
+P2 (cosmético o de uso raro):
+
+- H27 (P2), `eUK` en el mundo: Animación del gesto del actor (tras H14).
+- H28 (P2), `EW` en el mundo: Icono de artesano público sobre el actor (tras H07).
+- H29 (P2), Cinematic, `GA;2`: Cinemáticas (molino del pueblo brigandino).
+- H30 (P2), Debug, ItemSummoner, ItemSelector, MonsterAndLookSelector, `BaM`, `BW`, `BWK`, `BYA`, `BYI`: Consola y herramientas de MJ, `whois`, ausente e invisible (el canal `@` del chat cubre parte).
+- H31 (P2), MovableContainerBar: Barras de accesos móviles (`MOVABLEBAR*` sin registrar, sprint 30).
+- H32 (P2), `hud/Banner`: Barra rápida con iniciales en vez de iconos de hechizo y objeto (backlog del sprint 21); sin botón de montura (solo tecla D).
+- H33 (P2), `hud/Chat`: Minimizar y maximizar, historial de privados, autocompletar nombres (acciones sin consumidor del sprint 30).
+- H34 (P2), Smileys, `BS`, `cS`: Caritas del chat sobre la cabeza del personaje.
+- H35 (P2), Login y servidores: Enlaces «Crear una cuenta» y «¿Has olvidado la contraseña?» sin web; doble clic en «Jugar» manda dos `AX` (backlog del sprint 15).
+- H36 (P2), AskYesNoIgnore: Peticiones de intercambio, grupo, gremio y duelo sin «Ignorar a este jugador».
+- H37 (P2), `panels/guild`, `gA`, `gU`, `gF`, `gT`, `gf`, `gh`, `hG`, GuildHouseRights: Casas y cercados del gremio, teletransporte a ellos, defensa y retirada de recaudadores, aviso de ataque, rango y % de XP del miembro.
+- H38 (P2), ChooseFeed, ChooseItemSkin, `Of`, `Os`, `Ox`, `Ol`, `OCK`: Objetos vivos: alimentar, apariencia, disociar, bloquear.
+- H39 (P2), CrafterList, CrafterCard, `EJ`, `Ej`, `EW` C→S: Libro de artesanos y activar el modo público desde el oficio.
+- H40 (P2), MountAncestorsViewer, `Ew`, `Ro`: Árbol genealógico, pods de la montura en el intercambio, quitar objetos del cercado.
+- H41 (P2), Ventana de subida de nivel: No existe (`combat.hideLevelPopup` sin consumidor, sprint 30); el chat avisa.
+- H42 (P2), `fight/*`: Línea de turnos sin centrar la cámara, sin conmutadores de estados, ilustración e información de sprites; detalle de efectos del luchador (PlayerInfos).
+- H43 (P2), FightChallenge, `Gd`, `Gf`: Mostrar el objetivo de un reto y marcar una casilla al equipo.
+- H44 (P2), SpellViewerOnCreate: Hechizos de la clase en la creación de personaje.
+- H45 (P2), `panels/dialog`: Respuestas sin etiqueta (Fin, Oficio, Boda): el servidor no las manda.
+- H46 (P2), `panels/options`: Cuatro opciones ocultas sin consumidor (transparencia, animaciones de pelea, ventana de nivel, censura).
+- H47 (P2), StatsJob, `Apc`, `Apk`: Reiniciar características desde la ficha.
+- H48 (P2), Decraft, ItemViewer, ItemUtility: Vista propia de rotura (skill 181) y ficha de objeto desde el clic derecho.
+- H49 (P2), `panels/house`: Etiqueta de dueño sobre la puerta sin montar (backlog del sprint 24).
+- H50 (P2), `FJ`, StringCourse: Ir junto a la pareja; nombre del actor al pasar el ratón.
+- H51 (P2), Acciones menores del mundo: `GA507` (skill sin objeto), `GA618`/`GA619` (boda), `GA906` (agresión), `GA909` (atacar recaudador), `GP` (modo JcJ), `GF`, `GDE`, `AC` (cambio de clase), `AR`, `OrM` S→C, `eD`, `eUE`; capa de misiones del mapa del mundo vacía.
+- H52 (P2), Capturas propias: Sin captura en modo réplica de apodo, cola y carga.
+- H53 (P2), Comparación con el Flash: HDV sin botón «Cerrar» en el pie; iconos de categoría de logros distintos.
