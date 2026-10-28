@@ -18,6 +18,15 @@ import {
   useSyncExternalStore,
 } from "react";
 import { createRoot } from "react-dom/client";
+import { OfflineNotice } from "./assets/OfflineNotice";
+import { runAssetsGate } from "./assets/runGate";
+import {
+  type AssetsSource,
+  demoAssetsSource,
+  demoUpdatesSource,
+  type UpdatesSource,
+} from "./assets/source";
+import { UpdateNotice } from "./assets/UpdateNotice";
 import { startAudio } from "./audio/startAudio";
 import { ActiveFightHud } from "./fight/ActiveFightHud";
 import { FightOptionsButton } from "./fight/FightOptionsButton";
@@ -100,7 +109,25 @@ const boot = parseBootQuery(window.location.search);
 const registry = createSessionRegistry();
 const assetsBaseUrl = window.dc?.assetsBaseUrl ?? "dca://assets/";
 
+// Recursos y actualizaciones (sprint 31, T7): puentes de `window.dc`, o un estado fijo en las
+// capturas (`?assetsDemo=` y `?updateDemo=`, solo con `NODE_ENV=test`).
+const assetsDemo =
+  boot.assetsDemo === undefined ? null : demoAssetsSource(boot.assetsDemo);
+const assetsSource: AssetsSource | null =
+  assetsDemo?.source ?? window.dc?.assets ?? null;
+const updatesSource: UpdatesSource | null =
+  (boot.updateDemo === undefined ? null : demoUpdatesSource(boot.updateDemo)) ??
+  window.dc?.updates ??
+  null;
+
 async function start(): Promise<void> {
+  // Sin recursos instalados no se puede pintar nada (el lang y las ilustraciones salen de
+  // `dca://`): primero la pantalla de descarga.
+  await runAssetsGate(root, {
+    source: assetsSource,
+    updates: updatesSource,
+    ...(assetsDemo === null ? {} : { speedOverride: assetsDemo.speed }),
+  });
   // Ajustes (sprint 30): almacén cargado y atajos montados antes de pintar.
   const settingsStore = await bootSettings(window.dc);
   // El lang (actores, servidores y clases) antes de abrir la sesión, en el idioma guardado. Al
@@ -281,6 +308,12 @@ async function start(): Promise<void> {
         />
       }
       perf={showPerf ? <PerfBadge stats={null} /> : undefined}
+      notices={
+        <>
+          <UpdateNotice source={updatesSource} />
+          <OfflineNotice source={assetsSource} />
+        </>
+      }
     />
   );
   const buildApp = (lang: LangData, services: ShellServices): ReactElement =>

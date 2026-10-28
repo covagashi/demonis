@@ -23,6 +23,10 @@ export interface BootOptions {
   clock?: number | null;
   /** Modo de pruebas (`NODE_ENV=test`, sprint 18): instala `window.__dcTest`. */
   test?: boolean;
+  /** Estado fijo de la pantalla de recursos (capturas del sprint 31; solo con `test`). */
+  assetsDemo?: string;
+  /** Estado fijo del aviso de actualización (capturas del sprint 31; solo con `test`). */
+  updateDemo?: string;
 }
 
 function positiveInt(value: string | null): number | undefined {
@@ -40,7 +44,20 @@ export function parseBootQuery(search: string): BootOptions {
     clockText !== null && /^\d{1,15}$/.test(clockText) && Number(clockText) > 0
       ? Number(clockText)
       : null;
-  const testMode = params.get("test") === "1" ? { test: true } : {};
+  const demoName = (key: string): string | null => {
+    const value = params.get(key);
+    return value !== null && /^[A-Za-z]{1,24}$/.test(value) ? value : null;
+  };
+  const assetsDemo = demoName("assetsDemo");
+  const updateDemo = demoName("updateDemo");
+  const testMode =
+    params.get("test") === "1"
+      ? {
+          test: true,
+          ...(assetsDemo === null ? {} : { assetsDemo }),
+          ...(updateDemo === null ? {} : { updateDemo }),
+        }
+      : {};
   if (sessionId === null || sessionId === "") {
     return { replay: null, perf, ...testMode };
   }
