@@ -27702,6 +27702,50 @@ exports[`fight/duel.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`fight/flags.jsonl > matches snapshot 1`] = `
+[
+  {
+    "fightId": 38,
+    "kind": "map.fightFlagAdd",
+    "sides": [
+      {
+        "alignment": -1,
+        "cell": 329,
+        "id": 38,
+        "teamType": 0,
+      },
+      {
+        "alignment": -1,
+        "cell": 314,
+        "id": -7,
+        "teamType": 1,
+      },
+    ],
+    "type": 4,
+  },
+  {
+    "kind": "map.fightTeam",
+    "member": {
+      "id": 38,
+      "level": 9,
+      "name": "Dcuno",
+    },
+    "op": "add",
+    "teamId": 38,
+  },
+  {
+    "kind": "map.fightTeam",
+    "member": {
+      "id": -1,
+      "level": 2,
+      "name": "31",
+    },
+    "op": "add",
+    "teamId": -7,
+  },
+]
+`;
+
 exports[`fight/pvm.jsonl > matches snapshot 1`] = `
 [
   {
@@ -35722,8 +35766,14 @@ exports[`fight/rejoin.jsonl > matches snapshot 1`] = `
     "state": 3,
   },
   {
-    "kind": "unknown",
-    "raw": "Gt39|+39;Dcdos;1",
+    "kind": "map.fightTeam",
+    "member": {
+      "id": 39,
+      "level": 1,
+      "name": "Dcdos",
+    },
+    "op": "add",
+    "teamId": 39,
   },
   {
     "kind": "inventory.pods",
@@ -46369,8 +46419,15 @@ exports[`hdv/itemset.jsonl > matches snapshot 1`] = `
     "xp": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "Oa38|,,,,",
+    "accessories": [
+      null,
+      null,
+      null,
+      null,
+      null,
+    ],
+    "id": 38,
+    "kind": "actor.accessories",
   },
   {
     "jobId": null,
@@ -69440,8 +69497,9 @@ exports[`hud/sit.jsonl > matches snapshot 1`] = `
     "msPerHp": 250,
   },
   {
-    "kind": "unknown",
-    "raw": "eUK38|1",
+    "emote": 1,
+    "id": 38,
+    "kind": "actor.emote",
   },
   {
     "actorId": 38,
@@ -70017,8 +70075,15 @@ exports[`item/drop.jsonl > matches snapshot 1`] = `
     "used": 251,
   },
   {
-    "kind": "unknown",
-    "raw": "GDO+299;289;0",
+    "kind": "map.groundObjects",
+    "objects": [
+      {
+        "cell": 299,
+        "mode": 0,
+        "templateId": 289,
+      },
+    ],
+    "op": "add",
   },
   {
     "kind": "inventory.pods",
@@ -71113,8 +71178,15 @@ exports[`item/equip-ring.jsonl > matches snapshot 1`] = `
     "xp": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "Oa38|,,,,",
+    "accessories": [
+      null,
+      null,
+      null,
+      null,
+      null,
+    ],
+    "id": 38,
+    "kind": "actor.accessories",
   },
   {
     "jobId": null,
@@ -75851,8 +75923,15 @@ exports[`item/inventory-basic.jsonl > matches snapshot 1`] = `
     "xp": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "Oa39|,,,,",
+    "accessories": [
+      null,
+      null,
+      null,
+      null,
+      null,
+    ],
+    "id": 39,
+    "kind": "actor.accessories",
   },
   {
     "jobId": null,
@@ -76990,8 +77069,15 @@ exports[`item/quickset-cycle.jsonl > matches snapshot 1`] = `
     "xp": 0,
   },
   {
-    "kind": "unknown",
-    "raw": "Oa38|,,,,",
+    "accessories": [
+      null,
+      null,
+      null,
+      null,
+      null,
+    ],
+    "id": 38,
+    "kind": "actor.accessories",
   },
   {
     "jobId": null,

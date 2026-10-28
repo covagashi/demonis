@@ -81,7 +81,9 @@ export type {
 export type {
   AccessoriesWire,
   AccessoryWire,
+  ActorAccessoriesPacket,
   ActorDirectionPacket,
+  ActorEmotePacket,
   ActorListPacket,
   ActorPacket,
   ActorType,
@@ -415,6 +417,13 @@ export type {
   MapDataFullPacket,
   MapDataPacket,
   MapFightCountPacket,
+  MapFightFlagAddPacket,
+  MapFightFlagRemovePacket,
+  MapFightFlagSide,
+  MapFightTeamMember,
+  MapFightTeamPacket,
+  MapGroundObject,
+  MapGroundObjectsPacket,
   MapLoadedPacket,
   MapPacket,
 } from "./packets/map";

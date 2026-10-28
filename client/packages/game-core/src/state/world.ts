@@ -8,13 +8,15 @@
 
 import { type CraftSystemsState, createCraftSystemsState } from "./craft";
 import { createHouseSystemsState, type HouseSystemsState } from "./house";
+import { createMapSceneState, type MapSceneSystemsState } from "./mapScene";
 import { createMountState, type MountState, type ParkState } from "./mount";
 import { createServerTimeState, type ServerTimeState } from "./serverTime";
 import type { ZaapState } from "./zaap";
 
 export interface WorldSystemsState
   extends HouseSystemsState,
-    CraftSystemsState {
+    CraftSystemsState,
+    MapSceneSystemsState {
   zaap: ZaapState;
   mount: MountState;
   park: ParkState;
@@ -26,6 +28,7 @@ export function createWorldSystemsState(): WorldSystemsState {
   return {
     ...createHouseSystemsState(),
     ...createCraftSystemsState(),
+    mapScene: createMapSceneState(),
     zaap: null,
     mount: createMountState(),
     park: null,

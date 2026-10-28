@@ -1,5 +1,5 @@
 import type { FamilyEntry } from "../entry";
-import { at, fail, int, nonEmpty, rest } from "../fields";
+import { at, fail, int, nonEmpty, rest, splitExact } from "../fields";
 
 /**
  * Familia `map`. Fuentes relativas a `02-game/src/`.
@@ -70,6 +70,77 @@ export interface MapObjectFramesPacket {
   entries: MapObjectFrameEntry[];
 }
 
+/** Un bando de las espadas de pelea: `<id>;<celda>;<tipoEquipo>;<alineación>`. */
+export interface MapFightFlagSide {
+  /** Id del jefe del bando (jugador, grupo de monstruos, recaudador; negativo en monstruos). */
+  id: number;
+  cell: number;
+  /** `0` jugador, `1` monstruos, `3` recaudador (`Fight.java:495,760`). */
+  teamType: number;
+  /** Alineación del bando; `-1` si no tiene. */
+  alignment: number;
+}
+
+/**
+ * `Gc+<idPelea>;<tipo>|<bando 1>|<bando 2>`: espadas de una pelea en el mapa
+ * (`GAME_SEND_GAME_ADDFLAG_PACKET_TO_MAP`, `common/SocketManager.java:519-532`; llamadas en
+ * `fight/Fight.java:203,329,495,760,855`). `type` es el `arg1`: `0` duelo o agresión, `4` contra
+ * monstruos, `5` contra recaudador.
+ */
+export interface MapFightFlagAddPacket {
+  kind: "map.fightFlagAdd";
+  fightId: number;
+  type: number;
+  sides: readonly [MapFightFlagSide, MapFightFlagSide];
+}
+
+/** `Gc-<idPelea>`: quita las espadas (`common/SocketManager.java:534-539`). */
+export interface MapFightFlagRemovePacket {
+  kind: "map.fightFlagRemove";
+  fightId: number;
+}
+
+/** Miembro de un equipo de las espadas: `<id>;<nombre>;<nivel>`. */
+export interface MapFightTeamMember {
+  id: number;
+  name: string;
+  level: number;
+}
+
+/**
+ * `Gt<idEquipo>|+<id>;<nombre>;<nivel>` / `Gt<idEquipo>|-<id>;<nombre>;<nivel>`: un luchador entra
+ * o sale del equipo cuya espada se ve en el mapa (`common/SocketManager.java:541-562`). El id del
+ * equipo es el del jefe del bando (el de `Gc+`).
+ */
+export interface MapFightTeamPacket {
+  kind: "map.fightTeam";
+  teamId: number;
+  op: "add" | "remove";
+  member: MapFightTeamMember;
+}
+
+/**
+ * Objeto en una celda: `<celda>;<plantilla>;<modo>[;<durabilidad>;<clave>]`. `mode` `0` = objeto
+ * del suelo, `1` = objeto del cercado (`area/map/GameMap.java:2228-2252`). El par opcional va tal
+ * cual lo escribe `getObjDurable` (`value;key`), sin interpretar.
+ */
+export interface MapGroundObject {
+  cell: number;
+  templateId: number;
+  mode: number;
+  durability?: readonly [number, number];
+}
+
+/**
+ * `GDO+<objeto>[|<objeto>...]` / `GDO-<objeto>`: objetos del suelo o del cercado que aparecen o
+ * desaparecen (`common/SocketManager.java:2125-2138`, `693-698`; `area/map/GameMap.java:2228-2252`).
+ */
+export interface MapGroundObjectsPacket {
+  kind: "map.groundObjects";
+  op: "add" | "remove";
+  objects: readonly MapGroundObject[];
+}
+
 /**
  * `GDD<máscara>`: capacidades del mapa tras cargarlo (`game/GameClient.java:7354`;
  * `area/map/GameMap.java:1090-1115`, `getCapabilitiesCompiled`). Bits: 1 sin agresión, 2 arena,
@@ -97,6 +168,10 @@ export type MapPacket =
   | MapLoadedPacket
   | MapFightCountPacket
   | MapObjectFramesPacket
+  | MapFightFlagAddPacket
+  | MapFightFlagRemovePacket
+  | MapFightTeamPacket
+  | MapGroundObjectsPacket
   | MapCapabilitiesPacket;
 
 // common/SocketManager.java:332-349; area/map/GameMap.java:1150-1152
@@ -162,6 +237,92 @@ function parseObjectFrames(line: string): MapObjectFramesPacket {
   return { kind: "map.objectFrames", entries };
 }
 
+function parseFlagSide(text: string, what: string): MapFightFlagSide {
+  const f = text.split(";");
+  if (f.length !== 4)
+    fail(`${what}: se esperaban 4 campos, llegaron ${f.length}`);
+  return {
+    id: int(f[0], `${what}.id`),
+    cell: int(f[1], `${what}.cell`),
+    teamType: int(f[2], `${what}.teamType`),
+    alignment: int(f[3], `${what}.alignment`),
+  };
+}
+
+// common/SocketManager.java:519-532
+function parseFightFlagAdd(line: string): MapFightFlagAddPacket {
+  const f = rest(line, "Gc+").split("|");
+  if (f.length !== 3) fail(`Gc+: se esperaban 3 trozos, llegaron ${f.length}`);
+  const [fightId, type] = splitExact(f[0] ?? "", ";", 2, "Gc+");
+  return {
+    kind: "map.fightFlagAdd",
+    fightId: int(fightId, "Gc+.fightId"),
+    type: int(type, "Gc+.type"),
+    sides: [
+      parseFlagSide(f[1] ?? "", "Gc+.side1"),
+      parseFlagSide(f[2] ?? "", "Gc+.side2"),
+    ],
+  };
+}
+
+// common/SocketManager.java:534-539
+function parseFightFlagRemove(line: string): MapFightFlagRemovePacket {
+  return {
+    kind: "map.fightFlagRemove",
+    fightId: int(rest(line, "Gc-"), "Gc-.fightId"),
+  };
+}
+
+// common/SocketManager.java:541-562
+function parseFightTeam(line: string): MapFightTeamPacket {
+  const [teamId, body] = splitExact(rest(line, "Gt"), "|", 2, "Gt");
+  const sign = body.charAt(0);
+  if (sign !== "+" && sign !== "-") fail("Gt: se esperaba `+` o `-`");
+  const [id, name, level] = splitExact(body.slice(1), ";", 3, "Gt.member");
+  return {
+    kind: "map.fightTeam",
+    teamId: int(teamId, "Gt.teamId"),
+    op: sign === "+" ? "add" : "remove",
+    member: {
+      id: int(id, "Gt.id"),
+      name: nonEmpty(name, "Gt.name"),
+      level: int(level, "Gt.level"),
+    },
+  };
+}
+
+// common/SocketManager.java:2125-2138; area/map/GameMap.java:2228-2252
+function parseGroundObjects(line: string): MapGroundObjectsPacket {
+  const body = rest(line, "GDO");
+  const sign = body.charAt(0);
+  if (sign !== "+" && sign !== "-") fail("GDO: se esperaba `+` o `-`");
+  const objects: MapGroundObject[] = [];
+  for (const raw of body.slice(1).split("|")) {
+    const f = raw.split(";");
+    if (f.length !== 3 && f.length !== 5) {
+      fail(`GDO: se esperaban 3 o 5 campos, llegaron ${f.length}`);
+    }
+    const base = {
+      cell: int(f[0], "GDO.cell"),
+      templateId: int(f[1], "GDO.templateId"),
+      mode: int(f[2], "GDO.mode"),
+    };
+    objects.push(
+      f.length === 5
+        ? {
+            ...base,
+            durability: [int(f[3], "GDO.durability"), int(f[4], "GDO.key")],
+          }
+        : base,
+    );
+  }
+  return {
+    kind: "map.groundObjects",
+    op: sign === "+" ? "add" : "remove",
+    objects,
+  };
+}
+
 // game/GameClient.java:7354; area/map/GameMap.java:1090-1115
 function parseCapabilities(line: string): MapCapabilitiesPacket {
   const mask = int(rest(line, "GDD"), "GDD.mask");
@@ -183,7 +344,7 @@ function parseCapabilities(line: string): MapCapabilitiesPacket {
   };
 }
 
-/** Entradas de la familia (`GDM`, `GDK`, `GDF`, `fC`, `GDD`). */
+/** Entradas de la familia (`GDM`, `GDK`, `GDF`, `fC`, `GDD`, `Gc+`, `Gc-`, `Gt`, `GDO`). */
 export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
   {
     prefix: "GDD",
@@ -217,5 +378,30 @@ export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
     kind: "map.fightCount",
     source: "common/SocketManager.java:479-483,511-515",
     parse: parseFightCount,
+  },
+  {
+    prefix: "Gc+",
+    kind: "map.fightFlagAdd",
+    source: "common/SocketManager.java:519-532; fight/Fight.java:203",
+    parse: parseFightFlagAdd,
+  },
+  {
+    prefix: "Gc-",
+    kind: "map.fightFlagRemove",
+    source: "common/SocketManager.java:534-539",
+    parse: parseFightFlagRemove,
+  },
+  {
+    prefix: "Gt",
+    kind: "map.fightTeam",
+    source: "common/SocketManager.java:541-562",
+    parse: parseFightTeam,
+  },
+  {
+    prefix: "GDO",
+    kind: "map.groundObjects",
+    source:
+      "common/SocketManager.java:693-698,2125-2138; area/map/GameMap.java:2228-2252",
+    parse: parseGroundObjects,
   },
 ];

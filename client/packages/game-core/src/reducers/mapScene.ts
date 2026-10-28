@@ -1,0 +1,120 @@
+/**
+ * Extras de escena del mapa (sprint 32, T4.2): `Gc`, `Gt` y `GDO` (estado en `state/mapScene.ts`)
+ * y los dos paquetes de actor `Oa` y `eUK` (sobre `SessionState.actors`). Todos devuelven el mismo
+ * `state` si nada cambia.
+ */
+
+import type { ActorWire, PacketOf } from "@dc/protocol";
+import type { MapSceneState } from "../state/mapScene";
+import { createMapSceneState } from "../state/mapScene";
+import type { SessionState } from "../state/types";
+
+function withScene(state: SessionState, mapScene: MapSceneState): SessionState {
+  return { ...state, world: { ...state.world, mapScene } };
+}
+
+/** `Gc+`: alta o sustitución de las espadas de la pelea. */
+export function reduceFightFlagAdd(
+  state: SessionState,
+  packet: PacketOf<"map.fightFlagAdd">,
+): SessionState {
+  const scene = state.world.mapScene;
+  const fightFlags = new Map(scene.fightFlags);
+  fightFlags.set(packet.fightId, {
+    fightId: packet.fightId,
+    type: packet.type,
+    sides: packet.sides,
+  });
+  return withScene(state, { ...scene, fightFlags });
+}
+
+/** `Gc-`: quita las espadas y los miembros de sus dos equipos. */
+export function reduceFightFlagRemove(
+  state: SessionState,
+  packet: PacketOf<"map.fightFlagRemove">,
+): SessionState {
+  const scene = state.world.mapScene;
+  const flag = scene.fightFlags.get(packet.fightId);
+  if (flag === undefined) return state;
+  const fightFlags = new Map(scene.fightFlags);
+  fightFlags.delete(packet.fightId);
+  const fightTeams = new Map(scene.fightTeams);
+  for (const side of flag.sides) fightTeams.delete(side.id);
+  return withScene(state, { ...scene, fightFlags, fightTeams });
+}
+
+/** `Gt`: un luchador entra en (o sale de) un equipo. Sin duplicados por id. */
+export function reduceFightTeam(
+  state: SessionState,
+  packet: PacketOf<"map.fightTeam">,
+): SessionState {
+  const scene = state.world.mapScene;
+  const current = scene.fightTeams.get(packet.teamId) ?? [];
+  const others = current.filter((m) => m.id !== packet.member.id);
+  const members = packet.op === "add" ? [...others, packet.member] : others;
+  if (packet.op === "remove" && others.length === current.length) return state;
+  const fightTeams = new Map(scene.fightTeams);
+  if (members.length === 0) fightTeams.delete(packet.teamId);
+  else fightTeams.set(packet.teamId, members);
+  return withScene(state, { ...scene, fightTeams });
+}
+
+/** `GDO+` / `GDO-`: objetos por celda (un objeto por celda; el último gana). */
+export function reduceGroundObjects(
+  state: SessionState,
+  packet: PacketOf<"map.groundObjects">,
+): SessionState {
+  const scene = state.world.mapScene;
+  if (packet.op === "remove") {
+    if (!packet.objects.some((o) => scene.groundObjects.has(o.cell))) {
+      return state;
+    }
+  }
+  const groundObjects = new Map(scene.groundObjects);
+  for (const object of packet.objects) {
+    if (packet.op === "add") groundObjects.set(object.cell, object);
+    else groundObjects.delete(object.cell);
+  }
+  return withScene(state, { ...scene, groundObjects });
+}
+
+/** Cada `GDM` corto vacía la escena: los paquetes del mapa nuevo llegan después. */
+export function clearMapSceneOnNewMap(state: SessionState): SessionState {
+  const { fightFlags, fightTeams, groundObjects } = state.world.mapScene;
+  if (fightFlags.size + fightTeams.size + groundObjects.size === 0) {
+    return state;
+  }
+  return withScene(state, createMapSceneState());
+}
+
+/**
+ * `Oa`: sustituye los accesorios del `wire` del actor (mismo formato que el campo del `GM`).
+ * Actores sin accesorios (PNJ, recaudadores...) o ausentes: mismo `state`.
+ */
+export function reduceActorAccessories(
+  state: SessionState,
+  packet: PacketOf<"actor.accessories">,
+): SessionState {
+  const actor = state.actors.get(packet.id);
+  if (actor === undefined || !("accessories" in actor.wire)) return state;
+  const wire = { ...actor.wire, accessories: packet.accessories } as ActorWire;
+  const actors = new Map(state.actors);
+  actors.set(packet.id, { ...actor, wire });
+  return { ...state, actors };
+}
+
+/** `eUK`: guarda el último gesto del actor (`0` lo borra). */
+export function reduceActorEmote(
+  state: SessionState,
+  packet: PacketOf<"actor.emote">,
+): SessionState {
+  const actor = state.actors.get(packet.id);
+  if (actor === undefined || (actor.emote ?? 0) === packet.emote) return state;
+  const { emote: _previous, ...base } = actor;
+  const actors = new Map(state.actors);
+  actors.set(
+    packet.id,
+    packet.emote === 0 ? base : { ...base, emote: packet.emote },
+  );
+  return { ...state, actors };
+}
