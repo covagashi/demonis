@@ -1,6 +1,6 @@
 /**
  * Extras de escena del mapa (sprint 32, T4.2): espadas de peleas, equipos de esas espadas y
- * objetos en el suelo o del cercado. Solo datos planos; el dibujo en el mundo es H19 y H25 del
+ * objetos en el suelo o del cercado (T4.3 añade las marcas de celda `Gf`). Solo datos planos; el dibujo en el mundo es H19 y H25 del
  * backlog. Se vacían en cada `GDM` (`reducers/mapScene.ts`).
  */
 
@@ -25,6 +25,8 @@ export interface MapSceneState {
   fightTeams: ReadonlyMap<number, readonly MapFightTeamMember[]>;
   /** Objetos del suelo y del cercado por celda (`GDO`). */
   groundObjects: ReadonlyMap<number, MapGroundObject>;
+  /** Última celda marcada en la pelea por luchador (`Gf`, sprint 32 T4.3); el id puede ser negativo. */
+  cellMarks: ReadonlyMap<number, number>;
 }
 
 export interface MapSceneSystemsState {
@@ -36,5 +38,6 @@ export function createMapSceneState(): MapSceneState {
     fightFlags: new Map(),
     fightTeams: new Map(),
     groundObjects: new Map(),
+    cellMarks: new Map(),
   };
 }

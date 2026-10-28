@@ -147,6 +147,12 @@ function parseChange(line: string): ItemChangePacket {
   return { kind: "item.change", item: parseItemString(rest(line, "OCO")) };
 }
 
+// common/SocketManager.java:113-118 (`GAME_SEND_UPDATE_ITEM`: `"OC|" + parseItem()`, mismo
+// objeto que el de `OCO`; object/GameObject.java:902-909)
+function parseUpdate(line: string): ItemChangePacket {
+  return { kind: "item.change", item: parseItemString(rest(line, "OC|")) };
+}
+
 // common/SocketManager.java:1528-1533
 function parseRemove(line: string): ItemRemovePacket {
   return { kind: "item.remove", guid: int(rest(line, "OR"), "OR.guid") };
@@ -274,7 +280,7 @@ function parseQuickSetsLegacy(line: string): ItemQuickSetsLegacyPacket {
   return { kind: "item.quickSetsLegacy", sets };
 }
 
-/** Entradas de la familia (`OAKO`, `OCO`, `OR`, `OQ`, `OM`, `OAE`, `OdE`, `OT`, `OS+`, `OS-`, `xC`, `Os`). */
+/** Entradas de la familia (`OAKO`, `OCO`, `OC|`, `OR`, `OQ`, `OM`, `OAE`, `OdE`, `OT`, `OS+`, `OS-`, `xC`, `Os`). */
 export const ITEM_ENTRIES: readonly FamilyEntry<ItemPacket>[] = [
   {
     prefix: "OAKO",
@@ -288,6 +294,12 @@ export const ITEM_ENTRIES: readonly FamilyEntry<ItemPacket>[] = [
     kind: "item.change",
     source: "common/SocketManager.java:238-244",
     parse: parseChange,
+  },
+  {
+    prefix: "OC|",
+    kind: "item.change",
+    source: "common/SocketManager.java:113-118; object/GameObject.java:902-909",
+    parse: parseUpdate,
   },
   {
     prefix: "OR",

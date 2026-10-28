@@ -35,7 +35,7 @@ mapa, objetos en el suelo, gestos) es P1 y va aparte.
 |---|---|---|
 | Clases del Flash | 57 parcial, 128 falta | 84 hecho, 19 parcial, 38 falta, 44 noAplica (185, ninguna sin revisar) |
 | Protocolo | 131 falta, 10 desconocido, 6 excluido, 1 prefijo sin fila (`YRC`) | 68 falta, 11 desconocido, 71 excluido (64 propuestas nuevas, `signedBy: null`); filas nuevas `YRC`, `dCK` y `TC` |
-| Huecos | - | 11 P0, 15 P1 y 27 P2 (tabla «Huecos») |
+| Huecos | - | 13 P0, 15 P1 y 27 P2 (tabla «Huecos») |
 
 Hay 11 P0, uno más del límite del paso 4 de T3: el sprint queda `PARCIAL` por esta tarea y la sección «Plan de T4» los
 reparte en dos subtareas de un agente cada una (ninguno necesita más de un día).
@@ -117,6 +117,8 @@ con su gravedad, paso de T4).
 | H10 | `Oa` S→C | Accesorios de un actor tras equipar (`Oa<id>|<accesorios>`) sin parser: el aspecto de los demás no cambia | P0 | T4.2 |
 | H13 | `GDO` S→C | Objetos en el suelo y del cercado (`GDO+<celda>;<objeto>;<n>`) sin parser | P0 | T4.2 |
 | H14 | `eUK` S→C | Gesto de un actor (sentarse, saludar; `eUK<id>|<gesto>`) sin parser | P0 | T4.2 |
+| H54 | `OC\|` S→C | Actualización de un objeto del inventario (`OC\|<objeto>`, `SocketManager.java:113-118`) sin parser; lo halló la prueba de resistencia de T6 (8 `unknown`) | P0 | T4.3 |
+| H55 | `Gf` S→C | Casilla marcada en la pelea (`Gf<id>\|<celda>`, `SocketManager.java:1904-1921`) sin parser; lo halló la prueba de resistencia de T6 (3 `unknown`) | P0 | T4.3 |
 | H15 | MainMenu, AskMainMenu, `HS` | Sin menú de juego para desconectar, cambiar de personaje (`HS`, D §3.20 «Necesario») o salir; solo cerrando la ventana | P1 | backlog |
 | H16 | DocumentBook, DocumentParchment, DocumentRoadSign, `dCK`, `dV` | Carteles, libros y pistas de caza (`InteractiveObject.java:240-305`) no se abren | P1 | backlog |
 | H17 | Tutorial, AskGameBegin, `TC`, `TV` | El minijuego del PNJ de pago (respuesta 1273, acción 36) deja al personaje en `IN_TUTORIAL` y ausente hasta reconectar, porque nadie contesta `TV` | P1 | backlog |
@@ -160,7 +162,7 @@ con su gravedad, paso de T4).
 | H52 | Capturas propias | Sin captura en modo réplica de apodo, cola y carga | P2 | backlog |
 | H53 | Comparación con el Flash | HDV sin botón «Cerrar» en el pie; iconos de categoría de logros distintos | P2 | backlog |
 
-Recuento: P0 11 (H01 a H03, H05 a H10, H13, H14), P1 15 (H04, H11, H12, H15 a H26) y P2 27 (H27 a H53). Ninguno necesita
+Recuento: P0 13 (H01 a H03, H05 a H10, H13, H14, H54, H55), P1 15 (H04, H11, H12, H15 a H26) y P2 27 (H27 a H53). Ninguno necesita
 más de un día salvo los P1 de mercantes (H21) y el taller seguro (H23), que son ventanas nuevas.
 
 ## Protocolo
@@ -168,7 +170,7 @@ más de un día salvo los P1 de mercantes (H21) y el taller seguro (H23), que so
 Cada fila `falta` o `desconocido` de `protocol.md` tiene gravedad o exclusión propuesta. Las exclusiones nuevas están en
 `exclusions.json` con su motivo y `signedBy: null` (las firma el usuario en T7; respuesta a la pregunta 3 del sprint).
 
-**Desconocido (11, P0):** `eL`, `ZS`, `al`, `YRC`, `GDD`, `EW` (H01 a H07) y `Gc`, `Gt`, `Oa`, `GDO`, `eUK` (H08 a H14).
+**Desconocido (13, P0):** `eL`, `ZS`, `al`, `YRC`, `GDD`, `EW` (H01 a H07) y `Gc`, `Gt`, `Oa`, `GDO`, `eUK` (H08 a H14), y `OC|`, `Gf` (H54, H55: añadidos por T4.3 tras la prueba de resistencia de T6).
 
 **Falta (68):**
 
@@ -256,6 +258,11 @@ líneas `unknown` vienen de `fixtures/golden/**` y `fixtures/scenarios/**`), as�
   `Oa replaces actor accessories` en `packages/game-core/test/reducers/`. Hoy fallan con la línea `Oa38|,,,,` y las de
   `Gc+38;4|…`, `Gt38|+38;Dcuno;9`, `GDO+299;289;0` y `eUK38|1`.
 - **Check:** `pnpm parity` con 0 `desconocido`; `pnpm check` en verde.
+
+### T4.3: `OC|` y `Gf` de la prueba de resistencia (SONNET)
+
+- **Huecos:** H54, H55. Test: `OC| and Gf are never unknown` (`packages/protocol/test/golden/updateAndMark.test.ts`).
+  Informe: `sprints/reports/sprint-32-t4c.md`.
 
 Después de T4.1 y T4.2, T4 copia los P1 y P2 de la tabla «Huecos» a `docs/backlog.md` (sección «Sprint 32: huecos de
 paridad»), cada uno con su número y gravedad.

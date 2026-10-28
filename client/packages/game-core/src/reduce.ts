@@ -103,6 +103,7 @@ import {
   clearMapSceneOnNewMap,
   reduceActorAccessories,
   reduceActorEmote,
+  reduceCellMark,
   reduceFightFlagAdd,
   reduceFightFlagRemove,
   reduceFightTeam,
@@ -236,6 +237,8 @@ function reducePacket(
       return reduceFightTeam(state, packet);
     case "map.groundObjects":
       return reduceGroundObjects(state, packet);
+    case "map.cellMark":
+      return reduceCellMark(state, packet);
     case "move.action":
       return state.fight === null
         ? reduceDuel(reduceMoveAction(state, packet, now), packet)

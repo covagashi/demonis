@@ -78,10 +78,26 @@ export function reduceGroundObjects(
   return withScene(state, { ...scene, groundObjects });
 }
 
+/** `Gf`: guarda la última celda marcada por el luchador. Misma marca: mismo `state`. */
+export function reduceCellMark(
+  state: SessionState,
+  packet: PacketOf<"map.cellMark">,
+): SessionState {
+  const scene = state.world.mapScene;
+  if (scene.cellMarks.get(packet.fighterId) === packet.cell) return state;
+  const cellMarks = new Map(scene.cellMarks);
+  cellMarks.set(packet.fighterId, packet.cell);
+  return withScene(state, { ...scene, cellMarks });
+}
+
 /** Cada `GDM` corto vacía la escena: los paquetes del mapa nuevo llegan después. */
 export function clearMapSceneOnNewMap(state: SessionState): SessionState {
-  const { fightFlags, fightTeams, groundObjects } = state.world.mapScene;
-  if (fightFlags.size + fightTeams.size + groundObjects.size === 0) {
+  const { fightFlags, fightTeams, groundObjects, cellMarks } =
+    state.world.mapScene;
+  if (
+    fightFlags.size + fightTeams.size + groundObjects.size + cellMarks.size ===
+    0
+  ) {
     return state;
   }
   return withScene(state, createMapSceneState());

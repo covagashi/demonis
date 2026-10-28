@@ -25008,6 +25008,21 @@ exports[`exchange/trade-full.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`fight/cellmark.jsonl > matches snapshot 1`] = `
+[
+  {
+    "cell": 268,
+    "fighterId": -4,
+    "kind": "map.cellMark",
+  },
+  {
+    "cell": 300,
+    "fighterId": 12,
+    "kind": "map.cellMark",
+  },
+]
+`;
+
 exports[`fight/duel.jsonl > matches snapshot 1`] = `
 [
   {
@@ -83884,6 +83899,33 @@ exports[`item/rarity.jsonl > matches snapshot 1`] = `
       },
     ],
     "kind": "item.add",
+  },
+]
+`;
+
+exports[`item/update.jsonl > matches snapshot 1`] = `
+[
+  {
+    "item": {
+      "effects": [
+        {
+          "id": 805,
+          "p1": 2026,
+          "p2": 928,
+          "p3": 924,
+        },
+      ],
+      "guid": 512237,
+      "position": -1,
+      "quantity": 1,
+      "rarity": {
+        "raw": 100,
+        "tier": 0,
+      },
+      "raw": "7d0ed~27df~1~~325#7ea#3a0#39c~100",
+      "templateId": 10207,
+    },
+    "kind": "item.change",
   },
 ]
 `;
