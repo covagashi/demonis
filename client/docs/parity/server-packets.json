@@ -1,0 +1,1444 @@
+[
+  {
+    "prefix": "AB",
+    "dir": "in",
+    "family": "account",
+    "java": "common/SocketManager.java:3037-3090",
+    "note": "AB<id>|<nombre>|<nivel>|<clase>|<sexo>|<gfx>|<c1>|<c2>|<c3>|<items> personaje esclavo enviado al lider; Aa<id> turno del esclavo"
+  },
+  {
+    "prefix": "AC",
+    "dir": "in",
+    "family": "account",
+    "java": "common/SocketManager.java:2935-2938",
+    "note": "AC<clase> cambio de clase"
+  },
+  {
+    "prefix": "AI",
+    "dir": "in",
+    "family": "account",
+    "java": "common/SocketManager.java:2950-2953",
+    "note": "AI<id> cambio de id (Demonis)"
+  },
+  {
+    "prefix": "AN",
+    "dir": "in",
+    "family": "account",
+    "java": "common/SocketManager.java:1575-1578",
+    "note": "AN<nivel> subida de nivel"
+  },
+  {
+    "prefix": "AR",
+    "dir": "in",
+    "family": "char",
+    "java": "common/SocketManager.java:299-303",
+    "note": "AR6bk restricciones; AR3K"
+  },
+  {
+    "prefix": "Aa",
+    "dir": "in",
+    "family": "account",
+    "java": "common/SocketManager.java:3037-3090",
+    "note": "AB<id>|<nombre>|<nivel>|<clase>|<sexo>|<gfx>|<c1>|<c2>|<c3>|<items> personaje esclavo enviado al lider; Aa<id> turno del esclavo"
+  },
+  {
+    "prefix": "Ab",
+    "dir": "in",
+    "family": "account",
+    "java": "common/SocketManager.java:1580-1588",
+    "note": "variante corta de stats / refresco de barra XP (ver 3.7)"
+  },
+  {
+    "prefix": "Ak",
+    "dir": "in",
+    "family": "account",
+    "java": "common/SocketManager.java:1580-1588",
+    "note": "variante corta de stats / refresco de barra XP (ver 3.7)"
+  },
+  {
+    "prefix": "As",
+    "dir": "in",
+    "family": "account",
+    "java": "client/Player.java:2877-2921",
+    "note": "3.7"
+  },
+  {
+    "prefix": "BAT2",
+    "dir": "in",
+    "family": "basic",
+    "java": "common/SocketManager.java:2578-2584",
+    "note": "BAT2|0||<texto> consola admin"
+  },
+  {
+    "prefix": "BD",
+    "dir": "in",
+    "family": "basic",
+    "java": "game/GameClient.java:2225-2234",
+    "note": "BT<msEpoch>, BD<anio>|<mes>|<dia>"
+  },
+  {
+    "prefix": "BN",
+    "dir": "in",
+    "family": "basic",
+    "java": "common/SocketManager.java:1116-1126",
+    "note": "literal"
+  },
+  {
+    "prefix": "BT",
+    "dir": "in",
+    "family": "basic",
+    "java": "game/GameClient.java:2225-2234",
+    "note": "BT<msEpoch>, BD<anio>|<mes>|<dia>"
+  },
+  {
+    "prefix": "BWK",
+    "dir": "in",
+    "family": "basic",
+    "java": "common/SocketManager.java:2320-2324",
+    "note": "BWK<pseudo>|1|<nombre>|<area>"
+  },
+  {
+    "prefix": "CA",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "CB",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "CD",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "CIJ",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "CIV",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "CP",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "CS",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "CW",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "Cb",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "Cp",
+    "dir": "in",
+    "family": "conquest",
+    "java": "common/SocketManager.java:2749-2827",
+    "note": "conquista"
+  },
+  {
+    "prefix": "DCK",
+    "dir": "in",
+    "family": "dialog",
+    "java": "common/SocketManager.java:1466-1484",
+    "note": "DCK<idPnj>, DQ<pregunta>[;<args>]|<resp;...>, DV"
+  },
+  {
+    "prefix": "DQ",
+    "dir": "in",
+    "family": "dialog",
+    "java": "common/SocketManager.java:1466-1484",
+    "note": "DCK<idPnj>, DQ<pregunta>[;<args>]|<resp;...>, DV"
+  },
+  {
+    "prefix": "DV",
+    "dir": "in",
+    "family": "dialog",
+    "java": "common/SocketManager.java:1466-1484",
+    "note": "DCK<idPnj>, DQ<pregunta>[;<args>]|<resp;...>, DV"
+  },
+  {
+    "prefix": "EA",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "EBE",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1486-1522",
+    "note": "compra / venta OK o error"
+  },
+  {
+    "prefix": "EBK",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1486-1522",
+    "note": "compra / venta OK o error"
+  },
+  {
+    "prefix": "ECK",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1426-1440",
+    "note": "ECK<tipo>[|<datos>] apertura de intercambio"
+  },
+  {
+    "prefix": "EH",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:2419-2468",
+    "note": "EHL<categoria>|<plantillas>, EHl<lineas>, EHP<plantilla>|<precioMedio>, EHm<+|-><...>, EHM<+|-><...>"
+  },
+  {
+    "prefix": "EJ",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "EK",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1651-1661",
+    "note": "EK<0|1><id> listo"
+  },
+  {
+    "prefix": "EL",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1442-1458",
+    "note": "EL<lista> (PNJ, banco, cofre, recaudador, tienda, montura, HDV en venta)"
+  },
+  {
+    "prefix": "EMK",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1614-1649",
+    "note": "EMK<O|G><+|-><datos> movimiento local / del otro"
+  },
+  {
+    "prefix": "ERE",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1595-1606",
+    "note": "ERK<yo>|<otro>|<tipo> / ERE<codigo>"
+  },
+  {
+    "prefix": "ERK",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1595-1606",
+    "note": "ERK<yo>|<otro>|<tipo> / ERE<codigo>"
+  },
+  {
+    "prefix": "ESE",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1486-1522",
+    "note": "compra / venta OK o error"
+  },
+  {
+    "prefix": "ESK",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1486-1522",
+    "note": "compra / venta OK o error"
+  },
+  {
+    "prefix": "EV",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1460-1464",
+    "note": "EV[<c>] fin"
+  },
+  {
+    "prefix": "EW",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "Ea",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "Ec",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "Ee",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "Ef",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "Ej",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "Em",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "EmK",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1614-1649",
+    "note": "EMK<O|G><+|-><datos> movimiento local / del otro"
+  },
+  {
+    "prefix": "Eq",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "EsK",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "Ew",
+    "dir": "in",
+    "family": "exchange",
+    "java": "common/SocketManager.java:1898-1945",
+    "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "FA",
+    "dir": "in",
+    "family": "friends",
+    "java": "common/SocketManager.java:1954-1981",
+    "note": "amigos"
+  },
+  {
+    "prefix": "FC",
+    "dir": "in",
+    "family": "fight",
+    "java": "game/GameClient.java:7491",
+    "note": "FC"
+  },
+  {
+    "prefix": "FD",
+    "dir": "in",
+    "family": "friends",
+    "java": "common/SocketManager.java:1954-1981",
+    "note": "amigos"
+  },
+  {
+    "prefix": "FL",
+    "dir": "in",
+    "family": "friends",
+    "java": "common/SocketManager.java:1954-1981",
+    "note": "amigos"
+  },
+  {
+    "prefix": "FO",
+    "dir": "in",
+    "family": "friends",
+    "java": "common/SocketManager.java:1954-1981",
+    "note": "amigos"
+  },
+  {
+    "prefix": "FS",
+    "dir": "in",
+    "family": "friends",
+    "java": "common/SocketManager.java:1954-1981",
+    "note": "amigos"
+  },
+  {
+    "prefix": "GA",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:683-691",
+    "note": "GA<idAccion>;<tipo>;<idActor>;<datos>"
+  },
+  {
+    "prefix": "GAF",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:988-1000",
+    "note": "GAS<id> / GAF<n>|<id>"
+  },
+  {
+    "prefix": "GAS",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:988-1000",
+    "note": "GAS<id> / GAF<n>|<id>"
+  },
+  {
+    "prefix": "GDC",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:1393-1405",
+    "note": "GDC<celda> o GDC<celda>;<datos10><mascara>;<permanente> (cambio de celda)"
+  },
+  {
+    "prefix": "GDD",
+    "dir": "in",
+    "family": "map",
+    "java": "game/GameClient.java:7291",
+    "note": "GDD<capabilitiesCompiladas>"
+  },
+  {
+    "prefix": "GDE",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:700-711",
+    "note": "GDE|<datos>"
+  },
+  {
+    "prefix": "GDF",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:1780-1793",
+    "note": "GDF|<celda>;<estado>;<interactivo> (puede repetirse |<celda>;...); puertas GDF|<celda>;<1-4>[;0]"
+  },
+  {
+    "prefix": "GDK",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:351-355",
+    "note": "GDK"
+  },
+  {
+    "prefix": "GDM",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:332-336",
+    "note": "GDM|<mapId>|<fecha>|<claveHex>"
+  },
+  {
+    "prefix": "GDO",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:2125-2138",
+    "note": "GDO<+|-><celda>;<plantilla>;<0|1>[;<durabilidad>]"
+  },
+  {
+    "prefix": "GDZ",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:1355-1368",
+    "note": "GDZ<+|-><celda>;<tamano>;<color>"
+  },
+  {
+    "prefix": "GE",
+    "dir": "in",
+    "family": "fight",
+    "java": "fight/Fight.java:5251-6620",
+    "note": "GE<msDuracion>[;<estrellas>]|<idIniciador>|<tipo>|<fila>|<fila>..."
+  },
+  {
+    "prefix": "GIC",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:629-640",
+    "note": "GIC|<id>;<celda>;1|<id>;<celda>;1|..."
+  },
+  {
+    "prefix": "GIE",
+    "dir": "in",
+    "family": "map",
+    "java": "common/SocketManager.java:1192-1235",
+    "note": "GIE<tipoEfecto>;<objetivo>;<v1>;<v2>;<v3>;<v4>;<turnos>;<idHechizo>[;<idLanzador>]"
+  },
+  {
+    "prefix": "GJK",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:485-496",
+    "note": "GJK<estado>|<botonCancelar 0/1>|<duelo 0/1>|<espectador 0/1>|<msTiempo>|<tipoCombate>"
+  },
+  {
+    "prefix": "GM",
+    "dir": "in",
+    "family": "map",
+    "java": "fight/Fight.java:211",
+    "note": "GM|<entrada>|<entrada>... donde cada entrada empieza por + (anadir), ~ (modificar) o -<id> (quitar)"
+  },
+  {
+    "prefix": "GP",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:498-509",
+    "note": "GP<celdasEquipo0>|<celdasEquipo1>|<miEquipo>"
+  },
+  {
+    "prefix": "GR",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:721-741",
+    "note": "GR<0|1><id>"
+  },
+  {
+    "prefix": "GS",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:871-888",
+    "note": "GS"
+  },
+  {
+    "prefix": "GTF",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:1128-1140",
+    "note": "GTF<id>"
+  },
+  {
+    "prefix": "GTL",
+    "dir": "in",
+    "family": "fight",
+    "java": "fight/Fight.java:6977-6984",
+    "note": "GTL|<id>|<id>... + \\0"
+  },
+  {
+    "prefix": "GTM",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:908-947",
+    "note": "GTM|<id>;<muerto 0/1>;<pdv>;<PA>;<PM>;<celda o -1 invisible>;;<pdvMax>|... (muerto: <id>;1)"
+  },
+  {
+    "prefix": "GTR",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:1142-1153",
+    "note": "GTR<id>"
+  },
+  {
+    "prefix": "GTS",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:949-968",
+    "note": "GTS<id>|<ms>|<turnoTotal>"
+  },
+  {
+    "prefix": "GV",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:970-974",
+    "note": "GV"
+  },
+  {
+    "prefix": "Gc",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:518-539",
+    "note": "Gc+<idCombate>;<tipo>|<id1>;<celda1>;<equipo;alin>|<id2>;<celda2>;<...> / Gc-<id>"
+  },
+  {
+    "prefix": "Gd",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:2625-2645",
+    "note": "Gd<datos reto>, GdK<id> / GdO<id>"
+  },
+  {
+    "prefix": "Gf",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:1904-1921",
+    "note": "Gf<id>|<celda>"
+  },
+  {
+    "prefix": "Go",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:713-719",
+    "note": "Go<+|-><opcion><idCombate>"
+  },
+  {
+    "prefix": "Gt",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:541-563",
+    "note": "Gt<idEquipo>|<+|-><id>;<nombre>;<nivel>"
+  },
+  {
+    "prefix": "HS",
+    "dir": "in",
+    "family": "heroes",
+    "java": "game/GameClient.java:584",
+    "note": "HS<ticket> ticket de cambio de personaje"
+  },
+  {
+    "prefix": "IC",
+    "dir": "in",
+    "family": "info",
+    "java": "common/SocketManager.java:2379-2396",
+    "note": "IC<x>|<y> brujula / IC| borrar"
+  },
+  {
+    "prefix": "IH",
+    "dir": "in",
+    "family": "info",
+    "java": "common/SocketManager.java:2373-2377",
+    "note": "IH<datos> resaltado de coordenadas"
+  },
+  {
+    "prefix": "ILF",
+    "dir": "in",
+    "family": "info",
+    "java": "client/Player.java:2402-2403",
+    "note": "parada / arranque de regeneracion de vida"
+  },
+  {
+    "prefix": "ILS",
+    "dir": "in",
+    "family": "info",
+    "java": "client/Player.java:2402-2403",
+    "note": "parada / arranque de regeneracion de vida"
+  },
+  {
+    "prefix": "IO",
+    "dir": "in",
+    "family": "info",
+    "java": "common/SocketManager.java:1947-1952",
+    "note": "IO<id>|<datos>"
+  },
+  {
+    "prefix": "IQ",
+    "dir": "in",
+    "family": "info",
+    "java": "common/SocketManager.java:1768-1772",
+    "note": "IQ<id>|<cantidad>"
+  },
+  {
+    "prefix": "Im",
+    "dir": "in",
+    "family": "info",
+    "java": "common/SocketManager.java:758-795",
+    "note": "Im<tipo 0/1/2><idTexto>[;<p1~p2~...>] y varios separados por | (0 info, 1 error)"
+  },
+  {
+    "prefix": "JN",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1774-1778",
+    "note": "oficios: skills, xp, opciones, nivel JN<oficio>|<nivel>"
+  },
+  {
+    "prefix": "JO",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1774-1778",
+    "note": "oficios: skills, xp, opciones, nivel JN<oficio>|<nivel>"
+  },
+  {
+    "prefix": "JS",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1774-1778",
+    "note": "oficios: skills, xp, opciones, nivel JN<oficio>|<nivel>"
+  },
+  {
+    "prefix": "JX",
+    "dir": "in",
+    "family": "job",
+    "java": "common/SocketManager.java:1774-1778",
+    "note": "oficios: skills, xp, opciones, nivel JN<oficio>|<nivel>"
+  },
+  {
+    "prefix": "K",
+    "dir": "in",
+    "family": "house",
+    "java": "common/SocketManager.java:2326-2336",
+    "note": "casas (GAME_SEND_hOUSE) y codigos (GAME_SEND_KODE) con el resto del paquete"
+  },
+  {
+    "prefix": "M",
+    "dir": "in",
+    "family": "info",
+    "java": "common/SocketManager.java:2211-2243",
+    "note": "M0<id>|<params> mensaje al desconectar; M1<id>|<params>|<nombre> caja; M145|<texto> panel"
+  },
+  {
+    "prefix": "OAEL",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:1569-1573",
+    "note": "error al anadir"
+  },
+  {
+    "prefix": "OAKO",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:1511-1515",
+    "note": "OAKO<objeto parseItem> anadir objeto"
+  },
+  {
+    "prefix": "OC",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:113-118",
+    "note": "OC|<objeto>"
+  },
+  {
+    "prefix": "OCK",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:128-143",
+    "note": "OCK<objeto con look>"
+  },
+  {
+    "prefix": "OCO",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:241-245",
+    "note": "OCO<objeto parseItem> actualizar objeto"
+  },
+  {
+    "prefix": "OM",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:1541-1548",
+    "note": "OM<guid>|<posicion o vacio>"
+  },
+  {
+    "prefix": "OQ",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:1504-1509",
+    "note": "OQ<guid>|<cantidad>"
+  },
+  {
+    "prefix": "OR",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:1529-1533",
+    "note": "OR<guid> quitar objeto"
+  },
+  {
+    "prefix": "OS",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:2005-2066",
+    "note": "OS+<pano>|<plantillas;>|<efectos> / OS-<pano>"
+  },
+  {
+    "prefix": "OT",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:311-317",
+    "note": "OT[<oficio>] herramienta equipada"
+  },
+  {
+    "prefix": "Oa",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:606-627",
+    "note": "Oa<id>|<accesorios> (aspecto tras equipar, al mapa)"
+  },
+  {
+    "prefix": "OdE",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:1535-1539",
+    "note": "error al destruir"
+  },
+  {
+    "prefix": "OrA",
+    "dir": "in",
+    "family": "item",
+    "java": "client/Player.java:223-245",
+    "note": "atajos de inventario"
+  },
+  {
+    "prefix": "OrM",
+    "dir": "in",
+    "family": "item",
+    "java": "game/GameClient.java:8505-8577",
+    "note": "Barra de accesos rápidos de objetos (inventory_shortcuts)"
+  },
+  {
+    "prefix": "OrR",
+    "dir": "in",
+    "family": "item",
+    "java": "client/Player.java:223-245",
+    "note": "atajos de inventario"
+  },
+  {
+    "prefix": "Ow",
+    "dir": "in",
+    "family": "item",
+    "java": "common/SocketManager.java:305-309",
+    "note": "Ow<pods>|<podsMax>"
+  },
+  {
+    "prefix": "PCK",
+    "dir": "in",
+    "family": "party",
+    "java": "common/SocketManager.java:1682-1687",
+    "note": "PCK<nombreJefe>"
+  },
+  {
+    "prefix": "PF",
+    "dir": "in",
+    "family": "party",
+    "java": "common/SocketManager.java:1696-1706",
+    "note": "rechazado / salida PV[<id>] / seguir PF+<id>"
+  },
+  {
+    "prefix": "PIE",
+    "dir": "in",
+    "family": "party",
+    "java": "common/SocketManager.java:1669-1673",
+    "note": "PIE<a|f|n><nombre> (ya en grupo, lleno, no existe)"
+  },
+  {
+    "prefix": "PIK",
+    "dir": "in",
+    "family": "party",
+    "java": "common/SocketManager.java:1675-1680",
+    "note": "PIK<invitador>|<invitado>"
+  },
+  {
+    "prefix": "PL",
+    "dir": "in",
+    "family": "party",
+    "java": "common/SocketManager.java:1689-1694",
+    "note": "PL<idJefe>"
+  },
+  {
+    "prefix": "PM",
+    "dir": "in",
+    "family": "party",
+    "java": "common/SocketManager.java:1708-1745",
+    "note": "PM+<m>|<m>... / PM~<m> / PM-<id>; <m> = <id>;<nombre>;<gfx>;<c1 dec>;<c2 dec>;<c3 dec>;<acc>;<pdv>,<pdvMax>;<nivel>;<iniciativa>;<prospeccion>;0 (colores en **decimal**)"
+  },
+  {
+    "prefix": "PR",
+    "dir": "in",
+    "family": "party",
+    "java": "common/SocketManager.java:1696-1706",
+    "note": "rechazado / salida PV[<id>] / seguir PF+<id>"
+  },
+  {
+    "prefix": "PV",
+    "dir": "in",
+    "family": "party",
+    "java": "common/SocketManager.java:1696-1706",
+    "note": "rechazado / salida PV[<id>] / seguir PF+<id>"
+  },
+  {
+    "prefix": "QL",
+    "dir": "in",
+    "family": "quest",
+    "java": "common/SocketManager.java:2900-2918",
+    "note": "QL<id>;<terminada>;... / QS<id>|<objetivo>|<etapas>|<prev>|<sig>|<dialogo>|<params>"
+  },
+  {
+    "prefix": "QS",
+    "dir": "in",
+    "family": "quest",
+    "java": "common/SocketManager.java:2900-2918",
+    "note": "QL<id>;<terminada>;... / QS<id>|<objetivo>|<etapas>|<prev>|<sig>|<dialogo>|<params>"
+  },
+  {
+    "prefix": "Rd",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:229-255",
+    "note": "montura equipada Re+<datos>/Re-, xp donada, nombre, descripcion, montar, cercado, cerrar"
+  },
+  {
+    "prefix": "Re",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:229-255",
+    "note": "montura equipada Re+<datos>/Re-, xp donada, nombre, descripcion, montar, cercado, cerrar"
+  },
+  {
+    "prefix": "Rn",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:229-255",
+    "note": "montura equipada Re+<datos>/Re-, xp donada, nombre, descripcion, montar, cercado, cerrar"
+  },
+  {
+    "prefix": "Rp",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:229-255",
+    "note": "montura equipada Re+<datos>/Re-, xp donada, nombre, descripcion, montar, cercado, cerrar"
+  },
+  {
+    "prefix": "Rr",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:229-255",
+    "note": "montura equipada Re+<datos>/Re-, xp donada, nombre, descripcion, montar, cercado, cerrar"
+  },
+  {
+    "prefix": "Rv",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:229-255",
+    "note": "montura equipada Re+<datos>/Re-, xp donada, nombre, descripcion, montar, cercado, cerrar"
+  },
+  {
+    "prefix": "Rx",
+    "dir": "in",
+    "family": "mount",
+    "java": "common/SocketManager.java:229-255",
+    "note": "montura equipada Re+<datos>/Re-, xp donada, nombre, descripcion, montar, cercado, cerrar"
+  },
+  {
+    "prefix": "SB",
+    "dir": "in",
+    "family": "spell",
+    "java": "common/SocketManager.java:1048-1051",
+    "note": "SB<efecto>;<hechizo>;<valor> boost de hechizo"
+  },
+  {
+    "prefix": "SC",
+    "dir": "in",
+    "family": "spell",
+    "java": "fight/Fight.java:1951-1981",
+    "note": "**Cambio de control** (OneWindows, invocación controlada, compañero)"
+  },
+  {
+    "prefix": "SF",
+    "dir": "in",
+    "family": "spell",
+    "java": "game/GameClient.java:9990",
+    "note": "mover / quitar de la barra / interfaz olvidar"
+  },
+  {
+    "prefix": "SL",
+    "dir": "in",
+    "family": "spell",
+    "java": "client/Player.java:2236-2263",
+    "note": "3.5 (<id>~<nivel>~<posHex>;)"
+  },
+  {
+    "prefix": "SLA",
+    "dir": "in",
+    "family": "spell",
+    "java": "common/SocketManager.java:3003-3035",
+    "note": "SLA<id>,<hechizo>,<celda>,<cooldown>"
+  },
+  {
+    "prefix": "SM",
+    "dir": "in",
+    "family": "spell",
+    "java": "game/GameClient.java:9990",
+    "note": "mover / quitar de la barra / interfaz olvidar"
+  },
+  {
+    "prefix": "SR",
+    "dir": "in",
+    "family": "spell",
+    "java": "game/GameClient.java:9990",
+    "note": "mover / quitar de la barra / interfaz olvidar"
+  },
+  {
+    "prefix": "SUE",
+    "dir": "in",
+    "family": "spell",
+    "java": "common/SocketManager.java:1162-1173",
+    "note": "SUK<id>~<nivel> / error"
+  },
+  {
+    "prefix": "SUK",
+    "dir": "in",
+    "family": "spell",
+    "java": "common/SocketManager.java:1162-1173",
+    "note": "SUK<id>~<nivel> / error"
+  },
+  {
+    "prefix": "WC",
+    "dir": "in",
+    "family": "zaap",
+    "java": "common/SocketManager.java:2245-2249",
+    "note": "WC<mapaRespawn>|<mapaZaap>;<coste>|... (primer campo = mapa de guardado, NO el actual)"
+  },
+  {
+    "prefix": "WUE",
+    "dir": "in",
+    "family": "zaap",
+    "java": "common/SocketManager.java:2251-2273",
+    "note": "cerrar / error"
+  },
+  {
+    "prefix": "WV",
+    "dir": "in",
+    "family": "zaap",
+    "java": "common/SocketManager.java:2251-2273",
+    "note": "cerrar / error"
+  },
+  {
+    "prefix": "Wc",
+    "dir": "in",
+    "family": "zaap",
+    "java": "common/SocketManager.java:2257-2267",
+    "note": "Wc<mapaActual>|<lista> zaapis / cerrar"
+  },
+  {
+    "prefix": "Wp",
+    "dir": "in",
+    "family": "zaap",
+    "java": "common/SocketManager.java:2731-2739",
+    "note": "prismas"
+  },
+  {
+    "prefix": "Wv",
+    "dir": "in",
+    "family": "zaap",
+    "java": "common/SocketManager.java:2257-2267",
+    "note": "Wc<mapaActual>|<lista> zaapis / cerrar"
+  },
+  {
+    "prefix": "Ww",
+    "dir": "in",
+    "family": "zaap",
+    "java": "common/SocketManager.java:2731-2739",
+    "note": "prismas"
+  },
+  {
+    "prefix": "XC",
+    "dir": "in",
+    "family": "demonis",
+    "java": "common/SocketManager.java:3127-3142",
+    "note": "XC<invocaciones>,<max>|<id>;<id>;..."
+  },
+  {
+    "prefix": "XE",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:1649",
+    "note": "Bestiario **antiguo** por paquetes (el actual no los usa)"
+  },
+  {
+    "prefix": "XF",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:1649",
+    "note": "Bestiario **antiguo** por paquetes (el actual no los usa)"
+  },
+  {
+    "prefix": "XR",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:1649",
+    "note": "Bestiario **antiguo** por paquetes (el actual no los usa)"
+  },
+  {
+    "prefix": "Xr",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:1649",
+    "note": "Bestiario **antiguo** por paquetes (el actual no los usa)"
+  },
+  {
+    "prefix": "YAM",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:528-549",
+    "note": "YEM|<mapId>|<dir>:<celda>,... / YAM|..."
+  },
+  {
+    "prefix": "YDC",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:498-522",
+    "note": "YDC|<clase>|<secundaria>|<permitidas,coma>"
+  },
+  {
+    "prefix": "YEM",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:528-549",
+    "note": "YEM|<mapId>|<dir>:<celda>,... / YAM|..."
+  },
+  {
+    "prefix": "YFM",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:386",
+    "note": "Forjamagia moderna"
+  },
+  {
+    "prefix": "YGS",
+    "dir": "in",
+    "family": "demonis",
+    "java": "feature/gladiatrool/GladiaProtocol.java:18-39",
+    "note": "Gladiatrool"
+  },
+  {
+    "prefix": "YHM",
+    "dir": "in",
+    "family": "demonis",
+    "java": "feature/hdv/HdvMarketProtocol.java:47-71",
+    "note": "HDV «Estadísticas» / ventas filtradas"
+  },
+  {
+    "prefix": "YHQ",
+    "dir": "in",
+    "family": "demonis",
+    "java": "feature/heroes/HeroQuestSync.java:115-166",
+    "note": "Héroes: sincronizar misiones de PNJ"
+  },
+  {
+    "prefix": "YHT",
+    "dir": "in",
+    "family": "demonis",
+    "java": "feature/heroes/HeroTeamProtocol.java:18-38",
+    "note": "Héroes: lectura del equipo y acciones dirigidas"
+  },
+  {
+    "prefix": "YHV",
+    "dir": "in",
+    "family": "demonis",
+    "java": "feature/hdv/HdvHistoryProtocol.java:15-33",
+    "note": "HDV «Mis ventas»"
+  },
+  {
+    "prefix": "YIS",
+    "dir": "in",
+    "family": "demonis",
+    "java": "object/ItemSetPreview.java:15-58",
+    "note": "Pestaña «Panoplia» de la ficha de objeto"
+  },
+  {
+    "prefix": "ZC",
+    "dir": "in",
+    "family": "demonis",
+    "java": "common/SocketManager.java:281-297",
+    "note": "alineacion, cambio, subareas"
+  },
+  {
+    "prefix": "ZHA",
+    "dir": "in",
+    "family": "demonis",
+    "java": "feature/achievements/AchievementRuntime.java:159-224",
+    "note": "Logros (lista, detalle, recompensas, seguidos, contador)"
+  },
+  {
+    "prefix": "ZPR",
+    "dir": "in",
+    "family": "demonis",
+    "java": "PrestigeRuntime.java:41-42",
+    "note": "Prestigio (estado / catálogo)"
+  },
+  {
+    "prefix": "ZS",
+    "dir": "in",
+    "family": "demonis",
+    "java": "common/SocketManager.java:281-297",
+    "note": "alineacion, cambio, subareas"
+  },
+  {
+    "prefix": "aM",
+    "dir": "in",
+    "family": "demonis",
+    "java": "common/SocketManager.java:281-297",
+    "note": "alineacion, cambio, subareas"
+  },
+  {
+    "prefix": "al",
+    "dir": "in",
+    "family": "demonis",
+    "java": "common/SocketManager.java:281-297",
+    "note": "alineacion, cambio, subareas"
+  },
+  {
+    "prefix": "am",
+    "dir": "in",
+    "family": "demonis",
+    "java": "common/SocketManager.java:281-297",
+    "note": "alineacion, cambio, subareas"
+  },
+  {
+    "prefix": "bOC",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:671-674",
+    "note": "bOC<puntos>^<precio> cambio de clase, cerrar panel, nombre confirmado"
+  },
+  {
+    "prefix": "bV",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:671-674",
+    "note": "bOC<puntos>^<precio> cambio de clase, cerrar panel, nombre confirmado"
+  },
+  {
+    "prefix": "bn",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:671-674",
+    "note": "bOC<puntos>^<precio> cambio de clase, cerrar panel, nombre confirmado"
+  },
+  {
+    "prefix": "cC",
+    "dir": "in",
+    "family": "chat",
+    "java": "common/SocketManager.java:287-291",
+    "note": "cC+<canales> / cC<c><s>"
+  },
+  {
+    "prefix": "cMEf",
+    "dir": "in",
+    "family": "chat",
+    "java": "common/SocketManager.java:1413-1417",
+    "note": "cMEf<nombre> destinatario no conectado"
+  },
+  {
+    "prefix": "cMK",
+    "dir": "in",
+    "family": "chat",
+    "java": "common/SocketManager.java:1274-1353",
+    "note": "cMK<canal>|<idEmisor>|<nombre>|<mensaje>|<objetos> (canal vacio = general; F privado recibido, T privado enviado; #,$,%,!,:,?,^,@)"
+  },
+  {
+    "prefix": "cS",
+    "dir": "in",
+    "family": "chat",
+    "java": "common/SocketManager.java:1155-1160",
+    "note": "cS<id>|<smiley>"
+  },
+  {
+    "prefix": "cs",
+    "dir": "in",
+    "family": "chat",
+    "java": "common/SocketManager.java:797-815",
+    "note": "cs<html> mensaje de servidor (ej. <font color='#..'>...</font>)"
+  },
+  {
+    "prefix": "eD",
+    "dir": "in",
+    "family": "basic",
+    "java": "common/SocketManager.java:1419-1424",
+    "note": "eD<id>|<dir>, eUK<id>|<emote>, eUE, eL<lista>"
+  },
+  {
+    "prefix": "eL",
+    "dir": "in",
+    "family": "basic",
+    "java": "common/SocketManager.java:1419-1424",
+    "note": "eD<id>|<dir>, eUK<id>|<emote>, eUE, eL<lista>"
+  },
+  {
+    "prefix": "eUE",
+    "dir": "in",
+    "family": "basic",
+    "java": "common/SocketManager.java:1419-1424",
+    "note": "eD<id>|<dir>, eUK<id>|<emote>, eUE, eL<lista>"
+  },
+  {
+    "prefix": "eUK",
+    "dir": "in",
+    "family": "basic",
+    "java": "common/SocketManager.java:1419-1424",
+    "note": "eD<id>|<dir>, eUK<id>|<emote>, eUE, eL<lista>"
+  },
+  {
+    "prefix": "fC",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:479-483",
+    "note": "fC<n>"
+  },
+  {
+    "prefix": "fD",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:1281-1291",
+    "note": "lista / detalle de combates"
+  },
+  {
+    "prefix": "fL",
+    "dir": "in",
+    "family": "fight",
+    "java": "common/SocketManager.java:1281-1291",
+    "note": "lista / detalle de combates"
+  },
+  {
+    "prefix": "gA",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "gC",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "gI",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "gJ",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "gK",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "gS",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "gT",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "gU",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "gV",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "gn",
+    "dir": "in",
+    "family": "guild",
+    "java": "common/SocketManager.java:2152-2235",
+    "note": "gremio"
+  },
+  {
+    "prefix": "h",
+    "dir": "in",
+    "family": "house",
+    "java": "common/SocketManager.java:2326-2336",
+    "note": "casas (GAME_SEND_hOUSE) y codigos (GAME_SEND_KODE) con el resto del paquete"
+  },
+  {
+    "prefix": "iAE",
+    "dir": "in",
+    "family": "friends",
+    "java": "common/SocketManager.java:2292-2318",
+    "note": "enemigos"
+  },
+  {
+    "prefix": "iAK",
+    "dir": "in",
+    "family": "friends",
+    "java": "common/SocketManager.java:2292-2318",
+    "note": "enemigos"
+  },
+  {
+    "prefix": "iD",
+    "dir": "in",
+    "family": "friends",
+    "java": "common/SocketManager.java:2292-2318",
+    "note": "enemigos"
+  },
+  {
+    "prefix": "iL",
+    "dir": "in",
+    "family": "friends",
+    "java": "common/SocketManager.java:2292-2318",
+    "note": "enemigos"
+  },
+  {
+    "prefix": "w",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:588-759",
+    "note": "wEa;<precio>, wEc;<precio>, wEn;<precio>, wg<anuncio>, wr... (toniques)"
+  },
+  {
+    "prefix": "xC",
+    "dir": "in",
+    "family": "demonis",
+    "java": "common/SocketManager.java:205-214",
+    "note": "xC<n>|<icono>|<nombre> equipos rapidos (xC<n>|0| = borrado)"
+  },
+  {
+    "prefix": "ÑJ",
+    "dir": "in",
+    "family": "demonis",
+    "java": "common/SocketManager.java:1111-1114",
+    "note": "ÑJ<datos> stats de monstruo por defecto (caracter no ASCII)"
+  }
+]

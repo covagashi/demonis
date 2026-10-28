@@ -43,7 +43,7 @@
     },
     "tools/bot": {
       // Los e2e los recoge el proyecto `e2e` de vitest.workspace.ts.
-      "entry": ["e2e/**/*.e2e.ts", "scripts/*.ts"]
+      "entry": ["e2e/**/*.e2e.ts", "scripts/*.ts", "scripts/parity/*.ts"]
     },
     "tools/oracle-proxy": {
       "entry": ["scripts/*.ts"]
