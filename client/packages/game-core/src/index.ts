@@ -395,6 +395,16 @@ export {
   type WorldFollowSnapshot,
 } from "./heroes/index";
 export {
+  flashKeyCodeToKey,
+  HEROES_FLASH_FILES,
+  type HeroesFlashImport,
+  type ImportFileReport,
+  type ImportSkip,
+  importHeroesFlash,
+  mergeRosters,
+  type SettingsPatch,
+} from "./import/heroesFlash";
+export {
   ACHIEVEMENT_BATCH_MAX,
   ACHIEVEMENT_KEYS,
   ACHIEVEMENT_PINNED_REFRESH_MAX,

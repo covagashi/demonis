@@ -20,6 +20,9 @@ import pkg from "../../package.json";
 import {
   ASSETS_BASE_URL,
   type AssetStatus,
+  type ImportHeroesFlashApplied,
+  type ImportHeroesFlashPreview,
+  type ImportMode,
   IPC,
   isProfileKey,
   isStoreKey,
@@ -220,6 +223,22 @@ const bridge: DcBridge = {
     },
     async apply(): Promise<void> {
       await call(IPC.assetsApply);
+    },
+  },
+  importer: {
+    async previewHeroesFlash(): Promise<ImportHeroesFlashPreview> {
+      return (await call(
+        IPC.importHeroesFlashPreview,
+      )) as ImportHeroesFlashPreview;
+    },
+    async applyHeroesFlash(
+      mode: ImportMode,
+    ): Promise<ImportHeroesFlashApplied> {
+      if (mode !== "replace" && mode !== "merge") throw new Error("invalid");
+      return (await call(
+        IPC.importHeroesFlashApply,
+        mode,
+      )) as ImportHeroesFlashApplied;
     },
   },
   updates: {

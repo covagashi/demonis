@@ -45,6 +45,7 @@ import {
   useHeroes,
   useOptionalSnapshot,
 } from "./HeroesHost";
+import { createHeroesFlashImportFlow } from "./heroesFlashImportFlow";
 import { inventoryHeroes } from "./inventoryView";
 import { restoreRows } from "./restoreRows";
 
@@ -116,6 +117,13 @@ export function HeroesPanelView({
     [snapshot.sessions],
   );
   const cards = useHeroCards(ids);
+  const importFlow = useMemo(
+    () =>
+      window.dc?.importer === undefined
+        ? null
+        : createHeroesFlashImportFlow(window.dc.importer, api),
+    [api],
+  );
   const [dialog, setDialog] = useState<DialogState>({ mode: "closed" });
   const [secretsAvailable, setSecretsAvailable] = useState(true);
 
@@ -419,6 +427,7 @@ export function HeroesPanelView({
               void api.saveRoster(next);
             }}
             onConnectComposition={connectComposition}
+            {...(importFlow === null ? {} : { importFlow })}
           />
         }
         onClose={api.close}

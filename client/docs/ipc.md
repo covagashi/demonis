@@ -140,6 +140,8 @@ El renderer no puede abrir sockets a cualquier sitio. Se compara con `endpointKe
 | `assetsRetry` | `dc:assets:retry` | send | (ninguna) | (ninguna) |
 | `assetsApply` | `dc:assets:apply` | invoke | (ninguna) | `AssetsApplyResult` |
 | `assetsProgress` | `dc:assets:progress` | main → renderer | `AssetStatus` | (ninguna) |
+| `importHeroesFlashPreview` | `dc:import:heroesFlashPreview` | invoke | (ninguna) | `ImportHeroesFlashPreviewResult` (abre el selector de carpeta; no escribe) |
+| `importHeroesFlashApply` | `dc:import:heroesFlashApply` | invoke | `"replace" \| "merge"` | `ImportHeroesFlashApplyResult` (escribe en `store` lo previsualizado) |
 
 `DcBridge.version` (de `package.json`), `assetsBaseUrl` (`ASSETS_BASE_URL`) y
 `window.isFocused()` (`document.hasFocus()`) se resuelven en el preload, sin IPC.
