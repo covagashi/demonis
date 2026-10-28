@@ -1,0 +1,1482 @@
+[
+  {
+    "class": "AskAlertServer",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskCancel",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskCustomShortcut",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskGameBegin",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskLinkWarning",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskMainMenu",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskOk",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskOkWait",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskPrivateChat",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskReportMessage",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskSecretAnswer",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskYesNo",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskYesNoIgnore",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AskYesNoWithString",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "AutomaticServer",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Banner",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "hud/Banner",
+    "screenshot": null,
+    "sprint": 28,
+    "status": "parcial"
+  },
+  {
+    "class": "BigStoreBuy",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/hdv",
+    "screenshot": "Demonis/docs/screenshots/hdv-moderne.png",
+    "sprint": 25,
+    "status": "parcial"
+  },
+  {
+    "class": "BigStoreSearch",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/hdv",
+    "screenshot": null,
+    "sprint": 25,
+    "status": "parcial"
+  },
+  {
+    "class": "BigStoreSell",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/hdv",
+    "screenshot": null,
+    "sprint": 25,
+    "status": "parcial"
+  },
+  {
+    "class": "Buff",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "BuffInfos",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "CardsCollection",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "CardsRecycler",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "CardsUpgrader",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "CenterInfo",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "CenterText",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ChallengeMenu",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "CharactersMigration",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ChooseCharacter",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "screens/CharacterSelectScreen",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "ChooseFeed",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ChooseItemSkin",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ChooseNickName",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "screens/NicknameScreen",
+    "screenshot": null,
+    "sprint": 15,
+    "status": "parcial"
+  },
+  {
+    "class": "ChooseReward",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ChooseServer",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "screens/ServerSelectScreen",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "Cinematic",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Conquest",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Craft",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/craft",
+    "screenshot": null,
+    "sprint": 24,
+    "status": "parcial"
+  },
+  {
+    "class": "CrafterCard",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "CrafterList",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "CreateCharacter",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "screens/CharacterCreateScreen",
+    "screenshot": "Demonis/docs/screenshots/classes-modernes.png",
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "CreateGuild",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Debug",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Decraft",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "DirectionChooser",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "DocumentBook",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "DocumentParchment",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "DocumentRoadSign",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "EditPlayer",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Exchange",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/trade",
+    "screenshot": null,
+    "sprint": 22,
+    "status": "parcial"
+  },
+  {
+    "class": "FightChallenge",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "FightOptionButtons",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "FightsInfos",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "FloatingTips",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ForgemagusCraft",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/fm",
+    "screenshot": "Demonis/docs/screenshots/forgemagie-moderne.png",
+    "sprint": 26,
+    "status": "parcial"
+  },
+  {
+    "class": "Friends",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/friends",
+    "screenshot": null,
+    "sprint": 23,
+    "status": "parcial"
+  },
+  {
+    "class": "GameOver",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "GameResult",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "fight/FightResultWindow",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "GameResultLight",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "fight/FightResultCompact",
+    "screenshot": null,
+    "sprint": 18,
+    "status": "parcial"
+  },
+  {
+    "class": "Gifts",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Guild",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/guild",
+    "screenshot": null,
+    "sprint": 23,
+    "status": "parcial"
+  },
+  {
+    "class": "GuildHouseRights",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "GuildMemberInfos",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "HistoryViewerOnCreate",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "HouseIndoor",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/house",
+    "screenshot": null,
+    "sprint": 24,
+    "status": "parcial"
+  },
+  {
+    "class": "HouseSale",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/house",
+    "screenshot": null,
+    "sprint": 24,
+    "status": "parcial"
+  },
+  {
+    "class": "Indicator",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Inventory",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/inventory",
+    "screenshot": null,
+    "sprint": 21,
+    "status": "parcial"
+  },
+  {
+    "class": "InventorySearch",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ItemFound",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ItemSelector",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ItemSummoner",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ItemUtility",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ItemViewer",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "JoinFriend",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "KeyCode",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "KnownledgeBase",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/encyclopedia",
+    "screenshot": "Demonis/docs/screenshots/encyclopedie.png",
+    "sprint": 27,
+    "status": "parcial"
+  },
+  {
+    "class": "Login",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "screens/LoginScreen",
+    "screenshot": null,
+    "sprint": 15,
+    "status": "parcial"
+  },
+  {
+    "class": "MainMenu",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "MakeMimibiote",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "MakeReport",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "MapExplorer",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/worldMap",
+    "screenshot": null,
+    "sprint": 24,
+    "status": "parcial"
+  },
+  {
+    "class": "MapInfos",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "MonsterAndLookSelector",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Mount",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/mount",
+    "screenshot": null,
+    "sprint": 24,
+    "status": "parcial"
+  },
+  {
+    "class": "MountAncestorsViewer",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "MountParkSale",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "MountStorage",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "MountViewer",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "MovableContainerBar",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "NpcDialog",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/dialog",
+    "screenshot": null,
+    "sprint": 22,
+    "status": "parcial"
+  },
+  {
+    "class": "NpcShop",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/shop",
+    "screenshot": null,
+    "sprint": 22,
+    "status": "parcial"
+  },
+  {
+    "class": "Options",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/options",
+    "screenshot": null,
+    "sprint": 30,
+    "status": "parcial"
+  },
+  {
+    "class": "Party",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/party",
+    "screenshot": null,
+    "sprint": 23,
+    "status": "parcial"
+  },
+  {
+    "class": "PayZone",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "PayZoneDialog",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "PayZoneDialog2",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "PlayerInfos",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/characteristics",
+    "screenshot": null,
+    "sprint": 28,
+    "status": "parcial"
+  },
+  {
+    "class": "PlayerShop",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "PlayerShopModifier",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "PopupHexa",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "PopupQuantity",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "PopupQuantityWithDescription",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "PopupText",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Quests",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/quests",
+    "screenshot": null,
+    "sprint": 29,
+    "status": "parcial"
+  },
+  {
+    "class": "Register",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ReportPlayerToModeration",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "SecureCraft",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ServerInformations",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ServerList",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "ServersManagerRetry",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Shortcuts",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "SpellForget",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "SpellInfos",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "SpellViewerOnCreate",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Spells",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/spells",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "SpellsCollection",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "StatsJob",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Storage",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/storage",
+    "screenshot": null,
+    "sprint": 22,
+    "status": "parcial"
+  },
+  {
+    "class": "StringCourse",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Subway",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Survey",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "SurveyNotification",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "SurveyQuestionItem",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "TaxCollectorStorage",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Temporis",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Timeline",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Tips",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "TitleDisplayer",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Tutorial",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Waiting",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "WaitingMessage",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "WaitingQueue",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "Waypoints",
+    "note": "coincidencia por nombre, pendiente de revisión (T3)",
+    "ours": "panels/zaap",
+    "screenshot": null,
+    "sprint": 24,
+    "status": "parcial"
+  },
+  {
+    "class": "Zoom",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "banner.BannerCircleXtra",
+    "note": "subcomponente de Banner",
+    "ours": "hud/Banner",
+    "screenshot": null,
+    "sprint": 28,
+    "status": "parcial"
+  },
+  {
+    "class": "banner.BannerGauge",
+    "note": "subcomponente de Banner",
+    "ours": "hud/Banner",
+    "screenshot": null,
+    "sprint": 28,
+    "status": "parcial"
+  },
+  {
+    "class": "bigstore.BigStorePriceItem",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "bigstore.BigStorePricesGrid",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "bigstore.BigStoreSellFilter",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "charactersmigration.CharactersMigrationItem",
+    "note": "subcomponente de CharactersMigration",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "chat.ChatReplacementPanelsManager",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "chooseserver.ChooseServerListItem",
+    "note": "subcomponente de ChooseServer",
+    "ours": "screens/ServerSelectScreen",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "crafterlist.CrafterListItem",
+    "note": "subcomponente de CrafterList",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "customset.CustomSet",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "customset.CustomSetEdit",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "fightsinfos.FightsInfosFightItem",
+    "note": "subcomponente de FightsInfos",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "fightsinfos.FightsInfosPlayerItem",
+    "note": "subcomponente de FightsInfos",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "friends.FriendsConnectedItem",
+    "note": "subcomponente de Friends",
+    "ours": "panels/friends",
+    "screenshot": null,
+    "sprint": 23,
+    "status": "parcial"
+  },
+  {
+    "class": "friends.FriendsDisconnectedItem",
+    "note": "subcomponente de Friends",
+    "ours": "panels/friends",
+    "screenshot": null,
+    "sprint": 23,
+    "status": "parcial"
+  },
+  {
+    "class": "gameresult.GameResultPlayer",
+    "note": "subcomponente de GameResult",
+    "ours": "fight/FightResultWindow",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "gameresult.GameResultPlayerLight",
+    "note": "subcomponente de GameResult",
+    "ours": "fight/FightResultWindow",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "gameresult.GameResultPlayerLightPVP",
+    "note": "subcomponente de GameResult",
+    "ours": "fight/FightResultWindow",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "gameresult.GameResultPlayerPVP",
+    "note": "subcomponente de GameResult",
+    "ours": "fight/FightResultWindow",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "gameresult.GameResultTeam",
+    "note": "subcomponente de GameResult",
+    "ours": "fight/FightResultWindow",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "gameresult.GameResultTeamLight",
+    "note": "subcomponente de GameResult",
+    "ours": "fight/FightResultWindow",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "gameresult.GameResultTeamLightPVP",
+    "note": "subcomponente de GameResult",
+    "ours": "fight/FightResultWindow",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "gameresult.GameResultTeamPVP",
+    "note": "subcomponente de GameResult",
+    "ours": "fight/FightResultWindow",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "gifts.GiftItem",
+    "note": "subcomponente de Gifts",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "gifts.GiftsSprite",
+    "note": "subcomponente de Gifts",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "inventory.ContainerBackground",
+    "note": "subcomponente de Inventory",
+    "ours": "panels/inventory",
+    "screenshot": null,
+    "sprint": 21,
+    "status": "parcial"
+  },
+  {
+    "class": "inventory.ContainerHighlight",
+    "note": "subcomponente de Inventory",
+    "ours": "panels/inventory",
+    "screenshot": null,
+    "sprint": 21,
+    "status": "parcial"
+  },
+  {
+    "class": "knownledgebase.KnownledgeBaseCategoryItem",
+    "note": "subcomponente de KnownledgeBase",
+    "ours": "panels/encyclopedia",
+    "screenshot": null,
+    "sprint": 27,
+    "status": "parcial"
+  },
+  {
+    "class": "knownledgebase.KnownledgeBaseItem",
+    "note": "subcomponente de KnownledgeBase",
+    "ours": "panels/encyclopedia",
+    "screenshot": null,
+    "sprint": 27,
+    "status": "parcial"
+  },
+  {
+    "class": "login.LoginNewsItem",
+    "note": "subcomponente de Login",
+    "ours": "screens/LoginScreen",
+    "screenshot": null,
+    "sprint": 15,
+    "status": "parcial"
+  },
+  {
+    "class": "mountstorage.MountStorageMountItem",
+    "note": "subcomponente de MountStorage",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "nmr.ModReportCategoryItem",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "nmr.ModReportObjectItem",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "nmr.NewModReportAdmin",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "party.PartyItem",
+    "note": "subcomponente de Party",
+    "ours": "panels/party",
+    "screenshot": null,
+    "sprint": 23,
+    "status": "parcial"
+  },
+  {
+    "class": "playerinfos.PlayerInfosEffectsItem",
+    "note": "subcomponente de PlayerInfos",
+    "ours": "panels/characteristics",
+    "screenshot": null,
+    "sprint": 28,
+    "status": "parcial"
+  },
+  {
+    "class": "quests.QuestsObjectiveItem",
+    "note": "subcomponente de Quests",
+    "ours": "panels/quests",
+    "screenshot": null,
+    "sprint": 29,
+    "status": "parcial"
+  },
+  {
+    "class": "quests.QuestsQuestItem",
+    "note": "subcomponente de Quests",
+    "ours": "panels/quests",
+    "screenshot": null,
+    "sprint": 29,
+    "status": "parcial"
+  },
+  {
+    "class": "quests.QuestsStepItem",
+    "note": "subcomponente de Quests",
+    "ours": "panels/quests",
+    "screenshot": null,
+    "sprint": 29,
+    "status": "parcial"
+  },
+  {
+    "class": "quests.QuestsStepRewardItem",
+    "note": "subcomponente de Quests",
+    "ours": "panels/quests",
+    "screenshot": null,
+    "sprint": 29,
+    "status": "parcial"
+  },
+  {
+    "class": "shortcuts.ShortcutsItem",
+    "note": "subcomponente de Shortcuts",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "spellforget.SpellForgetItem",
+    "note": "subcomponente de SpellForget",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "spells.SpellsItem",
+    "note": "subcomponente de Spells",
+    "ours": "panels/spells",
+    "screenshot": null,
+    "sprint": null,
+    "status": "parcial"
+  },
+  {
+    "class": "spellscollection.SpellUnwrap",
+    "note": "subcomponente de SpellsCollection",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "spellscollection.SpellsCollectionItem",
+    "note": "subcomponente de SpellsCollection",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "subway.SubwayItem",
+    "note": "subcomponente de Subway",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "temporis2.Temporis2TowerStepItem",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "temporis3.TemporisDungeonItem",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "temporis3.TemporisInvadeAreaItem",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "temporis3.TemporisInvadeRankItem",
+    "note": "",
+    "ours": null,
+    "screenshot": null,
+    "sprint": null,
+    "status": "falta"
+  },
+  {
+    "class": "waypoints.WaypointsItem",
+    "note": "subcomponente de Waypoints",
+    "ours": "panels/zaap",
+    "screenshot": null,
+    "sprint": 24,
+    "status": "parcial"
+  }
+]
