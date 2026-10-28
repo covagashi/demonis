@@ -1,0 +1,11 @@
+.notice {
+  position: absolute;
+  right: 0;
+  bottom: calc(30 * var(--u));
+  left: 0;
+  z-index: var(--z-hud);
+  margin: 0;
+  font-size: var(--fs-s);
+  text-align: center;
+  color: var(--c-text-muted);
+}

@@ -30,6 +30,8 @@ export interface AppShellProps {
   fixedScale?: boolean;
   /** Contador de rendimiento de las pantallas previas al juego (`DC_PERF=1`). */
   perf?: ReactNode;
+  /** Avisos sobre cualquier pantalla (actualización de la app, sin conexión; sprint 31). */
+  notices?: ReactNode;
 }
 
 /**
@@ -47,6 +49,7 @@ export function AppShell({
   hudFight,
   fixedScale = false,
   perf,
+  notices,
 }: AppShellProps): ReactElement {
   useEffect(
     () => (fixedScale ? undefined : startUiScale(window)),
@@ -68,6 +71,7 @@ export function AppShell({
                   hudFight={hudFight}
                   perf={perf}
                 />
+                {notices}
               </div>
             </div>
           </ContextMenuProvider>

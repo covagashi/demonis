@@ -12,6 +12,8 @@ export interface GaugeProps {
   kind: GaugeKind;
   /** Prefijo del texto, por ejemplo «PV»: «PV 1 176 / 1 176». */
   label?: string;
+  /** Texto completo de la barra; sustituye a «<label> <valor> / <máximo>» (descargas, sprint 31). */
+  text?: string;
   /** Nombre accesible si no hay `label`. */
   ariaLabel?: string;
   icon?: ReactNode;
@@ -39,6 +41,7 @@ export function Gauge({
   max,
   kind,
   label,
+  text: textOverride,
   ariaLabel,
   icon,
   variant = "bar",
@@ -49,7 +52,8 @@ export function Gauge({
     value: formatNumber(value),
     max: formatNumber(max),
   });
-  const text = label === undefined ? amount : `${label} ${amount}`;
+  const text =
+    textOverride ?? (label === undefined ? amount : `${label} ${amount}`);
   const common = {
     role: "meter",
     "aria-valuenow": value,

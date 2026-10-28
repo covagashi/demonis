@@ -1,0 +1,92 @@
+/* Maqueta AssetsScreen (sprint 31): tarjeta de 520×280 sobre madera, como las pantallas previas. */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    70% 60% at 50% 45%,
+    var(--c-wood-900) 0%,
+    var(--c-wood-950) 75%
+  );
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: calc(520 * var(--u));
+  height: calc(280 * var(--u));
+  padding: 0 calc(20 * var(--u));
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: calc(18 * var(--u));
+  box-shadow:
+    var(--shadow-window),
+    inset 0 0 0 calc(4 * var(--u)) var(--c-parch-200);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.state {
+  margin: 0;
+  min-height: calc(18 * var(--u));
+  font-size: var(--fs-m);
+  color: var(--c-text);
+}
+
+.screen[data-state="error"] .state,
+.screen[data-state="noSpace"] .state,
+.screen[data-state="incompatible"] .state {
+  color: var(--c-danger);
+}
+
+.gauge.gauge {
+  width: calc(480 * var(--u));
+}
+
+.path {
+  margin: 0;
+  max-width: calc(480 * var(--u));
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--c-text-muted);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  min-height: calc(32 * var(--u));
+}
+
+.spinner {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  border: var(--bw-3) solid var(--c-parch-300);
+  border-top-color: var(--c-accent);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
