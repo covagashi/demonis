@@ -17,7 +17,7 @@ export interface AssetsSource {
 export interface UpdatesSource {
   status(): Promise<UpdateStatus>;
   onStatus(cb: (status: UpdateStatus) => void): () => void;
-  restartNow(): void;
+  restartNow(confirmedSessions?: number): void;
   later(): void;
   openDownload(): void;
 }

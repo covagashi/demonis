@@ -34,7 +34,7 @@ export function UpdateNotice({
       // se queda la última cifra conocida
     }
     if (sessions > 0) setConfirming(sessions);
-    else source.restartNow();
+    else source.restartNow(0);
   };
 
   return (
@@ -82,8 +82,9 @@ export function UpdateNotice({
         tone="danger"
         onCancel={() => setConfirming(null)}
         onConfirm={() => {
+          const confirmed = confirming ?? 0;
           setConfirming(null);
-          source.restartNow();
+          source.restartNow(confirmed);
         }}
       />
     </>

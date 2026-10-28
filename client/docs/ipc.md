@@ -131,7 +131,7 @@ El renderer no puede abrir sockets a cualquier sitio. Se compara con `endpointKe
 | `windowFlashFrame` | `dc:window:flashFrame` | send | `on` | (ninguna) |
 | `updatesStatus` | `dc:updates:status` | invoke | (ninguno) | `UpdatesStatusResult` |
 | `updatesEvent` | `dc:updates:event` | main → renderer | `UpdateStatus` | (ninguna) |
-| `updatesRestartNow` | `dc:updates:restartNow` | send | (ninguno) | (ninguna) |
+| `updatesRestartNow` | `dc:updates:restartNow` | send | `confirmedSessions?` (entero >= 0) | (ninguna) |
 | `updatesLater` | `dc:updates:later` | send | (ninguno) | (ninguna) |
 | `updatesOpenDownload` | `dc:updates:openDownload` | send | (ninguno) | (ninguna) |
 | `assetsStatus` | `dc:assets:status` | invoke | (ninguna) | `AssetsStatusResult` |
@@ -220,18 +220,21 @@ Descarga diferencial de recursos (`apps/desktop/src/main/assets/Downloader.ts`, 
   `error` con `detail: "network"`; con versión instalada, `offline`.
 - Se rechazan con `invalid` los argumentos de más y con `forbidden` el remitente que no es la ventana.
 - Base de distribución: `--update-base-url=<url>` o `baseUrl` de `resources/dc-release.json` (https, o
-  http hacia `127.0.0.1` o `localhost`).
+  http hacia `127.0.0.1` o `localhost`). Un paquete normal rechaza `--update-base-url` (sale con
+  código 2); solo lo aceptan los paquetes de e2e (`release-build.mjs --e2e`) y la app sin empaquetar.
 
 ### `dc:updates:*` (sprint 31, T5)
 
-`window.dc.updates` (opcional en `DcBridge`) = `status()`, `onStatus(cb)`, `restartNow()`, `later()`, `openDownload()`.
+`window.dc.updates` (opcional en `DcBridge`) = `status()`, `onStatus(cb)`, `restartNow(confirmedSessions?)`, `later()`, `openDownload()`.
 `UpdateStatus` = `{ state, mode, version, progress, sessionsConnected, dismissed, errorCode }`; `mode` = `auto | notify | disabled`
 (política en `main/updates/updatePolicy.ts`, tabla del sprint 31); `state` = `idle | checking | downloading | ready | available | error | disabled`.
 Comprueba a los 30 s del arranque y cada 6 h. Solo el remitente de la ventana es válido (`forbidden` en `status`, silencio en los `send`).
 `restartNow` actúa solo en `auto` con `state: "ready"`; `openDownload` solo en `notify`, y abre la URL de `downloads.json` únicamente si
 queda dentro de `<base>/app/` y es `https://` (o `http://` a `127.0.0.1`/`localhost`); en tests (`NODE_ENV=test`) se registra en el log.
 `--update-base-url=<url>` sustituye la base de `dc-release.json` y fija el feed con `setFeedURL`. `sessionsConnected` sale de
-`SessionHost.connectedCount()`; la confirmación previa al reinicio con sesiones conectadas es del renderer (T7).
+`SessionHost.activeSessions()`. La confirmación con sesiones conectadas la pide el renderer (`Dialog`, T7) y la exige
+también el `main`: con N sesiones, `restartNow(c)` solo reinicia si `c >= N` (revisión final del sprint 31); si no, reemite
+el estado con la cifra nueva. Los `send` con argumentos de forma incorrecta se ignoran y `status` con argumentos da `invalid`.
 
 ## Protocolo `dca://` (assets)
 
@@ -250,7 +253,9 @@ assets con `fetch` y `Assets.load` de Pixi a `window.dc.assetsBaseUrl` (`"dca://
   usuario o puerto, `..` (también codificado), barras invertidas, `:` y NUL dan 404, igual que un
   fichero que no existe.
 - Respuesta con `Access-Control-Allow-Origin: *` (la página es otro origen y WebGL rechaza imágenes
-  sin CORS) y `Content-Type` por extensión.
+  sin CORS) y `Content-Type` por extensión, más `X-Content-Type-Options: nosniff` y
+  `Content-Security-Policy: default-src 'none'; sandbox` (un SVG o JSON abierto como documento no
+  ejecuta nada; para `<img>`, texturas y `fetch` no cuenta).
 - CSP del renderer: `worker-src 'self' blob:` (Pixi decodifica las imágenes en un worker `blob:`; sin
   él la carga se cuelga sin error) y `connect-src 'self' dca:`; sin `unsafe-eval` (`@dc/world`
   importa `pixi.js/unsafe-eval`).
@@ -273,6 +278,21 @@ assets con `fetch` y `Assets.load` de Pixi a `window.dc.assetsBaseUrl` (`"dca://
   comprueba además que el `senderFrame` es el marco principal).
 - El `main` nunca evalúa contenido, solo lee `AYK` con una regex anclada.
 - Sin logs de líneas ni de secretos (S11).
+- Sprint 31 (revisión final): la ventana no navega (`will-navigate` y `will-redirect` se cancelan)
+  ni abre ventanas (`setWindowOpenHandler` deniega); `main/hardening.ts`.
+- DevTools remotas: un paquete normal quita `--remote-debugging-*` de la línea de órdenes de
+  Chromium y, si se pasaron, sale con código 2 (darían el puente entero, también los secretos
+  descifrados, a cualquier proceso local). Solo los admiten la app sin empaquetar y los paquetes
+  de e2e (`release-build.mjs --e2e` fija `dcE2E: true` en el `package.json` de `app.asar`).
+- Fusible `GrantFileProtocolExtraPrivileges`: sigue activado porque el renderer se carga con
+  `loadFile` (módulos ES desde `file://`); desactivarlo exige servir el renderer por un esquema
+  propio (backlog). Con la navegación bloqueada no entra contenido ajeno en `file://`.
+- `userData` se llama `Demonis` desde el sprint 31 (`productName`); antes, `pnpm dev` usaba
+  `<appData>/@dc/desktop`. Al arrancar sin `--dc-user-data`, `main/userDataMigration.ts` copia
+  `store.json` y `secrets.json` de la carpeta antigua si el destino no tiene ninguno de los dos
+  (sin pisar ni borrar el origen). Las contraseñas cifradas con `safeStorage` pueden no
+  descifrarse con el nombre nuevo (la clave del llavero va por nombre de app): `secrets.get`
+  devuelve `undefined` y se vuelven a pedir.
 
 ## Empaquetado (aviso para T5 y sprint 31, T1)
 

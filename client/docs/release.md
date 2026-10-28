@@ -69,6 +69,6 @@ xvfb-run -a pnpm test:ui -- sprint31                   # además la instancia ú
 
 - `apps/desktop/e2e/sprint31.spec.ts` construye la AppImage 0.31.0 y la 0.31.1 con `scripts/release-build.mjs` (`--version`, `--only appimage`, `--out`; es la misma construcción que `pnpm release:build`, sin el `deb` ni `dist/`), publica con `release publish` en una carpeta temporal y sirve con `release serve`. HOME y `XDG_CONFIG_HOME` apuntan a una carpeta temporal; no toca `~/.config`.
 - Los assets son un subconjunto de `assets-out` (idioma `es`, UI y catálogos que pide el login, unos 150 ficheros) más ficheros propios en `e2e/`; las versiones B, C y D solo cambian o añaden ficheros `e2e/`. Necesita `assets-out/manifest.json`.
-- La AppImage se conecta con `chromium.connectOverCDP` a `--remote-debugging-port` (los fusibles quitan `--inspect`). El relanzado de electron-updater no conserva los argumentos: el spec comprueba la sustitución por el `sha512` de la AppImage y vuelve a lanzar a mano.
+- La AppImage se construye con `--e2e` (fija `dcE2E: true` en el `package.json` del asar; un paquete normal rechaza `--remote-debugging-*` y `--update-base-url`) y se conecta con `chromium.connectOverCDP` a `--remote-debugging-port` (los fusibles quitan `--inspect`). El relanzado de electron-updater no conserva los argumentos: el spec comprueba la sustitución por el `sha512` de la AppImage y vuelve a lanzar a mano.
 - Windows y macOS: un adaptador por sistema en `apps/desktop/e2e/release/` (T9).
 

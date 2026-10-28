@@ -147,6 +147,22 @@ describe("Updater", () => {
     expect(au.installs).toBe(1);
   });
 
+  it("restartNow with connected sessions needs them all confirmed", () => {
+    const { au, updater, setSessions, logs } = setup();
+    au.emit("update-downloaded", { version: "1.2.3" });
+    setSessions(2);
+    const seen: number[] = [];
+    updater.onStatus((s) => seen.push(s.sessionsConnected));
+    // Sin confirmación (o con menos sesiones de las que hay) no se reinicia.
+    updater.restartNow();
+    updater.restartNow(1);
+    expect(au.installs).toBe(0);
+    expect(logs).toContain("restart-needs-confirmation");
+    expect(seen).toEqual([2, 2]);
+    updater.restartNow(2);
+    expect(au.installs).toBe(1);
+  });
+
   it("restartNow is ignored in notify mode", () => {
     const { au, updater } = setup({ mode: "notify" });
     au.emit("update-available", { version: "1.2.3" });
@@ -336,7 +352,25 @@ describe("Updater", () => {
     au.emit("update-downloaded", { version: "1.2.3" });
     listeners.get(IPC.updatesRestartNow)?.({ senderId: 1 });
     expect(au.installs).toBe(0);
-    listeners.get(IPC.updatesRestartNow)?.({ senderId: 7 });
+    // Argumentos de forma incorrecta se ignoran.
+    const restart = listeners.get(IPC.updatesRestartNow) as (
+      e: { senderId: number },
+      ...args: unknown[]
+    ) => void;
+    restart({ senderId: 7 }, "3");
+    restart({ senderId: 7 }, -1);
+    restart({ senderId: 7 }, 1.5);
+    restart({ senderId: 7 }, 0, 0);
+    expect(au.installs).toBe(0);
+    expect(
+      (
+        handlers.get(IPC.updatesStatus) as (
+          e: { senderId: number },
+          ...args: unknown[]
+        ) => unknown
+      )({ senderId: 7 }, "x"),
+    ).toEqual({ ok: false, code: "invalid" });
+    restart({ senderId: 7 });
     expect(au.installs).toBe(1);
     unregister();
     expect(removed.length).toBe(4);

@@ -16,21 +16,29 @@ export function registerUpdatesHandlers(opts: {
   const allowed = (event: { senderId: number }): boolean =>
     event.senderId === windowId;
 
-  ipc.handle(
-    IPC.updatesStatus,
-    (event): UpdatesStatusResult =>
-      allowed(event)
-        ? { ok: true, value: updater.status() }
-        : { ok: false, code: "forbidden" },
-  );
-  ipc.on(IPC.updatesRestartNow, (event) => {
-    if (allowed(event)) updater.restartNow();
+  ipc.handle(IPC.updatesStatus, (event, ...args): UpdatesStatusResult => {
+    if (!allowed(event)) return { ok: false, code: "forbidden" };
+    if (args.length > 0) return { ok: false, code: "invalid" };
+    return { ok: true, value: updater.status() };
   });
-  ipc.on(IPC.updatesLater, (event) => {
-    if (allowed(event)) updater.later();
+  // `restartNow(confirmedSessions?)`: entero >= 0 o nada; cualquier otra cosa se ignora.
+  ipc.on(IPC.updatesRestartNow, (event, ...args) => {
+    if (!allowed(event) || args.length > 1) return;
+    const confirmed = args[0] ?? 0;
+    if (
+      typeof confirmed !== "number" ||
+      !Number.isSafeInteger(confirmed) ||
+      confirmed < 0
+    ) {
+      return;
+    }
+    updater.restartNow(confirmed);
   });
-  ipc.on(IPC.updatesOpenDownload, (event) => {
-    if (allowed(event)) void updater.openDownload();
+  ipc.on(IPC.updatesLater, (event, ...args) => {
+    if (allowed(event) && args.length === 0) updater.later();
+  });
+  ipc.on(IPC.updatesOpenDownload, (event, ...args) => {
+    if (allowed(event) && args.length === 0) void updater.openDownload();
   });
 
   return () => {

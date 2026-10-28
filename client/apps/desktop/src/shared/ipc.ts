@@ -259,6 +259,18 @@ export const APP_VERSION_ARG = "--dc-app-version=";
  * `-c.extraMetadata.version` de electron-builder) y, si no llega o no es una versión, la del
  * `package.json` con el que se compiló el preload.
  */
+/**
+ * `additionalArguments` del renderer con la versión del paquete. Sin empaquetar no se pasa nada:
+ * Electron lanzado con un script (`_electron.launch`, `out/main/index.js`) no lee el
+ * `package.json` y `app.getVersion()` es la de Electron; el preload usa entonces la compilada.
+ */
+export function appVersionArguments(opts: {
+  isPackaged: boolean;
+  version: string;
+}): string[] {
+  return opts.isPackaged ? [`${APP_VERSION_ARG}${opts.version}`] : [];
+}
+
 export function parseAppVersion(
   argv: readonly string[],
   fallback: string,

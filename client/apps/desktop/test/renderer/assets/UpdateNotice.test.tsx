@@ -75,6 +75,8 @@ describe("UpdateNotice", () => {
     if (confirm === undefined) throw new Error("sin botón de confirmar");
     fireEvent.click(confirm);
     expect(source.restartNow).toHaveBeenCalledTimes(1);
+    // El `main` exige la cifra confirmada (sprint 31, revisión final).
+    expect(source.restartNow).toHaveBeenCalledWith(3);
   });
 
   it("UpdateNotice restarts at once without sessions and re-reads the count", async () => {
@@ -85,6 +87,7 @@ describe("UpdateNotice", () => {
     fireEvent.click(screen.getByRole("button", { name: "Reiniciar ahora" }));
     await act(async () => undefined);
     expect(source.restartNow).toHaveBeenCalledTimes(1);
+    expect(source.restartNow).toHaveBeenCalledWith(0);
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 

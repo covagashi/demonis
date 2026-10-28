@@ -20,7 +20,7 @@ import {
   protocol,
   safeStorage,
 } from "electron";
-import { APP_VERSION_ARG, IPC } from "../shared/ipc";
+import { appVersionArguments, IPC } from "../shared/ipc";
 import { appMenuTemplate } from "./appMenu";
 import { ARGS_EXIT_CODE, ArgsError, parseArgs, resolveUserPath } from "./args";
 import { type AssetSource, createAssetHandler } from "./assets/AssetServer";
@@ -40,6 +40,12 @@ import {
 } from "./endpointPolicy";
 import { nodeFs } from "./fsLike";
 import {
+  hardenWebContents,
+  isTestPackage,
+  REMOTE_DEBUG_SWITCHES,
+  remoteDebugArgs,
+} from "./hardening";
+import {
   isTestEnv,
   parseTestClock,
   rendererQuery,
@@ -52,6 +58,7 @@ import { createStore } from "./store";
 import { createAppUpdater } from "./updates/createAppUpdater";
 import type { Updater } from "./updates/Updater";
 import { registerUpdatesHandlers } from "./updates/updatesHandlers";
+import { LEGACY_USER_DATA, migrateLegacyUserData } from "./userDataMigration";
 import { createWindowApi } from "./windowApi";
 
 function fail(message: string): never {
@@ -67,6 +74,29 @@ try {
 } catch (err) {
   if (err instanceof ArgsError) fail(err.message);
   throw err;
+}
+
+// Paquete normal (no de e2e): sin DevTools remotas (pregunta 11 del sprint 31) ni
+// `--update-base-url` (otra base podría servir assets y una app firmada solo por su sha512).
+{
+  let appPackage: unknown = null;
+  try {
+    appPackage = JSON.parse(
+      readFileSync(join(app.getAppPath(), "package.json"), "utf8"),
+    );
+  } catch {
+    appPackage = null;
+  }
+  if (!isTestPackage({ isPackaged: app.isPackaged, appPackage })) {
+    for (const name of REMOTE_DEBUG_SWITCHES)
+      app.commandLine.removeSwitch(name);
+    if (remoteDebugArgs(process.argv).length > 0) {
+      fail("--remote-debugging-*: no se admite en esta versión de la app");
+    }
+    if (args.updateBaseUrl !== null) {
+      fail("--update-base-url: solo se admite en los paquetes de pruebas");
+    }
+  }
 }
 
 // `dca://` se registra como privilegiado antes de `ready`: sin `standard` y `corsEnabled`, `fetch` y
@@ -221,11 +251,15 @@ function createWindow(): void {
       sandbox: true,
       // Sprint 30: la música arranca sin gesto previo (`HTMLAudioElement` y `AudioContext`).
       autoplayPolicy: "no-user-gesture-required",
-      additionalArguments: [`${APP_VERSION_ARG}${app.getVersion()}`],
+      additionalArguments: appVersionArguments({
+        isPackaged: app.isPackaged,
+        version: app.getVersion(),
+      }),
     },
   });
   mainWindow = win;
   const contents = win.webContents;
+  hardenWebContents(contents, (event) => console.info("window:", event));
 
   let backend: Transport;
   let policy: EndpointPolicy;
@@ -333,6 +367,20 @@ if (!app.requestSingleInstanceLock()) {
   app.on("second-instance", () => {
     focusExistingWindow(mainWindow);
   });
+  // Datos de antes de `productName` (`<appData>/@dc/desktop`): se copian una vez si faltan.
+  if (args.userData === null) {
+    const migrated = migrateLegacyUserData({
+      from: join(app.getPath("appData"), ...LEGACY_USER_DATA),
+      to: app.getPath("userData"),
+    });
+    if (migrated.result !== "skipped") {
+      console.info(
+        "userData: migración",
+        migrated.result,
+        migrated.files.join(","),
+      );
+    }
+  }
   void app.whenReady().then(async () => {
     const menu = appMenuTemplate(process.platform);
     if (menu !== null) Menu.setApplicationMenu(Menu.buildFromTemplate(menu));

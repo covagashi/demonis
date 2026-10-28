@@ -59,7 +59,11 @@ export interface Updater {
   checkNow(): Promise<void>;
   status(): UpdateStatus;
   onStatus(cb: (status: UpdateStatus) => void): () => void;
-  restartNow(): void;
+  /**
+   * Reinicia e instala. Con sesiones conectadas solo actúa si el renderer confirma al menos
+   * tantas como hay ahora (`confirmedSessions`): la regla de Héroes se cumple también en `main`.
+   */
+  restartNow(confirmedSessions?: number): void;
   later(): void;
   openDownload(): Promise<void>;
   dispose(): void;
@@ -249,8 +253,15 @@ export function createUpdater(opts: UpdaterOptions): Updater {
         listeners.delete(cb);
       };
     },
-    restartNow() {
+    restartNow(confirmedSessions = 0) {
       if (effectiveMode !== "auto" || state !== "ready") return;
+      const connected = opts.sessionsConnected();
+      if (connected > 0 && confirmedSessions < connected) {
+        // Sin confirmar todas las sesiones no se reinicia; el aviso recibe la cifra nueva.
+        log("restart-needs-confirmation", { sessions: connected });
+        emit();
+        return;
+      }
       log("restart-now");
       autoUpdater.quitAndInstall();
     },

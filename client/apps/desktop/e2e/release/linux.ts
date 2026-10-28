@@ -102,6 +102,8 @@ export function createLinuxAdapter(): ReleaseAdapter {
           request.version,
           "--out",
           request.outDir,
+          // Paquete de pruebas: admite `--remote-debugging-port` (pregunta 11 del sprint 31).
+          "--e2e",
         ],
         {
           cwd: desktopDir,

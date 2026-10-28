@@ -92,6 +92,11 @@ describe("AssetServer", () => {
     expect(await res.text()).toBe('{"ok":true}');
     expect(res.headers.get("content-type")).toBe("application/json");
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    // Revisión final: nada servido por `dca://` se ejecuta como documento.
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("content-security-policy")).toBe(
+      "default-src 'none'; sandbox",
+    );
     // Ruta exacta: mayúsculas distintas no existen; la clave con mayúsculas sí.
     expect((await get(handler, "tiles/Tiles.json")).status).toBe(404);
     expect((await get(handler, "Tiles/Case.png")).status).toBe(200);

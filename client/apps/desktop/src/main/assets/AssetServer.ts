@@ -33,8 +33,12 @@ export function createAssetHandler(
 ): (request: Request) => Promise<Response> {
   const { source, fetchFile } = opts;
   // La página es otro origen (`http://localhost` en desarrollo, `file://` empaquetada).
+  // `nosniff` y una CSP cerrada: si algo navegara a un SVG o JSON de `dca://`, no ejecuta nada
+  // (para `<img>`, texturas y `fetch` la CSP de la respuesta no cuenta).
   const headers = (extra: Record<string, string> = {}) => ({
     "Access-Control-Allow-Origin": "*",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src 'none'; sandbox",
     ...extra,
   });
   const fail = (status: number, text: string): Response =>

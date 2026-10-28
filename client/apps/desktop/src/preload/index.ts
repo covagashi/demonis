@@ -226,8 +226,15 @@ const bridge: DcBridge = {
     status: async (): Promise<UpdateStatus> =>
       (await call(IPC.updatesStatus)) as UpdateStatus,
     onStatus: (cb) => subscribe(updateListeners, cb),
-    restartNow(): void {
-      ipcRenderer.send(IPC.updatesRestartNow);
+    restartNow(confirmedSessions?: number): void {
+      if (confirmedSessions === undefined) {
+        ipcRenderer.send(IPC.updatesRestartNow);
+        return;
+      }
+      if (!Number.isSafeInteger(confirmedSessions) || confirmedSessions < 0) {
+        throw new Error("invalid");
+      }
+      ipcRenderer.send(IPC.updatesRestartNow, confirmedSessions);
     },
     later(): void {
       ipcRenderer.send(IPC.updatesLater);

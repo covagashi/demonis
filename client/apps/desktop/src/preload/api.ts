@@ -50,7 +50,8 @@ export interface DcBridge {
   updates?: {
     status(): Promise<UpdateStatus>; // incluye mode y la versión nueva
     onStatus(cb: (status: UpdateStatus) => void): () => void;
-    restartNow(): void; // solo en mode "auto" con la descarga lista
+    /** Solo en mode "auto" con la descarga lista; con sesiones, el `main` exige confirmarlas todas. */
+    restartNow(confirmedSessions?: number): void;
     later(): void;
     openDownload(): void; // solo en mode "notify"
   };

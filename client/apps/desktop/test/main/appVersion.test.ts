@@ -1,6 +1,22 @@
 import { describe, expect, it } from "vitest";
 
-import { APP_VERSION_ARG, parseAppVersion } from "../../src/shared/ipc";
+import {
+  APP_VERSION_ARG,
+  appVersionArguments,
+  parseAppVersion,
+} from "../../src/shared/ipc";
+
+describe("appVersionArguments", () => {
+  it("passes the package version only when packaged", () => {
+    expect(
+      appVersionArguments({ isPackaged: true, version: "0.31.1" }),
+    ).toEqual([`${APP_VERSION_ARG}0.31.1`]);
+    // Sin empaquetar `app.getVersion()` puede ser la de Electron (lanzado con un script).
+    expect(
+      appVersionArguments({ isPackaged: false, version: "44.4.5" }),
+    ).toEqual([]);
+  });
+});
 
 describe("parseAppVersion", () => {
   it("prefers the version the main process passes over the compiled one", () => {

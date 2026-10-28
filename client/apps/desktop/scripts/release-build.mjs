@@ -12,6 +12,8 @@
  *   actualización construyen así dos versiones del mismo código.
  * - `--out <dir>`: carpeta de salida en lugar de `dist/` (`-c.directories.output`).
  * - `--only <appimage|deb>` (Linux): omite la otra pasada.
+ * - `--e2e`: paquete de pruebas; fija `dcE2E: true` en el `package.json` de
+ *   `app.asar` para que `--remote-debugging-port` funcione (los paquetes normales lo rechazan).
  * - `DC_UPDATE_BASE_URL`: base de distribución (`https://`, o `http://127.0.0.1` en pruebas).
  */
 import { spawnSync } from "node:child_process";
@@ -128,6 +130,9 @@ function main() {
     ];
     if (out !== undefined) args.push(`-c.directories.output=${resolve(out)}`);
     if (version !== undefined) args.push(`-c.extraMetadata.version=${version}`);
+    if (argv.includes("--e2e")) {
+      args.push("-c.extraMetadata.dcE2E=true");
+    }
     if (platform === "darwin" && signed) {
       args.push(
         "-c.mac.hardenedRuntime=true",
