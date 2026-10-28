@@ -19,6 +19,7 @@ import { contextBridge, ipcRenderer } from "electron";
 import pkg from "../../package.json";
 import {
   ASSETS_BASE_URL,
+  type AssetStatus,
   IPC,
   isProfileKey,
   isStoreKey,
@@ -131,6 +132,18 @@ async function call(channel: string, ...args: unknown[]): Promise<unknown> {
   throw new Error(typeof reply?.code === "string" ? reply.code : "invalid");
 }
 
+const assetListeners: ((status: AssetStatus) => void)[] = [];
+ipcRenderer.on(IPC.assetsProgress, (_event, status: unknown) => {
+  if (typeof status !== "object" || status === null) return;
+  for (const cb of [...assetListeners]) {
+    try {
+      cb(status as AssetStatus);
+    } catch (err) {
+      console.error("dc.assets: progress listener threw", describe(err));
+    }
+  }
+});
+
 const bridge: DcBridge = {
   version: pkg.version,
   net,
@@ -173,6 +186,27 @@ const bridge: DcBridge = {
     },
   },
   assetsBaseUrl: ASSETS_BASE_URL,
+  assets: {
+    async status(): Promise<AssetStatus> {
+      return (await call(IPC.assetsStatus)) as AssetStatus;
+    },
+    onProgress(cb: (status: AssetStatus) => void): () => void {
+      if (typeof cb !== "function") throw new Error("invalid");
+      return subscribe(assetListeners, cb);
+    },
+    async start(): Promise<void> {
+      await call(IPC.assetsStart);
+    },
+    pause(): void {
+      ipcRenderer.send(IPC.assetsPause);
+    },
+    retry(): void {
+      ipcRenderer.send(IPC.assetsRetry);
+    },
+    async apply(): Promise<void> {
+      await call(IPC.assetsApply);
+    },
+  },
 };
 
 contextBridge.exposeInMainWorld("dc", bridge);

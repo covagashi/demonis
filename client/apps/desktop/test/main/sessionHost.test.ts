@@ -273,6 +273,18 @@ describe("session host", () => {
     expect(await again).toEqual({ ok: true });
   });
 
+  it("host activeSessions counts links until they close", async () => {
+    const { host, ipc, backend } = setup();
+    expect(host.activeSessions()).toBe(0);
+    expect(await ipc.invoke(IPC.netOpen, WINDOW_ID, "h1", login)).toEqual({
+      ok: true,
+    });
+    await ipc.invoke(IPC.netOpen, WINDOW_ID, "h2", login);
+    expect(host.activeSessions()).toBe(2);
+    backend.status("h1", "closed");
+    expect(host.activeSessions()).toBe(1);
+  });
+
   it("host dispose removes the handlers and closes the links", () => {
     const { backend, ipc, host } = setup();
     host.dispose();

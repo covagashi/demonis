@@ -23,7 +23,13 @@ import {
 import { appMenuTemplate } from "./appMenu";
 import { ARGS_EXIT_CODE, ArgsError, parseArgs, resolveUserPath } from "./args";
 import { type AssetSource, createAssetHandler } from "./assets/AssetServer";
-import { createAssetStore } from "./assets/AssetStore";
+import { type AssetStore, createAssetStore } from "./assets/AssetStore";
+import {
+  createDevAssetsController,
+  registerAssetsHandlers,
+} from "./assets/assetsHandlers";
+import { normalizeBaseUrl } from "./assets/baseUrl";
+import { type AssetsController, createDownloader } from "./assets/Downloader";
 import { ASSETS_SCHEME } from "./assetsPath";
 import { registerBridgeHandlers } from "./bridgeHandlers";
 import {
@@ -109,6 +115,35 @@ function loadReplay(path: string): FixtureRecord[] {
  * repositorio (`out/main/index.js` está cuatro niveles por debajo); empaquetada, el almacén por
  * contenido de `userData/assets` (sprint 31).
  */
+/** Almacén único del proceso: lo comparten el servidor `dca://` y la descarga (T3). */
+let sharedStore: AssetStore | null = null;
+function assetStore(): AssetStore {
+  sharedStore ??= createAssetStore({
+    dir: join(app.getPath("userData"), "assets"),
+  });
+  return sharedStore;
+}
+
+/** `true` si `dca://` se sirve del almacén por contenido (empaquetada y sin `--assets`). */
+function usesAssetStore(): boolean {
+  return args.assets === null && app.isPackaged;
+}
+
+/** Base de distribución: `--update-base-url` o `baseUrl` de `resources/dc-release.json`. */
+function updateBaseUrl(): string | null {
+  if (args.updateBaseUrl !== null) return args.updateBaseUrl;
+  try {
+    const raw = JSON.parse(
+      readFileSync(join(process.resourcesPath, "dc-release.json"), "utf8"),
+    ) as { baseUrl?: unknown };
+    return typeof raw.baseUrl === "string"
+      ? normalizeBaseUrl(raw.baseUrl)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 function assetSource(): AssetSource {
   if (args.assets !== null) {
     return { kind: "dev", root: resolveUserPath(args.assets) };
@@ -122,10 +157,7 @@ function assetSource(): AssetSource {
       ),
     };
   }
-  return {
-    kind: "store",
-    store: createAssetStore({ dir: join(app.getPath("userData"), "assets") }),
-  };
+  return { kind: "store", store: assetStore() };
 }
 
 function registerAssetsProtocol(): void {
@@ -165,6 +197,9 @@ function adaptIpc(): IpcMainLike {
   };
 }
 
+/** Descarga de assets y su puente; el `main` la arranca tras abrir la ventana. */
+let assetsController: AssetsController = createDevAssetsController();
+let activeSessions: () => number = () => 0;
 let mainWindow: BrowserWindow | null = null;
 
 function createWindow(): void {
@@ -230,7 +265,17 @@ function createWindow(): void {
     },
     policy,
   });
+  activeSessions = () => host.activeSessions();
   const userData = app.getPath("userData");
+  const unregisterAssets = registerAssetsHandlers({
+    ipc,
+    windowId: contents.id,
+    controller: assetsController,
+    target: {
+      send: (channel, payload) => contents.send(channel, payload),
+      isDestroyed: () => contents.isDestroyed(),
+    },
+  });
   const unregister = registerBridgeHandlers({
     ipc,
     windowId: contents.id,
@@ -250,6 +295,7 @@ function createWindow(): void {
     mainWindow = null;
     host.dispose();
     unregister();
+    unregisterAssets();
   });
 
   const devUrl = process.env.ELECTRON_RENDERER_URL;
@@ -271,11 +317,25 @@ if (!app.requestSingleInstanceLock()) {
   app.on("second-instance", () => {
     focusExistingWindow(mainWindow);
   });
-  void app.whenReady().then(() => {
+  void app.whenReady().then(async () => {
     const menu = appMenuTemplate(process.platform);
     if (menu !== null) Menu.setApplicationMenu(Menu.buildFromTemplate(menu));
+    let downloader: ReturnType<typeof createDownloader> | null = null;
+    if (usesAssetStore()) {
+      downloader = createDownloader({
+        store: assetStore(),
+        baseUrl: updateBaseUrl(),
+        appVersion: app.getVersion(),
+        hasSessions: () => activeSessions() > 0,
+      });
+      assetsController = downloader;
+      // Una versión descargada en la ejecución anterior se activa ahora, antes de que haya sesiones.
+      await downloader.applyPendingAtBoot().catch(() => undefined);
+    }
     registerAssetsProtocol();
     createWindow();
+    // Con versión instalada la app ya abre con ella; se comprueba el canal en segundo plano.
+    void downloader?.start();
   });
 }
 
