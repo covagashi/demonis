@@ -19,6 +19,23 @@ describe("OC| and Gf packets", () => {
     expect(viaBar).toEqual(parse(`OCO${item}`));
   });
 
+  // Línea real de la prueba de resistencia (T4.3): el Java escribe un segmento vacío entre dos
+  // efectos cuando un texto de stat no tiene clave conocida (`GameObject.java:975-1010`), de modo
+  // que la lista de efectos trae `,,`. Se ignora el segmento vacío.
+  it("an empty effect segment between commas is skipped", () => {
+    const packet = parse("OC|7d0ed~27df~1~~325#7ea#3a0#405,,32e#0#0#2311~0;");
+    expect(packet).toMatchObject({
+      kind: "item.change",
+      item: {
+        guid: 0x7d0ed,
+        effects: [
+          { id: 0x325, p1: 0x7ea, p2: 0x3a0, p3: 0x405 },
+          { id: 0x32e, p1: 0, p2: 0, p3: 0x2311 },
+        ],
+      },
+    });
+  });
+
   it("OC| without a valid object is malformed", () => {
     expect(parse("OC|").kind).toBe("malformed");
     expect(parse("OC|zz").kind).toBe("malformed");

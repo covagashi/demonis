@@ -50,13 +50,16 @@ function optionalHex(
 
 /**
  * Lista de efectos `<idHex>#<p1Hex>#<p2Hex>#<p3Hex o texto>[#<dados>]` separados por `,`
- * (`object/GameObject.java:867-874`, `parseStatsString`). Un parámetro vacío queda ausente. El
+ * (`object/GameObject.java:867-874`, `parseStatsString`). Un parámetro vacío queda ausente; un segmento vacío entre comas se ignora. El
  * pseudoefecto `f186` se conserva aquí; `parseItemString` lo quita de `effects` y lo usa como
  * rareza de reserva.
  */
 export function parseItemEffects(text: string, what = "effects"): ItemEffect[] {
   if (text === "") return [];
-  return text.split(",").map((chunk, index): ItemEffect => {
+  // Un segmento vacío (`,,`) lo escribe el Java cuando un texto de stat no tiene clave conocida
+  // (`GameObject.java:975-1010`, `parseNativeStatsString`): no es un efecto y se ignora.
+  const chunks = text.split(",").filter((chunk) => chunk !== "");
+  return chunks.map((chunk, index): ItemEffect => {
     const w = `${what}[${index}]`;
     const parts = chunk.split("#");
     const effect: ItemEffect = { id: hex(parts[0], `${w}.id`) };
