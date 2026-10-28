@@ -73,6 +73,15 @@ describe("args", () => {
     expect(parsed.replayInteractive).toBe(true);
   });
 
+  it("args: --update-base-url takes a value", () => {
+    expect(
+      parseArgs(["--update-base-url=http://127.0.0.1:9"]).updateBaseUrl,
+    ).toBe("http://127.0.0.1:9");
+    expect(
+      parseArgs(["--update-base-url", "http://localhost:1"]).updateBaseUrl,
+    ).toBe("http://localhost:1");
+  });
+
   it("args accept values separated by a space", () => {
     const parsed = parseArgs([
       "--replay",

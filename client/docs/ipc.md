@@ -129,6 +129,11 @@ El renderer no puede abrir sockets a cualquier sitio. Se compara con `endpointKe
 | `secretsDelete` | `dc:secrets:delete` | invoke | `profileKey` | `SecretsDeleteResult` |
 | `windowSetTitle` | `dc:window:setTitle` | send | `title` | (ninguna) |
 | `windowFlashFrame` | `dc:window:flashFrame` | send | `on` | (ninguna) |
+| `updatesStatus` | `dc:updates:status` | invoke | (ninguno) | `UpdatesStatusResult` |
+| `updatesEvent` | `dc:updates:event` | main → renderer | `UpdateStatus` | (ninguna) |
+| `updatesRestartNow` | `dc:updates:restartNow` | send | (ninguno) | (ninguna) |
+| `updatesLater` | `dc:updates:later` | send | (ninguno) | (ninguna) |
+| `updatesOpenDownload` | `dc:updates:openDownload` | send | (ninguno) | (ninguna) |
 | `assetsStatus` | `dc:assets:status` | invoke | (ninguna) | `AssetsStatusResult` |
 | `assetsStart` | `dc:assets:start` | invoke | (ninguna) | `AssetsVoidResult` |
 | `assetsPause` | `dc:assets:pause` | send | (ninguna) | (ninguna) |
@@ -216,6 +221,17 @@ Descarga diferencial de recursos (`apps/desktop/src/main/assets/Downloader.ts`, 
 - Se rechazan con `invalid` los argumentos de más y con `forbidden` el remitente que no es la ventana.
 - Base de distribución: `--update-base-url=<url>` o `baseUrl` de `resources/dc-release.json` (https, o
   http hacia `127.0.0.1` o `localhost`).
+
+### `dc:updates:*` (sprint 31, T5)
+
+`window.dc.updates` (opcional en `DcBridge`) = `status()`, `onStatus(cb)`, `restartNow()`, `later()`, `openDownload()`.
+`UpdateStatus` = `{ state, mode, version, progress, sessionsConnected, dismissed, errorCode }`; `mode` = `auto | notify | disabled`
+(política en `main/updates/updatePolicy.ts`, tabla del sprint 31); `state` = `idle | checking | downloading | ready | available | error | disabled`.
+Comprueba a los 30 s del arranque y cada 6 h. Solo el remitente de la ventana es válido (`forbidden` en `status`, silencio en los `send`).
+`restartNow` actúa solo en `auto` con `state: "ready"`; `openDownload` solo en `notify`, y abre la URL de `downloads.json` únicamente si
+queda dentro de `<base>/app/` y es `https://` (o `http://` a `127.0.0.1`/`localhost`); en tests (`NODE_ENV=test`) se registra en el log.
+`--update-base-url=<url>` sustituye la base de `dc-release.json` y fija el feed con `setFeedURL`. `sessionsConnected` sale de
+`SessionHost.connectedCount()`; la confirmación previa al reinicio con sesiones conectadas es del renderer (T7).
 
 ## Protocolo `dca://` (assets)
 

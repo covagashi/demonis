@@ -11,7 +11,7 @@
 
 import type { Transport } from "@dc/game-core/transport";
 
-import type { AssetStatus } from "../shared/ipc";
+import type { AssetStatus, UpdateStatus } from "../shared/ipc";
 
 // C2, texto literal
 export interface DcBridge {
@@ -45,6 +45,14 @@ export interface DcBridge {
     retry(): void;
     /** «Aplicar ahora»: rechaza con `busy` si hay sesiones conectadas. */
     apply(): Promise<void>;
+  };
+  /** Sprint 31, T5: actualizador de la app (ampliación de C2). Opcional en dobles de test. */
+  updates?: {
+    status(): Promise<UpdateStatus>; // incluye mode y la versión nueva
+    onStatus(cb: (status: UpdateStatus) => void): () => void;
+    restartNow(): void; // solo en mode "auto" con la descarga lista
+    later(): void;
+    openDownload(): void; // solo en mode "notify"
   };
 }
 export type StoreKey =

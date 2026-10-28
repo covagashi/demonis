@@ -20,6 +20,7 @@ import {
   protocol,
   safeStorage,
 } from "electron";
+import { IPC } from "../shared/ipc";
 import { appMenuTemplate } from "./appMenu";
 import { ARGS_EXIT_CODE, ArgsError, parseArgs, resolveUserPath } from "./args";
 import { type AssetSource, createAssetHandler } from "./assets/AssetServer";
@@ -48,6 +49,9 @@ import { createSecrets } from "./secrets";
 import { createSessionHost, type IpcMainLike } from "./sessionHost";
 import { focusExistingWindow } from "./singleInstance";
 import { createStore } from "./store";
+import { createAppUpdater } from "./updates/createAppUpdater";
+import type { Updater } from "./updates/Updater";
+import { registerUpdatesHandlers } from "./updates/updatesHandlers";
 import { createWindowApi } from "./windowApi";
 
 function fail(message: string): never {
@@ -201,6 +205,7 @@ function adaptIpc(): IpcMainLike {
 let assetsController: AssetsController = createDevAssetsController();
 let activeSessions: () => number = () => 0;
 let mainWindow: BrowserWindow | null = null;
+let updater: Updater | null = null;
 
 function createWindow(): void {
   const win = new BrowserWindow({
@@ -276,6 +281,14 @@ function createWindow(): void {
       isDestroyed: () => contents.isDestroyed(),
     },
   });
+  const unregisterUpdates =
+    updater === null
+      ? () => undefined
+      : registerUpdatesHandlers({ ipc, windowId: contents.id, updater });
+  const offUpdates =
+    updater?.onStatus((status) => {
+      if (!contents.isDestroyed()) contents.send(IPC.updatesEvent, status);
+    }) ?? (() => undefined);
   const unregister = registerBridgeHandlers({
     ipc,
     windowId: contents.id,
@@ -295,6 +308,8 @@ function createWindow(): void {
     mainWindow = null;
     host.dispose();
     unregister();
+    unregisterUpdates();
+    offUpdates();
     unregisterAssets();
   });
 
@@ -333,7 +348,21 @@ if (!app.requestSingleInstanceLock()) {
       await downloader.applyPendingAtBoot().catch(() => undefined);
     }
     registerAssetsProtocol();
-    createWindow();
+    void createAppUpdater({
+      updateBaseUrl: args.updateBaseUrl,
+      sessionsConnected: () => activeSessions(),
+    })
+      .then((created) => {
+        updater = created;
+        created.start();
+      })
+      .catch((err: unknown) => {
+        console.error(
+          "updates: no se pudo crear el actualizador",
+          err instanceof Error ? err.name : typeof err,
+        );
+      })
+      .finally(() => createWindow());
     // Con versión instalada la app ya abre con ella; se comprueba el canal en segundo plano.
     void downloader?.start();
   });
