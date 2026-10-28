@@ -45,6 +45,7 @@ import type { PrestigeState } from "./prestige";
 import type { QuestsState } from "./quests";
 import type { QuickSet, QuickSetPending } from "./quickSets";
 import type { WorldSystemsState } from "./world";
+import type { WorldEntryState } from "./worldEntry";
 
 export type Phase =
   | "idle"
@@ -658,5 +659,7 @@ export interface SessionState {
   world: WorldSystemsState;
   /** Diario de misiones nativo (`QL`/`QS`, sprint 29 T2; `state/quests.ts`). */
   quests: QuestsState;
+  /** Entrada al juego y al mapa (`eL`, `ZS`, `YRC`, `GDD`, `EW`; sprint 32 T4.1; `state/worldEntry.ts`). */
+  worldEntry: WorldEntryState;
   pending: PendingState;
 }

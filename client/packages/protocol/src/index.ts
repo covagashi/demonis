@@ -181,6 +181,7 @@ export type {
   PrestigeStatePacket,
   PrestigeTier,
 } from "./packets/demonis/prestige";
+export type { RuneShieldConfigPacket } from "./packets/demonis/runeShield";
 export type {
   DialogCreatePacket,
   DialogLeavePacket,
@@ -388,6 +389,7 @@ export {
   type JobLevelPacket,
   type JobOptionsPacket,
   type JobPacket,
+  type JobPublicCraftsPacket,
   type JobSkill,
   type JobSkillsEntry,
   type JobSkillsPacket,
@@ -409,6 +411,7 @@ export type {
   LoginServersPacket,
 } from "./packets/login";
 export type {
+  MapCapabilitiesPacket,
   MapDataFullPacket,
   MapDataPacket,
   MapFightCountPacket,
@@ -462,6 +465,13 @@ export {
   type StatsLevelUpPacket,
   type StatsPacket,
 } from "./packets/stats";
+export type {
+  CharAlignmentPacket,
+  CharEmotesPacket,
+  ConquestSubareasPacket,
+  SubareaAlignment,
+  WorldEntryPacket,
+} from "./packets/worldEntry";
 export type {
   ZaapClosePacket,
   ZaapEntry,

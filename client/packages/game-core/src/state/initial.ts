@@ -14,6 +14,7 @@ import type {
   StatsState,
 } from "./types";
 import { createWorldSystemsState } from "./world";
+import { createWorldEntryState } from "./worldEntry";
 
 /** Amigos, enemigos y gremio vacíos (sprint 23 T3); `loaded` falso hasta el primer `FL`/`iL`. */
 export function createSocialState(): SocialState {
@@ -118,6 +119,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
     },
     world: createWorldSystemsState(),
     quests: createQuestsState(),
+    worldEntry: createWorldEntryState(),
     pending: {
       move: {
         status: "idle",

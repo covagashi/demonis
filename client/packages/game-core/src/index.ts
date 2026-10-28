@@ -1285,6 +1285,11 @@ export type {
 } from "./state/types";
 export { createWorldSystemsState, type WorldSystemsState } from "./state/world";
 export {
+  createWorldEntryState,
+  reduceWorldEntry,
+  type WorldEntryState,
+} from "./state/worldEntry";
+export {
   ZAAP_SILENCE_TIMEOUT_MS,
   ZAAP_TIMEOUT_ERROR,
   ZAAP_UNAVAILABLE_ERROR,

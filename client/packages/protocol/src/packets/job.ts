@@ -118,7 +118,23 @@ export interface JobHarvestEndPacket {
   actionId: number;
 }
 
+/**
+ * `EW+<idActor>|<skill>;<skill>...` / `EW-<idActor>`: oficios públicos del mapa. Un actor que
+ * puede trabajar con su herramienta equipada y tiene objetos del mapa que sirven a sus
+ * habilidades aparece con la lista de `skill` (`client/Player.java:7382-7416`,
+ * `refreshCraftSecure`, `+id|` con lista vacía si no hay ninguna; `common/SocketManager.java:
+ * 2592-2596`, `SEND_EW_METIER_PUBLIC`). `EW-` lo manda `setPublicMode` (`Player.java:5856`) al
+ * ocultarlo.
+ */
+export interface JobPublicCraftsPacket {
+  kind: "job.publicCrafts";
+  actorId: number;
+  visible: boolean;
+  skills: number[];
+}
+
 export type JobPacket =
+  | JobPublicCraftsPacket
   | JobSkillsPacket
   | JobXpPacket
   | JobOptionsPacket
@@ -268,8 +284,30 @@ function parseObjectSign(line: string): InfoObjectSignPacket {
   };
 }
 
+// client/Player.java:7382-7416; common/SocketManager.java:2592-2596
+function parsePublicCrafts(line: string): JobPublicCraftsPacket {
+  const body = rest(line, "EW");
+  const sign = body.charAt(0);
+  if (sign !== "+" && sign !== "-")
+    fail("EW: se esperaba + o - tras el prefijo");
+  const [idText, list, ...extra] = body.slice(1).split("|");
+  if (extra.length > 0) fail("EW: demasiados campos");
+  const actorId = int(idText, "EW.actorId");
+  const skills: number[] = [];
+  if (sign === "+" && list !== undefined && list !== "") {
+    for (const skill of list.split(";")) skills.push(int(skill, "EW.skill"));
+  }
+  return { kind: "job.publicCrafts", actorId, visible: sign === "+", skills };
+}
+
 /** Entradas de la familia (`JS`, `JX`, `JO`, `JN`, `Ec`, `EA`, `Ea`, `IQ`, `IO`). */
 export const JOB_ENTRIES: readonly FamilyEntry<JobPacket>[] = [
+  {
+    prefix: "EW",
+    kind: "job.publicCrafts",
+    source: "client/Player.java:7382-7416; common/SocketManager.java:2592-2596",
+    parse: parsePublicCrafts,
+  },
   {
     prefix: "JS",
     kind: "job.skills",
