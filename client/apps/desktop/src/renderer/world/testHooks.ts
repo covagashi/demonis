@@ -10,7 +10,13 @@
  * píxeles.
  */
 
-import type { Intent, IntentResult } from "@dc/game-core";
+import {
+  type Intent,
+  type IntentResult,
+  type LangData,
+  type SessionState,
+  selectMapGrid,
+} from "@dc/game-core";
 import { setSetting } from "@dc/ui";
 import type {
   CellHighlight,
@@ -69,12 +75,54 @@ export interface DcTestApi {
   overlays(): WorldOverlaysState;
   /** Sprint 30 (T8): transformación del ciclo día/noche aplicada (`debug.daylight`). */
   daylight(): DaylightTint | null;
+  /**
+   * Sprint 33 (T2): celdas del mapa con un objeto interactivo del lang (`IO`), con su tipo y sus
+   * habilidades. Lo usa `e2e/parity/live.spec.ts` para llegar a puertas, cercados y talleres.
+   */
+  interactiveCells(): {
+    cell: number;
+    type: number | null;
+    name: string | null;
+    skills: number[];
+  }[];
 }
 
 declare global {
   interface Window {
     __dcTest?: DcTestApi;
   }
+}
+
+type Rec = Readonly<Record<string, unknown>>;
+const rec = (v: unknown): Rec | null =>
+  typeof v === "object" && v !== null ? (v as Rec) : null;
+
+function interactiveCells(live: {
+  state: SessionState | null;
+  lang: LangData;
+}): ReturnType<DcTestApi["interactiveCells"]> {
+  const grid = live.state === null ? null : selectMapGrid(live.state);
+  const io = rec(rec(rec(live.lang)?.interactiveobjects)?.IO);
+  const byGfx = rec(io?.g);
+  const data = rec(io?.d);
+  if (grid === null || byGfx === null || data === null) return [];
+  const out: ReturnType<DcTestApi["interactiveCells"]> = [];
+  grid.cells.forEach((c, cell) => {
+    const gfx = c?.layerObject2Num;
+    if (typeof gfx !== "number" || gfx === 0) return;
+    const id = byGfx[String(gfx)];
+    const entry = rec(data[String(id)]);
+    if (entry === null) return;
+    out.push({
+      cell,
+      type: typeof entry.t === "number" ? entry.t : null,
+      name: typeof entry.n === "string" ? entry.n : null,
+      skills: Array.isArray(entry.sk)
+        ? entry.sk.filter((x): x is number => typeof x === "number")
+        : [],
+    });
+  });
+  return out;
 }
 
 /** Instala `window.__dcTest` sobre `view`, su lienzo y la entrada de pelea; devuelve la baja. */
@@ -85,6 +133,8 @@ export function installWorldTestHooks(input: {
   mode: () => FightInputMode;
   /** `session.do` de la sesión activa. */
   intent: (intent: Intent) => IntentResult;
+  /** Estado y lang vivos de la sesión activa (para `interactiveCells`). */
+  live: () => { state: SessionState | null; lang: LangData };
 }): () => void {
   const { view, canvasParent } = input;
   const debug = view.debug;
@@ -118,6 +168,7 @@ export function installWorldTestHooks(input: {
     intent: input.intent,
     overlays: () => debug?.overlays() ?? { edges: [], markers: [] },
     daylight: () => debug?.daylight() ?? null,
+    interactiveCells: () => interactiveCells(input.live()),
   };
   window.__dcTest = api;
   return () => {

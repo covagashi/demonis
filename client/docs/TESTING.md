@@ -76,6 +76,17 @@ Rendimiento del mundo: `pnpm --filter @dc/desktop exec playwright test --project
 fps de la app vacía en la misma ventana, porque el techo lo pone el sistema (en el PC de desarrollo,
 Chromium con ventana da unos 56 fps con una página en negro y un monitor a 74 Hz).
 
+## Capturas en vivo para la comparación con el Flash (sprint 33, T2)
+
+`pnpm --filter @dc/desktop exec electron-vite build` y después, con el Docker de `server/` arrancado:
+`xvfb-run -a pnpm --filter @dc/desktop exec playwright test --project=parity-live` (sin pantalla gráfica;
+con ella basta quitar `xvfb-run -a`). Proyecto aparte, fuera de `ui`, de unos 6 minutos: entra con
+`dctest1`/`Dcuno` (y `dctest2`/`Dcdos`, `dctest3`/`Dctres` en una segunda y una tercera ventana para grupo,
+intercambio e invitación de gremio), lleva al personaje al mapa del Flash con `TP`, abre la pantalla y guarda
+`fixtures/visual/parity/live/<id>.png` a 1280x800. No compara con ninguna captura: `DC_PARITY_ONLY=hud,chat`
+limita las pantallas. Al terminar comprueba con la foto de `snapshotWorld` que el mundo no cambió (salvo
+`lastConnection` del gremio, que conectar siempre actualiza) y deja a `Dcuno` en su mapa y celda.
+
 ## Rendimiento y resistencia (sprint 32, T6)
 
 - `pnpm perf [-- --compare] [-- --update-baseline] [-- --only <filtro>] [-- --no-build]`: banco de

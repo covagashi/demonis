@@ -32,6 +32,14 @@ export interface DcHeroesSessionInfo {
   readonly characterId: number | null;
   /** Ids de los grupos de monstruos del mapa. */
   readonly monsterGroups: readonly number[];
+  /** Actores del mapa (sprint 33, T2: `e2e/parity/live.spec.ts` busca PNJ y monturas). */
+  readonly actors: readonly {
+    readonly id: number;
+    readonly kind: string;
+    readonly cell: number;
+    /** `templateId` del PNJ (o del actor con plantilla); `null` si no tiene. */
+    readonly templateId: number | null;
+  }[];
   readonly fight: {
     readonly phase: "placement" | "active" | "ended";
     readonly turnSerial: number;
@@ -112,6 +120,15 @@ function infoOf(state: SessionState): DcHeroesSessionInfo {
     monsterGroups: [...state.actors.values()]
       .filter((a) => a.kind === "monsterGroup")
       .map((a) => a.id),
+    actors: [...state.actors.values()].map((a) => ({
+      id: a.id,
+      kind: a.kind,
+      cell: a.cell,
+      templateId:
+        "templateId" in a.wire && typeof a.wire.templateId === "number"
+          ? a.wire.templateId
+          : null,
+    })),
     fight: fightInfo,
   };
 }
