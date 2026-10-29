@@ -1,7 +1,7 @@
 node_modules/
 dist/
 out/
-assets-out/
+/assets-out
 fixtures/raw/
 *.log
 .env*
