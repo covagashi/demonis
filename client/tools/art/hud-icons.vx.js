@@ -179,3 +179,44 @@ scene(
     ),
   ),
 );
+
+// Indicadores del banner (llevan el número de PA o PM encima, en blanco): fondo oscuro en el centro.
+pal({
+  b0: "#1f3f78",
+  b1: "#2f63b8",
+  b2: "#5d9be8",
+  b3: "#b9dcff",
+  m0: "#1f5a3a",
+  m1: "#2f8a55",
+  m2: "#5cbf7e",
+  m3: "#bfeccb",
+  f: "#f6efe0",
+});
+// PA: cristal tallado de ocho caras
+sprite(
+  "apBadge",
+  { w: 48, h: 48, outline: "k", ow: 2.5 },
+  ngon(24, 24, 8, 21, {
+    fill: rad(["b2", "b1", "b0"], { cx: 0.4, cy: 0.3 }),
+    rot: 22.5,
+  }),
+  ngon(24, 24, 8, 13, {
+    fill: rad(["b1", "b0"], { cx: 0.45, cy: 0.35 }),
+    rot: 22.5,
+  }),
+  poly([24, 6, 31, 11, 24, 12, 17, 11], { fill: "b3", opacity: 0.55 }),
+  poly([5, 24, 11, 16, 11, 24], { fill: "b3", opacity: 0.35 }),
+  circle(15, 13, 2.2, { fill: "f", opacity: 0.85 }),
+);
+// PM: medallón con dos alas
+sprite(
+  "mpBadge",
+  { w: 48, h: 48, outline: "k", ow: 2.5 },
+  sym(
+    24,
+    blob([10, 18, 3, 13, 1, 20, 4, 27, 10, 30], { fill: lin(["f", "m3"], 90) }),
+  ),
+  circle(24, 24, 15, { fill: rad(["m2", "m1", "m0"], { cx: 0.4, cy: 0.3 }) }),
+  circle(24, 24, 10.5, { fill: rad(["m1", "m0"], { cx: 0.45, cy: 0.35 }) }),
+  circle(18, 15, 2.2, { fill: "f", opacity: 0.85 }),
+);

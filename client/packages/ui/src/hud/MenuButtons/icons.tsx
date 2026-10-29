@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 
-import { MENU_ART } from "./artIcons.generated";
+import { HUD_ART } from "../artIcons.generated";
 import type { PanelId } from "./MenuButtons";
 import styles from "./MenuButtons.module.css";
 
@@ -23,17 +23,17 @@ function Art({ src }: { src: string }): ReactElement {
 }
 
 export const MENU_ICONS: Record<PanelId, IconFn> = {
-  character: () => <Art src={MENU_ART.character} />,
-  spells: () => <Art src={MENU_ART.spells} />,
-  inventory: () => <Art src={MENU_ART.inventory} />,
-  jobs: () => <Art src={MENU_ART.jobs} />,
-  quests: () => <Art src={MENU_ART.quests} />,
-  worldMap: () => <Art src={MENU_ART.worldMap} />,
-  friends: () => <Art src={MENU_ART.friends} />,
-  guild: () => <Art src={MENU_ART.guild} />,
-  options: () => <Art src={MENU_ART.options} />,
+  character: () => <Art src={HUD_ART.character} />,
+  spells: () => <Art src={HUD_ART.spells} />,
+  inventory: () => <Art src={HUD_ART.inventory} />,
+  jobs: () => <Art src={HUD_ART.jobs} />,
+  quests: () => <Art src={HUD_ART.quests} />,
+  worldMap: () => <Art src={HUD_ART.worldMap} />,
+  friends: () => <Art src={HUD_ART.friends} />,
+  guild: () => <Art src={HUD_ART.guild} />,
+  options: () => <Art src={HUD_ART.options} />,
 };
 
 export function HeroesIcon(): ReactElement {
-  return <Art src={MENU_ART.heroes} />;
+  return <Art src={HUD_ART.heroes} />;
 }

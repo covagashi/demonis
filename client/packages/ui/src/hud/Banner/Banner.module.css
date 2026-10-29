@@ -2,10 +2,22 @@
   position: relative;
   width: 100%;
   height: calc(150 * var(--u));
+  /* La textura de pergamino va en `style` (Banner.tsx); el degradado queda de respaldo. */
   background: linear-gradient(var(--c-parch-100), var(--c-parch-200));
-  border-top: var(--bw-2) solid var(--c-wood-800);
   font-family: var(--font-ui);
   color: var(--c-text);
+}
+
+/* Listón de madera barnizada sobre el borde superior del banner. */
+.rail {
+  position: absolute;
+  inset: calc(-10 * var(--u)) 0 auto 0;
+  height: calc(10 * var(--u));
+  box-shadow:
+    0 var(--bw-2) calc(4 * var(--u)) var(--c-shade-45),
+    inset 0 var(--bw-1) 0 var(--c-wood-500);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .xp {
@@ -79,6 +91,15 @@
   background: var(--c-accent);
   border: var(--bw-1) solid var(--c-wood-600);
   border-radius: var(--radius-pill);
+}
+
+/* Cristal de PA y medallón de PM (vex): ocupan el hueco del indicador, con el número encima. */
+.badgeArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .badgeSvg {

@@ -1,4 +1,4 @@
-// Genera packages/ui/src/hud/MenuButtons/artIcons.generated.ts desde hud-icons.vx.js con vex
+// Genera packages/ui/src/hud/artIcons.generated.ts desde hud-icons.vx.js con vex
 // (skill de Claude Code, fuera del repo). Uso: node tools/art/build-hud-icons.mjs
 // La ruta de vex sale de VEX (por defecto ~/.claude/skills/vex/bin/vex.js).
 import { execFileSync } from "node:child_process";
@@ -20,6 +20,8 @@ const NAMES = [
   "friends",
   "guild",
   "options",
+  "apBadge",
+  "mpBadge",
 ];
 const work = mkdtempSync(join(tmpdir(), "hud-icons-"));
 try {
@@ -36,14 +38,11 @@ try {
     ).trim();
     return `  ${name}: "data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}",`;
   });
-  const out = resolve(
-    here,
-    "../../packages/ui/src/hud/MenuButtons/artIcons.generated.ts",
-  );
+  const out = resolve(here, "../../packages/ui/src/hud/artIcons.generated.ts");
   writeFileSync(
     out,
     `// Generado por tools/art/build-hud-icons.mjs desde tools/art/hud-icons.vx.js. No editar a mano.\n` +
-      `export const MENU_ART = {\n${lines.join("\n")}\n} as const;\n`,
+      `export const HUD_ART = {\n${lines.join("\n")}\n} as const;\n`,
   );
   console.log(`hud-icons: ${NAMES.length} iconos en ${out}`);
 } finally {

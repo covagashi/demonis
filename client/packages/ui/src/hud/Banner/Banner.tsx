@@ -1,10 +1,11 @@
 import type { BannerSheet } from "@dc/game-core";
-import type { ReactElement, ReactNode } from "react";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 import { gaugeRatio } from "../../components/Gauge";
 import { Tooltip } from "../../components/Tooltip";
 import { formatNumber, toRoman } from "../../format";
 import { t } from "../../i18n";
+import { HUD_ART } from "../artIcons.generated";
 import { CompanionBadge, type CompanionBadgeProps } from "../CompanionBadge";
 import {
   FrigostSearchButton,
@@ -12,6 +13,7 @@ import {
 } from "../FrigostSearchButton";
 import { HeartGauge } from "../HeartGauge";
 import { HudTip } from "../HudTip";
+import { HUD_TEXTURES } from "../hudTextures.generated";
 import { MenuButtons, type MenuButtonsProps } from "../MenuButtons";
 import { Minimap, type MinimapProps } from "../Minimap";
 import { PlusMenu, type PlusMenuProps } from "../PlusMenu";
@@ -91,22 +93,42 @@ function SheetRow({
   );
 }
 
+/**
+ * Pergamino del banner y listón de madera del borde (loom, `tools/art/hud-textures.tx.js`, aprobados
+ * por el usuario el 29-oct-2026). Van en `style` porque son `data:` URI generadas.
+ */
+const BANNER_STYLE: CSSProperties = {
+  backgroundImage: `url(${HUD_TEXTURES.parchment.src})`,
+  backgroundSize: `calc(${HUD_TEXTURES.parchment.size} * var(--u))`,
+};
+const RAIL_STYLE: CSSProperties = {
+  backgroundImage: `url(${HUD_TEXTURES.wood.src})`,
+  backgroundSize: `calc(${HUD_TEXTURES.wood.size} * var(--u))`,
+};
+
+/** Cristal de los PA (vex, `tools/art/hud-icons.vx.js`); el número va encima. */
 function StarIcon(): ReactElement {
   return (
-    <svg viewBox="0 0 44 44" className={styles.badgeSvg} aria-hidden="true">
-      <path
-        className={styles.star}
-        d="M22 2l5.6 12.6 13.7 1.4-10.3 9.2 3 13.5L22 31.7 10 38.7l3-13.5L2.7 16l13.7-1.4z"
-      />
-    </svg>
+    <img
+      className={styles.badgeArt}
+      src={HUD_ART.apBadge}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+    />
   );
 }
 
+/** Medallón con alas de los PM (vex, `tools/art/hud-icons.vx.js`); el número va encima. */
 function BootIcon(): ReactElement {
   return (
-    <svg viewBox="0 0 44 44" className={styles.badgeSvg} aria-hidden="true">
-      <path className={styles.boot} d="M10 4h14v18l12 6c4 2 5 5 5 8v4H6V22z" />
-    </svg>
+    <img
+      className={styles.badgeArt}
+      src={HUD_ART.mpBadge}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+    />
   );
 }
 
@@ -158,10 +180,12 @@ export function Banner({
   return (
     <section
       className={styles.banner}
+      style={BANNER_STYLE}
       aria-label={t("hud.banner")}
       data-session={sessionId}
       data-state={sheet === null ? "empty" : fighting ? "fight" : "world"}
     >
+      <span className={styles.rail} style={RAIL_STYLE} aria-hidden="true" />
       <Tooltip
         disabled={xpTip === null}
         side="top"
