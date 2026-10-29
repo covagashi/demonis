@@ -7,9 +7,9 @@
     "types": "warn",
     "duplicates": "warn"
   },
-  // Binarios del sistema que el pipeline y tools/rules-ref lanzan como procesos; `mkfifo`, el test
+  // Binarios del sistema que el pipeline y tools/rules-ref lanzan como procesos; `magick`, ImageMagick de parity-pairs (sprint 33); `mkfifo`, el test
   // del importador del Héroes Flash (Linux y macOS).
-  "ignoreBinaries": ["php", "uv", "java", "javac", "mkfifo"],
+  "ignoreBinaries": ["php", "uv", "java", "javac", "mkfifo", "magick"],
   "ignore": [
     // Material de investigación y scripts de documentación, fuera del código.
     "docs/research/**",

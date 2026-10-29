@@ -23,6 +23,7 @@
     "db:test-accounts": "tsx tools/bot/scripts/db-apply.ts tools/bot/sql/test-accounts.sql",
     "bot": "tsx tools/bot/src/cli.ts",
     "parity": "tsx tools/bot/scripts/parity/protocol.ts",
+    "parity-pairs": "tsx tools/bot/scripts/parity/pairs.ts",
     "release:build": "pnpm --filter @dc/desktop build && node apps/desktop/scripts/release-build.mjs",
     "release:publish": "tsx tools/release/src/cli.ts publish",
     "release:diff": "tsx tools/release/src/cli.ts diff",
