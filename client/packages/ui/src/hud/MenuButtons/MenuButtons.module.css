@@ -42,6 +42,14 @@
   cursor: default;
 }
 
+/* Iconos de pergamino (vex): un poco mayores que los glifos de la v8 para que se lea el detalle. */
+.art {
+  display: block;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  pointer-events: none;
+}
+
 .icon {
   width: calc(22 * var(--u));
   height: calc(22 * var(--u));
