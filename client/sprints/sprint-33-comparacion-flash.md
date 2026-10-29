@@ -202,5 +202,5 @@ Y en `docs/parity/review.md`, todas las pantallas con referencia del Flash revis
 | # | Pregunta | Impacto (alto/bajo) | Opción provisional |
 |---|---|---|---|
 | 1 | ¿Se acepta cerrar la comparación sin la pantalla de cola? | Bajo | Sí: la pantalla existe y tiene test; sin jugadores en espera no se puede capturar |
-| 2 | Los 6 tests saltados del proyecto `ui` que comparan por SSIM con el Flash, ¿se borran o quedan saltados? | Bajo | Se borran: la referencia ya no es de píxeles; lo que comprobaban queda en la revisión de T3 |
+| 2 | Los 6 tests saltados del proyecto `ui` que comparan por SSIM con el Flash, ¿se borran o quedan saltados? | Bajo | Se borran: la referencia ya no es de píxeles; lo que comprobaban queda en la revisión de T3. Aplicada el 29-oct-2026 por `s33_t5`: borrados los 6 `sprint29-frigost <id>: SSIM contra el Flash` de `apps/desktop/e2e/visual/sprint29-frigost.spec.ts` |
 | 3 | Si T3 encuentra que la maqueta quitó algo que el Flash tiene y que es útil para jugar, ¿se trata como `diseño` o como `hueco`? | Bajo | `diseño` con una nota en la tabla para que el usuario lo vea; no se cambia la maqueta sin preguntarle |

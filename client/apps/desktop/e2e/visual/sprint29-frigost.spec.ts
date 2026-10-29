@@ -3,10 +3,8 @@
  * verificación» dibujados por el renderer del mundo desde `fixtures/maps/<id>.json`.
  *
  * - `<id>: regresión del renderer`: captura propia aprobada (`toHaveScreenshot`), detecta cambios.
- * - `<id>: SSIM contra el Flash`: compara con `fixtures/visual/flash/frigost/<id>.png` (captura del
- *   cliente Flash según `docs/visual-capture.md`, normalizada a 1484x864) con el umbral del sprint
- *   10 (0,97). Se salta en tiempo de ejecución, con motivo, si el fichero no existe (PENDIENTE: no
- *   hay cliente Flash en la máquina de T11).
+ * - Los seis `<id>: SSIM contra el Flash` se borraron en el sprint 33 (T5, pregunta 2): la referencia
+ *   del Flash ya no es de píxeles (`docs/visual-capture.md` §6 y §7).
  * - `20605: SSIM contra frigost.png de Demonis (informativo)`: la única referencia Flash
  *   disponible (`Demonis/docs/screenshots/frigost.png`, con UI completa y personaje); mide y
  *   anota el valor sin fallar.
@@ -163,31 +161,6 @@ for (const { id, bg, what } of MAPS) {
         `frigost-${id}.png`,
         { maxDiffPixelRatio: 0.01, animations: "disabled", caret: "hide" },
       );
-    } finally {
-      await closeApp(launched);
-    }
-  });
-
-  const flashFile = resolve(
-    repoRoot,
-    `fixtures/visual/flash/frigost/${id}.png`,
-  );
-  test(`sprint29-frigost ${id}: SSIM contra el Flash`, async () => {
-    test.setTimeout(120000);
-    test.skip(
-      !existsSync(flashFile),
-      `PENDIENTE: falta fixtures/visual/flash/frigost/${id}.png (captura del cliente Flash, docs/visual-capture.md)`,
-    );
-    let launched: Launched | undefined;
-    try {
-      launched = await open(id, bg);
-      const a = await ours(launched.page);
-      const b = await flash(flashFile);
-      const r = ssim(a, b, OUT_W, OUT_H);
-      console.log(
-        `[ssim] ${id} flash=${r.mean.toFixed(4)} min=${r.min.toFixed(4)}`,
-      );
-      expect(r.mean).toBeGreaterThanOrEqual(SSIM_THRESHOLD);
     } finally {
       await closeApp(launched);
     }

@@ -138,6 +138,13 @@ E2E tras la ronda final (22-oct, con 64 GB de swap en disco añadidos a petició
 Las 9 del sprint siguen con su opción provisional (impacto bajo). Nueva: el tratamiento de los mutantes en el
 modo Criaturas (por su clase), anotado en `fight-ui.md` §12.
 
+## Nota del sprint 33 (T5, 29-oct-2026)
+
+El paso 8 de T4 (comparación de la pelea con el Flash) queda cubierto por T3 del sprint 33 (`fight-placement`,
+`fight-turn` y `fight-result`, revisión funcional en `docs/parity/review.md`), no por `pixelmatch`: `docs/visual-capture.md`
+§6 ya no pide ese criterio. El sprint pasa a `HECHO` si T3 no encuentra P0 en la pelea; el estado se cierra tras T3 y aquí
+sigue `PARCIAL` hasta entonces.
+
 ## Pendiente
 
 - Comparación con capturas del Flash de pelea (`fixtures/visual/flash/fight/`, guion en
