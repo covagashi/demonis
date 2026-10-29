@@ -1,11 +1,10 @@
-PARCIAL
+HECHO
 
 # Sprint 18: combate en pantalla
 
-Estado: **PARCIAL** (22-oct-2026). Hechas T1 a T7, la revisión SONNET de T6 con su ronda de corrección y la
-revisión final (`s18_final`, Opus 5.5) con una ronda. Solo falta la comparación con capturas del cliente Flash
-(T4 paso 8), que queda `BLOQUEADO` porque no existe `fixtures/visual/flash/fight/`; es la única razón del
-`PARCIAL`, igual que en los sprints 11 a 13.
+Estado: **HECHO** (29-oct-2026, cerrado por el sprint 33; antes `PARCIAL` desde el 22-oct-2026). Hechas T1 a T7, la revisión SONNET de T6 con su ronda de corrección y la
+revisión final (`s18_final`, Opus 5.5) con una ronda. La comparación con el Flash
+(T4 paso 8) la cubrió la revisión funcional del sprint 33.
 
 **Dependencias.** 14, 15, 16 y 17 en `HECHO`; 09, 11, 12 y 13 en `PARCIAL` solo por la comparación con el
 cliente Flash. El usuario autorizó el 21-oct-2026 empezar los sprints en esas condiciones.
@@ -142,10 +141,9 @@ modo Criaturas (por su clase), anotado en `fight-ui.md` §12.
 
 El paso 8 de T4 (comparación de la pelea con el Flash) queda cubierto por T3 del sprint 33 (`fight-placement`,
 `fight-turn` y `fight-result`, revisión funcional en `docs/parity/review.md`), no por `pixelmatch`: `docs/visual-capture.md`
-§6 ya no pide ese criterio. El sprint pasa a `HECHO` si T3 no encuentra P0 en la pelea; el estado se cierra tras T3 y aquí
-sigue `PARCIAL` hasta entonces.
+§6 ya no pide ese criterio. T3 no encontró P0 en la pelea (dos errores P2, E5 y E3, arreglados en T4, y los huecos P2
+H70 y H71 en el backlog), así que el sprint pasa a `HECHO` el 29-oct-2026.
 
 ## Pendiente
 
-- Comparación con capturas del Flash de pelea (`fixtures/visual/flash/fight/`, guion en
-  `docs/visual-capture.md`): `BLOQUEADO` hasta que el usuario las aporte.
+- ~~Comparación con capturas del Flash de pelea~~: hecha en el sprint 33 (ver la nota de arriba).
