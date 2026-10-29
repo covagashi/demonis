@@ -121,6 +121,7 @@ describe("spellGrade", () => {
       poMin: 1,
       poMax: 2,
       lineOnly: false,
+      diagonal: false,
       needLos: true,
       freeCell: false,
       poModifiable: false,

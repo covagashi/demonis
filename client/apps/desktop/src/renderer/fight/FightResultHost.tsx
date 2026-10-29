@@ -19,6 +19,7 @@ import {
 } from "@dc/ui";
 import { type ReactElement, useEffect, useRef } from "react";
 
+import { useItemIconResolver } from "../panels/itemIcons";
 import { useFightSettings } from "../settings/useFightSettings";
 import {
   closeFightResult,
@@ -35,9 +36,13 @@ export function currentFightResult(state: SessionState): FightResult | null {
 
 export function FightResultHost({
   lang,
+  assetsBaseUrl,
 }: {
   lang: LangData;
+  assetsBaseUrl: string;
 }): ReactElement | null {
+  // Sin esto el botín salía con el «?» de relleno aunque el inventario tuviera el icono.
+  const itemIcon = useItemIconResolver(lang, assetsBaseUrl);
   const state = useActiveSession(selectState);
   const { resultMode } = useFightSettings();
   // Sprint 30 (T6a): `combat.hideFightResult` no abre la ventana sola; el enlace del chat la reabre.
@@ -69,6 +74,7 @@ export function FightResultHost({
         key={sessionId}
         sessionId={sessionId}
         view={view}
+        itemIcon={itemIcon}
         onExpand={() => openFightResult(sessionId, "full")}
         onClose={close}
       />
@@ -79,6 +85,7 @@ export function FightResultHost({
       key={sessionId}
       sessionId={sessionId}
       view={view}
+      itemIcon={itemIcon}
       onCompact={() => openFightResult(sessionId, "compact")}
       onClose={close}
     />

@@ -134,13 +134,16 @@ export function fighterTooltipData(
   };
 }
 
-/** Retrato de la línea de turnos: artwork pequeño de la clase o grande del monstruo, por gfx. */
+/**
+ * Retrato de la línea de turnos: la ruta que decide `selectTimeline` (cabeza de clase clásica,
+ * retrato de Demonis de las clases modernas, retrato del bestiario del monstruo) sobre la base de
+ * assets.
+ */
 export function portraitUrl(
   assetsBaseUrl: string,
   row: TimelineRow,
 ): string | null {
-  if (row.gfxId === null) return null;
-  const folder =
-    row.kind === "player" || row.kind === "double" ? "mini" : "big";
-  return `${assetsBaseUrl}artworks/${folder}/${row.gfxId}.webp`;
+  return row.portraitPath === null
+    ? null
+    : `${assetsBaseUrl}${row.portraitPath}`;
 }

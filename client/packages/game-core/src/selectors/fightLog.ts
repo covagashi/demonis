@@ -149,6 +149,9 @@ function textOf(
       // Al entrar en la pelea el `GA;950` llega antes del `GM` de los luchadores: sin sprite el
       // Flash no escribe nada (`GameActionsEx.as:389-400`), y aquí saldría el id como nombre.
       if (!state.actors.has(action.targetId)) return null;
+      // Un estado sin nombre en el lang (`ST[id].n`, `DofusTranslator.as:29937`) no tiene texto
+      // que enseñar: se calla en vez de escribir «estado 3360».
+      if (stateName(lang, action.stateId) === "") return null;
       return message(lang, action.on ? "ENTER_STATE" : "EXIT_STATE", [
         name(action.targetId),
         stateName(lang, action.stateId),

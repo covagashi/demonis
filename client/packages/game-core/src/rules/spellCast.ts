@@ -13,10 +13,17 @@
 
 import type { SpellCastFailure } from "../intents/types";
 import type { LangData } from "../lang/types";
+import {
+  MODERN_CAST_FLAGS,
+  MODERN_DIAGONAL,
+  MODERN_FREE_CELL,
+  MODERN_LINE,
+  MODERN_PO_MODIFIABLE,
+} from "../spells/modernCastRules";
 import { spellLevelRow } from "../spells/spellInfo";
 import type { SpellCastState } from "../state/fight";
 import { HASH } from "./constants";
-import { cellToXY, distance } from "./grid";
+import { cellToXY } from "./grid";
 import { lineOfSight } from "./lineOfSight";
 import { fightMovement } from "./mapdata";
 import type { PathMap } from "./pathfinding";
@@ -31,6 +38,8 @@ export interface SpellGradeData {
   poMin: number;
   poMax: number;
   lineOnly: boolean;
+  /** Solo hechizos modernos: diagonales en coordenadas (`ModernCastPolicy.java:35-37`). */
+  diagonal: boolean;
   needLos: boolean;
   freeCell: boolean;
   poModifiable: boolean;
@@ -83,14 +92,18 @@ export function spellGrade(
 ): SpellGradeData | null {
   const row = spellLevelRow(spellId, level, lang);
   if (row === null) return null;
+  // El catálogo moderno del loader no trae línea, diagonal, casilla libre ni PO modificable:
+  // las reglas son las de `ModernPortalCastData` (ver `spells/modernCastRules.ts`).
+  const flags = MODERN_CAST_FLAGS[`${spellId}:${level}`] ?? 0;
   return {
     ap: num(row[2]),
     poMin: num(row[3]),
     poMax: num(row[4]),
-    lineOnly: bool(row[7]),
+    lineOnly: bool(row[7]) || (flags & MODERN_LINE) !== 0,
+    diagonal: (flags & MODERN_DIAGONAL) !== 0,
     needLos: bool(row[8]),
-    freeCell: bool(row[9]),
-    poModifiable: bool(row[10]),
+    freeCell: bool(row[9]) || (flags & MODERN_FREE_CELL) !== 0,
+    poModifiable: bool(row[10]) || (flags & MODERN_PO_MODIFIABLE) !== 0,
     perTurn: num(row[12]),
     perTarget: num(row[13]),
     interval: num(row[14]),
@@ -99,6 +112,29 @@ export function spellGrade(
     forbiddenStates: numList(row[17]),
     minLevel: num(row[18]),
   };
+}
+
+/**
+ * Distancia de lanzamiento entre dos casillas, o `null` si la dirección no vale para el hechizo:
+ * «en línea» exige misma `x` o misma `y` (`Fight.java:3515-3528`); un hechizo moderno diagonal
+ * admite además las diagonales (solas si no es de línea, `ModernCastPolicy.java:35-37`) y en ellas
+ * la distancia es la de coordenadas, no la Manhattan (`ModernCastPolicy.java:58-62`).
+ */
+export function castDistance(
+  grade: Pick<SpellGradeData, "lineOnly" | "diagonal">,
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+): number | null {
+  const dx = Math.abs(to.x - from.x);
+  const dy = Math.abs(to.y - from.y);
+  const straight = dx === 0 || dy === 0;
+  const diagonal = grade.diagonal && dx === dy;
+  if (grade.diagonal && !grade.lineOnly) {
+    if (!diagonal) return null;
+  } else if (grade.lineOnly && !straight && !diagonal) {
+    return null;
+  }
+  return diagonal ? dx : dx + dy;
 }
 
 /** Alcance máximo del servidor (`Fight.java:3595-3618`), incluida la regla de PO negativa. */
@@ -178,18 +214,19 @@ export function checkSpellCast(input: SpellCastInput): SpellCastResult {
   if (target === undefined || input.cell < 0 || input.cell >= map.cellCount) {
     return fail("cell");
   }
-  if (grade.lineOnly) {
-    const a = cellToXY(input.casterCell, map.width);
-    const b = cellToXY(input.cell, map.width);
-    if (a.x !== b.x && a.y !== b.y) return fail("line");
-  }
+  const reach = castDistance(
+    grade,
+    cellToXY(input.casterCell, map.width),
+    cellToXY(input.cell, map.width),
+  );
+  if (reach === null) return fail("line");
   if (
     grade.needLos &&
     !lineOfSight(map, input.casterCell, input.cell, input.occupied)
   ) {
     return fail("los");
   }
-  const d = distance(input.casterCell, input.cell, map.width);
+  const d = reach;
   const max = effectivePoMax(
     grade.poMin,
     grade.poMax,

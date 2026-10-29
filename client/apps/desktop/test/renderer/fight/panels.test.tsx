@@ -19,6 +19,7 @@ import {
   expect,
   it,
   onTestFinished,
+  vi,
 } from "vitest";
 import { FightOptionsButton } from "../../../src/renderer/fight/FightOptionsButton";
 import { FightPanels } from "../../../src/renderer/fight/FightPanels";
@@ -39,6 +40,15 @@ afterEach(() => {
   resetFightResultPanels();
   installSettingsStore(undefined);
 });
+
+// El resolutor real lee atlas por red; aquí devuelve un icono fijo para el objeto 7.
+vi.mock("../../../src/renderer/panels/itemIcons", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../../../src/renderer/panels/itemIcons")
+  >()),
+  useItemIconResolver: () => (templateId: number) =>
+    templateId === 7 ? "data:image/png;base64,ICONO7" : null,
+}));
 
 const me = { id: 1, name: "Dcuno", classId: 1, level: 1 } as never;
 
@@ -80,7 +90,7 @@ async function mount(initial: SessionState) {
       services={fakeServices()}
       world={<div />}
       hudFight={<FightOptionsButton />}
-      hudWindows={<FightPanels lang={{}} />}
+      hudWindows={<FightPanels lang={{}} assetsBaseUrl="dca://assets/" />}
       fixedScale
     />,
   );
@@ -150,6 +160,19 @@ describe("FightPanels", () => {
     expect(screen.getByRole("dialog")).toBeTruthy();
   });
 
+  it("FightResultHost: the loot shows the item icon, not the placeholder", async () => {
+    setSetting("combat.lightEndFight", false);
+    const source = await mount(world());
+    await act(async () => {
+      source.set(world({ lastFightResult: result }));
+    });
+    const dialog = screen.getByRole("dialog");
+    const srcs = [...dialog.querySelectorAll("img")].map((i) =>
+      i.getAttribute("src"),
+    );
+    expect(srcs).toContain("data:image/png;base64,ICONO7");
+  });
+
   it("hideFightResult setting keeps the result closed on GE", async () => {
     setSetting("combat.hideFightResult", true);
     const source = await mount(world());
@@ -208,7 +231,7 @@ describe("FightPanels", () => {
         services={fakeServices()}
         world={<div />}
         hudLeft={<ActiveHudLeft lang={{}} />}
-        hudWindows={<FightPanels lang={{}} />}
+        hudWindows={<FightPanels lang={{}} assetsBaseUrl="dca://assets/" />}
         fixedScale
       />,
     );

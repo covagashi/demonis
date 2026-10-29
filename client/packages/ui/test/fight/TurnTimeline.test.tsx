@@ -12,6 +12,7 @@ function row(id: number, over: Partial<TimelineRow> = {}): TimelineRow {
     team: id > 0 ? 0 : 1,
     kind: id > 0 ? "player" : "monster",
     gfxId: null,
+    portraitPath: null,
     hp: 50,
     hpMax: 100,
     current: false,

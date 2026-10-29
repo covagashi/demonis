@@ -5,8 +5,10 @@
  * las del servidor (`selectSpellCast`, sprint 17).
  */
 
+import { modernClassById } from "../data/modernClasses";
 import type { LangData } from "../lang/types";
 import {
+  castDistance,
   cellToXY,
   effectivePoMax,
   enemiesAround,
@@ -57,6 +59,12 @@ export interface TimelineRow {
   kind: FighterKind;
   /** Gfx del actor (retrato de clase o de monstruo); `null` si no hay actor. */
   gfxId: number | null;
+  /**
+   * Ruta del retrato relativa a la base de assets, o `null` sin actor (la UI pinta las iniciales):
+   * cabeza de la clase clásica (`artworks/mini`), retrato propio de Demonis de las clases modernas
+   * o retrato del bestiario del monstruo.
+   */
+  portraitPath: string | null;
   hp: number | null;
   hpMax: number | null;
   /** Es el actor de `FightState.turn`. */
@@ -151,6 +159,25 @@ export function selectPlacementView(state: SessionState): PlacementView {
   };
 }
 
+function fighterPortraitPath(
+  state: SessionState,
+  id: number,
+  kind: FighterKind,
+): string | null {
+  const gfx = fighterGfx(state, id);
+  if (gfx === null) return null;
+  const wire = state.actors.get(id)?.wire;
+  if (wire?.type === "fighterPlayer") {
+    const modern = modernClassById(wire.classId);
+    return modern === undefined
+      ? `artworks/mini/${gfx}.webp`
+      : `demonis/images/personnage/portraits/portrait-${modern.original.toLowerCase()}.webp`;
+  }
+  return kind === "monster"
+    ? `demonis/bestiary/portraits/${gfx}.webp`
+    : `artworks/big/${gfx}.webp`;
+}
+
 export function selectTimeline(
   state: SessionState,
   lang: LangData,
@@ -171,6 +198,7 @@ export function selectTimeline(
       team: f.team,
       kind: f.kind,
       gfxId: fighterGfx(state, id),
+      portraitPath: fighterPortraitPath(state, id, f.kind),
       // Un invisible no enseña la vida: la UI pinta «?».
       hp: f.hidden ? null : f.hp,
       hpMax: f.hidden ? null : (f.hpMax ?? f.hp),
@@ -289,6 +317,7 @@ const WEAPON_GRADE: SpellGradeData = {
   poMin: 1,
   poMax: 1,
   lineOnly: false,
+  diagonal: false,
   needLos: false,
   freeCell: false,
   poModifiable: false,
@@ -328,12 +357,10 @@ export function selectSpellPreview(
   const rangeCells: number[] = [];
   for (let cell = 0; cell < grid.cellCount; cell++) {
     const p = cellToXY(cell, grid.width);
-    const d = Math.abs(p.x - from.x) + Math.abs(p.y - from.y);
-    if (d < grade.poMin) continue;
-    if (!everywhere) {
-      if (d > poMax) continue;
-      if (grade.lineOnly && p.x !== from.x && p.y !== from.y) continue;
-    }
+    // La dirección (línea, diagonal) vale también con PO 63: el servidor la exige siempre.
+    const d = castDistance(grade, from, p);
+    if (d === null || d < grade.poMin) continue;
+    if (!everywhere && d > poMax) continue;
     rangeCells.push(cell);
   }
 

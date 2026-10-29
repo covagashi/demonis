@@ -23,6 +23,7 @@ import {
   selectTurnDurationMs,
   selectTurnRemainingMs,
 } from "../../src/selectors/fightView";
+import { withModernSpells } from "../../src/spells/spellInfo";
 import type {
   FightAction,
   FightEvent,
@@ -32,7 +33,7 @@ import type {
 } from "../../src/state/fight";
 import type { SessionState } from "../../src/state/types";
 import type { FxCommand } from "../../src/world/types";
-import { fighterMonster, fighterPlayer } from "../actors/wires";
+import { fighterMonster, fighterPlayer, gfxField } from "../actors/wires";
 import { makeFight, makeFighter } from "../helpers";
 import { enterWorld, OWN_ID } from "../movement/harness";
 import { parseRecords, runFightScenario } from "../scenarios/fightRecords";
@@ -265,6 +266,30 @@ describe("selectPlacementView", () => {
 });
 
 describe("selectTimeline", () => {
+  it("selectTimeline: a modern class gets its Demonis portrait", () => {
+    const base = active({
+      ally: { cell: 42 },
+      fight: { turnOrder: [OWN_ID, ALLY] },
+    });
+    const actors = new Map(base.actors);
+    actors.set(
+      ALLY,
+      actor(
+        ALLY,
+        fighterPlayer({
+          id: ALLY,
+          name: "Forja",
+          classId: 27,
+          gfx: gfxField(31405),
+        }),
+      ),
+    );
+    const rows = selectTimeline({ ...base, actors }, LANG);
+    expect(rows.find((r) => r.id === ALLY)?.portraitPath).toBe(
+      "demonis/images/personnage/portraits/portrait-forgelance.webp",
+    );
+  });
+
   it("selectTimeline: order hp and current", () => {
     const s = active({
       me: { hp: 76, hpMax: 85 },
@@ -293,6 +318,12 @@ describe("selectTimeline", () => {
     expect(rows.map((r) => r.kind)).toEqual(["monster", "player", "player"]);
     expect(rows[0]?.gfxId).toBe(1501);
     expect(rows.every((r) => !r.hidden)).toBe(true);
+    // Retrato de todos: cabeza de clase clásica y retrato del bestiario del monstruo.
+    expect(rows.map((r) => r.portraitPath)).toEqual([
+      "demonis/bestiary/portraits/1501.webp",
+      "artworks/mini/11.webp",
+      "artworks/mini/11.webp",
+    ]);
 
     // Reloj del turno: 30000 ms desde 1000.
     expect(selectTurnRemainingMs(s, 11000)).toBe(20000);
@@ -485,7 +516,101 @@ function manhattan(a: number, b: number): number {
 
 const allCells = [...Array(CELL_COUNT).keys()];
 
+/**
+ * Hechizos modernos tal como los trae el loader: la fila lleva `false` en línea (`row[7]`) y no
+ * dice nada de la diagonal; las reglas del servidor están en `ModernPortalCastData.java`.
+ */
+function modernLang(): LangData {
+  const rank = (ap: number, max: number) => ({
+    rank: 1,
+    minLevel: 1,
+    ap,
+    rangeMin: 1,
+    rangeMax: max,
+    effects: [],
+    criticalEffects: [],
+    row: [
+      [],
+      [],
+      ap,
+      1,
+      max,
+      10,
+      0,
+      false,
+      false,
+      false,
+      false,
+      27,
+      2,
+      0,
+      0,
+      "Pa",
+      [],
+      [],
+      1,
+    ],
+  });
+  return withModernSpells(LANG, {
+    schema: 1,
+    classes: {},
+    spells: {
+      // Trident de la Mer: `line: true` en el servidor.
+      "27041": {
+        classId: 27,
+        order: 0,
+        name: "Trident",
+        description: "",
+        icon: "",
+        ranks: [rank(3, 6)],
+      },
+      // Solo diagonal: `diagonal: true, line: false`.
+      "21013": {
+        classId: 21,
+        order: 0,
+        name: "Diagonal",
+        description: "",
+        icon: "",
+        ranks: [rank(3, 6)],
+      },
+    },
+  });
+}
+
 describe("selectSpellPreview", () => {
+  it("selectSpellPreview: a modern spell with line:true only offers cells in line", () => {
+    const lang = modernLang();
+    const s = active({ spells: [27041] });
+    const me = cellToXY(ME_CELL, W);
+    const preview = selectSpellPreview(s, lang, 27041, null);
+    expect(preview.rangeCells.length).toBeGreaterThan(0);
+    for (const c of preview.rangeCells) {
+      const p = cellToXY(c, W);
+      expect(p.x === me.x || p.y === me.y).toBe(true);
+    }
+    // 84 está en diagonal: el servidor contesta «no es en línea recta» (Fight.java:3515-3528).
+    expect(preview.rangeCells).not.toContain(84);
+    expect(preview.allowedCells).not.toContain(84);
+    const hover = selectSpellPreview(s, lang, 27041, 84);
+    expect(hover.canCast).toBe(false);
+    expect(hover.reason).toBe("line");
+  });
+
+  it("selectSpellPreview: a diagonal-only modern spell offers the diagonals", () => {
+    const lang = modernLang();
+    const s = active({ spells: [21013] });
+    const me = cellToXY(ME_CELL, W);
+    const preview = selectSpellPreview(s, lang, 21013, null);
+    expect(preview.rangeCells.length).toBeGreaterThan(0);
+    for (const c of preview.rangeCells) {
+      const p = cellToXY(c, W);
+      expect(Math.abs(p.x - me.x)).toBe(Math.abs(p.y - me.y));
+    }
+    // 84 = (x+1, y+1): diagonal a distancia 1 en coordenadas (ModernCastPolicy.java:58-62).
+    expect(preview.rangeCells).toContain(84);
+    expect(preview.rangeCells).not.toContain(85);
+  });
+
   it("selectSpellPreview: range circle and line shape", () => {
     const s = active({ spells: [161, 92] });
     const circle = selectSpellPreview(s, LANG, 161, null);
@@ -968,6 +1093,17 @@ describe("fightLogLines", () => {
     expect(texts({ t: "state", targetId: FOE, stateId: 3, on: true })).toEqual([
       "Larva Azul entra en el estado Pesado",
     ]);
+  });
+
+  it("fightLog says nothing for a state without a name in the lang", () => {
+    // `getStateText(id)` = `ST[id].n` (DofusTranslator.as:29937): los estados modernos
+    // (`ModernStateProtocol.java:29`) no están en `states.json` y no tienen nombre que enseñar.
+    expect(
+      texts({ t: "state", targetId: FOE, stateId: 3360, on: true }),
+    ).toEqual([]);
+    expect(
+      texts({ t: "state", targetId: FOE, stateId: 3360, on: false }),
+    ).toEqual([]);
   });
 });
 

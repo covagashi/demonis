@@ -230,9 +230,19 @@ export function mapZoneTitle(info: {
   subareaName: string;
 }): string {
   const area = langName(info.areaName);
-  const sub = langName(info.subareaName);
+  // MapsServersManager.as:55: el Flash omite la subzona si contiene «//».
+  const rawSub = langName(info.subareaName);
+  const sub = rawSub.includes("//") ? "" : rawSub;
   if (area !== "" && sub !== "") return `${area} (${sub})`;
   return area !== "" ? area : sub;
+}
+
+/**
+ * Subzona que enseña el explorador del mundo: vacía si el nombre empieza por «//»
+ * (`MapExplorer.as:699-704`, `substr(0,2) != "//"`).
+ */
+export function explorerSubareaName(name: string): string {
+  return name.startsWith("//") ? "" : name;
 }
 
 /** Zona y coordenadas del mapa actual; `null` sin mapa o si el lang no lo conoce. */

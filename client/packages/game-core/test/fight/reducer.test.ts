@@ -503,6 +503,45 @@ describe("fight machine", () => {
     expect(viaGtm.actors.get(-1)?.anim).toBeNull();
   });
 
+  it("fight: a GA;950 before the GM of its fighter leaves no chat event", () => {
+    // GameActionsEx.as:389-400: sin sprite el Flash no escribe nada; `pvm.jsonl:10-13`.
+    let s = run(world(), T0, join(2));
+    s = act(s, 950, OWN_ID, `${OWN_ID},8,0`, {
+      t: "state",
+      targetId: OWN_ID,
+      stateId: 8,
+      on: false,
+    });
+    s = run(
+      s,
+      T0,
+      gm(
+        add(
+          fighterPlayer({
+            id: OWN_ID,
+            cell: 28,
+            team: 0,
+            lp: 100,
+            ap: 6,
+            mp: 3,
+          }),
+        ),
+      ),
+    );
+    const early = s.fight?.events.filter((e) => e.action.t === "state");
+    expect(early).toEqual([]);
+    // Con el luchador ya en el mapa el evento sigue guardándose.
+    s = act(s, 950, OWN_ID, `${OWN_ID},8,1`, {
+      t: "state",
+      targetId: OWN_ID,
+      stateId: 8,
+      on: true,
+    });
+    expect(s.fight?.events.filter((e) => e.action.t === "state")).toHaveLength(
+      1,
+    );
+  });
+
   it("fight: summon entry adds fighter", () => {
     const entry = add(fighterMonster({ id: -5, cell: 60, team: 0, lp: 40 }));
     const s = act(started(), 180, OWN_ID, "+60;1;0;-5", {

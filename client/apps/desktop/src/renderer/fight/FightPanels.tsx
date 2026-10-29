@@ -10,10 +10,16 @@ import type { ReactElement } from "react";
 import { DuelHost } from "./DuelHost";
 import { FightResultHost } from "./FightResultHost";
 
-export function FightPanels({ lang }: { lang: LangData }): ReactElement {
+export function FightPanels({
+  lang,
+  assetsBaseUrl,
+}: {
+  lang: LangData;
+  assetsBaseUrl: string;
+}): ReactElement {
   return (
     <>
-      <FightResultHost lang={lang} />
+      <FightResultHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
       <DuelHost />
     </>
   );

@@ -12,7 +12,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       "duel": true,
       "effects": [],
       "energyLost": null,
-      "eventSeq": 6,
+      "eventSeq": 2,
       "events": undefined,
       "fightKey": "h1:10000:1",
       "fighters": [
@@ -109,7 +109,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       "duel": true,
       "effects": [],
       "energyLost": null,
-      "eventSeq": 24,
+      "eventSeq": 20,
       "events": undefined,
       "fightKey": "h1:10000:1",
       "fighters": [
@@ -273,7 +273,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       "duel": true,
       "effects": [],
       "energyLost": null,
-      "eventSeq": 5,
+      "eventSeq": 1,
       "events": undefined,
       "fightKey": "h1:10000:1",
       "fighters": [
@@ -368,7 +368,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       "duel": true,
       "effects": [],
       "energyLost": null,
-      "eventSeq": 6,
+      "eventSeq": 2,
       "events": undefined,
       "fightKey": "h2:10000:1",
       "fighters": [
@@ -465,7 +465,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       "duel": true,
       "effects": [],
       "energyLost": null,
-      "eventSeq": 24,
+      "eventSeq": 20,
       "events": undefined,
       "fightKey": "h2:10000:1",
       "fighters": [
@@ -619,7 +619,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       "duel": true,
       "effects": [],
       "energyLost": null,
-      "eventSeq": 5,
+      "eventSeq": 1,
       "events": undefined,
       "fightKey": "h2:10000:1",
       "fighters": [
@@ -719,7 +719,7 @@ exports[`scenario fight-pvm > scenario fight-pvm replays to same state 1`] = `
       "duel": true,
       "effects": [],
       "energyLost": null,
-      "eventSeq": 5,
+      "eventSeq": 1,
       "events": undefined,
       "fightKey": "h1:10000:1",
       "fighters": [
@@ -823,7 +823,7 @@ exports[`scenario fight-pvm > scenario fight-pvm replays to same state 1`] = `
       "duel": true,
       "effects": [],
       "energyLost": null,
-      "eventSeq": 34,
+      "eventSeq": 30,
       "events": undefined,
       "fightKey": "h1:10000:1",
       "fighters": [
@@ -1001,7 +1001,7 @@ exports[`scenario fight-pvm > scenario fight-pvm replays to same state 1`] = `
       "duel": true,
       "effects": [],
       "energyLost": null,
-      "eventSeq": 5,
+      "eventSeq": 1,
       "events": undefined,
       "fightKey": "h1:10000:1",
       "fighters": [

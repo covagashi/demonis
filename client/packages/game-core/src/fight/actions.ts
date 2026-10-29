@@ -382,5 +382,9 @@ export function applyFightAction(
     default:
       break;
   }
+  // GameActionsEx.as:389-400: el Flash busca el sprite del `GA;950` y sin él no escribe la línea
+  // (el game lo manda antes del `GM` al entrar en pelea, `fixtures/golden/fight/pvm.jsonl:10-13`).
+  // Se decide aquí, cuando llega, y no al pintar: más tarde el luchador ya tiene nombre.
+  if (action.t === "state" && !state.actors.has(action.targetId)) return next;
   return pushEvent(next, actorId, action, now);
 }

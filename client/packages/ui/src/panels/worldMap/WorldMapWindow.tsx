@@ -8,7 +8,11 @@
  * además de la marca, ofrece ir a esa casilla con el Autopilot (decisión del usuario, 23-oct-2026).
  */
 
-import { type WorldMapView, worldMapCellAt } from "@dc/game-core";
+import {
+  explorerSubareaName,
+  type WorldMapView,
+  worldMapCellAt,
+} from "@dc/game-core";
 import {
   type ReactElement,
   type PointerEvent as ReactPointerEvent,
@@ -311,8 +315,14 @@ export function WorldMapWindow({
               <small>{t("panels.worldMap.hoverHint")}</small>
             ) : sub !== undefined && zone !== undefined ? (
               <>
-                <b>{sub.name}</b>
-                <small>{zone.name}</small>
+                {explorerSubareaName(sub.name) === "" ? (
+                  <b>{zone.name}</b>
+                ) : (
+                  <>
+                    <b>{sub.name}</b>
+                    <small>{zone.name}</small>
+                  </>
+                )}
                 <span>{`${hover.x}, ${hover.y}`}</span>
               </>
             ) : (

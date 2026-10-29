@@ -277,7 +277,7 @@ async function start(): Promise<void> {
       }
       hudWindows={
         <>
-          <FightPanels lang={lang} />
+          <FightPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <CharacterPanels lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <InventoryPanels
             lang={lang}

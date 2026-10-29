@@ -107,12 +107,15 @@ export function fighterGfx(state: SessionState, id: number): number | null {
   return null;
 }
 
-/** Nombre de un estado de pelea: lang `states` (`ST[id]`, texto o `{ n }`) o «estado <id>». */
+/**
+ * Nombre de un estado de pelea: lang `states` (`ST[id]`, texto o `{ n }`); `""` si no lo tiene
+ * (los estados modernos de `ModernStateProtocol.java:29` no están en `states.json`).
+ */
 export function stateName(lang: LangData, stateId: number): string {
   const entry = rec(rec(lang.states)?.ST)?.[String(stateId)];
   if (typeof entry === "string" && entry !== "") return entry;
   const n = rec(entry)?.n;
-  return typeof n === "string" && n !== "" ? n : `estado ${stateId}`;
+  return typeof n === "string" && n !== "" ? n : "";
 }
 
 /**

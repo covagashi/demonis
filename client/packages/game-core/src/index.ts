@@ -877,6 +877,7 @@ export {
 } from "./selectors/house";
 export {
   type BannerSheet,
+  explorerSubareaName,
   ITEM_SHORTCUT_MAX,
   langName,
   type MapInfo,

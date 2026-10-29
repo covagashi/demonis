@@ -138,6 +138,7 @@ describe("modernTerrain", () => {
       poMin: 0,
       poMax: 10,
       lineOnly: false,
+      diagonal: false,
       needLos: false,
       freeCell: false,
       poModifiable: false,

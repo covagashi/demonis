@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { reduce } from "../../src/reduce";
 import {
+  explorerSubareaName,
   mapZoneTitle,
   selectApMp,
   selectBannerSheet,
@@ -209,6 +210,24 @@ describe("selectMapInfo", () => {
       "Astrub",
     );
     expect(mapZoneTitle({ areaName: "null", subareaName: "null" })).toBe("");
+  });
+
+  it("mapZoneTitle omits a subarea containing // (MapsServersManager.as:55)", () => {
+    expect(
+      mapZoneTitle({
+        areaName: "Incarnam",
+        subareaName: "//Salida del templo",
+      }),
+    ).toBe("Incarnam");
+    expect(
+      mapZoneTitle({ areaName: "Incarnam", subareaName: "Zona //x" }),
+    ).toBe("Incarnam");
+  });
+
+  it("explorerSubareaName hides a subarea starting with // (MapExplorer.as:699-704)", () => {
+    expect(explorerSubareaName("//Salida del templo")).toBe("");
+    expect(explorerSubareaName("Ciudad")).toBe("Ciudad");
+    expect(explorerSubareaName("Zona //x")).toBe("Zona //x");
   });
 
   it("is null for a map outside the lang or without map", () => {
