@@ -189,4 +189,29 @@ describe("selectHouseView", () => {
     expect(selectHouseView(state, {} as LangData)?.houses[0]?.name).toBeNull();
     expect(selectHouseView(worldState(), LANG)).toBeNull();
   });
+
+  it("dialog uses the house name from H.h outside the house", () => {
+    // Desde la puerta el mapa es el exterior (7289), que no está en `H.m`: manda el id de `hCK`.
+    const lang = {
+      houses: {
+        H: {
+          h: { "662": { n: "Casa pequeña de Astrub", d: "" } },
+          m: { "10298": 74 },
+        },
+      },
+    } as unknown as LangData;
+    const state = feed(reduce, worldState(), ["hP662|;1", "hCK662|4000000"]);
+    const view = selectHouseView(
+      {
+        ...state,
+        map: state.map && { ...state.map, id: 7289 },
+      } as SessionState,
+      lang,
+    );
+    expect(view?.dialog).toMatchObject({
+      houseId: 662,
+      name: "Casa pequeña de Astrub",
+    });
+    expect(view?.houses[0]?.name).toBe("Casa pequeña de Astrub");
+  });
 });

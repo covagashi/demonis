@@ -146,6 +146,9 @@ function textOf(
     case "tackle":
       return message(lang, "CANT_MOVEOUT", [name(event.actorId)]);
     case "state":
+      // Al entrar en la pelea el `GA;950` llega antes del `GM` de los luchadores: sin sprite el
+      // Flash no escribe nada (`GameActionsEx.as:389-400`), y aquí saldría el id como nombre.
+      if (!state.actors.has(action.targetId)) return null;
       return message(lang, action.on ? "ENTER_STATE" : "EXIT_STATE", [
         name(action.targetId),
         stateName(lang, action.stateId),

@@ -959,6 +959,16 @@ describe("fightLogLines", () => {
       true,
     );
   });
+
+  it("fightLog skips state lines for fighters not yet on the map", () => {
+    // El `GA;950` llega antes del `GM` de los luchadores: sin actor no hay nombre ni línea.
+    expect(texts({ t: "state", targetId: -77, stateId: 8, on: false })).toEqual(
+      [],
+    );
+    expect(texts({ t: "state", targetId: FOE, stateId: 3, on: true })).toEqual([
+      "Larva Azul entra en el estado Pesado",
+    ]);
+  });
 });
 
 /** Resultado de pelea de prueba: el propio gana con botín; un monstruo (plantilla 200) pierde. */

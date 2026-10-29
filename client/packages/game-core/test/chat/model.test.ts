@@ -150,6 +150,17 @@ describe("resolveInfo", () => {
     ).toEqual([{ t: "text", v: "Has perdido 3 'Sombrero del jalató'." }]);
   });
 
+  it("Im034 renders bold instead of raw tags", () => {
+    const lang: LangData = {
+      lang: { INFOS_34: "Has perdido <b>%1</b> puntos de energía." },
+    };
+    expect(resolveInfo({ type: 0, id: 34, params: ["1000"] }, lang)).toEqual([
+      { t: "text", v: "Has perdido " },
+      { t: "text", v: "1000", bold: true },
+      { t: "text", v: " puntos de energía." },
+    ]);
+  });
+
   it("resolveInfo: unknown key falls back", () => {
     expect(resolveInfo({ type: 1, id: 999, params: ["a", "b"] }, LANG)).toEqual(
       [{ t: "text", v: "Mensaje ERROR_999 (a, b)" }],
