@@ -4,6 +4,7 @@
  * fondo recortado para no crear una imagen por hechizo.
  */
 
+import type { QuickBarAtlasIcon } from "@dc/ui";
 import type { ReactElement } from "react";
 import { useEffect, useState } from "react";
 
@@ -65,6 +66,24 @@ export function useSpellIconAtlas(baseUrl: string): Atlas | null {
     };
   }, [baseUrl]);
   return atlas;
+}
+
+/** Recorte del atlas para la barra de accesos rápidos (`QuickBarAtlasIcon`); `null` sin cuadro. */
+export function spellAtlasCrop(
+  atlas: Atlas | null,
+  iconId: number,
+  colors: readonly [number, number] | null = null,
+): QuickBarAtlasIcon | null {
+  const frame = atlas?.frames.get(iconId);
+  if (atlas === null || frame === undefined) return null;
+  return {
+    image: atlas.image,
+    atlasWidth: atlas.width,
+    x: frame.x,
+    y: frame.y,
+    size: frame.size,
+    colors,
+  };
 }
 
 /** Icono recortado del atlas a `size` unidades lógicas de lado; vacío si falta el cuadro. */

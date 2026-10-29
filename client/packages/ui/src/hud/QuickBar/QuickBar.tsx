@@ -31,10 +31,27 @@ export const QUICK_ITEM_DRAG_TYPE = "application/x-dc-quick-item";
 /** Conjunto rápido arrastrado desde la tira del Inventario (sprint 28): el dato es su hueco 0..9. */
 export const QUICK_SET_DRAG_TYPE = "application/x-dc-quickset";
 
+/** Recorte de un atlas de iconos (hechizos clásicos de `spellicons/up-64`), en píxeles del atlas. */
+export interface QuickBarAtlasIcon {
+  image: string;
+  atlasWidth: number;
+  x: number;
+  y: number;
+  size: number;
+  /** Colores del fondo (`i.bc` del lang: exterior e interior), como el panel de Hechizos. */
+  colors?: readonly [number, number] | null;
+}
+
+const hexColor = (rgb: number): string =>
+  `#${rgb.toString(16).padStart(6, "0")}`;
+
 export interface QuickBarSpellInfo {
   name: string;
-  /** URL del icono (`@dc/assets-runtime`); si falta o falla, iniciales del nombre. */
-  icon?: string | null;
+  /**
+   * URL del icono (`@dc/assets-runtime`) o recorte del atlas de hechizos clásicos; si falta o
+   * falla, iniciales del nombre.
+   */
+  icon?: string | QuickBarAtlasIcon | null;
 }
 
 /**
@@ -155,16 +172,50 @@ function hasType(event: DragEvent, type: string): boolean {
   return Array.from(event.dataTransfer.types).includes(type);
 }
 
+/** Lado del icono dentro del hueco, en unidades lógicas (`.icon` del CSS). */
+const ICON_SIZE = 34;
+
 function SlotIcon({
   icon,
   name,
 }: {
-  icon?: string | null | undefined;
+  icon?: string | QuickBarAtlasIcon | null | undefined;
   name: string;
 }): ReactElement {
   const [failed, setFailed] = useState(false);
   if (icon === undefined || icon === null || failed) {
     return <span className={styles.initials}>{initials(name)}</span>;
+  }
+  if (typeof icon !== "string") {
+    const scale = ICON_SIZE / icon.size;
+    const crop = {
+      image: `url(${icon.image})`,
+      size: `calc(${icon.atlasWidth * scale} * var(--u)) auto`,
+      position: `calc(${-icon.x * scale} * var(--u)) calc(${-icon.y * scale} * var(--u))`,
+    };
+    const colors = icon.colors ?? null;
+    // El dibujo del atlas es blanco: va sobre el degradado de `i.bc` (maqueta v9).
+    const layers =
+      colors === null
+        ? crop
+        : {
+            image: `${crop.image}, radial-gradient(circle at 40% 35%, ${hexColor(colors[1])}, ${hexColor(colors[0])})`,
+            size: `${crop.size}, 100% 100%`,
+            position: `${crop.position}, 0 0`,
+          };
+    return (
+      <span
+        className={styles.icon}
+        data-atlas-icon=""
+        aria-hidden="true"
+        style={{
+          backgroundImage: layers.image,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: layers.size,
+          backgroundPosition: layers.position,
+        }}
+      />
+    );
   }
   return (
     <img

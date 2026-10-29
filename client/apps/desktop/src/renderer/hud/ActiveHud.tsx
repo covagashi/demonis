@@ -58,6 +58,7 @@ import { openFightResult } from "../fight/resultStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
 import { useItemIconResolver } from "../panels/itemIcons";
 import { togglePanel } from "../panels/panelStore";
+import { spellAtlasCrop, useSpellIconAtlas } from "../panels/spellIcons";
 import { openWindow, toggleWindow } from "../panels/windowStore";
 import { useFightSettings } from "../settings/useFightSettings";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
@@ -323,16 +324,21 @@ export function ActiveBanner({
     if (sessionId !== "none") setMapFlag(sessionId, compass ?? null);
   }, [compass, sessionId]);
 
+  const spellAtlas = useSpellIconAtlas(assetsBaseUrl ?? "");
   const spellInfo = useCallback<NonNullable<QuickBarProps["spellInfo"]>>(
     // Sprint 28, T4: `spellInfo` (lang o catálogo moderno); los modernos traen su icono suelto.
     (spellId) => {
       const info = spellBarInfo(lang, spellId, assetsBaseUrl ?? "");
       if (info === undefined) return undefined;
-      return assetsBaseUrl === undefined
-        ? { name: info.name, icon: null }
-        : info;
+      if (assetsBaseUrl === undefined) return { name: info.name, icon: null };
+      const icon =
+        info.icon ??
+        (info.atlasIconId === null
+          ? null
+          : spellAtlasCrop(spellAtlas, info.atlasIconId, info.colors));
+      return { name: info.name, icon };
     },
-    [lang, assetsBaseUrl],
+    [lang, assetsBaseUrl, spellAtlas],
   );
   const items = state?.inventory.items;
   const itemInfo = useCallback<NonNullable<QuickBarProps["itemInfo"]>>(

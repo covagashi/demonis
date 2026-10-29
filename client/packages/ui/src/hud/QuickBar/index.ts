@@ -1,4 +1,5 @@
 export type {
+  QuickBarAtlasIcon,
   QuickBarAvailability,
   QuickBarIntent,
   QuickBarItemInfo,

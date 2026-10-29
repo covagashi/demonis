@@ -146,6 +146,30 @@ describe("QuickBar", () => {
     expect(slot(15).getAttribute("data-pending")).toBeNull();
   });
 
+  it("QuickBar: spell with an atlas icon draws the crop, not initials", () => {
+    const state = demoState();
+    const { container } = renderBar("spells", state, {
+      spellInfo: (spellId) => ({
+        name: `Hechizo ${spellId}`,
+        icon: {
+          image: "atlas.webp",
+          atlasWidth: 640,
+          x: 64,
+          y: 128,
+          size: 64,
+          colors: [0x6d3a1a, 0x7f4700],
+        },
+      }),
+    });
+    const crops = container.querySelectorAll("[data-atlas-icon]");
+    expect(crops.length).toBeGreaterThan(0);
+    const style = (crops[0] as HTMLElement).style;
+    expect(style.backgroundImage).toContain("atlas.webp");
+    // Fondo del lang (`i.bc`), como el panel de Hechizos: el dibujo del atlas es blanco.
+    expect(style.backgroundImage).toContain("radial-gradient");
+    expect(container.querySelector('[class*="initials"]')).toBeNull();
+  });
+
   it("QuickBar: spell click calls onSpellActivate", () => {
     const onSpellActivate = vi.fn();
     const { slot } = renderBar("spells", demoState(), { onSpellActivate });

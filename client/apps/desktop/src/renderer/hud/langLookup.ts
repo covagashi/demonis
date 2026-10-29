@@ -23,18 +23,45 @@ export function spellName(lang: LangData, spellId: number): string | undefined {
 
 /**
  * Nombre e icono suelto del hechizo para la barra (sprint 28): el icono solo existe para los
- * hechizos modernos (`demonis/modern/icons/...`); los del lang van sin icono, como hasta ahora.
+ * hechizos modernos (`demonis/modern/icons/...`); los del lang dan su cuadro del atlas y su fondo.
  */
 export function spellBarInfo(
   lang: LangData,
   spellId: number,
   assetsBaseUrl: string,
-): { name: string; icon: string | null } | undefined {
+):
+  | {
+      name: string;
+      icon: string | null;
+      atlasIconId: number | null;
+      colors: readonly [number, number] | null;
+    }
+  | undefined {
   const info = spellInfo(spellId, lang, modernCatalogOf(lang));
   if (info.source === "unknown") return undefined;
   const icon =
     info.icon?.kind === "file" ? `${assetsBaseUrl}${info.icon.path}` : null;
-  return { name: info.name, icon };
+  // Hechizos clásicos: cuadro del atlas `spellicons/up-64` (lo recorta la barra) y su fondo `i.bc`.
+  const atlasIconId = info.icon?.kind === "atlas" ? info.icon.iconId : null;
+  return {
+    name: info.name,
+    icon,
+    atlasIconId,
+    colors: spellIconColors(lang, spellId),
+  };
+}
+
+/** Colores del fondo del icono (`spells.S[id].i.bc`, exterior e interior); `null` si faltan. */
+function spellIconColors(
+  lang: LangData,
+  spellId: number,
+): readonly [number, number] | null {
+  const bc = rec(rec(rec(rec(lang.spells)?.S)?.[String(spellId)])?.i)?.bc;
+  if (!Array.isArray(bc)) return null;
+  const [outer, inner] = bc as unknown[];
+  return typeof outer === "number" && typeof inner === "number"
+    ? [outer, inner]
+    : null;
 }
 
 /** Nombre del objeto: `items.I.u[id].n`. */

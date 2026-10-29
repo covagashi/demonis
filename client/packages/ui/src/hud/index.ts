@@ -50,6 +50,7 @@ export { Minimap } from "./Minimap";
 export type { PlusMenuProps, PlusWindowId } from "./PlusMenu";
 export { PLUS_ENTRIES, PlusMenu } from "./PlusMenu";
 export type {
+  QuickBarAtlasIcon,
   QuickBarAvailability,
   QuickBarIntent,
   QuickBarItemInfo,

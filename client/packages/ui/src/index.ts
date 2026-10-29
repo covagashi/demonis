@@ -170,6 +170,7 @@ export type {
   PanelId,
   PlusMenuProps,
   PlusWindowId,
+  QuickBarAtlasIcon,
   QuickBarAvailability,
   QuickBarIntent,
   QuickBarItemInfo,
