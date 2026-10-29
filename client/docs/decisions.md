@@ -307,6 +307,8 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 33 | 1 | ¿Se acepta cerrar la comparación sin la pantalla de cola? | Sí: la pantalla existe y tiene test; sin jugadores en espera no se puede capturar |
 | 33 | 2 | Los 6 tests saltados del proyecto `ui` que comparan por SSIM con el Flash, ¿se borran o quedan saltados? | Se borran: la referencia ya no es de píxeles; lo que comprobaban queda en la revisión de T3. Aplicada el 29-oct-2026 por `s33_t5`: borrados los 6 `sprint29-frigost <id>: SSIM contra el Flash` de `apps/desktop/e2e/visual/sprint29-frigost.spec.ts` |
 | 33 | 3 | Si T3 encuentra que la maqueta quitó algo que el Flash tiene y que es útil para jugar, ¿se trata como `diseño` o como `hueco`? | `diseño` con una nota en la tabla para que el usuario lo vea; no se cambia la maqueta sin preguntarle |
+| 34 | 1 | ¿Tecla por defecto para el modo táctico? | Ninguna; se asigna en Opciones > Atajos |
+| 34 | 2 | ¿Recordar el modo táctico entre peleas? | Sí, como ajuste por personaje |
 
 ## Firmadas
 
