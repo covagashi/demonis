@@ -20,7 +20,7 @@ import {
   type TileLibrary,
 } from "@dc/assets-runtime";
 import type { WorldMapModel } from "@dc/game-core";
-import { cellPolygon, cellToScreen } from "@dc/game-core/rules";
+import { type CellData, cellPolygon, cellToScreen } from "@dc/game-core/rules";
 import {
   Container,
   type Filter,
@@ -41,6 +41,8 @@ import {
   MANUAL_HIT_POLYGON,
   MASKED_LAYERS,
   object2ZIndex,
+  TACTIC_BACKGROUND_COLOR,
+  TACTIC_FALLBACK_COLORS,
   TILE_FPS,
   Z_MODERN_FOREGROUND,
   Z_MODERN_SUN,
@@ -89,6 +91,39 @@ export interface ModernSceneDecor {
   suns: readonly number[];
   /** Biblioteca global: el sol es su objeto `MODERN_SUN_OBJECT` (1030). */
   sunTiles: TileLibrary;
+}
+
+/**
+ * Sprint 34 (T2, README §20): celdas del modo táctico que pinta `MapRenderer.setTactic`. `cells`
+ * es la salida de `tacticCells` sobre `MapRenderer.map` y `changed` los ids que transformó (las
+ * claves de su copia). Las baldosas salen de `tiles` (la biblioteca global: en un mapa moderno la
+ * del renderer es la del mapa) y deben estar cargadas.
+ */
+export interface TacticScene {
+  cells: readonly CellData[];
+  changed: readonly number[];
+  tiles: TileLibrary;
+}
+
+/** Lo que el modo táctico tiene pintado (diagnóstico y tests). */
+export interface TacticDrawn {
+  /** Celdas sustituidas por baldosas. */
+  cells: number;
+  /** Baldosas de objeto 1 dibujadas como color plano (id ausente de `tiles.json`). */
+  fallback: number;
+  /** Ids de baldosa de objeto 1 y 2 pintados, sin repetir y en orden creciente. */
+  ids: number[];
+}
+
+/** Estado vivo del modo táctico en una escena. */
+interface TacticState {
+  /** Nodos propios del modo (fondo plano y baldosas); se destruyen al salir. */
+  nodes: Container[];
+  /** Nodos originales ocultos y su visibilidad de antes. */
+  hidden: Array<[Container, boolean]>;
+  /** Celdas cuyo objeto de capa 2 original queda fuera (sin clic ni hover). */
+  cells: ReadonlySet<number>;
+  drawn: TacticDrawn;
 }
 
 /** Animación única de un objeto compuesto (`tiles/composed/<id>/`, sprint 13 T9). */
@@ -219,6 +254,19 @@ export function setSpriteTexture(sprite: Sprite, texture: Texture): void {
   sprite.visible = texture.orig.width > 0 && texture.orig.height > 0;
 }
 
+/**
+ * Color plano de una baldosa táctica de objeto 1 sin símbolo (`TACTIC_FALLBACK_COLORS`, por el
+ * último dígito de `getTacticGfx`), o `null` si no es una baldosa con color (10002 es un
+ * símbolo vacío: no se pinta).
+ */
+function tacticFallbackColor(id: number): number | null {
+  if (id === 10002) return null;
+  const type = id % 10;
+  return type === 0 || type === 1 || type === 3
+    ? TACTIC_FALLBACK_COLORS[type]
+    : null;
+}
+
 function applyTransform(node: Container, t: PieceTransform): void {
   node.rotation = t.rotation;
   node.scale.set(t.scaleX, t.scaleY);
@@ -246,6 +294,13 @@ export class MapRenderer {
   private readonly warned = new Set<string>();
   private hovered: Object2Entry | null = null;
   private destroyed = false;
+  /** Fondo, suelo y objeto 1 por celda, y piezas del mapa moderno (para el modo táctico). */
+  private background: Sprite | null = null;
+  private readonly groundNodes = new Map<number, Container>();
+  private readonly object1Nodes = new Map<number, Container>();
+  private readonly modernNodes: Container[] = [];
+  private showGrid: boolean;
+  private tactic: TacticState | null = null;
 
   constructor(
     map: WorldMapModel,
@@ -255,6 +310,7 @@ export class MapRenderer {
     this.map = map;
     this.tiles = tiles;
     this.options = options;
+    this.showGrid = options.showGrid;
 
     this.root = new Container({ label: "map" });
     this.maskShape = new Graphics({ label: "maskShape" });
@@ -293,7 +349,145 @@ export class MapRenderer {
   }
 
   setGridVisible(on: boolean): void {
-    this.containers.grid.visible = on;
+    this.showGrid = on;
+    // El Flash quita la rejilla en modo táctico (`Battlefield.activateTacticMode`, `:146-151`).
+    this.containers.grid.visible = on && this.tactic === null;
+  }
+
+  /**
+   * Sprint 34 (T2, README §20): modo táctico sin reconstruir la escena (`MapHandler.tacticMode`).
+   * Con `scene`, oculta el fondo (lo sustituye un color plano: el 631 no existe), el primer plano y
+   * los soles de un mapa moderno, la rejilla, y el suelo y los objetos de cada celda de `changed`,
+   * y pinta en su lugar las baldosas de `scene.cells` con las reglas de §5 (`object1` y `object2`
+   * con su `zIndex`). Los actores, marcas y efectos no se tocan y siguen encima. Con `null`,
+   * destruye lo pintado y devuelve la visibilidad de antes. Llamarlo con otra escena la sustituye.
+   */
+  setTactic(scene: TacticScene | null): void {
+    if (this.destroyed) return;
+    this.clearTactic();
+    if (scene === null) return;
+    const { ground, object1, object2 } = this.containers;
+    const hidden: Array<[Container, boolean]> = [];
+    const hide = (node: Container | null | undefined): void => {
+      if (node == null) return;
+      hidden.push([node, node.visible]);
+      node.visible = false;
+    };
+    hide(this.background);
+    for (const node of this.modernNodes) hide(node);
+    const nodes: Container[] = [];
+    const m = this.mask;
+    const bg = new Graphics({ label: "tacticBackground" })
+      .rect(m.left, m.top, m.right - m.left, m.bottom - m.top)
+      .fill(TACTIC_BACKGROUND_COLOR);
+    ground.addChildAt(bg, 0);
+    nodes.push(bg);
+    const ids = new Set<number>();
+    let fallback = 0;
+    const cells = new Set<number>();
+    const { width, mapId } = this.map;
+    for (const id of scene.changed) {
+      const cell = scene.cells[id];
+      if (cell === undefined || cell.active !== 1) continue;
+      cells.add(id);
+      hide(this.groundNodes.get(id));
+      hide(this.object1Nodes.get(id));
+      const entry = this.objects.get(id);
+      if (entry !== undefined) {
+        hide(entry.node);
+        if (this.hovered === entry) this.setHover(null, null);
+      }
+      const pos = cellToScreen(id, width, cell.groundLevel);
+      if (cell.layerObject1Num !== 0) {
+        ids.add(cell.layerObject1Num);
+        const info = scene.tiles.info("object", cell.layerObject1Num);
+        const tex =
+          info === undefined
+            ? undefined
+            : scene.tiles.texture(
+                "object",
+                cell.layerObject1Num,
+                object1Frame(info, mapId, id).index,
+              );
+        let node: Container | undefined;
+        if (tex !== undefined) {
+          const sprite = new Sprite();
+          setSpriteTexture(sprite, tex);
+          node = sprite;
+        } else {
+          const color = tacticFallbackColor(cell.layerObject1Num);
+          if (color !== null) {
+            fallback++;
+            this.warnOnce(
+              `tactic:${cell.layerObject1Num}`,
+              `world: falta la baldosa táctica ${cell.layerObject1Num} en tiles.json; se pinta un color plano`,
+            );
+            const p = cellPolygon({ width, cells: scene.cells }, id);
+            node = new Graphics()
+              .poly(
+                p.flatMap((v) => [v.x - pos.x, v.y - pos.y]),
+                true,
+              )
+              .fill(color);
+          }
+        }
+        if (node !== undefined) {
+          node.label = `tactic1:${id}`;
+          node.position.set(pos.x, pos.y);
+          if (tex !== undefined) applyTransform(node, object1Transform(cell));
+          object1.addChild(node);
+          nodes.push(node);
+        }
+      }
+      if (cell.layerObject2Num !== 0) {
+        ids.add(cell.layerObject2Num);
+        const info = scene.tiles.info("object", cell.layerObject2Num);
+        // Sin símbolo (objeto 2 de 313 subáreas con «ColorfulTactic») no se dibuja nada, como en
+        // el Flash: el objeto 2 no tiene color plano.
+        const tex =
+          info === undefined
+            ? undefined
+            : scene.tiles.texture(
+                "object",
+                cell.layerObject2Num,
+                object2Frame(info, mapId, id, undefined).index,
+              );
+        if (tex !== undefined) {
+          const sprite = new Sprite({ label: `tactic2:${id}` });
+          setSpriteTexture(sprite, tex);
+          sprite.position.set(pos.x, pos.y);
+          applyTransform(sprite, object2Transform(cell));
+          sprite.zIndex = object2ZIndex(id);
+          object2.addChild(sprite);
+          nodes.push(sprite);
+        }
+      }
+    }
+    this.tactic = {
+      nodes,
+      hidden,
+      cells,
+      drawn: {
+        cells: cells.size,
+        fallback,
+        ids: [...ids].sort((a, b) => a - b),
+      },
+    };
+    this.containers.grid.visible = false;
+  }
+
+  /** Lo pintado por el modo táctico, o `null` fuera de él. */
+  tacticDrawn(): TacticDrawn | null {
+    return this.tactic === null ? null : { ...this.tactic.drawn };
+  }
+
+  private clearTactic(): void {
+    const t = this.tactic;
+    if (t === null) return;
+    this.tactic = null;
+    for (const node of t.nodes) node.destroy();
+    for (const [node, visible] of t.hidden) node.visible = visible;
+    this.containers.grid.visible = this.showGrid;
   }
 
   /**
@@ -360,8 +554,11 @@ export class MapRenderer {
    * de clic (en coordenadas locales, con el espejo) contiene el punto; `null` si ninguno.
    */
   objectAt(x: number, y: number): { cellId: number; gfxId: number } | null {
+    const tacticCells = this.tactic?.cells;
     for (const e of this.objectOrder) {
       if (!e.interactive) continue;
+      // Sprint 34: en modo táctico el objeto original de la celda no se ve ni recibe el clic.
+      if (tacticCells?.has(e.cell) === true) continue;
       const lx = (x - e.x) * (e.flip ? -1 : 1);
       const ly = y - e.y;
       if (hitContains(e.hit, lx, ly)) return { cellId: e.cell, gfxId: e.gfxId };
@@ -372,7 +569,10 @@ export class MapRenderer {
   /** Hover del objeto de capa 2 de `cellId` (o ninguno) con el filtro del `WorldView`. */
   setHover(cellId: number | null, filter: Filter | null): void {
     const next = cellId === null ? null : (this.objects.get(cellId) ?? null);
-    const target = next?.interactive === true ? next : null;
+    const target =
+      next?.interactive === true && this.tactic?.cells.has(next.cell) !== true
+        ? next
+        : null;
     if (target === this.hovered) return;
     if (this.hovered !== null) this.hovered.node.filters = null;
     this.hovered = target;
@@ -387,6 +587,11 @@ export class MapRenderer {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.tactic = null;
+    this.groundNodes.clear();
+    this.object1Nodes.clear();
+    this.modernNodes.length = 0;
+    this.background = null;
     if (this.hovered !== null) this.hovered.node.filters = null;
     this.hovered = null;
     this.anims.clear();
@@ -415,6 +620,7 @@ export class MapRenderer {
     sprite.position.set(-bg.originPx[0], -bg.originPx[1]);
     sprite.setSize(bg.sizePx[0], bg.sizePx[1]);
     this.containers.ground.addChild(sprite);
+    this.background = sprite;
   }
 
   /**
@@ -550,6 +756,7 @@ export class MapRenderer {
             sprite.position.set(pos.x, pos.y);
             applyTransform(sprite, groundTransform(cell));
             ground.addChild(sprite);
+            this.groundNodes.set(id, sprite);
           }
         }
       }
@@ -566,6 +773,7 @@ export class MapRenderer {
             node.position.set(pos.x, pos.y);
             applyTransform(node, object1Transform(cell));
             object1.addChild(node);
+            this.object1Nodes.set(id, node);
           }
         }
       }
@@ -679,6 +887,7 @@ export class MapRenderer {
       sprite.position.set(pos.x, pos.y);
       sprite.zIndex = Z_MODERN_SUN + i;
       object2.addChild(sprite);
+      this.modernNodes.push(sprite);
     });
     if (decor.foregroundObject !== null) {
       const tex = this.tiles.texture("object", decor.foregroundObject, 1);
@@ -688,6 +897,7 @@ export class MapRenderer {
         sprite.position.set(0, 0);
         sprite.zIndex = Z_MODERN_FOREGROUND;
         object2.addChild(sprite);
+        this.modernNodes.push(sprite);
       }
     }
   }

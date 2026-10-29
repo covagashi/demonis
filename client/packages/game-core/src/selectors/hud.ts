@@ -142,6 +142,7 @@ export function selectBannerSheet(
 interface MapEntry {
   x: number;
   y: number;
+  subarea: number;
   superarea: number;
   areaName: string;
   subareaName: string;
@@ -192,6 +193,7 @@ function buildMapsIndex(ma: Rec): MapsIndex {
     maps.set(Number(id), {
       x,
       y,
+      subarea: sa,
       superarea,
       areaName: langName(area?.n),
       subareaName: langName(subarea?.n),
@@ -243,6 +245,15 @@ export function mapZoneTitle(info: {
  */
 export function explorerSubareaName(name: string): string {
   return name.startsWith("//") ? "" : name;
+}
+
+/**
+ * Subárea de un mapa en el lang `maps` (`MA.m[mapId].sa`, el `DofusMap.subarea` del Flash,
+ * `dofus/datacenter/DofusMap.as:32-36`); `null` si el lang no lo conoce. La usa el modo táctico
+ * (sprint 34) para las baldosas con «ColorfulTactic».
+ */
+export function mapSubarea(lang: LangData, mapId: number): number | null {
+  return mapsIndex(lang).maps.get(mapId)?.subarea ?? null;
 }
 
 /** Zona y coordenadas del mapa actual; `null` sin mapa o si el lang no lo conoce. */

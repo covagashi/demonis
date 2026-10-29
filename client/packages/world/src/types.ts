@@ -127,6 +127,12 @@ export interface WorldViewOptions {
    * `assets`, como hasta ahora.
    */
   modernDecor?: ModernDecorSource;
+  /**
+   * Sprint 34 (T2, README §20): subárea de un mapa (lang `maps`, `MA.m[mapId].sa`; `mapSubarea`
+   * de `@dc/game-core`) para las baldosas del modo táctico con «ColorfulTactic». Sin ella, o si
+   * devuelve `null`, se usan las baldosas sin color.
+   */
+  subareaOf?: (mapId: number) => number | null;
 }
 
 /** Opciones de actores que se pueden cambiar en caliente (`setActorOptions`). */
@@ -204,6 +210,16 @@ export interface WorldView {
    * ajuste la toma quien llama (`daylightFor`).
    */
   setDaylight(tint: DaylightTint): void;
+  /**
+   * Sprint 34 (T2, ampliación de C7, README §20): modo táctico del Flash
+   * (`Battlefield.activateTacticMode`). `on` lo activa sobre la escena actual sin recargar el
+   * mapa (y sobre las que se construyan después) y `colorful` elige las baldosas de la subárea
+   * («ColorfulTactic», `subareaOf`) o las neutras. Quien llama lo pide solo en pelea; la vista lo
+   * apaga sola al acabar la pelea (`fight.model` a `null`), en un `showSession` sin pelea y
+   * al reconstruir la escena (mapa nuevo) si ya no hay pelea.
+   * Repetir la llamada con otro `colorful` repinta las baldosas.
+   */
+  setTacticMode(on: boolean, colorful: boolean): void;
   /**
    * Sprint 30 (T6a, `display.fpsCap`): tope de fotogramas por segundo del ticker de Pixi (`maxFPS`).
    * `0` = sin límite. Se conserva si se llama antes de `mount`.
@@ -305,6 +321,27 @@ export interface WorldViewDebug {
    * escena construida.
    */
   daylight(): DaylightTint | null;
+  /**
+   * Sprint 34 (T2): modo táctico pedido y lo pintado en la escena actual (`drawn` es `null` si
+   * no está aplicado o las baldosas aún cargan).
+   */
+  tactic(): WorldTacticState;
+}
+
+/** Modo táctico de la vista (`WorldViewDebug.tactic`). */
+export interface WorldTacticState {
+  on: boolean;
+  colorful: boolean;
+  /** Subárea con que se eligieron las baldosas (`null` = desconocida o sin `subareaOf`). */
+  subarea: number | null;
+  drawn: {
+    /** Celdas sustituidas por baldosas. */
+    cells: number;
+    /** Baldosas de objeto 1 pintadas con color plano (id ausente de `tiles.json`). */
+    fallback: number;
+    /** Ids de baldosa pintados (objetos 1 y 2), sin repetir y en orden creciente. */
+    ids: number[];
+  } | null;
 }
 
 /** Superposiciones pintadas (`WorldViewDebug.overlays`). Coordenadas del espacio del mapa. */

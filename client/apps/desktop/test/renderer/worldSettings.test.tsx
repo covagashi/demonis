@@ -36,6 +36,7 @@ function fakeView() {
     setFpsCap: (cap: number) => calls.push(["fps", cap]),
     setActorOptions: (o: unknown) => calls.push(["actors", o]),
     setDaylight: () => {},
+    setTacticMode: () => {},
     setHighlights: () => {},
     setCursor: () => {},
     flashCells: () => {},

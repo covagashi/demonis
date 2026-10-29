@@ -944,8 +944,8 @@ biblioteca por mapa (`assets-out/demonis/modern-terrain/<id>/`, formato de `tile
   `object2` con `zIndex = Z_MODERN_SUN + i` (100000 + i), encima de objetos y actores. `suns` es el
   de `DemonisFrigostRecette` si lo trae; si no, el del bloque de contexto (`DemonisModernContext1887`).
 - **Primer plano** (`0x069b`, `0x085b`): el objeto `0` de la biblioteca del mapa en `(0, 0)` de
-  `object2` con `zIndex = Z_MODERN_FOREGROUND` (1000000). El Flash lo oculta en modo táctico, que
-  este cliente aún no tiene.
+  `object2` con `zIndex = Z_MODERN_FOREGROUND` (1000000). El Flash lo oculta en modo táctico, y
+  este cliente también desde el sprint 34 (§20).
 - **Máscara y encuadre** (`DemonisModernRecette`, bloque 3617): la máscara es `bounds(map)` (de
   `(-26.5, -80)`-`(768.5, 553.5)` ampliado con cada celda activa a `x ± 26.5`, `y - 80`, `y + 13.5`)
   y la cámara la encuadra con `zoom = min(432 / alto, 742 / ancho, 1)`, centrada (`boundsFrame`). En
@@ -969,3 +969,48 @@ Regla del Flash (`dofus.managers.NightManager`) y tabla en `docs/daynight.md`; c
   nunca en `overlay`. Se reaplica sola tras reconstruir la escena; la neutra quita el filtro (sin
   pasada de render de día ni en interiores).
 - Quién decide exterior, ajuste y hora: la app (`useDaylight`), con `serverNow` de `game-core`.
+
+## 20. Modo táctico (sprint 34, T1 y T2)
+
+Regla del Flash: `ank/battlefield/MapHandler.as:514-597` (`tacticMode`, `tacticModeRefreshCell`),
+`datacenter/Cell.as:173-213` (`turnTactic`), `dofus/Constants.as:354-399` (`getTacticGfx`,
+`getTacticLayerObject2`) y `Battlefield.as:140-158` (`activateTacticMode`).
+
+| Pieza | Fichero |
+|---|---|
+| `tacticCells`, `restoreTacticCells`, `tacticGfx`, `tacticObject2`, `tacticBackground`, `tacticSkipsCell` y constantes | `src/tactic/tactic.ts` (puras, exportadas) |
+| `MapRenderer.setTactic(scene \| null)`, `tacticDrawn()` | `src/map/MapRenderer.ts` |
+| `WorldView.setTacticMode(on, colorful)`, `WorldViewOptions.subareaOf`, `WorldViewDebug.tactic()` | `src/WorldView.ts`, `src/types.ts` |
+| `mapSubarea(lang, mapId)` (lang `maps`, `MA.m[mapId].sa`) | `@dc/game-core`, `selectors/hud.ts` |
+
+- **Transformación** (`tacticCells(map, subarea, colorful)`): toda celda activa y sin objeto 2 4561 o
+  4562 pasa por `turnTactic`: suelo 0, pendiente 1, rotación del objeto 1 a 0 y objeto 1 = baldosa:
+  sin línea de visión, `getTacticGfx(subárea, 0)`; `movement` 0 o 1, 10002 (símbolo vacío: la celda
+  queda sin baldosa); si no, `getTacticGfx(subárea, 1)` o `(subárea, 3)` en damero
+  (`|x| % 2 == |y| % 2` con `cellToXY`, el `getCaseCoordonnee` del Flash). Objeto 2, salvo si vale 25:
+  sin línea de visión, `getTacticLayerObject2(subárea)`; trigger (1030, 1029 o 4088 en el objeto 1 o 2
+  antes del cambio), 1030; si no, 0. El espejo, la altura, el movimiento y la línea de visión no cambian.
+  Devuelve las celdas (las que no cambian son las mismas referencias) y una copia por celda cambiada.
+- **Ids:** con «ColorfulTactic», `Number("1" + subárea a 3 cifras + tipo)` y `Number("20" + subárea a 3
+  cifras)`; sin ella, `1666<tipo>` y 0. Subárea desconocida: los ids sin color (decisión provisional).
+- **Salida** (`restoreTacticCells`): las celdas con copia recuperan suelo, pendiente, rotación y
+  objeto 1, y el objeto 2 salvo si ahora vale 25; lo demás se queda como esté. La copia es propia del
+  modo (no la `originalsCellsBackup` del Flash, compartida con los cambios del servidor): una celda que
+  cambió el servidor vuelve al estado que tenía al entrar.
+- **Render** (`MapRenderer.setTactic`): sin reconstruir la escena, oculta el fondo, la rejilla, el
+  primer plano y los soles de un mapa moderno, y el suelo y los objetos 1 y 2 de las celdas cambiadas;
+  pinta un rectángulo de `TACTIC_BACKGROUND_COLOR` al principio de `ground` (el fondo 631 no existe en
+  las bibliotecas de suelos del retrocliente: el Flash no dibuja nada) y las baldosas con las reglas de
+  §5 (objeto 1 en `object1`, objeto 2 en `object2` con `object2ZIndex`). Las baldosas salen de la
+  biblioteca global, también en un mapa moderno. Un objeto 1 sin entrada en `tiles.json` (85 subáreas no
+  tienen las suyas con color) se pinta como rombo de `TACTIC_FALLBACK_COLORS` según el tipo; un objeto 2
+  sin entrada (313 subáreas) no se pinta. Actores, marcas de pelea, efectos y textos no se tocan y siguen
+  encima. El objeto 2 original de una celda cambiada no recibe clic ni hover. `setTactic(null)` destruye
+  lo pintado y devuelve la visibilidad de antes.
+- **Vista** (`setTacticMode(on, colorful)`): aplica sobre la escena actual tras cargar las baldosas con el
+  dueño de la escena (`sceneReady` las espera) y sobre cada escena que se construya después mientras haya
+  pelea. La vista lo apaga sola con `fight.model` a `null`, con un `showSession` sin pelea y al
+  construir una escena sin pelea (un `map.replaced` al acabar la pelea no trae `fight.model`). Quien la
+  llama (el botón y el atajo de T3) lo pide en pelea; el Flash guarda el modo en `Game.isTacticMode` y
+  lo reactiva al entrar en cada pelea (`aks/Game.as:165-168, 320-323`).
+

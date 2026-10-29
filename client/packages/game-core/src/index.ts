@@ -886,6 +886,7 @@ export {
   type MinimapCell,
   type MinimapMarker,
   type MinimapMarkerKind,
+  mapSubarea,
   mapZoneTitle,
   PRESTIGE_LEVEL,
   QUICK_BAR_PAGE_SIZE,

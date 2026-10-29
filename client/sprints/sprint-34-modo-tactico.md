@@ -126,3 +126,7 @@ Y en vivo contra el Docker: una pelea en Incarnam con el modo táctico activado,
 |---|---|---|---|
 | 1 | ¿Tecla por defecto para el modo táctico? | Bajo | Ninguna; se asigna en Opciones > Atajos |
 | 2 | ¿Recordar el modo táctico entre peleas? | Bajo | Sí, como ajuste por personaje |
+| 3 | (T2) El fondo táctico 631 no existe en las bibliotecas de suelos: ¿qué se pinta? | Bajo | Color plano negro (`TACTIC_BACKGROUND_COLOR`); comparar con el Flash en el backlog |
+| 4 | (T1) ¿Baldosas con «ColorfulTactic» si el lang no da la subárea? | Bajo | Las neutras (`1666x`, objeto 2 = 0) |
+| 5 | (T1) ¿Copia de celdas compartida con los cambios del servidor o propia del modo? | Bajo | Propia, de las celdas vigentes al entrar |
+| 6 | (T2) ¿Quién apaga el modo táctico al acabar la pelea? | Bajo | La vista; quien llama lo vuelve a pedir en la pelea siguiente |

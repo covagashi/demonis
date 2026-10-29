@@ -15,6 +15,7 @@ import {
   type Intent,
   type IntentResult,
   type LangData,
+  mapSubarea,
   type SessionState,
   selectWorldModel,
   type WorldModel,
@@ -42,6 +43,8 @@ import {
   registerFightCommands,
   resetFightUi,
 } from "../fight/fightUi";
+import { useTacticMode } from "../fight/tacticStore";
+import { applyTacticMode } from "../fight/tacticView";
 import { registerWorldContainer } from "../heroes/focus";
 import { pushFightNotice } from "../hud/fightLog";
 import { useFightSettings } from "../settings/useFightSettings";
@@ -259,6 +262,8 @@ export function WorldHost({
           ...(now === undefined ? {} : { now }),
           ...(sprites === undefined ? {} : { sprites }),
           ...(modernDecor === undefined ? {} : { modernDecor }),
+          // Sprint 34 (T2): subárea del mapa para el modo táctico con «ColorfulTactic».
+          subareaOf: (mapId) => mapSubarea(live.current.lang, mapId),
         },
         {
           onSceneBuilt: setStats,
@@ -425,6 +430,19 @@ export function WorldHost({
       live: () => ({ state: live.current.state, lang: live.current.lang }),
     });
   }, [testHooks, view]);
+
+  // Sprint 34 (T2): modo táctico de la sesión activa (`tacticStore` de T3) y `combat.colorfulTactic`.
+  // Va después de pasar el modelo a la vista: al entrar en pelea la vista ya tiene `fight`. La vista
+  // lo apaga sola al acabar la pelea; `inFight` lo vuelve a pedir en la siguiente si sigue activo.
+  const tacticOn = useTacticMode(model.sessionId);
+  const colorfulTactic = useSetting("combat.colorfulTactic");
+  const inFight = model.fight !== null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `tacticOn` es el disparador (lo lee `applyTacticMode`)
+  useEffect(() => {
+    if (view === null) return;
+    if (inFight) applyTacticMode(view, model.sessionId, colorfulTactic);
+    else view.setTacticMode(false, colorfulTactic);
+  }, [view, model.sessionId, tacticOn, colorfulTactic, inFight]);
 
   // El menú se cierra con el cambio de mapa o de sesión.
   const mapId = model.map?.mapId ?? null;

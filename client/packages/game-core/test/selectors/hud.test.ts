@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { reduce } from "../../src/reduce";
 import {
   explorerSubareaName,
+  mapSubarea,
   mapZoneTitle,
   selectApMp,
   selectBannerSheet,
@@ -189,6 +190,12 @@ describe("selectMapInfo", () => {
       x: 4,
       y: -19,
     });
+  });
+
+  it("mapSubarea gives the subarea of a map, or null (sprint 34)", () => {
+    expect(mapSubarea(HUD_LANG, 7411)).toBe(95);
+    expect(mapSubarea(HUD_LANG, 10273)).toBe(440);
+    expect(mapSubarea(HUD_LANG, 999_999)).toBeNull();
   });
 
   it("drops area names that the lang gives as the text null (Frigost)", () => {

@@ -12,9 +12,8 @@ export interface TacticViewTarget {
 }
 
 /**
- * Aplica el estado de la sesión a la vista. Stub tipado: la integración real (llamar desde
- * `WorldHost` al cambiar `tacticStore`, `combat.colorfulTactic` o la sesión activa) se hace al unir
- * s34-t12; hasta entonces ningún código de producción lo llama.
+ * Aplica el estado de la sesión a la vista. Lo llama `WorldHost` (T2) en pelea al cambiar
+ * `tacticStore`, `combat.colorfulTactic` o la sesión activa; fuera de pelea `WorldHost` apaga el modo.
  */
 export function applyTacticMode(
   view: TacticViewTarget,

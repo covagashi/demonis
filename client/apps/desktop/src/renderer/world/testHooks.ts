@@ -27,6 +27,7 @@ import type {
   WorldCursor,
   WorldFxLogEntry,
   WorldOverlaysState,
+  WorldTacticState,
   WorldView,
 } from "@dc/world";
 
@@ -79,6 +80,12 @@ export interface DcTestApi {
    * Sprint 33 (T2): celdas del mapa con un objeto interactivo del lang (`IO`), con su tipo y sus
    * habilidades. Lo usa `e2e/parity/live.spec.ts` para llegar a puertas, cercados y talleres.
    */
+  /**
+   * Sprint 34 (T2): modo táctico pedido y pintado (`debug.tactic`), y `setTactic`, que llama a
+   * `WorldView.setTacticMode` sin pasar por el botón de pelea (T3).
+   */
+  tactic(): WorldTacticState | null;
+  setTactic(on: boolean, colorful: boolean): void;
   interactiveCells(): {
     cell: number;
     type: number | null;
@@ -168,6 +175,8 @@ export function installWorldTestHooks(input: {
     intent: input.intent,
     overlays: () => debug?.overlays() ?? { edges: [], markers: [] },
     daylight: () => debug?.daylight() ?? null,
+    tactic: () => debug?.tactic() ?? null,
+    setTactic: (on, colorful) => view.setTacticMode(on, colorful),
     interactiveCells: () => interactiveCells(input.live()),
   };
   window.__dcTest = api;

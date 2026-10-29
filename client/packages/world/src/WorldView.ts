@@ -36,6 +36,7 @@ import { MapRenderer, preloadMap } from "./map/MapRenderer";
 import { preloadModernDecor, withModernDecor } from "./map/modern";
 import { ArchimonsterMarkers } from "./overlays/archimonster";
 import { EdgeOverlay } from "./overlays/edges";
+import { tacticCells } from "./tactic";
 import type {
   ActorAnimEvent,
   ActorOptions,
@@ -50,6 +51,7 @@ import type {
   WorldFx,
   WorldMarker,
   WorldModel,
+  WorldTacticState,
   WorldView,
   WorldViewOptions,
 } from "./types";
@@ -126,6 +128,17 @@ export function createWorldView(
   let daylightFilter: ColorMatrixFilter | null = null;
   let renderer: MapRenderer | null = null;
   let pendingMap: WorldMapModel | null = null;
+  /**
+   * Sprint 34 (T2, README §20): modo táctico pedido (sobrevive a la reconstrucción de la escena),
+   * la subárea con que se pintó y la carga en curso de sus baldosas.
+   */
+  const tactic = {
+    on: false,
+    colorful: false,
+    subarea: null as number | null,
+    token: 0,
+    loading: Promise.resolve() as Promise<void>,
+  };
   /**
    * Dueño de las páginas de la escena actual o pedida (README §8 y §12): se suelta cuando la
    * escena siguiente ya retiene las suyas, para no descargar páginas que comparten.
@@ -414,6 +427,44 @@ export function createWorldView(
     renderer.setDaylightFilter(daylightFilter);
   };
 
+  /**
+   * Sprint 34 (T2): pinta (o quita) el modo táctico en la escena actual. Carga antes las baldosas
+   * con el dueño de la escena (de la biblioteca global, también en un mapa moderno).
+   */
+  const applyTactic = (): void => {
+    const my = ++tactic.token;
+    const r = renderer;
+    if (r === null) return;
+    if (!tactic.on) {
+      r.setTactic(null);
+      input.refreshHover();
+      return;
+    }
+    const subarea = options.subareaOf?.(r.map.mapId) ?? null;
+    tactic.subarea = subarea;
+    const { cells, backup } = tacticCells(r.map, subarea, tactic.colorful);
+    const changed = [...backup.keys()];
+    const ids = new Set<number>();
+    for (const id of changed) {
+      const cell = cells[id];
+      if (cell === undefined) continue;
+      if (cell.layerObject1Num !== 0) ids.add(cell.layerObject1Num);
+      if (cell.layerObject2Num !== 0) ids.add(cell.layerObject2Num);
+    }
+    tactic.loading = (async () => {
+      await tiles.ready().catch(() => {});
+      // Ids ausentes de `tiles.json` se pintan con color plano (objeto 1) o no se pintan (objeto
+      // 2): no se piden, para no llenar de avisos el registro de la biblioteca.
+      const known = [...ids].filter(
+        (id) => tiles.info("object", id) !== undefined,
+      );
+      await tiles.load("object", known, sceneOwner ?? undefined);
+      if (my !== tactic.token || renderer !== r || destroyed) return;
+      r.setTactic({ cells, changed, tiles });
+      input.refreshHover();
+    })();
+  };
+
   const pick = (x: number, y: number): PickResult => {
     const world = camera.screenToMap(x, y);
     const r = renderer;
@@ -606,6 +657,12 @@ export function createWorldView(
       const t2 = performance.now();
       renderer = built;
       applyDaylight();
+      // Sprint 34: tras reconstruir la escena el modo táctico sigue solo en pelea (el Flash lo
+      // pierde con cada mapa nuevo y lo reactiva al entrar en pelea, `aks/Game.as:165-168`). Un
+      // `map.replaced` al acabar la pelea no trae `fight.model` a `null`: se comprueba aquí,
+      // cuando ya llegó el `fight.model` que sigue al `map.replaced` si la pelea continúa.
+      if (tactic.on && fightScene.model === null) tactic.on = false;
+      if (tactic.on) applyTactic();
       pendingMap = null;
       // Sprint 29 (T13): encuadre del rectángulo de la máscara moderna (`DemonisModernRecette`).
       if (decor !== null) camera.setMaskBounds(built.mask);
@@ -784,6 +841,8 @@ export function createWorldView(
 
     showSession(model: WorldModel) {
       if (destroyed) return;
+      // Sprint 34: el modo táctico solo sigue si la sesión mostrada está en pelea.
+      if (model.fight === null) tactic.on = false;
       actors = new Map(model.actors);
       overlayState.edges = model.edges ?? [];
       overlayState.markers = model.markers ?? [];
@@ -820,6 +879,11 @@ export function createWorldView(
           sequencer.flush();
           resetFight(null);
           applyOverlays();
+          // Sprint 34: el mapa vuelve a su aspecto normal (el Flash lo reconstruye al acabar).
+          if (tactic.on) {
+            tactic.on = false;
+            applyTactic();
+          }
         } else {
           // Sprint 29: al entrar en pelea se borran barras y logos (el modelo ya los vacía).
           const entering = fightScene.model === null;
@@ -908,6 +972,14 @@ export function createWorldView(
       applyDaylight();
     },
 
+    setTacticMode(on, colorful) {
+      if (destroyed) return;
+      if (on === tactic.on && (!on || colorful === tactic.colorful)) return;
+      tactic.on = on;
+      tactic.colorful = colorful;
+      applyTactic();
+    },
+
     setFpsCap(cap) {
       fpsCap = Number.isFinite(cap) && cap > 0 ? cap : 0;
       if (app !== null) app.ticker.maxFPS = fpsCap;
@@ -980,6 +1052,12 @@ export function createWorldView(
         markers: markerOverlay?.drawn() ?? [],
       }),
       daylight: () => (renderer === null ? null : { ...daylight }),
+      tactic: (): WorldTacticState => ({
+        on: tactic.on,
+        colorful: tactic.colorful,
+        subarea: tactic.on ? tactic.subarea : null,
+        drawn: renderer?.tacticDrawn() ?? null,
+      }),
       camera() {
         const f = camera.clientFrame;
         return {
@@ -1008,7 +1086,10 @@ export function createWorldView(
         if (t !== token) continue;
         // Actores añadidos tras construir la escena: su carga inicial también cuenta.
         await actorLayer?.ready();
-        if (t === token) return;
+        // Sprint 34: y las baldosas del modo táctico si está pedido.
+        const tt = tactic.token;
+        await tactic.loading;
+        if (t === token && tt === tactic.token) return;
       }
     },
 

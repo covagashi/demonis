@@ -47,6 +47,23 @@ export const Z_GHOST = 100_000;
 export const Z_MODERN_SUN = 100_000;
 export const Z_MODERN_FOREGROUND = 1_000_000;
 
+/**
+ * Sprint 34 (T2, README §20): color plano del fondo del modo táctico. El fondo 631 del Flash no
+ * existe en las bibliotecas de suelos del retrocliente (`ground.swf`, `g1.swf`, `g2.swf`): el
+ * Flash no dibuja nada y se ve el fondo del escenario, que en este cliente es negro.
+ */
+export const TACTIC_BACKGROUND_COLOR = 0x000000;
+/**
+ * Sprint 34 (T2): color plano de una baldosa táctica cuyo id no está en `tiles.json` (85
+ * subáreas no tienen las suyas con «ColorfulTactic»), por tipo de `getTacticGfx` (último dígito
+ * del id): 0 obstáculo, 1 y 3 caminable en damero.
+ */
+export const TACTIC_FALLBACK_COLORS: Readonly<Record<0 | 1 | 3, number>> = {
+  0: 0x3c3c3c,
+  1: 0x9a9a9a,
+  3: 0x7a7a7a,
+};
+
 export function object2ZIndex(cellId: number): number {
   return cellId * Z_PER_CELL + Z_OBJECT2;
 }

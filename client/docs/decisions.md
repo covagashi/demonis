@@ -309,6 +309,10 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 33 | 3 | Si T3 encuentra que la maqueta quitó algo que el Flash tiene y que es útil para jugar, ¿se trata como `diseño` o como `hueco`? | `diseño` con una nota en la tabla para que el usuario lo vea; no se cambia la maqueta sin preguntarle |
 | 34 | 1 | ¿Tecla por defecto para el modo táctico? | Ninguna; se asigna en Opciones > Atajos |
 | 34 | 2 | ¿Recordar el modo táctico entre peleas? | Sí, como ajuste por personaje |
+| 34 | 3 | (T2) El fondo táctico 631 no existe en las bibliotecas de suelos del retrocliente: ¿qué se pinta? | Decisión por heurística (29-oct-2026, usuario ausente): un color plano, `TACTIC_BACKGROUND_COLOR` = negro (el Flash no dibuja nada en su lugar); comparar con el Flash queda en `docs/backlog.md` |
+| 34 | 4 | (T1) ¿Qué baldosas se usan con «ColorfulTactic» si el lang no da la subárea del mapa? | Decisión por heurística (29-oct-2026, usuario ausente): las neutras (`1666x` y objeto 2 = 0); el Flash daría `NaN` y no dibujaría nada |
+| 34 | 5 | (T1) La copia de las celdas al entrar en modo táctico, ¿compartida con los cambios del servidor (`originalsCellsBackup` del Flash) o propia? | Decisión por heurística (29-oct-2026, usuario ausente): propia del modo y tomada de las celdas vigentes; al salir, una celda que cambió el servidor vuelve al estado que tenía al entrar (trampa del sprint) |
+| 34 | 6 | (T2) ¿Quién apaga el modo táctico al acabar la pelea? | Decisión por heurística (29-oct-2026, usuario ausente): la vista (`fight.model` a `null`, `showSession` o escena nueva sin pelea); quien llama a `setTacticMode` lo vuelve a pedir en la pelea siguiente si el ajuste lo recuerda |
 
 ## Firmadas
 

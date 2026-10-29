@@ -24,6 +24,7 @@ function fakeView() {
     sceneReady: async () => {},
     setGridVisible: () => {},
     setDaylight: () => {},
+    setTacticMode: () => {},
     setFpsCap: () => {},
     onActorAnimEvent: () => () => {},
     setActorOptions: () => {},

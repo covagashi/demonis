@@ -29,6 +29,23 @@ export {
   PREVIEW_FILL,
   type PreviewApp,
 } from "./preview/actorPreview";
+export {
+  restoreTacticCells,
+  TACTIC_BACKGROUND,
+  TACTIC_EMPTY_BACKGROUND,
+  TACTIC_KEEP_OBJECT2,
+  TACTIC_SKIP_OBJECT2,
+  TACTIC_TRIGGER_OBJECT2,
+  TACTIC_UNWALKABLE_GFX,
+  type TacticCellBackup,
+  type TacticCells,
+  type TacticGfxType,
+  tacticBackground,
+  tacticCells,
+  tacticGfx,
+  tacticObject2,
+  tacticSkipsCell,
+} from "./tactic";
 export type {
   ActorAnimEvent,
   ActorLabel,
@@ -62,6 +79,7 @@ export type {
   WorldMarker,
   WorldModel,
   WorldOverlaysState,
+  WorldTacticState,
   WorldView,
   WorldViewDebug,
   WorldViewOptions,

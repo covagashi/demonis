@@ -1461,6 +1461,24 @@ export function sameDaylight(a: DaylightTint, b: DaylightTint): boolean;
   de mapa, de `BT` o de ajuste y una vez por minuto. `WorldHost` gana la prop `dayNight?: boolean` (por defecto
   `true`), que T6 conecta a `display.dayNight`.
 
+### Ampliaciones (sprint 34, T1 y T2: modo táctico)
+
+Añaden, no cambian: sin llamar a `setTacticMode` todo es como antes. Semántica en `packages/world/README.md` §20.
+
+```ts
+// packages/world/src/tactic/ (exportado por @dc/world)
+export function tacticCells(map: { width: number; cells: readonly CellData[] }, subarea: number | null, colorful: boolean): TacticCells; // { cells, backup }
+export function restoreTacticCells(cells: readonly CellData[], backup: ReadonlyMap<number, TacticCellBackup>): CellData[];
+export function tacticGfx(subarea: number | null, type: 0 | 1 | 3, colorful: boolean): number; // getTacticGfx
+export function tacticObject2(subarea: number | null, colorful: boolean): number;            // getTacticLayerObject2
+export function tacticBackground(backgroundId: number, on: boolean): number;                // 631 / 632
+// packages/world/src/types.ts
+// WorldView gana: setTacticMode(on: boolean, colorful: boolean): void
+// WorldViewOptions gana: subareaOf?: (mapId: number) => number | null
+// WorldViewDebug gana: tactic(): WorldTacticState
+// packages/game-core/src/selectors/hud.ts (C4): mapSubarea(lang, mapId): number | null
+```
+
 ## C8. Interfaz (`@dc/ui`)
 
 - `useSession(sessionId, selector)` y `useActiveSession(selector)` sobre
@@ -1659,6 +1677,7 @@ Exportado desde `@dc/ui` (`packages/ui/src/settings/`):
 | 24-oct-2026 | C3/C4 | Emisor `out.hdv.open(mode)` (`ER11`/`ER10`); intención `hdvSwitchMode { mode }`; selectores `selectHdvSellable`, `selectHdvMarketQuery` y `hdvMarketSeries` (con `HdvSellableItem` y `HdvMarketSlot`); `HDV_HISTORY_WINDOW_MS`, `HDV_MARKET_WINDOW_MS` y `HdvMarketQuery` exportados | 25 T7 |
 | 24-oct-2026 | C4 | `DemonisState.fm` (`FmState`), `reduceFm`, intenciones `fm*` y motivos `noWorkshop`, `selection`, `exhausted`, `uncertain`, `locked`, `nativeBusy`, `jobLevel`; `fm/series.ts` (`nextFmStep`, `attachFmSeriesDriver`); `selectFmView` y `FM_TEXTS`; el `CraftState` ignora el resultado nativo de un intento mientras `fm.phase !== "native"` (la mesa sí la sigue, revisión final) | 26 T4 y T5 |
 | 24-oct-2026 | C2/C3/C4 | `StoreKey` gana `"demonis.achievements"`; kinds `demonis.achievement{Count,List,Detail,Rewards,Pinned}` (`ZHA|N`, `ZHA|L2`, `ZHA|D`, `ZHA|R`, `ZHA|P`), `out.demonis.achievementCommand(args)` (texto del comando `.succes`), `decodeJavaUrl`/`encodeJavaUrlQuery`; `DemonisState.achievements` (`AchievementsState`, con `disabled`), `reduceAchievements`, intenciones `achievement*`, `pinnedStore`/`togglePinned` y selectores `selectAchievement*`/`selectClaimableBadge` | 27 T3 |
+| 29-oct-2026 | C4/C7 | Modo táctico: `tacticCells`, `restoreTacticCells`, `tacticGfx`, `tacticObject2`, `tacticBackground`; `WorldView.setTacticMode(on, colorful)`, `WorldViewOptions.subareaOf`, `WorldViewDebug.tactic`; `mapSubarea(lang, mapId)` | 34 T1 y T2 |
 | 27-oct-2026 | C3/C4/C7 | Ciclo día/noche: kinds `basic.serverTime` (`BT`) y `basic.date` (`BD`), `out.basic.date()`; `WorldSystemsState.serverTime`, `serverNow` e intención `requestServerTime`; `DaylightTint`, `DAYLIGHT_DAY`, `daylightFor`, `sameDaylight`, `WorldView.setDaylight(tint)` (no `level`) y `WorldViewDebug.daylight` | 30 T8 |
 
 ## C9. Fixtures
