@@ -63,14 +63,17 @@ export function selectHouseView(
   const fam = housesOf(lang);
   const mapId = state.map?.id;
   const type = mapId === undefined ? undefined : fam?.m?.[String(mapId)];
-  const name = type === undefined ? null : (fam?.h?.[String(type)]?.n ?? null);
+  // `H.h[id]` con el id de `hP`/`hCK` (`House.as:181`); `H.m[mapa]` solo sirve dentro de la casa.
+  const nameOf = (houseId: number | undefined): string | null =>
+    (houseId === undefined ? undefined : fam?.h?.[String(houseId)]?.n) ??
+    (type === undefined ? null : (fam?.h?.[String(type)]?.n ?? null));
   const me = state.account?.nickname ?? null;
   const rowOf = (houseId: number): HouseRow | null => {
     const h = w.houses.get(houseId);
     if (h === undefined) return null;
     return {
       houseId,
-      name,
+      name: nameOf(houseId),
       ownerPseudo: h.ownerPseudo,
       forSale: h.forSale,
       guildName: h.guild?.name ?? null,
@@ -90,7 +93,7 @@ export function selectHouseView(
         ? null
         : {
             houseId: d.houseId,
-            name,
+            name: nameOf(d.houseId),
             price: d.price,
             mode: row?.own === true ? "sell" : "buy",
             ownerPseudo: row?.ownerPseudo ?? null,

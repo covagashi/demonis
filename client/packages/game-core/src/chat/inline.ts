@@ -9,6 +9,7 @@
 import type { InfoEntry } from "@dc/protocol";
 
 import type { LangData } from "../lang/types";
+import { sanitizeServerHtml } from "./sanitize";
 import type { ChatPart } from "./types";
 
 type Rec = Readonly<Record<string, unknown>>;
@@ -127,9 +128,8 @@ export function resolveInfo(entry: InfoEntry, lang: LangData): ChatPart[] {
     const suffix = params.length > 0 ? ` (${params.join(", ")})` : "";
     return [textPart(`Mensaje ${key}${suffix}`)];
   }
-  return [
-    textPart(
-      template.replace(/%(\d+)/g, (m, n: string) => params[Number(n) - 1] ?? m),
-    ),
-  ];
+  // Algunos textos del lang llevan `<b>` (60 de 579): se pintan en negrita, no con la etiqueta a la vista.
+  return sanitizeServerHtml(
+    template.replace(/%(\d+)/g, (m, n: string) => params[Number(n) - 1] ?? m),
+  );
 }
