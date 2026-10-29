@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 
 import { FxSequencer, type FxSequencerHost } from "../../src/fight/FxSequencer";
-import { RetainedChanges } from "../../src/fight/Retained";
+import { RetainedChanges, unsyncedActors } from "../../src/fight/Retained";
 import type { FxCommand } from "../../src/types";
 
 /** Escena falsa: actores en pantalla, modelo vigente y animaciones pedidas. */
@@ -119,5 +119,29 @@ describe("RetainedChanges with FxSequencer (sprint 18, final review)", () => {
     } finally {
       globalThis.queueMicrotask = real;
     }
+  });
+});
+
+describe("unsyncedActors (prueba manual del 29-oct, hallazgo 11)", () => {
+  it("lists the actors drawn with an old model unless their change is retained", () => {
+    const a = { id: 1, cell: 163 };
+    const b = { id: 2, cell: 50 };
+    const c = { id: 3, cell: 70 };
+    const models = new Map([
+      [1, a],
+      [2, b],
+      [3, c],
+    ]);
+    // La capa dibuja la araña en la 208 (modelo viejo), al 2 con su modelo y al 3 con uno viejo
+    // pero retenido a la espera de su `slide`.
+    const drawn = new Map([
+      [1, { id: 1, cell: 208 }],
+      [2, b],
+      [3, { id: 3, cell: 60 }],
+    ]);
+    const retained = { hasMove: (id: number) => id === 3 };
+    expect(unsyncedActors(models, (id) => drawn.get(id), retained)).toEqual([
+      a,
+    ]);
   });
 });

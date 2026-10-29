@@ -425,7 +425,9 @@ export class ActorLayer {
       now - movement.startedAt >
       movement.timeline.totalMs + FOLLOWER_REBUILD_SLACK_MS
     ) {
-      entry.main.motion = null;
+      // Vencido: el actor queda ya en su celda (antes se quedaba donde lo dejó el último
+      // fotograma, a mitad de camino o en el origen; prueba manual del 29-oct, hallazgo 11).
+      this.finishMotion(entry);
       return;
     }
     entry.main.motion = new ActorMotion(movement);
@@ -488,7 +490,6 @@ export class ActorLayer {
   /** Termina el movimiento ya: los actores quedan en su celda y en reposo. */
   private finishMotion(entry: Entry): void {
     for (const p of [entry.main, ...entry.linked]) {
-      if (p.motion === null) continue;
       p.motion = null;
       this.position(p);
     }
@@ -530,6 +531,24 @@ export class ActorLayer {
         this.drive(p, s);
       }
     });
+  }
+
+  /**
+   * Invariante (prueba manual del 29-oct, hallazgo 11): sin animación en curso, la vista está en
+   * su celda. Es lo que hace el Flash en cada `GTM` con los sprites cuya secuencia no se está
+   * reproduciendo (`setSpritePosition`, `dofus/aks/Game.as:477-486`); aquí se comprueba en cada
+   * fotograma y solo se recoloca si algo la dejó fuera.
+   */
+  private keepAtRest(p: Placed): void {
+    if (p.motion !== null) return;
+    const root = p.view.root;
+    const at = this.restPoint(p.cell);
+    if (root.x === at.x && root.y === at.y) return;
+    this.position(p);
+    this.ctx.warn(
+      "actor-rest",
+      `world: un actor estaba fuera de su celda ${p.cell} sin animación; recolocado`,
+    );
   }
 
   private drive(p: Placed, s: MotionSample): void {
@@ -578,12 +597,20 @@ export class ActorLayer {
     return placed;
   }
 
-  private position(p: Placed): void {
+  /** Punto de reposo de una vista en `cell` (espacio del mapa). */
+  private restPoint(cell: number): Point {
     const { map } = this.opts;
-    const cell = map.cells[p.cell];
-    const pos = cellToScreen(p.cell, map.width, cell?.groundLevel ?? 7);
-    const dy = cell === undefined ? 0 : spriteYOffset(cell);
-    p.view.root.position.set(pos.x, pos.y + dy);
+    const data = map.cells[cell];
+    const pos = cellToScreen(cell, map.width, data?.groundLevel ?? 7);
+    return {
+      x: pos.x,
+      y: pos.y + (data === undefined ? 0 : spriteYOffset(data)),
+    };
+  }
+
+  private position(p: Placed): void {
+    const at = this.restPoint(p.cell);
+    p.view.root.position.set(at.x, at.y);
     p.view.root.zIndex = spriteZIndex(p.cell, p.k);
   }
 
@@ -700,6 +727,8 @@ export class ActorLayer {
     const sessionNow = this.sessionNow();
     for (const e of this.entries.values()) {
       this.stepMotion(e, sessionNow);
+      this.keepAtRest(e.main);
+      for (const p of e.linked) this.keepAtRest(p);
       e.main.view.tick(tMs);
       for (const p of e.linked) p.view.tick(tMs);
       if (e.label?.visible === true) this.syncLabel(e);

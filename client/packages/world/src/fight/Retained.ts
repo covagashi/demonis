@@ -123,3 +123,24 @@ export class RetainedChanges {
     }
   }
 }
+
+/**
+ * Actores cuyo modelo dibujado (`drawn`) no es el vigente y que nada retiene: con la cola de
+ * efectos vacía no debería haber ninguno. Es la red de seguridad del hallazgo 11 de la prueba
+ * manual del 29-oct (sprite en una celda y estado en otra): el Flash recoloca en cada `GTM` a
+ * todo luchador cuya secuencia no se reproduce (`dofus/aks/Game.as:477-486`); `WorldView` lo hace
+ * en cada fotograma de pelea con la cola vacía.
+ */
+export function unsyncedActors<M extends { readonly id: number }>(
+  models: ReadonlyMap<number, M>,
+  drawn: (id: number) => M | undefined,
+  retained: Pick<RetainedChanges, "hasMove">,
+): M[] {
+  const out: M[] = [];
+  for (const [id, model] of models) {
+    if (retained.hasMove(id)) continue;
+    const shown = drawn(id);
+    if (shown !== undefined && shown !== model) out.push(model);
+  }
+  return out;
+}

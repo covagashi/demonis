@@ -26,7 +26,7 @@ import { Creatures } from "./fight/Creatures";
 import { FxSequencer, type FxSequencerHost } from "./fight/FxSequencer";
 import { Highlights } from "./fight/Highlights";
 import { Points } from "./fight/Points";
-import { RetainedChanges } from "./fight/Retained";
+import { RetainedChanges, unsyncedActors } from "./fight/Retained";
 import { FX_FPS, SpellFxPlayer } from "./fight/SpellFxPlayer";
 import { TeamMarks } from "./fight/TeamMarks";
 import { type InputHost, type PickResult, WorldInput } from "./input";
@@ -363,6 +363,25 @@ export function createWorldView(
     const t = fxNow();
     player.tick(t);
     sequencer.tick();
+    if (fightScene.model !== null && actorLayer !== null && sequencer.idle()) {
+      // Hallazgo 11 (prueba manual del 29-oct): con la cola vacía, lo retenido se suelta y la
+      // capa dibuja el modelo vigente de cada actor (`unsyncedActors`).
+      retained.settle();
+      const layer = actorLayer;
+      for (const model of unsyncedActors(
+        actors,
+        (id) => layer.modelOf(id),
+        retained,
+      )) {
+        const drawn = layer.modelOf(model.id);
+        warn(
+          `world: el actor ${model.id} no dibujaba su modelo vigente; resincronizado`,
+        );
+        layer.change(model);
+        if (drawn?.movement !== model.movement)
+          layer.move(model.id, model.movement);
+      }
+    }
     points?.tick(t);
     bubbles?.tick(t);
     teamMarks?.tick();

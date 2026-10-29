@@ -673,3 +673,8 @@ P2 (cosmético o de uso raro):
 
 - **`pipeline-rc` con recuentos de antes del pack 1.8.102:** 18 tests en rojo en 9 ficheros (`census.rc.test.ts`, `data-maps.rc.test.ts` y otros esperan, por ejemplo, 12.744 registros de `lang/es` y hay 16.119; 835 tiles y hay 947). También faltan en la Ally `kb_en_1141.swf`, `tools/pipeline/reference/out/spellops.txt` y el entorno de `langdump`. Actualizar las referencias al pack actual como se hizo con `verify/data.ts` el 21-oct-2026.
 - **`sprint31 release @release` y el tmpfs de `/tmp`:** con `/tmp` de 5,7 GB el AppImage no cabe y falla con el error -122; pasa con `TMPDIR=/var/tmp/<carpeta>`. Valorar que el test use un temporal en disco.
+
+## Prueba manual del 29-oct (pelea)
+
+- **Una `ActorView` nueva por movimiento.** `selectActorLook` memoiza por identidad del `Actor`, así que cada `GA` produce un `ActorLook` nuevo y `ActorLayer.change` rehace la vista. Medir el coste y, si compensa, memoizar el aspecto por el `wire` (informe `sprints/reports/prueba-manual-fight.md`).
+- **Hallazgo 11 sin reproducir.** Repetir la primera pelea de la prueba manual con la consola registrada: los avisos «estaba fuera de su celda» o «no dibujaba su modelo vigente» dicen qué red de seguridad actuó.
