@@ -131,6 +131,12 @@ describe("InventoryPanel", () => {
     expect(onIntent).toHaveBeenCalledWith({ type: "quickSetEquip", index: 0 });
   });
 
+  it("quest tab is labelled as quest items, not search", () => {
+    mount(makeState([item(10, 1, 0)]));
+    expect(screen.queryByRole("tab", { name: "Búsqueda" })).toBeNull();
+    expect(screen.getByRole("tab", { name: "Misión" })).toBeTruthy();
+  });
+
   it("InventoryPanel renders rarity frames and empty state", () => {
     mount(makeState([item(10, 1, 2), item(11, 2, 0, -1, 5)]));
     const ring = screen.getByRole("button", { name: "Anillo del Alba" });

@@ -61,7 +61,7 @@ export interface StorageWindowProps {
 
 type Category = "all" | "misc" | "resources" | "quest";
 const CATEGORIES: readonly Category[] = ["all", "misc", "resources", "quest"];
-/** Supertipos de las pestañas fijas del inventario (Varios 6, Recursos 9, Búsqueda 14). */
+/** Supertipos de las pestañas fijas del inventario (Varios 6, Recursos 9, Misión 14). */
 const SUPERTYPE: Readonly<Record<Category, number | undefined>> = {
   all: undefined,
   misc: 6,

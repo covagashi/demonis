@@ -199,10 +199,10 @@ solo se comparan donde la captura en vivo tiene el mismo estado que la del Flash
 
 | # | Pantalla | Error | Gravedad | Estado |
 |---|---|---|---|---|
-| E1 | inventory, storage | La pestaña de objetos de misión se llama «Búsqueda» (`es.json`, claves `inventory.tab.quest` y `panels.storage.category.quest`); el lang dice «Objetos de misión» y se confunde con el buscador | P2 | T4 |
+| E1 | inventory, storage | La pestaña de objetos de misión se llama «Búsqueda» (`es.json`, claves `inventory.tab.quest` y `panels.storage.category.quest`); el lang dice «Objetos de misión» y se confunde con el buscador | P2 | Arreglado (test `quest tab is labelled as quest items, not search`, inventario y banco) |
 | E2 | house | El diálogo de compra desde la puerta pone «Casa» en vez del nombre de `H.h` (`game-core/src/selectors/house.ts:62-64`) | P2 | T4 |
 | E3 | dialogs, fight-result, chat | Los `Im` del lang salen con etiquetas HTML a la vista («Has perdido `<b>1000</b>`...», 60 de 579 mensajes; `game-core/src/chat/inline.ts:117-139`) | P2 | T4 |
-| E4 | park | El nombre de la montura no se ve en la fila con dos insignias (`ParkWindow.tsx`, `MountRowButton`) | P2 | T4 |
+| E4 | park | El nombre de la montura no se ve en la fila con dos insignias (`ParkWindow.tsx`, `MountRowButton`) | P2 | Arreglado (test `ParkWindow shows the mount name with equipped and fecund badges`) |
 | E5 | fight-placement | Al entrar en pelea el chat escribe «-1 sale del estado ...» para luchadores aún sin nombre; el Flash no enseña esas líneas (`selectors/fightLog.ts:148-152`) | P2 | T4 |
 
 ### Notas para el usuario (pregunta 3: `diseño` que quitó la maqueta y es útil para jugar)

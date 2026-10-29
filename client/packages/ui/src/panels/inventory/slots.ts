@@ -51,7 +51,7 @@ export const BAG_CATEGORIES: readonly BagCategory[] = [
   "quest",
 ];
 
-/** Supertipos de las pestañas fijas (maqueta v9: Varios 6, Recursos 9, Búsqueda 14). */
+/** Supertipos de las pestañas fijas (maqueta v9: Varios 6, Recursos 9, Misión 14). */
 export const SUPERTYPE_OF_CATEGORY: Readonly<
   Partial<Record<BagCategory, number>>
 > = { misc: 6, resources: 9, quest: 14 };

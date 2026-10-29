@@ -100,10 +100,16 @@ function MountRowButton({
             · {t("park.level", { level: row.level })}
           </small>
         </span>
-        {badge !== undefined && <span className={styles.badge}>{badge}</span>}
-        {row.fecund && (
-          <span className={styles.badge} data-tone="ok">
-            {t("park.fecundBadge")}
+        {(badge !== undefined || row.fecund) && (
+          <span className={styles.badges}>
+            {badge !== undefined && (
+              <span className={styles.badge}>{badge}</span>
+            )}
+            {row.fecund && (
+              <span className={styles.badge} data-tone="ok">
+                {t("park.fecundBadge")}
+              </span>
+            )}
           </span>
         )}
       </button>

@@ -199,6 +199,12 @@ describe("StorageWindow", () => {
     ]);
   });
 
+  it("quest category is labelled as quest items, not search", () => {
+    render(<Harness fake={fakeSession(baseState())} />);
+    expect(screen.queryByRole("option", { name: "Búsqueda" })).toBeNull();
+    expect(screen.getByRole("option", { name: "Misión" })).toBeTruthy();
+  });
+
   it("StorageWindow shows loading, empty and chest title", () => {
     const loading = baseState();
     (loading.exchange as { storage?: unknown }).storage = undefined;

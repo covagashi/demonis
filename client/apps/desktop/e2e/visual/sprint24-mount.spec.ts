@@ -111,6 +111,22 @@ const PADDOCK = [
   }),
 ];
 
+// Sprint 33, T4a (E4): montura equipada y fecundable, fila con dos insignias.
+const EQUIPPED_FECUND = mountString({
+  id: -6481,
+  color: 9,
+  name: "Trotapavo",
+  sex: 1,
+  level: 34,
+  caps: "4,2",
+  fecund: 1,
+});
+const PARK_LINES_FECUND = [
+  "Rp10298|38;785000;10;5;;;0",
+  `Re+${EQUIPPED_FECUND}`,
+  `ECK16|${STABLE.join(";")}~${PADDOCK.join(";")}`,
+];
+
 const MOUNT_LINES = [`Re+${EQUIPPED}`, "Rx40"];
 const PARK_LINES = [
   "Rp10298|38;785000;10;5;;;0",
@@ -201,6 +217,37 @@ test("sprint24: park window", async () => {
     await park.getByText("Doradilla").click();
     await still(page);
     await expect(page).toHaveScreenshot("sprint24-park.png", shot);
+  } finally {
+    await closeApp(launched);
+  }
+});
+
+test("ParkWindow shows the mount name with equipped and fecund badges", async () => {
+  let launched: Launched | undefined;
+  try {
+    launched = await open(PARK_LINES_FECUND);
+    const { page } = launched;
+    const park = page.getByTestId("park-window");
+    await expect(park).toBeVisible({ timeout: 15000 });
+    const row = park
+      .getByTestId("park-row")
+      .filter({ hasText: "Trotapavo" })
+      .first();
+    await expect(row).toBeVisible();
+    await expect(row).toContainText("equipada");
+    await expect(row).toContainText("fecundable");
+    const name = await row.locator("b").boundingBox();
+    const sub = await row.locator("small").boundingBox();
+    // El nombre debe tener ancho visible y «♀ · nivel 34» ir en una sola línea.
+    expect(name?.width ?? 0).toBeGreaterThan(40);
+    expect(sub?.height ?? 99).toBeLessThan(18);
+    // El nombre no se recorta a una elipsis vacía.
+    const clipped = await row
+      .locator("b")
+      .evaluate((el) => el.scrollWidth > el.clientWidth);
+    expect(clipped).toBe(false);
+    await still(page);
+    await expect(row).toHaveScreenshot("sprint33-park-row-badges.png", shot);
   } finally {
     await closeApp(launched);
   }

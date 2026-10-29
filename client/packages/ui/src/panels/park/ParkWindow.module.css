@@ -133,7 +133,10 @@
 }
 
 .rowText small {
+  overflow: hidden;
   font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--c-text-muted);
 }
 
@@ -143,6 +146,15 @@
 
 .sex[data-sex="male"] {
   color: var(--c-info);
+}
+
+/* Dos insignias (equipada y fecundable) van apiladas para no quitar el ancho al nombre. */
+.badges {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+  align-items: flex-end;
 }
 
 .badge {
