@@ -1,8 +1,8 @@
-PARCIAL
+HECHO
 
 # Sprint 33: comparación funcional con las capturas del Flash
 
-Estado: **PARCIAL** (29-oct-2026) hasta la revisión final (`s33_final`). Hechas T1 a T5. El usuario estaba ausente
+Estado: **HECHO** (29-oct-2026), tras la revisión final (`sprint-33-final.md`). Hechas T1 a T5. El usuario estaba ausente
 la mayor parte del día: las preguntas abiertas se aplicaron con su opción provisional (las tres de impacto bajo). Sin CI
 de GitHub (`[skip ci]`); verificado en local en Linux (Ally).
 
@@ -76,7 +76,7 @@ etapas fuera de `all` (`data-demonis`, `demonis-*`, `item-prices`, `itemstats-ex
 
 ## Pendiente
 
-- Revisión final `s33_final` (Opus).
+- Revisión final hecha (`sprint-33-final.md`): HECHO, con un arreglo de documentación (H58, H60 y H67).
 - `pnpm test:pipeline` (proyecto `pipeline-rc`): 18 tests en rojo en 9 ficheros por recuentos de antes del pack
   1.8.102 (por ejemplo, `lang/es` 16.119 frente a 12.744 en `census.rc.test.ts` y `data-maps.rc.test.ts`, del
   14-oct-2026) y ficheros que no están en esta máquina (`kb_en_1141.swf`, `reference/out/spellops.txt`, entorno de

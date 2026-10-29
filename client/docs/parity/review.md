@@ -109,28 +109,28 @@ con su gravedad, paso de T4).
 | H01 | `eL` S→C (entrada al juego) | Lista de gestos conocidos sin parser: `unknown` en cada conexión | P0 | T4.1 |
 | H02 | `ZS` S→C (entrada al juego) | Alineación sin parser (`GAME_SEND_ALIGNEMENT`, Player.java:2444) | P0 | T4.1 |
 | H03 | `al` S→C (entrada al juego) | Estado de alineación de las subáreas sin parser (Player.java:2448); se guarda o se ignora con kind propio | P0 | T4.1 |
-| H05 | `YRC` S→C (entrada al juego) | Escudo rúnico `YRC1|<modo>|<activo>` sin parser (Player.java:2418; backlog:267) | P0 | T4.1 |
+| H05 | `YRC` S→C (entrada al juego) | Escudo rúnico `YRC1\|<modo>\|<activo>` sin parser (Player.java:2418; backlog:267) | P0 | T4.1 |
 | H06 | `GDD` S→C (cada mapa) | Capacidades del mapa sin parser (GameClient.java:7354) | P0 | T4.1 |
-| H07 | `EW` S→C (cada mapa) | Artesanos públicos del mapa `EW+<id>|` / `EW-<id>` sin parser (`refreshCraftSecure`, GameClient.java:5922-5934) | P0 | T4.1 |
+| H07 | `EW` S→C (cada mapa) | Artesanos públicos del mapa `EW+<id>\|` / `EW-<id>` sin parser (`refreshCraftSecure`, GameClient.java:5922-5934) | P0 | T4.1 |
 | H08 | `Gc` S→C | Espadas de pelea en el mapa (`Gc+` / `Gc-`, Fight.java:203) sin parser | P0 | T4.2 |
-| H09 | `Gt` S→C | Miembros de los equipos de esas espadas (`Gt<equipo>|+<id>;<nombre>;<nivel>`) sin parser | P0 | T4.2 |
-| H10 | `Oa` S→C | Accesorios de un actor tras equipar (`Oa<id>|<accesorios>`) sin parser: el aspecto de los demás no cambia | P0 | T4.2 |
+| H09 | `Gt` S→C | Miembros de los equipos de esas espadas (`Gt<equipo>\|+<id>;<nombre>;<nivel>`) sin parser | P0 | T4.2 |
+| H10 | `Oa` S→C | Accesorios de un actor tras equipar (`Oa<id>\|<accesorios>`) sin parser: el aspecto de los demás no cambia | P0 | T4.2 |
 | H13 | `GDO` S→C | Objetos en el suelo y del cercado (`GDO+<celda>;<objeto>;<n>`) sin parser | P0 | T4.2 |
-| H14 | `eUK` S→C | Gesto de un actor (sentarse, saludar; `eUK<id>|<gesto>`) sin parser | P0 | T4.2 |
+| H14 | `eUK` S→C | Gesto de un actor (sentarse, saludar; `eUK<id>\|<gesto>`) sin parser | P0 | T4.2 |
 | H54 | `OC\|` S→C | Actualización de un objeto del inventario (`OC\|<objeto>`, `SocketManager.java:113-118`) sin parser; lo halló la prueba de resistencia de T6 (8 `unknown`) | P0 | T4.3 |
 | H55 | `Gf` S→C | Casilla marcada en la pelea (`Gf<id>\|<celda>`, `SocketManager.java:1904-1921`) sin parser; lo halló la prueba de resistencia de T6 (3 `unknown`) | P0 | T4.3 |
 | H56 | servers, characters | El Flash enseña el apodo de la cuenta (`Ad<apodo>`, `01-login/.../login/packet/AccountQueue.java:131`; `Basics.dofusPseudo` en `ChooseServer.as:76` y en la pestaña de `ChooseCharacter`). Nosotros lo parseamos (`packages/protocol/src/packets/account.ts:80`) y lo guardamos (`packages/game-core/src/reducers/account.ts:163-166`, `AccountState.nickname`), pero `ServerSelectScreen.tsx:168` enseña el nombre de cuenta tecleado y `CharacterSelectScreen.tsx` ninguno | P2 | backlog |
 | H57 | chat, hud | Bocadillo con el texto sobre el personaje que habla en el canal del mapa (`dofus/aks/Chat.as:354-384`, `api.gfx.addSpriteBubble`, también el de «pensar»). `cMK` trae el id del emisor (`packages/protocol/src/packets/chat.ts:11,81`), y el mundo ya sabe dibujar bocadillos (`packages/world/src/WorldView.ts:299`, `fight/Bubbles.ts`), pero solo se generan para fallos críticos (`packages/game-core/src/selectors/fightFx.ts:149`). La maqueta v13 tiene la opción «Bocadillos sobre los personajes» activada | P2 | backlog |
-| H58 | craft | El Flash de Demonis abre por defecto la fabricación por recetas con ingredientes de bolsa y banco, cantidad y firma (`YCF\|S` pide el estado, `YCF\| backlog |
+| H58 | craft | El Flash de Demonis abre por defecto la fabricación por recetas con ingredientes de bolsa y banco, cantidad y firma (`YCF\|S` pide el estado, `YCF\|C\|<sesión>\|<seq>\|<plantilla>\|<n>\|<firma>` fabrica, `YCF\|X\|<sesión>` cierra; S→C `YCF\|<json>`). Falta en `protocol.md` y en el cliente. Java: `Demonis/02-game/src/feature/craft/BankCraftRuntime.java:50-93`, `game/GameClient.java:388`. Solo activo con `craft-bank/enabled`; el craft clásico sigue funcionando | P2 | backlog |
 | H59 | shop | El Flash enseña la ficha del artículo de la tienda (peso, categoría, descripción, Efectos, Condiciones). El servidor manda los efectos en `EL` (`NpcTemplate.java:273-279`; parser `packages/protocol/src/packets/exchange.ts:329-345`), pero `packages/ui/src/panels/shop/NpcShop.tsx` no los enseña | P2 | backlog |
-| H60 | trade | Trueque con PNJ (`ER2\|<id>`): acción 2 del lang `npc` deshabilitada. `npcTrade` está en `packages/game-core/src/selectors/npcActions.ts:21-28, 48` sin intención en `AVAILABLE_INTENTS` (`intents/index.ts:589`). Servidor: `GameClient.java:5798` (`PlayerExchange.NpcExchange`) | backlog |
+| H60 | trade | Trueque con PNJ (`ER2\|<id>`): acción 2 del lang `npc` deshabilitada. `npcTrade` está en `packages/game-core/src/selectors/npcActions.ts:21-28, 48` sin intención en `AVAILABLE_INTENTS` (`intents/index.ts:589`). Servidor: `GameClient.java:5798` (`PlayerExchange.NpcExchange`) | P1 | backlog |
 | H61 | guild | Mejoras del gremio («Personnalisation»): puntos, características del recaudador (`gB` con `w`, `p`, `x`, `c`) y hechizos (`gb`), lista por `gIB`. Parser y reducer existen (`packages/protocol/src/packets/guild.ts:141`, `packages/game-core/src/reducers/guild.ts:204`), pero no hay intención ni pestaña. AS2: `GuildBoostsViewer.as:104-150`; Java `GameClient.java:7607` | P2 | backlog |
 | H62 | party | «Que el grupo me siga» y «Que el grupo le siga» (`PG+<id>`/`PG-<id>`, `PartyItem.as:191-220`, `GameClient.java:9601-9643`): la intención `allFollow` existe (`packages/game-core/src/intents/party.ts:153`) y nadie la usa | P2 | backlog |
 | H63 | world-map | Iconos del mapa del mundo del lang `hints` (zaaps, talleres, bancos, etc.) con filtros por categoría y plano de mazmorra (`MapExplorer.as:576`). Sin paquete: sale del lang y es útil para orientarse. `packages/ui/src/panels/worldMap/WorldMapWindow.tsx` y `draw.ts` no lo dibujan | P2 | backlog |
 | H64 | mount | El Flash abre el inventario de la montura con `ER15` (`Mount.as:118-119`; el Java responde `ECK15`, `EL` de la montura y `Ew` de pods, `GameClient.java:5651-5661`). El cliente no tiene intención que mande `ER15` (`intents/exchange.ts`) y guarda `EL` de tipo 15 sin interpretar (`reducers/exchange.ts:121`). H40 solo cubría los pods (`Ew`) | P1 | backlog |
 | H65 | mount | Castrar solo aparece con la montura fecundable (`MountPanel.tsx:325`); el Flash lo ofrece siempre (`Mount.as:125`) y el Java castra cualquier montura (`GameClient.java:9924-9931`) | P2 | backlog |
 | H66 | mount | «Salvaje», reproducciones (x/20) y horas desde la fecundación llegan en `Rd`/`Re` (`packets/mount.ts:38-52`) y están en `selectMountView` (`selectors/mount.ts:71,197-199`), pero la ventana no los pinta | P2 | backlog |
-| H67 | mount-certificate | El Flash enseña la montura de un certificado con `Rd<id>|<tiempo>` (`GameClient.java:9751-9753,9839-9846`). `describeMountIntent` rechaza ids que no sean la equipada, el establo o el cercado (`intents/mount.ts:139-145`) y no hay vista desde el inventario; en el cercado el certificado sale sin nivel ni sexo (backlog del sprint 24) | backlog |
+| H67 | mount-certificate | El Flash enseña la montura de un certificado con `Rd<id>\|<tiempo>` (`GameClient.java:9751-9753,9839-9846`). `describeMountIntent` rechaza ids que no sean la equipada, el establo o el cercado (`intents/mount.ts:139-145`) y no hay vista desde el inventario; en el cercado el certificado sale sin nivel ni sexo (backlog del sprint 24) | P2 | backlog |
 | H68 | park-mount | Las capacidades de la montura elegida en el cercado no se ven: el Flash las tiene en su pestaña y la maqueta v15 `24-establo-cercado` en el detalle; `ParkWindow.tsx:314-333` solo pone nombre, raza, sexo, nivel y fecundable (la montura entera ya está en el estado) | P2 | backlog |
 | H69 | gladiatrool | El Flash dice si Karnage está desbloqueado y si el recorrido Valeroso está cerrado; `karnage` y `bouftea` llegan en `YGS` (`GladiaProtocol.java:29,37`; `packets/demonis/gladiatrool.ts:346,362`) y no se enseñan | P2 | backlog |
 | H70 | fight-turn, fight-result | Los retos solo se ven en la colocación (`ActiveFightHud.tsx:115`, `PlacementBar.tsx:112-152`): en el turno no hay icono ni bonus, y ni el resultado ni el chat dicen si se cumplieron (`GdOK`/`GdKO` se guardan en `fight/reducer.ts:357-375`). El Flash los tiene arriba a la izquierda y en «Bonus de challenges» | P2 | backlog |
@@ -200,7 +200,7 @@ solo se comparan donde la captura en vivo tiene el mismo estado que la del Flash
 | # | Pantalla | Error | Gravedad | Estado |
 |---|---|---|---|---|
 | E1 | inventory, storage | La pestaña de objetos de misión se llama «Búsqueda» (`es.json`, claves `inventory.tab.quest` y `panels.storage.category.quest`); el lang dice «Objetos de misión» y se confunde con el buscador | P2 | Arreglado (test `quest tab is labelled as quest items, not search`, inventario y banco) |
-| E2 | house | El diálogo de compra desde la puerta pone «Casa» en vez del nombre de `H.h` (`game-core/src/selectors/house.ts:62-64`) | P2 | Arreglado (test `house dialog uses the house name from H.h outside the house`) |
+| E2 | house | El diálogo de compra desde la puerta pone «Casa» en vez del nombre de `H.h` (`game-core/src/selectors/house.ts:62-64`) | P2 | Arreglado (test `selectHouseView > dialog uses the house name from H.h outside the house`) |
 | E3 | dialogs, fight-result, chat | Los `Im` del lang salen con etiquetas HTML a la vista («Has perdido `<b>1000</b>`...», 60 de 579 mensajes; `game-core/src/chat/inline.ts:117-139`) | P2 | Arreglado (test `Im034 renders bold instead of raw tags`) |
 | E4 | park | El nombre de la montura no se ve en la fila con dos insignias (`ParkWindow.tsx`, `MountRowButton`) | P2 | Arreglado (test `ParkWindow shows the mount name with equipped and fecund badges`) |
 | E5 | fight-placement | Al entrar en pelea el chat escribe «-1 sale del estado ...» para luchadores aún sin nombre; el Flash no enseña esas líneas (`selectors/fightLog.ts:148-152`) | P2 | Arreglado (test `fightLog skips state lines for fighters not yet on the map`) |
@@ -341,9 +341,7 @@ Resumen: 5 diferencias (2 diseño, 1 noAplica, 1 hueco ya existente, 1 extra).
 | Cuatro pestañas del Flash frente a seis secciones; «Défaut» frente a «Restablecer esta sección» | diseño (maqueta v13) | | |
 | Idioma, escala de la interfaz, fotogramas, día y noche, sonido por canal y silencio en segundo plano | extra | | |
 
-# Sprint 33, T3: revisión por pantalla, grupo `b`
-
-Revisor: `s33_t3-b` (Opus). Pantallas: dialog, dialogs, shop, trade, storage, friends, guild, guild-invite,
+Grupo `b`, revisor `s33_t3-b` (Opus). Pantallas: dialog, dialogs, shop, trade, storage, friends, guild, guild-invite,
 guild-rights, party, craft, house, quests, zaap, world-map. Capturas leídas a tamaño completo:
 `fixtures/visual/flash/panels/<id>.png` y `fixtures/visual/parity/live/<id>.png`. Estado distinto entre ambas
 (informe de T2): `trade` (Flash con el PNJ Ronsha, nuestra entre jugadores), `house` (otra casa), `dialogs`
@@ -487,7 +485,7 @@ Diseño: maqueta v15 `24-montura` en las tres filas.
 Resumen: 2 diferencias (1 hueco, 1 noAplica). Sin captura en vivo (`Dcuno` no tiene certificado); se compara con el código.
 | Diferencia | Clase | Gravedad | Hueco |
 |---|---|---|---|
-| El Flash abre el visor de la montura de un certificado desde el inventario (`Rd<id>|<tiempo>`, «Demande Description en Item», `GameClient.java:9751-9753,9839-9846`). Nosotros no tenemos esa vista y `describeMountIntent` rechaza cualquier id que no sea la equipada, el establo o el cercado (`intents/mount.ts:139-145`); en el cercado el certificado sale sin nivel ni sexo (backlog del sprint 24) | hueco | P2 | H67 |
+| El Flash abre el visor de la montura de un certificado desde el inventario (`Rd<id>\|<tiempo>`, «Demande Description en Item», `GameClient.java:9751-9753,9839-9846`). Nosotros no tenemos esa vista y `describeMountIntent` rechaza cualquier id que no sea la equipada, el establo o el cercado (`intents/mount.ts:139-145`); en el cercado el certificado sale sin nivel ni sexo (backlog del sprint 24) | hueco | P2 | H67 |
 | Aviso «il faut que tu possèdes une monture équipée» en el chat | noAplica | | |
 
 noAplica: es un menú que el personaje del Flash no cumplía (trampa conocida del sprint).
