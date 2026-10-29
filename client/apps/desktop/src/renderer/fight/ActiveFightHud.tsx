@@ -25,7 +25,13 @@ import {
   useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
-import { type ReactElement, type ReactNode, useCallback, useMemo } from "react";
+import {
+  type ReactElement,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+} from "react";
 
 import { pushFightNotice } from "../hud/fightLog";
 import { fightReasonText } from "../world/WorldInput";
@@ -38,6 +44,7 @@ import {
   portraitUrl,
 } from "./fighterData";
 import { fightCommands, useFightUi } from "./fightUi";
+import { resetTacticMode } from "./tacticStore";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
@@ -85,6 +92,15 @@ export function ActiveFightHud({
   );
 
   const fight = state?.fight ?? null;
+  const inFight = fight !== null;
+
+  // Sprint 34: al acabar la pelea el mapa vuelve al normal y la pelea siguiente empieza sin el
+  // modo táctico (pregunta 2, `docs/decisions.md`). Va aquí y no en `FightOptionsButton`: el botón
+  // vive en `options` y se desmonta con la pelea, antes de ver `inFight = false`.
+  useEffect(() => {
+    if (sessionId !== null && !inFight) resetTacticMode(sessionId);
+  }, [sessionId, inFight]);
+
   if (state === null || fight === null) return null;
 
   const played = selectPlayedFighter(state);

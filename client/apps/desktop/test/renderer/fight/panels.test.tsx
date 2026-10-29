@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import {
   createFakeClock,
+  createFightState,
   type FightResult,
+  type FightState,
   type SessionState,
 } from "@dc/game-core";
 import { createSettingsStore, installSettingsStore, setSetting } from "@dc/ui";
@@ -21,6 +23,7 @@ import {
   onTestFinished,
   vi,
 } from "vitest";
+import { ActiveFightHud } from "../../../src/renderer/fight/ActiveFightHud";
 import { FightOptionsButton } from "../../../src/renderer/fight/FightOptionsButton";
 import { FightPanels } from "../../../src/renderer/fight/FightPanels";
 import {
@@ -316,6 +319,43 @@ describe("FightPanels", () => {
     fireEvent.click(box());
     expect(isTacticMode(fighting.sessionId)).toBe(true);
     // Al acabar la pelea vuelve al mapa normal.
+    await act(async () => {
+      source.set(world());
+    });
+    expect(isTacticMode(fighting.sessionId)).toBe(false);
+  });
+
+  it("FightOptionsButton: the tactic mode resets at the fight end with the production wiring", async () => {
+    // Como en `main.tsx`: el botón va en el hueco `options` de `ActiveFightHud`, que no pinta nada
+    // fuera de pelea; el botón se desmonta al acabar la pelea y la pelea siguiente empieza sin el
+    // modo táctico (pregunta 2 del sprint 34).
+    const fight: FightState = {
+      ...createFightState("1"),
+      phase: "active",
+    };
+    const fighting = world({ fight });
+    const source = fakeSource(fighting);
+    render(
+      <AppShell
+        source={source}
+        services={fakeServices()}
+        world={<div />}
+        hudFight={
+          <ActiveFightHud
+            lang={{}}
+            assetsBaseUrl="dca://assets/"
+            options={<FightOptionsButton />}
+          />
+        }
+        fixedScale
+      />,
+    );
+    await act(async () => {});
+    fireEvent.click(
+      screen.getByRole("button", { name: "Opciones del combate" }),
+    );
+    fireEvent.click(screen.getByRole("checkbox", { name: "Modo táctico" }));
+    expect(isTacticMode(fighting.sessionId)).toBe(true);
     await act(async () => {
       source.set(world());
     });

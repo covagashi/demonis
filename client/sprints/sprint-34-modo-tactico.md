@@ -125,7 +125,7 @@ Y en vivo contra el Docker: una pelea en Incarnam con el modo táctico activado,
 | # | Pregunta | Impacto (alto/bajo) | Opción provisional |
 |---|---|---|---|
 | 1 | ¿Tecla por defecto para el modo táctico? | Bajo | Ninguna; se asigna en Opciones > Atajos |
-| 2 | ¿Recordar el modo táctico entre peleas? | Bajo | Sí, como ajuste por personaje |
+| 2 | ¿Recordar el modo táctico entre peleas? | Bajo | Decisión por heurística (29-oct-2026, usuario ausente, T3 y revisión final): no se recuerda; cada pelea empieza con el mapa normal y el estado (`tacticStore`, por sesión) se borra al acabar la pelea (`ActiveFightHud`). Motivo: el objetivo y T3 piden volver al mapa normal al acabar la pelea, y un ajuste por personaje sería estado nuevo sin pantalla que lo enseñe. El Flash sí lo recuerda (`Game._bTacticMode` estático, `aks/Game.as:165-168`); si se quiere igual, basta un ajuste `combat.tacticRemember` que lo active al empezar la pelea |
 | 3 | (T2) El fondo táctico 631 no existe en las bibliotecas de suelos: ¿qué se pinta? | Bajo | Color plano negro (`TACTIC_BACKGROUND_COLOR`); comparar con el Flash en el backlog |
 | 4 | (T1) ¿Baldosas con «ColorfulTactic» si el lang no da la subárea? | Bajo | Las neutras (`1666x`, objeto 2 = 0) |
 | 5 | (T1) ¿Copia de celdas compartida con los cambios del servidor o propia del modo? | Bajo | Propia, de las celdas vigentes al entrar |

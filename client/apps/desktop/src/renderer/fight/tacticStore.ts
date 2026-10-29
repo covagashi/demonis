@@ -2,11 +2,12 @@
  * Estado del modo táctico por sesión (sprint 34, T3). Es estado de interfaz, no del juego: lo
  * enciende el botón de opciones de pelea o el atajo `toggleTactic`, y el render lo lee para llamar a
  * `WorldView.setTacticMode(on, colorful)` (T1/T2). Vuelve al mapa normal al acabar la pelea
- * (`FightOptionsButton` lo limpia en cuanto la sesión no está en pelea). Mismo patrón que
- * `resultStore.ts`: almacén externo para `useSyncExternalStore`.
+ * (`ActiveFightHud` lo limpia en cuanto la sesión activa no está en pelea; `FightOptionsButton` se
+ * desmonta con la pelea). Mismo patrón que `resultStore.ts`: almacén externo para
+ * `useSyncExternalStore`.
  *
- * Pregunta 2 del sprint (recordar el modo entre peleas): la decisión provisional del encargo es que
- * cada pelea empieza con el mapa normal; no se guarda como ajuste. Anotado en el informe de T3.
+ * Pregunta 2 del sprint (recordar el modo entre peleas): cada pelea empieza con el mapa normal; no
+ * se guarda como ajuste (`docs/decisions.md`, sprint 34).
  */
 
 import { useSyncExternalStore } from "react";
