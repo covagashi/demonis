@@ -454,6 +454,14 @@ const SPECS: readonly Spec[] = [
     flashId: "SH0",
   },
   {
+    // Sprint 34 (T3): sin tecla por defecto, el jugador la asigna en Opciones > Atajos.
+    id: "toggleTactic",
+    category: "fight",
+    context: "world",
+    whileTyping: false,
+    fightOnly: true,
+  },
+  {
     id: "showCell",
     category: "fight",
     context: "world",

@@ -31,6 +31,8 @@ export interface CombatSettings {
   creaturesMode: number;
   hideFightResult: boolean;
   lightEndFight: boolean;
+  /** Modo táctico con baldosas de color por subárea (`ColorfulTactic` del Flash). */
+  colorfulTactic: boolean;
   hideLevelPopup: boolean;
   showMoveRange: boolean;
   highlightTargets: boolean;
@@ -93,6 +95,7 @@ export const DEFAULT_SETTINGS: SettingsV1 = Object.freeze({
     creaturesMode: 0,
     hideFightResult: false,
     lightEndFight: false,
+    colorfulTactic: false,
     hideLevelPopup: false,
     showMoveRange: true,
     highlightTargets: true,
@@ -172,6 +175,7 @@ export const SCALAR_CHECKS: Readonly<
     creaturesMode: intIn(0, 64),
     hideFightResult: bool,
     lightEndFight: bool,
+    colorfulTactic: bool,
     hideLevelPopup: bool,
     showMoveRange: bool,
     highlightTargets: bool,

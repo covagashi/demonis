@@ -268,6 +268,7 @@ function combatRows(): RowDef[] {
     ["fightAnimations", "options.row.combat.fightAnimations"],
     ["hideFightResult", "options.row.combat.hideFightResult"],
     ["lightEndFight", "options.row.combat.lightEndFight"],
+    ["colorfulTactic", "options.row.combat.colorfulTactic"],
     ["hideLevelPopup", "options.row.combat.hideLevelPopup"],
     ["showMoveRange", "options.row.combat.showMoveRange"],
     ["highlightTargets", "options.row.combat.highlightTargets"],

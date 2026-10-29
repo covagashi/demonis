@@ -1,22 +1,57 @@
 /**
  * Botón de opciones de pelea (sprint 18, T6): cuadrado de 34, con una casilla «Modo criaturas»
- * (`combat.creaturesMode`: activa 1, apaga 0; el umbral fino está en Opciones) y otra con el modo del resultado.
+ * (`combat.creaturesMode`: activa 1, apaga 0; el umbral fino está en Opciones), «Modo táctico» (sprint 34, T3:
+ * `tacticStore`) y otra con el modo del resultado.
  * Va en el hueco `options` de `FightHud` (T5), junto a la bandera «Abandonar». Solo se ve en pelea.
  */
 
 import type { SessionState } from "@dc/game-core";
-import { Checkbox, setSetting, useActiveSession, useSettings } from "@dc/ui";
+import {
+  Checkbox,
+  registerShortcutHandler,
+  setSetting,
+  t,
+  useActiveSession,
+  useSettings,
+} from "@dc/ui";
 import { type ReactElement, useEffect, useRef, useState } from "react";
 
 import styles from "./FightOptionsButton.module.css";
+import {
+  resetTacticMode,
+  toggleTacticMode,
+  useTacticMode,
+} from "./tacticStore";
 
 const selectInFight = (s: SessionState | null): boolean => s?.fight != null;
+const selectSessionId = (s: SessionState | null): string => s?.sessionId ?? "";
 
 export function FightOptionsButton(): ReactElement | null {
   const inFight = useActiveSession(selectInFight);
+  const sessionId = useActiveSession(selectSessionId);
   const { creaturesMode, lightEndFight } = useSettings().combat;
+  const tactic = useTacticMode(sessionId);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+
+  // Al acabar la pelea (o con una sesión que no está en pelea) el mapa vuelve al normal.
+  useEffect(() => {
+    if (!inFight) resetTacticMode(sessionId);
+  }, [inFight, sessionId]);
+
+  // Atajo `toggleTactic` (sin tecla por defecto): solo actúa en pelea.
+  useEffect(
+    () =>
+      registerShortcutHandler(
+        "toggleTactic",
+        () => {
+          if (!inFight) return false;
+          toggleTacticMode(sessionId);
+        },
+        { context: "world" },
+      ),
+    [inFight, sessionId],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -61,6 +96,13 @@ export function FightOptionsButton(): ReactElement | null {
             onCheckedChange={(checked) =>
               setSetting("combat.creaturesMode", checked ? 1 : 0)
             }
+          />
+          <Checkbox
+            label={t("fight.options.tactic")}
+            checked={tactic}
+            onCheckedChange={(checked) => {
+              if (checked !== tactic) toggleTacticMode(sessionId);
+            }}
           />
           <Checkbox
             label="Resultado compacto"

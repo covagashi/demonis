@@ -143,4 +143,12 @@ describe("registry", () => {
     expect(get("monsterTooltips")?.hold).toBe(true);
     expect(get("hideSprites")?.hold).toBe(true);
   });
+
+  it("toggleTactic is a fight action without a default key", () => {
+    const action = SHORTCUT_ACTIONS.find((a) => a.id === "toggleTactic");
+    expect(action).toBeDefined();
+    expect(action?.defaults.main).toBeNull();
+    expect(action?.defaults.alt).toBeNull();
+    expect(action?.fightOnly).toBe(true);
+  });
 });

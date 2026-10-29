@@ -27,6 +27,10 @@ import {
   openFightResult,
   resetFightResultPanels,
 } from "../../../src/renderer/fight/resultStore";
+import {
+  isTacticMode,
+  resetAllTacticModes,
+} from "../../../src/renderer/fight/tacticStore";
 import { ActiveHudLeft } from "../../../src/renderer/hud/ActiveHud";
 import { AppShell } from "../../../src/renderer/shell/AppShell";
 import { fakeServices, fakeSource, stateWith } from "../shell/harness";
@@ -38,6 +42,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   resetFightResultPanels();
+  resetAllTacticModes();
   installSettingsStore(undefined);
 });
 
@@ -292,5 +297,28 @@ describe("FightPanels", () => {
         .getByRole("checkbox", { name: "Modo criaturas" })
         .getAttribute("aria-checked"),
     ).toBe("true");
+  });
+
+  it("FightOptionsButton: the tactic entry toggles the mode and the fight end resets it", async () => {
+    const fighting = world({ fight: { phase: "placement" } as never });
+    const source = await mount(fighting);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Opciones del combate" }),
+    );
+    const box = (): HTMLElement =>
+      screen.getByRole("checkbox", { name: "Modo táctico" });
+    expect(box().getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(box());
+    expect(box().getAttribute("aria-checked")).toBe("true");
+    expect(isTacticMode(fighting.sessionId)).toBe(true);
+    fireEvent.click(box());
+    expect(isTacticMode(fighting.sessionId)).toBe(false);
+    fireEvent.click(box());
+    expect(isTacticMode(fighting.sessionId)).toBe(true);
+    // Al acabar la pelea vuelve al mapa normal.
+    await act(async () => {
+      source.set(world());
+    });
+    expect(isTacticMode(fighting.sessionId)).toBe(false);
   });
 });
