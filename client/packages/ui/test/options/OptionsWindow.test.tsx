@@ -144,6 +144,7 @@ describe("OptionsWindow", () => {
       "creaturesMode",
       "hideFightResult",
       "lightEndFight",
+      "colorfulTactic",
       "showMoveRange",
       "highlightTargets",
       "turnStartSound",

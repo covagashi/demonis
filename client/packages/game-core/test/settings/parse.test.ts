@@ -186,4 +186,14 @@ describe("parseSettings", () => {
     expect(r.settings.shortcuts.escape).toEqual(DEFAULT_SHORTCUTS.escape);
     expect(r.errors.map((e) => e.path)).toEqual(["shortcuts.escape"]);
   });
+
+  it("colorfulTactic defaults to false and accepts a boolean", () => {
+    expect(parseSettings({}).settings.combat.colorfulTactic).toBe(false);
+    const ok = parseSettings({ combat: { colorfulTactic: true } });
+    expect(ok.errors).toEqual([]);
+    expect(ok.settings.combat.colorfulTactic).toBe(true);
+    const bad = parseSettings({ combat: { colorfulTactic: 1 } });
+    expect(bad.settings.combat.colorfulTactic).toBe(false);
+    expect(bad.errors.map((e) => e.path)).toContain("combat.colorfulTactic");
+  });
 });
