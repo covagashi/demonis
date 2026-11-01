@@ -15,7 +15,6 @@
     "docs/research/**",
     // Maquetas aprobadas: código de referencia en HTML y JS sin empaquetar, no forma parte del cliente.
     "docs/maquetas/**",
-    "sprints/*.cjs",
     // Fuentes de arte de vex (skill fuera del repo) y su generador manual: se lanzan a mano con node.
     "tools/art/**",
     "tools/pipeline/reference/**"

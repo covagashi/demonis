@@ -8,7 +8,7 @@ ya la 1.8.102 y el delta Java entre ambas aún no está portado:
 | ------------------------------------------ | ---------------------------- | ---------------------------------------- |
 | Servidor Java (`01-login`, `02-game`)      | `server/` (Kotlin, Gradle)   | Conversión mecánica terminada (0 `.java`) |
 | Panel web PHP en francés (`04-Management`) | Se usa el PHP de upstream      | Adaptarlo a Docker es el sprint S06; el port TS de `server/management-web/` está congelado |
-| Cliente Flash/Electron (`03-retro`)        | `client/` (TS, Electron, Pixi) | En curso: sprints 00 a 13 de 32         |
+| Cliente Flash/Electron (`03-retro`)        | `client/` (TS, Electron, Pixi) | Congelado en `v1.0.0` (1-nov-2026)      |
 
 ## Carpetas
 
@@ -16,7 +16,8 @@ ya la 1.8.102 y el delta Java entre ambas aún no está portado:
 server/           Servidor Kotlin (game + login), panel de administración y smoke tests.
                   Lee server/README.md y server/MIGRATION.md.
 client/           Cliente de escritorio sin Flash. pnpm workspace propio.
-                  Lee client/AGENTS.md y client/sprints/README.md.
+                  Lee client/AGENTS.md.
+ferinia/          Notas para Ferinia, el juego vendible; lo único pendiente.
 Demonis/          Distribución original 1.8.102 tal cual (Java, Flash, PHP, dumps,
                   Demonis Studio). Casi todo está fuera de git (27 GB); ver abajo.
 .github/          CI: client-check.yml (pnpm check del cliente).
@@ -70,11 +71,10 @@ siguen en GitHub.
 
 ## Hoja de ruta
 
-El servidor va primero: `server/sprints/README.md` tiene la tabla S00 a S06 y
-el porqué. El primer sprint, `server/sprints/sprint-S00-entorno-docker.md`,
-monta el Docker completo con el servidor Kotlin y desbloquea los sprints del
-cliente que están en `PARCIAL` por falta de servidor (01 a 04, 11 a 13).
-Después se sigue con el cliente desde el sprint 14 (`client/sprints/README.md`).
+Pippop queda congelado en la etiqueta `v1.0.0` el 1-nov-2026: no se puede vender
+porque usa arte y datos de Ankama y el núcleo de StarLoco. Los sprints del cliente
+y del servidor se borraron ese día y siguen en el historial de git, en el commit
+`88e2ac72` y anteriores. Lo único pendiente está en `ferinia/README.md`.
 
 ## Cabos sueltos detectados al unir
 

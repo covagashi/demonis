@@ -4,12 +4,16 @@ Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
 
 | Carpeta                   | Reglas                                   | Herramientas                     |
 | ------------------------- | ---------------------------------------- | -------------------------------- |
-| `server/` (game, login)   | `server/MIGRATION.md` y `server/sprints/README.md` | Gradle, Java 21, `./gradlew build detekt`; Docker con `docker compose up -d` |
-| `server/management-web/`  | Congelado desde el 15-oct-2026: el panel vuelve a ser el PHP de `Demonis/` (ver `server/sprints/README.md`, S06) | Node 24, `npm run check` |
+| `server/` (game, login)   | `server/MIGRATION.md` | Gradle, Java 21, `./gradlew build detekt`; Docker con `docker compose up -d` |
+| `server/management-web/`  | Congelado desde el 15-oct-2026: el panel vuelve a ser el PHP de `Demonis/` (ver el S06 en el historial de git) | Node 24, `npm run check` |
 | `client/`                 | `client/AGENTS.md` (manda sobre todo)    | pnpm 10, Node 24, `pnpm check`   |
+| `ferinia/`                | Notas para Ferinia; lo único pendiente del repo | Ninguna |
 | `Demonis/`                | Solo lectura. Es la distribución original | No se toca sin permiso del usuario |
 
 ## Reglas comunes
+
+- Pippop está congelado en la etiqueta `v1.0.0` desde el 1-nov-2026. No hay
+  sprints abiertos; lo pendiente está en `ferinia/README.md`.
 
 - Prosa dirigida al usuario en español correcto, con tildes. Sin guiones largos
   ni emojis.
