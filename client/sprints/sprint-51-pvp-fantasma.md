@@ -19,23 +19,39 @@ el fantasma del rival adecuado más cercano. Los dos tipos de pelea cuentan para
 - `../../server/game/src/fight/arena/FightManager.kt` y el comando `kolizeum` de
   `../../server/game/src/command/CommandPlayer.kt` (PvP en vivo actual).
 
-## Preguntas para el usuario al empezar
+## Decisiones del usuario (2-nov-2026)
 
-1. Cuánto se espera un rival en vivo antes de pasar a un fantasma (propuesta: 30 segundos) y si el
-   jugador puede elegir "solo en vivo" o "solo fantasma".
-2. Si una pelea contra un fantasma da los mismos puntos que una en vivo (propuesta: algo menos).
-3. Qué pasa con las agresiones y los alineamientos fuera del Kolizeum: se quedan, se quitan o pasan a ser solo amistosos.
-4. Si el defensor configura su fantasma (perfil de IA: agresivo, defensivo, a distancia; hechizos prioritarios).
-5. Combates 1 contra 1 o también equipos de fantasmas (personaje y compañeros).
-6. Si el defensor gana o pierde puntos cuando le atacan estando desconectado.
+1. **Elo para todo**, en vivo o contra fantasma, y **los mismos puntos** en los dos casos.
+2. **Fuera las agresiones** fuera del Kolizeum. Los alineamientos y sus alas se quedan.
+3. **El fantasma lleva todo** lo del personaje: hechizos, equipo, características y la
+   configuración de IA que elija su dueño.
+4. **El dueño pierde puntos** aunque esté desconectado, para que vuelva a jugar.
+
+Ajustes propuestos, pendientes de confirmar:
+
+- No hay opción "solo fantasma": la cola siempre busca primero en vivo. Si se pudiera elegir,
+  la gente iría a por la IA, que es más fácil, y con los mismos puntos inflaría la liga.
+- Cada fantasma defiende como mucho 5 veces al día. Así nadie pierde la temporada entera por
+  estar fuera unos días.
+- Si los jugadores ganan a los fantasmas mucho más de la mitad de las veces, se mejora la IA,
+  no se tocan los puntos.
+- El rango de las alas, que antes salía del honor de las agresiones, pasa a salir de la
+  división de la liga.
+
+Preguntas que quedan:
+
+1. Cuánto se espera a un rival en vivo antes de pasar a un fantasma (propuesta: 30 segundos).
+2. Combates 1 contra 1 o también por equipos.
 
 ## Tareas
 
-- **T1. Diseño** en `../../docs/pvp-fantasma.md`.
+- **T1. Diseño** en `../../docs/pvp-fantasma.md`, con las decisiones de arriba.
+- **T1b. Fuera agresiones**: se quitan las agresiones entre jugadores fuera del Kolizeum; el rango
+  de las alas pasa a depender de la división de la liga.
 - **T2. Instantánea del fantasma**: se guarda al cambiar equipo o hechizos, con versión, para que el
   combate sea reproducible y no dependa del estado actual del defensor.
-- **T3. IA de fantasma** a partir de la de compañeros, con los perfiles de T1 y uso de todos los
-  hechizos del personaje.
+- **T3. IA de fantasma** a partir de la de compañeros, con el perfil que elija el dueño
+  (agresivo, defensivo, a distancia; hechizos prioritarios) y uso de todos los hechizos del personaje.
 - **T4. Cola combinada**: el Kolizeum actual pasa a buscar primero un rival en vivo y, al agotar
   la espera, un fantasma, por nivel y puntuación. Si hay equipos, los huecos se rellenan con fantasmas.
 - **T5. Registro de combates**: el defensor ve al conectarse quién le atacó y el resultado, con repetición.
