@@ -27,7 +27,7 @@ el fantasma del rival adecuado más cercano. Los dos tipos de pelea cuentan para
    configuración de IA que elija su dueño.
 4. **El dueño pierde puntos** aunque esté desconectado, para que vuelva a jugar.
 
-Ajustes propuestos, pendientes de confirmar:
+Ajustes aprobados por el usuario el mismo día:
 
 - No hay opción "solo fantasma": la cola siempre busca primero en vivo. Si se pudiera elegir,
   la gente iría a por la IA, que es más fácil, y con los mismos puntos inflaría la liga.
