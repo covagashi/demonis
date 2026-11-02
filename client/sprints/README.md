@@ -23,7 +23,7 @@ documentos de `docs/` que citan `sprints/...` se refieren a esas versiones.
 | [48](sprint-48-editor-mapas.md) Editor de mapas | F7 | PENDIENTE |
 | [49](sprint-49-inventario-contenido.md) Inventario de contenido | F8 | PENDIENTE |
 | [50](sprint-50-mejoras-visuales.md) Mejoras visuales en 2.5D | F9 | PENDIENTE |
-| [51](sprint-51-pvp-fantasma.md) PvP fantasma | F10 | PENDIENTE |
+| [51](sprint-51-pvp-fantasma.md) Kolizeum con fantasmas | F10 | PENDIENTE |
 | [52](sprint-52-liga-mensual.md) Liga mensual | F10 | PENDIENTE |
 
 Orden recomendado: 35, 36, 37, 38 y, según lo que decida el 38, 39 a 43. Los sprints 44 y 45

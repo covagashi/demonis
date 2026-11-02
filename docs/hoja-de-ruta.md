@@ -23,8 +23,9 @@ partida y como referencia, no como algo que haya que conservar. Ferinia sigue en
 8. **2.5D isométrico, sin cámara rotatoria ni 3D en tiempo real.** La cámara se desplaza y
    hace zoom, pero no gira. Los modelos 3D (las piezas de Ferinia) se hornean como sprites
    isométricos. Así el juego se diferencia de otros proyectos que van a un mundo 3D.
-9. **PvP fantasma:** se lucha contra copias de otros jugadores que lleva la IA, sin que el
-   rival esté conectado, con una liga mensual.
+9. **Kolizeum con fantasmas:** la cola del Kolizeum busca primero un rival en vivo y, si no
+   lo encuentra pronto, empareja contra el fantasma de otro jugador (una copia que lleva la
+   IA). Las dos clases de pelea cuentan para una liga mensual.
 10. **Ideas nuevas** se apuntan al final de este documento, en "Ideas por valorar", y se
     convierten en sprints cuando se decidan.
 
