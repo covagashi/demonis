@@ -7,13 +7,15 @@ Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
 | `server/` (game, login)   | `server/MIGRATION.md` | Gradle, Java 21, `./gradlew build detekt`; Docker con `docker compose up -d` |
 | `server/management-web/`  | Congelado desde el 15-oct-2026: el panel vuelve a ser el PHP de `Demonis/` (ver el S06 en el historial de git) | Node 24, `npm run check` |
 | `client/`                 | `client/AGENTS.md` (manda sobre todo)    | pnpm 10, Node 24, `pnpm check`   |
-| `ferinia/`                | Notas para Ferinia; lo único pendiente del repo | Ninguna |
+| `ferinia/`                | Notas para Ferinia, que avanza en paralelo | Ninguna |
 | `Demonis/`                | Solo lectura. Es la distribución original | No se toca sin permiso del usuario |
 
 ## Reglas comunes
 
-- Pippop está congelado en la etiqueta `v1.0.0` desde el 1-nov-2026. No hay
-  sprints abiertos; lo pendiente está en `ferinia/README.md`.
+- Pippop se reabrió el 2-nov-2026 tras la etiqueta `v1.0.0`: deja de reproducir
+  Demonis y pasa a ser un juego propio. El plan está en `docs/hoja-de-ruta.md`; los
+  sprints, en `client/sprints/` (y en `server/sprints/` cuando toquen solo el
+  servidor). Ferinia sigue en paralelo (`ferinia/README.md`).
 
 - Prosa dirigida al usuario en español correcto, con tildes. Sin guiones largos
   ni emojis.

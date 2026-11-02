@@ -8,7 +8,7 @@ ya la 1.8.102 y el delta Java entre ambas aún no está portado:
 | ------------------------------------------ | ---------------------------- | ---------------------------------------- |
 | Servidor Java (`01-login`, `02-game`)      | `server/` (Kotlin, Gradle)   | Conversión mecánica terminada (0 `.java`) |
 | Panel web PHP en francés (`04-Management`) | Se usa el PHP de upstream      | Adaptarlo a Docker es el sprint S06; el port TS de `server/management-web/` está congelado |
-| Cliente Flash/Electron (`03-retro`)        | `client/` (TS, Electron, Pixi) | Congelado en `v1.0.0` (1-nov-2026)      |
+| Cliente Flash/Electron (`03-retro`)        | `client/` (TS, Electron, Pixi) | `v1.0.0` (1-nov-2026); reabierto el 2-nov |
 
 ## Carpetas
 
@@ -71,10 +71,11 @@ siguen en GitHub.
 
 ## Hoja de ruta
 
-Pippop queda congelado en la etiqueta `v1.0.0` el 1-nov-2026: no se puede vender
-porque usa arte y datos de Ankama y el núcleo de StarLoco. Los sprints del cliente
-y del servidor se borraron ese día y siguen en el historial de git, en el commit
-`88e2ac72` y anteriores. Lo único pendiente está en `ferinia/README.md`.
+La `v1.0.0` (1-nov-2026) cierra la reproducción de Demonis. Desde el 2-nov-2026
+Pippop sigue como juego propio: limpieza de assets, compañeros con IA en lugar de
+Héroes, continuidad visual entre mapas, combate sobre el terreno y sustitución de
+todo el arte y el contenido. El plan está en `docs/hoja-de-ruta.md`. Los sprints 00
+a 34 siguen en el historial de git, en el commit `88e2ac72` y anteriores.
 
 ## Cabos sueltos detectados al unir
 
