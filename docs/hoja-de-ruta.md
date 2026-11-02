@@ -20,6 +20,13 @@ partida y como referencia, no como algo que haya que conservar. Ferinia sigue en
    quitar el modo mercader y centralizar el comercio.
 7. **Contenido propio al final:** monstruos, hechizos, PNJ, misiones y textos se
    sustituyen tras el resto, a partir de inventarios completos de cada parte.
+8. **2.5D isométrico, sin cámara rotatoria ni 3D en tiempo real.** La cámara se desplaza y
+   hace zoom, pero no gira. Los modelos 3D (las piezas de Ferinia) se hornean como sprites
+   isométricos. Así el juego se diferencia de otros proyectos que van a un mundo 3D.
+9. **PvP fantasma:** se lucha contra copias de otros jugadores que lleva la IA, sin que el
+   rival esté conectado, con una liga mensual.
+10. **Ideas nuevas** se apuntan al final de este documento, en "Ideas por valorar", y se
+    convierten en sprints cuando se decidan.
 
 ## Fases
 
@@ -37,8 +44,10 @@ las siguientes.
 | F6 | 44-45 | Diseño: fuera casas y modo mercader, comercio centralizado, recorte de mapas | F2 |
 | F7 | 46-48 | Sustitución de assets por ID, puente con el kit de Ferinia y editor o verificador de mapas | F1 |
 | F8 | 49 | Inventarios de contenido (monstruos, hechizos, PNJ, misiones, objetos, nombres, textos) y migración a contenido propio | F7 |
+| F9 | 50 | Mejoras visuales en 2.5D: luz, clima, vida en el decorado, profundidad | F4, o F3 si F4 se descarta |
+| F10 | 51-52 | PvP fantasma y liga mensual | F2 (compañeros) y F5 |
 
-F2 y F6 no dependen del mundo continuo y se pueden intercalar.
+F2 y F6 no dependen del mundo continuo y se pueden intercalar. F10 puede ir antes que F7 y F8.
 
 ## Notas por fase
 
@@ -91,3 +100,7 @@ No hay una lista oficial de lo que no se puede tocar. Como norma general:
 
 Hasta que F7 y F8 terminen y el núcleo se reescriba, Pippop sigue siendo un servidor
 privado y no se puede vender. Esto no es asesoramiento legal.
+
+## Ideas por valorar
+
+Ninguna por ahora.

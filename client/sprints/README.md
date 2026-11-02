@@ -22,7 +22,10 @@ documentos de `docs/` que citan `sprints/...` se refieren a esas versiones.
 | [47](sprint-47-verificador-mapas.md) Verificador automático de mapas | F7 | PENDIENTE |
 | [48](sprint-48-editor-mapas.md) Editor de mapas | F7 | PENDIENTE |
 | [49](sprint-49-inventario-contenido.md) Inventario de contenido | F8 | PENDIENTE |
+| [50](sprint-50-mejoras-visuales.md) Mejoras visuales en 2.5D | F9 | PENDIENTE |
+| [51](sprint-51-pvp-fantasma.md) PvP fantasma | F10 | PENDIENTE |
+| [52](sprint-52-liga-mensual.md) Liga mensual | F10 | PENDIENTE |
 
 Orden recomendado: 35, 36, 37, 38 y, según lo que decida el 38, 39 a 43. Los sprints 44 y 45
-no dependen de la continuidad y se pueden intercalar. Cada sprint se puede abrir en una sesión
+no dependen de la continuidad y se pueden intercalar. El 50 va tras el 41, y el 51 y el 52 tras el 37 y el 43. Cada sprint se puede abrir en una sesión
 limpia: trae su lista de lectura y sus comprobaciones.
