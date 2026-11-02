@@ -30,13 +30,13 @@ las siguientes.
 | Fase | Sprint | Qué | Depende de |
 |---|---|---|---|
 | F1 | 35 | Limpieza de assets: informe de uso, duplicados exactos y casi iguales, el pipeline exporta solo lo usado | Nada |
-| F2 | 36 | Fuera Héroes y multicuenta; compañeros con IA llevados por el servidor | Nada |
-| F3 | 37 | Prototipo de continuidad visual en una zona exterior de Astrub; se miden las costuras y se decide si seguir | F1 |
-| F4 | 38+ | Continuidad visual completa: regiones cocidas en el cliente y suscripción a los mapas vecinos en el servidor | F3 aprobada |
-| F5 | | Combate tipo Wakfu dentro de un mapa: burbuja sobre el terreno, colocación generada, el resto del mapa sigue vivo | F4, o F3 si F4 se descarta |
-| F6 | | Diseño: fuera casas y modo mercader, comercio centralizado, recorte de mapas | F2 |
-| F7 | | Sustitución de assets por ID, puente con el kit de Ferinia y editor o verificador de mapas | F1 |
-| F8 | | Inventarios de contenido (monstruos, hechizos, PNJ, misiones, objetos, nombres, textos) y migración a contenido propio | F7 |
+| F2 | 36-37 | Fuera Héroes y multicuenta; compañeros con IA llevados por el servidor | Nada |
+| F3 | 38 | Prototipo de continuidad visual en una zona exterior de Astrub; se miden las costuras y se decide si seguir | F1 |
+| F4 | 39-41 | Continuidad visual completa: regiones cocidas en el cliente y suscripción a los mapas vecinos en el servidor | F3 aprobada |
+| F5 | 42-43 | Combate tipo Wakfu dentro de un mapa: burbuja sobre el terreno, colocación generada, el resto del mapa sigue vivo | F4, o F3 si F4 se descarta |
+| F6 | 44-45 | Diseño: fuera casas y modo mercader, comercio centralizado, recorte de mapas | F2 |
+| F7 | 46-48 | Sustitución de assets por ID, puente con el kit de Ferinia y editor o verificador de mapas | F1 |
+| F8 | 49 | Inventarios de contenido (monstruos, hechizos, PNJ, misiones, objetos, nombres, textos) y migración a contenido propio | F7 |
 
 F2 y F6 no dependen del mundo continuo y se pueden intercalar.
 
