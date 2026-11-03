@@ -73,10 +73,9 @@ siguen en GitHub.
 
 ## Hoja de ruta
 
-La `v1.0.0` (1-nov-2026) cierra la reproducción de Demonis. Desde el 2-nov-2026
-Pippop sigue como juego propio: limpieza de assets, compañeros con IA en lugar de
-Héroes, continuidad visual entre mapas, combate sobre el terreno y sustitución de
-todo el arte y el contenido. El plan está en `docs/hoja-de-ruta.md`. Los sprints 00
+La `v1.0.0` (1-nov-2026) cierra la reproducción de Demonis. Desde el 3-nov-2026
+Pippop se queda tal cual y pasa a jugarse solo en el navegador: pasarela WebSocket,
+cliente web, assets por HTTP, equipos modestos y retirada de Electron. El plan está en `docs/hoja-de-ruta.md`. Los sprints 00
 a 34 siguen en el historial de git, en el commit `88e2ac72` y anteriores.
 
 ## Cabos sueltos detectados al unir

@@ -19,12 +19,12 @@ Este fichero manda sobre cualquier costumbre propia del agente.
 2. **No reciclar experimentos**: no leer ni copiar `../web-client-experimento`, `../nuevo-cliente` ni `../servidor`. El repo de Hetwan (`dofuspixiclient`) no tiene licencia: solo puede servir de inspiración, nunca copiar su código.
 3. **El servidor es Demonis en Kotlin** (`../server/game`, `../server/login`), conversión mecánica del Java original (`../Demonis/01-login`, `../Demonis/02-game`), que sigue siendo la referencia que se cita. El cliente se adapta al servidor. Un posible bug del servidor se documenta en `docs/server-issues.md` con `archivo:línea` del Java original; desde el 2-nov-2026 el servidor sí se modifica cuando un sprint lo pide (Héroes, compañeros, mapas vecinos, combate), y cada cambio de protocolo se documenta en los dos lados.
 4. **Fuente de verdad del protocolo**: el código Java de Demonis y las capturas del oráculo (`fixtures/golden/`). Cada paquete implementado cita `archivo:línea` del Java en un comentario.
-5. **Juego propio desde el 2-nov-2026.** Tras la `v1.0.0` el objetivo ya no es la paridad con el Flash, sino ampliar el juego según `../docs/hoja-de-ruta.md`. La paridad sigue valiendo para lo que no cambia ninguna fase. Sprints en `sprints/README.md`.
+5. **Dofus Retro tal cual, en el navegador (3-nov-2026).** Tras la `v1.0.0` el juego no cambia: la paridad con el Flash sigue valiendo y el trabajo es llevar el cliente al navegador según `../docs/hoja-de-ruta.md`. Sprints en `sprints/README.md`.
 6. **Capas** (ver `docs/ARCHITECTURE.md`): `protocol` y `game-core` no importan DOM, React, Pixi ni Electron. El renderer no conoce prefijos de paquete. Lo comprueba `dependency-cruiser` en `pnpm check`.
 7. **Versiones fijadas**: ninguna dependencia con `latest`, `^` ni `~`; siempre versión exacta y lockfile versionado.
 8. **Textos de UI en español** con tildes y eñes (ya no hay Flash, así que no hay problema de codificación). Las claves de i18n van en inglés.
 9. **Cada paquete de red** tiene parser, emisor (si aplica), un ejemplo real en `fixtures/golden/` y un test.
-10. **Multiplataforma**: el cliente es para Windows, macOS y Linux (decisión del usuario, 21-oct-2026). Nada de rutas, atajos ni APIs de una sola plataforma sin su equivalente en las otras. Las capturas aprobadas son por plataforma (`-win32`, `-darwin`, `-linux`): las de una bastan para cerrar un sprint y las demás se generan cuando se trabaja en esa plataforma.
+10. **Multiplataforma**: el cliente es para Windows, macOS y Linux (decisión del usuario, 21-oct-2026); desde el 3-nov-2026 lo será a través del navegador, y al cerrar el sprint 40 esta regla pasa a hablar de navegadores. Nada de rutas, atajos ni APIs de una sola plataforma sin su equivalente en las otras. Las capturas aprobadas son por plataforma (`-win32`, `-darwin`, `-linux`): las de una bastan para cerrar un sprint y las demás se generan cuando se trabaja en esa plataforma.
 
 ## Ejecutores
 

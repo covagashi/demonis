@@ -1,98 +1,38 @@
 # Hoja de ruta de Pippop tras la v1.0.0
 
-Pippop se reabre el 2-nov-2026. El objetivo deja de ser reproducir Demonis: es un juego
-propio que parte de su motor y lo amplía. Demonis y Dofus Retro quedan como punto de
-partida y como referencia, no como algo que haya que conservar. Ferinia sigue en paralelo.
+## Decisión del usuario (3-nov-2026)
 
-## Decisiones del usuario (2-nov-2026)
+Pippop se queda como está: Dofus Retro tal cual, con los assets, el contenido y las mecánicas de
+la `v1.0.0`. El único cambio es que pasa a jugarse **solo en el navegador**, para que entrar
+cueste un enlace y que funcione en equipos modestos. El exe de Electron se retira al final.
 
-1. **Limpieza de assets primero.** Se quita lo que no se usa y se unifican los duplicados,
-   también los casi iguales (la misma pieza con una mancha distinta).
-2. **Fuera el modo Héroes** y los comandos de multicuenta (`.maitre` y compañía). En su
-   lugar, compañeros con IA para que el juego se pueda jugar con poca gente.
-3. **Mundo continuo, nivel A:** continuidad visual. El servidor sigue organizado por mapas,
-   pero cada jugador recibe también los mapas vecinos y el cliente los une. Si el
-   prototipo demuestra que no compensa, se queda mapa a mapa y no pasa nada.
-4. **Combate como Wakfu:** se lucha sobre el propio terreno, en una burbuja de celdas.
-5. **Todos los assets se sustituyen**, aunque lleve años, y se comparten con Ferinia en
-   un solo sentido: Ferinia los crea y Pippop los usa.
-6. **Cambios de diseño:** quitar mapas sobrantes de Astrub, quitar las casas (housing),
-   quitar el modo mercader y centralizar el comercio.
-7. **Contenido propio al final:** monstruos, hechizos, PNJ, misiones y textos se
-   sustituyen tras el resto, a partir de inventarios completos de cada parte.
-8. **2.5D isométrico, sin cámara rotatoria ni 3D en tiempo real.** La cámara se desplaza y
-   hace zoom, pero no gira. Los modelos 3D (las piezas de Ferinia) se hornean como sprites
-   isométricos. Así el juego se diferencia de otros proyectos que van a un mundo 3D.
-9. **Kolizeum con fantasmas:** la cola del Kolizeum busca primero un rival en vivo y, si no
-   lo encuentra pronto, empareja contra el fantasma de otro jugador (una copia que lleva la
-   IA). Las dos clases de pelea cuentan para una liga mensual.
-10. **Ideas nuevas** se apuntan al final de este documento, en "Ideas por valorar", y se
-    convierten en sprints cuando se decidan.
+Sustituye al plan del 2-nov (juego propio: limpieza de assets, compañeros con IA, continuidad
+visual, combate sobre el terreno, sustitución de assets, PvP fantasma). Se descartó tras probar
+la continuidad en Incarnam: con los mapas de Dofus las costuras se notan demasiado. Ese plan
+sigue en el historial de git (commit `dc819261`). Ferinia sigue en paralelo y no cambia.
 
 ## Fases
 
-Cada fase es uno o varios sprints en `client/sprints/` (y en `server/` cuando toque el
-servidor, que ya se puede modificar). El orden importa: cada fase reduce el trabajo de
-las siguientes.
-
 | Fase | Sprint | Qué | Depende de |
 |---|---|---|---|
-| F1 | 35 | Limpieza de assets: informe de uso, duplicados exactos y casi iguales, el pipeline exporta solo lo usado | Nada |
-| F2 | 36-37 | Fuera Héroes y multicuenta; compañeros con IA llevados por el servidor | Nada |
-| F3 | 38 | Prototipo de continuidad visual en una zona exterior de Astrub; se miden las costuras y se decide si seguir | F1 |
-| F4 | 39-41 | Continuidad visual completa: regiones cocidas en el cliente y suscripción a los mapas vecinos en el servidor | F3 aprobada |
-| F5 | 42-43 | Combate tipo Wakfu dentro de un mapa: burbuja sobre el terreno, colocación generada, el resto del mapa sigue vivo | F4, o F3 si F4 se descarta |
-| F6 | 44-45 | Diseño: fuera casas y modo mercader, comercio centralizado, recorte de mapas | F2 |
-| F7 | 46-48 | Sustitución de assets por ID, puente con el kit de Ferinia y editor o verificador de mapas | F1 |
-| F8 | 49 | Inventarios de contenido (monstruos, hechizos, PNJ, misiones, objetos, nombres, textos) y migración a contenido propio | F7 |
-| F9 | 50 | Mejoras visuales en 2.5D: luz, clima, vida en el decorado, profundidad | F4, o F3 si F4 se descarta |
-| F10 | 51-52 | PvP fantasma y liga mensual | F2 (compañeros) y F5 |
-| F11 | 53 | Versión web para medir si engancha | F7 y F8 |
+| W1 | 35 | Pasarela WebSocket con TLS delante del login y del game, con la IP real del jugador | Nada |
+| W2 | 36 | Cliente en el navegador: `WebSocketTransport`, puente web y `apps/web` | W1 |
+| W3 | 37 | Assets por HTTP: nombres por hash, compresión, caché y carga bajo demanda | W2 |
+| W4 | 38 | Equipos modestos: opciones gráficas, aviso de WebGL por software, segundo plano | W2 |
+| W5 | 39 | Lo que cambia en el navegador: atajos, audio, pantalla completa, pruebas de interfaz | W2 |
+| W6 | 40 | Publicación en una web y retirada de Electron | W3, W4 y W5 |
 
-F2 y F6 no dependen del mundo continuo y se pueden intercalar. F10 puede ir antes que F7 y F8.
+El sprint S08 del servidor (`server/sprints/`) trae arreglos y datos de Demonis 1.14.8 y no
+depende de estas fases.
 
-El sprint S08 del servidor (`server/sprints/`) trae lo útil de Demonis 1.14.8 y va antes
-del 38: incluye una primera versión de vecinos y bordes hecha por upstream. Análisis en
-`docs/demonis-1.14.8.md`.
+## Notas
 
-## Notas por fase
+**Por qué la web y no el exe.** El renderer ya es web (Pixi con WebGL) y la red pasa por la
+interfaz `Transport`: el juego es el mismo. La web ahorra la instalación y la memoria del
+Chromium que lleva Electron. Su punto débil son las gráficas que el navegador no admite y dibuja
+por software; el sprint 38 lo detecta y avisa.
 
-**F1.** La primera medición (2-nov-2026, sobre el dump 1.43.7) da estas cifras:
-
-- gfx de suelo: 947 exportados, 633 usados por los mapas.
-- gfx de objeto: 6.351 exportados, 4.487 usados.
-- Sprites: 1.205 exportados, 801 referenciados por monstruos, PNJ, clases y morfologías.
-- Mapas: unos 4.200 ficheros sobrantes en `assets-out/maps`.
-- 36 gfx que usan los mapas y no se exportan. Hay que revisarlos.
-
-Faltan las fuentes que no salen del `mapData` ni de esas tablas: el lang, el código y los
-objetos interactivos.
-
-**F2.** La IA de los compañeros vive en el servidor y reutiliza la de invocaciones y
-monstruos (`server/game/src/fight/ia/`). El cliente solo controla a un personaje. Se borra
-el `SessionHost` de 8 conexiones, `packages/game-core/src/heroes/` y
-`server/game/src/feature/heroes/`.
-
-**F3.** El riesgo conocido es que los bordes de los mapas de Dofus no se dibujaron para
-encajar al píxel. Además, hay mapas interiores que comparten coordenadas con los
-exteriores. Upstream ya midió qué exteriores encajan: `continuous-retro.tsv` de la 1.14.8 (5.037
-mapas), que llega con el S08. El prototipo sale con una medida de costuras y una recomendación.
-
-**F5.** Hoy el combate usa una copia del mapa y celdas fijas (`places`); 255 mapas no
-tienen y no admiten combate. La burbuja se genera sobre el terreno. Si una burbuja queda
-entre dos mapas, se recorta al mapa del encuentro hasta que exista algo más.
-
-**F7.** El kit de Ferinia ya relaciona cada pieza con los gfx de Demonis que sustituye
-(campo `ref` de `kit.json`, con desplazamiento `^x,y,z`), y sus borradores traducen mapas
-de Demonis a piezas propias. Pippop puede usar esa relación para hornear las piezas 3D
-como sprites isométricos con el ángulo de Dofus. El editor de mapas está por decidir:
-Godot, el editor de Ferinia o un modo editor dentro del propio cliente (reutiliza el
-render exacto del juego). En cualquier caso, con comprobaciones automáticas de costuras,
-celdas inalcanzables y decorados sueltos, y revisión mapa a mapa.
-
-**F11.** Decidido el 3-nov-2026: primero una versión web. La pila lo permite (el renderer
-ya es web y la red pasa por la interfaz `Transport`). La web pública espera a F7 y F8;
-antes solo una prueba cerrada. Detalle en el sprint 53.
+**Héroes** se queda: en el navegador son varios WebSocket, uno por héroe, con el mismo límite de 8.
 
 ## Qué es de Ankama y qué no
 
@@ -109,15 +49,11 @@ No hay una lista oficial de lo que no se puede tocar. Como norma general:
   Demonis. Una traducción sigue siendo obra derivada. No consta licencia en el
   repositorio, así que sin una reescritura propia el código tampoco es libre.
 
-Hasta que F7 y F8 terminen y el núcleo se reescriba, Pippop sigue siendo un servidor
-privado y no se puede vender. Esto no es asesoramiento legal.
+Pippop es un servidor privado y no se puede vender. Publicarlo en una web abierta expone el
+arte y los textos de Ankama más que el exe: es un riesgo que el usuario valora antes de publicar
+(sprint 40). Esto no es asesoramiento legal.
 
 ## Ideas por valorar
 
-**Steam, solo si la web funciona (3-nov-2026).** No es un sprint. Si las métricas del
-sprint 53 salen bien, se planifica: la build de Electron que ya existe más Steamworks
-(logros, guardado en la nube, overlay) y la ficha de la tienda.
-
 **Torre de los Viajeros (3-nov-2026).** Demonis 1.14.8 trae un modo de salas seguidas con
-récords y recompensas (`feature/tower`). No se porta en el S08. Podría encajar con los
-compañeros con IA y la liga mensual.
+récords y recompensas (`feature/tower`). No se porta en el S08.

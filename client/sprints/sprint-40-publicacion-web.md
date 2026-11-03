@@ -1,0 +1,40 @@
+# Sprint 40: publicación y retirada de Electron
+
+**Estado:** PENDIENTE. Fase W6. **Depende de:** sprints 37, 38 y 39.
+**Ejecutor:** SONNET; HAIKU para la limpieza de documentación.
+
+## Objetivo
+
+Pippop publicado en una web, con el exe retirado del repositorio.
+
+## Preguntas para el usuario al empezar
+
+1. Dominio y hosting de la web y de la pasarela (el servidor ya va a un hosting nuevo).
+2. Si la web es abierta o por invitación al principio (una web abierta expone más el arte de
+   Ankama: ver "Qué es de Ankama y qué no" en la hoja de ruta).
+
+## Lectura
+
+- `../../server/docker-compose.yml` (pasarela y proxy del sprint 35).
+- `../docs/release.md` y `../apps/desktop/electron-builder.yml`.
+
+## Tareas
+
+- **T1. Despliegue**: script que construye la web y los assets (sprint 37), los sube y recarga
+  el proxy. Versión visible en la pantalla de login y aviso de "hay una versión nueva, recarga"
+  cuando cambia el índice.
+- **T2. Registro de cuentas** desde la web si no existe ya un camino (el panel PHP de `Demonis/`
+  lo tiene: enlazarlo o portarlo).
+- **T3. Retirar Electron**: borrar `apps/desktop/src/main`, el preload, el actualizador, el
+  importador de Héroes del Flash, `electron-builder` y sus dependencias. Lo que use el renderer pasa
+  a `apps/web`.
+- **T4. Documentación**: `../AGENTS.md`, `../docs/ARCHITECTURE.md`, `../docs/ipc.md`,
+  `../docs/release.md` y `../../README.md` describen el cliente web. Las reglas de plataforma
+  pasan a ser de navegador.
+- **T5. Copia de seguridad** de la base de datos del hosting con restauración probada.
+
+## Comprobaciones
+
+- `pnpm check`, `pnpm test:ui` y `./gradlew build detekt` en verde.
+- Partida completa en la URL pública desde un equipo sin nada instalado.
+- `grep -ri electron` en `client/` solo devuelve historia (informes y decisiones).

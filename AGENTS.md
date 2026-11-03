@@ -12,10 +12,10 @@ Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
 
 ## Reglas comunes
 
-- Pippop se reabrió el 2-nov-2026 tras la etiqueta `v1.0.0`: deja de reproducir
-  Demonis y pasa a ser un juego propio. El plan está en `docs/hoja-de-ruta.md`; los
-  sprints, en `client/sprints/` (y en `server/sprints/` cuando toquen solo el
-  servidor). Ferinia sigue en paralelo (`ferinia/README.md`).
+- Desde el 3-nov-2026 Pippop se queda como está (Dofus Retro tal cual, `v1.0.0`) y pasa
+  a jugarse solo en el navegador. El plan está en `docs/hoja-de-ruta.md`; los sprints, en
+  `client/sprints/` (y en `server/sprints/` cuando toquen solo el servidor). Ferinia
+  sigue en paralelo (`ferinia/README.md`).
 
 - Prosa dirigida al usuario en español correcto, con tildes. Sin guiones largos
   ni emojis.
