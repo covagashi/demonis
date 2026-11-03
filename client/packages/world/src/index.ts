@@ -23,6 +23,11 @@ export {
 } from "./fight/constants";
 export * from "./layers";
 export {
+  createProtoNeighborSource,
+  type NeighborMap,
+  type NeighborSource,
+} from "./map/neighbors";
+export {
   type ActorPreview,
   type ActorPreviewOptions,
   mountActorPreview,

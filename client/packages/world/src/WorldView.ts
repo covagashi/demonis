@@ -19,7 +19,7 @@ import {
 } from "pixi.js";
 
 import { ActorLayer } from "./actors/ActorLayer";
-import { Camera } from "./camera";
+import { Camera, maskSize } from "./camera";
 import { DAYLIGHT_DAY, type DaylightTint, daylightMatrix } from "./daylight";
 import { Bubbles } from "./fight/Bubbles";
 import { Creatures } from "./fight/Creatures";
@@ -34,6 +34,7 @@ import { HOVER_COLOR_MATRIX } from "./layers";
 import { CellFlashes } from "./map/flash";
 import { MapRenderer, preloadMap } from "./map/MapRenderer";
 import { preloadModernDecor, withModernDecor } from "./map/modern";
+import type { NeighborMap } from "./map/neighbors";
 import { ArchimonsterMarkers } from "./overlays/archimonster";
 import { EdgeOverlay } from "./overlays/edges";
 import { tacticCells } from "./tactic";
@@ -120,6 +121,10 @@ export function createWorldView(
   const camera = new Camera(1, 1);
   const cameraNode = new Container({ label: "camera" });
   cameraNode.eventMode = "none";
+  /** Prueba de continuidad (`options.neighbors`): vecinos del mapa, debajo de la escena. */
+  const neighborNode = new Container({ label: "neighbors" });
+  cameraNode.addChild(neighborNode);
+  let neighbors: MapRenderer[] = [];
 
   let app: Application | null = null;
   let hoverFilter: ColorMatrixFilter | null = null;
@@ -412,6 +417,9 @@ export function createWorldView(
       renderer.root.position.set(f.offsetX, f.offsetY);
       renderer.root.scale.set(f.zoom);
     }
+    const f = camera.clientFrame;
+    neighborNode.position.set(f.offsetX, f.offsetY);
+    neighborNode.scale.set(f.zoom);
   };
 
   /** Sprint 30 (T8): pone el filtro del ciclo día/noche en la escena actual (o lo quita). */
@@ -420,11 +428,13 @@ export function createWorldView(
     const matrix = daylightMatrix(daylight);
     if (matrix === null) {
       renderer.setDaylightFilter(null);
+      for (const n of neighbors) n.setDaylightFilter(null);
       return;
     }
     daylightFilter ??= new ColorMatrixFilter();
     daylightFilter.matrix = matrix as typeof daylightFilter.matrix;
     renderer.setDaylightFilter(daylightFilter);
+    for (const n of neighbors) n.setDaylightFilter(daylightFilter);
   };
 
   /**
@@ -548,6 +558,11 @@ export function createWorldView(
     points = null;
     bubbles?.destroy();
     bubbles = null;
+    for (const n of neighbors) {
+      neighborNode.removeChild(n.root);
+      n.destroy();
+    }
+    neighbors = [];
     if (renderer !== null) {
       cameraNode.removeChild(renderer.root);
       renderer.destroy();
@@ -596,6 +611,7 @@ export function createWorldView(
     building = (async () => {
       const t0 = performance.now();
       let decor: ModernDecor | null = null;
+      let around: readonly NeighborMap[] = [];
       try {
         if (map !== null) {
           // Sprint 29 (T13): mapa moderno de Demonis con biblioteca propia (README §18).
@@ -615,7 +631,11 @@ export function createWorldView(
               preloadModernDecor(decor, tiles, owner),
             ]);
           } else {
-            await preloadMap(map, tiles, owner, sprites);
+            around = (await options.neighbors?.around(map.mapId)) ?? [];
+            await Promise.all([
+              preloadMap(map, tiles, owner, sprites),
+              ...around.map((n) => preloadMap(n.map, tiles, owner, sprites)),
+            ]);
           }
         }
       } catch (error) {
@@ -666,6 +686,26 @@ export function createWorldView(
       pendingMap = null;
       // Sprint 29 (T13): encuadre del rectángulo de la máscara moderna (`DemonisModernRecette`).
       if (decor !== null) camera.setMaskBounds(built.mask);
+      if (around.length > 0) {
+        // Prueba de continuidad: cada vecino a un mapa de distancia, borde con borde (742x432 en
+        // un mapa de 15x17), y nada recortado.
+        const [mw, mh] = maskSize(current.width, current.height);
+        built.unmask();
+        for (const n of around) {
+          const r = new MapRenderer(n.map, tiles, {
+            animate: options.animate,
+            showGrid: false,
+            ...(hooks.warn !== undefined ? { warn: hooks.warn } : {}),
+            ...(sprites !== undefined ? { sprites } : {}),
+          });
+          r.unmask();
+          r.root.position.set(n.dx * mw, n.dy * mh);
+          neighborNode.addChild(r.root);
+          neighbors.push(r);
+        }
+        applyDaylight();
+        camera.setNeighborhood();
+      }
       cameraNode.addChild(built.root);
       applyCamera();
       if (options.animate) built.tick(performance.now() - mountTime);
@@ -730,6 +770,7 @@ export function createWorldView(
   const tick = (): void => {
     const t = performance.now() - mountTime;
     renderer?.tick(t);
+    for (const n of neighbors) n.tick(t);
     // Con `animate: false` también: las vistas dibujan su frame 0 al terminar de cargar.
     actorLayer?.tick(t);
     // Después de los actores: el logo sigue la posición de este fotograma.

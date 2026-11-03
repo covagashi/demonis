@@ -19,6 +19,8 @@ export const DEFAULT_MAP_HEIGHT = 17;
 
 export const ZOOM_MIN = 1;
 export const ZOOM_MAX = 3;
+/** Prueba de continuidad (`map/neighbors.ts`): con vecinos se puede alejar hasta aquí. */
+export const NEIGHBORHOOD_ZOOM_MIN = 0.35;
 /** Factor por muesca de rueda. */
 export const WHEEL_STEP = 1.1;
 
@@ -131,6 +133,7 @@ export class Camera {
   );
   /** Esquina superior izquierda de la máscara en el espacio del mapa (`(0, 0)` salvo T13). */
   private maskOrigin: [number, number] = [0, 0];
+  private minZoom = ZOOM_MIN;
 
   constructor(viewW: number, viewH: number) {
     this.viewW = viewW;
@@ -143,7 +146,20 @@ export class Camera {
     this.frame = clientFrame(width, height);
     this.mask = maskSize(width, height);
     this.maskOrigin = [0, 0];
+    this.minZoom = ZOOM_MIN;
     this.reset();
+  }
+
+  /**
+   * Prueba de continuidad (`map/neighbors.ts`): el paneo llega a un mapa más por cada lado y el
+   * zoom baja hasta `NEIGHBORHOOD_ZOOM_MIN`. Se llama tras `setMap`, que lo deshace.
+   */
+  setNeighborhood(): void {
+    const [w, h] = this.mask;
+    this.maskOrigin = [this.maskOrigin[0] - w, this.maskOrigin[1] - h];
+    this.mask = [3 * w, 3 * h];
+    this.minZoom = NEIGHBORHOOD_ZOOM_MIN;
+    this.clampPan();
   }
 
   /**
@@ -154,6 +170,7 @@ export class Camera {
     this.frame = boundsFrame(b);
     this.mask = [b.right - b.left, b.bottom - b.top];
     this.maskOrigin = [b.left, b.top];
+    this.minZoom = ZOOM_MIN;
     this.reset();
   }
 
@@ -231,9 +248,9 @@ export class Camera {
     };
   }
 
-  /** Zoom `z` (recortado a `[1, 3]`) dejando quieto el punto del lienzo `(cx, cy)`. */
+  /** Zoom `z` (recortado al mínimo vigente y 3) dejando quieto el punto del lienzo `(cx, cy)`. */
   zoomAt(cx: number, cy: number, z: number): void {
-    const next = clamp(z, ZOOM_MIN, ZOOM_MAX);
+    const next = clamp(z, this.minZoom, ZOOM_MAX);
     const ratio = next / this.zoom;
     // pan' = c - stageOrigin - (c - stageOrigin - pan) * zoom' / zoom
     this.panX = cx - this.fit.originX - (cx - this.stageX) * ratio;

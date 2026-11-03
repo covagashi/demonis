@@ -13,6 +13,7 @@ import type {
 import type { Container } from "pixi.js";
 
 import type { DaylightTint } from "./daylight/table";
+import type { NeighborSource } from "./map/neighbors";
 
 export type {
   ActorLabel,
@@ -133,6 +134,12 @@ export interface WorldViewOptions {
    * devuelve `null`, se usan las baldosas sin color.
    */
   subareaOf?: (mapId: number) => number | null;
+  /**
+   * Prueba de continuidad visual en Incarnam (`createProtoNeighborSource`): dibuja los 8 mapas
+   * vecinos alrededor del actual, sin máscara, y deja alejar la cámara. Solo decorado: los vecinos
+   * no tienen actores ni reciben clics.
+   */
+  neighbors?: NeighborSource;
 }
 
 /** Opciones de actores que se pueden cambiar en caliente (`setActorOptions`). */

@@ -498,6 +498,12 @@ export class MapRenderer {
     this.masked.filters = filter === null ? null : [filter];
   }
 
+  /** Prueba de continuidad (`map/neighbors.ts`): sin recorte, para que se vean los vecinos. */
+  unmask(): void {
+    this.masked.mask = null;
+    this.maskShape.visible = false;
+  }
+
   /**
    * `GDF` sobre la escena construida: cambia la textura (y el ancla) del objeto de capa 2 de la
    * celda y su interactividad; nada más. `interactive` ausente = el bit de la celda.
