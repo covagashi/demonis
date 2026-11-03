@@ -51,6 +51,10 @@ las siguientes.
 
 F2 y F6 no dependen del mundo continuo y se pueden intercalar. F10 puede ir antes que F7 y F8.
 
+El sprint S08 del servidor (`server/sprints/`) trae lo útil de Demonis 1.14.8 y va antes
+del 38: incluye una primera versión de vecinos y bordes hecha por upstream. Análisis en
+`docs/demonis-1.14.8.md`.
+
 ## Notas por fase
 
 **F1.** La primera medición (2-nov-2026, sobre el dump 1.43.7) da estas cifras:
@@ -71,7 +75,8 @@ el `SessionHost` de 8 conexiones, `packages/game-core/src/heroes/` y
 
 **F3.** El riesgo conocido es que los bordes de los mapas de Dofus no se dibujaron para
 encajar al píxel. Además, hay mapas interiores que comparten coordenadas con los
-exteriores. El prototipo sale con una medida de costuras y una recomendación.
+exteriores. Upstream ya midió qué exteriores encajan: `continuous-retro.tsv` de la 1.14.8 (5.037
+mapas), que llega con el S08. El prototipo sale con una medida de costuras y una recomendación.
 
 **F5.** Hoy el combate usa una copia del mapa y celdas fijas (`places`); 255 mapas no
 tienen y no admiten combate. La burbuja se genera sobre el terreno. Si una burbuja queda
@@ -112,3 +117,7 @@ privado y no se puede vender. Esto no es asesoramiento legal.
 **Steam, solo si la web funciona (3-nov-2026).** No es un sprint. Si las métricas del
 sprint 53 salen bien, se planifica: la build de Electron que ya existe más Steamworks
 (logros, guardado en la nube, overlay) y la ficha de la tienda.
+
+**Torre de los Viajeros (3-nov-2026).** Demonis 1.14.8 trae un modo de salas seguidas con
+récords y recompensas (`feature/tower`). No se porta en el S08. Podría encajar con los
+compañeros con IA y la liga mensual.

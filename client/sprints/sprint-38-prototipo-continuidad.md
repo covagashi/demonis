@@ -13,6 +13,8 @@ Saber si unir los mapas actuales de Dofus da un mundo continuo aceptable, con da
   `../packages/world/src/map/MapRenderer.ts`, `../packages/world/src/camera.ts`.
 - `../packages/assets-runtime/src/tiles.ts` (`TileLibrary`, memoria por dueños).
 - `mappos` de la tabla `maps` (x, y, subárea) y `scripted_cells` para las salidas.
+- `../../docs/demonis-1.14.8.md`: tras el S08, `RetroMapNeighborhood` elige vecinos por salidas reales y
+  `continuous-retro.tsv` lista los 5.037 exteriores aptos. Partir de ahí en T1.
 
 ## Tareas
 

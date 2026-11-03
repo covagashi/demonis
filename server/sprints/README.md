@@ -4,3 +4,7 @@ Los sprints S00 a S07 se borraron el 1-nov-2026 y siguen en el historial de git,
 commit `88e2ac72` y anteriores. Desde el 2-nov-2026 el servidor se puede modificar: los
 sprints que tocan cliente y servidor viven en `../../client/sprints/`, y aquí solo los que
 toquen únicamente el servidor. El plan está en `../../docs/hoja-de-ruta.md`.
+
+| Sprint | Qué | Estado |
+|---|---|---|
+| [S08](S08-upstream-1-14-8.md) Lo útil de Demonis 1.14.8: arreglos, rutas largas, vecinos y bordes, datos de Frigost | PENDIENTE |
