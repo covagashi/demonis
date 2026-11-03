@@ -25,7 +25,8 @@ documentos de `docs/` que citan `sprints/...` se refieren a esas versiones.
 | [50](sprint-50-mejoras-visuales.md) Mejoras visuales en 2.5D | F9 | PENDIENTE |
 | [51](sprint-51-pvp-fantasma.md) Kolizeum con fantasmas | F10 | PENDIENTE |
 | [52](sprint-52-liga-mensual.md) Liga mensual | F10 | PENDIENTE |
+| [53](sprint-53-web-y-steam.md) Web primero, Steam después | F11 | PENDIENTE |
 
 Orden recomendado: 35, 36, 37, 38 y, según lo que decida el 38, 39 a 43. Los sprints 44 y 45
-no dependen de la continuidad y se pueden intercalar. El 50 va tras el 41, y el 51 y el 52 tras el 37 y el 43. Cada sprint se puede abrir en una sesión
+no dependen de la continuidad y se pueden intercalar. El 50 va tras el 41, y el 51 y el 52 tras el 37 y el 43. El 53 va al final, tras el 48 y el 49. Cada sprint se puede abrir en una sesión
 limpia: trae su lista de lectura y sus comprobaciones.
