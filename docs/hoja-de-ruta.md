@@ -104,4 +104,20 @@ privado y no se puede vender. Esto no es asesoramiento legal.
 
 ## Ideas por valorar
 
-Ninguna por ahora.
+**Web primero y Steam si engancha (3-nov-2026).** Publicar primero una versión que se
+juegue en el navegador y, si retiene jugadores, empaquetar la misma base para Steam. La
+pila lo permite: el renderer ya es web (React y PixiJS) y la red pasa por la interfaz
+`Transport`. Haría falta:
+
+- Un `WebSocketTransport` en el cliente y una pasarela WebSocket con TLS delante del login
+  y del game, que hoy son TCP puro con MINA. La pasarela debe pasar la IP real del jugador:
+  si no, el `PacketFilter` ve a todos con la IP de la pasarela y los banea a la vez.
+- Una variante del `window.dc` del preload para el navegador (versión, rutas, sin
+  actualizador) y una build de Vite sin Electron.
+- Servir los 2,5 GB de `assets-out` por HTTP con caché y carga bajo demanda. Tras F1 la
+  cifra baja bastante.
+- Para Steam, la build de Electron que ya existe más Steamworks (logros, nube, overlay).
+
+Bloqueo: mientras queden assets, textos o mapas de Ankama (F7 y F8), una versión web
+pública es un servidor privado expuesto y no sirve para medir el gancho de un juego propio.
+La web pública va después de F7 y F8; antes solo como prueba cerrada.
