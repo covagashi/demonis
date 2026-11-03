@@ -116,7 +116,7 @@ describe("CommandQueue", () => {
   it("CommandQueue: claim relist goes after the claim with a list pending", () => {
     // Sprint 27, revisión final: lista pedida y reclamación en menos de 550 ms. La relista de
     // `achievementClaim` debe salir después de `recuperer`, que responde con la página 0 de
-    // Síntesis (`AchievementRuntime.java:195`); si sustituyera a la pendiente en su sitio, la
+    // Síntesis (`AchievementRuntime.java:213`); si sustituyera a la pendiente en su sitio, la
     // última respuesta sería esa página 0 y no la vista pedida.
     const t = setup(1000);
     t.queue.enqueue(".succes 1 3 0", { key: "ach.list" });

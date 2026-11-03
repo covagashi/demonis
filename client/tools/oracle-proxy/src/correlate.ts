@@ -1,8 +1,8 @@
 /**
  * Asignacion de sessionId por ticket (sprint 01 T1.3).
  * - AYK<ip>:<puerto>;<ticket> en el login guarda ticket -> s (ServerSelected.java:77).
- * - AT<ticket> en el game hereda la s del ticket (GameClient.java:2132-2168).
- * - HS<ticket> en el game guarda el ticket de cambio -> s (GameClient.java:567-586).
+ * - AT<ticket> en el game hereda la s del ticket (GameClient.java:2145-2181).
+ * - HS<ticket> en el game guarda el ticket de cambio -> s (GameClient.java:580-599).
  * - #S + ticket en un login nuevo hereda la s del ticket de cambio
  *   (login/packet/PacketHandler.java:24-34).
  */

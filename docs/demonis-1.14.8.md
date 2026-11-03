@@ -3,7 +3,10 @@
 Comparación hecha el 3-nov-2026. El zip `Demonis-Client-Serveur-Studio-1.14.8-2026-10-23.zip`
 (30 GB, 489.677 ficheros) está en `~/Descargas/demonis-1.14.8/` de la Ally. El código, el SQL
 y la documentación están extraídos en `~/Descargas/demonis-1.14.8/extract/Demonis/`, sin el
-Studio, el cliente Flash ni los instaladores. `Demonis/` del repo sigue siendo la 1.8.102.
+Studio, el cliente Flash ni los instaladores. Desde el 3-nov-2026 `Demonis/` del repo es la
+1.14.8 completa, con permiso del usuario; la 1.8.102 está en `~/Descargas/Demonis-1.8.102-backup/`.
+Las citas `fichero.java:línea` del cliente se recolocaron con el diff entre ambas versiones;
+las del servidor Kotlin siguen apuntando a la 1.8.102, como dicen sus comentarios.
 
 El registro de cambios completo está en `extract/Demonis/CHANGEMENTS-2026-10-23.md`. Casi
 todo es del cliente Flash y de Demonis Studio, que Pippop no usa.
@@ -51,6 +54,13 @@ planean los sprints 38 a 40:
 
 **Contenido de Frigost.** Mapas, PNJ, misiones, celdas con acción y grupos fijos
 corregidos. El contenido se sustituye en F8, pero hasta entonces arregla errores reales.
+Los dumps de `Demonis/00-kit/db-1.43.7` ya son los de la 1.14.8: una base nueva del Docker
+los importa sin cambios en el esquema de las tablas existentes (solo se añaden las
+`demonis_tower_*`), y el game Kotlin arranca con ellos.
+
+**`GDD`.** La 1.14.8 deja de enviar las capacidades del mapa tras cargarlo porque el Flash
+las contestaba con `GD` y entraba en un bucle de recarga. El servidor Kotlin lo sigue
+enviando y nuestro cliente lo usa, así que no se toca.
 
 ## Qué no se trae
 

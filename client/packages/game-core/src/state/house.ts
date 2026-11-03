@@ -10,7 +10,7 @@
  *   que el cliente envió antes con `GA500<celda>;<skill>` (`area/map/GameCase.java:1120-1208`).
  *   Un código erróneo llega como `KKE` seguido de `KV` (`area/map/entity/House.java:66-67`).
  * - `KK0|<n>` también reparte puntos de característica si el servidor abrió el teclado para eso
- *   (`game/GameClient.java:8499-8514`), así que `submitCode` solo vale con el teclado abierto por
+ *   (`game/GameClient.java:8519-8534`), así que `submitCode` solo vale con el teclado abierto por
  *   un `KCK`.
  */
 

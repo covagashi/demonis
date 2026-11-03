@@ -3,7 +3,7 @@ import { wireInt } from "./numbers";
 /**
  * Emisores del mercadillo (sprint 25 T2). Fuentes relativas a `02-game/src/`. En todos los
  * emisores `lot` es el tamaño del lote en unidades (1, 10 o 100); el Java usa el código 1, 2 o 3
- * (`GameClient.java:3572-3583`, `:4685-4700`) y la conversión se hace aquí. Lanzan `RangeError` si
+ * (`GameClient.java:3589-3600`, `:4685-4700`) y la conversión se hace aquí. Lanzan `RangeError` si
  * un argumento sale del rango que acepta el servidor (que en esos casos calla).
  */
 
@@ -16,22 +16,22 @@ export type HdvSource = 0 | 1 | 2;
 export interface HdvOut {
   /**
    * `ER11` (compra) o `ER10` (venta): abre el mercadillo. Con el otro modo abierto el servidor
-   * cierra ese intercambio (`EV`) y abre este (`game/GameClient.java:5627-5630, 5694-5699`).
+   * cierra ese intercambio (`EV`) y abre este (`game/GameClient.java:5644-5647, 5694-5699`).
    */
   open(mode: "buy" | "sell"): string;
-  /** `EHT<tipo>`: modelos de una categoría (`game/GameClient.java:3658-3695`). */
+  /** `EHT<tipo>`: modelos de una categoría (`game/GameClient.java:3675-3712`). */
   types(type: number): string;
-  /** `EHl<id>`: líneas de un modelo (`game/GameClient.java:3626-3650`). */
+  /** `EHl<id>`: líneas de un modelo (`game/GameClient.java:3643-3667`). */
   lines(templateId: number): string;
-  /** `EHP<id>`: precio medio (`game/GameClient.java:3651-3657`). */
+  /** `EHP<id>`: precio medio (`game/GameClient.java:3668-3674`). */
   price(templateId: number): string;
-  /** `EHB<idLínea>|<código de lote>|<precio>`: comprar (`game/GameClient.java:3572-3620`). */
+  /** `EHB<idLínea>|<código de lote>|<precio>`: comprar (`game/GameClient.java:3589-3637`). */
   buy(lineId: number, lot: number, price: number): string;
-  /** `EHS<tipo>|<id>`: buscar un modelo en su categoría (`game/GameClient.java:3696-3740`). */
+  /** `EHS<tipo>|<id>`: buscar un modelo en su categoría (`game/GameClient.java:3713-3757`). */
   search(type: number, templateId: number): string;
-  /** `EMO+<guid>|<código de lote>|<precio del lote>`: poner a la venta (`game/GameClient.java:4740-4763`). */
+  /** `EMO+<guid>|<código de lote>|<precio del lote>`: poner a la venta (`game/GameClient.java:4757-4780`). */
   sell(guid: number, lot: number, price: number): string;
-  /** `EMO-<idOferta>|<cantidad>`: retirar (`game/GameClient.java:4709-4739`). */
+  /** `EMO-<idOferta>|<cantidad>`: retirar (`game/GameClient.java:4726-4756`). */
   withdraw(offerId: number, quantity: number): string;
   /** `YHV|<req>|<pág>` (`feature/hdv/HdvHistoryProtocol.java:15-33`). */
   history(reqId: number, page: number): string;

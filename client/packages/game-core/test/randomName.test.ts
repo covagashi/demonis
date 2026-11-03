@@ -14,7 +14,7 @@ describe("randomName", () => {
         characterId: null,
       }),
     };
-    // Línea real del Docker (GameClient.java:1862-1868).
+    // Línea real del Docker (GameClient.java:1875-1881).
     const next = reduce(
       state,
       parseServer("APKLasricda", DEFAULT_PARSE_CONTEXT),

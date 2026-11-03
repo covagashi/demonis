@@ -1,6 +1,6 @@
 /**
  * Hora del servidor (sprint 30, T8; `docs/daynight.md`). Demonis manda `BT<ms>` solo como respuesta
- * a `BD` (`02-game/src/game/GameClient.java:2241-2247`); el Flash lo guarda en
+ * a `BD` (`02-game/src/game/GameClient.java:2255-2261`); el Flash lo guarda en
  * `Basics.onReferenceTime` (`dofus/aks/Basics.as:465-469`). Aquí se guarda el desfase respecto al
  * `Clock` de la sesión, para saber la hora del servidor en cualquier momento. El `BD` lo pide la
  * intención `requestServerTime` (la manda el mundo de la app, no la sesión sola: el bot y las

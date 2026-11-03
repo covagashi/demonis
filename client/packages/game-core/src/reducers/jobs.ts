@@ -2,7 +2,7 @@
  * Reducers de oficios (sprint 21 T5): `JS`, `JX`, `JO`, `JN`. Fuentes en `02-game/src`:
  * `common/SocketManager.java:1774-1778,1864-1895`, `job/JobStat.java:115-170`.
  *
- * `clientIndex` es la posición en el primer `JS` (`client/Player.java:4960-4962`: índice en el
+ * `clientIndex` es la posición en el primer `JS` (`client/Player.java:4965-4967`: índice en el
  * mapa de oficios del servidor). Un `JS` posterior de un oficio ya conocido actualiza sus
  * habilidades sin reordenar; uno de un oficio nuevo se añade al final. `JX`, `JO` y `JN` de un
  * oficio que `JS` no ha presentado se ignoran: el servidor siempre manda `JS` primero.

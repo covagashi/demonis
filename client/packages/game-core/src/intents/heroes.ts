@@ -1,6 +1,6 @@
 /**
  * Intención `heroesEnable` (sprint 19): `YHQE1`, una vez por conexión y solo después de `ASK`.
- * El servidor ignora los `Y…` mientras no hay personaje (`game/GameClient.java:382-384`, en
+ * El servidor ignora los `Y…` mientras no hay personaje (`game/GameClient.java:385-387`, en
  * `02-game/src`) y marca la conexión como cliente Héroes con `YHQE1` (`:406`); sin esa marca
  * ignora `YHT|` y `YHQ|` (`:407-408`) y replica los diálogos de PNJ del maestro a sus esclavos
  * (`:2841`). Invariante I7 de `docs/heroes.md`.
@@ -58,7 +58,7 @@ export function heroesEnableIntent(
  * Las intenciones de equipo salen por la sesión del héroe al que afectan (I8). Exigen
  * personaje y fase de entrada o mundo; la regla de pelea (salvo `world-follow`) la aplica el
  * `TeamClient`. El servidor ignora la línea sin responder si la conexión no mandó `YHQE1`
- * (`game/GameClient.java:407`) o si pasa de 2048 caracteres
+ * (`game/GameClient.java:412`) o si pasa de 2048 caracteres
  * (`feature/heroes/HeroTeamProtocol.java:20`); un emisor que lanza `RangeError` vuelve como
  * `invalid`.
  */
@@ -125,7 +125,7 @@ export function heroTeamActionIntent(
   );
 }
 
-/** `YHQ|<idPersonajeOrigen>|<ticket>` desde una secundaria (`GameClient.java:407-408`). */
+/** `YHQ|<idPersonajeOrigen>|<ticket>` desde una secundaria (`GameClient.java:412-413`). */
 export function heroQuestReplayIntent(
   state: SessionState,
   intent: HeroQuestReplayIntent,
@@ -139,7 +139,7 @@ export function heroQuestReplayIntent(
 /**
  * Respaldo por comandos (sprint 20, T10): `BM*|<comando>|` con lista blanca. El servidor solo
  * analiza el comando si el canal `*` está activo y respeta el antiflood de 500 ms
- * (`game/GameClient.java:2276-2290`); aquí se evita provocar ambos rechazos silenciosos.
+ * (`game/GameClient.java:2290-2304`); aquí se evita provocar ambos rechazos silenciosos.
  */
 export function teamCommandIntent(
   state: SessionState,

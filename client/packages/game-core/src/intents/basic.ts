@@ -1,6 +1,6 @@
 /**
  * Intención `adminCommand` (sprint 04): comandos `BA<comando>` de una cuenta MJ en el mundo
- * (02-game/src/game/GameClient.java:2180-2181,2210-2223).
+ * (02-game/src/game/GameClient.java:2193-2194,2224-2237).
  */
 
 import { out } from "@dc/protocol";
@@ -41,7 +41,7 @@ export function adminCommandIntent(
 }
 
 /**
- * Intención `requestMap` (sprint 12, T7): reenvía `GD` (`02-game/src/game/GameClient.java:6326-6328`)
+ * Intención `requestMap` (sprint 12, T7): reenvía `GD` (`02-game/src/game/GameClient.java:6343-6345`)
  * cuando el `GDM` completo no se pudo decodificar. Quita el `error` de la cabecera para que la
  * pantalla vuelva a "cargando" hasta que llegue la respuesta.
  */
@@ -67,7 +67,7 @@ export function requestMapIntent(
 }
 
 /**
- * Intención `requestServerTime` (sprint 30, T8): manda `BD` (`02-game/src/game/GameClient.java:2241-2247`,
+ * Intención `requestServerTime` (sprint 30, T8): manda `BD` (`02-game/src/game/GameClient.java:2255-2261`,
  * contesta `BD` y `BT`) si todavía no hay `BT` y no hay otra petición de menos de 60 s
  * (`state/serverTime.ts`).
  */

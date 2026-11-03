@@ -1,7 +1,7 @@
 /**
  * Intenciones de ficha y grimorio (sprint 21 T4). Fuentes en `02-game/src`: boost de
- * características `game/GameClient.java:1977-1990` y `client/Player.java:boostStats2`; hechizos
- * `game/GameClient.java:10013-10045` y `client/Player.java:2004-2050`.
+ * características `game/GameClient.java:1990-2003` y `client/Player.java:boostStats2`; hechizos
+ * `game/GameClient.java:10035-10067` y `client/Player.java:2004-2050`.
  */
 
 import { out } from "@dc/protocol";

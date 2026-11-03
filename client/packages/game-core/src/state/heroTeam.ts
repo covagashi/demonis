@@ -10,7 +10,7 @@
  * `feature/heroes/HeroQuestSync.java`.
  */
 
-/** Acciones de `YHT|<uuid>|<acción>|<seq>|...` (`HeroTeamActions.java:69-80`). */
+/** Acciones de `YHT|<uuid>|<acción>|<seq>|...` (`HeroTeamActions.java:70-81`). */
 export type HeroTeamAction =
   | "grant"
   | "group"
@@ -23,7 +23,7 @@ export type HeroTeamAction =
   | "quickset"
   | "consume";
 
-/** Acciones que admite un `grant` del maestro (`HeroTeamActions.java:85`). */
+/** Acciones que admite un `grant` del maestro (`HeroTeamActions.java:86`). */
 export type PlanAction =
   | "group"
   | "follow"
@@ -131,7 +131,7 @@ export interface HeroTeamSnapshot {
   readonly pm: number | null;
 }
 
-/** Conjunto rápido de `sets` (`HeroTeamActions.java:141`). */
+/** Conjunto rápido de `sets` (`HeroTeamActions.java:142`). */
 export interface HeroTeamSet {
   readonly number: number;
   readonly name: string;
@@ -171,7 +171,7 @@ export interface HeroTeamReply {
   readonly status: ActionStatus | null;
   readonly message: string | null;
   readonly error: string | null;
-  /** Solo en el `confirmed` de `grant` (`HeroTeamActions.java:90`). */
+  /** Solo en el `confirmed` de `grant` (`HeroTeamActions.java:91`). */
   readonly grant: string | null;
   readonly snapshot: HeroTeamSnapshot | null;
   readonly sets: readonly HeroTeamSet[] | null;
@@ -212,7 +212,7 @@ export const HERO_TEAM_LIMITS = Object.freeze({
   uuidLength: 36,
   /** Validez de un `grant` en el servidor (`HeroTeamActions.java:25`). */
   grantMs: 30_000,
-  /** Destinatarios por `grant` (`HeroTeamActions.java:87`). */
+  /** Destinatarios por `grant` (`HeroTeamActions.java:88`). */
   grantTargets: 8,
   /** Validez de un plan preparado en el cliente (`team-actions.cjs`). */
   planMs: 60_000,

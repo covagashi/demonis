@@ -7,7 +7,7 @@
  * `QuestCompanionSelection.java:33-44`). Tabla de `02-game/frigost-quests/catalog.json` (`companions`).
  *
  * En combate el compañero es un luchador controlado por su dueño con el protocolo de cambio de
- * control (`SC`, `AB`, `AI`, `SL`, `Aa`, `XC`; `fight/Fight.java:2025-2055`) que ya implementa
+ * control (`SC`, `AB`, `AI`, `SL`, `Aa`, `XC`; `fight/Fight.java:2030-2060`) que ya implementa
  * `fight/control.ts` (sprint 17): aquí no hay nada propio del combate.
  */
 

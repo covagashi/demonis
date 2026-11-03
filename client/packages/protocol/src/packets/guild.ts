@@ -279,13 +279,13 @@ function parseCreateOpen(line: string): GuildCreateOpenPacket {
   return { kind: "guild.createOpen" };
 }
 
-// common/SocketManager.java:2164; game/GameClient.java:7820,8323
+// common/SocketManager.java:2164; game/GameClient.java:7840,8343
 function parseCreateClose(line: string): GuildCreateClosePacket {
   bare(line, "gV");
   return { kind: "guild.createClose" };
 }
 
-// common/SocketManager.java:2158; game/GameClient.java:7737,7751,7793,7799,7819
+// common/SocketManager.java:2158; game/GameClient.java:7757,7771,7813,7819,7839
 function parseCreateResult(line: string): GuildCreateResultPacket {
   const code = rest(line, "gC");
   switch (code) {
@@ -377,7 +377,7 @@ function parseMembers(line: string): GuildMembersPacket {
   };
 }
 
-// guild/Guild.java:285-288; common/SocketManager.java:2181; game/GameClient.java:8029
+// guild/Guild.java:285-288; common/SocketManager.java:2181; game/GameClient.java:8049
 function parseBoosts(line: string): GuildBoostsPacket {
   const f = rest(line, "gIB").split("|");
   if (f.length < 7) {
@@ -405,7 +405,7 @@ function parseBoosts(line: string): GuildBoostsPacket {
   };
 }
 
-// game/world/World.java:1955-1985; common/SocketManager.java:2350
+// game/world/World.java:1960-1990; common/SocketManager.java:2350
 function parseFarms(line: string): GuildFarmsPacket {
   const f = rest(line, "gIF").split("|");
   return {
@@ -444,7 +444,7 @@ function parseHouses(line: string): GuildHousesPacket {
   };
 }
 
-// entity/Collector.java:131-262; common/SocketManager.java:2355; game/GameClient.java:8044-8050
+// entity/Collector.java:131-262; common/SocketManager.java:2355; game/GameClient.java:8064-8070
 function parseCollectors(line: string): GuildCollectorsPacket {
   const parts = rest(line, "gITM+").split("|");
   const head = splitExact(parts[0] ?? "", ";", 3, "gITM.head");
@@ -498,7 +498,7 @@ function parseCollectorAttack(line: string): GuildCollectorAttackPacket {
   };
 }
 
-// entity/Collector.java:272-310; game/fight/Fight.java:1328; game/GameClient.java:8311; common/SocketManager.java:2367
+// entity/Collector.java:272-310; game/fight/Fight.java:1329; game/GameClient.java:8331; common/SocketManager.java:2367
 function parseCollectorDefense(line: string): GuildCollectorDefensePacket {
   const sign = line.charAt(4);
   const parts = line.slice(5).split("|");
@@ -533,7 +533,7 @@ function parseCollectorDefense(line: string): GuildCollectorDefensePacket {
   };
 }
 
-// common/SocketManager.java:2398; game/GameClient.java:7872,7986
+// common/SocketManager.java:2398; game/GameClient.java:7892,8006
 function parseCollectorEvent(line: string): GuildCollectorEventPacket {
   const body = rest(line, "gT");
   if (body.length < 1) fail("gT: falta el tipo");
@@ -544,7 +544,7 @@ function parseCollectorEvent(line: string): GuildCollectorEventPacket {
   };
 }
 
-// common/SocketManager.java:2205; game/GameClient.java:8060-8128
+// common/SocketManager.java:2205; game/GameClient.java:8080-8148
 function parseInviteResult(line: string): GuildInviteResultPacket {
   const body = rest(line, "gJ");
   switch (body.charAt(0)) {
@@ -579,7 +579,7 @@ function parseInviteResult(line: string): GuildInviteResultPacket {
   }
 }
 
-// game/GameClient.java:8095
+// game/GameClient.java:8115
 function parseInvited(line: string): GuildInvitedPacket {
   const f = splitExact(rest(line, "gJr"), "|", 3, "gJr");
   return {
@@ -590,13 +590,13 @@ function parseInvited(line: string): GuildInvitedPacket {
   };
 }
 
-// game/GameClient.java:8124
+// game/GameClient.java:8144
 function parseJoined(line: string): GuildJoinedPacket {
   bare(line, "gJKj");
   return { kind: "guild.joined" };
 }
 
-// common/SocketManager.java:2216; game/GameClient.java:8130-8201 (Ea :8159, Ed :8165, K :8178,8181,8199)
+// common/SocketManager.java:2216; game/GameClient.java:8150-8221 (Ea :8159, Ed :8165, K :8178,8181,8199)
 function parseKick(line: string): GuildKickPacket {
   const body = rest(line, "gK");
   if (body === "Ea") return { kind: "guild.kick", result: "notMember" };
@@ -623,13 +623,13 @@ export const GUILD_ENTRIES: readonly FamilyEntry<GuildPacket>[] = [
   {
     prefix: "gV",
     kind: "guild.createClose",
-    source: "common/SocketManager.java:2164; game/GameClient.java:7820,8323",
+    source: "common/SocketManager.java:2164; game/GameClient.java:7840,8343",
     parse: parseCreateClose,
   },
   {
     prefix: "gC",
     kind: "guild.createResult",
-    source: "common/SocketManager.java:2158; game/GameClient.java:7737-7819",
+    source: "common/SocketManager.java:2158; game/GameClient.java:7757-7839",
     parse: parseCreateResult,
   },
   {
@@ -660,13 +660,13 @@ export const GUILD_ENTRIES: readonly FamilyEntry<GuildPacket>[] = [
     prefix: "gIB",
     kind: "guild.boosts",
     source:
-      "guild/Guild.java:285-288; common/SocketManager.java:2181; game/GameClient.java:8029",
+      "guild/Guild.java:285-288; common/SocketManager.java:2181; game/GameClient.java:8049",
     parse: parseBoosts,
   },
   {
     prefix: "gIF",
     kind: "guild.farms",
-    source: "game/world/World.java:1955-1985; common/SocketManager.java:2350",
+    source: "game/world/World.java:1960-1990; common/SocketManager.java:2350",
     parse: parseFarms,
   },
   {
@@ -680,7 +680,7 @@ export const GUILD_ENTRIES: readonly FamilyEntry<GuildPacket>[] = [
     prefix: "gITM+",
     kind: "guild.collectors",
     source:
-      "entity/Collector.java:131-262; common/SocketManager.java:2355; game/GameClient.java:8044-8050",
+      "entity/Collector.java:131-262; common/SocketManager.java:2355; game/GameClient.java:8064-8070",
     parse: parseCollectors,
   },
   {
@@ -693,49 +693,49 @@ export const GUILD_ENTRIES: readonly FamilyEntry<GuildPacket>[] = [
     prefix: "gITP",
     kind: "guild.collectorDefense",
     source:
-      "entity/Collector.java:272-310; game/fight/Fight.java:1328; game/GameClient.java:8311; common/SocketManager.java:2367",
+      "entity/Collector.java:272-310; game/fight/Fight.java:1329; game/GameClient.java:8331; common/SocketManager.java:2367",
     parse: parseCollectorDefense,
   },
   {
     prefix: "gT",
     kind: "guild.collectorEvent",
-    source: "common/SocketManager.java:2398; game/GameClient.java:7872,7986",
+    source: "common/SocketManager.java:2398; game/GameClient.java:7892,8006",
     parse: parseCollectorEvent,
   },
   {
     prefix: "gJR",
     kind: "guild.inviteResult",
-    source: "common/SocketManager.java:2205; game/GameClient.java:8093",
+    source: "common/SocketManager.java:2205; game/GameClient.java:8113",
     parse: parseInviteResult,
   },
   {
     prefix: "gJE",
     kind: "guild.inviteResult",
-    source: "common/SocketManager.java:2205; game/GameClient.java:8065-8104",
+    source: "common/SocketManager.java:2205; game/GameClient.java:8085-8124",
     parse: parseInviteResult,
   },
   {
     prefix: "gJKa",
     kind: "guild.inviteResult",
-    source: "common/SocketManager.java:2205; game/GameClient.java:8122",
+    source: "common/SocketManager.java:2205; game/GameClient.java:8142",
     parse: parseInviteResult,
   },
   {
     prefix: "gJr",
     kind: "guild.invited",
-    source: "game/GameClient.java:8095",
+    source: "game/GameClient.java:8115",
     parse: parseInvited,
   },
   {
     prefix: "gJKj",
     kind: "guild.joined",
-    source: "game/GameClient.java:8124",
+    source: "game/GameClient.java:8144",
     parse: parseJoined,
   },
   {
     prefix: "gK",
     kind: "guild.kick",
-    source: "common/SocketManager.java:2216; game/GameClient.java:8130-8201",
+    source: "common/SocketManager.java:2216; game/GameClient.java:8150-8221",
     parse: parseKick,
   },
 ];

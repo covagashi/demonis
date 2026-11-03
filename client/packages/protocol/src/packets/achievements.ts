@@ -4,7 +4,7 @@ import { decodeJavaUrl } from "../util/javaUrl";
 
 /**
  * Familia `demonis` de logros (sprint 27 T3): paquetes `ZHA|N`, `ZHA|L2`, `ZHA|D`, `ZHA|R` y
- * `ZHA|P`. Fuente: `feature/achievements/AchievementRuntime.java:159-224` (relativa a
+ * `ZHA|P`. Fuente: `feature/achievements/AchievementRuntime.java:177-242` (relativa a
  * `02-game/src/`). Todos los textos van con `enc(s) = URLEncoder.encode(s, UTF-8)` y `+` a `%20`
  * (`:182`). El servidor Kotlin codifica además el `~` del bloque de categorías (`%7E`) y los saltos
  * (`%0A`): se decodifica el bloque entero y después se trocea por `\n` y `~`. Los campos vacíos
@@ -55,14 +55,14 @@ export interface AchievementPinnedEntry {
   lines: AchievementObjective[];
 }
 
-/** `ZHA|N|<charId>|<nº reclamables>` (`AchievementRuntime.java:159-161`). */
+/** `ZHA|N|<charId>|<nº reclamables>` (`AchievementRuntime.java:177-179`). */
 export interface AchievementCountPacket {
   kind: "demonis.achievementCount";
   charId: number;
   claimable: number;
 }
 
-/** `ZHA|L2|...` con 0 a 7 entradas (`AchievementRuntime.java:215-217`). */
+/** `ZHA|L2|...` con 0 a 7 entradas (`AchievementRuntime.java:233-235`). */
 export interface AchievementListPacket {
   kind: "demonis.achievementList";
   charId: number;
@@ -77,7 +77,7 @@ export interface AchievementListPacket {
   entries: AchievementEntry[];
 }
 
-/** `ZHA|D|...` (`AchievementRuntime.java:221-223`). */
+/** `ZHA|D|...` (`AchievementRuntime.java:239-241`). */
 export interface AchievementDetailPacket {
   kind: "demonis.achievementDetail";
   charId: number;
@@ -91,7 +91,7 @@ export interface AchievementDetailPacket {
   conditions: string[];
 }
 
-/** `ZHA|R|<charId>|<resumen>|<entradas>` (`AchievementRuntime.java:164-166`). */
+/** `ZHA|R|<charId>|<resumen>|<entradas>` (`AchievementRuntime.java:182-184`). */
 export interface AchievementRewardsPacket {
   kind: "demonis.achievementRewards";
   charId: number;
@@ -99,7 +99,7 @@ export interface AchievementRewardsPacket {
   entries: AchievementRewardEntry[];
 }
 
-/** `ZHA|P|<charId>|<entradas>` (`AchievementRuntime.java:177-179`). */
+/** `ZHA|P|<charId>|<entradas>` (`AchievementRuntime.java:195-197`). */
 export interface AchievementPinnedPacket {
   kind: "demonis.achievementPinned";
   charId: number;
@@ -190,7 +190,7 @@ function entry(raw: string): AchievementEntry {
   };
 }
 
-// AchievementRuntime.java:159-161 (`available`)
+// AchievementRuntime.java:177-179 (`available`)
 function parseCount(line: string): AchievementCountPacket {
   const parts = line.split("|");
   if (parts.length !== 4) return fail(`ZHA|N: ${parts.length} campos`);
@@ -201,7 +201,7 @@ function parseCount(line: string): AchievementCountPacket {
   };
 }
 
-// AchievementRuntime.java:215-217 (`show`)
+// AchievementRuntime.java:233-235 (`show`)
 function parseList(line: string): AchievementListPacket {
   const parts = line.split("|");
   if (parts.length < 11) return fail(`ZHA|L2: ${parts.length} campos`);
@@ -221,7 +221,7 @@ function parseList(line: string): AchievementListPacket {
   };
 }
 
-// AchievementRuntime.java:221-223 (`detail`)
+// AchievementRuntime.java:239-241 (`detail`)
 function parseDetail(line: string): AchievementDetailPacket {
   const parts = line.split("|");
   if (parts.length !== 11) return fail(`ZHA|D: ${parts.length} campos`);
@@ -240,7 +240,7 @@ function parseDetail(line: string): AchievementDetailPacket {
   };
 }
 
-// AchievementRuntime.java:164-166 (`rewards`)
+// AchievementRuntime.java:182-184 (`rewards`)
 function parseRewards(line: string): AchievementRewardsPacket {
   const parts = line.split("|");
   if (parts.length < 4) return fail(`ZHA|R: ${parts.length} campos`);
@@ -260,7 +260,7 @@ function parseRewards(line: string): AchievementRewardsPacket {
   };
 }
 
-// AchievementRuntime.java:177-179 (`pinned`)
+// AchievementRuntime.java:195-197 (`pinned`)
 function parsePinned(line: string): AchievementPinnedPacket {
   const parts = line.split("|");
   if (parts.length < 3) return fail(`ZHA|P: ${parts.length} campos`);
@@ -285,31 +285,31 @@ export const ACHIEVEMENT_ENTRIES: readonly FamilyEntry<AchievementPacket>[] = [
   {
     prefix: "ZHA|N|",
     kind: "demonis.achievementCount",
-    source: "feature/achievements/AchievementRuntime.java:159-161",
+    source: "feature/achievements/AchievementRuntime.java:177-179",
     parse: parseCount,
   },
   {
     prefix: "ZHA|L2|",
     kind: "demonis.achievementList",
-    source: "feature/achievements/AchievementRuntime.java:215-217",
+    source: "feature/achievements/AchievementRuntime.java:233-235",
     parse: parseList,
   },
   {
     prefix: "ZHA|D|",
     kind: "demonis.achievementDetail",
-    source: "feature/achievements/AchievementRuntime.java:221-223",
+    source: "feature/achievements/AchievementRuntime.java:239-241",
     parse: parseDetail,
   },
   {
     prefix: "ZHA|R|",
     kind: "demonis.achievementRewards",
-    source: "feature/achievements/AchievementRuntime.java:164-166",
+    source: "feature/achievements/AchievementRuntime.java:182-184",
     parse: parseRewards,
   },
   {
     prefix: "ZHA|P|",
     kind: "demonis.achievementPinned",
-    source: "feature/achievements/AchievementRuntime.java:177-179",
+    source: "feature/achievements/AchievementRuntime.java:195-197",
     parse: parsePinned,
   },
 ];

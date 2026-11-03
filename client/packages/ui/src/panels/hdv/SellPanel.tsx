@@ -5,7 +5,7 @@
  * cantidad, precio del lote, tasa calculada al momento con `hdvTaxPreview`, «Poner a la venta») y
  * «Tus objetos en venta» (`selectHdvSellView`, el `EL` del servidor) con «Retirar».
  *
- * La tasa es la de `Hdv`: `(int)(precio * (tasa / 100))` en `float`, truncada (`GameClient.java:4774`;
+ * La tasa es la de `Hdv`: `(int)(precio * (tasa / 100))` en `float`, truncada (`GameClient.java:4791`;
  * `hdvTax` de `@dc/game-core`). Se cobra al poner el objeto y no se devuelve al retirarlo.
  *
  * Presentacional: solo llama a `onIntent` con `hdvSell` y `hdvWithdraw`.

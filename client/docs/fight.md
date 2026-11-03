@@ -82,7 +82,7 @@ Tests: `fight: own move in fight schedules GKK once per gaId`, `fight: other fig
 **(F3) `Gt` y `GC1` nunca salen con acuses propios pendientes.** «Acuses propios pendientes» =
 `pending.acks.length > 0`. Además `Gt` espera a que no haya lanzamiento abierto
 (`pending.fight.castOpenSince === null`), a que el movimiento propio esté en `idle` (`transmitting` también
-cuenta: solo el movimiento abre `curAction`, `Fight.java:3687, 3805`, y `playerPass` ignora el `Gt` sin
+cuenta: solo el movimiento abre `curAction`, `Fight.java:3696, 3805`, y `playerPass` ignora el `Gt` sin
 responder, `:2542-2546`) y solo sale si sigue siendo el turno del jugado. La intención
 `passTurn` no envía nada en esos casos: deja `passQueued = true` y el programador envía cuando se cumple
 (sección 7).
@@ -105,7 +105,7 @@ Flash (firmado por el usuario el 10-oct-2026, pregunta abierta 1) y la guarda de
 que el servidor sí (bonus de PA de objetos de clase), se usa el dato del lang, como el Flash.
 Tests: `castSpell: local reasons block sending`, `checkSpellCast: table`.
 
-**(F6) La LdV es la del servidor.** `lineOfSight` implementa `PathFinding.java:2563-2666` con alturas
+**(F6) La LdV es la del servidor.** `lineOfSight` implementa `PathFinding.java:2562-2665` con alturas
 (pseudocódigo y tablas del sprint); `occupied` = celdas de luchadores vivos y no ocultos
 (`selectOccupiedCells`, decisión 9). El algoritmo del Flash (`Pathfinding.as:502-588`) no se implementa.
 La altura es `serverHeight(celda)` (`GameCase.height`): la del Flash en los mapas clásicos y
@@ -121,7 +121,7 @@ rellena `modernHeight`, `modernFightWalkable` y `modernRoleplayWalkable` de cada
 (`applyModernTerrain`). Todo lo que razona en pelea sobre si se pisa una celda usa
 `fightMovement(celda)`: `findPath` con `fight: true` (y por tanto `fightMove`), `reachableCells`,
 `freeCell` y `walkable` de `checkSpellCast`. `truncateAtTackle`/`enemiesAround` no miran la
-caminabilidad (el servidor tampoco, `PathFinding.java:453-473`). Fuera de pelea no cambia nada:
+caminabilidad (el servidor tampoco, `PathFinding.java:452-472`). Fuera de pelea no cambia nada:
 `height`, `movement` y el A* sin `fight` son los del Flash.
 Tests: `modernTerrain: catalog matches ModernTerrainData.java`, `modernTerrain: heights and fight
 walkability of map 31408`, `modernTerrain: admits needs 15x21 and the catalog revision`,
@@ -186,7 +186,7 @@ el mismo paso de `reduce`, de modo que ningún estado intermedio queda visible):
 - `spell.cooldown` (`SC`): vacío → nada (corrige D §3.17); `SC<h>;<t>` → como `SLA` para el luchador
   jugado.
 - `spell.option` (`SLo+`/`SLo-`): se parsea para que deje de salir `malformed`; el reducer no lo guarda.
-- Orden real (`Fight.java:1951-2055, 4697-4723`): `SC`, `AB`, `GM`, `AI`, `Ow`, `As`, `SB`, `Aa`, `SL`,
+- Orden real (`Fight.java:1956-2060, 4697-4723`): `SC`, `AB`, `GM`, `AI`, `Ow`, `As`, `SB`, `Aa`, `SL`,
   `SLA`..., `XC`; antes de `GE` llega la serie con el id propio, así que el resultado llega con
   `controlledId = null`.
 
@@ -211,7 +211,7 @@ Reducer (T5):
   `perTurn[spellId] += 1`; si hay un luchador vivo en `cell`, `perTarget["<spellId>:<idLuchador>"] += 1`;
   `lastCast[spellId] = ownTurns`; borra `cooldowns[spellId]`. Abre `pending.fight.castOpenSince = now`.
 - `GA;102` con `actorId === targetId === selectPlayedId` y `delta === 0` (el `-0` de
-  `Fight.java:3346-3351`): `castOpenSince = null`. Se aplica también como delta de PA (no cambia nada).
+  `Fight.java:3355-3360`): `castOpenSince = null`. Se aplica también como delta de PA (no cambia nada).
 - `fight.turnStart` de un luchador con entrada en `spellCasts` y `passive === false`: `ownTurns += 1`,
   `perTurn` y `perTarget` vacíos, cada `cooldowns` baja 1 y se borra al llegar a 0.
 
@@ -227,7 +227,7 @@ acusa y pasa turno). Línea de tiempo de un turno propio:
 fightMove  → GA001<camino>, move.requested (transmitting)
 GA<n>;1;<jugado>;a...  → actor.movement, PendingAck{n, fin de la línea de tiempo, "fightMove"}, move "moving"
   (fin de la animación) programador → GKK<n>, ack.sent (move "idle"; "fightMove" no suma awaitingBn:
-  en pelea el servidor no manda BN, GameClient.java:7395-7446)
+  en pelea el servidor no manda BN, GameClient.java:7415-7466)
 castSpell  → GA300<h>;<c>
 GA;300;<jugado>;...    → spellCasts, castOpenSince = now
 GA;102;<jugado>;<jugado>,-0 (unos 800 ms después) → castOpenSince = null
@@ -309,16 +309,16 @@ Emisores en `emit/fight.ts`, `out.fight` (añadir `FightOut` a `Out` y a `index.
 
 ```ts
 export interface FightOut {
-  place(cell: number): string;                      // Gp<celda>        GameClient.java:7432-7441
-  swap(fighterId: number): string;                  // Gm<id>           GameClient.java:6403-6421
-  moveControlled(fighterId: number, cell: number): string; // Gm<id>;<celda>  Fight.java:4226-4257
-  ready(ready: boolean): string;                    // GR1 / GR0        GameClient.java:7506-7546
-  castSpell(spellId: number, cell: number): string; // GA300<h>;<c>     GameClient.java:6809-6857
-  weaponAttack(cell: number): string;               // GA303<c>         GameClient.java:6859-6877
-  pass(): string;                                   // Gt               GameClient.java:6390-6398
-  leave(): string;                                  // GQ               GameClient.java:7443-7504
+  place(cell: number): string;                      // Gp<celda>        GameClient.java:7452-7461
+  swap(fighterId: number): string;                  // Gm<id>           GameClient.java:6420-6438
+  moveControlled(fighterId: number, cell: number): string; // Gm<id>;<celda>  Fight.java:4235-4266
+  ready(ready: boolean): string;                    // GR1 / GR0        GameClient.java:7526-7566
+  castSpell(spellId: number, cell: number): string; // GA300<h>;<c>     GameClient.java:6826-6874
+  weaponAttack(cell: number): string;               // GA303<c>         GameClient.java:6876-6894
+  pass(): string;                                   // Gt               GameClient.java:6407-6415
+  leave(): string;                                  // GQ               GameClient.java:7463-7524
   kick(playerId: number): string;                   // GQ<id>
-  challenge(playerId: number): string;              // GA900<id>        GameClient.java:6925-7003
+  challenge(playerId: number): string;              // GA900<id>        GameClient.java:6942-7020
   acceptChallenge(playerId: number): string;        // GA901<id>
   refuseChallenge(playerId: number): string;        // GA902<id>
 }
@@ -380,7 +380,7 @@ export function modernFloorHeight(floor: number): number; // Math.fround(Math.fr
 ```
 
 - Servidor: `GameCase.java:91-96` (altura `floor * 27f / 860f` y caminabilidad), `:117-119`
-  (`isWalkable` en pelea), `ModernTerrainCells.java:13-22` (`admits`, `cell`), `GameMap.java:880-901`
+  (`isWalkable` en pelea), `ModernTerrainCells.java:13-27` (`admits`, `cell`), `GameMap.java:889-910`
   (la copia de pelea toma `terrain.fight`; fuera de pelea, `terrain.roleplay`).
 - **Vía de los datos: módulo generado y versionado**, no etapa del pipeline. Motivos: (1) el origen es
   código del servidor que está en git (`Demonis/02-game/.../ModernTerrainData.java`), no los SWF del
@@ -596,16 +596,16 @@ T1 ──┬── T2 (protocolo) ───────────────�
 9. El glifo 307 trae `gfx` y `level` (`Glyph.java:72-75`), con espacios que se recortan.
 10. Emisores en `emit/fight.ts`, no `out/fight.ts`.
 11. I1 con luchador ya conocido: Demonis reenvía `GM|+<luchador>` en plena pelea al cambiar de control
-    (`GameMap.java:1469-1473`, `Fight.java:1976, 2003, 2036`), así que `add` y `alter` sobre un id que ya
+    (`GameMap.java:1478-1482`, `Fight.java:1981, 2003, 2036`), así que `add` y `alter` sobre un id que ya
     está en `fighters` conservan `ready`, `states`, `summonedBy`, `carriedBy` y `hidden`; un `lpMax`
     `null` del cable conserva el `hpMax` anterior. La resurrección `GA;181;<objetivo>;+...`
     (`Effect.java:2509-2513`) trae al resucitado como actor y no toca `summonedBy`.
 12. `GV` vacía `actors` (el Flash hace `cleanMap` en `GCK`): si no, el `GDM` del mismo mapa no los quita.
     No rearma `gameCreateDue` si la fase ya era `ended` (el `GC1` ya se envió tras `GE`).
 13. `GA;1` mueve también a los llevados por el actor a su celda final y suelta al que se mueve estando
-    llevado (`Fight.java:3807-3812`, `:3762-3774`). `GTM` con muerto suelta a sus llevados y lo quita de
+    llevado (`Fight.java:3816-3821`, `:3762-3774`). `GTM` con muerto suelta a sus llevados y lo quita de
     `turnOrder`. `GA;104` del jugado cierra un `transmitting` (el placaje fallido no manda `GA;1` ni
-    `GA;0`, `Fight.java:3693-3708`).
+    `GA;0`, `Fight.java:3702-3717`).
 14. `weaponAttack` rechaza con `busy` durante un lanzamiento abierto aunque el servidor lo permitiría (lo
     dice la tabla del sprint).
 15. (T3b) `ZoneInfo.targets` nuevo y `mapHeight` obligatorio en `zoneInfo`/`zoneCells`.
@@ -620,7 +620,7 @@ T1 ──┬── T2 (protocolo) ───────────────�
 
 | # | Pregunta | Impacto | Opción provisional |
 |---|---|---|---|
-| 1 | ¿Hay que acusar los `GA<n>` del placaje fallido (104, 129, 102 sin tipo 1)? El servidor deja `curAction = ""` y no espera `GKK` (`Fight.java:3684-3700`) | Bajo | No se acusan (decisión 3: solo tipo 1); si el e2e de T7 muestra turnos bloqueados tras un placaje, se revisa |
+| 1 | ¿Hay que acusar los `GA<n>` del placaje fallido (104, 129, 102 sin tipo 1)? El servidor deja `curAction = ""` y no espera `GKK` (`Fight.java:3693-3709`) | Bajo | No se acusan (decisión 3: solo tipo 1); si el e2e de T7 muestra turnos bloqueados tras un placaje, se revisa |
 | 2 | Caducidad de `effects` (`GIE`) | Bajo | Sin caducidad en el sprint 17; el sprint 18, que los muestra, decide la regla con el Flash |
 | 3 | Nombre de la animación de muerte (`"die"`) en los sprites exportados | Bajo | `"die"`; el sprint 18 lo mapea al nombre real del sprite |
 | 1 (resultado) | Placaje fallido sin acuse, resuelta por el e2e de T7 (22-oct-2026) | Bajo | Placaje fallido (`GA;104`, `GA;129`, `GA;102 -0`, `GAF`) sin `GA;1`: el servidor deja `curAction` libre y el `Gt` siguiente funciona (`GTF`). No se acusa; se queda así |

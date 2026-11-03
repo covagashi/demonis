@@ -47,7 +47,7 @@ interface Link {
   role: Endpoint["role"];
   accountName: string | null;
   character: FakeCharacter | null;
-  /** `YSS1` recibido: sin él el game 1.8.102 ignora `GC` (`GameClient.java:396-404,6378-6382`). */
+  /** `YSS1` recibido: sin él el game 1.8.102 ignora `GC` (`GameClient.java:401-409,6395-6399`). */
   soulStone: boolean;
 }
 

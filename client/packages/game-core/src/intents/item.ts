@@ -1,7 +1,7 @@
 /**
  * Intenciones del inventario (sprint 21 T3): `equipItem` y `unequipItem` y `moveItem` -> `OM`,
  * `destroyItem` -> `Od`, `dropItem` -> `OD`, `useItem` -> `OU`
- * (`02-game/src/game/GameClient.java:8536-8590,8652,8693,8752,9312`). Reglas locales: posición
+ * (`02-game/src/game/GameClient.java:8556-8610,8672,8713,8772,9332`). Reglas locales: posición
  * permitida por `lang.items.I.ss`, nivel del personaje, nada en pelea salvo `useItem` y cantidad
  * entre 1 y la del objeto. Si fallan no se envía nada.
  */

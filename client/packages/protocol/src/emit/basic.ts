@@ -9,9 +9,9 @@ export interface BasicOut {
   qping(): string;
   /** `rpong<payload>` (`game/GameClient.java:186-188`). */
   rpong(payload: string): string;
-  /** `BA<cmd>`, sin validar el comando (`game/GameClient.java:2180-2181,2210-2223`). */
+  /** `BA<cmd>`, sin validar el comando (`game/GameClient.java:2193-2194,2224-2237`). */
   adminCommand(cmd: string): string;
-  /** `BD`: pide la fecha; el servidor contesta `BD...` y `BT...` (`game/GameClient.java:2241-2247`). */
+  /** `BD`: pide la fecha; el servidor contesta `BD...` y `BT...` (`game/GameClient.java:2255-2261`). */
   date(): string;
 }
 
@@ -30,12 +30,12 @@ function rpong(payload: string): string {
   return `rpong${payload}`;
 }
 
-// game/GameClient.java:2180-2181,2210-2223
+// game/GameClient.java:2193-2194,2224-2237
 function adminCommand(cmd: string): string {
   return `BA${cmd}`;
 }
 
-// game/GameClient.java:2241-2247
+// game/GameClient.java:2255-2261
 function date(): string {
   return "BD";
 }

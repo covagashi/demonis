@@ -405,7 +405,7 @@ los tipos.
 16. Decisiones abiertas de T6 (resultado de pelea):
     - «Repetir combate» sale deshabilitado con su motivo: el protocolo no tiene esa acción.
     - Energía perdida en la derrota: el servidor la manda solo como `Im034;<energía>`
-      (`Fight.java:1695`, `:1815`), que hoy acaba como línea de chat. La ventana usa el texto genérico
+      (`Fight.java:1700`, `:1815`), que hoy acaba como línea de chat. La ventana usa el texto genérico
       («Tu equipo ha caído y vuelves a tu punto de guardado») sin la cifra ni el nombre del punto de
       guardado que muestra la maqueta v10. Mostrarla exige guardar el `Im034` en el estado de la sesión
       (tarea de `game-core`, pendiente).
@@ -423,7 +423,7 @@ los tipos.
       legendario); los 0 a 5 antiguos son comunes.
 
 17. Revisión final (22-oct-2026):
-    - **Muertos.** Demonis solo manda `GA;103` al morir, nunca `GM|-id` (`Fight.java:3862-3900`).
+    - **Muertos.** Demonis solo manda `GA;103` al morir, nunca `GM|-id` (`Fight.java:3871-3909`).
       `selectWorldActors` omite en pelea los luchadores `dead` (su caché depende de `fight.fighters`, porque el
       `dead` de `GTM` no toca `actors`) y la vista retiene la baja hasta el `remove` (§5). `showSession` no pinta
       muertos (sale del mismo modelo) y `TurnTimeline` ya los quitaba (`selectTimeline`).
@@ -435,7 +435,7 @@ los tipos.
     - **Textos centrales en cola.** `GS` y `GTS` del jugado llegan en el mismo ms: «¡Que empiece el combate!»
       (2 s) y después «¡Te toca!» (1,2 s), en `apps/desktop/src/renderer/fight/centerText.ts`.
     - **Duración del turno.** `selectTurnDurationMs` la acota a 60000 ms (único sitio; `GTS<id>|1662832157`).
-    - **Energía perdida.** `Im034;<energía>` llega antes del `GE` (`onPlayerLoose`, `Fight.java:5148`, llamado
+    - **Energía perdida.** `Im034;<energía>` llega antes del `GE` (`onPlayerLoose`, `Fight.java:5172`, llamado
       antes del envío del `GE` de `:4917`; no aparece en `fight-duel.jsonl` ni en `fight-pvm.jsonl`, que no tienen
       derrota). Se guarda en `FightState.energyLost` (y `SessionState.lastFightEnergyLost` tras el `GDM`) y
       `FightResultView.energyLost` lo da para el resultado de esa pelea; la derrota dice «Pierdes N puntos de

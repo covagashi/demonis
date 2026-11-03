@@ -67,7 +67,7 @@ export function moveToIntent(
   }
   // 2. Cancela el Autopilot.
   effects.push({ type: "send", line: out.demonis.cancelAutopilot() });
-  // Sprint 29: el `YAC` y el `GA001` propios paran el Autopilot (`GameClient.java:6495-6500`).
+  // Sprint 29: el `YAC` y el `GA001` propios paran el Autopilot (`GameClient.java:6512-6517`).
   next = stopAutopilot(next);
   const stopped = (
     reason: "unwalkable" | "noPath" | "tooFast",
@@ -177,7 +177,7 @@ export function useObjectIntent(
 
 /**
  * Ataque a un grupo de monstruos (Demonis, `DofusBattlefield.as:1527-1535, 1803-1830`): clic en
- * la celda del grupo y después `YAM|<id>` (`GameClient.java:413-435`: si `YAM` llega antes que
+ * la celda del grupo y después `YAM|<id>` (`GameClient.java:418-440`: si `YAM` llega antes que
  * `GA001` el servidor lo descarta). Orden: `[GKE], YAC, [GA001], YAM`.
  */
 export function attackGroupIntent(

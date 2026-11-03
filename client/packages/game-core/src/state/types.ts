@@ -602,7 +602,7 @@ export interface OwnMoveState {
 }
 /**
  * `GKK` que la sesión debe enviar al vencer `dueAt` (reloj de la sesión). `fightMove` (sprint 17)
- * es el movimiento propio en pelea: su `GKK` no recibe `BN` (`game/GameClient.java:7395-7446`), así
+ * es el movimiento propio en pelea: su `GKK` no recibe `BN` (`game/GameClient.java:7415-7466`), así
  * que `ack.sent` no suma `awaitingBn`.
  */
 export interface PendingAck {

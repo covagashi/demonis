@@ -5,7 +5,7 @@
  * Las que cuentan para el servidor son las de `ModernPortalCastData.Rank`
  * (`Demonis/02-game/src/feature/modernclass/ModernPortalCastData.java:9-435`, campos `line`,
  * `diagonal`, `free` y `boost`), que `SpellGrade.java:81-85` copia al grado y
- * `Fight.java:3515-3528` y `ModernCastPolicy.java:26-40` aplican. Clave `"<hechizo>:<rango>"`;
+ * `Fight.java:3524-3537` y `ModernCastPolicy.java:26-40` aplican. Clave `"<hechizo>:<rango>"`;
  * solo los rangos con alguna regla activa (212 de 424).
  */
 export const MODERN_LINE = 1;

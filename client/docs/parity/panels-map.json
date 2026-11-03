@@ -441,7 +441,7 @@
   },
   {
     "class": "GameOver",
-    "note": "Solo con el modo heroico (`Player.setGhost`, Player.java:6293); Demonis corre sin `HEROIC`.",
+    "note": "Solo con el modo heroico (`Player.setGhost`, Player.java:6298); Demonis corre sin `HEROIC`.",
     "ours": null,
     "screenshot": null,
     "sprint": null,

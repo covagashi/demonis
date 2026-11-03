@@ -588,7 +588,7 @@ describe("selectSpellPreview", () => {
       const p = cellToXY(c, W);
       expect(p.x === me.x || p.y === me.y).toBe(true);
     }
-    // 84 está en diagonal: el servidor contesta «no es en línea recta» (Fight.java:3515-3528).
+    // 84 está en diagonal: el servidor contesta «no es en línea recta» (Fight.java:3524-3537).
     expect(preview.rangeCells).not.toContain(84);
     expect(preview.allowedCells).not.toContain(84);
     const hover = selectSpellPreview(s, lang, 27041, 84);

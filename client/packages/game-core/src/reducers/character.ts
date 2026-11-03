@@ -52,18 +52,18 @@ export function reduceCharacter(
   state: SessionState,
   packet: PacketOf<"char.selected">,
 ): SessionState {
-  // `AR` llega después de `ASK` en la misma entrada al mundo (Player.java:2427); un `ASK` en
+  // `AR` llega después de `ASK` en la misma entrada al mundo (Player.java:2428); un `ASK` en
   // el mundo (modo una ventana) conserva las restricciones que ya había.
   const character = toCharacter(packet, state.character?.restrictions ?? 0);
   switch (state.phase) {
     // `serverPick`: personaje aún en pelea, el game contesta `ASK` sin `ALK`
-    // (02-game/src/game/GameClient.java:2090-2102).
+    // (02-game/src/game/GameClient.java:2103-2115).
     case "serverPick":
     case "charPick":
     case "entering":
       return withInventory({ ...state, phase: "entering", character }, packet);
     // Modo una ventana: el servidor devuelve la interfaz al maestro
-    // (02-game/src/fight/Fight.java:1983-2008).
+    // (02-game/src/fight/Fight.java:1988-2013).
     case "world":
       return withInventory({ ...state, character }, packet);
     default:
@@ -74,7 +74,7 @@ export function reduceCharacter(
 /**
  * `AR`: restricciones del personaje (02-game/src/common/SocketManager.java:299-303). El servidor
  * manda `AR3K` antes de `ASK` a los transformados y `AR6bk` después de `ASK` siempre
- * (client/Player.java:2391,2427): sin personaje se ignora y gana el último, como en el cliente.
+ * (client/Player.java:2391,2428): sin personaje se ignora y gana el último, como en el cliente.
  */
 export function reduceRestrictions(
   state: SessionState,

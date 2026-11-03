@@ -6,7 +6,7 @@
 
 import type { GuildEmblemWire, Mount } from "@dc/protocol";
 
-/** Tipo de intercambio de `ECK16` (establo y cercado, `client/Player.java:4825-4862`). */
+/** Tipo de intercambio de `ECK16` (establo y cercado, `client/Player.java:4830-4867`). */
 export const PARK_EXCHANGE_TYPE = 16;
 
 export interface MountState {

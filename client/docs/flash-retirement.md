@@ -159,8 +159,8 @@ Lista exacta de lo que el usuario firma. Cada grupo lleva la recomendación de T
 
 | Grupo | Entradas | Prefijos | Motivo resumido | Recomendación |
 |---|---:|---|---|---|
-| A1, no-op del servidor (P §6) | 7 | `k`, `z`, `I`, `BK`, `BR`, `Ai`, `HT` (todos C→S) | El servidor no hace nada con ellos (`GameClient.java:300-322, 2088, 2186-2192`); `HT` no tiene fila en el catálogo | Firmar |
-| A2, conquista y prismas | 23 | S→C: `CA`, `CB`, `CD`, `CIJ`, `CIV`, `CP`, `CS`, `CW`, `Cb`, `Cp`, `aM`, `am`, `Wp`, `Ww`; C→S: `CB`, `CF`, `CI`, `CW`, `Cb`, `Wp`, `Ww`, `GA512`, `GA912` | El game no enseña prismas (`showPrismes` comentado, `GameClient.java:7349`) y D §3.20 no cuenta la conquista | Firmar. Si Pippop activa la conquista, se retiran y pasan a `falta` |
+| A1, no-op del servidor (P §6) | 7 | `k`, `z`, `I`, `BK`, `BR`, `Ai`, `HT` (todos C→S) | El servidor no hace nada con ellos (`GameClient.java:303-325, 2088, 2186-2192`); `HT` no tiene fila en el catálogo | Firmar |
+| A2, conquista y prismas | 23 | S→C: `CA`, `CB`, `CD`, `CIJ`, `CIV`, `CP`, `CS`, `CW`, `Cb`, `Cp`, `aM`, `am`, `Wp`, `Ww`; C→S: `CB`, `CF`, `CI`, `CW`, `Cb`, `Wp`, `Ww`, `GA512`, `GA912` | El game no enseña prismas (`showPrismes` comentado, `GameClient.java:7366`) y D §3.20 no cuenta la conquista | Firmar. Si Pippop activa la conquista, se retiran y pasan a `falta` |
 | A3, panel `w*` heredado de 1.34 | 13 | S→C: `w`, `bOC`, `bV`, `bn`; C→S: `wC`, `wG`, `wL`, `wa`, `wc`, `wg`, `wl`, `wmm`, `wn` | El loader 1.43.7 no manda `w*` salvo `wc` de la ruleta, que Demonis no abre | Firmar |
 | A4, `X*` heredados | 17 | C→S: `XC`, `XE`, `XM`, `XN`, `XS`, `XT`, `XV`, `Xc`, `Xe`, `Xs`, `Xt`, `Xv`, `Xw`; S→C: `XE`, `XF`, `XR`, `Xr` | Bestiario antiguo, títulos, mercaderes y nombre; el loader no envía ningún `X*` | Firmar |
 | A5, sueltas | 12 | S→C: `ZC`, `ÑJ`, `Ab`, `Ak`; C→S: `Ak`, `Aps`, `AEc`, `AEi`, `Om`, `Ou`, `OS`, `GA034` | Sin llamadas en el Java, llamada comentada, solo tras un comando de MJ, o el loader no los manda | Firmar |

@@ -252,7 +252,7 @@ describe("fight packets", () => {
   });
 
   it("parses GE pvm winner loser and drops with rarity", () => {
-    // SINTÉTICO con el formato verificado (`Fight.java:6562-6572`, 14 campos por línea). El
+    // SINTÉTICO con el formato verificado (`Fight.java:6587-6597`, 14 campos por línea). El
     // ejemplo del sprint lleva un `;` de más antes de los botines: aquí va corregido.
     const line =
       "GE52130;20|-1|0|2;12345;Dcuno;12;0;0;0;5000;5132;6000;132;;286~2,8063~1~3;54|0;-1;31;2;0;1;0;0;0;;;;|";
@@ -315,7 +315,7 @@ describe("fight packets", () => {
   });
 
   it("parses GE aggression line by client indexes", () => {
-    // Conquista (Fight.java:6641-6648): `...;<winD>;;0;0;0;0;0|`.
+    // Conquista (Fight.java:6666-6673): `...;<winD>;;0;0;0;0;0|`.
     const line =
       "GE90000|77|1|2;77;Dcuno;50;0;0;1000;1500;2000;120;4;0;0;;0;0;0;0;0;0|0;78;Otro;50;0;1;1000;1100;2000;0;4;3;0;;0;0;0;0;0|";
     const packet = parse(line);
@@ -358,7 +358,7 @@ describe("fight packets", () => {
         dishonor: 3,
       }),
     ]);
-    // Agresión: la línea suelta `;;0;0;0;0;0|` (Fight.java:6624) no da línea.
+    // Agresión: la línea suelta `;;0;0;0;0;0|` (Fight.java:6649) no da línea.
     const loose = parse(
       "GE1|1|1|2;1;A;5;0;0;1;2;3;4;5;6;7;;;9;0;0;0;0|;;0;0;0;0;0|",
     );

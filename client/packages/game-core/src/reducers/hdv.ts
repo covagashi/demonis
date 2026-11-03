@@ -216,7 +216,7 @@ export function reduceHdvOfferRemoved(
 }
 
 // Im068 comprado, Im172 error de compra, Im176 sin kamas para la tasa, Im058 máximo de ofertas,
-// Im065 venta a un comprador (GameClient.java:3610-3619,4781-4788; HdvSaleRuntime.notifySale).
+// Im065 venta a un comprador (GameClient.java:3627-3636,4798-4805; HdvSaleRuntime.notifySale).
 function messageOf(entry: InfoEntry): HdvMessage | null {
   if (entry.type === 0 && entry.id === 68) return "bought";
   if (entry.type === 1 && entry.id === 72) return "buyError";

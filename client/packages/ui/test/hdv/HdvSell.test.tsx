@@ -210,7 +210,7 @@ describe("SellPanel", () => {
     const price = within(form).getByLabelText("Precio del lote");
     fireEvent.change(price, { target: { value: "2450" } });
     fireEvent.blur(price);
-    // 2 % de 2 450 = 49, truncado como `(int)(precio * (tasa / 100))` (`GameClient.java:4774`).
+    // 2 % de 2 450 = 49, truncado como `(int)(precio * (tasa / 100))` (`GameClient.java:4791`).
     expect(screen.getByTestId("hdv-tax").textContent).toContain(
       "49 kamas (2 %)",
     );

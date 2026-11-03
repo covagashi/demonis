@@ -1,6 +1,6 @@
 /**
  * Intenciones de casas, cofres y teclado de código (sprint 24 T5). Envían `KK`, `KV`, `hB`, `hS`,
- * `hV` y `hQ` (`game/GameClient.java:8331-8356, 8485-8531`, en `02-game/src`). `submitCode` solo
+ * `hV` y `hQ` (`game/GameClient.java:8351-8376, 8485-8531`, en `02-game/src`). `submitCode` solo
  * vale con el teclado abierto por un `KCK` (que sale de las skills de casa y de cofre): `KK0|<n>`
  * también reparte puntos de característica cuando el servidor abre el teclado para eso, y el
  * cliente nunca debe disparar ese camino por su cuenta.

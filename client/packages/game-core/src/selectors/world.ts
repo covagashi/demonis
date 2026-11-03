@@ -93,7 +93,7 @@ function worldActorOf(
  * `WorldActorModel`.
  *
  * En pelea se omiten los luchadores `dead` (revisión final del sprint 18): Demonis solo manda
- * `GA;103` al morir, nunca `GM|-id` (`Fight.java:3862-3900`), y el `dead` de `GTM` no toca
+ * `GA;103` al morir, nunca `GM|-id` (`Fight.java:3871-3909`), y el `dead` de `GTM` no toca
  * `actors`, así que el resultado depende también de la identidad de `fight.fighters`. La baja sale
  * como `actor.removed` en el mismo lote que el `fight.fx` con `die` y `remove`, y la vista la retiene
  * hasta el `remove` (`docs/fight-ui.md` §5).

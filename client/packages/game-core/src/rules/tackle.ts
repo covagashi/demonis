@@ -1,7 +1,7 @@
 /**
  * Placaje (sprint 17 T4). Probabilidad de escapar: `Formulas.getTacleChance` y
  * `calculateTackleEscapeChance` (`02-game/src/common/Formulas.java:477-509`). Corte del camino:
- * `PathFinding.getEnemyFighterArround` (`PathFinding.java:455-475`) y `isValidPath` (:27-82,
+ * `PathFinding.getEnemyFighterArround` (`PathFinding.java:454-474`) y `isValidPath` (:27-82,
  * :545-600). Las vecinas `b d f h` se calculan con sumas de id, sin filtro de borde. `(int)` de
  * Java es `Math.trunc` (la división entera de Java trunca hacia cero).
  */

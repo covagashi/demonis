@@ -1,6 +1,6 @@
 /**
  * Las 8 direcciones y sus utilidades (contrato C5, sprint 11 T2). Fuentes:
- * `docs/research/04-reglas-cliente.md` §1.5; deltas del servidor `PathFinding.java:706-729`;
+ * `docs/research/04-reglas-cliente.md` §1.5; deltas del servidor `PathFinding.java:705-728`;
  * VERIFICADO-CLIENTE `ank/battlefield/utils/Pathfinding.as:280-311, 328-386, 428-431`.
  *
  * Dirección | letra | delta de id   | en pelea
@@ -73,7 +73,7 @@ export function directionFromPixels(
   return 4;
 }
 
-/** Dirección contraria: `a<->e, b<->f, c<->g, d<->h` (`PathFinding.java:852-870`). */
+/** Dirección contraria: `a<->e, b<->f, c<->g, d<->h` (`PathFinding.java:851-869`). */
 export function opposite(dir: number): number {
   return (dir + 4) % 8;
 }

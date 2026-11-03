@@ -41,7 +41,7 @@ export interface ExchangeCreatePacket {
   type: number;
   data: string | null;
   /**
-   * Solo en `ECK16|<establo>~<cercado>` (sprint 24 T4; `client/Player.java:4825-4862`): las
+   * Solo en `ECK16|<establo>~<cercado>` (sprint 24 T4; `client/Player.java:4830-4867`): las
    * monturas ya parseadas. En el resto de tipos la propiedad no existe.
    */
   mounts?: { stable: Mount[]; paddock: Mount[] };
@@ -342,7 +342,7 @@ function parseShop(body: string): ShopEntry[] {
   return entries;
 }
 
-// client/Player.java:4571 (parseBankPacket); Trunk.java:198-206 (`EL` + `O<objeto>;`... + `G<kamas>`). El objeto
+// client/Player.java:4576 (parseBankPacket); Trunk.java:198-206 (`EL` + `O<objeto>;`... + `G<kamas>`). El objeto
 // ya acaba en `;`, así que cada entrada termina en `;;` y al partir salen vacíos que se ignoran.
 function parseStorage(body: string): StorageList {
   const items: ItemInstance[] = [];
@@ -379,7 +379,7 @@ function parseList(
   return packet;
 }
 
-// common/SocketManager.java:1898-1899; client/Player.java:4598-4760 (guid y plantilla decimales)
+// common/SocketManager.java:1898-1899; client/Player.java:4603-4765 (guid y plantilla decimales)
 function parseStorageMove(line: string): ExchangeStorageMovePacket {
   const { type, sign, parts } = moveBody(rest(line, "EsK"), "EsK");
   if (type === "G") {
@@ -473,7 +473,7 @@ export const EXCHANGE_ENTRIES: readonly FamilyEntry<ExchangePacket>[] = [
   {
     prefix: "EsK",
     kind: "exchange.storageMove",
-    source: "common/SocketManager.java:1898-1899; client/Player.java:4598-4760",
+    source: "common/SocketManager.java:1898-1899; client/Player.java:4603-4765",
     parse: parseStorageMove,
   },
   {

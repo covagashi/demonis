@@ -300,7 +300,7 @@ async function stepSell(): Promise<void> {
     const kBefore = t.a.state.inventory.kamas;
     await exchange(t, t.a, `EMO+${spare.guid}|3|1000`, null, 600);
     note(
-      `venta x100 de un Blé con menos de 100: kamas ${kBefore} -> ${t.a.state.inventory.kamas} (en el Java la tasa se cobra antes de comprobar la cantidad: GameClient.java:4770-4790)`,
+      `venta x100 de un Blé con menos de 100: kamas ${kBefore} -> ${t.a.state.inventory.kamas} (en el Java la tasa se cobra antes de comprobar la cantidad: GameClient.java:4787-4807)`,
     );
     // Cerrar y volver a abrir: llega EL con las ofertas propias.
     await leave(t, t.a);

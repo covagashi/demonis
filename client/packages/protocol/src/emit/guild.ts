@@ -2,14 +2,14 @@ import { wireInt } from "./numbers";
 
 /**
  * Emisores de gremio (sprint 23 T5). Fuentes relativas a `02-game/src/`
- * (`game/GameClient.java:7623`, `parseGuildPacket`). Números en decimal; la validación de
+ * (`game/GameClient.java:7643`, `parseGuildPacket`). Números en decimal; la validación de
  * derechos es de las intenciones de game-core.
  */
 
-/** Sección de `gI<c>` (`game/GameClient.java:8025-8059`). */
+/** Sección de `gI<c>` (`game/GameClient.java:8045-8079`). */
 export type GuildInfoSection = "G" | "M" | "B" | "F" | "H" | "T" | "I";
 
-/** Mejora de `gB<c>` (`game/GameClient.java:7670-7730`). */
+/** Mejora de `gB<c>` (`game/GameClient.java:7690-7750`). */
 export type GuildBoostKey = "p" | "x" | "o" | "k";
 
 export interface CreateGuildArgs {
@@ -21,31 +21,31 @@ export interface CreateGuildArgs {
 }
 
 export interface GuildOut {
-  /** `gC<fondo>|<colorFondo>|<símbolo>|<colorSímbolo>|<nombre>` (`game/GameClient.java:7733`). */
+  /** `gC<fondo>|<colorFondo>|<símbolo>|<colorSímbolo>|<nombre>` (`game/GameClient.java:7753`). */
   create(args: CreateGuildArgs): string;
-  /** `gV` (`game/GameClient.java:8322`). */
+  /** `gV` (`game/GameClient.java:8342`). */
   closeCreate(): string;
-  /** `gIG`, `gIM`, `gIB`, `gIF`, `gIH`, `gIT` o `gII` (`game/GameClient.java:8025-8059`). */
+  /** `gIG`, `gIM`, `gIB`, `gIF`, `gIH`, `gIT` o `gII` (`game/GameClient.java:8045-8079`). */
   info(section: GuildInfoSection): string;
-  /** `gJR<nombre>` (`game/GameClient.java:8060-8093`). */
+  /** `gJR<nombre>` (`game/GameClient.java:8080-8113`). */
   invite(name: string): string;
-  /** `gJK<id del invitador>` (`game/GameClient.java:8107-8125`). */
+  /** `gJK<id del invitador>` (`game/GameClient.java:8127-8145`). */
   accept(inviterId: number): string;
-  /** `gJE<id del invitador>` (`game/GameClient.java:8100-8106`). */
+  /** `gJE<id del invitador>` (`game/GameClient.java:8120-8126`). */
   refuse(inviterId: number): string;
-  /** `gK<nombre>`; con el nombre propio es salir (`game/GameClient.java:8130`). */
+  /** `gK<nombre>`; con el nombre propio es salir (`game/GameClient.java:8150`). */
   kick(name: string): string;
-  /** `gP<id>|<rango>|<%xp>|<derechos decimal>` (`game/GameClient.java:8203`). */
+  /** `gP<id>|<rango>|<%xp>|<derechos decimal>` (`game/GameClient.java:8223`). */
   profile(id: number, rank: number, xpPercent: number, rights: number): string;
-  /** `gEN<texto>` (`game/GameClient.java:7991-8022`). */
+  /** `gEN<texto>` (`game/GameClient.java:8011-8042`). */
   editNote(text: string): string;
-  /** `gEI<texto>` (`game/GameClient.java:7991-8022`). */
+  /** `gEI<texto>` (`game/GameClient.java:8011-8042`). */
   editAnnounce(text: string): string;
-  /** `gB<p|x|o|k>` (`game/GameClient.java:7670`). */
+  /** `gB<p|x|o|k>` (`game/GameClient.java:7690`). */
   boost(key: GuildBoostKey): string;
-  /** `gb<hechizo>` (`game/GameClient.java:7700-7730`). */
+  /** `gb<hechizo>` (`game/GameClient.java:7720-7750`). */
   boostSpell(spellId: number): string;
-  /** `gH`: colocar un recaudador (`game/GameClient.java:7906`). */
+  /** `gH`: colocar un recaudador (`game/GameClient.java:7926`). */
   placeCollector(): string;
 }
 

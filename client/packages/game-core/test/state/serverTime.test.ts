@@ -1,6 +1,6 @@
 /**
  * Sprint 30 (T8): hora del servidor. Demonis solo manda `BT` como respuesta a `BD`
- * (`02-game/src/game/GameClient.java:2241-2247`); el Flash repite `BD` como mucho una vez por minuto
+ * (`02-game/src/game/GameClient.java:2255-2261`); el Flash repite `BD` como mucho una vez por minuto
  * (`dofus/aks/Account.as:1146-1149`). Regla completa en `docs/daynight.md`.
  */
 

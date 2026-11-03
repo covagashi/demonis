@@ -23,13 +23,13 @@ import { type GmEntry, parseActorWire } from "./actor";
 
 /** PV: `<objetivo>,<delta>[,<elemento>]` (`fight/spells/Effect.java:1051,1711,1723`). */
 export type FightLpActionType = 100 | 108 | 110;
-/** PA: `<objetivo>,<delta>`; 102 = PA gastados (`fight/Fight.java:3324,3349`). */
+/** PA: `<objetivo>,<delta>`; 102 = PA gastados (`fight/Fight.java:3332,3358`). */
 export type FightApActionType = 101 | 102 | 111 | 120 | 168;
-/** PM: `<objetivo>,<delta>`; 129 = PM gastados (`Fight.java:3797,5195`). */
+/** PM: `<objetivo>,<delta>`; 129 = PM gastados (`Fight.java:3806,5219`). */
 export type FightMpActionType = 127 | 128 | 129 | 78 | 169;
 /** Alta de luchador con una entrada `GM` sin `GM|` en `params` (`Effect.java:2020,2192`). */
 export type FightSummonActionType = 180 | 181 | 780 | 147 | 185 | 2144;
-/** Efecto visual suelto `<celda>,<gfx>,<tipoVisual>,<anim>,<nivel>` (`Fight.java:3384-3394`). */
+/** Efecto visual suelto `<celda>,<gfx>,<tipoVisual>,<anim>,<nivel>` (`Fight.java:3393-3403`). */
 export type FightVisualActionType = 208 | 228;
 /** Solo mensaje de registro (`GameActions.as:505-605,679-733`). */
 export type FightMessageActionType =
@@ -62,7 +62,7 @@ export const FIGHT_BUFF_ACTION_TYPES: readonly number[] = Object.freeze([
 ]);
 
 /**
- * Animación del lanzador en el 300 (`Fight.java:3355-3375`): número `n` → `"anim" + n`; `-1` →
+ * Animación del lanzador en el 300 (`Fight.java:3364-3384`): número `n` → `"anim" + n`; `-1` →
  * ninguna; `-2` → ninguna con efecto; lista `a~b` → un nombre por elemento (cada elemento entero
  * `n` pasa a `"anim" + n`, el resto se deja tal cual).
  */
@@ -86,7 +86,7 @@ export type FightAction =
   | { t: "mp"; type: FightMpActionType; targetId: number; delta: number }
   /** 103: `<idMuerto>` (`SocketManager.java:1180-1188`). */
   | { t: "die"; targetId: number }
-  /** 104: `params` vacío; placaje fallido del actor (`Fight.java:3689-3697`). */
+  /** 104: `params` vacío; placaje fallido del actor (`Fight.java:3698-3706`). */
   | { t: "tackle" }
   /** 4: `<objetivo>,<celda>` (`Effect.java:1231-1234`). */
   | { t: "teleport"; targetId: number; cell: number }
@@ -102,7 +102,7 @@ export type FightAction =
   | { t: "uncarry"; carriedId: number; cell: number }
   /** 950: `<objetivo>,<estado>,<0|1>` (`Effect.java:910`; `SocketManager.java:78-90`). */
   | { t: "state"; targetId: number; stateId: number; on: boolean }
-  /** 150: `<objetivo>,<turnos>[,1]`; `turns > 0` = invisible (`Fighter.java:1344`). */
+  /** 150: `<objetivo>,<turnos>[,1]`; `turns > 0` = invisible (`Fighter.java:1346`). */
   | { t: "invisible"; targetId: number; turns: number }
   /**
    * Alta de luchador: `params` es una entrada `GM` en formato pelea (`+<celda>;<dir>;...`),
@@ -111,7 +111,7 @@ export type FightAction =
   | { t: "summon"; type: FightSummonActionType; entry: GmEntry }
   /**
    * 300: `<hechizo>,<celda>,<gfx>,<nivel>,<tipoVisual>,<anim>,<delante 0|1>`
-   * (`Fight.java:3306,3355-3375`).
+   * (`Fight.java:3314,3364-3384`).
    */
   | {
       t: "spell";
@@ -125,14 +125,14 @@ export type FightAction =
     }
   /**
    * 301: crítico. `params` = `"0"` en el crítico de arma (`weapon: true`); si no, el visual del
-   * 300 sin leer (`Fight.java:3158,3290`).
+   * 300 sin leer (`Fight.java:3165,3298`).
    */
   | { t: "critical"; weapon: boolean; raw: string }
-  /** 302: `<hechizo>` (`Fight.java:3310`). */
+  /** 302: `<hechizo>` (`Fight.java:3318`). */
   | { t: "criticalFail"; spellId: number }
-  /** 303: `<celda>` (`Fight.java:3155-3170`). */
+  /** 303: `<celda>` (`Fight.java:3162-3177`). */
   | { t: "weapon"; cell: number }
-  /** 305: `params` vacío (`Fight.java:3155-3170`). */
+  /** 305: `params` vacío (`Fight.java:3162-3177`). */
   | { t: "weaponFail" }
   /**
    * 306: `<hechizo>,<celda>,<gfx>,<nivel>,1,<lanzador>`; el actor es el que la pisa
@@ -248,7 +248,7 @@ function values(params: string, min: number, what: string): string[] {
   return parts;
 }
 
-// fight/Fight.java:3363-3382 (`buildSpellVisualPacket`)
+// fight/Fight.java:3372-3391 (`buildSpellVisualPacket`)
 function parseSpellAnim(text: string): FightSpellAnim {
   if (text === "-1") return { kind: "none" };
   if (text === "-2") return { kind: "noneWithEffect" };
@@ -274,7 +274,7 @@ function parseFightActionOrThrow(type: number, params: string): FightAction {
     };
   }
   if (AP_TYPES.includes(type)) {
-    // fight/Fight.java:3324,3349 (el cierre `GA;102;<id>;<id>,-0` es 102 con delta 0)
+    // fight/Fight.java:3332,3358 (el cierre `GA;102;<id>;<id>,-0` es 102 con delta 0)
     const v = values(params, 2, `GA${type}`);
     return {
       t: "ap",
@@ -284,7 +284,7 @@ function parseFightActionOrThrow(type: number, params: string): FightAction {
     };
   }
   if (MP_TYPES.includes(type)) {
-    // fight/Fight.java:3797,5195
+    // fight/Fight.java:3806,5219
     const v = values(params, 2, `GA${type}`);
     return {
       t: "mp",
@@ -308,7 +308,7 @@ function parseFightActionOrThrow(type: number, params: string): FightAction {
     return { t: "summon", type: type as FightSummonActionType, entry };
   }
   if (VISUAL_TYPES.includes(type)) {
-    // fight/Fight.java:3384-3402 (`sendSpellVisualEffect`)
+    // fight/Fight.java:3393-3411 (`sendSpellVisualEffect`)
     const v = values(params, 5, `GA${type}`);
     return {
       t: "visual",
@@ -364,14 +364,14 @@ function parseFightActionOrThrow(type: number, params: string): FightAction {
       // common/SocketManager.java:1052-1075 (`GA;0`)
       return { t: "reject" };
     case 1:
-      // fight/Fight.java:3673-3722 (`onFighterDeplace`)
+      // fight/Fight.java:3682-3731 (`onFighterDeplace`)
       if (params === "") fail("GA1: camino vacio");
       return { t: "move", path: params };
     case 103:
       // common/SocketManager.java:1180-1188
       return { t: "die", targetId: int(params, "GA103.target") };
     case 104:
-      // fight/Fight.java:3689-3697 (placaje fallido)
+      // fight/Fight.java:3698-3706 (placaje fallido)
       return { t: "tackle" };
     case 4: {
       // fight/spells/Effect.java:1231-1234
@@ -426,7 +426,7 @@ function parseFightActionOrThrow(type: number, params: string): FightAction {
       };
     }
     case 150: {
-      // fight/Fighter.java:1344; dofus/aks/GameActions.as:693-726
+      // fight/Fighter.java:1346; dofus/aks/GameActions.as:693-726
       const v = values(params, 2, "GA150");
       return {
         t: "invisible",
@@ -435,7 +435,7 @@ function parseFightActionOrThrow(type: number, params: string): FightAction {
       };
     }
     case 300: {
-      // fight/Fight.java:3314,3363-3382
+      // fight/Fight.java:3322,3372-3391
       const v = values(params, 7, "GA300");
       return {
         t: "spell",
@@ -449,16 +449,16 @@ function parseFightActionOrThrow(type: number, params: string): FightAction {
       };
     }
     case 301:
-      // fight/Fight.java:3166 (arma, `"0"`), :3318 (hechizo, mismo visual del 300)
+      // fight/Fight.java:3173 (arma, `"0"`), :3318 (hechizo, mismo visual del 300)
       return { t: "critical", weapon: params === "0", raw: params };
     case 302:
-      // fight/Fight.java:3298
+      // fight/Fight.java:3306
       return { t: "criticalFail", spellId: int(params.trim(), "GA302.spell") };
     case 303:
-      // fight/Fight.java:3163
+      // fight/Fight.java:3170
       return { t: "weapon", cell: int(params.trim(), "GA303.cell") };
     case 305:
-      // fight/Fight.java:3090,3111,3153
+      // fight/Fight.java:3097,3118,3160
       return { t: "weaponFail" };
     case 306:
     case 307: {

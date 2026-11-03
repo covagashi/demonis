@@ -4,9 +4,9 @@
  * (`docs/heroes.md` §11). Una a la vez (I11); cada paso sale por la sesión que lo hace (I8).
  *
  * Etapas (tabla «Transferencia de objetos entre héroes» del sprint 20):
- * 1. `invite`: `ER1|<idOtro>` por quien eligió el usuario (`GameClient.java:5710-5741`); espera
+ * 1. `invite`: `ER1|<idOtro>` por quien eligió el usuario (`GameClient.java:5727-5758`); espera
  *    `exchange.peerId` = el otro en los dos lados (`ERK`, `SocketManager.java:1595-1600`).
- * 2. `accept`: `EA` por el otro (`GameClient.java:3228-3250`); espera `phase: "open"` en los dos
+ * 2. `accept`: `EA` por el otro (`GameClient.java:3245-3267`); espera `phase: "open"` en los dos
  *    (`ECK1`).
  * 3. `add`, por pila: `EMO+<guid decimal>|<cantidad>` por el donante; espera el contenido exacto
  *    en los dos lados (local del donante y distante del receptor), sin nada más y kamas 0.
@@ -483,7 +483,7 @@ export function createInventoryTransfer(
       }
 
       // 1. Invitación: una sola, por quien eligió el usuario (el staff no puede ser invitado por
-      // un no-staff, `GameClient.java:5723-5728`). Nunca se invierte ni se repite.
+      // un no-staff, `GameClient.java:5740-5745`). Nunca se invierte ni se repite.
       enter("invite");
       const [inviting, invited] =
         inviter === "target" ? [recipient, donor] : [donor, recipient];

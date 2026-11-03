@@ -5,7 +5,7 @@
  *
  * "Transferir todo" no tiene paquete propio: el cliente Flash manda un `EMO` por objeto
  * (`Exchange.movementItems`, AS2 `Exchange.as:49-62`); el servidor los atiende en
- * `GameClient.java:5396-5800`. Rechaza los objetos ligados sin responder nada, por eso una
+ * `GameClient.java:5413-5817`. Rechaza los objetos ligados sin responder nada, por eso una
  * confirmación que no llega en `timeoutMs` se cuenta como omitida y el lote sigue.
  *
  * La confirmación se lee del estado, no de un paquete concreto: un `+` está confirmado cuando

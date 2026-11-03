@@ -1,6 +1,6 @@
 /**
  * Intenciones del taller de artesanía (sprint 24 T3). Fuentes relativas a `02-game/src/`:
- * `EMO+`/`EMO-` (`game/GameClient.java:4829-4869`), `EK` (`:3744-3756`), `EMR`/`EMr`
+ * `EMO+`/`EMO-` (`game/GameClient.java:4846-4886`), `EK` (`:3744-3756`), `EMR`/`EMr`
  * (`:4870-4882`) y `EL` (`:4006-4010`). Los guids van en decimal en el cable; el inventario ya
  * guarda el guid como número. Demonis no exige herramienta (`DemonisJobs.TOOLLESS`).
  */

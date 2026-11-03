@@ -5,7 +5,7 @@
  * `fixtures/golden/move/*.jsonl`, formato C9) con los que calcula `findPath` + `encodePath` desde
  * la misma celda de origen al mismo destino y con el mismo modo (`AR`: 8 direcciones solo si
  * `restrictions & 0x2000`). La celda de origen sale del eco del servidor
- * (`GA<id>;1;<actor>;a<origen><bloques>`, `GameClient.java:6765-6774`), que es la posición real
+ * (`GA<id>;1;<actor>;a<origen><bloques>`, `GameClient.java:6782-6791`), que es la posición real
  * del personaje cuando se aceptó el movimiento.
  *
  * Salida: `exact=<n> sameLength=<m> mismatches=<k>`. `exact` = misma cadena de bloques;

@@ -59,7 +59,7 @@
     "prefix": "As",
     "dir": "in",
     "family": "account",
-    "java": "client/Player.java:2877-2921",
+    "java": "client/Player.java:2878-2922",
     "note": "3.7"
   },
   {
@@ -73,7 +73,7 @@
     "prefix": "BD",
     "dir": "in",
     "family": "basic",
-    "java": "game/GameClient.java:2225-2234",
+    "java": "game/GameClient.java:2239-2248",
     "note": "BT<msEpoch>, BD<anio>|<mes>|<dia>"
   },
   {
@@ -87,7 +87,7 @@
     "prefix": "BT",
     "dir": "in",
     "family": "basic",
-    "java": "game/GameClient.java:2225-2234",
+    "java": "game/GameClient.java:2239-2248",
     "note": "BT<msEpoch>, BD<anio>|<mes>|<dia>"
   },
   {
@@ -374,7 +374,7 @@
     "prefix": "FC",
     "dir": "in",
     "family": "fight",
-    "java": "game/GameClient.java:7491",
+    "java": "game/GameClient.java:7511",
     "note": "FC"
   },
   {
@@ -437,7 +437,7 @@
     "prefix": "GDD",
     "dir": "in",
     "family": "map",
-    "java": "game/GameClient.java:7291",
+    "java": "game/GameClient.java:7308",
     "note": "GDD<capabilitiesCompiladas>"
   },
   {
@@ -486,7 +486,7 @@
     "prefix": "GE",
     "dir": "in",
     "family": "fight",
-    "java": "fight/Fight.java:5251-6620",
+    "java": "fight/Fight.java:5275-6645",
     "note": "GE<msDuracion>[;<estrellas>]|<idIniciador>|<tipo>|<fila>|<fila>..."
   },
   {
@@ -549,7 +549,7 @@
     "prefix": "GTL",
     "dir": "in",
     "family": "fight",
-    "java": "fight/Fight.java:6977-6984",
+    "java": "fight/Fight.java:7002-7009",
     "note": "GTL|<id>|<id>... + \\0"
   },
   {
@@ -619,7 +619,7 @@
     "prefix": "HS",
     "dir": "in",
     "family": "heroes",
-    "java": "game/GameClient.java:584",
+    "java": "game/GameClient.java:597",
     "note": "HS<ticket> ticket de cambio de personaje"
   },
   {
@@ -808,7 +808,7 @@
     "prefix": "OrM",
     "dir": "in",
     "family": "item",
-    "java": "game/GameClient.java:8505-8577",
+    "java": "game/GameClient.java:8525-8597",
     "note": "Barra de accesos rápidos de objetos (inventory_shortcuts)"
   },
   {
@@ -955,14 +955,14 @@
     "prefix": "SC",
     "dir": "in",
     "family": "spell",
-    "java": "fight/Fight.java:1951-1981",
+    "java": "fight/Fight.java:1956-1986",
     "note": "**Cambio de control** (OneWindows, invocación controlada, compañero)"
   },
   {
     "prefix": "SF",
     "dir": "in",
     "family": "spell",
-    "java": "game/GameClient.java:9990",
+    "java": "game/GameClient.java:10012",
     "note": "mover / quitar de la barra / interfaz olvidar"
   },
   {
@@ -983,14 +983,14 @@
     "prefix": "SM",
     "dir": "in",
     "family": "spell",
-    "java": "game/GameClient.java:9990",
+    "java": "game/GameClient.java:10012",
     "note": "mover / quitar de la barra / interfaz olvidar"
   },
   {
     "prefix": "SR",
     "dir": "in",
     "family": "spell",
-    "java": "game/GameClient.java:9990",
+    "java": "game/GameClient.java:10012",
     "note": "mover / quitar de la barra / interfaz olvidar"
   },
   {
@@ -1011,7 +1011,7 @@
     "prefix": "TC",
     "dir": "in",
     "family": "basic",
-    "java": "other/Action.java:1278",
+    "java": "other/Action.java:1284",
     "note": "TC<id>|<celdas> empezar tutorial o minijuego (respuesta TV)"
   },
   {
@@ -1074,56 +1074,56 @@
     "prefix": "XE",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:1649",
+    "java": "game/GameClient.java:1662",
     "note": "Bestiario **antiguo** por paquetes (el actual no los usa)"
   },
   {
     "prefix": "XF",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:1649",
+    "java": "game/GameClient.java:1662",
     "note": "Bestiario **antiguo** por paquetes (el actual no los usa)"
   },
   {
     "prefix": "XR",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:1649",
+    "java": "game/GameClient.java:1662",
     "note": "Bestiario **antiguo** por paquetes (el actual no los usa)"
   },
   {
     "prefix": "Xr",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:1649",
+    "java": "game/GameClient.java:1662",
     "note": "Bestiario **antiguo** por paquetes (el actual no los usa)"
   },
   {
     "prefix": "YAM",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:528-549",
+    "java": "game/GameClient.java:541-562",
     "note": "YEM|<mapId>|<dir>:<celda>,... / YAM|..."
   },
   {
     "prefix": "YDC",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:498-522",
+    "java": "game/GameClient.java:511-535",
     "note": "YDC|<clase>|<secundaria>|<permitidas,coma>"
   },
   {
     "prefix": "YEM",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:528-549",
+    "java": "game/GameClient.java:541-562",
     "note": "YEM|<mapId>|<dir>:<celda>,... / YAM|..."
   },
   {
     "prefix": "YFM",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:386",
+    "java": "game/GameClient.java:389",
     "note": "Forjamagia moderna"
   },
   {
@@ -1172,7 +1172,7 @@
     "prefix": "YRC",
     "dir": "in",
     "family": "demonis",
-    "java": "client/Player.java:2418",
+    "java": "client/Player.java:2419",
     "note": "YRC1|<modo de color>|<activo> escudo rúnico, al entrar"
   },
   {
@@ -1186,7 +1186,7 @@
     "prefix": "ZHA",
     "dir": "in",
     "family": "demonis",
-    "java": "feature/achievements/AchievementRuntime.java:159-224",
+    "java": "feature/achievements/AchievementRuntime.java:177-242",
     "note": "Logros (lista, detalle, recompensas, seguidos, contador)"
   },
   {
@@ -1228,21 +1228,21 @@
     "prefix": "bOC",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:671-674",
+    "java": "game/GameClient.java:684-687",
     "note": "bOC<puntos>^<precio> cambio de clase, cerrar panel, nombre confirmado"
   },
   {
     "prefix": "bV",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:671-674",
+    "java": "game/GameClient.java:684-687",
     "note": "bOC<puntos>^<precio> cambio de clase, cerrar panel, nombre confirmado"
   },
   {
     "prefix": "bn",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:671-674",
+    "java": "game/GameClient.java:684-687",
     "note": "bOC<puntos>^<precio> cambio de clase, cerrar panel, nombre confirmado"
   },
   {
@@ -1445,7 +1445,7 @@
     "prefix": "w",
     "dir": "in",
     "family": "demonis",
-    "java": "game/GameClient.java:588-759",
+    "java": "game/GameClient.java:601-772",
     "note": "wEa;<precio>, wEc;<precio>, wEn;<precio>, wg<anuncio>, wr... (toniques)"
   },
   {

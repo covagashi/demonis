@@ -79,7 +79,7 @@ export interface CharCreatedPacket {
 
 /**
  * `AAE<c>`: `a` nombre en uso o inválido, `f` 5 personajes, `F` fallo, `n` nombre vacío al
- * renombrar (`common/SocketManager.java:165-189,2988-2991`; `client/Player.java:7817,7821`).
+ * renombrar (`common/SocketManager.java:165-189,2988-2991`; `client/Player.java:7822,7826`).
  */
 export interface CharCreateErrorPacket {
   kind: "char.createError";
@@ -93,7 +93,7 @@ export interface CharDeleteErrorPacket {
 
 /**
  * `ASK|<id>|<nombre>|<nivel>|<clase o -1>|<sexo>|<gfx>|<c1hex>|<c2hex>|<c3hex>|<objetos>`
- * (`common/SocketManager.java:257-279`; `client/Player.java:3293-3302`).
+ * (`common/SocketManager.java:257-279`; `client/Player.java:3294-3303`).
  */
 export interface CharSelectedPacket {
   kind: "char.selected";
@@ -205,7 +205,7 @@ function parseCreated(): CharCreatedPacket {
   return { kind: "char.created" };
 }
 
-// common/SocketManager.java:165-189,2988-2991; client/Player.java:7817,7821
+// common/SocketManager.java:165-189,2988-2991; client/Player.java:7822,7826
 function parseCreateError(line: string): CharCreateErrorPacket {
   return {
     kind: "char.createError",
@@ -218,7 +218,7 @@ function parseDeleteError(): CharDeleteErrorPacket {
   return { kind: "char.deleteError" };
 }
 
-// common/SocketManager.java:257-279; client/Player.java:3293-3302
+// common/SocketManager.java:257-279; client/Player.java:3294-3303
 function parseSelected(line: string): CharSelectedPacket {
   const parts = splitAtLeast(line, "|", 11, "ASK");
   if (parts[0] !== "ASK") fail("ASK: prefijo inesperado");
@@ -272,7 +272,7 @@ export const CHAR_ENTRIES: readonly FamilyEntry<CharPacket>[] = [
     prefix: "AAE",
     kind: "char.createError",
     source:
-      "common/SocketManager.java:165-189,2988-2991; client/Player.java:7817,7821",
+      "common/SocketManager.java:165-189,2988-2991; client/Player.java:7822,7826",
     parse: parseCreateError,
   },
   {
@@ -285,7 +285,7 @@ export const CHAR_ENTRIES: readonly FamilyEntry<CharPacket>[] = [
     prefix: "ASK",
     kind: "char.selected",
     source:
-      "common/SocketManager.java:257-279; client/Player.java:3293-3302; object/GameObject.java:867-874",
+      "common/SocketManager.java:257-279; client/Player.java:3294-3303; object/GameObject.java:867-874",
     parse: parseSelected,
   },
   {

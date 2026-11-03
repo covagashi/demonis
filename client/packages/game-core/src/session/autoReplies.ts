@@ -107,7 +107,7 @@ export function autoReplies(
         { type: "openGame", host: packet.host, port: packet.port },
       ];
 
-    // 02-game/src/game/GameClient.java:132,2132-2168
+    // 02-game/src/game/GameClient.java:132,2145-2181
     case "game.hello": {
       const ticket = next.account?.ticket ?? null;
       if (ticket === null) return [];
@@ -117,7 +117,7 @@ export function autoReplies(
       return [send(out.game.ticket(id))];
     }
 
-    // 02-game/src/game/GameClient.java:2155-2161
+    // 02-game/src/game/GameClient.java:2168-2174
     case "account.ticketAccepted":
       if (packet.encrypted) return [{ type: "closeLink" }];
       return [
@@ -126,7 +126,7 @@ export function autoReplies(
         send(out.game.characterList()),
       ];
 
-    // 02-game/src/common/SocketManager.java:151-163; GameClient.java:2090-2102
+    // 02-game/src/common/SocketManager.java:151-163; GameClient.java:2103-2115
     case "char.list": {
       if (prev.phase === "entering" || next.phase !== "entering") return [];
       const wanted = prev.account?.autoSelect.characterId ?? null;
@@ -136,22 +136,22 @@ export function autoReplies(
         : [send(out.game.selectCharacter(chosen.id))];
     }
 
-    // 02-game/src/common/SocketManager.java:257-279; fight/Fight.java:1983-2008 (ASK en el mundo).
+    // 02-game/src/common/SocketManager.java:257-279; fight/Fight.java:1988-2013 (ASK en el mundo).
     // `YSS1` antes de `GC1`: sin él el game 1.8.102 no crea la partida
-    // (02-game/src/game/GameClient.java:396-404,6378-6382).
+    // (02-game/src/game/GameClient.java:401-409,6395-6399).
     case "char.selected":
       return prev.phase === "world"
         ? []
         : [send(out.game.soulStoneSlot()), send(out.game.gameCreate())];
 
-    // `GD` pide el mapa completo y descifrado (02-game/src/game/GameClient.java:6326-6328) y va
+    // `GD` pide el mapa completo y descifrado (02-game/src/game/GameClient.java:6343-6345) y va
     // antes del `GI`. Un `GI` por `GDM`: el servidor ignora el segundo en menos de 800 ms
-    // (02-game/src/game/GameClient.java:6340-6366).
+    // (02-game/src/game/GameClient.java:6357-6383).
     case "map.data":
       return [send(out.game.mapFull()), send(out.game.extraInfo())];
 
     // Sprint 29: el servidor no manda `YEM` solo; `YEQ` tras cada carga de mapa fuera de pelea
-    // (02-game/src/game/GameClient.java:477-479, 542-545: sin respuesta en pelea).
+    // (02-game/src/game/GameClient.java:490-492, 542-545: sin respuesta en pelea).
     case "map.loaded":
       return prev.map?.loaded !== true &&
         next.map?.loaded === true &&

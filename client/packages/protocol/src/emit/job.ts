@@ -3,15 +3,15 @@ import { wireInt } from "./numbers";
 /** Emisores de oficios (sprint 21 T5) y de artesanía (sprint 24 T3). Fuentes relativas a `02-game/src/`. */
 export interface JobOut {
   /**
-   * `JO<indiceCliente>|<bits>|<casillasPublicas>` (`game/GameClient.java:8462-8476`);
+   * `JO<indiceCliente>|<bits>|<casillasPublicas>` (`game/GameClient.java:8482-8496`);
    * bits 1 barato, 2 gratis si falla, 4 sin recursos.
    */
   options(clientIndex: number, bits: number, publicSlots: number): string;
-  /** `EMR<n>`: repetir la fabricación `n` veces (`game/GameClient.java:4870-4876`). */
+  /** `EMR<n>`: repetir la fabricación `n` veces (`game/GameClient.java:4887-4893`). */
   craftRepeat(times: number): string;
-  /** `EMr`: interrumpir la serie (`game/GameClient.java:4877-4882`). */
+  /** `EMr`: interrumpir la serie (`game/GameClient.java:4894-4899`). */
   stopRepeat(): string;
-  /** `EL`: volver a poner los ingredientes de la última receta (`game/GameClient.java:4006-4010`). */
+  /** `EL`: volver a poner los ingredientes de la última receta (`game/GameClient.java:4023-4027`). */
   replay(): string;
 }
 

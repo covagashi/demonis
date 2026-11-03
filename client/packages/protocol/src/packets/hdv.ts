@@ -321,7 +321,7 @@ function parseLine(chunk: string): HdvLine {
   return lineFromFields(lineId, effects, p1, p10, p100, templateId);
 }
 
-// common/SocketManager.java:2451-2460; game/GameClient.java:3658-3695
+// common/SocketManager.java:2451-2460; game/GameClient.java:3675-3712
 function parseTemplates(line: string): HdvTemplatesPacket {
   const [type, list] = splitExact(rest(line, "EHL"), "|", 2, "EHL");
   return {
@@ -355,7 +355,7 @@ function parsePrice(line: string): HdvPricePacket {
   };
 }
 
-// common/SocketManager.java:2419-2424; game/GameClient.java:3610-3615; hdv/HdvLine.java:155-161
+// common/SocketManager.java:2419-2424; game/GameClient.java:3627-3632; hdv/HdvLine.java:155-161
 function parseLineUpdate(line: string): HdvLineUpdatePacket {
   const body = rest(line, "EHm");
   const sign = body.charAt(0);
@@ -382,7 +382,7 @@ function parseLineUpdate(line: string): HdvLineUpdatePacket {
   };
 }
 
-// common/SocketManager.java:2426-2431; game/GameClient.java:3639,3647,3737
+// common/SocketManager.java:2426-2431; game/GameClient.java:3656,3664,3754
 function parseTemplateUpdate(line: string): HdvTemplateUpdatePacket {
   const body = rest(line, "EHM");
   const sign = body.charAt(0);
@@ -394,7 +394,7 @@ function parseTemplateUpdate(line: string): HdvTemplateUpdatePacket {
   };
 }
 
-// game/GameClient.java:3696-3740
+// game/GameClient.java:3713-3757
 function parseSearch(line: string): HdvSearchPacket {
   const body = rest(line, "EHS");
   if (body !== "" && body !== "K") fail(`EHS: sufijo invalido ${body}`);
@@ -416,7 +416,7 @@ export function parseHdvOffers(body: string): HdvOffersPacket {
   };
 }
 
-// game/GameClient.java:4817; common/SocketManager.java:1633-1640; hdv/HdvEntry.java:82-89
+// game/GameClient.java:4834; common/SocketManager.java:1633-1640; hdv/HdvEntry.java:82-89
 function parseOfferAdded(line: string): HdvOfferAddedPacket {
   return {
     kind: "exchange.hdvOfferAdded",
@@ -424,7 +424,7 @@ function parseOfferAdded(line: string): HdvOfferAddedPacket {
   };
 }
 
-// game/GameClient.java:4724; common/SocketManager.java:1633-1640
+// game/GameClient.java:4741; common/SocketManager.java:1633-1640
 function parseOfferRemoved(line: string): HdvOfferRemovedPacket {
   return {
     kind: "exchange.hdvOfferRemoved",
@@ -590,7 +590,7 @@ function parseItemSet(line: string): ItemSetPacket {
 }
 
 const HDV_SOURCE =
-  "common/SocketManager.java:2419-2486; game/GameClient.java:3530-3740";
+  "common/SocketManager.java:2419-2486; game/GameClient.java:3547-3757";
 
 function entry(
   prefix: string,
@@ -612,13 +612,13 @@ export const HDV_ENTRIES: readonly FamilyEntry<HdvPacket>[] = [
   entry(
     "EmK+",
     "exchange.hdvOfferAdded",
-    "game/GameClient.java:4817; hdv/HdvEntry.java:82-89",
+    "game/GameClient.java:4834; hdv/HdvEntry.java:82-89",
     parseOfferAdded,
   ),
   entry(
     "EmK-",
     "exchange.hdvOfferRemoved",
-    "game/GameClient.java:4724; common/SocketManager.java:1633-1640",
+    "game/GameClient.java:4741; common/SocketManager.java:1633-1640",
     parseOfferRemoved,
   ),
   entry(

@@ -2,21 +2,21 @@ import { wireInt } from "./numbers";
 
 /**
  * Emisores del inventario (sprint 21 T3). Fuentes relativas a `02-game/src/` (1.8.102): el
- * despacho por segunda letra está en `game/GameClient.java:8536-8590` (`parseObjectPacket`).
+ * despacho por segunda letra está en `game/GameClient.java:8556-8610` (`parseObjectPacket`).
  * Los guids van en decimal (el de `ASK`/`OAKO` llega en hex y el protocolo ya lo convierte).
  */
 export interface ItemOut {
   /**
    * `OM<guid>|<posición>[|<cantidad>]`; posición `-1` = mochila. La cantidad solo viaja si se da
-   * (`game/GameClient.java:8752-8790`, `movementObject`).
+   * (`game/GameClient.java:8772-8810`, `movementObject`).
    */
   move(guid: number, position: number, quantity?: number): string;
-  /** `Od<guid>|<cantidad>`: destruir (`game/GameClient.java:8652`, `destroyObject`). */
+  /** `Od<guid>|<cantidad>`: destruir (`game/GameClient.java:8672`, `destroyObject`). */
   destroy(guid: number, quantity: number): string;
-  /** `OD<guid>|<cantidad>`: tirar al suelo (`game/GameClient.java:8693`, `dropObject`). */
+  /** `OD<guid>|<cantidad>`: tirar al suelo (`game/GameClient.java:8713`, `dropObject`). */
   drop(guid: number, quantity: number): string;
   /**
-   * `OU<guid>|<idObjetivo o vacío>|<celda o vacío>|<cantidad>` (`game/GameClient.java:9312`,
+   * `OU<guid>|<idObjetivo o vacío>|<celda o vacío>|<cantidad>` (`game/GameClient.java:9332`,
    * `useObject`).
    */
   use(
@@ -27,7 +27,7 @@ export interface ItemOut {
   ): string;
   /**
    * `xE<n>|<icono>|<nombre>`: crea el conjunto `n` (0 a 9) o, si existe, solo lo renombra
-   * (`game/GameClient.java:1362-1394`).
+   * (`game/GameClient.java:1375-1407`).
    */
   quickSetEdit(index: number, icon: number, name: string): string;
   /** `xS<n>`: guarda el equipo actual en un conjunto existente. */

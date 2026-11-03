@@ -26,7 +26,7 @@ export interface MoveActionPacket {
 export type MovePacket = MoveActionPacket;
 
 // common/SocketManager.java:1840-1850 (difusión al mapa), :1052-1075 (rechazo `GA;0`),
-// :1407-1410 (`GA;2;<id>;`); game/GameClient.java:6685,6834-6837
+// :1407-1410 (`GA;2;<id>;`); game/GameClient.java:6702,6851-6854
 function parseAction(line: string): MoveActionPacket {
   const [gaIdText, typeText, actorText, ...more] = rest(line, "GA").split(";");
   return {
@@ -50,7 +50,7 @@ export const MOVE_ENTRIES: readonly FamilyEntry<MovePacket>[] = [
     prefix: "GA",
     kind: "move.action",
     source:
-      "common/SocketManager.java:1052-1075,1407-1410,1840-1850; game/GameClient.java:6685,6834-6837",
+      "common/SocketManager.java:1052-1075,1407-1410,1840-1850; game/GameClient.java:6702,6851-6854",
     parse: parseAction,
   },
 ];

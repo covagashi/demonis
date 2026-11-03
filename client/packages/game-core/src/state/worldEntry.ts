@@ -1,8 +1,8 @@
 /**
  * Lo mínimo que se guarda de los paquetes de entrada al juego y al mapa (sprint 32 T4.1).
  * Fuentes relativas a `02-game/src/`: `eL` (`client/Player.java:903-907`), `ZS`
- * (`common/SocketManager.java:281-285`), `YRC` (`client/Player.java:2418`), `GDD`
- * (`game/GameClient.java:7354`) y `EW` (`client/Player.java:7382-7416`). `al` (estado de las
+ * (`common/SocketManager.java:281-285`), `YRC` (`client/Player.java:2419`), `GDD`
+ * (`server/game/src/game/handler/GamePackets.kt:1000`; Demonis 1.14.8 ya no lo envía) y `EW` (`client/Player.java:7387-7421`). `al` (estado de las
  * subáreas, `common/SocketManager.java:293-297`) se parsea y no deja rastro: va con la conquista,
  * excluida del cliente.
  */

@@ -1,6 +1,6 @@
 /**
  * Intenciones de gremio (sprint 23 T5). Envían `gC`, `gV`, `gI*`, `gJ*`, `gK`, `gP` y `gE*`
- * (`game/GameClient.java:7623-8330`, en `02-game/src`). Los derechos se comprueban aquí con la
+ * (`game/GameClient.java:7643-8350`, en `02-game/src`). Los derechos se comprueban aquí con la
  * regla del servidor (`guild/rights.ts`); sin el derecho la intención se rechaza sin enviar nada.
  */
 
@@ -25,9 +25,9 @@ import type {
 
 /** Longitud máxima de un nombre de personaje. */
 const NAME_MAX = 40;
-/** Longitud máxima del nombre de un gremio (`GameClient.java:7756`); el resto lo valida el servidor con `gCEan`. */
+/** Longitud máxima del nombre de un gremio (`GameClient.java:7776`); el resto lo valida el servidor con `gCEan`. */
 const GUILD_NAME_MAX = 20;
-/** Máximo de la nota y el anuncio (`GameClient.java:8001`). */
+/** Máximo de la nota y el anuncio (`GameClient.java:8021`). */
 const TEXT_MAX = 2048;
 /** Máximo de `%` de XP que se puede dar al gremio (`GuildMember.setAllRights`). */
 const XP_PERCENT_MAX = 90;
@@ -125,7 +125,7 @@ export function kickFromGuildIntent(
 }
 
 /**
- * `gP<id>|<rango>|<%xp>|<derechos>` (`GameClient.java:8203-8285`). Se compara con la fila de
+ * `gP<id>|<rango>|<%xp>|<derechos>` (`GameClient.java:8223-8305`). Se compara con la fila de
  * `members` (hay que haber pedido `gIM`): rango con `RANK`, derechos con `RIGHT`, XP de otro con
  * `ALLXP` y la propia con `HISXP`. El líder (`rights == 1`) puede todo. Un miembro sin ese
  * derecho no puede tocar al líder (rango 1).
@@ -177,7 +177,7 @@ function editText(
   const guild = state.social.guild;
   if (guild === null) return refuse(state, "noGuild");
   if (!can(guild.myRights, flag)) return refuse(state, "noRights");
-  // El servidor cambia `|` y NUL por espacio, recorta y corta a 2048 (`GameClient.java:8000-8004`).
+  // El servidor cambia `|` y NUL por espacio, recorta y corta a 2048 (`GameClient.java:8020-8024`).
   const clean = text.replace(/[|\0\r\n]/g, " ").trim();
   if (clean.length > TEXT_MAX) return refuse(state, "tooLong");
   return send(state, build(clean));
@@ -210,7 +210,7 @@ export function editGuildAnnounceIntent(
 }
 
 /**
- * `gC<fondo>|<colorFondo>|<símbolo>|<colorSímbolo>|<nombre>` (`GameClient.java:7733-7819`).
+ * `gC<fondo>|<colorFondo>|<símbolo>|<colorSímbolo>|<nombre>` (`GameClient.java:7753-7839`).
  * Solo con el panel abierto (`gn`).
  */
 export function createGuildIntent(

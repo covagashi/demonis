@@ -37,7 +37,7 @@ export interface AccountLeaderInfoPacket {
 }
 
 /**
- * `SC` vacío (Demonis, `fight/Fight.java:1973`) o `SC<hechizo>;<turnos>` (`dofus/aks/Spells.as:164-185`).
+ * `SC` vacío (Demonis, `fight/Fight.java:1978`) o `SC<hechizo>;<turnos>` (`dofus/aks/Spells.as:164-185`).
  * Vacío: los dos campos `null` y el reducer no hace nada.
  */
 export interface SpellCooldownPacket {
@@ -121,7 +121,7 @@ function parseLeaderInfo(line: string): AccountLeaderInfoPacket {
   };
 }
 
-// fight/Fight.java:1972,1993,2039 (`SC` vacío); dofus/aks/Spells.as:164-185 (`SC<hechizo>;<turnos>`)
+// fight/Fight.java:1977,1998,2044 (`SC` vacío); dofus/aks/Spells.as:164-185 (`SC<hechizo>;<turnos>`)
 function parseSpellCooldown(line: string): SpellCooldownPacket {
   const body = rest(line, "SC");
   if (body === "") {
@@ -203,7 +203,7 @@ export const CONTROL_ENTRIES: readonly FamilyEntry<ControlPacket>[] = [
   {
     prefix: "SC",
     kind: "spell.cooldown",
-    source: "fight/Fight.java:1972,1993,2039",
+    source: "fight/Fight.java:1977,1998,2044",
     parse: parseSpellCooldown,
   },
   {

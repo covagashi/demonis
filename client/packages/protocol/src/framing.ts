@@ -4,7 +4,7 @@
  *
  * - S->C: cada mensaje UTF-8 termina en `0x00`; llegan varios por trozo TCP o uno partido en
  *   varios (`login/LoginServer.java:29`, `game/GameServer.java:54-55`,
- *   `area/map/GameMap.java:1441-1447`). Se corta SIEMPRE sobre bytes y solo después se
+ *   `area/map/GameMap.java:1450-1456`). Se corta SIEMPRE sobre bytes y solo después se
  *   decodifica, porque un carácter multibyte puede quedar partido entre dos trozos.
  * - C->S: `UTF-8(línea) + 0x0A 0x00` (mismos ficheros, decoder `\n\0`).
  * - Primer mensaje S->C: política XML, que empieza por `<?xml`

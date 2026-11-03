@@ -107,7 +107,7 @@ describe("grid", () => {
       const { x, y } = cellToXY(id, W);
       expect(xyToCell(x, y, W)).toBe(id);
     }
-    // Coordenadas negativas: x*w + y*(w-1) (PathFinding.java:2631-2634).
+    // Coordenadas negativas: x*w + y*(w-1) (PathFinding.java:2630-2633).
     expect(xyToCell(1, -1, W)).toBe(1);
     expect(xyToCell(14, -14, W)).toBe(14);
     expect(xyToCell(0, -1, W)).toBe(-14);

@@ -1,7 +1,7 @@
 /**
  * Intenciones de navegación de Demonis (sprint 29 T3): `edgeQuery` (`YEQ`), `edgeGo` (`YED`),
  * `autopilotTo` (`YAP`) y `autopilotCancel` (`YAC`). Fuentes relativas a `02-game/src/`:
- * `game/GameClient.java:410-426` (`YAC`), `451-467` (`YAP`), `469-475` (`YED`), `477-479` (`YEQ`).
+ * `game/GameClient.java:415-431` (`YAC`), `451-467` (`YAP`), `469-475` (`YED`), `477-479` (`YEQ`).
  * Todas son de fuera de pelea. `YEQ` también se manda sola al terminar la carga de un mapa
  * (`session/autoReplies.ts`): el servidor no manda `YEM` por su cuenta.
  */

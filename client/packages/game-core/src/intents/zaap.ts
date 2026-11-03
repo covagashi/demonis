@@ -1,8 +1,8 @@
 /**
  * Intenciones de zaap y zaapi (sprint 24 T2). Fuentes relativas a `02-game/src/`: `WU` y `Wu`
- * (`game/GameClient.java:10108,10111,10127-10161`), `WV` y `Wv` (`:10117,10120,10171-10177`).
+ * (`game/GameClient.java:10130,10133,10149-10183`), `WV` y `Wv` (`:10117,10120,10171-10177`).
  * El servidor calla si no hay kamas, si es el mapa actual o si el zaap no se conoce
- * (`client/Player.java:5637-5650`): se rechaza en local y se vigila el silencio con
+ * (`client/Player.java:5642-5655`): se rechaza en local y se vigila el silencio con
  * `ZAAP_SILENCE_TIMEOUT_MS` (`movement/scheduler.ts`).
  */
 

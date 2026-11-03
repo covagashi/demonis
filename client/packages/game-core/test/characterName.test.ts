@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { validateCharacterName } from "../src/rules/characterName";
 
-// Reglas exactas del servidor: 02-game/src/game/GameClient.java:1880-1919.
+// Reglas exactas del servidor: 02-game/src/game/GameClient.java:1893-1932.
 describe("validateCharacterName", () => {
   it('validateCharacterName: accepts "aeren" and "bou-ftou"', () => {
     expect(validateCharacterName("aeren")).toEqual({ ok: true });

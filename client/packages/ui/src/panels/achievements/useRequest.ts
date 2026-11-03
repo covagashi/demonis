@@ -3,7 +3,7 @@
  * contesta con un paquete nuevo, y el reducer crea un objeto nuevo en el trozo de estado que toca.
  * Una petición está «cargando» mientras ese trozo conserve la identidad que tenía al enviarla, y
  * pasa a «error» si pasan `ACHIEVEMENTS_TIMEOUT_MS` sin respuesta (el servidor ignora en silencio
- * los `.succes` pegados, ver `AchievementRuntime.java:190`).
+ * los `.succes` pegados, ver `AchievementRuntime.java:208`).
  */
 
 import { useCallback, useEffect, useState } from "react";

@@ -92,8 +92,8 @@ function applyMove(
   let next = moved.state;
   if (actor !== undefined) {
     next = patchFighter(next, actorId, { cell: actor.cell, dir: actor.dir });
-    // El servidor mueve al llevado con el porteador sin `GA` (`Fight.java:3807-3812`) y rompe
-    // el vínculo si se mueve el llevado (`Fight.java:3762-3774`).
+    // El servidor mueve al llevado con el porteador sin `GA` (`Fight.java:3816-3821`) y rompe
+    // el vínculo si se mueve el llevado (`Fight.java:3771-3783`).
     const self = next.fight?.fighters.get(actorId);
     if (self?.carriedBy != null) {
       next = patchFighter(next, actorId, { carriedBy: null });
@@ -253,7 +253,7 @@ export function applyFightAction(
       next = patchFighter(state, action.targetId, (f) => ({
         ap: addDelta(f.ap, action.delta),
       }));
-      // `GA;102;<jugado>;<jugado>,-0`: cierre del lanzamiento (`Fight.java:3346-3351`).
+      // `GA;102;<jugado>;<jugado>,-0`: cierre del lanzamiento (`Fight.java:3355-3360`).
       if (
         action.type === 102 &&
         action.delta === 0 &&
@@ -348,7 +348,7 @@ export function applyFightAction(
       break;
     case "tackle":
       // Placaje fallido: el servidor manda `GA;104`, `129` y `102` sin `GA;1` ni `GA;0`
-      // (`Fight.java:3693-3708`); el movimiento propio no se queda en `transmitting`.
+      // (`Fight.java:3702-3717`); el movimiento propio no se queda en `transmitting`.
       if (
         actorId !== null &&
         actorId === selectPlayedId(state) &&

@@ -4,24 +4,24 @@
  */
 export interface ChatOut {
   /**
-   * `BM<destino>|<mensaje>|<datosObjetos>` (`game/GameClient.java:2252-2530`; el servidor lee el
+   * `BM<destino>|<mensaje>|<datosObjetos>` (`game/GameClient.java:2266-2544`; el servidor lee el
    * destino con `charAt(2)` y el nombre del privado hasta el primer `|`). No limpia el texto:
    * quitar `|` y `ù`, el tope de 200 y de 1000 caracteres y los `°n` son de la intención `say`.
    */
   say(dest: string, message: string, itemsData: string): string;
   /**
    * `cC+<letra>` / `cC-<letra>`: una sola letra por paquete, el servidor lee `charAt(3)`
-   * (`game/GameClient.java:2820-2830`); si no es una letra, `RangeError`.
+   * (`game/GameClient.java:2834-2844`); si no es una letra, `RangeError`.
    */
   channel(letter: string, on: boolean): string;
 }
 
-// game/GameClient.java:2252-2530
+// game/GameClient.java:2266-2544
 function say(dest: string, message: string, itemsData: string): string {
   return `BM${dest}|${message}|${itemsData}`;
 }
 
-// game/GameClient.java:2820-2830
+// game/GameClient.java:2834-2844
 function channel(letter: string, on: boolean): string {
   if ([...letter].length !== 1) {
     throw new RangeError(

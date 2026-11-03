@@ -37,7 +37,7 @@ export interface ArchimonstersPacket {
 
 export type NavigationPacket = EdgeExitsPacket | ArchimonstersPacket;
 
-/** Nombres que manda el servidor (`WorldNavigation.java:644-680`, `Direction.clientName`). */
+/** Nombres que manda el servidor (`WorldNavigation.java:673-709`, `Direction.clientName`). */
 const EDGE_DIR_BY_WIRE: Readonly<Record<string, EdgeDir>> = Object.freeze({
   gauche: "left",
   droite: "right",
@@ -54,7 +54,7 @@ export const EDGE_WIRE_BY_DIR: Readonly<Record<EdgeDir, string>> =
     bottom: "bas",
   });
 
-// game/GameClient.java:540-565 (`"YEM|" + mapId + "|" + exits`, `exits` = `dir:celda` con comas)
+// game/GameClient.java:553-578 (`"YEM|" + mapId + "|" + exits`, `exits` = `dir:celda` con comas)
 function parseEdgeExits(line: string): EdgeExitsPacket {
   const parts = line.split("|");
   if (parts.length !== 3) return fail(`YEM: ${parts.length} campos`);
@@ -91,7 +91,7 @@ export const NAVIGATION_ENTRIES: readonly FamilyEntry<NavigationPacket>[] = [
   {
     prefix: "YEM|",
     kind: "demonis.edgeExits",
-    source: "game/GameClient.java:540-565",
+    source: "game/GameClient.java:553-578",
     parse: parseEdgeExits,
   },
   {

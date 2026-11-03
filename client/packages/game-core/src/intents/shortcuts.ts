@@ -1,6 +1,6 @@
 /**
  * Intenciones de las barras de accesos rápidos (sprint 16 T3). Fuentes: hechizos
- * `game/GameClient.java:10060-10098` (`SM`, `SR`), objetos `game/GameClient.java:8583-8646`
+ * `game/GameClient.java:10082-10120` (`SM`, `SR`), objetos `game/GameClient.java:8603-8666`
  * (`OrA`, `OrM`, `OrR`), todas en `02-game/src`.
  */
 

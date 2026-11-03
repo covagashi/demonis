@@ -1,7 +1,7 @@
 /**
  * Reglas de envío del chat (sprint 23, T4). Puro. Reúne lo que el Flash comprueba antes de mandar
  * (`dofus/aks/Chat.as:9-88`) y lo que el servidor rechaza o descarta en silencio
- * (`02-game/src/game/GameClient.java:2252-2530`), para que la interfaz avise antes de enviar.
+ * (`02-game/src/game/GameClient.java:2266-2544`), para que la interfaz avise antes de enviar.
  */
 
 import { out } from "@dc/protocol";
@@ -14,7 +14,7 @@ export const MAX_MESSAGE_LENGTH = 200;
 export const MAX_DATA_LENGTH = 1000;
 
 /**
- * Antiflood del servidor por canal, en ms: `*` 500 (`GameClient.java:2279`), `^` 30000
+ * Antiflood del servidor por canal, en ms: `*` 500 (`GameClient.java:2293`), `^` 30000
  * (`:2318`), `!` 30000 (`:2473`), `:` 50000 (`:2385`), `?` 40000 (`:2426-2427`).
  */
 export const GENERAL_ANTIFLOOD_MS = 500;
@@ -27,7 +27,7 @@ export const ANTIFLOOD_MS: Readonly<Record<string, number>> = Object.freeze({
   "?": 40_000,
 });
 
-/** Nivel máximo para hablar en `^` (Incarnam, `GameClient.java:2327`). */
+/** Nivel máximo para hablar en `^` (Incarnam, `GameClient.java:2341`). */
 export const INCARNAM_MAX_LEVEL = 150;
 
 // Chat.as:25 (`|`); el game trocea por `ù` (`GameHandler.java:41-48`).

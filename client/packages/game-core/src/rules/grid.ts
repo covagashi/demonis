@@ -3,7 +3,7 @@
  * lógicas, distancias y vecinos. Fuentes: `docs/research/04-reglas-cliente.md` §1.2-1.6;
  * VERIFICADO-CLIENTE `ank/battlefield/MapHandler.as:166-204` (zigzag), `utils/Pathfinding.as:151,
  * 245-255, 422, 589-593`, `mc/Sprite.as:188-192`, `datacenter/Cell.as:25-28`; servidor
- * `02-game/src/common/PathFinding.java:706-741, 2279-2292, 2631-2634`.
+ * `02-game/src/common/PathFinding.java:705-740, 2279-2292, 2631-2634`.
  */
 
 import { CELL_H, CELL_W, LEVEL_H } from "./constants";
@@ -15,7 +15,7 @@ export interface Point {
 }
 
 /**
- * Deltas de id de las 8 direcciones (`GetCaseIDFromDirrection`, `PathFinding.java:706-729`):
+ * Deltas de id de las 8 direcciones (`GetCaseIDFromDirrection`, `PathFinding.java:705-728`):
  * `[+1, +w, +(2w-1), +(w-1), -1, -w, -(2w-1), -(w-1)]`. Vive aquí y no en `directions.ts` para
  * que los dos ficheros no se importen entre sí.
  */
@@ -43,7 +43,7 @@ export function cellToScreen(
 
 /**
  * Coordenadas lógicas «en diagonal» que usan el servidor y el cliente para distancias, alcance
- * y alineación (`PathFinding.java:2279-2292`). La división de `x` es entera como en Java
+ * y alineación (`PathFinding.java:2278-2291`). La división de `x` es entera como en Java
  * (`Math.trunc`).
  */
 export function cellToXY(cellId: number, mapWidth: number): Point {
@@ -54,12 +54,12 @@ export function cellToXY(cellId: number, mapWidth: number): Point {
   return { x, y };
 }
 
-/** Inversa de `cellToXY`: `x*w + y*(w-1)` (`PathFinding.java:2631-2634`). */
+/** Inversa de `cellToXY`: `x*w + y*(w-1)` (`PathFinding.java:2630-2633`). */
 export function xyToCell(x: number, y: number, mapWidth: number): number {
   return x * mapWidth + y * (mapWidth - 1);
 }
 
-/** Distancia Manhattan en coordenadas lógicas; 0 si las celdas coinciden (`PathFinding.java:732-741`). */
+/** Distancia Manhattan en coordenadas lógicas; 0 si las celdas coinciden (`PathFinding.java:731-740`). */
 export function distance(a: number, b: number, mapWidth: number): number {
   if (a === b) return 0;
   const pa = cellToXY(a, mapWidth);

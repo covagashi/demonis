@@ -27,7 +27,7 @@ export type HdvLineView = HdvLine;
 /** Oferta propia en modo venta (`EL`/`EmK+`). */
 export type HdvOfferView = HdvOffer;
 
-/** Tipos de «almas llenas»: `EHL`/`EHl`/`EHP`/`EHS` usan ids de monstruo (`AutoHdvRules.java:88`). */
+/** Tipos de «almas llenas»: `EHL`/`EHl`/`EHP`/`EHS` usan ids de monstruo (`AutoHdvRules.java:89`). */
 export const HDV_SOUL_TYPES: readonly number[] = [85, 124, 125];
 
 /** Una compra sin respuesta caduca a los 5 s (el servidor puede contestar solo con un `cs`). */

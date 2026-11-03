@@ -2,7 +2,7 @@
  * Intenciones de chat (sprint 16, T1): `say` y `setChannel`.
  *
  * `say` reproduce el envío del Flash (`Chat.as:9-88`) y las reglas del servidor que el cliente
- * evita provocar (`02-game/src/game/GameClient.java:2252-2530`): espectador en general va a `#`,
+ * evita provocar (`02-game/src/game/GameClient.java:2266-2544`): espectador en general va a `#`,
  * sin susurro a uno mismo, sin `|` ni `ù`, `[Objeto]` a `°n`, tope de 200 caracteres y de 1000 en
  * los datos, canal activo y antiflood de 500 ms en `*`.
  */
@@ -35,7 +35,7 @@ import type {
 const FIXED_CHANNELS = "*#$%!:?^@";
 /** Letras de `cC` (`Player.java:738`, `:2445`). */
 const CHANNEL_LETTERS = "*#%!pi$:?^@";
-/** Estos canales no necesitan estar en la lista del personaje (`GameClient.java:2297-2319,2403-2411`). */
+/** Estos canales no necesitan estar en la lista del personaje (`GameClient.java:2311-2333,2417-2425`). */
 const ALWAYS_ON = "^@";
 
 function isFixedChannel(channel: string): boolean {
@@ -47,7 +47,7 @@ function hasGuild(state: SessionState): boolean {
   return state.social.guild !== null;
 }
 
-/** Alineación distinta de neutral (`GameClient.java:2467`, `get_align() == 0`). */
+/** Alineación distinta de neutral (`GameClient.java:2481`, `get_align() == 0`). */
 function isAligned(state: SessionState): boolean {
   return (state.stats?.alignment.id ?? 0) !== 0;
 }
@@ -213,7 +213,7 @@ export function closePrivateChatIntent(
 }
 
 /**
- * Un `cC` por letra (`GameClient.java:2820-2830` solo lee `charAt(3)`). El servidor confirma con el
+ * Un `cC` por letra (`GameClient.java:2834-2844` solo lee `charAt(3)`). El servidor confirma con el
  * mismo `cC` (`chat/channels.jsonl`), que el reducer absorbe sin cambios.
  */
 export function setChannelIntent(

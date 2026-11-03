@@ -124,7 +124,7 @@ async function exchange(
   return hit;
 }
 
-/** `GA500<celda>;<habilidad>` (`GameClient.java:6542-6544`). */
+/** `GA500<celda>;<habilidad>` (`GameClient.java:6559-6561`). */
 const ga = (cell: number, skill: number): string => `GA500${cell};${skill}`;
 
 /** Vuelca solo las líneas cuyo `seq` cae en alguno de los rangos `[desde, hasta)`. */
@@ -425,7 +425,7 @@ async function stepMount(): Promise<void> {
   try {
     await tp(t, t.a, PARK.map, -1);
     await settle(t, 800);
-    // Montar exige nivel 60 (`Player.java:5128`); el nivel se restaura con `restoreWorld`.
+    // Montar exige nivel 60 (`Player.java:5133`); el nivel se restaura con `restoreWorld`.
     await admin(t.a, "LEVEL 60", { quietMs: 600 });
     await settle(t, 800);
     const cert = await giveItem(t, t.a, 7811, 1);

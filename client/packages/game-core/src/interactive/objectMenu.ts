@@ -62,7 +62,7 @@ function int(value: unknown): number | null {
  * Skills de oficio que el personaje puede usar: solo las de `JS` (`state.jobs`, sprint 21), porque
  * el servidor las desbloquea por nivel (`JobStat.isValidMapAction`, `JobConstant.java:516-577`) y
  * el Flash deja deshabilitadas las demás. Demonis no exige herramienta (`job/DemonisJobs.java:15`,
- * usado en `GameClient.java:5491, 5500`). Sin oficios, vacío.
+ * usado en `GameClient.java:5508, 5500`). Sin oficios, vacío.
  */
 export function selectCurrentJobSkills(
   state: SessionState,

@@ -401,7 +401,7 @@ export async function runGdProbe(opts: ProbeOptions): Promise<MapReport[]> {
     }
     game.send(`AS${charId}`);
     await game.wait((l) => l.startsWith("ASK"), timeoutMs, "ASK");
-    // Sin `YSS1` el game 1.8.102 ignora el `GC` (02-game/src/game/GameClient.java:396-404,6378-6382).
+    // Sin `YSS1` el game 1.8.102 ignora el `GC` (02-game/src/game/GameClient.java:401-409,6395-6399).
     game.send("YSS1");
     game.send("GC1");
 

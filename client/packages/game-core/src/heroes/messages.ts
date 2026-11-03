@@ -7,7 +7,7 @@
  * `:29-35`, `travel` `:39-54`, `grant` `:84-90`, destinatarios `:92-133`),
  * `feature/heroes/HeroTeamProtocol.java:25-37`, `feature/heroes/HeroTeamJournal.java`,
  * `feature/heroes/HeroQuestSync.java:78-86` y, para `quickset` y `consume`,
- * `game/GameClient.java:1274-1345`.
+ * `game/GameClient.java:1287-1358`.
  */
 
 import { SERVER_MESSAGE_SUFFIX } from "./types";
@@ -124,7 +124,7 @@ const EXACT_ENTRIES: ReadonlyArray<readonly [string, string]> = [
   ["Journal périmé", "Diario caducado"],
   ["Page absente", "Página inexistente"],
   ["Catalogue absent", "Catálogo no disponible"],
-  // quickset (GameClient.java:1274-1312)
+  // quickset (GameClient.java:1287-1325)
   [
     "Client Demonis à mettre à jour ; aucun équipement modifié",
     "Hay que actualizar el cliente Demonis; no se ha cambiado el equipo",
@@ -168,7 +168,7 @@ const EXACT_ENTRIES: ReadonlyArray<readonly [string, string]> = [
     "Application partielle : objets ou conditions incompatibles ; voir les emplacements",
     "Aplicación parcial: objetos o condiciones incompatibles; mira las casillas",
   ],
-  // consume (GameClient.java:1314-1345)
+  // consume (GameClient.java:1327-1358)
   [
     "Consommable ou quantité non autorisé",
     "Consumible o cantidad no permitidos",

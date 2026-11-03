@@ -24,7 +24,7 @@ const shot = {
   animations: "disabled",
   caret: "hide",
 } as const;
-/** 03:30 del día 19 700 (`BT` = `Date.getTime() + 3600000`, `GameClient.java:2246`). */
+/** 03:30 del día 19 700 (`BT` = `Date.getTime() + 3600000`, `GameClient.java:2260`). */
 const BT_NIGHT = 19_700 * 86_400_000 + 3.5 * 3_600_000;
 const NIGHT = { ra: 70, rb: -38, ga: 70, gb: -10, ba: 100, bb: -5 };
 const DAY = { ra: 100, rb: 0, ga: 100, gb: 0, ba: 100, bb: 0 };

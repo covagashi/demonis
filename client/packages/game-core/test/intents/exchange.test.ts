@@ -40,7 +40,7 @@ describe("exchange intents", () => {
 
   it("clears a pending request locally when leaving it", () => {
     // Con la petición sin aceptar, `EV` solo avisa al otro: quien lo manda no recibe nada
-    // (game/GameClient.java:5946-5953), así que el estado se limpia aquí.
+    // (game/GameClient.java:5963-5970), así que el estado se limpia aquí.
     for (const erk of ["ERK40|38|1", "ERK38|40|1"]) {
       const asked = feed(reduce, worldState(), [erk]);
       expect(asked.exchange?.phase).toBe("requested");

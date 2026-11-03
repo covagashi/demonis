@@ -36,7 +36,7 @@ test.afterEach(() => {
     rmSync(dir, { recursive: true, force: true });
 });
 
-/** 42 bloques de `As` en el orden de `Player.java:2911-2912`; el resto, a cero. */
+/** 42 bloques de `As` en el orden de `Player.java:2912-2913`; el resto, a cero. */
 function asLine(): string {
   const blocks: Record<number, string> = {
     111: "6,3,0,0,9",

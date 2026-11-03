@@ -264,7 +264,7 @@ async function mounts(t: Team): Promise<void> {
   const { a } = t;
   await tp(t, a, PARK.map, -1);
   await sleep(t.h, 800);
-  // Montar exige nivel 60 (`Player.java:5128`); `restoreWorld` devuelve el nivel.
+  // Montar exige nivel 60 (`Player.java:5133`); `restoreWorld` devuelve el nivel.
   await admin(t.a, "LEVEL 60", { quietMs: 600 });
   await until(a, (s) => (s.character?.level ?? 0) >= 60, T);
   const cert = await give(t, a, CERTIFICATE, 1);

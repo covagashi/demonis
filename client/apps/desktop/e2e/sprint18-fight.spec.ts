@@ -217,7 +217,7 @@ test("sprint18 fight in the app against the bot", async () => {
       (s) => s.fight?.fighters.get(idBot)?.cell === BOT_CELL,
       { timeoutMs: 10_000 },
     );
-    // El bot se pone listo antes: en un duelo, `Fight.verifIfAllReady` (Fight.java:4520-4529) arranca
+    // El bot se pone listo antes: en un duelo, `Fight.verifIfAllReady` (Fight.java:4529-4538) arranca
     // en cuanto está listo el equipo 1 (aquí la app), sin mirar al equipo 0.
     expect(bot.do({ type: "fightReady", ready: true }).ok).toBe(true);
     await placement.getByRole("button", { name: "Listo" }).click();

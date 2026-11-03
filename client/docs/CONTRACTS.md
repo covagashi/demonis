@@ -193,7 +193,7 @@ Añaden, no cambian:
 Añaden, no cambian:
 
 - Kind `map.objectFrames` (`GDF`): `{ kind: "map.objectFrames"; entries: { cell: number; frame: number; interactive?: boolean }[] }`
-  (`SocketManager.java:1780-1797, 2604-2607, 2829-2893`, `GameMap.java:1662-1667`,
+  (`SocketManager.java:1780-1797, 2604-2607, 2829-2893`, `GameMap.java:1671-1676`,
   `InteractiveDoor.java:178-201`). `GDF` solo da `entries: []`; las entradas vacías (`|` final de
   pelea) se ignoran; `interactive = (tercer campo === "1")` y sin tercer campo la clave no aparece;
   `cell` no entero o negativo, `frame < 1` o menos de dos campos dan `malformed`.
@@ -369,8 +369,8 @@ Añaden, no cambian (T8, ciclo día/noche; `docs/daynight.md`). Tipos y parsers 
 `packages/protocol/src/packets/basic.ts`, emisor en `packages/protocol/src/emit/basic.ts`.
 
 - **Kind `basic.serverTime`** (`BT<ms>`): `{ ms }`, el valor tal cual (`Date.getTime() + 3600000`,
-  `02-game/src/game/GameClient.java:2241-2247`).
-- **Kind `basic.date`** (`BD<año>|<mes 0-11>|<día>`): `{ year, month, day }` (`GameClient.java:2241-2245`).
+  `02-game/src/game/GameClient.java:2255-2261`).
+- **Kind `basic.date`** (`BD<año>|<mes 0-11>|<día>`): `{ year, month, day }` (`GameClient.java:2255-2259`).
 - **Emisor** `out.basic.date()` (`BD`): el servidor contesta `BD` y `BT`; es la única forma de recibir `BT`.
 - Sin golden: ninguna captura de `fixtures/golden/` tiene `BT` ni `BD` (el Flash solo pide `BD` con `As`
   tras 60 s); el formato sale del Java.
@@ -499,7 +499,7 @@ Tras cada `GDM` corto la sesión envía `GD` y después `GI` (orden fijo). Un `G
 mapa, o fuera de `entering`/`world`, se ignora; si no se puede decodificar (tampoco con la clave del
 `GDM` corto) la cabecera conserva `error` y no hay rejilla. Un `mapData` de longitud par y solo
 hexadecimal se trata como cifrado (el servidor lo deja así si su descifrado lanza,
-`GameMap.java:150-160`).
+`GameMap.java:153-163`).
 
 ### Ampliaciones (sprint 12)
 
@@ -522,7 +522,7 @@ nueva con frame 1 cuenta, porque fija el frame de un `random_variant` o un `anim
 interactividad efectiva (revisión final del sprint 12; antes comparaba el frame efectivo `?? 1`).
 
 Intención `{ type: "requestMap" }` (T7, `packages/game-core/src/intents/basic.ts`): en fase
-`entering` o `world` con `map !== null`, efecto `send GD` (`02-game/src/game/GameClient.java:6326-6327`)
+`entering` o `world` con `map !== null`, efecto `send GD` (`02-game/src/game/GameClient.java:6343-6344`)
 y, si la cabecera tiene `error`, lo quita para que la pantalla vuelva a «cargando»; en otro caso,
 `{ ok: false, reason: "phase" }`. La usa el botón «Reintentar» del área del juego.
 
@@ -684,7 +684,7 @@ cleanControls, matchShortcut(controls, key: ShortcutKey), cycle, selectSlot, sel
 routeAudio(route: AudioRoute, snapshot: HeroesSnapshot): boolean                   // T6
 createHeroLauncher({ manager, sessions, secrets, roster, clock }): HeroLauncher    // T5 (connectTeam)
 // intents/heroes.ts: HeroesEnableIntent { type: "heroesEnable" } → "YHQE1", una vez por conexión y
-// solo tras ASK (marca demonis.heroesEnabled; GameClient.java:406)
+// solo tras ASK (marca demonis.heroesEnabled; GameClient.java:411)
 ```
 
 - Las funciones lanzan `not implemented` hasta que su tarea las implemente; la intención
@@ -816,7 +816,7 @@ selectores de vista en `selectors/hdv.ts`; el detalle y las firmas están en `sp
   porque `type` es el discriminante de la intención.
 - `hdv/rules.ts`: `hdvTax(price, tax)` (aritmética `float` de Java, truncada), `hdvLotIndex`, `isHdvLot`.
 - (T7) `hdvSwitchMode { mode: "buy" | "sell" }` manda `ER11`/`ER10` con el mercadillo abierto en el otro modo;
-  el servidor cierra el intercambio con `EV` y abre el nuevo (`GameClient.java:5627-5630, 5694-5699`). Selectores
+  el servidor cierra el intercambio con `EV` y abre el nuevo (`GameClient.java:5644-5647, 5694-5699`). Selectores
   `selectHdvSellable(state, index)` (bolsa del modo venta: sin equipar, de los tipos del `ECK10`, con los lotes que
   permite la cantidad), `selectHdvMarketQuery(state)` (consulta de la última `YHM … M`) y
   `hdvMarketSeries(data, days)` (cubetas continuas de 1 h o 1 día con el precio medio por unidad y los totales).
@@ -955,7 +955,7 @@ comprobado contra el bytecode de `Pathfinding.pathFind` en la revisión final de
 - `maxSteps` limita el coste base acumulado (`g`: 1.5 los pasos `a, c, e, g`, 1 el resto); por
   defecto 500. En pelea se pasa `maxSteps = PM`.
 - `fight: true` exige `diagonals: false`: el servidor invalida `a, c, e, g` en pelea
-  (`PathFinding.java:706-729`). Fuera de pelea, `diagonals = selectCanMoveAllDirections(state)`.
+  (`PathFinding.java:705-728`). Fuera de pelea, `diagonals = selectCanMoveAllDirections(state)`.
 - Las celdas `movement 0` no se descartan (cuestan +1000) y la reconstrucción corta antes de la
   primera: con destino `movement 0` o detrás de una barrera puede devolver un tramo parcial. Quien
   llama decide si lo envía (el Flash no calcula caminos hacia destinos `movement 0`).
@@ -1633,7 +1633,7 @@ Exportado desde `@dc/ui` (`packages/ui/src/settings/`):
 | 12-oct-2026 | C7 | `WorldActorModel`, `WorldModel.actors` (obligatorio), diferencias `actor.*`, `WorldViewOptions.sprites`/`showAllNames`/`viewAllMonstersInGroup`, `setActorOptions`, `onActorAnimEvent` (provisional del orquestador) | 13 T1 |
 | 12-oct-2026 | C6 | `tiles/composed/<id>/` (`SpriteMeta` `kind: "object"`, `_root`, `dirs` vacío) e índice `tiles/composed/index.json` con los objetos que pasan la paridad y pesan menos en piezas; máscaras de objetos compuestos con rellenos opacos y sin trazos (provisional del orquestador) | 13 T9 |
 | 12-oct-2026 | C7 | `SceneStats.actors`, `spriteBytes`, `spritePinnedBytes`; README §15 corregido: suma RGB de las `cx` en el lote (`CxBatcher`), reserva del anclaje del jinete, base de la etiqueta montado, eventos de las subs (provisional del orquestador, preguntas 13-26 a 13-29) | 13 T6 |
-| 20-oct-2026 | C3 | Kind `account.randomName` (`APK<nombre>`) y emisor `out.game.requestRandomName()` (`AP`) (`GameClient.java:1862-1868`) | 15 T5 |
+| 20-oct-2026 | C3 | Kind `account.randomName` (`APK<nombre>`) y emisor `out.game.requestRandomName()` (`AP`) (`GameClient.java:1875-1881`) | 15 T5 |
 | 20-oct-2026 | C4 | Intenciones `deleteCharacter { characterId, secretAnswer }` y `requestRandomName {}`; `AccountState.randomName`; `validateCharacterName` (`rules/characterName.ts`); selectores `selectServerList(state, lang)`, `selectCharacterList(state)`, `selectLoginError(state)` (`selectors/preGame.ts`); `MODERN_CLASSES` (`data/modernClasses.ts`). `createCharacter` aplica ahora la regla completa del nombre del servidor | 15 T5 |
 | 20-oct-2026 | C8 | `SessionSource { subscribe, activeState, active }`, `SessionProvider`, `useActiveSession(selector)` (selector con valor estable) y `useActiveSessionDo()`; `useUiScale`, `startUiScale`, `setUiScale` y `t(key, params)` exportados por `@dc/ui`; el registro de `apps/desktop` gana `active()`. `useSession(sessionId, selector)` queda para el sprint 19 (varias sesiones) | 15 T1, T6 |
 | 20-oct-2026 | C7 | `mountActorPreview(parent, look, { sprites, dir?, fill?, createApp?, warn? }): { update, setDirection, destroy, ready, placeholder }` en `@dc/world` (`preview/actorPreview.ts`), con `PreviewApp` inyectable para los tests; `setDirection`, `ready` y `placeholder` amplían la firma del sprint | 15 T7 |
@@ -1658,7 +1658,7 @@ Exportado desde `@dc/ui` (`packages/ui/src/settings/`):
 | 22-oct-2026 | C6 | `SpellFxLibrary`, `SpellFxMeta`, `TextureRef`, `createSpellFxLibrary`, `adaptSpellFxMeta` y `creatureFor(source)` (firmas; cuerpos en T3) | 18 T1 |
 | 22-oct-2026 | C7 | `WorldModel.fight`, `WorldFightModel`, `FxCommand`, `CreatureSource`/`CreatureSprite`/`CreatureResolver`, diffs `fight.model` y `fight.fx`, `selectWorldModel(state, lang?, options?)`, `CellHighlight`, `setHighlights`, `setCursor`, `fx`, `WorldViewOptions.creatures`/`spellFx`, evento `dragDrop` (`docs/fight-ui.md`, desviaciones en §11) | 18 T1 |
 | 22-oct-2026 | C8 | Componentes de pelea de `packages/ui/src/fight/` (stubs con props) y `QuickBar.mode`/`availability` | 18 T1 |
-| 22-oct-2026 | C3 | Emisor `out.demonis.heroesEnable()` (`YHQE1`, `GameClient.java:406`) | 19 T1 |
+| 22-oct-2026 | C3 | Emisor `out.demonis.heroesEnable()` (`YHQE1`, `GameClient.java:411`) | 19 T1 |
 | 22-oct-2026 | C4 | Módulo `heroes/` (tipos, `createHeroesManager`, `deriveHeroEvents`, `selectHeroCard`, persistencia, atajos, `routeAudio`, `createHeroLauncher`; firmas) e intención `heroesEnable`; `HeroRow.lastError` y `HeroCard.phase` (`docs/heroes.md` §7) | 19 T1 |
 | 22-oct-2026 | C8 | Firmas de `useHeroes()` y `useHeroCard(sessionId)` | 19 T1 |
 | 22-oct-2026 | C3 | Kinds `heroes.team`, `heroes.questTicket`, `party.*`, `exchange.*` e `item.*` del sprint 20 (sin `item.weight`: `Ow` sigue siendo `inventory.pods`), emisores `out.heroes.*` y tipos `ItemInstance`, `ItemEffect`, `ItemRarity` (`docs/heroes.md` §10 y D12) | 20 T1 |

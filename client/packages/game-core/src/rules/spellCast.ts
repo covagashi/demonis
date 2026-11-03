@@ -1,6 +1,6 @@
 /**
  * Lanzamiento de hechizos (sprint 17 T4, F5). Orden y reglas de `Fight.canCastSpell`
- * (`02-game/src/fight/Fight.java:3405-3649`; alcance :3576-3618, enfriamiento y límites :3618-3649)
+ * (`02-game/src/fight/Fight.java:3414-3658`; alcance :3576-3618, enfriamiento y límites :3618-3649)
  * más las dos reglas del Flash al final (`freeCell`, `walkable`; `SpellsManager.as:211-247`,
  * `GameManager.as:382-407`), firmadas por el usuario el 10-oct-2026. El nivel mínimo no se
  * comprueba (el servidor no lo hace al lanzar). `freeCell` y `walkable` miran `fightMovement` de
@@ -116,7 +116,7 @@ export function spellGrade(
 
 /**
  * Distancia de lanzamiento entre dos casillas, o `null` si la dirección no vale para el hechizo:
- * «en línea» exige misma `x` o misma `y` (`Fight.java:3515-3528`); un hechizo moderno diagonal
+ * «en línea» exige misma `x` o misma `y` (`Fight.java:3524-3537`); un hechizo moderno diagonal
  * admite además las diagonales (solas si no es de línea, `ModernCastPolicy.java:35-37`) y en ellas
  * la distancia es la de coordenadas, no la Manhattan (`ModernCastPolicy.java:58-62`).
  */
@@ -137,7 +137,7 @@ export function castDistance(
   return diagonal ? dx : dx + dy;
 }
 
-/** Alcance máximo del servidor (`Fight.java:3595-3618`), incluida la regla de PO negativa. */
+/** Alcance máximo del servidor (`Fight.java:3604-3627`), incluida la regla de PO negativa. */
 export function effectivePoMax(
   poMin: number,
   poMax: number,

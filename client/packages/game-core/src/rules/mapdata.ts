@@ -139,7 +139,7 @@ function keyChecksum(key: string): number {
  * Descifra el `mapData` de la BD (`CryptManager.java:136-156`): XOR de cada byte hexadecimal con
  * `clave[(i + checksum*2) % largo]` y `unescape` final. Con clave vacía devuelve el dato tal cual.
  * Lanza `MapDataError` si la clave o el dato tienen pares no hexadecimales (el servidor, en ese
- * caso, deja el dato cifrado: `GameMap.java:154-158`).
+ * caso, deja el dato cifrado: `GameMap.java:157-161`).
  */
 export function decryptMapData(hex: string, keyHex: string): string {
   if (keyHex === "") return hex;

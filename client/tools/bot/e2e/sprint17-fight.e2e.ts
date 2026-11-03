@@ -298,7 +298,7 @@ async function castFirst(bs: BotSession, cell: number): Promise<number | null> {
     const r = bs.do({ type: "castSpell", spellId, cell });
     if (!r.ok) throw new Error(`castSpell rechazado: ${r.reason}`);
     await waitForOut(bs, new RegExp(`^GA300${spellId};${cell}$`), mark);
-    // Lanzamiento (300) o fallo crítico (302, `Fight.java:3295-3298`).
+    // Lanzamiento (300) o fallo crítico (302, `Fight.java:3303-3306`).
     await bs.waitForPacket(
       isAction([300, 302], selectPlayedId(bs.state) ?? -1),
       {

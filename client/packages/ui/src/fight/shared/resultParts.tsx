@@ -19,7 +19,7 @@ export function formatDuration(ms: number): string {
 }
 
 // Rareza de Demonis (campo 3 de cada objeto del `GE`): valor crudo de `ItemRarity.java:12`
-// (COMMON 100, RARE 101, EPIC 102, LEGENDARY 103; `Fight.java:6379-6384`). El 0 a 5 antiguo y el
+// (COMMON 100, RARE 101, EPIC 102, LEGENDARY 103; `Fight.java:6404-6409`). El 0 a 5 antiguo y el
 // 100 son comunes y no llevan marca.
 function rarityOf(value: number | null): ItemRarity | undefined {
   switch (value) {

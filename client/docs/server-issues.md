@@ -8,7 +8,7 @@ con `archivo:línea` del Java y la captura que lo evidencia.
 
 `Player.OnJoinGame` manda `AR3K` si el gfx del personaje no es el de su clase
 (`02-game/src/client/Player.java:2390-2391`) y, unas líneas después y siempre,
-`SocketManager.GAME_SEND_RESTRICTIONS` = `AR6bk` (`Player.java:2427`,
+`SocketManager.GAME_SEND_RESTRICTIONS` = `AR6bk` (`Player.java:2428`,
 `common/SocketManager.java:299-303`). Como el cliente se queda con el último `AR`, un personaje
 transformado entra con `restrictions = 0x2000` y el cliente lo trata como libre de moverse en
 8 direcciones, al revés de lo que busca el `AR3K`. `setGfxId` (`Player.java:1754-1760`) sí
@@ -28,7 +28,7 @@ Kotlin, `SocketManager.kt:1336`) y solo entrega `^` a jugadores de Incarnam (ár
 
 Si `CryptManager.decryptMapData` lanza (clave inválida o `%` mal formado para
 `URLDecoder.decode(..., UTF-8)`, `common/CryptManager.java:197-216`), `GameMap` captura la
-excepción y guarda el hexadecimal cifrado como `mapData` (`area/map/GameMap.java:150-160`).
+excepción y guarda el hexadecimal cifrado como `mapData` (`area/map/GameMap.java:153-163`).
 `decompileMapData` (`CryptManager.java:78-118`) lo trocea igual en bloques de 10 caracteres, así
 que el servidor valida los caminos de ese mapa contra el doble de celdas basura. El cliente
 descifra con la clave del `GDM` corto y ve la rejilla real (decisión 11-6 de
@@ -68,10 +68,10 @@ acepta y `decryptMapData` ya devolvía el dato tal cual con clave vacía.
 ## `cMK` general sin datos de objetos (sprint 16, T1, 21-oct-2026)
 
 En el canal `*`, `tchat` lee el mensaje con `packet.split("\\|", 3)[1]` y reenvía solo ese campo
-(`02-game/src/game/GameClient.java:2289`; el comentario del propio código dice que se evita pasar el
+(`02-game/src/game/GameClient.java:2303`; el comentario del propio código dice que se evita pasar el
 delimitador al intérprete de comandos), así que `datosObjetos` se pierde: el receptor ve `°0` sin nada
 que lo resuelva. Captura: `fixtures/golden/chat/items-general.jsonl` (`BM*|vendo °0|2411!...` sale,
-`cMK|38|Dcuno|vendo °0` llega). El privado (`GameClient.java:2490-2526`) y los canales `^`, `:`, `?`
+`cMK|38|Dcuno|vendo °0` llega). El privado (`GameClient.java:2504-2540`) y los canales `^`, `:`, `?`
 que usan `split("\\|", 2)` sí los reenvían (`chat/items.jsonl`). El sprint 16 (T6) esperaba que el general los reenviase
 (`02-game` los reenvía en los demás canales). Posible arreglo en el servidor: `split("\\|", 2)` y pasar `packet.split` solo a
 `CommandPlayer.analyse`. El cliente ya envía los datos; no se toca el servidor sin permiso.
@@ -81,17 +81,17 @@ Kotlin, `SocketManager.kt:1336`) y solo entrega `^` a jugadores de Incarnam (ár
 
 ## `eU1` no levanta al personaje sentado (sprint 16, revisión final, 22-oct-2026)
 
-`useEmote` (`02-game/src/game/GameClient.java:6099`) escribe `if (emote != 1 || emote != 19 && this.player.isSitted()) setSitted(false)`: con `emote == 1` y el personaje sentado la condición es verdadera, así que lo levanta (`ILS500`) y la línea 6106 (`setSitted(!isSitted())`) lo vuelve a sentar (`ILS250`). Un segundo `eU1` no levanta; de pie se vuelve moviéndose (`GameClient.java:6694`, `GA001` → `ILS500`). Captura: `fixtures/golden/hud/sit.jsonl` (sentar y mover). El cliente (sprint 23, emotes) debe levantar al personaje moviéndolo. Posible arreglo en el servidor: `&&` en lugar de `||`. No se toca el servidor sin permiso.
+`useEmote` (`02-game/src/game/GameClient.java:6116`) escribe `if (emote != 1 || emote != 19 && this.player.isSitted()) setSitted(false)`: con `emote == 1` y el personaje sentado la condición es verdadera, así que lo levanta (`ILS500`) y la línea 6106 (`setSitted(!isSitted())`) lo vuelve a sentar (`ILS250`). Un segundo `eU1` no levanta; de pie se vuelve moviéndose (`GameClient.java:6711`, `GA001` → `ILS500`). Captura: `fixtures/golden/hud/sit.jsonl` (sentar y mover). El cliente (sprint 23, emotes) debe levantar al personaje moviéndolo. Posible arreglo en el servidor: `&&` en lugar de `||`. No se toca el servidor sin permiso.
 
 ## PM al cortar por placaje (sprint 17, T4, 22-oct-2026)
 
 Cuando el camino de un luchador se corta, `PathFinding.isValidPath` devuelve los pasos con signo negativo:
 `return -Steps` si `ValidSinglePath` contesta `stop` (`02-game/src/common/PathFinding.java:60-64`; `-Steps - 10000`
 para `stoptp`, :69-73). El corte al empezar un tramo con enemigos o trampas devuelve `Steps` positivo (:42-55).
-`Fight.onFighterDeplace` solo rechaza `nStep > curPm || nStep == -1000` (`02-game/src/fight/Fight.java:3715`), así
+`Fight.onFighterDeplace` solo rechaza `nStep > curPm || nStep == -1000` (`02-game/src/fight/Fight.java:3724`), así
 que un valor negativo pasa, y a continuación hace `setCurFighterPm(getCurFighterPm() - nStep)` y
-`curFighterUsedPm += nStep` (`Fight.java:3729-3730`): con `nStep < 0` **suma** PM en el servidor. El signo se
-normaliza después (`if (nStep < 0) nStep = nStep * (-1)`, `Fight.java:3800-3802`) solo para el
+`curFighterUsedPm += nStep` (`Fight.java:3738-3739`): con `nStep < 0` **suma** PM en el servidor. El signo se
+normaliza después (`if (nStep < 0) nStep = nStep * (-1)`, `Fight.java:3809-3811`) solo para el
 `GA;129;<id>;<id>,-<n>` que se difunde, de modo que el paquete anuncia un gasto de `n` PM mientras el servidor
 los acredita. **Confirmado en vivo (T7, 22-oct-2026, `sprint17-fight.e2e.ts`):** el corte lo causa el `stop:` de
 `ValidSinglePath` cuando una celda intermedia de un tramo recto queda junto a un enemigo
@@ -101,7 +101,7 @@ un monstruo se cortó tras 2 pasos (`GA0;1;38;aaOdbe`, `GA;129;38;38,-2`); el cl
 perdió 5 PM, es decir 3 + 2 acreditados por el corte, y no 1 (el placaje fallido quita todos los PM que el
 servidor cree tener). El cliente
 no lo corrige: muestra lo que digan `GA;129` y `GTM`. Posible arreglo en el servidor: usar `Math.abs(nStep)` en
-`Fight.java:3729-3730`. No se toca el servidor sin permiso.
+`Fight.java:3738-3739`. No se toca el servidor sin permiso.
 
 ## Un duelo expulsa a los dos jugadores (sprint 17, T7, 22-oct-2026) [ARREGLADO]
 
@@ -154,7 +154,7 @@ this.getInit1().getPlayer().getCurCell().removePlayer(this.getInit1().getPlayer(
 ```
 
 Las dos llamadas trabajan sobre celdas que pueden ser nulas: `getRandomCell` devuelve `null` si la lista de celdas
-de salida está vacía o si tras 80 intentos no encuentra una libre (`Fight.java:4134-4149`), y `getCurCell()` del
+de salida está vacía o si tras 80 intentos no encuentra una libre (`Fight.java:4143-4158`), y `getCurCell()` del
 jugador puede ser nula (en el Java la llamada encadenada lanza el mismo NPE; el `!!` del Kotlin solo lo hace
 explícito). Con una celda de salida nula, el `getCell().addFighter(...)` siguiente (`Fight.java:318-319`) también
 fallaría. No se ha aislado cuál de las dos es nula en las ejecuciones fallidas; el resto de veces el duelo arranca
@@ -163,7 +163,7 @@ aborde, valorar comprobar las dos celdas y cancelar el duelo con un aviso en lug
 
 ## ~~`OM` de equipar y desequipar no hace nada: bloque convertido en lambda sin invocar~~ RESUELTO (23-oct-2026, con permiso del usuario)
 
-Arreglado en `server/game/src/game/GameClient.kt:1505` con `run { }` (el bloque anónimo de `GameClient.java:9057`); `server/tools/audit/lambda-blocks.py` vigila ahora los bloques sueltos (era el único del servidor). E2E `sprint21 equip ring round trip` en verde. Texto original:
+Arreglado en `server/game/src/game/GameClient.kt:1505` con `run { }` (el bloque anónimo de `GameClient.java:9077`); `server/tools/audit/lambda-blocks.py` vigila ahora los bloques sueltos (era el único del servidor). E2E `sprint21 equip ring round trip` en verde. Texto original:
 
 El servidor Kotlin ignora `OM<guid>|<posición>` para equipar, desequipar o mover un objeto: no cambia la posición, no
 contesta `OM<guid>|<posición>` y solo manda lo que va después (`Ow`, `As`, `ZPR`, `OS-<panoplia>`; `Oa` y `OT` al
@@ -173,7 +173,7 @@ objeto sigue en la mochila (`OS-6` indica 0 piezas de la panoplia 6 puestas).
 
 Causa: en `server/game/src/game/GameClient.kt:1505-1561` (`movementObject`) el bloque que reubica el objeto y manda
 `GAME_SEND_OBJET_MOVE_PACKET` es un bloque suelto `{ ... }` tras el `if (exObj != null) { ... }` anterior. En Java un
-bloque suelto se ejecuta (`Demonis/02-game/src/game/GameClient.java:9059-9121`, 1.8.102, con el comentario «Le remplacement
+bloque suelto se ejecuta (`Demonis/02-game/src/game/GameClient.java:9079-9141`, 1.8.102, con el comentario «Le remplacement
 doit terminer l'action demandee en equipant le nouvel objet», `:9057-9058`), pero en Kotlin `{ ... }` suelto es una lambda
 literal que nunca se invoca, así que el código queda muerto. Las comprobaciones previas (posición válida, condiciones,
 nivel, `hasEquipedExcept`) sí se ejecutan, por eso los avisos `Im119`/`OAEL` y los rechazos funcionan, y el final del método
@@ -198,7 +198,7 @@ indisponible» en francés (`server/game/src/feature/heroes/HeroTeamActions.kt`)
 Al pedir la venta a un PNJ de recompra (`ER19|<npc>`, Rachet & B(l)ank), el servidor contesta `ECK2|<npc>` y a continuación
 un `EREO` espurio (`fixtures/golden/exchange/npc-shop-rachet-sell.jsonl`). Causa: las ramas `19`, `17` y `20` de `request`
 no hacen `return` tras abrir el intercambio y el código siguiente (`if (exchangeAction != null) { ERE 'O'; return }`) se
-ejecuta ya con el intercambio puesto (Java 1.8.102 `Demonis/02-game/src/game/GameClient.java:5740-5743` (la comprobación) y `:5674-5684` (la rama 19); el
+ejecuta ya con el intercambio puesto (Java 1.8.102 `Demonis/02-game/src/game/GameClient.java:5757-5760` (la comprobación) y `:5674-5684` (la rama 19); el
 Kotlin lo conserva igual). El intercambio queda abierto y funciona (`EMO+`, `EK`, `EVa`), así que el cliente tiene que
 ignorar un `ERE` que llegue con el intercambio ya abierto (`ECK` recibido antes). No se ha tocado `server/`.
 
@@ -206,8 +206,8 @@ ignorar un `ERE` que llegue con el intercambio ya abierto (`ECK` recibido antes)
 
 **Resuelta en el cliente (23-oct-2026, pregunta 5 del sprint 22, firmada por el usuario):** la tienda lee `prix` de `assets-out/data/item-prices.json` (etapa `pnpm pipeline item-prices`, generada del dump `Demonis/00-kit/db-1.43.7/demonis_game.sql`); compra a `prix`, venta a `floor(prix / 10)`, y una plantilla ausente cae al `p` del lang con «Precio sin confirmar». El servidor no se ha tocado; el texto siguiente es el hallazgo original.
 
-`EB<plantilla>|<cantidad>` cobra `template.getPrice() * qua` (`Demonis/02-game/src/game/GameClient.java:3519`, columna
-`prix` de `item_template`) y `ES` paga `prix / 10` por unidad (`client/Player.java:3379`). El `EL` de la tienda no trae ese
+`EB<plantilla>|<cantidad>` cobra `template.getPrice() * qua` (`Demonis/02-game/src/game/GameClient.java:3536`, columna
+`prix` de `item_template`) y `ES` paga `prix / 10` por unidad (`client/Player.java:3380`). El `EL` de la tienda no trae ese
 precio (solo `newPrice` si es > 0, que con `money = -1` no se cobra: `object/ObjectTemplate.java:952-955`), así que el cliente,
 como el Flash, muestra el `p` de `items.I.u[id]` del lang. Comparado el 23-oct-2026 en el Docker de pruebas: de las 5765
 plantillas que venden los PNJ (`npc_template.ventes`), 1272 tienen `prix` distinto del `p` del lang (por ejemplo 492
@@ -222,8 +222,8 @@ No se ha tocado `server/`.
 `iAK` envía `pr.getAccount().getName()` (nombre de login de la cuenta) como primer campo
 (`Demonis/02-game/src/common/SocketManager.java:2294`), mientras que `FL`, `FAK` e `iL` usan `getPseudo()`
 (`client/Account.java:469-487,528-546`). Consecuencias: el nombre de login de otro jugador llega al cliente, y la clave
-de la entrada recién añadida no coincide con la de `iL`; además `iD*<cuenta>` busca por seudónimo (`GameClient.java:8417-8470`).
-Los errores de añadir y borrar enemigos salen como `FDEf` (`GameClient.java:8376-8470`) y el de enemigo repetido como `iAEA.`,
+de la entrada recién añadida no coincide con la de `iL`; además `iD*<cuenta>` busca por seudónimo (`GameClient.java:8437-8490`).
+Los errores de añadir y borrar enemigos salen como `FDEf` (`GameClient.java:8396-8490`) y el de enemigo repetido como `iAEA.`,
 sin distinguirse de los de amigos. El cliente lo absorbe: al llegar `iAK` sustituye la entrada que ya tuviera el mismo
 nombre de personaje, y la UI puede pedir `iL` (intención `refreshEnemies`) para recuperar la clave canónica. No se ha tocado `server/`.
 
@@ -244,7 +244,7 @@ Capturado el 23-oct-2026 (`fixtures/golden/house/trunk-code.jsonl`, Docker de pr
 
 1. **Poner código al cofre (skill 105) cambia el código de la casa.** La habilidad envía `KCK1|8` (`area/map/GameCase.java:1191-1197`,
    `Trunk.Lock`, `Trunk.java:172`), pero la respuesta `KK1|<código>` solo va a `Trunk.lock` si el jugador tiene la
-   `ExchangeAction` `IN_TRUNK` (`GameClient.java:8496-8520`, `sendKey`, rama `'1'`). `startAction` sale al principio si hay
+   `ExchangeAction` `IN_TRUNK` (`GameClient.java:8516-8540`, `sendKey`, rama `'1'`). `startAction` sale al principio si hay
    cualquier `ExchangeAction` (`GameCase.java:917-918`), así que el skill 105 siempre llega sin ella y `sendKey` cae en
    `HouseManager.lockIt` (`HouseManager.java:185-193`), que guarda el código en la **casa**. Comprobado: tras
    `105` + `KK1|87654321`, Dcdos ya no entraba en la casa con `12345678` (`KKE`) y sí con `87654321`.
@@ -292,12 +292,12 @@ en `91cc0460` (capturas regrabadas, ver el anexo de `sprints/reports/sprint-25-t
 5. **Diferencia, no fallo: horas de venta.** El Java nunca asigna `sellTime` en el constructor (`hdv/Hdv.java:40-47`), así que el
    último campo de `ECK10`/`ECK11` sería `0`; el Kotlin manda el de la tabla `hdvs` (`1500`). El cliente usa lo que llegue.
 6. **Comportamiento heredado del Java: la tasa se cobra aunque la venta falle.** `EMO+` descuenta la tasa
-   (`GameClient.java:4793`) antes de comprobar que hay cantidad para el lote (`:4798`): x100 con 11 unidades no pone nada a la
+   (`GameClient.java:4810`) antes de comprobar que hay cantidad para el lote (`:4798`): x100 con 11 unidades no pone nada a la
    venta y cuesta la tasa. Comprobado: 3390 a 3380 kamas con precio 1000 y tasa 1,0 %.
 7. **Posible fallo de upstream: resistencias fijas 240 a 244 en otro orden que el lang.** El lang `es`/`fr` (`lang.effects.E`) rotula
    240 tierra, 241 agua, 242 aire, 243 fuego y 244 neutra (el mismo orden que las % 210 a 214). El Java del servidor las trata
    como 240 fuego, 241 neutra, 242 tierra, 243 agua y 244 aire (`Demonis/02-game/src/fight/spells/EffectConstant.java:131-135`,
-   `common/Formulas.java:843` y `:869`, `client/Player.java:2873-2885`). Efecto: un objeto con resistencia fija se ve con un
+   `common/Formulas.java:843` y `:869`, `client/Player.java:2874-2886`). Efecto: un objeto con resistencia fija se ve con un
    elemento y resiste otro. Sin comprobar en combate; no se toca el servidor. El cliente muestra el texto del lang (pregunta 6
    del sprint 25).
 8. **`YFM` descarta los campos vacíos finales (sprint 26, T1).** `ModernFmRuntime.kt:91` usa `javaSplit("|")`, que descarta los

@@ -130,7 +130,7 @@ export function parseMount(text: string): Mount {
   };
 }
 
-/** Lista de cadenas separadas por `;` (`Player.java:4825-4862`); vacío = ninguna. */
+/** Lista de cadenas separadas por `;` (`Player.java:4830-4867`); vacío = ninguna. */
 export function parseMountList(text: string): Mount[] {
   return text === "" ? [] : text.split(";").map(parseMount);
 }
@@ -212,7 +212,7 @@ export type MountPacket =
   | StableMovePacket
   | ParkMovePacket;
 
-// common/SocketManager.java:247-255; game/GameClient.java:9847-9855
+// common/SocketManager.java:247-255; game/GameClient.java:9869-9877
 function parseEquipped(line: string): MountEquippedPacket {
   const body = rest(line, "Re");
   if (body === "-") {
@@ -288,7 +288,7 @@ function parseParkSale(line: string): MountParkSalePacket {
   };
 }
 
-// common/SocketManager.java:2344 (GAME_SEND_R_PACKET), llamado desde game/GameClient.java:9770,9785,9886
+// common/SocketManager.java:2344 (GAME_SEND_R_PACKET), llamado desde game/GameClient.java:9792,9807,9908
 function parseParkClose(line: string): MountParkClosePacket {
   if (line !== "Rv") fail("Rv: sobran caracteres");
   return { kind: "mount.parkClose" };
@@ -377,7 +377,7 @@ export const MOUNT_ENTRIES: readonly FamilyEntry<MountPacket>[] = [
     prefix: "Rv",
     kind: "mount.parkClose",
     source:
-      "common/SocketManager.java:2344,game/GameClient.java:9770,9785,9886",
+      "common/SocketManager.java:2344,game/GameClient.java:9792,9807,9908",
     parse: parseParkClose,
   },
   {

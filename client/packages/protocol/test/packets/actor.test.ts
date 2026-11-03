@@ -42,7 +42,7 @@ function firstActor(packet: ServerPacket) {
   return entry.actor;
 }
 
-// SINTÉTICO (formato de client/Player.java:2618-2688), campos 0..21.
+// SINTÉTICO (formato de client/Player.java:2619-2689), campos 0..21.
 const BASE_PLAYER = [
   "250",
   "1",
@@ -120,7 +120,7 @@ describe("actor packets", () => {
   });
 
   it("parses GM dead player speed prefix", () => {
-    // Muerto: el servidor antepone "-1" a la velocidad 0 (client/Player.java:2680-2684).
+    // Muerto: el servidor antepone "-1" a la velocidad 0 (client/Player.java:2681-2685).
     const dead = firstActor(parse(playerLine({ 18: "-10", 20: "1" })));
     expect(dead).toMatchObject({ type: "player", speed: 0, dead: true });
     // Fantasma: velocidad -40 sin prefijo y campo 20 a 0.
@@ -405,7 +405,7 @@ describe("actor packets", () => {
   });
 
   it("parses GM fighter player team at 24", () => {
-    // SINTÉTICO (fight/Fighter.java:1705-1752): 27 campos.
+    // SINTÉTICO (fight/Fighter.java:1707-1754): 27 campos.
     const line =
       "GM|+200;1;0;12345;Dcuno;8;80^100;0;12;0,0,0,12357;ff8800;-1;3a2b1c;1f4,,,,;150;6;3;0;5;-5;10;0;2;3;0;;";
     expect(parse(line, FIGHT)).toEqual({
@@ -502,7 +502,7 @@ describe("actor packets", () => {
 
   it("parses GM fighter monster with the Roublard bomb marker after the team", () => {
     // SINTÉTICO: `feature/modernclass/combat/RoublardBombManager.java:126-127` añade
-    // `;DM1857=PASSIVE_BOMB` al GM de la bomba (`fight/Fighter.java:1761-1778`, tipo 2).
+    // `;DM1857=PASSIVE_BOMB` al GM de la bomba (`fight/Fighter.java:1763-1780`, tipo 2).
     const line =
       "GM|+55;1;0;-2;21001;-2;31562^100;1;-1;-1;-1;0,0,0,0;30;0;0;0;0;0;0;0;0;0;0;DM1857=PASSIVE_BOMB";
     expect(firstActor(parse(line, FIGHT))).toMatchObject({

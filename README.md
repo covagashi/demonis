@@ -18,7 +18,7 @@ server/           Servidor Kotlin (game + login), panel de administración y smo
 client/           Cliente de escritorio sin Flash. pnpm workspace propio.
                   Lee client/AGENTS.md.
 ferinia/          Notas para Ferinia, el juego vendible; lo único pendiente.
-Demonis/          Distribución original 1.8.102 tal cual (Java, Flash, PHP, dumps,
+Demonis/          Distribución original 1.14.8 tal cual (Java, Flash, PHP, dumps,
                   Demonis Studio). Casi todo está fuera de git (27 GB); ver abajo.
 .github/          CI: client-check.yml (pnpm check del cliente).
 ```
@@ -40,8 +40,10 @@ que copiarlo a mano en un clon nuevo:
 - `Demonis/04-Management/Web/public/assets/` (693 MB): vídeos e imágenes del panel.
 - `Demonis/04-Management/Tools/` (11 GB): Demonis Studio y sus dependencias.
 
-Origen: ZIP `Demonis-Client-Serveur-Studio-1.8.102-2026-10-15.zip`. La
-versión anterior venía de `Demonis-Sources-Client-1.8.60-2026-10-06.zip` en
+Origen: ZIP `Demonis-Client-Serveur-Studio-1.14.8-2026-10-23.zip` (3-nov-2026),
+guardado en `~/Descargas/demonis-1.14.8/` de la Ally. La 1.8.102 está apartada en
+`~/Descargas/Demonis-1.8.102-backup/` y venía de
+`Demonis-Client-Serveur-Studio-1.8.102-2026-10-15.zip`. La 1.8.60 venía de `Demonis-Sources-Client-1.8.60-2026-10-06.zip` en
 `una carpeta compartida de la LAN`.
 
 ## Arranque rápido

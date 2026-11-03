@@ -945,7 +945,7 @@ describe("fight machine", () => {
   });
 
   it("fight: Im034 before GE keeps the lost energy with the result", () => {
-    // `onPlayerLoose` manda `Im034;<energía>` antes del `GE` (`Fight.java:4889`, `:5148` y `:4917`).
+    // `onPlayerLoose` manda `Im034;<energía>` antes del `GE` (`Fight.java:4908`, `:5148` y `:4917`).
     const im = parseServer("Im034;110", DEFAULT_PARSE_CONTEXT);
     expect(started().fight?.energyLost).toBeNull();
     const s = run(started(), T0 + 900, im, END);

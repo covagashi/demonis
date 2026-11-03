@@ -55,7 +55,7 @@ export interface FightStartPacket {
   kind: "fight.start";
 }
 
-/** `GTL|<id>|<id>...`; entradas vacías ignoradas (`fight/Fight.java:6977-6984`). */
+/** `GTL|<id>|<id>...`; entradas vacías ignoradas (`fight/Fight.java:7002-7009`). */
 export interface FightTurnListPacket {
   kind: "fight.turnList";
   ids: readonly number[];
@@ -111,7 +111,7 @@ export interface FightActionsStartPacket {
   id: number;
 }
 
-/** `GAF<n>|<id>` (`SocketManager.java:1102-1109`; `Fight.java:7090-7106`). No se acusa (decisión 4). */
+/** `GAF<n>|<id>` (`SocketManager.java:1102-1109`; `Fight.java:7115-7131`). No se acusa (decisión 4). */
 export interface FightActionsEndPacket {
   kind: "fight.actionsEnd";
   n: number;
@@ -171,7 +171,7 @@ export interface FightZonePacket {
   }[];
 }
 
-/** Botín de una línea de `GE`: `<plantilla>~<cantidad>[~<rareza>]` (`Fight.java:6355-6390`). */
+/** Botín de una línea de `GE`: `<plantilla>~<cantidad>[~<rareza>]` (`Fight.java:6380-6415`). */
 export interface FightDrop {
   templateId: number;
   quantity: number;
@@ -250,7 +250,7 @@ export interface FightResult {
 
 /**
  * `GE<duraciónMs>[;<estrellas>]|<idIniciador>|<tipo>|<línea>|...`; el `|` final no da línea
- * (`Fight.java:5251-5264,6534-6547,6614-6622,6677-6679`).
+ * (`Fight.java:5275-5289,6559-6572,6639-6647,6702-6704`).
  */
 export interface FightEndPacket extends FightResult {
   kind: "fight.end";
@@ -261,7 +261,7 @@ export interface FightLeavePacket {
   kind: "fight.leave";
 }
 
-/** `FC` de Demonis; solo se registra (`Fight.java:1376-1388`; `game/GameClient.java:7491`). */
+/** `FC` de Demonis; solo se registra (`Fight.java:1378-1390`; `game/GameClient.java:7511`). */
 export interface FightClosedNoticePacket {
   kind: "fight.closedNotice";
 }
@@ -396,7 +396,7 @@ function parseStart(line: string): FightStartPacket {
   return { kind: "fight.start" };
 }
 
-// fight/Fight.java:7004-7011 (`getGTL`, termina en NUL); common/SocketManager.java:890-905
+// fight/Fight.java:7029-7036 (`getGTL`, termina en NUL); common/SocketManager.java:890-905
 function parseTurnList(line: string): FightTurnListPacket {
   const body = rest(line, "GTL").replaceAll("\0", "");
   const ids: number[] = [];
@@ -467,7 +467,7 @@ function parseActionsStart(line: string): FightActionsStartPacket {
   return { kind: "fight.actionsStart", id: int(rest(line, "GAS"), "GAS.id") };
 }
 
-// common/SocketManager.java:1102-1109; fight/Fight.java:7090-7106
+// common/SocketManager.java:1102-1109; fight/Fight.java:7115-7131
 function parseActionsEnd(line: string): FightActionsEndPacket {
   const [n, id] = splitExact(rest(line, "GAF"), "|", 2, "GAF");
   return {
@@ -587,8 +587,8 @@ function parseCellOverride(line: string): MapCellOverridePacket {
 }
 
 /**
- * `<plantilla>~<cantidad>[~<rareza>],...` (`Fight.java:6373,6413`). Las entradas sin `~` (el `0`
- * de relleno de las líneas de honor, `Fight.java:6624`) se ignoran.
+ * `<plantilla>~<cantidad>[~<rareza>],...` (`Fight.java:6398,6438`). Las entradas sin `~` (el `0`
+ * de relleno de las líneas de honor, `Fight.java:6649`) se ignoran.
  */
 function parseDrops(text: string | undefined): FightDrop[] {
   const drops: FightDrop[] = [];
@@ -611,10 +611,10 @@ function resultCode(text: string | undefined): 0 | 2 | 5 | 6 {
   return fail(`GE.result: valor inesperado ${n}`);
 }
 
-// fight/Fight.java:6562-6572 (ganador), :6604-6623 (honor), :6704-6706 (perdedor), :6834-6840 (recaudador)
+// fight/Fight.java:6587-6597 (ganador), :6604-6623 (honor), :6704-6706 (perdedor), :6834-6840 (recaudador)
 function parseResultLine(raw: string, type: 0 | 1): FightResultLine | null {
   const f = raw.split(";");
-  // La agresión deja una línea `;;0;0;0;0;0` suelta tras la del jugador (`Fight.java:6624`).
+  // La agresión deja una línea `;;0;0;0;0;0` suelta tras la del jugador (`Fight.java:6649`).
   if (f[0] === "") return null;
   const result = resultCode(f[0]);
   const n = (i: number, what: string): number => intOrZero(f[i], `GE.${what}`);
@@ -663,7 +663,7 @@ function parseResultLine(raw: string, type: 0 | 1): FightResultLine | null {
   };
 }
 
-// fight/Fight.java:5258-5272 (cabecera de `getGE`), :5306-5340, :6562-6706, :6834-6840
+// fight/Fight.java:5282-5297 (cabecera de `getGE`), :5306-5340, :6562-6706, :6834-6840
 function parseEnd(line: string): FightEndPacket {
   const parts = rest(line, "GE").split("|");
   if (parts.length < 3) {
@@ -694,7 +694,7 @@ function parseLeave(line: string): FightLeavePacket {
   return { kind: "fight.leave" };
 }
 
-// fight/Fight.java:1382,1388 (al arrancar); game/GameClient.java:7491 (al expulsado)
+// fight/Fight.java:1384,1390 (al arrancar); game/GameClient.java:7511 (al expulsado)
 function parseClosedNotice(line: string): FightClosedNoticePacket {
   if (rest(line, "FC") !== "") fail("FC: sobran datos");
   return { kind: "fight.closedNotice" };
@@ -741,7 +741,7 @@ export const FIGHT_ENTRIES: readonly FamilyEntry<FightPacket>[] = [
   {
     prefix: "GTL",
     kind: "fight.turnList",
-    source: "fight/Fight.java:7004-7011; common/SocketManager.java:890-905",
+    source: "fight/Fight.java:7029-7036; common/SocketManager.java:890-905",
     parse: parseTurnList,
   },
   {
@@ -777,7 +777,7 @@ export const FIGHT_ENTRIES: readonly FamilyEntry<FightPacket>[] = [
   {
     prefix: "GAF",
     kind: "fight.actionsEnd",
-    source: "common/SocketManager.java:1102-1109; fight/Fight.java:7090-7106",
+    source: "common/SocketManager.java:1102-1109; fight/Fight.java:7115-7131",
     parse: parseActionsEnd,
   },
   {
@@ -821,7 +821,7 @@ export const FIGHT_ENTRIES: readonly FamilyEntry<FightPacket>[] = [
   {
     prefix: "GE",
     kind: "fight.end",
-    source: "fight/Fight.java:5258-5272,5306-5340,6562-6706,6834-6840",
+    source: "fight/Fight.java:5282-5297,5331-5365,6587-6731,6859-6865",
     parse: parseEnd,
   },
   {
@@ -833,7 +833,7 @@ export const FIGHT_ENTRIES: readonly FamilyEntry<FightPacket>[] = [
   {
     prefix: "FC",
     kind: "fight.closedNotice",
-    source: "fight/Fight.java:1382,1388; game/GameClient.java:7491",
+    source: "fight/Fight.java:1384,1390; game/GameClient.java:7511",
     parse: parseClosedNotice,
   },
 ];

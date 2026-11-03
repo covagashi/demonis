@@ -33,8 +33,8 @@ Nota de licencia: el cliente decompilado y el repo de Hetwan solo se usan para *
 |---|---|---|
 | Ancho por defecto `w` | 15 | VERIFICADO-CLIENTE `AS/ank/battlefield/Constants.as:15` |
 | Alto por defecto `h` | 17 | VERIFICADO-CLIENTE `AS/ank/battlefield/Constants.as:16` |
-| `w`, `h` reales | Vienen por mapa (`GameMap.w`, `GameMap.h`, tipo `byte`) | VERIFICADO `G/area/map/GameMap.java:138-142` |
-| Celdas por fila doble | `2w - 1` (una fila "par" de `w` celdas + una fila "impar" desplazada de `w-1`) | VERIFICADO `G/common/PathFinding.java:2288` |
+| `w`, `h` reales | Vienen por mapa (`GameMap.w`, `GameMap.h`, tipo `byte`) | VERIFICADO `G/area/map/GameMap.java:141-145` |
+| Celdas por fila doble | `2w - 1` (una fila "par" de `w` celdas + una fila "impar" desplazada de `w-1`) | VERIFICADO `G/common/PathFinding.java:2287` |
 | Numero total de celdas | `w*h + (w-1)*(h-1)` = `(2w-1)*h - (w-1)`. Para 15x17: **479** (ids 0..478) | CALCULADO |
 | Longitud de mapData | 10 caracteres por celda (`data.length/10` = n celdas) | VERIFICADO `G/common/CryptManager.java:82-83` |
 | Tamano de celda en pantalla | `CELL_WIDTH=53`, `CELL_HEIGHT=27`, `CELL_HALF_WIDTH=26.5`, `CELL_HALF_HEIGHT=13.5` px | VERIFICADO-CLIENTE `AS/ank/battlefield/Constants.as:9-12` |
@@ -93,15 +93,15 @@ Son las que usa el servidor para **distancias, alcance, alineacion, zonas y line
 
 | Funcion | Formula | Fuente |
 |---|---|---|
-| `getCellYCoord(id)` | `r = floor(id/(2w-1)); c = id - r*(2w-1); y = r - (c % w)` | VERIFICADO `G/common/PathFinding.java:2286-2292` |
-| `getCellXCoord(id)` | `x = (id - (w-1)*y) / w` (division entera; siempre exacta) | VERIFICADO `G/common/PathFinding.java:2279-2284` |
+| `getCellYCoord(id)` | `r = floor(id/(2w-1)); c = id - r*(2w-1); y = r - (c % w)` | VERIFICADO `G/common/PathFinding.java:2285-2291` |
+| `getCellXCoord(id)` | `x = (id - (w-1)*y) / w` (division entera; siempre exacta) | VERIFICADO `G/common/PathFinding.java:2278-2283` |
 | Mismo calculo (objeto Coord) | `GameCase.getCaseCoordonnee(map,id)` | VERIFICADO `G/area/map/GameCase.java:229-241` |
-| Inversa `getCaseByPos(x,y)` | `id = x*w + y*(w-1)` | VERIFICADO `G/common/PathFinding.java:2631-2634` y cliente `AS/ank/battlefield/utils/Pathfinding.as:589-593` |
+| Inversa `getCaseByPos(x,y)` | `id = x*w + y*(w-1)` | VERIFICADO `G/common/PathFinding.java:2630-2633` y cliente `AS/ank/battlefield/utils/Pathfinding.as:589-593` |
 | Cliente (identico) | `getCaseCoordonnee` | VERIFICADO-CLIENTE `AS/ank/battlefield/utils/Pathfinding.as:245-255` |
 
-Trampa: `GameCase` tiene ademas `coordX/coordY` calculados con **`map.getH()` en lugar de `w`** (`G/area/map/GameCase.java:71-77`). Esos campos son "legacy" y estan mal para mapas no cuadrados; el servidor moderno usa `modernCoordX/Y` (con `w`, lineas 60-63) y `getCaseCoordonnee`. El cliente debe usar SIEMPRE la formula con `w`. `casesByCroix` (zona `A`) usa los `coordX/Y` legacy (`G/common/PathFinding.java:2242`), ver 4.8.
+Trampa: `GameCase` tiene ademas `coordX/coordY` calculados con **`map.getH()` en lugar de `w`** (`G/area/map/GameCase.java:71-77`). Esos campos son "legacy" y estan mal para mapas no cuadrados; el servidor moderno usa `modernCoordX/Y` (con `w`, lineas 60-63) y `getCaseCoordonnee`. El cliente debe usar SIEMPRE la formula con `w`. `casesByCroix` (zona `A`) usa los `coordX/Y` legacy (`G/common/PathFinding.java:2241`), ver 4.8.
 
-Validez de coordenadas (usada al dibujar circulos): `isValidCoordinate` (VERIFICADO `G/common/PathFinding.java:126-136`):
+Validez de coordenadas (usada al dibujar circulos): `isValidCoordinate` (VERIFICADO `G/common/PathFinding.java:126-135`):
 ```
 maxrange = h + w ; diff = |h - w|
 valida si (X+Y) >= 0 && (X+|Y|) <= maxrange && Y <= X && Y > -w && Y < h
@@ -140,20 +140,20 @@ Codigos 0..7 y su letra en paths (`a`..`h` = indice 0..7 del alfabeto HASH):
 | 6 | `g` | NORTH | `-(2w-1)` | (-1, -1) | (0, -27) | NO |
 | 7 | `h` | NORTH_EAST | `-(w-1)` | (0, -1) | (+26.5, -13.5) | SI |
 
-Fuentes: deltas servidor VERIFICADO `G/common/PathFinding.java:706-729` (`GetCaseIDFromDirrection`: con `Combat=true` las direcciones `a,c,e,g` devuelven `-1`); nombres y deltas cliente VERIFICADO-CLIENTE `AS/ank/battlefield/utils/Pathfinding.as:3-10,41,283`; deltas pantalla y (x,y) CALCULADOS para la celda 250 de un mapa 15x17.
+Fuentes: deltas servidor VERIFICADO `G/common/PathFinding.java:705-728` (`GetCaseIDFromDirrection`: con `Combat=true` las direcciones `a,c,e,g` devuelven `-1`); nombres y deltas cliente VERIFICADO-CLIENTE `AS/ank/battlefield/utils/Pathfinding.as:3-10,41,283`; deltas pantalla y (x,y) CALCULADOS para la celda 250 de un mapa 15x17.
 
-Para w=15 las diagonales de pelea son `+15, +14, -15, -14` (el servidor lo tiene incluso cableado: `isCacTo` y `getCaseIdWithPo` usan 15/14 fijos, `G/common/PathFinding.java:476-492, 262-317`; `isNextTo` usa `+-14/+-15` fijos, lineas 494-503). Esas funciones con constantes fijas solo valen para mapas de ancho 15.
+Para w=15 las diagonales de pelea son `+15, +14, -15, -14` (el servidor lo tiene incluso cableado: `isCacTo` y `getCaseIdWithPo` usan 15/14 fijos, `G/common/PathFinding.java:475-491, 262-317`; `isNextTo` usa `+-14/+-15` fijos, lineas 494-503). Esas funciones con constantes fijas solo valen para mapas de ancho 15.
 
-Vectores (dx,dy) por letra en el servidor (`getCoordByDir`, VERIFICADO `G/common/PathFinding.java:2027-2037`): `a(1,-1) b(1,0) c(1,1) d(0,1) e(-1,1) f(-1,0) g(-1,-1) h(0,-1)`, coinciden con la tabla.
+Vectores (dx,dy) por letra en el servidor (`getCoordByDir`, VERIFICADO `G/common/PathFinding.java:2026-2036`): `a(1,-1) b(1,0) c(1,1) d(0,1) e(-1,1) f(-1,0) g(-1,-1) h(0,-1)`, coinciden con la tabla.
 
-Direccion opuesta: `a<->e, b<->f, c<->g, d<->h` (`G/common/PathFinding.java:852-870`).
+Direccion opuesta: `a<->e, b<->f, c<->g, d<->h` (`G/common/PathFinding.java:851-869`).
 
 Direccion entre dos celdas:
 
 | Uso | Algoritmo | Fuente |
 |---|---|---|
-| Servidor `getDirBetweenTwoCase(c1,c2,map,combat)` | Prueba direcciones en orden `b,d,f,h` (+ `a,b,c,d` si no es pelea) avanzando hasta 64 pasos en linea recta; devuelve la primera que alcanza `c2`, o `0` si ninguna. **Solo funciona si estan alineadas.** | VERIFICADO `G/common/PathFinding.java:2004-2026` |
-| Servidor `getDirBetweenCells(id1,id2)` | `dX = x1-x2, dY = y1-y2`; si `\|dX\|>\|dY\|`: `dX>0 ? 'f' : 'b'`; si no: `dY>0 ? 'h' : 'd'` (solo 4 diagonales) | VERIFICADO `G/common/PathFinding.java:2823-2843` |
+| Servidor `getDirBetweenTwoCase(c1,c2,map,combat)` | Prueba direcciones en orden `b,d,f,h` (+ `a,b,c,d` si no es pelea) avanzando hasta 64 pasos en linea recta; devuelve la primera que alcanza `c2`, o `0` si ninguna. **Solo funciona si estan alineadas.** | VERIFICADO `G/common/PathFinding.java:2003-2025` |
+| Servidor `getDirBetweenCells(id1,id2)` | `dX = x1-x2, dY = y1-y2`; si `\|dX\|>\|dY\|`: `dX>0 ? 'f' : 'b'`; si no: `dY>0 ? 'h' : 'd'` (solo 4 diagonales) | VERIFICADO `G/common/PathFinding.java:2822-2842` |
 | Cliente `getDirection(c1,c2)` | Si `c2-c1` coincide con un delta de la tabla, esa direccion; si no, por coordenadas: `dx==0 ? (dy>0 ? 3 : 7) : (dx>0 ? 1 : 5)` | VERIFICADO-CLIENTE `AS/ank/battlefield/utils/Pathfinding.as:280-311` |
 | Cliente orientacion de sprite por pixeles | `atan2(y2-y1, x2-x1)` en sectores: 8 dirs `[-pi/8,pi/8)=0, [pi/8,pi/3)=1, [pi/3,2pi/3)=2, [2pi/3,7pi/8)=3, resto=4, [-7pi/8,-2pi/3)=5, [-2pi/3,-pi/3)=6, [-pi/3,-pi/8)=7`; 4 dirs: cuadrantes -> 1,3,5,7 | VERIFICADO-CLIENTE `AS/ank/battlefield/utils/Pathfinding.as:328-386` |
 | Cliente direccion lanzador -> impacto | `cx>ix ? 5 : cx<ix ? 1 : cy<iy ? 3 : 7` (en coords logicas) | VERIFICADO-CLIENTE `AS/ank/battlefield/utils/Pathfinding.as:312-327` |
@@ -163,11 +163,11 @@ Direccion entre dos celdas:
 
 | Funcion | Formula | Fuente |
 |---|---|---|
-| `getDistanceBetween(id1,id2)` (la que usa TODO: aggro, PO, trampas, zonas) | **Manhattan en coords logicas**: `\|x1-x2\| + \|y1-y2\|`; 0 si iguales | VERIFICADO `G/common/PathFinding.java:732-741` |
+| `getDistanceBetween(id1,id2)` (la que usa TODO: aggro, PO, trampas, zonas) | **Manhattan en coords logicas**: `\|x1-x2\| + \|y1-y2\|`; 0 si iguales | VERIFICADO `G/common/PathFinding.java:731-740` |
 | Cliente `goalDistance` (alcance de hechizo) | Igual, Manhattan | VERIFICADO-CLIENTE `AS/ank/battlefield/utils/Pathfinding.as:237-244` |
 | Cliente `goalDistEstimate` (heuristica A*) | Euclidea `sqrt(dx^2+dy^2)` en coords logicas | VERIFICADO-CLIENTE `AS/ank/battlefield/utils/Pathfinding.as:229-236` |
-| `getDistanceBetweenTwoCase` | Pasos en linea recta usando `getDirBetweenTwoCase` (solo alineadas) | VERIFICADO `G/common/PathFinding.java:832-850` |
-| Vecino "a cuerpo" en pelea | 4 diagonales `b,d,f,h` | VERIFICADO `G/common/PathFinding.java:453-474` |
+| `getDistanceBetweenTwoCase` | Pasos en linea recta usando `getDirBetweenTwoCase` (solo alineadas) | VERIFICADO `G/common/PathFinding.java:831-849` |
+| Vecino "a cuerpo" en pelea | 4 diagonales `b,d,f,h` | VERIFICADO `G/common/PathFinding.java:452-473` |
 | Alineadas (`checkAlign`) | `x1==x2 \|\| y1==y2` | VERIFICADO `G/common/PathFinding.java:109-122` y `AS/ank/battlefield/utils/Pathfinding.as:594-607` |
 
 Ejemplo CALCULADO: celdas 250 (12,5) y 232 (8,8): distancia = 4+3 = **7**.
@@ -201,10 +201,10 @@ Solo se emiten los **puntos de cambio de direccion** y la celda final ("light pa
 
 | Paquete | Formato | Fuente |
 |---|---|---|
-| Cliente -> servidor | `GA001` + bloques (sin celda de origen). Ej.: `GA001bd6` | VERIFICADO `G/game/GameClient.java:6426` (actionId = `packet.substring(2,5)`), `:6637` (`path = packet.substring(5)`) |
-| Servidor -> mapa (fuera de pelea) | `GA<gaId>;1;<actorId>;a<codeOrigen><bloques validados>` | VERIFICADO `G/game/GameClient.java:6771-6774`; constructor `G/common/SocketManager.java:1079` |
-| Servidor -> pelea | `GA<gaId>;1;<fighterId>;a<codeOrigen><bloques>` precedido de `GAS<id>` (solo si el que mueve es jugador) | VERIFICADO `G/fight/Fight.java:3726-3737` |
-| Rechazo | `GA;0` (sin id) | VERIFICADO `G/common/SocketManager.java:1053-1063` llamado con `("", "0", "", "")` en `G/game/GameClient.java:6645..6722` |
+| Cliente -> servidor | `GA001` + bloques (sin celda de origen). Ej.: `GA001bd6` | VERIFICADO `G/game/GameClient.java:6443` (actionId = `packet.substring(2,5)`), `:6637` (`path = packet.substring(5)`) |
+| Servidor -> mapa (fuera de pelea) | `GA<gaId>;1;<actorId>;a<codeOrigen><bloques validados>` | VERIFICADO `G/game/GameClient.java:6788-6791`; constructor `G/common/SocketManager.java:1079` |
+| Servidor -> pelea | `GA<gaId>;1;<fighterId>;a<codeOrigen><bloques>` precedido de `GAS<id>` (solo si el que mueve es jugador) | VERIFICADO `G/fight/Fight.java:3735-3746` |
+| Rechazo | `GA;0` (sin id) | VERIFICADO `G/common/SocketManager.java:1053-1063` llamado con `("", "0", "", "")` en `G/game/GameClient.java:6662..6722` |
 
 El primer bloque del path difundido es `a` + celda de origen: la letra `a` ahi es solo relleno (direccion 0) y el cliente lo usa como punto de partida (`extractFullPath` toma `aLightPath[0].num` como inicio, `AS/ank/battlefield/utils/Compressor.as:212-219`).
 
@@ -226,7 +226,7 @@ VERIFICADO `G/common/PathFinding.java:27-83` y `:505-590`. Por cada bloque de 3 
    - **En pelea**, en cada celda intermedia: ocupada -> `no`; enemigo adyacente -> `stop` ahi (placaje); dentro de trampa -> `stop` ahi.
 3. Devuelve el numero de pasos (`nSteps`) y reescribe `pathRef` con el path recortado.
 
-Fuera de pelea (`gameParseDeplacementPacket`, VERIFICADO `G/game/GameClient.java:6636-6780`), el servidor rechaza con `GA;0` si:
+Fuera de pelea (`gameParseDeplacementPacket`, VERIFICADO `G/game/GameClient.java:6653-6797`), el servidor rechaza con `GA;0` si:
 
 | Condicion | Linea |
 |---|---|
@@ -239,7 +239,7 @@ Fuera de pelea (`gameParseDeplacementPacket`, VERIFICADO `G/game/GameClient.java
 
 Si `result == -1000` (path invalido) el servidor NO rechaza: sustituye el path por `<orientacionActual><celdaActual>` (movimiento nulo) y lo difunde (linea 6732-6733).
 
-En pelea (`Fight.onFighterDeplace`, VERIFICADO `G/fight/Fight.java:3665-3847`):
+En pelea (`Fight.onFighterDeplace`, VERIFICADO `G/fight/Fight.java:3674-3856`):
 
 | Regla | Detalle |
 |---|---|
@@ -290,22 +290,22 @@ Servidor: `walkable = movement != 0` salvo dos patrones de celda especiales `bhG
 | `MAP_TRIGGER_LAYEROBJECTS` | `[1030, 1029, 4088]` | Celda trigger (salida/teleport): `isTrigger` si layerObject1 o 2 es uno de esos (`datacenter/Cell.as:29-45`). Fuera de pelea el A* **no pasa por** triggers salvo si son el destino (`Pathfinding.as:73-81,174-177`). |
 | `MAP_UNWALKABLE_LAYEROBJECTS` | `[7020]` | Bloquea el paso salvo como destino (`Pathfinding.as:66-70,179-182`) |
 
-**Celdas de salida y triggers del servidor**: no viajan en el mapData. El servidor guarda acciones `onCellStop` por celda (`GameCase.addOnCellStopAction`, `G/area/map/GameCase.java:272-310`) cargadas de la tabla de `scripted_cells` (`G/database/dynamics/data/ScriptedCellData.java`). Al llegar a la celda (tras `GKK`) se ejecutan en `GameMap.onPlayerArriveOnCell` (`G/area/map/GameMap.java:2336+`). El cliente solo puede inferirlas visualmente por `isTrigger` (gfx 1029/1030/4088) o mostrar el indicador del cliente original (`MapHandler.showTriggers`, `AS/ank/battlefield/MapHandler.as:1095-1109`).
+**Celdas de salida y triggers del servidor**: no viajan en el mapData. El servidor guarda acciones `onCellStop` por celda (`GameCase.addOnCellStopAction`, `G/area/map/GameCase.java:272-310`) cargadas de la tabla de `scripted_cells` (`G/database/dynamics/data/ScriptedCellData.java`). Al llegar a la celda (tras `GKK`) se ejecutan en `GameMap.onPlayerArriveOnCell` (`G/area/map/GameMap.java:2346+`). El cliente solo puede inferirlas visualmente por `isTrigger` (gfx 1029/1030/4088) o mostrar el indicador del cliente original (`MapHandler.showTriggers`, `AS/ank/battlefield/MapHandler.as:1095-1109`).
 
 ### 2.5 Ciclo de un movimiento fuera de pelea
 
 1. Cliente calcula A* local, comprime, envia `GA001<bloques>`.
 2. Servidor valida y difunde `GA<gaId>;1;<id>;a<origen><bloques>` a todo el mapa (incluido el emisor).
-3. Todos los clientes animan. El emisor, al terminar la animacion, envia **`GKK<gaId>`** (accion terminada OK). Si el jugador interrumpe el movimiento (nuevo clic) envia **`GKE<gaId>|<celdaDondeParo>`** (VERIFICADO `G/game/GameClient.java:7305-7417`: `isOk = packet.charAt(2)=='K'`; en `E` lee `infos[1]` como celda).
+3. Todos los clientes animan. El emisor, al terminar la animacion, envia **`GKK<gaId>`** (accion terminada OK). Si el jugador interrumpe el movimiento (nuevo clic) envia **`GKE<gaId>|<celdaDondeParo>`** (VERIFICADO `G/game/GameClient.java:7322-7437`: `isOk = packet.charAt(2)=='K'`; en `E` lee `infos[1]` como celda).
 4. Con `GKK` el servidor fija celda = ultima celda del path validado, orientacion = indice HASH del char `dir` del ultimo bloque, envia `BN` (ack), y ejecuta `onPlayerArriveOnCell` (triggers, aggro de monstruos, objeto interactivo en la celda destino).
 
 Sin `GKK` el personaje queda "en accion" (`getDoAction`) y el siguiente `GA001` recibe `GA;0`.
 
 Modo `walkFast` (admin/opcion): el servidor teletransporta en lugar de animar (borra y re-anade el sprite con `GM|-id` + `GM|+...`), lineas 6739-6768.
 
-Respuesta a peticion de mapa: el servidor envia `GDM|<id>|<date>|<key>` (cliente carga `maps/<id>_<date>X.swf` y descifra con `key`) (VERIFICADO `G/common/SocketManager.java:331-335`). **Extension Demonis**: si el cliente envia `GD`, el servidor responde `GDM|<id>|<date>||<w>|<h>|<backgroundId>|<musicId>|<ambianceId>|<outdoor>|<capabilities>|<mapData DESCIFRADO>|1` (VERIFICADO `G/common/SocketManager.java:338-349`, disparado en `G/game/GameClient.java:6326-6328`). Esto permite al cliente nuevo obtener la rejilla sin SWF de mapa ni clave.
+Respuesta a peticion de mapa: el servidor envia `GDM|<id>|<date>|<key>` (cliente carga `maps/<id>_<date>X.swf` y descifra con `key`) (VERIFICADO `G/common/SocketManager.java:331-335`). **Extension Demonis**: si el cliente envia `GD`, el servidor responde `GDM|<id>|<date>||<w>|<h>|<backgroundId>|<musicId>|<ambianceId>|<outdoor>|<capabilities>|<mapData DESCIFRADO>|1` (VERIFICADO `G/common/SocketManager.java:338-349`, disparado en `G/game/GameClient.java:6343-6345`). Esto permite al cliente nuevo obtener la rejilla sin SWF de mapa ni clave.
 
-`capabilities` (bits, VERIFICADO `G/area/map/GameMap.java:1042-1085`): 1 sin agresion, 2 arena, 4 mazmorra, 8 sin desafio, 16 sin recaudador, 32 sin mercante, 64 abono, 128 sin prisma, 256 no guardar zaap, 512 no teletransporte.
+`capabilities` (bits, VERIFICADO `G/area/map/GameMap.java:1051-1094`): 1 sin agresion, 2 arena, 4 mazmorra, 8 sin desafio, 16 sin recaudador, 32 sin mercante, 64 abono, 128 sin prisma, 256 no guardar zaap, 512 no teletransporte.
 
 ---
 
@@ -317,7 +317,7 @@ El servidor **no calcula caminos para jugadores**: solo valida el que llega (sec
 
 | Parametro | Valor |
 |---|---|
-| Direcciones | **En pelea: 4 dirs y `nMaxLength = PM`** (VERIFICADO-CLIENTE `AS/dofus/managers/InteractionsManager.as:89`; ademas el servidor invalida `a,c,e,g` en pelea porque `GetCaseIDFromDirrection(...,Combat=true)` devuelve -1). **Fuera de pelea: 8 dirs solo si `restrictions & 0x2000`** (`canMoveInAllDirections`, `AS/dofus/datacenter/LocalPlayer.as:739-742`; `InteractionsManager.as:76`, `DofusBattlefield.as:1303-1305`). El servidor envia `AR6bk` (= 8192 = 0x2000, base 36) al entrar (`G/client/Player.java:2427`, `G/common/SocketManager.java:299-303`) y `AR3K` (= 128 = 0x80, sin 0x2000 -> solo 4 dirs) a personajes transformados/fantasmas (`Player.java:1754-1760, 2393, 6257`) |
+| Direcciones | **En pelea: 4 dirs y `nMaxLength = PM`** (VERIFICADO-CLIENTE `AS/dofus/managers/InteractionsManager.as:89`; ademas el servidor invalida `a,c,e,g` en pelea porque `GetCaseIDFromDirrection(...,Combat=true)` devuelve -1). **Fuera de pelea: 8 dirs solo si `restrictions & 0x2000`** (`canMoveInAllDirections`, `AS/dofus/datacenter/LocalPlayer.as:739-742`; `InteractionsManager.as:76`, `DofusBattlefield.as:1303-1305`). El servidor envia `AR6bk` (= 8192 = 0x2000, base 36) al entrar (`G/client/Player.java:2428`, `G/common/SocketManager.java:299-303`) y `AR3K` (= 128 = 0x80, sin 0x2000 -> solo 4 dirs) a personajes transformados/fantasmas (`Player.java:1754-1760, 2393, 6257`) |
 | Destino invalido | Destino con `movement == 0` -> no se calcula; `movement == 1` en pelea -> no; fuera de pelea, destino con un sprite que no es miembro del grupo: se reintenta ignorando sprites (VERIFICADO-CLIENTE `AS/dofus/managers/InteractionsManager.as:29-71`, `DofusBattlefield.as:1305-1321`) |
 | Cadencia de clics | Minimo 800 ms entre dos ordenes de movimiento (`CLICK_MIN_DELAY = 800`) (VERIFICADO-CLIENTE `scratchpad/out/constants.txt:150`, `DofusBattlefield.as:1325-1329`) |
 | En pelea | Al pasar el raton se calcula y resalta el camino; el clic lo envia via secuenciador (`transmittingMove`; `InteractionsManager.as:83-90`, `DofusBattlefield.as:1336-1343`) |
@@ -337,9 +337,9 @@ Recomendacion para el cliente nuevo: implementar A* con esos costes y luego apli
 
 | Funcion | Tipo | Fuente |
 |---|---|---|
-| `getShortestPathBetween` / `getShortestStringPathBetween` | Voraz "vecino mas cercano a destino" con backtracking, solo 4 diagonales, dos pasadas y se queda con la mas corta. Devuelve path ya comprimido `a<origen><dir><celda>...` | VERIFICADO `G/common/PathFinding.java:2353-2463` |
+| `getShortestPathBetween` / `getShortestStringPathBetween` | Voraz "vecino mas cercano a destino" con backtracking, solo 4 diagonales, dos pasadas y se queda con la mas corta. Devuelve path ya comprimido `a<origen><dir><celda>...` | VERIFICADO `G/common/PathFinding.java:2352-2462` |
 | `AstarPathfinding` | A* de la IA de monstruos | `G/fight/ia/util/AstarPathfinding.java` (no leido en detalle) |
-| Celdas alcanzables con PM | BFS por 4 diagonales, sin luchadores, `isWalkable(true,true,-1)` | VERIFICADO `G/common/PathFinding.java:592-646` |
+| Celdas alcanzables con PM | BFS por 4 diagonales, sin luchadores, `isWalkable(true,true,-1)` | VERIFICADO `G/common/PathFinding.java:591-645` |
 
 ### 3.3 Velocidad de animacion (cliente)
 
@@ -364,7 +364,7 @@ Tiempos por celda CALCULADOS (distancia entre centros: horizontal 53 px; diagona
 
 Ver `path.length` = numero de celdas del camino COMPLETO expandido (incluida la de origen, `SpriteHandler.as:524`). Si la ventana no tiene foco, el cliente mueve el sprite con animacion `static` (`Sprite.as:274-299`; detalle de Electron, opcional).
 
-El servidor no impone tiempo minimo entre `GA001` y `GKK` (hay un `FIXME anti speedhack`, `G/game/GameClient.java:7343`), salvo para monstruos en pelea (sleep `400+100*sqrt(pasos)` ms, `G/fight/Fight.java:3810`).
+El servidor no impone tiempo minimo entre `GA001` y `GKK` (hay un `FIXME anti speedhack`, `G/game/GameClient.java:7360`), salvo para monstruos en pelea (sleep `400+100*sqrt(pasos)` ms, `G/fight/Fight.java:3819`).
 
 ---
 
@@ -378,9 +378,9 @@ El servidor no impone tiempo minimo entre `GA001` y `GKK` (hay un `FIXME anti sp
 | Tipos de pelea | `0` desafio (duelo), `1` agresion, `2` conquista (prisma), `3` dopeul, `4` PvM, `5` PvT (recaudador), `8` Gladiatrool | VERIFICADO `G/kernel/Constant.java:41-47` |
 | Tiempo de colocacion | `TIME_START_FIGHT = 45000` ms (0 en desafio: sin cuenta atras) | VERIFICADO `G/kernel/Constant.java:25`, `G/fight/Fight.java:164` |
 | Arranque automatico tras colocacion | `scheduleTimer(45)` -> `startFight()` a los 45 s si nadie lo inicio | VERIFICADO `G/fight/Fight.java:162, 1284-1291` |
-| Duracion de turno | `gameplay.combat.turnSeconds`, **por defecto 60 s**, rango [5, 300]; se relee en cada turno | VERIFICADO `G/kernel/GameplayOptions.java:17-21, 61-65`, `G/fight/Fight.java:2183` |
+| Duracion de turno | `gameplay.combat.turnSeconds`, **por defecto 60 s**, rango [5, 300]; se relee en cada turno | VERIFICADO `G/kernel/GameplayOptions.java:17-21, 61-65`, `G/fight/Fight.java:2188` |
 | Corte de turno del servidor | `duracion + 2000` ms (el cliente debe enviar `Gt` antes) | VERIFICADO `G/fight/turn/Turn.java` (constructor: `TimerWaiter.addNext(this, durationMillis + 2000L, ...)`) |
-| Turnos maximos | 666 (fin forzado) | VERIFICADO `G/kernel/Constant.java:39`, `G/fight/Fight.java:2060-2063` |
+| Turnos maximos | 666 (fin forzado) | VERIFICADO `G/kernel/Constant.java:39`, `G/fight/Fight.java:2065-2068` |
 
 ### 4.2 Maquina de estados y paquetes
 
@@ -395,36 +395,36 @@ Secuencia normal (PvM). Todos VERIFICADOS en `G/common/SocketManager.java` y `G/
 | Luchadores | `GM\|+...` en formato pelea (ver 6.3) | | `Fight.java:211` |
 | Cambio de celda en colocacion | `GIC\|<id>;<cell>;1` | | `SocketManager.java:629-638` |
 | Listo | `GR<0\|1><id>` (solo si state==2) | | `SocketManager.java:721-738` |
-| Arranque | `GIC\|<id>;<cell>;1\|<id>;<cell>;1\|...` (todos), luego **`GS`**, luego `GTL`, luego `GTM` | | `Fight.java:1394-1405` |
-| Orden de turnos | `GTL\|<id1>\|<id2>\|...` + **byte NUL (0x00) final** (solo vivos) | | `Fight.java:6977-6984` |
+| Arranque | `GIC\|<id>;<cell>;1\|<id>;<cell>;1\|...` (todos), luego **`GS`**, luego `GTL`, luego `GTM` | | `Fight.java:1396-1407` |
+| Orden de turnos | `GTL\|<id1>\|<id2>\|...` + **byte NUL (0x00) final** (solo vivos) | | `Fight.java:7002-7009` |
 | Desafios | `Gd<tipo>;<conObjetivo 0/1>;<idObjetivo>;<xp%>;0;<drop%>;0;` | | `Challenge.java:104-114`, `SocketManager.java:2625` |
-| Inicio de turno | `GTS<id>\|<ms>\|<turnoTotal>`. Ej.: `GTS-1\|60000\|1` | | `SocketManager.java:946-958`; `Fight.java:2184` |
-| Fin de turno | `GTF<id>` | | `SocketManager.java:1127-1139`; `Fight.java:2305` |
-| Al cerrar cada turno | `As...` al jugador, `GTR<id>` a todos, `GTM...` a todos | | `Fight.java:2516-2521` |
+| Inicio de turno | `GTS<id>\|<ms>\|<turnoTotal>`. Ej.: `GTS-1\|60000\|1` | | `SocketManager.java:946-958`; `Fight.java:2189` |
+| Fin de turno | `GTF<id>` | | `SocketManager.java:1127-1139`; `Fight.java:2310` |
+| Al cerrar cada turno | `As...` al jugador, `GTR<id>` a todos, `GTM...` a todos | | `Fight.java:2521-2526` |
 | Stats de luchadores | `GTM\|<id>;0;<pdv>;<pa>;<pm>;<cell o -1 si invisible>;;<pdvMax>\|<id>;1\|...` (`;1` = muerto, sin mas campos) | | `SocketManager.java:906-930` |
-| Fin | `GE...` (ver 4.10). **No hay `GV` despues** salvo abandono | | `Fight.java:4735`, `5251+` |
+| Fin | `GE...` (ver 4.10). **No hay `GV` despues** salvo abandono | | `Fight.java:4754`, `5251+` |
 
 Cliente -> servidor:
 
 | Accion | Paquete | Restricciones | Fuente |
 |---|---|---|---|
-| Colocarse | `Gp<cellId>` (decimal) | state==2, celda libre de su lista de inicio, no estar listo | `G/game/GameClient.java:6378-6379, 7432-7441`; `Fight.java:4145-4166` |
-| Intercambiar sitio con aliado | `Gm<fighterId>` | mismo equipo, ninguno listo | `GameClient.java:6387-6420`; `Fight.java:4168+` |
-| Mover a un heroe controlado en colocacion (extension Demonis) | `Gm<fighterId>;<cellId>` | -> `moveControlledPreparation` | `GameClient.java:6414-6416` |
-| Listo / no listo | `GR1` / `GR0` | Solo en state==2. El maestro propaga a sus esclavos en el mismo mapa | `GameClient.java:6384-6386, 7506-7546` |
+| Colocarse | `Gp<cellId>` (decimal) | state==2, celda libre de su lista de inicio, no estar listo | `G/game/GameClient.java:6395-6396, 7432-7441`; `Fight.java:4154-4175` |
+| Intercambiar sitio con aliado | `Gm<fighterId>` | mismo equipo, ninguno listo | `GameClient.java:6404-6437`; `Fight.java:4177+` |
+| Mover a un heroe controlado en colocacion (extension Demonis) | `Gm<fighterId>;<cellId>` | -> `moveControlledPreparation` | `GameClient.java:6431-6433` |
+| Listo / no listo | `GR1` / `GR0` | Solo en state==2. El maestro propaga a sus esclavos en el mismo mapa | `GameClient.java:6401-6403, 7506-7546` |
 | Mover | `GA001<path>` | ver 2.3 | |
-| Lanzar hechizo | `GA300<spellId>;<cellId>` | `split(";").length == 2`; sin "undefined" | `GameClient.java:6809-6857` |
-| Cuerpo a cuerpo | `GA303<cellId>` | solo si `curAction` vacia y es su turno | `GameClient.java:6859-6877` |
-| Fin de animacion | `GKK<gaId>` (el `gaId` del `GA<gaId>;1;...` recibido) | Imprescindible tras cada movimiento propio | `GameClient.java:7372-7382` -> `Fight.onGK` (`Fight.java:5188-5227`) |
-| Pasar turno | `Gt` | solo si `canPlay` y `curAction` vacia | `GameClient.java:6390-6398`; `Fight.java:2538-2543` |
-| Abandonar / expulsar | `GQ` / `GQ<playerId>` | expulsar solo en colocacion, no a iniciadores | `GameClient.java:6381-6382, 7443-7504` |
-| Unirse a pelea | `GA903<fightId>` (espectador) o `GA903<fightId>;<idJugadorDeLaPelea>` | estado <= 2 | `GameClient.java:7005-7045` |
+| Lanzar hechizo | `GA300<spellId>;<cellId>` | `split(";").length == 2`; sin "undefined" | `GameClient.java:6826-6874` |
+| Cuerpo a cuerpo | `GA303<cellId>` | solo si `curAction` vacia y es su turno | `GameClient.java:6876-6894` |
+| Fin de animacion | `GKK<gaId>` (el `gaId` del `GA<gaId>;1;...` recibido) | Imprescindible tras cada movimiento propio | `GameClient.java:7392-7402` -> `Fight.onGK` (`Fight.java:5212-5251`) |
+| Pasar turno | `Gt` | solo si `canPlay` y `curAction` vacia | `GameClient.java:6407-6415`; `Fight.java:2543-2548` |
+| Abandonar / expulsar | `GQ` / `GQ<playerId>` | expulsar solo en colocacion, no a iniciadores | `GameClient.java:6398-6399, 7443-7504` |
+| Unirse a pelea | `GA903<fightId>` (espectador) o `GA903<fightId>;<idJugadorDeLaPelea>` | estado <= 2 | `GameClient.java:7022-7062` |
 
-Respuesta a `GKK` en pelea (`onGK`): el servidor emite `curAction` (p. ej. `GA;129;<id>;<id>,-<pasos>` = PM gastados) y `GAF2|<id>` (fin de accion), y despues aplica trampas en la celda final (VERIFICADO `G/fight/Fight.java:5195-5223`; `GAF` en `SocketManager.java:1104`).
+Respuesta a `GKK` en pelea (`onGK`): el servidor emite `curAction` (p. ej. `GA;129;<id>;<id>,-<pasos>` = PM gastados) y `GAF2|<id>` (fin de accion), y despues aplica trampas en la celda final (VERIFICADO `G/fight/Fight.java:5219-5247`; `GAF` en `SocketManager.java:1104`).
 
-Mientras `curAction` no esta vacia el servidor **ignora** `Gt` y `GA303`, y difiere `endTurn` en bucles de 200 ms (tras 4 reintentos fuerza `GA;102;<id>;<id>,-0`) (VERIFICADO `G/fight/Fight.java:2285-2300`). El cliente nuevo debe mandar `Gt` solo despues de su `GKK`.
+Mientras `curAction` no esta vacia el servidor **ignora** `Gt` y `GA303`, y difiere `endTurn` en bucles de 200 ms (tras 4 reintentos fuerza `GA;102;<id>;<id>,-0`) (VERIFICADO `G/fight/Fight.java:2290-2305`). El cliente nuevo debe mandar `Gt` solo despues de su `GKK`.
 
-Tras lanzar un hechizo: `GA;300;<id>;<spell>,<cell>,<gfx>,<nivel>,<displayType>,<animId>,<inFront>`, `GA;301;...` si critico, `GA;302;<id>;<spell>` si fallo critico, efectos, `GA;102;<id>;<id>,-<PA>`, y a los 800 ms `GA;102;<id>;<id>,-0` (VERIFICADO `G/fight/Fight.java:3287-3351, 3355-3374`). Fallo critico con `isEcEndTurn` termina el turno. Antiflood: un `GA300` a menos de 400 ms de un `GR` provoca **kick** (`Fight.java:3245-3249`).
+Tras lanzar un hechizo: `GA;300;<id>;<spell>,<cell>,<gfx>,<nivel>,<displayType>,<animId>,<inFront>`, `GA;301;...` si critico, `GA;302;<id>;<spell>` si fallo critico, efectos, `GA;102;<id>;<id>,-<PA>`, y a los 800 ms `GA;102;<id>;<id>,-0` (VERIFICADO `G/fight/Fight.java:3295-3360, 3355-3374`). Fallo critico con `isEcEndTurn` termina el turno. Antiflood: un `GA300` a menos de 400 ms de un `GR` provoca **kick** (`Fight.java:3253-3257`).
 
 Muerte: `GA;103;<id>;<id>` (VERIFICADO `G/common/SocketManager.java:1183`).
 
@@ -432,12 +432,12 @@ Muerte: `GA;103;<id>;<id>` (VERIFICADO `G/common/SocketManager.java:1183`).
 
 | Regla | Detalle | Fuente |
 |---|---|---|
-| PA/PM al empezar turno | `curPa = fighter.getPa()`, `curPm = fighter.getPm()` (totales con buffs) | VERIFICADO `G/fight/Fight.java:2114-2117` |
-| Coste de movimiento | 1 PM por celda (pasos validados por `isValidPath`) | VERIFICADO `G/fight/Fight.java:3704-3722` |
-| Celdas alcanzables (zona de movimiento) | BFS por las 4 diagonales desde la celda actual, `PM` niveles, excluyendo celdas con luchador o no caminables (`isWalkable(true,true,-1)`) | VERIFICADO `G/common/PathFinding.java:592-646` |
+| PA/PM al empezar turno | `curPa = fighter.getPa()`, `curPm = fighter.getPm()` (totales con buffs) | VERIFICADO `G/fight/Fight.java:2119-2122` |
+| Coste de movimiento | 1 PM por celda (pasos validados por `isValidPath`) | VERIFICADO `G/fight/Fight.java:3713-3731` |
+| Celdas alcanzables (zona de movimiento) | BFS por las 4 diagonales desde la celda actual, `PM` niveles, excluyendo celdas con luchador o no caminables (`isWalkable(true,true,-1)`) | VERIFICADO `G/common/PathFinding.java:591-645` |
 | Cliente original | Dibuja un rombo Manhattan de radio PM con `drawZone(cell,0,MP,"move",...,'C')` | VERIFICADO-CLIENTE `AS/dofus/graphics/battlefield/DofusBattlefield.as:2719` |
-| Coste PA de hechizo | `paCost` del grado; menos bonus de objeto de clase (`STATS_SPELL_REM_PA`) y buff; minimo 1 | VERIFICADO `G/fight/Fight.java:3430-3447` |
-| Rechazo por PA | `Im1175;<PAactual>~<PAnecesario>` | VERIFICADO `G/fight/Fight.java:3453-3456` |
+| Coste PA de hechizo | `paCost` del grado; menos bonus de objeto de clase (`STATS_SPELL_REM_PA`) y buff; minimo 1 | VERIFICADO `G/fight/Fight.java:3439-3456` |
+| Rechazo por PA | `Im1175;<PAactual>~<PAnecesario>` | VERIFICADO `G/fight/Fight.java:3462-3465` |
 
 ### 4.4 Placaje / esquiva (afecta a la prediccion de movimiento)
 
@@ -449,21 +449,21 @@ agiP = max(0, agilidad(placador) + placaje(placador))
 esquiva% = floor(300 * (agiM + 25) / (agiM + agiP + 50)) - 100
 ```
 - Estado 95 del placador -> 100 (siempre escapa); invocaciones estaticas (`Constant.STATIC_INVOCATIONS`) -> 100.
-- El servidor tira `rand(0..99)`; si `rand > esquiva%` el movimiento falla: `GA;104;<id>;`, pierde **todos los PM** y `PA * esquiva / 100` PA (VERIFICADO `G/fight/Fight.java:3683-3701`).
-- Solo se tira si hay un enemigo adyacente en diagonal (`getEnemyAround`, `PathFinding.java:743-757`) y el mover no tiene estados 6, 8 o "inplacable".
+- El servidor tira `rand(0..99)`; si `rand > esquiva%` el movimiento falla: `GA;104;<id>;`, pierde **todos los PM** y `PA * esquiva / 100` PA (VERIFICADO `G/fight/Fight.java:3692-3710`).
+- Solo se tira si hay un enemigo adyacente en diagonal (`getEnemyAround`, `PathFinding.java:742-756`) y el mover no tiene estados 6, 8 o "inplacable".
 
 Ejemplos CALCULADOS: (agiM, agiP) = (0,0) -> 50 %; (100,0) -> 150 % (siempre escapa); (0,100) -> -50 % (siempre placado); (100,100) -> 50 %; (300,50) -> 143 %.
 
-Ademas, en mitad de un path el servidor **corta** el movimiento al entrar en una celda adyacente a un enemigo (`ValidSinglePath`, `PathFinding.java:580-581`; `getEnemyFighterArround` devuelve null si hay 0 o **4** enemigos alrededor, linea 470). El cliente debe truncar el path previsto en la primera celda con enemigo adyacente.
+Ademas, en mitad de un path el servidor **corta** el movimiento al entrar en una celda adyacente a un enemigo (`ValidSinglePath`, `PathFinding.java:579-580`; `getEnemyFighterArround` devuelve null si hay 0 o **4** enemigos alrededor, linea 470). El cliente debe truncar el path previsto en la primera celda con enemigo adyacente.
 
 ### 4.5 Alcance (PO) de hechizos
 
-Servidor `canCastSpell1` (VERIFICADO `G/fight/Fight.java:3405-3649`), en este orden:
+Servidor `canCastSpell1` (VERIFICADO `G/fight/Fight.java:3414-3658`), en este orden:
 
 1. Es el turno del lanzador; hechizo existe (`Im1169` si no); PA suficientes (`Im1175`).
 2. Estados requeridos/prohibidos (`Im1175;`).
 3. Celda existe (`Im1172`).
-4. **Lanzamiento en linea** (`isLine`): la celda debe estar en una de las 4 diagonales de pelea (`casesAreInSameLine(...,'z',70)`, `PathFinding.java:1764-1791` = misma `x` o misma `y` logica), si no `Im1173`.
+4. **Lanzamiento en linea** (`isLine`): la celda debe estar en una de las 4 diagonales de pelea (`casesAreInSameLine(...,'z',70)`, `PathFinding.java:1763-1790` = misma `x` o misma `y` logica), si no `Im1173`.
 5. **Linea de vision** (`needLOS`, salvo objeto de clase que la anule): `PathFinding.checkView(map, casterCell, targetCell)`; si falla `Im1174`.
 6. **Distancia** Manhattan `dist` con `minPO <= dist <= maxPO'`:
    ```
@@ -511,7 +511,7 @@ En el servidor los mismos datos vienen de la tabla de grados: `paCost, poMin, po
 
 ### 4.6 Linea de vision (algoritmo exacto del servidor)
 
-`PathFinding.checkView(map, origen, destino)` (VERIFICADO `G/common/PathFinding.java:2563-2629`) y `checkCellView` (`:2637-2665`). Recorrido de rejilla tipo DDA sobre coordenadas logicas con alturas:
+`PathFinding.checkView(map, origen, destino)` (VERIFICADO `G/common/PathFinding.java:2562-2628`) y `checkCellView` (`:2637-2665`). Recorrido de rejilla tipo DDA sobre coordenadas logicas con alturas:
 
 ```
 S = coord(origen), E = coord(destino)                  // (x,y) logicos
@@ -553,7 +553,7 @@ Notas:
 - `Math.round` de Java y de JS son ambos `floor(x + 0.5)` (p. ej. `round(-2.5) = -2` en los dos), asi que se puede portar tal cual; `Math.ceil` identico. Cuidado con el `(int)` de Java: trunca hacia cero (`(int)-0.5 = 0`); en TS usar `Math.trunc`, no `Math.floor`.
 - Las celdas origen y destino nunca bloquean por luchador; los luchadores **invisibles** no bloquean (`isEmpty()` ignora ocultos, `G/area/map/GameCase.java:260-269`).
 - `blockLoS()` del servidor es `loS && todos los luchadores de la celda estan ocultos` (`GameCase.java:144-152`).
-- Existe una funcion antigua `checkLoS` (pasos en diagonal) que solo usan el hechizo 67 y la IA (`PathFinding.java:2668-2806`); no valida a los jugadores.
+- Existe una funcion antigua `checkLoS` (pasos en diagonal) que solo usan el hechizo 67 y la IA (`PathFinding.java:2667-2805`); no valida a los jugadores.
 
 Cliente original (`checkView`, VERIFICADO-CLIENTE `AS/ank/battlefield/utils/Pathfinding.as:502-588`): mas simple y **sin alturas**: la celda destino debe tener `lineOfSight` y `active`; recorre las celdas intermedias con un DDA en coords logicas (`getCellsIdBetween`: pasos `1/|dx|` y `1/|dy|` normalizados; en empate (`|tx-ty| < 1e-10`) avanza en diagonal) excluyendo la ultima; cada intermedia debe tener `lineOfSight`, `active` y ningun sprite visible (`!isInvisibleInFight`).
 
@@ -561,9 +561,9 @@ Recomendacion: para **validar antes de enviar** implementar la version del servi
 
 ### 4.7 Zonas de efecto
 
-Codificacion: cada efecto lleva 2 caracteres `<forma><tamano>`, con `tamano = indice HASH` (`a`=0, `b`=1, `c`=2...; `_`=63). Ej.: `Pa` punto, `Cb` circulo radio 1, `Xc` cruz radio 2, `Ld` linea de 3. VERIFICADO servidor `G/common/PathFinding.java:2066` (`getIntByHashedValue(zoneStr.charAt(1))`), cliente `AS/dofus/datacenter/Spell.as:492-499` (`decode64`).
+Codificacion: cada efecto lleva 2 caracteres `<forma><tamano>`, con `tamano = indice HASH` (`a`=0, `b`=1, `c`=2...; `_`=63). Ej.: `Pa` punto, `Cb` circulo radio 1, `Xc` cruz radio 2, `Ld` linea de 3. VERIFICADO servidor `G/common/PathFinding.java:2065` (`getIntByHashedValue(zoneStr.charAt(1))`), cliente `AS/dofus/datacenter/Spell.as:492-499` (`decode64`).
 
-`getCellListFromAreaString(map, celdaObjetivo, celdaLanzador, zona)` (VERIFICADO `G/common/PathFinding.java:2059-2200`):
+`getCellListFromAreaString(map, celdaObjetivo, celdaLanzador, zona)` (VERIFICADO `G/common/PathFinding.java:2058-2199`):
 
 | Forma | Celdas | Notas |
 |---|---|---|
@@ -585,18 +585,18 @@ Dibujado en el cliente original: zona de alcance con `drawZone(cell, rangeMin, r
 ### 4.8 Trampas y glifos (para predecir cortes)
 
 - Trampa: activa si `getDistanceBetween(celdaTrampa, celda) <= trap.size`. Corta el movimiento en la primera celda dentro (VERIFICADO `G/common/PathFinding.java:48-55, 582-585`).
-- Glifo: zona = `getCellListFromAreaString(...)` del glifo (`G/fight/traps/Glyph.java:35`); se aplica al empezar turno dentro (`Fight.java:2095-2111`) y el glifo del hechizo 476 al final de turno (`Fight.java:2489-2491`).
+- Glifo: zona = `getCellListFromAreaString(...)` del glifo (`G/fight/traps/Glyph.java:35`); se aplica al empezar turno dentro (`Fight.java:2100-2116`) y el glifo del hechizo 476 al final de turno (`Fight.java:2494-2496`).
 
 ### 4.9 Desafios
 
-- Se generan al arrancar en PvM, Dopeul y Gladiatrool: 1 desafio, o 2 si el mapa tiene acciones de fin de pelea o es arena/mazmorra (VERIFICADO `G/fight/Fight.java:1409-1542`).
+- Se generan al arrancar en PvM, Dopeul y Gladiatrool: 1 desafio, o 2 si el mapa tiene acciones de fin de pelea o es arena/mazmorra (VERIFICADO `G/fight/Fight.java:1411-1544`).
 - Paquete inicial `Gd<id>;<1 si tiene objetivo>;<idObjetivo>;<xp>;0;<drop>;0;` (`G/fight/Challenge.java:104-114`).
 - Exito: `GdOK<id>`; fracaso: `GdKO<id>;<nombreCulpableURLencoded>;<turno>` + `Im0188;<nombre>` (VERIFICADO `G/fight/Challenge.java:70-101`). El cliente nativo solo lee el id numerico; el sufijo es informativo.
 - La evaluacion es del servidor (`onPlayerMove`, `onPlayerAction`, `onPlayerSpell`, `onFighterDie`, `onPlayerStartTurn`, `onPlayerEndTurn`). El cliente solo muestra estado.
 
 ### 4.10 Fin de pelea: formato `GE`
 
-VERIFICADO `G/fight/Fight.java:5251-5264` (cabecera) y `:6534-6547` (linea PvM de ganador):
+VERIFICADO `G/fight/Fight.java:5275-5289` (cabecera) y `:6534-6547` (linea PvM de ganador):
 
 ```
 GE<duracionMs>[;<estrellasGrupo>]|<idIniciador0>|<tipo>|<linea>|<linea>|...
@@ -608,20 +608,20 @@ Linea de luchador PvM/desafio:
 ```
 <res>;<id>;<nombre>;<nivel>;<bonus%>;<muerto 0/1>;<xpMin>;<xpActual>;<xpMax>;<xpGanada>;<xpGremio>;<xpMontura>;<drops>;<kamas>
 ```
-- `res`: `2` ganador, `0` perdedor, `5` recaudador (`Fight.java:6807`).
-- `xpMin;xpActual;xpMax` = `Fighter.xpString(";")` (`G/fight/Fighter.java:1679-1688`); para mobs `0;0;0`.
+- `res`: `2` ganador, `0` perdedor, `5` recaudador (`Fight.java:6832`).
+- `xpMin;xpActual;xpMax` = `Fighter.xpString(";")` (`G/fight/Fighter.java:1681-1690`); para mobs `0;0;0`.
 - Campos vacios cuando valen 0.
-- `drops` = `<templateId>~<cantidad>,<templateId>~<cantidad>...` (`Fight.java:6301-6355`).
-- `nombre` de un mob = id de plantilla (`Fighter.getPacketsName`, `Fighter.java:1690-1700`).
+- `drops` = `<templateId>~<cantidad>,<templateId>~<cantidad>...` (`Fight.java:6326-6380`).
+- `nombre` de un mob = id de plantilla (`Fighter.getPacketsName`, `Fighter.java:1692-1702`).
 
-Linea de agresion/conquista (`Fight.java:6576-6594, 6613-6622`):
+Linea de agresion/conquista (`Fight.java:6601-6619, 6613-6622`):
 ```
 2;<id>;<nombre>;<nivel>;0;<muerto>;<honorMinGrado>;<honor>;<honorMaxGrado>;<honorGanado>;<grado>;<deshonor>;<deshonorGanado>;<drops>;<kamas>;0;0;0;0|
 ```
 
-Perdedor tipico: `0;<id>;<nombre>;<nivel>;0;<0|1>;<xpString>;;;;|` (`Fight.java:6677-6679`).
+Perdedor tipico: `0;<id>;<nombre>;<nivel>;0;<0|1>;<xpString>;;;;|` (`Fight.java:6702-6704`).
 
-Tras `GE` el servidor envia a cada jugador `SC`, `AB...`, `As...`, `AI<id>`, `SL...`, `Aa<id>` (restauracion de UI para heroes/oneWindow) y `GM|-<id>` en el mapa de pelea (VERIFICADO `G/fight/Fight.java:4700-4748`).
+Tras `GE` el servidor envia a cada jugador `SC`, `AB...`, `As...`, `AI<id>`, `SL...`, `Aa<id>` (restauracion de UI para heroes/oneWindow) y `GM|-<id>` en el mapa de pelea (VERIFICADO `G/fight/Fight.java:4719-4767`).
 
 ---
 
@@ -693,7 +693,7 @@ Fondo: si `backgroundNum != 0`, se adjunta en `Ground` a profundidad -1. Mapas F
 
 ### 6.2 Jugador fuera de pelea
 
-Servidor `Player.parseToGM()` (VERIFICADO `G/client/Player.java:2618-2688`), lectura del cliente (VERIFICADO-CLIENTE `GameIn.as:471-606`):
+Servidor `Player.parseToGM()` (VERIFICADO `G/client/Player.java:2619-2689`), lectura del cliente (VERIFICADO-CLIENTE `GameIn.as:471-606`):
 
 | Idx | Valor enviado | Lectura cliente |
 |---|---|---|
@@ -722,7 +722,7 @@ Ejemplo INFERIDO (construido con el formato verificado; valores ficticios): `GM|
 
 ### 6.3 Luchadores (formato pelea)
 
-`Fighter.getGmPacket('+', true)` (VERIFICADO `G/fight/Fighter.java:1705-1830`). Prefijo comun `GM|+<cell>;1;0;<id>;<nombre>;` (direccion siempre 1):
+`Fighter.getGmPacket('+', true)` (VERIFICADO `G/fight/Fighter.java:1707-1832`). Prefijo comun `GM|+<cell>;1;0;<id>;<nombre>;` (direccion siempre 1):
 
 | Tipo | Campos a partir del indice 5 |
 |---|---|
@@ -740,7 +740,7 @@ Lectura del cliente en pelea (VERIFICADO-CLIENTE `GameIn.as:175-216, 413-470`): 
 - `gfxSpec = <gfxId>^<escala>` donde escala es `N` (mismo X e Y, en %) o `NxM` (X e Y distintos). Sin `^` -> 100.
 - Sufijo `*` en el campo 6 -> `noFlip` (no reflejar el sprite en direcciones izquierdas). Prefijo `*` -> no permite modo fantasma.
 - Separador `,` -> seguidores en **circulo** alrededor del actor; `:` -> en **linea** (cada uno sigue al anterior). Cada seguidor es un sprite enlazado `id_<n>` cargado de `clips/sprites/<gfx>.swf` y se mueve con `pathFind(bIgnoreSprites)` 200-400 ms despues del actor (`SpriteHandler.as:546-566`).
-- Jugador: `gfxId` = `clase*10 + sexo` por defecto (INFERIDO por la tabla de colores `10/11 ... 120/121`), sustituido por morfologias; mascota PNJ seguidor `,<gfx>^100` (`Player.java:2634-2635`).
+- Jugador: `gfxId` = `clase*10 + sexo` por defecto (INFERIDO por la tabla de colores `10/11 ... 120/121`), sustituido por morfologias; mascota PNJ seguidor `,<gfx>^100` (`Player.java:2635-2636`).
 - NPC: escala `scaleX^scaleY` -> `gfx^S` o `gfx^SxS2` (`G/entity/npc/Npc.java:51-57`).
 - Grupo de monstruos: `gfx1^size1,gfx2^size2,...` (todos los del grupo) (`G/entity/monster/Monster.java:1183-1233`).
 
@@ -748,7 +748,7 @@ Sprites: fichero `clips/sprites/<gfxId>.swf`; animaciones nombradas `<anim><dir>
 
 ### 6.5 Accesorios (objetos visibles)
 
-Servidor `Player.getGMStuffString()` (VERIFICADO `G/client/Player.java:2716-2797`): 5 posiciones separadas por coma, **siempre 4 comas**:
+Servidor `Player.getGMStuffString()` (VERIFICADO `G/client/Player.java:2717-2798`): 5 posiciones separadas por coma, **siempre 4 comas**:
 
 ```
 <arma>,<sombrero>,<capa>,<mascota>,<escudo>
@@ -763,7 +763,7 @@ Ejemplo: `1f4,8a1,,,` = arma 500 (0x1f4), sombrero 2209 (0x8a1), sin capa/mascot
 
 ### 6.6 Colores
 
-- Servidor: `Integer.toHexString(color)` o `-1` (VERIFICADO `Player.java:2655-2657`).
+- Servidor: `Integer.toHexString(color)` o `-1` (VERIFICADO `Player.java:2656-2658`).
 - Cliente: `Number("0x" + colorHex)` (VERIFICADO-CLIENTE `CharactersManager.as:22`) y lo aplica con `ColorTransform` **multiplicador 0 + desplazamiento RGB** (`ra=0, rb=R, ga=0, gb=G, ba=0, bb=B`): la zona coloreable queda pintada de ese color plano, sin conservar el sombreado original (VERIFICADO-CLIENTE `AS/ank/battlefield/GlobalSpriteHandler.as:51-74`). En Pixi equivale a un filtro de matriz de color que pone RGB constante (no a `tint`, que multiplica).
 - Los clips de personaje llaman a `applyHeadColor/BodyColor/BottomColor` que traducen zona -> color segun el gfx (tabla `getColorIndex`, `GlobalSpriteHandler.as:75-308`; p. ej. gfx 10/11: cabeza->color3, cuerpo->color1, piernas->color2; gfx 90/91: identidad). El resto de clips llaman `applyColor(mc, zona)` directamente.
 - Color `-1` = no tocar (conserva el color del clip).
@@ -774,7 +774,7 @@ Ejemplo: `1f4,8a1,,,` = arma 500 (0x1f4), sombrero 2209 (0x8a1), sin capa/mascot
 |---|---|---|---|
 | NPC `-4` | `+cell;dir;0;id;templateId;-4;gfx^escala;sexo;c1hex;c2hex;c3hex;accesorios;quest(-1 o 4);customArtwork` | `G/entity/npc/Npc.java:43-79` | `278-294`: `[7]` sexo, `[8-10]` colores, `[11]` accesorios, `[12]` extraClipID (`4` = signo de mision), `[13]` artwork |
 | Grupo de monstruos `-3` | `+cell;dir;estrellas;idGrupo;tpl1,tpl2,..;-3;gfx1^s1,gfx2^s2,..;niv1,niv2,..;cols1;acc1;cols2;acc2;...` (`colsN` = "c1,c2,c3") | `G/entity/monster/Monster.java:1183-1233` | `217-277`: `[7]` niveles, `[8]` colores del primero, `[9]` accesorios; con opcion "ViewAllMonsterInGroup" `[8+2i]/[9+2i]` para cada mob i |
-| Mercante `-5` | `cell;dir;0;id;nombre;-5;gfx^size;c1;c2;c3;accesorios;gremio;emblema;0;` | `G/client/Player.java:2690-2714` | `295-312`: `[13]` offlineType, `[14]` characterID |
+| Mercante `-5` | `cell;dir;0;id;nombre;-5;gfx^size;c1;c2;c3;accesorios;gremio;emblema;0;` | `G/client/Player.java:2691-2715` | `295-312`: `[13]` offlineType, `[14]` characterID |
 | Recaudador `-6` | `+cell;dir;0;id;N1base36,N2base36;-6;6000^100;nivelGremio;nombreGremio;emblema` | `G/entity/Collector.java:73-107` | `313-338`: fuera de pelea `[8]` gremio, `[9]` emblema, `[10]` isMine |
 | Montura en cercado `-9` | `+cell;dir;0;id;nombre;-9;7009\|7005\|7002 ^size;dueno\|"Sans Maitre";nivel;color` | `G/entity/mount/Mount.java:1140-1153` | `380-392` |
 | Prisma `-10` | `+cell;dir;0;id;nombre;-10;gfx^100;nivel;grado;alineacion` | `G/entity/Prism.java:258-267` | `393-404`: `Alignment([9], [8])` |
@@ -793,7 +793,7 @@ Formato: `BM<canal>|<mensaje>|<datosObjetos>` (VERIFICADO-CLIENTE `AS/dofus/aks/
 - `datosObjetos` = `<unicId>!<efectosComprimidos o .>!<unicId>!<efectos>...`;
 - limita `datosObjetos` a 1000 chars y el mensaje a 200 (`MAX_DATA_LENGTH=1000`, `MAX_MESSAGE_LENGTH=200`, `dofus/Constants.as:147-148`).
 
-Servidor `tchat` (VERIFICADO `G/game/GameClient.java:2236-2515`): quita `<` y `>` de todo el paquete; descarta paquetes de menos de 6 chars; `msg = packet.split("|", 2)[1]` (o sea `mensaje|datosObjetos` se reenvia tal cual).
+Servidor `tchat` (VERIFICADO `G/game/GameClient.java:2250-2529`): quita `<` y `>` de todo el paquete; descarta paquetes de menos de 6 chars; `msg = packet.split("|", 2)[1]` (o sea `mensaje|datosObjetos` se reenvia tal cual).
 
 | Canal | Char | Destino | Antiflood / condiciones | Linea |
 |---|---|---|---|---|
@@ -812,7 +812,7 @@ El canal debe estar activo en `get_canaux()` del jugador (excepto `^`, `@` y pri
 
 ### 7.2 Recepcion (servidor -> cliente)
 
-`cMK<canal>|<idEmisor>|<nombre>|<mensaje>|<datosObjetos>` (VERIFICADO `G/common/SocketManager.java:1274-1298`; como `msg` incluye `|datosObjetos`, llega como quinto campo). Privado: el destinatario recibe canal `F` (from) y el emisor `T` (to) (`GameClient.java:2507-2508`). Canal vacio = general.
+`cMK<canal>|<idEmisor>|<nombre>|<mensaje>|<datosObjetos>` (VERIFICADO `G/common/SocketManager.java:1274-1298`; como `msg` incluye `|datosObjetos`, llega como quinto campo). Privado: el destinatario recibe canal `F` (from) y el emisor `T` (to) (`GameClient.java:2521-2522`). Canal vacio = general.
 
 Cliente (VERIFICADO-CLIENTE `AS/dofus/aks/Chat.as:197-380`): campos `[0]` id, `[1]` nombre, `[2]` mensaje, `[3]` objetos; `objetos.split("!")` en pares `(templateId, efectos)`; `°i` se reemplaza por `[NombreObjeto]` enlazado (`ChatManager.parseInlineItems`, `AS/dofus/managers/ChatManager.as:625-656`); `parseInlinePos` convierte `[x,y]` en enlace de posicion. Prefijos mostrados: `(Equipo)`, `(Gremio)`, `(Grupo)`, `(Alineacion)`, `(Reclutamiento)`, `(Comercio)`, `(Meetic/Incarnam)`, `(Canal privado)`; canal `e` = eventos de juego. En canal general: `*texto*` = emote (burbuja), `!THINK!texto` = pensamiento.
 
@@ -856,35 +856,35 @@ No existen `.master` ni `.heros` en Demonis (el equivalente es `.maitre` / `.mul
 
 | Situacion | Comportamiento | Fuente |
 |---|---|---|
-| Andar por el mapa | **El servidor NO mueve a los esclavos**: el codigo de reenvio de `GA001` del maestro esta comentado. Cada heroe debe enviar su propio `GA001` por su socket | VERIFICADO `G/game/GameClient.java:6455-6465` (comentado); `Party.setMaster` nunca se llama (grep) |
+| Andar por el mapa | **El servidor NO mueve a los esclavos**: el codigo de reenvio de `GA001` del maestro esta comentado. Cada heroe debe enviar su propio `GA001` por su socket | VERIFICADO `G/game/GameClient.java:6472-6482` (comentado); `Party.setMaster` nunca se llama (grep) |
 | Seguimiento en el wrapper actual | El wrapper Electron de heroes pide a cada sesion Flash que calcule y envie su propio camino nativo hacia una casilla de formacion alrededor del maestro (Compacta, Circulo, Dispersa, Linea, Cruz) | VERIFICADO-CLIENTE `H/world-follow.cjs` (version legible `scratchpad/pretty/world-follow.cjs.txt:248`); doc `heroes-navigation-1859` |
-| Teleport por accion de celda/objeto (tipo 0, etc.) | Teletransporta tambien a los esclavos en el mismo mapa, fuera de pelea, salvo los que tienen "seguimiento gestionado" (`usesHeroWorldFollowing`) y salvo dentro de mazmorra | VERIFICADO `G/other/Action.java:324-350, 860-890` |
-| Zaap | `useZaap` lleva a los seguidores validos (`travelFollowers`: esclavo de este maestro, mismo grupo, misma IP, mismo mapa, online, no ocupado, `allowsHeroWorldTravel`) | VERIFICADO `G/client/Player.java:5578-5607` |
-| Entrar en pelea PvM | Al empezar la pelea del maestro, **cada esclavo** en el mismo mapa y sin pelea se une inmediatamente con `fight.joinFight(slave, idMaestro)` | VERIFICADO `G/area/map/GameMap.java:1776-1811` |
-| Listo (`GR`) | `GR1/GR0` del maestro marca listos a los esclavos del mismo mapa | VERIFICADO `G/game/GameClient.java:7514-7546` |
-| Turno de un esclavo con oneWindows | Al empezar su turno, el servidor envia **al socket del maestro**: `SC`, `AB...` (ficha del esclavo), `AI<idEsclavo>`, stats (`Ow` + `As`), GM del luchador, objetos de clase, `Aa<idEsclavo>`, `SL...` (hechizos) y `XC<nInvoc>,<max>\|...` | VERIFICADO `G/fight/Fight.java:1951-1981`; formatos `G/common/SocketManager.java:2950-2953, 3003-3013, 3037-3040, 3067-3080, 3127-3140` |
-| Acciones del maestro durante ese turno | `GA001`, `GA300`, `GA303`, `Gt` y `GKK` enviados por el socket del maestro se aplican al esclavo controlado (`getControlledInvocationForCurrentTurn`) | VERIFICADO `G/game/GameClient.java:6571-6591, 6783-6789, 6821-6851, 6866-6871, 6390-6398, 7373-7377` |
-| Movimiento de esclavo invisible | El `GA` de su movimiento se envia tambien al maestro | VERIFICADO `G/fight/Fight.java:3739-3745` |
-| Fin del turno / fin de pelea | `ResetOneWindow` devuelve la UI al maestro (`SC`, `AB`/`ASK`, `As`, `AI`, `SL`, `Aa`, `XC`) | VERIFICADO `G/fight/Fight.java:1983-2008, 4700-4732` |
+| Teleport por accion de celda/objeto (tipo 0, etc.) | Teletransporta tambien a los esclavos en el mismo mapa, fuera de pelea, salvo los que tienen "seguimiento gestionado" (`usesHeroWorldFollowing`) y salvo dentro de mazmorra | VERIFICADO `G/other/Action.java:330-356, 860-890` |
+| Zaap | `useZaap` lleva a los seguidores validos (`travelFollowers`: esclavo de este maestro, mismo grupo, misma IP, mismo mapa, online, no ocupado, `allowsHeroWorldTravel`) | VERIFICADO `G/client/Player.java:5583-5612` |
+| Entrar en pelea PvM | Al empezar la pelea del maestro, **cada esclavo** en el mismo mapa y sin pelea se une inmediatamente con `fight.joinFight(slave, idMaestro)` | VERIFICADO `G/area/map/GameMap.java:1786-1821` |
+| Listo (`GR`) | `GR1/GR0` del maestro marca listos a los esclavos del mismo mapa | VERIFICADO `G/game/GameClient.java:7534-7566` |
+| Turno de un esclavo con oneWindows | Al empezar su turno, el servidor envia **al socket del maestro**: `SC`, `AB...` (ficha del esclavo), `AI<idEsclavo>`, stats (`Ow` + `As`), GM del luchador, objetos de clase, `Aa<idEsclavo>`, `SL...` (hechizos) y `XC<nInvoc>,<max>\|...` | VERIFICADO `G/fight/Fight.java:1956-1986`; formatos `G/common/SocketManager.java:2950-2953, 3003-3013, 3037-3040, 3067-3080, 3127-3140` |
+| Acciones del maestro durante ese turno | `GA001`, `GA300`, `GA303`, `Gt` y `GKK` enviados por el socket del maestro se aplican al esclavo controlado (`getControlledInvocationForCurrentTurn`) | VERIFICADO `G/game/GameClient.java:6588-6608, 6783-6789, 6821-6851, 6866-6871, 6390-6398, 7373-7377` |
+| Movimiento de esclavo invisible | El `GA` de su movimiento se envia tambien al maestro | VERIFICADO `G/fight/Fight.java:3748-3754` |
+| Fin del turno / fin de pelea | `ResetOneWindow` devuelve la UI al maestro (`SC`, `AB`/`ASK`, `As`, `AI`, `SL`, `Aa`, `XC`) | VERIFICADO `G/fight/Fight.java:1988-2013, 4700-4732` |
 | Desconexion de un esclavo | Se le quita de `PlayerList1` del maestro con mensaje | VERIFICADO `G/client/Account.java:665-682` |
 | Rechazos `GA;0` | Si el destinatario tiene maestro y el rechazo es `GA;0`, el servidor lo envia tambien al maestro | VERIFICADO `G/common/SocketManager.java:1067-1070` |
 
 ### 8.4 Protocolo propio del equipo de heroes (opcional, Demonis)
 
-Activacion por sesion: el cliente envia `YHQE1` (marca `heroQuestClient`) (VERIFICADO `G/game/GameClient.java:392`). Despues:
+Activacion por sesion: el cliente envia `YHQE1` (marca `heroQuestClient`) (VERIFICADO `G/game/GameClient.java:397`). Despues:
 
 | Paquete cliente | Respuesta | Uso | Fuente |
 |---|---|---|---|
 | `YHT\|<uuid36>\|read` | `YHT\|<uuid>\|<json snapshot>` (max 1 cada 400 ms) | Estado del heroe: pdv, energia, pods, kamas, mapa, celda, grupo, jefe, maestro, pelea (actor actual, siguiente, PA/PM) | `G/feature/heroes/HeroTeamProtocol.java:18-77` |
-| `YHT\|<uuid>\|<accion>\|<secuencia>\|<args urlencoded...>` | `YHT\|<uuid>\|{"character","status":"confirmed/refused/uncertain/already","message",...}` | Acciones: `world-follow 0/1/legacy`, `grant`, `group`, `follow`, `travel`, `unfollow`, `loot-on`, `loot-off`, `quickset`, `consume` | `G/feature/heroes/HeroTeamActions.java:36-61` |
+| `YHT\|<uuid>\|<accion>\|<secuencia>\|<args urlencoded...>` | `YHT\|<uuid>\|{"character","status":"confirmed/refused/uncertain/already","message",...}` | Acciones: `world-follow 0/1/legacy`, `grant`, `group`, `follow`, `travel`, `unfollow`, `loot-on`, `loot-off`, `quickset`, `consume` | `G/feature/heroes/HeroTeamActions.java:36-62` |
 | `YHT\|<uuid>\|quests\|<x>\|<n>`, `sets`, `consumables` | JSON | Diario, conjuntos rapidos, consumibles | `HeroTeamProtocol.java:22-24` |
-| `YHQ\|...` | | Re-ejecutar dialogos de mision en heroes | `G/game/GameClient.java:394` |
+| `YHQ\|...` | | Re-ejecutar dialogos de mision en heroes | `G/game/GameClient.java:399` |
 
-Reglas de seguridad del protocolo: `nonce` (uuid) + `secuencia` estrictamente creciente por conexion; un `grant` del maestro (max 8 destinatarios, caduca a los 30 s) autoriza una accion una vez por destinatario; nunca se reintenta automaticamente (VERIFICADO `HeroTeamActions.java:36-80`). `world-follow 1` en un socket hace que el servidor **no** arrastre a ese heroe en teleports de accion (lo gestiona el cliente) pero si permita `travelFollowers` (`G/client/Player.java:382-386`).
+Reglas de seguridad del protocolo: `nonce` (uuid) + `secuencia` estrictamente creciente por conexion; un `grant` del maestro (max 8 destinatarios, caduca a los 30 s) autoriza una accion una vez por destinatario; nunca se reintenta automaticamente (VERIFICADO `HeroTeamActions.java:36-81`). `world-follow 1` en un socket hace que el servidor **no** arrastre a ese heroe en teleports de accion (lo gestiona el cliente) pero si permita `travelFollowers` (`G/client/Player.java:382-386`).
 
 ### 8.5 Limites y consecuencias para el cliente nuevo
 
-- Maximo **8** personajes por grupo (`CommandPlayer.java:204, 1018`) y por `grant` (`HeroTeamActions.java:66`).
+- Maximo **8** personajes por grupo (`CommandPlayer.java:204, 1018`) y por `grant` (`HeroTeamActions.java:67`).
 - Todo lo que el servidor no hace (seguir a pie, formaciones, reintentos, colas por heroe) es responsabilidad del cliente: un modulo "orquestador" en el proceso principal con una cola de acciones por socket y espera de `GKK`/`BN` por heroe.
 - El modo oneWindows es opcional: con un socket por heroe el cliente nuevo puede jugar cada turno por el socket de ese heroe (mas simple y sin depender de `ResetOneWindow`). Con oneWindows activo, las acciones del turno de un esclavo **deben** salir por el socket del maestro.
 - `GR1` desde el maestro marca listos a todos; pero cada socket de esclavo sigue recibiendo su propio `GJK/GP/GM/...` y puede colocarse con `Gp` o el maestro puede moverlo con `Gm<id>;<cell>`.

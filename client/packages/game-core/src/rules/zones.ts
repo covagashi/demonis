@@ -1,6 +1,6 @@
 /**
  * Zonas de efecto del servidor (sprint 17 T3, F7). Implementa `getCellListFromAreaString`
- * (`02-game/src/common/PathFinding.java:2059-2200`) para las formas `P C X L T D O`, con
+ * (`02-game/src/common/PathFinding.java:2058-2199`) para las formas `P C X L T D O`, con
  * `drawCircleBorder` (:140-212), `isValidCoordinate` (:126-136), `getDirBetweenTwoCase`
  * (:2004-2026), `casesByLines` (:2039-2057) y `casesByDistances` (:2256-2277). Referencia
  * generada con el Java real: `tools/rules-ref` (`fixtures/rules/zones-*.json`).
@@ -114,7 +114,7 @@ export function zoneInfo(
     return { cells: [], targets: [], exact: true };
   }
 
-  // `O` y `T` comprueban `cases.contains` antes de añadir (`PathFinding.java:2135-2143,
+  // `O` y `T` comprueban `cases.contains` antes de añadir (`PathFinding.java:2134-2142,
   // 2155-2175`); `C`, `D`, `X`, `L` y `P` no, y pueden repetir celda.
   const unique = shape === "O" || shape === "T";
   const out: number[] = [];

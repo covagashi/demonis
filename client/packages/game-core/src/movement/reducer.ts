@@ -58,7 +58,7 @@ export function moveActor(
   const expanded =
     grid === null ? null : expandPath(steps, grid.width, grid.cellCount);
   // Camino inválido o sin rejilla: movimiento nulo en la celda de origen (el servidor lo difunde
-  // así, `GameClient.java:6727-6733`) o en la última celda leída.
+  // así, `GameClient.java:6744-6750`) o en la última celda leída.
   const cells: number[] =
     expanded !== null && expanded.length > 0
       ? expanded
@@ -236,7 +236,7 @@ export function reduceMoveAction(
 
 /**
  * `BN`: acuse normal de un `GKK`/`GKE` ya enviado (se descuenta) o, sin acuse pendiente mientras
- * se transmite, rechazo por muerte o `walkFast` (`GameClient.java:6643-6693`).
+ * se transmite, rechazo por muerte o `walkFast` (`GameClient.java:6660-6710`).
  */
 export function reduceNoop(state: SessionState): SessionState {
   const { awaitingBn, move } = state.pending;

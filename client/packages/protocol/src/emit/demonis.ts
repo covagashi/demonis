@@ -6,27 +6,27 @@ import { wireInt } from "./numbers";
  * Emisores de las extensiones de Demonis (prefijo `Y`). Fuentes relativas a `02-game/src/`.
  */
 export interface DemonisOut {
-  /** `YAC`: cancela el Autopilot (`game/GameClient.java:410-426`). */
+  /** `YAC`: cancela el Autopilot (`game/GameClient.java:415-431`). */
   cancelAutopilot(): string;
-  /** `YAC`: alias de `cancelAutopilot` con el nombre del sprint 29 (`GameClient.java:410-426`). */
+  /** `YAC`: alias de `cancelAutopilot` con el nombre del sprint 29 (`GameClient.java:415-431`). */
   autopilotCancel(): string;
-  /** `YEQ`: pide las salidas de borde; responde `YEM` (`game/GameClient.java:477-479`). */
+  /** `YEQ`: pide las salidas de borde; responde `YEM` (`game/GameClient.java:490-492`). */
   edgeQuery(): string;
   /**
-   * `YED|<gauche|droite|haut|bas>`: ruta de un salto hasta el borde (`GameClient.java:469-475`,
-   * `WorldNavigation.java:636-663`). Lanza `RangeError` con una dirección desconocida.
+   * `YED|<gauche|droite|haut|bas>`: ruta de un salto hasta el borde (`GameClient.java:479-488`,
+   * `WorldNavigation.java:665-692`). Lanza `RangeError` con una dirección desconocida.
    */
   edgeGo(dir: EdgeDir): string;
   /**
-   * `YAP|<x>|<y>`: Autopilot a las coordenadas del mapa, admite negativos (`GameClient.java:451-467`).
+   * `YAP|<x>|<y>`: Autopilot a las coordenadas del mapa, admite negativos (`GameClient.java:456-472`).
    * Lanza `RangeError` si no son enteros seguros.
    */
   autopilotTo(x: number, y: number): string;
-  /** `YAM|<idGrupo>`: ataca un grupo de monstruos (`game/GameClient.java:428-449`). */
+  /** `YAM|<idGrupo>`: ataca un grupo de monstruos (`game/GameClient.java:433-454`). */
   attackGroup(groupId: number): string;
   /**
    * `YHQE1`: declara la conexión como cliente Héroes (`heroQuestClient=true`); sin él, el
-   * servidor ignora `YHT|` y `YHQ|` (`game/GameClient.java:406-408`, 1.8.102).
+   * servidor ignora `YHT|` y `YHQ|` (`game/GameClient.java:411-413`, 1.8.102).
    */
   heroesEnable(): string;
   /** `YFM|S`: lee o abre el taller moderno (`feature/maging/ModernFmRuntime.java:50-53`). */
@@ -47,20 +47,20 @@ export interface DemonisOut {
   fmClose(session: string): string;
   /**
    * Texto del comando `.succes ...` (sin `BM*|` ni `|` final: la cola de comandos arma la línea).
-   * `AchievementRuntime.java:184-202`.
+   * `AchievementRuntime.java:202-220`.
    */
   achievementCommand(args: AchievementArgs): string;
-  /** `YDQ`: pide el estado de la doble clase; responde `YDC` (`game/GameClient.java:482-485`). */
+  /** `YDQ`: pide el estado de la doble clase; responde `YDC` (`game/GameClient.java:495-498`). */
   dualClassQuery(): string;
   /**
-   * `YDS|<classId>`: elige la clase secundaria (`GameClient.java:487-501`). Lanza `RangeError`
+   * `YDS|<classId>`: elige la clase secundaria (`GameClient.java:500-514`). Lanza `RangeError`
    * si `classId` no es un entero seguro.
    */
   dualClassChoose(classId: number): string;
-  /** `YDR`: quita la clase secundaria (`GameClient.java:502-505`). */
+  /** `YDR`: quita la clase secundaria (`GameClient.java:515-518`). */
   dualClassRemove(): string;
   /**
-   * `YPR|OPEN` (estado y catálogo) o `YPR|STATE` (solo estado), `GameClient.java:389` y
+   * `YPR|OPEN` (estado y catálogo) o `YPR|STATE` (solo estado), `GameClient.java:394` y
    * `feature/prestige/PrestigeRuntime.java:45-48`. El servidor ignora una petición a menos de
    * 300 ms de la anterior.
    */
@@ -136,22 +136,22 @@ function fmClose(session: string): string {
   return fmBounded(`YFM|X|${fmSession(session)}`);
 }
 
-// game/GameClient.java:410-426 (comparación exacta con "YAC")
+// game/GameClient.java:415-431 (comparación exacta con "YAC")
 function cancelAutopilot(): string {
   return "YAC";
 }
 
-// game/GameClient.java:410-426 (mismo literal que `cancelAutopilot`)
+// game/GameClient.java:415-431 (mismo literal que `cancelAutopilot`)
 function autopilotCancel(): string {
   return "YAC";
 }
 
-// game/GameClient.java:477 (comparación exacta con "YEQ")
+// game/GameClient.java:490 (comparación exacta con "YEQ")
 function edgeQuery(): string {
   return "YEQ";
 }
 
-// game/GameClient.java:469-475 (`split("\\|")` con 2 campos)
+// game/GameClient.java:479-488 (`split("\\|")` con 2 campos)
 function edgeGo(dir: EdgeDir): string {
   const wire = EDGE_WIRE_BY_DIR[dir];
   if (wire === undefined)
@@ -159,32 +159,32 @@ function edgeGo(dir: EdgeDir): string {
   return `YED|${wire}`;
 }
 
-// game/GameClient.java:451-467 (`Integer.parseInt` de cada coordenada)
+// game/GameClient.java:456-472 (`Integer.parseInt` de cada coordenada)
 function autopilotTo(x: number, y: number): string {
   return `YAP|${wireInt(x, "YAP.x")}|${wireInt(y, "YAP.y")}`;
 }
 
-// game/GameClient.java:428-449 (`Integer.parseInt(packet.substring(4))`)
+// game/GameClient.java:433-454 (`Integer.parseInt(packet.substring(4))`)
 function attackGroup(groupId: number): string {
   return `YAM|${wireInt(groupId, "YAM.groupId")}`;
 }
 
-// game/GameClient.java:406 (comparación exacta con "YHQE1")
+// game/GameClient.java:411 (comparación exacta con "YHQE1")
 function heroesEnable(): string {
   return "YHQE1";
 }
 
-// game/GameClient.java:482 (comparación exacta con "YDQ")
+// game/GameClient.java:495 (comparación exacta con "YDQ")
 function dualClassQuery(): string {
   return "YDQ";
 }
 
-// game/GameClient.java:487-495 (`Integer.parseInt(data[1])`)
+// game/GameClient.java:500-508 (`Integer.parseInt(data[1])`)
 function dualClassChoose(classId: number): string {
   return `YDS|${wireInt(classId, "YDS.classId")}`;
 }
 
-// game/GameClient.java:502 (comparación exacta con "YDR")
+// game/GameClient.java:515 (comparación exacta con "YDR")
 function dualClassRemove(): string {
   return "YDR";
 }

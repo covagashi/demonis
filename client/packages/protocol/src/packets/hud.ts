@@ -14,7 +14,7 @@ export interface InventoryPodsPacket {
 }
 
 /**
- * `ILS<ms>`: +1 PV cada `<ms>` ms desde ahora (`client/Player.java:1722-1730,1820-1826,2425-2426,
+ * `ILS<ms>`: +1 PV cada `<ms>` ms desde ahora (`client/Player.java:1722-1730,1820-1826,2426-2427,
  * 4537`).
  */
 export interface StatsRegenStartPacket {
@@ -23,8 +23,8 @@ export interface StatsRegenStartPacket {
 }
 
 /**
- * `ILF<n>`: `0` para la regeneración (entrar en pelea, `Player.java:1722-1730,2425`); `n > 0`
- * informa de los PV recuperados (`Player.java:3162-3173`).
+ * `ILF<n>`: `0` para la regeneración (entrar en pelea, `Player.java:1722-1730,2426`); `n > 0`
+ * informa de los PV recuperados (`Player.java:3163-3174`).
  */
 export interface StatsRegenStopPacket {
   kind: "stats.regenStop";
@@ -44,14 +44,14 @@ export interface SpellListPacket {
   spells: SpellListEntry[];
 }
 
-/** `SM<id>|<posición decimal>` (`game/GameClient.java:10060-10077`). */
+/** `SM<id>|<posición decimal>` (`game/GameClient.java:10082-10099`). */
 export interface SpellMovedPacket {
   kind: "spell.moved";
   spellId: number;
   position: number;
 }
 
-/** `SR<posición decimal>` (`game/GameClient.java:10079-10098`). */
+/** `SR<posición decimal>` (`game/GameClient.java:10101-10120`). */
 export interface SpellRemovedPacket {
   kind: "spell.removed";
   position: number;
@@ -71,7 +71,7 @@ export interface SpellUpgradeErrorPacket {
 
 /**
  * `SB<efecto>;<hechizo>;<valor>`: boost de hechizo por equipo (`common/SocketManager.java:1048-1051`;
- * `client/Player.java:4005-4010`, el valor 0 lo quita).
+ * `client/Player.java:4006-4011`, el valor 0 lo quita).
  */
 export interface SpellBoostPacket {
   kind: "spell.boost";
@@ -85,8 +85,8 @@ export type ItemShortcut =
   | { kind: "quickSet"; index: number };
 
 /**
- * `OrA<pos>;<plantilla>;<efectos>` o `OrA<pos>;<-n>;QS` (`game/GameClient.java:8583-8614,8640`;
- * lista inicial en `client/Player.java:223-244,2613-2619`).
+ * `OrA<pos>;<plantilla>;<efectos>` o `OrA<pos>;<-n>;QS` (`game/GameClient.java:8603-8634,8660`;
+ * lista inicial en `client/Player.java:223-244,2614-2620`).
  */
 export interface ItemShortcutAddedPacket {
   kind: "item.shortcutAdded";
@@ -94,7 +94,7 @@ export interface ItemShortcutAddedPacket {
   shortcut: ItemShortcut;
 }
 
-/** `OrR<pos>` (`game/GameClient.java:8626,8637-8646`). */
+/** `OrR<pos>` (`game/GameClient.java:8646,8657-8666`). */
 export interface ItemShortcutRemovedPacket {
   kind: "item.shortcutRemoved";
   position: number;
@@ -133,7 +133,7 @@ function parseRegenStart(line: string): StatsRegenStartPacket {
   };
 }
 
-// client/Player.java:1722-1730,3162-3173
+// client/Player.java:1722-1730,3163-3174
 function parseRegenStop(line: string): StatsRegenStopPacket {
   return {
     kind: "stats.regenStop",
@@ -160,7 +160,7 @@ function parseSpellList(line: string): SpellListPacket {
   return { kind: "spell.list", spells };
 }
 
-// game/GameClient.java:10060-10077
+// game/GameClient.java:10082-10099
 function parseSpellMoved(line: string): SpellMovedPacket {
   const parts = rest(line, "SM").split("|");
   if (parts.length !== 2)
@@ -172,7 +172,7 @@ function parseSpellMoved(line: string): SpellMovedPacket {
   };
 }
 
-// game/GameClient.java:10079-10098
+// game/GameClient.java:10101-10120
 function parseSpellRemoved(line: string): SpellRemovedPacket {
   return {
     kind: "spell.removed",
@@ -211,7 +211,7 @@ function parseSpellBoost(line: string): SpellBoostPacket {
   };
 }
 
-// game/GameClient.java:8589-8614 (`OrA<pos>;<-n>;QS` y `OrA<pos>;<plantilla>;<efectos>`)
+// game/GameClient.java:8609-8634 (`OrA<pos>;<-n>;QS` y `OrA<pos>;<plantilla>;<efectos>`)
 function parseShortcutAdded(line: string): ItemShortcutAddedPacket {
   const [posText, refText, ...more] = rest(line, "OrA").split(";");
   const position = int(posText, "OrA.position");
@@ -236,7 +236,7 @@ function parseShortcutAdded(line: string): ItemShortcutAddedPacket {
   };
 }
 
-// game/GameClient.java:8626,8637-8646
+// game/GameClient.java:8646,8657-8666
 function parseShortcutRemoved(line: string): ItemShortcutRemovedPacket {
   return {
     kind: "item.shortcutRemoved",
@@ -255,13 +255,13 @@ export const HUD_ENTRIES: readonly FamilyEntry<HudPacket>[] = [
   {
     prefix: "ILS",
     kind: "stats.regenStart",
-    source: "client/Player.java:1722-1730,1820-1826,2425-2426,4537",
+    source: "client/Player.java:1722-1730,1820-1826,2426-2427,4542",
     parse: parseRegenStart,
   },
   {
     prefix: "ILF",
     kind: "stats.regenStop",
-    source: "client/Player.java:1722-1730,3162-3173",
+    source: "client/Player.java:1722-1730,3163-3174",
     parse: parseRegenStop,
   },
   {
@@ -273,45 +273,45 @@ export const HUD_ENTRIES: readonly FamilyEntry<HudPacket>[] = [
   {
     prefix: "SM",
     kind: "spell.moved",
-    source: "game/GameClient.java:10060-10077",
+    source: "game/GameClient.java:10082-10099",
     parse: parseSpellMoved,
   },
   {
     prefix: "SR",
     kind: "spell.removed",
-    source: "game/GameClient.java:10079-10098",
+    source: "game/GameClient.java:10101-10120",
     parse: parseSpellRemoved,
   },
   {
     prefix: "SUK",
     kind: "spell.upgradeOk",
     source:
-      "common/SocketManager.java:1169-1173; game/GameClient.java:10013-10045",
+      "common/SocketManager.java:1169-1173; game/GameClient.java:10035-10067",
     parse: parseSpellUpgradeOk,
   },
   {
     prefix: "SUE",
     kind: "spell.upgradeError",
     source:
-      "common/SocketManager.java:1162-1166; game/GameClient.java:10013-10045",
+      "common/SocketManager.java:1162-1166; game/GameClient.java:10035-10067",
     parse: parseSpellUpgradeError,
   },
   {
     prefix: "SB",
     kind: "spell.boost",
-    source: "common/SocketManager.java:1048-1051; client/Player.java:4005-4010",
+    source: "common/SocketManager.java:1048-1051; client/Player.java:4006-4011",
     parse: parseSpellBoost,
   },
   {
     prefix: "OrA",
     kind: "item.shortcutAdded",
-    source: "game/GameClient.java:8583-8614; client/Player.java:223-244",
+    source: "game/GameClient.java:8603-8634; client/Player.java:223-244",
     parse: parseShortcutAdded,
   },
   {
     prefix: "OrR",
     kind: "item.shortcutRemoved",
-    source: "game/GameClient.java:8626,8637-8646",
+    source: "game/GameClient.java:8646,8657-8666",
     parse: parseShortcutRemoved,
   },
 ];

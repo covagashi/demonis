@@ -5,7 +5,7 @@
  *
  * Origen: `../Demonis/02-game/src/area/map/ModernTerrainData.java` (`DATA`: por mapa, 595 celdas
  * de 2 caracteres, `suelo + 2048` y `flags + 256`; `REVISION`: fecha del mapa a la que se aplica) y
- * `ModernTerrainCells.java:17-22` (bit 1 = caminable fuera de pelea, bit 2 = caminable en pelea).
+ * `ModernTerrainCells.java:22-27` (bit 1 = caminable fuera de pelea, bit 2 = caminable en pelea).
  */
 import { readFileSync } from "node:fs";
 

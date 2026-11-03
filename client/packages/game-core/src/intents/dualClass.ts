@@ -1,5 +1,5 @@
 /**
- * Intenciones de doble clase (sprint 28 T2). Fuente: `game/GameClient.java:482-505` y
+ * Intenciones de doble clase (sprint 28 T2). Fuente: `game/GameClient.java:495-518` y
  * `feature/dualclass/DualClassManager.java` (relativas a `02-game/src/`). Elegir no comprueba el
  * combate en el servidor y quitar sí; la regla local impide las dos en pelea para no dejar el
  * grimorio a medias. Cada petición pone `pending`, que limpia el siguiente `YDC`.

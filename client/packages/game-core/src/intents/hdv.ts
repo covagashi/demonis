@@ -1,6 +1,6 @@
 /**
  * Intenciones del mercadillo (sprint 25 T5). Fuentes relativas a `02-game/src/`: `EHT`, `EHl`, `EHP`,
- * `EHB`, `EHS` (`game/GameClient.java:3530-3740`, modo compra), `EMO+`/`EMO-` (`:4709-4763`, modo
+ * `EHB`, `EHS` (`game/GameClient.java:3547-3757`, modo compra), `EMO+`/`EMO-` (`:4709-4763`, modo
  * venta), `YHV`, `YHM` e `YIS` (`feature/hdv/*`, `object/ItemSetPreview.java`).
  *
  * `lot` es siempre el tamaño del lote en unidades (1, 10 o 100); el emisor lo traduce al código 1,
@@ -308,7 +308,7 @@ export function hdvSellIntent(
 /**
  * «Modo venta» / «Modo compra»: `ER10` o `ER11` con el mercadillo abierto en el otro modo. El
  * servidor acepta el cambio sin `EV` previo: cierra el intercambio actual con `EV` y abre el nuevo
- * con `ECK10`/`ECK11` (`GameClient.java:5627-5630, 5694-5699`), así que basta un envío.
+ * con `ECK10`/`ECK11` (`GameClient.java:5644-5647, 5694-5699`), así que basta un envío.
  */
 export function hdvSwitchModeIntent(
   state: SessionState,

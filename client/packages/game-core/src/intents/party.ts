@@ -1,6 +1,6 @@
 /**
  * Intención `partyInvite` (sprint 16 T3): `PI<nombre>`. El servidor busca al jugador por nombre y
- * contesta con `PIE`/`PIK` (`game/GameClient.java:9520-9522,9645-9675`, en `02-game/src`).
+ * contesta con `PIE`/`PIK` (`game/GameClient.java:9542-9544,9667-9697`, en `02-game/src`).
  */
 
 import { out } from "@dc/protocol";
@@ -20,7 +20,7 @@ import type {
   RefusePartyIntent,
 } from "./types";
 
-/** Tamaño máximo del grupo (`game/GameClient.java:9667-9670`: con 8 contesta `PIEf`). */
+/** Tamaño máximo del grupo (`game/GameClient.java:9689-9692`: con 8 contesta `PIEf`). */
 const PARTY_MAX = 8;
 
 /** Longitud máxima de un nombre de personaje del servidor. */
@@ -70,7 +70,7 @@ const isLeader = (state: SessionState): boolean =>
 const validId = (id: unknown): id is number =>
   typeof id === "number" && Number.isSafeInteger(id) && id > 0;
 
-/** `PA` (`game/GameClient.java:9535-9564`): solo si hay una invitación en la que soy el invitado. */
+/** `PA` (`game/GameClient.java:9557-9586`): solo si hay una invitación en la que soy el invitado. */
 export function acceptPartyIntent(
   state: SessionState,
   _intent: AcceptPartyIntent,
@@ -84,7 +84,7 @@ export function acceptPartyIntent(
 }
 
 /**
- * `PR` (`game/GameClient.java:9677-9689`): rechaza la invitación pendiente. El servidor solo avisa
+ * `PR` (`game/GameClient.java:9699-9711`): rechaza la invitación pendiente. El servidor solo avisa
  * al invitador, así que la invitación se borra aquí, como haría `PR` al llegar.
  */
 export function refusePartyIntent(
@@ -97,7 +97,7 @@ export function refusePartyIntent(
   return sendLine(reducePartyRefused(state), out.hud.partyRefuse());
 }
 
-/** `PV` (`game/GameClient.java:9691-9701`). */
+/** `PV` (`game/GameClient.java:9713-9723`). */
 export function leavePartyIntent(
   state: SessionState,
   _intent: LeavePartyIntent,
@@ -110,7 +110,7 @@ export function leavePartyIntent(
   return sendLine(state, out.hud.partyLeave());
 }
 
-/** `PV<id>` (`game/GameClient.java:9702-9719`): solo el jefe, y a otro miembro. */
+/** `PV<id>` (`game/GameClient.java:9724-9741`): solo el jefe, y a otro miembro. */
 export function kickFromPartyIntent(
   state: SessionState,
   intent: KickFromPartyIntent,
@@ -129,7 +129,7 @@ export function kickFromPartyIntent(
   return sendLine(state, out.hud.partyKick(intent.id));
 }
 
-/** `PF+<id>` / `PF-<id>` (`game/GameClient.java:9566-9599`). */
+/** `PF+<id>` / `PF-<id>` (`game/GameClient.java:9588-9621`). */
 export function followMemberIntent(
   state: SessionState,
   intent: FollowMemberIntent,
@@ -149,7 +149,7 @@ export function followMemberIntent(
   return sendLine(state, out.hud.partyFollow(intent.id, intent.on));
 }
 
-/** `PG+<id>` / `PG-<id>` (`game/GameClient.java:9601-9643`): solo el jefe. */
+/** `PG+<id>` / `PG-<id>` (`game/GameClient.java:9623-9665`): solo el jefe. */
 export function allFollowIntent(
   state: SessionState,
   intent: AllFollowIntent,
@@ -165,7 +165,7 @@ export function allFollowIntent(
   return sendLine(state, out.hud.partyFollowAll(intent.id, intent.on));
 }
 
-/** `PW` (`game/GameClient.java:9722-9738`): el servidor contesta `IH`. */
+/** `PW` (`game/GameClient.java:9744-9760`): el servidor contesta `IH`. */
 export function locatePartyIntent(
   state: SessionState,
   _intent: LocatePartyIntent,

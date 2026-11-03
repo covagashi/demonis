@@ -4,8 +4,8 @@
  * activo) contra un grupo de `SPAWN 31,2,2`. El servidor mete al compañero tras `GS`
  * (`GA;181`, id -2, `QuestCompanionCombat.java:59-80`) y, en su turno, le pasa el control al dueño
  * con `SC`, `AB-2`, `GM`, `AI-2`, `As`, `SL` (6 hechizos 27242 a 27247), `Aa-2`, `SL` y `XC`
- * (`fight/Fight.java:2025-2055`). La sesión lo pilota con lo del sprint 17 (`fight/control.ts`) y
- * pasa su turno con `Gt` (`GameClient.java:6389-6398`); al acabar vuelve `AI38`/`Aa38`.
+ * (`fight/Fight.java:2030-2060`). La sesión lo pilota con lo del sprint 17 (`fight/control.ts`) y
+ * pasa su turno con `Gt` (`GameClient.java:6406-6415`); al acabar vuelve `AI38`/`Aa38`.
  */
 
 import { describe, expect, it } from "vitest";

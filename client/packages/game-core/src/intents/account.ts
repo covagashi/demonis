@@ -104,7 +104,7 @@ export function createCharacterIntent(
 }
 
 /**
- * `AD<id>|<respuesta>` (`GameClient.java:1978-1992`). El servidor exige la respuesta secreta solo
+ * `AD<id>|<respuesta>` (`GameClient.java:1991-2005`). El servidor exige la respuesta secreta solo
  * si el personaje tiene nivel 20 o más; el cliente la manda siempre y el emisor limpia `|`, `\r`,
  * `\n`, `\0` y codifica los espacios como `%20`. El éxito llega como `ALK` y el fallo como `ADE`.
  */
@@ -136,7 +136,7 @@ export function deleteCharacterIntent(
   };
 }
 
-/** `AP` (`GameClient.java:1862-1868`); la respuesta `APK<nombre>` rellena `randomName`. */
+/** `AP` (`GameClient.java:1875-1881`); la respuesta `APK<nombre>` rellena `randomName`. */
 export function requestRandomNameIntent(
   state: SessionState,
   _intent: RequestRandomNameIntent,

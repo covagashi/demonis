@@ -72,7 +72,7 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 | FloatingTips | - | - | noAplica | - | Consejos de principiante del `TipsManager`, sin paquete; el cliente usa sus propios tooltips. |
 | ForgemagusCraft | panels/fm | 26 | hecho | Demonis/docs/screenshots/forgemagie-moderne.png | Comparado con `forgemagie-moderne.png` (par en `fixtures/visual/parity/`). |
 | Friends | panels/friends | 23 | hecho | - | Capturas `sprint23-friends*`. |
-| GameOver | - | - | noAplica | - | Solo con el modo heroico (`Player.setGhost`, Player.java:6293); Demonis corre sin `HEROIC`. |
+| GameOver | - | - | noAplica | - | Solo con el modo heroico (`Player.setGhost`, Player.java:6298); Demonis corre sin `HEROIC`. |
 | GameResult | fight/FightResultWindow | 18 | hecho | - | Resultado completo de pelea. |
 | GameResultLight | fight/FightResultCompact | 18 | hecho | - | Resultado compacto de Demonis. |
 | Gifts | - | - | falta | - | Regalos de cuenta en la elección de personaje (`Ag`/`AG`, P1). |

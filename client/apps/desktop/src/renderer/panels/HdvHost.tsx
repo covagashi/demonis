@@ -31,7 +31,7 @@ import { useItemIconResolver } from "./itemIcons";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
-/** Tipos de intercambio del mercadillo: 10 venta, 11 compra (`GameClient.java:5627, 5694`). */
+/** Tipos de intercambio del mercadillo: 10 venta, 11 compra (`GameClient.java:5644, 5694`). */
 const HDV_EXCHANGE_TYPES: readonly number[] = [10, 11];
 
 export function HdvHost({

@@ -4,7 +4,7 @@
  * (`docs/heroes.md` §14). Determinista: sin azar ni reloj; los conjuntos solo se consultan con
  * `has`, así que su orden de inserción no influye.
  *
- * Coordenadas lógicas de C5 (`cellToXY`, `PathFinding.java:2279-2292`): `x+1` es la dirección 1
+ * Coordenadas lógicas de C5 (`cellToXY`, `PathFinding.java:2278-2291`): `x+1` es la dirección 1
  * (`+w`, abajo a la derecha en pantalla) e `y+1` la 3 (`+(w-1)`, abajo a la izquierda).
  */
 

@@ -177,7 +177,7 @@ Implicacion para el pipeline: cada pieza de zona se exporta como **mascara blanc
 4. Modo normal ("compact"): `mc.attachMovie(gfx, "clip", 10)` y `clip.gotoAndStop(side + frame)` si el accesorio trae `frame` (objetos vivos/obvijevan), si no `gotoAndStop(side)`.
 5. Modo streaming "explod" (no usado por Demonis: `config.xml` no lo activa, INFERIDO): carga `clips/sprites/accessories/<tipo>/<gfxId>.swf`.
 
-Slots (VERIFICADO en servidor `Demonis/02-game/src/client/Player.java:2716-2790`, `getGMStuffString()`): cadena `arma,coiffe,cape,familier,bouclier` con ids de plantilla en **hexadecimal**; coiffe/cape obvijevan = `<hexId>~16~<look>` / `<hexId>~17~<look>`; mimobiote (efecto 915) sustituye el id. Parseo cliente en `LOADER_AS/dofus/managers/CharactersManager.as:540-566` (`parseInt(x,16)`, `frame = look-1`, minimo 0).
+Slots (VERIFICADO en servidor `Demonis/02-game/src/client/Player.java:2717-2791`, `getGMStuffString()`): cadena `arma,coiffe,cape,familier,bouclier` con ids de plantilla en **hexadecimal**; coiffe/cape obvijevan = `<hexId>~16~<look>` / `<hexId>~17~<look>`; mimobiote (efecto 915) sustituye el id. Parseo cliente en `LOADER_AS/dofus/managers/CharactersManager.as:540-566` (`parseInt(x,16)`, `frame = look-1`, minimo 0).
 
 | slot | objeto (servidor) | tipo de objeto en el simbolo |
 |---|---|---|
@@ -442,8 +442,8 @@ Decodificacion de celda (VERIFICADO `ank/battlefield/utils/Compressor.as:39-83`;
 
 ### 4.3 Hallazgo importante: el servidor Demonis ya sirve el mapa completo por red (VERIFICADO)
 
-- `GameClient.java:6326-6328`: el paquete cliente `GD` responde con `SocketManager.GAME_SEND_MAPDATA_COMPLETE(player)`.
-- `SocketManager.java:338-349` construye: `GDM|<id>|<date>||<w>|<h>|<backgroundId>|<musicId>|<ambianceId>|<outDoor>|<capabilities>|<mapData>|1` (la clave va vacia y `mapData` ya descifrado: `GameMap.java:150-162` descifra al cargar si hay clave).
+- `GameClient.java:6343-6345`: el paquete cliente `GD` responde con `SocketManager.GAME_SEND_MAPDATA_COMPLETE(player)`.
+- `SocketManager.java:338-349` construye: `GDM|<id>|<date>||<w>|<h>|<backgroundId>|<musicId>|<ambianceId>|<outDoor>|<capabilities>|<mapData>|1` (la clave va vacia y `mapData` ya descifrado: `GameMap.java:153-165` descifra al cargar si hay clave).
 - El cliente Flash solo usa los 3 primeros campos (`LOADER_AS/dofus/aks/Game.as:543-556`) y solo envia `GD` si `ENABLE_CLIENT_MAP_REQUEST` (`Game.as:40-46`).
 - Faltan en ese paquete `canAggro/canUseObject/canUseInventory/canChangeCharac` (sustituibles por `capabilities` + reglas del servidor) e INFERIDO: el campo `outDoor` viene como lo devuelva `map.getOutDoor()` (verificar si es `true/false` o `1/0`).
 

@@ -9,13 +9,13 @@ import { fail, int, rest, splitExact } from "../fields";
 
 export interface ZaapEntry {
   mapId: number;
-  /** 0 para el mapa actual (`client/Player.java:5345-5368`). */
+  /** 0 para el mapa actual (`client/Player.java:5350-5373`). */
   cost: number;
 }
 
 /**
  * `WC<mapaGuardado>|<mapa>;<coste>|...`. El primer campo es el mapa de guardado, no el actual
- * (`client/Player.java:5345-5368`).
+ * (`client/Player.java:5350-5373`).
  */
 export interface ZaapListPacket {
   kind: "zaap.list";
@@ -69,7 +69,7 @@ function pairs(
   return result;
 }
 
-// common/SocketManager.java:2243-2247, client/Player.java:5345-5368
+// common/SocketManager.java:2243-2247, client/Player.java:5350-5373
 function parseList(line: string): ZaapListPacket {
   const [save, ...items] = rest(line, "WC").split("|");
   return {

@@ -1,6 +1,6 @@
 /**
  * Validación del nombre de personaje, idéntica a la del servidor (sprint 15 T5).
- * `02-game/src/game/GameClient.java:1880-1919` (`addCharacter`): el nombre se pasa a minúsculas y
+ * `02-game/src/game/GameClient.java:1893-1932` (`addCharacter`): el nombre se pasa a minúsculas y
  * el servidor responde `AAEa` (el mismo código que «nombre en uso») si no cumple.
  */
 
@@ -15,7 +15,7 @@ export type CharacterNameResult =
   | { ok: true }
   | { ok: false; reason: CharacterNameFailure };
 
-// GameClient.java:1888-1890
+// GameClient.java:1901-1903
 const FORBIDDEN_WORDS = [
   "modo",
   "admin",
@@ -31,7 +31,7 @@ const MAX_LENGTH = 20;
  * Devuelve el primer motivo que falla, en este orden: `length`, `forbiddenWord`, `charset`,
  * `hyphens`, `tripleLetter`. Solo `a-z` y `-`; como mucho un `-`; sin tres letras iguales
  * seguidas contando solo letras (el guion no corta la racha: `aa-a` es inválido,
- * `GameClient.java:1897-1917`).
+ * `GameClient.java:1910-1930`).
  */
 export function validateCharacterName(name: string): CharacterNameResult {
   if (typeof name !== "string") return { ok: false, reason: "length" };

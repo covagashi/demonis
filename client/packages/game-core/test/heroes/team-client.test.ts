@@ -102,7 +102,7 @@ describe("TeamClient", () => {
       `YHT|${lineUuid(fake.sent[0] ?? "")}|grant|1|group|101%2C102`,
     );
 
-    // Resultado de `grant` (`HeroTeamActions.java:90`).
+    // Resultado de `grant` (`HeroTeamActions.java:91`).
     fake.answer(lineUuid(fake.sent[0] ?? ""), {
       status: "confirmed",
       message: "Plan autorisé pendant 30 secondes",

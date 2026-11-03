@@ -86,7 +86,7 @@ const CHARACTERS = [
 /** Login + game falsos. Cuentas válidas: `dctest1` y `dctest2` con contraseña `dctest`. */
 async function fakeDemonis() {
   const owner = new WeakMap<net.Socket, (typeof CHARACTERS)[number]>();
-  // Como el game 1.8.102: `GC` sin `YSS1` previo no crea la partida (GameClient.java:6378-6382).
+  // Como el game 1.8.102: `GC` sin `YSS1` previo no crea la partida (GameClient.java:6395-6399).
   const soulStone = new WeakSet<net.Socket>();
   const game = await listen(
     (socket) => {

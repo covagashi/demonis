@@ -1,7 +1,7 @@
 /**
  * E2E del sprint 19 (T5) contra Demonis REAL en docker: lanzador escalonado de Héroes con tres
  * cuentas (`dctest1`..`dctest3`), secretos en memoria, `YHQE1` aceptado por el servidor
- * (`YHT|<uuid>|read` contesta `YHT|<uuid>|{`; 02-game/src/game/GameClient.java:406-407 y
+ * (`YHT|<uuid>|read` contesta `YHT|<uuid>|{`; 02-game/src/game/GameClient.java:411-412 y
  * feature/heroes/HeroTeamProtocol.java) y caso negativo de contraseña errónea sin reintento.
  * PENDIENTE-SERVIDOR: necesita `cd ../server && docker compose up -d` y `pnpm bot setup`.
  * Proyecto Vitest `e2e` (`pnpm test:e2e -- sprint19`); `pnpm check` no los ejecuta.

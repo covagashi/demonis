@@ -1,26 +1,26 @@
 /**
  * Emisores de amigos y enemigos (sprint 23 T3). Fuentes relativas a `02-game/src/`. El
  * selector (`%` nombre de personaje, `*` seudónimo de cuenta) lo resuelve el servidor
- * (`game/GameClient.java:6186-6270,8376-8470`).
+ * (`game/GameClient.java:6203-6287,8396-8490`).
  */
 export type FriendRef =
   | { kind: "name"; value: string }
   | { kind: "account"; value: string };
 
 export interface FriendsOut {
-  /** `FL` (`game/GameClient.java:6158-6184`). */
+  /** `FL` (`game/GameClient.java:6175-6201`). */
   list(): string;
-  /** `FA%<nombre>` o `FA*<cuenta>` (`game/GameClient.java:6186-6230`). */
+  /** `FA%<nombre>` o `FA*<cuenta>` (`game/GameClient.java:6203-6247`). */
   add(ref: FriendRef): string;
-  /** `FD%<nombre>` o `FD*<cuenta>` (`game/GameClient.java:6232-6270`). */
+  /** `FD%<nombre>` o `FD*<cuenta>` (`game/GameClient.java:6249-6287`). */
   remove(ref: FriendRef): string;
-  /** `FO+` / `FO-` (`game/GameClient.java:6158-6184`). */
+  /** `FO+` / `FO-` (`game/GameClient.java:6175-6201`). */
   notify(on: boolean): string;
-  /** `iL` (`game/GameClient.java:8362-8374`). */
+  /** `iL` (`game/GameClient.java:8382-8394`). */
   enemyList(): string;
-  /** `iA%<nombre>` o `iA*<cuenta>` (`game/GameClient.java:8376-8415`). */
+  /** `iA%<nombre>` o `iA*<cuenta>` (`game/GameClient.java:8396-8435`). */
   enemyAdd(ref: FriendRef): string;
-  /** `iD%<nombre>` o `iD*<cuenta>` (`game/GameClient.java:8417-8470`). */
+  /** `iD%<nombre>` o `iD*<cuenta>` (`game/GameClient.java:8437-8490`). */
   enemyRemove(ref: FriendRef): string;
 }
 

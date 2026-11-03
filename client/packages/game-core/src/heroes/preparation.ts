@@ -2,7 +2,7 @@
  * Respaldo por comandos `.groupe` → `.tp` → `.maitre` (sprint 20, T10;
  * `Demonis/03-retro/heroes/team-preparation.cjs`, `command/CommandPlayer.java`). Firma congelada
  * por T1 (`docs/heroes.md` §11). Un comando enviado no es una confirmación: el resultado se lee
- * en el chat (`cs` y `BN`, `game/GameClient.java:2271-2274`).
+ * en el chat (`cs` y `BN`, `game/GameClient.java:2285-2288`).
  *
  * Los envía la sesión activa (el maestro) como chat nativo `BM*|<comando>|` con 1 s entre ellos.
  * Solo corre con el modo Héroes activo, la activa conectada y con personaje y ninguna sesión en

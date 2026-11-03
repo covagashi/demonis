@@ -302,7 +302,7 @@ export interface HdvSellableItem {
  * Bolsa del modo venta (sprint 25 T7): objetos sin equipar (`position === -1`) cuyo tipo está entre
  * los del mercadillo (`info.types` de `ECK10`), con los lotes que permite su cantidad. Orden por
  * nombre y después por guid. Vacío si no hay un mercadillo en modo venta abierto. El servidor
- * comprueba además nivel máximo y ligado (`GameClient.java:4740-4763`); el cliente no los conoce.
+ * comprueba además nivel máximo y ligado (`GameClient.java:4757-4780`); el cliente no los conoce.
  */
 export function selectHdvSellable(
   state: SessionState,

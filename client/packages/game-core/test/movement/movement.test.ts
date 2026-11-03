@@ -239,7 +239,7 @@ describe("movement machine", () => {
     expect(w.sent()).toEqual([]);
     w.clock.advance(1);
     expect(w.sent()).toEqual(["GKK7"]);
-    // El servidor no responde `BN` al `GKK` de una acción (GameClient.java:7368-7493, solo el
+    // El servidor no responde `BN` al `GKK` de una acción (GameClient.java:7388-7513, solo el
     // caso 1 envía `GAME_SEND_BN`): no se espera ningún acuse.
     expect(pending(w).awaitingBn).toBe(0);
   });

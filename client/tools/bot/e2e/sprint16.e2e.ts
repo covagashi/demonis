@@ -8,7 +8,7 @@
  *
  * T6 añade el bloque `sprint16 chat between two characters`: el mensaje general sin objeto y
  * el privado con un objeto enlazado (en general el servidor descarta los datos de objeto,
- * `docs/server-issues.md`, `GameClient.java:2289`) y el privado sin objeto con `T` y `F`.
+ * `docs/server-issues.md`, `GameClient.java:2303`) y el privado sin objeto con `T` y `F`.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -335,7 +335,7 @@ describe("sprint16 chat goldens", () => {
         text: "vendo [Espada del Rey]",
         items: [item],
       });
-    // En general el servidor descarta los datos de objetos (`GameClient.java:2289`,
+    // En general el servidor descarta los datos de objetos (`GameClient.java:2303`,
     // docs/server-issues.md): llega `°0` sin nada que lo resuelva.
     const general = harness.log.mark();
     expect(say("*").ok).toBe(true);
@@ -347,7 +347,7 @@ describe("sprint16 chat goldens", () => {
     await pause(300);
     writeGolden("chat/items-general.jsonl", [gm, other], general);
 
-    // El privado sí los reenvía (`GameClient.java:2490-2526`: el mensaje lleva `|datos`).
+    // El privado sí los reenvía (`GameClient.java:2504-2540`: el mensaje lleva `|datos`).
     const whisper = harness.log.mark();
     expect(say(otherName).ok).toBe(true);
     const received = await other.waitForPacket(
@@ -483,9 +483,9 @@ describe("sprint16 hud goldens", () => {
   });
 
   it("sprint16: sitting down and moving change the regeneration rate", async () => {
-    // `eU1` (GameClient.java:6089-6118) sienta y `Player.setSitted` manda `ILS250`
+    // `eU1` (GameClient.java:6106-6135) sienta y `Player.setSitted` manda `ILS250`
     // (Player.java:1816-1826); un segundo `eU1` no levanta (el `||` de la línea 6099 lo vuelve a
-    // sentar, docs/server-issues.md): de pie se vuelve moviéndose (`GameClient.java:6694`), `ILS500`.
+    // sentar, docs/server-issues.md): de pie se vuelve moviéndose (`GameClient.java:6711`), `ILS500`.
     const mark = harness.log.mark();
     harness.transport.send(gm.id, "eU1");
     await waitIn(/^ILS250/, mark);

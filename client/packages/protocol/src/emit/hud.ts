@@ -5,40 +5,40 @@ import { wireInt } from "./numbers";
  * Fuentes relativas a `02-game/src/`.
  */
 export interface HudOut {
-  /** `SM<idHechizo>|<posición decimal>` (`game/GameClient.java:10060-10077`). */
+  /** `SM<idHechizo>|<posición decimal>` (`game/GameClient.java:10082-10099`). */
   moveSpell(spellId: number, position: number): string;
-  /** `SR<posición>` (`game/GameClient.java:10079-10098`). */
+  /** `SR<posición>` (`game/GameClient.java:10101-10120`). */
   removeSpell(position: number): string;
   /**
    * `OrA<pos>;<guid DECIMAL>`; `-n` (1 a 10) es un conjunto rápido
-   * (`game/GameClient.java:8583-8614`). El guid de `ASK`/`OAKO` viaja en hex: aquí ya va en número.
+   * (`game/GameClient.java:8603-8634`). El guid de `ASK`/`OAKO` viaja en hex: aquí ya va en número.
    */
   setItemShortcut(position: number, guid: number): string;
-  /** `OrM<vieja>;<nueva>` (`game/GameClient.java:8615-8636`). */
+  /** `OrM<vieja>;<nueva>` (`game/GameClient.java:8635-8656`). */
   moveItemShortcut(from: number, to: number): string;
-  /** `OrR<pos>` (`game/GameClient.java:8637-8646`). */
+  /** `OrR<pos>` (`game/GameClient.java:8657-8666`). */
   removeItemShortcut(position: number): string;
-  /** `AB<stat>|<puntos>`, stat 10 a 15 (`game/GameClient.java:1977-1990`). */
+  /** `AB<stat>|<puntos>`, stat 10 a 15 (`game/GameClient.java:1990-2003`). */
   boostStat(statId: number, points: number): string;
-  /** `SB<hechizo>`: sube un nivel (`game/GameClient.java:10013-10026`). */
+  /** `SB<hechizo>`: sube un nivel (`game/GameClient.java:10035-10048`). */
   upgradeSpell(spellId: number): string;
-  /** `SD<hechizo>`: baja un nivel; no en pelea (`game/GameClient.java:10028-10045`). */
+  /** `SD<hechizo>`: baja un nivel; no en pelea (`game/GameClient.java:10050-10067`). */
   downgradeSpell(spellId: number): string;
-  /** `PI<nombre>`, el nombre tal cual (`game/GameClient.java:9520-9522,9645-9650`). */
+  /** `PI<nombre>`, el nombre tal cual (`game/GameClient.java:9542-9544,9667-9672`). */
   partyInvite(name: string): string;
-  /** `PA`: acepta la invitación (`game/GameClient.java:9535-9564`). */
+  /** `PA`: acepta la invitación (`game/GameClient.java:9557-9586`). */
   partyAccept(): string;
-  /** `PR`: rechaza la invitación (`game/GameClient.java:9677-9689`). */
+  /** `PR`: rechaza la invitación (`game/GameClient.java:9699-9711`). */
   partyRefuse(): string;
-  /** `PV`: salgo del grupo (`game/GameClient.java:9691-9701`). */
+  /** `PV`: salgo del grupo (`game/GameClient.java:9713-9723`). */
   partyLeave(): string;
-  /** `PV<id>`: el jefe expulsa a un miembro (`game/GameClient.java:9702-9719`). */
+  /** `PV<id>`: el jefe expulsa a un miembro (`game/GameClient.java:9724-9741`). */
   partyKick(id: number): string;
-  /** `PF+<id>` / `PF-<id>`: seguir o dejar de seguir (`game/GameClient.java:9566-9599`). */
+  /** `PF+<id>` / `PF-<id>`: seguir o dejar de seguir (`game/GameClient.java:9588-9621`). */
   partyFollow(id: number, on: boolean): string;
-  /** `PG+<id>` / `PG-<id>`: todos siguen o dejan de seguir (`game/GameClient.java:9601-9643`). */
+  /** `PG+<id>` / `PG-<id>`: todos siguen o dejan de seguir (`game/GameClient.java:9623-9665`). */
   partyFollowAll(id: number, on: boolean): string;
-  /** `PW`: pide la posición del grupo, responde `IH` (`game/GameClient.java:9722-9738`). */
+  /** `PW`: pide la posición del grupo, responde `IH` (`game/GameClient.java:9744-9760`). */
   partyLocate(): string;
 }
 

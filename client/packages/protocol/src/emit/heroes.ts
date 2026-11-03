@@ -1,7 +1,7 @@
 /**
  * Emisores del equipo Héroes (`YHT`, `YHQ`; sprint 20, T3). Fuentes relativas a `02-game/src/`.
  * El servidor ignora estas líneas si la conexión no mandó antes `YHQE1`
- * (`game/GameClient.java:406-408`).
+ * (`game/GameClient.java:411-413`).
  */
 const UUID_RE = /^[0-9a-f-]{36}$/;
 /** Línea máxima que acepta el servidor (`feature/heroes/HeroTeamProtocol.java:20`). */

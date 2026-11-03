@@ -526,7 +526,7 @@ async function stepTrade(): Promise<void> {
     {
       const mark = t.h.log.mark();
       // Jugador que no existe: `target == null` da 'E' igual que uno en otro mapa
-      // (GameClient.java:5560-5568); mover a Dctres de mapa fallaba a veces al cargar.
+      // (GameClient.java:5577-5585); mover a Dctres de mapa fallaba a veces al cargar.
       let m = t.b.mark();
       send(t, t.b, "ER1|99999");
       const e1 = await waitLine(t.b, /^ERE/, m, "in", 4000).catch(() => null);

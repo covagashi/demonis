@@ -2,7 +2,7 @@ import { wireInt } from "./numbers";
 
 /**
  * Emisores de monturas, establo y cercado (sprint 24 T4). Fuentes relativas a `02-game/src/`
- * (`game/GameClient.java:9707-9860` para `R*`, `:5179+` para `Er*` y `:5326+` para `Ef*`). La
+ * (`game/GameClient.java:9729-9882` para `R*`, `:5179+` para `Er*` y `:5326+` para `Ef*`). La
  * validación de rangos es de las intenciones de game-core.
  */
 

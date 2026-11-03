@@ -35,7 +35,7 @@ export interface CreateCharacterIntent {
   sex: number;
   colors: readonly [number, number, number];
 }
-/** `AD<id>|<respuesta>`; la respuesta se limpia al emitir (`GameClient.java:1978-1992`). */
+/** `AD<id>|<respuesta>`; la respuesta se limpia al emitir (`GameClient.java:1991-2005`). */
 export interface DeleteCharacterIntent {
   type: "deleteCharacter";
   characterId: number;
@@ -798,7 +798,7 @@ export interface AddFriendByAccountIntent {
   type: "addFriendByAccount";
   account: string;
 }
-/** `iA*<seudónimo>`: añade un enemigo por el seudónimo de su cuenta (`GameClient.java:8381-8389`). */
+/** `iA*<seudónimo>`: añade un enemigo por el seudónimo de su cuenta (`GameClient.java:8401-8409`). */
 export interface AddEnemyByAccountIntent {
   type: "addEnemyByAccount";
   account: string;

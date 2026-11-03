@@ -1,6 +1,6 @@
 /**
  * Intenciones de montura, establo y cercado (sprint 24 T4). Envían `R*`, `Er*` y `Ef*`
- * (`game/GameClient.java:9707-9860` y `:5179+`, `:5326+`, en `02-game/src`). Ninguna vale en pelea.
+ * (`game/GameClient.java:9729-9882` y `:5179+`, `:5326+`, en `02-game/src`). Ninguna vale en pelea.
  * `toggleRide` exige montura equipada y montable; el servidor además pide nivel 60 y calla si no
  * se cumple (sprint 24 T1), cosa que el cliente no comprueba.
  */

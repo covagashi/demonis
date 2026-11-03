@@ -20,7 +20,7 @@ export interface MapDataPacket {
 
 /**
  * `GDM|<id>|<fecha>||<w>|<h>|<bg>|<música>|<ambiente>|<exterior int>|<capabilities>|<mapData>|1`,
- * respuesta a `GD` (`common/SocketManager.java:338-349`; `area/map/GameMap.java:1150-1152`).
+ * respuesta a `GD` (`common/SocketManager.java:338-349`; `area/map/GameMap.java:1159-1161`).
  * `outdoor` = `exterior != 0`; el último campo (`1`) se ignora.
  */
 export interface MapDataFullPacket {
@@ -63,7 +63,7 @@ export interface MapObjectFrameEntry {
  * `GDF`: estado de los objetos interactivos del mapa. Llega vacío (`GDF`), con entradas
  * (`GDF|170;1;1|230;1;1`), de puertas sin tercer campo (`GDF|294;2|309;2`) y, en pelea, con `|`
  * final (`GDF|294;1;0|336;1;0|`). Las entradas vacías se ignoran
- * (`common/SocketManager.java:1780-1788`; `area/map/GameMap.java:1662-1667`).
+ * (`common/SocketManager.java:1780-1788`; `area/map/GameMap.java:1671-1676`).
  */
 export interface MapObjectFramesPacket {
   kind: "map.objectFrames";
@@ -121,7 +121,7 @@ export interface MapFightTeamPacket {
 
 /**
  * Objeto en una celda: `<celda>;<plantilla>;<modo>[;<durabilidad>;<clave>]`. `mode` `0` = objeto
- * del suelo, `1` = objeto del cercado (`area/map/GameMap.java:2228-2252`). El par opcional va tal
+ * del suelo, `1` = objeto del cercado (`area/map/GameMap.java:2238-2262`). El par opcional va tal
  * cual lo escribe `getObjDurable` (`value;key`), sin interpretar.
  */
 export interface MapGroundObject {
@@ -133,7 +133,7 @@ export interface MapGroundObject {
 
 /**
  * `GDO+<objeto>[|<objeto>...]` / `GDO-<objeto>`: objetos del suelo o del cercado que aparecen o
- * desaparecen (`common/SocketManager.java:2125-2138`, `693-698`; `area/map/GameMap.java:2228-2252`).
+ * desaparecen (`common/SocketManager.java:2125-2138`, `693-698`; `area/map/GameMap.java:2238-2262`).
  */
 export interface MapGroundObjectsPacket {
   kind: "map.groundObjects";
@@ -154,8 +154,8 @@ export interface MapCellMarkPacket {
 }
 
 /**
- * `GDD<máscara>`: capacidades del mapa tras cargarlo (`game/GameClient.java:7354`;
- * `area/map/GameMap.java:1090-1115`, `getCapabilitiesCompiled`). Bits: 1 sin agresión, 2 arena,
+ * `GDD<máscara>`: capacidades del mapa tras cargarlo (`server/game/src/game/handler/GamePackets.kt:1000`; Demonis 1.14.8 ya no lo envía;
+ * `area/map/GameMap.java:1099-1124`, `getCapabilitiesCompiled`). Bits: 1 sin agresión, 2 arena,
  * 4 mazmorra, 8 sin desafío, 16 sin recaudador, 32 sin mercante, 64 solo abonados, 128 sin
  * prisma, 256 sin guardar teletransporte, 512 sin teletransporte.
  */
@@ -187,7 +187,7 @@ export type MapPacket =
   | MapCellMarkPacket
   | MapCapabilitiesPacket;
 
-// common/SocketManager.java:332-349; area/map/GameMap.java:1150-1152
+// common/SocketManager.java:332-349; area/map/GameMap.java:1159-1161
 function parseData(line: string): MapDataPacket | MapDataFullPacket {
   const f = line.split("|");
   if (f.length === 4) {
@@ -314,7 +314,7 @@ function parseCellMark(line: string): MapCellMarkPacket {
   };
 }
 
-// common/SocketManager.java:2125-2138; area/map/GameMap.java:2228-2252
+// common/SocketManager.java:2125-2138; area/map/GameMap.java:2238-2262
 function parseGroundObjects(line: string): MapGroundObjectsPacket {
   const body = rest(line, "GDO");
   const sign = body.charAt(0);
@@ -323,7 +323,7 @@ function parseGroundObjects(line: string): MapGroundObjectsPacket {
   for (const raw of body.slice(1).split("|")) {
     const f = raw.split(";");
     // `<celda>;<plantilla>;1;` sin durabilidad: `getObjDurable` devuelve "" si la celda no está en
-    // `objDurab` (`area/map/GameMap.java:2236-2237,2244-2253`); revisión final del sprint 32.
+    // `objDurab` (`area/map/GameMap.java:2246-2247,2254-2263`); revisión final del sprint 32.
     if (f.length === 4 && f[3] === "") f.pop();
     if (f.length !== 3 && f.length !== 5) {
       fail(`GDO: se esperaban 3 o 5 campos, llegaron ${f.length}`);
@@ -349,7 +349,7 @@ function parseGroundObjects(line: string): MapGroundObjectsPacket {
   };
 }
 
-// game/GameClient.java:7354; area/map/GameMap.java:1090-1115
+// server/game/src/game/handler/GamePackets.kt:1000 (Demonis 1.14.8 ya no lo envía); area/map/GameMap.java:1099-1124
 function parseCapabilities(line: string): MapCapabilitiesPacket {
   const mask = int(rest(line, "GDD"), "GDD.mask");
   if (mask < 0 || mask > 0xffff) fail("GDD.mask: fuera de rango");
@@ -375,7 +375,8 @@ export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
   {
     prefix: "GDD",
     kind: "map.capabilities",
-    source: "game/GameClient.java:7354; area/map/GameMap.java:1090-1115",
+    source:
+      "server/game/src/game/handler/GamePackets.kt:1000; area/map/GameMap.java:1099-1124",
     parse: parseCapabilities,
   },
   {
@@ -383,7 +384,7 @@ export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
     kind: "map.data",
     also: ["map.dataFull"],
     source:
-      "common/SocketManager.java:332-349; area/map/GameMap.java:1150-1152",
+      "common/SocketManager.java:332-349; area/map/GameMap.java:1159-1161",
     parse: parseData,
   },
   {
@@ -396,7 +397,7 @@ export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
     prefix: "GDF",
     kind: "map.objectFrames",
     source:
-      "common/SocketManager.java:1780-1788; area/map/GameMap.java:1662-1667",
+      "common/SocketManager.java:1780-1788; area/map/GameMap.java:1671-1676",
     parse: parseObjectFrames,
   },
   {
@@ -427,7 +428,7 @@ export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
     prefix: "GDO",
     kind: "map.groundObjects",
     source:
-      "common/SocketManager.java:693-698,2125-2138; area/map/GameMap.java:2228-2252",
+      "common/SocketManager.java:693-698,2125-2138; area/map/GameMap.java:2238-2262",
     parse: parseGroundObjects,
   },
   {

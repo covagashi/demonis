@@ -1,6 +1,6 @@
 /**
  * Intención de oficios (sprint 21 T5). Fuente: `JO<indiceCliente>|<bits>|<casillas>`,
- * `game/GameClient.java:8462-8476` (`02-game/src`); el servidor ignora un índice desconocido y
+ * `game/GameClient.java:8482-8496` (`02-game/src`); el servidor ignora un índice desconocido y
  * contesta con el `JO` que acaba de guardar.
  */
 

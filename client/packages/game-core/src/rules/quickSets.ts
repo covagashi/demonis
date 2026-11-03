@@ -1,6 +1,6 @@
 /**
  * Validación local de los equipamientos rápidos (sprint 28 T3). Fuentes relativas a `02-game/src`:
- * `game/GameClient.java:1362-1394` y `:8512-8577` (`x*`), bloqueo del mapa 12277 y de Gladiatrool
+ * `game/GameClient.java:1375-1407` y `:8512-8577` (`x*`), bloqueo del mapa 12277 y de Gladiatrool
  * `:1311-1314`, mapas de Gladiatrool `kernel/Constant.java:4595-4610`.
  */
 
@@ -10,7 +10,7 @@ export const QUICK_SET_COUNT = 10;
 export const QUICK_SET_ICON_MAX = 30;
 export const QUICK_SET_NAME_MIN = 3;
 export const QUICK_SET_NAME_MAX = 20;
-/** Mapa donde el servidor rechaza `xL` (`GameClient.java:1311-1314`). */
+/** Mapa donde el servidor rechaza `xL` (`GameClient.java:1324-1327`). */
 export const QUICK_SET_BLOCKED_MAP = 12277;
 /** Mapas de Gladiatrool (`kernel/Constant.java:4595-4610`). */
 export const GLADIATROOL_MAPS: readonly number[] = Object.freeze([

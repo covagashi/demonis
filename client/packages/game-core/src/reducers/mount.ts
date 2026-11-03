@@ -1,7 +1,7 @@
 /**
  * Reducers de montura y cercado (sprint 24 T4): `Re`, `Rd`, `Rr`, `Rx`, `Rn`, `Rp`, `RD`, `Rv`,
  * `ECK16`, `Ee` y `Ef`. Fuentes relativas a `02-game/src/`: `common/SocketManager.java:247-255,
- * 676-680,1983-2003,2068-2100`, `client/Player.java:4799-4865`.
+ * 676-680,1983-2003,2068-2100`, `client/Player.java:4804-4870`.
  */
 
 import type { Mount, PacketOf } from "@dc/protocol";

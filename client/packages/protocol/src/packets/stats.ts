@@ -2,13 +2,13 @@ import type { FamilyEntry } from "../entry";
 import { at, fail, flag, int, rest, splitExact, type Tuple } from "../fields";
 
 /**
- * Familia `stats`. Fuente: `02-game/src/client/Player.java:2877-2925`
+ * Familia `stats`. Fuente: `02-game/src/client/Player.java:2878-2926`
  * (`stringStatsComplemento` y `stringStats`). Formato exacto: sprints/sprint-02-protocolo-base.md, T6.
  */
 
 /**
  * Orden de los 42 bloques `<base>,<equipo>,<dones>,<buff>,<total>` (trozos 9..50 de `As`),
- * copiado de `client/Player.java:2912-2913`.
+ * copiado de `client/Player.java:2913-2914`.
  */
 export const STATS_EFFECT_ORDER = [
   111, 128, 118, 125, 124, 123, 119, 126, 117, 182, 112, 142, 165, 138, 178,
@@ -71,7 +71,7 @@ function intTuple<N extends number>(
   return parts.map((p, i) => int(p, `${what}[${i}]`)) as Tuple<number, N>;
 }
 
-// client/Player.java:2877-2925 (stringStatsComplemento y stringStats)
+// client/Player.java:2878-2926 (stringStatsComplemento y stringStats)
 function parseStats(line: string): StatsFullPacket {
   const f = rest(line, "As").split("|");
   if (f.length < 51) {
@@ -126,7 +126,7 @@ export const STATS_ENTRIES: readonly FamilyEntry<StatsPacket>[] = [
   {
     prefix: "As",
     kind: "stats.full",
-    source: "client/Player.java:2877-2925",
+    source: "client/Player.java:2878-2926",
     parse: parseStats,
   },
   {

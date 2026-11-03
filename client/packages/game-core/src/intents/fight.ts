@@ -6,8 +6,8 @@
  * programador (`movement/scheduler.ts`).
  *
  * Líneas: `Gp`, `Gm`, `GR`, `GA001`, `GA300`, `GA303`, `Gt`, `GQ`, `GA900` a `GA902`
- * (`game/GameClient.java:6390-6398, 6403-6421, 6809-6877, 6925-7003, 7432-7546`;
- * `fight/Fight.java:3225-3249, 3665-3722, 4145-4257`).
+ * (`game/GameClient.java:6407-6415, 6403-6421, 6809-6877, 6925-7003, 7432-7546`;
+ * `fight/Fight.java:3233-3257, 3665-3722, 4145-4257`).
  */
 
 import { out } from "@dc/protocol";
@@ -221,8 +221,8 @@ export function weaponAttackIntent(
   const fight = gate(state, [intent.cell], "active");
   if (isOutcome(fight)) return fight;
   if (!selectIsMyTurn(state)) return refuse(state, "notMyTurn");
-  // Solo el movimiento abre `curAction` en el servidor (`Fight.java:3687, 3805`) y `gameTryCac`
-  // sale si no está vacía (`GameClient.java:6927`): `transmitting` también cuenta como ocupado.
+  // Solo el movimiento abre `curAction` en el servidor (`Fight.java:3696, 3805`) y `gameTryCac`
+  // sale si no está vacía (`GameClient.java:6944`): `transmitting` también cuenta como ocupado.
   if (
     state.pending.fight.castOpenSince !== null ||
     state.pending.acks.length > 0 ||
@@ -248,7 +248,7 @@ export function passTurnIntent(
   const { castOpenSince } = state.pending.fight;
   const castOpen =
     castOpenSince !== null && now - castOpenSince < FIGHT_CAST_CLOSE_MS;
-  // `playerPass` ignora el `Gt` sin responder con `curAction` abierta (`Fight.java:2542-2546`).
+  // `playerPass` ignora el `Gt` sin responder con `curAction` abierta (`Fight.java:2547-2551`).
   if (
     state.pending.acks.length > 0 ||
     state.pending.move.status !== "idle" ||

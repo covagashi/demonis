@@ -3,8 +3,8 @@
  *
  * Graba con el bot contra Demonis REAL (docker) un `Gf` S→C: `dctest1` (Dcuno, MJ) abre una
  * pelea contra un grupo creado con `SPAWN`, señala su propia celda durante la colocación
- * (`Gf<celda>` C→S, `game/GameClient.java:7285-7299`, `setFlag`) y el servidor responde a su
- * equipo `Gf<id>|<celda>` (`fight/Fight.java:2945-2960`, `common/SocketManager.java:1904-1910`).
+ * (`Gf<celda>` C→S, `game/GameClient.java:7302-7316`, `setFlag`) y el servidor responde a su
+ * equipo `Gf<id>|<celda>` (`fight/Fight.java:2952-2967`, `common/SocketManager.java:1904-1910`).
  * Guarda solo las líneas `Gf` (C9 anonimizado) en `fixtures/golden/fight/cellmark.jsonl`, acaba
  * la pelea con `ENDFIGHT` y deja al personaje en casa con `resetCharacter`. Se ejecuta desde
  * `client/`: `pnpm exec tsx tools/bot/scripts/record-cellmark.ts`.

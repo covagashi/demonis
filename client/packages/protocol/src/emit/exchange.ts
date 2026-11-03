@@ -6,23 +6,23 @@ import { wireInt } from "./numbers";
  * protocolo ya lo convierte a número).
  */
 export interface ExchangeOut {
-  /** `ER<tipo>|<id>` (`game/GameClient.java:3208-3262,5440-5545`); tipo 1 = jugador. */
+  /** `ER<tipo>|<id>` (`game/GameClient.java:3225-3279,5457-5562`); tipo 1 = jugador. */
   request(type: number, playerId: number): string;
-  /** `EA` (`game/GameClient.java:3212-3214`). */
+  /** `EA` (`game/GameClient.java:3229-3231`). */
   accept(): string;
-  /** `EMO+<guid>|<cantidad>` (`game/GameClient.java:3226-3229`). */
+  /** `EMO+<guid>|<cantidad>` (`game/GameClient.java:3243-3246`). */
   addItem(guid: number, quantity: number): string;
-  /** `EMO-<guid>|<cantidad>` (`game/GameClient.java:3226-3229`). */
+  /** `EMO-<guid>|<cantidad>` (`game/GameClient.java:3243-3246`). */
   removeItem(guid: number, quantity: number): string;
-  /** `EB<plantilla>|<cantidad>`: compra a un PNJ (`game/GameClient.java:5396-5800`). */
+  /** `EB<plantilla>|<cantidad>`: compra a un PNJ (`game/GameClient.java:5413-5817`). */
   buy(templateId: number, quantity: number): string;
-  /** `ES<guid>|<cantidad>`: venta a un PNJ (`game/GameClient.java:5396-5800`). */
+  /** `ES<guid>|<cantidad>`: venta a un PNJ (`game/GameClient.java:5413-5817`). */
   sell(guid: number, quantity: number): string;
-  /** `EMG<kamas>`; en el banco, negativo = retirar (`game/GameClient.java:4139-4160`). */
+  /** `EMG<kamas>`; en el banco, negativo = retirar (`game/GameClient.java:4156-4177`). */
   kamas(amount: number): string;
-  /** `EK` (`game/GameClient.java:3220-3222`). */
+  /** `EK` (`game/GameClient.java:3237-3239`). */
   ready(): string;
-  /** `EV` (`game/GameClient.java:3257-3259`). */
+  /** `EV` (`game/GameClient.java:3274-3276`). */
   leave(): string;
 }
 

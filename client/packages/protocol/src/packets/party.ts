@@ -103,7 +103,7 @@ function parseInvite(line: string): PartyInvitePacket {
   };
 }
 
-// common/SocketManager.java:1669-1673; game/GameClient.java:9568-9600
+// common/SocketManager.java:1669-1673; game/GameClient.java:9590-9622
 function parseInviteError(line: string): PartyInviteErrorPacket {
   const body = rest(line, "PIE");
   if (body.length < 1) fail("PIE: falta el codigo");
@@ -127,7 +127,7 @@ function parseLeader(line: string): PartyLeaderPacket {
   return { kind: "party.leader", leaderId: int(rest(line, "PL"), "PL.id") };
 }
 
-// client/Player.java:4077-4099 (parseToPM)
+// client/Player.java:4078-4100 (parseToPM)
 function parseMember(text: string, what: string): PartyMemberWire {
   const f = text.split(";");
   if (f.length !== 12) {
@@ -167,7 +167,7 @@ function parseMembers(line: string): PartyMembersPacket {
   };
 }
 
-// common/SocketManager.java:1696-1706; game/GameClient.java:9614-9643
+// common/SocketManager.java:1696-1706; game/GameClient.java:9636-9665
 function parseLeave(line: string): PartyLeavePacket {
   const body = rest(line, "PV");
   return {
@@ -182,7 +182,7 @@ function parseRefused(line: string): PartyRefusedPacket {
   return { kind: "party.refused" };
 }
 
-// common/SocketManager.java:2498-2501 (GAME_SEND_PF); game/GameClient.java:9566-9599
+// common/SocketManager.java:2498-2501 (GAME_SEND_PF); game/GameClient.java:9588-9621
 function parseFollow(line: string): PartyFollowPacket {
   const body = rest(line, "PF");
   if (body === "-") return { kind: "party.follow", on: false };
@@ -194,7 +194,7 @@ function parseFollow(line: string): PartyFollowPacket {
   };
 }
 
-// common/SocketManager.java:2373-2377 (GAME_SEND_IH_PACKET); game/GameClient.java:9722-9738
+// common/SocketManager.java:2373-2377 (GAME_SEND_IH_PACKET); game/GameClient.java:9744-9760
 // El campo 4 vale siempre `2` (el servidor lo escribe fijo) y no se guarda.
 function parseHighlight(line: string): InfoHighlightPacket {
   const body = rest(line, "IH");
@@ -229,7 +229,7 @@ export const PARTY_ENTRIES: readonly FamilyEntry<PartyPacket>[] = [
     prefix: "PIE",
     kind: "party.inviteError",
     source:
-      "common/SocketManager.java:1669-1673; game/GameClient.java:9568-9600",
+      "common/SocketManager.java:1669-1673; game/GameClient.java:9590-9622",
     parse: parseInviteError,
   },
   {
@@ -247,35 +247,35 @@ export const PARTY_ENTRIES: readonly FamilyEntry<PartyPacket>[] = [
   {
     prefix: "PM",
     kind: "party.members",
-    source: "common/SocketManager.java:1706-1743; client/Player.java:4077-4099",
+    source: "common/SocketManager.java:1706-1743; client/Player.java:4078-4100",
     parse: parseMembers,
   },
   {
     prefix: "PR",
     kind: "party.refused",
     source:
-      "common/SocketManager.java:1696-1699; game/GameClient.java:9458-9487",
+      "common/SocketManager.java:1696-1699; game/GameClient.java:9480-9509",
     parse: parseRefused,
   },
   {
     prefix: "PV",
     kind: "party.leave",
     source:
-      "common/SocketManager.java:1701-1704; game/GameClient.java:9614-9643",
+      "common/SocketManager.java:1701-1704; game/GameClient.java:9636-9665",
     parse: parseLeave,
   },
   {
     prefix: "PF",
     kind: "party.follow",
     source:
-      "common/SocketManager.java:2498-2501; game/GameClient.java:9566-9599",
+      "common/SocketManager.java:2498-2501; game/GameClient.java:9588-9621",
     parse: parseFollow,
   },
   {
     prefix: "IH",
     kind: "info.highlight",
     source:
-      "common/SocketManager.java:2373-2377; game/GameClient.java:9701,9718,9722-9738",
+      "common/SocketManager.java:2373-2377; game/GameClient.java:9723,9740,9744-9760",
     parse: parseHighlight,
   },
 ];

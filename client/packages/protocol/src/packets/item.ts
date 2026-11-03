@@ -231,7 +231,7 @@ function quickSetIndex(text: string | undefined, what: string): number {
   return index;
 }
 
-// common/SocketManager.java:205-208; game/GameClient.java:1362-1394
+// common/SocketManager.java:205-208; game/GameClient.java:1375-1407
 function parseQuickSet(line: string): ItemQuickSetPacket {
   const [index, icon, ...name] = rest(line, "xC").split("|");
   if (name.length === 0) fail("xC: faltan campos");
@@ -248,7 +248,7 @@ function parseQuickSet(line: string): ItemQuickSetPacket {
   };
 }
 
-// common/SocketManager.java:209-212; client/Player.java:6156-6174
+// common/SocketManager.java:209-212; client/Player.java:6161-6179
 function parseQuickSetsLegacy(line: string): ItemQuickSetsLegacyPacket {
   const sets = rest(line, "Os")
     .split("*")
@@ -352,13 +352,13 @@ export const ITEM_ENTRIES: readonly FamilyEntry<ItemPacket>[] = [
   {
     prefix: "xC",
     kind: "item.quickSet",
-    source: "common/SocketManager.java:205-208; game/GameClient.java:1362-1394",
+    source: "common/SocketManager.java:205-208; game/GameClient.java:1375-1407",
     parse: parseQuickSet,
   },
   {
     prefix: "Os",
     kind: "item.quickSetsLegacy",
-    source: "common/SocketManager.java:209-212; client/Player.java:6156-6174",
+    source: "common/SocketManager.java:209-212; client/Player.java:6161-6179",
     parse: parseQuickSetsLegacy,
   },
 ];

@@ -3,10 +3,10 @@
  * Pestañas «Comprar» y «Vender»; cada fila lleva icono, nombre, tipo y nivel, precio, cantidad y
  * botón. El `EL` de la tienda no trae precio: compra y venta salen de `prices` (`assets-out/data/item-prices.json`,
  * columna `item_template.prix` del dump del servidor; pregunta 5 del sprint 22), el mismo `prix` que cobra el
- * servidor: `template.getPrice() * qua` (`GameClient.java:3519`; el precio opcional del `EL` es `newPrice` y no
- * se cobra en kamas). El PNJ paga `prix / 10` por unidad (`Player.java:3379`). Una plantilla que no está en
+ * servidor: `template.getPrice() * qua` (`GameClient.java:3536`; el precio opcional del `EL` es `newPrice` y no
+ * se cobra en kamas). El PNJ paga `prix / 10` por unidad (`Player.java:3380`). Una plantilla que no está en
  * `prices` cae al `p` del lang y se marca con «Precio sin confirmar». Sin kamas suficientes el servidor
- * responde `EBE` (`GameClient.java:3522-3523`); el botón se deshabilita antes de enviar.
+ * responde `EBE` (`GameClient.java:3539-3540`); el botón se deshabilita antes de enviar.
  *
  * Presentacional: lee el `ExchangeState` de la sesión y solo llama a `onIntent` (`buy`, `sell`).
  */

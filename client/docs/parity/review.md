@@ -107,11 +107,11 @@ con su gravedad, paso de T4).
 | # | Pantalla o paquete | Hueco | Gravedad | Destino |
 |---|---|---|---|---|
 | H01 | `eL` S→C (entrada al juego) | Lista de gestos conocidos sin parser: `unknown` en cada conexión | P0 | T4.1 |
-| H02 | `ZS` S→C (entrada al juego) | Alineación sin parser (`GAME_SEND_ALIGNEMENT`, Player.java:2444) | P0 | T4.1 |
-| H03 | `al` S→C (entrada al juego) | Estado de alineación de las subáreas sin parser (Player.java:2448); se guarda o se ignora con kind propio | P0 | T4.1 |
-| H05 | `YRC` S→C (entrada al juego) | Escudo rúnico `YRC1\|<modo>\|<activo>` sin parser (Player.java:2418; backlog:267) | P0 | T4.1 |
-| H06 | `GDD` S→C (cada mapa) | Capacidades del mapa sin parser (GameClient.java:7354) | P0 | T4.1 |
-| H07 | `EW` S→C (cada mapa) | Artesanos públicos del mapa `EW+<id>\|` / `EW-<id>` sin parser (`refreshCraftSecure`, GameClient.java:5922-5934) | P0 | T4.1 |
+| H02 | `ZS` S→C (entrada al juego) | Alineación sin parser (`GAME_SEND_ALIGNEMENT`, Player.java:2445) | P0 | T4.1 |
+| H03 | `al` S→C (entrada al juego) | Estado de alineación de las subáreas sin parser (Player.java:2449); se guarda o se ignora con kind propio | P0 | T4.1 |
+| H05 | `YRC` S→C (entrada al juego) | Escudo rúnico `YRC1\|<modo>\|<activo>` sin parser (Player.java:2419; backlog:267) | P0 | T4.1 |
+| H06 | `GDD` S→C (cada mapa) | Capacidades del mapa sin parser (GameClient.java:7354 en la 1.8.102; la 1.14.8 ya no lo envía) | P0 | T4.1 |
+| H07 | `EW` S→C (cada mapa) | Artesanos públicos del mapa `EW+<id>\|` / `EW-<id>` sin parser (`refreshCraftSecure`, GameClient.java:5939-5951) | P0 | T4.1 |
 | H08 | `Gc` S→C | Espadas de pelea en el mapa (`Gc+` / `Gc-`, Fight.java:203) sin parser | P0 | T4.2 |
 | H09 | `Gt` S→C | Miembros de los equipos de esas espadas (`Gt<equipo>\|+<id>;<nombre>;<nivel>`) sin parser | P0 | T4.2 |
 | H10 | `Oa` S→C | Accesorios de un actor tras equipar (`Oa<id>\|<accesorios>`) sin parser: el aspecto de los demás no cambia | P0 | T4.2 |
@@ -121,16 +121,16 @@ con su gravedad, paso de T4).
 | H55 | `Gf` S→C | Casilla marcada en la pelea (`Gf<id>\|<celda>`, `SocketManager.java:1904-1921`) sin parser; lo halló la prueba de resistencia de T6 (3 `unknown`) | P0 | T4.3 |
 | H56 | servers, characters | El Flash enseña el apodo de la cuenta (`Ad<apodo>`, `01-login/.../login/packet/AccountQueue.java:131`; `Basics.dofusPseudo` en `ChooseServer.as:76` y en la pestaña de `ChooseCharacter`). Nosotros lo parseamos (`packages/protocol/src/packets/account.ts:80`) y lo guardamos (`packages/game-core/src/reducers/account.ts:163-166`, `AccountState.nickname`), pero `ServerSelectScreen.tsx:168` enseña el nombre de cuenta tecleado y `CharacterSelectScreen.tsx` ninguno | P2 | backlog |
 | H57 | chat, hud | Bocadillo con el texto sobre el personaje que habla en el canal del mapa (`dofus/aks/Chat.as:354-384`, `api.gfx.addSpriteBubble`, también el de «pensar»). `cMK` trae el id del emisor (`packages/protocol/src/packets/chat.ts:11,81`), y el mundo ya sabe dibujar bocadillos (`packages/world/src/WorldView.ts:299`, `fight/Bubbles.ts`), pero solo se generan para fallos críticos (`packages/game-core/src/selectors/fightFx.ts:149`). La maqueta v13 tiene la opción «Bocadillos sobre los personajes» activada | P2 | backlog |
-| H58 | craft | El Flash de Demonis abre por defecto la fabricación por recetas con ingredientes de bolsa y banco, cantidad y firma (`YCF\|S` pide el estado, `YCF\|C\|<sesión>\|<seq>\|<plantilla>\|<n>\|<firma>` fabrica, `YCF\|X\|<sesión>` cierra; S→C `YCF\|<json>`). Falta en `protocol.md` y en el cliente. Java: `Demonis/02-game/src/feature/craft/BankCraftRuntime.java:50-93`, `game/GameClient.java:388`. Solo activo con `craft-bank/enabled`; el craft clásico sigue funcionando | P2 | backlog |
+| H58 | craft | El Flash de Demonis abre por defecto la fabricación por recetas con ingredientes de bolsa y banco, cantidad y firma (`YCF\|S` pide el estado, `YCF\|C\|<sesión>\|<seq>\|<plantilla>\|<n>\|<firma>` fabrica, `YCF\|X\|<sesión>` cierra; S→C `YCF\|<json>`). Falta en `protocol.md` y en el cliente. Java: `Demonis/02-game/src/feature/craft/BankCraftRuntime.java:50-93`, `game/GameClient.java:393`. Solo activo con `craft-bank/enabled`; el craft clásico sigue funcionando | P2 | backlog |
 | H59 | shop | El Flash enseña la ficha del artículo de la tienda (peso, categoría, descripción, Efectos, Condiciones). El servidor manda los efectos en `EL` (`NpcTemplate.java:273-279`; parser `packages/protocol/src/packets/exchange.ts:329-345`), pero `packages/ui/src/panels/shop/NpcShop.tsx` no los enseña | P2 | backlog |
-| H60 | trade | Trueque con PNJ (`ER2\|<id>`): acción 2 del lang `npc` deshabilitada. `npcTrade` está en `packages/game-core/src/selectors/npcActions.ts:21-28, 48` sin intención en `AVAILABLE_INTENTS` (`intents/index.ts:589`). Servidor: `GameClient.java:5798` (`PlayerExchange.NpcExchange`) | P1 | backlog |
-| H61 | guild | Mejoras del gremio («Personnalisation»): puntos, características del recaudador (`gB` con `w`, `p`, `x`, `c`) y hechizos (`gb`), lista por `gIB`. Parser y reducer existen (`packages/protocol/src/packets/guild.ts:141`, `packages/game-core/src/reducers/guild.ts:204`), pero no hay intención ni pestaña. AS2: `GuildBoostsViewer.as:104-150`; Java `GameClient.java:7607` | P2 | backlog |
-| H62 | party | «Que el grupo me siga» y «Que el grupo le siga» (`PG+<id>`/`PG-<id>`, `PartyItem.as:191-220`, `GameClient.java:9601-9643`): la intención `allFollow` existe (`packages/game-core/src/intents/party.ts:153`) y nadie la usa | P2 | backlog |
+| H60 | trade | Trueque con PNJ (`ER2\|<id>`): acción 2 del lang `npc` deshabilitada. `npcTrade` está en `packages/game-core/src/selectors/npcActions.ts:21-28, 48` sin intención en `AVAILABLE_INTENTS` (`intents/index.ts:589`). Servidor: `GameClient.java:5815` (`PlayerExchange.NpcExchange`) | P1 | backlog |
+| H61 | guild | Mejoras del gremio («Personnalisation»): puntos, características del recaudador (`gB` con `w`, `p`, `x`, `c`) y hechizos (`gb`), lista por `gIB`. Parser y reducer existen (`packages/protocol/src/packets/guild.ts:141`, `packages/game-core/src/reducers/guild.ts:204`), pero no hay intención ni pestaña. AS2: `GuildBoostsViewer.as:104-150`; Java `GameClient.java:7627` | P2 | backlog |
+| H62 | party | «Que el grupo me siga» y «Que el grupo le siga» (`PG+<id>`/`PG-<id>`, `PartyItem.as:191-220`, `GameClient.java:9623-9665`): la intención `allFollow` existe (`packages/game-core/src/intents/party.ts:153`) y nadie la usa | P2 | backlog |
 | H63 | world-map | Iconos del mapa del mundo del lang `hints` (zaaps, talleres, bancos, etc.) con filtros por categoría y plano de mazmorra (`MapExplorer.as:576`). Sin paquete: sale del lang y es útil para orientarse. `packages/ui/src/panels/worldMap/WorldMapWindow.tsx` y `draw.ts` no lo dibujan | P2 | backlog |
-| H64 | mount | El Flash abre el inventario de la montura con `ER15` (`Mount.as:118-119`; el Java responde `ECK15`, `EL` de la montura y `Ew` de pods, `GameClient.java:5651-5661`). El cliente no tiene intención que mande `ER15` (`intents/exchange.ts`) y guarda `EL` de tipo 15 sin interpretar (`reducers/exchange.ts:121`). H40 solo cubría los pods (`Ew`) | P1 | backlog |
-| H65 | mount | Castrar solo aparece con la montura fecundable (`MountPanel.tsx:325`); el Flash lo ofrece siempre (`Mount.as:125`) y el Java castra cualquier montura (`GameClient.java:9924-9931`) | P2 | backlog |
+| H64 | mount | El Flash abre el inventario de la montura con `ER15` (`Mount.as:118-119`; el Java responde `ECK15`, `EL` de la montura y `Ew` de pods, `GameClient.java:5668-5678`). El cliente no tiene intención que mande `ER15` (`intents/exchange.ts`) y guarda `EL` de tipo 15 sin interpretar (`reducers/exchange.ts:121`). H40 solo cubría los pods (`Ew`) | P1 | backlog |
+| H65 | mount | Castrar solo aparece con la montura fecundable (`MountPanel.tsx:325`); el Flash lo ofrece siempre (`Mount.as:125`) y el Java castra cualquier montura (`GameClient.java:9946-9953`) | P2 | backlog |
 | H66 | mount | «Salvaje», reproducciones (x/20) y horas desde la fecundación llegan en `Rd`/`Re` (`packets/mount.ts:38-52`) y están en `selectMountView` (`selectors/mount.ts:71,197-199`), pero la ventana no los pinta | P2 | backlog |
-| H67 | mount-certificate | El Flash enseña la montura de un certificado con `Rd<id>\|<tiempo>` (`GameClient.java:9751-9753,9839-9846`). `describeMountIntent` rechaza ids que no sean la equipada, el establo o el cercado (`intents/mount.ts:139-145`) y no hay vista desde el inventario; en el cercado el certificado sale sin nivel ni sexo (backlog del sprint 24) | P2 | backlog |
+| H67 | mount-certificate | El Flash enseña la montura de un certificado con `Rd<id>\|<tiempo>` (`GameClient.java:9773-9775,9861-9868`). `describeMountIntent` rechaza ids que no sean la equipada, el establo o el cercado (`intents/mount.ts:139-145`) y no hay vista desde el inventario; en el cercado el certificado sale sin nivel ni sexo (backlog del sprint 24) | P2 | backlog |
 | H68 | park-mount | Las capacidades de la montura elegida en el cercado no se ven: el Flash las tiene en su pestaña y la maqueta v15 `24-establo-cercado` en el detalle; `ParkWindow.tsx:314-333` solo pone nombre, raza, sexo, nivel y fecundable (la montura entera ya está en el estado) | P2 | backlog |
 | H69 | gladiatrool | El Flash dice si Karnage está desbloqueado y si el recorrido Valeroso está cerrado; `karnage` y `bouftea` llegan en `YGS` (`GladiaProtocol.java:29,37`; `packets/demonis/gladiatrool.ts:346,362`) y no se enseñan | P2 | backlog |
 | H70 | fight-turn, fight-result | Los retos solo se ven en la colocación (`ActiveFightHud.tsx:115`, `PlacementBar.tsx:112-152`): en el turno no hay icono ni bonus, y ni el resultado ni el chat dicen si se cumplieron (`GdOK`/`GdKO` se guardan en `fight/reducer.ts:357-375`). El Flash los tiene arriba a la izquierda y en «Bonus de challenges» | P2 | backlog |
@@ -147,7 +147,7 @@ con su gravedad, paso de T4).
 | H22 | TaxCollectorStorage | Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar) | P1 | backlog |
 | H23 | SecureCraft | Taller del artesano público con un cliente | P1 | backlog |
 | H11 | CreateGuild, PopupHexa | Crear gremio y su emblema: el estado ya reduce `guild.createOpen`, pero no hay ventana | P1 | backlog |
-| H12 | Gifts, `Ag`, `AG` | Regalos de cuenta en la elección de personaje (`GameClient.java:2036`) | P1 | backlog |
+| H12 | Gifts, `Ag`, `AG` | Regalos de cuenta en la elección de personaje (`GameClient.java:2049`) | P1 | backlog |
 | H24 | Gestos, `eU`, sentarse | Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16 | P1 | backlog |
 | H25 | `GDO` en el mundo | Dibujar los objetos del suelo y los del cercado (tras H13) | P1 | backlog |
 | H26 | `Oa` en el mundo | Repintar el actor con los accesorios nuevos (tras H10) | P1 | backlog |
@@ -374,7 +374,7 @@ Resumen: 3 diferencias (2 diseño, 1 hueco).
 Resumen: 3 diferencias (2 diseño, 1 hueco). Estado distinto (T2): valores no comparables.
 | Diferencia | Clase | Gravedad | Hueco |
 |---|---|---|---|
-| Trueque con PNJ (Ronsha, `ER2`): el Flash abre el intercambio desde «Échanger» del PNJ. Nosotros dejamos la acción 2 del lang `npc` deshabilitada («Disponible en breve»): `npcTrade` se describe en `selectNpcActions` (`packages/game-core/src/selectors/npcActions.ts:48`) pero no hay intención en `AVAILABLE_INTENTS`, y `npcMenu` la deshabilita (`selectors/actorMenu.ts:120-122`). El servidor lo soporta (`PlayerExchange.NpcExchange`, `GameClient.java:5798`) | hueco | P1 | H60 |
+| Trueque con PNJ (Ronsha, `ER2`): el Flash abre el intercambio desde «Échanger» del PNJ. Nosotros dejamos la acción 2 del lang `npc` deshabilitada («Disponible en breve»): `npcTrade` se describe en `selectNpcActions` (`packages/game-core/src/selectors/npcActions.ts:48`) pero no hay intención en `AVAILABLE_INTENTS`, y `npcMenu` la deshabilita (`selectors/actorMenu.ts:120-122`). El servidor lo soporta (`PlayerExchange.NpcExchange`, `GameClient.java:5815`) | hueco | P1 | H60 |
 | Ventana única de tres columnas (Tú, el otro, Tu bolsa) con «Cancelar» y «Validar» en vez de inventario aparte con filtros de categoría, desplegable de tipo y barra de pods | diseño (maqueta v14, `22-intercambio`) | - | - |
 | Línea de ayuda «Cuando los dos validéis, el intercambio se hace» | diseño (maqueta v14) | - | - |
 
@@ -434,7 +434,7 @@ Resumen: 4 diferencias (1 diseño, 2 hueco, 1 extra).
 Resumen: 3 diferencias (1 diseño, 1 hueco, 1 extra).
 | Diferencia | Clase | Gravedad | Hueco |
 |---|---|---|---|
-| Fabricación de Demonis «Sac + Banque»: el Flash abre por defecto una ventana por recetas que usa ingredientes de la bolsa y del banco, con cantidad, «Signer (niv. 100)» y columnas Requis, Sac, Banque y Total; «Craft classique» vuelve a la de siempre. Paquete `YCF` (`YCF\|S`, `YCF\|C\|…`, `YCF\|X\|…`; `Demonis/02-game/src/feature/craft/BankCraftRuntime.java`, `GameClient.java:388`; Kotlin `server/game/src/feature/craft/BankCraftRuntime.kt`). No está en `docs/parity/protocol.md` ni en el cliente (`grep YCF` sin resultados). El servidor solo lo atiende con el fichero `craft-bank/enabled` | hueco | P2 | H58 |
+| Fabricación de Demonis «Sac + Banque»: el Flash abre por defecto una ventana por recetas que usa ingredientes de la bolsa y del banco, con cantidad, «Signer (niv. 100)» y columnas Requis, Sac, Banque y Total; «Craft classique» vuelve a la de siempre. Paquete `YCF` (`YCF\|S`, `YCF\|C\|…`, `YCF\|X\|…`; `Demonis/02-game/src/feature/craft/BankCraftRuntime.java`, `GameClient.java:393`; Kotlin `server/game/src/feature/craft/BankCraftRuntime.kt`). No está en `docs/parity/protocol.md` ni en el cliente (`grep YCF` sin resultados). El servidor solo lo atiende con el fichero `craft-bank/enabled` | hueco | P2 | H58 |
 | Nuestra ventana es la del craft clásico (casillas, «Repetir», «Máx.», «Vaciar», «Fabricar») con la bolsa filtrada a la derecha | diseño (maqueta v12, `24-taller-horno`) | - | - |
 | Pestaña «Recetas (N)» del oficio dentro del taller | extra | - | - |
 
@@ -472,7 +472,7 @@ Resumen: 8 diferencias (3 diseño, 5 hueco). La captura en vivo de T2 es la vent
 |---|---|---|---|
 | «Inventaire de la monture»: el Flash abre el inventario de la montura (`ER15`, `Mount.as:118-119`); nosotros no mandamos `ER15` ni interpretamos `ECK15`/`EL` de tipo 15 (`exchange.ts:121`). La maqueta v15 tampoco lo dibuja, pero es una acción con paquete | hueco | P1 | H64 |
 | Sin botón de montura en la barra del HUD (el Flash lo tiene junto al chat); solo tecla D | hueco | P2 | H32 |
-| Castrar: el Flash lo ofrece siempre en el menú de acciones; nosotros solo si la montura es fecundable (`MountPanel.tsx:325`), y el Java castra cualquiera (`GameClient.java:9924-9931`) | hueco | P2 | H65 |
+| Castrar: el Flash lo ofrece siempre en el menú de acciones; nosotros solo si la montura es fecundable (`MountPanel.tsx:325`), y el Java castra cualquiera (`GameClient.java:9946-9953`) | hueco | P2 | H65 |
 | «Sauvage», reproducciones (x/20) y horas desde la fecundación: llegan en `Rd`/`Re` y el selector los tiene (`selectors/mount.ts:71,197-199`), pero la ventana no los enseña | hueco | P2 | H66 |
 | Árbol genealógico (lupa del visor) | hueco | P2 | H40 |
 | Pestañas General, Estadísticas, Capacidades y Efectos: nosotros, todo en una vista | diseño | | |
@@ -485,7 +485,7 @@ Diseño: maqueta v15 `24-montura` en las tres filas.
 Resumen: 2 diferencias (1 hueco, 1 noAplica). Sin captura en vivo (`Dcuno` no tiene certificado); se compara con el código.
 | Diferencia | Clase | Gravedad | Hueco |
 |---|---|---|---|
-| El Flash abre el visor de la montura de un certificado desde el inventario (`Rd<id>\|<tiempo>`, «Demande Description en Item», `GameClient.java:9751-9753,9839-9846`). Nosotros no tenemos esa vista y `describeMountIntent` rechaza cualquier id que no sea la equipada, el establo o el cercado (`intents/mount.ts:139-145`); en el cercado el certificado sale sin nivel ni sexo (backlog del sprint 24) | hueco | P2 | H67 |
+| El Flash abre el visor de la montura de un certificado desde el inventario (`Rd<id>\|<tiempo>`, «Demande Description en Item», `GameClient.java:9773-9775,9861-9868`). Nosotros no tenemos esa vista y `describeMountIntent` rechaza cualquier id que no sea la equipada, el establo o el cercado (`intents/mount.ts:139-145`); en el cercado el certificado sale sin nivel ni sexo (backlog del sprint 24) | hueco | P2 | H67 |
 | Aviso «il faut que tu possèdes une monture équipée» en el chat | noAplica | | |
 
 noAplica: es un menú que el personaje del Flash no cumplía (trampa conocida del sprint).
@@ -576,7 +576,7 @@ Resumen: 4 diferencias (2 noAplica, 2 hueco). Sin captura nuestra ni ventana: `C
 | Activar o desactivar el modo JcJ (`GP+`, `GP-`, `GP*`, `Game.as:83-90`; diferido en `exclusions.json`) | hueco | P2 | H51 |
 | «Recherche de traque» y «Démarrer une recherche» (`GhA`, `Game.as:681-683`) | noAplica | | |
 
-noAplica: el game no enseña prismas (`GameClient.java:7349`) y D §3.20 no cuenta la conquista; la búsqueda de traque manda `Gh`, y `parseGamePacket` no tiene caso `h` (`GameClient.java:6374-6470`).
+noAplica: el game no enseña prismas (`GameClient.java:7366`) y D §3.20 no cuenta la conquista; la búsqueda de traque manda `Gh`, y `parseGamePacket` no tiene caso `h` (`GameClient.java:6391-6487`).
 
 ## Protocolo
 

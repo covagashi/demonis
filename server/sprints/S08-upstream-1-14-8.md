@@ -12,13 +12,9 @@ sigue a upstream. El análisis está en `../../docs/demonis-1.14.8.md`.
 ## Lectura
 
 - `../../docs/demonis-1.14.8.md`.
-- Java nuevo en `~/Descargas/demonis-1.14.8/extract/Demonis/` (no está en el repo).
+- `../../Demonis/` es la 1.14.8 desde el 3-nov-2026; la 1.8.102 está en
+  `~/Descargas/Demonis-1.8.102-backup/` para hacer el diff.
 - `../game/src/feature/navigation/` y `../game/src/common/PathFinding.kt`.
-
-## Pregunta para el usuario al empezar
-
-1. Reemplazar `Demonis/` del repo por la 1.14.8 como referencia, como se hizo con la
-   1.8.102. Sin permiso, el sprint cita las rutas de `~/Descargas`.
 
 ## Tareas
 
@@ -30,7 +26,8 @@ sigue a upstream. El análisis está en `../../docs/demonis-1.14.8.md`.
 - **T3. Vecinos y bordes.** `RetroMapNeighborhood`, `ContinuousMapPrefetch` con
   `continuous-retro.tsv`, y `BorderCrossing` sin la parte de héroes. Los paquetes `YMP|NEAR`,
   `YMN` y `YEB` se documentan en `../../client/docs/` y se dejan listos para el sprint 39.
-- **T4. Datos de Frigost.** Migración en `../docker/` con las filas corregidas de `maps`,
+- **T4. Datos de Frigost.** Los dumps ya son los de la 1.14.8, así que una base nueva los
+  trae. Falta una migración en `../docker/` para bases ya creadas, con las filas corregidas de `maps`,
   `npcs`, `npc_template`, `npc_questions`, `npc_reponses_actions`, `scripted_cells`,
   `mobgroups_fix`, `quest_*`, `item_template`, `drops`, `spells*` y `endfight_action`,
   sacadas del dump 1.14.8. Nada de `demonis_tower_*`, HDV ni estrellas.
@@ -38,6 +35,7 @@ sigue a upstream. El análisis está en `../../docs/demonis-1.14.8.md`.
 ## Comprobaciones
 
 - `./gradlew build detekt` en verde.
+- Al portar, poner al día las citas `Upstream 1.8.102 (X.java:N)` de los ficheros tocados.
 - Docker arriba: login, entrada al game y una ruta larga de Frigost con el bot.
 - El cliente no se rompe con los paquetes nuevos (`pnpm check` y el bot).
 - Docker apagado al terminar.

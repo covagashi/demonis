@@ -83,15 +83,15 @@ empiece por `<?xml` (es el primer mensaje de ambas conexiones).
 
 - Interruptor: `options.encryptPacket = false` en el ejemplo (VERIFICADO `02-game/config.properties.example:84`,
   leido en `kernel/Config.java:222`). El README lo declara desactivado para 1.43.7 (VERIFICADO `02-game/README.md:31`).
-- Con cifrado desactivado, la respuesta al ticket es literalmente `ATK0` (VERIFICADO `game/GameClient.java:2159-2160`) y
-  `GameClient.send` escribe el texto plano (VERIFICADO `game/GameClient.java:10275-10289`).
+- Con cifrado desactivado, la respuesta al ticket es literalmente `ATK0` (VERIFICADO `game/GameClient.java:2172-2173`) y
+  `GameClient.send` escribe el texto plano (VERIFICADO `game/GameClient.java:10297-10311`).
 - Con cifrado activado (no recomendado): el servidor envia `ATK1` + `8fd8ad4a38cdd0432248a76f8f148ceb` (clave fija,
-  hex) y prepara la clave (VERIFICADO `game/GameClient.java:2155-2158`). Desde ese momento:
+  hex) y prepara la clave (VERIFICADO `game/GameClient.java:2168-2171`). Desde ese momento:
   - S->C: `cryptMessage` = `HEX[1]` + `HEX[checksum]` + XOR hex del mensaje escapado (VERIFICADO `common/CryptManager.java:159-175`).
   - C->S: el servidor descifra todo salvo paquetes que empiecen por `AT`, `Ak`, `CNXN`, `Wp` y salvo el formato `ù`
     (VERIFICADO `game/GameHandler.java:50-62`).
   - El cliente Flash, al recibir `ATK<k><clave>` con k>0, guarda la clave y envia `Ak<k>` (VERIFICADO AS2
-    `dofus/aks/Account.as:846-866` y `:169-172`). El handler `Ak` del servidor esta vacio (VERIFICADO `game/GameClient.java:1798-1800`).
+    `dofus/aks/Account.as:846-866` y `:169-172`). El handler `Ak` del servidor esta vacio (VERIFICADO `game/GameClient.java:1811-1813`).
 - **Decision para el cliente nuevo**: implementar solo `ATK0` (sin cifrado). Si llega `ATK` con primer caracter hex
   distinto de `0`, mostrar error "servidor con cifrado no soportado". Opcionalmente implementar el algoritmo (seccion 7.3
   reutiliza el mismo XOR) pero no es necesario con la configuracion Demonis.
@@ -129,7 +129,7 @@ if (packet.contains("ù")) {
   0-F) solo se usa en el cifrado de paquetes y en las claves de mapa (VERIFICADO AS2 `dofus/aks/Aks.as:313-323`,
   Java `common/CryptManager.java:120-131`, `:218-223`).
 - La telemetria `HT...` que el cliente Flash envia al recibir `HT` no la pide el servidor Demonis (no hay `HT` en
-  `GameClient`) y el `case 'H'` solo atiende `HS` (VERIFICADO `game/GameClient.java:308-314`). El cliente nuevo no la
+  `GameClient`) y el `case 'H'` solo atiende `HS` (VERIFICADO `game/GameClient.java:311-317`). El cliente nuevo no la
   necesita.
 
 ### 1.7 Keepalive / ping
@@ -269,8 +269,8 @@ Fuentes: envios VERIFICADOS en `AccountQueue.java`, `AccountName.java`, `Passwor
   puedeEntrar fijo `1` (VERIFICADO `login/object/Server.java:40-45`). El cliente interpreta `id;state;completion;isAllowed`
   (`isAllowed` = campo 4 == "1") (VERIFICADO AS2 `Account.as:534-566`).
 - Estados (INFERIDO de Dofus 1.29 y del uso `server.getState() != 1 -> AXEd`): `0` offline, `1` online, `2` iniciando.
-  El game informa su estado por Exchange `SS<n>` (VERIFICADO `game/GameServer.java:113-116`, login
-  `exchange/packet/PacketHandler.java:53-56`). Cada cambio de estado reenvia `AH...` a todos los clientes del login
+  El game informa su estado por Exchange `SS<n>` (VERIFICADO `game/GameServer.java:126-129`, login
+  `exchange/packet/PacketHandler.java:66-69`). Cada cambio de estado reenvia `AH...` a todos los clientes del login
   (VERIFICADO `login/object/Server.java:71-74`, `login/LoginHandler.java:16-26`).
 - `AxK<msAbono>|<srvId>,<nPersonajes>|...` (solo servidores con >=1 personaje) (VERIFICADO `login/packet/ServerList.java:11-28`).
   El cliente: abonado si `msAbono > 0` (AS2 `Account.as:406-418`).
@@ -284,7 +284,7 @@ Fuentes: envios VERIFICADOS en `AccountQueue.java`, `AccountName.java`, `Passwor
   - personaje aun conectado en un game: `AlEd` + `WK<accId>#` al game + cierre.
 - Exito: el login envia al game por Exchange `WA<accountId>;<versionCliente>#` (VERIFICADO `ServerSelected.java:72`) y al
   cliente `AYK<ip>:<puerto>;<accountId>` (VERIFICADO `ServerSelected.java:74-79`). `ip` = `127.0.0.1` si el socket de login
-  es local, si no la IP que el game anuncio con `SH<ip>;<puerto>` (`exchange/packet/PacketHandler.java:24-30`).
+  es local, si no la IP que el game anuncio con `SH<ip>;<puerto>` (`exchange/packet/PacketHandler.java:28-34`).
 - El game guarda la cuenta en espera (`GameServer.addWaitingAccount`) al recibir `WA` (VERIFICADO
   `exchange/ExchangePacketHandler.java:59-77`, game). **Ticket = id numerico de cuenta** (no es secreto).
 - El cliente Flash tambien entiende `AXK<ip8><puerto3><ticket>` (IP codificada en 8 caracteres y puerto en base64 de 3) (AS2
@@ -292,8 +292,8 @@ Fuentes: envios VERIFICADOS en `AccountQueue.java`, `AccountName.java`, `Passwor
 
 ### 2.6 Cambio de personaje (`HS`, ticket de switch, `#S`)
 
-Flujo Demonis especifico 1.43.7 (VERIFICADO `game/GameClient.java:308-314,557-586`, `login/packet/PacketHandler.java:24-34,128-154`,
-`login/exchange/packet/PacketHandler.java:60-76`, AS2 `dofus/aks/Aks.as` `onCharacterSwitchTicket`/`onHelloConnectionServer`):
+Flujo Demonis especifico 1.43.7 (VERIFICADO `game/GameClient.java:311-317,570-599`, `login/packet/PacketHandler.java:24-34,128-154`,
+`login/exchange/packet/PacketHandler.java:73-89`, AS2 `dofus/aks/Aks.as` `onCharacterSwitchTicket`/`onHelloConnectionServer`):
 
 1. En juego, C->S game: `HS`.
 2. Game genera `SW<accId>_<ms>_<uuid32hex>`, lo envia al login por Exchange (`WS<accId>;<ticket>#`), desconecta el personaje
@@ -315,7 +315,7 @@ login + contrasena.
 Mensajes separados por `#` sobre TCP 6667 (VERIFICADO `game/exchange/ExchangePacketHandler.java:18-19`):
 `SK<id>;<clave>;<plazas>` (game se presenta), `SKK`/`SKR` (aceptado/rechazado), `SH<ip>;<puerto>` / `SHK`, `SS<estado>`,
 `F?` / `F<plazas>`, `WA<accId>;<version>` (cuenta en espera), `WK<accId>` (expulsar), `WS<accId>;<ticket>` (ticket de switch),
-`DI<n><...>` (ids globales), `DM...` (chat inter-servidor). Fuente login: `exchange/packet/PacketHandler.java:14-122`.
+`DI<n><...>` (ids globales), `DM...` (chat inter-servidor). Fuente login: `exchange/packet/PacketHandler.java:14-135`.
 
 ---
 
@@ -330,33 +330,33 @@ Orden real de envios del cliente AS2 (VERIFICADO en `dofus/aks/Aks.as` `onHelloG
 | # | Dir | Paquete | Respuesta / efecto | Fuente servidor |
 |---|---|---|---|---|
 | 1 | S->C | politica XML, despues `HG` | el cliente responde con el ticket | `game/GameClient.java:129-132` |
-| 2 | C->S | `AT<ticket>` (ticket = id cuenta del `AYK`) | `ATK0` si la cuenta estaba en espera; si no `ATE` + cierre | `game/GameClient.java:2132-2168` |
-| 3 | C->S | `Ak0` | ignorado (el cliente lo manda al recibir `ATK0`) | `GameClient.java:1798-1800` |
-| 4 | C->S | `AV` | `AV0` (version regional 0) | `GameClient.java:1859-1861,2170-2172`; `common/SocketManager.java:145-148` |
-| 5 | C->S | `Ag<idioma>` (ej. `Agfr`) | fija idioma de la sesion (`FR`/`EN`/`ES`, otro -> EN); si hay regalos: `Ag1\|<idObjeto>\|Cadeau Dofus\|...\|DOFUS\|<lista>` | `GameClient.java:1789-1791,1999-2022`; `SocketManager.java:2567-2575` |
-| 6 | C->S | `AL` (o `ALf`) | `ALK...` lista de personajes (3.2). Si un personaje sigue en combate, en lugar de `ALK` hace auto-rejoin directo (`OnJoinGame`) | `GameClient.java:1801-1803,2090-2102` |
-| 7 | C->S | `Af` | `Af1\|1\|1\|1\|<serverId>` | `GameClient.java:1786-1788,1994-1997`; `SocketManager.java:120-122` |
-| 8 | C->S | (opcional) `AP` | `APK<nombreAleatorio>` | `GameClient.java:1862-1868` |
-| 9 | C->S | (opcional) `AA<nombre>\|<clase>\|<sexo>\|<c1>\|<c2>\|<c3>` | `AAK` + `ALK...` o error (3.3) | `GameClient.java:1757-1758,1872-1931` |
-| 10 | C->S | (opcional) `AD<id>\|<respuestaSecreta>` | `ALK...` o `ADE` | `GameClient.java:1763-1765,1978-1992` |
-| 11 | C->S | `AS<idPersonaje>` | `OnJoinGame`: rafaga de paquetes (3.5), con `Rx` y `ASK\|...` al principio | `GameClient.java:1853-1855,2115-2130`; `client/Player.java:2373-2580` |
-| 12 | C->S | `GC1` (tras recibir `ASK`) | `sendGameCreate`: `GCK\|1\|<nombre>`, `Ow`, `As...`, prestigio, `OrA...`*, `GDM\|<map>\|<fecha>\|<clave>`, `fC<n>` | `GameClient.java:6319-6322`; `client/Player.java:2593-2616` |
+| 2 | C->S | `AT<ticket>` (ticket = id cuenta del `AYK`) | `ATK0` si la cuenta estaba en espera; si no `ATE` + cierre | `game/GameClient.java:2145-2181` |
+| 3 | C->S | `Ak0` | ignorado (el cliente lo manda al recibir `ATK0`) | `GameClient.java:1811-1813` |
+| 4 | C->S | `AV` | `AV0` (version regional 0) | `GameClient.java:1872-1874,2183-2185`; `common/SocketManager.java:145-148` |
+| 5 | C->S | `Ag<idioma>` (ej. `Agfr`) | fija idioma de la sesion (`FR`/`EN`/`ES`, otro -> EN); si hay regalos: `Ag1\|<idObjeto>\|Cadeau Dofus\|...\|DOFUS\|<lista>` | `GameClient.java:1802-1804,2012-2035`; `SocketManager.java:2567-2575` |
+| 6 | C->S | `AL` (o `ALf`) | `ALK...` lista de personajes (3.2). Si un personaje sigue en combate, en lugar de `ALK` hace auto-rejoin directo (`OnJoinGame`) | `GameClient.java:1814-1816,2103-2115` |
+| 7 | C->S | `Af` | `Af1\|1\|1\|1\|<serverId>` | `GameClient.java:1799-1801,2007-2010`; `SocketManager.java:120-122` |
+| 8 | C->S | (opcional) `AP` | `APK<nombreAleatorio>` | `GameClient.java:1875-1881` |
+| 9 | C->S | (opcional) `AA<nombre>\|<clase>\|<sexo>\|<c1>\|<c2>\|<c3>` | `AAK` + `ALK...` o error (3.3) | `GameClient.java:1770-1771,1885-1944` |
+| 10 | C->S | (opcional) `AD<id>\|<respuestaSecreta>` | `ALK...` o `ADE` | `GameClient.java:1776-1778,1991-2005` |
+| 11 | C->S | `AS<idPersonaje>` | `OnJoinGame`: rafaga de paquetes (3.5), con `Rx` y `ASK\|...` al principio | `GameClient.java:1866-1868,2128-2143`; `client/Player.java:2373-2581` |
+| 12 | C->S | `GC1` (tras recibir `ASK`) | `sendGameCreate`: `GCK\|1\|<nombre>`, `Ow`, `As...`, prestigio, `OrA...`*, `GDM\|<map>\|<fecha>\|<clave>`, `fC<n>` | `GameClient.java:6336-6339`; `client/Player.java:2594-2617` |
 | 13 | - | el cliente carga `data/maps/<map>_<fecha>X.swf` y descifra (seccion 7) | | |
-| 14 | C->S | `GI` (al terminar de dibujar el mapa) | `sendExtraInformations` (3.6) | `GameClient.java:6342-6366,7238-7296` |
-| 15 | C->S | `YEQ` (Demonis) | `YEM\|<mapId>\|<dir>:<cell>,...` salidas de borde | `GameClient.java:463-466,528-549`; cliente `DofusBattlefield.as:97-100` |
+| 14 | C->S | `GI` (al terminar de dibujar el mapa) | `sendExtraInformations` (3.6) | `GameClient.java:6359-6383,7255-7313` |
+| 15 | C->S | `YEQ` (Demonis) | `YEM\|<mapId>\|<dir>:<cell>,...` salidas de borde | `GameClient.java:468-471,541-562`; cliente `DofusBattlefield.as:97-100` |
 
 Detalles VERIFICADOS:
 
 - **`GI` y la I cirilica**: el cliente Flash envia la primera vez `G` + `І` (U+0406), o `Gi` minuscula si detecta maquina
   virtual, y despues `GI` (AS2 `dofus/aks/Game.as` `getExtraInformations`). El servidor normaliza solo `І`->`I`
-  (`GameClient.java:6313`); `Gi` minuscula no tiene case y se ignora. **El cliente nuevo envia siempre `GI` (ASCII)**.
-- **Throttle de `GI`**: si llega otro `GI` para el mismo mapa antes de 800 ms, se ignora (`GameClient.java:125-127,6353-6362`).
+  (`GameClient.java:6330`); `Gi` minuscula no tiene case y se ignora. **El cliente nuevo envia siempre `GI` (ASCII)**.
+- **Throttle de `GI`**: si llega otro `GI` para el mismo mapa antes de 800 ms, se ignora (`GameClient.java:125-127,6370-6379`).
   Enviar un unico `GI` por cada `GDM`.
 - `GI` durante "fin de combate pendiente" (`needEndFight() != -1`) aplica la accion de fin de combate (normalmente un
-  teletransporte) y no envia entidades; llegara un `GDM` nuevo y hay que volver a mandar `GI` (`GameClient.java:6343-6351,7238-7250`).
-- `AS` en servidor heroico (`mode.heroic=true`) con personaje muerto responde `BN` (`GameClient.java:2122-2123`).
+  teletransporte) y no envia entidades; llegara un `GDM` nuevo y hay que volver a mandar `GI` (`GameClient.java:6360-6368,7255-7267`).
+- `AS` en servidor heroico (`mode.heroic=true`) con personaje muerto responde `BN` (`GameClient.java:2135-2136`).
 - `AS` con id que no es de la cuenta: `ASE` (`SocketManager.java:189-193`).
-- `GD` (C->S) existe y devuelve el mapa completo **ya descifrado** (ver 7.5) (`GameClient.java:6326-6328`, `SocketManager.java:338-349`).
+- `GD` (C->S) existe y devuelve el mapa completo **ya descifrado** (ver 7.5) (`GameClient.java:6343-6345`, `SocketManager.java:338-349`).
 
 ### 3.2 `ALK` lista de personajes
 
@@ -371,7 +371,7 @@ ALK<msAbono>|<numPersonajes>(|<id>;<nombre>;<nivel>;<gfx>;<c1hex>;<c2hex>;<c3hex
 | msAbono | `86400000` fijo si `options.subscription=false` (ejemplo); si no, ms restantes |
 | gfx | `gfxId` del personaje (8037 si lleva el objeto rol 10681) |
 | c1..c3 | hex sin `#`, o `-1` |
-| accesorios | `getGMStuffString()` = 5 ids de plantilla en hex separados por `,`: arma, sombrero, capa, mascota, escudo (vacio si no hay). Sombrero/capa obvijevan: `<hexObvi>~16~<look>` / `~17~` (`Player.java:2716-2797`). Mimibiote (txt 915) sustituye la apariencia |
+| accesorios | `getGMStuffString()` = 5 ids de plantilla en hex separados por `,`: arma, sombrero, capa, mascota, escudo (vacio si no hay). Sombrero/capa obvijevan: `<hexObvi>~16~<look>` / `~17~` (`Player.java:2717-2798`). Mimibiote (txt 915) sustituye la apariencia |
 | mercader | `1` si esta en modo mercante, `0` si no |
 | muerto | `0`; en modo heroico con personaje muerto: `1;0` |
 
@@ -381,8 +381,8 @@ El cliente lee `id;nombre;nivel;gfx;c1;c2;c3;accesorios;mercader;serverID;isDead
 ### 3.3 Creacion `AA` y borrado `AD`
 
 - C->S `AA<nombre>|<clase>|<sexo>|<c1>|<c2>|<c3>` con colores en **decimal** (AS2 `Account.as:114-117`). Servidor:
-  `infos[1]`=clase, `infos[2]`=sexo, `infos[3..5]`=colores (`GameClient.java:1925`).
-- Validacion de nombre (`GameClient.java:1874-1920`): 3-20 caracteres, solo `a-z` y un `-` como maximo (se compara en
+  `infos[1]`=clase, `infos[2]`=sexo, `infos[3..5]`=colores (`GameClient.java:1938`).
+- Validacion de nombre (`GameClient.java:1887-1933`): 3-20 caracteres, solo `a-z` y un `-` como maximo (se compara en
   minusculas), sin tres letras iguales seguidas, sin `modo`, `admin`, `putain`, `administrateur`, `puta`.
 - Respuestas: `AAK` exito (seguido de `ALK...`), `AAEa` nombre en uso o invalido, `AAEf` 5 personajes ya (limite 5),
   `AAEF` fallo de creacion (`SocketManager.java:164-187`). El cliente conoce tambien `AAEs` (abono) y `AAEn` (nombre
@@ -390,7 +390,7 @@ El cliente lee `id;nombre;nivel;gfx;c1;c2;c3;accesorios;mercader;serverID;isDead
 - Clases: 1-12 historicas; Demonis anade clases modernas (Roublard, Zobal, Steamer, Eliotrope, Huppermage, Ouginak,
   Forgelance) via `feature/modernclass` (ids exactos: ver informe de funciones; INFERIDO que llegan como ids > 12).
 - C->S `AD<id>|<respuesta>`; para nivel >= 20 la respuesta debe coincidir con la secreta de la cuenta (espacios como
-  `%20`). Exito: `ALK...`; error: `ADE` (`GameClient.java:1978-1992`). El cliente limpia `|`, `\r`, `\n`, `\0` de la
+  `%20`). Exito: `ALK...`; error: `ADE` (`GameClient.java:1991-2005`). El cliente limpia `|`, `\r`, `\n`, `\0` de la
   respuesta (AS2 `Account.as:118-130`).
 
 ### 3.4 `ASK` personaje seleccionado
@@ -402,7 +402,7 @@ ASK|<id>|<nombre>|<nivel>|<clase>|<sexo>|<gfx>|<c1hex>|<c2hex>|<c3hex>|<inventar
 ```
 
 - `clase` = `-1` si esta transformado (morph).
-- `inventario` = concatenacion de objetos con `GameObject.parseItem()` (VERIFICADO `client/Player.java:3293-3302`,
+- `inventario` = concatenacion de objetos con `GameObject.parseItem()` (VERIFICADO `client/Player.java:3294-3303`,
   `object/GameObject.java:867-874`), cada uno terminado en `;`:
 
 ```
@@ -418,7 +418,7 @@ ASK|<id>|<nombre>|<nivel>|<clase>|<sexo>|<gfx>|<c1hex>|<c2hex>|<c3hex>|<inventar
 
 ### 3.5 Rafaga de `OnJoinGame` (tras `AS`) y de `GC`
 
-Orden VERIFICADO en `client/Player.java:2373-2580` (OnJoinGame) y `:2593-2616` (sendGameCreate):
+Orden VERIFICADO en `client/Player.java:2373-2581` (OnJoinGame) y `:2593-2616` (sendGameCreate):
 
 | Orden | Paquete | Formato | Fuente |
 |---|---|---|---|
@@ -428,23 +428,23 @@ Orden VERIFICADO en `client/Player.java:2373-2580` (OnJoinGame) y `:2593-2616` (
 | 4 | `ASK\|...` | 3.4 | `SocketManager.java:257-279` |
 | 5 | `OS+<pano>\|<items;>\|<efectos>` | una por panoplia equipada | `SocketManager.java:2005-2066` |
 | 6 | `ILS2000` o `ILF0` | regeneracion de vida (2000 ms) / parada en combate | `Player.java:2402-2403` |
-| 7 | `JS\|<oficio>;<skill>~<min>~<max>~0~<chance>,...`, `JX\|<oficio>;<nivel>;<xp...>;...`, `JO<idx>\|<opciones>\|<slots>`, `OT<oficio>` | si tiene oficios | `Player.java:2405-2419`, `SocketManager.java:1864-1896`, `job/JobStat.java:136-150` |
+| 7 | `JS\|<oficio>;<skill>~<min>~<max>~0~<chance>,...`, `JX\|<oficio>;<nivel>;<xp...>;...`, `JO<idx>\|<opciones>\|<slots>`, `OT<oficio>` | si tiene oficios | `Player.java:2405-2420`, `SocketManager.java:1864-1896`, `job/JobStat.java:136-150` |
 | 8 | `ZS<alineacion>` | | `SocketManager.java:281-285` |
 | 9 | `cC+<canales>^[@]` | canales activos (letras), `@` si es GM | `SocketManager.java:287-291` |
 | 10 | `gS<nombre>\|<emblema con \|>\|<derechos>` | si tiene gremio | `SocketManager.java:2200-2203` |
-| 11 | `al\|<subarea>;<alin>\|...` | estado de subareas conquistables | `SocketManager.java:293-297`, `game/world/World.java:1168-1180` |
+| 11 | `al\|<subarea>;<alin>\|...` | estado de subareas conquistables | `SocketManager.java:293-297`, `game/world/World.java:1172-1184` |
 | 12 | `eL<emotes>` | lista compilada | `SocketManager.java:2275-2277` |
 | 13 | `AR6bk` | restricciones fijas | `SocketManager.java:299-303` |
 | 14 | `Ow<pods>\|<podsMax>` | | `SocketManager.java:305-309` |
 | 15 | `FO+` / `FO-` | avisar conexion de amigos | `SocketManager.java:319-324` |
 | 16 | `SL<hechizo>~<nivel>~<posHex>;...` | lista de hechizos; posicion en barra en hex 1-1f o `_` | `Player.java:2236-2263` |
-| 17 | `Im189`, `Im0152;<fecha>~<ip>`, `Im0153;<ip>` | bienvenida, ultima conexion, IP actual | `Player.java:2436-2441` |
-| 18 | `cs<font color='#..'>MOTD</font>` | si `options.start.message` | `Player.java:2464-2465` |
-| 19 | prismas, `Im025` mascotas, reboot, eventos | variables | `Player.java:2461-2500` |
+| 17 | `Im189`, `Im0152;<fecha>~<ip>`, `Im0153;<ip>` | bienvenida, ultima conexion, IP actual | `Player.java:2437-2442` |
+| 18 | `cs<font color='#..'>MOTD</font>` | si `options.start.message` | `Player.java:2465-2466` |
+| 19 | prismas, `Im025` mascotas, reboot, eventos | variables | `Player.java:2462-2501` |
 | 20 | `xC<n>\|<icono>\|<nombre>` y `SetsPacket` | sets rapidos Demonis | `SocketManager.java:205-214` |
-| 21 | paquetes de Frigost, logros, prestigio | extensiones Demonis | `Player.java:2560-2579` |
+| 21 | paquetes de Frigost, logros, prestigio | extensiones Demonis | `Player.java:2561-2580` |
 
-Tras `GC1` (`sendGameCreate`, `Player.java:2593-2616`): `GCK|1|<nombre>`, `Ow...`, `As...` (3.7), prestigio, `OrA<pos>;<plantilla>;<efectos>`
+Tras `GC1` (`sendGameCreate`, `Player.java:2594-2617`): `GCK|1|<nombre>`, `Ow...`, `As...` (3.7), prestigio, `OrA<pos>;<plantilla>;<efectos>`
 (un paquete por atajo de inventario, o `OrA<pos>;<-n>;QS` para sets rapidos, `Player.java:223-245`), `GDM|<mapId>|<fecha>|<claveHex>`,
 `fC<numCombates>`. Si el personaje tenia una accion de fin de combate pendiente, en lugar de `GDM` el servidor ejecuta un `GI` interno.
 
@@ -452,37 +452,37 @@ El cliente AS2 espera `GCK|1|...` (tipo 1 = solo; otro tipo se rechaza) (VERIFIC
 
 ### 3.6 `sendExtraInformations` (respuesta a `GI`)
 
-Orden VERIFICADO `game/GameClient.java:7252-7296`:
+Orden VERIFICADO `game/GameClient.java:7269-7313`:
 
 1. Si esta en combate no terminado: `GM...` de luchadores, `GDK`, y reconexion al combate (`playerReconnect`); fin.
 2. Casas del mapa (`HouseManager.load`).
 3. `GM|+<jugador>` por cada jugador **concatenados con `\0`** en un solo write (equivale a varios paquetes)
-   (`area/map/GameMap.java:1441-1447`). Ademas bots Demonis (`WorldBotManager.sendBots`).
+   (`area/map/GameMap.java:1450-1456`). Ademas bots Demonis (`WorldBotManager.sendBots`).
 4. `GM|<grupo1>|<grupo2>...` grupos de monstruos + paquete de marcadores de archimonstruo `YAM|...`
-   (`SocketManager.java:357-363`, `GameMap.java:1472-1490`).
-5. `GM|<pnj1>|<pnj2>...` (`GameMap.java:1507-1525`).
+   (`SocketManager.java:357-363`, `GameMap.java:1481-1499`).
+5. `GM|<pnj1>|<pnj2>...` (`GameMap.java:1516-1534`).
 6. `GM|<recaudador>` (`Collector.parseGM`).
-7. `GDF|<cell>;<estado>;<interactivo 0/1>|...` objetos interactivos (`GameMap.java:1662-1667`).
+7. `GDF|<cell>;<estado>;<interactivo 0/1>|...` objetos interactivos (`GameMap.java:1671-1676`).
 8. `GDK` (fin de carga de mapa).
 9. `fC<n>` numero de combates en el mapa.
 10. `GM` prisma, `GM|~<mercader>|...` mercaderes desconectados (`SocketManager.java:2503-2520`).
 11. `Gc+...` banderas de combate (`Fight.FightStateAddFlag`).
 12. `Rp<map>|<owner>;<precio>;<tamano>;<maxObj>;<gremio>;<emblema>;0` cercado (`SocketManager.java:1983-2003`).
 13. `GDO+<cell>;<plantilla>;1;<durabilidad>|...` objetos de cercado, `GM` monturas del cercado.
-14. `GDO+<cell>;<plantilla>;0` objetos tirados en el suelo (`GameMap.java:941-943`).
+14. `GDO+<cell>;<plantilla>;0` objetos tirados en el suelo (`GameMap.java:950-952`).
 15. `GDF|...` puertas interactivas (`InteractiveDoor.show`).
-16. `GDD<capabilitiesCompiladas>` (bits: 1 sin agresion, 2 arena, 4 mazmorra, 8 sin desafio, ...) (`GameMap.java:1087-1100`).
+16. `GDD<capabilitiesCompiladas>` (bits: 1 sin agresion, 2 arena, 4 mazmorra, 8 sin desafio, ...) (`GameMap.java:1096-1109`).
 
 ### 3.7 `As` estadisticas del personaje
 
-Formato (VERIFICADO `client/Player.java:2877-2921`):
+Formato (VERIFICADO `client/Player.java:2878-2922`):
 
 ```
 As<xp>,<xpMinNivel>,<xpMaxNivel>|<kamas>|<capital>|<puntosHechizo>|<alin>~<alin>,<nivelAlin>,<grado>,<honor>,<deshonor>,<alas 0/1>|<pdv>,<pdvMax>|<energia>,10000|<iniciativa>|<prospeccion>|<42 bloques>
 ```
 
 Cada uno de los 42 bloques: `<base>,<equipo>,<dones>,<buff>,<total>|` (el paquete termina en `|`). Orden de ids de efecto
-(VERIFICADO `Player.java:2911-2912`) y significado en el cliente (VERIFICADO AS2 `Account.as:921-1150`, indice = posicion
+(VERIFICADO `Player.java:2912-2913`) y significado en el cliente (VERIFICADO AS2 `Account.as:921-1150`, indice = posicion
 tras `split("|")`):
 
 | Idx | Efecto | Stat | Idx | Efecto | Stat |
@@ -512,7 +512,7 @@ tras `split("|")`):
 Indices 0-8: 0 xp (tres valores), 1 kamas, 2 capital, 3 puntos de hechizo, 4 alineacion (`a~b,nivel,grado,honor,deshonor,alas`;
 si `a != b` es alineacion falsa), 5 `pdv,pdvMax`, 6 `energia,energiaMax`, 7 iniciativa, 8 prospeccion.
 
-`Ak<xpMin>,<xp>,<xpMax>|<kamas>|...` es una variante corta Demonis (xp/kamas/pdv) seguida de `Ab` (`Player.java:3514-3530`,
+`Ak<xpMin>,<xp>,<xpMax>|<kamas>|...` es una variante corta Demonis (xp/kamas/pdv) seguida de `Ab` (`Player.java:3515-3531`,
 `SocketManager.java:1580-1587`). **Ojo**: el `DataProcessor` AS2 enruta `A`+`k` a `Account.onKey` (cambio de clave de cifrado),
 asi que este paquete probablemente es codigo heredado sin uso (INFERIDO; comprobar en vivo si se emite). El cliente nuevo
 debe tratar `Ak` + digito hex + clave como `onKey` solo si el resto parece una clave hex; si no, ignorarlo.
@@ -521,7 +521,7 @@ debe tratar `Ak` + digito hex + clave como `onKey` solo si el resto parece una c
 
 ## 4. Catalogo de paquetes cliente -> servidor (game)
 
-Dispatcher: `game/GameClient.java:165-329` (`parsePacket`), por **primer caracter**; cada familia tiene su sub-switch
+Dispatcher: `game/GameClient.java:165-332` (`parsePacket`), por **primer caracter**; cada familia tiene su sub-switch
 por segundo (y a veces tercer) caracter. Antes del switch: `ping`/`qping`/`rpong`, bloqueo de Gladiatrool (solo acepta
 `YGA|view`, el resto recibe `BN`) y hook de eventos (`GameClient.java:178-209`).
 
@@ -531,12 +531,12 @@ principales (VERIFICADO en el metodo salvo marca INFERIDO).
 
 Reglas generales VERIFICADAS:
 
-- `GA` sin personaje/ocupado: si `player.getDoAction()` responde `GA;0` (accion rechazada) (`GameClient.java:6440-6443`).
+- `GA` sin personaje/ocupado: si `player.getDoAction()` responde `GA;0` (accion rechazada) (`GameClient.java:6457-6460`).
 - La mayoria de handlers asumen `this.player != null`; enviar paquetes de juego antes de `AS` provoca NPE (se traga
   en el handler de MINA y **cierra la sesion**: `GameHandler.exceptionCaught` -> `kick`, `game/GameHandler.java:81-87`).
   INFERIDO: respetar estrictamente el orden de 3.1.
-- Bugs de fallthrough del servidor (sin `break`): `AE` cae en `Af` (`GameClient.java:1766-1788`), `GA034` cae en `GA300`
-  (`GameClient.java:6464-6468`). No enviar esos paquetes salvo necesidad.
+- Bugs de fallthrough del servidor (sin `break`): `AE` cae en `Af` (`GameClient.java:1779-1801`), `GA034` cae en `GA300`
+  (`GameClient.java:6481-6485`). No enviar esos paquetes salvo necesidad.
 
 ### 4.1 Cuenta (`A`) - `parseAccountPacket` :1755
 
@@ -574,7 +574,7 @@ Reglas generales VERIFICADAS:
 | `BW` | `BW<nombre>` (o vacio = yo) | `whoIs` :2517 | `BWK<pseudo>\|1\|<nombre>\|<area>` o `PIEn<nombre>` |
 | `BYA` / `BYI` | ausente / invisible | `chooseState` :2553 | `Im037`/`Im038`, `Im050`/`Im051` |
 
-Canales de `BM` (tercer caracter) (VERIFICADO `GameClient.java:2258-2470`): `*` general (mapa o combate), `#` equipo de
+Canales de `BM` (tercer caracter) (VERIFICADO `GameClient.java:2272-2484`): `*` general (mapa o combate), `#` equipo de
 combate, `$` grupo, `%` gremio, `!` alineacion, `:` comercio, `?` reclutamiento, `^` Incarnam, `@` admin; cualquier otra
 cosa = **mensaje privado** a ese nombre. Los mensajes `*` pasan antes por `CommandPlayer.analyse` (comandos `.xxx`; si
 es comando, responde `BN`). Antiflood del canal `*`: 500 ms (`M10`).
@@ -594,7 +594,7 @@ es comando, responde `BN`). Antiflood del canal `*`: 500 ms (`M10`).
 | `DV` | `DV` | `leave` :3146 | `DV` |
 
 Modo heroes servidor: si el jugador tiene esclavos (`getSlaves()`) y **no** envio `YHQE1`, el servidor replica el mismo
-paquete `D*` a cada esclavo del mapa con 20 ms de retraso (`GameClient.java:2802-2832`).
+paquete `D*` a cada esclavo del mapa con 20 ms de retraso (`GameClient.java:2816-2846`).
 
 ### 4.5 Documentos (`d`), entorno (`e`), amigos (`F`), enemigos (`i`)
 
@@ -630,7 +630,7 @@ paquete `D*` a cada esclavo del mapa con 20 ms de retraso (`GameClient.java:2802
 | `EJ` | `EJF<oficio>` libro de artesanos | `bookOfArtisant` :5818 | `EJ...` |
 | `EW` | `EW+` / `EW-` oficio publico | `setPublicMode` :5856 | `EW...` |
 
-Tipos de `ER` tratados por Demonis (VERIFICADO `GameClient.java:5406-5800`): `0` comprar a PNJ, `1` intercambio con jugador,
+Tipos de `ER` tratados por Demonis (VERIFICADO `GameClient.java:5423-5817`): `0` comprar a PNJ, `1` intercambio con jugador,
 `2` intercambio con PNJ, `4` tienda de jugador, `6` objetos en venta propios, `8` recaudador, `9` mascotas, `10` HDV venta,
 `11` HDV compra, `12`/`13` craft seguro, `15` montura, `17` resurreccion de mascota, `19`/`20` (vender/romper, Demonis).
 El cliente nuevo debe basarse en el `ECK<tipo>` recibido, no en el enviado.
@@ -753,7 +753,7 @@ grupo concreto al llegar a su lado; ademas los grupos agresivos lanzan combate p
 | `XS`/`Xs` + `N\|C\|U\|B` | renombrar, crear/usar/borrar equipo rapido | `DemonisService` :1452 | |
 | `XV...` / `Xv...` | buscar por monstruo / por drop | :1675 / :1710 | |
 | `Xw` / `Xt` / `XT<titulo>` | cerrar prisma, lista de titulos, poner titulo | :1002-1009 | |
-| (mismo con `Z` en lugar de `X`) | | `GameClient.java:287-296` | `X` y `Z` comparten `parseMapPacket` |
+| (mismo con `Z` en lugar de `X`) | | `GameClient.java:290-299` | `X` y `Z` comparten `parseMapPacket` |
 | `xE<n>\|<icono>\|<nombre>`, `xS<n>`, `xL<n>`, `xD<n>` | equipos rapidos nativos 1.43.7 (guardar, sobrescribir, cargar, borrar), n 0-9, icono 1-30, nombre 3-20 | `parseNativeRapidStuff` :1362 | `xC<n>\|<icono>\|<nombre>`, `OrR<pos>` |
 | `I...`, `k...`, `z...`, `r...` | no-op (`Ir`, Kolizeum, encuestas/almanax, `rpong`) | :300-307,321 | |
 | `HS` | cambio de personaje | `handleCharacterSwitch` :567 | `HS<ticket>` + cierre |
@@ -790,7 +790,7 @@ y `charAt(2)=='E'` como marca de error (por ejemplo `AlE`, `ASE`, `PIE`, `EBE`).
 
 **Regla de framing importante**: algunos `write` contienen `\0` internos (`GM|+...\0GM|+...` en `GameMap.getGMsPackets`,
 `GM|-<id>\0GM|+...` en `GAME_SEND_ALTER_FIGHTER_MOUNT`, `GTL...\0`). Al partir por `\0` salen varios paquetes, alguno vacio:
-ignorar vacios (VERIFICADO `area/map/GameMap.java:1441-1447`, `common/SocketManager.java:408-428`, `fight/Fight.java:6977-6984`).
+ignorar vacios (VERIFICADO `area/map/GameMap.java:1450-1456`, `common/SocketManager.java:408-428`, `fight/Fight.java:7002-7009`).
 
 ### 5.1 Nucleo de mapa y actores
 
@@ -799,12 +799,12 @@ ignorar vacios (VERIFICADO `area/map/GameMap.java:1441-1447`, `common/SocketMana
 | `GDM` | `GDM\|<mapId>\|<fecha>\|<claveHex>` | cambio de mapa / `GC` | `SocketManager.java:332-336` |
 | `GDM` (completo) | `GDM\|<id>\|<fecha>\|\|<w>\|<h>\|<bg>\|<musica>\|<ambiente>\|<exterior>\|<capabilities>\|<mapDataDescifrado>\|1` | solo como respuesta a `GD` | `SocketManager.java:338-349` |
 | `GDK` | `GDK` | fin del bloque de entidades tras `GI` | `SocketManager.java:351-355` |
-| `GDF` | `GDF\|<celda>;<estado>;<interactivo>` (puede repetirse `\|<celda>;...`); puertas `GDF\|<celda>;<1-4>[;0]` | objetos interactivos (estado = frame de animacion), puertas | `SocketManager.java:1780-1793, 2829-2893`; `GameMap.java:1662-1667` |
+| `GDF` | `GDF\|<celda>;<estado>;<interactivo>` (puede repetirse `\|<celda>;...`); puertas `GDF\|<celda>;<1-4>[;0]` | objetos interactivos (estado = frame de animacion), puertas | `SocketManager.java:1780-1793, 2829-2893`; `GameMap.java:1671-1676` |
 | `GDC` | `GDC<celda>` o `GDC<celda>;<datos10><mascara>;<permanente>` (cambio de celda) | trampas/celdas dinamicas en combate, mapas especiales | `SocketManager.java:1393-1405, 2849-2872` (formato largo INFERIDO de AS2 `extendIn.onCellData`) |
 | `GDO` | `GDO<+\|-><celda>;<plantilla>;<0\|1>[;<durabilidad>]` | objeto en el suelo / objeto de cercado | `SocketManager.java:2125-2138, 661-666, 693-698` |
 | `GDZ` | `GDZ<+\|-><celda>;<tamano>;<color>` | zonas (glifos/trampas visibles) | `SocketManager.java:1355-1368` |
 | `GDE` | `GDE\|<datos>` | frame de objeto externo | `SocketManager.java:700-711` |
-| `GDD` | `GDD<capabilitiesCompiladas>` | tras `GI` (Demonis) | `GameClient.java:7291` |
+| `GDD` | `GDD<capabilitiesCompiladas>` | tras `GI` (Demonis) | `GameClient.java:7308` |
 | `GM` | `GM\|<entrada>\|<entrada>...` donde cada entrada empieza por `+` (anadir), `~` (modificar) o `-<id>` (quitar) | entidades del mapa / combate | ver 5.1.1 |
 | `GA` (rol) | `GA<idAccion>;<tipo>;<idActor>;<datos>` | acciones visibles | `SocketManager.java:683-691, 1053-1075, 1841-1850` |
 | `GA;0` | literal | accion rechazada (mover a celda invalida, ocupado...) | `SocketManager.java:1053-1060` con `s0="0"` |
@@ -814,7 +814,7 @@ ignorar vacios (VERIFICADO `area/map/GameMap.java:1441-1447`, `common/SocketMana
 | `Gt` | `Gt<idEquipo>\|<+\|-><id>;<nombre>;<nivel>` | miembros de un equipo (vista desde fuera) | `SocketManager.java:541-563` |
 | `eD` / `eUK` / `eUE` / `eL` | `eD<id>\|<dir>`, `eUK<id>\|<emote>`, `eUE`, `eL<lista>` | direccion / emote | `SocketManager.java:1419-1424, 777-782, 2275-2283` |
 | `IO` | `IO<id>\|<datos>` | objeto/icono sobre un actor | `SocketManager.java:1947-1952` |
-| `YEM` / `YAM` | `YEM\|<mapId>\|<dir>:<celda>,...` / `YAM\|...` | Demonis: salidas de borde / marcadores de archimonstruo | `GameClient.java:528-549`, `feature/archimonster/ArchimonsterMarkerManager` |
+| `YEM` / `YAM` | `YEM\|<mapId>\|<dir>:<celda>,...` / `YAM\|...` | Demonis: salidas de borde / marcadores de archimonstruo | `GameClient.java:541-562`, `feature/archimonster/ArchimonsterMarkerManager` |
 
 #### 5.1.1 Entradas `GM` (actores)
 
@@ -822,7 +822,7 @@ Campos tras `+`/`~`, separados por `;` (VERIFICADO servidor y AS2 `dofus/aks/ext
 campo 5 decide el tipo; su primer subcampo (antes de `,`) es el tipo/clase; despues de `,` va un titulo `id*params`.
 El campo 6 es `gfx^escala` (escala `100` o `XxY`); `*` al final = no voltear; `*` al principio = no mostrar nombre.
 
-**Jugador fuera de combate** (VERIFICADO `client/Player.java:2618-2697`):
+**Jugador fuera de combate** (VERIFICADO `client/Player.java:2619-2698`):
 
 | Idx | Campo | Valor |
 |---|---|---|
@@ -854,7 +854,7 @@ Ejemplo (INFERIDO del formato): `+254;3;0;-1;100,101;-3;1001^100,1002^100;3,5;-1
 **PNJ** (tipo `-4`) (VERIFICADO `entity/npc/Npc.java` `parse`):
 `+<celda>;<dir>;0;<idPnjEnMapa>;<idPlantilla>;-4;<gfx>^<escala o XxY>;<sexo>;<c1>;<c2>;<c3>;<accesorios>;<icono 4=quest disponible o -1>;<artwork>`.
 
-**Mercader desconectado** (tipo `-5`) (VERIFICADO `Player.java:2699-2714`): `~<celda>;<dir>;0;<id>;<nombre>;-5;<gfx^tam>;<c1>;<c2>;<c3>;<acc>;<gremio>;<emblema>;0;`.
+**Mercader desconectado** (tipo `-5`) (VERIFICADO `Player.java:2700-2715`): `~<celda>;<dir>;0;<id>;<nombre>;-5;<gfx^tam>;<c1>;<c2>;<c3>;<acc>;<gremio>;<emblema>;0;`.
 
 **Luchador jugador en combate** (VERIFICADO `fight/Fighter.java` `getGmPacket`, caso 1):
 `<+|~><celda>;1;0;<id>;<nombre>;<clase>;<gfx^tam>;<sexo>;<nivel>;<alin,0,grado,nivel+id[,des]>;<c1>;<c2>;<c3>;<acc>;<pdv>;<PA>;<PM>;<resNeu%>;<resTie%>;<resFue%>;<resAgu%>;<resAir%>;<esqPA>;<esqPM>;<equipo>;<montura>;`
@@ -868,13 +868,13 @@ Otros tipos que el AS2 conoce: `-1` criatura, `-7`/`-8` mutante, `-9` montura de
 
 ### 5.2 Movimiento
 
-- Rol: `GA<idAccion>;1;<idActor>;a<celdaOrigen2><camino>` (VERIFICADO `GameClient.java:6765-6770`). `<camino>` = bloques
-  `<dir 1 char><celda 2 chars>`. `idAccion` es un contador por cliente (`getNextGameActionId`, `GameClient.java:6593-6599`).
+- Rol: `GA<idAccion>;1;<idActor>;a<celdaOrigen2><camino>` (VERIFICADO `GameClient.java:6782-6787`). `<camino>` = bloques
+  `<dir 1 char><celda 2 chars>`. `idAccion` es un contador por cliente (`getNextGameActionId`, `GameClient.java:6610-6616`).
 - El cliente anima y envia `GKK<idAccion>`; el servidor responde `BN` y aplica la celda final
-  (`GameClient.java:7318-7340`). Si el usuario cancela a mitad: `GKE<idAccion>|<celda>` (`GameClient.java:7383-7404`).
+  (`GameClient.java:7335-7357`). Si el usuario cancela a mitad: `GKE<idAccion>|<celda>` (`GameClient.java:7403-7424`).
 - Combate: `GAS<id>`, `GA<idAccion>;1;<id>;a<celda><camino>`, y al `GKK`: `GA;129;<id>;<id>,-<pmGastados>` + `GAF2|<id>`
-  (VERIFICADO `fight/Fight.java:3725-3797, 5188-5200`). Placaje fallido: `GA<n>;104;<id>;`, perdida PM/PA `GA<n>;129;...`/`;102;...`
-  (`Fight.java:3689-3696`).
+  (VERIFICADO `fight/Fight.java:3734-3806, 5188-5200`). Placaje fallido: `GA<n>;104;<id>;`, perdida PM/PA `GA<n>;129;...`/`;102;...`
+  (`Fight.java:3698-3705`).
 - Celda codificada en 2 chars: `HASH[c/64] + HASH[c%64]` (VERIFICADO `common/CryptManager.java:24-28`). Ejemplos verificados:
   0 -> `aa`, 314 -> `e6`, 478 -> `hE`.
 
@@ -884,14 +884,14 @@ Otros tipos que el AS2 conoce: `-1` criatura, `-7`/`-8` mutante, `-9` montura de
 |---|---|---|
 | `GJK` | `GJK<estado>\|<botonCancelar 0/1>\|<duelo 0/1>\|<espectador 0/1>\|<msTiempo>\|<tipoCombate>` | estado 2 = colocacion; tiempo 45000 PvM. `SocketManager.java:485-496, 2534-2553`; `Fight.java:242,701,802` |
 | `GP` | `GP<celdasEquipo0>\|<celdasEquipo1>\|<miEquipo>` | celdas en codigos de 2 chars concatenados (`map.places`). `SocketManager.java:498-509` |
-| `GM` | luchadores (5.1.1) | `Fight.java:211`, `GameMap.java:1449-1470` |
+| `GM` | luchadores (5.1.1) | `Fight.java:211`, `GameMap.java:1458-1479` |
 | `GA;950` | `GA;950;<id>;<id>,<estado>,<0\|1>` | estados (portado/portador...). Solo ids validos para el cliente (`SocketManager.java:52-90`) |
 | `GIC` | `GIC\|<id>;<celda>;1\|<id>;<celda>;1\|...` | posiciones (colocacion y al empezar). `SocketManager.java:629-640, 824-869` |
 | `GR` | `GR<0\|1><id>` | listo / no listo (solo en estado 2). `SocketManager.java:721-741` |
-| `GS` | `GS` | el combate empieza (no se reenvia GJK). `SocketManager.java:871-888`; `Fight.java:1394-1395` |
-| `GTL` | `GTL\|<id>\|<id>...` + `\0` | orden de turnos (vivos). `Fight.java:6977-6984` |
+| `GS` | `GS` | el combate empieza (no se reenvia GJK). `SocketManager.java:871-888`; `Fight.java:1396-1397` |
+| `GTL` | `GTL\|<id>\|<id>...` + `\0` | orden de turnos (vivos). `Fight.java:7002-7009` |
 | `GTM` | `GTM\|<id>;<muerto 0/1>;<pdv>;<PA>;<PM>;<celda o -1 invisible>;;<pdvMax>\|...` (muerto: `<id>;1`) | stats de todos. `SocketManager.java:908-947` |
-| `GTS` | `GTS<id>\|<ms>\|<turnoTotal>` | inicio de turno; ms = `gameplay.combat.turnSeconds`*1000 (60000 en el ejemplo). `SocketManager.java:949-968`; `Fight.java:2176-2188` |
+| `GTS` | `GTS<id>\|<ms>\|<turnoTotal>` | inicio de turno; ms = `gameplay.combat.turnSeconds`*1000 (60000 en el ejemplo). `SocketManager.java:949-968`; `Fight.java:2181-2193` |
 | `GTF` | `GTF<id>` | fin de turno. `SocketManager.java:1128-1140` |
 | `GTR` | `GTR<id>` | siguiente listo. `SocketManager.java:1142-1153` |
 | `GAS` / `GAF` | `GAS<id>` / `GAF<n>\|<id>` | inicio / fin de secuencia de acciones. `SocketManager.java:988-1000, 1102-1109` |
@@ -900,9 +900,9 @@ Otros tipos que el AS2 conoce: `-1` criatura, `-7`/`-8` mutante, `-9` montura de
 | `Gd` | `Gd<datos reto>`, `GdK<id>` / `GdO<id>` | retos. `SocketManager.java:2625-2645` |
 | `Gf` | `Gf<id>\|<celda>` | marca de celda. `SocketManager.java:1904-1921` |
 | `Go` | `Go<+\|-><opcion><idCombate>` | opciones del combate (bloqueo, ayuda...). `SocketManager.java:713-719` |
-| `GE` | `GE<msDuracion>[;<estrellas>]\|<idIniciador>\|<tipo>\|<fila>\|<fila>...` | fin de combate; **no hay `GV` despues** salvo salidas previas. Fila PvM ganador: `2;<id>;<nombre>;<nivel>;<%bonus>;<muerto 0/1>;<xpMin>;<xp>;<xpMax>;<xpGanada>;<xpGremio>;<xpMontura>;<drops plantilla~cant[~rareza],...>;<kamas>\|`; perdedor empieza por `0;`. Tipo 0 = desafio/PvM, 1 = agresion/conquista (filas con honor). `Fight.java:5251-6620` |
+| `GE` | `GE<msDuracion>[;<estrellas>]\|<idIniciador>\|<tipo>\|<fila>\|<fila>...` | fin de combate; **no hay `GV` despues** salvo salidas previas. Fila PvM ganador: `2;<id>;<nombre>;<nivel>;<%bonus>;<muerto 0/1>;<xpMin>;<xp>;<xpMax>;<xpGanada>;<xpGremio>;<xpMontura>;<drops plantilla~cant[~rareza],...>;<kamas>\|`; perdedor empieza por `0;`. Tipo 0 = desafio/PvM, 1 = agresion/conquista (filas con honor). `Fight.java:5275-6645` |
 | `GV` | `GV` | salir de la vista de combate. `SocketManager.java:970-974` |
-| `FC` | `FC` | Demonis: combate cerrado / expulsado. `GameClient.java:7491`, `Fight.java:1386` |
+| `FC` | `FC` | Demonis: combate cerrado / expulsado. `GameClient.java:7511`, `Fight.java:1388` |
 | `ILF0` / `ILS<ms>` | parada / arranque de regeneracion de vida | `Player.java:2402-2403` |
 | `SLA` | `SLA<id>,<hechizo>,<celda>,<cooldown>` | cooldowns al cambiar de controlado (heroes) | `SocketManager.java:3003-3035` |
 | `XC` | `XC<invocaciones>,<max>\|<id>;<id>;...` | invocaciones controlables (Demonis) | `SocketManager.java:3127-3142` |
@@ -911,7 +911,7 @@ Otros tipos que el AS2 conoce: `-1` criatura, `-7`/`-8` mutante, `-9` montura de
 
 | Paquete | Formato | Fuente |
 |---|---|---|
-| `As` | 3.7 | `Player.java:2877-2921` |
+| `As` | 3.7 | `Player.java:2878-2922` |
 | `Ak` / `Ab` | variante corta de stats / refresco de barra XP (ver 3.7) | `SocketManager.java:1580-1588` |
 | `AN` | `AN<nivel>` subida de nivel | `SocketManager.java:1575-1578` |
 | `AC` | `AC<clase>` cambio de clase | `SocketManager.java:2935-2938` |
@@ -930,12 +930,12 @@ Otros tipos que el AS2 conoce: `-1` criatura, `-7`/`-8` mutante, `-9` montura de
 | `OS` | `OS+<pano>\|<plantillas;>\|<efectos>` / `OS-<pano>` | `SocketManager.java:2005-2066` |
 | `Oa` | `Oa<id>\|<accesorios>` (aspecto tras equipar, al mapa) | `Player.java` `parseToOa`, `SocketManager.java:606-627` |
 | `OT` | `OT[<oficio>]` herramienta equipada | `SocketManager.java:311-317` |
-| `OrA` / `OrR` | atajos de inventario | `Player.java:223-245`, `GameClient.java:8512` |
+| `OrA` / `OrR` | atajos de inventario | `Player.java:223-245`, `GameClient.java:8532` |
 | `OdE` | error al destruir | `SocketManager.java:1535-1539` |
 | `SL` | 3.5 (`<id>~<nivel>~<posHex>;`) | `Player.java:2236-2263` |
 | `SUK` / `SUE` | `SUK<id>~<nivel>` / error | `SocketManager.java:1162-1173` |
 | `SB` | `SB<efecto>;<hechizo>;<valor>` boost de hechizo | `SocketManager.java:1048-1051` |
-| `SM` / `SR` / `SF` | mover / quitar de la barra / interfaz olvidar | `GameClient.java:9990,10002`; `SocketManager.java:2338-2342` |
+| `SM` / `SR` / `SF` | mover / quitar de la barra / interfaz olvidar | `GameClient.java:10012,10024`; `SocketManager.java:2338-2342` |
 | `Re` / `Rx` / `Rn` / `Rd` / `Rr` / `Rp` / `Rv` | montura equipada `Re+<datos>`/`Re-`, xp donada, nombre, descripcion, montar, cercado, cerrar | `SocketManager.java:229-255, 1983-2003, 2068-2080, 2344-2348` |
 
 ### 5.5 Chat e informacion
@@ -952,7 +952,7 @@ Otros tipos que el AS2 conoce: `-1` criatura, `-7`/`-8` mutante, `-9` montura de
 | `IH` | `IH<datos>` resaltado de coordenadas | `SocketManager.java:2373-2377, 2686-2690` |
 | `IC` | `IC<x>\|<y>` brujula / `IC\|` borrar | `SocketManager.java:2379-2396` |
 | `IQ` | `IQ<id>\|<cantidad>` | `SocketManager.java:1768-1772` |
-| `BT` / `BD` | `BT<msEpoch>`, `BD<anio>\|<mes>\|<dia>` | `GameClient.java:2225-2234`, `GameServer.java:63-65` |
+| `BT` / `BD` | `BT<msEpoch>`, `BD<anio>\|<mes>\|<dia>` | `GameClient.java:2239-2248`, `GameServer.java:63-65` |
 | `BWK` | `BWK<pseudo>\|1\|<nombre>\|<area>` | `SocketManager.java:2320-2324` |
 | `BAT2` | `BAT2\|0\|\|<texto>` consola admin | `SocketManager.java:2578-2584` |
 | `BN` | ack | |
@@ -978,16 +978,16 @@ Otros tipos que el AS2 conoce: `-1` criatura, `-7`/`-8` mutante, `-9` montura de
 | Paquete | Formato | Fuente |
 |---|---|---|
 | `PIK` | `PIK<invitador>\|<invitado>` | `SocketManager.java:1675-1680` |
-| `PIE` | `PIE<a\|f\|n><nombre>` (ya en grupo, lleno, no existe) | `SocketManager.java:1669-1673`, `GameClient.java:9568-9600` |
+| `PIE` | `PIE<a\|f\|n><nombre>` (ya en grupo, lleno, no existe) | `SocketManager.java:1669-1673`, `GameClient.java:9590-9622` |
 | `PCK` | `PCK<nombreJefe>` | `SocketManager.java:1682-1687` |
 | `PL` | `PL<idJefe>` | `SocketManager.java:1689-1694` |
-| `PM` | `PM+<m>\|<m>...` / `PM~<m>` / `PM-<id>`; `<m>` = `<id>;<nombre>;<gfx>;<c1 dec>;<c2 dec>;<c3 dec>;<acc>;<pdv>,<pdvMax>;<nivel>;<iniciativa>;<prospeccion>;0` (colores en **decimal**) | `SocketManager.java:1708-1745`, `Player.java:4051-4072` |
+| `PM` | `PM+<m>\|<m>...` / `PM~<m>` / `PM-<id>`; `<m>` = `<id>;<nombre>;<gfx>;<c1 dec>;<c2 dec>;<c3 dec>;<acc>;<pdv>,<pdvMax>;<nivel>;<iniciativa>;<prospeccion>;0` (colores en **decimal**) | `SocketManager.java:1708-1745`, `Player.java:4052-4073` |
 | `PR` / `PV` / `PF` | rechazado / salida `PV[<id>]` / seguir `PF+<id>` | `SocketManager.java:1696-1706, 2497-2500` |
 | `FL` / `FA` / `FD` / `FS` / `FO` | amigos | `SocketManager.java:1954-1981, 319-324` |
 | `iL` / `iAK` / `iAEA.` / `iD` | enemigos | `SocketManager.java:2292-2318` |
 | `gS` / `gC` / `gV` / `gn` / `gI*` / `gJ` / `gK` / `gT` / `gA` / `gU*` | gremio | `SocketManager.java:2152-2235, 2350-2414, 2715-2718` |
 | `h...` / `K...` | casas (`GAME_SEND_hOUSE`) y codigos (`GAME_SEND_KODE`) con el resto del paquete | `SocketManager.java:2326-2336` |
-| `WC` | `WC<mapaRespawn>\|<mapaZaap>;<coste>\|...` (primer campo = mapa de guardado, NO el actual) | `SocketManager.java:2245-2249`, `Player.java:5319-5343` |
+| `WC` | `WC<mapaRespawn>\|<mapaZaap>;<coste>\|...` (primer campo = mapa de guardado, NO el actual) | `SocketManager.java:2245-2249`, `Player.java:5324-5348` |
 | `WV` / `WUE` | cerrar / error | `SocketManager.java:2251-2273` |
 | `Wc` / `Wv` | `Wc<mapaActual>\|<lista>` zaapis / cerrar | `SocketManager.java:2257-2267` |
 | `Wp` / `Ww` | prismas | `SocketManager.java:2731-2739` |
@@ -1000,14 +1000,14 @@ Otros tipos que el AS2 conoce: `-1` criatura, `-7`/`-8` mutante, `-9` montura de
 
 | Paquete | Formato | Fuente |
 |---|---|---|
-| `YDC` | `YDC\|<clase>\|<secundaria>\|<permitidas,coma>` | `GameClient.java:498-522` |
-| `YEM` | `YEM\|<mapId>\|<dir>:<celda>,...` | `GameClient.java:528-549` |
+| `YDC` | `YDC\|<clase>\|<secundaria>\|<permitidas,coma>` | `GameClient.java:511-535` |
+| `YEM` | `YEM\|<mapId>\|<dir>:<celda>,...` | `GameClient.java:541-562` |
 | `YAM` | marcadores de archimonstruo | `feature/archimonster/ArchimonsterMarkerManager` |
-| `xC` | `xC<n>\|<icono>\|<nombre>` equipos rapidos (`xC<n>\|0\|` = borrado) | `SocketManager.java:205-214`, `GameClient.java:1362-1394` |
-| `w*` | `wEa;<precio>`, `wEc;<precio>`, `wEn;<precio>`, `wg<anuncio>`, `wr...` (toniques) | `GameClient.java:588-759`; `SocketManager.java:1524-1527` |
-| `bOC` / `bV` / `bn` | `bOC<puntos>^<precio>` cambio de clase, cerrar panel, nombre confirmado | `GameClient.java:671-674`; `SocketManager.java:2983-2996` |
+| `xC` | `xC<n>\|<icono>\|<nombre>` equipos rapidos (`xC<n>\|0\|` = borrado) | `SocketManager.java:205-214`, `GameClient.java:1375-1407` |
+| `w*` | `wEa;<precio>`, `wEc;<precio>`, `wEn;<precio>`, `wg<anuncio>`, `wr...` (toniques) | `GameClient.java:601-772`; `SocketManager.java:1524-1527` |
+| `bOC` / `bV` / `bn` | `bOC<puntos>^<precio>` cambio de clase, cerrar panel, nombre confirmado | `GameClient.java:684-687`; `SocketManager.java:2983-2996` |
 | `ÑJ` | `ÑJ<datos>` stats de monstruo por defecto (caracter no ASCII) | `SocketManager.java:1111-1114` |
-| `HS` | `HS<ticket>` ticket de cambio de personaje | `GameClient.java:584` |
+| `HS` | `HS<ticket>` ticket de cambio de personaje | `GameClient.java:597` |
 | otros `Y*` | prestigio, forjamagia, HDV, Gladiatrool, logros, Frigost, heroes (`YHT`, `YHQ`) | `02-game/src/feature/*` |
 
 #### 5.8.1 Protocolo de heroes Demonis (`YHT`, `YHQ`) - relevante para el modo heroes
@@ -1023,7 +1023,7 @@ VERIFICADO `feature/heroes/HeroTeamProtocol.java:18-38` y `feature/heroes/HeroQu
   de un uso por personaje, como maximo 8 recientes).
 - En el modelo Demonis cada heroe es **una cuenta con su propio socket** (el cliente Flash abre una sesion por cuenta, ver
   `03-retro/heroes/README.md`); el servidor ademas conserva el modo heredado "esclavos" (`getSlaves`, `PlayerList1`, `oneWindows`)
-  que replica dialogos, listo de combate y paquetes `GA0` al lider (`GameClient.java:2802-2832, 7506-7556`, `SocketManager.java:1066-1068`).
+  que replica dialogos, listo de combate y paquetes `GA0` al lider (`GameClient.java:2816-2846, 7506-7556`, `SocketManager.java:1066-1068`).
 
 ---
 
@@ -1032,27 +1032,27 @@ VERIFICADO `feature/heroes/HeroTeamProtocol.java:18-38` y `feature/heroes/HeroQu
 | Tema | Dofus 1.29 (StarLoco clasico) | Demonis 1.43.7 | Fuente |
 |---|---|---|---|
 | Version enviada al login | `1.29.1` | `1.43.7` o `1.43.7e` (+`\|idioma`); otras -> `AlEv1.43.7` | `login/packet/Version.java:11-20`; AS2 `Account.as:36` |
-| Cifrado de paquetes | opcional (`ATK<k><clave>`) | desactivado: `ATK0` | `GameClient.java:2155-2161`; README :31 |
+| Cifrado de paquetes | opcional (`ATK<k><clave>`) | desactivado: `ATK0` | `GameClient.java:2168-2174`; README :31 |
 | Contrasena en BD | hash MD5/SHA | **texto plano** comparado tras descifrar `#1` | `login/packet/Password.java:8-19`; `01-login/README.md` |
 | Formato `ù` | no existe | `base64ùchecksumùcomando` aceptado (sin validar) en el game | `game/GameHandler.java:41-48` |
 | Politica Flash | igual | el servidor la envia al conectar (login y game) | `LoginClient.java:38`, `GameClient.java:131` |
-| Cambio de personaje | reconectar con usuario/clave | `HS` -> `HS<ticket>`; login `#S\n<ticket>` | `GameClient.java:567-586`; `login/packet/PacketHandler.java:24-34` |
+| Cambio de personaje | reconectar con usuario/clave | `HS` -> `HS<ticket>`; login `#S\n<ticket>` | `GameClient.java:580-599`; `login/packet/PacketHandler.java:24-34` |
 | Zaap launcher | n/a | `#Z` no soportado | `login/packet/PacketHandler.java` |
-| `GI` | `GI` | el cliente oficial manda `GІ` cirilico o `Gi`; servidor normaliza `І`; throttle 800 ms | `GameClient.java:6313,6353-6362`; README :33-34 |
+| `GI` | `GI` | el cliente oficial manda `GІ` cirilico o `Gi`; servidor normaliza `І`; throttle 800 ms | `GameClient.java:6330,6370-6379`; README :33-34 |
 | `GDM` | `GDM\|id\|fecha\|clave` | igual (README: "vuelta al formato corto"); `GD` opcional devuelve el mapa completo descifrado | `SocketManager.java:332-349`; README :35 |
 | Claves de mapa | en BD | restauradas desde `static_maps` (9218 mapas) | README :36 |
-| Boost de stats | `AB<id>` (uno a uno) | `AB<id>\|<cantidad>` | `GameClient.java:1961-1975`; README :45 |
+| Boost de stats | `AB<id>` (uno a uno) | `AB<id>\|<cantidad>` | `GameClient.java:1974-1988`; README :45 |
 | Consola admin | `BAT0<msg>` | `BAT2\|0\|\|<msg>` (`BAT{tipo}\|0\|\|{msg}`) | `SocketManager.java:2578-2584`; README :44 |
 | Grupo de monstruos en `GM` | `...;<niveles>;<totalExp>;<colores>` | sin `totalExp`; colores+accesorios por monstruo | `Monster.java` `parseGM`; README :48 |
 | Objeto (`parseItem`) | 5 campos `guid~tpl~cant~pos~efectos;` | 6 campos (+`rareza`) y efecto extra `f186#<tier>` | `GameObject.java:867-903` |
 | Posicion de hechizo en `SL` | char HASH | hex 1-1f o `_` (el AS2 1.43.7 hace `parseInt(pos,16)`) | `Player.java:2236-2263` |
-| Duracion de turno | 30 s | `gameplay.combat.turnSeconds` (60 s en el ejemplo); `GTS<id>\|<ms>\|<turno>` | `Fight.java:2176-2188` |
-| Paquetes nuevos del cliente 1.43.7 | n/a | stubs no-op: `k` Kolizeum, `z` almanax/encuestas, `I` (`Ir` ventana), `BK` (responde `BN`), `BR` (ignorado), `Ai`, `Ap`, `HT` | `GameClient.java:300-322,2186-2193`; README :32,38-41 |
-| Atajos de inventario | n/a | `OrA/OrM/OrR` (posiciones 1-30) y eco `OrA<pos>;<tpl>;<efectos>` en el login de personaje | `GameClient.java:8512-8580`, `Player.java:223-245,2602-2608` |
-| Equipos rapidos | n/a | `xE/xS/xL/xD` + `xC` | `GameClient.java:1362-1394` |
+| Duracion de turno | 30 s | `gameplay.combat.turnSeconds` (60 s en el ejemplo); `GTS<id>\|<ms>\|<turno>` | `Fight.java:2181-2193` |
+| Paquetes nuevos del cliente 1.43.7 | n/a | stubs no-op: `k` Kolizeum, `z` almanax/encuestas, `I` (`Ir` ventana), `BK` (responde `BN`), `BR` (ignorado), `Ai`, `Ap`, `HT` | `GameClient.java:303-325,2199-2206`; README :32,38-41 |
+| Atajos de inventario | n/a | `OrA/OrM/OrR` (posiciones 1-30) y eco `OrA<pos>;<tpl>;<efectos>` en el login de personaje | `GameClient.java:8532-8600`, `Player.java:223-245,2603-2609` |
+| Equipos rapidos | n/a | `xE/xS/xL/xD` + `xC` | `GameClient.java:1375-1407` |
 | Extensiones Demonis | n/a | `Y*` (4.12, 5.8), `X*`/`Z*` (bestiario, titulos, sets), `w*` (tienda), `b*`, `Gm`, `Gd`, `GD`, `GDD`, `YEM`, `FC`, `ÑJ` | secciones 4 y 5 |
 | Mensaje de chat | `BM<canal>\|<msg>\|` | igual; el AS2 elimina `\|` del texto y adjunta objetos `°n` + `<uid>!<efectos>` | AS2 `Chat.as:11-88` |
-| Comandos de jugador | `.xxx` por chat | se interceptan en el canal `*` (`CommandPlayer.analyse`) y responden `BN` | `GameClient.java:2271-2274` |
+| Comandos de jugador | `.xxx` por chat | se interceptan en el canal `*` (`CommandPlayer.analyse`) y responden `BN` | `GameClient.java:2285-2288` |
 | Heroes | multicliente con `.master` (StarLoco) | sesiones separadas + `YHT`/`YHQ` + esclavos heredados | 5.8.1 |
 
 ---
@@ -1073,10 +1073,10 @@ VERIFICADO `feature/heroes/HeroTeamProtocol.java:18-38` y `feature/heroes/HeroQu
    `MapsServersManager.as:130-150`, `ank/battlefield/utils/Compressor.as:7-37`).
 
 **Alternativa sin SWF (servidor)**: C->S `GD` -> S->C `GDM|<id>|<fecha>||<w>|<h>|<bg>|<musica>|<ambiente>|<exterior>|<capabilities>|<mapData>|1`
-donde `mapData` ya esta **descifrado** (`GameMap.mapData` se descifra al cargar en `area/map/GameMap.java:150-160`) (VERIFICADO
-`GameClient.java:6326-6328`, `SocketManager.java:338-349`). Esto permite al cliente nuevo no parsear SWF de mapas para las celdas
+donde `mapData` ya esta **descifrado** (`GameMap.mapData` se descifra al cargar en `area/map/GameMap.java:153-163`) (VERIFICADO
+`GameClient.java:6343-6345`, `SocketManager.java:338-349`). Esto permite al cliente nuevo no parsear SWF de mapas para las celdas
 (sigue necesitando los graficos del fondo/tiles). INFERIDO: no probado en vivo; si la clave de un mapa es invalida el servidor
-deja el dato cifrado (`GameMap.java:154-158`). Ademas la BD tiene la misma informacion: la columna `mapData` de `maps` es
+deja el dato cifrado (`GameMap.java:157-161`). Ademas la BD tiene la misma informacion: la columna `mapData` de `maps` es
 **identica** al hex cifrado del SWF (VERIFICADO con `scratchpad/tools/mapkeycheck.py`, mapa 10000).
 
 ### 7.2 Algoritmo de descifrado (identico en Java y AS2)

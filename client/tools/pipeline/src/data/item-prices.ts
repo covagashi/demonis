@@ -10,7 +10,7 @@ import { ItemTemplateReader } from "./item-template-reader";
 /**
  * Etapa `item-prices` (sprint 22, pregunta 5): precio de los objetos que cobra y paga el servidor,
  * leído del dump SQL que importa `server/docker` (`Demonis/00-kit/db-1.43.7/demonis_game.sql`),
- * columna `item_template.prix` (`GameClient.java:3519`: `template.getPrice() * qua`). El `p` del lang
+ * columna `item_template.prix` (`GameClient.java:3536`: `template.getPrice() * qua`). El `p` del lang
  * difiere de `prix` en 1.272 de 5.765 plantillas. Salida: `assets-out/data/item-prices.json`, un
  * objeto `{ "<plantilla>": prix }` con las claves ordenadas. Sin red ni base de datos.
  * La lectura del dump la hace `ItemTemplateReader` (compartida con `itemstats-extra`).

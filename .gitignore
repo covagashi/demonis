@@ -10,7 +10,7 @@ Thumbs.db
 **/.kotlin/
 
 # ---------------------------------------------------------------------------
-# Demonis/ : distribución original Java + Flash + PHP (1.8.102, 2026-10-15).
+# Demonis/ : distribución original Java + Flash + PHP (1.14.8, 2026-10-23).
 # Pesa 27 GB (cliente Electron con SWF, dumps SQL, instaladores). Solo se
 # versiona la parte de código fuente que sirve de referencia al port:
 #   - Java del login y del game (fuente de verdad del protocolo, citado por

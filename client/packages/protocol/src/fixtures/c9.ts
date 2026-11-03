@@ -72,7 +72,7 @@ export function serializeRecord(r: FixtureRecord): string {
  * Anonimiza antes de escribir a disco. Reglas exactas del sprint 01 (T2), en orden:
  * 1. out `#1...` -> `#1<REDACTED>` (contrasena cifrada, Password.java:8-19).
  * 2. out `AD<id>|...` -> `AD<id>|<REDACTED>` (respuesta secreta de borrado).
- * 3. in `Im...`: toda IPv4 -> `0.0.0.0` (Im0152/Im0153, Player.java:2437-2439).
+ * 3. in `Im...`: toda IPv4 -> `0.0.0.0` (Im0152/Im0153, Player.java:2438-2440).
  * 4. Cada extraSecrets de longitud >= 3 -> `<REDACTED>` en cualquier line, solo como token
  *    completo (sin letra ni cifra pegada a los lados): la contrasena `dctest` no debe
  *    borrar el nombre de la cuenta `dctest1`.

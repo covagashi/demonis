@@ -61,7 +61,7 @@ describe("basic packets", () => {
     expect(out.basic.adminCommand("")).toBe("BA");
   });
   it("parses BT", () => {
-    // 02-game/src/game/GameClient.java:2246: `BT` + (Date.getTime() + 3600000).
+    // 02-game/src/game/GameClient.java:2260: `BT` + (Date.getTime() + 3600000).
     expect(parse("BT1702092600000")).toEqual({
       kind: "basic.serverTime",
       ms: 1702092600000,
@@ -71,7 +71,7 @@ describe("basic packets", () => {
   });
 
   it("parses BD", () => {
-    // 02-game/src/game/GameClient.java:2245: año, mes de 0 a 11 y día.
+    // 02-game/src/game/GameClient.java:2259: año, mes de 0 a 11 y día.
     expect(parse("BD2026|9|27")).toEqual({
       kind: "basic.date",
       year: 2026,

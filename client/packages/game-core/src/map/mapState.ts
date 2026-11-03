@@ -2,9 +2,9 @@
  * Construcción de la rejilla del mapa a partir del `GDM` completo (sprint 11 T5).
  *
  * `GD` pide el mapa completo; el servidor responde con el `mapData` ya descifrado
- * (`02-game/src/common/SocketManager.java:338-349`, `game/GameClient.java:6326-6328`). Si la clave
+ * (`02-game/src/common/SocketManager.java:338-349`, `game/GameClient.java:6343-6345`). Si la clave
  * del mapa en BD es inválida, el servidor captura la excepción y manda el dato todavía cifrado
- * (`area/map/GameMap.java:150-160`): en ese caso se descifra aquí con la clave del `GDM` corto.
+ * (`area/map/GameMap.java:153-163`): en ese caso se descifra aquí con la clave del `GDM` corto.
  */
 
 import type { PacketOf } from "@dc/protocol";

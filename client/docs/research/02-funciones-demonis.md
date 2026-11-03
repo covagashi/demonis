@@ -17,15 +17,15 @@
 
 ## 1. Mapa del protocolo propio de Demonis (tabla maestra)
 
-Despachador principal: `game/GameClient.java:211-328` (`parsePacket`, `switch (packet.charAt(0))`). Antes del switch hay dos filtros:
+Despachador principal: `game/GameClient.java:211-331` (`parsePacket`, `switch (packet.charAt(0))`). Antes del switch hay dos filtros:
 
 - `GameClient.java:190-194`: **VERIFICADO**. Mientras una transacción de Gladiatrool espera confirmación, el servidor **solo acepta `YGA|view`**. A cualquier otro paquete responde `BN` y lo ignora. Consecuencia para el cliente: tras una acción de Gladiatrool, no hay que mandar nada más hasta recibir `YGS|…`.
 - `GameClient.java:196-209`: eventos automáticos (`AUTO_EVENT`): pueden consumir paquetes antes del despacho normal.
 
 | Prefijo | Sentido | Función | Handler (VERIFICADO) |
 |---|---|---|---|
-| `Y…` | C→S | Familia privada de Demonis | `GameClient.java:281-283` → `parseDemonisClientPacket` `:381-492` |
-| `YFM\|` | C↔S | Forjamagia moderna | `GameClient.java:386` → `feature/maging/ModernFmRuntime.java:42-64` |
+| `Y…` | C→S | Familia privada de Demonis | `GameClient.java:284-286` → `parseDemonisClientPacket` `:381-492` |
+| `YFM\|` | C↔S | Forjamagia moderna | `GameClient.java:389` → `feature/maging/ModernFmRuntime.java:42-64` |
 | `YPR\|OPEN` / `YPR\|STATE` | C→S | Prestigio | `:387` → `feature/prestige/PrestigeRuntime.java:45-48` |
 | `ZPR\|S\|…` / `ZPR\|C\|…` | S→C | Prestigio (estado / catálogo) | `PrestigeRuntime.java:41-42` |
 | `YGA\|…` / `YGS\|…` | C→S / S→C | Gladiatrool | `:388` → `feature/gladiatrool/GladiaProtocol.java:18-39` |
@@ -42,18 +42,18 @@ Despachador principal: `game/GameClient.java:211-328` (`parsePacket`, `switch (p
 | `YED\|<dir>` | C→S | Cruzar el borde del mapa (barras de navegación) | `:455-461` |
 | `YEQ` / `YEM\|…` | C→S / S→C | Pedir las salidas de borde accesibles | `:463-466`, `:528-549` |
 | `YDQ` / `YDS\|id` / `YDR` / `YDC\|…` | C→S / S→C | Doble clase | `:468-491`, `:498-522` |
-| `ZHA\|…` | S→C | Logros (lista, detalle, recompensas, seguidos, contador) | `feature/achievements/AchievementRuntime.java:159-224` |
-| `BM*\|.succes …\|` | C→S | Logros (comando de chat) | loader AS2 `'BM*\|.succes '`; servidor `AchievementRuntime.java:184-201` |
-| `x?` | C→S | QuickSets 1.43.7 (`xE/xS/xL/xD`) | `GameClient.java:297-299` → `parseNativeRapidStuff` `:1362-1394` |
-| `xC<n>\|<icon>\|<name>` | S→C | QuickSet guardado o borrado | `GameClient.java:1380,1390`; al entrar: `SocketManager.java:205-208` |
-| `OrA/OrM/OrR` | C↔S | Barra de accesos rápidos de objetos (`inventory_shortcuts`) | `GameClient.java:8505-8577` |
-| `X?` / `Z?` | C→S | Bestiario antiguo, QuickSets antiguos, títulos, mercaderes | `GameClient.java:287-296` → `parseMapPacket` `:970-1011` |
-| `XE/XF/XR/Xr` | S→C | Bestiario **antiguo** por paquetes (el actual no los usa) | `GameClient.java:1649,1672,1705,1747` |
-| `w?` | C→S | Panel de tienda/puntos heredado de Demonis 1.34 | `GameClient.java:284-286` → `parsePanel` `:588-…` |
-| `Gm<id>` / `Gm<id>;<cell>` | C→S | Colocación: intercambiar posición / mover a un personaje controlado | `GameClient.java:6387-6416` → `fight/Fight.java:4226-4257` |
-| `SC`, `AB…`, `AI<id>`, `Aa<id>`, `SL…`, `SLA…`, `XC…` | S→C | **Cambio de control** (OneWindows, invocación controlada, compañero) | `fight/Fight.java:1951-1981, 2030-2055`; `SocketManager.java:2950,3003,3037,3067,3127` |
-| `HS` / `HS<ticket>` | C→S / S→C | Cambiar de personaje sin pasar otra vez por la contraseña | `GameClient.java:308-314, 567-586` |
-| `k…`, `z…` | C→S | Koliseo / zonas-Almanax: **no-op** | `GameClient.java:300-305, 551-555` (métodos vacíos) |
+| `ZHA\|…` | S→C | Logros (lista, detalle, recompensas, seguidos, contador) | `feature/achievements/AchievementRuntime.java:177-242` |
+| `BM*\|.succes …\|` | C→S | Logros (comando de chat) | loader AS2 `'BM*\|.succes '`; servidor `AchievementRuntime.java:202-219` |
+| `x?` | C→S | QuickSets 1.43.7 (`xE/xS/xL/xD`) | `GameClient.java:300-302` → `parseNativeRapidStuff` `:1362-1394` |
+| `xC<n>\|<icon>\|<name>` | S→C | QuickSet guardado o borrado | `GameClient.java:1393,1403`; al entrar: `SocketManager.java:205-208` |
+| `OrA/OrM/OrR` | C↔S | Barra de accesos rápidos de objetos (`inventory_shortcuts`) | `GameClient.java:8525-8597` |
+| `X?` / `Z?` | C→S | Bestiario antiguo, QuickSets antiguos, títulos, mercaderes | `GameClient.java:290-299` → `parseMapPacket` `:970-1011` |
+| `XE/XF/XR/Xr` | S→C | Bestiario **antiguo** por paquetes (el actual no los usa) | `GameClient.java:1662,1685,1718,1760` |
+| `w?` | C→S | Panel de tienda/puntos heredado de Demonis 1.34 | `GameClient.java:287-289` → `parsePanel` `:588-…` |
+| `Gm<id>` / `Gm<id>;<cell>` | C→S | Colocación: intercambiar posición / mover a un personaje controlado | `GameClient.java:6404-6433` → `fight/Fight.java:4235-4266` |
+| `SC`, `AB…`, `AI<id>`, `Aa<id>`, `SL…`, `SLA…`, `XC…` | S→C | **Cambio de control** (OneWindows, invocación controlada, compañero) | `fight/Fight.java:1956-1986, 2030-2055`; `SocketManager.java:2950,3003,3037,3067,3127` |
+| `HS` / `HS<ticket>` | C→S / S→C | Cambiar de personaje sin pasar otra vez por la contraseña | `GameClient.java:311-317, 567-586` |
+| `k…`, `z…` | C→S | Koliseo / zonas-Almanax: **no-op** | `GameClient.java:303-308, 551-555` (métodos vacíos) |
 | Rareza en objetos | S→C | Efecto ficticio `f186#<64..67>#0#0#0d0+0` y campo `~rarity` | `object/GameObject.java:867-883, 897-902` |
 
 **INFERIDO**: el loader sabe parsear `YHV|`, `YHM|`, `YIS|`, `YGS|`, `ZHA|`, `ZPR|`, `YFM|`, `OrA`, `xE/xS/xL/xD` y `AI` (aparecen como cadenas en `loader.swf`). `XE/XF/XR/Xr/xC/XC/Aa` **no** aparecen como cadena completa; el AS2 despacha por letras, así que eso no prueba que no se usen. Hay que confirmarlo con el oráculo.
@@ -181,7 +181,7 @@ Pestañas: **Equipo · Inventarios · Características · Hechizos · Atajos**, 
 
 ### 2.9 Equipo: lectura y acciones dirigidas: protocolo `YHT` y `YHQ`
 
-**Requisito previo**: cada conexión Héroes manda **`YHQE1`** una vez al entrar al juego (`quest-bridge.as`: `h.character` → `api.network.send("YHQE1")`). Sin él, el servidor ignora `YHT|` y `YHQ|` (`GameClient.java:392-394`). **VERIFICADO.**
+**Requisito previo**: cada conexión Héroes manda **`YHQE1`** una vez al entrar al juego (`quest-bridge.as`: `h.character` → `api.network.send("YHQE1")`). Sin él, el servidor ignora `YHT|` y `YHQ|` (`GameClient.java:397-399`). **VERIFICADO.**
 
 **C→S**: **VERIFICADO**: `team-bridge.as`, `team-refinements.as` y `HeroTeamProtocol.java:18-38`.
 
@@ -210,14 +210,14 @@ Foto `read`: **VERIFICADO**, `HeroTeamProtocol.java:45-77`:
 ```
 En combate, `fight` vale `{id:<uuid por combate>, state, actor, next, spectator, dead, actorInfo:{id,name,summon,dead}, nextInfo, disconnected, carried, carrying}`, y `hp`, `hpMax`, `pa` y `pm` pasan a ser los del luchador.
 
-Resultado de una acción: `HeroTeamActions.java:28,36-64`: `{"character":"123","status":"confirmed|already|refused|uncertain|partial","message":"…"}`.
+Resultado de una acción: `HeroTeamActions.java:28,36-65`: `{"character":"123","status":"confirmed|already|refused|uncertain|partial","message":"…"}`.
 - `grant` añade `"grant":"<uuid>"`.
-- `sets` añade `"sets":[{"number":0..9,"name":"…","fingerprint":"<sha256 hex>"}]` (`HeroTeamActions.java:119-122`).
+- `sets` añade `"sets":[{"number":0..9,"name":"…","fingerprint":"<sha256 hex>"}]` (`HeroTeamActions.java:120-123`).
 - `consumables` añade `"items":[{"id":"guid","template":468|580,"name":"…","quantity":n}]`.
-- `consume` añade `consumed`, `hp` y `energy` (`GameClient.java:1294-1305`).
-- `quickset` devuelve el balance de los 17 huecos (`GameClient.java:1255-1285`).
+- `consume` añade `consumed`, `hp` y `energy` (`GameClient.java:1307-1318`).
+- `quickset` devuelve el balance de los 17 huecos (`GameClient.java:1268-1298`).
 
-**Protocolo de autorización** (`HeroTeamActions.java:65-118`). Así se evita que la misma IP baste para controlar a otro:
+**Protocolo de autorización** (`HeroTeamActions.java:66-119`). Así se evita que la misma IP baste para controlar a otro:
 1. El **maestro** manda `YHT|<uuid>|grant|<seq>|<accion>|<id1,id2,…>`, con `accion ∈ group|follow|travel|unfollow|loot-on|loot-off` y entre 1 y 8 ids. Recibe un `grant` que **vale 30 s**.
 2. **Cada destinatario**, desde **su propio socket**, manda `YHT|<uuid>|<accion>|<seq>|<grant>`. El servidor comprueba: grant vigente, misma acción, que el destinatario esté en el grant (se consume), que el maestro esté disponible, **misma IP**, y el mismo grupo (salvo para `group`).
 3. Qué hace cada acción:
@@ -236,12 +236,12 @@ Alternativa más antigua: el botón llamaba a `heroesTeamCommand`, que manda los
 - El host lo reenvía a las secundarias conectadas que no están en combate. Cada una manda C→S `YHQ|<charIdOrigen>|<ticket>`.
 - El servidor (`replay`, `:141-166`) exige: misma IP, mismo mapa, el PNJ presente, el personaje libre, ticket de menos de 30 s y un solo uso por personaje. Entonces repite el diálogo del secundario con **sus propios** requisitos y recompensas.
 
-### 2.10 Seguimiento en el mundo (1.8.59): VERIFICADO (`world-follow.cjs`, `HeroTeamActions.java:50-55`)
+### 2.10 Seguimiento en el mundo (1.8.59): VERIFICADO (`world-follow.cjs`, `HeroTeamActions.java:50-56`)
 
 - Preferencia por conexión: `YHT|…|world-follow|<seq>|1|0|legacy` (`setHeroWorldFollowing` y `setHeroWorldLegacyFollowing`, `client/Player.java:380-387`).
 - Con `1` (seguimiento gestionado), **el cliente de cada seguidor camina por sí mismo**. Cuando el maestro anuncia una ruta (`heroes-world` con `kind:'route'`), el host pide a cada seguidor `heroesWorld('move', {map, anchor:cellDestinoMaestro, slot:index, formation, reserved:[celdas ocupadas], exit, start})`.
 - El parche Flash elige una celda libre según la formación, calcula el camino nativo y manda **su propio `GA001`**. Los seguidores salen con 45 ms de diferencia. Si no hay confirmación en 20 s, el seguidor queda en «Suspendido: resultado incierto».
-- Con `0` o `legacy`, el servidor sigue arrastrando a los esclavos con teletransporte al cambiar de mapa: `other/Action.java:325-345` y `:868-880` (se saltan los esclavos con `usesHeroWorldFollowing()`).
+- Con `0` o `legacy`, el servidor sigue arrastrando a los esclavos con teletransporte al cambiar de mapa: `other/Action.java:331-351` y `:868-880` (se saltan los esclavos con `usesHeroWorldFollowing()`).
 - Cuándo se suspende un seguidor: combate o espectador, muerte, intercambio, banco, diálogo, interfaz incompatible, acción nativa en curso. Si `follow.resume=true`, se reanuda cuando acaba la ocupación. **Nunca** se repite un rechazo.
 - Modos gráficos (solo afectan a lo que se ve):
   - `complete`: caminar o correr de forma nativa;
@@ -264,7 +264,7 @@ Secuencia, con espera activa cada 200 ms y como mucho 40 intentos por etapa:
 7. Esperar el cierre con `success` en los dos.
 8. Si algo falla: `cancel` en los dos y se guarda `heroes/inventory-diagnostic.json`.
 
-**INFERIDO**: en paquetes nativos esto es `ER1|<id>` (petición), `EA` (aceptar), `EMO+<guid>|<qty>` (añadir), `EK` (listo) y `EV` (cancelar). El despacho está en `GameClient.java:3175-3219`, pero no he comprobado el formato exacto de cada uno.
+**INFERIDO**: en paquetes nativos esto es `ER1|<id>` (petición), `EA` (aceptar), `EMO+<guid>|<qty>` (añadir), `EK` (listo) y `EV` (cancelar). El despacho está en `GameClient.java:3192-3236`, pero no he comprobado el formato exacto de cada uno.
 
 ### 2.12 Soporte del servidor para multicuenta (comandos y modelo maestro-esclavo)
 
@@ -283,10 +283,10 @@ Secuencia, con espera activa cada 200 ms y como mucho 40 intentos por etapa:
 
 Modelo: **VERIFICADO**:
 - `Player.PlayerList1` = esclavos y `getSlaveLeader()` = maestro (`client/Player.java:405-436`).
-- Los esclavos entran solos en la pelea del maestro: `area/map/GameMap.java:1777-1800` y `game/GameClient.java:7052-7075`.
-- `Party.isWithTheMaster` (`client/other/Party.java:106-109`) solo se usa en código **comentado**. El seguimiento de grupo de StarLoco que repetía las acciones del maestro está **desactivado** (`GameClient.java:6455-6464`).
+- Los esclavos entran solos en la pelea del maestro: `area/map/GameMap.java:1787-1810` y `game/GameClient.java:7069-7092`.
+- `Party.isWithTheMaster` (`client/other/Party.java:106-109`) solo se usa en código **comentado**. El seguimiento de grupo de StarLoco que repetía las acciones del maestro está **desactivado** (`GameClient.java:6472-6481`).
 
-**OneWindows**: **VERIFICADO**, `fight/Fight.java:1951-1981`. Si `master.oneWindows` está activo y le toca a un esclavo, el servidor manda **al socket del maestro**: `SC`, `AB…` (identidad del esclavo), `AI<fighterId>`, las stats del esclavo, `GM` del luchador, objetos de clase, `Aa<playerId>`, `SL…` y `XC…`. Al terminar, `ResetOneWindow` (`:1984-2010`) restaura al maestro. Las acciones del maestro durante ese turno se mandan al luchador controlado (`GameClient.java:6571-6590`).
+**OneWindows**: **VERIFICADO**, `fight/Fight.java:1956-1986`. Si `master.oneWindows` está activo y le toca a un esclavo, el servidor manda **al socket del maestro**: `SC`, `AB…` (identidad del esclavo), `AI<fighterId>`, las stats del esclavo, `GM` del luchador, objetos de clase, `Aa<playerId>`, `SL…` y `XC…`. Al terminar, `ResetOneWindow` (`:1984-2010`) restaura al maestro. Las acciones del maestro durante ese turno se mandan al luchador controlado (`GameClient.java:6588-6607`).
 
 **La doc de Héroes manda NO usar `.onewindows` con Héroes** (`docs/heroes.html`, «Heroes no necesita .onewindows»): **VERIFICADO (doc)**.
 
@@ -322,7 +322,7 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
   - pestañas Historiques/Modernes con la lista de clases a la izquierda;
   - a la derecha, ficha con retrato, «Spécialité», botones Présentation / Sorts y lista de hechizos paginada de 3 en 3 («Rang 1 · Niv. 1», con la descripción al pasar el ratón);
   - pie «Secondaire actuelle» y botón «Retirer la classe secondaire» (pide confirmación).
-- **Paquetes**: **VERIFICADO**, `GameClient.java:468-522`:
+- **Paquetes**: **VERIFICADO**, `GameClient.java:473-535`:
   - C→S `YDQ` → S→C `YDC|<clasePrincipal>|<claseSecundaria 0=ninguna>|<ids permitidos separados por coma>`. Ejemplo: `YDC|9|0|1,2,3,4,5,6,7,8,10,11,12,21,22,23,24,25,26,27`. La lista está vacía si `DUAL_CLASS_ENABLED=false`. Excluye pares prohibidos (`DUAL_CLASS_FORBIDDEN_PAIRS`, `DualClassManager.java:233-248`) y la propia clase.
   - C→S `YDS|<classId>` → `chooseSecondaryClass` (`DualClassManager.java:43-65`) → `SL…` (lista de hechizos), mensaje en el chat y `YDC|…`.
   - C→S `YDR` → `removeSecondaryClass` (`:71-102`) → `SL…`, `As…` (stats), mensaje y `YDC|…`.
@@ -347,7 +347,7 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
   Fuente: **VERIFICADO (doc)** `utilisation.html` y `classes-modernes-1857.html`.
 - **Captura**: `classes-modernes.png`. Pantalla nativa «Crée ton personnage» con carrusel de ilustraciones, sexo, descripción, botones «Histoire» y «Sorts», vista previa del sprite con 3 colores y campo de nombre.
 - **Paquetes**:
-  - Creación con el `AA<nombre>|<clase>|<sexo>|<c1>|<c2>|<c3>` nativo (**INFERIDO** que el formato es el estándar; `GameClient.java:1872` `addCharacter`). Clase 21-27 aceptada.
+  - Creación con el `AA<nombre>|<clase>|<sexo>|<c1>|<c2>|<c3>` nativo (**INFERIDO** que el formato es el estándar; `GameClient.java:1885` `addCharacter`). Clase 21-27 aceptada.
   - Gfx de cada clase: **VERIFICADO** (`ModernClassVisualRegistry.java:12-78`): Roublard 31405/31407, Zobal 31437/31438, Steamer 31663/31664, Eliotrope 33179/33180, Huppermage 33285/33286, Ouginak 33498/33499, Forgelance 33221/33633.
   - Entidades especiales: bombas 31561-31563 y 32865; máscara Grimace 34754; torretas 31926/31928/31930; portal 33092; runas 33405-33408; Roquet 33907; lanza 37139. El muro de bombas usa `GDC` con la piel de celda `Haaaaaaaaa3005;`.
   - En combate son los paquetes nativos `GA` con efectos. Los hechizos modernos llevan ids propios (`ModernSpellRegistry`).
@@ -370,7 +370,7 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
   - a la derecha: ficha del modelo con nivel, pods, pestañas Effets / Conditions / Panoplie, tabla de ofertas x1/x10/x100 con «Acheter» y «Prix moyen»;
   - abajo: «Porte monnaie», Mode vente, **Statistiques** y Fermer.
 - **Paquetes**:
-  - **Nativos**: `EHT<cat>` (modelos de la categoría), `EHl<template>` (ofertas), `EHP<template>` (precio medio), `EHB<línea>|<cant>|<precio>` (compra), `EHm±`/`EHM±` (actualizaciones). Ver `GameClient.java:3530-3660`. **VERIFICADO.** Particularidades:
+  - **Nativos**: `EHT<cat>` (modelos de la categoría), `EHl<template>` (ofertas), `EHP<template>` (precio medio), `EHB<línea>|<cant>|<precio>` (compra), `EHm±`/`EHM±` (actualizaciones). Ver `GameClient.java:3547-3677`. **VERIFICADO.** Particularidades:
     - piedras de alma llenas: `EHl` va por `parseSouls` (`:3584-3588`);
     - `EHP<id>|0` si es un monstruo o el modelo no existe (`:3610-3614`);
     - HDV global con `HDV_GLOBAL` (`World.getHdv(-1)`).
@@ -444,7 +444,7 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
   Los retos de combate se muestran en una ventana compacta al pasar el ratón.
 - **Captura**: `succes.png`. «Succès · <personaje>», «Suivis (0/3)», cofre con contador, insignia de puntos (52), lista de categorías con porcentaje, búsqueda con OK, borrar y «État», y tarjetas ilustradas por categoría con barra de progreso.
 - **Paquetes**:
-  - C→S **comando de chat**: `BM*|.succes <args>|`. **VERIFICADO (loader AS2)**: `'BM*|.succes '` + args + `'|'` por `api.network.send`, con un antirrebote de 150 ms en el cliente y en el servidor (`AchievementRuntime.java:190`).
+  - C→S **comando de chat**: `BM*|.succes <args>|`. **VERIFICADO (loader AS2)**: `'BM*|.succes '` + args + `'|'` por `api.network.send`, con un antirrebote de 150 ms en el cliente y en el servidor (`AchievementRuntime.java:208`).
 
     | Args | Efecto |
     |---|---|
@@ -456,7 +456,7 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
     | `lot <id,id,…>` | Reclamar en lote (hasta 256) |
     | `suivis <id,id,id>` | Datos de los fijados (hasta 3) |
 
-  - S→C (`AchievementRuntime.java:159-224`). Estado: `NOT_STARTED=0`, `IN_PROGRESS=1`, `COMPLETED=2`, `CLAIMED=3` (`AchievementEngine.java:9`).
+  - S→C (`AchievementRuntime.java:177-242`). Estado: `NOT_STARTED=0`, `IN_PROGRESS=1`, `COMPLETED=2`, `CLAIMED=3` (`AchievementEngine.java:9`).
     - `ZHA|N|<charId>|<nº reclamables>`.
     - `ZHA|L2|<charId>|<page>|<pages>|<cat>|<filter>|<enc(líneas "cat~hechos~total~puntos" separadas por \n)>|<enc("x / y terminés")>|<puntos>|<enc(query)>|<id;enc(nombre);estado;hechos/total;nivel;puntos;sourceId;enc(desc);porcentaje>` × 7 por página.
     - `ZHA|D|<charId>|<id>|<enc nombre>|<estado>|<enc desc>|<enc objetivos "label : v / n" separados por \n>|<enc recompensa>|<enc alcance>|<enc condiciones>`.
@@ -480,7 +480,7 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
     - `bestiary/index.xml` → `<bestiary schema="1" generated="…" count="1440"><monster id name min max type family areas zones/>…`;
     - `bestiary/monsters/<id>.xml` → `<monster id name gfx type family portrait><locations><location kind name/></locations><context enabled multiplier prospecting pity/><grade index level><stat name value icon/>…<resistance name value icon/>…<drop id name source="Classique|SmartLoot" rate pp quantity/>…</grade>…`.
   - `encyclopedia/drops.xml` → lista `<item id/>` para Equipos, Consumibles, etc. (**INFERIDO**: las otras pestañas usan los datos lang de objetos filtrados por esa lista).
-  - **Bestiario antiguo** por paquetes, que sigue en el servidor (**VERIFICADO**, `GameClient.java:970-1011, 1470-1749`):
+  - **Bestiario antiguo** por paquetes, que sigue en el servidor (**VERIFICADO**, `GameClient.java:983-1024, 1470-1749`):
     - C→S `XE<monsterId>` → S→C `XE<id>|<kamasMin>-<kamasMax>|<itemId>,<condición>#<pct>#<cantidad>;…|<pdv>~<pa>~<pm>~<nivel>,<resis>~<spellId@lvl,…>~<xp>|…` (un bloque por grado);
     - `Xe<id>` → bandera de mapa (`GAME_SEND_FLAG_PACKET`) y mensaje de chat;
     - `XN` → `XF<id,id,…>` (monstruos posibles en el mapa);
@@ -517,7 +517,7 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
 - **Paquetes**:
   - Activar: uso de objeto nativo (`OU…`).
   - En combate: el **protocolo de cambio de control** de §3.17 (`Player.setCurrentCompagnon` y `QuestCompanion*`).
-  - Pasar turno con un controlado: `Gt` se aplica al compañero si es su turno (`GameClient.java:6389-6398`).
+  - Pasar turno con un controlado: `Gt` se aplica al compañero si es su turno (`GameClient.java:6406-6415`).
 - **Assets**: `demonis/images/sorts/compagnons/27242..27265.png` (24 iconos). El sprite de combate reutiliza Mini Nuit.
 - **Lógica**: en el servidor. **Dificultad**: media (depende de §3.17). **Reparto**: Opus junto con §3.17.
 
@@ -559,31 +559,31 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
 - **Paquetes**: **VERIFICADO**:
   - C→S `xE<n>|<icon>|<nombre 3-20, sin \r\n\0*<>>`: crea o renombra (`xE` sobre uno existente **solo renombra**; mantiene los objetos).
   - C→S `xS<n>`: guarda el equipo actual en el conjunto existente (huecos 0..16).
-  - C→S `xL<n>`: equipar. Bloqueado en el mapa 12277 y en Gladiatrool (`GameClient.java:1309-1312`).
+  - C→S `xL<n>`: equipar. Bloqueado en el mapa 12277 y en Gladiatrool (`GameClient.java:1322-1325`).
   - C→S `xD<n>`: borra el conjunto y quita sus accesos rápidos (`OrR<pos>`).
   - S→C `xC<n>|<icon>|<nombre>` tras guardar, o `xC<n>|0|` tras borrar. Al entrar llega uno por conjunto (`SocketManager.java:205-208`).
-  - Se rechaza si el personaje no está disponible: combate, intercambio, muerto… (`HeroTeamActions.unavailable`). Ver `GameClient.java:1362-1394`.
-  - Barra de objetos (`GameClient.java:8505-8577`):
+  - Se rechaza si el personaje no está disponible: combate, intercambio, muerto… (`HeroTeamActions.unavailable`). Ver `GameClient.java:1375-1407`.
+  - Barra de objetos (`GameClient.java:8525-8597`):
     - C→S `OrA<pos 1-30>;<guid>` → S→C `OrA<pos>;<templateId>;<efectos>`;
     - C→S `OrA<pos>;<-n>` (conjunto) → S→C `OrA<pos>;<-n>;QS`;
     - C→S `OrM<old>;<new>` → S→C `OrR<old>` + `OrA<new>;…`;
     - C→S `OrR<pos>` → S→C `OrR<pos>`.
     - Al entrar, un `OrA…` por entrada (`client/Player.java:223-247, 2592-2597`).
-  - Formato antiguo de Demonis, que el servidor todavía acepta: `XSC<n>|<name>|<icon>|<guid,pos;…>`, `XSU<n>` y `XSB<n>` (`GameClient.java:1452-1468`). **INFERIDO**: no lo usa el loader actual.
+  - Formato antiguo de Demonis, que el servidor todavía acepta: `XSC<n>|<name>|<icon>|<guid,pos;…>`, `XSU<n>` y `XSB<n>` (`GameClient.java:1465-1481`). **INFERIDO**: no lo usa el loader actual.
 - **UI**: los QuickSets nativos de 1.43.7 en el inventario. Desde 1.8.53 se pueden arrastrar a la barra de objetos (`combat-ux-1853.html`).
 - **Dificultad**: media (arrastrar y soltar más la barra). **Reparto**: SWE-2 el protocolo; Sonnet el arrastrar y soltar.
 
 ### 3.14 Navegación: Autopilot, barras de borde, «Atacar» y archimonstruos
 
-- **Autopilot**: doble clic en una coordenada del mapa M o del minimapa → C→S `YAP|<x>|<y>` (`GameClient.java:437-453`). Con **Ctrl** pulsado, el cliente no manda `YAP` sino el teletransporte de MJ nativo (`Basics.autorisedMoveCommand`; **INFERIDO** el paquete exacto, `BaM…`).
+- **Autopilot**: doble clic en una coordenada del mapa M o del minimapa → C→S `YAP|<x>|<y>` (`GameClient.java:442-458`). Con **Ctrl** pulsado, el cliente no manda `YAP` sino el teletransporte de MJ nativo (`Basics.autorisedMoveCommand`; **INFERIDO** el paquete exacto, `BaM…`).
   - El servidor calcula la ruta y **mueve al personaje mandando `GA0;1;<id>;a<celda><camino>` al mapa** (`GameClient.java` `startAutopilotMovement`). El cliente tiene que animarlo y responder `GKK<actionId>` como en cualquier movimiento.
   - Cualquier `GA001` del jugador cancela el Autopilot. C→S `YAC` lo cancela de forma explícita.
   - Comandos: `.autopilot <mapId>|cancel`, `.edge <dir>` y `.navinfo` (`CommandPlayer.java:61-115`).
-- **Barras de cambio de mapa** (bordes): al cargar un mapa fuera de combate, el cliente manda C→S `YEQ` → S→C `YEM|<mapId>|<dir>:<celda>,…`, con `dir ∈ gauche|droite|haut|bas` (`GameClient.java:528-549`, `WorldNavigation.java:638-663`). Ejemplo: `YEM|7438|gauche:15,haut:3`.
+- **Barras de cambio de mapa** (bordes): al cargar un mapa fuera de combate, el cliente manda C→S `YEQ` → S→C `YEM|<mapId>|<dir>:<celda>,…`, con `dir ∈ gauche|droite|haut|bas` (`GameClient.java:541-562`, `WorldNavigation.java:667-692`). Ejemplo: `YEM|7438|gauche:15,haut:3`.
   - El cliente pinta zonas en los bordes y marcadores con forma de sol.
   - Clic en una zona → C→S `YED|<dir>` (se aceptan `left/right/top/bottom` y equivalentes en francés).
   - Se ocultan en combate y en modo espectador, y no se recrean si llega tarde una respuesta de mapa (1.8.26).
-- **Atacar un grupo concreto**: menú contextual del grupo → C→S `YAM|<groupId>` y después el cliente camina hasta él. El servidor recuerda el objetivo y arranca el combate cuando el personaje llega adyacente (`GameClient.java:343-379, 414-435`).
+- **Atacar un grupo concreto**: menú contextual del grupo → C→S `YAM|<groupId>` y después el cliente camina hasta él. El servidor recuerda el objetivo y arranca el combate cuando el personaje llega adyacente (`GameClient.java:346-382, 414-435`).
 - **Archimonstruos**: S→C `YAM|<groupId,groupId,…>` (vacío = ninguno) llega **después de cada `GM` de grupos de monstruos** (`SocketManager.java:356-361, 565-590`). El cliente dibuja `demonis/archimonstre.png` encima del grupo. El logo sigue al grupo y se oculta con algunas ventanas y en combate.
   - Ojo: **`YAM|` va en los dos sentidos con significados distintos.**
 - **Dificultad**: media (zonas de borde, marcadores y ruta animada). **Reparto**: SWE-2 con tests de protocolo. Las zonas de borde en Pixi tienen una dificultad visual baja y media.
@@ -607,7 +607,7 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
 ### 3.17 Cambio de control en combate (invocaciones controladas, compañeros, OneWindows)
 
 - **Qué hace**: cuando le toca a una entidad que controla el jugador (Roublabot, Roquet, compañero, o el turno de un esclavo con OneWindows), el cliente **cambia de identidad**: barra de hechizos, PA y PM, y acciones de esa entidad.
-- **Paquetes S→C**: **VERIFICADO**, `Fight.java:2030-2055` y `SocketManager.java`:
+- **Paquetes S→C**: **VERIFICADO**, `Fight.java:2035-2060` y `SocketManager.java`:
   1. `SC`. **INFERIDO**: limpia la barra de hechizos.
   2. `AB<id>|<nombre>|<nivel>|<clase>|<sexo>|<gfx>|<c1>|<c2>|<c3>|…`: identidad (`SEND_AB_LEADER_OPTI`, `:3067`).
   3. Para invocaciones obligatorias: el `GM` del luchador.
@@ -619,13 +619,13 @@ Formato fijo de cada ficha: **Qué hace · Captura · Paquetes · UI actual · A
   9. `SL…` otra vez.
   10. `XC<nInvoc>,<nInvocMax>|<id;id;…>`: invocaciones controlables (`:3127-3140`).
   
-  Al terminar: `ResetOneWindow` (`Fight.java:1984-2010`) y `AI<idPropio>` + `Aa<idPropio>` (`:4712-4720`).
-- **C→S**: las acciones normales (`GA300`, `GA001`, `Gt`). El servidor las aplica al luchador controlado (`GameClient.java:6571-6590`, `getControlledInvocationForCurrentTurn`).
+  Al terminar: `ResetOneWindow` (`Fight.java:1989-2015`) y `AI<idPropio>` + `Aa<idPropio>` (`:4712-4720`).
+- **C→S**: las acciones normales (`GA300`, `GA001`, `Gt`). El servidor las aplica al luchador controlado (`GameClient.java:6588-6607`, `getControlledInvocationForCurrentTurn`).
 - **Dificultad**: **alta** (estado de combate muy delicado). Es necesaria para jugar Roublard, Ouginak y los compañeros. **Reparto**: Opus, con golden tests grabados por el oráculo.
 
 ### 3.18 UX de combate: colocación, resultado compacto, modo Criaturas, resistencias con color, lanzar sobre uno mismo, retos
 
-- **Colocación**: **VERIFICADO**, `GameClient.java:6387-6416` y `Fight.java:4226-4257`:
+- **Colocación**: **VERIFICADO**, `GameClient.java:6404-6433` y `Fight.java:4235-4266`:
   - C→S `Gm<fighterId>`: intercambiar posición con ese aliado;
   - C→S `Gm<fighterId>;<cell>`: mover a un personaje que controlo (mismo grupo, misma IP, sin estar listo, celda de inicio);
   - UI: arrastrar y soltar, y clic derecho sobre un aliado.
@@ -654,12 +654,12 @@ Todos se mandan como chat nativo `BM*|.<comando> [args]|`. Despacho en `CommandP
 
 | Función | Paquetes (VERIFICADO salvo que diga otra cosa) | Nota para el cliente nuevo |
 |---|---|---|
-| Cambiar de personaje sin contraseña | C→S `HS` → S→C `HS<ticket>` y el game cierra. Después, al login, `#S\n<ticket>` (`GameClient.java:308-314, 557-586`) | Necesario. «Cambiar de personaje» en Héroes también lo usa (**INFERIDO**) |
+| Cambiar de personaje sin contraseña | C→S `HS` → S→C `HS<ticket>` y el game cierra. Después, al login, `#S\n<ticket>` (`GameClient.java:311-317, 557-586`) | Necesario. «Cambiar de personaje» en Héroes también lo usa (**INFERIDO**) |
 | Títulos | C→S `Xt` → lista `id,T;` o `id,precio;` (`:1184-1200`); C→S `XT<id>;…` (`:1054`) | **INFERIDO**: heredado de 1.34; confirmar con el oráculo si el loader lo usa |
 | Navegar entre mercaderes | C→S `XM<nombre>;<atrás true/false>` → `ECK4…` + lista (`:1014-1052`) | Heredado; baja prioridad |
 | Panel de tienda, puntos, colores y nombre | C→S `wa`, `wc`, `wg`, `wn`… → `wEa;<precio>`… (`:588-760`) | Heredado de 1.34. **INFERIDO**: no está en la UI actual |
 | Cambiar el nombre | C→S `XSN…` (`:1455-1457`); S→C `AlEr` (`Player.java:1675`) | Rara |
-| Almanax, Ornamentos, Koliseo, Ladder, tienda dentro del juego | `z…`/`k…` ignorados (`GameClient.java:300-305, 551-555`) | **No existen en Demonis.** No hay que implementarlos |
+| Almanax, Ornamentos, Koliseo, Ladder, tienda dentro del juego | `z…`/`k…` ignorados (`GameClient.java:303-308, 551-555`) | **No existen en Demonis.** No hay que implementarlos |
 | Bots del «mundo vivo» | Solo en el servidor (`feature/bot/WorldBotManager.java`); `.botinfo` | **INFERIDO**: se ven como jugadores normales (`GM`) |
 | Estrellas de los grupos | Solo en el servidor (`feature/stars/StarPersistenceManager.java`) | Se ven en el `GM` nativo de los grupos |
 | Diálogos de PNJ largos con scroll | Nativos | UI: texto desplazable y lista de respuestas con su propio scroll |

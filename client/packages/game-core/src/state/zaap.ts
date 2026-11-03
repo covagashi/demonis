@@ -21,7 +21,7 @@ export interface ZaapDestination {
 /**
  * Ventana abierta por `WC` (zaap) o `Wc` (zaapi). `pending` es el mapa pedido con `WU`/`Wu` que
  * aún no tiene respuesta (`GDM`, `WUE` o los 5 s de silencio: el servidor no contesta sin kamas,
- * al mapa actual ni a un zaap desconocido, `client/Player.java:5637-5650`); `pendingAt` es el
+ * al mapa actual ni a un zaap desconocido, `client/Player.java:5642-5655`); `pendingAt` es el
  * `now` del envío. `saveMapId` solo existe en el zaap.
  */
 export interface ZaapOpenState {

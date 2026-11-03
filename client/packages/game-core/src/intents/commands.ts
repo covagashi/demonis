@@ -1,8 +1,8 @@
 /**
  * Cola de comandos de chat (sprint 27, T2). Los comandos `.xxx` viajan como chat general
  * (`BM*|<texto>|`, igual que `say`) y el servidor descarta con `M10` todo mensaje a `*` que llegue
- * a menos de 500 ms del anterior (`02-game/src/game/GameClient.java:2262-2266`); además
- * `AchievementRuntime.java:190` ignora en silencio un `.succes` a menos de 150 ms del anterior.
+ * a menos de 500 ms del anterior (`02-game/src/game/GameClient.java:2276-2280`); además
+ * `AchievementRuntime.java:208` ignora en silencio un `.succes` a menos de 150 ms del anterior.
  * La cola separa todos los envíos a `*` al menos `COMMAND_SPACING_MS` y comparte
  * `ChatState.lastSendAt["*"]` con `say`, así que un mensaje reciente también retrasa el comando.
  */
@@ -124,7 +124,7 @@ export function runCommandIntent(
     return refuse(state, "invalid");
   }
   // `|` y `ù` los trocea el protocolo; `<` y `>` los quita el servidor de todo el paquete
-  // (`GameClient.java:2253-2256`).
+  // (`GameClient.java:2267-2270`).
   if (/[|ù<>]/.test(text)) return refuse(state, "charset");
   if (text.length > COMMAND_MAX_LENGTH) return refuse(state, "length");
   if (!state.chat.channels.includes("*")) return refuse(state, "channelOff");

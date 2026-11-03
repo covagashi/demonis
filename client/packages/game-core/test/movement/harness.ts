@@ -16,7 +16,7 @@ import {
 
 export const OWN_ID = 38;
 
-/** Alta `GM` de un jugador (formato de `Player.java:2618-2688`; campos 0..21). */
+/** Alta `GM` de un jugador (formato de `Player.java:2619-2689`; campos 0..21). */
 export function playerGm(id: number, cell: number, dir = 1): string {
   const fields = [
     String(cell),

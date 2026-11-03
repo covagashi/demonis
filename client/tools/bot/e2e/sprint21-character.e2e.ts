@@ -283,7 +283,7 @@ describe("sprint21", () => {
       await bs.waitForState((s) => s.spells.byId.get(spell.id)?.level === 2, {
         timeoutMs: 3000,
       });
-      // El servidor manda `As` tras `SUK` (`game/GameClient.java:10016-10018`): subir de nivel 1
+      // El servidor manda `As` tras `SUK` (`game/GameClient.java:10038-10040`): subir de nivel 1
       // a 2 cuesta 1 punto.
       await bs.waitForState((s) => s.stats?.spellPoints === points - 1, {
         timeoutMs: 3000,

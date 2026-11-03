@@ -75,7 +75,7 @@ export function reduceExchangeRequestError(
     };
   }
   // `ER19`, `ER17` y `ER20` mandan `ECK` y luego un `EREO` espurio con el intercambio ya
-  // abierto (GameClient.java:5674-5684, sin `return`; `docs/server-issues.md`): se ignora.
+  // abierto (GameClient.java:5691-5701, sin `return`; `docs/server-issues.md`): se ignora.
   if (state.exchange.phase === "open") return state;
   return { ...state, exchange: { ...state.exchange, lastError: packet.code } };
 }

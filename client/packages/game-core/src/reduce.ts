@@ -186,7 +186,7 @@ function reducePacket(
     case "char.selectError":
       return reduceAccount(state, packet);
     case "char.selected": {
-      // `JS`/`JX`/`JO` llegan justo después de `ASK` (client/Player.java:2427-2436).
+      // `JS`/`JX`/`JO` llegan justo después de `ASK` (client/Player.java:2428-2437).
       const next = reduceCharacter(state, packet);
       return next === state ? state : { ...next, jobs: { list: [] } };
     }

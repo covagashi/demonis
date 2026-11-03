@@ -1,6 +1,6 @@
 /**
  * Intenciones de amigos y enemigos (sprint 23 T3). Envían `FA`, `FD`, `FL`, `FO`, `iA`, `iD` e
- * `iL` (`game/GameClient.java:6158-6270,8362-8470`, en `02-game/src`). El servidor resuelve los
+ * `iL` (`game/GameClient.java:6175-6287,8382-8490`, en `02-game/src`). El servidor resuelve los
  * nombres; aquí solo se validan por forma, como `partyInvite`.
  */
 

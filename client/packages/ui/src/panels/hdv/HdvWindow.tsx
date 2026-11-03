@@ -14,7 +14,7 @@
  * Modo venta (T7): con `info.mode === "sell"` el cuerpo es `SellPanel` (bolsa, formulario con la tasa
  * y «Tus objetos en venta») y el pie cambia a «Modo compra» y «Mis ventas».
  * - `onSellMode` / `onBuyMode`: cambiar de modo. El servidor cierra este intercambio y abre el otro
- *   (`ER10`/`ER11`, `GameClient.java:5627-5630, 5694-5699`); lo manda quien monta la ventana con
+ *   (`ER10`/`ER11`, `GameClient.java:5644-5647, 5694-5699`); lo manda quien monta la ventana con
  *   `hdvSwitchMode`. Sin ellos, el botón sale deshabilitado.
  * - `onStats(templateId)`: «Estadísticas» del modelo seleccionado (`MarketStats`). Sin él, o sin
  *   modelo seleccionado, deshabilitado.

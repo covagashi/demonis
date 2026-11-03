@@ -136,7 +136,7 @@ export async function resetCharacter(
     await run(`TP ${home.mapId} ${home.cellId} ${name}`, /a ete teleporte/);
 
     // `TP` contesta "a ete teleporte" aunque no ocurra: se verifica con el estado de la sesión.
-    // Al mismo mapa no llega `GDM` (client/Player.java:4176-4204), así que basta la respuesta.
+    // Al mismo mapa no llega `GDM` (client/Player.java:4177-4207), así que basta la respuesta.
     if (session !== null && wasElsewhere) {
       try {
         await session.waitForState(

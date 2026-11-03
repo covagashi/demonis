@@ -26,7 +26,7 @@ export interface AccountSecretQuestionPacket {
 
 /**
  * `ATK<cifrado>`: Demonis manda `ATK0`; con cifrado, `ATK1<clave32hex>`
- * (`02-game/src/game/GameClient.java:2155-2161`). `encrypted` = primer carácter distinto de
+ * (`02-game/src/game/GameClient.java:2168-2174`). `encrypted` = primer carácter distinto de
  * `0`; `key` = el resto tras ese carácter, solo si `encrypted` (si no, se omite).
  */
 export interface AccountTicketAcceptedPacket {
@@ -58,7 +58,7 @@ export interface AccountRestrictionsPacket {
 
 /**
  * `APK<nombre>`: respuesta a `AP` con un nombre aleatorio de `NameGenerator`
- * (`02-game/src/game/GameClient.java:1862-1868`).
+ * (`02-game/src/game/GameClient.java:1875-1881`).
  */
 export interface AccountRandomNamePacket {
   kind: "account.randomName";
@@ -85,7 +85,7 @@ function parseCommunity(line: string): AccountCommunityPacket {
   return { kind: "account.community", id: int(rest(line, "Ac"), "Ac.id") };
 }
 
-// game/GameClient.java:1862-1868
+// game/GameClient.java:1875-1881
 function parseRandomName(line: string): AccountRandomNamePacket {
   return {
     kind: "account.randomName",
@@ -98,7 +98,7 @@ function parseSecretQuestion(line: string): AccountSecretQuestionPacket {
   return { kind: "account.secretQuestion", question: rest(line, "AQ") };
 }
 
-// game/GameClient.java:2155-2161
+// game/GameClient.java:2168-2174
 function parseTicketAccepted(line: string): AccountTicketAcceptedPacket {
   const body = rest(line, "ATK");
   const mode = nonEmpty(body.charAt(0), "ATK.mode");
@@ -156,13 +156,13 @@ export const ACCOUNT_ENTRIES: readonly FamilyEntry<AccountPacket>[] = [
   {
     prefix: "APK",
     kind: "account.randomName",
-    source: "game/GameClient.java:1862-1868",
+    source: "game/GameClient.java:1875-1881",
     parse: parseRandomName,
   },
   {
     prefix: "ATK",
     kind: "account.ticketAccepted",
-    source: "game/GameClient.java:2155-2161",
+    source: "game/GameClient.java:2168-2174",
     parse: parseTicketAccepted,
   },
   {

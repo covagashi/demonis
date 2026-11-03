@@ -11,7 +11,7 @@ import { fail, int, rest } from "../fields";
  * `cMK<canal>|<idEmisor>|<nombre>|<mensaje>[|<datosObjetos>]`. `channel` es `""` (general), `F`
  * (privado recibido), `T` (privado enviado), `#`, `$`, `%`, `!`, `:`, `?`, `^`, `@` o `e`.
  * `itemsData` es todo lo que sigue al cuarto `|` (`""` si no hay): el servidor no reenvía los
- * datos de objetos en el canal general (`GameClient.java:2289`).
+ * datos de objetos en el canal general (`GameClient.java:2303`).
  */
 export interface ChatMessagePacket {
   kind: "chat.message";
@@ -105,7 +105,7 @@ function parseServerText(line: string): ChatServerPacket {
   return { kind: "chat.server", html: rest(line, "cs") };
 }
 
-// common/SocketManager.java:287-291,2102-2106; game/GameClient.java:2820-2830
+// common/SocketManager.java:287-291,2102-2106; game/GameClient.java:2834-2844
 function parseChannels(line: string): ChatChannelsPacket {
   const body = rest(line, "cC");
   const sign = body.charAt(0);
@@ -160,7 +160,7 @@ export const CHAT_ENTRIES: readonly FamilyEntry<ChatPacket>[] = [
     prefix: "cMK",
     kind: "chat.message",
     source:
-      "common/SocketManager.java:1274-1277,1291-1296,1750,2557; game/GameClient.java:2289,2311,2525-2526",
+      "common/SocketManager.java:1274-1277,1291-1296,1750,2557; game/GameClient.java:2303,2325,2539-2540",
     parse: parseMessage,
   },
   {
@@ -179,7 +179,7 @@ export const CHAT_ENTRIES: readonly FamilyEntry<ChatPacket>[] = [
     prefix: "cC",
     kind: "chat.channels",
     source:
-      "common/SocketManager.java:287-291,2102-2106; client/Player.java:2445",
+      "common/SocketManager.java:287-291,2102-2106; client/Player.java:2446",
     parse: parseChannels,
   },
   {
@@ -192,7 +192,7 @@ export const CHAT_ENTRIES: readonly FamilyEntry<ChatPacket>[] = [
     prefix: "M",
     kind: "info.server",
     source:
-      "common/SocketManager.java:2211-2214,2239-2242,2671-2674; game/GameClient.java:2279-2281",
+      "common/SocketManager.java:2211-2214,2239-2242,2671-2674; game/GameClient.java:2293-2295",
     parse: parseInfoServer,
   },
   {

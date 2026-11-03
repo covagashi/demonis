@@ -202,7 +202,7 @@ export interface FightState {
   result: FightResult | null;
   /**
    * Energía perdida en la derrota: `Im034;<energía>` que llega en pelea antes del `GE`
-   * (`onPlayerLoose`, `Fight.java:5148`, mandado antes que el `GE` de `:4917`; también al abandonar,
+   * (`onPlayerLoose`, `Fight.java:5172`, mandado antes que el `GE` de `:4917`; también al abandonar,
    * `:1695` y `:1815`, seguido de `GV`). `null` si no llegó.
    */
   energyLost: number | null;

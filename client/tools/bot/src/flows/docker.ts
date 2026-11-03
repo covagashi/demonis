@@ -1,6 +1,6 @@
 /**
  * Reinicio del contenedor `demonis-game` para que cachee el grupo MJ de `Dcuno`
- * (`02-game/src/kernel/Main.java:69` imprime `Server is ready ! Waiting for connection..`).
+ * (`02-game/src/kernel/Main.java:75` imprime `Server is ready ! Waiting for connection..`).
  * Los procesos hijos se lanzan con `spawn` sin shell; todo lo externo entra por `DockerDeps`.
  */
 

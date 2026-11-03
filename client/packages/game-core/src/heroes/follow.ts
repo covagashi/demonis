@@ -36,7 +36,7 @@ export const FOLLOW_STAGGER_MS = 45;
 export const FOLLOW_SETTLE_TIMEOUT_MS = 20_000;
 /** Rutas del maestro que se guardan (una por mapa, la última). */
 const ROUTES_KEPT = 32;
-/** Gfx del fantasma (`client/Player.java:6301, 7000`). */
+/** Gfx del fantasma (`client/Player.java:6306, 7000`). */
 const GHOST_GFX = 8004;
 
 /** Ocupación leída del estado de la sesión (paso 2 de T8). */
@@ -163,7 +163,7 @@ export function createWorldFollow(options: WorldFollowOptions): WorldFollow {
     return saved === undefined || saved.enabled;
   }
 
-  /** Valor de `world-follow` para la fila (`HeroTeamActions.java:69`). */
+  /** Valor de `world-follow` para la fila (`HeroTeamActions.java:70`). */
   function followValue(row: HeroSessionView): "0" | "1" | "legacy" {
     if (!follow().enabled || !memberEnabled(row)) return "0";
     return follow().graphics === "legacy" ? "legacy" : "1";

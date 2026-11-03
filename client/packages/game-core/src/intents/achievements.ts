@@ -2,7 +2,7 @@
  * Intenciones de logros (sprint 27 T3). Todas devuelven efectos `{ type: "command", text, key? }`
  * que ejecuta la cola de comandos de la sesión (`intents/commands.ts`, T2): el antiflood del canal
  * general (500 ms) y el de `.succes` (150 ms) los resuelve la cola. El texto del comando lo arma
- * `out.demonis.achievementCommand`. Fuente: `feature/achievements/AchievementRuntime.java:184-202`.
+ * `out.demonis.achievementCommand`. Fuente: `feature/achievements/AchievementRuntime.java:202-220`.
  */
 
 import { type AchievementArgs, out } from "@dc/protocol";
@@ -31,13 +31,13 @@ export const ACHIEVEMENT_KEYS = {
   pinned: "ach.pinned",
 } as const;
 
-/** Rangos del servidor (`AchievementRuntime.java:204-206`). */
+/** Rangos del servidor (`AchievementRuntime.java:222-224`). */
 const PAGE_MAX = 999;
 const FILTER_MAX = 7;
 /** Tope de ids en `lot` y en `suivis` (`AchievementPresentation.java:21-26`). */
 export const ACHIEVEMENT_BATCH_MAX = 256;
 export const ACHIEVEMENT_PINNED_REFRESH_MAX = 3;
-/** Mapa donde el servidor no deja reclamar (`AchievementRuntime.java:146`). */
+/** Mapa donde el servidor no deja reclamar (`AchievementRuntime.java:164`). */
 const NO_CLAIM_MAP = 13000;
 
 const isCount = (n: unknown, max: number): n is number =>

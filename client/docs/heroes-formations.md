@@ -16,7 +16,7 @@ celda de cada uno antes de pedir la del siguiente.
 
 ## 1. Coordenadas
 
-Todo se cuenta en las coordenadas lógicas de C5 (`cellToXY`, `xyToCell`; `PathFinding.java:2279-2292,
+Todo se cuenta en las coordenadas lógicas de C5 (`cellToXY`, `xyToCell`; `PathFinding.java:2278-2291,
 2631-2634`). En pantalla, `x+1` es abajo a la derecha (dirección 1, `+w`) e `y+1` abajo a la izquierda
 (dirección 3, `+(w-1)`). Cada dirección de `directionBetween` tiene un vector lógico fijo, el mismo
 para cualquier ancho porque `xyToCell` es lineal:

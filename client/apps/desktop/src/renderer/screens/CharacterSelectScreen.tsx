@@ -25,7 +25,7 @@ import { PreGameFrame } from "./PreGameFrame";
 import shared from "./preGame.module.css";
 import { SafeImage } from "./SafeImage";
 
-/** Máximo de personajes por cuenta (`GameClient.java:1921`). */
+/** Máximo de personajes por cuenta (`GameClient.java:1934`). */
 export const MAX_CHARACTERS = 5;
 
 const selectState = (s: SessionState | null): SessionState | null => s;

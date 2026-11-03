@@ -3,8 +3,8 @@ import { fail, int, rest } from "../fields";
 
 /**
  * Diario de misiones nativo (sprint 29 T2): `QL` y `QS`. Fuentes relativas a `02-game/src/`:
- * `game/GameClient.java:9972-9984` (`parseQuestData`, despachado desde `:270`),
- * `common/SocketManager.java:2900-2915`, `client/Player.java:7335-7346` y `quest/Quest.java:139-178`.
+ * `game/GameClient.java:9994-10006` (`parseQuestData`, despachado desde `:270`),
+ * `common/SocketManager.java:2900-2915`, `client/Player.java:7340-7351` y `quest/Quest.java:139-178`.
  * Las misiones de Frigost (ids 530 a 778) comparten la lista con las nativas.
  */
 
@@ -53,7 +53,7 @@ function optionalInt(text: string | undefined, what: string): number | null {
   return text === undefined || text === "" ? null : int(text, what);
 }
 
-// common/SocketManager.java:2900-2905; client/Player.java:7335-7346
+// common/SocketManager.java:2900-2905; client/Player.java:7340-7351
 function parseQuestList(line: string): QuestListPacket {
   const body = rest(line, "QL");
   if (!body.startsWith("+")) fail("QL: falta el + inicial");

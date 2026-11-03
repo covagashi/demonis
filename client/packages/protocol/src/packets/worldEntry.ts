@@ -3,7 +3,7 @@ import { fail, int, rest } from "../fields";
 
 /**
  * Paquetes de entrada al juego que no tenían parser (sprint 32 T4.1, huecos H01 a H03 de
- * `docs/parity/review.md`): `eL`, `ZS` y `al`. Los manda `Player.java:2444-2449` justo después de
+ * `docs/parity/review.md`): `eL`, `ZS` y `al`. Los manda `Player.java:2445-2450` justo después de
  * `ASK`. Fuentes relativas a `02-game/src/`.
  */
 
@@ -32,7 +32,7 @@ export interface SubareaAlignment {
 
 /**
  * `al|<subárea>;<alineación>|...`: estado de las subáreas conquistables
- * (`common/SocketManager.java:293-297`, `game/world/World.java:1168-1180`). Va con la conquista,
+ * (`common/SocketManager.java:293-297`, `game/world/World.java:1172-1184`). Va con la conquista,
  * excluida del cliente: se parsea y el núcleo lo ignora.
  */
 export interface ConquestSubareasPacket {
@@ -66,7 +66,7 @@ function parseAlignment(line: string): CharAlignmentPacket {
   };
 }
 
-// common/SocketManager.java:293-297; game/world/World.java:1168-1180
+// common/SocketManager.java:293-297; game/world/World.java:1172-1184
 function parseSubareas(line: string): ConquestSubareasPacket {
   const body = rest(line, "al");
   if (!body.startsWith("|")) fail("al: se esperaba `|` tras el prefijo");
@@ -94,14 +94,14 @@ export const WORLD_ENTRY_ENTRIES: readonly FamilyEntry<WorldEntryPacket>[] = [
   {
     prefix: "ZS",
     kind: "char.alignment",
-    source: "common/SocketManager.java:281-285; client/Player.java:2444",
+    source: "common/SocketManager.java:281-285; client/Player.java:2445",
     parse: parseAlignment,
   },
   {
     prefix: "al",
     kind: "conquest.subareas",
     source:
-      "common/SocketManager.java:293-297; game/world/World.java:1168-1180",
+      "common/SocketManager.java:293-297; game/world/World.java:1172-1184",
     parse: parseSubareas,
   },
 ];

@@ -1,7 +1,7 @@
 /**
  * Reducers de zaap y zaapi (sprint 24 T2): `WC`, `Wc`, `WV`, `Wv`, `WUE`, el `GDM` que cierra
  * un viaje pendiente y el tiempo de espera de `WU`/`Wu`. Fuentes relativas a `02-game/src/`:
- * `common/SocketManager.java:2243-2273`, `client/Player.java:5345-5368,5637-5690,5765-5830`.
+ * `common/SocketManager.java:2243-2273`, `client/Player.java:5350-5373,5642-5695,5770-5835`.
  */
 
 import type { PacketOf } from "@dc/protocol";

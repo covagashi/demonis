@@ -1,11 +1,11 @@
 /**
  * Terreno moderno de la 1.8.102 (sprint 17 T3b). En los mapas 15x21 que admite
- * `ModernTerrainCells.admits` (`02-game/src/area/map/ModernTerrainCells.java:13-16`: ancho 15,
+ * `ModernTerrainCells.admits` (`02-game/src/area/map/ModernTerrainCells.java:13-21`: ancho 15,
  * alto 21, `REVISION[id] == fecha del mapa` y datos para el id), el constructor de `GameCase`
  * (`area/map/GameCase.java:91-96`) sustituye, celda a celda (ids 0..594):
  *  - la altura por `terrain.floor * 27f / 860f` (aritmética `float`: `Math.fround`), que solo usa
- *    la línea de visión (`PathFinding.java:2563-2666`);
- *  - la caminabilidad: en la copia de pelea (`GameMap.getMapCopy`, `GameMap.java:880-901`)
+ *    la línea de visión (`PathFinding.java:2562-2665`);
+ *  - la caminabilidad: en la copia de pelea (`GameMap.getMapCopy`, `GameMap.java:889-910`)
  *    `walkable = terrain.fight` y `isWalkable(..., inFight=true, ...)` devuelve `terrain.fight`
  *    (`GameCase.java:117-119`); fuera de pelea `walkable = terrain.roleplay`.
  *
@@ -116,7 +116,7 @@ export interface ModernTerrainHeader {
   height: number;
 }
 
-/** `ModernTerrainCells.admits` (`ModernTerrainCells.java:13-16`): los datos o `null`. */
+/** `ModernTerrainCells.admits` (`ModernTerrainCells.java:13-21`): los datos o `null`. */
 export function admitModernTerrain(
   h: ModernTerrainHeader,
 ): ModernTerrainMap | null {

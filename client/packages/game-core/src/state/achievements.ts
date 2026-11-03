@@ -56,7 +56,7 @@ export interface AchievementsState {
   requested: AchievementRequest | null;
   /**
    * El servidor respondió por chat que el sistema de logros no está activado
-   * (`AchievementRuntime.java:189`; en el game Kotlin, `AchievementRuntime.kt:235`). Vuelve a
+   * (`AchievementRuntime.java:207`; en el game Kotlin, `AchievementRuntime.kt:235`). Vuelve a
    * `false` con cualquier paquete `ZHA`.
    */
   disabled: boolean;
@@ -80,7 +80,7 @@ export const ACHIEVEMENT_PINNED_MAX = 3;
 
 /**
  * Mensajes de «sistema de logros no activado». El game Java manda
- * `Le système de succès n'est pas activé.` (`AchievementRuntime.java:189`) y el Kotlin
+ * `Le système de succès n'est pas activé.` (`AchievementRuntime.java:207`) y el Kotlin
  * `El sistema de logros no está activado.` (`server/game/src/feature/achievements/
  * AchievementRuntime.kt:235`); llegan por `cs` (`chat.server`) dentro de un `<font>`.
  */

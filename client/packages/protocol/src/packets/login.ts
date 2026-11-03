@@ -92,7 +92,7 @@ export interface LoginServerErrorPacket {
 /**
  * `AYK<ip>:<puerto>;<ticket>` (`login/packet/ServerSelected.java:77`). En Demonis el ticket es
  * el id de cuenta (`account.getUUID()`) y el game lo lee con `Integer.parseInt`
- * (`02-game/src/game/GameClient.java:2134`); aquí se guarda como texto sin interpretar.
+ * (`02-game/src/game/GameClient.java:2147`); aquí se guarda como texto sin interpretar.
  */
 export interface LoginGameServerPacket {
   kind: "login.gameServer";

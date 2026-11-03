@@ -121,8 +121,8 @@ export interface MapObjectFrameEntry { cell: number; frame: number; interactive?
 
 | Forma | Ejemplo | Origen |
 |---|---|---|
-| Estado de objetos al entrar en el mapa (`GI`) o al cambiar uno | `GDF\|170;1;1\|230;1;1` | `common/SocketManager.java:1780-1788`, `area/map/GameMap.java:1662-1667` |
-| Mapa sin objetos (no se filtra: el `if` compara con `""`) | `GDF` | `GameMap.java:1662-1667`, `SocketManager.java:365-370` |
+| Estado de objetos al entrar en el mapa (`GI`) o al cambiar uno | `GDF\|170;1;1\|230;1;1` | `common/SocketManager.java:1780-1788`, `area/map/GameMap.java:1671-1676` |
+| Mapa sin objetos (no se filtra: el `if` compara con `""`) | `GDF` | `GameMap.java:1671-1676`, `SocketManager.java:365-370` |
 | Puertas, sin tercer campo | `GDF\|294;2\|309;2` | `area/map/entity/InteractiveDoor.java:178-201`, `SocketManager.java:2829-2893` |
 | Objetos de pelea, con `\|` final | `GDF\|294;1;0\|336;1;0\|` | `SocketManager.java:1795-1838` |
 

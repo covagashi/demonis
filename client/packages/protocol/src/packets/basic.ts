@@ -9,7 +9,7 @@ import { int, matchOrFail, rest, splitExact } from "../fields";
 /**
  * `BN[<texto>]`: acuse genérico (`common/SocketManager.java:1116-1126`). Casi siempre llega
  * pelado; `GAME_SEND_BN_OUT` añade un texto (`common/SocketManager.java:2930-2933`, llamado
- * desde `client/Player.java:7542,7546`). `text` es lo que sigue a `BN` (`""` si nada).
+ * desde `client/Player.java:7547,7551`). `text` es lo que sigue a `BN` (`""` si nada).
  */
 export interface BasicNoopPacket {
   kind: "basic.noop";
@@ -40,7 +40,7 @@ export interface BasicConsolePacket {
 }
 
 /**
- * `BT<ms>`: hora de referencia del servidor, respuesta a `BD` (`game/GameClient.java:2241-2247`:
+ * `BT<ms>`: hora de referencia del servidor, respuesta a `BD` (`game/GameClient.java:2255-2261`:
  * `Date.getTime() + 3600000`, es decir, la UTC+1 del servidor). El Flash la guarda en
  * `Basics.onReferenceTime` y de ella sale el ciclo día/noche (`docs/daynight.md`).
  */
@@ -49,7 +49,7 @@ export interface BasicServerTimePacket {
   ms: number;
 }
 
-/** `BD<año>|<mes 0-11>|<día>`: fecha del servidor, antes de `BT` (`game/GameClient.java:2241-2245`). */
+/** `BD<año>|<mes 0-11>|<día>`: fecha del servidor, antes de `BT` (`game/GameClient.java:2255-2259`). */
 export interface BasicDatePacket {
   kind: "basic.date";
   year: number;
@@ -65,7 +65,7 @@ export type BasicPacket =
   | BasicServerTimePacket
   | BasicDatePacket;
 
-// common/SocketManager.java:1116-1126,2930-2933; client/Player.java:7542,7546
+// common/SocketManager.java:1116-1126,2930-2933; client/Player.java:7547,7551
 function parseNoop(line: string): BasicNoopPacket {
   return { kind: "basic.noop", text: rest(line, "BN") };
 }
@@ -97,12 +97,12 @@ function parseConsole(line: string): BasicConsolePacket {
   };
 }
 
-// game/GameClient.java:2246 (GameServer.java:63-65 tiene otra variante, +2 h, que no se usa)
+// game/GameClient.java:2260 (GameServer.java:63-65 tiene otra variante, +2 h, que no se usa)
 function parseServerTime(line: string): BasicServerTimePacket {
   return { kind: "basic.serverTime", ms: int(rest(line, "BT"), "BT.ms") };
 }
 
-// game/GameClient.java:2245 (Calendar.MONTH va de 0 a 11)
+// game/GameClient.java:2259 (Calendar.MONTH va de 0 a 11)
 function parseDate(line: string): BasicDatePacket {
   const [year, month, day] = splitExact(rest(line, "BD"), "|", 3, "BD");
   return {
@@ -119,7 +119,7 @@ export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
     prefix: "BN",
     kind: "basic.noop",
     source:
-      "common/SocketManager.java:1116-1126,2930-2933; client/Player.java:7542,7546",
+      "common/SocketManager.java:1116-1126,2930-2933; client/Player.java:7547,7551",
     parse: parseNoop,
   },
   {
@@ -150,13 +150,13 @@ export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
   {
     prefix: "BT",
     kind: "basic.serverTime",
-    source: "game/GameClient.java:2241-2247",
+    source: "game/GameClient.java:2255-2261",
     parse: parseServerTime,
   },
   {
     prefix: "BD",
     kind: "basic.date",
-    source: "game/GameClient.java:2241-2245",
+    source: "game/GameClient.java:2255-2259",
     parse: parseDate,
   },
 ];

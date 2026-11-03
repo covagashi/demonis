@@ -236,7 +236,7 @@ Formularios contra `cleanControls`, `putComposition` y `heroesStore`.
 |---|---|---|---|
 | D1 | `HeroRow` sin campo de error | `HeroRow.lastError: string \| null` (código del último `connection-error`, se anula al conectar) | La tarjeta de T8 muestra «Error de conexión: <motivo>» hasta el siguiente intento |
 | D2 | `selectHeroCard` sin fase | `HeroCard.phase` | T8 pinta «Elige servidor» y «Elige personaje» desde la fase de la sesión |
-| D3 | `GameClient.java:392` para `YHQE1` | `GameClient.java:406` (y `:407-408` para `YHT|`/`YHQ|`, `:2841` para la réplica de diálogos) | El Java ya es 1.8.102 y las líneas se movieron; la referencia de `docs/research` es de la versión anterior |
+| D3 | `GameClient.java:397` para `YHQE1` | `GameClient.java:411` (y `:407-408` para `YHT|`/`YHQ|`, `:2841` para la réplica de diálogos) | El Java ya es 1.8.102 y las líneas se movieron; la referencia de `docs/research` es de la versión anterior |
 | D4 | Lista de funciones de `persistence.ts` | Añade `rosterWithSessions` | Regla «al guardar, si la fila tiene personaje, `label` = nombre del personaje» necesita una función con firma |
 | D5 | «Adaptador que carga y guarda las cuatro claves» | `heroesStore` maneja tres claves (`heroes.roster`, `heroes.preferences`, `heroes.controls`); las composiciones van dentro de `heroes.roster` | C2 solo tiene esas tres claves de Héroes |
 | D6 | `HeroLauncher` con `connectTeam` | Expone también `opener`, `closer`, `enableAll` y `dispose` | Ciclo gestor y lanzador (§2) y el paso 4 de T5 (activar con sesiones ya en el mundo) |
@@ -423,11 +423,11 @@ Cableado (orquestador del sprint 20, `controller.ts` y `HeroesHost.tsx`):
   `seq` vuelve a 1 al reconectar (test `team: a new TeamClient per connection epoch`). La
   principal que vuelve a entrar a mano en la misma sesión conserva su `epoch` y su cliente: el
   `seq` sigue subiendo, lo que el servidor acepta (solo exige que crezca por `GameClient`,
-  `HeroTeamActions.java:62`).
+  `HeroTeamActions.java:63`).
 - **`YHQE1` antes de `YHT`.** En la suscripción de cada sesión, `ensureHeroesEnabled` va ahora
   antes de `manager.receive`, y `enable()` manda `YHQE1` a todas las conexiones antes de crear
   los orquestadores: `createWorldFollow` sincroniza `world-follow` en cuanto ve una fila en el
-  mundo y el servidor ignora un `YHT` sin `YHQE1` (`GameClient.java:407`).
+  mundo y el servidor ignora un `YHT` sin `YHQE1` (`GameClient.java:412`).
 - **Foto del equipo.** Tras cada `manager.receive` aceptado, `dashboard.notify(id, ev)` (refresca en
   `world` y `fight-end`); `HeroesHost` llama a `dashboard.setPanelOpen(panelOpen)` en cada cambio
   del panel (refresco cada 10 s mientras está abierto). El planificador invalida al terminar.
@@ -690,7 +690,7 @@ devuelven acciones por callbacks; el pegamento vive en `apps/desktop/src/rendere
 | D14 | `HeroTeamReply` en el estado y `Promise<HeroTeamReply>` en `request` | Un solo tipo interpretado (§13.3) con `local` para los resultados sin servidor | Un nombre, dos usos; el planificador no reinterpreta JSON |
 | D15 | `snapshot()` del planificador = `{ running, plan, last }` | Añade `stage`; `plan.master` es `HeroIdentity` y `plan` lleva `stages`; `PlanResult.message` ya en español | T11 pinta «Etapa 2 de 5: …» y los resultados traducidos |
 | D16 | `TeamDashboard` con `read`, `relation` y `setPanelOpen` | Añade `get`, `notify(id, ev)`, `invalidate`, `snapshot`, `on("change")` y `close`; `relation` recibe el `SessionId` | El host le pasa los eventos `world`/`fight-end`, el planificador lo invalida y `useHeroTeam` necesita la instantánea |
-| D17 | Líneas de la 1.8.60 | 1.8.102: secuencia `HeroTeamActions.java:62` (no `:43`), uuid repetido `:61`, `grant` `:84-90`, reglas por acción `:92-133`, `unavailable` `:29-35`, `travel` `:39-54`; enganche de diálogos `GameClient.java:2873, 2877` (no `2837, 2841`); `YHQE1` `:406` | `Demonis/` es 1.8.102; comprobado con grep |
+| D17 | Líneas de la 1.8.60 | 1.8.102: secuencia `HeroTeamActions.java:63` (no `:43`), uuid repetido `:61`, `grant` `:84-90`, reglas por acción `:92-133`, `unavailable` `:29-35`, `travel` `:39-54`; enganche de diálogos `GameClient.java:2889, 2877` (no `2837, 2841`); `YHQE1` `:406` | `Demonis/` es 1.8.102; comprobado con grep |
 | D18 | `travel`: `refused` en mazmorra; tabla de mensajes | En la 1.8.102 `travel` exige el mismo grupo («Même groupe requis», `:44`), rechaza prisión y eventos (`:46`) y Gladiatrool (`:48`), y la mazmorra ya no es restricción (`:36-38`). Mensajes fuera de la tabla: «Regroupement interdit en prison ou pendant un événement», «Gladiatrool : utilisez le parcours de la partie», «Carte du maître rejointe (sans coût)» (la tabla dice «(règle native .tp, sans coût)»), «Téléportation non confirmée ; vérifier avant toute nouvelle action», «Ensembles natifs relus», «Consommables autorisés relus» y los dos «Quête Héros inchangée : …» (`HeroQuestSync.java:82, 86`) | T3 los traduce (los de misión por prefijo); `prepare` hace `group` antes de `travel`, así que el orden de etapas sigue valiendo |
 | D19 | `ERE<c>` → `lastError` | `ExchangeState.lastError`; sin intercambio, `ERE` crea uno en `closing` con `result: "cancelled"` (§13.5) | `ERE` llega también cuando la invitación falla y no hay intercambio |
 | D20 | `PartyState` con `leaderId` y `leaderName` | Ambos `number \| null` y `string \| null` | Una invitación sin grupo (§13.6) |

@@ -2,11 +2,11 @@ import { wireInt } from "./numbers";
 
 /** Emisores del diálogo con PNJ (sprint 22 T2). Fuentes relativas a `02-game/src/`. */
 export interface DialogOut {
-  /** `DC<idActor>` (`game/GameClient.java:2898,2936-2960`). */
+  /** `DC<idActor>` (`game/GameClient.java:2914,2952-2977`). */
   talk(actorId: number): string;
-  /** `DR<idPregunta>|<idRespuesta>` (`game/GameClient.java:3037-3053`). */
+  /** `DR<idPregunta>|<idRespuesta>` (`game/GameClient.java:3054-3070`). */
   answer(questionId: number, answerId: number): string;
-  /** `DV` (`game/GameClient.java:3146`). */
+  /** `DV` (`game/GameClient.java:3163`). */
   leave(): string;
 }
 

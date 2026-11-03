@@ -2,7 +2,7 @@
  * Codificación y expansión de caminos (contrato C5, sprint 11 T3).
  *
  * Fuentes: servidor `02-game/src/common/CryptManager.java:24-49` (códigos de celda) y
- * `game/GameClient.java:6636-6774` (`GA001` y difusión); VERIFICADO-CLIENTE
+ * `game/GameClient.java:6653-6791` (`GA001` y difusión); VERIFICADO-CLIENTE
  * `ank/battlefield/utils/Compressor.as:135-243` (`compressPath`, `makeLightPath`,
  * `makeFullPath`); `docs/research/04-reglas-cliente.md` §2.1-2.2.
  *

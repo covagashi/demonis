@@ -1,6 +1,6 @@
 /**
  * Reglas locales de equipamiento (sprint 21 T3). Solo evitan enviar algo imposible; decide el
- * servidor (`game/GameClient.java:8752`, `movementObject`, y `Player.java` al equipar).
+ * servidor (`game/GameClient.java:8772`, `movementObject`, y `Player.java` al equipar).
  *
  * Datos de `lang.items.I`: `u[plantilla] = { t: tipo, l: nivel, n: nombre }`,
  * `t[tipo] = { t: supertipo }` y `ss[supertipo] = [posiciones permitidas]` (por ejemplo

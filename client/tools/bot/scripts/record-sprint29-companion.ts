@@ -3,8 +3,8 @@
  *
  * Graba con el bot contra Demonis REAL (docker) el escenario `fixtures/scenarios/sprint29-companion-fight.jsonl`:
  * Dcuno (`dctest1`, MJ) con un compañero de Frigost activo pelea contra un grupo débil y, cuando le toca al
- * compañero, el servidor le pasa el control (`SC`, `AB`, `AI`, `SL`, `Aa`, `XC`; `fight/Fight.java:2025-2055`) y el
- * bot pasa su turno con `Gt` (`GameClient.java:6389-6398`). Sesiones:
+ * compañero, el servidor le pasa el control (`SC`, `AB`, `AI`, `SL`, `Aa`, `XC`; `fight/Fight.java:2030-2060`) y el
+ * bot pasa su turno con `Gt` (`GameClient.java:6406-6415`). Sesiones:
  *
  *   s1  Dcuno: `LEVEL 30`, `ITEM 172944 1` (signo sellado de Inferno) y `OU<guid>|||1` (`useItem`): el servidor
  *       cambia el sellado por el activo (172945) y manda `cs` «Compagnon sélectionné : Inferno…»

@@ -1,7 +1,7 @@
 /**
  * Intenciones del diálogo con PNJ (sprint 22 T2): `talkTo` -> `DC<idActor>`, `answer` ->
  * `DR<pregunta>|<respuesta>`, `leaveDialog` -> `DV`
- * (`game/GameClient.java:2898,3001,3037-3053,3146`). Reglas locales: no en pelea ni con
+ * (`game/GameClient.java:2914,3018,3054-3070,3163`). Reglas locales: no en pelea ni con
  * intercambio; solo respuestas ofrecidas y sin otra pendiente.
  */
 

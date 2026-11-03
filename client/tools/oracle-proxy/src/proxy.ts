@@ -146,7 +146,7 @@ export function startProxy(opts: ProxyOptions): Promise<OracleProxy> {
           return;
         }
       } else if (line.startsWith("AT")) {
-        // AT<ticket>: primer paquete del cliente en el game (GameClient.java:2132-2168)
+        // AT<ticket>: primer paquete del cliente en el game (GameClient.java:2145-2181)
         const s =
           correlator.takeTicket(line.slice(2)) ?? correlator.nextGuest();
         emit(st, "out", line);
@@ -176,7 +176,7 @@ export function startProxy(opts: ProxyOptions): Promise<OracleProxy> {
       return;
     }
     if (st.ch === "game" && line.startsWith("HS")) {
-      // HS<ticketDeCambio> (GameClient.java:567-586)
+      // HS<ticketDeCambio> (GameClient.java:580-599)
       const ticket = line.slice(2);
       if (st.s === null) st.pendingSwitches.push(ticket);
       else correlator.registerSwitch(ticket, st.s);

@@ -38,7 +38,7 @@ aplicar si NightMode y mapa.bOutdoor; si no, transformación neutra
 ```
 
 - `serverMs` es el número que llega en `BT`. Demonis manda `BT<Date.getTime() + 3600000>`
-  (`02-game/src/game/GameClient.java:2241-2247`, `getDate`), así que la hora del juego es la UTC+1 del
+  (`02-game/src/game/GameClient.java:2255-2261`, `getDate`), así que la hora del juego es la UTC+1 del
   servidor, sin horario de verano.
 - La transformación es la `Color.setTransform` de Flash: por canal, `c' = c * a / 100 + b` con `c` en
   0..255 (`ra`/`ga`/`ba` en %, `rb`/`gb`/`bb` sumandos), recortado a 0..255. El alfa no cambia.
@@ -87,7 +87,7 @@ No hay interpolación: cada tramo es un escalón y el cambio es instantáneo.
 |---|---|---|
 | `getCurrentMillisInDay` usa el `BT` tal cual, sin sumar el tiempo transcurrido: el `setInterval` de `applyState` vuelve a calcular el mismo tramo. El color solo cambia al construir un mapa o al llegar un `BT` nuevo (`BD` cada minuto como mucho, con un `As`) | `serverNow = BT + (Clock.now() - recibido)`; se recalcula una vez por minuto y al cambiar de mapa | El sprint pide la hora real del servidor; el tramo es el mismo que daría el Flash recién llegado el `BT` |
 | Tiñe todo `_mcMainContainer`, nombres y textos incluidos | Tiñe el contenedor `masked` (suelo, capas 1 y 2, actores, rejilla, zonas, selección y puntero); `overlay` (nombres, burbujas, números, barras de borde) no | Regla del sprint: «nunca a la UI ni a los nombres» |
-| `BD` al recibir `As` si el último `BD` recibido tiene más de 60 s | La app manda la intención `requestServerTime` (`BD`) con el ciclo activo en cuanto la sesión visible está en el mundo y no hay `BT`, en cualquier mapa (revisión final: así la principal la tiene antes de que un héroe llegue a un mapa exterior), como mucho una vez por minuto; con el desfase guardado no se repite, y una sesión sin `BT` usa el desfase de otra ya mostrada (cambiar de héroe no manda nada, sprint 19) | El servidor solo manda `BT` como respuesta a `BD` (`GameClient.java:2241-2247`; `SocketManager.GAME_SEND_SERVER_HOUR` no se llama nunca). Mandarlo con cada `As` desde la sesión cambiaría lo que envían el bot y las réplicas |
+| `BD` al recibir `As` si el último `BD` recibido tiene más de 60 s | La app manda la intención `requestServerTime` (`BD`) con el ciclo activo en cuanto la sesión visible está en el mundo y no hay `BT`, en cualquier mapa (revisión final: así la principal la tiene antes de que un héroe llegue a un mapa exterior), como mucho una vez por minuto; con el desfase guardado no se repite, y una sesión sin `BT` usa el desfase de otra ya mostrada (cambiar de héroe no manda nada, sprint 19) | El servidor solo manda `BT` como respuesta a `BD` (`GameClient.java:2255-2261`; `SocketManager.GAME_SEND_SERVER_HOUR` no se llama nunca). Mandarlo con cada `As` desde la sesión cambiaría lo que envían el bot y las réplicas |
 | Opción `NightMode` (`OPTION_NIGHT_MODE`, «Activar el ciclo día/noche en las cartas») | `display.dayNight` (T6); con `false`, transformación neutra | |
 
 ## 5. Implementación

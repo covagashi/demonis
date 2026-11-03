@@ -1,6 +1,6 @@
 /**
  * Ventana Logros de Demonis (sprint 27, T6; referencia `Demonis/docs/screenshots/succes.png`,
- * comportamiento en `AchievementRuntime.java:159-224`).
+ * comportamiento en `AchievementRuntime.java:177-242`).
  *
  * Columna izquierda: insignia de puntos y categorías con su porcentaje. Columna derecha: búsqueda,
  * menú de estado (los 8 filtros del servidor) y, en Síntesis sin filtro, el resumen con una tarjeta
@@ -67,7 +67,7 @@ export interface AchievementsWindowProps extends AchievementArt {
   page: AchievementPageView | null;
   /** `selectClaimableBadge(state)`. */
   claimable: ClaimableBadge | null;
-  /** Reclamar no está disponible en combate (ni en intercambio, `AchievementRuntime.java:146`). */
+  /** Reclamar no está disponible en combate (ni en intercambio, `AchievementRuntime.java:164`). */
   fighting: boolean;
   /** Seguidos del personaje (hasta 3). */
   pinnedIds: readonly number[];

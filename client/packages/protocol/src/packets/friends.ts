@@ -11,14 +11,14 @@ import { fail, int, nonEmpty, rest, splitExact } from "../fields";
  * - `iAK` lleva `Account.getName()` (el nombre de login) y no el seudónimo
  *   (`SocketManager.java:2294`), así que no coincide con la clave de `iL`.
  * - Los errores de añadir o borrar un enemigo salen casi siempre como `FDEf`
- *   (`GameClient.java:8376-8470`), salvo «ya está» (`iAEA.`); `iDE` y otros `iAE` no se emiten
+ *   (`GameClient.java:8396-8490`), salvo «ya está» (`iAEA.`); `iDE` y otros `iAE` no se emiten
  *   en Demonis, pero se parsean por simetría.
- * - `FO+`/`FO-` también llegan del servidor al entrar al mundo (`Player.java:2452`).
+ * - `FO+`/`FO-` también llegan del servidor al entrar al mundo (`Player.java:2453`).
  */
 
 /**
  * Entrada de `FL`, `FAK` o `iL`. Sin la parte tras el seudónimo, la cuenta no está conectada.
- * `level: null` = `?` (el otro no te tiene como amigo, `Player.java:5054-5070`).
+ * `level: null` = `?` (el otro no te tiene como amigo, `Player.java:5059-5075`).
  */
 export interface FriendEntryWire {
   account: string;
@@ -127,7 +127,7 @@ export type FriendsPacket =
   | FriendsEnemyRemovePacket
   | FriendsEnemyRemoveErrorPacket;
 
-// client/Player.java:5054-5070 (parseToFriendList), 5072-5088 (parseToEnemyList)
+// client/Player.java:5059-5075 (parseToFriendList), 5072-5088 (parseToEnemyList)
 function parseEntry(text: string, what: string): FriendEntryWire {
   const f = text.split(";");
   const account = nonEmpty(f[0], `${what}.account`);
@@ -191,12 +191,12 @@ function parseRemove(line: string): FriendsRemovePacket {
   return { kind: "friends.remove" };
 }
 
-// game/GameClient.java:6232-6270
+// game/GameClient.java:6249-6287
 function parseRemoveError(line: string): FriendsRemoveErrorPacket {
   return { kind: "friends.removeError", code: code(line, "FDE") };
 }
 
-// common/SocketManager.java:1957-1960; client/Player.java:6049-6078
+// common/SocketManager.java:1957-1960; client/Player.java:6054-6083
 function parseSpouse(line: string): FriendsSpousePacket {
   const f = rest(line, "FS").split("|");
   if (f[0] === "") return { kind: "friends.spouse", spouse: null };
@@ -219,7 +219,7 @@ function parseSpouse(line: string): FriendsSpousePacket {
   return { kind: "friends.spouse", spouse };
 }
 
-// common/SocketManager.java:319-324; game/GameClient.java:6158-6184
+// common/SocketManager.java:319-324; game/GameClient.java:6175-6201
 function parseNotify(line: string): FriendsNotifyPacket {
   if (line === "FO+") return { kind: "friends.notify", on: true };
   if (line === "FO-") return { kind: "friends.notify", on: false };
@@ -271,7 +271,7 @@ export const FRIENDS_ENTRIES: readonly FamilyEntry<FriendsPacket>[] = [
     prefix: "FL",
     kind: "friends.list",
     source:
-      "common/SocketManager.java:1954-1956; client/Account.java:469-487; client/Player.java:5054-5070",
+      "common/SocketManager.java:1954-1956; client/Account.java:469-487; client/Player.java:5059-5075",
     parse: parseList,
   },
   {
@@ -284,7 +284,7 @@ export const FRIENDS_ENTRIES: readonly FamilyEntry<FriendsPacket>[] = [
     prefix: "FAE",
     kind: "friends.addError",
     source:
-      "common/SocketManager.java:1971-1974; client/Account.java:409-442; game/GameClient.java:6186-6230",
+      "common/SocketManager.java:1971-1974; client/Account.java:409-442; game/GameClient.java:6203-6247",
     parse: parseAddError,
   },
   {
@@ -297,27 +297,27 @@ export const FRIENDS_ENTRIES: readonly FamilyEntry<FriendsPacket>[] = [
     prefix: "FDE",
     kind: "friends.removeError",
     source:
-      "common/SocketManager.java:1976-1979; game/GameClient.java:6232-6270",
+      "common/SocketManager.java:1976-1979; game/GameClient.java:6249-6287",
     parse: parseRemoveError,
   },
   {
     prefix: "FS",
     kind: "friends.spouse",
-    source: "common/SocketManager.java:1957-1960; client/Player.java:6049-6078",
+    source: "common/SocketManager.java:1957-1960; client/Player.java:6054-6083",
     parse: parseSpouse,
   },
   {
     prefix: "FO",
     kind: "friends.notify",
     source:
-      "common/SocketManager.java:319-324; client/Player.java:2452; game/GameClient.java:6158-6184",
+      "common/SocketManager.java:319-324; client/Player.java:2453; game/GameClient.java:6175-6201",
     parse: parseNotify,
   },
   {
     prefix: "iL",
     kind: "friends.enemyList",
     source:
-      "common/SocketManager.java:2307-2311; client/Account.java:528-546; client/Player.java:5072-5088",
+      "common/SocketManager.java:2307-2311; client/Account.java:528-546; client/Player.java:5077-5093",
     parse: parseEnemyList,
   },
   {

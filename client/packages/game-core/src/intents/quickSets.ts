@@ -1,6 +1,6 @@
 /**
  * Intenciones de equipamientos rápidos (sprint 28 T3). Fuentes relativas a `02-game/src`:
- * `game/GameClient.java:1362-1394` y `:8512-8577` (`xE`, `xS`, `xL`, `xD`), `:8583-8646` (`OrA`).
+ * `game/GameClient.java:1375-1407` y `:8512-8577` (`xE`, `xS`, `xL`, `xD`), `:8583-8646` (`OrA`).
  * Una regla local que falla devuelve `{ ok: false, reason }` y no envía nada; si pasa, el conjunto
  * queda pendiente (`inventory.quickSetPending`) hasta la respuesta del servidor.
  *

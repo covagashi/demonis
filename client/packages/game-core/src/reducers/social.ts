@@ -111,7 +111,7 @@ export function reduceSocial(
         lastError: { op: "add", side: "enemy", code: packet.code },
       });
     case "friends.removeError":
-      // Demonis también usa `FDEf` para los errores de enemigos (`GameClient.java:8376-8470`).
+      // Demonis también usa `FDEf` para los errores de enemigos (`GameClient.java:8396-8490`).
       return setSocial(state, {
         pendingRemoval: { friend: null, enemy: null },
         lastError: { op: "remove", side: "friend", code: packet.code },

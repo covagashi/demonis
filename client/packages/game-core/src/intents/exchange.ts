@@ -1,10 +1,10 @@
 /**
  * Intenciones del intercambio entre jugadores (sprint 20 T4, nombres del sprint 22):
  * `requestTrade` -> `ER1|<id>`, `acceptTrade` -> `EA`, `offerItem` -> `EMO+<guid>|<cantidad>`,
- * `toggleReady` -> `EK`, `leaveExchange` -> `EV` (`game/GameClient.java:3208-3262`, `:5440-5545`).
+ * `toggleReady` -> `EK`, `leaveExchange` -> `EV` (`game/GameClient.java:3225-3279`, `:5440-5545`).
  * `openNpcShop` -> `ER0|<actor>`, `buy` -> `EB`, `sell` -> `ES`, `withdrawOffer` -> `EMO-`,
  * `offerKamas` -> `EMG`, `storeItem`/`takeItem` -> `EMO+`/`EMO-` y `storeKamas` -> `EMG<n>` con el
- * banco (tipo 5) abierto (`game/GameClient.java:4139-4160,5396-5800`). Reglas locales: no en pelea; cantidad entre 1 y la disponible; objeto con `position === -1`.
+ * banco (tipo 5) abierto (`game/GameClient.java:4156-4177,5413-5817`). Reglas locales: no en pelea; cantidad entre 1 y la disponible; objeto con `position === -1`.
  */
 
 import { out } from "@dc/protocol";
@@ -136,7 +136,7 @@ export function leaveExchangeIntent(
   if (exchange === null) return refuse(state, "invalid");
   const outcome = send(state, out.exchange.leave());
   // Petición aún sin aceptar: el servidor manda `EV` solo al otro y a quien la deja no le contesta
-  // nada (game/GameClient.java:5946-5953), así que se limpia aquí.
+  // nada (game/GameClient.java:5963-5970), así que se limpia aquí.
   if (exchange.phase === "requested" && exchange.result === undefined) {
     return { ...outcome, state: { ...state, exchange: null } };
   }
@@ -191,7 +191,7 @@ export function buyIntent(
   if (exchange === null) return refuse(state, "invalid");
   if (!positive(intent.quantity)) return refuse(state, "invalid");
   // Solo se compra lo que el catálogo ofrece. El precio no se conoce aquí (sale de la plantilla
-  // del lang): si no alcanzan las kamas el servidor responde `EBE` (GameClient.java:3522-3523);
+  // del lang): si no alcanzan las kamas el servidor responde `EBE` (GameClient.java:3539-3540);
   // más de 100000 unidades no tienen respuesta (:3466).
   if (!exchange.shop?.some((e) => e.templateId === intent.templateId)) {
     return refuse(state, "notFound");

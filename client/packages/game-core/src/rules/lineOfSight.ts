@@ -1,6 +1,6 @@
 /**
  * Línea de visión del servidor (sprint 17 T3, F6). Implementa `PathFinding.checkView` y
- * `checkCellView` (`02-game/src/common/PathFinding.java:2563-2629, 2637-2666`) con
+ * `checkCellView` (`02-game/src/common/PathFinding.java:2562-2628, 2637-2666`) con
  * `GameCase.blockLoS`/`isEmpty` (`area/map/GameCase.java:153-161, 269-278`) y
  * `getCaseCoordonnee` (`GameCase.java:238-249`). La altura de cada celda es
  * `serverHeight(celda)` (`GameCase.height`, que en los mapas modernos de la 1.8.102 sale del

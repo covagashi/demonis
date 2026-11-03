@@ -53,7 +53,7 @@ export function clearEndedFight(state: SessionState): SessionState {
 
 /**
  * `Im034;<energía>` en pelea (revisión final del sprint 18): se guarda en `FightState.energyLost`
- * para la ventana de derrota. Demonis lo manda antes del `GE` (`Fight.java:5148` dentro de
+ * para la ventana de derrota. Demonis lo manda antes del `GE` (`Fight.java:5172` dentro de
  * `onPlayerLoose`, llamado antes del `player.send(packet)` del `GE`, `:4917`), así que se asocia a la
  * pelea en curso; fuera de pelea no se asocia a nada. La línea de chat sale igual (`reduceChat`).
  */

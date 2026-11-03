@@ -232,21 +232,21 @@ const EXTRA_ROWS: readonly CatalogRow[] = [
     prefix,
     dir: "out" as const,
     family: "house",
-    java: "game/GameClient.java:8268",
+    java: "game/GameClient.java:8288",
     note,
   })),
   {
     prefix: "KV",
     dir: "out",
     family: "house",
-    java: "game/GameClient.java:8422",
+    java: "game/GameClient.java:8442",
     note: "KV cerrar teclado",
   },
   {
     prefix: "KK",
     dir: "out",
     family: "house",
-    java: "game/GameClient.java:8433",
+    java: "game/GameClient.java:8453",
     note: "KK<tipo>|<codigo> enviar código",
   },
   // Revisión de T3 (sprint 32): S→C que P y D no listan y que el Java manda en juego normal.
@@ -254,7 +254,7 @@ const EXTRA_ROWS: readonly CatalogRow[] = [
     prefix: "YRC",
     dir: "in",
     family: "demonis",
-    java: "client/Player.java:2418",
+    java: "client/Player.java:2419",
     note: "YRC1|<modo de color>|<activo> escudo rúnico, al entrar",
   },
   {
@@ -268,7 +268,7 @@ const EXTRA_ROWS: readonly CatalogRow[] = [
     prefix: "TC",
     dir: "in",
     family: "basic",
-    java: "other/Action.java:1278",
+    java: "other/Action.java:1284",
     note: "TC<id>|<celdas> empezar tutorial o minijuego (respuesta TV)",
   },
 ];

@@ -4,7 +4,7 @@ import { at, fail, int, rest, splitExact } from "../fields";
 /**
  * Familia `job` (sprint 21 T5): oficios (`JS`, `JX`, `JO`, `JN`). Fuentes relativas a `02-game/src/`.
  * Demonis da a todo personaje los 33 oficios al cargarlo, en el orden de `JS`; ese orden es el
- * `clientIndex` que usa `JO` en los dos sentidos (`client/Player.java:4960-4962`).
+ * `clientIndex` que usa `JO` en los dos sentidos (`client/Player.java:4965-4967`).
  */
 
 /**
@@ -121,9 +121,9 @@ export interface JobHarvestEndPacket {
 /**
  * `EW+<idActor>|<skill>;<skill>...` / `EW-<idActor>`: oficios públicos del mapa. Un actor que
  * puede trabajar con su herramienta equipada y tiene objetos del mapa que sirven a sus
- * habilidades aparece con la lista de `skill` (`client/Player.java:7382-7416`,
+ * habilidades aparece con la lista de `skill` (`client/Player.java:7387-7421`,
  * `refreshCraftSecure`, `+id|` con lista vacía si no hay ninguna; `common/SocketManager.java:
- * 2592-2596`, `SEND_EW_METIER_PUBLIC`). `EW-` lo manda `setPublicMode` (`Player.java:5856`) al
+ * 2592-2596`, `SEND_EW_METIER_PUBLIC`). `EW-` lo manda `setPublicMode` (`Player.java:5861`) al
  * ocultarlo.
  */
 export interface JobPublicCraftsPacket {
@@ -284,7 +284,7 @@ function parseObjectSign(line: string): InfoObjectSignPacket {
   };
 }
 
-// client/Player.java:7382-7416; common/SocketManager.java:2592-2596
+// client/Player.java:7387-7421; common/SocketManager.java:2592-2596
 function parsePublicCrafts(line: string): JobPublicCraftsPacket {
   const body = rest(line, "EW");
   const sign = body.charAt(0);
@@ -305,7 +305,7 @@ export const JOB_ENTRIES: readonly FamilyEntry<JobPacket>[] = [
   {
     prefix: "EW",
     kind: "job.publicCrafts",
-    source: "client/Player.java:7382-7416; common/SocketManager.java:2592-2596",
+    source: "client/Player.java:7387-7421; common/SocketManager.java:2592-2596",
     parse: parsePublicCrafts,
   },
   {

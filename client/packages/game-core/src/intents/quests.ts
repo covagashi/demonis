@@ -1,6 +1,6 @@
 /**
  * Intenciones del diario de misiones (sprint 29 T2). El servidor no tiene antiflood para `QL`/`QS`
- * (`game/GameClient.java:9972-9984`, relativo a `02-game/src/`), así que `questsOpen` y
+ * (`game/GameClient.java:9994-10006`, relativo a `02-game/src/`), así que `questsOpen` y
  * `questDetail` salen en el acto. `questsRefresh` (y el refresco automático de `autoReplies`)
  * pasa por `sendSpaced` con un hueco de 1 s por clave: como mucho un `QL` y un `QS` por segundo,
  * con el `Clock` de la sesión.

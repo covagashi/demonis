@@ -11,7 +11,7 @@ import { type ReactElement, useEffect, useState } from "react";
 import styles from "./DeleteDialog.module.css";
 import { ErrorBand } from "./ErrorBand";
 
-/** Desde este nivel el servidor pide la respuesta secreta (`GameClient.java:1978-1992`). */
+/** Desde este nivel el servidor pide la respuesta secreta (`GameClient.java:1991-2005`). */
 export const SECRET_FROM_LEVEL = 20;
 
 const selectAccount = (s: SessionState | null) => s?.account ?? null;

@@ -7,7 +7,7 @@
  * AlK<0|1>, AQ..` (o `AlE<c>` y cierre) -> `Ax` -> `AxK..` -> `AX<id>` -> `AYK<ip>:<puerto>;<ticket>`
  * (o `AXE<c>`) -> cierre. Game: `HG` -> `AT<ticket>` -> `ATK0` (o `ATE`) -> `AV`, `Ages`, `AL`
  * -> `AV0` y `ALK..` (o `ASK|..` directo si un personaje sigue en pelea,
- * `02-game/src/game/GameClient.java:2090-2102`).
+ * `02-game/src/game/GameClient.java:2103-2115`).
  */
 
 import type { Endpoint, SessionId } from "@dc/game-core";

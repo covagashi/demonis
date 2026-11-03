@@ -1,6 +1,6 @@
 /**
  * Navegación de Demonis (sprint 29 T3): salidas de borde (`YEM`), archimonstruos (`YAM`) y el
- * Autopilot (`YAP`, `YED`, `YAC`). Fuentes relativas a `02-game/src/`: `game/GameClient.java:396-479`
+ * Autopilot (`YAP`, `YED`, `YAC`). Fuentes relativas a `02-game/src/`: `game/GameClient.java:401-492`
  * y `540-565`, `feature/navigation/{AutopilotManager,WorldNavigation}.java`,
  * `feature/archimonster/ArchimonsterMarkerManager.java:34-48`. Formatos reales en
  * `sprints/reports/sprint-29-t1.md`.
@@ -157,7 +157,7 @@ export function reduceNavigation(
   now: number,
 ): SessionState {
   let next = state;
-  // En pelea no hay barras de borde ni Autopilot (`sendDemonisEdgeState`, `GameClient.java:542-545`).
+  // En pelea no hay barras de borde ni Autopilot (`sendDemonisEdgeState`, `GameClient.java:555-558`).
   if (
     next.fight !== null &&
     (next.demonis.edges !== null || next.demonis.autopilot.active)

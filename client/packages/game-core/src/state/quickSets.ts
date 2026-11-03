@@ -1,7 +1,7 @@
 /**
  * Equipamientos rápidos (sprint 28 T3): tipos, reducers y selector. Fuentes relativas a
- * `02-game/src`: `game/GameClient.java:1362-1394` y `:8512-8577` (`x*`),
- * `common/SocketManager.java:205-214` (`xC`, `Os`), `client/Player.java:6130-6145`. Formatos
+ * `02-game/src`: `game/GameClient.java:1375-1407` y `:8512-8577` (`x*`),
+ * `common/SocketManager.java:205-214` (`xC`, `Os`), `client/Player.java:6135-6150`. Formatos
  * reales: `sprints/reports/sprint-28-t1.md`.
  *
  * El servidor no reenvía los objetos tras `xS` ni `xE` nuevo: el cliente los fija con lo equipado

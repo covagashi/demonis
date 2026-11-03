@@ -1,7 +1,7 @@
 /**
  * `admin`: manda un comando `BA<comando>` desde una sesión MJ en el mundo y recoge los
  * `BAT0|0||<texto>` que contesta el servidor (02-game/src/command/administration/AdminUser.java:81-96).
- * Sin grupo MJ activo en el game el servidor no contesta nada (GameClient.java:2210-2223): el
+ * Sin grupo MJ activo en el game el servidor no contesta nada (GameClient.java:2224-2237): el
  * plazo vence con `[]` (sin `expect`) o con `AdminTimeoutError` (con `expect`).
  */
 

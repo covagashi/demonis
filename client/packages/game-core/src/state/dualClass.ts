@@ -1,5 +1,5 @@
 /**
- * Estado y reducer de la doble clase de Demonis (sprint 28 T2). Fuente: `game/GameClient.java:482-535`
+ * Estado y reducer de la doble clase de Demonis (sprint 28 T2). Fuente: `game/GameClient.java:495-548`
  * y `feature/dualclass/DualClassManager.java` (relativas a `02-game/src/`); formatos reales en
  * `sprints/reports/sprint-28-t1.md` y goldens en `fixtures/golden/demonis/dualclass-*`.
  *

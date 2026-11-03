@@ -261,7 +261,7 @@ con `#1` aparecen ya anonimizados como `#1<REDACTED>`.
      reinserta en la pelea.
   4. Cierra.
 - Debe aparecer: `AL` respondido con `ASK` sin `ALK` (auto-rejoin,
-  `GameClient.java:2090-2102`) y después paquetes de pelea (`GJK`, `GTL`…).
+  `GameClient.java:2103-2115`) y después paquetes de pelea (`GJK`, `GTL`…).
 
 ## 3. Cierre de la sesión de capturas
 

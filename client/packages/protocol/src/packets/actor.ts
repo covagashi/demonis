@@ -67,7 +67,7 @@ export interface AccessoryWire {
 
 /**
  * Siempre 5 huecos, índice = hueco: `0` arma, `1` sombrero, `2` capa, `3` mascota, `4` escudo
- * (`Player.java:2716-2797`; `CharactersManager.as:526-568`). Listas de 4 (monstruos) dejan el
+ * (`Player.java:2717-2798`; `CharactersManager.as:526-568`). Listas de 4 (monstruos) dejan el
  * hueco 4 en `null`; las posiciones a partir de la sexta se ignoran.
  */
 export type AccessoriesWire = readonly [
@@ -79,9 +79,9 @@ export type AccessoriesWire = readonly [
 ];
 
 /**
- * `<índice>,<valor>,<grado>,<nivel+id>[,<caído>]` (`Player.java:2636-2645`, `GameIn.as:525-528`).
+ * `<índice>,<valor>,<grado>,<nivel+id>[,<caído>]` (`Player.java:2637-2646`, `GameIn.as:525-528`).
  * `levelPlusId` es `null` si falta el cuarto subcampo; en el doble de pelea (tipo 10) el servidor
- * manda ahí el id, no nivel + id (`Fighter.java:1793-1797`). `fallen` = quinto subcampo `=== "1"`.
+ * manda ahí el id, no nivel + id (`Fighter.java:1795-1799`). `fallen` = quinto subcampo `=== "1"`.
  */
 export interface AlignmentWire {
   index: number;
@@ -109,7 +109,7 @@ export interface GuildWire {
 
 /**
  * Montura del jinete: `<modelo>` o `<modelo>,<c1hex>,<c2hex>,<c3hex>` (`Mount.java:472-479`,
- * `Player.java:6983-6994`). `customColors` solo existe con colores (camaleón); cada color vacío o
+ * `Player.java:6988-6999`). `customColors` solo existe con colores (camaleón); cada color vacío o
  * `-1` es `null` (= el color del propio jugador, lo resuelve game-core). Campo vacío = sin montura.
  */
 export interface MountWire {
@@ -128,7 +128,7 @@ interface ActorWireBase {
   raw: string;
 }
 
-/** Jugador fuera de pelea (cualquier tipo que no sea negativo; `Player.java:2618-2688`). */
+/** Jugador fuera de pelea (cualquier tipo que no sea negativo; `Player.java:2619-2689`). */
 export interface PlayerActorWire extends ActorWireBase {
   type: "player";
   name: string;
@@ -220,7 +220,7 @@ export interface MonsterActorWire extends ActorWireBase {
   accessories: AccessoriesWire;
 }
 
-/** Mercante `-5` (`Player.java:2690-2714`; `GameIn.as:295-312`). */
+/** Mercante `-5` (`Player.java:2691-2715`; `GameIn.as:295-312`). */
 export interface MerchantActorWire extends ActorWireBase {
   type: "merchant";
   name: string;
@@ -283,7 +283,7 @@ export interface MutantActorWire extends ActorWireBase {
   gfx: GfxField;
 }
 
-/** Jugador o doble en pelea (`Fighter.java:1714-1752, 1788-1820`; `GameIn.as:413-470`). */
+/** Jugador o doble en pelea (`Fighter.java:1716-1754, 1788-1820`; `GameIn.as:413-470`). */
 export interface FighterPlayerActorWire extends ActorWireBase {
   type: "fighterPlayer";
   name: string;
@@ -313,7 +313,7 @@ export interface FighterPlayerActorWire extends ActorWireBase {
 }
 
 /**
- * Monstruo en pelea `-2` (también el prisma en pelea, gfx 8100/8101; `Fighter.java:1754-1786`).
+ * Monstruo en pelea `-2` (también el prisma en pelea, gfx 8100/8101; `Fighter.java:1756-1788`).
  * Regla del AS2 (`GameIn.as:192-206`): con más de 18 campos, resistencias en 15-21 y `team` en 22;
  * si no, `team` en 15 y `resistances` vacía.
  */
@@ -334,7 +334,7 @@ export interface FighterMonsterActorWire extends ActorWireBase {
   lpMax: number | null;
 }
 
-/** Recaudador en pelea `-6` (`Fighter.java:1771-1781`; `GameIn.as:320-332`). */
+/** Recaudador en pelea `-6` (`Fighter.java:1773-1783`; `GameIn.as:320-332`). */
 export interface FighterCollectorActorWire extends ActorWireBase {
   type: "fighterCollector";
   nameIds: readonly [number, number];
@@ -388,8 +388,8 @@ export interface ActorDirectionPacket {
 
 /**
  * `Oa<id>|<accesorios>`: accesorios nuevos de un actor tras equipar (`Player.parseToOa`,
- * `client/Player.java:2636-2639`). Mismo formato que el campo de accesorios del `GM` (cinco huecos
- * `arma,sombrero,capa,mascota,escudo`, `getGMStuffString`, `client/Player.java:2716-2797`).
+ * `client/Player.java:2637-2640`). Mismo formato que el campo de accesorios del `GM` (cinco huecos
+ * `arma,sombrero,capa,mascota,escudo`, `getGMStuffString`, `client/Player.java:2717-2798`).
  */
 export interface ActorAccessoriesPacket {
   kind: "actor.accessories";
@@ -521,7 +521,7 @@ function parseGfxField(text: string, what: string): GfxField {
   return { main, followers, shape, noFlip, allowGhost };
 }
 
-// client/Player.java:2716-2797 (`getGMStuffString`), CharactersManager.as:526-568
+// client/Player.java:2717-2798 (`getGMStuffString`), CharactersManager.as:526-568
 function parseAccessory(text: string, what: string): AccessoryWire | null {
   if (text === "" || text === "0") return null;
   if (text.includes("~")) {
@@ -542,7 +542,7 @@ function parseAccessories(text: string, what: string): AccessoriesWire {
   return [slot(0), slot(1), slot(2), slot(3), slot(4)];
 }
 
-// client/Player.java:2636-2645, fight/Fighter.java:1719-1726
+// client/Player.java:2637-2646, fight/Fighter.java:1721-1728
 function parseAlignment(text: string, what: string): AlignmentWire {
   const parts = text.split(",");
   const level = parts[3];
@@ -581,7 +581,7 @@ function parseGuild(name: string, emblem: string): GuildWire | null {
   return name === "" ? null : { name, emblem: parseEmblem(emblem) };
 }
 
-// entity/mount/Mount.java:472-479, client/Player.java:6983-6994
+// entity/mount/Mount.java:472-479, client/Player.java:6988-6999
 function parseMount(text: string, what: string): MountWire | null {
   if (text === "") return null;
   const parts = text.split(",");
@@ -644,7 +644,7 @@ function lenientInt(text: string): number | null {
 
 type ActorBase = { cell: number; dir: number; id: number; raw: string };
 
-// client/Player.java:2618-2688
+// client/Player.java:2619-2689
 function parsePlayer(
   f: readonly string[],
   base: ActorBase,
@@ -741,7 +741,7 @@ function parseMonster(
   };
 }
 
-// client/Player.java:2690-2714
+// client/Player.java:2691-2715
 function parseMerchant(f: readonly string[], base: ActorBase): ActorWire {
   return {
     ...base,
@@ -793,7 +793,7 @@ function parsePrism(f: readonly string[], base: ActorBase): ActorWire {
   };
 }
 
-// fight/Fighter.java:1714-1752 (tipo 1) y 1788-1820 (tipo 10, el doble)
+// fight/Fighter.java:1716-1754 (tipo 1) y 1788-1820 (tipo 10, el doble)
 function parseFighterPlayer(
   f: readonly string[],
   base: ActorBase,
@@ -820,7 +820,7 @@ function parseFighterPlayer(
   };
 }
 
-// fight/Fighter.java:1754-1786 (tipos 2 y 7), GameIn.as:192-206
+// fight/Fighter.java:1756-1788 (tipos 2 y 7), GameIn.as:192-206
 function parseFighterMonster(f: readonly string[], base: ActorBase): ActorWire {
   const long = f.length > 18;
   return {
@@ -851,7 +851,7 @@ function monsterLpMax(f: readonly string[], i: number): number | null {
   return nullableInt(f, i, "GM.lpMax");
 }
 
-// fight/Fighter.java:1771-1781 (tipo 5)
+// fight/Fighter.java:1773-1783 (tipo 5)
 function parseFighterCollector(
   f: readonly string[],
   base: ActorBase,
@@ -875,8 +875,8 @@ function parseFighterCollector(
  * Con `ctx.fighting` usa los formatos de pelea para jugador, monstruo y recaudador (el resto de
  * tipos no cambia). Lanza `PacketFormatError` si no cumple el formato.
  */
-// client/Player.java:2618 (jugador), entity/npc/Npc.java:43, entity/monster/Monster.java:1183,
-// fight/Fighter.java:1705 (pelea)
+// client/Player.java:2619 (jugador), entity/npc/Npc.java:43, entity/monster/Monster.java:1183,
+// fight/Fighter.java:1707 (pelea)
 export function parseActorWire(raw: string, ctx: ParseContext): ActorWire {
   const f = raw.split(";");
   if (f.length < 7) fail(`GM: la entrada tiene ${f.length} campos, minimo 7`);
@@ -966,7 +966,7 @@ export function parseActorDirection(
  * Entradas del registro. T2 implementa los parsers de arriba y no toca esta lista (prefijos,
  * kinds y fuentes quedan fijados aquí).
  */
-// client/Player.java:2636-2639 (`parseToOa`), client/Player.java:2716-2797
+// client/Player.java:2637-2640 (`parseToOa`), client/Player.java:2717-2798
 export function parseActorAccessories(
   line: string,
   _ctx: ParseContext,
@@ -997,7 +997,7 @@ export const ACTOR_ENTRIES: readonly FamilyEntry<ActorPacket>[] = [
     prefix: "GM",
     kind: "actor.list",
     source:
-      "common/SocketManager.java:386-395; common/SocketManager.java:430; client/Player.java:2618-2714; entity/npc/Npc.java:43-79; entity/monster/Monster.java:1183-1233; fight/Fighter.java:1705-1830",
+      "common/SocketManager.java:386-395; common/SocketManager.java:430; client/Player.java:2619-2715; entity/npc/Npc.java:43-79; entity/monster/Monster.java:1183-1233; fight/Fighter.java:1707-1832",
     parse: parseActorList,
   },
   {
@@ -1009,7 +1009,7 @@ export const ACTOR_ENTRIES: readonly FamilyEntry<ActorPacket>[] = [
   {
     prefix: "Oa",
     kind: "actor.accessories",
-    source: "client/Player.java:2636-2639; client/Player.java:2716-2797",
+    source: "client/Player.java:2637-2640; client/Player.java:2717-2798",
     parse: parseActorAccessories,
   },
   {
