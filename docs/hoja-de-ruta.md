@@ -47,7 +47,7 @@ las siguientes.
 | F8 | 49 | Inventarios de contenido (monstruos, hechizos, PNJ, misiones, objetos, nombres, textos) y migración a contenido propio | F7 |
 | F9 | 50 | Mejoras visuales en 2.5D: luz, clima, vida en el decorado, profundidad | F4, o F3 si F4 se descarta |
 | F10 | 51-52 | PvP fantasma y liga mensual | F2 (compañeros) y F5 |
-| F11 | 53 | Web primero y Steam si engancha | F7 y F8 |
+| F11 | 53 | Versión web para medir si engancha | F7 y F8 |
 
 F2 y F6 no dependen del mundo continuo y se pueden intercalar. F10 puede ir antes que F7 y F8.
 
@@ -85,9 +85,9 @@ Godot, el editor de Ferinia o un modo editor dentro del propio cliente (reutiliz
 render exacto del juego). En cualquier caso, con comprobaciones automáticas de costuras,
 celdas inalcanzables y decorados sueltos, y revisión mapa a mapa.
 
-**F11.** Decidido el 3-nov-2026: web primero y Steam si engancha. La pila lo permite (el
-renderer ya es web y la red pasa por la interfaz `Transport`). La web pública espera a F7
-y F8; antes solo una prueba cerrada. Detalle en el sprint 53.
+**F11.** Decidido el 3-nov-2026: primero una versión web. La pila lo permite (el renderer
+ya es web y la red pasa por la interfaz `Transport`). La web pública espera a F7 y F8;
+antes solo una prueba cerrada. Detalle en el sprint 53.
 
 ## Qué es de Ankama y qué no
 
@@ -109,4 +109,6 @@ privado y no se puede vender. Esto no es asesoramiento legal.
 
 ## Ideas por valorar
 
-Ninguna por ahora.
+**Steam, solo si la web funciona (3-nov-2026).** No es un sprint. Si las métricas del
+sprint 53 salen bien, se planifica: la build de Electron que ya existe más Steamworks
+(logros, guardado en la nube, overlay) y la ficha de la tienda.

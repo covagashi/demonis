@@ -1,19 +1,20 @@
-# Sprint 53: web primero, Steam después
+# Sprint 53: versión web
 
 **Estado:** PENDIENTE. Fase F11. **Depende de:** sprints 48 y 49 (sin assets ni contenido de Ankama).
 **Ejecutor:** SONNET; OPUS para la pasarela.
 
 ## Objetivo
 
-Publicar Pippop en el navegador para medir si engancha y, si retiene jugadores, empaquetar
-la misma base para Steam. Decidido por el usuario el 3-nov-2026: la web pública espera a
-que terminen F7 y F8. Antes solo cabe una prueba cerrada por invitación.
+Publicar Pippop en el navegador para medir si engancha. Decidido por el usuario el
+3-nov-2026: la web pública espera a que terminen F7 y F8. Antes solo cabe una prueba
+cerrada por invitación. Steam queda fuera de los sprints: solo se planifica si la web
+funciona (ver "Ideas por valorar" en `../../docs/hoja-de-ruta.md`).
 
 ## Preguntas para el usuario al empezar
 
 1. Dónde se publica la web: dominio propio, itch.io o un portal de juegos de navegador.
 2. Cuenta en el navegador: la misma del juego o acceso con un proveedor externo.
-3. Métrica que decide el paso a Steam (por ejemplo, retención a 7 días).
+3. Qué métricas se recogen para saber si funciona (por ejemplo, retención a 7 días).
 
 ## Tareas
 
@@ -26,8 +27,6 @@ que terminen F7 y F8. Antes solo cabe una prueba cerrada por invitación.
   (versión, rutas de assets, sin actualizador) y su configuración de Vite.
 - **T4. Assets por HTTP** con caché, compresión y carga bajo demanda; medir la descarga de
   la primera partida.
-- **T5. Steam**: la build de Electron con Steamworks (logros, guardado en la nube, overlay)
-  y la ficha de la tienda. Solo si la métrica de la pregunta 3 se cumple.
 
 ## Comprobaciones
 
