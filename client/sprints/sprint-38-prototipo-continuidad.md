@@ -3,14 +3,6 @@
 **Estado:** PENDIENTE. Fase F3. **Depende de:** sprint 35.
 **Ejecutor:** OPUS. Es una prueba con decisión al final.
 
-**Avance (3-nov-2026):** prueba adelantada del T4 solo en Incarnam, pedida por el usuario. El cliente
-dibuja los 8 vecinos del mapa actual borde con borde, sin máscara, y deja alejar la cámara hasta 0,35.
-Datos: `pnpm exec tsx tools/bot/scripts/proto-incarnam.ts` escribe `assets-out/proto/incarnam.json`
-(72 mapas exteriores, 52 casillas, desde el volcado de la BD); sin ese fichero no cambia nada. Código en
-`packages/world/src/map/neighbors.ts`; capturas con `e2e/visual/proto-incarnam.spec.ts` en
-`../docs/research/continuidad/`. Los vecinos son solo decorado (sin actores ni clics) y la escena se
-rehace al cambiar de mapa.
-
 ## Objetivo
 
 Saber si unir los mapas actuales de Dofus da un mundo continuo aceptable, con datos y capturas.

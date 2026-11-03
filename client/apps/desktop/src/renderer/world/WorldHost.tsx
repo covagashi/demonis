@@ -23,7 +23,6 @@ import {
 } from "@dc/game-core";
 import { getSettings, setSetting, t, useSetting, useShortcut } from "@dc/ui";
 import {
-  createProtoNeighborSource,
   createWorldView,
   type SceneStats,
   type WorldView,
@@ -265,8 +264,6 @@ export function WorldHost({
           ...(modernDecor === undefined ? {} : { modernDecor }),
           // Sprint 34 (T2): subárea del mapa para el modo táctico con «ColorfulTactic».
           subareaOf: (mapId) => mapSubarea(live.current.lang, mapId),
-          // Prueba de continuidad en Incarnam (3-nov-2026): sin `proto/incarnam.json` no hace nada.
-          neighbors: createProtoNeighborSource(assetsBaseUrl),
         },
         {
           onSceneBuilt: setStats,
