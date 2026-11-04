@@ -31,20 +31,23 @@ class GatewayIT {
         return out.toString()
     }
 
+    /** Login por la pasarela hasta el `AYK`; devuelve el ticket del game. */
+    private fun ticket(ip: String, account: String, password: String): String = ws("login", ip).use { login ->
+        val hc = login.expect("HC")
+        login.send("1.43.7")
+        login.send(account)
+        login.send(cryptPass(password, hc.substring(2)))
+        login.send("Ax")
+        login.send("AX2")
+        val ayk = login.expect("AYK")
+        println("AYK: $ayk")
+        ayk.substring(3).split(';')[1]
+    }
+
     @Test
     fun `login y entrada al game por WebSocket`() {
         val ip = "$net.10"
-        val ticket = ws("login", ip).use { login ->
-            val hc = login.expect("HC")
-            login.send("1.43.7")
-            login.send("sl1")
-            login.send(cryptPass("sl1", hc.substring(2)))
-            login.send("Ax")
-            login.send("AX2")
-            val ayk = login.expect("AYK")
-            println("AYK: $ayk")
-            ayk.substring(3).split(';')[1]
-        }
+        val ticket = ticket(ip, "sl1", "sl1")
         ws("game", ip).use { game ->
             game.expect("HG")
             // El login avisa al game del ticket por el canal de intercambio, de forma asíncrona.
@@ -78,5 +81,39 @@ class GatewayIT {
         ws("login", flood).use { assertNull(it.next(3), "la IP baneada sigue entrando") }
         // Otra IP detrás de la misma pasarela entra sin problema.
         ws("login", "$net.67").use { assertEquals("HC", it.expect("HC").take(2)) }
+    }
+
+    @Test
+    fun `la cuarta cuenta de una IP se rechaza con ATEi`() {
+        val ip = "$net.30"
+        val games = (1..3).map { n ->
+            val t = ticket(ip, "dctest$n", "dctest")
+            ws("game", ip).also { g ->
+                g.expect("HG")
+                Thread.sleep(1500)
+                g.send("AT$t")
+                g.expect("ATK")
+            }
+        }
+        try {
+            val t = ticket(ip, "dctest4", "dctest")
+            ws("game", ip).use { g ->
+                g.expect("HG")
+                Thread.sleep(1500)
+                g.send("AT$t")
+                assertEquals("ATEi", g.expect("ATE"))
+                assertEquals(1000, g.closeCode())
+            }
+            // La misma cuenta desde otra IP entra.
+            val t2 = ticket("$net.31", "dctest4", "dctest")
+            ws("game", "$net.31").use { g ->
+                g.expect("HG")
+                Thread.sleep(1500)
+                g.send("AT$t2")
+                g.expect("ATK")
+            }
+        } finally {
+            games.forEach { it.close() }
+        }
     }
 }

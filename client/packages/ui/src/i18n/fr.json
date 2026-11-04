@@ -48,6 +48,7 @@
   "login.error.nicknameRequired": "Le pseudo ne peut pas être identique au nom de compte.",
   "login.error.nicknameTaken": "Pseudo déjà utilisé ou interdit.",
   "login.error.connection": "Erreur de connexion ({code}).",
+  "login.error.ipLimit": "Trois comptes sont déjà connectés depuis votre connexion. Fermez-en un pour entrer avec celui-ci.",
   "nickname.title": "Choisis ton pseudo",
   "nickname.intro": "C'est le nom sous lequel les autres joueurs te verront. Il ne peut pas être le nom de ton compte.",
   "nickname.field": "Pseudo",

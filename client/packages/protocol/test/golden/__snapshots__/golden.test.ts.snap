@@ -148,6 +148,18 @@ exports[`account/ticket-and-list.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`account/ticket-ip-limit.jsonl > matches snapshot 1`] = `
+[
+  {
+    "kind": "game.hello",
+  },
+  {
+    "kind": "account.ticketRejected",
+    "reason": "ipLimit",
+  },
+]
+`;
+
 exports[`actor/change.jsonl > matches snapshot 1`] = `
 [
   {

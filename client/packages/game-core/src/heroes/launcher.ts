@@ -52,7 +52,12 @@ function failureCode(state: SessionState): string | null {
   const account = state.account;
   const error = account?.lastError ?? null;
   if (error !== null && !account?.needsNickname) {
-    if (error.code === "encrypted" || error.code === "ATE") return error.code;
+    if (
+      error.code === "encrypted" ||
+      error.code === "ATE" ||
+      error.code === "ipLimit"
+    )
+      return error.code;
     const ban = error.ban;
     return ban === undefined
       ? `AlE${error.code}`

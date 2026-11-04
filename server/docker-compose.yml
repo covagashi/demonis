@@ -122,7 +122,8 @@ services:
       start_period: 10s
 
   # TLS delante de la pasarela y estáticos del cliente web (sprints 35 y 37). Solo para publicar:
-  #   PIPPOP_DOMAIN=juego.ejemplo.org docker compose --profile tls up -d caddy
+  #   docker compose --profile tls up -d caddy      (dominio pippop.shop; otro con PIPPOP_DOMAIN)
+  # Al publicar, GATEWAY_ALLOWED_ORIGINS=https://pippop.shop en el .env (sprint 43).
   # En local no hace falta: el cliente usa ws://127.0.0.1:8090 directamente.
   caddy:
     profiles: ["tls"]
@@ -131,7 +132,7 @@ services:
     restart: unless-stopped
     network_mode: host
     environment:
-      PIPPOP_DOMAIN: ${PIPPOP_DOMAIN:-localhost}
+      PIPPOP_DOMAIN: ${PIPPOP_DOMAIN:-pippop.shop}
       GATEWAY_PORT: ${GATEWAY_PORT:-8090}
     volumes:
       - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro

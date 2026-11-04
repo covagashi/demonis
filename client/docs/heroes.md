@@ -10,6 +10,12 @@ C8, y D §2.1 a §2.8 (`docs/research/02-funciones-demonis.md`). Las reglas de `
 de `Demonis/03-retro/heroes/session-manager.cjs` (`HeroesSessions`), reescritas en TypeScript propio:
 el adaptador Flash desaparece y lo sustituyen un `opener` y un `closer` inyectados.
 
+**Límite de Pippop (4-nov-2026):** el servidor admite como mucho 3 cuentas conectadas a la vez por
+IP, así que el gestor abre 3 sesiones por defecto contando la principal
+(`HEROES_LIMITS.defaultSessions`; `docs/decisions.md`, sprint 35). Lo que este documento dice de 8
+sesiones es el máximo técnico (`HEROES_LIMITS.sessions`), que solo se usa si sube el límite del
+servidor (`options.maxAccountsPerIp`).
+
 ## 1. Dónde vive cada pieza
 
 | Pieza | Fichero | Tarea |

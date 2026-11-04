@@ -9,7 +9,10 @@ Pippop publicado en una web, con el exe retirado del repositorio.
 
 ## Preguntas para el usuario al empezar
 
-1. Dominio y hosting de la web y de la pasarela (el servidor ya va a un hosting nuevo).
+1. Hosting de la web y de la pasarela (el servidor ya va a un hosting nuevo). El dominio ya está
+   decidido (4-nov-2026): `pippop.shop`. La web en `https://pippop.shop`, la pasarela en
+   `wss://pippop.shop/login` y `/game` (Caddy del sprint 35, `PIPPOP_DOMAIN`), con
+   `GATEWAY_ALLOWED_ORIGINS=https://pippop.shop`.
 2. Si la web es abierta o por invitación al principio (una web abierta expone más el arte de
    Ankama: ver "Qué es de Ankama y qué no" en la hoja de ruta).
 

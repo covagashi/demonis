@@ -73,10 +73,14 @@ TCP directos (escritorio, bot, smokes) siguen entrando por `127.0.0.1` sin cambi
 ```bash
 ./gradlew :gateway:runGateway         # sin Docker (variables GATEWAY_*: ver gateway/src/gateway/GatewayConfig.kt)
 ./gradlew :gateway:integrationTest    # login y entrada al game por WebSocket contra el Docker
-PIPPOP_DOMAIN=juego.ejemplo.org docker compose --profile tls up -d caddy   # TLS (wss://) y estáticos
+docker compose --profile tls up -d caddy   # TLS para pippop.shop (wss://) y estáticos; otro dominio con PIPPOP_DOMAIN
 ```
 
 Diseño, límites y códigos de cierre: `../client/docs/adr/0002-pasarela-websocket.md`.
+
+Multicuenta: el game admite como mucho 3 cuentas conectadas a la vez por IP real, contando las de
+Héroes (`options.maxAccountsPerIp` en `game/config.properties`, 0 sin límite; las IP de loopback no
+cuentan). La cuarta recibe `ATEi` al presentar el ticket.
 
 ## Sin Docker
 

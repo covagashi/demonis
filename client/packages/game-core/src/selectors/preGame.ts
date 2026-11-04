@@ -110,6 +110,8 @@ const LOGIN_ERROR_KEYS: Readonly<Record<string, string>> = {
   d: "login.error.justDisconnected",
   r: "login.error.nicknameRequired",
   s: "login.error.nicknameTaken",
+  // ATEi del game (server/game/src/game/filter/AccountsPerIp.kt)
+  ipLimit: "login.error.ipLimit",
 };
 
 /** El último error de login, o `null`. Un código desconocido da «Error de conexión (<código>)». */

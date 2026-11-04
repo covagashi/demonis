@@ -14,6 +14,7 @@ import { restoreRows } from "../../src/renderer/heroes/restoreRows";
 
 function manager() {
   const m = createHeroesManager({
+    limit: 8,
     clock: systemClock,
     opener: () => Promise.resolve(),
     closer: () => Promise.resolve(),

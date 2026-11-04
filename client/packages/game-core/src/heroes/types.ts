@@ -73,8 +73,13 @@ export const CHARACTER_ID_RE = /^\d{1,10}$/;
 
 /** Límites exactos de D §2.3 y §2.7. */
 export const HEROES_LIMITS = Object.freeze({
-  /** Sesiones a la vez contando la principal (`new HeroesSessions({limit:8})`, R §8.5). */
+  /** Máximo de sesiones a la vez contando la principal (`new HeroesSessions({limit:8})`, R §8.5). */
   sessions: 8,
+  /**
+   * Sesiones por defecto: Pippop limita a 3 cuentas conectadas por IP (4-nov-2026,
+   * `server/game/src/game/filter/AccountsPerIp.kt`, `options.maxAccountsPerIp`).
+   */
+  defaultSessions: 3,
   label: 80,
   characterId: 40,
   characterName: 80,
@@ -320,7 +325,7 @@ export interface ConnectOptions {
 }
 
 export interface HeroesManagerOptions {
-  /** Por defecto y como máximo `HEROES_LIMITS.sessions` (8). */
+  /** Por defecto `HEROES_LIMITS.defaultSessions` (3); como máximo `HEROES_LIMITS.sessions` (8). */
   readonly limit?: number;
   readonly opener: HeroOpener;
   readonly closer: HeroCloser;

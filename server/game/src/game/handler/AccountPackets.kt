@@ -398,6 +398,14 @@ class AccountPackets(private val client: GameClient) {
             } else {
                 logger = LoggerFactory.getLogger(this.account!!.name)
                 val ip = game.filter.ProxyProtocolFilter.remoteIp(this.session!!)
+                if (game.filter.AccountsPerIp.refuses(ip, this.account!!, World.world.getAccounts(), Config.INSTANCE.MAX_ACCOUNTS_PER_IP)) {
+                    World.world.logger.info("Cuenta {} rechazada: {} ya tiene {} cuentas conectadas", this.account!!.name, ip, Config.INSTANCE.MAX_ACCOUNTS_PER_IP)
+                    this.account = null
+                    client.send(game.filter.AccountsPerIp.REFUSED_PACKET)
+                    // closeOnFlush: closeNow tiraría el ATEi antes de enviarlo.
+                    client.getSession().closeOnFlush()
+                    return
+                }
                 if(this.account!!.gameClient != null)
                     this.account!!.gameClient!!.kick()
                 this.account!!.gameClient = client

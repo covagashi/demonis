@@ -120,6 +120,7 @@ interface SetupOptions {
 async function setup(opts: SetupOptions = {}) {
   const clock: FakeClock = createFakeClock(1000);
   const manager = createHeroesManager({
+    limit: 8,
     clock,
     opener: async () => {},
     closer: async () => {},

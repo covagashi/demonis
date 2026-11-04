@@ -203,7 +203,11 @@ export function reduceAccount(
         : state;
     case "account.ticketRejected":
       return state.phase === "serverPick"
-        ? patch(state, { lastError: { code: "ATE" } })
+        ? patch(state, {
+            lastError: {
+              code: packet.reason === "ipLimit" ? "ipLimit" : "ATE",
+            },
+          })
         : state;
     case "char.list":
       return reduceCharList(state, packet);

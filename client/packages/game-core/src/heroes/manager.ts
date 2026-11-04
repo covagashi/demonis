@@ -65,7 +65,7 @@ const cleanPrestige = (value: unknown): number | null =>
 export function createHeroesManager(
   options: HeroesManagerOptions,
 ): HeroesManager {
-  const limit = options.limit ?? HEROES_LIMITS.sessions;
+  const limit = options.limit ?? HEROES_LIMITS.defaultSessions;
   if (!Number.isInteger(limit) || limit < 1 || limit > HEROES_LIMITS.sessions) {
     throw new Error(`Invalid session limit: ${String(limit)}`);
   }

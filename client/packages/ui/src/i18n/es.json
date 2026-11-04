@@ -48,6 +48,7 @@
   "login.error.nicknameRequired": "El apodo no puede ser igual al nombre de cuenta.",
   "login.error.nicknameTaken": "Apodo ya usado o no permitido.",
   "login.error.connection": "Error de conexión ({code}).",
+  "login.error.ipLimit": "Ya hay 3 cuentas conectadas desde tu conexión. Cierra una para entrar con esta.",
   "nickname.title": "Elige tu apodo",
   "nickname.intro": "Es el nombre con el que te verán los demás jugadores. No puede ser el nombre de tu cuenta.",
   "nickname.field": "Apodo",

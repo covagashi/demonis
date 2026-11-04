@@ -43,6 +43,8 @@ class Config private constructor() {
     var NAVIGATION_EDGE_ENABLED: Boolean = false
     var AUTOPILOT_ENABLED: Boolean = false
     var AUTOPILOT_MAX_MAPS: Int = 0
+    /** Cuentas conectadas a la vez en el game desde una misma IP (Pippop, 4-nov-2026); 0 = sin límite. */
+    var MAX_ACCOUNTS_PER_IP: Int = 0
 
     var MONSTER_AGGRESSION_ENABLED: Boolean = false
 
@@ -172,6 +174,7 @@ class Config private constructor() {
         this.NAVIGATION_EDGE_ENABLED = boolOrDefault("navigation.edge.enabled", true)
         this.AUTOPILOT_ENABLED = boolOrDefault("autopilot.enabled", true)
         this.AUTOPILOT_MAX_MAPS = intOrDefault("autopilot.maxMaps", 250)
+        this.MAX_ACCOUNTS_PER_IP = intOrDefault("options.maxAccountsPerIp", 3)
 
         this.MONSTER_AGGRESSION_ENABLED = boolOrDefault("monster.aggression.enabled", true)
 

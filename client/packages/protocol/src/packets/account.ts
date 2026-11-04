@@ -35,9 +35,14 @@ export interface AccountTicketAcceptedPacket {
   key?: string;
 }
 
-/** `ATE` (`02-game/src/common/SocketManager.java:124-127`). */
+/**
+ * `ATE` (`02-game/src/common/SocketManager.java:124-127`): ticket desconocido. `ATEi` es de Pippop
+ * (4-nov-2026, `server/game/src/game/filter/AccountsPerIp.kt`): la IP ya tiene el máximo de cuentas
+ * conectadas a la vez; `reason` = `"ipLimit"`.
+ */
 export interface AccountTicketRejectedPacket {
   kind: "account.ticketRejected";
+  reason?: "ipLimit";
 }
 
 /** `AV<n>` (`02-game/src/common/SocketManager.java:145-148`). */
@@ -109,9 +114,13 @@ function parseTicketAccepted(line: string): AccountTicketAcceptedPacket {
     : { kind: "account.ticketAccepted", encrypted: true, key };
 }
 
-// common/SocketManager.java:124-127
-function parseTicketRejected(): AccountTicketRejectedPacket {
-  return { kind: "account.ticketRejected" };
+// common/SocketManager.java:124-127; ATEi: server/game/src/game/filter/AccountsPerIp.kt
+function parseTicketRejected(line: string): AccountTicketRejectedPacket {
+  const body = rest(line, "ATE");
+  if (body === "") return { kind: "account.ticketRejected" };
+  if (body === "i")
+    return { kind: "account.ticketRejected", reason: "ipLimit" };
+  return fail(`ATE: motivo desconocido "${body.slice(0, 10)}"`);
 }
 
 // common/SocketManager.java:145-148

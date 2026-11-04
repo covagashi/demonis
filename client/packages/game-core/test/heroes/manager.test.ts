@@ -130,7 +130,7 @@ describe("HeroesManager: tabla de reglas", () => {
     expect(snap.enabled).toBe(false);
     expect(snap.autoSwitch).toBe(true);
     expect(snap.locked).toBe(false);
-    expect(snap.limit).toBe(8);
+    expect(snap.limit).toBe(3);
     expect(snap.sessions).toHaveLength(1);
     expect(snap.sessions[0]).toMatchObject({
       id: "h1",
@@ -205,8 +205,9 @@ describe("HeroesManager: tabla de reglas", () => {
     });
   });
 
-  it("limit: defaults to 8 and rejects out of range", () => {
-    expect(setup().manager.limit).toBe(8);
+  it("limit: defaults to 3 (Pippop), admits up to 8 and rejects out of range", () => {
+    expect(setup().manager.limit).toBe(3);
+    expect(setup(8).manager.limit).toBe(8);
     expect(() => setup(9)).toThrow();
     expect(() => setup(0)).toThrow();
   });
@@ -726,7 +727,7 @@ describe("HeroesManager: tabla de reglas", () => {
   });
 
   it("dispatch: autoSwitch selects first live queued session", async () => {
-    const s = setup();
+    const s = setup(8);
     const { manager } = s;
     const [h2, h3, h4] = (await team(s, 3)) as [
       SessionId,
@@ -1032,7 +1033,7 @@ describe("HeroesManager: tabla de reglas", () => {
   });
 
   it("snapshot: state labels for each case", async () => {
-    const s = setup();
+    const s = setup(8);
     const { manager, opens } = s;
     const [h2, h3, h4, h5] = (await team(s, 4)) as [
       SessionId,

@@ -52,8 +52,9 @@ banearía a todos.
    1000. Si el navegador cierra el WebSocket o se cae, la pasarela cierra el TCP y el servidor ve el
    fin de sesión. Si la pasarela no llega al servidor, cierra con 1013.
 8. **TLS fuera de la pasarela**: un Caddy (`docker compose --profile tls`) con certificado
-   automático sirve `wss://<dominio>/login`, `/game` y los estáticos del cliente web (sprint 37). En
-   local la pasarela escucha en `ws://127.0.0.1:8090` sin TLS.
+   automático sirve `wss://pippop.shop/login`, `/game` y los estáticos del cliente web (sprint 37;
+   dominio decidido el 4-nov-2026, otro con `PIPPOP_DOMAIN`). En local la pasarela escucha en
+   `ws://127.0.0.1:8090` sin TLS.
 
 ## Códigos de cierre para el cliente (sprint 36)
 

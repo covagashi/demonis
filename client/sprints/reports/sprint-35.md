@@ -50,6 +50,16 @@ simulada, no `127.0.0.2`) y el game `sl1 > 198.51.118.10` en `AccountIpConnect`.
 - El Caddy no se ha arrancado: necesita un dominio y los puertos 80 y 443. Se comprueba en el
   sprint 43 (publicación). `docker compose --profile tls config` valida el servicio.
 
+## Añadido tras cerrar (4-nov-2026, pedido del usuario)
+
+- **Multicuenta:** 3 cuentas conectadas a la vez por IP real en el game, contando Héroes. El
+  game rechaza la cuarta con `ATEi` (`AccountsPerIp.kt`, `options.maxAccountsPerIp`, loopback
+  exento); el cliente lo parsea (`reason: "ipLimit"`), lo enseña en el login y Héroes abre 3
+  sesiones por defecto. Golden real en `fixtures/golden/account/ticket-ip-limit.jsonl` y prueba de
+  integración `la cuarta cuenta de una IP se rechaza con ATEi` (PASSED; la misma cuenta entra desde
+  otra IP).
+- **Dominio:** `pippop.shop`, por defecto en el Caddy (`PIPPOP_DOMAIN`) y anotado en el sprint 43.
+
 ## Pendiente
 
 - Nada del sprint. El 36 usa los códigos de cierre de la tabla del ADR.

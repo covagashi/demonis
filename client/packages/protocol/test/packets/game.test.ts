@@ -30,6 +30,14 @@ describe("game entry packets", () => {
     expect(parse("ATE")).toEqual({ kind: "account.ticketRejected" });
   });
 
+  it("parses ATEi (límite de cuentas por IP de Pippop)", () => {
+    expect(parse("ATEi")).toEqual({
+      kind: "account.ticketRejected",
+      reason: "ipLimit",
+    });
+    expect(parse("ATEx").kind).toBe("malformed");
+  });
+
   it("parses AV", () => {
     expect(parse("AV0")).toEqual({
       kind: "account.regionalVersion",
