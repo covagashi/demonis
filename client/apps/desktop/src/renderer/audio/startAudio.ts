@@ -180,6 +180,8 @@ export async function startAudio(
         streamMusic: deps.streamMusic ?? deps.test !== true,
       }),
       index,
+      // En el navegador los assets no van por `dca://` (sprint 36).
+      baseUrl: `${deps.assetsBaseUrl}audio/`,
       settings: audioSettingsFromStore(),
       gate: audioGate,
     });

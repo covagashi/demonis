@@ -45,6 +45,7 @@ export default defineWorkspace([
   },
   unit("game-core", "packages/game-core"),
   unit("net-node", "packages/net-node"),
+  unit("net-web", "packages/net-web"),
   unit("assets-runtime", "packages/assets-runtime"),
   unit("effects-vm", "packages/effects-vm"),
   {
@@ -96,6 +97,14 @@ export default defineWorkspace([
       root: "apps/desktop",
       include: ["test/**/*.test.{ts,tsx}"],
       exclude: [...configDefaults.exclude, "test/**/*.golden.test.ts"],
+    },
+  },
+  {
+    // Sprint 36: puente del navegador, CSP y servidor de assets de `dev:web`.
+    test: {
+      name: "web",
+      root: "apps/web",
+      include: ["test/**/*.test.ts"],
     },
   },
   {

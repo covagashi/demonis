@@ -67,6 +67,30 @@ module.exports = {
       },
     },
     {
+      name: "net-web-sin-frameworks",
+      comment:
+        "net-web no importa React, Pixi, Electron ni node:* (corre en el navegador)",
+      severity: "error",
+      from: { path: "^packages/net-web" },
+      to: { path: FRAMEWORKS_UI },
+    },
+    {
+      name: "net-web-sin-node",
+      comment: "net-web no usa modulos node:* (WebSocket del navegador)",
+      severity: "error",
+      from: { path: "^packages/net-web" },
+      to: { dependencyTypes: ["core"] },
+    },
+    {
+      name: "net-web-solo-protocol-game-core",
+      comment: "net-web solo importa protocol y game-core del proyecto",
+      severity: "error",
+      from: { path: "^packages/net-web" },
+      to: {
+        path: "^packages/(net-node|effects-vm|assets-runtime|world|ui)/|^tools/|^apps/|@dc/(net-node|effects-vm|assets-runtime|world|ui|oracle-proxy|bot|pipeline|desktop|web)",
+      },
+    },
+    {
       name: "effects-vm-sin-internas",
       comment: "effects-vm no importa nada del proyecto",
       severity: "error",
@@ -131,6 +155,40 @@ module.exports = {
         pathNot:
           "(^|/)node_modules/electron(/|$)|^apps/desktop/src/(preload|shared)/|^apps/desktop/package.json$|^packages/game-core/src/transport.ts$",
       },
+    },
+    {
+      name: "web-solo-renderer-y-contrato",
+      comment:
+        "apps/web solo toma de apps/desktop el renderer, el contrato C2 (preload/api.ts, shared/ipc.ts) y, en la config de Vite, assetsPath.ts",
+      severity: "error",
+      from: { path: "^apps/web/" },
+      to: {
+        path: "^apps/desktop/",
+        pathNot:
+          "^apps/desktop/src/renderer/|^apps/desktop/src/preload/api\\.ts$|^apps/desktop/src/shared/ipc\\.ts$|^apps/desktop/src/main/assetsPath\\.ts$",
+      },
+    },
+    {
+      name: "web-src-sin-node",
+      comment: "el puente web (apps/web/src) corre en el navegador: sin node:*",
+      severity: "error",
+      from: { path: "^apps/web/src/" },
+      to: { dependencyTypes: ["core"] },
+    },
+    {
+      name: "web-src-sin-net-node",
+      comment: "el navegador no tiene TCP: apps/web/src usa net-web",
+      severity: "error",
+      from: { path: "^apps/web/src/" },
+      to: { path: "^packages/net-node/|@dc/net-node" },
+    },
+    {
+      name: "web-config-sin-main",
+      comment:
+        "solo la config de Vite (apps/web/vite) puede tocar assetsPath.ts del main",
+      severity: "error",
+      from: { path: "^apps/web/(src|test)/" },
+      to: { path: "^apps/desktop/src/main/" },
     },
     {
       name: "assets-runtime-sin-react",
@@ -254,8 +312,8 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "node_modules" },
-    // out/: builds de electron-vite; packages/ui/build/: catálogo de Ladle (sprint 15, T4).
-    exclude: { path: "(^|/)out/|^packages/ui/build/" },
+    // out/: builds de electron-vite; packages/ui/build/: catálogo de Ladle (sprint 15, T4); apps/web/dist/: build web (sprint 36).
+    exclude: { path: "(^|/)out/|^packages/ui/build/|^apps/web/dist/" },
     tsConfig: { fileName: "tsconfig.base.json" },
   },
 };

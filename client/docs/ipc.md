@@ -11,6 +11,8 @@ Electron (C2) que implementan `NodeTcpTransport`, `ReplayTransport`, `SessionHos
 | Cola antiflood | `packages/game-core/src/transport/connectQueue.ts` |
 | Réplica C9 | `packages/game-core/src/transport/replay.ts` |
 | TCP de Node | `packages/net-node/src/nodeTcpTransport.ts` (`@dc/net-node`) |
+| WebSocket del navegador (sprint 36) | `packages/net-web/src/webSocketTransport.ts` y `routes.ts` (`@dc/net-web`) |
+| `DcBridge` del navegador (sprint 36) | `apps/web/src/bridge.ts`, `store.ts`, `windowApi.ts` |
 | Canales, cargas y validadores del IPC | `apps/desktop/src/shared/ipc.ts` |
 | `DcBridge` y `StoreKey` (C2) | `apps/desktop/src/preload/api.ts` |
 | Puente en el `main` | `apps/desktop/src/main/sessionHost.ts`, `endpointPolicy.ts`, `store.ts`, `secrets.ts`, `windowApi.ts` |
@@ -103,6 +105,37 @@ Límite del servidor por mensaje C→S (en bytes UTF-8, no en caracteres): **102
 no lo cambia) y **16384** en el game (`GameServer.java:55`). `MAX_LINE_LENGTH` es el límite del
 IPC: una línea válida para el IPC puede superar el del servidor si lleva caracteres no ASCII. Las
 intenciones que envían texto libre (chat, sprint 23) acotan su longitud.
+
+## `WebSocketTransport` (navegador, sprint 36)
+
+Misma semántica S1 a S12 que `NodeTcpTransport`, sobre la pasarela del sprint 35
+(`adr/0002-pasarela-websocket.md`). Tests en `packages/net-web/test/` con una pasarela falsa.
+
+- **Destinos (T4).** `createGatewayRoutes({ base })` traduce cada `Endpoint` a una URL: rol
+  `login` a `<base>/login` y rol `game` a `<base>/game`, sea cual sea el `host:port` del `AYK`;
+  `byEndpoint` puede fijar otra ruta para un `host:port` concreto. Un destino que la tabla no
+  admite rechaza con `forbidden` sin abrir nada; es el equivalente de `endpointPolicy`, que en el
+  navegador no hace falta porque la URL nunca sale de la configuración.
+- **Apertura (S4).** La pasarela acepta el WebSocket antes de conectar con el servidor. El enlace
+  sigue `connecting` hasta el **primer mensaje** del servidor (la política XML) y entonces pasa a
+  `open`. Un cierre antes de ese mensaje es `error(WS<código>)` y `closed(error)`, y `open`
+  rechaza con `refused` (1013: servidor caído o demasiadas conexiones de la IP; 1006: pasarela
+  inalcanzable). El plazo de `CONNECT_TIMEOUT_MS` cuenta desde `connecting` y cierra el socket.
+- **Cable.** Un mensaje de texto por línea en los dos sentidos: `send` manda la línea tal cual (la
+  pasarela pone el `\n\0`) y cada mensaje recibido es una línea (la pasarela quita el `0x00`). Se
+  descartan los vacíos, la política XML (S5) y los binarios (con un `console.error` sin contenido).
+- **Cierres tras `open` (S7).** 1000 es `closed(remote)`; cualquier otro, `error(WS<código>)` y
+  `closed(error)`. 1003 (mensaje rechazado por la pasarela) además registra un error de
+  programación sin el contenido.
+- **Cola antiflood (S3)** por `endpointKey`, como en escritorio: el game banea 16 conexiones por
+  segundo por IP real. **Héroes (T5):** un WebSocket por héroe y el mismo `MAX_SESSIONS`.
+- `stats().bytesIn` y `bytesOut` cuentan el UTF-8 de los mensajes, sin los terminadores.
+
+En el navegador, `DcBridge` lo da `apps/web/src/bridge.ts`: `net` es este transporte (el renderer
+lo envuelve igual con `createElectronTransport`), `store` va a `localStorage` con el prefijo
+`pippop:` y las reglas de `store` de abajo, `window` cambia el título de la pestaña y parpadea con
+`(!) ` mientras no tiene el foco, `secrets` no guarda nada (`set` rechaza `unavailable`;
+`decisions.md`, sprint 36) y no hay `assets`, `updates` ni `importer`.
 
 ## Destinos permitidos (`endpointPolicy`)
 

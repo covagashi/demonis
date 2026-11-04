@@ -1,6 +1,9 @@
 /**
  * Arnés del bot: un `Transport` grabador (por defecto `NodeTcpTransport` real) con su `BotLog`,
  * y `close()` que cierra todas las sesiones vivas y espera sus `closed`.
+ *
+ * Con `DC_GATEWAY=ws://127.0.0.1:8090` (sprint 36) el transporte por defecto es el
+ * `WebSocketTransport` del cliente web, a través de la pasarela, en lugar del TCP directo.
  */
 
 import {
@@ -10,6 +13,7 @@ import {
   type Transport,
 } from "@dc/game-core";
 import { createNodeTcpTransport } from "@dc/net-node";
+import { createGatewayRoutes, createWebSocketTransport } from "@dc/net-web";
 
 import { createJsonlSink } from "./jsonlSink";
 import {
@@ -20,7 +24,7 @@ import {
 import { waitForStatus } from "./waitFor";
 
 export interface BotHarnessOptions {
-  /** Transporte interior; por defecto `createNodeTcpTransport()`. */
+  /** Transporte interior; por defecto `defaultBotTransport()`. */
   transport?: Transport;
   clock?: Clock;
   /** Si se da, graba la sesión en C9 (`.jsonl`) con `anonymizeRecord`. */
@@ -50,9 +54,19 @@ const ALL_SESSIONS: readonly SessionId[] = [
   "h8",
 ];
 
+/** `WebSocketTransport` hacia `DC_GATEWAY` si está definida; si no, `NodeTcpTransport`. */
+export function defaultBotTransport(
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): Transport {
+  const gateway = env.DC_GATEWAY;
+  if (gateway === undefined || gateway === "") return createNodeTcpTransport();
+  const routes = createGatewayRoutes({ base: gateway });
+  return createWebSocketTransport({ resolveUrl: routes.resolve });
+}
+
 export function createBotHarness(opts: BotHarnessOptions = {}): BotHarness {
   const clock = opts.clock ?? systemClock;
-  const inner = opts.transport ?? createNodeTcpTransport();
+  const inner = opts.transport ?? defaultBotTransport();
   const sink =
     opts.recordPath === undefined
       ? undefined

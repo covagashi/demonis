@@ -1,6 +1,6 @@
 # Sprint 36: cliente en el navegador
 
-**Estado:** PENDIENTE. Fase W2. **Depende de:** sprint 35.
+**Estado:** HECHO (4-nov-2026, informe en `reports/sprint-36.md`). Fase W2. **Depende de:** sprint 35.
 **Ejecutor:** SONNET; OPUS revisa `WebSocketTransport` (contrato C1).
 
 ## Objetivo

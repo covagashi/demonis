@@ -679,3 +679,19 @@ P2 (cosmético o de uso raro):
 
 - **Una `ActorView` nueva por movimiento.** `selectActorLook` memoiza por identidad del `Actor`, así que cada `GA` produce un `ActorLook` nuevo y `ActorLayer.change` rehace la vista. Medir el coste y, si compensa, memoizar el aspecto por el `wire` (informe `sprints/reports/prueba-manual-fight.md`).
 - **Hallazgo 11 sin reproducir.** Repetir la primera pelea de la prueba manual con la consola registrada: los avisos «estaba fuera de su celda» o «no dibujaba su modelo vigente» dicen qué red de seguridad actuó.
+
+## Sprint 36: e2e que ya fallaban por TCP
+
+Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son del transporte.
+
+- **Personaje de más en `dctest1`.** `Tinstastaand` (id 46, nivel 7, servidor 2) no es de ningún
+  script de pruebas: con dos personajes, `enterWorld` da `characterNotFound` y Héroes se queda en
+  `charPick`, y por eso fallan `sprint04` (2 tests), `sprint19` y los cuatro `sprint20`. Pasándolo
+  al servidor 99 y reiniciando login y game pasan todos por WebSocket; se dejó como estaba porque
+  no se sabe quién lo creó. Decidir si se borra o si `bot setup` debe apartarlo.
+- **`sprint21-character`** (los 2 tests): `LEVEL 100` contesta «Has fijado el nivel de Dcuno e 100» pero
+  `As` y `ZPR` siguen en nivel 200 y la espera de `character.level === 100` vence (Dcuno está en
+  nivel 200; probablemente cambio de la 1.14.8, 8a2c5331).
+- **`sprint24-world`**: la espera del zaapi vence (`zaap=null map=4179`).
+- **`sprint23-social`**: `CREATEGUILD Dcuno` contesta «ya tiene un gremio»; `restoreWorld` no quita el
+  gremio de Dcuno.

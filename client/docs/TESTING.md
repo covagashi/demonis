@@ -21,6 +21,11 @@ Los tests de `packages/effects-vm/test/rc/` forman el proyecto `effects-vm-rc` (
 La revisión visual de los efectos (sprint 09 T5) es `pnpm pipeline spells-review`: tiras de 30 efectos en `assets-out/_build/review/spells/t5/` (lo horneado con el atlas, lo que tiene programa ejecutado con `packages/effects-vm` en un proceso aparte) y WebP en `sprints/reports/sprint-09/`. Lo aceptado va en `tools/pipeline/spells/known-issues.json` (`match` = gfx, `reason`, `firma`); para comparar con Flash sin ejecutar AS, FFDec exporta los frames de un sprite (`java -Xmx1536m -jar tools/pipeline/vendor/ffdec/ffdec.jar -format sprite:png -selectid <id> -export sprite <dir> <swf>`).
 
 Los tests que leen capturas reales del oráculo (`fixtures/golden/`, `fixtures/scenarios/`) van en ficheros `*.golden.test.ts` y los e2e contra Demonis en `**/e2e/**`: `pnpm check` excluye ambos; se ejecutan con `pnpm test:golden` y `pnpm test:e2e`. El test de cobertura de goldens del sprint 02 forma el proyecto `protocol-golden` y los de transporte y bot el `transport-golden`. La misma lógica se cubre con datos sintéticos en los tests normales.
+
+Por la pasarela WebSocket (sprint 36): `DC_GATEWAY=ws://127.0.0.1:8090 pnpm test:e2e` (o cualquier
+`pnpm bot ...`) hace que el bot use el `WebSocketTransport` del cliente web en lugar del TCP directo.
+El cliente web se prueba con `pnpm dev:web` (o `pnpm build:web` y `vite preview` en `apps/web`, con
+`PIPPOP_GATEWAY=ws://127.0.0.1:8090`) y `?test=1`, que instala los mismos ganchos de prueba que la app.
 | Componente | Vitest + Testing Library | `packages/ui/test` | Comportamiento de los componentes React | No |
 | Visual | Playwright (screenshots) | `apps/desktop/e2e/` (`world-host`) y `tools/world-review` (mapas contra el Flash, `compare`) | Escenas y paneles comparados con capturas aprobadas | Sí (o modo réplica) |
 | E2E bot | Vitest + `tools/bot` | `tools/bot/e2e` | Login → personaje → mapa → mover → pelea, sin UI | **Sí** |

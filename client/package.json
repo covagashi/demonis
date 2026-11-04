@@ -19,6 +19,8 @@
     "perf": "tsx apps/desktop/scripts/perf.ts",
     "soak": "tsx tools/bot/scripts/soak.ts",
     "dev": "pnpm --filter @dc/desktop dev",
+    "dev:web": "pnpm --filter @dc/web dev",
+    "build:web": "pnpm --filter @dc/web build",
     "pipeline": "pnpm --filter @dc/pipeline start",
     "db:test-accounts": "tsx tools/bot/scripts/db-apply.ts tools/bot/sql/test-accounts.sql",
     "bot": "tsx tools/bot/src/cli.ts",

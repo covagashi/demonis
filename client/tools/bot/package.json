@@ -9,6 +9,7 @@
   "dependencies": {
     "@dc/game-core": "workspace:*",
     "@dc/net-node": "workspace:*",
+    "@dc/net-web": "workspace:*",
     "@dc/protocol": "workspace:*"
   },
   "devDependencies": {
