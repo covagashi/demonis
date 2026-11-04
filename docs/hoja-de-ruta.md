@@ -6,6 +6,12 @@ Pippop se queda como está: Dofus Retro tal cual, con los assets, el contenido y
 la `v1.0.0`. El único cambio es que pasa a jugarse **solo en el navegador**, para que entrar
 cueste un enlace y que funcione en equipos modestos. El exe de Electron se retira al final.
 
+El 4-nov-2026 el usuario añade cuatro cosas: **sin agresiones** (ni de monstruos ni entre
+jugadores; el PvP queda en el Kolizeum), **telemetría y mejores logs**, **donaciones** que dan
+puntos para cosméticos de la tienda (sin ventaja en el juego) y el **Kolizeum con fantasmas** con
+su liga mensual, recuperados del plan anterior con las decisiones que ya tenían. **Héroes se
+queda.**
+
 Sustituye al plan del 2-nov (juego propio: limpieza de assets, compañeros con IA, continuidad
 visual, combate sobre el terreno, sustitución de assets, PvP fantasma). Se descartó tras probar
 la continuidad en Incarnam: con los mapas de Dofus las costuras se notan demasiado. Ese plan
@@ -20,7 +26,11 @@ sigue en el historial de git (commit `dc819261`). Ferinia sigue en paralelo y no
 | W3 | 37 | Assets por HTTP: nombres por hash, compresión, caché y carga bajo demanda | W2 |
 | W4 | 38 | Equipos modestos: opciones gráficas, aviso de WebGL por software, segundo plano | W2 |
 | W5 | 39 | Lo que cambia en el navegador: atajos, audio, pantalla completa, pruebas de interfaz | W2 |
-| W6 | 40 | Publicación en una web y retirada de Electron | W3, W4 y W5 |
+| W6 | 40 | Sin agresiones: monstruos que no atacan solos y sin agresión entre jugadores | Nada |
+| W7 | 41 | Telemetría y logs: logs JSON, errores del cliente, métricas, Grafana, retención | W1 |
+| W8 | 42 | Donaciones por webhook que dan puntos para cosméticos de la tienda | W2 |
+| W9 | 43 | Publicación en una web, páginas legales y retirada de Electron | W3 a W8 |
+| W10 | 44-45 | Kolizeum con fantasmas y liga mensual (las alas salen de la división) | W6 |
 
 El sprint S08 del servidor (`server/sprints/`) trae arreglos y datos de Demonis 1.14.8 y no
 depende de estas fases.
@@ -51,7 +61,7 @@ No hay una lista oficial de lo que no se puede tocar. Como norma general:
 
 Pippop es un servidor privado y no se puede vender. Publicarlo en una web abierta expone el
 arte y los textos de Ankama más que el exe: es un riesgo que el usuario valora antes de publicar
-(sprint 40). Esto no es asesoramiento legal.
+(sprint 43). Esto no es asesoramiento legal.
 
 ## Ideas por valorar
 

@@ -1,6 +1,6 @@
-# Sprint 40: publicación y retirada de Electron
+# Sprint 43: publicación y retirada de Electron
 
-**Estado:** PENDIENTE. Fase W6. **Depende de:** sprints 37, 38 y 39.
+**Estado:** PENDIENTE. Fase W9. **Depende de:** sprints 37 a 42.
 **Ejecutor:** SONNET; HAIKU para la limpieza de documentación.
 
 ## Objetivo
@@ -15,7 +15,7 @@ Pippop publicado en una web, con el exe retirado del repositorio.
 
 ## Lectura
 
-- `../../server/docker-compose.yml` (pasarela y proxy del sprint 35).
+- `../../server/docker-compose.yml` (pasarela y proxy del sprint 35, métricas del 41).
 - `../docs/release.md` y `../apps/desktop/electron-builder.yml`.
 
 ## Tareas
@@ -32,9 +32,12 @@ Pippop publicado en una web, con el exe retirado del repositorio.
   `../docs/release.md` y `../../README.md` describen el cliente web. Las reglas de plataforma
   pasan a ser de navegador.
 - **T5. Copia de seguridad** de la base de datos del hosting con restauración probada.
+- **T6. Páginas legales**: privacidad (qué recoge la telemetría del sprint 41) y condiciones de las
+  donaciones del sprint 42.
 
 ## Comprobaciones
 
 - `pnpm check`, `pnpm test:ui` y `./gradlew build detekt` en verde.
 - Partida completa en la URL pública desde un equipo sin nada instalado.
+- Una donación de prueba en el entorno de pruebas del proveedor llega como puntos a la cuenta.
 - `grep -ri electron` en `client/` solo devuelve historia (informes y decisiones).

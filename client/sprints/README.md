@@ -1,10 +1,11 @@
 # Sprints del cliente
 
 El 3-nov-2026 el usuario decide que Pippop se queda como está (Dofus Retro tal cual) y pasa a
-jugarse solo en el navegador. El plan está en `../../docs/hoja-de-ruta.md`. Los sprints 00 a 34
-siguen en el historial de git, en el commit `88e2ac72` y anteriores; los 35 a 53 del plan del
-2-nov (juego propio) se borraron sin empezar y están en el commit `dc819261`. Los documentos de
-`docs/` que citan `sprints/...` se refieren a esas versiones.
+jugarse solo en el navegador; el 4-nov añade sin agresiones, telemetría, donaciones y el Kolizeum
+con fantasmas. El plan está en `../../docs/hoja-de-ruta.md`. Los sprints 00 a 34 siguen en el
+historial de git, en el commit `88e2ac72` y anteriores; los 35 a 53 del plan del 2-nov (juego
+propio) se borraron sin empezar y están en el commit `dc819261`. Los documentos de `docs/` que
+citan `sprints/...` se refieren a esas versiones.
 
 | Sprint | Fase | Estado |
 |---|---|---|
@@ -13,7 +14,13 @@ siguen en el historial de git, en el commit `88e2ac72` y anteriores; los 35 a 53
 | [37](sprint-37-assets-http.md) Assets por HTTP | W3 | PENDIENTE |
 | [38](sprint-38-equipos-modestos.md) Equipos modestos | W4 | PENDIENTE |
 | [39](sprint-39-paridad-navegador.md) Lo que cambia en el navegador | W5 | PENDIENTE |
-| [40](sprint-40-publicacion-web.md) Publicación y retirada de Electron | W6 | PENDIENTE |
+| [40](sprint-40-sin-agresiones.md) Sin agresiones | W6 | PENDIENTE |
+| [41](sprint-41-telemetria-logs.md) Telemetría y logs | W7 | PENDIENTE |
+| [42](sprint-42-donaciones.md) Donaciones | W8 | PENDIENTE |
+| [43](sprint-43-publicacion-web.md) Publicación y retirada de Electron | W9 | PENDIENTE |
+| [44](sprint-44-pvp-fantasma.md) Kolizeum con fantasmas | W10 | PENDIENTE |
+| [45](sprint-45-liga-mensual.md) Liga mensual | W10 | PENDIENTE |
 
-Orden: 35 y 36; después 37, 38 y 39 en cualquier orden (no se pisan); el 40 al final. Cada sprint
-se puede abrir en una sesión limpia: trae su lista de lectura y sus comprobaciones.
+Orden: 35 y 36; después 37 a 42 en cualquier orden (el 40 no depende de nada y el 41 solo del
+35); el 43 publica; el 44 y el 45 llegan tras abrir. Cada sprint se puede abrir en una sesión
+limpia: trae su lista de lectura y sus comprobaciones.
