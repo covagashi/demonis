@@ -48,8 +48,11 @@ subprojects {
     }
 
     dependencies {
-        implementation 'org.apache.mina:mina-core:2.2.8'
-        implementation 'com.zaxxer:HikariCP:6.2.1'
+        // La pasarela (gateway) no usa MINA ni base de datos.
+        if (project.name != 'gateway') {
+            implementation 'org.apache.mina:mina-core:2.2.8'
+            implementation 'com.zaxxer:HikariCP:6.2.1'
+        }
         // JDBC driver per-module: game pins mariadb 2.x (MySQLDataSource), login uses mysql-connector-j
 
         // slf4j 2.x line — JDA 5 and MINA both resolve against it

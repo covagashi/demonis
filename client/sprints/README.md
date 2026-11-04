@@ -9,7 +9,7 @@ citan `sprints/...` se refieren a esas versiones.
 
 | Sprint | Fase | Estado |
 |---|---|---|
-| [35](sprint-35-pasarela-websocket.md) Pasarela WebSocket | W1 | PENDIENTE |
+| [35](sprint-35-pasarela-websocket.md) Pasarela WebSocket | W1 | HECHO |
 | [36](sprint-36-cliente-web.md) Cliente en el navegador | W2 | PENDIENTE |
 | [37](sprint-37-assets-http.md) Assets por HTTP | W3 | PENDIENTE |
 | [38](sprint-38-equipos-modestos.md) Equipos modestos | W4 | PENDIENTE |

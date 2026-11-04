@@ -1,6 +1,6 @@
 # Sprint 35: pasarela WebSocket
 
-**Estado:** PENDIENTE. Fase W1 de `../../docs/hoja-de-ruta.md`. **Depende de:** nada.
+**Estado:** HECHO (4-nov-2026, informe en `reports/sprint-35.md`). Fase W1 de `../../docs/hoja-de-ruta.md`. **Depende de:** nada.
 **Ejecutor:** OPUS. Es un contrato nuevo entre cliente y servidor del que dependen los demás sprints.
 
 ## Objetivo

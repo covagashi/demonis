@@ -87,6 +87,10 @@ conectando o abierto.
 
 ### Bytes en el cable
 
+En el navegador (sprint 36) no hay sockets: el cliente habla con la pasarela WebSocket del sprint
+35, que pone y quita estos terminadores (un mensaje de texto por paquete) y pasa al servidor la IP
+real del jugador. Contrato y códigos de cierre en `adr/0002-pasarela-websocket.md`.
+
 | Dirección | Bytes | Fuente |
 |---|---|---|
 | S→C | UTF-8, cada mensaje termina en `0x00`; varios por trozo TCP o uno partido en varios | `01-login/.../login/LoginServer.java:29`, `02-game/src/game/GameServer.java:54-56` |

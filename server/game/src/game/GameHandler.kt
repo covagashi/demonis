@@ -17,7 +17,7 @@ class GameHandler : IoHandler {
 
     @Throws(Exception::class)
     override fun sessionCreated(arg0: IoSession) {
-        if (!filter.authorizes(arg0.remoteAddress.toString().substring(1).javaSplit(":")[0])) {
+        if (!filter.authorizes(game.filter.ProxyProtocolFilter.remoteIp(arg0))) {
             arg0.closeNow()
         } else {
             World.world.logger.info("Session " + arg0.id + " created")

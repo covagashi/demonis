@@ -3,6 +3,7 @@ package org.starloco.locos.login
 import org.starloco.locos.kernel.Config
 import org.starloco.locos.kernel.Console
 import org.starloco.locos.tool.packetfilter.PacketFilter
+import org.starloco.locos.tool.packetfilter.ProxyProtocolFilter
 import org.apache.mina.core.service.IoHandler
 import org.apache.mina.core.session.IdleStatus
 import org.apache.mina.core.session.IoSession
@@ -44,7 +45,7 @@ class LoginHandler : IoHandler {
     }
 
     override fun sessionCreated(arg0: IoSession) {
-        if (!filter.authorizes(arg0.remoteAddress.toString().substring(1).split(":")[0]))
+        if (!filter.authorizes(ProxyProtocolFilter.remoteIp(arg0)))
             arg0.close(true)
         else {
             Console.instance!!.write("session " + arg0.id + " created")

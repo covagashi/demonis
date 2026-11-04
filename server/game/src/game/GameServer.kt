@@ -38,6 +38,8 @@ class GameServer private constructor() {
         acceptor = a
         val line = TextLineCodecFactory(StandardCharsets.UTF_8, LineDelimiter.NUL, LineDelimiter("\n" + 0.toChar()))
         line.setDecoderMaxLineLength(16384)
+        // La cabecera PROXY de la pasarela WebSocket se lee antes del codec (sprint 35).
+        acceptor.filterChain.addLast("proxy", game.filter.ProxyProtocolFilter())
         acceptor.filterChain.addLast("codec", ProtocolCodecFilter(line))
         acceptor.sessionConfig.setIdleTime(IdleStatus.BOTH_IDLE, 60 * 10 /*10 Minutos*/)
         acceptor.handler = GameHandler()

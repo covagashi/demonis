@@ -1,0 +1,16 @@
+# Caddy con TLS delante de la pasarela WebSocket (sprint 35) y de los estáticos del cliente web
+# (sprint 37). Con un dominio público pide el certificado a Let's Encrypt; con "localhost" usa su
+# CA local. Añade la IP del navegador a X-Forwarded-For, que la pasarela solo acepta desde 127.0.0.1.
+{$PIPPOP_DOMAIN} {
+	encode zstd gzip
+
+	@ws path /login /game
+	handle @ws {
+		reverse_proxy 127.0.0.1:{$GATEWAY_PORT}
+	}
+
+	handle {
+		root * /srv/web
+		file_server
+	}
+}

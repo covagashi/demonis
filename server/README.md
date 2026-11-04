@@ -23,6 +23,7 @@ repos que Devin dejó separados (`demonis-kotlin` + `dofus-kotlin`):
 ```
 game/            — game server Demonis (:5555, protocolo 1.43.7)
 login/           — login server Demonis (:1135, :6667)
+gateway/         — pasarela WebSocket para el navegador (:8090, sprint 35)
 management-web/  — panel de administración (TypeScript, :8080)
 tools/smoke/     — smoke tests headless (Python, sin dependencias)
 starloco/        — referencia StarLoco 1.39 Kotlin (excluida del build)
@@ -60,6 +61,22 @@ Qué hace:
 
 El cliente (`../client`) usa estos mismos contenedores: `pnpm bot setup` aplica sus cuentas
 por `docker exec demonis-mariadb` y reinicia `demonis-game` cuando hace falta.
+
+## Pasarela WebSocket (navegador)
+
+`gateway` (`demonis-gateway`) sale con `docker compose up -d` y escucha en `ws://127.0.0.1:8090`:
+`/login` va al login y `/game` al game, un mensaje de texto por paquete. Conecta al servidor desde
+`127.0.0.2` y su primer envío es una cabecera PROXY v1 con la IP del navegador, que el login y el
+game solo aceptan desde las IP de `DEMONIS_PROXY_TRUSTED` (por defecto `127.0.0.2`). Así el antiflood, los baneos por IP y la multicuenta ven la IP real. Los clientes
+TCP directos (escritorio, bot, smokes) siguen entrando por `127.0.0.1` sin cambios.
+
+```bash
+./gradlew :gateway:runGateway         # sin Docker (variables GATEWAY_*: ver gateway/src/gateway/GatewayConfig.kt)
+./gradlew :gateway:integrationTest    # login y entrada al game por WebSocket contra el Docker
+PIPPOP_DOMAIN=juego.ejemplo.org docker compose --profile tls up -d caddy   # TLS (wss://) y estáticos
+```
+
+Diseño, límites y códigos de cierre: `../client/docs/adr/0002-pasarela-websocket.md`.
 
 ## Sin Docker
 

@@ -3,6 +3,7 @@ package org.starloco.locos.login
 import org.starloco.locos.kernel.Config
 import org.starloco.locos.kernel.Console
 import org.apache.mina.core.session.IoSession
+import org.starloco.locos.tool.packetfilter.ProxyProtocolFilter
 import org.apache.mina.filter.codec.ProtocolCodecFilter
 import org.apache.mina.filter.codec.textline.LineDelimiter
 import org.apache.mina.filter.codec.textline.TextLineCodecFactory
@@ -24,6 +25,8 @@ class LoginServer {
     private val acceptor: NioSocketAcceptor = NioSocketAcceptor()
 
     init {
+        // La cabecera PROXY de la pasarela WebSocket se lee antes del codec (sprint 35).
+        acceptor.filterChain.addLast("proxy", ProxyProtocolFilter())
         acceptor.filterChain.addLast(
             "codec",
             ProtocolCodecFilter(TextLineCodecFactory(Charset.forName("UTF8"), LineDelimiter.NUL, LineDelimiter("\n\u0000")))

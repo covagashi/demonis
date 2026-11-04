@@ -83,7 +83,6 @@ import quest.QuestStep
 import util.NameGenerator
 import util.TimerWaiter
 import util.lang.Lang
-import java.net.InetSocketAddress
 import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.util.*
@@ -343,7 +342,7 @@ class GameClient {
         this.session = session
         this.session!!.write(POLICY_FILE)
         this.session!!.write("HG")
-        val IP = ((this.getSession().getRemoteAddress() as InetSocketAddress)).getAddress().getHostAddress()
+        val IP = game.filter.ProxyProtocolFilter.remoteIp(this.getSession())
         logger = LoggerFactory.getLogger(IP)
     }
 

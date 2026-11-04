@@ -28,7 +28,7 @@ object AccountQueue {
         var state = recentLoad!!.state
 
         if (Main.database.accountData!!.isBanned(
-                client.ioSession.remoteAddress.toString().replace("/", "").split(":")[0]
+                org.starloco.locos.tool.packetfilter.ProxyProtocolFilter.remoteIp(client.ioSession)
             ) || account.isBanned
         )
             state = 3

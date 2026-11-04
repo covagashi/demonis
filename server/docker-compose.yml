@@ -8,7 +8,7 @@
 # Primera vez: MariaDB importa los dumps de ../Demonis/00-kit/db-1.43.7 (249 MB; varios minutos)
 # y aplica docker/db-init/*. Para reimportar desde cero: docker compose down -v.
 #
-# Los tres servicios van en red de host (este daemon tiene iptables e ip-forward desactivados:
+# Los servicios van en red de host (este daemon tiene iptables e ip-forward desactivados:
 # los puertos publicados en bridge no llegan al contenedor y el builder no tiene salida):
 # MariaDB en 127.0.0.1:3307, login en :1135 (+6667) y game en :15555, los mismos puertos que
 # anuncia el login al cliente (AYK). login/ y game/ se montan en /app: config.properties, Logs/ y
@@ -50,6 +50,7 @@ services:
     user: "${DEMONIS_UID:-1000}:${DEMONIS_GID:-1000}"
     environment:
       DEMONIS_SERVER_HOST: ${DEMONIS_SERVER_HOST:-127.0.0.1}
+      DEMONIS_PROXY_TRUSTED: ${DEMONIS_PROXY_TRUSTED:-127.0.0.2}
     volumes:
       - ./login:/app
     depends_on:
@@ -75,6 +76,7 @@ services:
     user: "${DEMONIS_UID:-1000}:${DEMONIS_GID:-1000}"
     environment:
       DEMONIS_SERVER_HOST: ${DEMONIS_SERVER_HOST:-127.0.0.1}
+      DEMONIS_PROXY_TRUSTED: ${DEMONIS_PROXY_TRUSTED:-127.0.0.2}
     volumes:
       - ./game:/app
     depends_on:
@@ -88,6 +90,55 @@ services:
       timeout: 3s
       retries: 60
       start_period: 120s
+
+  # Pasarela WebSocket (sprint 35): el navegador entra por ws://127.0.0.1:8090/login y /game.
+  # Conecta al login y al game desde 127.0.0.2, la única IP desde la que el servidor acepta la
+  # cabecera PROXY con la IP real del jugador (DEMONIS_PROXY_TRUSTED en login y game).
+  gateway:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: gateway
+      network: host
+    image: demonis/gateway:local
+    container_name: demonis-gateway
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      GATEWAY_LISTEN_HOST: ${GATEWAY_LISTEN_HOST:-127.0.0.1}
+      GATEWAY_PORT: ${GATEWAY_PORT:-8090}
+      GATEWAY_LOGIN: 127.0.0.1:1135
+      GATEWAY_GAME: 127.0.0.1:15555
+      GATEWAY_SOURCE_ADDRESS: 127.0.0.2
+      GATEWAY_ALLOWED_ORIGINS: ${GATEWAY_ALLOWED_ORIGINS:-}
+    depends_on:
+      login:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/${GATEWAY_PORT:-8090}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  # TLS delante de la pasarela y estáticos del cliente web (sprints 35 y 37). Solo para publicar:
+  #   PIPPOP_DOMAIN=juego.ejemplo.org docker compose --profile tls up -d caddy
+  # En local no hace falta: el cliente usa ws://127.0.0.1:8090 directamente.
+  caddy:
+    profiles: ["tls"]
+    image: caddy:2.10.0-alpine
+    container_name: demonis-caddy
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PIPPOP_DOMAIN: ${PIPPOP_DOMAIN:-localhost}
+      GATEWAY_PORT: ${GATEWAY_PORT:-8090}
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${PIPPOP_WEB_DIR:-../client/apps/web/dist}:/srv/web:ro
+      - caddy-data:/data
+    depends_on:
+      - gateway
 
   # Panel PHP de upstream (sprint S06): docker compose --profile panel up -d --build panel
   # http://<host>:8088/ (localhost y 192.168.1.0/24, más DEMONIS_ADMIN_ALLOW).
@@ -120,3 +171,4 @@ services:
 
 volumes:
   demonis-db:
+  caddy-data:

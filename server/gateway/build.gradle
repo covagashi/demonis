@@ -1,0 +1,40 @@
+// Pasarela WebSocket delante del login y del game (sprint 35, ADR 0002 del cliente).
+dependencies {
+    implementation 'io.ktor:ktor-server-netty:3.1.3'
+    implementation 'io.ktor:ktor-server-websockets:3.1.3'
+}
+
+application {
+    mainClass = 'gateway.MainKt'
+}
+
+tasks.register('runGateway', JavaExec) {
+    group = 'application'
+    mainClass = 'gateway.MainKt'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+// Integración contra el Docker (login y game arriba, pasarela en :8090):
+//   ./gradlew :gateway:integrationTest
+sourceSets {
+    itest {
+        kotlin.srcDirs = ['itest']
+        compileClasspath += sourceSets.main.output + sourceSets.test.output + configurations.testRuntimeClasspath
+        runtimeClasspath += output + compileClasspath
+    }
+}
+
+configurations {
+    itestImplementation.extendsFrom testImplementation
+    itestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+tasks.register('integrationTest', Test) {
+    group = 'verification'
+    description = 'Login y entrada al game por WebSocket contra el Docker de server/'
+    testClassesDirs = sourceSets.itest.output.classesDirs
+    classpath = sourceSets.itest.runtimeClasspath
+    useJUnitPlatform()
+    testLogging { events 'passed', 'failed', 'skipped'; showStandardStreams = true }
+    outputs.upToDateWhen { false }
+}

@@ -397,7 +397,7 @@ class AccountPackets(private val client: GameClient) {
                 client.kick()
             } else {
                 logger = LoggerFactory.getLogger(this.account!!.name)
-                val ip = java.util.regex.Pattern.compile(":").split(this.session!!.getRemoteAddress().toString().substring(1))[0]
+                val ip = game.filter.ProxyProtocolFilter.remoteIp(this.session!!)
                 if(this.account!!.gameClient != null)
                     this.account!!.gameClient!!.kick()
                 this.account!!.gameClient = client
