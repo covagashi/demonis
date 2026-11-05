@@ -46,7 +46,7 @@ import {
   snapshotWorld,
 } from "../../../../tools/bot/src/flows/worldSnapshot";
 import { createBotHarness } from "../../../../tools/bot/src/harness";
-import { closeApp, type Launched, launchApp } from "../harness";
+import { closeApp, type ElectronLaunched, launchElectron } from "../harness";
 import { requireAssets } from "../worldHarness";
 import { enterHeroes } from "./enterHeroes";
 import { PERF_OUT, size1080 } from "./perfHarness";
@@ -147,12 +147,12 @@ test(`soak: ${HEROES} heroes for ${MINUTES} minutes`, async () => {
     );
   };
   let startedAt = Date.now();
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   let closing = false;
   try {
     // `--expose-gc`: antes de cada muestra de memoria se fuerza una recogida de basura, para que la
     // medida no dependa de cuándo la hizo Chromium.
-    launched = await launchApp(
+    launched = await launchElectron(
       [`--dc-user-data=${userData}`, "--js-flags=--expose-gc"],
       { NODE_ENV: "test" },
     );
@@ -198,7 +198,9 @@ test(`soak: ${HEROES} heroes for ${MINUTES} minutes`, async () => {
       const now = Date.now();
       if (now >= nextSample) {
         nextSample = now + SAMPLE_MS;
-        series.push(await sampleMemory(launched as Launched, elapsedMin()));
+        series.push(
+          await sampleMemory(launched as ElectronLaunched, elapsedMin()),
+        );
       }
       if (now >= nextSwitch) {
         nextSwitch = now + SWITCH_MS;
@@ -472,7 +474,7 @@ function allInfos(page: Page, count: number): Promise<Array<HeroInfo | null>> {
 }
 
 async function sampleMemory(
-  launched: Launched,
+  launched: ElectronLaunched,
   minute: number,
 ): Promise<MemSample> {
   // Recogida de basura forzada (si `--expose-gc` llegó al renderer) y un respiro para que el

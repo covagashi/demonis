@@ -20,12 +20,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-import {
-  type ElectronApplication,
-  expect,
-  type Page,
-  test,
-} from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 import { closeApp, type Launched, launchApp } from "../harness";
 import { expectMapDrawn, requireAssets } from "../worldHarness";
@@ -53,17 +48,13 @@ async function launch(scenario: string): Promise<Launched> {
     [`--replay=${join(scenarios, scenario)}`, `--dc-user-data=${userData}`],
     { DC_TEST_CLOCK: "1000000", NODE_ENV: "test" },
   );
-  await fixWindow(launched.app, launched.page);
+  await fixWindow(launched.page);
   return launched;
 }
 
-async function fixWindow(app: ElectronApplication, page: Page): Promise<void> {
+async function fixWindow(page: Page): Promise<void> {
   await expect(async () => {
-    await app.evaluate(({ BrowserWindow }) => {
-      const win = BrowserWindow.getAllWindows()[0];
-      win?.unmaximize();
-      win?.setContentSize(1280, 800);
-    });
+    await page.setViewportSize({ width: 1280, height: 800 });
     expect(await page.evaluate(() => [innerWidth, innerHeight])).toEqual([
       1280, 800,
     ]);

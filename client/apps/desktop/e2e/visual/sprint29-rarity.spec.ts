@@ -40,13 +40,9 @@ test("sprint29 rarity: slots per tier", async () => {
       [`--replay=${scenario}`, `--dc-user-data=${userData}`],
       { DC_TEST_CLOCK: "1000000", NODE_ENV: "test" },
     );
-    const { app, page } = launched;
+    const { page } = launched;
     await expect(async () => {
-      await app.evaluate(({ BrowserWindow }) => {
-        const win = BrowserWindow.getAllWindows()[0];
-        win?.unmaximize();
-        win?.setContentSize(1280, 800);
-      });
+      await page.setViewportSize({ width: 1280, height: 800 });
       expect(await page.evaluate(() => [innerWidth, innerHeight])).toEqual([
         1280, 800,
       ]);

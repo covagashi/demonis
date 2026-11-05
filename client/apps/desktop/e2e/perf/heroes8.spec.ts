@@ -16,7 +16,7 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
-import { closeApp, type Launched, launchApp } from "../harness";
+import { closeApp, type ElectronLaunched, launchElectron } from "../harness";
 import { expectMapDrawn, requireAssets } from "../worldHarness";
 import { percentile } from "./budgets";
 import { enterHeroes } from "./enterHeroes";
@@ -38,9 +38,9 @@ test("perf: perf-heroes-8 with eight real sessions", async () => {
   test.setTimeout(600_000);
   requireAssets();
   const userData = mkdtempSync(join(tmpdir(), "dc-perf-heroes-"));
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp(
+    launched = await launchElectron(
       [...UNCAPPED_ARGS, `--dc-user-data=${userData}`],
       { DC_PERF: "1", NODE_ENV: "test" },
     );

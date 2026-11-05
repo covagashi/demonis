@@ -1,6 +1,6 @@
 # Sprint 39: lo que cambia en el navegador
 
-**Estado:** PENDIENTE. Fase W5. **Depende de:** sprint 36.
+**Estado:** HECHO (5-nov-2026, informe en `reports/sprint-39.md`). Fase W5. **Depende de:** sprint 36.
 **Ejecutor:** SONNET.
 
 ## Objetivo

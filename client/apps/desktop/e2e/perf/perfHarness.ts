@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 import { expect, type Page } from "@playwright/test";
 
-import type { Launched } from "../harness";
+import type { ElectronLaunched } from "../harness";
 import { type MachineInfo, type PerfResultFile, percentile } from "./budgets";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -35,7 +35,7 @@ export const UNCAPPED_ARGS =
     : [];
 
 /** Ventana de contenido de 1920x1080 (reintenta: el gestor de ventanas tarda en aplicarlo). */
-export async function size1080(launched: Launched): Promise<void> {
+export async function size1080(launched: ElectronLaunched): Promise<void> {
   await expect(async () => {
     await launched.app.evaluate(({ BrowserWindow }) => {
       const win = BrowserWindow.getAllWindows()[0];
@@ -104,7 +104,7 @@ export interface ProcessSample {
 
 /** CPU (suma de procesos, `percentCPUUsage`) y memoria (`workingSetSize`, KB) de la app. */
 export async function sampleProcesses(
-  launched: Launched,
+  launched: ElectronLaunched,
 ): Promise<ProcessSample> {
   const raw = await launched.app.evaluate(({ app }) =>
     app.getAppMetrics().map((m) => ({
@@ -140,7 +140,7 @@ const r1 = (n: number): number => Math.round(n * 10) / 10;
  * ciclo para que un escenario haga cosas mientras se mide.
  */
 export async function measureFrames(
-  launched: Launched,
+  launched: ElectronLaunched,
   seconds = MEASURE_SECONDS,
   during?: (elapsedMs: number) => Promise<void>,
 ): Promise<FrameSummary> {
@@ -208,7 +208,9 @@ function osName(): string {
 }
 
 /** Datos de la máquina para `performance.md` y la línea base. */
-export async function machineInfo(launched: Launched): Promise<MachineInfo> {
+export async function machineInfo(
+  launched: ElectronLaunched,
+): Promise<MachineInfo> {
   const gpu = await launched.app.evaluate(async ({ app }) => {
     const info = (await app.getGPUInfo("basic")) as {
       gpuDevice?: Array<{ vendorId: number; deviceId: number }>;

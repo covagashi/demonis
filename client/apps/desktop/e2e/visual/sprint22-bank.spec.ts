@@ -92,11 +92,7 @@ async function open(): Promise<Launched> {
     { DC_TEST_CLOCK: String(CLOCK) },
   );
   await expect(async () => {
-    await launched.app.evaluate(({ BrowserWindow }) => {
-      const win = BrowserWindow.getAllWindows()[0];
-      win?.unmaximize();
-      win?.setContentSize(1280, 800);
-    });
+    await launched.page.setViewportSize({ width: 1280, height: 800 });
     const size = await launched.page.evaluate(() => [innerWidth, innerHeight]);
     expect(size).toEqual([1280, 800]);
   }).toPass({ timeout: 10000 });
@@ -126,6 +122,9 @@ test("sprint22: bank", async () => {
     await expect(
       bank.getByRole("button", { name: "Transferir todo →" }),
     ).toBeVisible();
+    // La réplica acaba con el objeto 610 (t 4216, en tiempo real): sin esperarlo, la captura
+    // depende de lo rápido que se dibuje el mundo (en el navegador, antes de que llegue).
+    await expect(page.getByText(/objeto 610/)).toBeVisible({ timeout: 15000 });
     await still(page);
     await expect(page).toHaveScreenshot("sprint22-bank.png", shot);
   } finally {

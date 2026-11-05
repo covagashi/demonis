@@ -135,7 +135,11 @@ En el navegador, `DcBridge` lo da `apps/web/src/bridge.ts`: `net` es este transp
 lo envuelve igual con `createElectronTransport`), `store` va a `localStorage` con el prefijo
 `pippop:` y las reglas de `store` de abajo, `window` cambia el título de la pestaña y parpadea con
 `(!) ` mientras no tiene el foco, `secrets` no guarda nada (`set` rechaza `unavailable`;
-`decisions.md`, sprint 36) y no hay `assets`, `updates` ni `importer`. Los recursos (`assetsBaseUrl`,
+`decisions.md`, sprint 36) y no hay `assets`, `updates` ni `importer`. Ampliación del sprint 39:
+`window.guardLeave(isPlaying)`, solo en el navegador, cancela `beforeunload` mientras `isPlaying()`
+sea `true` (alguna sesión en `entering` o `world`), y el navegador pregunta con su propio diálogo
+antes de cerrar o recargar la pestaña. Electron no lo define: en su ventana, cancelar
+`beforeunload` impediría cerrar sin ningún aviso. Los recursos (`assetsBaseUrl`,
 `/assets/`) los sirve el Caddy con un service worker delante desde el sprint 37:
 `assets-web.md`.
 

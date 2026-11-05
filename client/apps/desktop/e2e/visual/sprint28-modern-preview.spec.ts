@@ -55,11 +55,7 @@ async function open(): Promise<Launched> {
     `--dc-user-data=${userData}`,
   ]);
   await expect(async () => {
-    await launched.app.evaluate(({ BrowserWindow }) => {
-      const win = BrowserWindow.getAllWindows()[0];
-      win?.unmaximize();
-      win?.setContentSize(1280, 800);
-    });
+    await launched.page.setViewportSize({ width: 1280, height: 800 });
     const size = await launched.page.evaluate(() => [innerWidth, innerHeight]);
     expect(size).toEqual([1280, 800]);
   }).toPass({ timeout: 10000 });

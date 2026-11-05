@@ -13,6 +13,7 @@
   "devDependencies": {
     "@dc/game-core": "workspace:*",
     "@dc/net-web": "workspace:*",
+    "@dc/protocol": "workspace:*",
     "@playwright/test": "1.63.0",
     "@types/node": "24.19.0",
     "@vitejs/plugin-react": "5.2.0",

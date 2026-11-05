@@ -58,6 +58,8 @@ export interface BufferSourceLike extends AudioNodeLike {
 
 export interface AudioContextLike {
   readonly currentTime: number;
+  /** `suspended`, `running` o `closed` (el falso de los tests no lo tiene). */
+  readonly state?: string;
   readonly destination: AudioNodeLike;
   createGain(): GainNodeLike;
   createBufferSource(): BufferSourceLike;

@@ -19,7 +19,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 import { buildScenario } from "../../../tools/bot/scripts/make-map-scenario";
 import { syntheticLines } from "../../../tools/world-review/src/synthetic";
-import { closeApp, type Launched, launchApp } from "./harness";
+import { closeApp, type ElectronLaunched, launchElectron } from "./harness";
 import {
   cleanTempDirs,
   expectMapDrawn,
@@ -47,7 +47,7 @@ interface Gpu {
   sharedMb: number;
 }
 
-async function gpuMemory(launched: Launched): Promise<Gpu> {
+async function gpuMemory(launched: ElectronLaunched): Promise<Gpu> {
   const metrics = await launched.app.evaluate(({ app }) => {
     const all = app.getAppMetrics();
     const gpu = all.find((m) => m.type === "GPU");
@@ -157,9 +157,9 @@ async function writeTravel(): Promise<string> {
 
 async function measureMap(animated: number): Promise<Record<string, unknown>> {
   const file = await writeMap10000(animated);
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp([...uncapped, `--replay=${file}`], {
+    launched = await launchElectron([...uncapped, `--replay=${file}`], {
       DC_PERF: "1",
     });
     const { page } = launched;
@@ -194,10 +194,10 @@ test("world-perf: map 10000 with 15 animated objects", async () => {
   test.setTimeout(240000);
   requireAssets();
 
-  let baseline: Launched | undefined;
+  let baseline: ElectronLaunched | undefined;
   let base: Record<string, unknown> = {};
   try {
-    baseline = await launchApp(uncapped, { DC_PERF: "1" });
+    baseline = await launchElectron(uncapped, { DC_PERF: "1" });
     await baseline.page.waitForTimeout(2000);
     const { fps } = await measureFps(baseline.page);
     base = { emptyAppFps: fps, gpu: await gpuMemory(baseline) };
@@ -230,9 +230,9 @@ test("world-perf: travelling through six maps keeps video memory bounded", async
   test.setTimeout(240000);
   requireAssets();
   const file = await writeTravel();
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp([...uncapped, `--replay=${file}`], {
+    launched = await launchElectron([...uncapped, `--replay=${file}`], {
       DC_PERF: "1",
     });
     const scene = launched.page.getByTestId("perf-scene");
@@ -253,9 +253,14 @@ test("world-perf: travelling through six maps keeps video memory bounded", async
     const total = steps.map((t) => num(t, /vídeo (\d+) MB/));
     const gpu = await gpuMemory(launched);
     console.log(`[perf] travel ${JSON.stringify({ steps, gpu })}`);
-    // Lo no retenido cabe en la caché de 256 MiB (más una página de margen por redondeo).
+    // Lo no retenido cabe en la caché (más una página de margen por redondeo). Desde el sprint 38
+    // el techo es `display.textureMemory`, que el nivel automático sube a 512 MiB con GPU.
+    const settings = (await launched.page.evaluate(() =>
+      window.dc.store.get("settings"),
+    )) as { display?: { textureMemory?: number } } | undefined;
+    const budget = settings?.display?.textureMemory ?? 256;
     for (const [i, t] of total.entries()) {
-      expect(t - (pinned[i] as number)).toBeLessThanOrEqual(256 + 16);
+      expect(t - (pinned[i] as number)).toBeLessThanOrEqual(budget + 16);
     }
   } finally {
     await closeApp(launched);
@@ -306,10 +311,10 @@ test("world-perf: map 10000 with 40 animated actors", async () => {
   test.setTimeout(240000);
   requireAssets();
 
-  let baseline: Launched | undefined;
+  let baseline: ElectronLaunched | undefined;
   let emptyAppFps = 0;
   try {
-    baseline = await launchApp(uncapped, { DC_PERF: "1" });
+    baseline = await launchElectron(uncapped, { DC_PERF: "1" });
     await baseline.page.waitForTimeout(2000);
     emptyAppFps = (await measureFps(baseline.page)).fps;
   } finally {
@@ -317,9 +322,9 @@ test("world-perf: map 10000 with 40 animated actors", async () => {
   }
 
   const file = await writeMap10000Actors(40);
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp([...uncapped, `--replay=${file}`], {
+    launched = await launchElectron([...uncapped, `--replay=${file}`], {
       DC_PERF: "1",
     });
     const { page } = launched;

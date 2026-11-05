@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 import { expect, type Page } from "@playwright/test";
 
-import type { Launched } from "../harness";
+import type { ElectronLaunched } from "../harness";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const LIVE_DIR = resolve(
@@ -32,7 +32,7 @@ export async function waitPhase(
 }
 
 /** Ventana de contenido de 1280x800 (reintenta: el gestor de ventanas tarda en aplicarlo). */
-export async function size1280(launched: Launched): Promise<void> {
+export async function size1280(launched: ElectronLaunched): Promise<void> {
   await expect(async () => {
     await launched.app.evaluate(({ BrowserWindow }) => {
       const win = BrowserWindow.getAllWindows()[0];

@@ -71,11 +71,7 @@ async function open(outdoor: boolean): Promise<Launched> {
     { DC_TEST_CLOCK: "1000000", NODE_ENV: "test" },
   );
   await expect(async () => {
-    await launched.app.evaluate(({ BrowserWindow }) => {
-      const win = BrowserWindow.getAllWindows()[0];
-      win?.unmaximize();
-      win?.setContentSize(1280, 800);
-    });
+    await launched.page.setViewportSize({ width: 1280, height: 800 });
     expect(
       await launched.page.evaluate(() => [innerWidth, innerHeight]),
     ).toEqual([1280, 800]);

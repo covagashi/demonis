@@ -29,7 +29,7 @@ El cliente web se prueba con `pnpm dev:web` (o `pnpm build:web` y `vite preview`
 | Componente | Vitest + Testing Library | `packages/ui/test` | Comportamiento de los componentes React | No |
 | Visual | Playwright (screenshots) | `apps/desktop/e2e/` (`world-host`) y `tools/world-review` (mapas contra el Flash, `compare`) | Escenas y paneles comparados con capturas aprobadas | Sí (o modo réplica) |
 | E2E bot | Vitest + `tools/bot` | `tools/bot/e2e` | Login → personaje → mapa → mover → pelea, sin UI | **Sí** |
-| E2E app | Playwright `_electron` | `apps/desktop/e2e` | Flujos reales en la app | **Sí** |
+| E2E app | Playwright sobre el build web en Chromium (desde el sprint 39; `_electron` solo en el proyecto `electron`) | `apps/desktop/e2e` | Flujos reales en la app | **Sí** |
 
 ## Servidor de pruebas
 
@@ -50,6 +50,39 @@ docker compose logs -f game   # esperar a que el game se registre en el login
   servidor.
 - Los e2e se ejecutan **en serie** (`--pool=forks --poolOptions.forks.singleFork`): el
   servidor es un recurso compartido.
+
+## Pruebas de interfaz en el navegador (sprint 39, T5)
+
+`pnpm test:ui` (proyecto `ui` de `apps/desktop/playwright.config.ts`) ya no lanza Electron: el
+`webServer` de la configuración construye el cliente web en `apps/web/dist-test/` (sin service
+worker, `PIPPOP_SW=0`) y lo sirve con `vite preview` en `http://127.0.0.1:5176`, con los recursos de
+`assets-out/` (`PIPPOP_ASSETS_DIR`) y la pasarela del Docker de `server/` (`PIPPOP_GATEWAY`, por
+defecto `ws://127.0.0.1:8090`). `launchApp` de `apps/desktop/e2e/harness.ts` abre una pestaña de
+Chromium a 1280x800 (GPU por Vulkan; `DC_UI_GPU=software` la quita) y traduce lo que antes recibía
+Electron:
+
+| Electron | Navegador |
+|---|---|
+| `--replay=<ruta>` | `?replaySrc=/__dc-replay/scenario.jsonl` (una ruta de Playwright sirve el fichero) |
+| `--replay-speed=<n>`, `--replay-interactive` | `?replaySpeed=<n>`, `?replayInteractive=1` |
+| `--dc-user-data=<dir>` | el `localStorage` se guarda en `<dir>/web-storage.json` al cerrar y se carga al volver a abrir |
+| `NODE_ENV=test`, `DC_TEST_CLOCK`, `DC_PERF=1` | `?test=1`, `?clock=`, `?perf=1` |
+| `setContentSize` de la ventana | `sizeWindow(launched, w, h)` o `page.setViewportSize` |
+
+`apps/web/src/replay.ts` lee esos parámetros, cambia `window.dc.net` por un `ReplayTransport` y
+reescribe la query como la que pondría el `main` de Electron (`rendererQuery`). Cualquier build web
+lo admite, pero solo con rutas del mismo origen.
+
+Lo que solo existe en escritorio (transporte TCP del `main`, recursos y actualizaciones del sprint
+31, instancia única, `world-perf` con las métricas de Electron y el `smoke`) va en el proyecto
+`electron`: `pnpm --filter @dc/desktop test:ui:electron`, con `launchElectron`. Hasta que el sprint
+43 retire Electron. `perf`, `soak`, `parity-live` y `golden` siguen sobre Electron.
+
+Pase por navegadores (T6): `node apps/web/scripts/browsers.mjs --target <origen>` abre el build en
+Chromium, Firefox y WebKit y comprueba login, mundo, audio, clic derecho, selección del chat,
+`Alt+←`, pantalla completa y el aviso al salir. En Linux sin las bibliotecas de WebKit (Bazzite),
+con la imagen oficial de Playwright:
+`podman run --rm --network host -v "$PWD:/w:ro" -w /w mcr.microsoft.com/playwright:v1.63.0-noble node apps/web/scripts/browsers.mjs --target http://127.0.0.1:5177`.
 
 ## Modo réplica (sin servidor)
 

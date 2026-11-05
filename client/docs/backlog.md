@@ -720,3 +720,17 @@ Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son de
 - **Aviso de WebGL por software fuera de Chromium:** la detección por nombre (`renderInfo.ts`) está
   probada con SwiftShader; llvmpipe (Firefox en Linux) y «Microsoft Basic Render Driver» solo por
   test unitario.
+
+## Sprint 39
+
+- **Audio con una ventana de verdad.** Playwright concede la activación de usuario al navegar, así
+  que el bloqueo del audio hasta el primer gesto solo está probado por tests unitarios; falta
+  abrir el cliente a mano en Chromium y Firefox y oír que la música empieza con el primer clic.
+- **`Ctrl+1` a `Ctrl+0` y `Alt+1` a `Alt+8` en una ventana de verdad.** Según las listas de teclas
+  reservadas de Chromium y Firefox la página puede cancelarlos; comprobar que no cambian de pestaña.
+- **Safari en macOS.** El pase de T6 usó WebKit 26.6 en Linux (imagen de Playwright).
+- **Atajos de Héroes contra los del navegador.** `cleanControls` no rechaza `Alt+F4`; los de
+  fábrica no chocan.
+- **`sprint31 release @release`** falla en `release-build` en la Ally; mirar antes de retirar
+  Electron en el sprint 43.
+

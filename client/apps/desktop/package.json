@@ -15,7 +15,8 @@
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
-    "test:ui": "electron-vite build && playwright test --project=ui",
+    "test:ui": "playwright test --project=ui",
+    "test:ui:electron": "electron-vite build && playwright test --project=electron",
     "test:ui:golden": "electron-vite build && playwright test --project=golden"
   },
   "dependencies": {

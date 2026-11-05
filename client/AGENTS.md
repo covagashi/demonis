@@ -66,7 +66,7 @@ Orquestador de sesión Claude: Opus 5.5 en `medium`, nunca Fable. Fable 5.1 en `
 pnpm install
 pnpm check            # biome + tsc --noEmit + dependency-cruiser + vitest
 pnpm test:e2e         # bot headless contra Demonis local (docker)
-pnpm test:ui          # Playwright sobre Electron
+pnpm test:ui          # Playwright sobre el build web en Chromium (sprint 39); test:ui:electron, lo de escritorio
 pnpm dev              # Electron en modo desarrollo
 pnpm dev:web          # cliente web en http://127.0.0.1:5174 (pasarela ws://127.0.0.1:8090)
 pnpm build:web        # apps/web/dist (PIPPOP_GATEWAY y PIPPOP_ASSETS, sprint 36)

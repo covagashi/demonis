@@ -52,11 +52,7 @@ async function open(height = 800): Promise<Launched> {
     { DC_TEST_CLOCK: String(CLOCK), NODE_ENV: "test" },
   );
   await expect(async () => {
-    await launched.app.evaluate(({ BrowserWindow }, h) => {
-      const win = BrowserWindow.getAllWindows()[0];
-      win?.unmaximize();
-      win?.setContentSize(1280, h);
-    }, height);
+    await launched.page.setViewportSize({ width: 1280, height: height });
     const size = await launched.page.evaluate(() => [innerWidth, innerHeight]);
     expect(size).toEqual([1280, height]);
   }).toPass({ timeout: 10000 });

@@ -72,6 +72,8 @@ export interface AudioStats {
   cut: number;
   cachedBuffers: number;
   focused: boolean;
+  /** Estado del `AudioContext` (sprint 39): `suspended` hasta el primer gesto en el navegador. */
+  context: string;
   primaryId: SessionId;
   activeId: SessionId;
   /** Ganancia de cada nodo de bus (ya con silencios aplicados, sin el volumen del efecto). */
@@ -442,6 +444,7 @@ export function createAudioManager(deps: AudioManagerDeps): AudioManager {
         ...counters,
         cachedBuffers: cache.size,
         focused,
+        context: context.state ?? "unknown",
         primaryId,
         activeId,
         gains: {

@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
-import { closeApp, type Launched, launchApp } from "../harness";
+import { closeApp, type ElectronLaunched, launchElectron } from "../harness";
 import { expectMapDrawn, repoRoot, requireAssets } from "../worldHarness";
 import {
   machineInfo,
@@ -34,9 +34,9 @@ for (const scenario of SCENARIOS) {
     test.setTimeout(240_000);
     requireAssets();
     const userData = mkdtempSync(join(tmpdir(), "dc-perf-"));
-    let launched: Launched | undefined;
+    let launched: ElectronLaunched | undefined;
     try {
-      launched = await launchApp(
+      launched = await launchElectron(
         [
           ...UNCAPPED_ARGS,
           `--dc-user-data=${userData}`,

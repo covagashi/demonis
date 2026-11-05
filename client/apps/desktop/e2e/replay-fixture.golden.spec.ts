@@ -6,9 +6,9 @@ import { expect, test } from "@playwright/test";
 
 import {
   closeApp,
+  type ElectronLaunched,
   events,
-  type Launched,
-  launchApp,
+  launchElectron,
   openFromPage,
   recordEvents,
 } from "./harness";
@@ -39,9 +39,12 @@ test("replay mode serves the fixture", async () => {
   expect(firstIn, "ok.jsonl no tiene lineas `in`").toBeDefined();
   const sessionId = (firstIn as { s: string }).s;
 
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp([`--replay=${fixture}`, "--replay-speed=0"]);
+    launched = await launchElectron([
+      `--replay=${fixture}`,
+      "--replay-speed=0",
+    ]);
     const { page } = launched;
     await recordEvents(page);
     expect(

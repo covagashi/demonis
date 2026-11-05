@@ -11,15 +11,15 @@ import { dirname, join, resolve } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
-import { closeApp, type Launched, launchApp } from "./harness";
+import { closeApp, type ElectronLaunched, launchElectron } from "./harness";
 
 test("second instance focuses existing window", async () => {
   const appDir = resolve(dirname(test.info().file), "..");
   const userData = mkdtempSync(join(tmpdir(), "dc-single-"));
   const args = [`--dc-user-data=${userData}`];
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp(args);
+    launched = await launchElectron(args);
     const { app } = launched;
     await app.evaluate(({ BrowserWindow }) => {
       BrowserWindow.getAllWindows()[0]?.minimize();

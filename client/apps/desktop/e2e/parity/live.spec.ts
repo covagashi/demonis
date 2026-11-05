@@ -22,7 +22,7 @@ import {
   type WorldSnapshot,
   worldChanged,
 } from "../../../../tools/bot/src/flows/worldSnapshot";
-import { closeApp, type Launched, launchApp } from "../harness";
+import { closeApp, type ElectronLaunched, launchElectron } from "../harness";
 import { requireAssets } from "../worldHarness";
 import {
   act,
@@ -42,11 +42,11 @@ test.afterAll(() => {
     rmSync(dir, { recursive: true, force: true });
 });
 
-async function start(): Promise<Launched> {
+async function start(): Promise<ElectronLaunched> {
   requireAssets();
   const userData = mkdtempSync(join(tmpdir(), "dc-parity-live-"));
   temps.push(userData);
-  const launched = await launchApp([`--dc-user-data=${userData}`], {
+  const launched = await launchElectron([`--dc-user-data=${userData}`], {
     NODE_ENV: "test",
   });
   await size1280(launched);
@@ -101,7 +101,7 @@ function socialStable(): string {
 test("parity-live: pantallas previas al juego", async () => {
   test.setTimeout(180_000);
   before ??= await snapshotWorld(["Dcuno", "Dcdos", "Dctres"]);
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
     launched = await start();
     const { page } = launched;
@@ -126,7 +126,7 @@ test("parity-live: pantallas previas al juego", async () => {
 });
 
 // Estado compartido del mundo: una sola sesión de `dctest1`/`Dcuno` para todas las pantallas del juego.
-let world: Launched | undefined;
+let world: ElectronLaunched | undefined;
 let home: { mapId: number; cell: number } | null = null;
 
 const only = process.env.DC_PARITY_ONLY?.split(",") ?? null;
@@ -213,7 +213,7 @@ test("parity-live: apodo (cuenta temporal sin apodo)", async () => {
   loginSql(
     "INSERT INTO accounts (account,pass,pseudo) VALUES ('dctestnick','dctest','')",
   );
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
     launched = await start();
     const { page } = launched;
@@ -382,7 +382,7 @@ test.describe("parity-live: mundo", () => {
       await closeAll(p);
     }
     if (!wanted("party") && !wanted("trade")) return;
-    let second: Launched | undefined;
+    let second: ElectronLaunched | undefined;
     try {
       second = await start();
       const q = second.page;
@@ -656,7 +656,7 @@ test.describe("parity-live: mundo", () => {
     if (!wanted("guild-invite")) return;
     const MAP = 10295;
     await teleport(p, MAP, 300);
-    let third: Launched | undefined;
+    let third: ElectronLaunched | undefined;
     try {
       third = await start();
       const q = third.page;

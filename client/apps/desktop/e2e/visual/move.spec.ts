@@ -48,11 +48,7 @@ async function open(scenario: string): Promise<Launched> {
   );
   // El gestor de ventanas puede ajustar el tamaño: se insiste hasta que la página mide 1280×800.
   await expect(async () => {
-    await launched.app.evaluate(({ BrowserWindow }) => {
-      const win = BrowserWindow.getAllWindows()[0];
-      win?.unmaximize();
-      win?.setContentSize(1280, 800);
-    });
+    await launched.page.setViewportSize({ width: 1280, height: 800 });
     const size = await launched.page.evaluate(() => [innerWidth, innerHeight]);
     expect(size).toEqual([1280, 800]);
   }).toPass({ timeout: 10000 });

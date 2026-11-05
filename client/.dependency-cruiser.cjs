@@ -159,13 +159,13 @@ module.exports = {
     {
       name: "web-solo-renderer-y-contrato",
       comment:
-        "apps/web solo toma de apps/desktop el renderer, el contrato C2 (preload/api.ts, shared/ipc.ts) y, en la config de Vite, assetsPath.ts",
+        "apps/web solo toma de apps/desktop el renderer, el contrato C2 (preload/api.ts, shared/ipc.ts), la query de la réplica (main/replayInfo.ts, sprint 39) y, en la config de Vite, assetsPath.ts",
       severity: "error",
       from: { path: "^apps/web/" },
       to: {
         path: "^apps/desktop/",
         pathNot:
-          "^apps/desktop/src/renderer/|^apps/desktop/src/preload/api\\.ts$|^apps/desktop/src/shared/ipc\\.ts$|^apps/desktop/src/main/assetsPath\\.ts$",
+          "^apps/desktop/src/renderer/|^apps/desktop/src/preload/api\\.ts$|^apps/desktop/src/shared/ipc\\.ts$|^apps/desktop/src/main/assetsPath\\.ts$|^apps/desktop/src/main/replayInfo\\.ts$",
       },
     },
     {
@@ -185,10 +185,13 @@ module.exports = {
     {
       name: "web-config-sin-main",
       comment:
-        "solo la config de Vite (apps/web/vite) puede tocar assetsPath.ts del main",
+        "solo la config de Vite (apps/web/vite) puede tocar assetsPath.ts del main; el puente solo usa replayInfo.ts (query pura de la réplica, sprint 39)",
       severity: "error",
       from: { path: "^apps/web/(src|test)/" },
-      to: { path: "^apps/desktop/src/main/" },
+      to: {
+        path: "^apps/desktop/src/main/",
+        pathNot: "^apps/desktop/src/main/replayInfo\\.ts$",
+      },
     },
     {
       name: "assets-runtime-sin-react",
@@ -312,8 +315,8 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "node_modules" },
-    // out/: builds de electron-vite; packages/ui/build/: catálogo de Ladle (sprint 15, T4); apps/web/dist/: build web (sprint 36).
-    exclude: { path: "(^|/)out/|^packages/ui/build/|^apps/web/dist/" },
+    // out/: builds de electron-vite; packages/ui/build/: catálogo de Ladle (sprint 15, T4); apps/web/dist/: build web (sprint 36); apps/web/dist-test/: el de test:ui (sprint 39).
+    exclude: { path: "(^|/)out/|^packages/ui/build/|^apps/web/dist(-test)?/" },
     tsConfig: { fileName: "tsconfig.base.json" },
   },
 };

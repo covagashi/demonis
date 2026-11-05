@@ -18,7 +18,7 @@ import { serializeRecord } from "@dc/protocol";
 import { expect, test } from "@playwright/test";
 
 import { buildScenario } from "../../../../tools/bot/scripts/make-map-scenario";
-import { closeApp, type Launched, launchApp } from "../harness";
+import { closeApp, type ElectronLaunched, launchElectron } from "../harness";
 import { expectMapDrawn, repoRoot, requireAssets } from "../worldHarness";
 import { percentile } from "./budgets";
 import { size1080, UNCAPPED_ARGS, writeResult } from "./perfHarness";
@@ -36,10 +36,10 @@ test("perf: cold start to the login screen", async () => {
   const times: number[] = [];
   for (let run = 0; run < 5; run++) {
     const userData = mkdtempSync(join(tmpdir(), "dc-perf-start-"));
-    let launched: Launched | undefined;
+    let launched: ElectronLaunched | undefined;
     try {
       const t0 = Date.now();
-      launched = await launchApp([`--dc-user-data=${userData}`]);
+      launched = await launchElectron([`--dc-user-data=${userData}`]);
       await launched.page
         .getByRole("textbox", { name: "Cuenta" })
         .waitFor({ state: "visible", timeout: 30_000 });
@@ -115,9 +115,9 @@ test("perf: map change from GDM to the first painted frame", async () => {
   requireAssets();
   const file = travelScenario();
   const userData = mkdtempSync(join(tmpdir(), "dc-perf-map-"));
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp(
+    launched = await launchElectron(
       [...UNCAPPED_ARGS, `--dc-user-data=${userData}`, `--replay=${file}`],
       { DC_PERF: "1" },
     );

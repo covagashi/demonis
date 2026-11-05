@@ -6,10 +6,10 @@ import { expect, test } from "@playwright/test";
 
 import {
   closeApp,
+  type ElectronLaunched,
   events,
   HC,
-  type Launched,
-  launchApp,
+  launchElectron,
   nul,
   openFromPage,
   POLICY,
@@ -31,9 +31,9 @@ test.afterEach(async () => {
 });
 
 test("bridge exposes only the C2 surface", async () => {
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp();
+    launched = await launchElectron();
     const { page } = launched;
     const keys = await page.evaluate(() => Object.keys(window.dc).sort());
     // Sprint 31 amplía C2 con `assets` y `updates` (T3 y T5); el sprint 32, con `importer` (T5).
@@ -71,9 +71,11 @@ test("net round-trip with a fake login server", async () => {
     socket.write(Buffer.from("\0", "utf8"));
     socket.write(nul(HC));
   });
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp([`--login-endpoint=127.0.0.1:${server.port}`]);
+    launched = await launchElectron([
+      `--login-endpoint=127.0.0.1:${server.port}`,
+    ]);
     const { page } = launched;
     await recordEvents(page);
     expect(
@@ -119,10 +121,10 @@ test("net round-trip with a fake login server", async () => {
 
 test("unknown endpoint is forbidden", async () => {
   const server = await startServer();
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
     // El login permitido es otro puerto; este servidor no está configurado.
-    launched = await launchApp(["--login-endpoint=127.0.0.1:1"]);
+    launched = await launchElectron(["--login-endpoint=127.0.0.1:1"]);
     const { page } = launched;
     expect(
       await openFromPage(page, "h1", {
@@ -155,9 +157,11 @@ test("game endpoint allowed after AYK", async () => {
     socket.write(nul(HC));
     socket.write(nul(`AYK127.0.0.1:${game.port};17`));
   });
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp([`--login-endpoint=127.0.0.1:${login.port}`]);
+    launched = await launchElectron([
+      `--login-endpoint=127.0.0.1:${login.port}`,
+    ]);
     const { page } = launched;
     await recordEvents(page);
     const gameEndpoint = {
@@ -211,9 +215,9 @@ test("replay mode serves a synthetic fixture", async () => {
     path,
     `${records.map((r) => JSON.stringify(r)).join("\n")}\n`,
   );
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp([`--replay=${path}`, "--replay-speed=0"]);
+    launched = await launchElectron([`--replay=${path}`, "--replay-speed=0"]);
     const { page } = launched;
     await recordEvents(page);
     // En modo réplica no hay política de destinos.
@@ -238,9 +242,11 @@ test("replay mode serves a synthetic fixture", async () => {
 
 test("renderer reload closes the sockets", async () => {
   const server = await startServer((socket) => socket.write(nul(HC)));
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp([`--login-endpoint=127.0.0.1:${server.port}`]);
+    launched = await launchElectron([
+      `--login-endpoint=127.0.0.1:${server.port}`,
+    ]);
     const { page } = launched;
     expect(
       await openFromPage(page, "h1", {
@@ -261,10 +267,10 @@ test("renderer reload closes the sockets", async () => {
 
 test("store survives an app restart", async () => {
   const userData = await tempDir();
-  let first: Launched | undefined;
-  let second: Launched | undefined;
+  let first: ElectronLaunched | undefined;
+  let second: ElectronLaunched | undefined;
   try {
-    first = await launchApp([`--dc-user-data=${userData}`]);
+    first = await launchElectron([`--dc-user-data=${userData}`]);
     expect(
       await first.page.evaluate(() => window.dc.store.get("settings")),
     ).toBeUndefined();
@@ -284,7 +290,7 @@ test("store survives an app restart", async () => {
     await closeApp(first);
     first = undefined;
 
-    second = await launchApp([`--dc-user-data=${userData}`]);
+    second = await launchElectron([`--dc-user-data=${userData}`]);
     expect(
       await second.page.evaluate(() => window.dc.store.get("settings")),
     ).toEqual({ volume: 7, name: "héroe" });
@@ -295,9 +301,9 @@ test("store survives an app restart", async () => {
 });
 
 test("window api sets the title without control characters", async () => {
-  let launched: Launched | undefined;
+  let launched: ElectronLaunched | undefined;
   try {
-    launched = await launchApp();
+    launched = await launchElectron();
     const { app, page } = launched;
     await page.evaluate(() =>
       window.dc.window.setTitle("  Demonis \u0007 h1  "),
