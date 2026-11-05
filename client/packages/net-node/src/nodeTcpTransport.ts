@@ -1,8 +1,8 @@
 /**
  * `NodeTcpTransport`: implementación TCP de C1 para las herramientas
- * (`tools/bot`). Semántica S1-S12 en docs/ipc.md.
+ * (`tools/bot`). Semántica S1-S12 en docs/bridge.md.
  *
- * Bytes (docs/ipc.md, «Bytes en el cable»): S->C UTF-8 con `0x00` final por mensaje
+ * Bytes (docs/bridge.md, «Bytes en el cable»): S->C UTF-8 con `0x00` final por mensaje
  * (`01-login/.../login/LoginServer.java:29`, `02-game/src/game/GameServer.java:54-56`); C->S
  * `UTF-8(línea) + 0x0A 0x00`. Nunca se envía `<policy-file-request/>`
  * (`02-game/src/game/GameClient.java:172-175`).

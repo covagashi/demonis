@@ -43,7 +43,7 @@ simulada, no `127.0.0.2`) y el game `sl1 > 198.51.118.10` en `AccountIpConnect`.
 ## Desviaciones y decisiones
 
 - La pasarela no filtra la política XML del servidor: la descarta el cliente, como en S5 de
-  `docs/ipc.md`, para que la pasarela no sepa nada del juego.
+  `docs/bridge.md`, para que la pasarela no sepa nada del juego.
 - `ProxyProtocolFilter` está copiado en login y game (no comparten módulo, como `PacketFilter`).
 - La prueba de integración usa IP de documentación aleatorias (`198.51.x.y`) porque el antiflood
   recuerda los baneos hasta reiniciar.

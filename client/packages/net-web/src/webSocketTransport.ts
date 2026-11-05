@@ -1,7 +1,7 @@
 /**
  * `WebSocketTransport`: implementación de C1 para el navegador (sprint 36, T1), sobre la pasarela
  * WebSocket del sprint 35 (`docs/adr/0002-pasarela-websocket.md`). Misma semántica S1-S12 que
- * `NodeTcpTransport` (docs/ipc.md), con estas diferencias de cable:
+ * `NodeTcpTransport` (docs/bridge.md), con estas diferencias de cable:
  *
  * - Un mensaje de texto es un paquete en cada sentido: la pasarela pone el `\n\0` de C->S y quita
  *   el `0x00` de S->C. Aquí no hay troceo ni decoder; sí se descartan los vacíos y la política

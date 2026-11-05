@@ -33,7 +33,7 @@ export interface Transport {
 }
 ```
 
-Implementaciones: `ElectronTransport` (renderer, sobre `window.dc.net`), `NodeTcpTransport`
+Implementaciones: `bridgeTransport` (renderer, sobre `window.dc.net`, con `WebSocketTransport`), `NodeTcpTransport`
 (`tools/bot` y tests) y `ReplayTransport` (reproduce `.jsonl`).
 
 **Antiflood (R §8.5).** Más de 16 conexiones desde una IP en 1 s (game) o en 8 s (login)
@@ -44,12 +44,12 @@ como mínimo `CONNECT_SPACING_MS = 750` ms, con una cola FIFO.
 
 `DcBridge.assets?` (opcional en el tipo; el preload siempre lo expone): `status(): Promise<AssetStatus>`,
 `onProgress(cb): () => void`, `start(): Promise<void>`, `pause(): void`, `retry(): void` y, añadido por T3,
-`apply(): Promise<void>` («Aplicar ahora»). Tipos en `apps/desktop/src/shared/ipc.ts`; semántica en
-`docs/ipc.md` («`assets`»). La parte `updates` de la ampliación queda para T5.
+`apply(): Promise<void>` («Aplicar ahora»). Tipos en el código de Electron (retirado en el sprint 43); semántica en
+`docs/bridge.md` («`assets`»). La parte `updates` de la ampliación queda para T5.
 
 ### Ampliaciones (sprint 03)
 
-Añaden, no cambian. Semántica completa (reglas S1-S12) en `docs/ipc.md`.
+Añaden, no cambian. Semántica completa (reglas S1-S12) en `docs/bridge.md`.
 
 ```ts
 // packages/game-core/src/transport.ts (también como subruta pura `@dc/game-core/transport`)
@@ -74,52 +74,43 @@ export function endpointKey(e: Pick<Endpoint, "host" | "port">): string; // "hos
   `tools/**`. `ReplayTransport` en `packages/game-core/src/transport/replay.ts`; cola antiflood en
   `packages/game-core/src/transport/connectQueue.ts`.
 
-## C2. Puente de Electron (`window.dc`)
+## C2. Puente del navegador (`window.dc`)
+
+Desde el sprint 43 el único puente es el del navegador: el contrato está en `apps/web/src/contract/api.ts` y
+su implementación en `apps/web/src/bridge.ts`. Entre los sprints 03 y 42 hubo además un puente de Electron
+(`preload` y canales IPC entre `main` y renderer); se retiró con Electron y sus ampliaciones de abajo son
+historia.
 
 ```ts
-// apps/desktop/src/preload/api.ts  (único puente; contextIsolation + sandbox)
+// apps/web/src/contract/api.ts  (único puente; expuesto como window.dc)
 export interface DcBridge {
   version: string;
-  net: Transport;                                   // la mitad renderer de C1
-  store: {                                          // JSON en userData; solo claves de la lista blanca
+  net: Transport;               // la mitad renderer de C1: WebSocketTransport, envuelto por bridgeTransport
+  store: {                      // localStorage con el prefijo "pippop:"; solo claves de la lista blanca
     get<T>(key: StoreKey): Promise<T | undefined>;
     set<T>(key: StoreKey, value: T): Promise<void>;
   };
-  secrets: {                                        // safeStorage de Electron, una entrada por perfil
+  secrets: {                    // el navegador no tiene almacén cifrado: set rechaza `unavailable`
     get(profileKey: string): Promise<string | undefined>;
     set(profileKey: string, secret: string): Promise<void>;
     delete(profileKey: string): Promise<void>;
   };
-  window: { setTitle(t: string): void; flashFrame(on: boolean): void; isFocused(): boolean };
-  updates?: { /* sprint 31, T5: status, onStatus, restartNow, later, openDownload; ver docs/ipc.md */ };
-  importer?: { /* sprint 32, T5: previewHeroesFlash, applyHeroesFlash(mode); ver docs/ipc.md */ };
-  assetsBaseUrl: string;                            // "dca://assets/"
+  window: {
+    setTitle(t: string): void;
+    flashFrame(on: boolean): void;
+    isFocused(): boolean;
+    guardLeave?(isPlaying: () => boolean): void;   // sprint 39
+  };
+  assetsBaseUrl: string;        // "/assets/" por defecto (PIPPOP_ASSETS)
+  kofiUrl?: string;             // sprint 42 (PIPPOP_KOFI_URL)
+  telemetry?: TelemetryApi;     // sprint 41: report, breadcrumb, setContext
 }
 export type StoreKey = "settings" | "heroes.roster" | "heroes.controls" | "heroes.preferences" | "ui.layout" | "demonis.achievements";
 ```
 
-Canales IPC: `dc:net:*`, `dc:store:*`, `dc:secrets:*`, `dc:window:*`, `dc:assets:*` y `dc:updates:*` (sprint 31) y
-`dc:import:*` (sprint 32). El `main` valida cada
-argumento (tipo y longitud de línea ≤ 8192) y nunca evalúa contenido.
-
-### Ampliaciones (sprint 03)
-
-Añaden, no cambian. Tipos en `apps/desktop/src/shared/ipc.ts`; semántica en `docs/ipc.md`.
-
-- Canal único de eventos `dc:net:events` (main → renderer) con `NetEvent[]`, para conservar el
-  orden entre líneas y estados:
-  ```ts
-  export type NetEvent =
-    | { type: "lines"; sessionId: SessionId; lines: string[] }
-    | { type: "status"; sessionId: SessionId; status: LinkStatus; detail?: string };
-  export type OpenResult = { ok: true } | { ok: false; code: TransportOpenErrorCode }; // dc:net:open
-  ```
-- Todo `invoke` contesta `{ ok: true, ... } | { ok: false, code }` y el `main` nunca lanza al
-  renderer. El preload rechaza con un `Error` cuyo `message` es el código, porque `contextBridge`
-  no conserva clases; `ElectronTransport` reconstruye `TransportOpenError`.
-- Argumentos de línea de órdenes del `main`: `--login-endpoint=<host:port>` (por defecto
-  `127.0.0.1:1135`), `--game-endpoint=<host:port>` (repetible, por defecto ninguno),
-  `--replay=<ruta.jsonl>`, `--replay-speed=<n>` (por defecto 1) y `--dc-user-data=<dir>` (tests).
+Todo rechazo que cruza el puente llega al renderer como `Error` cuyo `message` es el código. La semántica
+y los límites (`MAX_STORE_VALUE_BYTES`, `MAX_TITLE_LENGTH`) están en `docs/bridge.md` y en
+`apps/web/src/contract/limits.ts`.
 
 ### Ampliaciones (sprint 30, T3: ajustes)
 
@@ -491,8 +482,7 @@ Reglas del runtime que no dependen del transporte (revisión final del sprint 04
   `account.gameEndpoint !== null` (traspaso tras `AYK`, lo inicie quien lo inicie). Cualquier otro
   cierre, también los que pide la propia sesión (`ATK1`, sin credenciales), deja la fase en
   `closed` con su `lastError`: ninguna fase previa al mundo queda sin enlace.
-- La sesión no supone que `close` emita `closed` de forma síncrona (en `ElectronTransport` llega
-  por IPC). Atribuye cada evento al enlace al recibirlo y descarta las líneas de un enlace que ya
+- La sesión no supone que `close` emita `closed` de forma síncrona (con el puente de Electron, retirado en el sprint 43, llegaba por IPC). Atribuye cada evento al enlace al recibirlo y descarta las líneas de un enlace que ya
   pidió cerrar y todo lo de un enlace abierto por una intención `login` anterior.
 - `dispose()` cierra también un enlace que sigue en la cola antiflood sin haber emitido `connecting`.
 
@@ -675,7 +665,7 @@ export const DEFAULT_FIGHT_SETTINGS; // full, false, true, Alt
 export function readFightSettings(raw: unknown): FightSettings;
 ```
 
-- `settings.fight` lo guarda la app (`apps/desktop/src/renderer/hud/fightSettings.ts`, mismo patrón que
+- `settings.fight` lo guarda la app (`apps/web/src/renderer/hud/fightSettings.ts`, mismo patrón que
   `settings.chat`); el núcleo no lo lee.
 - Las líneas de pelea no van a `ChatState`: las guarda un registro de la app por sesión y se mezclan con
   `selectChatLines` (`docs/fight-ui.md` §7).
@@ -1286,7 +1276,7 @@ export interface SpellFxMeta { gfx; cls; anchor; params; symbols: Partial<Record
 
 Añaden, no cambian. `assets-out/audio/index.json` pasa a esta forma (JSON estable, claves y ficheros por id; la genera
 `pnpm pipeline shapes-audio` y, sin reconvertir ningún MP3, `pnpm pipeline audio-index`). Las rutas son relativas a
-`audio/` (se piden como `dca://assets/audio/<file>`):
+`audio/` (se piden como `<assetsBaseUrl>audio/<file>`):
 
 ```json
 { "version": 1,
@@ -1496,7 +1486,7 @@ export function sameDaylight(a: DaylightTint, b: DaylightTint): boolean;
 - `setDaylight` pone un `ColorMatrixFilter` en el contenedor `masked` (suelo, capas 1 y 2, actores, rejilla
   y marcas) y nunca en `overlay` (nombres, burbujas, números, barras de borde) ni en la interfaz. Se conserva
   al reconstruir la escena; la neutra quita el filtro.
-- La app (`apps/desktop/src/renderer/world/useDaylight.ts`) recalcula con `daylightFor` al cambiar de sesión,
+- La app (`apps/web/src/renderer/world/useDaylight.ts`) recalcula con `daylightFor` al cambiar de sesión,
   de mapa, de `BT` o de ajuste y una vez por minuto. `WorldHost` gana la prop `dayNight?: boolean` (por defecto
   `true`), que T6 conecta a `display.dayNight`.
 
@@ -1529,7 +1519,7 @@ export function tacticBackground(backgroundId: number, on: boolean): number;    
   `<Window id title onClose>`. Ningún panel define colores o tamaños fuera de los tokens.
 - HUD (sprint 16): los componentes de `packages/ui/src/hud` son presentacionales; reciben datos ya
   seleccionados y devuelven intenciones por callbacks, y el pegamento con la sesión activa vive en
-  `apps/desktop/src/renderer/hud` (`ActiveHudLeft`, `ActiveBanner`). Todos los que pintan estado de
+  `apps/web/src/renderer/hud` (`ActiveHudLeft`, `ActiveBanner`). Todos los que pintan estado de
   una sesión llevan `sessionId` explícito (`data-session`): `Banner`, `MapInfo`, `Minimap`,
   `QuickBar`, `ChatPanel`, `ChatInput`, `ChatLog`. Un cambio de sesión remonta el HUD (`key`).
   - `ChatPanel { sessionId, lines, channels, ownName?, connected?, onSay(SayRequest), onSetChannel(letra, on), onPosition?, onInviteToParty?, itemType?, showTime?, isAdmin?, generalWarned?, onGeneralWarned?, onEscape? }`.
@@ -1541,7 +1531,7 @@ export function tacticBackground(backgroundId: number, on: boolean): number;    
   - Bus del chat por sesión (`hud/Chat/bus.ts`): `chatInsertItem(sessionId, item: ChatItemRef)`
     pone `[nombre]` en la entrada, `chatPrefill(sessionId, texto)` la rellena (por ejemplo
     `/w <nombre> `) y `subscribeChatInput(sessionId, listener)` es lo que usa `ChatInput`.
-  - Ajustes locales del chat (`apps/desktop/src/renderer/hud/chatSettings.ts`, clave `settings.chat`
+  - Ajustes locales del chat (`apps/web/src/renderer/hud/chatSettings.ts`, clave `settings.chat`
     del almacén): `generalWarned` y `showTime` (apagado por defecto). La bandera del minimapa
     (`hud/flagStore.ts`) la ponen los enlaces `[x,y]` del chat y la brújula `IC`; la última gana.
 
@@ -1581,7 +1571,7 @@ useHeroTeam(): HeroTeamView   // { dashboard: TeamDashboardSnapshot; plan: Plann
 - `useShortcut(actionId, handler, { context?, onRelease? })` registra el manejador mientras el componente está montado (siempre se llama a la última versión). Registro de
   módulo: `registerShortcutHandler(actionId, handler, opts)` (devuelve la función que lo quita) y `getShortcutHandler(actionId)`; el último registrado de una acción es el
   vigente. `context` limita el manejador a ese contexto activo; `onRelease` es el `keyup` de las acciones de «mantener» (`monsterTooltips`, `hideSprites`).
-- `apps/desktop/src/renderer/shortcuts/ShortcutDispatcher.ts`: `attachShortcutDispatcher({ getShortcuts, getContext, target? })`. Un `keydown` en burbuja sobre `window`
+- `apps/web/src/renderer/shortcuts/ShortcutDispatcher.ts`: `attachShortcutDispatcher({ getShortcuts, getContext, target? })`. Un `keydown` en burbuja sobre `window`
   (Héroes va en captura), `keyup` para «mantener» y `blur` suelta lo pulsado. `getShortcuts()` y `getContext(): { active, typing }` los inyecta quien lo monta (el almacén de
   ajustes es de T3); `typing` se completa con el foco real en `input`, `textarea` o `contenteditable`. Sin manejador registrado la tecla sigue su curso.
 - T6b: el manejador puede devolver `false` (tecla no atendida: no se hace `preventDefault`) y el despachador ignora los `keydown` ya marcados con `preventDefault`. `useShortcuts(ids, handler, opts)`
@@ -1610,7 +1600,7 @@ getLangOverrides(locale: string): Readonly<Record<string, string>>
 - Repintado: los componentes llaman a `t()` al renderizar, así que basta con que la raíz de la app
   (`AppShell`) llame a `useLanguage()`.
 - `formatNumber` pasa a vivir en `i18n/format.ts` (`src/format.ts` la reexporta); su salida no cambia.
-- `loadLang` (`apps/desktop/src/renderer/session/lang.ts`) toma de `fr` la familia que falta en el idioma
+- `loadLang` (`apps/web/src/renderer/session/lang.ts`) toma de `fr` la familia que falta en el idioma
   pedido y fusiona `lang-overrides/<idioma>.json` sobre la familia `lang`.
 - `check-i18n` (`pnpm check`) falla con claves inexistentes, sin uso o fuera de `es.json`, y con texto
   JSX literal; excepciones con `{/* i18n-ignore */}`, claves dinámicas con `// i18n-dynamic: <prefijo>`.

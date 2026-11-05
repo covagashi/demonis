@@ -1,7 +1,7 @@
 /**
  * `store` de C2 en el navegador (sprint 36, T2): `localStorage`, que basta para lo que guarda el
  * cliente (ajustes, Héroes, disposición de la UI y logros fijados; menos de 1 MiB por clave). Las
- * mismas reglas que tuvo el `main` de Electron, retirado en el sprint 43 (docs/ipc.md, «`store`, `secrets` y `window`»): solo
+ * mismas reglas que tuvo el `main` de Electron, retirado en el sprint 43 (docs/bridge.md, «`store`, `secrets` y `window`»): solo
  * las claves de `STORE_KEYS`, como mucho `MAX_STORE_VALUE_BYTES` de JSON en UTF-8, y los fallos
  * rechazan con `Error(código)`.
  *

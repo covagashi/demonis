@@ -1,7 +1,7 @@
 /**
  * Contrato C2 (docs/CONTRACTS.md): único puente entre el renderer y el entorno, expuesto como
  * `window.dc`. Solo tipos; la implementación es la del navegador (`../bridge.ts`) y la semántica
- * está en docs/ipc.md.
+ * está en docs/bridge.md.
  *
  * Errores: todo rechazo que cruza el puente llega al renderer como `Error` cuyo `message` es el
  * código. `net.open` rechaza con el código de `TransportOpenErrorCode`; `createBridgeTransport`

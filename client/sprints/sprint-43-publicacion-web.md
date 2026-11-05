@@ -46,7 +46,7 @@ Pippop publicado en una web, con el exe retirado del repositorio.
 - **T3. Retirar Electron**: borrar `apps/desktop/src/main`, el preload, el actualizador, el
   importador de Héroes del Flash, `electron-builder` y sus dependencias. Lo que use el renderer pasa
   a `apps/web`.
-- **T4. Documentación**: `../AGENTS.md`, `../docs/ARCHITECTURE.md`, `../docs/ipc.md`,
+- **T4. Documentación**: `../AGENTS.md`, `../docs/ARCHITECTURE.md`, `../docs/bridge.md`,
   `../docs/release.md` y `../../README.md` describen el cliente web. Las reglas de plataforma
   pasan a ser de navegador.
 - **T5. Copia de seguridad** de la base de datos del hosting con restauración probada.

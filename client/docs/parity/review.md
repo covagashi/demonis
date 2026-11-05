@@ -1,5 +1,7 @@
 # Revisión de paridad por pantalla y decisión de huecos (sprint 32, T3)
 
+> Nota (sprint 43): la revisión habla del cliente de escritorio (Electron), retirado en el sprint 43; el cliente actual es el web (`apps/web`).
+
 Fecha: 28-oct-2026. Ejecutor: `s32_t3` (Opus). Documento escrito a mano (no lo genera ningún script); lo
 firma el usuario en T7 junto con `exclusions.json`.
 

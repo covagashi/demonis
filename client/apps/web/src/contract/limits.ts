@@ -1,6 +1,6 @@
 /**
  * Límites y lista blanca del `store` del puente (`DcBridge`, `./api.ts`). Los comparten el puente
- * del navegador (`../store.ts`, `../windowApi.ts`) y sus tests. Semántica en `docs/ipc.md`.
+ * del navegador (`../store.ts`, `../windowApi.ts`) y sus tests. Semántica en `docs/bridge.md`.
  */
 
 import type { StoreKey } from "./api";

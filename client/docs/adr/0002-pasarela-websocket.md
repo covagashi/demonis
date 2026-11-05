@@ -27,7 +27,7 @@ banearía a todos.
    - navegador → servidor: el mensaje es la línea sin terminador; la pasarela añade `\n\0`. Se
      rechaza (cierre 1003) un mensaje binario, uno con `\0` o uno de más de `GATEWAY_MAX_MESSAGE`
      caracteres (8192). Los límites del servidor siguen valiendo: 1024 bytes UTF-8 en el login y
-     16384 en el game (`ipc.md`, «Bytes en el cable»).
+     16384 en el game (`bridge.md`, «Bytes en el cable»).
    - servidor → navegador: la pasarela trocea por `0x00` sobre bytes, decodifica UTF-8 por paquete y
      manda cada uno como un mensaje. Descarta los vacíos; **no** descarta la política XML que manda
      el servidor al abrir: lo hace el cliente, como en S5.

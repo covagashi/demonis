@@ -10,7 +10,7 @@ WebSocket con TLS, sin que el servidor pierda la IP real de cada jugador.
 
 ## Lectura
 
-- `../docs/ipc.md` (semántica S1 a S12 del transporte, cola antiflood).
+- `../docs/bridge.md` (semántica S1 a S12 del transporte, cola antiflood).
 - `../../server/README.md` y `../../server/docker-compose.yml`.
 - `../../server/login/src/org/starloco/locos/login/LoginServer.kt` y
   `../../server/game/src/game/GameServer.kt` (aceptadores MINA).

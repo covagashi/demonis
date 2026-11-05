@@ -12,7 +12,7 @@ este documento no coinciden, manda la maqueta y se corrige este documento.
    `var(--h-control-*)`, `var(--bw-*)` o `calc(N * var(--u))`.
 2. Los únicos ficheros con colores literales o `px` son `packages/ui/src/tokens.css` y
    `packages/ui/src/base.css`. `packages/ui/scripts/check-tokens.ts` falla en `pnpm check` si un
-   `*.module.css` de `packages/ui/src` o `apps/desktop/src/renderer` contiene `#hex`, `rgb(`,
+   `*.module.css` de `packages/ui/src` o `apps/web/src/renderer` contiene `#hex`, `rgb(`,
    `hsl(` (u otra función de color) o un número seguido de `px` o `rem`, con el fichero y la línea.
    Los colores se buscan en los valores de las declaraciones (un selector `#id` no cuenta); `px` y
    `rem`, en todo el fichero, también en `@media`.
@@ -33,7 +33,7 @@ Lienzo lógico de 1280×800. `scale.ts` calcula
 `style.setProperty` (CSSOM, compatible con la CSP). `--u` vale `calc(var(--ui-scale) * 1px)`: una
 unidad lógica. Toda medida se escribe en unidades lógicas, por ejemplo `calc(12 * var(--u))`.
 
-- `startUiScale(window)` lo pone en marcha (lo llama el shell de `apps/desktop`) y devuelve la
+- `startUiScale(window)` lo pone en marcha (lo llama el shell de `apps/web`) y devuelve la
   función para pararlo.
 - `useUiScale()` devuelve la escala actual para el código que mide en px reales (la lista
   virtualizada convierte su alto de fila con ella).

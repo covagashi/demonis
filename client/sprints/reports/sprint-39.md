@@ -11,7 +11,7 @@
   `Alt+←`/`Alt+→` fuera de un campo y los botones laterales del ratón (atrás y adelante sacarían de
   la partida); va enganchado detrás del despachador, así que un atajo del juego o de Héroes con
   `Alt+←` sigue antes. Cerrar o recargar con una sesión en `entering` o `world` pide confirmación:
-  ampliación de C2 `window.guardLeave` (solo en el navegador, `docs/ipc.md`).
+  ampliación de C2 `window.guardLeave` (solo en el navegador, `docs/bridge.md`).
 - **T2. Audio.** `AudioManager.unlock()` reanuda el `AudioContext` y vuelve a pedir la música que ya
   tocaba en silencio; `startAudio` lo llama con el primer `pointerdown` o `keydown` y se desengancha.
   `stats().context` dice el estado del `AudioContext`.

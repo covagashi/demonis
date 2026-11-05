@@ -1,9 +1,9 @@
 /**
  * `ReplayTransport`: implementación de C1 que reproduce registros C9 (`.jsonl`) sin red. Reglas
- * exactas en sprints/sprint-03-transporte-electron.md, T4, y docs/ipc.md. Todas las esperas
+ * exactas en sprints/sprint-03-transporte-electron.md, T4, y docs/bridge.md. Todas las esperas
  * usan `opts.clock`.
  *
- * Cumple S1, S5 (descarta la política), S8 y S9 de docs/ipc.md; el resto de reglas del
+ * Cumple S1, S5 (descarta la política), S8 y S9 de docs/bridge.md; el resto de reglas del
  * transporte real (cola antiflood, plazos) no aplica: no hay red.
  */
 

@@ -1,5 +1,7 @@
 # Backlog
 
+> Nota (sprint 43): Electron se retiró en el sprint 43. Las rutas `apps/desktop/...` de abajo son del cliente de escritorio retirado; el cliente actual está en `apps/web/`.
+
 Ideas, deudas y mejoras detectadas fuera de sprint. Todo `TODO` del código debe tener una
 línea aquí con contexto.
 
@@ -102,7 +104,7 @@ línea aquí con contexto.
 
 ## Sincronización de documentos (docs-sync-1)
 
-- `ioError` para `store` y `secrets` (informe del sprint 03): hoy un fallo de escritura en disco se contesta `corrupt` o `unavailable` (`docs/ipc.md`). Añadirlo es una ampliación aditiva de `StoreErrorCode` y `SecretsErrorCode` en `apps/desktop/src/shared/ipc.ts`; decidirlo cuando la UI del sprint 15 muestre esos errores.
+- `ioError` para `store` y `secrets` (informe del sprint 03): hoy un fallo de escritura en disco se contesta `corrupt` o `unavailable` (`docs/bridge.md`). Añadirlo es una ampliación aditiva de `StoreErrorCode` y `SecretsErrorCode` en `apps/desktop/src/shared/ipc.ts`; decidirlo cuando la UI del sprint 15 muestre esos errores.
 - `out/` en `.gitignore`, `biome.json` y `.dependency-cruiser.cjs` casa con cualquier carpeta `out/` del repo (informe de T1 del sprint 02); anclarlo a `apps/desktop/out/` en un sprint de mantenimiento.
 - ~~Propuestas de la T3 del sprint 09~~ Aplicadas en docs-sync-2 (sprint 09, C6, filas 09-26 a 09-31), junto con las de la T5.
 

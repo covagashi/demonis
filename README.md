@@ -8,14 +8,14 @@ ya la 1.8.102 y el delta Java entre ambas aún no está portado:
 | ------------------------------------------ | ---------------------------- | ---------------------------------------- |
 | Servidor Java (`01-login`, `02-game`)      | `server/` (Kotlin, Gradle)   | Conversión mecánica terminada (0 `.java`) |
 | Panel web PHP en francés (`04-Management`) | Se usa el PHP de upstream      | Adaptarlo a Docker es el sprint S06; el port TS de `server/management-web/` está congelado |
-| Cliente Flash/Electron (`03-retro`)        | `client/` (TS, Electron, Pixi) | `v1.0.0` (1-nov-2026); reabierto el 2-nov |
+| Cliente Flash/Electron (`03-retro`)        | `client/` (TS, Pixi, navegador desde el sprint 43) | `v1.0.0` (1-nov-2026); reabierto el 2-nov |
 
 ## Carpetas
 
 ```
 server/           Servidor Kotlin (game + login), panel de administración y smoke tests.
                   Lee server/README.md y server/MIGRATION.md.
-client/           Cliente de escritorio sin Flash. pnpm workspace propio.
+client/           Cliente web sin Flash (Electron se retiró en el sprint 43). pnpm workspace propio.
                   Lee client/AGENTS.md.
 ferinia/          Notas para Ferinia, el juego vendible; lo único pendiente.
 Demonis/          Distribución original 1.14.8 tal cual (Java, Flash, PHP, dumps,
@@ -59,7 +59,7 @@ tools/smoke/run_all_demonis.sh
 cd server/management-web && npm install && npm run dev   # :8080
 
 # Cliente
-cd client && pnpm install && pnpm check && pnpm dev
+cd client && pnpm install && pnpm check && pnpm dev   # cliente web en http://127.0.0.1:5174
 ```
 
 ## Historia
@@ -75,7 +75,7 @@ siguen en GitHub.
 
 La `v1.0.0` (1-nov-2026) cierra la reproducción de Demonis. Desde el 3-nov-2026
 Pippop se queda tal cual y pasa a jugarse solo en el navegador: pasarela WebSocket,
-cliente web, assets por HTTP, equipos modestos y retirada de Electron. El plan está en `docs/hoja-de-ruta.md`. Los sprints 00
+cliente web, assets por HTTP, equipos modestos y retirada de Electron (hecha en el sprint 43). El plan está en `docs/hoja-de-ruta.md`. Los sprints 00
 a 34 siguen en el historial de git, en el commit `88e2ac72` y anteriores.
 
 ## Cabos sueltos detectados al unir

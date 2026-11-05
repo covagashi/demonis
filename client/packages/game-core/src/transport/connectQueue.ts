@@ -1,5 +1,5 @@
 /**
- * Cola antiflood de conexiones (regla S3 de docs/ipc.md). Una cola FIFO por `host:port`
+ * Cola antiflood de conexiones (regla S3 de docs/bridge.md). Una cola FIFO por `host:port`
  * (`endpointKey`), compartida por todo el proceso con `sharedConnectQueues`: entre el inicio de
  * dos intentos consecutivos al mismo destino pasan al menos `spacingMs`.
  *

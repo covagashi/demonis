@@ -5,6 +5,10 @@ Conversión offline de los recursos del retrocliente (`RC`) a `assets-out/`. Se 
 Cada subcarpeta de `src/` tiene sus etapas (`data/`, `shapes/`, `sprites/`, `spells/`, ...) y los
 README de `src/spells/` y `src/sprites/` explican esas dos familias.
 
+Las etapas que alimentan la web: `pnpm pipeline all` produce `assets-out/` y `pnpm pipeline web-publish`
+(`src/web/publish-web.ts`) lo convierte en `client/assets-web/` para el despliegue (`docs/assets-web.md`,
+`docs/release.md`). `pnpm pipeline asset-indexes` escribe los índices pequeños (en `all`).
+
 ## Catálogo moderno en loader.swf (sprint 28, T4)
 
 Etapa `demonis-modern-spells` (`src/data/demonis-modern-spells.ts`). Necesita `lang/es/effects.json`
@@ -108,7 +112,7 @@ pnpm pipeline demonis-modern-terrain [--only 20605,20620 | --only '206*'] [--lim
 
 ### Bancos `.dmp` (`src/shapes/dmp.ts`)
 
-Los sirve al Flash `resources/app/modern-resource-store.cjs` (proceso principal de Electron) bajo
+Los sirve al Flash `resources/app/modern-resource-store.cjs` (proceso principal de Electron del retrocliente original, `Demonis/03-retro`) bajo
 `clips/gfx/modern-native/<id>/...`. Sin cifrado:
 
 | Parte | Formato |

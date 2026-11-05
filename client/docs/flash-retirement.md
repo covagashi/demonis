@@ -1,5 +1,7 @@
 # Plan de retirada del cliente Flash
 
+> Nota (sprint 43): el paquete de escritorio (Electron) y el escáner `/release` de este plan se retiraron en el sprint 43; el cliente publicado es el web (`docs/release.md`).
+
 Sprint 32, T7. Fecha: 28-oct-2026. Ejecutor: `s32_t7` (Opus). **Estado: sin firma.** El usuario está ausente;
 este documento deja los criterios medidos, los pasos y la propuesta de cada decisión, y la sección «Para firmar»
 reúne todo lo que necesita su firma. Hasta entonces el sprint 32 queda `PARCIAL` (T7 paso 3), no se rellena

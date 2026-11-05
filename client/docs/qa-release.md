@@ -20,7 +20,7 @@ Chromium (Chrome o Edge), Firefox y Safari recientes, en Windows, macOS y Linux 
 - [ ] **Aviso al cerrar o recargar (sprint 39, T1).** Con una partida abierta, cerrar la pestaña o
       pulsar `F5` pide confirmación; en la pantalla de login, no.
 
-## Electron
+## Escritorio (retirado)
 
-- [ ] **`sprint31 release @release`** falla en `release-build` en la Ally (sprint 39). Si el sprint
-      43 retira Electron, el test se borra con él; si no, mirarlo antes de publicar el exe.
+El cliente de escritorio y su test de publicación (`sprint31 release @release`) se retiraron con Electron
+en el sprint 43. No queda nada que comprobar en esta lista.

@@ -1,5 +1,7 @@
 # Rendimiento del cliente (sprint 32, T6)
 
+> Nota (sprint 43): las medidas de este documento son del cliente de escritorio (Electron), retirado en el sprint 43. La medida del navegador es `apps/web/scripts/perf.mjs` (`docs/TESTING.md`).
+
 Banco de rendimiento (`pnpm perf`) y prueba de resistencia (`pnpm soak`). Presupuestos del sprint
 (A §9.10 y pregunta 2) en `apps/desktop/e2e/perf/budgets.ts`; línea base y firmas en
 `docs/parity/perf-baseline.json`. Medidas del 28-oct-2026, ejecutor `s32_t6`.

@@ -14,7 +14,7 @@ recoger más datos de los necesarios.
 - `../../server/game/src/kernel/Logging.kt` (ficheros propios en `Logs/`) y la configuración de
   logback del login y del game.
 - `../../server/docker-compose.yml`.
-- `../docs/ipc.md` (para los informes de error del cliente).
+- `../docs/bridge.md` (para los informes de error del cliente).
 
 ## Tareas
 

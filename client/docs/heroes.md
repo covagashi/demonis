@@ -30,9 +30,9 @@ servidor (`options.maxAccountsPerIp`).
 | `createHeroLauncher` | `packages/game-core/src/heroes/launcher.ts` | T1 firma, T5 cuerpo |
 | Intención `heroesEnable` (`YHQE1`) y emisor `out.demonis.heroesEnable()` | `packages/game-core/src/intents/heroes.ts`, `packages/protocol/src/emit/demonis.ts` | T1 (hecho, con test) |
 | Exportación pública | `packages/game-core/src/heroes/index.ts` y `@dc/game-core` | T1 |
-| `safeStorage` (`dc:secrets:*`) | `apps/desktop/src/main/secrets.ts` | ya existe (sprint 03); T5 solo comprueba |
-| `useHeroShortcuts`, `focusWorld`, `audioGate` | `apps/desktop/src/renderer/heroes/` | T6 |
-| `HeroesHost` | `apps/desktop/src/renderer/heroes/HeroesHost.tsx` | T7 |
+| `safeStorage` de Electron (`dc:secrets:*`, retirado en el sprint 43) | historia (sprint 03); el navegador no guarda contraseñas (`apps/web/src/bridge.ts`) | T5 solo comprueba |
+| `useHeroShortcuts`, `focusWorld`, `audioGate` | `apps/web/src/renderer/heroes/` | T6 |
+| `HeroesHost` | `apps/web/src/renderer/heroes/HeroesHost.tsx` | T7 |
 | Panel, tarjetas y formularios | `packages/ui/src/heroes/` | T8, T9 |
 
 Hasta que cada tarea entregue su cuerpo, la función lanza `new Error("not implemented")`.
@@ -166,7 +166,7 @@ selectHeroCard(state: SessionState, ctx: HeroCardContext): HeroCard
 ```
 
 `ctx` sigue el patrón de `selectBannerSheet(state, lang)` y `selectDisplayedHp(state, now)`
-(`selectors/hud.ts`): el lang es el de la app (`apps/desktop/src/renderer/session/lang.ts`) y `now`
+(`selectors/hud.ts`): el lang es el de la app (`apps/web/src/renderer/session/lang.ts`) y `now`
 el del reloj inyectado.
 
 ### T4: persistencia y atajos (`persistence.ts`, `controls.ts`)
@@ -209,7 +209,7 @@ la cuenta del secreto no está ya conectada en otra sesión del gestor (trampa `
 
 ```ts
 routeAudio(route: AudioRoute, snapshot: HeroesSnapshot): boolean   // AudioRoute = { sessionId; bus: "music" | "sfx" | "ambient" }
-// apps/desktop/src/renderer/heroes/: useHeroShortcuts(...), focusWorld(), audioGate(sessionId, bus): boolean
+// apps/web/src/renderer/heroes/: useHeroShortcuts(...), focusWorld(), audioGate(sessionId, bus): boolean
 ```
 
 `useHeroShortcuts` pasa el `KeyboardEvent` a `matchShortcut` (encaja como `ShortcutKey`) y traduce la
@@ -220,7 +220,7 @@ acción con `cycle`, `selectSlot`, `selectLast` o `selectLeader` a `manager.sele
 
 Usa `createHeroesManager`, `createHeroLauncher`, `deriveHeroEvents`, `selectWorldModel`, `diffWorld`
 y `WorldView.showSession`/`apply` (C7). Cumple I3 e I5. Implementa `HeroSessionPort` sobre el
-registro de sesiones de `apps/desktop/src/renderer/session/registry.ts` (que pasa a ser por héroe).
+registro de sesiones de `apps/web/src/renderer/session/registry.ts` (que pasa a ser por héroe).
 
 ### T8 y T9: panel
 
@@ -258,7 +258,7 @@ Formularios contra `cleanControls`, `putComposition` y `heroesStore`.
 
 ## 9. `HeroesHost` (T7): cómo está montado
 
-Ficheros (todos en `apps/desktop/src/renderer/`): `heroes/controller.ts` (núcleo sin React:
+Ficheros (todos en `apps/web/src/renderer/`): `heroes/controller.ts` (núcleo sin React:
 `createHeroesController`), `heroes/HeroesHost.tsx` (contexto, atajos, audio, almacén, hueco del panel
 y los hooks de C8), `heroes/testHooks.ts` (`window.__dcHeroes`, solo en modo de pruebas),
 `net/countingTransport.ts` (contador de `send` por sesión) y `world/showStats.ts` (medida de
@@ -339,7 +339,7 @@ y los hooks de C8), `heroes/testHooks.ts` (`window.__dcHeroes`, solo en modo de 
 
 ### 9.4 Panel montado en la app
 
-Ficheros en `apps/desktop/src/renderer/heroes/`: `HeroesPanelView.tsx` (el panel con sus datos y
+Ficheros en `apps/web/src/renderer/heroes/`: `HeroesPanelView.tsx` (el panel con sus datos y
 callbacks), `heroSecrets.ts` (credenciales), `heroesSettings.ts` (`settings.heroes.enabled`) y
 `restoreRows.ts` (filas guardadas). `main.tsx` pasa `renderPanel={(api) => <HeroesPanelView …/>}`,
 `store` y `settings` (`window.dc.store`) y `secrets` (`createHeroSecrets(window.dc.secrets)`, cuyo
@@ -479,7 +479,7 @@ reescritas en TypeScript propio.
 | `createWorldFollow` | `heroes/follow.ts` | T1 firma, T8 cuerpo |
 | `createInventoryTransfer` | `heroes/transfer.ts` | T1 firma, T9 cuerpo |
 | `createQuestSync`, `createTeamPreparation` | `heroes/quest-sync.ts`, `heroes/preparation.ts` | T1 firma, T10 cuerpo |
-| `useHeroTeam()` y cableado de los orquestadores | `apps/desktop/src/renderer/heroes/` (`controller.ts`, `HeroesHost.tsx`) | T11 |
+| `useHeroTeam()` y cableado de los orquestadores | `apps/web/src/renderer/heroes/` (`controller.ts`, `HeroesHost.tsx`) | T11 |
 | `ReadySection`, `FollowSection`, `InventoriesTab`, `TurnQueueStrip` | `packages/ui/src/heroes/` | T11, T12 |
 
 Todo se exporta desde `@dc/game-core`. Hasta que cada tarea entregue su cuerpo, la función lanza
@@ -683,7 +683,7 @@ useHeroTeam(): HeroTeamView     // { dashboard: TeamDashboardSnapshot; plan: Pla
 ```
 
 Los componentes de `packages/ui/src/heroes/` son presentacionales (C8): reciben las instantáneas y
-devuelven acciones por callbacks; el pegamento vive en `apps/desktop/src/renderer/heroes/`.
+devuelven acciones por callbacks; el pegamento vive en `apps/web/src/renderer/heroes/`.
 
 ## 15. Desviaciones respecto al texto del sprint 20
 

@@ -1,6 +1,6 @@
 # demonis-cliente: instrucciones para agentes
 
-Cliente de escritorio sin Flash para el servidor Java Demonis (Dofus Retro 1.43.7).
+Cliente web sin Flash para el servidor Java Demonis (Dofus Retro 1.43.7).
 Trabajan en él agentes de Claude: Opus, Sonnet y Haiku. Devin ya no se usa (desde el 20-oct-2026): las
 tareas que los sprints cerrados atribuyen a DEVIN son historia; en los pendientes ya están repartidas.
 Este fichero manda sobre cualquier costumbre propia del agente.
@@ -20,11 +20,11 @@ Este fichero manda sobre cualquier costumbre propia del agente.
 3. **El servidor es Demonis en Kotlin** (`../server/game`, `../server/login`), conversión mecánica del Java original (`../Demonis/01-login`, `../Demonis/02-game`), que sigue siendo la referencia que se cita. El cliente se adapta al servidor. Un posible bug del servidor se documenta en `docs/server-issues.md` con `archivo:línea` del Java original; desde el 2-nov-2026 el servidor sí se modifica cuando un sprint lo pide (Héroes, compañeros, mapas vecinos, combate), y cada cambio de protocolo se documenta en los dos lados.
 4. **Fuente de verdad del protocolo**: el código Java de Demonis y las capturas del oráculo (`fixtures/golden/`). Cada paquete implementado cita `archivo:línea` del Java en un comentario.
 5. **Dofus Retro tal cual, en el navegador (3-nov-2026).** Tras la `v1.0.0` el juego no cambia: la paridad con el Flash sigue valiendo y el trabajo es llevar el cliente al navegador según `../docs/hoja-de-ruta.md`. Sprints en `sprints/README.md`.
-6. **Capas** (ver `docs/ARCHITECTURE.md`): `protocol` y `game-core` no importan DOM, React, Pixi ni Electron. El renderer no conoce prefijos de paquete. Lo comprueba `dependency-cruiser` en `pnpm check`.
+6. **Capas** (ver `docs/ARCHITECTURE.md`): `protocol` y `game-core` no importan DOM, React ni Pixi. El renderer no conoce prefijos de paquete. Lo comprueba `dependency-cruiser` en `pnpm check`.
 7. **Versiones fijadas**: ninguna dependencia con `latest`, `^` ni `~`; siempre versión exacta y lockfile versionado.
 8. **Textos de UI en español** con tildes y eñes (ya no hay Flash, así que no hay problema de codificación). Las claves de i18n van en inglés.
 9. **Cada paquete de red** tiene parser, emisor (si aplica), un ejemplo real en `fixtures/golden/` y un test.
-10. **Multiplataforma**: el cliente es para Windows, macOS y Linux (decisión del usuario, 21-oct-2026); desde el 3-nov-2026 lo será a través del navegador, y al cerrar el sprint 43 (publicación y retirada de Electron) esta regla pasa a hablar de navegadores. Nada de rutas, atajos ni APIs de una sola plataforma sin su equivalente en las otras. Las capturas aprobadas son por plataforma (`-win32`, `-darwin`, `-linux`): las de una bastan para cerrar un sprint y las demás se generan cuando se trabaja en esa plataforma.
+10. **Navegadores**: el juego corre en Chromium, Firefox y Safari recientes, en Windows, macOS y Linux (decisión del usuario, 21-oct-2026; desde el sprint 43 solo hay cliente web). Nada de APIs que solo existan en un navegador o sistema sin su alternativa en los demás. Las capturas aprobadas de `test:ui` son por plataforma (`-win32`, `-darwin`, `-linux`) y las genera Chromium; Firefox y Safari se miran a mano (`docs/qa-release.md`).
 
 ## Ejecutores
 
@@ -64,13 +64,16 @@ Orquestador de sesión Claude: Opus 5.5 en `medium`, nunca Fable. Fable 5.1 en `
 
 ```bash
 pnpm install
-pnpm check            # biome + tsc --noEmit + dependency-cruiser + vitest
+pnpm check            # biome, check-tokens, check-i18n, tsc, dependency-cruiser, knip y vitest (sin e2e ni golden)
+pnpm test             # vitest, todos los proyectos
+pnpm test:golden      # tests que leen capturas reales del oráculo (fixtures/golden)
 pnpm test:e2e         # bot headless contra Demonis local (docker)
-pnpm test:ui          # Playwright sobre el build web en Chromium (sprint 39); test:ui:electron, lo de escritorio
-pnpm dev              # Electron en modo desarrollo
+pnpm test:ui          # Playwright (proyecto ui de apps/web) sobre el build web en Chromium (sprint 39)
+pnpm dev              # cliente web en modo desarrollo (alias de dev:web)
 pnpm dev:web          # cliente web en http://127.0.0.1:5174 (pasarela ws://127.0.0.1:8090)
-pnpm build:web        # apps/web/dist (PIPPOP_GATEWAY y PIPPOP_ASSETS, sprint 36)
+pnpm build:web        # apps/web/dist (PIPPOP_GATEWAY, PIPPOP_ASSETS, PIPPOP_KOFI_URL)
 pnpm pipeline <etapa> # tools/pipeline (ver sprints de assets)
+pnpm bot              # tools/bot, CLI headless
 uv run <script.py>    # cualquier script Python auxiliar
 ```
 
@@ -84,7 +87,7 @@ Comprobado el 9-oct-2026: `uv`, `docker`, `pnpm`, `php`, `composer`, `node` (v24
 
 Este proyecto se trabaja **en local**, en el PC del usuario. Una sesión en la nube clona solo este repo
 y **no tiene**: `../server` ni `../Demonis` (servidor, BD y retrocliente con los SWF), `assets-out/` (no versionado),
-GPU, Docker en marcha, Electron con ventana ni las capturas del Flash. Además usa Node 22, no la 24.18
+GPU, Docker en marcha, un navegador con ventana (para `test:ui`) ni las capturas del Flash. Además usa Node 22, no la 24.18
 fijada.
 
 - **Se puede:** editar código, `pnpm install`, `pnpm check` y los tests unitarios.

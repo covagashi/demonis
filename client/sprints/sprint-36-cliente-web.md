@@ -10,7 +10,7 @@ que el exe, contra el Docker a través de la pasarela.
 
 ## Lectura
 
-- `../docs/ipc.md` y `../docs/ARCHITECTURE.md`.
+- `../docs/bridge.md` y `../docs/ARCHITECTURE.md`.
 - `../apps/desktop/src/preload/api.ts` (`DcBridge`, lo único que el renderer pide a Electron).
 - `../packages/net-node/src/nodeTcpTransport.ts` y sus tests.
 - `../apps/desktop/electron.vite.config.ts` y `electron.vite.csp.ts`.
@@ -19,7 +19,7 @@ que el exe, contra el Docker a través de la pasarela.
 ## Tareas
 
 - **T1. `WebSocketTransport`** en un paquete nuevo `packages/net-web`, con la semántica S1 a S12 de
-  `../docs/ipc.md` y los mismos tests que `NodeTcpTransport` (adaptados a un servidor WebSocket
+  `../docs/bridge.md` y los mismos tests que `NodeTcpTransport` (adaptados a un servidor WebSocket
   falso). La cola antiflood va en el cliente por destino, como ahora.
 - **T2. Puente web.** `apps/web` (Vite) monta el mismo renderer con un `DcBridge` de navegador:
   `store` en IndexedDB (o `localStorage` para lo pequeño), `window` con `document.title`, `hasFocus`

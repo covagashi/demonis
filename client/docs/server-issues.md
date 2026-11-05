@@ -136,7 +136,7 @@ desconexión). Posible arreglo en el servidor: `getFrigostEncounterId()` con `mo
 
 ## NPE intermitente al aceptar un duelo (sprint 18, T7, 22-oct-2026)
 
-En el e2e de la pelea en la app (`apps/desktop/e2e/sprint18-fight.spec.ts`), aceptar el duelo (`GA901`) falló 3 de
+En el e2e de la pelea en la app (`apps/web/e2e/sprint18-fight.spec.ts`), aceptar el duelo (`GA901`) falló 3 de
 8 veces con una `NullPointerException` en el constructor del duelo, llamado desde `GamePackets.gameAcceptDuel`
 (`GamePackets.kt:692`, `GameMap.newFight`). La línea del Kotlin es `Fight.kt:338`:
 

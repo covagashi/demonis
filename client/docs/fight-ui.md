@@ -19,18 +19,18 @@ sprint 17), `docs/CONTRACTS.md` C4, C6, C7 y C8, y `packages/world/README.md`. E
 | Claves, colores y tiempos (`HIGHLIGHT_KEYS`, `HIGHLIGHT_STYLES`, `TEAM_COLORS`, `FX_TIMINGS`; `OWN_TEAM_COLOR`, `RIVAL_TEAM_COLOR`, `teamColor` y `placementStyle` de la revisión final) | `packages/world/src/fight/constants.ts` | T1 | hecho |
 | Selectores de presentación (más `selectTurnDurationMs` y `selectPlayedTeam` de la revisión final) | `packages/game-core/src/selectors/{fightView,fightFx,fightLog,fightResult,fight}.ts` | T1 firmas, T2 cuerpos | hecho |
 | `FightSettings`, `DEFAULT_FIGHT_SETTINGS`, `readFightSettings` | `packages/game-core/src/fight/settings.ts` | T1 | hecho |
-| Almacén `settings.fight` de la app (`useFightSettings`, `setFightSettings`) | `apps/desktop/src/renderer/hud/fightSettings.ts` | T1 | hecho; `WorldHost` ya pasa `creatures` y el lang a `selectWorldModel` |
+| Almacén `settings.fight` de la app (`useFightSettings`, `setFightSettings`) | `apps/web/src/renderer/hud/fightSettings.ts` | T1 | hecho; `WorldHost` ya pasa `creatures` y el lang a `selectWorldModel` |
 | `ChatLineKind "fight"`, `ChatPart { t: "fightResult" }` | `packages/game-core/src/chat/types.ts` | T1, T6 | hecho (`fight` va al grupo `info`; el enlace es el botón `onFightResult` de T6) |
 | `SpellFxMeta` y tipos de efectos, `SpellFxLibrary`, `TextureRef` | `packages/assets-runtime/src/spellFxTypes.ts` | T1 | hecho |
 | `createSpellFxLibrary`, `adaptSpellFxMeta`, `creatureFor` | `packages/assets-runtime/src/{spellFx,creatures}.ts`, `adapters/sprint09.ts` | T1 firmas, T3 cuerpos | hecho |
 | Render de pelea | `packages/world/src/fight/{Highlights,TeamMarks,Points,FxSequencer,SpellFxPlayer,Creatures}.ts` y el cableado en `WorldView.ts` | T4 | hecho (más `Bubbles.ts` y `Retained.ts`, el estado diferido de §5; `WorldView.debug` y `window.__dcTest`, §10 T4) |
 | Componentes de UI de pelea | `packages/ui/src/fight/<Componente>/` | T1 stubs con props, T5 y T6 | hecho |
 | `QuickBar.mode` y `QuickBar.availability` | `packages/ui/src/hud/QuickBar/QuickBar.tsx` | T1 props, T5 comportamiento | hecho |
-| Modos de interacción y montaje | `apps/desktop/src/renderer/world/WorldInput.ts`, `apps/desktop/src/renderer/fight/` (texto central en `centerText.ts`) | T5 | hecho |
+| Modos de interacción y montaje | `apps/web/src/renderer/world/WorldInput.ts`, `apps/web/src/renderer/fight/` (texto central en `centerText.ts`) | T5 | hecho |
 
 ## 2. Modos de interacción del mundo en pelea
 
-El modo vive en la app (T5, `apps/desktop/src/renderer/world/WorldInput.ts`), por `WorldHost` y para la
+El modo vive en la app (T5, `apps/web/src/renderer/world/WorldInput.ts`), por `WorldHost` y para la
 sesión activa. No es estado del juego: al cambiar de héroe se recalcula desde el estado (V2).
 
 ```ts
@@ -170,7 +170,7 @@ Uno por `WorldView`, alimentado por `fight.fx`. Cola FIFO de `FxCommand`:
   `"i"`, color `--c-chat-info` (grupo de filtro `info`). El hito `end` da «Combate terminado» con una
   parte `{ t: "fightResult", v }` y las líneas de XP, kamas, XP de gremio y XP de montura del propio
   (`printFightResultInfo`).
-- Registro de la app (T5, `apps/desktop/src/renderer/hud/fightLog.ts`): por sesión, guarda las líneas de
+- Registro de la app (T5, `apps/web/src/renderer/hud/fightLog.ts`): por sesión, guarda las líneas de
   los eventos con `seq` mayor que el último visto (por `fightKey`), les da un `id` propio (positivo,
   en un rango que no choca con el del reducer) y `ChatPanel` recibe la mezcla con `selectChatLines` por
   `at` (como mucho `MAX_CHAT_LINES`). Sobrevive al fin de la pelea. Los rechazos de intenciones
@@ -286,9 +286,8 @@ creatureFor(source: CreatureSource): CreatureSprite | null
   de T5: escala y origen del ajuste, zoom, paneo y encuadre del mapa, `WorldCameraState`).
 
 **Gancho de pruebas unificado (merge de T5).** Un único `window.__dcTest`
-(`apps/desktop/src/renderer/world/testHooks.ts`, `DcTestApi`), instalado por `WorldHost` una vez por vista y
-solo si Electron se lanza con `NODE_ENV=test`. La bandera sigue una sola vía: el `main` la lee en ejecución
-(`isTestEnv`), `rendererQuery` pone `test=1` en la query, `parseBootQuery` da `boot.test` y `main.tsx` pasa
+(`apps/web/src/renderer/world/testHooks.ts`, `DcTestApi`), instalado por `WorldHost` una vez por vista y
+solo si la página se abre con `?test=1`. La bandera sigue una sola vía: `parseBootQuery` da `boot.test` y `main.tsx` pasa
 `testHooks` a `ActiveWorld` y de ahí a `WorldHost`. Ofrece:
 
 | Miembro | Qué da | Origen |
@@ -305,23 +304,23 @@ T5 daba `highlights()` como `Record<clave, celdas>` de su propio registro y calc
 paneo; los dos se sustituyen por la vista (las marcas de la entrada pasan por `setHighlights`, así que la vista
 las tiene todas). T7 amplía este mismo fichero.
 
-### T5: UI de combate y entrada (`packages/ui/src/fight/{FightHud,PlacementBar,TurnTimeline,TurnControls,FighterTooltip}/`, `packages/ui/src/hud/QuickBar/`, `apps/desktop/src/renderer/world/WorldInput.ts`, `apps/desktop/src/renderer/fight/`, `apps/desktop/src/renderer/hud/fightLog.ts`)
+### T5: UI de combate y entrada (`packages/ui/src/fight/{FightHud,PlacementBar,TurnTimeline,TurnControls,FighterTooltip}/`, `packages/ui/src/hud/QuickBar/`, `apps/web/src/renderer/world/WorldInput.ts`, `apps/web/src/renderer/fight/`, `apps/web/src/renderer/hud/fightLog.ts`)
 
 - Props ya fijadas en los stubs (`*Props`); T5 puede añadir props opcionales, no cambiar las que hay.
 - `QuickBar` con `mode="fight"` y `availability(spellId)`; añade `selfCastKey` y `onSpellSelfCast` si los
   necesita (opcionales).
 - `WorldInput.ts`: modos de §2 con `setHighlights`, `setCursor`, `dragDrop` e intenciones.
 
-### T6: resultado, duelo y opción de criaturas (`packages/ui/src/fight/{FightResultWindow,FightResultCompact,DuelDialog}/`, `packages/ui/src/hud/Chat/ChatLog.tsx` (solo el enlace `fightResult`), `packages/game-core/src/selectors/actorMenu.ts` («Desafiar»), `apps/desktop/src/renderer/fight/result*.tsx`, `duel*.tsx`)
+### T6: resultado, duelo y opción de criaturas (`packages/ui/src/fight/{FightResultWindow,FightResultCompact,DuelDialog}/`, `packages/ui/src/hud/Chat/ChatLog.tsx` (solo el enlace `fightResult`), `packages/game-core/src/selectors/actorMenu.ts` («Desafiar»), `apps/web/src/renderer/fight/result*.tsx`, `duel*.tsx`)
 
 - Usa `useFightSettings`/`setFightSettings` (`resultMode`, `creatures`) sin cambiar el fichero.
-- El botón de opciones de pelea va en su propio fichero de `apps/desktop/src/renderer/fight/` y lo monta
+- El botón de opciones de pelea va en su propio fichero de `apps/web/src/renderer/fight/` y lo monta
   T5 en `FightHud` (prop opcional `options`), o T6 lo monta junto a la línea de turnos si T5 ya terminó.
   Merge de T5: `FightOptionsButton` va en el hueco `options` de `FightHud` (`main.tsx` lo pasa a
   `ActiveFightHud`), cuadrado de 34 como la bandera «Abandonar», con el menú hacia arriba; sale de
   `FightPanels`.
 
-### T7: e2e (`apps/desktop/e2e/sprint18-fight.spec.ts`)
+### T7: e2e (`apps/web/e2e/sprint18-fight.spec.ts`)
 
 - `window.__dcTest` (solo `NODE_ENV=test`) expone la cámara, `cellToScreen`, las marcas vigentes de la
   vista (claves y celdas), el modo de entrada y el registro del `FxSequencer` (tabla de T4, «Gancho de
@@ -433,7 +432,7 @@ los tipos.
       UI) y rival rojo (`0xFF0000`; `--c-team-rival` `#E82C0C`); el aviso es siempre «Colócate en una casilla
       azul». El espectador, sin equipo, sigue por índice como el Flash (`TEAM_COLORS`, `--c-team-0/1`).
     - **Textos centrales en cola.** `GS` y `GTS` del jugado llegan en el mismo ms: «¡Que empiece el combate!»
-      (2 s) y después «¡Te toca!» (1,2 s), en `apps/desktop/src/renderer/fight/centerText.ts`.
+      (2 s) y después «¡Te toca!» (1,2 s), en `apps/web/src/renderer/fight/centerText.ts`.
     - **Duración del turno.** `selectTurnDurationMs` la acota a 60000 ms (único sitio; `GTS<id>|1662832157`).
     - **Energía perdida.** `Im034;<energía>` llega antes del `GE` (`onPlayerLoose`, `Fight.java:5172`, llamado
       antes del envío del `GE` de `:4917`; no aparece en `fight-duel.jsonl` ni en `fight-pvm.jsonl`, que no tienen

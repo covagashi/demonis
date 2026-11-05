@@ -2,8 +2,7 @@
 
 Sprint 37. Cómo llegan al navegador los 2,5 GB de `assets-out` sin descargarlos enteros y sin
 volver a bajar lo que no ha cambiado. El renderer no cambia: sigue pidiendo
-`<assetsBaseUrl><ruta>` (`/assets/maps/1.json`), igual que pide `dca://assets/<ruta>` en
-escritorio.
+`<assetsBaseUrl><ruta>` (`/assets/maps/1.json`), igual que pedía `dca://assets/<ruta>` en la versión de escritorio (retirada en el sprint 43).
 
 | Pieza | Fichero |
 |---|---|

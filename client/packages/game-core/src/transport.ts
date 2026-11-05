@@ -1,7 +1,7 @@
 /**
  * Contrato C1 (docs/CONTRACTS.md): transporte de líneas entre el cliente y Demonis, más la
  * ampliación del sprint 03 (constantes, errores de `open` y validadores). La semántica exacta
- * (reglas S1-S11) está en docs/ipc.md; las tres implementaciones (`NodeTcpTransport`,
+ * (reglas S1-S11) está en docs/bridge.md; las tres implementaciones (`NodeTcpTransport`,
  * `ReplayTransport`, `WebSocketTransport` y el puente del renderer) la respetan.
  *
  * Fichero hoja y puro (sin `node:*`, DOM ni dependencias): lo importan el renderer,
@@ -76,7 +76,7 @@ export type LinkClosedDetail = "remote" | "local" | "cancelled" | "error";
 
 /**
  * Rechazo de `Transport.open`. `message === code`: así el código sobrevive al `contextBridge`
- * de Electron, que copia los errores conservando solo `message` (docs/ipc.md, «Errores a
+ * de Electron, que copia los errores conservando solo `message` (docs/bridge.md, «Errores a
  * través del puente»).
  */
 export class TransportOpenError extends Error {

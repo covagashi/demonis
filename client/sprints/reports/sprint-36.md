@@ -5,7 +5,7 @@
 ## Qué se hizo
 
 - **T1. `WebSocketTransport`** en `packages/net-web` (`@dc/net-web`), con la semántica S1 a S12
-  de `docs/ipc.md` y 26 tests con una pasarela falsa (los de `NodeTcpTransport` adaptados, más
+  de `docs/bridge.md` y 26 tests con una pasarela falsa (los de `NodeTcpTransport` adaptados, más
   apertura con el primer mensaje, cierres 1003, 1006, 1011 y 1013, y ocho héroes). La cola
   antiflood sigue en el cliente, por destino. El enlace pasa a `open` con el primer mensaje del
   servidor (la política XML), porque la pasarela acepta el WebSocket antes de conectar con el
@@ -29,7 +29,7 @@
   y la pasarela en `connect-src`; sin `unsafe-inline` ni `unsafe-eval`.
 - **Bot:** con `DC_GATEWAY=ws://127.0.0.1:8090`, `createBotHarness` usa el `WebSocketTransport`.
 - Reglas nuevas de `dependency-cruiser` para `net-web` y `apps/web`; documentación en
-  `docs/ipc.md` («`WebSocketTransport`») y `docs/ARCHITECTURE.md`.
+  `docs/bridge.md` («`WebSocketTransport`») y `docs/ARCHITECTURE.md`.
 - **Arreglo del renderer:** `startAudio` no pasaba `assetsBaseUrl` al gestor de audio, que caía
   en su `dca://assets/audio/` por defecto. En escritorio coincidía y no se notaba; en el navegador
   los efectos de sonido no cargaban (`apps/desktop/src/renderer/audio/startAudio.ts`).

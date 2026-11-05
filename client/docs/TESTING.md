@@ -6,9 +6,13 @@ real. **Cada sprint indica qué tests concretos tiene que añadir.**
 | Nivel | Herramienta | Dónde | Qué prueba | ¿Servidor? |
 |---|---|---|---|---|
 | Unitario | Vitest | `packages/*/test` | Parsers, emisores, reducers, matemáticas (rejilla, caminos, LdV) | No |
+| Componente | Vitest + Testing Library | `packages/ui/test` | Comportamiento de los componentes React | No |
 | Golden | Vitest + `fixtures/golden/*.jsonl` | `packages/protocol/test/golden` | Parsear cada línea capturada del oráculo y volver a emitirla sin cambios | No |
 | Escenario | Vitest + `fixtures/scenarios/*.jsonl` | `packages/game-core/test/scenarios` | Reproducir una sesión grabada en el reducer y comparar el estado final con un snapshot. Los que leen un fichero real van en `*.golden.test.ts` (`pnpm test:golden`) | No |
 | Pipeline | Vitest + muestras SWF | `tools/pipeline/test` | Cobertura del censo, bounds, determinismo, diferencia con JPEXS | No (necesita los SWF de `../Demonis`) |
+| Visual | Playwright (screenshots) | `apps/web/e2e/` (`visual/`, `world-host`) y `tools/world-review` (mapas contra el Flash, `compare`) | Escenas y paneles comparados con capturas aprobadas | Sí (o modo réplica) |
+| E2E bot | Vitest + `tools/bot` | `tools/bot/e2e` | Login → personaje → mapa → mover → pelea, sin UI | **Sí** |
+| E2E app | Playwright sobre el build web en Chromium (desde el sprint 39) | `apps/web/e2e` | Flujos reales en la app | **Sí** |
 
 Los tests del pipeline que leen los SWF de `../Demonis` forman el proyecto Vitest `pipeline-rc`: van solo en `pnpm test:pipeline` y `pnpm check` los excluye (tardan más de un minuto y necesitan `../Demonis`).
 
@@ -22,14 +26,12 @@ La revisión visual de los efectos (sprint 09 T5) es `pnpm pipeline spells-revie
 
 Los tests que leen capturas reales del oráculo (`fixtures/golden/`, `fixtures/scenarios/`) van en ficheros `*.golden.test.ts` y los e2e contra Demonis en `**/e2e/**`: `pnpm check` excluye ambos; se ejecutan con `pnpm test:golden` y `pnpm test:e2e`. El test de cobertura de goldens del sprint 02 forma el proyecto `protocol-golden` y los de transporte y bot el `transport-golden`. La misma lógica se cubre con datos sintéticos en los tests normales.
 
+## Cliente web y pasarela
+
 Por la pasarela WebSocket (sprint 36): `DC_GATEWAY=ws://127.0.0.1:8090 pnpm test:e2e` (o cualquier
 `pnpm bot ...`) hace que el bot use el `WebSocketTransport` del cliente web en lugar del TCP directo.
 El cliente web se prueba con `pnpm dev:web` (o `pnpm build:web` y `vite preview` en `apps/web`, con
 `PIPPOP_GATEWAY=ws://127.0.0.1:8090`) y `?test=1`, que instala los mismos ganchos de prueba que la app.
-| Componente | Vitest + Testing Library | `packages/ui/test` | Comportamiento de los componentes React | No |
-| Visual | Playwright (screenshots) | `apps/desktop/e2e/` (`world-host`) y `tools/world-review` (mapas contra el Flash, `compare`) | Escenas y paneles comparados con capturas aprobadas | Sí (o modo réplica) |
-| E2E bot | Vitest + `tools/bot` | `tools/bot/e2e` | Login → personaje → mapa → mover → pelea, sin UI | **Sí** |
-| E2E app | Playwright sobre el build web en Chromium (desde el sprint 39; `_electron` solo en el proyecto `electron`) | `apps/desktop/e2e` | Flujos reales en la app | **Sí** |
 
 ## Servidor de pruebas
 
@@ -53,30 +55,32 @@ docker compose logs -f game   # esperar a que el game se registre en el login
 
 ## Pruebas de interfaz en el navegador (sprint 39, T5)
 
-`pnpm test:ui` (proyecto `ui` de `apps/desktop/playwright.config.ts`) ya no lanza Electron: el
-`webServer` de la configuración construye el cliente web en `apps/web/dist-test/` (sin service
-worker, `PIPPOP_SW=0`) y lo sirve con `vite preview` en `http://127.0.0.1:5176`, con los recursos de
-`assets-out/` (`PIPPOP_ASSETS_DIR`) y la pasarela del Docker de `server/` (`PIPPOP_GATEWAY`, por
-defecto `ws://127.0.0.1:8090`). `launchApp` de `apps/desktop/e2e/harness.ts` abre una pestaña de
-Chromium a 1280x800 (GPU por Vulkan; `DC_UI_GPU=software` la quita) y traduce lo que antes recibía
-Electron:
+`pnpm test:ui` (`apps/web/scripts/test-ui.mjs`, proyecto `ui` de `apps/web/playwright.config.ts`) primero
+pasa el catálogo de `@dc/ui` y después Playwright. Su `webServer` construye el cliente web en
+`apps/web/dist-test/` (sin service worker, `PIPPOP_SW=0`) y lo sirve con `vite preview` en
+`http://127.0.0.1:5176`, con los recursos de `assets-out/` (`PIPPOP_ASSETS_DIR`) y la pasarela del
+Docker de `server/` (`PIPPOP_GATEWAY`, por defecto `ws://127.0.0.1:8090`). `launchApp` de
+`apps/web/e2e/harness.ts` abre una pestaña de Chromium a 1280x800 (GPU por Vulkan; `DC_UI_GPU=software`
+la quita).
 
-| Electron | Navegador |
+Los parámetros de la URL que sustituyeron a la línea de órdenes de la app de escritorio (retirada en el
+sprint 43) son estos:
+
+| Antes (línea de órdenes, Electron) | Ahora (URL del navegador) |
 |---|---|
 | `--replay=<ruta>` | `?replaySrc=/__dc-replay/scenario.jsonl` (una ruta de Playwright sirve el fichero) |
 | `--replay-speed=<n>`, `--replay-interactive` | `?replaySpeed=<n>`, `?replayInteractive=1` |
-| `--dc-user-data=<dir>` | el `localStorage` se guarda en `<dir>/web-storage.json` al cerrar y se carga al volver a abrir |
+| `--dc-user-data=<dir>` | el `localStorage` se guarda en `<dir>/web-storage.json` al cerrar y se carga al volver a abrir (lo hace `apps/web/e2e/harness.ts`) |
 | `NODE_ENV=test`, `DC_TEST_CLOCK`, `DC_PERF=1` | `?test=1`, `?clock=`, `?perf=1` |
 | `setContentSize` de la ventana | `sizeWindow(launched, w, h)` o `page.setViewportSize` |
 
 `apps/web/src/replay.ts` lee esos parámetros, cambia `window.dc.net` por un `ReplayTransport` y
-reescribe la query como la que pondría el `main` de Electron (`rendererQuery`). Cualquier build web
-lo admite, pero solo con rutas del mismo origen.
+acepta solo rutas del mismo origen.
 
-Lo que solo existe en escritorio (transporte TCP del `main`, recursos y actualizaciones del sprint
-31, instancia única, `world-perf` con las métricas de Electron y el `smoke`) va en el proyecto
-`electron`: `pnpm --filter @dc/desktop test:ui:electron`, con `launchElectron`. Hasta que el sprint
-43 retire Electron. `perf`, `soak`, `parity-live` y `golden` siguen sobre Electron.
+Lo que solo existía en escritorio (transporte TCP del `main`, recursos y actualizaciones del sprint
+31, instancia única, `world-perf` con las métricas de Electron, el `smoke`, `pnpm perf`, `pnpm soak` y
+`parity-live`) se retiró con Electron en el sprint 43. Las medidas de rendimiento del navegador están en
+la sección siguiente.
 
 Pase por navegadores (T6): `node apps/web/scripts/browsers.mjs --target <origen>` abre el build en
 Chromium, Firefox y WebKit y comprueba login, mundo, audio, clic derecho, selección del chat,
@@ -84,23 +88,31 @@ Chromium, Firefox y WebKit y comprueba login, mundo, audio, clic derecho, selecc
 con la imagen oficial de Playwright:
 `podman run --rm --network host -v "$PWD:/w:ro" -w /w mcr.microsoft.com/playwright:v1.63.0-noble node apps/web/scripts/browsers.mjs --target http://127.0.0.1:5177`.
 
+## Rendimiento en el navegador (sprint 38, T1)
+
+`node apps/web/scripts/perf.mjs --target <origen> --quality low|medium|high [--cpu 4] [--gpu hardware|software]
+[--seconds 10] [--account dctest1] [--shots <dir>]`: fps, memoria de texturas y memoria de JS en Astrub
+(mapa 7411), en un mapa cargado y en un combate, con la CPU ralentizada. Necesita el Docker de `server/`
+y el build web servido (la cuenta debe ser MJ, porque usa `TP` y `SPAWN`). `--gpu software` deja
+SwiftShader, lo que ve un equipo sin aceleración. El banco de escritorio (`pnpm perf`, sprint 32) se
+retiró con Electron.
+
 ## Modo réplica (sin servidor)
 
-`tools/bot` y la app aceptan `--replay fixtures/scenarios/<x>.jsonl`. Reproducen los paquetes
-del servidor con sus tiempos y aceptan cualquier envío del cliente, así que sirven para los
-tests visuales en CI sin docker. Es un test de render, no de protocolo.
+`tools/bot` acepta `--replay fixtures/scenarios/<x>.jsonl`, y la app web lo acepta como
+`?replaySrc=<ruta>`. Reproducen los paquetes del servidor con sus tiempos y aceptan cualquier envío del
+cliente, así que sirven para los tests visuales en CI sin docker. Es un test de render, no de protocolo.
 
-En la app (sprint 12, T7): `pnpm dev -- --replay fixtures/scenarios/map-7411.jsonl`. `--replay` y
-`--assets <dir>` aceptan `=` o un espacio, y una ruta relativa se resuelve contra el directorio desde
-el que se lanzó la orden (`INIT_CWD`). Un escenario que llega a elegir personaje (`AS<id>`) abre esa
-sesión en el renderer y la lleva al mundo sin pantallas de login; uno de solo login no abre nada.
-`DC_PERF=1` muestra el panel de rendimiento (fps, tiempos de la escena y memoria de vídeo de la
-biblioteca de tiles). Escenarios de un mapa de `fixtures/maps/`:
+En el navegador (sprint 12, T7): `pnpm dev:web` y la URL `?replaySrc=/fixtures/scenarios/map-7411.jsonl`
+(la ruta tiene que ser del mismo origen; `vite` no sirve `fixtures/` por defecto). Un escenario que llega a elegir personaje (`AS<id>`)
+abre esa sesión en el renderer y la lleva al mundo sin pantallas de login; uno de solo login no abre nada.
+`DC_PERF=1` (o `?perf=1`) muestra el panel de rendimiento (fps, tiempos de la escena y memoria de vídeo de
+la biblioteca de tiles). Escenarios de un mapa de `fixtures/maps/`:
 `pnpm exec tsx tools/bot/scripts/make-map-scenario.ts <mapa> --bg <fondo> --gdf <celda;frame;interactivo> [--animated <n>]`.
 
-Réplica interactiva (sprint 15, T8): con `--replay-interactive` la app no abre sola la sesión del
+Réplica interactiva (sprint 15, T8): con `?replayInteractive=1` la app no abre sola la sesión del
 escenario; arranca en el login (sesión `h1`) y la réplica avanza cuando la interfaz manda lo mismo
-que se grabó (puerta del transporte, plazo de 5 s). Así `apps/desktop/e2e/visual/preGame.spec.ts`
+que se grabó (puerta del transporte, plazo de 5 s). Así `apps/web/e2e/visual/preGame.spec.ts`
 recorre login, servidores, personajes, borrado y creación con `fixtures/scenarios/ui-pregame*.jsonl`
 sin servidor. `pnpm test:ui -- <filtro>` pasa el filtro a Playwright (por ejemplo `-- sprint15`, el
 login real contra el Docker, o `-- preGame`, las capturas de las pantallas previas).
@@ -108,39 +120,6 @@ login real contra el Docker, o `-- preGame`, las capturas de las pantallas previ
 Comparación visual de los mapas con el cliente Flash (sprint 12, T8):
 `pnpm --filter @dc/world-review compare`, con las capturas de `docs/visual-capture.md` en
 `fixtures/visual/flash/maps/` y lo esperado en `fixtures/visual/known-diffs.json`.
-
-Rendimiento del mundo: `pnpm --filter @dc/desktop exec playwright test --project=ui world-perf`
-(ventana real y GPU). El criterio de fps es relativo: la escena tiene que dar al menos el 95 % de los
-fps de la app vacía en la misma ventana, porque el techo lo pone el sistema (en el PC de desarrollo,
-Chromium con ventana da unos 56 fps con una página en negro y un monitor a 74 Hz).
-
-## Capturas en vivo para la comparación con el Flash (sprint 33, T2)
-
-`pnpm --filter @dc/desktop exec electron-vite build` y después, con el Docker de `server/` arrancado:
-`xvfb-run -a pnpm --filter @dc/desktop exec playwright test --project=parity-live` (sin pantalla gráfica;
-con ella basta quitar `xvfb-run -a`). Proyecto aparte, fuera de `ui`, de unos 6 minutos: entra con
-`dctest1`/`Dcuno` (y `dctest2`/`Dcdos`, `dctest3`/`Dctres` en una segunda y una tercera ventana para grupo,
-intercambio e invitación de gremio), lleva al personaje al mapa del Flash con `TP`, abre la pantalla y guarda
-`fixtures/visual/parity/live/<id>.png` a 1280x800. No compara con ninguna captura: `DC_PARITY_ONLY=hud,chat`
-limita las pantallas. Al terminar comprueba con la foto de `snapshotWorld` que el mundo no cambió (salvo
-`lastConnection` del gremio, que conectar siempre actualiza) y deja a `Dcuno` en su mapa y celda.
-
-## Rendimiento y resistencia (sprint 32, T6)
-
-- `pnpm perf [-- --compare] [-- --update-baseline] [-- --only <filtro>] [-- --no-build]`: banco de
-  `apps/desktop/e2e/perf/` a 1920x1080 (proyecto `perf` de Playwright). Escenarios de réplica
-  `fixtures/scenarios/perf-map-busy.jsonl`, `perf-fight-16.jsonl` y `perf-map-20.jsonl` (los genera
-  `pnpm exec tsx tools/bot/scripts/make-perf-scenarios.ts`), arranque en frío, cambio de mapa y
-  `perf-heroes-8` (la app con las 8 cuentas contra Demonis local, no es una réplica). Presupuestos en
-  `apps/desktop/e2e/perf/budgets.ts`; línea base y firmas en `docs/parity/perf-baseline.json`;
-  tabla y datos de la máquina en `docs/parity/performance.md`. En Linux sin `DISPLAY` usa
-  `xvfb-run -a -s "-screen 0 1920x1080x24"`. Con la máquina ocupada las medidas se ensucian:
-  `performance.md` anota la carga (`uptime`) de la medida de referencia.
-- `pnpm soak -- --heroes 8 --minutes 30`: resistencia de la app con 8 cuentas contra Demonis local
-  (`apps/desktop/e2e/perf/soak.long.ts`, proyecto `soak`; el CLI es `tools/bot/scripts/soak.ts`). Las
-  exclusiones de `unknown` salen de `docs/parity/exclusions.json` (entradas `in`) y de `tools/bot/e2e/soak-excluded.json` (`[{prefix, reason}]`). Deja el
-  mundo como estaba (`resetCharacter` por cuenta y `restoreWorld`). Resumen en
-  `apps/desktop/.perf-out/soak/summary.json`.
 
 ## Reglas para los tests
 
