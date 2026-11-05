@@ -196,6 +196,8 @@ IDENTIFIED BY '...'` (y `'root'@'%'`, `'demonis'@'%'`), y actualiza `MARIADB_ROO
 
 ## 5. Túnel de Cloudflare
 
+> Deuda técnica del sprint 43 (5-nov-2026): sin probar hasta tener la VPS.
+
 Cloudflare tiene que ser el DNS de `pippop.shop` (cambia los servidores de nombres en el registrador
 y espera a que el panel diga «Activo»).
 

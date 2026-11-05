@@ -74,6 +74,14 @@ Pippop publicado en una web, con el exe retirado del repositorio.
     cortafuegos; el panel se usa por túnel SSH. Guía en `../../server/docs/vps.md` (túnel de
     Cloudflare, cortafuegos, SSH con clave, actualizaciones automáticas).
 
+## Deuda técnica
+
+- **Túnel de Cloudflare** (decisión del usuario, 5-nov-2026): queda como deuda para cuando exista
+  la VPS. Falta crear el túnel `cloudflared`, apuntar `pippop.shop` a él, arrancar Caddy con
+  `PIPPOP_DOMAIN=http://:8081` y comprobar de punta a punta que la pasarela recibe la IP real
+  (`CF-Connecting-IP`) y que la IP de la VPS no se ve. Pasos en `../../server/docs/vps.md`, §5. No
+  bloquea el cierre del resto del sprint.
+
 ## Comprobaciones
 
 - `pnpm check`, `pnpm test:ui` y `./gradlew build detekt` en verde.
