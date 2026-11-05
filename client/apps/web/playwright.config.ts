@@ -23,6 +23,10 @@ export default defineConfig({
     timeout: 180_000,
     env: {
       PIPPOP_SW: "0",
+      // Sprint 43: versión y registro deterministas (las capturas no cambian con cada commit).
+      PIPPOP_COMMIT: "",
+      PIPPOP_BUILD_ID: "ui-test",
+      PIPPOP_REGISTER: "/register",
       PIPPOP_GATEWAY: process.env.PIPPOP_GATEWAY ?? "ws://127.0.0.1:8090",
       PIPPOP_ASSETS_DIR:
         process.env.PIPPOP_ASSETS_DIR ?? resolve(clientRoot, "assets-out"),

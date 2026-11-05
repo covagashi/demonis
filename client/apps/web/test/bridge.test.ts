@@ -246,6 +246,27 @@ describe("csp", () => {
     );
     expect(csp).toContain("img-src 'self' data: https://cdn.pippop.shop");
   });
+
+  it("Turnstile (sprint 43) abre script, marco y conexión solo de Cloudflare, y solo con clave", () => {
+    const cf = "https://challenges.cloudflare.com";
+    const csp = webCsp({
+      gateway: "",
+      assetsBaseUrl: "/assets/",
+      dev: false,
+      turnstile: true,
+    });
+    expect(csp).toContain(`script-src 'self' ${cf}`);
+    expect(csp).toContain(`connect-src 'self' data: ${cf}`);
+    expect(csp).toContain(`frame-src ${cf}`);
+    expect(csp).not.toContain("unsafe");
+    const without = webCsp({
+      gateway: "",
+      assetsBaseUrl: "/assets/",
+      dev: false,
+    });
+    expect(without).not.toContain("cloudflare");
+    expect(without).not.toContain("frame-src");
+  });
 });
 
 describe("dev assets server", () => {

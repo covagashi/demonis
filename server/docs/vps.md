@@ -365,7 +365,7 @@ cd ~/pippop/server/tools/backup
 ```bash
 ss -ltnp                                         # nada de Pippop en 0.0.0.0 salvo Caddy (si lo elegiste)
 curl -sI https://pippop.shop/ | head -3          # 200 por Cloudflare
-curl -s -X POST https://pippop.shop/register -d '{}'   # {"ok":false,"error":"invalid_account"}
+curl -s -X POST https://pippop.shop/register -d '{}'   # {"ok":false,"error":"server"} (400: cuerpo sin cuenta)
 nmap -Pn -p 22,80,443,1135,3307,15555 IP_DE_LA_VPS     # desde fuera: solo 22 abierto
 ```
 
@@ -374,8 +374,41 @@ account='...'` pasa de la contraseña a `$2a$`), y la sexta contraseña mala seg
 se rechaza sin mirar la base (`pippop_logins_total{result="throttled"}` en las métricas del login).
 Un jugador bloqueado por error espera 15 minutos o se reinicia el login; el bloqueo vive en memoria.
 
+## 11. Despliegue de la web
+
+Desde un equipo de desarrollo (no desde la VPS), `client/scripts/deploy-web.mjs` construye la web, publica
+los assets, los sube con `rsync` sobre SSH y recarga Caddy. Es Node y no bash porque el resto de
+herramientas del cliente lo son y reutiliza `pnpm build:web` y `pnpm pipeline web-publish`; necesita
+`rsync` y `ssh` en ese equipo (en Windows, desde WSL).
+
+```bash
+cd client
+export PIPPOP_DEPLOY_HOST=pippop@IP_DE_LA_VPS
+export PIPPOP_KOFI_URL=https://ko-fi.com/covaga/shop          # botón «Apoyar» de la pantalla de servidores
+export PIPPOP_TURNSTILE_SITEKEY=0x...                          # clave pública de Turnstile (sección 6)
+node scripts/deploy-web.mjs --dry-run                          # enseña lo que haría, sin construir ni subir
+node scripts/deploy-web.mjs                                    # el despliegue de verdad
+```
+
+Las carpetas de destino son las que monta el compose: `PIPPOP_DEPLOY_WEB_DIR` (por defecto
+`/home/pippop/web`, el `PIPPOP_WEB_DIR` del `.env`) y `PIPPOP_DEPLOY_ASSETS_DIR` (`/home/pippop/assets`, el
+`PIPPOP_ASSETS_DIR`); `PIPPOP_DEPLOY_SERVER_DIR` es la carpeta `server/` de la VPS donde se recarga Caddy
+(`/home/pippop/pippop/server`) y `PIPPOP_DEPLOY_SSH` la orden de SSH (`ssh -p 2222 -i ~/.ssh/pippop`).
+`PIPPOP_DEPLOY_HOST=local:` despliega en carpetas locales sin SSH ni recarga, para probar el script.
+Opciones: `--skip-build`, `--skip-publish` (no repite `web-publish`), `--skip-assets`, `--skip-web` y
+`--prune` (borra de la web los `app/*.js` que ya no existen; los assets viejos se conservan siempre, porque
+una pestaña abierta puede seguir usando el índice anterior).
+
+Orden de subida: objetos por hash y árbol de rutas de los assets, después `_index.json`; después `app/`,
+las páginas legales y `sw.js`, luego `index.html` y, el último, `version.json`. El cliente consulta
+`version.json` al arrancar, cada 10 minutos y al volver la pestaña a primer plano; solo cuando cambia
+enseña «Hay una versión nueva de Pippop» con el botón «Recargar», es decir, cuando ya está todo lo demás.
+Una pestaña abierta nunca se recarga sola. `/privacidad/` y `/donaciones/` son páginas estáticas de `dist/`
+que Caddy sirve con el `file_server` de siempre (`/privacidad` redirige a `/privacidad/`).
+
 ## Qué falta por probar con la VPS real
 
+- `deploy-web.mjs` contra la VPS real (`rsync` y `ssh` solo se probaron con `local:` y `--dry-run`).
 - `cloudflared`, el nombre público del túnel y los ajustes de SSL/TLS de Cloudflare.
 - Turnstile con una clave real (en las pruebas, el verificador se probó contra un `siteverify`
   simulado y con la validación de campos).

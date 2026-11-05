@@ -32,6 +32,12 @@ export interface WebBridgeOptions {
   /** Página de Ko-fi (sprint 42); vacía o ausente, el renderer no enseña «Apoyar» en servidores. */
   kofiUrl?: string;
   version: string;
+  /** Commit corto del build (sprint 43, T1). */
+  build?: string;
+  /** Aviso de versión nueva (sprint 43, T1). */
+  updates?: DcBridge["updates"];
+  /** Registro de cuentas (sprint 43, T2). */
+  register?: DcBridge["register"];
   storage: StorageLike;
   doc: WindowHost;
   focusTarget: Pick<WindowHost, "addEventListener">;
@@ -55,6 +61,9 @@ export function createWebBridge(opts: WebBridgeOptions): DcBridge {
   const routes = createGatewayRoutes({ base: opts.gateway });
   return {
     version: opts.version,
+    ...(opts.build === undefined || opts.build === ""
+      ? {}
+      : { build: opts.build }),
     net: createWebSocketTransport({
       resolveUrl: routes.resolve,
       clock: opts.clock,
@@ -76,6 +85,8 @@ export function createWebBridge(opts: WebBridgeOptions): DcBridge {
     ...(opts.kofiUrl === undefined || opts.kofiUrl === ""
       ? {}
       : { kofiUrl: opts.kofiUrl }),
+    ...(opts.updates === undefined ? {} : { updates: opts.updates }),
+    ...(opts.register === undefined ? {} : { register: opts.register }),
     ...(opts.telemetry === undefined ? {} : { telemetry: opts.telemetry }),
   };
 }

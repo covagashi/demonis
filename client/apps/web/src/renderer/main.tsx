@@ -93,6 +93,7 @@ import { attachContextMenuGuard, hasOpenGame } from "./shell/browserGuards";
 import type { ShellServices } from "./shell/ShellContext";
 import { createShellServices } from "./shell/services";
 import { bootSettings, useSettingsRuntime } from "./shell/settingsRuntime";
+import { UpdateNotice } from "./shell/UpdateNotice";
 import { createGameWatch } from "./telemetry/gameWatch";
 import { ActiveWorld } from "./world/ActiveWorld";
 import { PerfBadge } from "./world/PerfBadge";
@@ -230,6 +231,8 @@ async function start(): Promise<void> {
     assetsBaseUrl,
     store: window.dc?.store,
     kofiUrl: window.dc?.kofiUrl,
+    build: window.dc?.build,
+    register: window.dc?.register,
   });
 
   // Audio real (sprint 30, T6a): ajustes del almacén, sesiones, Héroes y el mundo activo.
@@ -341,6 +344,7 @@ async function start(): Promise<void> {
       notices={
         <>
           <DonationNotice />
+          <UpdateNotice updates={window.dc?.updates} />
         </>
       }
     />

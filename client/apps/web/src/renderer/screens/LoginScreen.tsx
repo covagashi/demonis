@@ -23,6 +23,8 @@ import { LoginCarousel } from "./LoginCarousel";
 import styles from "./LoginScreen.module.css";
 import { PreGameFrame } from "./PreGameFrame";
 import shared from "./preGame.module.css";
+import { RegisterForm } from "./RegisterForm";
+import { DONATIONS_PATH, PRIVACY_PATH } from "./register";
 
 // Cuenta: `[a-zA-Z0-9_@.-]`, de 3 a 40 (P §2.1, PacketHandler.java:50-63). Contraseña de 3 a 32:
 // el cifrado `#1` indexa la clave `HC` de 32 (P §2.2), así que el campo no deja escribir más.
@@ -78,7 +80,11 @@ export function LoginScreen(): ReactElement {
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
   const [dismissed, setDismissed] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ title: string; text: string } | null>(
+    null,
+  );
+  // Sprint 43, T2: el formulario de registro sustituye a la tarjeta de conexión.
+  const [registering, setRegistering] = useState(false);
   const [queueMax, setQueueMax] = useState(0);
   const passwordRef = useRef<HTMLInputElement>(null);
   const accountRef = useRef<HTMLInputElement>(null);
@@ -117,7 +123,7 @@ export function LoginScreen(): ReactElement {
 
   useEffect(() => {
     if (notice === null) return;
-    const timer = setTimeout(() => setNotice(null), 2600);
+    const timer = setTimeout(() => setNotice(null), 5000);
     return () => clearTimeout(timer);
   }, [notice]);
 
@@ -147,7 +153,12 @@ export function LoginScreen(): ReactElement {
 
   const openWeb = (url: string | null, label: string): void => {
     if (url !== null) services.openExternal(url);
-    else setNotice(label);
+    else setNotice({ title: label, text: t("login.webUnavailable") });
+  };
+
+  const openRegister = (): void => {
+    if (services.register !== null) setRegistering(true);
+    else openWeb(services.web.register, t("login.createAccount"));
   };
 
   let band: string | null = null;
@@ -158,14 +169,45 @@ export function LoginScreen(): ReactElement {
   const down = shownView === "down";
 
   return (
-    <PreGameFrame title={t("login.title")} state={shownView}>
+    <PreGameFrame
+      title={t("login.title")}
+      state={registering ? "register" : shownView}
+      footer={
+        <>
+          <a href={PRIVACY_PATH} target="_blank" rel="noopener">
+            {t("login.legal.privacy")}
+          </a>
+          <a href={DONATIONS_PATH} target="_blank" rel="noopener">
+            {t("login.legal.donations")}
+          </a>
+        </>
+      }
+    >
       <LoginCarousel slides={services.assets.loginSlides} />
       <section className={styles.side} aria-label={t("login.card")}>
-        <div className={styles.logo}>
-          <b>{t("login.brand")}</b>
-          <span>{t("login.subtitle")}</span>
-        </div>
-        {view === "queue" ? (
+        {!registering && (
+          <div className={styles.logo}>
+            <b>{t("login.brand")}</b>
+            <span>{t("login.subtitle")}</span>
+          </div>
+        )}
+        {registering && services.register !== null ? (
+          <RegisterForm
+            config={services.register}
+            onCancel={() => setRegistering(false)}
+            onDone={(created) => {
+              setRegistering(false);
+              setAccount(created);
+              setPassword("");
+              setNotice({
+                title: t("register.done.title"),
+                text: t("register.done.text"),
+              });
+              // Con la cuenta escrita, el foco va a la contraseña.
+              setTimeout(() => passwordRef.current?.focus(), 0);
+            }}
+          />
+        ) : view === "queue" ? (
           <div className={`${shared.card} ${styles.form}`}>
             <h2 className={shared.cardTitle}>{t("login.queue.title")}</h2>
             <div className={styles.queue}>
@@ -245,22 +287,19 @@ export function LoginScreen(): ReactElement {
             </div>
           </form>
         )}
-        <div className={styles.links}>
-          <button
-            type="button"
-            onClick={() =>
-              openWeb(services.web.register, t("login.createAccount"))
-            }
-          >
-            {t("login.createAccount")}
-          </button>
-          <button
-            type="button"
-            onClick={() => openWeb(services.web.recover, t("login.forgot"))}
-          >
-            {t("login.forgot")}
-          </button>
-        </div>
+        {!registering && (
+          <div className={styles.links}>
+            <button type="button" onClick={openRegister}>
+              {t("login.createAccount")}
+            </button>
+            <button
+              type="button"
+              onClick={() => openWeb(services.web.recover, t("login.forgot"))}
+            >
+              {t("login.forgot")}
+            </button>
+          </div>
+        )}
         <div
           className={styles.status}
           data-down={down || undefined}
@@ -275,8 +314,8 @@ export function LoginScreen(): ReactElement {
       </section>
       {notice !== null && (
         <div className={shared.toast} role="status">
-          <b>{notice}</b>
-          <span>{t("login.webUnavailable")}</span>
+          <b>{notice.title}</b>
+          <span>{notice.text}</span>
         </div>
       )}
     </PreGameFrame>

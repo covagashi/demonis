@@ -24,6 +24,9 @@ describe("contrato del puente (C2)", () => {
       | "assetsBaseUrl"
       | "telemetry"
       | "kofiUrl"
+      | "build"
+      | "updates"
+      | "register"
     >();
   });
 

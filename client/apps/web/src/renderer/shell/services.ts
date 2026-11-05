@@ -7,6 +7,7 @@ import { createSpriteLibrary, type SpriteLibrary } from "@dc/assets-runtime";
 import { createActorLang, type LangData, modernClassById } from "@dc/game-core";
 import { mountActorPreview } from "@dc/world";
 
+import type { RegisterApi } from "../../contract/api";
 import type { ServerOverride } from "../screens/servers";
 import type { ShellServices } from "./ShellContext";
 import {
@@ -45,12 +46,19 @@ export function createShellServices(opts: {
   store: SettingsStore | undefined;
   /** `window.dc.kofiUrl` (sprint 42); vacía o ausente, sin botón «Apoyar» en servidores. */
   kofiUrl?: string | undefined;
+  /** `window.dc.build` (sprint 43, T1): commit corto, se enseña junto a la versión. */
+  build?: string | undefined;
+  /** `window.dc.register` (sprint 43, T2). */
+  register?: RegisterApi | undefined;
 }): ShellServices {
   const { assetsBaseUrl, store } = opts;
   // Una biblioteca de sprites para todas las vistas previas de la ventana (sprint 13: una por ventana).
   let sprites: SpriteLibrary | null = null;
   return {
-    version: opts.version,
+    version:
+      opts.build === undefined || opts.build === ""
+        ? opts.version
+        : `${opts.version} (${opts.build})`,
     lang: opts.lang,
     actorLang: createActorLang(opts.lang),
     mountPreview: (parent, look, dir) => {
@@ -80,6 +88,7 @@ export function createShellServices(opts: {
       recover: null,
       support: webUrl(opts.kofiUrl),
     },
+    register: opts.register ?? null,
     loadLoginSettings: () => loadLoginSettings(store),
     saveLoginSettings: (settings) => {
       void saveLoginSettings(store, settings);

@@ -40,8 +40,27 @@ export interface TelemetryApi {
   setContext(ctx: TelemetryContext): void;
 }
 
+/** Sprint 43, T1: aviso de versión nueva (`../updates.ts`). */
+export interface UpdatesApi {
+  /** `true` cuando el servidor sirve un build distinto del cargado. */
+  available(): boolean;
+  /** Avisa de los cambios de `available()`; devuelve la función que deja de avisar. */
+  subscribe(listener: (available: boolean) => void): () => void;
+  /** Recarga la página para usar el build nuevo. */
+  reload(): void;
+}
+
+/** Sprint 43, T2: dónde está el registro de cuentas (`POST /register` del login). */
+export interface RegisterApi {
+  url: string;
+  /** Clave pública de Cloudflare Turnstile; sin ella el formulario no pide captcha. */
+  turnstileSiteKey?: string;
+}
+
 export interface DcBridge {
   version: string;
+  /** Sprint 43, T1: commit corto del build, si se conocía al construir. */
+  build?: string;
   net: Transport; // la mitad renderer de C1
   store: {
     // localStorage; solo claves de la lista blanca
@@ -70,6 +89,10 @@ export interface DcBridge {
    * pantalla de servidores. Sin ella, el botón no sale.
    */
   kofiUrl?: string;
+  /** Sprint 43, T1: aviso de versión nueva; ausente en `dev:web` y en dobles de test. */
+  updates?: UpdatesApi;
+  /** Sprint 43, T2: registro de cuentas; sin él, «Crear cuenta» avisa de que no está disponible. */
+  register?: RegisterApi;
   /**
    * Sprint 41: informes de errores y problemas de juego a la pasarela (`POST /report`,
    * `../../../docs/telemetria.md`). Sin él, el renderer no informa de nada.
