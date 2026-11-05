@@ -4,6 +4,7 @@ import common.SocketManager
 import database.Database
 import game.world.World
 import java.util.*
+import kernel.Config
 import kernel.Constant
 import org.slf4j.LoggerFactory
 
@@ -36,7 +37,8 @@ fun Player.modifAlignement(i: Int) {
 fun Player.toggleWings(c: Char) {
     if (_align.toInt() == Constant.ALIGNEMENT_NEUTRE)
         return
-    val hloose = _honor * 5 / 100
+    // Sprint 40: sin agresiones bajar las alas no cuesta honor y el rango queda congelado.
+    val hloose = feature.aggression.Aggression.wingsHonorLoss(Config.INSTANCE.PLAYER_AGGRESSION_ENABLED, _honor)
     when (c) {
         '*' -> {
             SocketManager.GAME_SEND_GIP_PACKET(this, hloose)

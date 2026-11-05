@@ -1,6 +1,6 @@
 # Sprint 40: sin agresiones
 
-**Estado:** PENDIENTE. Fase W6 de `../../docs/hoja-de-ruta.md`. **Depende de:** nada.
+**Estado:** HECHO (5-nov-2026, informe en `reports/sprint-40.md`). Fase W6 de `../../docs/hoja-de-ruta.md`. **Depende de:** nada.
 **Ejecutor:** SONNET; OPUS revisa los efectos sobre alineamientos y honor.
 
 ## Objetivo
@@ -33,7 +33,15 @@ fantasma del sprint 44).
 
 ## Preguntas para el usuario al empezar
 
-1. Ataques a prismas y percepteurs: se mantienen o se quitan también.
+1. Ataques a prismas y percepteurs: se mantienen o se quitan también. **Firmada (5-nov-2026):
+   se mantienen.**
+
+## Preguntas abiertas
+
+| # | Pregunta | Decisión |
+|---|---|---|
+| 1 | (T4) ¿Qué mueve el honor y el rango de las alas sin agresiones? | Solo la agresión movía el honor de un jugador; bajar las alas deja de costar el 5 %. Se queda la pérdida de 500 al abandonar o morir en una conquista. Provisional del orquestador |
+| 2 | (T3) ¿Qué quita el cliente? | Nada visible: nunca tuvo la acción de agredir; un test lo fija |
 
 ## Comprobaciones
 

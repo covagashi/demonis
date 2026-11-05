@@ -1070,12 +1070,9 @@ class Monster {
 	        }
 
 	    fun getAggroDistance(): Int {
-	            if (!Config.INSTANCE.MONSTER_AGGRESSION_ENABLED) {
-	                return 0
-	            }
-
 	            // La base de dadas queda la fuente de vérité : una distancia nula désactive el agresión para este grupo.
-	            return this.aggroDistance
+	            // Sprint 40: con `options.monsterAggro` apagada ningún grupo ataca solo.
+	            return feature.aggression.Aggression.aggroDistance(Config.INSTANCE.MONSTER_AGGRESSION_ENABLED, this.aggroDistance)
 	        }
 
 	    fun isFix(): Boolean {

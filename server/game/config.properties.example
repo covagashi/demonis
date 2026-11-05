@@ -126,7 +126,9 @@ dualclass.enabled=true
 dualclass.forbiddenPairs=
 stars.persistence.enabled=true
 stars.persistence.saveMinutes=5
-monster.aggression.enabled = true
+# Sprint 40: sin agresiones. Grupos que atacan por distancia y agresión entre jugadores.
+options.monsterAggro=false
+options.playerAggression=false
 hdv.auto.jetRandomWeight=70
 hdv.auto.jetPerfectWeight=25
 hdv.auto.jetOverWeight=5

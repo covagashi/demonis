@@ -819,6 +819,11 @@ class GamePackets(private val client: GameClient) {
                 SocketManager.GAME_SEND_EXCHANGE_REQUEST_ERROR(player.getGameClient(), 'S')
                 return
             }
+            // Sprint 40: el PvP queda en el Kolizeum; prismas (`gamePrism`) y percepteurs (`gameCollector`) no pasan por aquí.
+            if (!Config.INSTANCE.PLAYER_AGGRESSION_ENABLED) {
+                player.sendMessage(feature.aggression.Aggression.REFUSED_MESSAGE)
+                return
+            }
             if (player.getCurMap().mapNoAgression()) {
                 player.sendMessage("No puedes agredir en este mapa.")
                 return

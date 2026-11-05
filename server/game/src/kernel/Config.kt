@@ -46,7 +46,10 @@ class Config private constructor() {
     /** Cuentas conectadas a la vez en el game desde una misma IP (Pippop, 4-nov-2026); 0 = sin límite. */
     var MAX_ACCOUNTS_PER_IP: Int = 0
 
+    /** Sprint 40: los grupos lanzan combate por distancia (`options.monsterAggro`, apagada). */
     var MONSTER_AGGRESSION_ENABLED: Boolean = false
+    /** Sprint 40: agresión entre jugadores en el mapa (`options.playerAggression`, apagada). */
+    var PLAYER_AGGRESSION_ENABLED: Boolean = false
 
     var WORLD_BOTS_ENABLED: Boolean = false
     var WORLD_BOTS_MAX_GLOBAL: Int = 0
@@ -176,7 +179,8 @@ class Config private constructor() {
         this.AUTOPILOT_MAX_MAPS = intOrDefault("autopilot.maxMaps", 250)
         this.MAX_ACCOUNTS_PER_IP = intOrDefault("options.maxAccountsPerIp", 3)
 
-        this.MONSTER_AGGRESSION_ENABLED = boolOrDefault("monster.aggression.enabled", true)
+        this.MONSTER_AGGRESSION_ENABLED = boolOrDefault("options.monsterAggro", feature.aggression.Aggression.DEFAULT_MONSTER_AGGRO)
+        this.PLAYER_AGGRESSION_ENABLED = boolOrDefault("options.playerAggression", feature.aggression.Aggression.DEFAULT_PLAYER_AGGRESSION)
 
         this.WORLD_BOTS_ENABLED = boolOrDefault("bots.world.enabled", true)
         this.WORLD_BOTS_MAX_GLOBAL = intOrDefault("bots.world.maxGlobal", 20)

@@ -84,6 +84,12 @@ Multicuenta: el game admite como mucho 3 cuentas conectadas a la vez por IP real
 Héroes (`options.maxAccountsPerIp` en `game/config.properties`, 0 sin límite; las IP de loopback no
 cuentan). La cuarta recibe `ATEi` al presentar el ticket.
 
+Sin agresiones (sprint 40): los grupos de monstruos no lanzan combate por distancia
+(`options.monsterAggro`) y el game rechaza `GA906` con un mensaje `cs` («Las agresiones entre
+jugadores están desactivadas. El PvP se juega en el Kolizeum.», `options.playerAggression`). Las dos
+vienen apagadas; prismas y percepteurs se siguen atacando. Con la agresión entre jugadores apagada,
+bajar las alas no cuesta honor. Sustituye a la antigua `monster.aggression.enabled`.
+
 ## Sin Docker
 
 ```bash

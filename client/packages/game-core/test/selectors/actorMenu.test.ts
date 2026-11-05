@@ -61,6 +61,20 @@ describe("buildActorMenu", () => {
     expect(sheet?.intent).toBeUndefined();
   });
 
+  it("sprint 40: no player entry or intent aggresses", () => {
+    // Pippop sin agresiones (`docs/decisions.md`, sprint 40): el PvP queda en el Kolizeum.
+    for (const inFight of [false, true]) {
+      const menu = buildActorMenu(actorOf(player({ id: 5 })), ctx({ inFight }));
+      for (const item of menu) {
+        expect(item.id).not.toMatch(/aggress|attack/i);
+        expect(item.intent?.type ?? "").not.toMatch(/aggress|attackPlayer/i);
+      }
+    }
+    expect([...AVAILABLE_INTENTS].filter((i) => /aggress/i.test(i))).toEqual(
+      [],
+    );
+  });
+
   it("ActorMenu: challenge enabled", () => {
     const menu = buildActorMenu(actorOf(player({ id: 5 })), ctx());
     const challenge = menu.find((m) => m.id === "challenge");
