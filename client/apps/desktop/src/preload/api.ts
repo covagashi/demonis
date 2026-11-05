@@ -20,6 +20,35 @@ import type {
 } from "../shared/ipc";
 
 // C2, texto literal
+/** Un problema visto por el cliente; `kind` es `familia.problema` (`js.error`, `job.craftNoAnswer`). */
+export interface TelemetryEvent {
+  kind: string;
+  level?: "error" | "warn" | "info";
+  msg?: string;
+  stack?: string;
+  /** Detalle propio del tipo de evento (pequeño y sin texto libre de jugadores). */
+  data?: Readonly<Record<string, unknown>>;
+}
+
+/** Contexto que acompaña a cada informe: lo que el renderer sabe de la partida en ese momento. */
+export interface TelemetryContext {
+  account?: string | null;
+  player?: string | null;
+  hero?: string | null;
+  phase?: string | null;
+  map?: number | null;
+  cell?: number | null;
+  fight?: boolean | null;
+  renderer?: string | null;
+}
+
+export interface TelemetryApi {
+  report(event: TelemetryEvent): void;
+  /** Rastro de lo último que pasó (intenciones, pantallas, paquetes); va en los informes siguientes. */
+  breadcrumb(text: string): void;
+  setContext(ctx: TelemetryContext): void;
+}
+
 export interface DcBridge {
   version: string;
   net: Transport; // la mitad renderer de C1
@@ -46,6 +75,11 @@ export interface DcBridge {
     guardLeave?(isPlaying: () => boolean): void;
   };
   assetsBaseUrl: string; // "dca://assets/"
+  /**
+   * Sprint 41 (solo navegador): informes de errores y problemas de juego a la pasarela
+   * (`POST /report`, `../../docs/telemetria.md`). Electron no lo define.
+   */
+  telemetry?: TelemetryApi;
   /** Ampliación del sprint 31: descarga diferencial de assets (docs/ipc.md, «`assets`»). */
   assets?: {
     status(): Promise<AssetStatus>;

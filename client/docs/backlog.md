@@ -728,3 +728,11 @@ Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son de
   `docs/qa-release.md`.
 - **Atajos de Héroes contra los del navegador.** `cleanControls` no rechaza `Alt+F4`; los de
   fábrica no chocan.
+
+## Sprint 41
+
+- **E2E del sprint 24 en el zaapi:** el servidor contesta al `GA500279;157` del mapa 4179 con
+  `Wc4179|;20|` (lista de zaapis vacía) y el test espera el destino 4216. El paso de oficios del mismo
+  e2e no llega a correr; la fabricación sí la cubre `sprint41-telemetry.e2e.ts`.
+- **Propuestas de telemetría que cambian el juego** (para el usuario): comando `/bug <texto>` que
+  manda un informe con las últimas acciones, y aviso de rendimiento por mapa con fps bajas.

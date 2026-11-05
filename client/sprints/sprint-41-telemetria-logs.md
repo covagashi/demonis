@@ -1,6 +1,6 @@
 # Sprint 41: telemetría y logs
 
-**Estado:** PENDIENTE. Fase W7. **Depende de:** sprint 35 (la pasarela recibe los informes del
+**Estado:** HECHO (5-nov-2026, informe en `reports/sprint-41.md`). Fase W7. **Depende de:** sprint 35 (la pasarela recibe los informes del
 cliente).
 **Ejecutor:** SONNET; OPUS para el esquema de eventos y la privacidad.
 

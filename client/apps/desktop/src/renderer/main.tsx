@@ -8,6 +8,7 @@ import {
   createSession,
   type LangData,
   type Session,
+  systemClock,
 } from "@dc/game-core";
 import { getSettings, useSetting } from "@dc/ui";
 import {
@@ -98,6 +99,7 @@ import { attachContextMenuGuard, hasOpenGame } from "./shell/browserGuards";
 import type { ShellServices } from "./shell/ShellContext";
 import { createShellServices } from "./shell/services";
 import { bootSettings, useSettingsRuntime } from "./shell/settingsRuntime";
+import { createGameWatch } from "./telemetry/gameWatch";
 import { ActiveWorld } from "./world/ActiveWorld";
 import { PerfBadge } from "./world/PerfBadge";
 
@@ -170,10 +172,26 @@ async function start(): Promise<void> {
     protocolStats === null
       ? counting.transport
       : protocolStats.tap(counting.transport);
-  const observed = (id: string): Pick<CreateSessionOptions, "observePacket"> =>
-    protocolStats === null
-      ? {}
-      : { observePacket: protocolStats.observePacket(id) };
+  // Telemetría de la partida (sprint 41): solo con `window.dc.telemetry` (el navegador).
+  const telemetry = window.dc?.telemetry;
+  const gameWatch =
+    telemetry === undefined ? null : createGameWatch(telemetry, systemClock);
+  const observed = (
+    id: string,
+  ): Pick<CreateSessionOptions, "observePacket"> => {
+    const observers = [
+      protocolStats?.observePacket(id),
+      gameWatch?.observePacket(id),
+    ].filter((o) => o !== undefined);
+    if (observers.length === 0) return {};
+    return {
+      observePacket: (packet, line) => {
+        for (const o of observers) o(packet, line);
+      },
+    };
+  };
+  const watched = (session: Session): Session =>
+    gameWatch === null ? session : gameWatch.watch(session);
 
   // Sprint 38 (T4): los temporizadores de las sesiones van en un worker, para que una pestaña o
   // una ventana en segundo plano no retrase los `GKK` ni los reintentos.
@@ -185,13 +203,15 @@ async function start(): Promise<void> {
   const replaySession = bootReplaySession(boot, transport, lang);
   registry.add(
     replaySession ??
-      createSession({
-        id: "h1",
-        transport,
-        lang,
-        clock: timers,
-        ...observed("h1"),
-      }),
+      watched(
+        createSession({
+          id: "h1",
+          transport,
+          lang,
+          clock: timers,
+          ...observed("h1"),
+        }),
+      ),
   );
 
   // Serie de forjamagia (sprint 26): un conductor por sesión, con el reloj de la sesión.
@@ -205,13 +225,15 @@ async function start(): Promise<void> {
       ? createHeroesController({
           registry,
           createSession: (id) =>
-            createSession({
-              id,
-              transport,
-              lang: langSwitcher.current(),
-              clock: timers,
-              ...observed(id),
-            }),
+            watched(
+              createSession({
+                id,
+                transport,
+                lang: langSwitcher.current(),
+                clock: timers,
+                ...observed(id),
+              }),
+            ),
           secrets: heroSecrets.source,
           clock: timers,
           language: () => getSettings().general.language,
@@ -397,7 +419,31 @@ async function start(): Promise<void> {
     );
     return buildApp(current, services);
   }
-  createRoot(root).render(
+  // Sprint 41: los errores de React (con su pila de componentes) también se informan.
+  const renderError =
+    (kind: string) =>
+    (error: unknown, info: { componentStack?: string | undefined }): void => {
+      if (kind !== "caught") console.error(error);
+      telemetry?.report({
+        kind: "ui.renderError",
+        msg:
+          error instanceof Error
+            ? `${error.name}: ${error.message}`
+            : String(error),
+        ...(error instanceof Error && error.stack !== undefined
+          ? { stack: error.stack }
+          : {}),
+        data: {
+          react: kind,
+          componentStack: info.componentStack?.slice(0, 1500),
+        },
+      });
+    };
+  createRoot(root, {
+    onUncaughtError: renderError("uncaught"),
+    onCaughtError: renderError("caught"),
+    onRecoverableError: renderError("recoverable"),
+  }).render(
     <StrictMode>
       <Root />
     </StrictMode>,

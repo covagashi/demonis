@@ -20,6 +20,9 @@ export function webCsp(opts: {
 }): string {
   const assets = originOf(opts.assetsBaseUrl);
   const gateway = opts.gateway === "" ? null : originOf(opts.gateway);
+  // Sprint 41: los informes van por HTTP al mismo host que la pasarela (`POST /report`).
+  const reports =
+    gateway === null ? null : gateway.replace(/^ws(s?):/, "http$1:");
   const join = (...parts: Array<string | null>): string =>
     parts.filter((p): p is string => p !== null).join(" ");
   const directives = opts.dev
@@ -30,7 +33,7 @@ export function webCsp(opts: {
         "style-src 'self' 'unsafe-inline'",
         "worker-src 'self' blob:",
         `media-src ${join("'self'", assets)}`,
-        `connect-src ${join("'self'", "data:", assets, gateway, "ws://127.0.0.1:*", "http://127.0.0.1:*", "ws://localhost:*", "http://localhost:*")}`,
+        `connect-src ${join("'self'", "data:", assets, gateway, reports, "ws://127.0.0.1:*", "http://127.0.0.1:*", "ws://localhost:*", "http://localhost:*")}`,
       ]
     : [
         "default-src 'self'",
@@ -38,7 +41,7 @@ export function webCsp(opts: {
         "script-src 'self'",
         "worker-src 'self' blob:",
         `media-src ${join("'self'", assets)}`,
-        `connect-src ${join("'self'", "data:", assets, gateway)}`,
+        `connect-src ${join("'self'", "data:", assets, gateway, reports)}`,
       ];
   return directives.join("; ");
 }

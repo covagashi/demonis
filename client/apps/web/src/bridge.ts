@@ -37,6 +37,8 @@ export interface WebBridgeOptions {
   leaveTarget?: LeaveTarget;
   clock: Clock;
   createSocket?: WebSocketFactory;
+  /** Informes a la pasarela (sprint 41); sin él, el renderer no informa de nada. */
+  telemetry?: DcBridge["telemetry"];
 }
 
 const webSecrets: DcBridge["secrets"] = {
@@ -69,5 +71,6 @@ export function createWebBridge(opts: WebBridgeOptions): DcBridge {
         : { leaveTarget: opts.leaveTarget }),
     }),
     assetsBaseUrl: opts.assetsBaseUrl,
+    ...(opts.telemetry === undefined ? {} : { telemetry: opts.telemetry }),
   };
 }

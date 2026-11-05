@@ -15,7 +15,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [38](sprint-38-equipos-modestos.md) Equipos modestos | W4 | HECHO |
 | [39](sprint-39-paridad-navegador.md) Lo que cambia en el navegador | W5 | HECHO |
 | [40](sprint-40-sin-agresiones.md) Sin agresiones | W6 | HECHO |
-| [41](sprint-41-telemetria-logs.md) Telemetría y logs | W7 | PENDIENTE |
+| [41](sprint-41-telemetria-logs.md) Telemetría y logs | W7 | HECHO |
 | [42](sprint-42-donaciones.md) Donaciones | W8 | PENDIENTE |
 | [43](sprint-43-publicacion-web.md) Publicación y retirada de Electron | W9 | PENDIENTE |
 | [44](sprint-44-pvp-fantasma.md) Kolizeum con fantasmas | W10 | PENDIENTE |

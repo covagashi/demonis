@@ -14,6 +14,8 @@ export interface WebConfig {
   readonly version: string;
   /** Service worker de los assets (sprint 37): en el build, salvo `PIPPOP_SW=0`; nunca en `dev:web`. */
   readonly serviceWorker: boolean;
+  /** Informes de errores a la pasarela (sprint 41): siempre, salvo `PIPPOP_TELEMETRY=0`. */
+  readonly telemetry: boolean;
 }
 
 /** Base de la pasarela que se usa en la página de `location`. */

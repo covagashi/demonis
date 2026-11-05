@@ -65,6 +65,7 @@ describe("ipc contract", () => {
       | "updates"
       | "assets"
       | "importer"
+      | "telemetry"
     >();
   });
 

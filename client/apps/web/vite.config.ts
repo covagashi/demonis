@@ -8,6 +8,7 @@
  * - `PIPPOP_ASSETS_DIR`: carpeta que sirve `/assets/` en `dev:web` y `vite preview`. Por defecto
  *   `assets-out/` en `dev:web` y `assets-web/` (`pnpm pipeline web-publish`) en `vite preview`.
  * - `PIPPOP_SW=0`: build sin service worker (sprint 37).
+ * - `PIPPOP_TELEMETRY=0`: sin informes de errores a la pasarela (sprint 41).
  */
 
 import { readFileSync } from "node:fs";
@@ -36,6 +37,7 @@ export default defineConfig(({ command }) => {
     assetsBaseUrl: process.env.PIPPOP_ASSETS ?? "/assets/",
     version: pkg.version,
     serviceWorker: !dev && process.env.PIPPOP_SW !== "0",
+    telemetry: process.env.PIPPOP_TELEMETRY !== "0",
   };
   const assetsDir = (fallback: string): string =>
     path.resolve(
