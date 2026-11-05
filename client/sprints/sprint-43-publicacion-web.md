@@ -42,5 +42,6 @@ Pippop publicado en una web, con el exe retirado del repositorio.
 
 - `pnpm check`, `pnpm test:ui` y `./gradlew build detekt` en verde.
 - Partida completa en la URL pública desde un equipo sin nada instalado.
+- La lista de QA a mano de `../docs/qa-release.md` recorrida y marcada en el informe.
 - Una donación de prueba en el entorno de pruebas del proveedor llega como puntos a la cuenta.
 - `grep -ri electron` en `client/` solo devuelve historia (informes y decisiones).

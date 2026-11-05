@@ -108,6 +108,6 @@ de la pasarela; el Docker quedó parado al terminar.
 
 ## Pendiente
 
-- Probar con una ventana de verdad que el audio arranca con el primer gesto y que Chromium y
-  Firefox no cambian de pestaña con `Ctrl+1` a `Ctrl+0` (backlog).
-- Safari en un Mac (WebKit en Linux es el mismo motor, no el mismo navegador) (backlog).
+Las comprobaciones a mano (audio con una ventana real, `Ctrl+1` a `Ctrl+0` y `Alt+1` a `Alt+8`,
+Safari en un Mac y el test `sprint31 release`) quedan en la QA de publicación,
+`docs/qa-release.md`, que recorre el sprint 43 (decisión del usuario, 5-nov-2026).
