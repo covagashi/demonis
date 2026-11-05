@@ -22,9 +22,10 @@ COPY server/panel/ops /opt/demonis-ops
 COPY server/panel/apache-demonis.conf /etc/apache2/conf-enabled/demonis.conf
 COPY server/panel/entrypoint.sh /usr/local/bin/demonis-panel-entrypoint
 RUN chmod +x /usr/local/bin/demonis-panel-entrypoint \
-    && sed -i 's/^Listen 80$/Listen ${DEMONIS_PANEL_PORT}/' /etc/apache2/ports.conf \
+    && sed -i 's/^Listen 80$/Listen ${DEMONIS_PANEL_BIND}:${DEMONIS_PANEL_PORT}/' /etc/apache2/ports.conf \
     && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:${DEMONIS_PANEL_PORT}>/' /etc/apache2/sites-available/000-default.conf
 
-ENV DEMONIS_PANEL_PORT=8088 DEMONIS_PROJECT_ROOT=/demonis DEMONIS_OPS_DIR=/opt/demonis-ops
+# DEMONIS_PANEL_BIND: 0.0.0.0 para la LAN (local); 127.0.0.1 en la VPS, donde se entra por túnel SSH.
+ENV DEMONIS_PANEL_BIND=0.0.0.0 DEMONIS_PANEL_PORT=8088 DEMONIS_PROJECT_ROOT=/demonis DEMONIS_OPS_DIR=/opt/demonis-ops
 ENTRYPOINT ["demonis-panel-entrypoint"]
 CMD ["apache2-foreground"]

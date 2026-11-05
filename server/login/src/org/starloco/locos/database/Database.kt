@@ -25,6 +25,9 @@ class Database {
     var worldEntityData: WorldEntityData? = null
         private set
 
+    /** Conexión del pool (la devuelve quien la pide, con `use`); la usa el registro web. */
+    fun connection(): java.sql.Connection = dataSource!!.connection
+
     fun initializeData() {
         this.accountData = AccountData(dataSource!!)
         this.playerData = PlayerData(dataSource!!)

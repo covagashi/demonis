@@ -19,3 +19,17 @@ database.login.name demonis_login
 
 #Web
 web.url http://127.0.0.1/ip.txt
+
+#Freno a la fuerza bruta (sprint 43): tras N contraseñas malas en la ventana, la cuenta o la IP
+#esperan los minutos de bloqueo sin que se mire la contraseña. maxFailures 0 lo apaga.
+login.bruteforce.maxFailures 5
+login.bruteforce.windowMinutes 15
+login.bruteforce.blockMinutes 15
+
+#Registro de cuentas desde la web (sprint 43): POST /register en 127.0.0.1, Caddy lo publica.
+#port 0 lo apaga. Captcha: REGISTER_TURNSTILE_SECRET en el entorno (o register.turnstileSecret);
+#sin clave no se pide.
+register.port 9105
+register.perIpPerDay 3
+register.maxPerHour 60
+register.turnstileSecret

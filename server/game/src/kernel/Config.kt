@@ -131,6 +131,9 @@ class Config private constructor() {
 
     var exchangePort: Int = 0
     var gamePort: Int = 0
+
+    /** Dirección en la que escucha el game; vacía, todas (sprint 43: `127.0.0.1` en la VPS, tras la pasarela). */
+    var gameListen: String = ""
     var exchangeIp: String? = null
     var loginHostDB: String? = null
     var loginPortDB: Int = 0
@@ -265,6 +268,7 @@ class Config private constructor() {
 
         this.exchangePort = intVal("exchange.port")
         this.gamePort = intVal("server.port")
+        this.gameListen = strOrDefault("server.listen", "")
         this.exchangeIp = str("exchange.host")
         this.loginHostDB = str("database.login.host")
         this.loginPortDB = intVal("database.login.port")

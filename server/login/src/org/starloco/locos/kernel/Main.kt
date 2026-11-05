@@ -6,6 +6,11 @@ import org.slf4j.LoggerFactory
 import org.starloco.locos.database.Database
 import org.starloco.locos.exchange.ExchangeServer
 import org.starloco.locos.login.LoginServer
+import org.starloco.locos.login.register.RegisterHttp
+import org.starloco.locos.login.register.RegisterService
+import org.starloco.locos.login.register.SqlAccountStore
+import org.starloco.locos.login.register.TurnstileVerifier
+import org.starloco.locos.login.security.LoginThrottle
 import org.starloco.locos.`object`.Server
 
 import java.io.File
@@ -15,6 +20,7 @@ import java.util.Timer
 import java.util.TimerTask
 
 private val log = LoggerFactory.getLogger("org.starloco.locos.kernel.Main")
+private const val MINUTE_MS = 60_000L
 
 object Main {
 
@@ -52,6 +58,11 @@ object Main {
         Logging.getInstance().write("Login", "starting")
         logger.debug(EmulatorInfo.HARD_NAME.toString())
         Config.verify("config.properties")
+        LoginThrottle.instance = LoginThrottle(
+            Config.bruteForceMaxFailures,
+            Config.bruteForceWindowMinutes * MINUTE_MS,
+            Config.bruteForceBlockMinutes * MINUTE_MS
+        )
         database.initializeConnection()
         Console.instance!!.write(" > Creación del servidor de conexión.")
         database.serverData!!.load(null)
@@ -64,6 +75,7 @@ object Main {
         Console.instance!!.initialize()
         ManagementControl.INSTANCE.initialize()
         LoginMetrics.start()
+        startRegister()
         Timer().scheduleAtFixedRate(object : TimerTask() {
             @Suppress("TooGenericExceptionCaught") // a propósito: cualquier fallo mataría el Timer
             override fun run() {
@@ -77,6 +89,20 @@ object Main {
                 }
             }
         }, 1000 * 30.toLong(), 1000 * 30.toLong())
+    }
+
+    /** `POST /register` en 127.0.0.1 (sprint 43, T2); `register.port` 0 lo apaga. */
+    private fun startRegister() {
+        if (Config.registerPort <= 0) return
+        val secret = Config.registerTurnstileSecret
+        val service = RegisterService(
+            SqlAccountStore(),
+            if (secret.isEmpty()) null else TurnstileVerifier(secret),
+            Config.registerPerIpPerDay,
+            Config.registerMaxPerHour
+        )
+        if (secret.isEmpty()) log.warn("Registro de cuentas sin captcha: define REGISTER_TURNSTILE_SECRET antes de publicarlo")
+        RegisterHttp(service).start(Config.registerPort)
     }
 
     @JvmStatic

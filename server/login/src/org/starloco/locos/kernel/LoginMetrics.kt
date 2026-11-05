@@ -13,6 +13,7 @@ object LoginMetrics {
 
     val registry = Metrics()
     private val logins = registry.counter("pippop_logins_total", "Intentos de login por resultado", "result")
+    private val registrations = registry.counter("pippop_registrations_total", "Altas de cuenta desde la web por resultado", "result")
     private val auth = LoggerFactory.getLogger("login.auth")
 
     fun start() {
@@ -23,11 +24,16 @@ object LoginMetrics {
         MetricsServer.start(registry, DEFAULT_PORT)
     }
 
-    /** [result]: `ok`, `unknownAccount`, `badPassword` o `invalidPacket`. */
+    /** [result]: `ok`, `unknownAccount`, `badPassword`, `throttled` (freno de fuerza bruta) o `invalidPacket`. */
     fun login(result: String, account: String?) {
         logins.inc(result)
         val b = if (result == "ok") auth.atInfo() else auth.atWarn()
         b.addKeyValue("event", "login").addKeyValue("result", result).addKeyValue("account", account).log("login {}", result)
+    }
+
+    /** [result]: `ok` o el código de error del registro (sprint 43, T2). */
+    fun register(result: String) {
+        registrations.inc(result)
     }
 
     private const val DEFAULT_PORT = 9102

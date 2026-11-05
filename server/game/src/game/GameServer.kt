@@ -55,7 +55,11 @@ class GameServer private constructor() {
         }
 
         try {
-            acceptor.bind(InetSocketAddress(Config.INSTANCE.gamePort))
+            val listen = Config.INSTANCE.gameListen
+            acceptor.bind(
+                if (listen.isEmpty()) InetSocketAddress(Config.INSTANCE.gamePort)
+                else InetSocketAddress(listen, Config.INSTANCE.gamePort)
+            )
             log.info("Game server started on address : {}:{}", Config.INSTANCE.ip, Config.INSTANCE.gamePort)
             return true
         } catch (e: IOException) {

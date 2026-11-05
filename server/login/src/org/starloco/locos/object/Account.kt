@@ -8,7 +8,8 @@ import java.util.HashMap
 class Account(
     val UUID: Int,
     val name: String,
-    val pass: String,
+    /** Hash bcrypt, o contraseña en claro de una cuenta antigua hasta su primer login (sprint 43, T8a). */
+    var pass: String,
     var pseudo: String,
     val question: String,
     state: Byte,
