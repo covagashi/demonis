@@ -32,8 +32,11 @@ object Kofi {
     private val ID = Regex("""[A-Za-z0-9-]{1,64}""")
     private const val MAX_NAME = 64
 
-    /** Tipos que dan puntos; `Shop Order` y `Commission` no. */
-    val CREDITED_TYPES = setOf("Donation", "Subscription")
+    /**
+     * Tipos que dan puntos por su importe: `Tip` (antes `Donation`), `Subscription` y `Shop Order`
+     * (la página de apoyo de Pippop es un artículo de la tienda de Ko-fi). `Commission` no.
+     */
+    val CREDITED_TYPES = setOf("Tip", "Donation", "Subscription", "Shop Order")
     const val CURRENCY = "EUR"
 
     /** Evento del cuerpo del POST, o null si no es un aviso de Ko-fi bien formado. */

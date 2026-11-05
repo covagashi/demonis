@@ -31,8 +31,10 @@ arte es de Ankama.
 7. Suma los puntos (`accounts.points`) y, si el jugador está conectado, se lo dice al momento
    (`EYD`). Si no, al entrar al juego.
 
-Solo suman los tipos `Donation` y `Subscription` en euros. Los demás tipos o monedas se guardan como
-`ignorada` para revisarlos a mano.
+Suman por su importe en euros los tipos `Tip` (el `Donation` de antes), `Subscription` y
+`Shop Order`: la página de Pippop es la tienda de Ko-fi (`https://ko-fi.com/covaga/shop`). Los
+`Commission` y las otras monedas se guardan como `ignorada` para revisarlos a mano. Si una compra de
+la tienda llega sin mensaje, la cuenta sale del correo o la donación queda pendiente.
 
 ## Comandos
 

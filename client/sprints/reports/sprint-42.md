@@ -20,7 +20,7 @@ protocolo, el estado y la UI del cliente con la especificación cerrada de `../.
 - **T1. Webhook** (`server/game/src/feature/donations/`): el game escucha `POST /kofi` en
   `127.0.0.1:9104` (HTTP del JDK, como las métricas) y Caddy lo publica (`docker/caddy/Caddyfile`).
   `Kofi.kt` lee el `data` del form, comprueba el `verification_token` en tiempo constante y calcula
-  los puntos (solo `Donation` y `Subscription` en euros, redondeo hacia abajo). `DonationService`
+  los puntos (`Tip`, `Donation`, `Subscription` y `Shop Order` en euros, redondeo hacia abajo; la documentación de Ko-fi llama `Tip` a las donaciones). `DonationService`
   registra cada aviso una vez (`INSERT IGNORE` por `kofi_transaction_id` en
   `demonis_login.pippop_donations`), busca la cuenta, suma y avisa; al arrancar suma las que una
   caída dejó registradas sin sumar. Cada paso deja una línea en `audit.donations`, sin correo ni

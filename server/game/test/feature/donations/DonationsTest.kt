@@ -17,7 +17,7 @@ private const val TOKEN = "d7c3e1a0-token-de-prueba"
 private fun body(
     tx: String = "00000000-1111-2222-3333-444444444444",
     token: String = TOKEN,
-    type: String = "Donation",
+    type: String = "Tip",
     amount: String = "5.00",
     currency: String = "EUR",
     message: String? = null,
@@ -172,13 +172,16 @@ class DonationsTest {
 
     @Test
     fun `otros tipos y monedas se guardan como ignoradas`() {
-        assertEquals(DonationService.Outcome.IGNORED, service.receive(Kofi.parse(body(tx = "c-1", type = "Shop Order"))!!))
+        assertEquals(DonationService.Outcome.IGNORED, service.receive(Kofi.parse(body(tx = "c-1", type = "Commission"))!!))
         assertEquals(DonationService.Outcome.IGNORED, service.receive(Kofi.parse(body(tx = "c-2", currency = "USD"))!!))
         assertEquals(DonationService.Outcome.IGNORED, service.receive(Kofi.parse(body(tx = "c-3", amount = "0.00"))!!))
         assertEquals(0, ledger.balance(7))
         assertEquals(3, store.rows.values.count { it.status == DonationStatus.IGNORED })
         assertEquals(DonationService.Outcome.CREDITED, service.receive(Kofi.parse(body(tx = "c-4", type = "Subscription", amount = "2.99"))!!))
         assertEquals(299, ledger.balance(7))
+        assertEquals(DonationService.Outcome.CREDITED, service.receive(Kofi.parse(body(tx = "c-5", type = "Tip", amount = "1.00"))!!))
+        assertEquals(DonationService.Outcome.CREDITED, service.receive(Kofi.parse(body(tx = "c-6", type = "Shop Order", amount = "3.00"))!!))
+        assertEquals(699, ledger.balance(7))
     }
 
     @Test
