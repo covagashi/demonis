@@ -50,6 +50,26 @@ object Config {
     @JvmField
     var exchangePort: Int = 0
 
+    // Opcionales (sprint 43): faltan en los config.properties antiguos y valen su valor por defecto.
+    /** Fallos de contraseña (por cuenta o por IP) que bloquean; 0 apaga el freno (T8b). */
+    @JvmField
+    var bruteForceMaxFailures: Int = 5
+    @JvmField
+    var bruteForceWindowMinutes: Int = 15
+    @JvmField
+    var bruteForceBlockMinutes: Int = 15
+
+    /** Registro de cuentas por HTTP (T2): puerto en 127.0.0.1, 0 lo apaga. */
+    @JvmField
+    var registerPort: Int = 9105
+    @JvmField
+    var registerPerIpPerDay: Int = 3
+    @JvmField
+    var registerMaxPerHour: Int = 60
+    /** Clave secreta de Cloudflare Turnstile; vacía, no se pide captcha. `REGISTER_TURNSTILE_SECRET` manda. */
+    @JvmField
+    var registerTurnstileSecret: String = ""
+
     @JvmStatic
     fun verify(name: String) {
         if (File(name).exists()) load(name)
@@ -104,7 +124,20 @@ object Config {
             return
         }
 
+        loadOptional(properties)
         Console.instance!!.write(" > Config : ¡configuración cargada con éxito!")
+    }
+
+    private fun loadOptional(properties: Properties) {
+        fun int(key: Params, default: Int): Int = properties.getProperty(key.toString())?.trim()?.toIntOrNull() ?: default
+        bruteForceMaxFailures = int(Params.BRUTE_MAX, bruteForceMaxFailures)
+        bruteForceWindowMinutes = int(Params.BRUTE_WINDOW, bruteForceWindowMinutes)
+        bruteForceBlockMinutes = int(Params.BRUTE_BLOCK, bruteForceBlockMinutes)
+        registerPort = int(Params.REGISTER_PORT, registerPort)
+        registerPerIpPerDay = int(Params.REGISTER_PER_IP, registerPerIpPerDay)
+        registerMaxPerHour = int(Params.REGISTER_PER_HOUR, registerMaxPerHour)
+        registerTurnstileSecret = System.getenv("REGISTER_TURNSTILE_SECRET")?.trim().takeUnless { it.isNullOrEmpty() }
+            ?: properties.getProperty(Params.REGISTER_TURNSTILE.toString())?.trim().orEmpty()
     }
 
     private fun create(name: String) {
@@ -190,7 +223,14 @@ object Config {
         LOGIN_DB_USER("database.login.user"),
         LOGIN_DB_PASS("database.login.pass"),
         LOGIN_DB_NAME("database.login.name"),
-        LOGIN_WEB_URL("web.url");
+        LOGIN_WEB_URL("web.url"),
+        BRUTE_MAX("login.bruteforce.maxFailures"),
+        BRUTE_WINDOW("login.bruteforce.windowMinutes"),
+        BRUTE_BLOCK("login.bruteforce.blockMinutes"),
+        REGISTER_PORT("register.port"),
+        REGISTER_PER_IP("register.perIpPerDay"),
+        REGISTER_PER_HOUR("register.maxPerHour"),
+        REGISTER_TURNSTILE("register.turnstileSecret");
 
         override fun toString(): String {
             return params

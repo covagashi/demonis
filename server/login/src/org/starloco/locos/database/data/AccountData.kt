@@ -79,6 +79,18 @@ class AccountData(source: HikariDataSource) : AbstractDAO<Account>(source) {
         return false
     }
 
+    /** Guarda el hash de una cuenta que seguía con la contraseña en claro (migración perezosa, T8a). */
+    fun updatePass(guid: Int, hash: String) {
+        try {
+            val statement = getPreparedStatement("UPDATE accounts SET pass = ? WHERE guid = ?") ?: return
+            statement.setString(1, hash)
+            statement.setInt(2, guid)
+            execute(statement)
+        } catch (e: SQLException) {
+            logger.error("No se puede guardar el hash de la cuenta $guid", e)
+        }
+    }
+
     fun exist(nickname: String): String? {
         var name: String? = null
         try {
