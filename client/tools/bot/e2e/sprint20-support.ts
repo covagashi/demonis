@@ -2,7 +2,7 @@
  * Apoyo de los e2e del sprint 20 (T13): equipo de tres cuentas (`dctest1`..`dctest3`) con los
  * orquestadores REALES de `@dc/game-core` (`TeamClient`, `TeamDashboard`, `TeamPlanner`,
  * `WorldFollow`, `InventoryTransfer`, `QuestSync`) montados sobre el lanzador y el gestor del
- * sprint 19, igual que `apps/desktop/src/renderer/heroes/controller.ts` pero con sesiones del bot
+ * sprint 19, igual que `apps/web/src/renderer/heroes/controller.ts` pero con sesiones del bot
  * (sin registro de React). Más la foto y la restauración del mundo (`worldSnapshot.ts`) y las
  * pequeñas utilidades de consola admin que comparten los cuatro ficheros.
  * Proyecto Vitest `e2e`; `pnpm check` no ejecuta nada de esto.

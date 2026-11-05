@@ -1,6 +1,5 @@
 /**
- * CSP del cliente web (sprint 36, T6): la de Electron (`apps/desktop/electron.vite.csp.ts`,
- * `T4_CSP`) con `dca:` cambiado por el origen de los assets y la pasarela WebSocket en
+ * CSP del cliente web (sprint 36, T6): sin `unsafe-eval`, con `img-src` y `media-src` en el origen de los assets y la pasarela WebSocket en
  * `connect-src`, más `data:` en `connect-src`: Firefox pide con `fetch` las texturas `data:` de
  * Pixi (Chromium no). Sin `unsafe-eval` ni `unsafe-inline` en el build; en `serve`, lo que piden el
  * preámbulo de React refresh y el HMR de Vite, como `DEV_CSP`.

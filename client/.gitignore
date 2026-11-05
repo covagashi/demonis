@@ -20,6 +20,3 @@ tools/pipeline/php/vendor/
 __pycache__/
 *.pyc
 
-# Sprint 31: lo genera scripts/release-build.mjs antes de empaquetar
-apps/desktop/build/dc-release.json
-.perf-out/

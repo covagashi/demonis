@@ -39,4 +39,4 @@ if (replay !== null) {
     `${window.location.pathname}${replay.search}${window.location.hash}`,
   );
 }
-await import("../../desktop/src/renderer/main");
+await import("./renderer/main");

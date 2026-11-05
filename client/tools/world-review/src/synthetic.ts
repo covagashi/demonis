@@ -1,6 +1,6 @@
 /**
  * Actores sintéticos para las medidas de rendimiento (sprint 13, T6): sin dependencias, lo usan el
- * arnés y `apps/desktop/e2e/world-perf.spec.ts`.
+ * arnés y el spec de rendimiento del mundo (retirado con Electron).
  */
 
 /** Clases jugables: gfx `clase * 10 + sexo` (`10` a `121`). */

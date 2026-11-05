@@ -10,7 +10,7 @@
  *   pnpm exec tsx tools/bot/scripts/measure-processes.ts --match "heroes" --seconds 300
  *
  * Multiplataforma: Linux (`/proc`), macOS (`ps`) y Windows (PowerShell `Get-Process`). La CPU es el
- * tanto por ciento de un núcleo (como `percentCPUUsage` de Electron en `pnpm perf`); la memoria es
+ * tanto por ciento de un núcleo (como `percentCPUUsage` de Electron en el antiguo `pnpm perf`); la memoria es
  * el conjunto de trabajo (RSS), que cuenta dos veces las páginas compartidas entre procesos.
  */
 

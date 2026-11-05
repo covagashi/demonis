@@ -1,7 +1,7 @@
 /**
  * UI de pelea (sprint 18, ampliación de C8; `docs/fight-ui.md`). Componentes presentacionales con
  * `sessionId` explícito (`data-session`): reciben datos ya seleccionados y devuelven intenciones
- * por callbacks; el pegamento con la sesión vive en `apps/desktop`. Cada componente tiene su
+ * por callbacks; el pegamento con la sesión vive en `apps/web`. Cada componente tiene su
  * carpeta y su dueño (T5 o T6): este índice no se toca salvo para exportar algo nuevo.
  */
 

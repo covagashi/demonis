@@ -1,5 +1,5 @@
 /**
- * `NodeTcpTransport`: implementación TCP de C1 para el `main` de Electron y las herramientas
+ * `NodeTcpTransport`: implementación TCP de C1 para las herramientas
  * (`tools/bot`). Semántica S1-S12 en docs/ipc.md.
  *
  * Bytes (docs/ipc.md, «Bytes en el cable»): S->C UTF-8 con `0x00` final por mensaje

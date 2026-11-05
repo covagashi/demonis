@@ -9,8 +9,9 @@
   "include": [
     "src",
     "test",
+    "e2e",
     "vite",
     "vite.config.ts",
-    "../desktop/src/renderer/env.d.ts"
+    "playwright.config.ts"
   ]
 }

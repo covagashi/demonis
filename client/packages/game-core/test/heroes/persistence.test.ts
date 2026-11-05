@@ -349,7 +349,7 @@ describe("settings", () => {
   it("settings are not keyed by session", async () => {
     // Claves de C2 declaradas por el main (fuente única de la lista blanca).
     const src = readFileSync(
-      new URL("../../../../apps/desktop/src/shared/ipc.ts", import.meta.url),
+      new URL("../../../../apps/web/src/contract/limits.ts", import.meta.url),
       "utf8",
     );
     const block = /STORE_KEYS[^=]*=\s*Object\.freeze\(\[([\s\S]*?)\]/.exec(src);

@@ -31,7 +31,7 @@ let current = 1;
 const listeners = new Set<() => void>();
 
 function publish(scale: number, root: HTMLElement): void {
-  // CSSOM: compatible con la CSP de apps/desktop (no inyecta <style>).
+  // CSSOM: compatible con la CSP de apps/web (no inyecta <style>).
   root.style.setProperty("--ui-scale", String(scale));
   if (scale === current) return;
   current = scale;

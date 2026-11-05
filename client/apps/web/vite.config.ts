@@ -1,5 +1,5 @@
 /**
- * Cliente web (sprint 36, T6). Monta el renderer de `apps/desktop` con el puente del navegador
+ * Cliente web (sprint 36, T6). Monta el renderer (`src/renderer`) con el puente del navegador
  * (`src/install.ts`). Variables al construir o arrancar:
  *
  * - `PIPPOP_GATEWAY`: base de la pasarela. Por defecto `ws://127.0.0.1:8090` en `dev:web` (el

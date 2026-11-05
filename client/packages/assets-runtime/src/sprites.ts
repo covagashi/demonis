@@ -214,7 +214,7 @@ function directoryOf(url: string): string {
   return url.slice(0, url.lastIndexOf("/") + 1);
 }
 
-/** `baseUrl` termina en `/` (`"dca://assets/"`). */
+/** `baseUrl` termina en `/` (`"/assets/"`). */
 export function createSpriteLibrary(
   baseUrl: string,
   options?: SpriteLibraryOptions,

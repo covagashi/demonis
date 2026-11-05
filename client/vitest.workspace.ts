@@ -72,7 +72,6 @@ export default defineWorkspace([
   },
   unit("oracle-proxy", "tools/oracle-proxy"),
   unit("bot", "tools/bot"),
-  unit("release", "tools/release"),
   {
     test: {
       name: "pipeline",
@@ -91,20 +90,13 @@ export default defineWorkspace([
     },
   },
   {
-    // Sprint 12 T7: los componentes de React (`*.test.tsx`) se prueban con `react-dom/server`.
-    test: {
-      name: "desktop",
-      root: "apps/desktop",
-      include: ["test/**/*.test.{ts,tsx}"],
-      exclude: [...configDefaults.exclude, "test/**/*.golden.test.ts"],
-    },
-  },
-  {
-    // Sprint 36: puente del navegador, CSP y servidor de assets de `dev:web`.
+    // Cliente web: renderer (sprint 12 T7: los componentes de React, `*.test.tsx`, se prueban con
+    // `react-dom/server` o jsdom), puente del navegador, CSP y servidor de assets de `dev`.
     test: {
       name: "web",
       root: "apps/web",
-      include: ["test/**/*.test.ts"],
+      include: ["test/**/*.test.{ts,tsx}"],
+      exclude: [...configDefaults.exclude, "test/**/*.golden.test.ts"],
     },
   },
   {

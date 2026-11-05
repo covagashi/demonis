@@ -107,14 +107,7 @@ export function listOurPanels(root: string = ROOT): OurPanel[] {
       out.push({ id: `${group}/${e.name}`, keys: [...keys].sort(cmp), sprint });
     }
   }
-  const screens = path.join(
-    root,
-    "apps",
-    "desktop",
-    "src",
-    "renderer",
-    "screens",
-  );
+  const screens = path.join(root, "apps", "web", "src", "renderer", "screens");
   if (fs.existsSync(screens)) {
     for (const name of fs.readdirSync(screens).sort(cmp)) {
       if (!/(Screen|Dialog)\.tsx$/.test(name)) continue;

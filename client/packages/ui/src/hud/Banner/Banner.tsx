@@ -135,7 +135,7 @@ function BootIcon(): ReactElement {
 /**
  * Banner inferior del HUD (sprint 16, T4): XP, minimapa, corazón, PA y PM, ficha, botones de menú
  * y accesos rápidos. Recibe los datos ya seleccionados (`@dc/game-core`, `selectors/hud`); el
- * pegamento con la sesión activa vive en `apps/desktop` (T6). Estados: normal, sin personaje
+ * pegamento con la sesión activa vive en `apps/web` (T6). Estados: normal, sin personaje
  * (esqueletos), en pelea (insignias resaltadas), barra vacía, pendiente y error de assets (los
  * tres últimos, en `QuickBar`).
  */

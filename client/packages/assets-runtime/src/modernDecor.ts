@@ -85,7 +85,7 @@ async function fetchJson(url: string): Promise<unknown> {
 const errorText = (e: unknown): string =>
   e instanceof Error ? e.message : String(e);
 
-/** `baseUrl` es el de `assets-out` (`"dca://assets/"`), terminado en `/`. */
+/** `baseUrl` es el de `assets-out` (`"/assets/"`), terminado en `/`. */
 export function createModernDecorSource(
   baseUrl: string,
   options: ModernDecorOptions = {},

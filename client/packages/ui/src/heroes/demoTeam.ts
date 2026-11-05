@@ -1,6 +1,6 @@
 /**
  * Datos de prueba de Héroes II (sprint 20, T11) para tests y capturas
- * (`apps/desktop/e2e/visual/heroes-ii.spec.ts`): el equipo de `demoData.ts` en el mundo, un plan
+ * (`apps/web/e2e/visual/heroes-ii.spec.ts`): el equipo de `demoData.ts` en el mundo, un plan
  * «Preparar la selección» preparado, en marcha y con resultados mixtos, el seguimiento con un
  * héroe suspendido y una cola de turnos con tres héroes. Los estados reales los prueban los tests
  * de `packages/game-core/test/heroes/` (planificador, seguimiento y eventos de pelea).

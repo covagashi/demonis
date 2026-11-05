@@ -246,14 +246,14 @@ function main(args: string[]): void {
   const fr = JSON.parse(read(join(root, "packages/ui/src/i18n/fr.json")));
   const jsxDirs = [
     join(root, "packages/ui/src"),
-    join(root, "apps/desktop/src/renderer"),
+    join(root, "apps/web/src/renderer"),
   ];
   // Las claves pueden usarse desde cualquier paquete que escriba textos de interfaz.
   const allDirs = [
     ...jsxDirs,
     join(root, "packages/game-core/src"),
     join(root, "packages/world/src"),
-    join(root, "apps/desktop/src"),
+    join(root, "apps/web/src"),
   ];
   const jsxFiles = new Set(findSources(jsxDirs));
   const sources = [...new Set([...findSources(allDirs)])].map((file) => ({

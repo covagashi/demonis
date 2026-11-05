@@ -20,7 +20,7 @@ export function memoryStore(): KeyValueStore {
   };
 }
 
-/** `window.dc.store` si existe el puente de Electron; si no, memoria. */
+/** `window.dc.store` si existe el puente del renderer; si no, memoria. */
 export function defaultStore(): KeyValueStore {
   const bridge = (globalThis as { dc?: { store?: KeyValueStore } }).dc;
   return bridge?.store ?? memoryStore();

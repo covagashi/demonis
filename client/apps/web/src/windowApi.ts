@@ -7,8 +7,8 @@
  */
 
 import type { Clock, TimerHandle } from "@dc/game-core";
-import type { DcBridge } from "../../desktop/src/preload/api";
-import { MAX_TITLE_LENGTH } from "../../desktop/src/shared/ipc";
+import type { DcBridge } from "./contract/api";
+import { MAX_TITLE_LENGTH } from "./contract/limits";
 
 /** Lo que se usa de `document` y de `window`. */
 export interface WindowHost {

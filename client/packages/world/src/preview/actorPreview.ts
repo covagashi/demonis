@@ -2,7 +2,7 @@
  * Vista previa de un actor fuera del mundo (sprint 15 T7, ampliación de C7): un `Application` de
  * Pixi pequeño y transparente con un `ActorView` del sprint 13 mirando al sureste (dirección 1),
  * en su frame estático, centrado y escalado para ocupar el 80 % de la altura. Lo usan las
- * pantallas de personajes y de creación; `@dc/ui` no la importa (la pasa `apps/desktop`).
+ * pantallas de personajes y de creación; `@dc/ui` no la importa (la pasa `apps/web`).
  */
 
 import type { SpriteLibrary } from "@dc/assets-runtime";

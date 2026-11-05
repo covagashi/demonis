@@ -15,7 +15,7 @@ import type {
   TelemetryApi,
   TelemetryContext,
   TelemetryEvent,
-} from "../../../desktop/src/preload/api";
+} from "../contract/api";
 
 export interface ReporterOptions {
   /** Manda un lote ya serializado; `final` en `pagehide` (usar `sendBeacon`). */

@@ -189,7 +189,7 @@ function directoryOf(url: string): string {
   return url.slice(0, url.lastIndexOf("/") + 1);
 }
 
-/** `baseUrl` termina en `/` (por ejemplo `window.dc.assetsBaseUrl`, `"dca://assets/"`). */
+/** `baseUrl` termina en `/` (por ejemplo `window.dc.assetsBaseUrl`, `"/assets/"`). */
 export function createTileLibrary(
   baseUrl: string,
   options?: TileLibraryOptions,

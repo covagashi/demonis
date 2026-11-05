@@ -7,9 +7,8 @@
     "types": "warn",
     "duplicates": "warn"
   },
-  // Binarios del sistema que el pipeline y tools/rules-ref lanzan como procesos; `magick`, ImageMagick de parity-pairs (sprint 33); `mkfifo`, el test
-  // del importador del Héroes Flash (Linux y macOS).
-  "ignoreBinaries": ["php", "uv", "java", "javac", "mkfifo", "magick"],
+  // Binarios del sistema que el pipeline y tools/rules-ref lanzan como procesos; `magick`, ImageMagick de parity-pairs (sprint 33).
+  "ignoreBinaries": ["php", "uv", "java", "javac", "magick"],
   "ignore": [
     // Material de investigación y scripts de documentación, fuera del código.
     "docs/research/**",
@@ -21,14 +20,6 @@
   ],
   "workspaces": {
     ".": {},
-    "apps/desktop": {
-      // Scripts de empaquetado (sprint 31): electron-builder carga `afterPack.cjs`; `release-build.mjs`
-      // e icono se lanzan con node. `killChild.ts` es el proceso hijo de downloader.test.ts (SIGKILL).
-      "entry": ["scripts/*.{cjs,mjs}", "test/main/assets/killChild.ts"],
-      // pixi.js se resuelve desde aquí al empaquetar @dc/world y @dc/assets-runtime.
-      // electron-builder se invoca con `pnpm exec` desde release-build.mjs.
-      "ignoreDependencies": ["pixi.js", "electron-builder"]
-    },
     "packages/ui": {
       // Las historias las carga Ladle; jsdom lo pide el proyecto "ui" de vitest.workspace.ts.
       "entry": ["src/**/*.stories.tsx"],
@@ -50,10 +41,6 @@
     "tools/oracle-proxy": {
       "entry": ["scripts/*.ts"]
     },
-    "tools/release": {
-      // CLI que lanzan los scripts release:publish, release:diff y serve de la raíz.
-      "entry": ["src/cli.ts"]
-    },
     "tools/pipeline": {
       // Workers que las etapas cargan por ruta y el spike que se lanza con tsx.
       "entry": [
@@ -63,8 +50,10 @@
       ]
     },
     "apps/web": {
-      // Sprint 37: la medida de la primera partida se lanza con node.
-      "entry": ["scripts/*.mjs"]
+      // Sprint 37: la medida de la primera partida se lanza con node. Los e2e los recoge Playwright.
+      "entry": ["scripts/*.mjs", "e2e/**/*.spec.ts"],
+      // pixi.js se resuelve desde aquí al empaquetar @dc/world y @dc/assets-runtime.
+      "ignoreDependencies": ["pixi.js"]
     },
     "tools/world-review": {
       // Página de comparación que sirve Vite durante la captura.

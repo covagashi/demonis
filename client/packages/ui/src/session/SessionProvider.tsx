@@ -14,7 +14,7 @@ import {
 } from "react";
 
 /**
- * Fuente de sesiones que la interfaz lee (C8). La implementa el registro de `apps/desktop`
+ * Fuente de sesiones que la interfaz lee (C8). La implementa el registro de `apps/web`
  * (sprint 19: el roster de Héroes); la UI nunca guarda una copia del estado del juego.
  */
 export interface SessionSource {

@@ -1,7 +1,7 @@
 /**
  * `store` de C2 en el navegador (sprint 36, T2): `localStorage`, que basta para lo que guarda el
  * cliente (ajustes, Héroes, disposición de la UI y logros fijados; menos de 1 MiB por clave). Las
- * mismas reglas que el `main` de Electron (docs/ipc.md, «`store`, `secrets` y `window`»): solo
+ * mismas reglas que tuvo el `main` de Electron, retirado en el sprint 43 (docs/ipc.md, «`store`, `secrets` y `window`»): solo
  * las claves de `STORE_KEYS`, como mucho `MAX_STORE_VALUE_BYTES` de JSON en UTF-8, y los fallos
  * rechazan con `Error(código)`.
  *
@@ -9,11 +9,8 @@
  * partida funciona y los ajustes duran lo que dure la pestaña.
  */
 
-import type { DcBridge, StoreKey } from "../../desktop/src/preload/api";
-import {
-  isStoreKey,
-  MAX_STORE_VALUE_BYTES,
-} from "../../desktop/src/shared/ipc";
+import type { DcBridge, StoreKey } from "./contract/api";
+import { isStoreKey, MAX_STORE_VALUE_BYTES } from "./contract/limits";
 
 /** Lo que se usa de `Storage`. */
 export interface StorageLike {
@@ -79,7 +76,7 @@ export function createWebStore(storage: StorageLike): DcBridge["store"] {
       try {
         storage.setItem(STORE_PREFIX + key, raw);
       } catch {
-        // Cuota llena: como un fallo de escritura en disco en Electron.
+        // Cuota llena: como un fallo de escritura.
         throw new Error("corrupt");
       }
     },

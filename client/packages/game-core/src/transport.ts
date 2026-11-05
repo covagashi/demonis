@@ -2,11 +2,10 @@
  * Contrato C1 (docs/CONTRACTS.md): transporte de líneas entre el cliente y Demonis, más la
  * ampliación del sprint 03 (constantes, errores de `open` y validadores). La semántica exacta
  * (reglas S1-S11) está en docs/ipc.md; las tres implementaciones (`NodeTcpTransport`,
- * `ReplayTransport`, `ElectronTransport`) la respetan.
+ * `ReplayTransport`, `WebSocketTransport` y el puente del renderer) la respetan.
  *
- * Fichero hoja y puro (sin `node:*`, DOM ni dependencias): lo importan el renderer, el preload
- * (a través de `apps/desktop/src/shared/ipc.ts`, subruta `@dc/game-core/transport`), el `main`,
- * `@dc/net-node` y `tools/bot`.
+ * Fichero hoja y puro (sin `node:*`, DOM ni dependencias): lo importan el renderer,
+ * `@dc/net-web`, `@dc/net-node` y `tools/bot`.
  */
 
 // ---------------------------------------------------------------------------------------------
