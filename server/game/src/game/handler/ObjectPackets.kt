@@ -47,7 +47,7 @@ class ObjectPackets(private val client: GameClient) {
         // busy flag. Protect this workflow explicitly before equip/drop/feed/appearance mutations.
         val runicAction = this.player?.exchangeAction
         if (runicAction != null && runicAction.type == game.action.ExchangeAction.RUNE_SHIELD_FEEDING && packet[1] != 'r') {
-            this.player?.sendMessage("Fermez l’amélioration runique avant de modifier l’inventaire.")
+            this.player?.sendMessage("Cierra la mejora rúnica antes de modificar el inventario.")
             return
         }
         when (packet[1]) {
@@ -499,7 +499,7 @@ class ObjectPackets(private val client: GameClient) {
         if (feature.runeshield.RuneShieldSystem.isRuneShield(obj.getTemplate())) {
             val skinOwner = this.player ?: return
             try { feature.runeshield.RuneShieldSystem.chooseSkin(skinOwner, obj, `val`) }
-            catch (uncertain: feature.runeshield.RuneShieldCommitUncertainException) { skinOwner.sendMessage("Apparence SQL non confirmée : objet protégé, contactez le staff sans relancer.") }
+            catch (uncertain: feature.runeshield.RuneShieldCommitUncertainException) { skinOwner.sendMessage("Apariencia SQL sin confirmar: objeto protegido, contacta con el staff sin repetir.") }
             catch (refused: IllegalArgumentException) { skinOwner.sendMessage(refused.message ?: "") }
             return
         }

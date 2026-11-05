@@ -428,7 +428,7 @@ fun Fight.joinFight(perso: Player, guid: Int) {
                 perso.sendMessage("Este combate de gladiatrool no permite más de " + maxplayer + " jugadores")
                 return
             }
-            if(!feature.gladiatrool.GladiaRuntime.begin(this,perso)){perso.sendMessage("Gladiatrool : duo ou reprise de salle incompatible.");return;}
+            if(!feature.gladiatrool.GladiaRuntime.begin(this,perso)){perso.sendMessage("Gladiatrool: dúo o reanudación de sala incompatible.");return;}
         }
 
         if (getType() == Constant.FIGHT_TYPE_CHALLENGE)

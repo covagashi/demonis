@@ -98,7 +98,7 @@ class GladiaEnemies {
                 }
                 result.monsters[id] = m
             }
-            if (result.monsters.size < 9 || !result.monsters.containsKey(929) || !result.monsters.containsKey(4101)) throw IllegalStateException("Corrections ciblées requises")
+            if (result.monsters.size < 9 || !result.monsters.containsKey(929) || !result.monsters.containsKey(4101)) throw IllegalStateException("Se requieren correcciones concretas")
             return result
         }
     }

@@ -44,7 +44,7 @@ object RuneShieldSystem {
                         player.isOnline() && player.fight == null && player.exchangeAction == null &&
                         !player.getDoAction() && !player.isBusyForJob() && player.isDead().toInt() == 0 && player.gladiaRun == null &&
                         !QuestPersistenceFence.unsafe(player.getId()),
-                ) { "Apparence indisponible pendant cette activité." }
+                ) { "Apariencia no disponible durante esta actividad." }
                 validateFeedShield(shield)
                 val before = RuneShieldState.decode(shield.getRuneShieldState())
                 if (before.skin != choice - 1) {
@@ -53,7 +53,7 @@ object RuneShieldSystem {
                         try {
                             val outcome = Database.getStatics().objectData.commitRuneShieldSkin(UUID.randomUUID(), snapshot(shield), next)
                             if (outcome == RuneShieldTransaction.Outcome.UNCERTAIN) throw RuneShieldCommitUncertainException("Cosmetic commit unconfirmed", null)
-                            require(outcome != RuneShieldTransaction.Outcome.REFUSED) { "Apparence non enregistrée : sauvegardez l’inventaire avant de réessayer." }
+                            require(outcome != RuneShieldTransaction.Outcome.REFUSED) { "Apariencia sin registrar: guarda el inventario antes de volver a intentarlo." }
                             publishSkin(shield, next)
                         } catch (uncertain: RuneShieldCommitUncertainException) {
                             QuestPersistenceFence.begin(player.getId(), Collections.singleton(shield.getGuid()))
@@ -149,7 +149,7 @@ object RuneShieldSystem {
             administrator != null && administrator.getGroupe()?.haveCommand("ITEM") == true &&
                 administrator.fight == null && administrator.exchangeAction == null &&
                 quantity == 1 && tier >= 0 && tier < RuneShieldRarity.entries.size,
-        ) { "Création runique : staff autorisé, un exemplaire, rareté 0 à 3." }
+        ) { "Creación rúnica: solo staff autorizado, un ejemplar, rareza de 0 a 3." }
         return create(template, RuneShieldRarity.entries[tier])
     }
 
@@ -268,19 +268,19 @@ object RuneShieldSystem {
 
     @JvmStatic
     fun validateFeedShield(shield: GameObject?) {
-        require(config().enabled) { "L’amélioration runique est désactivée par l’administrateur." }
-        require(shield != null && isRuneShield(shield.getTemplate())) { "Bouclier Runique absent." }
+        require(config().enabled) { "La mejora rúnica ha sido desactivada por el administrador." }
+        require(shield != null && isRuneShield(shield.getTemplate())) { "Falta el Escudo Rúnico." }
         require(
             shield.getPosition() == Constant.ITEM_POS_NO_EQUIPED ||
                 shield.getPosition() == Constant.ITEM_POS_BOUCLIER,
-        ) { "Le Bouclier Runique doit être dans l’inventaire ou équipé en bouclier." }
-        require(shield.getQuantity() == 1) { "Sélectionnez un seul Bouclier Runique." }
-        require(shield.getMimibiote() == -1 && shield.getObvijevanPos() == 0) { "Retirez l’apparat du Bouclier Runique avant de l’améliorer." }
-        require(!shield.isAttach()) { "Ce Bouclier Runique est lié et ne peut pas être amélioré." }
+        ) { "El Escudo Rúnico debe estar en el inventario o equipado como escudo." }
+        require(shield.getQuantity() == 1) { "Selecciona un único Escudo Rúnico." }
+        require(shield.getMimibiote() == -1 && shield.getObvijevanPos() == 0) { "Quita el atuendo del Escudo Rúnico antes de mejorarlo." }
+        require(!shield.isAttach()) { "Este Escudo Rúnico está ligado y no se puede mejorar." }
         // Historic signature annotations (for example STATS_CHANGE_BY=985)
         // are not enchanted effects: keep the inscription on the shield.
         // Continue rejecting every other textual enhancement/binding.
-        require(!hasProhibitedTextEnhancement(shield.getTxtStat())) { "L’enchantement de ce bouclier empêche son amélioration." }
+        require(!hasProhibitedTextEnhancement(shield.getTxtStat())) { "El encantamiento de este escudo impide mejorarlo." }
     }
 
     @JvmStatic
@@ -304,9 +304,9 @@ object RuneShieldSystem {
                 quantity >= 1 &&
                 quantity <= 100000 &&
                 component.getQuantity() >= quantity,
-        ) { "Rune/quantité non prise en charge." }
+        ) { "Runa o cantidad no admitida." }
         val rune = Rune.getRuneById(component.getTemplate().getId())
-        require(rune != null && config().caps.containsKey(rune.getCharacteristic())) { "Rune/quantité non prise en charge." }
+        require(rune != null && config().caps.containsKey(rune.getCharacteristic())) { "Runa o cantidad no admitida." }
         return rune
     }
 
@@ -320,18 +320,18 @@ object RuneShieldSystem {
         synchronized(player) {
             synchronized(player.getAccount()) {
                 require(!QuestPersistenceFence.unsafe(player.getId())) {
-                    "Persistance en attente de réconciliation : contactez le staff."
+                    "Guardado pendiente de conciliación: contacta con el staff."
                 }
                 require(
                     player.fight == null && player.gladiaRun == null && !player.getDoAction() &&
                         player.isDead().toInt() == 0 && player.isOnline() && session.current(),
                 ) {
-                    "Bouclier : terminez le combat avant cette action."
+                    "Escudo: termina el combate antes de esta acción."
                 }
                 validateFeedShield(shield)
                 // `shield != null` ya lo garantiza validateFeedShield; se repite para el smart cast.
                 require(shield != null && player.getItems()[shield.getGuid()] === shield && selection != null && selection.isNotEmpty() && selection.size <= 8) {
-                    "Objet absent de votre inventaire."
+                    "No tienes el objeto en el inventario."
                 }
 
                 // Plan all selected piles in their acknowledged insertion order
@@ -345,11 +345,11 @@ object RuneShieldSystem {
                 val gains = StringBuilder()
                 for ((key, quantity) in selection) {
                     val component = player.getItems()[key]
-                    require(component != null && component.getGuid() != shield.getGuid()) { "Rune absente de votre inventaire." }
+                    require(component != null && component.getGuid() != shield.getGuid()) { "No tienes la runa en el inventario." }
                     val rune = validateFeedRune(component, quantity)
                     val plan = RuneShieldState.plan(config(), next, stats, rune.getCharacteristic(), rune.bonus.toInt(), quantity)
-                    require(plan.accepted) { "Lot refusé, aucune rune consommée : " + plan.reason }
-                    require(plan.consumedQuantity > 0 && plan.consumedQuantity <= quantity) { "Quantité runique calculée invalide." }
+                    require(plan.accepted) { "Lote rechazado, no se ha consumido ninguna runa: " + plan.reason }
+                    require(plan.consumedQuantity > 0 && plan.consumedQuantity <= quantity) { "Cantidad rúnica calculada no válida." }
                     debits.add(RuneShieldTransaction.Debit(snapshot(component), plan.consumedQuantity))
                     components.add(component)
                     fenced.add(component.getGuid())
@@ -379,7 +379,7 @@ object RuneShieldSystem {
                         if (outcome == RuneShieldTransaction.Outcome.UNCERTAIN)
                             throw RuneShieldCommitUncertainException("Atomic feed not confirmed", null)
                         require(outcome != RuneShieldTransaction.Outcome.REFUSED) {
-                            "Écriture refusée : aucune rune consommée. Réessayez après sauvegarde."
+                            "Escritura rechazada: no se ha consumido ninguna runa. Vuelve a intentarlo tras guardar."
                         }
                         publishFeed(player, shield, stats, nextState, components, debits)
                     } catch (uncertain: RuneShieldCommitUncertainException) {
@@ -460,14 +460,14 @@ object RuneShieldSystem {
         synchronized(player) {
             synchronized(player.getAccount()) {
                 if (QuestPersistenceFence.unsafe(player.getId())) {
-                    player.sendMessage("Persistance en attente de réconciliation : contactez le staff.")
+                    player.sendMessage("Guardado pendiente de conciliación: contacta con el staff.")
                     return true
                 }
                 if (player.fight != null ||
                     player.exchangeAction != null ||
                     player.gladiaRun != null
                 ) {
-                    player.sendMessage("Bouclier : terminez le combat ou l'échange avant cette action.")
+                    player.sendMessage("Escudo: termina el combate o el intercambio antes de esta acción.")
                     return true
                 }
 
@@ -481,8 +481,8 @@ object RuneShieldSystem {
                 } catch (uncertain: RuneShieldCommitUncertainException) {
                     log.error("Commit uncertain, player " + player.getId(), uncertain)
                     player.sendMessage(
-                        "Résultat SQL non confirmé. Ne relancez pas : objets et sauvegarde " +
-                            "protégés jusqu’à réconciliation/rechargement par le staff.",
+                        "Resultado SQL sin confirmar. No lo repitas: objetos y guardado " +
+                            "protegidos hasta que el staff los concilie o recargue.",
                     )
                 }
             }
@@ -499,9 +499,9 @@ object RuneShieldSystem {
                 }
             }
             player.sendMessage(
-                ".bouclier runes ; .bouclier info <ID objet> ; " +
-                    ".bouclier ajouter <ID bouclier> <ID rune> <quantité>. " +
-                    "Le bouclier doit être déséquipé.",
+                ".bouclier runes; .bouclier info <ID objeto>; " +
+                    ".bouclier ajouter <ID escudo> <ID runa> <cantidad>. " +
+                    "El escudo debe estar desequipado.",
             )
             return
         }
@@ -540,14 +540,14 @@ object RuneShieldSystem {
         if (args.size == 3 && args[1].equals("info", ignoreCase = true)) {
             val `object` = player.getItems()[args[2].toLong()]
             require(`object` != null && isRuneShield(`object`.getTemplate())) {
-                "Bouclier absent de votre inventaire."
+                "No tienes el escudo en el inventario."
             }
             player.sendMessage(describe(`object`))
             return
         }
 
         require(args.size == 5 && args[1].equals("ajouter", ignoreCase = true)) {
-            "Utilisation : .bouclier ajouter <ID bouclier> <ID rune> <quantité>."
+            "Uso: .bouclier ajouter <ID escudo> <ID runa> <cantidad>."
         }
 
         val shield = player.getItems()[args[2].toLong()]
@@ -559,7 +559,7 @@ object RuneShieldSystem {
                 `object`.getQuantity() >= quantity
         }
         requireNotNull(component) {
-            "Quantité de runes indisponible dans une pile de l'inventaire."
+            "Cantidad de runas no disponible en una pila del inventario."
         }
         // Commands use the same single-selection exchange, never a second
         // stateless write path that repeated chat packets could re-consume.

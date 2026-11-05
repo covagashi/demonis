@@ -45,7 +45,7 @@ object HeroTeamJournal {
             if (cap == null || cap.socket.get() !== p.getGameClient() || System.currentTimeMillis() - cap.at > 30000 || page < 0 || page > 100 || (page > 0 && cap.token != token)) throw IllegalArgumentException("Diario caducado")
             val pages = Math.max(1, (cap.quests.size + 9) / 10)
             if (page >= pages) throw IllegalArgumentException("Página ausente")
-            val out = HeroTeamActions.result(p, "confirmed", "Journal natif en lecture seule")
+            val out = HeroTeamActions.result(p, "confirmed", "Diario del servidor, solo lectura")
             out.put("token", cap.token); out.put("at", cap.at); out.put("page", page); out.put("pages", pages); out.put("quests", cap.quests.subList(page * 10, Math.min(cap.quests.size, (page + 1) * 10)))
             return out
         }

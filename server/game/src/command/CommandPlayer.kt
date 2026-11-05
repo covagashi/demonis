@@ -86,7 +86,7 @@ class CommandPlayer {
                 if (command(msg, "autopilot")) {
                     val argument = getCommandArgument(msg, "autopilot")
                     if (argument.isEmpty()) {
-                        player.sendMessage("<b>Autopilot :</b> utilisez .autopilot <mapId> ou .autopilot cancel.")
+                        player.sendMessage("<b>Autopilot:</b> usa .autopilot <mapId> o .autopilot cancel.")
                         return true
                     }
 

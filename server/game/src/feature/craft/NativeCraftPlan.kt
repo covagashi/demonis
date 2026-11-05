@@ -12,8 +12,8 @@ import `object`.ObjectTemplate
 object NativeCraftPlan {
     @JvmStatic
     fun copy(o: GameObject, quantity: Int): GameObject {
-        require(quantity > 0 && quantity < 100000) { "Quantité hors limites." }
-        require(o.javaClass == GameObject::class.java) { "Composant spécial : utiliser le craft classique." }
+        require(quantity > 0 && quantity < 100000) { "Cantidad fuera de los límites." }
+        require(o.javaClass == GameObject::class.java) { "Componente especial: usa el crafteo clásico." }
         val result = GameObject(
             o.getGuid(), o.getTemplate().getId(), quantity, o.getPosition(),
             Stats(HashMap(o.getStats().getMap())), o.CopyEffectStat(),
@@ -36,13 +36,13 @@ object NativeCraftPlan {
     @JvmStatic
     fun generate(t: ObjectTemplate?, level: Int, cases: Int): GameObject {
         // `t != null` es redundante con supported(t), que ya rechaza null; solo sirve para el smart cast.
-        require(t != null && supported(t)) { "Cette recette spéciale reste disponible en craft classique." }
+        require(t != null && supported(t)) { "Esta receta especial sigue disponible en el crafteo clásico." }
         // Native supported constructor uses the Stats overload above, no side-table writer.
         val result = t.createNewItemWithoutDuplicationForJobs(
             emptyList(), 1, false,
             JobConstant.getChanceByNbrCaseByLvlnormal(level, cases),
         )
-        require(result != null && result.getGuid() == -1L) { "Résultat natif indisponible." }
+        require(result != null && result.getGuid() == -1L) { "Resultado del juego no disponible." }
         return result
     }
 

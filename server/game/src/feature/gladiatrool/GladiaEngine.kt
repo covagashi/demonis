@@ -210,8 +210,8 @@ class GladiaEngine(private val policy: GladiaPolicy, private val shops: ShopFact
             } else throw IllegalStateException("Tónica de hechizo no reconocida")
             count(r, 2163)
         } else if (t.kind == Kind.PASSIVE) {
-            require(slot == -1, "Emplacement passif requis")
-            require(r.passive == null, "Vendre ou remplacer explicitement le passif actuel")
+            require(slot == -1, "Se requiere la casilla de pasivo")
+            require(r.passive == null, "Vende o sustituye explícitamente el pasivo actual")
             r.passive = t
         } else {
             require(slot >= -2 && slot < 4 && slot != -1, "Ubicación de característica inválida")
@@ -233,7 +233,7 @@ class GladiaEngine(private val policy: GladiaPolicy, private val shops: ShopFact
             val previous = r.slots[slot]
             if (previous == null) r.slots[slot] = t
             else {
-                require(previous.same(t) && t.tier < 3, "Emplacement occupé ou fusion incompatible")
+                require(previous.same(t) && t.tier < 3, "Casilla ocupada o fusión incompatible")
                 r.slots[slot] = upgraded(previous, t)
             }
         }
@@ -248,9 +248,9 @@ class GladiaEngine(private val policy: GladiaPolicy, private val shops: ShopFact
         val prior = if (slot == -1) r.passive else if (slot >= 0 && slot < 4) r.slots[slot] else null
         require(prior != null, "Emplacement vide")
         val o = r.shop.stream().filter { x -> x.id == offerId }.findFirst().orElseThrow { IllegalStateException("Oferta ausente") }
-        require(o.available && (slot == -1 && o.tonic!!.kind == Kind.PASSIVE || slot >= 0 && o.tonic!!.kind == Kind.STAT), "Remplacement incompatible ou indisponible")
+        require(o.available && (slot == -1 && o.tonic!!.kind == Kind.PASSIVE || slot >= 0 && o.tonic!!.kind == Kind.STAT), "Sustitución incompatible o no disponible")
         val proceeds = policy.resale(prior!!)
-        require(!o.bought && Math.addExact(r.coins, proceeds) >= o.price, "Offre indisponible ou fonds insuffisants")
+        require(!o.bought && Math.addExact(r.coins, proceeds) >= o.price, "Oferta no disponible o fondos insuficientes")
         if (slot == -1) r.passive = null else r.slots[slot] = null
         r.coins = Math.addExact(r.coins, proceeds)
         buy(r, offerId, slot, false)

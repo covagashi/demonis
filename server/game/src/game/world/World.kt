@@ -1013,7 +1013,7 @@ class World {
         while (iterator.hasNext()) {
             val entry = iterator.next()
             log.info("Eliminación del personaje " + entry.value.getName() + " porque está vinculado a la cuenta")
-            World.sendWebhookInformations(Config.INSTANCE.DISCORD_CHANNEL_INFO!!,"Le personnage "+entry.value.getName()+" eliminado porque lleva más de 9 meses sin conectarse.",entry.value )
+            World.sendWebhookInformations(Config.INSTANCE.DISCORD_CHANNEL_INFO!!,"El personaje "+entry.value.getName()+" eliminado porque lleva más de 9 meses sin conectarse.",entry.value )
             account.deletePlayer(entry.value.getId())
             (account.players as MutableMap).remove(entry.value.getId())
             i++

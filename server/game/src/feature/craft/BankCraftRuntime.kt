@@ -90,13 +90,13 @@ object BankCraftRuntime {
         require(
             j.isCraft() && !j.isMagging() && j.player === p && !j.isRepeat && j.ingredients.isEmpty() &&
                 DemonisJobs.atWorkshop(p, j.getId()) && stat != null && stat === p.getMetierBySkill(j.getId()),
-        ) { "Atelier occupé ou indisponible. Retirez les ingrédients du craft classique." }
+        ) { "Taller ocupado o no disponible. Retira los ingredientes del crafteo clásico." }
         return j
     }
 
     /** Save only the pre-existing native state. Craft consumption/results are still wholly detached. */
     private fun checkpoint(p: Player) {
-        require(Database.getStatics().playerData.update(p)) { "Sauvegarde préalable refusée ; aucune fabrication effectuée." }
+        require(Database.getStatics().playerData.update(p)) { "Guardado previo rechazado; no se ha fabricado nada." }
         Database.getDynamics().bankData.update(p.getAccount())
         // Silent native DAO errors cannot authorize a craft: the transaction compares owner/object snapshots.
     }
@@ -111,10 +111,10 @@ object BankCraftRuntime {
                 var s = SESSIONS.get(p)
                 var reserved = false
                 try {
-                    require(Files.isRegularFile(Paths.get("craft-bank", "enabled"))) { "Craft sac + banque désactivé ; utilisez le craft classique." }
+                    require(Files.isRegularFile(Paths.get("craft-bank", "enabled"))) { "El crafteo con mochila y banco está desactivado; usa el crafteo clásico." }
                     HdvSaleRuntime.requireBankAvailable(p.getAccount())
                     requireBankAvailable(p.getAccount())
-                    require(!QuestPersistenceFence.unsafe(p.getId()) && (s == null || !s.unsafe)) { "Persistance en attente de réconciliation ; ne pas relancer." }
+                    require(!QuestPersistenceFence.unsafe(p.getId()) && (s == null || !s.unsafe)) { "Guardado pendiente de conciliación; no lo repitas." }
                     val j = workshop(p)
                     if (a.size == 2 && a[1] == "S") {
                         if (s == null || s.job !== j || s.client !== gameClient(p) || s.exchange !== p.exchangeAction) {
@@ -124,13 +124,13 @@ object BankCraftRuntime {
                         val now = System.nanoTime()
                         if (now - s.read < 250000000L) return
                         s.read = now
-                        require(store().resolve(s.token + ":0") == null) { "Session déjà enregistrée." }
+                        require(store().resolve(s.token + ":0") == null) { "Sesión ya registrada." }
                         send(p, state(p, s, "ready", null), false, s)
                         return
                     }
                     require(
                         s != null && s.job === j && s.client === gameClient(p) && s.exchange === p.exchangeAction && a.size >= 3 && a[2] == s.token,
-                    ) { "Session différente ; aucune fabrication effectuée." }
+                    ) { "Sesión distinta; no se ha fabricado nada." }
                     if (a.size == 3 && a[1] == "X") {
                         SESSIONS.remove(p)
                         return
@@ -142,7 +142,7 @@ object BankCraftRuntime {
                         if (replay != null) SocketManager.send(p, replay)
                         return
                     }
-                    require(seq == s.seq + 1) { "Ordre des confirmations invalide." }
+                    require(seq == s.seq + 1) { "Orden de las confirmaciones no válido." }
                     s.seq = seq
                     reserved = true
                     val template = Math.toIntExact(number(a[4]))
@@ -164,7 +164,7 @@ object BankCraftRuntime {
                     }
                     SocketManager.GAME_SEND_Ow_PACKET(p)
                     SocketManager.GAME_SEND_JX_PACKET(p, ArrayList(Collections.singleton(j.getJobStat())))
-                    val out = state(p, s, "confirmed", if (result.success) "Fabrication réussie." else "Échec natif ; ressources consommées et XP métier attribuée selon les règles natives.")
+                    val out = state(p, s, "confirmed", if (result.success) "Fabrication réussie." else "Fallo normal del juego; recursos consumidos y experiencia de oficio concedida según las reglas del juego.")
                     out.put("success", result.success)
                     out.put("count", result.count)
                     out.put("template", result.template)
@@ -178,9 +178,9 @@ object BankCraftRuntime {
                     log.warn("Craft not confirmed, player " + p.getId(), e)
                     if (s != null) {
                         s.unsafe = true
-                        send(p, mapOf("owner" to p.getId(), "session" to s.token, "seq" to s.seq, "status" to "uncertain", "notice" to "Résultat non confirmé. Ne pas relancer ; réconciliation et reconnexion nécessaires."), true, s)
+                        send(p, mapOf("owner" to p.getId(), "session" to s.token, "seq" to s.seq, "status" to "uncertain", "notice" to "Resultado sin confirmar. No lo repitas; hace falta conciliar y volver a conectarse."), true, s)
                     } else {
-                        send(p, mapOf("owner" to p.getId(), "status" to "refused", "notice" to "Stockage indisponible ; aucune fabrication effectuée."), false, null)
+                        send(p, mapOf("owner" to p.getId(), "status" to "refused", "notice" to "Almacenamiento no disponible; no se ha fabricado nada."), false, null)
                     }
                 }
             }

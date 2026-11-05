@@ -53,7 +53,7 @@ describe("resetCharacter", () => {
 
   it("resetCharacter brings a session home from another map", async () => {
     const { gm, player } = await twoSessions();
-    await admin(gm, "TP 7423 233 Dcdos", { expect: /a ete teleporte/ });
+    await admin(gm, "TP 7423 233 Dcdos", { expect: /a ete teleporte|ha sido teletransportado/ });
     expect(player.state.map).toMatchObject({ id: 7423, loaded: true });
     await resetCharacter(player, { admin: gm });
     expect(player.state.phase).toBe("world");

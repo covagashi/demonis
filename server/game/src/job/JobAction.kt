@@ -893,7 +893,7 @@ class JobAction {
             val type = ingredient.getTemplate().getType()
             // Upstream 1.8.102 (JobAction.java:919-921).
             if (feature.runeshield.RuneShieldSystem.isRuneShield(ingredient.getTemplate())) {
-                this.rejectMagingAttempt("Utilisez l'amélioration dédiée du Bouclier Runique."); return
+                this.rejectMagingAttempt("Usa la mejora específica del Escudo Rúnico."); return
             }
             val attached = ingredient.isAttach()
             val modifiable = MagingIngredientPolicy.isModifiableObject(type,

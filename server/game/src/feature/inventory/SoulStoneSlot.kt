@@ -26,7 +26,7 @@ object SoulStoneSlot {
     fun migrate(player: Player, persist: ToIntBiFunction<GameObject, Int>): Boolean {
         synchronized(player) {
             QuestPersistenceFence.exclusive().use {
-                check(!QuestPersistenceFence.unsafe(player.getId())) { "Migration précédente incertaine ; redémarrage Game requis" }
+                check(!QuestPersistenceFence.unsafe(player.getId())) { "Migración anterior incierta; hace falta reiniciar el Game" }
                 val old = player.getObjetByPos(Constant.ITEM_POS_ARME)
                 if (old == null || !emptyStone(old)) return true
                 val destination = if (player.getObjetByPos(Constant.ITEM_POS_PIERRE_AME) == null)
@@ -34,7 +34,7 @@ object SoulStoneSlot {
                 val saved = persist.applyAsInt(old, destination)
                 if (saved < 0) {
                     QuestPersistenceFence.begin(player.getId(), setOf(old.getGuid()))
-                    error("Migration SQL incertaine : redémarrage Game requis, sauvegarde de cet objet bloquée")
+                    error("Migración SQL incierta: hace falta reiniciar el Game y se bloquea el guardado de este objeto")
                 }
                 if (saved != 1) return false
                 old.publishSoulPosition(Constant.ITEM_POS_ARME, destination)
@@ -62,7 +62,7 @@ object SoulStoneSlot {
         val weapon = result[Constant.ITEM_POS_ARME]
         val old = if (weapon == null) null else player.getItems()[weapon]
         if (weapon != null && emptyStone(old)) {
-            require(!result.containsKey(Constant.ITEM_POS_PIERRE_AME)) { "Ancienne pierre et slot dédié ambigus" }
+            require(!result.containsKey(Constant.ITEM_POS_PIERRE_AME)) { "Piedra antigua y casilla dedicada ambiguas" }
             result.remove(Constant.ITEM_POS_ARME)
             val currentWeapon = player.getObjetByPos(Constant.ITEM_POS_ARME)
             if (currentWeapon != null && !emptyStone(currentWeapon))
@@ -75,26 +75,26 @@ object SoulStoneSlot {
         }
         for ((pos, guid) in result) {
             require(!(pos < 0 || pos > Constant.ITEM_POS_PIERRE_AME
-                    || guid < 0 || guid == 0L && pos != Constant.ITEM_POS_PIERRE_AME)) { "Emplacement d'ensemble invalide" }
+                    || guid < 0 || guid == 0L && pos != Constant.ITEM_POS_PIERRE_AME)) { "Casilla de conjunto no válida" }
             if (guid == 0L) continue // Choix explicite « aucun » du nouvel ensemble.
             val item = player.getItems()[guid]
             require(!(item == null || item.getTemplate().getType() == 113
-                    || !Constant.isValidPlaceForItem(item.getTemplate(), pos))) { "Objet absent ou incompatible" }
+                    || !Constant.isValidPlaceForItem(item.getTemplate(), pos))) { "Objeto ausente o incompatible" }
         }
         val unique = HashSet<Long>()
-        for (guid in result.values) require(guid == 0L || unique.add(guid)) { "GUID répété dans l'ensemble" }
+        for (guid in result.values) require(guid == 0L || unique.add(guid)) { "GUID repetido en el conjunto" }
         return result
     }
 
     @JvmStatic
     fun readSet(player: Player, text: String?): MutableMap<Int, Long> {
-        require(text != null && text.length <= 2000) { "Ensemble trop long" }
+        require(text != null && text.length <= 2000) { "Conjunto demasiado largo" }
         val parsed = HashMap<Int, Long>()
         for (entry in text.split(";")) {
             if (entry.isEmpty()) continue
             val fields = entry.split(",")
-            require(fields.size == 2) { "Ensemble mal formé" }
-            require(parsed.put(fields[1].toInt(), fields[0].toLong()) == null) { "Emplacement répété" }
+            require(fields.size == 2) { "Conjunto mal formado" }
+            require(parsed.put(fields[1].toInt(), fields[0].toLong()) == null) { "Casilla repetida" }
         }
         return normalize(player, parsed)
     }
