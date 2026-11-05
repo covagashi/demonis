@@ -1,0 +1,374 @@
+{
+ "uid": "pippop-juego",
+ "title": "Pippop: juego",
+ "description": "Jugadores, combates, oficios y enganche (sprints 41, T4 y T5). La retención y el tiempo de juego salen de demonis_login.pippop_play_sessions.",
+ "tags": [
+  "pippop"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 41,
+ "time": {
+  "from": "now-24h",
+  "to": "now"
+ },
+ "refresh": "30s",
+ "panels": [
+  {
+   "type": "timeseries",
+   "title": "Jugadores conectados",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "pippop_players_online",
+     "legendFormat": "personajes",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    }
+   },
+   "id": 1
+  },
+  {
+   "type": "timeseries",
+   "title": "Combates por hora y tipo",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (type)(increase(pippop_fights_started_total[1h]))",
+     "legendFormat": "{{type}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "stacking": {
+       "mode": "normal"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    }
+   },
+   "id": 2
+  },
+  {
+   "type": "timeseries",
+   "title": "Oficios: fabricaciones y recolecciones por hora",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (result)(increase(pippop_job_crafts_total[1h]))",
+     "legendFormat": "fabricación {{result}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    },
+    {
+     "refId": "B",
+     "expr": "sum by (result)(increase(pippop_job_harvests_total[1h]))",
+     "legendFormat": "recolección {{result}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    }
+   },
+   "id": 3
+  },
+  {
+   "type": "timeseries",
+   "title": "Oficios: rechazos del servidor por hora",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (reason)(increase(pippop_job_rejected_total[1h]))",
+     "legendFormat": "{{reason}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "stacking": {
+       "mode": "normal"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    }
+   },
+   "id": 4
+  },
+  {
+   "type": "timeseries",
+   "title": "Problemas vistos por el cliente por hora",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 24,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (kind)(increase(pippop_client_reports_total{kind!~\"session.*\"}[1h]))",
+     "legendFormat": "{{kind}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "stacking": {
+       "mode": "none"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    }
+   },
+   "id": 5
+  },
+  {
+   "type": "barchart",
+   "title": "Cuentas nuevas por día",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mariadb"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 24,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mariadb"
+     },
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "time_series",
+     "rawSql": "SELECT STR_TO_DATE(dateRegister, '%Y-%m-%d') AS time, COUNT(guid) AS `cuentas nuevas` FROM accounts WHERE STR_TO_DATE(dateRegister, '%Y-%m-%d') BETWEEN DATE($__timeFrom()) AND DATE($__timeTo()) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {},
+   "id": 6
+  },
+  {
+   "type": "timeseries",
+   "title": "Jugadores por día (DAU) y primera partida",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mariadb"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 24,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mariadb"
+     },
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "time_series",
+     "rawSql": "SELECT DATE(started_at) AS time, COUNT(DISTINCT account_id) AS `cuentas que juegan`, COUNT(DISTINCT CASE WHEN DATE(started_at) = f.d0 THEN s.account_id END) AS `primera partida` FROM pippop_play_sessions s JOIN (SELECT account_id, DATE(MIN(started_at)) AS d0 FROM pippop_play_sessions GROUP BY account_id) f USING (account_id) WHERE $__timeFilter(started_at) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {},
+   "id": 7
+  },
+  {
+   "type": "timeseries",
+   "title": "Horas de juego por día",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mariadb"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 32,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mariadb"
+     },
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "time_series",
+     "rawSql": "SELECT DATE(started_at) AS time, ROUND(SUM(TIMESTAMPDIFF(SECOND, started_at, COALESCE(ended_at, last_seen))) / 3600, 1) AS horas, ROUND(AVG(TIMESTAMPDIFF(SECOND, started_at, COALESCE(ended_at, last_seen))) / 60, 1) AS `minutos por sesión` FROM pippop_play_sessions WHERE $__timeFilter(started_at) GROUP BY 1 ORDER BY 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {},
+   "id": 8
+  },
+  {
+   "type": "table",
+   "title": "Retención por cohorte (día de la primera partida)",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mariadb"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 32,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mariadb"
+     },
+     "rawQuery": true,
+     "editorMode": "code",
+     "format": "table",
+     "rawSql": "WITH f AS (SELECT account_id, DATE(MIN(started_at)) AS d0 FROM pippop_play_sessions GROUP BY account_id), d AS (SELECT DISTINCT account_id, DATE(started_at) AS dia FROM pippop_play_sessions) SELECT f.d0 AS cohorte, COUNT(*) AS cuentas, ROUND(100 * AVG(EXISTS(SELECT 1 FROM d WHERE d.account_id = f.account_id AND d.dia = f.d0 + INTERVAL 1 DAY)), 1) AS `D1 %`, ROUND(100 * AVG(EXISTS(SELECT 1 FROM d WHERE d.account_id = f.account_id AND d.dia = f.d0 + INTERVAL 7 DAY)), 1) AS `D7 %`, ROUND(100 * AVG(EXISTS(SELECT 1 FROM d WHERE d.account_id = f.account_id AND d.dia = f.d0 + INTERVAL 30 DAY)), 1) AS `D30 %` FROM f WHERE f.d0 >= DATE($__timeFrom()) - INTERVAL 60 DAY GROUP BY f.d0 ORDER BY f.d0 DESC"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {},
+   "id": 9
+  }
+ ],
+ "editable": false
+}

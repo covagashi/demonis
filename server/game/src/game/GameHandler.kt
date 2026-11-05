@@ -10,6 +10,7 @@ import game.world.World;
 import kernel.Config;
 import org.apache.mina.filter.FilterEvent;
 import org.slf4j.LoggerFactory
+import org.slf4j.MDC
 
 private val log = LoggerFactory.getLogger("game.GameHandler")
 
@@ -20,7 +21,7 @@ class GameHandler : IoHandler {
         if (!filter.authorizes(game.filter.ProxyProtocolFilter.remoteIp(arg0))) {
             arg0.closeNow()
         } else {
-            World.world.logger.info("Session " + arg0.id + " created")
+            World.world.logger.debug("Session " + arg0.id + " created")
             arg0.setAttribute("client", GameClient(arg0))
             Main.refreshTitle()
         }
@@ -29,6 +30,19 @@ class GameHandler : IoHandler {
     @Throws(Exception::class)
     override fun messageReceived(arg0: IoSession, arg1: Any) {
         val client = arg0.getAttribute("client") as GameClient
+        // Sprint 41 (T1): sesión, cuenta y personaje en cada línea de log de este paquete.
+        MDC.put("session", arg0.id.toString())
+        client.account?.let { MDC.put("account", it.name) }
+        client.player?.let { MDC.put("player", it.getName()) }
+        GameMetrics.packetsReceived.inc()
+        try {
+            receive(arg0, client, arg1)
+        } finally {
+            MDC.clear()
+        }
+    }
+
+    private fun receive(arg0: IoSession, client: GameClient, arg1: Any) {
         var packet: String? = arg1 as String?
 
         if (packet.equals("<policy-file-request/>", ignoreCase = true)) {
@@ -66,6 +80,7 @@ class GameHandler : IoHandler {
                 client.parsePacket(str)
             } catch (e: Exception) {
                 // Un paquete malformado o un bug de manejador no debe cerrar la sesión.
+                GameMetrics.packetErrors.inc()
                 World.world.logger.error(
                     "Packet parse error on session " + arg0.id +
                         " (" + (if (client.getPlayer() == null) "?" else client.getPlayer().getName()) +
@@ -78,7 +93,7 @@ class GameHandler : IoHandler {
 
     override fun sessionClosed(arg0: IoSession) {
         this.kick(arg0)
-        World.world.logger.info("Session " + arg0.id + " closed")
+        World.world.logger.debug("Session " + arg0.id + " closed")
     }
 
     override fun exceptionCaught(arg0: IoSession, arg1: Throwable) {
@@ -113,7 +128,7 @@ class GameHandler : IoHandler {
     @Throws(Exception::class)
     override fun inputClosed(ioSession: IoSession) {
         this.kick(ioSession)
-        World.world.logger.info("Input " + ioSession.id + " closed")
+        World.world.logger.debug("Input " + ioSession.id + " closed")
     }
 
     @Throws(Exception::class)
@@ -137,7 +152,7 @@ class GameHandler : IoHandler {
     }
 
     override fun sessionOpened(arg0: IoSession) {
-        World.world.logger.info("Session " + arg0.id + " opened")
+        World.world.logger.debug("Session " + arg0.id + " opened")
     }
 
     private fun kick(arg0: IoSession) {

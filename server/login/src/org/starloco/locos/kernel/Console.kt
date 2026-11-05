@@ -55,6 +55,11 @@ class Console : Thread() {
             logger.info(msg)
     }
 
+    /** Detalle por conexión o por paquete (sprint 41): en DEBUG, fuera de los logs por defecto. */
+    fun trace(msg: String) {
+        logger.debug(msg)
+    }
+
     companion object {
         @JvmField
         var instance: Console? = null

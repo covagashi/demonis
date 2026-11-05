@@ -342,8 +342,8 @@ class GameClient {
         this.session = session
         this.session!!.write(POLICY_FILE)
         this.session!!.write("HG")
-        val IP = game.filter.ProxyProtocolFilter.remoteIp(this.getSession())
-        logger = LoggerFactory.getLogger(IP)
+        // Sprint 41: el logger ya no se llama como la IP; cuenta y personaje van en el MDC.
+        logger = LoggerFactory.getLogger("game.client")
     }
 
     fun isHeroQuestClient(): Boolean { return heroQuestClient; }
@@ -504,7 +504,7 @@ class GameClient {
                 }
                 catch (e: Exception)  {
                     log.error("Error en parsePacket", e)
-                    log.info("ERROR : " + this.player!!.getName() + " : " + this.player!!.getAccount().currentIp + " : " + packet + " " + e.toString())
+                    log.info("ERROR : " + this.player!!.getName() + " : " + packet + " " + e.toString())
                 }
             }
             'x' -> {

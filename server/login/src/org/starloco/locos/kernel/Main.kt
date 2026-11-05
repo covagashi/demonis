@@ -63,6 +63,7 @@ object Main {
         Config.isRunning = true
         Console.instance!!.initialize()
         ManagementControl.INSTANCE.initialize()
+        LoginMetrics.start()
         Timer().scheduleAtFixedRate(object : TimerTask() {
             @Suppress("TooGenericExceptionCaught") // a propósito: cualquier fallo mataría el Timer
             override fun run() {

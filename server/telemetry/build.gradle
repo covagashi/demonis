@@ -1,0 +1,3 @@
+// Telemetría compartida por login, game y pasarela (sprint 41): métricas Prometheus en un
+// HttpServer del JDK, codificador JSON de una línea para logback y contador de eventos de log.
+// Sin dependencias propias: logback y slf4j los pone el build raíz.

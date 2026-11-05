@@ -52,3 +52,22 @@ CREATE TABLE IF NOT EXISTS demonis_game.modern_craft_receipts (
 -- HDV: índices por objeto.
 CREATE INDEX IF NOT EXISTS idx_demonis_system_hdv_item ON demonis_game.demonis_system_hdv_entries (item_id);
 CREATE INDEX IF NOT EXISTS idx_demonis_hdv_item ON demonis_game.hdvs_items (itemID);
+-- Telemetría (sprint 41, T5): sesiones de juego para el enganche. El game crea la tabla al
+-- arrancar si falta (feature/telemetry/PlaySessions.kt); aquí, para una BD nueva.
+CREATE TABLE IF NOT EXISTS demonis_login.pippop_play_sessions (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `account_id` int(11) NOT NULL,
+  `player_id` int(11) NOT NULL,
+  `started_at` datetime NOT NULL,
+  `last_seen` datetime NOT NULL,
+  `ended_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `account_time` (`account_id`, `started_at`),
+  KEY `started` (`started_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Grafana lee solo esto: las sesiones y el día de registro de las cuentas (nada de contraseñas,
+-- correos ni IP). Para una BD ya importada: docker compose exec -T mariadb mariadb -uroot -pdemonis < docker/db-init/20-migrations.sql
+CREATE USER IF NOT EXISTS 'pippop_grafana'@'127.0.0.1' IDENTIFIED BY 'pippop_grafana';
+CREATE USER IF NOT EXISTS 'pippop_grafana'@'localhost' IDENTIFIED BY 'pippop_grafana';
+GRANT SELECT ON demonis_login.pippop_play_sessions TO 'pippop_grafana'@'127.0.0.1', 'pippop_grafana'@'localhost';
+GRANT SELECT (guid, dateRegister) ON demonis_login.accounts TO 'pippop_grafana'@'127.0.0.1', 'pippop_grafana'@'localhost';

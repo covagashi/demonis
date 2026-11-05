@@ -42,7 +42,7 @@ object PacketHandler {
 
         when (client.status) {
             LoginClient.Status.WAIT_VERSION -> { // ok
-                Console.instance!!.write("[" + client.ioSession.id + "] Checking for version '" + packet + "'.")
+                Console.instance!!.trace("[" + client.ioSession.id + "] Checking for version '" + packet + "'.")
 
                 if (packet.contains("|")) {
                     val test = packet.split('|')
@@ -56,6 +56,7 @@ object PacketHandler {
             LoginClient.Status.WAIT_ACCOUNT -> { // a modificar
                 if (packet.length < 3) {
                     Console.instance!!.write("[" + client.ioSession.id + "] Sending of packet '" + packet + "' para verificar la cuenta. El cliente va a ser expulsado.")
+                    org.starloco.locos.kernel.LoginMetrics.login("invalidPacket", null)
                     client.send("AlEf")
                     client.kick()
                     return
@@ -63,24 +64,26 @@ object PacketHandler {
 
                 if (!isValidInput(packet)) {
                     Console.instance!!.write("[" + client.ioSession.id + "] Sending of packet '" + packet + "' para verificar la cuenta. El cliente va a ser expulsado.")
+                    org.starloco.locos.kernel.LoginMetrics.login("invalidPacket", null)
                     client.send("AlEf")
                     client.kick()
                     return // Rejette el entrada si ella es inválido
                 }
 
-                Console.instance!!.write("[" + client.ioSession.id + "] Verification of account '" + packet + "'.")
+                Console.instance!!.trace("[" + client.ioSession.id + "] Verification of account '" + packet + "'.")
                 AccountName.verify(client, packet)
             }
 
             LoginClient.Status.WAIT_PASSWORD -> { // ok
                 if (packet.length < 3) {
                     Console.instance!!.write("[" + client.ioSession.id + "] Sending of packet '" + packet + "' para verificar la contraseña. El cliente va a ser expulsado.")
+                    org.starloco.locos.kernel.LoginMetrics.login("invalidPacket", null)
                     client.send("AlEf")
                     client.kick()
                     return
                 }
 
-                Console.instance!!.write("[" + client.ioSession.id + "] Verification of password '" + packet + "'.")
+                Console.instance!!.trace("[" + client.ioSession.id + "] Verification of password.")
                 Password.verify(client, packet)
             }
 

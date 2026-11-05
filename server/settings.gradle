@@ -3,4 +3,4 @@ plugins {
 }
 
 rootProject.name = 'demonis-kotlin'
-include 'game', 'login', 'gateway'
+include 'game', 'login', 'gateway', 'telemetry'

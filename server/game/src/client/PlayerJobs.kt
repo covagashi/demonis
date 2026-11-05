@@ -269,7 +269,7 @@ fun Player.startActionOnCell(GA: GameAction) {
 
     if (job.JobConstant.isJobAction(action)) {
         val cell = this.curMap!!.getCase(cellID)
-        if (cell == null) { job.DemonisJobs.refuse(this, GA, "Casilla de oficio inválida."); return; }
+        if (cell == null) { job.DemonisJobs.refuse(this, GA, "Casilla de oficio inválida.", "cell", action); return; }
         synchronized (cell) {
             if (job.DemonisJobs.allowed(this, GA, cell, action)) cell.startAction(this, GA)
         }
@@ -323,7 +323,7 @@ fun Player.doJobAction(actionID: Int, `object`: InteractiveObject, GA: GameActio
 
             }
         }
-        job.DemonisJobs.refuse(this, GA, "Oficio ausente o nivel insuficiente para esta acción.")
+        job.DemonisJobs.refuse(this, GA, "Oficio ausente o nivel insuficiente para esta acción.", "noJob", actionID)
         return
     }
     SM.startAction(actionID, this, `object`, GA, cell)

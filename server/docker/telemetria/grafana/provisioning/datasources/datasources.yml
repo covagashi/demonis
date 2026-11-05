@@ -1,0 +1,20 @@
+# Orígenes de datos de Grafana (sprint 41): las métricas y la BD (enganche, solo lectura).
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://127.0.0.1:9090
+    isDefault: true
+  - name: MariaDB
+    uid: mariadb
+    type: mysql
+    url: 127.0.0.1:3307
+    user: pippop_grafana
+    jsonData:
+      database: demonis_login
+      maxOpenConns: 2
+      timezone: "+00:00"
+    secureJsonData:
+      password: pippop_grafana

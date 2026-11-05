@@ -24,19 +24,28 @@ class LoginHandler : IoHandler {
     override fun messageReceived(arg0: IoSession, arg1: Any) {
         if (arg0.getAttribute("client") is LoginClient) {
             val client = arg0.getAttribute("client") as LoginClient
-            for (data in (arg1 as String).split("\n").dropLastWhile { it.isEmpty() }) {
-                Console.instance!!.write("session " + arg0.id + " : recv < " + data)
-                client.parser(data)
+            // Sprint 41 (T1): sesión y cuenta en cada línea de log de este paquete.
+            org.slf4j.MDC.put("session", arg0.id.toString())
+            client.account?.let { org.slf4j.MDC.put("account", it.name) }
+            try {
+                for (data in (arg1 as String).split("\n").dropLastWhile { it.isEmpty() }) {
+                    // La contraseña cifrada no se escribe ni en DEBUG.
+                    val shown = if (client.status == LoginClient.Status.WAIT_PASSWORD) "(contraseña)" else data
+                    Console.instance!!.trace("session " + arg0.id + " : recv < " + shown)
+                    client.parser(data)
+                }
+            } finally {
+                org.slf4j.MDC.clear()
             }
         }
     }
 
     override fun messageSent(arg0: IoSession, arg1: Any) {
-        Console.instance!!.write("session " + arg0.id + " : sent > " + arg1.toString())
+        Console.instance!!.trace("session " + arg0.id + " : sent > " + arg1.toString())
     }
 
     override fun sessionClosed(arg0: IoSession) {
-        Console.instance!!.write("session " + arg0.id + " closed")
+        Console.instance!!.trace("session " + arg0.id + " closed")
 
         if (arg0.getAttribute("client") is LoginClient) {
             val client = arg0.getAttribute("client") as LoginClient
@@ -48,7 +57,7 @@ class LoginHandler : IoHandler {
         if (!filter.authorizes(ProxyProtocolFilter.remoteIp(arg0)))
             arg0.close(true)
         else {
-            Console.instance!!.write("session " + arg0.id + " created")
+            Console.instance!!.trace("session " + arg0.id + " created")
             arg0.setAttribute("client", LoginClient(arg0, genKey()))
         }
     }
@@ -62,7 +71,7 @@ class LoginHandler : IoHandler {
     }
 
     override fun sessionOpened(arg0: IoSession) {
-        Console.instance!!.write("session " + arg0.id + " oppened")
+        Console.instance!!.trace("session " + arg0.id + " oppened")
     }
 
     fun genKey(): String {

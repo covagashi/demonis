@@ -1,5 +1,6 @@
 package org.starloco.locos.login.packet
 
+import org.starloco.locos.kernel.LoginMetrics
 import org.starloco.locos.login.LoginClient
 import org.starloco.locos.login.LoginClient.Status
 
@@ -11,11 +12,13 @@ object Password {
 
         // Comparaison directe en claro (no de hash) — proyecto pédagogique.
         if (password != client.account!!.pass) {
+            LoginMetrics.login("badPassword", client.account?.name)
             client.send("AlEf")
             client.kick()
             return
         }
 
+        LoginMetrics.login("ok", client.account?.name)
         client.status = Status.SERVER
     }
 

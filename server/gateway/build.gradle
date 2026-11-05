@@ -38,3 +38,8 @@ tasks.register('integrationTest', Test) {
     testLogging { events 'passed', 'failed', 'skipped'; showStandardStreams = true }
     outputs.upToDateWhen { false }
 }
+
+// Informes del cliente web (sprint 41): validación del JSON de POST /report.
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+}

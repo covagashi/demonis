@@ -20,40 +20,60 @@ import java.util.concurrent.Executors
 
 private val log = LoggerFactory.getLogger("gateway.Bridge")
 
+/** Lo que lleva la IP del navegador (sprint 41, T6): solo en `security-gateway-*.jsonl`. */
+private val security = LoggerFactory.getLogger("security.gateway")
+
 /**
  * Une un WebSocket del navegador con una conexión TCP al login o al game. Un mensaje de texto es
  * un paquete en cada sentido; el `\n\0` del cliente Flash y el `\0` del servidor los pone y los
  * quita la pasarela. El primer envío TCP es la cabecera PROXY v1 con la IP del navegador. Si se
  * cierra un lado, se cierra el otro.
  */
-class Bridge(private val config: GatewayConfig, private val limiter: ConnectionLimiter) {
+class Bridge(
+    private val config: GatewayConfig,
+    private val limiter: ConnectionLimiter,
+    private val metrics: GatewayMetrics = GatewayMetrics(),
+) {
 
-    suspend fun run(ws: DefaultWebSocketServerSession, target: InetSocketAddress) {
+    private val open = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicInteger>()
+
+    /** WebSockets abiertos por ruta (`login`, `game`), para `pippop_gateway_open`. */
+    fun openByRoute(): Map<String, Int> = open.mapValues { it.value.get() }
+
+    suspend fun run(ws: DefaultWebSocketServerSession, target: InetSocketAddress, route: String = "game") {
         val request = ws.call.request
         val origin = request.headers[HttpHeaders.Origin]
         if (config.allowedOrigins.isNotEmpty() && origin !in config.allowedOrigins) {
+            metrics.rejected.inc("origin")
             ws.close(CloseReason(CloseReason.Codes.VIOLATED_POLICY, "origen no admitido"))
             return
         }
         val ip = resolveClientIp(request.local.remoteAddress, request.headers[HttpHeaders.XForwardedFor], config.trustedProxies)
         if (ip == null) {
+            metrics.rejected.inc("ip")
             ws.close(CloseReason(CloseReason.Codes.PROTOCOL_ERROR, "IP de origen ilegible"))
             return
         }
         val key = ip.hostAddress
         if (!limiter.tryAcquire(key)) {
-            log.warn("{}: demasiadas conexiones abiertas", key)
+            metrics.rejected.inc("tooMany")
+            security.warn("{}: demasiadas conexiones abiertas", key)
             ws.close(CloseReason(CloseReason.Codes.TRY_AGAIN_LATER, "demasiadas conexiones"))
             return
         }
+        metrics.connections.inc(route)
+        val counter = open.computeIfAbsent(route) { java.util.concurrent.atomic.AtomicInteger() }
+        counter.incrementAndGet()
         try {
-            relay(ws, target, ip, request.local.remotePort)
+            relay(ws, target, ip, request.local.remotePort, route)
         } finally {
+            counter.decrementAndGet()
             limiter.release(key)
         }
     }
 
-    private suspend fun relay(ws: DefaultWebSocketServerSession, target: InetSocketAddress, ip: InetAddress, port: Int) {
+    private suspend fun relay(ws: DefaultWebSocketServerSession, target: InetSocketAddress, ip: InetAddress, port: Int, route: String) {
+        val t0 = System.nanoTime()
         val socket = try {
             withContext(IO) {
                 Socket().apply {
@@ -63,11 +83,13 @@ class Bridge(private val config: GatewayConfig, private val limiter: ConnectionL
                 }
             }
         } catch (e: IOException) {
-            log.error("{}: sin conexión con {}: {}", ip.hostAddress, target, e.toString())
+            metrics.rejected.inc("backendDown")
+            log.error("sin conexión con {} ({}): {}", route, target, e.toString())
             ws.close(CloseReason(CloseReason.Codes.TRY_AGAIN_LATER, "servidor no disponible"))
             return
         }
-        log.info("{} -> {} abierta", ip.hostAddress, target)
+        metrics.connectSeconds.observe((System.nanoTime() - t0) / NS_PER_S, route)
+        security.info("{} -> {} abierta", ip.hostAddress, target)
         socket.use {
             val out = socket.getOutputStream()
             coroutineScope {
@@ -79,7 +101,7 @@ class Bridge(private val config: GatewayConfig, private val limiter: ConnectionL
                     }
                     browserToServer(ws, out)
                 } catch (e: IOException) {
-                    log.info("{} -> {}: {}", ip.hostAddress, target, e.toString())
+                    security.info("{} -> {}: {}", ip.hostAddress, target, e.toString())
                 } finally {
                     // Cierra el TCP: el servidor ve el fin de la sesión y el lector se desbloquea.
                     runCatching { socket.shutdownOutput() }
@@ -87,7 +109,7 @@ class Bridge(private val config: GatewayConfig, private val limiter: ConnectionL
                 }
             }
         }
-        log.info("{} -> {} cerrada", ip.hostAddress, target)
+        security.info("{} -> {} cerrada", ip.hostAddress, target)
     }
 
     private suspend fun browserToServer(ws: DefaultWebSocketServerSession, out: java.io.OutputStream) {
@@ -96,7 +118,9 @@ class Bridge(private val config: GatewayConfig, private val limiter: ConnectionL
                 is Frame.Text -> {
                     val text = frame.readText()
                     val reason = rejectClientMessage(text, config.maxClientMessageChars)
+                    metrics.packets.inc("in")
                     if (reason != null) {
+                        metrics.rejected.inc("message")
                         ws.close(CloseReason(CloseReason.Codes.CANNOT_ACCEPT, reason))
                         return
                     }
@@ -122,7 +146,12 @@ class Bridge(private val config: GatewayConfig, private val limiter: ConnectionL
             while (true) {
                 val n = input.read(buf)
                 if (n < 0) break
-                for (packet in splitter.feed(buf, n)) ws.send(Frame.Text(packet))
+                for (packet in splitter.feed(buf, n)) {
+                    val t0 = System.nanoTime()
+                    ws.send(Frame.Text(packet))
+                    metrics.relaySeconds.observe((System.nanoTime() - t0) / NS_PER_S)
+                    metrics.packets.inc("out")
+                }
             }
             CloseReason(CloseReason.Codes.NORMAL, "el servidor cerró la conexión")
         } catch (e: PacketTooLargeException) {
@@ -138,6 +167,7 @@ class Bridge(private val config: GatewayConfig, private val limiter: ConnectionL
     private companion object {
         const val CONNECT_TIMEOUT_MS = 5000
         const val READ_BUFFER = 16 * 1024
+        const val NS_PER_S = 1e9
 
         /** Hilos virtuales: cada conexión bloquea uno en la lectura del socket sin agotar un pool. */
         val IO = Executors.newVirtualThreadPerTaskExecutor().asCoroutineDispatcher()

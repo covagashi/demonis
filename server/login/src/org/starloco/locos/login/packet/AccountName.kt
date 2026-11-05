@@ -1,6 +1,7 @@
 package org.starloco.locos.login.packet
 
 import org.starloco.locos.kernel.Config
+import org.starloco.locos.kernel.LoginMetrics
 import org.starloco.locos.kernel.Main
 import org.starloco.locos.login.LoginClient
 
@@ -12,12 +13,14 @@ object AccountName {
             client.account = Main.database.accountData!!.load(name.lowercase())
             client.account!!.client = client
         } catch (e: Exception) {
+            LoginMetrics.login("unknownAccount", null)
             client.send("AlEf")
             client.kick()
             return
         }
 
         if (client.account == null) {
+            LoginMetrics.login("unknownAccount", null)
             client.send("AlEf")
             client.kick()
             return

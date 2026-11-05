@@ -4,7 +4,8 @@
 {$PIPPOP_DOMAIN} {
 	encode zstd gzip
 
-	@ws path /login /game
+	# Pasarela: WebSockets e informes del cliente web (POST /report, sprint 41).
+	@ws path /login /game /report
 	handle @ws {
 		reverse_proxy 127.0.0.1:{$GATEWAY_PORT}
 	}

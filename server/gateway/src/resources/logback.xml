@@ -1,17 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Logging de la pasarela (sprint 35): consola, nivel con GATEWAY_LOG_LEVEL (INFO por defecto). -->
+<!--
+  Logging de la pasarela (sprints 35 y 41): consola, nivel con GATEWAY_LOG_LEVEL (INFO por defecto).
+  Sprint 41: una línea JSON por evento en ${DEMONIS_LOG_DIR:-Logs/json} (en Docker, server/logs/):
+  gateway-* (lo de la consola), client-* (informes del cliente web, POST /report) y security-gateway-*
+  (aperturas y cierres con la IP del navegador). 14 días de retención. Ver docs/telemetria.md.
+-->
 <configuration>
+  <property name="LOG_DIR" value="${DEMONIS_LOG_DIR:-Logs/json}"/>
   <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
     <encoder>
       <charset>UTF-8</charset>
       <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} -- %msg%n</pattern>
     </encoder>
   </appender>
+  <appender name="JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/gateway-%d{yyyy-MM-dd}.jsonl</fileNamePattern>
+      <maxHistory>14</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+      <cleanHistoryOnStart>true</cleanHistoryOnStart>
+    </rollingPolicy>
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>INFO</level></filter>
+    <encoder class="telemetry.JsonLineEncoder"><service>gateway</service></encoder>
+  </appender>
+  <appender name="CLIENT" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/client-%d{yyyy-MM-dd}.jsonl</fileNamePattern>
+      <maxHistory>14</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+      <cleanHistoryOnStart>true</cleanHistoryOnStart>
+    </rollingPolicy>
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>INFO</level></filter>
+    <encoder class="telemetry.JsonLineEncoder"><service>gateway</service></encoder>
+  </appender>
+  <appender name="SECURITY" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/security-gateway-%d{yyyy-MM-dd}.jsonl</fileNamePattern>
+      <maxHistory>14</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+      <cleanHistoryOnStart>true</cleanHistoryOnStart>
+    </rollingPolicy>
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>INFO</level></filter>
+    <encoder class="telemetry.JsonLineEncoder"><service>gateway</service></encoder>
+  </appender>
+  <appender name="COUNT" class="telemetry.LogEventCounter"/>
 
   <logger name="io.netty" level="WARN"/>
   <logger name="io.ktor" level="WARN"/>
 
+  <logger name="client" level="INFO" additivity="false">
+    <appender-ref ref="CLIENT"/>
+  </logger>
+  <logger name="security" level="INFO" additivity="false">
+    <appender-ref ref="SECURITY"/>
+  </logger>
+
   <root level="${GATEWAY_LOG_LEVEL:-INFO}">
     <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="JSON"/>
+    <appender-ref ref="COUNT"/>
   </root>
 </configuration>

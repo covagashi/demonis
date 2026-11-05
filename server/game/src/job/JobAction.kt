@@ -165,6 +165,7 @@ class JobAction {
         if (!this.isCraft) {
             synchronized(IO) {
                 if (!IO.isInteractive || IO.state != JobConstant.IOBJECT_STATE_FULL) {
+                    JobTelemetry.harvest(P, this.id, "resourceBusy", mapOf("map" to P.getCurMap().getId().toInt(), "cell" to cell.getId().toInt()))
                     P.setDoAction(false)
                     P.getGameClient().removeAction(GA)
                     SocketManager.GAME_SEND_GA_PACKET(P.getGameClient(), "", "0", "", "")
@@ -209,6 +210,13 @@ class JobAction {
         if (isCraft || harvestAction !== action || player !== owner) return false
         if (!success || owner.getCurMap() !== harvestMap || owner.getFight() != null
                 || System.currentTimeMillis() - harvestStarted < time - 500) {
+            val reason = when {
+                !success -> "clientCancel"
+                owner.getCurMap() !== harvestMap -> "mapChanged"
+                owner.getFight() != null -> "fight"
+                else -> "tooEarly"
+            }
+            JobTelemetry.harvest(owner, this.id, reason, mapOf("elapsedMs" to System.currentTimeMillis() - harvestStarted, "timeMs" to time))
             owner.getGameClient().cancelHarvest()
         } else {
             SM!!.endAction(owner, harvestObject!!, action, harvestCell!!)
@@ -289,13 +297,17 @@ class JobAction {
             }
 
 
-            val T = World.world.getObjTemplate(tID) ?: return
+            val T = World.world.getObjTemplate(tID) ?: run {
+                JobTelemetry.harvest(player, this.id, "noTemplate", mapOf("template" to tID))
+                return
+            }
             val O = T.createNewItem(qua, false, 0)
 
             if (player.addObjet(O!!, true))
                 World.world.addGameObject(O, true)
             SocketManager.GAME_SEND_IQ_PACKET(player, player.getId(), qua)
             SocketManager.GAME_SEND_Ow_PACKET(player)
+            JobTelemetry.harvest(player, this.id, "ok", mapOf("template" to tID, "quantity" to qua))
 
             if (player.getMetierBySkill(this.id)!!.get_lvl() >= 30 && Formulas.getRandomValue(1, 15) > 14) {
                 for (protector in JobConstant.JOB_PROTECTORS) {
@@ -324,7 +336,7 @@ class JobAction {
         var repeat = repeat
         if (!this.isCraft) return
         if (!DemonisJobs.atWorkshop(this.player, this.id)) {
-            rejectMagingAttempt("Este taller no es accesible desde tu posición actual."); return
+            rejectMagingAttempt("Este taller no es accesible desde tu posición actual.", "workshop"); return
         }
 
         if (this.id == 1 || this.id == 113 || this.id == 115 || this.id == 116 || this.id == 117 || this.id == 118 || this.id == 119 || this.id == 120 || (this.id in 163..169)) {
@@ -336,7 +348,7 @@ class JobAction {
             repeat = 1
         }
         if (repeat < 1 || ingredients.isEmpty() || ingredients.size > min) {
-            rejectMagingAttempt("Receta vacía o número de casillas superior al nivel del oficio."); return
+            rejectMagingAttempt("Receta vacía o número de casillas superior al nivel del oficio.", "slots"); return
         }
         for (e in ingredients.entries) {
             val item = World.world.getGameObject(e.key)
@@ -344,17 +356,17 @@ class JobAction {
             if (item == null || !player.hasItemGuid(e.key) || e.value <= 0
                     || required > item.getQuantity() || required > Integer.MAX_VALUE
                     || item.getPosition() != Constant.ITEM_POS_NO_EQUIPED) {
-                rejectMagingAttempt("Ingredientes inválidos o cantidades insuficientes."); return
+                rejectMagingAttempt("Ingredientes inválidos o cantidades insuficientes.", "ingredients"); return
             }
             if (item.getTemplate().getId() == 7508 && (SM == null || SM!!.get_lvl() < 100)) {
-                rejectMagingAttempt("Se requiere el nivel 100 para firmar un objeto."); return
+                rejectMagingAttempt("Se requiere el nivel 100 para firmar un objeto.", "signLevel"); return
             }
         }
         val items = HashMap<Int, Int>()
         //se ajoutes los ingrediente a una lista
         for (e in this.ingredients.entries) {
             if (!this.player.hasItemGuid(e.key)) {
-                SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                failCraft("itemMissing")
                 return
             }
             val obj = World.world.getGameObject(e.key)
@@ -373,13 +385,13 @@ class JobAction {
         if (!isUnjobSkill) {
             val SM = this.player.getMetierBySkill(this.id)
             if (SM == null || SM !== this.SM || ingredients.size > JobConstant.getTotalCaseByJobLevel(SM.get_lvl())) {
-                rejectMagingAttempt("Oficio ausente o nivel insuficiente para esta receta."); return
+                rejectMagingAttempt("Oficio ausente o nivel insuficiente para esta receta.", "jobLevel"); return
             }
             val templateId = World.world.getObjectByIngredientForJob(SM.template.getListBySkill(this.id)!!, items)
             //Recette no existante o no adapté al oficio
             if (templateId == -1 || !SM.template.canCraft(this.id, templateId)) {
                 this.lastCaftID.add(templateId)
-                SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                failCraft("noRecipe", items)
                 SocketManager.GAME_SEND_IO_PACKET_TO_MAP(this.player.getCurMap(), this.player.getId(), "-")
                 this.ingredients.clear()
                 return
@@ -387,13 +399,13 @@ class JobAction {
             // se los elimina que Si es bueno para todos
             for (e in this.ingredients.entries) {
                 val obj = World.world.getGameObject(e.key) ?: run {
-                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                    failCraft("itemGone")
                     return
                 }
                 if (obj.getQuantity() < e.value * repeat) {
                     this.player.sendMessage("Te falta " + Math.abs(obj.getQuantity() - e.value * repeat) + "*" + obj.getTemplate().getName() + " para fabricar " + repeat + "*" + World.world.getObjTemplate(templateId)!!.getName())
                     this.success = false
-                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                    failCraft("notEnough")
                     return
                 }
             }
@@ -401,11 +413,11 @@ class JobAction {
             // Está bien para todos
             for (e in this.ingredients.entries) {
                 val obj = World.world.getGameObject(e.key) ?: run {
-                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                    failCraft("itemGone")
                     return
                 }
                 if (obj.getQuantity() < e.value * repeat) {
-                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                    failCraft("notEnough")
                     return
                 }
 
@@ -436,6 +448,7 @@ class JobAction {
             if (repeat > 1) {
                 isMassiveCraft = true
             }
+            JobTelemetry.crafted(this.player, this.id, templateId, success, repeat, this.ingredients.size)
             if (Logging.USE_LOG)
                 Logging.getInstance().write("Craft", this.player.getName() + " a fabricar con " + (if (success) "SUCCES" else "ECHEC") + " el objeto " + templateId + " (" + World.world.getObjTemplate(templateId)!!.getName() + ") " + repeat + "fois")
 
@@ -490,7 +503,7 @@ class JobAction {
             val templateId = World.world.getObjectByIngredientForJob(World.world.getMetier(this.id)!!.getListBySkill(this.id)!!, items)
 
             if (templateId == -1 || !World.world.getMetier(this.id)!!.canCraft(this.id, templateId)) {
-                SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                failCraft("noRecipe", items)
                 SocketManager.GAME_SEND_IO_PACKET_TO_MAP(this.player.getCurMap(), this.player.getId(), "-")
                 this.ingredients.clear()
                 return
@@ -499,13 +512,13 @@ class JobAction {
             // se los elimina que Si es bueno para todos
             for (e in this.ingredients.entries) {
                 val obj = World.world.getGameObject(e.key) ?: run {
-                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                    failCraft("itemGone")
                     return
                 }
                 if (obj.getQuantity() < e.value * repeat) {
                     this.player.sendMessage("Te falta " + Math.abs(obj.getQuantity() - e.value * repeat) + "*" + obj.getTemplate().getName() + " para fabricar " + repeat + "*" + World.world.getObjTemplate(templateId)!!.getName())
                     this.success = false
-                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                    failCraft("notEnough")
                     return
                 }
             }
@@ -513,11 +526,11 @@ class JobAction {
             // Está bien para todos
             for (e in this.ingredients.entries) {
                 val obj = World.world.getGameObject(e.key) ?: run {
-                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                    failCraft("itemGone")
                     return
                 }
                 if (obj.getQuantity() < e.value * repeat) {
-                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+                    failCraft("notEnough")
                     return
                 }
 
@@ -539,6 +552,7 @@ class JobAction {
             if (repeat > 1) {
                 isMassiveCraft = true
             }
+            JobTelemetry.crafted(this.player, this.id, templateId, success, repeat, this.ingredients.size)
             if (Logging.USE_LOG)
                 Logging.getInstance().write("Craft", this.player.getName() + " a fabricar con " + (if (success) "SUCCES" else "ECHEC") + " el objeto " + templateId + " (" + World.world.getObjTemplate(templateId)!!.getName() + ") " + repeat + "fois")
 
@@ -831,7 +845,15 @@ class JobAction {
         return Math.abs(number) % 10
     }
 
-    private fun rejectMagingAttempt(message: String?) {
+    /** `EcEI` de una fabricación con su motivo para la telemetría (sprint 41). */
+    private fun failCraft(reason: String, items: Map<Int, Int>? = null) {
+        JobTelemetry.rejected(this.player, "craft", this.id, reason,
+            if (items == null) emptyMap() else mapOf("recipe" to JobTelemetry.recipe(items)))
+        SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")
+    }
+
+    private fun rejectMagingAttempt(message: String?, reason: String = "maging") {
+        JobTelemetry.rejected(this.player, "craft", this.id, reason, mapOf("message" to message))
         if (message != null && !message.isEmpty())
             this.player.sendMessage(message)
         SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI")

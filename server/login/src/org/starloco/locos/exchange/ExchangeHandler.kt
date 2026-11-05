@@ -24,7 +24,7 @@ class ExchangeHandler : IoHandler {
 
     override fun messageReceived(arg0: IoSession, arg1: Any) {
         val string = String((arg1 as IoBuffer).array())
-        Console.instance!!.write("eSession " + arg0.id + " < " + string)
+        Console.instance!!.trace("eSession " + arg0.id + " < " + string)
 
         val client = arg0.attachment as ExchangeClient
         val message = bufferToString(arg1)
@@ -44,11 +44,11 @@ class ExchangeHandler : IoHandler {
         val message = bufferToString(arg1)
         val client = arg0.attachment as ExchangeClient
         this.setLogged(arg0, "messageSent : $message")
-        Console.instance!!.write("eSession " + arg0.id + " > " + message)
+        Console.instance!!.trace("eSession " + arg0.id + " > " + message)
     }
 
     override fun sessionClosed(arg0: IoSession) {
-        Console.instance!!.write("eSession " + arg0.id + " closed")
+        Console.instance!!.trace("eSession " + arg0.id + " closed")
         if (arg0.getAttribute("client") is ExchangeClient) {
             val client = arg0.getAttribute("client") as ExchangeClient
             client.server!!.state = 0
@@ -57,7 +57,7 @@ class ExchangeHandler : IoHandler {
     }
 
     override fun sessionCreated(arg0: IoSession) {
-        Console.instance!!.write("eSession " + arg0.id + " created")
+        Console.instance!!.trace("eSession " + arg0.id + " created")
         arg0.attachment = ExchangeClient(arg0)
 
         val ioBuffer = IoBuffer.allocate(2048)
@@ -70,7 +70,7 @@ class ExchangeHandler : IoHandler {
 
     override fun sessionIdle(arg0: IoSession, arg1: IdleStatus) {
         this.setLogged(arg0, "sessionIdle")
-        Console.instance!!.write("eSession " + arg0.id + " idle")
+        Console.instance!!.trace("eSession " + arg0.id + " idle")
     }
 
     override fun inputClosed(session: IoSession) {
@@ -100,6 +100,8 @@ class ExchangeHandler : IoHandler {
     private fun setLogged(arg0: IoSession, msg: String) {
         val client = arg0.attachment as ExchangeClient
         // S04: una conexión que se corta antes de identificarse (healthcheck) no tiene servidor.
-        Logging.getInstance().write("Game", msg + " -> " + client.server?.id)
+        // Sprint 41: esas no se auditan (una cada 5 s llenaba el fichero).
+        val server = client.server ?: return
+        Logging.getInstance().write("Game", msg + " -> " + server.id)
     }
 }

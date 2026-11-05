@@ -22,6 +22,10 @@ data class GatewayConfig(
     val maxTotal: Int = 4000,
     val maxClientMessageChars: Int = 8192,
     val maxServerPacketBytes: Int = 4 * 1024 * 1024,
+    /** Informes del cliente (`POST /report`, sprint 41): tamaño del lote y eventos por minuto por IP. */
+    val maxReportBytes: Int = 32 * 1024,
+    val reportsPerMinute: Int = 30,
+    val reportsBurst: Int = 60,
 ) {
     companion object {
         fun fromEnv(env: Map<String, String> = System.getenv()): GatewayConfig {
@@ -45,6 +49,8 @@ data class GatewayConfig(
                 maxPerIp = int("GATEWAY_MAX_PER_IP", d.maxPerIp),
                 maxTotal = int("GATEWAY_MAX_TOTAL", d.maxTotal),
                 maxClientMessageChars = int("GATEWAY_MAX_MESSAGE", d.maxClientMessageChars),
+                reportsPerMinute = int("GATEWAY_REPORTS_PER_MINUTE", d.reportsPerMinute),
+                reportsBurst = int("GATEWAY_REPORTS_BURST", d.reportsBurst),
             )
         }
     }

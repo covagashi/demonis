@@ -1,0 +1,3 @@
+# Sin plugins propios (sprint 41); el fichero evita el aviso de carpeta inexistente.
+apiVersion: 1
+apps: []

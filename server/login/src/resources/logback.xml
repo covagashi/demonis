@@ -1,21 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Logging del login (sprint S04). Todo va a la consola: en Docker es `docker compose logs login`.
+  Logging del login (sprints S04 y 41). Consola: `docker compose logs login`.
   Hasta S04 el login apagaba el logger raíz tras arrancar y no registraba ni los errores; ahora el
   raíz queda en WARN y solo la consola y el arranque (kernel) hablan en INFO.
   Nivel general con DEMONIS_LOG_LEVEL (WARN por defecto). Otro fichero: -Dlogback.configurationFile=...
+  Sprint 41 (T1): además de la consola, una línea JSON por evento en ${DEMONIS_LOG_DIR:-Logs/json}
+  (en Docker, server/logs/), un fichero por día y 14 días de retención (telemetry.JsonLineEncoder).
+  El MDC pone account, player y session cuando los hay. Ficheros: <servicio>-AAAA-MM-DD.jsonl (todo
+  lo que va a la consola), audit-* (categorías de kernel/Logging.kt: objetos, chat, oficios...) y
+  security-* (lo único que guarda IP). Ver docs/telemetria.md en la raíz del monorepo.
 -->
 <configuration>
+  <property name="LOG_DIR" value="${DEMONIS_LOG_DIR:-Logs/json}"/>
   <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
     <encoder>
       <charset>UTF-8</charset>
       <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} -- %msg%n</pattern>
     </encoder>
   </appender>
+  <appender name="JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/login-%d{yyyy-MM-dd}.jsonl</fileNamePattern>
+      <maxHistory>14</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+      <cleanHistoryOnStart>true</cleanHistoryOnStart>
+    </rollingPolicy>
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>INFO</level></filter>
+    <encoder class="telemetry.JsonLineEncoder"><service>login</service></encoder>
+  </appender>
+  <appender name="AUDIT" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/audit-login-%d{yyyy-MM-dd}.jsonl</fileNamePattern>
+      <maxHistory>14</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+      <cleanHistoryOnStart>true</cleanHistoryOnStart>
+    </rollingPolicy>
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>INFO</level></filter>
+    <encoder class="telemetry.JsonLineEncoder"><service>login</service></encoder>
+  </appender>
+  <appender name="SECURITY" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/security-login-%d{yyyy-MM-dd}.jsonl</fileNamePattern>
+      <maxHistory>14</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+      <cleanHistoryOnStart>true</cleanHistoryOnStart>
+    </rollingPolicy>
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>INFO</level></filter>
+    <encoder class="telemetry.JsonLineEncoder"><service>login</service></encoder>
+  </appender>
+  <appender name="COUNT" class="telemetry.LogEventCounter"/>
 
   <logger name="org.starloco.locos.kernel" level="INFO"/>
+  <logger name="login.auth" level="INFO"/>
+
+  <logger name="audit" level="INFO" additivity="false">
+    <appender-ref ref="AUDIT"/>
+  </logger>
+  <logger name="security" level="INFO" additivity="false">
+    <appender-ref ref="SECURITY"/>
+  </logger>
 
   <root level="${DEMONIS_LOG_LEVEL:-WARN}">
     <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="JSON"/>
+    <appender-ref ref="COUNT"/>
   </root>
 </configuration>

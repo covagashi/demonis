@@ -8,7 +8,9 @@ plugins {
 subprojects {
     apply plugin: 'java'
     apply plugin: 'org.jetbrains.kotlin.jvm'
-    apply plugin: 'application'
+    // telemetry es una biblioteca (sprint 41): sin aplicación ni distribución.
+    def isLibrary = project.name == 'telemetry'
+    if (!isLibrary) apply plugin: 'application'
     apply plugin: 'io.gitlab.arturbosch.detekt'
     apply plugin: 'org.jlleitschuh.gradle.ktlint'
 
@@ -49,7 +51,7 @@ subprojects {
 
     dependencies {
         // La pasarela (gateway) no usa MINA ni base de datos.
-        if (project.name != 'gateway') {
+        if (project.name != 'gateway' && !isLibrary) {
             implementation 'org.apache.mina:mina-core:2.2.8'
             implementation 'com.zaxxer:HikariCP:6.2.1'
         }
@@ -86,6 +88,9 @@ subprojects {
     }
 
     // La imagen Docker usa `installDist` (bin/<proyecto> + lib/). Los zip/tar no hacen falta.
-    tasks.named('distZip') { enabled = false }
-    tasks.named('distTar') { enabled = false }
+    if (!isLibrary) {
+        tasks.named('distZip') { enabled = false }
+        tasks.named('distTar') { enabled = false }
+        dependencies { implementation project(':telemetry') }
+    }
 }

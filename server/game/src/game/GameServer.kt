@@ -30,6 +30,9 @@ class GameServer private constructor() {
     private val acceptor: IoAcceptor
     private var status: Int = 0
 
+    /** Conexiones abiertas (métrica `pippop_game_sessions`, sprint 41). */
+    fun openSessions(): Int = acceptor.managedSessionCount
+
     init {
         val a = NioSocketAcceptor()
         // SO_REUSEADDR : permite re-bind inmediatamente después parada sin esperar que el puerto
@@ -74,7 +77,7 @@ class GameServer private constructor() {
             acceptor.dispose()
         }
         World.sendWebhookInformationsServeur("El servidor está apagado por mantenimiento")
-        log.error("El servidor de juego se ha detenido.")
+        log.info("El servidor de juego se ha detenido.")
     }
 
     fun setState(state: Int) {

@@ -49,7 +49,7 @@ class JobStat(val id: Int, val template: Job, lvl: Int, xp: Long) {
                 return
             }
         }
-        DemonisJobs.refuse(P, GA, "Nivel de oficio insuficiente para esta acción.")
+        DemonisJobs.refuse(P, GA, "Nivel de oficio insuficiente para esta acción.", "jobLevel", id)
     }
 
     fun clearAction(action: JobAction) {

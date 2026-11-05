@@ -45,7 +45,8 @@ object DemonisJobs {
     }
 
     @JvmStatic
-    fun refuse(player: Player, action: GameAction, message: String) {
+    fun refuse(player: Player, action: GameAction, message: String, reason: String = "refused", skill: Int = -1) {
+        JobTelemetry.rejected(player, "use", skill, reason, mapOf("message" to message))
         if (player.gameClient != null) {
             player.gameClient.removeAction(action)
             SocketManager.GAME_SEND_GA_PACKET(player.gameClient, "", "0", "", "")
@@ -63,15 +64,23 @@ object DemonisJobs {
         if (player.fight != null || player.isDead().toInt() != 0 || player.isBusyForJob()
             || player.exchangeAction != null || player.curJobAction != null || player.doAction
         ) {
-            refuse(player, action, "Imposible ejercer un oficio en tu estado actual."); return false
+            val state = when {
+                player.fight != null -> "fight"
+                player.isDead().toInt() != 0 -> "dead"
+                player.exchangeAction != null -> "exchange"
+                player.curJobAction != null -> "jobAction"
+                player.doAction -> "doAction"
+                else -> "busy"
+            }
+            refuse(player, action, "Imposible ejercer un oficio en tu estado actual.", "state:$state", skill); return false
         }
         if (cell == null || cell.`object` == null || !cell.canDoAction(skill)) {
-            refuse(player, action, "Este recurso o taller no permite esta acción."); return false
+            refuse(player, action, "Este recurso o taller no permite esta acción.", "cell", skill); return false
         }
         val job = player.getMetierBySkill(skill)
         val technical = skill == 22 || skill == 110 || skill == 121 || skill == 151
         if (job == null && !technical) {
-            refuse(player, action, "Oficio ausente o nivel de oficio insuficiente para esta acción."); return false
+            refuse(player, action, "Oficio ausente o nivel de oficio insuficiente para esta acción.", "noJob", skill); return false
         }
         val work = job?.getJobActionBySkill(skill)
         val range =
@@ -80,15 +89,15 @@ object DemonisJobs {
         val adjacentHarvest = work != null && !work.isCraft() && job.template.id != 36
         val fromCell = player.curCell
         if (fromCell == null || !withinInteractionRange(player.curMap, fromCell.id, cell, range, adjacentHarvest)) {
-            refuse(player, action, "Estás demasiado lejos del recurso o del taller."); return false
+            refuse(player, action, "Estás demasiado lejos del recurso o del taller.", "distance", skill); return false
         }
         if (work != null && !work.isCraft() && (!cell.`object`!!.isInteractive || cell.`object`!!.state != JobConstant.IOBJECT_STATE_FULL)) {
-            refuse(player, action, "Este recurso no está disponible actualmente."); return false
+            refuse(player, action, "Este recurso no está disponible actualmente.", "resourceBusy", skill); return false
         }
         if (player.podUsed > player.maxPod
             || (player.mount != null && player.mount!!.getActualPods() > player.mount!!.getMaxPods())
         ) {
-            refuse(player, action, "Tu inventario o tu montura están demasiado cargados para ejercer este oficio."); return false
+            refuse(player, action, "Tu inventario o tu montura están demasiado cargados para ejercer este oficio.", "pods", skill); return false
         }
         return true
     }

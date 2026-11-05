@@ -9,9 +9,11 @@ COPY gradle ./gradle
 COPY game/build.gradle game/build.gradle
 COPY login/build.gradle login/build.gradle
 COPY gateway/build.gradle gateway/build.gradle
+COPY telemetry/build.gradle telemetry/build.gradle
 # Descarga la distribución de Gradle y las dependencias en una capa que se cachea mientras
 # no cambien los build.gradle (builder clásico de Docker: sin BuildKit).
 RUN ./gradlew --no-daemon -q dependencies > /dev/null || true
+COPY telemetry/src telemetry/src
 COPY game/src game/src
 COPY login/src login/src
 RUN ./gradlew --no-daemon -q :game:installDist :login:installDist \

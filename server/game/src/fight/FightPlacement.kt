@@ -45,6 +45,7 @@ fun Fight.startFightOnce() {
     if(!feature.gladiatrool.GladiaRuntime.prepareCombat(this))return
     this.launchTime = -1
     this.startTime = System.currentTimeMillis()
+    game.GameMetrics.fightStarted(getType())
     if (this.collector != null && !this.collectorProtect) {
         val protectors: ArrayList<Player> = ArrayList(collector!!.defenserId.values)
         for (player in protectors) {

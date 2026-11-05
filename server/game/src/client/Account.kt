@@ -557,6 +557,7 @@ class Account(guid: Int, name: String, pseudo: String,
     }
 
     fun disconnect(player: Player) {
+        feature.telemetry.PlaySessions.end(player)
         if (this.gameClient != null) this.gameClient!!.cancelHarvest()
         Database.getStatics().accountData.setLogged(this.id, 0)
         Database.getStatics().playerData.updateAllLogged(this.id, 0)

@@ -24,6 +24,9 @@ repos que Devin dejó separados (`demonis-kotlin` + `dofus-kotlin`):
 game/            — game server Demonis (:5555, protocolo 1.43.7)
 login/           — login server Demonis (:1135, :6667)
 gateway/         — pasarela WebSocket para el navegador (:8090, sprint 35)
+telemetry/       — biblioteca de métricas Prometheus y logs JSON (sprint 41)
+logs/            — logs JSON de login, game y pasarela en Docker (no versionado)
+tools/telemetria/— resumen de los logs para depurar (node tools/telemetria/resumen.mjs)
 management-web/  — panel de administración (TypeScript, :8080)
 tools/smoke/     — smoke tests headless (Python, sin dependencias)
 starloco/        — referencia StarLoco 1.39 Kotlin (excluida del build)
@@ -89,6 +92,20 @@ Sin agresiones (sprint 40): los grupos de monstruos no lanzan combate por distan
 jugadores están desactivadas. El PvP se juega en el Kolizeum.», `options.playerAggression`). Las dos
 vienen apagadas; prismas y percepteurs se siguen atacando. Con la agresión entre jugadores apagada,
 bajar las alas no cuesta honor. Sustituye a la antigua `monster.aggression.enabled`.
+
+## Telemetría y logs (sprint 41)
+
+Login, game y pasarela escriben una línea JSON por evento en `logs/` (14 días) y exponen `/metrics`
+en `127.0.0.1:9102`, `:9101` y `:9103`. La pasarela recibe en `POST /report` los errores y problemas
+de juego del cliente web (`logs/client-*.jsonl`). Prometheus y Grafana, con los tableros «salud» y
+«juego» y alertas a Discord (`DISCORD_WEBHOOK_URL`):
+
+```bash
+docker compose --profile telemetria up -d prometheus grafana   # http://127.0.0.1:3000
+node tools/telemetria/resumen.mjs --horas 2                      # errores agrupados, oficios, cliente
+```
+
+Qué se recoge y para qué: `../docs/telemetria.md`.
 
 ## Sin Docker
 
