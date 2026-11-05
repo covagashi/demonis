@@ -12,7 +12,7 @@ object CraftIngredients {
 
     @JvmStatic
     fun allocate(recipe: Map<Int, Int>, available: Collection<Stock>): List<Take> {
-        require(recipe.isNotEmpty()) { "Recette vide." }
+        require(recipe.isNotEmpty()) { "Receta vacía." }
         val ordered = ArrayList(available)
         ordered.sortWith(compareBy<Stock> { it.bank }.thenBy { it.id })
         val ids = HashSet<Long>()
@@ -20,7 +20,7 @@ object CraftIngredients {
         val result = ArrayList<Take>()
         for ((template, need) in TreeMap(recipe)) {
             var remaining = need
-            require(remaining > 0) { "Recette invalide." }
+            require(remaining > 0) { "Receta no válida." }
             for (s in ordered) {
                 if (s.template == template && remaining > 0) {
                     val n = Math.min(remaining, s.quantity)
@@ -28,7 +28,7 @@ object CraftIngredients {
                     remaining -= n
                 }
             }
-            require(remaining == 0) { "Ressources insuffisantes dans le sac et la banque." }
+            require(remaining == 0) { "Recursos insuficientes en la mochila y el banco." }
         }
         return result
     }

@@ -18,7 +18,7 @@ object GladiaKarnage {
         try {
             n = Integer.parseInt(raw)
         } catch (e: NumberFormatException) {
-            throw IllegalStateException("Formule Karnage mal formée")
+            throw IllegalStateException("Fórmula de Karnage mal formada")
         }
         if (n < 1 || n > 1000) throw IllegalStateException("Diviseur Karnage hors limites")
         val status = p.getProperty(full + ".status", "LOCAL_COMPATIBILITY")

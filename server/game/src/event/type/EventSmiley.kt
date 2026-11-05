@@ -118,7 +118,7 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
 
             this.initializeTurn((3000 + 1000 * this.count).toShort())
             Event.wait(1500 + 650 * this.count)
-            SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "Rien ne va plus !")
+            SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "¡No va más!")
             Event.wait(1500 + 650 * this.count)
             SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "¡Las apuestas están hechas!")
             this.state = 0
@@ -140,7 +140,7 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
                         nbPlayers--
                     } else {
                         pair.second.clear()
-                        pair.first.sendMessage("(<b>Infos</b>) : Bien joué camarade !")
+                        pair.first.sendMessage("(<b>Infos</b>) : ¡Bien jugado, compañero!")
                     }
                 } else {
                     this.kickPlayer(pair.first)

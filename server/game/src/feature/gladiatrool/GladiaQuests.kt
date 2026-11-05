@@ -138,7 +138,7 @@ class GladiaQuests private constructor(private val policy: GladiaPolicy) {
     fun claimMarathon(state: GladiaState, npc: Int, now: Instant) {
         requireQuest(npc == 1455, "Reclamación ante Timmy requerida")
         val q = state.quests["marathon"]
-        requireQuest(q != null && q.active && now.toEpochMilli() >= q.acceptedAt && q.expiresAt > now.toEpochMilli() && q.completed.containsAll(q.objectives) && !q.objectives.isEmpty(), "Marathon incomplet ou cycle expiré")
+        requireQuest(q != null && q.active && now.toEpochMilli() >= q.acceptedAt && q.expiresAt > now.toEpochMilli() && q.completed.containsAll(q.objectives) && !q.objectives.isEmpty(), "Maratón incompleto o ciclo caducado")
         requireQuest(state.questClaims.add("marathon:" + q!!.cycle), "Maratón ya pagado")
         state.gladiatons = Math.addExact(state.gladiatons, q.rewardGladiatons)
         if (q.valiant) state.valiantMedals = Math.addExact(state.valiantMedals, q.rewardMedals) else state.oldMedals = Math.addExact(state.oldMedals, q.rewardMedals)

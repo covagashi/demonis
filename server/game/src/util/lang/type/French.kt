@@ -20,7 +20,7 @@ object French : AbstractLang() {
         //1
         this.sentences.add(index, "Los caracteres punto y coma, chevrones y tilde están desactivados."); index++
         //2
-        this.sentences.add(index, "Tu dois attendre encore #1 seconde(s)."); index++
+        this.sentences.add(index, "Debes esperar #1 segundo(s) más."); index++
         //3
         this.sentences.add(index, "Has activado el canal general."); index++
         //4
@@ -32,13 +32,13 @@ object French : AbstractLang() {
         //7
         this.sentences.add(index, "No estás bloqueado.."); index++
         //8
-        this.sentences.add(index, "<b>" + Config.INSTANCE.SERVER_NAME + " - <a href='" + Config.INSTANCE.url + "'>Site</a></b>\nEn ligne depuis : #1j #2h #3m #4s."); index++
+        this.sentences.add(index, "<b>" + Config.INSTANCE.SERVER_NAME + " - <a href='" + Config.INSTANCE.url + "'>Web</a></b>\nEn línea desde : #1j #2h #3m #4s."); index++
         //9
-        this.sentences.add(index, "\nJoueurs en ligne : #1"); index++
+        this.sentences.add(index, "\nJugadores en línea : #1"); index++
         //10
-        this.sentences.add(index, "\nJoueurs uniques en ligne : #1"); index++
+        this.sentences.add(index, "\nJugadores únicos en línea : #1"); index++
         //11
-        this.sentences.add(index, "\nRecord de connexion : #1"); index++
+        this.sentences.add(index, "\nRécord de conexiones : #1"); index++
         //12
         this.sentences.add(index, "Los comandos disponibles son :\n"
                 + "<b>.infos</b> - Permite obtener información sobre el servidor.\n"
@@ -53,9 +53,9 @@ object French : AbstractLang() {
 
                 "<b>.transfert</b> - Requiere estar en tu banco y permite transferir todos tus recursos.\n" +
                 "<b>.groupe</b> - Agrupa tus mulas.\n" +
-                "<b>.demorph</b> - Remet votre apparence normal.\n"); index++
+                "<b>.demorph</b> - Restablece tu apariencia normal.\n"); index++
         //13
-        this.sentences.add(index, "Puedes votar desde ya, <b><a href='" + Config.INSTANCE.url + "'>clique ici</a></b> !"); index++
+        this.sentences.add(index, "Puedes votar desde ya, <b><a href='" + Config.INSTANCE.url + "'>haz clic aquí</a></b> !"); index++
         //14
         this.sentences.add(index, "Ya no puedes combatir hasta nueva orden."); index++
         //15
@@ -67,7 +67,7 @@ object French : AbstractLang() {
                 + "<b>.commandevip</b> - Permite mostrar los comandos VIP.\n"
                 + "<b>.commandebuy</b> - Permite mostrar los comandos de pago."); index++
         //17
-        this.sentences.add(index, "<b>***COMMANDES STANDARD***</b> disponibles sont :\n"
+        this.sentences.add(index, "<b>***COMANDOS ESTÁNDAR***</b> disponibles :\n"
                 + "<b>.infos</b> - Permite obtener información sobre el servidor.\n"
                 + "<b>.deblo</b> - Permite desbloquearte de una casilla no transitable.\n"
                 + "<b>.fightdeblo</b> - Permite desbloquearte en combate (pasa el turno).\n"
@@ -79,13 +79,13 @@ object French : AbstractLang() {
                 + "<b>.save</b> - Permite guardar tu personaje.\n"
                 + "<b>.all</b> - Permite enviar un mensaje a todos los jugadores.\n"
                 + "<b>.noall</b> - Permite dejar de recibir los mensajes globales.\n"
-                + "<b>.banque</b> - Ouvre votre banque.(payant si non VIP)\n"
+                + "<b>.banque</b> - Abre tu banco (de pago si no eres VIP).\n"
                 + "<b>.noitems</b> - Permite impedir el drop de objetos.\n"
                 + "<b>.noblackitems</b> - Permite impedir el drop de objetos aleatorios.\n"
                 + "<b>.boutique</b> - Permite mostrar los objetos de la tienda.\n"
                 + "<b>.points</b> - Permite mostrar tus puntos de tienda.\n"); index++
         //18
-        this.sentences.add(index, "<b>***COMMANDES MAITRE***</b> disponibles sont :\n"
+        this.sentences.add(index, "<b>***COMANDOS DE MAESTRO***</b> disponibles :\n"
                 + "<b>.multi</b> - Permite agrupar/Maestro/Tp/OneWindows a todos tus personajes.\n"
                 + "<b>.groupe</b> - Permite agrupar a todos tus personajes.\n"
                 + "<b>.tp</b> - Permite teletransportar a tus personajes a tu mapa.\n"
@@ -93,21 +93,21 @@ object French : AbstractLang() {
                 + "<b>.onewindows</b> - Permite jugar todos tus personajes desde el maestro en combate.\n"
                 + "<b>.ipdrop</b> - Permite recoger los drops de tus esclavos.\n"
                 + "<b>.getmaster</b> - Permite mostrar quién es tu maestro.\n"
-                + "<b>.getslave</b> - Permet d'afficher tes esclaves.\n"
-                + "<b>.resetmaitre</b> - Si tu es maitre, libères tes esclaves.\n"
-                + "<b>.pass</b> - Permet de passer ton tour automatiquement.\n"
+                + "<b>.getslave</b> - Permite mostrar tus esclavos.\n"
+                + "<b>.resetmaitre</b> - Si eres maestro, libera a tus esclavos.\n"
+                + "<b>.pass</b> - Permite pasar tu turno automáticamente.\n"
                 + "<b>.slavepass</b> - Permite poner en estado pasa-turno a todos sus esclavos."); index++
         //19
-        this.sentences.add(index, "<b>***COMMANDES VIP***</b> disponibles sont :\n"
-                + "<b>.banque</b> - Permet d'ouvrir la banque gratuitement.\n"
+        this.sentences.add(index, "<b>***COMANDOS VIP***</b> disponibles :\n"
+                + "<b>.banque</b> - Permite abrir el banco gratis.\n"
                 + "<b>.refreshMobs</b> - Permite refrescar los monstruos del mapa.\n"
                 + "<b>.zaap</b> - Permite abrir la lista de zaaps."); index++
         // + "<b>.zaap</b> - permite abrir la banco."
         //20
-        this.sentences.add(index, "<b>***COMMANDES PAYANTES***</b> disponibles sont :\n"
-                + "<b>.parcho</b> - (100PB) Permet de te parcho 101 partout.\n"
+        this.sentences.add(index, "<b>***COMANDOS DE PAGO***</b> disponibles :\n"
+                + "<b>.parcho</b> - (100PB) Añade 101 a todas las características.\n"
                 + "<b>.spellboost</b> - (50PB) Da 15 puntos de hechizo.\n"
-                + "<b>.vip</b> - (400PB) Permet de passer VIP.\n"); index++
+                + "<b>.vip</b> - (400PB) Activa el modo VIP.\n"); index++
         //+ "<b>.objivants</b> - (100PB) Da capa y cofia objivants."
         //21
         this.sentences.add(index, "Tienes que esperar 1 minuto antes de poder retransformarte."); index++

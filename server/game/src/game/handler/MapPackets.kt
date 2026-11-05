@@ -255,7 +255,7 @@ class MapPackets(private val client: GameClient) {
         try {
             val player = this.player!!
             // Upstream 1.8.102 (GameClient.java:1411-1418).
-            if (!client.soulStoneClient) { player.sendMessage("Client Demonis à mettre à jour."); return }
+            if (!client.soulStoneClient) { player.sendMessage("Hay que actualizar el cliente Demonis."); return }
             val packetSplit = java.util.regex.Pattern.compile("\\|").split(packet)
             val nb = (packetSplit[0]).toInt()
             val name = packetSplit[1]

@@ -106,7 +106,7 @@ object GladiaLegacyShop {
             storage(c, tables.pets)
             if (template == 30402) require(stats!!.isEmpty(), "Mascota cosmética con bonus rechazada")
         }
-        require(inventory != null && inventory.length < 1000000, "Inventaire absent ou trop long")
+        require(inventory != null && inventory.length < 1000000, "Inventario ausente o demasiado largo")
         val refs = HashSet<Long>()
         for (token in inventory!!.javaSplit("|")) if (!token.isEmpty()) {
             require(token.matches("[1-9][0-9]*".toRegex()) && refs.add(java.lang.Long.parseLong(token)), "Inventaire non canonique")
@@ -117,7 +117,7 @@ object GladiaLegacyShop {
             p.setInt(2, account)
             p.setInt(3, server)
             p.executeQuery().use { r ->
-                require(r.next() && inventory == r.getString(1), "Inventaire ou propriétaire divergent")
+                require(r.next() && inventory == r.getString(1), "Inventario o propietario no coinciden")
             }
         }
         c.prepareStatement("INSERT INTO " + tables.objects + "(id,template,quantity,position,stats,puit,rarity,mimibiote) VALUES(?,?,1,-1,?,0,0,-1)").use { p ->
@@ -139,7 +139,7 @@ object GladiaLegacyShop {
             p.setInt(3, account)
             p.setInt(4, server)
             p.setString(5, inventory)
-            require(p.executeUpdate() == 1, "Inventaire non confirmé")
+            require(p.executeUpdate() == 1, "Inventario sin confirmar")
         }
         if (valiant) state.valiantMedals -= price else if (wallet) state.gladiatons -= price else state.oldMedals -= price
         val d = Delivery()

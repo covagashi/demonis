@@ -46,9 +46,9 @@ object HeroTeamActions {
     @JvmStatic
     fun unavailable(p: Player?): String? {
         if (p == null || !p.isOnline() || p.getGameClient() == null) return "Personaje desconectado"
-        if (p.getFight() != null) return "Personnage en combat"
+        if (p.getFight() != null) return "Personaje en combate"
         if (p.getExchangeAction() != null || p.isAway() || p.getDoAction()) return "Personaje ocupado"
-        if (p.isDead().toInt() != 0 || p.getCurMap() == null || p.getCurCell() == null) return "Personnage indisponible"
+        if (p.isDead().toInt() != 0 || p.getCurMap() == null || p.getCurCell() == null) return "Personaje no disponible"
         return null
     }
 
@@ -61,25 +61,25 @@ object HeroTeamActions {
         var problem = unavailable(p)
         if (problem != null) return result(p, "refused", problem)
         problem = unavailable(master)
-        if (problem != null) return result(p, "refused", "Maître : $problem")
-        if (p.getParty() == null || p.getParty() !== master.getParty()) return result(p, "refused", "Même groupe requis")
+        if (problem != null) return result(p, "refused", "Maestro: $problem")
+        if (p.getParty() == null || p.getParty() !== master.getParty()) return result(p, "refused", "Tiene que estar en el mismo grupo")
         val pIp = p.getAccount()?.currentIp
         val masterIp = master.getAccount()?.currentIp
-        if (pIp == null || masterIp == null || !pIp.equals(masterIp, ignoreCase = true)) return result(p, "refused", "Restriction native : adresses différentes")
+        if (pIp == null || masterIp == null || !pIp.equals(masterIp, ignoreCase = true)) return result(p, "refused", "Restricción del servidor: direcciones IP distintas")
         if (p.isInPrison() || master.isInPrison() || (kernel.Config.INSTANCE.AUTO_EVENT && (event.EventManager.isInEvent(p) || event.EventManager.isInEvent(master))))
-            return result(p, "refused", "Regroupement interdit en prison ou pendant un événement")
+            return result(p, "refused", "Reunirse está prohibido en la cárcel o durante un evento")
         val map = master.getCurMap()
-        val masterCell = master.getCurCell() ?: return result(p, "refused", "Destination non praticable")
+        val masterCell = master.getCurCell() ?: return result(p, "refused", "Destino no transitable")
         val cell = masterCell.getId()
         if (p.isGladiaRun() || master.isGladiaRun() || kernel.Constant.isInGladiatorDonjon(p.getCurMap().getId().toInt())
                 || kernel.Constant.isInGladiatorDonjon(map.getId().toInt()) || !feature.gladiatrool.GladiaRuntime.allowedTeleport(p, map.getId()))
-            return result(p, "refused", "Gladiatrool : utilisez le parcours de la partie")
+            return result(p, "refused", "Gladiatrool: usa el recorrido de la partida")
         val target = map.getCase(cell)
-        if (World.world.getMap(map.getId()) !== map || target == null || !target.isWalkable(false)) return result(p, "refused", "Destination non praticable")
-        if (p.getCurMap() === map) return result(p, "already", "Déjà sur la carte du maître")
+        if (World.world.getMap(map.getId()) !== map || target == null || !target.isWalkable(false)) return result(p, "refused", "Destino no transitable")
+        if (p.getCurMap() === map) return result(p, "already", "Ya está en el mapa del maestro")
         p.teleport(map.getId(), cell)
         val arrived = p.getCurMap() === map && p.getCurCell() === map.getCase(cell)
-        return result(p, if (arrived) "confirmed" else "uncertain", if (arrived) "Carte du maître rejointe (sans coût)" else "Téléportation non confirmée ; vérifier avant toute nouvelle action")
+        return result(p, if (arrived) "confirmed" else "uncertain", if (arrived) "Ha llegado al mapa del maestro (sin coste)" else "Teletransporte sin confirmar; revisa antes de repetir")
     }
 
     @JvmStatic
@@ -116,7 +116,7 @@ object HeroTeamActions {
     private fun grant(p: Player, args: Array<String>): Map<String, Any?> {
         if (args.size != 2 || !setOf("group", "follow", "travel", "unfollow", "loot-on", "loot-off").contains(args[0])) return result(p, "refused", "Plan inválido")
         val ids = HashSet<Int>(); for (id in args[1].javaSplit(",")) ids.add(Integer.parseInt(id))
-        if (ids.isEmpty() || ids.size > 8 || ids.any { id -> id <= 0 }) return result(p, "refused", "Destinataires invalides")
+        if (ids.isEmpty() || ids.size > 8 || ids.any { id -> id <= 0 }) return result(p, "refused", "Destinatarios no válidos")
         val token = UUID.randomUUID().toString()
         synchronized(GRANTS) { GRANTS.values.removeIf { g -> g.expires < System.currentTimeMillis() || g.master.getGameClient() !== g.connection }; if (GRANTS.size >= 256) return result(p, "refused", "Demasiados planes pendientes"); GRANTS.put(token, Grant(p, args[0], ids)) }
         val r = result(p, "confirmed", "Plan autorizado durante 30 segundos"); r.put("grant", token); return r
@@ -130,7 +130,7 @@ object HeroTeamActions {
             if (g == null || g.expires < System.currentTimeMillis() || g.action != action || g.master.getGameClient() !== g.connection || g.targets.remove(p.getId()) !== p.getGameClient()) return result(p, "refused", "Autorización ausente, caducada o ya consumida")
             val master = g.master; val problem = unavailable(master); if (problem != null) return result(p, "refused", "Maestro : " + problem)
             if (master === p && "unfollow" != action) return result(p, "already", "Maestro del plano")
-            if (p.getAccount() == null || master.getAccount() == null || p.getAccount().currentIp != master.getAccount().currentIp) return result(p, "refused", "Restriction native : adresses différentes")
+            if (p.getAccount() == null || master.getAccount() == null || p.getAccount().currentIp != master.getAccount().currentIp) return result(p, "refused", "Restricción del servidor: direcciones IP distintas")
             var party = master.getParty()
             if ("group" == action) {
                 if (party != null && p.getParty() === party) return result(p, "already", "Ya en este grupo")
@@ -150,7 +150,7 @@ object HeroTeamActions {
                 return result(p, if (previous == enabled) "already" else "confirmed", if (enabled) "Botín intercambiable hacia el maestro" else "Botín conservado por este personaje")
             }
             if ("unfollow" == action) {
-                val old = p.getSlaveLeader(); if (old == null || old === master && p !== master) return result(p, "already", "Suivi actuel compatible")
+                val old = p.getSlaveLeader(); if (old == null || old === master && p !== master) return result(p, "already", "El seguimiento actual ya es compatible")
                 if (old.getSlaves() != null) old.getSlaves().remove(p); @Suppress("NULL_FOR_NONNULL_TYPE") p.setSlaveLeader(null); return result(p, "confirmed", "Antiguo seguimiento interrumpido para este personaje seleccionado")
             }
             if ("travel" == action) {

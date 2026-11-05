@@ -1043,7 +1043,7 @@
     <ID>UseCheckOrError:GameObject.kt$GameObject$throw IllegalStateException("Object reconciliation pending")</ID>
     <ID>UseCheckOrError:GladiaAssetMigration.kt$GladiaAssetMigration$throw IllegalStateException("Monnaie inconnue")</ID>
     <ID>UseCheckOrError:GladiaEffect.kt$GladiaEffect$throw IllegalStateException("Invocación Gladiatrool no adaptada")</ID>
-    <ID>UseCheckOrError:GladiaEnemies.kt$GladiaEnemies.Companion$throw IllegalStateException("Corrections ciblées requises")</ID>
+    <ID>UseCheckOrError:GladiaEnemies.kt$GladiaEnemies.Companion$throw IllegalStateException("Se requieren correcciones concretas")</ID>
     <ID>UseCheckOrError:GladiaEnemies.kt$GladiaEnemies.Companion$throw IllegalStateException("Correspondencia Manteau de laine / Moumouth ausente")</ID>
     <ID>UseCheckOrError:GladiaEnemies.kt$GladiaEnemies.Companion$throw IllegalStateException("Critique final Moon absent")</ID>
     <ID>UseCheckOrError:GladiaEnemies.kt$GladiaEnemies.Companion$throw IllegalStateException("Ennemis incompatibles")</ID>
@@ -1054,7 +1054,7 @@
     <ID>UseCheckOrError:GladiaFinalShop.kt$GladiaFinalShop$throw IllegalStateException("Definición de la mascota cosmética ausente")</ID>
     <ID>UseCheckOrError:GladiaFinalShop.kt$GladiaFinalShop$throw IllegalStateException("Entrega especializada de montura requerida")</ID>
     <ID>UseCheckOrError:GladiaKarnage.kt$GladiaKarnage$throw IllegalStateException("Diviseur Karnage hors limites")</ID>
-    <ID>UseCheckOrError:GladiaKarnage.kt$GladiaKarnage$throw IllegalStateException("Formule Karnage mal formée")</ID>
+    <ID>UseCheckOrError:GladiaKarnage.kt$GladiaKarnage$throw IllegalStateException("Fórmula de Karnage mal formada")</ID>
     <ID>UseCheckOrError:GladiaKarnage.kt$GladiaKarnage$throw IllegalStateException("Modificación Karnage sin procedencia explícita")</ID>
     <ID>UseCheckOrError:GladiaKarnage.kt$GladiaKarnage$throw IllegalStateException("Provenance Karnage manquante")</ID>
     <ID>UseCheckOrError:GladiaOutcomes.kt$GladiaOutcomes.Companion$throw IllegalStateException("Dos resultados contradictorios para el mismo combate")</ID>

@@ -379,7 +379,7 @@ class DiscordBot : ListenerAdapter() {
 
         val channel: MessageChannel = event.channel
         if (!canGo) {
-            channel.sendMessage("Commande inconnue ou inexistante : **$command**!").queue()
+            channel.sendMessage("Comando desconocido o inexistente: **$command**!").queue()
         } else {
             channel.sendMessage(mess).queue()
         }

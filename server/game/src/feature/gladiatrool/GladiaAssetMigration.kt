@@ -97,7 +97,7 @@ object GladiaAssetMigration {
      * Les références originales restent inchangées ; seul le plan dérivé est chaîné. */
     @JvmStatic
     fun plan(sources: List<Source>?, account: Int, server: Int): List<Source> {
-        require(sources != null && sources.isNotEmpty() && sources.size <= 10000, "Lot vide ou trop volumineux")
+        require(sources != null && sources.isNotEmpty() && sources.size <= 10000, "Lote vacío o demasiado grande")
         val identities = HashSet<String>()
         val original = HashMap<String, String?>()
         val current = HashMap<String, String?>()

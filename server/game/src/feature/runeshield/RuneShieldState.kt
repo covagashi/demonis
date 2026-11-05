@@ -106,11 +106,11 @@ class RuneShieldState(rarity: RuneShieldRarity?, usedUnits: Long, progress: Map<
             stats: Map<Int, Int>?, stat: Int, bonus: Int, quantity: Int,
         ): Plan {
             if (before == null || stats == null || !c.enabled)
-                return Plan.reject("Système désactivé ou état du bouclier invalide.")
+                return Plan.reject("Sistema desactivado o estado del escudo no válido.")
             if (!c.caps.containsKey(stat) || bonus <= 0 || quantity <= 0 || quantity > 100000)
-                return Plan.reject("Rune ou quantité non prise en charge.")
+                return Plan.reject("Runa o cantidad no admitida.")
             val max = c.capacityUnits[before.rarity.ordinal].toLong()
-            if (before.usedUnits > max) return Plan.reject("Capacité réduite par configuration : progression conservée, alimentation suspendue.")
+            if (before.usedUnits > max) return Plan.reject("Capacidad reducida por configuración: se conserva el progreso y se suspende la alimentación.")
             val weight = c.weightUnits.getValue(stat).toLong()
             val current = stats.getOrDefault(stat, 0).toLong()
             val cap = c.caps.getValue(stat)[before.rarity.ordinal].toLong()
@@ -121,21 +121,21 @@ class RuneShieldState(rarity: RuneShieldRarity?, usedUnits: Long, progress: Map<
             val allowedByCapacity = (max - before.usedUnits) / weight
             val allowedByStat = cap - current
             if (current < 0 || allowedByStat <= 0 || allowedByCapacity <= 0)
-                return Plan.reject("Plafond de statistique ou capacité insuffisante.")
+                return Plan.reject("Tope de característica o capacidad insuficiente.")
             val runePower: Long = if (RuneShieldConfig.special(stat)) 1 else bonus.toLong()
             val available = Math.addExact(oldCredit, Math.multiplyExact(quantity.toLong(), runePower))
             val gain = Math.min(available / required, Math.min(allowedByStat, allowedByCapacity))
             if (gain <= 0)
-                return Plan.reject("Rien à améliorer : sélectionnez assez de runes pour un point entier.")
+                return Plan.reject("Nada que mejorar: selecciona runas suficientes para un punto entero.")
             // The old credit is used when present. ceil() picks the minimum
             // whole-rune count that reaches the last approved full point.
             val creditsNeeded = Math.max(0, Math.subtractExact(Math.multiplyExact(gain, required), oldCredit))
             val consumed = Math.max(1, (creditsNeeded + runePower - 1) / runePower)
             if (consumed > quantity)
-                return Plan.reject("Quantité de runes insuffisante.")
+                return Plan.reject("Cantidad de runas insuficiente.")
             val used = Math.addExact(before.usedUnits, Math.multiplyExact(gain, weight))
             if (used > max || current + gain > cap)
-                return Plan.reject("Capacité insuffisante : aucune rune consommée.")
+                return Plan.reject("Capacidad insuficiente: no se ha consumido ninguna runa.")
             val pending: MutableMap<Int, Long> = TreeMap(before.progress)
             pending.remove(stat)
             val next: MutableMap<Int, Int> = TreeMap(stats)

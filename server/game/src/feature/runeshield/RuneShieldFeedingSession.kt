@@ -33,24 +33,24 @@ class RuneShieldFeedingSession private constructor(private val player: Player, s
         require(
             current() && !inFlight && player.fight == null && player.gladiaRun == null && !player.getDoAction() &&
                 player.isDead().toInt() == 0 && !QuestPersistenceFence.unsafe(player.getId()),
-        ) { "Session runique fermée ou activité incompatible." }
+        ) { "Sesión rúnica cerrada o actividad incompatible." }
         RuneShieldSystem.validateFeedShield(player.getItems()[shieldGuid])
     }
 
     fun move(guid: Long, delta: Int) {
         synchronized(player) {
             validate()
-            require(delta != 0 && delta != Int.MIN_VALUE) { "Quantité invalide." }
+            require(delta != 0 && delta != Int.MIN_VALUE) { "Cantidad no válida." }
             if (guid == shieldGuid) {
                 SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(player, 'O', "+", "$shieldGuid|1|0")
                 return
             }
             val component = player.getItems()[guid]
-            requireNotNull(component) { "Rune absente de l'inventaire." }
+            requireNotNull(component) { "Falta la runa en el inventario." }
             RuneShieldSystem.validateFeedRune(component, Math.min(component.getQuantity(), 1))
-            require(selection.containsKey(guid) || selection.size < 8) { "Huit piles de runes au maximum." }
+            require(selection.containsKey(guid) || selection.size < 8) { "Máximo ocho pilas de runas." }
             val next = selection.getOrDefault(guid, 0).toLong() + delta
-            require(next >= 0 && next <= component.getQuantity() && next <= 100000) { "Quantité invalide." }
+            require(next >= 0 && next <= component.getQuantity() && next <= 100000) { "Cantidad no válida." }
             if (next == 0L) selection.remove(guid) else selection[guid] = next.toInt()
             operation = null
             SocketManager.GAME_SEND_EXCHANGE_MOVE_OK(player, 'O', if (next == 0L) "-" else "+", if (next == 0L) guid.toString() else "$guid|$next|0")
@@ -62,7 +62,7 @@ class RuneShieldFeedingSession private constructor(private val player: Player, s
             val selected: Map<Long, Int> = LinkedHashMap(selection)
             try {
                 validate()
-                require(selected.isNotEmpty()) { "Ajoutez une rune compatible avant de valider." }
+                require(selected.isNotEmpty()) { "Añade una runa compatible antes de validar." }
                 val shield = player.getItems()[shieldGuid]
                 // Consume the selection, not the inventory, BEFORE executing. A
                 // duplicate native EKO cannot issue a new UUID or second debit.
@@ -75,7 +75,7 @@ class RuneShieldFeedingSession private constructor(private val player: Player, s
                 player.send("EcK") // Native craft result, not EK (exchange ready-state).
             } catch (ignored: RuneShieldCommitUncertainException) {
                 // Como en Java: solo se avisa al jugador y se cierra la sesión; la valla ya bloquea los objetos.
-                player.sendMessage("Résultat SQL non confirmé. Objets protégés : ne relancez pas, contactez le staff.")
+                player.sendMessage("Resultado SQL sin confirmar. Objetos protegidos: no lo repitas y contacta con el staff.")
                 close()
             } catch (e: IllegalArgumentException) {
                 player.sendMessage(e.message.orEmpty())
@@ -125,12 +125,12 @@ class RuneShieldFeedingSession private constructor(private val player: Player, s
                     player.getDoAction() || player.isBusyForJob() || player.isDead().toInt() != 0 || player.gladiaRun != null ||
                     QuestPersistenceFence.unsafe(player.getId())
                 ) {
-                    player.sendMessage("Bouclier : terminez l'activité en cours avant cette action.")
+                    player.sendMessage("Escudo: termina la actividad en curso antes de esta acción.")
                     return true
                 }
                 try {
                     RuneShieldSystem.validateFeedShield(shield)
-                    require(player.getItems()[shield.getGuid()] === shield) { "Bouclier absent de votre inventaire." }
+                    require(player.getItems()[shield.getGuid()] === shield) { "No tienes el escudo en el inventario." }
                 } catch (e: IllegalArgumentException) {
                     player.sendMessage(e.message.orEmpty())
                     return true

@@ -34,7 +34,7 @@ class GladiaRewardCatalog {
             require(t != null && t.getType() == o.type && t.getName() == o.name && t.getStrTemplate().isEmpty() && t.getLevel() == 1 && t.getPod() == (if (o.type == 97) 1 else 0) && t.getConditions() == (if (o.type == 97) "PL>59" else "")) { "Catálogo nativo de recompensa ausente o divergente : " + o.key }
         }
         val pet = game.world.World.world.getPets(30402)
-        require(pet != null && pet.type == 0 && pet.getJet().isEmpty()) { "Galeapagos cosmétique natif absent ou non neutre" }
+        require(pet != null && pet.type == 0 && pet.getJet().isEmpty()) { "Falta el Galeápagos cosmético del juego o no es neutro" }
     }
 
     fun view(): List<Map<String, Any>> {
@@ -71,7 +71,7 @@ class GladiaRewardCatalog {
                 require(offer.kind == (if (offer.type == 16) "COSMETIC_HAT" else if (offer.type == 17) "COSMETIC_CAPE" else if (offer.type == 18) "COSMETIC_PET" else "EXCLUSIVE_MOUNT"), "Naturaleza de recompensa divergente")
                 result.offers[offer.key] = offer
             }
-            require(result.offers.size == 4, "Quatre récompenses finales requises")
+            require(result.offers.size == 4, "Se requieren cuatro recompensas finales")
             return result
         }
     }

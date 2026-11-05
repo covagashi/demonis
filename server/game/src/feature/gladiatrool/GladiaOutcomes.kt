@@ -113,7 +113,7 @@ class GladiaOutcomes(root: Path) : GladiaSettlement.Journal {
         var files = 0
         Files.newDirectoryStream(directory, "*.json").use { stream ->
             for (file in stream) {
-                if (++files > 1024) throw IOException("Journal en attente trop volumineux, intervention requise")
+                if (++files > 1024) throw IOException("Registro pendiente demasiado grande, hace falta intervención")
                 val o = read(file)
                 if (o.server != server || o.account != account) throw IOException("Cuenta de resultado divergente")
                 if (o.owner == owner) result.add(o)

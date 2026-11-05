@@ -53,9 +53,9 @@ class DemonisPackets(private val client: GameClient) {
             val stoneOwner = this.player ?: return
             try {
                 if (feature.inventory.SoulStoneSlot.migrate(stoneOwner)) client.soulStoneClient=true
-                else stoneOwner.sendMessage("Migration de la pierre non confirmée. Reconnectez-vous avant de jouer.")
+                else stoneOwner.sendMessage("Migración de la piedra sin confirmar. Vuelve a conectarte antes de jugar.")
             } catch(uncertain: IllegalStateException) {
-                stoneOwner.sendMessage("Migration incertaine : ne réessayez pas. Un redémarrage propre du Game est requis.")
+                stoneOwner.sendMessage("Migración incierta: no lo reintentes. Hace falta reiniciar limpiamente el Game.")
                 client.kick()
             }
             return

@@ -117,7 +117,7 @@ object ModernFmRuntime {
     private fun attempt(p: Player, s: Session, j: JobAction, targetId: Long, runeTemplate: Int, signatureId: Long) {
         val target = p.getItems().get(targetId); val rune = Rune.getRuneById(runeTemplate)
         // Upstream 1.8.102 (ModernFmRuntime.java:69).
-        require(target == null || !feature.runeshield.RuneShieldSystem.isRuneShield(target.getTemplate())) { "Utilisez l'amélioration dédiée du Bouclier Runique." }
+        require(target == null || !feature.runeshield.RuneShieldSystem.isRuneShield(target.getTemplate())) { "Usa la mejora específica del Escudo Rúnico." }
         if (target == null || rune == null) throw IllegalArgumentException("Selecciona un objeto y una runa referenciada.")
         var component: GameObject? = null; var bank = false
         for (o in p.getItems().values) if (o.template.getId() == runeTemplate && o.position == -1 && o.quantity > 0 && !o.isAttach()) { component = o; break }

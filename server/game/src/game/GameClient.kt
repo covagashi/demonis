@@ -841,11 +841,11 @@ class GameClient {
     /** Own authenticated Héros path, native equipment operations && actual per-slot readback. */
     fun applyHeroQuickSet(number: Int, expectedFingerprint: String ): MutableMap<String, Any?> {
         val heroPlayer = checkNotNull(player) { "Héros sans personnage" }
-        if(!soulStoneClient)return feature.heroes.HeroTeamActions.result(heroPlayer,"refused","Client Demonis à mettre à jour ; aucun équipement modifié")
+        if(!soulStoneClient)return feature.heroes.HeroTeamActions.result(heroPlayer,"refused","Hay que actualizar el cliente Demonis; no se ha cambiado el equipo")
         val problem =feature.heroes.HeroTeamActions.unavailable(player)
         if(!heroQuestClient||problem!=null)return feature.heroes.HeroTeamActions.result((player)!!,"refused",if (problem==null) "Sesión Héroe requerida" else problem)
         val candidates: MutableList<QuickSets> = ArrayList();for (s in World.world.getSetsByPlayer(player!!.getId()))if(s.nb==number)candidates.add(s)
-        if(candidates.size!=1)return feature.heroes.HeroTeamActions.result(player!!,"refused","Ensemble absent ou ambigu")
+        if(candidates.size!=1)return feature.heroes.HeroTeamActions.result(player!!,"refused","Conjunto inexistente o ambiguo")
         val set =candidates.get(0)
         if(!feature.heroes.HeroTeamActions.fingerprint(set).equals(expectedFingerprint))return feature.heroes.HeroTeamActions.result(player!!,"refused","Conjunto modificado desde el resumen")
         val positions = intArrayOf(Constant.ITEM_POS_AMULETTE,Constant.ITEM_POS_ANNEAU1,Constant.ITEM_POS_ANNEAU2,Constant.ITEM_POS_CEINTURE,Constant.ITEM_POS_BOTTES,Constant.ITEM_POS_COIFFE,Constant.ITEM_POS_CAPE,Constant.ITEM_POS_ARME,Constant.ITEM_POS_FAMILIER,Constant.ITEM_POS_DRAGODINDE,Constant.ITEM_POS_DOFUS1,Constant.ITEM_POS_DOFUS2,Constant.ITEM_POS_DOFUS3,Constant.ITEM_POS_DOFUS4,Constant.ITEM_POS_DOFUS5,Constant.ITEM_POS_DOFUS6,Constant.ITEM_POS_BOUCLIER,Constant.ITEM_POS_PIERRE_AME)
@@ -927,7 +927,7 @@ class GameClient {
             if(set != null){
                 val itemsEquipe = player.getEquippedObjects()
                 // Upstream 1.8.102 (GameClient.java:1339-1340).
-                if (!soulStoneClient) { player.sendMessage("Client Demonis à mettre à jour avant d'équiper cet ensemble."); return }
+                if (!soulStoneClient) { player.sendMessage("Hay que actualizar el cliente Demonis antes de equipar este conjunto."); return }
                 val itemtoEquip: MutableMap<Int, Long> = feature.inventory.SoulStoneSlot.readSet(player,set.objects)
 
                 VerifToSet(itemtoEquip,itemsEquipe,Constant.ITEM_POS_AMULETTE)
@@ -1232,7 +1232,7 @@ class GameClient {
             if (position == Constant.ITEM_POS_PIERRE_AME && !soulStoneClient
                     || position == Constant.ITEM_POS_ARME && feature.inventory.SoulStoneSlot.emptyStone(`object`)
                     || position == Constant.ITEM_POS_PIERRE_AME && !feature.inventory.SoulStoneSlot.emptyStone(`object`)) {
-                player.sendMessage("Emplacement incompatible : utilisez le slot Pierre d'âme du client Demonis à jour.")
+                player.sendMessage("Casilla incompatible: usa la casilla de Piedra de alma del cliente Demonis actualizado.")
                 return
             }
             if (player.getFight() != null)

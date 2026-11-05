@@ -86,7 +86,7 @@ class GamePackets(private val client: GameClient) {
                 // Upstream 1.8.102 (GameClient.java:6379-6382).
                 val creating = this.player
                 if (creating != null && !client.soulStoneClient) {
-                    creating.sendMessage("Client Demonis à mettre à jour : emplacement de pierre d'âme requis. Reconnectez-vous avec le client livré.")
+                    creating.sendMessage("Hay que actualizar el cliente Demonis: se requiere la casilla de Piedra de alma. Vuelve a conectarte con el cliente entregado.")
                     return
                 }
                 if (this.player != null)

@@ -186,6 +186,49 @@ const EXACT_ENTRIES: ReadonlyArray<readonly [string, string]> = [
     "Aucune consommation autorisée par les règles natives",
     "El servidor no permite consumir nada",
   ],
+  // Textos que el servidor manda ya en el español final (sprint 46, T4): se muestran tal cual,
+  // sin la marca «(servidor)».
+  ["Personaje no disponible", "Personaje no disponible"],
+  ["Tiene que estar en el mismo grupo", "Tiene que estar en el mismo grupo"],
+  [
+    "Restricción del servidor: direcciones IP distintas",
+    "Restricción del servidor: direcciones IP distintas",
+  ],
+  [
+    "Reunirse está prohibido en la cárcel o durante un evento",
+    "Reunirse está prohibido en la cárcel o durante un evento",
+  ],
+  ["Destino no transitable", "Destino no transitable"],
+  [
+    "Gladiatrool: usa el recorrido de la partida",
+    "Gladiatrool: usa el recorrido de la partida",
+  ],
+  ["Ya está en el mapa del maestro", "Ya está en el mapa del maestro"],
+  [
+    "Ha llegado al mapa del maestro (sin coste)",
+    "Ha llegado al mapa del maestro (sin coste)",
+  ],
+  [
+    "Teletransporte sin confirmar; revisa antes de repetir",
+    "Teletransporte sin confirmar; revisa antes de repetir",
+  ],
+  ["Destinatarios no válidos", "Destinatarios no válidos"],
+  [
+    "El seguimiento actual ya es compatible",
+    "El seguimiento actual ya es compatible",
+  ],
+  [
+    "Diario del servidor, solo lectura",
+    "Diario del servidor, solo lectura",
+  ],
+  ["Conjuntos del servidor releídos", "Conjuntos del servidor releídos"],
+  ["Consumibles permitidos releídos", "Consumibles permitidos releídos"],
+  [
+    "Hay que actualizar el cliente Demonis; no se ha cambiado el equipo",
+    "Hay que actualizar el cliente Demonis; no se ha cambiado el equipo",
+  ],
+  ["Conjunto inexistente o ambiguo", "Conjunto inexistente o ambiguo"],
+  ["Estado no disponible por ahora", "Estado no disponible por ahora"],
   // Textos que el servidor Kotlin ya manda en español (informe de T2, punto 1; en
   // `server/game/src/feature/heroes/*.kt` y `game/GameClient.kt`). Se corrigen y se muestran sin
   // la marca «(servidor)». El espacio antes de « ;» y « :» se normaliza antes de buscar.

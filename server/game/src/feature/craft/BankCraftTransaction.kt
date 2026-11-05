@@ -40,7 +40,7 @@ object BankCraftTransaction {
         @JvmField val lastObject: GameObject?,
     )
 
-    class Uncertain(cause: Throwable) : Exception("Résultat en attente de réconciliation ; ne pas relancer.", cause)
+    class Uncertain(cause: Throwable) : Exception("Resultado pendiente de conciliación; no lo repitas.", cause)
 
     /** Los indicadores locales del Java (`fenced`, `confirmed`...), compartidos con las funciones extraídas. */
     private class Flags {
@@ -56,27 +56,27 @@ object BankCraftTransaction {
     @Suppress("TooGenericExceptionCaught")
     fun execute(p: Player, action: JobAction, store: ModernFmStore, gate: PublicationGate, key: String, template: Int, count: Int, signed: Boolean): Result {
         check(Thread.holdsLock(p) && Thread.holdsLock(p.getAccount()) && Thread.holdsLock(action)) { "Craft owner locks required" }
-        require(count in 1..100) { "Quantité : de 1 à 100 par confirmation." }
+        require(count in 1..100) { "Cantidad: de 1 a 100 por confirmación." }
         // getJobStat() se declara no nulo pero puede devolver null, como en Java.
         val job: JobStat? = action.getJobStat()
-        require(job != null && job === p.getMetierBySkill(action.getId()) && !job.template.isMaging() && job.template.canCraft(action.getId(), template)) { "Recette étrangère au métier." }
+        require(job != null && job === p.getMetierBySkill(action.getId()) && !job.template.isMaging() && job.template.canCraft(action.getId(), template)) { "Receta ajena al oficio." }
         val output = World.world.getObjTemplate(template)
-        require(NativeCraftPlan.supported(output)) { "Recette spéciale : craft classique." }
+        require(NativeCraftPlan.supported(output)) { "Receta especial: usa el crafteo clásico." }
         val recipe = TreeMap<Int, Int>()
         // getCraft() se declara no nulo pero puede devolver null, como en Java.
         val lines: List<World.Couple<Int, Int>>? = World.world.getCraft(template)
-        require(lines != null && lines.isNotEmpty()) { "Recette native indisponible." }
+        require(lines != null && lines.isNotEmpty()) { "Receta del juego no disponible." }
         for (line in lines) recipe.merge(line.first, line.second) { a, b -> Math.addExact(a, b) }
         if (signed) {
-            require(job.get_lvl() == 100 && !recipe.containsKey(7508)) { "Signature : métier niveau 100 requis." }
+            require(job.get_lvl() == 100 && !recipe.containsKey(7508)) { "Firma: se requiere oficio de nivel 100." }
             recipe.put(7508, 1)
         }
         val cases = recipe.size
-        require(cases <= action.getMin() && cases <= JobConstant.getTotalCaseByJobLevel(job.get_lvl())) { "Nombre de cases supérieur au niveau du métier." }
+        require(cases <= action.getMin() && cases <= JobConstant.getTotalCaseByJobLevel(job.get_lvl())) { "Número de casillas superior al nivel del oficio." }
         val needs = TreeMap<Int, Int>()
         for ((k, v) in recipe) needs.put(k, Math.multiplyExact(v, count))
         val newIds = LongArray(count) { Database.getStatics().objectData.getNextId() }
-        require(store.resolve(key) == null) { "Tentative déjà enregistrée ; aucune répétition." }
+        require(store.resolve(key) == null) { "Intento ya registrado; no se repite." }
         val flags = Flags()
         val ids = TreeSet<Long>()
         try {
@@ -113,7 +113,7 @@ object BankCraftTransaction {
         template: Int, count: Int, signed: Boolean, output: ObjectTemplate?, cases: Int,
         needs: Map<Int, Int>, newIds: LongArray, ids: MutableSet<Long>, flags: Flags,
     ): Result {
-        require(!QuestPersistenceFence.unsafe(p.getId())) { "Personnage en réconciliation." }
+        require(!QuestPersistenceFence.unsafe(p.getId())) { "Personaje en conciliación." }
         val bag = TreeMap(p.getItems())
         val bank = TreeMap<Long, GameObject>()
         val old = TreeMap<Long, GameObject>()
@@ -224,7 +224,7 @@ object BankCraftTransaction {
             val receipt = resolveAfterFailure(store, key)
             // Si el recibo coincide, la escritura sí se confirmó: la excepción se descarta a propósito.
             if (change.payload != receipt) {
-                if (receipt == null) throw IllegalArgumentException("Écriture annulée ; ressources et XP conservées.", failure)
+                if (receipt == null) throw IllegalArgumentException("Escritura cancelada; recursos y experiencia conservados.", failure)
                 throw Uncertain(failure)
             }
         }
@@ -240,7 +240,7 @@ object BankCraftTransaction {
     }
 
     /** Java: `World.world.getExpLevel(level).metier` (NPE si falta el nivel). */
-    private fun jobXpFor(level: Int): Int = checkNotNull(World.world.getExpLevel(level)) { "Niveau d'expérience absent : $level" }.metier
+    private fun jobXpFor(level: Int): Int = checkNotNull(World.world.getExpLevel(level)) { "Falta el nivel de experiencia: $level" }.metier
 
     private fun sameIds(a: Collection<Long>, b: Collection<Long>): Boolean = HashSet(a) == HashSet(b)
 

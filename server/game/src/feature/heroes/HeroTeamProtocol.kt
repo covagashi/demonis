@@ -23,8 +23,8 @@ object HeroTeamProtocol {
             try {
                 val answer: MutableMap<String, Any?>
                 if ("quests" == args[2] && args.size == 5) { @Suppress("UNCHECKED_CAST") val m = HeroTeamJournal.read(p, args[3], Integer.parseInt(args[4])) as MutableMap<String, Any?>; answer = m }
-                else if ("sets" == args[2] && args.size == 3) { answer = HeroTeamActions.result(p, "confirmed", "Ensembles natifs relus"); answer.put("sets", HeroTeamActions.sets(p)) }
-                else if ("consumables" == args[2] && args.size == 3) { answer = HeroTeamActions.result(p, "confirmed", "Consommables autorisés relus"); val items = ArrayList<Map<String, Any?>>(); for (item in ArrayList(p.getItems().values)) if (HeroTeamActions.consumable(item)) items.add(mapOf("id" to item.guid.toString(), "template" to item.template.getId(), "name" to item.template.getName(), "quantity" to item.quantity)); answer.put("items", items) }
+                else if ("sets" == args[2] && args.size == 3) { answer = HeroTeamActions.result(p, "confirmed", "Conjuntos del servidor releídos"); answer.put("sets", HeroTeamActions.sets(p)) }
+                else if ("consumables" == args[2] && args.size == 3) { answer = HeroTeamActions.result(p, "confirmed", "Consumibles permitidos releídos"); val items = ArrayList<Map<String, Any?>>(); for (item in ArrayList(p.getItems().values)) if (HeroTeamActions.consumable(item)) items.add(mapOf("id" to item.guid.toString(), "template" to item.template.getId(), "name" to item.template.getName(), "quantity" to item.quantity)); answer.put("items", items) }
                 else if (args.size >= 4) { val values = Arrays.copyOfRange(args, 4, args.size); for (n in values.indices) values[n] = java.net.URLDecoder.decode(values[n], java.nio.charset.StandardCharsets.UTF_8); @Suppress("UNCHECKED_CAST") val m = HeroTeamActions.execute(p, args[1], java.lang.Long.parseLong(args[3]), args[2], values) as MutableMap<String, Any?>; answer = m }
                 else return
                 SocketManager.send(p, "YHT|" + args[1] + "|" + JSON.writeValueAsString(answer))
@@ -35,7 +35,7 @@ object HeroTeamProtocol {
         val now = System.currentTimeMillis()
         synchronized(READS) { if (now - READS.getOrDefault(p, 0L) < 400) return; READS.put(p, now) }
         try { SocketManager.send(p, "YHT|" + args[1] + "|" + JSON.writeValueAsString(snapshot(p))) }
-        catch (error: Exception) { SocketManager.send(p, "YHT|" + args[1] + "|{\"error\":\"État temporairement indisponible\"}") }
+        catch (error: Exception) { SocketManager.send(p, "YHT|" + args[1] + "|{\"error\":\"Estado no disponible por ahora\"}") }
     }
 
     private fun fightKey(f: Fight): String { synchronized(FIGHTS) { return FIGHTS.getOrPut(f) { UUID.randomUUID().toString() } } }

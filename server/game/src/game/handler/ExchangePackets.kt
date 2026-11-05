@@ -866,11 +866,11 @@ class ExchangePackets(private val client: GameClient) {
                 if (runicValue !is feature.runeshield.RuneShieldFeedingSession) return
                 // One strict native move; never reinterpret malformed batches/signs.
                 val runicMove = java.util.regex.Pattern.compile("EMO([+-])([1-9][0-9]{0,18})\\|([1-9][0-9]{0,5})").matcher(packet)
-                if (!runicMove.matches()) { player.sendMessage("Déplacement runique invalide."); player.send("EcE"); return }
+                if (!runicMove.matches()) { player.sendMessage("Movimiento rúnico no válido."); player.send("EcE"); return }
                 try {
                     val runicGuid = runicMove.group(2).toLong()
                     val runicQuantity = runicMove.group(3).toInt()
-                    require(runicQuantity <= 100000) { "Quantité runique invalide." }
+                    require(runicQuantity <= 100000) { "Cantidad rúnica no válida." }
                     runicValue.move(runicGuid, if (runicMove.group(1) == "+") runicQuantity else -runicQuantity)
                 } catch (runicError: IllegalArgumentException) { player.sendMessage(runicError.message ?: ""); player.send("EcE") }
                 return
