@@ -30,10 +30,11 @@ sigue en el historial de git (commit `dc819261`). Ferinia sigue en paralelo y no
 | W7 | 41 | Telemetría y logs: logs JSON, errores del cliente, métricas, Grafana, retención | W1 |
 | W8 | 42 | Donaciones por webhook que dan puntos para cosméticos de la tienda | W2 |
 | W9 | 43 | Publicación en una web, páginas legales y retirada de Electron | W3 a W8 |
+| W9 | 46 | Todo el juego en español: clases modernas, bestiario, mensajes del lang y del servidor | Nada |
 | W10 | 44-45 | Kolizeum con fantasmas y liga mensual (las alas salen de la división) | W6 |
 
 El sprint S08 del servidor (`server/sprints/`) trae arreglos y datos de Demonis 1.14.8 y no
-depende de estas fases.
+depende de estas fases. El S09 traduce al español el panel de administración (5-nov-2026).
 
 ## Notas
 

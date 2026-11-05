@@ -36,8 +36,13 @@ Pippop publicado en una web, con el exe retirado del repositorio.
 - **T1. Despliegue**: script que construye la web y los assets (sprint 37), los sube y recarga
   el proxy. Versión visible en la pantalla de login y aviso de "hay una versión nueva, recarga"
   cuando cambia el índice.
-- **T2. Registro de cuentas** desde la web si no existe ya un camino (el panel PHP de `Demonis/`
-  lo tiene: enlazarlo o portarlo).
+- **T2. Registro de cuentas** desde la web. El panel PHP de `Demonis/` no sirve (es de
+  administración y no se publica, ver T8), así que se hace propio: `POST /register` en un
+  `HttpServer` del JDK dentro del login, solo en `127.0.0.1` (como el webhook de Ko-fi del 42),
+  y Caddy lo publica en `/register`. Valida cuenta, apodo y contraseña con las reglas del login,
+  guarda la contraseña con hash (T8), comprueba el captcha de Cloudflare Turnstile si hay clave
+  (`REGISTER_TURNSTILE_SECRET`; sin ella, en local, no se pide) y limita las cuentas por IP y
+  día. En el cliente, enlace «Crear cuenta» en la pantalla de login con su formulario.
 - **T3. Retirar Electron**: borrar `apps/desktop/src/main`, el preload, el actualizador, el
   importador de Héroes del Flash, `electron-builder` y sus dependencias. Lo que use el renderer pasa
   a `apps/web`.
@@ -57,10 +62,24 @@ Pippop publicado en una web, con el exe retirado del repositorio.
   apoyo en el mensaje y una compra en la tienda. Decidir con el usuario si el botón abre la tienda
   (`/covaga/shop`, puede que sin campo de mensaje) o la página principal (`/covaga`, con mensaje).
 
+- **T8. Seguridad antes de abrir** (añadida el 5-nov-2026, web abierta):
+  - Contraseñas con hash (bcrypt) en `demonis_login.accounts.pass`. El login ya descifra la
+    contraseña del cliente, así que compara con el hash; una fila en claro (cuentas antiguas o
+    creadas desde el panel) se acepta y se convierte a hash al entrar bien.
+  - Freno a la fuerza bruta en el login: tras 5 fallos en 15 minutos, la cuenta y la IP esperan.
+  - IP real detrás de Cloudflare: Caddy toma `CF-Connecting-IP` solo de las redes de Cloudflare
+    y la pasa en `X-Forwarded-For`.
+  - Publicado solo lo público: web, pasarela, `/register` y `/kofi.php`. El panel PHP, Grafana,
+    Prometheus, MariaDB, el login y el game escuchan en `127.0.0.1` o quedan tras el
+    cortafuegos; el panel se usa por túnel SSH. Guía en `../../server/docs/vps.md` (túnel de
+    Cloudflare, cortafuegos, SSH con clave, actualizaciones automáticas).
+
 ## Comprobaciones
 
 - `pnpm check`, `pnpm test:ui` y `./gradlew build detekt` en verde.
 - Partida completa en la URL pública desde un equipo sin nada instalado.
 - La lista de QA a mano de `../docs/qa-release.md` recorrida y marcada en el informe.
 - Una donación de prueba en el entorno de pruebas del proveedor llega como puntos a la cuenta.
+- Una contraseña en claro de la base pasa a hash al entrar, y la sexta contraseña mala seguida
+  se rechaza sin consultar la base.
 - `grep -ri electron` en `client/` solo devuelve historia (informes y decisiones).
