@@ -16,6 +16,16 @@ Pippop publicado en una web, con el exe retirado del repositorio.
 2. Si la web es abierta o por invitación al principio (una web abierta expone más el arte de
    Ankama: ver "Qué es de Ankama y qué no" en la hoja de ruta).
 
+## Respuestas del usuario (5-nov-2026)
+
+1. Hosting: aún no hay. VPS barata (unos 5 euros al mes) y con la IP del servidor oculta para que
+   no lo tumben. Propuesta: VPS de 4 GB de RAM (Hetzner u OVH) detrás de Cloudflare con un túnel
+   (`cloudflared`), sin puertos abiertos al exterior salvo SSH con clave; Caddy y la pasarela
+   leen la IP real de `CF-Connecting-IP`.
+2. Web abierta, con la seguridad necesaria contra ataques: límites por IP en la pasarela (ya
+   existen), límite y captcha (Turnstile) en el registro, freno a la fuerza bruta en el login,
+   reglas de Cloudflare y base de datos sin exponer.
+
 ## Lectura
 
 - `../../server/docker-compose.yml` (pasarela y proxy del sprint 35, métricas del 41).
