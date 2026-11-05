@@ -1,6 +1,6 @@
 # Sprint 37: assets por HTTP
 
-**Estado:** PENDIENTE. Fase W3. **Depende de:** sprint 36.
+**Estado:** HECHO (5-nov-2026, informe en `reports/sprint-37.md`). Fase W3. **Depende de:** sprint 36.
 **Ejecutor:** SONNET.
 
 ## Objetivo

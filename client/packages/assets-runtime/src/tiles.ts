@@ -83,6 +83,34 @@ interface RawAtlasPage {
   meta: { image: string; size?: { w: number; h: number } };
 }
 
+/**
+ * `tiles/atlas/index.json` (sprint 37, T4; etapa `asset-indexes` del pipeline): de cada página de
+ * `atlases`, en el mismo orden, la imagen, su tamaño y los nombres de sus texturas. Con él,
+ * `ready()` no lee los 747 `.json` de páginas (4,3 MB) para saber dónde está cada textura: cada
+ * página se lee al cargarla.
+ */
+interface RawAtlasIndex {
+  v: 1;
+  atlases: string[];
+  pages: Array<{ image: string; size: [number, number]; frames: string[] }>;
+}
+
+function isAtlasIndex(
+  x: unknown,
+  atlases: readonly string[],
+): x is RawAtlasIndex {
+  if (typeof x !== "object" || x === null) return false;
+  const i = x as Partial<RawAtlasIndex>;
+  return (
+    i.v === 1 &&
+    Array.isArray(i.atlases) &&
+    Array.isArray(i.pages) &&
+    i.pages.length === atlases.length &&
+    i.atlases.length === atlases.length &&
+    i.atlases.every((a, n) => a === atlases[n])
+  );
+}
+
 const KINDS: ReadonlySet<string> = new Set<TileKind>([
   "static",
   "random_variant",
@@ -214,6 +242,41 @@ export function createTileLibrary(
     }
   }
 
+  function pagesFromIndex(index: RawAtlasIndex): Array<[Page, string[]]> {
+    return index.pages.map((raw, n) => {
+      const jsonUrl = baseUrl + (index.atlases[n] as string);
+      const page: Page = {
+        jsonUrl,
+        imageUrl: directoryOf(jsonUrl) + raw.image,
+        data: undefined,
+        bytes: raw.size[0] * raw.size[1] * 4,
+        owners: new Set(),
+        lastUse: 0,
+      };
+      return [page, raw.frames];
+    });
+  }
+
+  /** Sin índice (assets anteriores al sprint 37): se leen todas las páginas. */
+  function readAllPages(atlases: string[]): Promise<Array<[Page, string[]]>> {
+    return Promise.all(
+      atlases.map(async (path): Promise<[Page, string[]]> => {
+        const jsonUrl = baseUrl + path;
+        const data = (await loader.json(jsonUrl)) as RawAtlasPage;
+        const size = data.meta.size;
+        const page: Page = {
+          jsonUrl,
+          imageUrl: directoryOf(jsonUrl) + data.meta.image,
+          data,
+          bytes: size === undefined ? 0 : size.w * size.h * 4,
+          owners: new Set(),
+          lastUse: 0,
+        };
+        return [page, Object.keys(data.frames)];
+      }),
+    );
+  }
+
   async function readEverything(): Promise<void> {
     const [rawTiles, rawIndex, composed] = await Promise.all([
       loader.json(`${baseUrl}tiles/tiles.json`) as Promise<RawTiles>,
@@ -223,24 +286,14 @@ export function createTileLibrary(
       readComposed(),
     ]);
 
-    const pages = await Promise.all(
-      rawTiles.atlases.map(async (path): Promise<Page> => {
-        const jsonUrl = baseUrl + path;
-        const data = (await loader.json(jsonUrl)) as RawAtlasPage;
-        const size = data.meta.size;
-        return {
-          jsonUrl,
-          imageUrl: directoryOf(jsonUrl) + data.meta.image,
-          data,
-          bytes: size === undefined ? 0 : size.w * size.h * 4,
-          owners: new Set(),
-          lastUse: 0,
-        };
-      }),
-    );
-    for (const page of pages) {
-      const data = page.data as RawAtlasPage;
-      for (const name of Object.keys(data.frames)) {
+    const index = await loader
+      .json(`${baseUrl}tiles/atlas/index.json`)
+      .catch(() => null);
+    const pages = isAtlasIndex(index, rawTiles.atlases)
+      ? pagesFromIndex(index)
+      : await readAllPages(rawTiles.atlases);
+    for (const [page, names] of pages) {
+      for (const name of names) {
         if (!pageOfTexture.has(name)) pageOfTexture.set(name, page);
       }
     }

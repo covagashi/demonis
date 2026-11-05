@@ -695,3 +695,16 @@ Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son de
 - **`sprint24-world`**: la espera del zaapi vence (`zaap=null map=4179`).
 - **`sprint23-social`**: `CREATEGUILD Dcuno` contesta «ya tiene un gremio»; `restoreWorld` no quita el
   gremio de Dcuno.
+
+## Sprint 37
+
+- **Firefox en caliente sin medir.** Bajo Playwright, Firefox conserva el registro del service worker
+  y la Cache API entre lanzamientos, pero sus navegaciones no pasan por él (`controller` es `null`
+  tras recargar) y tampoco guarda la caché HTTP: la segunda visita vuelve a bajarlo todo. En frío
+  funciona igual que Chromium. Comprobarlo a mano en un Firefox normal (segunda visita sin
+  peticiones a `/assets/_o/`).
+- **`pnpm test:pipeline` con 32 fallos que no son del sprint:** recuentos fijados antes de que
+  `Demonis/` pasara a la 1.14.8 (8a2c5331): suelos (947 frente a 835), mapas (1.750 frente a
+  1.685), iconos de objetos (6.904 frente a 6.899), logros (238 frente a 233), bestiario, censos de
+  AVM1 y el lang de referencia en Python. Actualizar las cifras con la 1.14.8 o fijar la versión.
+- **Bundle de 2,5 MB** (816 kB en gzip) en un solo `index-*.js`: lo trata el sprint 38.

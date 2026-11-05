@@ -5,13 +5,14 @@ import { describe, expect, it } from "vitest";
 import { createWebBridge } from "../src/bridge";
 import { gatewayBase } from "../src/config";
 import { createWebStore, STORE_PREFIX, type StorageLike } from "../src/store";
+import { parseRange } from "../src/sw/resolve";
 import {
   createWebWindowApi,
   FLASH_INTERVAL_MS,
   FLASH_PREFIX,
   sanitizeTitle,
 } from "../src/windowApi";
-import { parseRange, resolveAssetFile } from "../vite/assets";
+import { resolveAssetFile } from "../vite/assets";
 import { webCsp } from "../vite/csp";
 
 function mapStorage(): StorageLike & { map: Map<string, string> } {

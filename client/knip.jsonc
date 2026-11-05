@@ -62,6 +62,10 @@
         "test/fixtures/*-worker.ts"
       ]
     },
+    "apps/web": {
+      // Sprint 37: la medida de la primera partida se lanza con node.
+      "entry": ["scripts/*.mjs"]
+    },
     "tools/world-review": {
       // Página de comparación que sirve Vite durante la captura.
       "entry": ["src/compare.ts"]

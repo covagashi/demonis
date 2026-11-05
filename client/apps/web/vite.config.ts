@@ -5,8 +5,9 @@
  * - `PIPPOP_GATEWAY`: base de la pasarela. Por defecto `ws://127.0.0.1:8090` en `dev:web` (el
  *   Docker de `server/`) y el propio origen en el build (el Caddy sirve web y pasarela juntos).
  * - `PIPPOP_ASSETS`: base de los assets, por defecto `/assets/`.
- * - `PIPPOP_ASSETS_DIR`: carpeta que sirve `/assets/` en `dev:web` y `vite preview`, por
- *   defecto `assets-out/` del cliente.
+ * - `PIPPOP_ASSETS_DIR`: carpeta que sirve `/assets/` en `dev:web` y `vite preview`. Por defecto
+ *   `assets-out/` en `dev:web` y `assets-web/` (`pnpm pipeline web-publish`) en `vite preview`.
+ * - `PIPPOP_SW=0`: build sin service worker (sprint 37).
  */
 
 import { readFileSync } from "node:fs";
@@ -34,17 +35,19 @@ export default defineConfig(({ command }) => {
     gateway: process.env.PIPPOP_GATEWAY ?? (dev ? "ws://127.0.0.1:8090" : ""),
     assetsBaseUrl: process.env.PIPPOP_ASSETS ?? "/assets/",
     version: pkg.version,
+    serviceWorker: !dev && process.env.PIPPOP_SW !== "0",
   };
-  const assetsDir = path.resolve(
-    process.env.PIPPOP_ASSETS_DIR ?? path.join(clientRoot, "assets-out"),
-  );
+  const assetsDir = (fallback: string): string =>
+    path.resolve(
+      process.env.PIPPOP_ASSETS_DIR ?? path.join(clientRoot, fallback),
+    );
   const serveAssets = (): Plugin => ({
     name: "pippop-assets",
     configureServer(server) {
-      server.middlewares.use(assetsMiddleware(assetsDir));
+      server.middlewares.use(assetsMiddleware(assetsDir("assets-out")));
     },
     configurePreviewServer(server) {
-      server.middlewares.use(assetsMiddleware(assetsDir));
+      server.middlewares.use(assetsMiddleware(assetsDir("assets-web")));
     },
   });
   const csp = (): Plugin => ({
@@ -71,11 +74,22 @@ export default defineConfig(({ command }) => {
     },
     preview: { host: "127.0.0.1", port: 5175, strictPort: true },
     // El código va a `app/`: `/assets/` es de los recursos del juego (sprint 37).
+    // El service worker sale como `/sw.js` (su ámbito es la raíz) y sin `import`.
     build: {
       outDir: "dist",
       assetsDir: "app",
       emptyOutDir: true,
       target: "es2023",
+      rollupOptions: {
+        input: {
+          index: path.join(here, "index.html"),
+          sw: path.join(here, "src/sw/sw.ts"),
+        },
+        output: {
+          entryFileNames: (chunk) =>
+            chunk.name === "sw" ? "sw.js" : "app/[name]-[hash].js",
+        },
+      },
     },
   };
 });

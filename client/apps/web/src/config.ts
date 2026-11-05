@@ -1,6 +1,6 @@
 /**
  * Configuración del cliente web (sprint 36, T4 y T6). La fija `vite.config.ts` al construir
- * (`__PIPPOP_CONFIG__`), desde las variables `PIPPOP_GATEWAY` y `PIPPOP_ASSETS`.
+ * (`__PIPPOP_CONFIG__`), desde las variables `PIPPOP_GATEWAY`, `PIPPOP_ASSETS` y `PIPPOP_SW`.
  */
 
 export interface WebConfig {
@@ -12,6 +12,8 @@ export interface WebConfig {
   /** Base de los assets, con barra final (`/assets/` o una URL absoluta). */
   readonly assetsBaseUrl: string;
   readonly version: string;
+  /** Service worker de los assets (sprint 37): en el build, salvo `PIPPOP_SW=0`; nunca en `dev:web`. */
+  readonly serviceWorker: boolean;
 }
 
 /** Base de la pasarela que se usa en la página de `location`. */

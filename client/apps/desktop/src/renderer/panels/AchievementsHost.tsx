@@ -39,17 +39,31 @@ const selectState = (s: SessionState | null): SessionState | null => s;
 
 const iconFilesCache = new Map<string, Promise<ReadonlySet<string>>>();
 
-/** Rutas de `achievements/**` del `manifest.json`; vacío si no se puede leer (sin iconos). */
+/**
+ * Rutas de `achievements/**`: de `demonis/achievements/index.json` (etapa `asset-indexes`, sprint
+ * 37, unos KB) o, en assets anteriores, del `manifest.json` entero (5,5 MB, que la web no publica).
+ * Vacío si no se puede leer ninguno (sin iconos).
+ */
+async function readIconFiles(
+  assetsBaseUrl: string,
+): Promise<ReadonlySet<string>> {
+  const index = await fetch(`${assetsBaseUrl}demonis/achievements/index.json`);
+  if (index.ok) {
+    const { files } = (await index.json()) as { files?: unknown };
+    if (Array.isArray(files)) {
+      return new Set(files.filter((f): f is string => typeof f === "string"));
+    }
+  }
+  const response = await fetch(`${assetsBaseUrl}manifest.json`);
+  if (!response.ok) throw new Error(`manifest ${response.status}`);
+  const manifest = (await response.json()) as { files: Record<string, string> };
+  return achievementIconFiles(manifest);
+}
+
 function loadIconFiles(assetsBaseUrl: string): Promise<ReadonlySet<string>> {
   let promise = iconFilesCache.get(assetsBaseUrl);
   if (promise === undefined) {
-    promise = fetch(`${assetsBaseUrl}manifest.json`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`manifest ${response.status}`);
-        return response.json() as Promise<{ files: Record<string, string> }>;
-      })
-      .then((manifest) => achievementIconFiles(manifest))
-      .catch(() => new Set<string>());
+    promise = readIconFiles(assetsBaseUrl).catch(() => new Set<string>());
     iconFilesCache.set(assetsBaseUrl, promise);
   }
   return promise;

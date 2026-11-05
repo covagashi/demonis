@@ -135,7 +135,9 @@ En el navegador, `DcBridge` lo da `apps/web/src/bridge.ts`: `net` es este transp
 lo envuelve igual con `createElectronTransport`), `store` va a `localStorage` con el prefijo
 `pippop:` y las reglas de `store` de abajo, `window` cambia el título de la pestaña y parpadea con
 `(!) ` mientras no tiene el foco, `secrets` no guarda nada (`set` rechaza `unavailable`;
-`decisions.md`, sprint 36) y no hay `assets`, `updates` ni `importer`.
+`decisions.md`, sprint 36) y no hay `assets`, `updates` ni `importer`. Los recursos (`assetsBaseUrl`,
+`/assets/`) los sirve el Caddy con un service worker delante desde el sprint 37:
+`assets-web.md`.
 
 ## Destinos permitidos (`endpointPolicy`)
 

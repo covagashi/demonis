@@ -114,6 +114,9 @@ importers:
       '@dc/net-web':
         specifier: workspace:*
         version: link:../../packages/net-web
+      '@playwright/test':
+        specifier: 1.63.0
+        version: 1.63.0
       '@types/node':
         specifier: 24.19.0
         version: 24.19.0

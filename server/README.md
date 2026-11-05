@@ -74,6 +74,8 @@ TCP directos (escritorio, bot, smokes) siguen entrando por `127.0.0.1` sin cambi
 ./gradlew :gateway:runGateway         # sin Docker (variables GATEWAY_*: ver gateway/src/gateway/GatewayConfig.kt)
 ./gradlew :gateway:integrationTest    # login y entrada al game por WebSocket contra el Docker
 docker compose --profile tls up -d caddy   # TLS para pippop.shop (wss://) y estáticos; otro dominio con PIPPOP_DOMAIN
+# El Caddy sirve el cliente web (client/apps/web/dist, PIPPOP_WEB_DIR) y sus recursos
+# (client/assets-web de `pnpm pipeline web-publish`, PIPPOP_ASSETS_DIR); ver client/docs/assets-web.md.
 ```
 
 Diseño, límites y códigos de cierre: `../client/docs/adr/0002-pasarela-websocket.md`.

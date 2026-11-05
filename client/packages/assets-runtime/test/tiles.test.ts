@@ -233,16 +233,17 @@ describe("tiles", () => {
     await Promise.all([library.ready(), library.ready()]);
     expect(library.info("ground", 3)).toBeDefined();
     await library.ready();
-    // tiles.json, backgrounds/index.json, tiles/composed/index.json (sprint 13, T10) y las 3
-    // páginas: una sola lectura aunque ready se repita.
-    expect(rig.count("json")).toBe(6);
+    // tiles.json, backgrounds/index.json, tiles/composed/index.json (sprint 13, T10), el intento
+    // de tiles/atlas/index.json (sprint 37, T4; aquí no existe) y las 3 páginas: una sola lectura
+    // aunque ready se repita.
+    expect(rig.count("json")).toBe(7);
   });
 
   it("tiles: lazy loads one atlas per first use", async () => {
     const { rig, library } = await readyLibrary();
 
     // ready() solo lee datos: ninguna imagen.
-    expect(rig.count("json")).toBe(6);
+    expect(rig.count("json")).toBe(7);
     expect(rig.count("atlas")).toBe(0);
     expect(rig.count("image")).toBe(0);
     expect(library.texture("ground", 3, 1)).toBeUndefined();
@@ -289,6 +290,74 @@ describe("tiles", () => {
     await expect(library.load("object", [])).resolves.toBeUndefined();
     expect(rig.count("atlas")).toBe(3);
     expect(rig.warnings).toEqual([]);
+  });
+
+  it("tiles: with tiles/atlas/index.json, ready reads no page and each page is read when loaded", async () => {
+    const rig = createRig();
+    const read = async (rel: string) =>
+      JSON.parse(await readFile(FIXTURES + rel, "utf8")) as {
+        atlases: string[];
+        frames: Record<string, unknown>;
+        meta: { image: string; size?: { w: number; h: number } };
+      };
+    const { atlases } = await read("tiles/tiles.json");
+    const pages: Array<{
+      image: string;
+      size: [number, number];
+      frames: string[];
+    }> = [];
+    for (const path of atlases) {
+      const page = await read(path);
+      pages.push({
+        image: page.meta.image,
+        size: [page.meta.size?.w ?? 0, page.meta.size?.h ?? 0],
+        frames: Object.keys(page.frames),
+      });
+    }
+    const json = rig.loader.json.bind(rig.loader);
+    rig.loader.json = async (url) => {
+      if (url === `${BASE}tiles/atlas/index.json`) {
+        rig.requests.push({ kind: "json", url });
+        return { v: 1, atlases, pages };
+      }
+      return json(url);
+    };
+    const library = createTileLibrary(BASE, {
+      loader: rig.loader,
+      warn: rig.warn,
+    });
+    await library.ready();
+    // tiles.json, backgrounds/index.json, tiles/composed/index.json y el índice: ninguna página.
+    expect(rig.count("json")).toBe(4);
+    expect(rig.count("json", "ground-0.json")).toBe(0);
+    await library.load("ground", [3]);
+    expect(rig.count("json", "ground-0.json")).toBe(1);
+    expect(rig.count("json", "ground-1.json")).toBe(1);
+    expect(rig.count("json", "object-0.json")).toBe(0);
+    expect(rig.count("atlas")).toBe(2);
+    expect(label(library.texture("ground", 3, 3))).toBe(
+      `${BASE}tiles/atlas/ground-1.webp#g3_f3`,
+    );
+    expect(rig.warnings).toEqual([]);
+  });
+
+  it("tiles: an index that does not match tiles.json is ignored", async () => {
+    const rig = createRig();
+    const json = rig.loader.json.bind(rig.loader);
+    rig.loader.json = async (url) =>
+      url === `${BASE}tiles/atlas/index.json`
+        ? { v: 1, atlases: ["tiles/atlas/otra.json"], pages: [] }
+        : json(url);
+    const library = createTileLibrary(BASE, {
+      loader: rig.loader,
+      warn: rig.warn,
+    });
+    await library.ready();
+    expect(rig.count("json", "ground-0.json")).toBe(1);
+    await library.load("ground", [3]);
+    expect(label(library.texture("ground", 3, 1))).toBe(
+      `${BASE}tiles/atlas/ground-0.webp#g3_f1`,
+    );
   });
 
   it("tiles: concurrent first load requests each page once", async () => {

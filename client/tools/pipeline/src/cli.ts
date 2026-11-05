@@ -36,6 +36,8 @@ import { stageUiInventory } from "./ui/inventory";
 import { stagePanelsMap } from "./ui/panels-map";
 import { stageVendor } from "./vendor/vendor";
 import { stageVerify } from "./verify/stage";
+import { stageAssetIndexes } from "./web/asset-indexes";
+import { stageWebPublish } from "./web/publish-web";
 
 export interface StageOpts {
   rc?: string;
@@ -253,11 +255,14 @@ const STAGES: Record<string, Stage> = {
     await stagePublish(paths);
     return 0;
   },
+  "asset-indexes": async (paths) => (await stageAssetIndexes(paths)).code,
+  // Sprint 37: assets-out publicado para el cliente web (fuera de `all`, como la publicación de escritorio).
+  "web-publish": async (paths) => (await stageWebPublish(paths)).code,
 };
 
 /**
  * Orden de `all`: censo, datos, formas, sprites, hechizos, objetos procedurales, objetos animados
- * compuestos por piezas (necesitan `tiles.json`), verify y publish.
+ * compuestos por piezas (necesitan `tiles.json`), índices pequeños (`asset-indexes`), verify y publish.
  */
 const ALL_ORDER = [
   "census",
@@ -267,6 +272,7 @@ const ALL_ORDER = [
   "spells",
   "tiles-programs",
   "tiles-composed",
+  "asset-indexes",
   "verify",
   "publish",
 ];

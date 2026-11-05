@@ -137,6 +137,7 @@ services:
     volumes:
       - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ${PIPPOP_WEB_DIR:-../client/apps/web/dist}:/srv/web:ro
+      - ${PIPPOP_ASSETS_DIR:-../client/assets-web}:/srv/assets:ro
       - caddy-data:/data
     depends_on:
       - gateway
