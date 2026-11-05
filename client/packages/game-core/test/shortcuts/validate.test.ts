@@ -27,6 +27,28 @@ describe("validateBindings", () => {
     ).toEqual({ conflicts: [], fixed: [] });
   });
 
+  it("browser shortcuts are reserved (sprint 39)", () => {
+    const tabs = validateBindings(
+      withBinding("openFriends", bd("W", "c")),
+      DEFAULT_HEROES_CONTROLS,
+    );
+    expect(tabs.conflicts).toEqual([
+      { a: "openFriends", b: "browser.tabs", binding: bd("W", "c") },
+    ]);
+    const reload = validateBindings(
+      withBinding("passTurn", bd("F5")),
+      DEFAULT_HEROES_CONTROLS,
+    );
+    expect(reload.conflicts.map((c) => c.b)).toEqual(["browser.reload"]);
+    // Sin Ctrl, la W es del juego.
+    expect(
+      validateBindings(
+        withBinding("openFriends", bd("W")),
+        DEFAULT_HEROES_CONTROLS,
+      ).conflicts,
+    ).toEqual([]);
+  });
+
   it("validateBindings: detects clash with heroes Alt+2", () => {
     const r = validateBindings(
       withBinding("openFriends", bd("Digit2", "a")),

@@ -1038,6 +1038,9 @@ export {
 export {
   type ActiveContext,
   type Binding,
+  BROWSER_SHORTCUTS,
+  type BrowserShortcut,
+  type BrowserShortcutGroup,
   type Context,
   canonicalKey,
   DEFAULT_SHORTCUTS,

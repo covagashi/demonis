@@ -47,6 +47,18 @@ describe("AudioManager", () => {
     expect(audio.stats().music).toBe(3);
   });
 
+  it("unlock resumes the context and retries the music", () => {
+    const { audio, context, media } = setup();
+    audio.setMap("h1", { musicId: 3, ambianceId: 0 });
+    const resumed = context.resumes;
+    audio.unlock();
+    expect(context.resumes).toBe(resumed + 1);
+    expect(media[0]?.plays).toBe(2);
+    audio.dispose();
+    audio.unlock();
+    expect(context.resumes).toBe(resumed + 1);
+  });
+
   it("sfx from inactive session is dropped", async () => {
     const { audio, context } = setup({}, (s) => s === "h2");
     audio.setSessions({ primaryId: "h1", activeId: "h2" });

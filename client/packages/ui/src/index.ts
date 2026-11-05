@@ -314,7 +314,11 @@ export type { JobOptionsValue, JobsPanelProps } from "./panels/jobs";
 export { JobsPanel } from "./panels/jobs";
 export type { MountPanelProps } from "./panels/mount";
 export { isValidMountName, MountPanel } from "./panels/mount";
-export type { OptionsAudio, OptionsWindowProps } from "./panels/options";
+export type {
+  OptionsAudio,
+  OptionsFullscreen,
+  OptionsWindowProps,
+} from "./panels/options";
 export { OptionsWindow } from "./panels/options";
 export type {
   ParkCertificate,

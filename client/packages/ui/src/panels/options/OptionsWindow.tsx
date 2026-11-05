@@ -12,6 +12,7 @@ import type { HeroesControls, LayoutMap, SettingsSection } from "@dc/game-core";
 import { type ReactElement, type ReactNode, useEffect, useState } from "react";
 
 import { Button } from "../../components/Button";
+import { Checkbox } from "../../components/Checkbox";
 import { Tabs } from "../../components/Tabs";
 import { Window } from "../../components/Window";
 import { type I18nKey, setLanguage, t, useLanguage } from "../../i18n";
@@ -37,6 +38,16 @@ export interface OptionsWindowProps {
   heroesControls?: HeroesControls;
   /** Abre el panel Héroes desde «Editar en el panel Héroes». */
   onEditHeroes?: () => void;
+  /**
+   * Pantalla completa del navegador (sprint 39, T3); ausente = sin la fila (la página no puede
+   * pedirla). No es un ajuste: el navegador la quita al recargar.
+   */
+  fullscreen?: OptionsFullscreen;
+}
+
+export interface OptionsFullscreen {
+  readonly active: boolean;
+  toggle(): void;
 }
 
 type SectionId =
@@ -136,8 +147,26 @@ const QUALITIES = ["auto", "low", "medium", "high", "custom"] as const;
 const RENDER_SCALES = [0.5, 0.75, 1] as const;
 const TEXTURE_MEMORY = [128, 256, 512] as const;
 
-function graphicsRows(): RowDef[] {
+function graphicsRows(fullscreen: OptionsFullscreen | undefined): RowDef[] {
   return [
+    ...(fullscreen === undefined
+      ? []
+      : [
+          {
+            id: "fullscreen",
+            render: (d: boolean) => (
+              <div className={styles.row}>
+                <Checkbox
+                  size="switch"
+                  label={t("options.row.display.fullscreen")}
+                  checked={fullscreen.active}
+                  onCheckedChange={() => fullscreen.toggle()}
+                  disabled={d}
+                />
+              </div>
+            ),
+          },
+        ]),
     {
       // Sprint 38 (T2): elegir un nivel pone sus valores; tocar uno suelto lo deja en «Personalizado».
       id: "quality",
@@ -417,6 +446,7 @@ export function OptionsWindow({
   inFight = false,
   heroesControls,
   onEditHeroes,
+  fullscreen,
 }: OptionsWindowProps): ReactElement {
   // Al elegir otro idioma la propia ventana se repinta (la raíz de la app también lo hace).
   useLanguage();
@@ -441,7 +471,7 @@ export function OptionsWindow({
         );
         break;
       case "graphics":
-        body = renderRows(graphicsRows(), inFight);
+        body = renderRows(graphicsRows(fullscreen), inFight);
         break;
       case "sound":
         body = (

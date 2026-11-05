@@ -24,6 +24,23 @@ describe("OptionsWindow", () => {
     expect(box.getAttribute("aria-checked")).toBe("false");
   });
 
+  it("OptionsWindow fullscreen row only when the page can ask for it (sprint 39)", async () => {
+    await loadedStore();
+    const toggle = vi.fn();
+    const view = renderOptions({ fullscreen: { active: false, toggle } });
+    fireEvent.click(screen.getByRole("tab", { name: "Gráficos" }));
+    const row = screen.getByRole("checkbox", { name: "Pantalla completa" });
+    expect(row.getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(row);
+    expect(toggle).toHaveBeenCalledTimes(1);
+    view.unmount();
+    renderOptions();
+    fireEvent.click(screen.getByRole("tab", { name: "Gráficos" }));
+    expect(
+      screen.queryByRole("checkbox", { name: "Pantalla completa" }),
+    ).toBeNull();
+  });
+
   it("OptionsWindow audio slider updates bus", async () => {
     const store = await loadedStore();
     const playUi = vi.fn();

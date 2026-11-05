@@ -38,6 +38,12 @@ export interface DcBridge {
     setTitle(t: string): void;
     flashFrame(on: boolean): void;
     isFocused(): boolean;
+    /**
+     * Ampliación del sprint 39 (solo navegador): al cerrar o recargar la pestaña, pedir
+     * confirmación si `isPlaying()` es `true`. Electron no lo define (en su ventana, cancelar
+     * `beforeunload` impediría cerrar sin avisar).
+     */
+    guardLeave?(isPlaying: () => boolean): void;
   };
   assetsBaseUrl: string; // "dca://assets/"
   /** Ampliación del sprint 31: descarga diferencial de assets (docs/ipc.md, «`assets`»). */

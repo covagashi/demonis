@@ -19,7 +19,11 @@ import {
 
 import type { DcBridge } from "../../desktop/src/preload/api";
 import { createWebStore, type StorageLike } from "./store";
-import { createWebWindowApi, type WindowHost } from "./windowApi";
+import {
+  createWebWindowApi,
+  type LeaveTarget,
+  type WindowHost,
+} from "./windowApi";
 
 export interface WebBridgeOptions {
   /** Base de la pasarela ya resuelta (`gatewayBase`). */
@@ -29,6 +33,8 @@ export interface WebBridgeOptions {
   storage: StorageLike;
   doc: WindowHost;
   focusTarget: Pick<WindowHost, "addEventListener">;
+  /** `beforeunload` de `guardLeave` (sprint 39); sin él, `guardLeave` no hace nada. */
+  leaveTarget?: LeaveTarget;
   clock: Clock;
   createSocket?: WebSocketFactory;
 }
@@ -58,6 +64,9 @@ export function createWebBridge(opts: WebBridgeOptions): DcBridge {
       doc: opts.doc,
       focusTarget: opts.focusTarget,
       clock: opts.clock,
+      ...(opts.leaveTarget === undefined
+        ? {}
+        : { leaveTarget: opts.leaveTarget }),
     }),
     assetsBaseUrl: opts.assetsBaseUrl,
   };

@@ -10,6 +10,11 @@ import type { ReactElement } from "react";
 
 import { useAudioManager } from "../audio/startAudio";
 import { useHeroesPanel } from "../heroes/HeroesHost";
+import {
+  fullscreenAvailable,
+  toggleFullscreen,
+  useFullscreen,
+} from "../shell/fullscreen";
 import { setWindowOpen, toggleWindow, useWindowOpen } from "./windowStore";
 
 export function OptionsHost({
@@ -22,11 +27,20 @@ export function OptionsHost({
   const audio = audioProp === undefined ? running : audioProp;
   const open = useWindowOpen("options");
   const heroes = useHeroesPanel();
+  const fullscreen = useFullscreen();
   useShortcut("openOptions", () => toggleWindow("options"));
   if (!open) return null;
   return (
     <OptionsWindow
       audio={audio}
+      {...(fullscreenAvailable()
+        ? {
+            fullscreen: {
+              active: fullscreen,
+              toggle: () => toggleFullscreen(),
+            },
+          }
+        : {})}
       {...(heroes === null
         ? {}
         : {

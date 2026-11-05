@@ -72,9 +72,15 @@ function actionLabel(id: string): string {
   return t(`options.shortcuts.action.${id}`);
 }
 
-/** Nombre de la otra parte de un conflicto: acción del registro o atajo de Héroes. */
+/** Nombre de la otra parte de un conflicto: acción del registro, atajo de Héroes o del navegador. */
 function otherLabel(name: string): string {
   if (name === "heroes.panel") return t("options.shortcuts.heroes.panel");
+  const browser = /^browser\.(tabs|reload|fullscreen|devtools|quit)$/.exec(
+    name,
+  );
+  if (browser !== null) {
+    return t(`options.shortcuts.browser.${browser[1] as "tabs"}`);
+  }
   const slot = /^heroes\.slot(\d+)$/.exec(name);
   if (slot !== null) {
     return t("heroes.shortcuts.action.slot", { n: Number(slot[1]) });

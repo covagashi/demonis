@@ -125,6 +125,40 @@ describe("web window", () => {
     expect(clock.pending()).toBe(0);
   });
 
+  it("asks before leaving only with a game open (sprint 39)", () => {
+    const { doc } = host(true);
+    let onLeave: ((e: BeforeUnloadEvent) => void) | null = null;
+    const win = createWebWindowApi({
+      doc,
+      focusTarget: doc,
+      clock: createFakeClock(0),
+      leaveTarget: {
+        addEventListener: (_t, cb) => {
+          onLeave = cb;
+        },
+      },
+    });
+    let playing = false;
+    win.guardLeave?.(() => playing);
+    const leave = () => {
+      const e = { prevented: false, returnValue: "" } as unknown as {
+        prevented: boolean;
+        returnValue: string;
+        preventDefault(): void;
+      };
+      e.preventDefault = () => {
+        e.prevented = true;
+      };
+      (onLeave as unknown as (e: unknown) => void)(e);
+      return e;
+    };
+    expect(leave().prevented).toBe(false);
+    playing = true;
+    const asked = leave();
+    expect(asked.prevented).toBe(true);
+    expect(asked.returnValue).not.toBe("");
+  });
+
   it("does not blink a focused tab", () => {
     const { doc } = host(true);
     const clock = createFakeClock(0);

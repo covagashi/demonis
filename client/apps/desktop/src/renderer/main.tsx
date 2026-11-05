@@ -94,6 +94,7 @@ import { createLangSwitcher } from "./session/langSwitch";
 import { createSessionRegistry } from "./session/registry";
 import { sessionTimerClock } from "./session/workerClock";
 import { AppShell } from "./shell/AppShell";
+import { attachContextMenuGuard, hasOpenGame } from "./shell/browserGuards";
 import type { ShellServices } from "./shell/ShellContext";
 import { createShellServices } from "./shell/services";
 import { bootSettings, useSettingsRuntime } from "./shell/settingsRuntime";
@@ -219,6 +220,11 @@ async function start(): Promise<void> {
           },
         })
       : null;
+
+  // Sprint 39 (T1 y T4): el clic derecho es del juego y, en el navegador, cerrar o recargar la
+  // pestaña con una partida abierta pide confirmación (Electron no define `guardLeave`).
+  attachContextMenuGuard();
+  window.dc?.window.guardLeave?.(() => hasOpenGame(registry));
 
   const bootServices = createShellServices({
     version,

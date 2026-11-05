@@ -1,4 +1,9 @@
 export {
+  BROWSER_SHORTCUTS,
+  type BrowserShortcut,
+  type BrowserShortcutGroup,
+} from "./browser";
+export {
   canonicalKey,
   formatBinding,
   type KeyLike,

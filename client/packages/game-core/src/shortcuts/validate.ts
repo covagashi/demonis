@@ -1,9 +1,11 @@
 /**
  * Validación de atajos (sprint 30, T4): conflictos entre acciones, choques con los atajos de
- * Héroes (`heroes.controls`, formato `Alt+2`) y con `Alt+H` (reservado), y acciones fijas. Sin DOM.
+ * Héroes (`heroes.controls`, formato `Alt+2`), con `Alt+H` (reservado) y con los del navegador
+ * (sprint 39, `browser.ts`), y acciones fijas. Sin DOM.
  */
 
 import { HEROES_PANEL_SHORTCUT, type HeroesControls } from "../heroes/index";
+import { BROWSER_SHORTCUTS } from "./browser";
 import { sameBinding } from "./match";
 import {
   type Binding,
@@ -15,7 +17,7 @@ import {
 export interface ShortcutConflict {
   /** Acción. */
   readonly a: string;
-  /** Otra acción, o `heroes.next|previous|last|leader|slot1..8|panel`. */
+  /** Otra acción, `heroes.next|previous|last|leader|slot1..8|panel` o un grupo `browser.*`. */
   readonly b: string;
   readonly binding: Binding;
 }
@@ -62,7 +64,9 @@ export function validateBindings(
   const conflicts: ShortcutConflict[] = [];
   const fixed: string[] = [];
 
-  const reserved: Array<{ name: string; binding: Binding }> = [];
+  const reserved: Array<{ name: string; binding: Binding }> = [
+    ...BROWSER_SHORTCUTS,
+  ];
   const addReserved = (name: string, text: string) => {
     const binding = parseHeroesShortcut(text);
     if (binding !== null) reserved.push({ name, binding });

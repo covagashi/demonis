@@ -27,6 +27,7 @@ import {
   type DispatcherContext,
   isTypingTarget,
 } from "../shortcuts/ShortcutDispatcher";
+import { attachHistoryGuard } from "./browserGuards";
 import { toggleFullscreen } from "./fullscreen";
 
 /**
@@ -72,13 +73,17 @@ export function useSettingsRuntime(store: SettingsStore): void {
   useLanguage();
   const language = useSetting("general.language");
   useEffect(() => setLanguage(language), [language]);
-  useEffect(
-    () =>
-      attachShortcutDispatcher({
-        getShortcuts: () => store.get().shortcuts,
-        getContext: () => shortcutContext(),
-      }),
-    [store],
-  );
+  useEffect(() => {
+    const offShortcuts = attachShortcutDispatcher({
+      getShortcuts: () => store.get().shortcuts,
+      getContext: () => shortcutContext(),
+    });
+    // Sprint 39: después del despachador, para que los atajos con `Alt+←` vayan antes.
+    const offHistory = attachHistoryGuard();
+    return () => {
+      offShortcuts();
+      offHistory();
+    };
+  }, [store]);
   useShortcut("fullscreen", () => toggleFullscreen(), { context: "all" });
 }

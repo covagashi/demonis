@@ -85,7 +85,10 @@ export class FakeContext implements AudioContextLike {
   createMediaElementSource(): FakeNode {
     return new FakeNode();
   }
-  async resume(): Promise<void> {}
+  resumes = 0;
+  async resume(): Promise<void> {
+    this.resumes += 1;
+  }
 }
 
 export class FakeClock implements AudioClock {

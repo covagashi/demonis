@@ -93,6 +93,11 @@ export interface AudioManager {
   setSessions(ids: { primaryId: SessionId; activeId: SessionId }): void;
   applySettings(audio: AudioSettings): void;
   setFocused(focused: boolean): void;
+  /**
+   * Primer gesto del jugador (sprint 39, T2): el navegador no deja sonar nada hasta un clic o una
+   * tecla. Reanuda el `AudioContext` y vuelve a pedir la música que ya tocaba en silencio.
+   */
+  unlock(): void;
   stats(): AudioStats;
   dispose(): void;
 }
@@ -421,6 +426,13 @@ export function createAudioManager(deps: AudioManagerDeps): AudioManager {
     setFocused(next) {
       focused = next;
       applyGains();
+    },
+    unlock() {
+      if (disposed) return;
+      void context.resume?.();
+      music?.element.play().catch(() => {
+        // sin fichero: el estado sigue
+      });
     },
     stats() {
       return {

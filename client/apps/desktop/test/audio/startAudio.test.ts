@@ -19,6 +19,7 @@ function fakeManager() {
   const applied: AudioSettings[] = [];
   const focus: boolean[] = [];
   const sfx: Array<[string, unknown]> = [];
+  const unlocks = { count: 0 };
   const manager = {
     playSfx: async (id: string, sound: unknown) => {
       sfx.push([id, sound]);
@@ -29,9 +30,12 @@ function fakeManager() {
     setSessions: () => {},
     applySettings: (a: AudioSettings) => applied.push(a),
     setFocused: (f: boolean) => focus.push(f),
+    unlock: () => {
+      unlocks.count += 1;
+    },
     dispose: () => {},
   } as unknown as AudioManager;
-  return { manager, applied, focus, sfx };
+  return { manager, applied, focus, sfx, unlocks };
 }
 
 const registry = {
@@ -65,6 +69,22 @@ describe("startAudio", () => {
       turnStartSound: false,
     });
     expect(audioSettingsFromStore().music).toBe(60);
+    run?.stop();
+  });
+
+  it("the first click or key unlocks the audio, once", async () => {
+    const fake = fakeManager();
+    const run = await startAudio({
+      assetsBaseUrl: "dca://assets/",
+      registry,
+      heroes: null,
+      loadIndex: async () => ({}) as AudioIndex,
+      createManager: () => fake.manager,
+    });
+    expect(fake.unlocks.count).toBe(0);
+    window.dispatchEvent(new Event("keydown"));
+    window.dispatchEvent(new Event("pointerdown"));
+    expect(fake.unlocks.count).toBe(1);
     run?.stop();
   });
 

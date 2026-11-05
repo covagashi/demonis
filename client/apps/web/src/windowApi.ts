@@ -1,7 +1,9 @@
 /**
  * `window` de C2 en el navegador (sprint 36, T2). Sin ventana nativa: el título es el de la
  * pestaña y el parpadeo de la barra de tareas (`flashFrame`, aviso de turno de Héroes) se imita
- * alternando el título hasta que la pestaña recupera el foco o se apaga.
+ * alternando el título hasta que la pestaña recupera el foco o se apaga. `guardLeave` (sprint 39,
+ * T1) cancela `beforeunload` con una partida abierta: el navegador pregunta antes de cerrar o
+ * recargar con su propio diálogo (el texto ya no se puede elegir).
  */
 
 import type { Clock, TimerHandle } from "@dc/game-core";
@@ -28,10 +30,19 @@ export function sanitizeTitle(title: string): string {
   return title.replace(CONTROL_RE, "").slice(0, MAX_TITLE_LENGTH);
 }
 
+/** Lo que se usa de `window` para `beforeunload`. */
+export interface LeaveTarget {
+  addEventListener(
+    type: "beforeunload",
+    cb: (e: BeforeUnloadEvent) => void,
+  ): void;
+}
+
 export function createWebWindowApi(opts: {
   doc: WindowHost;
   focusTarget: Pick<WindowHost, "addEventListener">;
   clock: Clock;
+  leaveTarget?: LeaveTarget;
 }): DcBridge["window"] {
   const { doc, clock } = opts;
   let title = doc.title;
@@ -69,5 +80,13 @@ export function createWebWindowApi(opts: {
       step();
     },
     isFocused: () => doc.hasFocus(),
+    guardLeave(isPlaying) {
+      opts.leaveTarget?.addEventListener("beforeunload", (e) => {
+        if (!isPlaying()) return;
+        e.preventDefault();
+        // Chromium anterior a la 119 y Safari solo preguntan si `returnValue` no está vacío.
+        e.returnValue = "1";
+      });
+    },
   };
 }

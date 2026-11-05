@@ -13,5 +13,6 @@ window.dc = createWebBridge({
   storage: browserStorage(),
   doc: document,
   focusTarget: window,
+  leaveTarget: window,
   clock: systemClock,
 });

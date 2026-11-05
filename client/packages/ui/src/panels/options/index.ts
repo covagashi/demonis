@@ -1,2 +1,6 @@
-export type { OptionsAudio, OptionsWindowProps } from "./OptionsWindow";
+export type {
+  OptionsAudio,
+  OptionsFullscreen,
+  OptionsWindowProps,
+} from "./OptionsWindow";
 export { OptionsWindow } from "./OptionsWindow";

@@ -144,6 +144,9 @@ export function useAudioManager(): AudioManager | null {
   );
 }
 
+/** Gestos que el navegador cuenta como activación del usuario. */
+const UNLOCK_EVENTS = ["pointerdown", "keydown"] as const;
+
 export interface RunningAudio {
   manager: AudioManager;
   bridge: AudioBridge;
@@ -211,6 +214,14 @@ export async function startAudio(
   const onBlur = (): void => manager.setFocused(false);
   win.addEventListener("focus", onFocus);
   win.addEventListener("blur", onBlur);
+  // Sprint 39, T2: en el navegador el audio arranca con el primer clic o tecla (política de
+  // reproducción automática). Basta uno: después la página ya tiene activación del usuario.
+  const unlock = (): void => {
+    manager.unlock();
+    for (const type of UNLOCK_EVENTS)
+      win.removeEventListener(type, unlock, true);
+  };
+  for (const type of UNLOCK_EVENTS) win.addEventListener(type, unlock, true);
   setRunningManager(manager);
   return {
     manager,
@@ -220,6 +231,8 @@ export async function startAudio(
       if (runningManager === manager) setRunningManager(null);
       win.removeEventListener("focus", onFocus);
       win.removeEventListener("blur", onBlur);
+      for (const type of UNLOCK_EVENTS)
+        win.removeEventListener(type, unlock, true);
       bridge.dispose();
       setAudioSettingsSource(null);
       manager.dispose();
