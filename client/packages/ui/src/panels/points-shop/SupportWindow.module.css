@@ -54,3 +54,21 @@
   display: flex;
   justify-content: flex-end;
 }
+
+/* Sprint 43, T6: enlaces a las condiciones de las donaciones y a la privacidad. */
+.legal {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.legal a {
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+  text-underline-offset: calc(3 * var(--u));
+}
+
+.legal a:hover {
+  color: var(--c-accent);
+}

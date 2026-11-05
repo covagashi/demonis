@@ -19,7 +19,8 @@
     "tools/pipeline/reference/**"
   ],
   "workspaces": {
-    ".": {},
+    // Sprint 43: scripts de la raíz que se lanzan con node (deploy-web.mjs).
+    ".": { "entry": ["scripts/*.mjs"] },
     "packages/ui": {
       // Las historias las carga Ladle; jsdom lo pide el proyecto "ui" de vitest.workspace.ts.
       "entry": ["src/**/*.stories.tsx"],

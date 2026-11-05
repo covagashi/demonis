@@ -1,0 +1,26 @@
+/* Sprint 43, T1: tostada abajo en el centro (la de donaciones va arriba). */
+.toast {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: calc(560 * var(--u));
+  padding: var(--space-3) var(--space-4);
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-popover);
+  transform: translateX(-50%);
+}
+
+.text {
+  flex: 1;
+  margin: 0;
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}

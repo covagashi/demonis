@@ -21,6 +21,19 @@ export interface WebConfig {
    * pantalla de servidores no sale (dentro del juego la URL llega del servidor, con `EYC`).
    */
   readonly kofiUrl: string;
+  /** Id del build (sprint 43, T1): el mismo que escribe `version.json`. Vacío en `dev:web`. */
+  readonly buildId: string;
+  /** Commit corto del build, o vacío si no se conocía. */
+  readonly commit: string;
+  /** `POST /register` (sprint 43, T2): `/register` del propio origen, o `PIPPOP_REGISTER`. */
+  readonly registerUrl: string;
+  /** Clave pública de Turnstile (`PIPPOP_TURNSTILE_SITEKEY`). Vacía: registro sin captcha. */
+  readonly turnstileSiteKey: string;
+}
+
+/** `ws://h:p` pasa a `http://h:p` y `wss://h` a `https://h`, sin barra final. */
+export function httpBase(gateway: string): string {
+  return gateway.replace(/^ws(s?):/, "http$1:").replace(/\/+$/, "");
 }
 
 /** Base de la pasarela que se usa en la página de `location`. */

@@ -13,6 +13,8 @@ export interface PreGameFrameProps {
   closeLabel?: string;
   /** Nombre del estado para las pruebas y las capturas. */
   state?: string;
+  /** Enlaces junto a la versión, al pie (los de privacidad y donaciones del login). */
+  footer?: ReactNode;
 }
 
 /** 12 dientes, como la rueda de la maqueta. */
@@ -28,6 +30,7 @@ export function PreGameFrame({
   onClose,
   closeLabel,
   state,
+  footer,
 }: PreGameFrameProps): ReactElement {
   const { version } = useShell();
   return (
@@ -66,7 +69,10 @@ export function PreGameFrame({
         )}
         {children}
       </section>
-      <p className={styles.version}>{t("shell.version", { version })}</p>
+      <p className={styles.version}>
+        {t("shell.version", { version })}
+        {footer}
+      </p>
     </div>
   );
 }

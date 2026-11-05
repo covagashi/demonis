@@ -1,6 +1,7 @@
 import type { ActorLang, ActorLook, LangData } from "@dc/game-core";
 import { createContext, useContext } from "react";
 
+import type { RegisterApi } from "../../contract/api";
 import type { ServerOverride } from "../screens/servers";
 
 /** Ajustes de la pantalla de login que se guardan en `settings` (C2). */
@@ -47,6 +48,11 @@ export interface ShellServices {
     /** Ko-fi para «Apoyar» en servidores (sprint 42, `PIPPOP_KOFI_URL`); sin ella, no hay botón. */
     support: string | null;
   };
+  /**
+   * Registro de cuentas dentro del cliente (sprint 43, T2): formulario de «Crear una cuenta». Sin
+   * él, el enlace usa `web.register` (o avisa de que no está configurado).
+   */
+  register: RegisterApi | null;
   loadLoginSettings(): Promise<LoginSettings>;
   saveLoginSettings(settings: LoginSettings): void;
   openExternal(url: string): void;

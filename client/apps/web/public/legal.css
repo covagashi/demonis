@@ -1,0 +1,153 @@
+/*
+ * Páginas legales estáticas (sprint 43, T6): /privacidad/ y /donaciones/. Sin JS. Los colores y la
+ * fuente son los tokens de packages/ui/src/tokens.css (copiados aquí porque estas páginas no pasan
+ * por Vite ni cargan el bundle del cliente). Si cambian los tokens, cambia esto.
+ */
+:root {
+  --c-wood-950: #282620;
+  --c-wood-600: #47382d;
+  --c-parch-50: #e7e2cd;
+  --c-parch-200: #d2ceae;
+  --c-line: #c3bca3;
+  --c-accent: #ef6b27;
+  --c-accent-soft: #f29d38;
+  --c-text: #2e2a22;
+  --c-text-muted: #6b6352;
+  --c-field: #fffdf3;
+  --font-ui: Verdana, Tahoma, "DejaVu Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--c-wood-950);
+  color: var(--c-text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 12px;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--c-accent-soft);
+  text-decoration: none;
+  -webkit-text-stroke: 5px var(--c-wood-600);
+  paint-order: stroke fill;
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 13px;
+}
+
+.top nav a {
+  color: var(--c-parch-200);
+  text-underline-offset: 3px;
+}
+
+.top nav a[aria-current="page"] {
+  color: var(--c-accent-soft);
+  font-weight: bold;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto 16px;
+  padding: 20px 24px 28px;
+  background: var(--c-parch-200);
+  border: 3px solid var(--c-line);
+  border-radius: 14px;
+  box-shadow: 0 0 0 4px var(--c-wood-600);
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--c-wood-600);
+}
+
+h2 {
+  margin: 28px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--c-line);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+p,
+ul {
+  margin: 10px 0;
+}
+
+main h1 + p {
+  color: var(--c-text-muted);
+  font-size: 13px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+li {
+  margin: 6px 0;
+}
+
+a {
+  color: var(--c-wood-600);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--c-accent);
+}
+
+code {
+  padding: 1px 5px;
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  background: var(--c-field);
+  font-size: 0.92em;
+}
+
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--c-line);
+}
+
+@media (max-width: 520px) {
+  body {
+    font-size: 14px;
+  }
+
+  main {
+    padding: 16px 16px 22px;
+    border-radius: 10px;
+  }
+}

@@ -96,6 +96,14 @@ export function SupportWindow({
             )}
           </>
         )}
+        <p className={styles.legal}>
+          <a href="/donaciones/" target="_blank" rel="noopener">
+            {t("panels.support.terms")}
+          </a>
+          <a href="/privacidad/" target="_blank" rel="noopener">
+            {t("panels.support.privacy")}
+          </a>
+        </p>
       </div>
     </Window>
   );

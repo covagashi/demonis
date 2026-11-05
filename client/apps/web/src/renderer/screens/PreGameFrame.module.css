@@ -106,3 +106,15 @@
   text-align: center;
   color: var(--c-text-muted);
 }
+
+/* Sprint 43, T6: enlaces legales del pie del login, junto a la versión. */
+.version a {
+  margin-left: calc(14 * var(--u));
+  color: var(--c-parch-300);
+  text-decoration: underline;
+  text-underline-offset: calc(2 * var(--u));
+}
+
+.version a:hover {
+  color: var(--c-accent-soft);
+}
