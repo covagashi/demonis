@@ -39,6 +39,9 @@ Solo suman los tipos `Donation` y `Subscription` en euros. Los demás tipos o mo
 - `.apoyo`: enseña el código de apoyo y el saldo.
 - `.apoyo <id de transacción de Ko-fi>`: reclama una donación pendiente (la que llegó sin código). El
   id está en el recibo de Ko-fi.
+- `.donacion lista [pendientes|acreditadas|devueltas|ignoradas|cuenta <nombre>|<nombre en Ko-fi>]`
+  (admin): las 10 más recientes con su id. Así se encuentra el id de una devolución (por el nombre
+  del donante, que es el mismo que enseña Ko-fi) o de una pendiente.
 - `.donacion asignar <id> <cuenta>` (admin): asigna una pendiente a una cuenta.
 - `.donacion devolver <id>` (admin): marca una donación como devuelta y resta sus puntos. El saldo
   puede quedar negativo; con saldo negativo no se puede comprar.

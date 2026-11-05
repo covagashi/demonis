@@ -19,7 +19,7 @@ object Donations {
     const val DEFAULT_POINTS_PER_EURO = 100
     const val DEFAULT_HTTP_PORT = 9104
 
-    private val store = SqlDonationStore { Database.getStatics().dataSource }
+    val store = SqlDonationStore { Database.getStatics().dataSource }
 
     val service = DonationService(store, GamePoints, { Config.INSTANCE.DONATIONS_POINTS_PER_EURO }) { audit.info(it) }
 
@@ -97,6 +97,7 @@ object Donations {
         }
         val tx = args.getOrNull(1)
         when (args.getOrNull(0)?.lowercase()) {
+            "lista" -> list(player, args.drop(1))
             "ver" -> {
                 val d = tx?.let(store::find)
                 player.sendMessage(
@@ -113,10 +114,51 @@ object Donations {
                 val balance = tx?.let(service::refund)
                 player.sendMessage(if (balance == null) "No se pudo devolver (¿id o estado?)." else "Devuelta. Saldo de la cuenta: $balance.")
             }
-            else -> player.sendMessage("Uso: .donacion ver|asignar|devolver <id> [cuenta]")
+            else -> player.sendMessage(
+                "Uso: .donacion lista [pendientes|acreditadas|devueltas|ignoradas|cuenta <nombre>|<nombre en Ko-fi>], " +
+                    ".donacion ver|devolver <id>, .donacion asignar <id> <cuenta>",
+            )
         }
     }
 }
+
+private val STATUS_FILTERS = mapOf(
+    "pendientes" to DonationStatus.PENDING,
+    "acreditadas" to DonationStatus.CREDITED,
+    "devueltas" to DonationStatus.REFUNDED,
+    "ignoradas" to DonationStatus.IGNORED,
+)
+
+/** `.donacion lista [...]`: las 10 más recientes con su id, para poder ver, asignar o devolver. */
+private fun list(player: Player, args: List<String>) {
+    val first = args.firstOrNull()?.lowercase()
+    val status = STATUS_FILTERS[first]
+    var accountId: Int? = null
+    var name: String? = null
+    if (status == null && first == "cuenta") {
+        val n = args.getOrNull(1)
+        accountId = World.world.getAccounts().firstOrNull { it.name.equals(n, ignoreCase = true) }?.id
+        if (accountId == null) {
+            player.sendMessage("No existe la cuenta ${n.orEmpty()}.")
+            return
+        }
+    } else if (status == null && args.isNotEmpty()) {
+        name = args.joinToString(" ")
+    }
+    val rows = Donations.store.recent(LIST_LIMIT, status, accountId, name)
+    if (rows.isEmpty()) {
+        player.sendMessage("No hay donaciones con ese filtro.")
+        return
+    }
+    for (d in rows) {
+        player.sendMessage(
+            "${d.receivedAt.orEmpty()} <b>${d.transactionId}</b>: ${d.amount} ${d.currency} de ${d.fromName.ifEmpty { "?" }}, " +
+                "${d.status}, cuenta ${d.accountId ?: "-"}, ${d.points} puntos",
+        )
+    }
+}
+
+private const val LIST_LIMIT = 10
 
 /**
  * Puntos de tienda en `accounts.points`: por el [Account] en memoria cuando está cargado (su caché

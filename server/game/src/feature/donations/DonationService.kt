@@ -23,6 +23,8 @@ class Donation(
     val points: Int,
     val status: String,
     val notified: Boolean = false,
+    /** `AAAA-MM-DD HH:MM`, solo al leer de la tabla. */
+    val receivedAt: String? = null,
 )
 
 /** Persistencia de las donaciones; en el game, [SqlDonationStore]. */
@@ -45,6 +47,12 @@ interface DonationStore {
 
     /** Id de la única cuenta con ese correo, o null si no hay ninguna o hay varias. */
     fun accountByEmail(email: String): Int?
+
+    /**
+     * Las [limit] más recientes para `.donacion lista`: todas, las de un estado, las de una cuenta o
+     * las de un donante cuyo nombre de Ko-fi contiene [name].
+     */
+    fun recent(limit: Int, status: String? = null, accountId: Int? = null, name: String? = null): List<Donation>
 }
 
 /** Saldo de puntos de las cuentas y avisos al jugador; en el game, [GamePoints]. */

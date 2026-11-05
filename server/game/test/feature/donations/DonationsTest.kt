@@ -60,6 +60,12 @@ private class MemoryStore(val emails: Map<String, Int> = emptyMap()) : DonationS
 
     override fun accountByEmail(email: String) = emails[email]
 
+    override fun recent(limit: Int, status: String?, accountId: Int?, name: String?) =
+        rows.values.reversed().filter {
+            (status == null || it.status == status) && (accountId == null || it.accountId == accountId) &&
+                (name == null || it.fromName.contains(name, ignoreCase = true))
+        }.take(limit)
+
     private fun copy(d: Donation, status: String = d.status, accountId: Int? = d.accountId, notified: Boolean = d.notified) =
         Donation(d.transactionId, d.messageId, d.type, d.amount, d.currency, d.fromName, accountId, d.points, status, notified)
 }

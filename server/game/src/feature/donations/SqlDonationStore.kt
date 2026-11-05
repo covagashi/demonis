@@ -95,6 +95,22 @@ class SqlDonationStore(private val source: () -> DataSource) : DonationStore {
         }
     }
 
+    override fun recent(limit: Int, status: String?, accountId: Int?, name: String?): List<Donation> = use { c ->
+        val where = listOfNotNull(
+            status?.let { "status = ?" },
+            accountId?.let { "account_id = ?" },
+            name?.let { "from_name LIKE ?" },
+        ).joinToString(" AND ").ifEmpty { "1" }
+        c.prepareStatement("SELECT * FROM $TABLE WHERE $where ORDER BY received_at DESC LIMIT ?").use { p ->
+            var i = 1
+            status?.let { p.setString(i++, it) }
+            accountId?.let { p.setInt(i++, it) }
+            name?.let { p.setString(i++, "%" + it.replace("%", "").replace("_", "") + "%") }
+            p.setInt(i, limit)
+            p.executeQuery().use(::rows)
+        }
+    }
+
     private fun <T> use(block: (Connection) -> T): T = source().connection.use(block)
 
     private fun rows(rs: ResultSet): List<Donation> {
@@ -114,6 +130,7 @@ class SqlDonationStore(private val source: () -> DataSource) : DonationStore {
         points = rs.getInt("points"),
         status = rs.getString("status"),
         notified = rs.getBoolean("notified"),
+        receivedAt = rs.getString("received_at")?.take(16),
     )
 
     companion object {
