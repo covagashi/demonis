@@ -11,7 +11,10 @@
 	}
 
 	# Webhook de Ko-fi (sprint 42, docs/donaciones.md): el game escucha solo en 127.0.0.1.
-	handle /kofi {
+	# /kofi.php es la URL del servidor antiguo, la que ya tiene puesta la cuenta de Ko-fi.
+	@kofi path /kofi /kofi.php
+	handle @kofi {
+		rewrite * /kofi
 		reverse_proxy 127.0.0.1:{$KOFI_PORT:9104}
 	}
 

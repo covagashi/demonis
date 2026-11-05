@@ -57,7 +57,9 @@ donations.points_per_euro = 100
 donations.http.port = 9104
 ```
 
-En Ko-fi, Settings > API > Webhook URL: `https://<dominio>/kofi`. Con `donations.kofi.token` vacío
+En Ko-fi, Settings > API > Webhook URL: `https://<dominio>/kofi`. También vale
+`https://pippop.shop/kofi.php`, la URL del servidor antiguo que ya tiene puesta la cuenta: Caddy la
+manda al mismo sitio, así que al pasar el dominio al servidor nuevo no hay que tocar Ko-fi. Con `donations.kofi.token` vacío
 el endpoint contesta 503 y no registra nada. Con `donations.kofi.url` vacía el cliente enseña el
 código pero no el botón «Abrir Ko-fi». En el cliente web, `PIPPOP_KOFI_URL` (al construir) pone el
 botón «Apoyar a Pippop» en la pantalla de servidores.
