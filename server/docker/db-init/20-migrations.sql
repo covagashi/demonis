@@ -71,3 +71,23 @@ CREATE USER IF NOT EXISTS 'pippop_grafana'@'127.0.0.1' IDENTIFIED BY 'pippop_gra
 CREATE USER IF NOT EXISTS 'pippop_grafana'@'localhost' IDENTIFIED BY 'pippop_grafana';
 GRANT SELECT ON demonis_login.pippop_play_sessions TO 'pippop_grafana'@'127.0.0.1', 'pippop_grafana'@'localhost';
 GRANT SELECT (guid, dateRegister) ON demonis_login.accounts TO 'pippop_grafana'@'127.0.0.1', 'pippop_grafana'@'localhost';
+-- Donaciones por Ko-fi (sprint 42, docs/donaciones.md). El game crea la tabla al arrancar si falta
+-- (feature/donations/SqlDonationStore.kt); aquí, para una BD nueva.
+CREATE TABLE IF NOT EXISTS demonis_login.pippop_donations (
+  `kofi_transaction_id` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `kofi_message_id` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `type` varchar(32) NOT NULL,
+  `amount` decimal(10,2) DEFAULT NULL,
+  `currency` varchar(8) NOT NULL,
+  `from_name` varchar(64) NOT NULL DEFAULT '',
+  `account_id` int(11) DEFAULT NULL,
+  `points` int(11) NOT NULL DEFAULT 0,
+  `status` varchar(16) NOT NULL,
+  `notified` tinyint(1) NOT NULL DEFAULT 0,
+  `received_at` datetime NOT NULL,
+  `credited_at` datetime DEFAULT NULL,
+  `refunded_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`kofi_transaction_id`),
+  KEY `account_status` (`account_id`, `status`),
+  KEY `status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

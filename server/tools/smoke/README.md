@@ -21,6 +21,7 @@ helper `admin` de `dofus_proto.py`) y no dependen de la posición de Mully:
 | `demonis_dungeon_smoke.py` | Sala 1 del Donjon des Tofus (8 Tofus) y paso a la sala 2 por la acción de fin de combate |
 | `demonis_chat_smoke.py` | (S05) Chat: canal general, antiflood, comando `.`, privado entre Mully y Ougi, ausente, canal de administradores |
 | `demonis_shop_smoke.py` | (S05) Tienda del PNJ 59 en el mapa 898: comprar, objeto no vendido, vender, vender de más, cerrar |
+| `demonis_donations_smoke.py` | (Sprint 42) Webhook de Ko-fi, aviso repetido, token malo, aviso al entrar, pendiente reclamada, tienda solo de apariencia, compra, devolución y compra sin saldo. Necesita `donations.kofi.token=prueba-local` en `game/config.properties` (o `DKOFI_TOKEN`), por eso no está en `run_all_demonis.sh` |
 
 `smoke_fight.py` tiene el bucle de combate común (Cra con Flecha Mágica), la salida de un combate
 anterior a medias y la fixture `ensure_alive` (cada derrota cuesta energía y sin energía no se

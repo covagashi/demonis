@@ -61,6 +61,7 @@ class Main {
         GameServer.INSTANCE.setState(1)
         game.GameMetrics.start()
         feature.telemetry.PlaySessions.recoverOpen()
+        feature.donations.Donations.start()
         logger.info("Server is ready ! Waiting for connection..\n")
 
         while (Config.INSTANCE.isRunning) {

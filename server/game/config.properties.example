@@ -129,6 +129,13 @@ stars.persistence.saveMinutes=5
 # Sprint 40: sin agresiones. Grupos que atacan por distancia y agresión entre jugadores.
 options.monsterAggro=false
 options.playerAggression=false
+# Sprint 42: donaciones por Ko-fi (docs/donaciones.md). El token es el "Verification Token" de
+# Ko-fi (Settings > API); también por la variable DONATIONS_KOFI_TOKEN. Sin token, /kofi contesta 503.
+donations.enabled=true
+donations.kofi.token=
+donations.kofi.url=
+donations.points_per_euro=100
+donations.http.port=9104
 hdv.auto.jetRandomWeight=70
 hdv.auto.jetPerfectWeight=25
 hdv.auto.jetOverWeight=5

@@ -15,6 +15,7 @@ el servidor de Pippop.
 | Informes del cliente web | `server/logs/client-*.jsonl` | 14 días |
 | Métricas (contadores, sin datos personales) | Prometheus del perfil `telemetria` | 15 días |
 | Sesiones de juego (enganche) | tabla `demonis_login.pippop_play_sessions` | mientras exista la cuenta |
+| Donaciones de Ko-fi (sprint 42, `docs/donaciones.md`) | tabla `demonis_login.pippop_donations` y log `audit` (`audit.donations`) | la tabla, mientras exista la cuenta; el log, 14 días |
 
 Los logs rotan cada día y logback borra los de más de 14 días (`maxHistory`, con un tope de 2 GB por
 tipo de fichero). La consola (`docker compose logs`) sigue en texto y no se guarda aparte.
@@ -103,6 +104,13 @@ Contadores y medidores sin datos personales, en `/metrics` de cada servicio (sol
 de cada entrada al mundo. Ni IP ni nombres. **Para qué:** cuentas nuevas por día, jugadores por
 día, tiempo de juego y retención a 1, 7 y 30 días. Grafana la lee con el usuario `pippop_grafana`,
 que solo puede leer esta tabla y las columnas `guid` y `dateRegister` de `accounts`.
+
+### Donaciones (sprint 42)
+
+`pippop_donations`: ids de transacción y de mensaje de Ko-fi, tipo, importe, moneda, nombre público
+del donante, cuenta, puntos, estado y fechas. El correo y el mensaje de Ko-fi solo se leen para
+encontrar la cuenta y no se guardan. **Para qué:** sumar los puntos una sola vez, reclamar las
+pendientes y poder deshacer una devolución. Detalle en `docs/donaciones.md`.
 
 ## Uso
 

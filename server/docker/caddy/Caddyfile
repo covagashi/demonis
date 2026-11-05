@@ -10,6 +10,11 @@
 		reverse_proxy 127.0.0.1:{$GATEWAY_PORT}
 	}
 
+	# Webhook de Ko-fi (sprint 42, docs/donaciones.md): el game escucha solo en 127.0.0.1.
+	handle /kofi {
+		reverse_proxy 127.0.0.1:{$KOFI_PORT:9104}
+	}
+
 	# Recursos del juego (sprint 37): `pnpm pipeline web-publish` en `client/assets-web`. Los objetos
 	# por contenido y los trozos del índice no cambian nunca; el resto se revalida (ETag).
 	@immutable path /assets/_o/* /assets/_shards/* /app/*

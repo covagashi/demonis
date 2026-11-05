@@ -20,6 +20,9 @@
 #   http://127.0.0.1:3000 (admin / DEMONIS_GRAFANA_PASSWORD, "demonis" por defecto)
 # Alertas a Discord con DISCORD_WEBHOOK_URL en el .env. Resumen para depurar sin Grafana:
 #   node tools/telemetria/resumen.mjs
+#
+# Donaciones (sprint 42, docs/donaciones.md): el game escucha el webhook de Ko-fi en
+# 127.0.0.1:9104/kofi (donations.* en game/config.properties o DONATIONS_KOFI_TOKEN en el entorno).
 name: demonis
 
 services:

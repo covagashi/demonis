@@ -51,6 +51,13 @@ class Config private constructor() {
     /** Sprint 40: agresión entre jugadores en el mapa (`options.playerAggression`, apagada). */
     var PLAYER_AGGRESSION_ENABLED: Boolean = false
 
+    /** Sprint 42: donaciones por Ko-fi (`docs/donaciones.md`). Sin token, el webhook contesta 503. */
+    var DONATIONS_ENABLED: Boolean = false
+    var KOFI_TOKEN: String = ""
+    var KOFI_URL: String = ""
+    var DONATIONS_POINTS_PER_EURO: Int = 0
+    var DONATIONS_HTTP_PORT: Int = 0
+
     var WORLD_BOTS_ENABLED: Boolean = false
     var WORLD_BOTS_MAX_GLOBAL: Int = 0
     var WORLD_BOTS_MAX_PER_MAP: Int = 0
@@ -181,6 +188,12 @@ class Config private constructor() {
 
         this.MONSTER_AGGRESSION_ENABLED = boolOrDefault("options.monsterAggro", feature.aggression.Aggression.DEFAULT_MONSTER_AGGRO)
         this.PLAYER_AGGRESSION_ENABLED = boolOrDefault("options.playerAggression", feature.aggression.Aggression.DEFAULT_PLAYER_AGGRESSION)
+
+        this.DONATIONS_ENABLED = boolOrDefault("donations.enabled", false)
+        this.KOFI_TOKEN = strOrDefault("donations.kofi.token", "")
+        this.KOFI_URL = strOrDefault("donations.kofi.url", "")
+        this.DONATIONS_POINTS_PER_EURO = intOrDefault("donations.points_per_euro", feature.donations.Donations.DEFAULT_POINTS_PER_EURO)
+        this.DONATIONS_HTTP_PORT = intOrDefault("donations.http.port", feature.donations.Donations.DEFAULT_HTTP_PORT)
 
         this.WORLD_BOTS_ENABLED = boolOrDefault("bots.world.enabled", true)
         this.WORLD_BOTS_MAX_GLOBAL = intOrDefault("bots.world.maxGlobal", 20)

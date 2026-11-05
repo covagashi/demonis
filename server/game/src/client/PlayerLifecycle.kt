@@ -38,6 +38,7 @@ fun Player.OnJoinGame() {
     val client = account.gameClient
     if(!feature.gladiatrool.GladiaRuntime.login(this))return
     feature.telemetry.PlaySessions.start(this)
+    feature.donations.Donations.onJoin(this)
     if (this.isShowSeller()) {
         this.setShowSeller(false)
         World.world.removeSeller(this.getId(), this.getCurMap().getId())

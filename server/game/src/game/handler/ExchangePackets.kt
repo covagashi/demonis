@@ -29,6 +29,7 @@ import job.JobAction
 import job.JobConstant
 import job.maging.BreakingObject
 import job.maging.Rune
+import kernel.Boutique
 import kernel.Config
 import kernel.Constant
 import kernel.Logging
@@ -256,7 +257,11 @@ class ExchangePackets(private val client: GameClient) {
                     return
                 }
 
-                if (template.getPoints() > 0 && template.getBoutique() > 0) {
+                if (!Boutique.sells(id)) { // Sprint 42: solo apariencia (docs/donaciones.md).
+                    SocketManager.GAME_SEND_BUY_ERROR_PACKET(client)
+                    return
+                }
+                if (template.getPoints() > 0 && template.getBoutique() > 0) synchronized(this.account!!) {
                     if(player.getAccount().webAccount == null && Config.INSTANCE.AZURIOM){
                         val mess = "No puedes cargar tus puntos de tienda porque no has vinculado tu cuenta a una cuenta web."
                         player.sendMessage(mess)
@@ -273,7 +278,7 @@ class ExchangePackets(private val client: GameClient) {
                         points = this.account!!.oldpoints
                     }
 
-                    if (points < value) {
+                    if (!Boutique.canAfford(points, value)) {
                         SocketManager.GAME_SEND_MESSAGE(player, "No tienes suficientes puntos para comprar este artículo, actualmente tienes " + points + "  puntos de tienda y te faltan " + (value - points) + " puntos para poder comprarlo.")
                         SocketManager.GAME_SEND_BUY_ERROR_PACKET(client)
                         return
@@ -301,6 +306,7 @@ class ExchangePackets(private val client: GameClient) {
                     SocketManager.GAME_SEND_STATS_PACKET(player)
                     SocketManager.GAME_SEND_Ow_PACKET(player)
                     SocketManager.GAME_SEND_MESSAGE(player, "Il te reste <b>" + (points - value) + "</b> PB tras esta compra de <b>"+value+"</b> PB !")
+                    feature.donations.Donations.sendBalance(player)
                 }
             } catch (e: Exception) {
                 log.error("Error en buy", e)
