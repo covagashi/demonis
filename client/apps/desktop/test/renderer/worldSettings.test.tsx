@@ -34,6 +34,11 @@ function fakeView() {
     sceneReady: async () => {},
     setGridVisible: (on: boolean) => calls.push(["grid", on]),
     setFpsCap: (cap: number) => calls.push(["fps", cap]),
+    setRenderScale: (v: number) => calls.push(["scale", v]),
+    setDecorAnimations: (on: boolean) => calls.push(["decor", on]),
+    setSpellEffects: (on: boolean) => calls.push(["spells", on]),
+    setPaused: (on: boolean) => calls.push(["paused", on]),
+    renderInfo: () => null,
     setActorOptions: (o: unknown) => calls.push(["actors", o]),
     setDaylight: () => {},
     setTacticMode: () => {},
@@ -56,7 +61,12 @@ async function mount() {
       assetsBaseUrl="dca://assets/"
       onRetry={() => {}}
       createView={() => fake.view}
-      createLibrary={() => ({ ready: async () => {} }) as never}
+      createLibrary={() =>
+        ({
+          ready: async () => {},
+          setCacheBudget: (b: number) => fake.calls.push(["budget", b]),
+        }) as never
+      }
       createSprites={() => undefined as never}
       createModernDecor={() => undefined as never}
       animate={false}
@@ -96,6 +106,50 @@ describe("WorldHost settings", () => {
       store.set("display.fpsCap", 0);
     });
     expect(last(calls, "fps")).toBe(0);
+  });
+
+  it("sprint 38 graphics settings reach the view and the tile cache", async () => {
+    const calls = await mount();
+    expect(last(calls, "scale")).toBe(1);
+    expect(last(calls, "decor")).toBe(true);
+    expect(last(calls, "spells")).toBe(true);
+    expect(last(calls, "budget")).toBe(256 * 1024 * 1024);
+    expect(last(calls, "paused")).toBe(false);
+    await act(async () => {
+      store.set("display.renderScale", 0.5);
+      store.set("display.decorAnimations", false);
+      store.set("combat.spellEffects", false);
+      store.set("display.textureMemory", 128);
+    });
+    expect(last(calls, "scale")).toBe(0.5);
+    expect(last(calls, "decor")).toBe(false);
+    expect(last(calls, "spells")).toBe(false);
+    expect(last(calls, "budget")).toBe(128 * 1024 * 1024);
+  });
+
+  it("a hidden tab pauses the view", async () => {
+    const calls = await mount();
+    const hidden = Object.getOwnPropertyDescriptor(
+      Document.prototype,
+      "hidden",
+    );
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      get: () => true,
+    });
+    await act(async () => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    expect(last(calls, "paused")).toBe(true);
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      get: () => false,
+    });
+    await act(async () => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    expect(last(calls, "paused")).toBe(false);
+    if (hidden !== undefined) delete (document as { hidden?: boolean }).hidden;
   });
 
   it("showAllMonsters setting sets viewAllMonstersInGroup", async () => {

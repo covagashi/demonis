@@ -23,6 +23,8 @@ import type {
   DaylightTint,
   DrawnCellHighlight,
   FxCommand,
+  RenderInfo,
+  SceneStats,
   WorldCameraState,
   WorldCursor,
   WorldFxLogEntry,
@@ -49,6 +51,12 @@ export interface DcTestApi {
   fxLog(): readonly WorldFxLogEntry[];
   /** El secuenciador de efectos está vacío (`WorldView.fx.idle()`). */
   fxIdle(): boolean;
+  /** Sprint 38 (T1): estadísticas de la última escena (memoria de texturas y de sprites). */
+  sceneStats(): SceneStats | null;
+  /** Sprint 38 (T1): fotogramas dibujados por el ticker de la vista. */
+  renders(): number;
+  /** Sprint 38 (T3): rasterizador de WebGL de la vista. */
+  renderInfo(): RenderInfo | null;
   /** Encola comandos de efectos como si llegaran en un `fight.fx`. */
   enqueueFx(commands: readonly FxCommand[]): void;
   /** Congela (o suelta) el reloj de efectos y números. */
@@ -142,6 +150,8 @@ export function installWorldTestHooks(input: {
   intent: (intent: Intent) => IntentResult;
   /** Estado y lang vivos de la sesión activa (para `interactiveCells`). */
   live: () => { state: SessionState | null; lang: LangData };
+  /** Última `SceneStats` de la vista (sprint 38). */
+  stats: () => SceneStats | null;
 }): () => void {
   const { view, canvasParent } = input;
   const debug = view.debug;
@@ -161,6 +171,9 @@ export function installWorldTestHooks(input: {
     mode: input.mode,
     fxLog: () => debug?.fxLog() ?? [],
     fxIdle: () => view.fx.idle(),
+    sceneStats: input.stats,
+    renderInfo: () => view.renderInfo(),
+    renders: () => debug?.renders() ?? 0,
     enqueueFx: (commands) => debug?.enqueueFx(commands),
     freezeFx: (on) => debug?.freezeFx(on),
     stepFx: (frames) => debug?.stepFx(frames),

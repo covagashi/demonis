@@ -300,4 +300,9 @@ export interface SpriteLibrary {
   /** Suelta lo retenido por `owner` (lo compartido con otros dueños sigue retenido). */
   release(owner: object): void;
   memory(): SpriteMemory;
+  /**
+   * Sprint 38 (T5): nuevo techo de la caché de lo que no tiene dueño, en bytes de vídeo; si ya
+   * se pasa, descarga lo usado hace más tiempo en el acto.
+   */
+  setCacheBudget(bytes: number): void;
 }

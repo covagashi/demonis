@@ -119,6 +119,11 @@ function fakeView() {
     setDaylight: () => {},
     setTacticMode: () => {},
     setFpsCap: () => {},
+    setRenderScale: () => {},
+    setDecorAnimations: () => {},
+    setSpellEffects: () => {},
+    setPaused: () => {},
+    renderInfo: () => null,
     onActorAnimEvent: () => () => {},
     setActorOptions: () => {},
     setHighlights: () => {},
@@ -196,7 +201,8 @@ async function setup(): Promise<Setup> {
             showPerf={false}
             host={{
               createView,
-              createLibrary: () => ({ ready: async () => {} }) as never,
+              createLibrary: () =>
+                ({ ready: async () => {}, setCacheBudget: () => {} }) as never,
               createSprites: null,
             }}
           />

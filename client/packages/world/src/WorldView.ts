@@ -5,6 +5,7 @@
 
 // El renderer de la app corre con una CSP sin `unsafe-eval`: Pixi v8 necesita sus funciones de
 // sincronización estáticas en lugar de `new Function`.
+import { type RenderInfo, readRenderInfo } from "./renderInfo";
 import "pixi.js/unsafe-eval";
 
 import type { ModernDecor, TileLibrary } from "@dc/assets-runtime";
@@ -148,6 +149,12 @@ export function createWorldView(
   let building: Promise<void> = Promise.resolve();
   let showGrid = options.showGrid;
   let fpsCap = 0;
+  let renderScale = 1;
+  let decorAnimations = true;
+  let spellEffects = true;
+  let paused = false;
+  let renders = 0;
+  let info: RenderInfo | null = null;
   let mountTime = 0;
   let destroyed = false;
   const cleanups: Array<() => void> = [];
@@ -282,7 +289,8 @@ export function createWorldView(
     ready: () => renderer !== null && app !== null,
     playSpell(cmd, onEnd) {
       const r = renderer;
-      if (r === null) return null;
+      // Sin efectos (sprint 38): `null` libera el turno del secuenciador en el acto.
+      if (r === null || !spellEffects) return null;
       return player.play(
         cmd,
         { layer: r.layers().object2, actorPos, cellPos },
@@ -728,8 +736,9 @@ export function createWorldView(
   };
 
   const tick = (): void => {
+    renders++;
     const t = performance.now() - mountTime;
-    renderer?.tick(t);
+    if (decorAnimations) renderer?.tick(t);
     // Con `animate: false` también: las vistas dibujan su frame 0 al terminar de cargar.
     actorLayer?.tick(t);
     // Después de los actores: el logo sigue la posición de este fotograma.
@@ -747,7 +756,7 @@ export function createWorldView(
       await created.init({
         width,
         height,
-        resolution: globalThis.devicePixelRatio ?? 1,
+        resolution: (globalThis.devicePixelRatio ?? 1) * renderScale,
         autoDensity: true,
         background: 0x000000,
         antialias: false,
@@ -759,6 +768,10 @@ export function createWorldView(
       }
       app = created;
       created.ticker.maxFPS = fpsCap;
+      info = readRenderInfo(
+        (created.renderer as { gl?: Parameters<typeof readRenderInfo>[0] }).gl,
+      );
+      if (paused) created.ticker.stop();
       hoverFilter = new ColorMatrixFilter();
       hoverFilter.matrix = [...HOVER_COLOR_MATRIX] as typeof hoverFilter.matrix;
       created.stage.eventMode = "none";
@@ -985,6 +998,36 @@ export function createWorldView(
       if (app !== null) app.ticker.maxFPS = fpsCap;
     },
 
+    setRenderScale(scale) {
+      const next = Number.isFinite(scale) && scale > 0 ? Math.min(scale, 1) : 1;
+      if (next === renderScale) return;
+      renderScale = next;
+      if (app === null) return;
+      app.renderer.resize(
+        camera.viewWidth,
+        camera.viewHeight,
+        (globalThis.devicePixelRatio ?? 1) * renderScale,
+      );
+    },
+
+    setDecorAnimations(on) {
+      decorAnimations = on;
+    },
+
+    setSpellEffects(on) {
+      spellEffects = on;
+    },
+
+    setPaused(next) {
+      if (next === paused) return;
+      paused = next;
+      if (app === null) return;
+      if (paused) app.ticker.stop();
+      else app.ticker.start();
+    },
+
+    renderInfo: () => info,
+
     setZoom(z) {
       camera.setZoom(z);
       applyCamera();
@@ -1017,6 +1060,7 @@ export function createWorldView(
     fx,
 
     debug: {
+      renders: () => renders,
       highlights: () => highlights?.drawn() ?? [],
       cursor: () => fightScene.cursor,
       fxLog: () => sequencer.log(),

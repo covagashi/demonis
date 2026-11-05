@@ -26,6 +26,11 @@ function fakeView() {
     setDaylight: () => {},
     setTacticMode: () => {},
     setFpsCap: () => {},
+    setRenderScale: () => {},
+    setDecorAnimations: () => {},
+    setSpellEffects: () => {},
+    setPaused: () => {},
+    renderInfo: () => null,
     onActorAnimEvent: () => () => {},
     setActorOptions: () => {},
     flashCells: () => {},
@@ -123,7 +128,8 @@ async function mountGame(onWindowClose?: () => void) {
       showPerf={false}
       host={{
         createView: () => fake.view,
-        createLibrary: () => ({ ready: async () => {} }) as never,
+        createLibrary: () =>
+          ({ ready: async () => {}, setCacheBudget: () => {} }) as never,
         createSprites: null,
       }}
     />,

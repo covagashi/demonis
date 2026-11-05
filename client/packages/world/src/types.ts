@@ -11,8 +11,8 @@ import type {
   TileLibrary,
 } from "@dc/assets-runtime";
 import type { Container } from "pixi.js";
-
 import type { DaylightTint } from "./daylight/table";
+import type { RenderInfo } from "./renderInfo";
 
 export type {
   ActorLabel,
@@ -225,6 +225,30 @@ export interface WorldView {
    * `0` = sin límite. Se conserva si se llama antes de `mount`.
    */
   setFpsCap(cap: number): void;
+  /**
+   * Sprint 38 (T2, `display.renderScale`): resolución interna del lienzo respecto a la de la
+   * pantalla (`devicePixelRatio * scale`), en `(0, 1]`. El lienzo ocupa lo mismo en pantalla. Se
+   * conserva si se llama antes de `mount`.
+   */
+  setRenderScale(scale: number): void;
+  /**
+   * Sprint 38 (T2, `display.decorAnimations`): con `false` el decorado deja de avanzar (cada
+   * objeto se queda en el frame que tenía; los de un mapa nuevo, en el primero). Los actores y
+   * la pelea siguen.
+   */
+  setDecorAnimations(on: boolean): void;
+  /**
+   * Sprint 38 (T2, `combat.spellEffects`): con `false` los hechizos no se dibujan; la pelea sigue
+   * igual (animación del lanzador, números y estados), solo sin el efecto.
+   */
+  setSpellEffects(on: boolean): void;
+  /**
+   * Sprint 38 (T4): para (`true`) o reanuda el ticker de Pixi, para una pestaña en segundo plano.
+   * No toca la sesión ni el protocolo; al volver, las animaciones se ponen al día.
+   */
+  setPaused(paused: boolean): void;
+  /** Sprint 38 (T3): rasterizador de WebGL y si es por software; `null` antes de `mount`. */
+  renderInfo(): RenderInfo | null;
   /** Zoom de usuario en `[1, 3]` sobre el ajuste; se recorta al intervalo. */
   setZoom(z: number): void;
   /**
@@ -286,6 +310,8 @@ export interface WorldFxLogEntry {
 
 /** Ganchos de diagnóstico de la vista (sprint 18, T4; `window.__dcTest` de la app, T5 y T7). */
 export interface WorldViewDebug {
+  /** Sprint 38 (T1): fotogramas que ha dibujado el ticker desde `mount` (sin los que salta `maxFPS`). */
+  renders(): number;
   /** Marcas vigentes tal como están pintadas (vacío sin escena). */
   highlights(): DrawnCellHighlight[];
   /** Cursor de pelea vigente. */

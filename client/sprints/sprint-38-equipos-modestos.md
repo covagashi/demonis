@@ -1,6 +1,6 @@
 # Sprint 38: equipos modestos
 
-**Estado:** PENDIENTE. Fase W4. **Depende de:** sprint 36.
+**Estado:** HECHO (5-nov-2026, informe en `reports/sprint-38.md`). Fase W4. **Depende de:** sprint 36.
 **Ejecutor:** OPUS (renderer del mundo); SONNET para el panel de opciones.
 
 ## Objetivo

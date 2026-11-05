@@ -132,6 +132,11 @@ export interface TileLibrary {
   release(owner: object): void;
   memory(): TileMemory;
   /**
+   * Sprint 38 (T5): nuevo techo de la caché de lo que no tiene dueño, en bytes de vídeo; si ya
+   * se pasa, descarga lo usado hace más tiempo en el acto.
+   */
+  setCacheBudget(bytes: number): void;
+  /**
    * Textura `frameOrVariant` (1-based) del símbolo, síncrona. `undefined` si el id no existe o es
    * un fondo suelto, si el índice está fuera de `1..frames` (avisan una vez por capa e id) o si su
    * página aún no se cargó (sin aviso).

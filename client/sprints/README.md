@@ -12,7 +12,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [35](sprint-35-pasarela-websocket.md) Pasarela WebSocket | W1 | HECHO |
 | [36](sprint-36-cliente-web.md) Cliente en el navegador | W2 | HECHO |
 | [37](sprint-37-assets-http.md) Assets por HTTP | W3 | HECHO |
-| [38](sprint-38-equipos-modestos.md) Equipos modestos | W4 | PENDIENTE |
+| [38](sprint-38-equipos-modestos.md) Equipos modestos | W4 | HECHO |
 | [39](sprint-39-paridad-navegador.md) Lo que cambia en el navegador | W5 | PENDIENTE |
 | [40](sprint-40-sin-agresiones.md) Sin agresiones | W6 | PENDIENTE |
 | [41](sprint-41-telemetria-logs.md) Telemetría y logs | W7 | PENDIENTE |

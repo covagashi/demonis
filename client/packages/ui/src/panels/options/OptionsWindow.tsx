@@ -15,6 +15,7 @@ import { Button } from "../../components/Button";
 import { Tabs } from "../../components/Tabs";
 import { Window } from "../../components/Window";
 import { type I18nKey, setLanguage, t, useLanguage } from "../../i18n";
+import { applyGraphicsTier } from "../../settings/graphicsQuality";
 import { HIDDEN_SETTINGS } from "../../settings/uiSchema";
 import { resetSettings, useSettingsStatus } from "../../settings/useSettings";
 import { OptionsShortcutsTab } from "./OptionsShortcutsTab";
@@ -131,8 +132,34 @@ function isHidden(path: string): boolean {
   return (HIDDEN_SETTINGS as readonly string[]).includes(path);
 }
 
+const QUALITIES = ["auto", "low", "medium", "high", "custom"] as const;
+const RENDER_SCALES = [0.5, 0.75, 1] as const;
+const TEXTURE_MEMORY = [128, 256, 512] as const;
+
 function graphicsRows(): RowDef[] {
   return [
+    {
+      // Sprint 38 (T2): elegir un nivel pone sus valores; tocar uno suelto lo deja en «Personalizado».
+      id: "quality",
+      render: (d) => (
+        <SelectRow
+          path="display.quality"
+          label="options.row.display.quality"
+          options={QUALITIES.map((q) => ({
+            value: q,
+            label: t(`options.quality.${q}`),
+          }))}
+          toValue={(v) => v}
+          fromValue={(v) => v}
+          onChange={(v) => {
+            if (v === "low" || v === "medium" || v === "high") {
+              applyGraphicsTier(v);
+            }
+          }}
+          disabled={d}
+        />
+      ),
+    },
     {
       id: "uiScale",
       render: (d) => (
@@ -169,8 +196,41 @@ function graphicsRows(): RowDef[] {
         />
       ),
     },
+    {
+      id: "renderScale",
+      render: (d) => (
+        <SelectRow
+          path="display.renderScale"
+          label="options.row.display.renderScale"
+          options={RENDER_SCALES.map((n) => ({
+            value: String(n),
+            label: `${Math.round(n * 100)} %`,
+          }))}
+          toValue={(v) => String(v)}
+          fromValue={(v) => Number(v) as 0.5 | 0.75 | 1}
+          disabled={d}
+        />
+      ),
+    },
+    {
+      id: "textureMemory",
+      render: (d) => (
+        <SelectRow
+          path="display.textureMemory"
+          label="options.row.display.textureMemory"
+          options={TEXTURE_MEMORY.map((mb) => ({
+            value: String(mb),
+            label: `${mb} MB`,
+          }))}
+          toValue={(v) => String(v)}
+          fromValue={(v) => Number(v) as 128 | 256 | 512}
+          disabled={d}
+        />
+      ),
+    },
     ...(
       [
+        ["decorAnimations", "options.row.display.decorAnimations"],
         ["showGrid", "options.row.display.showGrid"],
         ["showCoords", "options.row.display.showCoords"],
         ["transparentPlayers", "options.row.display.transparentPlayers"],
@@ -265,6 +325,7 @@ function chatRows(): RowDef[] {
 
 function combatRows(): RowDef[] {
   const switches = [
+    ["spellEffects", "options.row.combat.spellEffects"],
     ["fightAnimations", "options.row.combat.fightAnimations"],
     ["hideFightResult", "options.row.combat.hideFightResult"],
     ["lightEndFight", "options.row.combat.lightEndFight"],

@@ -220,7 +220,7 @@ export function createSpriteLibrary(
   options?: SpriteLibraryOptions,
 ): SpriteLibrary {
   const loader: SpriteLoader = options?.loader ?? createDefaultSpriteLoader();
-  const cacheBudget = options?.cacheBudgetBytes ?? DEFAULT_SPRITE_CACHE_BYTES;
+  let cacheBudget = options?.cacheBudgetBytes ?? DEFAULT_SPRITE_CACHE_BYTES;
   const mipmaps = options?.mipmaps ?? DEFAULT_SPRITE_MIPMAPS;
   const warn = options?.warn ?? ((message: string) => console.warn(message));
   const warned = new Set<string>();
@@ -584,5 +584,10 @@ export function createSpriteLibrary(
     accessoryTexture,
     release,
     memory,
+    setCacheBudget(bytes) {
+      cacheBudget = Number.isFinite(bytes) && bytes >= 0 ? bytes : cacheBudget;
+      evict();
+      evictMetas();
+    },
   };
 }

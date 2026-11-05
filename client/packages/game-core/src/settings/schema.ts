@@ -13,6 +13,9 @@ export interface GeneralSettings {
   ignoreFastClicks: boolean;
 }
 
+/** Niveles gráficos (sprint 38, T2); `custom` si se tocó un ajuste suelto. `graphics.ts`. */
+export type GraphicsQuality = "auto" | "low" | "medium" | "high" | "custom";
+
 export interface DisplaySettings {
   /** `"auto"` o un factor de 0.75 a 2 en pasos de 0.05. */
   uiScale: "auto" | number;
@@ -23,10 +26,22 @@ export interface DisplaySettings {
   transparentPlayers: boolean;
   showAllMonsters: boolean;
   dayNight: boolean;
+  /** Sprint 38: `auto` hasta la primera medida de fps, que elige `low`, `medium` o `high`. */
+  quality: GraphicsQuality;
+  /** Resolución interna del lienzo del mundo respecto a la de la pantalla. */
+  renderScale: 0.5 | 0.75 | 1;
+  /** Objetos animados del decorado (agua, antorchas...). */
+  decorAnimations: boolean;
+  /** Techo de la caché de texturas del mundo, en MB (los sprites usan la mitad). */
+  textureMemory: 128 | 256 | 512;
+  /** Aviso de WebGL por software ya cerrado (sin control en la UI). */
+  softwareWarned: boolean;
 }
 
 export interface CombatSettings {
   fightAnimations: boolean;
+  /** Sprint 38: efectos de los hechizos (sin ellos, el lanzamiento y los números siguen). */
+  spellEffects: boolean;
   /** 0 = nunca; N = pasar a modo criaturas con N luchadores o más. */
   creaturesMode: number;
   hideFightResult: boolean;
@@ -89,9 +104,15 @@ export const DEFAULT_SETTINGS: SettingsV1 = Object.freeze({
     transparentPlayers: false,
     showAllMonsters: false,
     dayNight: true,
+    quality: "auto",
+    renderScale: 1,
+    decorAnimations: true,
+    textureMemory: 256,
+    softwareWarned: false,
   }),
   combat: Object.freeze({
     fightAnimations: true,
+    spellEffects: true,
     creaturesMode: 0,
     hideFightResult: false,
     lightEndFight: false,
@@ -169,9 +190,15 @@ export const SCALAR_CHECKS: Readonly<
     transparentPlayers: bool,
     showAllMonsters: bool,
     dayNight: bool,
+    quality: oneOf("auto", "low", "medium", "high", "custom"),
+    renderScale: oneOf(0.5, 0.75, 1),
+    decorAnimations: bool,
+    textureMemory: oneOf(128, 256, 512),
+    softwareWarned: bool,
   },
   combat: {
     fightAnimations: bool,
+    spellEffects: bool,
     creaturesMode: intIn(0, 64),
     hideFightResult: bool,
     lightEndFight: bool,

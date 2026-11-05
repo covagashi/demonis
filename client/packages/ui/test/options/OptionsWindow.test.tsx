@@ -131,9 +131,14 @@ describe("OptionsWindow", () => {
         el.getAttribute("data-row"),
       );
     fireEvent.click(screen.getByRole("tab", { name: "Gráficos" }));
+    // Sprint 38 (T2): nivel gráfico, resolución del mundo, memoria de texturas y decorado.
     expect(rows()).toEqual([
+      "quality",
       "uiScale",
       "fpsCap",
+      "renderScale",
+      "textureMemory",
+      "decorAnimations",
       "showGrid",
       "showCoords",
       "showAllMonsters",
@@ -141,6 +146,7 @@ describe("OptionsWindow", () => {
     ]);
     fireEvent.click(screen.getByRole("tab", { name: "Combate" }));
     expect(rows()).toEqual([
+      "spellEffects",
       "creaturesMode",
       "hideFightResult",
       "lightEndFight",

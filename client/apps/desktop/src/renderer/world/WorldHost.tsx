@@ -54,6 +54,8 @@ import { installWorldTestHooks } from "./testHooks";
 import { useDaylight } from "./useDaylight";
 import "./world.css";
 import { PerfBadge } from "./PerfBadge";
+import { useQualityProbe } from "./qualityProbe";
+import { SoftwareRenderNotice } from "./SoftwareRenderNotice";
 import {
   attachWorldInput,
   type WorldInputHandle,
@@ -161,6 +163,17 @@ const NO_SESSION: WorldModel = {
  * `StrictMode` monta, desmonta y vuelve a montar el efecto de inmediato: la vista se crea en un
  * `setTimeout(0)` que el desmontaje cancela, así que nunca hay dos aplicaciones Pixi vivas.
  */
+/** Sprint 38 (T5): `display.textureMemory` MB para los tiles y la mitad para los sprites. */
+function applyTextureBudget(
+  tiles: TileLibrary,
+  sprites: SpriteLibrary | undefined,
+  megabytes: number,
+): void {
+  const bytes = megabytes * 1024 * 1024;
+  tiles.setCacheBudget(bytes);
+  sprites?.setCacheBudget(bytes / 2);
+}
+
 export function WorldHost({
   state,
   assetsBaseUrl,
@@ -184,6 +197,8 @@ export function WorldHost({
   const [view, setView] = useState<WorldView | null>(null);
   const [building, setBuilding] = useState(false);
   const [stats, setStats] = useState<SceneStats | null>(null);
+  const statsRef = useRef<SceneStats | null>(null);
+  statsRef.current = stats;
   const shown = useRef<{ view: WorldView; model: WorldModel } | null>(null);
   const generation = useRef(0);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -196,6 +211,16 @@ export function WorldHost({
   // Sprint 30 (T6a): ajustes de pantalla y de clics en caliente.
   const showGrid = useSetting("display.showGrid");
   const fpsCap = useSetting("display.fpsCap");
+  // Sprint 38 (T2 y T5): resolución interna, decorado, efectos de hechizo y techo de texturas.
+  const renderScale = useSetting("display.renderScale");
+  const decorAnimations = useSetting("display.decorAnimations");
+  const spellEffects = useSetting("combat.spellEffects");
+  const textureMemory = useSetting("display.textureMemory");
+  const libraries = useRef<{
+    tiles: TileLibrary;
+    sprites: SpriteLibrary | undefined;
+  } | null>(null);
+  const [software, setSoftware] = useState(false);
   const showAllMonsters = useSetting("display.showAllMonsters");
   const ignoreFastClicks = useSetting("general.ignoreFastClicks");
   // La lógica de clics lee siempre el estado, el lang y la salida más recientes.
@@ -247,6 +272,8 @@ export function WorldHost({
       // Calienta `tiles.json` y los atlas antes de que llegue el primer mapa.
       void library.ready().catch(() => {});
       const sprites = createSprites?.(assetsBaseUrl);
+      libraries.current = { tiles: library, sprites };
+      applyTextureBudget(library, sprites, getSettings().display.textureMemory);
       const modernDecor = createModernDecor?.(assetsBaseUrl);
       const next = createView(
         {
@@ -271,12 +298,20 @@ export function WorldHost({
         },
       );
       created = next;
-      void next.mount(parent);
+      // Sprint 38: lo que se fija antes de `mount` lo usa al crear el lienzo.
+      const display = getSettings().display;
+      next.setRenderScale(display.renderScale);
+      next.setPaused(document.hidden);
+      void next.mount(parent).then(() => {
+        if (created === next) setSoftware(next.renderInfo()?.software ?? false);
+      });
       setView(next);
     }, 0);
     return () => {
       clearTimeout(timer);
       created?.destroy();
+      created = null;
+      libraries.current = null;
       shown.current = null;
       setView(null);
     };
@@ -289,6 +324,37 @@ export function WorldHost({
     animate,
     now,
   ]);
+
+  // Sprint 38 (T2): ajustes gráficos en caliente.
+  useEffect(() => {
+    view?.setRenderScale(renderScale);
+  }, [view, renderScale]);
+  useEffect(() => {
+    view?.setDecorAnimations(decorAnimations);
+  }, [view, decorAnimations]);
+  useEffect(() => {
+    view?.setSpellEffects(spellEffects);
+  }, [view, spellEffects]);
+  // Sprint 38 (T5): techo de la caché de texturas (también con cada vista nueva y sus bibliotecas).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `view` es el disparador de las bibliotecas nuevas
+  useEffect(() => {
+    const libs = libraries.current;
+    if (libs !== null)
+      applyTextureBudget(libs.tiles, libs.sprites, textureMemory);
+  }, [view, textureMemory]);
+  // Sprint 38 (T4): con la pestaña oculta no se dibuja; la sesión sigue con su reloj.
+  useEffect(() => {
+    if (view === null) return;
+    const update = (): void => view.setPaused(document.hidden);
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, [view]);
+  // Sprint 38 (T2): primera medida de fps para elegir el nivel (no en pruebas ni capturas).
+  useQualityProbe(
+    status.kind === "ready" && view !== null,
+    !testHooks && animate,
+  );
 
   // Destino de `focusWorld()` tras un cambio de héroe (sprint 19, T6 y T7).
   useEffect(() => registerWorldContainer(canvasRef.current), []);
@@ -428,6 +494,7 @@ export function WorldHost({
       intent: (intent) =>
         live.current.onIntent?.(intent) ?? { ok: false, reason: "phase" },
       live: () => ({ state: live.current.state, lang: live.current.lang }),
+      stats: () => statsRef.current,
     });
   }, [testHooks, view]);
 
@@ -525,6 +592,7 @@ export function WorldHost({
       )}
       <HarvestLayer state={state} view={view} lang={lang} now={clock} />
       {showPerf ? <PerfBadge stats={stats} /> : null}
+      <SoftwareRenderNotice software={software} />
     </div>
   );
 }

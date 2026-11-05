@@ -8,7 +8,6 @@ import {
   createSession,
   type LangData,
   type Session,
-  systemClock,
 } from "@dc/game-core";
 import { getSettings, useSetting } from "@dc/ui";
 import {
@@ -93,6 +92,7 @@ import {
 } from "./session/lang";
 import { createLangSwitcher } from "./session/langSwitch";
 import { createSessionRegistry } from "./session/registry";
+import { sessionTimerClock } from "./session/workerClock";
 import { AppShell } from "./shell/AppShell";
 import type { ShellServices } from "./shell/ShellContext";
 import { createShellServices } from "./shell/services";
@@ -174,6 +174,10 @@ async function start(): Promise<void> {
       ? {}
       : { observePacket: protocolStats.observePacket(id) };
 
+  // Sprint 38 (T4): los temporizadores de las sesiones van en un worker, para que una pestaña o
+  // una ventana en segundo plano no retrase los `GKK` ni los reintentos.
+  const timers = sessionTimerClock();
+
   // Modo réplica: la sesión va sola al mundo con las elecciones del escenario. Si no, una sesión
   // `h1` en `idle` que abre la pantalla de login (sprint 15); el sprint 19 añade `h2` a `h8` a
   // través de `HeroesHost` (el lanzador las crea al conectar).
@@ -184,7 +188,7 @@ async function start(): Promise<void> {
         id: "h1",
         transport,
         lang,
-        clock: systemClock,
+        clock: timers,
         ...observed("h1"),
       }),
   );
@@ -204,11 +208,11 @@ async function start(): Promise<void> {
               id,
               transport,
               lang: langSwitcher.current(),
-              clock: systemClock,
+              clock: timers,
               ...observed(id),
             }),
           secrets: heroSecrets.source,
-          clock: systemClock,
+          clock: timers,
           language: () => getSettings().general.language,
           focusWorld: () => {
             focusWorld();

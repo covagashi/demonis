@@ -30,6 +30,11 @@ export {
   type PreviewApp,
 } from "./preview/actorPreview";
 export {
+  isSoftwareRenderer,
+  type RenderInfo,
+  readRenderInfo,
+} from "./renderInfo";
+export {
   restoreTacticCells,
   TACTIC_BACKGROUND,
   TACTIC_EMPTY_BACKGROUND,

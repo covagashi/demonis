@@ -195,7 +195,7 @@ export function createTileLibrary(
   options?: TileLibraryOptions,
 ): TileLibrary {
   const loader: TileLoader = options?.loader ?? createDefaultTileLoader();
-  const cacheBudget = options?.cacheBudgetBytes ?? DEFAULT_TILE_CACHE_BYTES;
+  let cacheBudget = options?.cacheBudgetBytes ?? DEFAULT_TILE_CACHE_BYTES;
   const warn = options?.warn ?? ((message: string) => console.warn(message));
   const warned = new Set<string>();
   const warnOnce = (key: string, message: string): void => {
@@ -621,6 +621,10 @@ export function createTileLibrary(
     loadBackground,
     release,
     memory,
+    setCacheBudget(bytes) {
+      cacheBudget = Number.isFinite(bytes) && bytes >= 0 ? bytes : cacheBudget;
+      evict();
+    },
     texture,
     background,
   };

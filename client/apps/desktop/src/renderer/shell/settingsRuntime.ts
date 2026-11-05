@@ -15,6 +15,7 @@ import {
   type SettingsBridge,
   type SettingsStore,
   setLanguage,
+  syncGraphicsQuality,
   useLanguage,
   useSetting,
   useShortcut,
@@ -62,6 +63,8 @@ export async function bootSettings(
   installSettingsStore(store);
   await store.load();
   setLanguage(store.get().general.language);
+  // Sprint 38 (T2): tocar un ajuste gráfico suelto deja el nivel en «Personalizada».
+  syncGraphicsQuality();
   return store;
 }
 

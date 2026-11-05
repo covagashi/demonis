@@ -1,0 +1,36 @@
+/* Sprint 38 (T3): tostada arriba en el centro del mundo, con el estilo de UpdateNotice. */
+.toast {
+  position: absolute;
+  top: var(--space-4);
+  left: 50%;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: calc(420 * var(--u));
+  padding: var(--space-3) var(--space-4);
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-popover);
+  transform: translateX(-50%);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

@@ -707,4 +707,16 @@ Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son de
   `Demonis/` pasara a la 1.14.8 (8a2c5331): suelos (947 frente a 835), mapas (1.750 frente a
   1.685), iconos de objetos (6.904 frente a 6.899), logros (238 frente a 233), bestiario, censos de
   AVM1 y el lang de referencia en Python. Actualizar las cifras con la 1.14.8 o fijar la versión.
-- **Bundle de 2,5 MB** (816 kB en gzip) en un solo `index-*.js`: lo trata el sprint 38.
+- **Bundle de 2,5 MB** (816 kB en gzip) en un solo `index-*.js`: el sprint 38 no lo trató (no era
+  una de sus tareas); sigue abierto para el 43 (publicación).
+
+## Sprint 38
+
+- **Medida en un equipo modesto real.** T1 se midió en la Ally con la CPU ralentizada 4x y con
+  SwiftShader como equipo sin GPU; falta un portátil viejo con gráfica integrada.
+- **Memoria retenida por el mapa visible:** el techo de texturas solo descarga lo que no usa ninguna
+  escena; Astrub retiene 150 MB aunque el techo sea 128. Para bajar de ahí harían falta páginas de
+  atlas más pequeñas o descargar las del mapa anterior antes de cargar el siguiente.
+- **Aviso de WebGL por software fuera de Chromium:** la detección por nombre (`renderInfo.ts`) está
+  probada con SwiftShader; llvmpipe (Firefox en Linux) y «Microsoft Basic Render Driver» solo por
+  test unitario.

@@ -136,6 +136,7 @@ export function fakeTiles(
       ownerLog.push({ op: "release", owner });
     },
     memory: () => ({ bytes: 0, pinnedBytes: 0, pages: 0, images: 0 }),
+    setCacheBudget: () => {},
     texture,
     background: (_mapId, backgroundId): BackgroundTexture | undefined =>
       backgroundId === 0

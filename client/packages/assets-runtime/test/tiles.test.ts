@@ -496,6 +496,24 @@ describe("tiles", () => {
   // Cada página del fixture mide 1024x128 RGBA = 524.288 bytes.
   const PAGE = 1024 * 128 * 4;
 
+  it("tiles: lowering the cache budget releases the oldest unowned pages at once (sprint 38, T5)", async () => {
+    const { rig, library } = await readyLibrary(undefined, 4 * PAGE);
+    const a = {};
+    const b = {};
+    await library.load("object", [1], a);
+    await library.load("ground", [5], b);
+    library.release(a);
+    library.release(b);
+    expect(rig.count("release")).toBe(0);
+    library.setCacheBudget(PAGE);
+    expect(rig.requests.filter((r) => r.kind === "release")).toEqual([
+      { kind: "release", url: `${BASE}tiles/atlas/object-0.webp` },
+    ]);
+    library.setCacheBudget(0);
+    expect(rig.count("release")).toBe(2);
+    expect(library.memory()).toMatchObject({ bytes: 0, pinnedBytes: 0 });
+  });
+
   it("tiles: pages no scene uses are released beyond the cache budget", async () => {
     const { rig, library } = await readyLibrary(undefined, PAGE + 1000);
     const a = {};

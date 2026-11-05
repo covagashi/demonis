@@ -375,6 +375,10 @@ export {
   useActiveSessionHandle,
 } from "./session";
 export {
+  applyGraphicsTier,
+  syncGraphicsQuality,
+} from "./settings/graphicsQuality";
+export {
   createSettingsStore,
   type SetResult,
   type SettingsBridge,

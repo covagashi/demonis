@@ -233,6 +233,7 @@ export function fakeSprites(
       released.push(owner);
     },
     memory: () => ({ bytes: 0, pinnedBytes: 0, pages: 0, metas: metas.size }),
+    setCacheBudget: () => {},
   };
 }
 
