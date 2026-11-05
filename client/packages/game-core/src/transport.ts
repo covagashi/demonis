@@ -75,8 +75,8 @@ export const TRANSPORT_OPEN_ERROR_CODES: readonly TransportOpenErrorCode[] =
 export type LinkClosedDetail = "remote" | "local" | "cancelled" | "error";
 
 /**
- * Rechazo de `Transport.open`. `message === code`: así el código sobrevive al `contextBridge`
- * de Electron, que copia los errores conservando solo `message` (docs/bridge.md, «Errores a
+ * Rechazo de `Transport.open`. `message === code`: así el código sobrevive a un puente que
+ * copie los errores conservando solo `message` (como hacía el `contextBridge` de Electron) (docs/bridge.md, «Errores a
  * través del puente»).
  */
 export class TransportOpenError extends Error {

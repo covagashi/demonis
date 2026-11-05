@@ -17,7 +17,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [40](sprint-40-sin-agresiones.md) Sin agresiones | W6 | HECHO |
 | [41](sprint-41-telemetria-logs.md) Telemetría y logs | W7 | HECHO |
 | [42](sprint-42-donaciones.md) Donaciones | W8 | PARCIAL (falta el pago real de Ko-fi) |
-| [43](sprint-43-publicacion-web.md) Publicación y retirada de Electron | W9 | PENDIENTE |
+| [43](sprint-43-publicacion-web.md) Publicación y retirada de Electron | W9 | PARCIAL (falta la VPS) |
 | [44](sprint-44-pvp-fantasma.md) Kolizeum con fantasmas | W10 | PENDIENTE |
 | [45](sprint-45-liga-mensual.md) Liga mensual | W10 | PENDIENTE |
 | [46](sprint-46-textos-espanol.md) Todo el juego en español | W9 | PENDIENTE |

@@ -5,7 +5,7 @@
  *
  * Opciones para reproducir los otros transportes reales:
  * - `deferStatuses`: los estados que producen `open` y `close` no se emiten en el momento sino en
- *   `flush()`, en orden (como `ElectronTransport`, que los recibe del `main` por IPC en lotes).
+ *   `flush()`, en orden (como el antiguo `ElectronTransport`, que los recibía en lotes).
  * - `holdOpens`: `open` se queda en cola sin emitir nada hasta `releaseOpens()` (como la cola
  *   antiflood de S3); `close` sobre un `open` retenido emite `closed(cancelled)` y lo rechaza
  *   con `closed` (S8).

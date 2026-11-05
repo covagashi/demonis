@@ -11,8 +11,8 @@
  * - La contraseña vive solo en una variable privada del cierre, desde la intención `login` hasta
  *   el `HC`; nunca entra en el estado, en los efectos ni en los errores.
  * - Cada estado y cada línea del transporte se atribuye, al recibirlo, al enlace al que pertenece
- *   (`LinkRef`). No se supone que `close` emita `closed` de forma síncrona: en
- *   `ElectronTransport` llega por IPC después. Por eso se descartan las líneas de un enlace que la
+ *   (`LinkRef`). No se supone que `close` emita `closed` de forma síncrona: en un
+ *   transporte asíncrono (el antiguo `ElectronTransport`, retirado en el sprint 43) llega después. Por eso se descartan las líneas de un enlace que la
  *   sesión ya pidió cerrar y todo lo de un enlace de un intento `login` anterior (`epoch`).
  * - Solo el cierre del login tras `AYK` (traspaso al game) es esperado; cualquier otro cierre, lo
  *   pida quien lo pida, deja la sesión en `closed` con su `lastError` (nunca en una fase sin
@@ -162,7 +162,7 @@ export function createSession(opts: CreateSessionOptions): Session {
 
   // Atribución de los eventos del transporte al enlace al que pertenecen, al recibirlos (no al
   // procesarlos): `openGame` se ejecuta antes de que se procese el `closed` del login que lo
-  // precede, y con `ElectronTransport` ese `closed` llega incluso después de volver de `close`.
+  // precede, y con un transporte asíncrono ese `closed` llega incluso después de volver de `close`.
   // `pendingOpens` es FIFO por S9: un enlace no emite nada antes de que acabe el anterior de la
   // misma sesión.
   let epoch = 0;

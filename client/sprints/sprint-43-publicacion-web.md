@@ -1,6 +1,6 @@
 # Sprint 43: publicación y retirada de Electron
 
-**Estado:** PENDIENTE. Fase W9. **Depende de:** sprints 37 a 42.
+**Estado:** PARCIAL (5-nov-2026): falta lo que necesita la VPS; ver `reports/sprint-43.md`. Fase W9. **Depende de:** sprints 37 a 42.
 **Ejecutor:** SONNET; HAIKU para la limpieza de documentación.
 
 ## Objetivo

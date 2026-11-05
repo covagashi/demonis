@@ -365,7 +365,7 @@ describe("createSession (cierre asíncrono y cola antiflood)", () => {
   }
 
   it("session: with an IPC close, a quick relogin is not closed by the old link", () => {
-    // `ElectronTransport.close` va por IPC: el `closed` del enlace viejo llega después, en el
+    // Con un `close` asíncrono (como el antiguo `ElectronTransport`): el `closed` del enlace viejo llega después, en el
     // mismo lote que el `connecting` del nuevo (S9 garantiza ese orden, no que sea síncrono).
     const { fake, session } = setupWith({ deferStatuses: true });
     session.do({ type: "login", account: "dctest1", password: PASSWORD });
