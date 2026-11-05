@@ -113,6 +113,12 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "since": 0,
       "target": null,
     },
+    "donations": {
+      "balance": null,
+      "lastDonation": null,
+      "shop": null,
+      "support": null,
+    },
     "dualClass": null,
     "edges": null,
     "fm": null,

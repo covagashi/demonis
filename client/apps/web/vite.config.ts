@@ -9,6 +9,8 @@
  *   `assets-out/` en `dev:web` y `assets-web/` (`pnpm pipeline web-publish`) en `vite preview`.
  * - `PIPPOP_SW=0`: build sin service worker (sprint 37).
  * - `PIPPOP_TELEMETRY=0`: sin informes de errores a la pasarela (sprint 41).
+ * - `PIPPOP_KOFI_URL`: página de Ko-fi para el botón «Apoyar» de la pantalla de servidores
+ *   (sprint 42). Vacía por defecto: sin ella el botón no sale.
  */
 
 import { readFileSync } from "node:fs";
@@ -38,6 +40,7 @@ export default defineConfig(({ command }) => {
     version: pkg.version,
     serviceWorker: !dev && process.env.PIPPOP_SW !== "0",
     telemetry: process.env.PIPPOP_TELEMETRY !== "0",
+    kofiUrl: process.env.PIPPOP_KOFI_URL ?? "",
   };
   const assetsDir = (fallback: string): string =>
     path.resolve(

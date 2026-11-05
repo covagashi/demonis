@@ -44,6 +44,8 @@ describe("PlusMenu", () => {
       "Logros3",
       "Enciclopedia",
       "Doble clase",
+      "Tienda",
+      "Apoyar",
       "Comandos",
     ]);
     const badge = rows[0]?.querySelector('[data-part="claimable"]');
@@ -91,10 +93,18 @@ describe("PlusMenu", () => {
     expect(onOpenWindow).toHaveBeenLastCalledWith("dual-class");
 
     openMenu();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Tienda" }));
+    expect(onOpenWindow).toHaveBeenLastCalledWith("points-shop");
+
+    openMenu();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Apoyar" }));
+    expect(onOpenWindow).toHaveBeenLastCalledWith("support");
+
+    openMenu();
     const commands = screen.getByRole("menuitem", { name: "Comandos" });
     expect(commands.getAttribute("aria-disabled")).toBe("true");
     fireEvent.click(commands);
-    expect(onOpenWindow).toHaveBeenCalledTimes(3);
+    expect(onOpenWindow).toHaveBeenCalledTimes(5);
 
     hover(commands);
     await act(async () => {

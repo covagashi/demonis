@@ -152,6 +152,14 @@ export type {
   SpellLaunchedCooldownPacket,
   SpellOptionPacket,
 } from "./packets/control";
+export type {
+  DonationReceivedPacket,
+  DonationsPacket,
+  PointsBalancePacket,
+  PointsShopEntry,
+  PointsShopListPacket,
+  SupportInfoPacket,
+} from "./packets/demonis/donations";
 export type { DualClassPacket } from "./packets/demonis/dualClass";
 export type {
   GladiaActions,

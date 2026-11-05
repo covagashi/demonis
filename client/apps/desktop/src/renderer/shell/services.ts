@@ -30,6 +30,11 @@ export const SERVER_OVERRIDES: Readonly<Record<number, ServerOverride>> = {
   },
 };
 
+/** La URL si es http(s); `null` si falta, está vacía o es de otro tipo. */
+function webUrl(url: string | undefined): string | null {
+  return url !== undefined && /^https?:\/\//i.test(url) ? url : null;
+}
+
 /** Destino por defecto del login de `createSession` (C4, sprint 04). */
 export const LOGIN_ENDPOINT = "127.0.0.1:1135";
 
@@ -38,6 +43,8 @@ export function createShellServices(opts: {
   lang: LangData;
   assetsBaseUrl: string;
   store: SettingsStore | undefined;
+  /** `window.dc.kofiUrl` (sprint 42); vacía o ausente, sin botón «Apoyar» en servidores. */
+  kofiUrl?: string | undefined;
 }): ShellServices {
   const { assetsBaseUrl, store } = opts;
   // Una biblioteca de sprites para todas las vistas previas de la ventana (sprint 13: una por ventana).
@@ -68,11 +75,18 @@ export function createShellServices(opts: {
     serverOverrides: SERVER_OVERRIDES,
     loginEndpoint: LOGIN_ENDPOINT,
     // Sin web configurada todavía: los enlaces enseñan un aviso.
-    web: { register: null, recover: null },
+    web: {
+      register: null,
+      recover: null,
+      support: webUrl(opts.kofiUrl),
+    },
     loadLoginSettings: () => loadLoginSettings(store),
     saveLoginSettings: (settings) => {
       void saveLoginSettings(store, settings);
     },
-    openExternal: () => {},
+    // Pestaña nueva y sin `opener` (sprint 42); solo http(s). Electron bloquea `window.open`.
+    openExternal: (url) => {
+      if (webUrl(url) !== null) window.open(url, "_blank", "noopener");
+    },
   };
 }

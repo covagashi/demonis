@@ -417,6 +417,7 @@ export {
   splitIdList,
 } from "./intents/commands";
 export { CRAFT_REPEAT_MAX } from "./intents/craft";
+export { POINTS_SHOP_COMMAND, POINTS_SHOP_KEY } from "./intents/donations";
 // Sprint 29 T2: diario de misiones y `.fouiller`.
 export {
   SEARCH_SPOT_COMMAND,
@@ -609,6 +610,7 @@ export type {
   AchievementsOpenIntent,
   AutopilotCancelIntent,
   AutopilotToIntent,
+  DonationsIntent,
   DualClassChooseIntent,
   DualClassIntent,
   DualClassQueryIntent,
@@ -636,6 +638,8 @@ export type {
   GladiatroolIntent,
   GladiaViewIntent,
   NavigationIntent,
+  PointsShopBuyIntent,
+  PointsShopOpenIntent,
   PrestigeIntent,
   PrestigeOpenIntent,
   PrestigeRefreshIntent,
@@ -791,6 +795,12 @@ export {
   selectCraftView,
 } from "./selectors/craft";
 export { type DialogView, selectDialogView } from "./selectors/dialog";
+export {
+  canAffordPoints,
+  type PointsShopArticle,
+  type PointsShopView,
+  selectPointsShop,
+} from "./selectors/donations";
 export {
   selectEnemyCells,
   selectFight,
@@ -1104,6 +1114,15 @@ export type {
   CraftState,
   HarvestState,
 } from "./state/craft";
+export {
+  createDonationsState,
+  type DonationsState,
+  type LastDonation,
+  POINTS_SHOP_EXCHANGE,
+  type PointsShopEntry,
+  reduceDonations,
+  type SupportInfo,
+} from "./state/donations";
 export { type DualClassState, reduceDualClass } from "./state/dualClass";
 export {
   type DuelState,

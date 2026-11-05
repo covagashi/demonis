@@ -16,7 +16,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [39](sprint-39-paridad-navegador.md) Lo que cambia en el navegador | W5 | HECHO |
 | [40](sprint-40-sin-agresiones.md) Sin agresiones | W6 | HECHO |
 | [41](sprint-41-telemetria-logs.md) Telemetría y logs | W7 | HECHO |
-| [42](sprint-42-donaciones.md) Donaciones | W8 | PENDIENTE |
+| [42](sprint-42-donaciones.md) Donaciones | W8 | PARCIAL (falta el pago real de Ko-fi) |
 | [43](sprint-43-publicacion-web.md) Publicación y retirada de Electron | W9 | PENDIENTE |
 | [44](sprint-44-pvp-fantasma.md) Kolizeum con fantasmas | W10 | PENDIENTE |
 | [45](sprint-45-liga-mensual.md) Liga mensual | W10 | PENDIENTE |

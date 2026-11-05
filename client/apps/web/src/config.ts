@@ -1,6 +1,6 @@
 /**
  * Configuración del cliente web (sprint 36, T4 y T6). La fija `vite.config.ts` al construir
- * (`__PIPPOP_CONFIG__`), desde las variables `PIPPOP_GATEWAY`, `PIPPOP_ASSETS` y `PIPPOP_SW`.
+ * (`__PIPPOP_CONFIG__`), desde las variables `PIPPOP_GATEWAY`, `PIPPOP_ASSETS`, `PIPPOP_SW` y `PIPPOP_KOFI_URL`.
  */
 
 export interface WebConfig {
@@ -16,6 +16,11 @@ export interface WebConfig {
   readonly serviceWorker: boolean;
   /** Informes de errores a la pasarela (sprint 41): siempre, salvo `PIPPOP_TELEMETRY=0`. */
   readonly telemetry: boolean;
+  /**
+   * Página de Ko-fi del servidor (sprint 42, `PIPPOP_KOFI_URL`). Vacía: el botón «Apoyar» de la
+   * pantalla de servidores no sale (dentro del juego la URL llega del servidor, con `EYC`).
+   */
+  readonly kofiUrl: string;
 }
 
 /** Base de la pasarela que se usa en la página de `location`. */

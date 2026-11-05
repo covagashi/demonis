@@ -28,6 +28,7 @@ import type { ChatLine } from "../chat/types";
 import type { CellData } from "../rules/mapdata";
 import type { LinkStatus, SessionId } from "../transport";
 import type { AchievementsState } from "./achievements";
+import type { DonationsState } from "./donations";
 import type { DualClassState } from "./dualClass";
 import type {
   DuelState,
@@ -577,6 +578,8 @@ export interface DemonisState {
   readonly dualClass: DualClassState | null;
   /** Prestigio (`ZPR`, sprint 28 T2); `null` hasta el primer `ZPR|S`. Lo lee el evento `prestige` de Héroes. */
   readonly prestige: PrestigeState | null;
+  /** Tienda de puntos y apoyo (`EY*`, sprint 42). */
+  readonly donations: DonationsState;
   /** Gladiatrool (`YGS`, sprint 29 T6): vista, espera de confirmación y errores. */
   readonly gladiatrool: GladiatroolState;
   /** Regla de apertura de la ventana Gladiatrool con cada `YGS` (sprint 29 T10). */

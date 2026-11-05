@@ -27,6 +27,7 @@ if (telemetry !== null) window.__dcTelemetry = telemetry;
 window.dc = createWebBridge({
   gateway,
   assetsBaseUrl: __PIPPOP_CONFIG__.assetsBaseUrl,
+  kofiUrl: __PIPPOP_CONFIG__.kofiUrl,
   version: __PIPPOP_CONFIG__.version,
   storage: browserStorage(),
   doc: document,

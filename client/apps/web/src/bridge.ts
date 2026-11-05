@@ -29,6 +29,8 @@ export interface WebBridgeOptions {
   /** Base de la pasarela ya resuelta (`gatewayBase`). */
   gateway: string;
   assetsBaseUrl: string;
+  /** Página de Ko-fi (sprint 42); vacía o ausente, el renderer no enseña «Apoyar» en servidores. */
+  kofiUrl?: string;
   version: string;
   storage: StorageLike;
   doc: WindowHost;
@@ -71,6 +73,9 @@ export function createWebBridge(opts: WebBridgeOptions): DcBridge {
         : { leaveTarget: opts.leaveTarget }),
     }),
     assetsBaseUrl: opts.assetsBaseUrl,
+    ...(opts.kofiUrl === undefined || opts.kofiUrl === ""
+      ? {}
+      : { kofiUrl: opts.kofiUrl }),
     ...(opts.telemetry === undefined ? {} : { telemetry: opts.telemetry }),
   };
 }

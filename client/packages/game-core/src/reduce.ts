@@ -143,6 +143,7 @@ import {
 } from "./reducers/zaap";
 import { reduceAchievements } from "./state/achievements";
 import { reduceCraftAndHarvest } from "./state/craft";
+import { reduceDonations } from "./state/donations";
 import { reduceDualClass } from "./state/dualClass";
 import { reduceFm } from "./state/fm";
 import { reduceGladiatrool } from "./state/gladiatrool";
@@ -535,9 +536,13 @@ function reduceBase(
     now,
   );
   // Hora del servidor (sprint 30 T8): el desfase de `BT` con el `Clock`.
-  return reduceServerTime(
-    reduceWorldEntry(reduceQuests(base, packet), packet),
+  // Tienda de puntos y apoyo (sprint 42): al final, no toca nada de lo anterior.
+  return reduceDonations(
+    reduceServerTime(
+      reduceWorldEntry(reduceQuests(base, packet), packet),
+      packet,
+      now,
+    ),
     packet,
-    now,
   );
 }

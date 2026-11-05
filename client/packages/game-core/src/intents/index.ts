@@ -48,6 +48,7 @@ import {
   stopRepeatIntent,
 } from "./craft";
 import { answerIntent, leaveDialogIntent, talkToIntent } from "./dialog";
+import { pointsShopBuyIntent, pointsShopOpenIntent } from "./donations";
 import {
   dualClassChooseIntent,
   dualClassQueryIntent,
@@ -525,6 +526,8 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   questDetail: true,
   questsRefresh: true,
   searchSpot: true,
+  pointsShopOpen: true,
+  pointsShopBuy: true,
   gladiaAction: true,
   gladiaView: true,
   gladiaExit: true,
@@ -844,6 +847,10 @@ export function handleIntent(
       return questsRefreshIntent(state, intent, now);
     case "searchSpot":
       return searchSpotIntent(state, intent, now);
+    case "pointsShopOpen":
+      return pointsShopOpenIntent(state, intent, now);
+    case "pointsShopBuy":
+      return pointsShopBuyIntent(state, intent, now);
     case "gladiaAction":
       return gladiaActionIntent(state, intent, now);
     case "gladiaView":

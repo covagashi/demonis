@@ -317,3 +317,9 @@
   line-height: 1.5;
   color: var(--c-text-muted);
 }
+
+/* Sprint 42: nota bajo la ayuda del pie cuando hay botón «Apoyar». */
+.supportNote {
+  display: block;
+  font-size: var(--fs-xs);
+}

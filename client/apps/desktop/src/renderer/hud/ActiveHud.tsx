@@ -436,7 +436,11 @@ export function ActiveBanner({
       companion={companion}
       plusMenu={{
         claimable: selectClaimableBadge(state),
-        onOpenWindow: openWindow,
+        // «Tienda» no es una ventana de la app: manda `.boutique` y el `ECK20` abre `PointsShopHost`.
+        onOpenWindow: (id) =>
+          id === "points-shop"
+            ? void send({ type: "pointsShopOpen" })
+            : openWindow(id),
         ...(assetsBaseUrl === undefined ? {} : { assetsBaseUrl }),
       }}
       frigostSearch={{

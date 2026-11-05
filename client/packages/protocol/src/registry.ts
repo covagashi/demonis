@@ -50,6 +50,10 @@ import { CHAR_ENTRIES, type CharPacket } from "./packets/char";
 import { CHAT_ENTRIES, type ChatPacket } from "./packets/chat";
 import { CONTROL_ENTRIES, type ControlPacket } from "./packets/control";
 import {
+  DONATIONS_ENTRIES,
+  type DonationsPacket,
+} from "./packets/demonis/donations";
+import {
   DUAL_CLASS_ENTRIES,
   type DualClassPacket,
 } from "./packets/demonis/dualClass";
@@ -142,6 +146,7 @@ export type ServerPacket =
   | AchievementPacket
   | DualClassPacket
   | PrestigePacket
+  | DonationsPacket
   | QuestPacket
   | GladiaPacket
   | NavigationPacket
@@ -208,6 +213,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...ACHIEVEMENT_ENTRIES,
   ...DUAL_CLASS_ENTRIES,
   ...PRESTIGE_ENTRIES,
+  ...DONATIONS_ENTRIES,
   ...QUEST_ENTRIES,
   ...GLADIATROOL_ENTRIES,
   ...NAVIGATION_ENTRIES,

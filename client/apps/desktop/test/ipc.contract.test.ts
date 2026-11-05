@@ -66,6 +66,7 @@ describe("ipc contract", () => {
       | "assets"
       | "importer"
       | "telemetry"
+      | "kofiUrl"
     >();
   });
 

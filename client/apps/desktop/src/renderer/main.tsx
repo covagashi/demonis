@@ -29,6 +29,7 @@ import {
 } from "./assets/source";
 import { UpdateNotice } from "./assets/UpdateNotice";
 import { startAudio } from "./audio/startAudio";
+import { DonationNotice } from "./donations/DonationNotice";
 import { ActiveFightHud } from "./fight/ActiveFightHud";
 import { FightOptionsButton } from "./fight/FightOptionsButton";
 import { FightPanels } from "./fight/FightPanels";
@@ -62,10 +63,12 @@ import { InventoryPanels } from "./panels/InventoryPanels";
 import { MountHost } from "./panels/MountHost";
 import { OptionsHost } from "./panels/OptionsHost";
 import { ParkHost } from "./panels/ParkHost";
+import { PointsShopHost } from "./panels/PointsShopHost";
 import { PrestigeHost } from "./panels/PrestigeHost";
 import { QuestsHost } from "./panels/QuestsHost";
 import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
+import { SupportHost } from "./panels/SupportHost";
 import { TradeHost } from "./panels/TradeHost";
 import { WorldMapHost } from "./panels/WorldMapHost";
 import { ZaapHost } from "./panels/ZaapHost";
@@ -253,6 +256,7 @@ async function start(): Promise<void> {
     lang,
     assetsBaseUrl,
     store: window.dc?.store,
+    kofiUrl: window.dc?.kofiUrl,
   });
 
   // Audio real (sprint 30, T6a): ajustes del almacén, sesiones, Héroes y el mundo activo.
@@ -338,6 +342,8 @@ async function start(): Promise<void> {
           <AchievementsHost assetsBaseUrl={assetsBaseUrl} />
           <DualClassHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <PrestigeHost />
+          <PointsShopHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <SupportHost />
           <OptionsHost />
           <QuestsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <GladiatroolHost
@@ -363,6 +369,7 @@ async function start(): Promise<void> {
         <>
           <UpdateNotice source={updatesSource} />
           <OfflineNotice source={assetsSource} />
+          <DonationNotice />
         </>
       }
     />

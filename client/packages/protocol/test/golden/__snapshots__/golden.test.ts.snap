@@ -9930,6 +9930,152 @@ exports[`demonis/archimonster.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`demonis/donations-shop.jsonl > matches snapshot 1`] = `
+[
+  {
+    "code": "PIP-33",
+    "kind": "donations.support",
+    "url": "",
+  },
+  {
+    "balance": 800,
+    "kind": "donations.received",
+    "points": 500,
+  },
+  {
+    "balance": 800,
+    "kind": "donations.balance",
+  },
+  {
+    "balance": 1000,
+    "kind": "donations.received",
+    "points": 200,
+  },
+  {
+    "balance": 1000,
+    "kind": "donations.balance",
+  },
+  {
+    "data": "1",
+    "kind": "exchange.create",
+    "type": 20,
+  },
+  {
+    "entries": [
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 4,
+      },
+      {
+        "effects": [],
+        "points": 200,
+        "templateId": 10862,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11476,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11477,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11478,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11479,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11480,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11481,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11482,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11483,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11484,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11485,
+      },
+      {
+        "effects": [],
+        "points": 400,
+        "templateId": 11486,
+      },
+    ],
+    "kind": "donations.shopList",
+  },
+  {
+    "balance": 1000,
+    "kind": "donations.balance",
+  },
+  {
+    "kind": "exchange.buyError",
+  },
+  {
+    "kind": "exchange.buyOk",
+  },
+  {
+    "balance": 600,
+    "kind": "donations.balance",
+  },
+  {
+    "done": false,
+    "kind": "exchange.leave",
+  },
+  {
+    "balance": 100,
+    "kind": "donations.balance",
+  },
+  {
+    "data": "1",
+    "kind": "exchange.create",
+    "type": 20,
+  },
+  {
+    "balance": 100,
+    "kind": "donations.balance",
+  },
+  {
+    "kind": "exchange.buyError",
+  },
+  {
+    "done": false,
+    "kind": "exchange.leave",
+  },
+  {
+    "balance": 300,
+    "kind": "donations.received",
+    "points": 200,
+  },
+]
+`;
+
 exports[`demonis/dualclass-choose-remove.jsonl > matches snapshot 1`] = `
 [
   {

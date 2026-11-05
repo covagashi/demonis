@@ -1,6 +1,6 @@
 # Sprint 42: donaciones
 
-**Estado:** PENDIENTE. Fase W8. **Depende de:** sprint 36.
+**Estado:** PARCIAL (5-nov-2026, informe en `reports/sprint-42.md`; falta el pago de prueba real con el token de Ko-fi). Fase W8. **Depende de:** sprint 36.
 **Ejecutor:** OPUS para los pagos (verificación y puntos); SONNET para la UI.
 
 ## Objetivo

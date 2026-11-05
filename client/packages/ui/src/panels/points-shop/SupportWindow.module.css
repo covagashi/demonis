@@ -1,0 +1,56 @@
+/* Ventana de apoyo (sprint 42): 460 de ancho, código grande en una tarjeta de pergamino. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--fs-m);
+  line-height: 1.4;
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-l);
+}
+
+.codeLabel {
+  flex: 1 0 100%;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.codeValue {
+  flex: 1;
+  font-size: calc(28 * var(--u));
+  letter-spacing: calc(2 * var(--u));
+  user-select: all;
+}
+
+.copied {
+  flex: 1 0 100%;
+  min-height: 1em;
+  font-size: var(--fs-s);
+  color: var(--c-ok-text);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

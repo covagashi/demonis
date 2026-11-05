@@ -41,7 +41,12 @@ export interface ShellServices {
   /** Marca: nombre y texto de un servidor por encima del lang (Pippop es el servidor 2). */
   serverOverrides: Readonly<Record<number, ServerOverride>>;
   /** Web del servidor para «Crear una cuenta» y «¿Has olvidado la contraseña?»; sin ella, aviso. */
-  web: { register: string | null; recover: string | null };
+  web: {
+    register: string | null;
+    recover: string | null;
+    /** Ko-fi para «Apoyar» en servidores (sprint 42, `PIPPOP_KOFI_URL`); sin ella, no hay botón. */
+    support: string | null;
+  };
   loadLoginSettings(): Promise<LoginSettings>;
   saveLoginSettings(settings: LoginSettings): void;
   openExternal(url: string): void;

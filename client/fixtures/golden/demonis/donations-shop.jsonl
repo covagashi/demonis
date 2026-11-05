@@ -1,0 +1,27 @@
+{"t":10,"dir":"in","s":"h1","ch":"game","line":"EYCPIP-33|"}
+{"t":20,"dir":"in","s":"h1","ch":"game","line":"EYD500|800"}
+{"t":30,"dir":"in","s":"h1","ch":"game","line":"EYP800"}
+{"t":40,"dir":"out","s":"h1","ch":"game","line":"BM*|.apoyo smoke-0-b|"}
+{"t":50,"dir":"in","s":"h1","ch":"game","line":"EYD200|1000"}
+{"t":60,"dir":"in","s":"h1","ch":"game","line":"EYP1000"}
+{"t":70,"dir":"out","s":"h1","ch":"game","line":"BM*|.boutique|"}
+{"t":80,"dir":"in","s":"h1","ch":"game","line":"ECK20|1"}
+{"t":90,"dir":"in","s":"h1","ch":"game","line":"EY4;;400|10862;;200|11476;;400|11477;;400|11478;;400|11479;;400|11480;;400|11481;;400|11482;;400|11483;;400|11484;;400|11485;;400|11486;;400"}
+{"t":100,"dir":"in","s":"h1","ch":"game","line":"EYP1000"}
+{"t":110,"dir":"out","s":"h1","ch":"game","line":"EB7708|1"}
+{"t":120,"dir":"in","s":"h1","ch":"game","line":"EBE"}
+{"t":130,"dir":"out","s":"h1","ch":"game","line":"EB11476|1"}
+{"t":140,"dir":"in","s":"h1","ch":"game","line":"EBK"}
+{"t":150,"dir":"in","s":"h1","ch":"game","line":"EYP600"}
+{"t":160,"dir":"out","s":"h1","ch":"game","line":"EV"}
+{"t":170,"dir":"in","s":"h1","ch":"game","line":"EV"}
+{"t":180,"dir":"out","s":"h1","ch":"game","line":"BM*|.donacion devolver smoke-0-a|"}
+{"t":190,"dir":"in","s":"h1","ch":"game","line":"EYP100"}
+{"t":200,"dir":"out","s":"h1","ch":"game","line":"BM*|.boutique|"}
+{"t":210,"dir":"in","s":"h1","ch":"game","line":"ECK20|1"}
+{"t":220,"dir":"in","s":"h1","ch":"game","line":"EYP100"}
+{"t":230,"dir":"out","s":"h1","ch":"game","line":"EB11476|1"}
+{"t":240,"dir":"in","s":"h1","ch":"game","line":"EBE"}
+{"t":250,"dir":"out","s":"h1","ch":"game","line":"EV"}
+{"t":260,"dir":"in","s":"h1","ch":"game","line":"EV"}
+{"t":270,"dir":"in","s":"h1","ch":"game","line":"EYD200|300"}

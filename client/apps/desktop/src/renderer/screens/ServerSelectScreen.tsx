@@ -314,7 +314,23 @@ export function ServerSelectScreen(): ReactElement {
         >
           {t("servers.disconnect")}
         </Button>
-        <div className={shared.hint}>{t("servers.hint")}</div>
+        {services.web.support !== null && (
+          <Button
+            className={shared.secondary}
+            data-part="support"
+            onClick={() => services.openExternal(services.web.support ?? "")}
+          >
+            {t("servers.support")}
+          </Button>
+        )}
+        <div className={shared.hint}>
+          {t("servers.hint")}
+          {services.web.support !== null && (
+            <small className={styles.supportNote} data-part="support-note">
+              {t("servers.supportHint")}
+            </small>
+          )}
+        </div>
         <Button
           className={shared.primary}
           disabled={current === null || current.lock !== null}

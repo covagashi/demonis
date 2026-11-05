@@ -76,6 +76,11 @@ export interface DcBridge {
   };
   assetsBaseUrl: string; // "dca://assets/"
   /**
+   * Sprint 42 (solo navegador): página de Ko-fi del servidor (`PIPPOP_KOFI_URL`) para el botón
+   * «Apoyar» de la pantalla de servidores. Electron no lo define.
+   */
+  kofiUrl?: string;
+  /**
    * Sprint 41 (solo navegador): informes de errores y problemas de juego a la pasarela
    * (`POST /report`, `../../docs/telemetria.md`). Electron no lo define.
    */

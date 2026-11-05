@@ -7,7 +7,7 @@ import {
   populationOf,
   toServerCards,
 } from "../../../src/renderer/screens/servers";
-import { fakeSource, renderShell, stateWith } from "./harness";
+import { fakeServices, fakeSource, renderShell, stateWith } from "./harness";
 
 afterEach(cleanup);
 
@@ -48,6 +48,30 @@ describe("ServerSelectScreen", () => {
     // No se puede entrar en él, ni con doble clic.
     fireEvent.doubleClick(off);
     expect(source.intents).toEqual([]);
+  });
+
+  it("ServerSelectScreen: Apoyar opens the Ko-fi page only when it is configured", async () => {
+    await renderShell(fakeSource(servers));
+    expect(
+      screen.queryByRole("button", { name: "Apoyar a Pippop" }),
+    ).toBeNull();
+    cleanup();
+
+    const openExternal = vi.fn();
+    const services = fakeServices({
+      web: {
+        register: null,
+        recover: null,
+        support: "https://ko-fi.com/pippop",
+      },
+      openExternal,
+    });
+    await renderShell(fakeSource(servers), services);
+    fireEvent.click(screen.getByRole("button", { name: "Apoyar a Pippop" }));
+    expect(openExternal).toHaveBeenCalledWith("https://ko-fi.com/pippop");
+    expect(
+      screen.getByText(/código de apoyo lo verás dentro del juego/),
+    ).toBeTruthy();
   });
 
   it("ServerSelectScreen: preselects Pippop and enters with Jugar", async () => {

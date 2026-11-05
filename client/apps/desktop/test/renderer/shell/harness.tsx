@@ -102,7 +102,7 @@ export function fakeServices(
       2: { name: "Pippop", description: "Servidor de pruebas." },
     },
     loginEndpoint: "127.0.0.1:1135",
-    web: { register: null, recover: null },
+    web: { register: null, recover: null, support: null },
     loadLoginSettings: vi.fn(async () => ({ rememberedAccount: null })),
     saveLoginSettings: vi.fn(),
     openExternal: vi.fn(),

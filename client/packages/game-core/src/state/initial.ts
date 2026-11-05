@@ -1,5 +1,6 @@
 import type { SessionId } from "../transport";
 import { createAchievementsState } from "./achievements";
+import { createDonationsState } from "./donations";
 import type { FightState } from "./fight";
 import { createGladiatroolState } from "./gladiatrool";
 import { createGladiatroolOpenState } from "./gladiatroolOpen";
@@ -111,6 +112,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
       achievements: createAchievementsState(),
       dualClass: null,
       prestige: null,
+      donations: createDonationsState(),
       gladiatrool: createGladiatroolState(),
       gladiatroolOpen: createGladiatroolOpenState(),
       edges: null,

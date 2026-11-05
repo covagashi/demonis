@@ -330,6 +330,11 @@ export type {
 export { ParkSaleDialog, ParkWindow } from "./panels/park";
 export type { PartyFramesProps } from "./panels/party";
 export { PARTY_MAX, PartyFrames } from "./panels/party";
+export type {
+  PointsShopProps,
+  SupportWindowProps,
+} from "./panels/points-shop";
+export { PointsShop, SupportWindow } from "./panels/points-shop";
 export type { PrestigeWindowProps } from "./panels/prestige";
 export { formatPrestigePercent, PrestigeWindow } from "./panels/prestige";
 export type { QuestJournalWindowProps } from "./panels/quests";

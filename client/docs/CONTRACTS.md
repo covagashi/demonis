@@ -375,6 +375,26 @@ Añaden, no cambian (T8, ciclo día/noche; `docs/daynight.md`). Tipos y parsers 
 - Sin golden: ninguna captura de `fixtures/golden/` tiene `BT` ni `BD` (el Flash solo pide `BD` con `As`
   tras 60 s); el formato sale del Java.
 
+### Ampliaciones (sprint 42)
+
+Añaden, no cambian (donaciones; protocolo en `../docs/donaciones.md`, «Protocolo»). Tipos y parsers en
+`packages/protocol/src/packets/demonis/donations.ts`; golden en `fixtures/golden/demonis/donations-shop.jsonl`.
+
+- **Kind `donations.shopList`** (`EY<plantilla>;<efectos>;<puntos>|...`): `{ entries: PointsShopEntry[] }`
+  con `PointsShopEntry { templateId, effects: ItemEffect[], points }`. Los efectos usan el parser de
+  objetos (`parseItemEffects`); el último `|` sobra y `EY` a secas es una tienda vacía
+  (`server/game/src/kernel/Boutique.kt:21-48`).
+- **Kind `donations.balance`** (`EYP<saldo>`): `{ balance }`, entero que puede ser negativo.
+- **Kind `donations.received`** (`EYD<puntos>|<saldo>`): `{ points, balance }`.
+- **Kind `donations.support`** (`EYC<código>|<url>`): `{ code, url }`.
+- `EY` va seguido de un dígito y `EYP`/`EYD`/`EYC` de una letra: el registro despacha por el prefijo más
+  largo, así que ninguno pisa al otro; `EY` seguido de otra letra es `malformed`.
+- `ECK20|1` (abrir la tienda) no es kind nuevo: lo parsea `exchange.create`. Sin emisores nuevos:
+  `.boutique` sale como chat general (`out.chat.say`), la compra es `out.exchange.buy` y el cierre
+  `out.exchange.leave`.
+- Sin captura real: el servidor de donaciones es de Pippop y el Flash no lo conocía; el golden sale de
+  `Boutique.kt` y de `docs/donaciones.md`.
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -917,6 +937,25 @@ Añaden, no cambian (T8). Estado en `packages/game-core/src/state/serverTime.ts`
   hay `BT` o una petición de menos de 60 s. La lanza el mundo de la app (`useDaylight`) solo en mapas
   exteriores con el ciclo activo; la sesión no la manda sola, así que el bot y las réplicas envían lo mismo
   que antes.
+
+### Ampliaciones (sprint 42)
+
+Añaden, no cambian (donaciones). Estado en `packages/game-core/src/state/donations.ts`, selectores en
+`selectors/donations.ts` e intenciones en `intents/donations.ts`.
+
+- `DemonisState.donations: DonationsState { shop: PointsShopEntry[] | null; balance: number | null;
+  support: { code, url } | null; lastDonation: { points, balance, count } | null }`. `reduceDonations` va
+  al final de `reduce`: `donations.shopList`, `donations.balance`, `donations.received` (suma 1 a
+  `lastDonation.count`, para repetir el aviso) y `donations.support`. `exchange.create` de tipo 20 borra
+  `shop` (el `EY` llega detrás) y `char.selected` lo borra todo.
+- La tienda abierta es `SessionState.exchange` con `type === POINTS_SHOP_EXCHANGE` (20) en fase `open`.
+  `selectPointsShop(state): PointsShopView { open, loaded, articles, balance, negative, buyError,
+  buyErrorCount, support }` y `canAffordPoints(view, points)` (con saldo negativo nunca).
+- Intenciones `pointsShopOpen` (`.boutique` por la cola de comandos del sprint 27, clave
+  `donations.boutique`; rechaza `fight` y `busy`) y `pointsShopBuy { templateId, quantity? }` (`EB` con
+  `ECK20` abierto; rechaza `invalid`, `notFound` si el artículo no está y `kamas` si el saldo no llega o es
+  negativo). El cierre es `leaveExchange` (`EV`). `EBK`/`EBE` siguen siendo `exchange.buyOk`/`buyError`.
+- `Intent` gana `DonationsIntent`; `IntentFailure` no cambia.
 
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 
@@ -1679,6 +1718,9 @@ Exportado desde `@dc/ui` (`packages/ui/src/settings/`):
 | 24-oct-2026 | C2/C3/C4 | `StoreKey` gana `"demonis.achievements"`; kinds `demonis.achievement{Count,List,Detail,Rewards,Pinned}` (`ZHA|N`, `ZHA|L2`, `ZHA|D`, `ZHA|R`, `ZHA|P`), `out.demonis.achievementCommand(args)` (texto del comando `.succes`), `decodeJavaUrl`/`encodeJavaUrlQuery`; `DemonisState.achievements` (`AchievementsState`, con `disabled`), `reduceAchievements`, intenciones `achievement*`, `pinnedStore`/`togglePinned` y selectores `selectAchievement*`/`selectClaimableBadge` | 27 T3 |
 | 29-oct-2026 | C4/C7 | Modo táctico: `tacticCells`, `restoreTacticCells`, `tacticGfx`, `tacticObject2`, `tacticBackground`; `WorldView.setTacticMode(on, colorful)`, `WorldViewOptions.subareaOf`, `WorldViewDebug.tactic`; `mapSubarea(lang, mapId)` | 34 T1 y T2 |
 | 27-oct-2026 | C3/C4/C7 | Ciclo día/noche: kinds `basic.serverTime` (`BT`) y `basic.date` (`BD`), `out.basic.date()`; `WorldSystemsState.serverTime`, `serverNow` e intención `requestServerTime`; `DaylightTint`, `DAYLIGHT_DAY`, `daylightFor`, `sameDaylight`, `WorldView.setDaylight(tint)` (no `level`) y `WorldViewDebug.daylight` | 30 T8 |
+| 5-nov-2026 | C3 | Kinds `donations.shopList` (`EY`), `donations.balance` (`EYP`), `donations.received` (`EYD`) y `donations.support` (`EYC`); sin emisores nuevos (`.boutique` es chat, `EB` y `EV` ya existían) | 42 T2 |
+| 5-nov-2026 | C4 | `DemonisState.donations` (`DonationsState`), `reduceDonations`, `selectPointsShop`, `canAffordPoints`, `POINTS_SHOP_EXCHANGE` e intenciones `pointsShopOpen` y `pointsShopBuy`. **Cambio:** `DemonisState` gana `donations` obligatorio (el snapshot de `bot-enter` se regeneró) | 42 T2 |
+| 5-nov-2026 | C2/C8 | `DcBridge.kofiUrl?` (solo navegador, `PIPPOP_KOFI_URL`); `ShellServices.web.support` y `openExternal` real (`window.open` con `noopener`); `PointsShop`, `SupportWindow` y dos filas nuevas («Tienda» y «Apoyar») en `PLUS_ENTRIES` | 42 T2 y T3 |
 
 ## C9. Fixtures
 

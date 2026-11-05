@@ -405,6 +405,21 @@ export interface QuestsRefreshIntent {
 export interface SearchSpotIntent {
   type: "searchSpot";
 }
+/**
+ * Tienda de puntos de Pippop (sprint 42; `intents/donations.ts`). `pointsShopOpen` es `.boutique`
+ * por la cola de comandos; `pointsShopBuy` es `EB<plantilla>|<cantidad>` con `ECK20` abierto
+ * (`quantity` 1 por defecto). Rechazos: `fight`, `busy`, `invalid`, `notFound` y `kamas` (saldo
+ * insuficiente o negativo).
+ */
+export interface PointsShopOpenIntent {
+  type: "pointsShopOpen";
+}
+export interface PointsShopBuyIntent {
+  type: "pointsShopBuy";
+  templateId: number;
+  quantity?: number | undefined;
+}
+export type DonationsIntent = PointsShopOpenIntent | PointsShopBuyIntent;
 export type QuestIntent =
   | QuestsOpenIntent
   | QuestsCloseIntent
@@ -914,6 +929,7 @@ export type Intent =
   | NavigationIntent
   | DualClassIntent
   | PrestigeIntent
+  | DonationsIntent
   | QuestIntent
   | GladiatroolIntent
   | AchievementIntent

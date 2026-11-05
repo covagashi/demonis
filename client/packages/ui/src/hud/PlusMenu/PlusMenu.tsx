@@ -6,10 +6,22 @@ import { HudTip } from "../HudTip";
 import styles from "./PlusMenu.module.css";
 
 /** Ventanas que el menú «+» pide abrir, por el `id` con el que se registran en `WindowManager`. */
-export type PlusWindowId = "achievements" | "encyclopedia" | "dual-class";
+export type PlusWindowId =
+  | "achievements"
+  | "encyclopedia"
+  | "dual-class"
+  // Sprint 42: «Apoyar» abre su ventana; «Tienda» no es una ventana de la app, el host manda `.boutique`.
+  | "support"
+  | "points-shop";
 
 interface PlusEntry {
-  id: "achievements" | "encyclopedia" | "dualClass" | "commands";
+  id:
+    | "achievements"
+    | "encyclopedia"
+    | "dualClass"
+    | "pointsShop"
+    | "support"
+    | "commands";
   /** Icono bajo `assets-out/demonis/commands/buttons/`. */
   icon: string;
   /** Ventana que abre; las entradas sin ventana quedan deshabilitadas. */
@@ -27,6 +39,8 @@ export const PLUS_ENTRIES: readonly PlusEntry[] = [
     icon: "dualclass.webp",
     window: "dual-class",
   },
+  { id: "pointsShop", icon: "multi.webp", window: "points-shop" },
+  { id: "support", icon: "general.webp", window: "support" },
   {
     id: "commands",
     icon: "general.webp",
