@@ -4,7 +4,7 @@
  * calc(N * var(--u))). Solo tokens.css y base.css quedan fuera de la regla.
  *
  * Uso: tsx packages/ui/scripts/check-tokens.ts [carpetas...]
- * Sin argumentos recorre packages/ui/src y apps/desktop/src/renderer.
+ * Sin argumentos recorre packages/ui/src y apps/web/src/renderer.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -120,10 +120,7 @@ function main(args: readonly string[]): void {
   const dirs =
     args.length > 0
       ? args.map((a) => resolve(a))
-      : [
-          join(root, "packages/ui/src"),
-          join(root, "apps/desktop/src/renderer"),
-        ];
+      : [join(root, "packages/ui/src"), join(root, "apps/web/src/renderer")];
   const files = findModuleCss(dirs);
   const violations = checkFiles(files);
   for (const v of violations) {

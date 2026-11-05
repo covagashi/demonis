@@ -24,7 +24,7 @@ import { Banner } from "./Banner";
 
 export default { title: "HUD/Banner" };
 
-/** Pega los selectores de `@dc/game-core` con el banner, como hará `apps/desktop` (T6). */
+/** Pega los selectores de `@dc/game-core` con el banner, como hará `apps/web` (T6). */
 function Demo({
   options = {},
   noCharacter = false,

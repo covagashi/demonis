@@ -1,5 +1,5 @@
 /**
- * `DcBridge` del navegador (sprint 36, T2): lo único que el renderer pide a Electron, hecho con
+ * `DcBridge` del navegador (sprint 36, T2): lo único que el renderer pide a su entorno, hecho con
  * APIs web. `net` es un `WebSocketTransport` hacia la pasarela (T1 y T4); `store`, `localStorage`;
  * `window`, el título de la pestaña. Sin `assets`, `updates` ni `importer`: el renderer oculta lo
  * que los usa.
@@ -17,7 +17,7 @@ import {
   type WebSocketFactory,
 } from "@dc/net-web";
 
-import type { DcBridge } from "../../desktop/src/preload/api";
+import type { DcBridge } from "./contract/api";
 import { createWebStore, type StorageLike } from "./store";
 import {
   createWebWindowApi,

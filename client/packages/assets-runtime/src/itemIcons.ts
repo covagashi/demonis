@@ -99,7 +99,7 @@ function createDomItemIconLoader(): ItemIconLoader {
   };
 }
 
-/** `baseUrl` termina en `/` (por ejemplo `window.dc.assetsBaseUrl`, `"dca://assets/"`). */
+/** `baseUrl` termina en `/` (por ejemplo `window.dc.assetsBaseUrl`, `"/assets/"`). */
 export function createItemIconLibrary(
   baseUrl: string,
   options: ItemIconLibraryOptions = {},

@@ -1,9 +1,9 @@
 /**
- * Modo réplica en el navegador (sprint 39, T5): lo mismo que `--replay` en Electron, pasado por la
- * URL para las pruebas de interfaz. `?replaySrc=/ruta.jsonl` (del mismo origen) cambia la red por
+ * Modo réplica en el navegador (sprint 39, T5): la réplica de un escenario, pasada por la URL para
+ * las pruebas de interfaz. `?replaySrc=/ruta.jsonl` (del mismo origen) cambia la red por
  * un `ReplayTransport` con ese escenario; `replaySpeed=<n>` y `replayInteractive=1` son
- * `--replay-speed` y `--replay-interactive`. La query que ve el renderer se reescribe como la que
- * le pasa el `main` (`rendererQuery`): `replay`, `server`, `character`, `perf`, `clock` y `test`.
+ * `--replay-speed` y `--replay-interactive`. La query que ve el renderer se reescribe con
+ * `rendererQuery`: `replay`, `server`, `character`, `perf`, `clock` y `test`.
  */
 
 import {
@@ -13,7 +13,7 @@ import {
 } from "@dc/game-core";
 import { type FixtureRecord, parseRecord } from "@dc/protocol";
 
-import { rendererQuery, replayInfo } from "../../desktop/src/main/replayInfo";
+import { rendererQuery, replayInfo } from "./replayInfo";
 
 /** Parámetros propios de la réplica: no llegan al renderer. */
 const REPLAY_PARAMS = ["replaySrc", "replaySpeed", "replayInteractive"];

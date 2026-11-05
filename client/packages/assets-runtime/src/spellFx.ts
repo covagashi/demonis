@@ -34,7 +34,7 @@ function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-/** `baseUrl` termina en `/` (`"dca://assets/"`). */
+/** `baseUrl` termina en `/` (`"/assets/"`). */
 export function createSpellFxLibrary(
   baseUrl: string,
   options?: SpellFxLibraryOptions,

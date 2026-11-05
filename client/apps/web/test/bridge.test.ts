@@ -49,7 +49,7 @@ describe("web store", () => {
     });
   });
 
-  it("rejects like the Electron main: invalidKey, notSerializable, tooLarge, corrupt", async () => {
+  it("rejects with invalidKey, notSerializable, tooLarge, corrupt", async () => {
     const storage = mapStorage();
     const store = createWebStore(storage);
     expect(await code(store.get("nope" as "settings"))).toBe("invalidKey");
@@ -201,9 +201,6 @@ describe("web bridge", () => {
     bridge.net.close("h1");
     expect(await bridge.secrets.get("perfil-1")).toBeUndefined();
     expect(await code(bridge.secrets.set("perfil-1", "x"))).toBe("unavailable");
-    expect(bridge.assets).toBeUndefined();
-    expect(bridge.updates).toBeUndefined();
-    expect(bridge.importer).toBeUndefined();
   });
 
   it("derives the gateway from the page origin when none is configured", () => {
@@ -226,7 +223,7 @@ describe("web bridge", () => {
 });
 
 describe("csp", () => {
-  it("build CSP matches Electron's without inline scripts or eval", () => {
+  it("build CSP is strict without inline scripts or eval", () => {
     const csp = webCsp({
       gateway: "",
       assetsBaseUrl: "/assets/",

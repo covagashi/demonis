@@ -1,7 +1,7 @@
 /**
  * Panel Héroes (sprint 19, T8 y T9; ampliación de C8). Componentes presentacionales: reciben el
  * `HeroesSnapshot`, las tarjetas de `selectHeroCard`, las preferencias y callbacks; el pegamento
- * con el gestor vive en `apps/desktop` (`HeroesHost`, T7).
+ * con el gestor vive en `apps/web` (`HeroesHost`, T7).
  */
 
 export type {

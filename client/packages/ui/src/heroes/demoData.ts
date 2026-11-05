@@ -1,6 +1,6 @@
 /**
  * Equipo de prueba del panel Héroes (sprint 19, T8) para historias, tests y capturas
- * (`apps/desktop/e2e/visual/heroes.spec.ts`): 8 filas, una por estado de tarjeta, con los nombres y
+ * (`apps/web/e2e/visual/heroes.spec.ts`): 8 filas, una por estado de tarjeta, con los nombres y
  * las cifras de `mode-heros.png` (Mully y los Loot). Son datos de presentación: los estados que
  * produce el gestor de verdad se prueban en `packages/game-core/test/heroes/manager.test.ts`.
  */

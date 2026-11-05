@@ -28,7 +28,7 @@ describe("web replay (sprint 39)", () => {
     expect(replayRequest("?replaySrc=/a.jsonl&replaySpeed=-2")?.speed).toBe(1);
   });
 
-  it("rewrites the query like the Electron main", () => {
+  it("rewrites the query", () => {
     const records = parseScenario(SCENARIO);
     expect(records).toHaveLength(3);
     expect(

@@ -1,6 +1,6 @@
 /**
  * `/assets/` en `pnpm dev:web` y `vite preview` (sprint 36, T6): sirve `assets-out/` tal cual, como
- * el modo `dev` del protocolo `dca://` de escritorio (docs/ipc.md, «Protocolo `dca://`»), o la
+ * el modo `dev` del cliente de escritorio retirado, o la
  * carpeta de `pnpm pipeline web-publish` (sprint 37) con las mismas reglas que el Caddy
  * (`server/docker/caddy/Caddyfile`): `_o/` y `_shards/` inmutables un año, el resto `no-cache` con
  * `ETag`, y el `.br` de al lado si el navegador acepta Brotli. Admite `Range` (la música va por
@@ -10,9 +10,8 @@
 import { createReadStream, existsSync, type Stats, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
-
-import { assetMime } from "../../desktop/src/main/assetsPath";
 import { parseRange } from "../src/sw/resolve";
+import { assetMime } from "./mime";
 
 /** Ruta del fichero dentro de `root`, o `null` si la URL sale de la raíz o no es válida. */
 export function resolveAssetFile(
