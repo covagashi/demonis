@@ -74,7 +74,7 @@
   "stats": [
     {
       "id": 118,
-      "label": "Force",
+      "label": "Fuerza",
       "caps": [
         20,
         25,
@@ -86,7 +86,7 @@
     },
     {
       "id": 126,
-      "label": "Intelligence",
+      "label": "Inteligencia",
       "caps": [
         20,
         25,
@@ -98,7 +98,7 @@
     },
     {
       "id": 123,
-      "label": "Chance",
+      "label": "Suerte",
       "caps": [
         20,
         25,
@@ -110,7 +110,7 @@
     },
     {
       "id": 119,
-      "label": "Agilité",
+      "label": "Agilidad",
       "caps": [
         20,
         25,
@@ -122,7 +122,7 @@
     },
     {
       "id": 125,
-      "label": "Vitalité",
+      "label": "Vitalidad",
       "caps": [
         60,
         80,
@@ -134,7 +134,7 @@
     },
     {
       "id": 124,
-      "label": "Sagesse",
+      "label": "Sabiduría",
       "caps": [
         10,
         12,
@@ -146,7 +146,7 @@
     },
     {
       "id": 176,
-      "label": "Prospection",
+      "label": "Prospección",
       "caps": [
         5,
         8,
@@ -158,7 +158,7 @@
     },
     {
       "id": 174,
-      "label": "Initiative",
+      "label": "Iniciativa",
       "caps": [
         100,
         150,
@@ -170,7 +170,7 @@
     },
     {
       "id": 138,
-      "label": "Puissance",
+      "label": "Potencia",
       "caps": [
         10,
         12,
@@ -182,7 +182,7 @@
     },
     {
       "id": 112,
-      "label": "Dommages",
+      "label": "Daños",
       "caps": [
         2,
         3,
@@ -194,7 +194,7 @@
     },
     {
       "id": 115,
-      "label": "Coups critiques",
+      "label": "Golpes críticos",
       "caps": [
         1,
         1,
@@ -206,7 +206,7 @@
     },
     {
       "id": 178,
-      "label": "Soins",
+      "label": "Curas",
       "caps": [
         2,
         3,
@@ -218,7 +218,7 @@
     },
     {
       "id": 182,
-      "label": "Invocations",
+      "label": "Invocaciones",
       "caps": [
         0,
         1,
@@ -231,7 +231,7 @@
     },
     {
       "id": 117,
-      "label": "PO",
+      "label": "Alcance",
       "caps": [
         0,
         0,

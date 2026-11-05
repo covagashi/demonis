@@ -1070,7 +1070,7 @@
     <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Número de relanzamientos inválido")</ID>
     <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Procedencia económica ausente : $full")</ID>
     <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Reventa de Udo Magnus I/II a 3 prohibida por el ajuste final")</ID>
-    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Salle hors limites : $key")</ID>
+    <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Sala fuera de rango: $key")</ID>
     <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Techo de recarga inferior al coste inicial")</ID>
     <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Tónica de hechizo no revendible")</ID>
     <ID>UseCheckOrError:GladiaPolicy.kt$GladiaPolicy$throw IllegalStateException("Victoires hors limites")</ID>
@@ -1109,10 +1109,10 @@
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Saldo compartido insuficiente")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Una transacción espera su confirmación ; consultar sin repetir la acción")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime$throw IllegalStateException("Vista obsoleta : actualiza antes de comprar")</ID>
-    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Action inconnue")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Acción desconocida")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Arme Gladiatrool indisponible")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Colisión de respuesta Gladiatrool : $response")</ID>
-    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Destination de salle divergente")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("El destino de la sala no coincide")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Destino Gladiatrool no disponible antes de la transacción")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Diálogo Gladiatrool no autorizado")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Elección reservada a las doce clases nativas, fuera de combate y transformación")</ID>
@@ -1134,7 +1134,7 @@
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Reconciliación de entrada incoherente")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Recorrido de misión inaccesible aquí")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Sal primero del combate por el recorrido nativo")</ID>
-    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Salle suivante indisponible")</ID>
+    <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Sala siguiente no disponible")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Teletransporte no confirmado ; retomar la partida sin nuevo pago")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Tercer participante rechazado")</ID>
     <ID>UseCheckOrError:GladiaRuntime.kt$GladiaRuntime.Companion$throw IllegalStateException("Tienda inaccesible en combate o fuera de partida")</ID>

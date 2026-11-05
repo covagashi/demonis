@@ -926,7 +926,7 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
                 val nextMap = (15000 + 8 * p.getGladiaRun().room).toShort()
                 val nextCell: Int
                 if (action == "next") {
-                    val target = World.world.getMap(nextMap) ?: throw IllegalStateException("Salle suivante indisponible")
+                    val target = World.world.getMap(nextMap) ?: throw IllegalStateException("Sala siguiente no disponible")
                     nextCell = target.getRandomFreeCellId()
                     requireDestination(nextMap, nextCell)
                 } else nextCell = -1
@@ -940,13 +940,13 @@ class GladiaRuntime private constructor(private val store: GladiaStore, policy: 
                         "merge" -> runtime.engine.merge(r, slot, Integer.parseInt(argument))
                         "reroll" -> runtime.engine.reroll(r)
                         "next" -> runtime.engine.next(r)
-                        else -> throw IllegalStateException("Action inconnue")
+                        else -> throw IllegalStateException("Acción desconocida")
                     }
                 }
                 val published = GladiaEngine.run(result.state!!, p.getId(), id!!)
                 runtime.apply(p, published)
                 if (action == "next" && !result.duplicate) {
-                    if (nextMap.toInt() != 15000 + 8 * (published.room - 1)) throw IllegalStateException("Destination de salle divergente")
+                    if (nextMap.toInt() != 15000 + 8 * (published.room - 1)) throw IllegalStateException("El destino de la sala no coincide")
                     p.fullPDV()
                     controlledTeleport(p, nextMap, nextCell)
                 }

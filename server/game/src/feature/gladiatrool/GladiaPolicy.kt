@@ -88,7 +88,7 @@ class GladiaPolicy(values: Properties) {
 
     fun minimumRoom(key: String): Int {
         val n = amount(key)
-        if (n < 1 || n > 10) throw IllegalStateException("Salle hors limites : $key")
+        if (n < 1 || n > 10) throw IllegalStateException("Sala fuera de rango: $key")
         return n.toInt()
     }
 

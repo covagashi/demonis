@@ -131,7 +131,7 @@ class RuneShieldConfig @Throws(IOException::class) constructor(p: Properties, po
         }
     }
 
-    fun label(stat: Int): String = labels.getOrDefault(stat, "Inconnue")
+    fun label(stat: Int): String = labels.getOrDefault(stat, "Desconocida")
 
     companion object {
         const val TEMPLATE_ID = 19000

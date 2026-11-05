@@ -199,11 +199,11 @@ object RuneShieldSystem {
     fun describe(`object`: GameObject): String {
         val state = RuneShieldState.decode(`object`.getRuneShieldState())
         val cfg = config()
-        val text = StringBuilder("Bouclier Runique #")
+        val text = StringBuilder("Escudo Rúnico #")
             .append(`object`.getGuid())
-            .append(" — ")
+            .append(" · ")
             .append(state.rarity.label)
-            .append(" — capacité ")
+            .append(" · capacidad ")
             .append(points(state.usedUnits))
             .append('/')
             .append(points(cfg.capacityUnits[state.rarity.ordinal].toLong()))
@@ -357,7 +357,7 @@ object RuneShieldSystem {
                     next = checkNotNull(plan.state)
                     stats = LinkedHashMap(plan.stats)
                     if (gains.isNotEmpty()) gains.append(" ; ")
-                    gains.append(config().label(rune.getCharacteristic())).append(" +").append(plan.gain).append(" (").append(plan.consumedQuantity).append(" rune(s))")
+                    gains.append(config().label(rune.getCharacteristic())).append(" +").append(plan.gain).append(" (").append(plan.consumedQuantity).append(" runa(s))")
                 }
                 // Detached serializer keeps valid native text, soul and weapon fields;
                 // it allocates no ID and never mutates or flushes the live shield.
@@ -404,7 +404,7 @@ object RuneShieldSystem {
                 if (shield.getPosition() == Constant.ITEM_POS_BOUCLIER)
                     SocketManager.GAME_SEND_ON_EQUIP_ITEM(player.getCurMap(), player)
                 SocketManager.GAME_SEND_Ow_PACKET(player)
-                return "Bouclier Runique : " + gains + " — " + points(next.usedUnits).replace('.', ',') + " / " + points(config().capacityUnits[next.rarity.ordinal].toLong())
+                return "Escudo Rúnico: " + gains + " · " + points(next.usedUnits).replace('.', ',') + " / " + points(config().capacityUnits[next.rarity.ordinal].toLong())
             }
         }
     }

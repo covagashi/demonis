@@ -79,7 +79,7 @@ object FrigostExploration {
                 p.sendMessage("<b>Exploración de Frigost / Sakaï</b>: .exploration &lt;zona&gt; abre los destinos gratuitos; .exploration carte &lt;ID&gt; visita un mapa del catálogo; .exploration retour vuelve al punto de partida. Accesos individuales, sin desplazamiento automático de los Héroes ni desbloqueo de misiones.")
                 for (z in FrigostExplorationData.ZONES.entries) {
                     val count = FrigostExplorationData.MAPS.values.stream().filter { e -> e.zone == z.key }.count()
-                    p.sendMessage(z.key.toString() + " — " + z.value + " (" + count + " mapas): .exploration " + z.key)
+                    p.sendMessage(z.key.toString() + ": " + z.value + " (" + count + " mapas): .exploration " + z.key)
                 }
             } catch (expectedUnknown: IllegalArgumentException) {
                 // Como el Java: argumento o destino inválido (incluye NumberFormatException).

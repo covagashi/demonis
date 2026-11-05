@@ -27,7 +27,7 @@ class GladiaWalletShop {
 
     fun offer(key: String): Offer {
         val o = offers.get(key)
-        require(o != null, "Offre historique inconnue")
+        require(o != null, "Oferta antigua desconocida")
         return o!!
     }
 
@@ -80,7 +80,7 @@ class GladiaWalletShop {
                 for (key in arrayOf("template", "price", "type")) require(n.path(key).isIntegralNumber && n.path(key).canConvertToInt(), "Entier historique requis")
                 o.template = n.path("template").asInt(); o.price = n.path("price").asInt(); o.type = n.path("type").asInt()
                 require(o.price > 0 && o.price <= 10000 && o.name!!.length > 0 && o.reason!!.length > 0 && setOf("DEMONIS_NATIVE", "LOCAL_PROVISIONAL").contains(o.status) && !result.offers.containsKey(o.key), "Tarifa histórica inválida")
-                require(if (o.currency == "GLADIATONS") templates().contains(o.template) && o.key == "wallet-" + o.template else o.currency == "OLD_MEDALS" && setOf(12838, 12837, 12836, 11781).contains(o.template) && o.key == "old-" + o.template, "Correspondance historique inconnue")
+                require(if (o.currency == "GLADIATONS") templates().contains(o.template) && o.key == "wallet-" + o.template else o.currency == "OLD_MEDALS" && setOf(12838, 12837, 12836, 11781).contains(o.template) && o.key == "old-" + o.template, "Equivalencia antigua desconocida")
                 result.offers.put(o.key, o)
             }
             require(result.offers.size == 10, "Dix achats historiques requis")

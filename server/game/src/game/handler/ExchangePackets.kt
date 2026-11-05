@@ -305,7 +305,7 @@ class ExchangePackets(private val client: GameClient) {
                     SocketManager.GAME_SEND_BUY_OK_PACKET(client)
                     SocketManager.GAME_SEND_STATS_PACKET(player)
                     SocketManager.GAME_SEND_Ow_PACKET(player)
-                    SocketManager.GAME_SEND_MESSAGE(player, "Il te reste <b>" + (points - value) + "</b> PB tras esta compra de <b>"+value+"</b> PB !")
+                    SocketManager.GAME_SEND_MESSAGE(player, "Te quedan <b>" + (points - value) + "</b> PB tras esta compra de <b>"+value+"</b> PB.")
                     feature.donations.Donations.sendBalance(player)
                 }
             } catch (e: Exception) {
@@ -368,7 +368,7 @@ class ExchangePackets(private val client: GameClient) {
                     SocketManager.GAME_SEND_BUY_OK_PACKET(client)
                     SocketManager.GAME_SEND_STATS_PACKET(player)
                     SocketManager.GAME_SEND_Ow_PACKET(player)
-                    SocketManager.GAME_SEND_MESSAGE(player, "Il te reste : " + (points - value) + " puntos de tienda !")
+                    SocketManager.GAME_SEND_MESSAGE(player, "Te quedan " + (points - value) + " puntos de tienda.")
                 } else if (template.getPoints() == 0) {
                     var price = template.getPrice() * qua
                     if (price < 0) return

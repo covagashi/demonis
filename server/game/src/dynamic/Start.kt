@@ -76,7 +76,7 @@ class Start(player: Player) {
                     Thread.sleep(5000)
                 } catch (ignored: InterruptedException) {
                 }
-                SocketManager.GAME_SEND_cMK_PACKET(player!!, "", helper!!.id, "Gardien Amakna", "Bienvenido " + player!!.name + ", je suis le gardien d'Amakna.")
+                SocketManager.GAME_SEND_cMK_PACKET(player!!, "", helper!!.id, "Guardián de Amakna", "Bienvenido, " + player!!.name + ". Soy el guardián de Amakna.")
                 try {
                     Thread.sleep(4000)
                 } catch (ignored: InterruptedException) {

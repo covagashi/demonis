@@ -113,7 +113,7 @@ class EventSmiley(id: Byte, maxPlayers: Byte, name: String, description: String,
             this.moveAnimatorToCellId(179)
             Event.wait(1500)
 
-            SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "Faites vos jeux !")
+            SocketManager.GAME_SEND_cMK_PACKET_TO_MAP(this.map!!, "", this.animator!!.id, "Event", "¡Hagan juego!")
             Event.wait(750)
 
             this.initializeTurn((3000 + 1000 * this.count).toShort())

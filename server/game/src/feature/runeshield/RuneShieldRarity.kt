@@ -3,7 +3,7 @@ package feature.runeshield
 
 /** Independent tiers. Never stored in or read from ItemRarity. */
 enum class RuneShieldRarity(@JvmField val key: String, @JvmField val label: String) {
-    COMMON("common", "Commun"), RARE("rare", "Rare"), EPIC("epic", "Épique"), LEGENDARY("legendary", "Légendaire");
+    COMMON("common", "Común"), RARE("rare", "Rara"), EPIC("epic", "Épica"), LEGENDARY("legendary", "Legendaria");
 
     companion object {
         @JvmStatic

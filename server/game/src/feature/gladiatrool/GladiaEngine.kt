@@ -131,11 +131,11 @@ class GladiaEngine(private val policy: GladiaPolicy, private val shops: ShopFact
                 favor = Math.addExact(favor, Math.multiplyExact(t.counter / t.threshold, t.value))
             } else if (t.effect == 2165) {
                 val effect = if (t.attribute == 10) 118 else if (t.attribute == 13) 123 else if (t.attribute == 14) 119 else if (t.attribute == 15) 126 else 0
-                require(effect != 0, "Attribut permanent inconnu")
+                require(effect != 0, "Atributo permanente desconocido")
                 additions.merge(effect, t.value) { a, b -> Math.addExact(a, b) }
             } else if (t.effect == 2166) {
                 val effect = if (t.attribute == 10) 118 else if (t.attribute == 13) 123 else if (t.attribute == 14) 119 else if (t.attribute == 15) 126 else 0
-                require(effect != 0, "Attribut Magnus inconnu")
+                require(effect != 0, "Atributo Magnus desconocido")
                 multipliers.merge(effect, t.value) { a, b -> Math.addExact(a, b) }
             } else throw IllegalStateException("Disparador no adaptado")
         }
@@ -165,7 +165,7 @@ class GladiaEngine(private val policy: GladiaPolicy, private val shops: ShopFact
     }
 
     fun next(r: Run) {
-        require(r.phase == Phase.SHOP && r.wonRooms == r.room && r.room < 10, "Passage de salle interdit")
+        require(r.phase == Phase.SHOP && r.wonRooms == r.room && r.room < 10, "No puedes pasar de sala ahora")
         r.room++
         r.phase = Phase.READY
         r.shop.clear()

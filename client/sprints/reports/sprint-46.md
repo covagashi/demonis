@@ -57,7 +57,7 @@ pnpm check
 pnpm test:ui sprint27-encyclopedia, sprint28-dual-class, sprint46-modern-spells
   7 passed (más los 93 del catálogo)
 cd server && ./gradlew build detekt
-  ver «Servidor» abajo
+  BUILD SUCCESSFUL (ver «Servidor»)
 ```
 
 Las 2064 cadenas del servidor son literales que no llegan al jugador o que la lógica compara: datos de
@@ -70,7 +70,14 @@ está en la entrega de `s46_t4` (resumen en «Pendiente»).
 
 `s46_t4` pasó `./gradlew build detekt` en su rama (`BUILD SUCCESSFUL in 21m 18s`; actualizó dos ids de
 `detekt-baseline.xml` que llevan el texto de un `require`). Tras unir la rama y el repaso del orquestador
-se volvió a lanzar: resultado al final de este informe.
+se volvió a lanzar. El primer intento falló en `:game:detekt` por cuatro ids del baseline con el texto de
+un `throw` de Gladiatrool traducido; con el baseline al día:
+
+```
+cd server && ./gradlew build detekt
+BUILD SUCCESSFUL in 3m 18s
+49 actionable tasks: 18 executed, 31 up-to-date
+```
 
 ### Capturas (revisadas, `-linux`)
 

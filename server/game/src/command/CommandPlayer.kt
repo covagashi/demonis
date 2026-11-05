@@ -118,7 +118,7 @@ class CommandPlayer {
                 } else if (command(msg, "edge")) {
                     val argument = getCommandArgument(msg, "edge")
                     if (argument.isEmpty()) {
-                        player.sendMessage("<b>Navigation :</b> utilisez .edge gauche|droite|haut|bas.")
+                        player.sendMessage("<b>Navegación:</b> usa .edge gauche|droite|haut|bas (izquierda, derecha, arriba, abajo).")
                         return true
                     }
 
