@@ -165,7 +165,9 @@ describe("sprint04", () => {
     await enterWorld(player, { account: "dctest2", character: "Dcdos" });
     try {
       const mark = player.mark();
-      await admin(gm, "TP 7423 233 Dcdos", { expect: /a ete teleporte|ha sido teletransportado/ });
+      await admin(gm, "TP 7423 233 Dcdos", {
+        expect: /a ete teleporte|ha sido teletransportado/,
+      });
       await player.waitForPacket(
         (p) => p.kind === "map.data" && p.mapId === 7423,
         { since: mark, timeoutMs: 10_000 },

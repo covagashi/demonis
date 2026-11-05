@@ -58,6 +58,9 @@ teleporte"). No es protocolo, pero `resetCharacter` del bot los reconocía solo 
 los e2e de los sprints 04 y 11 fallaban. El bot acepta ahora los dos idiomas
 (`tools/bot/src/flows/resetCharacter.ts`).
 
+**Resuelto en el sprint 46 (T4, 5-nov-2026):** todos los textos de `CommandAdmin.kt` que llegan al MJ
+están en español («ha sido teletransportado»); el bot sigue aceptando las dos formas.
+
 ## `GDM` corto con clave vacía (cierre de los e2e, 17-oct-2026)
 
 `GAME_SEND_MAPDATA` concatena `maps.key` tal cual (`02-game/src/common/SocketManager.java:331-335`)
@@ -192,6 +195,9 @@ El game Kotlin devuelve los `message` de `YHT` a medias: «Plan autorizado duran
 «Mismo grupo requerido» en español, pero «Déjà sur la carte du maître», «Suivi actuel compatible» y «Personnage
 indisponible» en francés (`server/game/src/feature/heroes/HeroTeamActions.kt`). No es un bug de protocolo, pero
 `heroes/messages.ts` tiene que traducir las dos lenguas. Lista completa en `sprints/reports/sprint-20-t2.md`.
+
+**Resuelto en el sprint 46 (T4, 5-nov-2026):** `HeroTeamActions.kt`, `HeroTeamProtocol.kt` y `HeroTeamJournal.kt`
+mandan todos los `message` en español; `heroes/messages.ts` conserva las entradas francesas para servidores antiguos.
 
 ## `ER19`, `ER17` y `ER20` mandan `ECK` y después `ERE O` (sprint 22, T1; mismo comportamiento que el Java, no es fallo de conversión)
 

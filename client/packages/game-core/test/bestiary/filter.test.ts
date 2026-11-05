@@ -100,15 +100,16 @@ describe("filterBestiary", () => {
   );
   // Test `rc`: lee la salida real del pipeline; sin ella (otro entorno) se salta limpiamente,
   // como `selectWorldMap with the real es lang`.
+  // 1457 y 81 desde el sprint 46: el bestiario se regeneró con el RC del 23-oct-2026 (Osavane).
   it.skipIf(!existsSync(REAL))(
-    "filterBestiary: type boss gives 78 on full index",
+    "filterBestiary: type boss gives 81 on full index",
     () => {
       const file = JSON.parse(readFileSync(REAL, "utf8")) as {
         monsters: BestiaryIndexEntry[];
       };
-      expect(file.monsters).toHaveLength(1440);
-      expect(filterBestiary(file.monsters, { type: "boss" })).toHaveLength(78);
-      expect(filterBestiary(file.monsters, { type: "all" })).toHaveLength(1440);
+      expect(file.monsters).toHaveLength(1457);
+      expect(filterBestiary(file.monsters, { type: "boss" })).toHaveLength(81);
+      expect(filterBestiary(file.monsters, { type: "all" })).toHaveLength(1457);
     },
   );
 });

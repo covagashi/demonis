@@ -80,7 +80,7 @@ test("sprint28: dual class presentation", async () => {
     await win.getByRole("tab", { name: "Modernas" }).click();
     await win.getByTestId("dual-row").nth(1).click();
     await expect(win.getByRole("heading", { name: "Zobal" })).toBeVisible();
-    await expect(win.getByText("Masques - boucliers")).toBeVisible();
+    await expect(win.getByText("Máscaras - escudos")).toBeVisible();
     await still(page);
     await expect(page).toHaveScreenshot(
       "sprint28-dual-class-presentation.png",

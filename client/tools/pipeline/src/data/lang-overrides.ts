@@ -9,6 +9,14 @@ export const OVERRIDES_FILE = path.join(PIPELINE_DIR, "lang-es-overrides.json");
 /** `{ familia: { rutaDeClave: texto } }` (ruta con `/` entre los niveles del JSON del lang). */
 export type Overrides = Record<string, Record<string, string>>;
 
+/**
+ * Correcciones del lang español (sprint 46, T3): claves que el lang `es` de Demonis ya trae, pero
+ * con el texto en francés (textos añadidos por Demonis, `INFOS_206`, Koliseo...) o con restos del
+ * francés en las plantillas («Roba #1{~1~2 à }#2 PM»). Mismo formato que las traducciones; se
+ * aplican siempre, después de ellas.
+ */
+export const FIXES_FILE = path.join(PIPELINE_DIR, "lang-es-fixes.json");
+
 type Json = unknown;
 type JsonObject = { [k: string]: Json };
 const isObject = (v: Json): v is JsonObject =>
@@ -20,6 +28,9 @@ export function readJsonFile<T>(file: string, fallback: T): T {
 }
 
 export const loadOverrides = (file: string = OVERRIDES_FILE): Overrides =>
+  readJsonFile<Overrides>(file, {});
+
+export const loadFixes = (file: string = FIXES_FILE): Overrides =>
   readJsonFile<Overrides>(file, {});
 
 /** Lee el valor de una ruta `a/b/0/c` (o `undefined`). */
@@ -69,6 +80,21 @@ export function applyOverrides(
     const cur = getAtPath(target, key);
     if (typeof cur !== "string" || cur !== getAtPath(frRoot, key)) continue;
     if (cur === es) continue;
+    if (setAtPath(target, key, es)) n++;
+  }
+  return n;
+}
+
+/** Aplica las correcciones de una familia donde la ruta existe y es texto. Devuelve cuántas cambió. */
+export function applyFixes(
+  target: Json,
+  fixes: Record<string, string> | undefined,
+): number {
+  if (fixes === undefined) return 0;
+  let n = 0;
+  for (const [key, es] of Object.entries(fixes)) {
+    const cur = getAtPath(target, key);
+    if (typeof cur !== "string" || cur === es) continue;
     if (setAtPath(target, key, es)) n++;
   }
   return n;

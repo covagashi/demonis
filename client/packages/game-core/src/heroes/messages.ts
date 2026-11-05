@@ -217,10 +217,7 @@ const EXACT_ENTRIES: ReadonlyArray<readonly [string, string]> = [
     "El seguimiento actual ya es compatible",
     "El seguimiento actual ya es compatible",
   ],
-  [
-    "Diario del servidor, solo lectura",
-    "Diario del servidor, solo lectura",
-  ],
+  ["Diario del servidor, solo lectura", "Diario del servidor, solo lectura"],
   ["Conjuntos del servidor releídos", "Conjuntos del servidor releídos"],
   ["Consumibles permitidos releídos", "Consumibles permitidos releídos"],
   [

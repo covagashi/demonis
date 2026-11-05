@@ -81,17 +81,19 @@ test("sprint27: encyclopedia bestiary boss, drops and items", async () => {
 
     // 1. Jefes, página 3, Glourséleste.
     await expect(win.getByTestId("monster-count")).toHaveText(
-      "1440 / 1440 monstruos",
+      "1457 / 1457 monstruos",
       { timeout: 15000 },
     );
     await win.getByRole("button", { name: "Jefe" }).click();
     await expect(win.getByTestId("monster-count")).toHaveText(
-      "78 / 1440 monstruos",
+      "81 / 1457 monstruos",
     );
     const next = win.getByRole("button", { name: "Página siguiente" });
+    // Página 4 desde el sprint 46: los nombres en español cambian el orden alfabético.
     await next.click();
     await next.click();
-    await expect(win.getByTestId("encyclopedia-page")).toHaveText("3 / 9");
+    await next.click();
+    await expect(win.getByTestId("encyclopedia-page")).toHaveText("4 / 9");
     await win.getByRole("button", { name: /^Glourséleste/u }).click();
     await expect(
       win.getByRole("heading", { name: "Glourséleste", level: 3 }),

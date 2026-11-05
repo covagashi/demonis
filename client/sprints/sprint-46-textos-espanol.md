@@ -1,6 +1,6 @@
 # Sprint 46: todo el juego en español
 
-**Estado:** PENDIENTE. **Depende de:** nada. Conviene cerrarlo antes de abrir la web (sprint 43).
+**Estado:** HECHO (5-nov-2026, informe en `reports/sprint-46.md`). **Depende de:** nada. Conviene cerrarlo antes de abrir la web (sprint 43).
 **Ejecutor:** SONNET para las tablas y el pipeline; OPUS revisa la terminología de combate.
 
 ## Objetivo

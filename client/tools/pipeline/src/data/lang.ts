@@ -8,7 +8,12 @@ import { sha1, sha1File } from "../util/hash";
 import { stableStringify } from "../util/json";
 import { runPool } from "../util/pool";
 import { StageCache, writeDataSummary, writeSources } from "./common";
-import { applyOverrides, loadOverrides } from "./lang-overrides";
+import {
+  applyFixes,
+  applyOverrides,
+  loadFixes,
+  loadOverrides,
+} from "./lang-overrides";
 import type { LangItem, LangResult } from "./lang-worker";
 
 const WORKER = fileURLToPath(new URL("./lang-worker.ts", import.meta.url));
@@ -21,6 +26,8 @@ export interface LangFamilyEntry {
   filledFromFr?: number;
   /** De ellas, cadenas que `lang-es-overrides.json` sustituyó por su traducción. */
   translated?: number;
+  /** Claves que el español trae en francés, corregidas con `lang-es-fixes.json` (sprint 46). */
+  fixed?: number;
   version: number;
   sourceSwf: string;
   sourceSha1: string;
@@ -304,7 +311,9 @@ export async function stageDataLang(
   // Español: las claves que solo trae el francés (contenido de Demonis) se copian en francés.
   const filled: Record<string, number> = {};
   const overrides = loadOverrides();
+  const fixes = loadFixes();
   let translatedTotal = 0;
+  let fixedTotal = 0;
   const es = manifests.es;
   const fr = manifests.fr;
   if (es !== undefined && fr !== undefined) {
@@ -315,17 +324,22 @@ export async function stageDataLang(
       const target = JSON.parse(fs.readFileSync(esAbs, "utf8")) as JsonObject;
       const frData = JSON.parse(fs.readFileSync(frAbs, "utf8")) as JsonObject;
       const added = fillMissing(target, frData);
-      if (added === 0) continue;
       // Traducciones de `lang-es-overrides.json` (etapa lang-translate): solo donde sigue el francés.
-      const translated = applyOverrides(target, frData, overrides[family]);
+      const translated =
+        added > 0 ? applyOverrides(target, frData, overrides[family]) : 0;
+      // Correcciones de `lang-es-fixes.json`: claves que el lang español ya trae, pero en francés.
+      const fixed = applyFixes(target, fixes[family]);
+      if (added === 0 && fixed === 0) continue;
       if (translated > 0) entry.translated = translated;
+      if (fixed > 0) entry.fixed = fixed;
       translatedTotal += translated;
+      fixedTotal += fixed;
       const buf = Buffer.from(stableStringify(target), "utf8");
       fs.writeFileSync(esAbs, buf);
       entry.jsonSha1 = sha1(buf);
       bytes.es = (bytes.es ?? 0) - entry.bytes + buf.length;
       entry.bytes = buf.length;
-      entry.filledFromFr = added;
+      if (added > 0) entry.filledFromFr = added;
       // La caché sigue apuntando a la salida sin completar: la familia se reconvierte en cada
       // pasada (poco más de un minuto) y el recuento de claves añadidas no se pierde.
       filled[family] = added;
@@ -368,6 +382,9 @@ export async function stageDataLang(
     lines.push(
       `  de ellas traducidas con lang-es-overrides.json: ${translatedTotal}`,
     );
+  }
+  if (fixedTotal > 0) {
+    lines.push(`  corregidas con lang-es-fixes.json: ${fixedTotal}`);
   }
   const filledTotal = Object.values(filled).reduce((a, b) => a + b, 0);
   if (filledTotal > 0) {

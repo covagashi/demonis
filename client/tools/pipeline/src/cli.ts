@@ -12,6 +12,7 @@ import { stageItemStatsExtra } from "./data/itemstats-extra";
 import { stageDataLang } from "./data/lang";
 import { stageLangTranslate } from "./data/lang-translate";
 import { stageDataMaps } from "./data/maps";
+import { stageTextosFrances } from "./i18n/inventory";
 import { stagePublish } from "./manifest/publish";
 import { stageShapesArtworks } from "./shapes/artworks";
 import { stageAudioIndex, stageShapesAudio } from "./shapes/audio";
@@ -180,6 +181,8 @@ const STAGES: Record<string, Stage> = {
     (await stageDemonisModernSpells(paths)).code,
   "demonis-modern-terrain": async (paths, opts) =>
     (await stageDemonisModernTerrain(paths, shapesOpts(opts))).code,
+  // Sprint 46: inventario del texto en francés (docs/textos-frances.md).
+  "textos-frances": async (paths) => (await stageTextosFrances(paths)).code,
   "item-prices": async (paths) => (await stageItemPrices(paths)).code,
   "itemstats-extra": async (paths) => (await stageItemStatsExtra(paths)).code,
   shapes: stageShapes,

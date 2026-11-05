@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { type PipelinePaths, ROOT } from "../config";
+import { makeTranslator } from "../i18n/inventory";
+import type { Translator } from "../i18n/table";
 import { ensureDir } from "../util/fs";
 import { stableStringify } from "../util/json";
 
@@ -144,6 +146,64 @@ const NAME_OF: Record<string, GladiaCatalogName> = {
   "weapons.json": "weapons",
 };
 
+/** Tabla de traducción de los catálogos (sprint 46): `tools/pipeline/i18n/demonis-gladiatrool.es.json`. */
+export const GLADIA_TABLE = "demonis-gladiatrool";
+
+/** Nombre normalizado de búsqueda (`nn`): sin tildes y en mayúsculas, como lo trae el servidor. */
+const upperFold = (s: string): string =>
+  s.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase();
+
+/**
+ * Pasa al español los textos que ve el jugador (sprint 46): nombres y descripciones de enemigos,
+ * hechizos, recompensas, tónicos y armas. El resto (códigos, notas de procedencia) no se toca.
+ */
+export function localizeGladiaCatalog(
+  name: GladiaCatalogName,
+  data: unknown,
+  tr: Translator,
+): unknown {
+  const named = (entry: unknown, section: string): void => {
+    if (!isRec(entry)) return;
+    if (typeof entry.n === "string") {
+      const before = entry.n;
+      entry.n = tr.t(section, before);
+      if (typeof entry.nn === "string" && entry.nn === upperFold(before)) {
+        entry.nn = upperFold(entry.n as string);
+      }
+    }
+    if (typeof entry.d === "string") entry.d = tr.t(`${section}-d`, entry.d);
+  };
+  const copy = JSON.parse(JSON.stringify(data)) as unknown;
+  if (!isRec(copy)) return copy;
+  switch (name) {
+    case "enemies":
+      for (const e of Object.values(copy)) named(e, "monsters");
+      break;
+    case "spells":
+      for (const e of Object.values(copy)) named(e, "spells");
+      break;
+    case "rewards":
+      for (const e of Object.values(isRec(copy.items) ? copy.items : {}))
+        named(e, "items");
+      for (const e of Object.values(isRec(copy.rides) ? copy.rides : {}))
+        named(e, "rides");
+      break;
+    case "tonics":
+      for (const e of Array.isArray(copy.definitions) ? copy.definitions : []) {
+        if (isRec(e) && typeof e.name === "string")
+          e.name = tr.t("items", e.name);
+      }
+      break;
+    case "weapons":
+      for (const e of Array.isArray(copy.weapons) ? copy.weapons : []) {
+        if (isRec(e) && typeof e.name === "string")
+          e.name = tr.t("items", e.name);
+      }
+      break;
+  }
+  return copy;
+}
+
 function defaultGladiaSrc(): string {
   return path.resolve(
     ROOT,
@@ -182,12 +242,30 @@ export async function stageDemonisGladiatrool(
     }
     parsed.push({ dst, data });
   }
+  const langRoot = path.join(paths.out, "lang");
+  const tr = makeTranslator(GLADIA_TABLE, langRoot, [
+    "monsters",
+    "spells",
+    "items",
+    "rides",
+  ]);
   if (errors.length === 0) {
     ensureDir(outDir);
     for (const { dst, data } of parsed) {
-      fs.writeFileSync(path.join(outDir, dst), stableStringify(data));
+      const localized = localizeGladiaCatalog(
+        NAME_OF[dst] as GladiaCatalogName,
+        data,
+        tr,
+      );
+      fs.writeFileSync(path.join(outDir, dst), stableStringify(localized));
       catalogs++;
     }
+  }
+  const missing = tr.writeMissing(paths);
+  if (missing > 0) {
+    errors.push(
+      `${missing} textos en francés sin traducción en i18n/${GLADIA_TABLE}.es.json (ver _build/i18n-missing/${GLADIA_TABLE}.json)`,
+    );
   }
   console.log(
     `demonis-gladiatrool: ${catalogs} catálogos, ${errors.length} errores`,

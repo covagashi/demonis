@@ -6,6 +6,7 @@ import type { PipelinePaths } from "../config";
 import { ensureDir } from "../util/fs";
 import { sha1File } from "../util/hash";
 import { stableStringify } from "../util/json";
+import { BestiaryLocalizer } from "./bestiary-i18n";
 import { writeSources } from "./common";
 import {
   convertBestiaryIndex,
@@ -144,11 +145,15 @@ function mapped<T>(table: Record<string, T>, v: string, what: string): T {
   return r;
 }
 
-export function toBestiaryIndexEntry(e: MonsterIndexEntry): BestiaryIndexEntry {
-  const name = cleanText(e.name);
-  const family = cleanText(e.family);
-  const areas = cleanText(e.areas);
-  const zones = cleanText(e.zones);
+/** Con `loc`, los textos salen en español (sprint 46, T3); sin él, tal cual los trae el XML. */
+export function toBestiaryIndexEntry(
+  e: MonsterIndexEntry,
+  loc?: BestiaryLocalizer,
+): BestiaryIndexEntry {
+  const name = loc ? loc.monster(e.id, cleanText(e.name)) : cleanText(e.name);
+  const family = loc ? loc.family(cleanText(e.family)) : cleanText(e.family);
+  const areas = loc ? loc.placeList(cleanText(e.areas)) : cleanText(e.areas);
+  const zones = loc ? loc.placeList(cleanText(e.zones)) : cleanText(e.zones);
   return {
     id: e.id,
     name,
@@ -165,17 +170,20 @@ export function toBestiaryIndexEntry(e: MonsterIndexEntry): BestiaryIndexEntry {
 export function toBestiaryMonster(
   m: Monster,
   hasPortrait: boolean,
+  loc?: BestiaryLocalizer,
 ): BestiaryMonster {
+  const name = cleanText(m.name);
+  const family = cleanText(m.family);
   return {
     id: m.id,
-    name: cleanText(m.name),
+    name: loc ? loc.monster(m.id, name) : name,
     gfx: m.gfx,
     type: mapped(TYPES, m.type, `tipo de monstruo ${m.id}`),
-    family: cleanText(m.family),
+    family: loc ? loc.family(family) : family,
     portrait: hasPortrait ? `portraits/${m.gfx}.webp` : null,
     locations: m.locations.map((l) => ({
       kind: mapped(KINDS, l.kind, `tipo de localización de ${m.id}`),
-      name: cleanText(l.name),
+      name: loc ? loc.place(cleanText(l.name)) : cleanText(l.name),
     })),
     context: m.context,
     grades: m.grades.map((g) => ({
@@ -185,11 +193,11 @@ export function toBestiaryMonster(
       resistances: g.resistances.map((r) => ({ icon: r.icon, value: r.value })),
       drops: g.drops.map((d) => ({
         id: d.id,
-        name: cleanText(d.name),
+        name: loc ? loc.item(d.id, cleanText(d.name)) : cleanText(d.name),
         source: mapped(SOURCES, d.source, `fuente de drop de ${m.id}`),
         rate: d.rate,
         pp: d.pp,
-        quantity: d.quantity,
+        quantity: loc ? loc.tr.t("quantities", d.quantity) : d.quantity,
       })),
     })),
   };
@@ -283,6 +291,8 @@ export async function stageDemonisBestiary(
   const fail = (e: unknown, what: string) =>
     errors.push(`${what}: ${e instanceof Error ? e.message : String(e)}`);
 
+  const loc = BestiaryLocalizer.fromPaths(paths);
+
   // índice
   const indexRel = "demonis/bestiary/index.xml";
   const indexAbs = path.join(base, "bestiary", "index.xml");
@@ -290,7 +300,9 @@ export async function stageDemonisBestiary(
   let index: BestiaryIndexEntry[] = [];
   try {
     const root = parseXml(fs.readFileSync(indexAbs, "utf8"), indexRel);
-    index = convertBestiaryIndex(root, indexRel).map(toBestiaryIndexEntry);
+    index = convertBestiaryIndex(root, indexRel).map((e) =>
+      toBestiaryIndexEntry(e, loc),
+    );
     fs.writeFileSync(
       path.join(outBestiary, "index.json"),
       stableStringify({
@@ -328,7 +340,7 @@ export async function stageDemonisBestiary(
         path.join(portraitsDir, `${m.gfx}.png`),
       );
       if (hasPortrait) portraitGfx.add(m.gfx);
-      monsters.push(toBestiaryMonster(m, hasPortrait));
+      monsters.push(toBestiaryMonster(m, hasPortrait, loc));
     } catch (e) {
       fail(e, rel);
     }
@@ -425,6 +437,13 @@ export async function stageDemonisBestiary(
     path.join(outEnc, "sources.json"),
     stableStringify(buildSources(monsters)),
   );
+
+  const missing = loc.tr.writeMissing(paths);
+  if (missing > 0) {
+    errors.push(
+      `${missing} textos en francés sin traducción en i18n/${loc.tr.name}.es.json (ver _build/i18n-missing/${loc.tr.name}.json)`,
+    );
+  }
 
   writeSources(path.join(paths.cache, "demonis-bestiary"), sources);
   console.log(

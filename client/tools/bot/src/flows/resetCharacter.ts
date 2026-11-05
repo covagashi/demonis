@@ -133,7 +133,10 @@ export async function resetCharacter(
       `LIFE 100 ${name}`,
       /fixe le pourcentage de vitalite|fijado el porcentaje de vitalidad/,
     );
-    await run(`TP ${home.mapId} ${home.cellId} ${name}`, /a ete teleporte|ha sido teletransportado/);
+    await run(
+      `TP ${home.mapId} ${home.cellId} ${name}`,
+      /a ete teleporte|ha sido teletransportado/,
+    );
 
     // `TP` contesta "a ete teleporte" aunque no ocurra: se verifica con el estado de la sesión.
     // Al mismo mapa no llega `GDM` (client/Player.java:4177-4207), así que basta la respuesta.

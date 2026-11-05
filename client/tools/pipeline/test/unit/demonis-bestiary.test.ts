@@ -36,7 +36,7 @@ function monster(id: number, portrait = true): BestiaryMonster {
 function index() {
   const xml = fs.readFileSync(path.join(DIR, "index.xml"), "utf8");
   return convertBestiaryIndex(parseXml(xml, "index.xml"), "index.xml").map(
-    toBestiaryIndexEntry,
+    (e) => toBestiaryIndexEntry(e),
   );
 }
 
