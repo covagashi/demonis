@@ -1,13 +1,51 @@
-# Caddy con TLS delante de la pasarela WebSocket (sprint 35) y de los estáticos del cliente web
-# (sprint 37). Con un dominio público pide el certificado a Let's Encrypt; con "localhost" usa su
-# CA local. Añade la IP del navegador a X-Forwarded-For, que la pasarela solo acepta desde 127.0.0.1.
+# Caddy delante de la pasarela WebSocket (sprint 35), de los estáticos del cliente web (sprint 37), del
+# registro de cuentas (sprint 43, T2) y del webhook de Ko-fi (sprint 42). Dos formas de publicarlo
+# (docs/vps.md):
+#
+#   - Directo, con el DNS de Cloudflare en modo proxy: PIPPOP_DOMAIN=pippop.shop. Caddy pide el
+#     certificado y escucha en 80 y 443. El peer es una IP de Cloudflare.
+#   - Con un túnel cloudflared (sin abrir puertos): PIPPOP_DOMAIN=http://pippop.shop:8081 y el túnel
+#     apunta a http://127.0.0.1:8081. Caddy sirve HTTP en claro (el TLS lo pone Cloudflare) y el peer es
+#     127.0.0.1.
+#
+# En local (PIPPOP_DOMAIN=localhost) usa su CA local.
+#
+# IP real del cliente (sprint 43, T8c): Caddy solo se fía de CF-Connecting-IP si la petición viene de
+# las redes de Cloudflare o del propio equipo (el túnel, que entrega desde 127.0.0.1). De otro peer, la
+# cabecera se ignora y vale la IP del socket, así que no se puede falsear. Cada reverse_proxy la manda
+# a la pasarela y al login en X-Forwarded-For (un solo valor), que ellos aceptan solo desde 127.0.0.1.
+# Rangos de https://www.cloudflare.com/ips-v4 y /ips-v6 (revisar cuando Cloudflare los cambie).
+{
+	servers {
+		trusted_proxies static 127.0.0.1/32 ::1/128 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		client_ip_headers CF-Connecting-IP X-Forwarded-For
+	}
+}
+
 {$PIPPOP_DOMAIN} {
 	encode zstd gzip
 
 	# Pasarela: WebSockets e informes del cliente web (POST /report, sprint 41).
 	@ws path /login /game /report
 	handle @ws {
-		reverse_proxy 127.0.0.1:{$GATEWAY_PORT}
+		reverse_proxy 127.0.0.1:{$GATEWAY_PORT} {
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+
+	# Registro de cuentas (sprint 43, T2): el login escucha solo en 127.0.0.1. Solo POST y cuerpos de
+	# hasta 4 KB; el login vuelve a comprobar el tamaño.
+	@register {
+		path /register
+		method POST
+	}
+	handle @register {
+		request_body {
+			max_size 4KB
+		}
+		reverse_proxy 127.0.0.1:{$REGISTER_PORT:9105} {
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
 
 	# Webhook de Ko-fi (sprint 42, docs/donaciones.md): el game escucha solo en 127.0.0.1.
@@ -15,7 +53,9 @@
 	@kofi path /kofi /kofi.php
 	handle @kofi {
 		rewrite * /kofi
-		reverse_proxy 127.0.0.1:{$KOFI_PORT:9104}
+		reverse_proxy 127.0.0.1:{$KOFI_PORT:9104} {
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
 
 	# Recursos del juego (sprint 37): `pnpm pipeline web-publish` en `client/assets-web`. Los objetos

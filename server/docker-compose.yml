@@ -21,6 +21,10 @@
 # Alertas a Discord con DISCORD_WEBHOOK_URL en el .env. Resumen para depurar sin Grafana:
 #   node tools/telemetria/resumen.mjs
 #
+# Registro de cuentas (sprint 43, T2): el login escucha POST /register en 127.0.0.1:9105
+# (register.* en login/config.properties, REGISTER_TURNSTILE_SECRET en el entorno del login).
+# Publicar en la VPS: docs/vps.md.
+#
 # Donaciones (sprint 42, docs/donaciones.md): el game escucha el webhook de Ko-fi en
 # 127.0.0.1:9104/kofi (donations.* en game/config.properties o DONATIONS_KOFI_TOKEN en el entorno).
 name: demonis
@@ -35,7 +39,8 @@ services:
       MARIADB_USER: demonis
       MARIADB_PASSWORD: demonis
     network_mode: host
-    command: --port=3307 --max_allowed_packet=256M --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+    # MARIADB_BIND: 127.0.0.1 por defecto (nada de fuera llega a la base); 0.0.0.0 solo si lo necesitas.
+    command: --port=3307 --bind-address=${MARIADB_BIND:-127.0.0.1} --max_allowed_packet=256M --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
     volumes:
       - demonis-db:/var/lib/mysql
       - ./docker/db-init:/docker-entrypoint-initdb.d:ro
@@ -62,6 +67,8 @@ services:
       DEMONIS_SERVER_HOST: ${DEMONIS_SERVER_HOST:-127.0.0.1}
       DEMONIS_PROXY_TRUSTED: ${DEMONIS_PROXY_TRUSTED:-127.0.0.2}
       DEMONIS_LOG_DIR: /logs
+      # Clave secreta de Cloudflare Turnstile del registro web; vacía, no se pide captcha.
+      REGISTER_TURNSTILE_SECRET: ${REGISTER_TURNSTILE_SECRET:-}
     volumes:
       - ./login:/app
       - ./logs:/logs
@@ -174,6 +181,8 @@ services:
     network_mode: host
     environment:
       DEMONIS_PANEL_PORT: ${DEMONIS_PANEL_PORT:-8088}
+      # 0.0.0.0 en local (LAN); 127.0.0.1 en la VPS (docs/vps.md): el panel se abre por túnel SSH.
+      DEMONIS_PANEL_BIND: ${DEMONIS_PANEL_BIND:-0.0.0.0}
       DEMONIS_UID: ${DEMONIS_UID:-1000}
       DEMONIS_GID: ${DEMONIS_GID:-1000}
       DEMONIS_ADMIN_ALLOW: ${DEMONIS_ADMIN_ALLOW:-}
