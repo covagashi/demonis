@@ -83,7 +83,7 @@ function ops_docker(string $method, string $path, int $timeout = 30): array
     $code = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
     $error = curl_error($curl);
     curl_close($curl);
-    if ($body === false) ops_fail('API de Docker inaccesible : ' . $error);
+    if ($body === false) ops_fail('API de Docker inaccesible: ' . $error);
     return [$code, (string) $body];
 }
 
@@ -103,14 +103,14 @@ function ops_running(string $container): bool
 function ops_start(string $container): void
 {
     [$code, $body] = ops_docker('POST', '/containers/' . rawurlencode($container) . '/start');
-    if ($code !== 204 && $code !== 304) ops_fail("Impossible de démarrer $container ($code) : $body");
+    if ($code !== 204 && $code !== 304) ops_fail("No se puede iniciar $container ($code): $body");
 }
 
 /** Parada ordenada: SIGTERM, el game guarda y cierra; Docker no lo relanza (lo marca parado). */
 function ops_stop(string $container, int $graceSeconds = 600): void
 {
     [$code, $body] = ops_docker('POST', '/containers/' . rawurlencode($container) . '/stop?t=' . $graceSeconds, $graceSeconds + 60);
-    if ($code !== 204 && $code !== 304) ops_fail("Impossible d'arrêter $container ($code) : $body");
+    if ($code !== 204 && $code !== 304) ops_fail("No se puede detener $container ($code): $body");
 }
 
 function ops_game_dir(): string { return OPS_ROOT . '/02-game'; }
@@ -123,11 +123,11 @@ function ops_management_dir(): string { return OPS_ROOT . '/04-Management'; }
  */
 function ops_marker(string $controlDir, string $name, int $seconds): string
 {
-    if (!is_dir($controlDir)) ops_fail("Canal de contrôle absent : $controlDir");
+    if (!is_dir($controlDir)) ops_fail("Falta el canal de control: $controlDir");
     foreach (['done', 'error'] as $suffix) @unlink("$controlDir/$name.$suffix");
     $request = "$controlDir/$name.request";
     $tmp = "$request.tmp";
-    if (file_put_contents($tmp, date('c')) === false || !rename($tmp, $request)) ops_fail("Impossible d'écrire $request");
+    if (file_put_contents($tmp, date('c')) === false || !rename($tmp, $request)) ops_fail("No se puede escribir $request");
     $deadline = time() + $seconds;
     while (time() < $deadline) {
         clearstatcache();
@@ -139,12 +139,12 @@ function ops_marker(string $controlDir, string $name, int $seconds): string
         if (is_file("$controlDir/$name.error")) {
             $content = trim((string) file_get_contents("$controlDir/$name.error"));
             @unlink("$controlDir/$name.error");
-            ops_fail("Le Game a refusé $name : $content");
+            ops_fail("Game ha rechazado $name: $content");
         }
         usleep(250000);
     }
     @unlink($request);
-    ops_fail("Le Game n'a pas répondu à $name en $seconds s.");
+    ops_fail("Game no ha respondido a $name en $seconds s.");
 }
 
 /** Lee un config.properties (claves con `=` o con espacio, como el del login). */

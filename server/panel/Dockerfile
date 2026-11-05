@@ -18,6 +18,11 @@ RUN cd /var/www/html \
     && for p in /opt/demonis-panel/patches/*.patch; do patch -p1 --forward < "$p"; done \
     && mkdir -p assets/videos /opt/demonis-wamp/logs
 
+# Panel en español (sprint S09): sustituye los textos visibles según server/panel/i18n/es.json. Falla
+# si un texto traducido ya no aparece (upstream cambió): se regenera la tabla con «extract».
+COPY server/panel/i18n /opt/demonis-panel/i18n
+RUN php /opt/demonis-panel/i18n/panel-i18n.php apply /var/www/html /opt/demonis-panel/i18n/es.json
+
 COPY server/panel/ops /opt/demonis-ops
 COPY server/panel/apache-demonis.conf /etc/apache2/conf-enabled/demonis.conf
 COPY server/panel/entrypoint.sh /usr/local/bin/demonis-panel-entrypoint

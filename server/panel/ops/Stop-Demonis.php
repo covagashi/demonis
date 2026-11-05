@@ -8,6 +8,6 @@ $ports = ops_ports();
 $login = ops_containers()['Login'];
 if (ops_running($login)) {
     ops_stop($login, 120);
-    if (!ops_wait_port($ports['Login'], false, 30)) ops_fail('Le port Login reste ouvert après l\'arrêt.');
+    if (!ops_wait_port($ports['Login'], false, 30)) ops_fail('El puerto de Login sigue abierto tras la parada.');
 }
-ops_say('Login et Exchange arrêtés.');
+ops_say('Login y Exchange detenidos.');

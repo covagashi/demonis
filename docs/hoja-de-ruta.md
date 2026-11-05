@@ -34,7 +34,7 @@ sigue en el historial de git (commit `dc819261`). Ferinia sigue en paralelo y no
 | W10 | 44-45 | Kolizeum con fantasmas y liga mensual (las alas salen de la división) | W6 |
 
 El sprint S08 del servidor (`server/sprints/`) trae arreglos y datos de Demonis 1.14.8 y no
-depende de estas fases. El S09 traduce al español el panel de administración (5-nov-2026).
+depende de estas fases. El S09 tradujo al español el panel de administración (HECHO, 5-nov-2026).
 
 ## Notas
 

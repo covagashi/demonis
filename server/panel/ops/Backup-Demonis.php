@@ -10,13 +10,13 @@ $backups = ops_management_dir() . '/Backups';
 $runtime = ops_management_dir() . '/Runtime';
 @mkdir($backups, 0775, true);
 @mkdir($runtime, 0775, true);
-ops_say('=== Demonis 1.43.7 - Backup MariaDB ===');
-if (!ops_port_open($ports['MariaDB'])) ops_fail("MariaDB n'écoute pas sur le port {$ports['MariaDB']}.");
+ops_say('=== Demonis 1.43.7 · Copia de seguridad de MariaDB ===');
+if (!ops_port_open($ports['MariaDB'])) ops_fail("MariaDB no escucha en el puerto {$ports['MariaDB']}.");
 if (ops_port_open($ports['Game'])) {
-    ops_say('Sauvegarde du monde avant export SQL...');
+    ops_say('Guardando el mundo antes de exportar el SQL...');
     ops_say(ops_marker(ops_game_dir() . '/management-control', 'save', 120));
 } else {
-    ops_say('Game arrêté : export SQL sans sauvegarde à chaud préalable.');
+    ops_say('Game detenido: exportación SQL sin guardado en caliente previo.');
 }
 
 $props = ops_properties(ops_game_dir() . '/config.properties');
@@ -30,7 +30,7 @@ try {
         $db = [];
         foreach (['host', 'port', 'user', 'pass', 'name'] as $key) {
             $value = $props["database.$prefix.$key"] ?? null;
-            if ($value === null) throw new RuntimeException("Configuration MariaDB incomplète pour $prefix : $key.");
+            if ($value === null) throw new RuntimeException("Configuración de MariaDB incompleta para $prefix: $key.");
             $db[$key] = $value;
         }
         $sql = "$work/{$db['name']}.sql";
@@ -38,11 +38,11 @@ try {
             '--single-transaction', '--quick', '--triggers', '--hex-blob', '--result-file=' . $sql, $db['name']];
         $env = ['MYSQL_PWD' => $db['pass'], 'PATH' => getenv('PATH') ?: '/usr/bin:/bin'];
         $process = proc_open($command, [0 => ['file', '/dev/null', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env);
-        if (!is_resource($process)) throw new RuntimeException('Impossible de lancer mariadb-dump');
+        if (!is_resource($process)) throw new RuntimeException('No se puede lanzar mariadb-dump');
         stream_get_contents($pipes[1]);
         $err = stream_get_contents($pipes[2]);
-        if (proc_close($process) !== 0 || !is_file($sql) || filesize($sql) === 0) throw new RuntimeException("mariadb-dump {$db['name']} : " . trim((string) $err));
-        ops_say("Export $label : {$db['name']} (" . number_format(filesize($sql) / 1048576, 2) . ' Mo)');
+        if (proc_close($process) !== 0 || !is_file($sql) || filesize($sql) === 0) throw new RuntimeException("mariadb-dump {$db['name']}: " . trim((string) $err));
+        ops_say("Export $label : {$db['name']} (" . number_format(filesize($sql) / 1048576, 2) . ' MB)');
         $names[] = $db['name'];
     }
     $achievements = ops_game_dir() . '/achievements';
@@ -59,11 +59,11 @@ try {
         'retentionDays' => 30,
     ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     $zip = new ZipArchive();
-    if ($zip->open($archive, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) throw new RuntimeException("Impossible de créer $archive");
+    if ($zip->open($archive, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) throw new RuntimeException("No se puede crear $archive");
     $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($work, FilesystemIterator::SKIP_DOTS));
     foreach ($files as $file) if ($file->isFile()) $zip->addFile($file->getPathname(), substr($file->getPathname(), strlen($work) + 1));
     $zip->close();
-    if (!is_file($archive) || filesize($archive) === 0) throw new RuntimeException("Archive de backup absente ou vide : $archive");
+    if (!is_file($archive) || filesize($archive) === 0) throw new RuntimeException("Archivo de la copia ausente o vacío: $archive");
     file_put_contents("$runtime/backup.last", $archive);
 } catch (Throwable $e) {
     ops_fail($e->getMessage());
@@ -74,6 +74,6 @@ try {
 }
 foreach (glob("$backups/Demonis-Backup-*.zip") ?: [] as $old) if (filemtime($old) < time() - 30 * 86400) @unlink($old);
 clearstatcache();
-ops_say("Backup terminé : $archive");
-ops_say('Taille : ' . number_format(filesize($archive) / 1048576, 2) . ' Mo');
-ops_say('Rétention : 30 jours');
+ops_say("Copia de seguridad terminada: $archive");
+ops_say('Tamaño: ' . number_format(filesize($archive) / 1048576, 2) . ' MB');
+ops_say('Retención: 30 días');
