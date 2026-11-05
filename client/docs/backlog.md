@@ -736,3 +736,9 @@ Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son de
   e2e no llega a correr; la fabricación sí la cubre `sprint41-telemetry.e2e.ts`.
 - **Propuestas de telemetría que cambian el juego** (para el usuario): comando `/bug <texto>` que
   manda un informe con las últimas acciones, y aviso de rendimiento por mapa con fps bajas.
+
+## Sprint 42
+
+- **Prueba real de Ko-fi en la VPS** (deuda, usuario 5-nov-2026): token y URL en el
+  `config.properties` de la VPS, `pippop.shop/kofi.php` apuntando al game nuevo, donación de prueba
+  y compra. Detalle en la T7 de `sprints/sprint-43-publicacion-web.md`.

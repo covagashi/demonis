@@ -76,6 +76,8 @@ protocolo, el estado y la UI del cliente con la especificación cerrada de `../.
 
 ## Pendiente
 
+Deuda para cuando el juego funcione en la VPS (usuario, 5-nov-2026): es la T7 del sprint 43.
+
 - Pago de prueba real: el usuario pasa el **Verification Token** (Ko-fi, Settings > API) y la URL de
   su página. Se ponen en `donations.kofi.token` y `donations.kofi.url` (o `DONATIONS_KOFI_TOKEN`), y
   `PIPPOP_KOFI_URL` en el build web. En Ko-fi, Webhook URL `https://<dominio>/kofi` y «Send Single

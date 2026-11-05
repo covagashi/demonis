@@ -37,6 +37,15 @@ Pippop publicado en una web, con el exe retirado del repositorio.
 - **T5. Copia de seguridad** de la base de datos del hosting con restauración probada.
 - **T6. Páginas legales**: privacidad (qué recoge la telemetría del sprint 41) y condiciones de las
   donaciones del sprint 42.
+- **T7. Deuda del sprint 42 (donaciones)**, cuando el juego ya funcione en la VPS (decisión del
+  usuario, 5-nov-2026): en el `server/game/config.properties` de la VPS, `donations.kofi.token` (el
+  Verification Token de Ko-fi; en local ya está) y `donations.kofi.url=https://ko-fi.com/covaga/shop`,
+  o `DONATIONS_KOFI_TOKEN` en el entorno; `PIPPOP_KOFI_URL` en el build web. Con `pippop.shop`
+  apuntando a la VPS, la Webhook URL de Ko-fi (`https://pippop.shop/kofi.php`, la del servidor
+  antiguo) llega al game por Caddy sin tocar Ko-fi. Probar con «Send Single Donation Test» (llega
+  pendiente: `.donacion lista pendientes` y `.donacion asignar`), un pago real con el código de
+  apoyo en el mensaje y una compra en la tienda. Decidir con el usuario si el botón abre la tienda
+  (`/covaga/shop`, puede que sin campo de mensaje) o la página principal (`/covaga`, con mensaje).
 
 ## Comprobaciones
 
