@@ -4,9 +4,9 @@
 #
 #   - Directo, con el DNS de Cloudflare en modo proxy: PIPPOP_DOMAIN=pippop.shop. Caddy pide el
 #     certificado y escucha en 80 y 443. El peer es una IP de Cloudflare.
-#   - Con un túnel cloudflared (sin abrir puertos): PIPPOP_DOMAIN=http://pippop.shop:8081 y el túnel
-#     apunta a http://127.0.0.1:8081. Caddy sirve HTTP en claro (el TLS lo pone Cloudflare) y el peer es
-#     127.0.0.1.
+#   - Con un túnel cloudflared (sin abrir puertos): PIPPOP_DOMAIN=http://:8081 y el túnel apunta a
+#     http://127.0.0.1:8081. Caddy sirve HTTP en claro (el TLS lo pone Cloudflare, no hay certificado
+#     que pedir) y el peer es 127.0.0.1.
 #
 # En local (PIPPOP_DOMAIN=localhost) usa su CA local.
 #

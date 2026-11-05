@@ -29,6 +29,8 @@ logs/            — logs JSON de login, game y pasarela en Docker (no versionad
 tools/telemetria/— resumen de los logs para depurar (node tools/telemetria/resumen.mjs)
 management-web/  — panel de administración (TypeScript, :8080)
 tools/smoke/     — smoke tests headless (Python, sin dependencias)
+tools/backup/    — copia de seguridad y restauración de MariaDB (sprint 43)
+docs/vps.md      — publicar en una VPS detrás de Cloudflare (sprint 43)
 starloco/        — referencia StarLoco 1.39 Kotlin (excluida del build)
 docker-compose.yml — MariaDB (:3307); los dumps viven fuera del repo
 ```
@@ -92,6 +94,21 @@ Sin agresiones (sprint 40): los grupos de monstruos no lanzan combate por distan
 jugadores están desactivadas. El PvP se juega en el Kolizeum.», `options.playerAggression`). Las dos
 vienen apagadas; prismas y percepteurs se siguen atacando. Con la agresión entre jugadores apagada,
 bajar las alas no cuesta honor. Sustituye a la antigua `monster.aggression.enabled`.
+
+## Cuentas, contraseñas y copias (sprint 43)
+
+- `demonis_login.accounts.pass` guarda un hash bcrypt (`$2...`, 60 caracteres). Una fila en claro
+  (cuentas antiguas, `docker/db-init/30-test-accounts.sql` o el panel PHP de upstream) se acepta una
+  vez y se reescribe como hash al entrar bien. Tras 5 contraseñas malas en 15 minutos, la cuenta o la
+  IP real quedan bloqueadas 15 minutos (`login.bruteforce.*` en `login/config.properties`). Las IP de
+  loopback no se bloquean (smokes, bot), las cuentas sí.
+- `POST http://127.0.0.1:9105/register` (login, `register.*`) da de alta cuentas desde la web:
+  ```bash
+  curl -s -X POST http://127.0.0.1:9105/register -d '{"account":"ana","password":"Secreta123","pseudo":"Anita"}'
+  ```
+  Caddy lo publica en `/register`. Códigos y límites en `docs/vps.md`.
+- `tools/backup/backup.sh` y `restore.sh`: volcado comprimido con rotación y restauración en bases con
+  prefijo (`./tools/backup/restore.sh COPIA.sql.gz --prefix tmp_ --verify`).
 
 ## Telemetría y logs (sprint 41)
 
