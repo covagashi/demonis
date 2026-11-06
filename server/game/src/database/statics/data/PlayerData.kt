@@ -468,6 +468,8 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
                 player.questPerso.values.stream().filter { QP -> QP != null }
                     .forEach { QP -> Database.getStatics().questPlayerData.update(QP, player) }
 
+            // Instantánea del fantasma (sprint 44): solo si cambió; si falla, el guardado sigue bien.
+            feature.league.ghost.GhostFights.onPlayerSaved(player)
             return true
         }
     }

@@ -62,6 +62,7 @@ class Main {
         game.GameMetrics.start()
         feature.telemetry.PlaySessions.recoverOpen()
         feature.donations.Donations.start()
+        feature.league.ghost.GhostFights.install()
         logger.info("Server is ready ! Waiting for connection..\n")
 
         while (Config.INSTANCE.isRunning) {

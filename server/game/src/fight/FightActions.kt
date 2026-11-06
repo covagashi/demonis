@@ -236,6 +236,8 @@ fun Fight.tryCastSpell(fighter: Fighter, spell: SpellGrade, cell: Int): Int {
         val modernOriginalTarget = if (modernTargetTracking && originalResolvedCell != null) originalResolvedCell.getFirstFighter() else null
         val steamerTideSwitch =feature.modernclass.combat.SteamerPortalSupport.isTideSwitch(fighter,spell,Cell)
         if (this.canCastSpell1(fighter, spell, Cell!!, -1)) {
+            // Hechizos lanzados por cada lado del combate puntuado (anti abuso de la liga).
+            this.ranked?.onCast(fighter)
             if (fighter.getPlayer() != null) {
 
                 if(System.currentTimeMillis() - player!!.getGameClient().readyDup < 400){

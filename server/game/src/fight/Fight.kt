@@ -125,7 +125,7 @@ class Fight {
     companion object {
     @JvmStatic
     fun FightStateAddFlag(map: GameMap, player: Player) {
-        map.getFights().stream().filter { fight -> fight.state == Constant.FIGHT_STATE_PLACE }.forEach { fight -> 
+        map.getFights().stream().filter { fight -> fight.state == Constant.FIGHT_STATE_PLACE && fight.ranked == null }.forEach { fight -> 
             if (fight.type == Constant.FIGHT_TYPE_CHALLENGE) {
                 SocketManager.GAME_SEND_GAME_ADDFLAG_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), 0, fight.init0!!.getId(), fight!!.init1!!.getId(), fight.init0!!.getPlayer()!!.getCurCell()!!.getId(), "0;-1", fight.init1!!.getPlayer()!!.getCurCell()!!.getId(), "0;-1")
                 SocketManager.GAME_SEND_ADD_IN_TEAM_PACKET_TO_PLAYER(player, fight.init0!!.getPlayer()!!.getCurMap(), fight.init0!!.getId(), fight.init0!!)
@@ -274,6 +274,8 @@ class Fight {
     private var mobGroup: Monster.MobGroup? = null
     @JvmField var deathMatch: DeathMatch? = null
     @JvmField var kolizeum: TeamMatch? = null
+    /** Combate puntuado 1 contra 1 (sprint 44): en vivo o contra un fantasma. */
+    @JvmField var ranked: feature.league.ghost.RankedSession? = null
     @JvmField var collector: Collector? = null
     @JvmField var prism: Prism? = null
     @JvmField var map: GameMap? = null
@@ -482,6 +484,63 @@ class Fight {
                 this.getInit1().getId(), this.getInit1())
         SocketManager.GAME_SEND_MAP_FIGHT_GMS_PACKETS_TO_FIGHT(this, 7, this.getMap())
         this.setState(2)
+    }
+
+    /**
+     * Combate puntuado (sprint 44, `docs/pvp-fantasma.md`): como el duelo a muerte, pero [init2] puede
+     * ser el clon del fantasma (doble sin cuenta ni invocador), que se coloca solo y queda listo. Sin
+     * banderas en el mapa: nadie más puede unirse.
+     */
+    constructor(session: feature.league.ghost.RankedSession, id: Int, map: GameMap, perso: Player, init2: Player) {
+        this.ranked = session
+        this.launchTime = System.currentTimeMillis()
+        this.setType(Constant.FIGHT_TYPE_CHALLENGE)
+        this.setId(id)
+        this.setMap(map.getMapCopy())
+        this.setMapOld(map)
+        val ghost = init2._isClone
+        this.setInit0(Fighter(this, perso))
+        this.setInit1(Fighter(this, init2))
+        this.getTeam0().put(perso.getId(), this.getInit0())
+        this.getTeam1().put(init2.getId(), this.getInit1())
+        SocketManager.GAME_SEND_GDF_PACKET_TO_FIGHT(perso, this.getMap().getCases())
+        if (!ghost)
+            SocketManager.GAME_SEND_GDF_PACKET_TO_FIGHT(init2, this.getMap().getCases())
+        this.scheduleTimer(45)
+        SocketManager.GAME_SEND_FIGHT_GJK_PACKET_TO_FIGHT(this, 7, 2, 0, 1, 0, 45000, this.getType())
+        this.start0 = World.world.getCryptManager().parseStartCell(this.getMap(), 0)
+        this.start1 = World.world.getCryptManager().parseStartCell(this.getMap(), 1)
+        SocketManager.GAME_SEND_FIGHT_PLACES_PACKET_TO_FIGHT(this, 1, this.getMap().getPlaces(), 0)
+        SocketManager.GAME_SEND_FIGHT_PLACES_PACKET_TO_FIGHT(this, 2, this.getMap().getPlaces(), 1)
+        this.setSt1(0)
+        this.setSt2(1)
+        for (fid in intArrayOf(perso.getId(), init2.getId())) {
+            SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 3, 950, fid.toString(), fid.toString() + "," + EffectConstant.ETAT_PORTE + ",0")
+            SocketManager.GAME_SEND_GA_PACKET_TO_FIGHT(this, 3, 950, fid.toString(), fid.toString() + "," + EffectConstant.ETAT_PORTEUR + ",0")
+        }
+        this.getInit0().setCell(this.getRandomCell(this.start0 ?: ArrayList()))
+        // El fantasma se coloca con la semilla del combate, para poder reproducirlo.
+        val free1 = (this.start1 ?: ArrayList()).filter { it.getFighters().isEmpty() }.sortedBy { it.getId() }
+        this.getInit1().setCell(if (!ghost || free1.isEmpty()) this.getRandomCell(this.start1 ?: ArrayList()) else free1[session.random.nextInt(free1.size)])
+        perso.getCurCell()?.removePlayer(perso)
+        this.getInit0().getCell()?.addFighter(this.getInit0())
+        this.getInit1().getCell()?.addFighter(this.getInit1())
+        perso.setFight(this)
+        this.getInit0().setTeam(0)
+        this.getInit1().setTeam(1)
+        SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(map, perso.getId().toLong())
+        if (ghost) {
+            // El fantasma vive en la copia del mapa del combate: lo necesita getInitiative.
+            init2.curMap = this.getMap()
+            init2.curCell = this.getInit1().getCell()
+            init2.setReady(true)
+        } else {
+            init2.getCurCell()?.removePlayer(init2)
+            init2.setFight(this)
+            SocketManager.GAME_SEND_ERASE_ON_MAP_TO_MAP(map, init2.getId().toLong())
+        }
+        SocketManager.GAME_SEND_MAP_FIGHT_GMS_PACKETS_TO_FIGHT(this, 7, this.getMap())
+        this.setState(Constant.FIGHT_STATE_PLACE)
     }
 
     constructor(id: Int, map: GameMap, perso: Player, difficulty: Int, group: Monster.MobGroup) {
