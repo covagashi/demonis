@@ -41,6 +41,7 @@ import type { GladiatroolState } from "./gladiatrool";
 import type { GladiatroolOpenState } from "./gladiatroolOpen";
 import type { DemonisHdvState, HdvState } from "./hdv";
 import type { HeroTeamState } from "./heroTeam";
+import type { LeagueState } from "./league";
 import type { AutopilotState, EdgesState } from "./navigation";
 import type { PrestigeState } from "./prestige";
 import type { QuestsState } from "./quests";
@@ -580,6 +581,8 @@ export interface DemonisState {
   readonly prestige: PrestigeState | null;
   /** Tienda de puntos y apoyo (`EY*`, sprint 42). */
   readonly donations: DonationsState;
+  /** Kolizeum con fantasmas y liga mensual (`YKZ|*`, sprints 44 y 45). */
+  readonly league: LeagueState;
   /** Gladiatrool (`YGS`, sprint 29 T6): vista, espera de confirmación y errores. */
   readonly gladiatrool: GladiatroolState;
   /** Regla de apertura de la ventana Gladiatrool con cada `YGS` (sprint 29 T10). */

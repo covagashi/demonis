@@ -35,6 +35,7 @@ import { HeroesPanelView } from "./heroes/HeroesPanelView";
 import { installHeroesDemo } from "./heroes/heroesDemo";
 import { createHeroSecrets } from "./heroes/heroSecrets";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
+import { LeagueNotices } from "./league/LeagueNotices";
 import { createBridgeTransport } from "./net/bridgeTransport";
 import { countSends } from "./net/countingTransport";
 import { createProtocolStats } from "./net/protocolStats";
@@ -51,6 +52,7 @@ import { GuildHost } from "./panels/GuildHost";
 import { HdvHost } from "./panels/HdvHost";
 import { HouseHost } from "./panels/HouseHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
+import { LeagueHost } from "./panels/LeagueHost";
 import { MountHost } from "./panels/MountHost";
 import { OptionsHost } from "./panels/OptionsHost";
 import { ParkHost } from "./panels/ParkHost";
@@ -320,6 +322,7 @@ async function start(): Promise<void> {
           <PrestigeHost />
           <PointsShopHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <SupportHost />
+          <LeagueHost lang={lang} now={sessionNow} />
           <OptionsHost />
           <QuestsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <GladiatroolHost
@@ -344,6 +347,7 @@ async function start(): Promise<void> {
       notices={
         <>
           <DonationNotice />
+          <LeagueNotices />
           <UpdateNotice updates={window.dc?.updates} />
         </>
       }

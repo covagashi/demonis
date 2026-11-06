@@ -34,6 +34,7 @@ import { type HouseOut, house } from "./house";
 import { type HudOut, hud } from "./hud";
 import { type ItemOut, item } from "./item";
 import { type JobOut, job } from "./job";
+import { type LeagueOut, league } from "./league";
 import { type LoginOut, login } from "./login";
 import { type MountOut, mount } from "./mount";
 import { type MoveOut, move } from "./move";
@@ -88,6 +89,7 @@ export interface Out {
   readonly mount: MountOut;
   readonly zaap: ZaapOut;
   readonly quest: QuestOut;
+  readonly league: LeagueOut;
 }
 
 export const out: Out = Object.freeze({
@@ -111,4 +113,5 @@ export const out: Out = Object.freeze({
   mount,
   zaap,
   quest,
+  league,
 });

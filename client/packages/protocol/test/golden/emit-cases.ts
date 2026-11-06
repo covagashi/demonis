@@ -820,6 +820,51 @@ export const EMIT_CASES: readonly EmitCase[] = [
     build: (m) => out.quest.detail(Number(g(m, 1))),
     sample: "QS613",
   },
+  {
+    name: "out.league.info",
+    match: /^YKZ\|I$/,
+    build: () => out.league.info(),
+    sample: "YKZ|I",
+  },
+  {
+    name: "out.league.join",
+    match: /^YKZ\|J$/,
+    build: () => out.league.join(),
+    sample: "YKZ|J",
+  },
+  {
+    name: "out.league.leave",
+    match: /^YKZ\|Q$/,
+    build: () => out.league.leave(),
+    sample: "YKZ|Q",
+  },
+  {
+    name: "out.league.configure",
+    match: /^YKZ\|C\|([adr])\|(\d*(?:,\d+){0,2})$/,
+    build: (m) =>
+      out.league.configure(
+        g(m, 1) as "a" | "d" | "r",
+        g(m, 2) === "" ? [] : g(m, 2).split(",").map(Number),
+      ),
+    sample: "YKZ|C|a|141,161",
+  },
+  {
+    name: "out.league.ranking",
+    match: /^YKZ\|T\|([gdc])\|(\d*)\|(\d+)$/,
+    build: (m) =>
+      out.league.ranking(
+        g(m, 1) as "g" | "d" | "c",
+        g(m, 2) === "" ? null : Number(g(m, 2)),
+        Number(g(m, 3)),
+      ),
+    sample: "YKZ|T|d|2|0",
+  },
+  {
+    name: "out.league.profile",
+    match: /^YKZ\|P\|(\d{1,9})$/,
+    build: (m) => out.league.profile(Number(g(m, 1))),
+    sample: "YKZ|P|412",
+  },
 ];
 
 /** Todos los casos cuya regex casa con `line` (mas de uno = `EMIT_CASES` solapados). */

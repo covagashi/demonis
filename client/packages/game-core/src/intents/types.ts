@@ -420,6 +420,44 @@ export interface PointsShopBuyIntent {
   quantity?: number | undefined;
 }
 export type DonationsIntent = PointsShopOpenIntent | PointsShopBuyIntent;
+/**
+ * Kolizeum con fantasmas y liga (sprints 44 y 45; `intents/league.ts`). `leagueInfo` es `YKZ|I`,
+ * `leagueJoin` `YKZ|J` (rechaza en combate, en la cola o con un intercambio o diálogo),
+ * `leagueLeave` `YKZ|Q`, `leagueConfigure` `YKZ|C` (perfil `a`, `d` o `r` y hasta 3 hechizos
+ * distintos del personaje), `leagueRanking` `YKZ|T` (página desde 0; `filter` solo fuera del
+ * ámbito general) y `leagueProfile` `YKZ|P`. Rechazos: `phase`, `fight`, `busy` e `invalid`.
+ */
+export interface LeagueInfoIntent {
+  type: "leagueInfo";
+}
+export interface LeagueJoinIntent {
+  type: "leagueJoin";
+}
+export interface LeagueLeaveIntent {
+  type: "leagueLeave";
+}
+export interface LeagueConfigureIntent {
+  type: "leagueConfigure";
+  profile: "a" | "d" | "r";
+  spells?: readonly number[] | undefined;
+}
+export interface LeagueRankingIntent {
+  type: "leagueRanking";
+  scope: "g" | "d" | "c";
+  filter?: number | null | undefined;
+  page?: number | undefined;
+}
+export interface LeagueProfileIntent {
+  type: "leagueProfile";
+  playerId: number;
+}
+export type LeagueIntent =
+  | LeagueInfoIntent
+  | LeagueJoinIntent
+  | LeagueLeaveIntent
+  | LeagueConfigureIntent
+  | LeagueRankingIntent
+  | LeagueProfileIntent;
 export type QuestIntent =
   | QuestsOpenIntent
   | QuestsCloseIntent
@@ -930,6 +968,7 @@ export type Intent =
   | DualClassIntent
   | PrestigeIntent
   | DonationsIntent
+  | LeagueIntent
   | QuestIntent
   | GladiatroolIntent
   | AchievementIntent

@@ -169,6 +169,14 @@ import {
 } from "./item";
 import { setJobOptionsIntent } from "./job";
 import {
+  leagueConfigureIntent,
+  leagueInfoIntent,
+  leagueJoinIntent,
+  leagueLeaveIntent,
+  leagueProfileIntent,
+  leagueRankingIntent,
+} from "./league";
+import {
   disconnectIntent,
   loginIntent,
   selectServerIntent,
@@ -528,6 +536,12 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   searchSpot: true,
   pointsShopOpen: true,
   pointsShopBuy: true,
+  leagueInfo: true,
+  leagueJoin: true,
+  leagueLeave: true,
+  leagueConfigure: true,
+  leagueRanking: true,
+  leagueProfile: true,
   gladiaAction: true,
   gladiaView: true,
   gladiaExit: true,
@@ -851,6 +865,18 @@ export function handleIntent(
       return pointsShopOpenIntent(state, intent, now);
     case "pointsShopBuy":
       return pointsShopBuyIntent(state, intent, now);
+    case "leagueInfo":
+      return leagueInfoIntent(state, intent, now);
+    case "leagueJoin":
+      return leagueJoinIntent(state, intent, now);
+    case "leagueLeave":
+      return leagueLeaveIntent(state, intent, now);
+    case "leagueConfigure":
+      return leagueConfigureIntent(state, intent, now);
+    case "leagueRanking":
+      return leagueRankingIntent(state, intent, now);
+    case "leagueProfile":
+      return leagueProfileIntent(state, intent, now);
     case "gladiaAction":
       return gladiaActionIntent(state, intent, now);
     case "gladiaView":

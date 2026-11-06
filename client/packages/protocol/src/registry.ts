@@ -61,6 +61,7 @@ import {
   GLADIATROOL_ENTRIES,
   type GladiaPacket,
 } from "./packets/demonis/gladiatrool";
+import { LEAGUE_ENTRIES, type LeaguePacket } from "./packets/demonis/league";
 import {
   NAVIGATION_ENTRIES,
   type NavigationPacket,
@@ -147,6 +148,7 @@ export type ServerPacket =
   | DualClassPacket
   | PrestigePacket
   | DonationsPacket
+  | LeaguePacket
   | QuestPacket
   | GladiaPacket
   | NavigationPacket
@@ -214,6 +216,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...DUAL_CLASS_ENTRIES,
   ...PRESTIGE_ENTRIES,
   ...DONATIONS_ENTRIES,
+  ...LEAGUE_ENTRIES,
   ...QUEST_ENTRIES,
   ...GLADIATROOL_ENTRIES,
   ...NAVIGATION_ENTRIES,

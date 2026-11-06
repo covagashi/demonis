@@ -44,6 +44,7 @@ describe("PlusMenu", () => {
       "Logros3",
       "Enciclopedia",
       "Doble clase",
+      "Kolizeum",
       "Tienda",
       "Apoyar",
       "Comandos",

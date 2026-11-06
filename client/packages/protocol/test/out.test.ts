@@ -21,6 +21,7 @@ describe("out", () => {
       "hud",
       "item",
       "job",
+      "league",
       "login",
       "mount",
       "move",
