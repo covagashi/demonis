@@ -80,9 +80,17 @@ abstract class AbstractNeedSpell(fight: Fight, fighter: Fighter, count: Byte, IA
     }
 
     companion object {
+        /**
+         * Hechizos con los que decide la IA: los del monstruo o, para un doble (el fantasma del
+         * sprint 44) o un personaje, los que tiene aprendidos.
+         */
+        @JvmStatic
+        fun spellsOf(fighter: Fighter): Collection<SpellGrade> =
+            fighter.mob?.spells?.values ?: fighter.getDouble()?._sorts?.values ?: fighter.getPlayer()?._sorts?.values ?: emptyList()
+
         private fun getListSpellOf(fighter: Fighter, type: String): MutableList<SpellGrade> {
             val spells = ArrayList<SpellGrade>()
-            for (spell in fighter.mob!!.spells.values) {
+            for (spell in spellsOf(fighter)) {
                 if (spells.contains(spell)) continue
                 when (type) {
                     "BUFF" -> if (spell.typeSwitchSpellEffects == 1) spells.add(spell)

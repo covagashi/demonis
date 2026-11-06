@@ -24,7 +24,9 @@ object IAHandler {
             val mobGrade = fighter.mob
 
             if (mobGrade == null) {
-                if (fighter.isDouble)
+                if (fighter.isDouble && fighter.invocator == null && feature.league.ghost.GhostFights.isGhost(fight, fighter))
+                    ia = IAGhost(fight, fighter, IAGhost.MAX_ACTIONS) // fantasma del Kolizeum puntuado (sprint 44)
+                else if (fighter.isDouble)
                     ia = IA5(fight, fighter, 5)
                 else if (fighter.isCollector)
                     ia = IA76(fight, fighter, 5)

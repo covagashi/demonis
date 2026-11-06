@@ -55,6 +55,9 @@ private val log = LoggerFactory.getLogger("fight.Fight")
 // Trasladado de `Fight` en el sprint S05c: extensiones con el cuerpo original (ver `tools/audit/s05b`).
 
 fun Fight.getGE(win: Int): String {
+    // Combate puntuado (sprint 44): sin experiencia ni objetos, y el fantasma cuenta como combatiente.
+    if (this.ranked != null)
+        return feature.league.ghost.GhostFights.ge(this, win)
     var type = Constant.FIGHT_TYPE_CHALLENGE
     if (this.getType() == Constant.FIGHT_TYPE_AGRESSION || getType() == Constant.FIGHT_TYPE_CONQUETE)
         type = 1

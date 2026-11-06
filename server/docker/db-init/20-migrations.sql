@@ -149,4 +149,14 @@ CREATE TABLE IF NOT EXISTS demonis_game.pippop_league_history (
   `losses` int(11) NOT NULL,
   `points` int(11) NOT NULL,
   PRIMARY KEY (`season`, `player_id`)
+-- Instantáneas de los fantasmas del Kolizeum puntuado (sprint 44, docs/pvp-fantasma.md). El game crea
+-- la tabla al arrancar si falta (feature/league/ghost/SqlGhostSnapshots.kt); aquí, para una BD nueva.
+CREATE TABLE IF NOT EXISTS demonis_game.pippop_ghost_snapshots (
+  `player_id` int(11) NOT NULL,
+  `version` int(11) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `hash` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `payload` mediumtext NOT NULL,
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`player_id`, `version`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

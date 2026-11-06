@@ -332,6 +332,9 @@ fun Fight.ResetOneWindow(current: Fighter?, player: Player, fullinventory: Boole
 }
 
 fun Fight.joinFight(perso: Player, guid: Int) {
+    // Nadie se une a un combate puntuado 1 contra 1 (sprint 44).
+    if (this.ranked != null)
+        return
     val timeRestant = Constant.TIME_START_FIGHT
             - (System.currentTimeMillis() - launchTime)
     var currentJoin: Fighter? = null

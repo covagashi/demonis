@@ -216,6 +216,8 @@ fun Fight.leftFight(playerCaster: Player?, playerTarget: Player?) {
                             }
 
                             this.setState(4) // Nosotros asegura de no e arrancar el combate
+                            // Combate puntuado: irse en la colocación es abandonar (sprint 44).
+                            this.ranked?.let { feature.league.ghost.GhostFights.cancelled(this, playerCaster) }
                             World.world.getMap(this.getMap().getId())!!.removeFight(this.getId())
                             SocketManager.GAME_SEND_MAP_FIGHT_COUNT_TO_MAP(World.world.getMap(this.getMap().getId())!!)
                             SocketManager.GAME_SEND_GAME_REMFLAG_PACKET_TO_MAP(this.getMapOld(), this.getInit0().getId())
@@ -738,6 +740,10 @@ fun Fight.verifIfTeamAllDead() {
                     SocketManager.GAME_SEND_GV_PACKET(player)
                 }
             }
+        } finally {
+            // Combate puntuado (sprint 44): resultado a la liga una sola vez, también si algo falló.
+            if (this.ranked != null)
+                feature.league.ghost.GhostFights.finished(this, team0, team1)
         }
 
     }

@@ -62,10 +62,12 @@ class Main {
         game.GameMetrics.start()
         feature.telemetry.PlaySessions.recoverOpen()
         feature.donations.Donations.start()
-        // Sprint 45: liga mensual. El combate puntuado (sprint 44) pone LeagueHooks.starter y .snapshots.
+        // Sprints 44 y 45: combate puntuado con fantasmas (LeagueHooks.starter y .snapshots) y liga mensual.
+        feature.league.ghost.GhostFights.install()
         if (feature.league.League.start()) {
             feature.league.LeagueHooks.listener = feature.league.League
             feature.league.LeagueHooks.wings = feature.league.League
+            feature.league.ghost.GhostFights.opponentInfo = feature.league.League::opponentInfo
         }
         logger.info("Server is ready ! Waiting for connection..\n")
 
