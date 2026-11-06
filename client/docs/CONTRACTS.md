@@ -386,6 +386,47 @@ Añaden, no cambian (donaciones; protocolo en `../docs/donaciones.md`, «Protoco
 - Sin captura real: el servidor de donaciones es de Pippop y el Flash no lo conocía; el golden sale de
   `Boutique.kt` y de `docs/donaciones.md`.
 
+### Ampliaciones (sprint 44)
+
+Añaden, no cambian (Kolizeum con fantasmas y liga mensual; protocolo en `../docs/pvp-fantasma.md`,
+«Protocolo»). Tipos y parsers en `packages/protocol/src/packets/demonis/league.ts`; emisores en
+`src/emit/league.ts`; golden en `fixtures/golden/demonis/league.jsonl`. Paquetes propios de Pippop con el
+prefijo `YKZ|`: cada tipo es una entrada del registro con el prefijo completo (`YKZ|R`, `YKZ|C`...).
+Campos separados por `|`, listas con `~` y subcampos con `;`. El parser es estricto: un código, un modo, un
+perfil o una división desconocidos dan `malformed`, y `YKZ|E`, `YKZ|D` y `YKZ|L` exigen el signo (`+12`,
+`-9`) en el cambio de Elo.
+
+- **Kind `league.score`** (`YKZ|R|<temporada>|<elo>|<división>|<victorias>|<derrotas>|<ataquesHoy>|<ataquesMax>|<posición>`):
+  `{ season, rating, division, wins, losses, attacksToday, attacksMax, position }`; `season` es `AAAA-MM`,
+  `division` va de 0 (Bronce) a 5 (Leyenda) y `position` 0 es «sin combates».
+- **Kind `league.ghostConfig`** (`YKZ|C|<perfil>|<hechizos>`): `{ profile: "a" | "d" | "r", spells: number[] }`
+  con hasta 3 ids (`"141,161"`; vacío si ninguno).
+- **Kind `league.queue`** (`YKZ|S|<estado>|<segundos>`): `{ status: "idle" | "live" | "ghost", seconds }`.
+- **Kind `league.match`** (`YKZ|M|<modo>|<idRival>|<nombre>|<clase>|<nivel>|<elo>|<división>`): `{ mode:
+  "live" | "ghost", opponentId, name, classId, level, rating, division }`; llega antes del `GJK`.
+- **Kind `league.result`** (`YKZ|E|<modo>|<ganado>|<cambio>|<elo>|<división>`): `{ mode, won, change, rating,
+  division }`.
+- **Kind `league.defense`** (`YKZ|D|<atacante>|<clase>|<nivel>|<ganado>|<cambio>|<elo>|<división>`): `{
+  attacker, classId, level, won, change, rating, division }`; `won` es del fantasma.
+- **Kind `league.defenses`** (`YKZ|L|<fecha>;<atacante>;<clase>;<nivel>;<ganado>;<cambio>~...`): `{ entries:
+  { at, attacker, classId, level, won, change }[] }`; `YKZ|L|` (o `YKZ|L`) es la lista vacía.
+- **Kind `league.ranking`** (`YKZ|T|<ámbito>|<filtro>|<página>|<total>|<filas>`): `{ scope: "g" | "d" | "c",
+  filter: number | null, page, total, rows }` con `rows: { position, playerId, name, classId, level, rating,
+  division, wins, losses }[]`. El filtro va vacío en `g` (`null`) y relleno en `d` y `c`. Se toma `total`
+  como número de filas de toda la clasificación (la página es de 20).
+- **Kind `league.profile`** (`YKZ|P|<id>|<nombre>|<clase>|<nivel>|<elo>|<división>|<victorias>|<derrotas>|<histórico>`):
+  `{ playerId, name, classId, level, rating, division, wins, losses, history }` con `history: { season,
+  division, position }[]` de la temporada más reciente a la más vieja. El título («Leyenda de noviembre de
+  2026») no viaja: lo compone la UI con `seasonTitle(division, season)`.
+- **Kind `league.reject`** (`YKZ|X|<código>`): `{ code }` con `disabled`, `level`, `limit`, `fight`, `busy`,
+  `queued`, `none` o `notfound`.
+- **Emisores** `out.league`: `info()` (`YKZ|I`), `join()` (`YKZ|J`), `leave()` (`YKZ|Q`),
+  `configure(profile, spells)` (`YKZ|C|<perfil>|<ids>`, lanza `RangeError` con un perfil desconocido o más de
+  3 hechizos), `ranking(scope, filter, page)` (`YKZ|T|...`, el filtro `null` solo en `g`) y
+  `profile(playerId)` (`YKZ|P|<id>`). Los seis están en `OUT_REGISTRY` y en `EMIT_CASES`.
+- Sin captura real: el servidor de la liga es de Pippop y no hay Java de Demonis que citar; el golden sale
+  de `docs/pvp-fantasma.md` (`source` de cada entrada: `docs/pvp-fantasma.md (Protocolo); feature/league/`).
+
 ## C4. Núcleo de sesión (`@dc/game-core`)
 
 ```ts
@@ -946,6 +987,38 @@ Añaden, no cambian (donaciones). Estado en `packages/game-core/src/state/donati
   `ECK20` abierto; rechaza `invalid`, `notFound` si el artículo no está y `kamas` si el saldo no llega o es
   negativo). El cierre es `leaveExchange` (`EV`). `EBK`/`EBE` siguen siendo `exchange.buyOk`/`buyError`.
 - `Intent` gana `DonationsIntent`; `IntentFailure` no cambia.
+
+### Ampliaciones (sprint 44)
+
+Añaden, no cambian (Kolizeum con fantasmas y liga). Estado en `packages/game-core/src/state/league.ts`,
+selectores en `selectors/league.ts` e intenciones en `intents/league.ts`.
+
+- `DemonisState.league: LeagueState { score, ghost, queue: { status, seconds, receivedAt }, match, result:
+  { ..., count }, missedDefenses, liveDefenses, ranking, rankingRequest, profile, profileRequest, lastReject:
+  { code, count }, notices, lastNoticeId }`. `reduceLeague(state, packet, now)` va al final de `reduce`:
+  `league.score`, `league.ghostConfig`, `league.queue` (guarda `now` en `receivedAt` para contar los
+  segundos entre paquetes; empezar a buscar olvida el rival anterior), `league.match`, `league.result`
+  (borra `match`), `league.defense` (se apila en `liveDefenses`), `league.defenses`, `league.ranking` y
+  `league.profile` (cierran la petición en vuelo si coinciden) y `league.reject` (`notfound` cierra las
+  peticiones). `char.selected` lo borra todo.
+- `notices` es la lista de las 10 últimas tostadas (`match`, `result`, `defense`, `missed`, `reject`), cada
+  una con `id` creciente; la UI enseña las que aún no ha mostrado. `league.defenses` con filas deja un solo
+  aviso `missed` con el resumen (cuántas, victorias, derrotas y suma del Elo).
+- `selectLeague(state, now): LeagueView { enabled, score, attacksLeft, nextDivisionRating, ghost, ownSpells,
+  queue: { status, seconds, secondsToGhost }, match, result, defenses, ranking, rankingLoading, profile,
+  profileLoading, inFight }`. `queue.seconds` suma al último `YKZ|S` el tiempo de sesión transcurrido y
+  `secondsToGhost` (solo en `live`) cuenta atrás de `LEAGUE_GHOST_WAIT_SECONDS` (30). `defenses` junta las
+  de la sesión (`at: null`) y las de la ausencia. `leagueClassName(classId, lang)` resuelve la clase.
+- Intenciones `leagueInfo` (`YKZ|I`), `leagueJoin` (`YKZ|J`; rechaza `phase`, `fight` en combate y `busy` ya
+  en la cola o con un intercambio o diálogo abiertos), `leagueLeave` (`YKZ|Q`; `invalid` sin cola),
+  `leagueConfigure { profile, spells? }` (`YKZ|C`; `invalid` con un perfil desconocido, más de 3 hechizos,
+  repetidos o que el personaje no tenga), `leagueRanking { scope, filter?, page? }` (`YKZ|T`; `invalid` si
+  el filtro no cuadra con el ámbito o la página es negativa; anota `rankingRequest`) y `leagueProfile {
+  playerId }` (`YKZ|P`; anota `profileRequest`). El servidor decide el resto (nivel, ataques de hoy).
+- `Intent` gana `LeagueIntent`; `IntentFailure` no cambia.
+- UI: ventana `KolizeumWindow` (`packages/ui/src/panels/league/`) abierta desde la fila «Kolizeum» del menú
+  «+» (`PlusWindowId` `"league"`), con el host `apps/web/src/renderer/panels/LeagueHost.tsx` (pide `YKZ|I`
+  al abrir) y las tostadas de `apps/web/src/renderer/league/LeagueNotices.tsx`.
 
 ## C5. Rejilla y reglas (`@dc/game-core/rules`)
 

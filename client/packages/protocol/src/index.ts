@@ -178,6 +178,28 @@ export type {
   GladiaView,
 } from "./packets/demonis/gladiatrool";
 export type {
+  GhostProfile,
+  LeagueDefensePacket,
+  LeagueDefensesPacket,
+  LeagueDivision,
+  LeagueGhostConfigPacket,
+  LeagueHistoryEntry,
+  LeagueMatchPacket,
+  LeagueMissedDefense,
+  LeagueMode,
+  LeaguePacket,
+  LeagueProfilePacket,
+  LeagueQueuePacket,
+  LeagueQueueStatus,
+  LeagueRankingPacket,
+  LeagueRankingRow,
+  LeagueRejectCode,
+  LeagueRejectPacket,
+  LeagueResultPacket,
+  LeagueScope,
+  LeagueScorePacket,
+} from "./packets/demonis/league";
+export type {
   ArchimonstersPacket,
   EdgeDir,
   EdgeExit,

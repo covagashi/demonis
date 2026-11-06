@@ -149,6 +149,7 @@ import { reduceFm } from "./state/fm";
 import { reduceGladiatrool } from "./state/gladiatrool";
 import { reduceGladiatroolOpen } from "./state/gladiatroolOpen";
 import { clearHousesOnNewMap, reduceHouse } from "./state/house";
+import { reduceLeague } from "./state/league";
 import { reduceNavigation } from "./state/navigation";
 import { reducePrestige } from "./state/prestige";
 import { reduceQuests } from "./state/quests";
@@ -537,12 +538,17 @@ function reduceBase(
   );
   // Hora del servidor (sprint 30 T8): el desfase de `BT` con el `Clock`.
   // Tienda de puntos y apoyo (sprint 42): al final, no toca nada de lo anterior.
-  return reduceDonations(
-    reduceServerTime(
-      reduceWorldEntry(reduceQuests(base, packet), packet),
+  // Kolizeum con fantasmas y liga (sprints 44 y 45): igual, solo mira los `YKZ|*`.
+  return reduceLeague(
+    reduceDonations(
+      reduceServerTime(
+        reduceWorldEntry(reduceQuests(base, packet), packet),
+        packet,
+        now,
+      ),
       packet,
-      now,
     ),
     packet,
+    now,
   );
 }

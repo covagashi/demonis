@@ -12,13 +12,16 @@ export type PlusWindowId =
   | "dual-class"
   // Sprint 42: «Apoyar» abre su ventana; «Tienda» no es una ventana de la app, el host manda `.boutique`.
   | "support"
-  | "points-shop";
+  | "points-shop"
+  // Sprint 44: el Kolizeum con fantasmas y la liga.
+  | "league";
 
 interface PlusEntry {
   id:
     | "achievements"
     | "encyclopedia"
     | "dualClass"
+    | "league"
     | "pointsShop"
     | "support"
     | "commands";
@@ -39,6 +42,7 @@ export const PLUS_ENTRIES: readonly PlusEntry[] = [
     icon: "dualclass.webp",
     window: "dual-class",
   },
+  { id: "league", icon: "general.webp", window: "league" },
   { id: "pointsShop", icon: "multi.webp", window: "points-shop" },
   { id: "support", icon: "general.webp", window: "support" },
   {

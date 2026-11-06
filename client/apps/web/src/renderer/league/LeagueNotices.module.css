@@ -1,0 +1,35 @@
+/* Sprints 44 y 45: tostadas del Kolizeum arriba a la derecha, para no tapar la ventana ni la de las donaciones. */
+.stack {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: calc(300 * var(--u));
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-popover);
+}
+
+.toast[data-kind="reject"] {
+  border-color: var(--c-danger);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--fs-m);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}

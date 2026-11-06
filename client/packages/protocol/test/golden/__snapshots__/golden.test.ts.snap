@@ -20771,6 +20771,251 @@ exports[`demonis/gladia-view.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`demonis/league.jsonl > matches snapshot 1`] = `
+[
+  {
+    "attacksMax": 20,
+    "attacksToday": 0,
+    "division": 0,
+    "kind": "league.score",
+    "losses": 0,
+    "position": 0,
+    "rating": 1000,
+    "season": "2026-11",
+    "wins": 0,
+  },
+  {
+    "kind": "league.ghostConfig",
+    "profile": "a",
+    "spells": [],
+  },
+  {
+    "kind": "league.queue",
+    "seconds": 0,
+    "status": "idle",
+  },
+  {
+    "entries": [
+      {
+        "at": 1794823411,
+        "attacker": "Dcuno",
+        "change": -9,
+        "classId": 2,
+        "level": 34,
+        "won": false,
+      },
+      {
+        "at": 1794820002,
+        "attacker": "Dcdos",
+        "change": 12,
+        "classId": 7,
+        "level": 31,
+        "won": true,
+      },
+    ],
+    "kind": "league.defenses",
+  },
+  {
+    "attacksMax": 20,
+    "attacksToday": 0,
+    "division": 0,
+    "kind": "league.score",
+    "losses": 0,
+    "position": 0,
+    "rating": 1000,
+    "season": "2026-11",
+    "wins": 0,
+  },
+  {
+    "kind": "league.ghostConfig",
+    "profile": "a",
+    "spells": [],
+  },
+  {
+    "kind": "league.queue",
+    "seconds": 0,
+    "status": "idle",
+  },
+  {
+    "kind": "league.ghostConfig",
+    "profile": "d",
+    "spells": [
+      141,
+      161,
+    ],
+  },
+  {
+    "kind": "league.queue",
+    "seconds": 0,
+    "status": "live",
+  },
+  {
+    "kind": "league.queue",
+    "seconds": 2,
+    "status": "live",
+  },
+  {
+    "kind": "league.queue",
+    "seconds": 30,
+    "status": "ghost",
+  },
+  {
+    "classId": 2,
+    "division": 0,
+    "kind": "league.match",
+    "level": 34,
+    "mode": "ghost",
+    "name": "Dcuno",
+    "opponentId": 412,
+    "rating": 1080,
+  },
+  {
+    "kind": "league.queue",
+    "seconds": 0,
+    "status": "idle",
+  },
+  {
+    "change": 14,
+    "division": 0,
+    "kind": "league.result",
+    "mode": "ghost",
+    "rating": 1014,
+    "won": true,
+  },
+  {
+    "attacksMax": 20,
+    "attacksToday": 1,
+    "division": 0,
+    "kind": "league.score",
+    "losses": 0,
+    "position": 37,
+    "rating": 1014,
+    "season": "2026-11",
+    "wins": 1,
+  },
+  {
+    "code": "queued",
+    "kind": "league.reject",
+  },
+  {
+    "kind": "league.queue",
+    "seconds": 0,
+    "status": "idle",
+  },
+  {
+    "kind": "league.queue",
+    "seconds": 0,
+    "status": "live",
+  },
+  {
+    "classId": 7,
+    "division": 1,
+    "kind": "league.match",
+    "level": 33,
+    "mode": "live",
+    "name": "Dcdos",
+    "opponentId": 518,
+    "rating": 1121,
+  },
+  {
+    "change": -9,
+    "division": 0,
+    "kind": "league.result",
+    "mode": "live",
+    "rating": 1005,
+    "won": false,
+  },
+  {
+    "attacker": "Dcdos",
+    "change": 12,
+    "classId": 7,
+    "division": 1,
+    "kind": "league.defense",
+    "level": 33,
+    "rating": 1100,
+    "won": true,
+  },
+  {
+    "filter": null,
+    "kind": "league.ranking",
+    "page": 0,
+    "rows": [
+      {
+        "classId": 7,
+        "division": 5,
+        "level": 33,
+        "losses": 3,
+        "name": "Dcdos",
+        "playerId": 518,
+        "position": 1,
+        "rating": 1721,
+        "wins": 12,
+      },
+      {
+        "classId": 2,
+        "division": 0,
+        "level": 34,
+        "losses": 6,
+        "name": "Dcuno",
+        "playerId": 412,
+        "position": 2,
+        "rating": 1088,
+        "wins": 9,
+      },
+    ],
+    "scope": "g",
+    "total": 2,
+  },
+  {
+    "filter": 1,
+    "kind": "league.ranking",
+    "page": 0,
+    "rows": [],
+    "scope": "d",
+    "total": 0,
+  },
+  {
+    "classId": 7,
+    "division": 5,
+    "history": [
+      {
+        "division": 4,
+        "position": 6,
+        "season": "2026-10",
+      },
+      {
+        "division": 2,
+        "position": 31,
+        "season": "2026-09",
+      },
+    ],
+    "kind": "league.profile",
+    "level": 33,
+    "losses": 3,
+    "name": "Dcdos",
+    "playerId": 518,
+    "rating": 1721,
+    "wins": 12,
+  },
+  {
+    "code": "notfound",
+    "kind": "league.reject",
+  },
+  {
+    "code": "level",
+    "kind": "league.reject",
+  },
+  {
+    "code": "limit",
+    "kind": "league.reject",
+  },
+  {
+    "code": "none",
+    "kind": "league.reject",
+  },
+]
+`;
+
 exports[`demonis/nav-autopilot.jsonl > matches snapshot 1`] = `
 [
   {

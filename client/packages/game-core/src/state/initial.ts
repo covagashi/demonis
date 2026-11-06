@@ -5,6 +5,7 @@ import type { FightState } from "./fight";
 import { createGladiatroolState } from "./gladiatrool";
 import { createGladiatroolOpenState } from "./gladiatroolOpen";
 import { createDemonisHdvState } from "./hdv";
+import { createLeagueState } from "./league";
 import { IDLE_AUTOPILOT, NO_ARCHIMONSTERS } from "./navigation";
 import { createQuestsState } from "./quests";
 import type {
@@ -113,6 +114,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
       dualClass: null,
       prestige: null,
       donations: createDonationsState(),
+      league: createLeagueState(),
       gladiatrool: createGladiatroolState(),
       gladiatroolOpen: createGladiatroolOpenState(),
       edges: null,
