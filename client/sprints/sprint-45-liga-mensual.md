@@ -1,6 +1,6 @@
 # Sprint 45: liga mensual
 
-**Estado:** PENDIENTE. Fase W10. **Depende de:** sprint 44.
+**Estado:** HECHO (6-nov-2026, informe en `reports/sprint-45.md`). Fase W10. **Depende de:** sprint 44.
 **Ejecutor:** SONNET; OPUS para la puntuación.
 
 ## Objetivo

@@ -1,6 +1,6 @@
 # Sprint 44: Kolizeum con fantasmas
 
-**Estado:** PENDIENTE. Fase W10. **Depende de:** sprint 40 (sin agresiones).
+**Estado:** HECHO (6-nov-2026, informe en `reports/sprint-44.md`). Fase W10. **Depende de:** sprint 40 (sin agresiones).
 **Ejecutor:** OPUS para el diseño y la IA; SONNET para protocolo, UI y tests.
 
 ## Objetivo

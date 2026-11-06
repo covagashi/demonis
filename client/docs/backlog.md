@@ -744,3 +744,15 @@ Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son de
 - **Prueba real de Ko-fi en la VPS** (deuda, usuario 5-nov-2026): token y URL en el
   `config.properties` de la VPS, `pippop.shop/kofi.php` apuntando al game nuevo, donación de prueba
   y compra. Detalle en la T7 de `sprints/sprint-43-publicacion-web.md`.
+
+## Sprints 44 y 45
+
+- **Fantasma con arma e invocaciones:** `IAGhost` solo usa hechizos de ataque, buffs y curas; el
+  arma va equipada por el aspecto y no invoca.
+- **Montura en el aspecto del fantasma:** el clon no la lleva (sus estadísticas sí cuentan).
+- **Equilibrio de la IA** (decisión 6 del sprint 44): cuando haya jugadores, mirar con `.liga stats`
+  si los atacantes ganan a los fantasmas mucho más de la mitad de las veces y mejorar la IA.
+- **Icono de la fila «Kolizeum»** del menú «+»: provisional (`general.webp`).
+- **Francés de las claves de la liga:** `fr.json` cae a español.
+- **Kolizeum por equipos con fantasmas:** descartado para la liga (usuario, 6-nov-2026: solo 1
+  contra 1); si se quiere, sería otro sprint.

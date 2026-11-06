@@ -51,9 +51,11 @@ implementan contra este documento y contra `server/game/src/feature/league/Leagu
 | 4 | Diamante | 1550 a 1699 | 9 |
 | 5 | Leyenda | 1700 o más | 10 |
 
-Las alas (sprint 45, T3): con `league.enabled`, `Player.getGrade()` de un personaje alineado
+Las alas (sprint 45, T3): con `league.enabled`, `Player.getWingGrade()` de un personaje alineado
 devuelve el grado de su división en la temporada en curso; sin combates en la temporada, el de
-Bronce. El honor sigue congelado (sprint 40) y no cuenta. Neutrales: 0, como antes.
+Bronce. Solo se usa para pintar las alas (`GM` en el mapa y en combate, y el fantasma). El resto del
+juego que mira el grado (salir de prisión, bonus de conquista, condiciones `PP` de objetos y
+misiones) sigue con `getGrade()`, que sale del honor, congelado desde el sprint 40. Neutrales: 0.
 
 ### Temporadas
 
@@ -83,6 +85,8 @@ Bronce. El honor sigue congelado (sprint 40) y no cuenta. Neutrales: 0, como ant
 - Reinicio parcial: para cada personaje con fila, `nuevo = 1000 + trunc((viejo - 1000) / 2)`;
   victorias, derrotas y combates de la temporada a 0.
 - Si el personaje o la cuenta ya no existen, se salta su recompensa y se anota en `audit.league`.
+- `.liga cerrar` (pruebas) cierra la temporada activa y abre la del mes siguiente: no se puede
+  reabrir la misma, así que la liga queda un mes adelantada hasta que el calendario la alcance.
 
 ### Límites y anti abuso (sprint 45, T5)
 
@@ -91,7 +95,10 @@ Bronce. El honor sigue congelado (sprint 40) y no cuenta. Neutrales: 0, como ant
 - **Defensas al día**: un fantasma defiende como mucho 5 veces al día; después no se elige.
 - **Rival repetido**: la misma pareja de personajes no pelea más de 3 veces al día, en vivo ni
   contra fantasma. Ni contra un personaje de la misma cuenta.
-- **Misma IP**: dos jugadores en vivo con la misma IP no se emparejan.
+- **Misma IP**: dos jugadores en vivo con la misma IP no se emparejan, salvo con
+  `league.same_ip_allowed=true` (solo el Docker de pruebas, donde los bots salen de 127.0.0.1).
+- Los contadores del día (ataques, defensas, parejas) se rehacen desde `pippop_league_fights` al
+  arrancar el game y después viven en memoria.
 - **Cuentas que se dejan ganar**: al acabar cada combate en vivo, si la pareja lleva 5 o más
   combates en la temporada y uno ganó el 90 % o más, o si el perdedor acabó un combate sin lanzar
   ningún hechizo, se escribe una línea `sospecha` en `audit.league` (logs JSON del sprint 41). No se
@@ -101,7 +108,8 @@ Bronce. El honor sigue congelado (sprint 40) y no cuenta. Neutrales: 0, como ant
 
 - `YKZ|J` entra en la cola puntuada. Rechazos (`YKZ|X|<código>`): `disabled`, `level` (menos de
   20), `limit` (20 ataques hoy), `fight` (en combate o en otra cola, incluida `.kolizeum`), `busy`
-  (intercambio, diálogo o similar), `queued` (ya está en la cola).
+  (intercambio abierto, duelo pendiente, muerto o en forma de fantasma de Dofus), `queued` (ya está
+  en la cola). `away` no cuenta: el game lo pone a `true` en cada desplazamiento.
 - Cada 2 segundos, la cola empareja en vivo: diferencia de nivel como mucho
   `max(10, nivel * 15 %)` y de Elo como mucho `200 + 10 por segundo esperado` (del que más lleva),
   respetando los límites de arriba. Gana la pareja con menos diferencia de Elo.
@@ -124,7 +132,8 @@ Bronce. El honor sigue congelado (sprint 40) y no cuenta. Neutrales: 0, como ant
 
 - Se guarda, con versión creciente por personaje, cuando cambia algo de lo que lleva: al guardar el
   personaje (`playerData.update`) se calcula un hash del contenido y solo se inserta una versión
-  nueva si cambió. También al entrar en la cola.
+  nueva si cambió. También al entrar en la cola y al configurar el fantasma (`YKZ|C`), que además
+  crea su fila en la liga: desde ese momento el personaje puede salir como rival fantasma.
 - Contenido (JSON en `payload`): nivel, clase, sexo, gfx, tamaño, colores, nombre, alineamiento y
   grado, estadísticas base y totales con equipo (las de `getTotalStats` sin buffs), vida máxima,
   objetos equipados (plantilla, posición y efectos, para el aspecto `GM` y para las armas), hechizos
@@ -154,6 +163,12 @@ Perfil que elige el dueño (`YKZ|C`), por defecto `a`:
   tenga a tiro y gasta los PM en alejarse a una celda sin línea de visión del rival si puede.
 - `r` **a distancia**: ataca desde el máximo alcance; antes del ataque se coloca a ese alcance y
   después huye con los PM sobrantes.
+
+Los hechizos se clasifican por sus efectos: ataque (daño 82, 85 a 89, 91 a 100 y 275 a 279,
+ordenados por daño medio), cura (81, 108, 143), buff (subidas de características) y movimiento
+(4, 5, 6, 8). No relanza un buff que siga activo y solo se buffa si le quedan PA para el ataque más
+barato. Para acercarse busca casilla por la distancia andando (rodea muros y combatientes). No
+ataca con el arma ni invoca.
 
 Además, hasta 3 **hechizos prioritarios** (ids de hechizos que tenga el personaje): en cada
 decisión de ataque se prueban primero, en ese orden. Todos los demás hechizos del personaje están
@@ -217,7 +232,7 @@ ninguno de esos caracteres.
 | `YKZ\|E\|<modo>\|<ganado>\|<cambio>\|<elo>\|<división>` | Resultado para el atacante o el jugador en vivo: ganado `1`/`0`, cambio con signo (`+12`, `-9`) |
 | `YKZ\|D\|<atacante>\|<clase>\|<nivel>\|<ganado>\|<cambio>\|<elo>\|<división>` | Una defensa de mi fantasma recién acabada (si estoy conectado); ganado es del fantasma |
 | `YKZ\|L\|<defensas>` | Defensas no vistas: cada una `<fecha epoch s>;<atacante>;<clase>;<nivel>;<ganado>;<cambio>`, separadas por `~`; vacío si no hay |
-| `YKZ\|T\|<ámbito>\|<filtro>\|<página>\|<total>\|<filas>` | Clasificación: cada fila `<posición>;<idPersonaje>;<nombre>;<clase>;<nivel>;<elo>;<división>;<victorias>;<derrotas>` separadas por `~` |
+| `YKZ\|T\|<ámbito>\|<filtro>\|<página>\|<total>\|<filas>` | Clasificación; `total` es el número de filas del ámbito y la posición es la de dentro del ámbito (división o clase), no la general. Cada fila `<posición>;<idPersonaje>;<nombre>;<clase>;<nivel>;<elo>;<división>;<victorias>;<derrotas>` separadas por `~` |
 | `YKZ\|P\|<idPersonaje>\|<nombre>\|<clase>\|<nivel>\|<elo>\|<división>\|<victorias>\|<derrotas>\|<histórico>` | Perfil; histórico: `<temporada>;<división>;<posición>` separados por `~`, de la más reciente a la más vieja, como mucho 12 |
 | `YKZ\|X\|<código>` | Rechazo o aviso: `disabled`, `level`, `limit`, `fight`, `busy`, `queued`, `none` (sin rival tras 5 minutos), `notfound` (perfil o página) |
 
@@ -233,4 +248,5 @@ Con el comando `POINTS` (el mismo de las donaciones): `.liga sospechas`, `.liga 
 
 `game/config.properties`: `league.enabled` (por defecto `false`; el Docker de pruebas lo pone a
 `true`), `league.queue.wait_seconds` (30), `league.attacks.per_day` (20),
-`league.defenses.per_day` (5), `league.min_level` (20).
+`league.defenses.per_day` (5), `league.min_level` (20) y `league.same_ip_allowed` (`false`; el
+Docker de pruebas lo pone a `true`).
