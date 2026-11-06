@@ -39,6 +39,7 @@ fun Player.OnJoinGame() {
     if(!feature.gladiatrool.GladiaRuntime.login(this))return
     feature.telemetry.PlaySessions.start(this)
     feature.donations.Donations.onJoin(this)
+    feature.league.League.onJoin(this) // Sprint 45: R, C y L de la liga.
     if (this.isShowSeller()) {
         this.setShowSeller(false)
         World.world.removeSeller(this.getId(), this.getCurMap().getId())

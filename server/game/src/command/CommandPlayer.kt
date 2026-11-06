@@ -73,6 +73,7 @@ class CommandPlayer {
             if (feature.frigost.FrigostExploration.command(player, msg)) return true // Upstream 1.8.102 (CommandPlayer.java:54).
             if (feature.runeshield.RuneShieldSystem.command(player, msg)) return true // Upstream 1.8.102 (CommandPlayer.java:55).
             if (feature.donations.Donations.command(player, msg)) return true // Sprint 42.
+            if (feature.league.League.command(player, msg)) return true // Sprint 45.
             if (".fouiller".equals(msg.trim(), ignoreCase = true)) {
                 feature.frigost.quests.FrigostQuestRuntime.search(player)
                 return true

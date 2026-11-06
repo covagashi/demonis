@@ -58,6 +58,13 @@ class Config private constructor() {
     var DONATIONS_POINTS_PER_EURO: Int = 0
     var DONATIONS_HTTP_PORT: Int = 0
 
+    /** Sprints 44 y 45: Kolizeum 1 contra 1 con fantasmas y liga mensual (`docs/pvp-fantasma.md`). */
+    var LEAGUE_ENABLED: Boolean = false
+    var LEAGUE_QUEUE_WAIT_SECONDS: Int = 0
+    var LEAGUE_ATTACKS_PER_DAY: Int = 0
+    var LEAGUE_DEFENSES_PER_DAY: Int = 0
+    var LEAGUE_MIN_LEVEL: Int = 0
+
     var WORLD_BOTS_ENABLED: Boolean = false
     var WORLD_BOTS_MAX_GLOBAL: Int = 0
     var WORLD_BOTS_MAX_PER_MAP: Int = 0
@@ -197,6 +204,12 @@ class Config private constructor() {
         this.KOFI_URL = strOrDefault("donations.kofi.url", "")
         this.DONATIONS_POINTS_PER_EURO = intOrDefault("donations.points_per_euro", feature.donations.Donations.DEFAULT_POINTS_PER_EURO)
         this.DONATIONS_HTTP_PORT = intOrDefault("donations.http.port", feature.donations.Donations.DEFAULT_HTTP_PORT)
+
+        this.LEAGUE_ENABLED = boolOrDefault("league.enabled", false)
+        this.LEAGUE_QUEUE_WAIT_SECONDS = intOrDefault("league.queue.wait_seconds", feature.league.League.DEFAULT_WAIT_SECONDS)
+        this.LEAGUE_ATTACKS_PER_DAY = intOrDefault("league.attacks.per_day", feature.league.League.DEFAULT_ATTACKS_PER_DAY)
+        this.LEAGUE_DEFENSES_PER_DAY = intOrDefault("league.defenses.per_day", feature.league.League.DEFAULT_DEFENSES_PER_DAY)
+        this.LEAGUE_MIN_LEVEL = intOrDefault("league.min_level", feature.league.League.DEFAULT_MIN_LEVEL)
 
         this.WORLD_BOTS_ENABLED = boolOrDefault("bots.world.enabled", true)
         this.WORLD_BOTS_MAX_GLOBAL = intOrDefault("bots.world.maxGlobal", 20)

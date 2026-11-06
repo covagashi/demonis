@@ -42,6 +42,7 @@ class DemonisPackets(private val client: GameClient) {
         if (packet.startsWith("YCF|")) { feature.craft.BankCraftRuntime.receive(this.player, packet); return; } // Upstream 1.8.102 (GameClient.java:388).
         if (packet.startsWith("YPR|")) { feature.prestige.PrestigeRuntime.receive(this.player, packet); return; }
         if (packet.startsWith("YGA|")) { feature.gladiatrool.GladiaProtocol.receive(this.player, packet); return; }
+        if (packet.startsWith("YKZ|")) { this.player?.let { feature.league.League.receive(it, packet) }; return; } // Sprints 44 y 45.
         if (packet.startsWith("YHV|")) { feature.hdv.HdvHistoryProtocol.receive(this.player, packet); return; }
         if (packet.startsWith("YHM|")) { feature.hdv.HdvMarketProtocol.receive(this.player, packet); return; }
         if (packet.startsWith("YIS|")) { `object`.ItemSetPreview.receive(this.player, packet); return; }

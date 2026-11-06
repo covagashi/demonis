@@ -91,3 +91,62 @@ CREATE TABLE IF NOT EXISTS demonis_login.pippop_donations (
   KEY `account_status` (`account_id`, `status`),
   KEY `status` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Liga mensual del Kolizeum 1 contra 1 (sprints 44 y 45, docs/pvp-fantasma.md). El game crea las
+-- tablas al arrancar si faltan (feature/league/SqlLeagueStore.kt); aquí, para una BD nueva.
+CREATE TABLE IF NOT EXISTS demonis_game.pippop_league_players (
+  `player_id` int(11) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `rating` int(11) NOT NULL DEFAULT 1000,
+  `fights` int(11) NOT NULL DEFAULT 0,
+  `wins` int(11) NOT NULL DEFAULT 0,
+  `losses` int(11) NOT NULL DEFAULT 0,
+  `season` varchar(7) NOT NULL DEFAULT '',
+  `ai_profile` char(1) NOT NULL DEFAULT 'a',
+  `ai_spells` varchar(32) NOT NULL DEFAULT '',
+  `updated_at` datetime NOT NULL,
+  PRIMARY KEY (`player_id`),
+  KEY `account` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS demonis_game.pippop_league_fights (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `season` varchar(7) NOT NULL,
+  `started_at` datetime NOT NULL,
+  `duration_ms` bigint(20) NOT NULL DEFAULT 0,
+  `mode` varchar(5) NOT NULL,
+  `attacker_id` int(11) NOT NULL,
+  `attacker_account` int(11) NOT NULL,
+  `defender_id` int(11) NOT NULL,
+  `defender_account` int(11) NOT NULL,
+  `winner_id` int(11) NOT NULL,
+  `attacker_before` int(11) NOT NULL,
+  `attacker_after` int(11) NOT NULL,
+  `defender_before` int(11) NOT NULL,
+  `defender_after` int(11) NOT NULL,
+  `snapshot_version` int(11) NOT NULL DEFAULT 0,
+  `seed` bigint(20) NOT NULL,
+  `attacker_spells` int(11) NOT NULL DEFAULT 0,
+  `defender_spells` int(11) NOT NULL DEFAULT 0,
+  `defender_seen` tinyint(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `defender_seen` (`defender_id`, `defender_seen`),
+  KEY `attacker_time` (`attacker_id`, `started_at`),
+  KEY `season` (`season`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS demonis_game.pippop_league_seasons (
+  `id` varchar(7) NOT NULL,
+  `opened_at` datetime NOT NULL,
+  `closed_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS demonis_game.pippop_league_history (
+  `season` varchar(7) NOT NULL,
+  `player_id` int(11) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `position` int(11) NOT NULL,
+  `rating` int(11) NOT NULL,
+  `division` tinyint(4) NOT NULL,
+  `wins` int(11) NOT NULL,
+  `losses` int(11) NOT NULL,
+  `points` int(11) NOT NULL,
+  PRIMARY KEY (`season`, `player_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

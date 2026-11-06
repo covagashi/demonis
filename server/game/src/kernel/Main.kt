@@ -62,6 +62,11 @@ class Main {
         game.GameMetrics.start()
         feature.telemetry.PlaySessions.recoverOpen()
         feature.donations.Donations.start()
+        // Sprint 45: liga mensual. El combate puntuado (sprint 44) pone LeagueHooks.starter y .snapshots.
+        if (feature.league.League.start()) {
+            feature.league.LeagueHooks.listener = feature.league.League
+            feature.league.LeagueHooks.wings = feature.league.League
+        }
         logger.info("Server is ready ! Waiting for connection..\n")
 
         while (Config.INSTANCE.isRunning) {
