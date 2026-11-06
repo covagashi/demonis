@@ -20,7 +20,8 @@ def main():
     g.send("BASAVE")
     while time.time() - t < 300:
         p = g.recv_pkt(5)
-        if p and "Sauvegarde" in p:
+        # «¡Guardado lanzado!» desde el sprint 46 (antes «Sauvegarde ...»); Im1165 es el fin del guardado.
+        if p and ("Sauvegarde" in p or "Guardado" in p or p.startswith("Im1165")):
             print("PASS: primer guardado en %.1f s" % (time.time() - t))
             return 0
     print("FAIL: el guardado no responde en 300 s")

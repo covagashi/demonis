@@ -37,8 +37,9 @@ def main():
     print("creado: bouclier %d, rareza %s, capacidad %s unidades" % (guid, tier, capacity))
 
     g.send("BM*|.bouclier info %d|" % guid)
-    info = [p for p in g.drain(3) if "Bouclier Runique #%d" % guid in p]
-    assert info and "pique" in info[0] and "capacit" in info[0], "sin descripción del bouclier: %s" % info
+    # Textos en español desde el sprint 46 («Escudo Rúnico #<guid> · Épica · capacidad ...»).
+    info = [p for p in g.drain(3) if "Escudo Rúnico #%d" % guid in p]
+    assert info and "Épica" in info[0] and "capacidad" in info[0], "sin descripción del bouclier: %s" % info
     print("info:", re.sub(r"<[^>]+>", "", info[0])[2:120])
 
     g.send("OM%d|15|1" % guid)

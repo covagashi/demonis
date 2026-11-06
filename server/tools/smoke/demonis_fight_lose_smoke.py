@@ -9,7 +9,7 @@ Al final devuelve la energía perdida (ENERGIE) y la vida (LIFE 100).
 
 Variables: DLOGIN_HOST, DLOGIN_PORT, DACCOUNT, DPASS, DCHAR.
 """
-import os
+import os, re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -76,9 +76,10 @@ def main():
     gdm = [hit]
     g.send("GI")  # información del mapa de reaparición
     got += g.drain(3)
-    # Sonda: ENERGIE suma 0 y su mensaje dice la energía actual ("... de Mully e <energía>.").
+    # Sonda: ENERGIE suma 0 y su mensaje dice la energía actual ("Has fijado la energía de Mully a
+    # <energía>." desde el sprint 46): se toma el último número.
     probe = console_text(admin(g, "ENERGIE 0 %s" % NAME, 2))
-    energy1 = next((int(t.rstrip(".").split(" e ")[-1]) for t in probe if "energía" in t), None)
+    energy1 = next((int(re.findall(r"\d+", t)[-1]) for t in probe if "energía" in t and re.search(r"\d", t)), None)
     assert energy1 == energy0 - lost, "energía antes %s, perdida %s, después %s" % (energy0, lost, energy1)
     admin(g, "ENERGIE %d %s" % (energy0 - energy1, NAME), 2)
     admin(g, "LIFE 100", 2)
