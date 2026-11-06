@@ -34,7 +34,7 @@ import kernel.Constant;
 import java.util.*;
 import java.util.stream.Collectors;
 import client.parsecolortomount
-import client.getGrade
+import client.getWingGrade
 import client.getValueOfClassObject
 import client.getObjetByPos
 import client.getInitiative
@@ -1689,7 +1689,7 @@ class Fighter : Comparable<Fighter> {
                 str.append(perso.getLevel()).append(";")
                 str.append(perso.get_align()).append(",")
                 str.append("0").append(",")
-                str.append((if (perso.is_showWings()) perso.getGrade() else "0")).append(",")
+                str.append((if (perso.is_showWings()) perso.getWingGrade() else "0")).append(",")
                 str.append(perso.getLevel() + perso.getId())
                 if (perso.is_showWings() && perso.getDeshonor() > 0) {
                     str.append(",")

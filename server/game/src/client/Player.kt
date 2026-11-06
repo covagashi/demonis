@@ -208,7 +208,7 @@ return (i2).toString()+ "|0"
         var alvl = 0
         if ((P.get_align()).toInt() != 0 && P._showWings) {
             showWings = 1
-            alvl = P.getGrade()
+            alvl = P.getWingGrade()
         }
         var mountID = -1
         if (P.getMount() != null) {

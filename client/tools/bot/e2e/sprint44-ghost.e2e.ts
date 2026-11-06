@@ -1,27 +1,21 @@
 /**
- * E2E del sprint 44 (Kolizeum con fantasmas) contra Demonis REAL en docker, con `dctest1`/Dcuno
- * (MJ) y `dctest2`/Dcdos. Proyecto Vitest `e2e` (`pnpm exec vitest run --project e2e sprint44`);
- * `pnpm check` no lo ejecuta. NO SE HA EJECUTADO: lo escribió `s44_cliente` mientras el servidor de
- * la liga (`server/game/src/feature/league/`) aún no existía; hay que pasarlo en cuanto el Docker
- * de `server/` lo traiga. Protocolo: `docs/pvp-fantasma.md`, «Protocolo».
+ * E2E del sprint 44 (Kolizeum con fantasmas) contra Demonis REAL en docker. Proyecto Vitest `e2e`
+ * (`pnpm exec vitest run --project e2e sprint44`); `pnpm check` no lo ejecuta. Protocolo:
+ * `docs/pvp-fantasma.md`, «Protocolo».
  *
- * Requisitos del servidor de pruebas (`game/config.properties` del Docker):
- *  - `league.enabled=true` y `league.queue.wait_seconds=30` (los de fábrica del Docker de pruebas).
- *  - Para el caso (b), que dos bots de la misma máquina puedan emparejarse en vivo: la regla
- *    «misma IP no se empareja» (`docs/pvp-fantasma.md`, «Límites y anti abuso») tiene que estar
- *    apagada en ese Docker. Si no hay interruptor, el caso (b) no puede pasar desde un solo equipo.
+ * Requisitos del servidor de pruebas (`game/config.properties` del Docker): `league.enabled=true`,
+ * `league.queue.wait_seconds=30` y `league.same_ip_allowed=true` (los bots salen todos de
+ * 127.0.0.1 y la regla «misma IP no se empareja» impediría el caso en vivo).
  *
- * Personajes: nivel 20 o más (mínimo de la liga) y del mismo rango de nivel
- * (`max(10, nivel * 15 %)`). El test sube a Dcuno y a Dcdos a nivel 30 con `LEVEL` desde Dcuno
- * (MJ) y los deja así: `resetCharacter` no baja el nivel. Cada combate cuenta como ataque del día
- * (20 por personaje, `league.attacks.per_day`): tras unas cuantas ejecuciones seguidas hay que
- * esperar al día siguiente o subir el límite del Docker. El Elo se iguala a 1000 con
- * `.liga elo` (comando `POINTS`) para que la ventana de emparejamiento no lo impida.
+ * Personajes: `dctest1`/Dcuno (MJ, nivel 200) solo administra, porque `LEVEL` no baja niveles.
+ * Pelean `dctest2`/Dcdos y `dctest3`/Dctres, subidos a nivel 30 (mínimo de la liga 20, mismo
+ * rango de nivel) y con el Elo igualado a 1000 con `.liga elo` (comando `POINTS`). Cada ejecución
+ * gasta 2 de los 20 ataques diarios de Dcdos y 1 de Dctres.
  *
- *  (a) Solo Dcuno entra en la cola. A los ~30 s recibe `YKZ|M|ghost|...` (el fantasma es el de
- *      Dcdos, que está conectado y fuera de la cola), pelea (pasa turnos hasta que acaba) y recibe
- *      `YKZ|E`. Dcdos recibe `YKZ|D` con el resultado de la defensa de su fantasma.
- *  (b) Dcuno y Dcdos entran a la vez: los dos reciben `YKZ|M|live|...` con el otro como rival y,
+ *  (a) Solo Dcdos entra en la cola. A los ~30 s recibe `YKZ|M|ghost|...` (el fantasma es el de
+ *      Dctres, que está conectado y fuera de la cola), pelea (pasa turnos hasta que acaba) y recibe
+ *      `YKZ|E`. Dctres recibe `YKZ|D` con el resultado de la defensa de su fantasma.
+ *  (b) Dcdos y Dctres entran a la vez: los dos reciben `YKZ|M|live|...` con el otro como rival y,
  *      al acabar, `YKZ|E` con modo `live`.
  */
 
@@ -45,28 +39,40 @@ const GHOST_WAIT_MS = 30_000 + 15_000;
 const FIGHT_MS = 5 * 60_000;
 
 async function prepare(t: Team): Promise<void> {
-  await admin(t.a, `LEVEL ${LEVEL} Dcuno`, { quietMs: 500 });
+  // Dcuno (MJ, nivel 200) solo administra: `LEVEL` no baja niveles, así que pelean Dcdos y Dctres.
   await admin(t.a, `LEVEL ${LEVEL} Dcdos`, { quietMs: 500 });
-  await t.a.waitForState((s) => (s.character?.level ?? 0) >= LEVEL, {
-    timeoutMs: 5_000,
-  });
+  await admin(t.a, `LEVEL ${LEVEL} Dctres`, { quietMs: 500 });
   await t.b.waitForState((s) => (s.character?.level ?? 0) >= LEVEL, {
     timeoutMs: 5_000,
   });
+  await t.c.waitForState((s) => (s.character?.level ?? 0) >= LEVEL, {
+    timeoutMs: 5_000,
+  });
   // Mismo Elo para los dos; el comando solo existe con la liga encendida.
-  sendBM(t.a, ".liga elo Dcuno 1000");
-  await sleep(t.h, 600);
   sendBM(t.a, ".liga elo Dcdos 1000");
   await sleep(t.h, 600);
-  // El fantasma de Dcdos existe desde que tiene configuración: el perfil guarda la instantánea.
-  const info = t.b.mark();
-  expect(t.b.do({ type: "leagueInfo" }).ok).toBe(true);
-  await waitLine(t.b, /^YKZ\|R\|/, info);
-  const config = t.b.mark();
-  expect(t.b.do({ type: "leagueConfigure", profile: "a", spells: [] }).ok).toBe(
+  sendBM(t.a, ".liga elo Dctres 1000");
+  await sleep(t.h, 600);
+  // El fantasma de Dctres existe desde que tiene fila en la liga (la configuración la crea) e
+  // instantánea (se guarda al guardar el personaje, también tras `LEVEL`).
+  const info = t.c.mark();
+  expect(t.c.do({ type: "leagueInfo" }).ok).toBe(true);
+  await waitLine(t.c, /^YKZ\|R\|/, info);
+  const config = t.c.mark();
+  expect(t.c.do({ type: "leagueConfigure", profile: "a", spells: [] }).ok).toBe(
     true,
   );
-  await waitLine(t.b, /^YKZ\|C\|a\|/, config);
+  await waitLine(t.c, /^YKZ\|C\|a\|/, config);
+}
+
+/** Con `DC_E2E_DUMP=1`, vuelca las líneas de la liga y del combate (para depurar). */
+function dump(t: Team): void {
+  if (process.env.DC_E2E_DUMP !== "1") return;
+  for (const e of entries(t, 0)) {
+    if (/^(YKZ|GJK|GE|GTS|GTF|GA|GIC|GS)/.test(e.line)) {
+      console.log("DUMP", JSON.stringify(e));
+    }
+  }
 }
 
 /** Pasa el turno hasta que la pelea acaba (el servidor la cierra con `GE`). */
@@ -96,8 +102,9 @@ describe("sprint44", () => {
   it(
     "sprint44 ghost fight when nobody else is queued",
     async () => {
-      const t = await openTeam({ accounts: 2, heroes: false });
-      const { a, b } = t;
+      const t = await openTeam({ accounts: 3, heroes: false });
+      const a = t.b;
+      const b = t.c;
       try {
         await prepare(t);
 
@@ -115,7 +122,7 @@ describe("sprint44", () => {
           "in",
           GHOST_WAIT_MS,
         );
-        expect(match.line).toContain("|Dcdos|");
+        expect(match.line).toContain("|Dctres|");
         expect(a.state.demonis.league.match?.mode).toBe("ghost");
         // `M` llega antes del `GJK` del combate.
         const gjk = await waitLine(a, /^GJK/, mark);
@@ -136,12 +143,12 @@ describe("sprint44", () => {
         // El dueño del fantasma, conectado, recibe la defensa con el atacante y el cambio de Elo.
         const defense = await waitLine(
           b,
-          /^YKZ\|D\|Dcuno\|\d+\|\d+\|[01]\|[+-]\d+\|\d+\|[0-5]$/,
+          /^YKZ\|D\|Dcdos\|\d+\|\d+\|[01]\|[+-]\d+\|\d+\|[0-5]$/,
           markOwner,
           "in",
           30_000,
         );
-        expect(b.state.demonis.league.liveDefenses[0]?.attacker).toBe("Dcuno");
+        expect(b.state.demonis.league.liveDefenses[0]?.attacker).toBe("Dcdos");
         // El resultado del atacante y de la defensa son las dos caras de la misma pelea.
         const won = /^YKZ\|E\|ghost\|([01])\|/.exec(result.line)?.[1];
         const ghostWon = /^YKZ\|D\|[^|]+\|\d+\|\d+\|([01])\|/.exec(
@@ -154,6 +161,7 @@ describe("sprint44", () => {
           timeoutMs: 10_000,
         });
       } finally {
+        dump(t);
         await closeTeam(t);
       }
     },
@@ -163,8 +171,9 @@ describe("sprint44", () => {
   it(
     "sprint44 live fight when two compatible players queue together",
     async () => {
-      const t = await openTeam({ accounts: 2, heroes: false });
-      const { a, b } = t;
+      const t = await openTeam({ accounts: 3, heroes: false });
+      const a = t.b;
+      const b = t.c;
       try {
         await prepare(t);
 
@@ -177,14 +186,14 @@ describe("sprint44", () => {
         const [matchA, matchB] = await Promise.all([
           waitLine(
             a,
-            /^YKZ\|M\|live\|\d+\|Dcdos\|\d+\|\d+\|\d+\|[0-5]$/,
+            /^YKZ\|M\|live\|\d+\|Dctres\|\d+\|\d+\|\d+\|[0-5]$/,
             markA,
             "in",
             20_000,
           ),
           waitLine(
             b,
-            /^YKZ\|M\|live\|\d+\|Dcuno\|\d+\|\d+\|\d+\|[0-5]$/,
+            /^YKZ\|M\|live\|\d+\|Dcdos\|\d+\|\d+\|\d+\|[0-5]$/,
             markB,
             "in",
             20_000,
@@ -221,6 +230,7 @@ describe("sprint44", () => {
           ),
         ).toEqual([]);
       } finally {
+        dump(t);
         await closeTeam(t);
       }
     },

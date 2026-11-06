@@ -103,7 +103,7 @@ fun Player.parseToGM(): String {
         str.append(";").append(this.getSexe()).append(";")
         str.append(_align).append(",")
         str.append("0").append(",") //FIXME:?
-        str.append(if (_showWings) getGrade() else "0").append(",")
+        str.append(if (_showWings) getWingGrade() else "0").append(",")
         str.append(this.getLevel() + this.getId())
         if (_showWings && _deshonor > 0) {
             str.append(",")

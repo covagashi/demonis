@@ -63,6 +63,41 @@ class GhostBrainTest {
     }
 
     @Test
+    fun `clasifica los hechizos del Yopuka por sus efectos`() {
+        val e = GhostBrain::EffectView
+        // Presión: daño tierra 5 a 9 (media 7) -> ataque.
+        assertEquals(Kind.ATTACK to 7, GhostBrain.classify(listOf(e(97, 7, 0))))
+        // Cortar: daño aire y quita PM -> ataque por el daño.
+        assertEquals(Kind.ATTACK to 5, GhostBrain.classify(listOf(e(99, 5, 0), e(127, 1, 1))))
+        // Amplificación, Compulsión y Guía de valentía: +daños con duración -> buff, nunca ataque.
+        assertEquals(Kind.BUFF, GhostBrain.classify(listOf(e(112, 1, 1))).first)
+        assertEquals(Kind.BUFF to 10, GhostBrain.classify(listOf(e(112, 2, 5))))
+        // Salto: teletransporte -> movimiento.
+        assertEquals(Kind.MOVE, GhostBrain.classify(listOf(e(4, 0, 0))).first)
+        assertEquals(Kind.HEAL, GhostBrain.classify(listOf(e(108, 20, 0))).first)
+        assertEquals(Kind.INVOCATION, GhostBrain.classify(listOf(e(181, 1, 0))).first)
+        assertEquals(Kind.OTHER, GhostBrain.classify(listOf(e(127, 1, 1))).first)
+        assertEquals(Kind.OTHER, GhostBrain.classify(emptyList()).first)
+    }
+
+    @Test
+    fun `los buffs dejan PA para atacar`() {
+        // Ataque más barato: 3 PA (142 y 161).
+        assertTrue(GhostBrain.canAffordBuff(6, 2, SPELLS))
+        assertTrue(GhostBrain.canAffordBuff(6, 3, SPELLS))
+        assertTrue(!GhostBrain.canAffordBuff(6, 4, SPELLS))
+        assertTrue(!GhostBrain.canAffordBuff(4, 2, SPELLS))
+        // Sin ataques, el buff solo necesita sus propios PA.
+        assertTrue(GhostBrain.canAffordBuff(2, 2, SPELLS.filter { it.kind != Kind.ATTACK }))
+    }
+
+    @Test
+    fun `el alcance de acercarse ignora los de alrededor del lanzador`() {
+        val around = SpellView(145, Kind.ATTACK, 5, 0, 0, 20000)
+        assertEquals(1..1, GhostBrain.attackRange(GhostBrain.attackOrder(SPELLS + around, emptyList()), 6))
+    }
+
+    @Test
     fun `planes de los tres perfiles`() {
         assertEquals(listOf(Step.BUFF, Step.APPROACH_RANGE, Step.ATTACK, Step.APPROACH_CLOSE, Step.ATTACK), GhostBrain.plan('a', 100, true, true))
         assertEquals(listOf(Step.APPROACH_RANGE, Step.ATTACK, Step.APPROACH_CLOSE, Step.ATTACK), GhostBrain.plan('a', 100, false, true))
@@ -109,6 +144,14 @@ class GhostBrainTest {
         // Si lo mejor es quedarse, no se mueve.
         assertNull(GhostBrain.chooseCell(Step.KEEP_MAX_RANGE, CELLS, 7..7, r))
         assertNull(GhostBrain.chooseCell(Step.FLEE, listOf(CellView(200, 0, 3, true)), null, r))
+    }
+
+    @Test
+    fun `acercarse rodea los muros por el camino andando`() {
+        // 230 está más cerca en línea recta pero detrás de un muro; por 186 se llega antes andando.
+        val cells = listOf(CellView(200, 0, 8, false, 14), CellView(230, 2, 5, false, 15), CellView(186, 3, 7, false, 9))
+        assertEquals(186, GhostBrain.chooseCell(Step.APPROACH_RANGE, cells, 1..2, Random(3)))
+        assertEquals(186, GhostBrain.chooseCell(Step.APPROACH_CLOSE, cells, null, Random(3)))
     }
 
     @Test

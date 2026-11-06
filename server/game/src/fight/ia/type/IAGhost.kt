@@ -1,6 +1,7 @@
 package fight.ia.type
 
 import area.map.GameCase
+import common.Formulas
 import common.PathFinding
 import feature.league.GhostConfig
 import feature.league.ghost.GhostBrain
@@ -11,7 +12,6 @@ import fight.Fight
 import fight.Fighter
 import fight.canCastSpell1
 import fight.ia.AbstractNeedSpell
-import fight.ia.util.Function
 import fight.onFighterDeplace
 import fight.spells.EffectConstant
 import fight.spells.SpellGrade
@@ -77,7 +77,7 @@ class IAGhost(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(f
     private fun support(kind: Kind): Int {
         val cell = fighter.getCell() ?: return 0
         for (v in GhostBrain.supportOrder(views, kind)) {
-            if (v.id in supportCast) continue
+            if (!supportWorth(v)) continue
             if (cast(v.id, cell)) {
                 supportCast += v.id
                 return waitFor(v.id)
@@ -88,12 +88,16 @@ class IAGhost(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(f
 
     private fun attack(): Int {
         val self = fighter.getCell() ?: return 0
+        val map = fight.getMap()
         for (enemy in enemiesInOrder()) {
             val cell = enemy.getCell() ?: continue
+            val near = PathFinding.getDistanceBetween(map, self.getId(), cell.getId()) <= SELF_AREA
             for (v in attackOrder) {
                 val support = v.kind == Kind.BUFF || v.kind == Kind.HEAL
-                if (support && v.id in supportCast) continue
-                if (cast(v.id, if (support) self else cell)) {
+                // Los de alcance 0 (Espada divina) pegan alrededor del lanzador: solo con el rival al lado.
+                val aroundSelf = v.kind == Kind.ATTACK && v.maxPo == 0
+                val usable = if (support) supportWorth(v) else !aroundSelf || near
+                if (usable && cast(v.id, if (support || aroundSelf) self else cell)) {
                     if (support) supportCast += v.id
                     return waitFor(v.id)
                 }
@@ -108,13 +112,39 @@ class IAGhost(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(f
         val target = enemiesInOrder().firstOrNull()?.getCell() ?: return 0
         val reach = reachable(pm)
         val map = fight.getMap()
+        val walk = walkFrom(target.getId())
         val cells = reach.keys.map { id ->
-            GhostBrain.CellView(id, reach.getValue(id).size, PathFinding.getDistanceBetween(map, id, target.getId()), PathFinding.checkLoSBetween2Cells(map, id, target.getId()))
+            GhostBrain.CellView(id, reach.getValue(id).size, PathFinding.getDistanceBetween(map, id, target.getId()), PathFinding.checkLoSBetween2Cells(map, id, target.getId()), walk[id] ?: UNREACHABLE)
         }
         val range = if (step == Step.APPROACH_CLOSE) null else GhostBrain.attackRange(attackOrder, fighter.getCurPa(fight))
         val dest = GhostBrain.chooseCell(step, cells, range, random) ?: return 0
         val path = reach[dest] ?: return 0
         return walk(path)
+    }
+
+    /**
+     * Casillas andando desde [origin] (el rival) a cada casilla libre del mapa, rodeando obstáculos y
+     * combatientes; así acercarse no se queda atascado detrás de un muro.
+     */
+    private fun walkFrom(origin: Int): Map<Int, Int> {
+        val map = fight.getMap()
+        val me = fighter.getCell()?.getId()
+        val dist = HashMap<Int, Int>()
+        dist[origin] = 0
+        val queue = ArrayDeque(listOf(origin))
+        while (queue.isNotEmpty()) {
+            val from = queue.removeFirst()
+            val d = dist.getValue(from) + 1
+            val free = DIRS.map { PathFinding.GetCaseIDFromDirrection(from, it, map, true) }.filter { id ->
+                val c: GameCase? = map.getCase(id)
+                id !in dist && c != null && c.isWalkable(true, true, -1) && (c.getFighters().isEmpty() || id == me)
+            }
+            for (id in free) {
+                dist[id] = d
+                queue.addLast(id)
+            }
+        }
+        return dist
     }
 
     /** Casillas a las que se llega con [pm] pasos (por las cuatro direcciones) y su camino, sin contar la de salida. */
@@ -164,6 +194,16 @@ class IAGhost(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(f
         return maxOf(MIN_WAIT, path.size * STEP_WAIT)
     }
 
+    /**
+     * Un buff o una cura merece la pena si no se lanzó ya este turno, si no sigue activo (no se
+     * relanza lo que ya tiene puesto) y si deja PA para atacar.
+     */
+    private fun supportWorth(v: GhostBrain.SpellView): Boolean {
+        if (v.id in supportCast) return false
+        if (v.kind == Kind.BUFF && fighter.getFightBuff().any { it.getSpell() == v.id && it.duration != 0 }) return false
+        return GhostBrain.canAffordBuff(fighter.getCurPa(fight), v.paCost, views)
+    }
+
     private fun cast(spellId: Int, cell: GameCase): Boolean {
         val grade = grades[spellId] ?: return false
         if (!fight.canCastSpell1(fighter, grade, cell, -1)) return false
@@ -191,7 +231,9 @@ class IAGhost(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(f
 
     private fun view(g: SpellGrade): GhostBrain.SpellView {
         val bonus = if (g.isModifPO) fighter.getTotalStats().getEffect(EffectConstant.STATS_ADD_PO) else 0
-        return GhostBrain.SpellView(g.getSpellID(), GhostBrain.kindOf(g.typeSwitchSpellEffects), g.paCost, g.minPO, maxOf(g.minPO, g.maxPO + bonus), Function.getInfl(fight, g, fighter))
+        val (kind, power) = GhostBrain.classify(g.effects.map { GhostBrain.EffectView(it.effectID, Formulas.getMiddleJet(it), it.turn) })
+        val maxPo = if (g.maxPO == 0) 0 else maxOf(g.minPO, g.maxPO + bonus)
+        return GhostBrain.SpellView(g.getSpellID(), kind, g.paCost, g.minPO, maxPo, power)
     }
 
     companion object {
@@ -199,6 +241,8 @@ class IAGhost(fight: Fight, fighter: Fighter, count: Byte) : AbstractNeedSpell(f
         private const val MIN_WAIT = 800
         private const val STEP_WAIT = 300
         private const val PERCENT = 100
+        private const val SELF_AREA = 1
+        private const val UNREACHABLE = 10_000
         private const val CAST_OK = 0
         private const val CAST_FAILED_CRITICAL = 5
         private val DIRS = charArrayOf('b', 'd', 'f', 'h')

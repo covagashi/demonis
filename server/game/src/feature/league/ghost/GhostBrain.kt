@@ -23,14 +23,46 @@ object GhostBrain {
         else -> Kind.OTHER
     }
 
-    /** Un hechizo del clon: `power` es la influencia de `Function.getInfl` (más alto, más daño). */
+    /** Un efecto de un hechizo: id, tirada media y turnos que dura (0, inmediato). */
+    data class EffectView(val id: Int, val average: Int, val turns: Int = 0)
+
+    /**
+     * Clase y fuerza de un hechizo por sus efectos (no por `typeSwitchSpellEffects`, que para los
+     * hechizos de personaje confunde buffs y ataques): con daño directo es de ataque y su fuerza es
+     * el daño medio; si cura, cura; si sube características, buff; si invoca o mueve, lo suyo.
+     */
+    fun classify(effects: List<EffectView>): Pair<Kind, Int> {
+        val damage = effects.filter { it.id in DAMAGE_IDS }.sumOf { maxOf(1, it.average) }
+        return when {
+            damage > 0 -> Kind.ATTACK to damage
+            effects.any { it.id in HEAL_IDS } -> Kind.HEAL to effects.filter { it.id in HEAL_IDS }.sumOf { maxOf(1, it.average) }
+            effects.any { it.id in INVOCATION_IDS } -> Kind.INVOCATION to 0
+            effects.any { it.id in BUFF_IDS } -> Kind.BUFF to effects.filter { it.id in BUFF_IDS }.sumOf { maxOf(1, it.average) * maxOf(1, it.turns) }
+            effects.any { it.id in MOVE_IDS } -> Kind.MOVE to 0
+            else -> Kind.OTHER to 0
+        }
+    }
+
+    /**
+     * Se lanza un buff solo si después quedan PA para el ataque más barato (o si no hay ataques):
+     * los PA son para pegar.
+     */
+    fun canAffordBuff(pa: Int, buffCost: Int, spells: List<SpellView>): Boolean {
+        val cheapest = spells.filter { it.kind == Kind.ATTACK }.minOfOrNull { it.paCost } ?: return buffCost <= pa
+        return pa - buffCost >= cheapest
+    }
+
+    /** Un hechizo del clon: `power` es su daño medio (ataques) o su valor (buffs y curas). */
     data class SpellView(val id: Int, val kind: Kind, val paCost: Int, val minPo: Int, val maxPo: Int, val power: Int)
 
     /** Un rival visible: vida actual y distancia en casillas. */
     data class TargetView(val id: Int, val hp: Int, val distance: Int)
 
-    /** Una casilla a la que se puede llegar este turno: pasos, distancia al objetivo y línea de visión. */
-    data class CellView(val id: Int, val steps: Int, val distance: Int, val los: Boolean)
+    /**
+     * Una casilla a la que se puede llegar este turno: pasos, distancia al objetivo, línea de visión y
+     * casillas que quedarían andando hasta él ([walk]; con obstáculos no es la distancia en línea recta).
+     */
+    data class CellView(val id: Int, val steps: Int, val distance: Int, val los: Boolean, val walk: Int = distance)
 
     enum class Step(val repeat: Boolean) {
         BUFF(true),
@@ -73,7 +105,7 @@ object GhostBrain {
 
     /** Alcance de ataque: el del primer hechizo del orden de ataque que se pueda pagar con [pa]. */
     fun attackRange(order: List<SpellView>, pa: Int): IntRange? =
-        order.firstOrNull { it.kind == Kind.ATTACK && it.paCost <= pa }?.let { it.minPo..maxOf(it.minPo, it.maxPo) }
+        order.firstOrNull { it.kind == Kind.ATTACK && it.paCost <= pa && it.maxPo > 0 }?.let { maxOf(1, it.minPo)..maxOf(1, it.minPo, it.maxPo) }
 
     /** El rival más débil (menos vida); empate por el más cercano y después por id. */
     fun pickTarget(targets: List<TargetView>): TargetView? =
@@ -100,8 +132,8 @@ object GhostBrain {
         return sorted[random.nextInt(sorted.size)].id
     }
 
-    /** Menos distancia; empate, menos pasos. */
-    private fun closest(cells: List<CellView>): List<CellView> = minBy(minBy(cells) { it.distance }) { it.steps }
+    /** Menos camino andando hasta el objetivo; empate, menos distancia y después menos pasos. */
+    private fun closest(cells: List<CellView>): List<CellView> = minBy(minBy(minBy(cells) { it.walk }) { it.distance }) { it.steps }
 
     /** Más distancia; empate, menos pasos. */
     private fun farthest(cells: List<CellView>): List<CellView> = minBy(minBy(cells) { -it.distance }) { it.steps }
@@ -110,6 +142,15 @@ object GhostBrain {
         val m = cells.minOfOrNull(key) ?: return emptyList()
         return cells.filter { key(it) == m }
     }
+
+    /** Daño directo: robo de vida 91-95, daño 96-100, % de vida 85-89 y 82, según la vida perdida 275-279. */
+    val DAMAGE_IDS = setOf(82, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 275, 276, 277, 278, 279)
+    val HEAL_IDS = setOf(81, 108, 143)
+    val INVOCATION_IDS = setOf(180, 181, 185, 405)
+    val MOVE_IDS = setOf(4, 5, 6, 8, 783)
+
+    /** Suben características o protegen: daños, %, PA, PM, alcance, resistencias, reducciones. */
+    val BUFF_IDS = setOf(78, 105, 106, 107, 110, 111, 112, 114, 115, 117, 118, 119, 121, 122, 123, 124, 125, 126, 128, 138, 142, 144, 160, 161, 165, 178, 182, 210, 211, 212, 213, 214, 220, 265)
 
     private const val TYPE_ATTACK = 0
     private const val TYPE_BUFF = 1

@@ -1114,8 +1114,10 @@ class Formulas {
             }
 
             // Début Formule pour les MOBs -- OSEF CA
-            if (caster.getPlayer() == null && !caster.isCollector()) {
-                if (caster.getMob()!!.template.getId() == 116)//Sacrifié Daño = PDV*2
+            // Un doble (el fantasma del Kolizeum puntuado) no es jugador ni monstruo: sin esta guarda,
+            // getMob()!! lanzaba un NPE y el daño del hechizo se perdía (sprint 44).
+            if (caster.getPlayer() == null && !caster.isCollector() && caster.getMob() != null) {
+                if (caster.getMob()?.template?.getId() == 116)//Sacrifié Daño = PDV*2
                 {
                     //return (int) ((num / 25) * caster.getPdvMax());
                 } else {

@@ -2,7 +2,7 @@ package feature.league.ghost
 
 import client.Player
 import client.getEquippedObjects
-import client.getGrade
+import client.getWingGrade
 import client.getStuffStats
 import client.getTotalStatsWithoutFightBuffs
 import fight.spells.EffectConstant
@@ -39,7 +39,7 @@ object GhostCapture {
             size = p._size,
             colors = listOf(p.color1, p.color2, p.color3),
             align = p._align.toInt(),
-            grade = p.getGrade(),
+            grade = p.getWingGrade(),
             showWings = p._showWings,
             baseStats = TreeMap(stats.getMap()),
             totalStats = TreeMap(total.getMap()),

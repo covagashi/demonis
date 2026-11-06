@@ -15,15 +15,25 @@ private val log = LoggerFactory.getLogger("client.Player")
 fun Player.getGrade(): Int {
     if (_align.toInt() == Constant.ALIGNEMENT_NEUTRE)
         return 0
-    // Sprint 45: con la liga, las alas son las de la división de la temporada (Bronce sin combates).
-    if (Config.INSTANCE.LEAGUE_ENABLED)
-        feature.league.LeagueHooks.wings?.let { return it.wingGrade(this) }
     if (_honor >= 17500)
         return 10
     for (n in 1..10)
         if (_honor < World.world.getExpLevel(n)!!.pvp)
             return n - 1
     return 0
+}
+
+/**
+ * Sprint 45: grado que se pinta en las alas. Con la liga es el de la división de la temporada
+ * (Bronce sin combates); el resto del juego (prisión, conquista, condiciones `PP`) sigue usando
+ * [getGrade], que sale del honor congelado desde el sprint 40.
+ */
+fun Player.getWingGrade(): Int {
+    if (_align.toInt() == Constant.ALIGNEMENT_NEUTRE)
+        return 0
+    if (Config.INSTANCE.LEAGUE_ENABLED)
+        feature.league.LeagueHooks.wings?.let { return it.wingGrade(this) }
+    return getGrade()
 }
 
 fun Player.modifAlignement(i: Int) {

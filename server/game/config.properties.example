@@ -142,6 +142,8 @@ league.queue.wait_seconds=30
 league.attacks.per_day=20
 league.defenses.per_day=5
 league.min_level=20
+# Solo para pruebas en local: dos clientes con la misma IP pueden pelear en vivo.
+league.same_ip_allowed=false
 hdv.auto.jetRandomWeight=70
 hdv.auto.jetPerfectWeight=25
 hdv.auto.jetOverWeight=5

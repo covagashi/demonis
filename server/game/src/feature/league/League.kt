@@ -134,6 +134,8 @@ object League : RankedFightListener, WingGradeSource {
                     val spells = parts.getOrNull(3).orEmpty().split(',').mapNotNull { it.trim().toIntOrNull() }
                     service.configure(id, profile, spells)
                     player.send(service.configPacket(id))
+                    // Configurar el fantasma lo deja listo para defender: instantánea al momento.
+                    LeagueHooks.snapshots?.let { snapshots -> scheduler.execute { safely("instantánea") { snapshots.saveIfChanged(player) } } }
                 }
                 "T" -> {
                     val scope = parts.getOrNull(2)?.firstOrNull() ?: 'g'
@@ -161,6 +163,10 @@ object League : RankedFightListener, WingGradeSource {
             else -> null
         }
         if (code != null) {
+            if (code == LeagueProtocol.Codes.BUSY) {
+                log.info("Liga: {} ocupado (intercambio={}, duelo={}, muerto={}, fantasma={})", player.getName(),
+                    player.exchangeAction != null, player.duelId, player.isDead(), player.isGhost)
+            }
             player.send(LeagueProtocol.reject(code))
             return
         }
@@ -171,8 +177,9 @@ object League : RankedFightListener, WingGradeSource {
         LeagueHooks.snapshots?.let { snapshots -> scheduler.execute { safely("instantánea") { snapshots.saveIfChanged(player) } } }
     }
 
+    // `isBusyForJob` (away) no vale: el game lo pone a true en cada desplazamiento (GameClient.kt:1144).
     private fun busy(player: Player): Boolean =
-        player.exchangeAction != null || player.isBusyForJob() || player.duelId != -1 || player.isDead().toInt() != 0 || player.isGhost
+        player.exchangeAction != null || player.duelId > 0 || player.isDead().toInt() != 0 || player.isGhost
 
     // endregion
 
@@ -256,7 +263,7 @@ object League : RankedFightListener, WingGradeSource {
         }
 
         override fun liveAllowed(a: QueueEntry, b: QueueEntry): Boolean =
-            a.accountId != b.accountId && a.ip != b.ip && service.pairOk(a.playerId, b.playerId) &&
+            a.accountId != b.accountId && (a.ip != b.ip || Config.INSTANCE.LEAGUE_SAME_IP_ALLOWED) && service.pairOk(a.playerId, b.playerId) &&
                 service.canAttack(a.playerId) && service.canAttack(b.playerId)
 
         override fun ghostCandidates(attacker: QueueEntry, levelWindow: Int, queued: Set<Int>): List<GhostCandidate> {

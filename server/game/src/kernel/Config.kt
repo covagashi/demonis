@@ -64,6 +64,8 @@ class Config private constructor() {
     var LEAGUE_ATTACKS_PER_DAY: Int = 0
     var LEAGUE_DEFENSES_PER_DAY: Int = 0
     var LEAGUE_MIN_LEVEL: Int = 0
+    // Solo para pruebas en local: deja emparejar en vivo dos clientes con la misma IP.
+    var LEAGUE_SAME_IP_ALLOWED: Boolean = false
 
     var WORLD_BOTS_ENABLED: Boolean = false
     var WORLD_BOTS_MAX_GLOBAL: Int = 0
@@ -210,6 +212,7 @@ class Config private constructor() {
         this.LEAGUE_ATTACKS_PER_DAY = intOrDefault("league.attacks.per_day", feature.league.League.DEFAULT_ATTACKS_PER_DAY)
         this.LEAGUE_DEFENSES_PER_DAY = intOrDefault("league.defenses.per_day", feature.league.League.DEFAULT_DEFENSES_PER_DAY)
         this.LEAGUE_MIN_LEVEL = intOrDefault("league.min_level", feature.league.League.DEFAULT_MIN_LEVEL)
+        this.LEAGUE_SAME_IP_ALLOWED = boolOrDefault("league.same_ip_allowed", false)
 
         this.WORLD_BOTS_ENABLED = boolOrDefault("bots.world.enabled", true)
         this.WORLD_BOTS_MAX_GLOBAL = intOrDefault("bots.world.maxGlobal", 20)
