@@ -54,6 +54,9 @@ export function makeSheet(over: Partial<CharacterSheet> = {}): CharacterSheet {
     prospecting: 105,
     capital: 25,
     alignmentId: 0,
+    alignmentGrade: 0,
+    honor: 0,
+    dishonor: 0,
     rows: [
       row(10, 200, 264, 3),
       row(11, 105, 481, 1),

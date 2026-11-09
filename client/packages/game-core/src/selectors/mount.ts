@@ -224,6 +224,8 @@ export interface ParkMountRow {
   sex: "male" | "female";
   fecund: boolean;
   mountable: boolean;
+  /** Nombres de las capacidades (`lang.rides.RIA`), sprint 47 H68. */
+  capacities: readonly string[];
 }
 
 export interface ParkView {
@@ -258,6 +260,9 @@ function row(mount: Mount, lang: LangData): ParkMountRow {
     sex: mount.sex === 1 ? "female" : "male",
     fecund: mount.fecund,
     mountable: mount.mountable,
+    capacities: mount.capacities.map(
+      (id) => ridesOf(lang).RIA?.[String(id)]?.n ?? `#${id}`,
+    ),
   };
 }
 

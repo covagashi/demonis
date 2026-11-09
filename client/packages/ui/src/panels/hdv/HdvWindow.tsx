@@ -254,6 +254,10 @@ export function HdvWindow({
       >
         {t("panels.hdv.history.title")}
       </Button>
+      {/* H53: «Cerrar» en el pie, como el Flash. */}
+      <Button variant="secondary" onClick={onClose}>
+        {t("panels.hdv.close")}
+      </Button>
     </div>
   );
 
@@ -275,6 +279,10 @@ export function HdvWindow({
         }}
       >
         {t("panels.hdv.stats")}
+      </Button>
+      {/* H53: «Cerrar» en el pie, como el Flash. */}
+      <Button variant="secondary" onClick={onClose}>
+        {t("panels.hdv.close")}
       </Button>
     </div>
   );

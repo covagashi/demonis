@@ -388,6 +388,15 @@ export function CharacteristicsPanel({
                   ),
                 })}
               </span>
+              {sheet.alignmentId !== 0 && (
+                <small data-testid="character-alignment">
+                  {t("panels.character.alignmentDetail", {
+                    grade: sheet.alignmentGrade,
+                    honor: sheet.honor,
+                    dishonor: sheet.dishonor,
+                  })}
+                </small>
+              )}
               <Tooltip
                 content={
                   prestigeBar ? (

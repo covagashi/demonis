@@ -118,6 +118,14 @@ export function fighterTooltipData(
     !row.hidden && wire !== undefined && "resistances" in wire
       ? wire.resistances.slice(0, 5)
       : [];
+  // H71: los campos 6 y 7 de las resistencias del `GM` son la esquiva de PA y de PM.
+  const dodge =
+    !row.hidden && wire !== undefined && "resistances" in wire
+      ? {
+          ap: wire.resistances[5] ?? 0,
+          mp: wire.resistances[6] ?? 0,
+        }
+      : null;
   const playedTeam = selectPlayedFighter(state)?.team ?? fight.myTeam;
   return {
     name: row.name,
@@ -127,6 +135,7 @@ export function fighterTooltipData(
     ap: row.hidden ? null : fighter.ap,
     mp: row.hidden ? null : fighter.mp,
     resists,
+    ...(dodge === null ? {} : { dodge }),
     states: [...fighter.states].map((s) => stateName(lang, s)),
     effects: effectChips(state, lang, id),
     team: fighter.team,

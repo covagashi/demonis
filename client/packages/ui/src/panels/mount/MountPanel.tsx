@@ -309,6 +309,23 @@ export function MountPanel({
                   {mount.raceName ?? t("mount.unknownRace")} ·{" "}
                   {t(`mount.sex.${mount.sex}`)}
                 </small>
+                {/* H66: salvaje, reproducciones y horas desde la fecundación (`Rd`/`Re`). */}
+                <small className={styles.sub} data-testid="mount-breeding">
+                  {[
+                    mount.wild ? t("mount.wild") : null,
+                    mount.reproductions.castrated
+                      ? t("mount.castrated")
+                      : t("mount.reproductions", {
+                          cur: mount.reproductions.cur,
+                          max: mount.reproductions.max,
+                        }),
+                    mount.fecundHours !== null
+                      ? t("mount.fecundHours", { hours: mount.fecundHours })
+                      : null,
+                  ]
+                    .filter((x) => x !== null)
+                    .join(" · ")}
+                </small>
                 <div className={styles.actions}>
                   <Tooltip
                     content={t("mount.notMountable")}
@@ -330,7 +347,8 @@ export function MountPanel({
                       {t("mount.inventory")}
                     </Button>
                   )}
-                  {mount.fecund && (
+                  {/* H65: el Flash ofrece castrar siempre (`Mount.as:125`; `GameClient.java:9946-9953`). */}
+                  {!mount.reproductions.castrated && (
                     <Button
                       disabled={locked}
                       onClick={() => setConfirm("castrate")}

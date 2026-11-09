@@ -328,6 +328,11 @@ export function ParkWindow({
                 {detail.fecund ? ` · ${t("park.fecundBadge")}` : ""}
               </small>
             )}
+            {detail !== null && detail.capacities.length > 0 && (
+              <small data-testid="park-capacities">
+                {t("mount.capacities")}: {detail.capacities.join(", ")}
+              </small>
+            )}
             {picked !== null && <small>{placeText}</small>}
           </div>
           <div className={styles.actions}>

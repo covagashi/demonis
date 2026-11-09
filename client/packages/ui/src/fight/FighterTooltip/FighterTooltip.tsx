@@ -24,6 +24,8 @@ export interface FighterTooltipData {
   mp: number | null;
   /** Neutra, tierra, fuego, agua y aire del `GM` de pelea (positivas en rojo, negativas en verde). */
   resists: readonly number[];
+  /** Esquiva de PA y de PM (`GM` de pelea, sprint 47 H71). */
+  dodge?: { ap: number; mp: number };
   /** Estados activos por nombre (lang `states`). */
   states: readonly string[];
   effects: readonly FighterEffectChip[];
@@ -139,6 +141,11 @@ export function FighterTooltip({
             );
           })}
         </ul>
+      )}
+      {data.dodge !== undefined && (
+        <p className={styles.states} data-stat="dodge">
+          {t("fight.tooltip.dodge", { ap: data.dodge.ap, mp: data.dodge.mp })}
+        </p>
       )}
       {data.states.length > 0 && (
         <p className={styles.states} title={t("fight.tooltip.states")}>

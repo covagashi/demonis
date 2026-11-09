@@ -15,6 +15,7 @@ function mountRow(
     sex: "male",
     fecund: false,
     mountable: true,
+    capacities: [],
     ...over,
   };
 }

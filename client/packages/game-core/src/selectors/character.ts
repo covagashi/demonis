@@ -85,6 +85,10 @@ export interface CharacterSheet {
   capital: number;
   /** Alineación mostrada (0 = ninguna). */
   alignmentId: number;
+  /** Grado, honor y deshonor de la alineación (`As`, sprint 47 H72). */
+  alignmentGrade: number;
+  honor: number;
+  dishonor: number;
   rows: readonly CharacteristicRow[];
   /** Los 42 bloques de `As` por id de efecto. */
   effects: Readonly<Record<number, StatBlock>>;
@@ -152,6 +156,9 @@ export function selectCharacterSheet(
     prospecting: stats.prospecting,
     capital: stats.capital,
     alignmentId: stats.alignment.displayedId,
+    alignmentGrade: stats.alignment.grade,
+    honor: stats.alignment.honor,
+    dishonor: stats.alignment.dishonor,
     rows,
     effects: stats.effects,
     inFight: state.fight != null,
