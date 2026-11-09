@@ -13,6 +13,7 @@ import {
 } from "@dc/game-core";
 import {
   chatPrefill,
+  GuildCreateWindow,
   GuildInviteDialog,
   GuildPanel,
   type GuildRankInfo,
@@ -90,6 +91,12 @@ export function GuildHost({
           onClose={() => setPanelOpen("guild", false)}
         />
       )}
+      <GuildCreateWindow
+        key={`create-${state.sessionId}`}
+        state={state}
+        onIntent={send}
+        assetsBaseUrl={assetsBaseUrl}
+      />
       <GuildInviteDialog
         key={`invite-${state.sessionId}`}
         state={state}

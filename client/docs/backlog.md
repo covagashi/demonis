@@ -600,7 +600,7 @@ Huecos P1 y P2 de la tabla «Huecos» de `docs/parity/review.md` (T3), con su n�
 P1 (molesto, hay alternativa):
 
 - RESUELTO (9-nov-2026, sprint 47; sin prueba real: la orden `UNLSPELL` no está en el grupo MJ de `dctest1`) H04 (P1), SpellForget, `SF`: Olvidar un hechizo en el Dopeul (`Dopeul.java:97`): sin ventana; el personaje queda en `FORGETTING_SPELL` hasta reconectar.
-- H11 (P1), CreateGuild, PopupHexa: Crear gremio y su emblema: el estado ya reduce `guild.createOpen`, pero no hay ventana.
+- RESUELTO (9-nov-2026, sprint 47; probado contra el Docker) H11 (P1), CreateGuild, PopupHexa: Crear gremio y su emblema: el estado ya reduce `guild.createOpen`, pero no hay ventana.
 - H12 (P1), Gifts, `Ag`, `AG`: Regalos de cuenta en la elección de personaje (`GameClient.java:2049`).
 - RESUELTO (9-nov-2026, sprint 47) H15 (P1), MainMenu, AskMainMenu, `HS`: Sin menú de juego para desconectar, cambiar de personaje (`HS`, D §3.20 «Necesario») o salir; solo cerrando la ventana.
 - H16 (P1), DocumentBook, DocumentParchment, DocumentRoadSign, `dCK`, `dV`: Carteles, libros y pistas de caza (`InteractiveObject.java:240-305`) no se abren.

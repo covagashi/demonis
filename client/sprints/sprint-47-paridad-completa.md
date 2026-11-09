@@ -34,8 +34,12 @@ paridad», más los de la revisión de la interfaz del 9-nov.
   colocación, `replayLastCraft` en el taller, `hdvSearch` en el HDV, `allFollow` (H62),
   `describeMount` desde el certificado (H67), `prestigeRefresh`, pestañas «Características» y
   «Hechizos» del panel Héroes, botón «Ir al taller» de las recetas (o quitarlo).
-- **T2. Bloqueos del personaje (P1).** H04 olvidar hechizo (`SF`), H17 minijuego del PNJ de pago
-  (`TC`, `TV`), H15 menú de juego (`HS`, desconectar, cambiar de personaje, salir).
+- **T2. Bloqueos del personaje (P1).** H04 olvidar hechizo (`SF`) HECHO, H15 menú de juego (`HS`)
+  HECHO, H17 minijuego del PNJ de pago (`TC`, `TV`) PENDIENTE. H17: `TC<id>|7001010000` carga
+  `data/tutorials/<id>_7001010000.swf` (ids 100 a 108 en `Demonis/03-retro`), un guion AS2 que
+  decide el premio; al acabar el cliente manda `TV<premio 1-3, 0 o 4 sin premio>|<celda>|<dir>`
+  (`server/game/src/game/handler/TrollFairPackets.kt`, `other/Action.kt:1320-1338`). Hay que
+  extraer los guiones con `tools/pipeline` y reproducirlos; sin `TV` el personaje queda ausente.
 - **T3. Gremio.** H11 crear gremio y emblema (`gC`, `gV`), H61 mejoras, H37 casas, cercados y
   recaudadores del gremio.
 - **T4. Peleas.** H18 lista de peleas y espectar (`fL`, `fD`), H19 unirse por las espadas

@@ -290,11 +290,16 @@ export {
   phaseLabel as gladiatroolPhaseLabel,
 } from "./panels/gladiatrool";
 export type {
+  GuildCreateWindowProps,
   GuildInviteDialogProps,
   GuildPanelProps,
   GuildRankInfo,
 } from "./panels/guild";
-export { GuildInviteDialog, GuildPanel } from "./panels/guild";
+export {
+  GuildCreateWindow,
+  GuildInviteDialog,
+  GuildPanel,
+} from "./panels/guild";
 export type { HdvSnapshot, HdvWindowProps } from "./panels/hdv";
 export { HdvWindow, MarketStats, SalesHistory } from "./panels/hdv";
 export type {
