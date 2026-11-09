@@ -28,6 +28,22 @@ paridad», más los de la revisión de la interfaz del 9-nov.
 - Ningún botón queda deshabilitado con «Disponible en el sprint N»: o funciona o se quita
   (solo si el servidor no lo admite, con la cita del Java).
 
+## Hecho (9-nov-2026)
+
+- T1: expulsar en la colocación, «que el grupo me siga» (H62), volver a poner la receta, buscar
+  en otras categorías del HDV, fichas y hechizos de cada héroe; quitados los botones muertos «Al
+  taller», «Unirse» a un amigo y «Ver ficha» de otro jugador. Gestos y sentarse (H24).
+- T2: H15 (cambio de personaje con `HS` y `#S`, y desconectar), H04 (olvidar hechizo).
+- T3: H11 (crear gremio con emblema).
+- T4: H20 (opciones de pelea), H18 (peleas del mapa: lista, luchadores, espectar, unirse).
+- T6: H16 (carteles, libros, pergaminos y pistas; etapa `pnpm pipeline docs`).
+- Servidor: dos `switch` con caída de caso mal convertidos (`fL` en PvM y `tpCim`).
+
+Pendiente, en este orden: H19 (dibujar las espadas en su celda), H17, H21, H22, H23, H60, H64,
+H25, H26, H12 y los P2. Además, **T10**: auditar el resto de caídas de caso del Java (un `case` con
+cuerpo y sin `break` que sigue en el siguiente), porque la búsqueda de ramas vacías solo cubre
+una forma del fallo.
+
 ## Tareas
 
 - **T1. Cableado de lo que ya existe** (intención hecha, sin botón). `kickFromFight` en la
