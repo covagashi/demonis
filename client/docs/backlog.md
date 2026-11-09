@@ -756,3 +756,10 @@ Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son de
 - **Francés de las claves de la liga:** `fr.json` cae a español.
 - **Kolizeum por equipos con fantasmas:** descartado para la liga (usuario, 6-nov-2026: solo 1
   contra 1); si se quiere, sería otro sprint.
+
+## Revisión de la interfaz (9-nov-2026)
+
+- Menú contextual del personaje propio: «Sentarse» y «Emotes…» no hacían nada. Arreglado: intención `useEmote` (`eU<id>`) con un gesto por entrada de `eL` y nombres de `lang/emotes`. «Ver ficha» de otro jugador quitado: el servidor no tiene paquete para ver la ficha ajena.
+- Panel Héroes: las pestañas «Características» y «Hechizos» siguen deshabilitadas con «Disponible en el sprint 21» (`packages/ui/src/heroes/HeroesPanel/HeroesPanel.tsx:98-102`). Hay que conectarlas a los paneles del héroe o quitarlas.
+- Oficios, recetas: el botón «Ir al taller» sale siempre deshabilitado con «Disponible en el sprint 24» (`packages/ui/src/panels/jobs/JobsPanel.tsx:284-303`). Conectarlo al piloto automático hacia un taller (necesita H63) o quitarlo.
+- `bot-enter.golden.test.ts` (transport-golden, fuera de `pnpm check`) tiene la instantánea vieja: le faltan `donations` y otros estados de los sprints 42 a 45. Regenerarla con `pnpm test:golden -u` tras revisar el diff.

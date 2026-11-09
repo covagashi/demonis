@@ -25,6 +25,7 @@ import {
   adminCommandIntent,
   requestMapIntent,
   requestServerTimeIntent,
+  useEmoteIntent,
 } from "./basic";
 import {
   boostStatIntent,
@@ -495,6 +496,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   adminCommand: true,
   requestMap: true,
   requestServerTime: true,
+  useEmote: true,
   disconnect: true,
   moveTo: true,
   useObject: true,
@@ -634,6 +636,8 @@ export function handleIntent(
       return requestMapIntent(state, intent, now);
     case "requestServerTime":
       return requestServerTimeIntent(state, intent, now);
+    case "useEmote":
+      return useEmoteIntent(state, intent);
     case "disconnect":
       return disconnectIntent(state, intent, now);
     case "moveTo":

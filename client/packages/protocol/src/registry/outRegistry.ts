@@ -47,6 +47,7 @@ export const OUT_REGISTRY: readonly OutRegistryEntry[] = Object.freeze([
   { path: "basic.rpong", prefix: "rpong", dir: "out" },
   { path: "basic.adminCommand", prefix: "BA", dir: "out" },
   { path: "basic.date", prefix: "BD", dir: "out" },
+  { path: "basic.emote", prefix: "eU", dir: "out" },
   { path: "move.request", prefix: "GA001", dir: "out" },
   { path: "move.ack", prefix: "GKK", dir: "out" },
   { path: "move.cancel", prefix: "GKE", dir: "out" },

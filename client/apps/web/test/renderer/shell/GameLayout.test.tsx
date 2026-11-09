@@ -175,8 +175,9 @@ describe("GameLayout", () => {
     expect(entries[2]).toContain("Añadir a amigos");
     expect(entries[3]).toContain("Añadir a enemigos");
     expect(entries[4]).toContain("Intercambiar");
-    // Las entradas sin intención llevan el motivo («Ver ficha» espera al sprint 23).
-    expect(entries[6]).toContain("Disponible en el sprint 23");
+    // Ninguna entrada queda sin conectar: la última es «Desafiar».
+    expect(entries).toHaveLength(6);
+    expect(entries.join(" ")).not.toContain("Disponible en");
     // Invitar al grupo despacha `partyInvite` por la sesión.
     await act(async () => {
       fireEvent.click(screen.getByText("Invitar al grupo"));

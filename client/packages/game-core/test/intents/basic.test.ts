@@ -83,3 +83,33 @@ describe("requestMap intent", () => {
     expect(pick.result).toEqual({ ok: false, reason: "phase" });
   });
 });
+
+describe("useEmote intent", () => {
+  const withEmotes = (emotes: number[]): SessionState => {
+    const world = worldState();
+    return { ...world, worldEntry: { ...world.worldEntry, emotes } };
+  };
+
+  it("useEmote: sends eU only for a known emote out of fight", () => {
+    const ok = handleIntent(
+      withEmotes([1, 3]),
+      { type: "useEmote", emote: 1 },
+      0,
+    );
+    expect(ok.result).toEqual({ ok: true });
+    expect(ok.effects).toEqual([{ type: "send", line: "eU1" }]);
+    const unknown = handleIntent(
+      withEmotes([1]),
+      { type: "useEmote", emote: 3 },
+      0,
+    );
+    expect(unknown.result).toEqual({ ok: false, reason: "invalid" });
+    expect(unknown.effects).toEqual([]);
+    const notWorld = handleIntent(
+      charPickState(),
+      { type: "useEmote", emote: 1 },
+      0,
+    );
+    expect(notWorld.result).toEqual({ ok: false, reason: "phase" });
+  });
+});

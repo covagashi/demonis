@@ -13,6 +13,7 @@ import type {
   IntentOutcome,
   RequestMapIntent,
   RequestServerTimeIntent,
+  UseEmoteIntent,
 } from "./types";
 
 export function adminCommandIntent(
@@ -85,5 +86,24 @@ export function requestServerTimeIntent(
       requestedAt: now,
     }),
     effects: [{ type: "send", line: out.basic.date() }],
+  };
+}
+
+/** Intención `useEmote`: manda `eU<id>` si el gesto está en `eL` y no hay pelea. */
+export function useEmoteIntent(
+  state: SessionState,
+  intent: UseEmoteIntent,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (state.fight !== null) return refuse(state, "fight");
+  if (!state.worldEntry.emotes.includes(intent.emote)) {
+    return refuse(state, "invalid");
+  }
+  return {
+    result: { ok: true },
+    state,
+    effects: [{ type: "send", line: out.basic.emote(intent.emote) }],
   };
 }

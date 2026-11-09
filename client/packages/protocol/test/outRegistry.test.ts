@@ -11,6 +11,7 @@ const MANUAL_SAMPLES: Readonly<Record<string, () => string>> = {
   "login.credentials": () =>
     out.login.credentials("usuario", "clave", "abcdefgh"),
   "login.nickname": () => out.login.nickname("Pippop"),
+  "basic.emote": () => out.basic.emote(1),
   "hud.boostStat": () => out.hud.boostStat(10, 3),
   "hud.upgradeSpell": () => out.hud.upgradeSpell(141),
   "hud.downgradeSpell": () => out.hud.downgradeSpell(141),

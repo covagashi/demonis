@@ -13,6 +13,8 @@ export interface BasicOut {
   adminCommand(cmd: string): string;
   /** `BD`: pide la fecha; el servidor contesta `BD...` y `BT...` (`game/GameClient.java:2255-2261`). */
   date(): string;
+  /** `eU<id>`: gesto (sentarse es el 1); el servidor lo difunde con `eUK` (`game/GameClient.java:6106-6130`). */
+  emote(id: number): string;
 }
 
 // game/GameClient.java:178-181
@@ -40,10 +42,17 @@ function date(): string {
   return "BD";
 }
 
+// game/GameClient.java:6081-6130
+function emote(id: number): string {
+  if (!Number.isSafeInteger(id)) throw new RangeError(`emote: ${id}`);
+  return `eU${String(id)}`;
+}
+
 export const basic: BasicOut = Object.freeze({
   ping,
   qping,
   rpong,
   adminCommand,
   date,
+  emote,
 });

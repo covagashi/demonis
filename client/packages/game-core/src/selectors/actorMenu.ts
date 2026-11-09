@@ -32,6 +32,8 @@ export interface ActorMenuContext {
   /** `type` de las intenciones que existen (`AVAILABLE_INTENTS`). */
   availableIntents: ReadonlySet<string>;
   inFight: boolean;
+  /** Gestos conocidos (`eL`, `SessionState.worldEntry.emotes`); sin dato, ninguno. */
+  emotes?: readonly number[];
 }
 
 type Rec = Readonly<Record<string, unknown>>;
@@ -40,7 +42,10 @@ function rec(value: unknown): Rec | null {
   return typeof value === "object" && value !== null ? (value as Rec) : null;
 }
 
-const sprint = (n: number): string => `Disponible en el sprint ${n}`;
+const SOON = "Disponible en breve";
+
+/** Gesto que sienta al personaje (`lang.emotes.EM`, `game/GameClient.java:6119-6122`). */
+const EMOTE_SIT = 1;
 
 const disabled = (id: string, label: string, reason: string): MenuItem => ({
   id,
@@ -48,14 +53,38 @@ const disabled = (id: string, label: string, reason: string): MenuItem => ({
   disabledReason: reason,
 });
 
+/** Nombre del gesto en `lang.emotes.EM[id].n`, o `null`. */
+function emoteName(lang: LangData, id: number): string | null {
+  const n = rec(rec(rec(lang.emotes)?.EM)?.[String(id)])?.n;
+  return typeof n === "string" && n !== "" ? n : null;
+}
+
+/**
+ * Menú del personaje propio: un gesto por entrada, «Sentarse» primero, en el orden de `eL`. En
+ * pelea el servidor no admite gestos (`game/GameClient.java:6113-6114`).
+ */
+function selfMenu(ctx: ActorMenuContext): MenuItem[] {
+  const known = ctx.emotes ?? [];
+  const ids = [
+    ...known.filter((id) => id === EMOTE_SIT),
+    ...known.filter((id) => id !== EMOTE_SIT),
+  ];
+  return ids.map((id): MenuItem => {
+    const label =
+      emoteName(ctx.lang, id) ??
+      (id === EMOTE_SIT ? "Sentarse" : `Gesto ${id}`);
+    const itemId = id === EMOTE_SIT ? "sit" : `emote.${id}`;
+    if (ctx.inFight) return disabled(itemId, label, "No disponible en pelea");
+    if (!ctx.availableIntents.has("useEmote")) {
+      return disabled(itemId, label, SOON);
+    }
+    return { id: itemId, label, intent: { type: "useEmote", emote: id } };
+  });
+}
+
 function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   if (actor.wire.type !== "player") return [];
-  if (actor.id === ctx.selfId) {
-    return [
-      disabled("sit", "Sentarse", sprint(23)),
-      disabled("emotes", "Emotes…", sprint(23)),
-    ];
-  }
+  if (actor.id === ctx.selfId) return selfMenu(ctx);
   const name = actor.wire.name;
   const invite: MenuItem = ctx.availableIntents.has("partyInvite")
     ? {
@@ -63,7 +92,7 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
         label: "Invitar al grupo",
         intent: { type: "partyInvite", name },
       }
-    : disabled("partyInvite", "Invitar al grupo", sprint(20));
+    : disabled("partyInvite", "Invitar al grupo", SOON);
   const challenge: MenuItem = ctx.inFight
     ? disabled("challenge", "Desafiar", "No disponible en pelea")
     : ctx.availableIntents.has("challengePlayer")
@@ -72,7 +101,7 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
           label: "Desafiar",
           intent: { type: "challengePlayer", playerId: actor.id },
         }
-      : disabled("challenge", "Desafiar", sprint(18));
+      : disabled("challenge", "Desafiar", SOON);
   const exchange: MenuItem = ctx.inFight
     ? disabled("exchange", "Intercambiar", "No disponible en pelea")
     : ctx.availableIntents.has("requestTrade")
@@ -81,7 +110,7 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
           label: "Intercambiar",
           intent: { type: "requestTrade", playerId: actor.id },
         }
-      : disabled("exchange", "Intercambiar", sprint(22));
+      : disabled("exchange", "Intercambiar", SOON);
   return [
     {
       id: "whisper",
@@ -91,11 +120,8 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
     invite,
     exchange,
     challenge,
-    disabled("sheet", "Ver ficha", sprint(23)),
   ];
 }
-
-const SOON = "Disponible en breve";
 
 /**
  * Entradas del PNJ en el orden del lang (sprint 22, T5; `selectNpcActions`). Una acción con
@@ -136,7 +162,7 @@ function monsterGroupMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
     return [disabled("attack", "Atacar", "No disponible en pelea")];
   }
   if (!ctx.availableIntents.has("attackGroup")) {
-    return [disabled("attack", "Atacar", sprint(14))];
+    return [disabled("attack", "Atacar", SOON)];
   }
   return [
     {

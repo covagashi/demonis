@@ -64,6 +64,15 @@ export interface RequestServerTimeIntent {
   type: "requestServerTime";
 }
 
+/**
+ * Gesto `eU<id>` (sentarse es el 1). Solo fuera de pelea y con un gesto que el personaje conozca
+ * (`eL`); el servidor ignora los demás (`game/GameClient.java:6106-6118`).
+ */
+export interface UseEmoteIntent {
+  type: "useEmote";
+  emote: number;
+}
+
 /** Clic en una celda fuera de pelea (sprint 14, `intents/move.ts`). */
 export interface MoveToIntent {
   type: "moveTo";
@@ -1005,6 +1014,7 @@ export type Intent =
   | AdminCommandIntent
   | RequestMapIntent
   | RequestServerTimeIntent
+  | UseEmoteIntent
   | DisconnectIntent
   | MoveToIntent
   | UseObjectIntent

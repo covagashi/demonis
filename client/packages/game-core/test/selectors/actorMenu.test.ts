@@ -38,9 +38,8 @@ describe("buildActorMenu", () => {
       "partyInvite",
       "exchange",
       "challenge",
-      "sheet",
     ]);
-    const [whisper, invite, exchange, challenge, sheet] = menu;
+    const [whisper, invite, exchange, challenge] = menu;
     expect(whisper).toMatchObject({
       label: "Mensaje privado",
       ui: { type: "whisperTo", name: "Pj5" },
@@ -57,8 +56,6 @@ describe("buildActorMenu", () => {
     });
     expect(exchange?.disabledReason).toBeUndefined();
     expect(challenge?.disabledReason).toBeUndefined();
-    expect(sheet?.disabledReason).toBe("Disponible en el sprint 23");
-    expect(sheet?.intent).toBeUndefined();
   });
 
   it("sprint 40: no player entry or intent aggresses", () => {
@@ -90,7 +87,7 @@ describe("buildActorMenu", () => {
       actorOf(player({ id: 5 })),
       ctx({ availableIntents: new Set() }),
     ).find((m) => m.id === "challenge");
-    expect(missing?.disabledReason).toBe("Disponible en el sprint 18");
+    expect(missing?.disabledReason).toBe("Disponible en breve");
   });
 
   it("disables the party invite when the intent is not registered", () => {
@@ -99,16 +96,25 @@ describe("buildActorMenu", () => {
       ctx({ availableIntents: new Set() }),
     );
     const invite = menu.find((m) => m.id === "partyInvite");
-    expect(invite?.disabledReason).toBe("Disponible en el sprint 20");
+    expect(invite?.disabledReason).toBe("Disponible en breve");
     expect(invite?.intent).toBeUndefined();
   });
 
-  it("offers sit and emotes, disabled, on the own player", () => {
-    const menu = buildActorMenu(actorOf(player({ id: 38 })), ctx());
-    expect(menu.map((m) => [m.id, m.disabledReason])).toEqual([
-      ["sit", "Disponible en el sprint 23"],
-      ["emotes", "Disponible en el sprint 23"],
+  it("offers the known emotes, sit first, on the own player", () => {
+    const lang = {
+      ...HUD_LANG,
+      emotes: { EM: { "1": { n: "Sentarse" }, "3": { n: "Aplaudir" } } },
+    };
+    const self = actorOf(player({ id: 38 }));
+    const menu = buildActorMenu(self, ctx({ lang, emotes: [3, 1, 7] }));
+    expect(menu.map((m) => [m.id, m.label, m.intent])).toEqual([
+      ["sit", "Sentarse", { type: "useEmote", emote: 1 }],
+      ["emote.3", "Aplaudir", { type: "useEmote", emote: 3 }],
+      ["emote.7", "Gesto 7", { type: "useEmote", emote: 7 }],
     ]);
+    const inFight = buildActorMenu(self, ctx({ emotes: [1], inFight: true }));
+    expect(inFight[0]?.disabledReason).toBe("No disponible en pelea");
+    expect(buildActorMenu(self, ctx())).toEqual([]);
   });
 
   it("buildActorMenu: npc actions from lang", () => {
@@ -169,7 +175,7 @@ describe("buildActorMenu", () => {
       actor,
       ctx({ availableIntents: new Set() }),
     );
-    expect(missing?.disabledReason).toBe("Disponible en el sprint 14");
+    expect(missing?.disabledReason).toBe("Disponible en breve");
   });
 
   it("gives no entries for other kinds of actor", () => {

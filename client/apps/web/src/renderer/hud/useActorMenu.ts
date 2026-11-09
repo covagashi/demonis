@@ -115,6 +115,7 @@ export function useActorMenu(
           lang: getLang(),
           availableIntents: AVAILABLE_INTENTS,
           inFight: state.fight != null,
+          emotes: state.worldEntry.emotes,
         }),
         actor,
         state,
