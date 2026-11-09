@@ -337,6 +337,8 @@ export {
   seasonLabel,
   seasonTitle,
 } from "./panels/league";
+export type { MerchantWindowProps } from "./panels/merchant";
+export { MerchantWindow } from "./panels/merchant";
 export type { MountPanelProps } from "./panels/mount";
 export { isValidMountName, MountPanel } from "./panels/mount";
 export type {

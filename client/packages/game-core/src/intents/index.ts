@@ -61,15 +61,21 @@ import {
 } from "./dualClass";
 import {
   acceptTradeIntent,
+  buyFromMerchantIntent,
   buyIntent,
   collectorLootIntent,
   leaveExchangeIntent,
+  merchantModeIntent,
   npcTradeIntent,
   offerItemIntent,
   offerKamasIntent,
+  openMerchantIntent,
   openMountInventoryIntent,
   openNpcShopIntent,
+  openOwnStoreIntent,
+  removeFromStoreIntent,
   requestTradeIntent,
+  sellInStoreIntent,
   sellIntent,
   storeItemIntent,
   storeKamasIntent,
@@ -602,6 +608,12 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   npcTrade: true,
   collectorLoot: true,
   openMountInventory: true,
+  openMerchant: true,
+  buyFromMerchant: true,
+  openOwnStore: true,
+  sellInStore: true,
+  removeFromStore: true,
+  merchantMode: true,
   acceptTrade: true,
   offerItem: true,
   toggleReady: true,
@@ -998,6 +1010,18 @@ export function handleIntent(
       return collectorLootIntent(state, intent, now);
     case "openMountInventory":
       return openMountInventoryIntent(state, intent, now);
+    case "openMerchant":
+      return openMerchantIntent(state, intent, now);
+    case "buyFromMerchant":
+      return buyFromMerchantIntent(state, intent, now);
+    case "openOwnStore":
+      return openOwnStoreIntent(state, intent, now);
+    case "sellInStore":
+      return sellInStoreIntent(state, intent, now);
+    case "removeFromStore":
+      return removeFromStoreIntent(state, intent, now);
+    case "merchantMode":
+      return merchantModeIntent(state, intent, now);
     case "acceptTrade":
       return acceptTradeIntent(state, intent, now);
     case "offerItem":

@@ -101,6 +101,25 @@ describe("basic packets", () => {
     });
     expect(parse("AG")).toEqual({ kind: "account.giftDone" });
     expect(out.game.attributeGift(2475, 38)).toBe("AG2475|38");
+    // Mercantes: EL de tipo 4 y 6, Eq.
+    const merchantCtx = { ...DEFAULT_PARSE_CONTEXT, exchangeType: 4 };
+    expect(
+      parseServer(
+        "EL120;3;311;;50;0|121;1;2475;76#5#a#0#1d6+4;9000;1",
+        merchantCtx,
+      ),
+    ).toMatchObject({
+      kind: "exchange.list",
+      merchant: [
+        { guid: 120, quantity: 3, templateId: 311, effects: "", price: 50 },
+        { guid: 121, quantity: 1, templateId: 2475, price: 9000 },
+      ],
+    });
+    expect(parse("Eq1|1|125")).toEqual({
+      kind: "exchange.merchantTax",
+      tax: 125,
+    });
+    expect(out.exchange.sellInStore(120, 3, 50)).toBe("EMO+120|3|50");
   });
 
   it("parses pong", () => {

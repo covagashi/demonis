@@ -453,6 +453,8 @@ function reducePacket(
       return reduceExchangeLeave(state, packet);
     case "exchange.list":
       return reduceExchangeList(state, packet);
+    case "exchange.merchantTax":
+      return { ...state, world: { ...state.world, merchantTax: packet.tax } };
     case "exchange.mountPods":
       return state.exchange === null
         ? state

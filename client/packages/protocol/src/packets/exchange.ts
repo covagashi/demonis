@@ -128,7 +128,29 @@ export interface ExchangeListPacket {
   exchangeType: number | null;
   shop: ShopEntry[] | null;
   storage: StorageList | null;
+  /** Tienda de un mercante (tipo 4) o la propia (tipo 6); sprint 47, H21. */
+  merchant?: MerchantEntry[] | null;
   raw: string | null;
+}
+
+/**
+ * Artículo de la tienda de un mercante (`client/Player.java:6364-6377` `parseStoreItemsList`):
+ * `<guid>;<cantidad>;<plantilla>;<efectos>;<precio>;<rareza>`, separados por `|`.
+ */
+export interface MerchantEntry {
+  guid: number;
+  quantity: number;
+  templateId: number;
+  /** Efectos en el formato de objeto (`#`), sin interpretar. */
+  effects: string;
+  /** Precio por unidad. */
+  price: number;
+}
+
+/** `Eq1|1|<tasa>`: tasa del modo mercante, respuesta a `Eq` (`common/SocketManager.java:2682-2684`). */
+export interface ExchangeMerchantTaxPacket {
+  kind: "exchange.merchantTax";
+  tax: number;
 }
 
 /** Movimiento en el banco o cofre (`EsK`); `add` también sirve para fijar la cantidad restante. */
@@ -159,6 +181,7 @@ export interface ExchangeMountPodsPacket {
 }
 
 export type ExchangePacket =
+  | ExchangeMerchantTaxPacket
   | ExchangeMountPodsPacket
   | ExchangeListPacket
   | HdvOffersPacket
@@ -365,6 +388,22 @@ function parseStorage(body: string): StorageList {
   return { items, kamas };
 }
 
+// client/Player.java:6364-6377
+function parseMerchant(body: string): MerchantEntry[] {
+  if (body === "") return [];
+  return body.split("|").map((entry): MerchantEntry => {
+    const f = entry.split(";");
+    if (f.length < 5) fail("EL mercante: artículo mal formado");
+    return {
+      guid: int(f[0], "EL.guid"),
+      quantity: int(f[1], "EL.quantity"),
+      templateId: int(f[2], "EL.templateId"),
+      effects: f[3] ?? "",
+      price: int(f[4], "EL.price"),
+    };
+  });
+}
+
 // common/SocketManager.java:1443,1853,1859,2471
 function parseList(
   line: string,
@@ -383,7 +422,9 @@ function parseList(
   };
   if (exchangeType === 0) packet.shop = parseShop(body);
   // Banco (5) y botín del recaudador (8, `entity/Collector.java:486-494`, mismo formato).
-  else if (exchangeType === 5 || exchangeType === 8 || exchangeType === 15) {
+  else if (exchangeType === 4 || exchangeType === 6) {
+    packet.merchant = parseMerchant(body);
+  } else if (exchangeType === 5 || exchangeType === 8 || exchangeType === 15) {
     packet.storage = parseStorage(body);
   } else packet.raw = body;
   return packet;
@@ -479,6 +520,17 @@ export const EXCHANGE_ENTRIES: readonly FamilyEntry<ExchangePacket>[] = [
     source:
       "common/SocketManager.java:1443,1853,1859,2470-2486; entity/npc/NpcTemplate.java:273-279",
     parse: parseList,
+  },
+  {
+    prefix: "Eq",
+    kind: "exchange.merchantTax",
+    source:
+      "common/SocketManager.java:2682-2684; game/GameClient.java:5176-5209",
+    parse: (line: string): ExchangeMerchantTaxPacket => {
+      const f = rest(line, "Eq").split("|");
+      if (f.length !== 3) fail("Eq: se esperaba 1|1|<tasa>");
+      return { kind: "exchange.merchantTax", tax: int(f[2], "Eq.tax") };
+    },
   },
   {
     prefix: "Ew",

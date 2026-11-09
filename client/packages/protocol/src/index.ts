@@ -228,6 +228,8 @@ export type {
   ExchangeListPacket,
   ExchangeLocalMove,
   ExchangeLocalMovePacket,
+  ExchangeMerchantTaxPacket,
+  ExchangeMountPodsPacket,
   ExchangePacket,
   ExchangeReadyPacket,
   ExchangeRequestErrorPacket,
@@ -235,6 +237,7 @@ export type {
   ExchangeShopResultPacket,
   ExchangeStorageMove,
   ExchangeStorageMovePacket,
+  MerchantEntry,
   ShopEntry,
   StorageList,
 } from "./packets/exchange";

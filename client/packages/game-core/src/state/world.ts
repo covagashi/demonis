@@ -24,6 +24,8 @@ export interface WorldSystemsState
   serverTime: ServerTimeState;
   /** Documento abierto (`dCK<id>_<versión>`, sprint 47 H16); `null` sin documento. */
   document: string | null;
+  /** Tasa del modo mercante pendiente de confirmar (`Eq1|1|<tasa>`, sprint 47 H21). */
+  merchantTax: number | null;
 }
 
 export function createWorldSystemsState(): WorldSystemsState {
@@ -36,5 +38,6 @@ export function createWorldSystemsState(): WorldSystemsState {
     park: null,
     serverTime: createServerTimeState(),
     document: null,
+    merchantTax: null,
   };
 }

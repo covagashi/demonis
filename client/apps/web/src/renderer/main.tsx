@@ -55,6 +55,7 @@ import { HdvHost } from "./panels/HdvHost";
 import { HouseHost } from "./panels/HouseHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
 import { LeagueHost } from "./panels/LeagueHost";
+import { MerchantHost } from "./panels/MerchantHost";
 import { MountHost } from "./panels/MountHost";
 import { OptionsHost } from "./panels/OptionsHost";
 import { ParkHost } from "./panels/ParkHost";
@@ -313,6 +314,7 @@ async function start(): Promise<void> {
           <GuildHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <DocumentHost assetsBaseUrl={assetsBaseUrl} />
           <FightsHost lang={lang} />
+          <MerchantHost lang={lang} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <ZaapHost lang={lang} />
           <WorldMapHost lang={lang} />

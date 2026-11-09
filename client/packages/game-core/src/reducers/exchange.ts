@@ -91,6 +91,11 @@ export function reduceExchangeCreate(
   // `ECK10`/`ECK11`: mercadillo (sprint 25 T5), con estado nuevo en cada apertura.
   if (packet.hdv !== undefined) exchange.hdv = createHdvState(packet.hdv);
   // `ECK0|<actor>` (tienda) y `ECK2|<actor>` (venta a PNJ): el dato es el id del actor.
+  // `ECK4|<mercante>` (sprint 47, H21): el dato es el id del personaje mercante.
+  if (packet.type === 4 && packet.data !== null) {
+    const sellerId = Number(packet.data);
+    if (Number.isSafeInteger(sellerId)) exchange.peerId = sellerId;
+  }
   if ((packet.type === 0 || packet.type === 2) && packet.data !== null) {
     const npcId = Number(packet.data);
     if (Number.isSafeInteger(npcId)) exchange.npcId = npcId;
@@ -118,7 +123,11 @@ export function reduceExchangeList(
       },
     };
   }
-  // Tipos 4, 6, 8 y 15: sin interpretar hasta sus sprints (`docs/backlog.md`, sprint 22 T3).
+  // Tiendas de mercante (4) y propia (6), sprint 47 H21: el servidor reenvía la lista entera.
+  if (packet.merchant != null) {
+    return { ...state, exchange: { ...exchange, merchant: packet.merchant } };
+  }
+  // Otros tipos: sin interpretar (`docs/backlog.md`, sprint 22 T3).
   return { ...state, exchange: { ...exchange, rawList: packet.raw ?? "" } };
 }
 

@@ -14252,6 +14252,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       "fightTeams": [],
       "groundObjects": [],
     },
+    "merchantTax": null,
     "mount": {
       "equipped": null,
       "lastDescription": null,

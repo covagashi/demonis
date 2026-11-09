@@ -608,7 +608,7 @@ P1 (molesto, hay alternativa):
 - RESUELTO (9-nov-2026, sprint 47; probado contra el Docker tras arreglar `parseFightInfos` en el servidor) H18 (P1), FightsInfos, `fL`, `fD`: Lista de peleas del mapa y espectar.
 - RESUELTO (9-nov-2026, sprint 47: espadas dibujadas en su celda con `Graphics`, sin el sprite del Flash; pulsarlas abre «Peleas del mapa»; falta captura en el navegador) H19 (P1), `GA903`, espadas en el mapa: Unirse a la pelea de otro jugador pulsando sus espadas (dibujar `Gc`/`Gt` y mandar `GA903`).
 - RESUELTO (9-nov-2026, sprint 47; botones en la colocación) H20 (P1), FightOptionButtons, `fN`, `fP`, `fH`, `fS`, `Go`: Bloquear la pelea, solo grupo, pedir ayuda y espectadores.
-- H21 (P1), PlayerShop, PlayerShopModifier, `EP`, `EQ`, `Eq`: Comprar a un mercante, preparar la tienda y el modo mercante (`EL` de tipo 4 y 6 sin interpretar).
+- RESUELTO (9-nov-2026, sprint 47; probado contra el Docker: tienda propia, tasa, modo mercante y compra) H21 (P1), PlayerShop, PlayerShopModifier, `EP`, `EQ`, `Eq`: Comprar a un mercante, preparar la tienda y el modo mercante (`EL` de tipo 4 y 6 sin interpretar).
 - RESUELTO (9-nov-2026, sprint 47; sin prueba real) H22 (P1), TaxCollectorStorage: Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar).
 - H23 (P1), SecureCraft: Taller del artesano público con un cliente.
 - RESUELTO (9-nov-2026) H24 (P1), Gestos, `eU`, sentarse: Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16.

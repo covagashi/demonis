@@ -168,8 +168,8 @@ describe("exchange packets", () => {
 
   it("keeps EL raw for types without a parser yet", () => {
     expect(
-      parseServer("EL1;2", { ...DEFAULT_PARSE_CONTEXT, exchangeType: 4 }),
-    ).toMatchObject({ exchangeType: 4, shop: null, storage: null, raw: "1;2" });
+      parseServer("EL1;2", { ...DEFAULT_PARSE_CONTEXT, exchangeType: 9 }),
+    ).toMatchObject({ exchangeType: 9, shop: null, storage: null, raw: "1;2" });
     expect(parseServer("EL1;2", DEFAULT_PARSE_CONTEXT)).toMatchObject({
       exchangeType: null,
       raw: "1;2",

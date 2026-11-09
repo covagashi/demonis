@@ -228,7 +228,14 @@ describe("bank", () => {
   });
 
   it("keeps the raw list for exchange types not interpreted yet", () => {
-    const s = feed(reduce, worldState(), ["ECK4|7", "EL12;3|"]);
-    expect(exchangeOf(s)).toMatchObject({ type: 4, rawList: "12;3|" });
+    // El tipo 4 (mercante) ya se interpreta desde el sprint 47; el 9 (mascotas) sigue en bruto.
+    const s = feed(reduce, worldState(), ["ECK9|7", "EL12;3|"]);
+    expect(exchangeOf(s)).toMatchObject({ type: 9, rawList: "12;3|" });
+    const m = feed(reduce, worldState(), ["ECK4|7", "EL120;3;311;;50;0"]);
+    expect(exchangeOf(m)).toMatchObject({
+      type: 4,
+      peerId: 7,
+      merchant: [{ guid: 120, quantity: 3, templateId: 311, price: 50 }],
+    });
   });
 });

@@ -748,6 +748,41 @@ export type HeroTeamIntent =
  * las implementa en `intents/exchange.ts` y las añade a `Intent`). Reglas locales: no en pelea;
  * cantidad entre 1 y la disponible; objeto con `position === -1`.
  */
+/** `ER4|<mercante>`: abre la tienda de un mercante del mapa (sprint 47, H21). */
+export interface OpenMerchantIntent {
+  type: "openMerchant";
+  actorId: number;
+}
+/** `EB<guid>|<cant>`: compra en la tienda de un mercante abierta. */
+export interface BuyFromMerchantIntent {
+  type: "buyFromMerchant";
+  guid: number;
+  quantity: number;
+}
+/** `ER6`: tienda propia. */
+export interface OpenOwnStoreIntent {
+  type: "openOwnStore";
+}
+/** `EMO+<guid>|<cant>|<precio>`: pone a la venta en la tienda propia abierta. */
+export interface SellInStoreIntent {
+  type: "sellInStore";
+  guid: number;
+  quantity: number;
+  price: number;
+}
+/** `EMO-<guid>|<cant>`: retira de la tienda propia abierta. */
+export interface RemoveFromStoreIntent {
+  type: "removeFromStore";
+  guid: number;
+  quantity: number;
+}
+/** `Eq`: pide la tasa del modo mercante; `EQ` con `confirm` la paga y deja al personaje de mercante. */
+export interface MerchantModeIntent {
+  type: "merchantMode";
+  confirm: boolean;
+  /** Cierra el diálogo de la tasa sin mandar nada. */
+  cancel?: boolean;
+}
 /** `ER15`: inventario de la montura equipada (sprint 47, H64). */
 export interface OpenMountInventoryIntent {
   type: "openMountInventory";
@@ -830,6 +865,12 @@ export type ExchangeIntent =
   | NpcTradeIntent
   | CollectorLootIntent
   | OpenMountInventoryIntent
+  | OpenMerchantIntent
+  | BuyFromMerchantIntent
+  | OpenOwnStoreIntent
+  | SellInStoreIntent
+  | RemoveFromStoreIntent
+  | MerchantModeIntent
   | AcceptTradeIntent
   | OfferItemIntent
   | ToggleReadyIntent

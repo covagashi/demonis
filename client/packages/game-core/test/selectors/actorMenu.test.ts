@@ -127,13 +127,22 @@ describe("buildActorMenu", () => {
     const self = actorOf(player({ id: 38 }));
     const menu = buildActorMenu(self, ctx({ lang, emotes: [3, 1, 7] }));
     expect(menu.map((m) => [m.id, m.label, m.intent])).toEqual([
+      ["store", "Mi tienda", { type: "openOwnStore" }],
+      [
+        "merchantMode",
+        "Modo mercante",
+        { type: "merchantMode", confirm: false },
+      ],
       ["sit", "Sentarse", { type: "useEmote", emote: 1 }],
       ["emote.3", "Aplaudir", { type: "useEmote", emote: 3 }],
       ["emote.7", "Gesto 7", { type: "useEmote", emote: 7 }],
     ]);
     const inFight = buildActorMenu(self, ctx({ emotes: [1], inFight: true }));
     expect(inFight[0]?.disabledReason).toBe("No disponible en pelea");
-    expect(buildActorMenu(self, ctx())).toEqual([]);
+    expect(buildActorMenu(self, ctx()).map((m) => m.id)).toEqual([
+      "store",
+      "merchantMode",
+    ]);
   });
 
   it("buildActorMenu: npc actions from lang", () => {
@@ -197,7 +206,16 @@ describe("buildActorMenu", () => {
     expect(missing?.disabledReason).toBe("Disponible en breve");
   });
 
-  it("gives no entries for other kinds of actor", () => {
-    expect(buildActorMenu(actorOf(merchant({ id: 9 })), ctx())).toEqual([]);
+  it("offers Comprar on a merchant (sprint 47, H21)", () => {
+    expect(buildActorMenu(actorOf(merchant({ id: 9 })), ctx())).toEqual([
+      {
+        id: "merchantBuy",
+        label: "Comprar",
+        intent: { type: "openMerchant", actorId: 9 },
+      },
+    ]);
+    expect(
+      buildActorMenu(actorOf(merchant({ id: 9 })), ctx({ inFight: true })),
+    ).toEqual([]);
   });
 });

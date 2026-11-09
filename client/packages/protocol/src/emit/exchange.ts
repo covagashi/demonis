@@ -10,6 +10,19 @@ export interface ExchangeOut {
   request(type: number, playerId: number): string;
   /** `ER15`: inventario de la montura equipada (`game/GameClient.java:5668-5679`). */
   openMountInventory(): string;
+  /**
+   * `ER6|<personaje>`: la tienda propia del modo mercante (`game/GameClient.java:5832-5838`). El
+   * id es obligatorio: `request` lee `packet.substring(2, 4)` y una línea `ER6` revienta (`:5475`).
+   */
+  openOwnStore(characterId: number): string;
+  /** `EMO+<guid>|<cant>|<precio>`: pone a la venta en la tienda propia (`game/GameClient.java:4053-4078`). */
+  sellInStore(guid: number, quantity: number, price: number): string;
+  /** `EB<guid>|<cant>`: compra a un mercante (`game/GameClient.java:3326-3400`). */
+  buyFromMerchant(guid: number, quantity: number): string;
+  /** `Eq`: pide la tasa del modo mercante (`game/GameClient.java:5176-5209`). */
+  askMerchantMode(): string;
+  /** `EQ`: paga la tasa y se queda como mercante (desconecta; `game/GameClient.java:5210-5250`). */
+  confirmMerchantMode(): string;
   /** `EA` (`game/GameClient.java:3229-3231`). */
   accept(): string;
   /** `EMO+<guid>|<cantidad>` (`game/GameClient.java:3243-3246`). */
@@ -30,6 +43,14 @@ export interface ExchangeOut {
 
 export const exchange: ExchangeOut = Object.freeze({
   openMountInventory: () => "ER15",
+  openOwnStore: (characterId: number) =>
+    `ER6|${wireInt(characterId, "ER6.characterId")}`,
+  sellInStore: (guid: number, quantity: number, price: number) =>
+    `EMO+${wireInt(guid, "EMO.guid")}|${wireInt(quantity, "EMO.quantity")}|${wireInt(price, "EMO.price")}`,
+  buyFromMerchant: (guid: number, quantity: number) =>
+    `EB${wireInt(guid, "EB.guid")}|${wireInt(quantity, "EB.quantity")}`,
+  askMerchantMode: () => "Eq",
+  confirmMerchantMode: () => "EQ",
   request: (type: number, playerId: number) =>
     `ER${wireInt(type, "ER.type")}|${wireInt(playerId, "ER.id")}`,
   accept: () => "EA",

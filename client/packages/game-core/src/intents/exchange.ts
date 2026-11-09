@@ -13,17 +13,23 @@ import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
   AcceptTradeIntent,
+  BuyFromMerchantIntent,
   BuyIntent,
   CollectorLootIntent,
   IntentFailure,
   IntentOutcome,
   LeaveExchangeIntent,
+  MerchantModeIntent,
   NpcTradeIntent,
   OfferItemIntent,
   OfferKamasIntent,
+  OpenMerchantIntent,
   OpenMountInventoryIntent,
   OpenNpcShopIntent,
+  OpenOwnStoreIntent,
+  RemoveFromStoreIntent,
   RequestTradeIntent,
+  SellInStoreIntent,
   SellIntent,
   StoreItemIntent,
   StoreKamasIntent,
@@ -94,6 +100,130 @@ export function npcTradeIntent(
     return refuse(state, "busy");
   }
   return send(state, out.exchange.request(NPC_SELL, intent.actorId));
+}
+
+/** Tiendas de mercante (sprint 47, H21; `game/GameClient.java:3326-3400,4053-4105,5176-5250`). */
+const MERCHANT = 4;
+const OWN_STORE = 6;
+
+const free = (state: SessionState): boolean =>
+  state.exchange === null || state.exchange.result !== undefined;
+
+export function openMerchantIntent(
+  state: SessionState,
+  intent: OpenMerchantIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  if (state.actors.get(intent.actorId)?.wire.type !== "merchant") {
+    return refuse(state, "notFound");
+  }
+  if (!free(state)) return refuse(state, "busy");
+  return send(state, out.exchange.request(MERCHANT, intent.actorId));
+}
+
+export function buyFromMerchantIntent(
+  state: SessionState,
+  intent: BuyFromMerchantIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  const exchange = openExchange(state, [MERCHANT]);
+  if (exchange === null) return refuse(state, "invalid");
+  const entry = exchange.merchant?.find((e) => e.guid === intent.guid);
+  if (entry === undefined) return refuse(state, "notFound");
+  if (!positive(intent.quantity) || intent.quantity > entry.quantity) {
+    return refuse(state, "invalid");
+  }
+  if (entry.price * intent.quantity > state.inventory.kamas) {
+    return refuse(state, "invalid");
+  }
+  return send(
+    state,
+    out.exchange.buyFromMerchant(intent.guid, intent.quantity),
+  );
+}
+
+export function openOwnStoreIntent(
+  state: SessionState,
+  _intent: OpenOwnStoreIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  if (!free(state)) return refuse(state, "busy");
+  const me = state.character?.id;
+  if (me === undefined) return refuse(state, "phase");
+  return send(state, out.exchange.openOwnStore(me));
+}
+
+export function sellInStoreIntent(
+  state: SessionState,
+  intent: SellInStoreIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  if (openExchange(state, [OWN_STORE]) === null)
+    return refuse(state, "invalid");
+  const item = state.inventory.items.get(intent.guid);
+  if (item === undefined) return refuse(state, "notFound");
+  if (item.position !== -1) return refuse(state, "invalid");
+  if (
+    !positive(intent.quantity) ||
+    intent.quantity > item.quantity ||
+    !positive(intent.price)
+  ) {
+    return refuse(state, "invalid");
+  }
+  return send(
+    state,
+    out.exchange.sellInStore(intent.guid, intent.quantity, intent.price),
+  );
+}
+
+export function removeFromStoreIntent(
+  state: SessionState,
+  intent: RemoveFromStoreIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  const exchange = openExchange(state, [OWN_STORE]);
+  if (exchange === null) return refuse(state, "invalid");
+  const entry = exchange.merchant?.find((e) => e.guid === intent.guid);
+  if (entry === undefined) return refuse(state, "notFound");
+  if (!positive(intent.quantity) || intent.quantity > entry.quantity) {
+    return refuse(state, "invalid");
+  }
+  return send(state, out.exchange.removeItem(intent.guid, intent.quantity));
+}
+
+/** `Eq` sin intercambio abierto; `EQ` solo tras la tasa (`Eq1|1|<tasa>`). */
+export function merchantModeIntent(
+  state: SessionState,
+  intent: MerchantModeIntent,
+  _now: number,
+): IntentOutcome {
+  if (intent.cancel === true) {
+    return {
+      result: { ok: true },
+      state: { ...state, world: { ...state.world, merchantTax: null } },
+      effects: [],
+    };
+  }
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  if (!free(state)) return refuse(state, "busy");
+  if (!intent.confirm) return send(state, out.exchange.askMerchantMode());
+  if (state.world.merchantTax === null) return refuse(state, "invalid");
+  const next = send(state, out.exchange.confirmMerchantMode());
+  return {
+    ...next,
+    state: { ...next.state, world: { ...next.state.world, merchantTax: null } },
+  };
 }
 
 /** `ER15`: inventario de la montura equipada (`game/GameClient.java:5668-5679`). */

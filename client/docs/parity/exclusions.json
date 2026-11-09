@@ -528,18 +528,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "EP",
-    "dir": "out",
-    "reason": "Diferido (P1, H21): mercantes; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "EQ",
-    "dir": "out",
-    "reason": "Diferido (P1, H21): mercantes; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "Ew",
     "dir": "in",
     "reason": "Diferido (P2, H40): árbol de monturas y cercado; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
@@ -711,18 +699,6 @@
     "prefix": "GF",
     "dir": "out",
     "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Eq",
-    "dir": "in",
-    "reason": "Diferido (P1, H21): mercantes; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Eq",
-    "dir": "out",
-    "reason": "Diferido (P1, H21): mercantes; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {

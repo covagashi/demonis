@@ -78,7 +78,18 @@ function selfMenu(ctx: ActorMenuContext): MenuItem[] {
     ...known.filter((id) => id === EMOTE_SIT),
     ...known.filter((id) => id !== EMOTE_SIT),
   ];
-  return ids.map((id): MenuItem => {
+  const shop: MenuItem[] = ctx.inFight
+    ? []
+    : [
+        // Modo mercante (sprint 47, H21): tienda propia (`ER6`) y pasar a mercante (`Eq`).
+        { id: "store", label: "Mi tienda", intent: { type: "openOwnStore" } },
+        {
+          id: "merchantMode",
+          label: "Modo mercante",
+          intent: { type: "merchantMode", confirm: false },
+        },
+      ];
+  const emotes = ids.map((id): MenuItem => {
     const label =
       emoteName(ctx.lang, id) ??
       (id === EMOTE_SIT ? "Sentarse" : `Gesto ${id}`);
@@ -89,6 +100,7 @@ function selfMenu(ctx: ActorMenuContext): MenuItem[] {
     }
     return { id: itemId, label, intent: { type: "useEmote", emote: id } };
   });
+  return [...shop, ...emotes];
 }
 
 /** Menú de otro jugador en pelea: mensaje privado y, en la colocación, «Expulsar». */
@@ -213,6 +225,18 @@ function monsterGroupMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   ];
 }
 
+/** Mercante (sprint 47, H21): «Comprar» abre su tienda (`ER4|<id>`). */
+function merchantMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
+  if (ctx.inFight) return [];
+  return [
+    {
+      id: "merchantBuy",
+      label: "Comprar",
+      intent: { type: "openMerchant", actorId: actor.id },
+    },
+  ];
+}
+
 /** Recaudador (sprint 47, H22): «Recoger el botín» (`ER8`); el servidor exige gremio y derecho. */
 function collectorMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   if (ctx.inFight) return [];
@@ -242,6 +266,8 @@ export function buildActorMenu(
       return monsterGroupMenu(actor, ctx);
     case "collector":
       return collectorMenu(actor, ctx);
+    case "merchant":
+      return merchantMenu(actor, ctx);
     default:
       return [];
   }
