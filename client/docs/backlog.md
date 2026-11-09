@@ -611,7 +611,7 @@ P1 (molesto, hay alternativa):
 - H21 (P1), PlayerShop, PlayerShopModifier, `EP`, `EQ`, `Eq`: Comprar a un mercante, preparar la tienda y el modo mercante (`EL` de tipo 4 y 6 sin interpretar).
 - H22 (P1), TaxCollectorStorage: Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar).
 - H23 (P1), SecureCraft: Taller del artesano público con un cliente.
-- H24 (P1), Gestos, `eU`, sentarse: Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16.
+- RESUELTO (9-nov-2026) H24 (P1), Gestos, `eU`, sentarse: Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16.
 - H25 (P1), `GDO` en el mundo: Dibujar los objetos del suelo y los del cercado (tras H13).
 - H26 (P1), `Oa` en el mundo: Repintar el actor con los accesorios nuevos (tras H10).
 
@@ -763,3 +763,5 @@ Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son de
 - Panel Héroes: las pestañas «Características» y «Hechizos» siguen deshabilitadas con «Disponible en el sprint 21» (`packages/ui/src/heroes/HeroesPanel/HeroesPanel.tsx:98-102`). Hay que conectarlas a los paneles del héroe o quitarlas.
 - Oficios, recetas: el botón «Ir al taller» sale siempre deshabilitado con «Disponible en el sprint 24» (`packages/ui/src/panels/jobs/JobsPanel.tsx:284-303`). Conectarlo al piloto automático hacia un taller (necesita H63) o quitarlo.
 - `bot-enter.golden.test.ts` (transport-golden, fuera de `pnpm check`) tiene la instantánea vieja: le faltan `donations` y otros estados de los sprints 42 a 45. Regenerarla con `pnpm test:golden -u` tras revisar el diff.
+- Segunda pasada: intenciones de `game-core` que ninguna pantalla lanza. `createGuild` y `closeGuildCreate` (H11), `allFollow` (H62), `describeMount` (H67), `kickFromFight` (echar a un luchador en la colocación), `replayLastCraft` (`EL`, repetir la última receta en el taller), `hdvSearch` (`EHS`, buscar en el HDV) y `prestigeRefresh`.
+- Amigos: el botón «Ir junto a» sale siempre deshabilitado porque el servidor no lo permite (`panels.friends.joinUnavailable`); es H50. Quitarlo o implementarlo con `FJ`.
