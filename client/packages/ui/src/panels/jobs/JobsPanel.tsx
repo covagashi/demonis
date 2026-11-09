@@ -281,28 +281,6 @@ function normalize(text: string): string {
   return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
-function WorkshopButton({ recipe }: { recipe: RecipeRow }): ReactElement {
-  const label = recipe.craftable
-    ? t("panels.jobs.recipes.toWorkshop")
-    : t("panels.jobs.recipes.viewWorkshop");
-  return (
-    <Tooltip
-      content={
-        <HudTip title={label} detail={t("panels.jobs.recipes.workshopLater")} />
-      }
-    >
-      <Button
-        size="s"
-        variant={recipe.craftable ? "primary" : "secondary"}
-        disabled
-        data-craft={recipe.itemId}
-      >
-        {label}
-      </Button>
-    </Tooltip>
-  );
-}
-
 function Recipes({
   skills,
   slots,
@@ -424,7 +402,6 @@ function Recipes({
               <span className={styles.go}>
                 {recipe.fits ? (
                   <>
-                    <WorkshopButton recipe={recipe} />
                     <small>
                       {t("panels.jobs.recipes.cases", {
                         cases: recipe.cases,

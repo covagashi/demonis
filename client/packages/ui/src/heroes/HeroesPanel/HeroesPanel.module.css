@@ -150,3 +150,17 @@
   font-size: var(--fs-xs);
   color: var(--c-text-muted);
 }
+
+.sheets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  list-style: none;
+}
+
+.sheetsEmpty {
+  padding: var(--space-3);
+  color: var(--c-text-muted);
+}

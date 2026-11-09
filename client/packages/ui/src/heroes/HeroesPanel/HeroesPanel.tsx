@@ -10,12 +10,11 @@ import type {
   WorldFollowSnapshot,
 } from "@dc/game-core";
 import type { ReactElement, ReactNode } from "react";
-
+import { Button } from "../../components/Button";
 import { Tabs } from "../../components/Tabs";
-import { Tooltip } from "../../components/Tooltip";
 import { t } from "../../i18n";
 import { ConnectionsSection } from "../ConnectionsSection";
-import { HeroCard } from "../HeroCard";
+import { HeroCard, type HeroPanelId } from "../HeroCard";
 import {
   isFollowMember,
   isPlannedMaster,
@@ -86,6 +85,11 @@ export interface HeroesPanelProps {
   onSetLocked: (value: boolean) => void;
   onConnectTeam: () => void;
   onSelect: (id: SessionId) => void;
+  /**
+   * Abre el panel de un héroe (lo hace activo): menú «Abrir…» de las tarjetas y pestañas
+   * «Características» y «Hechizos». Sin ella, esas entradas y pestañas salen deshabilitadas.
+   */
+  onOpenPanel?: (id: SessionId, panel: HeroPanelId) => void;
   onConnect: (id: SessionId) => void;
   onDisconnect: (id: SessionId) => void;
   onRemove: (id: SessionId) => void;
@@ -95,11 +99,12 @@ export interface HeroesPanelProps {
   onPreferencesChange: (next: HeroesPreferences) => void;
 }
 
-const UNAVAILABLE: Readonly<Partial<Record<HeroesTab, number>>> = {
-  inventories: 20,
-  characteristics: 21,
-  spells: 21,
-};
+/** Pestañas que necesitan una prop para existir: sin ella salen deshabilitadas. */
+const NEEDS_PROP: ReadonlySet<HeroesTab> = new Set([
+  "inventories",
+  "characteristics",
+  "spells",
+]);
 
 const TAB_ORDER: readonly HeroesTab[] = [
   "team",
@@ -161,6 +166,38 @@ function CloseIcon(): ReactElement {
  * los avisos y una tarjeta por héroe. Presentacional: recibe el `HeroesSnapshot`, las tarjetas, las
  * preferencias y callbacks; no conoce el gestor ni la red.
  */
+/**
+ * Pestañas «Características» y «Hechizos»: un botón por héroe conectado que lo hace activo y abre
+ * su ficha (las fichas nativas por héroe del Héroes Flash, `03-retro/heroes/native-sheets.cjs`).
+ */
+function HeroSheetsTab({
+  sessions,
+  panel,
+  onOpen,
+}: {
+  sessions: HeroesSnapshot["sessions"];
+  panel: HeroPanelId;
+  onOpen: (id: SessionId, panel: HeroPanelId) => void;
+}): ReactElement {
+  const live = sessions.filter(
+    (s) => s.status === "connected" && s.character !== null,
+  );
+  if (live.length === 0) {
+    return <p className={styles.sheetsEmpty}>{t("heroes.sheets.empty")}</p>;
+  }
+  return (
+    <ul className={styles.sheets}>
+      {live.map((s) => (
+        <li key={s.id}>
+          <Button size="s" onClick={() => onOpen(s.id, panel)}>
+            {t(`heroes.sheets.${panel}`, { name: s.character?.name ?? "" })}
+          </Button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function HeroesPanel({
   snapshot,
   cards,
@@ -186,6 +223,7 @@ export function HeroesPanel({
   onSetLocked,
   onConnectTeam,
   onSelect,
+  onOpenPanel,
   onConnect,
   onDisconnect,
   onRemove,
@@ -258,6 +296,9 @@ export function HeroesPanel({
                   },
                 })}
             onSelect={() => onSelect(session.id)}
+            {...(onOpenPanel === undefined
+              ? {}
+              : { onOpenPanel: (panel) => onOpenPanel(session.id, panel) })}
             onConnect={() => onConnect(session.id)}
             onDisconnect={() => onDisconnect(session.id)}
             onRemove={() => onRemove(session.id)}
@@ -281,8 +322,22 @@ export function HeroesPanel({
   const content: Record<HeroesTab, ReactNode> = {
     team,
     inventories: inventoriesTab ?? null,
-    characteristics: null,
-    spells: null,
+    characteristics:
+      onOpenPanel === undefined ? null : (
+        <HeroSheetsTab
+          sessions={snapshot.sessions}
+          panel="characteristics"
+          onOpen={onOpenPanel}
+        />
+      ),
+    spells:
+      onOpenPanel === undefined ? null : (
+        <HeroSheetsTab
+          sessions={snapshot.sessions}
+          panel="spells"
+          onOpen={onOpenPanel}
+        />
+      ),
     shortcuts: shortcutsTab ?? null,
   };
 
@@ -313,25 +368,11 @@ export function HeroesPanel({
               onValueChange: (next: string) => onTabChange(next as HeroesTab),
             })}
         items={TAB_ORDER.map((id) => {
-          const sprint =
-            id === "inventories" && inventoriesTab !== undefined
-              ? undefined
-              : UNAVAILABLE[id];
           const label = t(`heroes.tab.${id}`);
           return {
             value: id,
-            disabled: sprint !== undefined,
-            label:
-              sprint === undefined ? (
-                label
-              ) : (
-                <Tooltip
-                  content={t("heroes.tab.unavailable", { sprint })}
-                  side="bottom"
-                >
-                  <span>{label}</span>
-                </Tooltip>
-              ),
+            disabled: NEEDS_PROP.has(id) && content[id] === null,
+            label,
             content: content[id],
           };
         })}

@@ -126,7 +126,7 @@ test("sprint21: jobs panel", async () => {
     await expect(dialog.getByText("Piedra de cobre")).toBeVisible();
     await still(page);
     await expect(page).toHaveScreenshot("sprint21-jobs.png", shot);
-    // El Forjador de Espadas abre en Recetas, con «Al taller» deshabilitado hasta el sprint 24.
+    // El Forjador de Espadas abre en Recetas, sin botón para ir al taller (como en el Flash).
     await dialog.locator('[data-job="11"]').click();
     await expect(
       dialog.getByRole("heading", { name: /Forjador de Espadas/ }),

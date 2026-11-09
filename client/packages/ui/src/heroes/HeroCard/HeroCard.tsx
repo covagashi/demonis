@@ -82,6 +82,9 @@ export interface HeroCardFollow {
   onResume?: () => void;
 }
 
+/** Paneles que se abren desde «Abrir…» de la tarjeta y desde las pestañas del panel Héroes. */
+export type HeroPanelId = "inventory" | "characteristics" | "spells";
+
 export interface HeroCardProps {
   /** Fila del gestor (`snapshot().sessions[i]`). */
   session: HeroSessionView;
@@ -104,6 +107,11 @@ export interface HeroCardProps {
   /** Sprint 20: estado de T8, «Reanudar» y casilla «Sigue». Manda sobre `followStatus`. */
   follow?: HeroCardFollow;
   onSelect: () => void;
+  /**
+   * «Abrir…» > Inventario, Características o Hechizos: hace activo a este héroe y abre su panel
+   * (el menú «Ouvrir…» del Héroes Flash, `03-retro/heroes/team-panel.js`). Sin ella, deshabilitado.
+   */
+  onOpenPanel?: (panel: HeroPanelId) => void;
   onConnect: () => void;
   /** «Desconectar» y «Cancelar» (al conectar). */
   onDisconnect: () => void;
@@ -186,6 +194,7 @@ export function HeroCard({
   followStatus,
   follow,
   onSelect,
+  onOpenPanel,
   onConnect,
   onDisconnect,
   onRemove,
@@ -303,8 +312,10 @@ export function HeroCard({
 
   const openMenu = (event: MouseEvent<HTMLButtonElement>): void => {
     const rect = event.currentTarget.getBoundingClientRect();
-    const unavailable = (sprint: number) =>
-      t("heroes.tab.unavailable", { sprint });
+    const panelEntry = (id: HeroPanelId, key: string): MenuEntry =>
+      onOpenPanel !== undefined && viewable
+        ? { id, label: t(key), onSelect: () => onOpenPanel(id) }
+        : { id, label: t(key), disabled: true };
     const items: MenuEntry[] = [
       {
         id: "view",
@@ -318,24 +329,9 @@ export function HeroCard({
         onSelect: onEditAccount,
       },
       { type: "separator", id: "sep" },
-      {
-        id: "inventory",
-        label: t("heroes.card.menu.inventory"),
-        disabled: true,
-        reason: unavailable(20),
-      },
-      {
-        id: "characteristics",
-        label: t("heroes.card.menu.characteristics"),
-        disabled: true,
-        reason: unavailable(21),
-      },
-      {
-        id: "spells",
-        label: t("heroes.card.menu.spells"),
-        disabled: true,
-        reason: unavailable(21),
-      },
+      panelEntry("inventory", "heroes.card.menu.inventory"),
+      panelEntry("characteristics", "heroes.card.menu.characteristics"),
+      panelEntry("spells", "heroes.card.menu.spells"),
     ];
     menu.openAt(rect.left, rect.bottom, items, name);
   };

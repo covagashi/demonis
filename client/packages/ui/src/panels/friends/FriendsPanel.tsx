@@ -287,13 +287,6 @@ export function FriendsPanel({
           {online && side === "friend" && (
             <>
               <IconButton
-                label={t("panels.friends.join")}
-                tip={t("panels.friends.joinUnavailable")}
-                disabled
-              >
-                →
-              </IconButton>
-              <IconButton
                 label={t("panels.friends.inviteTo", { name: r.title })}
                 tip={t("panels.friends.invite")}
                 disabled={inParty}

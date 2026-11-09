@@ -176,8 +176,8 @@ describe("JobsPanel", () => {
     });
     expect(screen.queryByText("Espada ancha")).toBeNull();
     expect(screen.getByText("Espadita de Maderucha")).toBeTruthy();
-    const toWorkshop = screen.getByRole("button", { name: "Al taller" });
-    expect(toWorkshop.getAttribute("aria-disabled")).toBe("true");
+    // Como en el Flash, la lista de recetas del oficio es informativa: no hay botón muerto.
+    expect(screen.queryByRole("button", { name: "Al taller" })).toBeNull();
   });
 
   it("JobsPanel shows the empty state", () => {

@@ -171,6 +171,18 @@ describe("HeroesPanel", { timeout: 20000 }, () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it("HeroesPanel: sheet tabs open the panel of each connected hero", () => {
+    const onOpenPanel = vi.fn();
+    renderPanel(DEMO_HEROES_SNAPSHOT, { onOpenPanel });
+    const tab = screen.getByRole("tab", { name: "Hechizos" });
+    expect(tab.getAttribute("aria-disabled")).not.toBe("true");
+    fireEvent.mouseDown(tab);
+    fireEvent.click(tab);
+    const button = screen.getByRole("button", { name: "Hechizos de Loot-Un" });
+    fireEvent.click(button);
+    expect(onOpenPanel).toHaveBeenCalledWith(expect.any(String), "spells");
+  });
+
   it("HeroesPanel: shortcuts and compositions slots", () => {
     renderPanel(DEMO_HEROES_SNAPSHOT, {
       compositionsSection: <section aria-label="Equipos guardados" />,

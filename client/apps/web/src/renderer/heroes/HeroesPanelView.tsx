@@ -39,6 +39,7 @@ import {
   useState,
 } from "react";
 import { useItemIconResolver } from "../panels/itemIcons";
+import { setPanelOpen } from "../panels/panelStore";
 import {
   type HeroesPanelApi,
   useHeroCards,
@@ -428,6 +429,16 @@ export function HeroesPanelView({
         onSetLocked={(v) => attempt(() => manager.setLocked(v))}
         onConnectTeam={() => connectProfiles(savedDisconnected)}
         onSelect={(id) => attempt(() => manager.select(id))}
+        onOpenPanel={(id, panel) =>
+          attempt(() => {
+            // Se hace activo y se abre su panel, que lee la sesión activa (`CharacterPanels`).
+            manager.select(id);
+            setPanelOpen(
+              panel === "characteristics" ? "character" : panel,
+              true,
+            );
+          })
+        }
         onConnect={(id) => attempt(() => manager.connect(id))}
         onDisconnect={(id) => attempt(() => manager.disconnect(id))}
         onRemove={removeRow}
