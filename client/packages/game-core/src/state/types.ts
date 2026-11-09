@@ -104,6 +104,8 @@ export interface AccountState {
   gameEndpoint: { host: string; port: number } | null;
   /** `AYK` (id de cuenta; no es secreto). */
   ticket: string | null;
+  /** `HS<ticket>` del game: se manda al login en lugar de la contraseña (cambio de personaje). */
+  switchTicket: string | null;
   /** `ALK`; `null` = aún no llegó. */
   characters: readonly CharacterSummary[] | null;
   autoSelect: { serverId: number | null; characterId: number | null };

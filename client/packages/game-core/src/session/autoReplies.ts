@@ -81,11 +81,24 @@ export function autoReplies(
     // 01-login/.../login/LoginClient.java:39
     case "login.hello":
       if (next.phase !== "login" || next.account === null) return [];
+      // Vuelta del cambio de personaje (`HS`): ticket en vez de contraseña.
+      if (prev.account?.switchTicket != null) {
+        return [
+          send(out.login.version(CLIENT_VERSION, next.account.language)),
+          send(out.login.switchTicket(prev.account.switchTicket)),
+          send(out.login.queuePosition()),
+        ];
+      }
       return [
         send(out.login.version(CLIENT_VERSION, next.account.language)),
         { type: "sendCredentials", key: packet.key },
         send(out.login.queuePosition()),
       ];
+
+    // 02-game/src/game/GameClient.java:594-613: el game cierra tras `HS<ticket>`.
+    case "basic.switchTicket":
+      if (next.phase !== "login") return [];
+      return [{ type: "closeLink" }, { type: "openLogin" }];
 
     // 01-login/.../login/packet/AccountQueue.java:134
     case "login.ok":

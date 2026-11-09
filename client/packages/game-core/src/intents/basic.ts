@@ -13,6 +13,7 @@ import type {
   IntentOutcome,
   RequestMapIntent,
   RequestServerTimeIntent,
+  SwitchCharacterIntent,
   UseEmoteIntent,
 } from "./types";
 
@@ -105,5 +106,21 @@ export function useEmoteIntent(
     result: { ok: true },
     state,
     effects: [{ type: "send", line: out.basic.emote(intent.emote) }],
+  };
+}
+
+/** Intención `switchCharacter`: manda `HS` en el mundo y fuera de pelea (`GameClient.java:312-318`). */
+export function switchCharacterIntent(
+  state: SessionState,
+  _intent: SwitchCharacterIntent,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (state.fight !== null) return refuse(state, "fight");
+  return {
+    result: { ok: true },
+    state,
+    effects: [{ type: "send", line: out.basic.switchCharacter() }],
   };
 }

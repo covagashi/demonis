@@ -16,6 +16,19 @@ describe("basic packets", () => {
     });
   });
 
+  it("parses HS and emits the switch lines", () => {
+    // `GameClient.java:599-611`: "SW" + cuenta + "_" + ms + "_" + UUID sin guiones.
+    expect(parse("HSSW17_1762700000000_0a1b2c3d4e5f")).toEqual({
+      kind: "basic.switchTicket",
+      ticket: "SW17_1762700000000_0a1b2c3d4e5f",
+    });
+    expect(parse("HSbad|ticket")).toMatchObject({ kind: "malformed" });
+    expect(out.basic.switchCharacter()).toBe("HS");
+    expect(out.login.switchTicket("SW17_1_ab")).toBe("#S\nSW17_1_ab");
+    expect(() => out.login.switchTicket("x\ny")).toThrow(RangeError);
+    expect(out.basic.emote(1)).toBe("eU1");
+  });
+
   it("parses pong", () => {
     expect(parse("pong")).toEqual({ kind: "basic.pong", quick: false });
   });

@@ -442,3 +442,42 @@ describe("createSession (cierre asíncrono y cola antiflood)", () => {
     expect(fake.live.size).toBe(0);
   });
 });
+
+describe("createSession (cambio de personaje, sprint 47)", () => {
+  it("session: HS goes back to the character list with the ticket and no password", () => {
+    const { fake, session, login } = setup();
+    login();
+    fake.emitLine("h1", `HC${KEY}`);
+    emitAll(fake, LOGIN_OK.slice(1));
+    session.do({ type: "selectServer", serverId: 2 });
+    emitAll(fake, TICKET_AND_LIST);
+    session.do({ type: "selectCharacter", characterId: 38 });
+    emitAll(fake, SELECT_AND_ENTER);
+    expect(session.getState().phase).toBe("world");
+
+    expect(session.do({ type: "switchCharacter" })).toEqual({ ok: true });
+    expect(fake.linesOf("h1").at(-1)).toBe("HS");
+    const opensBefore = fake.opens.length;
+    fake.emitLine("h1", "HSSW17_1700000000000_abc123");
+    const back = session.getState();
+    expect(back.phase).toBe("login");
+    expect(back.character).toBeNull();
+    expect(back.account?.name).toBe("dctest1");
+    expect(fake.opens.length).toBe(opensBefore + 1);
+
+    const sent = fake.linesOf("h1").length;
+    fake.emitLine("h1", `HC${KEY}`);
+    expect(fake.linesOf("h1").slice(sent)).toEqual([
+      "1.43.7e|es",
+      "#S",
+      "SW17_1700000000000_abc123",
+      "Af",
+    ]);
+    expect(session.getState().account?.switchTicket).toBeNull();
+    emitAll(fake, LOGIN_OK.slice(1));
+    // Mismo servidor que antes: se pide solo y se llega a la lista de personajes.
+    expect(fake.linesOf("h1")).toContain("AX2");
+    emitAll(fake, TICKET_AND_LIST);
+    expect(session.getState().phase).toBe("charPick");
+  });
+});

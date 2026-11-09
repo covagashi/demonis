@@ -30,6 +30,12 @@ export interface LoginOut {
    * vacío o contiene `|`, salto de línea o NUL (ampliación de C3, sprint 04).
    */
   nickname(nickname: string): string;
+  /**
+   * `#S\n<ticket>`: vuelta al login tras `HS<ticket>` del game, sin contraseña. Igual que las
+   * credenciales, el `\n` parte el mensaje en `#S` y el ticket (`login/packet/PacketHandler.java:27-35`,
+   * flujo «switch ticket»). `RangeError` con un ticket que no sea `SW` más alfanuméricos y `_`.
+   */
+  switchTicket(ticket: string): string;
 }
 
 // login/packet/Version.java:11-20; login/packet/PacketHandler.java:37-48
@@ -68,6 +74,14 @@ function nickname(value: string): string {
   return value;
 }
 
+// login/packet/PacketHandler.java:27-35 (flujo «switch ticket» de 1.43.7)
+function switchTicket(ticket: string): string {
+  if (!/^SW[0-9A-Za-z_]+$/u.test(ticket)) {
+    throw new RangeError("switchTicket: ticket no válido");
+  }
+  return `#S\n${ticket}`;
+}
+
 export const login: LoginOut = Object.freeze({
   version,
   credentials,
@@ -75,4 +89,5 @@ export const login: LoginOut = Object.freeze({
   serverList,
   selectServer,
   nickname,
+  switchTicket,
 });

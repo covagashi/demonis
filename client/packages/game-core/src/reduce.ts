@@ -141,6 +141,7 @@ import {
   reduceZaapList,
   reduceZaapMapChange,
 } from "./reducers/zaap";
+import { reduceSwitchCharacter } from "./session/switchCharacter";
 import { reduceAchievements } from "./state/achievements";
 import { reduceCraftAndHarvest } from "./state/craft";
 import { reduceDonations } from "./state/donations";
@@ -500,8 +501,16 @@ export function reduce(
   // Gladiatrool va fuera del todo: necesita el estado previo (el `BN` esperado lo descuenta el
   // reducer del movimiento).
   // Detrás, la regla de apertura de la ventana (sprint 29 T10), que solo mira el paquete.
+  // Cambio de personaje (`HS<ticket>`): la sesión entera vuelve al login, sin pasar por el resto.
+  if (packet.kind === "basic.switchTicket") {
+    return reduceSwitchCharacter(state, packet);
+  }
+  const start =
+    packet.kind === "login.hello"
+      ? reduceSwitchCharacter(state, packet)
+      : state;
   return reduceGladiatroolOpen(
-    reduceGladiatrool(reduceBase(state, packet, now), state, packet, now),
+    reduceGladiatrool(reduceBase(start, packet, now), start, packet, now),
     packet,
     now,
   );

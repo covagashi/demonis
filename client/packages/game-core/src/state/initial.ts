@@ -169,6 +169,7 @@ export function createAccountState(
     selectedServerId: null,
     gameEndpoint: null,
     ticket: null,
+    switchTicket: null,
     characters: null,
     autoSelect: { ...autoSelect },
     lastError: null,

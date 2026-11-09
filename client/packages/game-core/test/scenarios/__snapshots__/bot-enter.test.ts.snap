@@ -71,6 +71,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       },
     ],
     "subscriptionMs": 86400000,
+    "switchTicket": null,
     "ticket": "17",
   },
   "actors": [],

@@ -49,6 +49,10 @@ export interface AdminCommandIntent {
   type: "adminCommand";
   command: string;
 }
+/** `HS`: cambiar de personaje sin cerrar la sesión (sprint 47, H15). Fuera de pelea. */
+export interface SwitchCharacterIntent {
+  type: "switchCharacter";
+}
 export interface DisconnectIntent {
   type: "disconnect";
 }
@@ -1015,6 +1019,7 @@ export type Intent =
   | RequestMapIntent
   | RequestServerTimeIntent
   | UseEmoteIntent
+  | SwitchCharacterIntent
   | DisconnectIntent
   | MoveToIntent
   | UseObjectIntent

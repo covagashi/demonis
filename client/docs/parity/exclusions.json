@@ -666,18 +666,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "HS",
-    "dir": "in",
-    "reason": "Diferido (P1, H15): menú de juego y cambio de personaje; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "HS",
-    "dir": "out",
-    "reason": "Diferido (P1, H15): menú de juego y cambio de personaje; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "hG",
     "dir": "out",
     "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",

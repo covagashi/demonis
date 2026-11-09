@@ -5,7 +5,13 @@
  * enseña «No hay salida de audio» y «Probar sonido» queda deshabilitado.
  */
 
-import { type OptionsAudio, OptionsWindow, useShortcut } from "@dc/ui";
+import {
+  type OptionsAudio,
+  OptionsWindow,
+  useActiveSession,
+  useActiveSessionDo,
+  useShortcut,
+} from "@dc/ui";
 import type { ReactElement } from "react";
 
 import { useAudioManager } from "../audio/startAudio";
@@ -28,6 +34,10 @@ export function OptionsHost({
   const open = useWindowOpen("options");
   const heroes = useHeroesPanel();
   const fullscreen = useFullscreen();
+  const send = useActiveSessionDo();
+  // Menú de juego (sprint 47, H15): solo con un personaje en el mundo.
+  const world = useActiveSession((st) => st?.phase === "world");
+  const inFight = useActiveSession((st) => st?.fight != null);
   useShortcut("openOptions", () => toggleWindow("options"));
   if (!open) return null;
   return (
@@ -50,6 +60,21 @@ export function OptionsHost({
               heroes.setOpen(true);
             },
           })}
+      {...(world
+        ? {
+            gameMenu: {
+              canSwitch: !inFight,
+              switchCharacter: () => {
+                setWindowOpen("options", false);
+                send({ type: "switchCharacter" });
+              },
+              disconnect: () => {
+                setWindowOpen("options", false);
+                send({ type: "disconnect" });
+              },
+            },
+          }
+        : {})}
       onClose={() => setWindowOpen("options", false)}
     />
   );

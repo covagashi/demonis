@@ -12,6 +12,27 @@ describe("OptionsWindow", () => {
     setLanguage("es");
   });
 
+  it("OptionsWindow game menu switches character and asks before disconnecting", async () => {
+    await loadedStore();
+    const gameMenu = {
+      canSwitch: true,
+      switchCharacter: vi.fn(),
+      disconnect: vi.fn(),
+    };
+    renderOptions({ gameMenu });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Cambiar de personaje" }),
+    );
+    expect(gameMenu.switchCharacter).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Desconectar" }));
+    expect(gameMenu.disconnect).not.toHaveBeenCalled();
+    const dialog = screen.getByRole("dialog", { name: "¿Desconectar?" });
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Desconectar" }),
+    );
+    expect(gameMenu.disconnect).toHaveBeenCalledTimes(1);
+  });
+
   it("OptionsWindow toggles setting immediately", async () => {
     const store = await loadedStore();
     renderOptions();

@@ -330,6 +330,7 @@ export { isValidMountName, MountPanel } from "./panels/mount";
 export type {
   OptionsAudio,
   OptionsFullscreen,
+  OptionsGameMenu,
   OptionsWindowProps,
 } from "./panels/options";
 export { OptionsWindow } from "./panels/options";

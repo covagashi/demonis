@@ -25,6 +25,7 @@ import {
   adminCommandIntent,
   requestMapIntent,
   requestServerTimeIntent,
+  switchCharacterIntent,
   useEmoteIntent,
 } from "./basic";
 import {
@@ -497,6 +498,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   requestMap: true,
   requestServerTime: true,
   useEmote: true,
+  switchCharacter: true,
   disconnect: true,
   moveTo: true,
   useObject: true,
@@ -638,6 +640,8 @@ export function handleIntent(
       return requestServerTimeIntent(state, intent, now);
     case "useEmote":
       return useEmoteIntent(state, intent);
+    case "switchCharacter":
+      return switchCharacterIntent(state, intent);
     case "disconnect":
       return disconnectIntent(state, intent, now);
     case "moveTo":

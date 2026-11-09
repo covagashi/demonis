@@ -13,6 +13,7 @@ import { type ReactElement, type ReactNode, useEffect, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { Checkbox } from "../../components/Checkbox";
+import { Dialog } from "../../components/Dialog";
 import { Tabs } from "../../components/Tabs";
 import { Window } from "../../components/Window";
 import { type I18nKey, setLanguage, t, useLanguage } from "../../i18n";
@@ -43,6 +44,18 @@ export interface OptionsWindowProps {
    * pedirla). No es un ajuste: el navegador la quita al recargar.
    */
   fullscreen?: OptionsFullscreen;
+  /**
+   * Menú de juego (sprint 47, H15; `MainMenu` y `AskMainMenu` del Flash): «Cambiar de personaje»
+   * (`HS`) y «Desconectar». Ausente = sin los botones (pantallas previas al juego).
+   */
+  gameMenu?: OptionsGameMenu;
+}
+
+export interface OptionsGameMenu {
+  /** En pelea el servidor no deja cambiar de personaje: el botón sale deshabilitado. */
+  readonly canSwitch: boolean;
+  switchCharacter(): void;
+  disconnect(): void;
 }
 
 export interface OptionsFullscreen {
@@ -447,10 +460,12 @@ export function OptionsWindow({
   heroesControls,
   onEditHeroes,
   fullscreen,
+  gameMenu,
 }: OptionsWindowProps): ReactElement {
   // Al elegir otro idioma la propia ventana se repinta (la raíz de la app también lo hace).
   useLanguage();
   const [active, setActive] = useState<SectionId>("general");
+  const [askDisconnect, setAskDisconnect] = useState(false);
   const status = useSettingsStatus();
   const layoutMap = useLayoutMap();
   const current = SECTIONS.find((s) => s.id === active) ?? SECTIONS[0];
@@ -540,6 +555,32 @@ export function OptionsWindow({
             )}
           </Button>
           <small className={styles.footnote}>{t("options.footnote")}</small>
+          {gameMenu !== undefined && (
+            <>
+              <Button
+                variant="secondary"
+                disabled={!gameMenu.canSwitch}
+                onClick={() => gameMenu.switchCharacter()}
+              >
+                {t("options.switchCharacter")}
+              </Button>
+              <Button variant="danger" onClick={() => setAskDisconnect(true)}>
+                {t("options.disconnect")}
+              </Button>
+              <Dialog
+                open={askDisconnect}
+                title={t("options.disconnectTitle")}
+                description={t("options.disconnectDescription")}
+                confirmLabel={t("options.disconnect")}
+                tone="danger"
+                onConfirm={() => {
+                  setAskDisconnect(false);
+                  gameMenu.disconnect();
+                }}
+                onCancel={() => setAskDisconnect(false)}
+              />
+            </>
+          )}
           <Button variant="primary" onClick={onClose}>
             {t("options.close")}
           </Button>

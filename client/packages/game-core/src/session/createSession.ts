@@ -373,6 +373,15 @@ export function createSession(opts: CreateSessionOptions): Session {
     }
     if (isStale(event.ref)) return;
     const role = event.ref.role;
+    // Cambio de personaje (`HS`): el cierre del game llega con la sesión ya en el login.
+    // Fuera de eso el game nunca se cierra con la sesión en la fase `login`.
+    if (
+      role === "game" &&
+      event.status === "closed" &&
+      state.phase === "login"
+    ) {
+      return;
+    }
     // Solo el cierre del login tras `AYK` es un traspaso, lo inicie quien lo inicie
     // (01-login/.../login/packet/ServerSelected.java:70-82: el login no cierra). Cualquier
     // otro deja la sesión sin enlace: fase `closed` con su `lastError`.

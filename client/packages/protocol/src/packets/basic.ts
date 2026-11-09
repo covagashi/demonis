@@ -1,5 +1,5 @@
 import type { FamilyEntry } from "../entry";
-import { int, matchOrFail, rest, splitExact } from "../fields";
+import { fail, int, matchOrFail, rest, splitExact } from "../fields";
 
 /**
  * Familia `basic`. Fuentes relativas a `02-game/src/`.
@@ -57,13 +57,24 @@ export interface BasicDatePacket {
   day: number;
 }
 
+/**
+ * `HS<ticket>`: el game guarda al personaje, avisa al login del ticket (`WS`) y cierra; el cliente
+ * vuelve al login con `#S` y el ticket para elegir otro personaje sin contraseña
+ * (`game/GameClient.java:312-318,594-613`; login `PacketHandler.kt:31-41,131-152`).
+ */
+export interface BasicSwitchTicketPacket {
+  kind: "basic.switchTicket";
+  ticket: string;
+}
+
 export type BasicPacket =
   | BasicNoopPacket
   | BasicPongPacket
   | BasicRpingPacket
   | BasicConsolePacket
   | BasicServerTimePacket
-  | BasicDatePacket;
+  | BasicDatePacket
+  | BasicSwitchTicketPacket;
 
 // common/SocketManager.java:1116-1126,2930-2933; client/Player.java:7547,7551
 function parseNoop(line: string): BasicNoopPacket {
@@ -113,7 +124,14 @@ function parseDate(line: string): BasicDatePacket {
   };
 }
 
-/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`, `BT`, `BD`). */
+// game/GameClient.java:599-611
+function parseSwitchTicket(line: string): BasicSwitchTicketPacket {
+  const ticket = rest(line, "HS");
+  if (!/^SW[0-9A-Za-z_]+$/u.test(ticket)) fail("HS: ticket no válido");
+  return { kind: "basic.switchTicket", ticket };
+}
+
+/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`, `BT`, `BD`, `HS`). */
 export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
   {
     prefix: "BN",
@@ -158,5 +176,11 @@ export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
     kind: "basic.date",
     source: "game/GameClient.java:2255-2259",
     parse: parseDate,
+  },
+  {
+    prefix: "HS",
+    kind: "basic.switchTicket",
+    source: "game/GameClient.java:312-318,594-613",
+    parse: parseSwitchTicket,
   },
 ];
