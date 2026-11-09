@@ -171,6 +171,7 @@ export function createAccountState(
     gameEndpoint: null,
     ticket: null,
     switchTicket: null,
+    gifts: null,
     characters: null,
     autoSelect: { ...autoSelect },
     lastError: null,

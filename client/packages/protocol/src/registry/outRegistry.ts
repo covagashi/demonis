@@ -33,6 +33,7 @@ export const OUT_REGISTRY: readonly OutRegistryEntry[] = Object.freeze([
   { path: "game.ticket", prefix: "AT", dir: "out" },
   { path: "game.regionalVersion", prefix: "AV", dir: "out" },
   { path: "game.language", prefix: "Ag", dir: "out" },
+  { path: "game.attributeGift", prefix: "AG", dir: "out" },
   { path: "game.characterList", prefix: "AL", dir: "out" },
   { path: "game.queuePosition", prefix: "Af", dir: "out" },
   { path: "game.createCharacter", prefix: "AA", dir: "out" },

@@ -18,6 +18,8 @@ export interface CreateCharacterArgs {
 }
 
 export interface GameOut {
+  /** `AG<plantilla>|<personaje>`: da un regalo de la cuenta a un personaje (`game/GameClient.java:2053-2114`). */
+  attributeGift(templateId: number, characterId: number): string;
   /** `AT<id>`; en Demonis el ticket es el id de cuenta (`game/GameClient.java:2145-2181`). */
   ticket(accountId: number): string;
   /** `AV` (`game/GameClient.java:1872-1874`). */
@@ -63,6 +65,11 @@ function ticket(accountId: number): string {
 // game/GameClient.java:1872-1874
 function regionalVersion(): string {
   return "AV";
+}
+
+// game/GameClient.java:1821-1823,2053-2114
+function attributeGift(templateId: number, characterId: number): string {
+  return `AG${wireInt(templateId, "AG.templateId")}|${wireInt(characterId, "AG.characterId")}`;
 }
 
 // game/GameClient.java:1802-1804,2012-2018
@@ -133,6 +140,7 @@ export const game: GameOut = Object.freeze({
   ticket,
   regionalVersion,
   language,
+  attributeGift,
   characterList,
   queuePosition,
   createCharacter,

@@ -2,6 +2,7 @@ import {
   type CharacterListItem,
   characterLook,
   classOfGfx,
+  itemTemplateOf,
   type SessionState,
   selectCharacterList,
 } from "@dc/game-core";
@@ -246,6 +247,43 @@ export function CharacterSelectScreen(): ReactElement {
               )),
             ]}
       </div>
+
+      {account?.gifts != null && current !== null && (
+        <section
+          className={styles.gifts}
+          aria-label={t("characters.gifts.title")}
+        >
+          <h3>{account.gifts.title || t("characters.gifts.title")}</h3>
+          {account.gifts.text !== "" && <p>{account.gifts.text}</p>}
+          <ul>
+            {account.gifts.items.map((gift) => {
+              const name = itemTemplateOf(services.lang, gift.templateId)?.n;
+              return (
+                <li key={gift.templateId}>
+                  <span>
+                    {typeof name === "string" && name !== ""
+                      ? name
+                      : t("characters.gifts.item", { id: gift.templateId })}
+                    {gift.quantity > 1 ? ` ×${gift.quantity}` : ""}
+                  </span>
+                  <Button
+                    size="s"
+                    onClick={() =>
+                      send({
+                        type: "attributeGift",
+                        templateId: gift.templateId,
+                        characterId: current.id,
+                      })
+                    }
+                  >
+                    {t("characters.gifts.give", { name: current.name })}
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {account?.lastSelectError === true && (
         <div className={styles.error} role="alert">

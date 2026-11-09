@@ -104,6 +104,12 @@ export interface AccountState {
   gameEndpoint: { host: string; port: number } | null;
   /** `AYK` (id de cuenta; no es secreto). */
   ticket: string | null;
+  /** Regalos de la cuenta (`Ag1`, sprint 47 H12); `null` sin regalos. */
+  gifts: {
+    title: string;
+    text: string;
+    items: readonly { templateId: number; quantity: number }[];
+  } | null;
   /** `HS<ticket>` del game: se manda al login en lugar de la contraseña (cambio de personaje). */
   switchTicket: string | null;
   /** `ALK`; `null` = aún no llegó. */

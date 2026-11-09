@@ -306,3 +306,33 @@
   color: var(--c-white);
   transform: translateX(-50%);
 }
+
+/* Regalos de la cuenta (sprint 47, H12; `Gifts` del Flash). */
+.gifts {
+  margin: var(--space-3) auto 0;
+  max-width: calc(560 * var(--u));
+  padding: var(--space-3);
+  background: var(--c-panel);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
+}
+
+.gifts h3 {
+  margin: 0 0 var(--space-2);
+}
+
+.gifts ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gifts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}

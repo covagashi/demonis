@@ -85,6 +85,22 @@ describe("basic packets", () => {
     });
     expect(out.fight.joinFight(3)).toBe("GA9033");
     expect(out.fight.joinFight(3, 38)).toBe("GA9033;38");
+    // Ag1 / AG: regalos de la cuenta.
+    expect(
+      parse(
+        "Ag1|2475|Cadeau Dofus| Voilà un joli cadeau ! |DOFUS|1~9ab~1~~76#5#a#0#1d6+4;1~1d4~a~~",
+      ),
+    ).toEqual({
+      kind: "account.gifts",
+      title: "Cadeau Dofus",
+      text: "Voilà un joli cadeau !",
+      gifts: [
+        { templateId: 0x9ab, quantity: 1 },
+        { templateId: 0x1d4, quantity: 10 },
+      ],
+    });
+    expect(parse("AG")).toEqual({ kind: "account.giftDone" });
+    expect(out.game.attributeGift(2475, 38)).toBe("AG2475|38");
   });
 
   it("parses pong", () => {

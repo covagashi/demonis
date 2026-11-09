@@ -53,6 +53,12 @@ export interface AdminCommandIntent {
 export interface CloseDocumentIntent {
   type: "closeDocument";
 }
+/** `AG<plantilla>|<personaje>`: da un regalo de la cuenta en la elección de personaje (H12). */
+export interface AttributeGiftIntent {
+  type: "attributeGift";
+  templateId: number;
+  characterId: number;
+}
 /** `HS`: cambiar de personaje sin cerrar la sesión (sprint 47, H15). Fuera de pelea. */
 export interface SwitchCharacterIntent {
   type: "switchCharacter";
@@ -1072,6 +1078,7 @@ export type Intent =
   | UseEmoteIntent
   | SwitchCharacterIntent
   | CloseDocumentIntent
+  | AttributeGiftIntent
   | DisconnectIntent
   | MoveToIntent
   | UseObjectIntent

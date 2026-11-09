@@ -70,7 +70,32 @@ export interface AccountRandomNamePacket {
   name: string;
 }
 
+/** Regalo de cuenta de `Ag1`: plantilla y cantidad (en hexadecimal en la línea). */
+export interface AccountGift {
+  templateId: number;
+  quantity: number;
+}
+
+/**
+ * `Ag1|<objeto>|<título>|<texto>|<logo>|1~<id>~<cant>~~<stats>;...`: regalos de la cuenta en la
+ * elección de personaje, respuesta a `Ag<idioma>` (`common/SocketManager.java:2567-2575`,
+ * `game/GameClient.java:2025-2050`).
+ */
+export interface AccountGiftsPacket {
+  kind: "account.gifts";
+  title: string;
+  text: string;
+  gifts: readonly AccountGift[];
+}
+
+/** `AG`: regalo entregado (`game/GameClient.java:2053-2114`); si quedan, llega antes un `Ag1` nuevo. */
+export interface AccountGiftDonePacket {
+  kind: "account.giftDone";
+}
+
 export type AccountPacket =
+  | AccountGiftsPacket
+  | AccountGiftDonePacket
   | AccountNicknamePacket
   | AccountRandomNamePacket
   | AccountCommunityPacket
@@ -143,7 +168,58 @@ function parseRestrictions(line: string): AccountRestrictionsPacket {
 }
 
 /** Entradas de la familia (`Ad`, `Ac`, `AQ`, `APK`, `ATK`, `ATE`, `AV`, `AR`). */
+// common/SocketManager.java:2567-2575
+function parseGifts(line: string): AccountGiftsPacket {
+  const f = rest(line, "Ag").split("|");
+  if (f[0] !== "1" || f.length < 6)
+    fail("Ag: se esperaba 1|objeto|título|texto|logo|datos");
+  const gifts = (f[5] ?? "")
+    .split(";")
+    .filter((x) => x !== "")
+    .map((entry): AccountGift => {
+      const [, id, qty] = entry.split("~");
+      return {
+        templateId: Number.parseInt(id ?? "", 16),
+        quantity: Number.parseInt(qty ?? "", 16),
+      };
+    });
+  if (
+    gifts.some(
+      (g) =>
+        !Number.isSafeInteger(g.templateId) ||
+        !Number.isSafeInteger(g.quantity),
+    )
+  ) {
+    fail("Ag: regalo mal formado");
+  }
+  return {
+    kind: "account.gifts",
+    title: f[2] ?? "",
+    text: (f[3] ?? "").trim(),
+    gifts,
+  };
+}
+
+// game/GameClient.java:2108-2114
+function parseGiftDone(line: string): AccountGiftDonePacket {
+  if (rest(line, "AG") !== "") fail("AG: no lleva datos");
+  return { kind: "account.giftDone" };
+}
+
 export const ACCOUNT_ENTRIES: readonly FamilyEntry<AccountPacket>[] = [
+  {
+    prefix: "Ag",
+    kind: "account.gifts",
+    source:
+      "common/SocketManager.java:2567-2575; game/GameClient.java:2025-2050",
+    parse: parseGifts,
+  },
+  {
+    prefix: "AG",
+    kind: "account.giftDone",
+    source: "game/GameClient.java:2053-2114",
+    parse: parseGiftDone,
+  },
   {
     prefix: "Ad",
     kind: "account.nickname",

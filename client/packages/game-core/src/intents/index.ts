@@ -7,6 +7,7 @@ import { toggleCompanionIntent } from "../frigost/companions";
 import { EMPTY_LANG, type LangData } from "../lang/types";
 import type { SessionState } from "../state/types";
 import {
+  attributeGiftIntent,
   createCharacterIntent,
   deleteCharacterIntent,
   requestRandomNameIntent,
@@ -509,6 +510,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   useEmote: true,
   switchCharacter: true,
   closeDocument: true,
+  attributeGift: true,
   disconnect: true,
   moveTo: true,
   useObject: true,
@@ -662,6 +664,8 @@ export function handleIntent(
       return switchCharacterIntent(state, intent);
     case "closeDocument":
       return closeDocumentIntent(state, intent);
+    case "attributeGift":
+      return attributeGiftIntent(state, intent, now);
     case "disconnect":
       return disconnectIntent(state, intent, now);
     case "moveTo":

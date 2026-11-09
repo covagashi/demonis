@@ -9,6 +9,7 @@ import { validateCharacterName } from "../rules/characterName";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
+  AttributeGiftIntent,
   CreateCharacterIntent,
   DeleteCharacterIntent,
   IntentOutcome,
@@ -149,5 +150,50 @@ export function requestRandomNameIntent(
     result: { ok: true },
     state: { ...state, account: { ...state.account, randomName: null } },
     effects: [{ type: "send", line: out.game.requestRandomName() }],
+  };
+}
+
+/**
+ * `AG<plantilla>|<personaje>` (sprint 47, H12): en la elección de personaje, con un regalo de
+ * `Ag1` y un personaje de la lista. El regalo sale ya de la lista; si quedan, el servidor manda otro
+ * `Ag1` antes del `AG` (`game/GameClient.java:2053-2114`).
+ */
+export function attributeGiftIntent(
+  state: SessionState,
+  intent: AttributeGiftIntent,
+  _now: number,
+): IntentOutcome {
+  const account = state.account;
+  if (state.phase !== "charPick" || account === null) {
+    return refuse(state, "phase");
+  }
+  const gift = account.gifts?.items.find(
+    (g) => g.templateId === intent.templateId,
+  );
+  const character = account.characters?.find(
+    (c) => c.id === intent.characterId,
+  );
+  if (gift === undefined || character === undefined) {
+    return refuse(state, "invalid");
+  }
+  const items = (account.gifts?.items ?? []).filter((g) => g !== gift);
+  return {
+    result: { ok: true },
+    state: {
+      ...state,
+      account: {
+        ...account,
+        gifts:
+          items.length === 0 || account.gifts === null
+            ? null
+            : { ...account.gifts, items },
+      },
+    },
+    effects: [
+      {
+        type: "send",
+        line: out.game.attributeGift(intent.templateId, intent.characterId),
+      },
+    ],
   };
 }

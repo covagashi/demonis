@@ -172,6 +172,15 @@ export function reduceAccount(
       return BEFORE_WORLD.has(state.phase)
         ? patch(state, { secretQuestion: packet.question })
         : state;
+    case "account.gifts":
+      return patch(state, {
+        gifts:
+          packet.gifts.length === 0
+            ? null
+            : { title: packet.title, text: packet.text, items: packet.gifts },
+      });
+    case "account.giftDone":
+      return state;
     case "account.randomName":
       return state.phase === "charPick"
         ? patch(state, { randomName: packet.name })

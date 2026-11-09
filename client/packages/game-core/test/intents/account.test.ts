@@ -4,8 +4,9 @@ import {
   type CreateCharacterIntent,
   handleIntent,
 } from "../../src/intents/index";
+import { reduce } from "../../src/reduce";
 import type { CharacterSummary, SessionState } from "../../src/state/types";
-import { charPickState, loginState, worldState } from "../helpers";
+import { charPickState, feed, loginState, worldState } from "../helpers";
 
 const withChars = (
   state: SessionState,
@@ -274,5 +275,30 @@ describe("requestRandomName intent", () => {
     expect(
       handleIntent(worldState(), { type: "requestRandomName" }, 0).result,
     ).toEqual({ ok: false, reason: "phase" });
+  });
+});
+
+describe("account gifts (sprint 47, H12)", () => {
+  it("attributeGift sends AG and drops the gift from the list", () => {
+    const pick = feed(reduce, charPickState(), [
+      "Ag1|2475|Regalo| Para ti |DOFUS|1~9ab~1~~;1~1d4~a~~",
+    ]);
+    expect(pick.account?.gifts?.items).toHaveLength(2);
+    const id = pick.account?.characters?.[0]?.id ?? 0;
+    const out = handleIntent(
+      pick,
+      { type: "attributeGift", templateId: 0x9ab, characterId: id },
+      0,
+    );
+    expect(out.effects).toEqual([{ type: "send", line: `AG${0x9ab}|${id}` }]);
+    expect(out.state.account?.gifts?.items).toEqual([
+      { templateId: 0x1d4, quantity: 10 },
+    ]);
+    const bad = handleIntent(
+      pick,
+      { type: "attributeGift", templateId: 1, characterId: id },
+      0,
+    );
+    expect(bad.result).toEqual({ ok: false, reason: "invalid" });
   });
 });

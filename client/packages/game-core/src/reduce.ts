@@ -183,6 +183,8 @@ function reducePacket(
     case "account.community":
     case "account.secretQuestion":
     case "account.randomName":
+    case "account.gifts":
+    case "account.giftDone":
     case "account.ticketAccepted":
     case "account.ticketRejected":
     case "char.list":

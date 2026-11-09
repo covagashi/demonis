@@ -36,6 +36,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       "host": "127.0.0.1",
       "port": 15555,
     },
+    "gifts": null,
     "isGm": true,
     "language": "es",
     "lastCreateError": null,

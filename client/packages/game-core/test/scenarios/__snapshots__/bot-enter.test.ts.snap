@@ -36,6 +36,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "host": "127.0.0.1",
       "port": 15555,
     },
+    "gifts": null,
     "isGm": true,
     "language": "es",
     "lastCreateError": null,
