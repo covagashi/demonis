@@ -111,3 +111,11 @@
   gap: calc(6 * var(--u));
   pointer-events: auto;
 }
+
+/* Sprint 47 (H70): retos durante el turno, arriba a la izquierda como en el Flash. */
+.challenges {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  pointer-events: auto;
+}

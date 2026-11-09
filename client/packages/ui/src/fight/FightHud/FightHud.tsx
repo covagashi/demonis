@@ -10,7 +10,11 @@ import {
   FighterTooltip,
   type FighterTooltipProps,
 } from "../FighterTooltip";
-import { PlacementBar, type PlacementBarProps } from "../PlacementBar";
+import {
+  ChallengeList,
+  PlacementBar,
+  type PlacementBarProps,
+} from "../PlacementBar";
 import { TurnControls, type TurnControlsProps } from "../TurnControls";
 import { TurnTimeline, type TurnTimelineProps } from "../TurnTimeline";
 import styles from "./FightHud.module.css";
@@ -36,6 +40,8 @@ export interface FightHudProps {
   onLeave?: () => void;
   /** Ficha del luchador bajo el ratón; `null` o ausente = ninguna. */
   tooltip?: Omit<FighterTooltipProps, "sessionId"> | null;
+  /** Retos durante el turno (sprint 47, H70); en la colocación los pinta `PlacementBar`. */
+  challenges?: Parameters<typeof ChallengeList>[0];
 }
 
 /**
@@ -56,6 +62,7 @@ export function FightHud({
   effects = [],
   onLeave,
   tooltip = null,
+  challenges,
 }: FightHudProps): ReactElement {
   const showLeave = phase === "active" && onLeave !== undefined;
   return (
@@ -68,6 +75,11 @@ export function FightHud({
       {timeline !== null && (
         <div className={styles.top}>
           <TurnTimeline sessionId={sessionId} {...timeline} />
+        </div>
+      )}
+      {phase === "active" && challenges !== undefined && (
+        <div className={styles.challenges} data-fight="challenges">
+          <ChallengeList {...challenges} />
         </div>
       )}
       {centerText !== null && (

@@ -31,6 +31,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
 } from "react";
 
 import { pushFightNotice } from "../hud/fightLog";
@@ -101,6 +102,32 @@ export function ActiveFightHud({
     if (sessionId !== null && !inFight) resetTacticMode(sessionId);
   }, [sessionId, inFight]);
 
+  // Sprint 47 (H70): una línea en el chat cuando un reto se cumple (`GdOK`) o falla (`GdKO`).
+  const challengeStatus = useRef(new Map<string, string>());
+  const challengeKey =
+    fight === null
+      ? ""
+      : `${fight.fightKey}|${fight.challenges.map((c) => `${c.type}:${c.status}`).join(",")}`;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `challengeKey` resume los retos
+  useEffect(() => {
+    if (fight === null || sessionId === null) return;
+    for (const c of fight.challenges) {
+      const key = `${fight.fightKey}:${c.type}`;
+      const before = challengeStatus.current.get(key);
+      challengeStatus.current.set(key, c.status);
+      if (before === c.status || c.status === "running") continue;
+      const name = challengeInfo(lang, c.type, null)?.name ?? `#${c.type}`;
+      pushFightNotice(
+        sessionId,
+        t(
+          c.status === "ok" ? "fight.challenge.done" : "fight.challenge.failed",
+          { name },
+        ),
+        now(),
+      );
+    }
+  }, [challengeKey, sessionId]);
+
   if (state === null || fight === null) return null;
 
   const played = selectPlayedFighter(state);
@@ -127,6 +154,15 @@ export function ActiveFightHud({
     centerTone = "mine";
   }
 
+  // Retos (`Gd`) con su objetivo: la colocación y, desde el sprint 47 (H70), el turno.
+  const challengeInfoOf = (type: number) => {
+    const challenge = fight.challenges.find((c) => c.type === type);
+    const target =
+      challenge?.targetId == null
+        ? null
+        : (names.get(challenge.targetId) ?? null);
+    return challengeInfo(lang, type, target);
+  };
   const placement: FightHudProps["placement"] =
     fight.phase === "placement"
       ? {
@@ -198,6 +234,10 @@ export function ActiveFightHud({
       key={state.sessionId}
       sessionId={state.sessionId}
       phase={fight.phase}
+      challenges={{
+        challenges: fight.challenges,
+        challengeInfo: challengeInfoOf,
+      }}
       placement={placement}
       timeline={timeline}
       centerText={centerText}

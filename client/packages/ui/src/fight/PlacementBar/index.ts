@@ -1,2 +1,2 @@
 export type { FightChallengeInfo, PlacementBarProps } from "./PlacementBar";
-export { PlacementBar } from "./PlacementBar";
+export { ChallengeList, PlacementBar } from "./PlacementBar";

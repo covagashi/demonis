@@ -376,6 +376,8 @@
   "fight.placement.option.partyOnly": "Groupe seul",
   "fight.placement.option.help": "Demander de l'aide",
   "fight.placement.option.spectators": "Spectateurs",
+  "fight.challenge.done": "Challenge réussi : {name}",
+  "fight.challenge.failed": "Challenge raté : {name}",
   "fight.placement.waiting": "En attente des autres…",
   "fight.placement.challenges": "Défis",
   "fight.placement.challengeBonus": "Bonus : +{xp} % d'expérience, +{drop} % de butin",

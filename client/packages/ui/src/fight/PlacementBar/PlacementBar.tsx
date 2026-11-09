@@ -58,6 +58,63 @@ const OPTION_IDS: readonly PlacementOptionId[] = [
   "spectators",
 ];
 
+/**
+ * Retos de la pelea (`Gd`): icono, nombre, objetivo y bonus; en verde o rojo según `GdOK`/`GdKO`.
+ * Lo usan la colocación y, desde el sprint 47 (H70), el HUD del turno.
+ */
+export function ChallengeList({
+  challenges,
+  challengeInfo,
+}: {
+  challenges: PlacementView["challenges"];
+  challengeInfo?:
+    | ((type: number) => FightChallengeInfo | undefined)
+    | undefined;
+}): ReactElement | null {
+  if (challenges.length === 0) return null;
+  return (
+    <ul
+      className={styles.challenges}
+      aria-label={t("fight.placement.challenges")}
+    >
+      {challenges.map((challenge) => {
+        const info = challengeInfo?.(challenge.type);
+        const name = info?.name ?? `#${challenge.type}`;
+        return (
+          <li key={challenge.type}>
+            <Tooltip
+              content={
+                <HudTip
+                  title={name}
+                  detail={
+                    <>
+                      {info?.objective ?? ""}
+                      <br />
+                      {t("fight.placement.challengeBonus", {
+                        xp: challenge.xpBonus,
+                        drop: challenge.dropBonus,
+                      })}
+                    </>
+                  }
+                />
+              }
+            >
+              <span
+                className={styles.challenge}
+                data-status={challenge.status}
+                aria-label={name}
+                role="img"
+              >
+                <ChallengeIcon icon={info?.icon} name={name} />
+              </span>
+            </Tooltip>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function initials(name: string): string {
   const words = name.split(/\s+/).filter((w) => w !== "");
   return words
@@ -132,47 +189,10 @@ export function PlacementBar({
               : "normal"
       }
     >
-      {view.challenges.length > 0 && (
-        <ul
-          className={styles.challenges}
-          aria-label={t("fight.placement.challenges")}
-        >
-          {view.challenges.map((challenge) => {
-            const info = challengeInfo?.(challenge.type);
-            const name = info?.name ?? `#${challenge.type}`;
-            return (
-              <li key={challenge.type}>
-                <Tooltip
-                  content={
-                    <HudTip
-                      title={name}
-                      detail={
-                        <>
-                          {info?.objective ?? ""}
-                          <br />
-                          {t("fight.placement.challengeBonus", {
-                            xp: challenge.xpBonus,
-                            drop: challenge.dropBonus,
-                          })}
-                        </>
-                      }
-                    />
-                  }
-                >
-                  <span
-                    className={styles.challenge}
-                    data-status={challenge.status}
-                    aria-label={name}
-                    role="img"
-                  >
-                    <ChallengeIcon icon={info?.icon} name={name} />
-                  </span>
-                </Tooltip>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <ChallengeList
+        challenges={view.challenges}
+        challengeInfo={challengeInfo}
+      />
       {!spectator && (
         <div className={styles.flags}>
           {options !== undefined &&
