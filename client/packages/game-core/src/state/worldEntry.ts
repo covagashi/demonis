@@ -48,7 +48,15 @@ export function reduceWorldEntry(
     case "char.selected":
       return withEntry(state, createWorldEntryState());
     case "char.emotes":
-      return withEntry(state, { ...current, emotes: packet.emotes.slice() });
+      // «Sentarse» (1) no llega nunca en la máscara: `2 shl (1 - 2)` desborda a 0
+      // (`server/game/src/client/Player.kt:181-184`), pero todo personaje lo tiene
+      // (`Player.kt:108`) y el servidor lo acepta en `eU1`.
+      return withEntry(state, {
+        ...current,
+        emotes: packet.emotes.includes(1)
+          ? packet.emotes.slice()
+          : [1, ...packet.emotes],
+      });
     case "char.alignment":
       return withEntry(state, { ...current, alignment: packet.alignment });
     case "demonis.runeShield":

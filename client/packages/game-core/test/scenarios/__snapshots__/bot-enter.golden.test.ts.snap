@@ -65,6 +65,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       },
     ],
     "subscriptionMs": 86400000,
+    "switchTicket": null,
     "ticket": "16",
   },
   "actors": [
@@ -346,6 +347,12 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       "since": 0,
       "target": null,
     },
+    "donations": {
+      "balance": null,
+      "lastDonation": null,
+      "shop": null,
+      "support": null,
+    },
     "dualClass": null,
     "edges": null,
     "fm": null,
@@ -412,6 +419,26 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     "heroTeam": {
       "questTickets": [],
       "replies": [],
+    },
+    "league": {
+      "ghost": null,
+      "lastNoticeId": 0,
+      "lastReject": null,
+      "liveDefenses": [],
+      "match": null,
+      "missedDefenses": [],
+      "notices": [],
+      "profile": null,
+      "profileRequest": null,
+      "queue": {
+        "receivedAt": 0,
+        "seconds": 0,
+        "status": "idle",
+      },
+      "ranking": null,
+      "rankingRequest": null,
+      "result": null,
+      "score": null,
     },
     "prestige": {
       "bonus": {
@@ -14236,6 +14263,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
   "worldEntry": {
     "alignment": 0,
     "emotes": [
+      1,
       2,
       3,
       4,
