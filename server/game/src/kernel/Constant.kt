@@ -3386,10 +3386,9 @@ object Constant {
             0, 5, 29, 39, 40, 43, 44 -> {
                 perso.teleport(1174.toShort(), 279)
             }
-            3, 4, 6, 18, 25, 27, 41 -> {
-
-            }
-            42 -> {
+            // En el Java estos casos no tienen cuerpo y caen en el 42 (`kernel/Constant.java:3310-3321`);
+            // la conversión los dejó vacíos y el fantasma no iba al cementerio en esas zonas.
+            3, 4, 6, 18, 25, 27, 41, 42 -> {
                 perso.teleport(8534.toShort(), 196)
             }
             2 -> {

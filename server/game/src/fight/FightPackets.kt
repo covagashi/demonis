@@ -46,10 +46,9 @@ fun Fight.parseFightInfos(): String {
             infos.append(getPrism()!!.alignement).append(",")
             infos.append(this.getTeamSizeWithoutInvocation(this.getTeam1().values)).append(";")
         }
-        Constant.FIGHT_TYPE_PVM -> {
-
-        }
-        Constant.FIGHT_TYPE_DOPEUL -> {
+        // En el Java `case FIGHT_TYPE_PVM:` no tiene cuerpo y cae en el de `DOPEUL`
+        // (`fight/Fight.java:7073-7085`); la conversión dejó la rama vacía y `fL` salía cortado.
+        Constant.FIGHT_TYPE_PVM, Constant.FIGHT_TYPE_DOPEUL -> {
             infos.append("0,")
             infos.append(this.getTeamSizeWithoutInvocation(this.getTeam0().values)).append(";")
             // Team2

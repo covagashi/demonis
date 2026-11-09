@@ -44,6 +44,10 @@ La capa idiomática viene después, cuando queden 0 `.java`.
   no operadores.
 - **`switch` con fall-through**: Java cae al siguiente case; Kotlin `when` no.
   Reproduce la semántica (duplica el bloque o usa `if` en cadena).
+  Dos casos se colaron y se arreglaron el 9-nov-2026 (sprint 47 del cliente): `parseFightInfos`
+  (`fight/FightPackets.kt`, `fL` salía cortado en PvM) y `tpCim` (`kernel/Constant.kt`, el fantasma
+  no iba al cementerio en las zonas 3, 4, 6, 18, 25, 27 y 41). Búsqueda que los encontró: ramas
+  `X -> { }` vacías seguidas de otra rama, comparadas con su `case` del Java.
 - **`return` dentro de lambdas**: en Java-equivalent forEach el `continue`
   es `return@forEach` en Kotlin; un `return` pelado sale de la FUNCIÓN —
   bug silencioso mortal. Si dudas, convierte el `forEach` a `for` loop.
