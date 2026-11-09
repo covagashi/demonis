@@ -154,6 +154,10 @@ export function reduceChat(
 ): SessionState {
   switch (packet.kind) {
     case "chat.message": {
+      // Sprint 47 (H36): el chat de un jugador ignorado no se enseña.
+      if (state.social.ignored.includes(packet.senderName.toLowerCase())) {
+        return state;
+      }
       const c = classify(packet.channel, packet.text);
       let chat = push(state.chat, {
         at: now,

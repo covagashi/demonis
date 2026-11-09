@@ -95,6 +95,27 @@ export function autoReplies(
         send(out.login.queuePosition()),
       ];
 
+    // Sprint 47 (H36): peticiones de un jugador ignorado, rechazadas sin preguntar.
+    case "party.invite": {
+      const me = next.character?.name.toLowerCase();
+      if (packet.to.toLowerCase() !== me) return [];
+      return next.social.ignored.includes(packet.from.toLowerCase())
+        ? [send(out.hud.partyRefuse())]
+        : [];
+    }
+    case "guild.invited":
+      return next.social.ignored.includes(packet.fromName.toLowerCase())
+        ? [send(out.guild.refuse(packet.fromId))]
+        : [];
+    case "exchange.request": {
+      if (packet.toId !== next.character?.id) return [];
+      const wire = next.actors.get(packet.fromId)?.wire;
+      const name = wire?.type === "player" ? wire.name.toLowerCase() : null;
+      return name !== null && next.social.ignored.includes(name)
+        ? [send(out.exchange.leave())]
+        : [];
+    }
+
     // 02-game/src/game/GameClient.java:594-613: el game cierra tras `HS<ticket>`.
     case "basic.switchTicket":
       if (next.phase !== "login") return [];

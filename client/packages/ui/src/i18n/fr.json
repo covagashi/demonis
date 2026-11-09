@@ -2034,6 +2034,7 @@
   "levelUp.mp": "Tu gagnes aussi 1 PM.",
   "levelUp.ok": "Génial",
   "levelUp.close": "Fermer",
+  "social.ignore": "Ignorer ce joueur",
   "options.close": "Fermer",
   "options.corrupt": "Impossible de lire vos réglages ; les valeurs par défaut sont utilisées et le fichier est conservé",
   "options.noAudio": "Aucune sortie audio",

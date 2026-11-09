@@ -101,7 +101,17 @@ export function TradePanel({
           description={t("trade.request.ask", { name: peer })}
           confirmLabel={t("trade.request.accept")}
           cancelLabel={t("trade.request.reject")}
-        />
+        >
+          <Button
+            variant="secondary"
+            onClick={() => {
+              onIntent({ type: "ignorePlayer", name: peer });
+              onIntent({ type: "leaveExchange" });
+            }}
+          >
+            {t("social.ignore")}
+          </Button>
+        </Dialog>
       );
     } else if (trade.phase === "requested") {
       body = (

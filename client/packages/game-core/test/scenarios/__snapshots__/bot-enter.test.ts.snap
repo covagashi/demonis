@@ -285,6 +285,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     },
     "guildInvite": null,
     "guildResult": null,
+    "ignored": [],
     "lastError": null,
     "loaded": {
       "enemies": false,

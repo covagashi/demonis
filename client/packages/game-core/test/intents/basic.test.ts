@@ -191,3 +191,28 @@ describe("resetStats intent (sprint 47, H47)", () => {
     });
   });
 });
+
+describe("ignorePlayer (sprint 47, H36)", () => {
+  it("ignored players get their requests refused and their chat hidden", async () => {
+    const { autoReplies } = await import("../../src/session/autoReplies");
+    const world = worldState();
+    const ignored = handleIntent(
+      world,
+      { type: "ignorePlayer", name: "Malo" },
+      0,
+    ).state;
+    expect(ignored.social.ignored).toEqual(["malo"]);
+    const me = ignored.character?.name ?? "";
+    const invite = packet(`PIKMalo|${me}`);
+    const after = reduce(ignored, invite, 0);
+    expect(autoReplies(ignored, after, invite)).toEqual([
+      { type: "send", line: "PR" },
+    ]);
+    const chat = packet("cMK|-5|Malo|hola");
+    expect(reduce(ignored, chat, 0).chat).toBe(ignored.chat);
+    // El mismo mensaje de otro jugador sí entra: la línea se lee bien.
+    expect(reduce(ignored, packet("cMK|-6|Bueno|hola"), 0).chat).not.toBe(
+      ignored.chat,
+    );
+  });
+});

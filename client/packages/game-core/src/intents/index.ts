@@ -25,6 +25,7 @@ import {
 import {
   adminCommandIntent,
   closeDocumentIntent,
+  ignorePlayerIntent,
   requestMapIntent,
   requestServerTimeIntent,
   switchCharacterIntent,
@@ -517,6 +518,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   useEmote: true,
   switchCharacter: true,
   closeDocument: true,
+  ignorePlayer: true,
   attributeGift: true,
   disconnect: true,
   moveTo: true,
@@ -678,6 +680,8 @@ export function handleIntent(
       return switchCharacterIntent(state, intent);
     case "closeDocument":
       return closeDocumentIntent(state, intent);
+    case "ignorePlayer":
+      return ignorePlayerIntent(state, intent);
     case "attributeGift":
       return attributeGiftIntent(state, intent, now);
     case "disconnect":

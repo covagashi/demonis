@@ -11,6 +11,7 @@ import { refuse } from "./login";
 import type {
   AdminCommandIntent,
   CloseDocumentIntent,
+  IgnorePlayerIntent,
   IntentOutcome,
   RequestMapIntent,
   RequestServerTimeIntent,
@@ -136,5 +137,25 @@ export function closeDocumentIntent(
     result: { ok: true },
     state: { ...state, world: { ...state.world, document: null } },
     effects: [{ type: "send", line: out.basic.closeDocument() }],
+  };
+}
+
+/** Intención `ignorePlayer` (sprint 47, H36): solo estado local, como la lista negra del Flash. */
+export function ignorePlayerIntent(
+  state: SessionState,
+  intent: IgnorePlayerIntent,
+): IntentOutcome {
+  const name = intent.name.trim().toLowerCase();
+  if (name === "") return refuse(state, "invalid");
+  if (state.social.ignored.includes(name)) {
+    return { result: { ok: true }, state, effects: [] };
+  }
+  return {
+    result: { ok: true },
+    state: {
+      ...state,
+      social: { ...state.social, ignored: [...state.social.ignored, name] },
+    },
+    effects: [],
   };
 }

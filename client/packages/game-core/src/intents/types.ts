@@ -64,6 +64,11 @@ export interface ResetStatsIntent {
   type: "resetStats";
   keepScrolls: boolean;
 }
+/** Ignora a un jugador durante la sesión (sin paquete; sprint 47, H36). */
+export interface IgnorePlayerIntent {
+  type: "ignorePlayer";
+  name: string;
+}
 /** `HS`: cambiar de personaje sin cerrar la sesión (sprint 47, H15). Fuera de pelea. */
 export interface SwitchCharacterIntent {
   type: "switchCharacter";
@@ -1126,6 +1131,7 @@ export type Intent =
   | CloseDocumentIntent
   | AttributeGiftIntent
   | ResetStatsIntent
+  | IgnorePlayerIntent
   | DisconnectIntent
   | MoveToIntent
   | UseObjectIntent

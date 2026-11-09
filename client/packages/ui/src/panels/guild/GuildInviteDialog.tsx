@@ -43,6 +43,16 @@ export function GuildInviteDialog({
             })}
           </BaseDialog.Description>
           <div className={styles.actions}>
+            {/* H36: «Ignorar a este jugador» (`AskYesNoIgnore`): rechaza y deja de oírle. */}
+            <Button
+              variant="secondary"
+              onClick={() => {
+                onIntent({ type: "ignorePlayer", name: invite.fromName });
+                onIntent({ type: "refuseGuildInvite" });
+              }}
+            >
+              {t("social.ignore")}
+            </Button>
             <Button
               variant="secondary"
               onClick={() => onIntent({ type: "refuseGuildInvite" })}

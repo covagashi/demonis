@@ -21,6 +21,7 @@ import { createWorldEntryState } from "./worldEntry";
 /** Amigos, enemigos y gremio vacíos (sprint 23 T3); `loaded` falso hasta el primer `FL`/`iL`. */
 export function createSocialState(): SocialState {
   return {
+    ignored: [],
     friends: new Map(),
     enemies: new Map(),
     notifyOnConnect: false,

@@ -13850,6 +13850,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     },
     "guildInvite": null,
     "guildResult": null,
+    "ignored": [],
     "lastError": null,
     "loaded": {
       "enemies": false,

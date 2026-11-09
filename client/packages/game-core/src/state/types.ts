@@ -467,6 +467,11 @@ export interface SocialError {
  * pretende quitar, porque `FDK` e `iDK` no dicen cuál se borró.
  */
 export interface SocialState {
+  /**
+   * Jugadores ignorados en esta sesión (sprint 47, H36; «Ignorar» de `AskYesNoIgnore`), en
+   * minúsculas: sus peticiones se rechazan solas y su chat no se enseña.
+   */
+  ignored: readonly string[];
   friends: ReadonlyMap<string, FriendEntry>;
   enemies: ReadonlyMap<string, FriendEntry>;
   /** `FO+`/`FO-`: avisos de conexión de amigos. */

@@ -291,6 +291,15 @@ export function PartyFrames({
             >
               {t("party.invite.refuse")}
             </Button>
+            <Button
+              size="s"
+              onClick={() => {
+                void onIntent({ type: "ignorePlayer", name: invite.from });
+                void onIntent({ type: "refuseParty" });
+              }}
+            >
+              {t("social.ignore")}
+            </Button>
           </div>
         </section>
       )}
