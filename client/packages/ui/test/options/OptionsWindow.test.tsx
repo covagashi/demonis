@@ -189,6 +189,8 @@ describe("OptionsWindow", () => {
       "hideFightResult",
       "lightEndFight",
       "colorfulTactic",
+      // Sprint 47 (H41): ya hay ventana de subida de nivel.
+      "hideLevelPopup",
       "showMoveRange",
       "highlightTargets",
       "turnStartSound",

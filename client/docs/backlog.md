@@ -631,7 +631,7 @@ P2 (cosmético o de uso raro):
 - H38 (P2), ChooseFeed, ChooseItemSkin, `Of`, `Os`, `Ox`, `Ol`, `OCK`: Objetos vivos: alimentar, apariencia, disociar, bloquear.
 - H39 (P2), CrafterList, CrafterCard, `EJ`, `Ej`, `EW` C→S: Libro de artesanos y activar el modo público desde el oficio.
 - H40 (P2), MountAncestorsViewer, `Ew`, `Ro`: Árbol genealógico, pods de la montura en el intercambio, quitar objetos del cercado.
-- H41 (P2), Ventana de subida de nivel: No existe (`combat.hideLevelPopup` sin consumidor, sprint 30); el chat avisa.
+- RESUELTO (9-nov-2026, sprint 47; la opción de ocultarla ya sale en Opciones) H41 (P2), Ventana de subida de nivel: No existe (`combat.hideLevelPopup` sin consumidor, sprint 30); el chat avisa.
 - H42 (P2), `fight/*`: Línea de turnos sin centrar la cámara, sin conmutadores de estados, ilustración e información de sprites; detalle de efectos del luchador (PlayerInfos).
 - H43 (P2), FightChallenge, `Gd`, `Gf`: Mostrar el objetivo de un reto y marcar una casilla al equipo.
 - H44 (P2), SpellViewerOnCreate: Hechizos de la clase en la creación de personaje.

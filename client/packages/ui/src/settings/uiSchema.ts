@@ -12,8 +12,6 @@ export const HIDDEN_SETTINGS: readonly SettingPath[] = [
   "display.transparentPlayers",
   // Sprint 18: los efectos de combate no distinguen «sin animaciones» (`OPTION_FIGHT_ANIMATIONS`).
   "combat.fightAnimations",
-  // Sprint 21: el cliente no tiene ventana de subida de nivel que ocultar.
-  "combat.hideLevelPopup",
   // Sprint 16: no hay filtro de palabras ofensivas (`OPTION_CENSORSHIP_FILTER`).
   "chat.censorship",
 ];

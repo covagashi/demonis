@@ -35,6 +35,7 @@ import { HeroesPanelView } from "./heroes/HeroesPanelView";
 import { installHeroesDemo } from "./heroes/heroesDemo";
 import { createHeroSecrets } from "./heroes/heroSecrets";
 import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
+import { LevelUpHost } from "./hud/LevelUpHost";
 import { LeagueNotices } from "./league/LeagueNotices";
 import { createBridgeTransport } from "./net/bridgeTransport";
 import { countSends } from "./net/countingTransport";
@@ -314,6 +315,7 @@ async function start(): Promise<void> {
           <GuildHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <DocumentHost assetsBaseUrl={assetsBaseUrl} />
           <FightsHost lang={lang} />
+          <LevelUpHost />
           <MerchantHost lang={lang} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <ZaapHost lang={lang} />
