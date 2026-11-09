@@ -168,3 +168,26 @@ describe("documents (dCK, dV)", () => {
     expect(reduce(closed.state, packet("dV"), 0).world.document).toBeNull();
   });
 });
+
+describe("resetStats intent (sprint 47, H47)", () => {
+  it("resetStats sends Apk keeping scrolls and Apc resetting them", () => {
+    const world = worldState();
+    expect(
+      handleIntent(world, { type: "resetStats", keepScrolls: true }, 0).effects,
+    ).toEqual([{ type: "send", line: "Apk" }]);
+    expect(
+      handleIntent(world, { type: "resetStats", keepScrolls: false }, 0)
+        .effects,
+    ).toEqual([{ type: "send", line: "Apc" }]);
+    expect(
+      handleIntent(
+        charPickState(),
+        { type: "resetStats", keepScrolls: true },
+        0,
+      ).result,
+    ).toEqual({
+      ok: false,
+      reason: "phase",
+    });
+  });
+});

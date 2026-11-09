@@ -23,6 +23,17 @@ function mount(
 }
 
 describe("CharacteristicsPanel", () => {
+  it("CharacteristicsPanel resets characteristics after confirming (H47)", () => {
+    const onResetStats = vi.fn();
+    mount({ onResetStats });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Reiniciar también pergaminos" }),
+    );
+    expect(onResetStats).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Reiniciar" }));
+    expect(onResetStats).toHaveBeenCalledWith(false);
+  });
+
   it("CharacteristicsPanel shows boost preview on shift click", () => {
     const { onBoost } = mount();
     // Fuerza base 200: el tramo de 200 cuesta 3 de capital por punto.

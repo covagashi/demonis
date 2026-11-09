@@ -119,6 +119,9 @@ function CharacteristicsHost({
       onBoost={(statId, points) =>
         setError(refusedBoost(send({ type: "boostStat", statId, points })))
       }
+      onResetStats={(keepScrolls) =>
+        void send({ type: "resetStats", keepScrolls })
+      }
       onClose={() => setPanelOpen("character", false)}
     />
   );

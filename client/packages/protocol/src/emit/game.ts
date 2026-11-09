@@ -18,6 +18,11 @@ export interface CreateCharacterArgs {
 }
 
 export interface GameOut {
+  /**
+   * `Apk` reinicia las características conservando los pergaminos; `Apc` también los pergaminos
+   * (`game/GameClient.java:1836-1866`, Demonis).
+   */
+  resetStats(keepScrolls: boolean): string;
   /** `AG<plantilla>|<personaje>`: da un regalo de la cuenta a un personaje (`game/GameClient.java:2053-2114`). */
   attributeGift(templateId: number, characterId: number): string;
   /** `AT<id>`; en Demonis el ticket es el id de cuenta (`game/GameClient.java:2145-2181`). */
@@ -65,6 +70,11 @@ function ticket(accountId: number): string {
 // game/GameClient.java:1872-1874
 function regionalVersion(): string {
   return "AV";
+}
+
+// game/GameClient.java:1836-1866
+function resetStats(keepScrolls: boolean): string {
+  return keepScrolls ? "Apk" : "Apc";
 }
 
 // game/GameClient.java:1821-1823,2053-2114
@@ -141,6 +151,7 @@ export const game: GameOut = Object.freeze({
   regionalVersion,
   language,
   attributeGift,
+  resetStats,
   characterList,
   queuePosition,
   createCharacter,

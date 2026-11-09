@@ -21,6 +21,7 @@ import type {
   DowngradeSpellIntent,
   ForgetSpellIntent,
   IntentOutcome,
+  ResetStatsIntent,
   UpgradeSpellIntent,
 } from "./types";
 
@@ -145,4 +146,15 @@ export function forgetSpellIntent(
   if (spell === undefined) return refuse(state, "notFound");
   if (spell.level <= 1) return refuse(state, "invalid");
   return send(state, out.hud.forgetSpell(intent.spellId));
+}
+
+/** `Apk`/`Apc` (sprint 47, H47): en el mundo y fuera de pelea (`game/GameClient.java:1836-1866`). */
+export function resetStatsIntent(
+  state: SessionState,
+  intent: ResetStatsIntent,
+  _now: number,
+): IntentOutcome {
+  if (!inWorld(state)) return refuse(state, "phase");
+  if (state.fight !== null) return refuse(state, "fight");
+  return send(state, out.game.resetStats(intent.keepScrolls));
 }

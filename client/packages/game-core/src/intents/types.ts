@@ -59,6 +59,11 @@ export interface AttributeGiftIntent {
   templateId: number;
   characterId: number;
 }
+/** `Apk`/`Apc`: reinicio gratuito de características de Demonis (sprint 47, H47). */
+export interface ResetStatsIntent {
+  type: "resetStats";
+  keepScrolls: boolean;
+}
 /** `HS`: cambiar de personaje sin cerrar la sesión (sprint 47, H15). Fuera de pelea. */
 export interface SwitchCharacterIntent {
   type: "switchCharacter";
@@ -1120,6 +1125,7 @@ export type Intent =
   | SwitchCharacterIntent
   | CloseDocumentIntent
   | AttributeGiftIntent
+  | ResetStatsIntent
   | DisconnectIntent
   | MoveToIntent
   | UseObjectIntent

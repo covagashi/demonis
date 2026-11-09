@@ -5,7 +5,8 @@ import {
   previewBoost,
 } from "@dc/game-core";
 import { type ReactElement, type ReactNode, useState } from "react";
-
+import { Button } from "../../components/Button";
+import { Dialog } from "../../components/Dialog";
 import { NumberInput } from "../../components/NumberInput";
 import { Tabs } from "../../components/Tabs";
 import { Tooltip } from "../../components/Tooltip";
@@ -42,6 +43,11 @@ export interface CharacteristicsPanelProps {
   prestige?: { rank: number; xp: number; needed: number } | null;
   /** Abre la ventana Prestigio; sin él no hay corona. */
   onOpenPrestige?: () => void;
+  /**
+   * Reinicio gratuito de Demonis (sprint 47, H47): `Apk` conserva los pergaminos, `Apc` también los
+   * reinicia (`game/GameClient.java:1836-1866`). Sin ella no salen los botones.
+   */
+  onResetStats?: (keepScrolls: boolean) => void;
   /** Aviso en rojo bajo el capital (por ejemplo, una intención rechazada). */
   error?: string | null;
   initialPosition?: { x: number; y: number };
@@ -342,10 +348,12 @@ export function CharacteristicsPanel({
   error,
   prestige = null,
   onOpenPrestige,
+  onResetStats,
   initialPosition = { x: 8, y: 16 },
 }: CharacteristicsPanelProps): ReactElement {
   const [editing, setEditing] = useState<number | null>(null);
   const [tab, setTab] = useState("characteristics");
+  const [reset, setReset] = useState<boolean | null>(null);
   const prestigeBar = sheet?.xp.mode === "prestige" && sheet.xp.rank !== null;
   const prestigeTip =
     sheet === null || !prestigeBar
@@ -524,6 +532,43 @@ export function CharacteristicsPanel({
                       <p className={styles.error} role="alert">
                         {error}
                       </p>
+                    )}
+                    {onResetStats !== undefined && (
+                      <div className={styles.capital} data-part="reset">
+                        <Button
+                          size="s"
+                          disabled={sheet.inFight}
+                          onClick={() => setReset(true)}
+                        >
+                          {t("panels.character.reset.keep")}
+                        </Button>
+                        <Button
+                          size="s"
+                          variant="danger"
+                          disabled={sheet.inFight}
+                          onClick={() => setReset(false)}
+                        >
+                          {t("panels.character.reset.all")}
+                        </Button>
+                      </div>
+                    )}
+                    {reset !== null && onResetStats !== undefined && (
+                      <Dialog
+                        open
+                        title={t("panels.character.reset.title")}
+                        description={t(
+                          reset
+                            ? "panels.character.reset.keepText"
+                            : "panels.character.reset.allText",
+                        )}
+                        confirmLabel={t("panels.character.reset.confirm")}
+                        tone="danger"
+                        onConfirm={() => {
+                          onResetStats(reset);
+                          setReset(null);
+                        }}
+                        onCancel={() => setReset(null)}
+                      />
                     )}
                   </>
                 ),

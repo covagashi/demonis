@@ -637,7 +637,7 @@ P2 (cosmético o de uso raro):
 - H44 (P2), SpellViewerOnCreate: Hechizos de la clase en la creación de personaje.
 - NO APLICA (9-nov-2026, sprint 47: el servidor no manda esas respuestas, no hay nada que pintar) H45 (P2), `panels/dialog`: Respuestas sin etiqueta (Fin, Oficio, Boda): el servidor no las manda.
 - H46 (P2), `panels/options`: Cuatro opciones ocultas sin consumidor (transparencia, animaciones de pelea, ventana de nivel, censura).
-- H47 (P2), StatsJob, `Apc`, `Apk`: Reiniciar características desde la ficha.
+- RESUELTO (9-nov-2026, sprint 47) H47 (P2), StatsJob, `Apc`, `Apk`: Reiniciar características desde la ficha.
 - H48 (P2), Decraft, ItemViewer, ItemUtility: Vista propia de rotura (skill 181) y ficha de objeto desde el clic derecho.
 - H49 (P2), `panels/house`: Etiqueta de dueño sobre la puerta sin montar (backlog del sprint 24).
 - H50 (P2), `FJ`, StringCourse: Ir junto a la pareja; nombre del actor al pasar el ratón.
