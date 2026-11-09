@@ -21,6 +21,8 @@ import styles from "./TradeWindow.module.css";
 
 /** Tipo `ECK1`/`ERK<a>|<b>|1`: intercambio entre jugadores. */
 const PLAYER_TRADE = 1;
+/** Trueque con PNJ (`ECK2`): la misma ventana, sin petición previa. */
+const NPC_TRADE = 2;
 export const TRADE_TOAST_MS = 2500;
 
 export interface TradePanelProps {
@@ -45,7 +47,10 @@ export function TradePanel({
   const exchange = state.exchange;
   const [toast, setToast] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const trade = exchange?.type === PLAYER_TRADE ? exchange : null;
+  const trade =
+    exchange?.type === PLAYER_TRADE || exchange?.type === NPC_TRADE
+      ? exchange
+      : null;
   const result = trade?.result;
   const failure =
     exchange !== null && exchange.phase !== "open" ? exchange.lastError : null;
@@ -75,7 +80,7 @@ export function TradePanel({
   const me = state.character?.id;
   let body: ReactElement | null = null;
   if (trade !== null && trade.result === undefined) {
-    const peer = tradePeerName(state, trade.peerId);
+    const peer = tradePeerName(state, trade.peerId, lang);
     if (trade.phase === "open") {
       body = (
         <TradeWindow

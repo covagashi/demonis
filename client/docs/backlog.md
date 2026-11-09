@@ -651,7 +651,7 @@ Huecos P1 y P2 nuevos de la sección «Comparación con el Flash (sprint 33)» d
 
 P1 (molesto, hay alternativa):
 
-- H60 (P1), trade: Trueque con PNJ (`ER2|<id>`): acción 2 del lang `npc` deshabilitada. `npcTrade` está en `packages/game-core/src/selectors/npcActions.ts:21-28, 48` sin intención en `AVAILABLE_INTENTS` (`intents/index.ts:589`). Servidor: `GameClient.java:5815` (`PlayerExchange.NpcExchange`) Arreglo: Intención `npcTrade` que mande `ER2|<id>` y `TradeWindow` para el tipo 2 (PNJ en la columna del otro)
+- RESUELTO (9-nov-2026, sprint 47; sin prueba real) H60 (P1), trade: Trueque con PNJ (`ER2|<id>`): acción 2 del lang `npc` deshabilitada. `npcTrade` está en `packages/game-core/src/selectors/npcActions.ts:21-28, 48` sin intención en `AVAILABLE_INTENTS` (`intents/index.ts:589`). Servidor: `GameClient.java:5815` (`PlayerExchange.NpcExchange`) Arreglo: Intención `npcTrade` que mande `ER2|<id>` y `TradeWindow` para el tipo 2 (PNJ en la columna del otro)
 - H64 (P1), mount: El Flash abre el inventario de la montura con `ER15` (`Mount.as:118-119`; el Java responde `ECK15`, `EL` de la montura y `Ew` de pods, `GameClient.java:5668-5678`). El cliente no tiene intención que mande `ER15` (`intents/exchange.ts`) y guarda `EL` de tipo 15 sin interpretar (`reducers/exchange.ts:121`). H40 solo cubría los pods (`Ew`) Arreglo: Intención `openMountInventory` con `ER15`, `EL` de tipo 15 como almacén y la ventana de banco reutilizada con los pods de `Ew`
 
 P2 (cosmético o de uso raro):

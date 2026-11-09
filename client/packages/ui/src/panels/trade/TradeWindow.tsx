@@ -59,7 +59,20 @@ const COLUMNS = 5;
 const OFFERED_PREFIX = "o:";
 
 /** Nombre del otro jugador, del actor del mapa; «otro jugador» si no está a la vista. */
-export function tradePeerName(state: SessionState, peerId?: number): string {
+export function tradePeerName(
+  state: SessionState,
+  peerId?: number,
+  lang?: LangData,
+): string {
+  // Trueque con PNJ (`ECK2|<actor>`, sprint 47 H60): el nombre sale del lang `npc`.
+  const npcId = state.exchange?.npcId;
+  const npc = npcId === undefined ? undefined : state.actors.get(npcId)?.wire;
+  if (peerId === undefined && npc?.type === "npc") {
+    const names = (lang?.npc as { N?: { d?: Record<string, { n?: unknown }> } })
+      ?.N?.d;
+    const name = names?.[String(npc.templateId)]?.n;
+    return typeof name === "string" && name !== "" ? name : t("trade.someone");
+  }
   const actor = peerId === undefined ? undefined : state.actors.get(peerId);
   return actor?.wire.type === "player" ? actor.wire.name : t("trade.someone");
 }
@@ -85,7 +98,7 @@ export function TradeWindow({
   onIntent,
   iconFor,
 }: TradeWindowProps): ReactElement {
-  const peer = tradePeerName(state, exchange.peerId);
+  const peer = tradePeerName(state, exchange.peerId, lang);
   const [error, setError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<QuantityRequest | null>(null);
   const [amount, setAmount] = useState(1);

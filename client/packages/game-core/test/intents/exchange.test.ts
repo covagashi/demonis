@@ -96,3 +96,20 @@ describe("exchange intents", () => {
     ).toEqual({ ok: false, reason: "invalid" });
   });
 });
+
+describe("npc trade (sprint 47, H60)", () => {
+  it("npcTrade sends ER2 for an NPC of the map and ECK2 opens the exchange", () => {
+    const withNpc = feed(reduce, worldState(), [
+      "GM|+277;1;0;-2;876;-4;9059^100;0;bfd284;603425;6ca347;0,0,0,0,0;-1;0",
+    ]);
+    const sent = handleIntent(withNpc, { type: "npcTrade", actorId: -2 }, 0);
+    expect(lines(sent.effects)).toEqual(["ER2|-2"]);
+    const missing = handleIntent(withNpc, { type: "npcTrade", actorId: -9 }, 0);
+    expect(missing.result).toEqual({ ok: false, reason: "notFound" });
+    const open = feed(reduce, withNpc, ["ECK2|-2"]);
+    expect(open.exchange).toMatchObject({ type: 2, phase: "open", npcId: -2 });
+    expect(
+      lines(handleIntent(open, { type: "toggleReady" }, 0).effects),
+    ).toEqual(["EK"]);
+  });
+});

@@ -742,6 +742,11 @@ export type HeroTeamIntent =
  * las implementa en `intents/exchange.ts` y las añade a `Intent`). Reglas locales: no en pelea;
  * cantidad entre 1 y la disponible; objeto con `position === -1`.
  */
+/** `ER2|<actor>`: trueque con un PNJ (acción 2 del lang `npc`, sprint 47 H60). */
+export interface NpcTradeIntent {
+  type: "npcTrade";
+  actorId: number;
+}
 export interface RequestTradeIntent {
   type: "requestTrade";
   playerId: number;
@@ -807,6 +812,7 @@ export interface StoreKamasIntent {
 }
 export type ExchangeIntent =
   | RequestTradeIntent
+  | NpcTradeIntent
   | AcceptTradeIntent
   | OfferItemIntent
   | ToggleReadyIntent

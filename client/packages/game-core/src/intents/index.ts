@@ -62,6 +62,7 @@ import {
   acceptTradeIntent,
   buyIntent,
   leaveExchangeIntent,
+  npcTradeIntent,
   offerItemIntent,
   offerKamasIntent,
   openNpcShopIntent,
@@ -594,6 +595,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   heroQuestReplay: true,
   teamCommand: true,
   requestTrade: true,
+  npcTrade: true,
   acceptTrade: true,
   offerItem: true,
   toggleReady: true,
@@ -982,6 +984,8 @@ export function handleIntent(
       return teamCommandIntent(state, intent, now);
     case "requestTrade":
       return requestTradeIntent(state, intent, now);
+    case "npcTrade":
+      return npcTradeIntent(state, intent, now);
     case "acceptTrade":
       return acceptTradeIntent(state, intent, now);
     case "offerItem":

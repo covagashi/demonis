@@ -17,6 +17,7 @@ import type {
   IntentFailure,
   IntentOutcome,
   LeaveExchangeIntent,
+  NpcTradeIntent,
   OfferItemIntent,
   OfferKamasIntent,
   OpenNpcShopIntent,
@@ -68,6 +69,25 @@ export function requestTradeIntent(
     return refuse(state, "busy");
   }
   return send(state, out.exchange.request(PLAYER_TRADE, playerId));
+}
+
+/**
+ * `ER2|<actor>`: trueque con un PNJ del mapa. El servidor contesta `ECK2|<actor>` y el
+ * intercambio sigue como uno entre jugadores (`game/GameClient.java:5812-5820`).
+ */
+export function npcTradeIntent(
+  state: SessionState,
+  intent: NpcTradeIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  const actor = state.actors.get(intent.actorId);
+  if (actor?.wire.type !== "npc") return refuse(state, "notFound");
+  if (state.exchange !== null && state.exchange.result === undefined) {
+    return refuse(state, "busy");
+  }
+  return send(state, out.exchange.request(NPC_SELL, intent.actorId));
 }
 
 export function acceptTradeIntent(
