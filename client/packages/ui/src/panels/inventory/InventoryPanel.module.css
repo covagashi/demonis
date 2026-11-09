@@ -430,3 +430,15 @@
   grid-column: 1 / span 2;
   grid-row: 2;
 }
+
+/* Sprint 47 (H38): objetos con los que alimentar a un objeto vivo. */
+.obviList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  max-height: calc(240 * var(--u));
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}

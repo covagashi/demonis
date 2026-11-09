@@ -7,6 +7,13 @@ import { wireInt } from "./numbers";
  */
 export interface ItemOut {
   /**
+   * Objetos vivos (sprint 47, H38; `game/GameClient.java:9400-9520`): `Ox<guid>|<pos>` disocia,
+   * `Of<guid>|<pos>|<víctima>` alimenta con otro objeto, `Os<guid>|<pos>|<apariencia>` la cambia.
+   */
+  obviDissociate(guid: number, position: number): string;
+  obviFeed(guid: number, position: number, victimGuid: number): string;
+  obviSkin(guid: number, position: number, skin: number): string;
+  /**
    * `OM<guid>|<posición>[|<cantidad>]`; posición `-1` = mochila. La cantidad solo viaja si se da
    * (`game/GameClient.java:8772-8810`, `movementObject`).
    */
@@ -39,6 +46,12 @@ export interface ItemOut {
 }
 
 export const item: ItemOut = Object.freeze({
+  obviDissociate: (guid: number, position: number) =>
+    `Ox${wireInt(guid, "Ox.guid")}|${wireInt(position, "Ox.position")}`,
+  obviFeed: (guid: number, position: number, victimGuid: number) =>
+    `Of${wireInt(guid, "Of.guid")}|${wireInt(position, "Of.position")}|${wireInt(victimGuid, "Of.victim")}`,
+  obviSkin: (guid: number, position: number, skin: number) =>
+    `Os${wireInt(guid, "Os.guid")}|${wireInt(position, "Os.position")}|${wireInt(skin, "Os.skin")}`,
   move: (guid: number, position: number, quantity?: number) =>
     `OM${wireInt(guid, "OM.guid")}|${wireInt(position, "OM.position")}${
       quantity === undefined ? "" : `|${wireInt(quantity, "OM.quantity")}`

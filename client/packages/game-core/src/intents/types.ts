@@ -64,6 +64,14 @@ export interface ResetStatsIntent {
   type: "resetStats";
   keepScrolls: boolean;
 }
+/** Objeto vivo (sprint 47, H38): disociar, alimentar con `victimGuid` o cambiar a `skin`. */
+export interface ObviIntent {
+  type: "obvi";
+  action: "dissociate" | "feed" | "skin";
+  guid: number;
+  victimGuid?: number;
+  skin?: number;
+}
 /** `FJS` (ir junto a la pareja) o `FJC±` con `follow` (seguirla); sprint 47, H50. */
 export interface SpouseIntent {
   type: "spouse";
@@ -1138,6 +1146,7 @@ export type Intent =
   | ResetStatsIntent
   | IgnorePlayerIntent
   | SpouseIntent
+  | ObviIntent
   | DisconnectIntent
   | MoveToIntent
   | UseObjectIntent

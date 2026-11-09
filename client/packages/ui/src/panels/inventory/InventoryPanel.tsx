@@ -16,6 +16,7 @@ import {
   type Intent,
   type IntentResult,
   type ItemInstance,
+  isLivingItem,
   itemLevelOf,
   itemSuperTypeOf,
   type LangData,
@@ -138,6 +139,12 @@ export function InventoryPanel({
   const [overGrid, setOverGrid] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<QuantityRequest | null>(null);
+  // Sprint 47 (H38): alimentar o cambiar la apariencia de un objeto vivo.
+  const [obvi, setObvi] = useState<{
+    mode: "feed" | "skin";
+    guid: number;
+  } | null>(null);
+  const [obviValue, setObviValue] = useState<number>(1);
   const [amount, setAmount] = useState(1);
 
   const [quickSetIndex, setQuickSetIndex] = useState<number | null>(null);
@@ -318,6 +325,35 @@ export function InventoryPanel({
               reason: t("inventory.fight"),
               onSelect: () => equip(item),
             },
+      );
+    }
+    if (isLivingItem(item)) {
+      entries.push(
+        {
+          id: "obviFeed",
+          label: t("inventory.action.obviFeed"),
+          disabled: inFight,
+          reason: t("inventory.fight"),
+          onSelect: () => setObvi({ mode: "feed", guid: item.guid }),
+        },
+        {
+          id: "obviSkin",
+          label: t("inventory.action.obviSkin"),
+          disabled: inFight,
+          reason: t("inventory.fight"),
+          onSelect: () => {
+            setObviValue(1);
+            setObvi({ mode: "skin", guid: item.guid });
+          },
+        },
+        {
+          id: "obviDissociate",
+          label: t("inventory.action.obviDissociate"),
+          disabled: inFight,
+          reason: t("inventory.fight"),
+          onSelect: () =>
+            run({ type: "obvi", action: "dissociate", guid: item.guid }),
+        },
       );
     }
     const certificate = certificateMountId(item);
@@ -676,6 +712,66 @@ export function InventoryPanel({
         onClose={() => setQuickSetIndex(null)}
         {...(quickSetIconFor === undefined ? {} : { iconFor: quickSetIconFor })}
       />
+      {obvi !== null && (
+        <Dialog
+          open
+          onCancel={() => setObvi(null)}
+          onConfirm={() => {
+            if (obvi.mode === "skin") {
+              run({
+                type: "obvi",
+                action: "skin",
+                guid: obvi.guid,
+                skin: obviValue,
+              });
+            }
+            setObvi(null);
+          }}
+          title={t(
+            obvi.mode === "feed"
+              ? "inventory.obvi.feedTitle"
+              : "inventory.obvi.skinTitle",
+          )}
+          confirmLabel={t(
+            obvi.mode === "feed"
+              ? "inventory.obvi.close"
+              : "inventory.obvi.apply",
+          )}
+        >
+          {obvi.mode === "skin" ? (
+            <NumberInput
+              label={t("inventory.obvi.skin")}
+              value={obviValue}
+              min={1}
+              max={20}
+              onValueChange={(value) => setObviValue(value ?? 1)}
+            />
+          ) : (
+            <ul className={styles.obviList}>
+              {[...state.inventory.items.values()]
+                .filter((i) => i.position === -1 && i.guid !== obvi.guid)
+                .map((i) => (
+                  <li key={i.guid}>
+                    <Button
+                      size="s"
+                      onClick={() => {
+                        run({
+                          type: "obvi",
+                          action: "feed",
+                          guid: obvi.guid,
+                          victimGuid: i.guid,
+                        });
+                        setObvi(null);
+                      }}
+                    >
+                      {itemName(lang, i.templateId)}
+                    </Button>
+                  </li>
+                ))}
+            </ul>
+          )}
+        </Dialog>
+      )}
       <Dialog
         open={quantity !== null}
         onCancel={() => setQuantity(null)}

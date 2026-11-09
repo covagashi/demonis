@@ -628,7 +628,7 @@ P2 (cosmético o de uso raro):
 - RESUELTO (9-nov-2026, sprint 47) H35 (P2), Login y servidores: Enlaces «Crear una cuenta» y «¿Has olvidado la contraseña?» sin web; doble clic en «Jugar» manda dos `AX` (backlog del sprint 15).
 - RESUELTO (9-nov-2026, sprint 47; los duelos ya no existen desde el sprint 40) H36 (P2), AskYesNoIgnore: Peticiones de intercambio, grupo, gremio y duelo sin «Ignorar a este jugador».
 - H37 (P2), `panels/guild`, `gA`, `gU`, `gF`, `gT`, `gf`, `gh`, `hG`, GuildHouseRights: Casas y cercados del gremio, teletransporte a ellos, defensa y retirada de recaudadores, aviso de ataque, rango y % de XP del miembro.
-- H38 (P2), ChooseFeed, ChooseItemSkin, `Of`, `Os`, `Ox`, `Ol`, `OCK`: Objetos vivos: alimentar, apariencia, disociar, bloquear.
+- RESUELTO (9-nov-2026, sprint 47; sin prueba real ni el bloqueo `Ol`) H38 (P2), ChooseFeed, ChooseItemSkin, `Of`, `Os`, `Ox`, `Ol`, `OCK`: Objetos vivos: alimentar, apariencia, disociar, bloquear.
 - H39 (P2), CrafterList, CrafterCard, `EJ`, `Ej`, `EW` C→S: Libro de artesanos y activar el modo público desde el oficio.
 - H40 (P2), MountAncestorsViewer, `Ew`, `Ro`: Árbol genealógico, pods de la montura en el intercambio, quitar objetos del cercado.
 - RESUELTO (9-nov-2026, sprint 47; la opción de ocultarla ya sale en Opciones) H41 (P2), Ventana de subida de nivel: No existe (`combat.hideLevelPopup` sin consumidor, sprint 30); el chat avisa.

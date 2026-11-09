@@ -585,6 +585,7 @@ export {
   type WhisperIntent,
   type ZaapIntent,
 } from "./intents/index";
+export { isLivingItem } from "./intents/item";
 export {
   LEAGUE_MAX_PRIORITY_SPELLS,
   LEAGUE_PAGE_SIZE,

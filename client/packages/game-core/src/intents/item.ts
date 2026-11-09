@@ -19,6 +19,7 @@ import type {
   IntentFailure,
   IntentOutcome,
   MoveItemIntent,
+  ObviIntent,
   UnequipItemIntent,
   UseItemIntent,
 } from "./types";
@@ -138,4 +139,42 @@ export function useItemIntent(
     state,
     out.item.use(intent.guid, intent.targetId, intent.cell, intent.quantity),
   );
+}
+
+/** Efecto 970: el objeto lleva un objeto vivo asociado (`objects/GameObject.java`). */
+export function isLivingItem(item: {
+  effects: readonly { id: number }[];
+}): boolean {
+  return item.effects.some((e) => e.id === 970);
+}
+
+/** `Ox`/`Of`/`Os` (sprint 47, H38): solo con objetos vivos, fuera de pelea. */
+export function obviIntent(
+  state: SessionState,
+  intent: ObviIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state, false);
+  if (blocked !== null) return refuse(state, blocked);
+  if (state.fight !== null) return refuse(state, "fight");
+  const item = state.inventory.items.get(intent.guid);
+  if (item === undefined) return refuse(state, "notFound");
+  if (!isLivingItem(item)) return refuse(state, "invalid");
+  const pos = item.position;
+  if (intent.action === "dissociate") {
+    return send(state, out.item.obviDissociate(item.guid, pos));
+  }
+  if (intent.action === "feed") {
+    const victim =
+      intent.victimGuid === undefined
+        ? undefined
+        : state.inventory.items.get(intent.victimGuid);
+    if (victim === undefined || victim.guid === item.guid) {
+      return refuse(state, "invalid");
+    }
+    return send(state, out.item.obviFeed(item.guid, pos, victim.guid));
+  }
+  const skin = intent.skin ?? 0;
+  if (!Number.isSafeInteger(skin) || skin < 1) return refuse(state, "invalid");
+  return send(state, out.item.obviSkin(item.guid, pos, skin));
 }

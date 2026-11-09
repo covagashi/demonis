@@ -244,3 +244,46 @@ describe("mount certificate (sprint 47, H67)", () => {
     });
   });
 });
+
+describe("living items (sprint 47, H38)", () => {
+  it("obvi sends Ox, Of and Os only for items with effect 970", () => {
+    const base = worldState();
+    const item = (guid: number, position: number, effects: { id: number }[]) =>
+      ({
+        guid,
+        templateId: 9233,
+        quantity: 1,
+        position,
+        effects,
+        rarity: { tier: 0 },
+      }) as never;
+    const s: SessionState = {
+      ...base,
+      inventory: {
+        ...base.inventory,
+        items: new Map([
+          [1, item(1, 6, [{ id: 970 }])],
+          [2, item(2, -1, [])],
+        ]),
+      },
+    };
+    const lines = (i: Parameters<typeof handleIntent>[1]) =>
+      handleIntent(s, i, 0).effects;
+    expect(lines({ type: "obvi", action: "dissociate", guid: 1 })).toEqual([
+      { type: "send", line: "Ox1|6" },
+    ]);
+    expect(
+      lines({ type: "obvi", action: "feed", guid: 1, victimGuid: 2 }),
+    ).toEqual([{ type: "send", line: "Of1|6|2" }]);
+    expect(lines({ type: "obvi", action: "skin", guid: 1, skin: 3 })).toEqual([
+      { type: "send", line: "Os1|6|3" },
+    ]);
+    expect(
+      handleIntent(s, { type: "obvi", action: "dissociate", guid: 2 }, 0)
+        .result,
+    ).toEqual({
+      ok: false,
+      reason: "invalid",
+    });
+  });
+});

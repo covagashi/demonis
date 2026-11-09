@@ -185,6 +185,7 @@ import {
   dropItemIntent,
   equipItemIntent,
   moveItemIntent,
+  obviIntent,
   unequipItemIntent,
   useItemIntent,
 } from "./item";
@@ -521,6 +522,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   closeDocument: true,
   ignorePlayer: true,
   spouse: true,
+  obvi: true,
   attributeGift: true,
   disconnect: true,
   moveTo: true,
@@ -686,6 +688,8 @@ export function handleIntent(
       return ignorePlayerIntent(state, intent);
     case "spouse":
       return spouseIntent(state, intent);
+    case "obvi":
+      return obviIntent(state, intent, now);
     case "attributeGift":
       return attributeGiftIntent(state, intent, now);
     case "disconnect":
