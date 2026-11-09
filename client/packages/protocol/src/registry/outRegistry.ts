@@ -62,6 +62,7 @@ export const OUT_REGISTRY: readonly OutRegistryEntry[] = Object.freeze([
   { path: "hud.boostStat", prefix: "AB", dir: "out" },
   { path: "hud.upgradeSpell", prefix: "SB", dir: "out" },
   { path: "hud.downgradeSpell", prefix: "SD", dir: "out" },
+  { path: "hud.forgetSpell", prefix: "SF", dir: "out" },
   { path: "hud.partyInvite", prefix: "PI", dir: "out" },
   { path: "hud.partyAccept", prefix: "PA", dir: "out" },
   { path: "hud.partyRefuse", prefix: "PR", dir: "out" },

@@ -19,6 +19,7 @@ import { refuse } from "./login";
 import type {
   BoostStatIntent,
   DowngradeSpellIntent,
+  ForgetSpellIntent,
   IntentOutcome,
   UpgradeSpellIntent,
 } from "./types";
@@ -115,4 +116,33 @@ export function downgradeSpellIntent(
   if (spell === undefined) return refuse(state, "notFound");
   if (spell.level <= 1) return refuse(state, "invalid");
   return send(state, out.hud.downgradeSpell(intent.spellId));
+}
+
+/**
+ * `SF<id>` (sprint 47, H04): solo con la ventana abierta por `SF+`; un hechizo de nivel 2 o más
+ * vuelve al 1 y devuelve sus puntos (`client/Player.java` `forgetSpell`). `-1` cierra la ventana:
+ * el servidor suelta la acción (`game/GameClient.java:10069-10085`).
+ */
+export function forgetSpellIntent(
+  state: SessionState,
+  intent: ForgetSpellIntent,
+  _now: number,
+): IntentOutcome {
+  if (!inWorld(state)) return refuse(state, "phase");
+  if (!state.spells.forgetOpen) return refuse(state, "phase");
+  if (intent.spellId === -1) {
+    const next = send(state, out.hud.forgetSpell(-1));
+    return {
+      ...next,
+      state: {
+        ...next.state,
+        spells: { ...next.state.spells, forgetOpen: false },
+      },
+    };
+  }
+  if (!isId(intent.spellId)) return refuse(state, "invalid");
+  const spell = state.spells.byId.get(intent.spellId);
+  if (spell === undefined) return refuse(state, "notFound");
+  if (spell.level <= 1) return refuse(state, "invalid");
+  return send(state, out.hud.forgetSpell(intent.spellId));
 }

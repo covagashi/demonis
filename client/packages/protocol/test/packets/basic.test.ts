@@ -27,6 +27,11 @@ describe("basic packets", () => {
     expect(out.login.switchTicket("SW17_1_ab")).toBe("#S\nSW17_1_ab");
     expect(() => out.login.switchTicket("x\ny")).toThrow(RangeError);
     expect(out.basic.emote(1)).toBe("eU1");
+    // SF+ / SF- (Dopeul): ventana de olvidar un hechizo.
+    expect(parse("SF+")).toEqual({ kind: "spell.forget", open: true });
+    expect(parse("SF-")).toEqual({ kind: "spell.forget", open: false });
+    expect(out.hud.forgetSpell(141)).toBe("SF141");
+    expect(out.hud.forgetSpell(-1)).toBe("SF-1");
   });
 
   it("parses pong", () => {

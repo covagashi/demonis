@@ -284,6 +284,8 @@ export interface SpellsState {
   boosts: ReadonlyMap<number, ReadonlyMap<number, number>>;
   /** `SUE` recibidos en la sesión: el panel Hechizos avisa cuando sube (el paquete no trae datos). */
   upgradeErrors: number;
+  /** Ventana «Olvidar un hechizo» abierta por el servidor (`SF+`, Dopeul); se cierra con `SF-`, `SUK` o al cancelar. */
+  forgetOpen: boolean;
 }
 /** Opciones de taller de un oficio (bits de `JO`: 1 barato, 2 gratis si falla, 4 sin recursos). */
 export interface JobOptions {

@@ -140,6 +140,7 @@ export function demoState(
       shortcuts: spellBar,
       boosts: new Map(),
       upgradeErrors: 0,
+      forgetOpen: false,
     },
   };
 }

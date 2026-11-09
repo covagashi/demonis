@@ -113,3 +113,45 @@ describe("useEmote intent", () => {
     expect(notWorld.result).toEqual({ ok: false, reason: "phase" });
   });
 });
+
+describe("forgetSpell intent", () => {
+  it("forgetSpell: only with the Dopeul window, level 2 or more, -1 closes", () => {
+    const world = worldState();
+    const spells = (forgetOpen: boolean): SessionState => ({
+      ...world,
+      spells: {
+        ...world.spells,
+        byId: new Map([
+          [141, { id: 141, level: 3 }],
+          [142, { id: 142, level: 1 }],
+        ]),
+        forgetOpen,
+      },
+    });
+    const closed = handleIntent(
+      spells(false),
+      { type: "forgetSpell", spellId: 141 },
+      0,
+    );
+    expect(closed.result).toEqual({ ok: false, reason: "phase" });
+    const ok = handleIntent(
+      spells(true),
+      { type: "forgetSpell", spellId: 141 },
+      0,
+    );
+    expect(ok.effects).toEqual([{ type: "send", line: "SF141" }]);
+    const level1 = handleIntent(
+      spells(true),
+      { type: "forgetSpell", spellId: 142 },
+      0,
+    );
+    expect(level1.result).toEqual({ ok: false, reason: "invalid" });
+    const cancel = handleIntent(
+      spells(true),
+      { type: "forgetSpell", spellId: -1 },
+      0,
+    );
+    expect(cancel.effects).toEqual([{ type: "send", line: "SF-1" }]);
+    expect(cancel.state.spells.forgetOpen).toBe(false);
+  });
+});

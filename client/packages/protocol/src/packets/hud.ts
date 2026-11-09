@@ -64,6 +64,15 @@ export interface SpellUpgradeOkPacket {
   level: number;
 }
 
+/**
+ * `SF+` / `SF-`: abre o cierra la ventana de olvidar un hechizo (Dopeul, pergamino u orden MJ;
+ * `common/SocketManager.java:2338-2341`, `other/Dopeul.java:98`).
+ */
+export interface SpellForgetPacket {
+  kind: "spell.forget";
+  open: boolean;
+}
+
 /** `SUE`: subida o bajada rechazada (`common/SocketManager.java:1162-1166`). */
 export interface SpellUpgradeErrorPacket {
   kind: "spell.upgradeError";
@@ -109,6 +118,7 @@ export type HudPacket =
   | SpellRemovedPacket
   | SpellUpgradeOkPacket
   | SpellUpgradeErrorPacket
+  | SpellForgetPacket
   | SpellBoostPacket
   | ItemShortcutAddedPacket
   | ItemShortcutRemovedPacket;
@@ -190,6 +200,13 @@ function parseSpellUpgradeOk(line: string): SpellUpgradeOkPacket {
     spellId: int(parts[0], "SUK.spellId"),
     level: int(parts[1], "SUK.level"),
   };
+}
+
+// common/SocketManager.java:2338-2341
+function parseSpellForget(line: string): SpellForgetPacket {
+  const sign = rest(line, "SF");
+  if (sign !== "+" && sign !== "-") fail("SF: se esperaba + o -");
+  return { kind: "spell.forget", open: sign === "+" };
 }
 
 // common/SocketManager.java:1162-1166
@@ -288,6 +305,12 @@ export const HUD_ENTRIES: readonly FamilyEntry<HudPacket>[] = [
     source:
       "common/SocketManager.java:1169-1173; game/GameClient.java:10035-10067",
     parse: parseSpellUpgradeOk,
+  },
+  {
+    prefix: "SF",
+    kind: "spell.forget",
+    source: "common/SocketManager.java:2338-2341; other/Dopeul.java:98",
+    parse: parseSpellForget,
   },
   {
     prefix: "SUE",

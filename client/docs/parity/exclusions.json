@@ -808,17 +808,5 @@
     "dir": "out",
     "reason": "Diferido (P2, H40): árbol de monturas y cercado; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "SF",
-    "dir": "in",
-    "reason": "Diferido (P1, H04): olvidar hechizo en el Dopeul; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "SF",
-    "dir": "out",
-    "reason": "Diferido (P1, H04): olvidar hechizo en el Dopeul; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   }
 ]

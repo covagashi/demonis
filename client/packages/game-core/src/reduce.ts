@@ -70,6 +70,7 @@ import {
   reduceRegenStart,
   reduceRegenStop,
   reduceSpellBoost,
+  reduceSpellForget,
   reduceSpellList,
   reduceSpellMoved,
   reduceSpellRemoved,
@@ -256,6 +257,8 @@ function reducePacket(
       return reduceSpellBoost(state, packet);
     case "spell.upgradeError":
       return reduceSpellUpgradeError(state);
+    case "spell.forget":
+      return reduceSpellForget(state, packet);
     case "stats.regenStart":
       return reduceRegenStart(state, packet, now);
     case "stats.regenStop":

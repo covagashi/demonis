@@ -17,6 +17,7 @@ const MANUAL_SAMPLES: Readonly<Record<string, () => string>> = {
   "hud.boostStat": () => out.hud.boostStat(10, 3),
   "hud.upgradeSpell": () => out.hud.upgradeSpell(141),
   "hud.downgradeSpell": () => out.hud.downgradeSpell(141),
+  "hud.forgetSpell": () => out.hud.forgetSpell(141),
   "hud.partyInvite": () => out.hud.partyInvite("Dcuno"),
   "hud.partyAccept": () => out.hud.partyAccept(),
   "hud.partyRefuse": () => out.hud.partyRefuse(),

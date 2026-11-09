@@ -93,6 +93,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
       shortcuts: new Map(),
       boosts: new Map(),
       upgradeErrors: 0,
+      forgetOpen: false,
     },
     jobs: { list: [] },
     party: null,

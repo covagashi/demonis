@@ -24,6 +24,8 @@ export interface HudOut {
   upgradeSpell(spellId: number): string;
   /** `SD<hechizo>`: baja un nivel; no en pelea (`game/GameClient.java:10050-10067`). */
   downgradeSpell(spellId: number): string;
+  /** `SF<hechizo>`: olvida el hechizo (vuelve al nivel 1); `SF-1` cierra (`game/GameClient.java:10069-10085`). */
+  forgetSpell(spellId: number): string;
   /** `PI<nombre>`, el nombre tal cual (`game/GameClient.java:9542-9544,9667-9672`). */
   partyInvite(name: string): string;
   /** `PA`: acepta la invitación (`game/GameClient.java:9557-9586`). */
@@ -56,6 +58,7 @@ export const hud: HudOut = Object.freeze({
     `AB${wireInt(statId, "AB.statId")}|${wireInt(points, "AB.points")}`,
   upgradeSpell: (spellId: number) => `SB${wireInt(spellId, "SB.spellId")}`,
   downgradeSpell: (spellId: number) => `SD${wireInt(spellId, "SD.spellId")}`,
+  forgetSpell: (spellId: number) => `SF${wireInt(spellId, "SF.spellId")}`,
   partyInvite: (name: string) => `PI${name}`,
   partyAccept: () => "PA",
   partyRefuse: () => "PR",

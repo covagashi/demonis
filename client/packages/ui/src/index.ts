@@ -220,12 +220,15 @@ export { formatDate, formatNumber } from "./i18n/format";
 export { getLangOverrides } from "./i18n/langOverrides";
 export type {
   CharacteristicsPanelProps,
+  ForgetSpellDialogProps,
+  ForgetSpellRow,
   InventoryPanelProps,
   SpellsPanelProps,
 } from "./panels";
 export {
   BOOST_MULTI_MAX,
   CharacteristicsPanel,
+  ForgetSpellDialog,
   InventoryPanel,
   SpellsPanel,
 } from "./panels";

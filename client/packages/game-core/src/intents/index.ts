@@ -31,6 +31,7 @@ import {
 import {
   boostStatIntent,
   downgradeSpellIntent,
+  forgetSpellIntent,
   upgradeSpellIntent,
 } from "./character";
 import {
@@ -507,6 +508,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   boostStat: true,
   upgradeSpell: true,
   downgradeSpell: true,
+  forgetSpell: true,
   moveSpellShortcut: true,
   removeSpellShortcut: true,
   setItemShortcut: true,
@@ -658,6 +660,8 @@ export function handleIntent(
       return upgradeSpellIntent(state, intent, now, lang);
     case "downgradeSpell":
       return downgradeSpellIntent(state, intent, now);
+    case "forgetSpell":
+      return forgetSpellIntent(state, intent, now);
     case "moveSpellShortcut":
       return moveSpellShortcutIntent(state, intent, now);
     case "removeSpellShortcut":

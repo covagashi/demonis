@@ -138,7 +138,8 @@ export function reduceSpellUpgradeOk(
 ): SessionState {
   const byId = new Map(state.spells.byId);
   byId.set(packet.spellId, { id: packet.spellId, level: packet.level });
-  return { ...state, spells: { ...state.spells, byId } };
+  // Tras olvidar un hechizo el servidor cierra la ventana y manda `SUK` (`GameClient.java:10069-10085`).
+  return { ...state, spells: { ...state.spells, byId, forgetOpen: false } };
 }
 
 /** `SUE`: subida o bajada rechazada; solo se cuenta para que la UI avise. */
@@ -210,4 +211,13 @@ export function reduceItemShortcutRemoved(
   const shortcuts = new Map(state.inventory.shortcuts);
   shortcuts.delete(packet.position);
   return withShortcuts(state, shortcuts);
+}
+
+/** `SF+`/`SF-`: abre o cierra la ventana de olvidar un hechizo. */
+export function reduceSpellForget(
+  state: SessionState,
+  packet: PacketOf<"spell.forget">,
+): SessionState {
+  if (state.spells.forgetOpen === packet.open) return state;
+  return { ...state, spells: { ...state.spells, forgetOpen: packet.open } };
 }

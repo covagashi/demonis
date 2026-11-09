@@ -85,6 +85,7 @@ function activeState(
       shortcuts: new Map(),
       boosts: new Map(),
       upgradeErrors: 0,
+      forgetOpen: false,
     },
     fight: makeFight({
       phase: "active",

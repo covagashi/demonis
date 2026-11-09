@@ -17,6 +17,7 @@ import {
 } from "@dc/game-core";
 import {
   CharacteristicsPanel,
+  ForgetSpellDialog,
   SpellsPanel,
   t,
   useActiveSession,
@@ -226,6 +227,29 @@ function SpellsHost({
   );
 }
 
+/** Ventana «Olvidar un hechizo» que abre el servidor con `SF+` (sprint 47, H04). */
+function ForgetSpellHost({
+  state,
+  lang,
+}: {
+  state: SessionState;
+  lang: LangData;
+}): ReactElement {
+  const send = useActiveSessionDo();
+  const book = useMemo(() => selectSpellBook(state, lang), [state, lang]);
+  return (
+    <ForgetSpellDialog
+      spells={(book?.rows ?? []).map((r) => ({
+        id: r.id,
+        name: r.name,
+        level: r.level,
+      }))}
+      onForget={(spellId) => void send({ type: "forgetSpell", spellId })}
+      onCancel={() => void send({ type: "forgetSpell", spellId: -1 })}
+    />
+  );
+}
+
 /** Hueco `hudWindows`: Ficha y Hechizos de la sesión activa. */
 export function CharacterPanels({
   lang,
@@ -250,6 +274,7 @@ export function CharacterPanels({
       {open.includes("spells") && (
         <SpellsHost state={state} lang={lang} assetsBaseUrl={assetsBaseUrl} />
       )}
+      {state.spells.forgetOpen && <ForgetSpellHost state={state} lang={lang} />}
       {open.includes("jobs") && (
         <JobsHost state={state} lang={lang} assetsBaseUrl={assetsBaseUrl} />
       )}

@@ -131,6 +131,11 @@ export interface DowngradeSpellIntent {
   type: "downgradeSpell";
   spellId: number;
 }
+/** `SF<id>`: olvida un hechizo en la ventana del Dopeul; `spellId: -1` la cierra sin olvidar. */
+export interface ForgetSpellIntent {
+  type: "forgetSpell";
+  spellId: number;
+}
 /**
  * `OrA<posición>;<guid decimal>`. `guid` es el del inventario (que `ASK` y `OAKO` mandan en hex y
  * el protocolo ya convierte a número); `-1` a `-10` es un conjunto rápido.
@@ -994,6 +999,7 @@ export type Intent =
   | BoostStatIntent
   | UpgradeSpellIntent
   | DowngradeSpellIntent
+  | ForgetSpellIntent
   | MoveSpellShortcutIntent
   | RemoveSpellShortcutIntent
   | SetItemShortcutIntent
