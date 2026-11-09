@@ -105,3 +105,29 @@ describe("world model overlays (sprint 29, T8)", () => {
     expect(kinds).not.toContain("overlay.edges");
   });
 });
+
+describe("world model pins (sprint 47, H19 y H25)", () => {
+  it("fight swords and ground objects become pins by cell and diff as overlay.pins", () => {
+    const w = enterWorld({ id: "pin1" });
+    const before = selectWorldModel(w.session.getState());
+    expect(before.pins).toBeUndefined();
+    w.emit("Gc+3;4|38;300;0;-1|-2;271;1;-1");
+    w.emit("GDO+120;1234;0");
+    const after = selectWorldModel(w.session.getState());
+    expect(after.pins).toEqual([
+      { kind: "item", cell: 120, templateId: 1234, park: false },
+      { kind: "swords", cell: 271, fightId: 3, side: 1 },
+      { kind: "swords", cell: 300, fightId: 3, side: 0 },
+    ]);
+    expect(diffWorld(before, after)).toContainEqual({
+      kind: "overlay.pins",
+      pins: after.pins,
+    });
+    expect(selectWorldModel(w.session.getState())).toBe(after);
+    w.emit("Gc-3");
+    const gone = selectWorldModel(w.session.getState());
+    expect(gone.pins).toEqual([
+      { kind: "item", cell: 120, templateId: 1234, park: false },
+    ]);
+  });
+});

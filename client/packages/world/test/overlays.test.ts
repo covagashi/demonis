@@ -23,6 +23,7 @@ import {
   EDGE_STRIP,
   EdgeOverlay,
 } from "../src/overlays/edges";
+import { CellPins } from "../src/overlays/pins";
 import type { WorldEvent, WorldEventName } from "../src/types";
 import { fakeTiles, loadWorldMap } from "./fixtures";
 
@@ -256,5 +257,36 @@ describe("archimonster marker (sprint 29, T8)", () => {
     markers.set([]);
     expect(markers.root.children).toHaveLength(0);
     markers.destroy();
+  });
+});
+
+describe("CellPins (sprint 47, H19 y H25)", () => {
+  it("draws swords and ground items on their cells and hides in fight", () => {
+    const map = loadWorldMap(7411);
+    const renderer = new MapRenderer(map, fakeTiles(), {
+      animate: false,
+      showGrid: false,
+      warn: () => {},
+    });
+    const pins = new CellPins(renderer.layers().overlay, map);
+    pins.set([
+      { kind: "swords", cell: 300, fightId: 3, side: 0 },
+      { kind: "item", cell: 120, templateId: 1234, park: false },
+    ]);
+    const data = map.cells[300];
+    const p = cellToScreen(300, map.width, data?.groundLevel ?? 7);
+    expect(pins.drawn()).toEqual([
+      {
+        kind: "swords",
+        cell: 300,
+        x: p.x,
+        y: p.y + (data === undefined ? 0 : spriteYOffset(data)),
+      },
+      expect.objectContaining({ kind: "item", cell: 120 }),
+    ]);
+    pins.setHidden(true);
+    expect(pins.root.visible).toBe(false);
+    pins.set([]);
+    expect(pins.drawn()).toEqual([]);
   });
 });

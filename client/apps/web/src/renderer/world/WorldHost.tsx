@@ -14,6 +14,7 @@ import {
   EMPTY_LANG,
   type Intent,
   type IntentResult,
+  itemTemplateOf,
   type LangData,
   mapSubarea,
   type SessionState,
@@ -47,6 +48,8 @@ import { useTacticMode } from "../fight/tacticStore";
 import { applyTacticMode } from "../fight/tacticView";
 import { registerWorldContainer } from "../heroes/focus";
 import { pushFightNotice } from "../hud/fightLog";
+import { itemIconLibrary } from "../panels/itemIcons";
+import { openWindow } from "../panels/windowStore";
 import { useFightSettings } from "../settings/useFightSettings";
 import { HarvestLayer } from "./HarvestLayer";
 import { recordSceneReady, recordShowSession } from "./showStats";
@@ -286,6 +289,15 @@ export function WorldHost({
           // Sprint 29 (T8): barras de borde con `--c-accent-soft` y logo de archimonstruo.
           ...cssColorOption("--c-accent-soft"),
           archimonsterUrl: `${assetsBaseUrl}demonis/archimonstre.webp`,
+          // Sprint 47 (H25): iconos de los objetos del suelo, con el lang vigente.
+          itemIconUrl: (templateId) => {
+            const template = itemTemplateOf(live.current.lang, templateId);
+            const type = template?.t;
+            const gfx = template?.g;
+            if (typeof type !== "number" || typeof gfx !== "number")
+              return null;
+            return itemIconLibrary(assetsBaseUrl).url(type, gfx);
+          },
           ...(now === undefined ? {} : { now }),
           ...(sprites === undefined ? {} : { sprites }),
           ...(modernDecor === undefined ? {} : { modernDecor }),
@@ -413,6 +425,7 @@ export function WorldHost({
       fightUi: { patch: patchFightUi, register: registerFightCommands },
       run: (intent) =>
         live.current.onIntent?.(intent) ?? { ok: false, reason: "phase" },
+      openFights: () => openWindow("fights"),
       openActorMenu: (actorId, screen) => {
         const rect = hostRef.current?.getBoundingClientRect();
         live.current.onActorMenu?.(

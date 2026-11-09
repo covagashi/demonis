@@ -1410,6 +1410,7 @@ export type {
   FxCommand,
   WorldActorAnim,
   WorldActorModel,
+  WorldCellPin,
   WorldDiff,
   WorldEdge,
   WorldEdgeDir,

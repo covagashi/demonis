@@ -105,7 +105,29 @@ export interface WorldModel {
    * `selectArchimonsterMarkers`), por `actorId` creciente. Ausente = ninguna (siempre en pelea).
    */
   markers?: readonly WorldMarker[];
+  /**
+   * Sprint 47 (H19, H25): espadas de las peleas del mapa (`Gc+`, una por bando) y objetos del suelo
+   * o del cercado (`GDO`), por celda creciente. Ausente = ninguno (siempre en pelea).
+   */
+  pins?: readonly WorldCellPin[];
 }
+
+/** Marca en una celda del mapa (sprint 47): espadas de una pelea u objeto del suelo. */
+export type WorldCellPin =
+  | {
+      readonly kind: "swords";
+      readonly cell: number;
+      readonly fightId: number;
+      /** Bando de las espadas: `0` o `1` (`Gc+`). */
+      readonly side: number;
+    }
+  | {
+      readonly kind: "item";
+      readonly cell: number;
+      readonly templateId: number;
+      /** Objeto del cercado (`GDO` modo 1). */
+      readonly park: boolean;
+    };
 
 /** Borde del mapa (mismos valores que `EdgeDir` de `@dc/protocol`; copia para no importar red). */
 export type WorldEdgeDir = "left" | "right" | "top" | "bottom";
@@ -299,6 +321,7 @@ export type WorldDiff =
   | { kind: "overlay.edges"; edges: readonly WorldEdge[] }
   /** Sprint 29 (T8): marcas sobre actores nuevas (lista completa; vacía = ninguna), como `overlay.edges`. */
   | { kind: "overlay.markers"; markers: readonly WorldMarker[] }
+  | { kind: "overlay.pins"; pins: readonly WorldCellPin[] }
   /**
    * Sprint 18: comandos de los eventos con `seq` mayor que el `lastSeq` del modelo anterior (misma
    * `fightKey`), concatenados en orden de `seq`; `fromSeq` = primer `seq` incluido. Va el último y

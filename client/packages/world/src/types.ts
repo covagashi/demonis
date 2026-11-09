@@ -26,6 +26,7 @@ export type {
   ResolvedAccessory,
   WorldActorAnim,
   WorldActorModel,
+  WorldCellPin,
   WorldDiff,
   WorldEdge,
   WorldEdgeDir,
@@ -120,6 +121,11 @@ export interface WorldViewOptions {
    * dibuja el logo (tests y arnés del mapa); la app siempre la pasa.
    */
   archimonsterUrl?: string;
+  /**
+   * Sprint 47 (H25): icono de un objeto del suelo por plantilla (`null` si aún no hay atlas). Sin
+   * ella los objetos se dibujan como un saquito.
+   */
+  itemIconUrl?: (templateId: number) => string | null;
   /**
    * Sprint 29 (T13, README §18): decorado propio de los mapas modernos de Demonis
    * (`createModernDecorSource`). Si admite el mapa, sus suelos y objetos salen de la biblioteca

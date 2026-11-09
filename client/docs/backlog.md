@@ -606,13 +606,13 @@ P1 (molesto, hay alternativa):
 - RESUELTO (9-nov-2026, sprint 47; etapa `pnpm pipeline docs`, 112 documentos en español) H16 (P1), DocumentBook, DocumentParchment, DocumentRoadSign, `dCK`, `dV`: Carteles, libros y pistas de caza (`InteractiveObject.java:240-305`) no se abren.
 - H17 (P1), Tutorial, AskGameBegin, `TC`, `TV`: El minijuego del PNJ de pago (respuesta 1273, acción 36) deja al personaje en `IN_TUTORIAL` y ausente hasta reconectar, porque nadie contesta `TV`.
 - RESUELTO (9-nov-2026, sprint 47; probado contra el Docker tras arreglar `parseFightInfos` en el servidor) H18 (P1), FightsInfos, `fL`, `fD`: Lista de peleas del mapa y espectar.
-- RESUELTO EN PARTE (9-nov-2026, sprint 47: se une y espectea desde el botón de espadas del banner y la ventana «Peleas del mapa»; las espadas aún no se dibujan en su celda) H19 (P1), `GA903`, espadas en el mapa: Unirse a la pelea de otro jugador pulsando sus espadas (dibujar `Gc`/`Gt` y mandar `GA903`).
+- RESUELTO (9-nov-2026, sprint 47: espadas dibujadas en su celda con `Graphics`, sin el sprite del Flash; pulsarlas abre «Peleas del mapa»; falta captura en el navegador) H19 (P1), `GA903`, espadas en el mapa: Unirse a la pelea de otro jugador pulsando sus espadas (dibujar `Gc`/`Gt` y mandar `GA903`).
 - RESUELTO (9-nov-2026, sprint 47; botones en la colocación) H20 (P1), FightOptionButtons, `fN`, `fP`, `fH`, `fS`, `Go`: Bloquear la pelea, solo grupo, pedir ayuda y espectadores.
 - H21 (P1), PlayerShop, PlayerShopModifier, `EP`, `EQ`, `Eq`: Comprar a un mercante, preparar la tienda y el modo mercante (`EL` de tipo 4 y 6 sin interpretar).
 - RESUELTO (9-nov-2026, sprint 47; sin prueba real) H22 (P1), TaxCollectorStorage: Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar).
 - H23 (P1), SecureCraft: Taller del artesano público con un cliente.
 - RESUELTO (9-nov-2026) H24 (P1), Gestos, `eU`, sentarse: Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16.
-- H25 (P1), `GDO` en el mundo: Dibujar los objetos del suelo y los del cercado (tras H13).
+- RESUELTO (9-nov-2026, sprint 47; icono del objeto o saquito, falta captura en el navegador) H25 (P1), `GDO` en el mundo: Dibujar los objetos del suelo y los del cercado (tras H13).
 - RESUELTO (ya funcionaba; comprobado con un test el 9-nov-2026, sprint 47) H26 (P1), `Oa` en el mundo: Repintar el actor con los accesorios nuevos (tras H10).
 
 P2 (cosmético o de uso raro):

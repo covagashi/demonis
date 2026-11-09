@@ -37,12 +37,14 @@ import { MapRenderer, preloadMap } from "./map/MapRenderer";
 import { preloadModernDecor, withModernDecor } from "./map/modern";
 import { ArchimonsterMarkers } from "./overlays/archimonster";
 import { EdgeOverlay } from "./overlays/edges";
+import { CellPins } from "./overlays/pins";
 import { tacticCells } from "./tactic";
 import type {
   ActorAnimEvent,
   ActorOptions,
   CellHighlight,
   WorldActorModel,
+  WorldCellPin,
   WorldCursor,
   WorldDiff,
   WorldEdge,
@@ -224,8 +226,10 @@ export function createWorldView(
   const overlayState: {
     edges: readonly WorldEdge[];
     markers: readonly WorldMarker[];
-  } = { edges: [], markers: [] };
+    pins: readonly WorldCellPin[];
+  } = { edges: [], markers: [], pins: [] };
   let edgeOverlay: EdgeOverlay | null = null;
+  let pinOverlay: CellPins | null = null;
   let markerOverlay: ArchimonsterMarkers | null = null;
   /** Logo de archimonstruo: se pide una vez por vista, la primera vez que hace falta. */
   let markerTexture: Texture | null = null;
@@ -254,6 +258,8 @@ export function createWorldView(
     if (overlayState.markers.length > 0) ensureMarkerTexture();
     markerOverlay?.set(overlayState.markers);
     markerOverlay?.setHidden(fighting);
+    pinOverlay?.setHidden(fighting);
+    pinOverlay?.set(overlayState.pins);
     input.refreshHover();
   };
   /**
@@ -544,6 +550,8 @@ export function createWorldView(
     edgeOverlay = null;
     markerOverlay?.destroy();
     markerOverlay = null;
+    pinOverlay?.destroy();
+    pinOverlay = null;
     // Pelea: lo de la escena se va con ella (el estado de `fightScene` se queda).
     sequencer.reset();
     player.clear();
@@ -705,6 +713,12 @@ export function createWorldView(
         current,
         options.edgeColor,
         decor === null ? undefined : new Set(decor.suns),
+      );
+      // Sprint 47 (H19, H25): espadas de las peleas y objetos del suelo, bajo los logos.
+      pinOverlay = new CellPins(
+        built.layers().overlay,
+        current,
+        options.itemIconUrl,
       );
       markerOverlay = new ArchimonsterMarkers(
         built.layers().overlay,
@@ -872,6 +886,7 @@ export function createWorldView(
         // Sprint 29: el mapa nuevo empieza sin barras ni logos (llegan con su `YEM` y su `YAM`).
         overlayState.edges = [];
         overlayState.markers = [];
+        overlayState.pins = [];
         requestScene(diff.map);
         resetFight(null);
         return;
@@ -883,6 +898,11 @@ export function createWorldView(
       }
       if (diff.kind === "overlay.markers") {
         overlayState.markers = diff.markers;
+        applyOverlays();
+        return;
+      }
+      if (diff.kind === "overlay.pins") {
+        overlayState.pins = diff.pins;
         applyOverlays();
         return;
       }
@@ -905,6 +925,7 @@ export function createWorldView(
           if (entering) {
             overlayState.edges = [];
             overlayState.markers = [];
+            overlayState.pins = [];
             applyOverlays();
           }
         }

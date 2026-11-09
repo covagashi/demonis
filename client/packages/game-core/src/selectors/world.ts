@@ -13,6 +13,7 @@ import type { SessionState } from "../state/types";
 import type { SessionId } from "../transport";
 import type {
   WorldActorModel,
+  WorldCellPin,
   WorldDiff,
   WorldEdge,
   WorldHeroTeam,
@@ -175,6 +176,7 @@ function overlaysOf(
 ): {
   edges: readonly WorldEdge[] | undefined;
   markers: readonly WorldMarker[] | undefined;
+  pins: readonly WorldCellPin[] | undefined;
 } {
   const exits = selectEdgeOverlay(state);
   const prevEdges = previous?.edges;
@@ -196,7 +198,52 @@ function overlaysOf(
         : ids.map(
             (actorId): WorldMarker => ({ actorId, kind: "archimonster" }),
           );
-  return { edges, markers };
+  const fresh = state.fight === null ? cellPinsOf(state) : [];
+  const prevPins = previous?.pins;
+  const pins =
+    fresh.length === 0
+      ? undefined
+      : prevPins !== undefined && samePins(prevPins, fresh)
+        ? prevPins
+        : fresh;
+  return { edges, markers, pins };
+}
+
+/** Espadas (`Gc+`) y objetos del suelo (`GDO`) del mapa, por celda (sprint 47, H19 y H25). */
+function cellPinsOf(state: SessionState): WorldCellPin[] {
+  const scene = state.world.mapScene;
+  const pins: WorldCellPin[] = [];
+  for (const flag of scene.fightFlags.values()) {
+    flag.sides.forEach((side, i) => {
+      pins.push({
+        kind: "swords",
+        cell: side.cell,
+        fightId: flag.fightId,
+        side: i,
+      });
+    });
+  }
+  for (const obj of scene.groundObjects.values()) {
+    pins.push({
+      kind: "item",
+      cell: obj.cell,
+      templateId: obj.templateId,
+      park: obj.mode === 1,
+    });
+  }
+  return pins.sort((a, b) => a.cell - b.cell);
+}
+
+function samePins(
+  a: readonly WorldCellPin[] | undefined,
+  b: readonly WorldCellPin[] | undefined,
+): boolean {
+  if (a === b) return true;
+  // Ausente = vacío, como en `sameEdges`.
+  const x = a ?? [];
+  const y = b ?? [];
+  if (x.length !== y.length) return false;
+  return x.every((p, i) => JSON.stringify(p) === JSON.stringify(y[i]));
 }
 
 function sameEdges(
@@ -304,6 +351,7 @@ export function selectWorldModel(
     cached.model.heroTeam === team &&
     cached.model.edges === overlays.edges &&
     cached.model.markers === overlays.markers &&
+    cached.model.pins === overlays.pins &&
     (lang === undefined || cached.fighting === fighting)
   ) {
     return cached.model;
@@ -326,7 +374,8 @@ export function selectWorldModel(
     fight === prev.fight &&
     team === prev.heroTeam &&
     overlays.edges === prev.edges &&
-    overlays.markers === prev.markers
+    overlays.markers === prev.markers &&
+    overlays.pins === prev.pins
       ? prev
       : {
           sessionId: state.sessionId,
@@ -338,6 +387,7 @@ export function selectWorldModel(
           ...(overlays.markers === undefined
             ? {}
             : { markers: overlays.markers }),
+          ...(overlays.pins === undefined ? {} : { pins: overlays.pins }),
         };
   cache.delete(state.sessionId);
   cache.set(state.sessionId, {
@@ -491,6 +541,9 @@ function diffOverlays(prev: WorldModel, next: WorldModel): WorldDiff[] {
   if (!sameMarkers(prev.markers, next.markers)) {
     out.push({ kind: "overlay.markers", markers: next.markers ?? [] });
   }
+  if (!samePins(prev.pins, next.pins)) {
+    out.push({ kind: "overlay.pins", pins: next.pins ?? [] });
+  }
   return out;
 }
 
@@ -501,7 +554,7 @@ function replaced(next: WorldModel): WorldDiff[] {
       .sort(bySeq)
       .map((actor): WorldDiff => ({ kind: "actor.added", actor })),
     // Sprint 29: el `map.replaced` borra las superposiciones; solo se mandan si hay alguna.
-    ...diffOverlays({ ...next, edges: [], markers: [] }, next),
+    ...diffOverlays({ ...next, edges: [], markers: [], pins: [] }, next),
     // Sprint 18: la escena nueva lleva su pelea, sin los comandos ya pasados (V2).
     ...(next.fight === null
       ? []

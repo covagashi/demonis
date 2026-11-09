@@ -90,6 +90,8 @@ export interface WorldInputDeps {
   openMenu(menu: WorldMenuRequest): void;
   /** Clic derecho sobre un actor (sprint 16): `screen` en px relativos al lienzo. */
   openActorMenu?(actorId: number, screen: { x: number; y: number }): void;
+  /** Clic en unas espadas del mapa (sprint 47, H19): abre «Peleas del mapa». */
+  openFights?(): void;
   /**
    * Doble clic izquierdo sobre un PNJ (sprint 22, T5): ejecuta «Hablar». Devuelve `false` si no
    * pudo (la intención aún no existe, sesión cambiada); entonces el clic abre el menú.
@@ -482,6 +484,17 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       return;
     }
     if (e.button !== 0 || e.cellId === null) return;
+    // Sprint 47 (H19): las espadas de una pelea (`Gc+`) abren «Peleas del mapa» en vez de andar.
+    const flags = deps.getState()?.world.mapScene.fightFlags;
+    const cell = e.cellId;
+    if (
+      deps.openFights !== undefined &&
+      flags !== undefined &&
+      [...flags.values()].some((f) => f.sides.some((s) => s.cell === cell))
+    ) {
+      deps.openFights();
+      return;
+    }
     deps.run(moveIntent(e.cellId));
   };
 
