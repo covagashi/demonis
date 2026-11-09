@@ -13886,6 +13886,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
         },
       ],
     ],
+    "forgetOpen": false,
     "shortcuts": [
       [
         2,
