@@ -166,6 +166,7 @@
   "create.turnRight": "Girar a la derecha",
   "create.origin.dofus": "Dofus",
   "create.origin.demonis": "Demonis",
+  "create.spells": "Hechizos de la clase ({n})",
   "create.difficulty": "Dificultad",
   "create.colors": "Colores",
   "create.color": "Color {n}",

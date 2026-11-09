@@ -119,6 +119,18 @@ export function CharacterCreateScreen({
   const gridRefs = useRef<HTMLDivElement>(null);
 
   const info = classInfo(classId);
+  // H44 (sprint 47; `SpellViewerOnCreate` del Flash): hechizos de la clase, de `lang.classes.G[id].s`.
+  const classSpells = useMemo(() => {
+    const lang = services.lang as {
+      classes?: { G?: Record<string, { s?: unknown }> };
+      spells?: { S?: Record<string, { n?: unknown }> };
+    };
+    const ids = lang.classes?.G?.[String(classId)]?.s;
+    if (!Array.isArray(ids)) return [];
+    return ids
+      .map((id) => lang.spells?.S?.[String(id)]?.n)
+      .filter((n): n is string => typeof n === "string" && n !== "");
+  }, [services.lang, classId]);
   const label = className(services.lang, classId) ?? info?.name ?? "";
   const look = useMemo(
     () => creationLook(classId, sex, colors),
@@ -331,6 +343,12 @@ export function CharacterCreateScreen({
           </div>
           <div className={styles.role}>{info?.role}</div>
           <p className={styles.desc}>{info?.description}</p>
+          {classSpells.length > 0 && (
+            <details className={styles.desc} data-testid="create-spells">
+              <summary>{t("create.spells", { n: classSpells.length })}</summary>
+              <p>{classSpells.join(" · ")}</p>
+            </details>
+          )}
           <div className={styles.difficulty}>
             {t("create.difficulty")}
             {[1, 2, 3].map((n) => (

@@ -129,6 +129,7 @@
   "create.turnRight": "Tourner à droite",
   "create.origin.dofus": "Dofus",
   "create.origin.demonis": "Demonis",
+  "create.spells": "Sorts de la classe ({n})",
   "create.difficulty": "Difficulté",
   "create.colors": "Couleurs",
   "create.color": "Couleur {n}",

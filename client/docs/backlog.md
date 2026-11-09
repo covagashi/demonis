@@ -634,7 +634,7 @@ P2 (cosmético o de uso raro):
 - RESUELTO (9-nov-2026, sprint 47; la opción de ocultarla ya sale en Opciones) H41 (P2), Ventana de subida de nivel: No existe (`combat.hideLevelPopup` sin consumidor, sprint 30); el chat avisa.
 - H42 (P2), `fight/*`: Línea de turnos sin centrar la cámara, sin conmutadores de estados, ilustración e información de sprites; detalle de efectos del luchador (PlayerInfos).
 - H43 (P2), FightChallenge, `Gd`, `Gf`: Mostrar el objetivo de un reto y marcar una casilla al equipo.
-- H44 (P2), SpellViewerOnCreate: Hechizos de la clase en la creación de personaje.
+- RESUELTO (9-nov-2026, sprint 47; lista de nombres, sin la ficha de cada hechizo) H44 (P2), SpellViewerOnCreate: Hechizos de la clase en la creación de personaje.
 - NO APLICA (9-nov-2026, sprint 47: el servidor no manda esas respuestas, no hay nada que pintar) H45 (P2), `panels/dialog`: Respuestas sin etiqueta (Fin, Oficio, Boda): el servidor no las manda.
 - H46 (P2), `panels/options`: Cuatro opciones ocultas sin consumidor (transparencia, animaciones de pelea, ventana de nivel, censura).
 - RESUELTO (9-nov-2026, sprint 47) H47 (P2), StatsJob, `Apc`, `Apk`: Reiniciar características desde la ficha.
