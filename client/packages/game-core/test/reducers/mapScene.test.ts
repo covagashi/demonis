@@ -1,6 +1,7 @@
 import { DEFAULT_PARSE_CONTEXT, parseServer } from "@dc/protocol";
 import { describe, expect, it } from "vitest";
-
+import { createActorLang } from "../../src/actors/lang";
+import { selectActorLook } from "../../src/actors/look";
 import { reduce } from "../../src/reduce";
 import type { SessionState } from "../../src/state/types";
 import { acc, accs, add, gm, player, prism } from "../actors/wires";
@@ -16,7 +17,19 @@ const feedLines = (state: SessionState, ...lines: string[]): SessionState =>
 const withActors = (...actors: Parameters<typeof add>[0][]) =>
   reduce(worldState(), gm(...actors.map(add)), 0);
 
+const ACTOR_LANG = createActorLang({});
+
 describe("Oa", () => {
+  it("Oa gives a new look so the world repaints the actor (H26)", () => {
+    const base = withActors(player({ id: 38 }));
+    const before = selectActorLook(base.actors.get(38)!, ACTOR_LANG);
+    const next = feedLines(base, "Oa38|1a2,,,,");
+    const after = selectActorLook(next.actors.get(38)!, ACTOR_LANG);
+    // `ActorLayer.change` rehace la vista cuando cambia la identidad de `look`.
+    expect(after).not.toBe(before);
+    expect(after.accessories.length).toBe(before.accessories.length);
+  });
+
   it("Oa replaces actor accessories", () => {
     const base = deepFreeze(
       withActors(

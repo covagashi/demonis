@@ -613,7 +613,7 @@ P1 (molesto, hay alternativa):
 - H23 (P1), SecureCraft: Taller del artesano público con un cliente.
 - RESUELTO (9-nov-2026) H24 (P1), Gestos, `eU`, sentarse: Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16.
 - H25 (P1), `GDO` en el mundo: Dibujar los objetos del suelo y los del cercado (tras H13).
-- H26 (P1), `Oa` en el mundo: Repintar el actor con los accesorios nuevos (tras H10).
+- RESUELTO (ya funcionaba; comprobado con un test el 9-nov-2026, sprint 47) H26 (P1), `Oa` en el mundo: Repintar el actor con los accesorios nuevos (tras H10).
 
 P2 (cosmético o de uso raro):
 
