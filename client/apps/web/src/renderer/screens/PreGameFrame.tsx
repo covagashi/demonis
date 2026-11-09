@@ -1,4 +1,4 @@
-import { t } from "@dc/ui";
+import { t, useActiveSession } from "@dc/ui";
 import type { ReactElement, ReactNode } from "react";
 
 import { useShell } from "../shell/ShellContext";
@@ -33,6 +33,8 @@ export function PreGameFrame({
   footer,
 }: PreGameFrameProps): ReactElement {
   const { version } = useShell();
+  // H56: el apodo de la cuenta (`Ad<apodo>`), como `Basics.dofusPseudo` del Flash.
+  const nickname = useActiveSession((st) => st?.account?.nickname ?? null);
   return (
     <div className={styles.screen} data-state={state}>
       <svg className={styles.gear} viewBox="-50 -50 100 100" aria-hidden="true">
@@ -55,6 +57,11 @@ export function PreGameFrame({
       </svg>
       <section className={styles.window} aria-label={title}>
         <h1 className={styles.tab}>{title}</h1>
+        {nickname !== null && nickname !== "" && (
+          <p className={styles.nickname} data-testid="account-nickname">
+            {t("shell.nickname", { nickname })}
+          </p>
+        )}
         {onClose !== undefined && (
           <button
             type="button"

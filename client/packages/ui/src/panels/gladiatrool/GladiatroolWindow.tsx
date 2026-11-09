@@ -162,6 +162,19 @@ function Wallet({
         <span data-part="entries">
           {t("panels.gladiatrool.wallet.entries", { n: view.entries })}
         </span>
+        {/* H69: Karnage desbloqueado y montura Bouftou de medallas Valerosas (`YGS`, `GladiaProtocol.java:29,37`; `GladiaRewards.java:151`). */}
+        <span data-part="karnage">
+          {t(
+            view.karnage
+              ? "panels.gladiatrool.wallet.karnageOn"
+              : "panels.gladiatrool.wallet.karnageOff",
+          )}
+        </span>
+        {view.bouftea && (
+          <span data-part="bouftea">
+            {t("panels.gladiatrool.wallet.valiantClosed")}
+          </span>
+        )}
       </div>
     </header>
   );

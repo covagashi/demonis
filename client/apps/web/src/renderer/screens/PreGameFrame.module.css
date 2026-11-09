@@ -118,3 +118,13 @@
 .version a:hover {
   color: var(--c-accent-soft);
 }
+
+/* H56: apodo de la cuenta, arriba a la derecha de la ventana. */
+.nickname {
+  position: absolute;
+  top: var(--space-2);
+  right: calc(56 * var(--u));
+  margin: 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-s);
+}

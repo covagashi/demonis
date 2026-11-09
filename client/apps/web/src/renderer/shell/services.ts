@@ -20,6 +20,9 @@ import {
  * Ilustraciones del carrusel: las de `loadingbanners/` que eligió la maqueta aprobada (etapa
  * `ui-art` del pipeline). Si faltan, el carrusel queda en «sin assets».
  */
+/** Contacto público de Pippop (nunca el correo). */
+const DISCORD_URL = "https://discord.gg/3XDhuAxR9V";
+
 export const LOGIN_BANNERS: readonly number[] = [17, 10, 1, 6, 16, 5, 7];
 
 /** Marca (docs/maquetas/README.md): el servidor 2 de Demonis es Pippop. */
@@ -82,10 +85,11 @@ export function createShellServices(opts: {
     },
     serverOverrides: SERVER_OVERRIDES,
     loginEndpoint: LOGIN_ENDPOINT,
-    // Sin web configurada todavía: los enlaces enseñan un aviso.
+    // El registro va dentro del juego (sprint 43). La contraseña olvidada se pide en el Discord de
+    // Pippop, su contacto público (H35, sprint 47): el servidor no tiene recuperación por correo.
     web: {
       register: null,
-      recover: null,
+      recover: DISCORD_URL,
       support: webUrl(opts.kofiUrl),
     },
     register: opts.register ?? null,

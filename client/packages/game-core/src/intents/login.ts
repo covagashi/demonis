@@ -112,6 +112,15 @@ export function selectServerIntent(
   if (state.phase !== "serverPick" || state.account === null) {
     return refuse(state, "phase");
   }
+  // H35: un segundo clic mientras se espera la respuesta del primero no manda otro `AX`.
+  if (
+    state.account.selectedServerId !== null &&
+    state.account.serverError === null &&
+    state.account.gameEndpoint === null &&
+    state.account.serverCharacters.length > 0
+  ) {
+    return refuse(state, "busy");
+  }
   const server = state.account.servers.find((s) => s.id === intent.serverId);
   if (server === undefined) return refuse(state, "notFound");
   if (server.state !== 1) return refuse(state, "unavailable");
