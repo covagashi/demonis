@@ -537,6 +537,8 @@ export interface ExchangeState {
   shop?: readonly ShopEntry[];
   /** Contenido del banco o cofre (`EL` con tipo 5, luego `EsK`); guid decimal del banco. */
   storage?: ExchangeStorage;
+  /** Pods del inventario de la montura (`Ew`, `ECK15`; sprint 47 H64). */
+  mountPods?: { pods: number; max: number };
   /** Mercadillo (`ECK10` venta, `ECK11` compra; sprint 25 T5): existe mientras dure ese intercambio. */
   hdv?: HdvState;
   /** `EL` de un tipo aún sin interpretar (4, 6, 8, 15), tal cual (`docs/backlog.md`). */

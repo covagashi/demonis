@@ -742,6 +742,10 @@ export type HeroTeamIntent =
  * las implementa en `intents/exchange.ts` y las añade a `Intent`). Reglas locales: no en pelea;
  * cantidad entre 1 y la disponible; objeto con `position === -1`.
  */
+/** `ER15`: inventario de la montura equipada (sprint 47, H64). */
+export interface OpenMountInventoryIntent {
+  type: "openMountInventory";
+}
 /** `ER8|<actor>`: abre el botín de un recaudador del gremio (sprint 47, H22). */
 export interface CollectorLootIntent {
   type: "collectorLoot";
@@ -819,6 +823,7 @@ export type ExchangeIntent =
   | RequestTradeIntent
   | NpcTradeIntent
   | CollectorLootIntent
+  | OpenMountInventoryIntent
   | AcceptTradeIntent
   | OfferItemIntent
   | ToggleReadyIntent

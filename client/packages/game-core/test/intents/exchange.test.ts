@@ -156,3 +156,35 @@ describe("collector loot (sprint 47, H22)", () => {
     ).toEqual(["EMG-500"]);
   });
 });
+
+describe("mount inventory (sprint 47, H64)", () => {
+  it("openMountInventory needs a mount, ECK15 with EL and Ew fill the window", () => {
+    const base = worldState();
+    const none = handleIntent(base, { type: "openMountInventory" }, 0);
+    expect(none.result).toEqual({ ok: false, reason: "notFound" });
+    const withMount: SessionState = {
+      ...base,
+      world: {
+        ...base.world,
+        mount: { ...base.world.mount, equipped: {} as never },
+      },
+    };
+    expect(
+      lines(handleIntent(withMount, { type: "openMountInventory" }, 0).effects),
+    ).toEqual(["ER15"]);
+    const open = feed(reduce, withMount, [
+      "OAKO83a0a~1d4~5~~~100;",
+      "ECK15|12",
+      "ELO83a0b~121~7~~~100;",
+      "Ew70;1000",
+    ]);
+    expect(open.exchange?.storage?.items.size).toBe(1);
+    expect(open.exchange?.mountPods).toEqual({ pods: 70, max: 1000 });
+    expect(
+      lines(
+        handleIntent(open, { type: "storeItem", guid: 0x83a0a, quantity: 2 }, 0)
+          .effects,
+      ),
+    ).toEqual([`EMO+${0x83a0a}|2`]);
+  });
+});

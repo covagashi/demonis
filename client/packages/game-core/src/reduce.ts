@@ -451,6 +451,16 @@ function reducePacket(
       return reduceExchangeLeave(state, packet);
     case "exchange.list":
       return reduceExchangeList(state, packet);
+    case "exchange.mountPods":
+      return state.exchange === null
+        ? state
+        : {
+            ...state,
+            exchange: {
+              ...state.exchange,
+              mountPods: { pods: packet.pods, max: packet.max },
+            },
+          };
     case "exchange.storageMove":
       return reduceExchangeStorageMove(state, packet);
     case "exchange.buyOk":

@@ -121,6 +121,7 @@ export const OUT_REGISTRY: readonly OutRegistryEntry[] = Object.freeze([
   { path: "league.ranking", prefix: "YKZ|T", dir: "out" },
   { path: "league.profile", prefix: "YKZ|P", dir: "out" },
   { path: "exchange.request", prefix: "ER", dir: "out" },
+  { path: "exchange.openMountInventory", prefix: "ER15", dir: "out" },
   { path: "exchange.accept", prefix: "EA", dir: "out" },
   { path: "exchange.addItem", prefix: "EMO", dir: "out" },
   { path: "exchange.removeItem", prefix: "EMO", dir: "out" },

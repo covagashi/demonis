@@ -54,7 +54,7 @@ export interface StorageWindowProps {
   /** «x» de la ventana: la app envía `leaveExchange`. */
   onClose: () => void;
   /** El `EL` del banco y el del cofre son iguales (tipo 5); la app decide el título. */
-  kind?: "bank" | "chest" | "collector";
+  kind?: "bank" | "chest" | "collector" | "mount";
   /** URL del icono de una plantilla; `null` mientras no ha cargado. */
   iconFor?: (templateId: number) => string | null;
 }
@@ -93,6 +93,8 @@ export function StorageWindow({
   const chest = kind === "chest";
   // Recaudador (sprint 47, H22; `TaxCollectorStorage`): solo se retira, no se deposita.
   const collector = kind === "collector";
+  // Montura (sprint 47, H64; `ER15`): guardar y sacar objetos, sin kamas; pods en el título.
+  const mount = kind === "mount";
   const exchange = state.exchange;
   const storage = exchange?.storage;
   const [query, setQuery] = useState("");
@@ -249,13 +251,19 @@ export function StorageWindow({
     </div>
   );
 
-  const storeTitle = t(
-    collector
-      ? "panels.storage.titleCollector"
-      : chest
-        ? "panels.storage.titleChest"
-        : "panels.storage.titleBank",
-  );
+  const pods = exchange?.mountPods;
+  const storeTitle = mount
+    ? t("panels.storage.titleMount", {
+        pods: pods?.pods ?? 0,
+        max: pods?.max ?? 0,
+      })
+    : t(
+        collector
+          ? "panels.storage.titleCollector"
+          : chest
+            ? "panels.storage.titleChest"
+            : "panels.storage.titleBank",
+      );
   const shownError =
     error ??
     (exchange?.lastError != null ? t("panels.storage.errorServer") : null);
@@ -391,7 +399,7 @@ export function StorageWindow({
               <Button
                 size="s"
                 variant="primary"
-                disabled={locked || (storage?.kamas ?? 0) === 0}
+                disabled={locked || mount || (storage?.kamas ?? 0) === 0}
                 onClick={() => moveKamas(-1)}
               >
                 {t("panels.storage.take")}
@@ -416,7 +424,9 @@ export function StorageWindow({
               <Button
                 size="s"
                 variant="primary"
-                disabled={locked || collector || state.inventory.kamas === 0}
+                disabled={
+                  locked || collector || mount || state.inventory.kamas === 0
+                }
                 onClick={() => moveKamas(1)}
               >
                 {t("panels.storage.put")}

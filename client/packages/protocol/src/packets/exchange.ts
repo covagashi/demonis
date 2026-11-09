@@ -151,7 +151,15 @@ export interface ExchangeShopResultPacket {
     | "exchange.sellError";
 }
 
+/** `Ew<pods>;<máximo>`: pods del inventario de la montura (`common/SocketManager.java:642-646`). */
+export interface ExchangeMountPodsPacket {
+  kind: "exchange.mountPods";
+  pods: number;
+  max: number;
+}
+
 export type ExchangePacket =
+  | ExchangeMountPodsPacket
   | ExchangeListPacket
   | HdvOffersPacket
   | ExchangeStorageMovePacket
@@ -375,7 +383,7 @@ function parseList(
   };
   if (exchangeType === 0) packet.shop = parseShop(body);
   // Banco (5) y botín del recaudador (8, `entity/Collector.java:486-494`, mismo formato).
-  else if (exchangeType === 5 || exchangeType === 8) {
+  else if (exchangeType === 5 || exchangeType === 8 || exchangeType === 15) {
     packet.storage = parseStorage(body);
   } else packet.raw = body;
   return packet;
@@ -471,6 +479,20 @@ export const EXCHANGE_ENTRIES: readonly FamilyEntry<ExchangePacket>[] = [
     source:
       "common/SocketManager.java:1443,1853,1859,2470-2486; entity/npc/NpcTemplate.java:273-279",
     parse: parseList,
+  },
+  {
+    prefix: "Ew",
+    kind: "exchange.mountPods",
+    source:
+      "common/SocketManager.java:642-646; entity/mount/Mount.java:1031-1104",
+    parse: (line: string): ExchangeMountPodsPacket => {
+      const [pods, max] = splitExact(rest(line, "Ew"), ";", 2, "Ew");
+      return {
+        kind: "exchange.mountPods",
+        pods: int(pods, "Ew.pods"),
+        max: int(max, "Ew.max"),
+      };
+    },
   },
   {
     prefix: "EsK",

@@ -21,6 +21,7 @@ import type {
   NpcTradeIntent,
   OfferItemIntent,
   OfferKamasIntent,
+  OpenMountInventoryIntent,
   OpenNpcShopIntent,
   RequestTradeIntent,
   SellIntent,
@@ -38,6 +39,8 @@ const NPC_SELL = 2;
 const STORAGE = 5;
 /** Botín del recaudador (`ECK8`, sprint 47 H22): solo retirar. */
 const COLLECTOR = 8;
+/** Inventario de la montura (`ECK15`, sprint 47 H64): guardar y sacar, sin kamas. */
+const MOUNT = 15;
 
 function gate(state: SessionState): IntentFailure | null {
   if (state.phase !== "world" || state.character === null) return "phase";
@@ -91,6 +94,21 @@ export function npcTradeIntent(
     return refuse(state, "busy");
   }
   return send(state, out.exchange.request(NPC_SELL, intent.actorId));
+}
+
+/** `ER15`: inventario de la montura equipada (`game/GameClient.java:5668-5679`). */
+export function openMountInventoryIntent(
+  state: SessionState,
+  _intent: OpenMountInventoryIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  if (state.world.mount.equipped == null) return refuse(state, "notFound");
+  if (state.exchange !== null && state.exchange.result === undefined) {
+    return refuse(state, "busy");
+  }
+  return send(state, out.exchange.openMountInventory());
 }
 
 /** `ER8|<recaudador>`: abre su botín; el servidor exige gremio y derecho (`game/GameClient.java:5840-5855`). */
@@ -300,7 +318,9 @@ export function storeItemIntent(
 ): IntentOutcome {
   const blocked = gate(state);
   if (blocked !== null) return refuse(state, blocked);
-  if (openExchange(state, [STORAGE]) === null) return refuse(state, "invalid");
+  if (openExchange(state, [STORAGE, MOUNT]) === null) {
+    return refuse(state, "invalid");
+  }
   const item = state.inventory.items.get(intent.guid);
   if (item === undefined) return refuse(state, "notFound");
   if (item.position !== -1) return refuse(state, "invalid");
@@ -317,7 +337,7 @@ export function takeItemIntent(
 ): IntentOutcome {
   const blocked = gate(state);
   if (blocked !== null) return refuse(state, blocked);
-  const exchange = openExchange(state, [STORAGE, COLLECTOR]);
+  const exchange = openExchange(state, [STORAGE, COLLECTOR, MOUNT]);
   if (exchange === null) return refuse(state, "invalid");
   const item = exchange.storage?.items.get(intent.guid);
   if (item === undefined) return refuse(state, "notFound");

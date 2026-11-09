@@ -81,6 +81,10 @@ export function MountHost({ lang }: { lang: LangData }): ReactElement | null {
       onRename={(name) => run({ type: "renameMount", name })}
       onCastrate={() => run({ type: "castrateMount" })}
       onFree={() => run({ type: "freeMount" })}
+      onInventory={() => {
+        setOpen(false);
+        run({ type: "openMountInventory" });
+      }}
       onClose={() => setOpen(false)}
     />
   );

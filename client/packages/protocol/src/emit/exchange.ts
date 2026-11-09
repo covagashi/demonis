@@ -8,6 +8,8 @@ import { wireInt } from "./numbers";
 export interface ExchangeOut {
   /** `ER<tipo>|<id>` (`game/GameClient.java:3225-3279,5457-5562`); tipo 1 = jugador. */
   request(type: number, playerId: number): string;
+  /** `ER15`: inventario de la montura equipada (`game/GameClient.java:5668-5679`). */
+  openMountInventory(): string;
   /** `EA` (`game/GameClient.java:3229-3231`). */
   accept(): string;
   /** `EMO+<guid>|<cantidad>` (`game/GameClient.java:3243-3246`). */
@@ -27,6 +29,7 @@ export interface ExchangeOut {
 }
 
 export const exchange: ExchangeOut = Object.freeze({
+  openMountInventory: () => "ER15",
   request: (type: number, playerId: number) =>
     `ER${wireInt(type, "ER.type")}|${wireInt(playerId, "ER.id")}`,
   accept: () => "EA",

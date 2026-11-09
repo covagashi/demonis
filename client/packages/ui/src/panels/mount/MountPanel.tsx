@@ -50,6 +50,8 @@ export interface MountPanelProps {
   onRename: (name: string) => void;
   onCastrate: () => void;
   onFree: () => void;
+  /** «Inventario» (`ER15`, sprint 47 H64; `Mount.as:118-119`); sin ella no sale el botón. */
+  onInventory?: () => void;
   onClose: () => void;
 }
 
@@ -259,6 +261,7 @@ export function MountPanel({
   onRename,
   onCastrate,
   onFree,
+  onInventory,
   onClose,
 }: MountPanelProps): ReactElement {
   const [confirm, setConfirm] = useState<"free" | "castrate" | null>(null);
@@ -322,6 +325,11 @@ export function MountPanel({
                       </Button>
                     </span>
                   </Tooltip>
+                  {onInventory !== undefined && (
+                    <Button disabled={locked} onClick={onInventory}>
+                      {t("mount.inventory")}
+                    </Button>
+                  )}
                   {mount.fecund && (
                     <Button
                       disabled={locked}
