@@ -14,6 +14,8 @@ const MANUAL_SAMPLES: Readonly<Record<string, () => string>> = {
   "basic.emote": () => out.basic.emote(1),
   "game.attributeGift": () => out.game.attributeGift(2475, 38),
   "game.resetStats": () => out.game.resetStats(true),
+  "friends.joinSpouse": () => out.friends.joinSpouse(),
+  "friends.followSpouse": () => out.friends.followSpouse(true),
   "exchange.openMountInventory": () => out.exchange.openMountInventory(),
   "exchange.openOwnStore": () => out.exchange.openOwnStore(38),
   "exchange.sellInStore": () => out.exchange.sellInStore(9, 2, 100),

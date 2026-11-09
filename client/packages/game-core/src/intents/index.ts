@@ -28,6 +28,7 @@ import {
   ignorePlayerIntent,
   requestMapIntent,
   requestServerTimeIntent,
+  spouseIntent,
   switchCharacterIntent,
   useEmoteIntent,
 } from "./basic";
@@ -519,6 +520,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   switchCharacter: true,
   closeDocument: true,
   ignorePlayer: true,
+  spouse: true,
   attributeGift: true,
   disconnect: true,
   moveTo: true,
@@ -682,6 +684,8 @@ export function handleIntent(
       return closeDocumentIntent(state, intent);
     case "ignorePlayer":
       return ignorePlayerIntent(state, intent);
+    case "spouse":
+      return spouseIntent(state, intent);
     case "attributeGift":
       return attributeGiftIntent(state, intent, now);
     case "disconnect":

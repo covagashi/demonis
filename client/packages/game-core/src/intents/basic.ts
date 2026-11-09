@@ -15,6 +15,7 @@ import type {
   IntentOutcome,
   RequestMapIntent,
   RequestServerTimeIntent,
+  SpouseIntent,
   SwitchCharacterIntent,
   UseEmoteIntent,
 } from "./types";
@@ -158,4 +159,21 @@ export function ignorePlayerIntent(
     },
     effects: [],
   };
+}
+
+/** Intención `spouse` (sprint 47, H50): con pareja conectada y fuera de pelea. */
+export function spouseIntent(
+  state: SessionState,
+  intent: SpouseIntent,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (state.fight !== null) return refuse(state, "fight");
+  if (state.social.spouse?.location == null) return refuse(state, "notFound");
+  const line =
+    intent.action === "join"
+      ? out.friends.joinSpouse()
+      : out.friends.followSpouse(intent.action === "follow");
+  return { result: { ok: true }, state, effects: [{ type: "send", line }] };
 }

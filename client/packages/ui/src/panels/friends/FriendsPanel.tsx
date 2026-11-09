@@ -379,6 +379,37 @@ export function FriendsPanel({
       onClose={onClose}
       {...(initialPosition === undefined ? {} : { initialPosition })}
     >
+      {social.spouse !== null && (
+        <section className={styles.spouse} data-testid="friends-spouse">
+          <span>
+            {t("panels.friends.spouse", { name: social.spouse.name })}{" "}
+            <small>
+              {social.spouse.location === null
+                ? t("panels.friends.offline")
+                : t("panels.friends.spouseWhere", {
+                    level: social.spouse.location.level,
+                  })}
+            </small>
+          </span>
+          {social.spouse.location !== null && (
+            <>
+              <Button
+                size="s"
+                onClick={() => run({ type: "spouse", action: "join" })}
+              >
+                {t("panels.friends.spouseJoin")}
+              </Button>
+              <Button
+                size="s"
+                variant="secondary"
+                onClick={() => run({ type: "spouse", action: "follow" })}
+              >
+                {t("panels.friends.spouseFollow")}
+              </Button>
+            </>
+          )}
+        </section>
+      )}
       <Tabs
         className={styles.tabs ?? ""}
         value={tab}

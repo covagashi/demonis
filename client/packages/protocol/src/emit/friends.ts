@@ -8,6 +8,9 @@ export type FriendRef =
   | { kind: "account"; value: string };
 
 export interface FriendsOut {
+  /** `FJS`: ir junto a la pareja; `FJC+`/`FJC-`: seguirla o dejar de seguirla (`game/GameClient.java:6288-6330`). */
+  joinSpouse(): string;
+  followSpouse(on: boolean): string;
   /** `FL` (`game/GameClient.java:6175-6201`). */
   list(): string;
   /** `FA%<nombre>` o `FA*<cuenta>` (`game/GameClient.java:6203-6247`). */
@@ -28,6 +31,8 @@ const sel = (ref: FriendRef): string =>
   `${ref.kind === "name" ? "%" : "*"}${ref.value}`;
 
 export const friends: FriendsOut = Object.freeze({
+  joinSpouse: () => "FJS",
+  followSpouse: (on: boolean) => (on ? "FJC+" : "FJC-"),
   list: () => "FL",
   add: (ref: FriendRef) => `FA${sel(ref)}`,
   remove: (ref: FriendRef) => `FD${sel(ref)}`,

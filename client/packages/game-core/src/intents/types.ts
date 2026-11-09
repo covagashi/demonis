@@ -64,6 +64,11 @@ export interface ResetStatsIntent {
   type: "resetStats";
   keepScrolls: boolean;
 }
+/** `FJS` (ir junto a la pareja) o `FJC±` con `follow` (seguirla); sprint 47, H50. */
+export interface SpouseIntent {
+  type: "spouse";
+  action: "join" | "follow" | "unfollow";
+}
 /** Ignora a un jugador durante la sesión (sin paquete; sprint 47, H36). */
 export interface IgnorePlayerIntent {
   type: "ignorePlayer";
@@ -1132,6 +1137,7 @@ export type Intent =
   | AttributeGiftIntent
   | ResetStatsIntent
   | IgnorePlayerIntent
+  | SpouseIntent
   | DisconnectIntent
   | MoveToIntent
   | UseObjectIntent

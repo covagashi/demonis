@@ -640,7 +640,7 @@ P2 (cosmético o de uso raro):
 - RESUELTO (9-nov-2026, sprint 47) H47 (P2), StatsJob, `Apc`, `Apk`: Reiniciar características desde la ficha.
 - H48 (P2), Decraft, ItemViewer, ItemUtility: Vista propia de rotura (skill 181) y ficha de objeto desde el clic derecho.
 - H49 (P2), `panels/house`: Etiqueta de dueño sobre la puerta sin montar (backlog del sprint 24).
-- H50 (P2), `FJ`, StringCourse: Ir junto a la pareja; nombre del actor al pasar el ratón.
+- RESUELTO EN PARTE (9-nov-2026, sprint 47: ir junto a la pareja y seguirla desde Amigos; falta el nombre del actor al pasar el ratón) H50 (P2), `FJ`, StringCourse: Ir junto a la pareja; nombre del actor al pasar el ratón.
 - H51 (P2), Acciones menores del mundo: `GA507` (skill sin objeto), `GA618`/`GA619` (boda), `GA906` (agresión), `GA909` (atacar recaudador), `GP` (modo JcJ), `GF`, `GDE`, `AC` (cambio de clase), `AR`, `OrM` S→C, `eD`, `eUE`; capa de misiones del mapa del mundo vacía.
 - H52 (P2), Capturas propias: Sin captura en modo réplica de apodo, cola y carga.
 - RESUELTO (9-nov-2026, sprint 47 («Cerrar» del HDV; los iconos de categoría de logros siguen distintos)) H53 (P2), Comparación con el Flash: HDV sin botón «Cerrar» en el pie; iconos de categoría de logros distintos.
