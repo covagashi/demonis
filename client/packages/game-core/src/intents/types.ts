@@ -612,6 +612,21 @@ export interface PassTurnIntent {
 export interface LeaveFightIntent {
   type: "leaveFight";
 }
+/** `fL`: pide las peleas del mapa (sprint 47, H18). */
+export interface ListFightsIntent {
+  type: "listFights";
+}
+/** `fD<id>`: pide los luchadores de una pelea del mapa. */
+export interface FightDetailsIntent {
+  type: "fightDetails";
+  fightId: number;
+}
+/** `GA903<pelea>[;<jefe>]`: espectar (sin `leaderId`) o unirse al bando de ese jefe (H18, H19). */
+export interface JoinFightIntent {
+  type: "joinFight";
+  fightId: number;
+  leaderId?: number;
+}
 /** `fN`/`fP`/`fH`/`fS`: alterna una opción de la pelea (sprint 47, H20). */
 export interface FightOptionIntent {
   type: "fightOption";
@@ -645,6 +660,9 @@ export type FightIntent =
   | LeaveFightIntent
   | KickFromFightIntent
   | FightOptionIntent
+  | ListFightsIntent
+  | FightDetailsIntent
+  | JoinFightIntent
   | ChallengePlayerIntent
   | AcceptChallengeIntent
   | RefuseChallengeIntent;

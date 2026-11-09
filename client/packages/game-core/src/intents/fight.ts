@@ -34,6 +34,7 @@ import type {
   AcceptChallengeIntent,
   CastSpellIntent,
   ChallengePlayerIntent,
+  FightDetailsIntent,
   FightMoveControlledIntent,
   FightMoveIntent,
   FightOptionIntent,
@@ -41,8 +42,10 @@ import type {
   FightReadyIntent,
   FightSwapIntent,
   IntentOutcome,
+  JoinFightIntent,
   KickFromFightIntent,
   LeaveFightIntent,
+  ListFightsIntent,
   PassTurnIntent,
   RefuseChallengeIntent,
   WeaponAttackIntent,
@@ -298,6 +301,57 @@ export function fightOptionIntent(
     return refuse(state, "invalid");
   }
   return ok(state, out.fight.toggleOption(intent.option));
+}
+
+/** `fL`: en el mundo y fuera de pelea (`game/GameClient.java:6358-6360`). */
+export function listFightsIntent(
+  state: SessionState,
+  _intent: ListFightsIntent,
+  _now: number,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (state.fight !== null) return refuse(state, "fight");
+  return ok(state, out.fight.listFights());
+}
+
+/** `fD<id>`: solo una pelea del mapa (`game/GameClient.java:6340-6351`). */
+export function fightDetailsIntent(
+  state: SessionState,
+  intent: FightDetailsIntent,
+  _now: number,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (!safeInt(intent.fightId)) return refuse(state, "invalid");
+  return ok(state, out.fight.fightDetails(intent.fightId));
+}
+
+/**
+ * `GA903`: fuera de pelea y con la pelea en el mapa (lista `fL` o espadas `Gc+`). El servidor
+ * comprueba bloqueo, solo grupo, plazas y espectadores (`game/GameClient.java:7085-7140`).
+ */
+export function joinFightIntent(
+  state: SessionState,
+  intent: JoinFightIntent,
+  _now: number,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (state.fight !== null) return refuse(state, "fight");
+  if (!safeInt(intent.fightId)) return refuse(state, "invalid");
+  if (intent.leaderId !== undefined && !safeInt(intent.leaderId)) {
+    return refuse(state, "invalid");
+  }
+  const scene = state.world.mapScene;
+  const known =
+    scene.fightFlags.has(intent.fightId) ||
+    (scene.fightList ?? []).some((f) => f.id === intent.fightId);
+  if (!known) return refuse(state, "notFound");
+  return ok(state, out.fight.joinFight(intent.fightId, intent.leaderId));
 }
 
 /** Comprobaciones de los retos: mundo con personaje y enteros válidos. */

@@ -49,6 +49,42 @@ describe("basic packets", () => {
     expect(parse("Go-S38")).toMatchObject({ option: "spectators", on: false });
     expect(out.fight.toggleOption("partyOnly")).toBe("fP");
     expect(out.fight.toggleOption("spectators")).toBe("fS");
+    // fL / fD / GA903: peleas del mapa.
+    expect(parse("fL")).toEqual({ kind: "fight.list", fights: [] });
+    expect(parse("fL3;-1;0,2;1,0,3|4;1762700000000;0,0,1;0,0,1")).toEqual({
+      kind: "fight.list",
+      fights: [
+        {
+          id: 3,
+          startedAt: null,
+          teams: [
+            { type: 0, alignment: null, count: 2 },
+            { type: 1, alignment: 0, count: 3 },
+          ],
+        },
+        {
+          id: 4,
+          startedAt: 1762700000000,
+          teams: [
+            { type: 0, alignment: 0, count: 1 },
+            { type: 0, alignment: 0, count: 1 },
+          ],
+        },
+      ],
+    });
+    expect(parse("fD3|Dcuno~200;Dcdos~5;|Jalató~12;")).toEqual({
+      kind: "fight.details",
+      id: 3,
+      teams: [
+        [
+          { name: "Dcuno", level: 200 },
+          { name: "Dcdos", level: 5 },
+        ],
+        [{ name: "Jalató", level: 12 }],
+      ],
+    });
+    expect(out.fight.joinFight(3)).toBe("GA9033");
+    expect(out.fight.joinFight(3, 38)).toBe("GA9033;38");
   });
 
   it("parses pong", () => {

@@ -105,8 +105,10 @@ import {
   reduceActorAccessories,
   reduceActorEmote,
   reduceCellMark,
+  reduceFightDetails,
   reduceFightFlagAdd,
   reduceFightFlagRemove,
+  reduceFightList,
   reduceFightTeam,
   reduceGroundObjects,
 } from "./reducers/mapScene";
@@ -235,6 +237,10 @@ function reducePacket(
       return reduceActorEmote(state, packet);
     case "map.fightFlagAdd":
       return reduceFightFlagAdd(state, packet);
+    case "fight.list":
+      return reduceFightList(state, packet);
+    case "fight.details":
+      return reduceFightDetails(state, packet);
     case "map.fightFlagRemove":
       return reduceFightFlagRemove(state, packet);
     case "map.fightTeam":

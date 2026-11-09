@@ -451,6 +451,10 @@ export function ActiveBanner({
         ),
         onSearch: () => void send({ type: "searchSpot" }),
       }}
+      mapFights={{
+        visible: state.world.mapScene.fightFlags.size > 0,
+        onOpen: () => openWindow("fights"),
+      }}
       menu={{
         availablePanels: [
           "character",

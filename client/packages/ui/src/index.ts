@@ -277,6 +277,8 @@ export {
   createEncyclopediaData,
   EncyclopediaWindow,
 } from "./panels/encyclopedia";
+export type { FightsWindowProps } from "./panels/fights";
+export { FightsWindow } from "./panels/fights";
 export type { FmHistoryProps, FmWindowProps } from "./panels/fm";
 export { FmHistory, FmWindow, formatModif, rarityOf } from "./panels/fm";
 export type { FriendsPanelProps } from "./panels/friends";

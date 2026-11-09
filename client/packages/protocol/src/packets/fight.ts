@@ -291,8 +291,41 @@ export interface FightOptionPacket {
   leaderId: number;
 }
 
+/** Bando de una pelea de `fL`: tipo (`0` jugadores, `1` monstruos, `3` recaudador), alineación y tamaño. */
+export interface FightListTeam {
+  type: number;
+  alignment: number | null;
+  count: number;
+}
+
+/** Pelea de la lista del mapa (`Fight.java:7038-7097` `parseFightInfos`). */
+export interface FightListEntry {
+  id: number;
+  /** Inicio en ms (con el desfase de zona del servidor); `null` si aún no empezó (`-1`). */
+  startedAt: number | null;
+  teams: readonly [FightListTeam, FightListTeam];
+}
+
+/** `fL<pelea>|<pelea>...`: peleas del mapa, respuesta a `fL` (`common/SocketManager.java:1281-1291`). */
+export interface FightListPacket {
+  kind: "fight.list";
+  fights: readonly FightListEntry[];
+}
+
+/** `fD<id>|<nombre>~<nivel>;...|<nombre>~<nivel>;...`: luchadores de una pelea (`SocketManager.java:1756-1766`). */
+export interface FightDetailsPacket {
+  kind: "fight.details";
+  id: number;
+  teams: readonly [
+    readonly { name: string; level: number }[],
+    readonly { name: string; level: number }[],
+  ];
+}
+
 export type FightPacket =
   | FightOptionPacket
+  | FightListPacket
+  | FightDetailsPacket
   | FightJoinPacket
   | FightPlacesPacket
   | FightPositionsPacket
@@ -740,7 +773,69 @@ function parseFightOption(line: string): FightOptionPacket {
   };
 }
 
+// fight/Fight.java:7038-7097: `<tipo>,[<alineación>,]<tamaño>`
+function parseListTeam(text: string): FightListTeam {
+  const parts = text.split(",");
+  if (parts.length < 2 || parts.length > 3) fail("fL: bando mal formado");
+  return {
+    type: int(parts[0], "fL.team.type"),
+    alignment: parts.length === 3 ? int(parts[1], "fL.team.alignment") : null,
+    count: int(parts[parts.length - 1], "fL.team.count"),
+  };
+}
+
+// common/SocketManager.java:1281-1291
+function parseFightList(line: string): FightListPacket {
+  const body = rest(line, "fL");
+  if (body === "") return { kind: "fight.list", fights: [] };
+  const fights = body.split("|").map((entry): FightListEntry => {
+    const f = entry.split(";");
+    if (f.length < 4) fail("fL: pelea mal formada");
+    const start = int(f[1], "fL.start");
+    return {
+      id: int(f[0], "fL.id"),
+      startedAt: start === -1 ? null : start,
+      teams: [parseListTeam(f[2] ?? ""), parseListTeam(f[3] ?? "")],
+    };
+  });
+  return { kind: "fight.list", fights };
+}
+
+// common/SocketManager.java:1756-1766
+function parseFightDetails(line: string): FightDetailsPacket {
+  const [id, a = "", b = ""] = rest(line, "fD").split("|");
+  const team = (text: string) =>
+    text
+      .split(";")
+      .filter((x) => x !== "")
+      .map((x) => {
+        const cut = x.lastIndexOf("~");
+        if (cut <= 0) fail("fD: luchador mal formado");
+        return {
+          name: x.slice(0, cut),
+          level: int(x.slice(cut + 1), "fD.level"),
+        };
+      });
+  return {
+    kind: "fight.details",
+    id: int(id, "fD.id"),
+    teams: [team(a), team(b)],
+  };
+}
+
 export const FIGHT_ENTRIES: readonly FamilyEntry<FightPacket>[] = [
+  {
+    prefix: "fL",
+    kind: "fight.list",
+    source: "common/SocketManager.java:1281-1291; fight/Fight.java:7038-7097",
+    parse: parseFightList,
+  },
+  {
+    prefix: "fD",
+    kind: "fight.details",
+    source: "common/SocketManager.java:1756-1766",
+    parse: parseFightDetails,
+  },
   {
     prefix: "Go",
     kind: "fight.option",

@@ -14,6 +14,7 @@ import {
 import { HeartGauge } from "../HeartGauge";
 import { HudTip } from "../HudTip";
 import { HUD_TEXTURES } from "../hudTextures.generated";
+import { MapFightsButton, type MapFightsButtonProps } from "../MapFightsButton";
 import { MenuButtons, type MenuButtonsProps } from "../MenuButtons";
 import { Minimap, type MinimapProps } from "../Minimap";
 import { PlusMenu, type PlusMenuProps } from "../PlusMenu";
@@ -54,6 +55,8 @@ export interface BannerProps {
   plusMenu?: Omit<PlusMenuProps, "fighting">;
   /** Sprint 29 (T4): botón `.fouiller` sobre el menú «+»; sin la prop no se pinta. */
   frigostSearch?: Omit<FrigostSearchButtonProps, "fighting">;
+  /** Botón «Peleas del mapa» (sprint 47, H18 y H19); sin él no se pinta. */
+  mapFights?: MapFightsButtonProps;
   quickBar: Omit<QuickBarProps, "sessionId">;
   /** Sprint 29 (T7): insignia del compañero de Frigost junto al nombre; sin signos no se pinta. */
   companion?: CompanionBadgeProps;
@@ -151,6 +154,7 @@ export function Banner({
   menu,
   plusMenu,
   frigostSearch,
+  mapFights,
   quickBar,
   companion,
 }: BannerProps): ReactElement {
@@ -321,6 +325,9 @@ export function Banner({
       {plusMenu !== undefined && <PlusMenu {...plusMenu} fighting={fighting} />}
       {frigostSearch !== undefined && (
         <FrigostSearchButton {...frigostSearch} fighting={fighting} />
+      )}
+      {mapFights !== undefined && (
+        <MapFightsButton {...mapFights} fighting={fighting} />
       )}
       <QuickBar sessionId={sessionId} {...quickBar} />
     </section>

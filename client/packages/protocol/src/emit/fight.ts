@@ -29,6 +29,15 @@ export interface FightOut {
    * (`game/GameClient.java:6337-6380`).
    */
   toggleOption(option: "lock" | "partyOnly" | "help" | "spectators"): string;
+  /** `fL`: lista de peleas del mapa (`game/GameClient.java:6358-6360`). */
+  listFights(): string;
+  /** `fD<id>`: luchadores de una pelea (`game/GameClient.java:6340-6351`). */
+  fightDetails(fightId: number): string;
+  /**
+   * `GA903<pelea>` espectar, `GA903<pelea>;<jefe>` unirse al bando de ese jefe
+   * (`game/GameClient.java:6611-6613,7085-7140`).
+   */
+  joinFight(fightId: number, leaderId?: number): string;
   /** `GA900<id>` (`game/GameClient.java:6593-6597,7005-7046`). */
   challenge(playerId: number): string;
   /** `GA901<id>` (`game/GameClient.java:6599-6603,7048-7068`). */
@@ -82,6 +91,24 @@ function kick(playerId: number): string {
   return `GQ${wireInt(playerId, "GQ.playerId")}`;
 }
 
+// game/GameClient.java:6358-6360
+function listFights(): string {
+  return "fL";
+}
+
+// game/GameClient.java:6340-6351
+function fightDetails(fightId: number): string {
+  return `fD${wireInt(fightId, "fD.fightId")}`;
+}
+
+// game/GameClient.java:6611-6613,7085-7140
+function joinFight(fightId: number, leaderId?: number): string {
+  const id = wireInt(fightId, "GA903.fightId");
+  return leaderId === undefined
+    ? `GA903${id}`
+    : `GA903${id};${wireInt(leaderId, "GA903.leaderId")}`;
+}
+
 const OPTION_PACKET = {
   lock: "fN",
   partyOnly: "fP",
@@ -123,6 +150,9 @@ export const fight: FightOut = Object.freeze({
   leave,
   kick,
   toggleOption,
+  listFights,
+  fightDetails,
+  joinFight,
   challenge,
   acceptChallenge,
   refuseChallenge,

@@ -5,6 +5,8 @@
  */
 
 import type {
+  FightDetailsPacket,
+  FightListEntry,
   MapFightFlagSide,
   MapFightTeamMember,
   MapGroundObject,
@@ -27,6 +29,10 @@ export interface MapSceneState {
   groundObjects: ReadonlyMap<number, MapGroundObject>;
   /** Última celda marcada en la pelea por luchador (`Gf`, sprint 32 T4.3); el id puede ser negativo. */
   cellMarks: ReadonlyMap<number, number>;
+  /** Lista de peleas del mapa (`fL`, sprint 47 H18); `null` hasta pedirla. */
+  fightList: readonly FightListEntry[] | null;
+  /** Luchadores por pelea (`fD`). */
+  fightDetails: ReadonlyMap<number, FightDetailsPacket["teams"]>;
 }
 
 export interface MapSceneSystemsState {
@@ -39,5 +45,7 @@ export function createMapSceneState(): MapSceneState {
     fightTeams: new Map(),
     groundObjects: new Map(),
     cellMarks: new Map(),
+    fightList: null,
+    fightDetails: new Map(),
   };
 }

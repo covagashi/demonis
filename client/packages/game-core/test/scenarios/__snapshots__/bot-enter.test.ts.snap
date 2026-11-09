@@ -315,7 +315,9 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "lastSkill": null,
     "mapScene": {
       "cellMarks": [],
+      "fightDetails": [],
       "fightFlags": [],
+      "fightList": null,
       "fightTeams": [],
       "groundObjects": [],
     },

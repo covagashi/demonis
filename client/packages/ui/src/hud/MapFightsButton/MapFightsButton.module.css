@@ -1,0 +1,9 @@
+/* A la izquierda del botón de buscar de Frigost (40 de lado y 8 de hueco), a su misma altura. */
+.root {
+  position: absolute;
+  right: calc(64 * var(--u));
+  top: calc(-77 * var(--u));
+  z-index: 3;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+}

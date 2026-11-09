@@ -270,7 +270,10 @@ function reduceTurnStats(
 
 export function reduceFightPacket(
   state: SessionState,
-  packet: Exclude<FightPacket, PacketOf<"fight.end">>,
+  packet: Exclude<
+    FightPacket,
+    PacketOf<"fight.end" | "fight.list" | "fight.details">
+  >,
   now: number,
 ): SessionState {
   if (packet.kind === "fight.join") return reduceJoin(state, packet, now);

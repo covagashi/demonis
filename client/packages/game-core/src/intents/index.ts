@@ -77,14 +77,17 @@ import {
   acceptChallengeIntent,
   castSpellIntent,
   challengePlayerIntent,
+  fightDetailsIntent,
   fightMoveControlledIntent,
   fightMoveIntent,
   fightOptionIntent,
   fightPlaceIntent,
   fightReadyIntent,
   fightSwapIntent,
+  joinFightIntent,
   kickFromFightIntent,
   leaveFightIntent,
+  listFightsIntent,
   passTurnIntent,
   refuseChallengeIntent,
   weaponAttackIntent,
@@ -577,6 +580,9 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   leaveFight: true,
   kickFromFight: true,
   fightOption: true,
+  listFights: true,
+  fightDetails: true,
+  joinFight: true,
   challengePlayer: true,
   acceptChallenge: true,
   refuseChallenge: true,
@@ -948,6 +954,12 @@ export function handleIntent(
       return kickFromFightIntent(state, intent, now);
     case "fightOption":
       return fightOptionIntent(state, intent, now);
+    case "listFights":
+      return listFightsIntent(state, intent, now);
+    case "fightDetails":
+      return fightDetailsIntent(state, intent, now);
+    case "joinFight":
+      return joinFightIntent(state, intent, now);
     case "challengePlayer":
       return challengePlayerIntent(state, intent, now);
     case "acceptChallenge":

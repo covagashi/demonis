@@ -863,3 +863,25 @@ describe("fight options (sprint 47, H20)", () => {
     expect(spect.fight?.options.spectators).toBe(false);
   });
 });
+
+describe("map fights (sprint 47, H18)", () => {
+  it("listFights and joinFight need the world without a fight and a known fight", () => {
+    const world = { ...activeState(), fight: null };
+    expect(handleIntent(world, { type: "listFights" }, 0).effects).toEqual([
+      { type: "send", line: "fL" },
+    ]);
+    const unknown = handleIntent(world, { type: "joinFight", fightId: 3 }, 0);
+    expect(unknown.result).toEqual({ ok: false, reason: "notFound" });
+    const listed = reduce(world, packet("fL3;-1;0,1;1,0,2"), 0);
+    const spect = handleIntent(listed, { type: "joinFight", fightId: 3 }, 0);
+    expect(spect.effects).toEqual([{ type: "send", line: "GA9033" }]);
+    const join = handleIntent(
+      listed,
+      { type: "joinFight", fightId: 3, leaderId: 38 },
+      0,
+    );
+    expect(join.effects).toEqual([{ type: "send", line: "GA9033;38" }]);
+    const inFight = handleIntent(activeState(), { type: "listFights" }, 0);
+    expect(inFight.result).toEqual({ ok: false, reason: "fight" });
+  });
+});

@@ -8,7 +8,12 @@
 import type { PlusWindowId } from "@dc/ui";
 import { useSyncExternalStore } from "react";
 
-export type AppWindowId = PlusWindowId | "prestige" | "gladiatrool" | "options";
+export type AppWindowId =
+  | PlusWindowId
+  | "prestige"
+  | "gladiatrool"
+  | "options"
+  | "fights";
 
 const open = new Set<AppWindowId>();
 const listeners = new Set<() => void>();

@@ -570,30 +570,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "fD",
-    "dir": "in",
-    "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "fD",
-    "dir": "out",
-    "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "fL",
-    "dir": "in",
-    "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "fL",
-    "dir": "out",
-    "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "FJ",
     "dir": "out",
     "reason": "Diferido (P2, H50): ir junto a la pareja; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
@@ -717,12 +693,6 @@
     "prefix": "GA619",
     "dir": "out",
     "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "GA903",
-    "dir": "out",
-    "reason": "Diferido (P1, H19): unirse a una pelea ajena; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {

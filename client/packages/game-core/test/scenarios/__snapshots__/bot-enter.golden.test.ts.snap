@@ -14245,7 +14245,9 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     "lastSkill": null,
     "mapScene": {
       "cellMarks": [],
+      "fightDetails": [],
       "fightFlags": [],
+      "fightList": null,
       "fightTeams": [],
       "groundObjects": [],
     },

@@ -134,3 +134,23 @@ export function reduceActorEmote(
   );
   return { ...state, actors };
 }
+
+/** `fL`: peleas del mapa (sprint 47, H18). */
+export function reduceFightList(
+  state: SessionState,
+  packet: PacketOf<"fight.list">,
+): SessionState {
+  const scene = state.world.mapScene;
+  return withScene(state, { ...scene, fightList: packet.fights });
+}
+
+/** `fD`: luchadores de una pelea. */
+export function reduceFightDetails(
+  state: SessionState,
+  packet: PacketOf<"fight.details">,
+): SessionState {
+  const scene = state.world.mapScene;
+  const fightDetails = new Map(scene.fightDetails);
+  fightDetails.set(packet.id, packet.teams);
+  return withScene(state, { ...scene, fightDetails });
+}
