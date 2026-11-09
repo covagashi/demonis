@@ -101,6 +101,7 @@ export const OUT_REGISTRY: readonly OutRegistryEntry[] = Object.freeze([
   { path: "fight.pass", prefix: "Gt", dir: "out" },
   { path: "fight.leave", prefix: "GQ", dir: "out" },
   { path: "fight.kick", prefix: "GQ", dir: "out" },
+  { path: "fight.toggleOption", prefix: "f", dir: "out" },
   { path: "fight.challenge", prefix: "GA900", dir: "out" },
   { path: "fight.acceptChallenge", prefix: "GA901", dir: "out" },
   { path: "fight.refuseChallenge", prefix: "GA902", dir: "out" },

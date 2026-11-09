@@ -300,6 +300,7 @@ function reducePacket(
     case "fight.end":
       return reduceFightEnd(state, packet, now);
     case "fight.join":
+    case "fight.option":
     case "fight.places":
     case "fight.positions":
     case "fight.positionError":

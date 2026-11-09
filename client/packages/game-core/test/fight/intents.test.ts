@@ -842,3 +842,24 @@ describe("fight transmitting guard", () => {
     );
   });
 });
+
+describe("fight options (sprint 47, H20)", () => {
+  it("fightOption sends fN and Go of my team updates the options", () => {
+    const s = activeState({ phase: "placement" });
+    const sent = handleIntent(s, { type: "fightOption", option: "lock" }, 0);
+    expect(sent.effects).toEqual([{ type: "send", line: "fN" }]);
+    const noParty = handleIntent(
+      s,
+      { type: "fightOption", option: "partyOnly" },
+      0,
+    );
+    expect(noParty.result).toEqual({ ok: false, reason: "invalid" });
+    const locked = reduce(s, packet(`Go+A${OWN_ID}`, true), 0);
+    expect(locked.fight?.options.lock).toBe(true);
+    // Otro equipo: no cambia mis opciones, salvo los espectadores, que son de toda la pelea.
+    const other = reduce(s, packet("Go+A-1", true), 0);
+    expect(other.fight?.options.lock).toBe(false);
+    const spect = reduce(s, packet("Go-S-1", true), 0);
+    expect(spect.fight?.options.spectators).toBe(false);
+  });
+});

@@ -214,5 +214,6 @@ export function createFightState(fightKey: string): FightState {
     eventSeq: 0,
     result: null,
     energyLost: null,
+    options: { lock: false, partyOnly: false, help: false, spectators: true },
   };
 }

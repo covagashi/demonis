@@ -39,6 +39,16 @@ describe("basic packets", () => {
     });
     expect(parse("dV")).toEqual({ kind: "document.close" });
     expect(out.basic.closeDocument()).toBe("dV");
+    // Go: opciones de pelea.
+    expect(parse("Go+A38")).toEqual({
+      kind: "fight.option",
+      option: "lock",
+      on: true,
+      leaderId: 38,
+    });
+    expect(parse("Go-S38")).toMatchObject({ option: "spectators", on: false });
+    expect(out.fight.toggleOption("partyOnly")).toBe("fP");
+    expect(out.fight.toggleOption("spectators")).toBe("fS");
   });
 
   it("parses pong", () => {

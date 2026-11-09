@@ -36,6 +36,7 @@ import type {
   ChallengePlayerIntent,
   FightMoveControlledIntent,
   FightMoveIntent,
+  FightOptionIntent,
   FightPlaceIntent,
   FightReadyIntent,
   FightSwapIntent,
@@ -279,6 +280,24 @@ export function kickFromFightIntent(
   const fight = gate(state, [intent.playerId], "placement");
   if (isOutcome(fight)) return fight;
   return ok(state, out.fight.kick(intent.playerId));
+}
+
+/**
+ * `f<N|P|H|S>`: el servidor alterna la opción y contesta `Go` a todo el mapa
+ * (`game/GameClient.java:6337-6380`). Solo con pelea y sin ser espectador; «solo grupo» pide grupo.
+ */
+export function fightOptionIntent(
+  state: SessionState,
+  intent: FightOptionIntent,
+  _now: number,
+): IntentOutcome {
+  const fight = state.fight;
+  if (state.phase !== "world" || fight === null) return refuse(state, "phase");
+  if (fight.spectator) return refuse(state, "phase");
+  if (intent.option === "partyOnly" && state.party === null) {
+    return refuse(state, "invalid");
+  }
+  return ok(state, out.fight.toggleOption(intent.option));
 }
 
 /** Comprobaciones de los retos: mundo con personaje y enteros válidos. */

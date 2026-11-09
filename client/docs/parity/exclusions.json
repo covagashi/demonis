@@ -570,12 +570,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "Go",
-    "dir": "in",
-    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "fD",
     "dir": "in",
     "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
@@ -588,12 +582,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "fH",
-    "dir": "out",
-    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "fL",
     "dir": "in",
     "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
@@ -603,24 +591,6 @@
     "prefix": "fL",
     "dir": "out",
     "reason": "Diferido (P1, H18): lista de peleas y espectar; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "fN",
-    "dir": "out",
-    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "fP",
-    "dir": "out",
-    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "fS",
-    "dir": "out",
-    "reason": "Diferido (P1, H20): opciones de pelea; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {

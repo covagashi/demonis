@@ -284,6 +284,20 @@ export function reduceFightPacket(
   }
   if (state.fight === null) return state;
   switch (packet.kind) {
+    case "fight.option": {
+      // `Go` llega a todo el mapa: cuenta si lo lanzó alguien de mi equipo (o de la pelea, en `S`).
+      const fight = state.fight;
+      const leader = fight.fighters.get(packet.leaderId);
+      if (leader === undefined) return state;
+      if (packet.option !== "spectators" && leader.team !== fight.myTeam) {
+        return state;
+      }
+      if (fight.options[packet.option] === packet.on) return state;
+      return withFight(state, (f) => ({
+        ...f,
+        options: { ...f.options, [packet.option]: packet.on },
+      }));
+    }
     case "fight.places":
       return withFight(state, (fight) => ({
         ...fight,

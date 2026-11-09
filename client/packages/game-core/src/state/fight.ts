@@ -206,6 +206,18 @@ export interface FightState {
    * `:1695` y `:1815`, seguido de `GV`). `null` si no llegó.
    */
   energyLost: number | null;
+  /**
+   * Opciones de la pelea de mi equipo (`Go`, sprint 47 H20): bloqueada, solo grupo, ayuda pedida y
+   * espectadores admitidos (este último es de toda la pelea).
+   */
+  options: FightOptions;
+}
+
+export interface FightOptions {
+  lock: boolean;
+  partyOnly: boolean;
+  help: boolean;
+  spectators: boolean;
 }
 
 /**

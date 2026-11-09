@@ -612,6 +612,11 @@ export interface PassTurnIntent {
 export interface LeaveFightIntent {
   type: "leaveFight";
 }
+/** `fN`/`fP`/`fH`/`fS`: alterna una opción de la pelea (sprint 47, H20). */
+export interface FightOptionIntent {
+  type: "fightOption";
+  option: "lock" | "partyOnly" | "help" | "spectators";
+}
 export interface KickFromFightIntent {
   type: "kickFromFight";
   playerId: number;
@@ -639,6 +644,7 @@ export type FightIntent =
   | PassTurnIntent
   | LeaveFightIntent
   | KickFromFightIntent
+  | FightOptionIntent
   | ChallengePlayerIntent
   | AcceptChallengeIntent
   | RefuseChallengeIntent;

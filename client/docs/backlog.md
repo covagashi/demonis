@@ -607,7 +607,7 @@ P1 (molesto, hay alternativa):
 - H17 (P1), Tutorial, AskGameBegin, `TC`, `TV`: El minijuego del PNJ de pago (respuesta 1273, acción 36) deja al personaje en `IN_TUTORIAL` y ausente hasta reconectar, porque nadie contesta `TV`.
 - H18 (P1), FightsInfos, `fL`, `fD`: Lista de peleas del mapa y espectar.
 - H19 (P1), `GA903`, espadas en el mapa: Unirse a la pelea de otro jugador pulsando sus espadas (dibujar `Gc`/`Gt` y mandar `GA903`).
-- H20 (P1), FightOptionButtons, `fN`, `fP`, `fH`, `fS`, `Go`: Bloquear la pelea, solo grupo, pedir ayuda y espectadores.
+- RESUELTO (9-nov-2026, sprint 47; botones en la colocación) H20 (P1), FightOptionButtons, `fN`, `fP`, `fH`, `fS`, `Go`: Bloquear la pelea, solo grupo, pedir ayuda y espectadores.
 - H21 (P1), PlayerShop, PlayerShopModifier, `EP`, `EQ`, `Eq`: Comprar a un mercante, preparar la tienda y el modo mercante (`EL` de tipo 4 y 6 sin interpretar).
 - H22 (P1), TaxCollectorStorage: Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar).
 - H23 (P1), SecureCraft: Taller del artesano público con un cliente.

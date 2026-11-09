@@ -276,7 +276,23 @@ export interface MapCellOverridePacket {
   entries: readonly { cell: number; data: string | null }[];
 }
 
+/** Opción de pelea de `Go`: `A` bloquear, `S` espectadores, `P` solo grupo, `H` pedir ayuda. */
+export type FightOptionKind = "lock" | "spectators" | "partyOnly" | "help";
+
+/**
+ * `Go<+|-><A|S|P|H><id>`: cambio de una opción de la pelea, a todo el mapa; `id` es quien la lanzó
+ * (jefe del equipo). En `S`, `+` = espectadores admitidos (`fight/Fight.java:2895-2950`,
+ * `common/SocketManager.java:713-719`).
+ */
+export interface FightOptionPacket {
+  kind: "fight.option";
+  option: FightOptionKind;
+  on: boolean;
+  leaderId: number;
+}
+
 export type FightPacket =
+  | FightOptionPacket
   | FightJoinPacket
   | FightPlacesPacket
   | FightPositionsPacket
@@ -701,7 +717,36 @@ function parseClosedNotice(line: string): FightClosedNoticePacket {
 }
 
 /** Entradas de la familia. Los prefijos más largos (`GICe`, `GdOK`, `GdKO`) ganan a `GIC` y `Gd`. */
+const OPTION_LETTERS: Readonly<Record<string, FightOptionKind>> = {
+  A: "lock",
+  S: "spectators",
+  P: "partyOnly",
+  H: "help",
+};
+
+// common/SocketManager.java:713-719; fight/Fight.java:2895-2950
+function parseFightOption(line: string): FightOptionPacket {
+  const body = rest(line, "Go");
+  const sign = body[0];
+  const option = OPTION_LETTERS[body[1] ?? ""];
+  if ((sign !== "+" && sign !== "-") || option === undefined) {
+    fail("Go: se esperaba <+|-><A|S|P|H><id>");
+  }
+  return {
+    kind: "fight.option",
+    option,
+    on: sign === "+",
+    leaderId: int(body.slice(2), "Go.leaderId"),
+  };
+}
+
 export const FIGHT_ENTRIES: readonly FamilyEntry<FightPacket>[] = [
+  {
+    prefix: "Go",
+    kind: "fight.option",
+    source: "common/SocketManager.java:713-719; fight/Fight.java:2895-2950",
+    parse: parseFightOption,
+  },
   {
     prefix: "GJK",
     kind: "fight.join",

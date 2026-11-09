@@ -12,6 +12,7 @@ const MANUAL_SAMPLES: Readonly<Record<string, () => string>> = {
     out.login.credentials("usuario", "clave", "abcdefgh"),
   "login.nickname": () => out.login.nickname("Pippop"),
   "basic.emote": () => out.basic.emote(1),
+  "fight.toggleOption": () => out.fight.toggleOption("lock"),
   "basic.switchCharacter": () => out.basic.switchCharacter(),
   "basic.closeDocument": () => out.basic.closeDocument(),
   "login.switchTicket": () => out.login.switchTicket("SW7_1_ab"),

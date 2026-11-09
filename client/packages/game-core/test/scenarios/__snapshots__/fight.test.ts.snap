@@ -58,6 +58,12 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
         ],
       ],
       "myTeam": 0,
+      "options": {
+        "help": false,
+        "lock": false,
+        "partyOnly": false,
+        "spectators": true,
+      },
       "phase": "active",
       "placementCells": [
         [
@@ -155,6 +161,12 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
         ],
       ],
       "myTeam": 0,
+      "options": {
+        "help": false,
+        "lock": false,
+        "partyOnly": false,
+        "spectators": true,
+      },
       "phase": "ended",
       "placementCells": [
         [
@@ -319,6 +331,12 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
         ],
       ],
       "myTeam": 0,
+      "options": {
+        "help": false,
+        "lock": false,
+        "partyOnly": false,
+        "spectators": true,
+      },
       "phase": "active",
       "placementCells": [
         [
@@ -414,6 +432,12 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
         ],
       ],
       "myTeam": 1,
+      "options": {
+        "help": false,
+        "lock": false,
+        "partyOnly": false,
+        "spectators": true,
+      },
       "phase": "active",
       "placementCells": [
         [
@@ -511,6 +535,12 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
         ],
       ],
       "myTeam": 1,
+      "options": {
+        "help": false,
+        "lock": false,
+        "partyOnly": false,
+        "spectators": true,
+      },
       "phase": "ended",
       "placementCells": [
         [
@@ -665,6 +695,12 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
         ],
       ],
       "myTeam": 1,
+      "options": {
+        "help": false,
+        "lock": false,
+        "partyOnly": false,
+        "spectators": true,
+      },
       "phase": "active",
       "placementCells": [
         [
@@ -765,6 +801,12 @@ exports[`scenario fight-pvm > scenario fight-pvm replays to same state 1`] = `
         ],
       ],
       "myTeam": 0,
+      "options": {
+        "help": false,
+        "lock": false,
+        "partyOnly": false,
+        "spectators": true,
+      },
       "phase": "active",
       "placementCells": [
         [
@@ -869,6 +911,12 @@ exports[`scenario fight-pvm > scenario fight-pvm replays to same state 1`] = `
         ],
       ],
       "myTeam": 0,
+      "options": {
+        "help": false,
+        "lock": false,
+        "partyOnly": false,
+        "spectators": true,
+      },
       "phase": "ended",
       "placementCells": [
         [
@@ -1047,6 +1095,12 @@ exports[`scenario fight-pvm > scenario fight-pvm replays to same state 1`] = `
         ],
       ],
       "myTeam": 0,
+      "options": {
+        "help": false,
+        "lock": false,
+        "partyOnly": false,
+        "spectators": true,
+      },
       "phase": "active",
       "placementCells": [
         [

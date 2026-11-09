@@ -24,6 +24,11 @@ export interface FightOut {
   leave(): string;
   /** `GQ<idJugador>` (`game/GameClient.java:7526-7587`). */
   kick(playerId: number): string;
+  /**
+   * `fN` bloquear, `fP` solo grupo, `fH` pedir ayuda, `fS` espectadores: alterna la opción
+   * (`game/GameClient.java:6337-6380`).
+   */
+  toggleOption(option: "lock" | "partyOnly" | "help" | "spectators"): string;
   /** `GA900<id>` (`game/GameClient.java:6593-6597,7005-7046`). */
   challenge(playerId: number): string;
   /** `GA901<id>` (`game/GameClient.java:6599-6603,7048-7068`). */
@@ -77,6 +82,21 @@ function kick(playerId: number): string {
   return `GQ${wireInt(playerId, "GQ.playerId")}`;
 }
 
+const OPTION_PACKET = {
+  lock: "fN",
+  partyOnly: "fP",
+  help: "fH",
+  spectators: "fS",
+} as const;
+
+// game/GameClient.java:6337-6380
+function toggleOption(option: keyof typeof OPTION_PACKET): string {
+  const line = OPTION_PACKET[option];
+  if (line === undefined)
+    throw new RangeError(`toggleOption: ${String(option)}`);
+  return line;
+}
+
 // game/GameClient.java:6593-6597,7005-7046
 function challenge(playerId: number): string {
   return `GA900${wireInt(playerId, "GA900.playerId")}`;
@@ -102,6 +122,7 @@ export const fight: FightOut = Object.freeze({
   pass,
   leave,
   kick,
+  toggleOption,
   challenge,
   acceptChallenge,
   refuseChallenge,

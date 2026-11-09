@@ -35,7 +35,28 @@ export interface PlacementBarProps {
   onReady: (ready: boolean) => void;
   /** Tras confirmar el `Dialog` «¿Abandonar el combate?»: `leaveFight`. */
   onLeave: () => void;
+  /**
+   * Opciones de la pelea (sprint 47, H20; `FightOptionButtons` del Flash): bloquear, solo grupo,
+   * pedir ayuda y espectadores. Sin ella no salen los botones.
+   */
+  options?: PlacementOptions;
 }
+
+export type PlacementOptionId = "lock" | "partyOnly" | "help" | "spectators";
+
+export interface PlacementOptions {
+  state: Readonly<Record<PlacementOptionId, boolean>>;
+  /** «Solo grupo» exige estar en un grupo. */
+  inParty: boolean;
+  onToggle: (option: PlacementOptionId) => void;
+}
+
+const OPTION_IDS: readonly PlacementOptionId[] = [
+  "lock",
+  "partyOnly",
+  "help",
+  "spectators",
+];
 
 function initials(name: string): string {
   const words = name.split(/\s+/).filter((w) => w !== "");
@@ -85,6 +106,7 @@ export function PlacementBar({
   challengeInfo,
   onReady,
   onLeave,
+  options,
 }: PlacementBarProps): ReactElement {
   const counting = !duel && view.endsAt !== null;
   const time = useNow(now, counting);
@@ -153,6 +175,20 @@ export function PlacementBar({
       )}
       {!spectator && (
         <div className={styles.flags}>
+          {options !== undefined &&
+            OPTION_IDS.map((id) => (
+              <Button
+                key={id}
+                size="s"
+                variant={options.state[id] ? "primary" : "secondary"}
+                aria-pressed={options.state[id]}
+                disabled={id === "partyOnly" && !options.inParty}
+                data-fight-option={id}
+                onClick={() => options.onToggle(id)}
+              >
+                {t(`fight.placement.option.${id}`)}
+              </Button>
+            ))}
           <LeaveButton onLeave={onLeave} />
         </div>
       )}

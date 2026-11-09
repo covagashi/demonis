@@ -148,6 +148,11 @@ export function ActiveFightHud({
           },
           onReady: (next) => run({ type: "fightReady", ready: next }),
           onLeave: () => run({ type: "leaveFight" }),
+          options: {
+            state: fight.options,
+            inParty: state.party !== null,
+            onToggle: (option) => run({ type: "fightOption", option }),
+          },
         }
       : null;
 

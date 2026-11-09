@@ -63,6 +63,24 @@ describe("PlacementBar", () => {
     expect(onLeave).toHaveBeenCalledTimes(1);
   });
 
+  it("PlacementBar: fight options toggle and party only needs a party", () => {
+    const onToggle = vi.fn();
+    renderBar({
+      options: {
+        state: { lock: true, partyOnly: false, help: false, spectators: true },
+        inParty: false,
+        onToggle,
+      },
+    });
+    const lock = screen.getByRole("button", { name: "Bloquear" });
+    expect(lock.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Pedir ayuda" }));
+    expect(onToggle).toHaveBeenCalledWith("help");
+    const party = screen.getByRole("button", { name: "Solo grupo" });
+    fireEvent.click(party);
+    expect(onToggle).not.toHaveBeenCalledWith("partyOnly");
+  });
+
   it("PlacementBar: duel hides countdown", () => {
     renderBar({ duel: true });
     expect(screen.queryByRole("timer")).toBeNull();
