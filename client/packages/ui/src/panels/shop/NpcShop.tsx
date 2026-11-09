@@ -12,8 +12,10 @@
  */
 
 import {
+  describeItemEffects,
   type Intent,
   type IntentResult,
+  type ItemEffect,
   type ItemInstance,
   itemLevelOf,
   itemTemplateOf,
@@ -26,8 +28,10 @@ import { type ReactElement, useState } from "react";
 import { Button } from "../../components/Button";
 import { ItemSlot } from "../../components/ItemSlot";
 import { Tabs } from "../../components/Tabs";
+import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
+import { HudTip } from "../../hud/HudTip";
 import { t } from "../../i18n";
 import { itemName, itemTypeName } from "../inventory/lookup";
 import styles from "./NpcShop.module.css";
@@ -100,6 +104,8 @@ interface RowProps {
   disabled: boolean;
   reason?: string;
   iconFor: ((templateId: number) => string | null) | undefined;
+  /** Efectos del artículo (`EL`, sprint 47 H59); sin ellos, los de la plantilla del lang. */
+  effects?: readonly ItemEffect[];
   onQuantity: (quantity: number) => void;
   onAction: () => void;
 }
@@ -116,9 +122,15 @@ function Row({
   disabled,
   reason,
   iconFor,
+  effects,
   onQuantity,
   onAction,
 }: RowProps): ReactElement {
+  const described = describeItemEffects(
+    { templateId, effects: effects ?? [] },
+    lang,
+    effects === undefined ? "template" : "instance",
+  );
   const name = itemName(lang, templateId);
   const level = itemLevelOf(lang, templateId);
   const type = itemTypeName(lang, templateId);
@@ -140,10 +152,34 @@ function Row({
           }}
         />
       </span>
-      <span className={styles.name}>
-        <b>{name}</b>
-        <small>{meta.join(" · ")}</small>
-      </span>
+      <Tooltip
+        side="right"
+        content={
+          <HudTip
+            title={name}
+            detail={
+              described.length === 0 ? (
+                meta.join(" · ")
+              ) : (
+                <>
+                  {meta.join(" · ")}
+                  {described.map((e, i) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: efectos en el orden del objeto
+                    <span key={i} style={{ display: "block" }}>
+                      {e.text}
+                    </span>
+                  ))}
+                </>
+              )
+            }
+          />
+        }
+      >
+        <span className={styles.name} data-testid="shop-item-name">
+          <b>{name}</b>
+          <small>{meta.join(" · ")}</small>
+        </span>
+      </Tooltip>
       <b
         className={styles.price}
         {...(confirmed ? {} : { title: t("panels.shop.unconfirmed") })}
@@ -232,6 +268,7 @@ export function NpcShop({
               key={key}
               lang={lang}
               templateId={entry.templateId}
+              effects={entry.effects}
               price={unit}
               confirmed={confirmed}
               quantity={quantity}
@@ -270,6 +307,7 @@ export function NpcShop({
               key={key}
               lang={lang}
               templateId={item.templateId}
+              effects={item.effects}
               subtitle={t("panels.shop.owned", { n: item.quantity })}
               price={unit.price}
               confirmed={unit.confirmed}
