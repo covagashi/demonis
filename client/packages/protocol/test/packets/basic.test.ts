@@ -32,6 +32,13 @@ describe("basic packets", () => {
     expect(parse("SF-")).toEqual({ kind: "spell.forget", open: false });
     expect(out.hud.forgetSpell(141)).toBe("SF141");
     expect(out.hud.forgetSpell(-1)).toBe("SF-1");
+    // dCK / dV: documentos.
+    expect(parse("dCK139_0612131303")).toEqual({
+      kind: "document.open",
+      key: "139_0612131303",
+    });
+    expect(parse("dV")).toEqual({ kind: "document.close" });
+    expect(out.basic.closeDocument()).toBe("dV");
   });
 
   it("parses pong", () => {

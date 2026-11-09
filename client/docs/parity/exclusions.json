@@ -672,18 +672,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "dCK",
-    "dir": "in",
-    "reason": "Diferido (P1, H16): carteles, libros y pistas; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "dV",
-    "dir": "out",
-    "reason": "Diferido (P1, H16): carteles, libros y pistas; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "OCK",
     "dir": "in",
     "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",

@@ -10,6 +10,7 @@ import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
   AdminCommandIntent,
+  CloseDocumentIntent,
   IntentOutcome,
   RequestMapIntent,
   RequestServerTimeIntent,
@@ -122,5 +123,18 @@ export function switchCharacterIntent(
     result: { ok: true },
     state,
     effects: [{ type: "send", line: out.basic.switchCharacter() }],
+  };
+}
+
+/** Intención `closeDocument`: manda `dV` y cierra ya el documento (el eco `dV` no cambia nada). */
+export function closeDocumentIntent(
+  state: SessionState,
+  _intent: CloseDocumentIntent,
+): IntentOutcome {
+  if (state.world.document === null) return refuse(state, "phase");
+  return {
+    result: { ok: true },
+    state: { ...state, world: { ...state.world, document: null } },
+    effects: [{ type: "send", line: out.basic.closeDocument() }],
   };
 }

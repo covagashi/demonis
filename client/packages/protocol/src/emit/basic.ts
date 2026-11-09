@@ -17,6 +17,8 @@ export interface BasicOut {
   emote(id: number): string;
   /** `HS`: pide cambiar de personaje; el game contesta `HS<ticket>` y cierra (`game/GameClient.java:312-318`). */
   switchCharacter(): string;
+  /** `dV`: cierra un documento; el servidor contesta `dV` (`game/GameClient.java:3212-3218`). */
+  closeDocument(): string;
 }
 
 // game/GameClient.java:178-181
@@ -55,6 +57,11 @@ function switchCharacter(): string {
   return "HS";
 }
 
+// game/GameClient.java:3212-3218
+function closeDocument(): string {
+  return "dV";
+}
+
 export const basic: BasicOut = Object.freeze({
   ping,
   qping,
@@ -63,4 +70,5 @@ export const basic: BasicOut = Object.freeze({
   date,
   emote,
   switchCharacter,
+  closeDocument,
 });

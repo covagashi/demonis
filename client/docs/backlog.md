@@ -603,7 +603,7 @@ P1 (molesto, hay alternativa):
 - RESUELTO (9-nov-2026, sprint 47; probado contra el Docker) H11 (P1), CreateGuild, PopupHexa: Crear gremio y su emblema: el estado ya reduce `guild.createOpen`, pero no hay ventana.
 - H12 (P1), Gifts, `Ag`, `AG`: Regalos de cuenta en la elección de personaje (`GameClient.java:2049`).
 - RESUELTO (9-nov-2026, sprint 47) H15 (P1), MainMenu, AskMainMenu, `HS`: Sin menú de juego para desconectar, cambiar de personaje (`HS`, D §3.20 «Necesario») o salir; solo cerrando la ventana.
-- H16 (P1), DocumentBook, DocumentParchment, DocumentRoadSign, `dCK`, `dV`: Carteles, libros y pistas de caza (`InteractiveObject.java:240-305`) no se abren.
+- RESUELTO (9-nov-2026, sprint 47; etapa `pnpm pipeline docs`, 112 documentos en español) H16 (P1), DocumentBook, DocumentParchment, DocumentRoadSign, `dCK`, `dV`: Carteles, libros y pistas de caza (`InteractiveObject.java:240-305`) no se abren.
 - H17 (P1), Tutorial, AskGameBegin, `TC`, `TV`: El minijuego del PNJ de pago (respuesta 1273, acción 36) deja al personaje en `IN_TUTORIAL` y ausente hasta reconectar, porque nadie contesta `TV`.
 - H18 (P1), FightsInfos, `fL`, `fD`: Lista de peleas del mapa y espectar.
 - H19 (P1), `GA903`, espadas en el mapa: Unirse a la pelea de otro jugador pulsando sus espadas (dibujar `Gc`/`Gt` y mandar `GA903`).

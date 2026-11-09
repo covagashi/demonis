@@ -259,6 +259,12 @@ function reducePacket(
       return reduceSpellUpgradeError(state);
     case "spell.forget":
       return reduceSpellForget(state, packet);
+    case "document.open":
+      return { ...state, world: { ...state.world, document: packet.key } };
+    case "document.close":
+      return state.world.document === null
+        ? state
+        : { ...state, world: { ...state.world, document: null } };
     case "stats.regenStart":
       return reduceRegenStart(state, packet, now);
     case "stats.regenStop":

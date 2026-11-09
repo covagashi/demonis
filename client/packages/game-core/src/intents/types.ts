@@ -49,6 +49,10 @@ export interface AdminCommandIntent {
   type: "adminCommand";
   command: string;
 }
+/** `dV`: cierra el documento abierto (cartel, libro, pista). */
+export interface CloseDocumentIntent {
+  type: "closeDocument";
+}
 /** `HS`: cambiar de personaje sin cerrar la sesión (sprint 47, H15). Fuera de pelea. */
 export interface SwitchCharacterIntent {
   type: "switchCharacter";
@@ -1026,6 +1030,7 @@ export type Intent =
   | RequestServerTimeIntent
   | UseEmoteIntent
   | SwitchCharacterIntent
+  | CloseDocumentIntent
   | DisconnectIntent
   | MoveToIntent
   | UseObjectIntent

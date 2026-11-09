@@ -112,6 +112,7 @@ function runBlock(
   glob: Dict,
   stats: Record<string, number>,
   enc: BufferEncoding,
+  thisIsGlobals = false,
 ): void {
   const bump = (k: string) => {
     stats[k] = (stats[k] ?? 0) + 1;
@@ -170,7 +171,9 @@ function runBlock(
       case 0x1c: {
         // GetVariable
         const nm = pop();
-        if (typeof nm === "string" && EXTERNAL_NAMES.has(nm)) {
+        if (thisIsGlobals && nm === "this") {
+          st.push(glob);
+        } else if (typeof nm === "string" && EXTERNAL_NAMES.has(nm)) {
           const marker = newDict();
           marker.__ext__ = nm;
           st.push(marker);
@@ -398,14 +401,17 @@ export function evaluateBlocks(
  * Evalúa un SWF de datos: solo se ejecutan los bloques de la raíz (`root/...`)
  * y los `DoInitAction`; cualquier otro bloque cuenta en `stats.nonroot_action`.
  */
-export function evaluateData(swf: SwfFile): EvalResult {
+export function evaluateData(
+  swf: SwfFile,
+  opts: { thisIsGlobals?: boolean } = {},
+): EvalResult {
   const globals = newDict();
   const stats: Record<string, number> = {};
   // las cadenas literales de un SWF >= 6 son UTF-8 (la referencia Python las lee como latin1)
   const enc: BufferEncoding = swf.version >= 6 ? "utf8" : "latin1";
   for (const blk of allActions(swf)) {
     if (blk.where.startsWith("root/") || blk.where.startsWith("init")) {
-      runBlock(blk.body, globals, stats, enc);
+      runBlock(blk.body, globals, stats, enc, opts.thisIsGlobals === true);
     } else {
       stats.nonroot_action = (stats.nonroot_action ?? 0) + 1;
     }

@@ -43,6 +43,7 @@ import { AchievementsHost } from "./panels/AchievementsHost";
 import { CharacterPanels } from "./panels/CharacterPanels";
 import { CraftHost } from "./panels/CraftHost";
 import { DialogHost } from "./panels/DialogHost";
+import { DocumentHost } from "./panels/DocumentHost";
 import { DualClassHost } from "./panels/DualClassHost";
 import { EncyclopediaHost } from "./panels/EncyclopediaHost";
 import { FmHost } from "./panels/FmHost";
@@ -309,6 +310,7 @@ async function start(): Promise<void> {
           <HouseHost lang={lang} />
           <FriendsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <GuildHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <DocumentHost assetsBaseUrl={assetsBaseUrl} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <ZaapHost lang={lang} />
           <WorldMapHost lang={lang} />

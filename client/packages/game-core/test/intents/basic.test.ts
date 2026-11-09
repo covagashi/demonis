@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { handleIntent } from "../../src/intents/index";
+import { reduce } from "../../src/reduce";
 import type { SessionState } from "../../src/state/types";
-import { charPickState, worldState } from "../helpers";
+import { charPickState, packet, worldState } from "../helpers";
 
 const cmd = (command: string) => ({ type: "adminCommand" as const, command });
 
@@ -153,5 +154,17 @@ describe("forgetSpell intent", () => {
     );
     expect(cancel.effects).toEqual([{ type: "send", line: "SF-1" }]);
     expect(cancel.state.spells.forgetOpen).toBe(false);
+  });
+});
+
+describe("documents (dCK, dV)", () => {
+  it("documents: dCK opens, closeDocument sends dV and closes", () => {
+    const world = worldState();
+    const opened = reduce(world, packet("dCK139_0612131303"), 0);
+    expect(opened.world.document).toBe("139_0612131303");
+    const closed = handleIntent(opened, { type: "closeDocument" }, 0);
+    expect(closed.effects).toEqual([{ type: "send", line: "dV" }]);
+    expect(closed.state.world.document).toBeNull();
+    expect(reduce(closed.state, packet("dV"), 0).world.document).toBeNull();
   });
 });

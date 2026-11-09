@@ -23,6 +23,7 @@ import {
 } from "./achievements";
 import {
   adminCommandIntent,
+  closeDocumentIntent,
   requestMapIntent,
   requestServerTimeIntent,
   switchCharacterIntent,
@@ -500,6 +501,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   requestServerTime: true,
   useEmote: true,
   switchCharacter: true,
+  closeDocument: true,
   disconnect: true,
   moveTo: true,
   useObject: true,
@@ -644,6 +646,8 @@ export function handleIntent(
       return useEmoteIntent(state, intent);
     case "switchCharacter":
       return switchCharacterIntent(state, intent);
+    case "closeDocument":
+      return closeDocumentIntent(state, intent);
     case "disconnect":
       return disconnectIntent(state, intent, now);
     case "moveTo":

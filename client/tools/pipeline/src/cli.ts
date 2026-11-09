@@ -7,6 +7,7 @@ import { stageDemonisBestiary } from "./data/demonis-bestiary";
 import { stageDemonisGladiatrool } from "./data/demonis-gladiatrool";
 import { stageDemonisModernSpells } from "./data/demonis-modern-spells";
 import { stageDataDemonis } from "./data/demonis-xml";
+import { stageDocs } from "./data/docs";
 import { stageItemPrices } from "./data/item-prices";
 import { stageItemStatsExtra } from "./data/itemstats-extra";
 import { stageDataLang } from "./data/lang";
@@ -184,6 +185,8 @@ const STAGES: Record<string, Stage> = {
   // Sprint 46: inventario del texto en francés (docs/textos-frances.md).
   "textos-frances": async (paths) => (await stageTextosFrances(paths)).code,
   "item-prices": async (paths) => (await stageItemPrices(paths)).code,
+  // Sprint 47 (H16): carteles, libros y pistas de `dCK`.
+  docs: async (paths) => (await stageDocs(paths)).code,
   "itemstats-extra": async (paths) => (await stageItemStatsExtra(paths)).code,
   shapes: stageShapes,
   "shapes-tiles": async (paths, opts) =>

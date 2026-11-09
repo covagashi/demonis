@@ -259,6 +259,8 @@ export {
   LOCAL_DIALOG_ANSWER_IDS,
   NpcDialog,
 } from "./panels/dialog";
+export type { DocumentEntry, DocumentWindowProps } from "./panels/document";
+export { DocumentWindow } from "./panels/document";
 export type {
   DualClassInfo,
   DualClassSpell,

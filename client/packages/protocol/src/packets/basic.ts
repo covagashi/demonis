@@ -67,6 +67,19 @@ export interface BasicSwitchTicketPacket {
   ticket: string;
 }
 
+/**
+ * `dCK<id>_<versión>`: abre un cartel, libro, pergamino o pista (`area/map/entity/InteractiveObject.java:240-305`);
+ * el texto sale de `data/docs-es.json` (etapa `docs` del pipeline). `dV`: lo cierra, eco del `dV`
+ * del cliente (`game/GameClient.java:3212-3218`).
+ */
+export interface DocumentOpenPacket {
+  kind: "document.open";
+  key: string;
+}
+export interface DocumentClosePacket {
+  kind: "document.close";
+}
+
 export type BasicPacket =
   | BasicNoopPacket
   | BasicPongPacket
@@ -74,7 +87,9 @@ export type BasicPacket =
   | BasicConsolePacket
   | BasicServerTimePacket
   | BasicDatePacket
-  | BasicSwitchTicketPacket;
+  | BasicSwitchTicketPacket
+  | DocumentOpenPacket
+  | DocumentClosePacket;
 
 // common/SocketManager.java:1116-1126,2930-2933; client/Player.java:7547,7551
 function parseNoop(line: string): BasicNoopPacket {
@@ -131,7 +146,20 @@ function parseSwitchTicket(line: string): BasicSwitchTicketPacket {
   return { kind: "basic.switchTicket", ticket };
 }
 
-/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`, `BT`, `BD`, `HS`). */
+// area/map/entity/InteractiveObject.java:240-305
+function parseDocumentOpen(line: string): DocumentOpenPacket {
+  const key = rest(line, "dCK");
+  if (!/^\d+_\d+$/u.test(key)) fail("dCK: se esperaba <id>_<versión>");
+  return { kind: "document.open", key };
+}
+
+// game/GameClient.java:3212-3218
+function parseDocumentClose(line: string): DocumentClosePacket {
+  if (rest(line, "dV") !== "") fail("dV: no lleva datos");
+  return { kind: "document.close" };
+}
+
+/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`, `BT`, `BD`, `HS`, `dCK`, `dV`). */
 export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
   {
     prefix: "BN",
@@ -182,5 +210,17 @@ export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
     kind: "basic.switchTicket",
     source: "game/GameClient.java:312-318,594-613",
     parse: parseSwitchTicket,
+  },
+  {
+    prefix: "dCK",
+    kind: "document.open",
+    source: "area/map/entity/InteractiveObject.java:240-305",
+    parse: parseDocumentOpen,
+  },
+  {
+    prefix: "dV",
+    kind: "document.close",
+    source: "game/GameClient.java:3212-3218",
+    parse: parseDocumentClose,
   },
 ];

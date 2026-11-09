@@ -22,6 +22,8 @@ export interface WorldSystemsState
   park: ParkState;
   /** Hora del servidor (`BT`/`BD`, sprint 30 T8; `state/serverTime.ts`). */
   serverTime: ServerTimeState;
+  /** Documento abierto (`dCK<id>_<versión>`, sprint 47 H16); `null` sin documento. */
+  document: string | null;
 }
 
 export function createWorldSystemsState(): WorldSystemsState {
@@ -33,5 +35,6 @@ export function createWorldSystemsState(): WorldSystemsState {
     mount: createMountState(),
     park: null,
     serverTime: createServerTimeState(),
+    document: null,
   };
 }
