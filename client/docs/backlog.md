@@ -609,7 +609,7 @@ P1 (molesto, hay alternativa):
 - RESUELTO EN PARTE (9-nov-2026, sprint 47: se une y espectea desde el botón de espadas del banner y la ventana «Peleas del mapa»; las espadas aún no se dibujan en su celda) H19 (P1), `GA903`, espadas en el mapa: Unirse a la pelea de otro jugador pulsando sus espadas (dibujar `Gc`/`Gt` y mandar `GA903`).
 - RESUELTO (9-nov-2026, sprint 47; botones en la colocación) H20 (P1), FightOptionButtons, `fN`, `fP`, `fH`, `fS`, `Go`: Bloquear la pelea, solo grupo, pedir ayuda y espectadores.
 - H21 (P1), PlayerShop, PlayerShopModifier, `EP`, `EQ`, `Eq`: Comprar a un mercante, preparar la tienda y el modo mercante (`EL` de tipo 4 y 6 sin interpretar).
-- H22 (P1), TaxCollectorStorage: Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar).
+- RESUELTO (9-nov-2026, sprint 47; sin prueba real) H22 (P1), TaxCollectorStorage: Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar).
 - H23 (P1), SecureCraft: Taller del artesano público con un cliente.
 - RESUELTO (9-nov-2026) H24 (P1), Gestos, `eU`, sentarse: Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16.
 - H25 (P1), `GDO` en el mundo: Dibujar los objetos del suelo y los del cercado (tras H13).

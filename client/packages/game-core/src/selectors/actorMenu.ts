@@ -213,6 +213,21 @@ function monsterGroupMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   ];
 }
 
+/** Recaudador (sprint 47, H22): «Recoger el botín» (`ER8`); el servidor exige gremio y derecho. */
+function collectorMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
+  if (ctx.inFight) return [];
+  if (!ctx.availableIntents.has("collectorLoot")) {
+    return [disabled("collectorLoot", "Recoger el botín", SOON)];
+  }
+  return [
+    {
+      id: "collectorLoot",
+      label: "Recoger el botín",
+      intent: { type: "collectorLoot", actorId: actor.id },
+    },
+  ];
+}
+
 /** Entradas del menú de `actor`, en orden; vacío para los tipos sin menú. */
 export function buildActorMenu(
   actor: Actor,
@@ -225,6 +240,8 @@ export function buildActorMenu(
       return npcMenu(actor, ctx);
     case "monsterGroup":
       return monsterGroupMenu(actor, ctx);
+    case "collector":
+      return collectorMenu(actor, ctx);
     default:
       return [];
   }

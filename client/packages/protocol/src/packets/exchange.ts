@@ -374,8 +374,10 @@ function parseList(
     raw: null,
   };
   if (exchangeType === 0) packet.shop = parseShop(body);
-  else if (exchangeType === 5) packet.storage = parseStorage(body);
-  else packet.raw = body;
+  // Banco (5) y botín del recaudador (8, `entity/Collector.java:486-494`, mismo formato).
+  else if (exchangeType === 5 || exchangeType === 8) {
+    packet.storage = parseStorage(body);
+  } else packet.raw = body;
   return packet;
 }
 

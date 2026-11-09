@@ -54,7 +54,7 @@ export interface StorageWindowProps {
   /** «x» de la ventana: la app envía `leaveExchange`. */
   onClose: () => void;
   /** El `EL` del banco y el del cofre son iguales (tipo 5); la app decide el título. */
-  kind?: "bank" | "chest";
+  kind?: "bank" | "chest" | "collector";
   /** URL del icono de una plantilla; `null` mientras no ha cargado. */
   iconFor?: (templateId: number) => string | null;
 }
@@ -91,6 +91,8 @@ export function StorageWindow({
   iconFor,
 }: StorageWindowProps): ReactElement {
   const chest = kind === "chest";
+  // Recaudador (sprint 47, H22; `TaxCollectorStorage`): solo se retira, no se deposita.
+  const collector = kind === "collector";
   const exchange = state.exchange;
   const storage = exchange?.storage;
   const [query, setQuery] = useState("");
@@ -147,14 +149,17 @@ export function StorageWindow({
     setError(result.ok ? null : t("panels.storage.error"));
   };
 
-  const move = (source: TransferSource, item: ItemInstance, all: boolean) =>
+  const move = (source: TransferSource, item: ItemInstance, all: boolean) => {
+    if (collector && source === "bag") return;
     run({
       type: source === "bag" ? "storeItem" : "takeItem",
       guid: item.guid,
       quantity: all ? item.quantity : 1,
     });
+  };
 
   const transferAll = (source: TransferSource): void => {
+    if (collector && source === "bag") return;
     const items =
       source === "bag"
         ? [...state.inventory.items.values()]
@@ -245,7 +250,11 @@ export function StorageWindow({
   );
 
   const storeTitle = t(
-    chest ? "panels.storage.titleChest" : "panels.storage.titleBank",
+    collector
+      ? "panels.storage.titleCollector"
+      : chest
+        ? "panels.storage.titleChest"
+        : "panels.storage.titleBank",
   );
   const shownError =
     error ??
@@ -407,7 +416,7 @@ export function StorageWindow({
               <Button
                 size="s"
                 variant="primary"
-                disabled={locked || state.inventory.kamas === 0}
+                disabled={locked || collector || state.inventory.kamas === 0}
                 onClick={() => moveKamas(1)}
               >
                 {t("panels.storage.put")}

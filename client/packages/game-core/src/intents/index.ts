@@ -61,6 +61,7 @@ import {
 import {
   acceptTradeIntent,
   buyIntent,
+  collectorLootIntent,
   leaveExchangeIntent,
   npcTradeIntent,
   offerItemIntent,
@@ -596,6 +597,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   teamCommand: true,
   requestTrade: true,
   npcTrade: true,
+  collectorLoot: true,
   acceptTrade: true,
   offerItem: true,
   toggleReady: true,
@@ -986,6 +988,8 @@ export function handleIntent(
       return requestTradeIntent(state, intent, now);
     case "npcTrade":
       return npcTradeIntent(state, intent, now);
+    case "collectorLoot":
+      return collectorLootIntent(state, intent, now);
     case "acceptTrade":
       return acceptTradeIntent(state, intent, now);
     case "offerItem":

@@ -39,7 +39,7 @@ export function StorageHost({
     state === null ||
     session === undefined ||
     exchange == null ||
-    exchange.type !== 5 ||
+    (exchange.type !== 5 && exchange.type !== 8) ||
     exchange.phase !== "open" ||
     exchange.result !== undefined
   ) {
@@ -55,6 +55,7 @@ export function StorageHost({
       createRunner={(plan: readonly TransferEntry[]) =>
         createBatchRunner({ session, clock: systemClock, plan })
       }
+      {...(exchange.type === 8 ? { kind: "collector" as const } : {})}
       onClose={() => void send({ type: "leaveExchange" })}
     />
   );

@@ -14,6 +14,7 @@ import { refuse } from "./login";
 import type {
   AcceptTradeIntent,
   BuyIntent,
+  CollectorLootIntent,
   IntentFailure,
   IntentOutcome,
   LeaveExchangeIntent,
@@ -35,6 +36,8 @@ const NPC_SHOP = 0;
 const PLAYER_TRADE = 1;
 const NPC_SELL = 2;
 const STORAGE = 5;
+/** Botín del recaudador (`ECK8`, sprint 47 H22): solo retirar. */
+const COLLECTOR = 8;
 
 function gate(state: SessionState): IntentFailure | null {
   if (state.phase !== "world" || state.character === null) return "phase";
@@ -88,6 +91,22 @@ export function npcTradeIntent(
     return refuse(state, "busy");
   }
   return send(state, out.exchange.request(NPC_SELL, intent.actorId));
+}
+
+/** `ER8|<recaudador>`: abre su botín; el servidor exige gremio y derecho (`game/GameClient.java:5840-5855`). */
+export function collectorLootIntent(
+  state: SessionState,
+  intent: CollectorLootIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return refuse(state, blocked);
+  const actor = state.actors.get(intent.actorId);
+  if (actor?.wire.type !== "collector") return refuse(state, "notFound");
+  if (state.exchange !== null && state.exchange.result === undefined) {
+    return refuse(state, "busy");
+  }
+  return send(state, out.exchange.request(COLLECTOR, intent.actorId));
 }
 
 export function acceptTradeIntent(
@@ -298,7 +317,7 @@ export function takeItemIntent(
 ): IntentOutcome {
   const blocked = gate(state);
   if (blocked !== null) return refuse(state, blocked);
-  const exchange = openExchange(state, [STORAGE]);
+  const exchange = openExchange(state, [STORAGE, COLLECTOR]);
   if (exchange === null) return refuse(state, "invalid");
   const item = exchange.storage?.items.get(intent.guid);
   if (item === undefined) return refuse(state, "notFound");
@@ -315,9 +334,12 @@ export function storeKamasIntent(
 ): IntentOutcome {
   const blocked = gate(state);
   if (blocked !== null) return refuse(state, blocked);
-  const exchange = openExchange(state, [STORAGE]);
+  const exchange = openExchange(state, [STORAGE, COLLECTOR]);
   if (exchange === null) return refuse(state, "invalid");
   const { amount } = intent;
+  // Al recaudador no se le dan kamas (`game/GameClient.java:4170-4200`).
+  if (exchange.type === COLLECTOR && amount > 0)
+    return refuse(state, "invalid");
   if (!Number.isSafeInteger(amount) || amount === 0) {
     return refuse(state, "invalid");
   }

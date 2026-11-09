@@ -113,3 +113,46 @@ describe("npc trade (sprint 47, H60)", () => {
     ).toEqual(["EK"]);
   });
 });
+
+describe("collector loot (sprint 47, H22)", () => {
+  it("collectorLoot sends ER8, EL fills the storage and only taking is allowed", () => {
+    const withCollector = feed(reduce, worldState(), [
+      "GM|+310;1;0;-5;1,1;-6;6000^100;12;Los Tofus;1,a,2,b",
+      "OAKO83a0a~1d4~5~~~100;",
+    ]);
+    const sent = handleIntent(
+      withCollector,
+      { type: "collectorLoot", actorId: -5 },
+      0,
+    );
+    expect(lines(sent.effects)).toEqual(["ER8|-5"]);
+    const open = feed(reduce, withCollector, [
+      "ECK8|-5",
+      "ELO83a0b~121~7~~~100;G500",
+    ]);
+    expect(open.exchange?.storage?.kamas).toBe(500);
+    const take = handleIntent(
+      open,
+      { type: "takeItem", guid: 0x83a0b, quantity: 7 },
+      0,
+    );
+    expect(lines(take.effects)).toEqual([`EMO-${0x83a0b}|7`]);
+    const put = handleIntent(
+      open,
+      { type: "storeItem", guid: 0x83a0a, quantity: 1 },
+      0,
+    );
+    expect(put.result).toEqual({ ok: false, reason: "invalid" });
+    expect(
+      handleIntent(open, { type: "storeKamas", amount: 10 }, 0).result,
+    ).toEqual({
+      ok: false,
+      reason: "invalid",
+    });
+    expect(
+      lines(
+        handleIntent(open, { type: "storeKamas", amount: -500 }, 0).effects,
+      ),
+    ).toEqual(["EMG-500"]);
+  });
+});
