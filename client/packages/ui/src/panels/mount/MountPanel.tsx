@@ -40,6 +40,10 @@ function meterProps(
 
 export interface MountPanelProps {
   view: MountWindowView;
+  /**
+   * Montura de un certificado (sprint 47, H67; `Rd`): solo se mira, sin acciones ni nombre editable.
+   */
+  readOnly?: boolean;
   /** En pelea no se gestiona la montura. */
   inFight?: boolean;
   /** Mensaje de la última intención rechazada. */
@@ -263,14 +267,15 @@ export function MountPanel({
   onFree,
   onInventory,
   onClose,
+  readOnly = false,
 }: MountPanelProps): ReactElement {
   const [confirm, setConfirm] = useState<"free" | "castrate" | null>(null);
   const { mount } = view;
-  const locked = inFight;
+  const locked = inFight || readOnly;
   return (
     <Window
-      id="mount"
-      title={t("mount.title")}
+      id={readOnly ? "mountCertificate" : "mount"}
+      title={readOnly ? t("mount.certificateTitle") : t("mount.title")}
       width={700}
       height={540}
       shortcut="D"
@@ -326,7 +331,7 @@ export function MountPanel({
                     .filter((x) => x !== null)
                     .join(" · ")}
                 </small>
-                <div className={styles.actions}>
+                <div className={styles.actions} hidden={readOnly}>
                   <Tooltip
                     content={t("mount.notMountable")}
                     disabled={view.canRide}

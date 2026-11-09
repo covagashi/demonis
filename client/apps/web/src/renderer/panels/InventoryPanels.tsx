@@ -18,10 +18,10 @@ import {
   useShortcut,
 } from "@dc/ui";
 import { type ReactElement, useCallback, useMemo } from "react";
-
 import { ActorPreviewCanvas } from "../screens/ActorPreviewCanvas";
 import { useShell } from "../shell/ShellContext";
 import { useItemIconResolver } from "./itemIcons";
+import { viewCertificateMount } from "./MountCertificateHost";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
@@ -76,6 +76,10 @@ export function InventoryPanels({
       state={state}
       lang={lang}
       onIntent={send}
+      onViewMount={(id) => {
+        viewCertificateMount(id);
+        send({ type: "describeMount", id, time: 0 });
+      }}
       iconFor={iconFor}
       quickSetIconFor={quickSetIconFor}
       {...(now === undefined ? {} : { now })}

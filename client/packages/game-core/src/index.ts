@@ -590,6 +590,7 @@ export {
   LEAGUE_PAGE_SIZE,
 } from "./intents/league";
 export {
+  certificateMountId,
   MOUNT_NAME_MAX,
   MOUNT_XP_SHARE_MAX,
   PARK_PRICE_MAX,

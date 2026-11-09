@@ -125,6 +125,18 @@ export function freeMountIntent(
  * Pide la descripción de una montura conocida (equipada, establo o cercado): `Rd<id>|<tiempo>` para
  * las propias y `Rp<id>` para las del cercado. `id` es el de la montura (negativo).
  */
+/**
+ * Id de la montura (negativo, como el resto) de un certificado: el efecto 995 guarda `-id`
+ * (`game/GameClient.java:3456`) y `describe` lo vuelve a poner en positivo en `Rd`
+ * (`:9861-9868`). `null` si el objeto no es un certificado.
+ */
+export function certificateMountId(item: {
+  effects: readonly { id: number; p1?: number }[];
+}): number | null {
+  const effect = item.effects.find((e) => e.id === 995);
+  return typeof effect?.p1 === "number" && effect.p1 !== 0 ? -effect.p1 : null;
+}
+
 export function describeMountIntent(
   state: SessionState,
   intent: DescribeMountIntent,
@@ -138,9 +150,13 @@ export function describeMountIntent(
   if (world.park?.paddock.some((m) => m.id === id) === true) {
     return send(state, out.mount.describePark(id));
   }
+  // H67 (sprint 47): también la montura de un certificado de la bolsa (efecto 995).
   const own =
     world.mount.equipped?.id === id ||
-    world.park?.stable.some((m) => m.id === id) === true;
+    world.park?.stable.some((m) => m.id === id) === true ||
+    [...state.inventory.items.values()].some(
+      (item) => certificateMountId(item) === id,
+    );
   if (!own) return refuse(state, "notFound");
   const wait = time ?? 0;
   if (!Number.isSafeInteger(wait) || wait < 0) return refuse(state, "invalid");

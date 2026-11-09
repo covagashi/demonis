@@ -216,3 +216,31 @@ describe("ignorePlayer (sprint 47, H36)", () => {
     );
   });
 });
+
+describe("mount certificate (sprint 47, H67)", () => {
+  it("describeMount accepts the mount of a certificate in the bag", () => {
+    const base = worldState();
+    const cert = {
+      guid: 900,
+      templateId: 7807,
+      quantity: 1,
+      position: -1,
+      effects: [{ id: 995, p1: 12 }],
+      rarity: { tier: 0 },
+    } as never;
+    const withCert: SessionState = {
+      ...base,
+      inventory: { ...base.inventory, items: new Map([[900, cert]]) },
+    };
+    expect(
+      handleIntent(withCert, { type: "describeMount", id: -12, time: 0 }, 0)
+        .effects,
+    ).toEqual([{ type: "send", line: "Rd12|0" }]);
+    expect(
+      handleIntent(base, { type: "describeMount", id: -12, time: 0 }, 0).result,
+    ).toEqual({
+      ok: false,
+      reason: "notFound",
+    });
+  });
+});

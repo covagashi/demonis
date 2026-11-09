@@ -10,6 +10,7 @@
 
 import {
   allowedPositionsOf,
+  certificateMountId,
   checkEquip,
   describeItemEffects,
   type Intent,
@@ -74,6 +75,8 @@ export interface InventoryPanelProps {
   lang: LangData;
   /** `session.do` de la sesión activa. */
   onIntent: (intent: Intent) => IntentResult;
+  /** «Ver la montura» de un certificado (sprint 47, H67): pide `Rd` y abre su ficha. */
+  onViewMount?: (mountId: number) => void;
   onClose: () => void;
   /** URL del icono de una plantilla (`@dc/assets-runtime`); `null` mientras no ha cargado. */
   iconFor?: (templateId: number) => string | null;
@@ -121,6 +124,7 @@ export function InventoryPanel({
   doll,
   quickSetIconFor,
   now,
+  onViewMount,
 }: InventoryPanelProps): ReactElement {
   const menu = useContextMenu();
   // Sprint 30 (T6a): `general.confirmDropItem` (`OPTION_CONFIRM_DROPITEM`).
@@ -315,6 +319,14 @@ export function InventoryPanel({
               onSelect: () => equip(item),
             },
       );
+    }
+    const certificate = certificateMountId(item);
+    if (certificate !== null && onViewMount !== undefined) {
+      entries.push({
+        id: "viewMount",
+        label: t("inventory.action.viewMount"),
+        onSelect: () => onViewMount(certificate),
+      });
     }
     entries.push(
       {
