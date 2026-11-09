@@ -108,6 +108,12 @@ function mount(
 }
 
 describe("CraftWindow", () => {
+  it("replays the last recipe only when the server allows it", () => {
+    const { onIntent } = mount(view({ canReplay: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Volver a poner" }));
+    expect(onIntent).toHaveBeenCalledWith({ type: "replayLastCraft" });
+  });
+
   it("places recipe ingredients", () => {
     const { onIntent } = mount(view());
     expect(screen.getByRole("dialog", { name: "Taller · Horno" })).toBeTruthy();

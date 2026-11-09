@@ -168,7 +168,13 @@ describe("PartyFrames", () => {
       within(menu)
         .getAllByRole("menuitem")
         .map((m) => m.textContent),
-    ).toEqual(["Seguir", "Expulsar del grupo", "Susurrar", "Localizar"]);
+    ).toEqual([
+      "Seguir",
+      "Expulsar del grupo",
+      "Que el grupo le siga",
+      "Susurrar",
+      "Localizar",
+    ]);
     fireEvent.click(within(menu).getByText("Expulsar del grupo"));
     expect(leader.onIntent).toHaveBeenCalledWith({
       type: "kickFromParty",

@@ -34,6 +34,15 @@ export interface ActorMenuContext {
   inFight: boolean;
   /** Gestos conocidos (`eL`, `SessionState.worldEntry.emotes`); sin dato, ninguno. */
   emotes?: readonly number[];
+  /**
+   * Pelea en curso, para «Expulsar» en la colocación (`GQ<id>`): solo a un jugador del mismo
+   * equipo; el servidor no expulsa a quien lanzó la pelea (`game/GameClient.java:7542-7551`).
+   */
+  fight?: {
+    phase: string;
+    myTeam: number | null;
+    teamOf(id: number): number | null;
+  } | null;
 }
 
 type Rec = Readonly<Record<string, unknown>>;
@@ -82,10 +91,41 @@ function selfMenu(ctx: ActorMenuContext): MenuItem[] {
   });
 }
 
+/** Menú de otro jugador en pelea: mensaje privado y, en la colocación, «Expulsar». */
+function fightPlayerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
+  const name = actor.wire.type === "player" ? actor.wire.name : "";
+  const items: MenuItem[] = [
+    {
+      id: "whisper",
+      label: "Mensaje privado",
+      ui: { type: "whisperTo", name },
+    },
+  ];
+  const fight = ctx.fight;
+  if (
+    fight != null &&
+    fight.phase === "placement" &&
+    fight.myTeam !== null &&
+    fight.teamOf(actor.id) === fight.myTeam
+  ) {
+    items.push(
+      ctx.availableIntents.has("kickFromFight")
+        ? {
+            id: "kickFromFight",
+            label: "Expulsar del combate",
+            intent: { type: "kickFromFight", playerId: actor.id },
+          }
+        : disabled("kickFromFight", "Expulsar del combate", SOON),
+    );
+  }
+  return items;
+}
+
 function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   if (actor.wire.type !== "player") return [];
   if (actor.id === ctx.selfId) return selfMenu(ctx);
   const name = actor.wire.name;
+  if (ctx.inFight) return fightPlayerMenu(actor, ctx);
   const invite: MenuItem = ctx.availableIntents.has("partyInvite")
     ? {
         id: "partyInvite",

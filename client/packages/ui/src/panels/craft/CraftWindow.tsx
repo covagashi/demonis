@@ -615,6 +615,14 @@ export function CraftWindow({
               <Button disabled={busy || empty} onClick={clear}>
                 {t("craft.clear")}
               </Button>
+              {view.canReplay && !serie && (
+                <Button
+                  disabled={busy}
+                  onClick={() => onIntent({ type: "replayLastCraft" })}
+                >
+                  {t("craft.replay")}
+                </Button>
+              )}
               {modern !== null && (
                 <Tooltip
                   content={t("craft.modernLocked")}

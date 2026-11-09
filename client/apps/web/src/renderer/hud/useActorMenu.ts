@@ -116,6 +116,14 @@ export function useActorMenu(
           availableIntents: AVAILABLE_INTENTS,
           inFight: state.fight != null,
           emotes: state.worldEntry.emotes,
+          fight:
+            state.fight == null
+              ? null
+              : {
+                  phase: state.fight.phase,
+                  myTeam: state.fight.myTeam,
+                  teamOf: (id) => state.fight?.fighters.get(id)?.team ?? null,
+                },
         }),
         actor,
         state,

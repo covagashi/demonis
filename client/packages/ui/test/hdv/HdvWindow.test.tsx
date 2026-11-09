@@ -258,6 +258,23 @@ describe("HdvWindow", () => {
     expect(onIntent).not.toHaveBeenCalled();
   });
 
+  it("HdvWindow searches the other categories with EHS", async () => {
+    // Categoría 1 (amuletos) abierta y sin nada; el anillo está en la 9.
+    const { onIntent } = mount(makeState(hdvState({ type: 1, templates: [] })));
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "camafeo" },
+    });
+    const button = await screen.findByRole("button", {
+      name: "Camafeoso · Anillo",
+    });
+    fireEvent.click(button);
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "hdvSearch",
+      category: 9,
+      templateId: 768,
+    });
+  });
+
   it("HdvWindow reset keeps category", async () => {
     const { onIntent } = mount(makeState(hdvState()));
     fireEvent.change(screen.getByRole("searchbox"), {

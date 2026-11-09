@@ -81,13 +81,32 @@ describe("buildActorMenu", () => {
       actorOf(player({ id: 5 })),
       ctx({ inFight: true }),
     ).find((m) => m.id === "challenge");
-    expect(inFight?.intent).toBeUndefined();
-    expect(inFight?.disabledReason).toBe("No disponible en pelea");
+    expect(inFight).toBeUndefined();
     const missing = buildActorMenu(
       actorOf(player({ id: 5 })),
       ctx({ availableIntents: new Set() }),
     ).find((m) => m.id === "challenge");
     expect(missing?.disabledReason).toBe("Disponible en breve");
+  });
+
+  it("offers kick from fight to a teammate during placement", () => {
+    const fight = (phase: string, team: number) => ({
+      phase,
+      myTeam: 0,
+      teamOf: () => team,
+    });
+    const target = actorOf(player({ id: 5 }));
+    const ids = (f: ReturnType<typeof fight>) =>
+      buildActorMenu(target, ctx({ inFight: true, fight: f })).map((m) => [
+        m.id,
+        m.intent,
+      ]);
+    expect(ids(fight("placement", 0))).toEqual([
+      ["whisper", undefined],
+      ["kickFromFight", { type: "kickFromFight", playerId: 5 }],
+    ]);
+    expect(ids(fight("placement", 1))).toEqual([["whisper", undefined]]);
+    expect(ids(fight("active", 0))).toEqual([["whisper", undefined]]);
   });
 
   it("disables the party invite when the intent is not registered", () => {

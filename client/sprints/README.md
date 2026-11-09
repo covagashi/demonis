@@ -21,6 +21,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [44](sprint-44-pvp-fantasma.md) Kolizeum con fantasmas | W10 | HECHO (6-nov) |
 | [45](sprint-45-liga-mensual.md) Liga mensual | W10 | HECHO (6-nov) |
 | [46](sprint-46-textos-espanol.md) Todo el juego en español | W9 | HECHO (5-nov) |
+| [47](sprint-47-paridad-completa.md) Paridad completa con el Flash | W11 | EN CURSO |
 
 Orden: 35 y 36; después 37 a 42 en cualquier orden (el 40 no depende de nada y el 41 solo del
 35); el 46 (añadido el 5-nov) conviene antes de abrir; el 43 publica; el 44 y el 45 llegan tras abrir. Cada sprint se puede abrir en una sesión

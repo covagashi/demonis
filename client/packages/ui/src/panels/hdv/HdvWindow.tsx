@@ -9,7 +9,7 @@
  *
  * Presentacional: lee el `SessionState`, guarda en memoria el índice de modelos
  * (`buildModelIndex(lang, info.types)`) y los criterios, y solo llama a `onIntent` con
- * `hdvOpenType`, `hdvSelect` y `hdvBuy`. Cambiar filtros, nivel o búsqueda no manda nada.
+ * `hdvOpenType`, `hdvSelect`, `hdvBuy` y `hdvSearch` (búsqueda en las demás categorías). Cambiar filtros, nivel o búsqueda no manda nada.
  *
  * Modo venta (T7): con `info.mode === "sell"` el cuerpo es `SellPanel` (bolsa, formulario con la tasa
  * y «Tus objetos en venta») y el pie cambia a «Modo compra» y «Mis ventas».
@@ -24,11 +24,13 @@
 import {
   buildModelIndex,
   type HdvGroupId,
+  type HdvModel,
   type HdvModelRow,
   type HdvOfferRow,
   type Intent,
   type IntentResult,
   type LangData,
+  normalizeName,
   type SessionState,
   selectHdvBuyView,
   setsForTemplates,
@@ -315,9 +317,45 @@ export function HdvWindow({
       : categories;
 
   const filtered = view.totalModels > 0 && view.models.length === 0;
+  // Búsqueda en todas las categorías (`EHS<categoría>|<id>`, `BigStoreSearch` del Flash): con
+  // tres letras o más y nada en la categoría abierta, se ofrecen los modelos de las demás.
+  const searchText = normalizeName(applied.text.trim());
+  const elsewhere: HdvModel[] =
+    searchText.length >= 3 && view.models.length === 0
+      ? index.types
+          .filter((type) => type !== view.type)
+          .flatMap((type) =>
+            index.forType(type).filter((m) => m.nameKey.includes(searchText)),
+          )
+          .slice(0, 20)
+      : [];
   const doReset = (): void => reset();
+  const elsewhereBlock =
+    elsewhere.length > 0 ? (
+      <span className={styles.emptyFiltered}>
+        {t("panels.hdv.searchElsewhere")}
+        {elsewhere.map((m) => (
+          <Button
+            key={m.id}
+            size="s"
+            variant="secondary"
+            onClick={() =>
+              onIntent({
+                type: "hdvSearch",
+                category: m.type,
+                templateId: m.id,
+              })
+            }
+          >
+            {m.name} · {categoryName(lang, m.type)}
+          </Button>
+        ))}
+      </span>
+    ) : null;
   let list: ReactNode;
-  if (view.type === null) {
+  if (view.type === null && elsewhereBlock !== null) {
+    list = elsewhereBlock;
+  } else if (view.type === null) {
     list = (
       <p className={styles.listNote}>{t("panels.hdv.chooseCategoryHint")}</p>
     );
@@ -339,7 +377,9 @@ export function HdvWindow({
           if (typeof id === "number") select(id);
         }}
         emptyText={
-          filtered ? (
+          elsewhereBlock !== null ? (
+            elsewhereBlock
+          ) : filtered ? (
             <span className={styles.emptyFiltered}>
               {t("panels.hdv.noMatch")}
               <Button size="s" variant="secondary" onClick={doReset}>

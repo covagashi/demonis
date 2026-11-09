@@ -212,7 +212,24 @@ export function PartyFrames({
     };
     if (member.id === selfId) {
       if (inFight) return [];
+      const lead: MenuEntry[] = imLeader
+        ? [
+            {
+              id: "allFollowMe",
+              label: t("party.menu.allFollowMe"),
+              onSelect: () =>
+                void onIntent({ type: "allFollow", id: member.id, on: true }),
+            },
+            {
+              id: "allUnfollowMe",
+              label: t("party.menu.allUnfollowMe"),
+              onSelect: () =>
+                void onIntent({ type: "allFollow", id: member.id, on: false }),
+            },
+          ]
+        : [];
       return [
+        ...lead,
         locate,
         {
           id: "leave",
@@ -236,6 +253,13 @@ export function PartyFrames({
         id: "kick",
         label: t("party.menu.kick"),
         onSelect: () => void onIntent({ type: "kickFromParty", id: member.id }),
+      });
+      // `PG+<id>`: todo el grupo sigue a este miembro (`PartyItem.as:191-220`).
+      entries.push({
+        id: "allFollowHim",
+        label: t("party.menu.allFollowHim"),
+        onSelect: () =>
+          void onIntent({ type: "allFollow", id: member.id, on: true }),
       });
     }
     entries.push(whisper, locate);
